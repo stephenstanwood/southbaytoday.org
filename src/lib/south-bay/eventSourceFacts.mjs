@@ -467,8 +467,8 @@ const CORRECTIONS = [
       blurb: "The parade is scheduled for Sunday evening, weather permitting.",
     },
     copyReplacements: [[
-      /the parade starts at 6:00 p\.m\. in downtown Los Altos, California\./i,
-      "the parade is scheduled for 6:00 PM in Downtown Los Altos, weather permitting.",
+      /^(?:Date: Sunday, November 29th, 2026;? Time: 6:00 p\.m\.;? Place: Downtown Los Altos, California\.?|On Sunday, November 29, 2026, the parade starts at 6:00 p\.m\. in downtown Los Altos, California\.)(?= |$)/i,
+      "On Sunday, November 29, 2026, the parade is scheduled for 6:00 PM in Downtown Los Altos, weather permitting.",
     ]],
     appendAttendanceNote: "Rain could cancel the parade. Check the organizer's site at noon Sunday, November 29, for its decision.",
   },
@@ -7993,6 +7993,23 @@ const CORRECTIONS = [
       blurb: "Make bug headbands at this week's drop-in craft session; supplies are limited, first come, first served.",
     },
   },
+  // Stanford Music lists this percussion performance at Dinkelspiel Auditorium.
+  // https://music.stanford.edu/events/stanford-percussion-ensemble-2
+  {
+    date: "2026-11-30",
+    url: "https://events.stanford.edu/event/stanford-percussion-ensemble-fall26",
+    facts: { category: "music" },
+    copyReplacements: [
+      [/\bDinkelpsiel Auditorium\b/gi, "Dinkelspiel Auditorium"],
+      [/\bAdmission: Free\.\./i, "Admission is free."],
+    ],
+  },
+  // Keep Stanford's trial acronym in blurbs carried through the cache.
+  {
+    date: "2026-12-01",
+    url: "https://events.stanford.edu/event/copy-of-pediatric-grand-rounds-cme-crystalloid-fluid-resuscitation-in-pediatric-sepsis-lessons-from-the-prompt-bolus-trial",
+    copyReplacements: [[/\bprompt bolus(?= trial\b)/gi, "PROMPT BOLUS"]],
+  },
   // Stanford's public RSVP says all are welcome and drop-ins depend on space.
   // https://events.stanford.edu/event/learn-about-consent-communication-coco-free-boba
   {
@@ -8006,8 +8023,8 @@ const CORRECTIONS = [
   {
     date: "2026-12-02",
     matches: event => /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/6927797a0886c5530056c25c\/?$/.test(event.url || "")
-      && /\bin-person sign[- ]up starts at 3:45 p\.m\./i.test(event.description || "")
-      && /\bthe first five teens are guaranteed a spot\b/i.test(event.description || ""),
+      && /\b(?:in-person sign[- ]up starts|pre-registration is now in-person, beginning) at 3:45\s*p\.?m\b/i.test(event.description || "")
+      && /\bthe first five teens are guaranteed (?:a spot|space)\b/i.test(event.description || ""),
     appendAttendanceNote: "In-person sign-up starts at 3:45 p.m. on the day of the event. The first five teens are guaranteed a spot.",
   },
   // The dated SCCLD event page supplies the signup opening and branch address.

@@ -36,6 +36,20 @@ test("preserves Stanford's source-published GSB initials without respelling mixe
   assert.equal(cleanTitle("Gsb is a source-spelled name"), "Gsb is a source-spelled name");
 });
 
+test("preserves the Stanford seminar initials and trial acronym across refresh", () => {
+  for (const [source, expected] of [
+    ["CPMH SEMINAR SERIES", "CPMH Seminar Series"],
+    ["Cpmh Seminar Series", "CPMH Seminar Series"],
+    ["Lessons from the PROMPT BOLUS Trial", "Lessons from the PROMPT BOLUS Trial"],
+    ["Lessons from the Prompt Bolus Trial", "Lessons from the PROMPT BOLUS Trial"],
+  ]) {
+    assert.equal(cleanTitle(source), expected);
+    assert.equal(cleanTitle(expected), expected);
+  }
+  assert.equal(polishDescription("Hear from the Cpmh seminar series."), "Hear from the CPMH seminar series.");
+  assert.equal(polishDescription("The session covers the Prompt Bolus Trial."), "The session covers the PROMPT BOLUS Trial.");
+});
+
 test("preserves the source's AERA research-association initials without respelling the Aera brand", () => {
   assert.equal(cleanTitle("AERA Presidential Address 2026"), "AERA Presidential Address 2026");
   assert.equal(polishDescription('Read "AERA Presidential Address 2026 The Future Is Here."'),

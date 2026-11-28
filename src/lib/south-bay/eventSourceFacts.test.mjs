@@ -50,6 +50,35 @@ test("Stanford's November 30 talks keep source-confirmed admission and attendanc
   assert.deepEqual(applyVerifiedEventFacts(otherDate), otherDate);
 });
 
+test("Stanford's percussion concert uses Music and the venue's published spelling", () => {
+  const event = {
+    date: "2026-11-30",
+    url: "https://events.stanford.edu/event/stanford-percussion-ensemble-fall26",
+    category: "community",
+    description: "Contemporary percussion works at Dinkelpsiel Auditorium. Admission: Free..",
+  };
+  const reviewed = {
+    ...event,
+    category: "music",
+    description: "Contemporary percussion works at Dinkelspiel Auditorium. Admission is free.",
+  };
+  assert.deepEqual(applyVerifiedEventFacts(event), reviewed);
+  assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+  const otherDate = { ...event, date: "2026-12-01" };
+  assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
+});
+
+test("Stanford's Grand Rounds blurb retains the published trial acronym after a cache hit", () => {
+  const event = {
+    date: "2026-12-01",
+    url: "https://events.stanford.edu/event/copy-of-pediatric-grand-rounds-cme-crystalloid-fluid-resuscitation-in-pediatric-sepsis-lessons-from-the-prompt-bolus-trial",
+    blurb: "Attend a talk on the Prompt Bolus Trial.",
+  };
+  const reviewed = { ...event, blurb: "Attend a talk on the PROMPT BOLUS Trial." };
+  assert.deepEqual(applyVerifiedEventFacts(event), reviewed);
+  assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+});
+
 test("SCORE's December 11 workshop keeps verified check-in details through refresh", () => {
   const organizerUrl = "https://www.score.org/ca/silicon-valley/business-education/should-i-start-a-business-12-11-26/";
   const sourceEvent = {
@@ -331,10 +360,19 @@ test("verified signup instructions survive event refresh without overriding curr
   const closedWorkshop = { ...workshop, registration: "closed" };
   assert.equal(applyVerifiedEventFacts(closedWorkshop), closedWorkshop);
 
-  const reviewedStudio = applyVerifiedEventFacts(studio);
-  assert.equal(reviewedStudio.attendanceNote, studio.description);
-  const updatedStudio = { ...studio, description: studio.description.replace("3:45", "4:00") };
-  assert.equal(applyVerifiedEventFacts(updatedStudio), updatedStudio);
+  const studioSource = {
+    ...studio,
+    description: "Pre-registration is now in-person, beginning at 3:45 PM on the day of the event. The first five teens are guaranteed space.",
+  };
+  for (const listing of [studioSource, studio]) {
+    const reviewedStudio = applyVerifiedEventFacts(listing);
+    assert.equal(reviewedStudio.attendanceNote, studio.description);
+    assert.deepEqual(applyVerifiedEventFacts(reviewedStudio), reviewedStudio);
+    const updatedStudio = { ...listing, description: listing.description.replace("3:45", "4:00") };
+    assert.equal(applyVerifiedEventFacts(updatedStudio), updatedStudio);
+    const otherDate = { ...reviewedStudio, date: "2027-01-13", attendanceNote: undefined };
+    assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
+  }
 
   const reviewedCraft = applyVerifiedEventFacts(craft);
   assert.equal(reviewedCraft.address, "77 Harrison Ave, Campbell, CA 95008");
@@ -344,7 +382,7 @@ test("verified signup instructions survive event refresh without overriding curr
   assert.equal(applyVerifiedEventFacts(closedCraft).registration, closedCraft.registration);
   assert.equal(applyVerifiedEventFacts(closedCraft).address, closedCraft.address);
 
-  for (const reviewed of [reviewedWorkshop, reviewedStudio, reviewedCraft]) {
+  for (const reviewed of [reviewedWorkshop, reviewedCraft]) {
     assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
     const otherDate = { ...reviewed, date: "2027-01-13", attendanceNote: undefined };
     assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
@@ -957,6 +995,9 @@ test("the November 29 Los Altos parade carries the organizer's weather notice", 
   assert.match(reviewed.blurb, /weather permitting/);
   assert.equal(requiresAttendanceConfirmation(reviewed), true);
   assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+
+  const sourceDescription = "Date: Sunday, November 29th, 2026; Time: 6:00 p.m.; Place: Downtown Los Altos, California";
+  assert.deepEqual(applyVerifiedEventFacts({ ...event, description: sourceDescription }), reviewed);
 
   const nextYear = { ...event, date: "2027-11-28" };
   assert.equal(applyVerifiedEventFacts(nextYear), nextYear);

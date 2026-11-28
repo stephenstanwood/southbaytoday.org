@@ -1192,6 +1192,9 @@ function fixProperNouns(text) {
   t = t.replace(/\bMath(?: ?Works|works)\b/g, "MathWorks");
   t = t.replace(/\bTeen ?H[Qq]\b/g, "TeenHQ");
   t = t.replace(/\bBish(?= Bash\b)/g, "BISH");
+  // Stanford's calendar names the CPMH seminar series and PROMPT BOLUS Trial.
+  t = t.replace(/\bcpmh(?= seminar\b)/gi, "CPMH");
+  t = t.replace(/\bprompt bolus(?= trial\b)/gi, "PROMPT BOLUS");
   // The prose splitter separates MacLean's surname; restore only this author.
   // https://www.penguinrandomhouse.com/books/768403/these-summer-storms-by-sarah-maclean/
   t = t.replace(/\bSarah Mac ?Lean\b/g, "Sarah MacLean");
