@@ -214,6 +214,7 @@ const EDITS = {
   },
   "San Jose Public Library": {
     title: [
+      [/^Santa Storytime and craft$/gi, "Santa Storytime and Craft"],
       [/^Wacky Wednesdays: Train craft$/gi, "Wacky Wednesdays: Train Craft"],
       [/^Pok[eé]mon TCG \(Trading Card Game\)$/gi, "Pokémon TCG (Trading Card Game)"],
       // The library's full bilingual title ends in “Anh-Việt và Thủ công”.
@@ -297,6 +298,30 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "Join us after for Stay & Play, a playtime for children and their caregivers to socialize and explore.",
+        "Stay & Play follows storytime, giving children and their caregivers time to socialize and explore.",
+      ],
+      [
+        /^Volunteer Away Your Fines at (\$\d+(?:\.\d{2})?) per hour and earn community service hours while helping the library maintain a clean and welcoming environment\./g,
+        "You can receive $1 per hour in credit toward your library fines and earn community service hours while helping keep the library clean and welcoming.",
+      ],
+      [
+        "Volunteers may be asked to assist with: Cleaning materials, bookshelves, furniture, and computers; Children's toys cleanup.",
+        "Volunteers may be asked to clean library materials, bookshelves, furniture, computers, and children's toys.",
+      ],
+      [
+        /Details and Requirements: Must be able to commit to the (\d+)-minute session; Anyone under the age of (\d+) must volunteer alongside a parent\/guardian; No experience or special skills necessary; The library will provide supplies\./g,
+        "Volunteers must be able to commit to the $1-minute session. Anyone under $2 must volunteer with a parent or guardian. No experience or special skills are required. The library provides supplies.",
+      ],
+      [
+        /^Special story time for children with Santa in the picture book area of the library\. Join us for stories, songs, and craft\. Photo opportunity afterward\. This program is geared for children of all ages and their parents\/caregivers!/g,
+        "Join Santa for stories, songs, and a craft in the library's picture book area. Stay afterward for a photo. Children of all ages and their parents or caregivers are welcome.",
+      ],
+      [
+        /^Join us for socializing, finding new friends and having fun with art, crafts, and games!/g,
+        "Meet new people and enjoy art, crafts, and games.",
+      ],
       [
         /^Our library volunteer and experienced stamp collector from San Jose Stamp Club invites you to attend a meeting to learn about the fun and educational opportunities with collecting stamps\./g,
         "A library volunteer and experienced collector from the San Jose Stamp Club invites you to a meeting to learn about stamp collecting.",
@@ -2152,6 +2177,10 @@ const EDITS = {
         "Kids can read one-on-one or in small groups with volunteers Mike, Sally, and Matt at Willow Glen Library.",
       ],
       [
+        "Kids can read one-on-one or in small groups with volunteers Mike, Sally, and Matt at Willow Glen Library.",
+        "At Willow Glen Library, kids can listen to stories or practice reading with volunteers Mike, Sally, and Matt. They can take part one-on-one or in small groups.",
+      ],
+      [
         "Try hands-on STEM activities during Thanksgiving break, from Buzz Off to hovercrafts to stop motion animation, for ages 8-12, free and drop-in.",
         "Kids ages 8-12 can drop in for free STEM activities over Thanksgiving break, including Buzz Off, hovercrafts, and stop-motion animation.",
       ],
@@ -2454,6 +2483,10 @@ const EDITS = {
       SCCLD_ONLINE_REGISTRATION_EDIT,
     ],
     description: [
+      [
+        /Preschool storytime is suitable for children (\d+)[-–](\d+) and their caregivers\./g,
+        "Preschool storytime is suitable for children ages $1–$2 and their caregivers.",
+      ],
       [
         "This month we are focusing on eco friendly options for wrapping paper.",
         "This month, we're focusing on eco-friendly options for wrapping paper.",
@@ -3325,6 +3358,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Tour the museum's galleries with your family on a walk led from a naturalist's perspective, included with museum admission.",
+        "Explore the museum's galleries from a naturalist's perspective on a family tour included with museum admission.",
+      ],
+      [
         "Spend a Friday evening at SJMA's After Hours program, Maximalist, which is free to attend.",
         "Spend a Friday evening at Maximalist, a free After Hours program at the San José Museum of Art.",
       ],
@@ -3736,6 +3773,7 @@ const EDITS = {
   },
   "Stanford Events": {
     title: [
+      [/^CPMH Seminar Series(?= ['"])/g, "CPMH Seminar Series:"],
       ['Biology Seminar Series - Peter Walter, PhD "', 'Biology Seminar Series: Peter Walter, PhD — "'],
       [/^HAI Seminar the AI 100$/gi, "HAI Seminar: The AI 100"],
       ['Gregor Steinbrügge- "Coupled Thermal-Orbital Evolution of the Galilean Satellites"', 'Gregor Steinbrügge: "Coupled Thermal-Orbital Evolution of the Galilean Satellites"'],
