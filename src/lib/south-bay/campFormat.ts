@@ -92,6 +92,7 @@ export function formatCents(cents: number): string {
 export function formatPriceRange(price: [number, number, PricePer] | undefined | null): string | null {
   if (!price) return null;
   const [min, max, per] = price;
+  if (max === 0) return "Free";
   const amount = min === max ? formatCents(min) : `${formatCents(min)}–${formatCents(max)}`;
   return `${amount}/${per}`;
 }
