@@ -4639,14 +4639,16 @@
       "city": "los-altos",
       "category": "community",
       "cost": null,
-      "description": "On Sunday, November 29, 2026, the parade starts at 6:00 p.m. in downtown Los Altos, California.",
-      "url": "https://downtownlosaltos.org/event/festival-of-lights-parade/",
+      "description": "On Sunday, November 29, 2026, the parade is scheduled for 6:00 PM in Downtown Los Altos, weather permitting.",
+      "url": "https://www.losaltosparade.org/",
       "source": "Los Altos Village Association",
       "image": "https://downtownlosaltos.org/wp-content/uploads/2017/09/20171126_172432.jpg",
       "kidFriendly": false,
       "audienceAge": "all",
-      "blurb": "Watch the 50th Festival of Lights Parade move through Downtown Los Altos on Sunday evening.",
-      "firstSeenAt": "2026-11-03T01:40:37.150Z"
+      "blurb": "The parade is scheduled for Sunday evening, weather permitting.",
+      "firstSeenAt": "2026-11-03T01:40:37.150Z",
+      "attendanceStatus": "needs-confirmation",
+      "attendanceNote": "Rain could cancel the parade. Check the organizer's site at noon Sunday, November 29, for its decision."
     },
     {
       "id": "gamblegarden-e26707659417f14e",

@@ -442,6 +442,24 @@ const CORRECTIONS = [
     },
     appendAttendanceNote: "The 11 AM–2 PM hours are for the plaza giveaway.",
   },
+  // The organizer's November 28 rain notice is an image on the parade site.
+  // https://static.wixstatic.com/media/8d9896_41bdffdc07e04561974c841c0c24d1cc~mv2.png
+  {
+    date: "2026-11-29",
+    matches: event => event.title === "50th Festival of Lights Parade"
+      && (event.url === "https://downtownlosaltos.org/event/festival-of-lights-parade/"
+        || event.url === "https://www.losaltosparade.org/"),
+    facts: {
+      url: "https://www.losaltosparade.org/",
+      attendanceStatus: "needs-confirmation",
+      blurb: "The parade is scheduled for Sunday evening, weather permitting.",
+    },
+    copyReplacements: [[
+      /the parade starts at 6:00 p\.m\. in downtown Los Altos, California\./i,
+      "the parade is scheduled for 6:00 PM in Downtown Los Altos, weather permitting.",
+    ]],
+    appendAttendanceNote: "Rain could cancel the parade. Check the organizer's site at noon Sunday, November 29, for its decision.",
+  },
   // The organizer names the plaza in the event body. The local chamber
   // confirms free admission: https://business.losaltoschamber.org/events/details/holiday-tree-celebration-5987
   {

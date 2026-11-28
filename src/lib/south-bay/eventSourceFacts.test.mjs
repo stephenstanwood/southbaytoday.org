@@ -923,6 +923,28 @@ test("the November 28 reading session uses the library's resolved signup window"
   assert.deepEqual(applyVerifiedEventFacts(laterOccurrence), laterOccurrence);
 });
 
+test("the November 29 Los Altos parade carries the organizer's weather notice", () => {
+  const event = {
+    title: "50th Festival of Lights Parade",
+    date: "2026-11-29",
+    url: "https://downtownlosaltos.org/event/festival-of-lights-parade/",
+    description: "On Sunday, November 29, 2026, the parade starts at 6:00 p.m. in downtown Los Altos, California.",
+  };
+
+  const reviewed = applyVerifiedEventFacts(event);
+  assert.equal(reviewed.url, "https://www.losaltosparade.org/");
+  assert.match(reviewed.attendanceNote, /Rain could cancel the parade.*noon Sunday, November 29/);
+  assert.match(reviewed.description, /scheduled for 6:00 PM.*weather permitting/);
+  assert.match(reviewed.blurb, /weather permitting/);
+  assert.equal(requiresAttendanceConfirmation(reviewed), true);
+  assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+
+  const nextYear = { ...event, date: "2027-11-28" };
+  assert.equal(applyVerifiedEventFacts(nextYear), nextYear);
+  const otherListing = { ...event, url: reviewed.url, title: "Parade Documentary" };
+  assert.equal(applyVerifiedEventFacts(otherListing), otherListing);
+});
+
 test("the Los Altos tree celebration uses the plaza and verified free admission", () => {
   const event = {
     date: "2026-12-04", venue: "Downtown Los Altos", cost: null, kidFriendly: false,
