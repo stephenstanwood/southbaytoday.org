@@ -122,3 +122,15 @@ test("multiple-site camps take their first site's city", () => {
   assert.equal(snapshot.programs[0].citySlug, "los-altos");
   assert.equal(snapshot.programs[0].address.multiple.length, 2);
 });
+
+test("a provider-published $0 rate is kept, not dropped as missing", () => {
+  const raw = record();
+  raw.price = { ...raw.price, rates: Object.fromEntries(Object.keys(raw.price.rates).map((label) => [label, 0])) };
+  const { snapshot, index } = buildSnapshot([JSON.stringify(raw)], {
+    dataCommit: "abc123",
+    region: "santa-clara-county-ca",
+    regionName: "Santa Clara County",
+  });
+  assert.equal(snapshot.programs[0].price.rates[0].cents, 0);
+  assert.deepEqual(index.programs[0].price.slice(0, 2), [0, 0]);
+});

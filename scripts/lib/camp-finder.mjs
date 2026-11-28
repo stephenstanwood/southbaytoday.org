@@ -144,7 +144,7 @@ function normalizeSessions(dates) {
 function normalizePrice(price) {
   if (!price || typeof price !== "object" || !price.rates || typeof price.rates !== "object") return null;
   const rates = Object.entries(price.rates)
-    .filter(([, cents]) => Number.isInteger(cents) && cents > 0)
+    .filter(([, cents]) => Number.isInteger(cents) && cents >= 0) // a provider-published $0 rate is a price: "Free"
     .map(([label, cents]) => ({ label: rateLabel(label), cents }));
   if (!rates.length) return null;
   return { unit: price.unit === "week" ? "week" : "session", rates };
