@@ -339,6 +339,18 @@ const CORRECTIONS = [
     appendAttendanceNote: "Confirm the room when you reserve your time slot.",
     copyReplacements: [[/\s+in the Redwood Room\b/gi, ""]],
   },
+  // The captured newsletter and the library calendar's public mirror disagree
+  // on this finish time. Keep the 10 AM start both listings give.
+  // https://www.sclibrary.org/Home/Components/Calendar/Event/114654/67
+  // https://www.parkactivity.com/california/santa-clara/events
+  {
+    date: "2026-11-30",
+    matches: event => event.source === "City Newsletter"
+      && event.url === "https://momentumforhealth.org/trust-field-response-program"
+      && event.title === "TRUST Information Table" && event.venue === "Mission Branch Library"
+      && event.time === "10:00 AM" && event.endTime === "12:00 PM",
+    facts: { endTime: null },
+  },
   // The city lists the in-person address separately from the Zoom option.
   {
     date: "2026-12-09",

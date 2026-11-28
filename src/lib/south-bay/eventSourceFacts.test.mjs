@@ -85,6 +85,25 @@ test("SCORE's December 11 workshop keeps verified check-in details through refre
   assert.deepEqual(applyVerifiedEventFacts(otherDate), otherDate);
 });
 
+test("Mission Branch's November 30 TRUST listing omits the disputed newsletter end time", () => {
+  const event = {
+    date: "2026-11-30",
+    title: "TRUST Information Table",
+    venue: "Mission Branch Library",
+    source: "City Newsletter",
+    url: "https://momentumforhealth.org/trust-field-response-program",
+    time: "10:00 AM",
+    endTime: "12:00 PM",
+  };
+  const reviewed = { ...event, endTime: null };
+  assert.deepEqual(applyVerifiedEventFacts(event), reviewed);
+  assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+  const updated = { ...event, endTime: "11:00 AM" };
+  assert.deepEqual(applyVerifiedEventFacts(updated), updated);
+  const otherDate = { ...event, date: "2026-12-07" };
+  assert.deepEqual(applyVerifiedEventFacts(otherDate), otherDate);
+});
+
 test("Santa Clara's hybrid outreach meeting uses only the street address for directions", () => {
   const event = {
     date: "2026-12-09",

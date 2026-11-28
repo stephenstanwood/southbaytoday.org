@@ -3683,9 +3683,10 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     round: "Series A",
     amount: "$18M",
     date: "2026-04-15",
-    tagline: "Sonire's Palo Alto subsidiary is developing an investigational focused ultrasound device for pancreatic cancer. The device received FDA Breakthrough Device Designation in 2024. Santé Ventures led the Series A with Japanese co-investors.",
+    tagline: "Sonire Therapeutics, headquartered in Palo Alto, is developing an investigational focused ultrasound device for pancreatic cancer. The device received FDA Breakthrough Device Designation in 2024. Santé Ventures led the Series A with Japanese co-investors.",
     color: "#0369a1",
-    url: "https://www.prnewswire.com/news-releases/sonire-therapeutics-closes-18-million-series-a-financing-to-advance-breakthrough-hifu-therapy-for-pancreatic-cancer-expands-us-clinical-development-302741988.html",
+    // Sonire's release is datelined April 15 in Palo Alto and identifies the city as its headquarters.
+    url: "https://www.sonire-therapeutics.com/en/series_a_finance/",
   },
   {
     id: "neocognition",
