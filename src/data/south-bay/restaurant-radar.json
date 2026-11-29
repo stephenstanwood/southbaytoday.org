@@ -1,24 +1,10 @@
 {
-  "generatedAt": "2026-11-28T05:46:25.946Z",
+  "generatedAt": "2026-11-29T05:45:23.361Z",
   "cities": [
     "San Jose"
   ],
   "windowDays": 60,
   "items": [
-    {
-      "id": "2026-144366-CI",
-      "city": "san-jose",
-      "address": "2855 Stevens Creek Bl",
-      "name": "Haidilao",
-      "description": "(Bep100%) Haidilao Landlord Work #A259",
-      "workType": "Tenant Improvement",
-      "subtype": "Restaurant",
-      "signal": "opening",
-      "label": "New Buildout",
-      "valuation": 400000,
-      "date": "2026-10-27",
-      "blurb": "Chinese hot pot chain famous for its service, down to tableside noodle pulling, building out a space at Valley Fair"
-    },
     {
       "id": "2026-142949-CI",
       "city": "san-jose",
@@ -83,32 +69,6 @@
       "label": "New Signage",
       "valuation": 34000,
       "date": "2026-11-04"
-    },
-    {
-      "id": "2026-144628-CI",
-      "city": "san-jose",
-      "address": "855 Service St",
-      "name": "Ikitchens",
-      "description": "(Pb100%) Ikitchens Ti",
-      "workType": "Tenant Improvement",
-      "subtype": "Restaurant",
-      "signal": "opening",
-      "label": "Renovation",
-      "valuation": 27414,
-      "date": "2026-10-27"
-    },
-    {
-      "id": "2026-143979-CI",
-      "city": "san-jose",
-      "address": "2394 Evergreen Pl",
-      "name": "Tous Les Jours",
-      "description": "Tous Les Jours (Be 100%) #10 Signs",
-      "workType": "Tenant Improvement",
-      "subtype": "Restaurant",
-      "signal": "opening",
-      "label": "New Signage",
-      "valuation": 10000,
-      "date": "2026-10-27"
     }
   ]
 }

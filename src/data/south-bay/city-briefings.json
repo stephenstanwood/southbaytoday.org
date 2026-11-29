@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-28T05:46:11.292Z",
-  "weekLabel": "Nov 27 – Dec 4",
-  "weekStart": "2026-11-27",
-  "weekEnd": "2026-12-04",
+  "generatedAt": "2026-11-29T05:45:08.860Z",
+  "weekLabel": "Nov 28 – Dec 5",
+  "weekStart": "2026-11-28",
+  "weekEnd": "2026-12-05",
   "cities": {
     "campbell": {
       "cityId": "campbell",
       "cityName": "Campbell",
-      "summary": "Campbell Farmers Market sets up in Downtown Campbell Sunday at 9:00 AM, then Cinema Sunday: Killers of the Flower Moon plays at Campbell Library at 2:00 PM, with storytimes following Tuesday and Wednesday.",
+      "summary": "Sunday starts with the Campbell Farmers Market in Downtown Campbell at 9:00 AM, then Cinema Sunday: Killers of the Flower Moon at Campbell Library at 2:00 PM, before storytimes fill Tuesday and Wednesday.",
       "highlights": [
         {
           "type": "event",
@@ -26,29 +26,29 @@
           "url": "https://uvfm.org/campbell-sundays"
         }
       ],
-      "weekLabel": "Nov 27 – Dec 4",
-      "generatedAt": "2026-11-28T05:45:54.450Z"
+      "weekLabel": "Nov 28 – Dec 5",
+      "generatedAt": "2026-11-29T05:44:52.618Z"
     },
     "cupertino": {
       "cityId": "cupertino",
       "cityName": "Cupertino",
-      "summary": "On Saturday, November 28, Cupertino has Family Storytime at the library and an Environmental Education Center Open House at McClellan Ranch, and the City Council's December 1 agenda includes adoption of the Active Transportation Plan.",
+      "summary": "Cupertino's City Council agenda for Tuesday, December 1 lists adoption of the Active Transportation Plan and on-call environmental review contracts with a $1,500,000 not-to-exceed total, while Toddler Storytime and LEGO Club run at the library that day.",
       "highlights": [
         {
           "type": "event",
-          "title": "Throw Off that Turkey Torpor",
-          "when": "Sat, Nov 28 · 10:00 AM",
-          "venue": "Picchetti Ranch Preserve",
-          "category": "outdoor",
-          "url": "https://www.openspace.org/events/guided-activities/throw-turkey-torpor"
+          "title": "Baby Wearing Dance",
+          "when": "Sun, Nov 29 · 11:00 AM",
+          "venue": "Cupertino Library",
+          "category": "family",
+          "url": "https://sccl.bibliocommons.com/events/6a985d0e29a7dd0d6748884a"
         },
         {
           "type": "event",
-          "title": "Family Storytime",
-          "when": "Sat, Nov 28 · 10:30 AM",
+          "title": "Little Learners Club",
+          "when": "Mon, Nov 30 · 11:00 AM",
           "venue": "Cupertino Library",
           "category": "family",
-          "url": "https://sccl.bibliocommons.com/events/6a08e108e13d3b4603b486f2"
+          "url": "https://sccl.bibliocommons.com/events/6abaf4d6e8cf1c005cafd2b8"
         },
         {
           "type": "council",
@@ -59,22 +59,14 @@
           "url": "https://cupertino.legistar.com/MeetingDetail.aspx?LEGID=5304&GID=341&G=74359C04-A5F0-4CB2-A97A-0032996BB90E"
         }
       ],
-      "weekLabel": "Nov 27 – Dec 4",
-      "generatedAt": "2026-11-28T05:45:55.756Z"
+      "weekLabel": "Nov 28 – Dec 5",
+      "generatedAt": "2026-11-29T05:44:53.844Z"
     },
     "los-gatos": {
       "cityId": "los-gatos",
       "cityName": "Los Gatos",
-      "summary": "Presbyterian Church of Los Gatos hosts PCLG Elf Squad Holiday Decorating Saturday at 9 AM and the Advent Craft Faire and Supper Sunday at 4 PM, with the Los Gatos Farmers Market at Town Plaza Park Sunday at 9 AM.",
+      "summary": "Los Gatos Farmers Market runs Sunday at 9:00 AM at Town Plaza Park, followed by the Advent Craft Faire and Supper at Presbyterian Church of Los Gatos at 4:00 PM, then Los Gatos in Lights Winter Celebration Friday at Town Plaza Park.",
       "highlights": [
-        {
-          "type": "event",
-          "title": "PCLG Elf Squad Holiday Decorating",
-          "when": "Sat, Nov 28 · 9:00 AM",
-          "venue": "Presbyterian Church of Los Gatos",
-          "category": "community",
-          "url": "https://www.pclg.org/this-week/2026-11-18.pdf"
-        },
         {
           "type": "event",
           "title": "Advent Craft Faire and Supper",
@@ -82,15 +74,23 @@
           "venue": "Presbyterian Church of Los Gatos",
           "category": "family",
           "url": "https://www.pclg.org/this-week/2026-11-18.pdf"
+        },
+        {
+          "type": "event",
+          "title": "Los Gatos Farmers Market",
+          "when": "Sun, Nov 29 · 9:00 AM",
+          "venue": "Town Plaza Park",
+          "category": "food",
+          "url": "https://www.cafarmersmkts.com/losgatos-farmers-market/"
         }
       ],
-      "weekLabel": "Nov 27 – Dec 4",
-      "generatedAt": "2026-11-28T05:45:57.457Z"
+      "weekLabel": "Nov 28 – Dec 5",
+      "generatedAt": "2026-11-29T05:44:55.749Z"
     },
     "mountain-view": {
       "cityId": "mountain-view",
       "cityName": "Mountain View",
-      "summary": "Mountain View's Farmers Market runs Sunday at the Hope St. Lots (Lots 4 & 8) at 9:00 AM, and the Corso Affordable Housing Public Art Open House is Wednesday, December 2 at City Hall.",
+      "summary": "Mountain View's Farmers Market sets up at Hope St. Lots 4 & 8 on Sunday at 9:00 AM, and the Corso Affordable Housing Public Art Open House follows Wednesday at 5:30 PM at City Hall.",
       "highlights": [
         {
           "type": "event",
@@ -109,47 +109,39 @@
           "url": "https://www.mountainviewlot12.org/"
         }
       ],
-      "weekLabel": "Nov 27 – Dec 4",
-      "generatedAt": "2026-11-28T05:45:59.341Z"
+      "weekLabel": "Nov 28 – Dec 5",
+      "generatedAt": "2026-11-29T05:44:57.362Z"
     },
     "saratoga": {
       "cityId": "saratoga",
       "cityName": "Saratoga",
-      "summary": "Saturday starts with the Saratoga Farmers Market at West Valley College, Lot 3 at 9:00 AM, then Family Storytime at Saratoga Library at 11:00 AM, with the Sci-Fi & Fantasy Book Club following Tuesday at 7:00 PM.",
+      "summary": "Saratoga Library has Homework Help for Grades K-6 Monday and Tuesday at 3 PM, the Sci-Fi & Fantasy Book Club Tuesday at 7 PM, then Knit & Crochet Circle and Baby Storytime (12 months & younger) Wednesday.",
       "highlights": [
         {
           "type": "event",
-          "title": "Family Storytime",
-          "when": "Sat, Nov 28 · 11:00 AM",
+          "title": "Homework Help for Grades K-6",
+          "when": "Mon, Nov 30 · 3:00 PM",
           "venue": "Saratoga Library",
-          "category": "family",
-          "url": "https://sccl.bibliocommons.com/events/677d78bede0d01f3611a7be0"
+          "category": "education",
+          "url": "https://sccl.bibliocommons.com/events/6a8252f49d8416003f69bd16"
         },
         {
           "type": "event",
-          "title": "Saratoga Farmers Market",
-          "when": "Sat, Nov 28 · 9:00 AM",
-          "venue": "West Valley College, Lot 3",
-          "category": "food",
-          "url": "https://www.cafarmersmkts.com/saratoga-farmers-market"
+          "title": "Homework Help for Grades K-6",
+          "when": "Tue, Dec 1 · 3:00 PM",
+          "venue": "Saratoga Library",
+          "category": "education",
+          "url": "https://sccl.bibliocommons.com/events/6a8252f49d8416003f69bd17"
         }
       ],
-      "weekLabel": "Nov 27 – Dec 4",
-      "generatedAt": "2026-11-28T05:46:01.202Z"
+      "weekLabel": "Nov 28 – Dec 5",
+      "generatedAt": "2026-11-29T05:44:58.966Z"
     },
     "sunnyvale": {
       "cityId": "sunnyvale",
       "cityName": "Sunnyvale",
-      "summary": "Sunnyvale's Farmers Market runs on Murphy Avenue Saturday, and the City Council's Tuesday, December 1 agenda includes a review of strategies to encourage Missing Middle Housing under Housing Element Program H-21.",
+      "summary": "The City Council's Tuesday, December 1 agenda includes a review of Missing Middle Housing strategies, while Saturday, December 5 brings the Sunnyvale Farmers Market on Murphy Avenue at 9:00 AM and Board Games at Lakewood Branch Library at 1:00 PM.",
       "highlights": [
-        {
-          "type": "event",
-          "title": "Sunnyvale Farmers Market",
-          "when": "Sat, Nov 28 · 9:00 AM",
-          "venue": "Murphy Avenue",
-          "category": "food",
-          "url": "https://uvfm.org/sunnyvale-saturday"
-        },
         {
           "type": "event",
           "title": "Sweet Dreams: Embroidery",
@@ -157,6 +149,14 @@
           "venue": "Lakewood Branch Library, Program Room",
           "category": "education",
           "url": "https://sunnyvale.libcal.com/event/17982107"
+        },
+        {
+          "type": "event",
+          "title": "Teens Create: Lip Balm Workshop",
+          "when": "Thu, Dec 3 · 5:00 PM",
+          "venue": "Sunnyvale Main Library, Program Room",
+          "category": "education",
+          "url": "https://sunnyvale.libcal.com/event/16525085"
         },
         {
           "type": "council",
@@ -167,29 +167,29 @@
           "url": "https://sunnyvaleca.legistar.com/MeetingDetail.aspx?LEGID=4530&GID=270&G=FA76FAAA-7A74-41EA-9143-F2DB1947F9A5"
         }
       ],
-      "weekLabel": "Nov 27 – Dec 4",
-      "generatedAt": "2026-11-28T05:46:02.886Z"
+      "weekLabel": "Nov 28 – Dec 5",
+      "generatedAt": "2026-11-29T05:45:00.943Z"
     },
     "san-jose": {
       "cityId": "san-jose",
       "cityName": "San José",
-      "summary": "Saturday, November 28 brings Crochet Together at Mt. Pleasant Library at 10:00 AM (reserve ahead) and Music and Movement at Educational Park Library at 10:30 AM, while the City Council's Tuesday, December 1 agenda includes amendments to the Repario Data, Talty Court Reporters and Baker & Hostetler agreements.",
+      "summary": "Sunday, November 29 brings LEGO Club at Educational Park Library and Tech Mentor at King Library, while the City Council's December 1 agenda includes amendments to agreements with Repario Data, Talty Court Reporters and Baker & Hostetler.",
       "highlights": [
         {
           "type": "event",
-          "title": "Saturday Fun: Arts, Crafts, and More",
-          "when": "Sat, Nov 28 · 1:00 PM",
-          "venue": "Hillview Library",
-          "category": "arts",
-          "url": "https://sjpl.bibliocommons.com/events/69445123571fb4d550be6386"
+          "title": "LEGO Club",
+          "when": "Sun, Nov 29 · 1:00 PM",
+          "venue": "Educational Park Library",
+          "category": "family",
+          "url": "https://sjpl.bibliocommons.com/events/6941d6d57ed7c62f00aaca62"
         },
         {
           "type": "event",
-          "title": "Crochet Together",
-          "when": "Sat, Nov 28 · 10:00 AM",
-          "venue": "Mt. Pleasant Library",
-          "category": "family",
-          "url": "https://sjpl.bibliocommons.com/events/6a405cd36db61d280098800f"
+          "title": "Tech Mentor",
+          "when": "Sun, Nov 29 · 1:00 PM",
+          "venue": "King Library",
+          "category": "education",
+          "url": "https://sjpl.bibliocommons.com/events/6a74e38a0d65ac360044e7af"
         },
         {
           "type": "council",
@@ -200,22 +200,14 @@
           "url": "https://sanjose.legistar.com/MeetingDetail.aspx?LEGID=8126&GID=317&G=920296E4-80BE-4CA2-A78F-32C5EFCF78AF"
         }
       ],
-      "weekLabel": "Nov 27 – Dec 4",
-      "generatedAt": "2026-11-28T05:46:04.823Z"
+      "weekLabel": "Nov 28 – Dec 5",
+      "generatedAt": "2026-11-29T05:45:02.452Z"
     },
     "santa-clara": {
       "cityId": "santa-clara",
       "cityName": "Santa Clara",
-      "summary": "Santa Clara's Farmers Market runs Saturday at 9:00 AM, and the City Council and Authorities Concurrent agenda for Tuesday, December 1 lists action on master agreements with BKF Engineers and Schaaf and Wheeler for storm drain design services.",
+      "summary": "Santa Clara's Tuesday, December 1 agenda includes action on storm drain engineering master agreements with BKF Engineers and Schaaf and Wheeler, plus a 6:00 PM book talk, We Will Receive Justice, at Central Park Library's Redwood Room.",
       "highlights": [
-        {
-          "type": "event",
-          "title": "Santa Clara Farmers Market",
-          "when": "Sat, Nov 28 · 9:00 AM",
-          "venue": "Jackson Street & Homestead Road",
-          "category": "food",
-          "url": "https://uvfm.org/santa-clara-saturdays"
-        },
         {
           "type": "event",
           "title": "TRUST Information Table",
@@ -223,6 +215,14 @@
           "venue": "Mission Branch Library",
           "category": "community",
           "url": "https://momentumforhealth.org/trust-field-response-program"
+        },
+        {
+          "type": "event",
+          "title": "Forge Volunteer Hours",
+          "when": "Tue, Dec 1 · 2:30 PM",
+          "venue": "The Forge Garden",
+          "category": "community",
+          "url": "https://events.scu.edu/sustainability/event/517363-forge-volunteer-hours"
         },
         {
           "type": "council",
@@ -233,72 +233,64 @@
           "url": "https://santaclara.legistar.com/MeetingDetail.aspx?LEGID=5057&GID=693&G=51628CB4-1CB3-4C6E-87AA-7605356B8A63"
         }
       ],
-      "weekLabel": "Nov 27 – Dec 4",
-      "generatedAt": "2026-11-28T05:46:06.758Z"
+      "weekLabel": "Nov 28 – Dec 5",
+      "generatedAt": "2026-11-29T05:45:04.302Z"
     },
     "los-altos": {
       "cityId": "los-altos",
       "cityName": "Los Altos",
-      "summary": "Saturday brings Small Business Saturday at Veterans Community Plaza with a giveaway from 11 AM to 2 PM, plus Joseph and the Amazing Technicolor Dreamcoat at Bus Barn Theater Saturday at 8 PM and Sunday at 3 PM.",
+      "summary": "Joseph and the Amazing Technicolor Dreamcoat plays at Bus Barn Theater Sunday at 3:00 PM, then Los Altos Library has Monday Morning Meditation & Mindfulness at 10:30 AM and Homework Help for Grades K-6 at 4:00 PM.",
       "highlights": [
         {
           "type": "event",
-          "title": "Ferns & Other Ancient Plants",
-          "when": "Sat, Nov 28 · 10:00 AM",
-          "venue": "Monte Bello Preserve",
-          "category": "outdoor",
-          "url": "https://www.openspace.org/events/guided-activities/ferns-other-ancient-plants-3"
+          "title": "Joseph and the Amazing Technicolor Dreamcoat",
+          "when": "Sun, Nov 29 · 3:00 PM",
+          "venue": "Bus Barn Theater",
+          "category": "arts",
+          "url": "https://losaltosstage.org/joseph/"
         },
         {
           "type": "event",
-          "title": "Small Business Saturday",
-          "when": "Sat, Nov 28 · 11:00 AM",
-          "venue": "Veterans Community Plaza",
+          "title": "Monday Morning Meditation & Mindfulness",
+          "when": "Mon, Nov 30 · 10:30 AM",
+          "venue": "Los Altos Library",
           "category": "community",
-          "url": "https://downtownlosaltos.org/event/small-business-saturday/"
+          "url": "https://sccl.bibliocommons.com/events/699dd40c1c129a205bccfe1c"
         }
       ],
-      "weekLabel": "Nov 27 – Dec 4",
-      "generatedAt": "2026-11-28T05:46:07.957Z"
+      "weekLabel": "Nov 28 – Dec 5",
+      "generatedAt": "2026-11-29T05:45:05.442Z"
     },
     "palo-alto": {
       "cityId": "palo-alto",
       "cityName": "Palo Alto",
-      "summary": "Saturday, November 28 has Family Storytime at Mitchell Park Library at 10:30 AM, plus first-come, first-served Public Tour | Auguste Rodin at Cantor Arts Center at 11:30 AM and Gallery Conversations | JANE! at 2:00 PM.",
+      "summary": "Sunday, November 29 brings Tai Chi with Nelson Ng at Rinconada Library and a Photography Meetup at Mitchell Park Library, both at 10:00 AM, plus a first-come, first-served Public Tour at Cantor Arts Center at 1:00 PM.",
       "highlights": [
         {
           "type": "event",
-          "title": "Mindfulness Meditation",
-          "when": "Sat, Nov 28 · 1:00 PM",
-          "venue": "Mitchell Park Library",
-          "category": "community",
-          "url": "https://paloalto.bibliocommons.com/events/68faeb383cbc052f00816107"
-        },
-        {
-          "type": "event",
           "title": "Public Tour | A Closer Look",
-          "when": "Sat, Nov 28 · 1:00 PM",
+          "when": "Sun, Nov 29 · 1:00 PM",
           "venue": "Cantor Arts Center",
           "category": "arts",
           "url": "https://events.stanford.edu/event/public-tour-a-closer-look"
+        },
+        {
+          "type": "event",
+          "title": "Photography Meetup",
+          "when": "Sun, Nov 29 · 10:00 AM",
+          "venue": "Mitchell Park Library",
+          "category": "education",
+          "url": "https://paloalto.bibliocommons.com/events/6a397278c7d3cd5800621210"
         }
       ],
-      "weekLabel": "Nov 27 – Dec 4",
-      "generatedAt": "2026-11-28T05:46:09.216Z"
+      "weekLabel": "Nov 28 – Dec 5",
+      "generatedAt": "2026-11-29T05:45:07.034Z"
     },
     "milpitas": {
       "cityId": "milpitas",
       "cityName": "Milpitas",
-      "summary": "Milpitas Library has Reading Buddies for Grades K-5 on Saturday at 2:00 PM, then Homework Help for Grades K-6 at 4:00 PM Monday, Tuesday and Wednesday, plus ESL Conversation Club Wednesday at 2:45 PM.",
+      "summary": "Milpitas Library has Homework Help for Grades K-6 at 4:00 PM Monday and Tuesday, plus Wednesday's ESL Conversation Club at 2:45 PM and the Children's Chess Club (grades K-8, no registration required) at 6:30 PM.",
       "highlights": [
-        {
-          "type": "event",
-          "title": "Reading Buddies for Grades K-5",
-          "when": "Sat, Nov 28 · 2:00 PM",
-          "venue": "Milpitas Library",
-          "category": "family",
-          "url": "https://sccl.bibliocommons.com/events/6a68e7ebe9de6536001ed073"
-        },
         {
           "type": "event",
           "title": "Homework Help for Grades K-6",
@@ -306,10 +298,18 @@
           "venue": "Milpitas Library",
           "category": "education",
           "url": "https://sccl.bibliocommons.com/events/6a85008636204e08fbb56caf"
+        },
+        {
+          "type": "event",
+          "title": "Homework Help for Grades K-6",
+          "when": "Tue, Dec 1 · 4:00 PM",
+          "venue": "Milpitas Library",
+          "category": "education",
+          "url": "https://sccl.bibliocommons.com/events/6a85008636204e08fbb56cb0"
         }
       ],
-      "weekLabel": "Nov 27 – Dec 4",
-      "generatedAt": "2026-11-28T05:46:10.989Z"
+      "weekLabel": "Nov 28 – Dec 5",
+      "generatedAt": "2026-11-29T05:45:08.557Z"
     }
   }
 }

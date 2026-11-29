@@ -1,17 +1,17 @@
 {
   "cities": {
     "san-jose": {
-      "generatedAt": "2026-11-28T05:38:01.308Z",
+      "generatedAt": "2026-11-29T05:36:55.206Z",
       "city": "San Jose",
       "source": "data.sanjoseca.gov",
       "sourceUrl": "https://data.sanjoseca.gov/dataset/last-30-days-building-permits",
       "windowDays": 7,
-      "dateRange": "Nov 20 – Nov 27",
+      "dateRange": "Nov 21 – Nov 28",
       "stats": {
-        "total": 401,
-        "notable": 11,
-        "newUnits": 4,
-        "totalValuation": 8284472
+        "total": 322,
+        "notable": 9,
+        "newUnits": 3,
+        "totalValuation": 7507098
       },
       "permits": [
         {
@@ -24,18 +24,6 @@
           "valuation": 131887,
           "units": 1,
           "issueDate": "2026-11-24",
-          "subtype": "ADU   Accessory Dwelling Unit"
-        },
-        {
-          "id": "2026-139434-RS",
-          "address": "3072 Delta Rd #2",
-          "category": "residential-new",
-          "categoryLabel": "Accessory Dwelling Unit",
-          "workType": "New Construction",
-          "description": "Epr Preapproved ADU Site Specific J. Kretschmer Architect 748 Sq Ft ADU",
-          "valuation": 131588,
-          "units": 1,
-          "issueDate": "2026-11-20",
           "subtype": "ADU   Accessory Dwelling Unit"
         },
         {
@@ -99,18 +87,6 @@
           "subtype": "Single-Family"
         },
         {
-          "id": "2026-148468-CI",
-          "address": "705 Capitol Ex Auto Mall #50",
-          "category": "commercial",
-          "categoryLabel": "Commercial",
-          "workType": "Tenant Improvement",
-          "description": "Caffeine Depot",
-          "valuation": 125000,
-          "units": 0,
-          "issueDate": "2026-11-20",
-          "subtype": "Restaurant"
-        },
-        {
           "id": "2026-148535-CI",
           "address": "171 Branham Ln",
           "category": "commercial",
@@ -133,6 +109,18 @@
           "units": 0,
           "issueDate": "2026-11-24",
           "subtype": "Restaurant"
+        },
+        {
+          "id": "2026-148126-CI",
+          "address": "1535 Meridian Av",
+          "category": "commercial",
+          "categoryLabel": "Commercial",
+          "workType": "Tenant Improvement",
+          "description": "Genlo Barberz Tenant Improvement",
+          "valuation": 50000,
+          "units": 0,
+          "issueDate": "2026-11-23",
+          "subtype": "Retail"
         }
       ]
     }
