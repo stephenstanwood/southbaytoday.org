@@ -62,6 +62,27 @@ test("the December 3 library listings show conflicting signup terms without a re
   assert.match(applyVerifiedEventFacts(techHelp).attendanceNote, /requires registration.*may consider drop-ins.*Willow Glen Library/);
 });
 
+test("the two library coloring programs admit all ages according to their descriptions", () => {
+  for (const venue of ["Bascom Library", "Cambrian Library"]) {
+    const event = {
+      source: "San Jose Public Library",
+      title: "Coloring for Adults",
+      venue,
+      sourceAudiences: ["Adults, ages 18+"],
+      kidFriendly: false,
+      audienceAge: "adult",
+      description: "All ages welcome to participate.",
+    };
+    const reviewed = applyVerifiedEventFacts(event);
+    assert.equal(reviewed.audienceAge, "all");
+    assert.deepEqual(reviewed.sourceAudiences, event.sourceAudiences);
+    assert.equal(reviewed.kidFriendly, false);
+    assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+    const restricted = { ...event, description: "This program is for adults ages 18 and up." };
+    assert.equal(applyVerifiedEventFacts(restricted), restricted);
+  }
+});
+
 test("the Rinconada study listings qualify Wednesday's finish without affecting other sessions", () => {
   const wednesday = {
     date: "2026-12-09",

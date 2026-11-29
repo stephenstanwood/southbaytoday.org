@@ -8535,6 +8535,21 @@ export function applyVerifiedEventFacts(event) {
       && /\ball ages are welcome\b/i.test(event.description || "")) {
     event = { ...event, audienceAge: "all" };
   }
+  // Both branches welcome all ages in the event description. Their adult
+  // audience tag identifies the target audience, so retain it for the badge.
+  // https://sjpl.bibliocommons.com/v2/events/6a02181d43b41b3d0065b7ee
+  // https://sjpl.bibliocommons.com/v2/events/6a8371874cb69d003e216eaf
+  if (event?.source === "San Jose Public Library" && event.title === "Coloring for Adults"
+      && ["Bascom Library", "Cambrian Library"].includes(event.venue)
+      && /\ball ages (?:are )?welcome\b/i.test(event.description || "")) {
+    event = {
+      ...event,
+      audienceAge: "all",
+      ...(event.venue === "Cambrian Library" ? {
+        blurb: "Color in Group Study Room B at Cambrian Library. The library provides coloring sheets and pencils.",
+      } : {}),
+    };
+  }
   // The seller omits the admission terms from Discovery API rows for this
   // booking page. Every slot on the organizer's San José page is 21+.
   // https://frostyschristmas.bar/san-jose/
