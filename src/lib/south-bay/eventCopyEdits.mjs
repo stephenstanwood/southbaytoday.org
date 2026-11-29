@@ -27,6 +27,10 @@ const SJPL_READING_SESSION_EDITS = [
     "No advance registration is required. Sessions are available on a first-come, first-served basis. Session length may depend on how many students attend.",
   ],
   [
+    "Pre-registration not required. However, reading sessions are available on a first-come, first-served basis and the duration of reading sessions may be limited depending on the number of volunteers and/or participating students.",
+    "No advance registration is required. Sessions are available on a first-come, first-served basis. Session length may depend on how many volunteers and students attend.",
+  ],
+  [
     /Pre-registration not required\. However, reading sessions are available on a first-come, first-served basis and the duration of reading sessions will be (\d+) minutes\./g,
     "No advance registration is required. Sessions last $1 minutes and are available on a first-come, first-served basis.",
   ],
@@ -248,6 +252,8 @@ const EDITS = {
       [/^Asistencia (?:de búsqueda de trabajo y crear resumen|para buscar trabajo y crear un resumen) \(currículum\)$/g, "Asistencia para buscar trabajo y crear un currículum"],
       [/^Tech Mentor: One on One Computer Help$/g, "Tech Mentor: One-on-One Computer Help"],
       [/^One on One Tech Mentor(?=$| \/ )/g, "One-on-One Tech Mentor"],
+      [/^1 on 1 Tech Assistance$/g, "1-on-1 Tech Assistance"],
+      [/^Kickoff Winter Reading with Santa!$/g, "Kick Off Winter Reading with Santa!"],
       [/^Lego Club$/g, "LEGO Club"],
       [/^One-On-One Reading Coach for Kids$/g, "One-on-One Reading Coach for Kids"],
       ["Drop In for TinkerCad 3D Printing", "Drop In for Tinkercad 3D Printing"],
@@ -2169,6 +2175,23 @@ const EDITS = {
         "This program is geared for children of all ages and their parents/caregivers.",
         "The program welcomes children of all ages and their parents or caregivers.",
       ],
+      [
+        "Children of all ages and their families can build early literacy skills through stories, songs, rhymes, fingerplays, and movement. The program welcomes children of all ages and their parents or caregivers.",
+        "Children of all ages and their families or caregivers can build early literacy skills through stories, songs, rhymes, fingerplays, and movement.",
+      ],
+      [
+        "Join us for a fun and interactive experience for the whole family that promotes the joys of learning for all ages. Music & Movement is designed to accommodate a mix of ages and invites the entire family to participate in early literacy activities through songs, rhymes, finger plays, and movement activities. The program welcomes children of all ages and their parents or caregivers.",
+        "Children of all ages and their families or caregivers can build early literacy skills through songs, rhymes, fingerplays, and movement.",
+      ],
+      [
+        "How To Attend: Participants are encouraged to pre-register; however, drop-ins are also considered.",
+        "Advance registration is encouraged. Drop-ins are also considered.",
+      ],
+      [
+        "Come meet Santa and tell him your holiday wish, while picking up your Winter Reading books.",
+        "Meet Santa, tell him your holiday wish, and pick up your Winter Reading books.",
+      ],
+      ["learn about Hannukah and dreidels", "learn about Hanukkah and dreidels"],
     ],
     blurb: [
       [
@@ -3192,6 +3215,7 @@ const EDITS = {
     ],
     description: [
       PALO_ALTO_PHOTOGRAPHY_NAME_EDIT,
+      [": NOT Available", ": unavailable"],
       [
         "Join us for a monthly meetup designed for intermediate and advanced photographers hosted by Matthew TW Huang. Whether you're into portrait, landscape, or any other type of photography, all are welcome!",
         "Matthew TW Huang hosts this monthly meetup for intermediate and advanced photographers. Whether you shoot portraits, landscapes, or something else, you're welcome.",
