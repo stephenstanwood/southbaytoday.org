@@ -31,10 +31,10 @@ import {
   foodPhotoCacheKey,
   isAddressDerivedBusinessName,
   isVerifiedOpeningRecord,
+  localPlaceMatchesFoodItem,
   normalizeSouthBayAddress,
   placeMatchesFoodItem,
 } from "./lib/scc-food-openings.mjs";
-import { lookupVenuePhoto } from "../src/lib/south-bay/eventImages.mjs";
 
 loadEnvLocal();
 
@@ -42,6 +42,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT_PATH = join(__dirname, "..", "src", "data", "south-bay", "scc-food-openings.json");
 const PHOTO_CACHE_PATH = join(__dirname, "..", "src", "data", "south-bay", "scc-food-photo-cache.json");
 const IMAGE_CACHE_PATH = join(__dirname, "..", "src", "data", "south-bay", "scc-food-image-cache.json");
+const PLACES_PATH = join(__dirname, "..", "src", "data", "south-bay", "places.json");
 
 const API_BASE = "https://data.sccgov.org/resource/skd7-7ix3.json";
 const LOOKBACK_DAYS = 45;
@@ -917,7 +918,7 @@ Respond with a JSON object containing "blurbs": an array of objects with the exa
 
 // ── Google Places photoRef enrichment ────────────────────────────────────
 // Tile UI on /#food shows each opening as a square card with a real photo.
-// First try places.json (free; covers existing chains). Fall back to a live
+// First try a branch match in places.json. Fall back to a live
 // Places Text Search for new locations. Cache misses too — sub-second cost,
 // but no point hammering Google on items we know have no photo.
 function loadPhotoCache() {
@@ -930,8 +931,9 @@ function savePhotoCache(cache) {
   writeFileAtomic(PHOTO_CACHE_PATH, JSON.stringify(cache, null, 2) + "\n");
 }
 
-async function searchPlacesPhotoRef(name, address, cityId, apiKey) {
+async function searchPlacesPhotoRef(item, apiKey) {
   if (!apiKey) return null;
+  const { name, address, cityId } = item;
   const cityLabel = (cityId || "").replace(/-/g, " ");
   const query = address ? `${name} ${address} ${cityLabel}` : `${name} ${cityLabel}`;
   try {
@@ -950,7 +952,7 @@ async function searchPlacesPhotoRef(name, address, cityId, apiKey) {
     const place = data.places?.[0];
     // A wrong photo is worse than none (the tile falls back to an
     // illustration), so only trust a hit that is plainly this business.
-    if (!placeMatchesFoodItem({ name, address }, place)) return null;
+    if (!placeMatchesFoodItem(item, place)) return null;
     return place.photos?.[0]?.name || null;
   } catch (err) {
     console.warn(`  ⚠️  Places lookup failed for ${name}: ${err.message}`);
@@ -961,23 +963,34 @@ async function searchPlacesPhotoRef(name, address, cityId, apiKey) {
 async function enrichWithPhotos(items) {
   const apiKey = process.env.GOOGLE_PLACES_API_KEY;
   const cache = loadPhotoCache();
+  let localPlaces = [];
+  try {
+    const { places } = JSON.parse(readFileSync(PLACES_PATH, "utf8"));
+    if (Array.isArray(places)) localPlaces = places;
+  } catch (error) {
+    console.warn(`  Places directory unavailable: ${error.message}`);
+  }
+  const localPlacesById = new Map(localPlaces.map((place) => [place.id, place]));
   let venueHits = 0, cacheHits = 0, apiHits = 0;
 
   for (const item of items) {
-    // Tier 1: places.json by name (free, instant).
-    const venueRef = lookupVenuePhoto(item.name);
+    // Tier 1: a food place at the same address with the same business name.
+    const venueRef = localPlaces.find((place) => place.photoRef && localPlaceMatchesFoodItem(item, place))?.photoRef;
     if (venueRef) { item.photoRef = venueRef; venueHits++; continue; }
 
     // Tier 2: scc-food-photo-cache.json keyed by sourceId.
     const key = foodPhotoCacheKey(item);
     if (Object.prototype.hasOwnProperty.call(cache.byKey, key)) {
       const cached = cache.byKey[key];
-      if (cached) { item.photoRef = cached; cacheHits++; }
+      const cachedPlace = localPlacesById.get(cached?.split("/")[1]);
+      if (cachedPlace && !localPlaceMatchesFoodItem(item, cachedPlace)) {
+        cache.byKey[key] = null;
+      } else if (cached) { item.photoRef = cached; cacheHits++; }
       continue;
     }
 
     // Tier 3: live Google Places Text Search (paid, cached).
-    const ref = await searchPlacesPhotoRef(item.name, item.address, item.cityId, apiKey);
+    const ref = await searchPlacesPhotoRef(item, apiKey);
     cache.byKey[key] = ref;
     if (ref) { item.photoRef = ref; apiHits++; }
     await new Promise((r) => setTimeout(r, 250));

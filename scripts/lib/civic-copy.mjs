@@ -91,6 +91,12 @@ export function polishCivicCopy(text, { cityId } = {}) {
       .replace(/setting ["']time certain["'] slots for specific items/g, "scheduling specific items at set times")
       .replace("The agenda listed a joint session of San José's Rules and Open Government Committee and the Committee of the Whole, which sets what the City Council will take up at upcoming meetings.",
         "The agenda listed a joint session of San José's Rules and Open Government Committee and the Committee of the Whole to plan what the City Council would take up at upcoming meetings.")
+      // The memo for San José item ROGC 26-401 lists Mahan as mayor.
+      // https://sanjose.legistar.com/LegislationDetail.aspx?GUID=FB19D4A3-98DC-4079-885F-6304FD5A573B&ID=8319511
+      .replace(/(La Avenida Cultural District[^.!?]*?)Councilmembers Ortiz, Mahan, Campos, Tordillos, and Candelas/g, (original, prefix) =>
+        cityId === "san-jose"
+          ? `${prefix}Mayor Mahan and Councilmembers Ortiz, Campos, Tordillos, and Candelas`
+          : original)
       .replace("It asks city staff to draft a resolution establishing a cultural district along Alum Rock Avenue",
         "The proposal asks city staff to draft a resolution establishing a cultural district along Alum Rock Avenue")
       .replace(/ It also listed an agreement with a vendor whose name is cut off in the excerpt\./g,
@@ -193,12 +199,6 @@ export function polishCivicTopic(text, options) {
     }
     copy = copy.replace(/^(Council District 9 \(Foley\) and District 7 \(Doan\) each had an item seeking retroactive approval of a Senior Symposium and a bus visit to the Vietnam Traveling Memorial Wall, respectively, as council-sponsored events using city funds and donated materials and services)$/,
       "$1.");
-    // ROGC 26-401's memo names Mahan as mayor among the coauthors.
-    // https://sanjose.legistar.com/LegislationDetail.aspx?GUID=FB19D4A3-98DC-4079-885F-6304FD5A573B&ID=8319511
-    if (copy.includes("La Avenida Cultural District")) {
-      copy = copy.replace("Councilmembers Ortiz, Mahan, Campos, Tordillos, and Candelas",
-        "Mayor Mahan and Councilmembers Ortiz, Campos, Tordillos, and Candelas");
-    }
   }
   // Finish declarative topic sentences, leaving agenda-title fragments alone.
   // Never append punctuation to a URL or email address.

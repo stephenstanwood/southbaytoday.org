@@ -361,6 +361,12 @@ test("refreshed council summaries keep their reviewed agenda wording", () => {
   const reviewed = "The agenda listed a proposal to establish the La Avenida Cultural District, brought by Mayor Mahan and Councilmembers Ortiz, Campos, Tordillos, and Candelas.";
   assert.equal(polishCivicTopic(proposal, { cityId: "san-jose" }), reviewed);
   assert.equal(polishCivicTopic(reviewed, { cityId: "san-jose" }), reviewed);
+  const aroundTown = "The November 18 Rules and Open Government Committee agenda listed \"Establishment of the La Avenida Cultural District,\" an item attributed to Councilmembers Ortiz, Mahan, Campos, Tordillos, and Candelas.";
+  const corrected = aroundTown.replace("Councilmembers Ortiz, Mahan, Campos, Tordillos, and Candelas",
+    "Mayor Mahan and Councilmembers Ortiz, Campos, Tordillos, and Candelas");
+  assert.equal(polishCivicCopy(aroundTown, { cityId: "san-jose" }), corrected);
+  assert.equal(polishCivicCopy(corrected, { cityId: "san-jose" }), corrected);
+  assert.equal(polishCivicCopy(aroundTown, { cityId: "another-city" }), aroundTown);
 });
 
 test("civic modifiers keep numbers, identifiers, headline dates, and standalone terms exact", () => {

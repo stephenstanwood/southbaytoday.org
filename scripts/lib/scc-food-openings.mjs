@@ -119,24 +119,42 @@ function nameTokens(value) {
     .filter((word) => word.length > 2 && !GENERIC_NAME_WORDS.has(word));
 }
 
-function streetNumber(value) {
-  return /^\s*(\d+)[a-z]?\b/i.exec(String(value || ""))?.[1] ?? null;
+const STREET_DIRECTIONS = new Map([
+  ["north", "n"], ["south", "s"], ["east", "e"], ["west", "w"],
+]);
+
+function foodPhotoStreet(value) {
+  const [street] = normalizeSouthBayAddress(value).split(/,|\s+(?:#|ste\b|suite\b|unit\b|spc\b)/i, 1);
+  const tokens = words(street);
+  if (!/^\d+[a-z]?$/.test(tokens[0] ?? "") || tokens.length < 2) return null;
+  return tokens.map((token) => (
+    STREET_DIRECTIONS.get(token) ?? STREET_TYPE_FAMILIES.find((aliases) => aliases.includes(token))?.[0] ?? token
+  )).join(" ");
 }
 
-/**
- * Whether a Text Search hit can be trusted to picture this business: it must
- * be a food or drink place, and it must agree on the street number or share a
- * distinctive word of the name. A mall, office park or neighbor fails.
- */
-export function placeMatchesFoodItem(item, place) {
+/** A Places result must agree with the street if both sides have one. */
+export function placeMatchesFoodItem(item, place, { requireName = false } = {}) {
   if (!place) return false;
   const types = [place.primaryType, ...(place.types || [])].filter(Boolean);
   if (!types.some((type) => FOOD_PLACE_TYPES.has(type))) return false;
-  const itemNumber = streetNumber(item.address);
-  const placeNumber = streetNumber(place.formattedAddress);
-  if (itemNumber && placeNumber) return itemNumber === placeNumber;
+  const itemStreet = foodPhotoStreet(item.address);
+  const placeStreet = foodPhotoStreet(place.formattedAddress);
+  const sameStreet = Boolean(itemStreet && itemStreet === placeStreet);
+  if (itemStreet && placeStreet && !sameStreet) return false;
   const placeWords = new Set(nameTokens(place.displayName?.text ?? place.displayName));
-  return nameTokens(item.name).some((word) => placeWords.has(word));
+  const sharedName = nameTokens(item.name).some((word) => placeWords.has(word));
+  // A permit for a future opening can share an address with the current or
+  // previous tenant. Local directory photos also need both name and address.
+  if (requireName || item.status === "coming-soon") return sameStreet && sharedName;
+  return sameStreet || sharedName;
+}
+
+export function localPlaceMatchesFoodItem(item, place) {
+  return Boolean(place?.city && place.city === item.cityId && placeMatchesFoodItem(item, {
+    ...place,
+    formattedAddress: place.address,
+    displayName: place.name,
+  }, { requireName: true }));
 }
 
 export function foodPhotoCacheKey(item) {

@@ -7,6 +7,7 @@ import {
   discardConflictingFoodPhotos,
   isAddressDerivedBusinessName,
   isVerifiedOpeningRecord,
+  localPlaceMatchesFoodItem,
   normalizeSouthBayAddress,
   normalizeComingSoonDiscovery,
   placeMatchesFoodItem,
@@ -228,6 +229,47 @@ test("a Text Search hit pictures the business only when it is plainly that food 
     displayName: { text: "Cafe Kitchen" }, types: ["cafe"],
   }), false, "generic words alone never match");
   assert.equal(placeMatchesFoodItem(cafe, undefined), false);
+});
+
+test("food permit photos reject a different branch or an unrelated tenant", () => {
+  const permit = {
+    name: "Voyager Cafe at MerShops",
+    address: "303 Almaden Blvd",
+    cityId: "san-jose",
+    status: "coming-soon",
+  };
+  const possibleMatch = {
+    name: "Voyager Cafe at MerShops",
+    address: "303 Almaden Boulevard, San Jose, CA 95113, USA",
+    city: "san-jose",
+    types: ["cafe"],
+  };
+  assert.equal(localPlaceMatchesFoodItem(permit, possibleMatch), true);
+  assert.equal(localPlaceMatchesFoodItem(permit, {
+    ...possibleMatch,
+    name: "Voyager Craft Coffee",
+    address: "111 W St John St Suite 100, San Jose, CA 95113, USA",
+  }), false);
+  assert.equal(localPlaceMatchesFoodItem(permit, {
+    ...possibleMatch, address: "303 Park Ave, San Jose, CA 95110, USA",
+  }), false);
+  assert.equal(localPlaceMatchesFoodItem(permit, { ...possibleMatch, city: "santa-clara" }), false);
+  assert.equal(placeMatchesFoodItem(permit, {
+    displayName: { text: "Grace Deli & Cafe" },
+    formattedAddress: possibleMatch.address,
+    types: ["cafe"],
+  }), false);
+});
+
+test("published food permit photos from the local directory match the listed business and branch", () => {
+  const dataDir = new URL("../../src/data/south-bay/", import.meta.url);
+  const data = JSON.parse(readFileSync(new URL("scc-food-openings.json", dataDir), "utf8"));
+  const { places } = JSON.parse(readFileSync(new URL("places.json", dataDir), "utf8"));
+  const placesById = new Map(places.map((place) => [place.id, place]));
+  for (const item of [...data.opened, ...data.inspections, ...data.comingSoon]) {
+    const place = placesById.get(item.photoRef?.split("/")[1]);
+    if (place) assert.equal(localPlaceMatchesFoodItem(item, place), true, item.sourceId);
+  }
 });
 
 test("abbreviated sink and milkshake station filings remain equipment work", () => {
