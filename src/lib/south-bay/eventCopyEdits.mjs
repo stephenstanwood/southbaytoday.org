@@ -2196,6 +2196,10 @@ const EDITS = {
         "The library provides coloring sheets and pencils in Group Study Room B on the first Thursday of each month.",
       ],
       [
+        /^Coloring sheets and pencils are provided every Monday afternoon from (\d{1,2}:\d{2}(?: [AP]M)? to \d{1,2}:\d{2} [AP]M) in the lobby of Bascom Library\. Relax and explore your creativity with this great activity! All ages are welcome\. No registration required\./g,
+        "Color in the Bascom Library lobby on Mondays from $1. The library provides coloring sheets and pencils. All ages are welcome, and no registration is required.",
+      ],
+      [
         "How To Attend: Participants are encouraged to pre-register; however, drop-ins are also considered.",
         "Advance registration is encouraged. Drop-ins are also considered.",
       ],
@@ -2206,6 +2210,10 @@ const EDITS = {
       ["learn about Hannukah and dreidels", "learn about Hanukkah and dreidels"],
     ],
     blurb: [
+      [
+        "Grab provided coloring sheets and pencils and unwind in the Bascom Library lobby on Monday afternoons.",
+        "Color in the Bascom Library lobby on Monday afternoons. The library provides coloring sheets and pencils.",
+      ],
       [
         "Learn interview prep and networking tactics from an SJPL Business Librarian for your next job hunt.",
         "Get tips on interviewing and networking from an SJPL business librarian.",
