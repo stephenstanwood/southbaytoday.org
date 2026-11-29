@@ -720,7 +720,7 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
     tagline: "Humanoid robots for real warehouse and factory work, now mass-produced at its BotQ factory in San Jose. Raised $1B+ in a 2025 Series C at a $39B valuation, with backing from NVIDIA, Intel Capital, Qualcomm, and Salesforce. Its earlier Figure 02 robots finished an 11-month run at BMW's Spartanburg plant in late 2025, helping build more than 30,000 X3s.",
     color: "#18181B",
     url: "https://figure.ai",
-    employeesNote: "~400 employees",
+    employeesNote: "",
   },
   // 1X Technologies now lists San Carlos, in San Mateo County, as its base.
   // https://www.1x.tech/about
@@ -744,7 +744,9 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
     tagline: "Data security cloud — backup, ransomware recovery, and data observability. IPO'd April 2024. Growing fast as ransomware threats escalate.",
     color: "#00B4D8",
     url: "https://www.rubrik.com",
-    employeesNote: "~3,500 employees globally",
+    // FY 2026 Form 10-K, Human Capital.
+    // https://www.sec.gov/Archives/edgar/data/1943896/000194389626000013/rbrk-20260131.htm
+    employeesNote: "~3,797 full-time employees worldwide (Jan 2026)",
   },
   {
     id: "automation-anywhere",
@@ -768,7 +770,7 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
     tagline: "Data management and backup platform with AI search across your stored data. Cohesity combined with Veritas’ enterprise data protection business in December 2024.",
     color: "#00875A",
     url: "https://www.cohesity.com",
-    employeesNote: "~3,000 employees globally",
+    employeesNote: "5,000+ employees worldwide at the Dec 2024 merger",
   },
   {
     id: "eridu",
@@ -780,7 +782,7 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
     tagline: "Develops AI data center networking designed to use fewer switch tiers. Eridu emerged from stealth in March 2026 with more than $200M in total funding, including a new Series A.",
     color: "#0EA5E9",
     url: "https://eridu.ai",
-    employeesNote: "~100 employees",
+    employeesNote: "",
   },
   {
     id: "sunday-robotics",
@@ -788,10 +790,12 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
     city: "Mountain View",
     category: "robotics",
     stage: "startup",
-    tagline: "Building Memo, a household robot that does dishes, laundry, and tidying. Raised $165M Series B at $1.15B valuation in March 2026; beta launches late 2026 with 3,000+ people on the waitlist.",
+    tagline: "Building Memo, a household robot that does dishes, laundry, and tidying. Raised $165M in a March 2026 Series B at a $1.15B valuation and plans a late-2026 beta.",
     color: "#F59E0B",
     url: "https://www.sunday.ai",
-    employeesNote: "~70 employees (doubled in recent months)",
+    // Sunday's March announcement counts engineers and researchers.
+    // https://www.globenewswire.com/news-release/2026/03/12/3254877/0/en/sunday-raises-165m-to-launch-first-autonomous-robots-by-thanksgiving.html
+    employeesNote: "70+ engineers and researchers (Mar 2026)",
   },
   {
     id: "lyte",
@@ -933,7 +937,10 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
     tagline: "EV charging hardware, software, and network services from a company headquartered in Campbell, with stations across the South Bay.",
     color: "#0C4B1E",
     url: "https://www.chargepoint.com",
-    employeesNote: "~1,400 employees",
+    // FY 2026 Form 10-K and the July 2026 Form 10-Q's reorganization note.
+    // https://www.sec.gov/Archives/edgar/data/1777393/000177739326000013/chpt-20260131.htm
+    // https://www.sec.gov/Archives/edgar/data/1777393/000162828026060770/chpt-20260731.htm
+    employeesNote: "~1,440 employees worldwide in Jan 2026, before a reduction of about 146 positions in March.",
   },
   {
     id: "zscaler",
@@ -1007,7 +1014,7 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
     tagline: "Agentic AI cybersecurity platform bridging IT and OT security — autonomous threat detection and response at machine speed. $125M in March 2026.",
     color: "#EA580C",
     url: "https://www.kai.security/",
-    employeesNote: "~60 employees",
+    employeesNote: "",
   },
   {
     id: "rhoda-ai",
@@ -1018,7 +1025,7 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
     tagline: "Industrial robotics foundation model trained on internet-scale video, enabling factory and logistics robots to adapt in real-world conditions. $450M Series A, $1.7B valuation.",
     color: "#059669",
     url: "https://rhoda.ai",
-    employeesNote: "~80 employees",
+    employeesNote: "",
   },
   {
     id: "netflix",
