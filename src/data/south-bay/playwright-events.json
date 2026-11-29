@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generatedAt": "2026-11-29T07:01:40.606Z",
+    "generatedAt": "2026-11-29T11:09:56.421Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
     "eventCount": 193,
@@ -14,14 +14,14 @@
       "ICA San José (3)",
       "Mountain Winery (1)",
       "Children's Discovery Museum (5)",
-      "Guadalupe River Park Conservancy (3)",
+      "Guadalupe River Park Conservancy (1)",
       "Santana Row (6)",
       "City of Cupertino (39)",
       "Opera San José (6)",
       "TheatreWorks Silicon Valley (65)",
       "Levi's Stadium (2)",
       "SAP Center (12)",
-      "The Tech Interactive (16)",
+      "The Tech Interactive (18)",
       "Books Inc (8)",
       "San Jose Museum of Art (1)",
       "Peninsula Open Space Trust (2)"
@@ -187,8 +187,8 @@
         "id": "guadalupe-river-park",
         "label": "Guadalupe River Park",
         "status": "ok",
-        "count": 3,
-        "liveCount": 3,
+        "count": 1,
+        "liveCount": 1,
         "error": null,
         "sources": [
           "Guadalupe River Park Conservancy"
@@ -273,8 +273,8 @@
         "id": "the-tech-upcoming",
         "label": "The Tech Upcoming",
         "status": "ok",
-        "count": 16,
-        "liveCount": 16,
+        "count": 18,
+        "liveCount": 18,
         "error": null,
         "sources": [
           "The Tech Interactive"
@@ -751,10 +751,10 @@
       "kidFriendly": false
     },
     {
-      "id": "3aac34acf56d",
+      "id": "2fc79ff93502",
       "title": "Queer American Memorials at the ICA",
-      "date": "2026-11-28",
-      "displayDate": "Sat, Nov 28",
+      "date": "2026-11-29",
+      "displayDate": "Sun, Nov 29",
       "time": null,
       "endTime": null,
       "ongoing": true,
@@ -771,10 +771,10 @@
       "kidFriendly": false
     },
     {
-      "id": "df2dfb3b3f3a",
+      "id": "87b51ea400df",
       "title": "Greg Ito: To Give and Take",
-      "date": "2026-11-28",
-      "displayDate": "Sat, Nov 28",
+      "date": "2026-11-29",
+      "displayDate": "Sun, Nov 29",
       "time": null,
       "endTime": null,
       "ongoing": true,
@@ -830,8 +830,8 @@
     {
       "id": "3b8344153fb5",
       "title": "Iceless Skating Rink",
-      "date": "2026-11-28",
-      "displayDate": "Sat, Nov 28",
+      "date": "2026-11-29",
+      "displayDate": "Sun, Nov 29",
       "time": null,
       "endTime": null,
       "ongoing": true,
@@ -849,10 +849,10 @@
       "kidFriendly": true
     },
     {
-      "id": "f2b0b4baf196",
+      "id": "736c4d75efd0",
       "title": "Toddler Storytime",
-      "date": "2026-11-28",
-      "displayDate": "Sat, Nov 28",
+      "date": "2026-11-29",
+      "displayDate": "Sun, Nov 29",
       "time": "11:30 am",
       "endTime": null,
       "venue": "Children's Discovery Museum",
@@ -917,52 +917,6 @@
       "kidFriendly": true
     },
     {
-      "id": "94b3de5fed7c",
-      "title": "Neighborhood Hands Bi-monthly Cleanup",
-      "date": "2026-11-28",
-      "displayDate": "Sat, Nov 28",
-      "time": "7:45 AM",
-      "endTime": "10:30 AM",
-      "venue": "Guadalupe Gardens",
-      "address": "37.341241, -121.905470",
-      "city": "san-jose",
-      "category": "outdoor",
-      "cost": null,
-      "description": "Our pilot program meets every other Saturday at 7:45 A.M. in Guadalupe Gardens just north of the Spring St. cul de sac off Coleman Avenue across from Target. (Google Maps directions here; see red pin on map below.) If the weather is good, we clean the park until approximately 9:15 A.M., unhoused neighbors receive stipends, then everyone enjoys a vibrant and growing community resource fair until ~10:30 A.M.",
-      "url": "https://grpg.org/calendar/events/",
-      "source": "Guadalupe River Park Conservancy",
-      "kidFriendly": false,
-      "occurrenceEvidence": {
-        "kind": "first-party-occurrence-page",
-        "sourceUrl": "https://grpg.org/calendar/events/",
-        "date": "2026-11-28"
-      }
-    },
-    {
-      "id": "fc11ad3b983b",
-      "title": "Volunteer in the Heritage Rose Garden!",
-      "date": "2026-11-28",
-      "displayDate": "Sat, Nov 28",
-      "time": "8:30 AM",
-      "endTime": "11:30 AM",
-      "venue": "Rose Garden Shed",
-      "address": "",
-      "city": "san-jose",
-      "registration": "required",
-      "category": "outdoor",
-      "cost": null,
-      "description": "Help us revitalize the largest public rose collection in the Western Hemisphere! Tasks include weeding, deadheading/pruning, and seasonal planting. We suggest bringing: - A full water bottle - Thick work gloves Chaperones are required for those age 15 and younger. School groups or corporate teams must contact the Volunteer Coordinator at volunteer@grpg.org to schedule events. Register HERE Please note this event may cancel in the case of inclement weather. Restrooms are available at the Rotary PlayGarden starting at 10AM. We highly recommend using the restrooms prior to volunteering. Address for Parking: 438 Coleman Ave. Jose, CA 95110 Meeting Location: Rose Garden Shed (Refer to registration form for map) Time: 8:30 AM - 11:30 AM Recurring Dates: Every Saturday",
-      "attendanceNote": "Advance registration is required through Guadalupe River Park Conservancy. Meet at Rose Garden Shed; see the organizer's registration form for the meeting map. Chaperones are required for those age 15 and younger.",
-      "url": "https://grpg.org/calendar/events/",
-      "source": "Guadalupe River Park Conservancy",
-      "kidFriendly": false,
-      "occurrenceEvidence": {
-        "kind": "first-party-occurrence-page",
-        "sourceUrl": "https://grpg.org/calendar/events/",
-        "date": "2026-11-28"
-      }
-    },
-    {
       "id": "aabb2aa2dbba",
       "title": "GRPC x YogaSix - Sunday Yoga in the River Park",
       "date": "2026-11-29",
@@ -1004,7 +958,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-01",
-        "checkedAt": "2026-11-29T07:00:34.538Z"
+        "checkedAt": "2026-11-29T11:08:49.007Z"
       }
     },
     {
@@ -1027,7 +981,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-08",
-        "checkedAt": "2026-11-29T07:00:34.539Z"
+        "checkedAt": "2026-11-29T11:08:49.007Z"
       }
     },
     {
@@ -1050,7 +1004,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-15",
-        "checkedAt": "2026-11-29T07:00:34.539Z"
+        "checkedAt": "2026-11-29T11:08:49.007Z"
       }
     },
     {
@@ -1073,7 +1027,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-01",
-        "checkedAt": "2026-11-29T07:00:34.540Z"
+        "checkedAt": "2026-11-29T11:08:49.009Z"
       }
     },
     {
@@ -1096,7 +1050,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-11-29T07:00:34.542Z"
+        "checkedAt": "2026-11-29T11:08:49.012Z"
       }
     },
     {
@@ -1119,7 +1073,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-13",
-        "checkedAt": "2026-11-29T07:00:34.542Z"
+        "checkedAt": "2026-11-29T11:08:49.013Z"
       }
     },
     {
@@ -1170,23 +1124,6 @@
       "cost": null,
       "description": "You and your family are invited to a festive breakfast celebration with Santa! Enjoy delicious North Pole pancakes prepared by Santa’s elves, take photos with Santa, and explore a holiday workshop filled with crafts and activities for children. Three seatings: 8:30 a.m., 9:30 a.m., 10:30 a.m. Register Registration opens in late July. For more information, please visit the Breakfast with Santa event page.",
       "url": "https://www.cupertino.gov/Parks-Recreation/Events/Breakfast-with-Santa/Breakfast-with-Santa-Event",
-      "source": "City of Cupertino",
-      "kidFriendly": true
-    },
-    {
-      "id": "1330abdeba6b",
-      "title": "Environmental Education Center Open House",
-      "date": "2026-11-28",
-      "displayDate": "Sat, Nov 28",
-      "time": "11:00 AM",
-      "endTime": "03:00 PM",
-      "venue": "McClellan Ranch Preserve",
-      "address": "McClellan Ranch Preserve, 22221 McClellan Road, 95014, View Map",
-      "city": "cupertino",
-      "category": "family",
-      "cost": "free",
-      "description": "Drop by the Environmental Education Center (EEC) at McClellan Ranch Preserve every Saturday from 11 a.m. to 3 p.m. for family fun and discovery. Meet the City's animal ambassadors, explore local wildlife, engage with preserve staff and park rangers, and enjoy hands-on activities that bring nature to life.",
-      "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Environmental-Education-Center-Open-House",
       "source": "City of Cupertino",
       "kidFriendly": true
     },
@@ -1246,6 +1183,23 @@
       "title": "Environmental Education Center Open House",
       "date": "2027-01-09",
       "displayDate": "Sat, Jan 9",
+      "time": "11:00 AM",
+      "endTime": "03:00 PM",
+      "venue": "McClellan Ranch Preserve",
+      "address": "McClellan Ranch Preserve, 22221 McClellan Road, 95014, View Map",
+      "city": "cupertino",
+      "category": "family",
+      "cost": "free",
+      "description": "Drop by the Environmental Education Center (EEC) at McClellan Ranch Preserve every Saturday from 11 a.m. to 3 p.m. for family fun and discovery. Meet the City's animal ambassadors, explore local wildlife, engage with preserve staff and park rangers, and enjoy hands-on activities that bring nature to life.",
+      "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Environmental-Education-Center-Open-House",
+      "source": "City of Cupertino",
+      "kidFriendly": true
+    },
+    {
+      "id": "ecb3a06cf136",
+      "title": "Environmental Education Center Open House",
+      "date": "2027-01-16",
+      "displayDate": "Sat, Jan 16",
       "time": "11:00 AM",
       "endTime": "03:00 PM",
       "venue": "McClellan Ranch Preserve",
@@ -1388,23 +1342,6 @@
       "kidFriendly": true
     },
     {
-      "id": "46499ae29bb7",
-      "title": "Baer Blacksmith Shop Demonstrations",
-      "date": "2026-11-28",
-      "displayDate": "Sat, Nov 28",
-      "time": "11:00 AM",
-      "endTime": "03:00 PM",
-      "venue": "McClellan Ranch Preserve",
-      "address": "McClellan Ranch Preserve, 22221 McClellan Road, 95014, View Map",
-      "city": "cupertino",
-      "category": "family",
-      "cost": "free",
-      "description": "Community members are invited to visit the Baer Blacksmith Shop from 11 a.m. to 3 p.m. and learn about early Cupertino history, the craft of blacksmithing, and learn from our experienced blacksmith, who will be firing the forge to give demonstrations.",
-      "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Baer-Blacksmith-Shop-Demonstrations",
-      "source": "City of Cupertino",
-      "kidFriendly": true
-    },
-    {
       "id": "67eed7ae1ff2",
       "title": "Baer Blacksmith Shop Demonstrations",
       "date": "2026-12-26",
@@ -1460,6 +1397,23 @@
       "title": "Baer Blacksmith Shop Demonstrations",
       "date": "2027-03-27",
       "displayDate": "Sat, Mar 27",
+      "time": "11:00 AM",
+      "endTime": "03:00 PM",
+      "venue": "McClellan Ranch Preserve",
+      "address": "McClellan Ranch Preserve, 22221 McClellan Road, 95014, View Map",
+      "city": "cupertino",
+      "category": "family",
+      "cost": "free",
+      "description": "Community members are invited to visit the Baer Blacksmith Shop from 11 a.m. to 3 p.m. and learn about early Cupertino history, the craft of blacksmithing, and learn from our experienced blacksmith, who will be firing the forge to give demonstrations.",
+      "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Baer-Blacksmith-Shop-Demonstrations",
+      "source": "City of Cupertino",
+      "kidFriendly": true
+    },
+    {
+      "id": "77b14e8d4ab1",
+      "title": "Baer Blacksmith Shop Demonstrations",
+      "date": "2027-04-17",
+      "displayDate": "Sat, Apr 17",
       "time": "11:00 AM",
       "endTime": "03:00 PM",
       "venue": "McClellan Ranch Preserve",
@@ -1807,7 +1761,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "FIDDLER ON THE ROOF Tradition meets revolution in Opera San Jose's new production of Fiddler on the Roof. In a vibrant Jewish shtetl on the eve of upheaval, Tevye, the enduring dairyman, grapples with his daughters' dreams of love while clinging to the customs that provide his world's structural integrity. In one of America's most […]",
+      "description": "FIDDLER ON THE ROOF Tradition meets revolution in Opera San Jose's new production of Fiddler on the Roof. In a vibrant Jewish shtetl on the eve of upheaval, Tevye, the […]",
       "url": "https://www.operasj.org/event/fiddler-on-the-roof-5",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1875,7 +1829,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
       "url": "https://www.operasj.org/event/doctor-atomic-7",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1892,7 +1846,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
       "url": "https://www.operasj.org/event/doctor-atomic-3",
       "source": "Opera San José",
       "kidFriendly": false
@@ -3057,7 +3011,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost",
         "date": "2026-12-05",
         "time": "4:00 PM",
-        "checkedAt": "2026-11-29T07:01:12.002Z"
+        "checkedAt": "2026-11-29T11:09:36.192Z"
       }
     },
     {
@@ -3098,7 +3052,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-26",
         "date": "2026-12-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-11-29T07:01:12.002Z"
+        "checkedAt": "2026-11-29T11:09:36.192Z"
       }
     },
     {
@@ -3122,7 +3076,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-1",
         "date": "2026-12-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-11-29T07:01:12.002Z"
+        "checkedAt": "2026-11-29T11:09:36.193Z"
       }
     },
     {
@@ -3146,7 +3100,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-27",
         "date": "2026-12-11",
         "time": "7:00 PM",
-        "checkedAt": "2026-11-29T07:01:12.003Z"
+        "checkedAt": "2026-11-29T11:09:36.193Z"
       }
     },
     {
@@ -3170,7 +3124,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-28",
         "date": "2026-12-14",
         "time": "7:00 PM",
-        "checkedAt": "2026-11-29T07:01:12.004Z"
+        "checkedAt": "2026-11-29T11:09:36.196Z"
       }
     },
     {
@@ -3194,7 +3148,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/wang-leehom",
         "date": "2026-12-19",
         "time": "8:00 PM",
-        "checkedAt": "2026-11-29T07:01:12.004Z"
+        "checkedAt": "2026-11-29T11:09:36.196Z"
       }
     },
     {
@@ -3218,7 +3172,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-29",
         "date": "2026-12-26",
         "time": "7:00 PM",
-        "checkedAt": "2026-11-29T07:01:12.004Z"
+        "checkedAt": "2026-11-29T11:09:36.196Z"
       }
     },
     {
@@ -3242,7 +3196,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
         "date": "2026-12-27",
         "time": "1:00 PM",
-        "checkedAt": "2026-11-29T07:01:12.004Z"
+        "checkedAt": "2026-11-29T11:09:36.196Z"
       }
     },
     {
@@ -3266,7 +3220,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-11-29T07:01:12.004Z"
+        "checkedAt": "2026-11-29T11:09:36.196Z"
       }
     },
     {
@@ -3290,7 +3244,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-11-29T07:01:12.004Z"
+        "checkedAt": "2026-11-29T11:09:36.196Z"
       }
     },
     {
@@ -3314,7 +3268,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-11-29T07:01:12.004Z"
+        "checkedAt": "2026-11-29T11:09:36.196Z"
       }
     },
     {
@@ -3655,49 +3609,95 @@
       }
     },
     {
-      "id": "ea42c37c66db",
-      "title": "Hunger Games: Sunrise on the Reaping",
-      "date": "2026-11-29",
-      "displayDate": "Sun, Nov 29",
-      "time": "5:30PM",
+      "id": "8a7d1ed9869c",
+      "title": "Polar Play Days",
+      "date": "2026-12-05",
+      "displayDate": "Sat, Dec 5",
+      "time": "10:00AM",
       "endTime": null,
       "venue": "The Tech Interactive",
       "address": "201 S Market St, San Jose, CA 95113",
       "city": "san-jose",
-      "category": "community",
+      "category": "arts",
       "cost": "paid",
-      "description": "Return to Panem for the 50th Hunger Games! In “The Hunger Games: Sunrise on the Reaping,” young Haymitch Abernathy faces a deadly fight for survival as the Capitol doubles the number of tributes. Experience the action, suspense, and rebellion on the largest dome screen in the Bay Area in our IMAX® Dome Theater, featuring stunning visuals and powerful sound.",
-      "url": "https://tickets.thetech.org/events/01a0f8a9-e4e2-59f2-90c5-8daebe40da6e",
+      "description": "Join us for the return of Polar Play Days at The Tech Interactive, where we’re ready to chill out and have some STEM-tastic fun! Get ready to slip and slide your way into the coolest winter event around.",
+      "url": "https://tickets.thetech.org/events/f4a8a127-14ee-4150-ca58-24df1287e87c",
       "source": "The Tech Interactive",
       "kidFriendly": true,
       "occurrenceEvidence": {
         "kind": "first-party-occurrence-page",
         "sourceUrl": "https://www.thetech.org/explore/upcoming-events/",
-        "date": "2026-11-29",
-        "time": "5:30 PM"
+        "date": "2026-12-05",
+        "time": "10:00 AM"
       }
     },
     {
-      "id": "317f80ca6c39",
-      "title": "Hunger Games: Sunrise on the Reaping",
-      "date": "2026-11-29",
-      "displayDate": "Sun, Nov 29",
-      "time": "8:15PM",
+      "id": "a0f6e8e1e7ec",
+      "title": "Member-Only Hour",
+      "date": "2026-12-06",
+      "displayDate": "Sun, Dec 6",
+      "time": "10:00AM",
       "endTime": null,
       "venue": "The Tech Interactive",
       "address": "201 S Market St, San Jose, CA 95113",
       "city": "san-jose",
       "category": "community",
       "cost": "paid",
-      "description": "Return to Panem for the 50th Hunger Games! In “The Hunger Games: Sunrise on the Reaping,” young Haymitch Abernathy faces a deadly fight for survival as the Capitol doubles the number of tributes. Experience the action, suspense, and rebellion on the largest dome screen in the Bay Area in our IMAX® Dome Theater, featuring stunning visuals and powerful sound.",
-      "url": "https://tickets.thetech.org/events/01a0f8a9-e4e2-59f2-90c5-8daebe40da6e",
+      "description": "",
+      "url": "https://www.thetech.org/visit/daily-schedule/",
       "source": "The Tech Interactive",
       "kidFriendly": true,
       "occurrenceEvidence": {
         "kind": "first-party-occurrence-page",
         "sourceUrl": "https://www.thetech.org/explore/upcoming-events/",
-        "date": "2026-11-29",
-        "time": "8:15 PM"
+        "date": "2026-12-06",
+        "time": "10:00 AM"
+      }
+    },
+    {
+      "id": "bbd181e81508",
+      "title": "Mini Member Holiday Party",
+      "date": "2026-12-06",
+      "displayDate": "Sun, Dec 6",
+      "time": "10:00AM",
+      "endTime": null,
+      "venue": "The Tech Interactive",
+      "address": "201 S Market St, San Jose, CA 95113",
+      "city": "san-jose",
+      "category": "community",
+      "cost": "paid",
+      "description": "Get excited for a mini-party of awesome crafts and tasty snacks… because we’re excited to treat you! The Mini Member Holiday Party will feature a members-only Cookie Cutters workshop in an exclusive Members’ Lounge, plus snacks, drinks, and surprise bonus activities… all in a winter wonderland of refreshments and relaxation. See you there!",
+      "url": "https://tickets.thetech.org/events/01a183c5-8cb3-f7bb-f423-48c4449a9667?tg=01a183c5-8cba-f7f0-cf6e-3b66897ee577",
+      "source": "The Tech Interactive",
+      "kidFriendly": true,
+      "occurrenceEvidence": {
+        "kind": "first-party-occurrence-page",
+        "sourceUrl": "https://www.thetech.org/explore/upcoming-events/",
+        "date": "2026-12-06",
+        "time": "10:00 AM"
+      }
+    },
+    {
+      "id": "83a4803c84f1",
+      "title": "Polar Play Days",
+      "date": "2026-12-06",
+      "displayDate": "Sun, Dec 6",
+      "time": "11:00AM",
+      "endTime": null,
+      "venue": "The Tech Interactive",
+      "address": "201 S Market St, San Jose, CA 95113",
+      "city": "san-jose",
+      "category": "arts",
+      "cost": "paid",
+      "description": "Join us for the return of Polar Play Days at The Tech Interactive, where we’re ready to chill out and have some STEM-tastic fun! Get ready to slip and slide your way into the coolest winter event around.",
+      "url": "https://tickets.thetech.org/events/f4a8a127-14ee-4150-ca58-24df1287e87c",
+      "source": "The Tech Interactive",
+      "kidFriendly": true,
+      "occurrenceEvidence": {
+        "kind": "first-party-occurrence-page",
+        "sourceUrl": "https://www.thetech.org/explore/upcoming-events/",
+        "date": "2026-12-06",
+        "time": "11:00 AM"
       }
     },
     {
