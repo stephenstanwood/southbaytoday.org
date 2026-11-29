@@ -497,6 +497,26 @@ test("refreshed Santa Clara planning briefs keep the project sizes and permit la
   }
 });
 
+test("refreshed civic briefs distinguish proposals from completed work and retain permit details", () => {
+  const santaClara = { cityId: "santa-clara" };
+  const parkingHeadline = "69-stall surface parking lot proposed on demolished site at 2740 Scott Boulevard";
+  const parkingCopy = "It also listed architectural review to completely demolish the existing vacant structures and a minor use permit for offsite parking.";
+  const mapCopy = "The November 18 Planning Commission agenda listed action on a vesting tentative subdivision map for condominium purposes. It covers 14 townhomes and a duplex building with commercial space.";
+  const permitCopy = "The feed lists 2 permits at 1145 Littlejohn Way: a single-family rebuild and addition (permit valuation $788,232, issued Nov. 24) and an attached JADU (permit valuation $87,689, issued Nov. 25). A rebuild paired with an added junior accessory unit on the same lot is the kind of combination a neighbor might notice.";
+  const sanJose = { cityId: "san-jose" };
+
+  assert.equal(polishCivicModifiers(parkingHeadline, santaClara),
+    "69-stall surface parking lot proposed at 2740 Scott Boulevard");
+  assert.equal(polishCivicCopy(parkingCopy, santaClara),
+    "It also listed an architectural review to allow complete demolition of the existing vacant structures and a minor use permit for off-site parking.");
+  assert.equal(polishCivicCopy(mapCopy, santaClara),
+    "The November 18 Planning Commission agenda listed consideration of a vesting tentative subdivision map for condominiums. The map covers 14 townhomes and a duplex building with commercial space.");
+  const reviewed = polishCivicCopy(permitCopy, sanJose);
+  assert.equal(reviewed,
+    "The feed lists two permits at 1145 Littlejohn Way. The Nov. 24 permit covers a single-family home rebuild and addition at a declared valuation of $788,232. The Nov. 25 permit covers an attached junior accessory dwelling unit at a declared valuation of $87,689.");
+  assert.equal(polishCivicCopy(reviewed, sanJose), reviewed);
+});
+
 test("refreshed council topics keep the reviewed parallel wording and preserve amounts", () => {
   const cases = [
     [

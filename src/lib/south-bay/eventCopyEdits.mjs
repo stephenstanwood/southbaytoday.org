@@ -2089,6 +2089,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Practice speaking, listening, reading, writing, vocabulary, and grammar in a free, beginning-level non-credit ESL reading and writing course at Edenvale Library.",
+        "Beginning English learners can practice reading, writing, speaking, and listening in this free, noncredit class at Edenvale Library. The class also covers vocabulary and grammar.",
+      ],
+      [
         "Sing songs, hear stories, and do rhymes, fingerplays, and movement activities with your whole family at a storytime for mixed ages.",
         "Bring the whole family to storytime for songs, stories, rhymes, fingerplays, and movement. Children of all ages are welcome.",
       ],
@@ -2530,6 +2534,18 @@ const EDITS = {
       [
         "Monday, Tuesday, Wednesday and Thursday from 4 p.m. - 5:30 p.m.",
         "Monday, Tuesday, Wednesday and Thursday from 4 p.m. to 5:30 p.m.",
+      ],
+      [
+        "Tutors are available to help with homework on Monday, Tuesday, Wednesday and Thursday from ",
+        "Tutors offer homework help Monday through Thursday from ",
+      ],
+      [
+        "Right now the game is full, but we will occasionally have openings for new players.",
+        "The game is currently full, but spots for new players occasionally open up.",
+      ],
+      [
+        "on the third Wednesday morning at 11 AM, and the third Thursday evening at 7 PM.",
+        "on the third Wednesday at 11 AM and the third Thursday at 7 PM.",
       ],
       [
         "on Wednesday and Thursday from 3:30 p.m. - 4:30 p.m.",
@@ -2991,6 +3007,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Watch the teen Dungeons and Dragons game at Los Altos Library; player seats are currently full.",
+        "Teens can drop in to watch the Dungeons and Dragons game at Los Altos Library. All player spots are currently filled.",
+      ],
       [
         "Make eco friendly wrapping paper with paper, paint, and pens at Crafter Dark, and come ready to get a little messy.",
         "Use paper, paint, and pens to make eco-friendly wrapping paper at Crafter Dark. Come ready to get a little messy.",
@@ -3714,6 +3734,18 @@ const EDITS = {
       [/\. DO NOT…$/g, "."],
     ],
     blurb: [
+      [
+        "See Jiaoying Summers perform at San Jose Improv in an arts listing with a show on each date of this run.",
+        "Jiaoying Summers performs at San Jose Improv on each date of her run.",
+      ],
+      [
+        "Watch Jiaoying Summers take the stage at San Jose Improv, one of two dates she is booked at the venue.",
+        "See Jiaoying Summers at San Jose Improv during her two-day run.",
+      ],
+      [
+        "Go see Jiaoying Summers at San Jose Improv, where she appears on both dates of this two-day run.",
+        "See Jiaoying Summers at San Jose Improv during her two-day run.",
+      ],
       [
         "Catch the San Jose Improv open mic on a Wednesday evening; it usually runs the second Wednesday, so check the website first.",
         "Catch the San Jose Improv open mic, usually held on the second Wednesday evening of the month. Check the venue's website to confirm the date.",

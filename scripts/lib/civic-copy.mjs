@@ -37,6 +37,12 @@ export function polishCivicModifiers(text, { cityId } = {}) {
         "543 apartments proposed on Humboldt Court in Moffett Park, including 187 affordable units")
       .replace("Cupertino council closed session listed two lawsuits against the city",
         "Cupertino council agenda lists closed session on two lawsuits against the city")
+      .replace("Council closed session listed two lawsuits against Cupertino, including YIMBY suit",
+        "Cupertino council agenda lists a closed session on two lawsuits against the city, including a YIMBY suit")
+      .replace("69-stall surface parking lot proposed on demolished site at 2740 Scott Boulevard",
+        "69-stall surface parking lot proposed at 2740 Scott Boulevard")
+      .replace("Rebuild and addition plus attached JADU permitted at 1145 Littlejohn Way",
+        "Home rebuild, addition and attached junior accessory unit permitted at 1145 Littlejohn Way")
     : text;
 }
 
@@ -116,8 +122,13 @@ export function polishCivicCopy(text, { cityId } = {}) {
         "The project would also reconfigure the existing nine-hole golf course and dedicate land for a public park. An Environmental Impact Report was prepared for the project.")
       .replace(/of a ([\d,]+)-square-foot first-floor and ([\d,]+)-square-foot second-floor addition to a single-story home at (\d+ Rita Court), on a ([\d,]+)-square-foot lot\./g,
         "of an addition at $3. The proposal calls for adding $1 square feet on the first floor and $2 square feet on a new second floor. The existing single-story home sits on a $4-square-foot lot.")
-      .replace(/It also covered architectural review to (?:demolish the existing vacant structures completely,|completely demolish the existing vacant structures) and a minor use permit for offsite parking\./g,
+      .replace(/It also (?:covered|listed) architectural review to (?:demolish the existing vacant structures completely,|completely demolish the existing vacant structures) and a minor use permit for offsite parking\./g,
         "It also listed an architectural review to allow complete demolition of the existing vacant structures and a minor use permit for off-site parking.")
+      .replace("listed action on a vesting tentative subdivision map for condominium purposes. It covers",
+        "listed consideration of a vesting tentative subdivision map for condominiums. The map covers")
+      .replace("The feed lists 2 permits at 1145 Littlejohn Way: a single-family rebuild and addition (permit valuation $788,232, issued Nov. 24) and an attached JADU (permit valuation $87,689, issued Nov. 25).",
+        "The feed lists two permits at 1145 Littlejohn Way. The Nov. 24 permit covers a single-family home rebuild and addition at a declared valuation of $788,232. The Nov. 25 permit covers an attached junior accessory dwelling unit at a declared valuation of $87,689.")
+      .replace(" A rebuild paired with an added junior accessory unit on the same lot is the kind of combination a neighbor might notice.", "")
       .replace("It also listed updates to Council Policy 030, on adding an item to the agenda, which had been deferred from June 1.",
         "It also listed updates to Council Policy 030, which governs how items are added to the agenda. Consideration of those updates had been deferred from June 1.")
       .replace("a 590-unit residential and 15,000 square-foot commercial mixed-use project at 2610 El Camino Real, which falls under SB 330.",
