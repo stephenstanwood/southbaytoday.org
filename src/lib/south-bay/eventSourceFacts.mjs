@@ -12,6 +12,9 @@ const MITCHELL_PARK_STUDY_COPY = [[
   (_match, punctuation) => `Wednesday, December 9: Confirm the start time with Mitchell Park Library${punctuation || "."}`,
 ]];
 
+const RINCONADA_STUDY_END = /\bWednesday,\s+December 9:\s*4:00(?:\s*PM)?\s*[-–]\s*8:55\s*PM\b/i;
+const RINCONADA_STUDY_COPY = [[RINCONADA_STUDY_END, "Wednesday, December 9: 4:00 PM (confirm the end time with Rinconada Library)"]];
+
 const PANAMA_DECEPTION_REMINDER = /\s*\bRegistration is not required, but (?:registering )?means you will receive a reminder email the day before\.?/i;
 const TURKEY_TROT_RACE_INFO = "https://www.svturkeytrot.com/general-race-info/";
 
@@ -8142,6 +8145,66 @@ const CORRECTIONS = [
     },
     appendAttendanceNote: "The library's booking panel requires registration. The description recommends it to reserve a spot. Check with Seven Trees Library before dropping in.",
   },
+  // These December 3 signup panels conflict with the libraries' own descriptions.
+  // https://sjpl.bibliocommons.com/v2/events/6a02181d43b41b3d0065b7ee
+  // https://sjpl.bibliocommons.com/v2/events/68df10f9023ff328007ce8dd
+  {
+    date: "2026-12-03",
+    matches: event => /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/6a02181d43b41b3d0065b7ee\/?$/.test(event.url || "")
+      && event.time === "10:00 AM" && /\bfrom 10:30[-–]11:30 a\.m\./i.test(event.description || "")
+      && event.registration === REGISTRATION_REQUIRED && /\bNo registration required\./i.test(event.description || ""),
+    facts: { registration: null, registrationClosesBy: null, attendanceStatus: "needs-confirmation" },
+    copyReplacements: [
+      [/\s+from 10:30[-–]11:30 a\.m\.(?= in Group Study Room B)/i, ""],
+      [/\s*\bNo registration required\./gi, ""],
+    ],
+    appendAttendanceNote: "The calendar lists a 10 AM start. The description says 10:30 AM and says signup is optional. The booking panel requires registration. Confirm the start time and signup with Cambrian Library.",
+  },
+  {
+    date: "2026-12-03",
+    matches: event => /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/68df10f9023ff328007ce8dd\/?$/.test(event.url || "")
+      && event.registration === REGISTRATION_REQUIRED
+      && /\bdrop-ins(?: are)? also considered\b/i.test(event.description || ""),
+    facts: { registration: null, registrationClosesBy: null, attendanceStatus: "needs-confirmation" },
+    appendAttendanceNote: "The booking panel requires registration. The description says the library may consider drop-ins. Confirm walk-in availability with Willow Glen Library.",
+  },
+  // Stanford's exact event page lists free admission and the organizer's
+  // linked registration page asks guests to sign up.
+  // https://luma.com/0t3yacc7
+  {
+    date: "2026-12-01",
+    url: "https://events.stanford.edu/event/big-earth-hackathon-project-expo",
+    facts: { cost: "free", registration: REGISTRATION_REQUIRED },
+    appendAttendanceNote: "Register through Stanford's event page.",
+  },
+  // Only the December 9 occurrence has conflicting end times. Its stale
+  // time also appears in the other four Rinconada descriptions.
+  // https://paloalto.bibliocommons.com/v2/events/6b0c72b0c3c08a0033684e7c
+  ...[
+    ["07", "6b0c72586c2ff6003a1165fe"],
+    ["09", "6b0c72b0c3c08a0033684e7c"],
+    ["11", "6b0c737c7716d90049f0fd25"],
+    ["12", "6b0c73c6d1d542002cca12ba"],
+    ["13", "6b0c74156c2ff6003a1166d2"],
+  ].map(([day, id]) => ({
+    date: `2026-12-${day}`,
+    matches: event => [`https://paloalto.bibliocommons.com/events/${id}`, `https://paloalto.bibliocommons.com/v2/events/${id}`].includes(event.url)
+      && RINCONADA_STUDY_END.test(event.description || "")
+      && (day !== "09" || event.endTime === "5:45 PM"),
+    ...(day === "09" ? {
+      facts: { endTime: null, attendanceStatus: "needs-confirmation" },
+      appendAttendanceNote: "The calendar gives a 5:45 PM end time. The description gives 8:55 PM. Confirm the end time with Rinconada Library.",
+    } : {}),
+    copyReplacements: RINCONADA_STUDY_COPY,
+  })),
+  // The venue advertises $37.17 for these two late shows. TicketWeb checkout
+  // pricing could not be confirmed, so omit Discovery's conflicting minimum.
+  // https://improv.com/sanjose/event/danny%2Bgonzalez%2B%26%2Bfriends/14294084/
+  ...[["05", "14294084"], ["06", "14294074"]].map(([day, id]) => ({
+    date: `2027-02-${day}`,
+    url: `https://www.ticketweb.com/event/danny-gonzalez-friends-san-jose-improv-tickets/${id}`,
+    facts: event => event.costNote === "From $108" ? { costNote: undefined } : {},
+  })),
   // The calendar and the seminar organizer give different eligibility rules.
   // https://cpmh.stanford.edu/seminar-series
   {

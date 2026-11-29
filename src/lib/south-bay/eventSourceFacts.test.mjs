@@ -29,6 +29,89 @@ test("the Dec. 3 King Library workshop omits the unsourced hiring percentage", (
   assert.equal(applyVerifiedEventFacts(edited).description, "In this workshop, learn networking skills. No registration required.");
 });
 
+test("the December 3 library listings show conflicting signup terms without a required badge", () => {
+  const coloring = {
+    date: "2026-12-03",
+    url: "https://sjpl.bibliocommons.com/v2/events/6a02181d43b41b3d0065b7ee",
+    time: "10:00 AM",
+    registration: "required",
+    registrationClosesBy: "2026-12-03T18:00:00.000Z",
+    description: "Coloring sheets and pencils are provided every first Thursday of the month from 10:30-11:30 a.m. in Group Study Room B. No registration required.",
+  };
+  const techHelp = {
+    date: "2026-12-03",
+    url: "https://sjpl.bibliocommons.com/events/68df10f9023ff328007ce8dd",
+    time: "11:00 AM",
+    registration: "required",
+    registrationClosesBy: "2026-12-02T19:00:00.000Z",
+    description: "Advance registration is encouraged. Drop-ins are also considered.",
+  };
+  for (const event of [coloring, techHelp]) {
+    const reviewed = applyVerifiedEventFacts(event);
+    assert.equal(reviewed.time, event.time);
+    assert.equal(requiresAdvanceRegistration(reviewed), false);
+    assert.equal(requiresAttendanceConfirmation(reviewed), true);
+    assert.equal(reviewed.registrationClosesBy, null);
+    assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+    const closed = { ...event, registration: "closed" };
+    assert.equal(applyVerifiedEventFacts(closed), closed);
+  }
+  const reviewedColoring = applyVerifiedEventFacts(coloring);
+  assert.match(reviewedColoring.attendanceNote, /10 AM.*10:30 AM.*Confirm the start time and signup/);
+  assert.equal(reviewedColoring.description, "Coloring sheets and pencils are provided every first Thursday of the month in Group Study Room B.");
+  assert.match(applyVerifiedEventFacts(techHelp).attendanceNote, /requires registration.*may consider drop-ins.*Willow Glen Library/);
+});
+
+test("the Rinconada study listings qualify Wednesday's finish without affecting other sessions", () => {
+  const wednesday = {
+    date: "2026-12-09",
+    url: "https://paloalto.bibliocommons.com/v2/events/6b0c72b0c3c08a0033684e7c",
+    time: "4:00 PM",
+    endTime: "5:45 PM",
+    description: "Wednesday, December 9: 4:00-8:55 pm; Thursday, December 10: unavailable",
+  };
+  const reviewed = applyVerifiedEventFacts(wednesday);
+  assert.equal(reviewed.time, "4:00 PM");
+  assert.equal(reviewed.endTime, null);
+  assert.equal(requiresAttendanceConfirmation(reviewed), true);
+  assert.match(reviewed.attendanceNote, /5:45 PM.*8:55 PM.*Rinconada Library/);
+  assert.match(reviewed.description, /4:00 PM \(confirm the end time with Rinconada Library\); Thursday/);
+  assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+
+  const friday = { ...wednesday, date: "2026-12-11", url: "https://paloalto.bibliocommons.com/events/6b0c737c7716d90049f0fd25", time: "2:30 PM" };
+  const reviewedFriday = applyVerifiedEventFacts(friday);
+  assert.equal(reviewedFriday.description, reviewed.description);
+  assert.equal(reviewedFriday.endTime, friday.endTime);
+  assert.equal(requiresAttendanceConfirmation(reviewedFriday), false);
+  const updated = { ...wednesday, description: wednesday.description.replace("8:55", "5:45") };
+  assert.equal(applyVerifiedEventFacts(updated), updated);
+});
+
+test("verified admission and conflicting price handling survive event refreshes", () => {
+  const expo = {
+    date: "2026-12-01",
+    url: "https://events.stanford.edu/event/big-earth-hackathon-project-expo",
+    attendanceNote: "Room 106.",
+    cost: null,
+  };
+  const reviewedExpo = applyVerifiedEventFacts(expo);
+  assert.equal(reviewedExpo.cost, "free");
+  assert.equal(requiresAdvanceRegistration(reviewedExpo), true);
+  assert.equal(reviewedExpo.attendanceNote, "Room 106. Register through Stanford's event page.");
+  assert.deepEqual(applyVerifiedEventFacts(reviewedExpo), reviewedExpo);
+  assert.equal(applyVerifiedEventFacts({ ...expo, registration: "full" }).registration, "full");
+
+  for (const [date, id] of [["2027-02-05", "14294084"], ["2027-02-06", "14294074"]]) {
+    const show = {
+      date, url: `https://www.ticketweb.com/event/danny-gonzalez-friends-san-jose-improv-tickets/${id}`,
+      cost: "paid", costNote: "From $108",
+    };
+    assert.deepEqual(applyVerifiedEventFacts(show), { ...show, costNote: undefined });
+    const updated = { ...show, costNote: "From $37" };
+    assert.deepEqual(applyVerifiedEventFacts(updated), updated);
+  }
+});
+
 test("the tenant clinic's named venue applies to its published Escuela Avenue address", () => {
   const event = {
     title: "Housing Help Center for Tenants", city: "mountain-view",

@@ -9767,8 +9767,8 @@
       "venue": "Willow Glen Library",
       "address": "1157 Minnesota Ave San Jose",
       "city": "san-jose",
-      "registration": "required",
-      "registrationClosesBy": "2026-12-02T19:00:00.000Z",
+      "registration": null,
+      "registrationClosesBy": null,
       "category": "education",
       "cost": "free",
       "description": "Do you need to brush up on your computer skills? Whether you need assistance putting together a Word document, Excel spreadsheet, or PowerPoint presentation, submitting an online job application or other government document, or learning a new online tool, our experienced and dedicated tech tutors can help! Current Weekly Schedule: Wednesdays at 4:00 PM (in the Internet Cafe); Thursdays at 11 AM - assistance available in English or Mandarin Chinese (in the Group Study Room); Saturdays at 10 AM (in the Group Study Room). Advance registration is encouraged. Drop-ins are also considered.",
@@ -9783,7 +9783,9 @@
       "audienceAge": "all",
       "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/370186798077cff74d51f753a02831bf/UntitledDesign(19).png",
       "blurb": "Get one-on-one help brushing up on your computer skills at Willow Glen Library.",
-      "firstSeenAt": "2026-11-29T21:34:16.819Z"
+      "firstSeenAt": "2026-11-29T21:34:16.819Z",
+      "attendanceStatus": "needs-confirmation",
+      "attendanceNote": "The booking panel requires registration. The description says the library may consider drop-ins. Confirm walk-in availability with Willow Glen Library."
     },
     {
       "id": "sjpl-6933424704caba2f00d3739a",
@@ -11001,7 +11003,7 @@
       "city": "palo-alto",
       "category": "community",
       "cost": "free",
-      "description": "Teens, do you need a place to focus, recharge and get ready for finals? Join us at the Rinconada Library for some extra study space (and snacks!) in the Embarcadero Room: Monday, December 7: 3:30-5:45 pm; Tuesday, December 8: unavailable; Wednesday, December 9: 4:00-8:55 pm; Thursday, December 10: unavailable; Friday, December 11: 2:30-5:45 pm; Saturday, December 12: 12-5:45; Sunday, December 13: 1:00-5:45 pm. This study space is open to teens only. Wishing all of our teens the best of luck during finals season!",
+      "description": "Teens, do you need a place to focus, recharge and get ready for finals? Join us at the Rinconada Library for some extra study space (and snacks!) in the Embarcadero Room: Monday, December 7: 3:30-5:45 pm; Tuesday, December 8: unavailable; Wednesday, December 9: 4:00 PM (confirm the end time with Rinconada Library); Thursday, December 10: unavailable; Friday, December 11: 2:30-5:45 pm; Saturday, December 12: 12-5:45; Sunday, December 13: 1:00-5:45 pm. This study space is open to teens only. Wishing all of our teens the best of luck during finals season!",
       "sourceAudiences": [
         "Teens (14-18)"
       ],
@@ -11657,13 +11659,13 @@
       "date": "2026-12-09",
       "displayDate": "Wed, Dec 9",
       "time": "4:00 PM",
-      "endTime": "5:45 PM",
+      "endTime": null,
       "venue": "Rinconada Library",
       "address": "1213 Newell Rd. Palo Alto",
       "city": "palo-alto",
       "category": "community",
       "cost": "free",
-      "description": "Teens, do you need a place to focus, recharge and get ready for finals? Join us at the Rinconada Library for some extra study space (and snacks!) in the Embarcadero Room: Monday, December 7: 3:30-5:45 pm; Tuesday, December 8: unavailable; Wednesday, December 9: 4:00-8:55 pm; Thursday, December 10: unavailable; Friday, December 11: 2:30-5:45 pm; Saturday, December 12: 12-5:45; Sunday, December 13: 1:00-5:45 pm. This study space is open to teens only. Wishing all of our teens the best of luck during finals season!",
+      "description": "Teens, do you need a place to focus, recharge and get ready for finals? Join us at the Rinconada Library for some extra study space (and snacks!) in the Embarcadero Room: Monday, December 7: 3:30-5:45 pm; Tuesday, December 8: unavailable; Wednesday, December 9: 4:00 PM (confirm the end time with Rinconada Library); Thursday, December 10: unavailable; Friday, December 11: 2:30-5:45 pm; Saturday, December 12: 12-5:45; Sunday, December 13: 1:00-5:45 pm. This study space is open to teens only. Wishing all of our teens the best of luck during finals season!",
       "sourceAudiences": [
         "Teens (14-18)"
       ],
@@ -11673,7 +11675,9 @@
       "audienceAge": "kids",
       "photoRef": "places/ChIJ44hkHAW7j4ARgHyd2BdSyN8/photos/AV-0GLevhurAuSYfChCTdPJKFeTGsYYw8wehcU3qYcTSBXmLMj0U3cDfAekC4c1mUh7U2Uk7YJ0Fo-87RcOoqX6dt77tWEtzDgbBbpB39-AJUkuEIWcPf29iSHcLGp3rtMJBqVF5Lr_5zMt9eEn5TguoCeeLNgQ0KNtxLSfb3YXXWSbJv_7Llb-LBmmjRhrhhathBO9-v734TGZUWmovslnrSQm19TsdNVWk96lom60NeMyXvXbbngpmLcWL93qRRHEFco-5Zme7319gwuPwyAWFftMkL69fj0ITWBCdHlm-GnHO4iFTYlK23-zpyAEo23_YAr45zFI2XnRJPvv0HIfdI_Qxg4VH00ZZxOuSfcde1JuYh2qyG--jnXSmHO2imjgYx_8LefwG2mn6PY8iv3PHanhXfEI",
       "blurb": "Settle in at Rinconada Library's teen study space to focus, recharge, and work through finals prep with other students.",
-      "firstSeenAt": "2026-11-29T21:34:16.819Z"
+      "firstSeenAt": "2026-11-29T21:34:16.819Z",
+      "attendanceStatus": "needs-confirmation",
+      "attendanceNote": "The calendar gives a 5:45 PM end time. The description gives 8:55 PM. Confirm the end time with Rinconada Library."
     },
     {
       "id": "paloalto-6ae8f9cf0b801373af91e1c1",
@@ -12299,7 +12303,7 @@
       "city": "palo-alto",
       "category": "community",
       "cost": "free",
-      "description": "Teens, do you need a place to focus, recharge and get ready for finals? Join us at the Rinconada Library for some extra study space (and snacks!) in the Embarcadero Room: Monday, December 7: 3:30-5:45 pm; Tuesday, December 8: unavailable; Wednesday, December 9: 4:00-8:55 pm; Thursday, December 10: unavailable; Friday, December 11: 2:30-5:45 pm; Saturday, December 12: 12-5:45; Sunday, December 13: 1:00-5:45 pm. This study space is open to teens only. Wishing all of our teens the best of luck during finals season!",
+      "description": "Teens, do you need a place to focus, recharge and get ready for finals? Join us at the Rinconada Library for some extra study space (and snacks!) in the Embarcadero Room: Monday, December 7: 3:30-5:45 pm; Tuesday, December 8: unavailable; Wednesday, December 9: 4:00 PM (confirm the end time with Rinconada Library); Thursday, December 10: unavailable; Friday, December 11: 2:30-5:45 pm; Saturday, December 12: 12-5:45; Sunday, December 13: 1:00-5:45 pm. This study space is open to teens only. Wishing all of our teens the best of luck during finals season!",
       "sourceAudiences": [
         "Teens (14-18)"
       ],
@@ -12535,7 +12539,7 @@
       "city": "palo-alto",
       "category": "community",
       "cost": "free",
-      "description": "Teens, do you need a place to focus, recharge and get ready for finals? Join us at the Rinconada Library for some extra study space (and snacks!) in the Embarcadero Room: Monday, December 7: 3:30-5:45 pm; Tuesday, December 8: unavailable; Wednesday, December 9: 4:00-8:55 pm; Thursday, December 10: unavailable; Friday, December 11: 2:30-5:45 pm; Saturday, December 12: 12-5:45; Sunday, December 13: 1:00-5:45 pm. This study space is open to teens only. Wishing all of our teens the best of luck during finals season!",
+      "description": "Teens, do you need a place to focus, recharge and get ready for finals? Join us at the Rinconada Library for some extra study space (and snacks!) in the Embarcadero Room: Monday, December 7: 3:30-5:45 pm; Tuesday, December 8: unavailable; Wednesday, December 9: 4:00 PM (confirm the end time with Rinconada Library); Thursday, December 10: unavailable; Friday, December 11: 2:30-5:45 pm; Saturday, December 12: 12-5:45; Sunday, December 13: 1:00-5:45 pm. This study space is open to teens only. Wishing all of our teens the best of luck during finals season!",
       "sourceAudiences": [
         "Teens (14-18)"
       ],
@@ -12689,7 +12693,7 @@
       "city": "palo-alto",
       "category": "community",
       "cost": "free",
-      "description": "Teens, do you need a place to focus, recharge and get ready for finals? Join us at the Rinconada Library for some extra study space (and snacks!) in the Embarcadero Room: Monday, December 7: 3:30-5:45 pm; Tuesday, December 8: unavailable; Wednesday, December 9: 4:00-8:55 pm; Thursday, December 10: unavailable; Friday, December 11: 2:30-5:45 pm; Saturday, December 12: 12-5:45; Sunday, December 13: 1:00-5:45 pm. This study space is open to teens only. Wishing all of our teens the best of luck during finals season!",
+      "description": "Teens, do you need a place to focus, recharge and get ready for finals? Join us at the Rinconada Library for some extra study space (and snacks!) in the Embarcadero Room: Monday, December 7: 3:30-5:45 pm; Tuesday, December 8: unavailable; Wednesday, December 9: 4:00 PM (confirm the end time with Rinconada Library); Thursday, December 10: unavailable; Friday, December 11: 2:30-5:45 pm; Saturday, December 12: 12-5:45; Sunday, December 13: 1:00-5:45 pm. This study space is open to teens only. Wishing all of our teens the best of luck during finals season!",
       "sourceAudiences": [
         "Teens (14-18)"
       ],
@@ -20226,11 +20230,11 @@
       "venue": "Cambrian Library",
       "address": "1780 Hillsdale Ave San Jose",
       "city": "san-jose",
-      "registration": "required",
-      "registrationClosesBy": "2026-12-03T18:00:00.000Z",
+      "registration": null,
+      "registrationClosesBy": null,
       "category": "community",
       "cost": "free",
-      "description": "Coloring sheets and pencils are provided every first Thursday of the month from 10:30-11:30 a.m. in Group Study Room B. Relax and explore your creativity with this great activity! All ages are welcome. No registration required.",
+      "description": "Coloring sheets and pencils are provided every first Thursday of the month in Group Study Room B. Relax and explore your creativity with this great activity! All ages are welcome.",
       "sourceAudiences": [
         "Adults, ages 18+"
       ],
@@ -20240,7 +20244,9 @@
       "audienceAge": "adult",
       "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/5e256116c78203cd2fb73b094b79dbdc/natalie-kinnear-uzotOU9Kn4k-unsplash.jpg",
       "blurb": "Adults relax with provided coloring sheets and pencils at Cambrian Library's monthly session.",
-      "firstSeenAt": "2026-11-29T21:34:16.819Z"
+      "firstSeenAt": "2026-11-29T21:34:16.819Z",
+      "attendanceStatus": "needs-confirmation",
+      "attendanceNote": "The calendar lists a 10 AM start. The description says 10:30 AM and says signup is optional. The booking panel requires registration. Confirm the start time and signup with Cambrian Library."
     },
     {
       "id": "sjpl-6a99d7713b6c71003e5d98ad",
@@ -29881,8 +29887,8 @@
       "address": "425 Santa Teresa St",
       "city": "palo-alto",
       "category": "education",
-      "cost": null,
-      "attendanceNote": "Room 106.",
+      "cost": "free",
+      "attendanceNote": "Room 106. Register through Stanford's event page.",
       "description": "Join us for the culmination of the Stanford Big Earth Hackathon: Wildland Fire Challenge!",
       "url": "https://events.stanford.edu/event/big-earth-hackathon-project-expo",
       "source": "Stanford Events",
@@ -29890,7 +29896,8 @@
       "audienceAge": "all",
       "image": "https://localist-images.azureedge.net/photos/38511132022526/huge/8b63f835157393024435c44abec1262f961674b0.jpg",
       "blurb": "See the projects from the Stanford Big Earth Hackathon: Wildland Fire Challenge at this expo marking the end of the event.",
-      "firstSeenAt": "2026-11-29T21:34:16.819Z"
+      "firstSeenAt": "2026-11-29T21:34:16.819Z",
+      "registration": "required"
     },
     {
       "id": "stanford-53737452675144-2026-11-29",
@@ -39564,7 +39571,6 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "costNote": "From $108",
       "attendanceNote": "Ages 18+. Valid ID required. Two-item minimum purchase per person.",
       "sourceAudiences": [
         "Adults, ages 18+"
@@ -39718,7 +39724,6 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "costNote": "From $108",
       "attendanceNote": "Ages 18+. Valid ID required. Two-item minimum purchase per person.",
       "sourceAudiences": [
         "Adults, ages 18+"
