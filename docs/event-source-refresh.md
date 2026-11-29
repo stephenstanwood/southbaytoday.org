@@ -576,6 +576,23 @@ and El Día de los Tres Reyes Magos. Noon Year's Eve remains covered by
 City Newsletter. The scoped Mini detail probe received HTTP 403 from the
 Menorahs & Miracles link. The importer reads the calendar cards alone.
 
+## The Tech Interactive's IMAX listings
+
+The Playwright collector identifies multi-day film runs by their official
+booking links on the museum's Hollywood IMAX list. It reads the Pacific
+date, title, showtime and matching ticket link from the film's entry in
+the museum's Daily Schedule. The start and end of a run on Upcoming Events
+do not establish screening times. Existing IMAX showtime IDs use the same
+clock format as before, so their event URLs stay stable.
+
+The museum publishes one week at a time. When a run extends outside the
+published days, or the weekly schedule fails to load or parse, The Tech
+Upcoming records the gap as an error and still reports its live rows.
+Only previously verified Daily Schedule showtimes on uncovered dates can
+be retained for a partial result. A later run with dates still outside
+the posted week is a known coverage limit. A failed page, broken parser,
+or loss of previously verified showtimes warrants investigation.
+
 ## Other refresh safeguards
 
 - Inbound events arrive as one Vercel Blob shard per intake email (866 as of

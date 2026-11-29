@@ -2,6 +2,11 @@ import { isEventEditoriallySuppressed } from "./eventAvailability.mjs";
 import { isPlaceTemporarilyUnavailable } from "./placeAvailability.mjs";
 
 export const TECH_INTERACTIVE_CALENDAR_URL = "https://www.thetech.org/explore/upcoming-events/";
+export const TECH_INTERACTIVE_SCHEDULE_URL = "https://www.thetech.org/visit/daily-schedule/";
+
+export function isTechInteractiveTicketUrl(url) {
+  return /^https:\/\/tickets\.thetech\.org\/events\/[0-9a-f-]+\/?$/i.test(url || "");
+}
 
 export function isLosAltosStageCalendarUrl(url) {
   return /^https:\/\/(?:www\.)?losaltosstage\.org\/\?rhc_action=get_icalendar_events&ID=\d+$/i.test(url);
@@ -11,10 +16,11 @@ export function showtimeEvidenceMatchesUrl(event) {
   const sourceUrl = event.occurrenceEvidence?.sourceUrl;
   if (!event.url) return false;
   if (sourceUrl === event.url) return true;
-  // The Tech posts individual screenings in its calendar that share a booking page.
+  // The Tech's dated schedule and individually dated calendar cards can
+  // establish showtimes that share one official booking page.
   if (event.source === "The Tech Interactive") {
-    return sourceUrl === TECH_INTERACTIVE_CALENDAR_URL
-      && /^https:\/\/tickets\.thetech\.org\/events\/[0-9a-f-]+\/?$/i.test(event.url);
+    return (sourceUrl === TECH_INTERACTIVE_SCHEDULE_URL || sourceUrl === TECH_INTERACTIVE_CALENDAR_URL)
+      && isTechInteractiveTicketUrl(event.url);
   }
   if (event.source !== "Los Altos Stage Company") return false;
   // The full Joseph production page links to the calendar entry backed by
