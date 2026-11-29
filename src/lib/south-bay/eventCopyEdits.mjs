@@ -38,6 +38,14 @@ const SJPL_STORYTIME_TICKET_EDIT = [
   /Seating for [Ss]torytime is available on a first-come, first-served basis\. A limited number of tickets will be distributed at the Information Desk 30 minutes prior to the start of Storytime\./g,
   SJPL_STORYTIME_TICKET_COPY,
 ];
+const SJPL_STORYTIME_SECOND_SESSION_EDIT = [
+  "Seating for Storytime is available on a first-come, first-served basis. A limited number of tickets will be distributed at the Information Desk before Storytime. A second Storytime will be held if many families miss the first one.",
+  "Seating is first come, first served. The library hands out a limited number of tickets at the information desk before storytime. If many families miss the first session, the library will hold a second one.",
+];
+const SJPL_COLLEGE_CAPACITY_EDIT = [
+  "Space is limited to keep interactions more personalized for each individual.",
+  "Space is limited so the volunteer can give each student individual attention.",
+];
 const SJPL_CHILD_TICKET_EDIT = [
   /Seating for storytime is available on a first-come, first-served basis\. A limited number of tickets will be distributed at the information desk (\d+) minutes prior to the start of storytime\. Child must be present to receive a ticket\./gi,
   "Seating is first come, first served. The library hands out a limited number of tickets at the information desk $1 minutes before storytime. Each child must be present to receive a ticket.",
@@ -255,6 +263,8 @@ const EDITS = {
       SJPL_CHILD_TICKET_EDIT,
       SJPL_COMMUNITY_ROOM_SEATING_EDIT,
       SJPL_STORYTIME_TICKET_EDIT,
+      SJPL_STORYTIME_SECOND_SESSION_EDIT,
+      SJPL_COLLEGE_CAPACITY_EDIT,
       [
         /^· All participants will need a storytime ticket\. Tickets are limited and available at the Information Desk (\d+) minutes before the program\./g,
         "All participants need a storytime ticket. The library hands out a limited number at the information desk $1 minutes before the program.",
@@ -298,6 +308,24 @@ const EDITS = {
       ],
     ],
     description: [
+      SJPL_STORYTIME_SECOND_SESSION_EDIT,
+      SJPL_COLLEGE_CAPACITY_EDIT,
+      [
+        "In this program, get personal assistance with basic college readiness and advice when preparing yourself to further your education.",
+        "Get help preparing for college.",
+      ],
+      [
+        /Join AACI YTI to paint along with a professional artist who has been teaching art for over (\d+)\+ years\./g,
+        "Join AACI YTI to paint with a professional artist who has taught art for more than $1 years.",
+      ],
+      [
+        "Learn acrylic techniques to create unique, and original pieces of art on canvas. This month, we'll create a holiday/winter themed painting.",
+        "Learn acrylic techniques to create original artwork on canvas. This month, you'll make a painting with a holiday or winter theme.",
+      ],
+      [
+        /In the end, you will be proud to show your original newly minted artwork! Recommended for ages (\d+)\s*[-–]\s*(\d+) Free\. Registration [Rr]equired\./g,
+        "Recommended for ages $1 to $2. Free. Registration required.",
+      ],
       [
         "Join us after for Stay & Play, a playtime for children and their caregivers to socialize and explore.",
         "Stay & Play follows storytime, giving children and their caregivers time to socialize and explore.",
@@ -1225,6 +1253,14 @@ const EDITS = {
       ["Caregivers are welcomed to join.", "Caregivers are welcome to join."],
       ["takes the forms of seminars, workshops and roundtable discussions.", "takes the form of seminars, workshops and roundtable discussions."],
       ["English in-person at the Biblioteca Latinoamericana!", "English in person at the Biblioteca Latinoamericana!"],
+      [
+        "¡Ven a practicar hablar y escuchar inglés en persona en la Biblioteca Latinoamericana!",
+        "¡Ven a la Biblioteca Latinoamericana a practicar conversación y comprensión oral en inglés!",
+      ],
+      [
+        "Come practice speaking and listening in English in person at the Biblioteca Latinoamericana!",
+        "Come to the Biblioteca Latinoamericana to practice speaking and listening in English!",
+      ],
       ["with other intermediate level adult learners", "with other intermediate-level adult learners"],
       ["This program is in-person at Santa Teresa Branch Library.", "This program is held in person at Santa Teresa Branch Library."],
       ["Paper Rockets Learn what makes", "Paper Rockets. Learn what makes"],
@@ -3920,6 +3956,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Hear the Stanford Percussion Ensemble play contemporary percussion works under director Marty Thenell, with free admission at Dinkelspiel Auditorium.",
+        "Marty Thenell directs the Stanford Percussion Ensemble in a program of contemporary percussion works at Dinkelspiel Auditorium. Admission is free.",
+      ],
+      [
         "Hear Boryann Liaw present how AI-guided approaches grounded in fundamental science can help build sustainable energy systems, at this Earth sciences seminar.",
         "At this Earth sciences seminar, Boryann Liaw explains how AI-guided approaches grounded in fundamental science can help build sustainable energy systems.",
       ],
@@ -4250,6 +4290,10 @@ export function polishReviewedEventCopy(event) {
       .replace(
         /^(?:Read one-on-one or in small groups with adult volunteers to build reading confidence and a love of books|Bring your child to read one-on-one or in a small group with a volunteer reader)\.$/,
         "Kids can drop in to hear a story from a volunteer or practice reading aloud, one-on-one or in a small group.",
+      )
+      .replace(
+        /^Bring your child to Alviso Library for one-on-one reading time with a volunteer\.$/,
+        "Kids can drop in at Alviso Library to hear a story or practice reading aloud with a volunteer, one-on-one or in a small group.",
       );
   }
   // Cached Reading with Pets copy can still name the room after fact-checking removed it.
