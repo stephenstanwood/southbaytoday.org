@@ -2577,6 +2577,9 @@ const EDITS = {
         'She hires the washed up Marshall Rueben T. "Rooster" Cogburn, believing he has the true grit necessary for the dangerous job, and that his reputation for violence is an asset in the circumstances.',
         'She hires the washed-up marshal Rueben T. "Rooster" Cogburn, believing he has the true grit for the dangerous job and that his reputation for violence will help.',
       ],
+      // The NEA reader guide gives the character’s name as Reuben J. "Rooster" Cogburn.
+      // https://www.arts.gov/initiatives/nea-big-read/true-grit
+      ['Rueben T. "Rooster" Cogburn', 'Reuben J. "Rooster" Cogburn'],
       [
         'A Texas ranger joins forces with them since he\'s also seeking Chaney for a previous murder and he\'s intent on bringing him back to Texas to earn the "dead or alive" reward.',
         'A Texas Ranger joins them. He also wants to bring Chaney back to Texas for an earlier murder and collect the "dead or alive" reward.',
