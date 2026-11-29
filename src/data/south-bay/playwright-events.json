@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generatedAt": "2026-11-28T22:44:58.077Z",
+    "generatedAt": "2026-11-29T02:53:24.864Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
     "eventCount": 193,
@@ -1004,7 +1004,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-01",
-        "checkedAt": "2026-11-28T22:43:50.568Z"
+        "checkedAt": "2026-11-29T02:52:15.587Z"
       }
     },
     {
@@ -1027,7 +1027,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-08",
-        "checkedAt": "2026-11-28T22:43:50.568Z"
+        "checkedAt": "2026-11-29T02:52:15.587Z"
       }
     },
     {
@@ -1050,7 +1050,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-15",
-        "checkedAt": "2026-11-28T22:43:50.568Z"
+        "checkedAt": "2026-11-29T02:52:15.588Z"
       }
     },
     {
@@ -1073,7 +1073,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-01",
-        "checkedAt": "2026-11-28T22:43:50.569Z"
+        "checkedAt": "2026-11-29T02:52:15.590Z"
       }
     },
     {
@@ -1096,7 +1096,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-11-28T22:43:50.571Z"
+        "checkedAt": "2026-11-29T02:52:15.592Z"
       }
     },
     {
@@ -1119,91 +1119,57 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-13",
-        "checkedAt": "2026-11-28T22:43:50.571Z"
+        "checkedAt": "2026-11-29T02:52:15.593Z"
       }
     },
     {
-      "id": "46499ae29bb7",
-      "title": "Baer Blacksmith Shop Demonstrations",
-      "date": "2026-11-28",
-      "displayDate": "Sat, Nov 28",
-      "time": "11:00 AM",
-      "endTime": "03:00 PM",
-      "venue": "McClellan Ranch Preserve",
-      "address": "McClellan Ranch Preserve, 22221 McClellan Road, 95014, View Map",
+      "id": "7d0462a47e52",
+      "title": "Monthly Chat with Mayor Moore",
+      "date": "2026-12-02",
+      "displayDate": "Wed, Dec 2",
+      "time": "05:00 PM",
+      "endTime": "06:00 PM",
+      "venue": "Cupertino",
+      "address": "",
+      "city": "cupertino",
+      "category": "community",
+      "cost": null,
+      "description": "Get ready to talk about what matters most to you. Mayor Kitty Moore is hosting a Monthly Chat Series in Cupertino throughout 2026, inviting residents and local businesses to discuss any topic with one of the City’s decision-makers. These informal gatherings offer a welcoming space for meaningful conversation and community connection. Sign up to receive notifications about upcoming meetings: eNotification Sign-Up Dates and Locations Monta Vista Recreation Center: Room 5, 22601 Voss Avenue, 95014 View Map",
+      "url": "https://www.cupertino.gov/Events-directory/Monthly-Chat-with-Mayor-Moore",
+      "source": "City of Cupertino",
+      "kidFriendly": false
+    },
+    {
+      "id": "743b061a5272",
+      "title": "Tree Lighting",
+      "date": "2026-12-04",
+      "displayDate": "Fri, Dec 4",
+      "time": "06:00 PM",
+      "endTime": "08:00 PM",
+      "venue": "Quinlan Community Center",
+      "address": "Quinlan Community Center, 10185 North Stelling Road, Cupertino, CA, 95014, View Map",
       "city": "cupertino",
       "category": "family",
       "cost": "free",
-      "description": "Community members are invited to visit the Baer Blacksmith Shop from 11 a.m. to 3 p.m. and learn about early Cupertino history, the craft of blacksmithing, and learn from our experienced blacksmith, who will be firing the forge to give demonstrations.",
-      "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Baer-Blacksmith-Shop-Demonstrations",
+      "description": "Kick off the holiday season at the City’s annual Community Tree Lighting! Enjoy the moment the tree is illuminated with hundreds of twinkling lights, live music from a local choir, and festive holiday cheer. After the tree lighting, families can visit Santa and take photos. For more information, please visit the Tree Lighting event page.",
+      "url": "https://www.cupertino.gov/Parks-Recreation/Events/Tree-Lighting/Tree-Lighting-Event",
       "source": "City of Cupertino",
       "kidFriendly": true
     },
     {
-      "id": "67eed7ae1ff2",
-      "title": "Baer Blacksmith Shop Demonstrations",
-      "date": "2026-12-26",
-      "displayDate": "Sat, Dec 26",
-      "time": "11:00 AM",
-      "endTime": "03:00 PM",
-      "venue": "McClellan Ranch Preserve",
-      "address": "McClellan Ranch Preserve, 22221 McClellan Road, 95014, View Map",
+      "id": "d8ae1f6e6a6d",
+      "title": "Breakfast with Santa",
+      "date": "2026-12-05",
+      "displayDate": "Sat, Dec 5",
+      "time": "08:30 AM",
+      "endTime": "11:30 AM",
+      "venue": "Quinlan Community Center",
+      "address": "Quinlan Community Center, 10185 North Stelling Road, 95014, View Map",
       "city": "cupertino",
       "category": "family",
-      "cost": "free",
-      "description": "Community members are invited to visit the Baer Blacksmith Shop from 11 a.m. to 3 p.m. and learn about early Cupertino history, the craft of blacksmithing, and learn from our experienced blacksmith, who will be firing the forge to give demonstrations.",
-      "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Baer-Blacksmith-Shop-Demonstrations",
-      "source": "City of Cupertino",
-      "kidFriendly": true
-    },
-    {
-      "id": "a25be007b4ce",
-      "title": "Baer Blacksmith Shop Demonstrations",
-      "date": "2027-01-30",
-      "displayDate": "Sat, Jan 30",
-      "time": "11:00 AM",
-      "endTime": "03:00 PM",
-      "venue": "McClellan Ranch Preserve",
-      "address": "McClellan Ranch Preserve, 22221 McClellan Road, 95014, View Map",
-      "city": "cupertino",
-      "category": "family",
-      "cost": "free",
-      "description": "Community members are invited to visit the Baer Blacksmith Shop from 11 a.m. to 3 p.m. and learn about early Cupertino history, the craft of blacksmithing, and learn from our experienced blacksmith, who will be firing the forge to give demonstrations.",
-      "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Baer-Blacksmith-Shop-Demonstrations",
-      "source": "City of Cupertino",
-      "kidFriendly": true
-    },
-    {
-      "id": "a8bca96b2e24",
-      "title": "Baer Blacksmith Shop Demonstrations",
-      "date": "2027-02-27",
-      "displayDate": "Sat, Feb 27",
-      "time": "11:00 AM",
-      "endTime": "03:00 PM",
-      "venue": "McClellan Ranch Preserve",
-      "address": "McClellan Ranch Preserve, 22221 McClellan Road, 95014, View Map",
-      "city": "cupertino",
-      "category": "family",
-      "cost": "free",
-      "description": "Community members are invited to visit the Baer Blacksmith Shop from 11 a.m. to 3 p.m. and learn about early Cupertino history, the craft of blacksmithing, and learn from our experienced blacksmith, who will be firing the forge to give demonstrations.",
-      "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Baer-Blacksmith-Shop-Demonstrations",
-      "source": "City of Cupertino",
-      "kidFriendly": true
-    },
-    {
-      "id": "9c2236ed9df6",
-      "title": "Baer Blacksmith Shop Demonstrations",
-      "date": "2027-03-27",
-      "displayDate": "Sat, Mar 27",
-      "time": "11:00 AM",
-      "endTime": "03:00 PM",
-      "venue": "McClellan Ranch Preserve",
-      "address": "McClellan Ranch Preserve, 22221 McClellan Road, 95014, View Map",
-      "city": "cupertino",
-      "category": "family",
-      "cost": "free",
-      "description": "Community members are invited to visit the Baer Blacksmith Shop from 11 a.m. to 3 p.m. and learn about early Cupertino history, the craft of blacksmithing, and learn from our experienced blacksmith, who will be firing the forge to give demonstrations.",
-      "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Baer-Blacksmith-Shop-Demonstrations",
+      "cost": null,
+      "description": "You and your family are invited to a festive breakfast celebration with Santa! Enjoy delicious North Pole pancakes prepared by Santa’s elves, take photos with Santa, and explore a holiday workshop filled with crafts and activities for children. Three seatings: 8:30 a.m., 9:30 a.m., 10:30 a.m. Register Registration opens in late July. For more information, please visit the Breakfast with Santa event page.",
+      "url": "https://www.cupertino.gov/Parks-Recreation/Events/Breakfast-with-Santa/Breakfast-with-Santa-Event",
       "source": "City of Cupertino",
       "kidFriendly": true
     },
@@ -1289,57 +1255,6 @@
       "cost": "free",
       "description": "Drop by the Environmental Education Center (EEC) at McClellan Ranch Preserve every Saturday from 11 a.m. to 3 p.m. for family fun and discovery. Meet the City's animal ambassadors, explore local wildlife, engage with preserve staff and park rangers, and enjoy hands-on activities that bring nature to life.",
       "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Environmental-Education-Center-Open-House",
-      "source": "City of Cupertino",
-      "kidFriendly": true
-    },
-    {
-      "id": "7d0462a47e52",
-      "title": "Monthly Chat with Mayor Moore",
-      "date": "2026-12-02",
-      "displayDate": "Wed, Dec 2",
-      "time": "05:00 PM",
-      "endTime": "06:00 PM",
-      "venue": "Cupertino",
-      "address": "",
-      "city": "cupertino",
-      "category": "community",
-      "cost": null,
-      "description": "Get ready to talk about what matters most to you. Mayor Kitty Moore is hosting a Monthly Chat Series in Cupertino throughout 2026, inviting residents and local businesses to discuss any topic with one of the City’s decision-makers. These informal gatherings offer a welcoming space for meaningful conversation and community connection. Sign up to receive notifications about upcoming meetings: eNotification Sign-Up Dates and Locations Monta Vista Recreation Center: Room 5, 22601 Voss Avenue, 95014 View Map",
-      "url": "https://www.cupertino.gov/Events-directory/Monthly-Chat-with-Mayor-Moore",
-      "source": "City of Cupertino",
-      "kidFriendly": false
-    },
-    {
-      "id": "743b061a5272",
-      "title": "Tree Lighting",
-      "date": "2026-12-04",
-      "displayDate": "Fri, Dec 4",
-      "time": "06:00 PM",
-      "endTime": "08:00 PM",
-      "venue": "Quinlan Community Center",
-      "address": "Quinlan Community Center, 10185 North Stelling Road, Cupertino, CA, 95014, View Map",
-      "city": "cupertino",
-      "category": "family",
-      "cost": "free",
-      "description": "Kick off the holiday season at the City’s annual Community Tree Lighting! Enjoy the moment the tree is illuminated with hundreds of twinkling lights, live music from a local choir, and festive holiday cheer. After the tree lighting, families can visit Santa and take photos. For more information, please visit the Tree Lighting event page.",
-      "url": "https://www.cupertino.gov/Parks-Recreation/Events/Tree-Lighting/Tree-Lighting-Event",
-      "source": "City of Cupertino",
-      "kidFriendly": true
-    },
-    {
-      "id": "d8ae1f6e6a6d",
-      "title": "Breakfast with Santa",
-      "date": "2026-12-05",
-      "displayDate": "Sat, Dec 5",
-      "time": "08:30 AM",
-      "endTime": "11:30 AM",
-      "venue": "Quinlan Community Center",
-      "address": "Quinlan Community Center, 10185 North Stelling Road, 95014, View Map",
-      "city": "cupertino",
-      "category": "family",
-      "cost": null,
-      "description": "You and your family are invited to a festive breakfast celebration with Santa! Enjoy delicious North Pole pancakes prepared by Santa’s elves, take photos with Santa, and explore a holiday workshop filled with crafts and activities for children. Three seatings: 8:30 a.m., 9:30 a.m., 10:30 a.m. Register Registration opens in late July. For more information, please visit the Breakfast with Santa event page.",
-      "url": "https://www.cupertino.gov/Parks-Recreation/Events/Breakfast-with-Santa/Breakfast-with-Santa-Event",
       "source": "City of Cupertino",
       "kidFriendly": true
     },
@@ -1469,6 +1384,91 @@
       "costNote": "$10 Resident | $13 Non-resident",
       "description": "Enjoy a fun-filled Night Hike and Flashlight Tour of McClellan Ranch Preserve and Blackberry Farm! We will explore the woods and nature at night, learn about nocturnal animals' special adaptations, and test our heightened senses in the dark with games and activities. The hike is approximately one mile on a combination of dirt trails and paved paths. Please wear appropriate walking shoes and a warm jacket and bring a flashlight or head-lamp. All attendees must register and children must be accompanied by an adult. $10 Resident | $13 Non-resident Register",
       "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Join-A-Ranger-Night-Hike-and-Flashlight-Tour",
+      "source": "City of Cupertino",
+      "kidFriendly": true
+    },
+    {
+      "id": "46499ae29bb7",
+      "title": "Baer Blacksmith Shop Demonstrations",
+      "date": "2026-11-28",
+      "displayDate": "Sat, Nov 28",
+      "time": "11:00 AM",
+      "endTime": "03:00 PM",
+      "venue": "McClellan Ranch Preserve",
+      "address": "McClellan Ranch Preserve, 22221 McClellan Road, 95014, View Map",
+      "city": "cupertino",
+      "category": "family",
+      "cost": "free",
+      "description": "Community members are invited to visit the Baer Blacksmith Shop from 11 a.m. to 3 p.m. and learn about early Cupertino history, the craft of blacksmithing, and learn from our experienced blacksmith, who will be firing the forge to give demonstrations.",
+      "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Baer-Blacksmith-Shop-Demonstrations",
+      "source": "City of Cupertino",
+      "kidFriendly": true
+    },
+    {
+      "id": "67eed7ae1ff2",
+      "title": "Baer Blacksmith Shop Demonstrations",
+      "date": "2026-12-26",
+      "displayDate": "Sat, Dec 26",
+      "time": "11:00 AM",
+      "endTime": "03:00 PM",
+      "venue": "McClellan Ranch Preserve",
+      "address": "McClellan Ranch Preserve, 22221 McClellan Road, 95014, View Map",
+      "city": "cupertino",
+      "category": "family",
+      "cost": "free",
+      "description": "Community members are invited to visit the Baer Blacksmith Shop from 11 a.m. to 3 p.m. and learn about early Cupertino history, the craft of blacksmithing, and learn from our experienced blacksmith, who will be firing the forge to give demonstrations.",
+      "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Baer-Blacksmith-Shop-Demonstrations",
+      "source": "City of Cupertino",
+      "kidFriendly": true
+    },
+    {
+      "id": "a25be007b4ce",
+      "title": "Baer Blacksmith Shop Demonstrations",
+      "date": "2027-01-30",
+      "displayDate": "Sat, Jan 30",
+      "time": "11:00 AM",
+      "endTime": "03:00 PM",
+      "venue": "McClellan Ranch Preserve",
+      "address": "McClellan Ranch Preserve, 22221 McClellan Road, 95014, View Map",
+      "city": "cupertino",
+      "category": "family",
+      "cost": "free",
+      "description": "Community members are invited to visit the Baer Blacksmith Shop from 11 a.m. to 3 p.m. and learn about early Cupertino history, the craft of blacksmithing, and learn from our experienced blacksmith, who will be firing the forge to give demonstrations.",
+      "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Baer-Blacksmith-Shop-Demonstrations",
+      "source": "City of Cupertino",
+      "kidFriendly": true
+    },
+    {
+      "id": "a8bca96b2e24",
+      "title": "Baer Blacksmith Shop Demonstrations",
+      "date": "2027-02-27",
+      "displayDate": "Sat, Feb 27",
+      "time": "11:00 AM",
+      "endTime": "03:00 PM",
+      "venue": "McClellan Ranch Preserve",
+      "address": "McClellan Ranch Preserve, 22221 McClellan Road, 95014, View Map",
+      "city": "cupertino",
+      "category": "family",
+      "cost": "free",
+      "description": "Community members are invited to visit the Baer Blacksmith Shop from 11 a.m. to 3 p.m. and learn about early Cupertino history, the craft of blacksmithing, and learn from our experienced blacksmith, who will be firing the forge to give demonstrations.",
+      "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Baer-Blacksmith-Shop-Demonstrations",
+      "source": "City of Cupertino",
+      "kidFriendly": true
+    },
+    {
+      "id": "9c2236ed9df6",
+      "title": "Baer Blacksmith Shop Demonstrations",
+      "date": "2027-03-27",
+      "displayDate": "Sat, Mar 27",
+      "time": "11:00 AM",
+      "endTime": "03:00 PM",
+      "venue": "McClellan Ranch Preserve",
+      "address": "McClellan Ranch Preserve, 22221 McClellan Road, 95014, View Map",
+      "city": "cupertino",
+      "category": "family",
+      "cost": "free",
+      "description": "Community members are invited to visit the Baer Blacksmith Shop from 11 a.m. to 3 p.m. and learn about early Cupertino history, the craft of blacksmithing, and learn from our experienced blacksmith, who will be firing the forge to give demonstrations.",
+      "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Baer-Blacksmith-Shop-Demonstrations",
       "source": "City of Cupertino",
       "kidFriendly": true
     },
@@ -3057,7 +3057,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost",
         "date": "2026-12-05",
         "time": "4:00 PM",
-        "checkedAt": "2026-11-28T22:44:30.067Z"
+        "checkedAt": "2026-11-29T02:52:59.998Z"
       }
     },
     {
@@ -3098,7 +3098,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-26",
         "date": "2026-12-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-11-28T22:44:30.068Z"
+        "checkedAt": "2026-11-29T02:52:59.998Z"
       }
     },
     {
@@ -3122,7 +3122,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-1",
         "date": "2026-12-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-11-28T22:44:30.068Z"
+        "checkedAt": "2026-11-29T02:52:59.999Z"
       }
     },
     {
@@ -3146,7 +3146,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-27",
         "date": "2026-12-11",
         "time": "7:00 PM",
-        "checkedAt": "2026-11-28T22:44:30.069Z"
+        "checkedAt": "2026-11-29T02:53:00.001Z"
       }
     },
     {
@@ -3170,7 +3170,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-28",
         "date": "2026-12-14",
         "time": "7:00 PM",
-        "checkedAt": "2026-11-28T22:44:30.074Z"
+        "checkedAt": "2026-11-29T02:53:00.007Z"
       }
     },
     {
@@ -3194,7 +3194,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/wang-leehom",
         "date": "2026-12-19",
         "time": "8:00 PM",
-        "checkedAt": "2026-11-28T22:44:30.074Z"
+        "checkedAt": "2026-11-29T02:53:00.007Z"
       }
     },
     {
@@ -3218,7 +3218,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-29",
         "date": "2026-12-26",
         "time": "7:00 PM",
-        "checkedAt": "2026-11-28T22:44:30.074Z"
+        "checkedAt": "2026-11-29T02:53:00.007Z"
       }
     },
     {
@@ -3242,7 +3242,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
         "date": "2026-12-27",
         "time": "1:00 PM",
-        "checkedAt": "2026-11-28T22:44:30.074Z"
+        "checkedAt": "2026-11-29T02:53:00.007Z"
       }
     },
     {
@@ -3266,7 +3266,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-11-28T22:44:30.074Z"
+        "checkedAt": "2026-11-29T02:53:00.008Z"
       }
     },
     {
@@ -3290,7 +3290,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-11-28T22:44:30.074Z"
+        "checkedAt": "2026-11-29T02:53:00.008Z"
       }
     },
     {
@@ -3314,7 +3314,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-11-28T22:44:30.075Z"
+        "checkedAt": "2026-11-29T02:53:00.010Z"
       }
     },
     {

@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-11-28T22:51:31.163Z",
-  "eventCount": 3806,
+  "updatedAt": "2026-11-29T02:59:53.288Z",
+  "eventCount": 3817,
   "events": [
     {
       "id": "17ac3551147c",
@@ -88479,6 +88479,27 @@
       "firstSeenAt": "2026-11-08T01:38:54.730Z"
     },
     {
+      "id": "scu-2ea654af3b33662f",
+      "title": "Santa Clara University Men's Basketball vs Utah Tech",
+      "date": "2026-11-28",
+      "displayDate": "Sat, Nov 28",
+      "time": "4:00 PM",
+      "endTime": "6:00 PM",
+      "venue": "Leavey Event Center",
+      "address": "500 El Camino Real, Santa Clara",
+      "city": "santa-clara",
+      "category": "sports",
+      "cost": "paid",
+      "description": "Join Santa Clara Men's Basketball as the Broncos take on Utah Tech on Saturday, November 28, at 4:00 PM at the Leavey Center!",
+      "url": "https://scubroncos.scu.edu/events/santa-clara-mens-basketball-vs-utah-tech-l93udr",
+      "source": "Santa Clara University",
+      "kidFriendly": false,
+      "audienceAge": "all",
+      "image": "https://render.vivenu.com/image?url=https%3A%2F%2Fs3.eu-central-1.amazonaws.com%2Fyt-s3%2F89dd0382-f497-4545-ad5b-7e9820ed5f01.jpg&forceWebP=true&objectFit=cover&width=1920&height=1080&upscale=false",
+      "blurb": "Watch the Santa Clara Broncos take on Utah Tech in men's basketball at the Leavey Event Center.",
+      "firstSeenAt": "2026-11-18T09:42:01.944Z"
+    },
+    {
       "id": "sjpl-68fc0358c313c23700ded895",
       "title": "Easy Tech Seniors",
       "date": "2026-11-28",
@@ -88659,6 +88680,37 @@
       "firstSeenAt": "2026-11-22T00:44:23.450Z"
     },
     {
+      "id": "sjpl-6984cee8cbf6405d35666d14",
+      "title": "Volunteer Away Your Fines",
+      "date": "2026-11-28",
+      "displayDate": "Sat, Nov 28",
+      "time": "3:00 PM",
+      "endTime": "5:00 PM",
+      "venue": "Alviso Library",
+      "address": "5050 North First St. San Jose",
+      "city": "san-jose",
+      "registration": "required",
+      "registrationClosesBy": "2026-11-28T23:00:00.000Z",
+      "category": "community",
+      "cost": "free",
+      "description": "Help keep the library clean and welcoming. The library credits $20 toward your fines for each hour you volunteer. Volunteers will clean book covers with disinfecting wipes, dust shelves, and organize library materials. They will also use disinfecting wipes on computer mice and mouse pads, clear dust and debris with compressed air, and check books for damage such as torn pages or pen marks. Volunteers must commit to the full session. Anyone under 15 must volunteer with a parent or guardian. No experience or special skills are needed. Training and supplies will be provided. Space is limited.",
+      "sourceAudiences": [
+        "Adults, ages 18+",
+        "Kids, ages 5-10",
+        "Pre-Teens, ages 10-12",
+        "Seniors, ages 65+",
+        "Teens, ages 12-18"
+      ],
+      "attendanceNote": "Register online. For help registering, call or visit the library's information desk. Space is limited.",
+      "url": "https://sjpl.bibliocommons.com/events/6984cee8cbf6405d35666d14",
+      "source": "San Jose Public Library",
+      "kidFriendly": true,
+      "audienceAge": "all",
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/b63271fbf238209646ead24b0366049a/sjplbpt_volunteerawayyourfines.png",
+      "blurb": "Work off your library fines by volunteering to help keep the Alviso Library clean and welcoming.",
+      "firstSeenAt": "2026-11-22T00:44:23.450Z"
+    },
+    {
       "id": "sjpl-69e687f0b6c4ac1fedcda518",
       "title": "Reading to Children",
       "date": "2026-11-28",
@@ -88763,6 +88815,35 @@
       "firstSeenAt": "2026-11-22T00:44:23.450Z"
     },
     {
+      "id": "sjpl-6a3f10c0f56bd86e00b95e6e",
+      "title": "Language and Culture Swap",
+      "date": "2026-11-28",
+      "displayDate": "Sat, Nov 28",
+      "time": "4:30 PM",
+      "endTime": "5:30 PM",
+      "venue": "Alum Rock Library",
+      "address": "3090 Alum Rock Ave San Jose",
+      "city": "san-jose",
+      "registration": "none",
+      "registrationClosesBy": null,
+      "category": "education",
+      "cost": "free",
+      "description": "¿Hablas español y quieres aprender inglés? Speak English and want to learn Spanish? Build community with people from different linguistic and cultural backgrounds. Everyone has something to contribute! Construye comunidad con personas de diferentes antecedentes lingüísticos y culturales. ¡Todos tienen algo que aportar! In this program, Spanish-proficient participants with limited English skills will share their linguistic and cultural knowledge with English-proficient participants with limited Spanish skills and vice versa to create a mutually enriching learning experience. En este programa, los participantes con dominio del español y habilidades limitadas en inglés compartirán sus conocimientos lingüísticos y culturales con participantes con dominio del inglés y habilidades limitadas en español, y viceversa, para crear una experiencia de aprendizaje mutuamente enriquecedora. Free. Registration requested but not required.",
+      "sourceAudiences": [
+        "Adults, ages 18+",
+        "Seniors, ages 65+",
+        "Teens, ages 12-18"
+      ],
+      "url": "https://sjpl.bibliocommons.com/events/6a3f10c0f56bd86e00b95e6e",
+      "source": "San Jose Public Library",
+      "kidFriendly": false,
+      "attendanceNote": "Advance signup is optional.",
+      "audienceAge": "all",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/event-images/language-and-culture-swap-alum-rock-library-san-jose-1795386344091-280.webp",
+      "blurb": "Swap English and Spanish conversation with neighbors building cross-cultural friendships at Alum Rock Library.",
+      "firstSeenAt": "2026-11-22T22:26:07.847Z"
+    },
+    {
       "id": "sjpl-6a405cd36db61d280098800f",
       "title": "Crochet Together",
       "date": "2026-11-28",
@@ -88843,6 +88924,31 @@
       "firstSeenAt": "2026-11-22T00:44:23.450Z"
     },
     {
+      "id": "sjpl-6a74e38b0d65ac360044e7c4",
+      "title": "Tech Mentor",
+      "date": "2026-11-28",
+      "displayDate": "Sat, Nov 28",
+      "time": "4:00 PM",
+      "endTime": "6:00 PM",
+      "venue": "King Library",
+      "address": "150 E San Fernando St San Jose",
+      "city": "san-jose",
+      "category": "education",
+      "cost": "free",
+      "description": "Need help printing or using Word and Excel? Want to set up an email account? Need ideas on tech security? Questions about accessing SJPL e-resources? Volunteer tech mentors can help with basic tasks and more advanced troubleshooting. Free. No registration or appointment required. Just drop by and ask for assistance.",
+      "sourceAudiences": [
+        "Adults, ages 18+",
+        "Seniors, ages 65+"
+      ],
+      "url": "https://sjpl.bibliocommons.com/events/6a74e38b0d65ac360044e7c4",
+      "source": "San Jose Public Library",
+      "kidFriendly": false,
+      "audienceAge": "adult",
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/76fe3771af765c7dea9bb29e7a81072e/TechMentorFriendly.png",
+      "blurb": "Bring your questions about printing, Word, Excel, email setup, or tech security to volunteer tech mentors.",
+      "firstSeenAt": "2026-11-22T00:44:23.450Z"
+    },
+    {
       "id": "sjpl-6a945bd936204e08fbb85196",
       "title": "Family Storytime & Stay and Play",
       "date": "2026-11-28",
@@ -88868,6 +88974,33 @@
       "firstSeenAt": "2026-11-22T09:11:49.151Z"
     },
     {
+      "id": "sjpl-6ab40681101eb7003f325d84",
+      "title": "Asistencia para Búsqueda de Trabajo",
+      "date": "2026-11-28",
+      "displayDate": "Sat, Nov 28",
+      "time": "5:00 PM",
+      "endTime": "6:30 PM",
+      "venue": "Hillview Library",
+      "address": "1600 Hopkins Dr San Jose",
+      "city": "san-jose",
+      "registration": "appointment-only",
+      "category": "community",
+      "cost": "free",
+      "description": "¿Buscas apoyo para avanzar en tu carrera? ¡Estamos aquí para ayudarte! Ofrecemos asistencia gratuita para preparar un currículum y una carta de presentación que destaquen tus habilidades y experiencia. Te guiamos para encontrar vacantes en los principales sitios web de trabajo. Te ayudamos a completar solicitudes, verificar tu historial laboral y preparar otros documentos esenciales para tu contratación. Recibe consejos para responder con confianza en las entrevistas y saber qué decir, qué evitar y cómo causar una excelente impresión. Prepárate para el examen escrito de manejo con materiales y preguntas de práctica.",
+      "sourceAudiences": [
+        "Adults, ages 18+",
+        "Seniors, ages 65+"
+      ],
+      "attendanceNote": "De martes a sábado, solo con cita previa. Para agendar su cita, comuníquese con Marlene Sanchez por correo electrónico (marlene.sanchez@sjlibrary.org) o por teléfono (408.808.3033).",
+      "url": "https://sjpl.bibliocommons.com/events/6ab40681101eb7003f325d84",
+      "source": "San Jose Public Library",
+      "kidFriendly": false,
+      "audienceAge": "adult",
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/08cd3bcad69ec9ea2158c4178906316b/AdobeStock_78607497.jpg",
+      "blurb": "Get free job search help at Hillview Library, including support with building a resume and cover letter.",
+      "firstSeenAt": "2026-11-22T00:44:23.450Z"
+    },
+    {
       "id": "sjpl-6ac51f469dbc2b002c8caeee",
       "title": "Guided Meditation & Yoga for Wellness and Stress Relief",
       "date": "2026-11-28",
@@ -88891,6 +89024,32 @@
       "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/91656be0a00cc3b9220c439db87d36f3/guidedmeditationyoga.jpg",
       "blurb": "Try guided meditation and simple standing or chair-based stretches led by the Dhyan Foundation.",
       "firstSeenAt": "2026-11-22T00:44:23.450Z"
+    },
+    {
+      "id": "sjpl-6ac80f07a85a2c00337e26a6",
+      "title": "LEGO Club - Club LEGO",
+      "date": "2026-11-28",
+      "displayDate": "Sat, Nov 28",
+      "time": "3:00 PM",
+      "endTime": "4:30 PM",
+      "venue": "Biblioteca Latinoamericana Library",
+      "address": "921 South First St San Jose",
+      "city": "san-jose",
+      "category": "family",
+      "cost": "free",
+      "description": "LEGO Club gives children a chance to build whatever they like with LEGO bricks. They can work on their own or build as a team. No registration is required. Recommended for children ages 3 to 17 and their families or caregivers. LEGO is a trademark of the LEGO Group of companies, which does not sponsor, authorize, or endorse this site. En el Club LEGO, los niños tendrán la oportunidad de ser creativos y construir lo que quieran con mucho LEGO. Pueden trabajar en sus propias creaciones o construir en equipo. No es necesario inscribirse. Recomendado para niños de 3 a 17 años y sus familias o cuidadores. LEGO es una marca comercial del grupo de empresas LEGO, que no patrocina, autoriza ni respalda este sitio.",
+      "sourceAudiences": [
+        "Kids, ages 5-10",
+        "Pre-Teens, ages 10-12",
+        "Teens, ages 12-18"
+      ],
+      "url": "https://sjpl.bibliocommons.com/events/6ac80f07a85a2c00337e26a6",
+      "source": "San Jose Public Library",
+      "kidFriendly": true,
+      "audienceAge": "kids",
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/2e9a5b01967b387c64631ac5d3d9e8fe/sjplbe_buildingblocks.jpg",
+      "blurb": "Build whatever you like from LEGO bricks, on your own or as a team, at a drop-in club with no registration required.",
+      "firstSeenAt": "2026-11-25T00:49:20.139Z"
     },
     {
       "id": "sjpl-6ad13411fee2d21deb238d87",
@@ -88948,6 +89107,31 @@
       "firstSeenAt": "2026-11-22T22:26:07.847Z"
     },
     {
+      "id": "sjpl-6ada5b40fee2d21deb251964",
+      "title": "Kid-Free Films: Knives Out",
+      "date": "2026-11-28",
+      "displayDate": "Sat, Nov 28",
+      "time": "3:00 PM",
+      "endTime": "5:15 PM",
+      "venue": "Educational Park Library",
+      "address": "1772 Educational Park Dr. San Jose",
+      "city": "san-jose",
+      "category": "arts",
+      "cost": "free",
+      "description": "Enjoy an adults-only space for movies at the library! This month, we'll watch Knives Out. Feel free to bring your own snacks to enjoy while we watch! This program is for adults (18+). Runtime: 2 hours 15 minutes. Rating: PG-13. This program is sponsored by the San José Public Library Foundation.",
+      "sourceAudiences": [
+        "Adults, ages 18+",
+        "Seniors, ages 65+"
+      ],
+      "url": "https://sjpl.bibliocommons.com/events/6ada5b40fee2d21deb251964",
+      "source": "San Jose Public Library",
+      "kidFriendly": false,
+      "audienceAge": "adult",
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/c5cb9372158732b6aaa1a1eaeff51f30/KnivesOut.jpg",
+      "blurb": "Watch Knives Out with other adults in an 18-and-over library screening, and bring your own snacks to enjoy during the film.",
+      "firstSeenAt": "2026-11-22T22:26:07.847Z"
+    },
+    {
       "id": "sjpl-6adbe64211bbf300684d193f",
       "title": "Silent Book Club",
       "date": "2026-11-28",
@@ -88970,6 +89154,31 @@
       "audienceAge": "adult",
       "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/eef8bbcc7ae1f8a97f858c71fe3c2851/sjplbet_bookauthor.png",
       "blurb": "Read quietly alongside other book lovers in the fireplace and magazine area at Vineland Library on Saturday morning.",
+      "firstSeenAt": "2026-11-22T22:26:07.847Z"
+    },
+    {
+      "id": "sjpl-6ae0f24a9dbc2b002c916445",
+      "title": "Trợ Giúp Kỹ Năng Máy Tính Bằng Tiếng Việt",
+      "date": "2026-11-28",
+      "displayDate": "Sat, Nov 28",
+      "time": "3:30 PM",
+      "endTime": "4:30 PM",
+      "venue": "Evergreen Library",
+      "address": "2635 Aborn Rd San Jose",
+      "city": "san-jose",
+      "category": "community",
+      "cost": "free",
+      "description": "Có cô chú hay ông bà, cha mẹ mình đang gặp chút khó khăn khi dùng điện thoại thông minh, tải ứng dụng, hay muốn gọi video để gặp con cháu mà chưa biết cách không ạ? Quý vị hãy ghi danh cho người thân để họ tham gia chương trình Hỗ trợ Công nghệ 1-kèm-1 miễn phí. Chúng tôi sẽ hướng dẫn tận tình các kỹ năng sau: Sử dụng điện thoại, máy tính bảng và máy tính cơ bản; Cách tải và sử dụng các ứng dụng hữu ích; Cách gọi video (Zoom, Google Meet...) để kết nối với gia đình; Giải đáp các thắc mắc về AI mới; Cách tra cứu trang web của Thư Viện San Jose và sử dụng các tài nguyên số bổ ích. Lưu ý: Chương trình tập trung hỗ trợ các câu hỏi và thao tác công nghệ cơ bản. Chào đón quý vị tới gặp nhân viên thư viện nếu có câu hỏi đơn giản. Cách thức ghi danh: Xin ghi danh đặt hẹn trước (thư viện sẽ ưu tiên cho người có lịch hẹn): Gọi điện thoại: (408) 808-3060. Hoặc gửi email cho cô Rebecca Quan: rebecca.quan@sjlibrary.org",
+      "sourceAudiences": [
+        "Adults, ages 18+",
+        "Seniors, ages 65+"
+      ],
+      "url": "https://sjpl.bibliocommons.com/events/6ae0f24a9dbc2b002c916445",
+      "source": "San Jose Public Library",
+      "kidFriendly": false,
+      "audienceAge": "adult",
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/053124cee8d0d193a209b33e748168d3/sjplbet_computerhelp.png",
+      "blurb": "Sign up a parent or grandparent for free one-on-one tech help in Vietnamese with smartphones, apps and video calls.",
       "firstSeenAt": "2026-11-22T22:26:07.847Z"
     },
     {
@@ -89146,6 +89355,30 @@
       "firstSeenAt": "2026-11-23T10:51:20.379Z"
     },
     {
+      "id": "stanford-53737452675144-2026-11-28",
+      "title": "Public Tour | A Closer Look",
+      "date": "2026-11-28",
+      "displayDate": "Sat, Nov 28",
+      "time": "3:00 PM",
+      "endTime": "4:00 PM",
+      "ongoing": false,
+      "venue": "Cantor Arts Center",
+      "address": "328 Lomita Drive, Stanford, CA 94305",
+      "city": "palo-alto",
+      "category": "arts",
+      "cost": "free",
+      "description": "Discover new details, perspectives, and connections with Cantor's \"A Closer Look\" tours.",
+      "url": "https://events.stanford.edu/event/copy-of-public-tour-a-closer-look",
+      "source": "Stanford Events",
+      "kidFriendly": false,
+      "registration": "none",
+      "attendanceNote": "Tours are first come, first served.",
+      "audienceAge": "all",
+      "image": "https://localist-images.azureedge.net/photos/53737452629063/huge/f500728ae5e56c44731683d92cf98a10c5fbbf1e.jpg",
+      "blurb": "Take a guided tour of the Cantor Arts Center galleries to discover new details and connections among selected works.",
+      "firstSeenAt": "2026-11-23T10:51:20.379Z"
+    },
+    {
       "id": "stanford-53818764048938-2026-11-28",
       "title": "Gallery Conversations | JANE!",
       "date": "2026-11-28",
@@ -89166,6 +89399,53 @@
       "image": "https://localist-images.azureedge.net/photos/53818823543672/huge/08fb138cdc2527c77f963e09fac6886eb26e58b3.jpg",
       "blurb": "Join a Museum Engagement Guide for casual conversation inside the JANE! exhibition at Cantor Arts Center.",
       "firstSeenAt": "2026-11-23T10:51:20.379Z"
+    },
+    {
+      "id": "tm-LvZ18QRbStcczMQvhC0LJ",
+      "title": "Frosty's Christmas Bar - San Jose, CA",
+      "date": "2026-11-28",
+      "displayDate": "Sat, Nov 28",
+      "time": "6:00 PM",
+      "endTime": null,
+      "venue": "The Continental Bar - Lounge and Patio",
+      "address": "349 S 1st St",
+      "city": "san-jose",
+      "category": "community",
+      "cost": "paid",
+      "description": "",
+      "url": "https://www.universe.com/events/frostys-christmas-bar-san-jose-ca-tickets-PDBG10?ref=ticketmaster",
+      "source": "Ticketmaster",
+      "kidFriendly": false,
+      "sourceAudiences": [
+        "Adults, ages 21+"
+      ],
+      "audienceAge": "adult",
+      "attendanceNote": "Ages 21+. Bring a physical government-issued photo ID.",
+      "image": "https://images.unsplash.com/photo-1770732165218-aaaf6c5f320d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxjb21tdW5pdHklMjBldmVudCUyMGdhdGhlcmluZyUyMG91dGRvb3J8ZW58MHwyfHx8MTc3NzIzMDYxNXww&ixlib=rb-4.1.0&q=80&w=400",
+      "blurb": "Visit Frosty's Christmas Bar, a holiday-themed pop-up at The Continental Bar's lounge and patio in San Jose.",
+      "firstSeenAt": "2026-11-20T22:40:22.058Z"
+    },
+    {
+      "id": "tm-Z7r9jZ1AAAb0x",
+      "title": "Give Thanks Festival (18 and Over)",
+      "date": "2026-11-28",
+      "displayDate": "Sat, Nov 28",
+      "time": "6:00 PM",
+      "endTime": null,
+      "venue": "San Jose McEnery Convention Center",
+      "address": "150 W San Carlos St, San Jose, CA 95113",
+      "city": "san-jose",
+      "category": "music",
+      "cost": "paid",
+      "description": "Crankdat and Wooli headline this night of the electronic music festival. It runs from 6 PM to 1 AM the next morning.",
+      "url": "https://givethanksfestival.com/tickets",
+      "source": "Ticketmaster",
+      "kidFriendly": false,
+      "audienceAge": "adult",
+      "blurb": "Hear Crankdat and Wooli at the Give Thanks electronic music festival.",
+      "attendanceNote": "As of November 26, Saturday general admission and multiday passes were sold out. Check the official ticket guide for Saturday VIP. General admission is 18+ and VIP is 21+.",
+      "image": "https://givethanksfestival.com/media/social/give-thanks-2026-full-lineup-banner-e49d482aefce.jpg",
+      "firstSeenAt": "2026-11-20T01:21:52.433Z"
     }
   ]
 }
