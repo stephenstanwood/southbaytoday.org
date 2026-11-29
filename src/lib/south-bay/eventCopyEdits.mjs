@@ -415,6 +415,14 @@ const EDITS = {
         "Llame al $1 para inscribirse. Por favor, entre a la biblioteca",
       ],
       [
+        "Por favor, entre a la biblioteca por la puerta del lado de la entrada/estacionamiento.",
+        "Entre por la puerta del lado del acceso vehicular y del estacionamiento.",
+      ],
+      [
+        "Please enter the library through the door located on the driveway/parking lot side of the building.",
+        "Use the door on the side of the building by the driveway and parking lot.",
+      ],
+      [
         "Please note that the One-On-One Reading Tutor for Kids is a program to encourage young readers to practice their reading skills with an adult volunteer.",
         "This program gives young readers a chance to practice with an adult volunteer.",
       ],
@@ -1397,6 +1405,10 @@ const EDITS = {
       ["This is an interactive structured program", "This is an interactive, structured program"],
       ["Perfectly tailored for learners from all backgrounds whether", "It is perfectly tailored for learners from all backgrounds, whether"],
       ["the four core language skills - Speaking, Listening, Reading and Writing aligned with", "the four core language skills—speaking, listening, reading, and writing—in alignment with"],
+      [
+        "Children will learn through physical workbooks, worksheets and short audio/visual tools provided for the program, ensuring a rich and engaging experience.",
+        "Children will use printed workbooks, worksheets, and short audio and visual materials provided by the program.",
+      ],
       ["As an added challenge participants", "As an added challenge, participants"],
       ["a balloon popping battle", "a balloon-popping battle"],
       [/held on the (1st|2nd|3rd|4th|5th) (Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday) at (\d{1,2}(?::\d{2})? [AP]M) of the month in /g, "held on the $1 $2 of the month at $3 in "],
