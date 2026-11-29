@@ -323,6 +323,10 @@ const EDITS = {
         "Get help preparing for college.",
       ],
       [
+        "These in-person sessions can help strengthen your knowledge, goals, letter writing, and test-taking skills to improve your college application and set you up for future success!",
+        "These in-person sessions can help you build your knowledge, clarify your goals, and improve your letter-writing and test-taking skills as you prepare your college application.",
+      ],
+      [
         /Join AACI YTI to paint along with a professional artist who has been teaching art for over (\d+)\+ years\./g,
         "Join AACI YTI to paint with a professional artist who has taught art for more than $1 years.",
       ],
