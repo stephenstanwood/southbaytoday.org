@@ -1097,10 +1097,13 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
     city: "Mountain View",
     category: "software",
     stage: "growth",
-    tagline: "The company behind ChatGPT and the GPT model series signed a 10-year lease on a 439,000 sq ft campus at 350–380 Ellis Street in Mountain View — making Silicon Valley its second major hub alongside San Francisco. Valued at $852B after a $122B raise in March 2026.",
+    // TMG Partners confirms the lease term and approximate square footage.
+    // https://www.tmgpartners.com/index.php/news/openai-signs-10-year-lease-439000-sqft-mountain-view-campus
+    // https://openai.com/index/accelerating-the-next-phase-ai/
+    tagline: "The company behind ChatGPT and the GPT model series signed a 10-year lease for roughly 439,000 square feet at 350 and 380 Ellis Street in Mountain View. In March 2026, it announced $122 billion in funding commitments at an $852 billion post-money valuation.",
     color: "#10A37F",
     url: "https://openai.com",
-    employeesNote: "~7,000+ employees globally; MV campus opening 2026",
+    employeesNote: "",
   },
 ];
 
