@@ -906,10 +906,18 @@ const EDITS = {
       [/\b(December: [\d, ]+) (?=More information coming)/g, "$1. "],
       ["In this dual focused workshop a SJPL Works Business Librarian help you learn", "In this dual-focused workshop, an SJPL Works business librarian helps you learn"],
       ["Interviewing can be very high stress and nerve racking experience.", "Interviewing can be a very high-stress and nerve-racking experience."],
+      [
+        "In this dual-focused workshop, an SJPL Works business librarian helps you learn interview and networking skills. Interviewing can be a very high-stress and nerve-racking experience. Come learn how to successfully prepare for an interview to land your next position.",
+        "An SJPL Works business librarian will share networking tips and show you how to prepare for a job interview.",
+      ],
       ["market yourself as a solution to their problem.", "market yourself as a solution to an employer's problem."],
       [
         "gets their job through someone they know, this workshop will discuss how to successfully market yourself as a solution to an employer's problem.",
         "gets their job through someone they know. In this workshop, you'll learn how to explain what you can do for an employer.",
+      ],
+      [
+        /(?:This workshop will discuss how to successfully market yourself as a solution to an employer's problem|In this workshop, you'll learn how to explain what you can do for an employer)\./g,
+        "You'll also learn how to explain what you can offer an employer.",
       ],
       ["Hillview library", "Hillview Library"],
       ["Tully library", "Tully Library"],
