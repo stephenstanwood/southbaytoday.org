@@ -50,6 +50,8 @@ export function polishCivicCopy(text, { cityId } = {}) {
   return typeof text === "string"
     ? polishCivicModifiers(text, { cityId }).replace(FULL_DATE_IN_PROSE, "$1,").replace(SQUARE_FOOT_MODIFIER, "$1-square-foot ")
       .replace(/\bA Oct\. (?=\d{1,2}\b)/g, "An Oct. ")
+      .replace("A permit was issued for a tenant improvement to an existing office building at 2115 O'Nel Drive, listed under Lattice Semiconductor Corp.",
+        "A permit listed under Lattice Semiconductor Corp. covers a tenant improvement to an existing office building at 2115 O'Nel Drive.")
       .replace(/\bwith up to (\d+(?:\.\d+)?%) for construction contingency(?=\.|$)/g, "with a construction contingency of up to $1")
       .replace("Hangul Day/Korean National Foundation Day", "Hangul Day / Korean National Foundation Day")
       .replace("take part: in-person, online, and written public comment", "take part: in person, online, and through written public comment")

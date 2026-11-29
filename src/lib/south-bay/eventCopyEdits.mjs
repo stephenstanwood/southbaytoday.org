@@ -150,6 +150,10 @@ const EDITS = {
       ],
       ["Don't just dream of a winter wonderland, create your own.", "Don't just dream of a winter wonderland. Create your own."],
       [
+        "Join us for the return of Polar Play Days at The Tech Interactive, where we're ready to chill out and have some STEM-tastic fun! Get ready to slip and slide your way into the coolest winter event around.",
+        "Try hands-on winter-themed STEM activities at The Tech Interactive during Polar Play Days.",
+      ],
+      [
         "Get excited for a mini-party of awesome crafts and tasty snacks… because we're excited to treat you! The Mini Member Holiday Party will feature a members-only Cookie Cutters workshop in an exclusive Members' Lounge, plus snacks, drinks, and surprise bonus activities… all in a winter wonderland of refreshments and relaxation. See you there!",
         "Celebrate the holidays with crafts, snacks, drinks, and surprise activities. The party includes a members-only Cookie Cutters workshop in the Members' Lounge.",
       ],
