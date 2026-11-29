@@ -2184,6 +2184,18 @@ const EDITS = {
         "Children of all ages and their families or caregivers can build early literacy skills through songs, rhymes, fingerplays, and movement.",
       ],
       [
+        "Do you need to brush up on your computer skills? Whether you need assistance putting together a Word document, Excel spreadsheet, or PowerPoint presentation, submitting an online job application or other government document, or learning a new online tool, our experienced and dedicated tech tutors can help!",
+        "Tech tutors can help you create a Word document, Excel spreadsheet, or PowerPoint presentation. They can also help you submit an online job application or a government document, or learn to use a new online tool.",
+      ],
+      [
+        /Current Weekly Schedule: Wednesdays at (\d{1,2}(?::\d{2})? PM) \(in the Internet Cafe\); Thursdays at (\d{1,2}(?::\d{2})? AM) - assistance available in English or Mandarin Chinese \(in the Group Study Room\); Saturdays at (\d{1,2}(?::\d{2})? AM) \(in the Group Study Room\)\./g,
+        "Wednesday sessions meet at $1 in the Internet Cafe. Thursday sessions meet at $2 in the Group Study Room, with help in English or Mandarin Chinese. Saturday sessions meet at $3 in the Group Study Room.",
+      ],
+      [
+        "Coloring sheets and pencils are provided every first Thursday of the month in Group Study Room B. Relax and explore your creativity with this great activity!",
+        "The library provides coloring sheets and pencils in Group Study Room B on the first Thursday of each month.",
+      ],
+      [
         "How To Attend: Participants are encouraged to pre-register; however, drop-ins are also considered.",
         "Advance registration is encouraged. Drop-ins are also considered.",
       ],
@@ -3216,6 +3228,16 @@ const EDITS = {
     description: [
       PALO_ALTO_PHOTOGRAPHY_NAME_EDIT,
       [": NOT Available", ": unavailable"],
+      [
+        /Join us at the Rinconada Library for some extra study space \(and snacks!\) in the Embarcadero Room: (.+?)(?= This study space is open to teens only\.)/g,
+        (_match, schedule) => {
+          const hours = schedule
+            .replace(/\b(\d{1,2}:\d{2})-(\d{1,2}:\d{2}) pm\b/gi, "$1–$2 PM")
+            .replace("Saturday, December 12: 12-5:45;", "Saturday, December 12: 12–5:45 PM;")
+            .replaceAll("; ", ". ");
+          return `Join us in Rinconada Library's Embarcadero Room for extra study space and snacks. ${hours}`;
+        },
+      ],
       [
         "Join us for a monthly meetup designed for intermediate and advanced photographers hosted by Matthew TW Huang. Whether you're into portrait, landscape, or any other type of photography, all are welcome!",
         "Matthew TW Huang hosts this monthly meetup for intermediate and advanced photographers. Whether you shoot portraits, landscapes, or something else, you're welcome.",
