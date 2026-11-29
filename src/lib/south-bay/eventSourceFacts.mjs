@@ -8055,7 +8055,7 @@ const CORRECTIONS = [
       attendanceStatus: "needs-confirmation",
       blurb: "Columbia University researcher Alexander Nectow discusses heart–brain interactions and cardiovascular dysfunction.",
     },
-    appendAttendanceNote: "Stanford’s calendar lists this talk as open to everyone. The host describes the series as for Stanford research members, students, and affiliates. Confirm eligibility with the host before registering.",
+    appendAttendanceNote: "Stanford's calendar lists this talk as open to everyone. The host describes the series as for Stanford research members, students, and affiliates. Confirm eligibility with the host before registering.",
   },
   // The dated SCCLD event page supplies the signup opening and branch address.
   {
@@ -8074,7 +8074,7 @@ const CORRECTIONS = [
     aliasUrls: ["https://sjmusart.org/walk-naturalist-december-2026"],
     facts: (event) => ({
       ...(event.title === "Walk with a Naturalist Family Tour" ? { title: "Walk with a Naturalist" } : {}),
-      blurb: "Explore the exhibition a small ocean swallowed on a guided tour for all ages. The tour is included with museum admission.",
+      blurb: "Explore the exhibition \"a small ocean swallowed\" on a guided tour for all ages. The tour is included with museum admission.",
       ...(event.time === "12:30 PM" && event.endTime == null ? { endTime: "1:30 PM" } : {}),
       ...(event.cost == null ? { cost: "paid", costNote: "Tour included with museum admission" } : {}),
     }),

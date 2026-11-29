@@ -3466,7 +3466,7 @@ const EDITS = {
       ],
       [
         "A family tour of the museum's galleries led with a naturalist's perspective. Free with Museum admission.",
-        "See the museum's galleries from a naturalist's perspective on a guided family tour. The tour is free with museum admission.",
+        "See the museum's galleries from a naturalist's perspective on a guided family tour. The tour is included with museum admission.",
       ],
       [
         "Live holiday harp music at the museum. Free with Museum admission.",
