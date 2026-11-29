@@ -2747,6 +2747,10 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#0369a1",
     url: "https://eliyan.com",
   },
+  // The February Series A1 closed at $50M, bringing total funding to $74M.
+  // July's announcement confirms another $60M in Series A2 financing.
+  // https://chipagents.ai/newsroom/chipagents-series-a1-74m
+  // https://chipagents.ai/newsroom/chipagents-series-a2-134m
   {
     id: "chipagents-series-a2",
     name: "ChipAgents",
@@ -2756,7 +2760,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     amount: "$60M",
     date: "2026-07-29",
     tagline:
-      "Six months after closing a $74M Series A, the Santa Clara startup added $60M more and pushed the round to $134M. Its AI agents take a written chip spec and turn it into production-ready design code, the tests that prove the design works, and automated answers for why a test failed — work that normally eats months of engineer time. B Capital came in new alongside existing backers Bessemer Venture Partners, Micron, MediaTek, Ericsson, and ScOp. Founder and CEO William Wang says recurring revenue grew sixfold in the first half of 2026, with the platform now running at more than 120 semiconductor companies.",
+      "The Santa Clara startup raised $60M in July's Series A2. It raised $50M in February's Series A1, which brought total funding at the time to $74M. Its AI agents take a written chip spec and turn it into production-ready design code, the tests that prove the design works, and automated answers for why a test failed — work that normally eats months of engineer time. B Capital came in new alongside existing backers Bessemer Venture Partners, Micron, MediaTek, Ericsson, and ScOp. Founder and CEO William Wang says recurring revenue grew sixfold in the first half of 2026, with the platform now running at more than 120 semiconductor companies.",
     color: "#7c3aed",
     url: "https://chipagents.ai",
   },
