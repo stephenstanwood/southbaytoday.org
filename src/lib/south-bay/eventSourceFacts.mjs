@@ -3271,6 +3271,17 @@ const CORRECTIONS = [
         || (ticketId && event.url === `https://tickets.thetech.org/events/${ticketId}`)),
     facts: { category, description, blurb },
   })),
+  // The museum classifies Polar Play Days as a family program. Some special
+  // activities cost extra or require a reservation.
+  // https://www.thetech.org/polar
+  {
+    dateFrom: "2026-12-02", dateThrough: "2027-01-03",
+    matches: (event) => event.source === "The Tech Interactive"
+      && event.title === "Polar Play Days"
+      && event.url === "https://tickets.thetech.org/events/f4a8a127-14ee-4150-ca58-24df1287e87c",
+    facts: { category: "family" },
+    appendAttendanceNote: "Museum admission is required. Some activities may cost extra or require a reservation.",
+  },
   // The Tech's IMAX page identifies both film runs. The PG-13 advisory
   // follows the film across its showtimes (MPA certificates 55924 and 56039).
   // https://www.thetech.org/imax/
@@ -4985,6 +4996,33 @@ const CORRECTIONS = [
       cost: "free", registration: REGISTRATION_REQUIRED,
       attendanceNote: "Free tour; advance registration is required. Use the November 15 RSVP link on the organizer's event page.",
     },
+  },
+  // The athletics schedule gives the home arena and links public tickets.
+  // https://sjsuspartans.com/sports/mens-basketball/schedule?path=mbball
+  // https://ise.engr.sjsu.edu/elections/ gives the arena's street address.
+  {
+    date: "2026-12-05",
+    matches: (event) => !event.virtual
+      && event.url === "https://events.sjsu.edu/event/mens-basketball-san-jose-state-vs-seattle",
+    facts: (event) => {
+      const cost = event.cost ?? "paid";
+      if (event.venue && !/^San Jos[eé](?:, Calif\.?| State University)$/i.test(event.venue)) return { cost };
+      return {
+        cost,
+        venue: "Provident Credit Union Event Center",
+        address: "290 S 7th St, San Jose, CA 95112",
+      };
+    },
+  },
+  // Link the campus listing to Fever's confirmed 5:30 PM show. It is also the
+  // ticket page for the retired Hammer Theatre entry for this performance.
+  // https://feverup.com/m/132337
+  {
+    date: "2026-12-05",
+    matches: (event) => !event.virtual && event.time === "5:30 PM"
+      && event.url === "https://events.sjsu.edu/event/candlelight-vivaldis-four-seasons-and-more",
+    facts: { cost: "paid", url: "https://feverup.com/m/132337" },
+    appendAttendanceNote: "Buy tickets through Fever before arriving. Ages 8 and up. Ages 8–15 need an accompanying adult.",
   },
   // These two SJSU games are on the road. The original occurrence pages name
   // Irvine and Davis; a San Jose publisher never establishes a local venue.

@@ -17,6 +17,51 @@ import { isEventPublishable } from "./eventOccurrence.mjs";
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("the December 5 basketball listing fills a missing or city-only venue", () => {
+  const event = {
+    date: "2026-12-05",
+    url: "https://events.sjsu.edu/event/mens-basketball-san-jose-state-vs-seattle",
+    cost: null,
+  };
+  for (const venue of [null, "San Jose, Calif.", "San Jose State University"]) {
+    const source = { ...event, venue, address: "" };
+    const reviewed = {
+      ...source, venue: "Provident Credit Union Event Center",
+      address: "290 S 7th St, San Jose, CA 95112", cost: "paid",
+    };
+    assert.deepEqual(applyVerifiedEventFacts(source), reviewed);
+    assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+  }
+  const relocated = { ...event, venue: "Another Arena", address: "100 Main St" };
+  assert.deepEqual(applyVerifiedEventFacts(relocated), { ...relocated, cost: "paid" });
+  const otherDate = { ...event, date: "2026-12-06" };
+  assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
+});
+
+test("Candlelight admission and Polar Play Days category follow verified listings", () => {
+  const concert = {
+    date: "2026-12-05", time: "5:30 PM", cost: null,
+    url: "https://events.sjsu.edu/event/candlelight-vivaldis-four-seasons-and-more",
+  };
+  const reviewed = applyVerifiedEventFacts(concert);
+  assert.equal(reviewed.cost, "paid");
+  assert.equal(reviewed.url, "https://feverup.com/m/132337");
+  assert.match(reviewed.attendanceNote, /Buy tickets through Fever before arriving\. Ages 8 and up\./);
+  assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+  const otherShowtime = { ...concert, time: "8:00 PM" };
+  assert.equal(applyVerifiedEventFacts(otherShowtime), otherShowtime);
+
+  const polar = {
+    date: "2026-12-06", title: "Polar Play Days", source: "The Tech Interactive",
+    category: "arts", cost: "paid",
+    url: "https://tickets.thetech.org/events/f4a8a127-14ee-4150-ca58-24df1287e87c",
+  };
+  assert.equal(applyVerifiedEventFacts(polar).category, "family");
+  assert.match(applyVerifiedEventFacts(polar).attendanceNote, /Museum admission is required/);
+  const outsideRun = { ...polar, date: "2027-01-04" };
+  assert.equal(applyVerifiedEventFacts(outsideRun), outsideRun);
+});
+
 test("Stanford's November 30 talks keep source-confirmed admission and attendance details", () => {
   const abutsa = {
     date: "2026-11-30",
