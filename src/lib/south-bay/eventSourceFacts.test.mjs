@@ -1471,7 +1471,7 @@ test("Stanford's November 30 Gunn Rotunda talk has the institute's street addres
   ]) assert.deepEqual(applyVerifiedEventFacts(changed), changed);
 });
 
-test("the Los Altos museum housing-policy talk is listed under Education", () => {
+test("the Los Altos museum housing-policy talk preserves both ways to attend", () => {
   const incoming = {
     title: "A Local History of Housing",
     date: "2027-01-20",
@@ -1479,14 +1479,29 @@ test("the Los Altos museum housing-policy talk is listed under Education", () =>
     source: "Los Altos History Museum",
     category: "arts",
     venue: null,
+    address: "",
     registration: "required",
   };
 
   const corrected = applyVerifiedEventFacts(incoming);
   assert.equal(corrected.category, "education");
-  assert.equal(corrected.venue, null);
+  assert.equal(corrected.venue, "Los Altos History Museum");
+  assert.equal(corrected.address, "51 S. San Antonio Road, Los Altos, CA 94022");
+  assert.equal(corrected.onlineUrl, "https://wl.donorperfect.net/weblink/weblink.aspx?id=187&name=E349121");
+  assert.equal(corrected.attendanceNote, "The Zoom session runs from 6 to 7 PM.");
   assert.equal(corrected.registration, "required");
   assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+
+  const onlineOnly = applyVerifiedEventFacts({
+    ...incoming, virtual: true, onlineUrl: "https://example.com/updated-zoom",
+  });
+  assert.equal(onlineOnly.venue, null);
+  assert.equal(onlineOnly.address, "");
+  assert.equal(onlineOnly.onlineUrl, "https://example.com/updated-zoom");
+
+  const relocated = applyVerifiedEventFacts({ ...incoming, venue: "New venue", address: "New address" });
+  assert.equal(relocated.venue, "New venue");
+  assert.equal(relocated.address, "New address");
 
   const exhibit = { ...incoming, title: "The Road I Call Home", url: "https://www.losaltoshistory.org/exhibit/the-road-i-call-home/" };
   assert.deepEqual(applyVerifiedEventFacts(exhibit), exhibit);

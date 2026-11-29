@@ -689,16 +689,24 @@ const CORRECTIONS = [
     }),
     appendAttendanceNote: "Register through Stanford's event page to attend in person or on Zoom.",
   },
-  // The museum's occurrence page describes a housing-policy talk and names
-  // the speakers. The calendar feed supplies the generic museum category.
+  // The museum's occurrence page names the speakers. Its booking forms confirm
+  // the museum address and a 6 PM Zoom start, half an hour after the in-person start.
+  // https://wl.donorperfect.net/weblink/weblink.aspx?id=186&name=E349121
+  // https://wl.donorperfect.net/weblink/weblink.aspx?id=187&name=E349121
   {
     date: "2027-01-20",
     url: "https://www.losaltoshistory.org/events/a-local-history-of-housing/",
-    facts: {
+    facts: event => ({
       category: "education",
+      onlineUrl: event.onlineUrl || "https://wl.donorperfect.net/weblink/weblink.aspx?id=187&name=E349121",
+      ...(!event.virtual && !event.venue?.trim() && !event.address?.trim() ? {
+        venue: "Los Altos History Museum",
+        address: "51 S. San Antonio Road, Los Altos, CA 94022",
+      } : {}),
       description: "Stanford urban studies lecturer Michael Kahan and The United Effort Organization discuss how housing policy shaped local communities and affects people looking for housing today.",
       blurb: "Hear Michael Kahan and The United Effort Organization discuss the local effects of housing policy.",
-    },
+    }),
+    appendAttendanceNote: "The Zoom session runs from 6 to 7 PM.",
   },
   // Almaden's dated listing leaves the November 24 topic open. The age-9
   // caregiver sentence sits in the series copy under the October 20 activity.
