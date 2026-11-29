@@ -31,6 +31,7 @@ import { libraryEventDetails } from "./lib/library-event-details.mjs";
 import { parseCdmCelebrationDate, parseCdmExhibitRange, parseCdmOccurrenceDate } from "./lib/cdm-events.mjs";
 import { normalizeGuadalupeEvent } from "./lib/guadalupe-events.mjs";
 import { parseBooksIncEvents } from "./lib/booksinc-events.mjs";
+import { collectTechImax, techTicketUrl } from "./lib/tech-imax.mjs";
 import {
   REGISTRATION_FULL,
   REGISTRATION_NONE,
@@ -58,7 +59,12 @@ import {
 } from "./lib/playwright-source-resilience.mjs";
 import { describeRefreshFailureContext } from "./lib/host-load.mjs";
 import { applyVerifiedEventFacts } from "../src/lib/south-bay/eventSourceFacts.mjs";
-import { isEventPublishable, TECH_INTERACTIVE_CALENDAR_URL } from "../src/lib/south-bay/eventOccurrence.mjs";
+import {
+  isEventPublishable,
+  showtimeEvidenceMatchesUrl,
+  TECH_INTERACTIVE_CALENDAR_URL,
+  TECH_INTERACTIVE_SCHEDULE_URL,
+} from "../src/lib/south-bay/eventOccurrence.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT_PATH = join(__dirname, "..", "src", "data", "south-bay", "playwright-events.json");
@@ -115,9 +121,15 @@ export async function runScraper(browser, name, fn) {
   });
   let events = [];
   let error = null;
+  let retainPrevious;
   try {
-    events = await fn(page);
-    if (refused.size) throw new Error(`calendar access returned ${[...refused].join("; ")}`);
+    events = await fn(page, {
+      reportPartialCoverage(reason, shouldRetain) {
+        error = reason;
+        retainPrevious = shouldRetain;
+      },
+    });
+    if (refused.size && !error) throw new Error(`calendar access returned ${[...refused].join("; ")}`);
   } catch (err) {
     error = err.message;
     console.log(`  ⚠️  ${name}: ${err.message}`);
@@ -125,7 +137,7 @@ export async function runScraper(browser, name, fn) {
     await page.close();
   }
   console.log(`  ${!error && events.length > 0 ? "✅" : "⚠️ "} ${name}: ${events.length} events`);
-  return { events, error };
+  return { events, error, ...(retainPrevious ? { retainPrevious } : {}) };
 }
 
 /** Try to parse a date string into YYYY-MM-DD, return null on failure */
@@ -2379,7 +2391,9 @@ async function techWorkshopOccurrences(event, ticketFacts, today, fetchBooking) 
   }).filter(event => event.date >= today);
 }
 
-export async function scrapeTheTechUpcoming(page, { today = TODAY, fetchBooking = fetchJson } = {}) {
+export async function scrapeTheTechUpcoming(page, {
+  today = TODAY, fetchBooking = fetchJson, reportPartialCoverage = () => {},
+} = {}) {
   await page.goto(TECH_INTERACTIVE_CALENDAR_URL, { waitUntil: "domcontentloaded", timeout: 30_000 });
   await page.waitForTimeout(2500);
   const raw = await page.evaluate(() => {
@@ -2402,11 +2416,13 @@ export async function scrapeTheTechUpcoming(page, { today = TODAY, fetchBooking 
       };
     }).filter(Boolean);
   });
-  const listings = raw.map((r) => {
+  const listings = raw.flatMap((r) => {
     const date = yearAwareDate(r.date);
-    if (!date || !isUsefulTitle(r.title)) return null;
+    if (!date || !isUsefulTitle(r.title)) return [];
     const time = clockFromText(r.date);
-    return {
+    const [, rangeEnd] = r.date.split(/\s+[-–—]\s+/, 2);
+    const endDate = /\b\d{4}\b/.test(rangeEnd || "") ? yearAwareDate(rangeEnd) : null;
+    const event = {
       title: r.title,
       date,
       time,
@@ -2426,11 +2442,18 @@ export async function scrapeTheTechUpcoming(page, { today = TODAY, fetchBooking 
         kind: "first-party-occurrence-page", sourceUrl: TECH_INTERACTIVE_CALENDAR_URL, date, time: normalizeClockTime(time),
       } } : {}),
     };
-  }).filter(Boolean).filter(isEventPublishable);
+    return isEventPublishable(event) ? [{ event, rangeEnd, endDate }] : [];
+  });
 
-  const events = [];
+  const possibleFilmRuns = listings.filter(({ event, rangeEnd, endDate }) => rangeEnd
+    && (!endDate || (endDate > event.date && endDate >= today))
+    && techTicketUrl(event.url) && !TECH_WORKSHOP_TICKETS.has(event.url)
+    && !/^\s*(?:NYE\s+)?LASERS:/i.test(event.title));
+  const imax = await collectTechImax(page, possibleFilmRuns, today);
+  const events = imax.showtimes.filter(isEventPublishable);
   const checkedWorkshops = new Set();
-  for (const event of listings) {
+  for (const { event } of listings) {
+    if (imax.omittedTickets.has(techTicketUrl(event.url))) continue;
     const ticketFacts = TECH_WORKSHOP_TICKETS.get(event.url);
     if (!ticketFacts) {
       if (event.date >= today) events.push(event);
@@ -2438,6 +2461,19 @@ export async function scrapeTheTechUpcoming(page, { today = TODAY, fetchBooking 
       checkedWorkshops.add(event.url);
       events.push(...await techWorkshopOccurrences(event, ticketFacts, today, fetchBooking));
     }
+  }
+  if (imax.error) {
+    // Preserve verified screenings only for dates this schedule could not
+    // establish. Freshly covered dates can remove canceled or moved times.
+    reportPartialCoverage(imax.error, (event) => {
+      const evidence = event.occurrenceEvidence;
+      return event.source === "The Tech Interactive"
+        && evidence?.kind === "first-party-occurrence-page"
+        && evidence.sourceUrl === TECH_INTERACTIVE_SCHEDULE_URL
+        && evidence.date === event.date && evidence.time === normalizeClockTime(event.time)
+        && showtimeEvidenceMatchesUrl(event) && isEventPublishable(event)
+        && !imax.coveredDays.has(event.date);
+    });
   }
   return events;
 }
@@ -2475,7 +2511,8 @@ export function collectPlaywrightSourceResults({ tasks, results, previous, today
   // regression guard below never fired: one source out of 23 is far under its
   // thresholds. So carry the previous run's events forward per-source instead.
   //
-  // Only `error` carries forward. A first-pass empty remains legitimate unless
+  // Only `error` carries forward. Partial adapters may restrict retention
+  // to the portion they could not collect. A first-pass empty is valid unless
   // the previous snapshot proves that source still has future rows; that one
   // narrow case is retried above and classified as an error only after the
   // retry also fails to prove a real empty calendar.
@@ -2485,27 +2522,24 @@ export function collectPlaywrightSourceResults({ tasks, results, previous, today
     if (!prevBySource.has(e.source)) prevBySource.set(e.source, []);
     prevBySource.get(e.source).push(e);
   }
-  const carriedForward = [];
-  for (const health of sourceHealth) {
+  const seen = new Set(events.map((event) => event.id));
+  for (const [index, health] of sourceHealth.entries()) {
     if (health.status !== "error") continue;
     const knownSources = prevHealth.get(health.id)?.sources ?? [];
-    const retained = knownSources
-      .flatMap((s) => prevBySource.get(s) ?? [])
-      .filter((e) => e.date >= today);
+    const retain = results[index].retainPrevious;
+    const retained = knownSources.flatMap((source) => prevBySource.get(source) ?? []).filter((event) => {
+      if (event.date < today || seen.has(event.id) || (retain && !retain(event))) return false;
+      seen.add(event.id);
+      return true;
+    });
     if (!retained.length) continue;
-    carriedForward.push(...retained);
-    health.count = retained.length;
+    events.push(...retained);
+    health.count += retained.length;
     health.retainedCount = retained.length;
-    health.sources = knownSources;
+    health.sources = [...new Set([...health.sources, ...retained.map(event => event.source)])];
     health.carriedForward = true;
     health.carryForwardReason = "scraper errored; retained previous run's events";
     console.warn(`  ⚠ ${health.label} errored — carrying forward ${retained.length} events from the previous run`);
-  }
-  if (carriedForward.length) {
-    const seen = new Set(events.map((e) => e.id));
-    for (const e of carriedForward) {
-      if (!seen.has(e.id)) { events.push(e); seen.add(e.id); }
-    }
   }
 
   return { events, sourceHealth };
