@@ -1356,6 +1356,22 @@ const EDITS = {
       ],
       ["To join Teens Reach you must", "To join Teens Reach, you must"],
       [
+        "Pick/Elect Leadership + Perler Beads",
+        "Choose group leaders and work with Perler beads",
+      ],
+      [
+        "Lanyards/Boondoggles",
+        "Lanyards / boondoggles",
+      ],
+      [
+        "Halloween Decorations Upcycling / Woodworking",
+        "Upcycling Halloween decorations / woodworking",
+      ],
+      [
+        "Autumn/Diwali/Thanksgiving Themed Painting on 5x7 Canvas [Acrylic Paints]",
+        "Acrylic painting on 5x7 canvas with autumn, Diwali, and Thanksgiving themes",
+      ],
+      [
         "For more information go to www.sjpl.org/teensreach All teens are welcome to participate.",
         "For more information, go to www.sjpl.org/teensreach. All teens are welcome to participate.",
       ],
@@ -1945,6 +1961,14 @@ const EDITS = {
         "Attendees will learn to make their fiction feel real, create characters that hold readers' attention, and identify plot points that work across genres.",
       ],
       ["Please register for each session of this workshop you are looking to attend.", "Register for each session you plan to attend."],
+      [
+        "Children and teens ages 5-18 are invited to join us as we practice fine motor skills while we create fun diamond art stickers.",
+        "Children and teens ages 5 to 18 can practice fine motor skills by making diamond art stickers.",
+      ],
+      [
+        "Stick 'em to your laptop, smartphone, binder or notebook... or gift them to a friend or loved one this holiday season!",
+        "Put them on a laptop, smartphone, binder, or notebook. You can also give them to a friend or loved one this holiday season.",
+      ],
       [
         "A parent or guardian must be present to assist children between 5-9 years old throughout the duration of the program.",
         "A parent or guardian must stay and help children ages 5 to 9 throughout the program.",
