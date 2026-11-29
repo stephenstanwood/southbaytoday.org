@@ -65,6 +65,8 @@ const BVA_CAFE_PROGRAM_URL = "https://www.scu.edu/cioccacenter/bronco-ventures/b
 const LINKEDIN_STREAM_DESCRIPTION = "Stream-processing meetup hosted by LinkedIn, focused on Apache Kafka, Apache Flink, and Change Data Capture.";
 const STANFORD_EP_ADMISSION = "In person: nurses and advanced practice providers $90; physicians $140; industry $390. Free for Stanford affiliates registering with a Stanford email; virtual attendance is free.";
 const SUNNYVALE_TEEN_VOLUNTEER_NOTE = "The library's bulletin and event description say signing up is optional and will get you an email reminder. The booking panel says registration is required. Check with the library before walking in.";
+const EDUCATIONAL_PARK_DROP_INS = /\bDrop[- ]ins (?:are )?permitted,? but priority is given to those who register in advance\./i;
+const EDUCATIONAL_PARK_SIGNUP_NOTE = "The booking panel says registration is required. The event description allows drop-ins and gives priority to people who register in advance. Confirm with Educational Park Library before dropping in.";
 const OPEN_MIC_ENTRY_NOTE = "Ages 18+. Two-item minimum purchase per person.";
 const OUR_TOWN_WAITLIST_NOTE = "Tickets sold out when checked November 12. TAPS distributes in-person waitlist numbers at the venue one hour before curtain; admission is not guaranteed.";
 const YULETIDE_NEWSLETTER_DESCRIPTION = "Pop-up holiday boutique with gifts, handmade items, vintage goods, holiday décor and specialty foods from local vendors. Runs Friday, Nov 20 and Saturday, Nov 21; no times given.";
@@ -8027,6 +8029,34 @@ const CORRECTIONS = [
       && /\bthe first five teens are guaranteed (?:a spot|space)\b/i.test(event.description || ""),
     appendAttendanceNote: "In-person sign-up starts at 3:45 p.m. on the day of the event. The first five teens are guaranteed a spot.",
   },
+  // The same event page requires registration in its booking panel and allows
+  // drop-ins in its description. Keep both facts and withhold recommendations.
+  // https://sjpl.bibliocommons.com/v2/events/6946e842c967cb41207dc53f
+  {
+    date: "2026-12-02",
+    matches: event => /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/6946e842c967cb41207dc53f\/?$/.test(event.url || "")
+      && event.registration === REGISTRATION_REQUIRED
+      && [event.description, event.attendanceNote].some(copy => EDUCATIONAL_PARK_DROP_INS.test(copy || "")),
+    facts: event => ({
+      registration: null,
+      ...(event.registrationClosesBy ? { registrationClosesBy: null } : {}),
+      attendanceStatus: "needs-confirmation",
+      attendanceNote: event.attendanceNote?.replace(EDUCATIONAL_PARK_DROP_INS, EDUCATIONAL_PARK_SIGNUP_NOTE),
+    }),
+    copyReplacements: [[EDUCATIONAL_PARK_DROP_INS, EDUCATIONAL_PARK_SIGNUP_NOTE]],
+    appendAttendanceNote: EDUCATIONAL_PARK_SIGNUP_NOTE,
+  },
+  // The calendar and the seminar organizer give different eligibility rules.
+  // https://cpmh.stanford.edu/seminar-series
+  {
+    date: "2026-12-01",
+    url: "https://events.stanford.edu/event/cpmh-seminar-series-cutting-edge-advances-towards-personalized-mental-health",
+    facts: {
+      attendanceStatus: "needs-confirmation",
+      blurb: "Columbia University researcher Alexander Nectow discusses heart–brain interactions and cardiovascular dysfunction.",
+    },
+    appendAttendanceNote: "Stanford’s calendar lists this talk as open to everyone. The host describes the series as for Stanford research members, students, and affiliates. Confirm eligibility with the host before registering.",
+  },
   // The dated SCCLD event page supplies the signup opening and branch address.
   {
     date: "2026-12-16",
@@ -8044,6 +8074,7 @@ const CORRECTIONS = [
     aliasUrls: ["https://sjmusart.org/walk-naturalist-december-2026"],
     facts: (event) => ({
       ...(event.title === "Walk with a Naturalist Family Tour" ? { title: "Walk with a Naturalist" } : {}),
+      blurb: "Explore the exhibition a small ocean swallowed on a guided tour for all ages. The tour is included with museum admission.",
       ...(event.time === "12:30 PM" && event.endTime == null ? { endTime: "1:30 PM" } : {}),
       ...(event.cost == null ? { cost: "paid", costNote: "Tour included with museum admission" } : {}),
     }),

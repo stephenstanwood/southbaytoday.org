@@ -9246,7 +9246,7 @@
       "venue": "Educational Park Library",
       "address": "1772 Educational Park Dr. San Jose",
       "city": "san-jose",
-      "registration": "required",
+      "registration": null,
       "category": "community",
       "cost": "free",
       "description": "You can receive $20 per hour in credit toward your library fines and earn community service hours while helping keep the library clean and welcoming. Volunteers may be asked to clean library materials, bookshelves, furniture, computers, and children's toys. Volunteers must be able to commit to the 60-minute session. Anyone under 15 must volunteer with a parent or guardian. No experience or special skills are required. The library provides supplies. Space is limited. To register, please call 408-808-3073, email ekmail@sjlibrary.org, or stop by the Educational Park Branch and speak to a staff member.",
@@ -9257,14 +9257,15 @@
         "Teens, ages 12-18",
         "Young Children, ages 0-5"
       ],
-      "attendanceNote": "Space is limited. Drop-ins are permitted, but priority is given to those who register in advance. To register, please call 408-808-3073, email ekmail@sjlibrary.org, or stop by the Educational Park Branch and speak to a staff member.",
+      "attendanceNote": "Space is limited. The booking panel says registration is required. The event description allows drop-ins and gives priority to people who register in advance. Confirm with Educational Park Library before dropping in. To register, please call 408-808-3073, email ekmail@sjlibrary.org, or stop by the Educational Park Branch and speak to a staff member.",
       "url": "https://sjpl.bibliocommons.com/events/6946e842c967cb41207dc53f",
       "source": "San Jose Public Library",
       "kidFriendly": true,
       "audienceAge": "all",
       "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/b63271fbf238209646ead24b0366049a/sjplbpt_volunteerawayyourfines.png",
       "blurb": "Volunteer as a Branch Buddy, helping tidy shelves, furniture, and children's toys, and earn credit toward your library fines at $20 per hour.",
-      "firstSeenAt": "2026-11-28T22:51:31.072Z"
+      "firstSeenAt": "2026-11-28T22:51:31.072Z",
+      "attendanceStatus": "needs-confirmation"
     },
     {
       "id": "sjpl-695477eacba30d92b60b3b4d",
@@ -27098,7 +27099,7 @@
       "attendanceNote": "Meet in the first-floor lobby. Advance registration is recommended. Walk-ins are welcome if space is available. The tour is limited to 20 people.",
       "audienceAge": "all",
       "image": "https://images.unsplash.com/photo-1761027204911-d8c4ebe2e64d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxhcnQlMjBnYWxsZXJ5JTIwc3R1ZGlvJTIwY3JlYXRpdmV8ZW58MHwyfHx8MTc4NTg5OTM4MHww&ixlib=rb-4.1.0&q=80&w=400",
-      "blurb": "Explore the museum's galleries from a naturalist's perspective on a family tour included with museum admission.",
+      "blurb": "Explore the exhibition a small ocean swallowed on a guided tour for all ages. The tour is included with museum admission.",
       "firstSeenAt": "2026-11-28T18:43:08.392Z"
     },
     {
@@ -33440,8 +33441,10 @@
       "kidFriendly": false,
       "audienceAge": "all",
       "image": "https://localist-images.azureedge.net/photos/54508054753938/huge/0a091d46bc094755f23dccc8b77db010d6c65efd.jpg",
-      "blurb": "Attend the CPMH seminar at the Lokey Stem Cell Building on cutting-edge advances toward personalized mental health.",
-      "firstSeenAt": "2026-11-28T22:51:31.072Z"
+      "blurb": "Columbia University researcher Alexander Nectow discusses heart–brain interactions and cardiovascular dysfunction.",
+      "firstSeenAt": "2026-11-28T22:51:31.072Z",
+      "attendanceStatus": "needs-confirmation",
+      "attendanceNote": "Stanford’s calendar lists this talk as open to everyone. The host describes the series as for Stanford research members, students, and affiliates. Confirm eligibility with the host before registering."
     },
     {
       "id": "sjsu-d82f0c25f2779d27",

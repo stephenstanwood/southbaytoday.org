@@ -50,6 +50,52 @@ test("Stanford's November 30 talks keep source-confirmed admission and attendanc
   assert.deepEqual(applyVerifiedEventFacts(otherDate), otherDate);
 });
 
+test("the Educational Park volunteer listing discloses conflicting walk-up instructions", () => {
+  const dropInCopy = "Drop ins permitted but priority is given to those who register in advance.";
+  const event = {
+    date: "2026-12-02",
+    url: "https://sjpl.bibliocommons.com/v2/events/6946e842c967cb41207dc53f",
+    registration: "required",
+    registrationClosesBy: "2026-12-02T01:00:00.000Z",
+    description: `Help tidy the library. ${dropInCopy}`,
+    attendanceNote: "Space is limited. Drop-ins are permitted, but priority is given to those who register in advance. Call 408-808-3073 to register.",
+  };
+  const reviewed = applyVerifiedEventFacts(event);
+  assert.equal(requiresAdvanceRegistration(reviewed), false);
+  assert.equal(requiresAttendanceConfirmation(reviewed), true);
+  assert.equal(reviewed.registrationClosesBy, null);
+  assert.match(reviewed.attendanceNote, /booking panel says registration is required/);
+  assert.match(reviewed.attendanceNote, /description allows drop-ins/);
+  assert.match(reviewed.attendanceNote, /408-808-3073/);
+  assert.equal(reviewed.attendanceNote.match(/Confirm with Educational Park Library/g).length, 1);
+  assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+
+  for (const current of [
+    { ...event, date: "2026-12-09" },
+    { ...event, description: "Registration required.", attendanceNote: undefined },
+    { ...event, registration: "closed" },
+  ]) {
+    assert.equal(applyVerifiedEventFacts(current), current);
+  }
+});
+
+test("the December 1 CPMH seminar discloses conflicting public eligibility", () => {
+  const event = {
+    date: "2026-12-01",
+    url: "https://events.stanford.edu/event/cpmh-seminar-series-cutting-edge-advances-towards-personalized-mental-health",
+    time: "9:30 AM",
+    attendanceNote: "In person and online.",
+  };
+  const reviewed = applyVerifiedEventFacts(event);
+  assert.equal(reviewed.time, event.time);
+  assert.equal(requiresAttendanceConfirmation(reviewed), true);
+  assert.match(reviewed.attendanceNote, /In person and online/);
+  assert.match(reviewed.attendanceNote, /open to everyone.*Stanford research members.*Confirm eligibility/);
+  assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+  const otherDate = { ...event, date: "2026-12-08" };
+  assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
+});
+
 test("Stanford's percussion concert uses Music and the venue's published spelling", () => {
   const event = {
     date: "2026-11-30",
@@ -414,6 +460,7 @@ test("December museum listings preserve verified admission, the tour finish, and
   assert.equal(reviewedTour.title, "Walk with a Naturalist");
   assert.equal(reviewedTour.endTime, "1:30 PM");
   assert.equal(reviewedTour.cost, "paid");
+  assert.match(reviewedTour.blurb, /a small ocean swallowed.*for all ages.*included with museum admission/);
   assert.match(reviewedTour.attendanceNote, /Walk-ins are welcome if space is available/);
   assert.equal(applyVerifiedEventFacts({ ...tour, endTime: "1:45 PM" }).endTime, "1:45 PM");
   assert.equal(applyVerifiedEventFacts(maximalist).cost, "free");
