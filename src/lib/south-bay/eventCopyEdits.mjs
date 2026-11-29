@@ -1229,6 +1229,14 @@ const EDITS = {
       ],
       ["High School and Middle School students are welcome Free program.", "Middle and high school students are welcome. The program is free."],
       [
+        "Stop by and paint a holiday book box. We'll supply you with a blank book storage box that you can paint to resemble a popular holiday novel or make a creation of your own. These boxes make excellent gifts for friends or decorations, jewelry boxes, and holders of odds and ends for yourself!",
+        "We'll provide a blank book box. Paint it to look like a popular holiday novel or create your own design. Give it to a friend, display it, or use it to store jewelry and other small items.",
+      ],
+      [
+        "Middle and high school students are welcome. The program is free. No registration.",
+        "Middle and high school students are welcome. The program is free. No registration is required.",
+      ],
+      [
         "For learners with limited ability in English, students will practice speaking using guided dialogues to help them navigate in the community they live in.",
         "Learners with limited English can practice speaking through guided dialogues for everyday situations in their community.",
       ],
