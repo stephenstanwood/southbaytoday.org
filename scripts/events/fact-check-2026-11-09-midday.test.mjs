@@ -115,6 +115,13 @@ test("dated newsletter source links survive fresh ingestion and retained records
       startsAt: `${source.date}T${time}:00-08:00`, location: source.address, cityKey: source.city, sourceUrl: null,
     }] });
     assert.equal(fresh.url, url);
+    if (source.title === "Triton Book Club: A Christmas Carol") {
+      const published = applyVerifiedEventFacts(fresh);
+      assert.match(published.attendanceNote, /Doors open at 9 AM.*suggested \$5 donation/);
+      assert.equal(fixed.attendanceNote, published.attendanceNote);
+      assert.doesNotMatch(fixed.description, /suggested donation/);
+      assert.equal(fixed.cost, null);
+    }
     for (const other of [{ ...source, date: "2027-12-02" }, { ...source, url: "https://example.com/new-details" }, { ...source, venue: "Another venue" }]) {
       assert.deepEqual(applyVerifiedEventFacts(other), other);
     }

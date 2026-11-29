@@ -187,6 +187,11 @@ test("the museum's holiday events use its public schedule and links", () => {
   const result = fetchInboundEvents({ events, today: "2026-11-19" }).map(applyVerifiedEventFacts);
   assert.deepEqual(result.map(({ title, date, time, endTime, url, kidFriendly }) => [title, date, time, endTime, url, kidFriendly]),
     holidayRows.map(([title, date, time, endTime, slug]) => [title, date, time, endTime, `https://www.cdm.org/event/${slug}/`, true]));
+  const [noonYearsEve, threeKingsDay] = result;
+  assert.equal(noonYearsEve.cost, "paid");
+  assert.match(noonYearsEve.attendanceNote, /Doors open at 9:30 AM.*museum admission/);
+  assert.deepEqual(applyVerifiedEventFacts(noonYearsEve), noonYearsEve);
+  assert.equal(threeKingsDay.cost, null);
 });
 
 test("museum date labels reject stale, impossible and contradictory dates without annual rollover", () => {

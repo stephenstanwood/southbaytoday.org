@@ -2650,17 +2650,18 @@ const CORRECTIONS = [
       blurb: "Skate indoors in socks at the Children's Discovery Museum's iceless rink, open during museum hours.",
     }),
   },
-  // The first countdown starts at noon. The museum's 9:30 AM clock is doors.
+  // The museum lists 9:30 AM doors, three countdowns and a paid ticket link.
   // https://www.cdm.org/event/noon-years-eve/
   {
     date: "2026-12-31", title: /^Noon Year['’]s Eve(?: Celebration)?$/i,
     venue: /^Children's Discovery Museum(?: of San Jose)?(?:,|$)/i,
     facts: {
       url: "https://www.cdm.org/event/noon-years-eve/",
-      time: "12:00 PM", endTime: null, kidFriendly: true,
-      description: "The museum opens at 9:30 AM. Ball drops take place at noon, 1 PM and 2 PM.",
+      time: "12:00 PM", endTime: null, cost: "paid", kidFriendly: true,
+      description: "Ball drops take place at noon, 1 PM and 2 PM.",
       blurb: "Ring in the new year at the Children's Discovery Museum with ball drops at noon, 1 PM and 2 PM.",
     },
+    appendAttendanceNote: "Doors open at 9:30 AM. Buy museum admission through the event page.",
   },
   // The museum's January 9 detail confirms the hours. The old calendar
   // snapshot assumed paid admission even though the card gives no price.
@@ -3529,11 +3530,17 @@ const CORRECTIONS = [
       && event.venue === "Sunnyvale Fire Station Five",
     facts: { url: "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/431c99d" },
   },
+  // The museum lists 9 AM doors and a suggested donation for nonmembers.
   {
     date: "2026-12-02",
-    matches: event => !event.url && event.title === "Triton Book Club: A Christmas Carol"
-      && event.venue === "Triton Museum of Art",
+    matches: event => (!event.url || event.url === "https://www.tritonmuseum.org/book-club")
+      && event.title === "Triton Book Club: A Christmas Carol" && event.venue === "Triton Museum of Art",
     facts: { url: "https://www.tritonmuseum.org/book-club" },
+    appendAttendanceNote: "Doors open at 9 AM. Free for members, with a suggested $5 donation for nonmembers.",
+    copyReplacements: [[
+      /\s+(?:Admission is free for Triton members\. The museum suggests a \$5 donation for nonmembers\.|Free for Triton members, \$5 suggested donation for non-members\.)$/i,
+      "",
+    ]],
   },
   // Sacred Heart's flyer and Beth David's calendar confirm the city's 10 AM start.
   // https://parish.sacredheartsaratoga.org/wp-content/uploads/2026/11/Thanksgiving-Mass-Interfaith-Service-2026.png
