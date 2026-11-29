@@ -403,6 +403,18 @@ test("conditional and reminder-list closures cannot close walk-up admission", ()
   assert.equal(registrationFromBiblioCommons(reminder), "none");
 });
 
+test("the workshop's expired 2023 ticket link does not gate current drop-ins", () => {
+  const instructions = '&lt;p&gt;Please register h&lt;a href="https://www.eventbrite.com/e/in-person-interview-networking-skills-workshop-tickets-616004204157?aff=oddtdtcreator"&gt;ere.&lt;/a&gt;&lt;/p&gt;';
+  const event = biblioEvent({ instructions });
+  event.definition.description = "&lt;p&gt;Parking validation is available.&lt;/p&gt; &lt;p&gt;&lt;strong&gt;No Registration Required.&lt;/strong&gt;&lt;/p&gt;";
+  assert.equal(registrationFromBiblioCommons(event), "none");
+  event.definition.registrationInfo.instructions = instructions.replace("616004204157", "123456");
+  assert.equal(registrationFromBiblioCommons(event), "required");
+  event.definition.registrationInfo.instructions = instructions;
+  event.definition.description = "<p>Registration is required.</p>";
+  assert.equal(registrationFromBiblioCommons(event), "required");
+});
+
 test("Spanish appointment-only instructions retain their admission gate", () => {
   for (const instructions of [
     "Por cita únicamente. Por favor contactar a Marlene Sanchez para agendar su cita.",

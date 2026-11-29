@@ -1271,14 +1271,6 @@ const CORRECTIONS = [
     url: "https://events.stanford.edu/event/ilac-de-las-fosas-comunes-al-espacio-publico-la-memoria-de-la-guerra-civil-y-el-franquismo-en-catalunya-y-espana",
     facts: { title: "ILAC: De las fosas comunes al espacio público: la memoria de la Guerra Civil y el Franquismo en Catalunya y España" },
   },
-  // The city names the physical room and also provides a virtual option.
-  {
-    date: "2026-11-19",
-    matches: event => event.title === "Housing Help Center for Tenants"
-      && event.city === "mountain-view"
-      && /^https:\/\/www\.mountainview\.gov\/our-city\/departments\/housing\/rent-stabilization\/housing-and-eviction-prevention\/housing-and-eviction-help-center(?:#!\/)?$/.test(event.url || ""),
-    facts: { venue: "Rent Stabilization Division Community Room" },
-  },
   {
     date: "2026-11-19",
     url: "https://www.heritagetheatre.org/events/world-ballet-company-swan-lake",
@@ -4805,6 +4797,16 @@ const CORRECTIONS = [
       attendanceNote: "The library's description says no registration is required, but its signup instructions request registration. Confirm attendance requirements with SJPL Works before going.",
     },
     copyReplacements: [[/When it comes to job searching, 80% of the US population gets their job through someone they know, this workshop/gi, "This workshop"]],
+  },
+  // SJPL gives no source for the nationwide hiring percentage. The December
+  // occurrence and the finished copy use different punctuation for the claim.
+  {
+    date: "2026-12-03", url: "https://sjpl.bibliocommons.com/events/6a99d8351c197d11325d14f6",
+    aliasUrls: ["https://sjpl.bibliocommons.com/v2/events/6a99d8351c197d11325d14f6"],
+    copyReplacements: [
+      [/\bWhen it comes to job searching, 80% of the US population gets their job through someone they know,\s*this workshop\b/gi, "This workshop"],
+      [/\bWhen it comes to job searching, 80% of the US population gets their job through someone they know\.\s*/gi, ""],
+    ],
   },
   {
     date: "2026-11-05", url: "https://sjpl.bibliocommons.com/events/6a02181d43b41b3d0065b7ed",
@@ -8420,6 +8422,14 @@ export function isVerifiedExhibitReopening(event, today) {
 }
 
 export function applyVerifiedEventFacts(event) {
+  // The city names the Community Room for the tenant clinic at 298 Escuela.
+  // Use the published address to keep a relocated clinic's venue intact.
+  if (event?.title === "Housing Help Center for Tenants" && event.city === "mountain-view"
+      && /^https:\/\/www\.mountainview\.gov\/our-city\/departments\/housing\/rent-stabilization\/housing-and-eviction-prevention\/housing-and-eviction-help-center(?:#!\/)?$/.test(event.url || "")
+      && /^298 Escuela Ave(?:nue)?\b/i.test(event.address || "")
+      && (!event.venue || event.venue === event.address)) {
+    event = { ...event, venue: "Rent Stabilization Division Community Room" };
+  }
   // The market's weekly email can arrive without a link to the operator.
   // https://www.pafarmersmarket.org/
   if (!event?.url && event?.source === "City Newsletter" && event.city === "palo-alto"

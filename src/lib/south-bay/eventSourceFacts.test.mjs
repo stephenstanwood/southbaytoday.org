@@ -17,6 +17,31 @@ import { isEventPublishable } from "./eventOccurrence.mjs";
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("the Dec. 3 King Library workshop omits the unsourced hiring percentage", () => {
+  const event = {
+    date: "2026-12-03",
+    url: "https://sjpl.bibliocommons.com/v2/events/6a99d8351c197d11325d14f6",
+  };
+  const claim = "When it comes to job searching, 80% of the US population gets their job through someone they know";
+  const raw = { ...event, description: `${claim}, this workshop will cover networking. No registration required.` };
+  const edited = { ...event, description: `${claim}. In this workshop, learn networking skills. No registration required.` };
+  assert.equal(applyVerifiedEventFacts(raw).description, "This workshop will cover networking. No registration required.");
+  assert.equal(applyVerifiedEventFacts(edited).description, "In this workshop, learn networking skills. No registration required.");
+});
+
+test("the tenant clinic's named venue applies to its published Escuela Avenue address", () => {
+  const event = {
+    title: "Housing Help Center for Tenants", city: "mountain-view",
+    date: "2026-12-03", venue: null, address: "298 Escuela Ave, Mountain View, CA",
+    url: "https://www.mountainview.gov/our-city/departments/housing/rent-stabilization/housing-and-eviction-prevention/housing-and-eviction-help-center#!/",
+  };
+  const reviewed = { ...event, venue: "Rent Stabilization Division Community Room" };
+  assert.deepEqual(applyVerifiedEventFacts(event), reviewed);
+  assert.equal(applyVerifiedEventFacts(reviewed), reviewed);
+  const moved = { ...event, address: "500 Castro St, Mountain View, CA" };
+  assert.equal(applyVerifiedEventFacts(moved), moved);
+});
+
 test("the December 5 basketball listing fills a missing or city-only venue", () => {
   const event = {
     date: "2026-12-05",

@@ -327,6 +327,13 @@ export function registrationFromBiblioCommons(ev, windowStatus = null) {
     provider === "BIBLIO_EVENTS" || cap !== null || maxSeats !== null;
 
   if (!provider) {
+    // SJPL's Interview & Networking Skills Workshop still has a hidden link
+    // to its May 18, 2023 signup. Its current event description allows drop-ins.
+    const staleWorkshopSignup = typeof info.instructions === "string"
+      && info.instructions.includes("https://www.eventbrite.com/e/in-person-interview-networking-skills-workshop-tickets-616004204157");
+    if (staleWorkshopSignup && !declaredInInstructions
+        && /\bno registration (?:is )?required(?:[.!?]|$)/i.test(description)) return REGISTRATION_NONE;
+
     // No registrar. Trust explicit walk-up language over a stray "reserve", and
     // treat silence as a drop-in — that is the overwhelming majority case.
     const text = stripInstructionMarkup(info.instructions);
