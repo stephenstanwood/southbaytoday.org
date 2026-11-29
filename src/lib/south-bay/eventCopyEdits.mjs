@@ -245,7 +245,7 @@ const EDITS = {
       ["First Thursday Robotics with Bellarmine Ftc", "First Thursday Robotics with Bellarmine FTC"],
       ["Bilingual Family Storytime/ Hora de Cuentos", "Bilingual Family Storytime / Hora de Cuentos"],
       [/^Music and Movement with Stay&Play$/g, "Music and Movement with Stay & Play"],
-      ["Asistencia de búsqueda de trabajo y crear resumen (currículum)", "Asistencia para buscar trabajo y crear un resumen (currículum)"],
+      [/^Asistencia (?:de búsqueda de trabajo y crear resumen|para buscar trabajo y crear un resumen) \(currículum\)$/g, "Asistencia para buscar trabajo y crear un currículum"],
       [/^Tech Mentor: One on One Computer Help$/g, "Tech Mentor: One-on-One Computer Help"],
       [/^One on One Tech Mentor(?=$| \/ )/g, "One-on-One Tech Mentor"],
       [/^Lego Club$/g, "LEGO Club"],
@@ -907,6 +907,10 @@ const EDITS = {
       ["In this dual focused workshop a SJPL Works Business Librarian help you learn", "In this dual-focused workshop, an SJPL Works business librarian helps you learn"],
       ["Interviewing can be very high stress and nerve racking experience.", "Interviewing can be a very high-stress and nerve-racking experience."],
       ["market yourself as a solution to their problem.", "market yourself as a solution to an employer's problem."],
+      [
+        "gets their job through someone they know, this workshop will discuss how to successfully market yourself as a solution to an employer's problem.",
+        "gets their job through someone they know. In this workshop, you'll learn how to explain what you can do for an employer.",
+      ],
       ["Hillview library", "Hillview Library"],
       ["Tully library", "Tully Library"],
       ["something else tech related?", "something else tech-related?"],
@@ -1251,6 +1255,21 @@ const EDITS = {
       ["Sessions take place every 1st and 3rd (& 5th, if applicable) Tuesdays.", "Sessions take place on the 1st and 3rd (& 5th, if applicable) Tuesdays."],
       ["Topics may include creating simple sentence structures, some basic grammar, and build up to writing a simple paragraph.", "Topics may include creating simple sentence structures, learning some basic grammar, and building up to writing a simple paragraph."],
       ["want to learn more/complex English", "want to learn more complex English"],
+      [
+        [
+          "Vineland's English Learning series: ELL Beginning English: A beginner program for learners with limited English skills; approximately levels 0-2;",
+          "ELL Grammar and Vocabulary Club: An intermediate program for learners that know some English but want to learn more complex English; approximately levels 2-3;",
+          "ELL Conversation Club: An advanced program for learners to practice speaking and listening while also learning about American culture and idioms; approximately levels 3-4;",
+          "ELL Writing Club: A program where English learners at levels from high beginner to advanced can learn and practice their English writing skills; approximately levels 2-4.",
+        ].join(" "),
+        [
+          "Vineland's English Learning series includes the following programs.",
+          "ELL Beginning English is for learners with limited English skills (approximately levels 0–2).",
+          "ELL Grammar and Vocabulary Club is for intermediate learners who know some English and want to develop more advanced skills (approximately levels 2–3).",
+          "ELL Conversation Club is for advanced learners who want to practice speaking and listening and learn about American culture and idioms (approximately levels 3–4).",
+          "ELL Writing Club is for learners from high beginner through advanced who want to practice writing (approximately levels 2–4).",
+        ].join(" "),
+      ],
       ["Young writers, 2nd Grade to 5th Grade (ages 7-11) are invited", "Young writers in 2nd through 5th grade (ages 7-11) are invited"],
       [/generously sponsored by the Pearl Avenue Friends of the Library$/g, "generously sponsored by the Pearl Avenue Friends of the Library."],
       [/send an email to ab\.sjpl@sjlibrary\.org$/g, "send an email to ab.sjpl@sjlibrary.org."],
@@ -2132,6 +2151,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Learn interview prep and networking tactics from an SJPL Business Librarian for your next job hunt.",
+        "Get tips on interviewing and networking from an SJPL business librarian.",
+      ],
       [
         "Practice speaking, listening, reading, writing, vocabulary, and grammar in a free, beginning-level non-credit ESL reading and writing course at Edenvale Library.",
         "Beginning English learners can practice reading, writing, speaking, and listening in this free, noncredit class at Edenvale Library. The class also covers vocabulary and grammar.",
@@ -3441,6 +3464,11 @@ const EDITS = {
       ["Santa only communicates using sign language but an interpreter will be on-site to help translate for friends and family.", "Santa communicates only in sign language, but an interpreter will be on-site to help translate for friends and family."],
       ["about early Cupertino history, the craft of blacksmithing, and learn from our experienced", "about early Cupertino history and the craft of blacksmithing. Learn from our experienced"],
       ["Learn from our experienced blacksmith, who will be firing the forge to give demonstrations.", "An experienced blacksmith will fire up the forge for demonstrations."],
+      ["bring a flashlight or head-lamp", "bring a flashlight or headlamp"],
+      [
+        "Enjoy the moment the tree is illuminated with hundreds of twinkling lights, live music from a local choir, and festive holiday cheer.",
+        "Watch the tree light up with hundreds of twinkling lights and hear live music from a local choir.",
+      ],
     ],
     blurb: [
       ["for deaf and hard of hearing families.", "for deaf and hard-of-hearing families."],
@@ -3461,6 +3489,10 @@ const EDITS = {
       [/^(The Story of Christ's Birth:) [Ss]hort [Ff]ilm by the Chosen$/g, "$1 Short Film by The Chosen"],
     ],
     blurb: [
+      [
+        "Get one-on-one help from the city's Rent Stabilization Division, with housing resources and referrals for Mountain View tenants, in person or online.",
+        "Mountain View tenants can get one-on-one help, housing resources, and referrals from the city's Rent Stabilization Division. Join in person or online.",
+      ],
       [
         "Tour the museum's galleries with your family on a walk led from a naturalist's perspective, included with museum admission.",
         "Explore the museum's galleries from a naturalist's perspective on a family tour included with museum admission.",
@@ -3564,6 +3596,10 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "The City's Rent Stabilization Division offers Mountain View tenants housing resources, 1-on-1 support to reduce evictions, and referrals to community partner services.",
+        "The city's Rent Stabilization Division offers Mountain View tenants housing resources, one-on-one support to reduce evictions, and referrals to services from community partners.",
+      ],
       [
         "SJMA's After Hours evening program, titled Maximalist. Free.",
         "Maximalist is a free After Hours program at the San José Museum of Art.",
