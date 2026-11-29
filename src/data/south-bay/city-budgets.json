@@ -55,13 +55,13 @@
     "cityName": "Sunnyvale",
     "fiscalYear": "FY 2024-25",
     "population": 159673,
-    "totalBudget": null,
+    "totalBudget": 730.1,
     "generalFund": 213.5,
     "perCapitaGF": 1337,
     "departments": [],
-    "notes": "Combined Department of Public Safety with cross-trained police, fire, and emergency medical staff. General Fund amount is the Exhibit A appropriation before the separate interfund-transfer and reserve schedules. Blank total means unverified, not zero.",
-    "source": "https://sunnyvaleca.legistar.com/LegislationDetail.aspx?FullText=1&GUID=CC837727-6224-45BD-BDDE-8404589B1A2B&ID=6725251",
-    "sourceNote": "FY 2024/25 budget adoption record, Attachment 2 / Exhibit A, page 22: City General Fund Grand Total $213,485,494, rounded here to $0.1M. The prior $270M GF estimate is not supported by this FY 2024/25 appropriation table. The prior $731M total corresponds to the recommended budget; a final adopted citywide total has not been verified and is omitted."
+    "notes": "Combined Department of Public Safety with cross-trained police, fire, and emergency medical staff. The citywide total uses all-funds expenditures. The General Fund figure uses the Exhibit A appropriation before the separate interfund-transfer and reserve schedules.",
+    "source": "https://www.sunnyvale.ca.gov/home/showpublisheddocument/5201/638642454193730000",
+    "sourceNote": "FY 2024/25 Adopted Budget Volume 1, Graph 1.2, printed page 71, gives $730,098,454 in all-funds expenditures. The appropriations table on printed page 128 gives the City General Fund grand total of $213,485,494. Both amounts are rounded to $0.1M."
   },
   {
     "cityId": "mountain-view",

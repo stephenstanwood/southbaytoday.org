@@ -8028,10 +8028,14 @@ const CORRECTIONS = [
     facts: { cost: "free" },
     appendAttendanceNote: "Use the Register link on Stanford's event page to sign up for the webinar.",
   },
-  // Keep Stanford's trial acronym in blurbs carried through the cache.
+  // Stanford's dated event page gives the room and Zoom registration link.
+  // The department confirms that the series welcomes the public.
+  // https://med.stanford.edu/pediatrics/education/grandrounds.html
   {
     date: "2026-12-01",
     url: "https://events.stanford.edu/event/copy-of-pediatric-grand-rounds-cme-crystalloid-fluid-resuscitation-in-pediatric-sepsis-lessons-from-the-prompt-bolus-trial",
+    facts: { onlineUrl: "https://stanford.zoom.us/webinar/register/WN_ge1cOBM2SruSofrnUbPa6Q" },
+    appendAttendanceNote: "The public can attend in the Grand Rounds Room or register through Stanford's event page to join by Zoom.",
     copyReplacements: [[/\bprompt bolus(?= trial\b)/gi, "PROMPT BOLUS"]],
   },
   // Stanford's public RSVP says all are welcome and drop-ins depend on space.

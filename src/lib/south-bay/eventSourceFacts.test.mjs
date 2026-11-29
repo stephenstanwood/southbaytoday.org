@@ -170,13 +170,18 @@ test("the iSing matinee uses the choir's hours, ticketed admission, and age limi
   assert.equal(applyVerifiedEventFacts(differentOccurrence), differentOccurrence);
 });
 
-test("Stanford's Grand Rounds blurb retains the published trial acronym after a cache hit", () => {
+test("Stanford's Grand Rounds retains the Zoom signup and trial acronym after a cache hit", () => {
   const event = {
     date: "2026-12-01",
     url: "https://events.stanford.edu/event/copy-of-pediatric-grand-rounds-cme-crystalloid-fluid-resuscitation-in-pediatric-sepsis-lessons-from-the-prompt-bolus-trial",
     blurb: "Attend a talk on the Prompt Bolus Trial.",
   };
-  const reviewed = { ...event, blurb: "Attend a talk on the PROMPT BOLUS Trial." };
+  const reviewed = {
+    ...event,
+    blurb: "Attend a talk on the PROMPT BOLUS Trial.",
+    onlineUrl: "https://stanford.zoom.us/webinar/register/WN_ge1cOBM2SruSofrnUbPa6Q",
+    attendanceNote: "The public can attend in the Grand Rounds Room or register through Stanford's event page to join by Zoom.",
+  };
   assert.deepEqual(applyVerifiedEventFacts(event), reviewed);
   assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
 });
