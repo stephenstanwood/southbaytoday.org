@@ -150,6 +150,10 @@ const EDITS = {
       ],
       ["Don't just dream of a winter wonderland, create your own.", "Don't just dream of a winter wonderland. Create your own."],
       [
+        "Get excited for a mini-party of awesome crafts and tasty snacks… because we're excited to treat you! The Mini Member Holiday Party will feature a members-only Cookie Cutters workshop in an exclusive Members' Lounge, plus snacks, drinks, and surprise bonus activities… all in a winter wonderland of refreshments and relaxation. See you there!",
+        "Celebrate the holidays with crafts, snacks, drinks, and surprise activities. The party includes a members-only Cookie Cutters workshop in the Members' Lounge.",
+      ],
+      [
         /Price: (\$\d+(?:\.\d{2})?) members, (\$\d+(?:\.\d{2})?) non-members General Admission not included, but required for entry\. Workshop ticket required for anyone entering\./gi,
         "Workshop tickets cost $1 for members and $2 for nonmembers. Each attendee needs a workshop ticket and separate museum admission.",
       ],
@@ -3432,6 +3436,7 @@ const EDITS = {
       ["Deaf and hard of hearing children, along with", "Deaf and hard-of-hearing children, along with"],
       ["Santa only communicates using sign language but an interpreter will be on-site to help translate for friends and family.", "Santa communicates only in sign language, but an interpreter will be on-site to help translate for friends and family."],
       ["about early Cupertino history, the craft of blacksmithing, and learn from our experienced", "about early Cupertino history and the craft of blacksmithing. Learn from our experienced"],
+      ["Learn from our experienced blacksmith, who will be firing the forge to give demonstrations.", "An experienced blacksmith will fire up the forge for demonstrations."],
     ],
     blurb: [
       ["for deaf and hard of hearing families.", "for deaf and hard-of-hearing families."],
