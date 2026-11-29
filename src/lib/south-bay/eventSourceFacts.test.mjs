@@ -11,6 +11,7 @@ import {
   rotationActivityForOccurrence,
 } from "./eventSourceFacts.mjs";
 import { eventBlurbCacheKey, resolveEventBlurbs } from "./eventBlurbs.mjs";
+import { polishReviewedEventCopy } from "./eventCopyEdits.mjs";
 import { fuzzyDedupEvents } from "./eventFuzzyDedup.mjs";
 import { isEventPublishable } from "./eventOccurrence.mjs";
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
@@ -112,6 +113,61 @@ test("Stanford's percussion concert uses Music and the venue's published spellin
   assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
   const otherDate = { ...event, date: "2026-12-01" };
   assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
+});
+
+test("Stanford's late copy pass consumes the source admission period", () => {
+  const event = {
+    source: "Stanford Events",
+    description: "The ensemble plays at Dinkelspiel Auditorium. Admission Information Free admission.",
+  };
+  const reviewed = polishReviewedEventCopy(event);
+  assert.equal(reviewed.description, "The ensemble plays at Dinkelspiel Auditorium. Admission is free.");
+  assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
+  const restricted = { ...event, description: "Admission Information Free admission for Stanford students." };
+  assert.equal(polishReviewedEventCopy(restricted).description, restricted.description);
+});
+
+test("the Seven Trees College Readiness listing discloses conflicting signup terms", () => {
+  const event = {
+    date: "2026-12-02",
+    url: "https://sjpl.bibliocommons.com/events/6b04909ff018c30033450dca",
+    registration: "required",
+    registrationClosesBy: "2026-12-03T00:00:00.000Z",
+    description: "Registration is recommended for a guaranteed spot.",
+    attendanceNote: "Space is limited.",
+  };
+  const reviewed = applyVerifiedEventFacts(event);
+  assert.equal(reviewed.registration, null);
+  assert.equal(reviewed.registrationClosesBy, null);
+  assert.ok(requiresAttendanceConfirmation(reviewed));
+  assert.match(reviewed.attendanceNote, /requires registration.*recommends it.*Seven Trees Library/);
+  assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+
+  const closed = { ...event, registration: "closed" };
+  const unambiguous = { ...event, description: "Registration is required." };
+  assert.equal(applyVerifiedEventFacts(closed), closed);
+  assert.equal(applyVerifiedEventFacts(unambiguous), unambiguous);
+});
+
+test("the iSing matinee uses the choir's hours, ticketed admission, and age limit", () => {
+  const event = {
+    date: "2026-12-19",
+    time: "2:00 PM",
+    endTime: null,
+    cost: "",
+    url: "https://events.scu.edu/center-for-spirituality-and-faith/event/517226-isings-holiday-concert",
+    description: "I Sing's December Concert - Night Two",
+  };
+  const reviewed = applyVerifiedEventFacts(event);
+  assert.equal(reviewed.time, event.time);
+  assert.equal(reviewed.endTime, "3:30 PM");
+  assert.equal(reviewed.cost, "paid");
+  assert.match(reviewed.url, /^https:\/\/isingsv\.com\//);
+  assert.match(reviewed.description, /^Four iSing Silicon Valley choirs/);
+  assert.match(reviewed.attendanceNote, /Ages 6 and up/);
+  assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+  const differentOccurrence = { ...event, date: "2026-12-18" };
+  assert.equal(applyVerifiedEventFacts(differentOccurrence), differentOccurrence);
 });
 
 test("Stanford's Grand Rounds blurb retains the published trial acronym after a cache hit", () => {

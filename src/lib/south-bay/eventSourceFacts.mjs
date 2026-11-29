@@ -3633,6 +3633,21 @@ const CORRECTIONS = [
       description: "Three iSing Silicon Valley choirs perform holiday carols with a chamber orchestra at Mission Santa Clara de Asís.",
       blurb: "Hear iSing Silicon Valley's choirs sing carols with a chamber orchestra at Mission Santa Clara de Asís.",
     },
+    appendAttendanceNote: "Ages 6 and up. Seating is reserved.",
+  },
+  // The choir's Saturday matinee listing gives the published end time. Its
+  // linked box office confirms the minimum age for both concert dates.
+  // https://www.cityboxoffice.com/eventperformances.asp?evt=3364
+  {
+    date: "2026-12-19",
+    url: "https://events.scu.edu/center-for-spirituality-and-faith/event/517226-isings-holiday-concert",
+    aliasUrls: ["https://isingsv.com/whatson/2024/12/21/holidays-the-mission-5smhb-7nfxn"],
+    facts: {
+      url: "https://isingsv.com/whatson/2024/12/21/holidays-the-mission-5smhb-7nfxn",
+      endTime: "3:30 PM", cost: "paid", address: "500 El Camino Real, Santa Clara, CA 95053",
+      description: "Four iSing Silicon Valley choirs perform holiday carols with a chamber orchestra at Mission Santa Clara de Asís.",
+    },
+    appendAttendanceNote: "Ages 6 and up. Seating is reserved.",
   },
   // The calendar uses a short title and links to its timing page. The
   // production page gives the full title, family audience and ticket link.
@@ -8006,6 +8021,13 @@ const CORRECTIONS = [
       [/\bAdmission: Free\.\./i, "Admission is free."],
     ],
   },
+  // Stanford's public calendar labels the webinar free and links its signup.
+  {
+    date: "2026-12-01",
+    url: "https://events.stanford.edu/event/coalition-impossible-inside-the-race-to-form-israels-next-government",
+    facts: { cost: "free" },
+    appendAttendanceNote: "Use the Register link on Stanford's event page to sign up for the webinar.",
+  },
   // Keep Stanford's trial acronym in blurbs carried through the cache.
   {
     date: "2026-12-01",
@@ -8045,6 +8067,21 @@ const CORRECTIONS = [
     }),
     copyReplacements: [[EDUCATIONAL_PARK_DROP_INS, EDUCATIONAL_PARK_SIGNUP_NOTE]],
     appendAttendanceNote: EDUCATIONAL_PARK_SIGNUP_NOTE,
+  },
+  // Seven Trees lists required signup in its booking panel but recommends it
+  // for a guaranteed spot in the event description.
+  // https://sjpl.bibliocommons.com/v2/events/6b04909ff018c30033450dca
+  {
+    date: "2026-12-02",
+    matches: event => /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/6b04909ff018c30033450dca\/?$/.test(event.url || "")
+      && event.registration === REGISTRATION_REQUIRED
+      && /\bregistration is recommended for a guaranteed spot\b/i.test(event.description || ""),
+    facts: {
+      registration: null,
+      registrationClosesBy: null,
+      attendanceStatus: "needs-confirmation",
+    },
+    appendAttendanceNote: "The library's booking panel requires registration. The description recommends it to reserve a spot. Check with Seven Trees Library before dropping in.",
   },
   // The calendar and the seminar organizer give different eligibility rules.
   // https://cpmh.stanford.edu/seminar-series

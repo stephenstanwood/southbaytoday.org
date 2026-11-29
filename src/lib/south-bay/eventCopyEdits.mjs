@@ -3870,7 +3870,7 @@ const EDITS = {
       ["Directed by Guest Artist", "Directed by guest artist"],
       ["Jeffrey Lo A Stage Manager", "Jeffrey Lo. A Stage Manager"],
       [/\bRSVP Link: (https?:\/\/\S*[^\s.!?]) (?=How do the tools used to create letterforms\b)/gi, "RSVP link: $1. "],
-      ["Admission Information Free admission", "Admission: Free."],
+      [/\bAdmission Information Free admission(?:\.+(?=\s|$)|$)/g, "Admission is free."],
       ["(DAAAS) in collaboration with the Center for South Asia (CSA) cordially invite the Stanford Community for", "(DAAAS), in collaboration with the Center for South Asia (CSA), cordially invites the Stanford community to"],
       ["Distinguished Lecture Featuring - ", "Distinguished Lecture featuring "],
       ["semantic search has arrived to international government data.", "semantic search is now available for international government data."],

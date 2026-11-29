@@ -4361,7 +4361,8 @@
       "blurb": "Hear iSing Silicon Valley's choirs sing carols with a chamber orchestra at Mission Santa Clara de Asís.",
       "audienceAge": "all",
       "image": "https://static1.squarespace.com/static/515230bfe4b02b2554e2999e/545e4c1de4b073a05b4c007e/6aa0311104f9002ad4708c26/1795024432197/8051197C-98CC-4E93-8EF0-397DC7830310Program+giving+page+photo.jpeg?format=1500w",
-      "firstSeenAt": "2026-11-26T00:36:13.170Z"
+      "firstSeenAt": "2026-11-26T00:36:13.170Z",
+      "attendanceNote": "Ages 6 and up. Seating is reserved."
     },
     {
       "id": "gamblegarden-89435f05e98dff56",
@@ -5886,20 +5887,21 @@
       "date": "2026-12-19",
       "displayDate": "Sat, Dec 19",
       "time": "2:00 PM",
-      "endTime": null,
+      "endTime": "3:30 PM",
       "venue": "Mission Santa Clara de Asís",
-      "address": "",
+      "address": "500 El Camino Real, Santa Clara, CA 95053",
       "city": "santa-clara",
       "category": "music",
-      "cost": "",
-      "description": "I Sing's December Concert - Night Two",
-      "url": "https://events.scu.edu/center-for-spirituality-and-faith/event/517226-isings-holiday-concert",
+      "cost": "paid",
+      "description": "Four iSing Silicon Valley choirs perform holiday carols with a chamber orchestra at Mission Santa Clara de Asís.",
+      "url": "https://isingsv.com/whatson/2024/12/21/holidays-the-mission-5smhb-7nfxn",
       "source": "Santa Clara University",
       "kidFriendly": false,
       "audienceAge": "all",
       "image": "https://events.scu.edu/live/image/gid/20/width/1260/height/630/crop/1/10993_Mission_Santa_Clara.jpg",
       "blurb": "Hear the iSing choir perform its December concert inside Mission Santa Clara de Asís on Saturday afternoon.",
-      "firstSeenAt": "2026-11-29T02:59:53.186Z"
+      "firstSeenAt": "2026-11-29T02:59:53.186Z",
+      "attendanceNote": "Ages 6 and up. Seating is reserved."
     },
     {
       "id": "2c93bc222f21",
@@ -9206,22 +9208,23 @@
       "venue": "Seven Trees Library",
       "address": "3590 Cas Dr. San Jose",
       "city": "san-jose",
-      "registration": "required",
-      "registrationClosesBy": "2026-12-03T00:00:00.000Z",
+      "registration": null,
+      "registrationClosesBy": null,
       "category": "education",
       "cost": "free",
       "description": "In this program, get personal assistance with basic college readiness and advice when preparing yourself to further your education. Our knowledgeable volunteer will provide free, one-on-one tutoring at the library. These in-person sessions can help strengthen your knowledge, goals, letter writing, and test-taking skills to improve your college application and set you up for future success! Topics may also include ACT and SAT test prep. Get general high school or college advice on choosing classes, joining clubs, making study plans or setting career goals, networking with teachers or professors, preparing for summer opportunities, and writing resumes or applying for jobs. Get help with general questions about applying to college, application timelines, choosing colleges, essay reviews, and interview practice. Learn what kinds of financial aid are available and how they can help. Please note that no specific financial advice will be given outside of general information and best practices. Space is limited to keep interactions more personalized for each individual. Registration is recommended for a guaranteed spot.",
       "sourceAudiences": [
         "Teens, ages 12-18"
       ],
-      "attendanceNote": "Space is limited to keep interactions more personalized for each individual.",
+      "attendanceNote": "Space is limited to keep interactions more personalized for each individual. The library's booking panel requires registration. The description recommends it to reserve a spot. Check with Seven Trees Library before dropping in.",
       "url": "https://sjpl.bibliocommons.com/events/6b04909ff018c30033450dca",
       "source": "San Jose Public Library",
       "kidFriendly": true,
       "audienceAge": "kids",
       "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/37d167481437f667364f090e27e33258/sjplbe_scantron.png",
       "blurb": "Get free one-on-one tutoring from a volunteer and personal advice on basic college readiness at Seven Trees Library.",
-      "firstSeenAt": "2026-11-29T02:59:53.186Z"
+      "firstSeenAt": "2026-11-29T02:59:53.186Z",
+      "attendanceStatus": "needs-confirmation"
     },
     {
       "id": "sjpl-69fbb1fd43b41b3d0064a3f4",
@@ -25407,7 +25410,7 @@
       "city": "palo-alto",
       "category": "music",
       "cost": "free",
-      "description": "Marty Thenell directs the Stanford Percussion Ensemble's program of contemporary percussion works on stage in Dinkelspiel Auditorium. Admission: Free..",
+      "description": "Marty Thenell directs the Stanford Percussion Ensemble's program of contemporary percussion works on stage in Dinkelspiel Auditorium. Admission is free.",
       "url": "https://events.stanford.edu/event/stanford-percussion-ensemble-fall26",
       "source": "Stanford Events",
       "kidFriendly": false,
@@ -25542,7 +25545,7 @@
       "city": "palo-alto",
       "virtual": true,
       "category": "education",
-      "cost": null,
+      "cost": "free",
       "description": "Israeli electoral politics is a game of arithmetic followed by architecture. The arithmetic that emerged from the October 27 election gave neither bloc a majority.",
       "url": "https://events.stanford.edu/event/coalition-impossible-inside-the-race-to-form-israels-next-government",
       "source": "Stanford Events",
@@ -25550,7 +25553,8 @@
       "audienceAge": "all",
       "image": "https://localist-images.azureedge.net/photos/54559296400362/huge/b76bbe9788789ccc31c089c17a0be66cfbff5722.jpg",
       "blurb": "Join an online session on Tuesday morning examining how Israel's next government might take shape after an election that gave neither bloc a majority.",
-      "firstSeenAt": "2026-11-29T02:59:53.186Z"
+      "firstSeenAt": "2026-11-29T02:59:53.186Z",
+      "attendanceNote": "Use the Register link on Stanford's event page to sign up for the webinar."
     },
     {
       "id": "inbound-c7bb82abc2768e03",
