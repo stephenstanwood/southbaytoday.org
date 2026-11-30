@@ -283,6 +283,7 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-11-30-opera-scenes.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-11-30-library-titles.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-11-30-morning-library.json", import.meta.url))));
+audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-11-30-library-help-and-storytime.json", import.meta.url))));
 
 test("library booking and ticket copy preserves revised timing and publisher scope", () => {
   const reviseTiming = text => text.replaceAll("30-minute", "45-minute")
@@ -298,7 +299,7 @@ test("library booking and ticket copy preserves revised timing and publisher sco
       source: row.source, title: latestReviewedTitle(row.events[0].title, row.source), description: refreshed,
     };
     const revised = polishReviewedEventCopy(original);
-    assert.deepEqual(revised, { ...original, description: reviseTiming(row.reviewed) + suffix });
+    assert.deepEqual(revised, { ...original, description: reviseTiming(latestReviewedCopy(row)) + suffix });
     const otherPublisher = { ...original, source: "Other Library" };
     assert.deepEqual(polishReviewedEventCopy(otherPublisher), otherPublisher);
   }

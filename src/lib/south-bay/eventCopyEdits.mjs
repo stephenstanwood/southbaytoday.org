@@ -242,6 +242,8 @@ const EDITS = {
   },
   "San Jose Public Library": {
     title: [
+      [/^Digital Skills: One-On-One Help$/g, "Digital Skills: One-on-One Help"],
+      [/^Asistencia para Búsqueda de Trabajo$/g, "Asistencia para la búsqueda de trabajo"],
       [/^ESL Class for beginners(?= \(Level )/g, "ESL Class for Beginners"],
       [/^Sounds of South Asia: an Exhibit$/gi, "Sounds of South Asia: An Exhibit"],
       [/^Santa Storytime and craft$/gi, "Santa Storytime and Craft"],
@@ -2316,6 +2318,39 @@ const EDITS = {
         "Meet Santa, tell him your holiday wish, and pick up your Winter Reading books.",
       ],
       ["learn about Hannukah and dreidels", "learn about Hanukkah and dreidels"],
+      [
+        /After Storytime concludes, families are invited to Stay & Play[.!]/g,
+        "After storytime, families are invited to Stay & Play.",
+      ],
+      [
+        "For 30 minutes after storytime, special, age-appropriate toys will be available to keep the fun going.",
+        "Age-appropriate toys are available for 30 minutes after storytime.",
+      ],
+      [
+        "Need help with something else tech-related? See our One-On-One Tech Help program!",
+        "For other technology questions, see our One-on-One Tech Help program.",
+      ],
+      [
+        "Adult supervision is required. Free: No registration required.",
+        "Adult supervision is required. Free. No registration required.",
+      ],
+      [
+        "Join us for the Q&A hour, where you can ask questions about basic computer skills (operating systems, working with files, email, document types and formats, apps, navigating the Internet, etc.) that will be useful in your job, studies, and personal life. " +
+          "You will learn about the SJPL e-resources you can access and take free classes with your library card.",
+        "Join us for a Q&A on basic computer skills for work, school, and everyday life, including operating systems, files, email, document types and formats, apps, and browsing the web. " +
+          "Learn about the online resources and free classes available with your San José Public Library card.",
+      ],
+      [
+        "Our Tech Mentor will do their best to assist you with accessing Wi-Fi; using email; searching the web; understanding your e-reader device; and using our library's e-resources.",
+        "The Tech Mentor can help you connect to Wi-Fi, use email, search the web, get familiar with your e-reader, and use the library's online resources.",
+      ],
+      [
+        "Reading Buddies provides students in grades K-3 with an opportunity to improve their reading skills by working one-on-one with a volunteer. " +
+          "Reading Buddies creates a positive reading experience for beginning and developing readers and helps children build confidence as readers. " +
+          "Our volunteers will listen to children read and provide support in phonics, sight words, and comprehension.",
+        "Reading Buddies helps beginning and developing readers in grades K–3 improve their skills and build confidence. " +
+          "Volunteers work one-on-one with students, listening as they read and helping with phonics, sight words, and comprehension.",
+      ],
     ],
     blurb: [
       [
