@@ -802,10 +802,6 @@
    "name": "San José State University School of Music"
   },
   {
-   "slug": "san-jose-youth-symphony",
-   "name": "San Jose Youth Symphony"
-  },
-  {
    "slug": "santa-clara-christian-school",
    "name": "Santa Clara Christian School"
   },
@@ -816,10 +812,6 @@
   {
    "slug": "santa-clara-unified-school-district",
    "name": "Santa Clara Unified School District"
-  },
-  {
-   "slug": "santa-clara-university-campus-recreation",
-   "name": "Santa Clara University Campus Recreation"
   },
   {
    "slug": "santa-clara-university-school-of-engineering",
@@ -968,6 +960,10 @@
   {
    "slug": "sunnyvale-alliance-soccer-club",
    "name": "Sunnyvale Alliance Soccer Club"
+  },
+  {
+   "slug": "sunnyvale-presbyterian-church",
+   "name": "Sunnyvale Presbyterian Church"
   },
   {
    "slug": "techknowhow",
@@ -1261,7 +1257,7 @@
   {
    "id": "2-day-masters-class-with-jose-hernandez-overfelt-high-school-san-jose-ca",
    "name": "2 Day Masters Class with Jose Hernandez",
-   "op": 197,
+   "op": 195,
    "city": "san-jose",
    "season": 2027,
    "topics": [
@@ -1277,7 +1273,7 @@
   {
    "id": "2-day-masters-class-with-tony-zuniga-overfelt-high-school-san-jose-ca",
    "name": "2 Day Masters Class with Tony Zuniga",
-   "op": 197,
+   "op": 195,
    "city": "san-jose",
    "season": 2027,
    "topics": [
@@ -1743,7 +1739,7 @@
   {
    "id": "academic-stem-all-in-one-camp-ustar-cupertino-campus-san-jose-ca",
    "name": "Academic & STEM All-in-One Camp",
-   "op": 244,
+   "op": 243,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -1805,7 +1801,7 @@
   {
    "id": "academic-stem-all-in-one-camp-ustar-los-altos-campus-los-altos-ca",
    "name": "Academic & STEM All-in-One Camp",
-   "op": 244,
+   "op": 243,
    "city": "los-altos",
    "season": 2026,
    "topics": [
@@ -2002,7 +1998,7 @@
   {
    "id": "accelerated-swim-camp-the-plex-athletic-club-san-jose-ca",
    "name": "Accelerated Swim Camp",
-   "op": 234,
+   "op": 233,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -2111,7 +2107,7 @@
   {
    "id": "adulting-101-life-skills-for-teens-harker-upper-school-san-jose-ca",
    "name": "Adulting 101: Life Skills for Teens",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -2137,7 +2133,7 @@
   {
    "id": "advanced-camp-westwind-community-barn-los-altos-hills-ca",
    "name": "Advanced Camp",
-   "op": 247,
+   "op": 246,
    "city": "los-altos-hills",
    "season": 2026,
    "topics": [
@@ -2244,7 +2240,7 @@
   {
    "id": "advanced-games-camp-vision-volleyball-club-san-jose-ca",
    "name": "Advanced Games Camp",
-   "op": 249,
+   "op": 248,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -2294,7 +2290,7 @@
   {
    "id": "advanced-robotics-harker-middle-school-san-jose-ca",
    "name": "Advanced Robotics",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -2323,7 +2319,7 @@
   {
    "id": "advanced-sailing-shoreline-lake-boathouse-mountain-view-ca",
    "name": "Advanced Sailing",
-   "op": 195,
+   "op": 193,
    "city": "mountain-view",
    "season": 2027,
    "topics": [
@@ -2389,7 +2385,7 @@
   {
    "id": "advanced-training-and-play-vision-volleyball-club-san-jose-ca-grades-7-8-power-league-required",
    "name": "Advanced Training and Play",
-   "op": 249,
+   "op": 248,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -2414,7 +2410,7 @@
   {
    "id": "advanced-training-and-play-vision-volleyball-club-san-jose-ca-grades-7-8-power-league-two-years",
    "name": "Advanced Training and Play",
-   "op": 249,
+   "op": 248,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -2439,7 +2435,7 @@
   {
    "id": "advanced-training-and-play-vision-volleyball-club-san-jose-ca-grades-9-12",
    "name": "Advanced Training and Play",
-   "op": 249,
+   "op": 248,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -2468,7 +2464,7 @@
   {
    "id": "advanced-two-week-session-stanford-ca",
    "name": "Advanced Two-Week Session",
-   "op": 210,
+   "op": 208,
    "city": "stanford",
    "season": 2027,
    "topics": [
@@ -2495,7 +2491,7 @@
   {
    "id": "advanced-windsurfing-shoreline-lake-boathouse-mountain-view-ca",
    "name": "Advanced Windsurfing",
-   "op": 195,
+   "op": 193,
    "city": "mountain-view",
    "season": 2027,
    "topics": [
@@ -2864,7 +2860,7 @@
   {
    "id": "afternoon-activities-program-harker-middle-school-san-jose-ca",
    "name": "Afternoon Activities Program",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -2927,7 +2923,7 @@
   {
    "id": "ai-and-authorship-a-writer-s-coach-for-creativity-and-ethical-use-harker-middle-school-san-jose-ca",
    "name": "AI and Authorship: A Writer's Coach for Creativity and Ethical Use",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -2953,7 +2949,7 @@
   {
    "id": "ai-companion-robot-creation-camp-ustar-cupertino-campus-san-jose-ca",
    "name": "AI Companion Robot Creation Camp",
-   "op": 244,
+   "op": 243,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -3004,7 +3000,7 @@
   {
    "id": "ai-foundations-ucsc-silicon-valley-santa-clara-ca",
    "name": "AI Foundations",
-   "op": 243,
+   "op": 242,
    "city": "santa-clara",
    "season": 2027,
    "topics": [
@@ -3059,7 +3055,7 @@
   {
    "id": "ai-research-ucsc-silicon-valley-santa-clara-ca",
    "name": "AI Research",
-   "op": 243,
+   "op": 242,
    "city": "santa-clara",
    "season": 2027,
    "topics": [
@@ -3109,7 +3105,7 @@
   {
    "id": "algebra-2-launchpad-harker-upper-school-san-jose-ca",
    "name": "Algebra 2 Launchpad",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -3159,7 +3155,7 @@
   {
    "id": "algebra-lab-harker-middle-school-san-jose-ca",
    "name": "Algebra Lab",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -3616,7 +3612,7 @@
   {
    "id": "all-shook-up-shared-arts-center-san-jose-ca",
    "name": "All Shook Up",
-   "op": 220,
+   "op": 218,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -3643,7 +3639,7 @@
   {
    "id": "all-skills-camp-vision-volleyball-club-san-jose-ca-grades-4-8",
    "name": "All Skills Camp",
-   "op": 249,
+   "op": 248,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -3808,7 +3804,7 @@
   {
    "id": "alumni-adventure-maker-camp-tribal-wisdom-academy-los-gatos-ca",
    "name": "Alumni Adventure Maker Camp",
-   "op": 240,
+   "op": 239,
    "city": "los-gatos",
    "season": 2027,
    "topics": [
@@ -4071,7 +4067,7 @@
   {
    "id": "anibots-cupertino-ca",
    "name": "Anibots",
-   "op": 219,
+   "op": 217,
    "city": "cupertino",
    "season": 2027,
    "topics": [
@@ -4147,7 +4143,7 @@
   {
    "id": "animation-harker-middle-school-san-jose-ca",
    "name": "Animation",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -4246,7 +4242,7 @@
   {
    "id": "app-inventor-harker-middle-school-san-jose-ca",
    "name": "App Inventor",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -4279,7 +4275,7 @@
   {
    "id": "aquatic-fitness-and-water-safety-camp-harker-upper-school-san-jose-ca",
    "name": "Aquatic Fitness and Water Safety Camp",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -5043,7 +5039,7 @@
   {
    "id": "art-camp-sketch-paint-cupertino-ca",
    "name": "Art Camp: Sketch & Paint",
-   "op": 221,
+   "op": 219,
    "city": "cupertino",
    "season": 2027,
    "topics": [
@@ -5105,7 +5101,7 @@
   {
    "id": "art-camp-sketch-paint-san-jose-ca",
    "name": "Art Camp: Sketch & Paint",
-   "op": 221,
+   "op": 219,
    "city": "san-jose",
    "season": 2027,
    "topics": [
@@ -5583,7 +5579,7 @@
   {
    "id": "athlete-academy-villa-sport-san-jose-ca",
    "name": "Athlete Academy",
-   "op": 248,
+   "op": 247,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -5816,7 +5812,7 @@
   {
    "id": "awesome-anatomy-vasona-lake-county-park-los-gatos-ca",
    "name": "Awesome Anatomy",
-   "op": 256,
+   "op": 255,
    "city": "los-gatos",
    "season": 2026,
    "topics": [
@@ -5950,7 +5946,7 @@
   {
    "id": "badminton-camp-harker-middle-school-san-jose-ca",
    "name": "Badminton Camp",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -6390,7 +6386,7 @@
   {
    "id": "basketball-camp-fisher-middle-school-los-gatos-ca",
    "name": "Basketball Camp",
-   "op": 245,
+   "op": 244,
    "city": "los-gatos",
    "season": 2026,
    "topics": [
@@ -6439,7 +6435,7 @@
   {
    "id": "basketball-camp-harker-middle-school-san-jose-ca",
    "name": "Basketball Camp",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -6538,7 +6534,7 @@
   {
    "id": "basketball-harker-lower-school-san-jose-ca",
    "name": "Basketball",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -6686,7 +6682,7 @@
   {
    "id": "basketball-summer-camp-mountain-view-high-school-mountain-view-ca-grades-3-5",
    "name": "Basketball Summer Camp",
-   "op": 203,
+   "op": 201,
    "city": "mountain-view",
    "season": 2026,
    "topics": [
@@ -6712,7 +6708,7 @@
   {
    "id": "basketball-summer-camp-mountain-view-high-school-mountain-view-ca-grades-6-8",
    "name": "Basketball Summer Camp",
-   "op": 203,
+   "op": 201,
    "city": "mountain-view",
    "season": 2026,
    "topics": [
@@ -6738,7 +6734,7 @@
   {
    "id": "basketball-villa-sport-san-jose-ca",
    "name": "Basketball",
-   "op": 248,
+   "op": 247,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -6793,7 +6789,7 @@
   {
    "id": "battlebots-cupertino-ca",
    "name": "Battlebots",
-   "op": 219,
+   "op": 217,
    "city": "cupertino",
    "season": 2027,
    "topics": [
@@ -6949,7 +6945,7 @@
   {
    "id": "beginner-a-westwind-community-barn-los-altos-hills-ca",
    "name": "Beginner A",
-   "op": 247,
+   "op": 246,
    "city": "los-altos-hills",
    "season": 2026,
    "topics": [
@@ -6983,7 +6979,7 @@
   {
    "id": "beginner-b-westwind-community-barn-los-altos-hills-ca",
    "name": "Beginner B",
-   "op": 247,
+   "op": 246,
    "city": "los-altos-hills",
    "season": 2026,
    "topics": [
@@ -7038,7 +7034,7 @@
   {
    "id": "beginner-sailing-shoreline-lake-boathouse-mountain-view-ca",
    "name": "Beginner Sailing",
-   "op": 195,
+   "op": 193,
    "city": "mountain-view",
    "season": 2027,
    "topics": [
@@ -7161,7 +7157,7 @@
   {
    "id": "beginner-windsurfing-and-sailing-camp-shoreline-lake-boathouse-mountain-view-ca",
    "name": "Beginner Windsurfing and Sailing Camp",
-   "op": 195,
+   "op": 193,
    "city": "mountain-view",
    "season": 2027,
    "topics": [
@@ -7227,7 +7223,7 @@
   {
    "id": "beginning-python-programming-harker-middle-school-san-jose-ca",
    "name": "Beginning Python Programming",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -7260,7 +7256,7 @@
   {
    "id": "beginning-robotics-harker-middle-school-san-jose-ca",
    "name": "Beginning Robotics",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -7289,7 +7285,7 @@
   {
    "id": "best-of-the-90s-camp-school-of-rock-palo-alto-ca",
    "name": "Best of The 90s Camp",
-   "op": 192,
+   "op": 190,
    "city": "palo-alto",
    "season": 2027,
    "topics": [
@@ -7310,7 +7306,7 @@
   {
    "id": "big-kid-adventure-maker-camp-tribal-wisdom-academy-los-gatos-ca",
    "name": "Big Kid Adventure Maker Camp",
-   "op": 240,
+   "op": 239,
    "city": "los-gatos",
    "season": 2027,
    "topics": [
@@ -7372,7 +7368,7 @@
   {
    "id": "bike-explorers-vasona-lake-county-park-los-gatos-ca",
    "name": "Bike Explorers",
-   "op": 256,
+   "op": 255,
    "city": "los-gatos",
    "season": 2026,
    "topics": [
@@ -7412,7 +7408,7 @@
   {
    "id": "bike-hike-vasona-lake-county-park-los-gatos-ca",
    "name": "Bike Hike",
-   "op": 256,
+   "op": 255,
    "city": "los-gatos",
    "season": 2026,
    "topics": [
@@ -7452,7 +7448,7 @@
   {
    "id": "bioengineering-harker-middle-school-san-jose-ca",
    "name": "Bioengineering",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -7578,7 +7574,7 @@
   {
    "id": "book-making-vantage-school-sunnyvale-ca",
    "name": "Book Making",
-   "op": 246,
+   "op": 245,
    "city": "sunnyvale",
    "season": 2026,
    "topics": [
@@ -7594,7 +7590,7 @@
   {
    "id": "boomin-biomes-vasona-lake-county-park-los-gatos-ca",
    "name": "Boomin' Biomes",
-   "op": 256,
+   "op": 255,
    "city": "los-gatos",
    "season": 2026,
    "topics": [
@@ -7676,7 +7672,7 @@
   {
    "id": "boys-football-flag-summer-camp-mountain-view-high-school-mountain-view-ca",
    "name": "Boys Football (Flag) Summer Camp",
-   "op": 203,
+   "op": 201,
    "city": "mountain-view",
    "season": 2026,
    "topics": [
@@ -7727,7 +7723,7 @@
   {
    "id": "brain-hacks-101-excel-in-school-slay-self-care-and-conquer-chaos-harker-middle-school-san-jose-ca",
    "name": "Brain Hacks 101: Excel in School, Slay Self-Care, and Conquer Chaos",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -7994,7 +7990,7 @@
   {
    "id": "bronco-day-camps-stanton-field-santa-clara-ca",
    "name": "Bronco Day Camps",
-   "op": 190,
+   "op": 188,
    "city": "santa-clara",
    "season": 2026,
    "topics": [
@@ -8017,56 +8013,6 @@
    "price": [
     31500,
     53000,
-    "week"
-   ]
-  },
-  {
-   "id": "bronco-kids-all-sports-camp-bellomy-field-santa-clara-ca",
-   "name": "Bronco Kids All Sports Camp",
-   "op": 188,
-   "city": "santa-clara",
-   "season": 2026,
-   "topics": [
-    "sports",
-    "swim"
-   ],
-   "ages": [
-    6,
-    12
-   ],
-   "sessions": [
-    [
-     "2026-06-15",
-     "2026-06-18"
-    ],
-    [
-     "2026-06-22",
-     "2026-06-26"
-    ],
-    [
-     "2026-07-06",
-     "2026-07-10"
-    ],
-    [
-     "2026-07-13",
-     "2026-07-17"
-    ],
-    [
-     "2026-07-20",
-     "2026-07-24"
-    ],
-    [
-     "2026-07-27",
-     "2026-07-31"
-    ],
-    [
-     "2026-08-03",
-     "2026-08-07"
-    ]
-   ],
-   "price": [
-    40000,
-    60000,
     "week"
    ]
   },
@@ -8123,7 +8069,7 @@
   {
    "id": "bug-sailing-shoreline-lake-boathouse-mountain-view-ca",
    "name": "Bug Sailing",
-   "op": 195,
+   "op": 193,
    "city": "mountain-view",
    "season": 2027,
    "topics": [
@@ -8642,7 +8588,7 @@
   {
    "id": "build-your-own-podcast-harker-middle-school-san-jose-ca",
    "name": "Build Your Own Podcast",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -8957,7 +8903,7 @@
   {
    "id": "camp-at-the-tech-interactive-san-jose-ca",
    "name": "CAMP at The Tech Interactive",
-   "op": 237,
+   "op": 236,
    "city": "san-jose",
    "season": 2027,
    "topics": [
@@ -9557,7 +9503,7 @@
   {
    "id": "camp-expand-scusd-elementary-schools-santa-clara-ca",
    "name": "Camp Expand",
-   "op": 187,
+   "op": 186,
    "city": "santa-clara",
    "season": 2026,
    "topics": [
@@ -10440,7 +10386,7 @@
   {
    "id": "camp-shoreline-shoreline-lake-boathouse-mountain-view-ca",
    "name": "Camp Shoreline",
-   "op": 195,
+   "op": 193,
    "city": "mountain-view",
    "season": 2027,
    "topics": [
@@ -10765,7 +10711,7 @@
   {
    "id": "carbots-cupertino-ca",
    "name": "Carbots",
-   "op": 219,
+   "op": 217,
    "city": "cupertino",
    "season": 2027,
    "topics": [
@@ -10979,7 +10925,7 @@
   {
    "id": "ceramics-harker-middle-school-san-jose-ca",
    "name": "Ceramics",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -11012,7 +10958,7 @@
   {
    "id": "chamber-music-workshop-the-music-school-sunnyvale-ca",
    "name": "Chamber Music Workshop",
-   "op": 231,
+   "op": 230,
    "city": "sunnyvale",
    "season": 2026,
    "topics": [
@@ -11062,7 +11008,7 @@
   {
    "id": "cheer-summer-camp-mountain-view-high-school-mountain-view-ca",
    "name": "Cheer Summer Camp",
-   "op": 203,
+   "op": 201,
    "city": "mountain-view",
    "season": 2026,
    "topics": [
@@ -11121,7 +11067,7 @@
   {
    "id": "chemistry-and-physics-jr-camp-vasona-lake-county-park-los-gatos-ca",
    "name": "Chemistry and Physics Jr. Camp",
-   "op": 256,
+   "op": 255,
    "city": "los-gatos",
    "season": 2026,
    "topics": [
@@ -11171,7 +11117,7 @@
   {
    "id": "chemistry-and-physics-vasona-lake-county-park-los-gatos-ca",
    "name": "Chemistry and Physics",
-   "op": 256,
+   "op": 255,
    "city": "los-gatos",
    "season": 2026,
    "topics": [
@@ -11213,7 +11159,7 @@
   {
    "id": "chemistry-lab-mix-bubble-discover-advent-lutheran-church-morgan-hill-ca",
    "name": "Chemistry Lab: Mix, Bubble & Discover!",
-   "op": 236,
+   "op": 235,
    "city": "morgan-hill",
    "season": 2026,
    "topics": [
@@ -11235,7 +11181,7 @@
   {
    "id": "chemistry-science-olympiad-summer-camp-ustar-cupertino-campus-san-jose-ca",
    "name": "Chemistry & Science Olympiad Summer Camp",
-   "op": 244,
+   "op": 243,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -11488,7 +11434,7 @@
   {
    "id": "chess-masters-sunny-chinese-learning-center-sunnyvale-ca",
    "name": "Chess Masters",
-   "op": 224,
+   "op": 222,
    "city": "sunnyvale",
    "season": 2026,
    "topics": [
@@ -11706,7 +11652,7 @@
   {
    "id": "chinese-art-sunny-chinese-learning-center-sunnyvale-ca",
    "name": "Chinese Art",
-   "op": 224,
+   "op": 222,
    "city": "sunnyvale",
    "season": 2026,
    "topics": [
@@ -11727,7 +11673,7 @@
   {
    "id": "chinese-culture-sunny-chinese-learning-center-sunnyvale-ca",
    "name": "Chinese Culture",
-   "op": 224,
+   "op": 222,
    "city": "sunnyvale",
    "season": 2026,
    "topics": [
@@ -11911,7 +11857,7 @@
   {
    "id": "ckz-cool-kids-zone-summer-camp-st-clare-school-santa-clara-ca",
    "name": "CKZ (Cool Kids Zone) Summer Camp",
-   "op": 204,
+   "op": 202,
    "city": "santa-clara",
    "season": 2026,
    "topics": [
@@ -11962,7 +11908,7 @@
   {
    "id": "classic-rock-camp-school-of-rock-palo-alto-ca",
    "name": "Classic Rock Camp",
-   "op": 192,
+   "op": 190,
    "city": "palo-alto",
    "season": 2027,
    "topics": [
@@ -12173,7 +12119,7 @@
   {
    "id": "clinical-anatomy-summer-program-center-for-clinical-sciences-research-stanford-ca",
    "name": "Clinical Anatomy Summer Program",
-   "op": 212,
+   "op": 210,
    "city": "stanford",
    "season": 2027,
    "topics": [
@@ -12389,7 +12335,7 @@
   {
    "id": "coding-and-robotics-week-advent-lutheran-church-morgan-hill-ca",
    "name": "Coding and Robotics Week",
-   "op": 236,
+   "op": 235,
    "city": "morgan-hill",
    "season": 2026,
    "topics": [
@@ -12489,7 +12435,7 @@
   {
    "id": "college-application-essay-vantage-school-sunnyvale-ca",
    "name": "College Application Essay",
-   "op": 246,
+   "op": 245,
    "city": "sunnyvale",
    "season": 2026,
    "topics": [
@@ -12650,7 +12596,7 @@
   {
    "id": "composition-workshop-the-music-school-sunnyvale-ca",
    "name": "Composition Workshop",
-   "op": 231,
+   "op": 230,
    "city": "sunnyvale",
    "season": 2026,
    "topics": [
@@ -12674,7 +12620,7 @@
   {
    "id": "congressional-debate-and-speech-yg-national-speech-debate-academy-cupertino-ca-grades-4-5",
    "name": "Congressional Debate and Speech",
-   "op": 255,
+   "op": 254,
    "city": "cupertino",
    "season": 2027,
    "topics": [
@@ -12707,7 +12653,7 @@
   {
    "id": "congressional-debate-and-speech-yg-national-speech-debate-academy-cupertino-ca-grades-6-8",
    "name": "Congressional Debate and Speech",
-   "op": 255,
+   "op": 254,
    "city": "cupertino",
    "season": 2027,
    "topics": [
@@ -12740,7 +12686,7 @@
   {
    "id": "congressional-debate-yg-national-speech-debate-academy-cupertino-ca-grades-4-5",
    "name": "Congressional Debate",
-   "op": 255,
+   "op": 254,
    "city": "cupertino",
    "season": 2027,
    "topics": [
@@ -12773,7 +12719,7 @@
   {
    "id": "congressional-debate-yg-national-speech-debate-academy-cupertino-ca-grades-6-8",
    "name": "Congressional Debate",
-   "op": 255,
+   "op": 254,
    "city": "cupertino",
    "season": 2027,
    "topics": [
@@ -12910,7 +12856,7 @@
   {
    "id": "cooking-fun-sunny-chinese-learning-center-sunnyvale-ca",
    "name": "Cooking Fun",
-   "op": 224,
+   "op": 222,
    "city": "sunnyvale",
    "season": 2026,
    "topics": [
@@ -13032,55 +12978,6 @@
     315000,
     350000,
     "session"
-   ]
-  },
-  {
-   "id": "counselor-in-training-bellomy-field-santa-clara-ca",
-   "name": "Counselor-in-Training",
-   "op": 188,
-   "city": "santa-clara",
-   "season": 2026,
-   "topics": [
-    "sports"
-   ],
-   "ages": [
-    13,
-    17
-   ],
-   "sessions": [
-    [
-     "2026-06-15",
-     "2026-06-18"
-    ],
-    [
-     "2026-06-22",
-     "2026-06-26"
-    ],
-    [
-     "2026-07-06",
-     "2026-07-10"
-    ],
-    [
-     "2026-07-13",
-     "2026-07-17"
-    ],
-    [
-     "2026-07-20",
-     "2026-07-24"
-    ],
-    [
-     "2026-07-27",
-     "2026-07-31"
-    ],
-    [
-     "2026-08-03",
-     "2026-08-07"
-    ]
-   ],
-   "price": [
-    12000,
-    15000,
-    "week"
    ]
   },
   {
@@ -13539,7 +13436,7 @@
   {
    "id": "creative-writers-workshop-harker-upper-school-san-jose-ca",
    "name": "Creative Writers Workshop",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -13865,7 +13762,7 @@
   {
    "id": "cub-scout-day-camp-history-park-san-jose-ca",
    "name": "Cub Scout Day Camp",
-   "op": 198,
+   "op": 196,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -13944,7 +13841,7 @@
   {
    "id": "cupertino-summer-camp-cupertino-ca",
    "name": "Cupertino Summer Camp",
-   "op": 222,
+   "op": 220,
    "city": "cupertino",
    "season": 2027,
    "topics": [
@@ -13961,7 +13858,7 @@
   {
    "id": "curiosity-camp-vasona-lake-county-park-los-gatos-ca",
    "name": "Curiosity Camp",
-   "op": 256,
+   "op": 255,
    "city": "los-gatos",
    "season": 2026,
    "topics": [
@@ -13988,7 +13885,7 @@
   {
    "id": "cut-create-design-harker-middle-school-san-jose-ca",
    "name": "Cut, Create, Design",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -14064,7 +13961,7 @@
   {
    "id": "dance-academy-the-music-school-sunnyvale-ca",
    "name": "Dance Academy",
-   "op": 231,
+   "op": 230,
    "city": "sunnyvale",
    "season": 2026,
    "topics": [
@@ -14273,7 +14170,7 @@
   {
    "id": "dare-to-dream-shared-arts-center-san-jose-ca",
    "name": "Dare to Dream",
-   "op": 220,
+   "op": 218,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -14299,7 +14196,7 @@
   {
    "id": "darker-than-disney-harker-middle-school-san-jose-ca",
    "name": "Darker than Disney",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -14351,22 +14248,6 @@
    ],
    "aid": true,
    "opens": "2027-01-16"
-  },
-  {
-   "id": "day-camp-intermezzo-prelude-string-ensembles-dartmouth-middle-school-san-jose-ca",
-   "name": "Day Camp (Intermezzo & Prelude String Ensembles)",
-   "op": 184,
-   "city": "san-jose",
-   "season": 2027,
-   "topics": [
-    "music"
-   ],
-   "sessions": [
-    [
-     "2027-07-12",
-     "2027-07-16"
-    ]
-   ]
   },
   {
    "id": "day-camp-leader-in-training-john-d-morgan-park-campbell-ca",
@@ -14588,7 +14469,7 @@
   {
    "id": "defensive-camp-vision-volleyball-club-san-jose-ca",
    "name": "Defensive Camp",
-   "op": 249,
+   "op": 248,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -14613,7 +14494,7 @@
   {
    "id": "defensive-clinics-vision-volleyball-club-san-jose-ca",
    "name": "Defensive Clinics",
-   "op": 249,
+   "op": 248,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -15110,7 +14991,7 @@
   {
    "id": "dino-directors-create-your-own-movie-advent-lutheran-church-morgan-hill-ca",
    "name": "Dino Directors: Create Your Own Movie!",
-   "op": 236,
+   "op": 235,
    "city": "morgan-hill",
    "season": 2026,
    "topics": [
@@ -15272,7 +15153,7 @@
   {
    "id": "discovery-camp-vasona-lake-county-park-los-gatos-ca",
    "name": "Discovery Camp",
-   "op": 256,
+   "op": 255,
    "city": "los-gatos",
    "season": 2026,
    "topics": [
@@ -15320,7 +15201,7 @@
   {
    "id": "disney-magic-south-bay-dance-center-san-jose-ca",
    "name": "Disney Magic",
-   "op": 201,
+   "op": 199,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -15876,7 +15757,7 @@
   {
    "id": "ecobots-cupertino-ca",
    "name": "Ecobots",
-   "op": 219,
+   "op": 217,
    "city": "cupertino",
    "season": 2027,
    "topics": [
@@ -15902,7 +15783,7 @@
   {
    "id": "eiken-training-vantage-school-sunnyvale-ca",
    "name": "EIKEN Training",
-   "op": 246,
+   "op": 245,
    "city": "sunnyvale",
    "season": 2026,
    "topics": [
@@ -15988,7 +15869,7 @@
   {
    "id": "elementary-science-olympiad-competition-prep-ustar-cupertino-campus-san-jose-ca",
    "name": "Elementary Science Olympiad Competition Prep",
-   "op": 244,
+   "op": 243,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -16093,7 +15974,7 @@
   {
    "id": "elementary-summer-program-santa-clara-christian-school-santa-clara-ca-grades-2-5",
    "name": "Elementary Summer Program",
-   "op": 185,
+   "op": 184,
    "city": "santa-clara",
    "season": 2026,
    "topics": [
@@ -16121,7 +16002,7 @@
   {
    "id": "elementary-summer-program-santa-clara-christian-school-santa-clara-ca-grades-k-1",
    "name": "Elementary Summer Program",
-   "op": 185,
+   "op": 184,
    "city": "santa-clara",
    "season": 2026,
    "topics": [
@@ -16149,7 +16030,7 @@
   {
    "id": "elite-all-skills-camp-vision-volleyball-club-san-jose-ca-grades-6-8",
    "name": "Elite All Skills Camp",
-   "op": 249,
+   "op": 248,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -16174,7 +16055,7 @@
   {
    "id": "elite-all-skills-camp-vision-volleyball-club-san-jose-ca-grades-7-9",
    "name": "Elite All Skills Camp",
-   "op": 249,
+   "op": 248,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -16199,7 +16080,7 @@
   {
    "id": "elite-nationals-prep-camp-attack-block-vision-volleyball-club-san-jose-ca",
    "name": "Elite Nationals Prep Camp – Attack / Block",
-   "op": 249,
+   "op": 248,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -16224,7 +16105,7 @@
   {
    "id": "elite-nationals-prep-camp-defensive-vision-volleyball-club-san-jose-ca",
    "name": "Elite Nationals Prep Camp – Defensive",
-   "op": 249,
+   "op": 248,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -16249,7 +16130,7 @@
   {
    "id": "elite-nationals-prep-camp-gameplay-and-strategy-vision-volleyball-club-san-jose-ca",
    "name": "Elite Nationals Prep Camp – Gameplay and Strategy",
-   "op": 249,
+   "op": 248,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -16274,7 +16155,7 @@
   {
    "id": "elite-nationals-prep-camp-serve-pass-vision-volleyball-club-san-jose-ca",
    "name": "Elite Nationals Prep Camp – Serve / Pass",
-   "op": 249,
+   "op": 248,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -16299,7 +16180,7 @@
   {
    "id": "elite-nationals-prep-camp-vision-volleyball-club-san-jose-ca-grades-7-9",
    "name": "Elite Nationals Prep Camp",
-   "op": 249,
+   "op": 248,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -16724,7 +16605,7 @@
   {
    "id": "engineer-it-harker-middle-school-san-jose-ca",
    "name": "Engineer It!",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -16846,7 +16727,7 @@
   {
    "id": "english-immersion-camp-ustar-cupertino-campus-san-jose-ca-grades-2-3",
    "name": "English Immersion Camp",
-   "op": 244,
+   "op": 243,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -16872,7 +16753,7 @@
   {
    "id": "english-immersion-camp-ustar-cupertino-campus-san-jose-ca-grades-4-5",
    "name": "English Immersion Camp",
-   "op": 244,
+   "op": 243,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -16898,7 +16779,7 @@
   {
    "id": "english-immersion-camp-ustar-cupertino-campus-san-jose-ca-middle-school",
    "name": "English Immersion Camp",
-   "op": 244,
+   "op": 243,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -16924,7 +16805,7 @@
   {
    "id": "english-intensive-vantage-school-sunnyvale-ca-grade-8-and-up",
    "name": "English Intensive",
-   "op": 246,
+   "op": 245,
    "city": "sunnyvale",
    "season": 2026,
    "topics": [
@@ -16939,7 +16820,7 @@
   {
    "id": "english-intensive-vantage-school-sunnyvale-ca-grades-k-7",
    "name": "English Intensive",
-   "op": 246,
+   "op": 245,
    "city": "sunnyvale",
    "season": 2026,
    "topics": [
@@ -16958,7 +16839,7 @@
   {
    "id": "english-language-institute-2-week-camp-harker-lower-school-san-jose-ca",
    "name": "English Language Institute 2-Week Camp",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -16989,7 +16870,7 @@
   {
    "id": "english-language-institute-2-week-camp-harker-middle-school-san-jose-ca",
    "name": "English Language Institute 2-Week Camp",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -17020,7 +16901,7 @@
   {
    "id": "english-language-institute-harker-lower-school-san-jose-ca",
    "name": "English Language Institute",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -17047,7 +16928,7 @@
   {
    "id": "english-language-institute-harker-middle-school-san-jose-ca",
    "name": "English Language Institute",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -17422,7 +17303,7 @@
   {
    "id": "explorers-camp-vasona-lake-county-park-los-gatos-ca",
    "name": "Explorers Camp",
-   "op": 256,
+   "op": 255,
    "city": "los-gatos",
    "season": 2026,
    "topics": [
@@ -17449,7 +17330,7 @@
   {
    "id": "expository-writing-and-grammar-review-harker-upper-school-san-jose-ca",
    "name": "Expository Writing and Grammar Review",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -17478,7 +17359,7 @@
   {
    "id": "extemporaneous-speech-yg-national-speech-debate-academy-cupertino-ca-grades-8-12",
    "name": "Extemporaneous Speech",
-   "op": 255,
+   "op": 254,
    "city": "cupertino",
    "season": 2027,
    "topics": [
@@ -17593,7 +17474,7 @@
   {
    "id": "fabulous-farm-camp-windsor-family-farm-san-martin-ca",
    "name": "Fabulous Farm Camp",
-   "op": 252,
+   "op": 251,
    "city": "san-martin",
    "season": 2026,
    "topics": [
@@ -17680,7 +17561,7 @@
   {
    "id": "faith-farm-feathers-windsor-family-farm-san-martin-ca",
    "name": "Faith, Farm & Feathers",
-   "op": 252,
+   "op": 251,
    "city": "san-martin",
    "season": 2026,
    "topics": [
@@ -17708,7 +17589,7 @@
   {
    "id": "fantasy-fiction-creators-creative-writing-harker-middle-school-san-jose-ca",
    "name": "Fantasy Fiction Creators (Creative Writing)",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -17797,7 +17678,7 @@
   {
    "id": "farm-to-table-camp-scusd-farm-sunnyvale-ca-grades-4-8",
    "name": "Farm to Table Camp",
-   "op": 214,
+   "op": 212,
    "city": "sunnyvale",
    "season": 2026,
    "topics": [
@@ -17824,7 +17705,7 @@
   {
    "id": "farm-to-table-camp-scusd-farm-sunnyvale-ca-grades-k-3",
    "name": "Farm to Table Camp",
-   "op": 214,
+   "op": 212,
    "city": "sunnyvale",
    "season": 2026,
    "topics": [
@@ -17885,7 +17766,7 @@
   {
    "id": "fashion-design-and-more-harker-middle-school-san-jose-ca",
    "name": "Fashion Design and More!",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -17993,7 +17874,7 @@
   {
    "id": "feathers-furs-and-scales-vasona-lake-county-park-los-gatos-ca",
    "name": "Feathers, Furs, and Scales",
-   "op": 256,
+   "op": 255,
    "city": "los-gatos",
    "season": 2026,
    "topics": [
@@ -18152,7 +18033,7 @@
   {
    "id": "fishy-fun-vasona-lake-county-park-los-gatos-ca",
    "name": "Fishy Fun",
-   "op": 256,
+   "op": 255,
    "city": "los-gatos",
    "season": 2026,
    "topics": [
@@ -18419,7 +18300,7 @@
   {
    "id": "fll-explore-camp-ustar-cupertino-campus-san-jose-ca",
    "name": "FLL Explore Camp",
-   "op": 244,
+   "op": 243,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -18464,7 +18345,7 @@
   {
    "id": "fll-explore-camp-ustar-los-altos-campus-los-altos-ca",
    "name": "FLL Explore Camp",
-   "op": 244,
+   "op": 243,
    "city": "los-altos",
    "season": 2026,
    "topics": [
@@ -19367,8 +19248,8 @@
     ]
    ],
    "price": [
-    59900,
-    59900,
+    53910,
+    79800,
     "week"
    ]
   },
@@ -19411,7 +19292,7 @@
   {
    "id": "fun-in-the-sun-summer-camp-university-club-palo-alto-ca",
    "name": "Fun in the Sun Summer Camp",
-   "op": 242,
+   "op": 241,
    "city": "palo-alto",
    "season": 2026,
    "topics": [
@@ -19492,7 +19373,7 @@
   {
    "id": "fundamentals-of-art-harker-middle-school-san-jose-ca",
    "name": "Fundamentals of Art",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -19552,7 +19433,7 @@
   {
    "id": "futsal-basketball-multi-sport-camp-valley-sports-center-san-jose-ca",
    "name": "Futsal / Basketball / Multi-Sport Camp",
-   "op": 245,
+   "op": 244,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -19581,7 +19462,7 @@
   {
    "id": "futsal-indoors-cubberley-pavilion-gym-palo-alto-ca",
    "name": "Futsal (indoors)",
-   "op": 254,
+   "op": 253,
    "city": "palo-alto",
    "season": 2026,
    "topics": [
@@ -19788,7 +19669,7 @@
   {
    "id": "game-and-simulation-design-harker-upper-school-san-jose-ca",
    "name": "Game and Simulation Design",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -19975,7 +19856,7 @@
   {
    "id": "game-makers-scratch-cupertino-ca",
    "name": "Game Makers: Scratch",
-   "op": 221,
+   "op": 219,
    "city": "cupertino",
    "season": 2027,
    "topics": [
@@ -20041,7 +19922,7 @@
   {
    "id": "game-makers-scratch-san-jose-ca",
    "name": "Game Makers: Scratch",
-   "op": 221,
+   "op": 219,
    "city": "san-jose",
    "season": 2027,
    "topics": [
@@ -20158,7 +20039,7 @@
   {
    "id": "game-play-vision-volleyball-club-san-jose-ca",
    "name": "Game Play",
-   "op": 249,
+   "op": 248,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -20355,7 +20236,7 @@
   {
    "id": "geometry-harker-middle-school-san-jose-ca",
    "name": "Geometry",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -20389,7 +20270,7 @@
   {
    "id": "geometry-launchpad-harker-upper-school-san-jose-ca",
    "name": "Geometry Launchpad",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -20414,7 +20295,7 @@
   {
    "id": "german-summer-camp-art-class-san-jose-christian-school-campbell-ca",
    "name": "German Summer Camp: Art Class",
-   "op": 202,
+   "op": 200,
    "city": "campbell",
    "season": 2026,
    "topics": [
@@ -20444,7 +20325,7 @@
   {
    "id": "german-summer-camp-textile-art-san-jose-christian-school-campbell-ca",
    "name": "German Summer Camp: Textile Art",
-   "op": 202,
+   "op": 200,
    "city": "campbell",
    "season": 2026,
    "topics": [
@@ -20500,7 +20381,7 @@
   {
    "id": "giant-steps-day-camp-stanford-ca",
    "name": "Giant Steps Day Camp",
-   "op": 210,
+   "op": 208,
    "city": "stanford",
    "season": 2027,
    "topics": [
@@ -20527,7 +20408,7 @@
   {
    "id": "giant-steps-two-week-session-braun-music-center-stanford-ca-second-week-residential",
    "name": "Giant Steps Two-Week Session",
-   "op": 210,
+   "op": 208,
    "city": "stanford",
    "season": 2027,
    "topics": [
@@ -20559,7 +20440,7 @@
   {
    "id": "giant-steps-two-week-session-stanford-ca",
    "name": "Giant Steps Two-Week Session",
-   "op": 210,
+   "op": 208,
    "city": "stanford",
    "season": 2027,
    "topics": [
@@ -20680,7 +20561,7 @@
   {
    "id": "girls-camp-fisher-middle-school-los-gatos-ca",
    "name": "Girls Camp",
-   "op": 245,
+   "op": 244,
    "city": "los-gatos",
    "season": 2026,
    "topics": [
@@ -20710,7 +20591,7 @@
   {
    "id": "girls-camp-price-middle-school-san-jose-ca",
    "name": "Girls Camp",
-   "op": 245,
+   "op": 244,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -20736,7 +20617,7 @@
   {
    "id": "girls-football-flag-summer-camp-mountain-view-high-school-mountain-view-ca",
    "name": "Girls Football (Flag) Summer Camp",
-   "op": 203,
+   "op": 201,
    "city": "mountain-view",
    "season": 2026,
    "topics": [
@@ -20862,7 +20743,7 @@
   {
    "id": "girls-tech-academy-bethel-lutheran-church-cupertino-ca",
    "name": "Girls Tech Academy",
-   "op": 226,
+   "op": 225,
    "city": "cupertino",
    "season": 2026,
    "topics": [
@@ -21000,7 +20881,7 @@
   {
    "id": "graduate-camp-tribal-wisdom-academy-los-gatos-ca",
    "name": "Graduate Camp",
-   "op": 240,
+   "op": 239,
    "city": "los-gatos",
    "season": 2027,
    "topics": [
@@ -21078,8 +20959,7 @@
     80000,
     95000,
     "week"
-   ],
-   "deadline": "2027-08-01"
+   ]
   },
   {
    "id": "grand-fencing-camp-foil-bida-fencing-academy-santa-clara-ca",
@@ -21100,8 +20980,7 @@
     80000,
     95000,
     "week"
-   ],
-   "deadline": "2027-08-01"
+   ]
   },
   {
    "id": "grand-slam-junior-tennis-program-advanced-jtt-yellow-los-gatos-swim-racquet-club-los-gatos-ca",
@@ -21338,7 +21217,7 @@
   {
    "id": "graphic-design-harker-middle-school-san-jose-ca",
    "name": "Graphic Design",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -21521,7 +21400,7 @@
   {
    "id": "green-day-camp-school-of-rock-palo-alto-ca",
    "name": "Green Day Camp",
-   "op": 192,
+   "op": 190,
    "city": "palo-alto",
    "season": 2027,
    "topics": [
@@ -21995,7 +21874,7 @@
     ]
    ],
    "price": [
-    39900,
+    35910,
     39900,
     "week"
    ]
@@ -22118,7 +21997,7 @@
   {
    "id": "harker-explorers-harker-middle-school-san-jose-ca",
    "name": "Harker Explorers",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -22179,7 +22058,7 @@
   {
    "id": "heavy-metal-camp-school-of-rock-palo-alto-ca",
    "name": "Heavy Metal Camp",
-   "op": 192,
+   "op": 190,
    "city": "palo-alto",
    "season": 2027,
    "topics": [
@@ -22200,7 +22079,7 @@
   {
    "id": "high-school-prep-vision-volleyball-club-san-jose-ca",
    "name": "High School Prep",
-   "op": 249,
+   "op": 248,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -22490,7 +22369,7 @@
   {
    "id": "history-through-pop-culture-harker-upper-school-san-jose-ca",
    "name": "History Through Pop Culture",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -22516,7 +22395,7 @@
   {
    "id": "hitting-camp-vision-volleyball-club-san-jose-ca",
    "name": "Hitting Camp",
-   "op": 249,
+   "op": 248,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -22545,7 +22424,7 @@
   {
    "id": "hitting-clinics-vision-volleyball-club-san-jose-ca",
    "name": "Hitting Clinics",
-   "op": 249,
+   "op": 248,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -22611,7 +22490,7 @@
   {
    "id": "horse-play-fremont-hills-country-club-los-altos-hills-ca",
    "name": "Horse Play",
-   "op": 253,
+   "op": 252,
    "city": "los-altos-hills",
    "season": 2027,
    "topics": [
@@ -23059,7 +22938,7 @@
   {
    "id": "inspiring-future-scientists-through-shadowing-ifss-stanford-university-department-of-chemistry-stanford-ca",
    "name": "Inspiring Future Scientists through Shadowing (IFSS)",
-   "op": 218,
+   "op": 216,
    "city": "stanford",
    "season": 2026,
    "topics": [
@@ -23086,7 +22965,7 @@
   {
    "id": "instrumental-music-summer-camp-mountain-view-high-school-mountain-view-ca",
    "name": "Instrumental Music Summer Camp",
-   "op": 203,
+   "op": 201,
    "city": "mountain-view",
    "season": 2026,
    "topics": [
@@ -23150,7 +23029,7 @@
   {
    "id": "intermediate-1-2-combo-camp-westwind-community-barn-los-altos-hills-ca",
    "name": "Intermediate 1/2 Combo Camp",
-   "op": 247,
+   "op": 246,
    "city": "los-altos-hills",
    "season": 2026,
    "topics": [
@@ -23176,7 +23055,7 @@
   {
    "id": "intermediate-1-camp-westwind-community-barn-los-altos-hills-ca",
    "name": "Intermediate 1 Camp",
-   "op": 247,
+   "op": 246,
    "city": "los-altos-hills",
    "season": 2026,
    "topics": [
@@ -23202,7 +23081,7 @@
   {
    "id": "intermediate-2-camp-westwind-community-barn-los-altos-hills-ca",
    "name": "Intermediate 2 Camp",
-   "op": 247,
+   "op": 246,
    "city": "los-altos-hills",
    "season": 2026,
    "topics": [
@@ -23322,7 +23201,7 @@
   {
    "id": "intermediate-minecraft-bethel-lutheran-church-cupertino-ca",
    "name": "Intermediate Minecraft",
-   "op": 226,
+   "op": 225,
    "city": "cupertino",
    "season": 2026,
    "topics": [
@@ -23347,7 +23226,7 @@
   {
    "id": "intermediate-minecraft-congregation-etz-chayim-palo-alto-ca",
    "name": "Intermediate Minecraft",
-   "op": 226,
+   "op": 225,
    "city": "palo-alto",
    "season": 2026,
    "topics": [
@@ -23372,7 +23251,7 @@
   {
    "id": "intermediate-minecraft-stratford-school-san-jose-ca",
    "name": "Intermediate Minecraft",
-   "op": 226,
+   "op": 225,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -23401,7 +23280,7 @@
   {
    "id": "intermediate-robotics-harker-middle-school-san-jose-ca",
    "name": "Intermediate Robotics",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -23430,7 +23309,7 @@
   {
    "id": "intermediate-sailing-camp-shoreline-lake-boathouse-mountain-view-ca",
    "name": "Intermediate Sailing Camp",
-   "op": 195,
+   "op": 193,
    "city": "mountain-view",
    "season": 2027,
    "topics": [
@@ -23496,7 +23375,7 @@
   {
    "id": "intermediate-windsurfing-and-sailing-camp-shoreline-lake-boathouse-mountain-view-ca",
    "name": "Intermediate Windsurfing and Sailing Camp",
-   "op": 195,
+   "op": 193,
    "city": "mountain-view",
    "season": 2027,
    "topics": [
@@ -23562,7 +23441,7 @@
   {
    "id": "intro-to-beginner-competitive-speech-debate-aborn-institute-san-jose-ca",
    "name": "Intro to Beginner Competitive Speech & Debate",
-   "op": 229,
+   "op": 228,
    "city": "san-jose",
    "season": 2027,
    "topics": [
@@ -23599,7 +23478,7 @@
   {
    "id": "intro-to-beginner-competitive-speech-debate-silverado-avenue-cupertino-ca",
    "name": "Intro to Beginner Competitive Speech & Debate",
-   "op": 229,
+   "op": 228,
    "city": "cupertino",
    "season": 2027,
    "topics": [
@@ -23758,7 +23637,7 @@
   {
    "id": "intro-to-robotics-cupertino-ca",
    "name": "Intro to Robotics",
-   "op": 219,
+   "op": 217,
    "city": "cupertino",
    "season": 2027,
    "topics": [
@@ -23784,7 +23663,7 @@
   {
    "id": "introduction-to-architectural-design-harker-middle-school-san-jose-ca",
    "name": "Introduction to Architectural Design",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -23814,7 +23693,7 @@
   {
    "id": "introduction-to-competition-math-harker-middle-school-san-jose-ca",
    "name": "Introduction to Competition Math",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -23883,7 +23762,7 @@
   {
    "id": "introduction-to-data-science-harker-middle-school-san-jose-ca",
    "name": "Introduction to Data Science",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -23953,7 +23832,7 @@
   {
    "id": "introduction-to-java-harker-middle-school-san-jose-ca",
    "name": "Introduction to Java",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -24032,7 +23911,7 @@
   {
    "id": "introduction-to-psychology-how-the-brain-works-harker-middle-school-san-jose-ca",
    "name": "Introduction to Psychology (How the Brain Works)",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -24100,7 +23979,7 @@
   {
    "id": "introduction-to-web-design-harker-middle-school-san-jose-ca",
    "name": "Introduction to Web Design",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -24158,7 +24037,7 @@
   {
    "id": "investigators-camp-vasona-lake-county-park-los-gatos-ca",
    "name": "Investigators Camp",
-   "op": 256,
+   "op": 255,
    "city": "los-gatos",
    "season": 2026,
    "topics": [
@@ -24235,7 +24114,7 @@
   {
    "id": "jazz-camp-braun-music-center-stanford-ca-resident",
    "name": "Jazz Camp",
-   "op": 210,
+   "op": 208,
    "city": "stanford",
    "season": 2027,
    "topics": [
@@ -24266,7 +24145,7 @@
   {
    "id": "jazz-camp-stanford-ca",
    "name": "Jazz Camp",
-   "op": 210,
+   "op": 208,
    "city": "stanford",
    "season": 2027,
    "topics": [
@@ -24296,7 +24175,7 @@
   {
    "id": "jazz-camp-two-week-session-braun-music-center-stanford-ca-resident",
    "name": "Jazz Camp Two-Week Session",
-   "op": 210,
+   "op": 208,
    "city": "stanford",
    "season": 2027,
    "topics": [
@@ -24324,7 +24203,7 @@
   {
    "id": "jazz-camp-two-week-session-stanford-ca",
    "name": "Jazz Camp Two-Week Session",
-   "op": 210,
+   "op": 208,
    "city": "stanford",
    "season": 2027,
    "topics": [
@@ -24351,7 +24230,7 @@
   {
    "id": "jazz-cheer-south-bay-dance-center-san-jose-ca",
    "name": "Jazz & Cheer",
-   "op": 201,
+   "op": 199,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -24376,7 +24255,7 @@
   {
    "id": "jazz-hip-hop-south-bay-dance-center-san-jose-ca-ages-5-8",
    "name": "Jazz/Hip Hop",
-   "op": 201,
+   "op": 199,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -24401,7 +24280,7 @@
   {
    "id": "jazz-hip-hop-south-bay-dance-center-san-jose-ca-ages-9-12",
    "name": "Jazz/Hip Hop",
-   "op": 201,
+   "op": 199,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -24426,7 +24305,7 @@
   {
    "id": "jazz-institute-braun-music-center-stanford-ca-resident",
    "name": "Jazz Institute",
-   "op": 210,
+   "op": 208,
    "city": "stanford",
    "season": 2027,
    "topics": [
@@ -24454,7 +24333,7 @@
   {
    "id": "jazz-institute-stanford-ca",
    "name": "Jazz Institute",
-   "op": 210,
+   "op": 208,
    "city": "stanford",
    "season": 2027,
    "topics": [
@@ -24481,7 +24360,7 @@
   {
    "id": "jazz-lyrical-south-bay-dance-center-san-jose-ca",
    "name": "Jazz & Lyrical",
-   "op": 201,
+   "op": 199,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -24506,7 +24385,7 @@
   {
    "id": "jazz-tech-madness-south-bay-dance-center-san-jose-ca",
    "name": "Jazz Tech Madness",
-   "op": 201,
+   "op": 199,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -24915,7 +24794,7 @@
   {
    "id": "jr-swim-team-camp-harker-upper-school-san-jose-ca",
    "name": "Jr. Swim Team Camp",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -24969,7 +24848,7 @@
   {
    "id": "jump-for-joy-fremont-hills-country-club-los-altos-hills-ca",
    "name": "Jump For Joy",
-   "op": 253,
+   "op": 252,
    "city": "los-altos-hills",
    "season": 2027,
    "topics": [
@@ -25146,7 +25025,7 @@
   {
    "id": "junior-dance-academy-the-music-school-sunnyvale-ca",
    "name": "Junior Dance Academy",
-   "op": 231,
+   "op": 230,
    "city": "sunnyvale",
    "season": 2026,
    "topics": [
@@ -25173,7 +25052,7 @@
   {
    "id": "junior-dance-arts-camp-studio-10-dance-san-jose-ca",
    "name": "Junior Dance Arts Camp",
-   "op": 223,
+   "op": 221,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -25475,7 +25354,7 @@
   {
    "id": "junior-elite-camp-stanford-ca",
    "name": "Junior Elite Camp",
-   "op": 213,
+   "op": 211,
    "city": "stanford",
    "season": 2026,
    "topics": [
@@ -25887,7 +25766,7 @@
   {
    "id": "junior-rock-academy-the-music-school-sunnyvale-ca",
    "name": "Junior Rock Academy",
-   "op": 231,
+   "op": 230,
    "city": "sunnyvale",
    "season": 2026,
    "topics": [
@@ -26172,7 +26051,7 @@
   {
    "id": "junior-tennis-fun-in-the-sun-university-club-palo-alto-ca",
    "name": "Junior Tennis + Fun in the Sun",
-   "op": 242,
+   "op": 241,
    "city": "palo-alto",
    "season": 2026,
    "topics": [
@@ -26935,7 +26814,7 @@
   {
    "id": "kindercamp-san-jose-ca",
    "name": "KinderCamp",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -26995,7 +26874,7 @@
   {
    "id": "kindergarten-readiness-st-clare-school-santa-clara-ca",
    "name": "Kindergarten-Readiness",
-   "op": 204,
+   "op": 202,
    "city": "santa-clara",
    "season": 2026,
    "topics": [
@@ -27220,7 +27099,7 @@
   {
    "id": "kung-fu-summer-camp-shaolin-warrior-martial-arts-san-jose-ca",
    "name": "Kung Fu Summer Camp",
-   "op": 194,
+   "op": 192,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -27265,7 +27144,7 @@
   {
    "id": "l-i-t-program-leadership-development-st-clare-school-santa-clara-ca",
    "name": "L.I.T Program (Leadership Development)",
-   "op": 204,
+   "op": 202,
    "city": "santa-clara",
    "season": 2026,
    "topics": [
@@ -27370,7 +27249,7 @@
   {
    "id": "leading-with-purpose-building-tomorrows-leaders-harker-middle-school-san-jose-ca",
    "name": "Leading with Purpose: Building Tomorrow’s Leaders",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -27403,7 +27282,7 @@
   {
    "id": "learn-to-fence-camps-the-fencing-center-san-jose-ca",
    "name": "Learn to Fence Camps",
-   "op": 228,
+   "op": 227,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -27431,7 +27310,7 @@
   {
    "id": "legends-unleashed-myths-of-gods-and-heroes-harker-middle-school-san-jose-ca",
    "name": "Legends Unleashed: Myths of Gods and Heroes",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -27611,7 +27490,7 @@
   {
    "id": "lego-building-sunny-chinese-learning-center-sunnyvale-ca",
    "name": "Lego Building",
-   "op": 224,
+   "op": 222,
    "city": "sunnyvale",
    "season": 2026,
    "topics": [
@@ -27762,7 +27641,7 @@
   {
    "id": "lego-kinetics-camp-bethel-lutheran-church-cupertino-ca",
    "name": "LEGO Kinetics Camp",
-   "op": 226,
+   "op": 225,
    "city": "cupertino",
    "season": 2026,
    "topics": [
@@ -27787,7 +27666,7 @@
   {
    "id": "lego-kinetics-camp-congregation-etz-chayim-palo-alto-ca",
    "name": "LEGO Kinetics Camp",
-   "op": 226,
+   "op": 225,
    "city": "palo-alto",
    "season": 2026,
    "topics": [
@@ -27812,7 +27691,7 @@
   {
    "id": "lego-kinetics-camp-stratford-school-san-jose-ca",
    "name": "LEGO Kinetics Camp",
-   "op": 226,
+   "op": 225,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -27841,7 +27720,7 @@
   {
    "id": "lego-mario-tech-adventure-bethel-lutheran-church-cupertino-ca",
    "name": "LEGO Mario Tech Adventure",
-   "op": 226,
+   "op": 225,
    "city": "cupertino",
    "season": 2026,
    "topics": [
@@ -27866,7 +27745,7 @@
   {
    "id": "lego-mario-tech-adventure-congregation-etz-chayim-palo-alto-ca",
    "name": "LEGO Mario Tech Adventure",
-   "op": 226,
+   "op": 225,
    "city": "palo-alto",
    "season": 2026,
    "topics": [
@@ -27895,7 +27774,7 @@
   {
    "id": "lego-mario-tech-adventure-stratford-school-san-jose-ca",
    "name": "LEGO Mario Tech Adventure",
-   "op": 226,
+   "op": 225,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -27924,7 +27803,7 @@
   {
    "id": "lego-robotics-builders-cupertino-ca",
    "name": "LEGO® Robotics: Builders",
-   "op": 221,
+   "op": 219,
    "city": "cupertino",
    "season": 2027,
    "topics": [
@@ -27990,7 +27869,7 @@
   {
    "id": "lego-robotics-builders-san-jose-ca",
    "name": "LEGO® Robotics: Builders",
-   "op": 221,
+   "op": 219,
    "city": "san-jose",
    "season": 2027,
    "topics": [
@@ -28056,7 +27935,7 @@
   {
    "id": "lego-robotics-challengers-cupertino-ca",
    "name": "LEGO® Robotics: Challengers",
-   "op": 221,
+   "op": 219,
    "city": "cupertino",
    "season": 2027,
    "topics": [
@@ -28122,7 +28001,7 @@
   {
    "id": "lego-robotics-challengers-san-jose-ca",
    "name": "LEGO® Robotics: Challengers",
-   "op": 221,
+   "op": 219,
    "city": "san-jose",
    "season": 2027,
    "topics": [
@@ -28208,7 +28087,7 @@
   {
    "id": "lego-robotics-vantage-school-sunnyvale-ca",
    "name": "LEGO Robotics",
-   "op": 246,
+   "op": 245,
    "city": "sunnyvale",
    "season": 2026,
    "topics": [
@@ -28274,7 +28153,7 @@
   {
    "id": "let-s-get-cooking-harker-middle-school-san-jose-ca",
    "name": "Let's Get Cooking!",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -28364,7 +28243,7 @@
   {
    "id": "lincoln-douglas-ld-debate-and-speech-yg-national-speech-debate-academy-cupertino-ca-grades-7-8",
    "name": "Lincoln Douglas (LD) Debate and Speech",
-   "op": 255,
+   "op": 254,
    "city": "cupertino",
    "season": 2027,
    "topics": [
@@ -28389,7 +28268,7 @@
   {
    "id": "lincoln-douglas-ld-debate-yg-national-speech-debate-academy-cupertino-ca-grades-7-8",
    "name": "Lincoln Douglas (LD) Debate",
-   "op": 255,
+   "op": 254,
    "city": "cupertino",
    "season": 2027,
    "topics": [
@@ -28459,7 +28338,7 @@
   {
    "id": "little-builders-academics-building-cupertino-ca",
    "name": "Little Builders: Academics + Building",
-   "op": 221,
+   "op": 219,
    "city": "cupertino",
    "season": 2027,
    "topics": [
@@ -28525,7 +28404,7 @@
   {
    "id": "little-builders-academics-building-san-jose-ca",
    "name": "Little Builders: Academics + Building",
-   "op": 221,
+   "op": 219,
    "city": "san-jose",
    "season": 2027,
    "topics": [
@@ -29922,7 +29801,7 @@
   {
    "id": "maker-space-python-coding-camp-ustar-cupertino-campus-san-jose-ca",
    "name": "Maker Space + Python Coding Camp",
-   "op": 244,
+   "op": 243,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -29991,7 +29870,7 @@
   {
    "id": "maker-space-python-coding-camp-ustar-los-altos-campus-los-altos-ca",
    "name": "Maker Space + Python Coding Camp",
-   "op": 244,
+   "op": 243,
    "city": "los-altos",
    "season": 2026,
    "topics": [
@@ -30085,7 +29964,7 @@
   {
    "id": "manga-art-harker-middle-school-san-jose-ca",
    "name": "Manga Art",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -30412,7 +30291,7 @@
   {
    "id": "math-quest-harker-middle-school-san-jose-ca",
    "name": "Math Quest",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -30496,7 +30375,7 @@
   {
    "id": "medical-detective-harker-middle-school-san-jose-ca",
    "name": "Medical Detective",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -30605,7 +30484,7 @@
   {
    "id": "middle-hitters-camp-vision-volleyball-club-san-jose-ca",
    "name": "Middle Hitters Camp",
-   "op": 249,
+   "op": 248,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -30744,7 +30623,7 @@
   {
    "id": "minecraft-big-builders-bethel-lutheran-church-cupertino-ca",
    "name": "Minecraft Big Builders",
-   "op": 226,
+   "op": 225,
    "city": "cupertino",
    "season": 2026,
    "topics": [
@@ -30769,7 +30648,7 @@
   {
    "id": "minecraft-big-builders-congregation-etz-chayim-palo-alto-ca",
    "name": "Minecraft Big Builders",
-   "op": 226,
+   "op": 225,
    "city": "palo-alto",
    "season": 2026,
    "topics": [
@@ -30794,7 +30673,7 @@
   {
    "id": "minecraft-big-builders-stratford-school-san-jose-ca",
    "name": "Minecraft Big Builders",
-   "op": 226,
+   "op": 225,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -31008,7 +30887,7 @@
   {
    "id": "mini-dance-arts-camp-studio-10-dance-san-jose-ca",
    "name": "Mini Dance Arts Camp",
-   "op": 223,
+   "op": 221,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -31214,7 +31093,7 @@
   {
    "id": "mini-movers-south-bay-dance-center-san-jose-ca",
    "name": "Mini Movers",
-   "op": 201,
+   "op": 199,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -31239,7 +31118,7 @@
   {
    "id": "minis-camp-vision-volleyball-club-san-jose-ca-grades-2-3",
    "name": "Minis Camp",
-   "op": 249,
+   "op": 248,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -31264,7 +31143,7 @@
   {
    "id": "minis-camp-vision-volleyball-club-san-jose-ca-grades-2-4",
    "name": "Minis Camp",
-   "op": 249,
+   "op": 248,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -31466,7 +31345,7 @@
   {
    "id": "mock-trial-summer-camp-mountain-view-high-school-mountain-view-ca",
    "name": "Mock Trial Summer Camp",
-   "op": 203,
+   "op": 201,
    "city": "mountain-view",
    "season": 2026,
    "topics": [
@@ -31517,7 +31396,7 @@
   {
    "id": "modern-rock-camp-school-of-rock-palo-alto-ca",
    "name": "Modern Rock Camp",
-   "op": 192,
+   "op": 190,
    "city": "palo-alto",
    "season": 2027,
    "topics": [
@@ -31538,7 +31417,7 @@
   {
    "id": "money-smarts-personal-finance-for-teens-harker-middle-school-san-jose-ca",
    "name": "Money Smarts: Personal Finance for Teens",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -31746,7 +31625,7 @@
   {
    "id": "movie-masters-creative-analytical-writing-workshop-harker-middle-school-san-jose-ca",
    "name": "Movie Masters: Creative & Analytical Writing Workshop",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -31801,7 +31680,7 @@
   {
    "id": "multi-sport-summer-camp-mountain-view-high-school-mountain-view-ca",
    "name": "Multi-sport Summer Camp",
-   "op": 203,
+   "op": 201,
    "city": "mountain-view",
    "season": 2026,
    "topics": [
@@ -31855,7 +31734,7 @@
   {
    "id": "multi-sports-camp-fisher-middle-school-los-gatos-ca",
    "name": "Multi-Sports Camp",
-   "op": 245,
+   "op": 244,
    "city": "los-gatos",
    "season": 2026,
    "topics": [
@@ -31904,7 +31783,7 @@
   {
    "id": "multi-sports-camp-price-middle-school-san-jose-ca",
    "name": "Multi-Sports Camp",
-   "op": 245,
+   "op": 244,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -32081,7 +31960,7 @@
   {
    "id": "music-camp-the-music-school-sunnyvale-ca",
    "name": "Music Camp",
-   "op": 231,
+   "op": 230,
    "city": "sunnyvale",
    "season": 2026,
    "topics": [
@@ -32206,7 +32085,7 @@
   {
    "id": "musical-theater-intensive-rothschild-performing-arts-center-san-jose-ca",
    "name": "Musical Theater Intensive",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -32425,7 +32304,7 @@
   {
    "id": "mythological-beasts-and-where-to-find-them-harker-middle-school-san-jose-ca",
    "name": "Mythological Beasts and Where to Find Them",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -32477,7 +32356,7 @@
   {
    "id": "nature-adventure-day-camp-hidden-villa-los-altos-hills-ca",
    "name": "Nature Adventure Day Camp",
-   "op": 235,
+   "op": 234,
    "city": "los-altos-hills",
    "season": 2026,
    "topics": [
@@ -32572,7 +32451,7 @@
   {
    "id": "nature-ramblers-camp-hidden-villa-los-altos-hills-ca",
    "name": "Nature Ramblers Camp",
-   "op": 235,
+   "op": 234,
    "city": "los-altos-hills",
    "season": 2026,
    "topics": [
@@ -32787,6 +32666,32 @@
    "deadline": "2027-06-25"
   },
   {
+   "id": "neo-tech-bootcamp-icc-main-center-milpitas-ca",
+   "name": "Neo Tech Bootcamp",
+   "op": 105,
+   "city": "milpitas",
+   "season": 2027,
+   "topics": [
+    "stem"
+   ],
+   "ages": [
+    4,
+    18
+   ],
+   "sessions": [
+    [
+     "2027-07-26",
+     "2027-07-30"
+    ]
+   ],
+   "price": [
+    41900,
+    54300,
+    "week"
+   ],
+   "deadline": "2027-07-23"
+  },
+  {
    "id": "neo-tech-bootcamp-science-mixologists-and-kung-fu-milpitas-ca",
    "name": "Neo Tech Bootcamp, Science Mixologists and Kung Fu",
    "op": 105,
@@ -32958,7 +32863,7 @@
   {
    "id": "offensive-camp-vision-volleyball-club-san-jose-ca",
    "name": "Offensive Camp",
-   "op": 249,
+   "op": 248,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -33037,7 +32942,7 @@
   {
    "id": "out-n-about-harker-lower-school-san-jose-ca",
    "name": "Out 'N' About",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -33108,7 +33013,7 @@
   {
    "id": "outdoor-soccer-cubberley-grass-field-2-palo-alto-ca",
    "name": "Outdoor Soccer",
-   "op": 254,
+   "op": 253,
    "city": "palo-alto",
    "season": 2026,
    "topics": [
@@ -33197,23 +33102,6 @@
    "aid": true,
    "overnight": true,
    "opens": "2027-01-16"
-  },
-  {
-   "id": "overnight-camp-week-2-philharmonic-orchestra-concert-winds-saxophone-percussion-blue-ensembles-san-jose-state-university-san-jose-ca",
-   "name": "Overnight Camp Week 2 (Philharmonic Orchestra; Concert Winds, Saxophone & Percussion (BLUE) Ensembles)",
-   "op": 184,
-   "city": "san-jose",
-   "season": 2027,
-   "topics": [
-    "music"
-   ],
-   "sessions": [
-    [
-     "2027-07-24",
-     "2027-07-30"
-    ]
-   ],
-   "overnight": true
   },
   {
    "id": "overnight-community-camp-4-5th-grade-los-altos-hills-ca",
@@ -33464,7 +33352,7 @@
   {
    "id": "paddle-adventure-shoreline-lake-boathouse-mountain-view-ca",
    "name": "Paddle Adventure",
-   "op": 195,
+   "op": 193,
    "city": "mountain-view",
    "season": 2027,
    "topics": [
@@ -33615,7 +33503,7 @@
   {
    "id": "palo-alto-summer-camp-palo-alto-ca",
    "name": "Palo Alto Summer Camp",
-   "op": 222,
+   "op": 220,
    "city": "palo-alto",
    "season": 2027,
    "topics": [
@@ -33717,7 +33605,7 @@
   {
    "id": "pass-hit-camp-vision-volleyball-club-san-jose-ca",
    "name": "Pass / Hit Camp",
-   "op": 249,
+   "op": 248,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -33742,7 +33630,7 @@
   {
    "id": "pass-hit-vision-volleyball-club-san-jose-ca",
    "name": "Pass / Hit",
-   "op": 249,
+   "op": 248,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -33779,7 +33667,7 @@
   {
    "id": "passing-camp-vision-volleyball-club-san-jose-ca",
    "name": "Passing Camp",
-   "op": 249,
+   "op": 248,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -33834,7 +33722,7 @@
   {
    "id": "performance-sailing-shoreline-lake-boathouse-mountain-view-ca",
    "name": "Performance Sailing",
-   "op": 195,
+   "op": 193,
    "city": "mountain-view",
    "season": 2027,
    "topics": [
@@ -34001,7 +33889,7 @@
   {
    "id": "physics-from-forces-to-the-cosmos-harker-middle-school-san-jose-ca",
    "name": "Physics: From Forces to the Cosmos",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -34216,7 +34104,7 @@
   {
    "id": "pickleball-villa-sport-san-jose-ca",
    "name": "Pickleball",
-   "op": 248,
+   "op": 247,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -34300,7 +34188,7 @@
   {
    "id": "ping-pong-camp-harker-middle-school-san-jose-ca",
    "name": "Ping Pong Camp",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -34377,7 +34265,7 @@
   {
    "id": "plaza-summer-camp-mexican-heritage-plaza-san-jose-ca",
    "name": "Plaza Summer Camp",
-   "op": 191,
+   "op": 189,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -34623,7 +34511,7 @@
   {
    "id": "pop-punk-emo-camp-school-of-rock-palo-alto-ca",
    "name": "Pop Punk & Emo Camp",
-   "op": 192,
+   "op": 190,
    "city": "palo-alto",
    "season": 2027,
    "topics": [
@@ -34644,7 +34532,7 @@
   {
    "id": "positional-camp-with-6-v-6-play-vision-volleyball-club-san-jose-ca",
    "name": "Positional Camp with 6 v 6 Play",
-   "op": 249,
+   "op": 248,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -34785,7 +34673,7 @@
   {
    "id": "pottery-form-function-form-harker-upper-school-san-jose-ca",
    "name": "Pottery: Form, Function, Form",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -34814,7 +34702,7 @@
   {
    "id": "pre-algebra-harker-middle-school-san-jose-ca",
    "name": "Pre-Algebra",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -34848,7 +34736,7 @@
   {
    "id": "pre-calculus-launchpad-harker-upper-school-san-jose-ca",
    "name": "Pre-Calculus Launchpad",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -34873,7 +34761,7 @@
   {
    "id": "pre-collegiate-summer-red-barn-equestrian-center-stanford-ca",
    "name": "Pre-Collegiate Summer",
-   "op": 216,
+   "op": 214,
    "city": "stanford",
    "season": 2026,
    "topics": [
@@ -35051,7 +34939,7 @@
   {
    "id": "predators-vs-prey-vasona-lake-county-park-los-gatos-ca",
    "name": "Predators vs. Prey",
-   "op": 256,
+   "op": 255,
    "city": "los-gatos",
    "season": 2026,
    "topics": [
@@ -35095,7 +34983,7 @@
   {
    "id": "preschool-enrichment-villa-sport-san-jose-ca",
    "name": "Preschool Enrichment",
-   "op": 248,
+   "op": 247,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -35276,7 +35164,7 @@
   {
    "id": "public-forum-pf-debate-and-speech-yg-national-speech-debate-academy-cupertino-ca-grades-7-11",
    "name": "Public Forum (PF) Debate and Speech",
-   "op": 255,
+   "op": 254,
    "city": "cupertino",
    "season": 2027,
    "topics": [
@@ -35309,7 +35197,7 @@
   {
    "id": "public-forum-pf-debate-yg-national-speech-debate-academy-cupertino-ca-grades-7-11",
    "name": "Public Forum (PF) Debate",
-   "op": 255,
+   "op": 254,
    "city": "cupertino",
    "season": 2027,
    "topics": [
@@ -35684,7 +35572,7 @@
   {
    "id": "python-programming-cupertino-ca",
    "name": "Python Programming",
-   "op": 221,
+   "op": 219,
    "city": "cupertino",
    "season": 2027,
    "topics": [
@@ -35774,7 +35662,7 @@
   {
    "id": "python-programming-san-jose-ca",
    "name": "Python Programming",
-   "op": 221,
+   "op": 219,
    "city": "san-jose",
    "season": 2027,
    "topics": [
@@ -35897,7 +35785,7 @@
   {
    "id": "questers-camp-vasona-lake-county-park-los-gatos-ca",
    "name": "Questers Camp",
-   "op": 256,
+   "op": 255,
    "city": "los-gatos",
    "season": 2026,
    "topics": [
@@ -35924,7 +35812,7 @@
   {
    "id": "radical-reptiles-vasona-lake-county-park-los-gatos-ca",
    "name": "Radical Reptiles",
-   "op": 256,
+   "op": 255,
    "city": "los-gatos",
    "season": 2026,
    "topics": [
@@ -36083,7 +35971,7 @@
   {
    "id": "reading-for-insight-comprehension-workshop-harker-middle-school-san-jose-ca",
    "name": "Reading for Insight: Comprehension Workshop",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -36359,7 +36247,7 @@
   {
    "id": "resilient-minds-successful-students-harker-upper-school-san-jose-ca",
    "name": "Resilient Minds, Successful Students",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -36439,7 +36327,7 @@
   {
    "id": "roblox-minecraft-mods-stratford-school-san-jose-ca",
    "name": "Roblox & Minecraft Mods",
-   "op": 226,
+   "op": 225,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -36494,7 +36382,7 @@
   {
    "id": "robot-gaming-1-0-cupertino-ca",
    "name": "Robot Gaming 1.0",
-   "op": 219,
+   "op": 217,
    "city": "cupertino",
    "season": 2027,
    "topics": [
@@ -36520,7 +36408,7 @@
   {
    "id": "robot-gaming-2-0-cupertino-ca",
    "name": "Robot Gaming 2.0",
-   "op": 219,
+   "op": 217,
    "city": "cupertino",
    "season": 2027,
    "topics": [
@@ -36705,7 +36593,7 @@
   {
    "id": "robotics-extravaganza-cupertino-ca",
    "name": "Robotics Extravaganza",
-   "op": 219,
+   "op": 217,
    "city": "cupertino",
    "season": 2027,
    "topics": [
@@ -36758,7 +36646,7 @@
   {
    "id": "robotics-game-making-bethel-lutheran-church-cupertino-ca",
    "name": "Robotics & Game-Making",
-   "op": 226,
+   "op": 225,
    "city": "cupertino",
    "season": 2026,
    "topics": [
@@ -36783,7 +36671,7 @@
   {
    "id": "robotics-game-making-congregation-etz-chayim-palo-alto-ca",
    "name": "Robotics & Game-Making",
-   "op": 226,
+   "op": 225,
    "city": "palo-alto",
    "season": 2026,
    "topics": [
@@ -36808,7 +36696,7 @@
   {
    "id": "robotics-game-making-stratford-school-san-jose-ca",
    "name": "Robotics & Game-Making",
-   "op": 226,
+   "op": 225,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -37200,7 +37088,7 @@
   {
    "id": "rock-101-camp-school-of-rock-palo-alto-ca",
    "name": "Rock 101 Camp",
-   "op": 192,
+   "op": 190,
    "city": "palo-alto",
    "season": 2027,
    "topics": [
@@ -37229,7 +37117,7 @@
   {
    "id": "rock-academy-the-music-school-sunnyvale-ca",
    "name": "Rock Academy",
-   "op": 231,
+   "op": 230,
    "city": "sunnyvale",
    "season": 2026,
    "topics": [
@@ -37256,7 +37144,7 @@
   {
    "id": "rookies-camp-school-of-rock-palo-alto-ca",
    "name": "Rookies Camp",
-   "op": 192,
+   "op": 190,
    "city": "palo-alto",
    "season": 2027,
    "topics": [
@@ -37289,7 +37177,7 @@
   {
    "id": "s-s-r-s-summer-science-research-society-harker-middle-school-san-jose-ca",
    "name": "S.S.R.S. (Summer Science Research Society)",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -37563,7 +37451,7 @@
   {
    "id": "sasc-summer-camps-de-anza-park-sunnyvale-ca-full-day",
    "name": "SASC Summer Camps",
-   "op": 225,
+   "op": 223,
    "city": "sunnyvale",
    "season": 2026,
    "topics": [
@@ -37589,7 +37477,7 @@
   {
    "id": "sasc-summer-camps-de-anza-park-sunnyvale-ca-half-day",
    "name": "SASC Summer Camps",
-   "op": 225,
+   "op": 223,
    "city": "sunnyvale",
    "season": 2026,
    "topics": [
@@ -37615,7 +37503,7 @@
   {
    "id": "sasc-summer-camps-san-antonio-park-sunnyvale-ca-full-day",
    "name": "SASC Summer Camps",
-   "op": 225,
+   "op": 223,
    "city": "sunnyvale",
    "season": 2026,
    "topics": [
@@ -37645,7 +37533,7 @@
   {
    "id": "sasc-summer-camps-san-antonio-park-sunnyvale-ca-half-day",
    "name": "SASC Summer Camps",
-   "op": 225,
+   "op": 223,
    "city": "sunnyvale",
    "season": 2026,
    "topics": [
@@ -37675,7 +37563,7 @@
   {
    "id": "sasi-clinical-skills-stanford-university-stanford-ca",
    "name": "SASI Clinical Skills",
-   "op": 206,
+   "op": 204,
    "city": "stanford",
    "season": 2027,
    "topics": [
@@ -37699,7 +37587,7 @@
   {
    "id": "sasi-foundations-stanford-university-stanford-ca",
    "name": "SASI Foundations",
-   "op": 206,
+   "op": 204,
    "city": "stanford",
    "season": 2027,
    "topics": [
@@ -37723,7 +37611,7 @@
   {
    "id": "sat-essay-vantage-school-sunnyvale-ca",
    "name": "SAT Essay",
-   "op": 246,
+   "op": 245,
    "city": "sunnyvale",
    "season": 2026,
    "topics": [
@@ -37764,7 +37652,7 @@
   {
    "id": "science-of-art-jr-vasona-lake-county-park-los-gatos-ca",
    "name": "Science of Art Jr.",
-   "op": 256,
+   "op": 255,
    "city": "los-gatos",
    "season": 2026,
    "topics": [
@@ -37795,7 +37683,7 @@
   {
    "id": "science-of-art-vasona-lake-county-park-los-gatos-ca",
    "name": "Science of Art",
-   "op": 256,
+   "op": 255,
    "city": "los-gatos",
    "season": 2026,
    "topics": [
@@ -37826,7 +37714,7 @@
   {
    "id": "science-olympiad-middle-school-competition-prep-ustar-cupertino-campus-san-jose-ca",
    "name": "Science Olympiad — Middle School Competition Prep",
-   "op": 244,
+   "op": 243,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -38107,7 +37995,7 @@
   {
    "id": "sea-u-tiful-science-vasona-lake-county-park-los-gatos-ca",
    "name": "Sea-u-tiful Science",
-   "op": 256,
+   "op": 255,
    "city": "los-gatos",
    "season": 2026,
    "topics": [
@@ -38272,7 +38160,7 @@
   {
    "id": "serve-pass-vision-volleyball-club-san-jose-ca",
    "name": "Serve / Pass",
-   "op": 249,
+   "op": 248,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -38338,7 +38226,7 @@
   {
    "id": "serving-camp-vision-volleyball-club-san-jose-ca",
    "name": "Serving Camp",
-   "op": 249,
+   "op": 248,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -38367,7 +38255,7 @@
   {
    "id": "ses-advanced-year-two-returning-participants-santa-clara-university-santa-clara-ca",
    "name": "SES Advanced (Year-Two) Returning Participants",
-   "op": 189,
+   "op": 187,
    "city": "santa-clara",
    "season": 2027,
    "topics": [
@@ -38390,7 +38278,7 @@
   {
    "id": "setters-camp-vision-volleyball-club-san-jose-ca-grades-5-6-club-recommended",
    "name": "Setters Camp",
-   "op": 249,
+   "op": 248,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -38419,7 +38307,7 @@
   {
    "id": "setters-camp-vision-volleyball-club-san-jose-ca-grades-5-6-power-league-recommended",
    "name": "Setters Camp",
-   "op": 249,
+   "op": 248,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -38444,7 +38332,7 @@
   {
    "id": "setters-camp-vision-volleyball-club-san-jose-ca-grades-7-12-club-recommended",
    "name": "Setters Camp",
-   "op": 249,
+   "op": 248,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -38469,7 +38357,7 @@
   {
    "id": "setters-camp-vision-volleyball-club-san-jose-ca-grades-7-12-power-league-required",
    "name": "Setters Camp",
-   "op": 249,
+   "op": 248,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -38494,7 +38382,7 @@
   {
    "id": "setters-camp-vision-volleyball-club-san-jose-ca-grades-8-12-power-league-two-years",
    "name": "Setters Camp",
-   "op": 249,
+   "op": 248,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -38604,7 +38492,7 @@
   {
    "id": "shakescamp-history-park-san-jose-ca",
    "name": "ShakesCamp",
-   "op": 199,
+   "op": 197,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -38654,7 +38542,7 @@
   {
    "id": "shtem-summer-internships-for-high-schoolers-stanford-university-stanford-ca",
    "name": "SHTEM: Summer Internships for High Schoolers",
-   "op": 209,
+   "op": 207,
    "city": "stanford",
    "season": 2027,
    "topics": [
@@ -38683,7 +38571,7 @@
   {
    "id": "silicon-valley-mariachi-summer-camp-overfelt-high-school-san-jose-ca",
    "name": "Silicon Valley Mariachi Summer Camp",
-   "op": 197,
+   "op": 195,
    "city": "san-jose",
    "season": 2027,
    "topics": [
@@ -38700,7 +38588,7 @@
   {
    "id": "simmer-stew-bake-it-too-santa-clara-high-school-santa-clara-ca",
    "name": "Simmer, Stew, & Bake it Too!",
-   "op": 187,
+   "op": 186,
    "city": "santa-clara",
    "season": 2026,
    "topics": [
@@ -38983,7 +38871,7 @@
   {
    "id": "skills-institute-soccer-training-camp-the-plex-san-jose-ca",
    "name": "Skills Institute Soccer Training Camp",
-   "op": 233,
+   "op": 232,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -40616,7 +40504,7 @@
   {
    "id": "snp-bridge-stanford-university-stanford-ca",
    "name": "Snp-bridge",
-   "op": 208,
+   "op": 206,
    "city": "stanford",
    "season": 2027,
    "topics": [
@@ -40647,7 +40535,7 @@
   {
    "id": "snp-reach-stanford-university-stanford-ca",
    "name": "Snp-reach",
-   "op": 208,
+   "op": 206,
    "city": "stanford",
    "season": 2027,
    "topics": [
@@ -40829,14 +40717,14 @@
    ],
    "price": [
     49900,
-    59900,
+    67400,
     "week"
    ]
   },
   {
    "id": "soccer-summer-camp-santa-clara-university-santa-clara-ca",
    "name": "Soccer Summer Camp",
-   "op": 186,
+   "op": 185,
    "city": "santa-clara",
    "season": 2027,
    "topics": [
@@ -40961,7 +40849,7 @@
   {
    "id": "something-s-fishy-vasona-lake-county-park-los-gatos-ca",
    "name": "Something's Fishy",
-   "op": 256,
+   "op": 255,
    "city": "los-gatos",
    "season": 2026,
    "topics": [
@@ -41026,7 +40914,7 @@
   {
    "id": "songwriting-workshop-the-music-school-sunnyvale-ca",
    "name": "Songwriting Workshop",
-   "op": 231,
+   "op": 230,
    "city": "sunnyvale",
    "season": 2026,
    "topics": [
@@ -41127,7 +41015,7 @@
   {
    "id": "space-exploration-week-advent-lutheran-church-morgan-hill-ca",
    "name": "Space Exploration Week",
-   "op": 236,
+   "op": 235,
    "city": "morgan-hill",
    "season": 2026,
    "topics": [
@@ -41174,7 +41062,7 @@
   {
    "id": "speech-and-persuasive-writing-yg-national-speech-debate-academy-cupertino-ca-grades-2-3",
    "name": "Speech and Persuasive Writing",
-   "op": 255,
+   "op": 254,
    "city": "cupertino",
    "season": 2027,
    "topics": [
@@ -41207,7 +41095,7 @@
   {
    "id": "speech-skills-sunny-chinese-learning-center-sunnyvale-ca",
    "name": "Speech Skills",
-   "op": 224,
+   "op": 222,
    "city": "sunnyvale",
    "season": 2026,
    "topics": [
@@ -41229,7 +41117,7 @@
   {
    "id": "speech-yg-national-speech-debate-academy-cupertino-ca-grades-4-5",
    "name": "Speech",
-   "op": 255,
+   "op": 254,
    "city": "cupertino",
    "season": 2027,
    "topics": [
@@ -41258,7 +41146,7 @@
   {
    "id": "speech-yg-national-speech-debate-academy-cupertino-ca-grades-6-8",
    "name": "Speech",
-   "op": 255,
+   "op": 254,
    "city": "cupertino",
    "season": 2027,
    "topics": [
@@ -41336,7 +41224,7 @@
   {
    "id": "sport-games-sunny-chinese-learning-center-sunnyvale-ca",
    "name": "Sport Games",
-   "op": 224,
+   "op": 222,
    "city": "sunnyvale",
    "season": 2026,
    "topics": [
@@ -41436,7 +41324,7 @@
   {
    "id": "sports-of-all-sorts-villa-sport-san-jose-ca",
    "name": "Sports of All Sorts",
-   "op": 248,
+   "op": 247,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -41547,7 +41435,7 @@
   {
    "id": "spotlight-theater-mountain-view-high-school-mountain-view-ca",
    "name": "Spotlight Theater",
-   "op": 231,
+   "op": 230,
    "city": "mountain-view",
    "season": 2027,
    "topics": [
@@ -41676,7 +41564,7 @@
   {
    "id": "stanford-care-explorers-ai-x-precision-health-high-school-program-stanford-university-stanford-ca",
    "name": "Stanford CARE Explorers: AI x Precision Health High School Program",
-   "op": 207,
+   "op": 205,
    "city": "stanford",
    "season": 2027,
    "topics": [
@@ -41709,7 +41597,7 @@
   {
    "id": "stanford-explore-lecture-series-stanford-university-stanford-ca-in-person",
    "name": "Stanford EXPLORE Lecture Series",
-   "op": 211,
+   "op": 209,
    "city": "stanford",
    "season": 2027,
    "topics": [
@@ -41731,7 +41619,7 @@
   {
    "id": "stanford-summer-humanities-institute-stanford-university-stanford-ca",
    "name": "Stanford Summer Humanities Institute",
-   "op": 215,
+   "op": 213,
    "city": "stanford",
    "season": 2027,
    "topics": [
@@ -41763,7 +41651,7 @@
   {
    "id": "stanford-summer-session-stanford-university-stanford-ca-commuter",
    "name": "Stanford Summer Session",
-   "op": 217,
+   "op": 215,
    "city": "stanford",
    "season": 2027,
    "topics": [
@@ -41790,7 +41678,7 @@
   {
    "id": "stanford-summer-session-stanford-university-stanford-ca-residential",
    "name": "Stanford Summer Session",
-   "op": 217,
+   "op": 215,
    "city": "stanford",
    "season": 2027,
    "topics": [
@@ -41818,7 +41706,7 @@
   {
    "id": "stanford-suturing-bootcamp-stanford-university-stanford-ca",
    "name": "Stanford Suturing Bootcamp",
-   "op": 206,
+   "op": 204,
    "city": "stanford",
    "season": 2027,
    "topics": [
@@ -41841,7 +41729,7 @@
   {
    "id": "stanford-university-mathematics-camp-stanford-university-stanford-ca",
    "name": "Stanford University Mathematics Camp",
-   "op": 215,
+   "op": 213,
    "city": "stanford",
    "season": 2027,
    "topics": [
@@ -42426,7 +42314,7 @@
   {
    "id": "stem-detectives-the-case-of-the-missing-gift-advent-lutheran-church-morgan-hill-ca",
    "name": "STEM Detectives: The Case of the Missing Gift",
-   "op": 236,
+   "op": 235,
    "city": "morgan-hill",
    "season": 2026,
    "topics": [
@@ -42477,7 +42365,7 @@
   {
    "id": "stem-explorers-villa-sport-san-jose-ca",
    "name": "STEM Explorers",
-   "op": 248,
+   "op": 247,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -42664,7 +42552,7 @@
   {
    "id": "storybook-ballet-summer-camp-western-ballet-mountain-view-ca",
    "name": "Storybook Ballet Summer Camp",
-   "op": 250,
+   "op": 249,
    "city": "mountain-view",
    "season": 2026,
    "topics": [
@@ -42806,7 +42694,7 @@
   {
    "id": "stringaling-camp-tutors-r-us-san-jose-ca",
    "name": "String’a’ling Camp",
-   "op": 241,
+   "op": 240,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -42831,7 +42719,7 @@
   {
    "id": "stroke-technique-camp-the-plex-athletic-club-san-jose-ca",
    "name": "Stroke Technique Camp",
-   "op": 234,
+   "op": 233,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -43146,7 +43034,7 @@
   {
    "id": "summer-bible-camp-st-timothy-s-lutheran-church-san-jose-ca",
    "name": "Summer Bible Camp",
-   "op": 205,
+   "op": 203,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -44038,7 +43926,7 @@
   {
    "id": "summer-camp-plus-san-jose-ca",
    "name": "Summer Camp Plus",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -44374,7 +44262,7 @@
   {
    "id": "summer-day-camp-campbell-community-center-campbell-ca",
    "name": "Summer Day Camp",
-   "op": 200,
+   "op": 198,
    "city": "campbell",
    "season": 2027,
    "topics": [
@@ -44477,7 +44365,7 @@
   {
    "id": "summer-engineering-seminar-ses-santa-clara-university-santa-clara-ca",
    "name": "Summer Engineering Seminar (SES)",
-   "op": 189,
+   "op": 187,
    "city": "santa-clara",
    "season": 2027,
    "topics": [
@@ -44660,7 +44548,7 @@
   {
    "id": "summer-fashion-design-camp-whyfashion-studio-san-jose-ca",
    "name": "Summer Fashion Design Camp",
-   "op": 251,
+   "op": 250,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -45026,7 +44914,7 @@
   {
    "id": "summer-futsal-camp-cubberley-community-center-palo-alto-ca",
    "name": "Summer Futsal Camp",
-   "op": 254,
+   "op": 253,
    "city": "palo-alto",
    "season": 2026,
    "topics": [
@@ -45070,7 +44958,7 @@
   {
    "id": "summer-institute-middle-school-san-jose-ca",
    "name": "Summer Institute Middle School",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -45106,7 +44994,7 @@
   {
    "id": "summer-institute-upper-school-san-jose-ca",
    "name": "Summer Institute Upper School",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -45148,7 +45036,7 @@
   {
    "id": "summer-intensive-the-dance-affair-san-jose-ca",
    "name": "Summer Intensive",
-   "op": 227,
+   "op": 226,
    "city": "san-jose",
    "season": 2027,
    "topics": [
@@ -45158,7 +45046,7 @@
   {
    "id": "summer-intensive-western-ballet-mountain-view-ca-group-1",
    "name": "Summer Intensive",
-   "op": 250,
+   "op": 249,
    "city": "mountain-view",
    "season": 2026,
    "topics": [
@@ -45178,7 +45066,7 @@
   {
    "id": "summer-intensive-western-ballet-mountain-view-ca-group-2",
    "name": "Summer Intensive",
-   "op": 250,
+   "op": 249,
    "city": "mountain-view",
    "season": 2026,
    "topics": [
@@ -45478,8 +45366,7 @@
     80000,
     95000,
     "week"
-   ],
-   "deadline": "2027-06-27"
+   ]
   },
   {
    "id": "summer-nationals-y14-camp-foil-bida-fencing-academy-santa-clara-ca",
@@ -45500,8 +45387,7 @@
     80000,
     95000,
     "week"
-   ],
-   "deadline": "2027-06-27"
+   ]
   },
   {
    "id": "summer-padded-football-camp-willow-glen-high-school-san-jose-ca",
@@ -45526,7 +45412,7 @@
   {
    "id": "summer-parkour-camp-sessions-academy-of-movement-san-jose-ca",
    "name": "Summer Parkour Camp",
-   "op": 193,
+   "op": 191,
    "city": "san-jose",
    "season": 2027,
    "topics": [
@@ -45834,7 +45720,7 @@
   {
    "id": "summer-theater-workshop-the-music-school-sunnyvale-ca",
    "name": "Summer Theater Workshop",
-   "op": 231,
+   "op": 230,
    "city": "sunnyvale",
    "season": 2027,
    "topics": [
@@ -46090,7 +45976,7 @@
   {
    "id": "svbc-summer-camp-cupertino-high-school-field-house-cupertino-ca",
    "name": "SVBC Summer Camp",
-   "op": 196,
+   "op": 194,
    "city": "cupertino",
    "season": 2026,
    "topics": [
@@ -46118,7 +46004,7 @@
   {
    "id": "svbc-summer-camp-egan-junior-high-school-los-altos-ca",
    "name": "SVBC Summer Camp",
-   "op": 196,
+   "op": 194,
    "city": "los-altos",
    "season": 2026,
    "topics": [
@@ -46138,7 +46024,7 @@
   {
    "id": "svbc-summer-camp-pioneer-high-school-san-jose-ca",
    "name": "SVBC Summer Camp",
-   "op": 196,
+   "op": 194,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -46343,7 +46229,7 @@
   {
    "id": "tabletop-game-design-harker-middle-school-san-jose-ca",
    "name": "Tabletop Game Design",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -46594,7 +46480,7 @@
   {
    "id": "tba-cupertino-ca",
    "name": "TBA",
-   "op": 219,
+   "op": 217,
    "city": "cupertino",
    "season": 2027,
    "topics": [
@@ -46675,7 +46561,7 @@
   {
    "id": "tech-titans-wilson-educational-options-campus-santa-clara-ca",
    "name": "Tech Titans",
-   "op": 187,
+   "op": 186,
    "city": "santa-clara",
    "season": 2026,
    "topics": [
@@ -46700,7 +46586,7 @@
   {
    "id": "tech-x-mental-health-technology-immersion-experience-1070-arastradero-palo-alto-ca",
    "name": "Tech-X: Mental Health + Technology Immersion Experience",
-   "op": 217,
+   "op": 215,
    "city": "palo-alto",
    "season": 2027,
    "topics": [
@@ -46733,7 +46619,7 @@
   {
    "id": "techniques-in-biotechnology-harker-middle-school-san-jose-ca",
    "name": "Techniques in Biotechnology",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -47064,7 +46950,7 @@
   {
    "id": "the-art-of-fun-wilson-educational-options-campus-santa-clara-ca",
    "name": "The Art of Fun",
-   "op": 187,
+   "op": 186,
    "city": "santa-clara",
    "season": 2026,
    "topics": [
@@ -47097,7 +46983,7 @@
   {
    "id": "the-chefs-institute-harker-upper-school-san-jose-ca",
    "name": "The Chef’s Institute",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -47198,7 +47084,7 @@
   {
    "id": "the-iq-eq-advantage-camp-tiny-sprouts-milpitas-ca",
    "name": "The IQ + EQ Advantage Camp",
-   "op": 238,
+   "op": 237,
    "city": "milpitas",
    "season": 2026,
    "topics": [
@@ -47311,7 +47197,7 @@
   {
    "id": "the-park-sj-summer-camp-daycare-the-park-san-jose-ca",
    "name": "The Park SJ Summer Camp & Daycare",
-   "op": 232,
+   "op": 231,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -47737,7 +47623,7 @@
   {
    "id": "toefl-sat-intensive-vantage-school-sunnyvale-ca",
    "name": "TOEFL & SAT Intensive",
-   "op": 246,
+   "op": 245,
    "city": "sunnyvale",
    "season": 2026,
    "topics": [
@@ -47752,7 +47638,7 @@
   {
    "id": "topspin-future-summer-camp-john-muir-middle-school-san-jose-ca",
    "name": "Topspin Future Summer Camp",
-   "op": 239,
+   "op": 238,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -47803,7 +47689,7 @@
   {
    "id": "track-field-summer-camp-mountain-view-high-school-mountain-view-ca",
    "name": "Track & Field Summer Camp",
-   "op": 203,
+   "op": 201,
    "city": "mountain-view",
    "season": 2026,
    "topics": [
@@ -47923,7 +47809,7 @@
   {
    "id": "traveling-china-sunny-chinese-learning-center-sunnyvale-ca",
    "name": "Traveling China",
-   "op": 224,
+   "op": 222,
    "city": "sunnyvale",
    "season": 2026,
    "topics": [
@@ -47945,7 +47831,7 @@
   {
    "id": "tribal-day-camp-tribal-wisdom-academy-los-gatos-ca-returning-families",
    "name": "Tribal Day Camp",
-   "op": 240,
+   "op": 239,
    "city": "los-gatos",
    "season": 2027,
    "topics": [
@@ -48049,7 +47935,7 @@
   {
    "id": "turns-leaps-south-bay-dance-center-san-jose-ca",
    "name": "Turns & Leaps",
-   "op": 201,
+   "op": 199,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -48410,6 +48296,32 @@
    ]
   },
   {
+   "id": "vacation-bible-school-sunnyvale-presbyterian-church-sunnyvale-ca",
+   "name": "Vacation Bible School",
+   "op": 224,
+   "city": "sunnyvale",
+   "season": 2026,
+   "topics": [
+    "faith",
+    "music"
+   ],
+   "ages": [
+    4,
+    10
+   ],
+   "sessions": [
+    [
+     "2026-06-15",
+     "2026-06-19"
+    ]
+   ],
+   "price": [
+    9000,
+    35000,
+    "week"
+   ]
+  },
+  {
    "id": "vaulting-camp-garrod-farms-saratoga-ca",
    "name": "Vaulting Camp",
    "op": 136,
@@ -48523,7 +48435,7 @@
   {
    "id": "vex-iq-competition-prep-ustar-cupertino-campus-san-jose-ca",
    "name": "VEX IQ Competition Prep",
-   "op": 244,
+   "op": 243,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -48552,7 +48464,7 @@
   {
    "id": "vex-iq-competition-prep-ustar-los-altos-campus-los-altos-ca",
    "name": "VEX IQ Competition Prep",
-   "op": 244,
+   "op": 243,
    "city": "los-altos",
    "season": 2026,
    "topics": [
@@ -48601,7 +48513,7 @@
   {
    "id": "vex-iq-stem-explorer-ustar-cupertino-campus-san-jose-ca",
    "name": "VEX IQ & STEM Explorer",
-   "op": 244,
+   "op": 243,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -48634,7 +48546,7 @@
   {
    "id": "vex-iq-stem-explorer-ustar-los-altos-campus-los-altos-ca",
    "name": "VEX IQ & STEM Explorer",
-   "op": 244,
+   "op": 243,
    "city": "los-altos",
    "season": 2026,
    "topics": [
@@ -48692,7 +48604,7 @@
   {
    "id": "vex-robotics-engineers-cupertino-ca",
    "name": "VEX® Robotics: Engineers",
-   "op": 221,
+   "op": 219,
    "city": "cupertino",
    "season": 2027,
    "topics": [
@@ -48758,7 +48670,7 @@
   {
    "id": "vex-robotics-engineers-san-jose-ca",
    "name": "VEX® Robotics: Engineers",
-   "op": 221,
+   "op": 219,
    "city": "san-jose",
    "season": 2027,
    "topics": [
@@ -48824,7 +48736,7 @@
   {
    "id": "vex-robotics-rookies-cupertino-ca",
    "name": "VEX® Robotics: Rookies",
-   "op": 221,
+   "op": 219,
    "city": "cupertino",
    "season": 2027,
    "topics": [
@@ -48890,7 +48802,7 @@
   {
    "id": "vex-robotics-rookies-san-jose-ca",
    "name": "VEX® Robotics: Rookies",
-   "op": 221,
+   "op": 219,
    "city": "san-jose",
    "season": 2027,
    "topics": [
@@ -49003,7 +48915,7 @@
   {
    "id": "victor-bernardez-summer-soccer-camp-the-park-san-jose-ca",
    "name": "Victor Bernardez Summer Soccer Camp",
-   "op": 232,
+   "op": 231,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -49080,7 +48992,7 @@
   {
    "id": "villa-quest-camp-season-pass-villa-sport-san-jose-ca",
    "name": "Villa QUEST Camp Season Pass",
-   "op": 248,
+   "op": 247,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -49108,7 +49020,7 @@
   {
    "id": "villa-quest-villa-sport-san-jose-ca",
    "name": "Villa QUEST",
-   "op": 248,
+   "op": 247,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -49572,7 +49484,7 @@
   {
    "id": "volleyball-camp-harker-middle-school-san-jose-ca",
    "name": "Volleyball Camp",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -49672,7 +49584,7 @@
   {
    "id": "volleyball-summer-camp-mountain-view-high-school-mountain-view-ca-grades-4-6",
    "name": "Volleyball Summer Camp",
-   "op": 203,
+   "op": 201,
    "city": "mountain-view",
    "season": 2026,
    "topics": [
@@ -49698,7 +49610,7 @@
   {
    "id": "volleyball-summer-camp-mountain-view-high-school-mountain-view-ca-grades-7-8",
    "name": "Volleyball Summer Camp",
-   "op": 203,
+   "op": 201,
    "city": "mountain-view",
    "season": 2026,
    "topics": [
@@ -49750,7 +49662,7 @@
   {
    "id": "wacky-science-summer-camp-mountain-view-high-school-mountain-view-ca",
    "name": "Wacky Science Summer Camp",
-   "op": 203,
+   "op": 201,
    "city": "mountain-view",
    "season": 2026,
    "topics": [
@@ -49776,7 +49688,7 @@
   {
    "id": "wacky-weather-vasona-lake-county-park-los-gatos-ca",
    "name": "Wacky Weather",
-   "op": 256,
+   "op": 255,
    "city": "los-gatos",
    "season": 2026,
    "topics": [
@@ -49916,7 +49828,7 @@
   {
    "id": "water-polo-camp-harker-upper-school-san-jose-ca",
    "name": "Water Polo Camp",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -49942,7 +49854,7 @@
   {
    "id": "water-safety-camp-the-plex-athletic-club-san-jose-ca-ages-13-17",
    "name": "Water Safety Camp",
-   "op": 234,
+   "op": 233,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -49970,7 +49882,7 @@
   {
    "id": "water-safety-camp-the-plex-athletic-club-san-jose-ca-ages-5-12",
    "name": "Water Safety Camp",
-   "op": 234,
+   "op": 233,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -49998,7 +49910,7 @@
   {
    "id": "water-world-vasona-lake-county-park-los-gatos-ca",
    "name": "Water World",
-   "op": 256,
+   "op": 255,
    "city": "los-gatos",
    "season": 2026,
    "topics": [
@@ -50080,7 +49992,7 @@
   {
    "id": "what-does-it-all-mean-introduction-to-philosophical-thinking-harker-upper-school-san-jose-ca",
    "name": "What Does it all Mean? Introduction to Philosophical Thinking",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -50105,7 +50017,7 @@
   {
    "id": "who-wants-to-be-a-hero-tutors-r-us-san-jose-ca",
    "name": "Who Wants to Be a Hero?!",
-   "op": 241,
+   "op": 240,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -50131,7 +50043,7 @@
   {
    "id": "wicked-fun-south-bay-dance-center-san-jose-ca",
    "name": "Wicked Fun",
-   "op": 201,
+   "op": 199,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -50403,7 +50315,7 @@
   {
    "id": "wildlife-wonders-vasona-lake-county-park-los-gatos-ca",
    "name": "Wildlife Wonders",
-   "op": 256,
+   "op": 255,
    "city": "los-gatos",
    "season": 2026,
    "topics": [
@@ -50985,7 +50897,7 @@
   {
    "id": "write-it-right-harker-middle-school-san-jose-ca",
    "name": "Write It Right",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -51074,7 +50986,7 @@
   {
    "id": "x-pro-soccer-camps-fair-oaks-park-sunnyvale-ca",
    "name": "X-PRO Soccer Camps",
-   "op": 225,
+   "op": 223,
    "city": "sunnyvale",
    "season": 2026,
    "topics": [
@@ -51285,6 +51197,11 @@
      "2027-06-28",
      "2027-07-02"
     ]
+   ],
+   "price": [
+    145000,
+    145000,
+    "week"
    ]
   },
   {
@@ -51304,12 +51221,13 @@
    "sessions": [
     [
      "2027-07-07",
-     "2027-07-09"
-    ],
-    [
-     "2027-07-12",
      "2027-07-16"
     ]
+   ],
+   "price": [
+    185000,
+    185000,
+    "session"
    ]
   },
   {
@@ -51427,7 +51345,7 @@
   {
    "id": "young-ceos-academics-business-cupertino-ca",
    "name": "Young CEOs: Academics + Business",
-   "op": 221,
+   "op": 219,
    "city": "cupertino",
    "season": 2027,
    "topics": [
@@ -51493,7 +51411,7 @@
   {
    "id": "young-ceos-academics-business-san-jose-ca",
    "name": "Young CEOs: Academics + Business",
-   "op": 221,
+   "op": 219,
    "city": "san-jose",
    "season": 2027,
    "topics": [
@@ -51559,7 +51477,7 @@
   {
    "id": "young-chefs-academics-cooking-cupertino-ca",
    "name": "Young Chefs: Academics + Cooking",
-   "op": 221,
+   "op": 219,
    "city": "cupertino",
    "season": 2027,
    "topics": [
@@ -51626,7 +51544,7 @@
   {
    "id": "young-chefs-academics-cooking-san-jose-ca",
    "name": "Young Chefs: Academics + Cooking",
-   "op": 221,
+   "op": 219,
    "city": "san-jose",
    "season": 2027,
    "topics": [
@@ -52065,7 +51983,7 @@
   {
    "id": "young-speakers-academics-speaking-cupertino-ca",
    "name": "Young Speakers: Academics + Speaking",
-   "op": 221,
+   "op": 219,
    "city": "cupertino",
    "season": 2027,
    "topics": [
@@ -52131,7 +52049,7 @@
   {
    "id": "young-speakers-academics-speaking-san-jose-ca",
    "name": "Young Speakers: Academics + Speaking",
-   "op": 221,
+   "op": 219,
    "city": "san-jose",
    "season": 2027,
    "topics": [
@@ -52225,7 +52143,7 @@
   {
    "id": "youre-wrong-heres-why-grade-6-harker-middle-school-san-jose-ca",
    "name": "You’re Wrong! Here’s Why (Grade 6)",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -52251,7 +52169,7 @@
   {
    "id": "youre-wrong-heres-why-grades-7-8-harker-middle-school-san-jose-ca",
    "name": "You’re Wrong! Here’s Why (Grades 7-8)",
-   "op": 230,
+   "op": 229,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -52277,7 +52195,7 @@
   {
    "id": "youth-all-skills-camp-vision-volleyball-club-san-jose-ca-grades-4-6",
    "name": "Youth All Skills Camp",
-   "op": 249,
+   "op": 248,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -52310,7 +52228,7 @@
   {
    "id": "youth-all-skills-camp-vision-volleyball-club-san-jose-ca-grades-4-8",
    "name": "Youth All Skills Camp",
-   "op": 249,
+   "op": 248,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -52339,7 +52257,7 @@
   {
    "id": "youth-all-skills-camp-vision-volleyball-club-san-jose-ca-grades-4-8-club-recommended",
    "name": "Youth All Skills Camp",
-   "op": 249,
+   "op": 248,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -52364,7 +52282,7 @@
   {
    "id": "youth-all-skills-camp-vision-volleyball-club-san-jose-ca-grades-7-9",
    "name": "Youth All Skills Camp",
-   "op": 249,
+   "op": 248,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -52393,7 +52311,7 @@
   {
    "id": "youth-all-skills-camp-vision-volleyball-club-san-jose-ca-grades-7-9-club-recommended",
    "name": "Youth All Skills Camp",
-   "op": 249,
+   "op": 248,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -52559,7 +52477,7 @@
   {
    "id": "youth-day-camp-stanford-ca",
    "name": "Youth Day Camp",
-   "op": 213,
+   "op": 211,
    "city": "stanford",
    "season": 2026,
    "topics": [
