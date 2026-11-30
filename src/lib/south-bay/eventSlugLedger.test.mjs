@@ -262,3 +262,12 @@ test("a series that lists several sessions under one id is not treated as rollin
   assert.equal(redirects.size, 0);
   assert.equal(orphans.length, 1);
 });
+
+test("a verified timed-entry listing only retires when its date leaves the feed", () => {
+  const slot = ev({ title: "Holiday pop-up", time: "6:00 PM" });
+  const timedEntry = { ...slot, time: null, timedEntry: true };
+  const initial = retireSlugs({ entries: [] }, [slot], [timedEntry], TODAY);
+  assert.equal(initial.count, 0);
+  const removed = retireSlugs(initial, [timedEntry], [], TODAY);
+  assert.deepEqual(removed.entries.map(e => e.slug), ["2026-09-25-holiday-pop-up"]);
+});

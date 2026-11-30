@@ -8577,7 +8577,7 @@ export function isVerifiedExhibitReopening(event, today) {
   return thanksgivingExhibitClosure({ ...event, date: today })?.nextVisit?.date === event.date;
 }
 
-export function applyVerifiedEventFacts(event) {
+export function applyVerifiedEventFacts(event, { preserveTicketSlotTime = false } = {}) {
   // The city names the Community Room for the tenant clinic at 298 Escuela.
   // Use the published address to keep a relocated clinic's venue intact.
   if (event?.title === "Housing Help Center for Tenants" && event.city === "mountain-view"
@@ -8643,16 +8643,18 @@ export function applyVerifiedEventFacts(event) {
       } : {}),
     };
   }
-  // The seller omits the admission terms from Discovery API rows for this
-  // booking page. Every slot on the organizer's San José page is 21+.
-  // https://frostyschristmas.bar/san-jose/
+  // The booking feed lists individual arrival slots. Daily hours vary, and
+  // walk-up tickets are available only if the venue has room.
+  // https://frostyschristmas.bar/san-jose/faqs/
   if (event?.source === "Ticketmaster"
       && /^https:\/\/www\.universe\.com\/events\/frostys-christmas-bar-san-jose-ca-tickets-PDBG10\/?(?:[?#]|$)/i.test(event.url || "")) {
-    const note = "Ages 21+. Bring a physical government-issued photo ID.";
+    const ageNote = "Ages 21+. Bring a physical government-issued photo ID.";
+    const ticketNote = "Choose an arrival time when you book. Walk-up tickets depend on availability.";
+    const missingNotes = [ageNote, ticketNote].filter(note => !event.attendanceNote?.includes(note));
     event = {
-      ...event, sourceAudiences: ["Adults, ages 21+"], audienceAge: "adult", kidFriendly: false,
-      attendanceNote: event.attendanceNote?.includes(note) ? event.attendanceNote
-        : [event.attendanceNote, note].filter(Boolean).join(" "),
+      ...event, ...(preserveTicketSlotTime ? {} : { time: null, endTime: null, timedEntry: true }),
+      sourceAudiences: ["Adults, ages 21+"], audienceAge: "adult", kidFriendly: false,
+      attendanceNote: [event.attendanceNote, ...missingNotes].filter(Boolean).join(" "),
     };
   }
   // The museum calendar gives the clock. The linked program page supplies the

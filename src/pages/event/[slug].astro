@@ -23,6 +23,7 @@ interface RawEvent {
   dateUnconfirmed?: boolean;
   time?: string | null;
   endTime?: string | null;
+  timedEntry?: boolean;
   venue?: string | null;
   address?: string | null;
   city?: string | null;
@@ -225,6 +226,7 @@ const calendarUrl = buildGoogleCalendarUrl({
   date: event.date ?? "",
   time: event.time,
   endTime: event.endTime,
+  timedEntry: event.timedEntry,
   venue: event.venue,
   address: event.address,
   city: event.city,

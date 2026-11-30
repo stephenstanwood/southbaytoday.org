@@ -132,3 +132,9 @@ test("buildGoogleCalendarUrl: endTime <= startTime falls back to +1h", () => {
   const params = new URL(url!).searchParams;
   assert.equal(params.get("dates"), "20260503T200000/20260503T210000");
 });
+
+test("timed entry has no Google Calendar time until the reader books a slot", () => {
+  assert.equal(buildGoogleCalendarUrl({
+    title: "Holiday pop-up", date: "2026-12-02", timedEntry: true,
+  }), null);
+});

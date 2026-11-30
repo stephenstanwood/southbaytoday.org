@@ -15,6 +15,7 @@ interface CalendarEventInput {
   time?: string | null;          // "8:00 PM", "10:30 AM", etc.
   endTime?: string | null;
   ongoing?: boolean;
+  timedEntry?: boolean;
   venue?: string | null;
   address?: string | null;
   city?: string | null;
@@ -72,7 +73,7 @@ function pad2(n: number): string {
 
 /**
  * Build the Google Calendar template URL for an event.
- * Returns null if the event lacks a usable date.
+ * Returns null without a usable date or when the attendee has to choose an arrival time.
  *
  * Behavior:
  *  - Event has a parseable start time → 1-hour default duration if no endTime
@@ -82,7 +83,7 @@ function pad2(n: number): string {
  */
 export function buildGoogleCalendarUrl(evt: CalendarEventInput): string | null {
   const compact = compactDate(evt.date);
-  if (!compact) return null;
+  if (!compact || evt.timedEntry) return null;
 
   const start = parseClockTime(evt.time);
   let dates: string;

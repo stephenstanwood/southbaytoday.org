@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { briefingEventContext } from "../lib/city-briefing-integrity.mjs";
+import { backfillVerifiedEventTimes, capUpcomingEventSources } from "../generate-events.mjs";
+import { briefingEventContext, briefingEventWhen } from "../lib/city-briefing-integrity.mjs";
+import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFacts.mjs";
 
 // Organizer: https://svcmoaa-events.com/san-jose-veterans-day-parade
 // Event window: https://sjdowntown.com/traffic-construction-updates/
@@ -40,4 +42,33 @@ test("the Los Gatos celebration keeps its program start and the separate tree-li
   assert.match(context, /The tree lighting is at 6 PM\./);
   const otherOccurrence = { ...event, date: "2027-12-03" };
   assert.match(briefingEventContext(otherOccurrence), /— music;/);
+});
+
+test("Frosty's ticket slots prove the date without becoming the published start time", async () => {
+  const slot = {
+    title: "Frosty's Christmas Bar - San Jose, CA", date: "2026-11-29",
+    displayDate: "Sun, Nov 29", time: "10:00 PM", endTime: "10:15 PM",
+    venue: "The Continental Bar - Lounge and Patio", city: "san-jose",
+    url: "https://www.universe.com/events/frostys-christmas-bar-san-jose-ca-tickets-PDBG10?ref=ticketmaster",
+    category: "community", source: "Ticketmaster",
+    attendanceNote: "Ages 21+. Bring a physical government-issued photo ID.",
+  };
+  const candidates = [
+    { ...slot, id: "tm-late" },
+    { ...slot, id: "tm-early", time: "4:00 PM", endTime: "4:15 PM" },
+  ].map(event => applyVerifiedEventFacts(event, { preserveTicketSlotTime: true }));
+  await backfillVerifiedEventTimes(candidates, { backfill: async () => {} });
+  assert.deepEqual(candidates.map(event => event.time), ["10:00 PM", "4:00 PM"]);
+  const kept = capUpcomingEventSources(candidates, "2026-11-29");
+  assert.equal(kept.length, 1);
+  const verified = applyVerifiedEventFacts(kept[0]);
+  assert.equal(verified.time, null);
+  assert.equal(verified.endTime, null);
+  assert.equal(verified.timedEntry, true);
+  assert.equal(verified.attendanceNote, "Ages 21+. Bring a physical government-issued photo ID. Choose an arrival time when you book. Walk-up tickets depend on availability.");
+  assert.deepEqual(applyVerifiedEventFacts(verified), verified);
+  assert.equal(briefingEventWhen(verified), "Sun, Nov 29");
+  const context = briefingEventContext(slot);
+  assert.doesNotMatch(context, /10:00 PM|Reserve ahead/);
+  assert.match(context, /Choose an arrival time when you book/);
 });

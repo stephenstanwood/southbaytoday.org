@@ -83,10 +83,10 @@ export function snapshotEvent(e) {
   return out;
 }
 
-/** The slugs /event/[slug] publishes for a run: dated, timed, not yet passed. */
+/** Future detail pages from the current calendar, using the same pool as the site. */
 export function futureSlugs(events, todayPt) {
-  const pool = (events ?? []).filter((e) => isDated(e) && e.date >= todayPt && e.time);
-  return buildEventSlugs(pool);
+  const upcoming = (events ?? []).filter((e) => isDated(e) && e.date >= todayPt);
+  return liveSlugs(upcoming, [], todayPt);
 }
 
 /**

@@ -55,3 +55,14 @@ test("archiving a started session today preserves each later session's URL", () 
   const corrected = { ...noon, venue: "Corrected Library" };
   assert.equal(eventPagePool([corrected], [noon], "2026-11-06")[0], corrected);
 });
+
+test("verified timed entry keeps the same event URL before and after archiving", () => {
+  const slot = { id: "ticket", title: "Holiday pop-up", date: "2026-12-02", time: "6:00 PM" };
+  const timedEntry = { ...slot, time: null, timedEntry: true };
+  const live = buildEventSlugs(eventPagePool([slot], [], "2026-12-02"));
+  const reviewed = buildEventSlugs(eventPagePool([timedEntry], [slot], "2026-12-02"));
+  const archived = buildEventSlugs(eventPagePool([], [timedEntry], "2026-12-03"));
+  assert.deepEqual([...reviewed.keys()], [...live.keys()]);
+  assert.equal(reviewed.get("2026-12-02-holiday-pop-up"), timedEntry);
+  assert.deepEqual(archived, reviewed);
+});

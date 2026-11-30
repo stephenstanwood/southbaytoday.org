@@ -87,6 +87,7 @@ interface UpcomingEvent {
   source: string;
   kidFriendly: boolean;
   ongoing?: boolean;
+  timedEntry?: boolean;
   virtual?: boolean;
   registration?: "none" | "required" | "appointment-only" | "full" | "closed" | null;
   registrationClosesBy?: string | null;
@@ -626,6 +627,7 @@ function AddToCalendarButton({ event }: { event: UpcomingEvent }) {
     time: event.time,
     endTime: event.endTime,
     ongoing: event.ongoing,
+    timedEntry: event.timedEntry,
     venue: event.venue,
     address: event.address,
     city: event.city,

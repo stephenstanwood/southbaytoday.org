@@ -9392,7 +9392,7 @@ export async function backfillVerifiedEventTimes(events, { backfill = backfillEv
   await backfill(events);
   // A recovered clock can make a dated source correction match for the first
   // time. Canonicalize its URL and venue before publication and deduplication.
-  for (const event of events) Object.assign(event, applyVerifiedEventFacts(event));
+  for (const event of events) Object.assign(event, applyVerifiedEventFacts(event, { preserveTicketSlotTime: true }));
 }
 
 /** Normalize a time string like "7:30 pm" / "7 PM" / "19:30" to "H:MM AM/PM". */
@@ -11615,8 +11615,10 @@ async function main() {
   // sorting. Late corrections dropped SJMA Community Day, cached noon for
   // evening First Fridays, and left FOPAL's corrected November 15 sale in the
   // November 8 position. Date corrections must use the verified occurrence.
+  // Keep a timed-entry ticket's clock through validation and deduplication.
+  // The publication pass omits the clock when it only identifies a booking slot.
   allEvents.forEach((event) => {
-    Object.assign(event, applyVerifiedEventFacts(event));
+    Object.assign(event, applyVerifiedEventFacts(event, { preserveTicketSlotTime: true }));
     // A detail timeout can carry a previously published row into this pass.
     Object.assign(event, applyValleyChristianChristmasProgram(event));
   });

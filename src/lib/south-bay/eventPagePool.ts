@@ -5,6 +5,7 @@ interface EventPageRecord {
   title?: string | null;
   date?: string | null;
   time?: string | null;
+  timedEntry?: boolean;
   venue?: string | null;
   city?: string | null;
 }
@@ -17,7 +18,9 @@ export function eventPagePool<T extends EventPageRecord>(current: T[], archived:
 
   for (const [rows, archiveOnly] of [[current, false], [archived, true]] as const) {
     for (const event of rows) {
-      if (!event.title || !event.time || !event.date || !/^\d{4}-\d{2}-\d{2}$/.test(event.date)) continue;
+      // A verified timed-entry row has a real date and a choice of arrival times.
+      if (!event.title || (!event.time && event.timedEntry !== true)
+          || !event.date || !/^\d{4}-\d{2}-\d{2}$/.test(event.date)) continue;
       if (event.date < cutoffPt || (archiveOnly && event.date > todayPt)) continue;
       // A series can reuse an id on different dates; distinct sessions on the
       // same day can share a title. Keep both, while preferring the current
