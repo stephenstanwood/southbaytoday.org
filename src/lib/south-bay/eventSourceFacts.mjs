@@ -67,6 +67,9 @@ function museumMinisWithoutArtMaking(event) {
 const DERBY_ATTENDANCE = "12 first-come, first-served tickets. The library’s pickup instructions conflict with its 2 PM start; confirm pickup timing with Berryessa Library before going.";
 const HILLVIEW_HALLOWEEN_TIMING = "The library lists the event for 12:30–1:30 PM, but its storytime breakdown uses a conflicting AM label. Confirm the session timing with Hillview Library.";
 const COOL_YULE_URL = "https://events.sjsu.edu/event/hammer-presents-cool-yule-2026";
+const EARTHQUAKES_GAME_3_TITLE = "San Jose Earthquakes vs. Houston Dynamo FC – MLS Cup Playoffs Round One, Game 3";
+const EARTHQUAKES_GAME_3_TICKETS = "https://www.tixr.com/groups/sjearthquakes/events/audi-mls-cup-playoffs-rd-1-gm-3-earthquakes-vs-houston-dynamo-fc-213290";
+const EARTHQUAKES_GAME_3_CONDITIONAL_NOTE = "This match only takes place if the series goes to a third game. Check the Earthquakes' playoff schedule before going.";
 const BVA_CAFE_PROGRAM_URL = "https://www.scu.edu/cioccacenter/bronco-ventures/bronco-venture-accelerator/bva-cafe/";
 const LINKEDIN_STREAM_DESCRIPTION = "Stream-processing meetup hosted by LinkedIn, focused on Apache Kafka, Apache Flink, and Change Data Capture.";
 const STANFORD_EP_ADMISSION = "In person: nurses and advanced practice providers $90; physicians $140; industry $390. Free for Stanford affiliates registering with a Stanford email; virtual attendance is free.";
@@ -437,23 +440,39 @@ const CORRECTIONS = [
       blurb: "Check the Toy Program's route maps to see where Santa will drive through Campbell.",
     },
   })),
+  // Houston's Game 2 win confirmed the December 2 match. The club links to
+  // paid tickets and gives the stadium's street address in its guest guide.
+  // https://www.mlssoccer.com/playoffs/2026/news/houston-dynamo-defeat-san-jose-earthquakes-to-force-game-3
+  // https://www.sjearthquakes.com/playoffs
+  // https://www.sjearthquakes.com/paypalpark/guest-services
   {
-    // The team calls its second home game Game 3 of the best-of-three round.
-    // https://www.sjearthquakes.com/playoffs
     date: "2026-12-02",
+    url: EARTHQUAKES_GAME_3_TICKETS,
+    aliasUrls: ["https://www.tixr.com/groups/sjearthquakes/events/audi-mls-cup-playoffs-round-1-game-3-if-needed--213290"],
     matches: event => event.id === "tm-Z7r9jZ1AA7ffv"
       && [
         "Houston Dynamo at San Jose Earthquakes: Western Conference Round One (Home Game 2, If Necessary)",
-        "San Jose Earthquakes vs. Houston Dynamo FC – MLS Cup Playoffs Round One, Game 3 (if necessary)",
+        `${EARTHQUAKES_GAME_3_TITLE} (if necessary)`,
       ].includes(event.title),
-    facts: {
-      title: "San Jose Earthquakes vs. Houston Dynamo FC – MLS Cup Playoffs Round One, Game 3 (if necessary)",
-      url: "https://www.tixr.com/groups/sjearthquakes/events/audi-mls-cup-playoffs-round-1-game-3-if-needed--213290",
-      description: "San Jose hosts Houston at PayPal Park if the best-of-three series goes to a third game.",
-      blurb: "The Earthquakes would host Houston Dynamo FC at PayPal Park if the series goes to Game 3.",
-      attendanceStatus: "needs-confirmation",
+    facts: event => {
+      const details = {
+        url: EARTHQUAKES_GAME_3_TICKETS,
+        ...(event.cost == null && !event.costNote ? { cost: "paid" } : {}),
+        ...(!event.address || /^(?:PayPal Park, San Jose|1123 Coleman Ave(?:nue)?\.?)$/i.test(event.address)
+          ? { address: "1123 Coleman Ave, San Jose, CA 95110" } : {}),
+      };
+      if (!/\bif necessary\)$/i.test(event.title || "")) return details;
+      const attendanceNote = event.attendanceNote?.replace(EARTHQUAKES_GAME_3_CONDITIONAL_NOTE, "").trim();
+      return {
+        ...details,
+        title: EARTHQUAKES_GAME_3_TITLE,
+        description: "San Jose hosts Houston at PayPal Park for the deciding game of their best-of-three series.",
+        blurb: "The Earthquakes face Houston Dynamo FC in the deciding game of the first playoff round.",
+        attendanceNote: attendanceNote || undefined,
+        ...(event.attendanceStatus === "needs-confirmation" && !attendanceNote
+          ? { attendanceStatus: undefined } : {}),
+      };
     },
-    appendAttendanceNote: "This match only takes place if the series goes to a third game. Check the Earthquakes' playoff schedule before going.",
   },
   {
     date: "2026-12-12",

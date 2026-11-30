@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs';
 import { eventSourceDefinitions } from '../generate-events.mjs';
 import { buildSourceHealth, eventsForSourceResult, retainFailedOptionalSources } from '../lib/event-source-health.mjs';
 import { applyVerifiedEventFacts } from '../../src/lib/south-bay/eventSourceFacts.mjs';
+import { deduplicateEventSlots } from '../lib/event-url-dedup.mjs';
+import { requiresAttendanceConfirmation } from '../../src/lib/south-bay/eventFilters.mjs';
 
 const capture = JSON.parse(readFileSync(new URL('../lib/fixtures/league-schedule-retention-2026-11-05.json', import.meta.url)));
 const today = '2026-11-05';
@@ -91,4 +93,44 @@ test('retained league rows lose estimated finishes without changing published st
     { ...capture.events[0], id: 'other-performance' },
     { ...capture.events[0], source: 'SJSU Events' },
   ]) assert.deepEqual(applyVerifiedEventFacts(row), row, 'published finishes from other sources remain intact');
+});
+
+test('the confirmed Earthquakes playoff match replaces its conditional ticket listing', () => {
+  const confirmed = {
+    id: 'inbound-50bf41e3424ae91f',
+    title: 'San Jose Earthquakes vs. Houston Dynamo FC – MLS Cup Playoffs Round One, Game 3',
+    date: '2026-12-02',
+    time: '7:00 PM',
+    venue: 'PayPal Park',
+    address: 'PayPal Park, San Jose',
+    city: 'san-jose',
+    category: 'sports',
+    cost: null,
+    description: 'The decisive third game. Fans in attendance receive a commemorative rally towel.',
+    url: 'https://www.tixr.com/groups/sjearthquakes/events/audi-mls-cup-playoffs-rd-1-gm-3-earthquakes-vs-houston-dynamo-fc-213290',
+    source: 'City Newsletter',
+  };
+  const conditional = {
+    ...confirmed,
+    id: 'tm-Z7r9jZ1AA7ffv',
+    title: 'Houston Dynamo at San Jose Earthquakes: Western Conference Round One (Home Game 2, If Necessary)',
+    url: 'https://www.ticketmaster.com/event/Z7r9jZ1AA7ffv',
+    source: 'Ticketmaster',
+    attendanceStatus: 'needs-confirmation',
+    attendanceNote: "This match only takes place if the series goes to a third game. Check the Earthquakes' playoff schedule before going.",
+  };
+  const published = applyVerifiedEventFacts(confirmed);
+  assert.deepEqual(published, { ...confirmed, cost: 'paid', address: '1123 Coleman Ave, San Jose, CA 95110' });
+  const older = applyVerifiedEventFacts(conditional);
+  assert.equal(older.title, published.title);
+  assert.equal(older.url, published.url);
+  assert.equal(requiresAttendanceConfirmation(older), false);
+  assert.equal(older.attendanceNote, undefined);
+  assert.equal(deduplicateEventSlots([older, published]).length, 1);
+  assert.deepEqual(applyVerifiedEventFacts(older), older);
+
+  const otherDate = { ...confirmed, date: '2026-12-03' };
+  const soldOut = { ...confirmed, registration: 'full', cost: 'paid', costNote: 'From $75' };
+  assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
+  assert.deepEqual(applyVerifiedEventFacts(soldOut), { ...published, registration: 'full', costNote: 'From $75' });
 });
