@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { inferPostLocation, normalizePlaywrightEvent, parsePostEvents } from "../playwright-scrapers.mjs";
+import { isBriefingEventAvailable } from "./city-briefing-integrity.mjs";
 
 const date = "2026-10-18";
 const url = "https://www.eventbrite.com/e/coyote-creek-trail-bioblitz-tickets-1999128802062?aff=post";
@@ -61,4 +62,32 @@ test("cached POST rows get the verified location without reopening a closed sign
   assert.equal(raw.city, "san-jose");
   const later = normalizePlaywrightEvent({ ...raw, date: "2026-10-25" });
   assert.equal(later.city, "san-jose", "a dated correction must not infer a later occurrence's location");
+});
+
+test("dated POST hikes retain verified signup and meeting details when calendar cards are carried forward", () => {
+  const source = "Peninsula Open Space Trust";
+  const bearCreek = {
+    source, date: "2026-12-04", title: "Bear Creek Redwoods Hike", time: "9:00 AM",
+    city: "los-gatos", venue: "Bear Creek Redwoods OSP",
+    url: "https://openspacetrust.org/event/bear-creek-redwoods-hike/",
+  };
+  const calero = {
+    source, date: "2026-12-12", title: "Hike at Calero County Park", time: "9:30 AM",
+    city: "san-jose", venue: "Calero County Park",
+    url: "https://openspacetrust.org/event/hike-at-calero-county-park-9/",
+  };
+  const soldOut = normalizePlaywrightEvent(bearCreek);
+  assert.equal(soldOut.registration, "full");
+  assert.equal(soldOut.endTime, "12:30 PM");
+  assert.match(soldOut.url, /2001264999486$/);
+  assert.equal(isBriefingEventAvailable(soldOut, Date.parse("2026-11-30T06:00:00Z")), false);
+
+  const signup = normalizePlaywrightEvent(calero);
+  assert.equal(signup.registration, "required");
+  assert.equal(signup.endTime, "12:00 PM");
+  assert.match(signup.venue, /McKean Picnic Area/);
+  assert.match(signup.url, /2001267058645$/);
+  assert.deepEqual(normalizePlaywrightEvent(signup), signup);
+  assert.equal(normalizePlaywrightEvent({ ...calero, registration: "closed" }).registration, "closed");
+  assert.equal(normalizePlaywrightEvent({ ...bearCreek, date: "2026-12-05" }).registration, undefined);
 });

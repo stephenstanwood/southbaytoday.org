@@ -159,6 +159,33 @@ function gambleGardenAdmissionFacts(event, cost, costNote) {
 // Only the first matching correction applies. Extend an existing occurrence's
 // rule when revisiting it so newer metadata cannot mask its earlier copy repair.
 const CORRECTIONS = [
+  // POST's dated ticket pages supply the meeting points, end times, and signup
+  // status missing from the retained calendar cards.
+  {
+    date: "2026-12-04",
+    url: "https://openspacetrust.org/event/bear-creek-redwoods-hike/",
+    aliasUrls: ["https://www.eventbrite.com/e/morning-hike-at-bear-creek-redwoods-tickets-2001264999486"],
+    facts: {
+      url: "https://www.eventbrite.com/e/morning-hike-at-bear-creek-redwoods-tickets-2001264999486",
+      endTime: "12:30 PM",
+      address: "19350 Bear Creek Road, Los Gatos, CA 95033",
+      registration: REGISTRATION_FULL,
+    },
+    appendAttendanceNote: "The organizer's ticket page reported full capacity on November 29.",
+  },
+  {
+    date: "2026-12-12",
+    url: "https://openspacetrust.org/event/hike-at-calero-county-park-9/",
+    aliasUrls: ["https://www.eventbrite.com/e/hike-at-calero-county-park-tickets-2001267058645"],
+    facts: {
+      url: "https://www.eventbrite.com/e/hike-at-calero-county-park-tickets-2001267058645",
+      endTime: "12:00 PM",
+      venue: "Calero County Park - McKean Picnic Area",
+      address: "23205 McKean Road, San Jose, CA 95120",
+      registration: REGISTRATION_REQUIRED,
+    },
+    appendAttendanceNote: "Register through the organizer's Eventbrite page before attending.",
+  },
   // CMT and the Montgomery Theater calendar confirm the opening performance.
   // Also resolve the earlier newsletter slug to the dated theater listing.
   // https://www.cmtsj.org/come-from-away/
