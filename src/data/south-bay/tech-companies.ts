@@ -1801,6 +1801,13 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   // Systems (Herndon, VA), and Sante (New York); a broader search only
   // resurfaced Clockwork.io, GMI Cloud, Menos AI, PaleBlueDot AI, and Armadin,
   // all already entered.
+  // Note on the Nov 26-30 2026 sweep (Thanksgiving week): no in-coverage round
+  // surfaced. Fundz's Nov 24-Dec 1 lists and VCA Online's deal news show
+  // Avicena (already entered) as the only Santa Clara County HQ. Near-misses so
+  // the next cycle doesn't re-verify them: Rival Security ($10M seed led by
+  // CRV, Nov 30) lists offices in Boston, New York, and Tel Aviv; Sierra's
+  // Series F is San Francisco; Archimedes Vascular's Nov 30 Series B datelines
+  // Irvine; Bayesline (New York) and Velotric (Carson) are outside.
   // Note on the Nov 23-26 2026 sweep: Avicena is the one in-coverage round.
   // Marlowe disclosed $277M in total seed funding on Nov 23. GeekWire's
   // interview with the founders places it in Bellevue and Redwood City.

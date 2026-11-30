@@ -51,6 +51,10 @@ export function createPhotoCacheHandler({ secret, apiKey, loadPhoto = createPhot
  * Relay a canonical photo query to the photo cache. Returns null when the
  * cache is not configured or did not answer, and the caller falls back to its
  * own loader.
+ *
+ * @param {string} search
+ * @param {{ origin?: string, secret?: string, fetchImpl?: typeof fetch, log?: (line: string) => void }} [options]
+ * @returns {Promise<Response | null>}
  */
 export async function forwardToPhotoCache(search, { origin, secret, fetchImpl = fetch, log = console.info } = {}) {
   if (!origin || !secret) return null;
