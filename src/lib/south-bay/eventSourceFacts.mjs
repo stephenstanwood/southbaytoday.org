@@ -162,6 +162,31 @@ function gambleGardenAdmissionFacts(event, cost, costNote) {
 // Only the first matching correction applies. Extend an existing occurrence's
 // rule when revisiting it so newer metadata cannot mask its earlier copy repair.
 const CORRECTIONS = [
+  // Stanford's event page and linked RSVP agree on the room. The host
+  // requests an RSVP without stating that it is a condition of entry.
+  {
+    date: "2026-12-01",
+    url: "https://events.stanford.edu/event/german-studies-lecture-series-hannes-bajohr-worlds-in-ai-and-the-novel",
+    facts: event => event.venue === "Building 260, Pigott Hall"
+      ? { venue: "Pigott Hall, Room 216" } : {},
+    appendAttendanceNote: "The organizer requests an RSVP through Stanford's event page.",
+  },
+  // The library describes this Santa visit as a celebration for children.
+  {
+    date: "2026-12-03",
+    url: "https://sjpl.bibliocommons.com/events/6aff31010ad4ed003a045829",
+    aliasUrls: ["https://sjpl.bibliocommons.com/v2/events/6aff31010ad4ed003a045829"],
+    facts: { category: "family" },
+  },
+  // Kepler's links to paid ticketing for this book talk. Keep any more
+  // specific price tier supplied by the source.
+  // https://www.eventbrite.com/e/yongey-mingyur-rinpoche-tickets-2004622582106
+  {
+    date: "2027-02-27",
+    url: "https://www.keplers.org/upcoming-events-internal/rinpoche",
+    facts: event => ({ cost: event.cost || "paid" }),
+    appendAttendanceNote: "Use the ticket link on Kepler's event page to book.",
+  },
   // POST's dated ticket pages supply the meeting points, end times, and signup
   // status missing from the retained calendar cards.
   {

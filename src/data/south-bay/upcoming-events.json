@@ -3596,7 +3596,7 @@
       "city": "palo-alto",
       "locality": "Menlo Park",
       "category": "arts",
-      "cost": null,
+      "cost": "paid",
       "description": "Yongey Mingyur Rinpoche, world-renowned meditation teacher and founder of the Tergar Mandala of organizations, joins us with A World of Difference, his practical, foundational guide to finding peace and freedom in a world of chaos.",
       "url": "https://www.keplers.org/upcoming-events-internal/rinpoche",
       "source": "Kepler's Books",
@@ -3604,7 +3604,8 @@
       "audienceAge": "all",
       "image": "https://static1.squarespace.com/static/57f40997ff7c50a82fded7c9/57f40ce93e00becf61a25cae/6af25a6eb6be630892b153bd/1794357917308/rinpoche+headshot.jpg?format=1500w",
       "blurb": "Hear meditation teacher Yongey Mingyur Rinpoche talk with Rick Hanson about A World of Difference, his practical guide to finding peace amid chaos.",
-      "firstSeenAt": "2026-11-11T01:34:41.479Z"
+      "firstSeenAt": "2026-11-11T01:34:41.479Z",
+      "attendanceNote": "Use the ticket link on Kepler's event page to book."
     },
     {
       "id": "keplersbooks-7bdae418ea3f1931",
@@ -19416,7 +19417,7 @@
       "venue": "Rose Garden Library",
       "address": "1580 Naglee Ave. San Jose",
       "city": "san-jose",
-      "category": "education",
+      "category": "family",
       "cost": "free",
       "description": "Join us at the Rose Garden Branch Library to kick off the Winter Reading Program! Meet Santa, tell him your holiday wish, and pick up your Winter Reading books. Free. No registration required. This program is generously sponsored by the Friends of the Rose Garden Branch Library. #sjplsantavisit",
       "sourceAudiences": [
@@ -26446,7 +26447,7 @@
       "time": "12:00 PM",
       "endTime": "1:15 PM",
       "ongoing": false,
-      "venue": "Building 260, Pigott Hall",
+      "venue": "Pigott Hall, Room 216",
       "address": "450 Jane Stanford Way, Building 260, Stanford, CA 94305",
       "city": "palo-alto",
       "category": "education",
@@ -26458,7 +26459,8 @@
       "audienceAge": "all",
       "image": "https://localist-images.azureedge.net/photos/54561032142728/huge/83c875bbcd872009d4922cfe538f27fdf5acd956.jpg",
       "blurb": "Hear Hannes Bajohr of UC Berkeley discuss Worlds in AI and the Novel in a conversation hosted by the German Studies Lecture Series.",
-      "firstSeenAt": "2026-11-30T18:08:59.091Z"
+      "firstSeenAt": "2026-11-30T18:08:59.091Z",
+      "attendanceNote": "The organizer requests an RSVP through Stanford's event page."
     },
     {
       "id": "d42e1c65bf1b",

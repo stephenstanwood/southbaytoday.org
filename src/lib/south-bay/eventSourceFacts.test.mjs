@@ -18,6 +18,45 @@ import { isEventPublishable } from "./eventOccurrence.mjs";
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("the Stanford lecture keeps the published room and requested RSVP", () => {
+  const listing = {
+    date: "2026-12-01", time: "12:00 PM",
+    venue: "Building 260, Pigott Hall",
+    url: "https://events.stanford.edu/event/german-studies-lecture-series-hannes-bajohr-worlds-in-ai-and-the-novel",
+  };
+  const reviewed = applyVerifiedEventFacts(listing);
+  assert.deepEqual(reviewed, {
+    ...listing, venue: "Pigott Hall, Room 216",
+    attendanceNote: "The organizer requests an RSVP through Stanford's event page.",
+  });
+  assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+  const moved = { ...listing, venue: "Other Hall" };
+  assert.equal(applyVerifiedEventFacts(moved).venue, moved.venue);
+});
+
+test("the December 3 Rose Garden Santa visit appears under Family", () => {
+  const url = "https://sjpl.bibliocommons.com/events/6aff31010ad4ed003a045829";
+  for (const sourceUrl of [url, url.replace("/events/", "/v2/events/")]) {
+    const listing = { date: "2026-12-03", url: sourceUrl, category: "education", cost: "free" };
+    assert.deepEqual(applyVerifiedEventFacts(listing), { ...listing, category: "family" });
+  }
+});
+
+test("the Kepler's book talk is marked as ticketed without inventing a price", () => {
+  const listing = {
+    date: "2027-02-27", time: "4:00 PM", cost: null,
+    url: "https://www.keplers.org/upcoming-events-internal/rinpoche",
+  };
+  const reviewed = applyVerifiedEventFacts(listing);
+  assert.deepEqual(reviewed, {
+    ...listing, cost: "paid", attendanceNote: "Use the ticket link on Kepler's event page to book.",
+  });
+  assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+  assert.equal(applyVerifiedEventFacts({ ...listing, cost: "low", costNote: "From $25" }).cost, "low");
+  const otherDate = { ...listing, date: "2027-02-26" };
+  assert.deepEqual(applyVerifiedEventFacts(otherDate), otherDate);
+});
+
 test("the Dec. 3 King Library workshop omits the unsourced hiring percentage", () => {
   const event = {
     date: "2026-12-03",
