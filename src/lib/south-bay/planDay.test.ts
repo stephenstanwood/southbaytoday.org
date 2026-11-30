@@ -4,7 +4,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { parseHour, fallbackBlurb, isMealVenueCandidate, scoreCandidates, buildCandidatePool } from "../../pages/api/plan-day.ts";
+import { parseHour, fallbackBlurb, isMealVenueCandidate, scoreCandidates, buildCandidatePool, fitsPillarBucket } from "../../pages/api/plan-day.ts";
 import { cleanDisplayCopy, cleanDisplayName } from "./displayText.mjs";
 import { canonicalizeCard } from "./canonicalizeCard.mjs";
 import { canonicalCategory } from "./categories.mjs";
@@ -98,6 +98,28 @@ test("bucketForEvent: 11 AM workshop → morning", () => {
 test("bucketForEvent: unparseable time → null", () => {
   assert.equal(bucketForEvent("TBD", "food"), null);
   assert.equal(bucketForEvent(null, "food"), null);
+});
+
+test("clock-free exhibitions with verified hours must be open in the recommended bucket", () => {
+  const exhibit = {
+    id: "event:exhibit",
+    name: "Gallery exhibit",
+    category: "arts",
+    city: "palo-alto" as const,
+    address: "",
+    source: "event" as const,
+    locationPrecision: "venue" as const,
+    lat: 0,
+    lng: 0,
+    ongoing: true,
+    eventTime: null,
+    hours: { mon: "1:00 PM-5:00 PM", tue: "10:00 AM-7:00 PM" },
+    score: 0,
+  };
+  assert.equal(fitsPillarBucket(exhibit, "morning", "mon"), false);
+  assert.equal(fitsPillarBucket(exhibit, "afternoon", "mon"), true);
+  assert.equal(fitsPillarBucket(exhibit, "morning", "tue"), true);
+  assert.equal(fitsPillarBucket(exhibit, "afternoon", "sun"), false);
 });
 
 test("bucketOrderIndex: canonical order", () => {

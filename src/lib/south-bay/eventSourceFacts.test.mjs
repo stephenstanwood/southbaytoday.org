@@ -9,6 +9,7 @@ import {
   copyMentionsEvent,
   eventCopyFactConflict,
   rotationActivityForOccurrence,
+  verifiedExhibitSchedule,
 } from "./eventSourceFacts.mjs";
 import { eventBlurbCacheKey, resolveEventBlurbs } from "./eventBlurbs.mjs";
 import { polishReviewedEventCopy } from "./eventCopyEdits.mjs";
@@ -1133,7 +1134,9 @@ test("Thanksgiving closures follow the library or gallery's own hours", () => {
     assert.equal(fixed.attendanceNote, `Check visiting hours. ${note}`);
     assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
     const later = { ...event, date: "2026-11-30" };
-    assert.equal(applyVerifiedEventFacts(later).attendanceNote, event.attendanceNote);
+    const laterNote = applyVerifiedEventFacts(later).attendanceNote;
+    assert.ok(laterNote.startsWith(event.attendanceNote));
+    assert.ok(!laterNote.includes(note));
     const online = { ...event, virtual: true };
     assert.equal(applyVerifiedEventFacts(online).attendanceNote, event.attendanceNote);
   }
@@ -7030,6 +7033,9 @@ test("the Cool Yule opener deduplicates to the full concert and its old link red
   const concert = applyVerifiedEventFacts(hostListing);
   assert.equal(concert.category, "music");
   assert.match(concert.description, /Jazz Orchestra.*opening set.*High School All Stars/);
+  assert.match(concert.attendanceNote, /ticketed performance.*Hammer Theatre box office/);
+  assert.match(concert.blurb, /Check ticket availability with the Hammer Theatre box office/);
+  assert.equal(applyVerifiedEventFacts(concert).attendanceNote, concert.attendanceNote);
   assert.deepEqual(deduplicateEventSlots([concert, applyVerifiedEventFacts(opener)]), [concert]);
 
   const today = "2026-11-20";
@@ -7039,6 +7045,45 @@ test("the Cool Yule opener deduplicates to the full concert and its old link red
 
   const nextDay = { ...opener, date: "2026-12-02" };
   assert.equal(applyVerifiedEventFacts(nextDay), nextDay);
+});
+
+test("the King Library open lab keeps its card requirement in short plan copy", () => {
+  const event = {
+    url: "https://events.sjsu.edu/event/open-lab-ai-center",
+    time: "9:00 AM",
+    blurb: "Drop in to explore and create at the AI Center for Civic and Social Good in King Library.",
+  };
+  assert.equal(applyVerifiedEventFacts(event).blurb, event.blurb);
+  const corrected = applyVerifiedEventFacts(event, { forDayPlan: true });
+  assert.match(corrected.blurb, /Bring a valid SJSU Tower Card or SJPL library card/);
+  assert.equal(corrected.time, event.time);
+  assert.deepEqual(applyVerifiedEventFacts(corrected, { forDayPlan: true }), corrected);
+});
+
+test("verified exhibition visiting hours stay separate from timed event starts", () => {
+  const stanford = {
+    url: "https://events.stanford.edu/event/touch-me-not-12th-annual-undergraduate-juried-exhibition",
+    date: "2026-11-30", ongoing: true, time: null,
+  };
+  const almaden = {
+    url: "https://sjpl.bibliocommons.com/v2/events/6ac02d7dde300e004517d401",
+    date: "2026-11-30", ongoing: true, time: null,
+  };
+  const closed = { ...stanford, date: "2026-11-26" };
+  assert.equal(verifiedExhibitSchedule(closed), null);
+  assert.equal(applyVerifiedEventFacts(closed).date, "2026-11-30");
+  for (const [event, monday, lastDay, note] of [
+    [stanford, "1:00 PM-5:00 PM", "2026-12-04", /1 to 5 PM/],
+    [almaden, "2:00 PM-6:00 PM", "2026-12-05", /2–6 PM Monday/],
+  ]) {
+    const published = applyVerifiedEventFacts(event);
+    assert.equal(published.time, null);
+    assert.match(published.attendanceNote, note);
+    assert.deepEqual(applyVerifiedEventFacts(published), published);
+    assert.equal(verifiedExhibitSchedule(event, lastDay).hours.mon, monday);
+    assert.equal(verifiedExhibitSchedule(event, "2026-12-06"), null);
+    assert.equal(verifiedExhibitSchedule({ ...event, time: "4:00 PM" }), null);
+  }
 });
 
 test("the verified Common Ground and Rodin admission terms apply within their published runs", () => {

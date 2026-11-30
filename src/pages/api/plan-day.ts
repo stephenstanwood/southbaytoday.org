@@ -25,7 +25,7 @@ import { CITY_MAP, cityHasDayPlan, getCityName } from "../../lib/south-bay/citie
 import { normalizeName } from "../../lib/south-bay/normalizeName";
 import { logDecision } from "../../lib/south-bay/decisionLog.mjs";
 import { hasOutOfAreaDestination, isVirtualEvent, requiresAdvanceRegistration, requiresAttendanceConfirmation } from "../../lib/south-bay/eventFilters.mjs";
-import { applyVerifiedEventFacts } from "../../lib/south-bay/eventSourceFacts.mjs";
+import { applyVerifiedEventFacts, verifiedExhibitSchedule } from "../../lib/south-bay/eventSourceFacts.mjs";
 import { canonicalCategory } from "../../lib/south-bay/categories.mjs";
 import { holidayOn, matchesHolidayTheme } from "../../lib/south-bay/holidays";
 import { cleanDisplayCopy, cleanDisplayName } from "../../lib/south-bay/displayText.mjs";
@@ -835,7 +835,8 @@ export function buildCandidatePool(
     /\bstudy session\b/i,
     /\bstorytime\b/i,
   ];
-  const events = ((eventsData as any).events ?? []).map(applyVerifiedEventFacts);
+  const events = ((eventsData as any).events ?? [])
+    .map((event: any) => applyVerifiedEventFacts(event, { forDayPlan: true }));
   for (const evt of events) {
     if (dismissedIds.has(`event:${evt.id}`)) continue;
     if (isDismissedByName(evt.title) || isDismissedByName(evt.venue)) continue;
@@ -969,6 +970,7 @@ export function buildCandidatePool(
       eventTime: evt.time,
       eventEndTime: evt.endTime,
       ongoing: evt.ongoing ?? false,
+      hours: verifiedExhibitSchedule(evt, today)?.hours,
       score: 0,
     });
   }
@@ -1148,7 +1150,7 @@ function defaultBucketForLockedCandidate(candidate: Candidate): Bucket {
   return "afternoon";
 }
 
-function fitsPillarBucket(candidate: Candidate, bucket: PillarBucket, dayKey: DayKey, kids = false): boolean {
+export function fitsPillarBucket(candidate: Candidate, bucket: PillarBucket, dayKey: DayKey, kids = false): boolean {
   if (candidate.source === "place" && candidate.category === "food") return false;
   if (candidate.source === "event") {
     if (candidate.eventTime) {
@@ -1161,7 +1163,8 @@ function fitsPillarBucket(candidate: Candidate, bucket: PillarBucket, dayKey: Da
       }
       return true;
     }
-    return candidate.ongoing === true && bucket !== "evening";
+    return candidate.ongoing === true && bucket !== "evening"
+      && (!candidate.hours || openDuringBucket(candidate.hours, dayKey, bucket));
   }
   return openDuringBucket(candidate.hours, dayKey, bucket, candidate.types, candidate.category);
 }

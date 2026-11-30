@@ -2892,6 +2892,8 @@ const CORRECTIONS = [
   // San Jose Jazz describes the opening set of this concert. Both pages link
   // to Hammer's ticket event 198572. Give both copies the same occurrence URL
   // so calendar dedup and the retired permalink resolve to the full concert.
+  // The partner's linked checkout returned Page Not Found on November 30.
+  // https://sanjosejazz.org/events/cool-yule-hsas/
   {
     date: "2026-12-01",
     url: COOL_YULE_URL,
@@ -2903,8 +2905,9 @@ const CORRECTIONS = [
       venue: "Hammer Theatre Center, Sobrato Auditorium",
       address: "101 Paseo de San Antonio, San Jose, CA 95113",
       description: "The San José State University Jazz Orchestra plays holiday favorites after an opening set by the San Jose Jazz High School All Stars.",
-      blurb: "Hear the SJSU Jazz Orchestra play holiday classics, with the San Jose Jazz High School All Stars opening the concert.",
+      blurb: "Hear the SJSU Jazz Orchestra and San Jose Jazz High School All Stars play holiday classics. Check ticket availability with the Hammer Theatre box office.",
     },
+    appendAttendanceNote: "This is a ticketed performance. Check availability with the Hammer Theatre box office.",
   },
   // Preserve verified entry conditions on retained cards whose truncated
   // descriptions omit them. Later full/closed booking notices still win.
@@ -8608,7 +8611,42 @@ export function isVerifiedExhibitReopening(event, today) {
   return thanksgivingExhibitClosure({ ...event, date: today })?.nextVisit?.date === event.date;
 }
 
-export function applyVerifiedEventFacts(event, { preserveTicketSlotTime = false } = {}) {
+const STANFORD_ART_GALLERY_HOURS = "1:00 PM-5:00 PM";
+const ALMADEN_DAYTIME_HOURS = "10:00 AM-7:00 PM";
+const ALMADEN_SHORT_HOURS = "2:00 PM-6:00 PM";
+
+/** @type {Map<string, {from: string, through: string, hours: Record<string, string>, note: string}>} */
+const VERIFIED_EXHIBIT_SCHEDULES = new Map([
+  // https://art.stanford.edu/events/touch-me-not-12th-annual-undergraduate-juried-exhibition
+  ["https://events.stanford.edu/event/touch-me-not-12th-annual-undergraduate-juried-exhibition", {
+    from: "2026-11-30",
+    through: "2026-12-04",
+    hours: {
+      mon: STANFORD_ART_GALLERY_HOURS, tue: STANFORD_ART_GALLERY_HOURS, wed: STANFORD_ART_GALLERY_HOURS,
+      thu: STANFORD_ART_GALLERY_HOURS, fri: STANFORD_ART_GALLERY_HOURS,
+    },
+    note: "The gallery is open from 1 to 5 PM on weekdays through December 4.",
+  }],
+  // https://www.sjpl.org/locations/almaden/
+  ["https://sjpl.bibliocommons.com/events/6ac02d7dde300e004517d401", {
+    from: "2026-11-30",
+    through: "2026-12-05",
+    hours: {
+      mon: ALMADEN_SHORT_HOURS, tue: ALMADEN_DAYTIME_HOURS, wed: ALMADEN_DAYTIME_HOURS,
+      thu: ALMADEN_DAYTIME_HOURS, fri: ALMADEN_SHORT_HOURS, sat: "10:00 AM-6:00 PM",
+    },
+    note: "Exhibit hours are 2–6 PM Monday and Friday, 10 AM–7 PM Tuesday through Thursday, and 10 AM–6 PM Saturday through December 5.",
+  }],
+]);
+
+export function verifiedExhibitSchedule(event, date = event?.date) {
+  if (!event?.ongoing || event.time || event.virtual || !date) return null;
+  const url = event.url?.replace("sjpl.bibliocommons.com/v2/events/", "sjpl.bibliocommons.com/events/");
+  const schedule = VERIFIED_EXHIBIT_SCHEDULES.get(url);
+  return schedule && date >= schedule.from && date <= schedule.through ? schedule : null;
+}
+
+export function applyVerifiedEventFacts(event, { preserveTicketSlotTime = false, forDayPlan = false } = {}) {
   // The city names the Community Room for the tenant clinic at 298 Escuela.
   // Use the published address to keep a relocated clinic's venue intact.
   if (event?.title === "Housing Help Center for Tenants" && event.city === "mountain-view"
@@ -8795,6 +8833,10 @@ export function applyVerifiedEventFacts(event, { preserveTicketSlotTime = false 
   if (!event?.virtual
       && /^https:\/\/events\.sjsu\.edu\/event\/open-lab-ai-center\/?$/.test(event?.url || "")) {
     const accessNote = "Bring a valid SJSU Tower Card or SJPL library card to use the AI Center.";
+    // Plan cards show a short blurb. Calendar listings have a separate note.
+    if (forDayPlan) {
+      event = { ...event, blurb: "Drop in to try AI tools at King Library. Bring a valid SJSU Tower Card or SJPL library card." };
+    }
     if (!(event.attendanceNote || "").includes(accessNote)) {
       event = { ...event, attendanceNote: [event.attendanceNote, accessNote].filter(Boolean).join(" ") };
     }
@@ -8892,7 +8934,8 @@ export function applyVerifiedEventFacts(event, { preserveTicketSlotTime = false 
   const facts = typeof correction?.facts === "function" ? correction.facts(event) : correction?.facts;
   const corrected = { ...event, ...facts };
   const closure = thanksgivingExhibitClosure(corrected);
-  if (!correction && !staleCopy && !closure) return event;
+  const exhibitSchedule = verifiedExhibitSchedule(corrected, closure?.nextVisit?.date ?? corrected.date);
+  if (!correction && !staleCopy && !closure && !exhibitSchedule) return event;
   // A verified signup requirement cannot reopen a session whose current
   // provider metadata says full/closed or replace an appointment gate. A
   // full-seat correction likewise cannot reopen an explicitly closed window.
@@ -8910,6 +8953,7 @@ export function applyVerifiedEventFacts(event, { preserveTicketSlotTime = false 
   for (const note of [
     correction?.appendAttendanceNote, closure?.note,
     closure?.nextVisit === thanksgivingMondayVisit ? "Visits resume Monday, November 30." : null,
+    exhibitSchedule?.note,
   ]) {
     if (!note || corrected.attendanceNote?.includes(note)) continue;
     // Replace a saved copy with curly apostrophes before checking for duplicates.
