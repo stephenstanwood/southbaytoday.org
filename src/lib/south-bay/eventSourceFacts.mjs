@@ -68,6 +68,7 @@ const BVA_CAFE_PROGRAM_URL = "https://www.scu.edu/cioccacenter/bronco-ventures/b
 const LINKEDIN_STREAM_DESCRIPTION = "Stream-processing meetup hosted by LinkedIn, focused on Apache Kafka, Apache Flink, and Change Data Capture.";
 const STANFORD_EP_ADMISSION = "In person: nurses and advanced practice providers $90; physicians $140; industry $390. Free for Stanford affiliates registering with a Stanford email; virtual attendance is free.";
 const SUNNYVALE_TEEN_VOLUNTEER_NOTE = "The library's bulletin and event description say signing up is optional and will get you an email reminder. The booking panel says registration is required. Check with the library before walking in.";
+const SUNNYVALE_NOVEMBER_29_BULLETIN = "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/433f3d3";
 const EDUCATIONAL_PARK_DROP_INS = /\bDrop[- ]ins (?:are )?permitted,? but priority is given to those who register in advance\./i;
 const EDUCATIONAL_PARK_SIGNUP_NOTE = "The booking panel says registration is required. The event description allows drop-ins and gives priority to people who register in advance. Confirm with Educational Park Library before dropping in.";
 const OPEN_MIC_ENTRY_NOTE = "Ages 18+. Two-item minimum purchase per person.";
@@ -692,6 +693,22 @@ const CORRECTIONS = [
     }),
     appendAttendanceNote: "Register through Stanford's event page to attend in person or on Zoom.",
   },
+  // The campus calendar still shows a hybrid event, but the host's page says
+  // in-person registration is closed. The public Zoom registration is open.
+  // https://cisac.fsi.stanford.edu/events/emerging-technologies-and-strategic-stability
+  {
+    date: "2026-12-01",
+    url: "https://events.stanford.edu/event/emerging-technologies-and-strategic-stability",
+    facts: {
+      venue: null,
+      address: "",
+      virtual: true,
+      onlineUrl: "https://stanford.zoom.us/webinar/register/WN_nNsA1DA4Qde9Pue8clSTnQ",
+      registration: REGISTRATION_REQUIRED,
+      blurb: "Watch Stanford's panel on emerging technologies and strategic stability online.",
+      attendanceNote: "In-person registration is closed. Register for the free livestream on Zoom through Stanford's event page.",
+    },
+  },
   // The museum's occurrence page names the speakers. Its booking forms confirm
   // the museum address and a 6 PM Zoom start, half an hour after the in-person start.
   // https://wl.donorperfect.net/weblink/weblink.aspx?id=186&name=E349121
@@ -929,6 +946,32 @@ const CORRECTIONS = [
       address: "760 Lakechime Drive, Sunnyvale, CA 94089",
     },
   })),
+  // The November 29 library bulletin confirms the occurrence, rooms and free
+  // admission. Use it for the newsletter copies missing an occurrence link.
+  ...[
+    ["2026-12-02", "Silent Book Club", "6:30 PM", "Sunnyvale Public Library (Main)", "Sunnyvale Main Library, Program Room", true],
+    ["2026-12-04", "Yarn Lab", "10:00 AM", "Sunnyvale Public Library (Main)", "Sunnyvale Main Library, Program Room", true],
+    ["2026-12-05", "Level Up Literacy Holiday Celebration Social", "2:00 PM", "Sunnyvale Public Library (Main)", "Sunnyvale Main Library", false],
+    ["2026-12-05", "YEGE Guzheng Ensemble Mini Concert", "4:00 PM", "Lakewood Branch Library", "Lakewood Branch Library, Program Room", true],
+  ].map(([date, title, time, originalVenue, venue, dropIn]) => ({
+    date,
+    matches: event => event.source === "City Newsletter" && event.city === "sunnyvale"
+      && !event.virtual && event.time === time && [originalVenue, venue].includes(event.venue)
+      && event.title?.toLowerCase() === title.toLowerCase()
+      && (!event.url || event.url === SUNNYVALE_NOVEMBER_29_BULLETIN
+        || (title === "Level Up Literacy Holiday Celebration Social"
+          && event.url === "https://www.library.sunnyvale.ca.gov/services/other-services/adult-literacy")),
+    facts: event => ({
+      title,
+      url: SUNNYVALE_NOVEMBER_29_BULLETIN,
+      venue,
+      address: originalVenue === "Lakewood Branch Library"
+        ? "760 Lakechime Drive, Sunnyvale, CA 94089" : "665 W. Olive Ave., Sunnyvale, CA 94086",
+      cost: event.cost ?? "free",
+      ...(dropIn && event.registration == null ? { registration: REGISTRATION_NONE } : {}),
+    }),
+    copyReplacements: title.startsWith("YEGE") ? [[/\byege\b/gi, "YEGE"]] : [],
+  })),
   // These dated LibCal pages give the location and sign-up instructions.
   // https://www.library.sunnyvale.ca.gov/about-us/locations-hours
   {
@@ -942,19 +985,20 @@ const CORRECTIONS = [
     appendAttendanceNote: "Reserve a spot in advance. The library takes walk-ins when space is available.",
   },
   {
+    // The booking page listed no open seats and offered a waitlist on Nov 29.
     date: "2026-12-03",
     url: "https://sunnyvale.libcal.com/event/17982107",
     facts: {
       venue: "Lakewood Branch Library, Program Room",
       address: "760 Lakechime Drive, Sunnyvale, CA 94089",
-      registration: REGISTRATION_REQUIRED,
+      registration: REGISTRATION_FULL,
       cost: "free",
       audienceAge: "all",
       sourceAudiences: ["Teens", "Adults"],
       description: "Tiffany Tzeng leads a beginner embroidery workshop for teens and adults. Space is limited, and registration is required.",
       blurb: "Learn beginner embroidery with Tiffany Tzeng at Lakewood Branch Library. The free workshop welcomes teens and adults.",
+      attendanceNote: "The library's booking page showed a waitlist and no open seats on November 29. Check there for current availability. The booking form asks for a child's grade. Contact Lakewood Branch if the form does not offer a grade that applies to you.",
     },
-    appendAttendanceNote: "The booking form asks for a child's grade. Contact Lakewood Branch if the form does not offer a grade that applies to you.",
   },
   {
     // The event description says booking is optional. The booking panel and

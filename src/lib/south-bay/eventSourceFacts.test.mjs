@@ -789,6 +789,55 @@ test("Reading with Pets shows the required reservation and uses the verified lib
   assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
 });
 
+test("the dated Sunnyvale library bulletin supplies source links, rooms and admission", () => {
+  const main = "Sunnyvale Public Library (Main)";
+  const cases = [
+    ["2026-12-02", "Silent Book Club", "6:30 PM", main, "", "Sunnyvale Main Library, Program Room", "none"],
+    ["2026-12-04", "Yarn Lab", "10:00 AM", main, "", "Sunnyvale Main Library, Program Room", "none"],
+    ["2026-12-05", "Level Up Literacy Holiday Celebration Social", "2:00 PM", main,
+      "https://www.library.sunnyvale.ca.gov/services/other-services/adult-literacy", "Sunnyvale Main Library", undefined],
+    ["2026-12-05", "Yege Guzheng Ensemble Mini Concert", "4:00 PM", "Lakewood Branch Library", "",
+      "Lakewood Branch Library, Program Room", "none"],
+  ];
+  const corrected = cases.map(([date, title, time, venue, url, publishedVenue, registration]) => {
+    const event = { date, title, time, venue, url, city: "sunnyvale", source: "City Newsletter", cost: null };
+    const reviewed = applyVerifiedEventFacts(event);
+    assert.equal(reviewed.url, "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/433f3d3");
+    assert.equal(reviewed.venue, publishedVenue);
+    assert.match(reviewed.address, publishedVenue.startsWith("Lakewood") ? /760 Lakechime/ : /665 W\. Olive/);
+    assert.equal(reviewed.cost, "free");
+    assert.equal(reviewed.registration, registration);
+    assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+    const rescheduled = { ...event, time: "7:00 PM" };
+    assert.equal(applyVerifiedEventFacts(rescheduled), rescheduled);
+    const otherSource = { ...event, url: "https://www.sunnyvale.ca.gov/events" };
+    assert.equal(applyVerifiedEventFacts(otherSource), otherSource);
+    assert.equal(applyVerifiedEventFacts({ ...event, registration: "closed" }).registration, "closed");
+    return reviewed;
+  });
+  assert.equal(corrected.at(-1).title, "YEGE Guzheng Ensemble Mini Concert");
+  assert.equal(deduplicateEventSlots(corrected).length, cases.length);
+});
+
+test("Stanford's strategic stability panel links the livestream after in-person registration closes", () => {
+  const event = {
+    date: "2026-12-01",
+    url: "https://events.stanford.edu/event/emerging-technologies-and-strategic-stability",
+    venue: "Encina Hall",
+    address: "616 Jane Stanford Way, Stanford, CA 94305",
+  };
+  const reviewed = applyVerifiedEventFacts(event);
+  assert.equal(reviewed.virtual, true);
+  assert.equal(reviewed.venue, null);
+  assert.equal(reviewed.address, "");
+  assert.match(reviewed.onlineUrl, /^https:\/\/stanford\.zoom\.us\/webinar\/register\//);
+  assert.equal(requiresAdvanceRegistration(reviewed), true);
+  assert.match(reviewed.attendanceNote, /In-person registration is closed/);
+  assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+  const otherDate = { ...event, date: "2026-12-02" };
+  assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
+});
+
 test("Sunnyvale's dated workshop listings use the booking pages' locations and attendance terms", () => {
   const lipBalm = {
     date: "2026-12-03",
@@ -817,6 +866,11 @@ test("Sunnyvale's dated workshop listings use the booking pages' locations and a
   assert.equal(embroideryReviewed.address, "760 Lakechime Drive, Sunnyvale, CA 94089");
   assert.equal(embroideryReviewed.audienceAge, "all");
   assert.deepEqual(embroideryReviewed.sourceAudiences, ["Teens", "Adults"]);
+  assert.equal(embroideryReviewed.registration, "full");
+  assert.match(embroideryReviewed.attendanceNote, /waitlist and no open seats on November 29/);
+  assert.match(embroideryReviewed.attendanceNote, /asks for a child's grade/);
+  assert.equal(applyVerifiedEventFacts({ ...embroidery, registration: "closed" }).registration, "closed");
+  assert.deepEqual(applyVerifiedEventFacts(embroideryReviewed), embroideryReviewed);
   assert.equal(requiresAdvanceRegistration(embroideryReviewed), true);
   assert.match(embroideryReviewed.description, /registration is required/);
   assert.doesNotMatch(embroideryReviewed.blurb, /drop.in/i);
