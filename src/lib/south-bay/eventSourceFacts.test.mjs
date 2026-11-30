@@ -62,6 +62,34 @@ test("the December 3 library listings show conflicting signup terms without a re
   assert.match(applyVerifiedEventFacts(techHelp).attendanceNote, /requires registration.*may consider drop-ins.*Willow Glen Library/);
 });
 
+test("Cambrian's December 3 storytime qualifies the conflicting ticket pickup times", () => {
+  const opens = "A limited number of tickets will be distributed at the Information Desk when the Library opens.";
+  const early = "A limited number of tickets will be distributed at the Information Desk 30 minutes prior to the start of Storytime.";
+  const secondSession = "A second Storytime will be provided at 11:30 a.m., if necessary.";
+  const event = {
+    date: "2026-12-03",
+    url: "https://sjpl.bibliocommons.com/events/6a74e3dd88e9bf2800360534",
+    time: "11:00 AM",
+    cost: "free",
+    description: `Seating is first come, first served. ${opens} ${secondSession}`,
+    attendanceNote: `Seating is first come, first served. ${opens} ${secondSession} ${early}`,
+  };
+  const edited = { ...event, description: event.description.replace(opens,
+    "The library starts handing out a limited number of tickets at the information desk when the branch opens.") };
+  for (const row of [event, edited]) {
+    const reviewed = applyVerifiedEventFacts(row);
+    assert.equal(reviewed.time, "11:00 AM");
+    assert.equal(reviewed.cost, "free");
+    assert.equal(requiresAttendanceConfirmation(reviewed), true);
+    assert.equal(reviewed.description, `Seating is first come, first served. ${secondSession}`);
+    assert.match(reviewed.attendanceNote, /11:30 a\.m\..*Cambrian Library opens.*30 minutes before storytime.*Confirm the pickup time/);
+    assert.doesNotMatch(reviewed.attendanceNote, /tickets will be distributed/);
+    assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+  }
+  const resolved = { ...event, attendanceNote: event.attendanceNote.replace(early, "") };
+  assert.equal(applyVerifiedEventFacts(resolved), resolved);
+});
+
 test("the two library coloring programs admit all ages according to their descriptions", () => {
   for (const venue of ["Bascom Library", "Cambrian Library"]) {
     const event = {

@@ -15,6 +15,9 @@ const MITCHELL_PARK_STUDY_COPY = [[
 const RINCONADA_STUDY_END = /\bWednesday,\s+December 9:\s*4:00(?:\s*PM)?\s*[-–]\s*8:55\s*PM\b/i;
 const RINCONADA_STUDY_COPY = [[RINCONADA_STUDY_END, "Wednesday, December 9: 4:00 PM (confirm the end time with Rinconada Library)"]];
 
+const CAMBRIAN_OPENING_TICKETS = /\s*(?:A limited number of tickets will be distributed at the Information Desk when the Library opens|The library starts handing out a limited number of tickets at the information desk when the branch opens)\./i;
+const CAMBRIAN_EARLY_TICKETS = /\s*A limited number of tickets will be distributed at the Information Desk 30 minutes prior to the start of Storytime\./i;
+
 const PANAMA_DECEPTION_REMINDER = /\s*\bRegistration is not required, but (?:registering )?means you will receive a reminder email the day before\.?/i;
 const TURKEY_TROT_RACE_INFO = "https://www.svturkeytrot.com/general-race-info/";
 
@@ -8211,6 +8214,18 @@ const CORRECTIONS = [
       && /\bdrop-ins(?: are)? also considered\b/i.test(event.description || ""),
     facts: { registration: null, registrationClosesBy: null, attendanceStatus: "needs-confirmation" },
     appendAttendanceNote: "The booking panel requires registration. The description says the library may consider drop-ins. Confirm walk-in availability with Willow Glen Library.",
+  },
+  // Cambrian's public event copy and embedded signup instructions give two
+  // different ticket pickup times for the same storytime.
+  // https://sjpl.bibliocommons.com/v2/events/6a74e3dd88e9bf2800360534
+  {
+    date: "2026-12-03",
+    matches: event => /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/6a74e3dd88e9bf2800360534\/?$/.test(event.url || "")
+      && CAMBRIAN_OPENING_TICKETS.test(event.description || "")
+      && CAMBRIAN_EARLY_TICKETS.test(event.attendanceNote || ""),
+    facts: { attendanceStatus: "needs-confirmation" },
+    copyReplacements: [[CAMBRIAN_OPENING_TICKETS, ""], [CAMBRIAN_EARLY_TICKETS, ""]],
+    appendAttendanceNote: "The event description says ticket pickup starts when Cambrian Library opens. The signup instructions say pickup starts 30 minutes before storytime. Confirm the pickup time with the library.",
   },
   // Stanford's exact event page lists free admission and the organizer's
   // linked registration page asks guests to sign up.
