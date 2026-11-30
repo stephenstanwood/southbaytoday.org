@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-11-30T16:58:18.677Z",
-  "eventCount": 3882,
+  "updatedAt": "2026-11-30T18:08:59.208Z",
+  "eventCount": 3883,
   "events": [
     {
       "id": "inbound-178273611102c1fd",
@@ -91145,6 +91145,28 @@
       "blurb": "Visit Frosty's Christmas Bar, a holiday-themed pop-up at The Continental Bar's lounge and patio in San Jose.",
       "firstSeenAt": "2026-11-30T04:53:17.395Z",
       "timedEntry": true
+    },
+    {
+      "id": "stanford-54561751131547-2026-11-30",
+      "title": "Geophysics Master's Presentation, Hamad Alswaidan: \"Machine Learning-Assisted Full Waveform Inversion: Low-Frequency Extrapolation and Cycle-Skipping Mitigation\"",
+      "date": "2026-11-30",
+      "displayDate": "Mon, Nov 30",
+      "time": "9:00 AM",
+      "endTime": "10:00 AM",
+      "ongoing": false,
+      "venue": "Mitchell Earth Sciences",
+      "address": "397 Panama Mall, Stanford, CA 94305",
+      "city": "palo-alto",
+      "category": "education",
+      "cost": null,
+      "description": "Full waveform inversion (FWI) is a powerful technique for estimating subsurface physical properties from seismic data.",
+      "url": "https://events.stanford.edu/event/geophysics-masters-presentation-hamad-alswaidan-machine-learning-assisted-full-waveform-inversion-low-frequency-extrapolation-and-cycle-skipping-mitigation",
+      "source": "Stanford Events",
+      "kidFriendly": false,
+      "audienceAge": "all",
+      "image": "https://localist-images.azureedge.net/photos/54561764905297/huge/80a0c6b1a2527f2ec94d822669fa03d0dfd02b16.jpg",
+      "blurb": "Hear Hamad Alswaidan present his master's work on using machine learning to improve full waveform inversion of seismic data, including low-frequency extrapolation and cycle-skipping.",
+      "firstSeenAt": "2026-11-25T04:18:50.379Z"
     }
   ]
 }
