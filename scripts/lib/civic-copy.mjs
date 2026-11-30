@@ -42,7 +42,11 @@ export function polishCivicModifiers(text, { cityId } = {}) {
       .replace("69-stall surface parking lot proposed on demolished site at 2740 Scott Boulevard",
         "69-stall surface parking lot proposed at 2740 Scott Boulevard")
       .replace("Rebuild and addition plus attached JADU permitted at 1145 Littlejohn Way",
-        "Home rebuild, addition and attached junior accessory unit permitted at 1145 Littlejohn Way")
+        "Home rebuild, addition and attached junior accessory dwelling unit permitted at 1145 Littlejohn Way")
+      .replace("Littlejohn Way home gets rebuild-and-addition permit plus a JADU permit",
+        "Permits issued for Littlejohn Way home rebuild and addition, plus a junior accessory dwelling unit")
+      .replace("Lattice Semiconductor office tenant improvement permitted on O'Nel Drive",
+        "Permit issued for Lattice Semiconductor's office build-out on O'Nel Drive")
     : text;
 }
 
@@ -52,6 +56,10 @@ export function polishCivicCopy(text, { cityId } = {}) {
       .replace(/\bA Oct\. (?=\d{1,2}\b)/g, "An Oct. ")
       .replace("A permit was issued for a tenant improvement to an existing office building at 2115 O'Nel Drive, listed under Lattice Semiconductor Corp.",
         "A permit listed under Lattice Semiconductor Corp. covers a tenant improvement to an existing office building at 2115 O'Nel Drive.")
+      .replace(/A permit was issued for an office tenant improvement for Lattice Semiconductor Corp at 2115 O'Nel Drive, with a permit valuation of (\$[\d,]+)\. It is an interior build-out of an existing building\./,
+        "A permit covers Lattice Semiconductor Corp.'s interior office build-out in an existing building at 2115 O'Nel Drive. The permit lists a valuation of $1.")
+      .replace("and a narrower landscape strip, and an aboveground transformer between the street and the building.",
+        "and a narrower landscape strip. The proposal includes an aboveground transformer between the street and the building.")
       .replace(/\bwith up to (\d+(?:\.\d+)?%) for construction contingency(?=\.|$)/g, "with a construction contingency of up to $1")
       .replace("Hangul Day/Korean National Foundation Day", "Hangul Day / Korean National Foundation Day")
       .replace("take part: in-person, online, and written public comment", "take part: in person, online, and through written public comment")
@@ -68,6 +76,9 @@ export function polishCivicCopy(text, { cityId } = {}) {
       .replace("along the western and part of the southern property lines.",
         "along the western property line and part of the southern property line.")
       .replace("E. Homestead Road It would replace", "E. Homestead Road. It would replace")
+      .replace("The Planning Commission's November 23 agenda listed, as continued from November 9, a proposal to replace",
+        "The Planning Commission's November 23 agenda listed a proposal carried over from November 9 to replace")
+      .replace("Primrose School childcare and preschool for", "Primrose School child care and preschool center for")
       .replace("The November 23 Planning Commission agenda listed, as continued from November 9, a proposal to demolish a vacant commercial building at 855 E. Homestead Road and build a 16,000-square-foot, two-story childcare and preschool for up to 192 children.",
         "The November 23 Planning Commission agenda listed a proposal carried over from November 9. It calls for demolishing a vacant commercial building at 855 E. Homestead Road and building a 16,000-square-foot, two-story child care and preschool center for up to 192 children.")
       .replace("The November 17 City Council agenda listed an action to defer consideration of a vesting tentative subdivision map and development agreement for a 590-unit residential project with 15,000 square feet of commercial mixed-use space at 2610 El Camino Real.",
@@ -128,8 +139,8 @@ export function polishCivicCopy(text, { cityId } = {}) {
         "It also listed an architectural review to allow complete demolition of the existing vacant structures and a minor use permit for off-site parking.")
       .replace("listed action on a vesting tentative subdivision map for condominium purposes. It covers",
         "listed consideration of a vesting tentative subdivision map for condominiums. The map covers")
-      .replace("The feed lists 2 permits at 1145 Littlejohn Way: a single-family rebuild and addition (permit valuation $788,232, issued Nov. 24) and an attached JADU (permit valuation $87,689, issued Nov. 25).",
-        "The feed lists two permits at 1145 Littlejohn Way. The Nov. 24 permit covers a single-family home rebuild and addition at a declared valuation of $788,232. The Nov. 25 permit covers an attached junior accessory dwelling unit at a declared valuation of $87,689.")
+      .replace(/The feed lists 2 permits at 1145 Littlejohn Way: a single-family rebuild and addition \(permit valuation (\$[\d,]+), issued (?:Nov\. 24|2026-11-24)\) and an attached JADU \(permit valuation (\$[\d,]+), issued (?:Nov\. 25|2026-11-25)\)\./,
+        "The feed lists two permits at 1145 Littlejohn Way. The Nov. 24 permit covers a single-family home rebuild and addition at a declared valuation of $1. The Nov. 25 permit covers an attached junior accessory dwelling unit at a declared valuation of $2.")
       .replace(" A rebuild paired with an added junior accessory unit on the same lot is the kind of combination a neighbor might notice.", "")
       .replace("It also listed updates to Council Policy 030, on adding an item to the agenda, which had been deferred from June 1.",
         "It also listed updates to Council Policy 030, which governs how items are added to the agenda. Consideration of those updates had been deferred from June 1.")
@@ -178,8 +189,8 @@ export function polishCivicTopic(text, options) {
         "Proposed contract with Lignum Mellis of San Francisco to complete the Building B Park Expansion Project for up to $1, plus a contingency of up to $2")
       .replace(/^(Proposed \$[\d,]+ contract with ELECCO of Milpitas, plus )up to (\d+(?:\.\d+)?%) contingency,/,
         "$1a contingency of up to $2,")
-      .replace("Discussion of a potential annexation of the Mountain Winery property, with Council asked to direct staff on any additional work it wants done",
-        "Discussion of a potential annexation of the Mountain Winery property, with the Council asked to direct staff on any additional work it wanted done")
+      .replace(/^Discussion of a potential annexation of the Mountain Winery property, with (?:the )?Council asked to direct staff on any additional work it (?:wants|wanted) done\.?$/,
+        "The agenda listed a discussion of the possible annexation of the Mountain Winery property. The Council was asked to give staff direction on any follow-up work.")
       .replace("Cal Water presentation on water conservation measures, and a proposed Transit Signal Priority Policy",
         "Cal Water presentation on water conservation measures and a proposed Transit Signal Priority Policy")
       .replace("S & H Construction, Inc. for the Plaza del Sol Phase II ReBid Project",

@@ -50,6 +50,10 @@ const SJPL_STORYTIME_OVERFLOW_EDIT = [
   /A second Storytime will be provided at (\d{1,2}:\d{2} [ap]\.m\.),? if necessary\. This storytime is also first-come, first-served, with a limited (?:number|amount) of tickets available,? once the (\d{1,2}:\d{2} [ap]\.m\.) Storytime has reached capacity\./g,
   "The library will hold a second storytime at $1 if needed. Once the $2 session fills, a limited number of tickets for the second session will be available on a first-come, first-served basis.",
 ];
+const SJPL_STORYTIME_OVERFLOW_SEATING_EDIT = [
+  /Seating for Storytime is available on a first-come, first-served basis\.(?= The library will hold a second storytime at )/g,
+  "Seating is first come, first served.",
+];
 const SJPL_COLLEGE_CAPACITY_EDIT = [
   "Space is limited to keep interactions more personalized for each individual.",
   "Space is limited so the volunteer can give each student individual attention.",
@@ -283,6 +287,7 @@ const EDITS = {
       SJPL_STORYTIME_TICKET_EDIT,
       SJPL_STORYTIME_SECOND_SESSION_EDIT,
       SJPL_STORYTIME_OVERFLOW_EDIT,
+      SJPL_STORYTIME_OVERFLOW_SEATING_EDIT,
       SJPL_COLLEGE_CAPACITY_EDIT,
       [
         /^· All participants will need a storytime ticket\. Tickets are limited and available at the Information Desk (\d+) minutes before the program\./g,
@@ -339,6 +344,7 @@ const EDITS = {
         "Seating is first come, first served. The library starts handing out a limited number of tickets at the information desk when the branch opens.",
       ],
       SJPL_STORYTIME_OVERFLOW_EDIT,
+      SJPL_STORYTIME_OVERFLOW_SEATING_EDIT,
       [
         /Free, with limited capacity\. Tickets available at the desk (\d+) minutes before the program starts\. All individuals \(of any age\) attending need a ticket and must be present to receive their ticket\./g,
         "Free, with limited capacity. Tickets are available at the desk $1 minutes before the program starts. Everyone attending, regardless of age, needs a ticket and must be present to get one.",
@@ -3296,16 +3302,6 @@ const EDITS = {
         "Want to learn how to use a sewing machine? Open Sewing Studio welcomes beginners and gives experienced sewists time and space to work on their projects.",
       ],
       [
-        /Join us at the Rinconada Library for some extra study space \(and snacks!\) in the Embarcadero Room: (.+?)(?= This study space is open to teens only\.)/g,
-        (_match, schedule) => {
-          const hours = schedule
-            .replace(/\b(\d{1,2}:\d{2})-(\d{1,2}:\d{2}) pm\b/gi, "$1–$2 PM")
-            .replace("Saturday, December 12: 12-5:45;", "Saturday, December 12: 12–5:45 PM;")
-            .replaceAll("; ", ". ");
-          return `Join us in Rinconada Library's Embarcadero Room for extra study space and snacks. ${hours}`;
-        },
-      ],
-      [
         "Join us for a monthly meetup designed for intermediate and advanced photographers hosted by Matthew TW Huang. Whether you're into portrait, landscape, or any other type of photography, all are welcome!",
         "Matthew TW Huang hosts this monthly meetup for intermediate and advanced photographers. Whether you shoot portraits, landscapes, or something else, you're welcome.",
       ],
@@ -3417,6 +3413,16 @@ const EDITS = {
       [/\b((?:Sunday|Thursday), December \d{1,2}: \d{1,2}:\d{2}) PM-(\d{1,2}:\d{2} pm)\b/gi, "$1-$2"],
       [/(Sunday, December \d{1,2}: \d{1,2}:\d{2}-\d{1,2}:\d{2} pm)\. (?=Monday, December )/gi, "$1; "],
       ["This study space is only available for Teens.", "This study space is open to teens only."],
+      [
+        /Join us at the (Rinconada Library|Mitchell Park Library) for some extra study space \(and snacks!\) in the (Embarcadero Room|Midtown Room \(first floor\)): (.+?)(?= This study space is open to teens only\.)/g,
+        (_match, library, room, schedule) => {
+          const hours = schedule
+            .replace(/\b(\d{1,2}:\d{2})-(\d{1,2}:\d{2}) pm\b/gi, "$1–$2 PM")
+            .replace("Saturday, December 12: 12-5:45;", "Saturday, December 12: 12–5:45 PM;")
+            .replaceAll("; ", ". ");
+          return `Join us in ${library}'s ${room} for extra study space and snacks. ${hours}`;
+        },
+      ],
       ["will dive into the inspirations behind the book, explore how art and science collide, and dive into a fun, hands-on workshop", "will share what inspired the book, explore how art and science come together, and lead a hands-on workshop"],
       [/Registration closes on the (\d+(?:st|nd|rd|th)) week of class; Registrants who do not the (\d+(?:st|nd|rd|th)) class may be unregistered, If/g, "Registration closes in the $1 week of class. Registrants who do not attend the $2 class may be unregistered. If"],
       [/Registrants who do not attend the (\d+(?:st|nd|rd|th)) class may be unregistered\./g, "You may lose your spot if you miss the $1 class."],
@@ -3638,6 +3644,14 @@ const EDITS = {
         "Adults can bring a knitting or crochet project to Yarn Lab on Friday morning. Tables are first come, first served. There's no formal instruction.",
       ],
       [
+        "Bring your own knitting or crochet project to this adults-only social session on Friday morning, with no formal instruction and first-come tables.",
+        "Adults can bring a knitting or crochet project to Yarn Lab on Friday morning. Tables are first come, first served. There's no formal instruction.",
+      ],
+      [
+        "Hear the YEGE Guzheng Ensemble, a local Bay Area group, play the guzheng, a traditional Chinese plucked zither, in a short concert.",
+        "Hear the Bay Area's YEGE Guzheng Ensemble play the guzheng, a traditional Chinese plucked zither, in a short concert.",
+      ],
+      [
         "Get one-on-one help from the city's Rent Stabilization Division, with housing resources and referrals for Mountain View tenants, in person or online.",
         "Mountain View tenants can get one-on-one help, housing resources, and referrals from the city's Rent Stabilization Division. Join in person or online.",
       ],
@@ -3744,6 +3758,14 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "Adults-only social session for knitters and crocheters to work on their own projects; no formal instruction. Bring your own supplies. Registration is not required, and tables are first-come, first-served.",
+        "Adults can work on their own knitting or crochet projects and socialize. There's no formal instruction. Bring your own supplies. Registration is not required. Tables are first come, first served.",
+      ],
+      [
+        /Concert by YEGE Guzheng Ensemble, a local Bay Area group playing the guzheng, a traditional Chinese plucked zither\./gi,
+        "The Bay Area's YEGE Guzheng Ensemble plays the guzheng, a traditional Chinese plucked zither.",
+      ],
       [
         "The City's Rent Stabilization Division offers Mountain View tenants housing resources, 1-on-1 support to reduce evictions, and referrals to community partner services.",
         "The city's Rent Stabilization Division offers Mountain View tenants housing resources, one-on-one support to reduce evictions, and referrals to services from community partners.",

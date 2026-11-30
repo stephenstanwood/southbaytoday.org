@@ -515,6 +515,9 @@ test("refreshed civic briefs distinguish proposals from completed work and retai
   assert.equal(reviewed,
     "The feed lists two permits at 1145 Littlejohn Way. The Nov. 24 permit covers a single-family home rebuild and addition at a declared valuation of $788,232. The Nov. 25 permit covers an attached junior accessory dwelling unit at a declared valuation of $87,689.");
   assert.equal(polishCivicCopy(reviewed, sanJose), reviewed);
+  const isoPermitCopy = permitCopy.replace("Nov. 24", "2026-11-24").replace("Nov. 25", "2026-11-25");
+  assert.equal(polishCivicCopy(isoPermitCopy.replace("$87,689", "$88,200"), sanJose),
+    reviewed.replace("$87,689", "$88,200"));
 });
 
 test("refreshed council topics keep the reviewed parallel wording and preserve amounts", () => {
@@ -533,7 +536,11 @@ test("refreshed council topics keep the reviewed parallel wording and preserve a
     ],
     [
       "Discussion of a potential annexation of the Mountain Winery property, with Council asked to direct staff on any additional work it wants done",
+      "The agenda listed a discussion of the possible annexation of the Mountain Winery property. The Council was asked to give staff direction on any follow-up work.",
+    ],
+    [
       "Discussion of a potential annexation of the Mountain Winery property, with the Council asked to direct staff on any additional work it wanted done",
+      "The agenda listed a discussion of the possible annexation of the Mountain Winery property. The Council was asked to give staff direction on any follow-up work.",
     ],
     [
       "Cal Water presentation on water conservation measures, and a proposed Transit Signal Priority Policy on behalf of VTA",
