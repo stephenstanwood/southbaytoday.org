@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "generatedAt": "2026-11-30T18:02:08.453Z",
+    "generatedAt": "2026-11-30T22:11:21.954Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
-    "eventCount": 188,
+    "eventCount": 189,
     "sourceCount": 18,
     "sources": [
       "San Jose Jazz (8)",
@@ -14,7 +14,7 @@
       "ICA San José (3)",
       "Mountain Winery (1)",
       "Children's Discovery Museum (3)",
-      "Santana Row (6)",
+      "Santana Row (7)",
       "City of Cupertino (39)",
       "Opera San José (7)",
       "TheatreWorks Silicon Valley (65)",
@@ -195,8 +195,8 @@
         "id": "santana-row",
         "label": "Santana Row",
         "status": "ok",
-        "count": 6,
-        "liveCount": 6,
+        "count": 7,
+        "liveCount": 7,
         "error": null,
         "sources": [
           "Santana Row"
@@ -895,7 +895,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-01",
-        "checkedAt": "2026-11-30T18:00:59.372Z"
+        "checkedAt": "2026-11-30T22:10:15.256Z"
       }
     },
     {
@@ -918,7 +918,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-08",
-        "checkedAt": "2026-11-30T18:00:59.372Z"
+        "checkedAt": "2026-11-30T22:10:15.256Z"
       }
     },
     {
@@ -941,7 +941,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-15",
-        "checkedAt": "2026-11-30T18:00:59.372Z"
+        "checkedAt": "2026-11-30T22:10:15.256Z"
       }
     },
     {
@@ -964,7 +964,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-01",
-        "checkedAt": "2026-11-30T18:00:59.374Z"
+        "checkedAt": "2026-11-30T22:10:15.258Z"
       }
     },
     {
@@ -987,7 +987,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-11-30T18:00:59.376Z"
+        "checkedAt": "2026-11-30T22:10:15.261Z"
       }
     },
     {
@@ -1010,7 +1010,30 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-13",
-        "checkedAt": "2026-11-30T18:00:59.376Z"
+        "checkedAt": "2026-11-30T22:10:15.261Z"
+      }
+    },
+    {
+      "id": "61edb90e2589",
+      "title": "Light The World Giving Machines Kickoff",
+      "date": "2026-12-14",
+      "displayDate": "Mon, Dec 14",
+      "time": "4:30 PM",
+      "endTime": "6:00 PM",
+      "venue": "Santana Row",
+      "address": "377 Santana Row, San Jose, CA 95128",
+      "city": "san-jose",
+      "category": "community",
+      "cost": null,
+      "description": "DECEMBER 14, 2026  The Light the World Giving Machines are headed to Santana Row! These vending machines flip the usual idea: instead of buying something for yourself, you choose a gift like meals, clean water, or medical care, and 100% of your donation goes to local and global charities. Bring your family and friends to take part this Christmas season.Dates: December 14 – January 3Location: Next to Maggiano’s at Santana Row, 3055 Olin Avenue, San Jose, CAJoin us for the kickoff on Monday, December 14 in Park Valencia, next to Maggiano’s. A pre-launch event begins at 4:30 PM, followed by a ribbon cutting at 6:00 PM, co-emceed by Steve Young and Jerry Rice.",
+      "url": "https://santanarow.com/event/light-the-world-giving-machines-kickoff/",
+      "source": "Santana Row",
+      "kidFriendly": true,
+      "occurrenceEvidence": {
+        "kind": "first-party-calendar",
+        "sourceUrl": "https://www.santanarow.com/events/",
+        "date": "2026-12-14",
+        "checkedAt": "2026-11-30T22:10:15.261Z"
       }
     },
     {
@@ -2948,7 +2971,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost",
         "date": "2026-12-05",
         "time": "4:00 PM",
-        "checkedAt": "2026-11-30T18:01:40.214Z"
+        "checkedAt": "2026-11-30T22:11:21.618Z"
       }
     },
     {
@@ -2989,7 +3012,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-26",
         "date": "2026-12-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-11-30T18:01:40.214Z"
+        "checkedAt": "2026-11-30T22:11:21.618Z"
       }
     },
     {
@@ -3013,7 +3036,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-1",
         "date": "2026-12-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-11-30T18:01:40.214Z"
+        "checkedAt": "2026-11-30T22:11:21.619Z"
       }
     },
     {
@@ -3037,7 +3060,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-27",
         "date": "2026-12-11",
         "time": "7:00 PM",
-        "checkedAt": "2026-11-30T18:01:40.216Z"
+        "checkedAt": "2026-11-30T22:11:21.620Z"
       }
     },
     {
@@ -3061,7 +3084,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-28",
         "date": "2026-12-14",
         "time": "7:00 PM",
-        "checkedAt": "2026-11-30T18:01:40.219Z"
+        "checkedAt": "2026-11-30T22:11:21.623Z"
       }
     },
     {
@@ -3085,7 +3108,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/wang-leehom",
         "date": "2026-12-19",
         "time": "8:00 PM",
-        "checkedAt": "2026-11-30T18:01:40.219Z"
+        "checkedAt": "2026-11-30T22:11:21.623Z"
       }
     },
     {
@@ -3109,7 +3132,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-29",
         "date": "2026-12-26",
         "time": "7:00 PM",
-        "checkedAt": "2026-11-30T18:01:40.219Z"
+        "checkedAt": "2026-11-30T22:11:21.623Z"
       }
     },
     {
@@ -3133,7 +3156,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
         "date": "2026-12-27",
         "time": "1:00 PM",
-        "checkedAt": "2026-11-30T18:01:40.219Z"
+        "checkedAt": "2026-11-30T22:11:21.624Z"
       }
     },
     {
@@ -3157,7 +3180,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-11-30T18:01:40.219Z"
+        "checkedAt": "2026-11-30T22:11:21.624Z"
       }
     },
     {
@@ -3181,7 +3204,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-11-30T18:01:40.219Z"
+        "checkedAt": "2026-11-30T22:11:21.624Z"
       }
     },
     {
@@ -3205,7 +3228,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-11-30T18:01:40.219Z"
+        "checkedAt": "2026-11-30T22:11:21.624Z"
       }
     },
     {
