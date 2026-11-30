@@ -1,10 +1,10 @@
 {
   "_meta": {
-    "generatedAt": "2026-11-30T04:46:38.225Z",
+    "generatedAt": "2026-11-30T09:44:55.240Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
-    "eventCount": 192,
-    "sourceCount": 19,
+    "eventCount": 188,
+    "sourceCount": 18,
     "sources": [
       "San Jose Jazz (8)",
       "Linden Tree Books (3)",
@@ -14,14 +14,13 @@
       "ICA San José (3)",
       "Mountain Winery (1)",
       "Children's Discovery Museum (3)",
-      "Guadalupe River Park Conservancy (1)",
       "Santana Row (6)",
       "City of Cupertino (39)",
       "Opera San José (7)",
       "TheatreWorks Silicon Valley (65)",
-      "Levi's Stadium (2)",
+      "Levi's Stadium (1)",
       "SAP Center (12)",
-      "The Tech Interactive (18)",
+      "The Tech Interactive (16)",
       "Books Inc (8)",
       "San Jose Museum of Art (1)",
       "Peninsula Open Space Trust (2)"
@@ -186,13 +185,11 @@
       {
         "id": "guadalupe-river-park",
         "label": "Guadalupe River Park",
-        "status": "ok",
-        "count": 1,
-        "liveCount": 1,
+        "status": "empty",
+        "count": 0,
+        "liveCount": 0,
         "error": null,
-        "sources": [
-          "Guadalupe River Park Conservancy"
-        ]
+        "sources": []
       },
       {
         "id": "santana-row",
@@ -251,8 +248,8 @@
         "id": "levi-s-stadium",
         "label": "Levi's Stadium",
         "status": "ok",
-        "count": 2,
-        "liveCount": 2,
+        "count": 1,
+        "liveCount": 1,
         "error": null,
         "sources": [
           "Levi's Stadium"
@@ -273,8 +270,8 @@
         "id": "the-tech-upcoming",
         "label": "The Tech Upcoming",
         "status": "error",
-        "count": 18,
-        "liveCount": 18,
+        "count": 16,
+        "liveCount": 16,
         "error": "IMAX Daily Schedule has incomplete date coverage for Hunger Games: Sunrise on the Reaping; Dune: Part Three",
         "sources": [
           "The Tech Interactive"
@@ -751,10 +748,10 @@
       "kidFriendly": false
     },
     {
-      "id": "2fc79ff93502",
+      "id": "6f7e4b4c126e",
       "title": "Queer American Memorials at the ICA",
-      "date": "2026-11-29",
-      "displayDate": "Sun, Nov 29",
+      "date": "2026-11-30",
+      "displayDate": "Mon, Nov 30",
       "time": null,
       "endTime": null,
       "ongoing": true,
@@ -771,10 +768,10 @@
       "kidFriendly": false
     },
     {
-      "id": "87b51ea400df",
+      "id": "5c3c90687966",
       "title": "Greg Ito: To Give and Take",
-      "date": "2026-11-29",
-      "displayDate": "Sun, Nov 29",
+      "date": "2026-11-30",
+      "displayDate": "Mon, Nov 30",
       "time": null,
       "endTime": null,
       "ongoing": true,
@@ -879,28 +876,6 @@
       "kidFriendly": true
     },
     {
-      "id": "aabb2aa2dbba",
-      "title": "GRPC x YogaSix - Sunday Yoga in the River Park",
-      "date": "2026-11-29",
-      "displayDate": "Sun, Nov 29",
-      "time": "9:00 AM",
-      "endTime": "10:00 AM",
-      "venue": "Arena Green West - Barack Obama Blvd",
-      "address": "San Jose, CA 95113",
-      "city": "san-jose",
-      "category": "outdoor",
-      "cost": null,
-      "description": "",
-      "url": "https://grpg.org/calendar/events/",
-      "source": "Guadalupe River Park Conservancy",
-      "kidFriendly": false,
-      "occurrenceEvidence": {
-        "kind": "first-party-occurrence-page",
-        "sourceUrl": "https://grpg.org/calendar/events/",
-        "date": "2026-11-29"
-      }
-    },
-    {
       "id": "3d2ddac93b55",
       "title": "Spirit of The Row",
       "date": "2026-12-01",
@@ -920,7 +895,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-01",
-        "checkedAt": "2026-11-30T04:45:31.937Z"
+        "checkedAt": "2026-11-30T09:43:44.673Z"
       }
     },
     {
@@ -943,7 +918,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-08",
-        "checkedAt": "2026-11-30T04:45:31.937Z"
+        "checkedAt": "2026-11-30T09:43:44.673Z"
       }
     },
     {
@@ -966,7 +941,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-15",
-        "checkedAt": "2026-11-30T04:45:31.937Z"
+        "checkedAt": "2026-11-30T09:43:44.673Z"
       }
     },
     {
@@ -989,7 +964,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-01",
-        "checkedAt": "2026-11-30T04:45:31.940Z"
+        "checkedAt": "2026-11-30T09:43:44.674Z"
       }
     },
     {
@@ -1012,7 +987,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-11-30T04:45:31.942Z"
+        "checkedAt": "2026-11-30T09:43:44.677Z"
       }
     },
     {
@@ -1035,7 +1010,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-13",
-        "checkedAt": "2026-11-30T04:45:31.942Z"
+        "checkedAt": "2026-11-30T09:43:44.677Z"
       }
     },
     {
@@ -1757,7 +1732,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-2",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1774,7 +1749,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-7",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1791,7 +1766,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-3",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1808,7 +1783,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-8",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1825,7 +1800,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-4",
       "source": "Opera San José",
       "kidFriendly": false
@@ -2936,23 +2911,6 @@
       "kidFriendly": false
     },
     {
-      "id": "967b7ce2c0ee",
-      "title": "SEATTLE SEAHAWKS VS. SAN FRANCISCO 49ERS",
-      "date": "2026-11-29",
-      "displayDate": "Sun, Nov 29",
-      "time": null,
-      "endTime": null,
-      "venue": "Levi's Stadium",
-      "address": "4900 Marie P DeBartolo Way, Santa Clara, CA 95054",
-      "city": "santa-clara",
-      "category": "sports",
-      "cost": "paid",
-      "description": "",
-      "url": "https://levisstadium.com/events/",
-      "source": "Levi's Stadium",
-      "kidFriendly": false
-    },
-    {
       "id": "d5079148962f",
       "title": "LOS ANGELES RAMS VS. SAN FRANCISCO 49ERS",
       "date": "2026-12-13",
@@ -2990,7 +2948,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost",
         "date": "2026-12-05",
         "time": "4:00 PM",
-        "checkedAt": "2026-11-30T04:46:09.146Z"
+        "checkedAt": "2026-11-30T09:44:25.275Z"
       }
     },
     {
@@ -3031,7 +2989,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-26",
         "date": "2026-12-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-11-30T04:46:09.147Z"
+        "checkedAt": "2026-11-30T09:44:25.275Z"
       }
     },
     {
@@ -3055,7 +3013,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-1",
         "date": "2026-12-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-11-30T04:46:09.147Z"
+        "checkedAt": "2026-11-30T09:44:25.275Z"
       }
     },
     {
@@ -3079,7 +3037,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-27",
         "date": "2026-12-11",
         "time": "7:00 PM",
-        "checkedAt": "2026-11-30T04:46:09.148Z"
+        "checkedAt": "2026-11-30T09:44:25.276Z"
       }
     },
     {
@@ -3103,7 +3061,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-28",
         "date": "2026-12-14",
         "time": "7:00 PM",
-        "checkedAt": "2026-11-30T04:46:09.150Z"
+        "checkedAt": "2026-11-30T09:44:25.279Z"
       }
     },
     {
@@ -3127,7 +3085,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/wang-leehom",
         "date": "2026-12-19",
         "time": "8:00 PM",
-        "checkedAt": "2026-11-30T04:46:09.151Z"
+        "checkedAt": "2026-11-30T09:44:25.279Z"
       }
     },
     {
@@ -3151,7 +3109,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-29",
         "date": "2026-12-26",
         "time": "7:00 PM",
-        "checkedAt": "2026-11-30T04:46:09.151Z"
+        "checkedAt": "2026-11-30T09:44:25.279Z"
       }
     },
     {
@@ -3175,7 +3133,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
         "date": "2026-12-27",
         "time": "1:00 PM",
-        "checkedAt": "2026-11-30T04:46:09.151Z"
+        "checkedAt": "2026-11-30T09:44:25.279Z"
       }
     },
     {
@@ -3199,7 +3157,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-11-30T04:46:09.151Z"
+        "checkedAt": "2026-11-30T09:44:25.279Z"
       }
     },
     {
@@ -3223,7 +3181,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-11-30T04:46:09.151Z"
+        "checkedAt": "2026-11-30T09:44:25.279Z"
       }
     },
     {
@@ -3247,55 +3205,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-11-30T04:46:09.151Z"
-      }
-    },
-    {
-      "id": "ea42c37c66db",
-      "title": "Hunger Games: Sunrise on the Reaping",
-      "date": "2026-11-29",
-      "displayDate": "Sun, Nov 29",
-      "time": "5:30PM",
-      "endTime": null,
-      "venue": "The Tech Interactive",
-      "address": "201 S Market St, San Jose, CA 95113",
-      "city": "san-jose",
-      "category": "arts",
-      "cost": "paid",
-      "description": "Return to Panem for the 50th Hunger Games! In “The Hunger Games: Sunrise on the Reaping,” young Haymitch Abernathy faces a deadly fight for survival as the Capitol doubles the number of tributes. Experience the action, suspense, and rebellion on the largest dome screen in the Bay Area in our IMAX® Dome Theater, featuring stunning visuals and powerful sound.",
-      "url": "https://tickets.thetech.org/events/01a0f8a9-e4e2-59f2-90c5-8daebe40da6e",
-      "source": "The Tech Interactive",
-      "kidFriendly": false,
-      "occurrenceEvidence": {
-        "kind": "first-party-occurrence-page",
-        "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
-        "date": "2026-11-29",
-        "time": "5:30 PM",
-        "checkedAt": "2026-11-30T04:45:37.488Z"
-      }
-    },
-    {
-      "id": "317f80ca6c39",
-      "title": "Hunger Games: Sunrise on the Reaping",
-      "date": "2026-11-29",
-      "displayDate": "Sun, Nov 29",
-      "time": "8:15PM",
-      "endTime": null,
-      "venue": "The Tech Interactive",
-      "address": "201 S Market St, San Jose, CA 95113",
-      "city": "san-jose",
-      "category": "arts",
-      "cost": "paid",
-      "description": "Return to Panem for the 50th Hunger Games! In “The Hunger Games: Sunrise on the Reaping,” young Haymitch Abernathy faces a deadly fight for survival as the Capitol doubles the number of tributes. Experience the action, suspense, and rebellion on the largest dome screen in the Bay Area in our IMAX® Dome Theater, featuring stunning visuals and powerful sound.",
-      "url": "https://tickets.thetech.org/events/01a0f8a9-e4e2-59f2-90c5-8daebe40da6e",
-      "source": "The Tech Interactive",
-      "kidFriendly": false,
-      "occurrenceEvidence": {
-        "kind": "first-party-occurrence-page",
-        "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
-        "date": "2026-11-29",
-        "time": "8:15 PM",
-        "checkedAt": "2026-11-30T04:45:37.488Z"
+        "checkedAt": "2026-11-30T09:44:25.279Z"
       }
     },
     {
