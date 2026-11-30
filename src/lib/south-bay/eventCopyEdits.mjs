@@ -961,7 +961,7 @@ const EDITS = {
       ["building with LEGO Bricks!", "building with LEGO bricks!"],
       ["This event is recommended for children 5 and older.", "This event is recommended for children ages 5 and older."],
       ["Hong Kong style Mahjong", "Hong Kong-style Mahjong"],
-      ["by the City of San Jose no cost to them", "by the City of San Jose at no cost to them"],
+      [/(by the City of San Jos[eé]) no cost to them\b/g, "$1 at no cost to them"],
       ["we meet in-person", "we meet in person"],
       ["No Registration required.", "No registration required."],
       ["a once a month Reading to Children event.", "a once-a-month Reading to Children event."],
@@ -2375,6 +2375,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Join Mandarin stories and songs together with your family at Calabazas Library.",
+        "Bring your family to Calabazas Library for stories and songs in Mandarin.",
+      ],
+      [
         "Learn line dance steps in an indoor class led by volunteer instructor Audrey Chen, set to music.",
         "Practice line dancing indoors to music with volunteer instructor Audrey Chen.",
       ],
@@ -2663,6 +2667,9 @@ const EDITS = {
   },
   "Santana Row": {
     description: [
+      [/^([A-Z][a-z]+ \d{1,2}, \d{4}) (?=The Light the World Giving Machines\b)/g, "$1. "],
+      [/(Dates: [A-Z][a-z]+ \d{1,2} [–-] [A-Z][a-z]+ \d{1,2})\s*Location:\s*/g, "$1. Location: "],
+      [/(San Jose, CA)\s*(?=Join us for the kickoff\b)/g, "$1. "],
       ["100 | OCT Cars and Croissants", "100|OCT Cars and Croissants"],
       [
         "December 13, 2026. Join us on Sunday, December 13th from 9 AM-12 PM for the 100|OCT Cars and Croissants on The Row!",
@@ -2837,6 +2844,7 @@ const EDITS = {
       SCCLD_ONLINE_REGISTRATION_EDIT,
     ],
     description: [
+      ["A hands-on adventure featuring live bug terrariums", "This hands-on adventure features live bug terrariums"],
       [
         /Preschool storytime is suitable for children (\d+)[-–](\d+) and their caregivers\./g,
         "Preschool storytime is suitable for children ages $1–$2 and their caregivers.",
@@ -3900,6 +3908,10 @@ const EDITS = {
     ],
     description: [
       [
+        "Geared toward elementary and middle school aged students.",
+        "The workshop is geared toward students of elementary and middle school age.",
+      ],
+      [
         "Adults-only social session for knitters and crocheters to work on their own projects; no formal instruction. Bring your own supplies. Registration is not required, and tables are first-come, first-served.",
         "Adults can work on their own knitting or crochet projects and socialize. There's no formal instruction. Bring your own supplies. Registration is not required. Tables are first come, first served.",
       ],
@@ -4241,6 +4253,7 @@ const EDITS = {
   },
   "Stanford Events": {
     title: [
+      ["Raising the bar on Admet prediction", "Raising the bar on ADMET prediction"],
       [/^CPMH Seminar Series(?= ['"])/g, "CPMH Seminar Series:"],
       ['Biology Seminar Series - Peter Walter, PhD "', 'Biology Seminar Series: Peter Walter, PhD — "'],
       [/^HAI Seminar the AI 100$/gi, "HAI Seminar: The AI 100"],
