@@ -1037,15 +1037,34 @@ test("the Earthquakes watch party offers an RSVP and welcomes all ages", () => {
   assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
 });
 
+test("the Hip Hop Nutcracker welcomes families and requires a ticket for each child", () => {
+  for (const [date, id] of [
+    ["2026-12-02", "tm-G5vYZ_23i15i1"],
+    ["2026-12-03", "tm-G5vYZ_23i5li9"],
+  ]) {
+    const listing = { id, date, category: "arts", kidFriendly: false };
+    const reviewed = applyVerifiedEventFacts(listing);
+    assert.deepEqual(reviewed, {
+      ...listing,
+      kidFriendly: true,
+      attendanceNote: "Everyone needs a ticket, including children. The theater offers no lap seats.",
+    });
+    assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+    const otherDate = { ...listing, date: "2026-12-05" };
+    assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
+  }
+});
+
 test("the Christmas Carol opening follows the producer's dated sold-out performance", () => {
   const show = {
     date: "2026-12-04", title: "A Christmas Carol presented by Silicon Valley Shakespeare",
     city: "saratoga", venue: "Montalvo Arts Center", url: "https://my.montalvoarts.org/3261/3262",
-    time: "6:00 PM", attendanceStatus: "needs-confirmation",
+    time: "6:00 PM", kidFriendly: false, attendanceStatus: "needs-confirmation",
   };
   const reviewed = applyVerifiedEventFacts(show);
   assert.equal(reviewed.time, "7:30 PM");
   assert.equal(reviewed.url, "https://www.svshakespeare.org/carol");
+  assert.equal(reviewed.kidFriendly, true);
   assert.equal(reviewed.registration, "full");
   assert.match(reviewed.attendanceNote, /waitlist.*No tickets at the door/);
   assert.equal(requiresAttendanceConfirmation(reviewed), false);

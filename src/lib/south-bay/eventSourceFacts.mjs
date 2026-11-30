@@ -305,9 +305,23 @@ const CORRECTIONS = [
       && event.url === "https://www.sjearthquakes.com/fans/watchparty",
     appendAttendanceNote: "All ages welcome. RSVP is available on the Earthquakes' watch party page.",
   },
+  // Broadway San Jose lists both performances for families and requires a
+  // ticket for every guest, including children.
+  // https://broadwaysanjose.com/shows/hip-hop-nutcracker/
+  ...[
+    ["2026-12-02", "tm-G5vYZ_23i15i1"],
+    ["2026-12-03", "tm-G5vYZ_23i5li9"],
+  ].map(([date, id]) => ({
+    date,
+    id,
+    facts: { kidFriendly: true },
+    appendAttendanceNote: "Everyone needs a ticket, including children. The theater offers no lap seats.",
+  })),
   // Silicon Valley Shakespeare's box office lists December 4 at 7:30 PM.
   // The venue's 6 PM page directs readers to the producer for tickets.
+  // The producer also rates the show for all ages.
   // https://www.svshakespeare.org/tickets
+  // https://www.svshakespeare.org/carol
   {
     date: "2026-12-04",
     matches: event => event.city === "saratoga" && event.venue === "Montalvo Arts Center"
@@ -319,6 +333,7 @@ const CORRECTIONS = [
       endTime: null,
       url: "https://www.svshakespeare.org/carol",
       cost: "paid",
+      kidFriendly: true,
       registration: REGISTRATION_FULL,
       attendanceStatus: undefined,
       attendanceNote: "Sold out as of November 25. The producer offers a waitlist. No tickets at the door.",
