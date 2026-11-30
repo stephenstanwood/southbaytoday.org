@@ -3920,6 +3920,11 @@ const EDITS = {
       ["Northern Ca Network", "Northern CA Network"],
       [/^Free Admission$/g, "Admission is free."],
       [
+        /^Free Admission featuring selections from Candide · Die Zauberflöte · Pirates of Penzance Patience · Don Pasquale · Il barbiere di Siviglia Don Giovanni · Carousel · Le nozze di Figaro\.?$/giu,
+        "Admission is free. The program features selections from Candide, Die Zauberflöte, Pirates of Penzance, " +
+          "Patience, Don Pasquale, Il barbiere di Siviglia, Don Giovanni, Carousel, and Le nozze di Figaro.",
+      ],
+      [
         "An evening of choral music featuring performances from the SJSU Treble Choir, Spartan Glee Club, Vocal Jazz Ensemble, and two a cappella groups The Spartones and Spartan Stellas!",
         "The SJSU Treble Choir, Spartan Glee Club, and Vocal Jazz Ensemble perform alongside The Spartones and Spartan Stellas, two a cappella groups.",
       ],
