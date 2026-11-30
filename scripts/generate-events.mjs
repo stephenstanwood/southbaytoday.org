@@ -2162,7 +2162,13 @@ function repairSpacedDomainDots(text) {
 // Attendance requirements must survive intact: description polishing removes
 // promotional/registration sentences, so share only conservative copy repairs.
 function polishAttendanceNote(text) {
-  let t = cleanDisplayCopy(text) || "";
+  // Calabazas publishes these terms in Chinese. Use the source's pickup
+  // interval before display cleanup drops the library's original text.
+  const copy = String(text || "").replace(
+    /座位数量有限[.。]\s*门票将在故事时间开始前\s*(\d+)\s*分钟在询问处领取[.。]/g,
+    "Limited seating. Pick up tickets at the information desk $1 minutes before storytime.",
+  );
+  let t = cleanDisplayCopy(copy) || "";
   const identifiers = [];
   t = t.replace(/\b(?:https?:\/\/|www\.)[^\s<>]+|\b[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}|\b(?:[a-z0-9-]+\.)+[a-z]{2,}(?:\/[^\s<>]*)?/gi,
     (value) => `__SBT_ATTENDANCE_IDENTIFIER_${identifiers.push(value) - 1}__`);

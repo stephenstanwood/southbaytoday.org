@@ -53,10 +53,27 @@ test("the district's accessibility contact correction is scoped to the form", ()
   assert.equal(corrected.description, currentAccommodation + " " + circulation);
   assert.equal(event.description, accommodation + " " + circulation);
   assert.equal(correctSccLibraryAccessibilityContact(corrected), corrected);
+  for (const token of ["39477", "3947 7"]) {
+    const origami = { ...event, description: currentAccommodation.replace("3947", token) + " " + circulation };
+    assert.equal(correctSccLibraryAccessibilityContact(origami).description, corrected.description);
+  }
+  const extension = { ...corrected, description: corrected.description.replace("3947,", "3947 ext. 7,") };
+  assert.equal(correctSccLibraryAccessibilityContact(extension), extension);
   const branch = { ...event, description: accommodation.replace("540-3945", "866-1991") };
   assert.equal(correctSccLibraryAccessibilityContact(branch).description, currentAccommodation.replace("540-3947", "866-1991"));
   const otherPublisher = { ...event, source: "Other library" };
   assert.equal(correctSccLibraryAccessibilityContact(otherPublisher), otherPublisher);
+});
+
+test("Calabazas ticket pickup survives English display cleanup", async () => {
+  const { polishAttendanceNote } = await import("../generate-events.mjs");
+  const description = "<p>免费的亲子中文活動. 座位数量有限. 门票将在故事时间开始前 30 分钟在询问处领取。</p>";
+  for (const minutes of [30, 45]) {
+    const details = libraryEventDetails({ description: description.replace("30", String(minutes)) });
+    assert.equal(polishAttendanceNote(details.attendanceNote),
+      `Limited seating. Pick up tickets at the information desk ${minutes} minutes before storytime.`);
+    assert.match(details.description, /免费的亲子中文活動/);
+  }
 });
 
 test("the library's open game and craft gathering is a community event", async () => {
