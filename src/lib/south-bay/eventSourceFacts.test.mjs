@@ -1103,6 +1103,26 @@ test("the Santa Clara tree lighting appears in the Kids filter with its communit
   assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
 });
 
+test("the home tour gives each day's check-in window separately from house hours", () => {
+  const source = {
+    url: "https://www.eventbrite.com/e/santa-clara-home-tour-2026-tickets-2002670434179",
+    venue: null, address: "",
+  };
+  for (const [date, time, endTime, window] of [
+    ["2026-12-04", "6:00 PM", "10:00 PM", "5:30 to 8 PM"],
+    ["2026-12-05", "12:00 PM", "5:00 PM", "11:30 AM to 3 PM"],
+  ]) {
+    const fixed = applyVerifiedEventFacts({ ...source, date, time, endTime });
+    assert.equal(fixed.venue, "Santa Clara Woman's Club Adobe");
+    assert.equal(fixed.address, "3260 The Alameda, Santa Clara, CA 95050");
+    assert.deepEqual([fixed.time, fixed.endTime], [time, endTime]);
+    assert.equal(fixed.attendanceNote, "Ages 12 and up. Pick up your wristband and tour program at the Adobe from " + window + ".");
+    assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+  }
+  const sunday = { ...source, date: "2026-12-06" };
+  assert.equal(applyVerifiedEventFacts(sunday), sunday);
+});
+
 test("ICA exhibits show regular gallery hours without changing run dates or timed programs", () => {
   const exhibit = {
     date: "2027-01-15", startDate: "2027-01-15", endDate: "2027-08-22",

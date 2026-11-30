@@ -169,6 +169,29 @@ const CORRECTIONS = [
     aliasUrls: ["https://www.santaclaraca.gov/Home/Components/Calendar/Event/111149/3371?curm=12&cury=2026"],
     facts: { kidFriendly: true },
   },
+  // The tour's own ticket page gives separate wristband pickup hours and
+  // house visiting hours. Its Sunday family program has different rules.
+  ...[
+    ["2026-12-04", "5:30 to 8 PM"],
+    ["2026-12-05", "11:30 AM to 3 PM"],
+  ].map(([date, checkIn]) => ({
+    date,
+    url: "https://www.eventbrite.com/e/santa-clara-home-tour-2026-tickets-2002670434179?aff=ebdssbdestsearch",
+    aliasUrls: ["https://www.eventbrite.com/e/santa-clara-home-tour-2026-tickets-2002670434179"],
+    facts: {
+      venue: "Santa Clara Woman's Club Adobe",
+      address: "3260 The Alameda, Santa Clara, CA 95050",
+    },
+    appendAttendanceNote: "Ages 12 and up. Pick up your wristband and tour program at the Adobe from " + checkIn + ".",
+  })),
+  // Peet's official store page confirms the spelling and shopping center address.
+  // https://www.peets.com/pages/store/campbell-pruneyard
+  {
+    date: "2026-12-03",
+    id: "inbound-b9c8d2ebffd2891c",
+    facts: { address: "1875 S Bascom Ave, Campbell, CA 95008" },
+    copyReplacements: [[/Pete's Coffee/g, "Peet's Coffee"]],
+  },
   // The library closes advance registration separately from its walk-in
   // option. Keep the provider's registration state and show both to readers.
   {
