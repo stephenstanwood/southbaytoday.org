@@ -2734,6 +2734,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        "See the Light the World Giving Machines at Santana Row, part of the holiday giving display set up for this kickoff.",
+        "At Santana Row's holiday kickoff, the Light the World Giving Machines let you fund gifts such as meals, clean water, or medical care.",
+      ],
+      [
         "Pose with your pet for a photo with Santa Claus at Park Valencia, with proceeds benefiting Humane Society Silicon Valley.",
         "Pose for a photo with your pet and Santa Claus at Park Valencia. Proceeds benefit Humane Society Silicon Valley.",
       ],
@@ -2845,6 +2849,10 @@ const EDITS = {
     ],
     description: [
       ["A hands-on adventure featuring live bug terrariums", "This hands-on adventure features live bug terrariums"],
+      [
+        "This hands-on adventure features live bug terrariums, stunning terrestrial arthropod displays from across the globe, interactive all-ages activities, and engaging video content.",
+        "The museum features live bugs in terrariums, displays of land-dwelling arthropods from around the world, hands-on activities for all ages, and videos.",
+      ],
       [
         /Preschool storytime is suitable for children (\d+)[-–](\d+) and their caregivers\./g,
         "Preschool storytime is suitable for children ages $1–$2 and their caregivers.",
@@ -3908,6 +3916,10 @@ const EDITS = {
     ],
     description: [
       [
+        "A teen-led workshop on climate change and biomimicry, looking at adaptations in plants and animals and how scientists and engineers use them to create more sustainable technologies.",
+        "In this teen-led workshop on climate change and biomimicry, learn how scientists and engineers use plant and animal adaptations to create more sustainable technologies.",
+      ],
+      [
         "Geared toward elementary and middle school aged students.",
         "The workshop is geared toward students of elementary and middle school age.",
       ],
@@ -4304,6 +4316,10 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        /^This month, Dr\. Pat Walters is joining us to talk about the Open ?ADMET initiative\./g,
+        "Dr. Pat Walters will discuss the OpenADMET initiative.",
+      ],
       [
         /^What is Co ?Co\? Consent is present in all relationships, interactions, and situations\./gi,
         "The workshop explores how consent applies in all relationships, interactions, and situations.",
