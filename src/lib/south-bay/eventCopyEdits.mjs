@@ -110,6 +110,8 @@ const SCCLD_BOOK_BUGS_DECEMBER_INTRO = "Are you a second or third grader? Do you
 const SCCLD_BOOK_BUGS_DECEMBER_COPY = `${SCCLD_BOOK_BUGS_DECEMBER_INTRO} Please pick up a copy of the book at the Children's Desk at Los Altos Library or at Woodland Library to check out. Please read the book at home before our meeting. Space is limited. This event will take place in the Los Altos Library Orchard Room.`;
 const SCCLD_BOOK_BUGS_DECEMBER_ATTENDANCE = "Check out a copy at the Los Altos Library Children's Desk or at Woodland Library. Please read the book at home before the meeting. Space is limited. We'll meet in the Los Altos Library Orchard Room.";
 
+const SCCLD_LEGO_CLUB_BUILD_EDIT = ["are welcome to play and create with LEGOs", "can build with LEGO bricks"];
+
 const SCCLD_ONLINE_REGISTRATION_EDIT = [
   "Space is limited and Online Registration is required.",
   "Space is limited. Online registration is required.",
@@ -2335,7 +2337,7 @@ const EDITS = {
           "The class introduces participants to the basics of programming. Free. Registration is required.",
         "Learn the basics of Swift, the programming language used to create apps and programs for iOS and macOS. " +
           "Work at your own pace in the Swift Playground app. The class is designed for children ages 5–10 who can read and follow written instructions. " +
-          "Free. The library has a limited number of iPads, so registration is required. Walk-ins are welcome if space is available when the program starts.",
+          "Free. The library provides a limited number of iPads. Advance registration is required to reserve a spot. Walk-ins are welcome at the start of class if space is available.",
       ],
       [
         /After Storytime concludes, families are invited to Stay & Play[.!]/g,
@@ -2831,6 +2833,7 @@ const EDITS = {
       [SCCLD_BOOK_BUGS_DECEMBER_COPY, SCCLD_BOOK_BUGS_DECEMBER_ATTENDANCE],
       ["Join us at the Cupertino Library 3:30-4:30 PM!", "Join us at the Cupertino Library from 3:30 to 4:30 PM!"],
       ["Students in Kindergarten to 8th grade", "Students in kindergarten through 8th grade"],
+      SCCLD_LEGO_CLUB_BUILD_EDIT,
       SCCLD_ONLINE_REGISTRATION_EDIT,
     ],
     description: [
@@ -3258,6 +3261,7 @@ const EDITS = {
       ["educate people of the songs, dances, art, food, and ways of life", "educate people about the songs, dances, art, food, and ways of life"],
       ["Join us at the Cupertino Library 3:30-4:30 PM!", "Join us at the Cupertino Library from 3:30 to 4:30 PM!"],
       ["Students in Kindergarten to 8th grade", "Students in kindergarten through 8th grade"],
+      SCCLD_LEGO_CLUB_BUILD_EDIT,
       ["We will be painting mini canvases, enjoy some snacks and have Gilmore Girls on in the background.", "We will paint mini canvases, enjoy some snacks and have Gilmore Girls on in the background."],
       ["book club focusing on Manga!", "book club focusing on manga!"],
       [
