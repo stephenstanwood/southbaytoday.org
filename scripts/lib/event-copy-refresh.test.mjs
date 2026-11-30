@@ -274,6 +274,8 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-11-29-calendar-refresh.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-11-29-afternoon-refresh.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-11-29-bascom-coloring.json", import.meta.url))));
+const november29LibraryPickupFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-11-29-library-pickup-and-studios.json", import.meta.url)));
+audits.push(november29LibraryPickupFixture);
 
 test("library copy repairs preserve revised contacts and publisher scope", () => {
   for (const row of november24LibraryFixture.cases) {
@@ -799,7 +801,9 @@ test("November 13 evening copy repairs preserve new source facts and publisher s
   const revise = text => text.replaceAll("11 to 11:30 a.m.", "9 to 10:15 a.m.")
     .replaceAll("30 minutes", "45 minutes").replaceAll("8-week", "10-week")
     .replaceAll("3rd week", "4th week").replaceAll("2nd week", "3rd week")
-    .replaceAll("5 registrants", "8 registrants").replaceAll("1 week", "2 weeks");
+    .replaceAll("5 registrants", "8 registrants").replaceAll("5 people to register", "8 people to register")
+    .replaceAll("1 week", "2 weeks");
+  const revisions = [...november19NightRefreshFixture.cases, ...november29LibraryPickupFixture.cases];
   const suffix = " New session: January 14, 2027; tickets $25. Register at https://example.org/new-session.";
   for (const row of november13EveningFixture.cases) {
     const occurrence = row.events[0];
@@ -813,7 +817,7 @@ test("November 13 evening copy repairs preserve new source facts and publisher s
       cost: "paid", costNote: "$25", attendanceNote: "Register at https://example.org/new-session.",
       url: "https://example.org/new-session",
     };
-    const revision = november19NightRefreshFixture.cases.find(candidate => candidate.source === row.source
+    const revision = revisions.find(candidate => candidate.source === row.source
       && candidate.field === row.field && candidate.refreshed === row.reviewed);
     const untouched = structuredClone(original);
     const next = polishReviewedEventCopy(original);

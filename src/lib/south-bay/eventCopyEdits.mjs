@@ -3079,6 +3079,14 @@ const EDITS = {
       ["Students in Kindergarten to 8th grade", "Students in kindergarten through 8th grade"],
       ["We will be painting mini canvases, enjoy some snacks and have Gilmore Girls on in the background.", "We will paint mini canvases, enjoy some snacks and have Gilmore Girls on in the background."],
       ["book club focusing on Manga!", "book club focusing on manga!"],
+      [
+        /The first (\d+) registrants will receive their very own copy of the first book of the series to keep \(you will be notified (\d+ weeks?) before we meet for book club\) and you can pick up your copy at the Adult Reference desk \(downstairs\)\./gi,
+        "The first $1 people to register each get a copy of the first book to keep. The library will notify them $2 before the meeting. They can pick up their copies downstairs at the Adult Reference Desk.",
+      ],
+      [
+        "This month we will be reading: Komi Can't Communicate. Available as a book and e-book (Libby).",
+        "This month's book is Komi Can't Communicate, available in print and as an e-book through Libby.",
+      ],
       ["(Available on Libby, and in library)", "(available on Libby and in the library)."],
       ["(408)866-1991", "(408) 866-1991"],
       ["For children 3rd grade to 8th grade.", "For children in 3rd through 8th grade."],
@@ -3170,6 +3178,10 @@ const EDITS = {
         "Bring K–5 homework for help from volunteer tutors. Walk-ins are welcome as space allows, and basic school supplies are provided.",
       ],
       [
+        "Talk story, artwork, characters, and themes with fellow teens at this manga book club, after reading the series' first book beforehand.",
+        "Read the first book in the series before the meeting, then discuss its story, artwork, characters, and themes with other teens.",
+      ],
+      [
         /^Play Winter Reading Bingo at (.+? Library), a free program for readers of all ages that earns a prize\.$/g,
         "Readers of all ages can play Winter Reading Bingo for free at $1 and earn a prize.",
       ],
@@ -3236,6 +3248,10 @@ const EDITS = {
     description: [
       PALO_ALTO_PHOTOGRAPHY_NAME_EDIT,
       [": NOT Available", ": unavailable"],
+      [
+        "Are you interested in learning about the basics of a sewing machine? Open Sewing Studio is a space for both beginners looking to learn as well as experienced sewists looking for the time and space to work on their project.",
+        "Want to learn how to use a sewing machine? Open Sewing Studio welcomes beginners and gives experienced sewists time and space to work on their projects.",
+      ],
       [
         /Join us at the Rinconada Library for some extra study space \(and snacks!\) in the Embarcadero Room: (.+?)(?= This study space is open to teens only\.)/g,
         (_match, schedule) => {
@@ -3478,6 +3494,10 @@ const EDITS = {
         "Kids ages 4 to 11 can make a snow person from dough and dress it up with felt, pipe cleaners, ribbons, and other materials.",
       ],
       ["Study for finals in the Midtown Room at Mitchell Park Library, a teen study space for focus and recharging.", "Teens can use the Midtown Room at Mitchell Park Library to study for finals and take a break."],
+      [
+        "Study for finals at Rinconada Library's extra teen study space, where the event description promises a place to focus and recharge.",
+        "Study for finals in the teen study space at Rinconada Library.",
+      ],
       ["Sing songs, rhymes, and movement activities in", "Sing songs and rhymes, and join movement activities in"],
       ["and join movement activities in", "and join in movement activities in"],
       ["Join friendly trivia competition run by", "Join a friendly trivia competition run by"],

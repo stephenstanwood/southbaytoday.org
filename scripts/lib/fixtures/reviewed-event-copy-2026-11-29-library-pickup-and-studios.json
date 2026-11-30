@@ -1,0 +1,67 @@
+{
+  "reviewedAt": "2026-11-30T00:42:20.830Z",
+  "baseRevision": "f8d97e3beb05c863f482657b433c2f247a5f2e7a",
+  "cases": [
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "refreshed": "Join us for this teen-oriented book club focusing on manga! Read the first book in the series before the meetup and be ready to discuss the story, artwork, characters, themes and more. The first 5 registrants will receive their very own copy of the first book of the series to keep (you will be notified 1 week before we meet for book club) and you can pick up your copy at the Adult Reference desk (downstairs). This month we will be reading: Komi Can't Communicate. Available as a book and e-book (Libby).",
+      "reviewed": "Join us for this teen-oriented book club focusing on manga! Read the first book in the series before the meetup and be ready to discuss the story, artwork, characters, themes and more. The first 5 people to register each get a copy of the first book to keep. The library will notify them 1 week before the meeting. They can pick up their copies downstairs at the Adult Reference Desk. This month's book is Komi Can't Communicate, available in print and as an e-book through Libby.",
+      "events": [
+        {
+          "id": "sccl-6ab44b8a101eb7003f3277d4",
+          "title": "Teen Manga Book Club",
+          "url": "https://sccl.bibliocommons.com/events/6ab44b8a101eb7003f3277d4"
+        }
+      ],
+      "sourceText": "Join us for this teen-oriented book club focusing on manga! Read the first book in the series before the meetup and be ready to discuss the story, artwork, characters, themes and more. The first 5 registrants will receive their very own copy of the first book of the series to keep (you will be notified 1 week before we meet for book club) and you can pick up your copy at the Adult Reference desk (downstairs). This month we will be reading: Komi Can't Communicate Available as a: Book and e Book (Libby)"
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "blurb",
+      "refreshed": "Talk story, artwork, characters, and themes with fellow teens at this manga book club, after reading the series' first book beforehand.",
+      "reviewed": "Read the first book in the series before the meeting, then discuss its story, artwork, characters, and themes with other teens.",
+      "events": [
+        {
+          "id": "sccl-6ab44b8a101eb7003f3277d4",
+          "title": "Teen Manga Book Club",
+          "url": "https://sccl.bibliocommons.com/events/6ab44b8a101eb7003f3277d4"
+        }
+      ]
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "refreshed": "Do you have a sewing project but need the equipment and space? Are you interested in learning about the basics of a sewing machine? Open Sewing Studio is a space for both beginners looking to learn as well as experienced sewists looking for the time and space to work on their project. We will have sewing machines, table space, fabric scraps, and tools available for attendees. Bring your own projects and have fun! Note: Teens and adults only. Use of machines will be on a first-come, first-served basis due to limited supply. Our staff is only available to support very basic projects. Please keep in mind Open Sewing Studio is limited to 1.5 hours.",
+      "reviewed": "Do you have a sewing project but need the equipment and space? Want to learn how to use a sewing machine? Open Sewing Studio welcomes beginners and gives experienced sewists time and space to work on their projects. We will have sewing machines, table space, fabric scraps, and tools available for attendees. Bring your own projects and have fun! Note: Teens and adults only. Use of machines will be on a first-come, first-served basis due to limited supply. Our staff is only available to support very basic projects. Please keep in mind Open Sewing Studio is limited to 1.5 hours.",
+      "events": [
+        {
+          "id": "paloalto-6acefb46a85a2c00337f6201",
+          "title": "Open Sewing Studio",
+          "url": "https://paloalto.bibliocommons.com/events/6acefb46a85a2c00337f6201"
+        }
+      ]
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "blurb",
+      "refreshed": "Study for finals at Rinconada Library's extra teen study space, where the event description promises a place to focus and recharge.",
+      "reviewed": "Study for finals in the teen study space at Rinconada Library.",
+      "events": [
+        {
+          "id": "paloalto-6b0c72586c2ff6003a1165fe",
+          "title": "Locked in: Teen Finals Study Space!",
+          "url": "https://paloalto.bibliocommons.com/events/6b0c72586c2ff6003a1165fe"
+        }
+      ]
+    }
+  ],
+  "priorPhraseEdits": [
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "before": "The first 5 registrants will receive their very own copy of the first book of the series to keep (you will be notified 1 week before we meet for book club) and you can pick up your copy at the Adult Reference desk (downstairs).",
+      "after": "The first 5 people to register each get a copy of the first book to keep. The library will notify them 1 week before the meeting. They can pick up their copies downstairs at the Adult Reference Desk."
+    }
+  ]
+}
