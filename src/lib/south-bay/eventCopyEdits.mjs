@@ -324,6 +324,35 @@ const EDITS = {
     description: [
       SJPL_STORYTIME_SECOND_SESSION_EDIT,
       SJPL_COLLEGE_CAPACITY_EDIT,
+      [/#digitalskillbuildingpathways #dsb Digital Skills:? Free\./g, "Free."],
+      [
+        /Advanc(?:e|ed) registration required[;,] drop-ins not available\. Please call or stop by the Vineland Branch Library to book a (\d+)-minute session with our staff\. Only one (\d+)-minute appointment per day,? please\./g,
+        "Call or visit Vineland Branch Library in advance to book a $1-minute session with a staff member. Drop-ins are unavailable. Limit one $2-minute appointment per day.",
+      ],
+      [
+        "Seating for Storytime is available on a first-come, first-served basis. A limited number of tickets will be distributed at the Information Desk when the Library opens.",
+        "Seating is first come, first served. The library starts handing out a limited number of tickets at the information desk when the branch opens.",
+      ],
+      [
+        /A second Storytime will be provided at (\d{1,2}:\d{2} [ap]\.m\.),? if necessary\. This storytime is also first-come, first-served, with a limited (?:number|amount) of tickets available,? once the (\d{1,2}:\d{2} [ap]\.m\.) Storytime has reached capacity\./g,
+        "The library will hold a second storytime at $1 if needed. Once the $2 session fills, a limited number of tickets for the second session will be available on a first-come, first-served basis.",
+      ],
+      [
+        /Free, with limited capacity\. Tickets available at the desk (\d+) minutes before the program starts\. All individuals \(of any age\) attending need a ticket and must be present to receive their ticket\./g,
+        "Free, with limited capacity. Tickets are available at the desk $1 minutes before the program starts. Everyone attending, regardless of age, needs a ticket and must be present to get one.",
+      ],
+      [
+        "In this class, you will: Build an everyday English vocabulary; Understand basic grammar concepts; Read simple texts and write basic sentences; Gain confidence using English in daily life.",
+        "Build an everyday English vocabulary and learn basic grammar. Practice reading simple texts and writing basic sentences to gain confidence using English in daily life.",
+      ],
+      [
+        "En esta clase podrás: Desarrollar vocabulario en inglés para la vida diaria. Comprender conceptos básicos de gramática. Leer textos sencillos y escribir oraciones básicas. Ganar confianza para usar el inglés en situaciones cotidianas.",
+        "Aprende vocabulario en inglés para la vida diaria y conceptos básicos de gramática. Practica la lectura de textos sencillos y la escritura de oraciones básicas para usar el inglés con más confianza.",
+      ],
+      [
+        /¡Inscríbete ahora! ¡El cupo es limitado! Se requiere (?:y )?registración previa\./g,
+        "El cupo es limitado y se requiere inscripción previa.",
+      ],
       [
         "In this program, get personal assistance with basic college readiness and advice when preparing yourself to further your education.",
         "Get help preparing for college.",
@@ -914,6 +943,10 @@ const EDITS = {
       [/\b((?:September|October|November): [\d, ]+) (?=(?:October|November|December):)/g, "$1; "],
       [/\bNovember: (\d+),(\d+)/g, "November: $1, $2"],
       [/\b(December: [\d, ]+) (?=More information coming)/g, "$1. "],
+      [
+        /More information coming(?:\.{3}|…) More Details: Free! Space is limited [-–] tickets will be available at the desk (\d+) minutes in advance of the program\. All individuals attending must be present to receive their ticket\./g,
+        "Admission is free and space is limited. Tickets are available at the desk $1 minutes before the class. Everyone attending must be present to get a ticket.",
+      ],
       ["In this dual focused workshop a SJPL Works Business Librarian help you learn", "In this dual-focused workshop, an SJPL Works business librarian helps you learn"],
       ["Interviewing can be very high stress and nerve racking experience.", "Interviewing can be a very high-stress and nerve-racking experience."],
       [
@@ -2211,6 +2244,14 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Learn line dance steps in an indoor class led by volunteer instructor Audrey Chen, set to music.",
+        "Practice line dancing indoors to music with volunteer instructor Audrey Chen.",
+      ],
+      [
+        "Watch kids read one-on-one or in small groups with a librarian at Joyce Ellington Library.",
+        "Kids can join a librarian one-on-one or in a small group at Joyce Ellington Library. They can also practice reading aloud.",
+      ],
+      [
         "Grab provided coloring sheets and pencils and unwind in the Bascom Library lobby on Monday afternoons.",
         "Color in the Bascom Library lobby on Monday afternoons. The library provides coloring sheets and pencils.",
       ],
@@ -3498,6 +3539,13 @@ const EDITS = {
         "Study for finals at Rinconada Library's extra teen study space, where the event description promises a place to focus and recharge.",
         "Study for finals in the teen study space at Rinconada Library.",
       ],
+      ...[
+        "Study for finals at Rinconada Library's extra teen study space, a spot to focus and recharge with snacks on offer.",
+        "Settle in at Rinconada Library's teen finals study space to focus, recharge, and grab a snack while you prep.",
+        "Bring your finals prep to Rinconada Library's teen study space, set up for focusing and recharging, with snacks mentioned.",
+        "Get focused at Rinconada Library's teen finals study space, a place to recharge and study with snacks on hand.",
+        "Study alongside other teens at Rinconada Library's finals study space, with room to focus, recharge, and snack.",
+      ].map(before => [before, "Teens can study for finals and have a snack at Rinconada Library."]),
       ["Sing songs, rhymes, and movement activities in", "Sing songs and rhymes, and join movement activities in"],
       ["and join movement activities in", "and join in movement activities in"],
       ["Join friendly trivia competition run by", "Join a friendly trivia competition run by"],
@@ -3583,6 +3631,10 @@ const EDITS = {
       [/^(The Story of Christ's Birth:) [Ss]hort [Ff]ilm by the Chosen$/g, "$1 Short Film by The Chosen"],
     ],
     blurb: [
+      [
+        "Knit or crochet your own project alongside other adults at Friday morning Yarn Lab, with first-come tables and no instruction.",
+        "Adults can bring a knitting or crochet project to Yarn Lab on Friday morning. Tables are first come, first served. There's no formal instruction.",
+      ],
       [
         "Get one-on-one help from the city's Rent Stabilization Division, with housing resources and referrals for Mountain View tenants, in person or online.",
         "Mountain View tenants can get one-on-one help, housing resources, and referrals from the city's Rent Stabilization Division. Join in person or online.",

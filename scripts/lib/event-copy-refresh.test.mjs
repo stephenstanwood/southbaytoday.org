@@ -276,6 +276,26 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-11-29-bascom-coloring.json", import.meta.url))));
 const november29LibraryPickupFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-11-29-library-pickup-and-studios.json", import.meta.url)));
 audits.push(november29LibraryPickupFixture);
+const november29EveningLibraryFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-11-29-evening-library.json", import.meta.url)));
+audits.push(november29EveningLibraryFixture);
+
+test("library booking and ticket copy preserves revised timing and publisher scope", () => {
+  const reviseTiming = text => text.replaceAll("30-minute", "45-minute")
+    .replaceAll("30 minutes", "45 minutes")
+    .replaceAll("11:30 a.m.", "11:45 a.m.")
+    .replaceAll("11:00 a.m.", "11:15 a.m.");
+  const suffix = " For information, call (408) 555-0199 or email access@example.org.";
+  for (const row of november29EveningLibraryFixture.cases.filter(row =>
+    row.field === "description" && row.source === "San Jose Public Library"
+  )) {
+    const refreshed = polishDescription(reviseTiming(row.sourceText ?? row.refreshed)) + suffix;
+    const original = { source: row.source, title: row.events[0].title, description: refreshed };
+    const revised = polishReviewedEventCopy(original);
+    assert.deepEqual(revised, { ...original, description: reviseTiming(row.reviewed) + suffix });
+    const otherPublisher = { ...original, source: "Other Library" };
+    assert.deepEqual(polishReviewedEventCopy(otherPublisher), otherPublisher);
+  }
+});
 
 test("library copy repairs preserve revised contacts and publisher scope", () => {
   for (const row of november24LibraryFixture.cases) {
