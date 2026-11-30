@@ -1451,13 +1451,14 @@ test("the December 3 Candlelight listing points to paid music tickets and preser
   assert.equal(redirects.get("2026-12-03-fever-presents-candlelight-90s-unplugged"), "2026-12-03-candlelight-90s-unplugged");
 });
 
-test("the two December 4 Candlelight shows keep their own ticket link, time and access status", () => {
-  for (const [slug, ticketId, time] of [
-    ["candlelight-coldplay-imagine-dragons-2895", "262152", "6:30 PM"],
-    ["candlelight-the-best-of-joe-hisaishi-7754", "353164", "8:45 PM"],
+test("the December Candlelight shows keep their own ticket link, time and access status", () => {
+  for (const [date, slug, ticketId, time] of [
+    ["2026-12-04", "candlelight-coldplay-imagine-dragons-2895", "262152", "6:30 PM"],
+    ["2026-12-04", "candlelight-the-best-of-joe-hisaishi-7754", "353164", "8:45 PM"],
+    ["2026-12-05", "candlelight-christmas-carols-on-strings", "254574", "7:45 PM"],
   ]) {
     const listing = {
-      date: "2026-12-04", time, url: `https://events.sjsu.edu/event/${slug}`,
+      date, time, url: `https://events.sjsu.edu/event/${slug}`,
       category: "education", cost: null, registration: "closed",
     };
     const fixed = applyVerifiedEventFacts(listing);
@@ -1466,6 +1467,7 @@ test("the two December 4 Candlelight shows keep their own ticket link, time and 
     assert.equal(fixed.cost, "paid");
     assert.equal(fixed.category, "music");
     assert.equal(fixed.registration, "closed");
+    assert.match(fixed.attendanceNote, /Ages 8 and up/);
     assert.equal(applyVerifiedEventFacts({ ...listing, registration: undefined }).registration, "required");
     assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
     const otherDate = { ...listing, date: "2027-01-21" };
@@ -1481,15 +1483,20 @@ test("Calabazas game club exposes conflicting signup instructions without invent
     category: "education", registration: "required", registrationClosesBy: "2026-11-30T08:00:00.000Z",
     description: "Try games with your neighbors. No registration is required—just drop in and play!",
   };
-  const fixed = applyVerifiedEventFacts(listing);
-  assert.equal(fixed.category, "community");
-  assert.equal(fixed.registration, null);
-  assert.equal(fixed.registrationClosesBy, null);
-  assert.equal(fixed.attendanceStatus, "needs-confirmation");
-  assert.equal(fixed.description, "Try games with your neighbors.");
-  assert.match(fixed.attendanceNote, /Confirm with Calabazas Library/);
-  assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
-  const resolved = { ...listing, description: "Try games with your neighbors. Sign up to reserve a seat." };
+  for (const registration of ["required", "full", "closed"]) {
+    const fixed = applyVerifiedEventFacts({ ...listing, registration });
+    assert.equal(fixed.category, "community");
+    assert.equal(fixed.registration, null);
+    assert.equal(fixed.registrationClosesBy, null);
+    assert.equal(fixed.attendanceStatus, "needs-confirmation");
+    assert.equal(fixed.description, "Try games with your neighbors.");
+    assert.match(fixed.attendanceNote, /Confirm with Calabazas Library/);
+    assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+  }
+  const resolved = {
+    ...listing, registration: "closed",
+    description: "Try games with your neighbors. Sign up to reserve a seat.",
+  };
   assert.deepEqual(applyVerifiedEventFacts(resolved), resolved);
 });
 

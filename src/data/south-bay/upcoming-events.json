@@ -19539,11 +19539,11 @@
       "venue": "Calabazas Library",
       "address": "1230 S Blaney Ave San Jose",
       "city": "san-jose",
-      "registration": "closed",
-      "registrationClosesBy": "2026-11-30T08:00:00.000Z",
+      "registration": null,
+      "registrationClosesBy": null,
       "category": "community",
       "cost": "free",
-      "description": "Join us at the Calabazas Library on the first Tuesday of every month for our Game Club! Discover a wide variety of games, learn how to play something new, or bring along an old favorite to share. We offer two full hours of gameplay for maximum fun. No registration is required—just drop in and play!",
+      "description": "Join us at the Calabazas Library on the first Tuesday of every month for our Game Club! Discover a wide variety of games, learn how to play something new, or bring along an old favorite to share. We offer two full hours of gameplay for maximum fun.",
       "sourceAudiences": [
         "Adults, ages 18+",
         "Seniors, ages 65+"
@@ -19554,7 +19554,9 @@
       "audienceAge": "adult",
       "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/bb52969c733db11c94c936dde71ae3fb/adultgames.png",
       "blurb": "Try out new tabletop games or bring a favorite to share at Calabazas Library's monthly Game Club.",
-      "firstSeenAt": "2026-11-24T08:01:34.687Z"
+      "firstSeenAt": "2026-11-24T08:01:34.687Z",
+      "attendanceStatus": "needs-confirmation",
+      "attendanceNote": "The signup panel and description disagree about registration. Confirm with Calabazas Library before attending."
     },
     {
       "id": "sjpl-69f10f40fb87a3c2e2ac6f3e",
@@ -26229,17 +26231,19 @@
       "venue": "Hammer Theatre Center, Sobrato Auditorium",
       "address": "101 Paseo De San Antonio, San José, CA 95113",
       "city": "san-jose",
-      "category": "arts",
-      "cost": null,
+      "category": "music",
+      "cost": "paid",
       "description": "Candlelight presents a unique concert experience featuring a diverse range of musical genres in an intimate and captivating setting.",
-      "url": "https://events.sjsu.edu/event/candlelight-christmas-carols-on-strings",
+      "url": "https://feverup.com/m/254574",
       "source": "SJSU Events",
       "image": null,
       "kidFriendly": false,
       "audienceAge": "all",
       "photoRef": "places/ChIJxfWisLvMj4ARLNfwpDgtJyY/photos/AV-0GLeYnXwooDK3ebNSr2_PoAPS0bQwZi9DQf4azkd2EgTiXeMkq98dgGL14e5_ljOwv7R8AGEdQM7DdEkV50DScVjBrSNje5thwxRBEPy3NwW_ZdTn66JxN2KvuFD3C8I6--zM7Qto1NlSgNE0RFZLyJnIRjNQDHUKFYAucwjCfIrfXXz0Wz8itMeqRF41f4c2g9OHn4eRq8yMIl-HX7GJaUOJ6Zf3h-6iCz4v4NzxM61M2G4VEwy7iSJNNcYhoCiq_L5RWANWI9JC9asBzCY8atWcjsBGz1HCfesDmBqI18mNqV95axk4esBnTsN_dacxhA_DIG0IoOLh9s7-Uhgg1gDB-9ee6nPEtB_hgNHjat67L5cGz9hbwWntte3cgEuI06gULIqX-zkv5UrrAXeF2iR00G4",
       "blurb": "Hear Christmas carols performed on strings in the Sobrato Auditorium at Hammer Theatre Center, in a Candlelight concert of mixed musical styles.",
-      "firstSeenAt": "2026-11-30T09:51:36.507Z"
+      "firstSeenAt": "2026-11-30T09:51:36.507Z",
+      "registration": "required",
+      "attendanceNote": "Ages 8 and up. An adult must accompany guests under 16."
     },
     {
       "id": "los-altos-village-c483c9cf12983aa1",

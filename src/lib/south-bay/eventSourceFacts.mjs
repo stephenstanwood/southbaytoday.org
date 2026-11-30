@@ -636,16 +636,17 @@ const CORRECTIONS = [
     },
     appendAttendanceNote: "Ages 8 and up. An adult must accompany guests under 16.",
   },
-  // The promoter confirms both December 4 shows are ticketed concerts and
+  // The promoter confirms these December concerts are ticketed and
   // requires advance purchase. The Localist entries omit the ticket prices.
   ...[
-    ["candlelight-coldplay-imagine-dragons-2895", "262152", "6:30 PM"],
-    ["candlelight-the-best-of-joe-hisaishi-7754", "353164", "8:45 PM"],
-  ].map(([slug, ticketId, time]) => {
+    ["2026-12-04", "candlelight-coldplay-imagine-dragons-2895", "262152", "6:30 PM"],
+    ["2026-12-04", "candlelight-the-best-of-joe-hisaishi-7754", "353164", "8:45 PM"],
+    ["2026-12-05", "candlelight-christmas-carols-on-strings", "254574", "7:45 PM"],
+  ].map(([date, slug, ticketId, time]) => {
     const ticketUrl = `https://feverup.com/m/${ticketId}`;
     const calendarUrl = `https://events.sjsu.edu/event/${slug}`;
     return {
-      date: "2026-12-04",
+      date,
       matches: event => event.time === time && [calendarUrl, ticketUrl].includes(event.url),
       facts: { url: ticketUrl, category: "music", cost: "paid", registration: REGISTRATION_REQUIRED },
       appendAttendanceNote: "Ages 8 and up. An adult must accompany guests under 16.",
@@ -6662,12 +6663,12 @@ const CORRECTIONS = [
       attendanceNote: "Registration is not required. Optional signup provides an email reminder.",
     },
   },
-  // The library's signup panel marks registration required but the event
-  // description calls it a drop-in. Keep the caveat while both signals persist.
+  // The library's event description calls this a drop-in. The conflicting
+  // signup panel can advance from required to full or closed.
   {
     date: "2026-12-01",
     matches: event => /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/6abef32c377296003a4913be\/?$/.test(event.url || "")
-      && event.registration === REGISTRATION_REQUIRED
+      && [REGISTRATION_REQUIRED, REGISTRATION_FULL, REGISTRATION_CLOSED].includes(event.registration)
       && /\bNo registration is required\b/i.test(event.description || ""),
     facts: {
       category: "community",
