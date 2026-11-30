@@ -46,6 +46,10 @@ const SJPL_STORYTIME_SECOND_SESSION_EDIT = [
   "Seating for Storytime is available on a first-come, first-served basis. A limited number of tickets will be distributed at the Information Desk before Storytime. A second Storytime will be held if many families miss the first one.",
   "Seating is first come, first served. The library hands out a limited number of tickets at the information desk before storytime. If many families miss the first session, the library will hold a second one.",
 ];
+const SJPL_STORYTIME_OVERFLOW_EDIT = [
+  /A second Storytime will be provided at (\d{1,2}:\d{2} [ap]\.m\.),? if necessary\. This storytime is also first-come, first-served, with a limited (?:number|amount) of tickets available,? once the (\d{1,2}:\d{2} [ap]\.m\.) Storytime has reached capacity\./g,
+  "The library will hold a second storytime at $1 if needed. Once the $2 session fills, a limited number of tickets for the second session will be available on a first-come, first-served basis.",
+];
 const SJPL_COLLEGE_CAPACITY_EDIT = [
   "Space is limited to keep interactions more personalized for each individual.",
   "Space is limited so the volunteer can give each student individual attention.",
@@ -278,6 +282,7 @@ const EDITS = {
       SJPL_COMMUNITY_ROOM_SEATING_EDIT,
       SJPL_STORYTIME_TICKET_EDIT,
       SJPL_STORYTIME_SECOND_SESSION_EDIT,
+      SJPL_STORYTIME_OVERFLOW_EDIT,
       SJPL_COLLEGE_CAPACITY_EDIT,
       [
         /^· All participants will need a storytime ticket\. Tickets are limited and available at the Information Desk (\d+) minutes before the program\./g,
@@ -333,10 +338,7 @@ const EDITS = {
         "Seating for Storytime is available on a first-come, first-served basis. A limited number of tickets will be distributed at the Information Desk when the Library opens.",
         "Seating is first come, first served. The library starts handing out a limited number of tickets at the information desk when the branch opens.",
       ],
-      [
-        /A second Storytime will be provided at (\d{1,2}:\d{2} [ap]\.m\.),? if necessary\. This storytime is also first-come, first-served, with a limited (?:number|amount) of tickets available,? once the (\d{1,2}:\d{2} [ap]\.m\.) Storytime has reached capacity\./g,
-        "The library will hold a second storytime at $1 if needed. Once the $2 session fills, a limited number of tickets for the second session will be available on a first-come, first-served basis.",
-      ],
+      SJPL_STORYTIME_OVERFLOW_EDIT,
       [
         /Free, with limited capacity\. Tickets available at the desk (\d+) minutes before the program starts\. All individuals \(of any age\) attending need a ticket and must be present to receive their ticket\./g,
         "Free, with limited capacity. Tickets are available at the desk $1 minutes before the program starts. Everyone attending, regardless of age, needs a ticket and must be present to get one.",
