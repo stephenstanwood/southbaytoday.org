@@ -8225,7 +8225,7 @@ const CORRECTIONS = [
       && CAMBRIAN_EARLY_TICKETS.test(event.attendanceNote || ""),
     facts: { attendanceStatus: "needs-confirmation" },
     copyReplacements: [[CAMBRIAN_OPENING_TICKETS, ""], [CAMBRIAN_EARLY_TICKETS, ""]],
-    appendAttendanceNote: "The event description says ticket pickup starts when Cambrian Library opens. The signup instructions say pickup starts 30 minutes before storytime. Confirm the pickup time with the library.",
+    appendAttendanceNote: "Cambrian Library's event page gives two times for ticket pickup. Its description says pickup starts when the branch opens. Its signup instructions say 30 minutes before storytime. Confirm the pickup time with the library.",
   },
   // Stanford's exact event page lists free admission and the organizer's
   // linked registration page asks guests to sign up.

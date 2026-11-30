@@ -82,7 +82,11 @@ test("Cambrian's December 3 storytime qualifies the conflicting ticket pickup ti
     assert.equal(reviewed.cost, "free");
     assert.equal(requiresAttendanceConfirmation(reviewed), true);
     assert.equal(reviewed.description, `Seating is first come, first served. ${secondSession}`);
-    assert.match(reviewed.attendanceNote, /11:30 a\.m\..*Cambrian Library opens.*30 minutes before storytime.*Confirm the pickup time/);
+    assert.match(reviewed.attendanceNote, /11:30 a\.m\./);
+    assert.match(reviewed.attendanceNote, /Cambrian Library's event page gives two times for ticket pickup\./);
+    assert.match(reviewed.attendanceNote, /Its description says pickup starts when the branch opens\./);
+    assert.match(reviewed.attendanceNote, /Its signup instructions say 30 minutes before storytime\./);
+    assert.match(reviewed.attendanceNote, /Confirm the pickup time with the library\./);
     assert.doesNotMatch(reviewed.attendanceNote, /tickets will be distributed/);
     assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
   }
