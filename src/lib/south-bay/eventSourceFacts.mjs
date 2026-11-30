@@ -2021,7 +2021,7 @@ const CORRECTIONS = [
   {
     dateFrom: "2026-11-17", dateThrough: "2026-11-19",
     matches: event => event.source === "San Jose Public Library" && event.venue === "Almaden Library"
-      && event.title === "Digital Skills: One-On-One Tech Help for Seniors"
+      && /^Digital Skills: One-[Oo]n-One Tech Help for Seniors$/.test(event.title || "")
       && /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/69f10f4bfb87a3c2e2ac6fe[cde]\/?$/.test(event.url || ""),
     copyReplacements: ALMADEN_TECH_HELP_COPY,
   },

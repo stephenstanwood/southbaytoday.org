@@ -243,6 +243,7 @@ const EDITS = {
   "San Jose Public Library": {
     title: [
       [/^Digital Skills: One-On-One Help$/g, "Digital Skills: One-on-One Help"],
+      [/^Digital Skills: One-On-One Tech Help for Seniors$/g, "Digital Skills: One-on-One Tech Help for Seniors"],
       [/^Asistencia para Búsqueda de Trabajo$/g, "Asistencia para la búsqueda de trabajo"],
       [/^ESL Class for beginners(?= \(Level )/g, "ESL Class for Beginners"],
       [/^Sounds of South Asia: an Exhibit$/gi, "Sounds of South Asia: An Exhibit"],
@@ -2319,6 +2320,24 @@ const EDITS = {
       ],
       ["learn about Hannukah and dreidels", "learn about Hanukkah and dreidels"],
       [
+        "Join us at the Rose Garden Branch Library to kick off the Winter Reading Program!",
+        "Kick off the Winter Reading Program at the Rose Garden Branch Library.",
+      ],
+      [
+        "This program is generously sponsored by the Friends of the Rose Garden Branch Library. #sjplsantavisit",
+        "The Friends of the Rose Garden Branch Library sponsor this program.",
+      ],
+      [
+        "Get started with Swift, the language used to create apps and programs for iOS and macOS. " +
+          "The program is self-paced and will introduce the language and get participants started with the Swift Playgrounds app. " +
+          "The library provides a limited number of iPads, so registration is required. Walk-ins are welcome if space is available when the program starts. " +
+          "Who Can Join: Perfect for 5-10-year-olds who can read and follow written instructions! " +
+          "The class introduces participants to the basics of programming. Free. Registration is required.",
+        "Learn the basics of Swift, the programming language used to create apps and programs for iOS and macOS. " +
+          "Work at your own pace in the Swift Playgrounds app. The class is designed for children ages 5–10 who can read and follow written instructions. " +
+          "Free. The library has a limited number of iPads, so registration is required. Walk-ins are welcome if space is available when the program starts.",
+      ],
+      [
         /After Storytime concludes, families are invited to Stay & Play[.!]/g,
         "After storytime, families are invited to Stay & Play.",
       ],
@@ -2590,6 +2609,12 @@ const EDITS = {
   },
   "Kepler's Books": {
     description: [
+      [
+        "Yongey Mingyur Rinpoche, world-renowned meditation teacher and founder of the Tergar Mandala of organizations, " +
+          "joins us with A World of Difference, his practical, foundational guide to finding peace and freedom in a world of chaos.",
+        "Yongey Mingyur Rinpoche, a world-renowned meditation teacher and founder of the Tergar Mandala of organizations, " +
+          "discusses A World of Difference, his practical, foundational guide to finding peace and freedom amid chaos.",
+      ],
       [
         "Kepler's is bringing Paulina Borsook to our stage along with Nerd Reich author and podcaster Gil Durán - a long-time champion of her work - in conversation with moderator Angie Coiro.",
         "Paulina Borsook joins Nerd Reich author and podcaster Gil Durán, a longtime champion of her work, for a conversation moderated by Angie Coiro at Kepler's.",

@@ -284,6 +284,7 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-11-30-library-titles.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-11-30-morning-library.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-11-30-library-help-and-storytime.json", import.meta.url))));
+audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-11-30-santa-swift-and-book-talk.json", import.meta.url))));
 
 test("library booking and ticket copy preserves revised timing and publisher scope", () => {
   const reviseTiming = text => text.replaceAll("30-minute", "45-minute")
@@ -610,9 +611,12 @@ test("Almaden's source facts and copy survive description normalization", () => 
     row => row.beforeFacts && row.events[0].id === "sjpl-69f10f4bfb87a3c2e2ac6fec",
   );
   for (const event of events) {
-    const verified = applyVerifiedEventFacts({ ...event, description: polishDescription(beforeFacts) });
+    const description = polishDescription(beforeFacts);
+    const verified = applyVerifiedEventFacts({ ...event, description });
+    const title = latestReviewedTitle(verified.title, verified.source);
     assert.equal(verified.description, refreshed);
-    assert.deepEqual(polishReviewedEventCopy(verified), { ...verified, description: reviewed });
+    assert.deepEqual(applyVerifiedEventFacts({ ...event, title, description }), { ...verified, title });
+    assert.deepEqual(polishReviewedEventCopy(verified), { ...verified, title, description: reviewed });
     assert.equal(verified.registration, event.registration);
   }
 });
@@ -630,6 +634,7 @@ test("Almaden appointment copy states the requirement once and keeps the confirm
   const sourceDescription = serviceList.beforeFacts.replace(/By appointment only\. .*$/, sourceNotice);
   const expected = {
     ...event,
+    title: latestReviewedTitle(event.title, event.source),
     description: listing.reviewed
       .replace("offers 30-minute tech help appointments", "offers one-on-one tech help by appointment")
       .replace(" Appointments are required. Each person can book one appointment per week.", ""),
