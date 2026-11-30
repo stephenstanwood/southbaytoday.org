@@ -282,6 +282,7 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-11-29-night-refresh.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-11-30-opera-scenes.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-11-30-library-titles.json", import.meta.url))));
+audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-11-30-morning-library.json", import.meta.url))));
 
 test("library booking and ticket copy preserves revised timing and publisher scope", () => {
   const reviseTiming = text => text.replaceAll("30-minute", "45-minute")
@@ -293,7 +294,9 @@ test("library booking and ticket copy preserves revised timing and publisher sco
     row.field === "description" && row.source === "San Jose Public Library"
   )) {
     const refreshed = polishDescription(reviseTiming(row.sourceText ?? row.refreshed)) + suffix;
-    const original = { source: row.source, title: row.events[0].title, description: refreshed };
+    const original = {
+      source: row.source, title: latestReviewedTitle(row.events[0].title, row.source), description: refreshed,
+    };
     const revised = polishReviewedEventCopy(original);
     assert.deepEqual(revised, { ...original, description: reviseTiming(row.reviewed) + suffix });
     const otherPublisher = { ...original, source: "Other Library" };
@@ -541,6 +544,8 @@ const reviewedCases = audits.flatMap((audit, auditIndex) => audit.cases.map(row 
 }));
 const latestReviewedCopy = row => reviewedCases.find(candidate => candidate.source === row.source
   && candidate.field === row.field && candidate.refreshed === row.refreshed).reviewed;
+const latestReviewedTitle = (title, source) => reviewedCases.find(candidate => candidate.field === "title"
+  && candidate.source === source && candidate.refreshed === title)?.reviewed ?? title;
 const numbers = (text) => text.match(/\d+/g);
 const identifiers = (text) => (text.match(/https?:\/\/[^\s]+|\b[\w.%+-]+@[\w.-]+\.[a-z]{2,}/gi) || [])
   .map(value => value.replace(/[.,;!?]+$/, ""));
@@ -661,7 +666,8 @@ test("November 16 library copy repairs preserve revised facts, conditions and pu
     .replaceAll("(408) 350-3239", "(650) 555-0123");
   for (const row of november16EveningFixture.cases) {
     const original = {
-      ...row.events[0], source: row.source, [row.field]: revise(row.refreshed) + " Tickets $45. Register at https://example.org/updated.",
+      ...row.events[0], source: row.source, title: latestReviewedTitle(row.events[0].title, row.source),
+      [row.field]: revise(row.refreshed) + " Tickets $45. Register at https://example.org/updated.",
       date: "2027-01-20", time: "11:45 AM", endTime: "1:15 PM", registration: "required",
       venue: "Updated Venue", address: "500 Updated Avenue", city: "san-jose", category: "education",
       cost: "paid", costNote: "$45",
@@ -1727,9 +1733,7 @@ for (const row of reviewedCases) {
       // Replay each field with its other copy already reviewed. Historical
       // description/blurb evidence keeps the old title; the title's own case
       // separately replays that original spelling from source.
-      const reviewedTitle = reviewedCases.find(candidate => candidate.field === "title"
-        && candidate.source === row.source && candidate.refreshed === occurrence.title)?.reviewed
-        ?? occurrence.title;
+      const reviewedTitle = latestReviewedTitle(occurrence.title, row.source);
       // A later edit can link to the prior reviewed text and still replay
       // the organizer's original spelling and punctuation through ingestion.
       const sourceText = row.sourceText ?? row.refreshed;

@@ -242,6 +242,7 @@ const EDITS = {
   },
   "San Jose Public Library": {
     title: [
+      [/^ESL Class for beginners(?= \(Level )/g, "ESL Class for Beginners"],
       [/^Sounds of South Asia: an Exhibit$/gi, "Sounds of South Asia: An Exhibit"],
       [/^Santa Storytime and craft$/gi, "Santa Storytime and Craft"],
       [/^Wacky Wednesdays: Train craft$/gi, "Wacky Wednesdays: Train Craft"],
@@ -361,6 +362,10 @@ const EDITS = {
       [
         /¡Inscríbete ahora! ¡El cupo es limitado! Se requiere (?:y )?registración previa\./g,
         "El cupo es limitado y se requiere inscripción previa.",
+      ],
+      [
+        "¡Inscríbete ahora! ¡El cupo es limitado! Se requiere una evaluación y registración previa.",
+        "El cupo es limitado. Se requieren una evaluación y una inscripción previas.",
       ],
       [
         "In this program, get personal assistance with basic college readiness and advice when preparing yourself to further your education.",
@@ -553,6 +558,22 @@ const EDITS = {
       ],
       ["Best for children ages 0-8 with their caregivers; all families welcome!", "This program is best for children ages 0–8 and their caregivers. All families are welcome."],
       ["This program is geared for children of all ages and their parents/caregivers! After Storytime concludes, we invite you to Stay & Play!", "After storytime, families are invited to Stay & Play."],
+      [
+        /Due to limited capacity, please get a ticket at the Information Desk up to (\d+) minutes prior to storytime\./g,
+        "Due to limited capacity, pick up a ticket at the information desk up to $1 minutes before storytime.",
+      ],
+      [
+        /Lapsit Storytime - (\d{1,2}(?::\d{2})? to \d{1,2}:\d{2} a\.m\.) Stay & Play - /g,
+        "Lapsit Storytime runs from $1 Stay & Play runs from ",
+      ],
+      [
+        /Baby Lapsit Storytime: (\d{1,2}:\d{2}) - (\d{1,2}:\d{2}) am; Stay & Play: (\d{1,2}:\d{2}) am - (\d{1,2}:\d{2}) pm\./g,
+        "Baby Lapsit Storytime runs from $1 to $2 a.m. Stay & Play runs from $3 a.m. to $4 p.m.",
+      ],
+      [
+        /Some special toys and the [Ss]torytime librarian will join in the fun, giving babies and parents time to connect\./g,
+        "Special toys will be available, and the storytime librarian will join in, giving babies and parents time to connect.",
+      ],
       ["Storytime: 4:00-4:30 PM; Stay & Play: 4:30 PM-5:00 PM.", "Storytime runs from 4:00 to 4:30 PM. Stay & Play runs from 4:30 to 5:00 PM."],
       [
         /This program is geared for children (\d+) to (\d+) years of age and their parents\/caregivers, but all children are welcome[.!](?=\s|$)/g,
@@ -582,6 +603,12 @@ const EDITS = {
         "To learn more about Poponta, please visit: https://ja-jp.facebook.com/popontanokai/ Free, with limited capacity.",
         "Visit https://ja-jp.facebook.com/popontanokai/ to learn more about Poponta. Admission is free, and capacity is limited.",
       ],
+      [
+        "Preschool-age children and their parents/caregivers are invited to the West Valley Branch Library",
+        "Preschool-age children and their parents or caregivers are invited to the West Valley Branch Library",
+      ],
+      ["and movement activities all in the Japanese language.", "and movement activities, all in Japanese."],
+      ["Poponta is comprised of a group of volunteers", "Poponta is a group of volunteers"],
       // HICAP booking hours are source facts; repair only the range connector.
       [/\b(between (?:[1-9]|1[0-2])(?::[0-5]\d)? [AP]M)\s*[-–]\s*((?:[1-9]|1[0-2])(?::[0-5]\d)? [AP]M)(?= to set up a free one-on-one counseling appointment\b)/g, "$1 and $2"],
       ["Se requiere y registración previa.", "Se requiere registración previa."],
@@ -1337,6 +1364,45 @@ const EDITS = {
           "ELL Conversation Club is for advanced learners who want to practice speaking and listening and learn about American culture and idioms (approximately levels 3–4).",
           "ELL Writing Club is for learners from high beginner through advanced who want to practice writing (approximately levels 2–4).",
         ].join(" "),
+      ],
+      [
+        "Participants will have the opportunity to learn & develop their speaking, listening, reading and writing skills.",
+        "Participants can build their speaking, listening, reading, and writing skills.",
+      ],
+      [
+        "Participants will have the opportunity to practice & develop their speaking and listening skills as well as learn about American culture and common phrases/idioms.",
+        "Participants can build their speaking and listening skills and learn about American culture, common phrases, and idioms.",
+      ],
+      [
+        "Vineland's English Learning series: ELL Beginning English: The Basics - A beginner program for learners with limited English skills",
+        "Vineland's English Learning series includes these programs. ELL Beginning English: The Basics is for beginners with limited English skills",
+      ],
+      [
+        "; ELL Intermediate English: Grammar and Vocabulary Club - An intermediate program for learners that know some English but want to learn more complex English",
+        ". ELL Intermediate English: Grammar and Vocabulary Club is for intermediate learners who know some English and want to develop more advanced skills",
+      ],
+      [
+        "; ELL Advanced English: Conversation Club - An advanced program for learners to practice speaking and listening while also learning about American culture and idioms",
+        ". ELL Advanced English: Conversation Club is for advanced learners who want to practice speaking and listening and learn about American culture and idioms",
+      ],
+      [
+        "; ELL Writing Club: A program where English learners at levels from high beginner to advanced can learn and practice their English writing skills",
+        ". ELL Writing Club helps learners from high beginner through advanced develop and practice their English writing skills",
+      ],
+      [
+        "; ELL Reading & Speaking: A program where English learners at levels from high beginner to advanced can read aloud and practice their pronunciation",
+        ". ELL Reading & Speaking gives learners from high beginner through advanced a chance to read aloud and practice pronunciation",
+      ],
+      [/; approximately levels (\d+)-(\d+)(?=[.;])/g, " (approximately levels $1–$2)"],
+      [
+        "You'll learn: how to start the game; what the tiles mean; the rules of the game and how to win; and how to create sets and play.",
+        "You'll learn how to start the game, what the tiles mean, and how to create sets. You'll also learn the rules, including how to play and win.",
+      ],
+      [
+        "Free. Placement test and registration required. Learn basic reading, writing, speaking, & listening skills with your library for free! " +
+          "This class meets in person at the Seven Trees Branch Library and is led by a certified English instructor in collaboration with Overfelt Adult Education Center at no cost.",
+        "The class is free. A placement test and registration are required. Learn basic reading, writing, speaking, and listening skills. " +
+          "A certified English instructor leads the class in person at Seven Trees Branch Library in collaboration with Overfelt Adult Education Center.",
       ],
       ["Young writers, 2nd Grade to 5th Grade (ages 7-11) are invited", "Young writers in 2nd through 5th grade (ages 7-11) are invited"],
       [/generously sponsored by the Pearl Avenue Friends of the Library$/g, "generously sponsored by the Pearl Avenue Friends of the Library."],
@@ -2671,6 +2737,7 @@ const EDITS = {
   },
   "Santa Clara County Library": {
     title: [
+      [/^Winter Origami for School Age Kids$/g, "Winter Origami for School-Age Kids"],
       [/^Crafter Dark: DIY eco[ -]friendly wrapping paper$/gi, "Crafter Dark: DIY Eco-Friendly Wrapping Paper"],
       [/^Hand Embroidered Cards$/g, "Hand-Embroidered Cards"],
       [/^Lego Club$/g, "LEGO Club"],
@@ -3142,6 +3209,10 @@ const EDITS = {
       ["For children 3rd grade to 8th grade.", "For children in 3rd through 8th grade."],
       ["This program is for children from grades K-8.", "This program is for children in grades K-8."],
       ["No registration required, just come and learn to fold origami!", "No registration required; just come and learn to fold origami!"],
+      [
+        /Please join us as we learn (\d+) origami projects! Each project will be demonstrated step-by-step\. Origami paper is provided\. No registration required; just come and learn to fold origami!/g,
+        "Learn $1 origami projects with step-by-step demonstrations. Origami paper is provided. No registration is required.",
+      ],
       ["children currently in grades Kindergarten through 8th grade.", "children currently in kindergarten through 8th grade."],
       ["Parents and caregivers are welcome to join and help your child (children).", "Parents and caregivers are welcome to join and help their children."],
       ["Space debris, artificial spacecraft and objects that have ceased functioning, are accumulating", "Space debris—artificial spacecraft and objects that have ceased functioning—is accumulating"],
