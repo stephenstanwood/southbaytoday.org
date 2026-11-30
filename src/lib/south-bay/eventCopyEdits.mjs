@@ -242,6 +242,7 @@ const EDITS = {
   },
   "San Jose Public Library": {
     title: [
+      [/^Sounds of South Asia: an Exhibit$/gi, "Sounds of South Asia: An Exhibit"],
       [/^Santa Storytime and craft$/gi, "Santa Storytime and Craft"],
       [/^Wacky Wednesdays: Train craft$/gi, "Wacky Wednesdays: Train Craft"],
       [/^Pok[eé]mon TCG \(Trading Card Game\)$/gi, "Pokémon TCG (Trading Card Game)"],
@@ -3292,6 +3293,7 @@ const EDITS = {
   },
   "Palo Alto City Library": {
     title: [
+      [/^Documentary: UNAFF presents the Panama Deception$/gi, "Documentary: UNAFF presents The Panama Deception"],
       [/^Documentary Screening-Zora Neale Hurston: Claiming Space$/g, "Documentary Screening – Zora Neale Hurston: Claiming a Space"],
     ],
     description: [
