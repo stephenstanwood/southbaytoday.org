@@ -162,6 +162,14 @@ function gambleGardenAdmissionFacts(event, cost, costNote) {
 // Only the first matching correction applies. Extend an existing occurrence's
 // rule when revisiting it so newer metadata cannot mask its earlier copy repair.
 const CORRECTIONS = [
+  // The library closes advance registration separately from its walk-in
+  // option. Keep the provider's registration state and show both to readers.
+  {
+    date: "2026-12-01",
+    url: "https://sjpl.bibliocommons.com/events/68dc40fdbcdffd0b64997e42",
+    aliasUrls: ["https://sjpl.bibliocommons.com/v2/events/68dc40fdbcdffd0b64997e42"],
+    appendAttendanceNote: "Meet in the first-floor community room. Walk-ins may join when the class starts if space is available.",
+  },
   // Stanford's event page and linked RSVP agree on the room. The host
   // requests an RSVP without stating that it is a condition of entry.
   {

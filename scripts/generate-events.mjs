@@ -73,6 +73,7 @@ import {
 import { stripHtml } from "./lib/event-html.mjs";
 import { paloAltoPlayersTicketSource, paloAltoPlayersOccurrence } from "./lib/palo-alto-players-events.mjs";
 import { fetchMhpItems, MHP_CALENDAR_URL } from "./lib/mexican-heritage-plaza-events.mjs";
+import { audienceLabelsInviteKids, classifyAudienceAge } from "../src/lib/south-bay/audienceAge.mjs";
 import { applyVerifiedEventFacts, isVerifiedExhibitReopening } from "../src/lib/south-bay/eventSourceFacts.mjs";
 import { normalizeAbsoluteHttpUrl } from "../src/lib/south-bay/httpUrl.mjs";
 import { isTitleOnlyDescription } from "../src/lib/south-bay/eventCopyEdits.mjs";
@@ -3749,6 +3750,9 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
   if (isBookstoreVenue) return "arts";
   // Seven Trees Library's Board Game Zone is open play for all ages.
   if (/\blibrary\b/.test(venueLower) && /^board game zone$/.test(titleLower.trim())) return "family";
+  // Library LEGO clubs can list a grade range without saying "kids" in the copy.
+  if (/\blibrary\b/.test(venueLower) && /^lego club$/.test(titleLower.trim())
+      && audienceLabelsInviteKids(sourceAudiences)) return "family";
   // Santa Teresa Library lists this as an open gathering for games and crafts.
   if (/\blibrary\b/.test(venueLower) && /^community game (?:&|and) craft day$/.test(titleLower.trim())) return "community";
   // Calabazas calls this a drop-in game club. Learning a game is optional.
@@ -12045,7 +12049,6 @@ async function main() {
   // events from adult plans (e.g. "Kids Knitting") and 21+/drag/tasting
   // events from kids plans. Bias is conservative — default is "all" unless
   // the signal is strong.
-  const { audienceLabelsInviteKids, classifyAudienceAge } = await import("../src/lib/south-bay/audienceAge.mjs");
   const audienceCounts = { kids: 0, adult: 0, all: 0 };
   for (const e of collapsedEvents) {
     Object.assign(e, applyVerifiedEventFacts(e));

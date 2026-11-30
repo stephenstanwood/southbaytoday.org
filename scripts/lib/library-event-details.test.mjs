@@ -81,6 +81,13 @@ test("the library's open game and craft gathering is a community event", async (
   assert.equal(inferCategory("Community Game & Craft Day", "Learn a new game, work on a craft, and meet fellow hobbyists.", "", "Santa Teresa Library"), "community");
 });
 
+test("a library LEGO Club with grade-school audience labels is a family event", async () => {
+  const { inferCategory } = await import("../generate-events.mjs");
+  const description = "Students in kindergarten through 8th grade can build with LEGO bricks. Space is limited.";
+  assert.equal(inferCategory("LEGO Club", description, "", "Cupertino Library", ["Kids: Grades K-8"]), "family");
+  assert.equal(inferCategory("LEGO Club", "Build with LEGO bricks.", "", "Cupertino Library", ["Adults"]), "community");
+});
+
 const capturedLosGatosLibrary = {
   name: "Los Gatos Library", city: "los-gatos", urls: ["https://library.example.test/calendar"],
   address: "100 Villa Ave, Los Gatos, CA 95030", onsiteLocations: [],

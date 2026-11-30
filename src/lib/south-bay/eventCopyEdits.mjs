@@ -2334,7 +2334,7 @@ const EDITS = {
           "Who Can Join: Perfect for 5-10-year-olds who can read and follow written instructions! " +
           "The class introduces participants to the basics of programming. Free. Registration is required.",
         "Learn the basics of Swift, the programming language used to create apps and programs for iOS and macOS. " +
-          "Work at your own pace in the Swift Playgrounds app. The class is designed for children ages 5–10 who can read and follow written instructions. " +
+          "Work at your own pace in the Swift Playground app. The class is designed for children ages 5–10 who can read and follow written instructions. " +
           "Free. The library has a limited number of iPads, so registration is required. Walk-ins are welcome if space is available when the program starts.",
       ],
       [
@@ -2460,6 +2460,10 @@ const EDITS = {
       [
         "Bring your pre-walking baby to listen to stories and rhymes built for little ones.",
         "Bring your pre-walking baby for stories and rhymes.",
+      ],
+      [
+        "Learn the basics of Swift, the language for iOS and macOS apps, working at your own pace in the Swift Playgrounds app.",
+        "Learn the basics of Swift, the language for iOS and macOS apps, working at your own pace in the Swift Playground app.",
       ],
       [
         "Join a literary discussion with fellow readers in the library Community Room, where newcomers are welcome at the Willow Glen Library Book Club.",

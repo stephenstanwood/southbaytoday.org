@@ -18,6 +18,23 @@ import { isEventPublishable } from "./eventOccurrence.mjs";
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("Cambrian's December 1 coding class retains its online cutoff and walk-in instructions", () => {
+  const listing = {
+    date: "2026-12-01",
+    url: "https://sjpl.bibliocommons.com/v2/events/68dc40fdbcdffd0b64997e42",
+    registration: "closed",
+    registrationClosesBy: "2026-11-30T08:00:00.000Z",
+  };
+  const reviewed = applyVerifiedEventFacts(listing);
+  assert.deepEqual(reviewed, {
+    ...listing,
+    attendanceNote: "Meet in the first-floor community room. Walk-ins may join when the class starts if space is available.",
+  });
+  assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+  const otherDate = { ...listing, date: "2026-12-02" };
+  assert.deepEqual(applyVerifiedEventFacts(otherDate), otherDate);
+});
+
 test("the Stanford lecture keeps the published room and requested RSVP", () => {
   const listing = {
     date: "2026-12-01", time: "12:00 PM",
