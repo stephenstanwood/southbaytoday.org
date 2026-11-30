@@ -162,6 +162,13 @@ function gambleGardenAdmissionFacts(event, cost, costNote) {
 // Only the first matching correction applies. Extend an existing occurrence's
 // rule when revisiting it so newer metadata cannot mask its earlier copy repair.
 const CORRECTIONS = [
+  // Santa Clara's dated calendar explicitly includes activities for children.
+  {
+    date: "2026-12-04",
+    url: "https://www.santaclaraca.gov/our-city/departments-g-z/parks-recreation/special-events/holiday-tree-lighting",
+    aliasUrls: ["https://www.santaclaraca.gov/Home/Components/Calendar/Event/111149/3371?curm=12&cury=2026"],
+    facts: { kidFriendly: true },
+  },
   // The library closes advance registration separately from its walk-in
   // option. Keep the provider's registration state and show both to readers.
   {
@@ -950,6 +957,13 @@ const CORRECTIONS = [
   // The dated ticket pages confirm paid admission. The organizer's concert
   // pages identify the theatre and distinguish artist bios from the program.
   ...[
+    {
+      date: "2026-12-03", title: "Top of the World - A Carpenters Tribute",
+      url: "https://my.montalvoarts.org/3110/3154",
+      programUrl: "https://montalvoarts.org/experience/carriage-house-concerts/top-of-the-world/",
+      description: "Singer Debbie Taylor and her touring band perform the Carpenters' pop songs.",
+      blurb: "Hear Debbie Taylor and her band play the Carpenters' hits at the Carriage House Theatre.",
+    },
     {
       date: "2026-12-10", title: "Irish Christmas in America",
       url: "https://my.montalvoarts.org/3113/3157",

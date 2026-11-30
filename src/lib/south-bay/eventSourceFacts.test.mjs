@@ -1076,6 +1076,33 @@ test("the Christmas Carol opening follows the producer's dated sold-out performa
   assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
 });
 
+test("the Carpenters tribute uses its verified concert category and theatre", () => {
+  const event = {
+    date: "2026-12-03", time: "7:30 PM", title: "Top of the World - A Carpenters Tribute",
+    url: "https://my.montalvoarts.org/3110/3154",
+    venue: "Montalvo Arts Center", category: "arts", cost: "paid",
+  };
+  const fixed = applyVerifiedEventFacts(event);
+  assert.equal(fixed.category, "music");
+  assert.equal(fixed.venue, "Carriage House Theatre");
+  assert.equal(fixed.title, event.title);
+  assert.equal(fixed.time, event.time);
+  assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+  const otherDate = { ...event, date: "2026-12-10" };
+  assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
+});
+
+test("the Santa Clara tree lighting appears in the Kids filter with its community category", () => {
+  const event = {
+    date: "2026-12-04", title: "Annual Holiday Tree Lighting", venue: "Central Park",
+    url: "https://www.santaclaraca.gov/our-city/departments-g-z/parks-recreation/special-events/holiday-tree-lighting",
+    category: "community", kidFriendly: false,
+  };
+  assert.deepEqual(applyVerifiedEventFacts(event), { ...event, kidFriendly: true });
+  const otherDate = { ...event, date: "2027-12-03" };
+  assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
+});
+
 test("ICA exhibits show regular gallery hours without changing run dates or timed programs", () => {
   const exhibit = {
     date: "2027-01-15", startDate: "2027-01-15", endDate: "2027-08-22",
