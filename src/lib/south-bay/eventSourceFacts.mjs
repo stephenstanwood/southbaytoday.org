@@ -1941,16 +1941,27 @@ const CORRECTIONS = [
       cost: "free",
     },
   })),
-  // The campus calendar omits the home venue. Athletics gives the December 2
-  // matchup, start time, and facility, and its facility page gives the address.
+  // Athletics confirms the venue and ticket sales online and at the box office.
   // https://sjsuspartans.com/boxscore/9080
   // https://sjsuspartans.com/facilities/provident-credit-union-event-center
+  // https://sjsuspartans.com/news/2026/11/27/spartans-travel-to-moraga-for-saturday-game
   {
     date: "2026-12-02",
     matches: event => event.source === "SJSU Events" && event.city === "san-jose" && !event.virtual
-      && event.time === "7:00 PM" && !event.venue && !event.address
+      && event.time === "7:00 PM"
       && event.url === "https://events.sjsu.edu/event/womens-basketball-san-jose-state-vs-pepperdine",
-    facts: { venue: "Provident Credit Union Event Center", address: "290 S. 7th St., San Jose, CA 95112" },
+    facts: event => {
+      const facts = {};
+      if (!event.venue && !event.address) {
+        facts.venue = "Provident Credit Union Event Center";
+        facts.address = "290 S. 7th St., San Jose, CA 95112";
+      }
+      if (!event.cost && !event.costNote) facts.cost = "paid";
+      if (facts.cost && !event.attendanceNote && !event.registration) {
+        facts.attendanceNote = "Buy tickets online through SJSU Athletics or at the arena box office on game day.";
+      }
+      return facts;
+    },
   },
   // The athletics schedule identifies both UNLV matches at Spartan Gym.
   // This rule is for the Thursday 3 PM listing in the campus calendar.

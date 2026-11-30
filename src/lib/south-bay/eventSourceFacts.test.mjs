@@ -6988,7 +6988,7 @@ test("dated SJSU home-game details fill sparse calendar rows", () => {
     ["2026-11-18", "11:00 AM", "womens-basketball-san-jose-state-vs-california-baptist", "Provident Credit Union Event Center", "free"],
     ["2026-11-21", "11:00 AM", "womens-basketball-san-jose-state-vs-long-beach-state", "Provident Credit Union Event Center", "free"],
     ["2026-11-19", "3:00 PM", "womens-volleyball-san-jose-state-vs-unlv-7924", "Spartan Gym", null],
-    ["2026-12-02", "7:00 PM", "womens-basketball-san-jose-state-vs-pepperdine", "Provident Credit Union Event Center", null],
+    ["2026-12-02", "7:00 PM", "womens-basketball-san-jose-state-vs-pepperdine", "Provident Credit Union Event Center", "paid"],
   ];
   for (const [date, time, slug, venue, cost] of rows) {
     const raw = {
@@ -7003,6 +7003,16 @@ test("dated SJSU home-game details fill sparse calendar rows", () => {
 
     const revised = { ...raw, venue: "New venue", address: "New address", cost: "paid" };
     assert.deepEqual(applyVerifiedEventFacts(revised), revised);
+
+    if (slug.endsWith("-pepperdine")) {
+      const retained = { ...raw, venue: corrected.venue, address: corrected.address };
+      assert.equal(applyVerifiedEventFacts(retained).cost, "paid");
+      assert.match(applyVerifiedEventFacts(retained).attendanceNote, /SJSU Athletics or at the arena box office/);
+      const freeAdmission = { ...retained, cost: "free", attendanceNote: "Free community day." };
+      assert.deepEqual(applyVerifiedEventFacts(freeAdmission), freeAdmission);
+      const soldOut = { ...retained, registration: "full", attendanceNote: "Sold out." };
+      assert.deepEqual(applyVerifiedEventFacts(soldOut), { ...soldOut, cost: "paid" });
+    }
   }
 });
 
