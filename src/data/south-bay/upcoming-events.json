@@ -3466,9 +3466,9 @@
       "date": "2026-12-14",
       "displayDate": "Mon, Dec 14",
       "time": "4:30 PM",
-      "endTime": "6:00 PM",
-      "venue": "Santana Row",
-      "address": "377 Santana Row, San Jose, CA 95128",
+      "endTime": null,
+      "venue": "Park Valencia, Santana Row",
+      "address": "3055 Olin Avenue, San Jose, CA 95128",
       "city": "san-jose",
       "category": "community",
       "cost": null,
@@ -12220,9 +12220,9 @@
       "time": "2:00 PM",
       "endTime": "5:00 PM",
       "venue": "Cupertino Library",
-      "address": "",
+      "address": "10800 Torre Avenue, Cupertino, CA 95014",
       "city": "cupertino",
-      "category": "arts",
+      "category": "education",
       "cost": "free",
       "description": "Step into the fascinating world of insects with Beetlelady's Pop-Up Bug Museum! This hands-on adventure features live bug terrariums, stunning terrestrial arthropod displays from across the globe, interactive all-ages activities, and engaging video content. Discover the incredible wonders of the insect world up close! This event is made possible with the support of the Cupertino Library Foundation. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
       "sourceAudiences": [
@@ -12236,7 +12236,8 @@
       "audienceAge": "all",
       "photoRef": "places/ChIJw0A7R6i1j4ARPMVjDPvu6mM/photos/AV-0GLe_tE9jeAnNxH6hHpPkjUMczgjnUOvArqL0p4qwZT92H90GY_MCBYTvy1hf1OFuVz86590oGZ30YSmkGDeFnZwZTifo0RvRmqLL6b2-t1A5VUkQhxehxcnkQDfuFkdLS86LYgfm_GGN0iY3J9JETytZ1xTK1OjHiVZmmIsqPIRRgT4ySgiZgp0ch846c408-JGrqyXMgV31nVsNdFGNEX1ih0m6z0riz_-NhVeK0ZpO1HVnrkySLzwByjrctwH4vf42bydDnRNxEZip3tJrRMbmolA0_yCQK31rJAj4ceVImVyiDC6-2pDXg0rk8u8tPxTZPKaTEKssiXXwRbal7N2hrGDSa5KUmKfUV9TCmTssoF8zZcvzz30NKBFUVGbwohjDAAevfWvq5g6vKZu-ojU3pO42",
       "blurb": "See live bug terrariums and global arthropod displays at Beetlelady's Pop-Up Bug Museum, with hands-on activities and videos for all ages.",
-      "firstSeenAt": "2026-11-30T22:18:30.519Z"
+      "firstSeenAt": "2026-11-30T22:18:30.519Z",
+      "attendanceNote": "Meet in Room 101."
     },
     {
       "id": "sccl-6af3c74e8b254c003ad88bea",
@@ -23580,7 +23581,7 @@
       "date": "2026-12-05",
       "displayDate": "Sat, Dec 5",
       "time": "11:00 AM",
-      "endTime": "12:00 PM",
+      "endTime": null,
       "venue": "Central Park Library - Edinger Room",
       "address": "Central Park Library - Edinger Room, 2635 Homestead Road, Santa Clara, CA 95051",
       "city": "santa-clara",
@@ -23593,7 +23594,9 @@
       "audienceAge": "kids",
       "photoRef": "places/ChIJA5nt2n61j4AR_PaZL8-UEog/photos/AV-0GLc1P5tXu0bO8jcoVhlbYVKbXumGOS0QWh3gkV4SBRTsRwdlVsl8rLUg564sZ9o7L60LwJvmXjXkHaa_jTrO75Fn2XKLMkqLYt-Ik_VmCfYi_wq9OwyEyj88XK_BGenfH2HZ1y_H7kRsBPl9FIumj4AyTpLRjAJgu8cxh1ZScKls8S3aPqiC8MuDJUdru9T4ZPg3R_U9hZIYg-HO2_xPaYgP_d7u15Kp2fRhcuxzmQa4yQ3H6yfeTjkT8zDeZOrm7LbOSW0CvwU6DuqkNbOZCNjbSBrlbLcd0eFo2SLNv-TvQBMdBImo9iKf1Q6Yt1rewcLaf9uoXa7bHtKkJJKLPJcEvKkdOnImDSr_kiZ9Ogs7Tv6s28s0460r0xytvQSaS1PLHn9FexPkf79nNuULxy9F9c4",
       "blurb": "Learn how plant and animal adaptations inspire sustainable technology at a teen-led biomimicry workshop on climate change, geared toward elementary and middle schoolers.",
-      "firstSeenAt": "2026-11-30T22:18:30.519Z"
+      "firstSeenAt": "2026-11-30T22:18:30.519Z",
+      "registration": "none",
+      "attendanceNote": "The library newsletter lists a noon finish. The library's Eventbrite listing gives 1 PM."
     },
     {
       "id": "inbound-e22946d449ed39ab",
@@ -30065,15 +30068,16 @@
       "city": "palo-alto",
       "virtual": true,
       "category": "education",
-      "cost": null,
-      "description": "This month, Dr. Pat Walters is joining us to talk about the Open ADMET initiative.",
+      "cost": "free",
+      "description": "This month, Dr. Pat Walters is joining us to talk about the OpenADMET initiative.",
       "url": "https://events.stanford.edu/event/openadmet",
       "source": "Stanford Events",
       "kidFriendly": false,
       "audienceAge": "all",
       "image": "https://localist-images.azureedge.net/photos/54435372677039/huge/e22124ecba900ccfb2b69c64f2db5297fdfe41fe.jpg",
-      "blurb": "Join online to hear Dr. Pat Walters talk about the Open ADMET initiative at the Bay Area Open Science Group meeting.",
-      "firstSeenAt": "2026-11-30T22:18:30.519Z"
+      "blurb": "Join online to hear Dr. Pat Walters talk about the OpenADMET initiative at the Bay Area Open Science Group meeting.",
+      "firstSeenAt": "2026-11-30T22:18:30.519Z",
+      "registration": "required"
     },
     {
       "id": "midpen-6129153aa169966d",

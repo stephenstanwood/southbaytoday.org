@@ -18,6 +18,61 @@ import { isEventPublishable } from "./eventOccurrence.mjs";
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("the Giving Machines kickoff uses Park Valencia and omits the disputed finish", () => {
+  const event = {
+    date: "2026-12-14", time: "4:30 PM", endTime: "6:00 PM", venue: "Santana Row",
+    address: "377 Santana Row, San Jose, CA 95128",
+    url: "https://santanarow.com/event/light-the-world-giving-machines-kickoff/",
+  };
+  const reviewed = applyVerifiedEventFacts(event);
+  assert.deepEqual(reviewed, {
+    ...event, endTime: null, venue: "Park Valencia, Santana Row",
+    address: "3055 Olin Avenue, San Jose, CA 95128",
+  });
+  assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+  const nextDay = { ...event, date: "2026-12-15" };
+  assert.deepEqual(applyVerifiedEventFacts(nextDay), nextDay);
+});
+
+test("Stanford's OpenADMET listing keeps free Zoom registration", () => {
+  const event = {
+    date: "2026-12-01", virtual: true, cost: null, description: "A talk about Open ADMET.",
+    url: "https://events.stanford.edu/event/openadmet",
+  };
+  assert.deepEqual(applyVerifiedEventFacts(event), {
+    ...event, cost: "free", registration: "required", description: "A talk about OpenADMET.",
+  });
+  assert.equal(applyVerifiedEventFacts({ ...event, registration: "closed" }).registration, "closed");
+});
+
+test("Cupertino's Pop-Up Bug Museum appears under Education with the library address", () => {
+  const event = {
+    date: "2026-12-12", category: "arts", address: "", venue: "Cupertino Library",
+    url: "https://sccl.bibliocommons.com/v2/events/6b0dc93914ad16002cb74a95",
+  };
+  const reviewed = applyVerifiedEventFacts(event);
+  assert.deepEqual(reviewed, {
+    ...event, category: "education", address: "10800 Torre Avenue, Cupertino, CA 95014",
+    attendanceNote: "Meet in Room 101.",
+  });
+  assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+});
+
+test("the biomimicry workshop shows optional signup and omits an exact finish", () => {
+  for (const endTime of ["12:00 PM", "1:00 PM"]) {
+    const event = {
+      date: "2026-12-05", time: "11:00 AM", endTime,
+      url: "https://www.santaclaraca.gov/Home/Components/Calendar/Event/114934/",
+    };
+    const reviewed = applyVerifiedEventFacts(event);
+    assert.equal(reviewed.time, event.time);
+    assert.equal(reviewed.endTime, null);
+    assert.equal(reviewed.registration, "none");
+    assert.match(reviewed.attendanceNote, /noon finish.*1 PM/);
+    assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+  }
+});
+
 test("Cambrian's December 1 coding class retains its online cutoff and walk-in instructions", () => {
   const listing = {
     date: "2026-12-01",

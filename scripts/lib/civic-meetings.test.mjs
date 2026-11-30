@@ -804,11 +804,11 @@ test("agenda-item matching returns null on empty text or no candidates", () => {
 // unverified "City Council" heading over whichever body actually met. Palo
 // Alto's 2026-08-26 Economic Development Committee meeting shipped that way.
 
-function withStubbedFetch(impl, run) {
+async function withStubbedFetch(impl, run) {
   const original = globalThis.fetch;
   globalThis.fetch = impl;
   try {
-    return run();
+    return await run();
   } finally {
     globalThis.fetch = original;
   }

@@ -162,6 +162,51 @@ function gambleGardenAdmissionFacts(event, cost, costNote) {
 // Only the first matching correction applies. Extend an existing occurrence's
 // rule when revisiting it so newer metadata cannot mask its earlier copy repair.
 const CORRECTIONS = [
+  // The venue lists a 4:30 PM start and a 6 PM ribbon cutting. The
+  // organizer's two event pages disagree on the finish (7:30 PM and 10 PM).
+  // https://local.churchofjesuschrist.org/en/units/us/ca/morgan-hill-california-stake/events/giving-machines-kickoff
+  // https://local.churchofjesuschrist.org/en/units/us/ca/san-jose-california-stake/events/light-the-world-giving-machines-kickoff
+  {
+    date: "2026-12-14",
+    url: "https://santanarow.com/event/light-the-world-giving-machines-kickoff/",
+    facts: event => ({
+      ...(event.endTime === "6:00 PM" ? { endTime: null } : {}),
+      ...((!event.venue || event.venue === "Santana Row")
+        && (!event.address || event.address === "377 Santana Row, San Jose, CA 95128")
+        ? { venue: "Park Valencia, Santana Row", address: "3055 Olin Avenue, San Jose, CA 95128" } : {}),
+    }),
+  },
+  // Stanford labels the event free and links both "Register" and "Join
+  // Stream" to the organizer's Zoom registration form.
+  {
+    date: "2026-12-01",
+    url: "https://events.stanford.edu/event/openadmet",
+    facts: { cost: "free", registration: REGISTRATION_REQUIRED },
+    copyReplacements: [[/\bOpen ADMET\b/g, "OpenADMET"]],
+  },
+  // The library categorizes this hands-on exhibit as STEM and gives Room 101.
+  {
+    date: "2026-12-12",
+    url: "https://sccl.bibliocommons.com/events/6b0dc93914ad16002cb74a95",
+    aliasUrls: ["https://sccl.bibliocommons.com/v2/events/6b0dc93914ad16002cb74a95"],
+    facts: event => ({
+      category: "education",
+      address: event.address || "10800 Torre Avenue, Cupertino, CA 95014",
+    }),
+    appendAttendanceNote: "Meet in Room 101.",
+  },
+  // The city's November 30 event email gives 11 AM to noon and optional
+  // signup. The library's own Eventbrite listing gives 11 AM to 1 PM.
+  // https://www.eventbrite.com/e/teens-teach-the-fascinating-world-of-biomimicry-tickets-2003939943315
+  {
+    date: "2026-12-05",
+    url: "https://www.santaclaraca.gov/Home/Components/Calendar/Event/114934/",
+    facts: event => ({
+      ...(["12:00 PM", "1:00 PM"].includes(event.endTime) ? { endTime: null } : {}),
+      registration: event.registration ?? REGISTRATION_NONE,
+    }),
+    appendAttendanceNote: "The library newsletter lists a noon finish. The library's Eventbrite listing gives 1 PM.",
+  },
   // Santa Clara's dated calendar explicitly includes activities for children.
   {
     date: "2026-12-04",
