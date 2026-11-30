@@ -1460,6 +1460,13 @@ const CORRECTIONS = [
     }),
     appendAttendanceNote: "RSVP with Congregation Shir Hadash to receive the livestream link.",
   },
+  // The town's program runs from 5 to 7 PM, with the tree lighting at 6 PM.
+  {
+    date: "2026-12-04",
+    url: "https://www.losgatosca.gov/2510/Los-Gatos-in-Lights---Winter-Celebration",
+    facts: { category: "community", kidFriendly: true },
+    appendAttendanceNote: "The tree lighting is at 6 PM.",
+  },
   {
     date: "2026-12-07",
     matches: event => /^Community Tree Lighting Celebration$/i.test(event.title || "")

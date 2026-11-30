@@ -27,3 +27,17 @@ test("a later source qualification survives in full instead of borrowing another
   });
   assert(context.endsWith(`attendance details: ${note}`));
 });
+
+test("the Los Gatos celebration keeps its program start and the separate tree-lighting time", () => {
+  const event = {
+    title: "Los Gatos in Lights Winter Celebration", date: "2026-12-04",
+    time: "5:00 PM", endTime: "7:00 PM", venue: "Town Plaza Park",
+    url: "https://www.losgatosca.gov/2510/Los-Gatos-in-Lights---Winter-Celebration",
+    category: "music", source: "City Newsletter",
+  };
+  const context = briefingEventContext(event, "Fri, Dec 4");
+  assert.match(context, /@ 5:00 PM — community/);
+  assert.match(context, /The tree lighting is at 6 PM\./);
+  const otherOccurrence = { ...event, date: "2027-12-03" };
+  assert.match(briefingEventContext(otherOccurrence), /— music;/);
+});
