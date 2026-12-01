@@ -2304,6 +2304,12 @@ const EDITS = {
         "Do you need to brush up on your computer skills? Whether you need assistance putting together a Word document, Excel spreadsheet, or PowerPoint presentation, submitting an online job application or other government document, or learning a new online tool, our experienced and dedicated tech tutors can help!",
         "Tech tutors can help you create a Word document, Excel spreadsheet, or PowerPoint presentation. They can also help you submit an online job application or a government document, or learn to use a new online tool.",
       ],
+      ["submitting an online job application or other government document", "submitting an online job application or a government document"],
+      [
+        /Sessions are (\d+) minutes and appointments are highly encouraged, though drop-ins can be taken on a first-come, first-served basis if times are available\./g,
+        "Sessions last $1 minutes. Appointments are strongly encouraged. Drop-ins are welcome on a first-come, first-served basis when slots are available.",
+      ],
+      ["For children 2nd grade and up.", "For children in 2nd grade and up."],
       [
         /Current Weekly Schedule: Wednesdays at (\d{1,2}(?::\d{2})? PM) \(in the Internet Cafe\); Thursdays at (\d{1,2}(?::\d{2})? AM) - assistance available in English or Mandarin Chinese \(in the Group Study Room\); Saturdays at (\d{1,2}(?::\d{2})? AM) \(in the Group Study Room\)\./g,
         "Wednesday sessions meet at $1 in the Internet Cafe. Thursday sessions meet at $2 in the Group Study Room, with help in English or Mandarin Chinese. Saturday sessions meet at $3 in the Group Study Room.",
@@ -2378,6 +2384,22 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Sing songs, rhymes, and movement activities with the whole family at Joyce Ellington Library.",
+        "Sing songs, recite rhymes, and get moving with the whole family at Joyce Ellington Library.",
+      ],
+      [
+        "Learn Hong Kong-style Mahjong, from what the tiles mean to how to build sets and win, whether beginner or seasoned.",
+        "Learn what the tiles mean and how to build sets and win at Hong Kong-style Mahjong. Beginners and experienced players are welcome.",
+      ],
+      [
+        "Write a letter to Santa and learn how to put your Christmas wishes on paper, in a program for 2nd graders and up.",
+        "Kids in 2nd grade and up can learn how to write a letter to Santa and put their Christmas wishes on paper.",
+      ],
+      [
+        "Bring your little scientist to Calabazas Library for Thursday STEAM Club, with hands-on activities in robots, engineering, science, and making.",
+        "Bring your little scientist to Calabazas Library on Thursdays to explore robotics, engineering, and science through hands-on projects.",
+      ],
       [
         "Get one-on-one computer help from the Tech Mentor at Edenvale Library, whether you need basics or an email account set up.",
         "Meet one-on-one with a tech mentor at Edenvale Library for help with computer basics, including setting up an email account.",
@@ -2860,6 +2882,19 @@ const EDITS = {
       SCCLD_ONLINE_REGISTRATION_EDIT,
     ],
     description: [
+      [
+        "Friday, December 18, 6:30 PM, Room 201 True Grit (2010) Directors: Ethan Coen & Joel Coen. Cast: Jeff Bridges, Matt Damon, Halee Steinfeld Screenplay written by Ethan and Joel Coen, adapted from the novel True Grit by Charles Portis.",
+        "The screening is Friday, December 18, at 6:30 PM in Room 201. Ethan Coen and Joel Coen directed True Grit (2010), starring Jeff Bridges, Matt Damon, and Halee Steinfeld. The Coens adapted the screenplay from Charles Portis's novel True Grit.",
+      ],
+      ["inspired the Railway Rollick Play Space", "inspired by the Railway Rollick Play Space"],
+      [
+        "Sourcewise has been the Area Agency on Aging in Santa Clara County—they help older adults, adults with disabilities, and caregivers",
+        "Sourcewise has been the Area Agency on Aging in Santa Clara County. The agency helps older adults, adults with disabilities, and caregivers",
+      ],
+      [
+        "They provide guidance in different languages via over the phone interpretation services, understanding the cultural perspectives that shape how different communities approach aging, disability, and caregiving.",
+        "The agency offers guidance in different languages through telephone interpretation and recognizes that communities approach aging, disability, and caregiving in different ways.",
+      ],
       ["A hands-on adventure featuring live bug terrariums", "This hands-on adventure features live bug terrariums"],
       [
         "This hands-on adventure features live bug terrariums, stunning terrestrial arthropod displays from across the globe, interactive all-ages activities, and engaging video content.",
@@ -3365,6 +3400,22 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Learn to fold three origami projects, each demonstrated step by step, with paper provided for kids in kindergarten through 8th grade.",
+        "Kids in kindergarten through 8th grade can learn to fold three origami projects step by step. Paper is provided.",
+      ],
+      [
+        "Bring your knitting or crochet project, swap ideas, and get help when you're stuck among fellow yarn lovers.",
+        "Bring your knitting or crochet project to swap ideas and get help from fellow knitters and crocheters.",
+      ],
+      [
+        "Stretch, breathe, and move in a kids' yoga session inspired by the Railway Rollick Play Space, for ages 6-10 with online registration.",
+        "Kids ages 6-10 can stretch, breathe, and move in a yoga session inspired by the Railway Rollick Play Space. Register online.",
+      ],
+      [
+        "Meet fellow cubers, pick up new solving techniques, and hang out with the Milpitas High School Rubik's Cube Club, for ages 12 and up.",
+        "Cubers ages 12 and up can meet other players and learn new solving techniques with the Milpitas High School Rubik's Cube Club.",
+      ],
       [
         "Watch the teen Dungeons and Dragons game at Los Altos Library; player seats are currently full.",
         "Teens can drop in to watch the Dungeons and Dragons game at Los Altos Library. All player spots are currently filled.",
