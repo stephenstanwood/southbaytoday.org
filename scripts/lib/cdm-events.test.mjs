@@ -173,6 +173,22 @@ test("the December robotics demo cannot borrow museum opening time from the news
   assert.equal(isEventTimeBackfillCandidate(unconfirmed), false);
 });
 
+test("the dated Quixilver calendar listing links to the museum's event page", async () => {
+  const [row] = await scrapeChildrensDiscoveryMuseum(calendarPage([{
+    title: "Team Quixilver Robotics",
+    date: "Sunday, December 13",
+    time: "10:00 am – 12:00 pm",
+    type: "Special Event",
+  }]), { today: "2026-12-01" });
+  const [retained] = fetchPlaywrightEvents({ events: [normalizePlaywrightEvent(row)], today: "2026-12-01" });
+  const event = applyVerifiedEventFacts(retained);
+  assert.equal(event.url, "https://www.cdm.org/event/team-quixilver-robotics/");
+  assert.equal(event.time, "10:00 AM");
+  assert.match(event.endTime, /^12:00 pm$/i);
+  assert.match(event.description, /Quixilver 8404/);
+  assert.deepEqual(applyVerifiedEventFacts(event), event);
+});
+
 test("the museum's holiday events use its public schedule and links", () => {
   const holidayRows = [
     ["Noon Year's Eve Celebration", "2026-12-31", "12:00 PM", null, "noon-years-eve"],

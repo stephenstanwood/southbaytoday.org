@@ -4,6 +4,7 @@ import test from "node:test";
 import { normalizeGuadalupeEvent } from "../lib/guadalupe-events.mjs";
 import { scrapeGuadalupeRiverPark, normalizePlaywrightEvent } from "../playwright-scrapers.mjs";
 import { classifyAudienceAge } from "../../src/lib/south-bay/audienceAge.mjs";
+import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFacts.mjs";
 
 test("the captured Guadalupe calendar preserves occurrence locations and end times", async () => {
   const { rows } = JSON.parse(fs.readFileSync(new URL("../lib/fixtures/guadalupe-2026-11.json", import.meta.url), "utf8"));
@@ -49,6 +50,19 @@ test("Guadalupe records require a dated occurrence and never infer an office mee
   assert.equal(normalizeGuadalupeEvent({ ...raw, description: "Free admission." }, options).cost, "free");
   assert.equal(normalizeGuadalupeEvent({ ...raw, description: "$15 per person." }, options).cost, "paid");
   assert.equal(normalizeGuadalupeEvent({ ...raw, description: "Bring a bag; volunteers receive a $15 stipend and a free water bottle." }, options).cost, null);
+});
+
+test("Guadalupe's YogaSix location separates the park and street without changing the event ID", () => {
+  const raw = normalizePlaywrightEvent(normalizeGuadalupeEvent({
+    title: "GRPC x YogaSix - Sunday Yoga in the River Park",
+    startDate: "2026-12-06T09:00:00-08:00",
+    endDate: "2026-12-06T10:00:00-08:00",
+    location: "Arena Green West - Barack Obama Blvd, San Jose, CA 95113",
+  }, { today: "2026-12-01" }));
+  const event = applyVerifiedEventFacts(raw);
+  assert.equal(event.venue, "Arena Green West");
+  assert.equal(event.address, "Barack Obama Blvd, San Jose, CA 95113");
+  assert.equal(event.id, raw.id);
 });
 
 test("Guadalupe volunteer meeting instructions outrank generic address metadata and survive publication", () => {

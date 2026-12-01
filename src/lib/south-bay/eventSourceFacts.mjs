@@ -1768,6 +1768,15 @@ const CORRECTIONS = [
       && /\bappointments are highly encouraged\b[^.!?]*\bdrop-ins can be taken\b[^.!?]*\bif times are available\b/i.test(event.description || ""),
     facts: { registration: REGISTRATION_NONE, registrationClosesBy: null },
   },
+  // https://sjpl.bibliocommons.com/v2/events/69c18789ad384e40edb644cf
+  {
+    date: "2026-12-03",
+    matches: event => /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/69c18789ad384e40edb644cf\/?$/.test(event.url || "")
+      && (!event.registration || event.registration === REGISTRATION_NONE)
+      && /\bdrop-ins are accepted\.\s+appointments are recommended\b/i.test(event.description || "")
+      && /\bpriority will be given to patrons with appointments\b/i.test(event.description || ""),
+    appendAttendanceNote: "Drop-ins are welcome. The library recommends an appointment and gives priority to people who book one.",
+  },
   // The library's listing describes a sale by teen vendors during the show.
   {
     date: "2026-11-21",
@@ -3083,6 +3092,18 @@ const CORRECTIONS = [
     date: "2027-02-06",
     url: "https://www.sanjose.org/theaters/events/2026-27-wayv-concert-tour-born-way-usa",
     copyReplacements: [[/\bWay V\b/g, "WayV"]],
+  },
+  // The museum now has a dedicated page for the December 13 calendar listing.
+  // https://www.cdm.org/event/team-quixilver-robotics/
+  {
+    date: "2026-12-13",
+    matches: event => event.source === "Children's Discovery Museum"
+      && event.title === "Team Quixilver Robotics" && event.url === "https://www.cdm.org/calendar/",
+    facts: {
+      url: "https://www.cdm.org/event/team-quixilver-robotics/",
+      description: "Meet the students of FTC Robotics Team Quixilver 8404, see their competition robot in action, and try driving it.",
+      blurb: "See Team Quixilver's competition robot in action. Kids can take a turn driving it.",
+    },
   },
   // The exact November 12 museum email confirms December 13 but no clock.
   // The retained public calendar's 10 AM Quixilver session is November 14,
@@ -8912,6 +8933,14 @@ export function verifiedExhibitSchedule(event, date = event?.date) {
 }
 
 export function applyVerifiedEventFacts(event, { preserveTicketSlotTime = false, forDayPlan = false } = {}) {
+  // The event calendar names the park and street in one field. Move the
+  // street after the browser snapshot assigns its venue-derived event ID.
+  // https://grpg.org/calendar/events/
+  if (event?.source === "Guadalupe River Park Conservancy"
+      && event.venue === "Arena Green West - Barack Obama Blvd"
+      && event.address === "San Jose, CA 95113") {
+    event = { ...event, venue: "Arena Green West", address: "Barack Obama Blvd, San Jose, CA 95113" };
+  }
   // The city names the Community Room for the tenant clinic at 298 Escuela.
   // Use the published address to keep a relocated clinic's venue intact.
   if (event?.title === "Housing Help Center for Tenants" && event.city === "mountain-view"
