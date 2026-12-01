@@ -3440,6 +3440,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Join a Falun Dafa qi gong class at Milpitas Library to relieve stress and build energy.",
+        "Practice Falun Dafa meditation and exercises in the Milpitas Library auditorium.",
+      ],
+      [
         "Learn to fold three origami projects, each demonstrated step by step, with paper provided for kids in kindergarten through 8th grade.",
         "Kids in kindergarten through 8th grade can learn to fold three origami projects step by step. Paper is provided.",
       ],

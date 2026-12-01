@@ -2054,12 +2054,14 @@ test("Qi Gong schedule copy stays readable after removing the old cancellation n
     time: "1:00 PM",
     endTime: "3:00 PM",
     url: "https://sccl.bibliocommons.com/events/65baeaeff664ce330023eafa",
+    blurb: "Join a Falun Dafa qi gong class at Milpitas Library to relieve stress and build energy.",
     description: "Join us for Falun Dafa classes provided by the Classical Arts Foundation. Relieve Stress and anxiety; Increase energy and vitality; Improve physical health. Friday afternoons, 1-3 PM In the Auditorium Please note that there is no class on the following dates in 2025: August 29, September 12, November 28, and December 5. For accessibility accommodations, see sccld.org/accessibility.",
   };
   const verified = applyVerifiedEventFacts(event);
   const reviewed = {
     ...verified,
     description: "Join us for Falun Dafa classes provided by the Classical Arts Foundation. Classes meet Friday afternoons from 1 to 3 PM in the auditorium. For accessibility accommodations, see sccld.org/accessibility.",
+    blurb: "Practice Falun Dafa meditation and exercises in the Milpitas Library auditorium.",
   };
   assert.deepEqual(polishReviewedEventCopy(verified), reviewed);
   assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);

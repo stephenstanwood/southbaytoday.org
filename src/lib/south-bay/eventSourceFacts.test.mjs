@@ -2152,7 +2152,7 @@ test("the Guadalupe volunteer series drops stale PlayGarden access without chang
   }
 });
 
-test("the two Milpitas Qi Gong classes keep accessibility and current notices when 2025 exceptions are dropped", () => {
+test("the Milpitas Qi Gong series keeps accessibility and current notices when 2025 exceptions are dropped", () => {
   const staleCopy = "Please note that there is no class on the following dates in 2025: August 29, September 12, November 28, and December 5.";
   const introduction = "Classes meet in the auditorium.";
   const accessibility = "For accessibility accommodations, use the form at sccld.org/accessibility.";
@@ -2160,6 +2160,8 @@ test("the two Milpitas Qi Gong classes keep accessibility and current notices wh
   for (const [sourceId, date] of [
     ["65baeaeff664ce330023eafa", "2026-12-04"],
     ["65baeaeff664ce330023eafb", "2026-12-11"],
+    ["65baeaeff664ce330023eafc", "2026-12-18"],
+    ["new-occurrence-id", "2027-01-08"],
   ]) {
     const event = {
       id: "sccl-" + sourceId, date, time: "1:00 PM", endTime: "3:00 PM",
@@ -2170,8 +2172,14 @@ test("the two Milpitas Qi Gong classes keep accessibility and current notices wh
     const expected = { ...event, description: [introduction, accessibility, currentNotice].join(" ") };
     assert.deepEqual(applyVerifiedEventFacts(event), expected);
     assert.deepEqual(applyVerifiedEventFacts(expected), expected);
-    const otherEvent = { ...event, id: "sccl-other-occurrence" };
-    assert.deepEqual(applyVerifiedEventFacts(otherEvent), otherEvent);
+    const sourceTitle = { ...event, title: event.title + " at Milpitas Library" };
+    assert.deepEqual(applyVerifiedEventFacts(sourceTitle), { ...expected, title: sourceTitle.title });
+    const otherVenue = { ...event, venue: "Saratoga Library" };
+    const otherProgram = { ...event, title: "Meditation for Beginners" };
+    const oldOccurrence = { ...event, date: "2025-12-12" };
+    for (const unchanged of [otherVenue, otherProgram, oldOccurrence]) {
+      assert.deepEqual(applyVerifiedEventFacts(unchanged), unchanged);
+    }
   }
 });
 

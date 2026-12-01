@@ -173,7 +173,8 @@ test("formatBiblioAddress collapses feed padding and skips empties", () => {
   assert.equal(formatBiblioAddress("3700 Middlefield"), "");
 });
 
-test("branchVenueName appends Library only when it is missing", () => {
+test("branchVenueName keeps official library names", () => {
+  assert.equal(branchVenueName("Biblioteca Latinoamericana"), "Biblioteca Latinoamericana Branch Library");
   assert.equal(branchVenueName("Mitchell Park"), "Mitchell Park Library");
   assert.equal(branchVenueName("Children's Library"), "Children's Library");
   assert.equal(branchVenueName(""), "");

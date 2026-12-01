@@ -8701,10 +8701,6 @@ const CORRECTIONS = [
 
 const GRPG_RESTROOM_COPY = /\s*\bRestrooms are available at the Rotary Play\s*Garden (?:starting at 10\s*AM\.(?:\s+We highly recommend using the restrooms prior to volunteering\.)?|and will require staff assistance\.)/gi;
 const MILPITAS_QI_GONG_2025_CANCELLATIONS = /\s*\bPlease note that there is no class on the following dates in 2025: August 29, September 12, November 28, and December 5\./gi;
-const MILPITAS_QI_GONG_DATES = {
-  "sccl-65baeaeff664ce330023eafa": "2026-12-04",
-  "sccl-65baeaeff664ce330023eafb": "2026-12-11",
-};
 
 const FOPAL_UNVERIFIED_COUNT = /\b(?:over\s+)?70,?000\+?\s+(?=(?:new and gently used |used )?(?:books|items)\b)/gi;
 
@@ -8725,9 +8721,11 @@ function staleEventCopyFor(event) {
         || event.title === "Volunteer in the Historic Orchard with UC Master Gardeners!")) {
     return GRPG_RESTROOM_COPY;
   }
-  // The two December 2026 BiblioCommons occurrences repeat a 2025 exception list.
-  if (event?.source === "Santa Clara County Library" && event.date
-      && MILPITAS_QI_GONG_DATES[event.id] === event.date) {
+  // The library repeats this 2025 exception list in each new occurrence.
+  // https://sccl.bibliocommons.com/events/65baeaeff664ce330023eafc
+  if (event?.source === "Santa Clara County Library" && event.date >= "2026-01-01"
+      && event.venue === "Milpitas Library"
+      && /^Qi Gong Meditation & Exercise Class(?: at Milpitas Library)?$/i.test(event.title || "")) {
     return MILPITAS_QI_GONG_2025_CANCELLATIONS;
   }
   return null;

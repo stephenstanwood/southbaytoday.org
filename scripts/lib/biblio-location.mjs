@@ -43,6 +43,8 @@ export function formatBiblioAddress(addr) {
 export function branchVenueName(branchName) {
   const name = String(branchName ?? "").trim();
   if (!name) return "";
+  // https://www.sjpl.org/locations/biblioteca/
+  if (/^Biblioteca Latinoamericana$/i.test(name)) return "Biblioteca Latinoamericana Branch Library";
   return name.toLowerCase().endsWith("library") ? name : `${name} Library`;
 }
 
