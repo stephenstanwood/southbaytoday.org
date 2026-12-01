@@ -5977,6 +5977,19 @@ const CORRECTIONS = [
       && event.url === "https://events.stanford.edu/event/korean-indigenous-futures",
     appendAttendanceNote: "Visitors without Stanford library access must register in person with a physical government-issued photo ID.",
   },
+  // The organizer gives an end time for the opening reception in the body.
+  // https://events.stanford.edu/event/exhibit-of-student-posters-on-religion-in-anime-and-manga
+  // https://library.stanford.edu/about-stanford-libraries/visitor-access
+  {
+    date: "2026-12-02",
+    matches: (event) => event.url === "https://events.stanford.edu/event/exhibit-of-student-posters-on-religion-in-anime-and-manga"
+      && !event.ongoing && !event.virtual && event.time === "10:30 AM",
+    facts: (event) => ({
+      endTime: event.endTime ?? "11:30 AM",
+      description: event.description || "Opening reception for an exhibit of student posters on religion in anime and manga. The exhibition continues through February 14.",
+    }),
+    appendAttendanceNote: "Visitors without Stanford library access must register in person with a physical government-issued photo ID.",
+  },
   // The rolling exhibit date identifies the run. The organizer publishes a
   // separate viewing schedule and admission instructions.
   {
@@ -6074,6 +6087,7 @@ const CORRECTIONS = [
   {
     dateFrom: "2026-11-21", dateThrough: "2026-12-16",
     url: "https://events.stanford.edu/event/copy-of-volunteering-at-the-stanford-educational-farm",
+    aliasUrls: ["https://events.stanford.edu/event/volunteering-at-stanford-educational-farm-weekday"],
     facts: { registration: REGISTRATION_REQUIRED },
     appendAttendanceNote: "All volunteers must register in advance and complete a safety waiver.",
     copyReplacements: [[/\bAll volunteers must complete a safety waiver on arrival\.\s*/i, ""]],

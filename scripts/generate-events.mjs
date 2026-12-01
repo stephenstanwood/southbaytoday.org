@@ -4632,12 +4632,11 @@ async function fetchStanfordEvents() {
             && /\bZoom\b/i.test(stripHtml(ev.stream_info || ""))));
       if (campusOnlyInPerson && !publicZoomOnly && !publicVirtualOnly && ev.experience !== "virtual") return null;
       const isVirtual = publicZoomOnly || publicVirtualOnly || virtualFromSourceSignal(ev.experience) === true;
-      // This coffee hour has no audience tags, but its full body expressly
-      // invites Stanford affiliates. Read that sentence before truncation;
-      // an unrelated public coffee hour must still pass.
-      // Evidence: docs/qa/2026-11-03-0307z-fact-check.md.
-      if (/^Coffee Hour$/i.test(ev.title || "")
-        && /\bOpen to all Stanford affiliates\.?$/i.test(description)) return null;
+      // Some in-person social hours declare affiliate access only in the full
+      // description, before co-sponsor credits or other footer text.
+      // https://events.stanford.edu/event/coffee-and-card-making-cards-for-seniors
+      if (!publicAudience && !isVirtual && ev.experience !== "hybrid"
+        && /\bOpen to all Stanford affiliates(?:[.!?](?:\s|$)|$)/i.test(description)) return null;
       // Cantor's exhibition body carries visiting hours and explicit free
       // admission after the display excerpt. Preserve the current source's
       // hours before shortening; do not freeze them in a dated override.

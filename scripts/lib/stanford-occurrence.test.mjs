@@ -60,6 +60,22 @@ async function runWith(events) {
   }
 }
 
+test("Stanford keeps affiliate-only social hours out of the public calendar", async () => {
+  const tomorrow = dayPT(1);
+  const event = {
+    title: "Coffee and Card Making: Cards for Seniors",
+    description_text: "Make cards for older adults. Open to all Stanford affiliates. Co-sponsored by Sarafan ChEM-H.",
+    instances: [{ start: atPT(tomorrow, "09:00:00"), end: atPT(tomorrow, "11:00:00") }],
+  };
+  const rows = await runWith([
+    localistEvent(event),
+    localistEvent({ ...event, id: 2, title: "Coffee Hour", description_text: "Open to all Stanford affiliates." }),
+    localistEvent({ ...event, id: 3, title: "Public Coffee Hour", description_text: "Drop in for coffee and cards." }),
+    localistEvent({ ...event, id: 4, filters: { event_audience: [{ name: "Everyone" }] } }),
+  ]);
+  assert.deepEqual(rows.map(row => row.id), [`stanford-3-${tomorrow}`, `stanford-4-${tomorrow}`]);
+});
+
 test("Stanford public Zoom access does not advertise a campus-only physical room", async () => {
   const tomorrow = dayPT(1);
   const restricted = {
