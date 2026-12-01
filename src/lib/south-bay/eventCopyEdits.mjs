@@ -1642,7 +1642,10 @@ const EDITS = {
       ],
       ["Free, with limited capacity. Program finishes by ", "Admission is free. Space is limited. The program finishes by "],
       ["Join us in this monthly workshop to learn operate 3D printing and Cricut machine.", "Join us in this monthly workshop to learn to operate a 3D printer and a Cricut machine."],
-      [/Course information: Every Wednesday (\d{1,2}:\d{2}-\d{1,2}:\d{2} [AP]M) (\d{1,2}\/\d{1,2}\/\d{2,4}-\d{1,2}\/\d{1,2}\/\d{2,4}) Each week/g, "Course information: Every Wednesday, $1, $2. Each week"],
+      [
+        /Course information: Every Wednesday,? (\d{1,2}:\d{2})-(\d{1,2}:\d{2} [AP]M),? (\d{1,2}\/\d{1,2}\/\d{2,4})-(\d{1,2}\/\d{1,2}\/\d{2,4})\.? Each week\b,?/g,
+        "The series meets Wednesdays, $1 to $2, from $3 through $4. Each week,",
+      ],
       ["application process and practice new skills No class ", "application process and practice new skills. No class "],
       [/No class (\d{1,2}\/\d{1,2}\/\d{2,4})$/g, "No class $1."],
       ["Students in Kindergarten through 6th grade", "Students in kindergarten through 6th grade"],
