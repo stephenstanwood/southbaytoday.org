@@ -2810,6 +2810,18 @@ const EDITS = {
       [/^([A-Z][a-z]+ \d{1,2}, \d{4}) (?=The Light the World Giving Machines\b)/g, "$1. "],
       [/(Dates: [A-Z][a-z]+ \d{1,2} [–-] [A-Z][a-z]+ \d{1,2})\s*Location:\s*/g, "$1. Location: "],
       [/(San Jose, CA)\s*(?=Join us for the kickoff\b)/g, "$1. "],
+      [
+        /^([A-Z][a-z]+ \d{1,2}, \d{4})\. The Light the World Giving Machines are headed to Santana Row!/g,
+        "The Light the World Giving Machines arrive at Santana Row on $1.",
+      ],
+      [
+        /These vending machines flip the usual idea: instead of buying something for yourself, you choose a gift like meals, clean water, or medical care, and (\d+%) of your donation goes to local and global charities\./g,
+        "Use the vending machines to give gifts such as meals, clean water, or medical care. Local and global charities receive $1 of your donation.",
+      ],
+      [
+        /Bring your family and friends to take part this Christmas season\. Dates: ([A-Z][a-z]+ \d{1,2}) [–-] ([A-Z][a-z]+ \d{1,2})\. Location: Next to Maggiano's at Santana Row,/g,
+        "Bring your family and friends this Christmas season. The machines are available from $1 through $2 next to Maggiano's at Santana Row,",
+      ],
       ["100 | OCT Cars and Croissants", "100|OCT Cars and Croissants"],
       [
         "December 13, 2026. Join us on Sunday, December 13th from 9 AM-12 PM for the 100|OCT Cars and Croissants on The Row!",
@@ -4131,6 +4143,10 @@ const EDITS = {
     ],
     description: [
       [
+        "Holiday social with treats to learn about the adult literacy program and meet learners and tutors.",
+        "Enjoy holiday treats, learn about the adult literacy program, and meet learners and tutors.",
+      ],
+      [
         /^Holiday movie afternoon at The View Teen Center screening (Home Alone|The Grinch), with popcorn\./g,
         'The View Teen Center screens "$1" and offers popcorn at this holiday movie afternoon.',
       ],
@@ -4290,6 +4306,10 @@ const EDITS = {
       ["560/Reading Room, 5th Floor, SJSU Special Collections & Archives", "SJSU Special Collections & Archives, Reading Room 560 (5th Floor)"],
     ],
     description: [
+      [
+        "An acclaimed weekly lecture series brings in artists, designers, and critical theorists from around the world, broadening the students' experiential base and complementing local offerings.",
+        "The weekly series adds to local arts programming and gives students a chance to hear from artists, designers, and critical theorists from around the world.",
+      ],
       [
         "San José State Special Collections & Archives is proud to present the first major exhibit of rare art prints from The Humanities Art Collection.",
         "San José State Special Collections & Archives presents the first major exhibit of rare art prints from the Humanities Art Collection.",
@@ -4553,6 +4573,10 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "Looking to take a break before finals week? Or want to work on your embroidery skills?",
+        "Take a break before finals week and practice your embroidery skills.",
+      ],
       [
         "Warm wishes and warm drinks December's social hour is a holiday special. Join us for a drop-in card-making event to share winter warmth with older adults.",
         "December's social hour is a holiday special with warm drinks. Drop in to make cards for older adults.",
