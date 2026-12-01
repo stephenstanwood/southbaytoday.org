@@ -269,14 +269,14 @@ const CORRECTIONS = [
     facts: { cost: "free", registration: REGISTRATION_REQUIRED },
     copyReplacements: [[/\bOpen ADMET\b/g, "OpenADMET"]],
   },
-  // Stanford's calendar omits the admission gate. The linked booking page
-  // showed no seats and offered a waitlist when checked November 30.
+  // The linked booking page confirms materials are free and showed no seats
+  // available, with a waitlist, when checked December 1.
   // https://appointments.library.stanford.edu/event/18000046
   {
     date: "2026-12-01",
     url: "https://events.stanford.edu/event/terman-library-presents-textile-destress-8847",
-    facts: { registration: REGISTRATION_FULL },
-    appendAttendanceNote: "The library's booking page was waitlist-only when checked November 30. Check it through Stanford's event page for current availability.",
+    facts: { cost: "free", registration: REGISTRATION_FULL },
+    appendAttendanceNote: "The library's booking page was waitlist-only when checked December 1. Check it through Stanford's event page for current availability.",
   },
   // The library categorizes this hands-on exhibit as STEM and gives Room 101.
   {

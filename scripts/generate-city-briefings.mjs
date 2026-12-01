@@ -18,6 +18,7 @@ import { fileURLToPath } from "url";
 import { loadEnvLocal } from "./lib/env.mjs";
 import { callClaude as callClaudeApi } from "./lib/claude.mjs";
 import {
+  hasAmbiguousBriefingWeekday,
   hasProspectiveCityHallUpgrade,
   hasEventSelectionCount,
   hasUnsupportedEventMilestone,
@@ -146,7 +147,7 @@ function formatEventDate(iso) {
   return dt.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
 }
 
-async function generateBriefing(city, events, aroundItems, meetingData) {
+async function generateBriefing(city, events, aroundItems, meetingData, { start, end, label }) {
   const eventLines = events.slice(0, 5)
     .map((e) => briefingEventContext(e, formatEventDate(e.date)))
     .join("\n");
@@ -176,7 +177,7 @@ async function generateBriefing(city, events, aroundItems, meetingData) {
 
   const prompt = `You are the editorial voice of South Bay Signal, a hyperlocal news site for Silicon Valley residents.
 
-Write ONE sentence (20-30 words) summarizing what's most interesting or noteworthy happening in ${city.name} this week. Tone: crisp, local, specific — like a smart friend texting you what's going on in your city. Mention actual event names or city hall actions if relevant. No fluff.
+Write ONE sentence (20-30 words) summarizing what's most interesting or noteworthy happening in ${city.name} from ${label} (both dates included). Tone: crisp, local, specific — like a smart friend texting you what's going on in your city. Mention actual event names or city hall actions if relevant. No fluff.
 
 Important rules:
 - Only reference facts that are explicitly present in the data below. Never invent or infer specifics like company names, dollar amounts, project types, ridership counts, square footage, or unit counts that aren't literally written in the data. If a number or proper noun isn't in the data, leave it out.
@@ -227,6 +228,9 @@ Reply with ONLY the sentence, no quotes or preamble.`;
     }
     if (hasRelativeDayReference(text)) {
       found.push('it used a relative day word ("today"/"tonight"/"tomorrow") instead of naming the day');
+    }
+    if (hasAmbiguousBriefingWeekday(text, start, end, events)) {
+      found.push("it used a bare weekday that occurs twice in the window; give the event's month and date");
     }
     if (hasProspectiveCityHallUpgrade(text, aroundItems)) {
       found.push("it upgraded an agenda-only city-hall item into a completed action");
@@ -327,7 +331,7 @@ async function main() {
     }
 
     try {
-      const summary = await generateBriefing(city, interestingEvents, cityAroundItems, cityMeeting);
+      const summary = await generateBriefing(city, interestingEvents, cityAroundItems, cityMeeting, { start, end, label });
       if (!summary) {
         console.log(`  ${city.name}: no summary generated — skipping`);
         continue;

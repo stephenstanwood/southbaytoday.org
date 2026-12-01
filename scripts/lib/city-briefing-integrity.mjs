@@ -137,6 +137,25 @@ function normalizeEventWords(text) {
   return String(text || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 }
 
+const MONTH_AND_DAY = /^(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+\d{1,2}(?:st|nd|rd|th)?\b/;
+
+/** The inclusive rolling window contains its opening weekday twice. */
+export function hasAmbiguousBriefingWeekday(text, start, end, events = []) {
+  const startDate = new Date(`${start}T12:00:00Z`);
+  const endDate = new Date(`${end}T12:00:00Z`);
+  if (endDate - startDate !== 7 * 86_400_000) return false;
+
+  const weekday = startDate.toLocaleDateString("en-US", { weekday: "long", timeZone: "UTC" }).toLowerCase();
+  const reference = new RegExp(`\\b(?:${weekday}|${weekday.slice(0, 3)})\\b`, "g");
+  let copy = ` ${normalizeEventWords(text)} `;
+  for (const event of events) {
+    const title = normalizeEventWords(event.title);
+    if (title) copy = copy.replaceAll(` ${title} `, " ");
+  }
+  return [...copy.matchAll(reference)].some((match) =>
+    !MONTH_AND_DAY.test(copy.slice(match.index + match[0].length).trimStart()));
+}
+
 /** The five selected event rows cannot establish a city's or venue's total. */
 export function hasEventSelectionCount(text, events = []) {
   let copy = normalizeEventWords(text);

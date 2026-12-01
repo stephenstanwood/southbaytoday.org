@@ -148,15 +148,15 @@ test("Stanford's OpenADMET listing keeps free Zoom registration", () => {
   assert.equal(applyVerifiedEventFacts({ ...event, registration: "closed" }).registration, "closed");
 });
 
-test("Stanford's Textile Destress workshop shows the waitlist and preserves the room", () => {
+test("Stanford's Textile Destress workshop is free, shows the waitlist, and preserves the room", () => {
   const event = {
-    date: "2026-12-01", venue: "Y2E2 Building", attendanceNote: "Room 335.",
+    date: "2026-12-01", venue: "Y2E2 Building", cost: null, attendanceNote: "Room 335.",
     url: "https://events.stanford.edu/event/terman-library-presents-textile-destress-8847",
   };
   const reviewed = applyVerifiedEventFacts(event);
   assert.deepEqual(reviewed, {
-    ...event, registration: "full",
-    attendanceNote: "Room 335. The library's booking page was waitlist-only when checked November 30. Check it through Stanford's event page for current availability.",
+    ...event, cost: "free", registration: "full",
+    attendanceNote: "Room 335. The library's booking page was waitlist-only when checked December 1. Check it through Stanford's event page for current availability.",
   });
   assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
   assert.equal(applyVerifiedEventFacts({ ...event, registration: "closed" }).registration, "closed");

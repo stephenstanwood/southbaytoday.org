@@ -1,8 +1,21 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { backfillVerifiedEventTimes, capUpcomingEventSources } from "../generate-events.mjs";
-import { briefingEventContext, briefingEventWhen } from "../lib/city-briefing-integrity.mjs";
+import { briefingEventContext, briefingEventWhen, hasAmbiguousBriefingWeekday } from "../lib/city-briefing-integrity.mjs";
 import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFacts.mjs";
+
+test("a weekday that appears at both ends of a briefing window needs a calendar date", () => {
+  const start = "2026-11-30";
+  const end = "2026-12-07";
+  assert.equal(hasAmbiguousBriefingWeekday("The tree lighting is at Civic Center Plaza Monday.", start, end), true);
+  assert.equal(hasAmbiguousBriefingWeekday("The tree lighting is Mon, Dec. 7.", start, end), false);
+  assert.equal(hasAmbiguousBriefingWeekday("The tree lighting is Monday, December 7.", start, end), false);
+  assert.equal(hasAmbiguousBriefingWeekday("The open house is Wednesday.", start, end), false);
+  assert.equal(hasAmbiguousBriefingWeekday("The open house is Monday.", "2026-12-02", "2026-12-07"), false);
+  const events = [{ title: "Monday Night Crochet" }];
+  assert.equal(hasAmbiguousBriefingWeekday("Monday Night Crochet meets at the library.", start, end, events), false);
+  assert.equal(hasAmbiguousBriefingWeekday("Monday Night Crochet meets at the library on Monday.", start, end, events), true);
+});
 
 // Organizer: https://svcmoaa-events.com/san-jose-veterans-day-parade
 // Event window: https://sjdowntown.com/traffic-construction-updates/
