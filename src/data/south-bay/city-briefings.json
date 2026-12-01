@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-30T05:45:48.413Z",
-  "weekLabel": "Nov 29 – Dec 6",
-  "weekStart": "2026-11-29",
-  "weekEnd": "2026-12-06",
+  "generatedAt": "2026-12-01T04:19:28.205Z",
+  "weekLabel": "Nov 30 – Dec 7",
+  "weekStart": "2026-11-30",
+  "weekEnd": "2026-12-07",
   "cities": {
     "campbell": {
       "cityId": "campbell",
       "cityName": "Campbell",
-      "summary": "Campbell Library runs Music & Movement Storytime at 10:45 AM and Goodnight, Little Storytime at 6:30 PM Tuesday, Toddler Storytime Wednesday, and Baby Lapsit for Ages 0 - 18 Months Thursday.",
+      "summary": "Campbell Library has Music & Movement Storytime at 10:45 AM and Goodnight, Little Storytime at 6:30 PM Tuesday, Toddler Storytime Wednesday morning, and Baby Lapsit for Ages 0 - 18 Months Thursday.",
       "highlights": [
         {
           "type": "event",
@@ -26,22 +26,14 @@
           "url": "https://sccl.bibliocommons.com/events/6a877a3857c264087ad29021"
         }
       ],
-      "weekLabel": "Nov 29 – Dec 6",
-      "generatedAt": "2026-11-30T05:45:30.222Z"
+      "weekLabel": "Nov 30 – Dec 7",
+      "generatedAt": "2026-12-01T04:19:13.384Z"
     },
     "cupertino": {
       "cityId": "cupertino",
       "cityName": "Cupertino",
-      "summary": "The City Council agenda for Tuesday, Dec. 1 includes adoption of the Active Transportation Plan, while Cupertino Library has Little Learners Club Monday for ages 3-5 and LEGO Club Tuesday at 3:30 PM for grades K-8.",
+      "summary": "The City Council's Tuesday, December 1 agenda includes adopting the Active Transportation Plan and awarding on-call environmental review agreements, while Cupertino Library hosts the Bel Canto Flutes Holiday Concert at 7:00 PM.",
       "highlights": [
-        {
-          "type": "event",
-          "title": "Little Learners Club",
-          "when": "Mon, Nov 30 · 11:00 AM",
-          "venue": "Cupertino Library",
-          "category": "family",
-          "url": "https://sccl.bibliocommons.com/events/6abaf4d6e8cf1c005cafd2b8"
-        },
         {
           "type": "event",
           "title": "ESL Conversation Club",
@@ -49,6 +41,14 @@
           "venue": "Cupertino Library",
           "category": "education",
           "url": "https://sccl.bibliocommons.com/events/6930e18b2c65973d0010fea7"
+        },
+        {
+          "type": "event",
+          "title": "Toddler Storytime",
+          "when": "Tue, Dec 1 · 10:30 AM",
+          "venue": "Cupertino Library",
+          "category": "family",
+          "url": "https://sccl.bibliocommons.com/events/6a08e112748daf857d58e358"
         },
         {
           "type": "council",
@@ -59,13 +59,13 @@
           "url": "https://cupertino.legistar.com/MeetingDetail.aspx?LEGID=5304&GID=341&G=74359C04-A5F0-4CB2-A97A-0032996BB90E"
         }
       ],
-      "weekLabel": "Nov 29 – Dec 6",
-      "generatedAt": "2026-11-30T05:45:32.441Z"
+      "weekLabel": "Nov 30 – Dec 7",
+      "generatedAt": "2026-12-01T04:19:14.580Z"
     },
     "los-gatos": {
       "cityId": "los-gatos",
       "cityName": "Los Gatos",
-      "summary": "Los Gatos in Lights starts at 5 PM Friday, Dec. 4 at Town Plaza Park. The tree lighting is at 6 PM. The Los Gatos Farmers Market starts at 9 AM Sunday, Dec. 6.",
+      "summary": "Los Gatos in Lights Winter Celebration kicks off Friday at Town Plaza Park from 5 PM with the tree lighting at 6 PM, and Sunday brings the Farmers Market at 9 AM there and The Story of Christ's Birth short film at 11:30 AM at Presbyterian Church of Los Gatos.",
       "highlights": [
         {
           "type": "event",
@@ -74,15 +74,23 @@
           "venue": "Town Plaza Park",
           "category": "community",
           "url": "https://www.losgatosca.gov/2510/Los-Gatos-in-Lights---Winter-Celebration"
+        },
+        {
+          "type": "event",
+          "title": "The Story of Christ's Birth: Short Film by The Chosen",
+          "when": "Sun, Dec 6 · 11:30 AM",
+          "venue": "Presbyterian Church of Los Gatos",
+          "category": "arts",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLScuzmPAqCNDnjmwCmmdD9R9f2MxQJv1e8eR4tNAMIGHS_jI_w/viewform"
         }
       ],
-      "weekLabel": "Nov 29 – Dec 6",
-      "generatedAt": "2026-11-30T05:45:34.501Z"
+      "weekLabel": "Nov 30 – Dec 7",
+      "generatedAt": "2026-12-01T04:19:16.393Z"
     },
     "mountain-view": {
       "cityId": "mountain-view",
       "cityName": "Mountain View",
-      "summary": "Mountain View's week includes the Corso Affordable Housing Public Art Open House Wednesday at 5:30 PM in City Hall's second-floor Plaza Conference Room, then the Housing Help Center for Tenants Thursday at 6:00 PM.",
+      "summary": "Mountain View's week runs from the Corso Affordable Housing Public Art Open House at City Hall Wednesday and a Housing Help Center for Tenants Thursday to the Community Tree Lighting Celebration at Civic Center Plaza Monday.",
       "highlights": [
         {
           "type": "event",
@@ -101,22 +109,14 @@
           "url": "https://www.mountainview.gov/our-city/departments/housing/rent-stabilization/housing-and-eviction-prevention/housing-and-eviction-help-center#!/"
         }
       ],
-      "weekLabel": "Nov 29 – Dec 6",
-      "generatedAt": "2026-11-30T05:45:35.807Z"
+      "weekLabel": "Nov 30 – Dec 7",
+      "generatedAt": "2026-12-01T04:19:17.589Z"
     },
     "saratoga": {
       "cityId": "saratoga",
       "cityName": "Saratoga",
-      "summary": "Saratoga Library's week includes Homework Help for Grades K-6 at 3:00 PM Monday and Tuesday, the Sci-Fi & Fantasy Book Club at 7:00 PM Tuesday, and Baby Storytime (12 months & younger) at 11:00 AM Wednesday.",
+      "summary": "Saratoga Library fills Tuesday with Homework Help for Grades K-6 at 3:00 PM and the Sci-Fi & Fantasy Book Club at 7:00 PM, then Wednesday brings Knit & Crochet Circle at 10:30 AM and Baby Storytime for ages 12 months and younger at 11:00 AM.",
       "highlights": [
-        {
-          "type": "event",
-          "title": "Homework Help for Grades K-6",
-          "when": "Mon, Nov 30 · 3:00 PM",
-          "venue": "Saratoga Library",
-          "category": "education",
-          "url": "https://sccl.bibliocommons.com/events/6a8252f49d8416003f69bd16"
-        },
         {
           "type": "event",
           "title": "Homework Help for Grades K-6",
@@ -124,15 +124,23 @@
           "venue": "Saratoga Library",
           "category": "education",
           "url": "https://sccl.bibliocommons.com/events/6a8252f49d8416003f69bd17"
+        },
+        {
+          "type": "event",
+          "title": "Sci-Fi & Fantasy Book Club",
+          "when": "Tue, Dec 1 · 7:00 PM",
+          "venue": "Saratoga Library",
+          "category": "arts",
+          "url": "https://sccl.bibliocommons.com/events/6aeab3fd035faf0033e14292"
         }
       ],
-      "weekLabel": "Nov 29 – Dec 6",
-      "generatedAt": "2026-11-30T05:45:37.712Z"
+      "weekLabel": "Nov 30 – Dec 7",
+      "generatedAt": "2026-12-01T04:19:19.036Z"
     },
     "sunnyvale": {
       "cityId": "sunnyvale",
       "cityName": "Sunnyvale",
-      "summary": "The City Council's Tuesday agenda includes missing middle housing strategies and a Townsend advocacy contract amendment, while Wednesday brings Silent Book Club and Friday offers Yarn Lab at Sunnyvale Main Library.",
+      "summary": "On Tuesday, December 1, the City Council agenda includes a review of Missing Middle Housing strategies and a Townsend legislative advocacy contract amendment, while Friday brings Kids Night Out for ages 5–11 with registration through the city's activity catalog.",
       "highlights": [
         {
           "type": "event",
@@ -159,29 +167,29 @@
           "url": "https://sunnyvaleca.legistar.com/MeetingDetail.aspx?LEGID=4530&GID=270&G=FA76FAAA-7A74-41EA-9143-F2DB1947F9A5"
         }
       ],
-      "weekLabel": "Nov 29 – Dec 6",
-      "generatedAt": "2026-11-30T05:45:39.764Z"
+      "weekLabel": "Nov 30 – Dec 7",
+      "generatedAt": "2026-12-01T04:19:20.277Z"
     },
     "san-jose": {
       "cityId": "san-jose",
       "cityName": "San José",
-      "summary": "San José's City Council agenda Tuesday, December 1 lists amendments to agreements with Repario Data, Talty Court Reporters and Baker & Hostetler, while Monday's library slate includes Coloring for Adults at Bascom and Music and Movement at Mt. Pleasant.",
+      "summary": "San José's City Council agenda Tuesday, December 1 lists amendments to agreements with Repario Data, Talty Court Reporters, and Baker & Hostetler, while Frosty's Christmas Bar runs Monday and Tuesday at The Continental for ages 21+.",
       "highlights": [
         {
           "type": "event",
           "title": "Frosty's Christmas Bar - San Jose, CA",
-          "when": "Sun, Nov 29",
+          "when": "Mon, Nov 30",
           "venue": "The Continental Bar - Lounge and Patio",
           "category": "community",
           "url": "https://www.universe.com/events/frostys-christmas-bar-san-jose-ca-tickets-PDBG10?ref=ticketmaster"
         },
         {
           "type": "event",
-          "title": "Tech Mentor: One-on-One Computer Help",
-          "when": "Mon, Nov 30 · 1:00 PM",
-          "venue": "Joyce Ellington Library",
-          "category": "education",
-          "url": "https://sjpl.bibliocommons.com/events/69e68861defec6489cbf190e"
+          "title": "Frosty's Christmas Bar - San Jose, CA",
+          "when": "Tue, Dec 1",
+          "venue": "The Continental Bar - Lounge and Patio",
+          "category": "community",
+          "url": "https://www.universe.com/events/frostys-christmas-bar-san-jose-ca-tickets-PDBG10?ref=ticketmaster"
         },
         {
           "type": "council",
@@ -192,22 +200,14 @@
           "url": "https://sanjose.legistar.com/MeetingDetail.aspx?LEGID=8126&GID=317&G=920296E4-80BE-4CA2-A78F-32C5EFCF78AF"
         }
       ],
-      "weekLabel": "Nov 29 – Dec 6",
-      "generatedAt": "2026-11-30T05:45:41.898Z"
+      "weekLabel": "Nov 30 – Dec 7",
+      "generatedAt": "2026-12-01T04:19:22.149Z"
     },
     "santa-clara": {
       "cityId": "santa-clara",
       "cityName": "Santa Clara",
-      "summary": "Santa Clara's Tuesday, December 1 City Council and Authorities Concurrent agenda includes action on master agreements with BKF Engineers and Schaaf and Wheeler for storm drain design work, while Central Park Library hosts a book talk on local Indigenous history that evening.",
+      "summary": "Tuesday, December 1 brings the City Council and Authorities Concurrent agenda with action on master agreements with BKF Engineers and Schaaf and Wheeler for storm drain design services, plus a Central Park Library book talk, We Will Receive Justice: A Local Indigenous History Book Talk, at 6:00 PM.",
       "highlights": [
-        {
-          "type": "event",
-          "title": "TRUST Information Table",
-          "when": "Mon, Nov 30 · 10:00 AM",
-          "venue": "Mission Branch Library",
-          "category": "community",
-          "url": "https://momentumforhealth.org/trust-field-response-program"
-        },
         {
           "type": "event",
           "title": "Forge Volunteer Hours",
@@ -215,6 +215,14 @@
           "venue": "The Forge Garden",
           "category": "community",
           "url": "https://events.scu.edu/sustainability/event/517363-forge-volunteer-hours"
+        },
+        {
+          "type": "event",
+          "title": "Reading with Pets at Central Park Library",
+          "when": "Tue, Dec 1 · 5:30 PM",
+          "venue": "Central Park Library",
+          "category": "family",
+          "url": "https://www.santaclaraca.gov/Home/Components/Calendar/Event/115099/"
         },
         {
           "type": "council",
@@ -225,43 +233,43 @@
           "url": "https://santaclara.legistar.com/MeetingDetail.aspx?LEGID=5057&GID=693&G=51628CB4-1CB3-4C6E-87AA-7605356B8A63"
         }
       ],
-      "weekLabel": "Nov 29 – Dec 6",
-      "generatedAt": "2026-11-30T05:45:43.337Z"
+      "weekLabel": "Nov 30 – Dec 7",
+      "generatedAt": "2026-12-01T04:19:24.141Z"
     },
     "los-altos": {
       "cityId": "los-altos",
       "cityName": "Los Altos",
-      "summary": "Monday brings Morning Meditation & Mindfulness at 10:30 AM and the Now Read This Book Club at noon at Los Altos Library, while Tuesday's Bilingual Mandarin Family Storytime runs at 1:00 PM.",
+      "summary": "Los Altos Library has Bilingual Mandarin Family Storytime Tuesday at 1:00 PM and Toddler Storytime Wednesday at 10:30 AM (free tickets start at 10 a.m.), while James Lanman: King of Christmas plays Bus Barn Theater Tuesday at 7:30 PM.",
       "highlights": [
         {
           "type": "event",
-          "title": "Monday Morning Meditation & Mindfulness",
-          "when": "Mon, Nov 30 · 10:30 AM",
+          "title": "Bilingual Mandarin Family Storytime",
+          "when": "Tue, Dec 1 · 1:00 PM",
           "venue": "Los Altos Library",
-          "category": "community",
-          "url": "https://sccl.bibliocommons.com/events/699dd40c1c129a205bccfe1c"
+          "category": "family",
+          "url": "https://sccl.bibliocommons.com/events/6a56d18488e9bf280030f054"
         },
         {
           "type": "event",
-          "title": "Now Read This Book Club",
-          "when": "Mon, Nov 30 · 12:00 PM",
-          "venue": "Los Altos Library",
+          "title": "James Lanman: King of Christmas",
+          "when": "Tue, Dec 1 · 7:30 PM",
+          "venue": "Bus Barn Theater",
           "category": "arts",
-          "url": "https://sccl.bibliocommons.com/events/674fa1cbda3a5e3d00c911c9"
+          "url": "https://losaltosstage.org/events/james-lanman-king-of-christmas-2/"
         }
       ],
-      "weekLabel": "Nov 29 – Dec 6",
-      "generatedAt": "2026-11-30T05:45:44.691Z"
+      "weekLabel": "Nov 30 – Dec 7",
+      "generatedAt": "2026-12-01T04:19:25.387Z"
     },
     "palo-alto": {
       "cityId": "palo-alto",
       "cityName": "Palo Alto",
-      "summary": "Monday, Nov 30 brings Stanford's Richard Socher talk on AI and scientific discovery at 12:00 PM in Gates Room 119 (register ahead), plus Juan Gallego's neural populations talk at 4:00 PM in the Neurosciences Building.",
+      "summary": "Tuesday, December 1 brings Tangling the Digital: Weaving, Printmaking, Computing and TNT Traysikel: Never Gonna Give You Up! at 1:00 PM at the McMurtry Building, plus an appointment-required Vintage Media Lab at Rinconada Library at 10:00 AM.",
       "highlights": [
         {
           "type": "event",
           "title": "Tangling the Digital: Weaving, Printmaking, Computing",
-          "when": "Mon, Nov 30 · 1:00 PM",
+          "when": "Tue, Dec 1 · 1:00 PM",
           "venue": "McMurtry Building",
           "category": "arts",
           "url": "https://events.stanford.edu/event/tangling-the-digital-weaving-printmaking-computing"
@@ -269,28 +277,20 @@
         {
           "type": "event",
           "title": "TNT Traysikel: Never Gonna Give You Up!",
-          "when": "Mon, Nov 30 · 1:00 PM",
+          "when": "Tue, Dec 1 · 1:00 PM",
           "venue": "McMurtry Building",
           "category": "arts",
           "url": "https://events.stanford.edu/event/never-gonna-give-you-up"
         }
       ],
-      "weekLabel": "Nov 29 – Dec 6",
-      "generatedAt": "2026-11-30T05:45:46.836Z"
+      "weekLabel": "Nov 30 – Dec 7",
+      "generatedAt": "2026-12-01T04:19:26.696Z"
     },
     "milpitas": {
       "cityId": "milpitas",
       "cityName": "Milpitas",
-      "summary": "Milpitas Library has Homework Help for Grades K-6 Monday and Tuesday at 4:00 PM, plus an ESL Conversation Club Wednesday at 2:45 PM and the Children's Chess Club for grades K-8 Wednesday at 6:30 PM.",
+      "summary": "Milpitas Library fills the week with Homework Help for Grades K-6 Tuesday through Thursday, an ESL Conversation Club Wednesday at 2:45 PM, and the Children's Chess Club Wednesday at 6:30 PM for grades K-8, no registration required.",
       "highlights": [
-        {
-          "type": "event",
-          "title": "Homework Help for Grades K-6",
-          "when": "Mon, Nov 30 · 4:00 PM",
-          "venue": "Milpitas Library",
-          "category": "education",
-          "url": "https://sccl.bibliocommons.com/events/6a85008636204e08fbb56caf"
-        },
         {
           "type": "event",
           "title": "Homework Help for Grades K-6",
@@ -298,10 +298,18 @@
           "venue": "Milpitas Library",
           "category": "education",
           "url": "https://sccl.bibliocommons.com/events/6a85008636204e08fbb56cb0"
+        },
+        {
+          "type": "event",
+          "title": "ESL Conversation Club",
+          "when": "Wed, Dec 2 · 2:45 PM",
+          "venue": "Milpitas Library",
+          "category": "education",
+          "url": "https://sccl.bibliocommons.com/events/65baea6ef664ce330023ea58"
         }
       ],
-      "weekLabel": "Nov 29 – Dec 6",
-      "generatedAt": "2026-11-30T05:45:48.113Z"
+      "weekLabel": "Nov 30 – Dec 7",
+      "generatedAt": "2026-12-01T04:19:27.902Z"
     }
   }
 }
