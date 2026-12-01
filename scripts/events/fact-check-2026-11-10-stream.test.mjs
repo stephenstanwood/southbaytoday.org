@@ -17,6 +17,9 @@ test("Stanford preserves stream registration instructions without guessing a pri
     { stream_info: "<p>Registration is optional.</p>" },
     { stream_info: "", ticket_url: source.ticket_url },
     { experience: "hybrid" },
+    { stream_info: `<p>Register in advance for this webinar:</p>
+<p><a href="${source.ticket_url}">${source.ticket_url}</a></p>` },
+    { stream_info: "<p>Register in advance for this webinar if you would like a reminder.</p>" },
   ];
   t.mock.method(globalThis, "fetch", async url => {
     assert.equal(String(url), "https://events.stanford.edu/api/2/events?days=60&pp=200");
@@ -36,13 +39,18 @@ test("Stanford preserves stream registration instructions without guessing a pri
   assert.equal(events[0].endTime, "9:30 AM");
   assert.equal(events[1].registration, "full");
   assert.equal(events[2].registration, "closed");
-  for (const event of events.slice(3)) assert.equal(event.registration, undefined);
+  for (const index of [3, 4, 5, 7]) assert.equal(events[index].registration, undefined);
   assert.equal(events[5].virtual, undefined);
+  assert.equal(events[6].registration, "required");
+  assert.equal(events[6].attendanceNote, "Register in advance through the event page.");
+  assert.equal(events[6].cost, null);
   await resolveEventBlurbs(events, { enabled: false });
   assert.equal(events[0].registration, "required");
   assert.equal(events[0].attendanceNote, "Register to receive a Zoom link via email.");
   assert.equal(events[1].registration, "full");
   assert.equal(events[2].registration, "closed");
+  assert.equal(events[6].registration, "required");
+  assert.equal(events[6].attendanceNote, "Register in advance through the event page.");
 });
 
 test("the exact SCU basketball occurrence keeps its source finish through cached publication", async () => {

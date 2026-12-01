@@ -4661,7 +4661,9 @@ async function fetchStanfordEvents() {
       // a registration URL or an optional online part of a hybrid event does not.
       const streamTerms = isVirtual ? stripHtml(ev.stream_info || "").trim() : "";
       const streamRequirement = streamTerms.match(/^(Register to (?:receive|get) (?:a|the|your) (?:Zoom|meeting|webinar) link(?: via email)?\.?)$/i)?.[1]
-        || streamTerms.match(/^(Register for (?:a |the )?Zoom link)(?=:\s*https:\/\/)/i)?.[1];
+        || streamTerms.match(/^(Register for (?:a |the )?Zoom link)(?=:\s*https:\/\/)/i)?.[1]
+        || (/^Register in advance for (?:this|the) webinar(?:[.!:]|:\s*https:\/\/\S+)?$/i.test(streamTerms)
+          ? "Register in advance through the event page." : null);
       // Localist also puts mandatory joining instructions in ticket_cost.
       // Keep an explicit imperative from online-only admission terms; a bare
       // ticket URL, optional signup, or a hybrid stream is not a booking gate.
