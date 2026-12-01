@@ -1,0 +1,81 @@
+{
+  "reviewedAt": "2026-12-01T06:43:36.468Z",
+  "baseRevision": "1d512bf616757469e00ac06d6388a1ee2da8c959",
+  "cases": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Join us for our monthly adult craft program at Tully Community Branch Library. This month, we'll make a festive Christmas centerpiece. All supplies will be provided. Note: This program is for adults aged 18 and up. Please do not bring children with you. If you do, we will request that the children wait outside the room. Please arrive on time. If you arrive more than 15 minutes late, your spot might be given to someone else. If you cannot make it, please cancel your registration or email me as soon as possible so your spot can be given to someone on the waiting list. Registration required. For adults 18 and up only.",
+      "reviewed": "Join us for our monthly adult craft program at Tully Community Branch Library. This month, we'll make a festive Christmas centerpiece. All supplies are provided. The program is for adults 18 and up. Please do not bring children. Children who come along will be asked to wait outside the room. Please arrive on time. If you arrive more than 15 minutes late, your spot may go to someone else. If you cannot attend, please cancel your registration or email the contact listed on the library's event page as soon as possible so someone on the waiting list can take your spot. Registration is required.",
+      "sourceText": "Join us for our monthly adult craft program at Tully Community Branch Library. This month, we'll make a festive Christmas centerpiece. All supplies will be provided. Note: This program is for adults aged 18 and up. Please do not bring children with you. If you do, we will request that the children wait outside the room. Please arrive on time. If you arrive more than 15 minutes late, your spot might be given to someone else. If you cannot make it, please cancel your registration or email me as soon as possible so your spot can be given to someone on the waiting lists. Registration required. For adults 18 and up only.",
+      "tokenRepair": [
+        " For adults 18 and up only.",
+        ""
+      ],
+      "events": [
+        {
+          "id": "sjpl-6a2310db46d5f64f7dce0f4d",
+          "title": "Adult Craft: Christmas Centerpiece",
+          "venue": "Tully Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a2310db46d5f64f7dce0f4d"
+        }
+      ]
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "blurb",
+      "refreshed": "Sing songs and rhymes, and join in movement activities in Spanish and English with Señorita Juliana at Bilingual Family Storytime.",
+      "reviewed": "Join Señorita Juliana for stories, songs, rhymes, and movement in Spanish and English.",
+      "events": [
+        {
+          "id": "paloalto-6a3313a0361280dd2264b891",
+          "title": "Bilingual Family Storytime",
+          "venue": "College Terrace Library",
+          "url": "https://paloalto.bibliocommons.com/events/6a3313a0361280dd2264b891"
+        },
+        {
+          "id": "paloalto-6a3313a0361280dd2264b892",
+          "title": "Bilingual Family Storytime",
+          "venue": "College Terrace Library",
+          "url": "https://paloalto.bibliocommons.com/events/6a3313a0361280dd2264b892"
+        },
+        {
+          "id": "paloalto-6a3313a0361280dd2264b893",
+          "title": "Bilingual Family Storytime",
+          "venue": "College Terrace Library",
+          "url": "https://paloalto.bibliocommons.com/events/6a3313a0361280dd2264b893"
+        },
+        {
+          "id": "paloalto-6a3313a0361280dd2264b894",
+          "title": "Bilingual Family Storytime",
+          "venue": "College Terrace Library",
+          "url": "https://paloalto.bibliocommons.com/events/6a3313a0361280dd2264b894"
+        },
+        {
+          "id": "paloalto-6a3313a0361280dd2264b896",
+          "title": "Bilingual Family Storytime",
+          "venue": "College Terrace Library",
+          "url": "https://paloalto.bibliocommons.com/events/6a3313a0361280dd2264b896"
+        },
+        {
+          "id": "paloalto-6a3313a0361280dd2264b897",
+          "title": "Bilingual Family Storytime",
+          "venue": "College Terrace Library",
+          "url": "https://paloalto.bibliocommons.com/events/6a3313a0361280dd2264b897"
+        },
+        {
+          "id": "paloalto-6a3313a0361280dd2264b898",
+          "title": "Bilingual Family Storytime",
+          "venue": "College Terrace Library",
+          "url": "https://paloalto.bibliocommons.com/events/6a3313a0361280dd2264b898"
+        },
+        {
+          "id": "paloalto-6a3313a0361280dd2264b899",
+          "title": "Bilingual Family Storytime",
+          "venue": "College Terrace Library",
+          "url": "https://paloalto.bibliocommons.com/events/6a3313a0361280dd2264b899"
+        }
+      ]
+    }
+  ]
+}

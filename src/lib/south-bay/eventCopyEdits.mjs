@@ -887,6 +887,14 @@ const EDITS = {
       [/\bjoin us the ((?:first|second|third|fourth|fifth|last) (?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)) every month\b/g, "join us on the $1 of every month"],
       ["Byoc (Bring Your Own Cup)", "BYOC (Bring Your Own Cup)"],
       ["someone on the waiting lists.", "someone on the waiting list."],
+      [
+        "This month, we'll make a festive Christmas centerpiece. All supplies will be provided. Note: This program is for adults aged 18 and up. Please do not bring children with you. If you do, we will request that the children wait outside the room. " +
+          "Please arrive on time. If you arrive more than 15 minutes late, your spot might be given to someone else. " +
+          "If you cannot make it, please cancel your registration or email me as soon as possible so your spot can be given to someone on the waiting list. Registration required. For adults 18 and up only.",
+        "This month, we'll make a festive Christmas centerpiece. All supplies are provided. The program is for adults 18 and up. Please do not bring children. Children who come along will be asked to wait outside the room. " +
+          "Please arrive on time. If you arrive more than 15 minutes late, your spot may go to someone else. " +
+          "If you cannot attend, please cancel your registration or email the contact listed on the library's event page as soon as possible so someone on the waiting list can take your spot. Registration is required.",
+      ],
       ["special STEM themed programs", "special STEM-themed programs"],
       ["their Science, Tech, Engineering, or Math skills", "their science, tech, engineering, or math skills"],
       ["please check website frequently for updates or call at", "please check the website frequently for updates or call us at"],
@@ -3807,6 +3815,10 @@ const EDITS = {
       ].map(before => [before, "Teens can study for finals and have a snack at Rinconada Library."]),
       ["Sing songs, rhymes, and movement activities in", "Sing songs and rhymes, and join movement activities in"],
       ["and join movement activities in", "and join in movement activities in"],
+      [
+        "Sing songs and rhymes, and join in movement activities in Spanish and English with Señorita Juliana at Bilingual Family Storytime.",
+        "Join Señorita Juliana for stories, songs, rhymes, and movement in Spanish and English.",
+      ],
       ["Join friendly trivia competition run by", "Join a friendly trivia competition run by"],
       ["Kent to international music, no partner or", "Kent to international music; no partner or"],
       [
