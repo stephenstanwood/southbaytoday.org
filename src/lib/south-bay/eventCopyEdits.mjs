@@ -363,6 +363,22 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "Join Hour Of AI and have fun learning how AI makes decisions. Participants in this is an interactive digital literacy sort and classify items, practice making predictions, and complete a matching check for understanding how AI makes decisions.",
+        "In this interactive digital literacy workshop, learn how AI makes decisions by sorting and classifying items, making predictions, and completing a matching exercise.",
+      ],
+      [
+        "Participants must being their own headphone. It is highly recommend participants also bring their own device.",
+        "Participants must bring their own headphones. The library also strongly recommends bringing your own device.",
+      ],
+      [
+        /(The library also strongly recommends bringing your own device\. Free, with limited capacity\. Tickets available at the desk \d+ minutes before) program starts\./g,
+        "$1 the program starts.",
+      ],
+      [
+        "Join us to learn about the U.S. citizenship process, including: Outline the naturalization process; Review civics (2008 & 2025); Practice reading & writing; Analyze the interview questions; Provide references & resources; Mock interviews, depending on availability.",
+        "Review the steps of U.S. naturalization and study the 2008 and 2025 civics materials. You'll also practice reading and writing, discuss interview questions, and get references and resources. Mock interviews are offered when available.",
+      ],
       SJPL_STORYTIME_SECOND_SESSION_EDIT,
       SJPL_COLLEGE_CAPACITY_EDIT,
       ["Join us for a welcoming and respectful environment for adult learners to practice and gain confidence speaking English.", "Adult learners can practice speaking English and build confidence in a welcoming, respectful group."],
@@ -2487,6 +2503,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Sort and classify items, practice making predictions, and finish a matching check to learn how AI makes decisions.",
+        "Sort and classify items, make predictions, and do a matching exercise to learn how AI makes decisions.",
+      ],
+      [
         "Fold paper into a sailboat, penguin, frog or samurai helmet, then decorate it with markers, using the supplies and instructions provided at your own pace.",
         "Fold a paper sailboat, penguin, frog, or samurai helmet at your own pace, then decorate it with markers. Supplies and instructions are provided.",
       ],
@@ -3010,6 +3030,10 @@ const EDITS = {
       SCCLD_ONLINE_REGISTRATION_EDIT,
     ],
     description: [
+      [
+        "mapped galactic magnetic fields, analyzed interstellar chemistry in the Milky Way and star-forming regions.",
+        "mapped galactic magnetic fields, and analyzed interstellar chemistry in the Milky Way and star-forming regions.",
+      ],
       ["This month's book is The Frozen River, by Ariel Lawhon.", "This month's book is The Frozen River by Ariel Lawhon."],
       // Cast credit: https://www.paramount.com/movies/true-grit-2010
       [
@@ -4536,6 +4560,11 @@ const EDITS = {
   },
   "Stanford Events": {
     title: [
+      ['CMEMS: Katerina Levinson presents, "', 'CMEMS: Katerina Levinson presents "'],
+      [
+        /^The Hoover Institution Center for Revitalizing American Institutions discussing Higher Education, Research Investment, [Aa]nd [Tt]he Public Interest$/g,
+        "Higher Education, Research Investment, and the Public Interest",
+      ],
       ["Raising the bar on Admet prediction", "Raising the bar on ADMET prediction"],
       [/^CPMH Seminar Series(?= ['"])/g, "CPMH Seminar Series:"],
       ['Biology Seminar Series - Peter Walter, PhD "', 'Biology Seminar Series: Peter Walter, PhD — "'],
@@ -4849,6 +4878,10 @@ const EDITS = {
       SCU_MISSION_NAME_EDIT,
     ],
     description: [
+      [
+        "Join the SCU community in partnership with Unidas Somos Mas Fuertes to celebrate the annual Posadas Celebration on Friday, December 4th from 6 PM - 9 PM at the Locatelli Center.",
+        "The Santa Clara University community and Unidas Somos Mas Fuertes will celebrate the annual Posadas at the Locatelli Center on Friday, December 4, from 6 to 9 PM.",
+      ],
       // The Chorale lists an evening performance and a matinee of the same program.
       // https://www.scc.org/december-peace-on-earth.html
       [/^Santa Clara Chorale's December Concert, Night One$/g, "The Santa Clara Chorale gives the first performance of its December concert."],

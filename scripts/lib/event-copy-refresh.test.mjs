@@ -304,6 +304,22 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-01-holiday-and-campus.json", import.meta.url))));
 const holidayEventsFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-01-holiday-events.json", import.meta.url)));
 audits.push(holidayEventsFixture);
+const libraryAndCampusFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-01-library-and-campus-copy.json", import.meta.url)));
+audits.push(libraryAndCampusFixture);
+
+test("SOFIA copy keeps the verified mission names and altitude through a refresh", () => {
+  const row = libraryAndCampusFixture.verifiedCase;
+  const occurrence = row.events[0];
+  const original = {
+    ...occurrence, date: row.eventDate, source: row.source,
+    title: cleanTitle(occurrence.title), description: polishDescription(row.sourceText),
+  };
+  const verified = applyVerifiedEventFacts(original);
+  assert.deepEqual(verified, { ...original, title: occurrence.title, description: row.refreshed });
+  const reviewed = polishReviewedEventCopy(verified);
+  assert.deepEqual(reviewed, { ...verified, description: row.reviewed });
+  assert.deepEqual(polishReviewedEventCopy(applyVerifiedEventFacts(reviewed)), reviewed);
+});
 
 test("Christmas carol copy leaves other Candlelight programs and updated source descriptions intact", () => {
   const carols = holidayEventsFixture.cases.find(row => row.source === "SJSU Events" && row.field === "description");
