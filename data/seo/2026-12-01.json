@@ -1,0 +1,2637 @@
+{
+  "site": "https://southbaytoday.org",
+  "generatedAt": "2026-12-01T09:15:42.509Z",
+  "crawl": {
+    "sitemapUrlCount": 3963,
+    "crawled": 250,
+    "surfaces": {
+      "/robots.txt": {
+        "status": 200,
+        "bytes": 353,
+        "body": "User-agent: *\nAllow: /\n\n# Search and user-requested retrieval. These explicit groups document the\n# site's intent; the wildcard above already permits them.\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ChatGPT-User\nAllow: /\n\nUser-agent: Claude-SearchBot\nAllow: /\n\nUser-agent: Claude-User\nAllow: /\n\nSitemap: https://southbaytoday.org/sitemap-index.xml\n"
+      },
+      "/llms.txt": {
+        "status": 200,
+        "bytes": 2887
+      },
+      "/rss.xml": {
+        "status": 200,
+        "bytes": 9892
+      }
+    },
+    "findings": [
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 71 chars",
+        "url": "https://southbaytoday.org/event/2026-12-05-teens-teach-the-fascinating-world-of-biomimicry",
+        "title": "Teens Teach: The Fascinating World of Biomimicry — Saturday, December 5"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 80 chars",
+        "url": "https://southbaytoday.org/event/2026-12-05-two-day-clay-gingerbread-house-workshop",
+        "title": "Two-Day Clay Gingerbread House Workshop — Saturday, December 5 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 79 chars",
+        "url": "https://southbaytoday.org/event/2026-12-05-two-day-family-jewelry-making-workshop",
+        "title": "Two-Day Family Jewelry Making Workshop — Saturday, December 5 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 75 chars",
+        "url": "https://southbaytoday.org/event/2026-12-05-yege-guzheng-ensemble-mini-concert",
+        "title": "YEGE Guzheng Ensemble Mini Concert — Saturday, December 5 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 78 chars",
+        "url": "https://southbaytoday.org/event/2026-12-06-alicia-villarreal-bendita-locura-tour",
+        "title": "Alicia Villarreal – Bendita Locura Tour — Sunday, December 6 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 81 chars",
+        "url": "https://southbaytoday.org/event/2026-12-06-cardinal-kids-day-stanford-men-s-basketball-vs-pacific",
+        "title": "Cardinal Kids Day: Stanford Men&#39;s Basketball vs. Pacific — Sunday, December 6"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 74 chars",
+        "url": "https://southbaytoday.org/event/2026-12-06-children-s-area-101-for-parents",
+        "title": "Children&#39;s Area 101 for Parents — Sunday, December 6 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 86 chars",
+        "url": "https://southbaytoday.org/event/2026-12-06-cult-movie-sunday-matinee-movies-paddington-2",
+        "title": "Cult Movie: Sunday Matinee Movies: Paddington 2 — Sunday, December 6 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 72 chars",
+        "url": "https://southbaytoday.org/event/2026-12-06-december-dreamscape-a-video-game-and-film-concert",
+        "title": "December Dreamscape - A Video Game and Film Concert — Sunday, December 6"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 73 chars",
+        "url": "https://southbaytoday.org/event/2026-12-06-friends-of-the-milpitas-library-big-winter-book-sale",
+        "title": "Friends of the Milpitas Library Big Winter Book Sale — Sunday, December 6"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 80 chars",
+        "url": "https://southbaytoday.org/event/2026-12-06-frosty-s-christmas-bar-san-jose-ca",
+        "title": "Frosty&#39;s Christmas Bar - San Jose, CA — Sunday, December 6 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 83 chars",
+        "url": "https://southbaytoday.org/event/2026-12-06-golden-state-youth-orchestra-holiday-concert",
+        "title": "Golden State Youth Orchestra Holiday Concert — Sunday, December 6 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 78 chars",
+        "url": "https://southbaytoday.org/event/2026-12-06-holiday-breakfast-with-danny-the-dragon",
+        "title": "Holiday Breakfast with Danny the Dragon — Sunday, December 6 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 83 chars",
+        "url": "https://southbaytoday.org/event/2026-12-06-joseph-and-the-amazing-technicolor-dreamcoat",
+        "title": "Joseph and the Amazing Technicolor Dreamcoat — Sunday, December 6 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 84 chars",
+        "url": "https://southbaytoday.org/event/2026-12-06-la-virgen-del-tepayac-our-lady-of-guadalupe",
+        "title": "La Virgen del Tepayac (Our Lady of Guadalupe) — Sunday, December 6 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 71 chars",
+        "url": "https://southbaytoday.org/event/2026-12-06-merry-mozart-symphony-san-jose",
+        "title": "Merry Mozart – Symphony San Jose — Sunday, December 6 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 83 chars",
+        "url": "https://southbaytoday.org/event/2026-12-06-middle-grade-book-club-the-wish-ring-cipher",
+        "title": "Middle Grade Book Club: The Wish Ring Cipher — Sunday, December 6 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 129 chars",
+        "url": "https://southbaytoday.org/event/2026-12-06-santa-clara-university-women-s-basketball-vs-uc-santa-cruz-broncos-teddy-bear-do",
+        "title": "Santa Clara University Women&#39;s Basketball vs UC Santa Cruz - Broncos Teddy Bear Donation / Daughter Date — Sunday, December 6"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 83 chars",
+        "url": "https://southbaytoday.org/event/2026-12-06-santa-cruz-warriors-vs-salt-lake-city-stars",
+        "title": "Santa Cruz Warriors vs. Salt Lake City Stars — Sunday, December 6 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 71 chars",
+        "url": "https://southbaytoday.org/event/2026-12-06-slow-joy-awannabe-casino-youth",
+        "title": "Slow Joy, aWannabe, Casino Youth — Sunday, December 6 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 73 chars",
+        "url": "https://southbaytoday.org/event/2026-12-06-storytime-with-claire-wrenn-bobrow",
+        "title": "Storytime with Claire Wrenn Bobrow — Sunday, December 6 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 78 chars",
+        "url": "https://southbaytoday.org/event/2026-12-06-the-story-of-christ-s-birth-short-film-by-the-chosen",
+        "title": "The Story of Christ&#39;s Birth: Short Film by The Chosen — Sunday, December 6"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 74 chars",
+        "url": "https://southbaytoday.org/event/2026-12-07-community-tree-lighting-celebration",
+        "title": "Community Tree Lighting Celebration — Monday, December 7 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 80 chars",
+        "url": "https://southbaytoday.org/event/2026-12-07-frosty-s-christmas-bar-san-jose-ca",
+        "title": "Frosty&#39;s Christmas Bar - San Jose, CA — Monday, December 7 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 81 chars",
+        "url": "https://southbaytoday.org/event/2026-12-07-growing-readers-help-your-aspiring-writer",
+        "title": "Growing Readers: Help Your Aspiring Writer — Monday, December 7 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 86 chars",
+        "url": "https://southbaytoday.org/event/2026-12-07-homework-help-for-grades-k-6",
+        "title": "Homework Help for Grades K-6 — Milpitas Library — Monday, December 7 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 84 chars",
+        "url": "https://southbaytoday.org/event/2026-12-07-locked-in-teen-finals-study-space",
+        "title": "Locked in: Teen Finals Study Space! — 4:00 PM — Monday, December 7 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 84 chars",
+        "url": "https://southbaytoday.org/event/2026-12-07-locked-in-teen-finals-study-space-2",
+        "title": "Locked in: Teen Finals Study Space! — 3:30 PM — Monday, December 7 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 74 chars",
+        "url": "https://southbaytoday.org/event/2026-12-07-monday-meditation-and-mindfulness",
+        "title": "Monday Meditation &amp; Mindfulness — Monday, December 7 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 82 chars",
+        "url": "https://southbaytoday.org/event/2026-12-07-monday-morning-meditation-and-mindfulness",
+        "title": "Monday Morning Meditation &amp; Mindfulness — Monday, December 7 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 83 chars",
+        "url": "https://southbaytoday.org/event/2026-12-07-popsicle-stick-christmas-tree-craft-ornament",
+        "title": "Popsicle Stick Christmas Tree Craft Ornament — Monday, December 7 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 88 chars",
+        "url": "https://southbaytoday.org/event/2026-12-07-will-anyone-buy-it-test-your-business-idea-and-sales-pitch-with-ai",
+        "title": "Will Anyone Buy It? Test Your Business Idea and Sales Pitch with AI — Monday, December 7"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 75 chars",
+        "url": "https://southbaytoday.org/event/2026-12-08-bilingual-mandarin-family-storytime",
+        "title": "Bilingual Mandarin Family Storytime — Tuesday, December 8 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 86 chars",
+        "url": "https://southbaytoday.org/event/2026-12-08-children-s-literature-for-adults-book-club",
+        "title": "Children&#39;s Literature for Adults Book Club — Tuesday, December 8 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 84 chars",
+        "url": "https://southbaytoday.org/event/2026-12-08-demetri-martin-standup-comedy-for-christmas",
+        "title": "Demetri Martin: Standup Comedy for Christmas — Tuesday, December 8 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 81 chars",
+        "url": "https://southbaytoday.org/event/2026-12-08-frosty-s-christmas-bar-san-jose-ca",
+        "title": "Frosty&#39;s Christmas Bar - San Jose, CA — Tuesday, December 8 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 78 chars",
+        "url": "https://southbaytoday.org/event/2026-12-08-homework-help-for-grades-k-6",
+        "title": "Homework Help for Grades K-6 — 3:00 PM — Tuesday, December 8 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 78 chars",
+        "url": "https://southbaytoday.org/event/2026-12-08-homework-help-for-grades-k-6-2",
+        "title": "Homework Help for Grades K-6 — 4:00 PM — Tuesday, December 8 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 71 chars",
+        "url": "https://southbaytoday.org/event/2026-12-08-james-lanman-king-of-christmas",
+        "title": "James Lanman: King of Christmas — Tuesday, December 8 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 74 chars",
+        "url": "https://southbaytoday.org/event/2026-12-08-little-learners-steam-for-ages-3-5",
+        "title": "Little Learners STEAM for Ages 3-5 — Tuesday, December 8 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 75 chars",
+        "url": "https://southbaytoday.org/event/2026-12-08-locked-in-teen-finals-study-space",
+        "title": "Locked in: Teen Finals Study Space! — Tuesday, December 8 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 80 chars",
+        "url": "https://southbaytoday.org/event/2026-12-08-the-thrifty-table-creating-beautiful-holiday-centerpieces",
+        "title": "The Thrifty Table: Creating Beautiful Holiday Centerpieces — Tuesday, December 8"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 75 chars",
+        "url": "https://southbaytoday.org/event/2026-12-09-20-20-vision-is-this-the-moment-for-smart-glasses",
+        "title": "20/20 Vision: Is This the Moment for Smart Glasses? — Wednesday, December 9"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 71 chars",
+        "url": "https://southbaytoday.org/event/2026-12-09-alice-formerly-of-wonderland",
+        "title": "Alice, Formerly of Wonderland — Wednesday, December 9 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 82 chars",
+        "url": "https://southbaytoday.org/event/2026-12-09-baby-storytime-12-months-and-younger",
+        "title": "Baby Storytime (12 months &amp; younger) — Wednesday, December 9 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 76 chars",
+        "url": "https://southbaytoday.org/event/2026-12-09-baby-storytime-and-stay-and-play",
+        "title": "Baby Storytime &amp; Stay and Play — Wednesday, December 9 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 165 chars",
+        "url": "https://southbaytoday.org/event/2026-12-09-cnps-talk-3-the-birds-the-bees-and-a-magic-trait-the-evolution-of-red-hummingbir",
+        "title": "CNPS Talk #3: The birds, the bees, and a magic trait: The evolution of red hummingbird flowers in California, a talk by Prof. Justen Whittall — Wednesday, December 9"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 92 chars",
+        "url": "https://southbaytoday.org/event/2026-12-09-community-outreach-meeting-275-saratoga-avenue-proposed-development",
+        "title": "Community Outreach Meeting: 275 Saratoga Avenue Proposed Development — Wednesday, December 9"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 83 chars",
+        "url": "https://southbaytoday.org/event/2026-12-09-frosty-s-christmas-bar-san-jose-ca",
+        "title": "Frosty&#39;s Christmas Bar - San Jose, CA — Wednesday, December 9 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 80 chars",
+        "url": "https://southbaytoday.org/event/2026-12-09-homework-help-for-grades-k-6",
+        "title": "Homework Help for Grades K-6 — 3:00 PM — Wednesday, December 9 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 71 chars",
+        "url": "https://southbaytoday.org/event/2026-12-09-homework-help-for-grades-k-6-2",
+        "title": "Homework Help for Grades K-6 — Milpitas Library — Wednesday, December 9"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 72 chars",
+        "url": "https://southbaytoday.org/event/2026-12-09-homework-help-for-grades-k-6-3",
+        "title": "Homework Help for Grades K-6 — Los Altos Library — Wednesday, December 9"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 83 chars",
+        "url": "https://southbaytoday.org/event/2026-12-09-jamey-johnson-traveling-truebadour-tour",
+        "title": "Jamey Johnson – Traveling Truebadour Tour — Wednesday, December 9 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 86 chars",
+        "url": "https://southbaytoday.org/event/2026-12-09-joseph-and-the-amazing-technicolor-dreamcoat",
+        "title": "Joseph and the Amazing Technicolor Dreamcoat — Wednesday, December 9 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 76 chars",
+        "url": "https://southbaytoday.org/event/2026-12-09-milpitas-children-s-chess-club",
+        "title": "Milpitas Children&#39;s Chess Club — Wednesday, December 9 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 80 chars",
+        "url": "https://southbaytoday.org/event/2026-12-09-san-jose-sea-lions-vs-seattle-torrent",
+        "title": "San Jose Sea Lions vs. Seattle Torrent — Wednesday, December 9 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 81 chars",
+        "url": "https://southbaytoday.org/event/2026-12-09-story-explorers-tk-1st-grade-book-club",
+        "title": "Story Explorers: TK-1st Grade Book Club — Wednesday, December 9 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 79 chars",
+        "url": "https://southbaytoday.org/event/2026-12-09-toddler-storytime",
+        "title": "Toddler Storytime — Los Altos Library — Wednesday, December 9 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 78 chars",
+        "url": "https://southbaytoday.org/event/2026-12-09-toddler-storytime-2",
+        "title": "Toddler Storytime — Campbell Library — Wednesday, December 9 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 74 chars",
+        "url": "https://southbaytoday.org/event/2026-12-10-adulting-101-laundry-basics-101",
+        "title": "Adulting 101: Laundry Basics 101 — Thursday, December 10 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 71 chars",
+        "url": "https://southbaytoday.org/event/2026-12-10-alice-formerly-of-wonderland",
+        "title": "Alice, Formerly of Wonderland — Thursday, December 10 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 76 chars",
+        "url": "https://southbaytoday.org/event/2026-12-10-baby-lapsit-for-ages-0-18-months",
+        "title": "Baby Lapsit for Ages 0 - 18 Months — Thursday, December 10 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 86 chars",
+        "url": "https://southbaytoday.org/event/2026-12-10-baby-storytime-0-12-months-stay-and-play",
+        "title": "Baby Storytime (0-12 months) + Stay and Play — Thursday, December 10 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 83 chars",
+        "url": "https://southbaytoday.org/event/2026-12-10-frosty-s-christmas-bar-san-jose-ca",
+        "title": "Frosty&#39;s Christmas Bar - San Jose, CA — Thursday, December 10 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 80 chars",
+        "url": "https://southbaytoday.org/event/2026-12-10-human-rights-day-flag-raising-ceremony",
+        "title": "Human Rights Day Flag Raising Ceremony — Thursday, December 10 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 86 chars",
+        "url": "https://southbaytoday.org/event/2026-12-10-joseph-and-the-amazing-technicolor-dreamcoat",
+        "title": "Joseph and the Amazing Technicolor Dreamcoat — Thursday, December 10 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 84 chars",
+        "url": "https://southbaytoday.org/event/2026-12-10-making-spirits-bright-community-open-house",
+        "title": "Making Spirits Bright Community Open House — Thursday, December 10 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 75 chars",
+        "url": "https://southbaytoday.org/event/2026-12-10-no-sew-fabric-bird-ornament-craft",
+        "title": "No-Sew Fabric Bird Ornament Craft — Thursday, December 10 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 100 chars",
+        "url": "https://southbaytoday.org/event/2026-12-10-pageturners-the-amazing-adventures-of-kavalier-and-clay-by-michael-chabon",
+        "title": "Pageturners: The Amazing Adventures of Kavalier &amp; Clay by Michael Chabon — Thursday, December 10"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 79 chars",
+        "url": "https://southbaytoday.org/event/2026-12-10-teen-dungeons-and-dragons-social-club",
+        "title": "Teen Dungeons and Dragons Social Club — Thursday, December 10 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 78 chars",
+        "url": "https://southbaytoday.org/event/2026-12-10-teen-volunteer-club-with-humane-society-silicon-valley",
+        "title": "Teen Volunteer Club with Humane Society Silicon Valley — Thursday, December 10"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 75 chars",
+        "url": "https://southbaytoday.org/event/2026-12-10-wreath-making-workshop-thursday",
+        "title": "Wreath-Making Workshop (Thursday) — Thursday, December 10 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 82 chars",
+        "url": "https://southbaytoday.org/event/2026-12-11-create-cu-jumbo-bookmarks-and-open-studio",
+        "title": "Create CU: Jumbo Bookmarks and Open Studio — Friday, December 11 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 81 chars",
+        "url": "https://southbaytoday.org/event/2026-12-11-frosty-s-christmas-bar-san-jose-ca",
+        "title": "Frosty&#39;s Christmas Bar - San Jose, CA — Friday, December 11 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 75 chars",
+        "url": "https://southbaytoday.org/event/2026-12-11-in-the-christmas-mood-with-the-glenn-miller-orchestra",
+        "title": "In the Christmas Mood with the Glenn Miller Orchestra — Friday, December 11"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 84 chars",
+        "url": "https://southbaytoday.org/event/2026-12-11-joseph-and-the-amazing-technicolor-dreamcoat",
+        "title": "Joseph and the Amazing Technicolor Dreamcoat — Friday, December 11 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 72 chars",
+        "url": "https://southbaytoday.org/event/2026-12-11-learn-english-beyond-the-basics",
+        "title": "Learn English: Beyond the Basics — Friday, December 11 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 86 chars",
+        "url": "https://southbaytoday.org/event/2026-12-11-lil-athletes-for-ages-18-months-4-years",
+        "title": "Lil&#39; Athletes for Ages 18 Months - 4 Years — Friday, December 11 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 81 chars",
+        "url": "https://southbaytoday.org/event/2026-12-11-locked-in-teen-finals-study-space",
+        "title": "Locked in: Teen Finals Study Space! — Mitchell Park Library — Friday, December 11"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 77 chars",
+        "url": "https://southbaytoday.org/event/2026-12-11-locked-in-teen-finals-study-space-2",
+        "title": "Locked in: Teen Finals Study Space! — Rinconada Library — Friday, December 11"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 79 chars",
+        "url": "https://southbaytoday.org/event/2026-12-11-qi-gong-meditation-and-exercise-class",
+        "title": "Qi Gong Meditation &amp; Exercise Class — Friday, December 11 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 75 chars",
+        "url": "https://southbaytoday.org/event/2026-12-11-sharks-vs-kings-healthcare-heroes",
+        "title": "Sharks vs Kings — Healthcare Heroes — Friday, December 11 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 82 chars",
+        "url": "https://southbaytoday.org/event/2026-12-11-should-i-start-a-business-presented-by-score-silicon-valley",
+        "title": "Should I Start a Business? Presented by SCORE Silicon Valley — Friday, December 11"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 72 chars",
+        "url": "https://southbaytoday.org/event/2026-12-11-the-slackers-monkey-the-hellas",
+        "title": "The Slackers, Monkey, The Hellas — Friday, December 11 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 84 chars",
+        "url": "https://southbaytoday.org/event/2026-12-11-zoltan-kaszas-worldwide-ish-tour",
+        "title": "Zoltan Kaszas: Worldwide(ish) Tour — 9:30 PM — Friday, December 11 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 84 chars",
+        "url": "https://southbaytoday.org/event/2026-12-11-zoltan-kaszas-worldwide-ish-tour-2",
+        "title": "Zoltan Kaszas: Worldwide(ish) Tour — 7:15 PM — Friday, December 11 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 85 chars",
+        "url": "https://southbaytoday.org/event/2026-12-12-academy-of-classical-ballet-ca-presents-a-winter-wonderland",
+        "title": "Academy of Classical Ballet - CA presents a Winter Wonderland — Saturday, December 12"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 86 chars",
+        "url": "https://southbaytoday.org/event/2026-12-12-adult-and-teen-crafternoon-felted-snowmen",
+        "title": "Adult &amp; Teen Crafternoon: Felted Snowmen — Saturday, December 12 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 71 chars",
+        "url": "https://southbaytoday.org/event/2026-12-12-alice-formerly-of-wonderland",
+        "title": "Alice, Formerly of Wonderland — Saturday, December 12 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 76 chars",
+        "url": "https://southbaytoday.org/event/2026-12-12-breakfast-with-santa-pajama-party",
+        "title": "Breakfast with Santa: Pajama Party — Saturday, December 12 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 77 chars",
+        "url": "https://southbaytoday.org/event/2026-12-12-community-threads-holiday-placemat",
+        "title": "Community Threads: Holiday Placemat — Saturday, December 12 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 81 chars",
+        "url": "https://southbaytoday.org/event/2026-12-12-corita-s-legacy-a-panel-discussion",
+        "title": "Corita&#39;s Legacy: A Panel Discussion — Saturday, December 12 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 83 chars",
+        "url": "https://southbaytoday.org/event/2026-12-12-environmental-education-center-open-house",
+        "title": "Environmental Education Center Open House — Saturday, December 12 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 82 chars",
+        "url": "https://southbaytoday.org/event/2026-12-12-friends-of-the-library-holiday-book-sale",
+        "title": "Friends of the Library Holiday Book Sale — Saturday, December 12 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 83 chars",
+        "url": "https://southbaytoday.org/event/2026-12-12-frosty-s-christmas-bar-san-jose-ca",
+        "title": "Frosty&#39;s Christmas Bar - San Jose, CA — Saturday, December 12 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 83 chars",
+        "url": "https://southbaytoday.org/event/2026-12-12-habitat-restoration-french-broom-removal",
+        "title": "Habitat Restoration: French Broom Removal — Saturday, December 12 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 73 chars",
+        "url": "https://southbaytoday.org/event/2026-12-12-holiday-spectacular-symphony-san-jose",
+        "title": "Holiday Spectacular – Symphony San Jose — 2:30 PM — Saturday, December 12"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 73 chars",
+        "url": "https://southbaytoday.org/event/2026-12-12-holiday-spectacular-symphony-san-jose-2",
+        "title": "Holiday Spectacular – Symphony San Jose — 7:30 PM — Saturday, December 12"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 71 chars",
+        "url": "https://southbaytoday.org/event/2026-12-12-illumination-a-celebration-of-youth-creativity",
+        "title": "Illumination: A Celebration of Youth Creativity — Saturday, December 12"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 78 chars",
+        "url": "https://southbaytoday.org/event/2026-12-12-joseph-and-the-amazing-technicolor-dreamcoat",
+        "title": "Joseph and the Amazing Technicolor Dreamcoat — 3:00 PM — Saturday, December 12"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 78 chars",
+        "url": "https://southbaytoday.org/event/2026-12-12-joseph-and-the-amazing-technicolor-dreamcoat-2",
+        "title": "Joseph and the Amazing Technicolor Dreamcoat — 8:00 PM — Saturday, December 12"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 77 chars",
+        "url": "https://southbaytoday.org/event/2026-12-12-locked-in-teen-finals-study-space",
+        "title": "Locked in: Teen Finals Study Space! — Saturday, December 12 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 78 chars",
+        "url": "https://southbaytoday.org/event/2026-12-12-peninsula-women-s-chorus-concert",
+        "title": "Peninsula Women&#39;s Chorus Concert — Saturday, December 12 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 107 chars",
+        "url": "https://southbaytoday.org/event/2026-12-12-sacred-heart-community-services-annual-holiday-food-box-packing-and-service-day",
+        "title": "Sacred Heart Community Services | Annual Holiday Food Box Packing &amp; Service Day — Saturday, December 12"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 71 chars",
+        "url": "https://southbaytoday.org/event/2026-12-12-santa-claus-is-coming-to-town",
+        "title": "Santa Claus is Coming to Town — Saturday, December 12 — South Bay Today"
+      },
+      {
+        "severity": "info",
+        "code": "thin-content",
+        "message": "page has ~147 words",
+        "url": "https://southbaytoday.org/event/2026-12-12-santa-claus-is-coming-to-town"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 74 chars",
+        "url": "https://southbaytoday.org/event/2026-12-12-santa-paws-hosted-by-humane-society-silicon-valley",
+        "title": "Santa Paws hosted by Humane Society Silicon Valley — Saturday, December 12"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 81 chars",
+        "url": "https://southbaytoday.org/event/2026-12-12-teen-holiday-cookie-decorating-workshop",
+        "title": "Teen Holiday Cookie Decorating Workshop — Saturday, December 12 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 84 chars",
+        "url": "https://southbaytoday.org/event/2026-12-12-the-original-san-jose-nutcracker",
+        "title": "The Original San Jose Nutcracker — 2:00 PM — Saturday, December 12 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 84 chars",
+        "url": "https://southbaytoday.org/event/2026-12-12-the-original-san-jose-nutcracker-2",
+        "title": "The Original San Jose Nutcracker — 7:30 PM — Saturday, December 12 — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 74 chars",
+        "url": "https://southbaytoday.org/event/2026-12-12-tiny-toots-concert-farmer-arann",
+        "title": "Tiny Toots Concert: Farmer Arann — Saturday, December 12 — South Bay Today"
+      }
+    ]
+  },
+  "searchConsole": {
+    "available": false,
+    "reason": "no Search Console credentials — set GSC_SERVICE_ACCOUNT_JSON (raw or base64) or GSC_SERVICE_ACCOUNT_FILE",
+    "findings": []
+  },
+  "status": "COMPLETE",
+  "execution": {
+    "datePacific": "2026-12-01",
+    "mode": "normal",
+    "host": "Mini",
+    "method": "Shared-lock prepare and publish with an isolated worktree",
+    "apiHelperOptional": true,
+    "nativeBrowserSlices": 2,
+    "ownedBrowserTabsClosed": 2,
+    "browserLeasesReleased": 2,
+    "sourceWritesSettled": 2
+  },
+  "browserSearchConsole": {
+    "status": "verified",
+    "observationDate": "2026-12-01",
+    "browserHost": "Mini Brave",
+    "visibleAccount": "stanwoodventures@gmail.com",
+    "verifiedUrlPrefixProperty": "https://southbaytoday.org/",
+    "performance": {
+      "type": "Web",
+      "current": [
+        "2026-11-02",
+        "2026-11-29"
+      ],
+      "previous": [
+        "2026-10-05",
+        "2026-11-01"
+      ],
+      "clicks": 759,
+      "previousClicks": 787,
+      "clicksChangePercent": -3.6,
+      "impressionsApprox": 33500,
+      "previousImpressionsApprox": 28500,
+      "ctrPercent": 2.3,
+      "previousCtrPercent": 2.8,
+      "averagePosition": 9.5,
+      "previousAveragePosition": 7.1,
+      "topQueries": [
+        {
+          "query": "los altos festival of lights 2026",
+          "clicks": 6,
+          "previousClicks": 0,
+          "clicksDifference": 6,
+          "impressions": 1030,
+          "previousImpressions": 0,
+          "impressionsDifference": 1030
+        },
+        {
+          "query": "koyote san jose",
+          "clicks": 6,
+          "previousClicks": 1,
+          "clicksDifference": 5,
+          "impressions": 94,
+          "previousImpressions": 50,
+          "impressionsDifference": 44
+        },
+        {
+          "query": "things to do in south bay today",
+          "clicks": 5,
+          "previousClicks": 3,
+          "clicksDifference": 2,
+          "impressions": 42,
+          "previousImpressions": 34,
+          "impressionsDifference": 8
+        },
+        {
+          "query": "los altos light parade 2026",
+          "clicks": 4,
+          "previousClicks": 0,
+          "clicksDifference": 4,
+          "impressions": 332,
+          "previousImpressions": 0,
+          "impressionsDifference": 332
+        },
+        {
+          "query": "south bay events today",
+          "clicks": 4,
+          "previousClicks": 4,
+          "clicksDifference": 0,
+          "impressions": 67,
+          "previousImpressions": 66,
+          "impressionsDifference": 1
+        },
+        {
+          "query": "saratoga candy cane village",
+          "clicks": 4,
+          "previousClicks": 0,
+          "clicksDifference": 4,
+          "impressions": 58,
+          "previousImpressions": 0,
+          "impressionsDifference": 58
+        },
+        {
+          "query": "montalvo yuletide boutique",
+          "clicks": 3,
+          "previousClicks": 0,
+          "clicksDifference": 3,
+          "impressions": 57,
+          "previousImpressions": 0,
+          "impressionsDifference": 57
+        },
+        {
+          "query": "candy cane village saratoga",
+          "clicks": 3,
+          "previousClicks": 0,
+          "clicksDifference": 3,
+          "impressions": 30,
+          "previousImpressions": 0,
+          "impressionsDifference": 30
+        },
+        {
+          "query": "events south bay today",
+          "clicks": 3,
+          "previousClicks": 1,
+          "clicksDifference": 2,
+          "impressions": 26,
+          "previousImpressions": 29,
+          "impressionsDifference": -3
+        },
+        {
+          "query": "things to do in south bay area today",
+          "clicks": 3,
+          "previousClicks": 1,
+          "clicksDifference": 2,
+          "impressions": 15,
+          "previousImpressions": 15,
+          "impressionsDifference": 0
+        }
+      ],
+      "topPages": [
+        {
+          "url": "https://southbaytoday.org/",
+          "clicks": 63,
+          "previousClicks": 59,
+          "clicksDifference": 4,
+          "impressions": 1142,
+          "previousImpressions": 1277,
+          "impressionsDifference": -135
+        },
+        {
+          "url": "https://southbaytoday.org/event/2026-11-29-50th-festival-of-lights-parade",
+          "clicks": 20,
+          "previousClicks": 0,
+          "clicksDifference": 20,
+          "impressions": 2991,
+          "previousImpressions": 0,
+          "impressionsDifference": 2991
+        },
+        {
+          "url": "https://southbaytoday.org/event/2026-11-26-thanksgiving-on-the-row",
+          "clicks": 15,
+          "previousClicks": 0,
+          "clicksDifference": 15,
+          "impressions": 489,
+          "previousImpressions": 0,
+          "impressionsDifference": 489
+        },
+        {
+          "url": "https://southbaytoday.org/event/2026-11-22-festival-of-lights-a-diwali-celebration",
+          "clicks": 15,
+          "previousClicks": 13,
+          "clicksDifference": 2,
+          "impressions": 245,
+          "previousImpressions": 181,
+          "impressionsDifference": 64
+        },
+        {
+          "url": "https://southbaytoday.org/event/2026-11-07-diwali-cultural-celebration",
+          "clicks": 11,
+          "previousClicks": 0,
+          "clicksDifference": 11,
+          "impressions": 78,
+          "previousImpressions": 3,
+          "impressionsDifference": 75
+        },
+        {
+          "url": "https://southbaytoday.org/event/2026-11-08-koyote",
+          "clicks": 10,
+          "previousClicks": 3,
+          "clicksDifference": 7,
+          "impressions": 384,
+          "previousImpressions": 196,
+          "impressionsDifference": 188
+        },
+        {
+          "url": "https://southbaytoday.org/event/2026-11-27-candy-cane-village",
+          "clicks": 10,
+          "previousClicks": 0,
+          "clicksDifference": 10,
+          "impressions": 181,
+          "previousImpressions": 28,
+          "impressionsDifference": 153
+        },
+        {
+          "url": "https://southbaytoday.org/event/2026-11-14-life-surge-san-jose",
+          "clicks": 8,
+          "previousClicks": 0,
+          "clicksDifference": 8,
+          "impressions": 746,
+          "previousImpressions": 90,
+          "impressionsDifference": 656
+        },
+        {
+          "url": "https://southbaytoday.org/event/2026-11-18-hunger-games-sunrise-on-the-reaping",
+          "clicks": 7,
+          "previousClicks": 0,
+          "clicksDifference": 7,
+          "impressions": 295,
+          "previousImpressions": 0,
+          "impressionsDifference": 295
+        },
+        {
+          "url": "https://southbaytoday.org/event/2026-12-13-holly-jolly-holiday-ice-premier-featuring-alysa-liu",
+          "clicks": 7,
+          "previousClicks": 1,
+          "clicksDifference": 6,
+          "impressions": 183,
+          "previousImpressions": 13,
+          "impressionsDifference": 170
+        }
+      ],
+      "highImpressionQueries": [
+        {
+          "query": "los altos festival of lights 2026",
+          "clicks": 6,
+          "previousClicks": 0,
+          "clicksDifference": 6,
+          "impressions": 1030,
+          "previousImpressions": 0,
+          "impressionsDifference": 1030,
+          "ctrPercent": 0.6,
+          "previousCtrPercent": 0.0,
+          "ctrDifferencePoints": 0.6,
+          "position": 7.3,
+          "previousPosition": 0,
+          "positionDifference": 7.3
+        },
+        {
+          "query": "tech news near me",
+          "clicks": 0,
+          "previousClicks": 0,
+          "clicksDifference": 0,
+          "impressions": 510,
+          "previousImpressions": 126,
+          "impressionsDifference": 384,
+          "ctrPercent": 0.0,
+          "previousCtrPercent": 0.0,
+          "ctrDifferencePoints": 0.0,
+          "position": 7.8,
+          "previousPosition": 9.1,
+          "positionDifference": -1.3
+        },
+        {
+          "query": "los altos parade 2026",
+          "clicks": 0,
+          "previousClicks": 0,
+          "clicksDifference": 0,
+          "impressions": 462,
+          "previousImpressions": 0,
+          "impressionsDifference": 462,
+          "ctrPercent": 0.0,
+          "previousCtrPercent": 0.0,
+          "ctrDifferencePoints": 0.0,
+          "position": 6.2,
+          "previousPosition": 0,
+          "positionDifference": 6.2
+        },
+        {
+          "query": "life surge san jose",
+          "clicks": 2,
+          "previousClicks": 0,
+          "clicksDifference": 2,
+          "impressions": 439,
+          "previousImpressions": 14,
+          "impressionsDifference": 425,
+          "ctrPercent": 0.5,
+          "previousCtrPercent": 0.0,
+          "ctrDifferencePoints": 0.5,
+          "position": 8.1,
+          "previousPosition": 9.1,
+          "positionDifference": -1
+        },
+        {
+          "query": "los altos light parade 2026",
+          "clicks": 4,
+          "previousClicks": 0,
+          "clicksDifference": 4,
+          "impressions": 332,
+          "previousImpressions": 0,
+          "impressionsDifference": 332,
+          "ctrPercent": 1.2,
+          "previousCtrPercent": 0.0,
+          "ctrDifferencePoints": 1.2,
+          "position": 6.4,
+          "previousPosition": 0,
+          "positionDifference": 6.4
+        },
+        {
+          "query": "los altos christmas parade 2026",
+          "clicks": 1,
+          "previousClicks": 0,
+          "clicksDifference": 1,
+          "impressions": 217,
+          "previousImpressions": 0,
+          "impressionsDifference": 217,
+          "ctrPercent": 0.5,
+          "previousCtrPercent": 0.0,
+          "ctrDifferencePoints": 0.5,
+          "position": 8.7,
+          "previousPosition": 0,
+          "positionDifference": 8.7
+        },
+        {
+          "query": "sami beigi san jose",
+          "clicks": 0,
+          "previousClicks": 1,
+          "clicksDifference": -1,
+          "impressions": 192,
+          "previousImpressions": 72,
+          "impressionsDifference": 120,
+          "ctrPercent": 0.0,
+          "previousCtrPercent": 1.4,
+          "ctrDifferencePoints": -1.4,
+          "position": 6.8,
+          "previousPosition": 4.3,
+          "positionDifference": 2.4
+        },
+        {
+          "query": "san jose volleyball camp",
+          "clicks": 0,
+          "previousClicks": 0,
+          "clicksDifference": 0,
+          "impressions": 140,
+          "previousImpressions": 0,
+          "impressionsDifference": 140,
+          "ctrPercent": 0.0,
+          "previousCtrPercent": 0.0,
+          "ctrDifferencePoints": 0.0,
+          "position": 63.7,
+          "previousPosition": 0,
+          "positionDifference": 63.7
+        },
+        {
+          "query": "free local events happening this week",
+          "clicks": 1,
+          "previousClicks": 2,
+          "clicksDifference": -1,
+          "impressions": 104,
+          "previousImpressions": 193,
+          "impressionsDifference": -89,
+          "ctrPercent": 1.0,
+          "previousCtrPercent": 1.0,
+          "ctrDifferencePoints": -0.1,
+          "position": 6.8,
+          "previousPosition": 4.8,
+          "positionDifference": 2
+        },
+        {
+          "query": "koyote san jose",
+          "clicks": 6,
+          "previousClicks": 1,
+          "clicksDifference": 5,
+          "impressions": 94,
+          "previousImpressions": 50,
+          "impressionsDifference": 44,
+          "ctrPercent": 6.4,
+          "previousCtrPercent": 2.0,
+          "ctrDifferencePoints": 4.4,
+          "position": 6.7,
+          "previousPosition": 6.7,
+          "positionDifference": 0
+        }
+      ],
+      "highImpressionPages": [
+        {
+          "url": "https://southbaytoday.org/event/2026-11-29-50th-festival-of-lights-parade",
+          "clicks": 20,
+          "previousClicks": 0,
+          "clicksDifference": 20,
+          "impressions": 2991,
+          "previousImpressions": 0,
+          "impressionsDifference": 2991,
+          "ctrPercent": 0.7,
+          "previousCtrPercent": 0.0,
+          "ctrDifferencePoints": 0.7,
+          "position": 6.9,
+          "previousPosition": 0,
+          "positionDifference": 6.9
+        },
+        {
+          "url": "https://southbaytoday.org/",
+          "clicks": 63,
+          "previousClicks": 59,
+          "clicksDifference": 4,
+          "impressions": 1142,
+          "previousImpressions": 1277,
+          "impressionsDifference": -135,
+          "ctrPercent": 5.5,
+          "previousCtrPercent": 4.6,
+          "ctrDifferencePoints": 0.9,
+          "position": 7,
+          "previousPosition": 8.3,
+          "positionDifference": -1.4
+        },
+        {
+          "url": "https://southbaytoday.org/tech",
+          "clicks": 0,
+          "previousClicks": 0,
+          "clicksDifference": 0,
+          "impressions": 990,
+          "previousImpressions": 879,
+          "impressionsDifference": 111,
+          "ctrPercent": 0.0,
+          "previousCtrPercent": 0.0,
+          "ctrDifferencePoints": 0.0,
+          "position": 23.4,
+          "previousPosition": 29.6,
+          "positionDifference": -6.3
+        },
+        {
+          "url": "https://southbaytoday.org/event/2026-11-14-life-surge-san-jose",
+          "clicks": 8,
+          "previousClicks": 0,
+          "clicksDifference": 8,
+          "impressions": 746,
+          "previousImpressions": 90,
+          "impressionsDifference": 656,
+          "ctrPercent": 1.1,
+          "previousCtrPercent": 0.0,
+          "ctrDifferencePoints": 1.1,
+          "position": 7.8,
+          "previousPosition": 6.8,
+          "positionDifference": 1
+        },
+        {
+          "url": "https://southbaytoday.org/event/2026-12-19-sami-beigi-live-in-san-jose",
+          "clicks": 5,
+          "previousClicks": 10,
+          "clicksDifference": -5,
+          "impressions": 663,
+          "previousImpressions": 244,
+          "impressionsDifference": 419,
+          "ctrPercent": 0.8,
+          "previousCtrPercent": 4.1,
+          "ctrDifferencePoints": -3.3,
+          "position": 6.3,
+          "previousPosition": 4.5,
+          "positionDifference": 1.8
+        },
+        {
+          "url": "https://southbaytoday.org/event/2026-11-26-thanksgiving-on-the-row",
+          "clicks": 15,
+          "previousClicks": 0,
+          "clicksDifference": 15,
+          "impressions": 489,
+          "previousImpressions": 0,
+          "impressionsDifference": 489,
+          "ctrPercent": 3.1,
+          "previousCtrPercent": 0.0,
+          "ctrDifferencePoints": 3.1,
+          "position": 6.8,
+          "previousPosition": 0,
+          "positionDifference": 6.8
+        },
+        {
+          "url": "https://southbaytoday.org/event/2026-11-08-koyote",
+          "clicks": 10,
+          "previousClicks": 3,
+          "clicksDifference": 7,
+          "impressions": 384,
+          "previousImpressions": 196,
+          "impressionsDifference": 188,
+          "ctrPercent": 2.6,
+          "previousCtrPercent": 1.5,
+          "ctrDifferencePoints": 1.1,
+          "position": 7.1,
+          "previousPosition": 7.3,
+          "positionDifference": -0.2
+        },
+        {
+          "url": "https://southbaytoday.org/event/2026-11-29-san-francisco-49ers-vs-seattle-seahawks",
+          "clicks": 0,
+          "previousClicks": 0,
+          "clicksDifference": 0,
+          "impressions": 352,
+          "previousImpressions": 13,
+          "impressionsDifference": 339,
+          "ctrPercent": 0.0,
+          "previousCtrPercent": 0.0,
+          "ctrDifferencePoints": 0.0,
+          "position": 9.1,
+          "previousPosition": 11.5,
+          "positionDifference": -2.4
+        },
+        {
+          "url": "https://southbaytoday.org/food",
+          "clicks": 2,
+          "previousClicks": 1,
+          "clicksDifference": 1,
+          "impressions": 331,
+          "previousImpressions": 318,
+          "impressionsDifference": 13,
+          "ctrPercent": 0.6,
+          "previousCtrPercent": 0.3,
+          "ctrDifferencePoints": 0.3,
+          "position": 32.3,
+          "previousPosition": 19.7,
+          "positionDifference": 12.6
+        },
+        {
+          "url": "https://southbaytoday.org/event/2026-11-18-hunger-games-sunrise-on-the-reaping",
+          "clicks": 7,
+          "previousClicks": 0,
+          "clicksDifference": 7,
+          "impressions": 295,
+          "previousImpressions": 0,
+          "impressionsDifference": 295,
+          "ctrPercent": 2.4,
+          "previousCtrPercent": 0.0,
+          "ctrDifferencePoints": 2.4,
+          "position": 6.4,
+          "previousPosition": 0,
+          "positionDifference": 6.4
+        }
+      ],
+      "notes": [
+        "The November 29 Los Altos parade had 2,991 impressions and 20 clicks. The event had already passed when this run began.",
+        "The December 19 Sami Beigi page ranked 6.3 with 663 impressions and 5 clicks. The theater’s listing confirmed the venue and ticket path.",
+        "Tech drew 990 impressions, zero clicks and average position 23.4. The page covers local companies, hiring and funding, so broad tech-news demand alone did not justify a copy change."
+      ]
+    },
+    "pageIndexing": {
+      "reportDate": "2026-11-26",
+      "indexed": 10613,
+      "notIndexed": 7535,
+      "indexedChangeSincePriorReport": 1103,
+      "notIndexedChangeSincePriorReport": 2650,
+      "exclusionReasons": {
+        "404": 4271,
+        "noindex": 1523,
+        "redirect": 104,
+        "alternateCanonical": 82,
+        "robots": 1,
+        "discoveredNotIndexed": 814,
+        "crawledNotIndexed": 739,
+        "otherCanonical": 1
+      },
+      "submitted": {
+        "indexedApprox": 3510,
+        "excluded": 886,
+        "noindex": 18,
+        "404": 11,
+        "discoveredNotIndexed": 814,
+        "crawledNotIndexed": 43
+      },
+      "verifiedLive": [
+        {
+          "path": "/event/2026-12-02-ell-english-language-learner-conversation-club",
+          "status": 200,
+          "sitemap": true,
+          "canonical": "https://southbaytoday.org/event/2026-12-02-ell-english-language-learner-conversation-club",
+          "robots": null,
+          "xRobots": null
+        },
+        {
+          "path": "/event/2026-12-02-esl-classes-with-evergreen-valley-college-evc-esl-501-reading-and-writing-1",
+          "status": 200,
+          "sitemap": true,
+          "canonical": "https://southbaytoday.org/event/2026-12-02-esl-classes-with-evergreen-valley-college-evc-esl-501-reading-and-writing-1",
+          "robots": null,
+          "xRobots": null
+        },
+        {
+          "path": "/event/2026-11-29-board-game-zone",
+          "status": 200,
+          "sitemap": false,
+          "canonical": "https://southbaytoday.org/event/2026-11-29-board-game-zone",
+          "robots": null,
+          "xRobots": null
+        },
+        {
+          "path": "/event/2027-01-10-fopal-book-sale",
+          "status": 200,
+          "sitemap": true,
+          "canonical": "https://southbaytoday.org/event/2027-01-10-fopal-book-sale",
+          "robots": null,
+          "xRobots": null
+        },
+        {
+          "path": "/event/2026-11-28-hammer-presents-merry-achi-christmas-2026-2",
+          "status": 200,
+          "sitemap": false,
+          "canonical": "https://southbaytoday.org/event/2026-11-28-hammer-presents-merry-achi-christmas-2026-2",
+          "robots": null,
+          "xRobots": null
+        },
+        {
+          "path": "/event/2027-03-25-david-nihill-taking-tangents-tour",
+          "status": 200,
+          "sitemap": true,
+          "canonical": "https://southbaytoday.org/event/2027-03-25-david-nihill-taking-tangents-tour",
+          "robots": null,
+          "xRobots": null
+        },
+        {
+          "path": "/event/2027-03-21-saint-michael-trio-what-s-the-big-deal-about-beethoven",
+          "status": 200,
+          "sitemap": true,
+          "canonical": "https://southbaytoday.org/event/2027-03-21-saint-michael-trio-what-s-the-big-deal-about-beethoven",
+          "robots": null,
+          "xRobots": null
+        },
+        {
+          "path": "/event/2027-03-05-learn-english-beyond-the-basics",
+          "status": 200,
+          "sitemap": true,
+          "canonical": "https://southbaytoday.org/event/2027-03-05-learn-english-beyond-the-basics",
+          "robots": null,
+          "xRobots": null
+        },
+        {
+          "path": "/event/2027-04-09-artnow-2027-what-we-carry-exhibition-opens",
+          "status": 200,
+          "sitemap": true,
+          "canonical": "https://southbaytoday.org/event/2027-04-09-artnow-2027-what-we-carry-exhibition-opens",
+          "robots": null,
+          "xRobots": null
+        },
+        {
+          "path": "/event/2027-03-06-mindfulness-meditation",
+          "status": 200,
+          "sitemap": true,
+          "canonical": "https://southbaytoday.org/event/2027-03-06-mindfulness-meditation",
+          "robots": null,
+          "xRobots": null
+        },
+        {
+          "path": "/event/2027-03-20-ceef-and-cusd-run-for-great-schools-5k-kids-dash",
+          "status": 200,
+          "sitemap": true,
+          "canonical": "https://southbaytoday.org/event/2027-03-20-ceef-and-cusd-run-for-great-schools-5k-kids-dash",
+          "robots": null,
+          "xRobots": null
+        },
+        {
+          "path": "/event/2027-03-06-family-concert-dave-rocha-jazz-trio-adventures-in-jazz-for-children",
+          "status": 200,
+          "sitemap": true,
+          "canonical": "https://southbaytoday.org/event/2027-03-06-family-concert-dave-rocha-jazz-trio-adventures-in-jazz-for-children",
+          "robots": null,
+          "xRobots": null
+        },
+        {
+          "path": "/event/2027-03-06-meditation-with-sara",
+          "status": 200,
+          "sitemap": true,
+          "canonical": "https://southbaytoday.org/event/2027-03-06-meditation-with-sara",
+          "robots": null,
+          "xRobots": null
+        },
+        {
+          "path": "/event/2027-03-06-chair-yoga-with-patricia-becker",
+          "status": 200,
+          "sitemap": true,
+          "canonical": "https://southbaytoday.org/event/2027-03-06-chair-yoga-with-patricia-becker",
+          "robots": null,
+          "xRobots": null
+        },
+        {
+          "path": "/event/2027-02-13-football-fun-at-maples-stanford-men-s-basketball-vs-virginia-tech",
+          "status": 200,
+          "sitemap": true,
+          "canonical": "https://southbaytoday.org/event/2027-02-13-football-fun-at-maples-stanford-men-s-basketball-vs-virginia-tech",
+          "robots": null,
+          "xRobots": null
+        },
+        {
+          "path": "/events/2026-12-09",
+          "status": 200,
+          "sitemap": true,
+          "canonical": "https://southbaytoday.org/events/2026-12-09",
+          "robots": null,
+          "xRobots": null
+        },
+        {
+          "path": "/events/2026-12-15",
+          "status": 200,
+          "sitemap": true,
+          "canonical": "https://southbaytoday.org/events/2026-12-15",
+          "robots": null,
+          "xRobots": null
+        },
+        {
+          "path": "/events/2026-12-20",
+          "status": 200,
+          "sitemap": true,
+          "canonical": "https://southbaytoday.org/events/2026-12-20",
+          "robots": null,
+          "xRobots": null
+        },
+        {
+          "path": "/events/2026-12-28",
+          "status": 200,
+          "sitemap": true,
+          "canonical": "https://southbaytoday.org/events/2026-12-28",
+          "robots": null,
+          "xRobots": null
+        },
+        {
+          "path": "/events/2027-01-09",
+          "status": 200,
+          "sitemap": true,
+          "canonical": "https://southbaytoday.org/events/2027-01-09",
+          "robots": null,
+          "xRobots": null
+        }
+      ],
+      "interpretation": "The sampled future exclusions returned 200, had no live noindex and were in the current sitemap. Google also passed a live test for the sampled Saratoga noindex. Recently expired examples had already aged out of the sitemap under the existing policy."
+    },
+    "sitemaps": {
+      "index": {
+        "path": "/sitemap-index.xml",
+        "status": "Success",
+        "lastRead": "2026-11-28",
+        "discovered": 3961
+      },
+      "children": [
+        {
+          "path": "/sitemap-0.xml",
+          "status": "Success",
+          "lastRead": "2026-11-30",
+          "discovered": 3695
+        },
+        {
+          "path": "/sitemap-newsletters.xml",
+          "status": "Success",
+          "lastRead": "2026-11-29",
+          "discovered": 158
+        },
+        {
+          "path": "/sitemap-plans.xml",
+          "status": "Success",
+          "lastRead": "2026-11-26",
+          "discovered": 108
+        }
+      ]
+    },
+    "experience": {
+      "reportDate": "2026-11-29",
+      "coreWebVitals": "Insufficient field data for mobile and desktop.",
+      "https": {
+        "valid": 426,
+        "critical": 0
+      },
+      "breadcrumbs": {
+        "valid": 407,
+        "critical": 0
+      },
+      "events": {
+        "valid": 569,
+        "critical": 0,
+        "warnings": "Optional performer, organizer, schedule and offer fields."
+      },
+      "manualActions": "No issues detected",
+      "securityIssues": "No issues detected"
+    },
+    "urlInspections": [
+      {
+        "url": "https://southbaytoday.org/event/2026-12-02-ell-english-language-learner-conversation-club",
+        "googleResult": "Excluded after a Nov. 23 404",
+        "presentHttpStatus": 200,
+        "inSitemap": true
+      },
+      {
+        "url": "https://southbaytoday.org/event/2027-03-25-david-nihill-taking-tangents-tour",
+        "googleResult": "Excluded after a Nov. 18 noindex",
+        "liveTest": "URL is available to Google and can be indexed",
+        "liveEnhancements": [
+          "Event",
+          "Breadcrumbs"
+        ],
+        "presentHttpStatus": 200,
+        "inSitemap": true
+      },
+      {
+        "url": "https://southbaytoday.org/event/2026-12-13-holly-jolly-holiday-ice-premier-featuring-alysa-liu",
+        "googleResult": "Indexed",
+        "enhancements": [
+          "HTTPS",
+          "Event",
+          "Breadcrumbs"
+        ]
+      },
+      {
+        "url": "https://southbaytoday.org/camps",
+        "googleResult": "Indexed",
+        "enhancements": [
+          "HTTPS"
+        ]
+      },
+      {
+        "url": "https://southbaytoday.org/event/2026-12-19-sami-beigi-live-in-san-jose",
+        "googleResult": "Indexed",
+        "enhancements": [
+          "HTTPS",
+          "Event",
+          "Breadcrumbs"
+        ]
+      },
+      {
+        "url": "https://southbaytoday.org/event/2026-12-04-holiday-tree-lighting-at-lytton-plaza",
+        "googleResult": "URL unknown to Google at inspection",
+        "liveTest": "URL is available to Google and can be indexed",
+        "liveEnhancements": [
+          "Event",
+          "Breadcrumbs"
+        ],
+        "presentHttpStatus": 200,
+        "inSitemap": true
+      }
+    ],
+    "actions": {
+      "requestIndexing": [
+        {
+          "url": "https://southbaytoday.org/event/2026-12-04-holiday-tree-lighting-at-lytton-plaza",
+          "sourceResult": "Accepted into the priority crawl queue",
+          "indexedAtTimeOfInspection": false
+        }
+      ],
+      "sitemapSubmissions": [],
+      "validateFix": [],
+      "notes": "The submitted sitemap and all children reported Success. Current live evidence resolved the sampled historical failures."
+    }
+  },
+  "traffic": {
+    "generatedAt": "2026-12-01T09:15:38.064Z",
+    "completeThrough": "2026-11-30",
+    "windows": {
+      "last7": {
+        "since": "2026-11-24",
+        "until": "2026-11-30",
+        "days": 7
+      },
+      "prior7": {
+        "since": "2026-11-17",
+        "until": "2026-11-23",
+        "days": 7
+      },
+      "last30": {
+        "since": "2026-11-01",
+        "until": "2026-11-30",
+        "days": 30
+      },
+      "prior30": {
+        "since": "2026-10-02",
+        "until": "2026-10-31",
+        "days": 30
+      }
+    },
+    "traffic": {
+      "last7Days": {
+        "visitors": 5326,
+        "pageviews": 6675,
+        "previous": {
+          "visitors": 3172,
+          "pageviews": 4021
+        },
+        "changePercent": {
+          "visitors": 67.9,
+          "pageviews": 66
+        }
+      },
+      "last30Days": {
+        "visitors": 16801,
+        "pageviews": 20081,
+        "previous": {
+          "visitors": 10419,
+          "pageviews": 12533
+        },
+        "changePercent": {
+          "visitors": 61.3,
+          "pageviews": 60.2
+        }
+      }
+    },
+    "topPages": [
+      {
+        "requestPath": "/events",
+        "visitors": 869,
+        "pageviews": 943
+      },
+      {
+        "requestPath": "/",
+        "visitors": 482,
+        "pageviews": 530
+      },
+      {
+        "requestPath": "/events/2026-11-14",
+        "visitors": 405,
+        "pageviews": 410
+      },
+      {
+        "requestPath": "/event/2026-11-06-friday-crafternoons",
+        "visitors": 343,
+        "pageviews": 344
+      },
+      {
+        "requestPath": "/event/2026-11-18-knitting-crocheting-tatting-bobbin-lace-club",
+        "visitors": 236,
+        "pageviews": 237
+      },
+      {
+        "requestPath": "/camps",
+        "visitors": 215,
+        "pageviews": 217
+      },
+      {
+        "requestPath": "/events/2026-11-06",
+        "visitors": 133,
+        "pageviews": 136
+      },
+      {
+        "requestPath": "/events/2026-10-24",
+        "visitors": 121,
+        "pageviews": 121
+      },
+      {
+        "requestPath": "/events/2026-11-04",
+        "visitors": 102,
+        "pageviews": 102
+      },
+      {
+        "requestPath": "/events/2026-10-17",
+        "visitors": 93,
+        "pageviews": 93
+      },
+      {
+        "requestPath": "/events/2026-10-22",
+        "visitors": 89,
+        "pageviews": 89
+      },
+      {
+        "requestPath": "/events/2026-11-10",
+        "visitors": 86,
+        "pageviews": 86
+      }
+    ],
+    "topReferrers": [
+      {
+        "referrerHostname": "(direct / unknown)",
+        "visitors": 15110,
+        "pageviews": 17893
+      },
+      {
+        "referrerHostname": "google.com",
+        "visitors": 1035,
+        "pageviews": 1179
+      },
+      {
+        "referrerHostname": "duckduckgo.com",
+        "visitors": 133,
+        "pageviews": 146
+      },
+      {
+        "referrerHostname": "bing.com",
+        "visitors": 83,
+        "pageviews": 95
+      },
+      {
+        "referrerHostname": "search.yahoo.com",
+        "visitors": 50,
+        "pageviews": 60
+      },
+      {
+        "referrerHostname": "l.meta.ai",
+        "visitors": 24,
+        "pageviews": 46
+      },
+      {
+        "referrerHostname": "coyotemedia.org",
+        "visitors": 14,
+        "pageviews": 17
+      },
+      {
+        "referrerHostname": "search.brave.com",
+        "visitors": 9,
+        "pageviews": 12
+      },
+      {
+        "referrerHostname": "com.google.android.gm",
+        "visitors": 8,
+        "pageviews": 9
+      },
+      {
+        "referrerHostname": "nextdoor.com",
+        "visitors": 6,
+        "pageviews": 6
+      },
+      {
+        "referrerHostname": "gemini.google.com",
+        "visitors": 4,
+        "pageviews": 4
+      },
+      {
+        "referrerHostname": "com.google.android.googlequicksearchbox",
+        "visitors": 3,
+        "pageviews": 3
+      }
+    ],
+    "aiReferrers": [
+      {
+        "referrerHostname": "gemini.google.com",
+        "visitors": 4,
+        "pageviews": 4
+      }
+    ],
+    "topCountries": [
+      {
+        "country": "SG",
+        "visitors": 5113,
+        "pageviews": 5260
+      },
+      {
+        "country": "US",
+        "visitors": 2979,
+        "pageviews": 5552
+      },
+      {
+        "country": "CN",
+        "visitors": 1158,
+        "pageviews": 1170
+      },
+      {
+        "country": "TR",
+        "visitors": 563,
+        "pageviews": 573
+      },
+      {
+        "country": "BD",
+        "visitors": 520,
+        "pageviews": 543
+      },
+      {
+        "country": "HK",
+        "visitors": 476,
+        "pageviews": 478
+      },
+      {
+        "country": "PK",
+        "visitors": 398,
+        "pageviews": 413
+      },
+      {
+        "country": "PH",
+        "visitors": 391,
+        "pageviews": 399
+      }
+    ],
+    "notFoundPages": [
+      {
+        "requestPath": "/event/2026-11-02-reading-to-children",
+        "visitors": 13,
+        "pageviews": 13
+      },
+      {
+        "requestPath": "/event/2026-11-07-crochet-and-knitting-club",
+        "visitors": 9,
+        "pageviews": 9
+      },
+      {
+        "requestPath": "/event/2026-11-17-knitting-crocheting-tatting-bobbin-lace-club",
+        "visitors": 9,
+        "pageviews": 9
+      },
+      {
+        "requestPath": "/event/2026-11-08-crochet-and-knitting-club",
+        "visitors": 8,
+        "pageviews": 8
+      },
+      {
+        "requestPath": "/event/2026-11-03-friday-crafternoons",
+        "visitors": 5,
+        "pageviews": 5
+      },
+      {
+        "requestPath": "/event/2026-11-10-knitting-crocheting-tatting-bobbin-lace-club",
+        "visitors": 5,
+        "pageviews": 5
+      },
+      {
+        "requestPath": "/event/2026-11-11-knitting-crocheting-tatting-bobbin-lace-club",
+        "visitors": 5,
+        "pageviews": 5
+      },
+      {
+        "requestPath": "/event/2026-11-12-knitting-crocheting-tatting-bobbin-lace-club",
+        "visitors": 5,
+        "pageviews": 5
+      },
+      {
+        "requestPath": "/event/2026-11-13-knitting-crocheting-tatting-bobbin-lace-club",
+        "visitors": 5,
+        "pageviews": 5
+      },
+      {
+        "requestPath": "/event/2026-11-14-knitting-crocheting-tatting-bobbin-lace-club",
+        "visitors": 5,
+        "pageviews": 5
+      },
+      {
+        "requestPath": "/event/2026-11-27-knitting-crocheting-tatting-bobbin-lace-club",
+        "visitors": 5,
+        "pageviews": 5
+      },
+      {
+        "requestPath": "/event/2026-06-27-dungeons-and-dragons-summer-mini-campaign",
+        "visitors": 4,
+        "pageviews": 4
+      }
+    ]
+  },
+  "health": {
+    "reportGeneratedAt": "2026-12-01T09:15:36.856Z",
+    "artifacts": [
+      {
+        "name": "Events",
+        "file": "upcoming-events.json",
+        "cadence": "daily",
+        "exists": true,
+        "generatedAt": "2026-12-01T06:36:02.618Z",
+        "ageHours": 2.659507222222222,
+        "stale": false,
+        "itemCount": 1600,
+        "fileSizeKB": 2518,
+        "warnings": []
+      },
+      {
+        "name": "Upcoming Meetings",
+        "file": "upcoming-meetings.json",
+        "cadence": "daily",
+        "exists": true,
+        "generatedAt": "2026-12-01T04:11:16.532Z",
+        "ageHours": 5.072309166666667,
+        "stale": false,
+        "itemCount": 11,
+        "fileSizeKB": 12,
+        "warnings": []
+      },
+      {
+        "name": "Digests",
+        "file": "digests.json",
+        "cadence": "daily",
+        "exists": true,
+        "generatedAt": "2026-11-25T04:53:41.612Z",
+        "ageHours": 148.3653425,
+        "stale": true,
+        "itemCount": 11,
+        "fileSizeKB": 19,
+        "warnings": [
+          "stale (>48h)"
+        ]
+      },
+      {
+        "name": "City Briefings",
+        "file": "city-briefings.json",
+        "cadence": "daily",
+        "exists": true,
+        "generatedAt": "2026-12-01T04:19:28.205Z",
+        "ageHours": 4.935735833333333,
+        "stale": false,
+        "itemCount": 11,
+        "fileSizeKB": 14,
+        "warnings": []
+      },
+      {
+        "name": "Around Town",
+        "file": "around-town.json",
+        "cadence": "daily",
+        "exists": true,
+        "generatedAt": "2026-12-01T04:19:11.639Z",
+        "ageHours": 4.9403375,
+        "stale": false,
+        "itemCount": 3,
+        "fileSizeKB": 2,
+        "warnings": []
+      },
+      {
+        "name": "Restaurant Radar",
+        "file": "restaurant-radar.json",
+        "cadence": "daily",
+        "exists": true,
+        "generatedAt": "2026-12-01T04:19:45.060Z",
+        "ageHours": 4.931053888888889,
+        "stale": false,
+        "itemCount": 4,
+        "fileSizeKB": 2,
+        "warnings": []
+      },
+      {
+        "name": "SCC Food Openings",
+        "file": "scc-food-openings.json",
+        "cadence": "daily",
+        "exists": true,
+        "generatedAt": "2026-12-01T04:19:44.957Z",
+        "ageHours": 4.9310825,
+        "stale": false,
+        "itemCount": 25,
+        "fileSizeKB": 15,
+        "warnings": []
+      },
+      {
+        "name": "Permits",
+        "file": "permit-pulse.json",
+        "cadence": "daily",
+        "exists": true,
+        "generatedAt": "2026-12-01T04:11:16.758Z",
+        "ageHours": 5.0722491666666665,
+        "stale": false,
+        "itemCount": 9,
+        "fileSizeKB": 4,
+        "warnings": []
+      },
+      {
+        "name": "APOD",
+        "file": "apod.json",
+        "cadence": "daily",
+        "exists": true,
+        "generatedAt": "2026-12-01T04:20:05.980Z",
+        "ageHours": 4.925243055555556,
+        "stale": false,
+        "itemCount": 12,
+        "fileSizeKB": 17,
+        "warnings": []
+      },
+      {
+        "name": "Weekend Picks",
+        "file": "weekend-picks.json",
+        "cadence": "weekly",
+        "exists": true,
+        "generatedAt": "2026-12-01T04:19:31.873Z",
+        "ageHours": 4.934717222222222,
+        "stale": false,
+        "itemCount": 4,
+        "fileSizeKB": 4,
+        "warnings": []
+      },
+      {
+        "name": "Spring Break Picks",
+        "file": "spring-break-picks.json",
+        "cadence": "seasonal",
+        "exists": true,
+        "generatedAt": "2026-04-14T02:12:14.623Z",
+        "ageHours": 5551.0561755555555,
+        "stale": true,
+        "itemCount": 12,
+        "fileSizeKB": 7,
+        "warnings": [
+          "stale (>720h)"
+        ]
+      },
+      {
+        "name": "Photos",
+        "file": "photos.json",
+        "cadence": "daily",
+        "exists": true,
+        "generatedAt": "2026-12-01T04:20:05.833Z",
+        "ageHours": 4.925283888888889,
+        "stale": false,
+        "itemCount": 80,
+        "fileSizeKB": 38,
+        "warnings": []
+      },
+      {
+        "name": "Curated Photos",
+        "file": "curated-photos.json",
+        "cadence": "daily",
+        "exists": true,
+        "generatedAt": null,
+        "ageHours": null,
+        "stale": false,
+        "itemCount": 137,
+        "fileSizeKB": 73,
+        "warnings": [
+          "no generatedAt timestamp"
+        ]
+      },
+      {
+        "name": "Short URLs",
+        "file": "short-urls.json",
+        "cadence": "on-demand",
+        "exists": true,
+        "generatedAt": null,
+        "ageHours": null,
+        "stale": false,
+        "itemCount": 67,
+        "fileSizeKB": 22,
+        "warnings": []
+      }
+    ],
+    "summary": {
+      "total": 14,
+      "stale": 2,
+      "warnings": 3,
+      "missing": 0
+    }
+  },
+  "crawlerSurfaces": [
+    {
+      "agent": "Googlebot",
+      "path": "/robots.txt",
+      "status": 200,
+      "validContent": true,
+      "challenged": false
+    },
+    {
+      "agent": "Googlebot",
+      "path": "/llms.txt",
+      "status": 200,
+      "validContent": true,
+      "challenged": false
+    },
+    {
+      "agent": "Googlebot",
+      "path": "/rss.xml",
+      "status": 200,
+      "validContent": true,
+      "challenged": false
+    },
+    {
+      "agent": "Googlebot",
+      "path": "/sitemap-index.xml",
+      "status": 200,
+      "validContent": true,
+      "challenged": false
+    },
+    {
+      "agent": "Bingbot",
+      "path": "/robots.txt",
+      "status": 200,
+      "validContent": true,
+      "challenged": false
+    },
+    {
+      "agent": "Bingbot",
+      "path": "/llms.txt",
+      "status": 200,
+      "validContent": true,
+      "challenged": false
+    },
+    {
+      "agent": "Bingbot",
+      "path": "/rss.xml",
+      "status": 200,
+      "validContent": true,
+      "challenged": false
+    },
+    {
+      "agent": "Bingbot",
+      "path": "/sitemap-index.xml",
+      "status": 200,
+      "validContent": true,
+      "challenged": false
+    },
+    {
+      "agent": "OAI-SearchBot",
+      "path": "/robots.txt",
+      "status": 200,
+      "validContent": true,
+      "challenged": false
+    },
+    {
+      "agent": "OAI-SearchBot",
+      "path": "/llms.txt",
+      "status": 200,
+      "validContent": true,
+      "challenged": false
+    },
+    {
+      "agent": "OAI-SearchBot",
+      "path": "/rss.xml",
+      "status": 200,
+      "validContent": true,
+      "challenged": false
+    },
+    {
+      "agent": "OAI-SearchBot",
+      "path": "/sitemap-index.xml",
+      "status": 200,
+      "validContent": true,
+      "challenged": false
+    },
+    {
+      "agent": "ChatGPT-User",
+      "path": "/robots.txt",
+      "status": 200,
+      "validContent": true,
+      "challenged": false
+    },
+    {
+      "agent": "ChatGPT-User",
+      "path": "/llms.txt",
+      "status": 200,
+      "validContent": true,
+      "challenged": false
+    },
+    {
+      "agent": "ChatGPT-User",
+      "path": "/rss.xml",
+      "status": 200,
+      "validContent": true,
+      "challenged": false
+    },
+    {
+      "agent": "ChatGPT-User",
+      "path": "/sitemap-index.xml",
+      "status": 200,
+      "validContent": true,
+      "challenged": false
+    },
+    {
+      "agent": "Claude-SearchBot",
+      "path": "/robots.txt",
+      "status": 200,
+      "validContent": true,
+      "challenged": false
+    },
+    {
+      "agent": "Claude-SearchBot",
+      "path": "/llms.txt",
+      "status": 200,
+      "validContent": true,
+      "challenged": false
+    },
+    {
+      "agent": "Claude-SearchBot",
+      "path": "/rss.xml",
+      "status": 200,
+      "validContent": true,
+      "challenged": false
+    },
+    {
+      "agent": "Claude-SearchBot",
+      "path": "/sitemap-index.xml",
+      "status": 200,
+      "validContent": true,
+      "challenged": false
+    },
+    {
+      "agent": "Claude-User",
+      "path": "/robots.txt",
+      "status": 200,
+      "validContent": true,
+      "challenged": false
+    },
+    {
+      "agent": "Claude-User",
+      "path": "/llms.txt",
+      "status": 200,
+      "validContent": true,
+      "challenged": false
+    },
+    {
+      "agent": "Claude-User",
+      "path": "/rss.xml",
+      "status": 200,
+      "validContent": true,
+      "challenged": false
+    },
+    {
+      "agent": "Claude-User",
+      "path": "/sitemap-index.xml",
+      "status": 200,
+      "validContent": true,
+      "challenged": false
+    }
+  ],
+  "liveBaseline": {
+    "crawlFindingsByCode": {
+      "warn:title-length": 110,
+      "info:thin-content": 1
+    },
+    "sitemapChildren": {
+      "/sitemap-newsletters.xml": 160,
+      "/sitemap-plans.xml": 108,
+      "/sitemap-0.xml": 3695
+    },
+    "campDetailAndIndexPaths": 1881,
+    "priorSitemapUrlCount": 2483,
+    "principalPages": [
+      {
+        "path": "/",
+        "status": 200,
+        "sitemap": true,
+        "canonical": "https://southbaytoday.org",
+        "robots": null,
+        "xRobots": null
+      },
+      {
+        "path": "/events",
+        "status": 200,
+        "sitemap": true,
+        "canonical": "https://southbaytoday.org/events",
+        "robots": null,
+        "xRobots": null
+      },
+      {
+        "path": "/city/mountain-view",
+        "status": 200,
+        "sitemap": true,
+        "canonical": "https://southbaytoday.org/city/mountain-view",
+        "robots": null,
+        "xRobots": null
+      },
+      {
+        "path": "/city/palo-alto",
+        "status": 200,
+        "sitemap": true,
+        "canonical": "https://southbaytoday.org/city/palo-alto",
+        "robots": null,
+        "xRobots": null
+      },
+      {
+        "path": "/city/santa-clara",
+        "status": 200,
+        "sitemap": true,
+        "canonical": "https://southbaytoday.org/city/santa-clara",
+        "robots": null,
+        "xRobots": null
+      },
+      {
+        "path": "/city/san-jose",
+        "status": 200,
+        "sitemap": true,
+        "canonical": "https://southbaytoday.org/city/san-jose",
+        "robots": null,
+        "xRobots": null
+      },
+      {
+        "path": "/gov",
+        "status": 200,
+        "sitemap": true,
+        "canonical": "https://southbaytoday.org/gov",
+        "robots": null,
+        "xRobots": null
+      },
+      {
+        "path": "/food",
+        "status": 200,
+        "sitemap": true,
+        "canonical": "https://southbaytoday.org/food",
+        "robots": null,
+        "xRobots": null
+      },
+      {
+        "path": "/tech",
+        "status": 200,
+        "sitemap": true,
+        "canonical": "https://southbaytoday.org/tech",
+        "robots": null,
+        "xRobots": null
+      },
+      {
+        "path": "/camps",
+        "status": 200,
+        "sitemap": true,
+        "canonical": "https://southbaytoday.org/camps",
+        "robots": null,
+        "xRobots": null
+      },
+      {
+        "path": "/newsletters",
+        "status": 200,
+        "sitemap": true,
+        "canonical": "https://southbaytoday.org/newsletters",
+        "robots": null,
+        "xRobots": null
+      },
+      {
+        "path": "/about",
+        "status": 200,
+        "sitemap": true,
+        "canonical": "https://southbaytoday.org/about",
+        "robots": null,
+        "xRobots": null
+      }
+    ]
+  },
+  "sources": {
+    "snapshotGeneratedAt": "2026-12-01T06:36:02.618Z",
+    "eventsAfterEdits": 1601,
+    "adapterStatusAfterEdits": {
+      "ok": 32,
+      "empty": 12
+    },
+    "upcomingDec1Through7ByCityAfterEdits": {
+      "san-jose": 279,
+      "los-altos": 30,
+      "palo-alto": 70,
+      "saratoga": 23,
+      "campbell": 18,
+      "santa-clara": 32,
+      "cupertino": 21,
+      "milpitas": 17,
+      "mountain-view": 5,
+      "sunnyvale": 10,
+      "los-gatos": 6,
+      "santa-cruz": 1
+    },
+    "threeUpcomingWithoutPublicSourceUrl": [
+      "Movie Theater Day: Home Alone",
+      "Movie Theater Day: The Grinch",
+      "Gingerbread House Building Competition"
+    ],
+    "primaryEvidence": {
+      "paloAltoTreeLighting": "https://www.paloalto.gov/Events-Directory/Community-Services/Holiday-Tree-Lighting",
+      "iceShow": "https://www.techcuarena.com/events/detail/holly-jolly-holiday-ice-premier-featuring-alyssa-liu",
+      "samiBeigi": "https://www.sanjose.org/theaters/events/sami-beigi-live-san-jose",
+      "dec1SanJoseCouncil": "https://sanjose.legistar.com/MeetingDetail.aspx?GUID=66FA99F3-7A7A-4CC3-AF10-7E28B31FC823&ID=1427104&Search=",
+      "dec1SantaClaraCouncil": "https://santaclara.legistar.com/MeetingDetail.aspx?G=51628CB4-1CB3-4C6E-87AA-7605356B8A63&GID=693&LEGID=5057"
+    }
+  },
+  "product": {
+    "findings": [
+      "Events had the most visits. The updated December 4, 13, and 19 date calendars link the affected event pages.",
+      "The camp directory is live and indexed. Its 1,695 programs and index pages account for most of the sitemap expansion since last week.",
+      "The live city pages show date plans, upcoming events and council links. The December 1 San José and Santa Clara meeting previews matched their respective published dates.",
+      "The food page distinguishes verified openings, final inspections, opening signals and farmers markets. The live newsletter archive grouped issues by month.",
+      "Direct and unknown referrals and traffic outside the U.S. were substantial. The analytics increase measures overall traffic.",
+      "The digest artifact timestamp has a freshness warning. All 11 digest entries and the current meeting-preview artifact were present. The spring-break artifact and untimestamped curated photos account for the other two health warnings."
+    ]
+  },
+  "changes": [
+    "Added the free 5:30–7 PM Holiday Tree Lighting at Lytton Plaza to the event feed and December 4 calendar, backed by the City of Palo Alto’s dated listing.",
+    "Added Tech CU Arena’s ticket link and overflow parking information to the December 13 ice show featuring Alysa Liu.",
+    "Clarified the December 19 Sami Beigi concert’s venue, music and ticket source."
+  ],
+  "checks": {
+    "npmCheck": {
+      "tests": 4665,
+      "groups": 114,
+      "failures": 0
+    },
+    "focused": {
+      "tests": 2794,
+      "failures": 0
+    },
+    "astroCheck": {
+      "errors": 0,
+      "warnings": 0,
+      "hints": 105
+    },
+    "build": "passed",
+    "discoveryAudit": "passed",
+    "gitDiffCheck": "passed",
+    "builtPages": [
+      {
+        "path": "/event/2026-12-04-holiday-tree-lighting-at-lytton-plaza",
+        "status": 200,
+        "canonical": "https://southbaytoday.org/event/2026-12-04-holiday-tree-lighting-at-lytton-plaza",
+        "title": "Holiday Tree Lighting at Lytton Plaza — Friday, December 4 — South Bay Today",
+        "description": "Holiday Tree Lighting at Lytton Plaza on Friday, December 4, 2026 at Lytton Plaza in Palo Alto. See the downtown tree light up and hear School of Rock and…",
+        "source": "https://www.paloalto.gov/Events-Directory/Community-Services/Holiday-Tree-Lighting",
+        "sitemap": true,
+        "eventType": "Event",
+        "start": "2026-12-04T17:30:00-08:00",
+        "end": "2026-12-04T19:00:00-08:00",
+        "calendar": "/events/2026-12-04",
+        "calendarStatus": 200,
+        "calendarLinksEvent": true
+      },
+      {
+        "path": "/event/2026-12-13-holly-jolly-holiday-ice-premier-featuring-alysa-liu",
+        "status": 200,
+        "canonical": "https://southbaytoday.org/event/2026-12-13-holly-jolly-holiday-ice-premier-featuring-alysa-liu",
+        "title": "Holly Jolly Holiday Ice Premier (featuring Alysa Liu) — Sunday, December 13",
+        "description": "Holly Jolly Holiday Ice Premier (featuring Alysa Liu) on Sunday, December 13, 2026 at Tech CU Arena in San José. Holiday figure skating with Alysa Liu.",
+        "source": "https://www.techcuarena.com/events/detail/holly-jolly-holiday-ice-premier-featuring-alyssa-liu",
+        "sitemap": true,
+        "eventType": "Event",
+        "start": "2026-12-13T14:00:00-08:00",
+        "end": null,
+        "calendar": "/events/2026-12-13",
+        "calendarStatus": 200,
+        "calendarLinksEvent": true
+      },
+      {
+        "path": "/event/2026-12-19-sami-beigi-live-in-san-jose",
+        "status": 200,
+        "canonical": "https://southbaytoday.org/event/2026-12-19-sami-beigi-live-in-san-jose",
+        "title": "Sami Beigi Live in San Jose — Saturday, December 19 — South Bay Today",
+        "description": "Sami Beigi Live in San Jose on Saturday, December 19, 2026 at San Jose Civic in San José. Persian pop concert with Sami Beigi.",
+        "source": "https://www.sanjose.org/theaters/events/sami-beigi-live-san-jose",
+        "sitemap": true,
+        "eventType": "Event",
+        "start": "2026-12-19T20:00:00-08:00",
+        "end": null,
+        "calendar": "/events/2026-12-19",
+        "calendarStatus": 200,
+        "calendarLinksEvent": true
+      }
+    ]
+  },
+  "publication": {
+    "sourceCommit": "08bbac5b66789ba7428593746fe84a45bfec1b02",
+    "sourcePush": "published to main with the shared repository lock",
+    "sourceDeployment": {
+      "id": "dpl_5MbuqvEFac4UT87HNKVzJtGJH87Q",
+      "state": "READY",
+      "sha": "08bbac5b66789ba7428593746fe84a45bfec1b02",
+      "url": "southbaytoday-icz0ym48m-stephenstanwoods-projects.vercel.app",
+      "alias": [
+        "southbaytoday.org",
+        "southbaysignal-org.vercel.app",
+        "southbaysignal.org",
+        "www.southbaytoday.org",
+        "www.southbaysignal.org",
+        "southbaytoday-org-stephenstanwoods-projects.vercel.app",
+        "southbaytoday-org-git-main-stephenstanwoods-projects.vercel.app"
+      ],
+      "target": "production"
+    },
+    "sourceCi": [
+      {
+        "conclusion": "success",
+        "details_url": "https://github.com/stephenstanwood/southbaytoday.org/actions/runs/46617727080/job/142539078498",
+        "name": "policy",
+        "status": "completed"
+      },
+      {
+        "conclusion": "success",
+        "details_url": "https://github.com/stephenstanwood/southbaytoday.org/actions/runs/46617727124/job/142539078418",
+        "name": "check",
+        "status": "completed"
+      }
+    ],
+    "receiptPublication": "Receipt commit and its production confirmation are recorded in the private run closeout."
+  },
+  "watchItems": [
+    "The three View Teen Center events came from Mountain View’s own December newsletter. An exact public issue URL was not available from the checked sources.",
+    "Tracked package advisories were recorded in the private evidence. The public Vercel surfaces reviewed here showed no associated failure."
+  ],
+  "liveProof": {
+    "observedAt": "2026-12-01T09:44:58.526300+00:00",
+    "mode": "production",
+    "pages": [
+      {
+        "path": "/event/2026-12-04-holiday-tree-lighting-at-lytton-plaza",
+        "status": 200,
+        "canonical": "https://southbaytoday.org/event/2026-12-04-holiday-tree-lighting-at-lytton-plaza",
+        "title": "Holiday Tree Lighting at Lytton Plaza — Friday, December 4 — South Bay Today",
+        "description": "Holiday Tree Lighting at Lytton Plaza on Friday, December 4, 2026 at Lytton Plaza in Palo Alto. See the downtown tree light up and hear School of Rock and…",
+        "source": "https://www.paloalto.gov/Events-Directory/Community-Services/Holiday-Tree-Lighting",
+        "sitemap": true,
+        "eventType": "Event",
+        "start": "2026-12-04T17:30:00-08:00",
+        "end": "2026-12-04T19:00:00-08:00",
+        "calendar": "/events/2026-12-04",
+        "calendarStatus": 200,
+        "calendarLinksEvent": true
+      },
+      {
+        "path": "/event/2026-12-13-holly-jolly-holiday-ice-premier-featuring-alysa-liu",
+        "status": 200,
+        "canonical": "https://southbaytoday.org/event/2026-12-13-holly-jolly-holiday-ice-premier-featuring-alysa-liu",
+        "title": "Holly Jolly Holiday Ice Premier (featuring Alysa Liu) — Sunday, December 13",
+        "description": "Holly Jolly Holiday Ice Premier (featuring Alysa Liu) on Sunday, December 13, 2026 at Tech CU Arena in San José. Holiday figure skating with Alysa Liu.",
+        "source": "https://www.techcuarena.com/events/detail/holly-jolly-holiday-ice-premier-featuring-alyssa-liu",
+        "sitemap": true,
+        "eventType": "Event",
+        "start": "2026-12-13T14:00:00-08:00",
+        "end": null,
+        "calendar": "/events/2026-12-13",
+        "calendarStatus": 200,
+        "calendarLinksEvent": true
+      },
+      {
+        "path": "/event/2026-12-19-sami-beigi-live-in-san-jose",
+        "status": 200,
+        "canonical": "https://southbaytoday.org/event/2026-12-19-sami-beigi-live-in-san-jose",
+        "title": "Sami Beigi Live in San Jose — Saturday, December 19 — South Bay Today",
+        "description": "Sami Beigi Live in San Jose on Saturday, December 19, 2026 at San Jose Civic in San José. Persian pop concert with Sami Beigi.",
+        "source": "https://www.sanjose.org/theaters/events/sami-beigi-live-san-jose",
+        "sitemap": true,
+        "eventType": "Event",
+        "start": "2026-12-19T20:00:00-08:00",
+        "end": null,
+        "calendar": "/events/2026-12-19",
+        "calendarStatus": 200,
+        "calendarLinksEvent": true
+      }
+    ]
+  },
+  "indexNow": {
+    "observedAt": "2026-12-01T09:46:54.704Z",
+    "urls": [
+      "https://southbaytoday.org/event/2026-12-04-holiday-tree-lighting-at-lytton-plaza",
+      "https://southbaytoday.org/events/2026-12-04",
+      "https://southbaytoday.org/event/2026-12-13-holly-jolly-holiday-ice-premier-featuring-alysa-liu",
+      "https://southbaytoday.org/events/2026-12-13",
+      "https://southbaytoday.org/event/2026-12-19-sami-beigi-live-in-san-jose",
+      "https://southbaytoday.org/events/2026-12-19"
+    ],
+    "status": 200,
+    "accepted": true
+  },
+  "postDeployCrawl": {
+    "sitemapUrlCount": 3912,
+    "crawled": 250,
+    "findingsByCode": {
+      "warn:title-length": 110,
+      "info:thin-content": 2
+    },
+    "sitemapDelta": {
+      "before": 3963,
+      "after": 3912,
+      "added": [
+        "https://southbaytoday.org/event/2026-12-04-holiday-tree-lighting-at-lytton-plaza"
+      ],
+      "removedCount": 52,
+      "removedByEventDate": {
+        "2026-11-30": 52
+      }
+    },
+    "notes": "The new tree lighting entered the sitemap. The 52 URLs that aged out were all dated November 30."
+  },
+  "unresolvedWork": [],
+  "notifications": {
+    "queued": false,
+    "note": "Routine result saved to the dated receipt."
+  },
+  "recordedAt": "2026-12-01T09:48:09.826764+00:00"
+}
