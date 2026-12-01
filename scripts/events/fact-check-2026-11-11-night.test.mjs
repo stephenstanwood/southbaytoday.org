@@ -15,7 +15,7 @@ const asInbound = event => ({
   cityKey: event.city,
 });
 
-test("the real newsletter path and cached publication retain sourced classifications and adult entry terms", async () => {
+test("the newsletter path preserves verified categories, admission and audience terms", async () => {
   const ingested = fetchInboundEvents({ events: events.map(asInbound), today: "2026-11-11" });
   assert.equal(ingested.length, 3);
   await resolveEventBlurbs(ingested, { enabled: false });
@@ -25,6 +25,11 @@ test("the real newsletter path and cached publication retain sourced classificat
   assert.equal(museum.date, "2026-12-11");
   assert.equal(museum.time, "4:00 PM");
   assert.equal(museum.endTime, "8:00 PM");
+  assert.equal(museum.cost, "low");
+  assert.match(museum.costNote, /\$5 through December 10 and \$10 on December 11/);
+  assert.match(museum.costNote, /Free for NUMU members, Los Gatos residents, and guests under 18/);
+  assert.equal(museum.attendanceNote, museum.costNote);
+  assert.doesNotMatch(museum.description, /Admission is/);
   assert.equal(poetry.category, "arts");
   assert.equal(poetry.time, "7:00 PM");
   const comedy = ingested.find(event => event.city === "san-jose");
@@ -35,18 +40,23 @@ test("the real newsletter path and cached publication retain sourced classificat
   assert.equal(comedy.cost, null, "the old ticket price is not a current quote");
 });
 
-test("retained cards keep their admission, age scope, copy and later booking state when classification is repaired", async () => {
+test("retained cards keep accurate copy and later booking state when verified facts are applied", async () => {
   const rows = events.map(event => ({ ...event, registration: "closed", attendanceNote: "Registration is now closed." }));
   await resolveEventBlurbs(rows, { enabled: false });
   for (let index = 0; index < rows.length; index++) {
     const before = events[index], after = rows[index];
-    const correctedKey = before.city === "los-gatos" ? "kidFriendly" : before.city === "san-jose" ? "audienceAge" : "category";
-    for (const key of Object.keys(before).filter(key => key !== correctedKey)) assert.deepEqual(after[key], before[key], `preserve ${key}`);
+    const correctedKeys = before.city === "los-gatos"
+      ? ["kidFriendly", "cost", "description"] : before.city === "san-jose" ? ["audienceAge"] : ["category"];
+    for (const key of Object.keys(before).filter(key => !correctedKeys.includes(key))) assert.deepEqual(after[key], before[key], `preserve ${key}`);
     assert.equal(after.registration, "closed");
     assert.ok(after.attendanceNote.startsWith("Registration is now closed."));
     if (before.city === "san-jose") assert.match(after.attendanceNote, /Ages 18\+.*Two-item minimum/);
     else if (before.city === "palo-alto") assert.match(after.attendanceNote, /Currently at capacity.*notified when tickets are released/);
-    else assert.equal(after.attendanceNote, "Registration is now closed.");
+    else {
+      assert.equal(after.cost, "low");
+      assert.equal(after.attendanceNote, `Registration is now closed. ${after.costNote}`);
+      assert.equal(after.description, before.description.split(" Admission is")[0]);
+    }
     assert.deepEqual(applyVerifiedEventFacts(after), after);
   }
 });

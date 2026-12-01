@@ -21,6 +21,7 @@ const CAMBRIAN_EARLY_TICKETS = /\s*A limited number of tickets will be distribut
 const PANAMA_DECEPTION_REMINDER = /\s*\bRegistration is not required, but (?:registering )?means you will receive a reminder email the day before\.?/i;
 const TURKEY_TROT_RACE_INFO = "https://www.svturkeytrot.com/general-race-info/";
 const SUNNYVALE_DECEMBER_ACTIVITIES = "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/4335026";
+const NUMU_FESTIVE_NIGHT_ADMISSION = "$5 through December 10 and $10 on December 11. Free for NUMU members, Los Gatos residents, and guests under 18.";
 
 const ALMADEN_TECH_HELP_COPY = [
   [/\bLibby \(formerly OverDrive\)/gi, "Libby from OverDrive"],
@@ -3195,12 +3196,16 @@ const CORRECTIONS = [
   },
   // The organizer calls this a family tradition and explicitly welcomes youth.
   // Its newsletter excerpt omits "family", so keyword inference misses it.
+  // Keep the organizer's general admission and free-entry terms on the card.
   // https://www.numulosgatos.org/events/festive2026
+  // https://www.eventbrite.com/e/festive-night-at-the-museum-tickets-1993945085426
   // Evidence: docs/qa/2026-11-12-0507z-fact-check.md.
   {
     date: "2026-12-11",
     url: "https://www.numulosgatos.org/events/festive2026",
-    facts: { kidFriendly: true },
+    facts: { kidFriendly: true, cost: "low", costNote: NUMU_FESTIVE_NIGHT_ADMISSION },
+    copyReplacements: [[/\s+Admission is \$5 through Dec 10 and \$10 day-of(?:; always free|, and free) for NUMU members, Los Gatos residents, and youth under 18\./, ""]],
+    appendAttendanceNote: NUMU_FESTIVE_NIGHT_ADMISSION,
   },
   // This is the named poets' spoken-word performance, not a civic gathering.
   // Protect either newsletter identity and retained/cached copies alike.
