@@ -988,6 +988,19 @@ const EDITS = {
       ],
       [/(by the City of San Jos[eé]) no cost to them\b/g, "$1 at no cost to them"],
       ["we meet in-person", "we meet in person"],
+      ["to earn service hours for their school/club.", "to earn service hours for their school or club."],
+      [
+        "(Meeting dates will vary due to room availability and AP/finals/graduation schedules, but we usually meet on first or second Thursdays.)",
+        "We usually meet on the first or second Thursday of the month. Dates vary with room availability and AP, finals, and graduation schedules.",
+      ],
+      [
+        "Past meeting activities have included: Teens Reach Officer elections for our chapter, decorating the library, assisting with item donation drives, and teen volunteer parties with games and snacks!",
+        "Past meetings have included electing chapter officers, decorating the library, helping with item donation drives, and hosting teen volunteer parties with games and snacks.",
+      ],
+      [
+        "Snacks available while they last. Teens who attend the meeting will be asked to sign in on a paper log for attendance.",
+        "Snacks are available while supplies last. Teens who attend will be asked to sign the paper attendance log.",
+      ],
       ["No Registration required.", "No registration required."],
       ["a once a month Reading to Children event.", "a once-a-month Reading to Children event."],
       ["For ages up to 12, and families.", "For ages up to 12 and families."],
