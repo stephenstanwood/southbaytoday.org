@@ -10,7 +10,8 @@
  *   - SJSU Events (RSS)
  *   - Santa Clara University Events (RSS)
  *   - Campbell Community Calendar (CivicPlus RSS)
- *   - Los Gatos Town Calendar (CivicPlus iCal)
+ *   - Los Gatos Town Calendar (CivicPlus iCal) — retired 2026-12-01 after a
+ *     robots review; the Town excludes its iCalendar and calendar paths.
  *   - Los Altos Village Association (public event feed)
  *   - City of Mountain View (CivicPlus iCal) — 403 blocked as of 2026-03
  *   - City of Sunnyvale (CivicPlus iCal) — 403 blocked as of 2026-03
@@ -1087,6 +1088,9 @@ const SOURCE_EVENT_ACRONYMS = [
   // Los Gatos-Saratoga chapter, as published in SCCLD program credits.
   // https://sccl.bibliocommons.com/events/6a3d7eee0e851028002d3169
   "AAUW",
+  // KCAT Public Media, the Los Gatos station that live-streams the Children's
+  // Holiday Parade. https://lgsrecreation.org/holidayparade/
+  "KCAT",
   // Stanford's Entrepreneurial Thought Leaders speaker series.
   "ETL",
   // Korean Peninsula Energy Development Organization, as published in
@@ -6071,13 +6075,12 @@ async function fetchCivicPlusIcal(
   }
 }
 
-async function fetchLosGatosEvents() {
-  return fetchCivicPlusIcal(
-    "Town of Los Gatos",
-    "https://www.losgatosca.gov/common/modules/iCalendar/iCalendar.aspx?catID=16&feed=calendar",
-    "los-gatos",
-  );
-}
+// The Town of Los Gatos iCal adapter (catID=16, the Town's special-events
+// category) was retired on 2026-12-01. The Town's robots.txt has disallowed
+// /common/modules/icalendar/ for every user agent since 2026-10-20, and it
+// also excludes /calendar.aspx for ClaudeBot, GPTBot and other named AI
+// crawlers. See docs/event-source-refresh.md before restoring any Town
+// calendar collection.
 
 async function fetchMusicInParkEvents() {
   console.log("  ⏳ Los Gatos Music in the Park lineup...");
@@ -7256,17 +7259,47 @@ async function fetchShorelineEvents() {
 // ended Aug 7; Roaring Camp has themed rides around holidays; SC Shakespeare
 // runs a summer rep season Jun–Aug plus Monday Night Revels in spring.
 
-function fetchSantaCruzPicks() {
+// Roaring Camp's Holiday Lights Train, December 2026. The railroad's own page
+// gives the dates (December 5-6 and 12-23), both departures, the price and the
+// boarding spot. https://roaringcamp.com/holiday-lights
+//
+// Its forest-train Holiday Tree Walk (December 5-6, 12-13, 19-23) is left out
+// on purpose. Neither its event page nor the steam-train page gives a
+// departure time. They link to FareHarbor's booking calendar, and
+// fareharbor.com/robots.txt disallows /embeds/book/ for every user agent. An
+// event that lasts one day needs a verified clock, so add the Tree Walk only
+// once Roaring Camp publishes its times somewhere we can read.
+const ROARING_CAMP_HOLIDAY_LIGHTS_DATES = [
+  "2026-12-05", "2026-12-06",
+  "2026-12-12", "2026-12-13", "2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17",
+  "2026-12-18", "2026-12-19", "2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23",
+];
+
+const ROARING_CAMP_HOLIDAY_LIGHTS_TRAINS = ROARING_CAMP_HOLIDAY_LIGHTS_DATES.map((date) => ({
+  title: "Santa Cruz Holiday Lights Train",
+  date,
+  time: "5:00 PM",
+  venue: "Santa Cruz Beach Boardwalk",
+  address: "400 Beach St, Santa Cruz, CA 95060",
+  url: "https://roaringcamp.com/holiday-lights",
+  source: "Roaring Camp Railroads",
+  category: "family",
+  costNote: "$58.25 adults, $38.11 children in standard cars; first class costs more. Children under 2 ride free.",
+  attendanceNote: "Pick up tickets at the Party Room, to the left of the Boardwalk's main entrance past the Bumper Cars.",
+  description: "Vintage train cars strung with thousands of lights roll from the Santa Cruz Beach Boardwalk through city streets on a 60-minute round trip. Steve Bennett leads a holiday sing-along, and Santa and his elves visit while riders sip hot cider. Trains leave at 5:00 and 6:30 PM from in front of the Boardwalk's Merry-Go-Round, and each ticket includes a $10 Boardwalk card. The cars are unheated and trains run rain or shine, so bring a jacket.",
+  checkedAt: "2026-12-01T23:34:13Z",
+}));
+
+function fetchSantaCruzPicks({ fromDate = todayPT() } = {}) {
   console.log("  ⏳ Santa Cruz picks (hardcoded)...");
   const raw = [
     // ── Santa Cruz Beach Boardwalk — Free Friday Night Bands 2026 ──
     ...BOARDWALK_2026_EVENTS,
 
     // ── Roaring Camp Railroads — themed seasonal train rides ──
-    { title: "Mother's Day Brunch Train", date: "2026-05-10", time: "10:30 AM", venue: "Roaring Camp Railroads", address: "5401 Graham Hill Rd, Felton, CA 95018", url: "https://roaringcamp.com/events/mothers-day-brunch-train", description: "Steam train ride through the redwoods followed by brunch on the grounds of Roaring Camp. Advance tickets required.", costNote: "From $55" },
-    { title: "Civil War Memorial Weekend", date: "2026-05-24", time: "10:00 AM", venue: "Roaring Camp Railroads", address: "5401 Graham Hill Rd, Felton, CA 95018", url: "https://roaringcamp.com/events", description: "Civil War living-history weekend at Roaring Camp — battle reenactments, period camps, and train rides through the redwoods." },
-    { title: "Father's Day BBQ & Steam Train", date: "2026-06-21", time: "11:00 AM", venue: "Roaring Camp Railroads", address: "5401 Graham Hill Rd, Felton, CA 95018", url: "https://roaringcamp.com/events", description: "BBQ lunch plus steam train ride up Bear Mountain. A signature Roaring Camp family tradition.", costNote: "From $45" },
-    { title: "4th of July Fireworks Train", date: "2026-07-04", time: "6:00 PM", venue: "Roaring Camp Railroads", address: "5401 Graham Hill Rd, Felton, CA 95018", url: "https://roaringcamp.com/events", description: "Evening steam train ride ending with fireworks over the redwoods.", costNote: "From $40" },
+    // Keep only rides verified on Roaring Camp's own pages. The spring and
+    // summer 2026 rows that used to sit here have all passed.
+    ...ROARING_CAMP_HOLIDAY_LIGHTS_TRAINS,
 
     // ── Santa Cruz Shakespeare — 2026 summer season ──
     // Summer rep runs in the Grove at DeLaveaga Park (Jun–Aug). Specific plays
@@ -7285,9 +7318,8 @@ function fetchSantaCruzPicks() {
       description: "Opening night of Santa Cruz Shakespeare's outdoor summer rep season at the Grove at DeLaveaga Park. Season runs through late August.",
     },
   ];
-  const today = todayPT();
   const events = raw
-    .filter((e) => e.date >= today)
+    .filter((e) => e.date >= fromDate)
     .map((e) => {
       const d = new Date(`${e.date}T12:00:00-07:00`);
       return {
@@ -7296,18 +7328,28 @@ function fetchSantaCruzPicks() {
         date: e.date,
         displayDate: displayDate(d),
         time: e.time,
-        endTime: null,
+        endTime: e.endTime ?? null,
         venue: e.venue,
         address: e.address,
         city: "santa-cruz",
         category: e.category ?? "arts",
         cost: e.cost ?? "paid",
         ...(e.costNote ? { costNote: e.costNote } : {}),
+        ...(e.attendanceNote ? { attendanceNote: e.attendanceNote } : {}),
         description: e.description ?? "",
         url: e.url,
-        source: "Santa Cruz Picks",
+        source: e.source ?? "Santa Cruz Picks",
         ...(e.image ? { image: e.image } : {}),
-        kidFriendly: true,
+        ...(e.checkedAt ? {
+          occurrenceEvidence: {
+            kind: "first-party-occurrence-page",
+            date: e.date,
+            time: e.time,
+            sourceUrl: e.url,
+            checkedAt: e.checkedAt,
+          },
+        } : {}),
+        kidFriendly: e.kidFriendly ?? true,
       };
     });
   console.log(`  ✅ Santa Cruz Picks: ${events.length} events`);
@@ -8234,6 +8276,219 @@ async function fetchScccfdEvents() {
   }
 }
 
+// ── Environmental Volunteers (Eventbrite organizer page) ──
+//
+// Environmental Volunteers runs free family nature programs from the EcoCenter
+// at the Palo Alto Baylands and at Foothills Nature Preserve. On 2026-12-01 a
+// family outing search turned up its December 5 "Holiday Hikes & Hands-on Fun",
+// which SBT did not have. The parser was fine; the organizer was never in
+// scope. fetchEventbriteEvents has been unregistered since Eventbrite removed
+// /v3/events/search/, so the only Eventbrite organizer SBT read was SC County
+// Fire. This adapter reads Environmental Volunteers' organizer page the same way.
+//
+// The organizer list gives each listing's next occurrence, venue, timezone,
+// price and cancellation flag. It has no summary, and its `end_time` repeats
+// the start, so each event page is read for its summary, age rule and end
+// time. A series (the Saturday walks) describes the whole run on its event
+// page: the start is the first walk and the end is the last. For a series only
+// the summary and age rule are used. The occurrence's date and clock always
+// come from the organizer list. eventbrite.com/robots.txt allows /o/ and /e/
+// for every user agent and names no AI crawlers.
+
+const ENVIRONMENTAL_VOLUNTEERS_ORGANIZER_URL =
+  "https://www.eventbrite.com/o/environmental-volunteers-7939686465";
+const ENVIRONMENTAL_VOLUNTEERS_HOME_CITY = "palo-alto";
+
+/**
+ * The fields SBT uses from an Eventbrite event page's `__NEXT_DATA__`, or null
+ * when the page doesn't carry them.
+ */
+function parseEventbriteEventPage(html) {
+  const match = String(html || "").match(
+    /<script id="__NEXT_DATA__" type="application\/json">([\s\S]*?)<\/script>/,
+  );
+  if (!match) return null;
+  let data;
+  try {
+    data = JSON.parse(match[1]);
+  } catch {
+    return null;
+  }
+  const context = data?.props?.pageProps?.context;
+  const basicInfo = context?.basicInfo;
+  if (!basicInfo || typeof basicInfo !== "object") return null;
+  const text = (value) => (typeof value === "string" ? value.trim() : "");
+  return {
+    summary: text(basicInfo.summary),
+    status: text(basicInfo.status).toLowerCase(),
+    isSeries: basicInfo.isSeries === true,
+    startLocal: text(basicInfo.startDate?.local),
+    endLocal: text(basicInfo.endDate?.local),
+    timezone: text(basicInfo.startDate?.timezone),
+    ageRestriction: text(context?.goodToKnow?.highlights?.ageRestriction).toLowerCase(),
+  };
+}
+
+/**
+ * Who an Eventbrite age rule lets in. `under_14_with_guardian` means children
+ * under 14 come with a parent or guardian, so a family can go. A minimum-age
+ * rule ("18+", "over_21") means they can't.
+ */
+function eventbriteAgeRule(ageRestriction) {
+  const rule = String(ageRestriction || "").toLowerCase();
+  if (!rule) return { kidFriendly: null, attendanceNote: null };
+  if (/^all[_\s-]?ages$/.test(rule)) return { kidFriendly: true, attendanceNote: null };
+  const guardian = rule.match(/^under[_\s-]?(\d{1,2})[_\s-]?with[_\s-]?(?:a[_\s-]?)?(?:parent|guardian)/);
+  if (guardian) {
+    return {
+      kidFriendly: true,
+      attendanceNote: `Children under ${guardian[1]} must come with a parent or guardian.`,
+    };
+  }
+  const minimum = rule.match(/(?:^|[_\s-])(?:over[_\s-]?)?(\d{2})(?:[_\s-]?(?:plus|and[_\s-]?(?:up|over))|\+)?$/);
+  if (minimum && Number(minimum[1]) >= 16) {
+    return { kidFriendly: false, attendanceNote: `Ages ${minimum[1]} and up.` };
+  }
+  return { kidFriendly: null, attendanceNote: null };
+}
+
+/**
+ * Drop the season stamps this organizer puts in its own listing names: a
+ * leading "2027 " or a trailing "(2026/2027)". The card already shows the date.
+ */
+function tidyEnvironmentalVolunteersTitle(name) {
+  return String(name || "")
+    .replace(/^\s*(?:19|20)\d{2}\s+(?=\S)/, "")
+    .replace(/\s*\((?:19|20)\d{2}(?:\s*[/–-]\s*(?:(?:19|20)\d{2}|\d{2}))?\)\s*$/, "")
+    .trim();
+}
+
+const ENVIRONMENTAL_VOLUNTEERS_KID_WORDS =
+  /\b(kids?|child(?:ren)?|famil(?:y|ies)|youth|teens?|toddlers?|preschool|all ages|ages?\s*\d)/i;
+
+/**
+ * A venue's street address. This organizer puts its own name on the first
+ * address line ("The Environmental Volunteers", then "2560 Embarcadero Road"),
+ * so start at the first line that opens with a house number.
+ */
+function eventbriteStreetAddress(address) {
+  const lines = Array.isArray(address?.localized_multi_line_address_display)
+    ? address.localized_multi_line_address_display.map((line) => String(line || "").trim()).filter(Boolean)
+    : [];
+  const street = lines.findIndex((line) => /^\d/.test(line));
+  if (street > 0) return lines.slice(street).join(", ");
+  return String(address?.localized_address_display || "").trim();
+}
+
+async function fetchEnvironmentalVolunteersEvents({
+  today = todayPT(),
+  wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+} = {}) {
+  console.log("  ⏳ Environmental Volunteers events...");
+  try {
+    const listed = parseEventbriteOrganizerEvents(
+      await fetchText(ENVIRONMENTAL_VOLUNTEERS_ORGANIZER_URL, { timeout: 20_000 }),
+    );
+    if (!listed) throw new Error("organizer page carried no __NEXT_DATA__ event list");
+
+    const events = [];
+    let skippedOffMap = 0;
+    let detailRequests = 0;
+    let detailFailures = 0;
+
+    for (const raw of listed) {
+      if (raw?.is_cancelled) continue;
+      const title = cleanTitle(tidyEnvironmentalVolunteersTitle(raw?.name));
+      if (!title) continue;
+
+      const date = String(raw?.start_date || "");
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < today) continue;
+      // start_time is local to the listing's own timezone. A listing outside
+      // Pacific time would be shifted into a clock it never published.
+      const tz = String(raw?.timezone || "America/Los_Angeles");
+      if (tz !== "America/Los_Angeles") continue;
+      const startTime = /^\d{2}:\d{2}(?::\d{2})?$/.test(String(raw?.start_time || ""))
+        ? String(raw.start_time)
+        : null;
+
+      const online = raw?.is_online_event === true;
+      const address = raw?.primary_venue?.address ?? {};
+      const city = online ? ENVIRONMENTAL_VOLUNTEERS_HOME_CITY : coveredCitySlug(address.city);
+      if (!city) {
+        skippedOffMap += 1;
+        continue;
+      }
+
+      const url = normalizeAbsoluteHttpUrl(raw?.url) || ENVIRONMENTAL_VOLUNTEERS_ORGANIZER_URL;
+      let detail = null;
+      if (url !== ENVIRONMENTAL_VOLUNTEERS_ORGANIZER_URL) {
+        // One event page at a time, a moment apart.
+        if (detailRequests > 0) await wait(300);
+        detailRequests += 1;
+        try {
+          detail = parseEventbriteEventPage(await fetchText(url, { timeout: 20_000 }));
+          if (!detail) throw new Error("event page carried no __NEXT_DATA__ context");
+        } catch (err) {
+          // The organizer list still establishes the date, clock, venue and
+          // price. Publish those without the page's summary or end time.
+          detailFailures += 1;
+          detail = null;
+          console.log(`  ↳ Environmental Volunteers detail failed (${url}): ${err.message}`);
+        }
+      }
+      if (/^cancel+ed$/.test(detail?.status || "")) continue;
+
+      const startLocal = startTime ? `${date}T${startTime.length === 5 ? `${startTime}:00` : startTime}` : null;
+      const start = parseDatePT(startLocal || `${date}T12:00:00`);
+      // A single event's page gives its own end. A series page's end is the
+      // last walk of the run, so it says nothing about this occurrence.
+      let endTime = null;
+      if (detail && !detail.isSeries && startLocal && detail.startLocal === startLocal
+          && detail.endLocal.startsWith(`${date}T`) && detail.endLocal > startLocal
+          && (!detail.timezone || detail.timezone === "America/Los_Angeles")) {
+        endTime = displayTime(parseDatePT(detail.endLocal));
+      }
+
+      const age = eventbriteAgeRule(detail?.ageRestriction);
+      const summary = detail?.summary || "";
+      const kidFriendly = age.kidFriendly ?? ENVIRONMENTAL_VOLUNTEERS_KID_WORDS.test(`${title} ${summary}`);
+
+      events.push({
+        id: h("envvolunteers", String(raw?.eventbrite_event_id || raw?.id || url), date),
+        title,
+        date,
+        displayDate: displayDate(start),
+        time: startTime ? displayTime(start) : null,
+        endTime,
+        venue: online ? "Online" : raw?.primary_venue?.name || "",
+        address: online ? "" : eventbriteStreetAddress(address),
+        city,
+        category: "outdoor",
+        ...eventbriteTicketCost(raw?.ticket_availability),
+        ...(age.attendanceNote ? { attendanceNote: age.attendanceNote } : {}),
+        description: summary
+          || "Environmental Volunteers nature program. Sign up on the organizer's Eventbrite page.",
+        url,
+        source: "Environmental Volunteers",
+        ...(online ? { virtual: true } : {}),
+        kidFriendly,
+      });
+    }
+
+    events.sort((a, b) => a.date.localeCompare(b.date) || String(a.time).localeCompare(String(b.time)));
+    const notes = [
+      skippedOffMap ? `${skippedOffMap} outside coverage` : "",
+      detailFailures ? `${detailFailures} event page(s) unavailable` : "",
+    ].filter(Boolean).join(", ");
+    console.log(`  ✅ Environmental Volunteers: ${events.length} events${notes ? ` (${notes})` : ""}`);
+    return events;
+  } catch (err) {
+    console.log(`  ⚠️  Environmental Volunteers: ${err.message}`);
+    if (STRICT_EVENT_REFRESH) throw err;
+    return [];
+  }
+}
+
 // Recurring markets whose schedule is projected forward rather than scraped
 // per-occurrence. Module scope so the config invariants (relocation dates land
 // on the market's own weekday, every market carries the three evidence patterns
@@ -8483,6 +8738,23 @@ export function fetchMiscHardcodedEvents({ fromDate = todayPT() } = {}) {
       checkedAt: "2026-12-01T09:27:37Z",
       kidFriendly: true,
     },
+    // LGS Recreation runs the parade with the Los Gatos Lions Club. Its parade
+    // page gives the date and 11 AM start. The 2026 FAQ and street-closure
+    // letter give the route and the usual end, and say it is always the first
+    // Saturday in December. The Town's own calendar can't be collected (see
+    // the retired Town of Los Gatos adapter), so the parade comes in here.
+    // https://www.lgsrecreation.org/wp-content/uploads/2026/08/FAQs-2026.pdf
+    {
+      title: "70th Annual Los Gatos Children's Christmas/Holidays Parade",
+      date: "2026-12-05", time: "11:00 AM",
+      venue: "Downtown Los Gatos", address: "Almendra Ave & N Santa Cruz Ave, Los Gatos, CA 95030",
+      city: "los-gatos", category: "family", cost: "free",
+      url: "https://lgsrecreation.org/holidayparade/",
+      source: "LGS Recreation",
+      description: "Los Gatos's children's holiday parade starts at Almendra Avenue and North Santa Cruz Avenue, heads south on North Santa Cruz to Main Street, then east to Church Street. It runs rain or shine and usually ends around 1 to 1:15 PM. Downtown streets close from early morning, so expect heavy traffic. KCAT Public Media streams it live.",
+      checkedAt: "2026-12-01T23:31:07Z",
+      kidFriendly: true,
+    },
   ];
   const events = raw
     .filter((e) => e.date >= fromDate)
@@ -8520,100 +8792,12 @@ export function fetchMiscHardcodedEvents({ fromDate = todayPT() } = {}) {
   return events;
 }
 
-function fetchLgChamberEvents() {
-  console.log("  ⏳ LG Chamber of Commerce events...");
-  const raw = [
-    {
-      title: "Networking Mixer at Coup de Thai",
-      date: "2026-04-14", time: "5:30 PM",
-      venue: "Coup de Thai", address: "Los Gatos", city: "los-gatos",
-      cost: "free", costNote: null,
-      url: "https://www.losgatoschamber.com",
-    },
-    {
-      title: "Chamber U-Pick at Artist's Garden Oasis",
-      date: "2026-04-18", time: null,
-      venue: "Artist's Garden Oasis", address: "Los Gatos", city: "los-gatos",
-      cost: "free", costNote: null,
-      url: "https://www.losgatoschamber.com",
-    },
-    {
-      title: "Multi-Chamber Morning Mixer",
-      date: "2026-04-30", time: "7:30 AM",
-      venue: "Downtown Los Gatos", address: "Los Gatos", city: "los-gatos",
-      cost: "free", costNote: null,
-      url: "https://www.losgatoschamber.com",
-    },
-    {
-      title: "GOLD Thursdays",
-      date: "2026-05-07", time: "5:00 PM",
-      venue: "Downtown Los Gatos", address: "Los Gatos", city: "los-gatos",
-      cost: "free", costNote: null,
-      url: "https://www.losgatoschamber.com",
-    },
-    {
-      title: "GOLD Thursdays",
-      date: "2026-06-04", time: "5:00 PM",
-      venue: "Downtown Los Gatos", address: "Los Gatos", city: "los-gatos",
-      cost: "free", costNote: null,
-      url: "https://www.losgatoschamber.com",
-    },
-    {
-      title: "GOLD Thursdays",
-      date: "2026-07-02", time: "5:00 PM",
-      venue: "Downtown Los Gatos", address: "Los Gatos", city: "los-gatos",
-      cost: "free", costNote: null,
-      url: "https://www.losgatoschamber.com",
-    },
-    {
-      title: "GOLD Thursdays",
-      date: "2026-08-06", time: "5:00 PM",
-      venue: "Downtown Los Gatos", address: "Los Gatos", city: "los-gatos",
-      cost: "free", costNote: null,
-      url: "https://www.losgatoschamber.com",
-    },
-    {
-      title: "GOLD Thursdays",
-      date: "2026-09-03", time: "5:00 PM",
-      venue: "Downtown Los Gatos", address: "Los Gatos", city: "los-gatos",
-      cost: "free", costNote: null,
-      url: "https://www.losgatoschamber.com",
-    },
-    {
-      title: "GOLD Thursdays",
-      date: "2026-10-01", time: "5:00 PM",
-      venue: "Downtown Los Gatos", address: "Los Gatos", city: "los-gatos",
-      cost: "free", costNote: null,
-      url: "https://www.losgatoschamber.com",
-    },
-  ];
-  const today = todayPT();
-  const events = raw
-    .filter((e) => e.date >= today)
-    .map((e) => {
-      const d = new Date(`${e.date}T12:00:00-07:00`);
-      return {
-        id: h("lgchamber", e.date, e.title, e.venue),
-        title: e.title,
-        date: e.date,
-        displayDate: displayDate(d),
-        time: e.time,
-        endTime: null,
-        venue: e.venue,
-        address: e.address,
-        city: e.city,
-        category: "community",
-        cost: e.cost,
-        ...(e.costNote ? { costNote: e.costNote } : {}),
-        description: "Los Gatos Chamber of Commerce event.",
-        url: e.url,
-        source: "LG Chamber of Commerce",
-        kidFriendly: false,
-      };
-    });
-  console.log(`  ✅ LG Chamber of Commerce: ${events.length} events`);
-  return events;
-}
+// The Los Gatos Chamber of Commerce source was a hand-made list of April–October
+// 2026 mixers that nobody refreshed, so it reported `empty` on every run from
+// October on. A registered stub that can never return rows looks the same in
+// sourceHealth as an adapter that broke. It was removed on 2026-12-01. Chamber
+// coverage would need an adapter for its ChamberMaster calendar, which its
+// robots.txt allows apart from /events/search.
 
 // ── Meetup ──────────────────────────────────────────────────────────────────
 
@@ -11272,7 +11456,10 @@ export function eventSourceDefinitions() {
     source(fetchChmEvents),
     source(fetchCampbellEvents),
     source(fetchMilpitasEvents),
-    source(fetchLosGatosEvents),
+    // The Town of Los Gatos calendar is excluded by its robots policy. The
+    // adapter was retired on 2026-12-01. Don't rely on iCalendar path casing or
+    // another export to get around that. Town events still reach us through
+    // the City Newsletter intake.
     source(fetchMusicInParkEvents, { label: "Los Gatos Music in the Park" }),
     source(fetchJazzOnThePlazzEvents, { label: "Jazz on the Plazz" }),
     // Saratoga's calendar collection is excluded by its robots policy.
@@ -11314,7 +11501,9 @@ export function eventSourceDefinitions() {
     source(fetchHeritageTheatreEvents, { label: "Heritage Theatre" }),
     source(fetchShorelineEvents),
     source(fetchScccfdEvents, { label: "SC County Fire Dept" }),
-    source(fetchLgChamberEvents),
+    source(fetchEnvironmentalVolunteersEvents, { label: "Environmental Volunteers" }),
+    // fetchLgChamberEvents was a stale hand-made list and was removed on
+    // 2026-12-01. See the note where the function used to be.
     source(fetchFarmersMarketEvents),
     source(fetchMiscHardcodedEvents),
     // Meetup live ingestion retired 2026-10-28; no paid API requests.
@@ -12310,6 +12499,10 @@ export {
   fetchSquarespaceEvents,
   fetchScccfdEvents,
   parseEventbriteOrganizerEvents,
+  fetchEnvironmentalVolunteersEvents,
+  parseEventbriteEventPage,
+  eventbriteAgeRule,
+  fetchSantaCruzPicks,
   fetchJazzOnThePlazzEvents,
   fetchLosAltosVillageEvents,
   fetchLosAltosHistoryEvents,

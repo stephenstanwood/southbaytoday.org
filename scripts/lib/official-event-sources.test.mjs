@@ -3,7 +3,40 @@ import test from "node:test";
 import { runInNewContext } from "node:vm";
 import { scrapeCupertinoOpenCities, scrapeHistorySJ, yearAwareDate } from "../playwright-scrapers.mjs";
 
-import { fetchMiscHardcodedEvents } from "../generate-events.mjs";
+import { eventSourceDefinitions, fetchMiscHardcodedEvents } from "../generate-events.mjs";
+
+test("Los Gatos's children's holiday parade has one organizer-confirmed occurrence", () => {
+  const parades = fetchMiscHardcodedEvents({ fromDate: "2026-12-01" })
+    .filter((event) => event.source === "LGS Recreation");
+  assert.equal(parades.length, 1);
+  const [parade] = parades;
+  assert.equal(parade.title, "70th Annual Los Gatos Children's Christmas/Holidays Parade");
+  // LGS Recreation: "Saturday, December 5, 2026 at 11:00 AM Rain or Shine".
+  assert.equal(parade.date, "2026-12-05");
+  assert.equal(parade.time, "11:00 AM");
+  // The FAQ says it "typically ends around 1:00 – 1:15 P.M." That isn't a
+  // published end time, so it stays in the description.
+  assert.equal(parade.endTime, null);
+  assert.equal(parade.city, "los-gatos");
+  assert.equal(parade.cost, "free");
+  assert.equal(parade.kidFriendly, true);
+  assert.match(parade.address, /^Almendra Ave & N Santa Cruz Ave, Los Gatos/);
+  assert.match(parade.description, /rain or shine/);
+  assert.equal(parade.occurrenceEvidence.sourceUrl, "https://lgsrecreation.org/holidayparade/");
+  assert.equal(parade.occurrenceEvidence.date, parade.date);
+  assert.ok(!fetchMiscHardcodedEvents({ fromDate: "2026-12-06" }).some((row) => row.id === parade.id));
+});
+
+test("the excluded Town of Los Gatos calendar and the stale Chamber list are not sources", () => {
+  const ids = eventSourceDefinitions().map((source) => source.id);
+  // losgatosca.gov/robots.txt disallows /common/modules/icalendar/ for every
+  // agent (added 2026-10-20) and /calendar.aspx for named AI crawlers.
+  assert.ok(!ids.includes("fetchLosGatosEvents"));
+  // A hand-made April–October list that could only ever report "empty".
+  assert.ok(!ids.includes("fetchLgChamberEvents"));
+  // Music in the Park reads an ordinary Town page that robots allows.
+  assert.ok(ids.includes("fetchMusicInParkEvents"));
+});
 
 test("Palo Alto's tree lighting has one city-confirmed December occurrence", () => {
   const events = fetchMiscHardcodedEvents({ fromDate: "2026-12-01" });
