@@ -2824,6 +2824,13 @@ const EDITS = {
         /Get in the Spirit of The Row sponsored by Lindeza! Join us for the first (\d+) Tuesdays in December from (\d+ PM)-(\d+ PM) leading up to Christmas, for a live holiday show/g,
         "Get in the Spirit of the Row, sponsored by Lindeza! On the first $1 Tuesdays in December, from $2 to $3, enjoy a live holiday show",
       ],
+      [
+        /Get in the Spirit of the Row, sponsored by Lindeza! On the first (\d+) Tuesdays in December, from (\d+ PM) to (\d+ PM), enjoy a live holiday show featuring local arts and community groups, Snow Showers in Park Valencia, free photos with Santa, balloons, and more\./g,
+        "Local arts and community groups perform at this live holiday show on the first $1 Tuesdays in December from $2 to $3. Lindeza sponsors the event, which also includes Snow Showers in Park Valencia, free photos with Santa, and balloons.",
+      ],
+      [/Spirit of The Row (?:Entertainment Line-Up|entertainment lineup):/g, "Performance lineup:"],
+      // Use the performer spelling on Santana Row's event page.
+      ["She Nova x Tingna kpop Dance Group", "SheNova x Tingna K-pop Dance Group"],
       [/^November (\d{1,2}), (\d{4}) Friday, November \1 is Black Friday, the best shopping day of the year, and Santana Row has exclusive savings for serious shoppers!/g, "Santana Row lists these Black Friday specials for Friday, November $1, $2."],
       [
         /Hoka – Now Open, Spend (\$\d+),? get (\$\d+) off, Spend (\$\d+),? get (\$\d+) off, Spend (\$\d+),? get (\$\d+) off on Black Friday\./g,
@@ -2866,7 +2873,6 @@ const EDITS = {
       ],
       ["of The Row Line Up to be announced", "of The Row lineup to be announced"],
       ["from 5:00–9:00 pm, for winter evenings", "from 5:00–9:00 pm for winter evenings"],
-      ["Spirit of The Row Entertainment Line-Up:", "Spirit of The Row entertainment lineup:"],
       [/(Tuesday, December \d{1,2})\s*•\s*/g, "$1: "],
       [/\s*•\s*/g, "; "],
       [/(\w) (Tuesday, December \d{1,2}:)/g, "$1. $2"],
@@ -4530,6 +4536,8 @@ const EDITS = {
       // https://museum.stanford.edu/about/press-releases/jane
       ["Gallery Conversations | Jane!", "Gallery Conversations | JANE!"],
       ["Jane! An intimate exploration of Gilded Age excess", "JANE! An intimate exploration of Gilded Age excess"],
+      // https://library.stanford.edu/news/its-all-details
+      ["Electric Contrasts: the Art of the Detail", "Electric Contrasts: The Art of the Detail"],
     ],
     venue: [
       ["Nvidia Auditorium", "NVIDIA Auditorium"],
@@ -4678,6 +4686,11 @@ const EDITS = {
       ["live music, activities, and light bites, all welcome.", "live music, activities, and light bites. All are welcome."],
       ["music, activities, and light bites, all welcome.", "music, activities, and light bites. All are welcome."],
       ["inside the Jane! exhibition", "inside the JANE! exhibition"],
+      ["Tour the Cantor Arts Center exhibit on Jane Stanford's Gilded Age excess and mysterious death.", "The Cantor Arts Center exhibit explores Jane Stanford's Gilded Age excess and mysterious death."],
+      [
+        "Walk through California Current at the Cantor Arts Center, an exhibit of Bay Area art and histories asking how communities stay rooted amid change.",
+        "California Current brings together Bay Area art and history at the Cantor Arts Center to explore how communities stay rooted amid change.",
+      ],
       ["in Korean Minjung People's Art, at Lathrop Library.", "in the Korean Minjung (people's) art movement, at Lathrop Library."],
       [
         'Tour Cantor Arts Center\'s galleries on a guided "A Closer Look" walk that points out new details and connections in the art.',
