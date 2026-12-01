@@ -77,6 +77,12 @@ const SJPL_TECH_APPOINTMENT_EDITS = [
     "For questions or to book, call $1 or email $2.",
   ],
 ];
+const SJPL_TECH_MENTOR_LIST = "Our Tech Mentor assistance includes, but is not limited to, basic smartphone, tablet, and computer help; " +
+  "setting up and using email; downloading and using apps; making video calls (Zoom, FaceTime, Google Meet, etc.); " +
+  "browsing the internet (search engine basics, making simple searches, etc.); navigating the SJPL website and digital resources";
+const SJPL_TECH_MENTOR_EXAMPLES = "A Tech Mentor can help with basic smartphone, tablet, and computer tasks. " +
+  "Examples include setting up and using email, downloading and using apps, making video calls with Zoom, FaceTime, or Google Meet, " +
+  "browsing the web, running simple searches, ";
 const SJPL_ALMADEN_TECH_INTRO = "Do you have questions or need assistance with technology? At the Almaden Branch, you can make";
 const SJPL_ALMADEN_TECH_LIST = "Learning to use Libby from OverDrive to read ebooks and listen to e-audiobooks; " +
   "Finding e-books from Enki; Accessing the New York Times and/or the San Jose Mercury News online; " +
@@ -227,10 +233,17 @@ const EDITS = {
       ["Our first program launches August 6, 2026 2026 Dates are as follows:", "Our first program launches August 6, 2026. The 2026 dates are as follows:"],
       ["the Spring St. Cul de sac", "the Spring St. cul-de-sac"],
       [" (Google Maps directions here; see red pin on map below.) ", " "],
-      ["approximately 9:15 a.m., unhoused neighbors receive stipends, then everyone", "approximately 9:15 a.m.; unhoused neighbors receive stipends, and then everyone"],
+      [
+        /If the weather is good, we clean the park until approximately (\d{1,2}:\d{2} [ap]\.m\.)(?:,|;) unhoused neighbors receive stipends, (?:and )?then everyone enjoys a vibrant and growing community resource fair until ~(\d{1,2}:\d{2} [ap]\.m\.)/g,
+        "Weather permitting, we clean the park until about $1 Unhoused neighbors receive stipends. The community resource fair follows and runs until about $2",
+      ],
       ["9:00 AM - 10:00 AM Zumba 10:15 AM - 11:15 AM Yoga", "9:00 AM - 10:00 AM: Zumba; 10:15 AM - 11:15 AM: Yoga"],
       ["In the 1930s and '40s almost", "In the 1930s and '40s, almost"],
       ["Historic Orchard including: - tree planting and pruning- disease diagnosis and treatment- sun scald prevention painting- sheet mulching- experimenting with different types of irrigation or ground cover- grafting for improved pollination Chaperones", "Historic Orchard with activities including tree planting and pruning; disease diagnosis and treatment; sun scald prevention painting; sheet mulching; experimenting with different types of irrigation or ground cover; and grafting for improved pollination. Chaperones"],
+      [
+        "Help us maintain the River Park's Historic Orchard with activities including tree planting and pruning; disease diagnosis and treatment; sun scald prevention painting; sheet mulching; experimenting with different types of irrigation or ground cover; and grafting for improved pollination.",
+        "Help maintain the River Park's Historic Orchard. Volunteers plant and prune trees, diagnose and treat disease, paint trees to prevent sunscald, and lay sheet mulch. They also try different types of irrigation or ground cover and graft trees to improve pollination.",
+      ],
       ["Tasks include weeding, deadheading/pruning, and seasonal planting.", "Tasks include weeding, deadheading, pruning, and seasonal planting."],
       ["We suggest bringing: - A full water bottle - Thick work gloves Chaperones", "We suggest bringing a full water bottle and thick work gloves. Chaperones"],
       ["We suggest bringing: A full water bottle Thick work gloves Chaperones", "We suggest bringing a full water bottle and thick work gloves. Chaperones"],
@@ -245,8 +258,8 @@ const EDITS = {
         "Help revitalize the largest public rose collection in the Western Hemisphere by weeding, deadheading, pruning, and planting seasonally.",
       ],
       [
-        /Address for parking: ([^;]+); Meeting location: Rose Garden Shed \(refer to the registration form for a map\); Time: (\d{1,2}:\d{2} [AP]M) - (\d{1,2}:\d{2} [AP]M); Recurring dates: Every (Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)(?:\.|(?=$| [A-Z]))/g,
-        "Park at $1, and meet at the Rose Garden Shed. See the registration form for a map. The group meets every $4 from $2 to $3.",
+        /Address for parking: ([^;]+); Meeting location: (Historic Orchard|Rose Garden Shed) \(refer to the registration form for a map\); Time: (\d{1,2}:\d{2} [AP]M) - (\d{1,2}:\d{2} [AP]M); Recurring dates: Every (Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)(?:\.|(?=$| [A-Z]))/g,
+        "Park at $1, and meet at the $2. See the registration form for a map. The group meets every $5 from $3 to $4.",
       ],
     ],
     blurb: [
@@ -970,8 +983,12 @@ const EDITS = {
       ["Bellarmine College Preparatory school.", "Bellarmine College Preparatory School."],
       ["high-beginning level ESL course", "high-beginning-level ESL course"],
       [
-        "Our Tech Mentor assistance includes, but is not limited to, basic smartphone, tablet, and computer help; setting up and using email; downloading and using apps; making video calls (Zoom, FaceTime, Google Meet, etc.); browsing the internet (search engine basics, making simple searches, etc.); navigating the SJPL website and digital resources; how to use the 311 app.",
-        "A Tech Mentor can help with basic smartphone, tablet, and computer tasks. Examples include setting up and using email, downloading and using apps, making video calls with Zoom, FaceTime, or Google Meet, browsing the web, running simple searches, navigating the SJPL website and digital resources, and using the 311 app.",
+        SJPL_TECH_MENTOR_LIST + "; how to use the 311 app.",
+        SJPL_TECH_MENTOR_EXAMPLES + "navigating the SJPL website and digital resources, and using the 311 app.",
+      ],
+      [
+        SJPL_TECH_MENTOR_LIST + ".",
+        SJPL_TECH_MENTOR_EXAMPLES + "and navigating the SJPL website and digital resources.",
       ],
       [
         "Nuestra asistencia de Tech Mentor puede incluir, pero no se limita a: ayuda básica con teléfonos inteligentes, tabletas y computadoras; configurar y usar el correo electrónico; descargar y usar aplicaciones; hacer videollamadas (Zoom, FaceTime, Google Meet, etc.); navegar por internet (conceptos básicos de motores de búsqueda, hacer búsquedas simples, etc.); navegar el sitio web y los recursos digitales de SJPL; cómo usar la aplicación 311.",
@@ -998,8 +1015,17 @@ const EDITS = {
         "Past meetings have included electing chapter officers, decorating the library, helping with item donation drives, and hosting teen volunteer parties with games and snacks.",
       ],
       [
-        "Snacks available while they last. Teens who attend the meeting will be asked to sign in on a paper log for attendance.",
-        "Snacks are available while supplies last. Teens who attend will be asked to sign the paper attendance log.",
+        "Most of our meetings are online over Zoom with in-person meetings once per quarter.",
+        "Most meetings take place on Zoom. The group meets in person once per quarter.",
+      ],
+      [
+        "Free. Snacks provided by the Friends of the Cambrian Branch Library.",
+        "The meeting is free. The Friends of the Cambrian Branch Library provide snacks.",
+      ],
+      ["Snacks available while they last.", "Snacks are available while supplies last."],
+      [
+        "Teens who attend the meeting will be asked to sign in on a paper log for attendance.",
+        "Teens who attend will be asked to sign the paper attendance log.",
       ],
       ["No Registration required.", "No registration required."],
       ["a once a month Reading to Children event.", "a once-a-month Reading to Children event."],
@@ -1616,7 +1642,10 @@ const EDITS = {
       ],
       ["Free, with limited capacity. Program finishes by ", "Admission is free. Space is limited. The program finishes by "],
       ["Join us in this monthly workshop to learn operate 3D printing and Cricut machine.", "Join us in this monthly workshop to learn to operate a 3D printer and a Cricut machine."],
-      [/Course information: Every Wednesday (\d{1,2}:\d{2}-\d{1,2}:\d{2} [AP]M) (\d{1,2}\/\d{1,2}\/\d{2,4}-\d{1,2}\/\d{1,2}\/\d{2,4}) Each week/g, "Course information: Every Wednesday, $1, $2. Each week"],
+      [
+        /Course information: Every Wednesday,? (\d{1,2}:\d{2})-(\d{1,2}:\d{2} [AP]M),? (\d{1,2}\/\d{1,2}\/\d{2,4})-(\d{1,2}\/\d{1,2}\/\d{2,4})\.? Each week\b,?/g,
+        "The series meets Wednesdays, $1 to $2, from $3 through $4. Each week,",
+      ],
       ["application process and practice new skills No class ", "application process and practice new skills. No class "],
       [/No class (\d{1,2}\/\d{1,2}\/\d{2,4})$/g, "No class $1."],
       ["Students in Kindergarten through 6th grade", "Students in kindergarten through 6th grade"],
