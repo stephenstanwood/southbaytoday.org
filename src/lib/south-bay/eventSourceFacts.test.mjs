@@ -7385,7 +7385,8 @@ test("Stanford's anime and manga reception uses its announced hours and library 
   };
   const corrected = applyVerifiedEventFacts(event);
   assert.equal(corrected.endTime, "11:30 AM");
-  assert.match(corrected.description, /^Opening reception/);
+  assert.equal(corrected.description,
+    "The opening reception introduces a student poster exhibit about religion in anime and manga. The exhibit runs through February 14.");
   assert.match(corrected.attendanceNote, /^Room 224\. Visitors .*physical government-issued photo ID\.$/);
   assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
   const exhibitRun = { ...event, ongoing: true, time: null };

@@ -346,6 +346,8 @@ const EDITS = {
     description: [
       SJPL_STORYTIME_SECOND_SESSION_EDIT,
       SJPL_COLLEGE_CAPACITY_EDIT,
+      ["Join us for a welcoming and respectful environment for adult learners to practice and gain confidence speaking English.", "Adult learners can practice speaking English and build confidence in a welcoming, respectful group."],
+      ["Students will practice writing in real-world applications for home, school, and work.", "Students will practice writing for everyday situations at home, school, and work."],
       [/#digitalskillbuildingpathways #dsb Digital Skills:? Free\./g, "Free."],
       [
         /Advanc(?:e|ed) registration required[;,] drop-ins not available\. Please call or stop by the Vineland Branch Library to book a (\d+)-minute session with our staff\. Only one (\d+)-minute appointment per day,? please\./g,
@@ -2908,6 +2910,7 @@ const EDITS = {
       SCCLD_ONLINE_REGISTRATION_EDIT,
     ],
     description: [
+      ["This month's book is The Frozen River, by Ariel Lawhon.", "This month's book is The Frozen River by Ariel Lawhon."],
       // Cast credit: https://www.paramount.com/movies/true-grit-2010
       [
         "Friday, December 18, 6:30 PM, Room 201 True Grit (2010) Directors: Ethan Coen & Joel Coen. Cast: Jeff Bridges, Matt Damon, Halee Steinfeld Screenplay written by Ethan and Joel Coen, adapted from the novel True Grit by Charles Portis.",

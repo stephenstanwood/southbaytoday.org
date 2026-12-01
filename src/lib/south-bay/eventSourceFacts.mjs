@@ -5986,7 +5986,7 @@ const CORRECTIONS = [
       && !event.ongoing && !event.virtual && event.time === "10:30 AM",
     facts: (event) => ({
       endTime: event.endTime ?? "11:30 AM",
-      description: event.description || "Opening reception for an exhibit of student posters on religion in anime and manga. The exhibition continues through February 14.",
+      description: event.description || "The opening reception introduces a student poster exhibit about religion in anime and manga. The exhibit runs through February 14.",
     }),
     appendAttendanceNote: "Visitors without Stanford library access must register in person with a physical government-issued photo ID.",
   },
