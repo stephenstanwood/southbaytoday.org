@@ -52,7 +52,8 @@ test("Sunnyvale's December newsletter supplies study hall admission and the danc
   assert.equal(study.cost, "free");
   assert.equal(study.registration, "none");
   assert.equal(study.address, "550 E. Remington Drive, Sunnyvale, CA 94087");
-  assert.match(study.description, /school ID and an empty reusable water bottle/);
+  assert.match(study.description, /school ID,? and an empty reusable water bottle/);
+  assert.match(study.description, /Study breaks include food, games, and music\. Crafts are available while supplies last\./);
   assert.match(study.blurb, /^Drop in/);
   const closed = applyVerifiedEventFacts({ ...study, registration: "closed" });
   assert.equal(closed.registration, "closed");

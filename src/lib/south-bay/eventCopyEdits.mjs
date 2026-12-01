@@ -3387,6 +3387,15 @@ const EDITS = {
       ["Time Required The time needed", "Time Required: The time needed"],
       ["About Sourcewise Since 1973", "About Sourcewise: Since 1973"],
       ["Siblings are welcomed. September 15 October 20 November 17 December 8.", "Siblings are welcome. September 15; October 20; November 17; December 8."],
+      [
+        "Join us at Milpitas for our Little Learners STEAM series. " +
+          "Each month we will nurture curiosity and discover new things through engaging and fun activities. " +
+          "Registration is required. Parents must participate with their child aged 3-5. " +
+          "Siblings are welcome. September 15; October 20; November 17; December 8.",
+        "At Milpitas Library's monthly Little Learners series, children ages 3 to 5 explore STEAM through hands-on activities. " +
+          "Registration is required. Parents must participate alongside their children, and siblings are welcome. " +
+          "The series meets on September 15, October 20, November 17, and December 8.",
+      ],
       ["A long running game of Dungeons", "A long-running game of Dungeons"],
       ["and sometimes shorter oneshots. Teen drop ins to watch the", "and sometimes shorter one-shots. Teen drop-ins to watch the"],
       [
@@ -3510,6 +3519,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Join your 3-5 year old in hands-on STEAM activities designed to spark curiosity at Milpitas Library.",
+        "Parents join their children ages 3 to 5 for hands-on STEAM activities at Milpitas Library.",
+      ],
       [
         "Join a Falun Dafa qi gong class at Milpitas Library to relieve stress and build energy.",
         "Practice Falun Dafa meditation and exercises in the Milpitas Library auditorium.",
@@ -4269,6 +4282,10 @@ const EDITS = {
     ],
     description: [
       [
+        "San José State Special Collections & Archives is proud to present the first major exhibit of rare art prints from The Humanities Art Collection.",
+        "San José State Special Collections & Archives presents the first major exhibit of rare art prints from the Humanities Art Collection.",
+      ],
+      [
         "Join the Spartan Marching Band for their end-of-the-year concert on the field at CEFCU Stadium! The Spartan Marching Band is under the direction of Dr. Grant Knox.",
         "The Spartan Marching Band gives its year-end concert on the field at CEFCU Stadium under the direction of Dr. Grant Knox.",
       ],
@@ -4304,6 +4321,14 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Walk through an exhibit tracing Silicon Valley LGBTQ+ publications from 1950 to today in the Special Collections reading room.",
+        "Visit the Special Collections reading room for an exhibit tracing Silicon Valley's LGBTQ+ publications from 1950 to today.",
+      ],
+      [
+        "See Halabi's personal artworks on Holocaust remembrance, loss, and resilience in the DiNapoli Gallery on the second floor of King Library.",
+        "Halabi's art explores Holocaust remembrance, loss, and resilience. See the exhibit in King Library's second-floor DiNapoli Gallery.",
+      ],
       [
         "Hear the Spartan Marching Band, directed by Dr. Grant Knox, play its end-of-the-year concert on the field at CEFCU Stadium.",
         "Hear the Spartan Marching Band, directed by Dr. Grant Knox, perform its year-end concert on the field at CEFCU Stadium.",

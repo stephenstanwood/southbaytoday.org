@@ -180,7 +180,9 @@ const CORRECTIONS = [
       category: "education",
       cost: "free",
       registration: event.registration ?? REGISTRATION_NONE,
-      description: "Sunnyvale’s Teen Advisory Committee hosts a study hall for current high school students ages 14–18. Bring your study materials, school ID and an empty reusable water bottle. Leave outside food and drinks at home. Take a study break for food, games, music and crafts while supplies last.",
+      description: "Sunnyvale's Teen Advisory Committee hosts a study hall for current high school students ages 14–18. " +
+        "Bring your study materials, school ID, and an empty reusable water bottle. Leave outside food and drinks at home. " +
+        "Study breaks include food, games, and music. Crafts are available while supplies last.",
       blurb: event.registration == null || event.registration === REGISTRATION_NONE
         ? "Drop in to study for finals with other high school students ages 14–18."
         : "Study for finals with other high school students ages 14–18.",
