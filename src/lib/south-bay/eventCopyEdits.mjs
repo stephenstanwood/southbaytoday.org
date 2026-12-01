@@ -2831,6 +2831,9 @@ const EDITS = {
       [/Spirit of The Row (?:Entertainment Line-Up|entertainment lineup):/g, "Performance lineup:"],
       // Use the performer spelling on Santana Row's event page.
       ["She Nova x Tingna kpop Dance Group", "SheNova x Tingna K-pop Dance Group"],
+      // The organizations publish their names at https://www.sjdt.org/ and https://www.aodaifestival.net/.
+      ["San Jose Dance Theater", "San Jose Dance Theatre"],
+      [/\bAo ?Dai Festival\b/g, "Áo Dài Festival"],
       [/^November (\d{1,2}), (\d{4}) Friday, November \1 is Black Friday, the best shopping day of the year, and Santana Row has exclusive savings for serious shoppers!/g, "Santana Row lists these Black Friday specials for Friday, November $1, $2."],
       [
         /Hoka – Now Open, Spend (\$\d+),? get (\$\d+) off, Spend (\$\d+),? get (\$\d+) off, Spend (\$\d+),? get (\$\d+) off on Black Friday\./g,
