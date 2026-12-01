@@ -32,6 +32,7 @@ const ALMADEN_TECH_HELP_COPY = [
 // limits. Keep the agreed appointment requirement and contacts.
 // https://sjpl.bibliocommons.com/v2/events/69f10f4bfb87a3c2e2ac6ff0
 // https://sjpl.bibliocommons.com/v2/events/69f10f4bfb87a3c2e2ac6ff3
+// https://sjpl.bibliocommons.com/v2/events/69f10f4bfb87a3c2e2ac6ff4
 const ALMADEN_CONFLICTING_BOOKING_COPY = [
   [
     "The Almaden Branch offers 30-minute tech help appointments.",
@@ -1909,6 +1910,20 @@ const CORRECTIONS = [
       blurb: "Practice mahjong with other adults at Tully Library.",
     },
   },
+  // These dated library descriptions promote unsupported health benefits.
+  // Keep the game instructions and each branch's own registration terms.
+  ...[
+    ["2026-12-01", "699ca8673cc3e0c9ecbb1798"],
+    ["2026-12-03", "6a3dafd3c52cdc3600eceb78"],
+  ].map(([date, id]) => ({
+    date,
+    url: `https://sjpl.bibliocommons.com/events/${id}`,
+    aliasUrls: [`https://sjpl.bibliocommons.com/v2/events/${id}`],
+    copyReplacements: [[
+      /(^|\s+)(?:Did you know\?\s+)?Playing Mahjong (?:helps improve|improves) cognitive function, helps reduce stress, and creates a sense of community\.(\s+|$)/gi,
+      (_match, before, after) => before && after ? " " : "",
+    ]],
+  })),
   {
     date: "2026-11-25",
     url: "https://sjpl.bibliocommons.com/events/6acfde9596ec3a003ada9598",
@@ -2219,13 +2234,16 @@ const CORRECTIONS = [
       }),
     }),
   },
-  {
-    date: "2026-12-02",
-    url: "https://sjpl.bibliocommons.com/events/69f10f4bfb87a3c2e2ac6ff3",
-    aliasUrls: ["https://sjpl.bibliocommons.com/v2/events/69f10f4bfb87a3c2e2ac6ff3"],
+  ...[
+    ["2026-12-02", "69f10f4bfb87a3c2e2ac6ff3"],
+    ["2026-12-03", "69f10f4bfb87a3c2e2ac6ff4"],
+  ].map(([date, id]) => ({
+    date,
+    url: `https://sjpl.bibliocommons.com/events/${id}`,
+    aliasUrls: [`https://sjpl.bibliocommons.com/v2/events/${id}`],
     copyReplacements: [...ALMADEN_TECH_HELP_COPY, ...ALMADEN_CONFLICTING_BOOKING_COPY],
     appendAttendanceNote: "Confirm session length and how often you can book with Almaden Library.",
-  },
+  })),
   // The sold-out occurrence page confirms a workshop fee and supplies. It
   // gives no price amount. Leave the waitlist and any current price intact.
   {

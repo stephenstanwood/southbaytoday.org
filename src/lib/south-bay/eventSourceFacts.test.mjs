@@ -4589,22 +4589,53 @@ test("Pearl Avenue Storytime qualifies pickup and keeps the confirmed ticket pol
   }
 });
 
-test("December 2 Almaden tech help keeps verified booking contacts and current resources", () => {
-  const event = {
-    date: "2026-12-02",
-    time: "11:00 AM",
-    registration: "appointment-only",
-    url: "https://sjpl.bibliocommons.com/events/69f10f4bfb87a3c2e2ac6ff3",
-    description: "At the Almaden Branch, you can make a 30-minute appointment for assistance with: Accessing non-OverDrive e-books and audiobooks from Boundless, Cloud Library, and Enki; Using Hoopla to read, listen and watch; Connecting to Wi-Fi.",
-    attendanceNote: "Appointments are required. Each person can book one appointment per week. Call (408) 808-3040 or email ab.sjpl@sjlibrary.org.",
-  };
-  const corrected = applyVerifiedEventFacts(event);
-  assert.equal(corrected.registration, "appointment-only");
-  assert.match(corrected.description, /make an appointment.*Enki.*Wi-Fi/);
-  assert.doesNotMatch(corrected.description, /30-minute|Boundless|Cloud Library|Hoopla/);
-  assert.match(corrected.attendanceNote, /808-3040.*Confirm session length and how often you can book/);
-  assert.doesNotMatch(corrected.attendanceNote, /once per|one appointment per/);
-  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+test("December 2 and 3 Almaden tech help keep verified booking contacts and current resources", () => {
+  for (const [date, id] of [
+    ["2026-12-02", "69f10f4bfb87a3c2e2ac6ff3"],
+    ["2026-12-03", "69f10f4bfb87a3c2e2ac6ff4"],
+  ]) {
+    const event = {
+      date,
+      time: "12:00 PM",
+      registration: "appointment-only",
+      url: `https://sjpl.bibliocommons.com/v2/events/${id}`,
+      description: "At the Almaden Branch, you can make a 30-minute appointment for assistance with: Accessing non-OverDrive e-books and audiobooks from Boundless, Cloud Library, and Enki; Using Hoopla to read, listen and watch; Connecting to Wi-Fi.",
+      attendanceNote: "Appointments are required. Each person can book one appointment per week. Call (408) 808-3040 or email ab.sjpl@sjlibrary.org.",
+    };
+    const corrected = applyVerifiedEventFacts(event);
+    assert.equal(corrected.registration, event.registration);
+    assert.equal(corrected.time, event.time);
+    assert.match(corrected.description, /make an appointment.*Enki.*Wi-Fi/);
+    assert.doesNotMatch(corrected.description, /30-minute|Boundless|Cloud Library|Hoopla/);
+    assert.match(corrected.attendanceNote, /808-3040.*Confirm session length and how often you can book/);
+    assert.doesNotMatch(corrected.attendanceNote, /once per|one appointment per/);
+    assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+
+    const otherDate = { ...event, date: "2026-12-04" };
+    assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
+  }
+});
+
+test("the dated Mahjong listings retain game and signup details without health claims", () => {
+  for (const [date, id, claim, signup, registration] of [
+    ["2026-12-01", "699ca8673cc3e0c9ecbb1798", "Did you know? Playing Mahjong helps improve", "No registration needed.", undefined],
+    ["2026-12-03", "6a3dafd3c52cdc3600eceb78", "Playing Mahjong improves", "Registration required. Drop-ins welcome depending on space.", "full"],
+  ]) {
+    const event = {
+      date,
+      url: `https://sjpl.bibliocommons.com/v2/events/${id}`,
+      description: `Practice mahjong with other players. ${claim} cognitive function, helps reduce stress, and creates a sense of community. ${signup}`,
+      registration,
+    };
+    const corrected = {
+      ...event,
+      description: `Practice mahjong with other players. ${signup}`,
+    };
+    assert.deepEqual(applyVerifiedEventFacts(event), corrected);
+    assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+    const otherDate = { ...event, date: "2026-12-04" };
+    assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
+  }
 });
 
 test("March 6 Rinconada Chair Yoga qualifies conflicting signup instructions", () => {
