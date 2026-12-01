@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-01T23:11:55.867Z",
-  "eventCount": 3973,
+  "updatedAt": "2026-12-01T23:54:25.337Z",
+  "eventCount": 3979,
   "events": [
     {
       "id": "2c6e7a3ae361",
@@ -92244,6 +92244,31 @@
       "firstSeenAt": "2026-11-10T00:44:17.403Z"
     },
     {
+      "id": "sccl-69713c291e64afd01e55c817",
+      "title": "LEGO Club",
+      "date": "2026-12-01",
+      "displayDate": "Tue, Dec 1",
+      "time": "3:30 PM",
+      "endTime": "4:30 PM",
+      "venue": "Cupertino Library",
+      "address": "",
+      "city": "cupertino",
+      "category": "family",
+      "cost": "free",
+      "description": "Join us at the Cupertino Library from 3:30 to 4:30 PM! Students in kindergarten through 8th grade can build with LEGO bricks on the first Tuesday of each month. Space is limited.",
+      "sourceAudiences": [
+        "Kids: Grades K-8"
+      ],
+      "attendanceNote": "Join us at the Cupertino Library from 3:30 to 4:30 PM! Students in kindergarten through 8th grade can build with LEGO bricks on the first Tuesday of each month. Space is limited.",
+      "url": "https://sccl.bibliocommons.com/events/69713c291e64afd01e55c817",
+      "source": "Santa Clara County Library",
+      "kidFriendly": true,
+      "audienceAge": "kids",
+      "photoRef": "places/ChIJw0A7R6i1j4ARPMVjDPvu6mM/photos/AV-0GLe_tE9jeAnNxH6hHpPkjUMczgjnUOvArqL0p4qwZT92H90GY_MCBYTvy1hf1OFuVz86590oGZ30YSmkGDeFnZwZTifo0RvRmqLL6b2-t1A5VUkQhxehxcnkQDfuFkdLS86LYgfm_GGN0iY3J9JETytZ1xTK1OjHiVZmmIsqPIRRgT4ySgiZgp0ch846c408-JGrqyXMgV31nVsNdFGNEX1ih0m6z0riz_-NhVeK0ZpO1HVnrkySLzwByjrctwH4vf42bydDnRNxEZip3tJrRMbmolA0_yCQK31rJAj4ceVImVyiDC6-2pDXg0rk8u8tPxTZPKaTEKssiXXwRbal7N2hrGDSa5KUmKfUV9TCmTssoF8zZcvzz30NKBFUVGbwohjDAAevfWvq5g6vKZu-ojU3pO42",
+      "blurb": "Build and create with LEGO bricks alongside other kids at Cupertino Library's first-Tuesday club.",
+      "firstSeenAt": "2026-11-09T23:18:02.395Z"
+    },
+    {
       "id": "sccl-6a08e112748daf857d58e358",
       "title": "Toddler Storytime",
       "date": "2026-12-01",
@@ -92798,6 +92823,31 @@
       "firstSeenAt": "2026-11-24T03:23:32.044Z"
     },
     {
+      "id": "sjpl-6a07b6ef278f7c2f008d79df",
+      "title": "One-on-One Tech Mentor",
+      "date": "2026-12-01",
+      "displayDate": "Tue, Dec 1",
+      "time": "3:30 PM",
+      "endTime": "5:30 PM",
+      "venue": "Edenvale Library",
+      "address": "101 Branham Lane East San Jose",
+      "city": "san-jose",
+      "category": "education",
+      "cost": "free",
+      "description": "Get one-on-one computer help at your own pace. Sessions are free and offered in person in English or Chinese. No registration or appointment required. Just drop by and ask for assistance.",
+      "sourceAudiences": [
+        "Adults, ages 18+",
+        "Teens, ages 12-18"
+      ],
+      "url": "https://sjpl.bibliocommons.com/events/6a07b6ef278f7c2f008d79df",
+      "source": "San Jose Public Library",
+      "kidFriendly": false,
+      "audienceAge": "all",
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/6dda1391c6f2156e11c2a753cd6a74ea/Picture1.png",
+      "blurb": "Drop by Edenvale Library for computer help in English or Chinese. A tech mentor can help you learn at your own pace.",
+      "firstSeenAt": "2026-11-24T20:40:51.116Z"
+    },
+    {
       "id": "sjpl-6a0f682dc7d3cd58005abe40",
       "title": "ELL (English Language Learner) Conversation Club",
       "date": "2026-12-01",
@@ -92945,6 +92995,34 @@
       "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/d3c0df04d53ac506e4d49df26244b6dd/par-learner-1400.jpg",
       "blurb": "Practice speaking English through guided dialogues and review grammar and vocabulary for everyday life.",
       "firstSeenAt": "2026-11-24T20:40:51.116Z"
+    },
+    {
+      "id": "sjpl-6a83713669166f088b92df7d",
+      "title": "Origami for Kids",
+      "date": "2026-12-01",
+      "displayDate": "Tue, Dec 1",
+      "time": "3:15 PM",
+      "endTime": "4:15 PM",
+      "venue": "Bascom Library",
+      "address": "1000 S. Bascom Ave San Jose",
+      "city": "san-jose",
+      "registration": "none",
+      "registrationClosesBy": null,
+      "category": "family",
+      "cost": "free",
+      "description": "Make designs like a sailboat, penguin, frog, or samurai helmet using colorful paper. Then decorate your origami with markers. Supplies and instructions are provided for this self-directed program. A staff member or volunteer can help if needed. Recommended for ages 6 to 12. Registration is recommended but not required. The library suggests reading Origami for the First Time, Origami for Fun!, Folding for Fun, and Origami Zoo.",
+      "sourceAudiences": [
+        "Kids, ages 5-10",
+        "Pre-Teens, ages 10-12"
+      ],
+      "url": "https://sjpl.bibliocommons.com/events/6a83713669166f088b92df7d",
+      "source": "San Jose Public Library",
+      "kidFriendly": true,
+      "attendanceNote": "Registration is recommended. Walk-ins are welcome.",
+      "audienceAge": "kids",
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/9c5c61c3afc90ad86f939ec787e1c3f3/sjplbe_origamiboats.jpg",
+      "blurb": "Fold a paper sailboat, penguin, frog, or samurai helmet at your own pace, then decorate it with markers. Supplies and instructions are provided.",
+      "firstSeenAt": "2026-11-25T00:49:20.139Z"
     },
     {
       "id": "sjpl-6a99dad81c197d11325d15f1",
@@ -93095,6 +93173,62 @@
       "firstSeenAt": "2026-11-24T20:40:51.116Z"
     },
     {
+      "id": "sjpl-6af61fb04653e9002c37bdba",
+      "title": "Diamond Painting for Kids & Teens",
+      "date": "2026-12-01",
+      "displayDate": "Tue, Dec 1",
+      "time": "3:30 PM",
+      "endTime": "4:30 PM",
+      "venue": "Evergreen Library",
+      "address": "2635 Aborn Rd San Jose",
+      "city": "san-jose",
+      "registration": "required",
+      "registrationClosesBy": "2026-12-01T23:30:00.000Z",
+      "category": "family",
+      "cost": "free",
+      "description": "Take a mental break after school and create something fun and beautiful during our Diamond Painting for Kids & Teens program! Children and teens ages 5 to 18 can practice fine motor skills by making diamond art stickers. Put them on a laptop, smartphone, binder, or notebook. You can also give them to a friend or loved one this holiday season. A parent or guardian must stay and help children ages 5 to 9 throughout the program.",
+      "sourceAudiences": [
+        "Kids, ages 5-10",
+        "Pre-Teens, ages 10-12",
+        "Teens, ages 12-18"
+      ],
+      "url": "https://sjpl.bibliocommons.com/events/6af61fb04653e9002c37bdba",
+      "source": "San Jose Public Library",
+      "kidFriendly": true,
+      "audienceAge": "kids",
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/06ee53327d5177d4ded9b1cc2cb3d999/202612-EV-DiamondPaintingforKids&Teens.png",
+      "blurb": "Make diamond art stickers after school, practicing fine motor skills in a program for kids and teens ages 5 to 18.",
+      "firstSeenAt": "2026-11-25T00:49:20.139Z"
+    },
+    {
+      "id": "sjpl-6af61fc5ec8cc5003a238a74",
+      "title": "Winter Reading Button Making",
+      "date": "2026-12-01",
+      "displayDate": "Tue, Dec 1",
+      "time": "3:30 PM",
+      "endTime": "5:00 PM",
+      "venue": "Biblioteca Latinoamericana Branch Library",
+      "address": "921 South First St San Jose",
+      "city": "san-jose",
+      "category": "family",
+      "cost": "free",
+      "description": "Stop by and make a button to celebrate SJPL's Winter Reading program! In this drop-in program, participants can choose from prepared designs and learn how to work our button maker to create their own buttons to share and celebrate the season. This program is for all ages; younger children may need the assistance of friends and family. Free. No registration is required. Creación de botones para Winter Reading. ¡Ven a crear un botón para celebrar el programa de Lectura de Invierno de SJPL! En esta actividad sin cita previa, podrás elegir entre diseños preparados y aprender a usar nuestra máquina para hacer botones. ¡Crea tus propios botones para compartir y celebrar la temporada! Este programa es para todas las edades; los niños más pequeños pueden necesitar la ayuda de amigos y familiares. Gratis. No es necesario inscribirse.",
+      "sourceAudiences": [
+        "Adults, ages 18+",
+        "Kids, ages 5-10",
+        "Pre-Teens, ages 10-12",
+        "Seniors, ages 65+",
+        "Teens, ages 12-18"
+      ],
+      "url": "https://sjpl.bibliocommons.com/events/6af61fc5ec8cc5003a238a74",
+      "source": "San Jose Public Library",
+      "kidFriendly": true,
+      "audienceAge": "all",
+      "photoRef": "places/ChIJFwHhuUozjoARtQNA_O_Jdz4/photos/AV-0GLeicuf1ho7aqSftnGERZOdulHMezTxkt-kpefUNF1z1T37wLFXbERL5AdVz8B0ALYQfqp-6xUPddHtFj6uOEtRpBeSUzSlX5aWwJ2LNw5qSTkAuei1pQohr_zeVqZ3UGvRxjevRycN-4be5K1KC3HnueNzer2olf08-MoBSdZX3b_PLSCuG4dyjPOu8OuGkLFXlEey62-QQ00yvkLUQssjn2ILScFnlXh-pfGepVjRL1OOi99sViYjlvmzwf4gbf-ZttBA_OjU3cOhWsH1dNM-oK-R72VxV7Z4W31pnDIbHyC4aMywZNnhhGY3dPHWJ8Y9jDleXkdQQEOfuSi73clE7_eHcee3EeOw4gpaFm6_wbcjubNJT3BDoDRXJUsBC7DkyJSuGUxC5Q7prIcod4yiHkVU",
+      "blurb": "Make your own button for the Winter Reading program, choosing from prepared designs and learning to use the library's button maker.",
+      "firstSeenAt": "2026-11-24T20:40:51.116Z"
+    },
+    {
       "id": "sjpl-6aff30b7c58b38184c07c556",
       "title": "Asistencia para buscar trabajo y crear un currículum",
       "date": "2026-12-01",
@@ -93184,6 +93318,29 @@
       "audienceAge": "all",
       "image": "https://localist-images.azureedge.net/photos/54012840867202/huge/5c9fd0856baa064fc3f3f637fa771034cd217e95.jpg",
       "firstSeenAt": "2026-11-30T22:18:30.519Z"
+    },
+    {
+      "id": "stanford-54178976598416-2026-12-01",
+      "title": "Applied Physics / Physics Colloquium: Jo Dunkley - \"The Simons Observatory\"",
+      "date": "2026-12-01",
+      "displayDate": "Tue, Dec 1",
+      "time": "3:30 PM",
+      "endTime": "4:30 PM",
+      "ongoing": false,
+      "venue": "Hewlett Teaching Center",
+      "address": "370 Jane Stanford Way, Stanford, CA 94305",
+      "city": "palo-alto",
+      "category": "education",
+      "cost": null,
+      "attendanceNote": "Room 201.",
+      "description": "Abstract: The Simons Observatory, a new millimeter-wave observatory in the Atacama, is now gathering data.",
+      "url": "https://events.stanford.edu/event/applied-physicsphysics-colloquium-jo-dunkley-the-simons-observatory",
+      "source": "Stanford Events",
+      "kidFriendly": false,
+      "audienceAge": "all",
+      "image": "https://localist-images.azureedge.net/photos/54178986198698/huge/a1d9c70c48bf491de5ed4d5530abf341de82c7af.jpg",
+      "blurb": "Hear Jo Dunkley talk about the Simons Observatory, a millimeter-wave observatory in the Atacama that is now gathering data.",
+      "firstSeenAt": "2026-12-01T02:27:12.593Z"
     },
     {
       "id": "stanford-54410430016987-2026-12-01",
