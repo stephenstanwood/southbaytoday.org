@@ -966,6 +966,18 @@ const EDITS = {
       ["No Registration required.", "No registration required."],
       ["a once a month Reading to Children event.", "a once-a-month Reading to Children event."],
       ["For ages up to 12, and families.", "For ages up to 12 and families."],
+      [
+        "For ages up to 12 and families. Located in the children's area. Registration encouraged but not required.",
+        "The club is open to children up to age 12 and their families. It meets in the children's area. Registration is encouraged but not required.",
+      ],
+      [
+        "This is a self-directed program in which all supplies and instructions are made available. A staff member or volunteer will be available for assistance.",
+        "Supplies and instructions are provided for this self-directed program. A staff member or volunteer can help if needed.",
+      ],
+      [
+        "Suggested Reads: Origami for the First Time; Origami for Fun! Folding for Fun; Origami Zoo.",
+        "The library suggests reading Origami for the First Time, Origami for Fun!, Folding for Fun, and Origami Zoo.",
+      ],
       ["Diwali tales brought to life through expressive Indian classical movement, music and rhythms and concludes with a joyful group dance!", "Diwali tales are brought to life through expressive Indian classical movement, music and rhythms, and the program concludes with a joyful group dance!"],
       ["This program is meant for Intermediate or Advanced Level Learners, not for Beginners.", "This program is meant for intermediate or advanced-level learners, not for beginners."],
       ["increase English Language and vocabulary skills.", "increase English language and vocabulary skills."],
@@ -2309,6 +2321,10 @@ const EDITS = {
         /Sessions are (\d+) minutes and appointments are highly encouraged, though drop-ins can be taken on a first-come, first-served basis if times are available\./g,
         "Sessions last $1 minutes. Appointments are strongly encouraged. Drop-ins are welcome on a first-come, first-served basis when slots are available.",
       ],
+      [
+        "Una voluntaria de la biblioteca te brindará apoyo para: Abrir una cuenta de correo electrónico; Conectarte a un punto de acceso o a una red Wi-Fi; Usar Chromebooks o computadoras; Usar Zoom; Completar formularios en línea y solicitudes de empleo.",
+        "Una voluntaria de la biblioteca puede ayudarte a abrir una cuenta de correo electrónico, conectarte a un punto de acceso o a una red Wi-Fi, usar Chromebooks o computadoras, usar Zoom y completar formularios en línea y solicitudes de empleo.",
+      ],
       ["For children 2nd grade and up.", "For children in 2nd grade and up."],
       [
         /Current Weekly Schedule: Wednesdays at (\d{1,2}(?::\d{2})? PM) \(in the Internet Cafe\); Thursdays at (\d{1,2}(?::\d{2})? AM) - assistance available in English or Mandarin Chinese \(in the Group Study Room\); Saturdays at (\d{1,2}(?::\d{2})? AM) \(in the Group Study Room\)\./g,
@@ -2384,6 +2400,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Fold paper into a sailboat, penguin, frog or samurai helmet, then decorate it with markers, using the supplies and instructions provided at your own pace.",
+        "Fold a paper sailboat, penguin, frog, or samurai helmet at your own pace, then decorate it with markers. Supplies and instructions are provided.",
+      ],
       [
         "Sing songs, rhymes, and movement activities with the whole family at Joyce Ellington Library.",
         "Sing songs, recite rhymes, and get moving with the whole family at Joyce Ellington Library.",
@@ -4400,6 +4420,10 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "After the Thanksgiving Break, we will resume on Tuesday, December 1, with 2014's California Water Crisis, an educational game by Alfred Twu about California water politics.",
+        "Game Nights resume on Tuesday, December 1, after Thanksgiving break. Play California Water Crisis (2014), Alfred Twu's educational game about California water politics.",
+      ],
       [
         /^This month, Dr\. Pat Walters is joining us to talk about the Open ?ADMET initiative\./g,
         "Dr. Pat Walters will discuss the OpenADMET initiative.",
