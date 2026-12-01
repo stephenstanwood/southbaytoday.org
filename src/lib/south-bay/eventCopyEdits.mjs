@@ -4269,6 +4269,10 @@ const EDITS = {
     ],
     description: [
       [
+        "San José State Special Collections & Archives is proud to present the first major exhibit of rare art prints from The Humanities Art Collection.",
+        "San José State Special Collections & Archives presents the first major exhibit of rare art prints from the Humanities Art Collection.",
+      ],
+      [
         "Join the Spartan Marching Band for their end-of-the-year concert on the field at CEFCU Stadium! The Spartan Marching Band is under the direction of Dr. Grant Knox.",
         "The Spartan Marching Band gives its year-end concert on the field at CEFCU Stadium under the direction of Dr. Grant Knox.",
       ],
@@ -4304,6 +4308,14 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Walk through an exhibit tracing Silicon Valley LGBTQ+ publications from 1950 to today in the Special Collections reading room.",
+        "Visit the Special Collections reading room for an exhibit tracing Silicon Valley's LGBTQ+ publications from 1950 to today.",
+      ],
+      [
+        "See Halabi's personal artworks on Holocaust remembrance, loss, and resilience in the DiNapoli Gallery on the second floor of King Library.",
+        "Halabi's art explores Holocaust remembrance, loss, and resilience. See the exhibit in King Library's second-floor DiNapoli Gallery.",
+      ],
       [
         "Hear the Spartan Marching Band, directed by Dr. Grant Knox, play its end-of-the-year concert on the field at CEFCU Stadium.",
         "Hear the Spartan Marching Band, directed by Dr. Grant Knox, perform its year-end concert on the field at CEFCU Stadium.",
