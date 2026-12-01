@@ -3,6 +3,23 @@ import test from "node:test";
 import { runInNewContext } from "node:vm";
 import { scrapeCupertinoOpenCities, scrapeHistorySJ, yearAwareDate } from "../playwright-scrapers.mjs";
 
+import { fetchMiscHardcodedEvents } from "../generate-events.mjs";
+
+test("Palo Alto's tree lighting has one city-confirmed December occurrence", () => {
+  const events = fetchMiscHardcodedEvents({ fromDate: "2026-12-01" });
+  const treeLightings = events.filter((event) => event.venue === "Lytton Plaza");
+  assert.equal(treeLightings.length, 1);
+  const [event] = treeLightings;
+  assert.equal(event.date, "2026-12-04");
+  assert.equal(event.time, "5:30 PM");
+  assert.equal(event.endTime, "7:00 PM");
+  assert.equal(event.cost, "free");
+  assert.equal(event.source, "City of Palo Alto");
+  assert.equal(event.occurrenceEvidence.sourceUrl, event.url);
+  assert.equal(event.occurrenceEvidence.date, event.date);
+  assert.ok(!fetchMiscHardcodedEvents({ fromDate: "2026-12-05" }).some((row) => row.id === event.id));
+});
+
 test("dated calendar labels retain their explicit year beside a time range", () => {
   for (const [label, expected] of [
     ["Saturday, January 31, 2026 | 11:00 AM - 03:00 PM", "2026-01-31"],

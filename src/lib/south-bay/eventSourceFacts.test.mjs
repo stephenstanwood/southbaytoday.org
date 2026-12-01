@@ -18,6 +18,38 @@ import { isEventPublishable } from "./eventOccurrence.mjs";
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("the December ice show links to arena information without losing newer attendance details", () => {
+  const event = {
+    date: "2026-12-13",
+    url: "https://www.ticketmaster.com/holly-jolly-holiday-ice-premier-featuring-san-jose-california-12-13-2026/event/1C00654CDB0821EE",
+    source: "Ticketmaster",
+    description: "",
+    attendanceNote: "Check the arena's accessibility information.",
+  };
+  const revised = applyVerifiedEventFacts(event);
+  assert.match(revised.url, /^https:\/\/www\.techcuarena\.com\/events\/detail\/holly-jolly-/);
+  assert.equal(revised.source, "Tech CU Arena");
+  assert.match(revised.description, /Alysa Liu.*event page links to tickets/);
+  assert.match(revised.attendanceNote, /^Check the arena's accessibility information\..*South Campus Parking Garage/);
+  assert.deepEqual(applyVerifiedEventFacts(revised), revised);
+  const otherDate = { ...event, date: "2026-12-20" };
+  assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
+});
+
+test("the December Sami Beigi listing uses the official venue name and ticket path", () => {
+  const event = {
+    date: "2026-12-19",
+    url: "https://www.sanjose.org/theaters/events/sami-beigi-live-san-jose",
+    description: "On December 19, 2026, Sami Beigi takes the stage at San Jose Civic Center for an unforgettable night of Persian pop music.",
+  };
+  const revised = applyVerifiedEventFacts(event);
+  assert.equal(revised.description, "Sami Beigi brings his Persian pop tour to San Jose Civic.");
+  assert.equal(revised.attendanceNote, "Find tickets through the San Jose Theaters event page.");
+  assert.deepEqual(applyVerifiedEventFacts(revised), revised);
+  assert.equal(applyVerifiedEventFacts({ ...event, description: "Updated organizer details." }).description,
+    "Updated organizer details.");
+});
+
 test("Stanford's December 2 labyrinth walk discloses the conflicting access information", () => {
   const event = {
     date: "2026-12-02", time: "9:00 AM", endTime: "4:00 PM", venue: "Memorial Church",

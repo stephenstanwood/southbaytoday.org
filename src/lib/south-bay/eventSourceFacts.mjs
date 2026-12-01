@@ -163,6 +163,34 @@ function gambleGardenAdmissionFacts(event, cost, costNote) {
 // Only the first matching correction applies. Extend an existing occurrence's
 // rule when revisiting it so newer metadata cannot mask its earlier copy repair.
 const CORRECTIONS = [
+  // The arena links to the same Ticketmaster listing and has arrival details.
+  {
+    date: "2026-12-13",
+    url: "https://www.techcuarena.com/events/detail/holly-jolly-holiday-ice-premier-featuring-alyssa-liu",
+    aliasUrls: ["https://www.ticketmaster.com/holly-jolly-holiday-ice-premier-featuring-san-jose-california-12-13-2026/event/1C00654CDB0821EE"],
+    facts: (event) => ({
+      url: "https://www.techcuarena.com/events/detail/holly-jolly-holiday-ice-premier-featuring-alyssa-liu",
+      source: "Tech CU Arena",
+      description: event.description || "Alysa Liu skates in this holiday show. The arena's event page links to tickets.",
+    }),
+    copyReplacements: [[
+      /^Watch the Holly Jolly Holiday Ice Premier at Tech CU Arena, featuring Alysa Liu, on a Sunday afternoon\.$/,
+      "Holiday figure skating with Alysa Liu.",
+    ]],
+    appendAttendanceNote: "Arena parking is first come, first served. If the lot fills, use the SJSU South Campus Parking Garage across the street.",
+  },
+  // The theater confirms the venue name and links to its ticket seller.
+  {
+    date: "2026-12-19",
+    url: "https://www.sanjose.org/theaters/events/sami-beigi-live-san-jose",
+    copyReplacements: [
+      [/^On December 19, 2026, Sami Beigi takes the stage at San Jose Civic Center for an unforgettable night of Persian pop music\.$/,
+        "Sami Beigi brings his Persian pop tour to San Jose Civic."],
+      [/^Hear Persian pop singer Sami Beigi perform live on stage at San Jose Civic on Saturday night\.$/,
+        "Persian pop concert with Sami Beigi."],
+    ],
+    appendAttendanceNote: "Find tickets through the San Jose Theaters event page.",
+  },
   // Stanford's December 2 calendar entry lists the walk, but the organizer's
   // program page still says it is temporarily unavailable during maintenance.
   // https://orsl.stanford.edu/walk-labyrinth-memchu

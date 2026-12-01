@@ -8400,7 +8400,7 @@ async function fetchFarmersMarketEvents({
   return events;
 }
 
-function fetchMiscHardcodedEvents() {
+export function fetchMiscHardcodedEvents({ fromDate = todayPT() } = {}) {
   console.log("  ⏳ Misc hardcoded events...");
   const raw = [
     {
@@ -8462,10 +8462,21 @@ function fetchMiscHardcodedEvents() {
       description: "The 50th annual Sunnyvale Art & Wine Festival continues in downtown Sunnyvale with 200+ artists, live music, local food, and wine. Sunday hours 10 AM–5 PM.",
       kidFriendly: true,
     },
+    // The city's dated listing confirms this single Friday program.
+    {
+      title: "Holiday Tree Lighting at Lytton Plaza",
+      date: "2026-12-04", time: "5:30 PM", endTime: "7:00 PM",
+      venue: "Lytton Plaza", address: "200 University Ave, Palo Alto, CA 94301",
+      city: "palo-alto", category: "community", cost: "free",
+      url: "https://www.paloalto.gov/Events-Directory/Community-Services/Holiday-Tree-Lighting",
+      source: "City of Palo Alto",
+      description: "See the downtown tree light up and hear School of Rock and the Palo Alto Chamber Orchestra. The city also lists dance performances and winter treats.",
+      checkedAt: "2026-12-01T09:27:37Z",
+      kidFriendly: true,
+    },
   ];
-  const today = todayPT();
   const events = raw
-    .filter((e) => e.date >= today)
+    .filter((e) => e.date >= fromDate)
     .map((e) => {
       const d = new Date(`${e.date}T12:00:00-07:00`);
       return {
@@ -8474,7 +8485,7 @@ function fetchMiscHardcodedEvents() {
         date: e.date,
         displayDate: displayDate(d),
         time: e.time,
-        endTime: null,
+        endTime: e.endTime ?? null,
         venue: e.venue,
         address: e.address,
         city: e.city,
@@ -8483,7 +8494,16 @@ function fetchMiscHardcodedEvents() {
         ...(e.costNote ? { costNote: e.costNote } : {}),
         description: e.description ?? "",
         url: e.url,
-        source: "South Bay Signal",
+        source: e.source ?? "South Bay Signal",
+        ...(e.checkedAt ? {
+          occurrenceEvidence: {
+            kind: "first-party-occurrence-page",
+            date: e.date,
+            time: e.time,
+            sourceUrl: e.url,
+            checkedAt: e.checkedAt,
+          },
+        } : {}),
         kidFriendly: e.kidFriendly ?? false,
       };
     });
