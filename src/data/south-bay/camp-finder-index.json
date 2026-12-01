@@ -754,10 +754,6 @@
    "name": "Ramon Moreno School of Ballet"
   },
   {
-   "slug": "random-math",
-   "name": "Random Math"
-  },
-  {
    "slug": "real-madrid-foundation-clinics-usa",
    "name": "Real Madrid Foundation Clinics USA"
   },
@@ -820,6 +816,10 @@
   {
    "slug": "santa-clara-university-women-s-soccer",
    "name": "Santa Clara University Women's Soccer"
+  },
+  {
+   "slug": "saratoga-french-cultural-preschool",
+   "name": "Saratoga French Cultural Preschool"
   },
   {
    "slug": "school-of-arts-and-culture-at-mexican-heritage-plaza",
@@ -6884,7 +6884,7 @@
   {
    "id": "beastly-crimes-rossinca-san-jose-ca",
    "name": "Beastly Crimes",
-   "op": 175,
+   "op": 174,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -7961,7 +7961,7 @@
   {
    "id": "bronco-day-camps-stanton-field-santa-clara-ca",
    "name": "Bronco Day Camps",
-   "op": 188,
+   "op": 187,
    "city": "santa-clara",
    "season": 2026,
    "topics": [
@@ -8528,7 +8528,8 @@
     0,
     "session"
    ],
-   "aid": true
+   "aid": true,
+   "deadline": "2027-03-30"
   },
   {
    "id": "build-your-own-country-enlighten-enrichment-school-san-jose-ca",
@@ -9457,24 +9458,9 @@
    ]
   },
   {
-   "id": "camp-epsilon-counting-probability-cupertino-center-cupertino-ca",
-   "name": "Camp Epsilon - Counting & Probability",
-   "op": 172,
-   "city": "cupertino",
-   "season": 2027,
-   "topics": [
-    "academic"
-   ],
-   "price": [
-    213200,
-    288000,
-    "session"
-   ]
-  },
-  {
    "id": "camp-expand-scusd-elementary-schools-santa-clara-ca",
    "name": "Camp Expand",
-   "op": 186,
+   "op": 185,
    "city": "santa-clara",
    "season": 2026,
    "topics": [
@@ -9844,21 +9830,6 @@
    ]
   },
   {
-   "id": "camp-lambda-number-theory-cupertino-center-cupertino-ca",
-   "name": "Camp Lambda - Number Theory",
-   "op": 172,
-   "city": "cupertino",
-   "season": 2027,
-   "topics": [
-    "academic"
-   ],
-   "price": [
-    106600,
-    144000,
-    "session"
-   ]
-  },
-  {
    "id": "camp-moreland-country-lane-school-san-jose-ca-grades-1-6",
    "name": "Camp Moreland",
    "op": 133,
@@ -9921,21 +9892,6 @@
     "session"
    ],
    "aid": true
-  },
-  {
-   "id": "camp-omega-algebra-cupertino-center-cupertino-ca",
-   "name": "Camp Omega - Algebra",
-   "op": 172,
-   "city": "cupertino",
-   "season": 2027,
-   "topics": [
-    "academic"
-   ],
-   "price": [
-    213200,
-    288000,
-    "session"
-   ]
   },
   {
    "id": "camp-palo-alto-mitchell-park-community-center-palo-alto-ca",
@@ -10474,21 +10430,6 @@
     "week"
    ],
    "deadline": "2026-07-23"
-  },
-  {
-   "id": "camp-theta-geometry-cupertino-center-cupertino-ca",
-   "name": "Camp Theta - Geometry",
-   "op": 172,
-   "city": "cupertino",
-   "season": 2027,
-   "topics": [
-    "academic"
-   ],
-   "price": [
-    319800,
-    432000,
-    "session"
-   ]
   },
   {
    "id": "camper-cubs-john-d-morgan-park-campbell-ca",
@@ -12403,7 +12344,7 @@
   {
    "id": "color-me-crazy-rossinca-san-jose-ca",
    "name": "Color Me Crazy",
-   "op": 175,
+   "op": 174,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -15701,51 +15642,6 @@
    "opens": "2026-04-23"
   },
   {
-   "id": "elementary-problem-solving-counting-and-probability-cupertino-center-cupertino-ca",
-   "name": "Elementary Problem Solving - Counting and Probability",
-   "op": 172,
-   "city": "cupertino",
-   "season": 2027,
-   "topics": [
-    "academic"
-   ],
-   "price": [
-    213200,
-    213200,
-    "session"
-   ]
-  },
-  {
-   "id": "elementary-problem-solving-geometry-cupertino-center-cupertino-ca",
-   "name": "Elementary Problem Solving - Geometry",
-   "op": 172,
-   "city": "cupertino",
-   "season": 2027,
-   "topics": [
-    "academic"
-   ],
-   "price": [
-    319800,
-    319800,
-    "session"
-   ]
-  },
-  {
-   "id": "elementary-problem-solving-prealgebra-cupertino-center-cupertino-ca",
-   "name": "Elementary Problem Solving - Prealgebra",
-   "op": 172,
-   "city": "cupertino",
-   "season": 2027,
-   "topics": [
-    "academic"
-   ],
-   "price": [
-    319800,
-    319800,
-    "session"
-   ]
-  },
-  {
    "id": "elementary-science-olympiad-competition-prep-ustar-cupertino-campus-san-jose-ca",
    "name": "Elementary Science Olympiad Competition Prep",
    "op": 241,
@@ -15853,7 +15749,7 @@
   {
    "id": "elementary-summer-program-santa-clara-christian-school-santa-clara-ca-grades-2-5",
    "name": "Elementary Summer Program",
-   "op": 184,
+   "op": 183,
    "city": "santa-clara",
    "season": 2026,
    "topics": [
@@ -15881,7 +15777,7 @@
   {
    "id": "elementary-summer-program-santa-clara-christian-school-santa-clara-ca-grades-k-1",
    "name": "Elementary Summer Program",
-   "op": 184,
+   "op": 183,
    "city": "santa-clara",
    "season": 2026,
    "topics": [
@@ -16550,7 +16446,7 @@
   {
    "id": "engineering-design-st-judes-episcopal-church-cupertino-ca",
    "name": "Engineering Design!",
-   "op": 174,
+   "op": 173,
    "city": "cupertino",
    "season": 2026,
    "topics": [
@@ -19526,7 +19422,7 @@
   {
    "id": "galaxy-makers-rossinca-san-jose-ca",
    "name": "Galaxy Makers",
-   "op": 175,
+   "op": 174,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -19994,7 +19890,7 @@
   {
    "id": "games-around-the-globe-rossinca-san-jose-ca",
    "name": "Games Around the Globe",
-   "op": 175,
+   "op": 174,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -23901,7 +23797,7 @@
   {
    "id": "island-adventure-rossinca-san-jose-ca",
    "name": "Island Adventure",
-   "op": 175,
+   "op": 174,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -23922,7 +23818,7 @@
   {
    "id": "its-elemental-st-judes-episcopal-church-cupertino-ca",
    "name": "It’s Elemental!",
-   "op": 174,
+   "op": 173,
    "city": "cupertino",
    "season": 2026,
    "topics": [
@@ -26470,7 +26366,7 @@
   {
    "id": "kids-adventure-camp-willow-glen-campus-san-jose-ca",
    "name": "Kids Adventure Camp",
-   "op": 177,
+   "op": 176,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -26699,7 +26595,7 @@
   {
    "id": "kitchen-chemistry-rossinca-san-jose-ca",
    "name": "Kitchen Chemistry",
-   "op": 175,
+   "op": 174,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -31741,6 +31637,10 @@
     "arts",
     "music"
    ],
+   "ages": [
+    2,
+    4
+   ],
    "sessions": [
     [
      "2027-07-19",
@@ -34723,6 +34623,50 @@
    "opens": "2026-01-31"
   },
   {
+   "id": "preschool-summer-camp-saratoga-french-cultural-preschool-saratoga-ca",
+   "name": "Preschool Summer Camp",
+   "op": 188,
+   "city": "saratoga",
+   "season": 2027,
+   "topics": [
+    "language"
+   ],
+   "ages": [
+    2,
+    6
+   ],
+   "sessions": [
+    [
+     "2027-06-21",
+     "2027-06-25"
+    ],
+    [
+     "2027-06-28",
+     "2027-07-02"
+    ],
+    [
+     "2027-07-05",
+     "2027-07-09"
+    ],
+    [
+     "2027-07-12",
+     "2027-07-16"
+    ],
+    [
+     "2027-07-19",
+     "2027-07-23"
+    ],
+    [
+     "2027-08-09",
+     "2027-08-13"
+    ],
+    [
+     "2027-08-16",
+     "2027-08-20"
+    ]
+   ]
+  },
+  {
    "id": "primary-summer-camp-casa-di-mir-montessori-school-san-jose-ca",
    "name": "Primary Summer Camp",
    "op": 46,
@@ -35431,7 +35375,7 @@
   {
    "id": "quakes-summer-camp-greer-park-palo-alto-ca",
    "name": "Quakes Summer Camp",
-   "op": 180,
+   "op": 179,
    "city": "palo-alto",
    "season": 2026,
    "topics": [
@@ -35447,7 +35391,7 @@
   {
    "id": "quakes-summer-camp-ramac-park-san-jose-ca",
    "name": "Quakes Summer Camp",
-   "op": 180,
+   "op": 179,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -37869,7 +37813,7 @@
   {
    "id": "ses-advanced-year-two-returning-participants-santa-clara-university-santa-clara-ca",
    "name": "SES Advanced (Year-Two) Returning Participants",
-   "op": 187,
+   "op": 186,
    "city": "santa-clara",
    "season": 2027,
    "topics": [
@@ -38202,7 +38146,7 @@
   {
    "id": "simmer-stew-bake-it-too-santa-clara-high-school-santa-clara-ca",
    "name": "Simmer, Stew, & Bake it Too!",
-   "op": 186,
+   "op": 185,
    "city": "santa-clara",
    "season": 2026,
    "topics": [
@@ -40313,7 +40257,7 @@
   {
    "id": "soccer-summer-camp-in-palo-alto-cubberley-community-center-palo-alto-ca",
    "name": "Soccer Summer Camp in Palo Alto",
-   "op": 173,
+   "op": 172,
    "city": "palo-alto",
    "season": 2027,
    "topics": [
@@ -40338,7 +40282,7 @@
   {
    "id": "soccer-summer-camp-santa-clara-university-santa-clara-ca",
    "name": "Soccer Summer Camp",
-   "op": 185,
+   "op": 184,
    "city": "santa-clara",
    "season": 2027,
    "topics": [
@@ -42245,7 +42189,7 @@
   {
    "id": "string-summer-camp-sjsu-music-building-san-jose-ca",
    "name": "String Summer Camp",
-   "op": 183,
+   "op": 182,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -43932,7 +43876,7 @@
   {
    "id": "summer-engineering-seminar-ses-santa-clara-university-santa-clara-ca",
    "name": "Summer Engineering Seminar (SES)",
-   "op": 187,
+   "op": 186,
    "city": "santa-clara",
    "season": 2027,
    "topics": [
@@ -44587,7 +44531,7 @@
   {
    "id": "summer-intensive-san-jose-dance-theatre-san-jose-ca",
    "name": "Summer Intensive",
-   "op": 179,
+   "op": 178,
    "city": "san-jose",
    "season": 2027,
    "topics": [
@@ -44653,7 +44597,7 @@
   {
    "id": "summer-jazz-camp-santa-clara-high-school-santa-clara-ca",
    "name": "Summer Jazz Camp",
-   "op": 181,
+   "op": 180,
    "city": "santa-clara",
    "season": 2026,
    "topics": [
@@ -45963,7 +45907,7 @@
   {
    "id": "tame-the-wild-st-judes-episcopal-church-cupertino-ca",
    "name": "Tame the Wild!",
-   "op": 174,
+   "op": 173,
    "city": "cupertino",
    "season": 2026,
    "topics": [
@@ -46104,7 +46048,7 @@
   {
    "id": "tech-titans-wilson-educational-options-campus-santa-clara-ca",
    "name": "Tech Titans",
-   "op": 186,
+   "op": 185,
    "city": "santa-clara",
    "season": 2026,
    "topics": [
@@ -46195,7 +46139,7 @@
   {
    "id": "teen-art-camp-san-jose-ca",
    "name": "Teen Art Camp",
-   "op": 182,
+   "op": 181,
    "city": "san-jose",
    "season": 2027,
    "topics": [
@@ -46300,7 +46244,7 @@
   {
    "id": "teen-writers-institute-sweeney-hall-san-jose-ca",
    "name": "Teen Writers Institute",
-   "op": 176,
+   "op": 175,
    "city": "san-jose",
    "season": 2026,
    "topics": [
@@ -46493,7 +46437,7 @@
   {
    "id": "the-art-of-fun-wilson-educational-options-campus-santa-clara-ca",
    "name": "The Art of Fun",
-   "op": 186,
+   "op": 185,
    "city": "santa-clara",
    "season": 2026,
    "topics": [
@@ -47043,7 +46987,7 @@
   {
    "id": "tiger-camp-san-jose-christian-school-campbell-ca",
    "name": "Tiger Camp",
-   "op": 178,
+   "op": 177,
    "city": "campbell",
    "season": 2027,
    "topics": [
