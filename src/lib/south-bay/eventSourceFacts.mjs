@@ -7940,10 +7940,18 @@ const CORRECTIONS = [
   // caregiver participation, age limits, and every published series date.
   // https://sccl.bibliocommons.com/events/6a68e7ccf4e5db3d00c4dc6a
   // Evidence: docs/qa/2026-10-15-1207-fact-check.md.
-  {
-    date: "2026-10-20", url: "https://sccl.bibliocommons.com/events/6a68e7ccf4e5db3d00c4dc6a",
-    copyReplacements: [[/\bJoin us every second Tuesday of the month\*? at Milpitas for our\b/gi, "Join us at Milpitas for our"]],
-  },
+  // The December occurrence repeats the same copy and explicitly lists the
+  // September, October, and November exceptions.
+  ...[
+    ["2026-10-20", "6a68e7ccf4e5db3d00c4dc6a"],
+    ["2026-12-08", "6a68e7ccf4e5db3d00c4dc6c"],
+  ].map(([date, sourceId]) => ({
+    date, url: `https://sccl.bibliocommons.com/events/${sourceId}`,
+    copyReplacements: [
+      [/\bJoin us every second Tuesday of the month\*? at Milpitas for our\b/gi, "Join us at Milpitas for our"],
+      [/\s+on second Tuesdays(?=\.)/gi, ""],
+    ],
+  })),
   // The dated October sessions are October 21/22. October 21 is the third
   // Wednesday, so the shared fourth-Wednesday boilerplate conflicts with it.
   // Keep the explicit dates and omit the cadence rather than move a session.

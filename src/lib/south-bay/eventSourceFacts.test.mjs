@@ -6463,21 +6463,29 @@ test("October Nameless Anime Club retains its dated Sunday without a conflicting
   assert.deepEqual(applyVerifiedEventFacts({ ...raw, url: "https://example.org/another-anime-club" }), { ...raw, url: "https://example.org/another-anime-club" });
 });
 
-test("October Little Learners keeps its explicit dates and registration without a conflicting Tuesday ordinal", async () => {
-  const raw = {
-    date: "2026-10-20", time: "3:30 PM", endTime: "4:15 PM", registration: "required",
-    url: "https://sccl.bibliocommons.com/events/6a68e7ccf4e5db3d00c4dc6a",
-    title: "Little Learners STEAM for Ages 3-5", venue: "Milpitas Library", cost: "free",
-    description: "Join us every second Tuesday of the month* at Milpitas for our Little Learners STEAM series. Registration is required. Parents must participate with their child aged 3-5. September 15; October 20; November 17; December 8.",
-    blurb: "Explore STEAM activities with your preschooler at Milpitas Library.",
-  };
-  const events = [{ ...raw }];
-  await resolveEventBlurbs(events, { enabled: false });
-  assert.equal(events[0].description, "Join us at Milpitas for our Little Learners STEAM series. Registration is required. Parents must participate with their child aged 3-5. September 15; October 20; November 17; December 8.");
-  assert.deepEqual({ ...events[0], description: raw.description }, raw);
-  assert.deepEqual(applyVerifiedEventFacts(events[0]), events[0]);
-  assert.deepEqual(applyVerifiedEventFacts({ ...raw, date: "2027-10-20" }), { ...raw, date: "2027-10-20" });
-  assert.deepEqual(applyVerifiedEventFacts({ ...raw, url: "https://example.org/another-preschool-class" }), { ...raw, url: "https://example.org/another-preschool-class" });
+test("Milpitas Little Learners keeps its explicit dates and signup without repeating a conflicting cadence", async () => {
+  const description = "Join us at Milpitas for our Little Learners STEAM series. Registration is required. Parents must participate with their child aged 3-5. September 15; October 20; November 17; December 8.";
+  const blurb = "Join your 3-to-5-year-old for hands-on STEAM activities at Milpitas Library, with parents participating alongside their child.";
+  for (const [date, sourceId, deadline] of [
+    ["2026-10-20", "6a68e7ccf4e5db3d00c4dc6a", undefined],
+    ["2026-12-08", "6a68e7ccf4e5db3d00c4dc6c", "2026-12-07T08:00:00.000Z"],
+  ]) {
+    const raw = {
+      date, time: "3:30 PM", endTime: "4:15 PM", registration: "required", registrationClosesBy: deadline,
+      url: `https://sccl.bibliocommons.com/events/${sourceId}`,
+      title: "Little Learners STEAM for Ages 3-5", venue: "Milpitas Library", cost: "free",
+      description: description.replace("Join us at", "Join us every second Tuesday of the month* at"),
+      blurb: blurb.replace(/\.$/, " on second Tuesdays."),
+    };
+    const events = [{ ...raw }];
+    await resolveEventBlurbs(events, { enabled: false });
+    assert.deepEqual(events[0], { ...raw, description, blurb });
+    assert.deepEqual(applyVerifiedEventFacts(events[0]), events[0]);
+    const otherDate = { ...raw, date: "2027-10-20" };
+    assert.deepEqual(applyVerifiedEventFacts(otherDate), otherDate);
+    const otherUrl = { ...raw, url: "https://example.org/another-preschool-class" };
+    assert.deepEqual(applyVerifiedEventFacts(otherUrl), otherUrl);
+  }
 });
 
 test("October Milpitas book discussions retain dated sessions without contradictory monthly boilerplate", async () => {
