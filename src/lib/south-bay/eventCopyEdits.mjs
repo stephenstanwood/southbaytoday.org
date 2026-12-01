@@ -364,6 +364,26 @@ const EDITS = {
     ],
     description: [
       [
+        "Plus, children and teens under the age of 18 can take home a Free book to keep, while supplies last.",
+        "Children and teens under 18 can take home a free book while supplies last.",
+      ],
+      [
+        "Pre-registration not required, but space is limited. Participants must pick up a ticket at the Information Desk, and participants must be present to pick up a ticket (families may not pick up tickets for children who are not there). Tickets will become available 30 minutes prior to the start of each session.",
+        "No advance registration is required, but space is limited. Everyone needs a ticket and must be present to pick it up at the information desk. Tickets are available 30 minutes before each session.",
+      ],
+      [
+        "Join this workshop to learn how to use and navigate Google Drive including create documents, spreadsheet, presentation and more.",
+        "Get to know Google Drive and learn how to create documents, spreadsheets, and presentations.",
+      ],
+      [
+        "Join us for a creative jewelry making craft workshop. Learn how to design and create your own unique bracelet using colorful beads and charms, and take home your very own beaded bracelet.",
+        "Learn to design and make a bracelet with colorful beads and charms, then take it home.",
+      ],
+      [
+        "Join us to create winter holiday buttons with the designs showed above! These are pins you can display on clothes, backpacks, lanyards and more! You will be able to pick 2 designs of the same or different size to take home.",
+        "Make winter holiday buttons to pin to clothing, backpacks, or lanyards. Choose 2 designs in matching or different sizes to take home.",
+      ],
+      [
         "Join Hour Of AI and have fun learning how AI makes decisions. Participants in this is an interactive digital literacy sort and classify items, practice making predictions, and complete a matching check for understanding how AI makes decisions.",
         "In this interactive digital literacy workshop, learn how AI makes decisions by sorting and classifying items, making predictions, and completing a matching exercise.",
       ],
@@ -2500,8 +2520,34 @@ const EDITS = {
         "Reading Buddies helps beginning and developing readers in grades K–3 improve their skills and build confidence. " +
           "Volunteers work one-on-one with students, listening as they read and helping with phonics, sight words, and comprehension.",
       ],
+      [
+        "Come join our Free One-on-One Tech Mentor Support sessions. We can help you with: Basic help for smartphones, tablets, and computers; " +
+          "Downloading and using everyday apps; Making video calls (Zoom, FaceTime, Google Meet) to stay connected; " +
+          "Exploring AI tools and addressing your questions or concerns about AI; Navigating our library website and wonderful digital resources.",
+        "Join our free one-on-one tech help sessions for basic smartphone, tablet, and computer questions. " +
+          "Learn to download and use everyday apps, make video calls with Zoom, FaceTime, or Google Meet, and use the library's website and digital resources. " +
+          "You can also explore AI tools and discuss your questions or concerns about AI.",
+      ],
+      [
+        "In the event the first Friday is a holiday, the program will run on the first Friday of the month the branch is open. " +
+          "Tea and a biscuit will be served. All are welcome to BYOC (Bring Your Own Cup). We'll have paper cups available also. Refreshments are subject to limitation.",
+        "If the first Friday falls on a holiday, the program meets on the first Friday that month when the branch is open. " +
+          "Tea and a biscuit will be served. All are welcome to BYOC (Bring Your Own Cup). We'll have paper cups available also. Refreshments are limited.",
+      ],
     ],
     blurb: [
+      [
+        "Meet Santa Dale at the Willow Glen Library, gather around for holiday books, and pose for a photo with him.",
+        "Meet Santa Dale and pose for a photo at Willow Glen Library. Children and teens under eighteen can take home a free book while supplies last.",
+      ],
+      [
+        "Design and string your own beaded bracelet with charms in this STEM-themed jewelry making craft session.",
+        "Design and string a bracelet with beads and charms in this STEM craft session.",
+      ],
+      [
+        "Create winter holiday buttons at Hillview Library, picking two designs in same or different sizes to take home as pins.",
+        "Make two winter holiday pins at Hillview Library. Choose designs in matching or different sizes.",
+      ],
       [
         "Sort and classify items, practice making predictions, and finish a matching check to learn how AI makes decisions.",
         "Sort and classify items, make predictions, and do a matching exercise to learn how AI makes decisions.",
@@ -3917,6 +3963,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Paint custom ornaments with paints and textured materials in a teen-led program run by ArtSEE Expression's Sharvi.",
+        "Use paint and textured materials to design ornaments in a teen-led program with Sharvi from ArtSEE Expression.",
+      ],
+      [
         "Play trivia with the volunteer-run Bay Area Quiz Club at Mitchell Park Library, where the focus is friendly competition in an inclusive group.",
         "Play trivia with the volunteer-run Bay Area Quiz Club at Mitchell Park Library. The club welcomes everyone and keeps the competition friendly.",
       ],
@@ -4560,6 +4610,10 @@ const EDITS = {
   },
   "Stanford Events": {
     title: [
+      [
+        "Trigger to Target: Ebv and Immune Reset in Autoimmune Disease",
+        "Trigger to Target: EBV and Immune Reset in Autoimmune Disease",
+      ],
       ['CMEMS: Katerina Levinson presents, "', 'CMEMS: Katerina Levinson presents "'],
       [
         /^The Hoover Institution Center for Revitalizing American Institutions discussing Higher Education, Research Investment, [Aa]nd [Tt]he Public Interest$/g,
@@ -4618,6 +4672,20 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "Session Description The second Trump administration",
+        "The second Trump administration",
+      ],
+      // Stanford's event details confirm the end of this clipped preview.
+      // https://events.stanford.edu/event/planetary-science-and-exploration-seminar-jacob-kegerreis-the-destructive-formation-of-moons-and-rings
+      [
+        /^How did our massive moon, Mars's tiny moons, and Saturn's icy rings form\? In spite of the dramatically different planetary environments, the leading \(though much debated!\)$/g,
+        "How did Earth's Moon, Mars's tiny moons, and Saturn's icy rings form? Leading theories for all three involve major collisions, though those theories are still debated.",
+      ],
+      [
+        "Overview Pediatric primary care providers",
+        "Pediatric primary care providers",
+      ],
       [
         "Looking to take a break before finals week? Or want to work on your embroidery skills?",
         "Take a break before finals week and practice your embroidery skills.",
