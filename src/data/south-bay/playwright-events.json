@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-01T16:03:42.732Z",
+    "generatedAt": "2026-12-01T18:55:16.276Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
-    "eventCount": 209,
+    "eventCount": 211,
     "sourceCount": 19,
     "sources": [
       "San Jose Jazz (8)",
@@ -15,14 +15,14 @@
       "Mountain Winery (1)",
       "Children's Discovery Museum (8)",
       "Guadalupe River Park Conservancy (15)",
-      "Santana Row (7)",
+      "Santana Row (8)",
       "City of Cupertino (39)",
       "Opera San José (7)",
       "TheatreWorks Silicon Valley (65)",
       "Levi's Stadium (1)",
       "SAP Center (12)",
       "The Tech Interactive (16)",
-      "Books Inc (8)",
+      "Books Inc (9)",
       "San Jose Museum of Art (1)",
       "Peninsula Open Space Trust (2)"
     ],
@@ -198,8 +198,8 @@
         "id": "santana-row",
         "label": "Santana Row",
         "status": "ok",
-        "count": 7,
-        "liveCount": 7,
+        "count": 8,
+        "liveCount": 8,
         "error": null,
         "sources": [
           "Santana Row"
@@ -284,8 +284,8 @@
         "id": "books-inc",
         "label": "Books Inc",
         "status": "ok",
-        "count": 8,
-        "liveCount": 8,
+        "count": 9,
+        "liveCount": 9,
         "error": null,
         "sources": [
           "Books Inc"
@@ -1335,7 +1335,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-01",
-        "checkedAt": "2026-12-01T16:02:36.502Z"
+        "checkedAt": "2026-12-01T18:54:09.081Z"
       }
     },
     {
@@ -1358,7 +1358,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-08",
-        "checkedAt": "2026-12-01T16:02:36.502Z"
+        "checkedAt": "2026-12-01T18:54:09.081Z"
       }
     },
     {
@@ -1381,7 +1381,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-15",
-        "checkedAt": "2026-12-01T16:02:36.502Z"
+        "checkedAt": "2026-12-01T18:54:09.081Z"
       }
     },
     {
@@ -1404,7 +1404,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-01",
-        "checkedAt": "2026-12-01T16:02:36.503Z"
+        "checkedAt": "2026-12-01T18:54:09.083Z"
       }
     },
     {
@@ -1427,7 +1427,30 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-01T16:02:36.504Z"
+        "checkedAt": "2026-12-01T18:54:09.085Z"
+      }
+    },
+    {
+      "id": "05020ad26e40",
+      "title": "Makers Market's Local Artist Street Fair",
+      "date": "2026-12-12",
+      "displayDate": "Sat, Dec 12",
+      "time": "11:00 AM",
+      "endTime": "6:00 PM",
+      "venue": "Santana Row",
+      "address": "377 Santana Row, San Jose, CA 95128",
+      "city": "san-jose",
+      "category": "community",
+      "cost": null,
+      "description": "DECEMBER 12, 2026  Makers Market’s™ Local Artist Street Fair is returning to Santana Row! We’ve rounded up the best local Artists, Crafters, Designers, and Makers for a truly unforgettable shopping experience for every second Saturday of every month from 11am-6pm!60+ Local MakersHandmade jewelry, permanent jewelry, ceramics, woodwork, apparel, leather goods, glass art, candles, local honey, apothecary, art, crochet, pet treats/products, handbags, plants, and moreGreat food + drinks in the surrounding eateries. THIS IS A SIP & STROLL EVENT!Bring your kids + fur babiesEnjoy live music by local artistsFREE to attend!Shop in store! Stroll into our brick-and-mortar shop (adjacent to the market area) for more American-made jewelry, apparel, body products, home goods and more from 100+ Makers.",
+      "url": "https://santanarow.com/event/makers-market-in-the-park/",
+      "source": "Santana Row",
+      "kidFriendly": true,
+      "occurrenceEvidence": {
+        "kind": "first-party-calendar",
+        "sourceUrl": "https://www.santanarow.com/events/",
+        "date": "2026-12-12",
+        "checkedAt": "2026-12-01T18:54:09.085Z"
       }
     },
     {
@@ -1450,7 +1473,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-13",
-        "checkedAt": "2026-12-01T16:02:36.504Z"
+        "checkedAt": "2026-12-01T18:54:09.086Z"
       }
     },
     {
@@ -1473,7 +1496,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-14",
-        "checkedAt": "2026-12-01T16:02:36.504Z"
+        "checkedAt": "2026-12-01T18:54:09.086Z"
       }
     },
     {
@@ -3411,7 +3434,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost",
         "date": "2026-12-05",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-01T16:02:53.986Z"
+        "checkedAt": "2026-12-01T18:54:27.365Z"
       }
     },
     {
@@ -3452,7 +3475,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-26",
         "date": "2026-12-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-01T16:02:53.986Z"
+        "checkedAt": "2026-12-01T18:54:27.365Z"
       }
     },
     {
@@ -3476,7 +3499,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-1",
         "date": "2026-12-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-01T16:02:53.986Z"
+        "checkedAt": "2026-12-01T18:54:27.365Z"
       }
     },
     {
@@ -3500,7 +3523,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-27",
         "date": "2026-12-11",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-01T16:02:53.986Z"
+        "checkedAt": "2026-12-01T18:54:27.365Z"
       }
     },
     {
@@ -3524,7 +3547,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-28",
         "date": "2026-12-14",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-01T16:02:53.986Z"
+        "checkedAt": "2026-12-01T18:54:27.368Z"
       }
     },
     {
@@ -3548,7 +3571,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/wang-leehom",
         "date": "2026-12-19",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-01T16:02:53.986Z"
+        "checkedAt": "2026-12-01T18:54:27.368Z"
       }
     },
     {
@@ -3572,7 +3595,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-29",
         "date": "2026-12-26",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-01T16:02:53.986Z"
+        "checkedAt": "2026-12-01T18:54:27.368Z"
       }
     },
     {
@@ -3596,7 +3619,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
         "date": "2026-12-27",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-01T16:02:53.986Z"
+        "checkedAt": "2026-12-01T18:54:27.368Z"
       }
     },
     {
@@ -3620,7 +3643,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-01T16:02:53.987Z"
+        "checkedAt": "2026-12-01T18:54:27.368Z"
       }
     },
     {
@@ -3644,7 +3667,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-01T16:02:53.987Z"
+        "checkedAt": "2026-12-01T18:54:27.368Z"
       }
     },
     {
@@ -3668,7 +3691,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-01T16:02:53.987Z"
+        "checkedAt": "2026-12-01T18:54:27.368Z"
       }
     },
     {
@@ -4163,6 +4186,23 @@
       "venue": "Books Inc. Mountain View",
       "address": "317 Castro St, Mountain View, CA 94041",
       "city": "mountain-view",
+      "category": "arts",
+      "cost": null,
+      "description": "",
+      "url": "https://www.booksinc.com/pages/events",
+      "source": "Books Inc",
+      "kidFriendly": false
+    },
+    {
+      "id": "18555adf912c",
+      "title": "GREGG HURWITZ: Last Man Standing",
+      "date": "2027-02-19",
+      "displayDate": "Fri, Feb 19",
+      "time": "7:00 PM",
+      "endTime": null,
+      "venue": "Books Inc. Pruneyard",
+      "address": "1875 S Bascom Ave, Campbell, CA 95008",
+      "city": "campbell",
       "category": "arts",
       "cost": null,
       "description": "",
