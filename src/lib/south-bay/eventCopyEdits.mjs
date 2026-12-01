@@ -2882,9 +2882,10 @@ const EDITS = {
       SCCLD_ONLINE_REGISTRATION_EDIT,
     ],
     description: [
+      // Cast credit: https://www.paramount.com/movies/true-grit-2010
       [
         "Friday, December 18, 6:30 PM, Room 201 True Grit (2010) Directors: Ethan Coen & Joel Coen. Cast: Jeff Bridges, Matt Damon, Halee Steinfeld Screenplay written by Ethan and Joel Coen, adapted from the novel True Grit by Charles Portis.",
-        "The screening is Friday, December 18, at 6:30 PM in Room 201. Ethan Coen and Joel Coen directed True Grit (2010), starring Jeff Bridges, Matt Damon, and Halee Steinfeld. The Coens adapted the screenplay from Charles Portis's novel True Grit.",
+        "The screening is Friday, December 18, at 6:30 PM in Room 201. Ethan Coen and Joel Coen directed True Grit (2010), starring Jeff Bridges, Matt Damon, and Hailee Steinfeld. The Coens adapted the screenplay from Charles Portis's novel True Grit.",
       ],
       ["inspired the Railway Rollick Play Space", "inspired by the Railway Rollick Play Space"],
       [

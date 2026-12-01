@@ -906,6 +906,12 @@ const CORRECTIONS = [
     }),
     appendAttendanceNote: "Register through Stanford's event page to attend in person or on Zoom.",
   },
+  // Stanford describes this library program as a board-game night.
+  {
+    date: "2026-12-01",
+    url: "https://events.stanford.edu/event/game-nights-green-californias-water-crisis-2014",
+    facts: { category: "community" },
+  },
   // The campus calendar still shows a hybrid event, but the host's page says
   // in-person registration is closed. The public Zoom registration is open.
   // https://cisac.fsi.stanford.edu/events/emerging-technologies-and-strategic-stability
@@ -1728,6 +1734,11 @@ const CORRECTIONS = [
     ["2026-11-21", "6a3f10c0f56bd86e00b95e6d", "Registration is requested. Walk-ins are welcome."],
     ["2026-11-21", "6ad91a2e29c3d60033318752", "Registration is recommended. Drop-ins are welcome."],
     ["2026-11-19", "6a83721e4cb69d003e216ef4", "Registration is encouraged. Walk-ins are welcome."],
+    // The current Bascom descriptions explicitly make signup optional.
+    // https://sjpl.bibliocommons.com/v2/events/6a83713669166f088b92df7d
+    ["2026-12-01", "6a83713669166f088b92df7d", "Registration is recommended. Walk-ins are welcome."],
+    // https://sjpl.bibliocommons.com/v2/events/6a83721e4cb69d003e216ef5
+    ["2026-12-03", "6a83721e4cb69d003e216ef5", "Registration is encouraged. Walk-ins are welcome."],
   ].map(([date, id, attendanceNote]) => ({
     date,
     matches: event => event.registration === REGISTRATION_REQUIRED
@@ -3174,6 +3185,11 @@ const CORRECTIONS = [
         "Sessions last 30 minutes, and appointments are strongly recommended. Drop-ins are welcome on a first-come, first-served basis when slots are available.",
       ]],
     ],
+    // The December listing keeps the same conditional walk-in policy.
+    // https://sjpl.bibliocommons.com/v2/events/6920f0bad6833e76917eb5ec
+    ["2026-12-03", "6920f0bad6833e76917eb5ec", "1 on 1 Tech Assistance / Asistencia tecnológica", "Rose Garden Library",
+      /\bappointments are (?:highly|strongly) encouraged\b/i,
+      /\bdrop-ins (?:can be taken\b[^.!?]*\bif times|are welcome\b[^.!?]*\bwhen slots) are available\b/i],
     ["2026-11-14", "6ab6f970129d8e0031f52185", "Holiday Bath Bombs", "East SJ Carnegie Library",
       /\bregistration is recommended\b/i, /\bwalk-ins are welcome\b/i],
   ].map(([date, sourceId, title, venue, optional, walkIn, copyReplacements]) => ({

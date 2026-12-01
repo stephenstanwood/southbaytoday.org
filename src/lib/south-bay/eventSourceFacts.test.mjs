@@ -2784,6 +2784,8 @@ test("confirmed optional library signups preserve new booking limits and unrelat
   const rows = [
     ["2026-11-21", "6a3f10c0f56bd86e00b95e6d", "Registration requested but not required."],
     ["2026-11-21", "6ad91a2e29c3d60033318752", "Registration is recommended. Drop-ins are also welcome."],
+    ["2026-12-01", "6a83713669166f088b92df7d", "Registration is recommended but not required."],
+    ["2026-12-03", "6a83721e4cb69d003e216ef5", "Registration encouraged but not required."],
     ["2026-11-19", "6a83721e4cb69d003e216ef4", "Registration encouraged but not required."],
   ];
   for (const [date, id, description] of rows) {
@@ -2967,6 +2969,29 @@ test("Rose Garden tech help keeps conditional drop-in access for the November 19
   assert.deepEqual(applyVerifiedEventFacts(closed), closed);
   const noWalkIns = { ...event, description: "Registration is required. No drop-ins." };
   assert.deepEqual(applyVerifiedEventFacts(noWalkIns), noWalkIns);
+});
+
+test("December 3 Rose Garden tech help allows walk-ins when slots are available", () => {
+  const event = {
+    date: "2026-12-03",
+    title: "1 on 1 Tech Assistance / Asistencia tecnológica",
+    source: "San Jose Public Library",
+    venue: "Rose Garden Library",
+    url: "https://sjpl.bibliocommons.com/events/6920f0bad6833e76917eb5ec",
+    registration: "required",
+    registrationClosesBy: "2026-12-04T01:00:00Z",
+  };
+  const descriptions = [
+    "Sessions are 30 minutes and appointments are highly encouraged, though drop-ins can be taken on a first-come, first-served basis if times are available.",
+    "Sessions last 30 minutes. Appointments are strongly encouraged. Drop-ins are welcome on a first-come, first-served basis when slots are available.",
+  ];
+  for (const description of descriptions) {
+    const listing = { ...event, description };
+    assert.deepEqual(applyVerifiedEventFacts(listing), { ...listing, registration: "none", registrationClosesBy: null });
+    assert.equal(applyVerifiedEventFacts({ ...listing, registration: "closed" }).registration, "closed");
+  }
+  const updated = { ...event, description: "Registration is required. No drop-ins." };
+  assert.deepEqual(applyVerifiedEventFacts(updated), updated);
 });
 
 test("Almaden tech help keeps current resources and appointment terms", () => {
