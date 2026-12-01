@@ -2107,7 +2107,7 @@ const CORRECTIONS = [
     },
     appendAttendanceNote: "The Plaza Conference Room is on the second floor.",
   },
-  // The museum places this ongoing exhibition in the Freidenrich Family Gallery.
+  // The museum gives the full exhibit dates and places it in the Freidenrich Family Gallery.
   // https://museum.stanford.edu/exhibitions/california-current-art-and-histories-bay-area
   {
     dateFrom: "2026-10-29",
@@ -2117,6 +2117,8 @@ const CORRECTIONS = [
       venue: "Cantor Arts Center",
       address: event.address || "328 Lomita Drive, Stanford, CA 94305",
       cost: event.cost ?? "free",
+      ...(event.ongoing && !event.time && !event.virtual
+        ? { startDate: "2026-10-29", endDate: "2028-10-23" } : {}),
     }),
   },
   // The Anderson's own exhibition page confirms free museum admission.
@@ -6103,6 +6105,8 @@ const CORRECTIONS = [
     facts: {
       attendanceNote: "Bowes Art & Architecture Library is closed Saturdays. Check the event calendar for hours. Visitors are asked to call 650-723-3408 for building and elevator access.",
     },
+    // https://library.stanford.edu/news/its-all-details
+    appendAttendanceNote: "The exhibit runs through December 18.",
   },
   // East Asia Library issues day passes for public events.
   // https://library.stanford.edu/about-stanford-libraries/visitor-access
@@ -6125,13 +6129,17 @@ const CORRECTIONS = [
     }),
     appendAttendanceNote: "Visitors without Stanford library access must register in person with a physical government-issued photo ID.",
   },
-  // The rolling exhibit date identifies the run. The organizer publishes a
-  // separate viewing schedule and admission instructions.
+  // Branner Library lists the exhibit run and the calendar gives its hours.
+  // https://library.stanford.edu/libraries/branner-earth-sciences-library-map-collections
   {
-    dateFrom: "2026-10-26", dateThrough: "2026-12-18",
+    dateFrom: "2026-09-18", dateThrough: "2026-12-18",
     matches: (event) => event.ongoing === true
       && event.url === "https://events.stanford.edu/event/branner-library-book-map-exhibit-water",
     appendAttendanceNote: "View Monday through Friday during Branner Library hours.",
+    copyReplacements: [[
+      /(View Monday through Friday during Branner Library hours\.)(?! The exhibit runs through December 18\.)/,
+      "$1 The exhibit runs through December 18.",
+    ]],
   },
   // https://library.stanford.edu/visiting-david-rumsey-map-center
   {
@@ -6201,6 +6209,8 @@ const CORRECTIONS = [
     facts: {
       attendanceNote: "Bring a valid government ID and register at the entrance to Green Library to view the exhibition.",
     },
+    // https://library.stanford.edu/special-collections-exhibits
+    appendAttendanceNote: "The exhibit runs through January 24, 2027.",
   },
   // Explicit free admission in the full body outranks an unset price flag.
   // Evidence: docs/qa/2026-10-27-1107-fact-check.md.
@@ -6209,13 +6219,35 @@ const CORRECTIONS = [
     url: "https://events.stanford.edu/event/touch-me-not-12th-annual-undergraduate-juried-exhibition",
     facts: { cost: "free" },
   },
-  // Both calendar pages give the same November 3–December 4 exhibition
-  // and explicitly list admission as free.
+  // The gallery confirms the exhibition dates and drop-in hours. Its
+  // visitor page asks for 24 hours' notice for weekday appointments.
+  // https://www.sjsu.edu/thompsongallery/
+  // https://www.sjsu.edu/thompsongallery/visitor-info/index.php
+  {
+    dateFrom: "2026-11-03", dateThrough: "2026-12-04",
+    matches: (event) => !event.virtual
+      && event.url === "https://events.sjsu.edu/event/copy-of-natalie-and-james-thompson-gallery-common-ground",
+    facts: (event) => ({
+      cost: "free",
+      ...(event.ongoing && !event.time
+        ? { startDate: "2026-11-03", endDate: "2026-12-04" } : {}),
+    }),
+    appendAttendanceNote: "Drop in Tuesday from noon to 7 PM, Wednesday from 10 AM to 4 PM, or Thursday from 10 AM to 1 PM. The exhibit closes Friday, December 4. Call 408-924-4327 at least 24 hours ahead for a weekday appointment.",
+  },
+  // The opening reception has its own time.
   {
     dateFrom: "2026-11-03", dateThrough: "2026-12-04",
     url: "https://events.sjsu.edu/event/natalie-and-james-thompson-gallery-common-ground",
-    aliasUrls: ["https://events.sjsu.edu/event/copy-of-natalie-and-james-thompson-gallery-common-ground"],
     facts: { cost: "free" },
+  },
+  // The museum confirms February 22 as the closing date.
+  // https://museum.stanford.edu/exhibitions/focus-asian-american-art-collection
+  {
+    dateFrom: "2026-08-27", dateThrough: "2027-02-22",
+    matches: (event) => event.ongoing === true && !event.time && !event.virtual
+      && event.url === "https://events.stanford.edu/event/in-focus-asian-american-art-from-the-collection",
+    facts: { startDate: "2026-08-27", endDate: "2027-02-22" },
+    appendAttendanceNote: "The exhibit runs through February 22, 2027.",
   },
   // The Cantor lists this series as free and first come, first served.
   {

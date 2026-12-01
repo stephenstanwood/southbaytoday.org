@@ -1433,13 +1433,13 @@ test("ongoing Stanford and King Library exhibits show verified Thanksgiving clos
     attendanceNote: "Regular Thursday hours are 11 AM–8 PM.",
   };
   const fixed = applyVerifiedEventFacts(exhibit);
-  assert.equal(fixed.attendanceNote,
-    "Regular Thursday hours are 11 AM–8 PM. The museum is closed Thursday, November 26, for Thanksgiving.");
+  const regularNote = "Regular Thursday hours are 11 AM–8 PM. The exhibit runs through February 22, 2027.";
+  assert.equal(fixed.attendanceNote, `${regularNote} The museum is closed Thursday, November 26, for Thanksgiving.`);
   assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
   const tour = { ...exhibit, ongoing: false, time: "2:00 PM" };
   assert.equal(applyVerifiedEventFacts(tour), tour);
   const nextDay = { ...exhibit, date: "2026-11-27" };
-  assert.equal(applyVerifiedEventFacts(nextDay), nextDay);
+  assert.equal(applyVerifiedEventFacts(nextDay).attendanceNote, regularNote);
 
   const library = {
     date: "2026-11-27", ongoing: true, source: "SJSU Events", venue: "King Library, DiNapoli Gallery",
@@ -1483,15 +1483,16 @@ test("Thanksgiving closures follow the library or gallery's own hours", () => {
     ["https://sjpl.bibliocommons.com/events/6ac02d7dde300e004517d401",
       "2026-11-27", "Almaden Library is closed November 26 and 27 for Thanksgiving."],
     ["https://events.sjsu.edu/event/copy-of-natalie-and-james-thompson-gallery-common-ground",
-      "2026-11-27", "Thompson Gallery is closed November 25 through 27."],
+      "2026-11-27", "Thompson Gallery is closed November 25 through 27.", true],
   ];
-  for (const [url, date, note] of rows) {
+  for (const [url, date, note, includeRegularHours] of rows) {
     const event = { url, date, ongoing: true, attendanceNote: "Check visiting hours." };
     const fixed = applyVerifiedEventFacts(event);
-    assert.equal(fixed.attendanceNote, `Check visiting hours. ${note}`);
-    assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
     const later = { ...event, date: "2026-11-30" };
     const laterNote = applyVerifiedEventFacts(later).attendanceNote;
+    const regularNote = includeRegularHours ? laterNote : event.attendanceNote;
+    assert.equal(fixed.attendanceNote, `${regularNote} ${note}`);
+    assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
     assert.ok(laterNote.startsWith(event.attendanceNote));
     assert.ok(!laterNote.includes(note));
     const online = { ...event, virtual: true };
@@ -1616,16 +1617,19 @@ test("Campbell's ballet price fills a missing theatre offer and preserves a publ
   assert.deepEqual(applyVerifiedEventFacts(other), other);
 });
 
-test("California Current and Patty Chang use the museums' free admission", () => {
+test("California Current and Patty Chang use the museums' free admission and Cantor supplies the run dates", () => {
   const californiaCurrent = {
     date: "2026-11-24", ongoing: true, source: "Stanford Events",
     url: "https://events.stanford.edu/event/california-current-art-and-histories-from-the-bay-area-6587",
+    startDate: "2026-11-09", endDate: "2028-10-23",
     cost: null, venue: "Stanford University", address: "",
   };
   const fixed = applyVerifiedEventFacts(californiaCurrent);
   assert.equal(fixed.cost, "free");
   assert.equal(fixed.venue, "Cantor Arts Center");
   assert.equal(fixed.address, "328 Lomita Drive, Stanford, CA 94305");
+  assert.equal(fixed.startDate, "2026-10-29");
+  assert.equal(fixed.endDate, "2028-10-23");
   assert.match(fixed.attendanceNote, /closed Thursday, November 26/);
   assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
 
@@ -7520,7 +7524,21 @@ test("the verified Common Ground and Rodin admission terms apply within their pu
     date: "2026-11-24", ongoing: true,
     url: "https://events.sjsu.edu/event/copy-of-natalie-and-james-thompson-gallery-common-ground",
   };
-  assert.equal(applyVerifiedEventFacts(exhibit).cost, "free");
+  const verified = applyVerifiedEventFacts(exhibit);
+  assert.equal(verified.cost, "free");
+  assert.equal(verified.startDate, "2026-11-03");
+  assert.equal(verified.endDate, "2026-12-04");
+  assert.match(verified.attendanceNote, /closes Friday, December 4/);
+  assert.match(verified.attendanceNote, /Tuesday from noon to 7 PM.*Wednesday from 10 AM to 4 PM.*Thursday from 10 AM to 1 PM/);
+  assert.match(verified.attendanceNote, /24 hours ahead for a weekday appointment/);
+  assert.deepEqual(applyVerifiedEventFacts(verified), verified);
+  const reception = applyVerifiedEventFacts({
+    date: "2026-11-03", time: "6:00 PM", endTime: "7:30 PM",
+    url: "https://events.sjsu.edu/event/natalie-and-james-thompson-gallery-common-ground",
+  });
+  assert.equal(reception.cost, "free");
+  assert.equal(reception.time, "6:00 PM");
+  assert.equal(reception.attendanceNote, undefined);
   const afterExhibit = { ...exhibit, date: "2026-12-05" };
   assert.equal(applyVerifiedEventFacts(afterExhibit), afterExhibit);
 
@@ -7534,6 +7552,21 @@ test("the verified Common Ground and Rodin admission terms apply within their pu
   assert.match(corrected.attendanceNote, /first come, first served/);
   assert.equal(applyVerifiedEventFacts({ ...tour, registration: "closed" }).registration, "closed");
   assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+});
+
+test("Cantor's In Focus closing date takes precedence over its last listed calendar date", () => {
+  const event = {
+    date: "2026-12-01", ongoing: true, time: null,
+    startDate: "2026-08-27", endDate: "2027-02-21",
+    url: "https://events.stanford.edu/event/in-focus-asian-american-art-from-the-collection",
+  };
+  const verified = applyVerifiedEventFacts(event);
+  assert.equal(verified.startDate, event.startDate);
+  assert.equal(verified.endDate, "2027-02-22");
+  assert.match(verified.attendanceNote, /February 22, 2027/);
+  assert.deepEqual(applyVerifiedEventFacts(verified), verified);
+  const tour = { ...event, ongoing: false, time: "1:00 PM" };
+  assert.equal(applyVerifiedEventFacts(tour), tour);
 });
 
 test("both A Closer Look tour listings use the arts filter and Cantor's walk-in terms", () => {

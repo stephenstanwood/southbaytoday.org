@@ -4589,9 +4589,8 @@ async function fetchStanfordEvents() {
       const instance = (ev.event_instances || [])[0]?.event_instance || {};
       const occurrence = parseDate(instance.start);
       const occurrenceEnd = instance.end ? parseDate(instance.end) : null;
-      // Series bounds stay calendar dates and are only used to decide whether a
-      // run is still open, so compare them as ISO days — parsing `last_date` to
-      // an instant would close a show at midnight on its own final day.
+      // Compare the series bounds as ISO days so an exhibit stays open
+      // through its final day. Only ongoing exhibits publish the run dates.
       const isoDay = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(v || "") ? v : null);
       const seriesStartIso = isoDay(ev.first_date);
       const seriesEndIso = isoDay(ev.last_date);
@@ -4865,6 +4864,7 @@ async function fetchStanfordEvents() {
         time: isOngoing ? null : displayTime(occurrence),   // no time for ongoing exhibits
         endTime: isOngoing ? null : (occurrenceEnd ? displayTime(occurrenceEnd) : null),
         ongoing: isOngoing,
+        ...(isOngoing ? { startDate: seriesStartIso, endDate: seriesEndIso } : {}),
         venue: publishedVenue,
         address: isVirtual ? "" : ev.address || "",
         city: "palo-alto",

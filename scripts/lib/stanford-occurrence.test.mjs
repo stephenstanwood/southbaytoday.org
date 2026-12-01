@@ -498,6 +498,8 @@ test("an exhibit open today anchors to today, clock-free, once", async () => {
   assert.equal(events.length, 1, "an open run is one card, not one per open day");
   assert.equal(events[0].ongoing, true);
   assert.equal(events[0].date, dayPT(0));
+  assert.equal(events[0].startDate, dayPT(-30));
+  assert.equal(events[0].endDate, dayPT(30));
   assert.equal(events[0].time, null, "an exhibition does not start at a clock time");
   assert.equal(events[0].id, "stanford-99", "a run keeps a stable id as it re-anchors each day");
 });
@@ -516,6 +518,8 @@ test("a multi-day series that is not an exhibit stays a set of dated sessions", 
   assert.equal(events[0].ongoing, false);
   assert.equal(events[0].date, dayPT(1));
   assert.equal(events[0].time, "8:30 AM");
+  assert.equal(events[0].startDate, undefined);
+  assert.equal(events[0].endDate, undefined);
 });
 
 test("museum drawing sessions and public tours keep their published occurrences and clocks", async () => {
