@@ -75,6 +75,42 @@ test("a venue-less newsletter cannot displace the theater's dated performance", 
 
 });
 
+test("same-named December tree lightings at the same clock time survive in separate cities", () => {
+  const title = "Holiday Tree Lighting";
+  const date = "2026-12-04";
+  const time = "5:30 PM";
+  const santaClara = {
+    title, date, time, venue: "Central Park", city: "santa-clara", source: "City Newsletter",
+    url: "https://www.santaclaraca.gov/our-city/departments-g-z/parks-recreation/special-events/holiday-tree-lighting",
+  };
+  const paloAlto = {
+    title, date, time, venue: "Lytton Plaza", city: "palo-alto", source: "City of Palo Alto",
+    url: "https://www.paloalto.gov/Events-Directory/Community-Services/Holiday-Tree-Lighting",
+    occurrenceEvidence: { kind: "first-party-occurrence-page", date, time },
+  };
+  assert.deepEqual(deduplicateEventTitles([paloAlto, santaClara]), [paloAlto, santaClara]);
+  const earlierTitle = { ...santaClara, title: "Annual Holiday Tree Lighting", kidFriendly: true };
+  assert.deepEqual(applyVerifiedEventFacts(santaClara), earlierTitle);
+  const copies = [paloAlto, santaClara, earlierTitle].map(applyVerifiedEventFacts);
+  assert.deepEqual(deduplicateEventTitles(deduplicateEventSlots(copies)), [paloAlto, earlierTitle]);
+});
+
+test("the Mountain View newsletter's public matinee gets its ticket link and duration", () => {
+  const listing = {
+    title: "The Night Before Christmas (Peninsula Youth Theatre)", source: "City Newsletter",
+    city: "mountain-view", venue: "Mountain View Center for the Performing Arts",
+    date: "2026-12-12", time: "11:30 AM", url: "", endTime: null, cost: null,
+  };
+  const repaired = applyVerifiedEventFacts(listing);
+  assert.deepEqual(repaired, {
+    ...listing, url: "https://tickets.mvcpa.com/eventperformances.asp?evt=769",
+    endTime: "12:15 PM", cost: "paid",
+  });
+  assert.deepEqual(applyVerifiedEventFacts(repaired), repaired);
+  const otherShow = { ...listing, time: "1:30 PM" };
+  assert.deepEqual(applyVerifiedEventFacts(otherShow), otherShow);
+});
+
 test("the Seahawks game keeps the stadium's exact event link and paid admission", () => {
   const newsletter = {
     title: "49ers vs. Seahawks", source: "City Newsletter", city: "santa-clara",

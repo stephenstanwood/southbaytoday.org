@@ -88,21 +88,32 @@ export function deduplicateEventUrls(events) {
   });
 }
 
-/** Keep library records distinct even when the displayed names and times match. */
+/** Keep distinct library records and same-named occurrences in different cities. */
 export function deduplicateEventTitles(events) {
-  const winners = new Map();
+  const groups = new Map();
+  const byAuthority = (a, b) => compareDuplicateAuthority(a, b, {
+    occurrenceOnly: true,
+    includeRichness: false,
+  });
   for (const event of events) {
     const strippedTitle = event.title.replace(/\s+[—–-]+\s+.+$/, "").replace(/\s+at\s+[A-Z].+$/, "");
     const title = strippedTitle.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .toLowerCase().replace(/[^a-z0-9]/g, "").substring(0, 30);
     const key = JSON.stringify([title, event.date, eventClockKey(event.time), libraryOccurrenceKey(event.url)]);
-    const current = winners.get(key);
-    // A venue-less repost can miss concrete-slot dedup. Keep the dated
-    // organizer record even when the repost comes first with more copy.
-    if (!current || compareDuplicateAuthority(event, current, {
-      occurrenceOnly: true,
-      includeRichness: false,
-    }) < 0) winners.set(key, event);
+    if (!groups.has(key)) groups.set(key, new Map());
+    const byCity = groups.get(key);
+    const city = event.city || "";
+    const current = byCity.get(city);
+    if (!current || byAuthority(event, current) < 0) byCity.set(city, event);
   }
-  return [...winners.values()];
+  return [...groups.values()].flatMap((byCity) => {
+    const candidates = [...byCity.values()];
+    // A legacy copy with no city can compete on authority when there is
+    // exactly one known city. Leave ambiguous cross-city matches intact.
+    if (byCity.has("") && candidates.length === 2) {
+      const [a, b] = candidates;
+      return [byAuthority(b, a) < 0 ? b : a];
+    }
+    return candidates;
+  });
 }

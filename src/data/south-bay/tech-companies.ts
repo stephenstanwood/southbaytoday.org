@@ -900,7 +900,7 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
     stage: "public",
     tagline: "Flash storage company making consumer SSDs, memory cards, and enterprise NAND solutions. Spun off from Western Digital in February 2025 and trades independently as SNDK; founded in 1988 and headquartered in Milpitas.",
     color: "#E31937",
-    url: "https://www.sandisk.com",
+    url: "https://www.sandisk.com/company/newsroom",
     // FY 2026 10-K: https://www.sec.gov/Archives/edgar/data/2023554/000162828026057406/sndk-20260703.htm
     employeesNote: "~11,100 employees globally (Jul 2026)",
   },

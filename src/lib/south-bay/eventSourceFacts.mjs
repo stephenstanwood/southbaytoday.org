@@ -301,12 +301,18 @@ const CORRECTIONS = [
     }),
     appendAttendanceNote: "The library newsletter lists a noon finish. The library's Eventbrite listing gives 1 PM.",
   },
-  // Santa Clara's dated calendar explicitly includes activities for children.
+  // The two newsletters name the same family event. Use the earlier title
+  // for the Central Park listing so its published detail page stays active.
   {
     date: "2026-12-04",
     url: "https://www.santaclaraca.gov/our-city/departments-g-z/parks-recreation/special-events/holiday-tree-lighting",
     aliasUrls: ["https://www.santaclaraca.gov/Home/Components/Calendar/Event/111149/3371?curm=12&cury=2026"],
-    facts: { kidFriendly: true },
+    facts: event => ({
+      kidFriendly: true,
+      ...(event.source === "City Newsletter" && event.city === "santa-clara"
+        && event.venue === "Central Park" && event.title === "Holiday Tree Lighting"
+        ? { title: "Annual Holiday Tree Lighting" } : {}),
+    }),
   },
   // The tour's own ticket page gives separate wristband pickup hours and
   // house visiting hours. Its Sunday family program has different rules.
@@ -2517,17 +2523,16 @@ const CORRECTIONS = [
     copyReplacements: [[/\bperform works including Ernest Bloch's Baal Shem as part of Stanford Live's America 250 series\./g,
       "perform a recital as part of Stanford Live's America 250 series."]],
   },
-  // Both the live calendar and detail page date this fair November 21, the
-  // third Saturday. Their standing second-Saturday sentence is stale; remove
-  // that clause and use the explicit free-admission statement when the
-  // calendar card has left the price unlabeled.
-  // Evidence: docs/qa/2026-11-16-0707z-fact-check.md.
-  {
-    date: "2026-11-21",
+  // Santana Row lists these two fairs as free. Keep the dated occurrence,
+  // since November's third-Saturday fair already differed from the usual
+  // second-Saturday schedule. https://www.santanarow.com/events/
+  ...["2026-11-21", "2026-12-12"].map(date => ({
+    date,
     matches: event => event.source === "Santana Row"
       && event.url === "https://santanarow.com/event/makers-market-in-the-park/"
       && event.title === "Makers Market's Local Artist Street Fair"
-      && event.venue === "Santana Row" && event.city === "san-jose",
+      && event.venue === "Santana Row" && event.city === "san-jose"
+      && event.occurrenceEvidence?.date === date,
     facts: event => ({
       category: "market",
       ...(event.cost == null && !event.costNote
@@ -2535,7 +2540,7 @@ const CORRECTIONS = [
         ? { cost: "free" } : {}),
     }),
     copyReplacements: [[/\s+(?:on the|for every) second Saturday of every month\b/gi, ""]],
-  },
+  })),
   // The dated Santa Paws detail page locates the fundraiser inside Park
   // Valencia and sets a minimum donation for the photo. Day-of registration
   // opens before the event, so the advance reservation badge does not apply.
@@ -4078,6 +4083,67 @@ const CORRECTIONS = [
       address: "West Valley College Parking Lot 3, 14000 Fruitvale Ave, Saratoga, CA 95070",
     },
   },
+  // The library titles this talk "SOFIA Mission Highlights." NASA gives
+  // the aircraft's actual observing altitude. https://science.nasa.gov/mission/sofia/
+  {
+    date: "2026-12-17",
+    url: "https://sccl.bibliocommons.com/events/6b0f0463bc2a230033524d87",
+    aliasUrls: ["https://sccl.bibliocommons.com/v2/events/6b0f0463bc2a230033524d87"],
+    facts: event => /^Sofia Mission Highlights$/i.test(event.title || "")
+      ? { title: "SOFIA Mission Highlights" } : {},
+    copyReplacements: [
+      [/\bSofia\b/g, "SOFIA"],
+      [/\bSeti Institute\b/g, "SETI Institute"],
+      [/, and flew aboard a heavily modified Boeing 747 carrying a 2\.5m infrared telescope flew between 38,00 to 45,000 feet/gi,
+        ". The modified Boeing 747 carried a 2.5-meter infrared telescope and flew at altitudes of 38,000 to 45,000 feet"],
+    ],
+  },
+  // The museum's event page confirms the venue and admission terms.
+  {
+    date: "2026-12-05",
+    matches: event => event.source === "City Newsletter" && event.city === "san-jose"
+      && event.title === "Judi Oyama Meet and Greet" && event.time === "12:00 PM"
+      && /^(?:JAMsj|Japanese American Museum of San Jose)$/.test(event.venue || "")
+      && (!event.url || event.url === "https://www.jamsj.org/upcoming-events/judi-oyama-meet-and-greet"),
+    facts: {
+      url: "https://www.jamsj.org/upcoming-events/judi-oyama-meet-and-greet",
+      venue: "Japanese American Museum of San Jose",
+      address: "535 N. Fifth St., San Jose, CA 95112",
+      cost: "paid",
+    },
+    appendAttendanceNote: "Included with museum admission. Free for currently enrolled San José State students with valid ID.",
+  },
+  // The venue's own ticket pages identify the newsletter performances.
+  // Their durations are 45 minutes, two hours, two and a half hours and two hours, respectively.
+  ...[
+    {
+      date: "2026-12-12", title: "The Night Before Christmas (Peninsula Youth Theatre)",
+      time: "11:30 AM", endTime: "12:15 PM", ticketId: 769,
+    },
+    {
+      date: "2026-12-18", title: "Oakland Interfaith Gospel Choir's 18th Annual South Bay Holiday Gospel Concert",
+      time: "7:30 PM", endTime: "9:30 PM", ticketId: 798,
+    },
+    {
+      date: "2026-12-19", title: "The Snow Queen (Bayer Ballet)",
+      time: "1:00 PM", endTime: "3:30 PM", ticketId: 805,
+    },
+    {
+      date: "2026-12-21", title: "Schola Cantorum's 60th Annual Messiah Sing",
+      time: "7:30 PM", endTime: "9:30 PM", ticketId: 801,
+      shortUrl: /^https?:\/\/tickets\.mvcpa\.com\/SC60\/?$/,
+    },
+  ].map(({ date, title, time, endTime, ticketId, shortUrl }) => {
+    const url = "https://tickets.mvcpa.com/eventperformances.asp?evt=" + ticketId;
+    return {
+      date,
+      matches: event => event.source === "City Newsletter" && event.city === "mountain-view"
+        && event.venue === "Mountain View Center for the Performing Arts"
+        && event.title === title && event.time === time
+        && (!event.url || event.url === url || shortUrl?.test(event.url)),
+      facts: event => ({ url, cost: "paid", endTime: event.endTime ?? endTime }),
+    };
+  }),
   // The choir's dated event and ticket link provide admission and end time.
   {
     date: "2026-12-18",
