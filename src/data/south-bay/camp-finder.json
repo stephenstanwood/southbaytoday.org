@@ -2,8 +2,8 @@
  "schema": 1,
  "region": "santa-clara-county-ca",
  "regionName": "Santa Clara County",
- "dataCommit": "e9678278517e",
- "checkedThrough": "2026-11-30",
+ "dataCommit": "cee489eead05",
+ "checkedThrough": "2026-12-01",
  "counts": {
   "programs": 1689,
   "operators": 254,
@@ -32,10 +32,10 @@
   "https://www.ultracamp.com/info/sessionDetail.aspx?idCamp=80&idSession=612448&campCode=",
   "https://www.indiacc.org/icc-summer-camps/",
   "https://www.indiacc.org/contact-us/",
-  "https://www.ultracamp.com/info/upcomingsessions.aspx?campcode=&idCamp=80&lang=en-Us",
   "https://www.milpitas.gov/DocumentCenter/View/9512/Summer-Activity-Guide-2026#page=43",
   "https://www.milpitas.gov/Facilities/Facility/Details/Sal-Cracolice-Building-83",
   "https://www.milpitas.gov/DocumentCenter/View/9512/Summer-Activity-Guide-2026#page=1",
+  "https://www.ultracamp.com/info/upcomingsessions.aspx?campcode=&idCamp=80&lang=en-Us",
   "https://www.ultracamp.com/info/sessionDetail.aspx?idCamp=80&idSession=618221&campCode=",
   "https://firstteesiliconvalley.org/wp-content/uploads/sites/116/2026/03/FTSV-2026-SUM-Camp-Flyer-ENG-1.pdf",
   "https://firstteesiliconvalley.org/about/locations/",
@@ -1469,10 +1469,6 @@
     "unit": "session",
     "rates": [
      {
-      "label": "Early-bird session price (November 30, 2026 cutoff). July 6–9, 10 a.m.–1 p.m. or 2:30–5:30 p.m. · Full refund for cancellations received by May 13, 2027 at 11:59 p.m. PT",
-      "cents": 39900
-     },
-     {
       "label": "Regular session price. July 6–9, 10 a.m.–1 p.m. or 2:30–5:30 p.m. · Full refund for cancellations received by May 13, 2027 at 11:59 p.m. PT",
       "cents": 45000
      }
@@ -1485,7 +1481,7 @@
    ],
    "url": "https://www.evodyneacademy.com/product-page/3d-design-and-3d-printing-for-robotics",
    "urlIndex": 2,
-   "checked": "2026-11-30",
+   "checked": "2026-12-01",
    "src": {
     "name": [
      2,
@@ -1517,7 +1513,7 @@
     ],
     "price": [
      2,
-     "2026-11-30"
+     "2026-12-01"
     ],
     "registration": [
      2,
@@ -2182,15 +2178,15 @@
       "cents": 41900
      },
      {
-      "label": "Tuition with morning care from 8 a.m.",
+      "label": "Tuition with morning care, 8 a.m.–4 p.m.",
       "cents": 46800
      },
      {
-      "label": "Tuition with afternoon care until 6 p.m.",
+      "label": "Tuition with afternoon care, 9 a.m.–6 p.m.",
       "cents": 49400
      },
      {
-      "label": "Tuition with morning and afternoon care",
+      "label": "Tuition with morning and afternoon care, 8 a.m.–6 p.m.",
       "cents": 54300
      }
     ]
@@ -2205,7 +2201,7 @@
    ],
    "url": "https://www.ultracamp.com/info/sessionDetail.aspx?idCamp=80&idSession=612448&campCode=",
    "urlIndex": 16,
-   "checked": "2026-11-30",
+   "checked": "2026-12-01",
    "src": {
     "name": [
      16,
@@ -2225,23 +2221,23 @@
     ],
     "ages": [
      16,
-     "2026-11-23"
+     "2026-12-01"
     ],
     "season": [
      16,
      "2026-11-23"
     ],
     "dates": [
-     19,
-     "2026-11-30"
+     16,
+     "2026-12-01"
     ],
     "price": [
      16,
-     "2026-11-27"
+     "2026-12-01"
     ],
     "registration": [
      16,
-     "2026-11-23"
+     "2026-12-01"
     ],
     "financialAid": [
      17,
@@ -2308,55 +2304,55 @@
     "stem"
    ],
    "url": "https://www.milpitas.gov/DocumentCenter/View/9512/Summer-Activity-Guide-2026#page=43",
-   "urlIndex": 20,
+   "urlIndex": 19,
    "checked": "2026-11-29",
    "src": {
     "name": [
-     20,
+     19,
      "2026-11-24"
     ],
     "operator": [
-     20,
+     19,
      "2026-11-24"
     ],
     "kind": [
-     20,
+     19,
      "2026-11-24"
     ],
     "address": [
-     21,
+     20,
      "2026-11-24"
     ],
     "ages": [
-     20,
+     19,
      "2026-11-29"
     ],
     "season": [
-     20,
+     19,
      "2026-11-24"
     ],
     "dates": [
-     20,
+     19,
      "2026-11-29"
     ],
     "price": [
-     20,
+     19,
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
-     20,
+     19,
      "2026-11-24"
     ],
     "topics": [
-     20,
+     19,
      "2026-11-24"
     ],
     "url": [
-     20,
+     19,
      "2026-11-24"
     ]
    }
@@ -2470,19 +2466,19 @@
     "stem"
    ],
    "url": "https://www.ultracamp.com/info/upcomingsessions.aspx?campcode=&idCamp=80&lang=en-Us",
-   "urlIndex": 19,
+   "urlIndex": 22,
    "checked": "2026-11-30",
    "src": {
     "name": [
-     19,
+     22,
      "2026-11-24"
     ],
     "operator": [
-     19,
+     22,
      "2026-11-24"
     ],
     "kind": [
-     19,
+     22,
      "2026-11-24"
     ],
     "address": [
@@ -2494,11 +2490,11 @@
      "2026-11-28"
     ],
     "season": [
-     19,
+     22,
      "2026-11-28"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -2506,19 +2502,19 @@
      "2026-11-30"
     ],
     "registration": [
-     19,
+     22,
      "2026-11-26"
     ],
     "financialAid": [
-     19,
+     22,
      "2026-11-24"
     ],
     "topics": [
-     19,
+     22,
      "2026-11-24"
     ],
     "url": [
-     19,
+     22,
      "2026-11-28"
     ]
    }
@@ -3607,7 +3603,7 @@
      "2026-11-24"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -3716,7 +3712,7 @@
      "2026-11-24"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -3825,7 +3821,7 @@
      "2026-11-24"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -4113,7 +4109,7 @@
    "checked": "2026-11-30",
    "src": {
     "name": [
-     19,
+     22,
      "2026-11-24"
     ],
     "operator": [
@@ -4137,7 +4133,7 @@
      "2026-11-28"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -4153,7 +4149,7 @@
      "2026-11-24"
     ],
     "topics": [
-     19,
+     22,
      "2026-11-24"
     ],
     "url": [
@@ -4245,7 +4241,7 @@
      "2026-11-24"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -4361,7 +4357,7 @@
      "2026-11-24"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -7068,7 +7064,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -11837,7 +11833,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -11937,7 +11933,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-26"
     ],
     "financialAid": [
@@ -12037,7 +12033,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -12145,7 +12141,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -12261,7 +12257,7 @@
      "2026-11-24"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -14079,7 +14075,7 @@
      "2026-11-24"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -14163,7 +14159,7 @@
      "2026-11-24"
     ],
     "address": [
-     21,
+     20,
      "2026-11-24"
     ],
     "ages": [
@@ -14183,7 +14179,7 @@
      "2026-11-24"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -15055,7 +15051,7 @@
      "2026-11-24"
     ],
     "address": [
-     21,
+     20,
      "2026-11-24"
     ],
     "ages": [
@@ -15075,7 +15071,7 @@
      "2026-11-24"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -15485,7 +15481,7 @@
    "checked": "2026-11-30",
    "src": {
     "name": [
-     19,
+     22,
      "2026-11-24"
     ],
     "operator": [
@@ -15509,7 +15505,7 @@
      "2026-11-28"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -15525,7 +15521,7 @@
      "2026-11-24"
     ],
     "topics": [
-     19,
+     22,
      "2026-11-24"
     ],
     "url": [
@@ -16475,7 +16471,7 @@
      "2026-11-26"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-26"
     ],
     "financialAid": [
@@ -16575,7 +16571,7 @@
      "2026-11-26"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-26"
     ],
     "financialAid": [
@@ -16679,7 +16675,7 @@
      "2026-11-28"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-28"
     ],
     "financialAid": [
@@ -16783,7 +16779,7 @@
      "2026-11-28"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-28"
     ],
     "financialAid": [
@@ -17065,7 +17061,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -18923,7 +18919,7 @@
      "2026-11-26"
     ],
     "address": [
-     21,
+     20,
      "2026-11-26"
     ],
     "ages": [
@@ -18943,7 +18939,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-26"
     ],
     "financialAid": [
@@ -22798,7 +22794,7 @@
    "checked": "2026-11-30",
    "src": {
     "name": [
-     19,
+     22,
      "2026-11-24"
     ],
     "operator": [
@@ -22822,7 +22818,7 @@
      "2026-11-28"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -22838,7 +22834,7 @@
      "2026-11-24"
     ],
     "topics": [
-     19,
+     22,
      "2026-11-24"
     ],
     "url": [
@@ -26271,7 +26267,7 @@
      "2026-11-28"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -26291,7 +26287,7 @@
      "2026-11-28"
     ],
     "url": [
-     19,
+     22,
      "2026-11-28"
     ]
    }
@@ -33413,7 +33409,7 @@
     "stem"
    ],
    "url": "https://www.ultracamp.com/info/upcomingsessions.aspx?campcode=&idCamp=80&lang=en-Us",
-   "urlIndex": 19,
+   "urlIndex": 22,
    "checked": "2026-11-30",
    "src": {
     "name": [
@@ -33441,7 +33437,7 @@
      "2026-11-28"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -33449,7 +33445,7 @@
      "2026-11-30"
     ],
     "registration": [
-     19,
+     22,
      "2026-11-24"
     ],
     "financialAid": [
@@ -33461,7 +33457,7 @@
      "2026-11-28"
     ],
     "url": [
-     19,
+     22,
      "2026-11-28"
     ]
    }
@@ -34426,7 +34422,7 @@
     "stem"
    ],
    "url": "https://www.ultracamp.com/info/upcomingsessions.aspx?campcode=&idCamp=80&lang=en-Us",
-   "urlIndex": 19,
+   "urlIndex": 22,
    "checked": "2026-11-30",
    "src": {
     "name": [
@@ -34454,7 +34450,7 @@
      "2026-11-28"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -34462,7 +34458,7 @@
      "2026-11-30"
     ],
     "registration": [
-     19,
+     22,
      "2026-11-24"
     ],
     "financialAid": [
@@ -34474,7 +34470,7 @@
      "2026-11-28"
     ],
     "url": [
-     19,
+     22,
      "2026-11-28"
     ]
    }
@@ -35141,7 +35137,7 @@
      "2026-11-24"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-28"
     ],
     "price": [
@@ -35287,7 +35283,7 @@
     "sports"
    ],
    "url": "https://www.ultracamp.com/info/upcomingsessions.aspx?campcode=&idCamp=80&lang=en-Us",
-   "urlIndex": 19,
+   "urlIndex": 22,
    "checked": "2026-11-30",
    "src": {
     "name": [
@@ -35307,7 +35303,7 @@
      "2026-11-30"
     ],
     "ages": [
-     19,
+     22,
      "2026-11-30"
     ],
     "season": [
@@ -35315,7 +35311,7 @@
      "2026-11-24"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -35323,7 +35319,7 @@
      "2026-11-30"
     ],
     "registration": [
-     19,
+     22,
      "2026-11-26"
     ],
     "financialAid": [
@@ -35335,7 +35331,7 @@
      "2026-11-24"
     ],
     "url": [
-     19,
+     22,
      "2026-11-26"
     ]
    }
@@ -35455,7 +35451,7 @@
      "2026-11-24"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-28"
     ],
     "price": [
@@ -35601,7 +35597,7 @@
     "sports"
    ],
    "url": "https://www.ultracamp.com/info/upcomingsessions.aspx?campcode=&idCamp=80&lang=en-Us",
-   "urlIndex": 19,
+   "urlIndex": 22,
    "checked": "2026-11-30",
    "src": {
     "name": [
@@ -35621,7 +35617,7 @@
      "2026-11-30"
     ],
     "ages": [
-     19,
+     22,
      "2026-11-30"
     ],
     "season": [
@@ -35629,7 +35625,7 @@
      "2026-11-24"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -35637,7 +35633,7 @@
      "2026-11-30"
     ],
     "registration": [
-     19,
+     22,
      "2026-11-26"
     ],
     "financialAid": [
@@ -35649,7 +35645,7 @@
      "2026-11-24"
     ],
     "url": [
-     19,
+     22,
      "2026-11-26"
     ]
    }
@@ -36131,7 +36127,7 @@
      "2026-11-24"
     ],
     "address": [
-     21,
+     20,
      "2026-11-24"
     ],
     "ages": [
@@ -36151,7 +36147,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -37134,7 +37130,7 @@
     "stem"
    ],
    "url": "https://www.ultracamp.com/info/upcomingsessions.aspx?campcode=&idCamp=80&lang=en-Us",
-   "urlIndex": 19,
+   "urlIndex": 22,
    "checked": "2026-11-30",
    "src": {
     "name": [
@@ -37162,7 +37158,7 @@
      "2026-11-28"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -37170,7 +37166,7 @@
      "2026-11-30"
     ],
     "registration": [
-     19,
+     22,
      "2026-11-24"
     ],
     "financialAid": [
@@ -37182,7 +37178,7 @@
      "2026-11-28"
     ],
     "url": [
-     19,
+     22,
      "2026-11-28"
     ]
    }
@@ -38812,15 +38808,15 @@
       "cents": 41900
      },
      {
-      "label": "Tuition with morning care from 8 a.m.",
+      "label": "Tuition with morning care, 8 a.m.–4 p.m.",
       "cents": 46800
      },
      {
-      "label": "Tuition with afternoon care until 6 p.m.",
+      "label": "Tuition with afternoon care, 9 a.m.–6 p.m.",
       "cents": 49400
      },
      {
-      "label": "Tuition with morning and afternoon care",
+      "label": "Tuition with morning and afternoon care, 8 a.m.–6 p.m.",
       "cents": 54300
      }
     ]
@@ -38835,7 +38831,7 @@
    ],
    "url": "https://www.ultracamp.com/info/sessionDetail.aspx?idCamp=80&idSession=612446&campCode=",
    "urlIndex": 372,
-   "checked": "2026-11-30",
+   "checked": "2026-12-01",
    "src": {
     "name": [
      372,
@@ -38855,23 +38851,23 @@
     ],
     "ages": [
      372,
-     "2026-11-23"
+     "2026-12-01"
     ],
     "season": [
      372,
      "2026-11-23"
     ],
     "dates": [
-     19,
-     "2026-11-30"
+     372,
+     "2026-12-01"
     ],
     "price": [
      372,
-     "2026-11-27"
+     "2026-12-01"
     ],
     "registration": [
      372,
-     "2026-11-23"
+     "2026-12-01"
     ],
     "financialAid": [
      17,
@@ -39434,7 +39430,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -39629,7 +39625,7 @@
      "2026-11-24"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -40470,15 +40466,15 @@
       "cents": 41900
      },
      {
-      "label": "Tuition with morning care from 8 a.m.",
+      "label": "Tuition with morning care, 8 a.m.–4 p.m.",
       "cents": 46800
      },
      {
-      "label": "Tuition with afternoon care until 6 p.m.",
+      "label": "Tuition with afternoon care, 9 a.m.–6 p.m.",
       "cents": 49400
      },
      {
-      "label": "Tuition with morning and afternoon care",
+      "label": "Tuition with morning and afternoon care, 8 a.m.–6 p.m.",
       "cents": 54300
      }
     ]
@@ -40493,7 +40489,7 @@
    ],
    "url": "https://www.ultracamp.com/info/sessionDetail.aspx?idCamp=80&idSession=612441&campCode=",
    "urlIndex": 383,
-   "checked": "2026-11-30",
+   "checked": "2026-12-01",
    "src": {
     "name": [
      383,
@@ -40513,23 +40509,23 @@
     ],
     "ages": [
      383,
-     "2026-11-23"
+     "2026-12-01"
     ],
     "season": [
      383,
      "2026-11-23"
     ],
     "dates": [
-     19,
-     "2026-11-30"
+     383,
+     "2026-12-01"
     ],
     "price": [
      383,
-     "2026-11-27"
+     "2026-12-01"
     ],
     "registration": [
      383,
-     "2026-11-23"
+     "2026-12-01"
     ],
     "financialAid": [
      17,
@@ -40629,7 +40625,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -40926,7 +40922,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -42319,7 +42315,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-26"
     ],
     "financialAid": [
@@ -42400,7 +42396,7 @@
      "2026-11-26"
     ],
     "address": [
-     21,
+     20,
      "2026-11-26"
     ],
     "ages": [
@@ -42420,7 +42416,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-26"
     ],
     "financialAid": [
@@ -43022,7 +43018,7 @@
     "academic"
    ],
    "url": "https://www.ultracamp.com/info/upcomingsessions.aspx?campcode=&idCamp=80&lang=en-Us",
-   "urlIndex": 19,
+   "urlIndex": 22,
    "checked": "2026-11-30",
    "src": {
     "name": [
@@ -43046,11 +43042,11 @@
      "2026-11-30"
     ],
     "season": [
-     19,
+     22,
      "2026-11-28"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -43058,7 +43054,7 @@
      "2026-11-30"
     ],
     "registration": [
-     19,
+     22,
      "2026-11-26"
     ],
     "financialAid": [
@@ -43070,7 +43066,7 @@
      "2026-11-24"
     ],
     "url": [
-     19,
+     22,
      "2026-11-28"
     ]
    }
@@ -43382,7 +43378,7 @@
      "2026-11-28"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-28"
     ],
     "financialAid": [
@@ -43445,7 +43441,7 @@
    ],
    "url": "https://greatbookssummer.com/entrepreneurship-lp/",
    "urlIndex": 405,
-   "checked": "2026-11-28",
+   "checked": "2026-12-01",
    "src": {
     "name": [
      405,
@@ -43485,7 +43481,7 @@
     ],
     "financialAid": [
      408,
-     "2026-11-28"
+     "2026-12-01"
     ],
     "topics": [
      405,
@@ -43543,7 +43539,7 @@
    ],
    "url": "https://greatbookssummer.com/campus/california/",
    "urlIndex": 406,
-   "checked": "2026-11-27",
+   "checked": "2026-12-01",
    "src": {
     "name": [
      406,
@@ -43583,7 +43579,7 @@
     ],
     "financialAid": [
      408,
-     "2026-11-27"
+     "2026-12-01"
     ],
     "topics": [
      406,
@@ -43642,7 +43638,7 @@
    ],
    "url": "https://greatbookssummer.com/campus/california/",
    "urlIndex": 406,
-   "checked": "2026-11-27",
+   "checked": "2026-12-01",
    "src": {
     "name": [
      406,
@@ -43682,7 +43678,7 @@
     ],
     "financialAid": [
      408,
-     "2026-11-27"
+     "2026-12-01"
     ],
     "topics": [
      406,
@@ -43741,7 +43737,7 @@
    ],
    "url": "https://greatbookssummer.com/campus/california/",
    "urlIndex": 406,
-   "checked": "2026-11-27",
+   "checked": "2026-12-01",
    "src": {
     "name": [
      406,
@@ -43781,7 +43777,7 @@
     ],
     "financialAid": [
      408,
-     "2026-11-27"
+     "2026-12-01"
     ],
     "topics": [
      406,
@@ -44096,7 +44092,7 @@
      "2026-11-24"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -46106,7 +46102,7 @@
     "academic"
    ],
    "url": "https://www.ultracamp.com/info/upcomingsessions.aspx?campcode=&idCamp=80&lang=en-Us",
-   "urlIndex": 19,
+   "urlIndex": 22,
    "checked": "2026-11-30",
    "src": {
     "name": [
@@ -46130,11 +46126,11 @@
      "2026-11-30"
     ],
     "season": [
-     19,
+     22,
      "2026-11-28"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -46142,7 +46138,7 @@
      "2026-11-30"
     ],
     "registration": [
-     19,
+     22,
      "2026-11-26"
     ],
     "financialAid": [
@@ -46154,7 +46150,7 @@
      "2026-11-24"
     ],
     "url": [
-     19,
+     22,
      "2026-11-28"
     ]
    }
@@ -46264,7 +46260,7 @@
     "academic"
    ],
    "url": "https://www.ultracamp.com/info/upcomingsessions.aspx?campcode=&idCamp=80&lang=en-Us",
-   "urlIndex": 19,
+   "urlIndex": 22,
    "checked": "2026-11-30",
    "src": {
     "name": [
@@ -46288,11 +46284,11 @@
      "2026-11-30"
     ],
     "season": [
-     19,
+     22,
      "2026-11-28"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -46300,7 +46296,7 @@
      "2026-11-30"
     ],
     "registration": [
-     19,
+     22,
      "2026-11-26"
     ],
     "financialAid": [
@@ -46312,7 +46308,7 @@
      "2026-11-24"
     ],
     "url": [
-     19,
+     22,
      "2026-11-28"
     ]
    }
@@ -48330,55 +48326,55 @@
     "stem"
    ],
    "url": "https://www.milpitas.gov/DocumentCenter/View/9512/Summer-Activity-Guide-2026#page=43",
-   "urlIndex": 20,
+   "urlIndex": 19,
    "checked": "2026-11-29",
    "src": {
     "name": [
-     20,
+     19,
      "2026-11-24"
     ],
     "operator": [
-     20,
+     19,
      "2026-11-24"
     ],
     "kind": [
-     20,
+     19,
      "2026-11-24"
     ],
     "address": [
-     21,
+     20,
      "2026-11-24"
     ],
     "ages": [
-     20,
+     19,
      "2026-11-29"
     ],
     "season": [
-     20,
+     19,
      "2026-11-24"
     ],
     "dates": [
-     20,
+     19,
      "2026-11-29"
     ],
     "price": [
-     20,
+     19,
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
-     20,
+     19,
      "2026-11-24"
     ],
     "topics": [
-     20,
+     19,
      "2026-11-24"
     ],
     "url": [
-     20,
+     19,
      "2026-11-24"
     ]
    }
@@ -49316,7 +49312,7 @@
     "stem"
    ],
    "url": "https://www.ultracamp.com/info/upcomingsessions.aspx?campcode=&idCamp=80&lang=en-Us",
-   "urlIndex": 19,
+   "urlIndex": 22,
    "checked": "2026-11-30",
    "src": {
     "name": [
@@ -49344,7 +49340,7 @@
      "2026-11-28"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -49352,7 +49348,7 @@
      "2026-11-30"
     ],
     "registration": [
-     19,
+     22,
      "2026-11-24"
     ],
     "financialAid": [
@@ -49364,7 +49360,7 @@
      "2026-11-28"
     ],
     "url": [
-     19,
+     22,
      "2026-11-28"
     ]
    }
@@ -49452,7 +49448,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -49646,7 +49642,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -49754,7 +49750,7 @@
      "2026-11-24"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -49834,7 +49830,7 @@
      "2026-11-24"
     ],
     "address": [
-     21,
+     20,
      "2026-11-24"
     ],
     "ages": [
@@ -49854,7 +49850,7 @@
      "2026-11-24"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -49955,7 +49951,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -50231,7 +50227,7 @@
      "2026-11-26"
     ],
     "address": [
-     21,
+     20,
      "2026-11-26"
     ],
     "ages": [
@@ -50251,7 +50247,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-26"
     ],
     "financialAid": [
@@ -50351,7 +50347,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-26"
     ],
     "financialAid": [
@@ -50473,7 +50469,7 @@
     "stem"
    ],
    "url": "https://www.ultracamp.com/info/upcomingsessions.aspx?campcode=&idCamp=80&lang=en-Us",
-   "urlIndex": 19,
+   "urlIndex": 22,
    "checked": "2026-11-30",
    "src": {
     "name": [
@@ -50501,7 +50497,7 @@
      "2026-11-28"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -50509,7 +50505,7 @@
      "2026-11-30"
     ],
     "registration": [
-     19,
+     22,
      "2026-11-24"
     ],
     "financialAid": [
@@ -50521,7 +50517,7 @@
      "2026-11-28"
     ],
     "url": [
-     19,
+     22,
      "2026-11-28"
     ]
    }
@@ -50609,7 +50605,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-26"
     ],
     "financialAid": [
@@ -51443,55 +51439,55 @@
     "stem"
    ],
    "url": "https://www.milpitas.gov/DocumentCenter/View/9512/Summer-Activity-Guide-2026#page=43",
-   "urlIndex": 20,
+   "urlIndex": 19,
    "checked": "2026-11-29",
    "src": {
     "name": [
-     20,
+     19,
      "2026-11-24"
     ],
     "operator": [
-     20,
+     19,
      "2026-11-24"
     ],
     "kind": [
-     20,
+     19,
      "2026-11-24"
     ],
     "address": [
-     21,
+     20,
      "2026-11-24"
     ],
     "ages": [
-     20,
+     19,
      "2026-11-29"
     ],
     "season": [
-     20,
+     19,
      "2026-11-24"
     ],
     "dates": [
-     20,
+     19,
      "2026-11-29"
     ],
     "price": [
-     20,
+     19,
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
-     20,
+     19,
      "2026-11-24"
     ],
     "topics": [
-     20,
+     19,
      "2026-11-24"
     ],
     "url": [
-     20,
+     19,
      "2026-11-24"
     ]
    }
@@ -52737,16 +52733,8 @@
       "cents": 229800
      },
      {
-      "label": "Early-bird tuition (November 30, 2026 cutoff). June 14–July 2, 10 a.m.–1 p.m. or July 12–30, 2:30–5:30 p.m. · Full refund for cancellations received by May 13, 2027 at 11:59 p.m. PT",
-      "cents": 194800
-     },
-     {
       "label": "Regular tuition with July 6–9 3D printing. June 14–July 2, 10 a.m.–1 p.m. or July 12–30, 2:30–5:30 p.m. · Full refund for cancellations received by May 13, 2027 at 11:59 p.m. PT",
       "cents": 269700
-     },
-     {
-      "label": "Early-bird tuition with July 6–9 3D printing (November 30, 2026 cutoff). June 14–July 2, 10 a.m.–1 p.m. or July 12–30, 2:30–5:30 p.m. · Full refund for cancellations received by May 13, 2027 at 11:59 p.m. PT",
-      "cents": 234700
      }
     ]
    },
@@ -52757,7 +52745,7 @@
    ],
    "url": "https://www.evodyneacademy.com/product-page/complete-elite-track-build-an-ai-robotic-arm-and-mobile-manipulator",
    "urlIndex": 471,
-   "checked": "2026-11-30",
+   "checked": "2026-12-01",
    "src": {
     "name": [
      471,
@@ -52789,7 +52777,7 @@
     ],
     "price": [
      471,
-     "2026-11-30"
+     "2026-12-01"
     ],
     "registration": [
      471,
@@ -52843,16 +52831,8 @@
       "cents": 180900
      },
      {
-      "label": "Early-bird tuition (November 30, 2026 cutoff). June 14–25, 10 a.m.–1 p.m. or July 12–23, 2:30–5:30 p.m. · Full refund for cancellations received by May 13, 2027 at 11:59 p.m. PT",
-      "cents": 145900
-     },
-     {
       "label": "Regular tuition with July 6–9 3D printing. June 14–25, 10 a.m.–1 p.m. or July 12–23, 2:30–5:30 p.m. · Full refund for cancellations received by May 13, 2027 at 11:59 p.m. PT",
       "cents": 220800
-     },
-     {
-      "label": "Early-bird tuition with July 6–9 3D printing (November 30, 2026 cutoff). June 14–25, 10 a.m.–1 p.m. or July 12–23, 2:30–5:30 p.m. · Full refund for cancellations received by May 13, 2027 at 11:59 p.m. PT",
-      "cents": 185800
      }
     ]
    },
@@ -52863,7 +52843,7 @@
    ],
    "url": "https://www.evodyneacademy.com/product-page/complete-elite-track-build-an-ai-robotic-arm-and-mobile-manipulator",
    "urlIndex": 471,
-   "checked": "2026-11-30",
+   "checked": "2026-12-01",
    "src": {
     "name": [
      471,
@@ -52895,7 +52875,7 @@
     ],
     "price": [
      471,
-     "2026-11-30"
+     "2026-12-01"
     ],
     "registration": [
      471,
@@ -54180,7 +54160,7 @@
      "2026-11-24"
     ],
     "address": [
-     21,
+     20,
      "2026-11-24"
     ],
     "ages": [
@@ -54200,7 +54180,7 @@
      "2026-11-24"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -54607,19 +54587,19 @@
     "stem"
    ],
    "url": "https://www.ultracamp.com/info/upcomingsessions.aspx?campcode=&idCamp=80&lang=en-Us",
-   "urlIndex": 19,
+   "urlIndex": 22,
    "checked": "2026-11-30",
    "src": {
     "name": [
-     19,
+     22,
      "2026-11-24"
     ],
     "operator": [
-     19,
+     22,
      "2026-11-24"
     ],
     "kind": [
-     19,
+     22,
      "2026-11-24"
     ],
     "address": [
@@ -54631,11 +54611,11 @@
      "2026-11-28"
     ],
     "season": [
-     19,
+     22,
      "2026-11-28"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -54643,19 +54623,19 @@
      "2026-11-30"
     ],
     "registration": [
-     19,
+     22,
      "2026-11-26"
     ],
     "financialAid": [
-     19,
+     22,
      "2026-11-24"
     ],
     "topics": [
-     19,
+     22,
      "2026-11-24"
     ],
     "url": [
-     19,
+     22,
      "2026-11-28"
     ]
    }
@@ -54822,7 +54802,7 @@
      "2026-11-24"
     ],
     "address": [
-     21,
+     20,
      "2026-11-24"
     ],
     "ages": [
@@ -54842,7 +54822,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -56790,11 +56770,11 @@
       "cents": 41900
      },
      {
-      "label": "Non-member tuition with morning care",
+      "label": "Non-member tuition, 8 a.m.–3 p.m.",
       "cents": 48900
      },
      {
-      "label": "Non-member tuition with afternoon care",
+      "label": "Non-member tuition, 9:30 a.m.–6 p.m.",
       "cents": 52800
      },
      {
@@ -56802,27 +56782,27 @@
       "cents": 49900
      },
      {
-      "label": "Non-member tuition with morning care and afternoon care",
+      "label": "Non-member tuition, 8 a.m.–6 p.m.",
       "cents": 58800
      },
      {
-      "label": "Non-member tuition with morning care and vegetarian lunch",
+      "label": "Non-member tuition, 8 a.m.–3 p.m., with vegetarian lunch",
       "cents": 55900
      },
      {
-      "label": "Non-member tuition with afternoon care and vegetarian lunch",
+      "label": "Non-member tuition, 9:30 a.m.–6 p.m., with vegetarian lunch",
       "cents": 59800
      },
      {
-      "label": "Non-member tuition with morning care and afternoon care and vegetarian lunch",
+      "label": "Non-member tuition, 8 a.m.–6 p.m., with vegetarian lunch",
       "cents": 65800
      },
      {
-      "label": "Member tuition with morning care",
+      "label": "Member tuition, 8 a.m.–3 p.m.",
       "cents": 47900
      },
      {
-      "label": "Member tuition with afternoon care",
+      "label": "Member tuition, 9:30 a.m.–6 p.m.",
       "cents": 51800
      },
      {
@@ -56830,19 +56810,19 @@
       "cents": 48900
      },
      {
-      "label": "Member tuition with morning care and afternoon care",
+      "label": "Member tuition, 8 a.m.–6 p.m.",
       "cents": 57800
      },
      {
-      "label": "Member tuition with morning care and vegetarian lunch",
+      "label": "Member tuition, 8 a.m.–3 p.m., with vegetarian lunch",
       "cents": 54900
      },
      {
-      "label": "Member tuition with afternoon care and vegetarian lunch",
+      "label": "Member tuition, 9:30 a.m.–6 p.m., with vegetarian lunch",
       "cents": 58800
      },
      {
-      "label": "Member tuition with morning care and afternoon care and vegetarian lunch",
+      "label": "Member tuition, 8 a.m.–6 p.m., with vegetarian lunch",
       "cents": 64800
      }
     ]
@@ -56853,11 +56833,11 @@
     "arts"
    ],
    "url": "https://www.ultracamp.com/info/upcomingsessions.aspx?campcode=&idCamp=80&lang=en-Us",
-   "urlIndex": 19,
-   "checked": "2026-11-30",
+   "urlIndex": 22,
+   "checked": "2026-12-01",
    "src": {
     "name": [
-     19,
+     22,
      "2026-11-24"
     ],
     "operator": [
@@ -56877,19 +56857,19 @@
      "2026-11-28"
     ],
     "season": [
-     19,
+     22,
      "2026-11-28"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
      488,
-     "2026-11-30"
+     "2026-12-01"
     ],
     "registration": [
-     19,
+     22,
      "2026-11-26"
     ],
     "financialAid": [
@@ -56897,11 +56877,11 @@
      "2026-11-24"
     ],
     "topics": [
-     19,
+     22,
      "2026-11-24"
     ],
     "url": [
-     19,
+     22,
      "2026-11-28"
     ]
    }
@@ -58516,7 +58496,7 @@
      "2026-11-24"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -58929,7 +58909,7 @@
     "academic"
    ],
    "url": "https://www.ultracamp.com/info/upcomingsessions.aspx?campcode=&idCamp=80&lang=en-Us",
-   "urlIndex": 19,
+   "urlIndex": 22,
    "checked": "2026-11-30",
    "src": {
     "name": [
@@ -58957,7 +58937,7 @@
      "2026-11-28"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -58965,7 +58945,7 @@
      "2026-11-30"
     ],
     "registration": [
-     19,
+     22,
      "2026-11-24"
     ],
     "financialAid": [
@@ -58977,7 +58957,7 @@
      "2026-11-28"
     ],
     "url": [
-     19,
+     22,
      "2026-11-28"
     ]
    }
@@ -59282,7 +59262,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -60367,7 +60347,7 @@
      "2026-11-24"
     ],
     "address": [
-     21,
+     20,
      "2026-11-24"
     ],
     "ages": [
@@ -60387,7 +60367,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -61297,7 +61277,7 @@
      "2026-11-24"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -61397,7 +61377,7 @@
      "2026-11-24"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -61497,7 +61477,7 @@
      "2026-11-24"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -64669,7 +64649,7 @@
      "2026-11-26"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-26"
     ],
     "financialAid": [
@@ -65373,7 +65353,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -65641,19 +65621,19 @@
     "stem"
    ],
    "url": "https://www.milpitas.gov/DocumentCenter/View/9512/Summer-Activity-Guide-2026#page=43",
-   "urlIndex": 20,
+   "urlIndex": 19,
    "checked": "2026-11-29",
    "src": {
     "name": [
-     20,
+     19,
      "2026-11-24"
     ],
     "operator": [
-     20,
+     19,
      "2026-11-24"
     ],
     "kind": [
-     20,
+     19,
      "2026-11-24"
     ],
     "address": [
@@ -65661,35 +65641,35 @@
      "2026-11-24"
     ],
     "ages": [
-     20,
+     19,
      "2026-11-29"
     ],
     "season": [
-     20,
+     19,
      "2026-11-24"
     ],
     "dates": [
-     20,
+     19,
      "2026-11-29"
     ],
     "price": [
-     20,
+     19,
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
-     20,
+     19,
      "2026-11-24"
     ],
     "topics": [
-     20,
+     19,
      "2026-11-24"
     ],
     "url": [
-     20,
+     19,
      "2026-11-24"
     ]
    }
@@ -67292,16 +67272,8 @@
       "cents": 180900
      },
      {
-      "label": "Early-bird tuition (November 30, 2026 cutoff). June 14–25, 2:30–5:30 p.m. or July 12–23, 10 a.m.–1 p.m. · Full refund for cancellations received by May 13, 2027 at 11:59 p.m. PT",
-      "cents": 145900
-     },
-     {
       "label": "Regular tuition with July 6–9 3D printing. June 14–25, 2:30–5:30 p.m. or July 12–23, 10 a.m.–1 p.m. · Full refund for cancellations received by May 13, 2027 at 11:59 p.m. PT",
       "cents": 220800
-     },
-     {
-      "label": "Early-bird tuition with July 6–9 3D printing (November 30, 2026 cutoff). June 14–25, 2:30–5:30 p.m. or July 12–23, 10 a.m.–1 p.m. · Full refund for cancellations received by May 13, 2027 at 11:59 p.m. PT",
-      "cents": 185800
      }
     ]
    },
@@ -67312,7 +67284,7 @@
    ],
    "url": "https://www.evodyneacademy.com/product-page/genesis-track-build-an-advanced-quadruped-robot-dog",
    "urlIndex": 548,
-   "checked": "2026-11-30",
+   "checked": "2026-12-01",
    "src": {
     "name": [
      548,
@@ -67344,7 +67316,7 @@
     ],
     "price": [
      548,
-     "2026-11-30"
+     "2026-12-01"
     ],
     "registration": [
      548,
@@ -67398,16 +67370,8 @@
       "cents": 229800
      },
      {
-      "label": "Early-bird tuition (November 30, 2026 cutoff). June 14–July 2, 2:30–5:30 p.m. or July 12–30, 10 a.m.–1 p.m. · Full refund for cancellations received by May 13, 2027 at 11:59 p.m. PT",
-      "cents": 194800
-     },
-     {
       "label": "Regular tuition with July 6–9 3D printing. June 14–July 2, 2:30–5:30 p.m. or July 12–30, 10 a.m.–1 p.m. · Full refund for cancellations received by May 13, 2027 at 11:59 p.m. PT",
       "cents": 269700
-     },
-     {
-      "label": "Early-bird tuition with July 6–9 3D printing (November 30, 2026 cutoff). June 14–July 2, 2:30–5:30 p.m. or July 12–30, 10 a.m.–1 p.m. · Full refund for cancellations received by May 13, 2027 at 11:59 p.m. PT",
-      "cents": 234700
      }
     ]
    },
@@ -67418,7 +67382,7 @@
    ],
    "url": "https://www.evodyneacademy.com/product-page/genesis-track-build-an-advanced-quadruped-robot-dog",
    "urlIndex": 548,
-   "checked": "2026-11-30",
+   "checked": "2026-12-01",
    "src": {
     "name": [
      548,
@@ -67450,7 +67414,7 @@
     ],
     "price": [
      548,
-     "2026-11-30"
+     "2026-12-01"
     ],
     "registration": [
      548,
@@ -68004,7 +67968,7 @@
    "checked": "2026-11-30",
    "src": {
     "name": [
-     19,
+     22,
      "2026-11-24"
     ],
     "operator": [
@@ -68028,7 +67992,7 @@
      "2026-11-28"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -68044,7 +68008,7 @@
      "2026-11-24"
     ],
     "topics": [
-     19,
+     22,
      "2026-11-24"
     ],
     "url": [
@@ -69663,7 +69627,7 @@
    "checked": "2026-11-30",
    "src": {
     "name": [
-     19,
+     22,
      "2026-11-24"
     ],
     "operator": [
@@ -69687,7 +69651,7 @@
      "2026-11-28"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -69703,7 +69667,7 @@
      "2026-11-24"
     ],
     "topics": [
-     19,
+     22,
      "2026-11-24"
     ],
     "url": [
@@ -71166,7 +71130,7 @@
    ],
    "url": "https://greatbookssummer.com/campus/california/",
    "urlIndex": 406,
-   "checked": "2026-11-30",
+   "checked": "2026-12-01",
    "src": {
     "name": [
      406,
@@ -71206,7 +71170,7 @@
     ],
     "financialAid": [
      408,
-     "2026-11-27"
+     "2026-12-01"
     ],
     "topics": [
      406,
@@ -71269,7 +71233,7 @@
    ],
    "url": "https://greatbookssummer.com/campus/california/",
    "urlIndex": 406,
-   "checked": "2026-11-27",
+   "checked": "2026-12-01",
    "src": {
     "name": [
      406,
@@ -71309,7 +71273,7 @@
     ],
     "financialAid": [
      408,
-     "2026-11-27"
+     "2026-12-01"
     ],
     "topics": [
      406,
@@ -71373,7 +71337,7 @@
    ],
    "url": "https://greatbookssummer.com/campus/california/",
    "urlIndex": 406,
-   "checked": "2026-11-30",
+   "checked": "2026-12-01",
    "src": {
     "name": [
      406,
@@ -71413,7 +71377,7 @@
     ],
     "financialAid": [
      408,
-     "2026-11-30"
+     "2026-12-01"
     ],
     "topics": [
      406,
@@ -75627,7 +75591,7 @@
      "2026-11-24"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -75736,7 +75700,7 @@
      "2026-11-24"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -75845,7 +75809,7 @@
      "2026-11-24"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -75953,7 +75917,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -76061,7 +76025,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -76207,11 +76171,11 @@
     "general"
    ],
    "url": "https://www.ultracamp.com/info/upcomingsessions.aspx?campcode=&idCamp=80&lang=en-Us",
-   "urlIndex": 19,
+   "urlIndex": 22,
    "checked": "2026-11-30",
    "src": {
     "name": [
-     19,
+     22,
      "2026-11-23"
     ],
     "operator": [
@@ -76219,31 +76183,31 @@
      "2026-11-23"
     ],
     "kind": [
-     19,
+     22,
      "2026-11-23"
     ],
     "address": [
-     19,
+     22,
      "2026-11-27"
     ],
     "ages": [
-     19,
+     22,
      "2026-11-30"
     ],
     "season": [
-     19,
+     22,
      "2026-11-27"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
-     19,
+     22,
      "2026-11-30"
     ],
     "registration": [
-     19,
+     22,
      "2026-11-23"
     ],
     "financialAid": [
@@ -76251,11 +76215,11 @@
      "2026-11-23"
     ],
     "topics": [
-     19,
+     22,
      "2026-11-23"
     ],
     "url": [
-     19,
+     22,
      "2026-11-23"
     ]
    }
@@ -76559,7 +76523,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -82499,7 +82463,7 @@
      "2026-11-24"
     ],
     "address": [
-     21,
+     20,
      "2026-11-24"
     ],
     "ages": [
@@ -82519,7 +82483,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -83291,11 +83255,11 @@
       "cents": 46900
      },
      {
-      "label": "Non-member tuition with morning care",
+      "label": "Non-member tuition, 8 a.m.–3 p.m.",
       "cents": 53900
      },
      {
-      "label": "Non-member tuition with afternoon care",
+      "label": "Non-member tuition, 9:30 a.m.–6 p.m.",
       "cents": 57800
      },
      {
@@ -83303,27 +83267,27 @@
       "cents": 54900
      },
      {
-      "label": "Non-member tuition with morning care and afternoon care",
+      "label": "Non-member tuition, 8 a.m.–6 p.m.",
       "cents": 63800
      },
      {
-      "label": "Non-member tuition with morning care and vegetarian lunch",
+      "label": "Non-member tuition, 8 a.m.–3 p.m., with vegetarian lunch",
       "cents": 60900
      },
      {
-      "label": "Non-member tuition with afternoon care and vegetarian lunch",
+      "label": "Non-member tuition, 9:30 a.m.–6 p.m., with vegetarian lunch",
       "cents": 64800
      },
      {
-      "label": "Non-member tuition with morning care and afternoon care and vegetarian lunch",
+      "label": "Non-member tuition, 8 a.m.–6 p.m., with vegetarian lunch",
       "cents": 70800
      },
      {
-      "label": "Member tuition with morning care",
+      "label": "Member tuition, 8 a.m.–3 p.m.",
       "cents": 52900
      },
      {
-      "label": "Member tuition with afternoon care",
+      "label": "Member tuition, 9:30 a.m.–6 p.m.",
       "cents": 56800
      },
      {
@@ -83331,19 +83295,19 @@
       "cents": 53900
      },
      {
-      "label": "Member tuition with morning care and afternoon care",
+      "label": "Member tuition, 8 a.m.–6 p.m.",
       "cents": 62800
      },
      {
-      "label": "Member tuition with morning care and vegetarian lunch",
+      "label": "Member tuition, 8 a.m.–3 p.m., with vegetarian lunch",
       "cents": 59900
      },
      {
-      "label": "Member tuition with afternoon care and vegetarian lunch",
+      "label": "Member tuition, 9:30 a.m.–6 p.m., with vegetarian lunch",
       "cents": 63800
      },
      {
-      "label": "Member tuition with morning care and afternoon care and vegetarian lunch",
+      "label": "Member tuition, 8 a.m.–6 p.m., with vegetarian lunch",
       "cents": 69800
      }
     ]
@@ -83354,19 +83318,19 @@
     "stem"
    ],
    "url": "https://www.ultracamp.com/info/upcomingsessions.aspx?campcode=&idCamp=80&lang=en-Us",
-   "urlIndex": 19,
-   "checked": "2026-11-30",
+   "urlIndex": 22,
+   "checked": "2026-12-01",
    "src": {
     "name": [
-     19,
+     22,
      "2026-11-24"
     ],
     "operator": [
-     19,
+     22,
      "2026-11-24"
     ],
     "kind": [
-     19,
+     22,
      "2026-11-24"
     ],
     "address": [
@@ -83378,31 +83342,31 @@
      "2026-11-28"
     ],
     "season": [
-     19,
+     22,
      "2026-11-28"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
      643,
-     "2026-11-30"
+     "2026-12-01"
     ],
     "registration": [
-     19,
+     22,
      "2026-11-26"
     ],
     "financialAid": [
-     19,
+     22,
      "2026-11-24"
     ],
     "topics": [
-     19,
+     22,
      "2026-11-24"
     ],
     "url": [
-     19,
+     22,
      "2026-11-28"
     ]
    }
@@ -84379,11 +84343,11 @@
       "cents": 46900
      },
      {
-      "label": "Non-member tuition with morning care",
+      "label": "Non-member tuition, 8 a.m.–3 p.m.",
       "cents": 53900
      },
      {
-      "label": "Non-member tuition with afternoon care",
+      "label": "Non-member tuition, 9:30 a.m.–6 p.m.",
       "cents": 57800
      },
      {
@@ -84391,27 +84355,27 @@
       "cents": 54900
      },
      {
-      "label": "Non-member tuition with morning care and afternoon care",
+      "label": "Non-member tuition, 8 a.m.–6 p.m.",
       "cents": 63800
      },
      {
-      "label": "Non-member tuition with morning care and vegetarian lunch",
+      "label": "Non-member tuition, 8 a.m.–3 p.m., with vegetarian lunch",
       "cents": 60900
      },
      {
-      "label": "Non-member tuition with afternoon care and vegetarian lunch",
+      "label": "Non-member tuition, 9:30 a.m.–6 p.m., with vegetarian lunch",
       "cents": 64800
      },
      {
-      "label": "Non-member tuition with morning care and afternoon care and vegetarian lunch",
+      "label": "Non-member tuition, 8 a.m.–6 p.m., with vegetarian lunch",
       "cents": 70800
      },
      {
-      "label": "Member tuition with morning care",
+      "label": "Member tuition, 8 a.m.–3 p.m.",
       "cents": 52900
      },
      {
-      "label": "Member tuition with afternoon care",
+      "label": "Member tuition, 9:30 a.m.–6 p.m.",
       "cents": 56800
      },
      {
@@ -84419,19 +84383,19 @@
       "cents": 53900
      },
      {
-      "label": "Member tuition with morning care and afternoon care",
+      "label": "Member tuition, 8 a.m.–6 p.m.",
       "cents": 62800
      },
      {
-      "label": "Member tuition with morning care and vegetarian lunch",
+      "label": "Member tuition, 8 a.m.–3 p.m., with vegetarian lunch",
       "cents": 59900
      },
      {
-      "label": "Member tuition with afternoon care and vegetarian lunch",
+      "label": "Member tuition, 9:30 a.m.–6 p.m., with vegetarian lunch",
       "cents": 63800
      },
      {
-      "label": "Member tuition with morning care and afternoon care and vegetarian lunch",
+      "label": "Member tuition, 8 a.m.–6 p.m., with vegetarian lunch",
       "cents": 69800
      }
     ]
@@ -84442,19 +84406,19 @@
     "stem"
    ],
    "url": "https://www.ultracamp.com/info/upcomingsessions.aspx?campcode=&idCamp=80&lang=en-Us",
-   "urlIndex": 19,
-   "checked": "2026-11-30",
+   "urlIndex": 22,
+   "checked": "2026-12-01",
    "src": {
     "name": [
-     19,
+     22,
      "2026-11-24"
     ],
     "operator": [
-     19,
+     22,
      "2026-11-24"
     ],
     "kind": [
-     19,
+     22,
      "2026-11-24"
     ],
     "address": [
@@ -84466,31 +84430,31 @@
      "2026-11-28"
     ],
     "season": [
-     19,
+     22,
      "2026-11-28"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
      649,
-     "2026-11-30"
+     "2026-12-01"
     ],
     "registration": [
-     19,
+     22,
      "2026-11-26"
     ],
     "financialAid": [
-     19,
+     22,
      "2026-11-24"
     ],
     "topics": [
-     19,
+     22,
      "2026-11-24"
     ],
     "url": [
-     19,
+     22,
      "2026-11-28"
     ]
    }
@@ -85014,7 +84978,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -85178,11 +85142,11 @@
       "cents": 46900
      },
      {
-      "label": "Non-member tuition with morning care",
+      "label": "Non-member tuition, 8 a.m.–3 p.m.",
       "cents": 53900
      },
      {
-      "label": "Non-member tuition with afternoon care",
+      "label": "Non-member tuition, 9:30 a.m.–6 p.m.",
       "cents": 57800
      },
      {
@@ -85190,27 +85154,27 @@
       "cents": 54900
      },
      {
-      "label": "Non-member tuition with morning care and afternoon care",
+      "label": "Non-member tuition, 8 a.m.–6 p.m.",
       "cents": 63800
      },
      {
-      "label": "Non-member tuition with morning care and vegetarian lunch",
+      "label": "Non-member tuition, 8 a.m.–3 p.m., with vegetarian lunch",
       "cents": 60900
      },
      {
-      "label": "Non-member tuition with afternoon care and vegetarian lunch",
+      "label": "Non-member tuition, 9:30 a.m.–6 p.m., with vegetarian lunch",
       "cents": 64800
      },
      {
-      "label": "Non-member tuition with morning care and afternoon care and vegetarian lunch",
+      "label": "Non-member tuition, 8 a.m.–6 p.m., with vegetarian lunch",
       "cents": 70800
      },
      {
-      "label": "Member tuition with morning care",
+      "label": "Member tuition, 8 a.m.–3 p.m.",
       "cents": 52900
      },
      {
-      "label": "Member tuition with afternoon care",
+      "label": "Member tuition, 9:30 a.m.–6 p.m.",
       "cents": 56800
      },
      {
@@ -85218,19 +85182,19 @@
       "cents": 53900
      },
      {
-      "label": "Member tuition with morning care and afternoon care",
+      "label": "Member tuition, 8 a.m.–6 p.m.",
       "cents": 62800
      },
      {
-      "label": "Member tuition with morning care and vegetarian lunch",
+      "label": "Member tuition, 8 a.m.–3 p.m., with vegetarian lunch",
       "cents": 59900
      },
      {
-      "label": "Member tuition with afternoon care and vegetarian lunch",
+      "label": "Member tuition, 9:30 a.m.–6 p.m., with vegetarian lunch",
       "cents": 63800
      },
      {
-      "label": "Member tuition with morning care and afternoon care and vegetarian lunch",
+      "label": "Member tuition, 8 a.m.–6 p.m., with vegetarian lunch",
       "cents": 69800
      }
     ]
@@ -85241,19 +85205,19 @@
     "stem"
    ],
    "url": "https://www.ultracamp.com/info/upcomingsessions.aspx?campcode=&idCamp=80&lang=en-Us",
-   "urlIndex": 19,
-   "checked": "2026-11-30",
+   "urlIndex": 22,
+   "checked": "2026-12-01",
    "src": {
     "name": [
-     19,
+     22,
      "2026-11-24"
     ],
     "operator": [
-     19,
+     22,
      "2026-11-24"
     ],
     "kind": [
-     19,
+     22,
      "2026-11-24"
     ],
     "address": [
@@ -85265,31 +85229,31 @@
      "2026-11-28"
     ],
     "season": [
-     19,
+     22,
      "2026-11-28"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
      654,
-     "2026-11-30"
+     "2026-12-01"
     ],
     "registration": [
-     19,
+     22,
      "2026-11-26"
     ],
     "financialAid": [
-     19,
+     22,
      "2026-11-24"
     ],
     "topics": [
-     19,
+     22,
      "2026-11-24"
     ],
     "url": [
-     19,
+     22,
      "2026-11-28"
     ]
    }
@@ -86454,11 +86418,11 @@
       "cents": 46900
      },
      {
-      "label": "Non-member tuition with morning care",
+      "label": "Non-member tuition, 8 a.m.–3 p.m.",
       "cents": 53900
      },
      {
-      "label": "Non-member tuition with afternoon care",
+      "label": "Non-member tuition, 9:30 a.m.–6 p.m.",
       "cents": 57800
      },
      {
@@ -86466,27 +86430,27 @@
       "cents": 54900
      },
      {
-      "label": "Non-member tuition with morning care and afternoon care",
+      "label": "Non-member tuition, 8 a.m.–6 p.m.",
       "cents": 63800
      },
      {
-      "label": "Non-member tuition with morning care and vegetarian lunch",
+      "label": "Non-member tuition, 8 a.m.–3 p.m., with vegetarian lunch",
       "cents": 60900
      },
      {
-      "label": "Non-member tuition with afternoon care and vegetarian lunch",
+      "label": "Non-member tuition, 9:30 a.m.–6 p.m., with vegetarian lunch",
       "cents": 64800
      },
      {
-      "label": "Non-member tuition with morning care and afternoon care and vegetarian lunch",
+      "label": "Non-member tuition, 8 a.m.–6 p.m., with vegetarian lunch",
       "cents": 70800
      },
      {
-      "label": "Member tuition with morning care",
+      "label": "Member tuition, 8 a.m.–3 p.m.",
       "cents": 52900
      },
      {
-      "label": "Member tuition with afternoon care",
+      "label": "Member tuition, 9:30 a.m.–6 p.m.",
       "cents": 56800
      },
      {
@@ -86494,19 +86458,19 @@
       "cents": 53900
      },
      {
-      "label": "Member tuition with morning care and afternoon care",
+      "label": "Member tuition, 8 a.m.–6 p.m.",
       "cents": 62800
      },
      {
-      "label": "Member tuition with morning care and vegetarian lunch",
+      "label": "Member tuition, 8 a.m.–3 p.m., with vegetarian lunch",
       "cents": 59900
      },
      {
-      "label": "Member tuition with afternoon care and vegetarian lunch",
+      "label": "Member tuition, 9:30 a.m.–6 p.m., with vegetarian lunch",
       "cents": 63800
      },
      {
-      "label": "Member tuition with morning care and afternoon care and vegetarian lunch",
+      "label": "Member tuition, 8 a.m.–6 p.m., with vegetarian lunch",
       "cents": 69800
      }
     ]
@@ -86517,19 +86481,19 @@
     "stem"
    ],
    "url": "https://www.ultracamp.com/info/upcomingsessions.aspx?campcode=&idCamp=80&lang=en-Us",
-   "urlIndex": 19,
-   "checked": "2026-11-30",
+   "urlIndex": 22,
+   "checked": "2026-12-01",
    "src": {
     "name": [
-     19,
+     22,
      "2026-11-24"
     ],
     "operator": [
-     19,
+     22,
      "2026-11-24"
     ],
     "kind": [
-     19,
+     22,
      "2026-11-24"
     ],
     "address": [
@@ -86541,31 +86505,31 @@
      "2026-11-28"
     ],
     "season": [
-     19,
+     22,
      "2026-11-28"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
      657,
-     "2026-11-30"
+     "2026-12-01"
     ],
     "registration": [
-     19,
+     22,
      "2026-11-26"
     ],
     "financialAid": [
-     19,
+     22,
      "2026-11-24"
     ],
     "topics": [
-     19,
+     22,
      "2026-11-24"
     ],
     "url": [
-     19,
+     22,
      "2026-11-28"
     ]
    }
@@ -89833,7 +89797,7 @@
      "2026-11-24"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -90321,7 +90285,7 @@
      "2026-11-26"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-26"
     ],
     "financialAid": [
@@ -90421,7 +90385,7 @@
      "2026-11-26"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-26"
     ],
     "financialAid": [
@@ -93084,7 +93048,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-26"
     ],
     "financialAid": [
@@ -93330,7 +93294,7 @@
      "2026-11-26"
     ],
     "address": [
-     21,
+     20,
      "2026-11-26"
     ],
     "ages": [
@@ -93350,7 +93314,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-26"
     ],
     "financialAid": [
@@ -100208,7 +100172,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -100330,19 +100294,19 @@
     "stem"
    ],
    "url": "https://www.ultracamp.com/info/upcomingsessions.aspx?campcode=&idCamp=80&lang=en-Us",
-   "urlIndex": 19,
+   "urlIndex": 22,
    "checked": "2026-11-30",
    "src": {
     "name": [
-     19,
+     22,
      "2026-11-24"
     ],
     "operator": [
-     19,
+     22,
      "2026-11-24"
     ],
     "kind": [
-     19,
+     22,
      "2026-11-24"
     ],
     "address": [
@@ -100354,11 +100318,11 @@
      "2026-11-28"
     ],
     "season": [
-     19,
+     22,
      "2026-11-28"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -100366,19 +100330,19 @@
      "2026-11-30"
     ],
     "registration": [
-     19,
+     22,
      "2026-11-26"
     ],
     "financialAid": [
-     19,
+     22,
      "2026-11-24"
     ],
     "topics": [
-     19,
+     22,
      "2026-11-24"
     ],
     "url": [
-     19,
+     22,
      "2026-11-28"
     ]
    }
@@ -100560,7 +100524,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -101289,7 +101253,7 @@
      "2026-11-24"
     ],
     "address": [
-     21,
+     20,
      "2026-11-24"
     ],
     "ages": [
@@ -101309,7 +101273,7 @@
      "2026-11-24"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -101409,7 +101373,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -101518,7 +101482,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -102501,7 +102465,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-26"
     ],
     "financialAid": [
@@ -103163,7 +103127,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -103280,7 +103244,7 @@
      "2026-11-24"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -103499,7 +103463,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-26"
     ],
     "financialAid": [
@@ -104498,7 +104462,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-26"
     ],
     "financialAid": [
@@ -105278,7 +105242,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -105358,7 +105322,7 @@
      "2026-11-24"
     ],
     "address": [
-     21,
+     20,
      "2026-11-24"
     ],
     "ages": [
@@ -105378,7 +105342,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -106837,7 +106801,7 @@
    "checked": "2026-11-30",
    "src": {
     "name": [
-     19,
+     22,
      "2026-11-24"
     ],
     "operator": [
@@ -106861,7 +106825,7 @@
      "2026-11-28"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -106877,7 +106841,7 @@
      "2026-11-24"
     ],
     "topics": [
-     19,
+     22,
      "2026-11-24"
     ],
     "url": [
@@ -109542,7 +109506,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -110313,7 +110277,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -110516,7 +110480,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -110996,7 +110960,7 @@
      "2026-11-24"
     ],
     "address": [
-     21,
+     20,
      "2026-11-24"
     ],
     "ages": [
@@ -111016,7 +110980,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -111117,7 +111081,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -111225,7 +111189,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -111333,7 +111297,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -111441,7 +111405,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -111551,7 +111515,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -111660,7 +111624,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -111877,7 +111841,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -111965,7 +111929,7 @@
      "2026-11-24"
     ],
     "address": [
-     21,
+     20,
      "2026-11-24"
     ],
     "ages": [
@@ -111985,7 +111949,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -115170,7 +115134,7 @@
    "checked": "2026-11-30",
    "src": {
     "name": [
-     19,
+     22,
      "2026-11-24"
     ],
     "operator": [
@@ -115194,7 +115158,7 @@
      "2026-11-28"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -115210,7 +115174,7 @@
      "2026-11-24"
     ],
     "topics": [
-     19,
+     22,
      "2026-11-24"
     ],
     "url": [
@@ -115545,7 +115509,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -115737,7 +115701,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -119165,7 +119129,7 @@
      "2026-11-26"
     ],
     "address": [
-     21,
+     20,
      "2026-11-26"
     ],
     "ages": [
@@ -119185,7 +119149,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-26"
     ],
     "financialAid": [
@@ -120714,7 +120678,7 @@
     "academic"
    ],
    "url": "https://www.ultracamp.com/info/upcomingsessions.aspx?campcode=&idCamp=80&lang=en-Us",
-   "urlIndex": 19,
+   "urlIndex": 22,
    "checked": "2026-11-30",
    "src": {
     "name": [
@@ -120738,11 +120702,11 @@
      "2026-11-30"
     ],
     "season": [
-     19,
+     22,
      "2026-11-28"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -120750,7 +120714,7 @@
      "2026-11-30"
     ],
     "registration": [
-     19,
+     22,
      "2026-11-26"
     ],
     "financialAid": [
@@ -120762,7 +120726,7 @@
      "2026-11-24"
     ],
     "url": [
-     19,
+     22,
      "2026-11-28"
     ]
    }
@@ -120970,7 +120934,7 @@
     "academic"
    ],
    "url": "https://www.ultracamp.com/info/upcomingsessions.aspx?campcode=&idCamp=80&lang=en-Us",
-   "urlIndex": 19,
+   "urlIndex": 22,
    "checked": "2026-11-30",
    "src": {
     "name": [
@@ -120994,11 +120958,11 @@
      "2026-11-30"
     ],
     "season": [
-     19,
+     22,
      "2026-11-28"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -121006,7 +120970,7 @@
      "2026-11-30"
     ],
     "registration": [
-     19,
+     22,
      "2026-11-26"
     ],
     "financialAid": [
@@ -121018,7 +120982,7 @@
      "2026-11-24"
     ],
     "url": [
-     19,
+     22,
      "2026-11-28"
     ]
    }
@@ -121470,7 +121434,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -121562,7 +121526,7 @@
      "2026-11-24"
     ],
     "address": [
-     21,
+     20,
      "2026-11-24"
     ],
     "ages": [
@@ -121582,7 +121546,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -121666,7 +121630,7 @@
      "2026-11-24"
     ],
     "address": [
-     21,
+     20,
      "2026-11-24"
     ],
     "ages": [
@@ -121686,7 +121650,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -122938,7 +122902,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -123260,7 +123224,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -123675,7 +123639,7 @@
      "2026-11-26"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-26"
     ],
     "financialAid": [
@@ -123787,7 +123751,7 @@
      "2026-11-26"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-26"
     ],
     "financialAid": [
@@ -124774,7 +124738,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -125572,7 +125536,7 @@
     "stem"
    ],
    "url": "https://www.ultracamp.com/info/upcomingsessions.aspx?campcode=&idCamp=80&lang=en-Us",
-   "urlIndex": 19,
+   "urlIndex": 22,
    "checked": "2026-11-30",
    "src": {
     "name": [
@@ -125600,7 +125564,7 @@
      "2026-11-28"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -125608,7 +125572,7 @@
      "2026-11-30"
     ],
     "registration": [
-     19,
+     22,
      "2026-11-24"
     ],
     "financialAid": [
@@ -125620,7 +125584,7 @@
      "2026-11-28"
     ],
     "url": [
-     19,
+     22,
      "2026-11-28"
     ]
    }
@@ -125765,15 +125729,15 @@
       "cents": 41900
      },
      {
-      "label": "Tuition with morning care from 8 a.m.",
+      "label": "Tuition with morning care, 8 a.m.–4 p.m.",
       "cents": 46800
      },
      {
-      "label": "Tuition with afternoon care until 6 p.m.",
+      "label": "Tuition with afternoon care, 9 a.m.–6 p.m.",
       "cents": 49400
      },
      {
-      "label": "Tuition with morning and afternoon care",
+      "label": "Tuition with morning and afternoon care, 8 a.m.–6 p.m.",
       "cents": 54300
      }
     ]
@@ -125788,7 +125752,7 @@
    ],
    "url": "https://www.ultracamp.com/info/sessionDetail.aspx?idCamp=80&idSession=612454&campCode=",
    "urlIndex": 839,
-   "checked": "2026-11-30",
+   "checked": "2026-12-01",
    "src": {
     "name": [
      839,
@@ -125808,23 +125772,23 @@
     ],
     "ages": [
      839,
-     "2026-11-23"
+     "2026-12-01"
     ],
     "season": [
      839,
      "2026-11-23"
     ],
     "dates": [
-     19,
-     "2026-11-30"
+     839,
+     "2026-12-01"
     ],
     "price": [
      839,
-     "2026-11-27"
+     "2026-12-01"
     ],
     "registration": [
      839,
-     "2026-11-23"
+     "2026-12-01"
     ],
     "financialAid": [
      17,
@@ -127310,7 +127274,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -127463,15 +127427,15 @@
       "cents": 41900
      },
      {
-      "label": "Tuition with morning care from 8 a.m.",
+      "label": "Tuition with morning care, 8 a.m.–4 p.m.",
       "cents": 46800
      },
      {
-      "label": "Tuition with afternoon care until 6 p.m.",
+      "label": "Tuition with afternoon care, 9 a.m.–6 p.m.",
       "cents": 49400
      },
      {
-      "label": "Tuition with morning and afternoon care",
+      "label": "Tuition with morning and afternoon care, 8 a.m.–6 p.m.",
       "cents": 54300
      }
     ]
@@ -127487,7 +127451,7 @@
    ],
    "url": "https://www.ultracamp.com/info/sessionDetail.aspx?idCamp=80&idSession=612439&campCode=",
    "urlIndex": 844,
-   "checked": "2026-11-30",
+   "checked": "2026-12-01",
    "src": {
     "name": [
      844,
@@ -127507,23 +127471,23 @@
     ],
     "ages": [
      844,
-     "2026-11-23"
+     "2026-12-01"
     ],
     "season": [
      844,
      "2026-11-23"
     ],
     "dates": [
-     19,
-     "2026-11-30"
+     844,
+     "2026-12-01"
     ],
     "price": [
      844,
-     "2026-11-27"
+     "2026-12-01"
     ],
     "registration": [
      844,
-     "2026-11-23"
+     "2026-12-01"
     ],
     "financialAid": [
      17,
@@ -129661,7 +129625,7 @@
     "stem"
    ],
    "url": "https://www.ultracamp.com/info/upcomingsessions.aspx?campcode=&idCamp=80&lang=en-Us",
-   "urlIndex": 19,
+   "urlIndex": 22,
    "checked": "2026-11-30",
    "src": {
     "name": [
@@ -129689,7 +129653,7 @@
      "2026-11-28"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -129697,7 +129661,7 @@
      "2026-11-30"
     ],
     "registration": [
-     19,
+     22,
      "2026-11-24"
     ],
     "financialAid": [
@@ -129709,7 +129673,7 @@
      "2026-11-28"
     ],
     "url": [
-     19,
+     22,
      "2026-11-28"
     ]
    }
@@ -129798,7 +129762,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -129887,7 +129851,7 @@
      "2026-11-26"
     ],
     "address": [
-     21,
+     20,
      "2026-11-26"
     ],
     "ages": [
@@ -129907,7 +129871,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-26"
     ],
     "financialAid": [
@@ -130008,7 +129972,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -130674,7 +130638,7 @@
      "2026-11-24"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -133372,7 +133336,7 @@
      "2026-11-28"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-28"
     ],
     "financialAid": [
@@ -134036,7 +134000,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-28"
     ],
     "financialAid": [
@@ -134388,7 +134352,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -134496,7 +134460,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -135608,7 +135572,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -138004,7 +137968,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -138108,7 +138072,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-28"
     ],
     "financialAid": [
@@ -138520,7 +138484,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-28"
     ],
     "financialAid": [
@@ -140423,7 +140387,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -142674,7 +142638,7 @@
      "2026-11-24"
     ],
     "address": [
-     21,
+     20,
      "2026-11-24"
     ],
     "ages": [
@@ -142694,7 +142658,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -142794,7 +142758,7 @@
      "2026-11-24"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -143833,7 +143797,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -143941,7 +143905,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -144049,7 +144013,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -144159,7 +144123,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -144218,15 +144182,15 @@
       "cents": 41900
      },
      {
-      "label": "Tuition with morning care from 8 a.m.",
+      "label": "Tuition with morning care, 8 a.m.–4 p.m.",
       "cents": 46800
      },
      {
-      "label": "Tuition with afternoon care until 6 p.m.",
+      "label": "Tuition with afternoon care, 9 a.m.–6 p.m.",
       "cents": 49400
      },
      {
-      "label": "Tuition with morning and afternoon care",
+      "label": "Tuition with morning and afternoon care, 8 a.m.–6 p.m.",
       "cents": 54300
      }
     ]
@@ -144242,7 +144206,7 @@
    ],
    "url": "https://www.ultracamp.com/info/sessionDetail.aspx?idCamp=80&idSession=612453&campCode=",
    "urlIndex": 915,
-   "checked": "2026-11-30",
+   "checked": "2026-12-01",
    "src": {
     "name": [
      915,
@@ -144262,23 +144226,23 @@
     ],
     "ages": [
      915,
-     "2026-11-23"
+     "2026-12-01"
     ],
     "season": [
      915,
      "2026-11-23"
     ],
     "dates": [
-     19,
-     "2026-11-30"
+     915,
+     "2026-12-01"
     ],
     "price": [
      915,
-     "2026-11-27"
+     "2026-12-01"
     ],
     "registration": [
      915,
-     "2026-11-23"
+     "2026-12-01"
     ],
     "financialAid": [
      17,
@@ -144377,7 +144341,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -144486,7 +144450,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -144595,7 +144559,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -144704,7 +144668,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -144812,7 +144776,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -145209,15 +145173,15 @@
       "cents": 41900
      },
      {
-      "label": "Tuition with morning care from 8 a.m.",
+      "label": "Tuition with morning care, 8 a.m.–4 p.m.",
       "cents": 46800
      },
      {
-      "label": "Tuition with afternoon care until 6 p.m.",
+      "label": "Tuition with afternoon care, 9 a.m.–6 p.m.",
       "cents": 49400
      },
      {
-      "label": "Tuition with morning and afternoon care",
+      "label": "Tuition with morning and afternoon care, 8 a.m.–6 p.m.",
       "cents": 54300
      }
     ]
@@ -145231,7 +145195,7 @@
    ],
    "url": "https://www.ultracamp.com/info/sessionDetail.aspx?idCamp=80&idSession=612443&campCode=",
    "urlIndex": 921,
-   "checked": "2026-11-30",
+   "checked": "2026-12-01",
    "src": {
     "name": [
      921,
@@ -145251,23 +145215,23 @@
     ],
     "ages": [
      921,
-     "2026-11-23"
+     "2026-12-01"
     ],
     "season": [
      921,
      "2026-11-23"
     ],
     "dates": [
-     19,
-     "2026-11-30"
+     921,
+     "2026-12-01"
     ],
     "price": [
      921,
-     "2026-11-27"
+     "2026-12-01"
     ],
     "registration": [
      921,
-     "2026-11-23"
+     "2026-12-01"
     ],
     "financialAid": [
      17,
@@ -145472,7 +145436,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -145606,19 +145570,19 @@
     "stem"
    ],
    "url": "https://www.ultracamp.com/info/upcomingsessions.aspx?campcode=&idCamp=80&lang=en-Us",
-   "urlIndex": 19,
+   "urlIndex": 22,
    "checked": "2026-11-30",
    "src": {
     "name": [
-     19,
+     22,
      "2026-11-24"
     ],
     "operator": [
-     19,
+     22,
      "2026-11-24"
     ],
     "kind": [
-     19,
+     22,
      "2026-11-24"
     ],
     "address": [
@@ -145630,11 +145594,11 @@
      "2026-11-28"
     ],
     "season": [
-     19,
+     22,
      "2026-11-28"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -145642,19 +145606,19 @@
      "2026-11-30"
     ],
     "registration": [
-     19,
+     22,
      "2026-11-26"
     ],
     "financialAid": [
-     19,
+     22,
      "2026-11-24"
     ],
     "topics": [
-     19,
+     22,
      "2026-11-24"
     ],
     "url": [
-     19,
+     22,
      "2026-11-28"
     ]
    }
@@ -145791,11 +145755,11 @@
       "cents": 46900
      },
      {
-      "label": "Non-member tuition with morning care",
+      "label": "Non-member tuition, 8 a.m.–3 p.m.",
       "cents": 53900
      },
      {
-      "label": "Non-member tuition with afternoon care",
+      "label": "Non-member tuition, 9:30 a.m.–6 p.m.",
       "cents": 57800
      },
      {
@@ -145803,27 +145767,27 @@
       "cents": 54900
      },
      {
-      "label": "Non-member tuition with morning care and afternoon care",
+      "label": "Non-member tuition, 8 a.m.–6 p.m.",
       "cents": 63800
      },
      {
-      "label": "Non-member tuition with morning care and vegetarian lunch",
+      "label": "Non-member tuition, 8 a.m.–3 p.m., with vegetarian lunch",
       "cents": 60900
      },
      {
-      "label": "Non-member tuition with afternoon care and vegetarian lunch",
+      "label": "Non-member tuition, 9:30 a.m.–6 p.m., with vegetarian lunch",
       "cents": 64800
      },
      {
-      "label": "Non-member tuition with morning care and afternoon care and vegetarian lunch",
+      "label": "Non-member tuition, 8 a.m.–6 p.m., with vegetarian lunch",
       "cents": 70800
      },
      {
-      "label": "Member tuition with morning care",
+      "label": "Member tuition, 8 a.m.–3 p.m.",
       "cents": 52900
      },
      {
-      "label": "Member tuition with afternoon care",
+      "label": "Member tuition, 9:30 a.m.–6 p.m.",
       "cents": 56800
      },
      {
@@ -145831,19 +145795,19 @@
       "cents": 53900
      },
      {
-      "label": "Member tuition with morning care and afternoon care",
+      "label": "Member tuition, 8 a.m.–6 p.m.",
       "cents": 62800
      },
      {
-      "label": "Member tuition with morning care and vegetarian lunch",
+      "label": "Member tuition, 8 a.m.–3 p.m., with vegetarian lunch",
       "cents": 59900
      },
      {
-      "label": "Member tuition with afternoon care and vegetarian lunch",
+      "label": "Member tuition, 9:30 a.m.–6 p.m., with vegetarian lunch",
       "cents": 63800
      },
      {
-      "label": "Member tuition with morning care and afternoon care and vegetarian lunch",
+      "label": "Member tuition, 8 a.m.–6 p.m., with vegetarian lunch",
       "cents": 69800
      }
     ]
@@ -145854,19 +145818,19 @@
     "stem"
    ],
    "url": "https://www.ultracamp.com/info/upcomingsessions.aspx?campcode=&idCamp=80&lang=en-Us",
-   "urlIndex": 19,
-   "checked": "2026-11-30",
+   "urlIndex": 22,
+   "checked": "2026-12-01",
    "src": {
     "name": [
-     19,
+     22,
      "2026-11-24"
     ],
     "operator": [
-     19,
+     22,
      "2026-11-24"
     ],
     "kind": [
-     19,
+     22,
      "2026-11-24"
     ],
     "address": [
@@ -145878,31 +145842,31 @@
      "2026-11-28"
     ],
     "season": [
-     19,
+     22,
      "2026-11-28"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
      925,
-     "2026-11-30"
+     "2026-12-01"
     ],
     "registration": [
-     19,
+     22,
      "2026-11-26"
     ],
     "financialAid": [
-     19,
+     22,
      "2026-11-24"
     ],
     "topics": [
-     19,
+     22,
      "2026-11-24"
     ],
     "url": [
-     19,
+     22,
      "2026-11-28"
     ]
    }
@@ -152097,7 +152061,7 @@
     "unit": "session",
     "rates": [
      {
-      "label": "Tuition (household application fee separate) · 9 a.m.–5 p.m.",
+      "label": "Tuition (household application fee separate) · 9 a.m.–5 p.m. · Tuition due March 22, 2027",
       "cents": 140000
      },
      {
@@ -152129,7 +152093,7 @@
    ],
    "url": "https://www.cestbonmusic.org/summer",
    "urlIndex": 994,
-   "checked": "2026-11-30",
+   "checked": "2026-12-01",
    "src": {
     "name": [
      994,
@@ -152161,7 +152125,7 @@
     ],
     "price": [
      996,
-     "2026-11-30"
+     "2026-12-01"
     ],
     "registration": [
      996,
@@ -158022,7 +157986,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-26"
     ],
     "financialAid": [
@@ -158878,7 +158842,7 @@
      "2026-11-24"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -159077,11 +159041,11 @@
     "sports"
    ],
    "url": "https://www.ultracamp.com/info/upcomingsessions.aspx?campcode=&idCamp=80&lang=en-Us",
-   "urlIndex": 19,
+   "urlIndex": 22,
    "checked": "2026-11-30",
    "src": {
     "name": [
-     19,
+     22,
      "2026-11-23"
     ],
     "operator": [
@@ -159089,7 +159053,7 @@
      "2026-11-23"
     ],
     "kind": [
-     19,
+     22,
      "2026-11-23"
     ],
     "address": [
@@ -159101,11 +159065,11 @@
      "2026-11-28"
     ],
     "season": [
-     19,
+     22,
      "2026-11-28"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -159113,7 +159077,7 @@
      "2026-11-30"
     ],
     "registration": [
-     19,
+     22,
      "2026-11-23"
     ],
     "financialAid": [
@@ -159121,11 +159085,11 @@
      "2026-11-23"
     ],
     "topics": [
-     19,
+     22,
      "2026-11-23"
     ],
     "url": [
-     19,
+     22,
      "2026-11-28"
     ]
    }
@@ -159271,11 +159235,11 @@
     "sports"
    ],
    "url": "https://www.ultracamp.com/info/upcomingsessions.aspx?campcode=&idCamp=80&lang=en-Us",
-   "urlIndex": 19,
+   "urlIndex": 22,
    "checked": "2026-11-30",
    "src": {
     "name": [
-     19,
+     22,
      "2026-11-23"
     ],
     "operator": [
@@ -159283,7 +159247,7 @@
      "2026-11-23"
     ],
     "kind": [
-     19,
+     22,
      "2026-11-23"
     ],
     "address": [
@@ -159295,11 +159259,11 @@
      "2026-11-28"
     ],
     "season": [
-     19,
+     22,
      "2026-11-28"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -159307,7 +159271,7 @@
      "2026-11-30"
     ],
     "registration": [
-     19,
+     22,
      "2026-11-23"
     ],
     "financialAid": [
@@ -159315,11 +159279,11 @@
      "2026-11-23"
     ],
     "topics": [
-     19,
+     22,
      "2026-11-23"
     ],
     "url": [
-     19,
+     22,
      "2026-11-28"
     ]
    }
@@ -159649,11 +159613,11 @@
     "sports"
    ],
    "url": "https://www.ultracamp.com/info/upcomingsessions.aspx?campcode=&idCamp=80&lang=en-Us",
-   "urlIndex": 19,
+   "urlIndex": 22,
    "checked": "2026-11-28",
    "src": {
     "name": [
-     19,
+     22,
      "2026-11-23"
     ],
     "operator": [
@@ -159661,7 +159625,7 @@
      "2026-11-23"
     ],
     "kind": [
-     19,
+     22,
      "2026-11-23"
     ],
     "address": [
@@ -159673,11 +159637,11 @@
      "2026-11-28"
     ],
     "season": [
-     19,
+     22,
      "2026-11-28"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-28"
     ],
     "price": [
@@ -159685,7 +159649,7 @@
      "2026-11-28"
     ],
     "registration": [
-     19,
+     22,
      "2026-11-23"
     ],
     "financialAid": [
@@ -159693,11 +159657,11 @@
      "2026-11-23"
     ],
     "topics": [
-     19,
+     22,
      "2026-11-23"
     ],
     "url": [
-     19,
+     22,
      "2026-11-28"
     ]
    }
@@ -160355,7 +160319,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -160465,7 +160429,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -161636,7 +161600,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -162134,15 +162098,15 @@
       "cents": 41900
      },
      {
-      "label": "Tuition with morning care from 8 a.m.",
+      "label": "Tuition with morning care, 8 a.m.–4 p.m.",
       "cents": 46800
      },
      {
-      "label": "Tuition with afternoon care until 6 p.m.",
+      "label": "Tuition with afternoon care, 9 a.m.–6 p.m.",
       "cents": 49400
      },
      {
-      "label": "Tuition with morning and afternoon care",
+      "label": "Tuition with morning and afternoon care, 8 a.m.–6 p.m.",
       "cents": 54300
      }
     ]
@@ -162158,7 +162122,7 @@
    ],
    "url": "https://www.ultracamp.com/info/sessionDetail.aspx?idCamp=80&idSession=612440&campCode=",
    "urlIndex": 1078,
-   "checked": "2026-11-30",
+   "checked": "2026-12-01",
    "src": {
     "name": [
      1078,
@@ -162178,23 +162142,23 @@
     ],
     "ages": [
      1078,
-     "2026-11-23"
+     "2026-12-01"
     ],
     "season": [
      1078,
      "2026-11-23"
     ],
     "dates": [
-     19,
-     "2026-11-30"
+     1078,
+     "2026-12-01"
     ],
     "price": [
      1078,
-     "2026-11-27"
+     "2026-12-01"
     ],
     "registration": [
      1078,
-     "2026-11-23"
+     "2026-12-01"
     ],
     "financialAid": [
      17,
@@ -162741,7 +162705,7 @@
      "2026-11-23"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -163064,7 +163028,7 @@
      "2026-11-24"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
@@ -163599,15 +163563,15 @@
       "cents": 41900
      },
      {
-      "label": "Tuition with morning care from 8 a.m.",
+      "label": "Tuition with morning care, 8 a.m.–4 p.m.",
       "cents": 46800
      },
      {
-      "label": "Tuition with afternoon care until 6 p.m.",
+      "label": "Tuition with afternoon care, 9 a.m.–6 p.m.",
       "cents": 49400
      },
      {
-      "label": "Tuition with morning and afternoon care",
+      "label": "Tuition with morning and afternoon care, 8 a.m.–6 p.m.",
       "cents": 54300
      }
     ]
@@ -163622,7 +163586,7 @@
    ],
    "url": "https://www.ultracamp.com/info/sessionDetail.aspx?idCamp=80&idSession=612455&campCode=",
    "urlIndex": 1097,
-   "checked": "2026-11-30",
+   "checked": "2026-12-01",
    "src": {
     "name": [
      1097,
@@ -163642,23 +163606,23 @@
     ],
     "ages": [
      1097,
-     "2026-11-23"
+     "2026-12-01"
     ],
     "season": [
      1097,
      "2026-11-23"
     ],
     "dates": [
-     19,
-     "2026-11-30"
+     1097,
+     "2026-12-01"
     ],
     "price": [
      1097,
-     "2026-11-27"
+     "2026-12-01"
     ],
     "registration": [
      1097,
-     "2026-11-23"
+     "2026-12-01"
     ],
     "financialAid": [
      17,
@@ -165558,7 +165522,7 @@
      "2026-11-24"
     ],
     "address": [
-     21,
+     20,
      "2026-11-24"
     ],
     "ages": [
@@ -165578,7 +165542,7 @@
      "2026-11-24"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -165662,7 +165626,7 @@
      "2026-11-24"
     ],
     "address": [
-     21,
+     20,
      "2026-11-24"
     ],
     "ages": [
@@ -165682,7 +165646,7 @@
      "2026-11-24"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -169064,15 +169028,15 @@
       "cents": 41900
      },
      {
-      "label": "Tuition with morning care from 8 a.m.",
+      "label": "Tuition with morning care, 8 a.m.–4 p.m.",
       "cents": 46800
      },
      {
-      "label": "Tuition with afternoon care until 6 p.m.",
+      "label": "Tuition with afternoon care, 9 a.m.–6 p.m.",
       "cents": 49400
      },
      {
-      "label": "Tuition with morning and afternoon care",
+      "label": "Tuition with morning and afternoon care, 8 a.m.–6 p.m.",
       "cents": 54300
      }
     ]
@@ -169087,7 +169051,7 @@
    ],
    "url": "https://www.ultracamp.com/info/sessionDetail.aspx?idCamp=80&idSession=612442&campCode=",
    "urlIndex": 1118,
-   "checked": "2026-11-30",
+   "checked": "2026-12-01",
    "src": {
     "name": [
      1118,
@@ -169107,23 +169071,23 @@
     ],
     "ages": [
      1118,
-     "2026-11-23"
+     "2026-12-01"
     ],
     "season": [
      1118,
      "2026-11-23"
     ],
     "dates": [
-     19,
-     "2026-11-30"
+     1118,
+     "2026-12-01"
     ],
     "price": [
      1118,
-     "2026-11-27"
+     "2026-12-01"
     ],
     "registration": [
      1118,
-     "2026-11-23"
+     "2026-12-01"
     ],
     "financialAid": [
      17,
@@ -169423,7 +169387,7 @@
      "2026-11-26"
     ],
     "address": [
-     21,
+     20,
      "2026-11-26"
     ],
     "ages": [
@@ -169443,7 +169407,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-26"
     ],
     "financialAid": [
@@ -172010,7 +171974,7 @@
      "2026-11-24"
     ],
     "address": [
-     21,
+     20,
      "2026-11-24"
     ],
     "ages": [
@@ -172030,7 +171994,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -172306,11 +172270,11 @@
       "cents": 41900
      },
      {
-      "label": "Non-member tuition with morning care",
+      "label": "Non-member tuition, 8 a.m.–3 p.m.",
       "cents": 48900
      },
      {
-      "label": "Non-member tuition with afternoon care",
+      "label": "Non-member tuition, 9:30 a.m.–6 p.m.",
       "cents": 52800
      },
      {
@@ -172318,27 +172282,27 @@
       "cents": 49900
      },
      {
-      "label": "Non-member tuition with morning care and afternoon care",
+      "label": "Non-member tuition, 8 a.m.–6 p.m.",
       "cents": 58800
      },
      {
-      "label": "Non-member tuition with morning care and vegetarian lunch",
+      "label": "Non-member tuition, 8 a.m.–3 p.m., with vegetarian lunch",
       "cents": 55900
      },
      {
-      "label": "Non-member tuition with afternoon care and vegetarian lunch",
+      "label": "Non-member tuition, 9:30 a.m.–6 p.m., with vegetarian lunch",
       "cents": 59800
      },
      {
-      "label": "Non-member tuition with morning care and afternoon care and vegetarian lunch",
+      "label": "Non-member tuition, 8 a.m.–6 p.m., with vegetarian lunch",
       "cents": 65800
      },
      {
-      "label": "Member tuition with morning care",
+      "label": "Member tuition, 8 a.m.–3 p.m.",
       "cents": 47900
      },
      {
-      "label": "Member tuition with afternoon care",
+      "label": "Member tuition, 9:30 a.m.–6 p.m.",
       "cents": 51800
      },
      {
@@ -172346,19 +172310,19 @@
       "cents": 48900
      },
      {
-      "label": "Member tuition with morning care and afternoon care",
+      "label": "Member tuition, 8 a.m.–6 p.m.",
       "cents": 57800
      },
      {
-      "label": "Member tuition with morning care and vegetarian lunch",
+      "label": "Member tuition, 8 a.m.–3 p.m., with vegetarian lunch",
       "cents": 54900
      },
      {
-      "label": "Member tuition with afternoon care and vegetarian lunch",
+      "label": "Member tuition, 9:30 a.m.–6 p.m., with vegetarian lunch",
       "cents": 58800
      },
      {
-      "label": "Member tuition with morning care and afternoon care and vegetarian lunch",
+      "label": "Member tuition, 8 a.m.–6 p.m., with vegetarian lunch",
       "cents": 64800
      }
     ]
@@ -172369,11 +172333,11 @@
     "arts"
    ],
    "url": "https://www.ultracamp.com/info/upcomingsessions.aspx?campcode=&idCamp=80&lang=en-Us",
-   "urlIndex": 19,
-   "checked": "2026-11-30",
+   "urlIndex": 22,
+   "checked": "2026-12-01",
    "src": {
     "name": [
-     19,
+     22,
      "2026-11-24"
     ],
     "operator": [
@@ -172393,19 +172357,19 @@
      "2026-11-28"
     ],
     "season": [
-     19,
+     22,
      "2026-11-28"
     ],
     "dates": [
-     19,
+     22,
      "2026-11-30"
     ],
     "price": [
      1122,
-     "2026-11-30"
+     "2026-12-01"
     ],
     "registration": [
-     19,
+     22,
      "2026-11-26"
     ],
     "financialAid": [
@@ -172413,11 +172377,11 @@
      "2026-11-24"
     ],
     "topics": [
-     19,
+     22,
      "2026-11-24"
     ],
     "url": [
-     19,
+     22,
      "2026-11-28"
     ]
    }
@@ -175163,7 +175127,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -175287,7 +175251,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -175411,7 +175375,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -176234,15 +176198,15 @@
       "cents": 41900
      },
      {
-      "label": "Tuition with morning care from 8 a.m.",
+      "label": "Tuition with morning care, 8 a.m.–4 p.m.",
       "cents": 46800
      },
      {
-      "label": "Tuition with afternoon care until 6 p.m.",
+      "label": "Tuition with afternoon care, 9 a.m.–6 p.m.",
       "cents": 49400
      },
      {
-      "label": "Tuition with morning and afternoon care",
+      "label": "Tuition with morning and afternoon care, 8 a.m.–6 p.m.",
       "cents": 54300
      }
     ]
@@ -176257,7 +176221,7 @@
    ],
    "url": "https://www.ultracamp.com/info/sessionDetail.aspx?idCamp=80&idSession=612447&campCode=",
    "urlIndex": 1126,
-   "checked": "2026-11-30",
+   "checked": "2026-12-01",
    "src": {
     "name": [
      1126,
@@ -176277,23 +176241,23 @@
     ],
     "ages": [
      1126,
-     "2026-11-23"
+     "2026-12-01"
     ],
     "season": [
      1126,
      "2026-11-23"
     ],
     "dates": [
-     19,
-     "2026-11-30"
+     1126,
+     "2026-12-01"
     ],
     "price": [
      1126,
-     "2026-11-27"
+     "2026-12-01"
     ],
     "registration": [
      1126,
-     "2026-11-23"
+     "2026-12-01"
     ],
     "financialAid": [
      17,
@@ -176467,7 +176431,7 @@
    ],
    "url": "https://greatbookssummer.com/campus/california/",
    "urlIndex": 406,
-   "checked": "2026-11-30",
+   "checked": "2026-12-01",
    "src": {
     "name": [
      406,
@@ -176507,7 +176471,7 @@
     ],
     "financialAid": [
      408,
-     "2026-11-27"
+     "2026-12-01"
     ],
     "topics": [
      406,
@@ -176566,7 +176530,7 @@
    ],
    "url": "https://greatbookssummer.com/campus/california/",
    "urlIndex": 406,
-   "checked": "2026-11-27",
+   "checked": "2026-12-01",
    "src": {
     "name": [
      406,
@@ -176606,7 +176570,7 @@
     ],
     "financialAid": [
      408,
-     "2026-11-27"
+     "2026-12-01"
     ],
     "topics": [
      406,
@@ -177644,7 +177608,7 @@
      "2026-11-24"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-24"
     ],
     "financialAid": [
@@ -179415,15 +179379,15 @@
       "cents": 41900
      },
      {
-      "label": "Tuition with morning care from 8 a.m.",
+      "label": "Tuition with morning care, 8 a.m.–4 p.m.",
       "cents": 46800
      },
      {
-      "label": "Tuition with afternoon care until 6 p.m.",
+      "label": "Tuition with afternoon care, 9 a.m.–6 p.m.",
       "cents": 49400
      },
      {
-      "label": "Tuition with morning and afternoon care",
+      "label": "Tuition with morning and afternoon care, 8 a.m.–6 p.m.",
       "cents": 54300
      }
     ]
@@ -179438,7 +179402,7 @@
    ],
    "url": "https://www.ultracamp.com/info/sessionDetail.aspx?idCamp=80&idSession=612449&campCode=",
    "urlIndex": 1138,
-   "checked": "2026-11-30",
+   "checked": "2026-12-01",
    "src": {
     "name": [
      1138,
@@ -179458,23 +179422,23 @@
     ],
     "ages": [
      1138,
-     "2026-11-23"
+     "2026-12-01"
     ],
     "season": [
      1138,
      "2026-11-23"
     ],
     "dates": [
-     19,
-     "2026-11-30"
+     1138,
+     "2026-12-01"
     ],
     "price": [
      1138,
-     "2026-11-27"
+     "2026-12-01"
     ],
     "registration": [
      1138,
-     "2026-11-23"
+     "2026-12-01"
     ],
     "financialAid": [
      17,
@@ -179585,7 +179549,7 @@
      "2026-11-29"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-26"
     ],
     "financialAid": [
@@ -183255,7 +183219,7 @@
      "2026-11-28"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-28"
     ],
     "financialAid": [
@@ -183479,7 +183443,7 @@
      "2026-11-28"
     ],
     "registration": [
-     22,
+     21,
      "2026-11-28"
     ],
     "financialAid": [
