@@ -40,7 +40,7 @@ test("newsletter ingestion preserves the verified family filters, fees and publi
   }
 });
 
-test("the youth party retains grade, residency and membership eligibility without inventing a fee", async () => {
+test("the youth party retains grade, residency and membership eligibility with verified free admission", async () => {
   const source = fixture.published.find(event => event.title.includes("Grinch Night"));
   const [event] = [structuredClone(source)];
   await resolveEventBlurbs([event], { enabled: false });
@@ -48,7 +48,7 @@ test("the youth party retains grade, residency and membership eligibility withou
   assert.equal(event.kidFriendly, true);
   assert.match(event.attendanceNote, /Mountain View and Los Altos students in grades 6–12/);
   assert.match(event.attendanceNote, /membership is required for activity registration/);
-  assert.equal(event.cost, null, "general free membership does not establish this activity's fee");
+  assert.equal(event.cost, "free", "Mountain View's dated ActiveNet activity page lists free admission");
   assert.equal(event.registration, undefined, "the newsletter's Register link does not establish a mandatory gate");
 });
 

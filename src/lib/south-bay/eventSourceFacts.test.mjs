@@ -73,6 +73,41 @@ test("the biomimicry workshop shows optional signup and omits an exact finish", 
   }
 });
 
+test("the December 3 Pruneyard listing discloses the conflicting hours", () => {
+  const listing = {
+    id: "inbound-b9c8d2ebffd2891c", date: "2026-12-03", time: "5:30 PM", endTime: "7:30 PM",
+    description: "Tree lighting near Pete's Coffee.", url: "",
+  };
+  const reviewed = applyVerifiedEventFacts(listing);
+  assert.equal(reviewed.endTime, null);
+  assert.equal(reviewed.url, "https://campbelltoyprogram.com/");
+  assert.equal(reviewed.description, "Tree lighting near Peet's Coffee.");
+  assert.equal(requiresAttendanceConfirmation(reviewed), true);
+  assert.match(reviewed.attendanceNote, /5:30–7:30 PM.*6–8 PM/);
+  assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+  const nextDay = { ...listing, date: "2026-12-04" };
+  assert.deepEqual(applyVerifiedEventFacts(nextDay), nextDay);
+});
+
+test("the View Teen Center fixes the booked hours and keeps the parent exception", () => {
+  const activityUrl = (id) => "https://anc.apm.activecommunities.com/mountainviewrecreation/activity/search/detail/" + id + "?onlineSiteId=0&from_original_cui=true";
+  const takeover = { date: "2027-01-22", url: activityUrl("19728"), time: "7:00 PM", endTime: "9:00 PM", category: "music" };
+  const workshop = { date: "2027-01-21", url: activityUrl("19730"), time: "4:30 PM", endTime: "5:30 PM", audienceAge: "all" };
+  const movie = { id: "inbound-b5379a27a4613436", date: "2026-12-05", audienceAge: "all" };
+  const memberNote = "For Mountain View and Los Altos students in grades 6–12 with a View Teen Center membership.";
+  assert.deepEqual(applyVerifiedEventFacts(takeover), {
+    ...takeover, time: "6:00 PM", endTime: "8:00 PM", category: "community", cost: "free",
+    audienceAge: "kids", kidFriendly: true, attendanceNote: memberNote,
+  });
+  assert.deepEqual(applyVerifiedEventFacts(workshop), {
+    ...workshop, time: "5:30 PM", endTime: "6:30 PM", cost: "free",
+    attendanceNote: memberNote + " Parents are welcome.",
+  });
+  assert.deepEqual(applyVerifiedEventFacts(movie), {
+    ...movie, audienceAge: "kids", kidFriendly: true, attendanceNote: memberNote,
+  });
+});
+
 test("Cambrian's December 1 coding class retains its online cutoff and walk-in instructions", () => {
   const listing = {
     date: "2026-12-01",

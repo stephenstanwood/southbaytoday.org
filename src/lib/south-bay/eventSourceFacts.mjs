@@ -229,13 +229,53 @@ const CORRECTIONS = [
     },
     appendAttendanceNote: "Ages 12 and up. Pick up your wristband and tour program at the Adobe from " + checkIn + ".",
   })),
-  // Peet's official store page confirms the spelling and shopping center address.
+  // The November 30 Campbell Chamber newsletter gives 5:30–7:30 PM.
+  // The December 3 listing from the toy drive gives 6–8 PM.
+  // https://campbelltoyprogram.com/
   // https://www.peets.com/pages/store/campbell-pruneyard
   {
     date: "2026-12-03",
     id: "inbound-b9c8d2ebffd2891c",
-    facts: { address: "1875 S Bascom Ave, Campbell, CA 95008" },
+    facts: event => ({
+      address: "1875 S Bascom Ave, Campbell, CA 95008",
+      url: event.url || "https://campbelltoyprogram.com/",
+      endTime: null,
+      attendanceStatus: "needs-confirmation",
+    }),
+    appendAttendanceNote: "The Campbell Chamber lists 5:30–7:30 PM. The Campbell Community Toy Program lists 6–8 PM. Confirm the hours with The Pruneyard before going.",
     copyReplacements: [[/Pete's Coffee/g, "Peet's Coffee"]],
+  },
+  // The city's November 30 Teen Center newsletter lists these three
+  // activities. The facility requires membership for drop-in access.
+  // https://www.mountainview.gov/our-city/departments/community-services/recreation/youth-teens/teen-programs/the-view-teen-center
+  ...[
+    ["2026-12-05", "inbound-b5379a27a4613436"],
+    ["2026-12-19", "inbound-b2081034c50867a9"],
+    ["2026-12-21", "inbound-61588cdf2938461a"],
+  ].map(([date, id]) => ({
+    date, id,
+    facts: { audienceAge: "kids", kidFriendly: true },
+    appendAttendanceNote: "For Mountain View and Los Altos students in grades 6–12 with a View Teen Center membership.",
+  })),
+  // Mountain View's ActiveNet activity pages confirm free admission and
+  // membership. The Teen Takeover page gives 6–8 PM and describes team games.
+  ...[
+    ["2026-12-10", "19456", {}],
+    ["2027-01-14", "19696", {}],
+    ["2027-01-22", "19728", { time: "6:00 PM", endTime: "8:00 PM", category: "community" }],
+  ].map(([date, activityId, details]) => ({
+    date,
+    url: "https://anc.apm.activecommunities.com/mountainviewrecreation/activity/search/detail/" + activityId + "?onlineSiteId=0&from_original_cui=true",
+    facts: { cost: "free", audienceAge: "kids", kidFriendly: true, ...details },
+    appendAttendanceNote: "For Mountain View and Los Altos students in grades 6–12 with a View Teen Center membership.",
+  })),
+  // The city's exact workshop page gives 5:30–6:30 PM and welcomes parents
+  // to this FLEX College Prep session.
+  {
+    date: "2027-01-21",
+    url: "https://anc.apm.activecommunities.com/mountainviewrecreation/activity/search/detail/19730?onlineSiteId=0&from_original_cui=true",
+    facts: { time: "5:30 PM", endTime: "6:30 PM", cost: "free" },
+    appendAttendanceNote: "For Mountain View and Los Altos students in grades 6–12 with a View Teen Center membership. Parents are welcome.",
   },
   // The library closes advance registration separately from its walk-in
   // option. Keep the provider's registration state and show both to readers.
@@ -4046,7 +4086,7 @@ const CORRECTIONS = [
     date: "2026-12-18",
     url: "https://anc.apm.activecommunities.com/mountainviewrecreation/activity/search/detail/19453?onlineSiteId=0&from_original_cui=true",
     facts: {
-      audienceAge: "kids", kidFriendly: true,
+      cost: "free", audienceAge: "kids", kidFriendly: true,
       attendanceNote: "For Mountain View and Los Altos students in grades 6–12. A View Teen Center membership is required for activity registration.",
     },
   },
