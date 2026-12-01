@@ -313,6 +313,23 @@ alone would miss that ordering regression.
   organizer, leave the others intact, and let the ordinary refresh maintain
   their retired URLs. Newsletter intake and independent organizers remain
   separate source channels; the old source-health row is historical.
+- The Town of Los Gatos iCal adapter was retired on 2026-12-01 after a fresh
+  robots review. A normal request to `https://www.losgatosca.gov/robots.txt`
+  returned HTTP 200. Its `User-agent: *` group has disallowed
+  `/common/modules/icalendar/` since a block "added 2026-10-20 by
+  Add-RobotsRules", and its group for ClaudeBot, GPTBot and other named AI
+  crawlers also excludes `/calendar.aspx` and `/Calendar.aspx`. The adapter had
+  kept requesting `/common/modules/iCalendar/iCalendar.aspx?catID=16`. Don't
+  rely on that mixed casing to escape the exclusion, and don't substitute
+  another export, host, header or browser. The calendar wasn't requested
+  during the review. `catID=16` was the Town's special-events category (Fourth
+  of July, Music in the Park, Oktoberfest, Art & Wine, St. Mary's fair). It
+  published 7 rows in mid-August, its last row was October 4, and it reported
+  `empty` from about October 10. That empty is not evidence of a quiet season.
+  Town events still reach us through the City Newsletter intake. Music in the
+  Park reads an ordinary Town page, `/350/Music-in-the-Park`, which robots
+  allows. Verified one-offs such as the Children's Holiday Parade go through
+  `fetchMiscHardcodedEvents` with their organizer's evidence.
 - VBO's Pear Theatre, Sunnyvale Community Players and Hammer Theatre adapters
   were retired on 2026-10-24. A normal request to
   `https://plugin.vbotickets.com/robots.txt` returned HTTP 200 with
@@ -575,6 +592,45 @@ City Newsletter coverage provide the published clocks for Menorahs & Miracles
 and El Día de los Tres Reyes Magos. Noon Year's Eve remains covered by
 City Newsletter. The scoped Mini detail probe received HTTP 403 from the
 Menorahs & Miracles link. The importer reads the calendar cards alone.
+
+## December 1: family-outing coverage gaps
+
+A family outing search for Saturday, December 5 found three verified
+kid-friendly events SBT didn't list. None of them was parser drift.
+
+- **Environmental Volunteers** ("Holiday Hikes & Hands-on Fun", EcoCenter,
+  Palo Alto Baylands) was never in scope. `fetchEventbriteEvents` is still
+  unregistered because Eventbrite removed `/v3/events/search/`, and SC County
+  Fire was the only Eventbrite organizer page SBT read. The new
+  `fetchEnvironmentalVolunteersEvents` reads Environmental Volunteers'
+  organizer page the same way. robots.txt allows `/o/` and `/e/` for every
+  user agent and names no AI crawlers. The organizer list's `end_time` only
+  repeats the start, and it has no summary, so the adapter also reads each
+  event page's `__NEXT_DATA__` for the summary, end time and age rule. A series
+  page (the Saturday walks) spans the whole run, so a series takes its date
+  and clock from the organizer list and publishes no end time. If an event
+  page can't be read, the organizer's facts still publish with a generic
+  description. The listing's walk times for December 5 are a verified
+  correction in `eventSourceFacts.mjs`.
+- **The Los Gatos Children's Christmas/Holidays Parade** (December 5, 11 AM)
+  would have come from the Town calendar, which is now retired (see above).
+  It is a `fetchMiscHardcodedEvents` row backed by LGS Recreation's parade
+  page, 2026 FAQ and street-closure letter.
+- **Roaring Camp's Holiday Lights Train** (December 5–6 and 12–23, departing
+  5:00 and 6:30 PM from the Santa Cruz Beach Boardwalk) is in
+  `fetchSantaCruzPicks`, sourced from `roaringcamp.com/holiday-lights`. Its
+  Holiday Tree Walk is not. Neither its event page nor the steam-train page
+  gives departure times; both link to FareHarbor's booking calendar, and
+  `fareharbor.com/robots.txt` disallows `/embeds/book/` for every user agent.
+  A one-day event needs a verified clock, so the Tree Walk waits until Roaring
+  Camp publishes its times somewhere readable. The expired spring and summer
+  Roaring Camp rows were removed from that list at the same time.
+
+`fetchLgChamberEvents` was removed the same day. It was a hand-made list of
+April–October 2026 mixers. It reported `empty` on every run after its last row
+on October 1, which looks the same in source health as an adapter that broke. Chamber
+coverage would need an adapter for its ChamberMaster calendar, which robots
+allows apart from `/events/search`.
 
 ## The Tech Interactive's IMAX listings
 
