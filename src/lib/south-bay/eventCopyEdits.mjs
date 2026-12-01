@@ -84,6 +84,12 @@ const SJPL_ALMADEN_TECH_LIST = "Learning to use Libby from OverDrive to read ebo
   "Using Discover & Go to reserve free or reduced tickets to local museums and attractions; " +
   "Navigating the SJPL website; Checking out a 7-day pass to access Great Courses from Libby; " +
   "Using the library's pay-to-print system; Walking you through a Digital Skills Building Pathways lesson; And much more!";
+const SJPL_ALMADEN_TECH_LIST_VARIANT = SJPL_ALMADEN_TECH_LIST
+  .replace("free or reduced tickets", "free or reduced-price tickets")
+  .replace(
+    "; Walking you through a Digital Skills Building Pathways lesson; And much more!",
+    " and working through a Digital Skills Building Pathways lesson, among other topics.",
+  );
 const SJPL_ALMADEN_TECH_COPY = "Get help using Libby from OverDrive to read ebooks and listen to audiobooks, finding ebooks from Enki, " +
   "reading the New York Times and the San Jose Mercury News online, or accessing and searching Consumer Reports. " +
   "You can also get help learning a language with Mango, connecting to Wi-Fi or a hotspot, or using Discover & Go " +
@@ -976,6 +982,10 @@ const EDITS = {
       ["building with LEGO Bricks!", "building with LEGO bricks!"],
       ["This event is recommended for children 5 and older.", "This event is recommended for children ages 5 and older."],
       ["Hong Kong style Mahjong", "Hong Kong-style Mahjong"],
+      [
+        "Registration required. Drop-ins welcome depending on space.",
+        "Registration is required. Drop-ins are welcome if space is available.",
+      ],
       [/(by the City of San Jos[eé]) no cost to them\b/g, "$1 at no cost to them"],
       ["we meet in-person", "we meet in person"],
       ["No Registration required.", "No registration required."],
@@ -1352,6 +1362,11 @@ const EDITS = {
       ],
       ["After, we'll take what we've learned to create art of our own!", "Then we'll use what we've learned to make art of our own."],
       ...SJPL_TECH_APPOINTMENT_EDITS,
+      [
+        SJPL_ALMADEN_TECH_INTRO + " an appointment for assistance with: " +
+          SJPL_ALMADEN_TECH_LIST_VARIANT + " Appointments are required.",
+        "The Almaden Branch offers one-on-one tech help by appointment. " + SJPL_ALMADEN_TECH_COPY,
+      ],
       [
         /^(The Almaden Branch offers one-on-one tech help by appointment\.(?: .*?\.)?) (?:Appointments are required|By appointment only)\.(?= |$)/g,
         "$1",

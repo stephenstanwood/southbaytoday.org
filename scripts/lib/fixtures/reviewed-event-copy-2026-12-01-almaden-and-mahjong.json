@@ -1,0 +1,42 @@
+{
+  "reviewedAt": "2026-12-01T08:41:39.295Z",
+  "baseRevision": "34b50da4a19e8283bb11dcbc2d5f41bcea433564",
+  "priorPhraseEdits": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Registration required. Drop-ins welcome depending on space.",
+      "after": "Registration is required. Drop-ins are welcome if space is available."
+    }
+  ],
+  "cases": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Do you have questions or need assistance with technology? At the Almaden Branch, you can make an appointment for assistance with: Learning to use Libby from OverDrive to read ebooks and listen to e-audiobooks; Finding e-books from Enki; Accessing the New York Times and/or the San Jose Mercury News online; Accessing and searching Consumer Reports; Learning a new language with Mango; Connecting to Wi-Fi/hotspots; Using Discover & Go to reserve free or reduced-price tickets to local museums and attractions; Navigating the SJPL website; Checking out a 7-day pass to access Great Courses from Libby; Using the library's pay-to-print system and working through a Digital Skills Building Pathways lesson, among other topics. Appointments are required. For questions or to book, call (408) 808-3040 or email ab.sjpl@sjlibrary.org.",
+      "reviewed": "The Almaden Branch offers one-on-one tech help by appointment. Get help using Libby from OverDrive to read ebooks and listen to audiobooks, finding ebooks from Enki, reading the New York Times and the San Jose Mercury News online, or accessing and searching Consumer Reports. You can also get help learning a language with Mango, connecting to Wi-Fi or a hotspot, or using Discover & Go to reserve free or reduced-price tickets to local museums and attractions. Other topics include navigating the SJPL website, checking out a 7-day pass to Great Courses through Libby, using the library's pay-to-print system, and working through a Digital Skills Building Pathways lesson. For questions or to book, call (408) 808-3040 or email ab.sjpl@sjlibrary.org.",
+      "events": [
+        {
+          "id": "sjpl-69f10f4bfb87a3c2e2ac6ff4",
+          "title": "Digital Skills: One-on-One Tech Help for Seniors",
+          "venue": "Almaden Library",
+          "url": "https://sjpl.bibliocommons.com/events/69f10f4bfb87a3c2e2ac6ff4"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Play Hong Kong-style Mahjong at the library! Seasoned players and beginners are welcome. Learn the basics or refresh your knowledge of the game. You'll learn how to start the game, what the tiles mean, and how to create sets. You'll also learn the rules, including how to play and win. This program is suitable for adults and seniors. Free. Registration required. Drop-ins welcome depending on space.",
+      "reviewed": "Play Hong Kong-style Mahjong at the library! Seasoned players and beginners are welcome. Learn the basics or refresh your knowledge of the game. You'll learn how to start the game, what the tiles mean, and how to create sets. You'll also learn the rules, including how to play and win. This program is suitable for adults and seniors. Free. Registration is required. Drop-ins are welcome if space is available.",
+      "events": [
+        {
+          "id": "sjpl-6a3dafd3c52cdc3600eceb78",
+          "title": "Mahjong Club",
+          "venue": "Seven Trees Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a3dafd3c52cdc3600eceb78"
+        }
+      ]
+    }
+  ]
+}
