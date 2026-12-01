@@ -302,6 +302,16 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-01-library-exhibits-and-steam.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-01-stanford-and-santana-row.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-01-holiday-and-campus.json", import.meta.url))));
+const holidayEventsFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-01-holiday-events.json", import.meta.url)));
+audits.push(holidayEventsFixture);
+
+test("Christmas carol copy leaves other Candlelight programs and updated source descriptions intact", () => {
+  const carols = holidayEventsFixture.cases.find(row => row.source === "SJSU Events" && row.field === "description");
+  const otherConcert = { ...carols.events[0], source: carols.source, title: "Candlelight - Coldplay & Imagine Dragons", description: carols.refreshed };
+  assert.deepEqual(polishReviewedEventCopy(otherConcert), otherConcert);
+  const sourceUpdate = { ...carols.events[0], source: carols.source, description: `${carols.refreshed} Doors open 45 minutes early.` };
+  assert.deepEqual(polishReviewedEventCopy(sourceUpdate), sourceUpdate);
+});
 
 test("library booking and ticket copy preserves revised timing and publisher scope", () => {
   const reviseTiming = text => text.replaceAll("30-minute", "45-minute")

@@ -4012,6 +4012,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        /Tour one public and four historic Santa Clara homes (?:decorated for the holidays, guided by volunteers from the Historic Preservation Society|decked out for the holidays, led by Historic Preservation Society volunteers)\./g,
+        "See four historic private homes and one public site on a holiday tour staffed by Historic Preservation Society volunteers.",
+      ],
+      [
         /^Watch (Home Alone|The Grinch) on a holiday movie afternoon at The View Teen Center, with popcorn\./g,
         'Watch "$1" and have popcorn during The View Teen Center\'s holiday movie afternoon.',
       ],
@@ -4142,6 +4146,14 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "Volunteer-run tour of one public and four historic Santa Clara homes decorated for the holidays, hosted by the Historic Preservation Society of Santa Clara.",
+        "The Historic Preservation Society of Santa Clara hosts this volunteer-run tour of four historic private homes and one public site. The homes are typically decorated for the holidays.",
+      ],
+      [
+        "Camila Fernández, a powerful voice in mariachi and Mexican regional traditions, blends elegance and tradition with contemporary pop and R&B influences. A solo performance by the sole female heir of the Fernández dynasty.",
+        "Camila Fernández, the sole female heir of the Fernández dynasty, blends mariachi and other regional Mexican music with contemporary pop and R&B in this solo show.",
+      ],
       [
         "Holiday social with treats to learn about the adult literacy program and meet learners and tutors.",
         "Enjoy holiday treats, learn about the adult literacy program, and meet learners and tutors.",
@@ -4350,6 +4362,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Hear Christmas carols performed on strings in the Sobrato Auditorium at Hammer Theatre Center, in a Candlelight concert of mixed musical styles.",
+        "A string quartet plays Christmas carols by candlelight in Hammer Theatre Center's Sobrato Auditorium.",
+      ],
       [
         "Walk through an exhibit tracing Silicon Valley LGBTQ+ publications from 1950 to today in the Special Collections reading room.",
         "Visit the Special Collections reading room for an exhibit tracing Silicon Valley's LGBTQ+ publications from 1950 to today.",
@@ -4961,6 +4977,11 @@ export function polishReviewedEventCopy(event) {
         next[field] = next[field].replaceAll(before, after);
       }
     }
+  }
+  // The campus calendar uses this same preview for several Candlelight programs.
+  if (next.source === "SJSU Events" && next.title === "Candlelight - Christmas Carols on Strings"
+      && next.description === "Candlelight presents a unique concert experience featuring a diverse range of musical genres in an intimate and captivating setting.") {
+    next.description = "A string quartet plays Christmas carols by candlelight at Hammer Theatre Center.";
   }
   // The library keeps this boilerplate in its description after registration fills or closes.
   const signupNote = `${SJPL_ONLINE_SIGNUP_COPY} Space is limited.`;
