@@ -41,16 +41,19 @@ test("verified newsletter fees and supervision survive actual ingestion and cach
   const originals = structuredClone(events);
   await resolveEventBlurbs(events, { enabled: false });
   for (const [i, event] of events.entries()) {
-    for (const field of ["id", "title", "date", "time", "endTime", "venue", "city"]) {
+    for (const field of ["id", "title", "date", "time", "endTime", "city"]) {
       assert.equal(event[field], originals[i][field], field);
     }
+    const expectedVenue = newsletter[i].id === "kids-night" ? "Sunnyvale Recreation Center Ballroom" : originals[i].venue;
+    assert.equal(event.venue, expectedVenue);
     assert.equal(event.url, newsletter[i].id === "meditation" ? meditationUrl : originals[i].url);
     assert.deepEqual(applyVerifiedEventFacts(event), event);
   }
   assert.equal(events[0].cost, "paid");
   assert.match(events[0].costNote, /\$30 resident; \$38 nonresident/);
-  assert.doesNotMatch(events[0].description, /Registration required/i);
-  assert.equal(requiresAdvanceRegistration(events[0]), false, "the newsletter CTA is not a mandatory advance gate");
+  assert.equal(events[0].address, "550 E. Remington Drive, Sunnyvale, CA 94087");
+  assert.equal(requiresAdvanceRegistration(events[0]), true, "the school district notice requires registration");
+  assert.equal(applyVerifiedEventFacts({ ...events[0], registration: "closed" }).registration, "closed");
   assert.equal(events[1].cost, "paid");
   assert.equal(events[1].costNote, "$25 per ticket.");
   assert.equal(events[1].registration, "full");

@@ -24955,8 +24955,8 @@
       "displayDate": "Fri, Dec 4",
       "time": "6:00 PM",
       "endTime": "9:00 PM",
-      "venue": "Recreation Center",
-      "address": "Recreation Center, Sunnyvale",
+      "venue": "Sunnyvale Recreation Center Ballroom",
+      "address": "550 E. Remington Drive, Sunnyvale, CA 94087",
       "city": "sunnyvale",
       "category": "family",
       "cost": "paid",
@@ -24969,7 +24969,8 @@
       "audienceAge": "kids",
       "photoRef": "places/ChIJHwZQj-M1joARoB_X5LbJuMw/photos/AV-0GLeM_E2mQLGznhK_w39i-K8ZcD1W_9fcRHaeSMKNvykSC-wyPLWG-DPchnBU78fJWwfSPjPocSup-EKNqS2wRnPsueX5jHD1TMDqQv9APwnV6b8dCWAVWPcaCChlruTMzdlEVv6NnivF9gF1Y610SGf524QAfGlmoUGCsPxdHmNdl26qFrazpdW9qhqNStF0v-x0f-JAmOEexKyEEIWWWESi8Arob7BMIGMBrqKBjcGCUR7NhiHRrSc9HZzF8WB_A0PkaUckI2TW2PcKgwJ_zNZlWDV45VFg3418doCpYlSEpiYq8AZHZqs87veBB_s5tyekyPXXB7f8uP4icjvHt5o9nO8S3gaPiShBfRac2bTQghwttZt3haTSBwqXa6idja1T7vSPvgWSc3AeTTp5GU54cyO-S4M",
       "blurb": "Drop kids ages 5 to 11 off for a supervised Friday evening of games, crafts, group activities and pizza.",
-      "firstSeenAt": "2026-11-01T16:41:00.334Z"
+      "firstSeenAt": "2026-11-01T16:41:00.334Z",
+      "registration": "required"
     },
     {
       "id": "inbound-4af32b7e61ff706b",
@@ -25143,7 +25144,9 @@
       "audienceAge": "all",
       "image": "https://localist-images.azureedge.net/photos/54356737631040/huge/3812711bf075d58222e4c218a047a05aede5167c.jpg",
       "blurb": "Walk the labyrinth at Stanford Memorial Church on Wednesday.",
-      "firstSeenAt": "2026-12-01T06:36:02.586Z"
+      "firstSeenAt": "2026-12-01T06:36:02.586Z",
+      "attendanceStatus": "needs-confirmation",
+      "attendanceNote": "Stanford's calendar lists the walk, but the organizer's program page still says it is temporarily unavailable during maintenance. Confirm access with the Office for Religious & Spiritual Life before going."
     },
     {
       "id": "5852347bdaf9",

@@ -18,6 +18,20 @@ import { isEventPublishable } from "./eventOccurrence.mjs";
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("Stanford's December 2 labyrinth walk discloses the conflicting access information", () => {
+  const event = {
+    date: "2026-12-02", time: "9:00 AM", endTime: "4:00 PM", venue: "Memorial Church",
+    url: "https://events.stanford.edu/event/walk-the-labyrinth-at-memchu",
+  };
+  const reviewed = applyVerifiedEventFacts(event);
+  assert.equal(requiresAttendanceConfirmation(reviewed), true);
+  assert.equal(reviewed.time, event.time);
+  assert.match(reviewed.attendanceNote, /calendar lists the walk.*temporarily unavailable.*Confirm access/);
+  assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+  const otherDate = { ...event, date: "2026-12-09" };
+  assert.deepEqual(applyVerifiedEventFacts(otherDate), otherDate);
+});
+
 test("the Giving Machines kickoff uses Park Valencia and omits the disputed finish", () => {
   const event = {
     date: "2026-12-14", time: "4:30 PM", endTime: "6:00 PM", venue: "Santana Row",

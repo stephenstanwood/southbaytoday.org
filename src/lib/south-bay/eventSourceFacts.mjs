@@ -163,6 +163,15 @@ function gambleGardenAdmissionFacts(event, cost, costNote) {
 // Only the first matching correction applies. Extend an existing occurrence's
 // rule when revisiting it so newer metadata cannot mask its earlier copy repair.
 const CORRECTIONS = [
+  // Stanford's December 2 calendar entry lists the walk, but the organizer's
+  // program page still says it is temporarily unavailable during maintenance.
+  // https://orsl.stanford.edu/walk-labyrinth-memchu
+  {
+    date: "2026-12-02",
+    url: "https://events.stanford.edu/event/walk-the-labyrinth-at-memchu",
+    facts: { attendanceStatus: "needs-confirmation" },
+    appendAttendanceNote: "Stanford's calendar lists the walk, but the organizer's program page still says it is temporarily unavailable during maintenance. Confirm access with the Office for Religious & Spiritual Life before going.",
+  },
   // The venue lists a 4:30 PM start and a 6 PM ribbon cutting. The
   // organizer's two event pages disagree on the finish (7:30 PM and 10 PM).
   // https://local.churchofjesuschrist.org/en/units/us/ca/morgan-hill-california-stake/events/giving-machines-kickoff
@@ -4293,16 +4302,19 @@ const CORRECTIONS = [
       && new URL(event.url).searchParams.get("EventInstanceId") === "33401",
     facts: { cost: "paid" },
   },
-  // Original received newsletters and exact organizer records reviewed on
-  // November 7. Keep admission separate from a signup link: the Sunnyvale
-  // bulletin gives fees and a registration link, not a mandatory advance gate.
-  // Evidence: docs/qa/2026-11-07-0907z-fact-check.md.
+  // The school district's December 4 notice names the ballroom and requires
+  // signup. The city's facility directory gives the ballroom's street address.
+  // https://columbia.sesd.org/about-us/cms-weekly-update
+  // https://www.sunnyvale.ca.gov/recreation-and-community/facility-rentals/park-and-facility-amenities
   {
     date: "2026-12-04",
     matches: (event) => event.source === "City Newsletter" && event.city === "sunnyvale"
       && /^https:\/\/anc\.apm\.activecommunities\.com\/sunnyvaleactivities\/activity\/search\/detail\/1704(?:[/?#]|$)/.test(event.url || ""),
     facts: {
+      venue: "Sunnyvale Recreation Center Ballroom",
+      address: "550 E. Remington Drive, Sunnyvale, CA 94087",
       cost: "paid", costNote: "$30 resident; $38 nonresident. $5 sibling discount when registering together.",
+      registration: REGISTRATION_REQUIRED,
       attendanceNote: "For children ages 5–11. Register through the city's linked activity catalog.",
     },
     copyReplacements: [[/\bRegistration required; \$30 resident, \$38 nonresident\./g,
