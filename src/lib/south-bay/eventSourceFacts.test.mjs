@@ -1312,7 +1312,7 @@ test("the Santa Clara tree lighting appears in the Kids filter with its communit
   assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
 });
 
-test("the home tour gives each day's check-in window separately from house hours", () => {
+test("the home tour has paid admission and separate check-in and house hours", () => {
   const source = {
     url: "https://www.eventbrite.com/e/santa-clara-home-tour-2026-tickets-2002670434179",
     venue: null, address: "",
@@ -1325,7 +1325,11 @@ test("the home tour gives each day's check-in window separately from house hours
     assert.equal(fixed.venue, "Santa Clara Woman's Club Adobe");
     assert.equal(fixed.address, "3260 The Alameda, Santa Clara, CA 95050");
     assert.deepEqual([fixed.time, fixed.endTime], [time, endTime]);
-    assert.equal(fixed.attendanceNote, "Ages 12 and up. Pick up your wristband and tour program at the Adobe from " + window + ".");
+    assert.equal(fixed.cost, "paid");
+    assert.equal(fixed.costNote, "$30 per person");
+    const updatedPrice = applyVerifiedEventFacts({ ...source, date, cost: "paid", costNote: "$35 per person" });
+    assert.equal(updatedPrice.costNote, "$35 per person");
+    assert.equal(fixed.attendanceNote, "Tickets are $30 per person. Ages 12 and up. Pick up your wristband and tour program at the Adobe from " + window + ".");
     assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
   }
   const sunday = { ...source, date: "2026-12-06" };

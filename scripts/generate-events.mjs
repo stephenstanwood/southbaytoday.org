@@ -4670,8 +4670,6 @@ async function fetchStanfordEvents() {
       const zoomLinkRequirement = isVirtual
         ? ticketTerms.match(/(?:^|[.!?]\s+)(Register for (?:a |the )?Zoom link\.?)(?=\s*$)/i)?.[1]
         : null;
-      const bodyZoomSignup = isVirtual
-        && /(?:^|[.!?]\s+)(?:\d+\.\s+)?Sign up for the discussion to receive the meeting['’]s Zoom link[.!?](?:\s|$)/i.test(description);
       const locationRsvpRequirement = (/^RSVP for location$/i.test(venue) && /\bRSVP here\b/i.test(description))
         || /(?:^|[.!?]\s+)RSVP for (?:the )?location[.!?]?$/i.test(ticketTerms.trim())
         ? "RSVP to receive the event location." : null;
@@ -4683,12 +4681,21 @@ async function fetchStanfordEvents() {
       // its first sentence ("RegistrationRegistration is required."). Read
       // the rich-text paragraph before flattening or shortening the body.
       // A registration link or optional signup still does not establish a gate.
-      const bodyRegistrationRequirement = String(ev.description || ev.description_text || "")
-        .split(/(?:\r?\n[\t ]*){2,}|<\/(?:p|div|li|h[1-6])\s*>|(?:<br\s*\/?>\s*){2,}/gi)
+      const bodyParagraphs = String(ev.description || ev.description_text || "")
+        .split(/(?:\r?\n[\t ]*){2,}|<\/(?:p|div|li|h[1-6])\s*>|(?:<br\s*\/?>\s*){2,}/gi);
+      const bodyRegistrationRequirement = bodyParagraphs
         .map(text => stripHtml(text).trim())
         .flatMap(text => text.split(/(?<=[.!?])\s+/))
         .find(sentence => /^(?:advance\s+)?(?:reservations?|registration|rsvps?)\s+(?:(?:is|are)\s+)?required\b[^.!?]*[.!?]?$/i.test(sentence)
           || /^this\s+event\s+requires\s+(?:previous|prior|advance)\s+registration\s*[:.!]*$/i.test(sentence));
+      // An online-only talk may give joining instructions only in the body.
+      // A standalone invitation linked to a Zoom signup form is a gate.
+      const bodyZoomSignup = isVirtual && (
+        /(?:^|[.!?]\s+)(?:\d+\.\s+)?Sign up for the discussion to receive the meeting['’]s Zoom link[.!?](?:\s|$)/i.test(description)
+        || bodyParagraphs.some(paragraph =>
+          /<a\b[^>]*\shref\s*=\s*["']https:\/\/(?:[\w-]+\.)*zoom\.us\/(?:meeting|webinar)\/register\/[^"'\s]+["']/i.test(paragraph)
+          && /^Register for (?:the|this) (?:talk|lecture|webinar|meeting) (?:over|via|on) Zoom(?: with \p{Lu}[\p{L}\p{M}’'-]*(?: \p{Lu}[\p{L}\p{M}’'-]*)*)?[.!]?$/u.test(stripHtml(paragraph).trim()))
+      );
       // The symposium's public application option is conditional admission,
       // not a walk-in invitation. Its terms follow the displayed excerpt.
       const applicationRequirement = /^Wu Tsai Human Performance Alliance Research Symposium 2026$/i.test(ev.title || "")

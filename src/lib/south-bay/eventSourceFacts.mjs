@@ -314,8 +314,8 @@ const CORRECTIONS = [
         ? { title: "Annual Holiday Tree Lighting" } : {}),
     }),
   },
-  // The tour's own ticket page gives separate wristband pickup hours and
-  // house visiting hours. Its Sunday family program has different rules.
+  // The organizer's ticket page lists $30 admission and separates wristband
+  // pickup from house visiting hours. The Sunday family program is separate.
   ...[
     ["2026-12-04", "5:30 to 8 PM"],
     ["2026-12-05", "11:30 AM to 3 PM"],
@@ -323,10 +323,15 @@ const CORRECTIONS = [
     date,
     url: "https://www.eventbrite.com/e/santa-clara-home-tour-2026-tickets-2002670434179?aff=ebdssbdestsearch",
     aliasUrls: ["https://www.eventbrite.com/e/santa-clara-home-tour-2026-tickets-2002670434179"],
-    facts: {
+    facts: event => ({
       venue: "Santa Clara Woman's Club Adobe",
       address: "3260 The Alameda, Santa Clara, CA 95050",
-    },
+      ...(event.cost == null && !event.costNote ? {
+        cost: "paid",
+        costNote: "$30 per person",
+        attendanceNote: [event.attendanceNote, "Tickets are $30 per person."].filter(Boolean).join(" "),
+      } : {}),
+    }),
     appendAttendanceNote: "Ages 12 and up. Pick up your wristband and tour program at the Adobe from " + checkIn + ".",
   })),
   // The November 30 Campbell Chamber newsletter gives 5:30–7:30 PM.

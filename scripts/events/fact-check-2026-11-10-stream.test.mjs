@@ -53,6 +53,33 @@ test("Stanford preserves stream registration instructions without guessing a pri
   assert.equal(events[6].attendanceNote, "Register in advance through the event page.");
 });
 
+test("Stanford retains an online-only talk's registration form from the description", async t => {
+  t.mock.timers.enable({ apis: ["Date"], now: new Date("2026-11-11T05:07:05Z") });
+  const source = fixture.stanford;
+  const joinForm = "https://stanford.zoom.us/meeting/register/example#/registration";
+  const signup = `<a href="${joinForm}">Register for the talk over Zoom with Nataliia Laba</a>`;
+  const cases = [
+    { description: `<p>About the speaker.</p><p>${signup}</p>`, expected: "required" },
+    { description: `<p>For an optional reminder, ${signup}</p>`, expected: undefined },
+    { description: `<p>${signup}</p>`, experience: "hybrid", expected: undefined },
+    { description: `<p>${signup.replace("/register/example", "/join/example")}</p>`, expected: undefined },
+    { description: `<p>${signup}</p><p>Registration is closed.</p>`, expected: "closed" },
+  ];
+  t.mock.method(globalThis, "fetch", async () => Response.json({ events: cases.map((row, index) => ({ event: {
+    ...source, id: source.id + index, event_instances: [source.event_instances[0]],
+    description: row.description, description_text: "", experience: row.experience ?? "virtual",
+    stream_info: null, ticket_cost: null, ticket_url: null,
+  } })) }));
+
+  const events = await fetchStanfordEvents();
+  assert.equal(events.length, cases.length);
+  await resolveEventBlurbs(events, { enabled: false });
+  assert.deepEqual(events.map(event => event.registration), cases.map(row => row.expected));
+  assert.equal(events[0].attendanceNote, "Sign up through the event page to receive the Zoom link.");
+  assert.equal(events[0].venue, "Online (Zoom)");
+  assert.equal(events[0].cost, null);
+});
+
 test("the exact SCU basketball occurrence keeps its source finish through cached publication", async () => {
   const source = fixture.events.find(event => event.id === "scu-64af2bba1e9e8b22");
   assert.equal(fixture.scuSchema.endDate, "2026-11-18T05:00:00+00:00");
