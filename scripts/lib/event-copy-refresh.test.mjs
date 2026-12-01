@@ -287,6 +287,7 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-11-30-santa-swift-and-book-talk.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-11-30-afternoon-refresh.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-11-30-december-listings.json", import.meta.url))));
+audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-11-30-teen-center.json", import.meta.url))));
 
 test("library booking and ticket copy preserves revised timing and publisher scope", () => {
   const reviseTiming = text => text.replaceAll("30-minute", "45-minute")

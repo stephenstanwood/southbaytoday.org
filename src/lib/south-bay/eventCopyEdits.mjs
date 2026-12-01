@@ -3797,6 +3797,18 @@ const EDITS = {
     ],
     blurb: [
       [
+        /^Watch (Home Alone|The Grinch) on a holiday movie afternoon at The View Teen Center, with popcorn\./g,
+        'Watch "$1" and have popcorn during The View Teen Center\'s holiday movie afternoon.',
+      ],
+      [
+        "Join teen team challenges with music, creative tasks, friendly competition, prizes, and snacks at the View Teen Center.",
+        "Team up with other teens for creative challenges and friendly competition at The View Teen Center. The evening includes music, prizes, and snacks.",
+      ],
+      [
+        "compete for bragging rights against other teens at The View Teen Center.",
+        "compete against other teens for bragging rights at The View Teen Center.",
+      ],
+      [
         "Knit or crochet your own project alongside other adults at Friday morning Yarn Lab, with first-come tables and no instruction.",
         "Adults can bring a knitting or crochet project to Yarn Lab on Friday morning. Tables are first come, first served. There's no formal instruction.",
       ],
@@ -3915,6 +3927,14 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        /^Holiday movie afternoon at The View Teen Center screening (Home Alone|The Grinch), with popcorn\./g,
+        'The View Teen Center screens "$1" and offers popcorn at this holiday movie afternoon.',
+      ],
+      [
+        "Teen team-challenge night with music, creativity, friendly competition, prizes, and snacks.",
+        "Teens team up for creative challenges and friendly competition. The evening includes music, prizes, and snacks.",
+      ],
       [
         "A teen-led workshop on climate change and biomimicry, looking at adaptations in plants and animals and how scientists and engineers use them to create more sustainable technologies.",
         "In this teen-led workshop on climate change and biomimicry, learn how scientists and engineers use plant and animal adaptations to create more sustainable technologies.",

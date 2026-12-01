@@ -1,0 +1,104 @@
+{
+  "reviewedAt": "2026-12-01T00:41:22.546Z",
+  "baseRevision": "d986ae206d5b50401655f9ddd9ce29a0ec847f30",
+  "cases": [
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "refreshed": "Holiday movie afternoon at The View Teen Center screening Home Alone, with popcorn.",
+      "reviewed": "The View Teen Center screens \"Home Alone\" and offers popcorn at this holiday movie afternoon.",
+      "events": [
+        {
+          "id": "inbound-b5379a27a4613436",
+          "title": "Movie Theater Day: Home Alone",
+          "venue": "The View Teen Center",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "refreshed": "Watch Home Alone on a holiday movie afternoon at The View Teen Center, with popcorn.",
+      "reviewed": "Watch \"Home Alone\" and have popcorn during The View Teen Center's holiday movie afternoon.",
+      "events": [
+        {
+          "id": "inbound-b5379a27a4613436",
+          "title": "Movie Theater Day: Home Alone",
+          "venue": "The View Teen Center",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "refreshed": "Holiday movie afternoon at The View Teen Center screening The Grinch, with popcorn.",
+      "reviewed": "The View Teen Center screens \"The Grinch\" and offers popcorn at this holiday movie afternoon.",
+      "events": [
+        {
+          "id": "inbound-b2081034c50867a9",
+          "title": "Movie Theater Day: The Grinch",
+          "venue": "The View Teen Center",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "refreshed": "Watch The Grinch on a holiday movie afternoon at The View Teen Center, with popcorn.",
+      "reviewed": "Watch \"The Grinch\" and have popcorn during The View Teen Center's holiday movie afternoon.",
+      "events": [
+        {
+          "id": "inbound-b2081034c50867a9",
+          "title": "Movie Theater Day: The Grinch",
+          "venue": "The View Teen Center",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "refreshed": "Teen team-challenge night with music, creativity, friendly competition, prizes, and snacks.",
+      "reviewed": "Teens team up for creative challenges and friendly competition. The evening includes music, prizes, and snacks.",
+      "events": [
+        {
+          "id": "inbound-92e31148a6f834b9",
+          "title": "AfterHours: Teen Takeover",
+          "venue": "The View Teen Center",
+          "url": "https://anc.apm.activecommunities.com/mountainviewrecreation/activity/search/detail/19728?onlineSiteId=0&from_original_cui=true"
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "refreshed": "Join teen team challenges with music, creative tasks, friendly competition, prizes, and snacks at the View Teen Center.",
+      "reviewed": "Team up with other teens for creative challenges and friendly competition at The View Teen Center. The evening includes music, prizes, and snacks.",
+      "events": [
+        {
+          "id": "inbound-92e31148a6f834b9",
+          "title": "AfterHours: Teen Takeover",
+          "venue": "The View Teen Center",
+          "url": "https://anc.apm.activecommunities.com/mountainviewrecreation/activity/search/detail/19728?onlineSiteId=0&from_original_cui=true"
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "refreshed": "Build a gingerbread house and compete for bragging rights against other teens at The View Teen Center.",
+      "reviewed": "Build a gingerbread house and compete against other teens for bragging rights at The View Teen Center.",
+      "events": [
+        {
+          "id": "inbound-61588cdf2938461a",
+          "title": "Gingerbread House Building Competition",
+          "venue": "The View Teen Center",
+          "url": ""
+        }
+      ]
+    }
+  ]
+}
