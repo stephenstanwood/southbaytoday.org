@@ -1085,13 +1085,27 @@ const EDITS = {
         "Advice, information, and referrals. Social Workers in the Library offers free social service information and referrals*.",
         "The Social Workers in the Library program offers free advice, information about social services, and referrals.*",
       ],
+      [
+        /(The Social Workers in the Library program offers free advice, information about social services, and referrals\.)\s*\*/g,
+        "$1",
+      ],
+      ["*Disclaimer: SJPL's Social Work in the Library", "Disclaimer: SJPL's Social Work in the Library"],
       ["Asesoramiento | Información | Referencia.", "Asesoramiento, información y referencias."],
+      [
+        "Este programa ofrece información y referencias de servicios sociales gratuitos.",
+        "Este programa ofrece sin costo información y referencias sobre servicios sociales.",
+      ],
       [
         "Tư Vấn / Thông Tin / Giới Thiệu Nhân Viên Xã Hội trong Thư Viện",
         "Tư vấn, thông tin và giới thiệu. Nhân Viên Xã Hội trong Thư Viện",
       ],
       ["No Registracion Requerida *Aviso:", "No se requiere registro. *Aviso:"],
       ["recurso que conozcamos y que puede satisfacer", "recurso que conozcamos y que pueda satisfacer"],
+      ["*Aviso: El Trabajo Social en la Biblioteca de SJPL", "Aviso: El Trabajo Social en la Biblioteca de SJPL"],
+      [
+        "Haremos todo lo posible por conectarte con cualquier recurso que conozcamos y que pueda satisfacer tus necesidades.",
+        "Haremos todo lo posible por ponerle en contacto con cualquier recurso que conozcamos y que pueda satisfacer sus necesidades.",
+      ],
       ["an individual, 15-20 minute tutoring session", "an individual, 15-20-minute tutoring session"],
       ["reaches maximum capacity of 50 participants", "reaches the maximum capacity of 50 participants"],
       ["for kindergarten to 3rd grade students", "for students in kindergarten through 3rd grade"],
