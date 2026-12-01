@@ -18,6 +18,62 @@ import { isEventPublishable } from "./eventOccurrence.mjs";
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("Sunnyvale's December newsletter supplies study hall admission and the dance contact", async () => {
+  const { fetchInboundEvents } = await import("../../../scripts/generate-events.mjs");
+  const bulletin = "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/4335026";
+  const studyTitle = "Sleigh Your Finals Study Hall";
+  const danceTitle = "Therapeutic Recreation Cooperative Dance";
+  const [rawStudy, rawDance] = fetchInboundEvents({ today: "2026-12-01", events: [
+    {
+      id: "inbound_mx4rnifd_azjf8n",
+      title: studyTitle,
+      cityKey: "sunnyvale",
+      startsAt: "2026-12-12T13:00:00-08:00",
+      endsAt: "2026-12-12T18:00:00-08:00",
+      location: "Sunnyvale Senior Center",
+      description: "Study session for high school students with free food, games and music.",
+    },
+    {
+      id: "inbound_mx4rnifd_vb8mnt",
+      title: danceTitle,
+      cityKey: "san-jose",
+      startsAt: "2026-12-04T19:00:00-08:00",
+      endsAt: "2026-12-04T21:30:00-08:00",
+      location: "San José (venue not specified)",
+      description: "Dance and socialize with friends, open to ages 16 and older.",
+    },
+  ] });
+  const events = [rawStudy, rawDance];
+  await resolveEventBlurbs(events, { enabled: false });
+  const [study, dance] = events;
+
+  assert.equal(study.url, bulletin);
+  assert.equal(study.category, "education");
+  assert.equal(study.cost, "free");
+  assert.equal(study.registration, "none");
+  assert.equal(study.address, "550 E. Remington Drive, Sunnyvale, CA 94087");
+  assert.match(study.description, /school ID and an empty reusable water bottle/);
+  assert.match(study.blurb, /^Drop in/);
+  const closed = applyVerifiedEventFacts({ ...study, registration: "closed" });
+  assert.equal(closed.registration, "closed");
+  assert.doesNotMatch(closed.blurb, /drop in/i);
+
+  assert.equal(dance.url, bulletin);
+  assert.equal(dance.category, "community");
+  assert.equal(dance.venue, null);
+  assert.equal(dance.address, "");
+  assert.equal(dance.cost, "low");
+  assert.equal(dance.costNote, "$7 per person at the door.");
+  assert.equal(requiresAttendanceConfirmation(dance), true);
+  assert.match(dance.attendanceNote, /408-559-8553 to confirm the venue/);
+  for (const event of events) assert.deepEqual(applyVerifiedEventFacts(event), event);
+
+  const relocated = { ...rawDance, venue: "Confirmed facility", address: "10 Main Street" };
+  assert.equal(applyVerifiedEventFacts(relocated), relocated);
+  const later = { ...rawStudy, date: "2027-12-12" };
+  assert.equal(applyVerifiedEventFacts(later), later);
+});
+
 test("the December ice show links to arena information without losing newer attendance details", () => {
   const event = {
     date: "2026-12-13",

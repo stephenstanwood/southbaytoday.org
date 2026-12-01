@@ -20,6 +20,7 @@ const CAMBRIAN_EARLY_TICKETS = /\s*A limited number of tickets will be distribut
 
 const PANAMA_DECEPTION_REMINDER = /\s*\bRegistration is not required, but (?:registering )?means you will receive a reminder email the day before\.?/i;
 const TURKEY_TROT_RACE_INFO = "https://www.svturkeytrot.com/general-race-info/";
+const SUNNYVALE_DECEMBER_ACTIVITIES = "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/4335026";
 
 const ALMADEN_TECH_HELP_COPY = [
   [/\bLibby \(formerly OverDrive\)/gi, "Libby from OverDrive"],
@@ -163,6 +164,50 @@ function gambleGardenAdmissionFacts(event, cost, costNote) {
 // Only the first matching correction applies. Extend an existing occurrence's
 // rule when revisiting it so newer metadata cannot mask its earlier copy repair.
 const CORRECTIONS = [
+  // The city's December bulletin gives the study hall's age and drop-in
+  // conditions. The city's activity guide confirms the event is free and
+  // gives the Senior Center's address.
+  // https://www.sunnyvale.ca.gov/home/showpublisheddocument/6791/639301769617830000
+  {
+    date: "2026-12-12",
+    matches: event => event.source === "City Newsletter" && event.city === "sunnyvale"
+      && event.title === "Sleigh Your Finals Study Hall" && event.venue === "Sunnyvale Senior Center"
+      && event.time === "1:00 PM" && !event.virtual
+      && (!event.url || event.url === SUNNYVALE_DECEMBER_ACTIVITIES),
+    facts: event => ({
+      url: SUNNYVALE_DECEMBER_ACTIVITIES,
+      address: "550 E. Remington Drive, Sunnyvale, CA 94087",
+      category: "education",
+      cost: "free",
+      registration: event.registration ?? REGISTRATION_NONE,
+      description: "Sunnyvale’s Teen Advisory Committee hosts a study hall for current high school students ages 14–18. Bring your study materials, school ID and an empty reusable water bottle. Leave outside food and drinks at home. Take a study break for food, games, music and crafts while supplies last.",
+      blurb: event.registration == null || event.registration === REGISTRATION_NONE
+        ? "Drop in to study for finals with other high school students ages 14–18."
+        : "Study for finals with other high school students ages 14–18.",
+    }),
+  },
+  // The same bulletin gives only San José and a phone number for the dance.
+  // The contact's office address does not establish the dance venue.
+  {
+    date: "2026-12-04",
+    matches: event => event.source === "City Newsletter" && event.city === "san-jose"
+      && event.title === "Therapeutic Recreation Cooperative Dance" && event.time === "7:00 PM"
+      && !event.virtual && (!event.url || event.url === SUNNYVALE_DECEMBER_ACTIVITIES)
+      && (!event.venue || /^San Jos[eé] \(venue not specified\)$/i.test(event.venue))
+      && (!event.address || event.address === event.venue),
+    facts: {
+      url: SUNNYVALE_DECEMBER_ACTIVITIES,
+      venue: null,
+      address: "",
+      category: "community",
+      cost: "low",
+      costNote: "$7 per person at the door.",
+      attendanceStatus: "needs-confirmation",
+      description: "Social dance for ages 16 and older in San José. Admission is $7 per person at the door.",
+      blurb: "Social dancing for ages 16 and older.",
+    },
+    appendAttendanceNote: "Call 408-559-8553 to confirm the venue before going.",
+  },
   // The arena links to the same Ticketmaster listing and has arrival details.
   {
     date: "2026-12-13",
