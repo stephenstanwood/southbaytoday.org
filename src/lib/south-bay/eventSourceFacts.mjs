@@ -165,6 +165,14 @@ function gambleGardenAdmissionFacts(event, cost, costNote) {
 // Only the first matching correction applies. Extend an existing occurrence's
 // rule when revisiting it so newer metadata cannot mask its earlier copy repair.
 const CORRECTIONS = [
+  // The organizer's listing gives the walk times and the drop-in craft hours.
+  // Its summary, which the Eventbrite adapter publishes, leaves both out.
+  // https://www.eventbrite.com/e/holiday-hikes-hands-on-fun-with-environmental-volunteers-tickets-2003473352730
+  {
+    date: "2026-12-05",
+    url: "https://www.eventbrite.com/e/holiday-hikes-hands-on-fun-with-environmental-volunteers-tickets-2003473352730",
+    appendAttendanceNote: "Guided nature walks start at 10:30 AM, 11:30 AM and 1 PM. Space is limited, so sign up ahead. Nature crafts are drop-in from 10 AM to 2 PM.",
+  },
   // The city's December bulletin gives the study hall's age and drop-in
   // conditions. The city's activity guide confirms the event is free and
   // gives the Senior Center's address.
