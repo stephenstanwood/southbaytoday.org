@@ -1390,7 +1390,33 @@ test("ongoing Stanford and King Library exhibits show verified Thanksgiving clos
   };
   assert.match(applyVerifiedEventFacts(library).attendanceNote, /closed November 26 and 27/);
   const reopened = { ...library, date: "2026-11-28" };
-  assert.equal(applyVerifiedEventFacts(reopened), reopened);
+  const openExhibit = applyVerifiedEventFacts(reopened);
+  assert.equal(openExhibit.startDate, "2026-11-09");
+  assert.equal(openExhibit.endDate, "2026-12-31");
+  assert.doesNotMatch(openExhibit.attendanceNote, /closed November/);
+});
+
+test("King Library's exhibit schedule supplies run dates without an invented start time", () => {
+  const exhibits = [
+    ["renewal", "2026-11-09", "2026-12-31", "December 31"],
+    ["this-room-holds-the-world", "2026-10-15", "2027-01-15", "January 15, 2027"],
+    ["something-sensational", "2026-09-15", "2026-12-15", "December 15"],
+  ];
+  for (const [slug, startDate, endDate, lastDay] of exhibits) {
+    const exhibit = {
+      date: "2026-12-01", ongoing: true, time: null, endTime: null,
+      source: "SJSU Events", url: `https://events.sjsu.edu/event/${slug}`,
+    };
+    const verified = applyVerifiedEventFacts(exhibit);
+    assert.deepEqual(
+      [verified.date, verified.startDate, verified.endDate, verified.time, verified.endTime],
+      [exhibit.date, startDate, endDate, null, null],
+    );
+    assert.ok(verified.attendanceNote.includes(lastDay));
+    assert.deepEqual(applyVerifiedEventFacts(verified), verified);
+    const talk = { ...exhibit, ongoing: false, time: "1:00 PM" };
+    assert.equal(applyVerifiedEventFacts(talk), talk);
+  }
 });
 
 test("Thanksgiving closures follow the library or gallery's own hours", () => {
@@ -1493,7 +1519,7 @@ test("library exhibits skip Thanksgiving weekend when their rooms are closed", (
   const exhibits = [
     [
       "https://events.sjsu.edu/event/something-sensational", "2026-11-30", "Mon, Nov 30",
-      "The Special Collections reading room is open to the public Monday through Wednesday, noon to 5 PM, and by appointment.",
+      "The Special Collections reading room is open to the public Monday through Wednesday, noon to 5 PM, and by appointment. The exhibit runs through December 15.",
       "The Special Collections reading room has no drop-in hours November 26 through 29.",
       "There are no drop-in hours November 26 through 29.",
       "Visits resume Monday, November 30.",

@@ -6093,15 +6093,31 @@ const CORRECTIONS = [
       && event.url === "https://events.stanford.edu/event/emergent-properties",
     appendAttendanceNote: "The Map Center's drop-in hours are usually Wednesday through Friday and vary by week. Visitors need a government-issued photo ID to register at Green Library.",
   },
-  // The library confirms the reading-room hours. The general university
-  // calendar emits all-day dates, including weekends when the room is closed.
+  // King Library's exhibit schedule gives the full runs. Localist emits
+  // individual dates, including days when the reading room is closed.
+  // https://library.sjsu.edu/exhibits
   // https://library.sjsu.edu/sjsu-special-collections
   {
     dateFrom: "2026-09-15", dateThrough: "2026-12-15",
-    matches: (event) => event.ongoing === true
+    matches: (event) => event.ongoing === true && !event.time && !event.virtual
       && event.url === "https://events.sjsu.edu/event/something-sensational",
+    facts: { startDate: "2026-09-15", endDate: "2026-12-15" },
     appendAttendanceNote: "The Special Collections reading room is open to the public Monday through Wednesday, noon to 5 PM, and by appointment.",
+    copyReplacements: [[
+      /(Monday through Wednesday, noon to 5 PM, and by appointment\.)(?! The exhibit runs through December 15\.)/,
+      "$1 The exhibit runs through December 15.",
+    ]],
   },
+  ...[
+    ["renewal", "2026-11-09", "2026-12-31", "December 31"],
+    ["this-room-holds-the-world", "2026-10-15", "2027-01-15", "January 15, 2027"],
+  ].map(([slug, startDate, endDate, lastDay]) => ({
+    dateFrom: startDate, dateThrough: endDate,
+    matches: (event) => event.ongoing === true && !event.time && !event.virtual
+      && event.url === `https://events.sjsu.edu/event/${slug}`,
+    facts: { startDate, endDate },
+    appendAttendanceNote: `On view through ${lastDay}. Check King Library's hours before visiting.`,
+  })),
   // The Localist excerpt cuts off the program and leaves out free admission.
   // https://www.sjsu.edu/beethoven/events/upcoming-events.php
   {
