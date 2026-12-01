@@ -1054,6 +1054,10 @@ const EDITS = {
       ["Advice | Information | Referral Social Workers", "Advice | Information | Referral. Social Workers"],
       ["Información | Referencia Este programa", "Información | Referencia. Este programa"],
       ["Advice | Information | Referral.", "Advice, information, and referrals."],
+      [
+        "Advice, information, and referrals. Social Workers in the Library offers free social service information and referrals*.",
+        "The Social Workers in the Library program offers free advice, information about social services, and referrals.*",
+      ],
       ["Asesoramiento | Información | Referencia.", "Asesoramiento, información y referencias."],
       [
         "Tư Vấn / Thông Tin / Giới Thiệu Nhân Viên Xã Hội trong Thư Viện",
@@ -2375,6 +2379,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Get one-on-one computer help from the Tech Mentor at Edenvale Library, whether you need basics or an email account set up.",
+        "Meet one-on-one with a tech mentor at Edenvale Library for help with computer basics, including setting up an email account.",
+      ],
+      [
         "Join Mandarin stories and songs together with your family at Calabazas Library.",
         "Bring your family to Calabazas Library for stories and songs in Mandarin.",
       ],
@@ -2573,6 +2581,10 @@ const EDITS = {
       ["Listen to stories and join activities honoring", "Listen to stories and join in activities honoring"],
       ["Dress up in costume and join crafts, treats, and a parade at Berryessa Library's free Halloween party, no registration needed.", "Dress up in costume for crafts, treats, and a parade at Berryessa Library's free Halloween party. No registration needed."],
       ["a 15-20 minute session", "a 15-20-minute session"],
+      [
+        "Get one-on-one math tutoring from a volunteer in a 15-20-minute session at the library.",
+        "Get 15 to 20 minutes of one-on-one math tutoring from a volunteer at the library.",
+      ],
       ["Watch K-3 readers pair with coaches for one-on-one practice at Reading Buddies at Joyce Ellington Library.", "Kids in grades K-3 can practice reading one-on-one with a coach at Joyce Ellington Library."],
       ["Practice English vocabulary and grammar with volunteer instructor Mike in this Spanish-speakers' beginner class.", "Practice English vocabulary and grammar with volunteer instructor Mike in this beginner class for Spanish speakers."],
       ["at a weekly Monday art session", "at a Monday art session"],
