@@ -117,6 +117,11 @@ const SCCLD_ONLINE_REGISTRATION_EDIT = [
   "Space is limited. Online registration is required.",
 ];
 
+const SCCLD_CUPERTINO_ESL_MEETING_EDIT = [
+  /We will be holding ongoing weekly meetings in (Room [A-Z0-9-]+ on the [a-z0-9-]+ floor)\./g,
+  "The club meets weekly in $1.",
+];
+
 const SCCLD_LOS_ALTOS_STORYTIME_TICKET_EDIT = [
   "Due to limited space, we will begin handing out free tickets starting at 10 a.m. We look forward to seeing you there!",
   "Space is limited. The library begins handing out free tickets at 10 a.m.",
@@ -2879,6 +2884,7 @@ const EDITS = {
     attendanceNote: [
       SCCLD_BABY_SIGN_AGE_EDIT,
       SCCLD_SENSORY_PLAY_AUDIENCE_EDIT,
+      SCCLD_CUPERTINO_ESL_MEETING_EDIT,
       ...SCCLD_OPEN_MIC_EDITS,
       ...SCCLD_BOOK_DISCUSSION_EDITS,
       SCCLD_LOS_ALTOS_STORYTIME_TICKET_EDIT,
@@ -3238,6 +3244,7 @@ const EDITS = {
       ["strong smells of glue, and the sound of fans", "strong smells of glue and the sound of fans"],
       ["If you are just here for the vibes there is no need to register!", "If you are just here for the vibes, there is no need to register!"],
       [". *We will be holding ongoing weekly meetings", ". We will be holding ongoing weekly meetings"],
+      SCCLD_CUPERTINO_ESL_MEETING_EDIT,
       [". *We can supply some knitting and crochet supplies,", ". We can supply some knitting and crochet supplies,"],
       [
         "We can supply some knitting and crochet supplies, but everyone is encouraged to bring their own knitting needles, crochet hooks and yarn.",
@@ -4420,6 +4427,10 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "Warm wishes and warm drinks December's social hour is a holiday special. Join us for a drop-in card-making event to share winter warmth with older adults.",
+        "December's social hour is a holiday special with warm drinks. Drop in to make cards for older adults.",
+      ],
       [
         "After the Thanksgiving Break, we will resume on Tuesday, December 1, with 2014's California Water Crisis, an educational game by Alfred Twu about California water politics.",
         "Game Nights resume on Tuesday, December 1, after Thanksgiving break. Play California Water Crisis (2014), Alfred Twu's educational game about California water politics.",

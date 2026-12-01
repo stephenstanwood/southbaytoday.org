@@ -299,6 +299,31 @@ test("Campbell civic copy restores sourced transportation measures without renam
     "Campbell Technology Park and nearby streets.");
 });
 
+test("civic copy keeps agenda items distinct from meetings and outcomes", () => {
+  const headlines = [
+    [
+      "Cupertino council closed session listed two lawsuits, including a YIMBY case",
+      "Cupertino council agenda lists a closed session on two lawsuits, including a YIMBY case",
+    ],
+    [
+      "Cupertino council agenda listed ordinance on council pay",
+      "Cupertino council agenda lists an ordinance on member pay",
+    ],
+    [
+      "Proposal to create La Avenida Cultural District surfaces at Rules Committee",
+      "Rules Committee agenda lists La Avenida Cultural District proposal",
+    ],
+  ];
+  for (const [before, after] of headlines) {
+    assert.equal(polishCivicModifiers(before), after);
+    assert.equal(polishCivicModifiers(after), after);
+  }
+  const before = "The agenda was for reviewing the draft December 1 council agenda.";
+  const after = "The committee was scheduled to review the draft December 1 City Council agenda.";
+  assert.equal(polishCivicCopy(before), after);
+  assert.equal(polishCivicCopy(after), after);
+});
+
 test("refreshed Campbell digest keeps the reviewed transcript and fence wording", () => {
   const summary = "The source for the November 2, 2026, Campbell City Council meeting is a video transcript, so this describes what the transcript shows was before the Council. The agenda centered on a 290-home housing development.";
   const topic = "The proposal would increase fence/wall height to 8 ft along Highway 17. Staff described it as a 'builder's remedy' project.";

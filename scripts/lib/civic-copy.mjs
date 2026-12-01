@@ -39,6 +39,12 @@ export function polishCivicModifiers(text, { cityId } = {}) {
         "Cupertino council agenda lists closed session on two lawsuits against the city")
       .replace("Council closed session listed two lawsuits against Cupertino, including YIMBY suit",
         "Cupertino council agenda lists a closed session on two lawsuits against the city, including a YIMBY suit")
+      .replace("Cupertino council closed session listed two lawsuits, including a YIMBY case",
+        "Cupertino council agenda lists a closed session on two lawsuits, including a YIMBY case")
+      .replace("Cupertino council agenda listed ordinance on council pay",
+        "Cupertino council agenda lists an ordinance on member pay")
+      .replace("Proposal to create La Avenida Cultural District surfaces at Rules Committee",
+        "Rules Committee agenda lists La Avenida Cultural District proposal")
       .replace("69-stall surface parking lot proposed on demolished site at 2740 Scott Boulevard",
         "69-stall surface parking lot proposed at 2740 Scott Boulevard")
       .replace("Rebuild and addition plus attached JADU permitted at 1145 Littlejohn Way",
@@ -54,6 +60,8 @@ export function polishCivicCopy(text, { cityId } = {}) {
   return typeof text === "string"
     ? polishCivicModifiers(text, { cityId }).replace(FULL_DATE_IN_PROSE, "$1,").replace(SQUARE_FOOT_MODIFIER, "$1-square-foot ")
       .replace(/\bA Oct\. (?=\d{1,2}\b)/g, "An Oct. ")
+      .replace("The agenda was for reviewing the draft December 1 council agenda.",
+        "The committee was scheduled to review the draft December 1 City Council agenda.")
       .replace("A permit was issued for a tenant improvement to an existing office building at 2115 O'Nel Drive, listed under Lattice Semiconductor Corp.",
         "A permit listed under Lattice Semiconductor Corp. covers a tenant improvement to an existing office building at 2115 O'Nel Drive.")
       .replace(/A permit was issued for an office tenant improvement for Lattice Semiconductor Corp at 2115 O'Nel Drive, with a permit valuation of (\$[\d,]+)\. It is an interior build-out of an existing building\./,
