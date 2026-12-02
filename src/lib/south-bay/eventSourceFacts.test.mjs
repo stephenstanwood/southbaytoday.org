@@ -343,7 +343,6 @@ test("the View Teen Center fixes the booked hours and keeps the parent exception
   const activityUrl = (id) => "https://anc.apm.activecommunities.com/mountainviewrecreation/activity/search/detail/" + id + "?onlineSiteId=0&from_original_cui=true";
   const takeover = { date: "2027-01-22", url: activityUrl("19728"), time: "7:00 PM", endTime: "9:00 PM", category: "music" };
   const workshop = { date: "2027-01-21", url: activityUrl("19730"), time: "4:30 PM", endTime: "5:30 PM", audienceAge: "all" };
-  const movie = { id: "inbound-b5379a27a4613436", date: "2026-12-05", audienceAge: "all" };
   const memberNote = "For Mountain View and Los Altos students in grades 6–12 with a View Teen Center membership.";
   assert.deepEqual(applyVerifiedEventFacts(takeover), {
     ...takeover, time: "6:00 PM", endTime: "8:00 PM", category: "community", cost: "free",
@@ -353,9 +352,27 @@ test("the View Teen Center fixes the booked hours and keeps the parent exception
     ...workshop, time: "5:30 PM", endTime: "6:30 PM", cost: "free",
     attendanceNote: memberNote + " Parents are welcome.",
   });
-  assert.deepEqual(applyVerifiedEventFacts(movie), {
-    ...movie, audienceAge: "kids", kidFriendly: true, attendanceNote: memberNote,
-  });
+});
+
+test("the View Teen Center's dated drop-ins use the city's calendar when the newsletter has no event link", () => {
+  const calendar = "https://www.mountainview.gov/our-city/departments/community-services/recreation/youth-teens/the-view-teen-center/programs-and-events";
+  const memberNote = "For Mountain View and Los Altos students in grades 6–12 with a View Teen Center membership.";
+  for (const [date, id] of [
+    ["2026-12-05", "inbound-b5379a27a4613436"],
+    ["2026-12-19", "inbound-b2081034c50867a9"],
+    ["2026-12-21", "inbound-61588cdf2938461a"],
+  ]) {
+    const listing = { id, date, url: "", audienceAge: "all" };
+    const reviewed = applyVerifiedEventFacts(listing);
+    assert.deepEqual(reviewed, {
+      ...listing, url: calendar, audienceAge: "kids", kidFriendly: true, attendanceNote: memberNote,
+    });
+    assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+    const withEventLink = { ...listing, url: "https://www.mountainview.gov/event-detail" };
+    assert.equal(applyVerifiedEventFacts(withEventLink).url, withEventLink.url);
+    const otherDate = { ...listing, date: "2026-12-24" };
+    assert.deepEqual(applyVerifiedEventFacts(otherDate), otherDate);
+  }
 });
 
 test("Cambrian's December 1 coding class retains its online cutoff and walk-in instructions", () => {

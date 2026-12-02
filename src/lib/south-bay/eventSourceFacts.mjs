@@ -560,16 +560,19 @@ const CORRECTIONS = [
     appendAttendanceNote: "The Campbell Chamber lists 5:30–7:30 PM. The Campbell Community Toy Program lists 6–8 PM. Confirm the hours with The Pruneyard before going.",
     copyReplacements: [[/Pete's Coffee/g, "Peet's Coffee"]],
   },
-  // The city's November 30 Teen Center newsletter lists these three
-  // activities. The facility requires membership for drop-in access.
-  // https://www.mountainview.gov/our-city/departments/community-services/recreation/youth-teens/teen-programs/the-view-teen-center
+  // The city's November 30 Teen Center newsletter lists these activities
+  // and links to the activity calendar. Drop-in access requires membership.
   ...[
     ["2026-12-05", "inbound-b5379a27a4613436"],
     ["2026-12-19", "inbound-b2081034c50867a9"],
     ["2026-12-21", "inbound-61588cdf2938461a"],
   ].map(([date, id]) => ({
     date, id,
-    facts: { audienceAge: "kids", kidFriendly: true },
+    facts: event => ({
+      url: event.url || "https://www.mountainview.gov/our-city/departments/community-services/recreation/youth-teens/the-view-teen-center/programs-and-events",
+      audienceAge: "kids",
+      kidFriendly: true,
+    }),
     appendAttendanceNote: "For Mountain View and Los Altos students in grades 6–12 with a View Teen Center membership.",
   })),
   // Mountain View's ActiveNet activity pages confirm free admission and
