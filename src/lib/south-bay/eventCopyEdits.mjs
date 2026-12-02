@@ -31,6 +31,10 @@ const SJPL_READING_SESSION_EDITS = [
     "No advance registration is required. Sessions are available on a first-come, first-served basis. Session length may depend on how many volunteers and students attend.",
   ],
   [
+    "Pre-registration not required. However, reading sessions are available on a first-come, first-served basis and the duration of reading sessions may be limited depending on the number of volunteers and/or participating children.",
+    "No advance registration is required. Sessions are first come, first served. Session length may depend on how many volunteers are available and how many children attend.",
+  ],
+  [
     /Pre-registration not required\. However, reading sessions are available on a first-come, first-served basis and the duration of reading sessions will be (\d+) minutes\./g,
     "No advance registration is required. Sessions last $1 minutes and are available on a first-come, first-served basis.",
   ],
@@ -1882,6 +1886,10 @@ const EDITS = {
       ["They will ask questions about the books being read to encourage reading comprehension.", "The reading buddy will ask questions about the books to help children understand what they read."],
       [/(interaction with [\p{L}-]+) who has been trained/gu, "$1, who has been trained"],
       ["Availability of Reading Buddies is on a first-come, first-served basis.", "Reading Buddies are available on a first-come, first-served basis."],
+      [
+        "Our Teens Reach volunteers will be hosting an in-person toy drive where you can drop off new toys that will be donated to a local community organization. Please bring new toys in their original packaging, without gift wrap.",
+        "Teens Reach volunteers will collect new toys in person for a local community organization. Bring new, unwrapped toys in their original packaging.",
+      ],
       ...SJPL_READING_SESSION_EDITS,
       SJPL_CHILD_TICKET_EDIT,
       SJPL_COMMUNITY_ROOM_SEATING_EDIT,
@@ -3225,6 +3233,18 @@ const EDITS = {
     ],
     description: [
       [
+        "We're hosting a campaign! Feel free to drop in and grab a premade character sheet or bring your own! " +
+          "Snacks and refreshments provided. For ages 13+. No registration required and walk-ins welcome. " +
+          "For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event.",
+        "Drop in for the campaign. Pick up a premade character sheet or bring your own. " +
+          "Snacks and refreshments are provided. The campaign is for ages 13 and up. No registration is required. " +
+          "For accessibility accommodations such as ASL, submit the form at sccld.org/accessibility at least 7 days before the event.",
+      ],
+      [
+        "Meet other cubers, learn new techniques, and have fun! Hosted by the Milpitas High School Rubik's Cube Club. Snacks and drinks provided. For ages 12+.",
+        "The Milpitas High School Rubik's Cube Club hosts this event for ages 12 and up. Meet other cubers and learn new techniques. Snacks and drinks are provided.",
+      ],
+      [
         "We may not have snow, but we can still play in a wintery way, with a variety of snowy-themed crafts and play activities.",
         "Even without snow, children can try snow-themed crafts and play activities.",
       ],
@@ -4434,6 +4454,12 @@ const EDITS = {
     ],
     description: [
       [
+        "Six-time Grammy winner Samara Joy performs an evening show presented by San Jose Jazz, on the theatre's 100th anniversary weekend. " +
+          "Lobby doors open at 6:30 PM. Presale starts Dec 3 and general on-sale is Dec 8.",
+        "Six-time Grammy winner Samara Joy performs an evening show presented by San Jose Jazz during the theatre's 100th anniversary weekend. " +
+          "Lobby doors open at 6:30 PM. The presale starts December 3, and public ticket sales start December 8.",
+      ],
+      [
         "Free community ornament-making workshop hosted by Pacific Art League at the Huddle at Google Visitor Experience.",
         "Pacific Art League hosts this free community ornament-making workshop at the Huddle at Google Visitor Experience.",
       ],
@@ -4633,6 +4659,10 @@ const EDITS = {
       ["560/Reading Room, 5th Floor, SJSU Special Collections & Archives", "SJSU Special Collections & Archives, Reading Room 560 (5th Floor)"],
     ],
     description: [
+      [
+        'Join the SJSU Symphony Orchestra to close out the end of the Fall semester with Philip Glass\'s mesmerizing Symphony No. 4, "Heroes."',
+        'The SJSU Symphony Orchestra closes the fall semester with Philip Glass\'s Symphony No. 4, "Heroes."',
+      ],
       [
         "An acclaimed weekly lecture series brings in artists, designers, and critical theorists from around the world, broadening the students' experiential base and complementing local offerings.",
         "The weekly series adds to local arts programming and gives students a chance to hear from artists, designers, and critical theorists from around the world.",
