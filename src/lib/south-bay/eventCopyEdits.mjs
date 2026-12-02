@@ -2560,6 +2560,10 @@ const EDITS = {
           "Volunteers work one-on-one with students, listening as they read and helping with phonics, sight words, and comprehension.",
       ],
       [
+        "Call us at: (408) 808-3060. Email Rebecca Quan at: Rebecca.quan@sjlibrary.org.",
+        "Call (408) 808-3060 or email Rebecca Quan at Rebecca.quan@sjlibrary.org.",
+      ],
+      [
         "Are you or your loved ones struggling with using a smartphone, downloading apps, or making video calls to see the family?",
         "Do you or your loved ones need help using a smartphone, downloading apps, or making video calls with family?",
       ],
