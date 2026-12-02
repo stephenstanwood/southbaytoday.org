@@ -2036,6 +2036,23 @@ const CORRECTIONS = [
       && /\bpriority will be given to patrons with appointments\b/i.test(event.description || ""),
     appendAttendanceNote: "Drop-ins are welcome. The library recommends an appointment and gives priority to people who book one.",
   },
+  // The library's booking panel is informational and its description gives
+  // the drop-in and capacity terms readers need before heading to the branch.
+  {
+    date: "2026-12-04",
+    matches: event => /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/6a6cdf02cca66c2f00a7571a\/?$/.test(event.url || "")
+      && (!event.registration || event.registration === REGISTRATION_NONE)
+      && /\bdrop-ins are accepted\b/i.test(event.description || "")
+      && /\bpriority will be given to patrons with appointments\b/i.test(event.description || ""),
+    appendAttendanceNote: "Drop-ins are welcome. The library gives priority to people who make an appointment. Call 408-808-3060 to book.",
+  },
+  {
+    date: "2026-12-03",
+    matches: event => /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/6ad13dc829c3d600333034e3\/?$/.test(event.url || "")
+      && (!event.registration || event.registration === REGISTRATION_NONE)
+      && /\bfree,? with limited capacity\.\s+no registration required\b/i.test(event.description || ""),
+    appendAttendanceNote: "Space is limited. No registration required.",
+  },
   // The library's listing describes a sale by teen vendors during the show.
   {
     date: "2026-11-21",

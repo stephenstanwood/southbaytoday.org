@@ -47,6 +47,32 @@ test("the Huddle's dated calendar corrects the ornament workshop on refresh and 
   assert.equal(redirects.get("2026-12-11-bookpage-ornament-workshop"), "2026-12-12-bookpage-ornament-workshop");
 });
 
+test("the Evergreen and Berryessa tech sessions show the library's attendance terms", () => {
+  const cases = [
+    {
+      date: "2026-12-04",
+      url: "https://sjpl.bibliocommons.com/v2/events/6a6cdf02cca66c2f00a7571a",
+      description: "Drop-ins are accepted. How to make an appointment: Priority will be given to patrons with appointments.",
+      note: "Drop-ins are welcome. The library gives priority to people who make an appointment. Call 408-808-3060 to book.",
+    },
+    {
+      date: "2026-12-03",
+      url: "https://sjpl.bibliocommons.com/events/6ad13dc829c3d600333034e3",
+      description: "Free with limited capacity. No registration required.",
+      note: "Space is limited. No registration required.",
+    },
+  ];
+  for (const { note, ...event } of cases) {
+    const verified = applyVerifiedEventFacts(event);
+    assert.equal(verified.attendanceNote, note);
+    assert.deepEqual(applyVerifiedEventFacts(verified), verified);
+    const full = { ...event, registration: "full" };
+    assert.deepEqual(applyVerifiedEventFacts(full), full);
+    const changed = { ...event, description: "Check with the library for availability." };
+    assert.deepEqual(applyVerifiedEventFacts(changed), changed);
+  }
+});
+
 test("dated Sunnyvale listings retain admission and registration details from the city bulletins", () => {
   const seniorWorkshop = {
     date: "2026-12-02",
