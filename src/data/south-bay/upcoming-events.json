@@ -25698,7 +25698,7 @@
       "address": "760 Lakechime Drive, Sunnyvale, CA 94089",
       "city": "sunnyvale",
       "category": "community",
-      "cost": null,
+      "cost": "free",
       "description": "Drop in for free board and card games, including strategy and family-friendly games. All ages are welcome. No registration is required. Space is limited and available on a first-come, first-served basis.",
       "url": "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/43243c7",
       "source": "City Newsletter",
@@ -25706,7 +25706,8 @@
       "audienceAge": "all",
       "image": "https://images.unsplash.com/photo-1770732165218-aaaf6c5f320d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxjb21tdW5pdHklMjBldmVudCUyMGdhdGhlcmluZyUyMG91dGRvb3J8ZW58MHwyfHx8MTc3NzIzMDYxNXww&ixlib=rb-4.1.0&q=80&w=400",
       "blurb": "Drop in at Lakewood Branch Library for strategy games, card games, and family favorites. Space is first come, first served.",
-      "firstSeenAt": "2026-11-25T20:27:31.542Z"
+      "firstSeenAt": "2026-11-25T20:27:31.542Z",
+      "registration": "none"
     },
     {
       "id": "inbound-8112c05abc0c2ee0",
@@ -25719,7 +25720,7 @@
       "address": "760 Lakechime Drive, Sunnyvale, CA 94089",
       "city": "sunnyvale",
       "category": "community",
-      "cost": null,
+      "cost": "free",
       "description": "Drop in for free board and card games, including strategy and family-friendly games. All ages are welcome. No registration is required. Space is limited and available on a first-come, first-served basis.",
       "url": "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/43243c7",
       "source": "City Newsletter",
@@ -25727,7 +25728,8 @@
       "audienceAge": "all",
       "image": "https://images.unsplash.com/photo-1770732165218-aaaf6c5f320d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxjb21tdW5pdHklMjBldmVudCUyMGdhdGhlcmluZyUyMG91dGRvb3J8ZW58MHwyfHx8MTc3NzIzMDYxNXww&ixlib=rb-4.1.0&q=80&w=400",
       "blurb": "Drop in at Lakewood Branch Library for strategy games, card games, and family favorites. Space is first come, first served.",
-      "firstSeenAt": "2026-11-25T20:27:31.542Z"
+      "firstSeenAt": "2026-11-25T20:27:31.542Z",
+      "registration": "none"
     },
     {
       "id": "inbound-a27c44d97a5b2515",
@@ -25740,7 +25742,7 @@
       "address": "760 Lakechime Drive, Sunnyvale, CA 94089",
       "city": "sunnyvale",
       "category": "community",
-      "cost": null,
+      "cost": "free",
       "description": "Drop in for free board and card games, including strategy and family-friendly games. All ages are welcome. No registration is required. Space is limited and available on a first-come, first-served basis.",
       "url": "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/43243c7",
       "source": "City Newsletter",
@@ -25748,7 +25750,8 @@
       "audienceAge": "all",
       "image": "https://images.unsplash.com/photo-1770732165218-aaaf6c5f320d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxjb21tdW5pdHklMjBldmVudCUyMGdhdGhlcmluZyUyMG91dGRvb3J8ZW58MHwyfHx8MTc3NzIzMDYxNXww&ixlib=rb-4.1.0&q=80&w=400",
       "blurb": "Drop in at Lakewood Branch Library for strategy games, card games, and family favorites. Space is first come, first served.",
-      "firstSeenAt": "2026-11-25T20:27:31.542Z"
+      "firstSeenAt": "2026-11-25T20:27:31.542Z",
+      "registration": "none"
     },
     {
       "id": "stanford-54612098436621-2026-12-01",
@@ -26136,18 +26139,23 @@
       "time": "1:00 PM",
       "endTime": "2:00 PM",
       "venue": "Sunnyvale Senior Center",
-      "address": "Sunnyvale Senior Center, Laurel Room",
+      "address": "550 E. Remington Drive, Sunnyvale, CA 94087",
       "city": "sunnyvale",
       "category": "community",
-      "cost": null,
+      "cost": "free",
       "description": "Tips for handling the hustle and bustle of the holiday season, with hot cider and treats. Free for ages 50 and up. Space is limited and registration is required.",
       "url": "https://anc.apm.activecommunities.com/sunnyvaleactivities/activity/search/detail/2966?onlineSiteId=0&locale=en-US&from_original_cui=true",
       "source": "City Newsletter",
       "kidFriendly": false,
-      "audienceAge": "all",
+      "audienceAge": "adult",
       "image": "https://images.unsplash.com/photo-1770732165218-aaaf6c5f320d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxjb21tdW5pdHklMjBldmVudCUyMGdhdGhlcmluZyUyMG91dGRvb3J8ZW58MHwyfHx8MTc3NzIzMDYxNXww&ixlib=rb-4.1.0&q=80&w=400",
       "blurb": "Pick up tips for handling the holiday season over hot cider and treats; registration is required and space is limited.",
-      "firstSeenAt": "2026-12-01T19:02:52.135Z"
+      "firstSeenAt": "2026-12-01T19:02:52.135Z",
+      "registration": "required",
+      "sourceAudiences": [
+        "Adults, ages 50+"
+      ],
+      "attendanceNote": "Free for ages 50 and up. Register in advance and meet in the Laurel Room at the Sunnyvale Senior Center."
     },
     {
       "id": "inbound-b9a01b3d66ac7da7",
@@ -27802,7 +27810,7 @@
       "time": "7:00 PM",
       "endTime": null,
       "venue": "The Studio",
-      "address": "The Studio, Stanford, CA",
+      "address": "327 Lasuen St, Stanford, CA 94305",
       "city": "palo-alto",
       "category": "music",
       "cost": null,
@@ -27813,7 +27821,8 @@
       "audienceAge": "all",
       "image": "https://images.unsplash.com/photo-1763889245414-7f6e8e2a34ce?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxsaXZlJTIwbXVzaWMlMjBjb25jZXJ0JTIwcGVyZm9ybWFuY2V8ZW58MHwyfHx8MTc3NzIzMDYxNnww&ixlib=rb-4.1.0&q=80&w=400",
       "blurb": "Hear violin and classical guitar blend Eastern and Western sound with rock energy.",
-      "firstSeenAt": "2026-08-30T19:43:29.475Z"
+      "firstSeenAt": "2026-08-30T19:43:29.475Z",
+      "attendanceNote": "Stanford Live lists a second performance at 9 PM. Check ticket availability for your preferred show."
     },
     {
       "id": "inbound-8e7f3e227dcfaaed",

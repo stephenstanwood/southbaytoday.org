@@ -18,6 +18,29 @@ import { isEventPublishable } from "./eventOccurrence.mjs";
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("dated Sunnyvale listings retain admission and registration details from the city bulletins", () => {
+  const seniorWorkshop = {
+    date: "2026-12-02",
+    title: "Getting Through the Holidays",
+    url: "https://anc.apm.activecommunities.com/sunnyvaleactivities/activity/search/detail/2966?onlineSiteId=0",
+    audienceAge: "all",
+  };
+  const workshop = applyVerifiedEventFacts(seniorWorkshop);
+  assert.equal(workshop.cost, "free");
+  assert.equal(workshop.audienceAge, "adult");
+  assert.equal(workshop.registration, "required");
+  assert.match(workshop.attendanceNote, /50 and up.*Laurel Room/);
+  assert.equal(applyVerifiedEventFacts({ ...seniorWorkshop, registration: "full" }).registration, "full");
+  assert.deepEqual(applyVerifiedEventFacts(workshop), workshop);
+
+  const boardGames = { date: "2026-12-05", id: "inbound-4af32b7e61ff706b", cost: null };
+  const games = applyVerifiedEventFacts(boardGames);
+  assert.equal(games.cost, "free");
+  assert.equal(games.registration, "none");
+  const later = { ...boardGames, date: "2026-12-26" };
+  assert.equal(applyVerifiedEventFacts(later), later);
+});
+
 test("Sunnyvale's December newsletter supplies study hall admission and the dance contact", async () => {
   const { fetchInboundEvents } = await import("../../../scripts/generate-events.mjs");
   const bulletin = "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/4335026";

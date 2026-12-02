@@ -187,6 +187,28 @@ const CORRECTIONS = [
     },
     appendAttendanceNote: `Buy tickets in advance and select a 30-minute arrival window. ${SUNNYVALE_SANTA_PRICE}`,
   },
+  // The city's December bulletin links this 50+ workshop, and its Senior
+  // Center newsletter confirms free admission, advance signup and the room.
+  // https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/4335026
+  {
+    date: "2026-12-02",
+    matches: event => event.title === "Getting Through the Holidays"
+      && /^https:\/\/anc\.apm\.activecommunities\.com\/sunnyvaleactivities\/activity\/search\/detail\/2966(?:[?#]|$)/.test(event.url || ""),
+    facts: {
+      address: "550 E. Remington Drive, Sunnyvale, CA 94087",
+      cost: "free", registration: REGISTRATION_REQUIRED, audienceAge: "adult",
+      sourceAudiences: ["Adults, ages 50+"], kidFriendly: false,
+    },
+    appendAttendanceNote: "Free for ages 50 and up. Register in advance and meet in the Laurel Room at the Sunnyvale Senior Center.",
+  },
+  // Stanford Live lists two separate performances at The Studio. Keep the
+  // first show's calendar time and tell readers about the second option.
+  {
+    date: "2026-12-04",
+    url: "https://live.stanford.edu/events/26-27season/studio/arcostrum/",
+    facts: { address: "327 Lasuen St, Stanford, CA 94305" },
+    appendAttendanceNote: "Stanford Live lists a second performance at 9 PM. Check ticket availability for your preferred show.",
+  },
   // The Palo Alto Art Center's December 1 newsletter mentions an RSVP link.
   // The imported occurrence has no link or evidence that RSVPs are required.
   {
@@ -1337,11 +1359,13 @@ const CORRECTIONS = [
     ["2026-12-19", "inbound-a27c44d97a5b2515"],
   ].map(([date, id]) => ({
     date, id,
-    facts: {
+    facts: event => ({
       url: "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/43243c7",
       venue: "Lakewood Branch Library, Program Room",
       address: "760 Lakechime Drive, Sunnyvale, CA 94089",
-    },
+      cost: event.cost ?? "free",
+      registration: event.registration ?? REGISTRATION_NONE,
+    }),
   })),
   // The November 29 library bulletin confirms the occurrence, rooms and free
   // admission. Use it for the newsletter copies missing an occurrence link.
