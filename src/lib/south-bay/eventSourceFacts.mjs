@@ -22,6 +22,8 @@ const PANAMA_DECEPTION_REMINDER = /\s*\bRegistration is not required, but (?:reg
 const TURKEY_TROT_RACE_INFO = "https://www.svturkeytrot.com/general-race-info/";
 const SUNNYVALE_DECEMBER_ACTIVITIES = "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/4335026";
 const NUMU_FESTIVE_NIGHT_ADMISSION = "$5 through December 10 and $10 on December 11. Free for NUMU members, Los Gatos residents, and guests under 18.";
+const SUNNYVALE_SANTA_TICKETS = "https://anc.apm.activecommunities.com/sunnyvaleactivities/activity/search/detail/2146?onlineSiteId=0&locale=en-US&from_original_cui=true";
+const SUNNYVALE_SANTA_PRICE = "$15 per person before fees. Children 2 and under are free and do not need a ticket.";
 
 const ALMADEN_TECH_HELP_COPY = [
   [/\bLibby \(formerly OverDrive\)/gi, "Libby from OverDrive"],
@@ -165,6 +167,61 @@ function gambleGardenAdmissionFacts(event, cost, costNote) {
 // Only the first matching correction applies. Extend an existing occurrence's
 // rule when revisiting it so newer metadata cannot mask its earlier copy repair.
 const CORRECTIONS = [
+  // Sunnyvale's bulletin gives the center and start. Its booking page says
+  // tickets must be purchased in advance and lists timed arrival windows.
+  // https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/42b4291
+  {
+    date: "2026-12-05",
+    matches: event => event.title === "Breakfast with Santa" && (
+      event.url === SUNNYVALE_SANTA_TICKETS
+      || (!event.url && event.city === "sunnyvale" && event.venue === "Sunnyvale Senior Center")
+    ),
+    facts: {
+      url: SUNNYVALE_SANTA_TICKETS,
+      venue: "Sunnyvale Senior Center",
+      address: "550 E. Remington Drive, Sunnyvale, CA 94087",
+      time: "8:30 AM",
+      cost: "paid",
+      costNote: SUNNYVALE_SANTA_PRICE,
+      registration: REGISTRATION_REQUIRED,
+    },
+    appendAttendanceNote: `Buy tickets in advance and select a 30-minute arrival window. ${SUNNYVALE_SANTA_PRICE}`,
+  },
+  // The Palo Alto Art Center's December 1 newsletter mentions an RSVP link.
+  // The imported occurrence has no link or evidence that RSVPs are required.
+  {
+    date: "2026-12-06",
+    id: "inbound-b0f32ce1bdad6ffe",
+    facts: {
+      audienceAge: "kids",
+      blurb: "High school students can bring their own art project or join a group project at the Palo Alto Art Center.",
+    },
+    copyReplacements: [[/\s+An RSVP link is provided\.$/, ""]],
+  },
+  // The continuing education course supplies the audience and signup.
+  // https://stanford.cloud-cme.com/course/courseoverview?EID=60362&P=0
+  {
+    date: "2026-12-02",
+    url: "https://events.stanford.edu/event/pediatric-pulmonology-in-the-primary-care-setting",
+    facts: { cost: "free", registration: REGISTRATION_REQUIRED },
+    appendAttendanceNote: "Free for practitioners. Register through Stanford Medicine for the live webinar.",
+  },
+  // Stanford explicitly welcomes the public and makes signup optional.
+  {
+    date: "2026-12-02",
+    url: "https://events.stanford.edu/event/poetry-on-the-porch-with-stephanie-horvath-and-hieu-minh-nguyen",
+    facts: event => ({ category: "arts", cost: "free", registration: event.registration ?? REGISTRATION_NONE }),
+    appendAttendanceNote: "Open to the public. Registration is encouraged and optional.",
+  },
+  // The organizer's event page confirms the price with fees and public sale.
+  // https://sanjosejazz.org/events/an-evening-with-samara-joy/
+  {
+    date: "2027-04-17",
+    url: "https://www.sanjose.org/theaters/events/evening-samara-joy",
+    aliasUrls: ["https://sanjosejazz.org/events/an-evening-with-samara-joy/"],
+    facts: { category: "music", cost: "paid", costNote: "$59–$98 including fees." },
+    appendAttendanceNote: "Tickets are $59–$98 including fees. Public sales open December 8 at noon Pacific. Lobby doors open at 6:30 PM.",
+  },
   // The organizer's listing gives the walk times and the drop-in craft hours.
   // Its summary, which the Eventbrite adapter publishes, leaves both out.
   // https://www.eventbrite.com/e/holiday-hikes-hands-on-fun-with-environmental-volunteers-tickets-2003473352730
@@ -3955,12 +4012,21 @@ const CORRECTIONS = [
   {
     date: "2026-12-03",
     matches: event => /^https:\/\/(?:www\.)?sanjosejazz\.org\/events\/brass-queens\/?(?:[?#].*)?$/.test(event.url || "")
-      && event.title === "Brass Queens" && event.venue === "SJZ Break Room",
-    facts: {
+      && ((event.title === "Brass Queens" && event.venue === "SJZ Break Room")
+        || /^Brass Queens: Brooklyn Brass, NOLA Soul$/i.test(event.title || "")),
+    facts: event => ({
+      // The dated newsletter copy and the organizer's listing describe one
+      // performance. Converge on the show slot before the generator dedupes.
+      title: "Brass Queens", venue: "SJZ Break Room", time: "8:00 PM",
       cost: "paid", costNote: "$27 including fees",
+      ...(event.source === "San Jose Jazz" && {
+        occurrenceEvidence: event.occurrenceEvidence ?? {
+          kind: "first-party-occurrence-page", sourceUrl: event.url, date: event.date, time: "8:00 PM",
+        },
+      }),
       description: "Brass Queens is a female-led brass band from New York, blending New Orleans brass traditions with pop and reggaeton. The December 3 show at SJZ Break Room starts at 8 PM; doors open at 7 PM. Tickets are $27 including fees.",
       blurb: "Hear New York's female-led Brass Queens blend New Orleans brass traditions with pop and reggaeton at SJZ Break Room.",
-    },
+    }),
   },
   // Five published occurrences share an explicit body-text price and signup
   // condition that the OpenCities Cost-box-only parser missed. Never create

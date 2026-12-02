@@ -1,6 +1,6 @@
 {
   "generatedAt": "2026-12-01T23:54:25.281Z",
-  "eventCount": 1638,
+  "eventCount": 1636,
   "sources": [
     "Stanford Events",
     "SJSU Events",
@@ -24097,18 +24097,21 @@
       "time": "8:30 AM",
       "endTime": "11:00 AM",
       "venue": "Sunnyvale Senior Center",
-      "address": "Sunnyvale Senior Center",
+      "address": "550 E. Remington Drive, Sunnyvale, CA 94087",
       "city": "sunnyvale",
       "category": "family",
-      "cost": null,
+      "cost": "paid",
       "description": "Holiday breakfast with a photo with Santa. Tickets are $15 per person, and children 2 and under are free and do not need a ticket.",
-      "url": "",
+      "url": "https://anc.apm.activecommunities.com/sunnyvaleactivities/activity/search/detail/2146?onlineSiteId=0&locale=en-US&from_original_cui=true",
       "source": "City Newsletter",
       "kidFriendly": true,
       "audienceAge": "all",
       "image": "https://images.unsplash.com/photo-1768509196851-16084e78f6ac?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxmYW1pbHklMjBhY3Rpdml0eSUyMG91dGRvb3IlMjBwYXJrfGVufDB8Mnx8fDE3NzcyMzA2MTR8MA&ixlib=rb-4.1.0&q=80&w=400",
       "blurb": "Eat a holiday breakfast at the Sunnyvale Senior Center and get a photo with Santa; tickets are $15, free for children 2 and under.",
-      "firstSeenAt": "2026-12-01T23:11:55.715Z"
+      "firstSeenAt": "2026-12-01T23:11:55.715Z",
+      "costNote": "$15 per person before fees. Children 2 and under are free and do not need a ticket.",
+      "registration": "required",
+      "attendanceNote": "Buy tickets in advance and select a 30-minute arrival window. $15 per person before fees. Children 2 and under are free and do not need a ticket."
     },
     {
       "id": "d2e3788b718d",
@@ -24929,27 +24932,6 @@
       "audienceAge": "all",
       "blurb": "Gather at Veterans Community Plaza at Main and State Streets for the Los Altos Village Association's Holiday Tree Celebration on Friday evening.",
       "firstSeenAt": "2026-09-20T14:19:40.305Z"
-    },
-    {
-      "id": "stanford-54490676593211-2026-12-02",
-      "title": "How to Bike in Winter",
-      "date": "2026-12-02",
-      "displayDate": "Wed, Dec 2",
-      "time": "12:00 PM",
-      "endTime": "1:00 PM",
-      "ongoing": false,
-      "venue": "200-030, Lane History Corner, Main Quad",
-      "address": "",
-      "city": "palo-alto",
-      "category": "education",
-      "cost": null,
-      "description": "Dark by 5 PM. Freezing mornings. Rain on the way to class. None of that has to mean ditching your bike. This class shows you how to keep riding all winter without being cold, soaked, or invisible.",
-      "url": "https://events.stanford.edu/event/how-to-bike-in-winter",
-      "source": "Stanford Events",
-      "kidFriendly": false,
-      "audienceAge": "all",
-      "image": "https://localist-images.azureedge.net/photos/38511017081751/huge/7b0ef630b5f952971c64fe176deb4cc90b89f01f.jpg",
-      "firstSeenAt": "2026-12-01T23:11:55.715Z"
     },
     {
       "id": "midpen-b903b474e2dbb19e",
@@ -26673,7 +26655,9 @@
       "audienceAge": "all",
       "image": "https://localist-images.azureedge.net/photos/54304067940640/huge/e736d904e81e83a6a9e715adedde69443f283775.jpg",
       "blurb": "Join online to hear how primary care providers diagnose and manage children and young adults with pulmonary conditions.",
-      "firstSeenAt": "2026-12-01T23:11:55.715Z"
+      "firstSeenAt": "2026-12-01T23:11:55.715Z",
+      "registration": "required",
+      "attendanceNote": "Free for practitioners. Register through Stanford Medicine for the live webinar."
     },
     {
       "id": "inbound-d27668b3ac273f59",
@@ -27311,7 +27295,13 @@
       "blurb": "Hear New York's female-led Brass Queens blend New Orleans brass traditions with pop and reggaeton at SJZ Break Room.",
       "audienceAge": "all",
       "image": "https://sanjosejazz.org/wp-content/uploads/2026/11/Brass-Queens-8PC-3.jpg",
-      "firstSeenAt": "2026-11-09T19:09:19.725Z"
+      "firstSeenAt": "2026-11-09T19:09:19.725Z",
+      "occurrenceEvidence": {
+        "kind": "first-party-occurrence-page",
+        "sourceUrl": "https://sanjosejazz.org/events/brass-queens/",
+        "date": "2026-12-03",
+        "time": "8:00 PM"
+      }
     },
     {
       "id": "scu-5de54e22b3f7eb77",
@@ -30588,7 +30578,7 @@
       "venue": "California Theatre",
       "address": "345 South 1st Street, San Jose, CA 95113",
       "city": "san-jose",
-      "category": "arts",
+      "category": "music",
       "cost": "paid",
       "description": "San Jose Jazz is proud to present six-time Grammy-winning vocalist Samara Joy at The California Theatre, as part of the celebrations for the theatre's 100th anniversary and San Jose's 250th.",
       "url": "https://www.sanjose.org/theaters/events/evening-samara-joy",
@@ -30605,7 +30595,9 @@
       "audienceAge": "all",
       "photoRef": "places/ChIJwTUa-q_Mj4ARmwd8pIYvf7c/photos/AV-0GLcR09wbeiCX54BRuO3q1rewD07Tx6NmvcaIk_cJy4FUTcrdR5YNt-Jd5_NpIEAUE9yiNDeA7eyxmVp0wfE4OVaVq3Pi6dqvKBTX_xbjxoQw9YNq7eGtQ2Fo_TwlwFubdY0hlmspTO_BB9TCdqQ3Ir9Le3R8GmW1HtKDqTjPhX4r7vrC6YWQLMxpBifn02NBm1G7wpj2kQ08ppV3O6QO9Au_zzDRraUeLuQtS3kTb7aBAUCTMJ1DLc8CbefFB3vu1V02Dldo-xT0x3dsXIbPSPk4UXKLBRwT8GIY0v387bEOyyHMOdN_9YL06NtdwKfG4EqNmadjK_m2PTsFNSvn-x4rOK69mm_dKBGuWGxZqNeGBUyyQVyWV3cNxPv_h5lefMVoVmErPc22JS7yDMOHXqQ6ZXFqy24",
       "blurb": "Hear six-time Grammy-winning vocalist Samara Joy perform at the California Theatre, presented by San Jose Jazz.",
-      "firstSeenAt": "2026-12-01T23:11:55.715Z"
+      "firstSeenAt": "2026-12-01T23:11:55.715Z",
+      "costNote": "$59–$98 including fees.",
+      "attendanceNote": "Tickets are $59–$98 including fees. Public sales open December 8 at noon Pacific. Lobby doors open at 6:30 PM."
     },
     {
       "id": "sanjosetheaters-90b3577a871e54c2",
@@ -33020,27 +33012,6 @@
       "firstSeenAt": "2026-11-14T00:54:46.429Z"
     },
     {
-      "id": "inbound-0095cd001a6e0d2e",
-      "title": "Brass Queens: Brooklyn Brass, Nola Soul",
-      "date": "2026-12-03",
-      "displayDate": "Thu, Dec 3",
-      "time": "7:00 PM",
-      "endTime": null,
-      "venue": null,
-      "address": "",
-      "city": "san-jose",
-      "category": "music",
-      "cost": null,
-      "description": "San Jose Jazz presents Brass Queens, a show blending Brooklyn brass and New Orleans soul. The banner gives no time or venue.",
-      "url": "https://sanjosejazz.org/events/brass-queens/",
-      "source": "City Newsletter",
-      "kidFriendly": false,
-      "audienceAge": "all",
-      "image": "https://sanjosejazz.org/wp-content/uploads/2026/11/Brass-Queens-8PC-3.jpg",
-      "blurb": "Hear Brass Queens play a show blending Brooklyn brass and New Orleans soul, presented by San Jose Jazz.",
-      "firstSeenAt": "2026-12-01T23:11:55.715Z"
-    },
-    {
       "id": "midpen-71f066f5d9683b17",
       "title": "Summiting in Search of Manzanitas",
       "date": "2027-01-15",
@@ -34067,8 +34038,8 @@
       "venue": "Mariposa House",
       "address": "585 Capistrano Way, Stanford, CA 94305",
       "city": "palo-alto",
-      "category": "community",
-      "cost": null,
+      "category": "arts",
+      "cost": "free",
       "description": "",
       "url": "https://events.stanford.edu/event/poetry-on-the-porch-with-stephanie-horvath-and-hieu-minh-nguyen",
       "source": "Stanford Events",
@@ -34076,7 +34047,9 @@
       "audienceAge": "all",
       "image": "https://localist-images.azureedge.net/photos/54471709640817/huge/be82b0dd1e086676f51f3545513fcb23a4981f36.jpg",
       "blurb": "Hear poets Stephanie Horvath and Hieu Minh Nguyen at Mariposa House for Poetry on the Porch.",
-      "firstSeenAt": "2026-12-01T23:11:55.715Z"
+      "firstSeenAt": "2026-12-01T23:11:55.715Z",
+      "registration": "none",
+      "attendanceNote": "Open to the public. Registration is encouraged and optional."
     },
     {
       "id": "stanford-53809600871428-2026-12-02",
@@ -43340,13 +43313,13 @@
       "city": "palo-alto",
       "category": "arts",
       "cost": null,
-      "description": "The Art Center Teen Leadership group hosts an open studio for high school teens. Bring your own art project or join a community project, with music and snacks. An RSVP link is provided.",
+      "description": "The Art Center Teen Leadership group hosts an open studio for high school teens. Bring your own art project or join a community project, with music and snacks.",
       "url": "",
       "source": "City Newsletter",
       "kidFriendly": true,
-      "audienceAge": "all",
+      "audienceAge": "kids",
       "photoRef": "places/ChIJ21neJQW7j4ARlCPL950Syuw/photos/AV-0GLeocpWDtwFoQNASTCF4yXXeqgqvFOaPxZYlOuzMA4trb49Q_yuWqWLMSrDvVjbikVX8YE7Y8pf6lKSsMWALgF6H-UlGRCKweX_m9XLdFIb9Nw_JxBrXtSsg2i6j_8aWTdBoiJeHU28iS-yF0BHME_Co3xOIUNstiGJW2AuX-uRerKVxhWtG2eu_uB_bCp5ASPnnDd46-ZEJodgS2M2GwKdbMrkKkFrvUCZ239sdB5u6F79vZktnFvL4AKRR3FaK68vLS3BWkjWYSHHdO4W3wYEa5P2SkAPwSFQ35YXPJX5_DhSRYjrxdiZ_jO4rQo_aN2fbubgTHu9L9da_Su0ORI2HActPoqsZIGRLeetxLAigI0KnnR9VezcmyYBQZAGba4vZPNePf-UAbNQY7kUEpBUxP7SHDz0",
-      "blurb": "Bring your own art project or join a community project at a teen open studio with music and snacks; RSVP is required via the provided link.",
+      "blurb": "High school students can bring their own art project or join a group project at the Palo Alto Art Center.",
       "firstSeenAt": "2026-12-01T23:11:55.715Z"
     },
     {

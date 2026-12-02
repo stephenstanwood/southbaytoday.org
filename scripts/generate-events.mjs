@@ -810,6 +810,11 @@ function isPublicEvent(title, source, description, venue) {
       // https://stanford.cloud-cme.com/course/courseoverview?EID=57525&P=0
       // Evidence: docs/qa/2026-11-08-0207z-fact-check.md.
       if (/^Surgery M&M$/i.test(title || "")) return false;
+      // Transportation's registration form accepts only Stanford faculty,
+      // students and university staff. The calendar excerpt omits that gate.
+      // https://events.stanford.edu/event/how-to-bike-in-winter
+      // https://cvent.me/0vwY2e
+      if (title === "How to Bike in Winter" && /\bLane History Corner\b/i.test(venue || "")) return false;
       if (description && (/\bSUID\b/i.test(description) || /\bSUNet\s*ID\b/i.test(description))) return false;
       // Vaden Student Health Center is Stanford CAPS / student health — every
       // event there is enrolled-student-only by design (counseling drop-ins,

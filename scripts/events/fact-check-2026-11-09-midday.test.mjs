@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { scrapeCupertinoOpenCities } from "../playwright-scrapers.mjs";
 import { fetchInboundEvents } from "../generate-events.mjs";
+import { deduplicateEventSlots } from "../lib/event-url-dedup.mjs";
 import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFacts.mjs";
 import { resolveEventBlurbs } from "../../src/lib/south-bay/eventBlurbs.mjs";
 import { requiresAdvanceRegistration, requiresAttendanceConfirmation } from "../../src/lib/south-bay/eventFilters.mjs";
@@ -25,6 +26,27 @@ test("Brass Queens publication replaces another act's biography and keeps the ve
     { ...before, date: "2027-12-03" }, { ...before, venue: "Another room" },
     { ...before, title: "Black Nile" }, { ...before, url: "https://sanjosejazz.org/events/black-nile/" },
   ]) assert.deepEqual(applyVerifiedEventFacts(other), other);
+});
+
+test("the Brass Queens newsletter copy converges on the organizer's showtime and retires to its page", () => {
+  const organizer = applyVerifiedEventFacts(row("d42e1c65bf1b"));
+  const [newsletter] = fetchInboundEvents({
+    today: "2026-12-01",
+    events: [{
+      id: "brass-queens-announcement", title: "Brass Queens: Brooklyn Brass, NOLA Soul",
+      startsAt: "2026-12-03T00:00:00-08:00", sourceUrl: organizer.url, cityKey: "san-jose",
+    }],
+  });
+  assert.equal(newsletter.time, "8:00 PM");
+  const corrected = applyVerifiedEventFacts({ ...newsletter, time: "7:00 PM", venue: null });
+  assert.equal(corrected.time, organizer.time);
+  assert.equal(corrected.title, organizer.title);
+  assert.equal(corrected.venue, organizer.venue);
+  assert.deepEqual(deduplicateEventSlots([corrected, organizer]), [organizer]);
+  const previous = { ...newsletter, time: "7:00 PM", venue: null };
+  const ledger = retireSlugs({ entries: [] }, [organizer, previous], [organizer], "2026-12-01");
+  const { redirects } = resolveRetired(ledger, [organizer], [], "2026-12-01");
+  assert.equal(redirects.get("2026-12-03-brass-queens-brooklyn-brass-nola-soul"), "2026-12-03-brass-queens");
 });
 
 function cupertinoPage(details) {

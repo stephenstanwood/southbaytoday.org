@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-01T23:54:25.430Z",
+  "updatedAt": "2026-12-02T00:14:05.937Z",
   "retainDays": 90,
-  "count": 7853,
+  "count": 7855,
   "entries": [
     {
       "slug": "2026-09-11-a-gentleman-s-guide-to-love-and-murder",
@@ -160480,6 +160480,25 @@
       }
     },
     {
+      "slug": "2026-12-02-how-to-bike-in-winter",
+      "retiredAt": "2026-12-02T00:14:05.937Z",
+      "event": {
+        "id": "stanford-54490676593211-2026-12-02",
+        "title": "How to Bike in Winter",
+        "date": "2026-12-02",
+        "time": "12:00 PM",
+        "endTime": "1:00 PM",
+        "venue": "200-030, Lane History Corner, Main Quad",
+        "city": "palo-alto",
+        "url": "https://events.stanford.edu/event/how-to-bike-in-winter",
+        "image": "https://localist-images.azureedge.net/photos/38511017081751/huge/7b0ef630b5f952971c64fe176deb4cc90b89f01f.jpg",
+        "description": "Dark by 5 PM. Freezing mornings. Rain on the way to class. None of that has to mean ditching your bike. This class shows you how to keep riding all winter without being cold, soaked, or invisible.",
+        "kidFriendly": false,
+        "category": "education",
+        "source": "Stanford Events"
+      }
+    },
+    {
       "slug": "2026-12-02-joseph",
       "retiredAt": "2026-11-26T00:15:15.984Z",
       "event": {
@@ -160752,6 +160771,24 @@
         "kidFriendly": false,
         "category": "community",
         "source": "Meetup"
+      }
+    },
+    {
+      "slug": "2026-12-03-brass-queens-brooklyn-brass-nola-soul",
+      "retiredAt": "2026-12-02T00:14:05.937Z",
+      "event": {
+        "id": "inbound-0095cd001a6e0d2e",
+        "title": "Brass Queens: Brooklyn Brass, Nola Soul",
+        "date": "2026-12-03",
+        "time": "7:00 PM",
+        "city": "san-jose",
+        "url": "https://sanjosejazz.org/events/brass-queens/",
+        "image": "https://sanjosejazz.org/wp-content/uploads/2026/11/Brass-Queens-8PC-3.jpg",
+        "blurb": "Hear Brass Queens play a show blending Brooklyn brass and New Orleans soul, presented by San Jose Jazz.",
+        "description": "San Jose Jazz presents Brass Queens, a show blending Brooklyn brass and New Orleans soul. The banner gives no time or venue.",
+        "kidFriendly": false,
+        "category": "music",
+        "source": "City Newsletter"
       }
     },
     {
