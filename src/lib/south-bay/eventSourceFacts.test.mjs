@@ -231,6 +231,22 @@ test("the December 3 Pruneyard listing discloses the conflicting hours", () => {
   assert.deepEqual(applyVerifiedEventFacts(nextDay), nextDay);
 });
 
+test("Palo Alto Art Center's December 6 teen studio retains the organizer's RSVP link", () => {
+  const listing = {
+    id: "inbound-b0f32ce1bdad6ffe", date: "2026-12-06", url: "", cost: null,
+    description: "Open studio for high school students. An RSVP link is provided.",
+  };
+  const reviewed = applyVerifiedEventFacts(listing);
+  assert.equal(reviewed.url, "https://us.openforms.com/Form/50969373-861a-49e4-9969-d496d00516b6");
+  assert.equal(reviewed.description, "Open studio for high school students.");
+  assert.match(reviewed.attendanceNote, /asks high school students to RSVP/);
+  assert.equal(reviewed.registration, undefined);
+  assert.equal(reviewed.cost, null);
+  assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+  const anotherDay = { ...listing, date: "2026-12-13" };
+  assert.deepEqual(applyVerifiedEventFacts(anotherDay), anotherDay);
+});
+
 test("the View Teen Center fixes the booked hours and keeps the parent exception", () => {
   const activityUrl = (id) => "https://anc.apm.activecommunities.com/mountainviewrecreation/activity/search/detail/" + id + "?onlineSiteId=0&from_original_cui=true";
   const takeover = { date: "2027-01-22", url: activityUrl("19728"), time: "7:00 PM", endTime: "9:00 PM", category: "music" };

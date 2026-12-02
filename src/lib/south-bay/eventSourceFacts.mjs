@@ -209,15 +209,17 @@ const CORRECTIONS = [
     facts: { address: "327 Lasuen St, Stanford, CA 94305" },
     appendAttendanceNote: "Stanford Live lists a second performance at 9 PM. Check ticket availability for your preferred show.",
   },
-  // The Palo Alto Art Center's December 1 newsletter mentions an RSVP link.
-  // The imported occurrence has no link or evidence that RSVPs are required.
+  // The Palo Alto Art Center's December 1 newsletter requests an RSVP and
+  // links to the city's form for this occurrence.
   {
     date: "2026-12-06",
     id: "inbound-b0f32ce1bdad6ffe",
-    facts: {
+    facts: event => ({
+      url: event.url || "https://us.openforms.com/Form/50969373-861a-49e4-9969-d496d00516b6",
       audienceAge: "kids",
       blurb: "High school students can bring their own art project or join a group project at the Palo Alto Art Center.",
-    },
+    }),
+    appendAttendanceNote: "The Art Center asks high school students to RSVP using its form.",
     copyReplacements: [[/\s+An RSVP link is provided\.$/, ""]],
   },
   // The continuing education course supplies the audience and signup.
