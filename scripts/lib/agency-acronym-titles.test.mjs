@@ -215,6 +215,18 @@ test("permit descriptions strip feed flags and keep permit acronyms", () => {
     cleanPermitDescription("LATTICE SEMI-CONDUCTOR CORP (BEPM 100%) TENANT IMPROVEMENT", "Tenant Improvement", "Office"),
     "Lattice Semiconductor Corp Tenant Improvement",
   );
+  assert.equal(
+    cleanPermitDescription("BANK OF AMERICA (B 100%) EXTERIOR IMPROVEMENT", "Tenant Improvement", "Bank"),
+    "Bank of America Exterior Improvement",
+  );
+  assert.equal(
+    cleanPermitDescription("KAISER (BE 100%) UPS REPLACEMENT", "Tenant Improvement", "Medical/Dental Clinic"),
+    "Kaiser UPS Replacement",
+  );
+  assert.equal(
+    cleanPermitDescription("(BEPM100%) LOILOI BBQ TI", "Tenant Improvement", "Restaurant"),
+    "Loiloi BBQ TI",
+  );
 });
 
 // ---------------------------------------------------------------------------

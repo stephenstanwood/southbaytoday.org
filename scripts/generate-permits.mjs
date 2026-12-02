@@ -58,7 +58,7 @@ export function cleanDescription(raw, workType, subtype) {
   if (!raw) return workType ?? "";
   let s = raw.trim();
   // Omit the city's plan-review codes from reader-facing project names.
-  s = s.replace(/\((?:BEMP|BEPM|BEM|BEP)\s*\d+%\)\s*/gi, "");
+  s = s.replace(/\((?:BEMP|BEPM|BEM|BEP|BE|B)\s*\d+%\)\s*/gi, "");
   // Strip "(STAR)" flag
   s = s.replace(/\(STAR\)\s*/gi, "");
   // Strip "(B)" or "(E)" standalone flags
@@ -88,7 +88,7 @@ export function cleanDescription(raw, workType, subtype) {
     // SFD = single-family dwelling, MF = multi-family, DU = dwelling unit —
     // the same shape as ADU/SFR and just as unreadable title-cased ("Mf ADU
     // Unit 10", "Comm Hill 3.2 New Sfd").
-    .replace(/\b(Adu|Adus|Jadu|Ti|Sfr|Sfd|Mf|Du|Hvac|Pld)\b/g, (m) => m.toUpperCase())
+    .replace(/\b(Adu|Adus|Jadu|Ti|Sfr|Sfd|Mf|Du|Hvac|Pld|Ups|Bbq)\b/g, (m) => m.toUpperCase())
     .replace(/(?<=\p{L})(['’])S\b/gu, "$1s")
     // Restore the single-letter block/phase/building designation the small-word
     // rule above downcases. "Block A Family Affordable Apts" is a phase name,
