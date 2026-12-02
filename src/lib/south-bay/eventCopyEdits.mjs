@@ -3736,6 +3736,14 @@ const EDITS = {
       PALO_ALTO_PHOTOGRAPHY_NAME_EDIT,
       [": NOT Available", ": unavailable"],
       [
+        "Are you getting ready to apply for Medicare and are confused by the different plans to choose from?",
+        "Getting ready to apply for Medicare and unsure which plan to choose?",
+      ],
+      [
+        "for a monthly workshop and learn more about the different plans that will work best for you and your family.",
+        "for a monthly workshop on plan options for you and your family.",
+      ],
+      [
         "Are you interested in learning about the basics of a sewing machine? Open Sewing Studio is a space for both beginners looking to learn as well as experienced sewists looking for the time and space to work on their project.",
         "Want to learn how to use a sewing machine? Open Sewing Studio welcomes beginners and gives experienced sewists time and space to work on their projects.",
       ],
@@ -4086,6 +4094,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        "read spoken word poetry alongside Stanford's Spoken Word Collective.",
+        "read spoken-word poetry alongside Stanford's Spoken Word Collective.",
+      ],
+      [
         /Eat a holiday breakfast at the Sunnyvale Senior Center and get a photo with Santa; tickets are (\$\d+(?:\.\d{2})?), free for children (\d+) and under\./g,
         "Have a holiday breakfast at the Sunnyvale Senior Center and get a photo with Santa. Tickets are $1. Children $2 and under get in free.",
       ],
@@ -4224,6 +4236,10 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "Stanford Live presents the 5th annual Poetry Live!, an evening of spoken word poetry featuring poets ",
+        "Stanford Live presents the 5th annual Poetry Live! The evening of spoken-word poetry features ",
+      ],
       [
         /Holiday breakfast with a photo with Santa\. Tickets are (\$\d+(?:\.\d{2})?) per person, and children (\d+) and under are free and do not need a ticket\./g,
         "Have a holiday breakfast and get a photo with Santa. Tickets are $1 per person. Children $2 and under get in free and don't need a ticket.",
@@ -4684,6 +4700,10 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "Enjoy lunchtime organ music in the glowing acoustic of Memorial Church. University Organist Robert Huw Morgan will perform brief recitals, followed by light refreshments in the Round Room!",
+        "University Organist Robert Huw Morgan performs short lunchtime organ recitals at Memorial Church. Light refreshments follow in the Round Room.",
+      ],
       [
         "Session Description The second Trump administration",
         "The second Trump administration",
