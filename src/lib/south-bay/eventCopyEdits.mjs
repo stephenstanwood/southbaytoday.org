@@ -4086,6 +4086,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        /Eat a holiday breakfast at the Sunnyvale Senior Center and get a photo with Santa; tickets are (\$\d+(?:\.\d{2})?), free for children (\d+) and under\./g,
+        "Have a holiday breakfast at the Sunnyvale Senior Center and get a photo with Santa. Tickets are $1. Children $2 and under get in free.",
+      ],
+      [
         /Tour one public and four historic Santa Clara homes (?:decorated for the holidays, guided by volunteers from the Historic Preservation Society|decked out for the holidays, led by Historic Preservation Society volunteers)\./g,
         "See four historic private homes and one public site on a holiday tour staffed by Historic Preservation Society volunteers.",
       ],
@@ -4220,6 +4224,14 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        /Holiday breakfast with a photo with Santa\. Tickets are (\$\d+(?:\.\d{2})?) per person, and children (\d+) and under are free and do not need a ticket\./g,
+        "Have a holiday breakfast and get a photo with Santa. Tickets are $1 per person. Children $2 and under get in free and don't need a ticket.",
+      ],
+      [
+        "hosts an open studio for high school teens. Bring your own art project or join a community project, with music and snacks.",
+        "hosts an open studio for high school students. Bring your own art project or join a community project. There will be music and snacks.",
+      ],
       [
         "Volunteer-run tour of one public and four historic Santa Clara homes decorated for the holidays, hosted by the Historic Preservation Society of Santa Clara.",
         "The Historic Preservation Society of Santa Clara hosts this volunteer-run tour of four historic private homes and one public site. The homes are typically decorated for the holidays.",
@@ -4867,6 +4879,10 @@ const EDITS = {
       [/^Luka Sulic (?:of 2Cellos|\(formerly of 2Cellos\))$/gi, "Luka Sulic (formerly of 2CELLOS)"],
     ],
     description: [
+      [
+        /^San Jose Jazz is proud to present (.+?) at The California Theatre, as part of the celebrations for the theatre's (\d+(?:st|nd|rd|th)) anniversary and San Jose's (\d+(?:st|nd|rd|th))\./g,
+        "San Jose Jazz presents $1 at the California Theatre as part of celebrations marking the theater's $2 anniversary and San José's $3.",
+      ],
       [
         "Two major stars of norteño music come together to bring their music, talent, and career to every corner of the United States.",
         "Two major norteño acts come together to bring their music and talent to audiences across the United States.",

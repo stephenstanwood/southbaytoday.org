@@ -1,0 +1,62 @@
+{
+  "reviewedAt": "2026-12-02T00:42:06.837Z",
+  "baseRevision": "81dc164b8e3f1f5f55e3ddb8fb0df2eff77aa108",
+  "cases": [
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "events": [
+        {
+          "id": "inbound-6ab0e6e41fe9449e",
+          "title": "Breakfast with Santa",
+          "venue": "Sunnyvale Senior Center",
+          "url": "https://anc.apm.activecommunities.com/sunnyvaleactivities/activity/search/detail/2146?onlineSiteId=0&locale=en-US&from_original_cui=true"
+        }
+      ],
+      "refreshed": "Holiday breakfast with a photo with Santa. Tickets are $15 per person, and children 2 and under are free and do not need a ticket.",
+      "reviewed": "Have a holiday breakfast and get a photo with Santa. Tickets are $15 per person. Children 2 and under get in free and don't need a ticket."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "inbound-6ab0e6e41fe9449e",
+          "title": "Breakfast with Santa",
+          "venue": "Sunnyvale Senior Center",
+          "url": "https://anc.apm.activecommunities.com/sunnyvaleactivities/activity/search/detail/2146?onlineSiteId=0&locale=en-US&from_original_cui=true"
+        }
+      ],
+      "refreshed": "Eat a holiday breakfast at the Sunnyvale Senior Center and get a photo with Santa; tickets are $15, free for children 2 and under.",
+      "reviewed": "Have a holiday breakfast at the Sunnyvale Senior Center and get a photo with Santa. Tickets are $15. Children 2 and under get in free."
+    },
+    {
+      "source": "San Jose Theaters",
+      "field": "description",
+      "events": [
+        {
+          "id": "sanjosetheaters-9212789d6bf26c80",
+          "title": "An Evening with Samara Joy",
+          "venue": "California Theatre",
+          "url": "https://www.sanjose.org/theaters/events/evening-samara-joy"
+        }
+      ],
+      "refreshed": "San Jose Jazz is proud to present six-time Grammy-winning vocalist Samara Joy at The California Theatre, as part of the celebrations for the theatre's 100th anniversary and San Jose's 250th.",
+      "reviewed": "San Jose Jazz presents six-time Grammy-winning vocalist Samara Joy at the California Theatre as part of celebrations marking the theater's 100th anniversary and San José's 250th."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "events": [
+        {
+          "id": "inbound-b0f32ce1bdad6ffe",
+          "title": "Open Studio: Teen Edition",
+          "venue": "Palo Alto Art Center",
+          "url": ""
+        }
+      ],
+      "refreshed": "The Art Center Teen Leadership group hosts an open studio for high school teens. Bring your own art project or join a community project, with music and snacks.",
+      "reviewed": "The Art Center Teen Leadership group hosts an open studio for high school students. Bring your own art project or join a community project. There will be music and snacks."
+    }
+  ]
+}
