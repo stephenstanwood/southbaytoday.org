@@ -4725,7 +4725,8 @@ async function fetchStanfordEvents() {
         .map(text => stripHtml(text).trim())
         .flatMap(text => text.split(/(?<=[.!?])\s+/))
         .find(sentence => /^(?:advance\s+)?(?:reservations?|registration|rsvps?)\s+(?:(?:is|are)\s+)?required\b[^.!?]*[.!?]?$/i.test(sentence)
-          || /^this\s+event\s+requires\s+(?:previous|prior|advance)\s+registration\s*[:.!]*$/i.test(sentence));
+          || /^this\s+event\s+requires\s+(?:previous|prior|advance)\s+registration\s*[:.!]*$/i.test(sentence)
+          || /^this event is (?:free, open to everyone, and )?by registration only[.!]?$/i.test(sentence));
       // An online-only talk may give joining instructions only in the body.
       // A standalone invitation linked to a Zoom signup form is a gate.
       const bodyZoomSignup = isVirtual && (

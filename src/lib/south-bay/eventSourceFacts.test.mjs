@@ -18,6 +18,23 @@ import { isEventPublishable } from "./eventOccurrence.mjs";
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("the organizer's sold-out Stargazing Night ticket listing applies to December 2", () => {
+  const event = {
+    date: "2026-12-02",
+    url: "https://events.stanford.edu/event/stargazing-night-1815",
+    registration: "required",
+  };
+  const corrected = applyVerifiedEventFacts(event);
+  assert.equal(corrected.registration, "full");
+  assert.match(corrected.attendanceNote, /Weather permitting/);
+  assert.equal(requiresAdvanceRegistration(corrected), true);
+  assert.equal(applyVerifiedEventFacts({ ...event, registration: "closed" }).registration, "closed");
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+
+  const laterDate = { ...event, date: "2026-12-09" };
+  assert.equal(applyVerifiedEventFacts(laterDate), laterDate);
+});
+
 test("Campbell's Nutcracker uses the performer's online ticket range on both calendar entries", () => {
   for (const url of [
     "https://www.campbellca.gov/Calendar.aspx?EID=3974",

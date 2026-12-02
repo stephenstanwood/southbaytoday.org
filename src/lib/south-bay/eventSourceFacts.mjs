@@ -9178,6 +9178,15 @@ const CORRECTIONS = [
       ...(event.endTime == null ? { endTime: "2:40 PM" } : {}),
     }),
   },
+  // Stanford requires advance registration. The linked booking page
+  // marked the December 2 session full.
+  // https://www.eventbrite.com/e/stargazing-night-stanford-tickets-2005595272449
+  {
+    date: "2026-12-02",
+    url: "https://events.stanford.edu/event/stargazing-night-1815",
+    facts: { registration: REGISTRATION_FULL },
+    appendAttendanceNote: "Weather permitting.",
+  },
   {
     id: "a322ab0c474f",
     date: "2026-12-04",

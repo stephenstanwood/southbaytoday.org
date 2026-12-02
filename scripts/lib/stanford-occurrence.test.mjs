@@ -223,6 +223,24 @@ test("Stanford retains a current full-capacity notice before display truncation"
   assert.equal(rows[1].registration, undefined);
 });
 
+test("Stanford preserves a registration-only instruction after the display excerpt", async () => {
+  const tomorrow = dayPT(1);
+  const instances = [{ start: atPT(tomorrow, "18:00:00") }];
+  const introduction = "Look through the telescopes at the student observatory. ".repeat(6);
+  const required = "This event is free, open to everyone, and by registration only.";
+  const rows = await runWith([
+    localistEvent({ id: 1, instances, description_text: introduction + required }),
+    localistEvent({ id: 2, instances, description_text: introduction + "Registration is optional." }),
+    localistEvent({ id: 3, instances, description_text: introduction + required + " Registration is at full capacity." }),
+  ]);
+
+  assert.equal(rows[0].registration, "required");
+  assert.equal(rows[0].attendanceNote, required);
+  assert.doesNotMatch(rows[0].description, /by registration only/);
+  assert.equal(rows[1].registration, undefined);
+  assert.equal(rows[2].registration, "full");
+});
+
 test("Stanford reads current capacity and closure notices from the organizer's banner", async () => {
   // The Nov 17 Estonia talk's live page and exact Localist record put this
   // notice in custom_fields.banner_text, outside the description.
