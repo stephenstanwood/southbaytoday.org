@@ -113,7 +113,9 @@ const CITIES = [
     ],
   },
   { city: "san-jose",      stoaCity: "San Jose",      cityName: "San José",      schedule: "Tuesdays",                agendaUrl: "https://sanjose.legistar.com/Calendar.aspx",      legistar: "sanjose",      legistarApi: "sanjose" },
-  { city: "mountain-view", stoaCity: "Mountain View", cityName: "Mountain View", schedule: "2nd and 4th Tuesday",   agendaUrl: "https://mountainview.legistar.com/Calendar.aspx", legistar: "mountainview", legistarApi: "mountainview" },
+  { city: "mountain-view", stoaCity: "Mountain View", cityName: "Mountain View", schedule: "2nd and 4th Tuesday",   agendaUrl: "https://mountainview.legistar.com/Calendar.aspx", legistar: "mountainview", legistarApi: "mountainview",
+    // The upstream feed tags routine advisory committee agendas as City Council.
+    preferRecentCouncilAgenda: true },
   { city: "sunnyvale",     stoaCity: "Sunnyvale",     cityName: "Sunnyvale",     schedule: "Tuesdays",                agendaUrl: "https://sunnyvaleca.legistar.com/Calendar.aspx",  legistar: "sunnyvaleca",  legistarApi: "sunnyvaleca" },
   { city: "cupertino",     stoaCity: "Cupertino",     cityName: "Cupertino",     schedule: "1st and 3rd Tuesday",   agendaUrl: "https://cupertino.legistar.com/Calendar.aspx",    legistar: "cupertino",    legistarApi: "cupertino" },
   { city: "santa-clara",   stoaCity: "Santa Clara",   cityName: "Santa Clara",   schedule: "2nd and 4th Tuesday",   agendaUrl: "https://santaclara.legistar.com/Calendar.aspx",   legistar: "santaclara",   legistarApi: "santaclara",
@@ -516,7 +518,9 @@ async function main() {
       }
     }
 
-    const publishedIso = previousDigests[config.city]?.meetingDateIso;
+    const previousDigest = previousDigests[config.city];
+    const publishedIso = previousDigest?.meetingDateIso;
+    const councilBodies = config.legistarBodies ?? ["City Council"];
     const stoaStale = !meeting || meeting.date < stoaStaleCutoff;
     const sourceRegressed = publishedIso && meeting && meeting.date < publishedIso;
     // The meetings refresh can confirm a newer sitting when Stoa lacks a
@@ -526,7 +530,7 @@ async function main() {
       && calendar?.confirmation?.status === "confirmed"
       && calendar.confirmation.provider === "legistar"
       && calendar.date === calendar.confirmation.observedDate && calendar.closedSession === false
-      && (config.legistarBodies ?? ["City Council"]).includes(calendar.bodyName)
+      && councilBodies.includes(calendar.bodyName)
       && calendar.date > meeting.date
       && (calendar.date < today || (calendar.date === today && calendar.startTime && calendar.startTime <= currentClock));
     const fallbackSource = pastMeetingFallback(config);
@@ -594,11 +598,17 @@ async function main() {
           ? await verifyLegistarBodyOnDate(config.legistarApi, meeting.date, recordText, { eventId: directLegistarEventId })
           : await verifyPrimeGovBodyOnDate(config.primegov, meeting.date, recordText);
         if (config.legistarApi && (!actual || actual.body || actual.councilMet === false)) {
+          const publishedCouncilDate = councilBodies.includes(previousDigest?.body) ? publishedIso : null;
+          // When Council takes precedence, compare Council dates independently
+          // of committee dates. Still require a recent agenda and guard against
+          // replacing a Council digest with an older Council meeting.
+          const councilFloor = publishedCouncilDate && publishedCouncilDate > stoaStaleCutoff
+            ? publishedCouncilDate : stoaStaleCutoff;
           const recovered = await recoverLegistarDigestSource({
             client: config.legistarApi,
             bodyNames: config.legistarBodies,
-            publishedDate: publishedIso,
-            newerThan: actual?.body ? meeting.date : undefined,
+            publishedDate: config.preferRecentCouncilAgenda ? councilFloor : publishedIso,
+            newerThan: actual?.body && !config.preferRecentCouncilAgenda ? meeting.date : undefined,
             today,
           });
           if (recovered) {
@@ -606,6 +616,10 @@ async function main() {
             actual = recovered.actual;
             bodyLabel = meeting.meetingType;
             console.log(`  ↻ ${config.cityName}: recovered verified ${bodyLabel} agenda (${meeting.date}) from Legistar`);
+          } else if (actual?.body && config.preferRecentCouncilAgenda
+              && publishedCouncilDate && publishedCouncilDate >= stoaStaleCutoff) {
+            carryForward(config, "council-source-unavailable");
+            continue;
           }
         }
         if (config.primegov && (!actual || actual.body || actual.councilMet === false)) {

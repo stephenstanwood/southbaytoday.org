@@ -1,19 +1,31 @@
 {
   "cities": {
     "san-jose": {
-      "generatedAt": "2026-12-02T12:15:22.662Z",
+      "generatedAt": "2026-12-02T14:13:42.238Z",
       "city": "San Jose",
       "source": "data.sanjoseca.gov",
       "sourceUrl": "https://data.sanjoseca.gov/dataset/last-30-days-building-permits",
       "windowDays": 7,
       "dateRange": "Nov 25 – Dec 2",
       "stats": {
-        "total": 131,
-        "notable": 2,
-        "newUnits": 1,
-        "totalValuation": 4020623
+        "total": 236,
+        "notable": 10,
+        "newUnits": 2,
+        "totalValuation": 18833861
       },
       "permits": [
+        {
+          "id": "2026-133266-RS",
+          "address": "2849 Evergreen Wy #2",
+          "category": "residential-new",
+          "categoryLabel": "Accessory Dwelling Unit",
+          "workType": "New Construction",
+          "description": "Attached ADU",
+          "valuation": 139954,
+          "units": 1,
+          "issueDate": "2026-11-30",
+          "subtype": "ADU   Accessory Dwelling Unit"
+        },
         {
           "id": "2026-126472-RS",
           "address": "1145 Littlejohn Wy",
@@ -27,6 +39,18 @@
           "subtype": "ADU   Accessory Dwelling Unit"
         },
         {
+          "id": "2026-149630-CI",
+          "address": "321 Park Av",
+          "category": "commercial-large",
+          "categoryLabel": "Commercial Project",
+          "workType": "Tenant Improvement",
+          "description": "Adobe Tenant Improvement",
+          "valuation": 13000000,
+          "units": 0,
+          "issueDate": "2026-11-30",
+          "subtype": "Office"
+        },
+        {
           "id": "2026-149405-CI",
           "address": "2115 O'Nel Dr",
           "category": "commercial-large",
@@ -37,6 +61,78 @@
           "units": 0,
           "issueDate": "2026-11-25",
           "subtype": "Office"
+        },
+        {
+          "id": "2026-149399-CI",
+          "address": "4126 Monterey Rd",
+          "category": "commercial-large",
+          "categoryLabel": "Commercial Project",
+          "workType": "Tenant Improvement",
+          "description": "Restaurant TI",
+          "valuation": 200000,
+          "units": 0,
+          "issueDate": "2026-11-30",
+          "subtype": "Restaurant"
+        },
+        {
+          "id": "2026-147614-CI",
+          "address": "1245 Lincoln Av",
+          "category": "commercial",
+          "categoryLabel": "Commercial",
+          "workType": "Tenant Improvement",
+          "description": "Bank of America (B 100%) Exterior Improvement",
+          "valuation": 190000,
+          "units": 0,
+          "issueDate": "2026-11-30",
+          "subtype": "Bank"
+        },
+        {
+          "id": "2026-149391-CI",
+          "address": "533 Coleman Av",
+          "category": "commercial",
+          "categoryLabel": "Commercial",
+          "workType": "Tenant Improvement",
+          "description": "HVAC Replacement",
+          "valuation": 185000,
+          "units": 0,
+          "issueDate": "2026-11-30",
+          "subtype": "Retail"
+        },
+        {
+          "id": "2026-149416-CI",
+          "address": "1122 Branham Ln",
+          "category": "commercial",
+          "categoryLabel": "Commercial",
+          "workType": "Tenant Improvement",
+          "description": "Beef Jerky Store Tenant Improvement",
+          "valuation": 150000,
+          "units": 0,
+          "issueDate": "2026-11-30",
+          "subtype": "Retail"
+        },
+        {
+          "id": "2026-148900-CI",
+          "address": "256 International Cl",
+          "category": "commercial",
+          "categoryLabel": "Commercial",
+          "workType": "Tenant Improvement",
+          "description": "Kaiser (Be 100%) Ups Replacement",
+          "valuation": 82969,
+          "units": 0,
+          "issueDate": "2026-11-30",
+          "subtype": "Medical/Dental Clinic"
+        },
+        {
+          "id": "2026-149646-CI",
+          "address": "4114 Monterey Rd",
+          "category": "commercial",
+          "categoryLabel": "Commercial",
+          "workType": "Tenant Improvement",
+          "description": "Loiloi Bbq TI",
+          "valuation": 54672,
+          "units": 0,
+          "issueDate": "2026-11-30",
+          "subtype": "Restaurant"
         }
       ]
     }

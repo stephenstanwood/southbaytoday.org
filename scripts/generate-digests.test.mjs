@@ -10,8 +10,9 @@ import { polishCivicCopy, polishCivicModifiers, polishCivicTopic } from "./lib/c
 const scripts = dirname(fileURLToPath(import.meta.url));
 const cities = ["campbell", "saratoga", "los-altos", "los-gatos", "san-jose", "mountain-view", "sunnyvale", "cupertino", "santa-clara", "milpitas", "palo-alto"];
 const CAMPBELL_NOV_17_ID = "2d32a975-87ba-41aa-9897-6233cdfc7e72";
+const MOUNTAIN_VIEW_COUNCIL_URL = "https://mountainview.legistar.com/MeetingDetail.aspx?LEGID=3369";
 function run({ publishedDate = "2026-10-15", unavailable = false, runs = 1, campbellRecord = null, losGatosRecord = null,
-  campbellPdEoc = false, santaClaraDate = null, santaClaraCouncilDate = null, sunnyvaleCalendar = null, now,
+  campbellPdEoc = false, santaClaraDate = null, santaClaraCouncilDate = null, sunnyvaleCalendar = null, mountainView = false, now,
   keyTopics = ['Review of winter storm preparedness activities', 'Proposed stream corridor protection changes'],
   summary = "The agenda listed winter storm preparedness and proposed changes to stream corridor protection." } = {}) {
   const root = mkdtempSync(join(tmpdir(), "sbt-digest-source-"));
@@ -27,6 +28,9 @@ function run({ publishedDate = "2026-10-15", unavailable = false, runs = 1, camp
       sourceUrl: "https://example.test/previous", generatedAt: "2026-10-27T01:00:00.000Z",
     }]));
     previous["palo-alto"] = { ...previous["palo-alto"], body: "Architectural Review Board", meetingDateIso: publishedDate };
+    if (mountainView) Object.assign(previous["mountain-view"], {
+      body: "Tennis Advisory Committee", meetingDateIso: "2026-11-19",
+    });
     if (campbellPdEoc) Object.assign(previous.campbell, {
       meetingDateIso: "2026-11-02", carriedForward: true,
       carryForwardReason: "source-unverified", carriedForwardRuns: 3,
@@ -54,6 +58,17 @@ function run({ publishedDate = "2026-10-15", unavailable = false, runs = 1, camp
       const fixture = ${JSON.stringify(fixture)};
       const prompts = [];
       const sunnyvaleCalendar = ${JSON.stringify(sunnyvaleCalendar)};
+      const mountainView = ${mountainView};
+      const mountainViewMeetings = [
+        { EventId: 3369, EventDate: '2026-11-17T00:00:00', EventBodyName: 'City Council',
+          EventInSiteURL: ${JSON.stringify(MOUNTAIN_VIEW_COUNCIL_URL)} },
+        { EventId: 3599, EventDate: '2026-12-02T00:00:00', EventBodyName: 'Council Neighborhoods Committee',
+          EventInSiteURL: 'https://mountainview.legistar.com/MeetingDetail.aspx?LEGID=3599' },
+      ];
+      const neighborhoodItems = [
+        '2026 Neighborhood Meetings and Neighborhood Grant Program Review',
+        'Agendas for Boards, Commissions, and Committees',
+      ];
       const sunnyvaleCouncil = [
         { EventId: 4530, EventDate: '2026-12-01T00:00:00', EventBodyName: 'City Council',
           EventInSiteURL: 'https://sunnyvaleca.legistar.com/MeetingDetail.aspx?LEGID=4530' },
@@ -63,6 +78,12 @@ function run({ publishedDate = "2026-10-15", unavailable = false, runs = 1, camp
       globalThis.fetch = async (input, init) => {
         const url = new URL(String(input));
         if (url.hostname === 'www.stoa.works' && url.pathname === '/api/council-meetings') {
+          if (url.searchParams.get('city') === 'Mountain View' && mountainView) {
+            return Response.json({records: [{
+              id: 69, city: 'Mountain View', date: '2026-12-02', meetingType: 'City Council',
+              title: 'Minutes Approval', excerpt: neighborhoodItems.join('. '), keywords: [],
+            }]});
+          }
           if (url.searchParams.get('city') === 'Sunnyvale' && sunnyvaleCalendar) {
             return Response.json({records: [{
               id: 36, city: 'Sunnyvale', date: '2026-12-01', meetingType: 'City Council',
@@ -131,6 +152,20 @@ function run({ publishedDate = "2026-10-15", unavailable = false, runs = 1, camp
             { EventItemAgendaNumber: 'A', EventItemTitle: 'Review of potential strategies to encourage Missing Middle Housing in Sunnyvale' },
             { EventItemAgendaNumber: '1.G', EventItemTitle: 'Award a five-year contract for Crossing Guard Services' },
           ]);
+        }
+        if (url.hostname === 'webapi.legistar.com' && mountainView) {
+          if (url.pathname === '/v1/mountainview/Events') {
+            const filter = url.searchParams.get('$filter') ?? '';
+            if (filter.includes('EventBodyName eq')) return Response.json([mountainViewMeetings[0]]);
+            return Response.json(mountainViewMeetings.filter(event => filter.includes(event.EventDate)));
+          }
+          if (url.pathname === '/v1/mountainview/Events/3369/EventItems') return Response.json([
+            { EventItemAgendaNumber: '4.1', EventItemTitle: 'Potential Settlement Agreement for the mixed-use project at 749 West El Camino Real' },
+            { EventItemAgendaNumber: '6.3', EventItemTitle: 'R3 Zoning District Update and Related City Plan Amendments' },
+          ]);
+          if (url.pathname === '/v1/mountainview/Events/3599/EventItems') return Response.json(
+            neighborhoodItems.map((title, index) => ({ EventItemAgendaNumber: String(index + 1), EventItemTitle: title })),
+          );
         }
         if (url.hostname === 'webapi.legistar.com' && ${JSON.stringify(santaClaraDate)}) {
           const councilDate = ${JSON.stringify(santaClaraCouncilDate)};
@@ -323,6 +358,17 @@ test("a newer Santa Clara council agenda supersedes an accurately identified com
   const older = run({ ...options, santaClaraCouncilDate: "2026-11-17" }).digests["santa-clara"];
   assert.equal(older.meetingDateIso, "2026-11-23");
   assert.equal(older.body, "Stevens Creek Corridor Steering Committee");
+});
+
+test("Mountain View recovers its latest council agenda when newer advisory meetings are tagged as Council", () => {
+  const { digests, log } = run({ mountainView: true, now: "2026-12-03T04:40:00Z", runs: 2 });
+  const card = digests["mountain-view"];
+  assert.equal(card.body, "City Council");
+  assert.equal(card.meetingDateIso, "2026-11-17");
+  assert.equal(card.sourceUrl, MOUNTAIN_VIEW_COUNCIL_URL);
+  assert.equal(card.carriedForward, undefined);
+  assert.match(log, /recovered verified City Council agenda \(2026-11-17\) from Legistar/);
+  assert.match(log, /digest-cache.+mountain-view.+reused result/);
 });
 
 const sunnyvaleCalendar = {
