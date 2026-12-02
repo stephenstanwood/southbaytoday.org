@@ -2,8 +2,24 @@
   "weekendLabel": "December 4 – December 6",
   "weekendStart": "2026-12-04",
   "weekendEnd": "2026-12-06",
-  "generatedAt": "2026-12-01T04:19:31.873Z",
+  "generatedAt": "2026-12-02T04:20:25.940Z",
   "picks": [
+    {
+      "id": "misc-c640b281642796c3",
+      "title": "70th Annual Los Gatos Children's Christmas/Holidays Parade",
+      "date": "2026-12-05",
+      "displayDate": "Sat, Dec 5",
+      "time": "11:00 AM",
+      "endTime": null,
+      "city": "los-gatos",
+      "venue": "Downtown Los Gatos",
+      "cost": "free",
+      "url": "https://lgsrecreation.org/holidayparade/",
+      "category": "family",
+      "photoRef": null,
+      "image": "https://images.unsplash.com/photo-1768509196851-16084e78f6ac?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxmYW1pbHklMjBhY3Rpdml0eSUyMG91dGRvb3IlMjBwYXJrfGVufDB8Mnx8fDE3NzcyMzA2MTR8MA&ixlib=rb-4.1.0&q=80&w=400",
+      "why": "Los Gatos' 70th annual children's holiday parade rolls through downtown Sat 11:00 AM, free, rain or shine."
+    },
     {
       "id": "scu-0d61a64d8d4c378a",
       "title": "27th Annual Festival of Lights",
@@ -18,23 +34,23 @@
       "category": "music",
       "photoRef": null,
       "image": "https://s3.eu-central-1.amazonaws.com/yt-s3/b1cdd8f3-729b-41a2-9b40-b3fb130b43a3.png",
-      "why": "27th Annual Festival of Lights at Mission Santa Clara; Sat, Dec 5 7:30 PM is Night 2 of this annual holiday tradition."
+      "why": "Mission Santa Clara's 27th Annual Festival of Lights offers a seasonal tradition on Sat 7:30 PM."
     },
     {
-      "id": "gamblegarden-fa416f3443f44ed7",
-      "title": "Holiday Marketplace",
-      "date": "2026-12-05",
-      "displayDate": "Sat, Dec 5",
-      "time": "10:00 AM",
-      "endTime": "4:00 PM",
-      "city": "palo-alto",
-      "venue": "Gamble Garden",
-      "cost": "low",
-      "url": "https://www.gamblegarden.org/event/holiday-marketplace/2026-12-05/",
-      "category": "market",
-      "photoRef": "places/ChIJ0yK_PBm7j4ARbWeM5E9YaJA/photos/AV-0GLeFS44Q7W_F4-TCPniBu9p9aVkzakXyHvnm0DXItd6cxPZ3HO8TVEufJZoAEJCRU2OtB-CxdGCODOQjs2Oe67Ual_N69uglX_d1NbZQN-G2JA7DzDHQ3WoRoAIkmaptyqb4O1CFt9UqV8RMy-AUG_gbgMMkBGdphLUpm84598RndL9Ba5l-nlNpO3r_mk9XlzjbQD68TopRHBA-mv8cwpw6z87aUyVgDyI_GP8F42UKgQsfffC1WiVqJRpWN-GZBja2kn2V6zRU43-8ivFpmQpRuvQF6sX4f_Hgz2pd2uOESI1KiD65ggo4RdmdIkausA2vXjV8Q5__IPPUBU-2t63sd2mDaVo_Gj1mjOt1zyMhBDOE8-d2cC2za43_YQV7kk_SegQap3M_srhjQUAz2ZJGLlGuJqs",
+      "id": "70e5f77dacc7",
+      "title": "Hanukkah Celebration",
+      "date": "2026-12-06",
+      "displayDate": "Sun, Dec 6",
+      "time": "4:00 PM",
+      "endTime": "7:00 PM",
+      "city": "san-jose",
+      "venue": "Santana Row",
+      "cost": null,
+      "url": "https://santanarow.com/event/hanukkah-celebration/",
+      "category": "community",
+      "photoRef": "places/ChIJNUS3dt_Kj4ARPWm4OftVdWo/photos/AV-0GLcBUvB6edH3su5MDV2k9NCRg78t6frgeD2EGtl_niqMkxJusVcfm6V8tOZLZkczL2mxXMnP_YoXqFcrr7-Zy-JkdsVQsmIT-58xGXZahs52IWdaDktbvvwEAmMr1CF-F7vUPqae7A80ZH5U7uIdnGqZvz-iGDYwf61FqSMikevIlfj6MlGd5jaMa0RXpoXWxd6HCZYBBj7UfKi62tCRl32Th76I9izT2CpQuJhXSz5KK2qCTvn4ATZqYkZscyv2hyNO5biH_n1k5EaYkXqOb1_i6gOGux0_nuDlgACaTIc6A4bLV4V1kR5YqJ2652YELMKGu7I6Ssc3hq6aJsKrkpuiDwG49SmAzBQDHp6hksjBSntN4gl2_SV1C5o9juz8-8prOcBkAUz-GGvNNQG5BGyHFVE",
       "image": null,
-      "why": "Sat, Dec 5 10:00 AM Holiday Marketplace brings 30+ vendors to the Gamble House and garden under twinkling lights, at low cost."
+      "why": "Santana Row hosts a Hanukkah celebration with menorah lighting, live music, and family activities in Park Valencia Sun 4:00 PM."
     },
     {
       "id": "823629d06776",
@@ -50,23 +66,7 @@
       "category": "family",
       "photoRef": "places/ChIJHyD5sa_Mj4ARURwnBwmTwTU/photos/AV-0GLeDW6pnyV1cOryirAw81yM5V1NNMAWA-zwGVdUmJceAaMMzLQ_RxuBNRU73bBZAQNasJ35jWpt-MBuYW4U0E0HdDDNXDBfAXchHqNmPM1hlL-5Jyc2o3YWTb2MS95HoVk2pLNBut4yvndQPXcwZNAWZmXV6OhpmWjkEhlmpJWGxDfDHmoUE9A5wLqPpZAZYeMwlESwofq1wMpYZWxlZrdKM-FGU4ALYq5QsaXW3jkI8zCJaYFM1ZNhDl0eVeCScROOvPS5m8ehrll9CL9-DTXapgHdNOg9AG0tZCiW8VH1AazwAZnXOY7dq3mcmtYCFrymiSE_evqMWQxGk1UXG8yGSfbUSWGPmLvjyhqK4i-2MTk9ccFAZG20UYYHLB8BMhhpgOps6MpY3EP8l0ASV9kAhy98qqbc",
       "image": null,
-      "why": "Menorahs & Miracles at Children's Discovery Museum: dreidel play, a school choir at 11 AM, and a noon menorah lighting."
-    },
-    {
-      "id": "inbound-1e9c9e1ee4ac2755",
-      "title": "Holiday Breakfast with Danny the Dragon",
-      "date": "2026-12-06",
-      "displayDate": "Sun, Dec 6",
-      "time": "9:00 AM",
-      "endTime": null,
-      "city": "san-jose",
-      "venue": "Happy Hollow Park & Zoo",
-      "cost": "paid",
-      "url": "https://e.givesmart.com/events/P0d/i/_All/AS7u/?search=",
-      "category": "food",
-      "photoRef": "places/ChIJ36tnEywzjoARhS4v9dlu5EU/photos/AV-0GLfkzm_88iohz6VFy-6wENKfxtUca-fhxVRFnpTmnpOzC7PM1R_7PH3njhDRKsB4CqRyqugWp_0Ua4VT3PTktLQ1D2C4dNpUqcCP0ERRONSVpnpF6MojDRH5OGbzF9zMpvqtGsgxcitYC0gekCDfCnxGZ0P8gpX1ImY2CmsBWKcXBcWU6HtxBnIR_K_ltSO6rUpp6jF0pcpiil-coHv9MhF6g-D1IZ_FQ-duDGVqUZYBcaEBE3BCXqejVONU_2-o9VhHnup41sU9TCjEhFbhNXp11atV1rmiQsHjem7vjzTSxeeSPKaQ2RP0vv-YRx9gjQ3vCvuWPuoj3-G57_lMwvslxiJ6VpfVPfeOogjahSbz_GWlno8DvEszL86PFEiothavTxBlARYWKkujd8v7j7SgQk4",
-      "image": null,
-      "why": "Holiday breakfast fundraiser at Happy Hollow with Danny the Dragon, winter crafts, photo ops, and all-day zoo admission."
+      "why": "Menorahs & Miracles at Children's Discovery Museum brings dreidel games, a school choir, and a menorah lighting Sun 10:00 AM."
     }
   ]
 }

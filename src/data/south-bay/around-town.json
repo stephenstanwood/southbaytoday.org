@@ -1,41 +1,97 @@
 {
   "items": [
     {
-      "id": "san-jose-2026-11-18-461dc794",
+      "id": "cupertino-2026-12-01-989fc81c",
+      "cityId": "cupertino",
+      "cityName": "Cupertino",
+      "date": "2026-12-01",
+      "headline": "Council to consider seeking new operator for Blue Pheasant restaurant",
+      "sourceRecordId": "2",
+      "meetingBody": "City Council",
+      "summary": "On December 1, the City Council is scheduled to review feedback from its October 20 study session and consider issuing a Request for Proposals for food and beverage operators to lease the city-owned restaurant space at 22100 Stevens Creek Boulevard (Blue Pheasant, at Blackberry Farm Golf Course).",
+      "sourceUrl": "https://cupertino.legistar.com/MeetingDetail.aspx?LEGID=5304&GID=341&G=74359C04-A5F0-4CB2-A97A-0032996BB90E",
+      "source": "council"
+    },
+    {
+      "id": "cupertino-2026-12-01-71fef8c4",
+      "cityId": "cupertino",
+      "cityName": "Cupertino",
+      "date": "2026-12-01",
+      "headline": "Council set to vote on Active Transportation Plan",
+      "sourceRecordId": "2",
+      "meetingBody": "City Council",
+      "summary": "The December 1 City Council consent calendar lists adoption of the Active Transportation Plan (ATP). The council is also scheduled to take up the 2026 Emergency Operations Plan, which was postponed from November 17.",
+      "sourceUrl": "https://cupertino.legistar.com/MeetingDetail.aspx?LEGID=5304&GID=341&G=74359C04-A5F0-4CB2-A97A-0032996BB90E",
+      "source": "council"
+    },
+    {
+      "id": "sunnyvale-2026-12-01-c99780d8",
+      "cityId": "sunnyvale",
+      "cityName": "Sunnyvale",
+      "date": "2026-12-01",
+      "headline": "Planning Commission and Council to review ways to encourage 'missing middle' housing",
+      "sourceRecordId": "37",
+      "meetingBody": "Planning Commission",
+      "summary": "A special joint meeting of the Planning Commission and City Council is scheduled for December 1 at 5:30 p.m. to review potential strategies for encouraging Missing Middle Housing citywide. The review is part of Housing Element Program H-21 and Council Priority Project HO-22.",
+      "sourceUrl": "https://sunnyvaleca.legistar.com/MeetingDetail.aspx?LEGID=4658&GID=270&G=FA76FAAA-7A74-41EA-9143-F2DB1947F9A5",
+      "source": "planning"
+    },
+    {
+      "id": "sunnyvale-2026-11-25-91337a8e",
+      "cityId": "sunnyvale",
+      "cityName": "Sunnyvale",
+      "date": "2026-11-25",
+      "headline": "Applied Materials seeks permits for nitrogen plant on Commercial Street",
+      "sourceRecordId": "7476",
+      "meetingBody": "Zoning Administrator Hearing",
+      "summary": "The November 25 Zoning Administrator agenda listed a use permit for a 43,872-square-foot nitrogen generation plant at 190, 198 and 242 Commercial Street inside a 13-foot-6-inch masonry wall. It also listed variances for a 20-foot setback where 25 feet is required, a 14-foot landscaped frontage strip where 15 feet is required, and an aboveground transformer between the street and the building.",
+      "sourceUrl": "https://sunnyvaleca.legistar.com/MeetingDetail.aspx?LEGID=4572&GID=270&G=FA76FAAA-7A74-41EA-9143-F2DB1947F9A5",
+      "source": "planning"
+    },
+    {
+      "id": "san-jose-2026-11-25-57dca963",
       "cityId": "san-jose",
       "cityName": "San José",
-      "date": "2026-11-18",
-      "headline": "Rules Committee agenda lists La Avenida Cultural District proposal",
-      "sourceRecordId": "7456",
-      "meetingBody": "Rules and Open Government Committee and Committee of the Whole",
-      "summary": "The Rules and Open Government Committee's November 18 agenda listed \"Establishment of the La Avenida Cultural District,\" an item from Mayor Mahan and Councilmembers Ortiz, Campos, Tordillos, and Candelas. The committee was scheduled to review the draft December 1 City Council agenda.",
-      "sourceUrl": "https://sanjose.legistar.com/MeetingDetail.aspx?LEGID=8152&GID=317&G=920296E4-80BE-4CA2-A78F-32C5EFCF78AF",
-      "source": "council"
+      "date": "2026-11-25",
+      "headline": "Lattice Semiconductor office interior permit issued on O'Nel Dr",
+      "summary": "A tenant improvement permit was issued for Lattice Semiconductor Corp at 2115 O'Nel Drive, with a permit valuation of $2,875,320. It covers interior build-out of an existing office building.",
+      "sourceUrl": "https://data.sanjoseca.gov/dataset/last-30-days-building-permits",
+      "source": "permit"
     },
     {
-      "id": "cupertino-2026-11-17-69f2e4bc",
-      "cityId": "cupertino",
-      "cityName": "Cupertino",
-      "date": "2026-11-17",
-      "headline": "Cupertino council agenda lists a closed session on two lawsuits, including a YIMBY case",
-      "sourceRecordId": "7485",
-      "meetingBody": "City Council",
-      "summary": "The November 17 City Council agenda listed a closed-session conference with legal counsel on existing litigation. The two cases were Lixin (Leon) Chen, et al. v. City of Cupertino and Yes in My Backyard, et al. v. City of Cupertino, both in Santa Clara County Superior Court. The agenda gives no details on the claims.",
-      "sourceUrl": "https://cupertino.legistar.com/MeetingDetail.aspx?LEGID=5303&GID=341&G=74359C04-A5F0-4CB2-A97A-0032996BB90E",
-      "source": "council"
+      "id": "san-jose-2026-11-25-316c3a29",
+      "cityId": "san-jose",
+      "cityName": "San José",
+      "date": "2026-11-25",
+      "headline": "Two permits issued at 1145 Littlejohn Way: rebuild and JADU",
+      "summary": "The feed lists exactly 2 permits at 1145 Littlejohn Way: a single-family rebuild and addition (permit valuation $788,232, issued 11/24) and an attached JADU (permit valuation $87,689, issued 11/25). Together they show a home being reworked with an added junior accessory unit.",
+      "sourceUrl": "https://data.sanjoseca.gov/dataset/last-30-days-building-permits",
+      "source": "permit"
     },
     {
-      "id": "cupertino-2026-11-17-5ec247bd",
-      "cityId": "cupertino",
-      "cityName": "Cupertino",
-      "date": "2026-11-17",
-      "headline": "Cupertino council agenda lists an ordinance on member pay",
-      "sourceRecordId": "7485",
-      "meetingBody": "City Council",
-      "summary": "The November 17 City Council agenda included consideration of an ordinance amending Municipal Code Section 2.16.020 on City Council compensation. It was listed as a regular agenda item, not on the consent calendar.",
-      "sourceUrl": "https://cupertino.legistar.com/MeetingDetail.aspx?LEGID=5303&GID=341&G=74359C04-A5F0-4CB2-A97A-0032996BB90E",
-      "source": "council"
+      "id": "sunnyvale-2026-11-23-4bdae7a1",
+      "cityId": "sunnyvale",
+      "cityName": "Sunnyvale",
+      "date": "2026-11-23",
+      "headline": "543-apartment Moffett Park project on Humboldt Ct. up for Planning Commission study session",
+      "sourceRecordId": "39",
+      "meetingBody": "Planning Commission",
+      "summary": "The November 23 special study session agenda listed TruAmerica's proposal to replace a 50,000-square-foot office building at 220 Humboldt Court with 543 apartments on 3.55 acres. It lists an eight-story building with 356 rental units and a five-story building with 187 affordable units.",
+      "sourceUrl": "https://sunnyvaleca.legistar.com/MeetingDetail.aspx?LEGID=4541&GID=270&G=FA76FAAA-7A74-41EA-9143-F2DB1947F9A5",
+      "source": "planning"
+    },
+    {
+      "id": "sunnyvale-2026-11-23-95ef8abe",
+      "cityId": "sunnyvale",
+      "cityName": "Sunnyvale",
+      "date": "2026-11-23",
+      "headline": "Nine townhomes proposed on Golden Oak Court in place of a single-family house",
+      "sourceRecordId": "39",
+      "meetingBody": "Planning Commission",
+      "summary": "The November 23 study session agenda listed a proposal to demolish a one-story house at 760 Golden Oak Court and build nine townhome-style condominiums in two three-story buildings on 0.35 acres. The plan would also subdivide the lot into three lots, including a common lot.",
+      "sourceUrl": "https://sunnyvaleca.legistar.com/MeetingDetail.aspx?LEGID=4541&GID=270&G=FA76FAAA-7A74-41EA-9143-F2DB1947F9A5",
+      "source": "planning"
     }
   ],
-  "generatedAt": "2026-12-01T04:19:11.639Z"
+  "generatedAt": "2026-12-02T04:20:03.058Z"
 }
