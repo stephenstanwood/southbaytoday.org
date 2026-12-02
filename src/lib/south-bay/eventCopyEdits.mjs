@@ -376,6 +376,25 @@ const EDITS = {
     ],
     description: [
       [
+        "In this interactive workshop, students will program robot cars to complete engaging challenges while exploring coding, sensors, engineering design, and computational thinking. " +
+          "Through fun challenges, participants will explore how robots gather information, make decisions, and adjust their actions in real time while developing coding and computational thinking skills. No prior experience required.",
+        "Students will program robot cars to complete challenges and learn how robots use sensors to gather information, make decisions, and adjust their actions in real time. " +
+          "They'll practice coding, engineering design, and computational thinking. No prior experience is required.",
+      ],
+      [
+        "Kids in Grades 4-8 will learn JavaScript coding and robotics with Sphero Bolt! And iPads! " +
+          "Learn to roll, aim, control the LEDs, change heading, and detect collisions, and much more! " +
+          "Learn JavaScript coding and robotics with Sphero Bolt! And iPads! " +
+          "Learn to roll, aim, control the LEDs, change heading, and detect collisions, and much more!",
+        "Kids in grades 4–8 will learn JavaScript coding and robotics with Sphero Bolt robots and iPads. " +
+          "They'll learn to roll and aim a robot, control its LEDs, change its heading, and detect collisions.",
+      ],
+      ["Sábado, 5 de Diciembre de 2026 |", "Sábado, 5 de diciembre de 2026 |"],
+      [
+        "La sesión del 12 de Diciembre es una repetición de la clase impartida el 5 de Diciembre. Ese día se dará prioridad a los estudiantes que no hayan asistido a la sesión del5 de Diciembre.",
+        "La sesión del 12 de diciembre repite la clase del 5 de diciembre. Ese día se dará prioridad a los estudiantes que no hayan asistido a la sesión del 5 de diciembre.",
+      ],
+      [
         "Meet one-on-one with Daniel, an experienced job interview coach to help you prepare by giving feedback on your resume and conducting a mock interview.",
         "Meet one-on-one with Daniel, an experienced job interview coach who will review your resume and conduct a mock interview.",
       ],
@@ -2965,7 +2984,7 @@ const EDITS = {
           "discusses A World of Difference, his practical, foundational guide to finding peace and freedom amid chaos.",
       ],
       [
-        "Kepler's is bringing Paulina Borsook to our stage along with Nerd Reich author and podcaster Gil Durán - a long-time champion of her work - in conversation with moderator Angie Coiro.",
+        /Kepler's is bringing Paulina Borsook to our stage along with Nerd Reich author and podcaster Gil Durán(?: - |—)a long-time champion of her work(?: - |—)in conversation with moderator Angie Coiro\./g,
         "Paulina Borsook joins Nerd Reich author and podcaster Gil Durán, a longtime champion of her work, for a conversation moderated by Angie Coiro at Kepler's.",
       ],
       ["an inspiring vision for better, human-centered, equitable technology.", "an inspiring vision for better, human-centered, and equitable technology."],
@@ -3233,6 +3252,20 @@ const EDITS = {
     ],
     description: [
       [
+        "Join us at Saratoga Library as we welcome Back to Bach present the live musical storytime of The Berenstain Bears Meet Santa Bear. " +
+          "Back to Bach is a group of student leaders who hope to inspire music and arts education to children.",
+        'Back to Bach presents a live musical storytime of "The Berenstain Bears Meet Santa Bear" at Saratoga Library. ' +
+          "The group is made up of student leaders who aim to inspire children to learn about music and the arts.",
+      ],
+      [
+        "All-ages arts and crafts! Adults, teens, and kids -- join us for an afternoon of relaxed crafting on the third Sunday of the month.",
+        "Adults, teens, and children are welcome for a relaxed afternoon of crafting on the third Sunday of the month.",
+      ],
+      [
+        "This craft is self-directed; children must come with their responsible adult crafting-buddy.",
+        "This craft is self-directed. Children must come with a responsible adult who will craft with them.",
+      ],
+      [
         "We'll meet in the Orchard Room unless notified otherwise. It is located towards the back of the children's area. " +
           "Patterns from past workshops and a limited number of circular knitting needles and crochet hooks will be available to borrow. Drop-in, no registration required.",
         "Unless you hear otherwise, we'll meet in the Orchard Room near the back of the children's area. " +
@@ -3243,6 +3276,8 @@ const EDITS = {
         "For November and December only, Adult & Teen Crafternoon meets on the 2nd Saturday of the month.",
       ],
       ["December's craft is Felted Snowmen! Come learn the basics of needle felting", "We'll make felted snowmen in December. Learn the basics of needle felting"],
+      // Normalize the library's abbreviation before matching the campaign copy.
+      ["For accessibility accommodations (ex. ASL),", "For accessibility accommodations (e.g., ASL),"],
       [
         "We're hosting a campaign! Feel free to drop in and grab a premade character sheet or bring your own! " +
           "Snacks and refreshments provided. For ages 13+. No registration required and walk-ins welcome. " +
@@ -3664,7 +3699,6 @@ const EDITS = {
       ["November 19th at 7:30 PM In Our Program Room Fiction ", "November 19th at 7:30 PM in our program room. Fiction: "],
       ["—New York Times Library copies", "—New York Times. Library copies"],
       ["available for check out here.", "available for checkout here."],
-      ["For accessibility accommodations (ex. ASL),", "For accessibility accommodations (e.g., ASL),"],
       ["Time Required The time needed", "Time Required: The time needed"],
       ["About Sourcewise Since 1973", "About Sourcewise: Since 1973"],
       ["Siblings are welcomed. September 15 October 20 November 17 December 8.", "Siblings are welcome. September 15; October 20; November 17; December 8."],

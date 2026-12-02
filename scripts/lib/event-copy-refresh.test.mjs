@@ -320,6 +320,7 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-02-stargazing.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-02-mountain-view.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-02-library-descriptions.json", import.meta.url))));
+audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-02-sunday-crafternoon.json", import.meta.url))));
 
 test("SOFIA copy keeps the verified mission names and altitude through a refresh", () => {
   const row = libraryAndCampusFixture.verifiedCase;
@@ -1787,6 +1788,28 @@ test("afternoon copy repairs leave other publishers' wording unchanged", () => {
   for (const row of afternoonFixture.cases) {
     const event = { source: "Different publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(event), event);
+  }
+});
+
+test("Kepler's Borsook listing keeps its reviewed copy when the source uses em dashes", () => {
+  const row = reviewedCases.find(({ events }) => events[0].id === "keplersbooks-d7fc20664255a6b0");
+  const event = {
+    ...row.events[0],
+    source: row.source,
+    description: polishDescription(row.refreshed.replaceAll(" - ", "—")),
+  };
+  assert.deepEqual(polishReviewedEventCopy(event), { ...event, description: row.reviewed });
+});
+
+test("Milpitas winter campaign copy survives the library's ASL abbreviation in one pass", () => {
+  const row = reviewedCases.find(({ refreshed }) => refreshed.startsWith("We're hosting a campaign!"));
+  for (const occurrence of row.events) {
+    const event = {
+      ...occurrence,
+      source: row.source,
+      description: polishDescription(row.refreshed.replace("(e.g., ASL)", "(ex. ASL)")),
+    };
+    assert.deepEqual(polishReviewedEventCopy(event), { ...event, description: row.reviewed });
   }
 });
 
