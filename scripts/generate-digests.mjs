@@ -66,11 +66,11 @@ const CITIES = [
   { city: "campbell",      stoaCity: "Campbell",      cityName: "Campbell",      schedule: "1st and 3rd Tuesday",   agendaUrl: "https://pub-campbell.escribemeetings.com/",
     // The imported transcript has no source URL. The city's archive ties
     // this agenda to the Nov 2 regular session and includes its recording.
-    verifiedAgenda: {
+    verifiedAgendas: [{
       recordId: 7378,
       date: "2026-11-02",
       sourceUrl: escribeAgendaUrl("pub-campbell.escribemeetings.com", "dc3aba52-7cf5-4d1a-b3d6-d8a3315e9ee0"),
-    },
+    }],
     escribe: {
       host: "pub-campbell.escribemeetings.com",
       // Executive sessions are closed to the public; they are not city business
@@ -94,13 +94,20 @@ const CITIES = [
   { city: "los-altos",     stoaCity: "Los Altos",     cityName: "Los Altos",     schedule: "2nd and 4th Tuesday",   agendaUrl: "https://losaltosca.portal.civicclerk.com/",
     civicclerk: { apiHost: "losaltosca.api.civicclerk.com" } },
   { city: "los-gatos",     stoaCity: "Los Gatos",     cityName: "Los Gatos",     schedule: "1st and 3rd Tuesday",   agendaUrl: "https://losgatos-ca.municodemeetings.com/", councilBody: "Town Council",
-    // The imported agenda excerpt has no source URL. The date also had a
-    // closed session, so cite this agenda only for the regular meeting record.
-    verifiedAgenda: {
-      recordId: 7412,
-      date: "2026-11-17",
-      sourceUrl: "https://mccmeetings.blob.core.usgovcloudapi.net/losgatos-pubu/MEET-Agenda-0a1f648faf904226ba2223be87ebbdb8.pdf",
-    },
+    // Imported agenda excerpts omit the source URL. Match the record ID and
+    // date because the Town publishes separate same-day agendas.
+    verifiedAgendas: [
+      {
+        recordId: 7475,
+        date: "2026-12-01",
+        sourceUrl: "https://mccmeetings.blob.core.usgovcloudapi.net/losgatos-pubu/MEET-Agenda-5e4b4238c05f46f6b7f9b2dfcd776cf3.pdf",
+      },
+      {
+        recordId: 7412,
+        date: "2026-11-17",
+        sourceUrl: "https://mccmeetings.blob.core.usgovcloudapi.net/losgatos-pubu/MEET-Agenda-0a1f648faf904226ba2223be87ebbdb8.pdf",
+      },
+    ],
   },
   { city: "san-jose",      stoaCity: "San Jose",      cityName: "San José",      schedule: "Tuesdays",                agendaUrl: "https://sanjose.legistar.com/Calendar.aspx",      legistar: "sanjose",      legistarApi: "sanjose" },
   { city: "mountain-view", stoaCity: "Mountain View", cityName: "Mountain View", schedule: "2nd and 4th Tuesday",   agendaUrl: "https://mountainview.legistar.com/Calendar.aspx", legistar: "mountainview", legistarApi: "mountainview" },
@@ -638,10 +645,9 @@ async function main() {
       });
       const heading = bodyLabel.toLowerCase().startsWith(`${config.cityName.toLowerCase()} `)
         ? bodyLabel : `${config.cityName} ${bodyLabel}`;
-      const verifiedAgenda = config.verifiedAgenda;
-      const verifiedAgendaUrl = verifiedAgenda && verifiedAgenda.recordId === meeting.id && verifiedAgenda.date === meeting.date
-        ? verifiedAgenda.sourceUrl
-        : null;
+      const verifiedAgendaUrl = config.verifiedAgendas?.find(({ recordId, date }) =>
+        recordId === meeting.id && date === meeting.date
+      )?.sourceUrl;
 
       digests[config.city] = {
         city: config.city,

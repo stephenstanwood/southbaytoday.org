@@ -11,7 +11,7 @@ const scripts = dirname(fileURLToPath(import.meta.url));
 const cities = ["campbell", "saratoga", "los-altos", "los-gatos", "san-jose", "mountain-view", "sunnyvale", "cupertino", "santa-clara", "milpitas", "palo-alto"];
 const CAMPBELL_NOV_17_ID = "2d32a975-87ba-41aa-9897-6233cdfc7e72";
 function run({ publishedDate = "2026-10-15", unavailable = false, runs = 1, campbellRecord = null, losGatosRecord = null,
-  campbellPdEoc = false, santaClaraDate = null,
+  campbellPdEoc = false, santaClaraDate = null, now,
   keyTopics = ['Review of winter storm preparedness activities', 'Proposed stream corridor protection changes'],
   summary = "The agenda listed winter storm preparedness and proposed changes to stream corridor protection." } = {}) {
   const root = mkdtempSync(join(tmpdir(), "sbt-digest-source-"));
@@ -39,7 +39,7 @@ function run({ publishedDate = "2026-10-15", unavailable = false, runs = 1, camp
     writeFileSync(join(root, "source-mocks.mjs"), `
       import fs from 'node:fs';
       const RealDate = Date;
-      const now = ${JSON.stringify(fixtureNow)};
+      const now = ${JSON.stringify(now ?? fixtureNow)};
       globalThis.Date = class extends RealDate {
         constructor(...args) { super(...(args.length ? args : [now])); }
         static now() { return new RealDate(now).getTime(); }
@@ -182,6 +182,19 @@ test("the Los Gatos digest cites the exact agenda for its verified regular meeti
 
   const unrelated = run({ losGatosRecord: { ...record, id: 7413 } }).digests["los-gatos"];
   assert.equal(unrelated.sourceUrl, "https://losgatos-ca.municodemeetings.com/");
+});
+
+test("the Los Gatos December 1 digest keeps its direct public agenda on refresh", () => {
+  const record = {
+    id: 7475, city: "Los Gatos", date: "2026-12-01", meetingType: "City Council", source: "ingest",
+    title: "Approve the Minutes of the November 17, 2026, Closed Session Town Council Meeting.",
+    excerpt: "Authorize the Town Manager to execute a services agreement with SSS Fire Protection. Review the Adult Recreation Center Roof Replacement Project.",
+    keywords: ["SSS Fire Protection", "Adult Recreation Center"],
+  };
+  const { digests } = run({ losGatosRecord: record, now: "2026-12-02T04:40:00Z" });
+  const card = digests["los-gatos"];
+  assert.equal(card.meetingDateIso, "2026-12-01");
+  assert.equal(card.sourceUrl, "https://mccmeetings.blob.core.usgovcloudapi.net/losgatos-pubu/MEET-Agenda-5e4b4238c05f46f6b7f9b2dfcd776cf3.pdf");
 });
 
 test("Campbell recovers the November 17 council agenda from the PD EOC meeting type", () => {

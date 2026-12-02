@@ -167,6 +167,32 @@ function gambleGardenAdmissionFacts(event, cost, costNote) {
 // Only the first matching correction applies. Extend an existing occurrence's
 // rule when revisiting it so newer metadata cannot mask its earlier copy repair.
 const CORRECTIONS = [
+  // The Huddle's live December calendar gives Saturday, December 12, noon to
+  // 2 PM, and links to RSVP. PAL's November newsletter and event page say Friday.
+  // https://visit.withgoogle.com/events/?location=the-huddle
+  // https://www.pacificartleague.org/community-events/bookpage-ornament
+  {
+    date: "2026-12-11",
+    matches: event => event.source === "City Newsletter" && event.city === "mountain-view"
+      && /^https:\/\/(?:go\.levitate\.ai|(?:www\.)?pacificartleague\.org)\/community-events\/bookpage-ornament\/?(?:[?#]|$)/.test(event.url || ""),
+    facts: {
+      date: "2026-12-12", displayDate: "Sat, Dec 12",
+      time: "12:00 PM", endTime: "2:00 PM",
+      venue: "The Huddle at Google Visitor Experience",
+      address: "2000 N Shoreline Blvd, Mountain View, CA 94043",
+      cost: "free",
+      url: "https://rsvp.withgoogle.com/events/diy-book-page-ornament-with-pacific-art-league-2026",
+      occurrenceEvidence: {
+        kind: "first-party-calendar",
+        sourceUrl: "https://visit.withgoogle.com/events/?location=the-huddle",
+        date: "2026-12-12",
+        time: "12:00 PM",
+        checkedAt: "2026-12-02T08:12:02.000Z",
+      },
+    },
+    copyReplacements: [[/\bGoogle Visitor Center\b/g, "Huddle at Google Visitor Experience"]],
+    appendAttendanceNote: "Google's venue calendar lists Saturday, December 12 and links to RSVP. Pacific Art League's calendar still lists Friday, December 11.",
+  },
   // Sunnyvale's bulletin gives the center and start. Its booking page says
   // tickets must be purchased in advance and lists timed arrival windows.
   // https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/42b4291
