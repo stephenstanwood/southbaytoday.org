@@ -356,6 +356,21 @@ alone would miss that ordering regression.
   feed. Historical health rows describe earlier collection. Restoring either
   tenant requires an approved source channel; BiblioCommons and independent
   newsletter/organizer records remain separate channels.
+  Mountain View's approved channel (2026-12-02) is the library's own monthly
+  eNewsletter, The Next Chapter. The City sends it through its GovDelivery
+  account, CAMOUNTAINVIEW, whose city newsletters already reach
+  `events@in.southbaytoday.org` from `MountainView@public.govdelivery.com`
+  (`inbound-publisher-city.mjs` maps that sender to Mountain View). Each issue
+  lists storytimes and other programs with their dates; the January 2026 issue
+  listed Winter Outdoor Storytime on "Wednesdays, Jan. 7, 14, 21 & 28". From
+  August 20 to December 2, 2026 the intake received a dozen City topics from
+  that account but no library issue, because the library topic wasn't
+  subscribed. GovDelivery's signup form carries MTCaptcha, so a person
+  subscribes the intake address at
+  `https://library.mountainview.gov/connect/subscribe-to-news`; an agent does
+  not. `public.govdelivery.com/robots.txt` allows `/accounts/`, but
+  `library.mountainview.gov` refuses robots requests with HTTP 403. Issues then
+  arrive as ordinary newsletter intake, and the generator needs no change.
   The Playwright coverage baseline explicitly excludes these two retired
   sources only while their tasks are absent. Their 217 historical rows in the
   October 24 snapshot otherwise made every fresh run fail the 60% guard
