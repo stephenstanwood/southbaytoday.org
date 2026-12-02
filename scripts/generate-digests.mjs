@@ -306,6 +306,7 @@ Return JSON with:
 - "keyTopics": array of up to 5 short bullet strings (specific topics, not generic). Return only as many as the source actually supports — one distinct agenda item per bullet. A thin agenda gets 1-2 bullets; never restate the same item in different words to reach a count.
 
 Be concrete. Write for someone who wants to know what's happening in their city.
+When an agenda item includes several requests, keep each person, amount, and term attached to the specific request it applies to.
 Keep cancellations scoped to the exact body and meeting type. A canceled regular council meeting does not cancel a separately listed special or joint meeting on the same date; never flatten that distinction to "the meeting was canceled."
 Do not include meta-commentary about incomplete or truncated source data (e.g. "vendor name incomplete in agenda", "details not publicly shared", "agenda item unclear"). If a detail isn't in the source, just omit that bullet — do not substitute an invented one.
 

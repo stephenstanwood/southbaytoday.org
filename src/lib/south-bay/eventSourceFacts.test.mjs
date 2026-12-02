@@ -7719,3 +7719,53 @@ test("SCU's online program information session links its official signup form", 
   assert.equal(applyVerifiedEventFacts({ ...event, registration: "closed" }).registration, "closed");
   assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
 });
+test("keeps Improv entry rules when a newsletter supplies the event link", () => {
+  const event = {
+    date: "2026-12-03",
+    title: "Wally Baram",
+    url: "https://improv.com/sanjose/comic/wally+baram/",
+    source: "City Newsletter",
+    cost: null,
+  };
+  const corrected = applyVerifiedEventFacts(event);
+  assert.equal(corrected.cost, "paid");
+  assert.equal(corrected.audienceAge, "adult");
+  assert.match(corrected.attendanceNote, /21\+.*Two-item minimum/);
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+});
+
+test("attaches the dated ArtWalk program and free admission to the newsletter listing", () => {
+  const event = {
+    date: "2026-12-04",
+    title: "South First Fridays #ArtwalkSJ",
+    url: "https://www.southfirstfridays.com/",
+    source: "City Newsletter",
+  };
+  const corrected = applyVerifiedEventFacts(event);
+  assert.match(corrected.url, /december-4-2026-south-first-fridays-artwalksj/);
+  assert.equal(corrected.endTime, "9:00 PM");
+  assert.equal(corrected.cost, "free");
+  assert.equal(corrected.kidFriendly, true);
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+});
+
+test("uses the Santa Clara library bulletin's December signup links instead of its March images", () => {
+  const series = applyVerifiedEventFacts({
+    date: "2026-12-14",
+    url: "https://www.sclibrary.org/Home/Components/Calendar/Event/111428/7956?curm=3&cury=2026",
+    source: "City Newsletter",
+  });
+  assert.equal(series.url, "https://www.techexchange.org/interestform");
+  assert.equal(series.registration, "required");
+  assert.match(series.attendanceNote, /Redwood Room.*Choose San Jose/);
+
+  const computerClass = applyVerifiedEventFacts({
+    date: "2026-12-10",
+    url: "https://www.sclibrary.org/Home/Components/Calendar/Event/111426/7956?curm=3&cury=2026",
+    source: "City Newsletter",
+  });
+  assert.match(computerClass.url, /^https:\/\/www\.eventbrite\.com\/e\/.*-2005726792830$/);
+  assert.equal(computerClass.cost, "free");
+  assert.equal(computerClass.registration, "required");
+  assert.deepEqual(applyVerifiedEventFacts(computerClass), computerClass);
+});

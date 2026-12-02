@@ -214,25 +214,26 @@ export function parseSantanaRowOccurrences(dateText, bodyText) {
   const date = dateMatch ? isoDate(year, dateMatch[1], Number(dateMatch[2])) : null;
   if (!date || !validDate(date)) return [];
 
-  // Some series cards show only the opening date and give shared hours in
-  // prose. Require a dated lineup for each occurrence before using those hours.
+  // A series card can advance to the next date while its lineup still lists
+  // the full run. Require the lineup to confirm every date and the card date.
   const sharedSchedule = text.match(new RegExp(
     String.raw`\bfirst\s+([2-5])\s+(${weekdayPattern})s\s+in\s+(${monthPattern})\s+from\s+(${startPattern})\s*(?:[-–—]|to)\s*(${clockPattern})\b`,
     "i",
   ));
   if (sharedSchedule) {
     const [, count, weekday, month, start, end] = sharedSchedule;
-    const firstDay = Number(dateMatch[2]);
+    const headerDay = Number(dateMatch[2]);
+    const firstDay = (headerDay - 1) % 7 + 1;
     const headerWeekday = weekdays[new Date(`${date}T12:00:00Z`).getUTCDay()];
     const times = occurrenceClocks(start, end);
-    if (firstDay <= 7 && headerWeekday.toLowerCase() === weekday.toLowerCase()
-        && isoDate(year, month, firstDay) === date && times?.endTime) {
+    if (headerWeekday.toLowerCase() === weekday.toLowerCase()
+        && isoDate(year, month, headerDay) === date && times?.endTime) {
       // The calendar can join the previous performer's name to the heading.
       const heading = new RegExp(String.raw`${weekday},\s+${month}\s+(\d{1,2})(?:st|nd|rd|th)?\s*[•:]`, "gi");
       const listedDays = new Set([...text.matchAll(heading)].map((match) => Number(match[1])));
       const days = Array.from({ length: Number(count) }, (_, index) => firstDay + index * 7);
       const dates = days.map((day) => isoDate(year, month, day));
-      if (days.every((day) => listedDays.has(day)) && dates.every(validDate)) {
+      if (dates.includes(date) && days.every((day) => listedDays.has(day)) && dates.every(validDate)) {
         return dates.map((date) => ({ date, ...times }));
       }
     }

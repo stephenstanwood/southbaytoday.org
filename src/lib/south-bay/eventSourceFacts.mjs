@@ -237,6 +237,30 @@ const CORRECTIONS = [
     facts: event => ({ category: "arts", cost: "free", registration: event.registration ?? REGISTRATION_NONE }),
     appendAttendanceNote: "Open to the public. Registration is encouraged and optional.",
   },
+  // Stanford's calendar lists both December 2 events as free and has a
+  // registration form for each. The event feed omits the admission details.
+  ...[
+    "after-the-midterms-whats-next-for-americas-korea-policy",
+    "book-event-with-roland-betancourt-and-tl-taylor-disneyland-and-the-rise-of-automation",
+  ].map(slug => ({
+    date: "2026-12-02",
+    url: `https://events.stanford.edu/event/${slug}`,
+    facts: { cost: "free" },
+    appendAttendanceNote: "Free and open to the public. The event page links to a registration form.",
+  })),
+  // A newsletter can win the duplicate slot over the ticket feed. Keep
+  // the venue's verified age and minimum-purchase rules on either record.
+  // https://improv.com/sanjose/info/ and https://www.stevehofstetter.com/tourdates/
+  ...[
+    ["2026-12-02", "steve+hofstetter", "steve-hofstetter", "14401973"],
+    ["2026-12-03", "wally+baram", "wally-baram", "13919814"],
+  ].map(([date, comic, ticketSlug, ticketId]) => ({
+    date,
+    url: `https://www.ticketweb.com/event/${ticketSlug}-san-jose-improv-tickets/${ticketId}`,
+    aliasUrls: [`https://improv.com/sanjose/comic/${comic}/`],
+    facts: { cost: "paid", kidFriendly: false, audienceAge: "adult" },
+    appendAttendanceNote: "Ages 21+. Valid ID required. Two-item minimum purchase per person.",
+  })),
   // The organizer's event page confirms the price with fees and public sale.
   // https://sanjosejazz.org/events/an-evening-with-samara-joy/
   {
@@ -253,6 +277,65 @@ const CORRECTIONS = [
     date: "2026-12-05",
     url: "https://www.eventbrite.com/e/holiday-hikes-hands-on-fun-with-environmental-volunteers-tickets-2003473352730",
     appendAttendanceNote: "Guided nature walks start at 10:30 AM, 11:30 AM and 1 PM. Space is limited, so sign up ahead. Nature crafts are drop-in from 10 AM to 2 PM.",
+  },
+  // Environmental Volunteers confirms the meeting point and signup. Palo
+  // Alto's preserve page confirms the standard vehicle fee on December 12.
+  // https://www.environmentalvolunteers.org/our-programs/public-programs/family-nature-walks/
+  // https://www.paloalto.gov/Departments/Community-Services/Parks-Open-Space-Golf-Division/Neighborhood-Parks/Foothills-Nature-Preserve
+  {
+    date: "2026-12-12",
+    url: "https://www.eventbrite.com/e/family-nature-walks-at-foothills-nature-preserve-20262027-tickets-1988640037886",
+    facts: { registration: REGISTRATION_REQUIRED },
+    appendAttendanceNote: "Register to reserve a spot and meet at the Boronda Lake dock. The walk is free. Preserve entry costs $6 per standard passenger vehicle.",
+  },
+  // The organizer's dated Baylands listing gives an end time that the
+  // Eventbrite summary feed does not carry.
+  // https://www.environmentalvolunteers.org/event/baylands-explorations-dec-19th/
+  {
+    date: "2026-12-19",
+    url: "https://www.eventbrite.com/e/baylands-explorations-guided-nature-walks-for-ages-6-tickets-1994750065142",
+    facts: { endTime: "11:30 AM" },
+    appendAttendanceNote: "For ages 6 and up. Advance registration is encouraged.",
+  },
+  // The dated ArtWalk announcement confirms that admission is free for all
+  // ages. Keep the program link once a newsletter record has been corrected.
+  {
+    date: "2026-12-04",
+    url: "https://www.southfirstfridays.com/2026/11/december-4-2026-south-first-fridays-artwalksj/",
+    aliasUrls: ["https://www.southfirstfridays.com/"],
+    facts: {
+      url: "https://www.southfirstfridays.com/2026/11/december-4-2026-south-first-fridays-artwalksj/",
+      endTime: "9:00 PM",
+      cost: "free",
+      kidFriendly: true,
+    },
+  },
+  // The December bulletin's image links point to March. Use the signup
+  // links in the body, which also gives the room for each class.
+  // https://content.govdelivery.com/accounts/CASANTACLARA/bulletins/43306f0
+  {
+    date: "2026-12-14",
+    url: "https://www.techexchange.org/interestform",
+    aliasUrls: ["https://www.sclibrary.org/Home/Components/Calendar/Event/111428/7956?curm=3&cury=2026"],
+    facts: {
+      url: "https://www.techexchange.org/interestform",
+      address: "2635 Homestead Road, Santa Clara, CA 95051",
+      registration: REGISTRATION_REQUIRED,
+    },
+    appendAttendanceNote: "Meet in the Redwood Room at Central Park Library. Choose San Jose on the Tech Exchange interest form. Tech Exchange will contact you to enroll.",
+  },
+  {
+    date: "2026-12-10",
+    url: "https://www.eventbrite.com/e/santa-clara-city-library-computer-basics-class-tickets-2005726792830",
+    aliasUrls: ["https://www.sclibrary.org/Home/Components/Calendar/Event/111426/7956?curm=3&cury=2026"],
+    facts: {
+      url: "https://www.eventbrite.com/e/santa-clara-city-library-computer-basics-class-tickets-2005726792830",
+      venue: "Central Park Library",
+      address: "2635 Homestead Road, Santa Clara, CA 95051",
+      cost: "free",
+      registration: REGISTRATION_REQUIRED,
+    },
+    appendAttendanceNote: "Meet in the Technology Center at Central Park Library. Reserve a free ticket through the library's Eventbrite listing.",
   },
   // The city's December bulletin gives the study hall's age and drop-in
   // conditions. The city's activity guide confirms the event is free and
