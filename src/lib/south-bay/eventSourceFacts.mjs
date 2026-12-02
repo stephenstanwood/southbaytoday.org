@@ -9244,6 +9244,7 @@ const CORRECTIONS = [
 
 const GRPG_RESTROOM_COPY = /\s*\bRestrooms are available at the Rotary Play\s*Garden (?:starting at 10\s*AM\.(?:\s+We highly recommend using the restrooms prior to volunteering\.)?|and will require staff assistance\.)/gi;
 const MILPITAS_QI_GONG_2025_CANCELLATIONS = /\s*\bPlease note that there is no class on the following dates in 2025: August 29, September 12, November 28, and December 5\./gi;
+const FAMILY_GAME_ZONE_SEPTEMBER_ROOM = /\s*\b(?:The Friday, September 18 event will take place in the Teen Room|El evento del viernes 18 de septiembre tendrá lugar en la Sala para Adolescentes)\./gi;
 
 const FOPAL_UNVERIFIED_COUNT = /\b(?:over\s+)?70,?000\+?\s+(?=(?:new and gently used |used )?(?:books|items)\b)/gi;
 
@@ -9270,6 +9271,13 @@ function staleEventCopyFor(event) {
       && event.venue === "Milpitas Library"
       && /^Qi Gong Meditation & Exercise Class(?: at Milpitas Library)?$/i.test(event.title || "")) {
     return MILPITAS_QI_GONG_2025_CANCELLATIONS;
+  }
+  // The library's December 4 listing repeats the one-off September 18 room
+  // change in both languages. Keep the general room guidance.
+  // https://sjpl.bibliocommons.com/v2/events/6ae1403afee2d21deb263712
+  if (event?.source === "San Jose Public Library" && event.date > "2026-09-18"
+      && event.title === "Friday Family Game Zone" && event.venue === "Biblioteca Latinoamericana Branch Library") {
+    return FAMILY_GAME_ZONE_SEPTEMBER_ROOM;
   }
   return null;
 }

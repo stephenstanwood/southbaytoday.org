@@ -697,9 +697,9 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
 
   // ── SEASONAL / ANNUAL EVENTS ───────────────────────────────────────────
 
-  // Restore Downtown Ice when the organizer posts a current season.
-  // On November 21, 2026, https://www.skateunderthepalms.com/ still showed the
-  // previous season ending February 8, 2026.
+  // The organizer paused Downtown Ice for the 2026 holiday season.
+  // Restore it once the organizer publishes dates for the next season:
+  // https://www.sjdowntownice.com/
 
   {
     id: "viva-calle-sj",

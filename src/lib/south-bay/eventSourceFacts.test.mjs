@@ -2478,6 +2478,28 @@ test("the Milpitas Qi Gong series keeps accessibility and current notices when 2
   }
 });
 
+test("Friday Family Game Zone drops the September room change from later occurrences", () => {
+  const event = {
+    id: "sjpl-6ae1403afee2d21deb263712",
+    date: "2026-12-04",
+    title: "Friday Family Game Zone",
+    venue: "Biblioteca Latinoamericana Branch Library",
+    source: "San Jose Public Library",
+    url: "https://sjpl.bibliocommons.com/events/6ae1403afee2d21deb263712",
+    description: "Most events will take place in the Community Room. The Friday, September 18 event will take place in the Teen Room. La mayoría de los eventos se llevarán a cabo en la Sala Comunitaria. El evento del viernes 18 de septiembre tendrá lugar en la Sala para Adolescentes.",
+  };
+  const expected = {
+    ...event,
+    description: "Most events will take place in the Community Room. La mayoría de los eventos se llevarán a cabo en la Sala Comunitaria.",
+  };
+  assert.deepEqual(applyVerifiedEventFacts(event), expected);
+  assert.deepEqual(applyVerifiedEventFacts(expected), expected);
+  const september = { ...event, date: "2026-09-18" };
+  assert.deepEqual(applyVerifiedEventFacts(september), september);
+  const otherBranch = { ...event, venue: "West Valley Library" };
+  assert.deepEqual(applyVerifiedEventFacts(otherBranch), otherBranch);
+});
+
 test("Natalia Jiménez uses the box-office showtime and retains the listing identity", () => {
   const event = {
     id: "sanjosetheaters-d4ced2bfe1529bde",
