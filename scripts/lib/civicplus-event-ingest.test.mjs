@@ -6,6 +6,7 @@ import {
   fetchCampbellEvents,
   fetchCivicPlusIcal,
   fetchLosAltosHistoryEvents,
+  inferCategory,
 } from "../generate-events.mjs";
 
 const dayPT = (offsetDays) =>
@@ -21,6 +22,11 @@ const civicDate = (iso) => new Intl.DateTimeFormat("en-US", {
 }).format(new Date(`${iso}T12:00:00-07:00`));
 
 const icalDate = (iso) => iso.replaceAll("-", "");
+
+test("Campbell's ballet performance is arts, while the ballet day trip is community", () => {
+  assert.equal(inferCategory("World Ballet Company: The Nutcracker", "", ""), "arts");
+  assert.equal(inferCategory("The Nutcracker: San Francisco Ballet Day Trip", "", ""), "community");
+});
 
 async function withFetchRoutes(routes, callback) {
   const original = globalThis.fetch;

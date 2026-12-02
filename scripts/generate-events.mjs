@@ -3785,7 +3785,7 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
   if (/^holiday\s+(?:market(?:place)?|bazaar)(?:\s*[-–—:]\s*(?:indoor\s+)?(?:handmade\s+)?craft fair)?$/.test(titleLower.trim())) return "market";
   // A ballet company's production remains performing arts even when its
   // title or score contains "symphony" (Nutcracker: Symphony of Lights).
-  if (/\bballet(?:\s*[-–—]\s*ca)?\s+(?:presents|performs)\b/.test(titleLower)) return "arts";
+  if (/\bballet(?:\s+company\s*:|(?:\s*[-–—]\s*ca)?\s+(?:presents|performs)\b)/.test(titleLower)) return "arts";
   // A play can mention kids or childhood without being children's programming.
   // Preserve explicitly named children's theater productions as family events.
   if (/\bstaged\s+reading\b/.test(titleLower)
@@ -4564,6 +4564,29 @@ function isCampusOnlyLocalistAudience(filters) {
     && audiences.every((audience) => CAMPUS_ONLY_LOCALIST_AUDIENCES.has(audience));
 }
 
+function pacificClockInstant(date, clock) {
+  const match = /^(\d{1,2}):([0-5]\d) (AM|PM)$/.exec(clock || "");
+  if (!date || !match || Number(match[1]) < 1 || Number(match[1]) > 12) return null;
+  const hour = Number(match[1]) % 12 + (match[3] === "PM" ? 12 : 0);
+  return parseDatePT(`${date}T${String(hour).padStart(2, "0")}:${match[2]}:00`);
+}
+
+function stanfordOpeningReception(date, occurrence, description) {
+  if (!occurrence || isoDate(occurrence) !== date) return null;
+  const publishedDate = occurrence.toLocaleDateString("en-US", {
+    timeZone: "America/Los_Angeles",
+    weekday: "long", month: "long", day: "numeric", year: "numeric",
+  });
+  const range = description.match(
+    /\bOpening Reception\s*([A-Za-z]+, [A-Za-z]+ \d{1,2}, \d{4})\s+(\d{1,2}(?::\d{2})?\s*[ap]\.?m\.?\s*[-–—]\s*\d{1,2}(?::\d{2})?\s*[ap]\.?m\b\.?)/i,
+  );
+  if (range?.[1].toLowerCase() !== publishedDate.toLowerCase()) return null;
+  const { time, endTime } = parseCivicPlusEventTimes(range[2]);
+  const start = pacificClockInstant(date, time);
+  const end = pacificClockInstant(date, endTime);
+  return start && end && end > start ? { start, end } : null;
+}
+
 async function fetchStanfordEvents() {
   console.log("  ⏳ Stanford Events...");
   try {
@@ -4587,8 +4610,7 @@ async function fetchStanfordEvents() {
       if (isCampusOnlyLocalistAudience(ev.filters)) return null;
       // Stanford Localist returns ONE ROW PER OCCURRENCE. `first_date` and
       // `last_date` bound the whole series; `event_instances[0].event_instance`
-      // is the occurrence this row stands for, and it is the only field
-      // carrying a real Pacific offset and a real clock time.
+      // is the occurrence this row stands for and normally carries the clock.
       //
       // Reading the occurrence off `first_date` was wrong twice over: it is a
       // bare calendar date, so `new Date()` resolved it to midnight UTC — the
@@ -4596,8 +4618,8 @@ async function fetchStanfordEvents() {
       // day early and stamped it with a fabricated "5:00 PM" start (4:00 PM in
       // winter) that no Stanford listing had ever claimed.
       const instance = (ev.event_instances || [])[0]?.event_instance || {};
-      const occurrence = parseDate(instance.start);
-      const occurrenceEnd = instance.end ? parseDate(instance.end) : null;
+      let occurrence = parseDate(instance.start);
+      let occurrenceEnd = instance.end ? parseDate(instance.end) : null;
       // Compare the series bounds as ISO days so an exhibit stays open
       // through its final day. Only ongoing exhibits publish the run dates.
       const isoDay = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(v || "") ? v : null);
@@ -4606,6 +4628,13 @@ async function fetchStanfordEvents() {
       const namedVenue = cleanVenue(ev.location_name || "");
       const venue = namedVenue || "Stanford University";
       const description = stripHtml(ev.description_text || ev.description || "");
+      // An all-day, single-date row can describe a timed opening reception.
+      // The organizer has to give both clocks and the same date in the body.
+      if (instance.all_day === true && seriesStartIso === seriesEndIso) {
+        const reception = stanfordOpeningReception(seriesStartIso, occurrence, description);
+        occurrence = reception?.start ?? occurrence;
+        occurrenceEnd = reception?.end ?? occurrenceEnd;
+      }
       // Keep a published late walk-in window active. Stanford's bike sale
       // opens to walk-ins in its final 30 minutes, after the first appointment.
       const hasLateWalkInWindow = /\bwalk[- ]ins are welcome (?:only )?during the last \d+ minutes\b/i.test(description);
@@ -7837,13 +7866,6 @@ async function fetchHappyHollowEvents({ wait = (ms) => new Promise((resolve) => 
 // ── MACLA (Movimiento de Arte y Cultura Latino Americana) ──
 // San Jose arts center — uses MEC WordPress plugin with mec:startDate in RSS
 
-function maclaClockInstant(date, clock) {
-  const match = /^(\d{1,2}):([0-5]\d) (AM|PM)$/.exec(clock || "");
-  if (!date || !match || Number(match[1]) < 1 || Number(match[1]) > 12) return null;
-  const hour = Number(match[1]) % 12 + (match[3] === "PM" ? 12 : 0);
-  return parseDatePT(`${date}T${String(hour).padStart(2, "0")}:${match[2]}:00`);
-}
-
 async function fetchMaclaEvents() {
   console.log("  ⏳ MACLA...");
   try {
@@ -7882,9 +7904,9 @@ async function fetchMaclaEvents() {
         // tonight's concert on its morning and an exhibit on its closing day.
         // Use each source clock, including the labeled show time, before that
         // comparison; parseDatePT resolves the offset for each calendar date.
-        const start = maclaClockInstant(item.mecStartDate, startTime)
+        const start = pacificClockInstant(item.mecStartDate, startTime)
           || parseDatePT(item.mecStartDate) || parseDate(item.startDate || item.pubDate);
-        const end = maclaClockInstant(item.mecEndDate, endTime)
+        const end = pacificClockInstant(item.mecEndDate, endTime)
           || (item.mecEndDate ? parseDatePT(item.mecEndDate) : null);
         // MACLA's gallery shows run for months. Keep them while they're open.
         const run = resolveRunWindow(start, end, now, {

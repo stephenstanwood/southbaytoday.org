@@ -18,6 +18,22 @@ import { isEventPublishable } from "./eventOccurrence.mjs";
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("Campbell's Nutcracker uses the performer's online ticket range on both calendar entries", () => {
+  for (const url of [
+    "https://www.campbellca.gov/Calendar.aspx?EID=3974",
+    "https://www.heritagetheatre.org/events/world-ballet-company-the-nutcracker",
+  ]) {
+    const event = { url, date: "2026-12-16", category: "community", costNote: "From $65" };
+    const verified = applyVerifiedEventFacts(event);
+    assert.equal(verified.category, "arts");
+    assert.equal(verified.costNote, "$76.50–$126.50 online, including fees");
+    assert.equal(verified.attendanceNote, "Online tickets are $76.50–$126.50 including fees.");
+    assert.deepEqual(applyVerifiedEventFacts(verified), verified);
+    const otherDate = { ...event, date: "2026-12-17" };
+    assert.deepEqual(applyVerifiedEventFacts(otherDate), otherDate);
+  }
+});
+
 test("the Huddle's dated calendar corrects the ornament workshop on refresh and redirects its old page", () => {
   const original = {
     id: "inbound-8e7f3e227dcfaaed", title: "Bookpage Ornament Workshop",

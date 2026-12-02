@@ -167,6 +167,16 @@ function gambleGardenAdmissionFacts(event, cost, costNote) {
 // Only the first matching correction applies. Extend an existing occurrence's
 // rule when revisiting it so newer metadata cannot mask its earlier copy repair.
 const CORRECTIONS = [
+  // The city lists the base ticket tiers plus facility and online fees.
+  // World Ballet Company gives the resulting online price range.
+  // https://worldballetcompany.com/event/heritage-theatre-3/
+  {
+    date: "2026-12-16",
+    url: "https://www.campbellca.gov/Calendar.aspx?EID=3974",
+    aliasUrls: ["https://www.heritagetheatre.org/events/world-ballet-company-the-nutcracker"],
+    facts: { category: "arts", cost: "paid", costNote: "$76.50–$126.50 online, including fees" },
+    appendAttendanceNote: "Online tickets are $76.50–$126.50 including fees.",
+  },
   // The Huddle's live December calendar gives Saturday, December 12, noon to
   // 2 PM, and links to RSVP. PAL's November newsletter and event page say Friday.
   // https://visit.withgoogle.com/events/?location=the-huddle

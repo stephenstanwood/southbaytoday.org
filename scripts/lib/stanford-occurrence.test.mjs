@@ -60,6 +60,26 @@ async function runWith(events) {
   }
 }
 
+test("Stanford recovers both clocks for a dated opening reception marked all-day", async t => {
+  t.mock.timers.enable({ apis: ["Date"], now: new Date("2026-12-02T12:00:00Z") });
+  const date = "2026-12-02";
+  const posterExhibit = {
+    title: "Exhibit of Student Posters on Religion in Anime and Manga",
+    description_text: "Opening ReceptionWednesday, December 2, 2026\n\n10:30 am – 11:30 am\n\nEast Asia Library",
+    location_name: "East Asia Library",
+    first_date: date, last_date: date,
+    instances: [{ start: atPT(date, "00:00:00"), all_day: true }],
+  };
+  const rows = await runWith([
+    localistEvent(posterExhibit),
+    localistEvent({ ...posterExhibit, id: 2, description_text: posterExhibit.description_text.replace("Wednesday, December 2", "Thursday, December 3") }),
+    localistEvent({ ...posterExhibit, id: 3, description_text: posterExhibit.description_text.replace("11:30 am", "9:30 am") }),
+  ]);
+  assert.deepEqual(rows.map(event => [event.id, event.time, event.endTime, event.ongoing]), [
+    [`stanford-1-${date}`, "10:30 AM", "11:30 AM", false],
+  ]);
+});
+
 test("Stanford keeps affiliate-only social hours out of the public calendar", async () => {
   const tomorrow = dayPT(1);
   const event = {
