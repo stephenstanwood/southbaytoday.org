@@ -268,6 +268,14 @@ const EDITS = {
   },
   "San Jose Public Library": {
     title: [
+      [
+        /^One-On-One Tech Help$/g,
+        "One-on-One Tech Help",
+      ],
+      [
+        /^One on One Tech Mentor & Computer Help$/g,
+        "One-on-One Tech Mentor & Computer Help",
+      ],
       [/^Digital Skills: One-On-One Help$/g, "Digital Skills: One-on-One Help"],
       [/^Digital Skills: One-On-One Tech Help for Seniors$/g, "Digital Skills: One-on-One Tech Help for Seniors"],
       [/^Asistencia para Búsqueda de Trabajo$/g, "Asistencia para la búsqueda de trabajo"],
@@ -2565,8 +2573,73 @@ const EDITS = {
         "If the first Friday falls on a holiday, the program meets on the first Friday that month when the branch is open. " +
           "Tea and a biscuit will be served. All are welcome to BYOC (Bring Your Own Cup). We'll have paper cups available also. Refreshments are limited.",
       ],
+      [
+        "Join us for an in-person adult English Language Learner (ELL) Conversation Club. Are you looking for a place to practice " +
+        "your English conversation skills in a fun, welcoming and safe environment? Our English Language Learners (ELL) " +
+        "Conversation Club gives adults a respectful setting to practice everyday English conversation.",
+        "The English Language Learner (ELL) Conversation Club gives adults a welcoming, respectful place to practice everyday " +
+        "English in person.",
+      ],
+      [
+        "They can assist you with basic tech issues, such as setting up an email account, composing & sending emails, using email " +
+        "attachments; web searches and basic data entry; learning the basics of Microsoft Word and Excel and web-based " +
+        "productivity software such as Google Docs; using the library's pay-for-print and photocopy machines; using social " +
+        "networking services like Facebook; downloading apps on your phone or tablet; and much more!",
+        "They can help you set up an email account, compose and send emails, use attachments, search the web, and do basic data " +
+        "entry. You can also learn the basics of Microsoft Word, Excel, and web-based tools such as Google Docs. Ask for help " +
+        "using the library's pay-for-print and photocopy machines, navigating social networks such as Facebook, or downloading " +
+        "apps to your phone or tablet.",
+      ],
+      [
+        "All are welcome to join us for yoga and meditation, filled with fun and fitness. Learn basic Yoga routines, develop " +
+        "flexibility, relaxation and better health.",
+        "Everyone is welcome to try yoga and meditation. Learn basic yoga routines to build flexibility, practice relaxation, and " +
+        "improve your health.",
+      ],
+      [
+        "Sessions are taught by certified instructors and are structured to last 75-90 minutes, including: Meet & greet; set up; " +
+        "sign waiver; 35 min Yoga & Pranayama (i.e. hatha or arkaya yoga); Posture change break; 25 min Relaxation & Heartfulness " +
+        "Meditation (experience, hands-on).",
+        "Certified instructors lead sessions that last 75 to 90 minutes. Each session includes a welcome, setup, and waiver " +
+        "signing, followed by 35 minutes of yoga and pranayama (such as hatha or arkaya yoga), a break to change positions, and " +
+        "25 minutes of relaxation and hands-on Heartfulness meditation.",
+      ],
+      [
+        /The program structure is (\d+) minutes as described below: (\d+) min: Meet & greet; (\d+) min: Yoga and Pranayama \(different styles like hatha or arkaya yoga\); (\d+) min: posture change break; (\d+) min: Heartfulness Relaxation & Meditation \(experience, hands-on\)\. This program is geared to enrich the lives of adults and seniors\./g,
+        "The program lasts $1 minutes and is designed for adults and seniors. It includes $2 minutes for introductions, $3 " +
+        "minutes of yoga and pranayama (such as hatha or arkaya yoga), $4 minutes to change positions, and $5 minutes of hands-on " +
+        "Heartfulness relaxation and meditation.",
+      ],
+      [
+        /Drop in the first Saturday of the month to volunteer away your library fines at a rate of (\$\d+(?:\.\d{1,2})?) per hour while helping the library maintain a clean and welcoming environment\./g,
+        "Drop in on the first Saturday of the month to work off your library fines at $1 per hour while helping keep the library " +
+        "clean and welcoming.",
+      ],
+      [
+        "Details and Requirements: • Must be able to commit to the full session. • Anyone under the age of 15 must volunteer " +
+        "alongside a parent/guardian. • No experience or special skills necessary.",
+        "Volunteers must be able to stay for the full session. Anyone under 15 must volunteer with a parent or guardian. No " +
+        "experience or special skills are necessary.",
+      ],
+      [
+        "For children interested in crochet, the recommended age is 10 years old and older. Children who are 10 years old and " +
+        "younger must be accompanied by parents.",
+        "The recommended age for children is 10 or older. Children age 10 or younger must be accompanied by their parents.",
+      ],
+      [
+        "What We Do: Intro to computer basics; Account or device setup; Intro to Microsoft Office; Job search & resume help; " +
+        "Navigating/organizing email; And more.",
+        "The tech mentor can help with computer basics, account or device setup, getting started with Microsoft Office, job " +
+        "searches and resumes, navigating and organizing email, and more.",
+      ],
     ],
     blurb: [
+      [
+        "Bring a specific tech question or a curiosity about computers and devices, and talk it through one on one with the " +
+        "library's tech mentor.",
+        "Bring a tech question or come to learn more about computers and other devices in a one-on-one session with the library's " +
+        "tech mentor.",
+      ],
       [
         "Drop off new, unwrapped toys in package at the Teens Reach volunteers' toy drive, which donates to a local community organization.",
         "Drop off new, unwrapped toys in their original packaging at the Teens Reach volunteers' toy drive. Donations go to a local community organization.",
@@ -3678,6 +3751,18 @@ const EDITS = {
         "Limited instruction is available but please note that this is not a class. No registration required. Materials not provided.",
         "The circle is an informal group with limited instruction. Bring your own materials. No registration is required.",
       ],
+      [
+        "Join us for Family Storytime for all ages in our program room! This storytime series is suitable for all ages and will " +
+        "feature stories, songs, rhymes and dances, all to encourage the development of crucial early literacy skills.",
+        "Family Storytime welcomes all ages to our program room for stories, songs, rhymes, and dances that build early literacy " +
+        "skills.",
+      ],
+      [
+        "Come warm yourself with a little fun and whole lot of wonder. All ages are welcome at this very seasonal magic show at " +
+        "Saratoga Library.",
+        "Come warm yourself with a little fun and a whole lot of wonder. Saratoga Library welcomes all ages to this winter magic " +
+        "show.",
+      ],
     ],
     blurb: [
       [
@@ -4168,6 +4253,12 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Learn what hardware and software do, then practice navigating the desktop, opening programs and managing files in a " +
+        "hands-on beginner workshop with a Q&A.",
+        "Learn what hardware and software do, then practice navigating the desktop, opening programs, and managing files. This " +
+        "hands-on workshop for beginners includes a Q&A.",
+      ],
+      [
         "Make a bookpage ornament in a free community workshop",
         "Make an ornament from book pages at a free community workshop",
       ],
@@ -4633,6 +4724,12 @@ const EDITS = {
       [/\. DO NOT…$/g, "."],
     ],
     blurb: [
+      [
+        "Watch the touring musical comedy Mrs. Doubtfire at the San Jose Center for the Performing Arts, a story about what " +
+        "people do to stay together.",
+        "See Mrs. Doubtfire, a touring musical comedy about what people do to stay together, at the San Jose Center for the " +
+        "Performing Arts.",
+      ],
       [
         "See Jiaoying Summers perform at San Jose Improv in an arts listing with a show on each date of this run.",
         "Jiaoying Summers performs at San Jose Improv on each date of her run.",
