@@ -1,12 +1,12 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-02T07:23:19.417Z",
+    "generatedAt": "2026-12-02T11:31:48.700Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
-    "eventCount": 216,
+    "eventCount": 214,
     "sourceCount": 19,
     "sources": [
-      "San Jose Jazz (8)",
+      "San Jose Jazz (7)",
       "Linden Tree Books (3)",
       "History San Jose (3)",
       "Montalvo Arts Center (5)",
@@ -15,7 +15,7 @@
       "Mountain Winery (1)",
       "Children's Discovery Museum (8)",
       "Guadalupe River Park Conservancy (15)",
-      "Santana Row (9)",
+      "Santana Row (8)",
       "City of Cupertino (39)",
       "Opera San José (7)",
       "TheatreWorks Silicon Valley (65)",
@@ -67,8 +67,8 @@
         "id": "san-jose-jazz",
         "label": "San Jose Jazz",
         "status": "ok",
-        "count": 8,
-        "liveCount": 8,
+        "count": 7,
+        "liveCount": 7,
         "error": null,
         "sources": [
           "San Jose Jazz"
@@ -198,8 +198,8 @@
         "id": "santana-row",
         "label": "Santana Row",
         "status": "ok",
-        "count": 9,
-        "liveCount": 9,
+        "count": 8,
+        "liveCount": 8,
         "error": null,
         "sources": [
           "Santana Row"
@@ -275,7 +275,7 @@
         "status": "error",
         "count": 19,
         "liveCount": 19,
-        "error": "IMAX Daily Schedule has incomplete date coverage for Hunger Games: Sunrise on the Reaping; Dune: Part Three",
+        "error": "IMAX Daily Schedule has incomplete date coverage for Dune: Part Three",
         "sources": [
           "The Tech Interactive"
         ]
@@ -326,23 +326,6 @@
     ]
   },
   "events": [
-    {
-      "id": "6c03b8c73442",
-      "title": "COOL YULE: HSAS Full Ensemble & Vocal Ensemble",
-      "date": "2026-12-01",
-      "displayDate": "Tue, Dec 1",
-      "time": "7:30pm",
-      "endTime": null,
-      "venue": "Hammer Theatre",
-      "address": "",
-      "city": "san-jose",
-      "category": "music",
-      "cost": null,
-      "description": "The San Jose Jazz High School All Stars Full Ensemble and Vocal Ensemble open the SJSU Jazz Orchestra’s annual Cool Yule concert at the Hammer Theatre Center with a set of holiday favorites. Come hear the next generation of Bay Area jazz talent kick off the season in downtown San Jose!",
-      "url": "https://sanjosejazz.org/events/cool-yule-hsas/",
-      "source": "San Jose Jazz",
-      "kidFriendly": false
-    },
     {
       "id": "d42e1c65bf1b",
       "title": "Brass Queens",
@@ -751,10 +734,10 @@
       "kidFriendly": false
     },
     {
-      "id": "79ddf742c19e",
+      "id": "5c8cf1124580",
       "title": "Queer American Memorials at the ICA",
-      "date": "2026-12-01",
-      "displayDate": "Tue, Dec 1",
+      "date": "2026-12-02",
+      "displayDate": "Wed, Dec 2",
       "time": null,
       "endTime": null,
       "ongoing": true,
@@ -771,10 +754,10 @@
       "kidFriendly": false
     },
     {
-      "id": "64eff388c58d",
+      "id": "c09bc0eea5c2",
       "title": "Greg Ito: To Give and Take",
-      "date": "2026-12-01",
-      "displayDate": "Tue, Dec 1",
+      "date": "2026-12-02",
+      "displayDate": "Wed, Dec 2",
       "time": null,
       "endTime": null,
       "ongoing": true,
@@ -830,8 +813,8 @@
     {
       "id": "3b8344153fb5",
       "title": "Iceless Skating Rink",
-      "date": "2026-12-01",
-      "displayDate": "Tue, Dec 1",
+      "date": "2026-12-02",
+      "displayDate": "Wed, Dec 2",
       "time": null,
       "endTime": null,
       "ongoing": true,
@@ -849,12 +832,12 @@
       "kidFriendly": true
     },
     {
-      "id": "bd3c8f0ff966",
-      "title": "Menorahs & Miracles",
-      "date": "2026-12-06",
-      "displayDate": "Sun, Dec 6",
-      "time": "10:00 am",
-      "endTime": "3:30 pm",
+      "id": "cfab014be6e3",
+      "title": "Toddler Storytime",
+      "date": "2026-12-02",
+      "displayDate": "Wed, Dec 2",
+      "time": "11:30 am",
+      "endTime": null,
       "venue": "Children's Discovery Museum",
       "address": "180 Woz Way, San Jose, CA 95110",
       "city": "san-jose",
@@ -866,12 +849,12 @@
       "kidFriendly": true
     },
     {
-      "id": "589f4ae4f1d1",
-      "title": "All Ages Storytime",
-      "date": "2026-12-01",
-      "displayDate": "Tue, Dec 1",
-      "time": "11:30 am",
-      "endTime": null,
+      "id": "bd3c8f0ff966",
+      "title": "Menorahs & Miracles",
+      "date": "2026-12-06",
+      "displayDate": "Sun, Dec 6",
+      "time": "10:00 am",
+      "endTime": "3:30 pm",
       "venue": "Children's Discovery Museum",
       "address": "180 Woz Way, San Jose, CA 95110",
       "city": "san-jose",
@@ -1335,30 +1318,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-06",
-        "checkedAt": "2026-12-02T07:22:12.046Z"
-      }
-    },
-    {
-      "id": "3d2ddac93b55",
-      "title": "Spirit of The Row",
-      "date": "2026-12-01",
-      "displayDate": "Tue, Dec 1",
-      "time": "6:00 PM",
-      "endTime": "8:00 PM",
-      "venue": "Santana Row",
-      "address": "377 Santana Row, San Jose, CA 95128",
-      "city": "san-jose",
-      "category": "community",
-      "cost": null,
-      "description": "Get in the Spirit of The Row sponsored by Lindeza! Join us for the first 3 Tuesdays in December from 6pm-8pm leading up to Christmas, for a live holiday show featuring local arts and community groups, Snow Showers in Park Valencia, free photos with Santa, balloons, and more.Spirit of The Row Entertainment Line-Up:Tuesday, December 1• San Jose Dance Theater• Greg Farbizio’s Vocal School• Volare Studio• Santa Clara Elite Dance Team• Archbishop Mitty High School• West Valley Dance Company• AoDai Festival• Children’s Musical TheaterTuesday, December 8• The New Ballet• Harker School• The Dance Company of Los Gatos• SheNova x Tingna kpop Dance Group• Sreenidhi Mudigonda• Almaden Spirit Athletics• Grupo Folklorico Los Laureles• Dancyn Studio• Dance Expressions• St Francis High School Dance TeamsTuesday, December 15• Fantasy Dance• Presentation High School Dance Team• NorCal Dance• San Francisco Dance Company• Fusion Dance Company• Greg Farbizio’s Vocal School• Natalie Ramskov",
-      "url": "https://santanarow.com/event/spirit-of-the-row/",
-      "source": "Santana Row",
-      "kidFriendly": true,
-      "occurrenceEvidence": {
-        "kind": "first-party-calendar",
-        "sourceUrl": "https://www.santanarow.com/events/",
-        "date": "2026-12-01",
-        "checkedAt": "2026-12-02T07:22:12.048Z"
+        "checkedAt": "2026-12-02T11:30:41.162Z"
       }
     },
     {
@@ -1381,7 +1341,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-08",
-        "checkedAt": "2026-12-02T07:22:12.048Z"
+        "checkedAt": "2026-12-02T11:30:41.168Z"
       }
     },
     {
@@ -1404,7 +1364,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-15",
-        "checkedAt": "2026-12-02T07:22:12.048Z"
+        "checkedAt": "2026-12-02T11:30:41.168Z"
       }
     },
     {
@@ -1427,7 +1387,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-08",
-        "checkedAt": "2026-12-02T07:22:12.049Z"
+        "checkedAt": "2026-12-02T11:30:41.172Z"
       }
     },
     {
@@ -1450,7 +1410,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-02T07:22:12.050Z"
+        "checkedAt": "2026-12-02T11:30:41.175Z"
       }
     },
     {
@@ -1473,7 +1433,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-02T07:22:12.050Z"
+        "checkedAt": "2026-12-02T11:30:41.176Z"
       }
     },
     {
@@ -1496,7 +1456,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-13",
-        "checkedAt": "2026-12-02T07:22:12.050Z"
+        "checkedAt": "2026-12-02T11:30:41.176Z"
       }
     },
     {
@@ -1519,7 +1479,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-14",
-        "checkedAt": "2026-12-02T07:22:12.050Z"
+        "checkedAt": "2026-12-02T11:30:41.179Z"
       }
     },
     {
@@ -2207,7 +2167,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
       "url": "https://www.operasj.org/event/doctor-atomic",
       "source": "Opera San José",
       "kidFriendly": false
@@ -2224,7 +2184,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
       "url": "https://www.operasj.org/event/doctor-atomic-6",
       "source": "Opera San José",
       "kidFriendly": false
@@ -2241,7 +2201,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
       "url": "https://www.operasj.org/event/doctor-atomic-2",
       "source": "Opera San José",
       "kidFriendly": false
@@ -2258,7 +2218,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
       "url": "https://www.operasj.org/event/doctor-atomic-7",
       "source": "Opera San José",
       "kidFriendly": false
@@ -2275,7 +2235,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
       "url": "https://www.operasj.org/event/doctor-atomic-3",
       "source": "Opera San José",
       "kidFriendly": false
@@ -3457,7 +3417,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost",
         "date": "2026-12-05",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-02T07:22:30.694Z"
+        "checkedAt": "2026-12-02T11:31:02.132Z"
       }
     },
     {
@@ -3498,7 +3458,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-26",
         "date": "2026-12-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-02T07:22:30.695Z"
+        "checkedAt": "2026-12-02T11:31:02.132Z"
       }
     },
     {
@@ -3522,7 +3482,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-1",
         "date": "2026-12-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-02T07:22:30.695Z"
+        "checkedAt": "2026-12-02T11:31:02.132Z"
       }
     },
     {
@@ -3546,7 +3506,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-27",
         "date": "2026-12-11",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-02T07:22:30.695Z"
+        "checkedAt": "2026-12-02T11:31:02.133Z"
       }
     },
     {
@@ -3570,7 +3530,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-28",
         "date": "2026-12-14",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-02T07:22:30.697Z"
+        "checkedAt": "2026-12-02T11:31:02.134Z"
       }
     },
     {
@@ -3594,7 +3554,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/wang-leehom",
         "date": "2026-12-19",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-02T07:22:30.697Z"
+        "checkedAt": "2026-12-02T11:31:02.134Z"
       }
     },
     {
@@ -3618,7 +3578,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-29",
         "date": "2026-12-26",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-02T07:22:30.697Z"
+        "checkedAt": "2026-12-02T11:31:02.134Z"
       }
     },
     {
@@ -3642,7 +3602,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
         "date": "2026-12-27",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-02T07:22:30.697Z"
+        "checkedAt": "2026-12-02T11:31:02.134Z"
       }
     },
     {
@@ -3666,7 +3626,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-02T07:22:30.697Z"
+        "checkedAt": "2026-12-02T11:31:02.134Z"
       }
     },
     {
@@ -3690,7 +3650,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-02T07:22:30.697Z"
+        "checkedAt": "2026-12-02T11:31:02.134Z"
       }
     },
     {
@@ -3714,7 +3674,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-02T07:22:30.697Z"
+        "checkedAt": "2026-12-02T11:31:02.134Z"
       }
     },
     {
@@ -3738,7 +3698,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-02",
         "time": "4:30 PM",
-        "checkedAt": "2026-12-02T07:22:18.755Z"
+        "checkedAt": "2026-12-02T11:30:48.097Z"
       }
     },
     {
@@ -3762,7 +3722,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-02",
         "time": "7:15 PM",
-        "checkedAt": "2026-12-02T07:22:18.755Z"
+        "checkedAt": "2026-12-02T11:30:48.097Z"
       }
     },
     {
@@ -3786,7 +3746,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-03",
         "time": "4:30 PM",
-        "checkedAt": "2026-12-02T07:22:18.755Z"
+        "checkedAt": "2026-12-02T11:30:48.097Z"
       }
     },
     {
