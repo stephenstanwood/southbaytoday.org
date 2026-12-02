@@ -9,7 +9,9 @@ Before this project existed, every deploy emptied the photo cache and each
 photo was bought from Google again: in November 2026 that was 89% of the
 Places photo bill. This project redeploys only when its sources change
 (`ignore-build.mjs` compares `source-files.mjs`'s hash with the live
-`/version.json`), so a cached photo lasts its full week.
+`/version.json`), so a cached photo lasts its full week. Only pushes to `main`
+reach it (`git.deploymentEnabled` in `vercel.json`). That file is one of its
+sources, so editing it redeploys the cache once.
 
 - The code is the site's: `build.mjs` copies `src/lib/placePhoto.mjs`,
   `src/lib/photoCache.mjs` and `venue-photos.json` in. Change them in `src/`.
