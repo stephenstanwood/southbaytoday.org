@@ -11,7 +11,7 @@ const scripts = dirname(fileURLToPath(import.meta.url));
 const cities = ["campbell", "saratoga", "los-altos", "los-gatos", "san-jose", "mountain-view", "sunnyvale", "cupertino", "santa-clara", "milpitas", "palo-alto"];
 const CAMPBELL_NOV_17_ID = "2d32a975-87ba-41aa-9897-6233cdfc7e72";
 function run({ publishedDate = "2026-10-15", unavailable = false, runs = 1, campbellRecord = null, losGatosRecord = null,
-  campbellPdEoc = false, santaClaraDate = null, now,
+  campbellPdEoc = false, santaClaraDate = null, santaClaraCouncilDate = null, now,
   keyTopics = ['Review of winter storm preparedness activities', 'Proposed stream corridor protection changes'],
   summary = "The agenda listed winter storm preparedness and proposed changes to stream corridor protection." } = {}) {
   const root = mkdtempSync(join(tmpdir(), "sbt-digest-source-"));
@@ -88,8 +88,26 @@ function run({ publishedDate = "2026-10-15", unavailable = false, runs = 1, camp
             '<div class="AgendaItemTitle"><a>Community Center Pool Replacement Project Design Services</a></div>',
           );
         }
-        if (url.hostname === 'webapi.legistar.com' && url.pathname === '/v1/santaclara/Events' && ${JSON.stringify(santaClaraDate)}) {
-          return Response.json([{ EventBodyName: 'Stevens Creek Corridor Steering Committee' }]);
+        if (url.hostname === 'webapi.legistar.com' && ${JSON.stringify(santaClaraDate)}) {
+          const councilDate = ${JSON.stringify(santaClaraCouncilDate)};
+          if (url.pathname === '/v1/santaclara/Events') {
+            const filter = url.searchParams.get('$filter') ?? '';
+            if (councilDate && (filter.includes('EventBodyName eq') || filter.includes("EventDate ge datetime'" + councilDate))) {
+              return Response.json([{
+                EventId: 5057,
+                EventBodyName: 'City Council and Authorities Concurrent',
+                EventDate: councilDate + 'T00:00:00',
+                EventInSiteURL: 'https://santaclara.legistar.com/MeetingDetail.aspx?LEGID=5057',
+              }]);
+            }
+            return Response.json([{ EventBodyName: 'Stevens Creek Corridor Steering Committee' }]);
+          }
+          if (url.pathname === '/v1/santaclara/Events/5057/EventItems' && councilDate) {
+            return Response.json([
+              { EventItemAgendaNumber: '5.', EventItemTitle: 'Public hearing on 316 apartments and a public park at 400 Saratoga Avenue' },
+              { EventItemAgendaNumber: '6.', EventItemTitle: 'Action on the fiscal year-end report and related budget amendments' },
+            ]);
+          }
         }
         if (url.hostname === 'cityofpaloalto.primegov.com') {
           if (${unavailable}) return new Response('source unavailable', {status: 503});
@@ -246,6 +264,21 @@ test("Santa Clara regeneration preserves the November 23 venue and remote option
   const later = run({ santaClaraDate: "2026-11-24", summary }).digests["santa-clara"];
   assert.equal(later.meetingDateIso, "2026-11-24");
   assert.equal(later.summary, summary);
+});
+
+test("a newer Santa Clara council agenda supersedes an accurately identified committee digest", () => {
+  const options = { santaClaraDate: "2026-11-23", now: "2026-12-02T04:40:00Z" };
+  const { digests, prompts } = run({ ...options, santaClaraCouncilDate: "2026-12-01" });
+  const card = digests["santa-clara"];
+  assert.equal(card.meetingDateIso, "2026-12-01");
+  assert.equal(card.body, "City Council and Authorities Concurrent");
+  assert.equal(card.sourceUrl, "https://santaclara.legistar.com/MeetingDetail.aspx?LEGID=5057");
+  assert.equal(card.carriedForward, undefined);
+  assert.ok(prompts.some(call => call.messages[0].content.includes("316 apartments")));
+
+  const older = run({ ...options, santaClaraCouncilDate: "2026-11-17" }).digests["santa-clara"];
+  assert.equal(older.meetingDateIso, "2026-11-23");
+  assert.equal(older.body, "Stevens Creek Corridor Steering Committee");
 });
 
 test("unavailable sources and older recovered agendas preserve the published digest", () => {

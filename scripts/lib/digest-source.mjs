@@ -18,18 +18,18 @@ export async function recoverUnattributedMeetingAgenda(meeting, { fetchAgenda } 
   return { ...agenda, city: meeting.city };
 }
 
-// A recent, mislabeled Stoa record can fail attribution before its date ever
-// triggers the stale-source fallback. Read the city's own council agenda and
-// verify it through the same body guard; never replace a published date with
-// an older one or treat an unavailable calendar as confirmation.
-export async function recoverLegistarDigestSource({ client, bodyNames, publishedDate, today } = {}) {
+// A recent Stoa record can be misattributed or describe another body.
+// A correctly identified other body remains usable unless the city has a
+// later, verified council agenda. The published date is also a lower bound.
+export async function recoverLegistarDigestSource({ client, bodyNames, publishedDate, newerThan, today } = {}) {
   let meeting;
   try {
     meeting = await fetchLegistarPastMeeting({ client, bodyNames, today });
   } catch {
     return null;
   }
-  if (!meeting || (publishedDate && meeting.date < publishedDate)) return null;
+  if (!meeting || (publishedDate && meeting.date < publishedDate)
+      || (newerThan && meeting.date <= newerThan)) return null;
   const actual = await verifyLegistarBodyOnDate(
     client, meeting.date, `${meeting.title} ${agendaTextForMeeting(meeting)}`,
   );

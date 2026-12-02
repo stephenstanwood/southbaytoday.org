@@ -574,11 +574,12 @@ async function main() {
         let actual = config.legistarApi
           ? await verifyLegistarBodyOnDate(config.legistarApi, meeting.date, recordText)
           : await verifyPrimeGovBodyOnDate(config.primegov, meeting.date, recordText);
-        if (config.legistarApi && (!actual || (!actual.body && actual.councilMet === false))) {
+        if (config.legistarApi && (!actual || actual.body || actual.councilMet === false)) {
           const recovered = await recoverLegistarDigestSource({
             client: config.legistarApi,
             bodyNames: config.legistarBodies,
             publishedDate: publishedIso,
+            newerThan: actual?.body ? meeting.date : undefined,
             today,
           });
           if (recovered) {
