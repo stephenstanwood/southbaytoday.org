@@ -361,9 +361,11 @@ alone would miss that ordering regression.
   account, CAMOUNTAINVIEW, whose city newsletters already reach
   `events@in.southbaytoday.org` from `MountainView@public.govdelivery.com`
   (`inbound-publisher-city.mjs` maps that sender to Mountain View). Each issue
-  lists storytimes and other programs with their dates; the January 2026 issue
-  listed Winter Outdoor Storytime on "Wednesdays, Jan. 7, 14, 21 & 28". From
-  August 20 to December 2, 2026 the intake received a dozen City topics from
+  lists storytimes and other programs with their dates. Winter Outdoor
+  Storytime was listed for Tuesdays, January 6, 13, 20 and 27. [January 2026
+  issue](https://content.govdelivery.com/accounts/CAMOUNTAINVIEW/bulletins/3ff06fd)
+
+  From August 20 to December 2, 2026 the intake received a dozen City topics from
   that account but no library issue, because the library topic wasn't
   subscribed. GovDelivery's signup form carries MTCaptcha, so a person
   subscribes the intake address at
