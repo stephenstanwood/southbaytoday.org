@@ -4969,6 +4969,7 @@ const EDITS = {
       ["Nvidia Auditorium", "NVIDIA Auditorium"],
     ],
     attendanceNote: [
+      ["This event is free, open to everyone, and by registration only.", "This free event is open to everyone. Registration is required."],
       ["Museum hours: Mon & Fri: 11 AM–6 PM Thurs: 11 AM–8 PM Sat & Sun: 10 AM–5 PM CLOSED: Tues and Wed.", "Museum hours: Mon & Fri: 11 AM–6 PM; Thurs: 11 AM–8 PM; Sat & Sun: 10 AM–5 PM. Closed: Tues and Wed."],
       [
         "We welcome volunteers 10 years old and older. Those between 10 and 14 years old are required to have a guardian actively volunteering alongside them for the duration of the volunteer session.",
