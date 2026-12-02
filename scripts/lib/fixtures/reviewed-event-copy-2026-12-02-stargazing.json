@@ -1,0 +1,28 @@
+{
+  "reviewedAt": "2026-12-02T15:40:59.259Z",
+  "baseRevision": "3885a0c03aa2925cc69ef5d4ca6e6277117bc2c1",
+  "priorPhraseEdits": [
+    {
+      "source": "Stanford Events",
+      "field": "attendanceNote",
+      "before": "This event is free, open to everyone, and by registration only.",
+      "after": "This free event is open to everyone. Registration is required."
+    }
+  ],
+  "cases": [
+    {
+      "source": "Stanford Events",
+      "field": "attendanceNote",
+      "events": [
+        {
+          "id": "stanford-54657091723784-2026-12-02",
+          "title": "Stargazing Night",
+          "venue": "Stanford Student Observatory",
+          "url": "https://events.stanford.edu/event/stargazing-night-1815"
+        }
+      ],
+      "refreshed": "This event is free, open to everyone, and by registration only. Weather permitting.",
+      "reviewed": "This free event is open to everyone. Registration is required. Weather permitting."
+    }
+  ]
+}
