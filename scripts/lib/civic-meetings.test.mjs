@@ -895,6 +895,46 @@ test("Legistar retains the direct agenda when it verifies a single council sitti
   });
 });
 
+test("Legistar cites the public San José agenda when Council also held a closed session", async (t) => {
+  const publicAgenda = "https://sanjose.legistar.com/MeetingDetail.aspx?LEGID=8126&GID=317";
+  const closedAgenda = "https://sanjose.legistar.com/MeetingDetail.aspx?LEGID=8144&GID=317";
+  const publicItems = [
+    "Amendment to Agreement with Repario Data, LLC for eDiscovery Software",
+    "Stormwater Treatment Alternative Compliance Pilot Program for Residential Development Projects",
+  ];
+  const agendas = new Map([
+    [8126, publicItems],
+    [8144, ["Conference with Labor Negotiators Regarding Employee Organizations"]],
+    [8403, ["Consideration of Public Art Maintenance for the Downtown Plaza"]],
+  ]);
+  t.mock.method(globalThis, "fetch", async (input) => {
+    const url = new URL(String(input));
+    if (url.pathname.endsWith("/Events")) {
+      return Response.json([
+        { EventId: 8126, EventBodyName: "City Council", EventInSiteURL: publicAgenda },
+        { EventId: 8144, EventBodyName: "City Council Closed Session", EventInSiteURL: closedAgenda },
+        { EventId: 8403, EventBodyName: "Arts Commission" },
+      ]);
+    }
+    const eventId = Number(url.pathname.split("/").at(-2));
+    return Response.json(agendas.get(eventId).map((title, index) => ({
+      EventItemAgendaNumber: String(index + 1),
+      EventItemTitle: title,
+    })));
+  });
+  const verify = (record) => verifyLegistarBodyOnDate("sanjose", "2026-12-01", record);
+  assert.deepEqual(await verify(publicItems.join(". ")), {
+    body: null, sourceUrl: publicAgenda, councilMet: true,
+  });
+  assert.deepEqual(await verify(publicItems[0]), {
+    body: null, sourceUrl: null, councilMet: true,
+  });
+  agendas.get(8144).push(...publicItems);
+  assert.deepEqual(await verify(publicItems.join(". ")), {
+    body: null, sourceUrl: null, councilMet: true,
+  });
+});
+
 const fixture = JSON.parse(readFileSync(new URL("./fixtures/san-jose-2026-09-09.json", import.meta.url)));
 
 function stubCalendar(t, eventItems = fixture.eventItems) {

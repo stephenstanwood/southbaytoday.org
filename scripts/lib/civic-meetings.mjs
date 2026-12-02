@@ -478,9 +478,11 @@ export function pickBodyByItemTitles(candidates, recordText = "") {
 // decide. A candidate whose items can't be fetched (or that has none — San
 // José's Planning Commission events publish zero EventItems) simply can't win;
 // it never blocks a rival with real matches.
+const MAX_LEGISTAR_AGENDAS = 4;
+
 async function pickBodyByLegistarItems(client, candidates, recordText) {
   const withItems = [];
-  for (const c of candidates.slice(0, 4)) {
+  for (const c of candidates.slice(0, MAX_LEGISTAR_AGENDAS)) {
     let items = [];
     if (Number.isInteger(c.eventId)) {
       try {
@@ -563,7 +565,8 @@ export async function verifyLegistarBodyOnDate(client, dateIso, recordText = "")
     // the caller holds the previous digest for that. Only this branch — the
     // calendar actually listing a council sitting — licenses publishing the
     // "City Council" label.
-    if (named.some((e) => /^city council\b/i.test(e.body))) {
+    const council = named.filter((e) => /^city council\b/i.test(e.body));
+    if (council.length > 0) {
       const others = named
         .filter((e) => !/^city council\b/i.test(e.body))
         .map(({ body, eventId, sourceUrl }) => ({
@@ -572,12 +575,11 @@ export async function verifyLegistarBodyOnDate(client, dateIso, recordText = "")
           eventId,
         }))
         .filter((c) => c.body);
-      if (others.length === 0) {
+      if (named.length === 1) {
         const verified = relabelIfOtherBodyMatches([], recordText);
         // Keep a direct citation for a single verified council sitting. A
         // calendar fallback must not replace a source URL the caller has.
-        if (verified.councilMet && named.length === 1
-            && named[0].sourceUrl !== legistarMeetingUrl(client, dateIso)) {
+        if (verified.councilMet && named[0].sourceUrl !== legistarMeetingUrl(client, dateIso)) {
           return { ...verified, sourceUrl: named[0].sourceUrl };
         }
         return verified;
@@ -587,8 +589,18 @@ export async function verifyLegistarBodyOnDate(client, dateIso, recordText = "")
       // label stands.
       const byName = relabelIfOtherBodyMatches(others, recordText);
       if (byName.body) return byName;
-      const byItems = await pickBodyByLegistarItems(client, others, recordText);
-      return byItems ?? byName;
+      // A public Council meeting can share its date with a separate closed
+      // session. Require an agenda-item match across that day's candidates
+      // before linking to one of several Council sittings.
+      const compareCouncilAgendas = council.length > 1 && named.length <= MAX_LEGISTAR_AGENDAS;
+      const candidates = compareCouncilAgendas ? [...others, ...council] : others;
+      const byItems = await pickBodyByLegistarItems(client, candidates, recordText);
+      if (!byItems) return byName;
+      if (!council.some((event) => event.eventId === byItems.eventId)) return byItems;
+      if (byName.councilMet && byItems.sourceUrl !== legistarMeetingUrl(client, dateIso)) {
+        return { ...byName, sourceUrl: byItems.sourceUrl };
+      }
+      return byName;
     }
 
     // Prefer bodies whose names read like deliberative ones (committee /
