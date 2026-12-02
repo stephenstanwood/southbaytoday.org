@@ -3008,6 +3008,11 @@ const EDITS = {
       [/\s*•\s*/g, "; "],
       [/(\w) (Tuesday, December \d{1,2}:)/g, "$1. $2"],
       [/\b(Natalie Ramskov)$/g, "$1."],
+      // The organizer's shared description already lists this date in the lineup.
+      [
+        /^December 8, 2026\.? (Local arts and community groups perform at this live holiday show on the first 3 Tuesdays in December\b)(?=.*\bTuesday, December 8:)/g,
+        "$1",
+      ],
     ],
     blurb: [
       [
@@ -4152,6 +4157,10 @@ const EDITS = {
         "Learn about computer hardware and software and practice using the desktop, opening programs, and managing files. The beginner workshop includes a Q&A.",
       ],
       [
+        "Learn email, safe internet searching, Google tools and low-cost internet plans in a four-session Tech Exchange course, with a laptop and certificate for finishers.",
+        "Learn about email, safe internet searching, Google tools, and low-cost internet plans in four sessions with Tech Exchange. Complete the course to receive a laptop and a certificate.",
+      ],
+      [
         "read spoken word poetry alongside Stanford's Spoken Word Collective.",
         "read spoken-word poetry alongside Stanford's Spoken Word Collective.",
       ],
@@ -4301,6 +4310,10 @@ const EDITS = {
       [
         "Beginner-friendly, hands-on workshop on what computers are, their hardware and software, and how to navigate the desktop, open programs and manage files. Includes a Q&A session.",
         "This hands-on workshop introduces computers, hardware, and software. Beginners learn to navigate the desktop, open programs, and manage files. The workshop includes a Q&A.",
+      ],
+      [
+        /Four (\d+-hour) sessions \(Dec (\d+), (\d+), (\d+) and (\d+), (\d+)-(\d+) p\.m\.\) from nonprofit Tech Exchange covering email, safe internet searching, Google tools and low-cost internet plans\./g,
+        "Tech Exchange, a nonprofit, offers four $1 sessions covering email, safe internet searching, Google tools, and low-cost internet plans. The sessions run Dec. $2, $3, $4, and $5 from $6 to $7 p.m.",
       ],
       [
         "Stanford Live presents the 5th annual Poetry Live!, an evening of spoken word poetry featuring poets ",
@@ -4711,6 +4724,10 @@ const EDITS = {
       [
         "Join the EV for a fun exploration of local open space, led by our environmental educators. Intended for all ages 6 and up.",
         "Explore local open space with Environmental Volunteers educators. For ages 6 and up.",
+      ],
+      [
+        "Join expert EV docents for an exploration of the science and nature of the Palo Alto Baylands.",
+        "Explore the science and nature of the Palo Alto Baylands with expert docents from Environmental Volunteers.",
       ],
     ],
     blurb: [
