@@ -364,6 +364,33 @@ const EDITS = {
     ],
     description: [
       [
+        "Meet one-on-one with Daniel, an experienced job interview coach to help you prepare by giving feedback on your resume and conducting a mock interview.",
+        "Meet one-on-one with Daniel, an experienced job interview coach who will review your resume and conduct a mock interview.",
+      ],
+      [
+        "Be prepared to share things with Daniel such as a current resume, the job position description you applied for, and if you can, come dressed as if you were going in to the actual interview.",
+        "Be ready to share a current resume and the description for the job you applied for. If you can, dress as you would for the interview.",
+      ],
+      ["The one hour time slots to pick from are as follows:", "Choose one of these one-hour time slots:"],
+      [
+        /Please note that there is a (\d+) minute buffer to include any set up and help prevent any overlap between appointments\./g,
+        "A $1-minute buffer allows for setup and helps keep appointments from overlapping.",
+      ],
+      [
+        "During this workshop, we will go through posture, breathing techniques, how to relax the body and how to focus during meditation.",
+        "You'll practice meditation posture and breathing techniques and learn how to relax and focus.",
+      ],
+      [
+        "They will only accept new-in-package and unwrapped toys.",
+        "Please bring new toys in their original packaging, without gift wrap.",
+      ],
+      [
+        /This Toy Drive will take place in the Internet Cafe on Saturday, ([A-Z][a-z]+ \d{1,2})(?:st|nd|rd|th), but on Sunday ([A-Z][a-z]+ \d{1,2})(?:st|nd|rd|th), it will take place in the Community Room from /g,
+        "The toy drive takes place in the Internet Cafe on Saturday, $1. On Sunday, $2, it's in the Community Room from ",
+      ],
+      ["Join us at Evergreen library on Saturdays for LEGO fun.", "Join us at Evergreen Library on Saturdays for LEGO fun."],
+      ["LEGO and Duplo pieces", "LEGO and DUPLO pieces"],
+      [
         "Plus, children and teens under the age of 18 can take home a Free book to keep, while supplies last.",
         "Children and teens under 18 can take home a free book while supplies last.",
       ],
@@ -2537,6 +2564,11 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Drop off new, unwrapped toys in package at the Teens Reach volunteers' toy drive, which donates to a local community organization.",
+        "Drop off new, unwrapped toys in their original packaging at the Teens Reach volunteers' toy drive. Donations go to a local community organization.",
+      ],
+      ["LEGO and Duplo pieces", "LEGO and DUPLO pieces"],
+      [
         "Meet Santa Dale at the Willow Glen Library, gather around for holiday books, and pose for a photo with him.",
         "Meet Santa Dale and pose for a photo at Willow Glen Library. Children and teens under eighteen can take home a free book while supplies last.",
       ],
@@ -2873,6 +2905,10 @@ const EDITS = {
   },
   "Santana Row": {
     description: [
+      [
+        /^([A-Z][a-z]+ \d{1,2}), (\d{4})\. Join us for a joyful Hanukkah Celebration at Santana Row on (\w+), \1(?:st|nd|rd|th) from (\d{1,2}(?::\d{2})? [AP]M)\s*[-–]\s*(\d{1,2}(?::\d{2})? [AP]M) in Park Valencia \(in front of Maggiano's\)\./g,
+        "Celebrate Hanukkah at Santana Row on $3, $1, $2, from $4 to $5 in Park Valencia, in front of Maggiano's.",
+      ],
       [/^([A-Z][a-z]+ \d{1,2}, \d{4}) (?=The Light the World Giving Machines\b)/g, "$1. "],
       [/(Dates: [A-Z][a-z]+ \d{1,2} [–-] [A-Z][a-z]+ \d{1,2})\s*Location:\s*/g, "$1. Location: "],
       [/(San Jose, CA)\s*(?=Join us for the kickoff\b)/g, "$1. "],
@@ -4094,6 +4130,14 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Watch Stanford take on San Jose State in men's basketball and drop an unwrapped toy for ages newborn to 12 at the doors.",
+        "Watch Stanford take on San Jose State in men's basketball. You can drop off an unwrapped toy for a child age 12 or younger at the doors.",
+      ],
+      [
+        "Learn computer hardware, software, desktop navigation, opening programs and managing files in a hands-on beginner workshop with a Q&A session.",
+        "Learn about computer hardware and software and practice using the desktop, opening programs, and managing files. The beginner workshop includes a Q&A.",
+      ],
+      [
         "read spoken word poetry alongside Stanford's Spoken Word Collective.",
         "read spoken-word poetry alongside Stanford's Spoken Word Collective.",
       ],
@@ -4236,6 +4280,14 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "bring an unwrapped toy (newborn to 12 years old) and drop it off at the doors",
+        "bring an unwrapped toy for a child age 12 or younger and drop it off at the doors",
+      ],
+      [
+        "Beginner-friendly, hands-on workshop on what computers are, their hardware and software, and how to navigate the desktop, open programs and manage files. Includes a Q&A session.",
+        "This hands-on workshop introduces computers, hardware, and software. Beginners learn to navigate the desktop, open programs, and manage files. The workshop includes a Q&A.",
+      ],
       [
         "Stanford Live presents the 5th annual Poetry Live!, an evening of spoken word poetry featuring poets ",
         "Stanford Live presents the 5th annual Poetry Live! The evening of spoken-word poetry features ",
@@ -4636,8 +4688,31 @@ const EDITS = {
       ],
     ],
   },
+  "Environmental Volunteers": {
+    description: [
+      [
+        "Join the EV in a fun (Free!) and interactive learning experience which will teach you about what King Tides are and why they are exciting!",
+        "Learn what king tides are and why they're exciting in a free, interactive program with Environmental Volunteers.",
+      ],
+      [
+        "Join the EV for a fun exploration of local open space, led by our environmental educators. Intended for all ages 6 and up.",
+        "Explore local open space with Environmental Volunteers educators. For ages 6 and up.",
+      ],
+    ],
+    blurb: [
+      [
+        "Learn what King Tides are and why they matter on a free, interactive Environmental Volunteers program at the Baylands EcoCenter.",
+        "Learn what king tides are and why they matter in a free, interactive program with Environmental Volunteers at the Baylands EcoCenter.",
+      ],
+      [
+        "Walk the Palo Alto Baylands with expert EV docents and learn the science and nature of the preserve, for ages 6 and up.",
+        "Explore the science and nature of the Palo Alto Baylands on a walk with expert Environmental Volunteers docents. For ages 6 and up.",
+      ],
+    ],
+  },
   "Stanford Events": {
     title: [
+      [/^E-Iper Autumn Ms Capstone Symposium$/gi, "E-IPER Autumn MS Capstone Symposium"],
       [
         "Trigger to Target: Ebv and Immune Reset in Autoimmune Disease",
         "Trigger to Target: EBV and Immune Reset in Autoimmune Disease",
@@ -4700,6 +4775,10 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "Please join us for E-Iper's Autumn Joint & Dual Ms Capstone Symposium, where our graduating MS students will present their capstone projects.",
+        "Graduating MS students in E-IPER's joint and dual degree programs will present their capstone projects.",
+      ],
       [
         "Enjoy lunchtime organ music in the glowing acoustic of Memorial Church. University Organist Robert Huw Morgan will perform brief recitals, followed by light refreshments in the Round Room!",
         "University Organist Robert Huw Morgan performs short lunchtime organ recitals at Memorial Church. Light refreshments follow in the Round Room.",

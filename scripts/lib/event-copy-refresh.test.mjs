@@ -309,6 +309,7 @@ audits.push(libraryAndCampusFixture);
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-01-library-and-stanford.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-01-santa-and-studio.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-01-poetry-recitals-and-library.json", import.meta.url))));
+audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-01-hanukkah-and-baylands.json", import.meta.url))));
 
 test("SOFIA copy keeps the verified mission names and altitude through a refresh", () => {
   const row = libraryAndCampusFixture.verifiedCase;
