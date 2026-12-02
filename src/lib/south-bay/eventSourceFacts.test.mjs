@@ -4653,7 +4653,7 @@ test("Kepler's rescheduled holiday party retains its actual locality and current
   assert.equal(fixed.locality, "Menlo Park");
   assert.equal(fixed.city, "palo-alto", "retain the approved border coverage bucket");
   assert.equal(fixed.date, "2026-12-13");
-  assert.equal(fixed.cost, null, "RSVP alone does not establish admission cost");
+  assert.equal(fixed.cost, "free", "the organizer's dated ticket listing confirms free admission");
   assert.match(fixed.description, /active members/i);
   assert.doesNotMatch(fixed.description + fixed.blurb, /Literary Circle|cocktail|cookies/i);
   assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);

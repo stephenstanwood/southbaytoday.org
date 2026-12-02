@@ -7208,12 +7208,14 @@ const CORRECTIONS = [
   // correction separate from the old occurrence, and preserve its approved
   // Palo Alto coverage bucket while displaying the real Menlo Park locality.
   // https://www.keplers.org/upcoming-events-internal/holiday-party-2026
+  // The organizer's linked ticket listing confirms free admission on December 13.
+  // https://www.eventbrite.com/e/keplers-annual-holiday-party-tickets-2003089916863
   // https://my.montalvoarts.org/3107/3150
   // Evidence: docs/qa/2026-10-24-0407-fact-check.md.
   {
     date: "2026-12-13", url: "https://www.keplers.org/upcoming-events-internal/holiday-party-2026",
     facts: {
-      venue: "Kepler's Books", locality: "Menlo Park", cost: null,
+      venue: "Kepler's Books", locality: "Menlo Park", cost: "free",
       description: "Celebrate Kepler's annual holiday party at the bookstore with festive drinks, sweets and gift wrapping. Active members receive an additional 10% off purchases that day; shipping and memberships are excluded.",
       blurb: "Visit Kepler's Books for its annual holiday party, with festive drinks, sweets and gift wrapping.",
     },

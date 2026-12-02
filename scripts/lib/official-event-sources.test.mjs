@@ -560,14 +560,26 @@ test("Squarespace admission uses the full body without treating free perks as fr
       excerpt: "Meet our booksellers.",
       body: "<p>Book price: $25. Free refreshments. RSVP on Eventbrite.</p>",
     },
+    {
+      title: "Author Conversation",
+      excerpt: "Meet the author.",
+      body: "<p>Contact us if you would like to attend this event but cannot afford a ticket.</p>",
+    },
   ].map((item, index) => ({ ...item, startDate, fullUrl: `/events/${index}` }));
   t.mock.method(globalThis, "fetch", async () => Response.json({ upcoming: items }));
   const events = await fetchSquarespaceEvents(
     "https://museum.example/events", "Museum", "palo-alto", "Museum", "Palo Alto, CA",
   );
-  assert.deepEqual(events.map((event) => event.cost), ["free", "free", "paid", null, "paid", "free", "free", null, "paid", null]);
+  assert.deepEqual(events.map((event) => event.cost), ["free", "free", "paid", null, "paid", "free", "free", null, "paid", null, null]);
   assert.equal(events[0].description, items[0].excerpt);
   assert.equal(events[0].kidFriendly, true);
+
+  const keplers = await fetchSquarespaceEvents(
+    "https://bookstore.example/events", "Kepler's Books", "palo-alto", "Bookstore", "Menlo Park, CA",
+  );
+  assert.equal(keplers.at(-1).cost, "paid");
+  assert.equal(keplers.at(-1).description, items.at(-1).excerpt);
+  assert.equal(keplers.find(event => event.title === "Annual Holiday Party").cost, null);
 });
 
 test("library social-service referrals remain community programming despite food assistance", () => {

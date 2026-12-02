@@ -9258,16 +9258,18 @@ function squarespaceKidFriendly(title, copy) {
     || SQUARESPACE_FAMILY_INVITATIONS.some((pattern) => pattern.test(text));
 }
 
-function squarespaceCost(title, copy) {
+function squarespaceCost(title, copy, source) {
   const text = `${title} ${copy}`;
   // A complimentary perk or a children's discount does not waive admission.
   if (/\b(?:admission(?:\s+fee)?|tickets?|entry(?:\s+fee)?|registration(?:\s+fee)?)\s*(?:(?:is|are|costs?|from|at|starts? at)\s*)?[:–-]?\s*\$\s*[1-9]\d*/i.test(text)) return "paid";
-  return /^free\b/i.test(title.trim())
+  if (/^free\b/i.test(title.trim())
     || /\bfree\s+(?:admission|event|(?:live\s+)?concert|workshop|family\s+fun|community\s+crafting|food\s+distribution|with\s+(?:RSVP|registration))\b/i.test(text)
-    || /\badmission\s+is\s+free\b/i.test(text)
-    ? "free"
-    // A ticket/RSVP link or complimentary refreshments does not establish a fee.
-    : null;
+    || /\badmission\s+is\s+free\b/i.test(text)) return "free";
+  // Kepler's offers help paying for tickets on the dated event page.
+  // https://www.keplers.org/upcoming-events-internal/duran-borsook
+  if (source === "Kepler's Books" && /\battend this event but cannot afford a ticket\b/i.test(copy)) return "paid";
+  // A ticket/RSVP link or complimentary refreshments does not establish a fee.
+  return null;
 }
 
 // Shared Squarespace mapping; MHP reads its permitted public HTML pages.
@@ -9335,7 +9337,7 @@ async function fetchSquarespaceEvents(pageUrl, source, defaultCity, defaultVenue
           city,
           ...(locality ? { locality } : {}),
           category: (pageUrl === MHP_CALENDAR_URL ? item.category : undefined) ?? inferCategory(item.title, desc, "", venue),
-          cost: squarespaceCost(item.title, eventText),
+          cost: squarespaceCost(item.title, eventText, source),
           description: desc,
           url: fullUrl,
           source,
