@@ -18,6 +18,31 @@ import { isEventPublishable } from "./eventOccurrence.mjs";
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("the Huddle's dated calendar corrects the ornament workshop on refresh and redirects its old page", () => {
+  const original = {
+    id: "inbound-8e7f3e227dcfaaed", title: "Bookpage Ornament Workshop",
+    date: "2026-12-11", time: "12:00 PM", endTime: "2:00 PM", city: "mountain-view",
+    venue: "Google Visitor Center", address: "Google Visitor Center", source: "City Newsletter",
+    url: "https://go.levitate.ai/community-events/bookpage-ornament?t=sample",
+    description: "Make an ornament from book pages at the Google Visitor Center.",
+  };
+  const corrected = applyVerifiedEventFacts(original);
+  assert.equal(corrected.date, "2026-12-12");
+  assert.equal(corrected.displayDate, "Sat, Dec 12");
+  assert.equal(corrected.venue, "The Huddle at Google Visitor Experience");
+  assert.equal(corrected.address, "2000 N Shoreline Blvd, Mountain View, CA 94043");
+  assert.equal(corrected.url, "https://visit.withgoogle.com/events/?location=the-huddle");
+  assert.match(corrected.description, /Huddle at Google Visitor Experience/);
+  assert.match(corrected.attendanceNote, /December 12.*RSVP.*December 11/);
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+
+  const updated = { ...original, date: "2026-12-13" };
+  assert.deepEqual(applyVerifiedEventFacts(updated), updated);
+  const ledger = retireSlugs({ entries: [] }, [original], [corrected], "2026-12-01");
+  const { redirects } = resolveRetired(ledger, [corrected], [], "2026-12-01");
+  assert.equal(redirects.get("2026-12-11-bookpage-ornament-workshop"), "2026-12-12-bookpage-ornament-workshop");
+});
+
 test("dated Sunnyvale listings retain admission and registration details from the city bulletins", () => {
   const seniorWorkshop = {
     date: "2026-12-02",
