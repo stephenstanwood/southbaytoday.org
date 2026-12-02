@@ -503,6 +503,10 @@ test("refreshed Campbell digest keeps the reviewed transcript and fence wording"
 test("refreshed council summaries keep their reviewed agenda wording", () => {
   const examples = [
     [
+      "Mountain View's November 17 joint special meeting with the Shoreline Regional Park Community listed potential settlements for two housing projects, an update to residential zoning, and proposed changes to rules for recreational vehicles and park fees.",
+      "The agenda for Mountain View's November 17 joint special meeting with the Shoreline Regional Park Community listed potential settlements for two housing projects, an update to residential zoning, and proposed changes to rules for recreational vehicles and park fees.",
+    ],
+    [
       "The agenda for the November 17, 2026, Campbell City Council meeting listed several resolutions honoring longtime city staff, including the retirement of Chief Gary Berg after more than 32 years.",
       "The agenda for the November 17, 2026, Campbell City Council meeting listed several resolutions honoring longtime city staff, including one recognizing Chief Gary Berg's retirement after more than 32 years.",
     ],

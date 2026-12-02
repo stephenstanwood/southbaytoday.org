@@ -62,6 +62,8 @@ export function polishCivicCopy(text, { cityId } = {}) {
       .replace(/\bA Oct\. (?=\d{1,2}\b)/g, "An Oct. ")
       .replace("The agenda was for reviewing the draft December 1 council agenda.",
         "The committee was scheduled to review the draft December 1 City Council agenda.")
+      .replace(/^Mountain View's November 17 joint special meeting with the Shoreline Regional Park Community listed\b/,
+        "The agenda for $&")
       .replace("A permit was issued for a tenant improvement to an existing office building at 2115 O'Nel Drive, listed under Lattice Semiconductor Corp.",
         "A permit listed under Lattice Semiconductor Corp. covers a tenant improvement to an existing office building at 2115 O'Nel Drive.")
       .replace(/A permit was issued for an office tenant improvement for Lattice Semiconductor Corp at 2115 O'Nel Drive, with a permit valuation of (\$[\d,]+)\. It is an interior build-out of an existing building\./,
