@@ -1997,7 +1997,15 @@ const EDITS = {
       ],
       ["A signed SJPL exercise waiver is required for all participants -- to be provided on site.", "A signed SJPL exercise waiver is required for all participants. The library will provide the form on site."],
       ["Join us for a captivating journey celebrating Filipino American History Month during our special storytime and Parol lantern making craft at the library.", "Celebrate Filipino American History Month at the library with a special storytime and a chance to make a parol lantern."],
-      ["Designs must be in an. Stl file format", "Designs must be in .stl format"],
+      [
+        "Registered participants can choose a design from Thingiverse, Printables, or provide their own design.",
+        "Registered participants can choose a design from Thingiverse or Printables, or provide their own.",
+      ],
+      [
+        "Also, please be aware that: Designs must be able to be loaded and saved",
+        "Designs must be able to be loaded and saved",
+      ],
+      [/Designs must be in(?: an)?\. Stl (?:file )?format/g, "Designs must be in .stl format"],
       ["Your. Stl file (or a link to your. Stl file", "Your .stl file (or a link to your .stl file"],
       ["will be not accepted for print.", "will not be accepted for printing."],
       ["o un guardian.", "o un guardián."],
@@ -2279,6 +2287,11 @@ const EDITS = {
       ["Recommended for ages 3 to 17 and families/caregivers.", "Recommended for children ages 3 to 17 and their families or caregivers."],
       ["Club LEGO Los niños tendrán la oportunidad", "En el Club LEGO, los niños tendrán la oportunidad"],
       ["Recomendado para edades de 3 a 17 años y familias/cuidadores.", "Recomendado para niños de 3 a 17 años y sus familias o cuidadores."],
+      [
+        // Drop the second recommendation only when it repeats the same ages and registration advice.
+        /(No se requiere inscripción previa\. Este programa es ideal para niños y niñas de (\d+) a (\d+) años, así como para sus familias y cuidadores\. Acompáñanos .+? Gratis\.) No se necesita inscribirse\. Recomendado para edades de \2 a \3 años y familias\/cuidadores\./g,
+        "$1",
+      ],
       [
         "Free Reading Help for Students in Grades 1–3. Recommended for students in 2nd and 3rd grade.",
         "Free reading help is available for students in grades 1–3. The program is recommended for students in grades 2 and 3.",

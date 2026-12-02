@@ -321,6 +321,20 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-02-mountain-view.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-02-library-descriptions.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-02-sunday-crafternoon.json", import.meta.url))));
+const printingAndGamesFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-02-library-printing-and-games.json", import.meta.url)));
+audits.push(printingAndGamesFixture);
+
+test("Spanish game zone copy preserves a revised age range and other publishers", () => {
+  const row = printingAndGamesFixture.cases.find(({ events }) => events[0].title === "Friday Family Game Zone");
+  const event = { source: row.source, description: row.refreshed };
+  const changedAges = {
+    ...event,
+    description: event.description.replace("edades de 4 a 17 años", "edades de 6 a 17 años"),
+  };
+  const otherPublisher = { ...event, source: "Different publisher" };
+  assert.deepEqual(polishReviewedEventCopy(changedAges), changedAges);
+  assert.deepEqual(polishReviewedEventCopy(otherPublisher), otherPublisher);
+});
 
 test("SOFIA copy keeps the verified mission names and altitude through a refresh", () => {
   const row = libraryAndCampusFixture.verifiedCase;
