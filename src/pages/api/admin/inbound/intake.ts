@@ -14,6 +14,9 @@
  *     https://www.southbaytoday.org/api/admin/inbound/intake (canonical host).
  *   - The default Resend API key is send-only. Create a Full access key.
  *   - Do not enable receiving on the apex domain — use a subdomain.
+ *   - Resend webhooks are account-wide. Lookout, every Ventures product's
+ *     support inbox and the agents' QA inbox (qa.stoa.works) post here too,
+ *     so only mail received for in.southbaytoday.org is processed.
  *
  * Env vars required:
  *   RESEND_API_KEY            full-access key
@@ -38,6 +41,7 @@ import { looksLikeConfirmation, looksLikeAck } from "../../../../lib/lookout/con
 import { noteInboundFromSender } from "../../../../lib/lookout/tracker.ts";
 import { classifyCivic, forwardToStoa } from "../../../../lib/lookout/civic-classifier.ts";
 import { resolveRealSender } from "../../../../lib/lookout/resend-from.ts";
+import { isSbtInboundRecipient } from "../../../../lib/lookout/inbound-recipient.ts";
 import type { InboundEmail, InboundEvent, InboundIntakeLog } from "../../../../lib/lookout/types.ts";
 
 /** Internal shape — InboundEmail plus raw html for confirmation link parsing. */
@@ -85,6 +89,28 @@ export const POST: APIRoute = async ({ request }) => {
   if (!meta) {
     console.error("[intake] could not parse payload");
     return jsonError(400, "unrecognized payload shape");
+  }
+
+  // 2.5. Recipient boundary. The webhook is account-wide, so Lookout bid mail,
+  //      Ventures support mail and agent QA mail arrive here too. Ignore
+  //      anything not received for in.southbaytoday.org before the dedup log,
+  //      body fetch, tracker, Stoa forward or extractor touch it. When the
+  //      webhook carries no envelope recipients, the stored email decides
+  //      (a forwarded newsletter keeps its original To header).
+  if (!isSbtInboundRecipient(...meta.recipients)) {
+    let received: unknown[] = [];
+    if (!meta.hasEnvelope) {
+      try {
+        received = await fetchRecipients(meta.emailId, resendKey);
+      } catch (err) {
+        // Resend retries a 5xx, so a transient lookup failure never drops mail.
+        console.error("[intake] recipient lookup failed:", (err as Error).message);
+        return jsonError(502, "failed to read recipients");
+      }
+    }
+    if (!isSbtInboundRecipient(...received)) {
+      return Response.json({ ok: true, outcome: "recipient-ignored" });
+    }
   }
 
   // 3. Dedup check — Svix can redeliver
@@ -303,6 +329,10 @@ interface WebhookMeta {
   subject: string;
   receivedAt: string;
   messageId: string;
+  /** Every recipient field the webhook carried (to, cc, bcc, received_for). */
+  recipients: unknown[];
+  /** True when the webhook carried envelope recipients (`received_for`). */
+  hasEnvelope: boolean;
 }
 
 function extractWebhookMeta(payload: unknown): WebhookMeta | null {
@@ -323,7 +353,19 @@ function extractWebhookMeta(payload: unknown): WebhookMeta | null {
     subject: stringFrom(data.subject),
     receivedAt: stringFrom(data.created_at) || new Date().toISOString(),
     messageId: stringFrom(data.message_id),
+    recipients: [data.to, data.cc, data.bcc, data.received_for, data.recipient],
+    hasEnvelope: Array.isArray(data.received_for) && data.received_for.length > 0,
   };
+}
+
+/** Recipient fields of the stored email, for webhooks without envelope data. */
+async function fetchRecipients(emailId: string, apiKey: string): Promise<unknown[]> {
+  const res = await fetch(`https://api.resend.com/emails/receiving/${emailId}`, {
+    headers: { Authorization: `Bearer ${apiKey}`, Accept: "application/json" },
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const data = (await res.json()) as Record<string, unknown>;
+  return [data.to, data.cc, data.bcc, data.received_for];
 }
 
 async function fetchReceivedEmail(
