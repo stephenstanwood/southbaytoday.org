@@ -3233,6 +3233,17 @@ const EDITS = {
     ],
     description: [
       [
+        "We'll meet in the Orchard Room unless notified otherwise. It is located towards the back of the children's area. " +
+          "Patterns from past workshops and a limited number of circular knitting needles and crochet hooks will be available to borrow. Drop-in, no registration required.",
+        "Unless you hear otherwise, we'll meet in the Orchard Room near the back of the children's area. " +
+          "Patterns from past workshops and a limited number of circular knitting needles and crochet hooks will be available to borrow. Drop in. No registration is required.",
+      ],
+      [
+        "The Adult & Teen Crafternoon is moving to the 2nd Saturday of the month just for November and December!",
+        "For November and December only, Adult & Teen Crafternoon meets on the 2nd Saturday of the month.",
+      ],
+      ["December's craft is Felted Snowmen! Come learn the basics of needle felting", "We'll make felted snowmen in December. Learn the basics of needle felting"],
+      [
         "We're hosting a campaign! Feel free to drop in and grab a premade character sheet or bring your own! " +
           "Snacks and refreshments provided. For ages 13+. No registration required and walk-ins welcome. " +
           "For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event.",
