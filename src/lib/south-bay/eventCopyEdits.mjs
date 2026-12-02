@@ -2560,6 +2560,10 @@ const EDITS = {
           "Volunteers work one-on-one with students, listening as they read and helping with phonics, sight words, and comprehension.",
       ],
       [
+        "Are you or your loved ones struggling with using a smartphone, downloading apps, or making video calls to see the family?",
+        "Do you or your loved ones need help using a smartphone, downloading apps, or making video calls with family?",
+      ],
+      [
         "Come join our Free One-on-One Tech Mentor Support sessions. We can help you with: Basic help for smartphones, tablets, and computers; " +
           "Downloading and using everyday apps; Making video calls (Zoom, FaceTime, Google Meet) to stay connected; " +
           "Exploring AI tools and addressing your questions or concerns about AI; Navigating our library website and wonderful digital resources.",
@@ -2634,6 +2638,14 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Get free one-on-one tech mentoring in Vietnamese for smartphones, app downloads and video calls with family at this Friday afternoon session.",
+        "Get free one-on-one tech help in Vietnamese this Friday afternoon. Ask about smartphones, downloading apps, or making video calls with family.",
+      ],
+      [
+        "Ask your questions about basic computer skills, from operating systems and files to email, apps, and navigating the Internet, at this Q&A hour.",
+        "Bring your basic computer questions to this hour-long Q&A. Topics include operating systems, working with files, email, apps, and browsing the web.",
+      ],
       [
         "Bring a specific tech question or a curiosity about computers and devices, and talk it through one on one with the " +
         "library's tech mentor.",
@@ -4417,6 +4429,10 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "Free community ornament-making workshop hosted by Pacific Art League at the Huddle at Google Visitor Experience.",
+        "Pacific Art League hosts this free community ornament-making workshop at the Huddle at Google Visitor Experience.",
+      ],
       [
         "bring an unwrapped toy (newborn to 12 years old) and drop it off at the doors",
         "bring an unwrapped toy for a child age 12 or younger and drop it off at the doors",
