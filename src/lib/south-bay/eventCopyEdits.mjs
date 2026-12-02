@@ -2293,6 +2293,11 @@ const EDITS = {
         "$1",
       ],
       [
+        // Consolidate the matching game lists while carrying through the age and signup guidance.
+        /Además de juegos de mesa y de cartas, tendremos nuestra Nintendo Switch lista para que los asistentes jueguen Mario Kart, Super Smash Bros\. y Super Mario\. (No se requiere inscripción previa\. Este programa es ideal para niños y niñas de \d+ a \d+ años, así como para sus familias y cuidadores\.) Acompáñanos mientras jugamos a títulos de éxito para Nintendo Switch, como Super Mario Brothers Party, Mario Kart, Super Smash Bros\. y más\. También tenemos juegos de mesa y juegos de cartas para niños, adolescentes y familias\./g,
+        "Jugaremos a Mario Kart, Super Smash Bros., Super Mario Party y otros títulos en Nintendo Switch. También habrá juegos de mesa y de cartas. $1",
+      ],
+      [
         "Free Reading Help for Students in Grades 1–3. Recommended for students in 2nd and 3rd grade.",
         "Free reading help is available for students in grades 1–3. The program is recommended for students in grades 2 and 3.",
       ],

@@ -327,12 +327,21 @@ audits.push(printingAndGamesFixture);
 test("Spanish game zone copy preserves a revised age range and other publishers", () => {
   const row = printingAndGamesFixture.cases.find(({ events }) => events[0].title === "Friday Family Game Zone");
   const event = { source: row.source, description: row.refreshed };
+  const revisedRecommendation = "No se necesita inscribirse. Recomendado para edades de 6 a 17 años y familias/cuidadores.";
   const changedAges = {
     ...event,
     description: event.description.replace("edades de 4 a 17 años", "edades de 6 a 17 años"),
   };
+  const changedGames = {
+    ...changedAges,
+    description: changedAges.description.replace("Super Mario Brothers Party", "Nintendo Switch Sports"),
+  };
   const otherPublisher = { ...event, source: "Different publisher" };
-  assert.deepEqual(polishReviewedEventCopy(changedAges), changedAges);
+  assert.deepEqual(polishReviewedEventCopy(changedAges), {
+    ...changedAges,
+    description: row.reviewed.replace("Gratis. La mayoría", `Gratis. ${revisedRecommendation} La mayoría`),
+  });
+  assert.deepEqual(polishReviewedEventCopy(changedGames), changedGames);
   assert.deepEqual(polishReviewedEventCopy(otherPublisher), otherPublisher);
 });
 
