@@ -2903,6 +2903,20 @@ const EDITS = {
       ["Catch Noah & the", "Watch Noah & the"],
     ],
   },
+  "Roaring Camp Railroads": {
+    description: [
+      [
+        /Trains leave at (\d{1,2}:\d{2} and \d{1,2}:\d{2} [AP]M) from in front of the Boardwalk's Merry-Go-Round, and each ticket includes /g,
+        "Board in front of the Boardwalk's Merry-Go-Round for departures at $1. Each ticket includes ",
+      ],
+    ],
+    blurb: [
+      [
+        "Ride a vintage train glowing with lights through Santa Cruz streets, singing carols, drinking hot cider and meeting Santa and his elves.",
+        "Ride through the streets of Santa Cruz on a vintage train strung with lights. Sing carols, sip hot cider, and meet Santa and his elves.",
+      ],
+    ],
+  },
   "Santana Row": {
     description: [
       [
