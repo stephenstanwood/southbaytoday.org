@@ -1,0 +1,54 @@
+{
+  "reviewedAt": "2026-12-02T06:43:29.459Z",
+  "baseRevision": "991d9c91cc0450710e9eb43b74a9d79a926f8bcb",
+  "priorPhraseEdits": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "The workshop takes place on the following Fridays: Friday, December 4 from 4 to 5 p.m. Friday, December 18 from 4 to 5 p.m.",
+      "after": "The first workshop is Friday, December 4, from 4 to 5 p.m. The second is Friday, December 18, from 4 to 5 p.m."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "before": "We may not have snow, but we can still play in a wintery way, with a variety of snowy-themed crafts and play activities.",
+      "after": "Even without snow, children can try snow-themed crafts and play activities."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "before": "What You'll Learn: The Art of the \"Found\" Object: Learn how to scout your own backyard or junk drawer for unique textures, greenery, and accents that add character to any arrangement. Grocery Store Glam: Discover how to deconstruct those affordable supermarket flower bunches and reimagine them into high-end-looking centerpieces. Pro-Tips for Longevity: Get the inside scoop on keeping your flora fresh from the first toast to the final slice of pie. Why join us?",
+      "after": "Learn to use greenery and other finds from your backyard or junk drawer to add texture and character to arrangements. You'll also learn to turn inexpensive supermarket bouquets into elegant centerpieces and keep the flowers fresh throughout a meal."
+    }
+  ],
+  "cases": [
+    {
+      "source": "Santa Clara County Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sccl-6ae3b624de300e00451dd897",
+          "title": "Little Explorers: Wonderful Winter!",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/events/6ae3b624de300e00451dd897"
+        }
+      ],
+      "refreshed": "Make snowy-themed crafts and play winter-style games with your toddler or preschooler at this Friday morning Little Explorers session in Campbell.",
+      "reviewed": "Make snow-themed crafts and play winter games with your toddler or preschooler at this Friday morning Little Explorers session in Campbell."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "inbound-8e7f3e227dcfaaed",
+          "title": "Bookpage Ornament Workshop",
+          "venue": "Google Visitor Center",
+          "url": "https://go.levitate.ai/community-events/bookpage-ornament?t=b35ebc6dec1a4f46abeae6aadada9c35"
+        }
+      ],
+      "refreshed": "Make a bookpage ornament in a free community workshop hosted by Pacific Art League at the Google Visitor Center.",
+      "reviewed": "Make an ornament from book pages at a free community workshop hosted by Pacific Art League at the Google Visitor Center."
+    }
+  ]
+}

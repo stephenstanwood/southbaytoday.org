@@ -403,6 +403,10 @@ const EDITS = {
         "Get to know Google Drive and learn how to create documents, spreadsheets, and presentations.",
       ],
       [
+        /The workshop takes place on the following Fridays: Friday, ([A-Z][a-z]+ \d{1,2}) from (\d{1,2}(?::\d{2})? to \d{1,2}(?::\d{2})? [ap]\.m\.) Friday, ([A-Z][a-z]+ \d{1,2}) from (\d{1,2}(?::\d{2})? to \d{1,2}(?::\d{2})? [ap]\.m\.)/g,
+        "The first workshop is Friday, $1, from $2 The second is Friday, $3, from $4",
+      ],
+      [
         "Join us for a creative jewelry making craft workshop. Learn how to design and create your own unique bracelet using colorful beads and charms, and take home your very own beaded bracelet.",
         "Learn to design and make a bracelet with colorful beads and charms, then take it home.",
       ],
@@ -3132,6 +3136,17 @@ const EDITS = {
     ],
     description: [
       [
+        "We may not have snow, but we can still play in a wintery way, with a variety of snowy-themed crafts and play activities.",
+        "Even without snow, children can try snow-themed crafts and play activities.",
+      ],
+      [
+        "What You'll Learn: The Art of the \"Found\" Object: Learn how to scout your own backyard or junk drawer for unique textures, greenery, and accents that add character to any arrangement. " +
+        "Grocery Store Glam: Discover how to deconstruct those affordable supermarket flower bunches and reimagine them into high-end-looking centerpieces. " +
+        "Pro-Tips for Longevity: Get the inside scoop on keeping your flora fresh from the first toast to the final slice of pie. Why join us?",
+        "Learn to use greenery and other finds from your backyard or junk drawer to add texture and character to arrangements. " +
+        "You'll also learn to turn inexpensive supermarket bouquets into elegant centerpieces and keep the flowers fresh throughout a meal.",
+      ],
+      [
         "mapped galactic magnetic fields, analyzed interstellar chemistry in the Milky Way and star-forming regions.",
         "mapped galactic magnetic fields, and analyzed interstellar chemistry in the Milky Way and star-forming regions.",
       ],
@@ -3666,6 +3681,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Make snowy-themed crafts and play winter-style games with your toddler or preschooler",
+        "Make snow-themed crafts and play winter games with your toddler or preschooler",
+      ],
+      [
         "Join your 3-5 year old in hands-on STEAM activities designed to spark curiosity at Milpitas Library.",
         "Parents join their children ages 3 to 5 for hands-on STEAM activities at Milpitas Library.",
       ],
@@ -4148,6 +4167,10 @@ const EDITS = {
       [/^(The Story of Christ's Birth:) [Ss]hort [Ff]ilm by the Chosen$/g, "$1 Short Film by The Chosen"],
     ],
     blurb: [
+      [
+        "Make a bookpage ornament in a free community workshop",
+        "Make an ornament from book pages at a free community workshop",
+      ],
       [
         "Watch Stanford take on San Jose State in men's basketball and drop an unwrapped toy for ages newborn to 12 at the doors.",
         "Watch Stanford take on San Jose State in men's basketball. You can drop off an unwrapped toy for a child age 12 or younger at the doors.",
