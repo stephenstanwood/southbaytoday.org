@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { BATCH_WINDOW_MS, decideBuild } from "./vercel-ignore-build.mjs";
 
@@ -37,4 +38,11 @@ test("missing history, a redeploy of the live commit, or no live deployment buil
   assert.equal(decideBuild({ env: { ...production, VERCEL_GIT_COMMIT_SHA: "aaa" }, commits: [], now }).build, true);
   assert.equal(decideBuild({ env: { VERCEL_ENV: "production", VERCEL_GIT_COMMIT_SHA: "bbb" }, commits: [], now }).build, true);
   assert.equal(decideBuild({ env: production, commits: [edit("Merge branch 'x'", 1, true)], now }).build, true);
+});
+
+test("only main reaches Vercel, for the site and the photo cache", () => {
+  for (const file of ["vercel.json", "photo-cache/vercel.json"]) {
+    const config = JSON.parse(readFileSync(new URL(`../${file}`, import.meta.url), "utf8"));
+    assert.deepEqual(config.git?.deploymentEnabled, { main: true, "**": false }, file);
+  }
 });

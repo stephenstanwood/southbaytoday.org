@@ -1,6 +1,12 @@
 {
   "framework": "astro",
   "ignoreCommand": "node scripts/vercel-ignore-build.mjs",
+  "git": {
+    "deploymentEnabled": {
+      "main": true,
+      "**": false
+    }
+  },
   "crons": [
     {
       "path": "/api/admin/lookout/reconcile",

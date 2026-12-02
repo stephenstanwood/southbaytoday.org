@@ -1,6 +1,6 @@
 // Vercel's Ignored Build Step for the photo cache: exit 0 skips the build,
-// exit 1 builds. Every push to the repo reaches this project, but it builds
-// only when its sources changed. A new deployment starts with an empty CDN
+// exit 1 builds. Every push to main reaches this project (vercel.json refuses
+// other branches), but it builds only when its sources changed. A new deployment starts with an empty CDN
 // cache, and every photo cached there would be downloaded from Google again.
 
 import { sourceHash } from "./source-files.mjs";
