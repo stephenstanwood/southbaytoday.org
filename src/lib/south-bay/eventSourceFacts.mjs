@@ -8990,6 +8990,14 @@ const CORRECTIONS = [
     facts: { registration: null, registrationClosesBy: null, attendanceStatus: "needs-confirmation" },
     appendAttendanceNote: "The booking panel requires registration. The description says the library may consider drop-ins. Confirm walk-in availability with Willow Glen Library.",
   },
+  {
+    date: "2026-12-03",
+    matches: event => /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/68df10f9023ff328007ce8dd\/?$/.test(event.url || "")
+      && event.registration === REGISTRATION_CLOSED
+      && /\bdrop-ins(?: are)? also considered\b/i.test(event.description || ""),
+    facts: { attendanceStatus: "needs-confirmation" },
+    appendAttendanceNote: "Online registration has closed. The library may still consider drop-ins. Call Willow Glen Library at 408-808-3045 to check availability.",
+  },
   // Cambrian's public event copy and embedded signup instructions give two
   // different ticket pickup times for the same storytime.
   // https://sjpl.bibliocommons.com/v2/events/6a74e3dd88e9bf2800360534

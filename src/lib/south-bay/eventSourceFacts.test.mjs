@@ -467,13 +467,23 @@ test("the December 3 library listings show conflicting signup terms without a re
     assert.equal(requiresAttendanceConfirmation(reviewed), true);
     assert.equal(reviewed.registrationClosesBy, null);
     assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
-    const closed = { ...event, registration: "closed" };
-    assert.equal(applyVerifiedEventFacts(closed), closed);
   }
+  const closedColoring = { ...coloring, registration: "closed" };
+  assert.equal(applyVerifiedEventFacts(closedColoring), closedColoring);
   const reviewedColoring = applyVerifiedEventFacts(coloring);
   assert.match(reviewedColoring.attendanceNote, /10 AM.*10:30 AM.*Confirm the start time and signup/);
   assert.equal(reviewedColoring.description, "Coloring sheets and pencils are provided every first Thursday of the month in Group Study Room B.");
   assert.match(applyVerifiedEventFacts(techHelp).attendanceNote, /requires registration.*may consider drop-ins.*Willow Glen Library/);
+
+  const closedTechHelp = { ...techHelp, registration: "closed" };
+  const reviewedClosed = applyVerifiedEventFacts(closedTechHelp);
+  assert.equal(reviewedClosed.registration, "closed");
+  assert.equal(reviewedClosed.registrationClosesBy, techHelp.registrationClosesBy);
+  assert.equal(requiresAttendanceConfirmation(reviewedClosed), true);
+  assert.match(reviewedClosed.attendanceNote, /Online registration has closed.*may still consider drop-ins.*408-808-3045/);
+  assert.deepEqual(applyVerifiedEventFacts(reviewedClosed), reviewedClosed);
+  const changed = { ...closedTechHelp, description: "Advance registration is required." };
+  assert.equal(applyVerifiedEventFacts(changed), changed);
 });
 
 test("Cambrian's December 3 storytime qualifies the conflicting ticket pickup times", () => {
