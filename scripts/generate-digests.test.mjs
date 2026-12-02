@@ -11,7 +11,7 @@ const scripts = dirname(fileURLToPath(import.meta.url));
 const cities = ["campbell", "saratoga", "los-altos", "los-gatos", "san-jose", "mountain-view", "sunnyvale", "cupertino", "santa-clara", "milpitas", "palo-alto"];
 const CAMPBELL_NOV_17_ID = "2d32a975-87ba-41aa-9897-6233cdfc7e72";
 function run({ publishedDate = "2026-10-15", unavailable = false, runs = 1, campbellRecord = null, losGatosRecord = null,
-  campbellPdEoc = false, santaClaraDate = null, santaClaraCouncilDate = null, now,
+  campbellPdEoc = false, santaClaraDate = null, santaClaraCouncilDate = null, sunnyvaleCalendar = null, now,
   keyTopics = ['Review of winter storm preparedness activities', 'Proposed stream corridor protection changes'],
   summary = "The agenda listed winter storm preparedness and proposed changes to stream corridor protection." } = {}) {
   const root = mkdtempSync(join(tmpdir(), "sbt-digest-source-"));
@@ -20,6 +20,7 @@ function run({ publishedDate = "2026-10-15", unavailable = false, runs = 1, camp
     mkdirSync(join(root, "src/data/south-bay"), { recursive: true });
     copyFileSync(join(scripts, "generate-digests.mjs"), join(root, "scripts/generate-digests.mjs"));
     symlinkSync(join(scripts, "lib"), join(root, "scripts/lib"));
+    symlinkSync(join(scripts, "social"), join(root, "scripts/social"));
     const previous = Object.fromEntries(cities.map((city) => [city, {
       city, cityName: city, body: "City Council", meetingDateIso: "2026-10-26",
       title: `${city} previous digest`, summary: "Previously verified agenda", keyTopics: ["Original topic"],
@@ -30,6 +31,12 @@ function run({ publishedDate = "2026-10-15", unavailable = false, runs = 1, camp
       meetingDateIso: "2026-11-02", carriedForward: true,
       carryForwardReason: "source-unverified", carriedForwardRuns: 3,
     });
+    if (sunnyvaleCalendar) {
+      previous.sunnyvale.meetingDateIso = "2026-11-17";
+      writeFileSync(join(root, "src/data/south-bay/upcoming-meetings.json"), JSON.stringify({
+        meetings: { sunnyvale: sunnyvaleCalendar },
+      }));
+    }
     const output = join(root, "src/data/south-bay/digests.json");
     writeFileSync(output, JSON.stringify(previous));
     const capture = join(root, "prompts.json");
@@ -46,9 +53,29 @@ function run({ publishedDate = "2026-10-15", unavailable = false, runs = 1, camp
       };
       const fixture = ${JSON.stringify(fixture)};
       const prompts = [];
+      const sunnyvaleCalendar = ${JSON.stringify(sunnyvaleCalendar)};
+      const sunnyvaleCouncil = [
+        { EventId: 4530, EventDate: '2026-12-01T00:00:00', EventBodyName: 'City Council',
+          EventInSiteURL: 'https://sunnyvaleca.legistar.com/MeetingDetail.aspx?LEGID=4530' },
+        { EventId: 4529, EventDate: '2026-11-17T00:00:00', EventBodyName: 'City Council',
+          EventInSiteURL: 'https://sunnyvaleca.legistar.com/MeetingDetail.aspx?LEGID=4529' },
+      ];
       globalThis.fetch = async (input, init) => {
         const url = new URL(String(input));
         if (url.hostname === 'www.stoa.works' && url.pathname === '/api/council-meetings') {
+          if (url.searchParams.get('city') === 'Sunnyvale' && sunnyvaleCalendar) {
+            return Response.json({records: [{
+              id: 36, city: 'Sunnyvale', date: '2026-12-01', meetingType: 'City Council',
+              title: '5:30 P.M. SPECIAL JOINT MEETING WITH PLANNING COMMISSION',
+              excerpt: 'Review of potential strategies to encourage Missing Middle Housing in Sunnyvale, as part of the Housing Element.',
+              keywords: ['Missing Middle Housing'],
+            }, {
+              id: 38, city: 'Sunnyvale', date: '2026-11-17', meetingType: 'City Council',
+              title: 'Sunnyvale City Council',
+              excerpt: 'Award of construction contract for Plaza del Sol Phase II and consideration of an RV permit parking program.',
+              keywords: ['Plaza del Sol'],
+            }]});
+          }
           const campbell = ${JSON.stringify(campbellRecord)};
           if (url.searchParams.get('city') === 'Campbell' && campbell) {
             return Response.json({records: [campbell]});
@@ -87,6 +114,23 @@ function run({ publishedDate = "2026-10-15", unavailable = false, runs = 1, camp
             '<div class="AgendaItemTitle"><a>Urgency Ordinance for Detention or Custodial Facilities</a></div>' +
             '<div class="AgendaItemTitle"><a>Community Center Pool Replacement Project Design Services</a></div>',
           );
+        }
+        if (url.hostname === 'webapi.legistar.com' && sunnyvaleCalendar) {
+          if (url.pathname === '/v1/sunnyvaleca/Events') {
+            const filter = url.searchParams.get('$filter') ?? '';
+            if (filter.includes('EventBodyName eq')) return Response.json(sunnyvaleCouncil);
+            if (filter.includes('2026-12-01')) return Response.json([
+              sunnyvaleCouncil[0],
+              { EventId: 4658, EventDate: '2026-12-01T00:00:00', EventBodyName: 'Planning Commission',
+                EventInSiteURL: 'https://sunnyvaleca.legistar.com/MeetingDetail.aspx?LEGID=4658' },
+            ]);
+            return Response.json([sunnyvaleCouncil[1]]);
+          }
+          if (url.pathname === '/v1/sunnyvaleca/Events/4530/EventItems') return Response.json([
+            { EventItemAgendaNumber: '', EventItemTitle: '5:30 P.M. SPECIAL JOINT MEETING WITH PLANNING COMMISSION' },
+            { EventItemAgendaNumber: 'A', EventItemTitle: 'Review of potential strategies to encourage Missing Middle Housing in Sunnyvale' },
+            { EventItemAgendaNumber: '1.G', EventItemTitle: 'Award a five-year contract for Crossing Guard Services' },
+          ]);
         }
         if (url.hostname === 'webapi.legistar.com' && ${JSON.stringify(santaClaraDate)}) {
           const councilDate = ${JSON.stringify(santaClaraCouncilDate)};
@@ -279,6 +323,35 @@ test("a newer Santa Clara council agenda supersedes an accurately identified com
   const older = run({ ...options, santaClaraCouncilDate: "2026-11-17" }).digests["santa-clara"];
   assert.equal(older.meetingDateIso, "2026-11-23");
   assert.equal(older.body, "Stevens Creek Corridor Steering Committee");
+});
+
+const sunnyvaleCalendar = {
+  date: "2026-12-01", startTime: "17:30", closedSession: false, bodyName: "City Council",
+  confirmation: { status: "confirmed", provider: "legistar", observedDate: "2026-12-01" },
+};
+
+test("the newer confirmed Sunnyvale council agenda wins even when its joint heading names the Planning Commission", () => {
+  const { digests, prompts } = run({ sunnyvaleCalendar, now: "2026-12-02T04:40:00Z" });
+  const card = digests.sunnyvale;
+  assert.equal(card.meetingDateIso, "2026-12-01");
+  assert.equal(card.body, "City Council");
+  assert.equal(card.sourceUrl, "https://sunnyvaleca.legistar.com/MeetingDetail.aspx?LEGID=4530");
+  const prompt = prompts.find(call => call.messages[0].content.includes("Sunnyvale"));
+  assert.ok(prompt);
+  assert.match(prompt.messages[0].content, /Missing Middle Housing/);
+  assert.match(prompt.messages[0].content, /Crossing Guard Services/);
+  assert.doesNotMatch(prompt.messages[0].content, /Plaza del Sol/);
+});
+
+test("an upcoming or unconfirmed Sunnyvale calendar entry leaves the current digest eligible", () => {
+  const beforeStart = run({ sunnyvaleCalendar, now: "2026-12-02T01:29:00Z" });
+  assert.equal(beforeStart.digests.sunnyvale.meetingDateIso, "2026-11-17");
+
+  const unconfirmed = run({
+    sunnyvaleCalendar: { ...sunnyvaleCalendar, confirmation: { status: "unconfirmed" } },
+    now: "2026-12-02T04:40:00Z",
+  });
+  assert.equal(unconfirmed.digests.sunnyvale.meetingDateIso, "2026-11-17");
 });
 
 test("unavailable sources and older recovered agendas preserve the published digest", () => {

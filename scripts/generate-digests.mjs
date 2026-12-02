@@ -28,6 +28,7 @@ import { polishCivicCopy, polishCivicTopic } from "./lib/civic-copy.mjs";
 import { catSignal } from "./lib/notify.mjs";
 import { agendaTextForMeeting, recoverLegistarDigestSource, recoverPrimeGovDigestSource, recoverUnattributedMeetingAgenda } from "./lib/digest-source.mjs";
 import { hasUnsupportedMeetingAction, hasUnscopedMeetingCancellation } from "./lib/around-town-meetings.mjs";
+import { ptClockString } from "./social/lib/pt-clock.mjs";
 import {
   escribeAgendaUrl,
   fetchCivicClerkPastMeeting,
@@ -36,6 +37,7 @@ import {
   fetchLegistarPastMeeting,
   fetchPrimeGovPastMeeting,
   legistarMeetingUrl,
+  normalizeMeetingTime,
   ptDateISO,
   verifyLegistarBodyOnDate,
   verifyPrimeGovBodyOnDate,
@@ -43,6 +45,7 @@ import {
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT_PATH = join(__dirname, "..", "src", "data", "south-bay", "digests.json");
+const UPCOMING_MEETINGS_PATH = join(__dirname, "..", "src", "data", "south-bay", "upcoming-meetings.json");
 
 loadEnvLocal();
 
@@ -200,8 +203,8 @@ async function fetchStoaMeetings() {
 // has no fallback — it carries forward and the freshness audit says so.
 function pastMeetingFallback(config) {
   if (config.legistarApi) {
-    return { provider: "Legistar", fetch: () => fetchLegistarPastMeeting({
-      client: config.legistarApi, bodyNames: config.legistarBodies,
+    return { provider: "Legistar", fetch: (today) => fetchLegistarPastMeeting({
+      client: config.legistarApi, bodyNames: config.legistarBodies, today,
     }) };
   }
   if (config.escribe) {
@@ -371,16 +374,17 @@ Match the agenda's exact CEQA determination. "Not a Project" and "Exempt" are di
 // (last real digest 2026-04-13) because Stoa's council-meetings ingestion
 // for it currently returns only far-future stub placeholders with no past
 // content — see feedback_carry_forward_on_partial_regen memory. D30/D31/D08.
-function loadPreviousDigests() {
+function loadJson(path) {
   try {
-    return JSON.parse(readFileSync(OUT_PATH, "utf8"));
+    return JSON.parse(readFileSync(path, "utf8"));
   } catch {
     return {};
   }
 }
 
 async function main() {
-  const previousDigests = loadPreviousDigests();
+  const previousDigests = loadJson(OUT_PATH);
+  const upcomingMeetings = loadJson(UPCOMING_MEETINGS_PATH)?.meetings ?? {};
   const records = await fetchStoaMeetings();
 
   // Group by city name (keep most recent City Council meeting per city)
@@ -388,7 +392,9 @@ async function main() {
   // UTC. Using the UTC date let tomorrow's published agenda through the
   // past-meetings-only filter below, and the summary then described a meeting
   // that hadn't happened yet in the past tense (Los Gatos, 2026-08-03).
-  const today = ptDateISO();
+  const now = new Date();
+  const today = ptDateISO(now);
+  const currentClock = normalizeMeetingTime(ptClockString(now));
   const PLACEHOLDER_EXCERPTS = [
     "meeting agenda available",
     "search for specific items",
@@ -493,6 +499,7 @@ async function main() {
 
   for (const config of CITIES) {
     let meeting = byCity[config.stoaCity];
+    let directLegistarEventId;
 
     if (config.escribe && meeting) {
       try {
@@ -512,14 +519,26 @@ async function main() {
     const publishedIso = previousDigests[config.city]?.meetingDateIso;
     const stoaStale = !meeting || meeting.date < stoaStaleCutoff;
     const sourceRegressed = publishedIso && meeting && meeting.date < publishedIso;
+    // The meetings refresh can confirm a newer sitting when Stoa lacks a
+    // usable agenda for it. That date can trigger the direct-source fallback.
+    const calendar = upcomingMeetings[config.city];
+    const calendarHasNewerCouncil = config.legistarApi && meeting
+      && calendar?.confirmation?.status === "confirmed"
+      && calendar.confirmation.provider === "legistar"
+      && calendar.date === calendar.confirmation.observedDate && calendar.closedSession === false
+      && (config.legistarBodies ?? ["City Council"]).includes(calendar.bodyName)
+      && calendar.date > meeting.date
+      && (calendar.date < today || (calendar.date === today && calendar.startTime && calendar.startTime <= currentClock));
     const fallbackSource = pastMeetingFallback(config);
-    if ((stoaStale || sourceRegressed) && fallbackSource) {
+    if ((stoaStale || sourceRegressed || calendarHasNewerCouncil) && fallbackSource) {
       const stoaDateLabel = meeting ? meeting.date : "none";
-      process.stdout.write(`  ↻ ${config.cityName}: Stoa ${sourceRegressed ? "regressed" : "stale"} (${stoaDateLabel}), trying ${fallbackSource.provider}...`);
+      const reason = sourceRegressed ? "regressed" : calendarHasNewerCouncil ? "behind the city calendar" : "stale";
+      process.stdout.write(`  ↻ ${config.cityName}: Stoa ${reason} (${stoaDateLabel}), trying ${fallbackSource.provider}...`);
       try {
-        const fallback = await fallbackSource.fetch();
+        const fallback = await fallbackSource.fetch(calendarHasNewerCouncil ? calendar.date : today);
         if (fallback && (!meeting || fallback.date > meeting.date)) {
           meeting = fallback;
+          directLegistarEventId = fallback.legistarEventId;
           console.log(` ✅ got ${fallback.date}`);
         } else {
           console.log(` — no newer record`);
@@ -572,7 +591,7 @@ async function main() {
         // verifier needs it to tell which one this agenda came from.
         const recordText = `${meeting.title || ""} ${agendaTextForMeeting(meeting)}`;
         let actual = config.legistarApi
-          ? await verifyLegistarBodyOnDate(config.legistarApi, meeting.date, recordText)
+          ? await verifyLegistarBodyOnDate(config.legistarApi, meeting.date, recordText, { eventId: directLegistarEventId })
           : await verifyPrimeGovBodyOnDate(config.primegov, meeting.date, recordText);
         if (config.legistarApi && (!actual || actual.body || actual.councilMet === false)) {
           const recovered = await recoverLegistarDigestSource({

@@ -32,6 +32,7 @@ export async function recoverLegistarDigestSource({ client, bodyNames, published
       || (newerThan && meeting.date <= newerThan)) return null;
   const actual = await verifyLegistarBodyOnDate(
     client, meeting.date, `${meeting.title} ${agendaTextForMeeting(meeting)}`,
+    { eventId: meeting.legistarEventId },
   );
   if (!actual || actual.councilMet !== true || actual.body) return null;
   return { meeting, actual };

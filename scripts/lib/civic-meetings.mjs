@@ -533,7 +533,7 @@ export function isCancelledLegistarEvent(event) {
   return fields.some((f) => /cancel(?:led|ed)|postponed/i.test(String(f ?? "")));
 }
 
-export async function verifyLegistarBodyOnDate(client, dateIso, recordText = "") {
+export async function verifyLegistarBodyOnDate(client, dateIso, recordText = "", { eventId } = {}) {
   try {
     const url =
       `https://webapi.legistar.com/v1/${client}/Events` +
@@ -566,6 +566,15 @@ export async function verifyLegistarBodyOnDate(client, dateIso, recordText = "")
     // calendar actually listing a council sitting — licenses publishing the
     // "City Council" label.
     const council = named.filter((e) => /^city council\b/i.test(e.body));
+    if (Number.isInteger(eventId)) {
+      // An agenda fetched directly under a provider event ID already has a
+      // known body. A joint-session heading can name a same-day commission
+      // without changing which body published that agenda.
+      const exact = council.find((entry) => entry.eventId === eventId);
+      if (!exact) return null;
+      const sourceUrl = exact.sourceUrl === legistarMeetingUrl(client, dateIso) ? null : exact.sourceUrl;
+      return { body: null, councilMet: true, sourceUrl };
+    }
     if (council.length > 0) {
       const others = named
         .filter((e) => !/^city council\b/i.test(e.body))
@@ -1061,6 +1070,7 @@ export async function fetchLegistarPastMeeting({
 
     return {
       id: `legistar-${client}-${event.EventId}`,
+      legistarEventId: event.EventId,
       city: null,
       date,
       meetingType: event.EventBodyName,
