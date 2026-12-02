@@ -88,6 +88,25 @@ test("a library LEGO Club with grade-school audience labels is a family event", 
   assert.equal(inferCategory("LEGO Club", "Build with LEGO bricks.", "", "Cupertino Library", ["Adults"]), "community");
 });
 
+test("room directions and referrals do not make older-audience library programs family events", async () => {
+  const { inferCategory } = await import("../generate-events.mjs");
+  const audiences = ["Adults", "Older Adults", "Teens"];
+  assert.equal(inferCategory(
+    "Knit & Crochet Circle @ Saratoga Library",
+    "Meet in the Orchard Room at the back of the children’s area. Patterns from past workshops are available.",
+    "", "Saratoga Library", audiences,
+  ), "education");
+  assert.equal(inferCategory(
+    "Adult & Teen Crafternoon: Felted Snowmen",
+    "Patrons ages 13+ can try a different art project each month. Please browse children's events for younger ages.",
+    "", "Milpitas Library", audiences,
+  ), "arts");
+  assert.equal(inferCategory(
+    "Mend with Friends", "Children are welcome to accompany their caregiver and learn alongside them.",
+    "", "Milpitas Library", audiences,
+  ), "family");
+});
+
 const capturedLosGatosLibrary = {
   name: "Los Gatos Library", city: "los-gatos", urls: ["https://library.example.test/calendar"],
   address: "100 Villa Ave, Los Gatos, CA 95030", onsiteLocations: [],

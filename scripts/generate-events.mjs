@@ -3876,8 +3876,13 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
   // venue or description.
   if (/\bconcert\b/.test(titleLower) || /\bchoir\b/.test(titleLower) || /\bsymphony\b/.test(titleLower) || /\borchestra\b/.test(titleLower) || /\bphilharmonic\b/.test(titleLower)
       || /\b(?:band|ensemble)\s+presents?\b/.test(titleLower)) return "music";
+  // A library's room directions or referral to other programs can mention
+  // children even when the listed audience is teens and adults.
+  const familyText = audienceLabelsInviteKids(sourceAudiences) === false
+    ? t.replace(/\bchildren['’]s\s+(?:area|section)\b|\bbrowse\s+children['’]s\s+events\b/g, "")
+    : t;
   // "baby" check: only match when it's not a proper name (e.g. "Baby Bash" the rapper)
-  const hasBaby = /\bbaby\b/.test(t) && !/\bbaby\s+bash\b/i.test(t);
+  const hasBaby = /\bbaby\b/.test(familyText) && !/\bbaby\s+bash\b/i.test(familyText);
   // A title that says the program is FOR adults outranks a keyword that only
   // appears in the blurb. "Milpitas Adult Book Discussion Group - The Last
   // Cuentista" shipped as `family` because the library blurb describes a
@@ -3892,7 +3897,12 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
     return /\b(adults?|seniors?)\b/i.test(name)
       && !/\b(kids?|children|families|teens?|all ages)\b/i.test(name);
   });
-  if (!titleSaysAdult && !sourceSaysAdult && (t.includes("story time") || t.includes("storytime") || /\bstories\s+(?:and|&)\s+songs\b/.test(titleLower) || t.includes("toddler") || hasBaby || t.includes("preschool") || t.includes("kids") || t.includes("children") || /\bbedtime\b/.test(titleLower) || /\bpuppet\s+show\b/.test(t))) return "family";
+  if (!titleSaysAdult && !sourceSaysAdult && (
+    familyText.includes("story time") || familyText.includes("storytime")
+    || /\bstories\s+(?:and|&)\s+songs\b/.test(titleLower) || familyText.includes("toddler")
+    || hasBaby || familyText.includes("preschool") || familyText.includes("kids")
+    || familyText.includes("children") || /\bbedtime\b/.test(titleLower) || /\bpuppet\s+show\b/.test(familyText)
+  )) return "family";
   // Medical/clinical procedure courses are always education, never arts — even if descriptions
   // contain "performance" (as in "procedural performance") or the venue has "theater" (OR).
   const isMedicalProcedureEvent = /\b(bronchoscopy|endoscopy|radiology|biopsy|anesthesia|cone beam ct|cbct imaging|surgical technique|clinical training|colonoscopy|laparoscopy|bronchoscop)\b/.test(t);
