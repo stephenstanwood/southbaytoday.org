@@ -112,7 +112,7 @@ test("dated Sunnyvale listings retain admission and registration details from th
   assert.equal(applyVerifiedEventFacts(later), later);
 });
 
-test("Sunnyvale's December newsletter supplies study hall admission and the dance contact", async () => {
+test("Sunnyvale's December bulletin and fall guide confirm attendance details", async () => {
   const { fetchInboundEvents } = await import("../../../scripts/generate-events.mjs");
   const bulletin = "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/4335026";
   const studyTitle = "Sleigh Your Finals Study Hall";
@@ -158,7 +158,11 @@ test("Sunnyvale's December newsletter supplies study hall admission and the danc
   assert.equal(dance.venue, null);
   assert.equal(dance.address, "");
   assert.equal(dance.cost, "low");
-  assert.equal(dance.costNote, "$7 per person at the door.");
+  assert.equal(dance.costNote, "$7 at the door. Personal attendants enter free.");
+  assert.match(dance.description, /\$7 at the door/);
+  assert.match(dance.blurb, /people with disabilities ages 16 and up/);
+  assert.match(dance.blurb, /Bring a completed registration form/);
+  assert.match(dance.blurb, /Personal attendants enter free/);
   assert.equal(requiresAttendanceConfirmation(dance), true);
   assert.match(dance.attendanceNote, /408-559-8553 to confirm the venue/);
   for (const event of events) assert.deepEqual(applyVerifiedEventFacts(event), event);

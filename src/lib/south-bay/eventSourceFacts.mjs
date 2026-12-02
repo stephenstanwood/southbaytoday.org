@@ -397,8 +397,9 @@ const CORRECTIONS = [
         : "Study for finals with other high school students ages 14–18.",
     }),
   },
-  // The same bulletin gives only San José and a phone number for the dance.
-  // The contact's office address does not establish the dance venue.
+  // The December bulletin names the city and contact. The Fall 2026 guide
+  // confirms the program's audience, required form and free attendant entry.
+  // https://embed-rech-01.dialog.cm/sunnyvalelcs/docs/city_of_sunnyvale_activities_-_fall_2026
   {
     date: "2026-12-04",
     matches: event => event.source === "City Newsletter" && event.city === "san-jose"
@@ -412,10 +413,10 @@ const CORRECTIONS = [
       address: "",
       category: "community",
       cost: "low",
-      costNote: "$7 per person at the door.",
+      costNote: "$7 at the door. Personal attendants enter free.",
       attendanceStatus: "needs-confirmation",
-      description: "Social dance for ages 16 and older in San José. Admission is $7 per person at the door.",
-      blurb: "Social dancing for ages 16 and older.",
+      description: "Sunnyvale and San José co-host the dance. Admission is $7 at the door.",
+      blurb: "A social dance for people with disabilities ages 16 and up. Bring a completed registration form. Personal attendants enter free.",
     },
     appendAttendanceNote: "Call 408-559-8553 to confirm the venue before going.",
   },
