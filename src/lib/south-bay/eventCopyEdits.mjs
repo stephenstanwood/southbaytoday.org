@@ -2989,6 +2989,10 @@ const EDITS = {
       ],
       ["an inspiring vision for better, human-centered, equitable technology.", "an inspiring vision for better, human-centered, and equitable technology."],
       ["challenges–and unexpected grace–of caregiving", "challenges—and unexpected grace—of caregiving"],
+      [
+        "a luminous, emotionally resonant story of a marine researcher grappling with whether ecosystems—and people—can truly be saved, set along the shimmering Santa Cruz coast.",
+        "a luminous, emotionally resonant story set along the shimmering Santa Cruz coast. It follows a marine researcher grappling with whether ecosystems—and people—can truly be saved.",
+      ],
       ["bestselling author and beloved community member, Abraham Verghese.", "bestselling author and beloved community member Abraham Verghese."],
     ],
     blurb: [

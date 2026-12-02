@@ -1801,6 +1801,21 @@ test("Kepler's Borsook listing keeps its reviewed copy when the source uses em d
   assert.deepEqual(polishReviewedEventCopy(event), { ...event, description: row.reviewed });
 });
 
+test("Kepler's Fowler listing keeps the setting attached to the story after refresh", () => {
+  const sourceDescription =
+    "New York Times bestselling author and Man Booker Prize finalist Karen Joy Fowler returns with Otter Music, " +
+    "a luminous, emotionally resonant story of a marine researcher grappling with whether ecosystems—and people—can " +
+    "truly be saved, set along the shimmering Santa Cruz coast.";
+  const expectedDescription =
+    "New York Times bestselling author and Man Booker Prize finalist Karen Joy Fowler returns with Otter Music, " +
+    "a luminous, emotionally resonant story set along the shimmering Santa Cruz coast. It follows a marine researcher " +
+    "grappling with whether ecosystems—and people—can truly be saved.";
+  const event = { source: "Kepler's Books", cost: "paid", description: polishDescription(sourceDescription) };
+  const reviewed = polishReviewedEventCopy(event);
+  assert.deepEqual(reviewed, { ...event, description: expectedDescription });
+  assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
+});
+
 test("Milpitas winter campaign copy survives the library's ASL abbreviation in one pass", () => {
   const row = reviewedCases.find(({ refreshed }) => refreshed.startsWith("We're hosting a campaign!"));
   for (const occurrence of row.events) {
