@@ -4289,6 +4289,18 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Dance to a DJ, nibble light refreshments, and dress in festive attire at this holiday gala for ages 55 and up.",
+        "Dance to music from a DJ and enjoy light refreshments at this holiday gala for ages 55 and up. Festive attire is encouraged.",
+      ],
+      [
+        "Spin dreidels, make holiday crafts, sing songs, and watch a menorah lighting demonstration led by the Chabad Jewish Center of Mountain View.",
+        "Spin dreidels, make holiday crafts, sing songs, and watch a menorah-lighting demonstration led by the Chabad Jewish Center of Mountain View.",
+      ],
+      [
+        "Drop off your 3-to-5-year-old for themed activities, games, a movie, and pizza dinner while you get a night to yourself.",
+        "Drop off your child, age 3 to 5, for themed activities, games, a movie, and a pizza dinner while you get a night out.",
+      ],
+      [
         "Learn what hardware and software do, then practice navigating the desktop, opening programs and managing files in a " +
         "hands-on beginner workshop with a Q&A.",
         "Learn what hardware and software do, then practice navigating the desktop, opening programs, and managing files. This " +
@@ -4453,6 +4465,22 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "Seniors 55+ can have hot cocoa and casual conversation with Mountain View police officers, with pool and ping pong available. There is no formal agenda.",
+        "Adults 55 and up can sip hot cocoa and chat with Mountain View police officers. Pool and ping-pong are available, and there is no formal agenda.",
+      ],
+      [
+        "Holiday evening for ages 55+ with a DJ, dancing, and light refreshments. Festive attire is encouraged.",
+        "This holiday gala for ages 55 and up features a DJ, dancing, and light refreshments. Festive attire is encouraged.",
+      ],
+      [
+        "Festival of Lights gathering for ages 55+ led by the Chabad Jewish Center of Mountain View. It includes holiday crafts, dreidel spinning, songs, treats, and a menorah lighting demonstration.",
+        "The Chabad Jewish Center of Mountain View leads this Festival of Lights gathering for ages 55 and up. The celebration includes holiday crafts, dreidel spinning, songs, treats, and a menorah-lighting demonstration.",
+      ],
+      [
+        "Drop-off evening for children ages 3-5 with themed activities, games, a movie, and pizza dinner while parents get a night out.",
+        "Drop off children ages 3 to 5 for an evening of themed activities, games, a movie, and a pizza dinner.",
+      ],
       [
         "Six-time Grammy winner Samara Joy performs an evening show presented by San Jose Jazz, on the theatre's 100th anniversary weekend. " +
           "Lobby doors open at 6:30 PM. Presale starts Dec 3 and general on-sale is Dec 8.",
