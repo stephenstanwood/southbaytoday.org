@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-02T11:31:48.700Z",
+    "generatedAt": "2026-12-02T15:40:36.100Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
     "eventCount": 214,
@@ -9,7 +9,6 @@
       "San Jose Jazz (7)",
       "Linden Tree Books (3)",
       "History San Jose (3)",
-      "Montalvo Arts Center (5)",
       "City Lights Theater (5)",
       "ICA San José (3)",
       "Mountain Winery (1)",
@@ -24,6 +23,7 @@
       "The Tech Interactive (19)",
       "Books Inc (10)",
       "San Jose Museum of Art (1)",
+      "Montalvo Arts Center (5)",
       "Peninsula Open Space Trust (2)"
     ],
     "sourceHealth": [
@@ -113,13 +113,16 @@
       {
         "id": "montalvo-arts-center",
         "label": "Montalvo Arts Center",
-        "status": "ok",
-        "count": 6,
-        "liveCount": 6,
-        "error": null,
+        "status": "error",
+        "count": 5,
+        "liveCount": 0,
+        "error": "page.goto: Timeout 20000ms exceeded.\nCall log:\n  - navigating to \"https://montalvoarts.org/experience/events-calendar/\", waiting until \"domcontentloaded\"\n",
         "sources": [
           "Montalvo Arts Center"
-        ]
+        ],
+        "retainedCount": 5,
+        "carriedForward": true,
+        "carryForwardReason": "scraper errored; retained previous run's events"
       },
       {
         "id": "city-lights-theater",
@@ -561,91 +564,6 @@
       "description": "",
       "url": "https://historysanjose.org/programs-events/",
       "source": "History San Jose",
-      "kidFriendly": false
-    },
-    {
-      "id": "d8aecae718a1",
-      "title": "Wild-Foraged Wreath-Making Workshop",
-      "date": "2026-12-02",
-      "displayDate": "Wed, Dec 2",
-      "time": null,
-      "endTime": null,
-      "venue": "Montalvo Arts Center",
-      "address": "15400 Montalvo Rd, Saratoga, CA 95071",
-      "city": "saratoga",
-      "category": "arts",
-      "cost": "paid",
-      "description": "",
-      "url": "https://my.montalvoarts.org/3275/3278",
-      "source": "Montalvo Arts Center",
-      "kidFriendly": false
-    },
-    {
-      "id": "08e70b960cbd",
-      "title": "Carpenters Tribute",
-      "date": "2026-12-03",
-      "displayDate": "Thu, Dec 3",
-      "time": null,
-      "endTime": null,
-      "venue": "Montalvo Arts Center",
-      "address": "15400 Montalvo Rd, Saratoga, CA 95071",
-      "city": "saratoga",
-      "category": "arts",
-      "cost": "paid",
-      "description": "",
-      "url": "https://montalvoarts.org/experience/carriage-house-concerts/top-of-the-world/",
-      "source": "Montalvo Arts Center",
-      "kidFriendly": false
-    },
-    {
-      "id": "c6e4a63cc888",
-      "title": "A Christmas Carol",
-      "date": "2026-12-04",
-      "displayDate": "Fri, Dec 4",
-      "time": null,
-      "endTime": null,
-      "venue": "Montalvo Arts Center",
-      "address": "15400 Montalvo Rd, Saratoga, CA 95071",
-      "city": "saratoga",
-      "category": "arts",
-      "cost": "paid",
-      "description": "",
-      "url": "https://montalvoarts.org/christmas-carol/",
-      "source": "Montalvo Arts Center",
-      "kidFriendly": false
-    },
-    {
-      "id": "8291a3c2d210",
-      "title": "Charo\nHave Yourself a Cuchi Little Christmas",
-      "date": "2026-12-05",
-      "displayDate": "Sat, Dec 5",
-      "time": null,
-      "endTime": null,
-      "venue": "Montalvo Arts Center",
-      "address": "15400 Montalvo Rd, Saratoga, CA 95071",
-      "city": "saratoga",
-      "category": "arts",
-      "cost": "paid",
-      "description": "",
-      "url": "https://montalvoarts.org/experience/carriage-house-concerts/charo/",
-      "source": "Montalvo Arts Center",
-      "kidFriendly": false
-    },
-    {
-      "id": "92bdb7ecc279",
-      "title": "Irish Christmas in America",
-      "date": "2026-12-10",
-      "displayDate": "Thu, Dec 10",
-      "time": null,
-      "endTime": null,
-      "venue": "Montalvo Arts Center",
-      "address": "15400 Montalvo Rd, Saratoga, CA 95071",
-      "city": "saratoga",
-      "category": "arts",
-      "cost": "paid",
-      "description": "",
-      "url": "https://montalvoarts.org/experience/carriage-house-concerts/irish-christmas-2/",
-      "source": "Montalvo Arts Center",
       "kidFriendly": false
     },
     {
@@ -1318,7 +1236,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-06",
-        "checkedAt": "2026-12-02T11:30:41.162Z"
+        "checkedAt": "2026-12-02T15:39:28.167Z"
       }
     },
     {
@@ -1341,7 +1259,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-08",
-        "checkedAt": "2026-12-02T11:30:41.168Z"
+        "checkedAt": "2026-12-02T15:39:28.172Z"
       }
     },
     {
@@ -1364,7 +1282,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-15",
-        "checkedAt": "2026-12-02T11:30:41.168Z"
+        "checkedAt": "2026-12-02T15:39:28.172Z"
       }
     },
     {
@@ -1387,7 +1305,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-08",
-        "checkedAt": "2026-12-02T11:30:41.172Z"
+        "checkedAt": "2026-12-02T15:39:28.173Z"
       }
     },
     {
@@ -1410,7 +1328,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-02T11:30:41.175Z"
+        "checkedAt": "2026-12-02T15:39:28.175Z"
       }
     },
     {
@@ -1433,7 +1351,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-02T11:30:41.176Z"
+        "checkedAt": "2026-12-02T15:39:28.176Z"
       }
     },
     {
@@ -1456,7 +1374,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-13",
-        "checkedAt": "2026-12-02T11:30:41.176Z"
+        "checkedAt": "2026-12-02T15:39:28.176Z"
       }
     },
     {
@@ -1479,7 +1397,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-14",
-        "checkedAt": "2026-12-02T11:30:41.179Z"
+        "checkedAt": "2026-12-02T15:39:28.176Z"
       }
     },
     {
@@ -2167,7 +2085,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic",
       "source": "Opera San José",
       "kidFriendly": false
@@ -2184,7 +2102,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-6",
       "source": "Opera San José",
       "kidFriendly": false
@@ -2201,7 +2119,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-2",
       "source": "Opera San José",
       "kidFriendly": false
@@ -2218,7 +2136,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-7",
       "source": "Opera San José",
       "kidFriendly": false
@@ -2235,7 +2153,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-3",
       "source": "Opera San José",
       "kidFriendly": false
@@ -2252,7 +2170,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-8",
       "source": "Opera San José",
       "kidFriendly": false
@@ -2269,7 +2187,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-4",
       "source": "Opera San José",
       "kidFriendly": false
@@ -3417,7 +3335,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost",
         "date": "2026-12-05",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-02T11:31:02.132Z"
+        "checkedAt": "2026-12-02T15:39:49.437Z"
       }
     },
     {
@@ -3458,7 +3376,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-26",
         "date": "2026-12-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-02T11:31:02.132Z"
+        "checkedAt": "2026-12-02T15:39:49.437Z"
       }
     },
     {
@@ -3482,7 +3400,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-1",
         "date": "2026-12-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-02T11:31:02.132Z"
+        "checkedAt": "2026-12-02T15:39:49.437Z"
       }
     },
     {
@@ -3506,7 +3424,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-27",
         "date": "2026-12-11",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-02T11:31:02.133Z"
+        "checkedAt": "2026-12-02T15:39:49.437Z"
       }
     },
     {
@@ -3530,7 +3448,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-28",
         "date": "2026-12-14",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-02T11:31:02.134Z"
+        "checkedAt": "2026-12-02T15:39:49.439Z"
       }
     },
     {
@@ -3554,7 +3472,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/wang-leehom",
         "date": "2026-12-19",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-02T11:31:02.134Z"
+        "checkedAt": "2026-12-02T15:39:49.439Z"
       }
     },
     {
@@ -3578,7 +3496,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-29",
         "date": "2026-12-26",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-02T11:31:02.134Z"
+        "checkedAt": "2026-12-02T15:39:49.439Z"
       }
     },
     {
@@ -3602,7 +3520,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
         "date": "2026-12-27",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-02T11:31:02.134Z"
+        "checkedAt": "2026-12-02T15:39:49.439Z"
       }
     },
     {
@@ -3626,7 +3544,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-02T11:31:02.134Z"
+        "checkedAt": "2026-12-02T15:39:49.439Z"
       }
     },
     {
@@ -3650,7 +3568,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-02T11:31:02.134Z"
+        "checkedAt": "2026-12-02T15:39:49.439Z"
       }
     },
     {
@@ -3674,7 +3592,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-02T11:31:02.134Z"
+        "checkedAt": "2026-12-02T15:39:49.439Z"
       }
     },
     {
@@ -3698,7 +3616,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-02",
         "time": "4:30 PM",
-        "checkedAt": "2026-12-02T11:30:48.097Z"
+        "checkedAt": "2026-12-02T15:39:35.446Z"
       }
     },
     {
@@ -3722,7 +3640,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-02",
         "time": "7:15 PM",
-        "checkedAt": "2026-12-02T11:30:48.097Z"
+        "checkedAt": "2026-12-02T15:39:35.446Z"
       }
     },
     {
@@ -3746,7 +3664,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-03",
         "time": "4:30 PM",
-        "checkedAt": "2026-12-02T11:30:48.097Z"
+        "checkedAt": "2026-12-02T15:39:35.446Z"
       }
     },
     {
@@ -4317,6 +4235,91 @@
       "kidFriendly": false,
       "blurb": "Celebrate the holidays with live music, storytelling, and drag performances; admission is free after 6 PM.",
       "attendanceNote": "Register in advance for faster check-in."
+    },
+    {
+      "id": "d8aecae718a1",
+      "title": "Wild-Foraged Wreath-Making Workshop",
+      "date": "2026-12-02",
+      "displayDate": "Wed, Dec 2",
+      "time": null,
+      "endTime": null,
+      "venue": "Montalvo Arts Center",
+      "address": "15400 Montalvo Rd, Saratoga, CA 95071",
+      "city": "saratoga",
+      "category": "arts",
+      "cost": "paid",
+      "description": "",
+      "url": "https://my.montalvoarts.org/3275/3278",
+      "source": "Montalvo Arts Center",
+      "kidFriendly": false
+    },
+    {
+      "id": "08e70b960cbd",
+      "title": "Carpenters Tribute",
+      "date": "2026-12-03",
+      "displayDate": "Thu, Dec 3",
+      "time": null,
+      "endTime": null,
+      "venue": "Montalvo Arts Center",
+      "address": "15400 Montalvo Rd, Saratoga, CA 95071",
+      "city": "saratoga",
+      "category": "arts",
+      "cost": "paid",
+      "description": "",
+      "url": "https://montalvoarts.org/experience/carriage-house-concerts/top-of-the-world/",
+      "source": "Montalvo Arts Center",
+      "kidFriendly": false
+    },
+    {
+      "id": "c6e4a63cc888",
+      "title": "A Christmas Carol",
+      "date": "2026-12-04",
+      "displayDate": "Fri, Dec 4",
+      "time": null,
+      "endTime": null,
+      "venue": "Montalvo Arts Center",
+      "address": "15400 Montalvo Rd, Saratoga, CA 95071",
+      "city": "saratoga",
+      "category": "arts",
+      "cost": "paid",
+      "description": "",
+      "url": "https://montalvoarts.org/christmas-carol/",
+      "source": "Montalvo Arts Center",
+      "kidFriendly": false
+    },
+    {
+      "id": "8291a3c2d210",
+      "title": "Charo\nHave Yourself a Cuchi Little Christmas",
+      "date": "2026-12-05",
+      "displayDate": "Sat, Dec 5",
+      "time": null,
+      "endTime": null,
+      "venue": "Montalvo Arts Center",
+      "address": "15400 Montalvo Rd, Saratoga, CA 95071",
+      "city": "saratoga",
+      "category": "arts",
+      "cost": "paid",
+      "description": "",
+      "url": "https://montalvoarts.org/experience/carriage-house-concerts/charo/",
+      "source": "Montalvo Arts Center",
+      "kidFriendly": false
+    },
+    {
+      "id": "92bdb7ecc279",
+      "title": "Irish Christmas in America",
+      "date": "2026-12-10",
+      "displayDate": "Thu, Dec 10",
+      "time": null,
+      "endTime": null,
+      "venue": "Montalvo Arts Center",
+      "address": "15400 Montalvo Rd, Saratoga, CA 95071",
+      "city": "saratoga",
+      "category": "arts",
+      "cost": "paid",
+      "description": "",
+      "url": "https://montalvoarts.org/experience/carriage-house-concerts/irish-christmas-2/",
+      "source": "Montalvo Arts Center",
+      "kidFriendly": false
     },
     {
       "id": "5dd03098440a",
