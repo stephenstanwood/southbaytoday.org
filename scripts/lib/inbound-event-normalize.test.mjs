@@ -4,6 +4,60 @@ import { capUpcomingEventSources, fetchInboundEvents, inferCategory } from "../g
 import { fuzzyDedupEvents } from "../../src/lib/south-bay/eventFuzzyDedup.mjs";
 import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFacts.mjs";
 import { VIRTUAL_TITLE_SIGNALS } from "../social/lib/content-rules.mjs";
+import { classifyAudienceAge } from "../../src/lib/south-bay/audienceAge.mjs";
+
+test("Mountain View's senior newsletter listings keep the verified rooms and adult audience", () => {
+  const seniorEvents = [
+    ["Cocoa with a Cop (Ages 55+)", "2026-12-03", "09:30", "Lobby", "3862898"],
+    ["Senior Holiday Gala (Ages 55+)", "2026-12-09", "16:00", "Social Hall", "3862919"],
+    ["Chanukah Celebration (Ages 55+)", "2026-12-10", "13:30", "Arts & Crafts Room", "3872550"],
+  ];
+  const raw = seniorEvents.map(([title, date, time], index) => ({
+    id: `mountain-view-senior-${index}`, cityKey: "mountain-view", title,
+    startsAt: `${date}T${time}:00-08:00`, location: null, sourceUrl: null,
+  }));
+  const rows = fetchInboundEvents({ today: "2026-12-02", events: raw });
+  assert.equal(rows.length, seniorEvents.length);
+  for (const [index, row] of rows.entries()) {
+    const [, date, , room, flyer] = seniorEvents[index];
+    const event = applyVerifiedEventFacts(row);
+    assert.equal(event.date, date);
+    assert.equal(event.venue, `Mountain View Senior Center, ${room}`);
+    assert.equal(event.address, "266 Escuela Ave., Mountain View, CA 94040");
+    assert.ok(event.url.startsWith("https://content.govdelivery.com/attachments/CAMOUNTAINVIEW/"));
+    assert.ok(event.url.includes(`/file_attachments/${flyer}/`));
+    assert.equal(classifyAudienceAge(event), "adult");
+    assert.equal(event.kidFriendly, false);
+    assert.deepEqual(applyVerifiedEventFacts(event), event);
+  }
+  const otherCity = { ...rows[0], city: "sunnyvale" };
+  assert.equal(applyVerifiedEventFacts(otherCity), otherCity);
+  const otherDate = { ...rows[0], date: "2027-12-03" };
+  assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
+});
+
+test("Mountain View's dated Parents Night Out retains its booking requirement", () => {
+  const sourceUrl = "https://anc.apm.activecommunities.com/mountainviewrecreation/activity/search/detail/19424?onlineSiteId=0&from_original_cui=true";
+  const raw = {
+    id: "mountain-view-parents-night-out", cityKey: "mountain-view",
+    title: "Parents Night Out (Ages 3-5)", startsAt: "2026-12-11T16:30:00-08:00",
+    endsAt: "2026-12-11T19:30:00-08:00", location: "Mountain View Community Center",
+    sourceUrl,
+  };
+  const [row] = fetchInboundEvents({ today: "2026-12-02", events: [raw] });
+  const event = applyVerifiedEventFacts(row);
+  assert.equal(event.venue, "Mountain View Community Center, Chestnut Room");
+  assert.equal(event.address, "201 S. Rengstorff Ave., Mountain View, CA");
+  assert.equal(event.registration, "required");
+  assert.equal(event.cost, null);
+  assert.equal(event.time, "4:30 PM");
+  assert.equal(event.endTime, "7:30 PM");
+  assert.equal(classifyAudienceAge(event), "kids");
+  assert.equal(event.kidFriendly, true);
+  assert.equal(applyVerifiedEventFacts({ ...event, registration: "full" }).registration, "full");
+  const otherActivity = { ...row, url: sourceUrl.replace("/19424?", "/19453?") };
+  assert.equal(applyVerifiedEventFacts(otherActivity), otherActivity);
+});
 
 test("the Turkey Trot's two newsletter copies converge on the organizer's race start", () => {
   const title = "Applied Materials Silicon Valley Turkey Trot";

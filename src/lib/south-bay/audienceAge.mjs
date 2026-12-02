@@ -125,6 +125,11 @@ const KIDS_TITLE_SIGNALS = [
 const YOUNG_AUDIENCE_LABEL = /\b(?:child(?:ren)?|kids?|bab(?:y|ies)|toddlers?|pre-?school(?:ers)?|tweens?|pre-?teens?|elementary|grades?\s*k\b|famil(?:y|ies)|all ages|everyone)\b/i;
 const TEEN_AUDIENCE_LABEL = /\bteens?\b/i;
 const ADULT_AUDIENCE_LABEL = /\b(?:adults?|seniors?)\b/i;
+const ADULT_AGE_MINIMUM = /\bages?\s+(?:1[89]|[2-9]\d)\s*(?:\+|(?:and|&|or)\s+(?:up|over|older)\b)/i;
+
+export function titleHasAdultMinimum(title) {
+  return ADULT_AGE_MINIMUM.test(title || "");
+}
 
 /** Whether an event's own audience labels invite kids, or null without labels. */
 export function audienceLabelsInviteKids(sourceAudiences) {
@@ -148,6 +153,8 @@ export function classifyAudienceAge(event) {
   if (sourceAdults) return "adult";
 
   const title = String(event.title || "");
+  if (titleHasAdultMinimum(title)) return "adult";
+
   const desc = String(event.description || "").slice(0, 400);
   // A workshop that explicitly teaches parents about their children targets
   // adults. The children's ages describe its subject, not its attendees.

@@ -74,7 +74,7 @@ import {
 import { stripHtml } from "./lib/event-html.mjs";
 import { paloAltoPlayersTicketSource, paloAltoPlayersOccurrence } from "./lib/palo-alto-players-events.mjs";
 import { fetchMhpItems, MHP_CALENDAR_URL } from "./lib/mexican-heritage-plaza-events.mjs";
-import { audienceLabelsInviteKids, classifyAudienceAge } from "../src/lib/south-bay/audienceAge.mjs";
+import { audienceLabelsInviteKids, classifyAudienceAge, titleHasAdultMinimum } from "../src/lib/south-bay/audienceAge.mjs";
 import { applyVerifiedEventFacts, isVerifiedExhibitReopening } from "../src/lib/south-bay/eventSourceFacts.mjs";
 import { normalizeAbsoluteHttpUrl } from "../src/lib/south-bay/httpUrl.mjs";
 import { isTitleOnlyDescription } from "../src/lib/south-bay/eventCopyEdits.mjs";
@@ -11202,8 +11202,10 @@ function fetchInboundEvents({ events: suppliedEvents, today = todayPT() } = {}) 
       // "Babies", "Grades K-6". Mirrors the canonical regex in
       // playwright-scrapers.mjs; description check stays narrow to avoid
       // false positives from "family-friendly food trucks", etc.
-      const kidFriendly = presentation.kidFriendly ?? (/\b(kid|child|family|story|youth|teen|toddler|baby|preschool|infant|lap[-\s]?sit|ages?\s*\d|grades?\s+[K0-9]|easter\s?egg|egg\s?hunt)/i.test(titleLower)
-        || /\b(kid|family|children|story\s?time)\b/i.test(descLower));
+      const looksKidFriendly = /\b(kid|child|family|story|youth|teen|toddler|baby|preschool|infant|lap[-\s]?sit|ages?\s*\d|grades?\s+[K0-9]|easter\s?egg|egg\s?hunt)/i.test(titleLower)
+        || /\b(kid|family|children|story\s?time)\b/i.test(descLower);
+      // A newsletter's explicit "Ages 55+" title is an adult eligibility gate.
+      const kidFriendly = presentation.kidFriendly ?? (looksKidFriendly && !titleHasAdultMinimum(e.title));
 
       // Extract venue name from location (first part before the comma).
       // If the leading segment is just a street address ("1680 Foley Avenue",

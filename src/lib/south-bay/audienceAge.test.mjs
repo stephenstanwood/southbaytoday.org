@@ -119,6 +119,14 @@ test("childcare-for-ages phrase does not classify the parent event as kids", () 
   );
 });
 
+test("an explicit adult minimum in the title controls the audience", () => {
+  assert.equal(classifyAudienceAge(ev("Holiday Gala (Ages 55+)")), "adult");
+  assert.equal(classifyAudienceAge(ev("Family History Workshop (Age 50 and up)")), "adult");
+  assert.equal(classifyAudienceAge(ev("Art Workshop (Ages 25 or older)", "Learn to make a puppet show.")), "adult");
+  assert.equal(classifyAudienceAge(ev("Community Open Mic (Ages 13+)")), "all");
+  assert.equal(classifyAudienceAge(ev("Parents Night Out (Ages 3-5)")), "kids");
+});
+
 test("senior age phrases do NOT classify as kids", () => {
   // Before the digit-bound fix, /\bages?\s+\d{1,2}\+?\b/ matched "ages 50+",
   // "ages 55+", and "ages 65+" — silently tagging senior programs as kids.
