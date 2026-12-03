@@ -2174,6 +2174,27 @@ test("the Los Altos tree celebration uses the plaza and verified free admission"
   assert.deepEqual(applyVerifiedEventFacts(updatedListing), { ...updatedListing, kidFriendly: true });
 });
 
+test("Santana Row's December 6 Hanukkah celebration points to the park and free tickets", () => {
+  const event = {
+    date: "2026-12-06", title: "Hanukkah Celebration", venue: "Santana Row",
+    url: "https://santanarow.com/event/hanukkah-celebration/",
+    cost: null,
+    occurrenceEvidence: {
+      kind: "first-party-calendar", date: "2026-12-06",
+      sourceUrl: "https://www.santanarow.com/events/",
+    },
+  };
+  const corrected = applyVerifiedEventFacts(event);
+  assert.deepEqual(corrected, {
+    ...event, venue: "Park Valencia, Santana Row", cost: "free",
+    url: "https://www.siliconchanukah.com/#tickets",
+    attendanceNote: "Reserve a free ticket through Chabad's event page. Donations are optional.",
+  });
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+  const otherDate = { ...event, date: "2026-12-07" };
+  assert.deepEqual(applyVerifiedEventFacts(otherDate), otherDate);
+});
+
 test("Santa Paws uses the organizer's park and photo donation for the dated event", () => {
   const event = {
     date: "2026-12-12", title: "Santa Paws hosted by Humane Society Silicon Valley",

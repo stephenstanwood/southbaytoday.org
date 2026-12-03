@@ -3042,6 +3042,20 @@ const CORRECTIONS = [
     }),
     copyReplacements: [[/\s+(?:on the|for every) second Saturday of every month\b/gi, ""]],
   })),
+  // Santana Row names Park Valencia. Chabad's dedicated event page offers
+  // reservations with an optional donation, including a $0 ticket.
+  // https://santanarow.com/event/hanukkah-celebration/
+  // https://www.siliconchanukah.com/#tickets
+  {
+    date: "2026-12-06",
+    url: "https://santanarow.com/event/hanukkah-celebration/",
+    facts: {
+      venue: "Park Valencia, Santana Row",
+      cost: "free",
+      url: "https://www.siliconchanukah.com/#tickets",
+    },
+    appendAttendanceNote: "Reserve a free ticket through Chabad's event page. Donations are optional.",
+  },
   // The dated Santa Paws detail page locates the fundraiser inside Park
   // Valencia and sets a minimum donation for the photo. Day-of registration
   // opens before the event, so the advance reservation badge does not apply.
