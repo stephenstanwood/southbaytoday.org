@@ -3481,6 +3481,18 @@ const EDITS = {
     ],
     description: [
       [
+        "Saratoga Library in collaboration with SR Fine Arts invites you to an Indian Carnatic Music concert",
+        "Saratoga Library, in collaboration with SR Fine Arts, invites you to an Indian Carnatic music concert",
+      ],
+      [
+        "The Carnatic vocal concert will be presented by Ashwin Srikant, supported by Vignesh Thyagarajan on Violin, Amit Ranganthan on Mrudangam and A.V. Krishnan on ghatam.",
+        "Vocalist Ashwin Srikant will perform with Vignesh Thyagarajan on violin, Amit Ranganthan on mrudangam, and A.V. Krishnan on ghatam.",
+      ],
+      [
+        "This program is for parents and caregivers of children from age zero to grade eight.",
+        "This program is for parents and caregivers of children from birth through eighth grade.",
+      ],
+      [
         "All SCCLD locations will Close at 5:00 PM Thursday, December 24 for Christmas Eve. See regular library hours. The " +
           "Online Library is available 24/7, including holidays and closures.",
         "All Santa Clara County Library District locations close at 5:00 p.m. on Thursday, December 24, for Christmas Eve. " +

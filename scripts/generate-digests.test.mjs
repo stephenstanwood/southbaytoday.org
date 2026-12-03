@@ -752,6 +752,22 @@ test("refreshed council topics keep the reviewed parallel wording and preserve a
   }
 });
 
+test("the Saratoga digest separates the animal control options", () => {
+  const before = "The Council was scheduled to give direction on animal control services: continue with San Jose Animal Care and Services, " +
+    "or send a notice of non-renewal by December 31, 2026, and move to the County's Consumer and Environmental " +
+    "Protection Agency ($253,405 for FY 2027-28) or another provider. A third option listed was to give notice of " +
+    "non-renewal and work with the County on a revised scope before signing.";
+  const after = "The Council was scheduled to consider three options for animal control services. One option was to continue with " +
+    "San Jose Animal Care and Services. Another was to give notice of non-renewal by December 31, 2026, and move to the county's " +
+    "Consumer and Environmental Protection Agency ($253,405 for FY 2027-28) or another provider. A third was to give " +
+    "notice of non-renewal and work with the county on a revised scope before signing.";
+  const options = { cityId: "saratoga" };
+  assert.equal(polishCivicTopic(before, options), after);
+  assert.equal(polishCivicTopic(after, options), after);
+  assert.equal(polishCivicTopic(before, { cityId: "another-city" }), before);
+  assert.deepEqual(after.match(/\d+/g), before.match(/\d+/g));
+});
+
 test("refreshed Golden Oak Court copy identifies the site being divided", () => {
   const options = { cityId: "sunnyvale" };
   assert.equal(polishCivicModifiers("Nine townhomes proposed on Golden Oak Court single-family lot", options),

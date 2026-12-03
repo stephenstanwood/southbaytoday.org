@@ -209,6 +209,17 @@ export function polishCivicTopic(text, options) {
   if (options?.cityId === "saratoga" && copy === "Public hearing on an appeal of the Planning Commission's denial of a 69-unit project at 14076 Quito Road (55 townhome/condominium units plus 14 attached affordable accessory dwelling units on a 3.85-acre site split into 14 lots); staff recommended upholding the appeal and conditionally approving the project") {
     copy = "The agenda listed a public hearing on the appeal of the Planning Commission's denial of a 69-unit project at 14076 Quito Road. The project would split the 3.85-acre site into 14 lots and add 55 townhome or condominium units and 14 attached affordable accessory dwelling units. Staff recommended upholding the appeal and conditionally approving the project.";
   }
+  if (options?.cityId === "saratoga" && copy === (
+    "The Council was scheduled to give direction on animal control services: continue with San Jose Animal Care and Services, " +
+    "or send a notice of non-renewal by December 31, 2026, and move to the County's Consumer and Environmental " +
+    "Protection Agency ($253,405 for FY 2027-28) or another provider. A third option listed was to give notice of " +
+    "non-renewal and work with the County on a revised scope before signing."
+  )) {
+    copy = "The Council was scheduled to consider three options for animal control services. One option was to continue with " +
+      "San Jose Animal Care and Services. Another was to give notice of non-renewal by December 31, 2026, and move to the county's " +
+      "Consumer and Environmental Protection Agency ($253,405 for FY 2027-28) or another provider. A third was to give " +
+      "notice of non-renewal and work with the county on a revised scope before signing.";
+  }
   // The April 21 staff report names the curb, gutter and sidewalk project
   // whose abbreviated title came through the November 17 agenda extract.
   // https://meetings.municode.com/adaHtmlDocument/index?cc=LOSGATOS&ip=True&me=3423e578564544c4b346a056e5fd6d16
