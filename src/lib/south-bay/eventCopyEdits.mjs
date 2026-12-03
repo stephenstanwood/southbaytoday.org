@@ -382,6 +382,37 @@ const EDITS = {
     ],
     description: [
       [
+        "Celebrate the magic of the season! Get ready for a flurry of fun with this merry North Pole lineup: Letters to the " +
+          "North Pole: Send your holiday wishes straight to Santa's mailbox. Festive Crafts: Create a keepsake to brighten " +
+          "your holiday. Gifts from Santa's Workshop: Book giveaways and more delightful surprises. Holiday Treats: Savor " +
+          "seasonal snacks to warm your heart. Winter Wonderland Photo Op: Pose with our Winter Wonderland display and jolly, " +
+          "inflatable friends. More Details: Suggested Age Range: Perfect for children aged 0 to 10 years. Gift Books: " +
+          "Giveaways are available on a first-come, first-served basis while supplies last.",
+        "Drop a letter in Santa's mailbox, make a holiday keepsake, enjoy seasonal snacks, and take photos with the Winter " +
+          "Wonderland display and its inflatable characters. The program is recommended for children ages 0 to 10. Look for " +
+          "surprises and book giveaways. Books are first come, first served while supplies last.",
+      ],
+      ["Program lovingly sponsored by the Friends of the Berryessa Library.", "The Friends of the Berryessa Library sponsor the program."],
+      [
+        "A simple craft for young children: creating a foam refrigerator magnet to celebrate Hanukkah! Please note that " +
+          "supplies are limited and may run out before program concludes. Held in the children's area. Recommended for ages " +
+          "4-7, and families. No registration required.",
+        "Make a foam refrigerator magnet to celebrate Hanukkah. Supplies are limited and may run out before the program " +
+          "ends. The craft takes place in the children's area and is recommended for children ages 4–7 and their families. No " +
+          "registration is required.",
+      ],
+      [
+        "Bilingual Music and Movement in English and Vietnamese is designed to accommodate a mix of ages and invites the " +
+          "entire family to participate in early literacy activities through songs, rhymes, finger plays, and movement " +
+          "activities both in English and Vietnamese. Music and Movement is a fun and interactive experience for the whole " +
+          "family that promotes the joys of learning for all ages. This program is geared for children of all ages and their " +
+          "parents/caregivers! Following the Storytime, kids will learn to make a simple and creative craft to take home! " +
+          "We host Vietnamese Storytime and Craft every Friday, plus a special bilingual session on the fourth Tuesday of each month.",
+        "Children of all ages and their families or caregivers can build early literacy skills through songs, rhymes, " +
+          "fingerplays, and movement in English and Vietnamese. After storytime, kids will learn to make a simple craft to " +
+          "take home. We host Vietnamese Storytime and Craft every Friday, plus a special bilingual session on the fourth Tuesday of each month.",
+      ],
+      [
         /On (\d{1,2}\/\d{1,2}), our Storytime will be Pets themed\./g,
         "On $1, storytime will feature pets.",
       ],
@@ -3411,6 +3442,8 @@ const EDITS = {
   },
   "Santa Clara County Library": {
     title: [
+      [/^Campbell Library Closes at 5pm for Christmas$/gi, "Campbell Library Closes at 5 p.m. on Christmas Eve"],
+      [/^Los Altos Library Closes at 5pm for Christmas Eve$/gi, "Los Altos Library Closes at 5 p.m. on Christmas Eve"],
       [/^Winter Origami for School Age Kids$/g, "Winter Origami for School-Age Kids"],
       [/^Crafter Dark: DIY eco[ -]friendly wrapping paper$/gi, "Crafter Dark: DIY Eco-Friendly Wrapping Paper"],
       [/^Hand Embroidered Cards$/g, "Hand-Embroidered Cards"],
@@ -3447,6 +3480,19 @@ const EDITS = {
       SCCLD_ONLINE_REGISTRATION_EDIT,
     ],
     description: [
+      [
+        "All SCCLD locations will Close at 5:00 PM Thursday, December 24 for Christmas Eve. See regular library hours. The " +
+          "Online Library is available 24/7, including holidays and closures.",
+        "All Santa Clara County Library District locations close at 5:00 p.m. on Thursday, December 24, for Christmas Eve. " +
+          "See regular library hours. The online library is available 24/7, including holidays and closures.",
+      ],
+      [/Lecture by Dr\. Dana Backman, Astronomy Instructor Mission College, SETI Institute, NASA AAA Program\.?/g, "Dr. Dana Backman (Mission College astronomy instructor, SETI Institute, NASA AAA Program) will give the lecture."],
+      [
+        "We play mostly more recent hobbyist games, but also classic strategy games such as Catan or Pandemic, and family " +
+          "and party games.",
+        "Most games are newer hobbyist titles. The lineup also includes classic strategy games such as Catan or Pandemic, " +
+          "plus family and party games.",
+      ],
       [
         "Take home a personalized and festive keepsake that makes the perfect holiday gift or keepsake for your mantle.",
         "Take home a personalized portrait to give as a holiday gift or display on your mantel.",
@@ -4386,6 +4432,14 @@ const EDITS = {
       ["folks will learn how to make a festive holiday placemat to decorate your home for the holidays.", "folks will learn how to make a festive holiday placemat to decorate their homes for the holidays."],
       ["You should know how to: thread the machine, fill the bobbin, use the backstitch, and understand the various other parts/functions of the sewing machine.", "You should know how to thread the machine, fill the bobbin, and use the backstitch, and you should understand the various other parts and functions of the sewing machine."],
       ["Writers resumes for their fourth year on", "Writers resumes for its fourth year on"],
+      [
+        "California Writers Club-San Francisco Peninsula Branch members share their expertise on writing, editing, " +
+          "marketing, publishing and more. Writers Helping Writers resumes for its fourth year on the third Thursday of these " +
+          "months: October 15; January 21; March 18; May 20.",
+        "Members of the San Francisco Peninsula Branch of the California Writers Club share their expertise on writing, " +
+          "editing, marketing, publishing, and related topics. Writers Helping Writers returns for a fourth year, with " +
+          "sessions on October 15, January 21, March 18, and May 20. Each session is on the third Thursday of the month.",
+      ],
       ["performance with musician and storyteller, Kirk Waller!", "performance with musician and storyteller Kirk Waller!"],
       ["Come join teen-led group NeuroSphere!", "Come join the teen-led group NeuroSphere!"],
       [
@@ -4763,6 +4817,11 @@ const EDITS = {
       ],
     ],
     description: [
+      ["photos with Santa, kids activities, a new holiday train ride", "photos with Santa, activities for kids, a new holiday train ride"],
+      [
+        "The tree is lit at 6:50 p.m., and the 2026 Honorary Tree Lighter, Andy Ratermann, is recognized by the Mayor.",
+        "The tree lighting is at 6:50 p.m. The mayor will recognize Andy Ratermann, the 2026 honorary tree lighter.",
+      ],
       [
         "Family-friendly 5K run/walk and a Kids Dash for children ages 5 and younger, with awards, sponsor booths, and activities.",
         "Families can run or walk the 5K, and children ages 5 and younger can join the Kids Dash. The event includes awards, sponsor booths, and activities.",
@@ -5106,6 +5165,7 @@ const EDITS = {
   },
   "Ticketmaster": {
     title: [
+      [/^The Trl Party:/g, "The TRL Party:"],
       ["Uw- Milwaukee Panthers", "UW-Milwaukee Panthers"],
       ["vs. Unlv Rebels Football", "vs. UNLV Rebels Football"],
     ],
@@ -5279,6 +5339,7 @@ const EDITS = {
   },
   "Stanford Events": {
     title: [
+      [/^Gsis Seminar (?=\d)/g, "GSIS Seminar "],
       ["DAAAS x Ccsre Autumn Gathering", "DAAAS x CCSRE Autumn Gathering"],
       [/^Jana Hunter- (?=The Child of Freedom:)/g, "Jana Hunter — "],
       [/^E-Iper Autumn Ms Capstone Symposium$/gi, "E-IPER Autumn MS Capstone Symposium"],
