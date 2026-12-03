@@ -89,6 +89,44 @@ test("Los Altos Library's drop-in Family Bingo belongs in the family category", 
   ), "family");
 });
 
+test("library Friends book sales appear under Markets", async () => {
+  const { inferCategory } = await import("../generate-events.mjs");
+  const description = "Buy used books, children's games, and music CDs.";
+  for (const [title, venue] of [
+    ["Friends of the Tully Branch Book Sale", "Tully Library"],
+    ["Friends of the Campbell Library Used Book Sale", "Campbell Library"],
+    ["FOPAL Book Sale", "Cubberley Community Center"],
+    ["Foundation and Friends Book Sale", "Northside Library"],
+  ]) {
+    assert.equal(inferCategory(title, description, "", venue), "market");
+  }
+  assert.equal(inferCategory("Workshop: How to Run a Book Sale", "Learn new skills.", "", "Tully Library"), "education");
+});
+
+test("Northside Library's December 4 sale keeps its published patio and noon finish", () => {
+  const listing = {
+    id: "inbound-479e4929e2ab4a6d",
+    date: "2026-12-04",
+    title: "Foundation and Friends Book Sale",
+    url: "https://www.sclibrary.org/Home/Components/Calendar/Event/114450/67?curm=12&cury=2026",
+    venue: "Northside Library",
+    time: "10:00 AM",
+    endTime: null,
+  };
+  const corrected = applyVerifiedEventFacts(listing);
+  assert.equal(corrected.date, listing.date);
+  assert.equal(corrected.time, listing.time);
+  assert.equal(corrected.endTime, "12:00 PM");
+  assert.equal(corrected.venue, "Northside Library, Patio");
+  assert.equal(corrected.address, "695 Moreland Way, Santa Clara, CA 95054");
+  assert.equal(corrected.url, "https://lovethelibrary.org/buy-books/");
+  assert.equal(corrected.category, "market");
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+
+  const otherDate = { ...listing, date: "2026-12-05" };
+  assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
+});
+
 test("a library LEGO Club with grade-school audience labels is a family event", async () => {
   const { inferCategory } = await import("../generate-events.mjs");
   const description = "Students in kindergarten through 8th grade can build with LEGO bricks. Space is limited.";

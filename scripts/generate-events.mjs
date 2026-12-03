@@ -3751,6 +3751,9 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
   const cleanDesc = stripHtml(desc || "");
   const t = `${title} ${cleanDesc} ${type} ${venue}`.toLowerCase();
   const titleLower = title.toLowerCase();
+  // Library Friends groups use these titles for public sales of books and media.
+  // https://www.sjpl.org/friends/
+  if (/^(?:friends of\b.*|foundation and friends|fopal)\s+book sale$/.test(titleLower.trim())) return "market";
   // Bookstores host author talks and book launches — even when the description
   // mentions sports (e.g. a runner discussing a memoir), it's an arts/literary
   // event, not a sports event. Check before the sports/education rules below.

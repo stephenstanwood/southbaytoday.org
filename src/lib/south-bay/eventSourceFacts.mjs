@@ -1751,6 +1751,23 @@ const CORRECTIONS = [
     ["2026-11-21", "inbound-f5f7e6c23507b047"],
     ["2026-11-22", "inbound-dbe8c81d745bff20"],
   ].map(([date, id]) => ({ date, id, facts: { category: "market" } })),
+  // The library foundation lists the December 4 Northside patio sale from
+  // 10 AM to noon. The library's branch page lists the street address.
+  // https://lovethelibrary.org/buy-books/
+  // https://www.sclibrary.org/about-us/locations-and-hours/northside-branch-library/about-northside-branch-library
+  {
+    date: "2026-12-04",
+    id: "inbound-479e4929e2ab4a6d",
+    url: "https://www.sclibrary.org/Home/Components/Calendar/Event/114450/67?curm=12&cury=2026",
+    facts: {
+      venue: "Northside Library, Patio",
+      address: "695 Moreland Way, Santa Clara, CA 95054",
+      time: "10:00 AM",
+      endTime: "12:00 PM",
+      category: "market",
+      url: "https://lovethelibrary.org/buy-books/",
+    },
+  },
   // Sunnyvale's December library bulletin confirms the three dates and room.
   // The city's branch directory gives the street address.
   // https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/43243c7
