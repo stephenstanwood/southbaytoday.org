@@ -4818,6 +4818,14 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        /Broadway San Jose presents the touring musical comedy Mrs\. Doubtfire, based on the film, ([A-Z][a-z]+ \d{1,2})[-–](\d{1,2}, \d{4})\./g,
+        "From $1 to $2, Broadway San Jose presents Mrs. Doubtfire, a touring musical comedy based on the film.",
+      ],
+      [
+        /Tickets go on sale to the general public ([A-Z][a-z]+ \d{1,2}, \d{4}) at /g,
+        "Tickets go on sale to the general public on $1, at ",
+      ],
       ["photos with Santa, kids activities, a new holiday train ride", "photos with Santa, activities for kids, a new holiday train ride"],
       [
         "The tree is lit at 6:50 p.m., and the 2026 Honorary Tree Lighter, Andy Ratermann, is recognized by the Mayor.",
@@ -5407,6 +5415,10 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        /Please join us in celebrating Ta ?Sheena Thompson as she commissions as a Second Lieutenant in the United States Army, entering Active Duty as a Medical Service Corps Officer\./g,
+        "Celebrate TaSheena Thompson's commissioning as a second lieutenant in the U.S. Army. She will enter active duty as a Medical Service Corps officer.",
+      ],
       [
         "Doors at 6 PM. Performances start at 6:30 PM.",
         "Doors open at 6 PM. Performances start at 6:30 PM.",
