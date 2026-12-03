@@ -175,6 +175,47 @@ function gambleGardenAdmissionFacts(event, cost, costNote) {
 // Only the first matching correction applies. Extend an existing occurrence's
 // rule when revisiting it so newer metadata cannot mask its earlier copy repair.
 const CORRECTIONS = [
+  // Stanford's dated event pages explicitly label these talks free. Keep the
+  // room and each organizer's signup wording from the event or booking page.
+  // https://luma.com/pd3ig2ef
+  {
+    date: "2026-12-03",
+    url: "https://events.stanford.edu/event/the-child-of-freedom-temporal-sovereignty-in-habsburg-bohemia",
+    facts: { cost: "free", registration: REGISTRATION_REQUIRED },
+    appendAttendanceNote: "For in-person attendance, register through the event page and go to the William J. Perry Conference Room on the second floor of Encina Hall.",
+  },
+  {
+    date: "2026-12-03",
+    url: "https://events.stanford.edu/event/maisha-winn-futuring-black-lives-independent-black-institutions-and-the-literary-imagination",
+    facts: { cost: "free" },
+    appendAttendanceNote: "The talk is in the CCSRE Conference Room. Stanford links a signup form on the event page.",
+  },
+  {
+    date: "2026-12-03",
+    url: "https://events.stanford.edu/event/the-art-of-edmonia-lewis",
+    facts: { cost: "free" },
+    appendAttendanceNote: "The talk is in the Roble Gym Lounge. Stanford requests an RSVP through the event page.",
+  },
+  // Campbell's city calendar supplies the full show name and fees; the
+  // theatre's active Wix listing uses a short name and has no price offer.
+  // https://www.campbellca.gov/m/calendar/event/detail/4056
+  {
+    date: "2026-12-05",
+    url: "https://www.heritagetheatre.org/events/december-people-december-5th",
+    facts: {
+      title: "San Jose Rocks Holiday Rockfest featuring December People",
+      category: "music", cost: "paid", costNote: "$49–$69 online including fees",
+      blurb: "Hear December People play holiday favorites in a classic rock style at Heritage Theatre.",
+    },
+    appendAttendanceNote: "Online tickets are $49–$69 including fees.",
+  },
+  // The venue's ticket link confirms Sunami is a concert.
+  // https://www.ticketmaster.com/event/1C006550FA24DFD7
+  {
+    date: "2026-12-26",
+    url: "https://www.sanjose.org/events/sunami-holiday-bay",
+    facts: { category: "music" },
+  },
   // Stanford links a Zoom RSVP form for this online program.
   {
     date: "2026-12-03", url: "https://events.stanford.edu/event/kate-manne-public-feminist",

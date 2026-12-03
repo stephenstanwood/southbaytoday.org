@@ -8789,7 +8789,7 @@ export function fetchMiscHardcodedEvents({ fromDate = todayPT() } = {}) {
       city: "los-gatos", category: "family", cost: "free",
       url: "https://lgsrecreation.org/holidayparade/",
       source: "LGS Recreation",
-      description: "Los Gatos's children's holiday parade starts at Almendra Avenue and North Santa Cruz Avenue, heads south on North Santa Cruz to Main Street, then east to Church Street. It runs rain or shine and usually ends around 1 to 1:15 PM. Downtown streets close from early morning, so expect heavy traffic. KCAT Public Media streams it live.",
+      description: "Los Gatos's children's holiday parade starts at Almendra Avenue and North Santa Cruz Avenue, heads south on North Santa Cruz to Main Street, then east to Church Street. It runs rain or shine and usually ends around 1 to 1:15 PM. Downtown streets close from early morning, so expect heavy traffic. KCAT Public Media streams it live. The parade lineup includes the combined band and color guard from Los Gatos High School, Fisher Middle School, and C.T. English Middle School.",
       checkedAt: "2026-12-01T23:31:07Z",
       kidFriendly: true,
     },

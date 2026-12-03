@@ -18,6 +18,53 @@ import { isEventPublishable } from "./eventOccurrence.mjs";
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("December 3 Stanford talks preserve free admission and the organizer's signup terms", () => {
+  const jana = {
+    date: "2026-12-03",
+    url: "https://events.stanford.edu/event/the-child-of-freedom-temporal-sovereignty-in-habsburg-bohemia",
+    attendanceNote: "Livestream available through the event page.",
+  };
+  const seminar = applyVerifiedEventFacts(jana);
+  assert.equal(seminar.cost, "free");
+  assert.ok(requiresAdvanceRegistration(seminar));
+  assert.match(seminar.attendanceNote, /Livestream.*William J\. Perry Conference Room/);
+  assert.equal(applyVerifiedEventFacts({ ...jana, registration: "closed" }).registration, "closed");
+  assert.deepEqual(applyVerifiedEventFacts(seminar), seminar);
+
+  for (const [slug, note] of [
+    ["maisha-winn-futuring-black-lives-independent-black-institutions-and-the-literary-imagination", /CCSRE Conference Room.*signup form/],
+    ["the-art-of-edmonia-lewis", /Roble Gym Lounge.*requests an RSVP/],
+  ]) {
+    const event = { date: "2026-12-03", url: "https://events.stanford.edu/event/" + slug };
+    const corrected = applyVerifiedEventFacts(event);
+    assert.equal(corrected.cost, "free");
+    assert.equal(requiresAdvanceRegistration(corrected), false);
+    assert.match(corrected.attendanceNote, note);
+    assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+  }
+});
+
+test("the dated December People and Sunami shows keep their verified music categories", () => {
+  const rockfest = {
+    date: "2026-12-05", title: "December People", category: "arts", cost: null,
+    url: "https://www.heritagetheatre.org/events/december-people-december-5th",
+  };
+  const corrected = applyVerifiedEventFacts(rockfest);
+  assert.equal(corrected.title, "San Jose Rocks Holiday Rockfest featuring December People");
+  assert.equal(corrected.category, "music");
+  assert.equal(corrected.cost, "paid");
+  assert.equal(corrected.costNote, "$49–$69 online including fees");
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+  const otherDate = { ...rockfest, date: "2026-12-06" };
+  assert.deepEqual(applyVerifiedEventFacts(otherDate), otherDate);
+
+  const sunami = {
+    date: "2026-12-26", category: "community", cost: "paid",
+    url: "https://www.sanjose.org/events/sunami-holiday-bay",
+  };
+  assert.deepEqual(applyVerifiedEventFacts(sunami), { ...sunami, category: "music" });
+});
+
 test("Los Gatos High School concerts use the site and hours in the school's calendar", () => {
   const original = {
     id: "inbound-09f2b14611c38d51", date: "2026-12-02",

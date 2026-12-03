@@ -1,6 +1,6 @@
 {
   "generatedAt": "2026-12-03T00:05:39.158Z",
-  "eventCount": 1673,
+  "eventCount": 1672,
   "sources": [
     "Stanford Events",
     "SJSU Events",
@@ -5373,7 +5373,7 @@
       "venue": "San Jose Civic",
       "address": "135 West San Carlos Street, San Jose, CA 95113",
       "city": "san-jose",
-      "category": "community",
+      "category": "music",
       "cost": "paid",
       "description": "Sunami is bringing Holiday In The Bay to San Jose Civic on Saturday, December 26th! Tickets go on sale Friday, October 23rd @ 10 AM.",
       "url": "https://www.sanjose.org/events/sunami-holiday-bay",
@@ -5502,7 +5502,7 @@
     },
     {
       "id": "heritage-5fe6b7172e08f235",
-      "title": "December People",
+      "title": "San Jose Rocks Holiday Rockfest featuring December People",
       "date": "2026-12-05",
       "displayDate": "Sat, Dec 5",
       "time": "7:30 PM",
@@ -5510,8 +5510,8 @@
       "venue": "Heritage Theatre",
       "address": "1 W Campbell Ave, Campbell, CA 95008",
       "city": "campbell",
-      "category": "arts",
-      "cost": null,
+      "category": "music",
+      "cost": "paid",
       "description": "",
       "url": "https://www.heritagetheatre.org/events/december-people-december-5th",
       "source": "Heritage Theatre",
@@ -5524,8 +5524,10 @@
       "image": "https://static.wixstatic.com/media/c82d5f_65fe68c7c74646c78ecb950a3a60ff8c~mv2.png/v1/fill/w_844,h_844,al_c/c82d5f_65fe68c7c74646c78ecb950a3a60ff8c~mv2.png",
       "kidFriendly": false,
       "audienceAge": "all",
-      "blurb": "See December People perform on stage at Heritage Theatre in Campbell on a Saturday evening.",
-      "firstSeenAt": "2026-11-18T04:34:23.991Z"
+      "blurb": "Hear December People play holiday favorites in a classic rock style at Heritage Theatre.",
+      "firstSeenAt": "2026-11-18T04:34:23.991Z",
+      "costNote": "$49–$69 online including fees",
+      "attendanceNote": "Online tickets are $49–$69 including fees."
     },
     {
       "id": "864efa207e5c",
@@ -25229,7 +25231,7 @@
       "city": "los-gatos",
       "category": "family",
       "cost": "free",
-      "description": "Los Gatos's children's holiday parade starts at Almendra Avenue and North Santa Cruz Avenue, heads south on North Santa Cruz to Main Street, then east to Church Street. It runs rain or shine and usually ends around 1 to 1:15 PM. Downtown streets close from early morning, so expect heavy traffic. KCAT Public Media streams it live.",
+      "description": "Los Gatos's children's holiday parade starts at Almendra Avenue and North Santa Cruz Avenue, heads south on North Santa Cruz to Main Street, then east to Church Street. It runs rain or shine and usually ends around 1 to 1:15 PM. Downtown streets close from early morning, so expect heavy traffic. KCAT Public Media streams it live. The parade lineup includes the combined band and color guard from Los Gatos High School, Fisher Middle School, and C.T. English Middle School.",
       "url": "https://lgsrecreation.org/holidayparade/",
       "source": "LGS Recreation",
       "occurrenceEvidence": {
@@ -26280,8 +26282,8 @@
       "city": "palo-alto",
       "onlineUrl": "https://stanford.zoom.us/webinar/register/WN_mwn-XbggT_KUsVxkMnQ0xg",
       "category": "education",
-      "cost": null,
-      "attendanceNote": "Livestream available through the event page.",
+      "cost": "free",
+      "attendanceNote": "Livestream available through the event page. For in-person attendance, register through the event page and go to the William J. Perry Conference Room on the second floor of Encina Hall.",
       "description": "Who decides what time it is? In Habsburg Bohemia, that question drew in nearly every other: nation and empire, identity and sovereignty, capital and a newly connected world.",
       "url": "https://events.stanford.edu/event/the-child-of-freedom-temporal-sovereignty-in-habsburg-bohemia",
       "source": "Stanford Events",
@@ -26289,7 +26291,8 @@
       "audienceAge": "all",
       "image": "https://localist-images.azureedge.net/photos/54037445157317/huge/708200471f8c99d0ce21f14fc145de275202cc03.jpg",
       "blurb": "Hear Jana Hunter's talk on who controls time in Habsburg Bohemia and how it shaped nation, empire and sovereignty.",
-      "firstSeenAt": "2026-12-03T00:05:39.132Z"
+      "firstSeenAt": "2026-12-03T00:05:39.132Z",
+      "registration": "required"
     },
     {
       "id": "inbound-8026a9166c3d6e4d",
@@ -32801,7 +32804,7 @@
       "address": "Center for Comparative Studies in Race and Ethnicity (CCSRE), 450 Jane Stanford Way Building 360, Stanford, CA 94305",
       "city": "palo-alto",
       "category": "education",
-      "cost": null,
+      "cost": "free",
       "description": "Rescheduled to December 3rd due to a power outage.",
       "url": "https://events.stanford.edu/event/maisha-winn-futuring-black-lives-independent-black-institutions-and-the-literary-imagination",
       "source": "Stanford Events",
@@ -32809,7 +32812,8 @@
       "audienceAge": "all",
       "image": "https://localist-images.azureedge.net/photos/53878484500957/huge/30760e9cc0178fabdb6edc78a3e97c497c351ec0.jpg",
       "blurb": "Hear Maisha Winn discuss Independent Black Institutions and the literary imagination in conversation with Ph.D. student Kindred Obas.",
-      "firstSeenAt": "2026-12-03T00:05:39.132Z"
+      "firstSeenAt": "2026-12-03T00:05:39.132Z",
+      "attendanceNote": "The talk is in the CCSRE Conference Room. Stanford links a signup form on the event page."
     },
     {
       "id": "sanjosetheaters-6e218d0fe18c2baf",
@@ -33353,7 +33357,7 @@
       "address": "375 Santa Teresa Street, Stanford, CA 94305",
       "city": "palo-alto",
       "category": "education",
-      "cost": null,
+      "cost": "free",
       "description": "Lunch will be served. Please RSVP.",
       "url": "https://events.stanford.edu/event/the-art-of-edmonia-lewis",
       "source": "Stanford Events",
@@ -33361,7 +33365,8 @@
       "audienceAge": "all",
       "image": "https://localist-images.azureedge.net/photos/54542152469777/huge/c7e25cf8c28249429f70cf29ad9e0a565ff71592.jpg",
       "blurb": "Hear a book talk on the art of Edmonia Lewis at Roble Gym, with lunch served and an RSVP requested.",
-      "firstSeenAt": "2026-12-03T00:05:39.132Z"
+      "firstSeenAt": "2026-12-03T00:05:39.132Z",
+      "attendanceNote": "The talk is in the Roble Gym Lounge. Stanford requests an RSVP through the event page."
     },
     {
       "id": "inbound-389ea758740ef055",
@@ -36312,27 +36317,6 @@
       "image": "https://images.unsplash.com/photo-1763889245414-7f6e8e2a34ce?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxsaXZlJTIwbXVzaWMlMjBjb25jZXJ0JTIwcGVyZm9ybWFuY2V8ZW58MHwyfHx8MTc3NzIzMDYxNnww&ixlib=rb-4.1.0&q=80&w=400",
       "blurb": "Hear bassist Stanley Clarke and pianist Hiromi perform alongside the PUBLIQuartet at Bing Concert Hall.",
       "firstSeenAt": "2026-09-20T14:19:40.305Z"
-    },
-    {
-      "id": "inbound-c961f05037f4ff71",
-      "title": "LGHS Band & Color Guard at LGS Rec Holiday Parade",
-      "date": "2026-12-05",
-      "displayDate": "Sat, Dec 5",
-      "time": "11:00 AM",
-      "endTime": null,
-      "venue": null,
-      "address": "",
-      "city": "los-gatos",
-      "category": "community",
-      "cost": null,
-      "description": "The Los Gatos High School Band & Color Guard marches in the LGS Recreation Holiday Parade.",
-      "url": "https://www.lgmusic.org/",
-      "source": "City Newsletter",
-      "kidFriendly": false,
-      "audienceAge": "all",
-      "image": "https://images.unsplash.com/photo-1770732165218-aaaf6c5f320d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxjb21tdW5pdHklMjBldmVudCUyMGdhdGhlcmluZyUyMG91dGRvb3J8ZW58MHwyfHx8MTc3NzIzMDYxNXww&ixlib=rb-4.1.0&q=80&w=400",
-      "blurb": "Watch the Los Gatos High School Band and Color Guard march in the LGS Recreation Holiday Parade.",
-      "firstSeenAt": "2026-12-03T00:05:39.132Z"
     },
     {
       "id": "inbound-53f4b86c3af9f06d",

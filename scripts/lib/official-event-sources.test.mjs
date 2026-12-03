@@ -4,6 +4,7 @@ import { runInNewContext } from "node:vm";
 import { scrapeCupertinoOpenCities, scrapeHistorySJ, yearAwareDate } from "../playwright-scrapers.mjs";
 
 import { eventSourceDefinitions, fetchMiscHardcodedEvents } from "../generate-events.mjs";
+import { isEventPublishable } from "../../src/lib/south-bay/eventOccurrence.mjs";
 
 test("Los Gatos's children's holiday parade has one organizer-confirmed occurrence", () => {
   const parades = fetchMiscHardcodedEvents({ fromDate: "2026-12-01" })
@@ -21,7 +22,15 @@ test("Los Gatos's children's holiday parade has one organizer-confirmed occurren
   assert.equal(parade.cost, "free");
   assert.equal(parade.kidFriendly, true);
   assert.match(parade.address, /^Almendra Ave & N Santa Cruz Ave, Los Gatos/);
+  assert.match(parade.description, /Los Gatos High School, Fisher Middle School, and C\.T\. English Middle School/);
   assert.match(parade.description, /rain or shine/);
+  assert.ok(isEventPublishable(parade));
+  assert.equal(isEventPublishable({
+    ...parade,
+    title: "Lghs Band & Color Guard at Lgs Rec Holiday Parade",
+    url: "https://www.lgmusic.org/",
+    source: "City Newsletter",
+  }), false);
   assert.equal(parade.occurrenceEvidence.sourceUrl, "https://lgsrecreation.org/holidayparade/");
   assert.equal(parade.occurrenceEvidence.date, parade.date);
   assert.ok(!fetchMiscHardcodedEvents({ fromDate: "2026-12-06" }).some((row) => row.id === parade.id));

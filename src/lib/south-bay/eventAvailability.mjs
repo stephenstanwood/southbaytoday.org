@@ -4,6 +4,15 @@
 
 export const EVENT_EDITORIAL_SUPPRESSIONS = Object.freeze([
   Object.freeze({
+    date: "2026-12-05",
+    title: /^LGHS Band (?:&|and) Color Guard at LGS Rec Holiday Parade$/i,
+    venue: /.*/,
+    matches: event => event.source === "City Newsletter" && event.city === "los-gatos"
+      && /^https:\/\/www\.lgmusic\.org\/?(?:[?#].*)?$/.test(event.url || ""),
+    reason: "LGS Recreation lists this combined school band and color guard as an entry in the December 5 children's holiday parade. The organizer's parade listing covers the performance.",
+    source: "https://app.paradecloud.com/lineup/1534/82d25e3e67f2b6177ed22b1d53dc358b",
+  }),
+  Object.freeze({
     date: "2026-12-03",
     title: /^Economic Security and the New World Order$/i,
     venue: /.*/,
