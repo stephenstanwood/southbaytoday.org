@@ -78,6 +78,21 @@ test("the late iSing concert keeps its own schedule and reserved-seat admission"
   assert.equal(full.registration, "full");
 });
 
+test("the Cupertino school fundraiser shows card fees in the published description", () => {
+  const event = {
+    date: "2027-03-20", url: "https://ceefcares.org/2027-ceef-5k/",
+    title: "CEEF & CUSD Run for Great Schools 5K + Kids Dash", venue: "Homestead High School",
+  };
+  for (const prices of [
+    "Registration prices are $35 for the 5K, $15 for the Kids Dash, and $90 for a family of 4, and increase on 2/14/2027.",
+    "Registration costs $35 for the 5K, $15 for the Kids Dash, and $90 for a family of 4. Prices increase on 2/14/2027.",
+  ]) {
+    const verified = applyVerifiedEventFacts({ ...event, description: "The race supports local schools. " + prices });
+    assert.equal(verified.description, "The race supports local schools. Early registration costs $35 for the 5K, $15 for the Kids Dash, or $90 for a family of four, plus card fees. Prices increase February 14.");
+    assert.deepEqual(applyVerifiedEventFacts(verified), verified);
+  }
+});
+
 test("Pacific Art League booking data replaces the extracted workshop details", () => {
   const card = {
     id: "inbound-a72afbe86208aa08", date: "2026-12-05", endTime: "8:00 PM",

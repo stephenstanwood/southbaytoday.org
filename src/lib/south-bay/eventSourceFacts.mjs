@@ -4290,6 +4290,10 @@ const CORRECTIONS = [
       cost: "paid",
       costNote: "Early registration: 5K $35; Kids Dash $15; family of four $90, plus card fees. Prices increase February 14.",
     },
+    copyReplacements: [[
+      /Registration (?:costs|prices are) \$35 for the 5K, \$15 for the Kids Dash, and \$90 for a family of 4(?:\. Prices increase|, and increase) on 2\/14\/2027\./,
+      "Early registration costs $35 for the 5K, $15 for the Kids Dash, or $90 for a family of four, plus card fees. Prices increase February 14.",
+    ]],
     appendAttendanceNote: "The Kids Dash is for children age 5 and younger.",
   },
   {

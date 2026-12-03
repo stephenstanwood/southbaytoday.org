@@ -77,6 +77,23 @@ test("CivicClerk selection publishes only concrete, current, non-cancelled event
   assert.equal(selected?.id, 3);
 });
 
+const losAltosCancellation = {
+  id: 2111, categoryName: "City Council", eventName: "City Council Regular Meeting",
+  eventDate: "2026-11-10T19:00:00Z", hasAgenda: true,
+  publishedFiles: [{
+    type: "Agenda", fileId: 11042, name: "Agenda Files 11-10-2026 City Council Regular Meeting Cancellation Notice",
+  }],
+};
+
+test("CivicClerk detects a cancellation filed as the meeting's agenda", () => {
+  const next = {
+    id: 3219, categoryName: "City Council", eventName: "City Council Regular Meeting",
+    eventDate: "2026-12-08T19:00:00Z",
+  };
+  assert.equal(pickCivicClerkMeeting([losAltosCancellation, next], "2026-11-10"), next);
+  assert.equal(pickCivicClerkMeeting([losAltosCancellation], "2026-11-10"), null);
+});
+
 test("each portal's start time normalizes to the city's own wall clock", () => {
   // Legistar (San José 2026-08-11) — the meeting the newsletter called "tonight".
   assert.equal(normalizeMeetingTime("1:30 PM"), "13:30");
@@ -626,6 +643,16 @@ test("Milpitas recovery keeps the two-substantive-item floor and refuses failed 
   const failed = stubMilpitasArchive(t, { fileStatus: 503 });
   assert.equal(await fetchCivicClerkPastMeeting(milpitasSource), null);
   assert.equal(failed.length, 2);
+});
+
+test("CivicClerk digest recovery skips a cancellation notice without downloading it", async (t) => {
+  const requested = stubMilpitasArchive(t, { events: [
+    { ...losAltosCancellation, eventDate: "2026-10-21T19:00:00Z" },
+    milpitasOctoberEvent,
+  ] });
+  const record = await fetchCivicClerkPastMeeting({ ...milpitasSource, maxCandidates: 1 });
+  assert.equal(record?.date, "2026-10-20");
+  assert.equal(requested.length, 2);
 });
 
 const saratogaFixtureRoot = new URL("./fixtures/saratoga-2026-10-03/", import.meta.url);

@@ -274,6 +274,15 @@ export function onlyConfirmedMeetings(meetings) {
   );
 }
 
+function isCancelledCivicClerkEvent(event) {
+  // Los Altos kept the regular title for its November 10, 2026 meeting and
+  // published a cancellation notice as the only agenda (event 2111).
+  const files = Array.isArray(event.publishedFiles) ? event.publishedFiles : [];
+  return /\b(?:cancel(?:led|ed)|postponed)\b/i.test(event.eventName || "")
+    || files.some((file) => file?.type === "Agenda"
+      && /\b(?:(?:cancell?ation|postponement) notice|notice of (?:cancell?ation|postponement))\b/i.test(file.name || ""));
+}
+
 /** Select the next concrete CivicClerk event in a bounded window. */
 export function pickCivicClerkMeeting(events, today, { maxDays = 60 } = {}) {
   if (!ISO_DATE.test(String(today || ""))) return null;
@@ -283,7 +292,7 @@ export function pickCivicClerkMeeting(events, today, { maxDays = 60 } = {}) {
 
   return (Array.isArray(events) ? events : [])
     .filter((event) => event?.categoryName === "City Council")
-    .filter((event) => !/cancel(?:led|ed)|postponed/i.test(String(event.eventName || "")))
+    .filter((event) => !isCancelledCivicClerkEvent(event))
     .filter((event) => {
       const date = String(event?.eventDate || "").slice(0, 10);
       return ISO_DATE.test(date) && date >= today && date <= endDate;
@@ -1267,7 +1276,7 @@ export async function fetchCivicClerkPastMeeting({
 
   const candidates = events
     .filter((event) => event?.hasAgenda && !event?.isDeleted)
-    .filter((event) => !/cancel(?:led|ed)|postponed/i.test(String(event.eventName || "")))
+    .filter((event) => !isCancelledCivicClerkEvent(event))
     // A closed session is not public business a resident can read about.
     .filter((event) => !isClosedSessionMeeting({ bodyName: event.eventName, description: event.eventDescription }))
     .map((event) => ({ event, date: String(event.eventDate ?? "").slice(0, 10) }))
