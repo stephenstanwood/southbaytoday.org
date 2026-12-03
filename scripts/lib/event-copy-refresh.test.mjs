@@ -333,6 +333,7 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 const interviewCoachingFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-02-interview-coaching.json", import.meta.url)));
 audits.push(interviewCoachingFixture);
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-02-dance-and-wellness.json", import.meta.url))));
+audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-03-study-space-and-concerts.json", import.meta.url))));
 
 test("interview coaching keeps the verified signup and document deadlines distinct", () => {
   const { events, sourceText, reviewed, source } = interviewCoachingFixture.cases[0];
@@ -529,6 +530,7 @@ test("SCU concert copy distinguishes the performances and removes the title echo
     ["Santa Clara Chorale Concert", "Santa Clara Chorale's December Concert, Night One", "The Santa Clara Chorale gives the first performance of its December concert."],
     ["Santa Clara Chorale Concert", "Santa Clara Chorale's December Concert Night Two", "The Santa Clara Chorale gives the second performance of its December concert."],
     ["Peninsula Women's Chorus Concert", "Peninsula Women's Chorus's December Concert", ""],
+    ["The Choral Project Concert", "The Choral Project's December Concert", ""],
   ];
   for (const [title, raw, description] of cases) {
     const event = { title, source: "Santa Clara University", description: polishDescription(raw) };

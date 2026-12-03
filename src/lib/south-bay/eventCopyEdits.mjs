@@ -4391,6 +4391,10 @@ const EDITS = {
       ],
       ["Study for finals in the Midtown Room at Mitchell Park Library, a teen study space for focus and recharging.", "Teens can use the Midtown Room at Mitchell Park Library to study for finals and take a break."],
       [
+        "Study for finals at Mitchell Park Library, where teens get extra space to focus and recharge, with snacks mentioned.",
+        "Mitchell Park Library has extra study space and snacks for teens preparing for finals.",
+      ],
+      [
         "Study for finals at Rinconada Library's extra teen study space, where the event description promises a place to focus and recharge.",
         "Study for finals in the teen study space at Rinconada Library.",
       ],
@@ -5419,6 +5423,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Hear musicians and sound artists, including Xina Xurner with Tzotzona and Christopher Richmond, at Cantor Arts Center, with doors at 6 and performances at 6:30.",
+        "Hear Xina Xurner with Tzotzona and Christopher Richmond at Cantor Arts Center. Doors open at 6 PM and performances start at 6:30 PM.",
+      ],
+      [
         "Hear students from Music 184A perform works from the Italian baroque in a Thursday evening recital at Toyon Hall.",
         "Hear Music 184A students perform Italian Baroque music at Toyon Hall on Thursday evening.",
       ],
@@ -5611,6 +5619,7 @@ const EDITS = {
       [/^Santa Clara Chorale's December Concert, Night One$/g, "The Santa Clara Chorale gives the first performance of its December concert."],
       [/^Santa Clara Chorale's December Concert Night Two$/g, "The Santa Clara Chorale gives the second performance of its December concert."],
       ["Peninsula Women's Chorus's December Concert", ""],
+      ["The Choral Project's December Concert", ""],
       [
         /^Hosted by the Department of Classics and Ancient Studies and the Department of Anthropology\.?$/g,
         "The Department of Classics and Ancient Studies and the Department of Anthropology host the showcase.",
@@ -5658,6 +5667,10 @@ const EDITS = {
       [
         "Hear iSing's holiday concert at Mission Santa Clara de Asís, a Saturday late-afternoon performance in the mission setting.",
         "Hear iSing's holiday concert at Mission Santa Clara de Asís late Saturday afternoon.",
+      ],
+      [
+        "Hear The Choral Project perform its December concert in the setting of Mission Santa Clara de Asís.",
+        "Hear The Choral Project's December concert at Mission Santa Clara de Asís.",
       ],
       SCU_MISSION_NAME_EDIT,
       [
