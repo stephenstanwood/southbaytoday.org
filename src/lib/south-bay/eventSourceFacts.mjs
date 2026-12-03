@@ -196,6 +196,28 @@ const CORRECTIONS = [
     facts: { cost: "free" },
     appendAttendanceNote: "The talk is in the Roble Gym Lounge. Stanford requests an RSVP through the event page.",
   },
+  // The Register button goes to the December 3 booking page. The separate
+  // event website link points to the November 5 session.
+  // https://thethirdplace.is/event/rgPHwqPV
+  {
+    date: "2026-12-03",
+    url: "https://events.stanford.edu/event/copy-of-lunchtime-curator-talk-california-current-art-and-histories-from-the-bay-area",
+    facts: { cost: "free" },
+    appendAttendanceNote: "Meet in the Freidenrich Family Gallery (room 221). RSVP using the Register button on Stanford's event page.",
+  },
+  // The organizer lists the room and provides Zoom details by email.
+  {
+    date: "2026-12-03",
+    url: "https://events.stanford.edu/event/geophysics-seminar-kirsty-tinto-from-mussels-to-mantle-predicting-the-impacts-of-21st-century-sea-level-change-in-greenland-communities",
+    appendAttendanceNote: "Meet in room 350/372. For Zoom details, use the contact listed under View stream information on Stanford's event page.",
+  },
+  // The host confirms public Zoom access and an ID requirement in person.
+  // https://cddrl.fsi.stanford.edu/events/ivetta-sergeeva-authoritarian-passport-how-states-discipline-emigrants
+  {
+    date: "2026-12-03",
+    url: "https://events.stanford.edu/event/ivetta-sergeeva-the-authoritarian-passport-how-states-discipline-emigrants-without-repressing-them",
+    appendAttendanceNote: "The public can join via Zoom using View stream information on Stanford's event page. In-person attendance requires a Stanford ID with room access.",
+  },
   // Campbell's city calendar supplies the full show name and fees; the
   // theatre's active Wix listing uses a short name and has no price offer.
   // https://www.campbellca.gov/m/calendar/event/detail/4056

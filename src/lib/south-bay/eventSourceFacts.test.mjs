@@ -44,6 +44,30 @@ test("December 3 Stanford talks preserve free admission and the organizer's sign
   }
 });
 
+test("the December 3 Stanford listings retain verified gallery and stream instructions", () => {
+  const event = (slug) => ({ date: "2026-12-03", url: "https://events.stanford.edu/event/" + slug });
+  const curator = event("copy-of-lunchtime-curator-talk-california-current-art-and-histories-from-the-bay-area");
+  const gallery = applyVerifiedEventFacts(curator);
+  assert.equal(gallery.cost, "free");
+  assert.equal(gallery.registration, undefined);
+  assert.match(gallery.attendanceNote, /Freidenrich Family Gallery \(room 221\).*Register button/);
+  assert.equal(applyVerifiedEventFacts({ ...curator, date: "2026-12-10" }).attendanceNote, undefined);
+  assert.deepEqual(applyVerifiedEventFacts(gallery), gallery);
+
+  const geology = event("geophysics-seminar-kirsty-tinto-from-mussels-to-mantle-predicting-the-impacts-of-21st-century-sea-level-change-in-greenland-communities");
+  const hybrid = applyVerifiedEventFacts({ ...geology, venue: "Mitchell Earth Sciences" });
+  assert.equal(hybrid.venue, "Mitchell Earth Sciences");
+  assert.match(hybrid.attendanceNote, /room 350\/372.*Zoom details.*View stream information/);
+  assert.deepEqual(applyVerifiedEventFacts(hybrid), hybrid);
+
+  const politics = event("ivetta-sergeeva-the-authoritarian-passport-how-states-discipline-emigrants-without-repressing-them");
+  const virtual = applyVerifiedEventFacts({ ...politics, virtual: true, venue: "Online", address: "" });
+  assert.equal(virtual.virtual, true);
+  assert.equal(virtual.address, "");
+  assert.match(virtual.attendanceNote, /public can join via Zoom.*Stanford ID with room access/);
+  assert.deepEqual(applyVerifiedEventFacts(virtual), virtual);
+});
+
 test("the dated December People and Sunami shows keep their verified music categories", () => {
   const rockfest = {
     date: "2026-12-05", title: "December People", category: "arts", cost: null,
