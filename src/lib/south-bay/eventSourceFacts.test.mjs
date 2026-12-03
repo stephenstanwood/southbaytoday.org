@@ -44,6 +44,42 @@ test("December 3 Stanford talks preserve free admission and the organizer's sign
   }
 });
 
+test("Pacific Art League booking data replaces the extracted workshop details", () => {
+  const card = {
+    id: "inbound-a72afbe86208aa08", date: "2026-12-05", endTime: "8:00 PM",
+    description: "Paint holiday decorations. The fee is $155 plus a $10 materials fee.",
+  };
+  const corrected = applyVerifiedEventFacts(card);
+  assert.equal(corrected.endTime, "9:00 PM");
+  assert.equal(corrected.cost, "paid");
+  assert.equal(corrected.costNote, "$185 tuition");
+  assert.equal(corrected.description, "Paint holiday decorations.");
+  assert.match(corrected.attendanceNote, /\$10 materials fee/);
+  assert.match(corrected.url, /eventtemplate=1564-/);
+  assert.ok(requiresAdvanceRegistration(corrected));
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+
+  const otherDate = { ...card, date: "2026-12-06" };
+  assert.deepEqual(applyVerifiedEventFacts(otherDate), otherDate);
+});
+
+test("the public calendar withholds unverified listings without hiding updated access", () => {
+  const choir = {
+    title: "LeGatos a Cappella at Los Gatos Magical Memories Holiday Program",
+    source: "City Newsletter", city: "los-gatos", date: "2026-12-12",
+    venue: null, time: "5:00 PM", endTime: "9:00 PM", url: "https://www.lgmusic.org/",
+  };
+  assert.equal(isEventPublishable(choir), false);
+  assert.equal(isEventPublishable({ ...choir, venue: "Old Town Los Gatos", time: "3:30 PM" }), true);
+
+  const gathering = {
+    title: "DAAAS x CCSRE Autumn Gathering 2026", date: "2026-12-03",
+    source: "Stanford Events", url: "https://events.stanford.edu/event/ccsre-student-winter-party",
+  };
+  assert.equal(isEventPublishable(gathering), false);
+  assert.equal(isEventPublishable({ ...gathering, sourceAudiences: ["Everyone"] }), true);
+});
+
 test("the December 3 Stanford listings retain verified gallery and stream instructions", () => {
   const event = (slug) => ({ date: "2026-12-03", url: "https://events.stanford.edu/event/" + slug });
   const curator = event("copy-of-lunchtime-curator-talk-california-current-art-and-histories-from-the-bay-area");
@@ -180,6 +216,18 @@ test("the Huddle's dated calendar corrects the ornament workshop on refresh and 
   assert.match(corrected.attendanceNote, /December 12.*RSVP.*December 11/);
   assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
 
+  const roundupCopy = {
+    ...original, id: "inbound-232642a627d12c61",
+    url: "https://go.levitate.ai/community-events?t=sample",
+  };
+  const correctedCopy = applyVerifiedEventFacts(roundupCopy);
+  assert.equal(correctedCopy.date, corrected.date);
+  assert.equal(correctedCopy.venue, corrected.venue);
+  assert.equal(correctedCopy.url, corrected.url);
+  assert.equal(deduplicateEventSlots([corrected, correctedCopy]).length, 1);
+
+  const otherWorkshop = { ...roundupCopy, title: "Different Ornament Workshop" };
+  assert.deepEqual(applyVerifiedEventFacts(otherWorkshop), otherWorkshop);
   const updated = { ...original, date: "2026-12-13" };
   assert.deepEqual(applyVerifiedEventFacts(updated), updated);
   const ledger = retireSlugs({ entries: [] }, [original], [corrected], "2026-12-01");

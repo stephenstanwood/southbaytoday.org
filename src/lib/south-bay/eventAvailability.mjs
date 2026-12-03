@@ -4,6 +4,43 @@
 
 export const EVENT_EDITORIAL_SUPPRESSIONS = Object.freeze([
   Object.freeze({
+    date: "2026-12-06",
+    title: /^Loose Florals in Watercolor Workshop$/i,
+    venue: /^Pacific Art League(?:,|$)/i,
+    matches: event => event.source === "City Newsletter" && !event.url,
+    reason: "The newsletter extraction supplies no booking link. Pacific Art League's public registration catalog does not list this December 6 workshop.",
+    source: "https://www.pacificartleague.org/classes",
+  }),
+  Object.freeze({
+    date: "2026-12-12",
+    title: /^Palo Alto Holiday Art Walk$/i,
+    venue: /^Downtown Palo Alto$/i,
+    matches: event => event.source === "City Newsletter"
+      && /^https:\/\/go\.levitate\.ai\/community-events\/?(?:[?#].*)?$/.test(event.url || ""),
+    reason: "The newsletter row links to a general events page. The organizer's public calendar does not confirm a December 12 art walk.",
+    source: "https://www.pacificartleague.org/community-events",
+  }),
+  Object.freeze({
+    date: "2026-12-12",
+    title: /^LeGatos a Cappella at Los Gatos Magical Memories Holiday Program$/i,
+    venue: /^$/,
+    matches: event => event.source === "City Newsletter" && event.city === "los-gatos"
+      && event.time === "5:00 PM" && event.endTime === "9:00 PM"
+      && /^https:\/\/www\.lgmusic\.org\/?(?:[?#].*)?$/.test(event.url || ""),
+    reason: "The district newsletter gives a window for the holiday program. The Chamber lists separate activity hours and gives no time or location for the choir.",
+    source: "https://www.losgatoschamber.com/magical-memories",
+  }),
+  Object.freeze({
+    date: "2026-12-03",
+    title: /^DAAAS x CCSRE Autumn Gathering 2026$/i,
+    venue: /.*/,
+    matches: event => event.source === "Stanford Events"
+      && event.url === "https://events.stanford.edu/event/ccsre-student-winter-party"
+      && !(event.sourceAudiences || []).some(audience => /^(?:General Public|Everyone)$/i.test(audience)),
+    reason: "Stanford's event page lists university audiences and members for this gathering.",
+    source: "https://events.stanford.edu/event/ccsre-student-winter-party",
+  }),
+  Object.freeze({
     date: "2026-12-05",
     title: /^LGHS Band (?:&|and) Color Guard at LGS Rec Holiday Parade$/i,
     venue: /.*/,

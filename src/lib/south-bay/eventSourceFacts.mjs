@@ -175,6 +175,58 @@ function gambleGardenAdmissionFacts(event, cost, costNote) {
 // Only the first matching correction applies. Extend an existing occurrence's
 // rule when revisiting it so newer metadata cannot mask its earlier copy repair.
 const CORRECTIONS = [
+  // Pacific Art League's dated booking panels provide the prices and signup.
+  // The holiday-card class runs until 9 PM in the organizer's schedule.
+  {
+    date: "2026-12-05",
+    id: "inbound-a72afbe86208aa08",
+    facts: {
+      url: "https://www.pacificartleague.org/class/?eventtemplate=1564-12-05-watercolor-holiday-card-decorations-workshop",
+      endTime: "9:00 PM", cost: "paid", costNote: "$185 tuition",
+      registration: REGISTRATION_REQUIRED,
+    },
+    copyReplacements: [[/\s*The fee is \$155 plus a \$10 materials fee\./i, ""]],
+    appendAttendanceNote: "Register through Pacific Art League. Its supply list also gives a $10 materials fee.",
+  },
+  {
+    date: "2026-12-10",
+    id: "inbound-6b055fb2e9d88589",
+    facts: {
+      url: "https://www.pacificartleague.org/class/?eventtemplate=1559-12-10-intro-to-portrait-painting-in-oil-workshop-photo-reference",
+      cost: "paid", costNote: "$180", registration: REGISTRATION_REQUIRED,
+    },
+  },
+  {
+    date: "2026-12-17",
+    id: "inbound-7c553f45a410a8cc",
+    facts: {
+      url: "https://www.pacificartleague.org/class/?eventtemplate=1575-12-17-charm-bracelet-workshop-ages-13",
+      cost: "paid", costNote: "$140", registration: REGISTRATION_REQUIRED,
+    },
+  },
+  // Stanford's calendar lists free admission, the auditorium and a signup
+  // form. The host also confirms the auditorium on its own event page.
+  // https://sccei.fsi.stanford.edu/events/logan-wright-broken-china-how-economic-miracle-shattered-and-what-it-means-world
+  {
+    date: "2026-12-03",
+    url: "https://events.stanford.edu/event/book-talk-with-logan-wright-broken-china-how-the-economic-miracle-shattered-and-what-it-means-for-the-world",
+    facts: { cost: "free" },
+    appendAttendanceNote: "Meet in Shultz Auditorium in the George P. Shultz Building. Stanford links a signup form on the event page.",
+  },
+  // Stanford's full description identifies parents as the audience.
+  {
+    date: "2026-12-03",
+    url: "https://events.stanford.edu/event/ready-set-go-preparing-for-tk-and-kindergarten-december-2026",
+    facts: {
+      audienceAge: "adult",
+      description: "An online workshop for parents of toddlers and preschoolers on how to help their children prepare for transitional kindergarten and kindergarten. Stanford welcomes anyone interested.",
+    },
+  },
+  {
+    date: "2026-12-03",
+    url: "https://events.stanford.edu/event/special-geophysics-seminar-freysteinn-sigmundsson-eruptions-and-rifting-of-reykjanes-peninsula-iceland-2021-2025-volcano-tectonic-interaction-and-crustal-deformation",
+    appendAttendanceNote: "Meet in room 350/372 in Mitchell Earth Sciences.",
+  },
   // Stanford's dated event pages explicitly label these talks free. Keep the
   // room and each organizer's signup wording from the event or booking page.
   // https://luma.com/pd3ig2ef
@@ -320,7 +372,9 @@ const CORRECTIONS = [
   {
     date: "2026-12-11",
     matches: event => event.source === "City Newsletter" && event.city === "mountain-view"
-      && /^https:\/\/(?:go\.levitate\.ai|(?:www\.)?pacificartleague\.org)\/community-events\/bookpage-ornament\/?(?:[?#]|$)/.test(event.url || ""),
+      && (/^https:\/\/(?:go\.levitate\.ai|(?:www\.)?pacificartleague\.org)\/community-events\/bookpage-ornament\/?(?:[?#]|$)/.test(event.url || "")
+        || (/^Book\s?page Ornament Workshop(?: at Google Visitor Center)?$/i.test(event.title || "")
+          && /^https:\/\/go\.levitate\.ai\/community-events\/?(?:[?#]|$)/.test(event.url || ""))),
     facts: {
       date: "2026-12-12", displayDate: "Sat, Dec 12",
       time: "12:00 PM", endTime: "2:00 PM",
