@@ -78,6 +78,41 @@ test('Los Gatos retrieves only permitted town page and PDF with an honest identi
   assert.equal(meeting.confirmation.provider, 'town-of-los-gatos-schedule');
 });
 
+test('Los Gatos checks the town notice for the next public special meeting', async () => {
+  const noticeUrl = 'https://www.losgatosca.gov/m/newsflash/home/detail/3046';
+  const announcement = '<title>Town Council Swearing-In and Reorganization Special Council Meeting</title>'
+    + '<div class="article-content redesign-text fr-view">'
+    + '<p>This Special Council Meeting will be on December 8, 2026 at 7:00 p.m. in Council Chambers at 110 E Main St.</p></div>';
+  const requests = [];
+  const read = (today, notice = announcement) => fetchLosGatosMeeting({
+    today,
+    fetchFn: async (url) => {
+      requests.push(url);
+      if (url === LOS_GATOS_MEETINGS_PAGE) return new Response(schedulePage);
+      if (url === scheduleUrl) return new Response('%PDF-1.7\nfixture');
+      assert.equal(url, noticeUrl);
+      return new Response(notice);
+    },
+    sleep: async ms => { requests.push(ms); },
+    pdfToText: async () => schedule,
+  });
+
+  const special = await read('2026-12-03');
+  assert.deepEqual(requests, [LOS_GATOS_MEETINGS_PAGE, 10_000, scheduleUrl, 10_000, noticeUrl]);
+  assert.equal(special.date, '2026-12-08');
+  assert.equal(special.startTime, '19:00');
+  assert.equal(special.location, 'Council Chambers, 110 E Main St');
+  assert.equal(special.bodyName, 'Town Council Special Meeting');
+  assert.equal(special.url, noticeUrl);
+  assert.equal(special.confirmation.sourceUrl, noticeUrl);
+
+  const cancelled = await read('2026-12-03', announcement.replace('<title>', '<title>Cancelled: '));
+  assert.equal(cancelled.date, '2026-12-15');
+  requests.length = 0;
+  assert.equal((await read('2026-12-09')).date, '2026-12-15');
+  assert.deepEqual(requests, [LOS_GATOS_MEETINGS_PAGE, 10_000, scheduleUrl]);
+});
+
 test('Los Gatos access, transport and parser failures never become a successful empty calendar', async () => {
   const options = { today: '2026-10-21', sleep: async () => {}, pdfToText: async () => schedule };
   await assert.rejects(fetchLosGatosMeeting({ ...options, fetchFn: async () => new Response('Forbidden', { status: 403 }) }), /HTTP 403/);

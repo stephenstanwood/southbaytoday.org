@@ -186,19 +186,19 @@
       }
     },
     "los-gatos": {
-      "date": "2026-12-15",
-      "displayDate": "Tue, Dec 15",
-      "startTime": null,
-      "bodyName": "Town Council",
-      "location": null,
+      "date": "2026-12-08",
+      "displayDate": "Tue, Dec 8",
+      "startTime": "19:00",
+      "bodyName": "Town Council Special Meeting",
+      "location": "Council Chambers, 110 E Main St",
       "closedSession": false,
-      "url": "https://www.losgatosca.gov/3044/Town-Council-Public-Meetings-Information",
+      "url": "https://www.losgatosca.gov/m/newsflash/home/detail/3046",
       "agendaItems": [],
       "confirmation": {
         "status": "confirmed",
-        "provider": "town-of-los-gatos-schedule",
-        "observedDate": "2026-12-15",
-        "sourceUrl": "https://www.losgatosca.gov/DocumentCenter/View/16888/Town-Council-Meeting-Schedule-"
+        "provider": "town-of-los-gatos-notice",
+        "observedDate": "2026-12-08",
+        "sourceUrl": "https://www.losgatosca.gov/m/newsflash/home/detail/3046"
       }
     }
   },
@@ -244,7 +244,7 @@
       "status": "ok"
     },
     "los-gatos": {
-      "provider": "Town of Los Gatos schedule",
+      "provider": "Town of Los Gatos",
       "status": "ok"
     }
   }

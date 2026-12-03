@@ -1,9 +1,15 @@
 import { setTimeout as delay } from 'node:timers/promises';
-import { confirmMeeting, pdfTextLines, ptDateISO } from './civic-meetings.mjs';
+import { confirmMeeting, normalizeMeetingTime, pdfTextLines, ptDateISO } from './civic-meetings.mjs';
+import { stripHtml } from './event-html.mjs';
 
 export const LOS_GATOS_MEETINGS_PAGE = 'https://www.losgatosca.gov/3044/Town-Council-Public-Meetings-Information';
-export const LOS_GATOS_PROVIDER = 'Town of Los Gatos schedule';
+export const LOS_GATOS_PROVIDER = 'Town of Los Gatos';
 const UA = 'SouthBaySignal/1.0 (stanwood.dev; public civic data aggregator)';
+const REORGANIZATION_NOTICE = {
+  posted: '2026-11-20',
+  date: '2026-12-08',
+  url: 'https://www.losgatosca.gov/m/newsflash/home/detail/3046',
+};
 const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june',
   'july', 'august', 'september', 'october', 'november', 'december'];
 const ROW = new RegExp(`^\\s*\\*?\\s*(${MONTHS.join('|')})\\s+(\\d{1,2}),?\\s+(\\d{4})\\s+Regular\\s+Council\\s+Meeting(?:\\s+(CANCELLED|CANCELED))?\\s*$`, 'i');
@@ -58,6 +64,14 @@ export function nextLosGatosScheduleDate(text, { today = ptDateISO(), maxDays = 
     ? next.date : null;
 }
 
+function reorganizationStartTime(html) {
+  const title = stripHtml(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]);
+  const text = stripHtml(html.match(/<div class="article-content\b[^"]*"[^>]*>([\s\S]*?)<\/div>/i)?.[1]);
+  if (/\b(?:cancell?ed|cancell?ation|postponed)\b/i.test(`${title} ${text}`)) return null;
+  const time = text.match(/\bThis Special Council Meeting will be on December 8, 2026 at (\d{1,2}:\d{2}\s*[ap]\.?\s*m\.?) in Council Chambers at 110 E\.? Main St\b/i)?.[1];
+  return normalizeMeetingTime(time);
+}
+
 export async function fetchLosGatosMeeting({ fetchFn = globalThis.fetch, today = ptDateISO(),
   pdfToText = pdfTextLines, sleep = delay } = {}) {
   // MuniCode's acquisition path is restricted. The town independently publishes
@@ -70,7 +84,7 @@ export async function fetchLosGatosMeeting({ fetchFn = globalThis.fetch, today =
       redirect: 'error',
       signal: AbortSignal.timeout(30_000),
     });
-    if (!response.ok) throw Error(`Los Gatos schedule HTTP ${response.status}: ${url}`);
+    if (!response.ok) throw Error(`Los Gatos meeting source HTTP ${response.status}: ${url}`);
     return response;
   };
   const page = await get(LOS_GATOS_MEETINGS_PAGE);
@@ -81,20 +95,38 @@ export async function fetchLosGatosMeeting({ fetchFn = globalThis.fetch, today =
   if (new TextDecoder().decode(bytes.subarray(0, 5)) !== '%PDF-') {
     throw Error('Los Gatos meeting schedule response is not a PDF');
   }
-  const date = nextLosGatosScheduleDate(await pdfToText(bytes), { today });
+  const regularDate = nextLosGatosScheduleDate(await pdfToText(bytes), { today });
+  // The annual PDF covers regular meetings. Check the town's dated special
+  // meeting notice while its announced slot could be the next public meeting.
+  let specialTime = null;
+  if (today >= REORGANIZATION_NOTICE.posted && today <= REORGANIZATION_NOTICE.date
+      && (!regularDate || REORGANIZATION_NOTICE.date <= regularDate)) {
+    await sleep(10_000);
+    try {
+      const notice = await get(REORGANIZATION_NOTICE.url);
+      specialTime = reorganizationStartTime(await notice.text());
+    } catch (error) {
+      console.warn(`Los Gatos special meeting notice unavailable: ${error.message}`);
+    }
+  }
+
+  const date = specialTime ? REORGANIZATION_NOTICE.date : regularDate;
   if (!date) return null;
   return confirmMeeting({
     date,
     displayDate: new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US', {
       weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC',
     }),
-    // The schedule confirms the date, but supplies neither a per-meeting time
-    // nor an agenda. Do not borrow a recurring time or claim agenda retrieval.
-    startTime: null,
-    bodyName: 'Town Council',
-    location: null,
+    // The annual schedule supplies a date. The notice supplies this special
+    // meeting's time and venue. Neither includes an agenda preview.
+    startTime: specialTime,
+    bodyName: specialTime ? 'Town Council Special Meeting' : 'Town Council',
+    location: specialTime ? 'Council Chambers, 110 E Main St' : null,
     closedSession: false,
-    url: LOS_GATOS_MEETINGS_PAGE,
+    url: specialTime ? REORGANIZATION_NOTICE.url : LOS_GATOS_MEETINGS_PAGE,
     agendaItems: [],
-  }, { provider: 'town-of-los-gatos-schedule', sourceUrl, observedDate: date });
+  }, {
+    provider: specialTime ? 'town-of-los-gatos-notice' : 'town-of-los-gatos-schedule',
+    sourceUrl: specialTime ? REORGANIZATION_NOTICE.url : sourceUrl,
+  });
 }
