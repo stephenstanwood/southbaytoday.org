@@ -1,10 +1,23 @@
 {
-  "generatedAt": "2026-12-01T04:19:45.060Z",
+  "generatedAt": "2026-12-03T04:20:35.338Z",
   "cities": [
     "San Jose"
   ],
   "windowDays": 60,
   "items": [
+    {
+      "id": "2026-149399-CI",
+      "city": "san-jose",
+      "address": "4126 Monterey Rd",
+      "name": "Los Lagos Mexican Restaurant",
+      "description": "(Bepm 100%) Restaurant Ti",
+      "workType": "Tenant Improvement",
+      "subtype": "Restaurant",
+      "signal": "opening",
+      "label": "New Buildout",
+      "valuation": 200000,
+      "date": "2026-11-30"
+    },
     {
       "id": "2026-148468-CI",
       "city": "san-jose",
@@ -45,6 +58,32 @@
       "date": "2026-11-24"
     },
     {
+      "id": "2026-149646-CI",
+      "city": "san-jose",
+      "address": "4114 Monterey Rd",
+      "name": "Loiloi BBQ",
+      "description": "(Bepm100%) Loiloi Bbq Ti",
+      "workType": "Tenant Improvement",
+      "subtype": "Restaurant",
+      "signal": "opening",
+      "label": "Renovation",
+      "valuation": 54672,
+      "date": "2026-11-30"
+    },
+    {
+      "id": "2026-147981-CI",
+      "city": "san-jose",
+      "address": "32 S 3rd St",
+      "name": "Nexus Bar & Grill Llc",
+      "description": "(Bemp100%) Srp Nexus Bar & Grill Llc",
+      "workType": "Tenant Improvement",
+      "subtype": "Restaurant",
+      "signal": "opening",
+      "label": "Renovation",
+      "valuation": 40000,
+      "date": "2026-11-30"
+    },
+    {
       "id": "2026-141991-CI",
       "city": "san-jose",
       "address": "4400 Stevens Creek Bl",
@@ -56,6 +95,19 @@
       "label": "New Signage",
       "valuation": 34000,
       "date": "2026-11-04"
+    },
+    {
+      "id": "2026-147670-CI",
+      "city": "san-jose",
+      "address": "5130 Cherry Av",
+      "name": "Mike's Red Tacos",
+      "description": "Mike'S Red Tacos (E 100%) Illuminated Signs",
+      "workType": "Tenant Improvement",
+      "subtype": "Restaurant",
+      "signal": "opening",
+      "label": "New Signage",
+      "valuation": 0,
+      "date": "2026-11-30"
     }
   ]
 }
