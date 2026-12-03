@@ -5288,6 +5288,10 @@ const EDITS = {
         "Walk through California Current at the Cantor Arts Center, an exhibit of Bay Area art and histories asking how communities stay rooted amid change.",
         "California Current brings together Bay Area art and history at the Cantor Arts Center to explore how communities stay rooted amid change.",
       ],
+      [
+        "Tour California Current: Art and Histories from the Bay Area with Assistant Curator of Photography and New Media Maggie Dethloff.",
+        "Tour California Current: Art and Histories from the Bay Area with Maggie Dethloff, assistant curator of photography and new media.",
+      ],
       ["in Korean Minjung People's Art, at Lathrop Library.", "in the Korean Minjung (people's) art movement, at Lathrop Library."],
       [
         'Tour Cantor Arts Center\'s galleries on a guided "A Closer Look" walk that points out new details and connections in the art.',
@@ -5547,6 +5551,12 @@ export function polishReviewedEventCopy(event) {
         next[field] = next[field].replaceAll(before, after);
       }
     }
+  }
+  // The verified attendance note points readers to the Register button.
+  if (next.source === "Stanford Events"
+      && next.attendanceNote?.includes("RSVP using the Register button on Stanford's event page.")
+      && next.description === "Join Maggie Dethloff, Assistant Curator of Photography and New Media, on this special tour of California Current: Art and Histories from the Bay Area. RSVP here.") {
+    next.description = "Tour California Current: Art and Histories from the Bay Area with Maggie Dethloff, assistant curator of photography and new media.";
   }
   // The campus calendar uses this same preview for several Candlelight programs.
   if (next.source === "SJSU Events" && next.title === "Candlelight - Christmas Carols on Strings"

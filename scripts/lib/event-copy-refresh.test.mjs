@@ -326,6 +326,24 @@ audits.push(printingAndGamesFixture);
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-02-post-refresh.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-02-concert-and-talks.json", import.meta.url))));
 
+test("Stanford curator tour keeps the verified RSVP directions on refresh", () => {
+  const fixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-02-stanford-curator-tour.json", import.meta.url)));
+  const { attendanceNote, ...source } = fixture.event;
+  const refreshed = { ...source, cost: null, description: polishDescription(source.description) };
+  const withFacts = applyVerifiedEventFacts(refreshed);
+  assert.deepEqual(withFacts, fixture.event);
+
+  const reviewed = { ...withFacts, description: fixture.reviewed, blurb: fixture.reviewed };
+  assert.deepEqual(polishReviewedEventCopy(withFacts), reviewed);
+  assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
+  assert.equal(polishReviewedEventCopy(refreshed).description, refreshed.description);
+
+  const expanded = { ...withFacts, description: "The tour includes a conversation in the gallery. " + withFacts.description };
+  assert.equal(polishReviewedEventCopy(expanded).description, expanded.description);
+  const otherSource = { ...withFacts, source: "Different publisher" };
+  assert.deepEqual(polishReviewedEventCopy(otherSource), otherSource);
+});
+
 test("Spanish game zone copy preserves a revised age range and other publishers", () => {
   const row = printingAndGamesFixture.cases.find(({ events }) => events[0].title === "Friday Family Game Zone");
   const event = { source: row.source, description: row.refreshed };
