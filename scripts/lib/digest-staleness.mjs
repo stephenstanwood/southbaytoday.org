@@ -45,12 +45,14 @@ export function daysBetween(fromIso, toIso) {
  * @param {Array}    opts.cities   `[{ city, cityName }]` — the configured set
  * @param {object}   opts.digests  the digests.json object about to be written
  * @param {string}   opts.today    Pacific ISO date the run considers "now"
+ * @param {object}   opts.confirmedCouncilDates latest past and next public meeting from the official calendar
  * @returns {{ alerts: Array, ok: boolean }} alerts are ordered worst-first
  */
 export function auditDigestFreshness({
   cities = [],
   digests = {},
   today,
+  confirmedCouncilDates = {},
   maxAgeDays = MAX_DIGEST_AGE_DAYS,
   maxCarryForwardRuns = MAX_CARRY_FORWARD_RUNS,
 } = {}) {
@@ -83,7 +85,11 @@ export function auditDigestFreshness({
       continue;
     }
 
-    if (ageDays > maxAgeDays) {
+    const calendar = confirmedCouncilDates[config.city];
+    const awaitsNextMeeting = !digest.carriedForward
+      && calendar?.latestCouncilDate === digest.meetingDateIso
+      && daysBetween(today, calendar.nextCouncilDate) > 0;
+    if (ageDays > maxAgeDays && !awaitsNextMeeting) {
       alerts.push({
         city: config.city,
         cityName,

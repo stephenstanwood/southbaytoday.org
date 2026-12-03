@@ -652,6 +652,18 @@ test("CivicClerk digest recovery skips a cancellation notice without downloading
   ] });
   const record = await fetchCivicClerkPastMeeting({ ...milpitasSource, maxCandidates: 1 });
   assert.equal(record?.date, "2026-10-20");
+  assert.equal(record.latestCouncilDate, record.date, "a cancelled sitting does not advance the calendar");
+  assert.equal(requested.length, 2);
+});
+
+test("CivicClerk keeps a newer public sitting visible even before its agenda is posted", async (t) => {
+  const requested = stubMilpitasArchive(t, { events: [
+    { ...milpitasOctoberEvent, id: 9999, eventDate: "2026-10-21T19:00:00Z", hasAgenda: false, publishedFiles: [] },
+    milpitasOctoberEvent,
+  ] });
+  const record = await fetchCivicClerkPastMeeting(milpitasSource);
+  assert.equal(record?.date, "2026-10-20");
+  assert.equal(record.latestCouncilDate, "2026-10-21");
   assert.equal(requested.length, 2);
 });
 

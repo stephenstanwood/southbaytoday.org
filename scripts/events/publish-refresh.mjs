@@ -3,9 +3,11 @@
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { isDeepStrictEqual } from "node:util";
 
 import { DEFAULT_REPO_ROOT, pushGeneratedDataCheckout } from "../newsletter/scheduled-preflight.mjs";
 import { inspectEventRefreshOutput } from "./event-refresh-health.mjs";
+import { polishReviewedEventCopy } from "../../src/lib/south-bay/eventCopyEdits.mjs";
 
 // The workflow has already committed its generated data. The publisher preserves
 // remote commits and their side of a generated conflict, then rechecks health
@@ -22,9 +24,18 @@ export function publishEventRefresh({
   let overlappingHead;
 
   function inspect(output) {
-    return inspectEventRefreshOutput({
-      data: JSON.parse(output), maxAgeHours: 1, snapshotMaxAgeHours, requiredSnapshotNames,
+    const data = JSON.parse(output);
+    const health = inspectEventRefreshOutput({
+      data, maxAgeHours: 1, snapshotMaxAgeHours, requiredSnapshotNames,
     });
+    if (!health.ok) return health;
+
+    // Check the actual candidate after Git reconciliation, when the generator
+    // has finished and a competing publication can no longer slip through.
+    const unrevised = data.events.find((event) => !isDeepStrictEqual(event, polishReviewedEventCopy(event)));
+    return unrevised
+      ? { ...health, ok: false, problems: ["reviewed display copy regressed for " + (unrevised.id || unrevised.title)] }
+      : health;
   }
 
   function publish() {

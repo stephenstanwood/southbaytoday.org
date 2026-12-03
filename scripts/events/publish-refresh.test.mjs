@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 
 import { MINI_REQUIRED_SNAPSHOT_NAMES, REQUIRED_SOURCE_IDS } from "./event-refresh-health.mjs";
 import { publishEventRefresh } from "./publish-refresh.mjs";
+import { polishReviewedEventCopy } from "../../src/lib/south-bay/eventCopyEdits.mjs";
 
 const OUTPUT = "src/data/south-bay/upcoming-events.json";
 const SNAPSHOT = "src/data/south-bay/playwright-events.json";
@@ -233,6 +234,28 @@ test("overlapping event output takes the healthy remote correction", (t) => {
   const result = publishEventRefresh({ repoRoot: checkout, log() {} });
   assert.equal(result.pushed, true);
   assert.equal(JSON.parse(git(remote, "show", `main:${OUTPUT}`)).events[0].id, "editorial-correction");
+});
+
+test("a fresh refresh cannot publish the old cached iSing blurb", (t) => {
+  const { remote, checkout } = setup(t);
+  const prior = git(remote, "rev-parse", "main");
+  const event = {
+    id: "scu-1f18f9ebffe82f96",
+    title: "iSing's Holiday Concert",
+    source: "Santa Clara University",
+    blurb: "Hear iSing's holiday concert at Mission Santa Clara de Asís, a Saturday late-afternoon performance in the mission setting.",
+  };
+  const data = { ...output(event.id), events: [event] };
+  put(checkout, OUTPUT, data);
+  commit(checkout, "event refresh with older cached copy");
+  assert.throws(() => publishEventRefresh({ repoRoot: checkout, log() {} }), /reviewed display copy regressed for scu-1f18f9ebffe82f96/);
+  assert.equal(git(remote, "rev-parse", "main"), prior);
+
+  const reviewed = polishReviewedEventCopy(event);
+  put(checkout, OUTPUT, { ...data, events: [reviewed] });
+  commit(checkout, "apply reviewed event copy");
+  assert.equal(publishEventRefresh({ repoRoot: checkout, log() {} }).pushed, true);
+  assert.deepEqual(JSON.parse(git(remote, "show", "main:" + OUTPUT)).events, [reviewed]);
 });
 
 test("an already-published no-op still verifies output health", (t) => {

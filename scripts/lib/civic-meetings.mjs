@@ -1274,13 +1274,16 @@ export async function fetchCivicClerkPastMeeting({
   if (!res.ok) throw new Error(`CivicClerk HTTP ${res.status}`);
   const events = (await res.json())?.value ?? [];
 
-  const candidates = events
-    .filter((event) => event?.hasAgenda && !event?.isDeleted)
-    .filter((event) => !isCancelledCivicClerkEvent(event))
+  const meetings = events
+    .filter((event) => event && !event.isDeleted && !isCancelledCivicClerkEvent(event))
     // A closed session is not public business a resident can read about.
     .filter((event) => !isClosedSessionMeeting({ bodyName: event.eventName, description: event.eventDescription }))
     .map((event) => ({ event, date: String(event.eventDate ?? "").slice(0, 10) }))
-    .filter(({ date }) => /^\d{4}-\d{2}-\d{2}$/.test(date) && date <= today);
+    .filter(({ date }) => ISO_DATE.test(date) && date <= today);
+  // An event without an agenda still counts. An older readable agenda cannot
+  // justify suppressing an alert about a later meeting with missing records.
+  const latestCouncilDate = meetings.reduce((latest, { date }) => date > latest ? date : latest, "");
+  const candidates = meetings.filter(({ event }) => event.hasAgenda);
 
   for (const { event, date } of candidates.slice(0, maxCandidates)) {
     const agenda = (event.publishedFiles ?? []).find((f) => f?.type === "Agenda" && f?.fileId);
@@ -1306,7 +1309,7 @@ export async function fetchCivicClerkPastMeeting({
       source: "civicclerk-direct",
       sourceUrl: `https://${apiHost.replace(/\.api\./, ".portal.")}/event/${event.id}/files`,
     });
-    if (record) return record;
+    if (record) return { ...record, latestCouncilDate };
   }
   return null;
 }

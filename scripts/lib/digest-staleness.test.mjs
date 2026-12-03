@@ -71,6 +71,28 @@ test("a source that stopped advancing is caught even when the run succeeded", ()
   assert.match(alerts[0].detail, /source is not advancing/);
 });
 
+test("a verified council break suppresses only the age alert until the next meeting date", () => {
+  const city = "los-altos";
+  const meetingDateIso = "2026-10-27";
+  const options = {
+    cities: [{ city, cityName: "Los Altos" }],
+    digests: { [city]: digest({ city, meetingDateIso }) },
+    today: "2026-12-03",
+    confirmedCouncilDates: {
+      [city]: { latestCouncilDate: meetingDateIso, nextCouncilDate: "2026-12-08" },
+    },
+  };
+  assert.equal(auditDigestFreshness(options).ok, true);
+  assert.equal(auditDigestFreshness({ ...options, today: "2026-12-08" }).alerts[0].kind, "stale");
+  assert.equal(auditDigestFreshness({ ...options, confirmedCouncilDates: {} }).alerts[0].kind, "stale");
+
+  const newer = { [city]: { ...options.confirmedCouncilDates[city], latestCouncilDate: "2026-11-24" } };
+  assert.equal(auditDigestFreshness({ ...options, confirmedCouncilDates: newer }).alerts[0].kind, "stale");
+
+  const failed = { [city]: digest({ city, meetingDateIso, carriedForward: true, carryForwardReason: "summarize-failed" }) };
+  assert.match(auditDigestFreshness({ ...options, digests: failed }).alerts[0].detail, /carried forward/);
+});
+
 test("a stale carried-forward digest names the carry-forward reason", () => {
   const { alerts } = auditDigestFreshness({
     cities: CITIES,

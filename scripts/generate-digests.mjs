@@ -36,6 +36,7 @@ import {
   fetchEscribePastMeeting,
   fetchLegistarPastMeeting,
   fetchPrimeGovPastMeeting,
+  isConfirmedMeeting,
   legistarMeetingUrl,
   normalizeMeetingTime,
   ptDateISO,
@@ -215,7 +216,7 @@ function pastMeetingFallback(config) {
     return { provider: "eScribe", fetch: () => fetchEscribePastMeeting(config.escribe) };
   }
   if (config.civicclerk) {
-    return { provider: "CivicClerk", fetch: () => fetchCivicClerkPastMeeting(config.civicclerk) };
+    return { provider: "CivicClerk", fetch: (today) => fetchCivicClerkPastMeeting({ ...config.civicclerk, today }) };
   }
   if (config.civicengage) {
     return { provider: "CivicEngage", fetch: () => fetchCivicEngagePastMeeting(config.civicengage) };
@@ -468,6 +469,7 @@ async function main() {
   const staleIso = STALE_CUTOFF.toISOString().split("T")[0];
 
   const digests = {};
+  const confirmedCouncilDates = {};
 
   // Reuse the previous run's digest for a city that comes up empty this run,
   // as long as it isn't itself past the 9-month floor — don't perpetuate
@@ -542,6 +544,16 @@ async function main() {
       process.stdout.write(`  ↻ ${config.cityName}: Stoa ${reason} (${stoaDateLabel}), trying ${fallbackSource.provider}...`);
       try {
         const fallback = await fallbackSource.fetch(calendarHasNewerCouncil ? calendar.date : today);
+        if (fallback?.latestCouncilDate && fallbackSource.provider === "CivicClerk"
+          && isConfirmedMeeting(calendar) && calendar.confirmation.provider === "civicclerk"
+          && calendar.closedSession === false && calendar.date > today) {
+          confirmedCouncilDates[config.city] = {
+            latestCouncilDate: fallback.latestCouncilDate,
+            nextCouncilDate: calendar.date,
+          };
+          console.log("  CivicClerk calendar confirms " + config.cityName + " latest " +
+            fallback.latestCouncilDate + ", next " + calendar.date);
+        }
         if (fallback && (!meeting || fallback.date > meeting.date)) {
           meeting = fallback;
           directLegistarEventId = fallback.legistarEventId;
@@ -727,7 +739,7 @@ async function main() {
   // Preserve existing file if no digests were generated (e.g. API credits exhausted)
   if (Object.keys(digests).length === 0) {
     console.warn("\n⚠️  No digests generated — preserving existing digests.json");
-    await reportFreshness(previousDigests, today, "no digests generated this run");
+    await reportFreshness(previousDigests, today, {}, "no digests generated this run");
     return;
   }
 
@@ -748,7 +760,7 @@ async function main() {
   writeFileAtomic(OUT_PATH, JSON.stringify(digests, null, 2) + "\n");
   console.log(`\nDone — ${Object.keys(digests).length} digests written to ${OUT_PATH}`);
 
-  await reportFreshness(digests, today);
+  await reportFreshness(digests, today, confirmedCouncilDates);
 }
 
 // The carry-forward above is deliberately soft, which is why nobody noticed it
@@ -756,10 +768,10 @@ async function main() {
 // cities are publishing something a resident would call current — and DM #tasks
 // when one isn't. See lib/digest-staleness.mjs for why the published meeting
 // date, not the carry-forward streak, is the signal that actually tracks this.
-async function reportFreshness(digests, today, context = "") {
-  const { alerts, ok } = auditDigestFreshness({ cities: CITIES, digests, today });
+async function reportFreshness(digests, today, confirmedCouncilDates, context = "") {
+  const { alerts, ok } = auditDigestFreshness({ cities: CITIES, digests, today, confirmedCouncilDates });
   if (ok) {
-    console.log(`✅ freshness: all ${CITIES.length} cities within ${MAX_DIGEST_AGE_DAYS} days`);
+    console.log("✅ freshness: no stale or stuck digests across " + CITIES.length + " cities");
     return;
   }
 
