@@ -1808,6 +1808,23 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   // CRV, Nov 30) lists offices in Boston, New York, and Tel Aviv; Sierra's
   // Series F is San Francisco; Archimedes Vascular's Nov 30 Series B datelines
   // Irvine; Bayesline (New York) and Velotric (Carson) are outside.
+  // Discovery Loop confirmed the $1.2B close on Dec 2. Its August launch
+  // named the investors without announcing an amount, so count one round.
+  // Radical Ventures identifies Palo Alto as the company's in-person base.
+  // https://radical.vc/articles/our-investment-in-discovery-loop/
+  {
+    id: "discovery-loop-seed",
+    name: "Discovery Loop",
+    city: "Palo Alto",
+    category: "ai",
+    round: "Seed",
+    amount: "$1.2B",
+    date: "2026-12-02",
+    tagline:
+      "Palo Alto’s Discovery Loop raised $1.2B to build AI tools that run and analyze research experiments. Radical Ventures and Khosla Ventures led the seed round. The company says it grew from four founders in August to 43 people by December.",
+    color: "#4f46e5",
+    url: "https://www.discoveryloop.com/blog/our-seed-round/",
+  },
   // Note on the Nov 23-26 2026 sweep: Avicena is the one in-coverage round.
   // Marlowe disclosed $277M in total seed funding on Nov 23. GeekWire's
   // interview with the founders places it in Bellevue and Redwood City.
