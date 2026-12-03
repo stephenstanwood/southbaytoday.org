@@ -3188,6 +3188,10 @@ const EDITS = {
         /^([A-Z][a-z]+ \d{1,2}), (\d{4})\. Join us for a joyful Hanukkah Celebration at Santana Row on (\w+), \1(?:st|nd|rd|th) from (\d{1,2}(?::\d{2})? [AP]M)\s*[-–]\s*(\d{1,2}(?::\d{2})? [AP]M) in Park Valencia \(in front of Maggiano's\)\./g,
         "Celebrate Hanukkah at Santana Row on $3, $1, $2, from $4 to $5 in Park Valencia, in front of Maggiano's.",
       ],
+      [
+        "Enjoy a festive evening featuring a menorah lighting, live music, and family-friendly activities that bring the spirit of the season to life. Come together for light, laughter, and community!",
+        "The celebration includes a menorah lighting, live music, and activities for families.",
+      ],
       [/^([A-Z][a-z]+ \d{1,2}, \d{4}) (?=The Light the World Giving Machines\b)/g, "$1. "],
       [/(Dates: [A-Z][a-z]+ \d{1,2} [–-] [A-Z][a-z]+ \d{1,2})\s*Location:\s*/g, "$1. Location: "],
       [/(San Jose, CA)\s*(?=Join us for the kickoff\b)/g, "$1. "],
