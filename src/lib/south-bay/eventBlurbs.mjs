@@ -39,18 +39,18 @@ const MAX_TOKENS = 3000;
 // Persistent cache
 // ---------------------------------------------------------------------------
 
-function loadCache() {
-  if (!existsSync(CACHE_PATH)) return { byKey: {}, generatedAt: null };
+function loadCache(cachePath = CACHE_PATH) {
+  if (!existsSync(cachePath)) return { byKey: {}, generatedAt: null };
   try {
-    return JSON.parse(readFileSync(CACHE_PATH, "utf8"));
+    return JSON.parse(readFileSync(cachePath, "utf8"));
   } catch {
     return { byKey: {}, generatedAt: null };
   }
 }
 
-function saveCache(cache) {
+function saveCache(cache, cachePath = CACHE_PATH) {
   cache.generatedAt = new Date().toISOString();
-  writeFileAtomic(CACHE_PATH, JSON.stringify(cache, null, 2) + "\n");
+  writeFileAtomic(cachePath, JSON.stringify(cache, null, 2) + "\n");
 }
 
 function norm(s) {
@@ -661,6 +661,16 @@ export function sweepDayOfWeekConflicts(cache, events) {
     delete cache.byKey[key];
     dropped++;
   }
+  return dropped;
+}
+
+/** Persist timing corrections against the final feed, including cache-only refreshes. */
+export function sweepPublishedEventBlurbCache(events, cachePath = CACHE_PATH) {
+  const cache = loadCache(cachePath);
+  const dropped = sweepTimeOfDayConflicts(cache, events)
+    + sweepSequencePositionClaims(cache, events)
+    + sweepDayOfWeekConflicts(cache, events);
+  if (dropped) saveCache(cache, cachePath);
   return dropped;
 }
 

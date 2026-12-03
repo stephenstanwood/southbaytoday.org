@@ -12335,7 +12335,7 @@ async function main() {
   // stable "what to do here" sentence. Cache is persistent (keyed by URL), so
   // reruns only spend tokens on new/changed events. Behind RESOLVE_EVENT_BLURBS=1
   // so local dev doesn't pay unless explicitly asked.
-  const { resolveEventBlurbs } = await import("../src/lib/south-bay/eventBlurbs.mjs");
+  const { resolveEventBlurbs, sweepPublishedEventBlurbCache } = await import("../src/lib/south-bay/eventBlurbs.mjs");
   console.log("\n📝 Resolving event blurbs (cache → Sonnet batch)...");
   const blurbStats = await resolveEventBlurbs(collapsedEvents);
   console.log(`   preexisting:   ${blurbStats.preexisting}`);
@@ -12482,6 +12482,10 @@ async function main() {
     console.warn(`⚠️  retired-slug ledger failed (non-fatal): ${err.message}`);
   }
 
+  const invalidCachedBlurbs = sweepPublishedEventBlurbCache(output.events);
+  if (invalidCachedBlurbs) {
+    console.log(`Removed ${invalidCachedBlurbs} cached blurbs with timing claims contradicted by the event feed`);
+  }
   writeFileAtomic(OUT_PATH, JSON.stringify(output, null, 2) + "\n");
   const removedHighlights = refreshBriefingAvailability(
     join(__dirname, "..", "src", "data", "south-bay", "city-briefings.json"),
