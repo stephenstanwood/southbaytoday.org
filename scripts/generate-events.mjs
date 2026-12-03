@@ -4652,7 +4652,7 @@ async function fetchStanfordEvents() {
       // reject an explicit campus-only audience; a separately stated public
       // Zoom option remains attendable online even when experience is hybrid.
       const restriction = stripHtml(ev.custom_fields?.restricted_to || "").trim();
-      if (/^Stanford students,\s*faculty,?\s+(?:and|&)\s+staff\.?$/i.test(restriction)) return null;
+      if (/^Stanford (?:Community|students,\s*faculty,?\s+(?:and|&)\s+staff)\.?$/i.test(restriction)) return null;
       // The Surgery calendar marks its November 24 Grand Rounds as restricted
       // to the department, even though the hybrid row has no audience tags.
       if (/^Department of Surgery\.?$/i.test(restriction)) return null;

@@ -152,6 +152,14 @@ const HISTORY_PARK_HOLIDAY_TEA_FACTS = {
   image: "https://www.sanjose.org/sites/default/files/styles/listing_detail_image/public/holiday-tea-square_7E07C13C-0D75-325C-4D57FD8380D1522C_7e083ab9-c961-5569-dc44c85a623d74a0.png.webp?itok=FJz4l4tn",
 };
 
+const LOS_GATOS_HIGH_SCHOOL_CALENDAR = "https://www.lghs.net/about-us/upcoming-events-calendar";
+const MCAFEE_CONCERT_VENUE = {
+  venue: "McAfee Performing Arts and Lecture Center",
+  address: "20300 Herriman Ave, Saratoga, CA 95070",
+  city: "saratoga",
+  url: LOS_GATOS_HIGH_SCHOOL_CALENDAR,
+};
+
 function gambleGardenAdmissionFacts(event, cost, costNote) {
   if (event.costNote) return {};
   return {
@@ -167,6 +175,71 @@ function gambleGardenAdmissionFacts(event, cost, costNote) {
 // Only the first matching correction applies. Extend an existing occurrence's
 // rule when revisiting it so newer metadata cannot mask its earlier copy repair.
 const CORRECTIONS = [
+  // Stanford links a Zoom RSVP form for this online program.
+  {
+    date: "2026-12-03", url: "https://events.stanford.edu/event/kate-manne-public-feminist",
+    facts: { cost: "free", registration: REGISTRATION_REQUIRED },
+    appendAttendanceNote: "RSVP through Stanford's event page for the Zoom link.",
+  },
+  // The district email named the performing school. Its dated school calendar
+  // places the orchestra and choir at McAfee in Saratoga, and jazz on campus.
+  ...[
+    ["2026-12-02", "inbound-09f2b14611c38d51", "LGHS Orchestra Winter Concert", "9:00 PM"],
+    ["2026-12-03", "inbound-1b6a272a98f61d2b", "LGHS Choir Winter Concert", "8:00 PM"],
+  ].map(([date, id, title, endTime]) => ({
+    date, id, facts: { ...MCAFEE_CONCERT_VENUE, title, endTime },
+  })),
+  {
+    date: "2026-12-10", id: "inbound-1cd5b8260a0226cc",
+    facts: {
+      title: "LGHS Winter Jazz Concert",
+      venue: "Los Gatos High School Auditorium",
+      address: "20 High School Ct, Los Gatos, CA 95030",
+      url: LOS_GATOS_HIGH_SCHOOL_CALENDAR,
+      endTime: "8:30 PM",
+    },
+  },
+  ...[
+    ["2026-12-08", "inbound-e4a5d609e5ce17b1", "SHS Band Winter Concert"],
+    ["2026-12-09", "inbound-a82178b4b595ccd7", "SHS Jazz & Choir Winter Concert"],
+    ["2026-12-11", "inbound-6ef8ee160122c6b1", "SHS Orchestra Winter Concert"],
+  ].map(([date, id, title]) => ({
+    date, id, facts: { title, url: "https://www.saratogamusicboosters.org/events.html" },
+  })),
+  // Project Sentinel's dated listing confirms the lobby and walk-in terms.
+  // The city's newsletter supplies the price. Use the organizer's public link.
+  {
+    date: "2026-12-10", id: "inbound-b27e974e8c70bd8d",
+    facts: {
+      url: "https://www.housing.org/events/santa-clara-library-landlord-tenant-counseling-2026-12-10-15-00",
+      cost: "free", registration: REGISTRATION_NONE,
+    },
+    appendAttendanceNote: "First come, first served in the Central Park Library lobby for Santa Clara County residents.",
+  },
+  // Seven Trees Library describes an enrichment class for grades 2–5 and
+  // recommends registration. The generic signup form had implied a requirement.
+  {
+    date: "2026-12-05",
+    url: "https://sjpl.bibliocommons.com/events/6b049c0495b0491ca0048618",
+    aliasUrls: ["https://sjpl.bibliocommons.com/v2/events/6b049c0495b0491ca0048618"],
+    facts: event => ({
+      category: "education",
+      ...(event.registration === REGISTRATION_REQUIRED
+        && /\bRegistration (?:is )?Recommended\b/i.test(event.description || "")
+        ? {
+          registration: REGISTRATION_NONE, registrationClosesBy: null,
+          attendanceNote: "Registration is recommended. The library recommends the class for ages 7–11.",
+        }
+        : {}),
+    }),
+  },
+  // The library explicitly invites families to its movie program.
+  {
+    date: "2026-12-02",
+    url: "https://sjpl.bibliocommons.com/events/6b10808ea2cc91003a51cfdb",
+    aliasUrls: ["https://sjpl.bibliocommons.com/v2/events/6b10808ea2cc91003a51cfdb"],
+    facts: { category: "family" },
+  },
   // The city lists the base ticket tiers plus facility and online fees.
   // World Ballet Company gives the resulting online price range.
   // https://worldballetcompany.com/event/heritage-theatre-3/

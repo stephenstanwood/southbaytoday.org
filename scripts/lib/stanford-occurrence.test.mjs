@@ -180,7 +180,7 @@ test("conditional free admission never masks published paid Localist ticket tier
   assert.deepEqual(rows.map((row) => row.cost), ["paid", "paid", "free", "free", "paid", null, "free"]);
 });
 
-test("Stanford keeps department-only Grand Rounds out of the public feed", async () => {
+test("Stanford keeps explicitly restricted audiences out of the public feed", async () => {
   const tomorrow = dayPT(1);
   const event = {
     title: "Professional Development Grand Rounds", location_name: "Li Ka Shing Center",
@@ -190,8 +190,23 @@ test("Stanford keeps department-only Grand Rounds out of the public feed", async
   const rows = await runWith([
     localistEvent({ ...event, id: 1, custom_fields: { restricted_to: "Department of Surgery" } }),
     localistEvent({ ...event, id: 2, filters: { event_audience: [{ name: "Everyone" }] } }),
+    localistEvent({
+      ...event, id: 3, title: "Economic Security and the New World Order", experience: "inperson",
+      custom_fields: { restricted_to: "Stanford Community" },
+    }),
   ]);
   assert.deepEqual(rows.map(row => row.id), [`stanford-2-${tomorrow}`]);
+});
+
+test("a retained Stanford row cannot republish the affiliate-only economic security talk", () => {
+  const event = {
+    source: "Stanford Events",
+    title: "Economic Security and the New World Order",
+    date: "2026-12-03",
+    url: "https://events.stanford.edu/event/economic-security-and-the-new-world-order",
+  };
+  assert.equal(isEventEditoriallySuppressed(event), true);
+  assert.equal(isEventEditoriallySuppressed({ ...event, date: "2026-12-10" }), false);
 });
 
 test("Stanford visitor ID requirements survive a short display excerpt", async () => {

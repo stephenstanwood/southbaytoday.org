@@ -4,6 +4,15 @@
 
 export const EVENT_EDITORIAL_SUPPRESSIONS = Object.freeze([
   Object.freeze({
+    date: "2026-12-03",
+    title: /^Economic Security and the New World Order$/i,
+    venue: /.*/,
+    matches: event => event.source === "Stanford Events"
+      && /^https:\/\/events\.stanford\.edu\/event\/economic-security-and-the-new-world-order(?:[/?#]|$)/.test(event.url || ""),
+    reason: "Stanford's calendar restricts attendance to the Stanford community. The older calendar snapshot omitted that restriction.",
+    source: "https://events.stanford.edu/event/economic-security-and-the-new-world-order",
+  }),
+  Object.freeze({
     date: "2026-11-24",
     title: /^Fall Crafts for Grades K-5$/i,
     venue: /^Milpitas Library$/i,

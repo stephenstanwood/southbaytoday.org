@@ -18,6 +18,42 @@ import { isEventPublishable } from "./eventOccurrence.mjs";
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("Los Gatos High School concerts use the site and hours in the school's calendar", () => {
+  const original = {
+    id: "inbound-09f2b14611c38d51", date: "2026-12-02",
+    title: "Lghs Winter Concert (Orchestra)", city: "los-gatos",
+    venue: "Los Gatos High School", address: "Los Gatos High School",
+    url: "https://www.lgmusic.org/", time: "7:00 PM", endTime: null,
+  };
+  const orchestra = applyVerifiedEventFacts(original);
+  const choir = applyVerifiedEventFacts({ ...original, id: "inbound-1b6a272a98f61d2b", date: "2026-12-03" });
+  const jazz = applyVerifiedEventFacts({ ...original, id: "inbound-1cd5b8260a0226cc", date: "2026-12-10" });
+
+  assert.deepEqual([orchestra.city, choir.city, jazz.city], ["saratoga", "saratoga", "los-gatos"]);
+  assert.equal(orchestra.venue, "McAfee Performing Arts and Lecture Center");
+  assert.equal(choir.address, "20300 Herriman Ave, Saratoga, CA 95070");
+  assert.equal(jazz.venue, "Los Gatos High School Auditorium");
+  assert.deepEqual([orchestra.endTime, choir.endTime, jazz.endTime], ["9:00 PM", "8:00 PM", "8:30 PM"]);
+  assert.equal(orchestra.url, "https://www.lghs.net/about-us/upcoming-events-calendar");
+  assert.deepEqual(applyVerifiedEventFacts(orchestra), orchestra);
+  assert.equal(applyVerifiedEventFacts({ ...original, date: "2027-12-02" }).venue, original.venue);
+});
+
+test("the Athena Project distinguishes recommended signup from a required booking", () => {
+  const event = {
+    date: "2026-12-05", url: "https://sjpl.bibliocommons.com/v2/events/6b049c0495b0491ca0048618",
+    description: "Recommended for ages 7 to 11 (2nd to 5th grade). Registration Recommended",
+    category: "arts", registration: "required", registrationClosesBy: "2026-12-05T23:00:00.000Z",
+  };
+  const corrected = applyVerifiedEventFacts(event);
+  assert.equal(corrected.category, "education");
+  assert.equal(requiresAdvanceRegistration(corrected), false);
+  assert.equal(corrected.registrationClosesBy, null);
+  assert.match(corrected.attendanceNote, /Registration is recommended/);
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+  assert.equal(applyVerifiedEventFacts({ ...event, registration: "full" }).registration, "full");
+});
+
 test("the organizer's sold-out Stargazing Night ticket listing applies to December 2", () => {
   const event = {
     date: "2026-12-02",
