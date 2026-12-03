@@ -323,6 +323,7 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-02-sunday-crafternoon.json", import.meta.url))));
 const printingAndGamesFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-02-library-printing-and-games.json", import.meta.url)));
 audits.push(printingAndGamesFixture);
+audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-02-post-refresh.json", import.meta.url))));
 
 test("Spanish game zone copy preserves a revised age range and other publishers", () => {
   const row = printingAndGamesFixture.cases.find(({ events }) => events[0].title === "Friday Family Game Zone");

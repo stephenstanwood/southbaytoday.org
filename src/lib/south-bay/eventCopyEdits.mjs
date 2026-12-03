@@ -376,6 +376,32 @@ const EDITS = {
     ],
     description: [
       [
+        "Stop by Edenvale Branch at the Information desk to pick up a STEM Kit: Buzz Off.",
+        "Pick up a Buzz Off STEM kit at the information desk at Edenvale Branch Library.",
+      ],
+      [
+        "Investigate learn about the effects of air passing over a taut rubber band.",
+        "Investigate what happens when air passes over a taut rubber band.",
+      ],
+      [
+        /Kits will be available during library open hours beginning ([A-Za-z]+, [A-Za-z]+ \d+) to ([A-Za-z]+, [A-Za-z]+ \d+) while supplies last\./g,
+        "Kits are available during library hours from $1, through $2, while supplies last.",
+      ],
+      [
+        "Hooks, needles, yarn, and basic supplies provided while supplies last.",
+        "Hooks, needles, yarn, and other basic supplies are available while they last.",
+      ],
+      ["One on One Tech Mentor Do you need help using a computer?", "Do you need help using a computer?"],
+      [
+        "Our Tech Mentor will do their best to assist you with your tech dilemmas such as setting up an email account and sending an email, web searches, etc.",
+        "The tech mentor can help you with tasks such as setting up an email account, sending email, and searching the web.",
+      ],
+      [
+        "கணினி உதவி கணினியைப் பயன்படுத்துவதில் உங்களுக்கு உதவி தேவையா?",
+        "கணினியைப் பயன்படுத்துவதில் உங்களுக்கு உதவி தேவையா?",
+      ],
+      [/\. Registration Recommended\.?$/g, ". Registration is recommended."],
+      [
         "In this interactive workshop, students will program robot cars to complete engaging challenges while exploring coding, sensors, engineering design, and computational thinking. " +
           "Through fun challenges, participants will explore how robots gather information, make decisions, and adjust their actions in real time while developing coding and computational thinking skills. No prior experience required.",
         "Students will program robot cars to complete challenges and learn how robots use sensors to gather information, make decisions, and adjust their actions in real time. " +
@@ -3274,6 +3300,10 @@ const EDITS = {
     ],
     description: [
       [
+        "Take home a personalized and festive keepsake that makes the perfect holiday gift or keepsake for your mantle.",
+        "Take home a personalized portrait to give as a holiday gift or display on your mantel.",
+      ],
+      [
         "Join us at Saratoga Library as we welcome Back to Bach present the live musical storytime of The Berenstain Bears Meet Santa Bear. " +
           "Back to Bach is a group of student leaders who hope to inspire music and arts education to children.",
         'Back to Bach presents a live musical storytime of "The Berenstain Bears Meet Santa Bear" at Saratoga Library. ' +
@@ -4345,6 +4375,10 @@ const EDITS = {
   },
   "City Newsletter": {
     title: [
+      [
+        /^Lghs Band & Color Guard at Lgs Rec Holiday Parade$/g,
+        "LGHS Band & Color Guard at LGS Rec Holiday Parade",
+      ],
       ["Pal Speaker Series:", "PAL Speaker Series:"],
       ["(Teens/Adults)", "(Teens / Adults)"],
       ["Landlord/Tenant Counseling", "Landlord / Tenant Counseling"],
@@ -5008,6 +5042,7 @@ const EDITS = {
   },
   "Stanford Events": {
     title: [
+      [/^Jana Hunter- (?=The Child of Freedom:)/g, "Jana Hunter — "],
       [/^E-Iper Autumn Ms Capstone Symposium$/gi, "E-IPER Autumn MS Capstone Symposium"],
       [
         "Trigger to Target: Ebv and Immune Reset in Autoimmune Disease",
@@ -5072,6 +5107,12 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "With Guest Speaker: Dr. Lilach Nethanel, Senior Lecturer, Department for Hebrew Literature and the Literature of Jewish Languages Bar-Ilan University",
+        "Guest speaker Dr. Lilach Nethanel is a senior lecturer in Bar-Ilan University's Department for Hebrew Literature and the Literature of Jewish Languages.",
+      ],
+      ["Lunch will be served — RSVP Requested.", "Lunch will be served. Please RSVP."],
+      [" due to power outage!", " due to a power outage."],
       [
         "Please join us for E-Iper's Autumn Joint & Dual Ms Capstone Symposium, where our graduating MS students will present their capstone projects.",
         "Graduating MS students in E-IPER's joint and dual degree programs will present their capstone projects.",
