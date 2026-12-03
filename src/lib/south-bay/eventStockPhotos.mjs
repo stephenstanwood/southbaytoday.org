@@ -47,10 +47,10 @@ const activities = [
   ["cocoa", /\b(?:hot chocolate|cocoa)\b/i],
   ["gardening", /\b(?:garden(?:ing|ers?)?|orchard|planting|horticulture)\b/i],
   ["trails", /\b(?:hikes?|hiking|trails?|trek|nature walk|walk with a naturalist)\b/i],
-  ["technology", /\b(?:coding|programming|computer (?:basics|class|help)|tech (?:help|mentor))\b/i],
+  ["technology", /\b(?:coding|(?:computer|software|python|intro(?:duction)? to) programming|programming (?:basics|languages?)|computer (?:basics|class|help)|tech (?:help|mentor))\b/i],
   ["books", /\b(?:story[\s-]?times?|book[\s-]?(?:clubs?|sales?|fairs?|talks?|discussions?|signings?|swaps?)|author (?:talk|visit|reading)|read[\s-]aloud|poetry|reading)\b/i],
   ["crafts", /\b(?:watercolou?r|painting|crafts?|crafternoons?|art supplies)\b/i],
-  ["gallery", /\b(?:art[\s-]?walk|art (?:exhibit(?:ion)?|gallery)|open studios?|gallery)\b/i],
+  ["gallery", /\b(?:art[\s-]?walk(?:sj)?|art (?:exhibit(?:ion)?s?|collection|prints?)|open studios?|galler(?:y|ies))\b/i],
   ["music", /\b(?:concert|recital|choir|chorale|orchestra|symphony|jazz|band|chamber music|carol sing)\b/i],
   ["stage", /\b(?:theat(?:er|re)|stand[\s-]?up comedy|musical theatre)\b/i],
   ["meetings", /\b(?:town hall|city council|public hearing|commission meeting|community outreach meeting)\b/i],
@@ -65,10 +65,11 @@ function eventPhotoTopic(event, title) {
     const activity = activities.find(([, pattern]) => pattern.test(text));
     if (activity) return activity[0];
   }
+  // A gallery inside a library is a more specific setting than its building.
+  if (/\b(?:galler(?:y|ies)|museum of art|institute of contemporary art)\b|^ica san jos[eé]$/i.test(venue)) return "gallery";
   const setting = [title, venue].join(" ");
   if (/\b(?:librar(?:y|ies)|bookstore|booksellers?|books)\b/i.test(setting)
       || (!venue && /\blibrar(?:y|ies)\b/i.test(source))) return "books";
-  if (/\b(?:gallery|museum of art|institute of contemporary art)\b|^ica san jos[eé]$/i.test(venue)) return "gallery";
   if (/\bconcert hall\b/i.test(venue)) return "music";
   if (/\b(?:theat(?:re|er)|comedy club|improv)\b/i.test(venue)) return "stage";
   if (/\b(?:preserve|county park)\b/i.test(venue)) return "trails";
