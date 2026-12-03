@@ -68,6 +68,38 @@ test("dated source corrections retain public admission and venue facts on refres
   });
 });
 
+test("Children's Discovery Museum storytime retains its all-ages audience and museum admission", () => {
+  const storytime = {
+    title: "All Ages Storytime: Ten on the Sled",
+    date: "2026-12-08",
+    time: "11:30 AM",
+    url: "https://www.cdm.org/recurring-event/all-ages-storytime/",
+    source: "City Newsletter",
+    audienceAge: "kids",
+    cost: null,
+    attendanceNote: "Meet in the theatre.",
+  };
+  const corrected = applyVerifiedEventFacts(storytime);
+  assert.deepEqual(corrected, {
+    ...storytime,
+    audienceAge: "all",
+    cost: "paid",
+    costNote: "Included with museum admission.",
+    attendanceNote: "Meet in the theatre. Included with museum admission.",
+  });
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+
+  const freeSession = { ...storytime, date: "2026-12-15", cost: "free" };
+  assert.deepEqual(applyVerifiedEventFacts(freeSession), { ...freeSession, audienceAge: "all" });
+
+  const toddlerStorytime = {
+    ...storytime,
+    title: "Toddler Storytime",
+    url: "https://www.cdm.org/recurring-event/toddler-storytime/",
+  };
+  assert.deepEqual(applyVerifiedEventFacts(toddlerStorytime), toddlerStorytime);
+});
+
 test("December 3 Stanford talks preserve free admission and the organizer's signup terms", () => {
   const jana = {
     date: "2026-12-03",

@@ -5467,12 +5467,10 @@ const CORRECTIONS = [
     },
   },
   // The museum's November 26 newsletter names this book for December 1.
-  // Its recurring program page confirms the all-ages audience.
   {
     date: "2026-12-01",
     matches: event => /^Polar Bear, Polar Bear, What Do You Hear\? All Ages Storytime$/i.test(event.title || "")
       && event.url === "https://www.cdm.org/recurring-event/all-ages-storytime/",
-    facts: { audienceAge: "all" },
     copyReplacements: [[
       /^Weekly all-ages storytime featuring Bill Martin Jr\.'s book\./,
       "The December 1 all-ages storytime features Bill Martin Jr.'s book.",
@@ -9873,6 +9871,22 @@ export function applyVerifiedEventFacts(event, { preserveTicketSlotTime = false,
       sourceAudiences: ["Adults, ages 21+"], audienceAge: "adult", kidFriendly: false,
       attendanceNote: [event.attendanceNote, ...missingNotes].filter(Boolean).join(" "),
     };
+  }
+  // The museum's series page welcomes all ages and links to regular admission.
+  // Newsletters can name a different book without changing those standing facts.
+  // https://www.cdm.org/recurring-event/all-ages-storytime/
+  // https://www.cdm.org/hours-pricing/
+  if (!event?.virtual
+      && /^https:\/\/www\.cdm\.org\/recurring-event\/all-ages-storytime\/?$/.test(event?.url || "")) {
+    event = { ...event, audienceAge: "all" };
+    if (event.cost == null) {
+      const admissionNote = "Included with museum admission.";
+      event.cost = "paid";
+      event.costNote ??= admissionNote;
+      if (!event.attendanceNote?.includes(admissionNote)) {
+        event.attendanceNote = [event.attendanceNote, admissionNote].filter(Boolean).join(" ");
+      }
+    }
   }
   // The museum calendar gives the clock. The linked program page supplies the
   // room and age group, and does not advertise songs or other activities.
