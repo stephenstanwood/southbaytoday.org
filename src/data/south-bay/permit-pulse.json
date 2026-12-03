@@ -1,19 +1,43 @@
 {
   "cities": {
     "san-jose": {
-      "generatedAt": "2026-12-03T04:11:26.666Z",
+      "generatedAt": "2026-12-03T20:13:33.211Z",
       "city": "San Jose",
       "source": "data.sanjoseca.gov",
       "sourceUrl": "https://data.sanjoseca.gov/dataset/last-30-days-building-permits",
       "windowDays": 7,
-      "dateRange": "Nov 25 – Dec 2",
+      "dateRange": "Nov 26 – Dec 3",
       "stats": {
-        "total": 236,
-        "notable": 10,
-        "newUnits": 2,
-        "totalValuation": 18833861
+        "total": 265,
+        "notable": 18,
+        "newUnits": 4,
+        "totalValuation": 29505855
       },
       "permits": [
+        {
+          "id": "2025-146796-RS",
+          "address": "970 S 8th St #2",
+          "category": "residential-new",
+          "categoryLabel": "Accessory Dwelling Unit",
+          "workType": "New Construction",
+          "description": "New Detached ADU at Duplex",
+          "valuation": 140208,
+          "units": 1,
+          "issueDate": "2026-12-01",
+          "subtype": "ADU   Accessory Dwelling Unit"
+        },
+        {
+          "id": "2025-146797-RS",
+          "address": "972 S 8th St #2",
+          "category": "residential-new",
+          "categoryLabel": "Accessory Dwelling Unit",
+          "workType": "New Construction",
+          "description": "New Detached ADU at Duplex",
+          "valuation": 140208,
+          "units": 1,
+          "issueDate": "2026-12-01",
+          "subtype": "ADU   Accessory Dwelling Unit"
+        },
         {
           "id": "2026-133266-RS",
           "address": "2849 Evergreen Wy #2",
@@ -27,15 +51,15 @@
           "subtype": "ADU   Accessory Dwelling Unit"
         },
         {
-          "id": "2026-126472-RS",
-          "address": "1145 Littlejohn Wy",
+          "id": "2023-085030-RS",
+          "address": "10175 Singleton Rd #2",
           "category": "residential-new",
           "categoryLabel": "Accessory Dwelling Unit",
           "workType": "New Construction",
-          "description": "Attached JADU",
-          "valuation": 87689,
+          "description": "New Detached ADU",
+          "valuation": 133896,
           "units": 1,
-          "issueDate": "2026-11-25",
+          "issueDate": "2026-12-01",
           "subtype": "ADU   Accessory Dwelling Unit"
         },
         {
@@ -51,16 +75,28 @@
           "subtype": "Office"
         },
         {
-          "id": "2026-149405-CI",
-          "address": "2115 O'Nel Dr",
+          "id": "2026-122999-CI",
+          "address": "276 International Cl",
           "category": "commercial-large",
           "categoryLabel": "Commercial Project",
           "workType": "Tenant Improvement",
-          "description": "Lattice Semiconductor Corp Tenant Improvement",
-          "valuation": 2875320,
+          "description": "Mob Building 1 - Ahu Replacement",
+          "valuation": 6857758,
           "units": 0,
-          "issueDate": "2026-11-25",
-          "subtype": "Office"
+          "issueDate": "2026-12-01",
+          "subtype": "Medical/Dental Clinic"
+        },
+        {
+          "id": "2026-139055-CI",
+          "address": "270 International Cl",
+          "category": "commercial-large",
+          "categoryLabel": "Commercial Project",
+          "workType": "Tenant Improvement",
+          "description": "Mob Building 3 - Replace HVAC Systems and Hotwater Service",
+          "valuation": 5808865,
+          "units": 0,
+          "issueDate": "2026-12-01",
+          "subtype": "Medical/Dental Clinic"
         },
         {
           "id": "2026-149399-CI",
@@ -97,42 +133,6 @@
           "units": 0,
           "issueDate": "2026-11-30",
           "subtype": "Retail"
-        },
-        {
-          "id": "2026-149416-CI",
-          "address": "1122 Branham Ln",
-          "category": "commercial",
-          "categoryLabel": "Commercial",
-          "workType": "Tenant Improvement",
-          "description": "Beef Jerky Store Tenant Improvement",
-          "valuation": 150000,
-          "units": 0,
-          "issueDate": "2026-11-30",
-          "subtype": "Retail"
-        },
-        {
-          "id": "2026-148900-CI",
-          "address": "256 International Cl",
-          "category": "commercial",
-          "categoryLabel": "Commercial",
-          "workType": "Tenant Improvement",
-          "description": "Kaiser UPS Replacement",
-          "valuation": 82969,
-          "units": 0,
-          "issueDate": "2026-11-30",
-          "subtype": "Medical/Dental Clinic"
-        },
-        {
-          "id": "2026-149646-CI",
-          "address": "4114 Monterey Rd",
-          "category": "commercial",
-          "categoryLabel": "Commercial",
-          "workType": "Tenant Improvement",
-          "description": "Loiloi BBQ TI",
-          "valuation": 54672,
-          "units": 0,
-          "issueDate": "2026-11-30",
-          "subtype": "Restaurant"
         }
       ]
     }

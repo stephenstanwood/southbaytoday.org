@@ -7,7 +7,25 @@ import { isDeepStrictEqual } from "node:util";
 
 import { DEFAULT_REPO_ROOT, pushGeneratedDataCheckout } from "../newsletter/scheduled-preflight.mjs";
 import { inspectEventRefreshOutput } from "./event-refresh-health.mjs";
+import { writeJsonAtomic } from "../lib/io.mjs";
 import { polishReviewedEventCopy } from "../../src/lib/south-bay/eventCopyEdits.mjs";
+
+const EVENT_OUTPUT = "src/data/south-bay/upcoming-events.json";
+
+/** Apply the copy desk's reviewed wording to the generated file before audit. */
+export function finalizeReviewedEventCopy(repoRoot) {
+  const outputPath = join(repoRoot, EVENT_OUTPUT);
+  const data = JSON.parse(readFileSync(outputPath, "utf8"));
+  let revised = 0;
+  for (const [index, event] of data.events.entries()) {
+    const reviewed = polishReviewedEventCopy(event);
+    if (isDeepStrictEqual(event, reviewed)) continue;
+    data.events[index] = reviewed;
+    revised++;
+  }
+  if (revised > 0) writeJsonAtomic(outputPath, data);
+  return revised;
+}
 
 // The workflow has already committed its generated data. The publisher preserves
 // remote commits and their side of a generated conflict, then rechecks health
@@ -19,7 +37,7 @@ export function publishEventRefresh({
   requiredSnapshotNames,
   regenerateAfterOverlap,
 } = {}) {
-  const outputPath = join(repoRoot, "src/data/south-bay/upcoming-events.json");
+  const outputPath = join(repoRoot, EVENT_OUTPUT);
   const originalOutput = regenerateAfterOverlap ? readFileSync(outputPath, "utf8") : null;
   let overlappingHead;
 

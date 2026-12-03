@@ -89,7 +89,14 @@ test("December 1 Polar Bear storytime keeps its all-ages audience and named book
   assert.equal(reviewed.kidFriendly, true);
   assert.equal(reviewed.time, "11:30 AM");
   assert.equal(reviewed.description, "The December 1 all-ages storytime features Bill Martin Jr.'s book. Children make animal sounds.");
-  assert.deepEqual(applyVerifiedEventFacts({ ...listing, date: "2026-12-08" }), { ...listing, date: "2026-12-08" });
+  const later = { ...listing, date: "2026-12-08" };
+  assert.deepEqual(applyVerifiedEventFacts(later), {
+    ...later,
+    audienceAge: "all",
+    cost: "paid",
+    costNote: "Included with museum admission.",
+    attendanceNote: "Included with museum admission.",
+  });
 });
 
 test("the iceless rink stays listed as an exhibit during its confirmed run", () => {
