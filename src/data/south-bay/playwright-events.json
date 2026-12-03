@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-02T23:58:11.621Z",
+    "generatedAt": "2026-12-03T03:16:44.620Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
     "eventCount": 216,
@@ -16,13 +16,13 @@
       "Children's Discovery Museum (9)",
       "Guadalupe River Park Conservancy (15)",
       "Santana Row (8)",
-      "City of Cupertino (39)",
+      "City of Cupertino (38)",
       "Opera San José (7)",
       "TheatreWorks Silicon Valley (65)",
       "Levi's Stadium (1)",
       "SAP Center (12)",
       "The Tech Interactive (19)",
-      "Books Inc (11)",
+      "Books Inc (12)",
       "San Jose Museum of Art (1)",
       "Peninsula Open Space Trust (2)"
     ],
@@ -209,8 +209,8 @@
         "id": "city-of-cupertino",
         "label": "City of Cupertino",
         "status": "ok",
-        "count": 39,
-        "liveCount": 39,
+        "count": 38,
+        "liveCount": 38,
         "error": null,
         "sources": [
           "City of Cupertino"
@@ -284,8 +284,8 @@
         "id": "books-inc",
         "label": "Books Inc",
         "status": "ok",
-        "count": 11,
-        "liveCount": 11,
+        "count": 12,
+        "liveCount": 12,
         "error": null,
         "sources": [
           "Books Inc"
@@ -564,23 +564,6 @@
       "kidFriendly": false
     },
     {
-      "id": "d8aecae718a1",
-      "title": "Wild-Foraged Wreath-Making Workshop",
-      "date": "2026-12-02",
-      "displayDate": "Wed, Dec 2",
-      "time": null,
-      "endTime": null,
-      "venue": "Montalvo Arts Center",
-      "address": "15400 Montalvo Rd, Saratoga, CA 95071",
-      "city": "saratoga",
-      "category": "arts",
-      "cost": "paid",
-      "description": "",
-      "url": "https://my.montalvoarts.org/3275/3278",
-      "source": "Montalvo Arts Center",
-      "kidFriendly": false
-    },
-    {
       "id": "08e70b960cbd",
       "title": "Carpenters Tribute",
       "date": "2026-12-03",
@@ -645,6 +628,23 @@
       "cost": "paid",
       "description": "",
       "url": "https://montalvoarts.org/experience/carriage-house-concerts/irish-christmas-2/",
+      "source": "Montalvo Arts Center",
+      "kidFriendly": false
+    },
+    {
+      "id": "210678995a3c",
+      "title": "David Benoit Christmas Tribute to Charlie Brown",
+      "date": "2026-12-11",
+      "displayDate": "Fri, Dec 11",
+      "time": null,
+      "endTime": null,
+      "venue": "Montalvo Arts Center",
+      "address": "15400 Montalvo Rd, Saratoga, CA 95071",
+      "city": "saratoga",
+      "category": "arts",
+      "cost": "paid",
+      "description": "",
+      "url": "https://montalvoarts.org/experience/carriage-house-concerts/david-benoit/",
       "source": "Montalvo Arts Center",
       "kidFriendly": false
     },
@@ -1335,7 +1335,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-06",
-        "checkedAt": "2026-12-02T23:57:03.661Z"
+        "checkedAt": "2026-12-03T03:15:37.622Z"
       }
     },
     {
@@ -1358,7 +1358,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-08",
-        "checkedAt": "2026-12-02T23:57:03.663Z"
+        "checkedAt": "2026-12-03T03:15:37.626Z"
       }
     },
     {
@@ -1381,7 +1381,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-15",
-        "checkedAt": "2026-12-02T23:57:03.663Z"
+        "checkedAt": "2026-12-03T03:15:37.626Z"
       }
     },
     {
@@ -1404,7 +1404,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-08",
-        "checkedAt": "2026-12-02T23:57:03.664Z"
+        "checkedAt": "2026-12-03T03:15:37.627Z"
       }
     },
     {
@@ -1427,7 +1427,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-02T23:57:03.665Z"
+        "checkedAt": "2026-12-03T03:15:37.629Z"
       }
     },
     {
@@ -1450,7 +1450,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-02T23:57:03.665Z"
+        "checkedAt": "2026-12-03T03:15:37.630Z"
       }
     },
     {
@@ -1473,7 +1473,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-13",
-        "checkedAt": "2026-12-02T23:57:03.665Z"
+        "checkedAt": "2026-12-03T03:15:37.630Z"
       }
     },
     {
@@ -1496,25 +1496,8 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-14",
-        "checkedAt": "2026-12-02T23:57:03.665Z"
+        "checkedAt": "2026-12-03T03:15:37.630Z"
       }
-    },
-    {
-      "id": "7d0462a47e52",
-      "title": "Monthly Chat with Mayor Moore",
-      "date": "2026-12-02",
-      "displayDate": "Wed, Dec 2",
-      "time": "05:00 PM",
-      "endTime": "06:00 PM",
-      "venue": "Cupertino",
-      "address": "",
-      "city": "cupertino",
-      "category": "community",
-      "cost": null,
-      "description": "Get ready to talk about what matters most to you. Mayor Kitty Moore is hosting a Monthly Chat Series in Cupertino throughout 2026, inviting residents and local businesses to discuss any topic with one of the City’s decision-makers. These informal gatherings offer a welcoming space for meaningful conversation and community connection. Sign up to receive notifications about upcoming meetings: eNotification Sign-Up Dates and Locations Monta Vista Recreation Center: Room 5, 22601 Voss Avenue, 95014 View Map",
-      "url": "https://www.cupertino.gov/Events-directory/Monthly-Chat-with-Mayor-Moore",
-      "source": "City of Cupertino",
-      "kidFriendly": false
     },
     {
       "id": "743b061a5272",
@@ -3434,7 +3417,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost",
         "date": "2026-12-05",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-02T23:57:24.989Z"
+        "checkedAt": "2026-12-03T03:15:56.528Z"
       }
     },
     {
@@ -3475,7 +3458,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-26",
         "date": "2026-12-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-02T23:57:24.990Z"
+        "checkedAt": "2026-12-03T03:15:56.528Z"
       }
     },
     {
@@ -3499,7 +3482,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-1",
         "date": "2026-12-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-02T23:57:24.990Z"
+        "checkedAt": "2026-12-03T03:15:56.528Z"
       }
     },
     {
@@ -3523,7 +3506,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-27",
         "date": "2026-12-11",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-02T23:57:24.990Z"
+        "checkedAt": "2026-12-03T03:15:56.528Z"
       }
     },
     {
@@ -3547,7 +3530,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-28",
         "date": "2026-12-14",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-02T23:57:24.992Z"
+        "checkedAt": "2026-12-03T03:15:56.531Z"
       }
     },
     {
@@ -3571,7 +3554,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/wang-leehom",
         "date": "2026-12-19",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-02T23:57:24.992Z"
+        "checkedAt": "2026-12-03T03:15:56.531Z"
       }
     },
     {
@@ -3595,7 +3578,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-29",
         "date": "2026-12-26",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-02T23:57:24.992Z"
+        "checkedAt": "2026-12-03T03:15:56.531Z"
       }
     },
     {
@@ -3619,7 +3602,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
         "date": "2026-12-27",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-02T23:57:24.992Z"
+        "checkedAt": "2026-12-03T03:15:56.531Z"
       }
     },
     {
@@ -3643,7 +3626,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-02T23:57:24.992Z"
+        "checkedAt": "2026-12-03T03:15:56.531Z"
       }
     },
     {
@@ -3667,7 +3650,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-02T23:57:24.992Z"
+        "checkedAt": "2026-12-03T03:15:56.531Z"
       }
     },
     {
@@ -3691,7 +3674,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-02T23:57:24.992Z"
+        "checkedAt": "2026-12-03T03:15:56.531Z"
       }
     },
     {
@@ -3715,7 +3698,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-02",
         "time": "4:30 PM",
-        "checkedAt": "2026-12-02T23:57:11.053Z"
+        "checkedAt": "2026-12-03T03:15:42.228Z"
       }
     },
     {
@@ -3739,7 +3722,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-02",
         "time": "7:15 PM",
-        "checkedAt": "2026-12-02T23:57:11.053Z"
+        "checkedAt": "2026-12-03T03:15:42.228Z"
       }
     },
     {
@@ -3763,7 +3746,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-03",
         "time": "4:30 PM",
-        "checkedAt": "2026-12-02T23:57:11.053Z"
+        "checkedAt": "2026-12-03T03:15:42.228Z"
       }
     },
     {
@@ -4173,6 +4156,23 @@
       "venue": "Books Inc. Mountain View",
       "address": "317 Castro St, Mountain View, CA 94041",
       "city": "mountain-view",
+      "category": "arts",
+      "cost": null,
+      "description": "",
+      "url": "https://www.booksinc.com/pages/events",
+      "source": "Books Inc",
+      "kidFriendly": false
+    },
+    {
+      "id": "438cc864e294",
+      "title": "PALO ALTO ROMANTASY BOOK CLUB",
+      "date": "2027-01-19",
+      "displayDate": "Tue, Jan 19",
+      "time": "6:30 PM",
+      "endTime": null,
+      "venue": "Books Inc. Palo Alto",
+      "address": "855 El Camino Real, Palo Alto, CA 94301",
+      "city": "palo-alto",
       "category": "arts",
       "cost": null,
       "description": "",
