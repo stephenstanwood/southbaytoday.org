@@ -1,5 +1,6 @@
 import { sourceProblems } from "../lib/event-source-health.mjs";
 import { auditEventLocations } from "../lib/venue-location-audit.mjs";
+import { eventStockPhotoProblem } from "../../src/lib/south-bay/eventStockPhotos.mjs";
 
 export const DEFAULT_MINI_SUCCESS_MAX_AGE_HOURS = 26;
 export const DEFAULT_OUTPUT_MAX_AGE_HOURS = 30;
@@ -69,6 +70,10 @@ export function inspectEventRefreshOutput({
   }
   if (events && Number(data.eventCount) !== events.length) {
     problems.push(`eventCount ${data.eventCount} does not match ${events.length} events`);
+  }
+  for (const event of events ?? []) {
+    const issue = eventStockPhotoProblem(event);
+    if (issue) problems.push(`${event.title || event.id || "Untitled event"}: ${issue}`);
   }
 
   const sourceHealth = Array.isArray(data.sourceHealth) ? data.sourceHealth : null;

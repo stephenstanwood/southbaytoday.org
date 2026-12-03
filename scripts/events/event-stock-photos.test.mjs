@@ -1,0 +1,101 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fingerprint, resolveEventImages } from "../../src/lib/south-bay/eventImages.mjs";
+import { eventPhotoSources, eventStockPhoto, eventStockPhotoProblem, isRetiredEventPhoto, stockPhotoByUrl } from "../../src/lib/south-bay/eventStockPhotos.mjs";
+import published from "../../src/data/south-bay/upcoming-events.json" with { type: "json" };
+import photos from "../../src/data/south-bay/event-stock-photos.json" with { type: "json" };
+
+const crowd = "https://images.unsplash.com/photo-1770732165218-aaaf6c5f320d?w=240";
+const library = { title: "Cambrian Branch Teens Reach Meeting", venue: "Cambrian Library", category: "community" };
+const unknown = { title: "Community Day", category: "community" };
+
+test("stock illustrates the activity first, then the setting, and a broad category alone gets no photo", () => {
+  for (const [subject, event] of [
+    ["books", library],
+    ["books", { title: "Family Storytime", category: "family" }],
+    ["books", { title: "Friends Book Sale", category: "market" }],
+    ["boardGames", { ...library, title: "Board Games" }],
+    ["yarn", { ...library, title: "Yarn Lab" }],
+    ["chess", { ...library, title: "After School Club", description: "Learn chess with other beginners." }],
+    ["markets", { title: "Saturday Farmers’ Market", category: "food" }],
+    ["lights", { title: "Holiday Tree Lighting", category: "community" }],
+  ]) {
+    assert.ok(photos[subject].includes(eventStockPhoto(event)), event.title);
+  }
+  assert.equal(eventStockPhoto(unknown), null);
+  assert.equal(eventStockPhoto({ ...unknown, category: "family" }), null);
+  assert.deepEqual(eventStockPhoto(library), eventStockPhoto({ ...library, id: "next", date: "2027-01-01" }));
+});
+
+test("listings and saved day plans keep real sources first and drop old category photos of any crop", () => {
+  const actual = "https://images.unsplash.com/photo-organizer-supplied?w=200";
+  const ref = "/api/place-photo?ref=venue";
+  const books = eventStockPhoto(library);
+  const card = { name: library.title, venue: library.venue, source: "event", category: "events" };
+  assert.deepEqual(eventPhotoSources({ ...card, image: crowd }, ref), [ref, books.image]);
+  assert.deepEqual(eventPhotoSources({ ...card, image: actual }, ref), [actual, ref, books.image]);
+  assert.deepEqual(eventPhotoSources({ ...card, image: books.image }, null), [books.image]);
+  const chess = { ...library, title: "Chess Club", image: books.image };
+  assert.deepEqual(eventPhotoSources(chess, null), [eventStockPhoto(chess).image]);
+  assert.deepEqual(eventPhotoSources({ ...unknown, image: crowd }, null), []);
+  assert.equal(stockPhotoByUrl(actual), null);
+  assert.equal(stockPhotoByUrl(books.image.split("?")[0]).photographer, books.photographer);
+});
+
+test("the published calendar contains only relevant stock photos", () => {
+  const failures = published.events.flatMap(event => {
+    const issue = eventStockPhotoProblem(event);
+    return issue ? [[event.title, issue]] : [];
+  });
+  assert.deepEqual(failures, []);
+});
+
+test("archived events and saved default plans cannot republish a retired category photo", () => {
+  const read = name => JSON.parse(readFileSync(new URL(`../../src/data/south-bay/${name}.json`, import.meta.url), "utf8"));
+  const records = [
+    ...read("events-archive").events,
+    ...read("events-retired").entries.map(entry => entry.event),
+    ...Object.values(read("default-plans").plans).flatMap(plan => plan.cards),
+  ];
+  assert.deepEqual(records.filter(record => isRetiredEventPhoto(record?.image)).map(record => record.title || record.name), []);
+});
+
+test("a refresh upgrades carried stock, respects event artwork, and repeats offline", async (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "sbt-event-photos-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const cachePath = join(dir, "cache.json");
+  const source = "https://images.unsplash.com/photo-event-organizer";
+  const artwork = "https://example.org/art-for-this-meeting.jpg";
+  const withArt = { ...library, title: "Volunteer Night" };
+  const withOg = { ...library, url: "https://example.org/event" };
+  writeFileSync(cachePath, JSON.stringify({
+    byUrl: { [withOg.url]: { image: source } },
+    byFingerprint: { [fingerprint(withArt)]: { image: artwork } },
+    byCategory: { community: { image: crowd } },
+  }));
+  const events = [
+    { ...library, image: crowd }, { ...unknown, image: crowd },
+    { ...library, image: crowd, photoRef: "real-venue" },
+    { ...library, image: source }, { ...withArt, image: crowd }, { ...withOg, image: crowd },
+    { ...library, title: "Chess Club", image: eventStockPhoto(library).image },
+  ];
+  const opts = { cachePath, enableRecraft: false };
+  const before = structuredClone(events);
+  const preview = await resolveEventImages(events, { ...opts, dryRun: true });
+  assert.deepEqual(events, before);
+  assert.deepEqual(await resolveEventImages(events, opts), preview);
+  assert.equal(events[0].image, eventStockPhoto(library).image);
+  assert.equal(events[1].image, null);
+  assert.equal(events[2].image, null);
+  assert.equal(events[2].photoRef, "real-venue");
+  assert.equal(events[3].image, source);
+  assert.equal(events[4].image, artwork);
+  assert.equal(events[5].image, source);
+  assert.ok(photos.chess.some(p => p.image === events[6].image));
+  const resolved = structuredClone(events);
+  await resolveEventImages(events, opts);
+  assert.deepEqual(events, resolved);
+});

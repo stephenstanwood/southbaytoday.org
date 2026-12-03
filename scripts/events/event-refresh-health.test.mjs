@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { eventStockPhoto } from "../../src/lib/south-bay/eventStockPhotos.mjs";
 
 import {
   inspectEventRefreshOutput,
@@ -52,6 +53,24 @@ test("accepts a fresh complete refresh output without retired Meetup health", ()
   assert.equal(health.ok, true);
   assert.equal(health.eventCount, 2);
   assert.deepEqual(health.problems, []);
+});
+
+test("publication rejects retired category photos and stock assigned to the wrong activity", () => {
+  const data = healthyOutput();
+  const books = eventStockPhoto({ title: "Family Storytime" }).image;
+  data.events = [
+    { title: "Teens Reach", venue: "Cambrian Library", image: "https://images.unsplash.com/photo-1770732165218-aaaf6c5f320d?w=800" },
+    { title: "Yarn Lab", venue: "Sunnyvale Library", image: books },
+  ];
+  const blocked = inspectEventRefreshOutput({ data, now: NOW });
+  assert.equal(blocked.ok, false);
+  assert.deepEqual(blocked.problems, [
+    "Teens Reach: retired category photo",
+    "Yarn Lab: stock photo does not match the activity or setting",
+  ]);
+  data.events[0].image = books;
+  data.events[1].image = "https://images.unsplash.com/photo-from-the-organizer";
+  assert.equal(inspectEventRefreshOutput({ data, now: NOW }).ok, true);
 });
 
 test("verifies additional consumed snapshots instead of ignoring stale official sources", () => {

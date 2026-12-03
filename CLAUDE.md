@@ -86,7 +86,8 @@ enforces this in CI.
 - **Place photos come from a second Vercel project.** `photos.southbaytoday.org` (`sbt-photo-cache`, root `photo-cache/`) serves `/api/place-photo` misses so a cached Google photo survives the site's deploys; it redeploys only when its sources change. Edit the photo code in `src/lib/placePhoto.mjs` and `src/lib/photoCache.mjs`, never in `photo-cache/lib/`. Previews and structured data never use a Google photo: they cost a paid download per crawler fetch (`docs/place-photos.md`).
 - NEVER create files in a root `api/` directory — Vercel treats that as legacy serverless functions and routes all `/api/*` traffic away from Astro's `_render`, breaking every API route. All API routes must live in `src/pages/api/`.
 
-## Prebuild gates (both must pass or Vercel fails the build)
+## Prebuild gates
+- The event photo checks in `scripts/events/event-stock-photos.test.mjs` reject retired category photos and stock that does not fit the published event. Add reviewed images and subject rules in `event-stock-photos.json` and `eventStockPhotos.mjs` when expanding coverage.
 - `scripts/check-home-locked.mjs` — Home tab import allowlist. Do NOT widen the
   allowlist to make a build pass; revert the addition instead.
 - `scripts/check-tech-logos.mjs` — audits the committed tech logo manifest

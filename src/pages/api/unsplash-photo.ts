@@ -9,6 +9,7 @@ export const prerender = false;
 // ---------------------------------------------------------------------------
 
 import type { APIRoute } from "astro";
+import { isRetiredEventPhoto } from "../../lib/south-bay/eventStockPhotos.mjs";
 
 interface UnsplashResult {
   url: string;
@@ -68,7 +69,8 @@ export const GET: APIRoute = async ({ url }) => {
     if (!res.ok) return new Response(JSON.stringify({ error: "Unsplash error" }), { status: 502 });
 
     const data = await res.json();
-    const results = data.results ?? [];
+    const results = (data.results ?? []).filter((candidate: { urls?: { small?: string } }) =>
+      candidate.urls?.small && !isRetiredEventPhoto(candidate.urls.small));
     const photo = results[Math.floor(Math.random() * Math.min(results.length, 5))];
     if (!photo) return new Response(JSON.stringify({ error: "No results" }), { status: 404 });
 

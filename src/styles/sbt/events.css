@@ -707,6 +707,21 @@
   opacity: 1;
 }
 
+.sb-event-photo-credit {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 4px 6px;
+  color: white;
+  background: rgb(19 7 47 / 85%);
+  font-size: 12px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+@media (hover: hover) {
+  .sb-event-card-media:not(:hover):not(:focus-within) .sb-event-photo-credit { opacity: 0; }
+}
+
 .sb-event-card-fallback {
   display: flex;
   align-items: center;

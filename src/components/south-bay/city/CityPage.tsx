@@ -33,6 +33,7 @@ import {
 import type {
   AgendaItem, CityDigest, CityMeeting, CityPageData, OpenNowCandidate,
 } from "../../../lib/south-bay/cityPageData";
+import { eventPhotoSources, stockPhotoByUrl } from "../../../lib/south-bay/eventStockPhotos.mjs";
 import { cleanDisplayCopy, cleanDisplayName } from "../../../lib/south-bay/displayText.mjs";
 
 import Masthead from "../Masthead";
@@ -459,24 +460,26 @@ function useCardPhoto(card: DayCard) {
   const [unsplash, setUnsplash] = useState<UnsplashPhoto | null>(null);
   const [tier, setTier] = useState(0);
 
+  const isEvent = card.source === "event";
   useEffect(() => {
+    if (isEvent) return;
     let cancelled = false;
     fetch(`/api/unsplash-photo?query=${encodeURIComponent(card.category)}`)
       .then((r) => r.ok ? r.json() : null)
       .then((d: UnsplashPhoto | null) => { if (!cancelled && d?.url) setUnsplash(d); })
       .catch(() => {});
     return () => { cancelled = true; };
-  }, [card.category]);
+  }, [isEvent, card.category]);
 
-  const sources: Array<{ url: string; isUnsplash: boolean }> = [];
-  if (card.image) sources.push({ url: card.image, isUnsplash: false });
-  if (card.photoRef) sources.push({ url: `/api/place-photo?ref=${encodeURIComponent(card.photoRef)}&w=200&h=200`, isUnsplash: false });
-  if (unsplash) sources.push({ url: unsplash.url, isUnsplash: true });
-  const current = tier < sources.length ? sources[tier] : null;
-
+  const venuePhoto = card.photoRef
+    ? `/api/place-photo?ref=${encodeURIComponent(card.photoRef)}&w=200&h=200` : null;
+  const sources = isEvent
+    ? eventPhotoSources(card, venuePhoto)
+    : [card.image, venuePhoto, unsplash?.url].filter((url): url is string => !!url);
+  const url = sources[tier];
   return {
-    current,
-    credit: current?.isUnsplash ? unsplash : null,
+    current: url ? { url } : null,
+    credit: stockPhotoByUrl(url) ?? (url && url === unsplash?.url ? unsplash : null),
     advance: () => setTier((t) => t + 1),
   };
 }

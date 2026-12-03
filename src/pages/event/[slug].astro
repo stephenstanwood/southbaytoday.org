@@ -14,6 +14,7 @@ import { resolveRetired } from "../../lib/south-bay/eventSlugLedger.mjs";
 import { eventToSchema, type SchemaEventRecord } from "../../lib/south-bay/eventSchema";
 import { isVirtualEvent, registrationLabel, requiresAttendanceConfirmation } from "../../lib/south-bay/eventFilters.mjs";
 import { normalizeAbsoluteHttpUrl } from "../../lib/south-bay/httpUrl.mjs";
+import { eventPhotoSources, stockPhotoByUrl } from "../../lib/south-bay/eventStockPhotos.mjs";
 import { cityShareCard } from "../../lib/south-bay/shareCards";
 
 interface RawEvent {
@@ -179,11 +180,11 @@ const directImageUrl = normalizeAbsoluteHttpUrl(event.image);
 // event that is a picture of a building the reader cannot go to — the same
 // false-place claim as the map link, just in image form. The event's own art
 // (event.image) is still fine; only the venue-photo fallback is suppressed.
-const imageUrl = directImageUrl
-  ? directImageUrl
-  : event.photoRef && !isVirtual
-    ? `/api/place-photo?ref=${encodeURIComponent(event.photoRef)}&w=760&h=420`
-    : null;
+const venuePhoto = event.photoRef && !isVirtual
+  ? `/api/place-photo?ref=${encodeURIComponent(event.photoRef)}&w=760&h=420` : null;
+const [imageUrl, ...fallbackPhotos] = eventPhotoSources({ ...event, image: directImageUrl }, venuePhoto);
+const stockPhoto = stockPhotoByUrl(fallbackPhotos.at(-1) ?? imageUrl);
+const showingStock = stockPhoto && stockPhoto.image === imageUrl;
 
 const mapsCity = cityName && !addressNamesCity(event.address ?? "", cityName) ? `${cityName}, CA` : null;
 const mapsQuery = [event.venue, event.address, mapsCity].filter(Boolean).join(", ");
@@ -376,12 +377,32 @@ const showDesc = longDesc && longDesc !== blurb && !blurb.startsWith(longDesc.sl
         src={imageUrl}
         width="760"
         height="420"
-        alt={`${event.title}${event.venue ? (isVirtual ? ` — online, hosted by ${event.venue}` : ` at ${event.venue}`) : ""}`}
+        alt={showingStock ? stockPhoto.alt : `${event.title}${event.venue ? (isVirtual ? ` — online, hosted by ${event.venue}` : ` at ${event.venue}`) : ""}`}
         loading="eager"
         fetchpriority="high"
         decoding="async"
-        onerror="this.closest('figure').hidden = true"
+        data-fallbacks={fallbackPhotos.length ? JSON.stringify(fallbackPhotos) : undefined}
+        onerror="
+          const remaining = JSON.parse(this.dataset.fallbacks || '[]');
+          if (remaining.length) {
+            const next = remaining.shift();
+            this.dataset.fallbacks = JSON.stringify(remaining);
+            const credit = this.nextElementSibling;
+            if (credit && !remaining.length) {
+              credit.hidden = false;
+              this.alt = credit.dataset.alt;
+            }
+            this.src = next;
+          } else {
+            this.closest('figure').hidden = true;
+          }
+        "
       />
+      {stockPhoto && (
+        <figcaption hidden={!showingStock} data-alt={stockPhoto.alt}>
+          Stock photo by <a href={stockPhoto.photographerUrl}>{stockPhoto.photographer}</a> on <a href={stockPhoto.unsplashUrl}>Unsplash</a>
+        </figcaption>
+      )}
     </figure>
   )}
 
@@ -597,6 +618,13 @@ const showDesc = longDesc && longDesc !== blurb && !blurb.startsWith(longDesc.sl
     aspect-ratio: 760 / 420;
     max-height: 440px;
     object-fit: cover;
+  }
+
+  .evx-photo figcaption {
+    padding: 6px 12px;
+    background: var(--sb-bg);
+    color: var(--sb-muted);
+    font-size: 13px;
   }
 
   /* Copy */
