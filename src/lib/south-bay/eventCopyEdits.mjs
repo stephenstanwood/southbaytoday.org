@@ -5202,6 +5202,10 @@ const EDITS = {
     ],
     description: [
       [
+        "Students of MUS184A will present works from the Italian baroque.",
+        "Students in Music 184A will perform works from the Italian Baroque.",
+      ],
+      [
         /from (\d{1,2}(?::\d{2})? [AP]M) ?[-–] ?(\d{1,2}(?::\d{2})? [AP]M) in the Ccsre Conference Room/gi,
         "from $1 to $2 in the CCSRE Conference Room",
       ],
@@ -5346,6 +5350,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Hear students from Music 184A perform works from the Italian baroque in a Thursday evening recital at Toyon Hall.",
+        "Hear Music 184A students perform Italian Baroque music at Toyon Hall on Thursday evening.",
+      ],
       [
         "Gather with colleagues in the Ccsre Conference Room for the DAAAS x Ccsre Autumn Gathering marking the end of fall quarter.",
         "Celebrate the end of fall quarter at the DAAAS x CCSRE Autumn Gathering in the CCSRE Conference Room.",
@@ -5523,6 +5531,10 @@ const EDITS = {
     ],
     description: [
       [
+        /^I ?Sing's December Concert [-–—] Night Three\.?$/gi,
+        "iSing gives the third performance of its December concert.",
+      ],
+      [
         "Join the SCU community in partnership with Unidas Somos Mas Fuertes to celebrate the annual Posadas Celebration on Friday, December 4th from 6 PM - 9 PM at the Locatelli Center.",
         "The Santa Clara University community and Unidas Somos Mas Fuertes will celebrate the annual Posadas at the Locatelli Center on Friday, December 4, from 6 to 9 PM.",
       ],
@@ -5575,6 +5587,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Hear iSing's holiday concert at Mission Santa Clara de Asís, a Saturday late-afternoon performance in the mission setting.",
+        "Hear iSing's holiday concert at Mission Santa Clara de Asís late Saturday afternoon.",
+      ],
       SCU_MISSION_NAME_EDIT,
       [
         "Watch Santa Clara Women's Basketball host UC Santa Cruz at the Leavey Center, with a teddy bear donation and Daughter Date theme.",

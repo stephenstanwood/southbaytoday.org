@@ -328,6 +328,7 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 
 const december2EveningFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-02-evening-refresh.json", import.meta.url)));
 audits.push(december2EveningFixture);
+audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-02-campus-concerts.json", import.meta.url))));
 
 test("Faux Paws storytime copy keeps revised times and supply conditions", () => {
   const row = december2EveningFixture.cases.find(({ field, events }) =>
