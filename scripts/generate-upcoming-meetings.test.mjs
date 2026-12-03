@@ -6,7 +6,9 @@ import {
 import { ptDateISO } from './lib/civic-meetings.mjs';
 import { fetchLosGatosMeeting, LOS_GATOS_MEETINGS_PAGE, losGatosScheduleUrl,
   nextLosGatosScheduleDate } from './lib/los-gatos-meetings.mjs';
-import { fetchCampbellCalendar, fetchLegistarCalendar, fetchPaloAltoMeeting } from './lib/upcoming-council-calendars.mjs';
+import {
+  fetchCampbellCalendar, fetchCampbellCouncilSchedule, fetchLegistarCalendar, fetchPaloAltoMeeting,
+} from './lib/upcoming-council-calendars.mjs';
 
 const schedule = `TOWN COUNCIL
 MEETING SCHEDULE
@@ -215,6 +217,35 @@ test('Campbell falls back to the dated city calendar and skips closed and cancel
   assert.equal(meeting.location, 'Council Chamber');
   assert.equal(meeting.url, 'https://campbellca.gov/m/calendar/event/detail/3');
   assert.match(meeting.confirmation.sourceUrl, /campbellca\.gov\/m\/calendar\?/);
+});
+
+test('Campbell uses explicit council schedule dates when the live calendars cannot confirm one', async t => {
+  const url = 'https://www.campbellca.gov/189/City-Council';
+  t.mock.method(globalThis, 'fetch', async requested => {
+    assert.equal(requested, url);
+    return new Response(
+      '<h2>Meetings</h2><p>7:00 p.m.</p>'
+      + '<p><strong>2026 CITY COUNCIL MEETING DATES</strong></p>'
+      + '<p>November 2 (Monday)<br>November 17</p>'
+      + '<p>December 1<br>December 15</p>'
+      + '<p>January 5, 2027 (Meeting cancelled)<br>January 19, 2027&nbsp;</p>'
+      + '<h2>State of the City</h2><p>January 12</p>',
+    );
+  });
+  const next = await fetchCampbellCouncilSchedule('2026-12-02');
+  assert.equal(next.date, '2026-12-15');
+  assert.equal(next.startTime, null);
+  assert.equal(next.location, null);
+  assert.equal(next.confirmation.sourceUrl, url);
+  assert.equal(next.confirmation.provider, 'campbell-council-schedule');
+  const following = await fetchCampbellCouncilSchedule('2026-12-02', new Set(['2026-12-15']));
+  assert.equal(following.date, '2027-01-19');
+  assert.equal(await fetchCampbellCouncilSchedule('2027-01-20'), null);
+});
+
+test('Campbell schedule recovery fails with undated council information', async t => {
+  t.mock.method(globalThis, 'fetch', async () => new Response('<h2>Meetings</h2><p>First and third Tuesday</p>'));
+  await assert.rejects(fetchCampbellCouncilSchedule('2026-12-02'), /Missing Campbell City Council meeting schedule/);
 });
 
 test('Palo Alto selects the first public special or regular event and checks robots before reading its detail', async t => {

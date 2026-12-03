@@ -7,10 +7,14 @@ import { REGISTRATION_APPOINTMENT, REGISTRATION_CLOSED, REGISTRATION_FULL, REGIS
 
 const ART_MAKING_ACTIVITY = /\b(?:(?:make|making|create|creating)\s+(?:your\s+own\s+)?art|art[\s-]making|hands[\s-]on\s+art|(?:paint|draw)\s+(?:a|an|your|with)|(?:painting|drawing)\s+(?:activity|workshop|class))\b/i;
 const MITCHELL_PARK_STUDY_HOURS = /\bWednesday(?:\s+12\/9(?:\s*[-–]\s*|\s+from\s+)|,\s+December 9:\s*)4:00(?:\s*PM)?(?:\s*[-–]\s*|\s+to\s+)8:45\s*PM([.;])?/i;
-const MITCHELL_PARK_STUDY_COPY = [[
+const MITCHELL_PARK_WEDNESDAY_COPY = [
   MITCHELL_PARK_STUDY_HOURS,
   (_match, punctuation) => `Wednesday, December 9: Confirm the start time with Mitchell Park Library${punctuation || "."}`,
-]];
+];
+const MITCHELL_PARK_SUNDAY_COPY = [
+  /\s*\bSunday(?:\s+12\/13\s*[-–]\s*|,\s+December 13:\s*)3:30(?:\s*PM)?\s*[-–]\s*5:45\s*PM[.;]?/i,
+  "",
+];
 
 const RINCONADA_STUDY_END = /\bWednesday,\s+December 9:\s*4:00(?:\s*PM)?\s*[-–]\s*8:55\s*PM\b/i;
 const RINCONADA_STUDY_COPY = [[RINCONADA_STUDY_END, "Wednesday, December 9: 4:00 PM (confirm the end time with Rinconada Library)"]];
@@ -56,11 +60,10 @@ const ALMADEN_CONFLICTING_BOOKING_COPY = [
   ],
 ];
 
-function hasMitchellParkStudyHours(event) {
+function isMitchellParkStudySession(event) {
   return event.source === "Palo Alto City Library" && event.venue === "Mitchell Park Library"
     && event.title === "Locked in: Teen Finals Study Space!"
-    && /^https:\/\/paloalto\.bibliocommons\.com\/(?:v2\/)?events\/6afcaa4c22b92c0041aa76(?:8[def]|9[0-5])\/?$/.test(event.url || "")
-    && MITCHELL_PARK_STUDY_HOURS.test(event.description || "");
+    && /^https:\/\/paloalto\.bibliocommons\.com\/(?:v2\/)?events\/6afcaa4c22b92c0041aa76(?:8[def]|9[02-5])\/?$/.test(event.url || "");
 }
 
 function museumMinisWithoutArtMaking(event) {
@@ -175,6 +178,15 @@ function gambleGardenAdmissionFacts(event, cost, costNote) {
 // Only the first matching correction applies. Extend an existing occurrence's
 // rule when revisiting it so newer metadata cannot mask its earlier copy repair.
 const CORRECTIONS = [
+  // The dated calendar and its linked booking page confirm a free public
+  // performance in the auditorium, with advance signup recommended.
+  // https://thethirdplace.is/event/xina-xurner
+  {
+    date: "2026-12-03",
+    url: "https://events.stanford.edu/event/forms-frequencies-xina-xurner-with-tzotzona",
+    facts: { cost: "free", venue: "Cantor Arts Center Auditorium" },
+    appendAttendanceNote: "Doors open at 6 PM and the performance starts at 6:30 PM. Space is limited. Stanford recommends registering through the event page.",
+  },
   // Pacific Art League's dated booking panels provide the prices and signup.
   // The holiday-card class runs until 9 PM in the organizer's schedule.
   {
@@ -2709,19 +2721,26 @@ const CORRECTIONS = [
     facts: { venue: "Spartan Gym", address: "298 S. 4th St., San Jose, CA 95112" },
   },
   // The Dec 9 occurrence header says 4:30 PM. The shared series description
-  // says 4 PM on that date. Qualify the disputed start without changing the
-  // other eight sessions or treating a later matching schedule as a conflict.
+  // says 4 PM on that date. Later siblings mark Dec 13 unavailable and that
+  // occurrence no longer resolves. Remove its old hours from surviving copies.
+  // https://paloalto.bibliocommons.com/v2/events/6afcaa4c22b92c0041aa7692
   {
     date: "2026-12-09",
-    matches: event => hasMitchellParkStudyHours(event) && event.time === "4:30 PM",
+    matches: event => isMitchellParkStudySession(event) && event.time === "4:30 PM"
+      && MITCHELL_PARK_STUDY_HOURS.test(event.description || ""),
     facts: { attendanceStatus: "needs-confirmation" },
     appendAttendanceNote: "Mitchell Park Library's calendar lists a 4:30 PM start on December 9, while its description says 4:00 PM. Confirm the start with the library before going.",
-    copyReplacements: MITCHELL_PARK_STUDY_COPY,
+    copyReplacements: [MITCHELL_PARK_WEDNESDAY_COPY, MITCHELL_PARK_SUNDAY_COPY],
+  },
+  {
+    date: "2026-12-09",
+    matches: isMitchellParkStudySession,
+    copyReplacements: [MITCHELL_PARK_SUNDAY_COPY],
   },
   {
     dateFrom: "2026-12-07", dateThrough: "2026-12-17",
-    matches: event => event.date !== "2026-12-09" && hasMitchellParkStudyHours(event),
-    copyReplacements: MITCHELL_PARK_STUDY_COPY,
+    matches: isMitchellParkStudySession,
+    copyReplacements: [MITCHELL_PARK_WEDNESDAY_COPY, MITCHELL_PARK_SUNDAY_COPY],
   },
   // SJPL's eResources FAQ confirms the Boundless, CloudLibrary and Hoopla
   // retirements. Keep the current services and the library's signup wording.
@@ -4277,11 +4296,13 @@ const CORRECTIONS = [
     date: "2027-03-21",
     matches: event => /^https:\/\/my\.montalvoarts\.org\/3291\/3292\/?(?:[?#].*)?$/.test(event.url || "")
       && /^Saint Michael Trio: What's the Big Deal About Beethoven\?$/i.test(event.title || "")
-      && event.venue === "Montalvo Arts Center",
+      && ["Montalvo Arts Center", "Historic Villa at Montalvo Arts Center"].includes(event.venue),
     facts: {
-      cost: "paid",
-      costNote: "Standard $47 ($42 ticket + $5 fee); student $30 ($25 ticket + $5 fee)",
+      venue: "Historic Villa at Montalvo Arts Center", time: "3:00 PM", cost: "paid",
+      costNote: "Student $30 ($25 ticket + $5 fee); standard $47 ($42 ticket + $5 fee)",
     },
+    copyReplacements: [[/\s*The newsletter gives no start time\./i, ""]],
+    appendAttendanceNote: "Tickets are $47 standard or $30 for students, including fees. Seating is in the Villa's main hall.",
   },
   {
     date: "2026-11-18",
@@ -4611,6 +4632,21 @@ const CORRECTIONS = [
     },
     appendAttendanceNote: "Ages 6 and up. Seating is reserved.",
   },
+  // The choir also has a separate 4:30 PM performance on December 19.
+  // Use its own listing and the admission terms shared by all three shows.
+  // https://www.cityboxoffice.com/eventperformances.asp?evt=3364
+  {
+    date: "2026-12-19",
+    matches: event => event.time === "4:30 PM" && [
+      "https://events.scu.edu/center-for-spirituality-and-faith/event/517231-isings-holiday-concert",
+      "https://isingsv.com/whatson/2024/12/21/holidays-the-mission-na4hf",
+    ].includes(event.url),
+    facts: {
+      url: "https://isingsv.com/whatson/2024/12/21/holidays-the-mission-na4hf",
+      endTime: "6:00 PM", cost: "paid", address: "500 El Camino Real, Santa Clara, CA 95053",
+    },
+    appendAttendanceNote: "Ages 6 and up. Seating is reserved. Check the box office for availability for the 4:30 PM show.",
+  },
   // The calendar uses a short title and links to its timing page. The
   // production page gives the full title, family audience and ticket link.
   // Keep each calendar occurrence and its separate iCal evidence.
@@ -4683,6 +4719,7 @@ const CORRECTIONS = [
       && /^(?:The )?Carriage House(?: Theatre)?(?:, Montalvo Arts Center(?:,.*)?)?$/.test(event.venue || ""),
     facts: {
       title: "David Nihill: Taking Tangents Tour", time: "7:30 PM",
+      venue: "Carriage House Theatre", cost: "paid", costNote: "$52–$57 including fees",
       audienceAge: "adult", kidFriendly: false, sourceAudiences: ["Adults 18+"],
     },
     appendAttendanceNote: "Ages 18+; valid photo ID required for entry.",

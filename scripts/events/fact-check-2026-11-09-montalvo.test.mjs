@@ -24,11 +24,14 @@ test("real newsletter ingestion and retained copy preserve Montalvo's show title
   assert.match(event.attendanceNote, /18\+.*valid photo ID required/);
   assert.doesNotMatch(event.description, /no start time given/);
   for (const key of Object.keys(before)) {
-    if (!["title", "audienceAge", "description"].includes(key)) assert.deepEqual(event[key], before[key], key);
+    if (!["title", "audienceAge", "description", "venue", "cost", "costNote"].includes(key)) assert.deepEqual(event[key], before[key], key);
   }
   assert.equal(event.date, fixture.source.date);
   assert.equal(event.endTime, null);
-  assert.equal(event.cost, null, "no price is inferred from a Buy Tickets link");
+  // https://my.montalvoarts.org/3270 lists both ticket tiers and the per-ticket fee.
+  assert.equal(event.venue, "Carriage House Theatre");
+  assert.equal(event.cost, "paid");
+  assert.equal(event.costNote, "$52–$57 including fees");
   assert.deepEqual(applyVerifiedEventFacts(event), event);
 });
 

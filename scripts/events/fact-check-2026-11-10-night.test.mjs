@@ -38,14 +38,20 @@ test("paid concerts and the free privacy workshop keep source admission without 
   const events = ids.map(id => structuredClone(event(id)));
   await resolveEventBlurbs(events, { enabled: false });
   assert.equal(events[0].cost, "paid");
-  assert.match(events[0].costNote, /Standard \$47.*student \$30/);
+  assert.match(events[0].costNote, /Student \$30.*standard \$47/);
+  // https://my.montalvoarts.org/3291/3292 names the Villa and confirms 3 PM.
+  assert.equal(events[0].venue, "Historic Villa at Montalvo Arts Center");
+  assert.equal(events[0].time, "3:00 PM");
+  assert.doesNotMatch(events[0].description, /no start time/i);
+  assert.match(events[0].attendanceNote, /\$47 standard or \$30 for students/);
   assert.equal(events[1].cost, "paid");
   assert.equal(events[1].costNote, undefined, "no unverified price floor");
   assert.equal(events[2].cost, "free");
   assert.equal(events[2].endTime, "12:00 PM");
   for (let i = 0; i < events.length; i++) {
     assert.equal(events[i].registration, undefined);
-    for (const key of ["id", "date", "time", "venue", "url"]) assert.equal(events[i][key], event(ids[i])[key], key);
+    for (const key of ["id", "date", "time", "url"]) assert.equal(events[i][key], event(ids[i])[key], key);
+    if (i > 0) assert.equal(events[i].venue, event(ids[i]).venue);
     assert.deepEqual(applyVerifiedEventFacts(events[i]), events[i]);
   }
 });

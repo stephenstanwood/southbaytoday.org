@@ -10,6 +10,7 @@ const CLOSED_TITLE = /\b(?:closed|executive) session\b/i;
 const COUNCIL_TITLE = /^(?:palo alto )?(?:city )?council(?: (?:regular|special|adjourned|joint|study))?(?: (?:meeting|session)){0,2}$/i;
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const CAMPBELL = "https://campbellca.gov/m/calendar";
+const CAMPBELL_COUNCIL = "https://www.campbellca.gov/189/City-Council";
 const PALO_ALTO = "https://www.paloalto.gov";
 
 const attribute = (tag, name) => tag.match(new RegExp(`\\s${name}=(["'])(.*?)\\1`, "i"))?.[2];
@@ -172,6 +173,28 @@ export async function fetchCampbellCalendar(today) {
     }
   }
   return confirmedCalendar(rows, today, "campbell-city-calendar", url);
+}
+
+// The council page lists exact dates independently of the mobile calendar.
+// It gives typical meeting hours separately, so leave each date untimed.
+export async function fetchCampbellCouncilSchedule(today, cancelledDates = new Set()) {
+  const html = await getText(CAMPBELL_COUNCIL);
+  const schedule = html.match(/\b(\d{4})\s+CITY COUNCIL MEETING DATES\s*<\/strong>([\s\S]*?)<h[1-6]\b/i);
+  if (!schedule) throw Error("Missing Campbell City Council meeting schedule");
+  const rows = [];
+  for (const fragment of schedule[2].split(/<br\b[^>]*>|<\/p>/i)) {
+    const line = stripHtml(fragment);
+    if (!line) continue;
+    const [, month, day, year = schedule[1], note = ""] = line.match(
+      /^(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2})(?:,\s*(\d{4}))?(?:\s*\(([^)]+)\))?$/i,
+    ) ?? [];
+    const monthNumber = MONTHS.findIndex(value => value.toLowerCase() === month?.slice(0, 3).toLowerCase()) + 1;
+    const date = month && isoDate(year, monthNumber, day);
+    if (!date) throw Error("Unrecognized Campbell City Council schedule date");
+    rows.push({ date, bodyName: "City Council", startTime: null, url: CAMPBELL_COUNCIL,
+      cancelled: CANCELLED.test(note) || cancelledDates.has(date) });
+  }
+  return confirmedCalendar(rows, today, "campbell-council-schedule", CAMPBELL_COUNCIL).meeting;
 }
 
 function paloAltoIndex(today, page) {

@@ -36,6 +36,7 @@ import { fetchLosGatosMeeting, LOS_GATOS_PROVIDER } from "./lib/los-gatos-meetin
 import {
   compareCouncilMeetings,
   fetchCampbellCalendar,
+  fetchCampbellCouncilSchedule,
   fetchLegistarCalendar,
   fetchPaloAltoMeeting,
   hasCupertinoPublicBlock,
@@ -498,9 +499,8 @@ function monthWindows(startIso, monthsAhead) {
   return windows;
 }
 
-async function fetchEscribeMeeting(host) {
+async function fetchEscribeMeeting(host, today, cancelledDates) {
   const url = `https://${host}/MeetingsCalendarView.aspx/GetCalendarMeetings`;
-  const today = ptDateISO();
   let sawAnyMeeting = false;
 
   for (const [calendarStartDate, calendarEndDate] of monthWindows(today, ESCRIBE_MONTHS_AHEAD)) {
@@ -509,14 +509,19 @@ async function fetchEscribeMeeting(host) {
     if (rows.length) sawAnyMeeting = true;
 
     // eScribe StartDate is "YYYY/MM/DD HH:mm:ss" in the city's local time.
-    const upcoming = rows
+    const council = rows
       .map((row) => ({ row, date: String(row.StartDate || "").slice(0, 10).replace(/\//g, "-") }))
       .filter(({ row, date }) =>
         inCouncilWindow(date, today)
         && /council/i.test(row.MeetingName || "")
         && !/executive session|closed session/i.test(row.MeetingName || "")
-        && !isClosedSessionMeeting({ bodyName: row.MeetingName, description: row.Description })
-        && !/cancel(?:led|ed)|postponed/i.test(`${row.MeetingName || ""} ${row.Description || ""}`))
+        && !isClosedSessionMeeting({ bodyName: row.MeetingName, description: row.Description }));
+    const upcoming = council
+      .filter(({ row, date }) => {
+        const cancelled = /cancel(?:led|ed)|postponed/i.test(`${row.MeetingName || ""} ${row.Description || ""}`);
+        if (cancelled) cancelledDates.add(date);
+        return !cancelled;
+      })
       .map(({ row, date }) => ({
         row, date, ...resolvePublicStart({
           startTime: normalizeMeetingTime(row.StartDate),
@@ -683,10 +688,23 @@ async function main() {
   }
 
   for (const { city, host } of ESCRIBE_CITIES) {
-    await runSource(city, "eScribe", () => findNextCouncilMeeting(
-      () => fetchEscribeMeeting(host),
-      () => fetchCampbellCalendar(today),
-    ));
+    await runSource(city, "eScribe", async () => {
+      const cancelledDates = new Set();
+      try {
+        return await findNextCouncilMeeting(
+          () => fetchEscribeMeeting(host, today, cancelledDates),
+          () => fetchCampbellCalendar(today),
+        );
+      } catch (error) {
+        // A dated agenda or working calendar takes priority over the annual
+        // schedule. Use the independent city page during gateway failures.
+        if (!/HTTP 5\d\d: https:\/\/campbellca\.gov\/m\/calendar\?/.test(error.message)) throw error;
+        await delay(10_000);
+        const scheduled = await fetchCampbellCouncilSchedule(today, cancelledDates);
+        if (!scheduled) throw error;
+        return scheduled;
+      }
+    });
   }
 
   for (const { city, ...config } of CIVICCLERK_CITIES) {

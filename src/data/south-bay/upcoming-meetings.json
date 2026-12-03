@@ -135,6 +135,22 @@
         "sourceUrl": "https://www.saratoga.ca.us/AgendaCenter/ViewFile/Agenda/_12022026-1498"
       }
     },
+    "campbell": {
+      "date": "2026-12-15",
+      "startTime": null,
+      "bodyName": "City Council",
+      "location": null,
+      "url": "https://www.campbellca.gov/189/City-Council",
+      "closedSession": false,
+      "agendaItems": [],
+      "displayDate": "Tue, Dec 15",
+      "confirmation": {
+        "status": "confirmed",
+        "provider": "campbell-council-schedule",
+        "observedDate": "2026-12-15",
+        "sourceUrl": "https://www.campbellca.gov/189/City-Council"
+      }
+    },
     "milpitas": {
       "date": "2026-12-03",
       "displayDate": "Thu, Dec 3",
@@ -217,8 +233,7 @@
     },
     "campbell": {
       "provider": "eScribe",
-      "status": "error",
-      "detail": "HTTP 502: https://campbellca.gov/m/calendar?cat=22&startDate=12%2F02%2F2026&endDate=01%2F31%2F2027"
+      "status": "ok"
     },
     "milpitas": {
       "provider": "CivicClerk",

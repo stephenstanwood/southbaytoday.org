@@ -44,6 +44,40 @@ test("December 3 Stanford talks preserve free admission and the organizer's sign
   }
 });
 
+test("the Cantor performance preserves free auditorium access with optional advance signup", () => {
+  const event = {
+    date: "2026-12-03",
+    url: "https://events.stanford.edu/event/forms-frequencies-xina-xurner-with-tzotzona",
+    time: "6:00 PM", endTime: "7:30 PM", venue: "Cantor Arts Center",
+  };
+  const corrected = applyVerifiedEventFacts(event);
+  assert.equal(corrected.venue, "Cantor Arts Center Auditorium");
+  assert.equal(corrected.cost, "free");
+  assert.equal(corrected.time, "6:00 PM");
+  assert.equal(requiresAdvanceRegistration(corrected), false);
+  assert.match(corrected.attendanceNote, /starts at 6:30 PM.*recommends registering/);
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+  const otherDate = { ...event, date: "2026-12-04" };
+  assert.deepEqual(applyVerifiedEventFacts(otherDate), otherDate);
+});
+
+test("the late iSing concert keeps its own schedule and reserved-seat admission", () => {
+  const event = {
+    date: "2026-12-19", time: "4:30 PM", venue: "Mission Santa Clara de Asís",
+    url: "https://events.scu.edu/center-for-spirituality-and-faith/event/517231-isings-holiday-concert",
+  };
+  const corrected = applyVerifiedEventFacts(event);
+  assert.equal(corrected.endTime, "6:00 PM");
+  assert.equal(corrected.cost, "paid");
+  assert.match(corrected.url, /holidays-the-mission-na4hf$/);
+  assert.match(corrected.attendanceNote, /Ages 6 and up.*Seating is reserved/);
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+  const differentTime = { ...event, time: "2:00 PM" };
+  assert.deepEqual(applyVerifiedEventFacts(differentTime), differentTime);
+  const full = applyVerifiedEventFacts({ ...event, registration: "full" });
+  assert.equal(full.registration, "full");
+});
+
 test("Pacific Art League booking data replaces the extracted workshop details", () => {
   const card = {
     id: "inbound-a72afbe86208aa08", date: "2026-12-05", endTime: "8:00 PM",
@@ -3440,6 +3474,25 @@ test("only the conflicting Mitchell Park study session requires start confirmati
   assert.equal(requiresAttendanceConfirmation(applyVerifiedEventFacts({ ...sibling, description: longDates })), false);
   const matchingLongDates = { ...event, description: longDates.replace("9: 4:00", "9: 4:30") };
   assert.deepEqual(applyVerifiedEventFacts(matchingLongDates), matchingLongDates);
+});
+
+test("Mitchell Park's surviving study listings drop the withdrawn Sunday's old hours", () => {
+  const event = {
+    date: "2026-12-09", time: "4:30 PM", endTime: "8:45 PM",
+    title: "Locked in: Teen Finals Study Space!",
+    source: "Palo Alto City Library", venue: "Mitchell Park Library",
+    url: "https://paloalto.bibliocommons.com/events/6afcaa4c22b92c0041aa768f",
+    description: "Wednesday, December 9: Confirm the start time with Mitchell Park Library. Sunday, December 13: 3:30–5:45 PM. Monday, December 14: 4:00–8:45 PM.",
+    attendanceStatus: "needs-confirmation",
+  };
+  const corrected = applyVerifiedEventFacts(event);
+  assert.equal(corrected.description, "Wednesday, December 9: Confirm the start time with Mitchell Park Library. Monday, December 14: 4:00–8:45 PM.");
+  assert.equal(requiresAttendanceConfirmation(corrected), true);
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+  const sunday = { ...event, date: "2026-12-13", url: event.url.replace(/8f$/, "91") };
+  assert.deepEqual(applyVerifiedEventFacts(sunday), sunday);
+  const otherBranch = { ...event, venue: "Rinconada Library" };
+  assert.deepEqual(applyVerifiedEventFacts(otherBranch), otherBranch);
 });
 
 test("Rose Garden tech help keeps conditional drop-in access for the November 19 occurrence", () => {
