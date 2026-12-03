@@ -54,7 +54,7 @@ test("Pacific Art League booking data replaces the extracted workshop details", 
   assert.equal(corrected.cost, "paid");
   assert.equal(corrected.costNote, "$185 tuition");
   assert.equal(corrected.description, "Paint holiday decorations.");
-  assert.match(corrected.attendanceNote, /\$10 materials fee/);
+  assert.match(corrected.attendanceNote, /Tuition is \$185.*\$10 materials fee/);
   assert.match(corrected.url, /eventtemplate=1564-/);
   assert.ok(requiresAdvanceRegistration(corrected));
   assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);

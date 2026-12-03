@@ -186,7 +186,7 @@ const CORRECTIONS = [
       registration: REGISTRATION_REQUIRED,
     },
     copyReplacements: [[/\s*The fee is \$155 plus a \$10 materials fee\./i, ""]],
-    appendAttendanceNote: "Register through Pacific Art League. Its supply list also gives a $10 materials fee.",
+    appendAttendanceNote: "Tuition is $185. Pacific Art League lists a $10 materials fee and links to registration.",
   },
   {
     date: "2026-12-10",
