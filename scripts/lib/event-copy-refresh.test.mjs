@@ -1881,6 +1881,27 @@ test("afternoon copy repairs leave other publishers' wording unchanged", () => {
   }
 });
 
+test("the first copy pass fixes Music & Movement when the original source sentence has no comma", () => {
+  const row = reviewedCases.find(({ refreshed }) => refreshed.startsWith("Bring your dancing feet to the Mitchell Park Library"));
+  const description = row.refreshed.replace("children, and no previous experience", "children and no previous experience");
+  assert.notEqual(description, row.refreshed, "exercise the source variant that used to need a second pass");
+  const event = { source: row.source, description: polishDescription(description) };
+  assert.deepEqual(polishReviewedEventCopy(event), { ...event, description: row.reviewed });
+});
+
+test("the first copy pass fixes the cached iSing blurb with an unaccented venue", () => {
+  const event = {
+    source: "Santa Clara University",
+    blurb: "Hear iSing's holiday concert at Mission Santa Clara de Asis, a Saturday late-afternoon performance in the mission setting.",
+  };
+  const reviewed = {
+    ...event,
+    blurb: "Hear iSing's holiday concert at Mission Santa Clara de Asís late Saturday afternoon.",
+  };
+  assert.deepEqual(polishReviewedEventCopy(event), reviewed);
+  assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
+});
+
 test("Kepler's Borsook listing keeps its reviewed copy when the source uses em dashes", () => {
   const row = reviewedCases.find(({ events }) => events[0].id === "keplersbooks-d7fc20664255a6b0");
   const event = {
