@@ -1183,6 +1183,10 @@ const EDITS = {
       ["tons of Lego bricks", "tons of LEGO bricks"],
       ["a Lego Challenge!", "a LEGO Challenge!"],
       ["use Tinker CAD and how", "use Tinkercad and how"],
+      [
+        "Come join us for an introduction to 3D printing and CAD! We will learn how to use Tinkercad and how 3D printing works. There will also be a live demonstration of the 3D printer working.",
+        "Get an introduction to 3D printing and computer-aided design (CAD). Learn to use Tinkercad, find out how 3D printing works, and watch a live 3D printer demonstration.",
+      ],
       ["Space is limited, no registration is required.", "Space is limited; no registration is required."],
       ["Bellarmine College Preparatory school.", "Bellarmine College Preparatory School."],
       ["high-beginning level ESL course", "high-beginning-level ESL course"],
@@ -2196,6 +2200,14 @@ const EDITS = {
         "The Rose Garden Branch Library offers lessons for low-intermediate English language learners.",
       ],
       ["nuestras clases para intermedio bajo", "nuestras clases de nivel intermedio bajo"],
+      [
+        "The Rose Garden Branch Library offers lessons for low-intermediate English language learners. Lessons will be taught by an experienced ELL teacher. Free.",
+        "Take free, low-intermediate English lessons from an experienced English language teacher at the Rose Garden Branch Library.",
+      ],
+      [
+        "Invitamos a las personas interesadas en aprender inglés a participar en nuestras clases de nivel intermedio bajo en la Biblioteca Rose Garden. Las lecciones serán impartidas por un docente experimentado de ELL. Gratis.",
+        "Un docente con experiencia en la enseñanza de inglés imparte clases gratuitas de nivel intermedio bajo en la Biblioteca Rose Garden.",
+      ],
       ["Enjoy classic anime from the past, new series from today, and make new friends!", "Watch classic anime and newer series while making new friends!"],
       ["a new STEAM adventure, from robots to engineering to science to making.", "a new hands-on STEAM activity in robotics, engineering, or science."],
       ["Thanksgiving themed button making activity", "Thanksgiving-themed button-making activity"],
@@ -3782,6 +3794,10 @@ const EDITS = {
       ["Adults join us for our Children's Literature for Adults Book Club to discuss, reminisce, or discover for the first time a beloved children's classic.", "Join our Children's Literature for Adults Book Club to discuss a beloved children's classic, revisit an old favorite, or discover it for the first time."],
       ["Children's Reference Desk where we will have a copy of the book available. Adults only please.", "Children's Reference Desk, where a copy of the book will be available. Adults only, please."],
       ["email us atask@sccl.org", "email us at ask@sccl.org"],
+      [
+        "Ready for some friendly competition? Bring your friends and family for a fun game of Bingo and the chance to win awesome book prizes! We will be running multiple rounds, so you can drop in and play anytime. Don't miss your chance to shout \"Bingo!\" and take home a new favorite book.",
+        "Bring friends and family to play bingo for a chance to win books. Drop in anytime to join one of several rounds.",
+      ],
       ["Make fake snow! With support from Lynbrook High Wi STEM, use simple science to make fake snow.", "Use simple science to make fake snow with support from Lynbrook High WiSTEM."],
       ["Come Join us this holiday season and create a Christmas Tree with Popsicle Sticks!", "Come join us this holiday season and create a Christmas tree with Popsicle sticks!"],
       ["For Kids ages", "For kids ages"],
