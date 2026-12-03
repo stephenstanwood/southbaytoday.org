@@ -1,0 +1,49 @@
+{
+  "reviewedAt": "2026-12-03T13:42:21.786Z",
+  "baseRevision": "d6cd3aa961aa81e9a4632eb75a1129f5e44741d0",
+  "cases": [
+    {
+      "source": "Santa Clara County Library",
+      "field": "attendanceNote",
+      "events": [
+        {
+          "id": "sccl-6aebaf12de685359098e075c",
+          "title": "Family Bingo",
+          "venue": "Los Altos Library",
+          "url": "https://sccl.bibliocommons.com/events/6aebaf12de685359098e075c"
+        }
+      ],
+      "refreshed": "No registration required, space available on a first-come, first-served basis.",
+      "reviewed": "No registration required. Space is available on a first-come, first-served basis."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sjpl-6a3ec53af56bd86e00b94806",
+          "title": "Print it, Don't Just Think it: 3D Printing and Tinkercad Workshop for Kids",
+          "venue": "Almaden Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a3ec53af56bd86e00b94806"
+        }
+      ],
+      "refreshed": "Learn how 3D printing works, try TinkerCAD, and watch a live 3D printer demonstration in this kids' workshop.",
+      "reviewed": "Learn how 3D printing works, try Tinkercad, and watch a live 3D printer demonstration in this kids' workshop."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6a405cd36db61d2800988010",
+          "title": "Crochet Together",
+          "venue": "Mt. Pleasant Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a405cd36db61d2800988010"
+        }
+      ],
+      "refreshed": "Crochet Together with the Mt. Pleasant Neighborhood Library! Crochet Together is a volunteer-run event teaching participants how to crochet. Participants are welcome to bring their own materials. The recommended age for children is 10 or older. Children age 10 or younger must be accompanied by their parents.",
+      "reviewed": "Learn to crochet with volunteers at the Mt. Pleasant Neighborhood Library. Participants are welcome to bring their own materials. The program is recommended for children ages 10 and up. Children age 10 or younger must be accompanied by their parents.",
+      "sourceText": "Crochet Together with the Mt. Pleasant Neighborhood Library! Crochet Together is a volunteer-run event teaching participants how to crochet. Participants are welcome to bring their own materials. For children interested in crochet, the recommended age is 10 years old and older. Children who are 10 years old and younger must be accompanied by parents."
+    }
+  ]
+}

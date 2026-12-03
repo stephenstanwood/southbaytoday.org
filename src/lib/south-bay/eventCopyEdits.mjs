@@ -133,6 +133,11 @@ const SCCLD_ONLINE_REGISTRATION_EDIT = [
   "Space is limited. Online registration is required.",
 ];
 
+const SCCLD_NO_REGISTRATION_SPACE_EDIT = [
+  "No registration required, space available on a first-come, first-served basis.",
+  "No registration required. Space is available on a first-come, first-served basis.",
+];
+
 const SCCLD_CUPERTINO_ESL_MEETING_EDIT = [
   /We will be holding ongoing weekly meetings in (Room [A-Z0-9-]+ on the [a-z0-9-]+ floor)\./g,
   "The club meets weekly in $1.",
@@ -2778,7 +2783,11 @@ const EDITS = {
       [
         "For children interested in crochet, the recommended age is 10 years old and older. Children who are 10 years old and " +
         "younger must be accompanied by parents.",
-        "The recommended age for children is 10 or older. Children age 10 or younger must be accompanied by their parents.",
+        "The program is recommended for children ages 10 and up. Children age 10 or younger must be accompanied by their parents.",
+      ],
+      [
+        "Crochet Together with the Mt. Pleasant Neighborhood Library! Crochet Together is a volunteer-run event teaching participants how to crochet.",
+        "Learn to crochet with volunteers at the Mt. Pleasant Neighborhood Library.",
       ],
       [
         "What We Do: Intro to computer basics; Account or device setup; Intro to Microsoft Office; Job search & resume help; " +
@@ -2788,6 +2797,7 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [/\bTinkerCAD\b/g, "Tinkercad"],
       [
         /Bring kids ages (\d+[-–]\d+) and their caregivers to a pets-themed storytime, then stay to play at the stuffed-animal "Faux Paws" adoption\./g,
         'Kids ages $1 and their caregivers can join a pet-themed storytime, then stay to play and adopt a stuffed animal at "Faux Paws."',
@@ -3384,6 +3394,7 @@ const EDITS = {
       ...SCCLD_OPEN_MIC_EDITS,
       ...SCCLD_BOOK_DISCUSSION_EDITS,
       SCCLD_LOS_ALTOS_STORYTIME_TICKET_EDIT,
+      SCCLD_NO_REGISTRATION_SPACE_EDIT,
       ["Registration is not required but space is limited.", "Registration is not required, but space is limited."],
       ["KinderReadiness!", "Kinder Readiness!"],
       ["different themes and hands on activities.", "different themes and hands-on activities."],
@@ -3777,7 +3788,7 @@ const EDITS = {
       ["This is not a drop off program, caregivers must stay with their children at all times.", "This is not a drop-off program; caregivers must stay with their children at all times."],
       ["Stories and Songs for 1-2-year-olds.", "Stories and songs for ages 1 to 2."],
       ["Join Uc Master Gardeners", "Join UC Master Gardeners"],
-      ["No registration required, space available on a first-come, first-served basis.", "No registration required. Space is available on a first-come, first-served basis."],
+      SCCLD_NO_REGISTRATION_SPACE_EDIT,
       ["(e.g. computer, reference materials, notebook)", "(e.g., a computer, reference materials, notebook)"],
       ["Sessions at 10 a.m.-noon on the 2nd and 4th Fridays of most months September through June.", "Sessions run from 10 a.m. to noon on the 2nd and 4th Fridays of most months, September through June."],
       ["Do you have...... a stuffed animal with the stuffing leaking out?... a shirt with a missing button?... a hole you want to patch?... a stain you want to cover up?", "Do you have a stuffed animal with the stuffing leaking out, a shirt with a missing button, a hole you want to patch, or a stain you want to cover up?"],
