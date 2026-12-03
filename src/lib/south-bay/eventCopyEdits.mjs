@@ -481,6 +481,14 @@ const EDITS = {
       ],
       ["The one hour time slots to pick from are as follows:", "Choose one of these one-hour time slots:"],
       [
+        "Sessions are one hour in length. Be ready to share a current resume and the description for the job you applied for. If you can, dress as you would for the interview. " +
+          "You must register for this event and registration ends the Thursday before the program. If you registered successfully, you will get a registration confirmation email with a link to pick your choice of time for this Saturday's program. " +
+          "Each session is one hour (15-30 minutes for interviewing + 30-45 minutes for helpful feedback). Choose one of these one-hour time slots:",
+        "Be ready to share a current resume and the description for the job you applied for. If you can, dress as you would for the interview. " +
+          "Registration is required and closes the Thursday before the program. The confirmation email includes a link to choose a time for Saturday. " +
+          "Each session lasts one hour, with 15-30 minutes for the interview and 30-45 minutes for feedback. Choose one of these time slots:",
+      ],
+      [
         /Please note that there is a (\d+) minute buffer to include any set up and help prevent any overlap between appointments\./g,
         "A $1-minute buffer allows for setup and helps keep appointments from overlapping.",
       ],
