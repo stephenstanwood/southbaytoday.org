@@ -4189,6 +4189,8 @@ const EDITS = {
       [/^Documentary Screening-Zora Neale Hurston: Claiming Space$/g, "Documentary Screening – Zora Neale Hurston: Claiming a Space"],
     ],
     description: [
+      // Normalize the source sentence before matching the whole Music & Movement description.
+      ["This program is meant for families with children and no previous experience is needed!", "This program is meant for families with children, and no previous experience is needed!"],
       [
         "Bring your dancing feet to the Mitchell Park Library on Wednesday evenings for Music & Movement with Librarian Celina. Build early literacy skills through movement, songs, and dance. Instruments, songs, and dance moves will all be introduced so that everyone will be able to enjoy moving along to the music. This program is meant for families with children, and no previous experience is needed!",
         "Join Librarian Celina at Mitchell Park Library on Wednesday evenings for Music & Movement. Families with children learn songs and dance moves, try instruments, and build early literacy skills. No previous experience is needed.",
@@ -4361,7 +4363,6 @@ const EDITS = {
       ["It is impossible to leave the pleasant life", "It is impossible to live the pleasant life"],
       ["Registration is not required but you will receive", "Registration is not required, but you will receive"],
       ["It is open to all levels of experience and no registration is required.", "It is open to all levels of experience, and no registration is required."],
-      ["This program is meant for families with children and no previous experience is needed!", "This program is meant for families with children, and no previous experience is needed!"],
       ["In this workshop folks will make", "In this workshop, folks will make"],
       ["We will be only hand sewing in this workshop.", "We will only be hand sewing in this workshop."],
       ["Workshop suitable for the advanced beginner, intermediate, or advanced sewist.", "The workshop is suitable for the advanced beginner, intermediate, or advanced sewist."],
@@ -5752,6 +5753,8 @@ const EDITS = {
       ],
     ],
     blurb: [
+      // Normalize the venue spelling before matching the cached concert blurbs.
+      SCU_MISSION_NAME_EDIT,
       [
         /^Watch parishioners from Sacred Heart Parish and Teatro Corazon perform the (\d+(?:st|nd|rd|th)) re-enactment of Our Lady of Guadalupe at Mission Santa Clara\.$/g,
         "Watch parishioners from Sacred Heart Parish's Teatro Corazón present the $1 reenactment of the story of Our Lady of Guadalupe at Mission Santa Clara.",
@@ -5764,7 +5767,6 @@ const EDITS = {
         "Hear The Choral Project perform its December concert in the setting of Mission Santa Clara de Asís.",
         "Hear The Choral Project's December concert at Mission Santa Clara de Asís.",
       ],
-      SCU_MISSION_NAME_EDIT,
       [
         "Watch Santa Clara Women's Basketball host UC Santa Cruz at the Leavey Center, with a teddy bear donation and Daughter Date theme.",
         "Watch Santa Clara's women's basketball team host UC Santa Cruz at the Leavey Center for the Broncos Teddy Bear Donation and Daughter Date game.",
