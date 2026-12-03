@@ -3752,8 +3752,9 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
   const t = `${title} ${cleanDesc} ${type} ${venue}`.toLowerCase();
   const titleLower = title.toLowerCase();
   // Library Friends groups use these titles for public sales of books and media.
+  // BiblioCommons may prefix the source title before display cleanup.
   // https://www.sjpl.org/friends/
-  if (/^(?:friends of\b.*|foundation and friends|fopal)\s+book sale$/.test(titleLower.trim())) return "market";
+  if (/^(?:external event:\s*)?(?:friends of\b.*|foundation and friends|fopal)\s+book sale$/.test(titleLower.trim())) return "market";
   // Bookstores host author talks and book launches — even when the description
   // mentions sports (e.g. a runner discussing a memoir), it's an arts/literary
   // event, not a sports event. Check before the sports/education rules below.
@@ -3771,6 +3772,9 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
   if (venueLower === "calabazas library" && /^calabazas adult activities:\s*games$/.test(titleLower.trim())) return "community";
   // Library tutoring belongs with educational programs across branches.
   if (/\blibrary\b/.test(venueLower) && /^homework help\b/.test(titleLower.trim())) return "education";
+  // Engineering Explorers is a hands-on STEAM series. "Performance" describes
+  // the prototypes students test.
+  if (/\blibrary\b/.test(venueLower) && /^engineering explorers(?:\s*:|$)/.test(titleLower.trim())) return "education";
   // SJPL's fine-credit shifts are library volunteering. Keep sessions advertised for families in Family.
   // https://sjpl.bibliocommons.com/v2/events/6984cee8cbf6405d35666d14
   if (/\blibrary\b/.test(venueLower) && /\bbranch buddy\b|^volunteer away your fines\b/.test(titleLower)) {

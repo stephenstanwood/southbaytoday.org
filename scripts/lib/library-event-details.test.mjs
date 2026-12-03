@@ -96,11 +96,21 @@ test("library Friends book sales appear under Markets", async () => {
     ["Friends of the Tully Branch Book Sale", "Tully Library"],
     ["Friends of the Campbell Library Used Book Sale", "Campbell Library"],
     ["FOPAL Book Sale", "Cubberley Community Center"],
+    ["External Event: FOPAL Book Sale", "Cubberley Community Center"],
     ["Foundation and Friends Book Sale", "Northside Library"],
   ]) {
     assert.equal(inferCategory(title, description, "", venue), "market");
   }
   assert.equal(inferCategory("Workshop: How to Run a Book Sale", "Learn new skills.", "", "Tully Library"), "education");
+});
+
+test("Berryessa Library's parachute engineering workshop belongs in Education", async () => {
+  const { inferCategory } = await import("../generate-events.mjs");
+  assert.equal(inferCategory(
+    "Engineering Explorers: Parachute Design",
+    "Students will test a parachute, then redesign it to improve its performance.",
+    "", "Berryessa Library", ["Kids, ages 5-10"],
+  ), "education");
 });
 
 test("Northside Library's December 4 sale keeps its published patio and noon finish", () => {
