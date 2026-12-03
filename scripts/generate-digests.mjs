@@ -112,7 +112,9 @@ const CITIES = [
       },
     ],
   },
-  { city: "san-jose",      stoaCity: "San Jose",      cityName: "San José",      schedule: "Tuesdays",                agendaUrl: "https://sanjose.legistar.com/Calendar.aspx",      legistar: "sanjose",      legistarApi: "sanjose" },
+  // A Rules Committee agenda can arrive tagged as Council. Keep the
+  // latest verified regular Council agenda while it is recent.
+  { city: "san-jose",      stoaCity: "San Jose",      cityName: "San José",      schedule: "Tuesdays",                agendaUrl: "https://sanjose.legistar.com/Calendar.aspx",      legistar: "sanjose",      legistarApi: "sanjose", preferRecentCouncilAgenda: true },
   { city: "mountain-view", stoaCity: "Mountain View", cityName: "Mountain View", schedule: "2nd and 4th Tuesday",   agendaUrl: "https://mountainview.legistar.com/Calendar.aspx", legistar: "mountainview", legistarApi: "mountainview",
     // The upstream feed tags routine advisory committee agendas as City Council.
     preferRecentCouncilAgenda: true },

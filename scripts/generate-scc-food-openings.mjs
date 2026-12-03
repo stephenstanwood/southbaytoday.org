@@ -259,6 +259,9 @@ const SOURCE_ID_SKIP = new Set([
   // County inspections show the diner was already operating at this address.
   // https://eservices.sccgov.org/FacilityInspection/Home/ShowDetail/PR0303560
   "SR0886460",
+  // A Bite of Wyoming already serves diners at 2227 Alum Rock Ave.
+  // https://www.sanjose.org/listings/bite-wyoming
+  "SR0886822",
   // County records identify this café rework address as Apple IL-4.
   // https://data.sccgov.org/resource/skd7-7ix3.json?record_id=SR0845400
   "SR0884416",
