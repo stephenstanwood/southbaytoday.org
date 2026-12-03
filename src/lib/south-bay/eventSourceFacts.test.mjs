@@ -56,6 +56,16 @@ test("dated source corrections retain public admission and venue facts on refres
   assert.equal(concert.cost, "paid");
   assert.match(concert.attendanceNote, /\$50 standard.*\$45.*\$25/);
   assert.deepEqual(applyVerifiedEventFacts(concert), concert);
+
+  const reenactment = {
+    date: "2026-12-06",
+    url: "https://events.scu.edu/diversity/event/339910-la-virgen-del-tepayac-our-lady-of-guadalupe",
+    title: "La Virgen del Tepayac (Our Lady of Guadalupe)",
+    time: "12:00 PM",
+  };
+  assert.deepEqual(applyVerifiedEventFacts(reenactment), {
+    ...reenactment, title: "La Virgen del Tepeyac (Our Lady of Guadalupe)",
+  });
 });
 
 test("December 3 Stanford talks preserve free admission and the organizer's signup terms", () => {

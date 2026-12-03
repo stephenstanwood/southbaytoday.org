@@ -1966,6 +1966,14 @@ const CORRECTIONS = [
       return facts;
     },
   },
+  // SCU's dated calendar has a typo in the name of the annual reenactment.
+  // https://news.scu.edu/faith-and-fiesta-2/
+  {
+    date: "2026-12-06",
+    url: "https://events.scu.edu/diversity/event/339910-la-virgen-del-tepayac-our-lady-of-guadalupe",
+    aliasUrls: ["https://events.scu.edu/event/339910-la-virgen-del-tepayac-our-lady-of-guadalupe"],
+    facts: { title: "La Virgen del Tepeyac (Our Lady of Guadalupe)" },
+  },
   // The library's screening copy repeats an outdated 100% score.
   // https://www.rottentomatoes.com/m/paddington_2
   {
