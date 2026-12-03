@@ -1,10 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fingerprint, resolveEventImages } from "../../src/lib/south-bay/eventImages.mjs";
-import { eventPhotoSources, eventStockPhoto, stockPhotoByUrl } from "../../src/lib/south-bay/eventStockPhotos.mjs";
+import { eventPhotoSources, eventStockPhoto, eventStockPhotoProblem, isRetiredEventPhoto, stockPhotoByUrl } from "../../src/lib/south-bay/eventStockPhotos.mjs";
+import published from "../../src/data/south-bay/upcoming-events.json" with { type: "json" };
 import photos from "../../src/data/south-bay/event-stock-photos.json" with { type: "json" };
 
 const crowd = "https://images.unsplash.com/photo-1770732165218-aaaf6c5f320d?w=240";
@@ -37,9 +38,29 @@ test("listings and saved day plans keep real sources first and drop old category
   assert.deepEqual(eventPhotoSources({ ...card, image: crowd }, ref), [ref, books.image]);
   assert.deepEqual(eventPhotoSources({ ...card, image: actual }, ref), [actual, ref, books.image]);
   assert.deepEqual(eventPhotoSources({ ...card, image: books.image }, null), [books.image]);
+  const chess = { ...library, title: "Chess Club", image: books.image };
+  assert.deepEqual(eventPhotoSources(chess, null), [eventStockPhoto(chess).image]);
   assert.deepEqual(eventPhotoSources({ ...unknown, image: crowd }, null), []);
   assert.equal(stockPhotoByUrl(actual), null);
   assert.equal(stockPhotoByUrl(books.image.split("?")[0]).photographer, books.photographer);
+});
+
+test("the published calendar contains only relevant stock photos", () => {
+  const failures = published.events.flatMap(event => {
+    const issue = eventStockPhotoProblem(event);
+    return issue ? [[event.title, issue]] : [];
+  });
+  assert.deepEqual(failures, []);
+});
+
+test("archived events and saved default plans cannot republish a retired category photo", () => {
+  const read = name => JSON.parse(readFileSync(new URL(`../../src/data/south-bay/${name}.json`, import.meta.url), "utf8"));
+  const records = [
+    ...read("events-archive").events,
+    ...read("events-retired").entries.map(entry => entry.event),
+    ...Object.values(read("default-plans").plans).flatMap(plan => plan.cards),
+  ];
+  assert.deepEqual(records.filter(record => isRetiredEventPhoto(record?.image)).map(record => record.title || record.name), []);
 });
 
 test("a refresh upgrades carried stock, respects event artwork, and repeats offline", async (t) => {

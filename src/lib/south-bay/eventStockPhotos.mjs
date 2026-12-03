@@ -75,22 +75,38 @@ function eventPhotoTopic(event, title) {
   return null;
 }
 
-export function eventStockPhoto(event) {
-  const title = (event.title || event.name || "").replace(/[’‘]/g, "'");
+function eventTitle(event) {
+  return (event.title || event.name || "").replace(/[’‘]/g, "'");
+}
+
+export function eventStockPhoto(event, preferred = null) {
+  const title = eventTitle(event);
   const topic = eventPhotoTopic(event, title);
   if (!topic) return null;
+  const choices = photos[topic];
+  if (preferred && choices.includes(preferred)) return preferred;
   // A series keeps its picture across dates, feed reordering and refreshes.
   const series = [title, event.venue, event.city].join("|").toLowerCase();
   let hash = 0;
   for (const char of series) hash = (Math.imul(hash, 31) + char.charCodeAt(0)) >>> 0;
-  const choices = photos[topic];
   return choices[hash % choices.length];
+}
+
+// Validate the final feed before publication. A source may host its own
+// event artwork on Unsplash, so only audit the stock assets we selected.
+export function eventStockPhotoProblem(event) {
+  if (isRetiredEventPhoto(event?.image)) return "retired category photo";
+  const stock = stockPhotoByUrl(event?.image);
+  if (!stock) return null;
+  const topic = eventPhotoTopic(event, eventTitle(event));
+  return topic && photos[topic].includes(stock) ? null : "stock photo does not match the activity or setting";
 }
 
 /** Photo order for event listings and saved plans, including older crops. @returns {string[]} */
 export function eventPhotoSources(event, venuePhotoUrl) {
   const storedStock = stockPhotoByUrl(event.image);
   const sourceImage = storedStock || isRetiredEventPhoto(event.image) ? null : event.image;
-  const stock = storedStock ?? eventStockPhoto(event);
+  // A saved plan can omit the description that identified its subject.
+  const stock = eventStockPhoto(event, storedStock) ?? (event.source === "event" ? storedStock : null);
   return [sourceImage, venuePhotoUrl, stock?.image].filter(Boolean);
 }
