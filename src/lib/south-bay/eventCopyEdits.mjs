@@ -489,6 +489,18 @@ const EDITS = {
           "Each session lasts one hour, with 15-30 minutes for the interview and 30-45 minutes for feedback. Choose one of these time slots:",
       ],
       [
+        "You applied for a job and received a call back for an interview. Congratulations! Do you want help preparing for the interview?",
+        "Got a callback for a job interview?",
+      ],
+      [
+        "Be ready to share a current resume and the description for the job you applied for.",
+        "Be ready to share a current resume and the job description.",
+      ],
+      [
+        "Join our wonderful volunteer instructor Audrey Chen for line dancing classes. Have fun and enjoy music while performing calorie-burning dance movements! Please note this will be an indoor program.",
+        "Volunteer instructor Audrey Chen leads indoor line dancing classes set to music.",
+      ],
+      [
         /Please note that there is a (\d+) minute buffer to include any set up and help prevent any overlap between appointments\./g,
         "A $1-minute buffer allows for setup and helps keep appointments from overlapping.",
       ],
@@ -4116,6 +4128,10 @@ const EDITS = {
       ],
       PALO_ALTO_PHOTOGRAPHY_NAME_EDIT,
       [": NOT Available", ": unavailable"],
+      [
+        "Registration opens two weeks before the event date and is preferred for each individual session to adequately accommodate seating.",
+        "Registration opens two weeks before the event. The library encourages you to register for each session so it can plan seating.",
+      ],
       [
         "Are you getting ready to apply for Medicare and are confused by the different plans to choose from?",
         "Getting ready to apply for Medicare and unsure which plan to choose?",

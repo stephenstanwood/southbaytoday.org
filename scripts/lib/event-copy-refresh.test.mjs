@@ -332,6 +332,7 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-02-library-and-montalvo.json", import.meta.url))));
 const interviewCoachingFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-02-interview-coaching.json", import.meta.url)));
 audits.push(interviewCoachingFixture);
+audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-02-dance-and-wellness.json", import.meta.url))));
 
 test("interview coaching keeps the verified signup and document deadlines distinct", () => {
   const { events, sourceText, reviewed, source } = interviewCoachingFixture.cases[0];
