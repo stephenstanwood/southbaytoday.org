@@ -5248,6 +5248,14 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Hear Jana Hunter's talk on who controls time in Habsburg Bohemia and how it shaped nation, empire and sovereignty.",
+        "Hear Jana Hunter discuss who controlled time in Habsburg Bohemia and how that authority shaped nation, empire, and sovereignty.",
+      ],
+      [
+        "Hear Maisha Winn discuss Independent Black Institutions and the literary imagination in conversation with Ph.D. student Kindred Obas.",
+        "Hear Maisha Winn discuss independent Black institutions and the literary imagination with Ph.D. student Kindred Obas.",
+      ],
+      [
         "Hear the Stanford Percussion Ensemble play contemporary percussion works under director Marty Thenell, with free admission at Dinkelspiel Auditorium.",
         "Marty Thenell directs the Stanford Percussion Ensemble in a program of contemporary percussion works at Dinkelspiel Auditorium. Admission is free.",
       ],
@@ -5332,6 +5340,10 @@ const EDITS = {
       ['"Eterna Tour 2026".', '"Eterna Tour 2026."'],
       ['"Hope For Civilization".', '"Hope For Civilization."'],
       ["! * Tickets go on sale", "! Tickets go on sale"],
+      [
+        "Sunami is bringing Holiday In The Bay to San Jose Civic on Saturday, December 26th! Tickets go on sale Friday, October 23rd @ 10 AM.",
+        "Sunami brings Holiday in the Bay to San Jose Civic on Saturday, December 26. Tickets were scheduled to go on sale Friday, October 23, at 10 AM.",
+      ],
       ["HA*ASH,", "Ha*Ash,"],
       ["NO ME Hablen De Amor", "No Me Hablen De Amor"],
       ["Valerie: A Tribute to Amy Winehouse, pays", "Valerie: A Tribute to Amy Winehouse pays"],
@@ -5351,6 +5363,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Hear Sunami perform Holiday in the Bay live at San Jose Civic.",
+        "Catch Sunami live at San Jose Civic for Holiday in the Bay.",
+      ],
       COME_FROM_AWAY_NAME_EDIT,
       [/See Panchiko perform at San Jose Civic as part of their USA Spring Tour, with doors for the (\d{1,2}:\d{2} [AP]M) show\./g, "See Panchiko's $1 show at San Jose Civic on their USA Spring Tour."],
       ["perform on their Born This Way tour stop.", "perform on their Born This Way tour."],
