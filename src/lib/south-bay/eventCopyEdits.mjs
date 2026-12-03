@@ -272,6 +272,7 @@ const EDITS = {
   },
   "San Jose Public Library": {
     title: [
+      [/^Fun with Micro: ?bit and MicroBlocks$/gi, "Fun with micro:bit and MicroBlocks"],
       [
         /^One-On-One Tech Help$/g,
         "One-on-One Tech Help",
@@ -375,6 +376,56 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        /On (\d{1,2}\/\d{1,2}), our Storytime will be Pets themed\./g,
+        "On $1, storytime will feature pets.",
+      ],
+      [
+        'Then, due to a generous community donation of brand new/mint condition small stuffed animals, during Stay & Play we will have a "Faux Paws" pet adoption.',
+        'During Stay & Play, children can take part in a "Faux Paws" adoption. The community donated small stuffed animals in new or like-new condition.',
+      ],
+      [
+        "Children can choose a friend to take home, and we will have adoption certificates to commemorate the moment as well as encourage personal responsibility needed for pet ownership. While supplies last; first-come, first-served.",
+        "Children can choose a stuffed animal to take home. Adoption certificates mark the occasion and encourage the responsibility that comes with pet ownership. Stuffed animals are available on a first-come, first-served basis while supplies last.",
+      ],
+      [
+        /Storytime: (\d{1,2}:\d{2})-(\d{1,2}:\d{2} [AP]M); Stay & Play\/"Faux Paws" Pet Adoption (\d{1,2}:\d{2} [AP]M)-(\d{1,2}:\d{2} [AP]M)\./g,
+        'Storytime runs from $1 to $2. Stay & Play and the "Faux Paws" pet adoption run from $3 to $4.',
+      ],
+      [
+        /using Micro: ?bit, a tiny computer board, and Micro ?Blocks, a visual block coding language\./gi,
+        "using a micro:bit, a tiny computer board, and MicroBlocks, a visual block coding language.",
+      ],
+      ["or a Mac Book with a USB-A adapter.", "or a MacBook with a USB-A adapter."],
+      [
+        "Each participant will work on their own device with live instructor support throughout. There will be a live demonstration of the 3D printer working.",
+        "Each participant will work on their own device with live instructor support throughout. See a live demonstration of a 3D printer.",
+      ],
+      [
+        "Parents need to stay with their children if the children do not have/know their username and password for Tinkercad.",
+        "Parents must stay with children who don't have a Tinkercad account or don't know their login details.",
+      ],
+      ["author of Love Letters To The Dirty South.", "author of Love Letters to the Dirty South."],
+      [
+        "discuss the entanglement and impacts of the carceral system on the Vietnamese American refugees and their families.",
+        "discuss how Vietnamese American refugees and their families encounter and are affected by the carceral system.",
+      ],
+      [
+        "Following a brief talk about her journey, the floor will open for an interactive Q&A and refreshments.",
+        "A brief talk about her journey will be followed by a Q&A and refreshments.",
+      ],
+      [
+        "Copies of the book will be available for purchase by the Friends of the Tully Library and a portion of proceeds will go toward library programs.",
+        "Copies of the book will be available for purchase through the Friends of the Tully Library. A portion of the proceeds will go toward library programs.",
+      ],
+      [
+        "This program is: Balloon Inflator: A fun demo where everyday ingredients generate gas to blow up a balloon.",
+        "In the Balloon Inflator demo, everyday ingredients generate gas that inflates a balloon.",
+      ],
+      [
+        "In this drop-in program participants will learn to make simple tissue paper flowers",
+        "In this drop-in program, participants will learn to make simple tissue paper flowers",
+      ],
       [
         "Stop by Edenvale Branch at the Information desk to pick up a STEM Kit: Buzz Off.",
         "Pick up a Buzz Off STEM kit at the information desk at Edenvale Branch Library.",
@@ -1089,6 +1140,10 @@ const EDITS = {
       ["experimentos y creaciones práctica,", "experimentos y creaciones prácticas,"],
       ["ciencia, tecnología, ingeniería, y matemáticas", "ciencia, tecnología, ingeniería y matemáticas"],
       ["super easy to understand, and beginner friendly,", "super easy to understand and beginner-friendly,"],
+      [
+        "The sessions will be super easy to understand and beginner-friendly, mainly just teaching speech and debate and helping students gain confidence through public speaking.",
+        "The sessions are designed for beginners.",
+      ],
       SJPL_TICKETS_AND_PARTICIPATION_EDIT,
       ["Presented by Alicia, who has been practicing yoga for years.", "Alicia, who has practiced yoga for years, leads the class."],
       [/(Recommended for ages \d+-\d+) Free\. Registration Required\./g, "$1. Free. Registration required."],
@@ -2714,6 +2769,27 @@ const EDITS = {
     ],
     blurb: [
       [
+        /Bring kids ages (\d+[-–]\d+) and their caregivers to a pets-themed storytime, then stay to play at the stuffed-animal "Faux Paws" adoption\./g,
+        'Kids ages $1 and their caregivers can join a pet-themed storytime, then stay to play and adopt a stuffed animal at "Faux Paws."',
+      ],
+      [
+        /Code with kids ages (\d+[-–]\d+) on Micro: ?bit boards and MicroBlocks, a visual block language, to see how hardware and software work together\./g,
+        "Kids ages $1 can program a micro:bit board with MicroBlocks and see how hardware and software work together.",
+      ],
+      [
+        "Hear author Dr. Thao Ha talk about her memoir on loving, longing for, and losing someone incarcerated, in a community conversation.",
+        "Join a community conversation with Dr. Thao Ha about her memoir on loving, longing for, and losing someone who is incarcerated.",
+      ],
+      [
+        "Build with piles of LEGO bricks, with Duplo for younger kids, and ask the librarian for a Lego Challenge if you want something harder.",
+        "Build with LEGO bricks and ask the librarian for a LEGO Challenge if you want a harder build. DUPLO bricks are available for younger kids.",
+      ],
+      ["one-on-one or small group storytime", "one-on-one or small-group storytime"],
+      [
+        "Shop a large collection of used books at the King Library's fundraising book sale, cash or card accepted.",
+        "Browse a large collection of used books at the King Library's fundraising sale. Cash and credit cards are accepted.",
+      ],
+      [
         "Get free one-on-one tech mentoring in Vietnamese for smartphones, app downloads and video calls with family at this Friday afternoon session.",
         "Get free one-on-one tech help in Vietnamese this Friday afternoon. Ask about smartphones, downloading apps, or making video calls with family.",
       ],
@@ -3048,6 +3124,7 @@ const EDITS = {
       [/^Charo Have Yourself a Cuchi Little Christmas$/g, "Charo: Have Yourself a Cuchi Little Christmas"],
     ],
     description: [
+      ["David Benoit Xmas", ""],
       [/^Charo Christmas$/g, "Charo's holiday show features flamenco guitar, comedy, and dancing."],
       ["OA Susan O'Malley", ""],
       ["RSVP Lowrider Art Showcase", ""],
@@ -4390,6 +4467,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        /Shop holiday gifts from more than (\d+) South Bay artisans and watch live creative process demos along Castro Street\./g,
+        "Shop for holiday gifts from more than $1 South Bay artisans and watch live craft demonstrations along Castro Street.",
+      ],
+      [
         "Dance to a DJ, nibble light refreshments, and dress in festive attire at this holiday gala for ages 55 and up.",
         "Dance to music from a DJ and enjoy light refreshments at this holiday gala for ages 55 and up. Festive attire is encouraged.",
       ],
@@ -4566,6 +4647,18 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        /Holiday gift market with (\d+\+) South Bay artisans, live creative process demos, and fresh inventory, set downtown on Castro Street\./g,
+        "This holiday gift market brings $1 South Bay artisans, new items, and live demonstrations of how the work is made to downtown Castro Street.",
+      ],
+      [
+        /Two-day oil portrait workshop with Dustin Adamson, meeting Thursdays December (\d+) and (\d+), (\d{1,2}(?::\d{2})? [ap]\.m\.)[–-](\d{1,2}(?::\d{2})? [ap]\.m\.) The fee is/g,
+        "Dustin Adamson leads a two-day oil portrait workshop on Thursdays, December $1 and $2, from $3 to $4 The fee is",
+      ],
+      [
+        /^Charm bracelet making workshop with Em Sweet for ages (\d+) and up\./g,
+        "Make a charm bracelet with Em Sweet in a workshop for ages $1 and up.",
+      ],
       [
         "Seniors 55+ can have hot cocoa and casual conversation with Mountain View police officers, with pool and ping pong available. There is no formal agenda.",
         "Adults 55 and up can sip hot cocoa and chat with Mountain View police officers. Pool and ping-pong are available, and there is no formal agenda.",
@@ -5042,6 +5135,7 @@ const EDITS = {
   },
   "Stanford Events": {
     title: [
+      ["DAAAS x Ccsre Autumn Gathering", "DAAAS x CCSRE Autumn Gathering"],
       [/^Jana Hunter- (?=The Child of Freedom:)/g, "Jana Hunter — "],
       [/^E-Iper Autumn Ms Capstone Symposium$/gi, "E-IPER Autumn MS Capstone Symposium"],
       [
@@ -5107,6 +5201,11 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        /from (\d{1,2}(?::\d{2})? [AP]M) ?[-–] ?(\d{1,2}(?::\d{2})? [AP]M) in the Ccsre Conference Room/gi,
+        "from $1 to $2 in the CCSRE Conference Room",
+      ],
+      ["Ccsre Conference Room", "CCSRE Conference Room"],
       [
         "With Guest Speaker: Dr. Lilach Nethanel, Senior Lecturer, Department for Hebrew Literature and the Literature of Jewish Languages Bar-Ilan University",
         "Guest speaker Dr. Lilach Nethanel is a senior lecturer in Bar-Ilan University's Department for Hebrew Literature and the Literature of Jewish Languages.",
@@ -5247,6 +5346,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Gather with colleagues in the Ccsre Conference Room for the DAAAS x Ccsre Autumn Gathering marking the end of fall quarter.",
+        "Celebrate the end of fall quarter at the DAAAS x CCSRE Autumn Gathering in the CCSRE Conference Room.",
+      ],
       [
         "Hear Jana Hunter's talk on who controls time in Habsburg Bohemia and how it shaped nation, empire and sovereignty.",
         "Hear Jana Hunter discuss who controlled time in Habsburg Bohemia and how that authority shaped nation, empire, and sovereignty.",

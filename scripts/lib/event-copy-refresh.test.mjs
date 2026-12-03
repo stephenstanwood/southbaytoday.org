@@ -326,6 +326,29 @@ audits.push(printingAndGamesFixture);
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-02-post-refresh.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-02-concert-and-talks.json", import.meta.url))));
 
+const december2EveningFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-02-evening-refresh.json", import.meta.url)));
+audits.push(december2EveningFixture);
+
+test("Faux Paws storytime copy keeps revised times and supply conditions", () => {
+  const row = december2EveningFixture.cases.find(({ field, events }) =>
+    field === "description" && events[0].title.includes("Faux Paws"));
+  const laterTimes = text => text.replaceAll("4:30", "4:45").replaceAll("5:00 PM", "5:15 PM");
+  const source = {
+    ...row.events[0], source: row.source, description: polishDescription(laterTimes(row.refreshed)),
+  };
+  assert.deepEqual(polishReviewedEventCopy(source), { ...source, description: laterTimes(row.reviewed) });
+  const otherPublisher = { ...source, source: "Different publisher" };
+  assert.deepEqual(polishReviewedEventCopy(otherPublisher), otherPublisher);
+});
+
+test("Montalvo removes the concert shorthand only when it is the whole description", () => {
+  const row = december2EveningFixture.cases.find(({ source }) => source === "Montalvo Arts Center");
+  const event = { ...row.events[0], source: row.source, description: row.refreshed + ". Doors open early." };
+  assert.deepEqual(polishReviewedEventCopy(event), event);
+  const otherPublisher = { ...event, source: "Different publisher", description: row.refreshed };
+  assert.deepEqual(polishReviewedEventCopy(otherPublisher), otherPublisher);
+});
+
 test("Stanford curator tour keeps the verified RSVP directions on refresh", () => {
   const fixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-02-stanford-curator-tour.json", import.meta.url)));
   const { attendanceNote, ...source } = fixture.event;
@@ -1010,7 +1033,7 @@ test("November 12 copy repairs preserve revised source facts, attendance and pub
       venue: "Updated Branch Library", url: "https://example.org/updated",
     };
     const next = polishReviewedEventCopy(original);
-    assert.deepEqual(next, { ...original, description: revise(row.reviewed) + suffix });
+    assert.deepEqual(next, { ...original, description: revise(latestReviewedCopy(row)) + suffix });
     assert.deepEqual(numbers(next.description), numbers(original.description));
     assert.deepEqual(identifiers(next.description), identifiers(original.description));
     assert.deepEqual(polishReviewedEventCopy(next), next);
