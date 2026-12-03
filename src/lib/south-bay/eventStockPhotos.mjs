@@ -1,0 +1,96 @@
+import photos from "../../data/south-bay/event-stock-photos.json" with { type: "json" };
+
+// These ten photos were once assigned to whole categories. Old feeds and
+// saved day plans can carry different crops of the same photo.
+const retiredPhotos = new Set([
+  "photo-1768509196851-16084e78f6ac", "photo-1770732165218-aaaf6c5f320d",
+  "photo-1776185736724-d57571691c7a", "photo-1763889245414-7f6e8e2a34ce",
+  "photo-1585587731438-4cc79067ab96", "photo-1761339236791-de5fe2d4bd36",
+  "photo-1767584413129-2ad2941b7e46", "photo-1766977752227-4131b0033b47",
+  "photo-1574868347354-b2b8222cf422", "photo-1761027204911-d8c4ebe2e64d",
+]);
+
+function photoId(url) {
+  return typeof url === "string"
+    ? url.match(/^https?:\/\/images\.unsplash\.com\/(photo-[\w-]+)(?:[?#]|$)/i)?.[1]
+    : undefined;
+}
+
+const photosById = new Map(Object.values(photos).flat().map(p => [photoId(p.image), p]));
+
+export function isRetiredEventPhoto(url) {
+  return retiredPhotos.has(photoId(url));
+}
+
+export function stockPhotoByUrl(url) {
+  return photosById.get(photoId(url)) ?? null;
+}
+
+// Match what people are doing before looking at where they're doing it.
+// Broad labels such as "community", "family" and "education" describe an
+// audience, not something a photographer could point a camera at.
+const activities = [
+  ["chess", /\bchess\b/i],
+  ["boardGames", /\b(?:board[\s-]?games?|tabletop|game night|dungeons (?:and|&) dragons)\b/i],
+  ["yarn", /\b(?:yarn|knit(?:s|ting)?|crochet(?:ing)?|fiber arts?)\b/i],
+  ["piano", /\bpiano\b/i],
+  ["guitar", /\bguitars?\b/i],
+  ["strings", /\b(?:violin|viola|cello|string (?:quartet|ensemble|orchestra))\b/i],
+  ["ballet", /\b(?:ballet|nutcracker)\b/i],
+  ["basketball", /\b(?:basketball|(?:santa cruz|golden state) warriors)\b/i],
+  ["football", /\b(?:football|49ers)\b/i],
+  ["running", /\b(?:[0-9]+[\s-]?k|marathon|fun run|turkey trot)\b/i],
+  ["markets", /\bfarmers?'? market\b/i],
+  ["train", /\b(?:train ride|lights train|railroad|railway)\b/i],
+  ["lights", /\b(?:tree[\s-]lighting|holiday lights?|christmas lights?)\b/i],
+  ["drinks", /\b(?:cocktails?|christmas bar|mixology)\b/i],
+  ["cocoa", /\b(?:hot chocolate|cocoa)\b/i],
+  ["gardening", /\b(?:garden(?:ing|ers?)?|orchard|planting|horticulture)\b/i],
+  ["trails", /\b(?:hikes?|hiking|trails?|trek|nature walk|walk with a naturalist)\b/i],
+  ["technology", /\b(?:coding|programming|computer (?:basics|class|help)|tech (?:help|mentor))\b/i],
+  ["books", /\b(?:story[\s-]?times?|book[\s-]?(?:clubs?|sales?|fairs?|talks?|discussions?|signings?|swaps?)|author (?:talk|visit|reading)|read[\s-]aloud|poetry|reading)\b/i],
+  ["crafts", /\b(?:watercolou?r|painting|crafts?|crafternoons?|art supplies)\b/i],
+  ["gallery", /\b(?:art[\s-]?walk|art (?:exhibit(?:ion)?|gallery)|open studios?|gallery)\b/i],
+  ["music", /\b(?:concert|recital|choir|chorale|orchestra|symphony|jazz|band|chamber music|carol sing)\b/i],
+  ["stage", /\b(?:theat(?:er|re)|stand[\s-]?up comedy|musical theatre)\b/i],
+  ["meetings", /\b(?:town hall|city council|public hearing|commission meeting|community outreach meeting)\b/i],
+];
+
+function eventPhotoTopic(event, title) {
+  const { venue, source } = event;
+  // The introduction can identify an activity behind a series name. Stop
+  // before registration, parking and other boilerplate later in the listing.
+  const intro = (event.description || event.blurb || "").split(/[.!?\n]/, 1)[0].slice(0, 200);
+  for (const text of [title, intro]) {
+    const activity = activities.find(([, pattern]) => pattern.test(text));
+    if (activity) return activity[0];
+  }
+  const setting = [title, venue].join(" ");
+  if (/\b(?:librar(?:y|ies)|bookstore|booksellers?|books)\b/i.test(setting)
+      || (!venue && /\blibrar(?:y|ies)\b/i.test(source))) return "books";
+  if (/\b(?:gallery|museum of art|institute of contemporary art)\b|^ica san jos[eé]$/i.test(venue)) return "gallery";
+  if (/\bconcert hall\b/i.test(venue)) return "music";
+  if (/\b(?:theat(?:re|er)|comedy club|improv)\b/i.test(venue)) return "stage";
+  if (/\b(?:preserve|county park)\b/i.test(venue)) return "trails";
+  return null;
+}
+
+export function eventStockPhoto(event) {
+  const title = (event.title || event.name || "").replace(/[’‘]/g, "'");
+  const topic = eventPhotoTopic(event, title);
+  if (!topic) return null;
+  // A series keeps its picture across dates, feed reordering and refreshes.
+  const series = [title, event.venue, event.city].join("|").toLowerCase();
+  let hash = 0;
+  for (const char of series) hash = (Math.imul(hash, 31) + char.charCodeAt(0)) >>> 0;
+  const choices = photos[topic];
+  return choices[hash % choices.length];
+}
+
+/** Photo order for event listings and saved plans, including older crops. @returns {string[]} */
+export function eventPhotoSources(event, venuePhotoUrl) {
+  const storedStock = stockPhotoByUrl(event.image);
+  const sourceImage = storedStock || isRetiredEventPhoto(event.image) ? null : event.image;
+  const stock = storedStock ?? eventStockPhoto(event);
+  return [sourceImage, venuePhotoUrl, stock?.image].filter(Boolean);
+}

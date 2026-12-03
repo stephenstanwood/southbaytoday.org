@@ -4,7 +4,7 @@
 // Usage:
 //   node scripts/dry-run-event-images.mjs --dry     # report only
 //   node scripts/dry-run-event-images.mjs           # resolve + write back
-//   RESOLVE_EVENT_IMAGES_RECRAFT=1 node scripts/dry-run-event-images.mjs  # also Tier 3
+//   RESOLVE_EVENT_IMAGES_RECRAFT=1 node scripts/dry-run-event-images.mjs  # also generate event-specific art
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -27,7 +27,7 @@ const elapsed = ((Date.now() - t0) / 1000).toFixed(1);
 console.log(`\nStats (${elapsed}s):`);
 console.table(stats);
 
-const resolved = stats.tier1 + stats.tier2_cached + stats.tier2_fetched + stats.tier3_cached + stats.tier3_generated + stats.preexisting;
+const resolved = events.length - stats.final_missing;
 console.log(`\nResolved: ${resolved} / ${events.length} (${((resolved / events.length) * 100).toFixed(0)}%)`);
 
 if (!dryRun) {

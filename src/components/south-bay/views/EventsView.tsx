@@ -19,6 +19,7 @@ import {
   requiresAttendanceConfirmation,
 } from "../../../lib/south-bay/eventFilters.mjs";
 import { cleanDisplayCopy, cleanDisplayName } from "../../../lib/south-bay/displayText.mjs";
+import { eventPhotoSources, stockPhotoByUrl } from "../../../lib/south-bay/eventStockPhotos.mjs";
 import PageHero from "../PageHero";
 
 const CITIES: { id: City; name: string }[] = [
@@ -399,12 +400,6 @@ function computeRecurringMap(events: UpcomingEvent[]): Map<string, RecurringInfo
 
 // ── Event Card ─────────────────────────────────────────────────────────────
 
-function eventPhotoUrl(event: UpcomingEvent, w = 160, h = 160): string | null {
-  if (event.image) return event.image;
-  if (event.photoRef) return `/api/place-photo?ref=${encodeURIComponent(event.photoRef)}&w=${w}&h=${h}`;
-  return null;
-}
-
 function UpcomingEventCard({
   event,
   showDate,
@@ -422,14 +417,17 @@ function UpcomingEventCard({
   // Community/government events are always free, so the FREE badge adds nothing.
   const showBadge = badge !== null && !(event.cost === "free" && event.category === "community");
   const accent = CATEGORY_ACCENT[event.category] ?? CATEGORY_ACCENT.community;
-  const photo = eventPhotoUrl(event, 240, 240);
-  const [photoFailed, setPhotoFailed] = useState(false);
-  const [photoLoaded, setPhotoLoaded] = useState(false);
   const body = cleanDisplayCopy((event.blurb && event.blurb.trim()) ? event.blurb : event.description);
   const urgency = urgencyPill(event.date, event.time, event.endTime, todayIso, nowMins);
   const title = cleanDisplayName(meetingDisplayTitle(event.title, event.city));
   const venue = cleanDisplayName(event.venue);
   const virtual = isVirtualEvent(event);
+  const venuePhoto = event.photoRef && !virtual
+    ? `/api/place-photo?ref=${encodeURIComponent(event.photoRef)}&w=240&h=240` : null;
+  const [failedPhotos, setFailedPhotos] = useState<string[]>([]);
+  const [loadedPhoto, setLoadedPhoto] = useState<string | null>(null);
+  const photo = eventPhotoSources(event, venuePhoto).find(url => !failedPhotos.includes(url));
+  const stockCredit = stockPhotoByUrl(photo);
   const regLabel = registrationLabel(event);
   const timeLabel = event.time ? formatTimeRange(event.time, event.endTime, event.category === "sports") : null;
   const dateChip = showDate && event.displayDate ? event.displayDate : null;
@@ -444,20 +442,27 @@ function UpcomingEventCard({
       } as React.CSSProperties}
     >
       <div className="sb-event-card-media">
-        {photo && !photoFailed ? (
+        {photo ? (
           <img
-            className={`sb-event-card-photo${photoLoaded ? " is-loaded" : ""}`}
+            key={photo}
+            className={`sb-event-card-photo${loadedPhoto === photo ? " is-loaded" : ""}`}
             src={photo}
             alt=""
             loading="lazy"
             decoding="async"
-            onLoad={() => setPhotoLoaded(true)}
-            onError={() => setPhotoFailed(true)}
+            onLoad={() => setLoadedPhoto(photo)}
+            onError={() => setFailedPhotos(failed => [...failed, photo])}
           />
         ) : (
           <span className="sb-event-card-fallback" aria-hidden="true">
             {accent.emoji}
           </span>
+        )}
+        {stockCredit && (
+          <a className="sb-event-photo-credit" href={stockCredit.unsplashUrl}
+            aria-label={`Stock photo by ${stockCredit.photographer} on Unsplash`}>
+            {stockCredit.photographer} · Unsplash
+          </a>
         )}
       </div>
 

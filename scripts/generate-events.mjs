@@ -12342,9 +12342,8 @@ async function main() {
   console.log(`   Tier 2 OG fetched:     ${imgStats.tier2_fetched}`);
   console.log(`   Tier 2 OG missed:      ${imgStats.tier2_missed}`);
   console.log(`   Tier 2 OG rejected:    ${imgStats.tier2_rejected || 0}`);
-  console.log(`   Tier 3 unsplash cache: ${imgStats.tier3_unsplash_cached}`);
-  console.log(`   Tier 3 unsplash fetch: ${imgStats.tier3_unsplash_fetched}`);
-  console.log(`   Tier 3 unsplash skip:  ${imgStats.tier3_unsplash_skipped}`);
+  console.log("   Tier 3 subject-matched stock:", imgStats.tier3_stock);
+  console.log("   Tier 3 without a matching subject:", imgStats.tier3_unmatched);
   console.log(`   Tier 4 recraft cached: ${imgStats.tier4_recraft_cached}`);
   console.log(`   Tier 4 recraft new:    ${imgStats.tier4_recraft_generated}`);
   console.log(`   Tier 4 recraft skip:   ${imgStats.tier4_recraft_skipped}`);

@@ -26,6 +26,7 @@ import { BUCKET_ORDER, BUCKET_LABELS } from "../../lib/south-bay/buckets";
 import { CITIES } from "../../lib/south-bay/cities";
 import { TABS } from "../../lib/south-bay/types";
 import { cleanDisplayCopy, cleanDisplayName } from "../../lib/south-bay/displayText.mjs";
+import { eventPhotoSources } from "../../lib/south-bay/eventStockPhotos.mjs";
 import { sharedPlanMetadata } from "../../lib/south-bay/sharedPlanMetadata";
 import tokensCss from "../../styles/sbt/tokens.css?raw";
 import chromeCss from "../../styles/sbt/chrome.css?raw";
@@ -87,12 +88,13 @@ function loadSharedPlans(): Record<string, any> {
  *  are defined in <head>, ahead of any image event. */
 function planThumb(card: any, origin: string): string {
   const emoji = CATEGORY_EMOJI[card.category] || "📍";
-  const sources = [
-    card.image || null,
-    card.photoRef ? `${origin}/api/place-photo?ref=${encodeURIComponent(card.photoRef)}&w=200&h=200` : null,
-  ].filter((src): src is string => !!src);
+  const venuePhoto = card.photoRef
+    ? `${origin}/api/place-photo?ref=${encodeURIComponent(card.photoRef)}&w=200&h=200` : null;
+  const sources = card.source === "event"
+    ? eventPhotoSources(card, venuePhoto)
+    : [card.image, venuePhoto].filter(Boolean);
   const img = sources.length
-    ? `<img class="sbt-img is-pending" src="${esc(sources[0])}"${sources[1] ? ` data-next="${esc(sources[1])}"` : ""} alt="" width="84" height="84" loading="lazy" decoding="async" onload="planImgLoad(this)" onerror="planImgFail(this)">`
+    ? `<img class="sbt-img is-pending" src="${esc(sources[0])}"${sources[1] ? ` data-next="${esc(JSON.stringify(sources.slice(1)))}"` : ""} alt="" width="84" height="84" loading="lazy" decoding="async" onload="planImgLoad(this)" onerror="planImgFail(this)">`
     : "";
   return `<span class="sbt-plan-thumb sbt-ph sbt-plan-thumb--fallback${img ? " is-loading" : ""}" aria-hidden="true"><span class="plan-thumb-emoji">${emoji}</span>${img}</span>`;
 }
@@ -435,7 +437,17 @@ ${PLAN_CSS}
 </style>
 <script>
 function planImgLoad(img){img.className='sbt-img is-ready';img.parentNode.classList.remove('is-loading');}
-function planImgFail(img){var next=img.getAttribute('data-next');if(next){img.removeAttribute('data-next');img.src=next;return;}img.parentNode.classList.remove('is-loading');img.remove();}
+function planImgFail(img) {
+  var remaining = JSON.parse(img.dataset.next || '[]');
+  if (remaining.length) {
+    var next = remaining.shift();
+    img.dataset.next = JSON.stringify(remaining);
+    img.src = next;
+    return;
+  }
+  img.parentNode.classList.remove('is-loading');
+  img.remove();
+}
 </script>
 <noscript><style>.plan-main .sbt-img.is-pending{opacity:1}.plan-main .sbt-ph.is-loading{animation:none}.plan-main .sbt-plan-thumb.is-loading .plan-thumb-emoji{opacity:1}</style></noscript>
 </head>

@@ -20,6 +20,7 @@ import {
 import PhotoStrip from "./PhotoStrip";
 import WeekendAheadCard from "./WeekendAheadCard";
 import NewsletterSignup from "../NewsletterSignup";
+import { eventPhotoSources, stockPhotoByUrl } from "../../../lib/south-bay/eventStockPhotos.mjs";
 import { cleanDisplayCopy, cleanDisplayName } from "../../../lib/south-bay/displayText.mjs";
 import {
   selectDatedDefaultPlan,
@@ -655,28 +656,31 @@ function CardInner({
   showEventTag?: boolean;
 }) {
   const [unsplash, setUnsplash] = useState<UnsplashPhoto | null>(null);
+  const [shownPhoto, setShownPhoto] = useState<string | null>(null);
+  const isEvent = card.source === "event";
   const cardName = cleanDisplayName(card.name) || "";
   const cardBlurb = cleanDisplayCopy(card.blurb) || "";
   const cardVenue = cleanDisplayName(card.venue) || "";
 
   useEffect(() => {
-    // Skip Unsplash if we already have a photo from ingest (image URL) or Places (photoRef).
-    if (card.photoRef || card.image) return;
+    if (isEvent || card.photoRef || card.image) return;
+    let cancelled = false;
     fetch(`/api/unsplash-photo?query=${encodeURIComponent(card.category)}`)
       .then((r) => r.json())
-      .then((d: UnsplashPhoto) => { if (d.url) setUnsplash(d); })
+      .then((d: UnsplashPhoto) => { if (!cancelled && d.url) setUnsplash(d); })
       .catch(() => {});
-  }, [card.id, card.category, card.photoRef, card.image]);
+    return () => { cancelled = true; };
+  }, [isEvent, card.id, card.category, card.photoRef, card.image]);
 
-  // Photo preference is unchanged (ingest image → Places photo → Unsplash);
-  // a source that 404s now falls through to the next one, then to the
-  // category emoji, instead of leaving an empty box.
-  const usingUnsplash = !card.photoRef && !card.image && !!unsplash;
-  const photoSources = [
-    card.image || null,
-    card.photoRef ? `/api/place-photo?ref=${encodeURIComponent(card.photoRef)}&w=200&h=200` : null,
-    usingUnsplash && unsplash ? unsplash.url : null,
-  ].filter((s): s is string => !!s);
+  const venuePhoto = card.photoRef
+    ? `/api/place-photo?ref=${encodeURIComponent(card.photoRef)}&w=200&h=200` : null;
+  const photoSources = isEvent
+    ? eventPhotoSources(card, venuePhoto)
+    : [card.image, venuePhoto, !card.image && !venuePhoto ? unsplash?.url : null]
+        .filter((s): s is string => !!s);
+  const credit = shownPhoto && photoSources.includes(shownPhoto)
+    ? stockPhotoByUrl(shownPhoto) ?? (shownPhoto === unsplash?.url ? unsplash : null)
+    : null;
 
   // Time hint shown beside the category label. Events ALWAYS show a time
   // — it's a defining property of the card. Fall back to timeBlock when
@@ -690,7 +694,6 @@ function CardInner({
     ? (card.eventTime || card.timeBlock || "")
     : (showTimeLabel ? card.timeBlock : "");
   const timeHint = /\d/.test(rawTimeHint) ? rawTimeHint : "";
-  const isEvent = card.source === "event";
   const showCategory = !(isEvent && card.category === "events");
   const eventTagInMeta = showEventTag && isEvent;
 
@@ -698,7 +701,7 @@ function CardInner({
     <>
       {/* Thumbnail column */}
       <div className="sbt-plan-thumbcol">
-        <PlanThumb key={photoSources.join("|")} sources={photoSources} emoji={emoji} />
+        <PlanThumb key={photoSources.join("|")} sources={photoSources} emoji={emoji} onShow={setShownPhoto} />
       </div>
       {/* Content */}
       <div className="sbt-plan-body">
@@ -730,11 +733,11 @@ function CardInner({
         <div className="sbt-plan-link">{content}</div>
       )}
       {/* Unsplash attribution, only when the photo came from Unsplash. */}
-      {usingUnsplash && unsplash && (
+      {credit && (
         <div className="sbt-plan-credit">
-          <a href={unsplash.photographerUrl} target="_blank" rel="noopener noreferrer">{unsplash.photographer}</a>
+          <a href={credit.photographerUrl} target="_blank" rel="noopener noreferrer">{credit.photographer}</a>
           {" · "}
-          <a href={unsplash.unsplashUrl} target="_blank" rel="noopener noreferrer">Unsplash</a>
+          <a href={credit.unsplashUrl} target="_blank" rel="noopener noreferrer">Unsplash</a>
         </div>
       )}
     </>
@@ -752,7 +755,11 @@ function CardInner({
  *  the page's `load` event. This effect runs in the same flush as the
  *  parent's refine effect, so the swap and the reveal land in one render
  *  and only the plan actually on screen is fetched. */
-function PlanThumb({ sources, emoji }: { sources: string[]; emoji: string }) {
+function PlanThumb({ sources, emoji, onShow }: {
+  sources: string[];
+  emoji: string;
+  onShow: (src: string | null) => void;
+}) {
   const imgRef = useRef<HTMLImageElement>(null);
   const [mounted, setMounted] = useState(false);
   const [failed, setFailed] = useState<string[]>([]);
@@ -762,8 +769,9 @@ function PlanThumb({ sources, emoji }: { sources: string[]; emoji: string }) {
   useEffect(() => { setMounted(true); }, []);
 
   const markFailed = useCallback((bad: string) => {
+    onShow(null);
     setFailed((f) => (f.includes(bad) ? f : [...f, bad]));
-  }, []);
+  }, [onShow]);
 
   // A cached image can be complete (or already broken) the moment it's
   // created; catch that before paint instead of waiting on the event.
@@ -771,12 +779,14 @@ function PlanThumb({ sources, emoji }: { sources: string[]; emoji: string }) {
     const img = imgRef.current;
     if (!img || !src) return;
     if (img.complete) {
-      if (img.naturalWidth > 0) setPhase("ready");
-      else markFailed(src);
+      if (img.naturalWidth > 0) {
+        setPhase("ready");
+        onShow(src);
+      } else markFailed(src);
     } else {
       setPhase("loading");
     }
-  }, [src, mounted, markFailed]);
+  }, [src, mounted, markFailed, onShow]);
 
   if (!src) {
     return <span className="sbt-plan-thumb sbt-ph sbt-plan-thumb--fallback" aria-hidden="true">{emoji}</span>;
@@ -795,7 +805,7 @@ function PlanThumb({ sources, emoji }: { sources: string[]; emoji: string }) {
         loading="lazy"
         decoding="async"
         className={`sbt-img ${phase === "ready" ? "is-ready" : "is-pending"}`}
-        onLoad={() => setPhase("ready")}
+        onLoad={() => { setPhase("ready"); onShow(src); }}
         onError={() => markFailed(src)}
       />
     </span>
