@@ -4102,6 +4102,10 @@ const EDITS = {
       [/^Documentary Screening-Zora Neale Hurston: Claiming Space$/g, "Documentary Screening – Zora Neale Hurston: Claiming a Space"],
     ],
     description: [
+      [
+        "Bring your dancing feet to the Mitchell Park Library on Wednesday evenings for Music & Movement with Librarian Celina. Build early literacy skills through movement, songs, and dance. Instruments, songs, and dance moves will all be introduced so that everyone will be able to enjoy moving along to the music. This program is meant for families with children, and no previous experience is needed!",
+        "Join Librarian Celina at Mitchell Park Library on Wednesday evenings for Music & Movement. Families with children learn songs and dance moves, try instruments, and build early literacy skills. No previous experience is needed.",
+      ],
       PALO_ALTO_PHOTOGRAPHY_NAME_EDIT,
       [": NOT Available", ": unavailable"],
       [
@@ -4467,6 +4471,18 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Run or walk the 5K at Homestead High, or bring kids 5 and younger for the Kids Dash, with sponsor booths and awards.",
+        "Run or walk the 5K at Homestead High, or bring children ages 5 and younger for the Kids Dash. The event includes sponsor booths and awards.",
+      ],
+      [
+        "Watch Irish-born comedian David Nihill trade observational storytelling and riffs on books he's read in a Thursday evening show at the Carriage House.",
+        "At the Carriage House on Thursday evening, watch Irish-born comedian David Nihill mix observational storytelling with riffs on books he's read.",
+      ],
+      [
+        "Hear the Saint Michael Trio talk through and perform Beethoven's Archduke Trio in an informance that explains why his music matters.",
+        "Hear the Saint Michael Trio perform Beethoven's Archduke Trio and explain why his music matters.",
+      ],
+      [
         /Shop holiday gifts from more than (\d+) South Bay artisans and watch live creative process demos along Castro Street\./g,
         "Shop for holiday gifts from more than $1 South Bay artisans and watch live craft demonstrations along Castro Street.",
       ],
@@ -4647,6 +4663,30 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "Family-friendly 5K run/walk and a Kids Dash for children ages 5 and younger, with awards, sponsor booths, and activities.",
+        "Families can run or walk the 5K, and children ages 5 and younger can join the Kids Dash. The event includes awards, sponsor booths, and activities.",
+      ],
+      [
+        "Registration prices are $35 for the 5K, $15 for the Kids Dash, and $90 for a family of 4, and increase on 2/14/2027.",
+        "Registration costs $35 for the 5K, $15 for the Kids Dash, and $90 for a family of 4. Prices increase on 2/14/2027.",
+      ],
+      [
+        "Free Pacific Art League workshop on making ornaments from book pages, held at the Huddle at Google Visitor Experience.",
+        "Make ornaments from book pages in this free Pacific Art League workshop at the Huddle at Google Visitor Experience.",
+      ],
+      [
+        "One-day workshop on painting watercolor holiday cards and decor, taught by Robert Dvorak and Kelly Hughes.",
+        "Robert Dvorak and Kelly Hughes teach this one-day workshop on painting watercolor holiday cards and decor.",
+      ],
+      [
+        "Comedy show by Irish-born David Nihill that mixes observational storytelling with books he's read. Part of the 2026-27 Carriage House Performing Arts Series.",
+        "Irish-born comedian David Nihill mixes observational storytelling with riffs on books he's read. The show is part of the 2026-27 Carriage House Performing Arts Series.",
+      ],
+      [
+        "The Saint Michael Trio's talk-and-performance \"informance\" on Beethoven, built around his Archduke Trio.",
+        "The Saint Michael Trio presents an \"informance\" on Beethoven that combines a talk with a performance of his Archduke Trio.",
+      ],
       [
         /Holiday gift market with (\d+\+) South Bay artisans, live creative process demos, and fresh inventory, set downtown on Castro Street\./g,
         "This holiday gift market brings $1 South Bay artisans, new items, and live demonstrations of how the work is made to downtown Castro Street.",
@@ -5201,6 +5241,10 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "Doors at 6 PM. Performances start at 6:30 PM.",
+        "Doors open at 6 PM. Performances start at 6:30 PM.",
+      ],
       [
         "Students of MUS184A will present works from the Italian baroque.",
         "Students in Music 184A will perform works from the Italian Baroque.",

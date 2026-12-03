@@ -616,7 +616,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     cost: "free",
     kidFriendly: true,
     description:
-      "Help UC Master Gardeners maintain the 3.3-acre Historic Orchard through tree planting, pruning, and mulching. The fruit is donated to Second Harvest. Register in advance and use the organizer's form for the Historic Orchard meeting map. Parking is at 438 Coleman Ave. Chaperones are required for those age 15 and younger.",
+      "Help UC Master Gardeners maintain the 3.3-acre Historic Orchard through tree planting, pruning, and mulching. The fruit is donated to Second Harvest. Register in advance and use the organizer's form for the Historic Orchard meeting map. Parking is at 438 Coleman Ave. Participants ages 15 and younger need a chaperone.",
     url: "https://grpg.org/calendar/events/",
     emoji: "🌳",
   },
@@ -632,7 +632,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     cost: "free",
     kidFriendly: true,
     description:
-      "Help weed, deadhead, prune, and plant in the Heritage Rose Garden. Bring water and thick gloves. Register in advance and meet at the Rose Garden Shed using the organizer's meeting map. Parking is at 438 Coleman Ave. Chaperones are required for those age 15 and younger.",
+      "Help weed, deadhead, prune, and plant in the Heritage Rose Garden. Bring water and thick gloves. Register in advance and meet at the Rose Garden Shed using the organizer's meeting map. Parking is at 438 Coleman Ave. Participants ages 15 and younger need a chaperone.",
     url: "https://grpg.org/calendar/events/",
     emoji: "🌹",
   },
