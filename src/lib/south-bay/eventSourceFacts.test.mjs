@@ -791,6 +791,40 @@ test("the December 3 library listings show conflicting signup terms without a re
   assert.equal(applyVerifiedEventFacts(changed), changed);
 });
 
+test("December 5 Berryessa copy drops the old display dates while preserving the 2026 event", () => {
+  const event = {
+    date: "2026-12-05", time: "11:00 AM", title: "Letters to the North Pole",
+    url: "https://sjpl.bibliocommons.com/v2/events/6aff33ed0ad4ed003a0459ae",
+    description: "Make a festive craft. Winter Wonderland on Display: December 2, 2024 – January 2, 2025. This event may last only one magical afternoon, but you'll have a full month to capture the perfect photo. Gift books are available while supplies last.",
+  };
+  const reviewed = { ...event, description: "Make a festive craft. Gift books are available while supplies last." };
+  assert.deepEqual(applyVerifiedEventFacts(event), reviewed);
+  assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+  const anotherOccurrence = { ...event, date: "2026-12-06" };
+  assert.equal(applyVerifiedEventFacts(anotherOccurrence), anotherOccurrence);
+  const updatedDisplay = { ...event, description: "Winter Wonderland on Display: December 2, 2026 – January 2, 2027." };
+  assert.deepEqual(applyVerifiedEventFacts(updatedDisplay), updatedDisplay);
+});
+
+test("the January 21 Wildcat Loop listing preserves the title and avoids the conflicting trail segment in its copy", () => {
+  const event = {
+    date: "2027-01-21", title: "Rancho San Antonio Preserve - Trail Maintenance: Wildcat Loop Trail (West Leg)",
+    url: "https://www.openspace.org/events/volunteer-projects/rancho-san-antonio-preserve-trail-maintenance-wildcat-loop-trail-west-leg",
+    registration: "required",
+    description: "Join Midpen staff for a trail maintenance workday at Rancho San Antonio Open Space Preserve on the Wildcat Loop Trail's south leg along a creek.",
+    blurb: "Help Midpen staff maintain the south leg of the Wildcat Loop Trail along a creek at Rancho San Antonio.",
+  };
+  const reviewed = {
+    ...event,
+    description: "Join Midpen staff for a trail maintenance workday at Rancho San Antonio Open Space Preserve on the Wildcat Loop Trail.",
+    blurb: "Help Midpen staff maintain the Wildcat Loop Trail at Rancho San Antonio.",
+  };
+  assert.deepEqual(applyVerifiedEventFacts(event), reviewed);
+  assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+  const southLegEvent = { ...event, url: event.url.replace("west-leg", "south-leg") };
+  assert.equal(applyVerifiedEventFacts(southLegEvent), southLegEvent);
+});
+
 test("December 5 library listings keep the confirmed booking state and qualify walk-in access", () => {
   const workshop = {
     date: "2026-12-05",

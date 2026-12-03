@@ -5506,6 +5506,28 @@ const CORRECTIONS = [
     copyReplacements: [[/\bSpace is limited[,;]\s+no registration is required\./gi, "Space is limited."]],
     appendAttendanceNote: "The library's booking panel shows no seats available. Its description says no signup is needed. Confirm walk-in availability with Almaden Library before going.",
   },
+  // Berryessa's December 5, 2026 listing still carries the 2024–25 display
+  // dates and a promise tied to that old span. Keep the dated event details.
+  {
+    date: "2026-12-05", url: "https://sjpl.bibliocommons.com/events/6aff33ed0ad4ed003a0459ae",
+    aliasUrls: ["https://sjpl.bibliocommons.com/v2/events/6aff33ed0ad4ed003a0459ae"],
+    copyReplacements: [[
+      /\s*Winter Wonderland on Display:\s*December 2, 2024\s*[-–—]\s*January 2, 2025\.(?:\s*This event may last only one magical afternoon, but you'll have a full month to capture the perfect photo\.)?/gi,
+      "",
+    ]],
+  },
+  // Midpen's calendar and sign-up title say West Leg. The sign-up
+  // description says South Leg. Keep the official title and remove the
+  // conflicting route description while the organizer's copy disagrees.
+  // https://volunteer.openspace.org/need/detail/?need_id=1349677
+  {
+    date: "2027-01-21",
+    url: "https://www.openspace.org/events/volunteer-projects/rancho-san-antonio-preserve-trail-maintenance-wildcat-loop-trail-west-leg",
+    copyReplacements: [
+      [/\bWildcat Loop Trail['’]s south leg along a creek\b/gi, "Wildcat Loop Trail"],
+      [/\bthe south leg of the Wildcat Loop Trail along a creek\b/gi, "the Wildcat Loop Trail"],
+    ],
+  },
   // The Rose Garden class shows a closed registration window on the dated
   // event page and in its booking data. The feed still calls the session full
   // and the bilingual description says no signup is required.
