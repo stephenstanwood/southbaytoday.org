@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -18,6 +19,7 @@ import {
   blurbTimeOfDayConflict,
   timeLabelForOccurrences,
   sweepTimeOfDayConflicts,
+  sweepPublishedEventBlurbCache,
   isTruncatedDescription,
   blurbInventsTruncatedDetail,
   blurbSequencePositionConflict,
@@ -401,6 +403,31 @@ test("the cache sweep drops contradicted entries and keeps the rest", () => {
   assert.equal(cache.byKey[eventBlurbCacheKey(WOODLAND)], undefined);
   assert.equal(cache.byKey[eventBlurbCacheKey(LOS_ALTOS)].blurb, "Practice a guided meditation on Monday mornings.");
   assert.equal(cache.byKey["fp:not in this run|somewhere|d:"].blurb, "Kept — nothing here proves it wrong.");
+});
+
+test("a cache-only refresh saves timing corrections without touching other keys", (t) => {
+  const directory = mkdtempSync(join(tmpdir(), "sbt-event-blurb-cache-"));
+  t.after(() => rmSync(directory, { recursive: true, force: true }));
+  const file = join(directory, "event-blurb-cache.json");
+  const event = {
+    title: "NorCal Rumble vs. Dallas Pulse Volleyball",
+    venue: "Tech CU Arena",
+    date: "2027-01-17",
+    time: "3:00 PM",
+  };
+  const untouched = { "fp:another event|another venue|d:": { blurb: "See a match." } };
+  writeFileSync(file, JSON.stringify({
+    byKey: {
+      [eventBlurbCacheKey(event)]: { blurb: "Watch the NorCal Rumble face the Dallas Pulse on a Sunday evening." },
+      ...untouched,
+    },
+  }));
+
+  assert.equal(sweepPublishedEventBlurbCache([event], file), 1);
+  const swept = readFileSync(file, "utf8");
+  assert.deepEqual(JSON.parse(swept).byKey, untouched);
+  assert.equal(sweepPublishedEventBlurbCache([event], file), 0);
+  assert.equal(readFileSync(file, "utf8"), swept);
 });
 
 // ── Guard on the committed data ────────────────────────────────────────────

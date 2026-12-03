@@ -205,9 +205,12 @@ const OG_VALIDATE_TIMEOUT_MS = 5000;
 
 function rejectableImageUrl(imageUrl) {
   if (!imageUrl) return "";
-  if (!normalizeAbsoluteHttpUrl(imageUrl)) return "invalid absolute URL";
+  const normalized = normalizeAbsoluteHttpUrl(imageUrl);
+  if (!normalized) return "invalid absolute URL";
   if (isBlockedEventImage(imageUrl)) return "blocked image";
-  if (BAD_OG_URL.test(imageUrl)) return "filename pattern";
+  // Drupal uses sites/default/files for ordinary public uploads.
+  const filenameCheckUrl = normalized.replace(/\/sites\/default\/files\//i, "/");
+  if (BAD_OG_URL.test(filenameCheckUrl)) return "filename pattern";
   return "";
 }
 

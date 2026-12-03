@@ -104,3 +104,18 @@ test("a refresh upgrades carried stock, respects event artwork, and repeats offl
   await resolveEventImages(events, opts);
   assert.deepEqual(events, resolved);
 });
+
+test("a refresh keeps Drupal event photos and still drops placeholder filenames", async () => {
+  const upload = "https://www.sanjose.org/sites/default/files";
+  const photos = [
+    `${upload}/gingerbread-square_7E35C90A-98EF-40E4-2680651C991EA247_7e365362-9f92-661e-424f48f20fb2ab49.png`,
+    `${upload}/styles/listing_detail_image/public/holiday-tea-square_7E07C13C-0D75-325C-4D57FD8380D1522C_7e083ab9-c961-5569-dc44c85a623d74a0.png.webp?itok=FJz4l4tn`,
+    `${upload}/default-image.png`,
+  ];
+  const stats = await resolveEventImages(photos.map((image) => ({ image })), {
+    dryRun: true,
+    enableRecraft: false,
+  });
+  assert.equal(stats.preexisting, 2);
+  assert.equal(stats.prevalidated_dropped, 1);
+});
