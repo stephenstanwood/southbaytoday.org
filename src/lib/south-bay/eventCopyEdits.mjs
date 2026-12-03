@@ -3285,6 +3285,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        /^Join a Hanukkah celebration in Park Valencia at Santana Row, in front of Maggiano's, on a ([A-Z][a-z]+) starting at (\d{1,2}(?::\d{2})? [AP]M)\.$/g,
+        "Celebrate Hanukkah at $2 $1 in Park Valencia at Santana Row, in front of Maggiano's.",
+      ],
+      [
         "See the Light the World Giving Machines at Santana Row, part of the holiday giving display set up for this kickoff.",
         "At Santana Row's holiday kickoff, the Light the World Giving Machines let you fund gifts such as meals, clean water, or medical care.",
       ],
@@ -4438,6 +4442,7 @@ const EDITS = {
   },
   "City of Campbell": {
     description: [
+      ["brings dreams into reality for audiences of all ages", "brings dreams to life for audiences of all ages"],
       [
         "You have never experienced a Winter quite like this!",
         "You have never experienced a winter quite like this!",
@@ -5524,6 +5529,14 @@ const EDITS = {
         "San Jose Jazz presents $1 at the California Theatre as part of celebrations marking the theater's $2 anniversary and San José's $3.",
       ],
       [
+        /marking the theater's (\d+(?:st|nd|rd|th)) anniversary and San José's (\d+(?:st|nd|rd|th))\./g,
+        "marking the $1 anniversary of the theater and the $2 anniversary of San José.",
+      ],
+      [
+        "K-Pop revue with live vocals, choreography, bold costuming and cinematic visuals",
+        "K-pop revue with live vocals, choreography, bold costumes, and cinematic visuals",
+      ],
+      [
         "Two major stars of norteño music come together to bring their music, talent, and career to every corner of the United States.",
         "Two major norteño acts come together to bring their music and talent to audiences across the United States.",
       ],
@@ -5558,6 +5571,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "K-Pop revue with live vocals, choreography, bold costumes and cinematic visuals",
+        "K-pop revue with live vocals, choreography, bold costumes, and cinematic visuals",
+      ],
       [
         "Hear Sunami perform Holiday in the Bay live at San Jose Civic.",
         "Catch Sunami live at San Jose Civic for Holiday in the Bay.",
@@ -5668,6 +5685,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        /^Watch parishioners from Sacred Heart Parish and Teatro Corazon perform the (\d+(?:st|nd|rd|th)) re-enactment of Our Lady of Guadalupe at Mission Santa Clara\.$/g,
+        "Watch parishioners from Sacred Heart Parish's Teatro Corazón present the $1 reenactment of the story of Our Lady of Guadalupe at Mission Santa Clara.",
+      ],
       [
         "Hear iSing's holiday concert at Mission Santa Clara de Asís, a Saturday late-afternoon performance in the mission setting.",
         "Hear iSing's holiday concert at Mission Santa Clara de Asís late Saturday afternoon.",
