@@ -306,7 +306,7 @@ async function summarize(config, meeting, bodyLabel) {
     ? `IMPORTANT: this meeting has NOT happened yet — it is scheduled for ${meeting.date} and the source is the published agenda. Write in the future tense ("the ${councilBody} will consider…", "is set to review…"). Never write that the ${councilBody} "met", "approved", "voted", "adopted", or "decided" — nothing has been decided yet.`
     : isYouTubeTranscript
       ? `The source is a partial meeting transcript. Describe only discussions or actions explicitly captured in it.`
-      : `The meeting date is in the past, but an agenda alone does not confirm that the meeting occurred or an item was heard. Describe the published agenda ("the agenda listed…"), not completed discussions, public comments, or votes.`;
+      : `Describe what the published agenda listed. Attribute session start times to the schedule. Report completed discussions, public comments, or votes only when the source records them.`;
   const prompt = `Summarize this ${config.cityName}, CA ${councilBody} meeting for residents in plain English.
 
 Meeting date: ${meeting.date}

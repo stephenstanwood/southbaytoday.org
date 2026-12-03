@@ -178,6 +178,19 @@ function gambleGardenAdmissionFacts(event, cost, costNote) {
 // Only the first matching correction applies. Extend an existing occurrence's
 // rule when revisiting it so newer metadata cannot mask its earlier copy repair.
 const CORRECTIONS = [
+  // The farm and Stanford calendars confirm these December sessions despite
+  // the description carrying over an October end date from an older listing.
+  // https://farm.stanford.edu/events/
+  ...["2026-12-03", "2026-12-10", "2026-12-17"].map(date => ({
+    date,
+    url: "https://events.stanford.edu/event/copy-of-build-your-own-bouquet-odonohue-family-stanford-educational-farm-4191",
+    facts: event => event.costNote ? {} : {
+      costNote: "About $23",
+      attendanceNote: [event.attendanceNote, "Bouquets cost about $23."].filter(Boolean).join(" "),
+    },
+    copyReplacements: [[/\s*This is a weekly event[^.!?]*through October\.?/i, ""]],
+    appendAttendanceNote: "Meet at the Back Oak Deck and pay on site by QR code.",
+  })),
   // The dated calendar and its linked booking page confirm a free public
   // performance in the auditorium, with advance signup recommended.
   // https://thethirdplace.is/event/xina-xurner

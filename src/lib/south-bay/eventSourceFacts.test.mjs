@@ -61,6 +61,25 @@ test("the Cantor performance preserves free auditorium access with optional adva
   assert.deepEqual(applyVerifiedEventFacts(otherDate), otherDate);
 });
 
+test("the farm's December bouquet sessions keep the verified price and meeting point", () => {
+  const event = {
+    date: "2026-12-10",
+    url: "https://events.stanford.edu/event/copy-of-build-your-own-bouquet-odonohue-family-stanford-educational-farm-4191",
+    description: "Make a bouquet. This is a weekly event occuring every Thursday from 10am-2pm through October.",
+  };
+  const corrected = applyVerifiedEventFacts(event);
+  assert.equal(corrected.description, "Make a bouquet.");
+  assert.equal(corrected.costNote, "About $23");
+  assert.match(corrected.attendanceNote, /about \$23.*Back Oak Deck.*QR code/);
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+
+  const updatedPrice = applyVerifiedEventFacts({ ...event, costNote: "$25" });
+  assert.equal(updatedPrice.costNote, "$25");
+  assert.doesNotMatch(updatedPrice.attendanceNote, /\$23/);
+  const otherDate = { ...event, date: "2026-12-24" };
+  assert.deepEqual(applyVerifiedEventFacts(otherDate), otherDate);
+});
+
 test("the late iSing concert keeps its own schedule and reserved-seat admission", () => {
   const event = {
     date: "2026-12-19", time: "4:30 PM", venue: "Mission Santa Clara de Asís",

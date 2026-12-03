@@ -5740,6 +5740,16 @@ export function polishReviewedEventCopy(event) {
       && next.attendanceNote?.includes(signupNote)) {
     next.attendanceNote = next.attendanceNote.replace(signupNote, "").trim() || undefined;
   }
+  // The library's booking panel closes signup at 12:00 AM Pacific on December 3.
+  // The 5 PM deadline in the description is for sending documents after signup.
+  // https://sjpl.bibliocommons.com/v2/events/69cd48c08089f23c6765fcc3
+  if (next.id === "sjpl-69cd48c08089f23c6765fcc3" && next.date === "2026-12-05"
+      && next.registrationClosesBy === "2026-12-03T08:00:00.000Z" && typeof next.description === "string") {
+    next.description = next.description.replace(
+      /\b(?:Registration is required and closes|You must register for this event and registration ends) the Thursday before the program\./i,
+      "Registration is required. Signup closes at midnight at the start of Thursday, December 3.",
+    );
+  }
   // The library keeps the series signup instructions in the description
   // after the source's occurrence-level registration window has closed.
   if (next.source === "Palo Alto City Library" && next.title === "Learn English: Beyond the Basics"

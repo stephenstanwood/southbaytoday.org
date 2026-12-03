@@ -200,6 +200,7 @@ NEVER REPORT THE BROWN ACT ATTENDANCE NOTICE: agendas for scoping meetings, stud
 DO NOT ASSERT APPROVAL FOR FUTURE OR SAME-DAY MEETINGS: today is ${todayPT()} (Pacific). Any meeting dated ${todayPT()} or later has NOT happened yet — its agenda is a plan, not a record. Never write that the body "held", "met", "approved", "adopted", "discussed", or "voted" for such a meeting; write in the future tense ("is set to hold a study session", "will consider", "is scheduled to review") so the headline and summary agree. Same rule when an earlier-dated agenda reads as forward-looking ("proposed", "to consider", "study session"): don't upgrade it to an outcome.
 
 PAST AGENDAS ARE STILL AGENDAS: a date in the past does not prove an item was heard or a meeting took place. Unless the supplied source explicitly reports the discussion or action, write "the September 22 agenda listed…" or "a hearing was scheduled for…", never "the council held", "met", "heard", "discussed", or "weighed". Do not infer that approval is still pending.
+An agenda gives scheduled start times. Use "the agenda scheduled the closed session for 6 PM" unless the source records when the session actually began.
 
 A request for a continuance does not establish a completed delay or postponement. In both headline and summary, describe the requested date unless the source confirms the action.
 

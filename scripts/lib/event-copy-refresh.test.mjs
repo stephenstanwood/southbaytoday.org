@@ -330,7 +330,21 @@ const december2EveningFixture = JSON.parse(readFileSync(new URL("./fixtures/revi
 audits.push(december2EveningFixture);
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-02-campus-concerts.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-02-library-and-montalvo.json", import.meta.url))));
-audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-02-interview-coaching.json", import.meta.url))));
+const interviewCoachingFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-02-interview-coaching.json", import.meta.url)));
+audits.push(interviewCoachingFixture);
+
+test("interview coaching keeps the verified signup and document deadlines distinct", () => {
+  const { events, sourceText, reviewed, source } = interviewCoachingFixture.cases[0];
+  const event = { ...events[0], date: "2026-12-05", registrationClosesBy: "2026-12-03T08:00:00.000Z", source };
+  for (const description of [sourceText, reviewed]) {
+    const corrected = polishReviewedEventCopy({ ...event, description });
+    assert.match(corrected.description, /Signup closes at midnight at the start of Thursday, December 3/);
+    assert.match(corrected.description, /by 5 PM on the Thursday/);
+    assert.deepEqual(polishReviewedEventCopy(corrected), corrected);
+  }
+  const rescheduled = polishReviewedEventCopy({ ...event, registrationClosesBy: "2026-12-04T01:00:00.000Z", description: reviewed });
+  assert.equal(rescheduled.description, reviewed);
+});
 
 test("Faux Paws storytime copy keeps revised times and supply conditions", () => {
   const row = december2EveningFixture.cases.find(({ field, events }) =>
