@@ -179,6 +179,27 @@ function gambleGardenAdmissionFacts(event, cost, costNote) {
 // Only the first matching correction applies. Extend an existing occurrence's
 // rule when revisiting it so newer metadata cannot mask its earlier copy repair.
 const CORRECTIONS = [
+  // Discovery returned 3 PM for this ticket ID. Both the arena and the
+  // public ticket listing give 7 PM. Let any other feed time pass through.
+  // https://www.techcuarena.com/events/detail/norcal-rumble-vs-dallas-pulse
+  {
+    date: "2027-01-17",
+    matches: (event) => event.source === "Ticketmaster" && event.time === "3:00 PM"
+      && event.url === "https://www.ticketmaster.com/norcal-rumble-vs-dallas-pulse-volleyball-san-jose-california-01-17-2027/event/1C006577001C4CA3",
+    facts: { time: "7:00 PM" },
+  },
+  // Peninsula Open Space Trust's calendar links the organizer's dated signup.
+  {
+    date: "2026-12-13",
+    matches: (event) => event.source === "City Newsletter" && !event.url
+      && event.title === "Laguna Seca BioBlitz" && event.venue === "Laguna Seca",
+    facts: {
+      url: "https://www.eventbrite.com/e/laguna-seca-bioblitz-tickets-2003830495955",
+      venue: "Laguna Seca Open Space Preserve",
+      registration: REGISTRATION_REQUIRED,
+    },
+    appendAttendanceNote: "Register with Keep Coyote Creek Beautiful for access to the preserve.",
+  },
   // The dated Stanford listing confirms both free admission and required signup.
   {
     date: "2026-12-03",

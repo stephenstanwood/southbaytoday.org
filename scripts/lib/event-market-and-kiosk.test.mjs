@@ -166,6 +166,9 @@ test("early library closures are hours notices, while performances remain events
   assert.equal(isAdminNonEvent("Early Closure: Christmas Eve", "All libraries will be closing early at 5 p.m."), true);
   assert.equal(isAdminNonEvent("Library Closing Early", ""), true);
   assert.equal(isAdminNonEvent("All Branches Close Early", ""), true);
+  assert.equal(isAdminNonEvent("Campbell Library Closes at 5pm for Christmas", ""), true);
+  assert.equal(isAdminNonEvent("Los Altos Library Closes at 5pm for Christmas Eve", ""), true);
+  assert.equal(isAdminNonEvent("All Libraries Close at 5:00 p.m. for Christmas Eve", ""), true);
   assert.equal(isAdminNonEvent("The Who's Tommy Closed Caption Performance", ""), false);
   assert.equal(isAdminNonEvent("Closing Reception: Early Works", ""), false);
 });

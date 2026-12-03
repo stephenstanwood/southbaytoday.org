@@ -68,6 +68,33 @@ test("dated source corrections retain public admission and venue facts on refres
   });
 });
 
+test("the Dallas Pulse match uses the arena's start time when the ticket feed returns 3 PM", () => {
+  const match = {
+    date: "2027-01-17",
+    source: "Ticketmaster",
+    time: "3:00 PM",
+    url: "https://www.ticketmaster.com/norcal-rumble-vs-dallas-pulse-volleyball-san-jose-california-01-17-2027/event/1C006577001C4CA3",
+  };
+  assert.deepEqual(applyVerifiedEventFacts(match), { ...match, time: "7:00 PM" });
+  const changedTime = { ...match, time: "4:00 PM" };
+  assert.deepEqual(applyVerifiedEventFacts(changedTime), changedTime);
+});
+
+test("the Laguna Seca BioBlitz links to the organizer's registration", () => {
+  const event = {
+    date: "2026-12-13",
+    source: "City Newsletter",
+    title: "Laguna Seca BioBlitz",
+    venue: "Laguna Seca",
+    url: "",
+  };
+  const corrected = applyVerifiedEventFacts(event);
+  assert.equal(corrected.url, "https://www.eventbrite.com/e/laguna-seca-bioblitz-tickets-2003830495955");
+  assert.equal(corrected.venue, "Laguna Seca Open Space Preserve");
+  assert.equal(requiresAdvanceRegistration(corrected), true);
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+});
+
 test("Children's Discovery Museum storytime retains its all-ages audience and museum admission", () => {
   const storytime = {
     title: "All Ages Storytime: Ten on the Sled",

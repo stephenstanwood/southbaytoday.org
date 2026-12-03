@@ -1083,6 +1083,9 @@ const SOURCE_EVENT_ACRONYMS = [
   // Stanford Human-Centered Artificial Intelligence's published seminar initials.
   // Preserve source casing without respelling mixed-case names such as "Hai".
   "HAI",
+  // Stanford's calendar publishes these seminar initials as GSIS.
+  // https://events.stanford.edu/event/gsis-seminar-12426
+  "GSIS",
   // New Century Chamber Orchestra and Stanford's pediatric IBD center.
   // Preserve their published initials in titles and both prose casing passes.
   // Evidence: docs/qa/2026-11-01-2107z-fact-check.md.
@@ -5086,8 +5089,9 @@ const ADMIN_CHECKIN_BLURB = /\bkiosk\b|\bfront\s+desk\b|\b(?:sign|check)[\s-]?in
 // event names ("Open Lab Hours", "Volunteer Workday Hours") and must not match.
 const ADMIN_HOURS_NOTICE = /\b(?:facility|facilities|operating|holiday|modified|adjusted|reduced)\s+hours\b|\bhours\s+of\s+operation\b|\bhours\s+(?:change|update|adjustment)\b/i;
 // A library's early-closing time is when attendance ends, not when an event
-// starts. Palo Alto published a 5–9 PM "Early Closure: Christmas Eve" row.
+// starts. The library calendars also title notices "Campbell Library Closes at 5pm for Christmas."
 const ADMIN_EARLY_CLOSURE = /^\s*(?:(?:all\s+)?(?:library|libraries|branches)\s+)?(?:early\s+(?:closure|clos(?:ing|es?))|clos(?:ing|es?)\s+early)\b/i;
+const ADMIN_TIMED_LIBRARY_CLOSURE = /\b(?:library|libraries|branches)\s+clos(?:e|es|ing)\s+at\s+\d{1,2}(?::\d{2})?\s*[ap]\.?m\.?(?:\s+for\b|$)/i;
 
 function isAdminNonEvent(title, description = "") {
   // Localist sometimes prefixes the raw RSS title with a date. Normalize it
@@ -5096,7 +5100,7 @@ function isAdminNonEvent(title, description = "") {
   const t = cleanTitle(String(title || ""));
   if (ADMIN_KIOSK_TITLE.test(t)) return true;
   if (ADMIN_HOURS_NOTICE.test(t)) return true;
-  if (ADMIN_EARLY_CLOSURE.test(t)) return true;
+  if (ADMIN_EARLY_CLOSURE.test(t) || ADMIN_TIMED_LIBRARY_CLOSURE.test(t)) return true;
   if (ADMIN_BARE_CHECKIN_TITLE.test(t)) return ADMIN_CHECKIN_BLURB.test(`${t} ${description}`);
   return false;
 }
