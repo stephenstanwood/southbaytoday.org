@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-02T19:49:16.499Z",
+    "generatedAt": "2026-12-02T23:58:11.621Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
-    "eventCount": 215,
+    "eventCount": 216,
     "sourceCount": 19,
     "sources": [
       "San Jose Jazz (7)",
@@ -22,7 +22,7 @@
       "Levi's Stadium (1)",
       "SAP Center (12)",
       "The Tech Interactive (19)",
-      "Books Inc (10)",
+      "Books Inc (11)",
       "San Jose Museum of Art (1)",
       "Peninsula Open Space Trust (2)"
     ],
@@ -284,8 +284,8 @@
         "id": "books-inc",
         "label": "Books Inc",
         "status": "ok",
-        "count": 10,
-        "liveCount": 10,
+        "count": 11,
+        "liveCount": 11,
         "error": null,
         "sources": [
           "Books Inc"
@@ -1335,7 +1335,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-06",
-        "checkedAt": "2026-12-02T19:48:07.035Z"
+        "checkedAt": "2026-12-02T23:57:03.661Z"
       }
     },
     {
@@ -1358,7 +1358,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-08",
-        "checkedAt": "2026-12-02T19:48:07.040Z"
+        "checkedAt": "2026-12-02T23:57:03.663Z"
       }
     },
     {
@@ -1381,7 +1381,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-15",
-        "checkedAt": "2026-12-02T19:48:07.040Z"
+        "checkedAt": "2026-12-02T23:57:03.663Z"
       }
     },
     {
@@ -1404,7 +1404,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-08",
-        "checkedAt": "2026-12-02T19:48:07.042Z"
+        "checkedAt": "2026-12-02T23:57:03.664Z"
       }
     },
     {
@@ -1427,7 +1427,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-02T19:48:07.044Z"
+        "checkedAt": "2026-12-02T23:57:03.665Z"
       }
     },
     {
@@ -1450,7 +1450,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-02T19:48:07.045Z"
+        "checkedAt": "2026-12-02T23:57:03.665Z"
       }
     },
     {
@@ -1473,7 +1473,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-13",
-        "checkedAt": "2026-12-02T19:48:07.045Z"
+        "checkedAt": "2026-12-02T23:57:03.665Z"
       }
     },
     {
@@ -1496,7 +1496,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-14",
-        "checkedAt": "2026-12-02T19:48:07.045Z"
+        "checkedAt": "2026-12-02T23:57:03.665Z"
       }
     },
     {
@@ -3434,7 +3434,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost",
         "date": "2026-12-05",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-02T19:48:29.573Z"
+        "checkedAt": "2026-12-02T23:57:24.989Z"
       }
     },
     {
@@ -3475,7 +3475,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-26",
         "date": "2026-12-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-02T19:48:29.574Z"
+        "checkedAt": "2026-12-02T23:57:24.990Z"
       }
     },
     {
@@ -3499,7 +3499,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-1",
         "date": "2026-12-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-02T19:48:29.574Z"
+        "checkedAt": "2026-12-02T23:57:24.990Z"
       }
     },
     {
@@ -3523,7 +3523,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-27",
         "date": "2026-12-11",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-02T19:48:29.574Z"
+        "checkedAt": "2026-12-02T23:57:24.990Z"
       }
     },
     {
@@ -3547,7 +3547,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-28",
         "date": "2026-12-14",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-02T19:48:29.577Z"
+        "checkedAt": "2026-12-02T23:57:24.992Z"
       }
     },
     {
@@ -3571,7 +3571,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/wang-leehom",
         "date": "2026-12-19",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-02T19:48:29.577Z"
+        "checkedAt": "2026-12-02T23:57:24.992Z"
       }
     },
     {
@@ -3595,7 +3595,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-29",
         "date": "2026-12-26",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-02T19:48:29.577Z"
+        "checkedAt": "2026-12-02T23:57:24.992Z"
       }
     },
     {
@@ -3619,7 +3619,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
         "date": "2026-12-27",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-02T19:48:29.577Z"
+        "checkedAt": "2026-12-02T23:57:24.992Z"
       }
     },
     {
@@ -3643,7 +3643,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-02T19:48:29.577Z"
+        "checkedAt": "2026-12-02T23:57:24.992Z"
       }
     },
     {
@@ -3667,7 +3667,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-02T19:48:29.577Z"
+        "checkedAt": "2026-12-02T23:57:24.992Z"
       }
     },
     {
@@ -3691,7 +3691,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-02T19:48:29.577Z"
+        "checkedAt": "2026-12-02T23:57:24.992Z"
       }
     },
     {
@@ -3715,7 +3715,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-02",
         "time": "4:30 PM",
-        "checkedAt": "2026-12-02T19:48:15.735Z"
+        "checkedAt": "2026-12-02T23:57:11.053Z"
       }
     },
     {
@@ -3739,7 +3739,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-02",
         "time": "7:15 PM",
-        "checkedAt": "2026-12-02T19:48:15.735Z"
+        "checkedAt": "2026-12-02T23:57:11.053Z"
       }
     },
     {
@@ -3763,7 +3763,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-03",
         "time": "4:30 PM",
-        "checkedAt": "2026-12-02T19:48:15.735Z"
+        "checkedAt": "2026-12-02T23:57:11.053Z"
       }
     },
     {
@@ -4151,6 +4151,23 @@
       "title": "HAPPY BOOKERS BOOK CLUB: THIS IS HOW YOU LOSE THE TIME WAR",
       "date": "2026-12-22",
       "displayDate": "Tue, Dec 22",
+      "time": "6:00 PM",
+      "endTime": null,
+      "venue": "Books Inc. Mountain View",
+      "address": "317 Castro St, Mountain View, CA 94041",
+      "city": "mountain-view",
+      "category": "arts",
+      "cost": null,
+      "description": "",
+      "url": "https://www.booksinc.com/pages/events",
+      "source": "Books Inc",
+      "kidFriendly": false
+    },
+    {
+      "id": "50ec2fdc503c",
+      "title": "ALL THINGS ROMANCE BOOK CLUB: Married with Benefits",
+      "date": "2027-01-19",
+      "displayDate": "Tue, Jan 19",
       "time": "6:00 PM",
       "endTime": null,
       "venue": "Books Inc. Mountain View",
