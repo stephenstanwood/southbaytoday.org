@@ -338,6 +338,8 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-03-library-copy.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-03-library-descriptions.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-03-midmorning-refresh.json", import.meta.url))));
+const holidayAndLibraryFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-03-holiday-and-library.json", import.meta.url)));
+audits.push(holidayAndLibraryFixture);
 
 test("interview coaching keeps the verified signup and document deadlines distinct", () => {
   const { events, sourceText, reviewed, source } = interviewCoachingFixture.cases[0];
@@ -423,6 +425,9 @@ test("SOFIA copy keeps the verified mission names and altitude through a refresh
   const reviewed = polishReviewedEventCopy(verified);
   assert.deepEqual(reviewed, { ...verified, description: row.reviewed });
   assert.deepEqual(polishReviewedEventCopy(applyVerifiedEventFacts(reviewed)), reviewed);
+  const published = holidayAndLibraryFixture.verifiedCase;
+  const withoutFooter = { ...verified, description: published.refreshed };
+  assert.deepEqual(polishReviewedEventCopy(withoutFooter), { ...withoutFooter, description: published.reviewed });
 });
 
 test("Christmas carol copy leaves other Candlelight programs and updated source descriptions intact", () => {

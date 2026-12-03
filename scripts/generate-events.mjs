@@ -1083,9 +1083,6 @@ const SOURCE_EVENT_ACRONYMS = [
   // Stanford Human-Centered Artificial Intelligence's published seminar initials.
   // Preserve source casing without respelling mixed-case names such as "Hai".
   "HAI",
-  // Stanford's calendar publishes these seminar initials as GSIS.
-  // https://events.stanford.edu/event/gsis-seminar-12426
-  "GSIS",
   // New Century Chamber Orchestra and Stanford's pediatric IBD center.
   // Preserve their published initials in titles and both prose casing passes.
   // Evidence: docs/qa/2026-11-01-2107z-fact-check.md.
@@ -5091,7 +5088,7 @@ const ADMIN_HOURS_NOTICE = /\b(?:facility|facilities|operating|holiday|modified|
 // A library's early-closing time is when attendance ends, not when an event
 // starts. The library calendars also title notices "Campbell Library Closes at 5pm for Christmas."
 const ADMIN_EARLY_CLOSURE = /^\s*(?:(?:all\s+)?(?:library|libraries|branches)\s+)?(?:early\s+(?:closure|clos(?:ing|es?))|clos(?:ing|es?)\s+early)\b/i;
-const ADMIN_TIMED_LIBRARY_CLOSURE = /\b(?:library|libraries|branches)\s+clos(?:e|es|ing)\s+at\s+\d{1,2}(?::\d{2})?\s*[ap]\.?m\.?(?:\s+for\b|$)/i;
+const ADMIN_TIMED_LIBRARY_CLOSURE = /\b(?:library|libraries|branches)\s+clos(?:e|es|ing)\s+at\s+\d{1,2}(?::\d{2})?\s*[ap]\.?m\.?(?:\s+(?:for|on)\b|$)/i;
 
 function isAdminNonEvent(title, description = "") {
   // Localist sometimes prefixes the raw RSS title with a date. Normalize it
