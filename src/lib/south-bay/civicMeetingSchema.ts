@@ -27,8 +27,10 @@ export function civicMeetingToSchema({
 }: CivicMeetingSchemaOptions): Record<string, unknown> | null {
   if (!meeting?.date) return null;
 
+  const bodyName = meeting.bodyName || "City Council";
+  const meetingName = /\bmeeting$/i.test(bodyName) ? bodyName : bodyName + " meeting";
   return eventToSchema({
-    title: `${cityName} ${meeting.bodyName || "City Council"} meeting`,
+    title: `${cityName} ${meetingName}`,
     date: meeting.date,
     venue: meeting.location || `${cityName} City Hall`,
     organizerName: `${cityName} City Council`,

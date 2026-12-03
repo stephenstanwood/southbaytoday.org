@@ -39,6 +39,7 @@ import {
   fetchCampbellCouncilSchedule,
   fetchLegistarCalendar,
   fetchPaloAltoMeeting,
+  fetchSaratogaCouncilSchedule,
   hasCupertinoPublicBlock,
   inCouncilWindow,
   isCancelledCalendarSlot,
@@ -415,7 +416,9 @@ function civicEngagePublicSession(text, date) {
   return {};
 }
 
-export async function fetchCivicEngageMeeting(baseUrl, calendarId, { sleep = delay, pdfToText = pdfTextLines } = {}) {
+export async function fetchCivicEngageMeeting(baseUrl, calendarId, {
+  sleep = delay, pdfToText = pdfTextLines, scheduleUrl,
+} = {}) {
   // CivicEngage uses named months in headings and MMDDYYYY in agenda links.
   const url = `${baseUrl}/AgendaCenter/${calendarId}`;
   const res = await fetch(url, {
@@ -426,8 +429,10 @@ export async function fetchCivicEngageMeeting(baseUrl, calendarId, { sleep = del
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const todayIso = ptDateISO();
   const origin = new URL(baseUrl).origin;
-  const agendas = parseCivicEngageAgendaLinks(await res.text(), { baseUrl, today: todayIso, includeUpcoming: true })
-    .filter(agenda => URL.parse(agenda.url)?.origin === origin);
+  const cancelledDates = new Set();
+  const agendas = parseCivicEngageAgendaLinks(await res.text(), {
+    baseUrl, today: todayIso, includeUpcoming: true, cancelledDates,
+  }).filter(agenda => URL.parse(agenda.url)?.origin === origin);
   const newest = agendas[0]?.date;
   if (!newest) throw new Error("no dated agendas found on the council agenda page");
   const staleDays = (Date.parse(todayIso) - Date.parse(newest)) / 86_400_000;
@@ -435,7 +440,11 @@ export async function fetchCivicEngageMeeting(baseUrl, calendarId, { sleep = del
 
   const next = agendas.findLast(({ date, label }) => date >= todayIso
     && !isClosedSessionMeeting({ bodyName: label.replace(/\s+agenda(?:\s*\(PDF\))?$/i, "") }));
-  if (!next || (Date.parse(next.date) - Date.parse(todayIso)) / 86_400_000 > 60) return null;
+  if (!next || !inCouncilWindow(next.date, todayIso)) {
+    if (!scheduleUrl) return null;
+    await sleep(10_000); // Saratoga requests ten seconds between requests.
+    return fetchSaratogaCouncilSchedule(scheduleUrl, todayIso, cancelledDates);
+  }
 
   let session = {};
   try {
@@ -475,7 +484,10 @@ export async function fetchCivicEngageMeeting(baseUrl, calendarId, { sleep = del
 }
 
 const CIVICENGAGE_CITIES = [
-  { city: "saratoga",  baseUrl: "https://www.saratoga.ca.us",  calendarId: "City-Council-13" },
+  {
+    city: "saratoga", baseUrl: "https://www.saratoga.ca.us", calendarId: "City-Council-13",
+    scheduleUrl: "https://www.saratoga.ca.us/241/City-Council",
+  },
 ];
 
 // ── eScribe (Campbell) ──────────────────────────────────────────────────────
@@ -683,8 +695,8 @@ async function main() {
   // directory includes special and regular council meetings.
   await runSource("palo-alto", "City of Palo Alto public calendar", () => fetchPaloAltoMeeting(today));
 
-  for (const { city, baseUrl, calendarId } of CIVICENGAGE_CITIES) {
-    await runSource(city, "CivicEngage", () => fetchCivicEngageMeeting(baseUrl, calendarId));
+  for (const { city, baseUrl, calendarId, scheduleUrl } of CIVICENGAGE_CITIES) {
+    await runSource(city, "CivicEngage", () => fetchCivicEngageMeeting(baseUrl, calendarId, { scheduleUrl }));
   }
 
   for (const { city, host } of ESCRIBE_CITIES) {

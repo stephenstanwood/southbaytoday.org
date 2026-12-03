@@ -178,6 +178,48 @@ function gambleGardenAdmissionFacts(event, cost, costNote) {
 // Only the first matching correction applies. Extend an existing occurrence's
 // rule when revisiting it so newer metadata cannot mask its earlier copy repair.
 const CORRECTIONS = [
+  // The dated Stanford listing confirms both free admission and required signup.
+  {
+    date: "2026-12-03",
+    url: "https://events.stanford.edu/event/film-screening-of-ulya",
+    facts: { cost: "free", registration: REGISTRATION_REQUIRED },
+  },
+  // The university's reception page also confirms registration at the door.
+  {
+    date: "2026-12-08",
+    url: "https://events.sjsu.edu/event/opening-reception-hammer2-gallery-impressions",
+    facts: { cost: "free" },
+    appendAttendanceNote: "RSVP in advance or register at the door.",
+  },
+  // The athletics schedule supplies the venue and ticket link. The campus
+  // calendar lists only the city.
+  // https://sjsuspartans.com/sports/mens-basketball/schedule?path=mbball
+  // https://sjsuspartans.com/facilities/provident-credit-union-event-center
+  {
+    date: "2026-12-08",
+    url: "https://events.sjsu.edu/event/mens-basketball-san-jose-state-vs-long-beach-st-2076",
+    facts: {
+      venue: "Provident Credit Union Event Center",
+      address: "290 S 7th St, San José, CA 95112",
+      cost: "paid",
+    },
+  },
+  // The performers' listing and box office identify the concert and its prices.
+  // https://app.arts-people.com/index.php?show=343624
+  {
+    date: "2026-12-20",
+    url: "https://www.choralproject.org/wintersgifts",
+    aliasUrls: ["https://events.scu.edu/center-for-spirituality-and-faith/event/517232-the-choral-project-concert"],
+    facts: {
+      title: "Winter's Gifts: LIGHT",
+      url: "https://www.choralproject.org/wintersgifts",
+      address: "500 El Camino Real, Santa Clara, CA 95053",
+      cost: "paid",
+      costNote: "$50 standard, $45 ages 62+, $25 youth and students",
+      description: "The Choral Project and San José Chamber Orchestra perform music by Mendelssohn, Vaughan Williams, Fauré, and others.",
+    },
+    appendAttendanceNote: "The box office lists tickets at $50 standard, $45 for ages 62 and up, and $25 for youth and students.",
+  },
   // The farm and Stanford calendars confirm these December sessions despite
   // the description carrying over an October end date from an older listing.
   // https://farm.stanford.edu/events/

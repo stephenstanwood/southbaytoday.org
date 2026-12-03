@@ -1,6 +1,6 @@
 ---
 // Static per-city council pages — plain-English digest of the latest meeting
-// plus the next agenda. This coverage exists nowhere else on the web, so these
+// plus the next scheduled meeting. This coverage exists nowhere else on the web, so these
 // pages are the site's strongest unique-content surface. Pure Astro; content
 // refreshes whenever the council pipeline writes a new digest.
 import CalendarShell from "../../layouts/CalendarShell.astro";
@@ -51,7 +51,7 @@ const { digest } = Astro.props;
 const cityId = digest.city;
 const cityName = digest.cityName;
 // A fresh snapshot can still contain yesterday's meeting after Pacific midnight.
-// Keep the next-agenda card, page title, and Event metadata on the same date gate.
+// Keep the next-meeting card, page title, and Event metadata on the same date gate.
 const buildDayPt = new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
 const candidateMeeting = ((meetingsJson as unknown as { meetings?: Record<string, Meeting> }).meetings ?? {})[cityId] ?? null;
 const meeting = candidateMeeting?.date && candidateMeeting.date >= buildDayPt ? candidateMeeting : null;
@@ -72,7 +72,7 @@ const meetingDayLabel = meeting?.date
 const hasConfirmedMeeting = Boolean(meeting && meetingDayLabel);
 
 const title = hasConfirmedMeeting
-  ? `${cityName} City Council — meeting summaries & next agenda — South Bay Today`
+  ? `${cityName} City Council — next meeting & summaries — South Bay Today`
   : `${cityName} City Council — meeting summaries — South Bay Today`;
 
 // Trim to a word boundary rather than slicing mid-word, and use a real
@@ -132,7 +132,7 @@ const agendaPreview = (meeting?.agendaItems ?? []).slice(0, 8);
         <span class="gcity-kicker">Next meeting</span>
         <span class="gcity-next-date">{meetingDayLabel}</span>
       </h2>
-      {agendaPreview.length > 0 ? (
+      {agendaPreview.length > 0 && (
         <>
           <h3 class="gcity-subhead">On the agenda</h3>
           <ul class="gcity-list">
@@ -141,12 +141,10 @@ const agendaPreview = (meeting?.agendaItems ?? []).slice(0, 8);
             ))}
           </ul>
         </>
-      ) : (
-        <p class="gcity-muted">The agenda is on the city's site.</p>
       )}
       {meeting.url && (
         <a class="sb-btn sb-btn--primary gcity-next-cta" href={meeting.url} rel="noopener noreferrer">
-          Full agenda ↗
+          {agendaPreview.length ? "Full agenda ↗" : "Meeting details ↗"}
         </a>
       )}
     </section>

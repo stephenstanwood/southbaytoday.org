@@ -18,6 +18,46 @@ import { isEventPublishable } from "./eventOccurrence.mjs";
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("dated source corrections retain public admission and venue facts on refresh", () => {
+  const screening = {
+    date: "2026-12-03", url: "https://events.stanford.edu/event/film-screening-of-ulya",
+    registration: "closed", cost: null,
+  };
+  assert.equal(applyVerifiedEventFacts(screening).cost, "free");
+  assert.equal(applyVerifiedEventFacts(screening).registration, "closed");
+
+  const reception = {
+    date: "2026-12-08", url: "https://events.sjsu.edu/event/opening-reception-hammer2-gallery-impressions",
+  };
+  const gallery = applyVerifiedEventFacts(reception);
+  assert.equal(gallery.cost, "free");
+  assert.equal(requiresAdvanceRegistration(gallery), false);
+  assert.match(gallery.attendanceNote, /register at the door/);
+  assert.deepEqual(applyVerifiedEventFacts(gallery), gallery);
+
+  const game = {
+    date: "2026-12-08", url: "https://events.sjsu.edu/event/mens-basketball-san-jose-state-vs-long-beach-st-2076",
+    time: "7:00 PM", venue: null,
+  };
+  const correctedGame = applyVerifiedEventFacts(game);
+  assert.equal(correctedGame.venue, "Provident Credit Union Event Center");
+  assert.match(correctedGame.address, /^290 S 7th St/);
+  assert.equal(correctedGame.cost, "paid");
+  assert.equal(correctedGame.time, game.time);
+  const otherDate = { ...game, date: "2026-12-09" };
+  assert.deepEqual(applyVerifiedEventFacts(otherDate), otherDate);
+
+  const choir = {
+    date: "2026-12-20", url: "https://events.scu.edu/center-for-spirituality-and-faith/event/517232-the-choral-project-concert",
+  };
+  const concert = applyVerifiedEventFacts(choir);
+  assert.equal(concert.title, "Winter's Gifts: LIGHT");
+  assert.equal(concert.url, "https://www.choralproject.org/wintersgifts");
+  assert.equal(concert.cost, "paid");
+  assert.match(concert.attendanceNote, /\$50 standard.*\$45.*\$25/);
+  assert.deepEqual(applyVerifiedEventFacts(concert), concert);
+});
+
 test("December 3 Stanford talks preserve free admission and the organizer's signup terms", () => {
   const jana = {
     date: "2026-12-03",

@@ -1330,7 +1330,9 @@ const TRANSLATED_AGENDA =
  * between the digest and an unreadable PDF, and it is worth testing without a
  * network round trip.
  */
-export function parseCivicEngageAgendaLinks(html, { baseUrl, today = ptDateISO(), includeUpcoming = false } = {}) {
+export function parseCivicEngageAgendaLinks(html, {
+  baseUrl, today = ptDateISO(), includeUpcoming = false, cancelledDates,
+} = {}) {
   const seen = new Set();
   const excludedUrls = new Set();
   const candidates = [];
@@ -1344,7 +1346,11 @@ export function parseCivicEngageAgendaLinks(html, { baseUrl, today = ptDateISO()
     // The same PDF has both a descriptive title and a generic "Agenda"
     // download link. Check all its labels before accepting the document.
     const labels = `${label} ${accessibleLabel}`;
-    if (TRANSLATED_AGENDA.test(labels) || /\b(?:cancel(?:led|ed|lation)|postponed)\b/i.test(labels)) excludedUrls.add(url);
+    if (TRANSLATED_AGENDA.test(labels)) excludedUrls.add(url);
+    if (/\b(?:cancel(?:led|ed|lation)|postponed)\b/i.test(labels)) {
+      excludedUrls.add(url);
+      cancelledDates?.add(date);
+    }
     if (seen.has(url)) continue;
     seen.add(url);
     candidates.push({ url, date, label });

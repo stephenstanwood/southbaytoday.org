@@ -30,6 +30,15 @@ test("civic meeting schema has an honest image and canonical/source identities",
   });
 });
 
+test("civic meeting schema keeps a posted meeting name without repeating meeting", () => {
+  const schema = civicMeetingToSchema({
+    cityId: "saratoga",
+    cityName: "Saratoga",
+    meeting: { date: "2026-12-07", bodyName: "City Council Special Meeting" },
+  });
+  assert.equal(schema?.name, "Saratoga City Council Special Meeting");
+});
+
 test("civic meeting schema is omitted when no exact meeting date is confirmed", () => {
   assert.equal(civicMeetingToSchema({
     cityId: "milpitas",

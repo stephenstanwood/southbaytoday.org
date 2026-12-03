@@ -197,6 +197,39 @@ export async function fetchCampbellCouncilSchedule(today, cancelledDates = new S
   return confirmedCalendar(rows, today, "campbell-council-schedule", CAMPBELL_COUNCIL).meeting;
 }
 
+// Saratoga's council page lists dated public meetings before the Agenda
+// Center posts their packets. The widget does not publish times or rooms.
+export async function fetchSaratogaCouncilSchedule(url, today, cancelledDates) {
+  const html = await getText(url);
+  const widget = html.match(/<div\b[^>]*\bdata-event-list-row="true"[^>]*>([\s\S]*?)<\/ol>/i)?.[1] ?? "";
+  const input = widget.match(/<input\b[^>]*\bname="day-list"[^>]*>/i)?.[0] ?? "";
+  const dates = JSON.parse(stripHtml(attribute(input, "value")) || "null");
+  if (!Array.isArray(dates)) throw Error("Missing Saratoga council calendar dates");
+
+  const visibleDates = new Map(dates.filter(date => inCouncilWindow(date, today)).map(date => [
+    new Date(date + "T12:00:00Z").toLocaleDateString("en-US", {
+      weekday: "short", month: "short", day: "numeric", timeZone: "UTC",
+    }), date,
+  ]));
+  const rows = [];
+  for (const [, entry] of widget.matchAll(/<li\b[^>]*\bdata-event-i-d="\d+"[^>]*>([\s\S]*?)<\/li>/gi)) {
+    const heading = stripHtml(entry.match(/<h4\b[^>]*>([\s\S]*?)<\/h4>/i)?.[1]).replaceAll(".", "");
+    const date = visibleDates.get(heading);
+    const [, href, label] = entry.match(/<a\b[^>]*\bhref="(\/Calendar\.aspx\?EID=\d+)"[^>]*>([\s\S]*?)<\/a>/i) ?? [];
+    const title = stripHtml(label);
+    if (!date || !href || !/\bCity Council Meeting\b/i.test(title)) continue;
+    rows.push({
+      date,
+      startTime: null,
+      bodyName: /special meeting/i.test(title) ? "City Council Special Meeting" : "City Council",
+      url: new URL(href, url).href,
+      cancelled: cancelledDates.has(date) || CANCELLED.test(title),
+      closed: isClosedSessionMeeting({ bodyName: title }),
+    });
+  }
+  return confirmedCalendar(rows, today, "civicengage-public-calendar", url).meeting;
+}
+
 function paloAltoIndex(today, page) {
   const [year, month, day] = today.split("-");
   const date = `${MONTHS[Number(month) - 1]} ${Number(day)} ${year}`;

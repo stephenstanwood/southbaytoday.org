@@ -343,6 +343,48 @@ test('Saratoga reads the first public session from the dated English agenda', as
 });
 
 
+test('Saratoga falls back to exact council dates before agendas post and honors cancellation notices', async t => {
+  t.mock.timers.enable({ apis: ['Date'], now: new Date('2026-12-03T09:07:06Z') });
+  const base = 'https://www.saratoga.ca.us';
+  const index = base + '/AgendaCenter/City-Council-13';
+  const scheduleUrl = base + '/241/City-Council';
+  const calls = [];
+  let cancel = false;
+  t.mock.method(globalThis, 'fetch', async (url) => {
+    calls.push(url);
+    if (url === index) {
+      return new Response('<a href="/AgendaCenter/ViewFile/Agenda/_12022026-1498">City Council Regular Meeting Agenda</a>'
+        + (cancel ? '<a href="/AgendaCenter/ViewFile/Agenda/_12072026-1500">Notice of Cancellation</a>' : ''));
+    }
+    assert.equal(url, scheduleUrl);
+    return new Response(`
+      <div data-event-list-row="true">
+      <input type="hidden" value="[&quot;2026-12-07&quot;,&quot;2026-12-16&quot;]" name="day-list" />
+      <ol>
+        <li data-event-i-d="2669">
+          <h4 class="widgetTitle">Mon, Dec. 7</h4>
+          <div><strong><a href="/Calendar.aspx?EID=2669">City Council Meeting - Special Meeting; Election Results – Reorganization</a></strong></div>
+        </li>
+        <li data-event-i-d="2518">
+          <h4 class="widgetTitle">Wed, Dec. 16</h4>
+          <div><strong><a href="/Calendar.aspx?EID=2518">City Council Meeting - Regular Meeting</a></strong></div>
+        </li>
+      </ol></div>
+    `);
+  });
+  const options = { scheduleUrl, sleep: async ms => calls.push(ms) };
+  const special = await fetchCivicEngageMeeting(base, 'City-Council-13', options);
+  assert.deepEqual(calls, [index, 10_000, scheduleUrl]);
+  assert.equal(special.date, '2026-12-07');
+  assert.equal(special.startTime, null);
+  assert.equal(special.url, base + '/Calendar.aspx?EID=2669');
+  assert.equal(special.confirmation.sourceUrl, scheduleUrl);
+
+  cancel = true;
+  const next = await fetchCivicEngageMeeting(base, 'City-Council-13', options);
+  assert.equal(next.date, '2026-12-16');
+});
+
 test('San Jose session headings do not become agenda previews, including a canceled evening block', () => {
   assert.equal(isSubstantiveItem('Evening Session, Council Chambers, City Hall – Cancelled'), false);
   assert.equal(isSubstantiveItem('Afternoon Session, Council Chambers, City Hall'), false);
