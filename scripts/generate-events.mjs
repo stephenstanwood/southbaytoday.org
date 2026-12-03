@@ -3757,8 +3757,8 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
   const venueLower = venue.toLowerCase();
   const isBookstoreVenue = /\b(books?|bookshop|bookstore)\b/.test(venueLower);
   if (isBookstoreVenue) return "arts";
-  // Seven Trees Library's Board Game Zone is open play for all ages.
-  if (/\blibrary\b/.test(venueLower) && /^board game zone$/.test(titleLower.trim())) return "family";
+  // Library board game sessions and Family Bingo are open play for families.
+  if (/\blibrary\b/.test(venueLower) && /^(?:board game zone|family bingo)$/.test(titleLower.trim())) return "family";
   // Library LEGO clubs can list a grade range without saying "kids" in the copy.
   if (/\blibrary\b/.test(venueLower) && /^lego club$/.test(titleLower.trim())
       && audienceLabelsInviteKids(sourceAudiences)) return "family";

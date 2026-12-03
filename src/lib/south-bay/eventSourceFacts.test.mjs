@@ -759,6 +759,48 @@ test("the December 3 library listings show conflicting signup terms without a re
   assert.equal(applyVerifiedEventFacts(changed), changed);
 });
 
+test("December 5 library listings keep the confirmed booking state and qualify walk-in access", () => {
+  const workshop = {
+    date: "2026-12-05",
+    url: "https://sjpl.bibliocommons.com/events/6a3ec53af56bd86e00b94806",
+    registration: "full",
+    registrationClosesBy: "2026-12-04T00:00:00.000Z",
+    description: "Free. Ages 8-14. Space is limited; no registration is required.",
+    attendanceNote: "Free. Ages 8-14. Space is limited, no registration is required.",
+  };
+  const lesson = {
+    date: "2026-12-05",
+    url: "https://sjpl.bibliocommons.com/v2/events/6946ebdd2c65973d00139ebd",
+    registration: "full",
+    description: "Free. No registration required. Gratis. No es necesario registrarse.",
+    blurb: "Practice English, free with no registration required.",
+  };
+  const reviewedWorkshop = applyVerifiedEventFacts(workshop);
+  assert.equal(reviewedWorkshop.registration, "full");
+  assert.equal(reviewedWorkshop.registrationClosesBy, "2026-12-06T00:00:00.000Z");
+  assert.equal(reviewedWorkshop.description, "Free. Ages 8-14. Space is limited.");
+  assert.match(reviewedWorkshop.attendanceNote, /no seats available.*Confirm walk-in availability with Almaden Library/);
+
+  const reviewedLesson = applyVerifiedEventFacts(lesson);
+  assert.equal(reviewedLesson.registration, "closed");
+  assert.equal(reviewedLesson.description, "Free. Gratis.");
+  assert.doesNotMatch(reviewedLesson.blurb, /registration required/);
+  assert.match(reviewedLesson.attendanceNote, /registration is closed.*Confirm availability with Rose Garden Library/);
+
+  for (const reviewed of [reviewedWorkshop, reviewedLesson]) {
+    assert.equal(requiresAttendanceConfirmation(reviewed), true);
+    assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+  }
+  const revisedLesson = { ...lesson, registration: "required", description: "Register in advance." };
+  assert.equal(applyVerifiedEventFacts(revisedLesson), revisedLesson);
+  const otherDate = { ...workshop, date: "2027-01-09" };
+  assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
+  const newCutoff = { ...workshop, registration: "closed", registrationClosesBy: "2026-12-05T23:00:00.000Z" };
+  const reviewedNewCutoff = applyVerifiedEventFacts(newCutoff);
+  assert.equal(reviewedNewCutoff.registration, "closed");
+  assert.equal(reviewedNewCutoff.registrationClosesBy, newCutoff.registrationClosesBy);
+});
+
 test("Cambrian's December 3 storytime qualifies the conflicting ticket pickup times", () => {
   const opens = "A limited number of tickets will be distributed at the Information Desk when the Library opens.";
   const early = "A limited number of tickets will be distributed at the Information Desk 30 minutes prior to the start of Storytime.";

@@ -5474,6 +5474,43 @@ const CORRECTIONS = [
       attendanceNote: "Ages 8–14. The library's booking panel requires registration, while its description says no registration is required. Confirm attendance requirements with Almaden Library before going.",
     },
   },
+  // The dated Almaden booking panel says all places are taken. The resolved
+  // registration window ends at the session's December 5 start, while the
+  // calendar's template moves the deadline two days earlier.
+  // https://sjpl.bibliocommons.com/v2/events/6a3ec53af56bd86e00b94806
+  {
+    date: "2026-12-05",
+    matches: event => /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/6a3ec53af56bd86e00b94806\/?$/.test(event.url || "")
+      && [REGISTRATION_FULL, REGISTRATION_CLOSED].includes(event.registration)
+      && /\bno registration is required\b/i.test(event.description || ""),
+    facts: event => ({
+      ...(event.registrationClosesBy === "2026-12-04T00:00:00.000Z"
+        ? { registrationClosesBy: "2026-12-06T00:00:00.000Z" } : {}),
+      attendanceStatus: "needs-confirmation",
+    }),
+    copyReplacements: [[/\bSpace is limited[,;]\s+no registration is required\./gi, "Space is limited."]],
+    appendAttendanceNote: "The library's booking panel shows no seats available. Its description says no signup is needed. Confirm walk-in availability with Almaden Library before going.",
+  },
+  // The Rose Garden class shows a closed registration window on the dated
+  // event page and in its booking data. The feed still calls the session full
+  // and the bilingual description says no signup is required.
+  // https://sjpl.bibliocommons.com/v2/events/6946ebdd2c65973d00139ebd
+  {
+    date: "2026-12-05",
+    matches: event => /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/6946ebdd2c65973d00139ebd\/?$/.test(event.url || "")
+      && [REGISTRATION_FULL, REGISTRATION_CLOSED].includes(event.registration)
+      && /\bno registration (?:is )?required\b/i.test(event.description || ""),
+    facts: {
+      registration: REGISTRATION_CLOSED,
+      attendanceStatus: "needs-confirmation",
+      blurb: "Practice low-intermediate English in a free lesson at Rose Garden Library.",
+    },
+    copyReplacements: [
+      [/\s*\bNo registration (?:is )?required\./gi, ""],
+      [/\s*\bNo es necesario registrarse\./gi, ""],
+    ],
+    appendAttendanceNote: "Online registration is closed. The library's description says no signup is needed. Confirm availability with Rose Garden Library before going.",
+  },
   // The organizer separates Sunday's 11am–2pm bag sale from its 2–4pm
   // bulk sale. The newsletter merged their hours; protect this occurrence
   // before intake normalization and cached blurb refresh, without creating

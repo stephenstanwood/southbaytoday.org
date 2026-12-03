@@ -9545,7 +9545,7 @@
       "venue": "Los Altos Library",
       "address": "",
       "city": "los-altos",
-      "category": "education",
+      "category": "family",
       "cost": "free",
       "description": "Ready for some friendly competition? Bring your friends and family for a fun game of Bingo and the chance to win awesome book prizes! We will be running multiple rounds, so you can drop in and play anytime. Don't miss your chance to shout \"Bingo!\" and take home a new favorite book. No registration required. Space is available on a first-come, first-served basis. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
       "sourceAudiences": [
@@ -15647,22 +15647,23 @@
       "address": "6445 Camden Ave. San Jose",
       "city": "san-jose",
       "registration": "full",
-      "registrationClosesBy": "2026-12-04T00:00:00.000Z",
+      "registrationClosesBy": "2026-12-06T00:00:00.000Z",
       "category": "family",
       "cost": "free",
-      "description": "Come join us for an introduction to 3D printing and CAD! We will learn how to use Tinkercad and how 3D printing works. There will also be a live demonstration of the 3D printer working. December 5: Nameplate; January 9: Bookmark; February 6: Nameplate; March 6: Bookmark; April: Nameplate; May: Bookmark. Free. Ages 8-14. Space is limited; no registration is required. This program is generously sponsored by the Friends of the Almaden Library and the SJPL Foundation's Pat Dando Endowment.",
+      "description": "Come join us for an introduction to 3D printing and CAD! We will learn how to use Tinkercad and how 3D printing works. There will also be a live demonstration of the 3D printer working. December 5: Nameplate; January 9: Bookmark; February 6: Nameplate; March 6: Bookmark; April: Nameplate; May: Bookmark. Free. Ages 8-14. Space is limited. This program is generously sponsored by the Friends of the Almaden Library and the SJPL Foundation's Pat Dando Endowment.",
       "sourceAudiences": [
         "Kids, ages 5-10",
         "Pre-Teens, ages 10-12"
       ],
-      "attendanceNote": "Free. Ages 8-14. Space is limited, no registration is required.",
+      "attendanceNote": "Free. Ages 8-14. Space is limited. The library's booking panel shows no seats available. Its description says no signup is needed. Confirm walk-in availability with Almaden Library before going.",
       "url": "https://sjpl.bibliocommons.com/events/6a3ec53af56bd86e00b94806",
       "source": "San Jose Public Library",
       "kidFriendly": true,
       "audienceAge": "kids",
       "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/524a1822ceb724c00285207676d612b7/sjplbe_3dprinting.jpg",
       "blurb": "Learn how 3D printing works, try Tinkercad, and watch a live 3D printer demonstration in this kids' workshop.",
-      "firstSeenAt": "2026-12-03T00:05:39.132Z"
+      "firstSeenAt": "2026-12-03T00:05:39.132Z",
+      "attendanceStatus": "needs-confirmation"
     },
     {
       "id": "sjpl-6aa970bd101eb7003f303fd0",
@@ -16849,10 +16850,10 @@
       "venue": "Rose Garden Library",
       "address": "1580 Naglee Ave. San Jose",
       "city": "san-jose",
-      "registration": "full",
+      "registration": "closed",
       "category": "education",
       "cost": "free",
-      "description": "The Rose Garden Branch Library offers lessons for low-intermediate English language learners. Lessons will be taught by an experienced ELL teacher. Free. No registration required. Invitamos a las personas interesadas en aprender inglés a participar en nuestras clases de nivel intermedio bajo en la Biblioteca Rose Garden. Las lecciones serán impartidas por un docente experimentado de ELL. Gratis. No es necesario registrarse.",
+      "description": "The Rose Garden Branch Library offers lessons for low-intermediate English language learners. Lessons will be taught by an experienced ELL teacher. Free. Invitamos a las personas interesadas en aprender inglés a participar en nuestras clases de nivel intermedio bajo en la Biblioteca Rose Garden. Las lecciones serán impartidas por un docente experimentado de ELL. Gratis.",
       "sourceAudiences": [
         "Adults, ages 18+"
       ],
@@ -16861,8 +16862,10 @@
       "kidFriendly": false,
       "audienceAge": "adult",
       "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/bc7409c92fc71aa96932caec9757404d/UntitledDesign(9).png",
-      "blurb": "Practice English in a low-intermediate lesson led by an experienced ELL teacher at Rose Garden Library, free with no registration required.",
-      "firstSeenAt": "2026-12-02T07:29:54.369Z"
+      "blurb": "Practice low-intermediate English in a free lesson at Rose Garden Library.",
+      "firstSeenAt": "2026-12-02T07:29:54.369Z",
+      "attendanceStatus": "needs-confirmation",
+      "attendanceNote": "Online registration is closed. The library's description says no signup is needed. Confirm availability with Rose Garden Library before going."
     },
     {
       "id": "sccl-697025281e64afd01e559e3b",
