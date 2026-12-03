@@ -22,10 +22,15 @@ test("stock illustrates the activity first, then the setting, and a broad catego
     ["chess", { ...library, title: "After School Club", description: "Learn chess with other beginners." }],
     ["markets", { title: "Saturday Farmers’ Market", category: "food" }],
     ["lights", { title: "Holiday Tree Lighting", category: "community" }],
+    ["gallery", { title: "South First Fridays #ArtwalkSJ", description: "Monthly art walk with galleries open late and special programming." }],
+    ["gallery", { title: "500 Years of Prints from the Humanities Art Collection", venue: "King Library" }],
+    ["gallery", { title: "Renewal", venue: "King Library, DiNapoli Gallery" }],
+    ["technology", { title: "Introduction to Programming", venue: "Cambrian Library" }],
   ]) {
     assert.ok(photos[subject].includes(eventStockPhoto(event)), event.title);
   }
   assert.equal(eventStockPhoto(unknown), null);
+  assert.equal(eventStockPhoto({ ...unknown, description: "Special programming all weekend." }), null);
   assert.equal(eventStockPhoto({ ...unknown, category: "family" }), null);
   assert.deepEqual(eventStockPhoto(library), eventStockPhoto({ ...library, id: "next", date: "2027-01-01" }));
 });
