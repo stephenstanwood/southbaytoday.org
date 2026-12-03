@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-03T17:07:50.693Z",
+    "generatedAt": "2026-12-03T20:27:42.293Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
-    "eventCount": 211,
+    "eventCount": 212,
     "sourceCount": 19,
     "sources": [
       "San Jose Jazz (7)",
@@ -13,7 +13,7 @@
       "City Lights Theater (5)",
       "ICA San José (3)",
       "Mountain Winery (1)",
-      "Children's Discovery Museum (9)",
+      "Children's Discovery Museum (10)",
       "Guadalupe River Park Conservancy (14)",
       "Santana Row (8)",
       "City of Cupertino (38)",
@@ -176,8 +176,8 @@
         "id": "children-s-discovery-museum",
         "label": "Children's Discovery Museum",
         "status": "ok",
-        "count": 9,
-        "liveCount": 9,
+        "count": 10,
+        "liveCount": 10,
         "error": null,
         "sources": [
           "Children's Discovery Museum"
@@ -883,6 +883,23 @@
       "kidFriendly": true
     },
     {
+      "id": "c8da23f25a24",
+      "title": "Career Pathways",
+      "date": "2026-12-13",
+      "displayDate": "Sun, Dec 13",
+      "time": "2:00 pm",
+      "endTime": "4:00 pm",
+      "venue": "Children's Discovery Museum",
+      "address": "180 Woz Way, San Jose, CA 95110",
+      "city": "san-jose",
+      "category": "family",
+      "cost": "paid",
+      "description": "",
+      "url": "https://www.cdm.org/calendar/",
+      "source": "Children's Discovery Museum",
+      "kidFriendly": true
+    },
+    {
       "id": "7dad812da529",
       "title": "Orbital Escape Robotics",
       "date": "2026-12-19",
@@ -1311,7 +1328,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-06",
-        "checkedAt": "2026-12-03T17:06:41.387Z"
+        "checkedAt": "2026-12-03T20:26:34.991Z"
       }
     },
     {
@@ -1334,7 +1351,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-08",
-        "checkedAt": "2026-12-03T17:06:41.389Z"
+        "checkedAt": "2026-12-03T20:26:34.992Z"
       }
     },
     {
@@ -1357,7 +1374,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-15",
-        "checkedAt": "2026-12-03T17:06:41.389Z"
+        "checkedAt": "2026-12-03T20:26:34.992Z"
       }
     },
     {
@@ -1380,7 +1397,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-08",
-        "checkedAt": "2026-12-03T17:06:41.389Z"
+        "checkedAt": "2026-12-03T20:26:34.993Z"
       }
     },
     {
@@ -1403,7 +1420,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-03T17:06:41.390Z"
+        "checkedAt": "2026-12-03T20:26:34.993Z"
       }
     },
     {
@@ -1426,7 +1443,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-03T17:06:41.391Z"
+        "checkedAt": "2026-12-03T20:26:34.993Z"
       }
     },
     {
@@ -1449,7 +1466,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-13",
-        "checkedAt": "2026-12-03T17:06:41.391Z"
+        "checkedAt": "2026-12-03T20:26:34.993Z"
       }
     },
     {
@@ -1472,7 +1489,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-14",
-        "checkedAt": "2026-12-03T17:06:41.391Z"
+        "checkedAt": "2026-12-03T20:26:34.993Z"
       }
     },
     {
@@ -2211,7 +2228,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-3",
       "source": "Opera San José",
       "kidFriendly": false
@@ -2228,7 +2245,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-8",
       "source": "Opera San José",
       "kidFriendly": false
@@ -2245,7 +2262,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-4",
       "source": "Opera San José",
       "kidFriendly": false
@@ -3376,15 +3393,15 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost",
         "date": "2026-12-05",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-03T17:07:00.233Z"
+        "checkedAt": "2026-12-03T20:26:52.873Z"
       }
     },
     {
-      "id": "1f1a26b765fb",
+      "id": "99cb1c9690ad",
       "title": "Rush",
       "date": "2026-12-06",
       "displayDate": "Sun, Dec 6",
-      "time": "7:00 PM",
+      "time": "7:30 PM",
       "endTime": null,
       "venue": "SAP Center",
       "address": "525 W Santa Clara St, San Jose, CA 95113",
@@ -3417,7 +3434,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-26",
         "date": "2026-12-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-03T17:07:00.233Z"
+        "checkedAt": "2026-12-03T20:26:52.873Z"
       }
     },
     {
@@ -3441,7 +3458,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-1",
         "date": "2026-12-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-03T17:07:00.233Z"
+        "checkedAt": "2026-12-03T20:26:52.873Z"
       }
     },
     {
@@ -3465,7 +3482,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-27",
         "date": "2026-12-11",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-03T17:07:00.233Z"
+        "checkedAt": "2026-12-03T20:26:52.873Z"
       }
     },
     {
@@ -3489,7 +3506,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-28",
         "date": "2026-12-14",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-03T17:07:00.234Z"
+        "checkedAt": "2026-12-03T20:26:52.874Z"
       }
     },
     {
@@ -3513,7 +3530,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/wang-leehom",
         "date": "2026-12-19",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-03T17:07:00.234Z"
+        "checkedAt": "2026-12-03T20:26:52.874Z"
       }
     },
     {
@@ -3537,7 +3554,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-29",
         "date": "2026-12-26",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-03T17:07:00.234Z"
+        "checkedAt": "2026-12-03T20:26:52.874Z"
       }
     },
     {
@@ -3561,7 +3578,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
         "date": "2026-12-27",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-03T17:07:00.234Z"
+        "checkedAt": "2026-12-03T20:26:52.874Z"
       }
     },
     {
@@ -3585,7 +3602,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-03T17:07:00.234Z"
+        "checkedAt": "2026-12-03T20:26:52.874Z"
       }
     },
     {
@@ -3609,7 +3626,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-03T17:07:00.234Z"
+        "checkedAt": "2026-12-03T20:26:52.874Z"
       }
     },
     {
@@ -3633,7 +3650,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-03T17:07:00.234Z"
+        "checkedAt": "2026-12-03T20:26:52.874Z"
       }
     },
     {
@@ -3657,7 +3674,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-03",
         "time": "4:30 PM",
-        "checkedAt": "2026-12-03T17:06:50.067Z"
+        "checkedAt": "2026-12-03T20:26:41.866Z"
       }
     },
     {
