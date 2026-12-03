@@ -2807,6 +2807,14 @@ const EDITS = {
         "The tech mentor can help with computer basics, account or device setup, getting started with Microsoft Office, job " +
         "searches and resumes, navigating and organizing email, and more.",
       ],
+      [
+        "This Toy Drive will take place in the in the Community Room.",
+        "The toy drive takes place in the Community Room.",
+      ],
+      [
+        "Students will explore how parachutes slow falling objects by creating air resistance and drag. They will build and test an initial parachute, then receive a new challenge, doubling the payload weight and redesigning their parachute to improve its performance. Learning Goals: By the end, students should be able to: Explain that gravity pulls objects downward. Explain that air resistance pushes against a falling object. Identify how parachute design affects how quickly something falls. Describe the engineering cycle: design → test → identify a problem → redesign → test again. Registration required: if you register, please arrive on time.",
+        "Students will explore how parachutes use air resistance, or drag, to slow falling objects. They'll build and test a parachute, then redesign it to perform better with twice the payload weight. By the end, students should be able to explain how gravity pulls objects downward and how air resistance pushes against falling objects. They'll also identify how parachute design affects how quickly an object falls and describe the engineering cycle from design and testing through identifying a problem, redesigning, and testing again. Registration is required. Please arrive on time.",
+      ],
     ],
     blurb: [
       [/\bTinkerCAD\b/g, "Tinkercad"],
@@ -3110,6 +3118,18 @@ const EDITS = {
         "Crochet at Tully Library. Tools and supplies are provided, and a volunteer can help beginners.",
       ],
       ["Make a winter trees craft at the library", "Make a craft featuring winter trees at the library"],
+      [
+        "Drop off new, unwrapped toys at the Teens Reach volunteers' in-person toy drive, which will be donated to a local community organization.",
+        "Drop off new, unwrapped toys at the Teens Reach volunteers' in-person toy drive. Donations go to a local community organization.",
+      ],
+      [
+        "Build a parachute, test how air resistance and drag slow its fall, then redesign it to handle a heavier payload.",
+        "Build a parachute and test how it uses air resistance to slow its fall. Then redesign it to handle a heavier payload.",
+      ],
+      [
+        "Learn how 3D printing works, try Tinkercad design software, and watch a live demonstration of a 3D printer in action.",
+        "Learn how 3D printing works, try the Tinkercad design software, and watch a live 3D printer demonstration.",
+      ],
     ],
   },
   "Linden Tree Books": {
@@ -4028,6 +4048,18 @@ const EDITS = {
         "Come warm yourself with a little fun and a whole lot of wonder. Saratoga Library welcomes all ages to this winter magic " +
         "show.",
       ],
+      [
+        "Join the children's librarians for a fun, interactive 25-minute toddler storytime for early walkers and 1- and 2-year-olds in the Orchard Room on Wednesday and Thursday mornings. Storytimes will be filled with stories, music, and fun activities!",
+        "Join the children's librarians for a 25-minute interactive storytime with stories, music, and activities for early walkers and 1- and 2-year-olds. Storytime takes place in the Orchard Room on Wednesday and Thursday mornings.",
+      ],
+      [
+        "Come join the fun every Wednesday for Baby Storytime & Stay and Play at the Los Altos Library! Non-walking babies (ages 0-1) and their caregivers can join a 20-minute program with catchy songs, silly rhymes, gentle movement, baby sign language, and short books.",
+        "Babies who aren't walking yet (ages 0-1) and their caregivers can join a 20-minute storytime with songs, rhymes, gentle movement, baby sign language, and short books.",
+      ],
+      [
+        "Stick around afterward for our popular \"Stay & Play\" session, where babies can explore fun, age-appropriate toys, and you can chat with other local parents and caregivers! It's the perfect weekly activity to boost early literacy, build community, and make some wonderful memories. Please feel free to bring a small blanket for your baby's comfort!",
+        "Afterward, babies can explore age-appropriate toys during Stay & Play while parents and caregivers chat. The program helps build early literacy. You can bring a small blanket for your baby.",
+      ],
     ],
     blurb: [
       [
@@ -4725,6 +4757,10 @@ const EDITS = {
         "Attend a Blue Christmas service of Scripture, music, prayers, and remembrance candles, with the names of loved ones who have died read aloud.",
         "Gather for Scripture, music, prayers, and candles of remembrance at the Blue Christmas service. The names of loved ones who have died are read aloud.",
       ],
+      [
+        "Browse the book sale on the patio run by the Santa Clara City Library Foundation and Friends, which supports library programs.",
+        "Browse the Santa Clara City Library Foundation and Friends book sale on the patio. The sale supports library programs.",
+      ],
     ],
     description: [
       [
@@ -4972,6 +5008,10 @@ const EDITS = {
       [
         "An annual service for those with a weary or hurting heart during the holidays, with Scripture, music, prayers, and candles of remembrance.",
         "This annual service is for anyone feeling weary or hurting during the holidays. It includes Scripture, music, prayers, and candles of remembrance.",
+      ],
+      [
+        "Storytime reading of Kim Norman's Ten on the Sled, part of the museum's weekly Tuesday all-ages storytime.",
+        "Kim Norman's Ten on the Sled is the featured book at the museum's weekly Tuesday storytime for all ages.",
       ],
     ],
   },
