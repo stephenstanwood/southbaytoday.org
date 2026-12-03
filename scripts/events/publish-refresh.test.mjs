@@ -8,10 +8,20 @@ import { fileURLToPath } from "node:url";
 
 import { MINI_REQUIRED_SNAPSHOT_NAMES, REQUIRED_SOURCE_IDS } from "./event-refresh-health.mjs";
 import { publishEventRefresh } from "./publish-refresh.mjs";
-import { polishReviewedEventCopy } from "../../src/lib/south-bay/eventCopyEdits.mjs";
 
 const OUTPUT = "src/data/south-bay/upcoming-events.json";
 const SNAPSHOT = "src/data/south-bay/playwright-events.json";
+const ISING_SOURCE_EVENT = {
+  id: "scu-1f18f9ebffe82f96",
+  title: "iSing's Holiday Concert",
+  date: "2026-12-19",
+  source: "Santa Clara University",
+  blurb: "Hear iSing's holiday concert at Mission Santa Clara de Asís, a Saturday late-afternoon performance in the mission setting.",
+};
+const ISING_REVIEWED_EVENT = {
+  ...ISING_SOURCE_EVENT,
+  blurb: "Hear iSing's holiday concert at Mission Santa Clara de Asís late Saturday afternoon.",
+};
 
 function git(repo, ...args) {
   const result = spawnSync("git", ["-C", repo, ...args], { encoding: "utf8" });
@@ -104,6 +114,7 @@ for (const [overlaps, scenario] of scheduledCases.entries()) {
       const data = ${JSON.stringify(output("fresh"))};
       data.events = ${JSON.stringify(sourceEvents)};
       for (const event of data.events) event.description = polishDescription(event.description);
+      data.events.push(${JSON.stringify(ISING_SOURCE_EVENT)});
       data.eventCount = data.events.length;
       for (const snapshot of data.inputSnapshots) {
         const raw = JSON.parse(readFileSync('src/data/south-bay/' + snapshot.name + '.json', 'utf8'));
@@ -117,6 +128,7 @@ for (const [overlaps, scenario] of scheduledCases.entries()) {
       if (reviewedVersion < ${overlaps}) {
         const older = structuredClone(data);
         older.inputSnapshots.forEach(item => item.timestamp = new Date(Date.now() - 4.3 * 3600000).toISOString());
+        older.events[older.events.length - 1] = ${JSON.stringify(ISING_REVIEWED_EVENT)};
         older.events[0].time = ${JSON.stringify(reviewedTime)};
         save(${JSON.stringify(join(seed, OUTPUT))}, older);
         writeFileSync(${JSON.stringify(join(seed, reviewedPath))}, String(reviewedVersion + 1));
@@ -143,9 +155,13 @@ for (const [overlaps, scenario] of scheduledCases.entries()) {
     const head = git(remote, "rev-parse", "main");
     const sourceHead = git(seed, "rev-parse", "HEAD");
     const published = JSON.parse(git(remote, "show", `main:${OUTPUT}`));
-    assert.deepEqual(published.events, sourceEvents.map((event, i) => ({
-      ...event, description: expected, time: overlaps > 0 && i === 0 ? reviewedTime : event.time,
-    })));
+    assert.deepEqual(published.events, [
+      ...sourceEvents.map((event, i) => ({
+        ...event, description: expected, time: overlaps > 0 && i === 0 ? reviewedTime : event.time,
+      })),
+      ISING_REVIEWED_EVENT,
+    ]);
+    assert.match(logs, /retained reviewed copy on 1 generated event/);
     const lockActions = readFileSync(lockLog, "utf8").trim().split("\n");
     assert.equal(lockActions[0], "acquire");
     assert.equal(lockActions.at(-1), "release");
@@ -239,19 +255,14 @@ test("overlapping event output takes the healthy remote correction", (t) => {
 test("a fresh refresh cannot publish the old cached iSing blurb", (t) => {
   const { remote, checkout } = setup(t);
   const prior = git(remote, "rev-parse", "main");
-  const event = {
-    id: "scu-1f18f9ebffe82f96",
-    title: "iSing's Holiday Concert",
-    source: "Santa Clara University",
-    blurb: "Hear iSing's holiday concert at Mission Santa Clara de Asís, a Saturday late-afternoon performance in the mission setting.",
-  };
+  const event = ISING_SOURCE_EVENT;
   const data = { ...output(event.id), events: [event] };
   put(checkout, OUTPUT, data);
   commit(checkout, "event refresh with older cached copy");
   assert.throws(() => publishEventRefresh({ repoRoot: checkout, log() {} }), /reviewed display copy regressed for scu-1f18f9ebffe82f96/);
   assert.equal(git(remote, "rev-parse", "main"), prior);
 
-  const reviewed = polishReviewedEventCopy(event);
+  const reviewed = ISING_REVIEWED_EVENT;
   put(checkout, OUTPUT, { ...data, events: [reviewed] });
   commit(checkout, "apply reviewed event copy");
   assert.equal(publishEventRefresh({ repoRoot: checkout, log() {} }).pushed, true);
