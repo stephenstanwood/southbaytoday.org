@@ -2819,6 +2819,40 @@ test("Natalia Jiménez uses the box-office showtime and retains the listing iden
   assert.deepEqual(applyVerifiedEventFacts(differentTime), differentTime);
 });
 
+test("Samara Joy uses the presenter's showtime and booking link", () => {
+  const event = {
+    id: "sanjosetheaters-772d4cb1aae5f2fe",
+    date: "2027-04-17", title: "An Evening with Samara Joy",
+    time: "7:00 PM", venue: "California Theatre", source: "San Jose Theaters",
+    url: "https://www.sanjose.org/theaters/events/evening-samara-joy-0",
+  };
+  event.occurrenceEvidence = {
+    kind: "first-party-occurrence-page", date: event.date, time: event.time, sourceUrl: event.url,
+  };
+  const fixed = applyVerifiedEventFacts(event);
+  assert.deepEqual(fixed, {
+    ...event,
+    category: "music",
+    cost: "paid",
+    costNote: "$59–$98 including fees.",
+    time: "7:30 PM",
+    url: "https://sanjosejazz.org/events/an-evening-with-samara-joy/",
+    occurrenceEvidence: {
+      ...event.occurrenceEvidence,
+      time: "7:30 PM",
+      timeSourceUrl: "https://tickets.sanjosejazz.org/events/sanjosejazz/2541801",
+    },
+    attendanceNote: "Tickets are $59–$98 including fees. Public sales open December 8 at noon Pacific. Lobby doors open at 6:30 PM.",
+  });
+  assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+  const futureUpdate = { ...event, time: "8:00 PM" };
+  const revised = applyVerifiedEventFacts(futureUpdate);
+  assert.equal(revised.time, futureUpdate.time);
+  assert.equal(revised.url, futureUpdate.url);
+  const otherDate = { ...event, date: "2027-04-18" };
+  assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
+});
+
 test("Les Misérables uses its production rating without changing the showtimes", () => {
   const event = {
     title: "Les Misérables", date: "2027-05-09", time: "6:00 PM",

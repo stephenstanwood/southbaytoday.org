@@ -26,6 +26,7 @@ const PANAMA_DECEPTION_REMINDER = /\s*\bRegistration is not required, but (?:reg
 const TURKEY_TROT_RACE_INFO = "https://www.svturkeytrot.com/general-race-info/";
 const SUNNYVALE_DECEMBER_ACTIVITIES = "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/4335026";
 const NUMU_FESTIVE_NIGHT_ADMISSION = "$5 through December 10 and $10 on December 11. Free for NUMU members, Los Gatos residents, and guests under 18.";
+const SAMARA_JOY_PROGRAM = "https://sanjosejazz.org/events/an-evening-with-samara-joy/";
 const SUNNYVALE_SANTA_TICKETS = "https://anc.apm.activecommunities.com/sunnyvaleactivities/activity/search/detail/2146?onlineSiteId=0&locale=en-US&from_original_cui=true";
 const SUNNYVALE_SANTA_PRICE = "$15 per person before fees. Children 2 and under are free and do not need a ticket.";
 
@@ -554,13 +555,32 @@ const CORRECTIONS = [
     facts: { cost: "paid", kidFriendly: false, audienceAge: "adult" },
     appendAttendanceNote: "Ages 21+. Valid ID required. Two-item minimum purchase per person.",
   })),
-  // The organizer's event page confirms the price with fees and public sale.
+  // The presenter and its box office list 7:30 PM. The republished Visit San
+  // Jose listing says 7 PM. Keep the theater's occurrence evidence and cite
+  // the box office for the corrected time.
   // https://sanjosejazz.org/events/an-evening-with-samara-joy/
   {
     date: "2027-04-17",
     url: "https://www.sanjose.org/theaters/events/evening-samara-joy",
-    aliasUrls: ["https://sanjosejazz.org/events/an-evening-with-samara-joy/"],
-    facts: { category: "music", cost: "paid", costNote: "$59–$98 including fees." },
+    aliasUrls: ["https://www.sanjose.org/theaters/events/evening-samara-joy-0", SAMARA_JOY_PROGRAM],
+    facts: event => {
+      const admission = { category: "music", cost: "paid", costNote: "$59–$98 including fees." };
+      if (event.url === SAMARA_JOY_PROGRAM || event.source !== "San Jose Theaters"
+          || event.venue !== "California Theatre" || !["7:00 PM", "7:30 PM"].includes(event.time)) return admission;
+      return {
+        ...admission,
+        id: "sanjosetheaters-772d4cb1aae5f2fe",
+        time: "7:30 PM",
+        url: SAMARA_JOY_PROGRAM,
+        ...(event.occurrenceEvidence ? {
+          occurrenceEvidence: {
+            ...event.occurrenceEvidence,
+            time: "7:30 PM",
+            timeSourceUrl: "https://tickets.sanjosejazz.org/events/sanjosejazz/2541801",
+          },
+        } : {}),
+      };
+    },
     appendAttendanceNote: "Tickets are $59–$98 including fees. Public sales open December 8 at noon Pacific. Lobby doors open at 6:30 PM.",
   },
   // The organizer's listing gives the walk times and the drop-in craft hours.
