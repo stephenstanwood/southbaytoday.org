@@ -200,6 +200,26 @@ const CORRECTIONS = [
     },
     appendAttendanceNote: "Register with Keep Coyote Creek Beautiful for access to the preserve.",
   },
+  // Stanford lists free public admission, the official rank spelling, and
+  // an RSVP request on the dated ceremony page.
+  {
+    date: "2026-12-04",
+    url: "https://events.stanford.edu/event/us-army-commissioning-ceremony-2lt-tasheena-thompson",
+    facts: {
+      title: "U.S. Army Commissioning Ceremony – 2LT TaSheena Thompson",
+      cost: "free",
+    },
+    copyReplacements: [[/\bTa Sheena Thompson\b/g, "TaSheena Thompson"]],
+    appendAttendanceNote: "Doors open at 9:30 AM. The organizer asks guests to RSVP through the event page.",
+  },
+  // The presenter lists the February 16 show and requires each guest to
+  // hold a ticket. Its age guidance is a recommendation.
+  {
+    date: "2027-02-16",
+    url: "https://broadwaysanjose.com/shows/mrs-doubtfire/",
+    facts: { cost: "paid", address: "255 Almaden Boulevard, San José, CA 95113" },
+    appendAttendanceNote: "Every guest needs a ticket. Broadway San Jose recommends the show for ages 8 and up.",
+  },
   // The dated Stanford listing confirms both free admission and required signup.
   {
     date: "2026-12-03",
@@ -814,7 +834,10 @@ const CORRECTIONS = [
   {
     date: "2026-12-04",
     url: "https://www.santaclaraca.gov/our-city/departments-g-z/parks-recreation/special-events/holiday-tree-lighting",
-    aliasUrls: ["https://www.santaclaraca.gov/Home/Components/Calendar/Event/111149/3371?curm=12&cury=2026"],
+    aliasUrls: [
+      "https://www.santaclaraca.gov/Home/Components/Calendar/Event/111149/3371?curm=12&cury=2026",
+      "https://www.santaclaraca.gov/our-city/departments-g-z/parks-recreation/parks-recreation-special-events/holiday-tree-lighting",
+    ],
     facts: event => ({
       kidFriendly: true,
       ...(event.source === "City Newsletter" && event.city === "santa-clara"

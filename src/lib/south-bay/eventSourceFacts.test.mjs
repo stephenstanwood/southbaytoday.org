@@ -68,6 +68,52 @@ test("dated source corrections retain public admission and venue facts on refres
   });
 });
 
+test("dated listings keep source-verified admission and family details on refresh", () => {
+  const ceremony = {
+    date: "2026-12-04",
+    url: "https://events.stanford.edu/event/us-army-commissioning-ceremony-2lt-tasheena-thompson",
+    title: "U.S. Army Commissioning Ceremony – 2Lt TaSheena Thompson",
+    description: "Celebrate Ta Sheena Thompson's commissioning.",
+    cost: null,
+    time: "10:00 AM",
+  };
+  const verified = applyVerifiedEventFacts(ceremony);
+  assert.equal(verified.title, "U.S. Army Commissioning Ceremony – 2LT TaSheena Thompson");
+  assert.equal(verified.description, "Celebrate TaSheena Thompson's commissioning.");
+  assert.equal(verified.cost, "free");
+  assert.equal(verified.time, "10:00 AM");
+  assert.match(verified.attendanceNote, /Doors open at 9:30 AM.*RSVP/);
+  assert.deepEqual(applyVerifiedEventFacts(verified), verified);
+
+  const treeLighting = {
+    date: "2026-12-04",
+    url: "https://www.santaclaraca.gov/our-city/departments-g-z/parks-recreation/parks-recreation-special-events/holiday-tree-lighting",
+    city: "santa-clara",
+    venue: "Central Park",
+    title: "Holiday Tree Lighting",
+    source: "City Newsletter",
+    kidFriendly: false,
+  };
+  assert.deepEqual(applyVerifiedEventFacts(treeLighting), {
+    ...treeLighting, title: "Annual Holiday Tree Lighting", kidFriendly: true,
+  });
+  const unrelatedDate = { ...treeLighting, date: "2027-12-03" };
+  assert.deepEqual(applyVerifiedEventFacts(unrelatedDate), unrelatedDate);
+
+  const show = {
+    date: "2027-02-16",
+    url: "https://broadwaysanjose.com/shows/mrs-doubtfire/",
+    time: "7:30 PM",
+    cost: null,
+  };
+  const ticketed = applyVerifiedEventFacts(show);
+  assert.equal(ticketed.cost, "paid");
+  assert.match(ticketed.address, /^255 Almaden Boulevard/);
+  assert.match(ticketed.attendanceNote, /Every guest needs a ticket.*recommends the show for ages 8 and up/);
+  assert.equal(ticketed.time, "7:30 PM");
+  assert.deepEqual(applyVerifiedEventFacts(ticketed), ticketed);
+});
+
 test("the Dallas Pulse match uses the arena's start time when the ticket feed returns 3 PM", () => {
   const match = {
     date: "2027-01-17",

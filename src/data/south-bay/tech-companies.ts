@@ -2821,6 +2821,8 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#6366f1",
     url: "https://www.glow.io",
   },
+  // Meshy's July announcement supplies the round and self-reported July metrics.
+  // https://www.prnewswire.com/news-releases/meshy-raises-nearly-400-million-at-a-1-5-billion-valuation-the-largest-round-to-date-in-ai-3d-302828384.html
   {
     id: "meshy",
     name: "Meshy",
@@ -2830,7 +2832,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     amount: "~$400M",
     date: "2026-07-21",
     tagline:
-      "The largest round yet for a company built purely on AI 3D: Meshy turns a line of text or a single image into a usable, game-ready 3D model in about a minute — collapsing work that used to take skilled artists hours. The near-$400M Series B values it at $1.5B and was backed by IDG Capital, Matrix Partners China, and Monolith Management, with existing investors Granite Asia, Sequoia China, BAI Capital, and Source Code Capital oversubscribing their allocations. Founded in 2021 by MIT PhD Ethan Hu; the platform now counts more than 12 million registered users, over 100 million models created, and annual recurring revenue growing roughly 12x year over year.",
+      "Meshy described its July Series B as the largest round for a generative 3D company at the time. The company says its tools turn text or a single image into a usable 3D model in about a minute. The near-$400M Series B values it at $1.5B and was backed by IDG Capital, Matrix Partners China, and Monolith Management, with existing investors Granite Asia, Sequoia China, BAI Capital, and Source Code Capital oversubscribing their allocations. MIT PhD Ethan Hu founded Meshy in 2021. In July, Meshy reported more than 12 million registered users, over 100 million models created, and annual recurring revenue growing roughly 12x year over year.",
     color: "#8b5cf6",
     url: "https://www.meshy.ai",
   },
