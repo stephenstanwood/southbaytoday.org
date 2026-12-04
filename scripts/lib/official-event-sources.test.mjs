@@ -194,8 +194,40 @@ test("Cupertino waits for the next directory page to finish loading", async () =
   assert.equal(handlesDisposed, 1);
 });
 
+test("Cupertino waits for a late pager when the directory advertises more cards", async () => {
+  const directory = "https://www.cupertino.gov/Events-directory";
+  const urlsByPage = [10, 10, 5].map((size, index) =>
+    Array.from({ length: size }, (_, card) => `${directory}/workshop-${index * 10 + card + 1}`));
+  let pageIndex = 0;
+  let currentUrl;
+  const readListing = () => ({
+    links: urlsByPage[pageIndex].map(href => ({ href })),
+    total: 25,
+  });
+  const page = {
+    goto: async url => { currentUrl = url; },
+    waitForTimeout: async () => {},
+    evaluate: async () => currentUrl === directory ? readListing() : {
+      title: currentUrl.split("/").at(-1),
+      slots: ["Saturday, December 5, 2026 | 1:00 PM - 2:00 PM"],
+    },
+    locator: selector => ({ first: () => ({
+      // Page 2's cards are present before the link to page 3 is attached.
+      count: async () => Number(pageIndex === 0),
+      click: async () => {
+        assert.equal(selector, `a[href$="#page-${pageIndex + 2}"]`);
+        pageIndex++;
+      },
+    }) }),
+    waitForFunction: async () => ({ jsonValue: async () => readListing(), dispose: async () => {} }),
+  };
+  const events = await scrapeCupertinoOpenCities(page, { today: "2026-12-04" });
+  assert.deepEqual(events.map(event => event.url), urlsByPage.flat());
+});
+
 test("Cupertino rejects a completed directory with fewer cards than the reported total", async () => {
   const opened = [];
+  const pagerTimeout = Object.assign(new Error("Next page never appeared"), { name: "TimeoutError" });
   const page = {
     goto: async url => { opened.push(url); },
     waitForTimeout: async () => {},
@@ -203,9 +235,15 @@ test("Cupertino rejects a completed directory with fewer cards than the reported
       links: [{ href: "https://www.cupertino.gov/Events-directory/first-event" }],
       total: 2,
     }),
-    locator: () => ({ first: () => ({ count: async () => 0 }) }),
+    locator: () => ({ first: () => ({
+      count: async () => 0,
+      click: async () => { throw pagerTimeout; },
+    }) }),
   };
-  await assert.rejects(scrapeCupertinoOpenCities(page), /Cupertino directory returned 1 of 2 listed results/);
+  await assert.rejects(scrapeCupertinoOpenCities(page), {
+    message: "Cupertino directory returned 1 of 2 listed results",
+    cause: pagerTimeout,
+  });
   assert.deepEqual(opened, ["https://www.cupertino.gov/Events-directory"]);
 });
 
