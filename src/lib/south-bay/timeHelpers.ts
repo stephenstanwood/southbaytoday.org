@@ -3,55 +3,40 @@
 // ---------------------------------------------------------------------------
 // Extracted from OverviewView for reuse across homepage sections.
 
-const NOW = new Date();
-export const NOW_PT = new Date(NOW.toLocaleString("en-US", { timeZone: "America/Los_Angeles" }));
-export const NOW_MINUTES = NOW_PT.getHours() * 60 + NOW_PT.getMinutes();
-export const TODAY_ISO = NOW.toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
-export const MONTH = NOW_PT.getMonth() + 1;
-export const NEXT_MONTH = MONTH === 12 ? 1 : MONTH + 1;
-export const DAY_IDX = NOW_PT.getDay();
-export const DAY_NAME = ["sunday","monday","tuesday","wednesday","thursday","friday","saturday"][DAY_IDX] as string;
-export const WEEKDAY = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][DAY_IDX];
-export const MONTH_NAME = NOW.toLocaleDateString("en-US", { month: "long" });
-export const NEXT_MONTH_NAME = new Date(NOW.getFullYear(), NOW.getMonth() + 1, 1).toLocaleDateString("en-US", { month: "long" });
-
-export const IS_WEEKEND_MODE = DAY_IDX === 5 || DAY_IDX === 6 || DAY_IDX === 0;
-export const SHOW_WEEKEND_TOMORROW = DAY_IDX === 5 || DAY_IDX === 6;
-
-const _tmrow = new Date(NOW_PT.getFullYear(), NOW_PT.getMonth(), NOW_PT.getDate() + 1);
-export const TOMORROW_DAY_NAME = ["sunday","monday","tuesday","wednesday","thursday","friday","saturday"][_tmrow.getDay()] as string;
-export const TOMORROW_MONTH_NUM = _tmrow.getMonth() + 1;
-
-export const NEXT_DAYS: Array<{ iso: string; label: string }> = Array.from({ length: 6 }, (_, i) => {
-  const d = new Date(NOW_PT.getFullYear(), NOW_PT.getMonth(), NOW_PT.getDate() + i + 1);
-  const iso = d.toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
-  const label = d.toLocaleDateString("en-US", { timeZone: "America/Los_Angeles", weekday: "short", month: "short", day: "numeric" });
-  return { iso, label };
+const PT_CLOCK = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "America/Los_Angeles", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
 });
-export const TOMORROW_ISO = NEXT_DAYS[0]?.iso ?? "";
-export const TOMORROW_LABEL = NEXT_DAYS[0]?.label ?? "Tomorrow";
-
-// Everything above is read once, when this module loads, so it goes stale in
-// a tab left open overnight. A view that stays open reads the clock with the
-// helpers below and does its date math from its own today (see CityPage).
 
 /** Minutes past midnight on the Pacific clock. */
 export function ptMinutesNow(now: Date = new Date()): number {
-  const pt = new Date(now.toLocaleString("en-US", { timeZone: "America/Los_Angeles" }));
-  return pt.getHours() * 60 + pt.getMinutes();
+  const [hour, minute] = PT_CLOCK.format(now).split(":").map(Number);
+  return hour * 60 + minute;
+}
+
+/** Date-only input is a calendar day. Use UTC as the arithmetic carrier. */
+function calendarDate(iso: string): Date {
+  return new Date(`${iso}T00:00:00Z`);
+}
+
+export function weekdayOfIso(iso: string): number {
+  return calendarDate(iso).getUTCDay();
+}
+
+export function formatIsoDay(iso: string, options: Intl.DateTimeFormatOptions): string {
+  return calendarDate(iso).toLocaleDateString("en-US", { ...options, timeZone: "UTC" });
 }
 
 /** The YYYY-MM-DD date `n` days after `iso`. Calendar math only, no clock. */
 export function addDaysIso(iso: string, n: number): string {
-  const d = new Date(`${iso}T12:00:00`);
-  d.setDate(d.getDate() + n);
-  return d.toLocaleDateString("en-CA");
+  const d = calendarDate(iso);
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
 }
 
 /** This weekend's days from `todayIso` on: Saturday and Sunday on a weekday
  *  or a Saturday, and just the day itself on a Sunday. */
 export function weekendIsosFrom(todayIso: string): string[] {
-  const dow = new Date(`${todayIso}T12:00:00`).getDay(); // 0 = Sun, 6 = Sat
+  const dow = weekdayOfIso(todayIso);
   if (dow === 0) return [todayIso];
   const sat = addDaysIso(todayIso, 6 - dow);
   return [sat, addDaysIso(sat, 1)];
@@ -106,13 +91,12 @@ export function isNotEnded(timeStr: string | undefined | null): boolean {
   if (!timeStr) return true;
   const endMin = parseMinutes(timeStr, true);
   if (endMin === null) return true;
-  return endMin > NOW_MINUTES;
+  return endMin > ptMinutesNow();
 }
 
 /** True until the start time is past `nowMins` (minutes past midnight PT).
- *  The default is the minute this module loaded; a view that stays open
- *  passes the minute it holds instead. */
-export function hasNotStarted(timeStr: string | undefined | null, nowMins: number = NOW_MINUTES): boolean {
+ *  A view can pass the minute it holds to keep one clock for every row. */
+export function hasNotStarted(timeStr: string | undefined | null, nowMins: number = ptMinutesNow()): boolean {
   if (!timeStr) return true;
   const startMin = parseMinutes(timeStr, false);
   if (startMin === null) return true;
@@ -126,7 +110,8 @@ export function timeBucket(timeStr: string | undefined | null): TimeBucket {
   const start = parseMinutes(timeStr, false);
   if (start === null) return "none";
   const end = parseMinutes(timeStr, true) ?? start + 120;
-  if (start <= NOW_MINUTES && end > NOW_MINUTES) return "now";
+  const nowMinutes = ptMinutesNow();
+  if (start <= nowMinutes && end > nowMinutes) return "now";
   if (start < 12 * 60) return "morning";
   if (start < 17 * 60) return "afternoon";
   return "evening";
@@ -158,11 +143,10 @@ export function formatAge(isoStr: string | null | undefined): string {
  *  Past: "today" | "yesterday" | "N days ago" | "MMM D" (over 13 days). */
 export function formatRelativeDate(yyyyMmDd: string | null | undefined): string {
   if (!yyyyMmDd) return "";
-  const today = TODAY_ISO;
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
   if (yyyyMmDd === today) return "today";
-  // ISO date arithmetic via Date constructor at noon PT to avoid TZ drift
-  const a = new Date(`${yyyyMmDd}T12:00:00-07:00`);
-  const b = new Date(`${today}T12:00:00-07:00`);
+  const a = new Date(`${yyyyMmDd}T12:00:00Z`);
+  const b = new Date(`${today}T12:00:00Z`);
   const days = Math.round((b.getTime() - a.getTime()) / 86400000);
   if (days === 1) return "yesterday";
   if (days > 1 && days <= 13) return `${days} days ago`;

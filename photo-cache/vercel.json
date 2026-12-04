@@ -13,6 +13,9 @@
     "api/place-photo.mjs": {
       "maxDuration": 20,
       "includeFiles": "data/**"
+    },
+    "api/event-thumbnail.mjs": {
+      "maxDuration": 15
     }
   }
 }

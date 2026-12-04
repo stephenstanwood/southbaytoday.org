@@ -41,6 +41,7 @@ import {
 import {
   audienceBreadthPenalty,
   isMarqueeEvent,
+  isRoutineLibraryInstruction,
   REGIONAL_ROUTINE_PENALTY_CUTOFF,
   requiresChildToAttend,
   routineEventPenalty,
@@ -69,6 +70,8 @@ import {
   type PillarBucket,
 } from "../../lib/south-bay/dayPlanPairs";
 import type { City } from "../../lib/south-bay/types";
+import { formatIsoDay } from "../../lib/south-bay/timeHelpers";
+import { eventPermalink } from "../../lib/south-bay/eventPermalinks";
 
 import { recordModelUsage } from "../../lib/modelUsage.mjs";
 import { PILLAR_PAIR_SCHEMA } from "../../lib/south-bay/planEditorialSchema.mjs";
@@ -165,6 +168,7 @@ interface Candidate {
   foodDistinctiveness?: number;
   marquee?: boolean;
   routinePenalty?: number;
+  routineLibraryInstruction?: boolean;
   audiencePenalty?: number;
   source: "event" | "place";
   eventDate?: string;
@@ -186,6 +190,7 @@ interface DayCard {
   /** Real event time, only present when this card is an event with a fixed
    *  start (e.g. "7:30 PM"). Used as a small display hint; never required. */
   eventTime?: string | null;
+  eventPageUrl?: string | null;
   /** Real event end time when known. Drives render-time staleness filtering
    *  in the homepage view (a 6:30 AM event shouldn't linger till 1 PM). */
   eventEndTime?: string | null;
@@ -523,10 +528,7 @@ const DAY_KEYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"] as const;
 type DayKey = typeof DAY_KEYS[number];
 
 function dayKeyForDate(targetDate: string | null | undefined): DayKey {
-  const d = targetDate ? new Date(`${targetDate}T12:00:00`) : new Date();
-  return d.toLocaleDateString("en-US", { timeZone: "America/Los_Angeles", weekday: "short" })
-    .toLowerCase()
-    .slice(0, 3) as DayKey;
+  return formatIsoDay(targetDate ?? todayStr(), { weekday: "short" }).toLowerCase() as DayKey;
 }
 
 function isOpenOn(hours: Record<string, string> | null | undefined, dayKey: DayKey): boolean {
@@ -805,6 +807,7 @@ export function buildCandidatePool(
   blockedNames?: Set<string>,
   dismissedNames?: Set<string>,
   scope: "regional" | "city" = "regional",
+  logExclusions = true,
 ): Candidate[] {
   const candidates: Candidate[] = [];
   const today = targetDate || todayStr();
@@ -865,7 +868,7 @@ export function buildCandidatePool(
     // locationForEvent falls back to the departure city's centroid. A plan
     // built on that pairs an SF Zoo afternoon with a Sunnyvale lunch.
     if (hasOutOfAreaDestination(evt)) {
-      logDecision({
+      if (logExclusions) logDecision({
         script: "plan-day",
         action: "dropped",
         target: `${evt.title} (event:${evt.id})`,
@@ -897,7 +900,7 @@ export function buildCandidatePool(
     // An adult plan explicitly means no kids are present, so these are not
     // merely weak picks — the reader cannot meaningfully attend them.
     if (!kids && requiresChildToAttend(evt)) {
-      logDecision({
+      if (logExclusions) logDecision({
         script: "plan-day",
         action: "dropped",
         target: `${evt.title} (event:${evt.id})`,
@@ -908,7 +911,7 @@ export function buildCandidatePool(
     }
 
     if (kids && evt.title && /\b(parents?|caregivers?|adults?\s+only|seniors?|memoir|estate planning|tax\s+(prep|help)|investing|retirement|widow|grief|alzheimer|dementia|book club for adults|esl)\b/i.test(evt.title)) {
-      logDecision({
+      if (logExclusions) logDecision({
         script: "plan-day",
         action: "dropped",
         target: `${evt.title} (event:${evt.id})`,
@@ -920,7 +923,7 @@ export function buildCandidatePool(
 
     const aa = (evt as any).audienceAge as string | undefined;
     if (aa === "kids" && !kids) {
-      logDecision({
+      if (logExclusions) logDecision({
         script: "plan-day",
         action: "dropped",
         target: `${evt.title} (event:${evt.id})`,
@@ -930,7 +933,7 @@ export function buildCandidatePool(
       continue;
     }
     if (aa === "adult" && kids) {
-      logDecision({
+      if (logExclusions) logDecision({
         script: "plan-day",
         action: "dropped",
         target: `${evt.title} (event:${evt.id})`,
@@ -964,6 +967,7 @@ export function buildCandidatePool(
       locationPrecision: eventLocation.precision,
       marquee: isMarqueeEvent(evt),
       routinePenalty,
+      routineLibraryInstruction: isRoutineLibraryInstruction(evt),
       audiencePenalty,
       source: "event",
       eventDate: evt.date,
@@ -1303,6 +1307,7 @@ function buildPillarOptions(
     const eligible = candidates
       .filter((candidate) =>
         fitsPillarBucket(candidate, bucket, dayKey, kids) &&
+        (!candidate.routineLibraryInstruction || candidate.id === locked?.id) &&
         (
           scope === "city" ||
           candidate.source !== "event" ||
@@ -1409,6 +1414,9 @@ function toDayCard(
     address: candidate.address,
     bucket,
     eventTime: candidate.eventTime || null,
+    ...(candidate.source === "event"
+      ? { eventPageUrl: eventPermalink({ id: candidate.id.replace(/^event:/, ""), date: candidate.eventDate }, todayStr()) }
+      : {}),
     eventEndTime: candidate.eventEndTime || null,
     timeBlock: BUCKET_LABELS[bucket],
     blurb: candidateBlurb(candidate, blurb),
@@ -1445,16 +1453,8 @@ export async function pickPillarPairsWithClaude(
   targetDate: string | undefined,
   weekContext: PlanRequest["weekContext"],
   dayKey: DayKey,
-  editorial?: PlanEditorial,
+  editorial?: PlanEditorial | "ranked",
 ): Promise<{ cards: DayCard[]; editorialSucceeded: boolean }> {
-  const planDateObj = targetDate ? new Date(`${targetDate}T12:00:00`) : new Date();
-  const todayLabel = planDateObj.toLocaleDateString("en-US", {
-    timeZone: "America/Los_Angeles",
-    weekday: "long",
-    month: "long",
-    day: "numeric",
-  });
-
   const allCandidates = [
     ...lockedCandidates.map(({ candidate }) => candidate),
     ...pool,
@@ -1483,26 +1483,32 @@ export async function pickPillarPairsWithClaude(
     if (count > 1) throw new Error(`Multiple locked cards compete for ${bucket}`);
   }
 
-  const requiredIds = new Set(lockedCandidates.map(({ candidate }) => candidate.id));
-  const optionText = PILLAR_BUCKETS.map((bucket) => {
-    const mealBucket = MEAL_BUCKET_BY_PILLAR[bucket];
-    const options = optionsByBucket.get(bucket) || [];
-    const lines = options.map((option, index) => {
-      const required = requiredIds.has(option.candidate.id) ? " | REQUIRED BY USER" : "";
-      const meals = option.meals
-        .map((meal) => `    - ${mealLine(meal)}`)
-        .join("\n");
-      return `${index + 1}. ${activityLine(option.candidate, dayKey)}${required}\n  VERIFIED ${mealBucket.toUpperCase()} OPTIONS:\n${meals}`;
+  let modelPicks: PillarPairPick[] = [];
+  if (editorial !== "ranked") {
+    const todayLabel = formatIsoDay(targetDate ?? todayStr(), {
+      weekday: "long", month: "long", day: "numeric",
     });
-    return `${bucket.toUpperCase()} PILLAR CANDIDATES\n${lines.join("\n")}`;
-  }).join("\n\n");
 
-  const saturation = Object.entries(weekContext?.categorySaturation || {})
-    .filter(([, count]) => count >= 2)
-    .map(([category, count]) => `${category} ×${count}`)
-    .join(", ");
+    const requiredIds = new Set(lockedCandidates.map(({ candidate }) => candidate.id));
+    const optionText = PILLAR_BUCKETS.map((bucket) => {
+      const mealBucket = MEAL_BUCKET_BY_PILLAR[bucket];
+      const options = optionsByBucket.get(bucket) || [];
+      const lines = options.map((option, index) => {
+        const required = requiredIds.has(option.candidate.id) ? " | REQUIRED BY USER" : "";
+        const meals = option.meals
+          .map((meal) => `    - ${mealLine(meal)}`)
+          .join("\n");
+        return `${index + 1}. ${activityLine(option.candidate, dayKey)}${required}\n  VERIFIED ${mealBucket.toUpperCase()} OPTIONS:\n${meals}`;
+      });
+      return `${bucket.toUpperCase()} PILLAR CANDIDATES\n${lines.join("\n")}`;
+    }).join("\n\n");
 
-  const prompt = `You are the senior editor for South Bay Today. Build ${scope === "city" ? `a ${getCityName(city)} day plan` : "the best possible South Bay day plan"} for ${todayLabel}.
+    const saturation = Object.entries(weekContext?.categorySaturation || {})
+      .filter(([, count]) => count >= 2)
+      .map(([category, count]) => `${category} ×${count}`)
+      .join(", ");
+
+    const prompt = `You are the senior editor for South Bay Today. Build ${scope === "city" ? `a ${getCityName(city)} day plan` : "the best possible South Bay day plan"} for ${todayLabel}.
 
 CORE METHOD — DO THESE IN ORDER:
 1. Ignore the restaurants. Compare the activity candidates across the ENTIRE relevant pool and pick the one truly exceptional MORNING activity, the one truly exceptional AFTERNOON activity, and the one truly exceptional EVENING activity.
@@ -1553,33 +1559,33 @@ OUTPUT — JSON array only:
   }
 ]`;
 
-  let modelPicks: PillarPairPick[] = [];
-  try {
-    let raw: string;
-    if (editorial) raw = await editorial.select(prompt);
-    else {
-      const started = Date.now();
-      const response = await new Anthropic({ apiKey: anthropicKey() }).messages.create({
-        model: CLAUDE_SONNET,
-        max_tokens: 4096,
-        thinking: { type: "between_tools" } as any,
-        output_config: { format: { type: "json_schema", schema: PILLAR_PAIR_SCHEMA } },
-        messages: [{ role: "user", content: `${prompt}\n\nReturn the three pair objects in the schema's pairs field.` }],
-      });
-      recordModelUsage({ feature: "visitor-plan", model: response.model, usage: response.usage,
-        elapsedMs: Date.now() - started, requestId: response.id, stopReason: response.stop_reason });
-      if (response.stop_reason === "max_tokens") throw new Error("Plan editorial response was truncated");
-      raw = extractText(response.content);
+    try {
+      let raw: string;
+      if (editorial) raw = await editorial.select(prompt);
+      else {
+        const started = Date.now();
+        const response = await new Anthropic({ apiKey: anthropicKey() }).messages.create({
+          model: CLAUDE_SONNET,
+          max_tokens: 4096,
+          thinking: { type: "between_tools" } as any,
+          output_config: { format: { type: "json_schema", schema: PILLAR_PAIR_SCHEMA } },
+          messages: [{ role: "user", content: `${prompt}\n\nReturn the three pair objects in the schema's pairs field.` }],
+        });
+        recordModelUsage({ feature: "visitor-plan", model: response.model, usage: response.usage,
+          elapsedMs: Date.now() - started, requestId: response.id, stopReason: response.stop_reason });
+        if (response.stop_reason === "max_tokens") throw new Error("Plan editorial response was truncated");
+        raw = extractText(response.content);
+      }
+      const decoded = JSON.parse(stripFences(raw));
+      const parsed = Array.isArray(decoded) ? decoded : decoded.pairs;
+      if (!Array.isArray(parsed) || parsed.length !== 3 || new Set(parsed.map(p => p.pillarBucket)).size !== 3) {
+        throw new Error("Expected three editorial pillar pairs");
+      }
+      modelPicks = parsed;
+    } catch (error) {
+      if (editorial?.strict) throw error;
+      console.warn(`[plan-day] editorial selection failed; using ranked pairs: ${String((error as Error)?.message || error).slice(0, 180)}`);
     }
-    const decoded = JSON.parse(stripFences(raw));
-    const parsed = Array.isArray(decoded) ? decoded : decoded.pairs;
-    if (!Array.isArray(parsed) || parsed.length !== 3 || new Set(parsed.map(p => p.pillarBucket)).size !== 3) {
-      throw new Error("Expected three editorial pillar pairs");
-    }
-    modelPicks = parsed;
-  } catch (error) {
-    if (editorial?.strict) throw error;
-    console.warn(`[plan-day] editorial selection failed; using ranked pairs: ${String((error as Error)?.message || error).slice(0, 180)}`);
   }
 
   const pickByBucket = new Map<PillarBucket, PillarPairPick>();
@@ -1713,7 +1719,7 @@ OUTPUT — JSON array only:
     usedMeals.add(meal.candidate.id);
     usedMealBrands.add(mealBrandKey(meal.candidate.name, meal.candidate.id));
 
-    for (const card of [pillarCard, mealCard]) {
+    for (const card of editorial === "ranked" ? [] : [pillarCard, mealCard]) {
       logDecision({
         script: "plan-day",
         action: "picked",
@@ -1737,6 +1743,38 @@ OUTPUT — JSON array only:
   const issues = dayPlanPairingIssues(cards);
   if (issues.length) throw new Error(`Invalid pillar-pairs plan: ${issues.join("; ")}`);
   return { cards, editorialSucceeded: modelPicks.length === 3 };
+}
+
+/** Same-venue, same-time feed duplicates should consume one finalist slot. */
+function dedupeEventOptions(pool: Candidate[]): Candidate[] {
+  const eventGroups = new Map<string, Candidate>();
+  const planningPool: Candidate[] = [];
+  for (const candidate of pool) {
+    if (candidate.source !== "event") {
+      planningPool.push(candidate);
+      continue;
+    }
+    const location = (candidate.venue || candidate.address || candidate.city || "").toLowerCase().trim();
+    const time = (candidate.eventTime || "").toLowerCase().trim();
+    const key = time ? `${location}|${time}` : candidate.id;
+    const existing = eventGroups.get(key);
+    if (!existing || candidate.score > existing.score) eventGroups.set(key, candidate);
+  }
+  planningPool.push(...eventGroups.values());
+  return planningPool;
+}
+
+/** Build city defaults at prerender time from the canonical candidate pool
+ * and pair validator. The ranked selector makes no external requests. */
+export async function buildDefaultCityPlan(city: City, kids: boolean, planDate: string) {
+  const pool = buildCandidatePool(city, kids, new Set(), planDate, undefined, undefined, "city", false);
+  const scored = scoreCandidates(pool, null, kids, undefined, undefined, planDate,
+    (candidate) => parseInt(planResultKey([planDate, kids, candidate.id]).slice(0, 8), 16) / 0xffffffff * 2);
+  const { cards } = await pickPillarPairsWithClaude(
+    dedupeEventOptions(scored), [], null, city, "city", kids,
+    undefined, planDate, undefined, dayKeyForDate(planDate), "ranked",
+  );
+  return { cards, city, weather: null, planDate };
 }
 
 // ---------------------------------------------------------------------------
@@ -1891,27 +1929,8 @@ export async function generateDayPlan(body: PlanRequest, editorial?: PlanEditori
     }));
     const unlockedPool = scored.filter((c) => !lockedSet.has(c.id));
 
-    // Dedupe same-venue/same-time event records without shrinking the regional
-    // pool. The old planner sampled six events and eight restaurants before
-    // Claude ever saw them; that pre-randomization is exactly what made strong
-    // picks disappear.
-    const eventGroups = new Map<string, Candidate>();
-    const planningPool: Candidate[] = [];
-    for (const candidate of unlockedPool) {
-      if (candidate.source !== "event") {
-        planningPool.push(candidate);
-        continue;
-      }
-      const location = (candidate.venue || candidate.address || candidate.city || "").toLowerCase().trim();
-      const time = (candidate.eventTime || "").toLowerCase().trim();
-      const key = time ? `${location}|${time}` : candidate.id;
-      const existing = eventGroups.get(key);
-      if (!existing || candidate.score > existing.score) eventGroups.set(key, candidate);
-    }
-    planningPool.push(...eventGroups.values());
-
     const { cards, editorialSucceeded } = await pickPillarPairsWithClaude(
-      planningPool,
+      dedupeEventOptions(unlockedPool),
       lockedWithBucket,
       weatherData.weather,
       city,

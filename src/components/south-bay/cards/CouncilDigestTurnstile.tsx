@@ -1,381 +1,151 @@
-import { useState, useCallback, useEffect, useMemo, useRef } from "react";
-import type { DigestData } from "./DigestCard";
+import { useRef, useState, type KeyboardEvent } from "react";
 import type { City } from "../../../lib/south-bay/types";
 import { getCityName } from "../../../lib/south-bay/cities";
+import { COUNCIL_AGENDA_URLS, COUNCIL_CITIES, formatCouncilTime, type DigestData, type UpcomingCouncilMeeting } from "../../../lib/south-bay/councilData";
 import { calendarDaysAgo } from "../../../lib/south-bay/useTodayPT";
 
-interface AgendaItem {
-  title: string;
-  sequence: number;
-}
-
-interface UpcomingMeeting {
-  date: string;
-  displayDate: string;
-  bodyName: string;
-  location: string | null;
-  url: string;
-  agendaItems?: AgendaItem[];
-}
-
 interface Props {
-  cities: City[];
-  digests: Map<string, DigestData>;
-  upcomingMeetings: Record<string, UpcomingMeeting | undefined>;
-  agendaUrls: Record<string, string>;
-  onRefresh: (city: City) => Promise<void> | void;
-  loading: Set<string>;
-  errors: Map<string, string>;
-  /** Pacific date for the digest ages and the next-meeting check: the
-   *  build's day while hydrating, then the reader's (GovernmentView's
-   *  useTodayPT). */
+  city: City;
+  onCityChange: (city: City) => void;
+  digests: Partial<Record<City, DigestData>>;
+  upcomingMeetings: Partial<Record<City, UpcomingCouncilMeeting>>;
   todayIso: string;
 }
 
-function cityLabel(city: string) {
-  return getCityName(city as City);
-}
+export default function CouncilDigestTurnstile({ city, onCityChange, digests, upcomingMeetings, todayIso }: Props) {
+  const [focusedCity, setFocusedCity] = useState<City | null>(null);
+  const tabs = useRef<Partial<Record<City, HTMLButtonElement | null>>>({});
 
-// Ages count Pacific calendar days to the meeting's date. (Rounding hours
-// since the date's UTC midnight read yesterday's meeting as "2 days ago" from
-// 5 AM PT on.)
-function relativeAge(iso: string | undefined, todayIso: string): string | null {
-  if (!iso) return null;
-  const days = calendarDaysAgo(iso, todayIso);
-  if (Number.isNaN(days)) return null;
-  if (days <= 0) return "today";
-  if (days === 1) return "yesterday";
-  if (days < 14) return `${days} days ago`;
-  const weeks = Math.round(days / 7);
-  if (weeks < 9) return `${weeks} weeks ago`;
-  const months = Math.round(days / 30);
-  return `${months} months ago`;
-}
-
-function isStale(meetingIso: string | undefined, todayIso: string): boolean {
-  if (!meetingIso) return false;
-  return calendarDaysAgo(meetingIso, todayIso) > 21;
-}
-
-export default function CouncilDigestTurnstile({
-  cities,
-  digests,
-  upcomingMeetings,
-  agendaUrls,
-  onRefresh,
-  loading,
-  errors,
-  todayIso,
-}: Props) {
-  const ordered = useMemo(() => cities, [cities]);
-  const [index, setIndex] = useState(0);
-  const chipsRef = useRef<HTMLDivElement>(null);
-  const activeChipRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    if (index >= ordered.length) setIndex(0);
-  }, [ordered.length, index]);
-
-  useEffect(() => {
-    const scroller = chipsRef.current;
-    const chip = activeChipRef.current;
-    if (!scroller || !chip) return;
-
-    const targetLeft = chip.offsetLeft - (scroller.clientWidth - chip.offsetWidth) / 2;
-    scroller.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
-  }, [index, ordered.length]);
-
-  const goPrev = useCallback(() => {
-    setIndex((i) => (i - 1 + ordered.length) % ordered.length);
-  }, [ordered.length]);
-  const goNext = useCallback(() => {
-    setIndex((i) => (i + 1) % ordered.length);
-  }, [ordered.length]);
-
-  const onKeyDown = useCallback((e: React.KeyboardEvent) => {
-    if (e.key === "ArrowLeft") { goPrev(); e.preventDefault(); }
-    if (e.key === "ArrowRight") { goNext(); e.preventDefault(); }
-  }, [goPrev, goNext]);
-
-  if (ordered.length === 0) {
-    return (
-      <div className="sb-empty" style={{ padding: "32px 16px" }}>
-        <div className="sb-empty-title">No cities selected</div>
-        <div className="sb-empty-sub">Use the city pills above to pick at least one city.</div>
-      </div>
-    );
+  function onTabKeyDown(event: KeyboardEvent, index: number) {
+    const last = COUNCIL_CITIES.length - 1;
+    let next: number;
+    switch (event.key) {
+      case "ArrowLeft": next = index === 0 ? last : index - 1; break;
+      case "ArrowRight": next = index === last ? 0 : index + 1; break;
+      case "Home": next = 0; break;
+      case "End": next = last; break;
+      default: return;
+    }
+    event.preventDefault();
+    tabs.current[COUNCIL_CITIES[next]]?.focus();
   }
 
-  const city = ordered[index];
-  const digest = digests.get(city);
-  const upcoming = upcomingMeetings[city];
-  // A meeting that already happened isn't "next". The feed refreshes nightly,
-  // but a page built the day before (or a tab left open) can still carry it.
-  // todayIso is the build's day while hydrating, so the prerendered HTML
-  // leaves it out too and the card doesn't shift when the page hydrates.
-  const nextMeeting = upcoming && upcoming.date >= todayIso ? upcoming : undefined;
-  const isLoading = loading.has(city);
-  const error = errors.get(city);
-  const multi = ordered.length > 1;
-
   return (
-    <div
-      className="cdt-wrap"
-      onKeyDown={onKeyDown}
-      tabIndex={0}
-      aria-roledescription="carousel"
-      aria-label="Council digests by city"
-    >
-      <div className="cdt-chips" role="tablist" aria-label="City" ref={chipsRef}>
-        {ordered.map((c, i) => {
-          const isActive = i === index;
-          const hasDigest = digests.has(c);
-          return (
-            <button
-              key={c}
-              ref={isActive ? activeChipRef : undefined}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              onClick={() => setIndex(i)}
-              className="gov-pill cdt-chip"
-            >
-              <span>{cityLabel(c)}</span>
-              {!hasDigest && <span className="cdt-chip-dot" aria-hidden>·</span>}
-            </button>
-          );
-        })}
+    <div className="cdt-wrap">
+      <div
+        className="cdt-chips"
+        role="tablist"
+        aria-label="Council digests by city"
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setFocusedCity(null);
+        }}
+      >
+        {COUNCIL_CITIES.map((candidate, index) => (
+          <button
+            key={candidate}
+            ref={(node) => { tabs.current[candidate] = node; }}
+            type="button"
+            role="tab"
+            id={`digest-tab-${candidate}`}
+            aria-controls={`digest-panel-${candidate}`}
+            aria-selected={candidate === city}
+            tabIndex={candidate === (focusedCity ?? city) ? 0 : -1}
+            onFocus={() => setFocusedCity(candidate)}
+            onClick={() => onCityChange(candidate)}
+            onKeyDown={(event) => onTabKeyDown(event, index)}
+            className="gov-pill cdt-chip"
+          >
+            {getCityName(candidate)}
+          </button>
+        ))}
       </div>
 
-      <div className="cdt-stage">
-        <div className="cdt-rail cdt-rail--prev">
-          <button
-            type="button"
-            className="cdt-arrow"
-            onClick={goPrev}
-            aria-label="Previous city"
-            disabled={!multi}
+      {COUNCIL_CITIES.map((candidate) => {
+        const active = city === candidate;
+        const digest = digests[candidate];
+        const upcoming = upcomingMeetings[candidate];
+        return (
+          <div
+            key={candidate}
+            id={`digest-panel-${candidate}`}
+            role="tabpanel"
+            aria-labelledby={`digest-tab-${candidate}`}
+            hidden={!active}
+            tabIndex={active ? 0 : undefined}
           >
-            ‹
-          </button>
-        </div>
-
-        <div className="cdt-card-wrap">
-          <article
-            key={city}
-            className="cdt-card"
-            aria-live="polite"
-            aria-busy={isLoading || undefined}
-          >
-            {isLoading ? (
-              <DigestSkeleton city={city} />
-            ) : error ? (
-              <div className="cdt-error">
-                <p><strong>{cityLabel(city)}:</strong> {error}</p>
-                <button type="button" onClick={() => onRefresh(city)} className="sb-btn sb-btn--quiet">
-                  Try again
-                </button>
-              </div>
-            ) : digest ? (
+            {active && (
               <DigestBody
+                city={candidate}
                 digest={digest}
-                nextMeeting={nextMeeting}
-                onRefresh={() => onRefresh(city)}
-                stale={isStale(digest.meetingDateIso, todayIso)}
-              />
-            ) : (
-              <NoDigestBody
-                city={city}
-                nextMeeting={nextMeeting}
-                agendaUrl={agendaUrls[city]}
-                onGenerate={() => onRefresh(city)}
+                nextMeeting={upcoming && upcoming.date >= todayIso ? upcoming : undefined}
+                stale={Boolean(digest?.meetingDateIso && calendarDaysAgo(digest.meetingDateIso, todayIso) > 21)}
               />
             )}
-          </article>
-        </div>
-
-        <div className="cdt-rail cdt-rail--next">
-          <button
-            type="button"
-            className="cdt-arrow"
-            onClick={goNext}
-            aria-label="Next city"
-            disabled={!multi}
-          >
-            ›
-          </button>
-        </div>
-
-        <div className="cdt-counter">
-          <span className="cdt-counter-main">
-            <span className="cdt-counter-city">{cityLabel(city)}</span>
-            <span className="cdt-counter-sep" aria-hidden="true">·</span>
-            <span>{index + 1} of {ordered.length}</span>
-          </span>
-          {digest && (
-            <span className="cdt-counter-age">
-              last meeting {relativeAge(digest.meetingDateIso, todayIso)}
-            </span>
-          )}
-        </div>
-      </div>
+          </div>
+        );
+      })}
     </div>
   );
 }
 
-function DigestSkeleton({ city }: { city: City }) {
-  return (
-    <div className="cdt-loading">
-      <span className="cdt-loading-label">
-        <span className="sb-spinner gov-ask-spinner" aria-hidden="true" />
-        Refreshing {cityLabel(city)} digest…
-      </span>
-      <span className="sb-skeleton cdt-sk-title" aria-hidden="true" />
-      <span className="sb-skeleton" style={{ width: "96%" }} aria-hidden="true" />
-      <span className="sb-skeleton" style={{ width: "92%" }} aria-hidden="true" />
-      <span className="sb-skeleton" style={{ width: "88%" }} aria-hidden="true" />
-      <span className="sb-skeleton" style={{ width: "54%", marginBottom: 10 }} aria-hidden="true" />
-      <span className="sb-skeleton" style={{ width: "70%" }} aria-hidden="true" />
-      <span className="sb-skeleton" style={{ width: "62%" }} aria-hidden="true" />
-      <span className="sb-skeleton" style={{ width: "66%" }} aria-hidden="true" />
-    </div>
-  );
-}
-
-function NextMeetingBox({ nextMeeting, linkWhenEmpty }: {
-  nextMeeting: UpcomingMeeting;
-  linkWhenEmpty: boolean;
-}) {
-  const items = nextMeeting.agendaItems ?? [];
+function NextMeetingBox({ meeting }: { meeting: UpcomingCouncilMeeting }) {
+  const items = (meeting.agendaItems ?? []).slice(0, 4);
+  const time = formatCouncilTime(meeting.startTime);
   return (
     <div className="cdt-next">
-      <div className="cdt-next-label">Next meeting · {nextMeeting.displayDate}</div>
-      {items.length > 0 ? (
+      <div className="cdt-next-label">
+        Next meeting · <time dateTime={meeting.date}>{meeting.displayDate}</time>{time ? ` · ${time} PT` : ""}
+      </div>
+      {items.length > 0 && (
         <ul className="cdt-next-items">
-          {items.slice(0, 4).map((it, i) => (
-            <li key={i}>{it.title}</li>
-          ))}
+          {items.map((item) => <li key={item.sequence}>{item.title}</li>)}
         </ul>
-      ) : linkWhenEmpty ? (
-        <a
-          href={nextMeeting.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="cdt-next-link"
-        >
-          View agenda ↗
-        </a>
-      ) : null}
+      )}
+      <a href={meeting.url} target="_blank" rel="noopener noreferrer" className="cdt-next-link">
+        {items.length > 0 ? "Full agenda ↗" : "Meeting details ↗"}
+      </a>
     </div>
   );
 }
 
-function DigestBody({
-  digest,
-  nextMeeting,
-  onRefresh,
-  stale,
-}: {
-  digest: DigestData & { meetingDateIso?: string };
-  nextMeeting: UpcomingMeeting | undefined;
-  onRefresh: () => void;
+function DigestBody({ city, digest, nextMeeting, stale }: {
+  city: City;
+  digest: DigestData | undefined;
+  nextMeeting: UpcomingCouncilMeeting | undefined;
   stale: boolean;
 }) {
+  const source = digest?.sourceUrl || COUNCIL_AGENDA_URLS[city];
   return (
-    <>
+    <article className="cdt-card">
       <header className="cdt-header">
-        <div className="cdt-eyebrow">{digest.body || "City Council"}</div>
-        <h3 className="cdt-title">{digest.cityName}</h3>
+        <div className="cdt-eyebrow">{digest?.body ?? (city === "los-gatos" ? "Town Council" : "City Council")}</div>
+        <h3 className="cdt-title">{getCityName(city)}</h3>
         <div className="cdt-date">
-          <span>{digest.meetingDate}</span>
-          {stale && (
-            <span className="cdt-stale-tag" title="Most recent agenda we have on file. A newer meeting may have happened since.">
-              latest on file
-            </span>
-          )}
+          {digest ? <time dateTime={digest.meetingDateIso}>{digest.meetingDate}</time> : "No digest on file yet"}
+          {stale && <span className="cdt-stale-tag">Latest on file</span>}
         </div>
       </header>
 
-      {digest.summary && (
-        <p className="cdt-summary">{digest.summary}</p>
-      )}
-
-      {digest.keyTopics?.length > 0 && (
+      {digest?.summary && <p className="cdt-summary">{digest.summary}</p>}
+      {digest?.keyTopics?.length ? (
         <>
           <h4 className="cdt-subhead">What came up</h4>
           <ul className="cdt-topics">
-            {digest.keyTopics.map((t, i) => (
-              <li key={i}>{t}</li>
-            ))}
+            {digest.keyTopics.map((topic, index) => <li key={index}>{topic}</li>)}
           </ul>
         </>
-      )}
+      ) : null}
 
-      {nextMeeting && <NextMeetingBox nextMeeting={nextMeeting} linkWhenEmpty />}
-
-      <footer className="cdt-footer">
-        <a
-          href={digest.sourceUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="sb-btn"
-        >
-          View this agenda ↗
-        </a>
-        <button
-          type="button"
-          onClick={onRefresh}
-          className="sb-btn sb-btn--quiet"
-          title="Pull the latest agenda and re-summarize"
-        >
-          ↻ Refresh
-        </button>
-      </footer>
-    </>
-  );
-}
-
-function NoDigestBody({
-  city,
-  nextMeeting,
-  agendaUrl,
-  onGenerate,
-}: {
-  city: City;
-  nextMeeting: UpcomingMeeting | undefined;
-  agendaUrl: string | undefined;
-  onGenerate: () => void;
-}) {
-  return (
-    <>
-      <header className="cdt-header">
-        <div className="cdt-eyebrow">City Council</div>
-        <h3 className="cdt-title">{cityLabel(city)}</h3>
-        <div className="cdt-date">No digest on file yet</div>
-      </header>
-
-      <p className="cdt-summary cdt-summary--muted">
-        We haven&apos;t summarized a meeting for {cityLabel(city)} yet. You can pull the latest
-        agenda and generate one on demand.
-      </p>
-
-      {nextMeeting && <NextMeetingBox nextMeeting={nextMeeting} linkWhenEmpty={false} />}
+      {nextMeeting && <NextMeetingBox meeting={nextMeeting} />}
 
       <footer className="cdt-footer">
-        {agendaUrl && (
-          <a
-            href={nextMeeting?.url ?? agendaUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="sb-btn"
-          >
-            View agendas ↗
+        {source && (
+          <a href={source} target="_blank" rel="noopener noreferrer" className="sb-btn">
+            {digest?.sourceUrl ? "View this agenda ↗" : "View agendas ↗"}
           </a>
         )}
-        <button type="button" onClick={onGenerate} className="sb-btn sb-btn--primary">
-          Generate digest
-        </button>
+        <a href={`/gov/${city}`} className="sb-btn sb-btn--quiet">Digest permalink</a>
       </footer>
-    </>
+    </article>
   );
 }

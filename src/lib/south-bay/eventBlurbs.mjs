@@ -26,6 +26,7 @@ import { fileURLToPath } from "node:url";
 import Anthropic from "@anthropic-ai/sdk";
 import { writeFileAtomic } from "../../../scripts/lib/io.mjs";
 import { applyVerifiedEventFacts, eventCopyFactConflict } from "./eventSourceFacts.mjs";
+import { eventBlurbStyleConflict, isStanfordVenue } from "./eventBlurbStyle.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = join(__dirname, "..", "..", "..");
@@ -664,12 +665,19 @@ export function sweepDayOfWeekConflicts(cache, events) {
   return dropped;
 }
 
-/** Persist timing corrections against the final feed, including cache-only refreshes. */
+/** Persist corrections against the final feed, including cache-only refreshes. */
 export function sweepPublishedEventBlurbCache(events, cachePath = CACHE_PATH) {
   const cache = loadCache(cachePath);
-  const dropped = sweepTimeOfDayConflicts(cache, events)
+  let dropped = sweepTimeOfDayConflicts(cache, events)
     + sweepSequencePositionClaims(cache, events)
     + sweepDayOfWeekConflicts(cache, events);
+  for (const event of events) {
+    const key = cacheKey(event);
+    if (eventBlurbStyleConflict(cache.byKey[key]?.blurb, event)) {
+      delete cache.byKey[key];
+      dropped++;
+    }
+  }
   if (dropped) saveCache(cache, cachePath);
   return dropped;
 }
@@ -717,6 +725,8 @@ Strict rules:
 - Exactly one sentence, 10–20 words.
 - Describe what happens THERE (specific action, not generic "swing by").
 - Lead with a concrete action verb (See, Hear, Tour, Walk, Make, Watch, Taste, Learn). Avoid the vague openers "explore" and "discover" — name what visitors actually do.
+- The card already shows the full title, venue, and city. Add a detail about the program or what visitors can do. Do not write a template such as "Visit [venue] for [title]" or "Watch [title] unfold at [venue]." When the title is the only source for the activity, describe that activity plainly and omit the venue.
+- Use Stanford or the Stanford campus for a Stanford venue. The feed's Palo Alto coverage area is a filter and does not name the campus.
 - If a description is given, rewrite its substance in planner voice — don't copy marketing prose.
 - An event marked "attendance: online only" has no physical destination. Describe joining online; its venue may otherwise name the organizing institution.
 - A description marked [NONE] means we have no description. Write only what the title, venue, and category state plainly, and stay general. Do not invent difficulty, distance, duration, terrain, skill level, age suitability, price, or what is provided.
@@ -876,7 +886,8 @@ export function buildUserPrompt(items) {
     const parts = [`${i + 1}. ${e.title || "Untitled"}`];
     if (e.category) parts.push(`cat: ${e.category}`);
     if (e.venue) parts.push(`venue: ${e.venue}`);
-    if (e.city) parts.push(`city: ${e.city}`);
+    const locality = isStanfordVenue(e) ? "Stanford" : e.locality || e.city;
+    if (locality) parts.push(`city: ${locality}`);
     if (e.virtual === true) parts.push("attendance: online only");
     // Time is per-event and never inherited from a neighbour in this batch —
     // omitting it is what let the 7:00 PM Woodland meditation take "Monday
@@ -948,7 +959,8 @@ export function buildUniqueUserPrompt(event, conflictBlurbs, timeLabel, runLabel
   const parts = [`Event: ${event.title || "Untitled"}`];
   if (event.category) parts.push(`cat: ${event.category}`);
   if (event.venue) parts.push(`venue: ${event.venue}`);
-  if (event.city) parts.push(`city: ${event.city}`);
+  const locality = isStanfordVenue(event) ? "Stanford" : event.locality || event.city;
+  if (locality) parts.push(`city: ${locality}`);
   if (event.virtual === true) parts.push("attendance: online only");
   const dow = dayLabel ?? dayOfWeek(event.date);
   if (dow) parts.push(`day: ${dow}`);
@@ -966,7 +978,7 @@ ${line}
 This event is one of several similar listings (e.g. a recurring series across different venues) that already share this blurb, which is now too generic and interchangeable:
 ${conflictList}
 
-Write a NEW blurb for THIS event that reads as clearly distinct from the ones above — name its specific venue, neighborhood, city, or the day of the week it runs, using only the facts given above. Do not invent vendors, features, or details that aren't present in the data. If nothing else distinguishes it, lead with the venue or city name.
+Write a NEW blurb for THIS event. Use a specific detail about the program or activity that distinguishes it from the listings above. You can use one verified location detail if it adds context. Do not repeat the title and venue or invent vendors, features, or activities.
 
 Output just the one-sentence blurb — no markdown, no quotes, no commentary.`;
 }
@@ -1099,10 +1111,14 @@ export async function resolveEventBlurbs(events, opts = {}) {
     // Both carried and cached LLM copy need the same source-fact check as a
     // newly generated sentence. Otherwise a prompt fix never heals old text.
     const group = occurrencesByKey.get(cacheKey(e)) || [e];
-    if ((eventCopyFactConflict(e.blurb, e) || blurbTimeOfDayConflict(e.blurb, group)) && !dryRun) delete e.blurb;
+    const currentConflict = eventCopyFactConflict(e.blurb, e) || blurbTimeOfDayConflict(e.blurb, group)
+      || eventBlurbStyleConflict(e.blurb, e);
+    if (currentConflict && !dryRun) delete e.blurb;
     const cached = cache.byKey[cacheKey(e)];
-    if (cached && eventCopyFactConflict(cached.blurb, e)) delete cache.byKey[cacheKey(e)];
-    if (e.blurb && String(e.blurb).trim()) {
+    if (cached && (eventCopyFactConflict(cached.blurb, e) || eventBlurbStyleConflict(cached.blurb, e))) {
+      delete cache.byKey[cacheKey(e)];
+    }
+    if (!currentConflict && e.blurb && String(e.blurb).trim()) {
       stats.preexisting++;
       continue;
     }
@@ -1179,6 +1195,12 @@ export async function resolveEventBlurbs(events, opts = {}) {
           stats.failed++;
           continue;
         }
+        const styleConflict = eventBlurbStyleConflict(blurb, batch[i].event);
+        if (styleConflict) {
+          console.warn(`[eventBlurbs] dropped (${styleConflict}): "${blurb}" for ${batch[i].event.title}`);
+          stats.failed++;
+          continue;
+        }
         const invented = eventCopyFactConflict(blurb, batch[i].event)
           || blurbInventsTruncatedDetail(blurb, batch[i].event);
         if (invented) {
@@ -1217,6 +1239,7 @@ export async function resolveEventBlurbs(events, opts = {}) {
               blurbTimeOfDayConflict(candidate, items[i].group) ||
               blurbDayOfWeekConflict(candidate, items[i].group) ||
               blurbSequencePositionConflict(candidate, items[i].group) ||
+              eventBlurbStyleConflict(candidate, batch[i].event) ||
               blurbInventsTruncatedDetail(candidate, batch[i].event) ||
               eventCopyFactConflict(candidate, batch[i].event)
             ) {
@@ -1346,6 +1369,7 @@ export async function regenerateDuplicateCacheEntries(events, opts = {}) {
           blurbTimeOfDayConflict(candidate, group) ||
           blurbDayOfWeekConflict(candidate, group) ||
           blurbSequencePositionConflict(candidate, group) ||
+          eventBlurbStyleConflict(candidate, event) ||
           blurbInventsTruncatedDetail(candidate, event) ||
           eventCopyFactConflict(candidate, event)
         ) {

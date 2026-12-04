@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import sharp from "sharp";
+import { renderNewsletterHero } from "./generate-hero.mjs";
 import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFacts.mjs";
 import { registrationFromLibCal, requiresAdvanceRegistration } from "../../src/lib/south-bay/eventFilters.mjs";
 import {
@@ -51,6 +53,26 @@ test("retired Reddit data cannot return in a newly rendered newsletter", () => {
   };
   const { html } = renderEmail(data);
   assert.doesNotMatch(html, /Retired fixture thread|reddit\.com|The Conversation/);
+});
+
+test("newsletter poster renders dark headline ink on solid white even when its art is pale", async () => {
+  const artwork = await sharp({ create: { width: 100, height: 100, channels: 3, background: "#ffe5d2" } }).png().toBuffer();
+  const plan = { cards: [{ name: "Rose, White & Blue Parade", bucket: "morning", city: "san-jose" }] };
+  const poster = await renderNewsletterHero(artwork, plan, "2026-07-04");
+  assert.equal((await sharp(poster).metadata()).format, "jpeg");
+
+  const header = await sharp(poster).extract({ left: 0, top: 36, width: 896, height: 60 }).raw().toBuffer();
+  let ink = 0;
+  let paper = 0;
+  for (let pixel = 0; pixel < header.length; pixel += 3) {
+    const r = header[pixel];
+    const g = header[pixel + 1];
+    const b = header[pixel + 2];
+    if (r < 45 && g < 35 && b < 70) ink++;
+    if (r > 248 && g > 248 && b > 248) paper++;
+  }
+  assert.ok(ink > 1000, "the header contains a substantial dark text area");
+  assert.ok(paper > 30_000, "the headline has white paper behind it");
 });
 
 test("the September 9 community note survives edited and fallback builds only on its scheduled date", () => {

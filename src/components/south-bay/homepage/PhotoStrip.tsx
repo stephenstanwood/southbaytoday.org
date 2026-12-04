@@ -25,10 +25,6 @@ type CuratedPhoto = {
 
 const ALL_PHOTOS = (curatedPhotosJson as unknown as { photos: CuratedPhoto[] }).photos ?? [];
 
-// Below this, a city's tagged pool can't fill a seamless 20-tile loop (and
-// reads thin even duplicated) — fall back to the full South Bay pool instead
-// of a same-6-photos-on-repeat marquee.
-const MIN_CITY_POOL = 6;
 const STRIP_SIZE = 20;
 // Must match the animation duration of .sbt-strip-track in home.css.
 const LOOP_SECONDS = 90;
@@ -78,8 +74,7 @@ export default memo(function PhotoStrip({ cityFilter }: Props) {
   // A tagged-but-thin city pool can't fill a seamless loop, so fall back to
   // the full pool rather than repeat the same handful of tiles.
   const pool = useMemo(() => {
-    const cityPool = cityFilter ? ALL_PHOTOS.filter((p) => p.city === cityFilter) : ALL_PHOTOS;
-    return cityPool.length >= MIN_CITY_POOL ? cityPool : ALL_PHOTOS;
+    return cityFilter ? ALL_PHOTOS.filter((p) => p.city === cityFilter) : ALL_PHOTOS;
   }, [cityFilter]);
   const strip = useMemo(
     () => (seed === null ? [] : seededShuffle(pool, seed).slice(0, Math.min(STRIP_SIZE, pool.length))),

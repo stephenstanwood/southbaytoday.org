@@ -66,6 +66,18 @@ export function audienceBreadthPenalty(event) {
   return 0;
 }
 
+export function isLibraryProgramming(event) {
+  return /\b(?:librar(?:y|ies)|sjpl|sccld)\b/i.test(`${event?.source || ""} ${event?.venue || ""}`);
+}
+
+/** Recurring skills help stays in the calendar and can be explicitly picked. */
+export function isRoutineLibraryInstruction(event) {
+  const title = String(event?.title || event?.name || "");
+  return isLibraryProgramming(event) &&
+    /\b(?:computer|tech(?:nology)?|digital literacy|english|esl|coding|citizenship|homework)\b/i.test(title) &&
+    /\b(?:course|class|help|basics|beginners|tutoring|series|clinic)\b/i.test(title);
+}
+
 /**
  * A dated occurrence is useful evidence, but it is not automatically a great
  * recommendation. This penalty keeps routine programming from crowding out a
@@ -73,7 +85,7 @@ export function audienceBreadthPenalty(event) {
  */
 export function routineEventPenalty(event) {
   const title = String(event?.title || event?.name || "");
-  let penalty = 0;
+  let penalty = isRoutineLibraryInstruction(event) ? 50 : 0;
   if (/\b(board|commission|committee|subcommittee|regular|special)\s+meeting\b|\bstudy session\b|\bwebinar\b|\boffice hours\b|\bsupport group\b|\bpractice\b|\brehearsal\b/i.test(title)) {
     penalty = Math.max(penalty, 55);
   }

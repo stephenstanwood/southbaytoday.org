@@ -60,12 +60,12 @@ const govCityList = govCities
 )}
 
 <style>
-  /* A quiet, centered sitemap under the footer: small mono label over a
+  /* A quiet, centered sitemap inside the footer: small mono label over a
      wrapped row of links, same muted voice as the footer meta line. */
   .sls {
     max-width: 760px;
     margin: 0 auto;
-    padding: 6px var(--sb-gutter) 40px;
+    padding: 14px var(--sb-gutter);
     text-align: center;
   }
   .sls-row + .sls-row {
@@ -74,7 +74,7 @@ const govCityList = govCities
   .sls-label {
     margin: 0 0 4px;
     font-family: var(--sb-mono);
-    font-size: 10.5px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -104,12 +104,8 @@ const govCityList = govCities
     text-decoration: underline;
     text-underline-offset: 3px;
   }
-  /* Phones: 40px tap rows, and room at the bottom so the fixed Tips &
-     Feedback button never sits on the last links. */
+  /* Phones: keep related links easy to tap. */
   @media (max-width: 640px) {
-    .sls {
-      padding-bottom: calc(76px + env(safe-area-inset-bottom));
-    }
     .sls-links {
       gap: 0 6px;
     }

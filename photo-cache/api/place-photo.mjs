@@ -1,4 +1,4 @@
-// The photo cache's only route. The handler lives in src/lib/photoCache.mjs;
+// The place-photo handler lives in src/lib/photoCache.mjs;
 // build.mjs copies it here. See photo-cache/README.md.
 
 import { createPhotoCacheHandler } from "../lib/photoCache.mjs";

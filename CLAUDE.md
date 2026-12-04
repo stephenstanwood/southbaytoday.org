@@ -11,8 +11,8 @@
 ## Styles: one token set, one chrome, area sheets
 - `src/styles/sbt/tokens.css` holds every color, radius, shadow, and font token (`--sb-*`). Reach for these instead of hard-coding hex values or one-off radii.
 - `src/styles/sbt/chrome.css` holds the masthead, nav, footer, page hero, and section heads. It also holds the shared building blocks: `.sb-btn` (the house pill button), `.sb-chip`, `.sb-card`, `.sb-skeleton`, and `.sb-empty`.
-- Per-area rules live in `home.css`, `events.css`, `gov.css`, `tech.css`, `camps.css`, `food.css`, and `city.css`. `BaseLayout.astro` loads all of them site-wide (lazy tab chunks can't inject CSS into a prerendered head), so class names must stay area-prefixed.
-- Every page wears the same header and footer: `Masthead.tsx` and `SiteFooter.tsx`. That covers the app tabs, `CalendarShell` static pages, and city pages. Don't fork them per page.
+- Per-area rules live in `home.css`, `events.css`, `gov.css`, `tech.css`, `camps.css`, `food.css`, and `city.css`. Each route imports its own area styles. BaseLayout includes only shared tokens, chrome, and newsletter signup styles. Keep area-specific classes prefixed.
+- Every page wears the same header and footer: `Masthead.tsx` and `SiteFooter.astro`. That covers the app tabs, `CalendarShell` static pages, and city pages. Don't fork them per page.
 - **The page is white (2026-11-25).** Stephen: "how'd we let SBT as a whole get so beige-y? don't love it". The 2026-09 overhaul had tinted the body, masthead and nav cream and peach. `--sb-bg` is white, the masthead is white under a 5px day-arc stripe, and the nav is white glass. Don't tint the page or chrome warm again; color comes from the day arc, photos and art.
 - House rules from the 2026-09 overhaul:
   - No red UI. Hot states and warnings use amber, rust, or coral.
@@ -106,7 +106,7 @@ enforces this in CI.
 
 ## Tabs
 Order: Today | Events | Camps | Gov | Tech | Food
-Path routing with legacy hash fallback: each tab is a real page (`/`, `/events`, `/camps`, `/gov`, `/tech`, `/food`); old `#events`-style hashes still resolve in SignalApp.
+Path routing with legacy hash fallback: each tab is a real page (`/`, `/events`, `/camps`, `/gov`, `/tech`, `/food`); old `#events`-style hashes still resolve in SignalShell.
 There is no Weather or Sports tab and no Gov "What's Being Built" Development section (not enough content to justify them); don't rebuild them. Their data files (`development-data.ts`, `elections-2026.ts`) stay — other pipelines reference them.
 
 Five section functions inside `TechnologyView.tsx` are unwired: `TechEventsSection`, `FundingTicker`, `SvHistorySection`, `AnnualConferencesSection`, `GovTechCallout`. They're still defined in the file but never called — do NOT re-call them, do NOT extend the data that only they consume (`TECH_CONFERENCES`, `TECH_MILESTONES` window logic, etc.), and do NOT spend cycles "fixing" bugs in them. They render to nobody, so a fix to their date math, milestone windows, or conference rollover helps zero readers — automated sessions have burned full cycles on exactly this (`b5e570fa`, `c6a2e682`, `ead3fb69` all patched the dead SV-history / conference logic). The rendered Tech tab is: hero stats → Anchor Employers → `FundingHighlightsSection` (top 8 of `RECENTLY_FUNDED`) → Major Company Profiles → Hiring Pulse → `SpotlightHighlightsSection`. New funding entries DO render (via FundingHighlightsSection) — that's the right place for tech-coverage work.

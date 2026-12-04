@@ -2,10 +2,8 @@
 // ---------------------------------------------------------------------------
 // Newsletter day-plan hero poster (Recraft)
 // ---------------------------------------------------------------------------
-// Regenerates the designed AI poster the daily email uses as its day-plan hero.
-// The old social pipeline produced these (in social-schedule.json); that's shut
-// down, so the newsletter owns its own daily generation now. Reuses the poster
-// style + prompt machinery from scripts/social/lib (the look we dialed in).
+// Recraft supplies the artwork. We typeset the day's picks on a solid panel so
+// their contrast and spelling are independent of the generated illustration.
 //
 // Writes { date, imageUrl, imageStyle, imagePrompt, generatedAt } to
 // newsletter-hero.json (gitignored runtime state, lives on the Mini). lib.mjs
@@ -23,11 +21,78 @@ import { loadEnvLocal } from "../lib/env.mjs";
 import { DATA_DIR } from "../lib/paths.mjs";
 import { writeFileAtomic } from "../lib/io.mjs";
 import { todayPT } from "../lib/dates.mjs";
+import { selectDatedDefaultPlan } from "../../src/lib/south-bay/defaultPlanSelection.mjs";
+import { escapeUTF8 } from "entities";
 import sharp from "sharp";
 
 loadEnvLocal();
 
 const HERO_PATH = join(DATA_DIR, "newsletter-hero.json");
+const POSTER_WIDTH = 896;
+const INSET = 52;
+const TEXT_WIDTH = POSTER_WIDTH - INSET * 2;
+const PAPER = "#ffffff";
+const INK = "#13072f";
+const SUBTITLE_INK = "#52466a";
+const PILLAR_PAIRS = [["morning", "breakfast"], ["afternoon", "lunch"], ["evening", "dinner"]];
+
+function titleCaseSlug(slug) {
+  return String(slug || "").replace(/(^|-)([a-z])/g, (_, separator, char) => `${separator ? " " : ""}${char.toUpperCase()}`);
+}
+
+function cardLine(card) {
+  const city = card.locality || (card.city === "san-jose" ? "San José" : titleCaseSlug(card.city));
+  return [card.name, city].filter(Boolean).join(" · ");
+}
+
+function heroStops(cards) {
+  const byBucket = new Map(cards.map((card) => [card.bucket, card]));
+  if (!PILLAR_PAIRS.every(([pillar, meal]) => byBucket.has(pillar) && byBucket.has(meal))) {
+    return cards.map((card) => ({ label: card.timeBlock?.split(" - ")[0] || titleCaseSlug(card.bucket) || "Idea", name: cardLine(card) }));
+  }
+  return PILLAR_PAIRS.map(([pillar, meal]) => ({
+    label: titleCaseSlug(pillar),
+    name: cardLine(byBucket.get(pillar)),
+    companion: `${titleCaseSlug(meal)} nearby · ${cardLine(byBucket.get(meal))}`,
+  }));
+}
+
+export async function renderNewsletterHero(artwork, plan, date) {
+  const day = new Intl.DateTimeFormat("en-US", { weekday: "long", timeZone: "UTC" }).format(new Date(`${date}T12:00:00Z`));
+  const layers = [];
+  let top = 42;
+  async function addText(value, font, color = INK) {
+    const { data, info } = await sharp({ text: {
+      text: `<span foreground="${color}">${escapeUTF8(value)}</span>`,
+      font, width: TEXT_WIDTH, wrap: "word-char", rgba: true,
+    } }).png().toBuffer({ resolveWithObject: true });
+    layers.push({ input: data, left: INSET, top });
+    top += info.height;
+  }
+
+  await addText(`${day} in the South Bay`, "Serif Bold 62");
+  top += 32;
+  const artworkHeight = 285;
+  const illustration = await sharp(artwork).resize(POSTER_WIDTH, artworkHeight, { fit: "cover" }).png().toBuffer();
+  layers.push({ input: illustration, left: 0, top });
+  top += artworkHeight + 34;
+
+  for (const { label, name, companion } of heroStops(plan.cards)) {
+    await addText(label, "Sans Bold 34", SUBTITLE_INK);
+    top += 6;
+    await addText(name, "Sans Bold 40");
+    if (companion) {
+      top += 8;
+      await addText(companion, "Sans 35", SUBTITLE_INK);
+    }
+    top += 30;
+  }
+  await addText("southbaytoday.org", "Sans Bold 30", SUBTITLE_INK);
+
+  // Older email clients that cannot display WebP can still show this poster.
+  return sharp({ create: { width: POSTER_WIDTH, height: top + 42, channels: 3, background: PAPER } })
+    .composite(layers).jpeg({ quality: 90, chromaSubsampling: "4:4:4" }).toBuffer();
+}
 
 /**
  * Generate (and Blob-host) the day-plan hero poster for `date`.
@@ -51,14 +116,14 @@ export async function generateNewsletterHero(date, { force = false } = {}) {
     console.warn(`newsletter hero: default-plans unavailable (${err.message}) — skipping`);
     return null;
   }
-  const plan = plans.plans?.adults;
-  if (!plan?.cards?.length) {
-    console.warn("newsletter hero: no adults day-plan cards — skipping");
+  const plan = selectDatedDefaultPlan(plans.plans, date);
+  if (!plan) {
+    console.warn(`newsletter hero: no adults day plan for ${date} — skipping`);
     return null;
   }
 
   // Heavy machinery imported lazily so importing this module stays cheap.
-  const { pickStyle, dayPlanPrompt, APPROVED_STYLES } = await import("../social/lib/poster-styles.mjs");
+  const { pickStyle, assertOriginalStyleDirection, ORIGINAL_POSTER_ART_RULE, APPROVED_STYLES } = await import("../social/lib/poster-styles.mjs");
   const { generateRecraftImage } = await import("../social/lib/recraft.mjs");
 
   let style;
@@ -72,13 +137,11 @@ export async function generateNewsletterHero(date, { force = false } = {}) {
     style = APPROVED_STYLES[0];
   }
 
-  const prompt = dayPlanPrompt(plan, date, style.style);
+  const prompt = `Draw an original, wide landscape illustration for a local Santa Clara County day guide. Use a few recognizable details inspired by these activities: ${heroStops(plan.cards).map(({ name }) => name).join("; ")}. Keep the main scene centered for a wide crop. Use the colors, shapes and textures of this art direction: ${assertOriginalStyleDirection(style.style)}\n${ORIGINAL_POSTER_ART_RULE}\nThe illustration will sit between separately printed text panels. Do not draw words, numbers, logos, lettering, signs, or a poster layout. Fill the whole frame with artwork.`;
   console.log(`🎨 newsletter hero: generating day-plan poster (style: ${style.id})...`);
-  const { buffer } = await generateRecraftImage({ prompt, colors: style.colors || undefined });
+  const { buffer } = await generateRecraftImage({ prompt, size: "16:9", colors: style.colors || undefined });
 
-  // Recraft returns WebP; email clients (notably Outlook) render WebP poorly or
-  // not at all, so re-encode to JPEG for reliable cross-client display.
-  const jpeg = await sharp(buffer).jpeg({ quality: 90 }).toBuffer();
+  const jpeg = await renderNewsletterHero(buffer, plan, date);
   const { put } = await import("@vercel/blob");
   const pathname = `posters/newsletter-${date}-${Date.now()}.jpg`;
   const { url } = await put(pathname, jpeg, {

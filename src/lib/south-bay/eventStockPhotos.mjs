@@ -1,4 +1,5 @@
 import photos from "../../data/south-bay/event-stock-photos.json" with { type: "json" };
+import { eventThumbnailUrl } from "./eventThumbnail.mjs";
 
 // These ten photos were once assigned to whole categories. Old feeds and
 // saved day plans can carry different crops of the same photo.
@@ -104,10 +105,16 @@ export function eventStockPhotoProblem(event) {
 }
 
 /** Photo order for event listings and saved plans, including older crops. @returns {string[]} */
-export function eventPhotoSources(event, venuePhotoUrl) {
+export function eventPhotoSources(event, venuePhotoUrl, { thumbnail = false } = {}) {
   const storedStock = stockPhotoByUrl(event.image);
   const sourceImage = storedStock || isRetiredEventPhoto(event.image) ? null : event.image;
   // A saved plan can omit the description that identified its subject.
   const stock = eventStockPhoto(event, storedStock) ?? (event.source === "event" ? storedStock : null);
-  return [sourceImage, venuePhotoUrl, stock?.image].filter(Boolean);
+  if (!thumbnail) return [sourceImage, venuePhotoUrl, stock?.image].filter(Boolean);
+
+  const small = eventThumbnailUrl(sourceImage);
+  // If the photo service is briefly unavailable, a card with no other photo
+  // can still try the publisher. The museum's hotlinks return an HTML block.
+  const original = small && !/^https?:\/\/www\.cdm\.org\//i.test(sourceImage) ? sourceImage : null;
+  return [small ?? sourceImage, venuePhotoUrl, eventThumbnailUrl(stock?.image) ?? stock?.image, original].filter(Boolean);
 }

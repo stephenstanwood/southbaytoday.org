@@ -7,9 +7,9 @@ import upcomingData from "../../data/south-bay/upcoming-events.json";
 import archiveData from "../../data/south-bay/events-archive.json";
 import retiredData from "../../data/south-bay/events-retired.json";
 import { CITIES } from "../../lib/south-bay/cities";
-import { buildGoogleCalendarUrl } from "../../lib/south-bay/calendarLink";
-import { buildEventSlugs } from "../../lib/south-bay/eventSlug";
-import { eventPagePool } from "../../lib/south-bay/eventPagePool";
+import { buildGoogleCalendarUrl, parseClockTime } from "../../lib/south-bay/calendarLink";
+import { isDatedEvent } from "../../lib/south-bay/eventPagePool";
+import { publishedEventListings } from "../../lib/south-bay/eventPermalinks";
 import { resolveRetired } from "../../lib/south-bay/eventSlugLedger.mjs";
 import { eventToSchema, type SchemaEventRecord } from "../../lib/south-bay/eventSchema";
 import { isVirtualEvent, registrationLabel, requiresAttendanceConfirmation } from "../../lib/south-bay/eventFilters.mjs";
@@ -25,6 +25,7 @@ interface RawEvent {
   time?: string | null;
   endTime?: string | null;
   timedEntry?: boolean;
+  ongoing?: boolean;
   venue?: string | null;
   address?: string | null;
   city?: string | null;
@@ -46,52 +47,104 @@ interface RawEvent {
   registration?: "none" | "required" | "appointment-only" | "full" | "closed" | null;
 }
 
-export function getStaticPaths() {
-  const all = (upcomingData as { events?: RawEvent[] }).events ?? [];
-  const archived = (archiveData as { events?: RawEvent[] }).events ?? [];
-  const todayPt = new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
-  // Includes yesterday still held in the current snapshot: the archive is
-  // updated by the evening refresh, not by each morning page build.
-  const pool = eventPagePool(all, archived, todayPt);
-  const livePages = [...buildEventSlugs(pool)].map(([slug, event]) => ({
-    params: { slug },
-    props: {
-      event,
-      passed: Boolean(event.date && event.date < todayPt),
-      retired: false,
-      updatedAt: event.date && event.date < todayPt
-        ? (archiveData as { updatedAt?: string }).updatedAt ?? null
-        : (upcomingData as { generatedAt?: string }).generatedAt ?? null,
-    },
-  }));
-  // Slugs that left the feed before their date (events-retired.json) keep
-  // resolving as noindex "no longer listed" leaves so links Google and readers
-  // already hold don't 404. Retired slugs with a live successor become 301s in
-  // astro.config.mjs instead and are not built here.
-  const { orphans } = resolveRetired(retiredData, all, archived, todayPt);
-  const retiredPages = orphans.map(({ slug, event, retiredAt }) => ({
-    params: { slug },
-    props: {
-      event: event as RawEvent,
-      passed: Boolean(event.date && event.date < todayPt),
-      retired: true,
-      updatedAt: retiredAt ?? null,
-    },
-  }));
-  return [...livePages, ...retiredPages];
+interface RelatedEvent {
+  slug: string;
+  event: RawEvent;
 }
 
 interface Props {
   event: RawEvent;
   passed: boolean;
-  /** left the source feed before its date — rendered noindex with a notice */
+  /** Left the source feed before its date and renders with a noindex notice. */
   retired: boolean;
   updatedAt: string | null;
+  titleDisambiguator: string | null;
+  moreAtVenue: RelatedEvent[];
+  hasDayListing: boolean;
 }
 
-const { event, passed: dateHasPassed, retired, updatedAt } = Astro.props;
+export function getStaticPaths() {
+  const all = (upcomingData as { events?: RawEvent[] }).events ?? [];
+  const archived = (archiveData as { events?: RawEvent[] }).events ?? [];
+  const todayPt = new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
+  const { bySlug, events } = publishedEventListings(todayPt);
+
+  // Group once for search-result titles and the per-venue recommendations.
+  const titleKey = (event: RawEvent) => JSON.stringify([event.date, event.title]);
+  const venueKey = (event: RawEvent) => event.venue?.trim().toLowerCase() ?? "";
+  const titles = new Map<string, {
+    total: number; times: Map<string, number>; venues: Map<string, number>; cities: Map<string, number>;
+  }>();
+  const daysWithListings = new Set<string>();
+  const increment = (counts: Map<string, number>, value: string | null | undefined) => {
+    if (value) counts.set(value, (counts.get(value) ?? 0) + 1);
+  };
+
+  for (const event of events) {
+    const key = titleKey(event);
+    let group = titles.get(key);
+    if (!group) {
+      group = { total: 0, times: new Map(), venues: new Map(), cities: new Map() };
+      titles.set(key, group);
+    }
+    group.total++;
+    increment(group.times, event.time);
+    increment(group.venues, event.venue);
+    increment(group.cities, event.city);
+    if (event.date && isDatedEvent(event)) daysWithListings.add(event.date);
+  }
+
+  const byVenue = new Map<string, RelatedEvent[]>();
+  const soonestFirst = [...bySlug].sort(([, a], [, b]) => (a.date ?? "").localeCompare(b.date ?? ""));
+  for (const [slug, event] of soonestFirst) {
+    const key = venueKey(event);
+    if (!key || !event.date || event.date < todayPt || !isDatedEvent(event) || isVirtualEvent(event)) continue;
+    const related = byVenue.get(key) ?? [];
+    if (related.length < 5) {
+      related.push({ slug, event });
+      byVenue.set(key, related);
+    }
+  }
+
+  const page = (slug: string, event: RawEvent, retired: boolean, updatedAt: string | null) => {
+    const group = titles.get(titleKey(event));
+    const cityName = event.locality || CITIES.find((city) => city.id === event.city)?.name;
+    const titleDisambiguator = group && group.total > 1
+      ? (event.time && group.times.get(event.time) === 1 ? event.time : null)
+        || (event.venue && group.venues.get(event.venue) === 1 ? event.venue : null)
+        || (cityName && event.city && group.cities.get(event.city) === 1 ? cityName : null)
+      : null;
+    const props: Props = {
+      event,
+      passed: Boolean(event.date && event.date < todayPt),
+      retired,
+      updatedAt,
+      titleDisambiguator,
+      moreAtVenue: isVirtualEvent(event) ? [] : (byVenue.get(venueKey(event)) ?? [])
+        .filter((related) => related.slug !== slug).slice(0, 4),
+      hasDayListing: Boolean(event.date && daysWithListings.has(event.date)),
+    };
+    return { params: { slug }, props };
+  };
+
+  const livePages = [...bySlug].map(([slug, event]) => page(slug, event, false,
+    event.date && event.date < todayPt
+      ? (archiveData as { updatedAt?: string }).updatedAt ?? null
+      : (upcomingData as { generatedAt?: string }).generatedAt ?? null,
+  ));
+  // The retired ledger keeps old URLs resolving, either here as a noindex
+  // notice or as a redirect configured in astro.config.mjs.
+  const { orphans } = resolveRetired(retiredData, all, archived, todayPt);
+  return [...livePages, ...orphans.map(({ slug, event, retiredAt }) => page(slug, event, true, retiredAt ?? null))];
+}
+
+const { event, passed: dateHasPassed, retired, updatedAt, titleDisambiguator, moreAtVenue, hasDayListing } = Astro.props;
 const dateUnconfirmed = retired && event.dateUnconfirmed === true;
 const passed = dateHasPassed && !retired;
+const isOngoingListing = event.ongoing === true && !isDatedEvent(event);
+const showDayLink = hasDayListing && !dateUnconfirmed && !isOngoingListing;
+const startClock = !passed && !retired ? parseClockTime(event.time) : null;
+const startMinutes = startClock ? startClock.h * 60 + startClock.m : null;
 const cityName = event.locality || (event.city ? CITIES.find((c) => c.id === event.city)?.name ?? null : null);
 const pageUrl = `https://southbaytoday.org${Astro.url.pathname}`;
 
@@ -128,30 +181,7 @@ const dayLabelNoYear = new Date(`${event.date}T12:00:00Z`).toLocaleDateString("e
   month: "long",
   day: "numeric",
 });
-// Separate sessions often share a title and date (two comedy showtimes, two
-// library appointments, or same-named events in different cities). Their
-// stable slugs already differ; give their search-result titles the same
-// distinction. Prefer time because it is reader-useful and unique for the
-// current collision set, then fall back to venue or city when needed.
-const titlePool = eventPagePool(
-  (upcomingData as { events?: RawEvent[] }).events ?? [],
-  (archiveData as { events?: RawEvent[] }).events ?? [],
-  new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" }),
-);
-const sameDayTitleEvents = titlePool.filter(
-  (candidate) => candidate.date === event.date && candidate.title === event.title,
-);
-const uniqueTime = event.time && sameDayTitleEvents.filter((candidate) => candidate.time === event.time).length === 1
-  ? event.time
-  : null;
-const uniqueVenue = event.venue && sameDayTitleEvents.filter((candidate) => candidate.venue === event.venue).length === 1
-  ? event.venue
-  : null;
-const uniqueCity = cityName && sameDayTitleEvents.filter((candidate) => candidate.city === event.city).length === 1
-  ? cityName
-  : null;
-const titleDisambiguator = sameDayTitleEvents.length > 1 ? uniqueTime || uniqueVenue || uniqueCity : null;
-const titleCore = [event.title, titleDisambiguator, dateUnconfirmed ? "Date unconfirmed" : dayLabelNoYear]
+const titleCore = [event.title, titleDisambiguator, dateUnconfirmed ? "Date unconfirmed" : isOngoingListing ? null : dayLabelNoYear]
   .filter(Boolean).join(" — ");
 const title = titleCore.length > 68 ? titleCore : `${titleCore} — South Bay Today`;
 const descriptionTitle = [event.title, titleDisambiguator].filter(Boolean).join(" — ");
@@ -165,12 +195,13 @@ function capDescription(text: string, max = 155): string {
   return `${safe}…`;
 }
 const summary = (event.blurb || event.description || "").trim();
+const descriptionDate = isOngoingListing ? "" : ` on ${dayLabel}`;
 const description = capDescription(
   dateUnconfirmed
     ? `${descriptionTitle}${event.venue ? ` at ${event.venue}` : ""}. Date unconfirmed. ${summary}`
     : isVirtual
-      ? `${descriptionTitle} on ${dayLabel}. Online event${event.venue ? ` hosted by ${event.venue}` : ""}. ${summary}`
-      : `${descriptionTitle} on ${dayLabel}${event.venue ? ` at ${event.venue}` : ""}${
+      ? `${descriptionTitle}${descriptionDate}. Online event${event.venue ? ` hosted by ${event.venue}` : ""}. ${summary}`
+      : `${descriptionTitle}${descriptionDate}${event.venue ? ` at ${event.venue}` : ""}${
           cityName ? ` in ${cityName}` : ""
         }. ${summary}`,
 );
@@ -228,6 +259,7 @@ const calendarUrl = buildGoogleCalendarUrl({
   time: event.time,
   endTime: event.endTime,
   timedEntry: event.timedEntry,
+  ongoing: event.ongoing,
   venue: event.venue,
   address: event.address,
   city: event.city,
@@ -240,7 +272,7 @@ const calendarUrl = buildGoogleCalendarUrl({
 // advertise EventScheduled — GSC flags stale Event objects on pages that
 // already say the event happened. A retired leaf can't vouch for its facts
 // either, so it ships no Event object.
-const eventSchema = passed || retired
+const eventSchema = passed || retired || !isDatedEvent(event)
   ? null
   : eventToSchema({ ...event, virtual: isVirtual, cityName, pageUrl } as SchemaEventRecord);
 const webPageSchema = {
@@ -257,10 +289,10 @@ const breadcrumbSchema = {
   itemListElement: [
     { "@type": "ListItem", position: 1, name: "South Bay Today", item: "https://southbaytoday.org" },
     { "@type": "ListItem", position: 2, name: "Events", item: "https://southbaytoday.org/events" },
-    ...(dateUnconfirmed ? [] : [
+    ...(showDayLink ? [
       { "@type": "ListItem", position: 3, name: dayLabel, item: `https://southbaytoday.org/events/${event.date}` },
-    ]),
-    { "@type": "ListItem", position: dateUnconfirmed ? 3 : 4, name: event.title ?? "", item: pageUrl },
+    ] : []),
+    { "@type": "ListItem", position: showDayLink ? 4 : 3, name: event.title ?? "", item: pageUrl },
   ],
 };
 const jsonLd = JSON.stringify({
@@ -280,35 +312,6 @@ const updatedLabel = updatedAt
     })
   : null;
 
-// "More at {venue}" — other upcoming events at the same venue, case-insensitive
-// match, soonest first, capped at 4. Self is excluded by date+title (same key
-// getStaticPaths' dedup uses above), not just object identity, so this still
-// holds if props ever stop being passed by reference.
-const venueTodayPt = new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
-const upcomingPool = ((upcomingData as { events?: RawEvent[] }).events ?? []).filter(
-  (e) => e.date && e.date >= venueTodayPt && e.time,
-);
-const venueSlugs = buildEventSlugs(eventPagePool(
-  (upcomingData as { events?: RawEvent[] }).events ?? [],
-  (archiveData as { events?: RawEvent[] }).events ?? [],
-  venueTodayPt,
-));
-const slugByEvent = new Map<RawEvent, string>();
-for (const [slug, e] of venueSlugs) slugByEvent.set(e, slug);
-const eventVenueKey = (event.venue ?? "").trim().toLowerCase();
-const isSelf = (e: RawEvent) => e === event || (e.date === event.date && e.title === event.title);
-// "More at <venue>" is a place-based recommendation on both sides: it makes no
-// sense for an online-only event, and an online-only sibling doesn't belong in
-// a physical venue's list.
-const moreAtVenue = eventVenueKey && !isVirtual
-  ? upcomingPool
-      .filter((e) => !isSelf(e) && !isVirtualEvent(e) && (e.venue ?? "").trim().toLowerCase() === eventVenueKey)
-      .map((e) => ({ event: e, slug: slugByEvent.get(e) }))
-      .filter((x): x is { event: RawEvent; slug: string } => Boolean(x.slug))
-      .sort((a, b) => (a.event.date! < b.event.date! ? -1 : a.event.date! > b.event.date! ? 1 : 0))
-      .slice(0, 4)
-  : [];
-
 // Link previews use the event's own art or SBT's city card, never the Google
 // venue photo: preview crawlers (Meta's above all) re-fetch og:image often,
 // and every fetch of a Google photo is a paid download (docs/place-photos.md).
@@ -327,7 +330,7 @@ const showDesc = longDesc && longDesc !== blurb && !blurb.startsWith(longDesc.sl
   </Fragment>
 
   <nav class="cal-daynav evx-daynav" aria-label="Breadcrumb">
-    {dateHasPassed || dateUnconfirmed ? (
+    {dateHasPassed || !showDayLink ? (
       <a class="evx-backlink" href="/events"><span aria-hidden="true">←</span> Upcoming events</a>
     ) : (
       <a class="evx-backlink" href={`/events/${event.date}`}><span aria-hidden="true">←</span> {dayLabel}</a>
@@ -338,20 +341,38 @@ const showDesc = longDesc && longDesc !== blurb && !blurb.startsWith(longDesc.sl
 
   {passed && (
     <p class="cal-passed">
-      This event has passed — it happened {dayLabel}. <a href="/events">See what's coming up →</a>
+      {isOngoingListing ? `This listing is from ${dayLabel}.` : `This event took place on ${dayLabel}.`}
+      {" "}<a href="/events">See what's coming up →</a>
     </p>
+  )}
+  {startMinutes !== null && (
+    <>
+      <p id="evx-started" class="evx-started" hidden>
+        <strong>Already started.</strong> Check the official page for late entry or other times.
+      </p>
+      <script define:vars={{ eventDate: event.date, startMinutes }}>
+        const now = new Date();
+        const timeZone = "America/Los_Angeles";
+        if (now.toLocaleDateString("en-CA", { timeZone }) === eventDate) {
+          const [hour, minute] = now.toLocaleTimeString("en-GB", {
+            hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone,
+          }).split(":").map(Number);
+          if (hour * 60 + minute >= startMinutes) document.getElementById("evx-started").hidden = false;
+        }
+      </script>
+    </>
   )}
   {retired && (
     <p class="cal-passed">
       This listing is no longer in South Bay Today's calendar.
       {event.url ? <>Check <a href={event.url} rel="noopener noreferrer">the source</a> before you go, or </>: <>Check with the organizer before you go, or </>}
-      {dateUnconfirmed
+      {!showDayLink
         ? <a href="/events">see upcoming events →</a>
         : <a href={`/events/${event.date}`}>see what else is on {dayLabelNoYear} →</a>}
     </p>
   )}
 
-  <h1 class="evx-title" data-attendance-status={event.attendanceStatus}>{event.title}</h1>
+  <h1 class="evx-title" data-attendance-status={event.attendanceStatus} data-event-timing={isOngoingListing ? "ongoing" : undefined}>{event.title}</h1>
   <p class="cal-sub evx-meta">
     <span class="evx-meta-text">
       {timeLabel && <strong class="evx-meta-time">{timeLabel}</strong>}
@@ -420,9 +441,9 @@ const showDesc = longDesc && longDesc !== blurb && !blurb.startsWith(longDesc.sl
   <dl class="cal-detail-facts">
     <div>
       <dt>When</dt>
-      <dd>{dateUnconfirmed
-        ? "Date unconfirmed"
-        : <>{dayLabel}{timeLabel && <> · <span class="evx-nowrap">{timeLabel}</span></>}</>}</dd>
+      <dd>{dateUnconfirmed ? "Date unconfirmed"
+        : isOngoingListing ? "Check the official page for visiting hours."
+        : <>{dayLabel}{timeLabel && <> · <span class="evx-nowrap">{timeLabel}</span></>}{event.timedEntry && !timeLabel && " · Timed entry"}</>}</dd>
     </div>
     {isVirtual ? (
       <div>
@@ -455,16 +476,16 @@ const showDesc = longDesc && longDesc !== blurb && !blurb.startsWith(longDesc.sl
 
   <div class="cal-detail-actions">
     {event.url && (
-      <a class="sb-btn sb-btn--primary" href={event.url} rel="noopener noreferrer" data-analytics-event="Event source click">
-        Event details <span aria-hidden="true">↗</span>
+      <a class="sb-btn sb-btn--primary" href={event.url} target="_blank" rel="noopener noreferrer" data-analytics-event="Event source click">
+        Official page <span aria-hidden="true">↗</span>
       </a>
     )}
-    {!passed && !retired && calendarUrl && !requiresAttendanceConfirmation(event) && (
+    {!passed && !retired && isDatedEvent(event) && calendarUrl && !requiresAttendanceConfirmation(event) && (
       <a class="sb-btn" href={calendarUrl} rel="noopener noreferrer" data-analytics-event="Calendar add">
         Add to Google Calendar
       </a>
     )}
-    {passed || dateUnconfirmed ? (
+    {passed || !showDayLink ? (
       <a class="sb-btn" href="/events" data-analytics-event="Related events click">Upcoming events</a>
     ) : (
       <a class="sb-btn" href={`/events/${event.date}`} data-analytics-event="Related events click">More events this day</a>
@@ -533,7 +554,7 @@ const showDesc = longDesc && longDesc !== blurb && !blurb.startsWith(longDesc.sl
     background: rgba(255, 255, 255, 0.8);
     color: var(--sb-ink-2);
     font-family: var(--sb-mono);
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.02em;
     text-decoration: none;
@@ -666,7 +687,7 @@ const showDesc = longDesc && longDesc !== blurb && !blurb.startsWith(longDesc.sl
     padding-top: 4px;
     color: var(--sb-muted);
     font-family: var(--sb-mono);
-    font-size: 10.5px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -691,7 +712,7 @@ const showDesc = longDesc && longDesc !== blurb && !blurb.startsWith(longDesc.sl
     border-radius: var(--sb-radius-pill);
     color: var(--sb-ink-2);
     font-family: var(--sb-mono);
-    font-size: 10.5px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.08em;
     line-height: 18px;
@@ -723,7 +744,7 @@ const showDesc = longDesc && longDesc !== blurb && !blurb.startsWith(longDesc.sl
     margin: 0 0 12px;
     color: var(--sb-muted);
     font-family: var(--sb-mono);
-    font-size: 10.5px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -764,7 +785,7 @@ const showDesc = longDesc && longDesc !== blurb && !blurb.startsWith(longDesc.sl
   .evx-more-date {
     color: var(--sb-accent-ink);
     font-family: var(--sb-mono);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -786,7 +807,8 @@ const showDesc = longDesc && longDesc !== blurb && !blurb.startsWith(longDesc.sl
     transform: translateX(2px);
   }
 
-  .cal-passed {
+  .cal-passed,
+  .evx-started {
     margin: 0 0 18px;
     padding: 12px 16px;
     border: 1px solid #fde68a;
@@ -812,6 +834,9 @@ const showDesc = longDesc && longDesc !== blurb && !blurb.startsWith(longDesc.sl
       order: -1;
     }
     .evx-daynav .evx-backlink {
+      min-height: 40px;
+    }
+    .evx-map-link {
       min-height: 40px;
     }
     .evx-daynav-spacer {
