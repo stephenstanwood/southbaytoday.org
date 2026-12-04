@@ -394,20 +394,24 @@ test("verified agendas and explicitly identified transcripts retain their proven
   }
 });
 
-test("eScribe preserves long business titles in the full agenda used by summaries", async (t) => {
+test("eScribe preserves long business titles and motions in the agenda used by summaries", async (t) => {
   const longTitle = "Public Hearing to consider the application of the Pruneyard Center Association for an Amendment to the Pruneyard Master Use Permit to extend the approved phasing deadlines for Phases 3 and 4, which provide for construction of a five-story office building, expansions of the existing parking structure, additional commercial buildings, and related site improvements";
+  const longAction = "Adopt a temporary moratorium on the approval of applications for new facilities while city staff and the Planning Commission study amendments to the zoning ordinance, review public comments, and recommend updated rules for detention and custodial processing facilities.";
   const titles = ["Approving Payment of Bills and Claims", "Approving a Five Year Lease for a Thermoplastic Melter Trailer", longTitle];
   t.mock.method(globalThis, "fetch", async (input) => {
     if (String(input).includes("/PastMeetings")) return Response.json({ d: { Meetings: [{
       Id: "e1c38040-6364-4852-b54c-255525e508ef", HasAgenda: true,
       Start: `/Date(${Date.parse("2026-10-21T02:30:00Z")})/`,
     }] } });
-    return new Response(titles.map((title) => `<div class="AgendaItemTitle"><a>${title}</a></div>`).join("\n"));
+    const agenda = titles.map((title) => `<div class="AgendaItemTitle"><a>${title}</a></div>`).join("\n");
+    return new Response(`${agenda}<li><div class="MotionText">${longAction}</div></li>`);
   });
   const meeting = await fetchEscribePastMeeting({ host: "pub-campbell.escribemeetings.com",
     meetingTypes: ["City Council Regular Session Meeting"], today: "2026-10-25" });
   assert.equal(meeting.date, "2026-10-20");
   assert.ok(meeting.fullAgendaText.includes(longTitle));
+  assert.ok(meeting.fullAgendaText.includes(longAction));
+  assert.doesNotMatch(meeting.excerpt, /custodial processing facilities/);
   assert.equal(agendaTextForMeeting(meeting), meeting.fullAgendaText);
 });
 

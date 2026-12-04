@@ -963,8 +963,8 @@ export function escribeRowDateISO(row) {
 const ESCRIBE_AGENDA_TITLE = /<div class="AgendaItemTitle"[^>]*>\s*<a[^>]*>([\s\S]*?)<\/a>/g;
 const ESCRIBE_AGENDA_MOTION = /<div class="MotionText[\s\S]*?<\/li>/;
 
-/** Longest recommended action worth carrying into a summarization prompt. */
-const MOTION_CHARS = 240;
+/** Maximum recommended-action length in a short eScribe agenda preview. */
+const MOTION_PREVIEW_CHARS = 240;
 
 function decodeAgendaText(fragment) {
   return String(fragment ?? "")
@@ -1004,7 +1004,7 @@ export function extractEscribeAgendaItems(html) {
     const action = motion
       ? decodeAgendaText(motion[0]).replace(/^Recommended Action\s*/i, "")
       : "";
-    return { title: decodeAgendaText(match[1]), action: truncateAtWord(action, MOTION_CHARS) };
+    return { title: decodeAgendaText(match[1]), action };
   });
 }
 
@@ -1160,11 +1160,10 @@ export async function fetchEscribePastMeeting({
         title: `City Council — ${date}`,
         excerpt: items
           .slice(0, MAX_AGENDA_ITEMS)
-          .map((item) => (item.action ? `${item.title} — ${item.action}` : item.title))
+          .map(({ title, action }) => action ? `${title} — ${truncateAtWord(action, MOTION_PREVIEW_CHARS)}` : title)
           .join("\n"),
-        // The preview's 300-character title ceiling drops real public hearings
-        // such as Campbell's October 20 Pruneyard amendment. Summarize the
-        // complete posted outline, keeping each item's recommended action.
+        // Summarize the complete posted outline. The compact preview can
+        // cut long titles or omit facilities named at the end of a motion.
         fullAgendaText: agendaItems
           .map((item) => (item.action ? `${item.title} — ${item.action}` : item.title))
           .join("\n"),

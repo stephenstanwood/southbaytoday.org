@@ -1,19 +1,31 @@
 {
   "cities": {
     "san-jose": {
-      "generatedAt": "2026-12-04T05:39:29.350Z",
+      "generatedAt": "2026-12-04T16:13:13.907Z",
       "city": "San Jose",
       "source": "data.sanjoseca.gov",
       "sourceUrl": "https://data.sanjoseca.gov/dataset/last-30-days-building-permits",
       "windowDays": 7,
-      "dateRange": "Nov 26 – Dec 3",
+      "dateRange": "Nov 27 – Dec 4",
       "stats": {
-        "total": 265,
-        "notable": 18,
-        "newUnits": 4,
-        "totalValuation": 29505855
+        "total": 354,
+        "notable": 26,
+        "newUnits": 8,
+        "totalValuation": 35391947
       },
       "permits": [
+        {
+          "id": "2025-113716-RS",
+          "address": "2721 Clover Meadow Ct #2",
+          "category": "residential-new",
+          "categoryLabel": "Accessory Dwelling Unit",
+          "workType": "New Construction",
+          "description": "ADU - Detached",
+          "valuation": 220418,
+          "units": 1,
+          "issueDate": "2026-12-02",
+          "subtype": "ADU   Accessory Dwelling Unit"
+        },
         {
           "id": "2025-146796-RS",
           "address": "970 S 8th St #2",
@@ -63,6 +75,42 @@
           "subtype": "ADU   Accessory Dwelling Unit"
         },
         {
+          "id": "2026-119353-RS",
+          "address": "1213 Almaden Av #2",
+          "category": "residential-new",
+          "categoryLabel": "Accessory Dwelling Unit",
+          "workType": "New Construction",
+          "description": "Detached ADU",
+          "valuation": 131764,
+          "units": 1,
+          "issueDate": "2026-12-02",
+          "subtype": "ADU   Accessory Dwelling Unit"
+        },
+        {
+          "id": "2026-130154-RS",
+          "address": "1571 Endicott Dr #2",
+          "category": "residential-new",
+          "categoryLabel": "Accessory Dwelling Unit",
+          "workType": "New Construction",
+          "description": "Garage Conversion to JADU",
+          "valuation": 87960,
+          "units": 1,
+          "issueDate": "2026-12-02",
+          "subtype": "ADU   Accessory Dwelling Unit"
+        },
+        {
+          "id": "2025-111592-RS",
+          "address": "2981 Towers Ln #2",
+          "category": "residential-new",
+          "categoryLabel": "Accessory Dwelling Unit",
+          "workType": "New Construction",
+          "description": "Code Case Garage Conversion to JADU",
+          "valuation": 60692,
+          "units": 1,
+          "issueDate": "2026-12-02",
+          "subtype": "ADU   Accessory Dwelling Unit"
+        },
+        {
           "id": "2026-149630-CI",
           "address": "321 Park Av",
           "category": "commercial-large",
@@ -85,54 +133,6 @@
           "units": 0,
           "issueDate": "2026-12-01",
           "subtype": "Medical/Dental Clinic"
-        },
-        {
-          "id": "2026-139055-CI",
-          "address": "270 International Cl",
-          "category": "commercial-large",
-          "categoryLabel": "Commercial Project",
-          "workType": "Tenant Improvement",
-          "description": "Mob Building 3 - Replace HVAC Systems and Hotwater Service",
-          "valuation": 5808865,
-          "units": 0,
-          "issueDate": "2026-12-01",
-          "subtype": "Medical/Dental Clinic"
-        },
-        {
-          "id": "2026-149399-CI",
-          "address": "4126 Monterey Rd",
-          "category": "commercial-large",
-          "categoryLabel": "Commercial Project",
-          "workType": "Tenant Improvement",
-          "description": "Restaurant TI",
-          "valuation": 200000,
-          "units": 0,
-          "issueDate": "2026-11-30",
-          "subtype": "Restaurant"
-        },
-        {
-          "id": "2026-147614-CI",
-          "address": "1245 Lincoln Av",
-          "category": "commercial",
-          "categoryLabel": "Commercial",
-          "workType": "Tenant Improvement",
-          "description": "Bank of America Exterior Improvement",
-          "valuation": 190000,
-          "units": 0,
-          "issueDate": "2026-11-30",
-          "subtype": "Bank"
-        },
-        {
-          "id": "2026-149391-CI",
-          "address": "533 Coleman Av",
-          "category": "commercial",
-          "categoryLabel": "Commercial",
-          "workType": "Tenant Improvement",
-          "description": "HVAC Replacement",
-          "valuation": 185000,
-          "units": 0,
-          "issueDate": "2026-11-30",
-          "subtype": "Retail"
         }
       ]
     }
