@@ -349,6 +349,7 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-04-library-workshops.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-04-reading-and-wine.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-04-afternoon-listings.json", import.meta.url))));
+audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-04-counseling-and-printing.json", import.meta.url))));
 
 test("interview coaching keeps the verified signup and document deadlines distinct", () => {
   const { events, sourceText, reviewed, source } = interviewCoachingFixture.cases[0];
@@ -376,7 +377,7 @@ test("December 12 Ukrainian English Storytime copy omits the disputed end time",
   };
   const reviewed = {
     ...event,
-    description: "Bilingual Ukrainian and English storytime for children with stories, songs and rhymes, followed by stay-and-play time.",
+    description: "At this storytime, children hear stories, songs and rhymes in Ukrainian and English. Stay-and-play time follows.",
   };
   assert.deepEqual(polishReviewedEventCopy(event), reviewed);
   assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);

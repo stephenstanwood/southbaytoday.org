@@ -1,0 +1,47 @@
+{
+  "cases": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6ad7ea60ebad22004546bd05",
+          "title": "3D Printing One-on-One Appointment",
+          "venue": "West Valley Library",
+          "url": "https://sjpl.bibliocommons.com/events/6ad7ea60ebad22004546bd05"
+        }
+      ],
+      "refreshed": "Do you have a 3D design or project but don't have a 3D printer and/or need help printing your design? If so, the West Valley Branch Library invites you to register for a two-hour appointment where a volunteer will help you print your project on the library's 3D printer. Appointments are scheduled on the first and third Saturdays of each month from 12:30-2:30. During the appointment, you will learn how to set up a file and print your design with guidance from one of our volunteers. Registered participants can choose a design from Thingiverse or Printables, or provide their own. Designs must be in .stl format and will be printed with PLA filament. Your .stl file (or a link to your .stl file on Thingiverse or Printables) must be submitted via email to wvmail@sjlibrary.org no later than the Thursday before your appointment. All prints are free and must meet the criteria listed below. Registration is required. Only 1 print per person and only 1 print per family/household per month. Designs must be able to be loaded and saved on a Creality K1C 3D printer. All prints must take less than 1 hr 30 min (estimated 60 grams of filament). Prints are meant to be for personal use only and not for commercial purposes. No weapons or items that could be construed as a weapon will be accepted for print. Prints that are considered obscene or otherwise inappropriate for the library environment will not be accepted for printing. The library's 3D printers must be used only for lawful purposes. All local, state, and federal laws must be followed. Accepted prints may not violate any third party's intellectual property, such as copyright, patent, or trademark. SJPL and library staff are not responsible for malfunctions or misprints. Library staff reserve the right to refuse any 3D print request.",
+      "reviewed": "Do you have a 3D design or project but don't have a 3D printer and/or need help printing your design? If so, the West Valley Branch Library invites you to register for a two-hour appointment where a volunteer will help you print your project on the library's 3D printer. Appointments are scheduled on the first and third Saturdays of each month from 12:30-2:30. During the appointment, you will learn how to set up a file and print your design with guidance from one of our volunteers. Registered participants can choose a design from Thingiverse or Printables, or provide their own. Designs must be in .stl format and will be printed with PLA filament. Your .stl file (or a link to your .stl file on Thingiverse or Printables) must be submitted via email to wvmail@sjlibrary.org no later than the Thursday before your appointment. All prints are free and must meet the criteria listed below. Registration is required. The limit is 1 print per person and 1 print per family or household per month. Designs must be able to be loaded and saved on a Creality K1C 3D printer. All prints must take less than 1 hr 30 min (estimated 60 grams of filament). Prints are meant to be for personal use only and not for commercial purposes. No weapons or items that could be construed as weapons will be accepted for printing. Prints that are considered obscene or otherwise inappropriate for the library environment will not be accepted for printing. The library's 3D printers must be used only for lawful purposes. All local, state, and federal laws must be followed. Accepted prints may not violate any third party's intellectual property, such as copyright, patent, or trademark. SJPL and library staff are not responsible for malfunctions or misprints. Library staff reserve the right to refuse any 3D print request."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "events": [
+        {
+          "id": "inbound-b27e974e8c70bd8d",
+          "title": "Landlord / Tenant Counseling with Project Sentinel",
+          "venue": "Central Park Library",
+          "url": "https://www.housing.org/events/santa-clara-library-landlord-tenant-counseling-2026-12-10-15-00"
+        }
+      ],
+      "refreshed": "Free in-person, one-on-one help with landlord/tenant questions from the nonprofit Project Sentinel. First-come, first-served, and open to all Santa Clara County residents.",
+      "reviewed": "The nonprofit Project Sentinel offers free, in-person, one-on-one help with landlord-tenant questions. All Santa Clara County residents are welcome. Help is first come, first served.",
+      "sourceText": "Free in-person, one-on-one help with landlord/tenant questions from the nonprofit Project Sentinel. First come, first served, and open to all Santa Clara County residents."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "inbound-b27e974e8c70bd8d",
+          "title": "Landlord / Tenant Counseling with Project Sentinel",
+          "venue": "Central Park Library",
+          "url": "https://www.housing.org/events/santa-clara-library-landlord-tenant-counseling-2026-12-10-15-00"
+        }
+      ],
+      "refreshed": "Get free one-on-one help with landlord and tenant questions from Project Sentinel staff, first-come, first-served for Santa Clara County residents.",
+      "reviewed": "Project Sentinel staff offer Santa Clara County residents free one-on-one help with landlord-tenant questions. Help is first come, first served."
+    }
+  ]
+}

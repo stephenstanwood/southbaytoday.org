@@ -999,6 +999,8 @@ const EDITS = {
       [/(Movie trailer: https?:\/\/\S*[^\s.!?]) (?=Free\.)/g, "$1. "],
       ["Do you want to demonstrate your skills, or just want to learn the basics?", "Do you want to demonstrate your skills or just learn the basics?"],
       ["3D Design and 3D Printing", "3D design and 3D printing"],
+      ["Only 1 print per person and only 1 print per family/household per month.", "The limit is 1 print per person and 1 print per family or household per month."],
+      ["No weapons or items that could be construed as a weapon will be accepted for print.", "No weapons or items that could be construed as weapons will be accepted for printing."],
       ["Phhs Game & App Makers Club", "PHHS Game & App Makers Club"],
       ["a Chromatography Experiment.", "a chromatography experiment."],
       ["Dray on a strip of coffee filter", "Draw on a strip of coffee filter"],
@@ -4753,6 +4755,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Get free one-on-one help with landlord and tenant questions from Project Sentinel staff, first-come, first-served for Santa Clara County residents.",
+        "Project Sentinel staff offer Santa Clara County residents free one-on-one help with landlord-tenant questions. Help is first come, first served.",
+      ],
+      [
         "and catch Stoney Mountain Ramblers play live at 9:30.",
         "and hear live music from Stoney Mountain Ramblers at 9:30.",
       ],
@@ -5243,6 +5249,10 @@ const EDITS = {
       ["against 'the Tigers'.", "against 'the Tigers.'"],
       [/(\bThe newsletter calls [A-Z][a-z]+ \d{1,2}, \d{4})(?= a (?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b)/g, "$1,"],
       ["landlord/tenant law questions", "landlord / tenant law questions"],
+      [
+        /Free in-person, one-on-one help with landlord\/tenant questions from the nonprofit Project Sentinel\. First[- ]come, first[- ]served, and open to all Santa Clara County residents\./g,
+        "The nonprofit Project Sentinel offers free, in-person, one-on-one help with landlord-tenant questions. All Santa Clara County residents are welcome. Help is first come, first served.",
+      ],
       [/\bImax\b/g, "IMAX"],
       [/\bEBT\/Snap benefits\b/g, "EBT/SNAP benefits"],
       ["Mpsf Championship", "MPSF Championship"],
@@ -6247,10 +6257,15 @@ export function polishReviewedEventCopy(event) {
   if (next.source === "City Newsletter" && next.date === "2026-12-12"
       && next.url === "https://www.santaclaraca.gov/Home/Components/Calendar/Event/114648/"
       && typeof next.description === "string") {
-    next.description = next.description.replace(
-      /(?:^| )The listing gives the time as 10:30 AM\s*[-–—]\s*11:30 PM, so the end time is unclear\./,
-      "",
-    );
+    next.description = next.description
+      .replace(
+        /(?:^| )The listing gives the time as 10:30 AM\s*[-–—]\s*11:30 PM, so the end time is unclear\./,
+        "",
+      )
+      .replace(
+        "Bilingual Ukrainian and English storytime for children with stories, songs and rhymes, followed by stay-and-play time.",
+        "At this storytime, children hear stories, songs and rhymes in Ukrainian and English. Stay-and-play time follows.",
+      );
   }
   // Cached Reading with Pets copy can still name the room after fact-checking removed it.
   if (next.source === "City Newsletter" && next.title === "Reading with Pets at Central Park Library"
