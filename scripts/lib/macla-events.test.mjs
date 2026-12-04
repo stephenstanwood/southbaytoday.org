@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { fetchMaclaEvents } from "../generate-events.mjs";
+import { eventSourceDefinitions, fetchMaclaEvents, reconcileMaclaRegressionBaseline } from "../generate-events.mjs";
+import { buildSourceHealth, sourceRegressionProblems } from "./event-source-health.mjs";
 import { applyVerifiedEventFacts, verifiedExhibitSchedule } from "../../src/lib/south-bay/eventSourceFacts.mjs";
 
 // MACLA's October 19 feed carries a short description and a complete
@@ -108,11 +109,16 @@ test("MACLA keeps an exhibition through its source closing clock on the final da
   assert.deepEqual(await fetchMaclaEvents(), []);
 });
 
-test("MACLA's repeated Threads of Identity dates describe one gallery run", async (t) => {
+test("MACLA's ten repeated Threads of Identity dates describe one gallery run", async (t) => {
   const url = "https://maclaarte.org/events/threadsofidentity2026/";
-  const items = ["2026-12-04", "2026-12-07", "2026-12-08"].map(date => `
+  const dates = [
+    "2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08",
+    "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13",
+  ];
+  const items = dates.map(date => `
     <item>
       <title>Threads of Identity</title><link>${url}</link>
+      <guid>https://maclaarte.org/?post_type=mec-events&amp;p=12764</guid>
       <content:encoded><![CDATA[<p>December 4, 2026 – March 6, 2027</p>
         <p>This group exhibition features California-based artists.</p>]]></content:encoded>
       <mec:startDate>${date}</mec:startDate><mec:startHour>12:00 pm</mec:startHour>
@@ -125,6 +131,7 @@ test("MACLA's repeated Threads of Identity dates describe one gallery run", asyn
   const events = await fetchMaclaEvents();
   assert.equal(events.length, 1);
   const exhibit = applyVerifiedEventFacts(events[0]);
+  assert.equal(exhibit.id, "macla-e94e9887498e7f80");
   assert.equal(exhibit.date, "2026-12-04");
   assert.equal(exhibit.startDate, "2026-12-04");
   assert.equal(exhibit.endDate, "2027-03-06");
@@ -137,6 +144,41 @@ test("MACLA's repeated Threads of Identity dates describe one gallery run", asyn
   assert.equal(hours.mon, undefined);
   assert.equal(hours.tue, undefined);
   assert.equal(hours.wed, "12:00 PM-5:00 PM");
+
+  const source = eventSourceDefinitions().find(({ fn }) => fn === fetchMaclaEvents);
+  const previous = {
+    generatedAt: "2026-12-04T00:43:52.948Z",
+    events: [exhibit],
+    sourceHealth: [{
+      id: source.id,
+      label: source.label,
+      critical: false,
+      status: "ok",
+      count: 10,
+      dateCounts: Object.fromEntries(dates.map(date => [date, 1])),
+      error: null,
+    }],
+  };
+  const compare = (baseline, liveEvents) => sourceRegressionProblems({
+    previousSourceHealth: reconcileMaclaRegressionBaseline(baseline, liveEvents),
+    previousEvents: baseline.events,
+    nextSourceHealth: buildSourceHealth([source], [{ status: "fulfilled", value: liveEvents }]),
+    today: "2026-12-03",
+  });
+  const regression = ["fetchMaclaEvents retained only 1 of 10 still-upcoming source records (10%)"];
+  assert.deepEqual(compare(previous, events), []);
+  assert.equal(previous.sourceHealth[0].count, 10, "leave the stored health intact");
+  assert.deepEqual(compare(previous, []), ["fetchMaclaEvents lost 10 still-upcoming source records"]);
+  assert.deepEqual(compare(previous, [{ ...exhibit, endDate: "2026-12-13" }]), regression);
+
+  const distinctEvents = dates.slice(1).map(date => ({
+    source: "MACLA",
+    id: "macla-concert-" + date,
+    date,
+    url: "https://maclaarte.org/events/concert-" + date + "/",
+  }));
+  assert.deepEqual(compare({ ...previous, events: [exhibit, ...distinctEvents] }, events), regression);
+  assert.deepEqual(compare({ ...previous, generatedAt: "2026-12-05T00:43:52.948Z" }, events), regression);
 
   t.mock.timers.setTime(new Date("2027-03-06T20:00:00Z").getTime());
   const [lastDay] = await fetchMaclaEvents();
