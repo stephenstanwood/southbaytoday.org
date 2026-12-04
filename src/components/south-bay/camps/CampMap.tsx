@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Map as StreetMap } from "leaflet";
+import "leaflet/dist/leaflet.css";
 import type { CampRow } from "../../../lib/south-bay/campDirectory";
 
 interface Locations {
@@ -26,8 +27,8 @@ function StreetPins({
   const [failed, setFailed] = useState(false);
   useEffect(() => {
     let disposed = false;
-    void Promise.all([import("leaflet"), import("leaflet/dist/leaflet.css")])
-      .then(([L]) => {
+    void import("leaflet")
+      .then((L) => {
         if (disposed || !container.current || !pins.length) return;
         const m = L.map(container.current, { scrollWheelZoom: false, zoomControl: true });
         map.current = m;
