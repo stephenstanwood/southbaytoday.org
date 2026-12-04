@@ -4,12 +4,6 @@ export const prerender = false;
 // POST /api/share-plan — save a day plan and return a shareable URL
 // GET  /api/share-plan?id=abc123 — retrieve a saved plan
 // ---------------------------------------------------------------------------
-// Plans stored in shared-plans.json (committed to git, deployed with the site).
-// The social pipeline on Mini writes plans here and commits.
-// The homepage share button also writes here (works in dev; on Vercel the
-// POST writes to the in-memory fallback for same-session sharing).
-// ---------------------------------------------------------------------------
-
 import type { APIRoute } from "astro";
 import { errJson, okJson } from "../../lib/apiHelpers";
 import { rateLimit, rateLimitResponse } from "../../lib/rateLimit";
@@ -19,8 +13,7 @@ import {
   MEAL_PAIR_MAX_MILES,
   dayPlanPairingIssues,
 } from "../../lib/south-bay/dayPlanPairs";
-import { readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { readSharedPlan, saveReaderPlan } from "../../lib/south-bay/sharedPlanStore.server";
 
 interface SharedPlanCard {
   id: string;
@@ -58,19 +51,6 @@ interface SharedPlan {
   mealPairMaxMiles?: number;
 }
 
-const PLANS_PATH = join(process.cwd(), "src/data/south-bay/shared-plans.json");
-
-// In-memory fallback for Vercel (filesystem is read-only in production)
-const memoryFallback = new Map<string, SharedPlan>();
-
-function loadPlans(): Record<string, SharedPlan> {
-  try {
-    return JSON.parse(readFileSync(PLANS_PATH, "utf-8"));
-  } catch {
-    return {};
-  }
-}
-
 function generateId(): string {
   // 8 bytes (16 hex chars) — 4 bytes left only ~4B IDs, brute-forceable as the
   // plan store grows. 8 bytes makes guessing a valid plan URL infeasible.
@@ -84,12 +64,14 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
 
   let body: { cards: SharedPlanCard[]; city: string; kids: boolean; weather: string | null; planDate?: string };
   try {
-    body = await request.json();
+    const json = await request.text();
+    if (json.length > 96 * 1024) return errJson("Plan is too large", 413);
+    body = JSON.parse(json);
   } catch {
     return errJson("Invalid JSON body", 400);
   }
 
-  if (!body.cards?.length || !body.city) {
+  if (!Array.isArray(body?.cards) || !body.cards.length || typeof body.city !== "string" || !body.city.trim()) {
     return errJson("Missing cards or city", 400);
   }
 
@@ -101,9 +83,9 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const plan: SharedPlan = {
     cards,
     city: body.city,
-    kids: body.kids,
-    weather: body.weather,
-    planDate: body.planDate || undefined,
+    kids: body.kids === true,
+    weather: typeof body.weather === "string" ? body.weather : null,
+    planDate: typeof body.planDate === "string" ? body.planDate : undefined,
     createdAt: new Date().toISOString(),
     ...(isPillarPairPlan ? {
       selectionModel: DAY_PLAN_SELECTION_MODEL,
@@ -111,14 +93,10 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     } : {}),
   };
 
-  // Try to write to disk (works locally + on Mini, fails silently on Vercel)
   try {
-    const plans = loadPlans();
-    plans[id] = plan;
-    writeFileSync(PLANS_PATH, JSON.stringify(plans, null, 2));
+    await saveReaderPlan(id, plan);
   } catch {
-    // Read-only filesystem (Vercel production) — use memory fallback
-    memoryFallback.set(id, plan);
+    return errJson("Could not save this plan. Please try again.", 503);
   }
 
   const baseUrl = import.meta.env.SITE || "https://southbaytoday.org";
@@ -129,13 +107,10 @@ export const GET: APIRoute = async ({ url }) => {
   const id = url.searchParams.get("id");
   if (!id) return errJson("Missing id parameter", 400);
 
-  // Check disk first (committed plans from social pipeline)
-  const plans = loadPlans();
-  if (plans[id]) return okJson(plans[id]);
-
-  // Check memory fallback (share button on Vercel)
-  const mem = memoryFallback.get(id);
-  if (mem) return okJson(mem);
-
-  return errJson("Plan not found or expired", 404);
+  try {
+    const plan = await readSharedPlan(id);
+    return plan ? okJson(plan) : errJson("Plan not found", 404);
+  } catch {
+    return errJson("Plan storage is temporarily unavailable", 503);
+  }
 };

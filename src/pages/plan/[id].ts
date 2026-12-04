@@ -13,12 +13,7 @@ export const prerender = false;
 //      list with past-card hiding so an old link from yesterday gracefully
 //      falls off as the day progresses.
 //
-// Chrome: this route is a hand-built HTML string, not an Astro page, so it
-// inlines the site's own tokens.css + chrome.css + home.css (?raw) and emits
-// the same class names as Masthead.tsx / SiteFooter.tsx and the homepage's
-// plan cards (SouthBayTodayView's `.sbt-plan-*`). Masthead, nav, footer, and
-// cards therefore track the rest of the site with no copy to keep in sync.
-// ---------------------------------------------------------------------------
+// Shared plan styles are served as a static stylesheet.
 
 import type { APIRoute } from "astro";
 import { canonicalizeSharedPlan } from "../../lib/south-bay/canonicalizeCard.mjs";
@@ -28,11 +23,7 @@ import { TABS } from "../../lib/south-bay/types";
 import { cleanDisplayCopy, cleanDisplayName } from "../../lib/south-bay/displayText.mjs";
 import { eventPhotoSources } from "../../lib/south-bay/eventStockPhotos.mjs";
 import { sharedPlanMetadata } from "../../lib/south-bay/sharedPlanMetadata";
-import tokensCss from "../../styles/sbt/tokens.css?raw";
-import chromeCss from "../../styles/sbt/chrome.css?raw";
-import homeCss from "../../styles/sbt/home.css?raw";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { publishedPlans, readSharedPlan } from "../../lib/south-bay/sharedPlanStore.server";
 
 const CITY_LABELS: Record<string, string> = Object.fromEntries(CITIES.map((c) => [c.id, c.name]));
 function cityLabel(slug: string | null | undefined): string {
@@ -73,13 +64,6 @@ const TAB_PATHS: Record<string, string> = {
 
 // Map pin (the same stroke icon the plan cards use on / and /city).
 const PIN_SVG = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`;
-
-function loadSharedPlans(): Record<string, any> {
-  try {
-    const path = join(process.cwd(), "src/data/south-bay/shared-plans.json");
-    return JSON.parse(readFileSync(path, "utf-8"));
-  } catch { return {}; }
-}
 
 /** The homepage PlanThumb, server-rendered: warm placeholder that shimmers
  *  while the photo loads, fade-in on load, category emoji if every source
@@ -141,70 +125,39 @@ function buildCardInner(card: any, origin: string, opts: { legacy: boolean; debu
 
 function cardLink(card: any, inner: string): string {
   const cardUrl = card.source === "event" ? (card.url || card.mapsUrl) : (card.mapsUrl || card.url);
-  return cardUrl
+  return typeof cardUrl === "string" && /^https?:\/\//i.test(cardUrl)
     ? `<a class="sbt-plan-link" href="${esc(cardUrl)}" target="_blank" rel="noopener noreferrer">${inner}</a>`
     : `<div class="sbt-plan-link">${inner}</div>`;
 }
 
-// Page-specific styles. Everything else (tokens, masthead, nav, footer,
-// .sb-btn, .sb-chip, .sb-eyebrow) comes from the inlined site stylesheets.
-const PLAN_CSS = `
-*, *::before, *::after { box-sizing: border-box; }
-h1, h2, h3, p { margin: 0; }
-img { display: block; max-width: 100%; }
-:focus-visible { outline: 2px solid rgba(135, 56, 245, 0.75); outline-offset: 2px; }
-.skip-nav { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; z-index: 9999; }
-.skip-nav:focus { position: fixed; top: 8px; left: 8px; width: auto; height: auto; padding: 0.7rem 1.2rem; border-radius: 999px; background: #13072F; color: #fff; font-size: 0.875rem; font-weight: 600; text-decoration: none; }
-
-/* Same 800px content column as the homepage shell. */
-.plan-main { max-width: calc(800px + 2 * var(--sb-gutter)); margin: 0 auto; padding: 30px var(--sb-gutter) 56px; }
-
-.plan-hero { text-align: center; padding: 4px 0 12px; }
-.plan-kicker { color: var(--sb-accent-ink); }
-.plan-title { margin-top: 10px; font-family: var(--sb-serif); font-size: clamp(36px, 6vw, 50px); font-weight: 900; line-height: 1.04; letter-spacing: -0.015em; color: var(--sb-ink); text-wrap: balance; }
-.plan-meta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
-.plan-meta-row .sb-chip { padding: 5px 12px; font-size: 13px; color: var(--sb-ink-2); background: rgba(255, 255, 255, 0.85); }
-.plan-note { margin: 4px 0 2px; text-align: center; font-size: 13px; font-style: italic; color: var(--sb-light); }
-
-/* Cards are the homepage's .sbt-plan-* (home.css). The thumbnail also keeps
-   its category emoji underneath, since there is no React here to swap it in. */
-.plan-main .sbt-plan-thumb .sbt-img { position: absolute; inset: 0; }
-.plan-main .sbt-plan-thumb.is-loading .plan-thumb-emoji { opacity: 0; }
-.plan-cost { display: inline-block; margin-top: 8px; padding: 3px 10px; border: 1px solid var(--sb-line); border-radius: var(--sb-radius-pill); background: var(--sb-surface-warm); font-size: 12px; font-weight: 650; color: var(--sb-ink-2); }
-.plan-debug { margin-top: 10px; padding: 8px 10px; border-left: 3px solid var(--sb-accent); border-radius: 0 var(--sb-radius-xs) var(--sb-radius-xs) 0; background: var(--sb-surface-tint); font-family: var(--sb-mono); font-size: 12px; line-height: 1.45; color: var(--sb-ink-2); }
-
-/* Legacy timeline rows fade out as their stops pass (script below). No
-   entrance animation here: its held end state would pin opacity at 1 and
-   swallow that fade. */
-.plan-main .sbt-plan-orphans { margin-top: 14px; }
-.plan-main .sbt-card { animation: none; transition: opacity 0.25s, transform 0.25s var(--sb-ease), box-shadow 0.25s var(--sb-ease), border-color 0.2s; }
-.sbt-all-done { padding: 28px 16px 4px; text-align: center; font-family: var(--sb-serif); font-size: 19px; font-weight: 800; color: var(--sb-ink); }
-
-.plan-cta { display: flex; justify-content: center; margin-top: 36px; padding-top: 32px; border-top: 1px solid var(--sb-line); }
-.plan-cta .sb-btn { min-height: 48px; padding: 12px 28px; font-size: 13.5px; }
-
-@media (max-width: 640px) {
-  .plan-main { padding: 22px var(--sb-gutter) 44px; }
-  .plan-cta .sb-btn { width: 100%; }
+function unavailablePlan(status: 404 | 503): Response {
+  const missing = status === 404;
+  const title = missing ? "Day plan not found" : "Day plan temporarily unavailable";
+  const message = missing ? "Check the shared link, or browse today’s plan." : "Please try opening this link again in a moment.";
+  return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>${title} — South Bay Today</title><link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/styles/shared-plan.css"></head><body>
+<main class="plan-main"><p class="sb-eyebrow">The South Bay Today</p><h1 class="plan-title">${title}</h1>
+<p>${message}</p><a class="sb-btn" href="/">Today’s plan →</a></main></body></html>`, {
+    status, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
+  });
 }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
-}
-`;
-
 export const GET: APIRoute = async ({ params, url }) => {
   const id = params.id;
-  if (!id) return new Response("Not found", { status: 404 });
+  if (!id) return unavailablePlan(404);
 
   const origin = url.origin;
   const debug = url.searchParams.get("debug") === "1";
 
-  const plans = loadSharedPlans();
-  const plan = canonicalizeSharedPlan(plans[id]);
-  if (!plan) {
-    return Response.redirect(`${origin}/`, 302);
+  let savedPlan;
+  try {
+    savedPlan = await readSharedPlan(id);
+  } catch {
+    return unavailablePlan(503);
   }
+  const plan = canonicalizeSharedPlan(savedPlan);
+  if (!savedPlan || !plan) return unavailablePlan(404);
 
   const canonical = `${origin}/plan/${id}`;
   // The site card, never a Google venue photo: link-preview crawlers re-fetch
@@ -218,7 +171,8 @@ export const GET: APIRoute = async ({ params, url }) => {
 
   const todayPT = new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
   const { title, description, headline, dateLabel, planDate } = sharedPlanMetadata(
-    plans[id], Object.entries(plans).filter(([planId]) => planId !== id).map(([, savedPlan]) => savedPlan),
+    savedPlan, Object.values(publishedPlans).filter((peer) => peer !== savedPlan &&
+      (peer.planDate || peer.createdAt?.slice(0, 10)) === (savedPlan.planDate || savedPlan.createdAt?.slice(0, 10))),
   );
   const planTargetDate = planDate || todayPT;
 
@@ -411,7 +365,7 @@ export const GET: APIRoute = async ({ params, url }) => {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<meta name="theme-color" content="#FFF8F2">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="${esc(canonical)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
@@ -429,12 +383,7 @@ export const GET: APIRoute = async ({ params, url }) => {
 <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-variable-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/playfair-display-variable-latin.woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
-<style>
-${tokensCss}
-${chromeCss}
-${homeCss}
-${PLAN_CSS}
-</style>
+<link rel="stylesheet" href="/styles/shared-plan.css">
 <script>
 function planImgLoad(img){img.className='sbt-img is-ready';img.parentNode.classList.remove('is-loading');}
 function planImgFail(img) {
