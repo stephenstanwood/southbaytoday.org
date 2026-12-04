@@ -23,9 +23,13 @@ const imaxUrl = "https://www.thetech.org/explore/imax-dome-theater/";
 const ticket = "https://tickets.thetech.org/events/01a0f8a9-e4e2-59f2-90c5-8daebe40da6e";
 const title = "Hunger Games: Sunrise on the Reaping";
 const run = { title, link: ticket, date: "November 18, 2026 6:00PM - December 3, 2026 4:30PM" };
-const otherEvent = {
+const memberParty = {
   title: "Mini Member Holiday Party", date: "December 6, 2026 10:00AM",
   link: "https://tickets.thetech.org/events/01a183c5-8cb3-f7bb-f423-48c4449a9667?tg=01a183c5-8cba-f7f0-cf6e-3b66897ee577",
+};
+const publicEvent = {
+  title: "Polar Play Days", date: "December 6, 2026 11:00AM",
+  link: "https://tickets.thetech.org/events/f4a8a127-14ee-4150-ca58-24df1287e87c",
 };
 const sunday = {
   label: "Sunday, November 29", closed: false,
@@ -39,7 +43,7 @@ const schedule = [
 ];
 
 async function scrape({
-  cards = [run, otherEvent], films = [{ title, link: ticket }], days = schedule, refused = null,
+  cards = [run, memberParty, publicEvent], films = [{ title, link: ticket }], days = schedule, refused = null,
   previous = null, date = today,
 } = {}) {
   const requests = [];
@@ -76,7 +80,8 @@ test("the actual Nov 29 listing retains both historical IDs and distinct public 
   assert.equal(health.status, "error");
   assert.match(health.error, /incomplete date coverage/);
   assert.equal(health.liveCount, 3);
-  assert.equal(events.filter(event => event.title === otherEvent.title).length, 1);
+  assert.equal(events.filter(event => event.title === publicEvent.title).length, 1);
+  assert.equal(events.some(event => event.title === memberParty.title), false);
   const shows = fetchPlaywrightEvents({ events, today }).filter(event => event.title === title)
     .map(event => ({ ...event, time: normalizeClockTime(event.time) })).reverse();
   assert.deepEqual(deduplicateEventUrls(shows), shows);
@@ -130,8 +135,8 @@ test("date and ticket mismatches and refused requests never produce a substitute
     { refused: imaxUrl },
   ]) {
     const future = { ...run, date: "November 29, 2026 6:00PM - December 3, 2026 4:30PM" };
-    const result = await scrape({ ...args, cards: [future, otherEvent] });
-    assert.deepEqual(result.events.map(event => event.title), [otherEvent.title]);
+    const result = await scrape({ ...args, cards: [future, memberParty, publicEvent] });
+    assert.deepEqual(result.events.map(event => event.title), [publicEvent.title]);
     assert.equal(result.sourceHealth[0].status, "error");
     if (args.refused) assert.match(result.sourceHealth[0].error, /HTTP 403/);
   }

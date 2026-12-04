@@ -13,6 +13,15 @@ export const EVENT_EDITORIAL_SUPPRESSIONS = Object.freeze([
     source: "https://events.stanford.edu/event/f1rst-friday-3",
   }),
   Object.freeze({
+    date: "2026-12-06",
+    title: /^Mini Member Holiday Party$/i,
+    venue: /^The Tech Interactive$/i,
+    matches: event => event.source === "The Tech Interactive"
+      && /^https:\/\/tickets\.thetech\.org\/events\/01a183c5-8cb3-f7bb-f423-48c4449a9667(?:[/?#]|$)/.test(event.url || ""),
+    reason: "The Tech Interactive's ticket page requires a membership for the whole event.",
+    source: "https://tickets.thetech.org/events/01a183c5-8cb3-f7bb-f423-48c4449a9667?tg=01a183c5-8cba-f7f0-cf6e-3b66897ee577",
+  }),
+  Object.freeze({
     date: "2027-04-22",
     title: /^Spring Tour Preview Party$/i,
     venue: /^Gamble Garden$/i,
