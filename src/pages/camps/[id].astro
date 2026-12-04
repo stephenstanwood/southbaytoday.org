@@ -1,25 +1,16 @@
 ---
 import "../../styles/sbt/camps.css";
-// One page per camp program in the sourced camp directory (Camp Finder). Every
-// fact shows the camp page it came from and the day it was checked; the
-// primary action is the camp's own page. Pure Astro, no island.
 import CalendarShell from "../../layouts/CalendarShell.astro";
 import CampRows from "../../components/south-bay/camps/CampRows.astro";
 import CampSource from "../../components/south-bay/camps/CampSource.astro";
 import CampFeedback from "../../components/south-bay/camps/CampFeedback.astro";
-import {
-  CAMPS,
-  LATEST_SEASON,
-  addressLines,
-  cityHref,
-  operatorHref,
-  pricePer,
-  programLine,
-  sourceFor,
-  topicHref,
-  type Program,
-} from "../../lib/south-bay/campFinder";
-import { TOPIC_ART, TOPIC_COLOR, TOPIC_LABELS, artTopic, formatAges, formatCents, formatRange, fullDate } from "../../lib/south-bay/campFormat";
+import CampPricing from "../../components/south-bay/camps/CampPricing.astro";
+import { CAMPS, CITY_GROUPS, LATEST_SEASON, addressLines, cityHref, operatorHref, programLine, sourceFor, topicHref, type Program } from "../../lib/south-bay/campFinder";
+import { TOPIC_ART, TOPIC_COLOR, TOPIC_LABELS, artTopic, formatAges, formatRange, fullDate, sessionLength } from "../../lib/south-bay/campFormat";
+import { CAMPS_OG_IMAGE, CAMPS_ORIGIN, CAMP_TERM_LABELS, campProgramJsonLd, isSummerCamp } from "../../lib/south-bay/campPages";
+import { campRegistration, registrationReminder, similarCamps, sourceFormat } from "../../lib/south-bay/campDetail";
+import { todayPT } from "../../lib/south-bay/useTodayPT";
+import "../../styles/sbt/camps-pages.css";
 
 export function getStaticPaths() {
   return CAMPS.programs.map((program) => ({ params: { id: program.id }, props: { program } }));
@@ -27,49 +18,58 @@ export function getStaticPaths() {
 
 const { program: p } = Astro.props as { program: Program };
 const latest = p.season === LATEST_SEASON;
-const posted = latest && p.sessions.length > 0 && p.price;
+const summer = isSummerCamp(p);
+const today = todayPT();
 const ages = p.ages ? formatAges([p.ages.min, p.ages.max], p.ages.unit === "grades") : null;
-const per = pricePer(p);
-const places = addressLines(p);
+const places = [...new Set(addressLines(p).filter(Boolean))];
 const opHref = operatorHref(p.operatorSlug);
 const kind = p.kind === "overnight" ? "Overnight camp" : "Day camp";
-const aidSource = sourceFor(p, "financialAid");
-const pdfLink = /\.pdf($|[?#])/i.test(p.url);
 const art = artTopic(p.name, p.topics) ?? "general";
-
-const sameOperatorHere = CAMPS.programs
-  .filter((o) => o.id !== p.id && o.operatorSlug === p.operatorSlug && o.citySlug === p.citySlug)
-  .sort((a, b) => Number(b.season === LATEST_SEASON) - Number(a.season === LATEST_SEASON) || a.name.localeCompare(b.name));
-const MORE = 10;
-const operatorTotal = CAMPS.programs.filter((o) => o.operatorSlug === p.operatorSlug).length;
-const cityTotal = CAMPS.programs.filter((o) => o.citySlug === p.citySlug).length;
-
-const title = `${p.name}, ${p.city} summer camp — South Bay Today`;
-const description = `${p.operator} in ${p.city}: ${programLine(p)}. Every detail links to the camp's own page.`;
-
-const crumbs = [
-  { name: "Summer camps", url: "https://southbaytoday.org/camps" },
-  { name: p.city, url: `https://southbaytoday.org${cityHref(p.citySlug)}` },
-  { name: p.name, url: `https://southbaytoday.org/camps/${p.id}` },
+const aidSource = sourceFor(p, "financialAid");
+const format = sourceFormat(p.url);
+const sourceLabel = format === "PDF" ? "Open the camp’s PDF"
+  : format === "flipbook" ? "Open the camp’s flipbook brochure" : "Go to the camp’s page";
+const direct = campRegistration(p);
+const campUrl = CAMPS_ORIGIN + "/camps/" + p.id;
+const registration = p.registration;
+const reminder = registration?.opens && registration.opens >= today
+  ? registrationReminder(p, registration.opens, direct?.href ?? p.url)
+  : null;
+const city = CITY_GROUPS.find((c) => c.slug === p.citySlug);
+const seasonalCity = (city?.programs ?? []).filter((camp) => isSummerCamp(camp) === summer);
+const cityPath = summer ? cityHref(p.citySlug) : `/camps?term=breaks&city=${p.citySlug}`;
+const sameOperatorHere = seasonalCity.filter((camp) => camp.id !== p.id && camp.operatorSlug === p.operatorSlug);
+const nearby = similarCamps(p);
+const MORE = 8;
+const variant = [...new Set([p.venue, p.variant].filter((value) => value && !p.name.toLowerCase().includes(value.toLowerCase())))].join(" · ");
+const term = CAMP_TERM_LABELS[p.term ?? "summer"];
+const yearInSessions = p.sessions.some((s) => s.start.slice(0, 4) !== String(p.season) || s.end.slice(0, 4) !== String(p.season));
+const lengths = p.sessions.map((s) => sessionLength(s.start, s.end));
+const standardWeek = lengths.some((length) => /^[5-7] days$/.test(length));
+const compactHours = (part: string) => part.toLowerCase().replace(/[\s.]/g, "").replace(/[-–—]/g, "");
+const hourFields = [
+  { field: "name", labels: [p.name, p.variant ?? ""] },
+  { field: "price", labels: p.price?.rates.map((rate) => rate.label) ?? [] },
 ];
-const breadcrumbJsonLd = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: c.url })),
-});
+const hourSources = hourFields.filter(({ labels }) =>
+  p.hours?.some((hour) => labels.some((label) => compactHours(label).includes(compactHours(hour)))))
+  .map(({ field }) => sourceFor(p, field))
+  .filter((source, index, sources) => source && sources.findIndex((other) => other?.url === source.url) === index);
+const title = `${p.name}, ${p.city} ${summer ? "summer camp" : "school-break camp"} — South Bay Today`;
+const description = `${p.operator} in ${p.city}. ${programLine(p)}. See the camp’s own pages for registration details.`;
+const jsonLd = campProgramJsonLd(p, cityPath, description, direct?.href === p.url ? direct.href : undefined);
 ---
 
-<CalendarShell title={title} description={description} activeTab="camps">
-  <Fragment slot="head">
-    <script type="application/ld+json" set:html={breadcrumbJsonLd} />
-  </Fragment>
+<CalendarShell title={title} description={description} ogImage={CAMPS_OG_IMAGE} activeTab="camps">
+  <script slot="head" type="application/ld+json" set:html={jsonLd} />
 
-  <article class="camps-page">
+  <article class="camps-page" data-camp-detail={p.id}>
     <nav class="camps-crumbs" aria-label="Breadcrumb">
       <a href="/camps">Summer camps</a>
       <span aria-hidden="true">/</span>
-      <a href={cityHref(p.citySlug)}>{p.city}</a>
+      <a href={cityPath}>{p.city}</a>
     </nav>
+    <a href="/camps" class="camps-return" data-camp-return hidden><span aria-hidden="true">←</span> Back to your search</a>
 
     <header class="camps-page-head" data-color={TOPIC_COLOR[art] ?? "violet"}>
       <div>
@@ -77,6 +77,7 @@ const breadcrumbJsonLd = JSON.stringify({
         <p class="camps-page-sub">
           {opHref ? <a href={opHref}>{p.operator}</a> : p.operator}
           {" · "}{kind} in {p.city}
+          {variant && <span class="camps-program-variant">{variant}</span>}
         </p>
       </div>
       <span class="camps-page-art" aria-hidden="true">
@@ -84,8 +85,9 @@ const breadcrumbJsonLd = JSON.stringify({
       </span>
     </header>
 
-    {(p.topics.length > 0 || p.financialAid === "yes") && (
-      <ul class="camps-badges" aria-label="Interests">
+    {(p.topics.length > 0 || p.financialAid === "yes" || !summer) && (
+      <ul class="camps-badges" aria-label="Interests and camp details">
+        {!summer && <li class="camps-type camps-term-badge">{term}</li>}
         {p.topics.map((t) => (
           <li><a class="camps-type" data-type={t} data-color={TOPIC_COLOR[t] ?? "violet"} href={topicHref(t)}>{TOPIC_LABELS[t] ?? t}</a></li>
         ))}
@@ -95,68 +97,90 @@ const breadcrumbJsonLd = JSON.stringify({
 
     {!latest && (
       <p class="camps-note">
-        These are {p.name}'s {p.season} dates and prices. The camp hasn't posted {LATEST_SEASON} details yet, so check
-        its page for next summer.
-      </p>
-    )}
-    {latest && !posted && (
-      <p class="camps-note">
-        {p.operator} hasn't posted all of its {LATEST_SEASON} dates and prices for this camp yet. They'll show here
-        once it does.
+        This listing has {p.season} details. Check the camp’s page for {LATEST_SEASON} dates and prices.
       </p>
     )}
 
     <div class="camps-cta-row">
-      <a class="sb-btn sb-btn--primary" href={p.url} target="_blank" rel="noopener" data-analytics-event="Camp page click">
-        {pdfLink ? "Open the camp's PDF" : "Go to the camp's page"} <span aria-hidden="true">↗</span>
+      <a class="sb-btn sb-btn--primary" href={p.url} target="_blank" rel="noopener" data-analytics-source="listing">
+        {sourceLabel} <span aria-hidden="true">↗</span>
       </a>
-      <p>Register and confirm details there.</p>
+      {direct && direct.href !== p.url && (
+        <a class="sb-btn sb-btn--quiet" href={direct.href} target="_blank" rel="noopener" data-analytics-source="registration">
+          {direct.label} <span aria-hidden="true">↗</span>
+        </a>
+      )}
+      <button type="button" class="sb-btn sb-btn--quiet" data-camp-share={campUrl} hidden>Share this camp</button>
+      <span class="camps-share-status" data-camp-share-status role="status"></span>
+      <input class="camps-share-input" type="url" aria-label="Link to this camp" value={campUrl} data-camp-share-link readonly hidden />
     </div>
 
     <dl class="camps-detail">
       <div>
-        <dt>Ages</dt>
+        <dt>Age or grade</dt>
         <dd>
-          {ages ? ages.replace(/^Ages? /, "") : "Not stated on the camp's pages"}
+          {ages ?? "Not stated on the camp’s pages"}
           {ages && <><br /><CampSource source={sourceFor(p, "ages")} /></>}
         </dd>
       </div>
       <div>
         <dt>{latest ? "Dates" : `${p.season} dates`}</dt>
         <dd>
-          {p.sessions.length === 0 && "Not posted yet"}
-          {p.sessions.length === 1 && `${formatRange(p.sessions[0].start, p.sessions[0].end)}, ${p.season}`}
-          {p.sessions.length > 1 && (
+          {p.sessions.length === 0 ? "Not posted yet" : (
             <>
-              {p.sessions.length} sessions in {p.season}
+              <span>{p.sessions.length} {p.sessions.length === 1 ? "session" : "sessions"}{!yearInSessions && ` in ${p.season}`}</span>
               <ul class="camps-sessions">
-                {p.sessions.map((s) => <li>{formatRange(s.start, s.end)}</li>)}
+                {p.sessions.map((s, index) => {
+                  const length = lengths[index];
+                  const short = standardWeek && (s.term ?? p.term ?? "summer") === "summer" && /^[234] days$/.test(length);
+                  const past = s.end < today;
+                  const differentTerm = s.term && s.term !== p.term ? CAMP_TERM_LABELS[s.term] : null;
+                  return (
+                    <li class:list={[{ "is-past": past }]} data-camp-session-end={s.end}>
+                      <span>{yearInSessions
+                        ? s.start === s.end ? fullDate(s.start) : `${fullDate(s.start)} – ${fullDate(s.end)}`
+                        : formatRange(s.start, s.end)}</span>
+                      <span class="camps-session-meta">
+                        {[length, short ? "short week" : null, differentTerm].filter(Boolean).join(" · ")}
+                        <span data-camp-session-past hidden={!past}> · Past</span>
+                      </span>
+                    </li>
+                  );
+                })}
               </ul>
+              <CampSource source={sourceFor(p, "dates")} />
             </>
           )}
-          {p.sessions.length > 0 && <><br /><CampSource source={sourceFor(p, "dates")} /></>}
         </dd>
       </div>
+      {p.hours?.length ? (
+        <div>
+          <dt>Hours</dt>
+          <dd>
+            {p.hours.join(" · ")}
+            {hourSources.map((source) => <><br /><CampSource source={source} /></>)}
+          </dd>
+        </div>
+      ) : null}
       <div>
         <dt>{latest ? "Price" : `${p.season} price`}</dt>
-        <dd>
-          {p.price ? (
-            <>
-              <ul>
-                {p.price.rates.map((r) => <li><strong>{formatCents(r.cents)}</strong> {r.label}</li>)}
-              </ul>
-              Per {per}
-              <br /><CampSource source={sourceFor(p, "price")} />
-            </>
-          ) : "Not posted yet"}
-        </dd>
+        <dd>{p.price?.rates.length ? <CampPricing program={p} today={today} /> : "Not posted yet"}</dd>
       </div>
       <div>
         <dt>Registration</dt>
         <dd>
-          {p.registration?.opens && <>Opens {fullDate(p.registration.opens)}<br /></>}
-          {p.registration?.deadline && <>Deadline {fullDate(p.registration.deadline)}<br /></>}
-          {p.registration ? <CampSource source={sourceFor(p, "registration")} /> : "Dates not posted; the camp's page has how to sign up"}
+          {registration?.opens && <>{registration.opens >= today ? "Opens" : "Opened"} {fullDate(registration.opens)}<br /></>}
+          {registration?.deadline && <>Deadline {fullDate(registration.deadline)}<br /></>}
+          {registration?.opens || registration?.deadline
+            ? <CampSource source={sourceFor(p, "registration")} />
+            : "Check the camp’s page for dates and sign-up instructions."}
+          {reminder && (
+            <div class="camps-reminder" data-camp-reminder={registration?.opens}>
+              <span>Add a registration reminder</span>
+              <a href={reminder.google} target="_blank" rel="noopener">Google Calendar <span aria-hidden="true">↗</span></a>
+              <a href={reminder.ics} download={`${p.id}-registration.ics`}>Download .ics</a>
+            </div>
+          )}
         </dd>
       </div>
       <div>
@@ -166,14 +190,27 @@ const breadcrumbJsonLd = JSON.stringify({
             <>Yes{aidSource && <>, <a href={aidSource.url} target="_blank" rel="noopener nofollow">see how to apply</a></>}<br /><CampSource source={aidSource} /></>
           )}
           {p.financialAid === "no" && <>No<br /><CampSource source={aidSource} /></>}
-          {p.financialAid === "not stated" && "Not mentioned on the camp's pages"}
+          {p.financialAid === "not stated" && "Not mentioned on the camp’s pages"}
         </dd>
       </div>
       {places.length > 0 && (
         <div>
           <dt>Where</dt>
           <dd>
-            <ul>{places.map((line) => <li>{line}</li>)}</ul>
+            <ul class="camps-places">
+              {places.map((line) => {
+                const query = encodeURIComponent(line);
+                return (
+                  <li>
+                    <span>{line}</span>
+                    <span class="camps-place-links">
+                      <a href={`https://www.google.com/maps/search/?api=1&query=${query}`} target="_blank" rel="noopener" aria-label={`Google Maps for ${line}`}>Google Maps <span aria-hidden="true">↗</span></a>
+                      <a href={`https://maps.apple.com/search?query=${query}`} target="_blank" rel="noopener" aria-label={`Apple Maps for ${line}`}>Apple Maps <span aria-hidden="true">↗</span></a>
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
             <CampSource source={sourceFor(p, "address")} />
           </dd>
         </div>
@@ -181,40 +218,91 @@ const breadcrumbJsonLd = JSON.stringify({
     </dl>
 
     <p class="camps-checked">
-      Everything above comes from {p.operator}'s own pages{p.checked ? `, checked ${fullDate(p.checked)}` : ""}. Spot
-      something out of date? <CampFeedback subject={`Camp listing: ${p.name} (${p.city})`} />.
+      Details from {p.operator}{p.checked ? `, checked ${fullDate(p.checked)}` : ""}. Spot something out of date?
+      <CampFeedback camp={p} />.
     </p>
 
     {sameOperatorHere.length > 0 && (
       <section class="camps-group" aria-labelledby="camps-more-op">
         <h2 id="camps-more-op">More from {p.operator} in {p.city}</h2>
-        <p class="camps-group-meta">
-          {sameOperatorHere.length > MORE ? `${MORE} of ${sameOperatorHere.length} here. ` : ""}
-          {opHref && <a href={opHref}>See all {operatorTotal} of its programs</a>}
-        </p>
         <CampRows programs={sameOperatorHere.slice(0, MORE)} />
+        {opHref && <p class="camps-page-more"><a href={opHref}>Browse {p.operator} camps <span aria-hidden="true">→</span></a></p>}
       </section>
     )}
 
     <section class="camps-group" aria-labelledby="camps-more-city">
-      <h2 id="camps-more-city">More camps in {p.city}</h2>
-      <p class="camps-group-meta">
-        <a href={cityHref(p.citySlug)}>See all {cityTotal} programs in {p.city}</a>, or
-        <a href="/camps"> search every camp by age and week</a>.
+      <h2 id="camps-more-city">{nearby.length > 0 ? "Similar camps nearby" : `More camps in ${p.city}`}</h2>
+      {nearby.length > 0 && <CampRows programs={nearby} showOperator />}
+      <p class="camps-page-more">
+        <a href={cityPath}>See {seasonalCity.length > 1 ? `all ${seasonalCity.length} ` : ""}{summer ? "summer" : "school-break"} camps in {p.city} <span aria-hidden="true">→</span></a>
       </p>
     </section>
   </article>
 </CalendarShell>
 
 <script>
-  // Clicks out to the camp's own page are Camp Finder's measure of use
-  // (Vercel Web Analytics custom event, like the event pages' source links).
   import { track } from "@vercel/analytics";
+  import { todayPT } from "../../lib/south-bay/useTodayPT";
 
-  document.querySelectorAll<HTMLElement>("[data-analytics-event]").forEach((element) => {
-    element.addEventListener("click", () => {
-      const eventName = element.dataset.analyticsEvent;
-      if (eventName) track(eventName, { camp: location.pathname.replace(/^\/camps\//, "") });
-    });
-  });
+  const detail = document.querySelector<HTMLElement>("[data-camp-detail]");
+  if (detail) {
+    const camp = detail.dataset.campDetail ?? "";
+    for (const link of detail.querySelectorAll<HTMLAnchorElement>("[data-analytics-source]")) {
+      link.addEventListener("click", () => track("Camp page click", { camp, source: link.dataset.analyticsSource ?? "listing" }));
+    }
+
+    const back = detail.querySelector<HTMLAnchorElement>("[data-camp-return]");
+    try {
+      const last = sessionStorage.getItem("sbt:camps:last-search");
+      if (last && back) {
+        const url = new URL(last, location.origin);
+        if (url.origin === location.origin && /^\/camps\/?$/.test(url.pathname) && url.search) {
+          back.href = url.pathname + url.search + url.hash;
+          back.hidden = false;
+        }
+      }
+    } catch {
+      // The breadcrumb still works if storage is blocked.
+    }
+
+    const share = detail.querySelector<HTMLButtonElement>("[data-camp-share]");
+    const status = detail.querySelector<HTMLElement>("[data-camp-share-status]");
+    const manual = detail.querySelector<HTMLInputElement>("[data-camp-share-link]");
+    if (share && status && manual) {
+      const nativeShare = typeof navigator.share === "function";
+      share.hidden = false;
+      share.textContent = nativeShare ? "Share this camp" : "Copy camp link";
+      share.addEventListener("click", async () => {
+        const url = share.dataset.campShare ?? "";
+        if (nativeShare) {
+          try {
+            await navigator.share({ url, title: detail.querySelector("h1")?.textContent ?? undefined });
+            return;
+          } catch (error) {
+            if (error instanceof DOMException && error.name === "AbortError") return;
+          }
+        }
+        try {
+          await navigator.clipboard.writeText(url);
+          status.textContent = "Link copied";
+          manual.hidden = true;
+        } catch {
+          manual.hidden = false;
+          manual.focus();
+          manual.select();
+          status.textContent = "Copy the selected link";
+        }
+      });
+    }
+
+    const today = todayPT();
+    for (const session of detail.querySelectorAll<HTMLElement>("[data-camp-session-end]")) {
+      const past = !!session.dataset.campSessionEnd && session.dataset.campSessionEnd < today;
+      session.classList.toggle("is-past", past);
+      const label = session.querySelector<HTMLElement>("[data-camp-session-past]");
+      if (label) label.hidden = !past;
+    }
+    const reminder = detail.querySelector<HTMLElement>("[data-camp-reminder]");
+    if (reminder?.dataset.campReminder && reminder.dataset.campReminder < today) reminder.hidden = true;
+  }
 </script>

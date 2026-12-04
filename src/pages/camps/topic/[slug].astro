@@ -1,21 +1,11 @@
 ---
 import "../../../styles/sbt/camps.css";
-// "STEM camps in Santa Clara County": every sourced program with one interest,
-// grouped by city.
 import CalendarShell from "../../../layouts/CalendarShell.astro";
-import CampRows from "../../../components/south-bay/camps/CampRows.astro";
-import {
-  CAMPS,
-  LATEST_SEASON,
-  TOPIC_PAGES,
-  cityHref,
-  postedSentence,
-  groupByCity,
-  type Group,
-} from "../../../lib/south-bay/campFinder";
-import { TOPIC_ART, TOPIC_COLOR } from "../../../lib/south-bay/campFormat";
+import CampBrowseHead from "../../../components/south-bay/camps/CampBrowseHead.astro";
+import CampBrowse from "../../../components/south-bay/camps/CampBrowse.astro";
+import { CAMPS, LATEST_SEASON, TOPIC_PAGES, groupByCity, type Group } from "../../../lib/south-bay/campFinder";
+import { CAMPS_OG_IMAGE, campListJsonLd, isSummerCamp } from "../../../lib/south-bay/campPages";
 
-// How each interest reads as a page title.
 const HEADINGS: Record<string, string> = {
   stem: "STEM camps",
   sports: "Sports camps",
@@ -38,54 +28,38 @@ export function getStaticPaths() {
 }
 
 const { topic } = Astro.props as { topic: Group };
+const summer = topic.programs.filter(isSummerCamp);
+const isSummer = summer.length > 0;
+const programs = isSummer ? summer : topic.programs;
 const heading = `${HEADINGS[topic.slug] ?? `${topic.name} camps`} in ${CAMPS.regionName}`;
-const groups = groupByCity(topic.programs);
+const groups = groupByCity(programs);
 const otherTopics = TOPIC_PAGES.filter((t) => t.slug !== topic.slug);
-
+const path = `/camps/topic/${topic.slug}`;
+const filterHref = `/camps?topic=${topic.slug}${isSummer ? "" : "&term=breaks"}`;
+const breaksHref = isSummer && topic.programs.length > summer.length ? `${filterHref}&term=breaks` : null;
+const summary = `${programs.length} ${isSummer ? "summer" : "school-break"} ${programs.length === 1 ? "program" : "programs"} in ${groups.length} ${groups.length === 1 ? "city" : "cities"}`;
 const title = `${heading} (${LATEST_SEASON}) — South Bay Today`;
-const description =
-  `${topic.programs.length} ${(HEADINGS[topic.slug] ?? `${topic.name} camps`).toLowerCase().replace(/^stem/, "STEM")} ` +
-  `across ${CAMPS.regionName}, with ages, dates, prices and financial aid from each camp's own pages.`;
+const description = `${heading}. ${summary}, with ages, dates, prices and links to each camp’s own page.`;
+const jsonLd = campListJsonLd(heading, path, groups.flatMap((group) => group.programs));
 ---
 
-<CalendarShell title={title} description={description} activeTab="camps">
+<CalendarShell title={title} description={description} ogImage={CAMPS_OG_IMAGE} activeTab="camps">
+  <script slot="head" type="application/ld+json" set:html={jsonLd} />
   <div class="camps-page">
     <nav class="camps-crumbs" aria-label="Breadcrumb">
       <a href="/camps">Summer camps</a>
       <span aria-hidden="true">/</span>
-      <span>{topic.name}</span>
+      <span aria-current="page">{topic.name}</span>
     </nav>
 
-    <header class="camps-page-head" data-color={TOPIC_COLOR[topic.slug] ?? "violet"}>
-      <div>
-        <h1>{heading}</h1>
-        <p class="camps-page-sub">
-          {topic.programs.length} programs in {groups.length} {groups.length === 1 ? "city" : "cities"}, each taken from
-          the camp's own pages.
-          {postedSentence(topic.programs)}
-        </p>
-      </div>
-      <span class="camps-page-art" aria-hidden="true">
-        <img src={TOPIC_ART(topic.slug)} alt="" width="480" height="480" decoding="async" />
-      </span>
-    </header>
+    <CampBrowseHead heading={heading} summary={summary} programs={programs} topic={topic.slug} />
+    <div class="camps-browse-links">
+      <a href={filterHref} class="sb-btn sb-btn--quiet">Open in Camp Finder <span aria-hidden="true">→</span></a>
+      {breaksHref && <a href={breaksHref}>School-break camps <span aria-hidden="true">→</span></a>}
+    </div>
+    <CampBrowse groups={groups} groupType="city" showOperator />
 
-    <ul class="camps-jump" aria-label="Narrow these camps">
-      <li><a href={`/camps?topic=${topic.slug}`}>Filter by age or week</a></li>
-      {groups.map((g) => (
-        <li><a href={`#city-${g.slug}`}>{g.name}</a></li>
-      ))}
-    </ul>
-
-    {groups.map((g) => (
-      <section class="camps-group" id={`city-${g.slug}`} aria-label={g.name}>
-        <h2><a href={cityHref(g.slug)}>{g.name}</a></h2>
-        <p class="camps-group-meta">{g.programs.length} program{g.programs.length === 1 ? "" : "s"}</p>
-        <CampRows programs={g.programs} showOperator />
-      </section>
-    ))}
-
-    <nav class="camps-group" aria-label="Other interests">
+    <nav class="camps-group camps-page-footer-nav" aria-label="Other interests">
       <h2>Other interests</h2>
       <ul class="camps-jump">
         {otherTopics.map((t) => <li><a href={`/camps/topic/${t.slug}`}>{t.name}</a></li>)}

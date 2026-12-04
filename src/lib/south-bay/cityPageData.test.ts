@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-import { CAMPS } from "./campFinder";
+import { CAMPS, LATEST_SEASON } from "./campFinder";
+import { TOPIC_LABELS } from "./campFormat";
 import { campsForCity } from "./cityCamps";
 import {
   getCityPageData,
@@ -70,10 +71,22 @@ test("open-now candidates reject unverified cities and venues that require an ap
   assert.deepEqual(selectOpenNowCandidates({ "santa-clara": addresses }, "santa-clara").map((p) => p.id), ["public"]);
 });
 
-test("camps pointer: the city's sourced programs and the page that lists them", () => {
-  const sunnyvale = CAMPS.programs.filter((p) => p.citySlug === "sunnyvale").length;
-  assert.ok(sunnyvale > 0);
-  assert.deepEqual(campsForCity("sunnyvale"), { count: sunnyvale, href: "/camps/city/sunnyvale" });
+test("camps pointer counts summer programs and promotes interests with current dates", () => {
+  const summer = CAMPS.programs.filter((p) =>
+    p.term === "summer" && (p.citySlug === "sunnyvale" || p.cities?.includes("sunnyvale")));
+  const posted = summer.filter((p) => p.season === LATEST_SEASON && p.sessions.length > 0);
+  const validTopics = new Set(posted.flatMap((p) => p.topics.map((topic) => TOPIC_LABELS[topic])));
+  const pointer = campsForCity("sunnyvale");
+  assert.ok(pointer);
+  assert.ok(summer.length > 0);
+  assert.equal(pointer.count, summer.length);
+  assert.equal(pointer.posted, posted.length);
+  assert.equal(pointer.season, LATEST_SEASON);
+  assert.equal(pointer.href, "/camps/city/sunnyvale");
+  assert.equal(pointer.summer, true);
+  assert.equal(pointer.topics.length, Math.min(3, validTopics.size));
+  assert.ok(pointer.topics.every((topic) => validTopics.has(topic)));
+  assert.deepEqual(getCityPageData("sunnyvale", "Sunnyvale").camps, pointer);
   assert.equal(campsForCity("no-such-city"), null);
 });
 

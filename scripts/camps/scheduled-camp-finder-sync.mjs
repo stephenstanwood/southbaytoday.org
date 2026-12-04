@@ -10,8 +10,7 @@
 // shared repo lock like every other publishing job, and it is a no-op when
 // the records haven't changed.
 //
-// It touches nothing on the site but src/data/south-bay/camp-finder.json and
-// camp-finder-index.json.
+// The separate map point cache only contains Census street matches.
 
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
@@ -29,7 +28,7 @@ const lockScript = process.env.SBT_REPO_LOCK_SCRIPT
   || join(homedir(), ".claude", "scheduled-tasks", "lib", "repo-lock.sh");
 const DATA_REPO = "https://github.com/stephenstanwood/camp-finder-data.git";
 const DATA_DIR = process.env.CAMP_FINDER_DATA || join(homedir(), "Projects", "camp-finder-data");
-const FILES = ["src/data/south-bay/camp-finder.json", "src/data/south-bay/camp-finder-index.json"];
+const FILES = ["src/data/south-bay/camp-finder.json", "src/data/south-bay/camp-finder-index.json", "src/data/south-bay/camp-map-points.json"];
 const repoRoot = DEFAULT_REPO_ROOT;
 
 const log = (message) => console.log(`${PREFIX} ${new Date().toISOString()} ${message}`);
@@ -77,6 +76,14 @@ function publish() {
   process.stderr.write(sync.stderr);
   if (sync.status !== 0) throw new Error(`sync refused or failed (exit ${sync.status}); the published files are unchanged`);
 
+  // A map-service outage must not delay a newly published date or tuition.
+  try {
+    const geocode = run("python3", ["scripts/camps/geocode.py"]);
+    log(geocode.stdout.trim());
+  } catch (error) {
+    log(`map refresh deferred to the next sync: ${error.message}`);
+  }
+
   const changed = run("git", ["status", "--porcelain", "--", ...FILES]).stdout.trim();
   if (!changed) {
     log("camp data unchanged; nothing to publish");
@@ -84,8 +91,8 @@ function publish() {
   }
 
   const index = JSON.parse(readFileSync(join(repoRoot, FILES[1]), "utf8"));
-  const posted = index.programs.filter((p) => p.season === index.latestSeason && p.sessions?.length && p.price).length;
-  const message = `camps: Camp Finder data, ${index.programs.length} programs (${posted} with ${index.latestSeason} dates and prices)`;
+  const posted = index.programs.filter((p) => p.season === index.latestSeason && p.sessions?.length).length;
+  const message = `camps: Camp Finder data, ${index.programs.length} programs (${posted} with ${index.latestSeason} dates)`;
   run("git", ["add", "--", ...FILES]);
   // --only keeps anything else staged in the shared checkout out of this commit.
   run("git", ["commit", "--only", "--quiet", "-m", message, "--", ...FILES]);

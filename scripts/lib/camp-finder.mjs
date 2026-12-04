@@ -15,6 +15,10 @@
 // but nothing is invented: a field the camp hasn't posted stays empty and the
 // pages say so.
 
+import { rateKind, summarizePrice } from "../../src/lib/south-bay/campPricing.mjs";
+import { formatCampSessions } from "../../src/lib/south-bay/campSchedule.mjs";
+import { campSchedule, recognizedTerm, termFromCalendar } from "./camp-metadata.mjs";
+
 export const TOPIC_LABELS = {
   stem: "STEM",
   sports: "Sports",
@@ -36,8 +40,9 @@ export const TOPIC_LABELS = {
 const KEEP_UPPER = new Set([
   "STEM", "STEAM", "AI", "ICC", "YMCA", "USA", "US", "NASA", "LEGO", "DIY",
   "3D", "VR", "AR", "ESL", "TK", "CIT", "LIT", "JCC", "SJ", "MV", "PE", "II", "III",
+  "CMT", "SCUSD", "SASC", "LGS", "JLS",
 ]);
-const KEEP_LOWER = new Set(["a", "an", "and", "at", "by", "for", "in", "of", "on", "or", "the", "to", "with", "vs"]);
+const KEEP_LOWER = new Set(["a", "an", "and", "at", "by", "de", "del", "for", "in", "of", "on", "or", "the", "to", "with", "vs"]);
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -104,40 +109,49 @@ export function rateLabel(label) {
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const DAY_MS = 86_400_000;
 
-function days(start, end) {
-  return Math.round((Date.parse(`${end}T00:00:00Z`) - Date.parse(`${start}T00:00:00Z`)) / DAY_MS) + 1;
+function validDate(value) {
+  if (typeof value !== "string" || !ISO_DATE.test(value)) return false;
+  const parsed = new Date(value);
+  return !Number.isNaN(parsed.valueOf()) && parsed.toISOString().slice(0, 10) === value;
 }
 
 function normalizeAddress(address) {
   if (!address || typeof address !== "object") return null;
+  const location = (a) => {
+    const city = canonicalCity(a?.city);
+    if (!city) return null;
+    return {
+      street: String(a.street ?? "").trim(),
+      city: city.name,
+      state: String(a.state ?? "CA").trim(),
+      zip: String(a.zip ?? "").trim(),
+    };
+  };
   if (Array.isArray(address.locations)) {
-    const locations = address.locations
-      .filter((l) => l && typeof l === "object" && l.city)
-      .map((l) => ({ street: l.street ?? "", city: l.city, state: l.state ?? "CA", zip: l.zip ?? "" }));
+    const locations = address.locations.map(location).filter(Boolean);
     return locations.length ? { multiple: locations } : null;
   }
-  if (!address.city) return null;
-  return { street: address.street ?? "", city: address.city, state: address.state ?? "CA", zip: address.zip ?? "" };
+  return location(address);
 }
 
-function addressCity(address) {
-  if (!address) return null;
-  return address.multiple ? address.multiple[0].city : address.city;
+function addressLocations(address) {
+  return address ? (address.multiple ?? [address]) : [];
 }
 
 function normalizeAges(ages) {
   if (!ages || typeof ages !== "object") return null;
+  if (ages.min == null || ages.max == null || ages.min === "" || ages.max === "") return null;
   const min = Number(ages.min);
   const max = Number(ages.max);
   if (!Number.isFinite(min) || !Number.isFinite(max) || min > max) return null;
   return { min, max, unit: ages.unit === "grades" ? "grades" : "years" };
 }
 
-function normalizeSessions(dates) {
+function normalizeSessions(dates, term, name) {
   if (!Array.isArray(dates)) return [];
   return dates
-    .filter((d) => d && ISO_DATE.test(d.start) && ISO_DATE.test(d.end) && d.start <= d.end)
-    .map((d) => ({ start: d.start, end: d.end }))
+    .filter((d) => d && validDate(d.start) && validDate(d.end) && d.start <= d.end)
+    .map((d) => ({ start: d.start, end: d.end, term: recognizedTerm(d.term) ?? term ?? termFromCalendar(name, d.start, d.end) }))
     .sort((a, b) => a.start.localeCompare(b.start) || a.end.localeCompare(b.end));
 }
 
@@ -145,20 +159,47 @@ function normalizePrice(price) {
   if (!price || typeof price !== "object" || !price.rates || typeof price.rates !== "object") return null;
   const rates = Object.entries(price.rates)
     .filter(([, cents]) => Number.isInteger(cents) && cents >= 0) // a provider-published $0 rate is a price: "Free"
-    .map(([label, cents]) => ({ label: rateLabel(label), cents }));
+    .map(([rawLabel, cents]) => {
+      const label = rateLabel(rawLabel);
+      const kind = rateKind(label);
+      return { label, cents, ...(kind && { kind }) };
+    });
   if (!rates.length) return null;
-  return { unit: price.unit === "week" ? "week" : "session", rates };
+  return { unit: price.unit === "week" || price.unit === "day" ? price.unit : "session", rates };
 }
 
 function normalizeRegistration(registration) {
   if (!registration || typeof registration !== "object") return null;
   const out = {};
-  if (ISO_DATE.test(registration.opens)) out.opens = registration.opens;
-  if (ISO_DATE.test(registration.deadline)) out.deadline = registration.deadline;
+  if (validDate(registration.opens)) out.opens = registration.opens;
+  if (validDate(registration.deadline)) out.deadline = registration.deadline;
   return Object.keys(out).length ? out : null;
 }
 
-const SOURCE_FIELDS = ["name", "operator", "kind", "address", "ages", "season", "dates", "price", "registration", "financialAid", "topics", "url"];
+const SOURCE_FIELDS = ["name", "operator", "kind", "address", "ages", "season", "term", "dates", "price", "registration", "financialAid", "topics", "url"];
+
+function slugLabel(slug) {
+  return slug.split("-").map((word, i) => {
+    if (KEEP_UPPER.has(word.toUpperCase())) return word.toUpperCase();
+    return titleWord(word, i);
+  }).join(" ").replace(/\b(\d+) (\d+)\b/g, "$1–$2");
+}
+
+/** Upstream IDs encode venue and an optional published track. Older IDs
+ * without the exact camp-name prefix or venue leave those labels blank. */
+function siteLabels(raw, id, citySlug, state) {
+  const prefix = slugify(raw.sourceName ?? raw.name);
+  const suffix = `-${citySlug}-${slugify(state)}`;
+  const separator = id.lastIndexOf(suffix);
+  if ((id !== prefix && !id.startsWith(`${prefix}-`)) || separator < prefix.length) return {};
+  const venue = id.slice(prefix.length + 1, separator);
+  const tail = id.slice(separator + suffix.length);
+  if (tail && !tail.startsWith("-")) return {};
+  return {
+    ...(venue && { venue: slugLabel(venue) }),
+    ...(tail && { variant: slugLabel(tail.slice(1)) }),
+  };
+}
 
 /**
  * One raw camp-finder line → the site's program record, or a reason it can't
@@ -172,7 +213,8 @@ export function normalizeRecord(raw, urls) {
   if (!raw.name || !raw.operator) return { problem: `${id}: missing name or operator` };
   if (!/^https?:\/\//.test(String(raw.url ?? ""))) return { problem: `${id}: missing the camp's own page` };
   const address = normalizeAddress(raw.address);
-  const city = canonicalCity(addressCity(address));
+  const locations = addressLocations(address);
+  const city = canonicalCity(locations[0]?.city);
   if (!city) return { problem: `${id}: no city` };
   const season = Number(raw.season);
   if (!Number.isInteger(season)) return { problem: `${id}: no season` };
@@ -184,29 +226,43 @@ export function normalizeRecord(raw, urls) {
   const src = {};
   for (const field of SOURCE_FIELDS) {
     const s = raw.sources?.[field];
-    if (s && /^https?:\/\//.test(String(s.url ?? "")) && ISO_DATE.test(s.checked)) {
+    if (s && /^https?:\/\//.test(String(s.url ?? "")) && validDate(s.checked)) {
       src[field] = [indexOf(s.url), s.checked];
     }
   }
   const checked = Object.values(src).map(([, d]) => d).sort().at(-1) ?? null;
-  const sessions = normalizeSessions(raw.dates);
+  const labels = siteLabels(raw, id, city.slug, locations[0].state);
+  const name = displayName(raw.name);
+  const titleEvidence = [name, raw.sourceName, labels.variant].filter(Boolean).join(" ");
+  const sourceTerm = recognizedTerm(raw.term);
+  const sessions = normalizeSessions(raw.dates, sourceTerm, titleEvidence);
+  const term = sessions.some((s) => s.term === "summer") ? "summer" : sessions[0]?.term ?? sourceTerm ?? termFromCalendar(titleEvidence);
+  const cities = [...new Set(locations.map((location) => slugify(location.city)))].filter((slug) => slug !== city.slug);
+  const price = normalizePrice(raw.price);
+  const priced = summarizePrice(price, sessions);
+  const kind = raw.kind === "overnight" ? "overnight" : "day";
   const topics = (Array.isArray(raw.topics) ? raw.topics : []).filter((t) => t in TOPIC_LABELS);
   const aid = raw.financialAid === "yes" || raw.financialAid === "no" ? raw.financialAid : "not stated";
 
   return {
     program: {
       id,
-      name: displayName(raw.name),
+      name,
       operator: String(raw.operator).trim(),
       operatorSlug: slugify(raw.operator),
-      kind: raw.kind === "overnight" ? "overnight" : "day",
+      kind,
       city: city.name,
       citySlug: city.slug,
+      ...(cities.length && { cities }),
+      ...labels,
       address,
       ages: normalizeAges(raw.ages),
       season,
+      term,
       sessions,
-      price: normalizePrice(raw.price),
+      price,
+      ...priced,
+      ...campSchedule(name, labels.variant, kind, price),
       registration: normalizeRegistration(raw.registration),
       financialAid: aid,
       topics,
@@ -244,6 +300,7 @@ export function summerWeeks(programs, season) {
   for (const p of programs) {
     if (p.season !== season) continue;
     for (const s of p.sessions) {
+      if ((s.term ?? p.term ?? termFromCalendar(p.name ?? "", s.start, s.end)) !== "summer") continue;
       for (let monday = mondayOf(s.start); monday <= s.end; monday = addDays(monday, 7)) {
         const month = Number(monday.slice(5, 7));
         const friday = addDays(monday, 4);
@@ -258,32 +315,59 @@ export function summerWeeks(programs, season) {
   });
 }
 
-function priceRange(price, sessions) {
-  if (!price) return null;
-  const cents = price.rates.map((r) => r.cents);
-  // A session that runs one week reads as a weekly price.
-  const oneWeek = sessions.length > 0 && sessions.every((s) => days(s.start, s.end) <= 7);
-  return { min: Math.min(...cents), max: Math.max(...cents), per: price.unit === "week" || oneWeek ? "week" : "session" };
-}
-
 // Registration platforms that host many unrelated camps: their first path
 // segment names the organization, so it is part of the site key.
-const SHARED_HOSTS = /(^|\.)(activecommunities\.com|perfectmind\.com|active\.com|ultracamp\.com|campminder\.com|campbrainregistration\.com)$/;
+const SHARED_HOSTS = /(?:^|\.)(activecommunities\.com|perfectmind\.com|active\.com|ultracamp\.com|campminder\.com|campbrainregistration\.com)$/;
 
-/** Which camp website a URL belongs to: its host without "www.", plus the
- *  organization's path segment on shared registration platforms. */
+/** Shared registrars need tenant identity as well as domain. Old and new
+ * versions of ActiveNet use different hosts for the same agency path. */
 export function siteKey(url) {
   try {
     const u = new URL(url);
     const host = u.hostname.replace(/^www\./, "").toLowerCase();
-    if (SHARED_HOSTS.test(host)) return `${host}/${(u.pathname.split("/").filter(Boolean)[0] ?? "").toLowerCase()}`;
+    const shared = SHARED_HOSTS.exec(host)?.[1];
+    if (shared === "activecommunities.com") {
+      const tenant = u.pathname.split("/").filter(Boolean)[0]?.toLowerCase();
+      return tenant ? `${shared}/${tenant}` : null;
+    }
+    if (shared) {
+      const tenantHost = host !== shared && !/^(?:register|app|secure|info)\./.test(host);
+      return tenantHost ? host : `${shared}${u.pathname.toLowerCase()}${u.search}`;
+    }
+    if (host.endsWith(".ymcasv.org")) return "ymcasv.org";
     return host;
   } catch {
     return null;
   }
 }
 
-const plain = (text) => String(text).normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[’‘]/g, "'").toLowerCase().replace(/[^a-z0-9']+/g, " ").trim();
+const plain = (text) => slugify(text).replace(/-/g, " ").replace(/\b(?:of|the|and)\b/g, "").replace(/\s+/g, " ").trim();
+const campFamily = (name) => name.replace(/\b(?:(?:summer|winter|spring|day) )?camps?$/, "").trim();
+
+function legacyCampIsListed(entry, programs) {
+  const entryName = plain(entry.name);
+  const nameWithoutParenthetical = plain(entry.name.replace(/\s*\([^)]*\)\s*$/, ""));
+  const family = campFamily(nameWithoutParenthetical);
+  const entryCity = plain(entry.city);
+  const localCities = entry.city.split(/\s*\/\s*/).map(plain);
+  return programs.some((program) => {
+    const operator = plain(program.operator);
+    const name = plain(program.name);
+    const sameArea = entryCity === "multi city" || addressLocations(program.address).some((location) => localCities.includes(plain(location.city)));
+    if (sameArea && (entryName === name || nameWithoutParenthetical === name || entryName.startsWith(`${name} at `))) return true;
+    if (sameArea && family.length >= 8 && family.split(" ").length > 1) {
+      if (campFamily(name) === family) return true;
+      const brand = program.name.match(/^([^:]+):/)?.[1];
+      if (brand && entryCity === "multi city" && plain(brand) === family) return true;
+    }
+    if (operator.length >= 8 && ` ${entryName} `.includes(` ${operator} `)) return true;
+    // A citywide recommendation is covered by listings published by that city's
+    // recreation department, even if their link is a different municipal portal.
+    const municipalOperator = operator === `city ${entryCity}` || operator.startsWith(`city ${entryCity} `) ||
+      operator.startsWith(`${entryCity} parks `);
+    return sameArea && municipalOperator && [`${entryCity} summer camps`, `${entryCity} day camp`].includes(entryName);
+  });
+}
 
 /**
  * The camps the site listed by hand for summer 2026 (src/data/south-bay/
@@ -292,11 +376,17 @@ const plain = (text) => String(text).normalize("NFKD").replace(/[̀-ͯ]/g, "").r
  * stay on /camps as "more camps to check" until the operator sources them.
  */
 export function stillToCheck(legacy, snapshot) {
+  const urls = new Set(snapshot.urls);
   const sites = new Set(snapshot.urls.map(siteKey).filter(Boolean));
-  const operators = [...new Set(snapshot.programs.map((p) => plain(p.operator)))].filter((o) => o.length >= 8);
   return legacy
     .filter((l) => /^https?:\/\//.test(l.url))
-    .filter((l) => !sites.has(siteKey(l.url)) && !operators.some((o) => plain(l.name).includes(o)))
+    .filter((l) => {
+      const site = siteKey(l.url);
+      // A shared municipal/university host alone doesn't show which program
+      // or department the directory lists.
+      const foundSite = site && !/\.(?:gov|edu)$/.test(site) && sites.has(site);
+      return !urls.has(l.url) && !foundSite && !legacyCampIsListed(l, snapshot.programs);
+    })
     .map((l) => ({ name: l.name, city: l.city.replace(/\bSan Jose\b/g, "San José"), url: l.url }))
     .sort((a, b) => a.name.localeCompare(b.name));
 }
@@ -314,14 +404,15 @@ export function parseLegacyCamps(source) {
 }
 
 /**
- * Raw JSONL lines → { snapshot, index, problems }. Duplicate ids keep the
- * newest season (the operator updates a program in place when next summer
- * posts; a stale twin must not shadow it).
+ * Raw JSONL lines → { snapshot, index, problems }. The newest record keeps
+ * the stable ID. Separate school breaks and last summer's listing keep
+ * edition pages when the provider publishes a different term under the ID.
  */
 export function buildSnapshot(lines, { dataCommit = null, region, regionName, legacy = [] }) {
   const problems = [];
   const urls = new Map();
   const byId = new Map();
+  let latestSeason = 0;
   lines.forEach((line, i) => {
     let raw;
     try {
@@ -335,14 +426,31 @@ export function buildSnapshot(lines, { dataCommit = null, region, regionName, le
       problems.push(problem);
       return;
     }
-    const existing = byId.get(program.id);
-    if (existing && existing.season > program.season) return;
-    byId.set(program.id, program);
+    if (!byId.has(program.id)) byId.set(program.id, new Map());
+    byId.get(program.id).set(program.season, program);
+    latestSeason = Math.max(latestSeason, program.season);
   });
+
+  const usedIds = new Set(byId.keys());
+  const editions = [];
+  for (const versions of byId.values()) {
+    const [newest, ...prior] = [...versions.values()].sort((a, b) => b.season - a.season);
+    editions.push(newest);
+    for (const program of prior) {
+      const lastSummer = newest.term !== "summer" && program.term === "summer" && program.season === latestSeason - 1;
+      const schoolBreak = program.sessions.some((s) => s.term !== "summer");
+      if (!lastSummer && !schoolBreak) continue;
+      const base = `${program.id}-${program.term}-${program.season}`;
+      let id = base;
+      for (let suffix = 2; usedIds.has(id); suffix += 1) id = `${base}-${suffix}`;
+      usedIds.add(id);
+      editions.push({ ...program, id });
+    }
+  }
 
   // Rebuild the URL table from the kept programs only, so a dropped twin
   // leaves no orphan URLs behind.
-  const kept = [...byId.values()].sort((a, b) => a.id.localeCompare(b.id));
+  const kept = editions.sort((a, b) => a.id.localeCompare(b.id));
   const oldUrls = [...urls.keys()];
   const table = new Map();
   const remap = (i) => {
@@ -355,16 +463,18 @@ export function buildSnapshot(lines, { dataCommit = null, region, regionName, le
     for (const field of Object.keys(p.src)) p.src[field] = [remap(p.src[field][0]), p.src[field][1]];
   }
 
-  const latestSeason = kept.reduce((max, p) => Math.max(max, p.season), 0);
-  const posted = (p) => p.season === latestSeason && p.sessions.length > 0 && p.price;
+  const posted = (p) => p.season === latestSeason && p.sessions.length > 0;
+  const cityEntries = kept.flatMap((p) => addressLocations(p.address).map((location) => [slugify(location.city), location.city]));
+  const cityMap = new Map(cityEntries);
   const checkedThrough = kept.map((p) => p.checked).filter(Boolean).sort().at(-1) ?? null;
   const counts = {
     programs: kept.length,
     operators: new Set(kept.map((p) => p.operatorSlug)).size,
-    cities: new Set(kept.map((p) => p.citySlug)).size,
+    cities: cityMap.size,
     latestSeason,
     inLatestSeason: kept.filter((p) => p.season === latestSeason).length,
     postedLatestSeason: kept.filter(posted).length,
+    postedLatestSummer: kept.filter((p) => posted(p) && p.term === "summer").length,
   };
 
   const snapshot = {
@@ -383,9 +493,15 @@ export function buildSnapshot(lines, { dataCommit = null, region, regionName, le
     .sort((a, b) => a[1].localeCompare(b[1]))
     .map(([slug, name]) => ({ slug, name }));
   const opIndex = new Map(operators.map((o, i) => [o.slug, i]));
-  const cities = [...new Map(kept.map((p) => [p.citySlug, p.city])).entries()]
+  const cities = [...cityMap.entries()]
     .sort((a, b) => a[1].localeCompare(b[1]))
     .map(([slug, name]) => ({ slug, name }));
+  const siblingKey = (p) => `${p.name}\0${p.operatorSlug}\0${p.citySlug}`;
+  const siblings = new Map();
+  for (const p of kept) {
+    const key = siblingKey(p);
+    siblings.set(key, (siblings.get(key) ?? 0) + 1);
+  }
   const index = {
     schema: 1,
     checkedThrough,
@@ -395,19 +511,37 @@ export function buildSnapshot(lines, { dataCommit = null, region, regionName, le
     cities,
     stillToCheck: stillToCheck(legacy, snapshot),
     programs: kept.map((p) => {
+      const locations = addressLocations(p.address);
+      const venue = p.venue ?? (siblings.get(siblingKey(p)) > 1 ? locations[0]?.street : null);
       const row = {
         id: p.id,
         name: p.name,
         op: opIndex.get(p.operatorSlug),
         city: p.citySlug,
         season: p.season,
+        term: p.term,
         topics: p.topics,
       };
+      if (p.cities) row.cities = p.cities;
+      if (venue) row.venue = venue;
+      if (p.variant) row.variant = p.variant;
+      const searchText = [...new Set(locations.map((l) => l.street).filter(Boolean))].join(" ");
+      if (searchText) row.searchText = searchText;
       if (p.ages) row.ages = [p.ages.min, p.ages.max];
       if (p.ages?.unit === "grades") row.grades = true;
-      if (p.sessions.length) row.sessions = p.sessions.map((s) => [s.start, s.end]);
-      const price = priceRange(p.price, p.sessions);
-      if (price) row.price = [price.min, price.max, price.per];
+      const sessions = p.sessions.filter((s) => p.term !== "summer" || s.term === "summer").map((s) => [s.start, s.end]);
+      const breakSessions = p.term === "summer" ? p.sessions.filter((s) => s.term !== "summer").map((s) => [s.start, s.end]) : [];
+      if (sessions.length) {
+        if (p.term === "summer" && p.season < latestSeason) row.dateSummary = formatCampSessions(sessions, p.season);
+        else row.sessions = sessions;
+      }
+      if (breakSessions.length) row.breakSessions = breakSessions;
+      if (p.summaryPrice) row.price = p.summaryPrice;
+      if (p.weeklyCents !== undefined) row.weeklyCents = p.weeklyCents;
+      if (p.fullDay) row.fullDay = true;
+      if (p.halfDay) row.halfDay = true;
+      if (p.extendedCare) row.extendedCare = true;
+      if (p.hours?.length && p.hours.length <= 2) row.hours = p.hours.join(" or ");
       if (p.financialAid === "yes") row.aid = true;
       if (p.kind === "overnight") row.overnight = true;
       if (p.registration?.opens) row.opens = p.registration.opens;

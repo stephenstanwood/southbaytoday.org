@@ -1,0 +1,32 @@
+---
+import { LATEST_SEASON, type Program } from "../../../lib/south-bay/campFinder";
+import { TOPIC_ART, TOPIC_COLOR } from "../../../lib/south-bay/campFormat";
+import { campListArt, campListStats } from "../../../lib/south-bay/campPages";
+import "../../../styles/sbt/camps-pages.css";
+
+interface Props {
+  heading: string;
+  summary: string;
+  programs: Program[];
+  topic?: string;
+}
+
+const { heading, summary, programs, topic = campListArt(programs) } = Astro.props;
+const { posted, price, ages, aid } = campListStats(programs);
+---
+
+<header class="camps-page-head" data-color={TOPIC_COLOR[topic] ?? "violet"}>
+  <div>
+    <h1>{heading}</h1>
+    <p class="camps-page-sub">{summary}</p>
+  </div>
+  <span class="camps-page-art" aria-hidden="true">
+    <img src={TOPIC_ART(topic)} alt="" width="480" height="480" decoding="async" />
+  </span>
+</header>
+<ul class="camps-page-stats" aria-label="Directory summary">
+  <li><strong>{posted}</strong> with {LATEST_SEASON} dates</li>
+  {price && <li><strong>{price}</strong> published tuition</li>}
+  {ages && <li><strong>{ages}</strong></li>}
+  <li><strong>{aid}</strong> with financial aid</li>
+</ul>

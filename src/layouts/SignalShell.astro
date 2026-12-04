@@ -9,6 +9,8 @@ import GovernmentView from "../components/south-bay/views/GovernmentView";
 import TechnologyView from "../components/south-bay/views/TechnologyView";
 import FoodView from "../components/south-bay/views/FoodView";
 import CampsView from "../components/south-bay/views/CampsView";
+import { makeSeed, type CampIndex } from "../lib/south-bay/campDirectory";
+import campsIndex from "../data/south-bay/camp-finder-index.json";
 import type { Tab } from "../lib/south-bay/types";
 
 interface Props {
@@ -58,7 +60,7 @@ const buildDayPt = new Date().toLocaleDateString("en-CA", { timeZone: "America/L
       : initialTab === "government" ? <GovernmentView client:load buildDayPt={buildDayPt} />
       : initialTab === "technology" ? <TechnologyView client:load buildDayPt={buildDayPt} />
       : initialTab === "food" ? <FoodView client:load buildDayPt={buildDayPt} />
-      : initialTab === "camps" ? <CampsView client:load buildDayPt={buildDayPt} />
+      : initialTab === "camps" ? <CampsView client:load buildDayPt={buildDayPt} seed={makeSeed(campsIndex as unknown as CampIndex, buildDayPt)} />
       : <SouthBayTodayView client:load eventLinks={homePlanEventLinks(buildDayPt)} buildDayPt={buildDayPt} />}
   </main>
   <SiteFooter signup={initialTab !== "overview"} days={initialTab === "events"} govCities={initialTab === "government"} />

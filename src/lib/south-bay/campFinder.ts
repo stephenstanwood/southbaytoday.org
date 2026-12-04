@@ -7,6 +7,8 @@
 // the slim camp-finder-index.json instead.
 
 import snapshotJson from "../../data/south-bay/camp-finder.json";
+import { summarizePrice } from "./campPricing.mjs";
+import { sessionPricePer } from "./campSchedule.mjs";
 import {
   CITY_PAGE_MIN,
   OPERATOR_PAGE_MIN,
@@ -16,6 +18,7 @@ import {
   formatCents,
   formatPriceRange,
   formatSessions,
+  type CampTerm,
   type PricePer,
 } from "./campFormat";
 
@@ -26,6 +29,12 @@ export interface Address {
   zip: string;
 }
 
+export interface CampRate {
+  label: string;
+  cents: number;
+  kind?: "fee" | "aid" | "discount" | "care" | "drop-in";
+}
+
 export interface Program {
   id: string;
   name: string;
@@ -34,11 +43,21 @@ export interface Program {
   kind: "day" | "overnight";
   city: string;
   citySlug: string;
+  cities?: string[];
+  venue?: string;
+  variant?: string;
   address: Address | { multiple: Address[] } | null;
   ages: { min: number; max: number; unit: "years" | "grades" } | null;
   season: number;
-  sessions: Array<{ start: string; end: string }>;
-  price: { unit: "week" | "session"; rates: Array<{ label: string; cents: number }> } | null;
+  term: CampTerm;
+  sessions: Array<{ start: string; end: string; term: CampTerm }>;
+  price: { unit: PricePer; rates: CampRate[] } | null;
+  summaryPrice?: [number, number, PricePer] | null;
+  weeklyCents?: number;
+  hours?: string[];
+  fullDay?: boolean;
+  halfDay?: boolean;
+  extendedCare?: boolean;
   registration: { opens?: string; deadline?: string } | null;
   financialAid: "yes" | "no" | "not stated";
   topics: string[];
@@ -61,6 +80,7 @@ interface Snapshot {
     latestSeason: number;
     inLatestSeason: number;
     postedLatestSeason: number;
+    postedLatestSummer: number;
   };
   urls: string[];
   programs: Program[];
@@ -85,26 +105,23 @@ export function sessionTuples(program: Program): Array<[string, string]> {
   return program.sessions.map((s) => [s.start, s.end]);
 }
 
-const DAY_MS = 86_400_000;
-
-/** A session that runs one week reads as a weekly price (same rule as the sync). */
+/** The billing unit shown beside the normalized headline tuition. */
 export function pricePer(program: Program): PricePer {
-  if (program.price?.unit === "week") return "week";
-  const oneWeek =
-    program.sessions.length > 0 &&
-    program.sessions.every((s) => (Date.parse(s.end) - Date.parse(s.start)) / DAY_MS + 1 <= 7);
-  return oneWeek ? "week" : "session";
+  return priceRangeFor(program)?.[2] ?? sessionPricePer(program.price?.unit, program.sessions);
+}
+
+export function priceRangeFor(program: Program): [number, number, PricePer] | null {
+  if (program.summaryPrice !== undefined) return program.summaryPrice;
+  return summarizePrice(program.price, program.sessions).summaryPrice;
 }
 
 export function priceSummary(program: Program): string | null {
-  if (!program.price) return null;
-  const cents = program.price.rates.map((r) => r.cents);
-  return formatPriceRange([Math.min(...cents), Math.max(...cents), pricePer(program)]);
+  return formatPriceRange(priceRangeFor(program));
 }
 
 /** "$588 YMCA member · $626 Community member" */
 export function priceDetail(program: Program): string[] {
-  return (program.price?.rates ?? []).map((r) => `${formatCents(r.cents)} ${r.label}`);
+  return (program.price?.rates ?? []).map((r) => `${r.cents === 0 ? "Free" : formatCents(r.cents)} ${r.label}`);
 }
 
 /** One line for a list row: "Ages 7–9 · Jul 12–16 · $619/week" */
@@ -123,10 +140,14 @@ export function addressLines(program: Program): string[] {
   return "multiple" in a ? a.multiple.map(one) : [one(a)];
 }
 
+function posted(program: Program): boolean {
+  return program.season === LATEST_SEASON && program.sessions.length > 0;
+}
+
 function sortPrograms(list: Program[]): Program[] {
-  // Next summer's posted programs first, then next summer's not-yet-posted,
+  // Current-year posted programs first, then the current year's undated ones,
   // then older seasons; alphabetical inside each.
-  const tier = (p: Program) => (p.season === LATEST_SEASON ? (p.sessions.length && p.price ? 0 : 1) : 2);
+  const tier = (p: Program) => p.season === LATEST_SEASON ? (posted(p) ? 0 : 1) : 2;
   return [...list].sort((a, b) => tier(a) - tier(b) || a.name.localeCompare(b.name) || a.city.localeCompare(b.city));
 }
 
@@ -136,20 +157,38 @@ export interface Group {
   programs: Program[];
 }
 
-function groupBy(key: (p: Program) => string, label: (p: Program) => string, list = CAMPS.programs): Group[] {
+function groupBy(labels: (p: Program) => Array<{ slug: string; name: string }>, list = CAMPS.programs): Group[] {
   const groups = new Map<string, Group>();
-  for (const p of list) {
-    const slug = key(p);
-    if (!groups.has(slug)) groups.set(slug, { slug, name: label(p), programs: [] });
-    groups.get(slug)!.programs.push(p);
+  for (const program of list) {
+    for (const { slug, name } of labels(program)) {
+      if (!groups.has(slug)) groups.set(slug, { slug, name, programs: [] });
+      groups.get(slug)!.programs.push(program);
+    }
   }
   return [...groups.values()]
     .map((g) => ({ ...g, programs: sortPrograms(g.programs) }))
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 
-export const CITY_GROUPS = groupBy((p) => p.citySlug, (p) => p.city);
-export const OPERATOR_GROUPS = groupBy((p) => p.operatorSlug, (p) => p.operator);
+export function programCities(program: Program): Array<{ slug: string; name: string }> {
+  const city = { slug: program.citySlug, name: program.city };
+  if (!program.cities?.length || !program.address || !("multiple" in program.address)) return [city];
+  const cities = new Map([[city.slug, city]]);
+  for (const location of program.address.multiple) {
+    const slug = location.city.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    if (program.cities.includes(slug)) cities.set(slug, { slug, name: location.city });
+  }
+  return [...cities.values()];
+}
+
+export function groupByCity(list: Program[]): Group[] {
+  return groupBy(programCities, list);
+}
+
+export const CITY_GROUPS = groupByCity(CAMPS.programs);
+const operatorLabels = (p: Program) => [{ slug: p.operatorSlug, name: p.operator }];
+export const OPERATOR_GROUPS = groupBy(operatorLabels);
 export const TOPIC_GROUPS: Group[] = Object.keys(TOPIC_LABELS)
   .map((slug) => ({
     slug,
@@ -170,32 +209,41 @@ export const cityHref = (slug: string) => (cityPageSlugs.has(slug) ? `/camps/cit
 export const topicHref = (slug: string) => (topicPageSlugs.has(slug) ? `/camps/topic/${slug}` : `/camps?topic=${slug}`);
 export const operatorHref = (slug: string) => (operatorPageSlugs.has(slug) ? `/camps/operator/${slug}` : null);
 
-/** Group a list by camp operator (city and interest pages) or by city (operator pages). */
-export const groupByOperator = (list: Program[]) => groupBy((p) => p.operatorSlug, (p) => p.operator, list);
-export const groupByCity = (list: Program[]) => groupBy((p) => p.citySlug, (p) => p.city, list);
-
-export function countPosted(list: Program[]): number {
-  return list.filter((p) => p.season === LATEST_SEASON && p.sessions.length > 0 && p.price).length;
+/** Feature operators with current dates and substantial selections first. */
+export function groupByOperator(list: Program[]): Group[] {
+  return groupBy(operatorLabels, list).sort((a, b) =>
+    Number(b.programs.some(posted)) - Number(a.programs.some(posted)) ||
+    b.programs.length - a.programs.length ||
+    a.name.localeCompare(b.name),
+  );
 }
 
-/** " 12 already have 2027 dates and prices." for the list pages' intro. */
+export function countPosted(list: Program[]): number {
+  return list.filter(posted).length;
+}
+
+/** " 12 already have 2027 dates." for the list pages' intro. */
 export function postedSentence(list: Program[]): string {
   const posted = countPosted(list);
-  if (posted === 0) return ` None have ${LATEST_SEASON} dates and prices posted yet.`;
-  if (posted === 1) return ` One already has ${LATEST_SEASON} dates and prices.`;
-  if (posted === list.length) return ` All have ${LATEST_SEASON} dates and prices.`;
-  return ` ${posted} already have ${LATEST_SEASON} dates and prices.`;
+  if (posted === 0) return ` None have ${LATEST_SEASON} dates posted yet.`;
+  if (posted === 1) return ` One already has ${LATEST_SEASON} dates.`;
+  if (posted === list.length) return ` All have ${LATEST_SEASON} dates.`;
+  return ` ${posted} already have ${LATEST_SEASON} dates.`;
 }
 
 export function ageSpan(list: Program[]): string | null {
-  const withAges = list.filter((p) => p.ages);
-  if (!withAges.length) return null;
-  const min = Math.min(...withAges.map((p) => p.ages!.min));
-  const max = Math.max(...withAges.map((p) => p.ages!.max));
-  return formatAges([min, max]);
+  const ages = list.flatMap((p) => p.ages ? [p.ages] : []);
+  const spans = (["years", "grades"] as const).flatMap((unit) => {
+    const span = ages.filter((a) => a.unit === unit);
+    if (!span.length) return [];
+    const min = Math.min(...span.map((a) => a.min));
+    const max = Math.max(...span.map((a) => a.max));
+    return [formatAges([min, max], unit === "grades")];
+  });
+  return spans.length ? spans.join(" · ") : null;
 }
 
 /** Camp programs in a city, for the "Summer camps in <City>" line on /city pages. */
 export function campCountForCity(citySlug: string): number {
-  return CAMPS.programs.filter((p) => p.citySlug === citySlug).length;
+  return CITY_GROUPS.find((group) => group.slug === citySlug)?.programs.length ?? 0;
 }

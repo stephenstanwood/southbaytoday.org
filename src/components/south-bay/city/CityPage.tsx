@@ -122,7 +122,7 @@ export default function CityPage({ cityId, cityName, data, events, eventsGenerat
           <span className="city-hero-rule" aria-hidden="true" />
         </header>
 
-        {/* Camps pointer — one-line link to this city's summer camp list, only
+        {/* Link to the city's camp list, only
             when the camp directory has programs here. */}
         <CityCampsPointer camps={data.camps} cityName={cityName} />
 
@@ -188,9 +188,7 @@ export default function CityPage({ cityId, cityName, data, events, eventsGenerat
 
 
 // ---------------------------------------------------------------------------
-// City Camps Pointer — one-line link to this city's summer camp list, when the
-// sourced camp directory has programs here. Colors match the camps area so
-// the cross-link reads as part of that section, not a bolted-on ad.
+// City Camps Pointer — the city's camp list and the freshest interests.
 // ---------------------------------------------------------------------------
 
 function CityCampsPointer({ camps, cityName }: {
@@ -201,7 +199,13 @@ function CityCampsPointer({ camps, cityName }: {
   return (
     <a href={camps.href} className="city-camps">
       <span aria-hidden="true">🏕️</span>
-      <span>{camps.count} summer camp program{camps.count === 1 ? "" : "s"} in {cityName}</span>
+      <span className="city-camps-copy">
+        <strong>{camps.count} {camps.summer ? "summer" : "school-break"} camp program{camps.count === 1 ? "" : "s"} in {cityName}</strong>
+        <span>
+          {camps.posted > 0 ? `${camps.posted} with ${camps.season} dates` : `${camps.season} dates pending`}
+          {camps.topics.length > 0 ? ` · ${camps.topics.join(", ")}` : ""}
+        </span>
+      </span>
       <span aria-hidden="true" className="city-camps-arrow">→</span>
     </a>
   );
