@@ -363,6 +363,33 @@ test("interview coaching keeps the verified signup and document deadlines distin
   assert.equal(rescheduled.description, reviewed);
 });
 
+test("December 12 Ukrainian English Storytime copy omits the disputed end time", () => {
+  const event = {
+    source: "City Newsletter",
+    date: "2026-12-12",
+    title: "Ukrainian English Storytime",
+    venue: "Mission Branch Library",
+    url: "https://www.santaclaraca.gov/Home/Components/Calendar/Event/114648/",
+    time: "10:30 AM",
+    endTime: null,
+    description: polishDescription("Bilingual Ukrainian and English storytime for children with stories, songs and rhymes, followed by stay-and-play time. The listing gives the time as 10:30 AM - 11:30 PM, so the end time is unclear."),
+  };
+  const reviewed = {
+    ...event,
+    description: "Bilingual Ukrainian and English storytime for children with stories, songs and rhymes, followed by stay-and-play time.",
+  };
+  assert.deepEqual(polishReviewedEventCopy(event), reviewed);
+  assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
+  const differentDate = { ...event, date: "2026-12-19" };
+  assert.deepEqual(polishReviewedEventCopy(differentDate), differentDate);
+
+  const correctedSource = {
+    ...reviewed, endTime: "11:30 AM",
+    description: reviewed.description + " The program ends at 11:30 AM.",
+  };
+  assert.deepEqual(polishReviewedEventCopy(correctedSource), correctedSource);
+});
+
 test("Faux Paws storytime copy keeps revised times and supply conditions", () => {
   const row = december2EveningFixture.cases.find(({ field, events }) =>
     field === "description" && events[0].title.includes("Faux Paws"));
