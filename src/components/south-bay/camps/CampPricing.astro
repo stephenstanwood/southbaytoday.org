@@ -1,0 +1,43 @@
+---
+import CampRateTable from "./CampRateTable.astro";
+import { pricePer, priceRangeFor, sourceFor, type Program } from "../../../lib/south-bay/campFinder";
+import { campRates } from "../../../lib/south-bay/campRates";
+import CampSource from "./CampSource.astro";
+
+interface Props {
+  program: Program;
+  today: string;
+}
+
+const { program, today } = Astro.props;
+const { tuition, sections, badges, cutoffNote } = campRates(program, today);
+const free = priceRangeFor(program)?.[1] === 0 || tuition.length > 0 && tuition.every((r) => r.value === "Free");
+const per = tuition.length > 0 && tuition.every((rate) => /\b[4-7][- ]day week\b/i.test(rate.label))
+  ? "week"
+  : pricePer(program);
+---
+
+{badges.length > 0 && (
+  <ul class="camps-price-badges" aria-label="Camp discounts">
+    {badges.map((badge) => <li>{badge.replace(/\u00a0/g, " ")}</li>)}
+  </ul>
+)}
+{cutoffNote && <p class="camps-price-note">{cutoffNote}</p>}
+{tuition.length === 1 && tuition[0].value === "Free" ? (
+  <p class="camps-free-tuition">
+    <strong>Free</strong>
+    {tuition[0].label && !/^(?:free|(?:camp |program |weekly |session )?tuition)$/i.test(tuition[0].label) && <> · {tuition[0].label}</>}
+  </p>
+) : tuition.length > 0 && (
+  <>
+    {!free && <p class="camps-price-note">Tuition per {per}</p>}
+    <CampRateTable rates={tuition} caption={free ? "Tuition" : "Tuition per " + per} />
+  </>
+)}
+{sections.map(([name, rates], index) => (
+  <details class="camps-rate-disclosure" open={tuition.length === 0 && index === 0}>
+    <summary>{name} <span>({rates.length})</span></summary>
+    <CampRateTable rates={rates} caption={name} />
+  </details>
+))}
+<CampSource source={sourceFor(program, "price")} />

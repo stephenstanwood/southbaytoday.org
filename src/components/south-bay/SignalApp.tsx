@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect, lazy, Suspense } from "react";
+import { useState, useCallback, useEffect, useRef, lazy, Suspense } from "react";
 import type { Tab, City } from "../../lib/south-bay/types";
 import { TABS } from "../../lib/south-bay/types";
 import { CITIES } from "../../lib/south-bay/cities";
@@ -10,6 +10,7 @@ import type EventsViewComponent from "./views/EventsView";
 import type GovernmentViewComponent from "./views/GovernmentView";
 import type TechnologyViewComponent from "./views/TechnologyView";
 import type FoodViewComponent from "./views/FoodView";
+import type { CampSeed } from "../../lib/south-bay/campDirectory";
 import type CampsViewComponent from "./views/CampsView";
 
 // Non-default tabs are lazy-loaded so a user who only looks at the Today tab
@@ -61,16 +62,20 @@ export interface EagerViews {
 interface SignalAppProps {
   initialTab?: Tab;
   eager?: EagerViews;
+  campSeed?: CampSeed;
   /** Pacific date the page was built on, for views that render "today" into
    *  the static HTML (see useTodayPT). */
   buildDayPt?: string;
 }
 
-export default function SignalApp({ initialTab, eager, buildDayPt }: SignalAppProps = {}) {
+export default function SignalApp({ initialTab, eager, buildDayPt, campSeed }: SignalAppProps = {}) {
   // Deterministic first render: the page's own tab, never the URL hash. A
   // legacy #events-style bookmark would make the hydrating client disagree
   // with the server HTML; the mount effect below resolves the hash instead.
   const [activeTab, setActiveTab] = useState<Tab>(() => initialTab ?? "overview");
+
+  const activeTabRef = useRef(activeTab);
+  activeTabRef.current = activeTab;
 
   const navigateTo = useCallback((tab: Tab) => {
     setActiveTab(tab);
@@ -82,7 +87,11 @@ export default function SignalApp({ initialTab, eager, buildDayPt }: SignalAppPr
   }, []);
 
   useEffect(() => {
-    const sync = () => { setActiveTab(tabFromLocation()); window.scrollTo(0, 0); };
+    const sync = () => {
+      const next = tabFromLocation();
+      if (activeTabRef.current !== next) window.scrollTo(0, 0);
+      setActiveTab(next);
+    };
     // Resolve legacy hash bookmarks (e.g. /#events) once after hydration.
     // No scroll reset here — on a plain load the tabs already agree and we
     // must not fight the browser's scroll restoration.
@@ -114,7 +123,7 @@ export default function SignalApp({ initialTab, eager, buildDayPt }: SignalAppPr
   // as a one-time cleanup so users aren't staring at a stale label.
   useEffect(() => {
     if (typeof window !== "undefined") {
-      localStorage.removeItem("sb-home-city");
+      try { localStorage.removeItem("sb-home-city"); } catch { /* Storage can be disabled. */ }
     }
   }, []);
 
@@ -169,7 +178,7 @@ export default function SignalApp({ initialTab, eager, buildDayPt }: SignalAppPr
             )}
             {activeTab === "technology" && <Technology buildDayPt={buildDayPt} />}
             {activeTab === "food" && <Food buildDayPt={buildDayPt} />}
-            {activeTab === "camps" && <Camps buildDayPt={buildDayPt} />}
+            {activeTab === "camps" && <Camps seed={campSeed} buildDayPt={buildDayPt} />}
           </Suspense>
         )}
       </main>

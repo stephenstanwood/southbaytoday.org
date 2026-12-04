@@ -86,9 +86,8 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 7;
-  object-fit: cover;
-  object-position: 50% 55%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
 }
 
 .camps-hero-sticker {
@@ -136,9 +135,9 @@
 
 .camps-hero-search {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 150px auto;
+  grid-template-columns: minmax(0, 2fr) minmax(100px, .85fr) minmax(130px, 1fr) auto;
   gap: 8px;
-  max-width: 780px;
+  width: 100%;
   padding: 8px;
   border: 2px solid var(--sb-ink);
   border-radius: 18px;
@@ -171,7 +170,7 @@
 }
 
 .camps-hero-field input::placeholder {
-  color: #77708a;
+  color: #655e78;
   font-weight: 500;
 }
 
@@ -227,6 +226,7 @@
 .camps-topics {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
   gap: 12px;
   margin: 0;
   padding: 0;
@@ -265,7 +265,7 @@
   flex-direction: column;
   gap: 2px;
   margin-top: auto;
-  padding: 9px 11px 10px;
+  padding: 9px 6px 10px;
   border-top: 2px solid var(--sb-ink);
   background: var(--c);
   line-height: 1.2;
@@ -274,7 +274,7 @@
 .camps-topic-name {
   font-size: 15px;
   font-weight: 800;
-  hyphens: auto;
+  white-space: nowrap;
 }
 
 .camps-topic-count {
@@ -301,8 +301,8 @@
 }
 
 /* ── Finder: toolbar, toggles, weeks, results ── */
-.camps-finder {
-  scroll-margin-top: 16px;
+.camps-finder, .camps-group, #camps-search, #camps-plan {
+  scroll-margin-top: 68px;
 }
 
 .camps-finder-head {
@@ -341,7 +341,7 @@
 
 .camps-toolbar {
   display: grid;
-  grid-template-columns: minmax(0, 2.2fr) repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
 }
 
@@ -372,7 +372,7 @@
 }
 
 .camps-field input::placeholder {
-  color: #77708a;
+  color: #655e78;
   font-weight: 500;
 }
 
@@ -396,7 +396,7 @@
 
 .camps-toggle {
   min-height: 40px;
-  padding: 0 16px;
+  padding: 0 13px;
   border: 1.5px solid var(--sb-line-strong);
   border-radius: var(--sb-radius-pill);
   background: #fff;
@@ -1343,8 +1343,7 @@ a.camps-type:hover {
   }
 
   .camps-hero-art img {
-    aspect-ratio: 4 / 3;
-    object-position: 38% 50%;
+    aspect-ratio: 16 / 9;
   }
 
   .camps-hero-sticker {
@@ -1353,10 +1352,11 @@ a.camps-type:hover {
   }
 
   .camps-hero-search {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     box-shadow: 4px 4px 0 var(--sb-accent);
   }
 
+  .camps-hero-go,
   .camps-hero-field--q {
     grid-column: 1 / -1;
   }
@@ -1369,13 +1369,12 @@ a.camps-type:hover {
     padding: 4px var(--sb-gutter) 10px;
     scroll-padding-inline: var(--sb-gutter);
     scroll-snap-type: x proximity;
-    scrollbar-width: none;
+    scrollbar-width: thin;
+    scrollbar-color: var(--sb-line-strong) transparent;
+    mask-image: linear-gradient(to right, black calc(100% - 12px), transparent);
   }
 
-  .camps-topics::-webkit-scrollbar,
-  .camps-weeks::-webkit-scrollbar {
-    display: none;
-  }
+
 
   .camps-topics li {
     flex: none;
@@ -1401,7 +1400,9 @@ a.camps-type:hover {
     border-radius: 0;
     scroll-padding-inline: var(--sb-gutter);
     scroll-snap-type: x proximity;
-    scrollbar-width: none;
+    scrollbar-width: thin;
+    scrollbar-color: var(--sb-line-strong) transparent;
+    mask-image: linear-gradient(to right, black calc(100% - 12px), transparent);
   }
 
   .camps-week {
@@ -1460,4 +1461,63 @@ a.camps-type:hover {
   .camps-more:hover {
     transform: none;
   }
+}
+
+/* Keep the whole poster visible while keeping the search controls in reach. */
+@media (min-width: 760px) {
+  .camps-hero { display:grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items:center; gap:17px 28px; }
+  .camps-hero-body { display:contents; }
+  .camps-hero-art { grid-column:2; grid-row:1; }
+  .camps-hero-copy { grid-column:1; grid-row:1; }
+  .camps-hero-title { font-size:clamp(56px,6vw,77px); }
+  .camps-hero-search, .camps-hero-stats, .camps-mode, .camps-selected-cities { grid-column:1/-1; }
+}
+.camps-mode, .camps-chips, .camps-view-switch, .camps-plan-controls, .camps-week-head {
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px;
+}
+.camps-mode button, .camps-chips button, .camps-save {
+  min-height:40px; padding:6px 13px; border:1px solid var(--sb-line-strong);
+  background:white; color:var(--sb-ink); font:700 14px/1.25 var(--sb-sans); border-radius:var(--sb-radius-pill); cursor:pointer;
+}
+.camps-mode button[aria-pressed="true"], .camps-save[aria-pressed="true"] {
+  border-color:var(--sb-accent-ink); background:#f1e9ff; color:var(--sb-accent-ink);
+}
+.camps-mode .camps-plan-link { margin-left:auto; }
+.camps-field > span:not(.camps-sr) { display:block; margin-bottom:5px; font-size:13px; font-weight:700; }
+.camps-week-head { justify-content:space-between; margin-bottom:8px; }
+.camps-week-match { display:flex; gap:6px; align-items:center; font-size:14px; min-height:40px; }
+.camps-search-leads { display:grid; gap:6px; margin-top:16px; }
+.camps-search-leads a { color:var(--camps-link); font-weight:700; }
+.camps-week:disabled .camps-week-bar span { transition:none; }
+.camps-week:disabled { cursor:default; opacity:.5; background:none; }
+.camps-save { position:relative; z-index:1; align-self:flex-start; margin-top:4px; }
+.camps-archive { display:inline-block; margin-right:8px; padding:3px 6px; background:var(--camps-soft); border-radius:4px; }
+.camps-filter-note, .camps-planner p { margin:0; font-size:15px; line-height:1.5; color:var(--sb-ink-2); }
+.camps-chips button { background:var(--camps-soft); }
+.camps-view-switch { justify-content:flex-start; }
+.camps-view-switch a { margin-left:auto; }
+.camps-clear { display:inline-flex; align-items:center; min-height:40px; }
+.camps-planner, .camps-map { padding:clamp(14px,3vw,26px); border:1px solid var(--sb-line-strong); border-radius:var(--sb-radius-lg); }
+.camps-shortlist, .camps-plan-weeks { margin:0; padding:0; list-style:none; }
+.camps-shortlist li { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; padding:10px 0; border-bottom:1px solid var(--sb-line); }
+.camps-shortlist li > div { flex:1 1 180px; }
+.camps-shortlist small { display:block; font-size:13px; color:var(--sb-muted); }
+.camps-planner a, .camps-map a { color:var(--camps-link); font-weight:700; }
+.camps-plan-weeks { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr)); gap:8px; }
+.camps-plan-weeks li { display:flex; flex-direction:column; gap:4px; padding:10px 12px; background:var(--camps-soft); border-radius:8px; font-size:14px; }
+.camps-plan-weeks li[data-filled="true"] { background:#e2f4ef; }
+.camps-plan-weeks .camps-clear { display:block; }
+.camps-map { display:grid; gap:14px; }
+.camps-map-canvas { isolation:isolate; width:100%; height:clamp(300px,50vh,470px); border:1px solid var(--sb-line); border-radius:12px; }
+.camps-map p { margin:0; font-size:14px; }
+.camps-map-marker { display:grid!important; place-items:center; border-radius:50%; background:var(--sb-accent-ink); border:2px solid white; box-shadow:0 1px 4px #0006; color:white; font:700 12px/1 var(--sb-sans); }
+@media (max-width: 640px) {
+  .camps-mode { gap:6px; }
+  .camps-mode .camps-plan-link { margin-left:0; }
+  .camps-toggle, .camps-mode button { font-size:13.5px; padding-inline:10px; }
+  .camps-toggles { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .camps-toggles:has(:nth-child(5):last-child) { grid-template-columns:repeat(6,minmax(0,1fr)); }
+  .camps-toggles:has(:nth-child(5):last-child) > button { grid-column:span 2; padding-inline:4px; }
+  .camps-toggles:has(:nth-child(5):last-child) > button:nth-child(n+4) { grid-column:span 3; }
+  .camps-view-switch a { margin-left:0; }
 }

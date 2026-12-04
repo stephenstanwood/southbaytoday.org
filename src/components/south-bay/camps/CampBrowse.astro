@@ -1,0 +1,197 @@
+---
+import { LATEST_SEASON, ageSpan, cityHref, operatorHref, type Group } from "../../../lib/south-bay/campFinder";
+import CampRows from "./CampRows.astro";
+
+interface Props {
+  groups: Group[];
+  groupType: "city" | "operator";
+  showOperator?: boolean;
+}
+
+const { groups, groupType, showOperator = false } = Astro.props;
+const uniqueCount = new Set(groups.flatMap((group) => group.programs.map((p) => p.id))).size;
+const folded = groups.length > 15 || uniqueCount > 60;
+const jumps = groupType === "city" && groups.length > 1;
+const ages = Array.from({ length: 17 }, (_, i) => i + 2);
+---
+
+<div data-camps-browse>
+  <search class="camps-page-filter" data-camp-filter hidden>
+    <form aria-label="Filter camps on this page">
+      <label class="camps-page-field">
+        Search this list
+        <input name="q" type="search" placeholder="Camp, organization or venue" autocomplete="off" />
+      </label>
+      <label class="camps-page-field">
+        Child’s age
+        <select name="age">
+          <option value="">Any age</option>
+          {ages.map((age) => <option value={age}>{age}</option>)}
+        </select>
+      </label>
+      <label class="camps-page-check">
+        <input type="checkbox" name="posted" />
+        {LATEST_SEASON} dates posted
+      </label>
+      <div class="camps-page-filter-status">
+        <p data-camp-count role="status">{uniqueCount} {uniqueCount === 1 ? "program" : "programs"}</p>
+        <button type="button" data-camp-reset hidden>Clear filters</button>
+      </div>
+    </form>
+  </search>
+
+  {jumps && (
+    <nav data-camp-jumps aria-label="Jump to a city on this page">
+      <ul class="camps-jump camps-page-jumps">
+        {groups.map((g) => (
+          <li data-camp-jump={g.slug}>
+            <a href={`#city-${g.slug}`}>{g.name} <span data-camp-group-count>{g.programs.length}</span></a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )}
+
+  {groups.map((g, index) => {
+    const headingHref = groupType === "city" ? cityHref(g.slug) : operatorHref(g.slug);
+    const n = g.programs.length;
+    const ages = groupType === "operator" ? ageSpan(g.programs) : null;
+    return (
+      <section
+        class="camps-group camps-browse-group"
+        id={`${groupType}-${g.slug}`}
+        aria-labelledby={`heading-${groupType}-${g.slug}`}
+        data-camp-group={g.slug}
+        tabindex="-1"
+      >
+        <div class="camps-browse-group-head">
+          <h2 id={`heading-${groupType}-${g.slug}`}>
+            {headingHref ? <a href={headingHref}>{g.name}</a> : g.name}
+          </h2>
+          <p class="camps-group-meta">
+            <span data-camp-group-count>{n} {n === 1 ? "program" : "programs"}</span>
+            {ages && <span data-camp-group-ages> · {ages}</span>}
+          </p>
+        </div>
+        {folded ? (
+          <details class="camps-browse-disclosure" open={index === 0 && n <= 32}>
+            <summary>
+              <span class="camps-browse-expand">Show programs</span>
+              <span class="camps-browse-collapse">Hide programs</span>
+              <span class="camps-sr"> from {g.name}</span>
+            </summary>
+            <CampRows programs={g.programs} showOperator={showOperator} filterable />
+          </details>
+        ) : <CampRows programs={g.programs} showOperator={showOperator} filterable />}
+      </section>
+    );
+  })}
+  <p class="camps-browse-empty" data-camp-empty hidden>No camps match these filters. Try another search or clear the filters.</p>
+</div>
+
+<script>
+  import { matchesAge } from "../../../lib/south-bay/campFormat";
+  import { normalizeName } from "../../../lib/south-bay/normalizeName";
+
+  function mountCampBrowse(browse: HTMLElement) {
+    const controls = browse.querySelector<HTMLElement>("[data-camp-filter]")!;
+    const form = controls.querySelector<HTMLFormElement>("form")!;
+    const status = form.querySelector<HTMLElement>("[data-camp-count]")!;
+    const reset = form.querySelector<HTMLButtonElement>("[data-camp-reset]")!;
+    const search = form.elements.namedItem("q") as HTMLInputElement;
+    const age = form.elements.namedItem("age") as HTMLSelectElement;
+    const posted = form.elements.namedItem("posted") as HTMLInputElement;
+    const empty = browse.querySelector<HTMLElement>("[data-camp-empty]")!;
+    const jumpNav = browse.querySelector<HTMLElement>("[data-camp-jumps]");
+    const jumps = new Map(Array.from(browse.querySelectorAll<HTMLElement>("[data-camp-jump]")).map((item) => [item.dataset.campJump, item]));
+    const groups = Array.from(browse.querySelectorAll<HTMLElement>("[data-camp-group]"), (section) => {
+      const details = section.querySelector("details");
+      return {
+        section,
+        details,
+        initiallyOpen: details?.open ?? false,
+        count: section.querySelector<HTMLElement>("[data-camp-group-count]")!,
+        ageRange: section.querySelector<HTMLElement>("[data-camp-group-ages]"),
+        jump: jumps.get(section.dataset.campGroup),
+        rows: Array.from(section.querySelectorAll<HTMLElement>("[data-camp-row]"), (element) => ({
+          element,
+          id: element.dataset.campRow!,
+          text: element.dataset.campSearch ?? "",
+          ages: element.dataset.campAges ? element.dataset.campAges.split(",").map(Number) as [number, number] : null,
+          grades: element.dataset.campGrades === "true",
+          posted: element.dataset.campPosted === "true",
+        })),
+      };
+    });
+
+    let activeBefore = false;
+    function update() {
+      const words = normalizeName(search.value.normalize("NFD").replace(/\p{M}/gu, "")).split(" ").filter(Boolean);
+      const selectedAge = Number(age.value);
+      const active = words.length > 0 || selectedAge > 0 || posted.checked;
+      const matching = new Set<string>();
+      for (const group of groups) {
+        let count = 0;
+        for (const row of group.rows) {
+          const visible = (!posted.checked || row.posted)
+            && (!selectedAge || matchesAge(row.ages, row.grades, selectedAge))
+            && words.every((word) => row.text.includes(word));
+          row.element.hidden = !visible;
+          if (visible) {
+            matching.add(row.id);
+            count++;
+          }
+        }
+        group.section.hidden = count === 0;
+        group.count.textContent = count + (count === 1 ? " program" : " programs");
+        if (group.ageRange) group.ageRange.hidden = active;
+        if (group.jump) {
+          group.jump.hidden = count === 0;
+          group.jump.querySelector<HTMLElement>("[data-camp-group-count]")!.textContent = String(count);
+        }
+        if (group.details) {
+          if (active) group.details.open = count > 0;
+          else if (activeBefore) group.details.open = group.initiallyOpen;
+        }
+      }
+      if (jumpNav) jumpNav.hidden = matching.size === 0;
+      activeBefore = active;
+      status.textContent = matching.size + (matching.size === 1 ? " program" : " programs")
+        + (selectedAge ? ". Camps with unlisted ages are hidden." : "");
+      empty.hidden = matching.size > 0;
+      reset.hidden = !active;
+    }
+
+    function openJump(hash: string) {
+      const section = groups.find((group) => "#" + group.section.id === hash);
+      if (section?.details && !section.section.hidden) section.details.open = true;
+    }
+
+    jumpNav?.addEventListener("click", (event) => {
+      const target = event.target instanceof Element ? event.target.closest("a") : null;
+      if (target?.hash) openJump(target.hash);
+    });
+    window.addEventListener("hashchange", () => openJump(location.hash));
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      update();
+    });
+    let typingTimer = 0;
+    search.addEventListener("input", () => {
+      window.clearTimeout(typingTimer);
+      typingTimer = window.setTimeout(update, 120);
+    });
+    form.addEventListener("change", update);
+    reset.addEventListener("click", () => {
+      window.clearTimeout(typingTimer);
+      form.reset();
+      update();
+      search.focus({ preventScroll: true });
+    });
+    update();
+    openJump(location.hash);
+    controls.hidden = false;
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-camps-browse]").forEach(mountCampBrowse);
+</script>

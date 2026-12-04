@@ -2,32 +2,54 @@
 // The program list on the static camp pages: each row wears its interest's art
 // as a small disc, links to its /camps/<id> page, and has ages, dates and price
 // on the line below.
-import { LATEST_SEASON, programLine, type Program } from "../../../lib/south-bay/campFinder";
-import { TOPIC_ART, TOPIC_COLOR, artTopic } from "../../../lib/south-bay/campFormat";
+import { LATEST_SEASON, addressLines, programLine, type Program } from "../../../lib/south-bay/campFinder";
+import { TOPIC_ART, TOPIC_COLOR, TOPIC_LABELS, artTopic } from "../../../lib/south-bay/campFormat";
+import { CAMP_TERM_LABELS } from "../../../lib/south-bay/campPages";
+import { normalizeName } from "../../../lib/south-bay/normalizeName";
 
 interface Props {
   programs: Program[];
-  /** add the organization to each line (city and interest pages group by city) */
+  /** Add the organization to each line on interest and nearby lists. */
   showOperator?: boolean;
   /** add the city to each line */
   showCity?: boolean;
+  filterable?: boolean;
 }
 
-const { programs, showOperator = false, showCity = false } = Astro.props;
+const { programs, showOperator = false, showCity = false, filterable = false } = Astro.props;
 ---
 
 <ul class="camps-rows">
   {programs.map((p) => {
     const topic = artTopic(p.name, p.topics);
+    const search = filterable ? normalizeName([
+      p.name, p.operator, p.city, p.venue, p.variant,
+      ...p.topics.map((t) => TOPIC_LABELS[t] ?? t), ...addressLines(p),
+    ].filter(Boolean).join(" ").normalize("NFD").replace(/\p{M}/gu, "")) : undefined;
+    const term = p.term && p.term !== "summer" ? CAMP_TERM_LABELS[p.term] : null;
+    const variant = [p.variant, p.venue].find((value) => value && !p.name.toLowerCase().includes(value.toLowerCase()));
     return (
-      <li data-color={(topic && TOPIC_COLOR[topic]) || "violet"}>
+      <li
+        data-color={(topic && TOPIC_COLOR[topic]) || "violet"}
+        data-camp-row={filterable ? p.id : undefined}
+        data-camp-search={search}
+        data-camp-ages={filterable && p.ages ? [p.ages.min, p.ages.max].join(",") : undefined}
+        data-camp-grades={filterable && p.ages?.unit === "grades" ? "true" : undefined}
+        data-camp-posted={filterable && p.season === LATEST_SEASON && p.sessions.length > 0 ? "true" : undefined}
+      >
         <span class="camps-row-art" aria-hidden="true">
           <img src={TOPIC_ART(topic ?? "general")} alt="" width="480" height="480" loading="lazy" decoding="async" />
         </span>
         <div class="camps-row-body">
           <a href={`/camps/${p.id}`}>{p.name}</a>
-          {p.season !== LATEST_SEASON && <span class="camps-season">{p.season} details</span>}
-          <p>{[showOperator ? p.operator : null, showCity ? p.city : null, programLine(p)].filter(Boolean).join(" · ")}</p>
+          {variant && <p class="camps-row-variant">{variant}</p>}
+          <p>{[
+            p.season !== LATEST_SEASON ? p.season + " archive" : null,
+            term,
+            showOperator ? p.operator : null,
+            showCity ? p.city : null,
+            programLine(p),
+          ].filter(Boolean).join(" · ")}</p>
         </div>
       </li>
     );

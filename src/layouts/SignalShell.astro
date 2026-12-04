@@ -8,6 +8,9 @@ import FoodApp from "../components/south-bay/apps/FoodApp.tsx";
 import CampsApp from "../components/south-bay/apps/CampsApp.tsx";
 import type { Tab } from "../lib/south-bay/types";
 
+import { makeSeed, type CampIndex } from "../lib/south-bay/campDirectory";
+import campsIndex from "../data/south-bay/camp-finder-index.json";
+
 interface Props {
   title?: string;
   description?: string;
@@ -38,7 +41,7 @@ const buildDayPt = new Date().toLocaleDateString("en-CA", { timeZone: "America/L
   title={title}
   description={description}
   ogImage={ogImage}
-  themeColor="#FFF8F2"
+  themeColor="#FFFFFF"
 >
   <Fragment slot="head">
     <slot name="head" />
@@ -50,7 +53,7 @@ const buildDayPt = new Date().toLocaleDateString("en-CA", { timeZone: "America/L
     : initialTab === "government" ? <GovApp client:load buildDayPt={buildDayPt} />
     : initialTab === "technology" ? <TechApp client:load buildDayPt={buildDayPt} />
     : initialTab === "food" ? <FoodApp client:load buildDayPt={buildDayPt} />
-    : initialTab === "camps" ? <CampsApp client:load buildDayPt={buildDayPt} />
+    : initialTab === "camps" ? <CampsApp client:load seed={makeSeed(campsIndex as unknown as CampIndex, buildDayPt)} buildDayPt={buildDayPt} />
     : <SignalApp client:load initialTab={initialTab} />}
   <slot />
 </BaseLayout>

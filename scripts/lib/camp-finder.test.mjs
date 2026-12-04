@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildSnapshot, canonicalCity, displayName, rateLabel, summerWeeks, weekLabel } from "./camp-finder.mjs";
+import { buildSnapshot, canonicalCity, displayName, rateLabel, siteKey, summerWeeks, weekLabel } from "./camp-finder.mjs";
+import { artTopic, formatAges, formatPriceRange, matchesAge, sessionLength } from "../../src/lib/south-bay/campFormat.ts";
 
 const checked = "2026-11-23";
 const src = (url) => ({ url, checked });
@@ -109,18 +110,77 @@ test("a newer season wins a duplicate id, and broken lines are reported", () => 
   assert.equal(problems.length, 2);
 });
 
+test("separate dated school-break editions survive a reused ID with their own sources", () => {
+  const winter = record({
+    season: 2026,
+    dates: [{ start: "2026-12-21", end: "2026-12-23" }],
+    price: { unit: "session", rates: { Tuition: 15000 } },
+    url: "https://camp.example/december",
+    sources: { price: src("https://camp.example/december/tuition") },
+  });
+  const spring = record({
+    dates: [{ start: "2027-03-29", end: "2027-04-02" }],
+    price: { unit: "session", rates: { Tuition: 25000 } },
+    url: "https://camp.example/march",
+    sources: { price: src("https://camp.example/march/tuition") },
+  });
+  const { snapshot, index } = buildSnapshot([winter, spring], { region: "r", regionName: "R" });
+  const [latest, previous] = snapshot.programs;
+  assert.equal(latest.id, spring.id);
+  assert.equal(previous.id, spring.id + "-winter-break-2026");
+  assert.equal(latest.term, "spring-break");
+  assert.equal(previous.term, "winter-break");
+  assert.equal(snapshot.urls[latest.src.price[0]], spring.sources.price.url);
+  assert.equal(snapshot.urls[previous.src.price[0]], winter.sources.price.url);
+  assert.deepEqual(index.programs.map((r) => r.price), [[25000, 25000, "week"], [15000, 15000, "session"]]);
+});
+
+test("a break edition keeps the previous summer under a separate sourced URL", () => {
+  const staleSummer = record({ season: 2025, dates: [{ start: "2025-07-07", end: "2025-07-11" }] });
+  const lastSummer = record({
+    season: 2026,
+    dates: [{ start: "2026-07-13", end: "2026-07-17" }],
+    price: { unit: "session", rates: { Tuition: 15000 } },
+    url: "https://camp.example/summer-2026",
+    sources: { dates: src("https://camp.example/summer-2026/dates") },
+  });
+  const winter = record({
+    dates: [{ start: "2027-02-15", end: "2027-02-19" }],
+    price: { unit: "session", rates: { Tuition: 25000 } },
+    url: "https://camp.example/winter-2027",
+    sources: { dates: src("https://camp.example/winter-2027/dates") },
+  });
+  const opts = { region: "r", regionName: "R" };
+  const { snapshot, index } = buildSnapshot([staleSummer, winter, lastSummer], opts);
+  const [current, archive] = snapshot.programs;
+  assert.deepEqual(snapshot.programs.map((p) => p.id), [winter.id, winter.id + "-summer-2026"]);
+  assert.equal(current.term, "winter-break");
+  assert.equal(archive.term, "summer");
+  assert.equal(snapshot.urls[current.src.dates[0]], winter.sources.dates.url);
+  assert.equal(snapshot.urls[archive.src.dates[0]], lastSummer.sources.dates.url);
+  assert.deepEqual(index.programs.map((r) => r.price), [[25000, 25000, "week"], [15000, 15000, "week"]]);
+  assert.equal(index.programs[1].dateSummary, "Jul\u00a013–17");
+
+  const mixed = { ...winter, dates: [...winter.dates, { start: "2027-07-12", end: "2027-07-16" }] };
+  assert.deepEqual(buildSnapshot([lastSummer, mixed], opts).index.programs.map((r) => r.id), [mixed.id]);
+});
+
 test("multiple-site camps take their first site's city", () => {
-  const { snapshot } = buildSnapshot(
+  const { snapshot, index } = buildSnapshot(
     [JSON.stringify(record({
       address: { kind: "multiple", locations: [
         { street: "477 Fremont Avenue", city: "Los Altos", state: "CA", zip: "94024" },
-        { street: "327 Fremont Avenue", city: "Los Altos", state: "CA", zip: "94024" },
+        { street: "327 Fremont Avenue", city: "Sunnyvale", state: "CA", zip: "94024" },
+        { street: "771 Ann Street", city: "San Jose", state: "CA", zip: "95131" },
       ] },
     }))],
     { region: "r", regionName: "R" },
   );
   assert.equal(snapshot.programs[0].citySlug, "los-altos");
-  assert.equal(snapshot.programs[0].address.multiple.length, 2);
+  assert.equal(snapshot.programs[0].address.multiple.length, 3);
+  assert.deepEqual(index.programs[0].cities, ["sunnyvale", "san-jose"]);
+  assert.match(index.programs[0].searchText, /771 Ann Street/);
+  assert.equal(index.cities.find(({ slug }) => slug === "san-jose").name, "San José");
 });
 
 test("a provider-published $0 rate is kept, not dropped as missing", () => {
@@ -133,4 +193,136 @@ test("a provider-published $0 rate is kept, not dropped as missing", () => {
   });
   assert.equal(snapshot.programs[0].price.rates[0].cents, 0);
   assert.deepEqual(index.programs[0].price.slice(0, 2), [0, 0]);
+});
+
+test("summer overlap, winter dates, and archive summaries stay in their own views", () => {
+  const { index, snapshot, problems } = buildSnapshot([
+    record({ dates: [
+      { start: "2027-01-04", end: "2027-01-04", term: "in-service" },
+      { start: "2027-05-31", end: "2027-06-04" },
+      { start: "2027-06-07", end: "2027-06-11", term: "in-service" },
+      { start: "2027-06-31", end: "2027-07-02" },
+    ], price: "not yet posted" }),
+    record({ id: "winter", dates: [{ start: "2026-12-21", end: "2026-12-24" }], season: 2026 }),
+    record({ id: "spring", dates: [{ start: "2027-04-05", end: "2027-04-09" }] }),
+    record({ id: "summer-archive", dates: [{ start: "2026-07-13", end: "2026-07-17" }], season: 2026 }),
+  ], { region: "r", regionName: "R" });
+  assert.deepEqual(problems, []);
+  const [mixed, spring, archive, winter] = index.programs;
+  assert.equal(snapshot.programs[0].sessions.length, 3);
+  assert.equal(mixed.term, "summer");
+  assert.deepEqual(mixed.sessions, [["2027-05-31", "2027-06-04"]]);
+  assert.deepEqual(mixed.breakSessions, [["2027-01-04", "2027-01-04"], ["2027-06-07", "2027-06-11"]]);
+  assert.equal(spring.term, "spring-break");
+  assert.equal(winter.term, "winter-break");
+  assert.deepEqual(winter.sessions, [["2026-12-21", "2026-12-24"]]);
+  assert.equal(archive.sessions, undefined);
+  assert.equal(archive.dateSummary, "Jul\u00a013–17");
+  assert.deepEqual(index.weeks.map((week) => week.start), ["2027-05-31"]);
+  assert.equal(snapshot.counts.postedLatestSeason, 2);
+  assert.equal(snapshot.counts.postedLatestSummer, 1);
+});
+
+test("daily, short-session and multiweek rates have a consistent price unit", () => {
+  const expected = [
+    ["2027-07-12", "day", undefined],
+    ["2027-07-13", "session", undefined],
+    ["2027-07-14", "session", undefined],
+    ["2027-07-15", "week", 61900],
+    ["2027-07-16", "week", 61900],
+    ["2027-07-18", "week", 61900],
+    ["2027-07-23", "session", 30950],
+    ["2027-07-30", "session", 20634],
+  ];
+  for (const [end, per, weeklyCents] of expected) {
+    const { index } = buildSnapshot([record({ dates: [{ start: "2027-07-12", end }] })], { region: "r", regionName: "R" });
+    const [row] = index.programs;
+    assert.deepEqual(row.price, [61900, 61900, per]);
+    assert.equal(row.weeklyCents, weeklyCents);
+  }
+  assert.equal(sessionLength("2027-07-12", "2027-07-12"), "1 day");
+  assert.equal(sessionLength("2027-07-06", "2027-07-09"), "4 days");
+  assert.equal(sessionLength("2027-06-15", "2027-07-24"), "6 weeks");
+});
+
+test("headline tuition excludes application fees, aid and daily drop-ins", () => {
+  const scenarios = [
+    [{ "Session tuition": 185000, "New student registration fee": 3000 }, [185000, 185000, "week"], "fee"],
+    [{ "Four-day session tuition": 27500, "Sliding-scale tuition for eligible campers, minimum": 2000 }, [27500, 27500, "week"], "aid"],
+    [{ "Program tuition ($75 application fee separate, waiver may be available)": 0, "Total with $75 application fee, if not waived": 7500 }, [0, 0, "week"], "fee"],
+    [{ "All five days, 8:30 a.m.–3 p.m.": 69900, "1–4 days, price per day, 8:30 a.m.–3 p.m.": 15900 }, [69900, 69900, "week"], "drop-in"],
+  ];
+  for (const [rates, expected, kind] of scenarios) {
+    const { index, snapshot } = buildSnapshot([record({ price: { unit: "session", rates } })], { region: "r", regionName: "R" });
+    assert.deepEqual(index.programs[0].price, expected);
+    assert.equal(snapshot.programs[0].price.rates[1].kind, kind);
+  }
+  assert.equal(formatPriceRange([0, 0, "session"]), "Free");
+});
+
+test("daily-only options and bundled care keep the published rate", () => {
+  const dayOnly = record({ price: { unit: "session", rates: { "Morning half day (9 am–1 pm), per day": 7000, "Full day (9 am–5 pm), per day": 12000 } } });
+  const bundledCare = record({
+    id: "scheduled-robot-lab-sunnyvale-ca",
+    price: { unit: "session", rates: { "9 a.m.–4 p.m. with optional care 8–9 a.m. and 4–5 p.m. included · $125 deposit": 86500 } },
+  });
+  const { index } = buildSnapshot([dayOnly, bundledCare], { region: "r", regionName: "R" });
+  const [day, care] = index.programs;
+  assert.deepEqual(day.price, [7000, 12000, "day"]);
+  assert.equal(day.weeklyCents, undefined);
+  assert.equal(day.halfDay, true);
+  assert.equal(day.fullDay, true);
+  assert.deepEqual(care.price, [86500, 86500, "week"]);
+  assert.equal(care.hours, "9 a.m.–4 p.m.");
+  assert.equal(care.fullDay, true);
+  assert.equal(care.halfDay, undefined);
+  assert.equal(care.extendedCare, true);
+});
+
+test("venue and track come from the stable source ID", () => {
+  const { index } = buildSnapshot([record({
+    id: "robot-lab-rinconada-park-sunnyvale-ca-power-league",
+    name: "Robot Lab Camp",
+    sourceName: "Robot Lab",
+  })], { region: "r", regionName: "R" });
+  assert.equal(index.programs[0].name, "Robot Lab Camp");
+  assert.equal(index.programs[0].venue, "Rinconada Park");
+  assert.equal(index.programs[0].variant, "Power League");
+});
+
+test("legacy coverage matches the provider across registrars and retains other tenants", () => {
+  const entries = [
+    { name: "YMCA Silicon Valley Day Camps", city: "Multi-city", url: "https://www.ymcasv.org/day-camps" },
+    { name: "Santa Clara Day Camp", city: "Santa Clara", url: "https://apm.activecommunities.com/santaclara/Home" },
+    { name: "Cupertino Summer Camps", city: "Cupertino", url: "https://www.cupertino.gov/camps" },
+    { name: "Camp Cardinal at Stanford", city: "Stanford / Palo Alto", url: "https://rec.stanford.edu/camp-cardinal" },
+    { name: "Mountain View Summer Camps", city: "Mountain View", url: "https://apm.activecommunities.com/mountainview/Home" },
+    { name: "Redwood Grove Camps (Los Altos)", city: "Los Altos", url: "https://www.losaltosca.gov/321/Camps-Classes" },
+    { name: "Mad Science Camp", city: "Multi-city", url: "https://thebayarea.madscience.org" },
+  ];
+  const raws = [
+    record({ id: "ymca", operator: "YMCA of Silicon Valley", url: "https://ymap.ymcasv.org/register" }),
+    record({ id: "santa-clara", operator: "City of Santa Clara Parks & Recreation", url: "https://anc.apm.activecommunities.com/santaclara/activity/search" }),
+    record({ id: "cupertino", operator: "City of Cupertino", address: { city: "Cupertino" }, url: "https://anc.apm.activecommunities.com/cupertino/activity/search" }),
+    record({ id: "stanford", operator: "Stanford Athletics", address: { city: "Stanford" }, url: "https://rec.stanford.edu/tennis" }),
+    record({ id: "redwood-grove", name: "Redwood Grove Summer Camps", operator: "City of Los Altos Parks & Recreation", address: { city: "Los Altos" }, url: "https://www.losaltosca.gov/322/Internal-Summer-Camps" }),
+    record({ id: "mad-science", name: "Mad Science: Brixology", operator: "City of Milpitas Recreation and Community Services", address: { city: "Milpitas" }, url: "https://www.milpitas.gov/DocumentCenter/View/9512/" }),
+  ];
+  const { index } = buildSnapshot(raws, { region: "r", regionName: "R", legacy: entries });
+  assert.equal(siteKey(entries[1].url), siteKey(raws[1].url));
+  assert.deepEqual(index.stillToCheck.map((l) => l.name), ["Camp Cardinal at Stanford", "Mountain View Summer Camps"]);
+});
+
+test("match typical ages in grades and honor specific topics in artwork", () => {
+  assert.equal(matchesAge([2, 4], false, 2), true);
+  assert.equal(matchesAge([0, 2], true, 5), true);
+  assert.equal(matchesAge([0, 2], true, 8), true);
+  assert.equal(matchesAge([0, 2], true, 9), false);
+  assert.equal(matchesAge(null, false, 5), false);
+  assert.equal(formatAges([-1, 1], true), "Grades TK–1");
+  assert.equal(artTopic("Art Beat: Fairy Gardens Camp", ["arts"]), "arts");
+  assert.equal(artTopic("Art Camp - The Great Outdoors", ["general"]), "arts");
+  assert.equal(artTopic("Ancestral Survival Skills: The Art of the Scout", ["nature", "adventure"]), "nature");
+  assert.equal(artTopic("Emergency Vet", ["stem"]), "stem");
+  assert.equal(artTopic("Advanced Sailing", ["sports"]), "swim");
 });

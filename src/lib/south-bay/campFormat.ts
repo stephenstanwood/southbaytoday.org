@@ -6,6 +6,8 @@
 // small (the data itself arrives as camp-finder-index.json in the island and
 // camp-finder.json at build time; see scripts/lib/camp-finder.mjs).
 
+import { formatCampDateRange, formatCampSessions, sessionDays, sessionWeeks } from "./campSchedule.mjs";
+
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 export const TOPIC_LABELS: Record<string, string> = {
@@ -29,25 +31,27 @@ export const TOPIC_LABELS: Record<string, string> = {
  *  public/images/camps/ (scripts/camps/generate-camp-art.mjs). */
 export const TOPIC_ART = (topic: string): string => `/images/camps/${topic in TOPIC_LABELS ? topic : "general"}.webp`;
 
-// A program's name often says more than its broad interest: a sailing camp
-// filed under Sports should wear the water art, not the soccer field.
 const NAME_ART: Array<[RegExp, string]> = [
-  [/\b(sail|sailing|kayak|paddle|surf|surfing|windsurf|swim|swimming|dive|diving|water polo|aquatic|rowing|canoe)/i, "swim"],
-  [/\b(cook|cooking|chef|bak(e|ing)|culinary|kitchen)/i, "culinary"],
-  [/\b(martial arts|karate|taekwondo|judo|kung fu|soccer|basketball|baseball|softball|tennis|volleyball|golf|fencing|gymnastics|lacrosse|football|hockey|cheer|track and field)/i, "sports"],
-  [/\b(climb|climbing|ropes|zip ?line|camping|backpacking)/i, "adventure"],
-  [/\b(chess|debate|writing|reading|spelling|tutoring|speech)/i, "academic"],
-  [/\b(music|guitar|piano|drum|drums|band|choir|ukulele|violin|singing|rock band)\b/i, "music"],
-  [/\b(horse|equestrian|riding|farm|zoo|animal|vet|pet)s?\b/i, "animals"],
-  [/\b(hik(e|ing)|nature|outdoor|garden|ecology|wildlife|naturalist)/i, "nature"],
-  [/\b(robot|robotics|coding|code|program+ing|engineer|lego|minecraft|3d|drone|science|stem|math)/i, "stem"],
-  [/\b(art|arts|paint|painting|draw|drawing|ceramic|pottery|craft|crafts|theat(er|re)|drama|acting|dance)/i, "arts"],
+  [/\b(?:sail(?:ing)?|kayak(?:ing)?|paddl(?:e|ing)|surf(?:ing)?|windsurf(?:ing)?|swim(?:ming)?|div(?:e|ing)|water polo|aquatics?|rowing|canoe(?:ing)?)\b/i, "swim"],
+  [/\b(?:climb(?:ing)?|ropes course|zip ?lin(?:e|ing)|camping|backpacking)\b/i, "adventure"],
+  [/\b(?:martial arts|karate|taekwondo|judo|kung fu|soccer|basketball|baseball|softball|tennis|volleyball|golf|fencing|gymnastics|lacrosse|football|hockey|cheer(?:leading)?|track and field)\b/i, "sports"],
+  [/\b(?:art camp|art beat|fine art|painting|drawing|ceramics?|pottery|crafts?|theat(?:er|re)|drama|acting|dance)\b/i, "arts"],
+  [/\b(?:cook(?:ing)?|chefs?|bak(?:e|ing)|culinary|kitchen)\b/i, "culinary"],
+  [/\b(?:robots?|robotics|coding|programming|engineer(?:ing)?|lego|minecraft|3d|drones?|science|stem|math)\b/i, "stem"],
+  [/\b(?:chess|debate|writing|reading|spelling|tutoring|speech)\b/i, "academic"],
+  [/\b(?:music|guitar|piano|drums?|choir|ukulele|violin|singing|rock band)\b/i, "music"],
+  [/\b(?:horse(?:back)?|equestrian|farm|zoo|animal|veterinary|pet)s?\b/i, "animals"],
+  [/\b(?:hik(?:e|ing)|nature|outdoors?|garden(?:ing|s)?|ecology|wildlife|naturalist)\b/i, "nature"],
 ];
 
-/** Which interest's art a program wears: its name first, then its first interest. */
+/** Use a provider's specific topic; the name can clarify a broad category. */
 export function artTopic(name: string, topics: string[]): string | undefined {
-  for (const [pattern, topic] of NAME_ART) if (pattern.test(name)) return topic;
-  return topics[0];
+  const primary = topics[0];
+  if (primary && !["general", "sports"].includes(primary)) return primary;
+  const title = name.replace(/\b(?:the )?art of\b/gi, "");
+  const namedTopic = NAME_ART.find(([pattern]) => pattern.test(title))?.[1];
+  if (primary === "sports" && namedTopic !== "swim" && namedTopic !== "adventure") return primary;
+  return namedTopic ?? primary;
 }
 
 /** Each interest's color from the SBT day arc; camps.css maps the name to a
@@ -75,7 +79,8 @@ export const CITY_PAGE_MIN = 3;
 export const TOPIC_PAGE_MIN = 3;
 export const OPERATOR_PAGE_MIN = 2;
 
-export type PricePer = "week" | "session";
+export type PricePer = "day" | "week" | "session";
+export type CampTerm = "summer" | "winter-break" | "spring-break" | "in-service";
 
 /** 61900 → "$619", 35550 → "$355.50", 117500 → "$1,175" */
 export function formatCents(cents: number): string {
@@ -120,32 +125,39 @@ export function fullDate(iso: string): string {
 
 /** One session: "Jul 12–16", "Jun 28–Jul 2", or a single day "Jul 12". */
 export function formatRange(start: string, end: string): string {
-  if (start === end) return monthDay(start);
-  const [, sm, sd] = parts(start);
-  const [, em, ed] = parts(end);
-  return sm === em
-    ? `${MONTHS[sm - 1]}${NBSP}${sd}–${ed}`
-    : `${MONTHS[sm - 1]}${NBSP}${sd}–${MONTHS[em - 1]}${NBSP}${ed}`;
+  return formatCampDateRange(start, end);
 }
 
 /** Sessions as one short phrase for a card or list row. */
 export function formatSessions(sessions: Array<[string, string]> | undefined, season: number): string {
-  if (!sessions || sessions.length === 0) return `${season} dates not posted yet`;
-  if (sessions.length === 1) return formatRange(sessions[0][0], sessions[0][1]);
-  const first = sessions[0][0];
-  const last = sessions.reduce((max, s) => (s[1] > max ? s[1] : max), sessions[0][1]);
-  return `${sessions.length} sessions, ${formatRange(first, last)}`;
+  return formatCampSessions(sessions, season);
+}
+
+export function sessionLength(start: string, end: string): string {
+  const days = sessionDays(start, end);
+  if (!Number.isFinite(days) || days < 1) return "";
+  const weeks = sessionWeeks(days);
+  if (weeks && weeks > 1) return `${weeks} weeks`;
+  return days === 1 ? "1 day" : `${days} days`;
 }
 
 /** [7, 9] → "Ages 7–9"; grade ranges read "Grades K–5". */
-export function formatAges(ages: [number, number] | undefined | null, grades = false): string {
+export function formatAges(ages: readonly [number, number] | undefined | null, grades = false): string {
   if (!ages) return "Ages not stated";
   const [min, max] = ages;
   if (grades) {
-    const g = (n: number) => (n <= 0 ? "K" : String(n));
+    const g = (n: number) => n < 0 ? "TK" : n === 0 ? "K" : String(n);
     return min === max ? `Grade ${g(min)}` : `Grades ${g(min)}–${g(max)}`;
   }
   return min === max ? `Age ${min}` : `Ages ${min}–${max}`;
+}
+
+/** Published grades match the typical ages during that grade, e.g. K is
+ * ages 5–6. The finder can surface unstated ages separately. */
+export function matchesAge(ages: readonly [number, number] | null | undefined, grades: boolean | undefined, age: number): boolean {
+  if (!ages || !Number.isFinite(age)) return false;
+  const [min, max] = ages;
+  return grades ? age >= min + 5 && age <= max + 6 : age >= min && age <= max;
 }
 
 /** Registration line for a reader on `todayIso`, or null when nothing useful
