@@ -516,6 +516,16 @@ const EDITS = {
       ],
       ["Sábado, 5 de Diciembre de 2026 |", "Sábado, 5 de diciembre de 2026 |"],
       [
+        /Sábado, (\d{1,2} de diciembre de \d{4}) \| (\d{1,2}:\d{2})–(\d{1,2}:\d{2} p\.m\.)/g,
+        "Sábado $1, de $2 a $3",
+      ],
+      ["detectar colisiones ¡y mucho más!", "detectar colisiones y mucho más."],
+      [
+        /Sphero Edu (Thứ Bảy, ngày \d{1,2} tháng \d{1,2} năm \d{4}, từ \d{1,2}:\d{2} chiều đến \d{1,2}:\d{2} chiều) (?=Trẻ em)/g,
+        "Sphero Edu. $1. ",
+      ],
+      [/\b12\/7 [-–—] Skate Park Build Challenge\.?$/g, "Try the Skate Park Build Challenge on 12/7."],
+      [
         "La sesión del 12 de Diciembre es una repetición de la clase impartida el 5 de Diciembre. Ese día se dará prioridad a los estudiantes que no hayan asistido a la sesión del5 de Diciembre.",
         "La sesión del 12 de diciembre repite la clase del 5 de diciembre. Ese día se dará prioridad a los estudiantes que no hayan asistido a la sesión del 5 de diciembre.",
       ],
@@ -3906,6 +3916,7 @@ const EDITS = {
         "The group meets from $1 PM to $2 PM in $3. On the first Friday of each month, it meets in $4.",
       ],
       ...SCCLD_BOOK_DISCUSSION_EDITS,
+      [/^Join us for our monthly book club meeting to discuss both fiction and non-fiction contemporary titles\./g, "This monthly book club discusses contemporary fiction and nonfiction."],
       [
         "A Sheriff's Deputy will read books and share safety tips. Please arrive on time and seating is limited.",
         "A sheriff's deputy will read books and share safety tips. Please arrive on time. Seating is limited.",
