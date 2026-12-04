@@ -2932,6 +2932,22 @@ const CORRECTIONS = [
       return facts;
     },
   },
+  // Athletics identifies the arena and links ticket sales for the noon game.
+  // https://sjsuspartans.com/sports/womens-basketball/schedule/season/2026-27
+  // https://sjsuspartans.com/facilities/provident-credit-union-event-center
+  {
+    date: "2026-12-12",
+    matches: event => event.source === "SJSU Events" && event.city === "san-jose"
+      && !event.virtual && event.time === "12:00 PM"
+      && event.url === "https://events.sjsu.edu/event/womens-basketball-san-jose-state-vs-southern-utah",
+    facts: event => ({
+      ...(!event.address && (!event.venue || event.venue === "San Jose State University") ? {
+        venue: "Provident Credit Union Event Center",
+        address: "290 S. 7th St., San Jose, CA 95112",
+      } : {}),
+      ...(!event.cost && !event.costNote ? { cost: "paid" } : {}),
+    }),
+  },
   // The athletics schedule identifies both UNLV matches at Spartan Gym.
   // This rule is for the Thursday 3 PM listing in the campus calendar.
   // https://sjsuspartans.com/news/2026/11/17/this-week-in-spartan-athletics-november-17-22
@@ -4528,6 +4544,8 @@ const CORRECTIONS = [
       && event.venue === "Homestead High School",
     facts: {
       title: "CEEF & CUSD Run for Great Schools 5K + Kids Dash",
+      address: "21370 Homestead Rd, Cupertino, CA 95014",
+      audienceAge: "all",
       cost: "paid",
       costNote: "Early registration: 5K $35; Kids Dash $15; family of four $90, plus card fees. Prices increase February 14.",
     },
@@ -7039,6 +7057,29 @@ const CORRECTIONS = [
       description: "Fortepianist Elizabeth Dorman and violinist Dorian Bandy perform two Mozart sonatas and Beethoven's variations on a Mozart aria. An informal coffee reception and open house follow.",
       blurb: "Hear Mozart and Beethoven on violin and fortepiano at this noon concert, followed by coffee and an open house.",
     }),
+  },
+  // The open house starts at 1 PM. The free performance begins at 2 PM.
+  // https://www.sjsu.edu/beethoven/events/upcoming-events.php
+  {
+    date: "2026-12-12",
+    url: "https://events.sjsu.edu/event/beethoven-birthday-bash-1456",
+    facts: event => event.cost == null && event.costNote == null ? { cost: "free" } : {},
+    appendAttendanceNote: "Doors open at 1 PM. The 2 PM performance has first-come, first-served seating.",
+  },
+  // The SJSU event page lists separate prices for general admission,
+  // premium seats, students, and SJSU staff and faculty.
+  {
+    date: "2026-12-12",
+    url: "https://events.sjsu.edu/event/home-for-the-holidays-concert",
+    facts: event => {
+      if (event.costNote || event.cost === "free") return {};
+      const prices = "$21 general admission, $33 premium, $16 SJSU staff and faculty, $10 students.";
+      return {
+        cost: event.cost || "paid",
+        costNote: prices,
+        attendanceNote: [event.attendanceNote, prices].filter(Boolean).join(" "),
+      };
+    },
   },
   // Campbell publishes the ticket price and online-only fee for both
   // performances. The theatre's own occurrence pages can omit pricing.

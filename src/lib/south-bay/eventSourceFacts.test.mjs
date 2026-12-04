@@ -366,6 +366,8 @@ test("the Cupertino school fundraiser shows card fees in the published descripti
   ]) {
     const verified = applyVerifiedEventFacts({ ...event, description: "The race supports local schools. " + prices });
     assert.equal(verified.description, "The race supports local schools. Early registration costs $35 for the 5K, $15 for the Kids Dash, or $90 for a family of four, plus card fees. Prices increase February 14.");
+    assert.equal(verified.audienceAge, "all");
+    assert.equal(verified.address, "21370 Homestead Rd, Cupertino, CA 95014");
     assert.deepEqual(applyVerifiedEventFacts(verified), verified);
   }
 });
@@ -3355,6 +3357,42 @@ test("the Beethoven Center's December 3 concert uses the verified program and ad
   assert.equal(applyVerifiedEventFacts({ ...concert, cost: "paid" }).cost, "paid");
   const differentDate = { ...concert, date: "2026-12-04" };
   assert.equal(applyVerifiedEventFacts(differentDate), differentDate);
+});
+
+test("December 12 SJSU listings retain the verified venue and admission details", () => {
+  const game = {
+    source: "SJSU Events", city: "san-jose", date: "2026-12-12", time: "12:00 PM",
+    url: "https://events.sjsu.edu/event/womens-basketball-san-jose-state-vs-southern-utah",
+    venue: null, address: "", cost: null,
+  };
+  const correctedGame = applyVerifiedEventFacts(game);
+  assert.equal(correctedGame.venue, "Provident Credit Union Event Center");
+  assert.match(correctedGame.address, /^290 S\. 7th St/);
+  assert.equal(correctedGame.cost, "paid");
+  assert.deepEqual(applyVerifiedEventFacts({ ...game, time: "6:00 PM" }), { ...game, time: "6:00 PM" });
+  const listedVenue = applyVerifiedEventFacts({ ...game, venue: "Another Arena", address: "Venue address", cost: "free" });
+  assert.equal(listedVenue.venue, "Another Arena");
+  assert.equal(listedVenue.cost, "free");
+
+  const birthday = {
+    date: "2026-12-12", time: "1:00 PM",
+    url: "https://events.sjsu.edu/event/beethoven-birthday-bash-1456",
+  };
+  const correctedBirthday = applyVerifiedEventFacts(birthday);
+  assert.equal(correctedBirthday.cost, "free");
+  assert.equal(correctedBirthday.time, "1:00 PM");
+  assert.match(correctedBirthday.attendanceNote, /2 PM performance.*first-come, first-served/);
+
+  const choir = {
+    date: "2026-12-12", registration: "full",
+    url: "https://events.sjsu.edu/event/home-for-the-holidays-concert",
+  };
+  const correctedChoir = applyVerifiedEventFacts(choir);
+  assert.equal(correctedChoir.cost, "paid");
+  assert.match(correctedChoir.costNote, /\$21 general admission.*\$33 premium.*\$10 students/);
+  assert.equal(correctedChoir.attendanceNote, correctedChoir.costNote);
+  assert.equal(correctedChoir.registration, "full");
+  assert.deepEqual(applyVerifiedEventFacts(correctedChoir), correctedChoir);
 });
 
 test("Jurassic Quest follows the organizer's family format and daily hours", () => {

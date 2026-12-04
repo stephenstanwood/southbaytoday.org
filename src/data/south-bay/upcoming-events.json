@@ -25044,7 +25044,7 @@
       "time": "8:30 AM",
       "endTime": null,
       "venue": "Homestead High School",
-      "address": "Homestead High School, Cupertino",
+      "address": "21370 Homestead Rd, Cupertino, CA 95014",
       "city": "cupertino",
       "category": "family",
       "cost": "paid",
@@ -25054,7 +25054,7 @@
       "kidFriendly": true,
       "costNote": "Early registration: 5K $35; Kids Dash $15; family of four $90, plus card fees. Prices increase February 14.",
       "attendanceNote": "The Kids Dash is for children age 5 and younger.",
-      "audienceAge": "kids",
+      "audienceAge": "all",
       "blurb": "Run or walk the 5K at Homestead High School, with a Kids Dash for ages 5 and younger, sponsor booths and awards.",
       "image": "https://images.unsplash.com/photo-1793993525485-b7e94c296063?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw1fHxydW5uaW5nJTIwc2hvZXMlMjB0cmFja3xlbnwxfDJ8fHwxNzk2MzE4MjUxfDA&ixlib=rb-4.1.0&q=80&w=400",
       "firstSeenAt": "2026-12-02T03:21:28.865Z"
@@ -26885,7 +26885,7 @@
       "address": "150 E San Fernando St, San Jose, CA 95112",
       "city": "san-jose",
       "category": "music",
-      "cost": null,
+      "cost": "free",
       "description": "Celebrate Beethoven's 256th birthday at an open house with music and birthday cake.",
       "url": "https://events.sjsu.edu/event/beethoven-birthday-bash-1456",
       "source": "SJSU Events",
@@ -26893,7 +26893,8 @@
       "kidFriendly": false,
       "audienceAge": "all",
       "blurb": "Tour the Beethoven Center, listen to live music, and have a slice of cake at the open house celebrating Beethoven's 256th birthday.",
-      "firstSeenAt": "2026-12-04T09:31:05.605Z"
+      "firstSeenAt": "2026-12-04T09:31:05.605Z",
+      "attendanceNote": "Doors open at 1 PM. The 2 PM performance has first-come, first-served seating."
     },
     {
       "id": "inbound-2fd9566b6a270e23",
@@ -34907,11 +34908,11 @@
       "displayDate": "Sat, Dec 12",
       "time": "12:00 PM",
       "endTime": "2:00 PM",
-      "venue": null,
-      "address": "",
+      "venue": "Provident Credit Union Event Center",
+      "address": "290 S. 7th St., San Jose, CA 95112",
       "city": "san-jose",
       "category": "sports",
-      "cost": null,
+      "cost": "paid",
       "description": "",
       "url": "https://events.sjsu.edu/event/womens-basketball-san-jose-state-vs-southern-utah",
       "source": "SJSU Events",
@@ -36282,7 +36283,9 @@
       "kidFriendly": false,
       "audienceAge": "all",
       "blurb": "Hear the SJSU Choirs perform their final concert of the year, a holiday program at Mission Santa Clara de Asís.",
-      "firstSeenAt": "2026-12-04T09:31:05.605Z"
+      "firstSeenAt": "2026-12-04T09:31:05.605Z",
+      "costNote": "$21 general admission, $33 premium, $16 SJSU staff and faculty, $10 students.",
+      "attendanceNote": "$21 general admission, $33 premium, $16 SJSU staff and faculty, $10 students."
     },
     {
       "id": "sanjosetheaters-b0df1325bd94550f",
