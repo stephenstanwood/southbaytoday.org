@@ -1,0 +1,20 @@
+---
+interface Props {
+  rates: { label: string; value: string }[];
+  caption: string;
+}
+
+const { rates, caption } = Astro.props;
+---
+
+<table class="camps-rate-table">
+  <caption class="camps-sr">{caption}</caption>
+  <thead>
+    <tr><th scope="col">Rate</th><th scope="col">Price</th></tr>
+  </thead>
+  <tbody>
+    {rates.map(({ label, value }) => (
+      <tr><th scope="row">{label || "Tuition"}</th><td>{value}</td></tr>
+    ))}
+  </tbody>
+</table>

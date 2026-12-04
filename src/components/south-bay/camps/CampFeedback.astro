@@ -6,19 +6,26 @@
 // The script comes first so no whitespace lands between the link and the
 // punctuation that follows it.
 interface Props {
-  subject: string;
+  camp: { id: string; name: string; city: string };
   label?: string;
 }
 
-const { subject, label = "Tell us" } = Astro.props;
+const { camp, label = "Tell us" } = Astro.props;
+const subject = `Camp listing: ${camp.name} (${camp.city})`;
 const href = `mailto:hello@southbaytoday.org?subject=${encodeURIComponent(subject)}`;
 ---
 
 <script is:inline>
   document.addEventListener("click", function (e) {
-    var link = e.target && e.target.closest ? e.target.closest("[data-feedback]") : null;
-    if (!link || !window.__sbtFeedbackReady) return;
+    var link = e.target && e.target.closest ? e.target.closest("[data-feedback-camp-id]") : null;
+    if (!link || !window.__sbtFeedbackReady || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    window.dispatchEvent(new CustomEvent("sbt:feedback", { detail: { type: link.getAttribute("data-feedback") } }));
+    window.dispatchEvent(new CustomEvent("sbt:feedback", {
+      detail: {
+        type: link.dataset.feedback,
+        camp: { id: link.dataset.feedbackCampId, name: link.dataset.feedbackCampName },
+        trigger: link
+      }
+    }));
   });
-</script><a href={href} data-feedback="correction">{label}</a>
+</script><a href={href} data-feedback="correction" data-feedback-camp-id={camp.id} data-feedback-camp-name={camp.name}>{label}</a>

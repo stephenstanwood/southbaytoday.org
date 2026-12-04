@@ -1,62 +1,44 @@
 ---
-// "YMCA of Silicon Valley summer camps": one organization's sourced programs,
-// grouped by city.
 import CalendarShell from "../../../layouts/CalendarShell.astro";
-import CampRows from "../../../components/south-bay/camps/CampRows.astro";
-import {
-  LATEST_SEASON,
-  OPERATOR_PAGES,
-  ageSpan,
-  cityHref,
-  postedSentence,
-  groupByCity,
-  type Group,
-} from "../../../lib/south-bay/campFinder";
+import CampBrowseHead from "../../../components/south-bay/camps/CampBrowseHead.astro";
+import CampBrowse from "../../../components/south-bay/camps/CampBrowse.astro";
+import { LATEST_SEASON, OPERATOR_PAGES, groupByCity, type Group } from "../../../lib/south-bay/campFinder";
+import { CAMPS_OG_IMAGE, campListJsonLd, isSummerCamp } from "../../../lib/south-bay/campPages";
 
 export function getStaticPaths() {
   return OPERATOR_PAGES.map((operator) => ({ params: { slug: operator.slug }, props: { operator } }));
 }
 
 const { operator } = Astro.props as { operator: Group };
-const groups = groupByCity(operator.programs);
-const ages = ageSpan(operator.programs);
-const cityNames = groups.map((g) => g.name);
-const cityList =
-  cityNames.length <= 2 ? cityNames.join(" and ") : `${cityNames.slice(0, -1).join(", ")} and ${cityNames.at(-1)}`;
-
-const title = `${operator.name} summer camps (${LATEST_SEASON}) — South Bay Today`;
-const description =
-  `${operator.programs.length} ${operator.name} summer camp programs in ${cityList}: ages, dates, prices and ` +
-  `financial aid from its own pages.`;
+const summer = operator.programs.filter(isSummerCamp);
+const isSummer = summer.length > 0;
+const programs = isSummer ? summer : operator.programs;
+const groups = groupByCity(programs);
+const cities = new Intl.ListFormat("en", { style: "long", type: "conjunction" }).format(groups.map((g) => g.name));
+const heading = `${operator.name} ${isSummer ? "summer camps" : "school-break camps"}`;
+const path = `/camps/operator/${operator.slug}`;
+const filterHref = `/camps?q=${encodeURIComponent(operator.name)}${isSummer ? "" : "&term=breaks"}`;
+const breaksHref = isSummer && operator.programs.length > summer.length ? `${filterHref}&term=breaks` : null;
+const summary = `${programs.length} ${programs.length === 1 ? "program" : "programs"} in ${cities}`;
+const title = `${heading} (${LATEST_SEASON}) — South Bay Today`;
+const description = `${heading}. ${summary}, with ages, dates, prices and links to register.`;
+const jsonLd = campListJsonLd(heading, path, groups.flatMap((group) => group.programs));
 ---
 
-<CalendarShell title={title} description={description} activeTab="camps">
+<CalendarShell title={title} description={description} ogImage={CAMPS_OG_IMAGE} activeTab="camps">
+  <script slot="head" type="application/ld+json" set:html={jsonLd} />
   <div class="camps-page">
     <nav class="camps-crumbs" aria-label="Breadcrumb">
       <a href="/camps">Summer camps</a>
       <span aria-hidden="true">/</span>
-      <span>{operator.name}</span>
+      <span aria-current="page">{operator.name}</span>
     </nav>
 
-    <h1>{operator.name} summer camps</h1>
-    <p class="camps-page-sub">
-      {operator.programs.length} programs in {cityList}{ages ? `, ${ages.toLowerCase()}` : ""}, each taken from
-      {" "}{operator.name}'s own pages.
-      {postedSentence(operator.programs)}
-    </p>
-
-    {groups.length > 1 && (
-      <ul class="camps-jump" aria-label="Cities">
-        {groups.map((g) => <li><a href={`#city-${g.slug}`}>{g.name}</a></li>)}
-      </ul>
-    )}
-
-    {groups.map((g) => (
-      <section class="camps-group" id={`city-${g.slug}`} aria-label={g.name}>
-        <h2><a href={cityHref(g.slug)}>{g.name}</a></h2>
-        <p class="camps-group-meta">{g.programs.length} program{g.programs.length === 1 ? "" : "s"}</p>
-        <CampRows programs={g.programs} />
-      </section>
-    ))}
+    <CampBrowseHead heading={heading} summary={summary} programs={programs} />
+    <div class="camps-browse-links">
+      <a href={filterHref} class="sb-btn sb-btn--quiet">Open in Camp Finder <span aria-hidden="true">→</span></a>
+      {breaksHref && <a href={breaksHref}>School-break camps <span aria-hidden="true">→</span></a>}
+    </div>
+    <CampBrowse groups={groups} groupType="city" />
   </div>
 </CalendarShell>

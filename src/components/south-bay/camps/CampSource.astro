@@ -2,6 +2,7 @@
 // "From ymcasv.org (PDF) · checked Nov 23, 2026": where one fact on a camp
 // page came from. Renders nothing when the record names no source.
 import { fullDate } from "../../../lib/south-bay/campFormat";
+import { sourceFormat } from "../../../lib/south-bay/campDetail";
 
 interface Props {
   source: { url: string; checked: string } | null;
@@ -16,12 +17,12 @@ if (source) {
     host = "the camp's page";
   }
 }
-const pdf = source ? /\.pdf($|[?#])/i.test(source.url) : false;
+const format = source ? sourceFormat(source.url) : null;
 ---
 
 {source && (
   <span class="camps-source">
-    From <a href={source.url} target="_blank" rel="noopener nofollow">{host}{pdf ? " (PDF)" : ""}</a>
+    From <a href={source.url} target="_blank" rel="noopener nofollow">{host}{format ? ` (${format})` : ""}</a>
     {" · "}checked {fullDate(source.checked)}
   </span>
 )}

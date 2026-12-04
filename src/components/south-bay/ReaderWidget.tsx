@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 
 type TipType = 'event' | 'tip' | 'correction' | 'feedback';
 type Status = 'idle' | 'open' | 'sending' | 'sent' | 'error';
+type CampContext = { id: string; name: string };
 
 const TYPE_OPTIONS: { value: TipType; label: string; emoji: string; placeholder: string }[] = [
   { value: 'event',      label: 'Event',      emoji: '📅', placeholder: "What's happening, when, and where?" },
@@ -15,9 +16,11 @@ export default function ReaderWidget() {
   const [type, setType] = useState<TipType>('feedback');
   const [message, setMessage] = useState('');
   const [email, setEmail] = useState('');
+  const [camp, setCamp] = useState<CampContext | null>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const fabRef = useRef<HTMLButtonElement>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
   // Set when the panel closes from the keyboard, the close button, or a
   // finished send, so focus lands back on the button instead of <body>. An
   // outside click leaves focus wherever the reader clicked.
@@ -27,7 +30,7 @@ export default function ReaderWidget() {
     if (status === 'open') textareaRef.current?.focus();
     if (status === 'idle' && restoreFocusRef.current) {
       restoreFocusRef.current = false;
-      fabRef.current?.focus();
+      (openerRef.current?.isConnected ? openerRef.current : fabRef.current)?.focus();
     }
   }, [status]);
 
@@ -38,12 +41,15 @@ export default function ReaderWidget() {
 
   // Pages can open the panel on a given kind of message ("Spot something out
   // of date? Tell us" on the camp pages): dispatch `sbt:feedback` with
-  // { type }. The ready flag lets those buttons fall back to email until this
+  // { type, camp?, trigger? }. The ready flag lets those links use email until this
   // island has hydrated.
   useEffect(() => {
     const open = (e: Event) => {
-      const wanted = (e as CustomEvent<{ type?: TipType }>).detail?.type;
+      const detail = (e as CustomEvent<{ type?: TipType; camp?: CampContext; trigger?: HTMLElement }>).detail;
+      const wanted = detail?.type;
       if (wanted && TYPE_OPTIONS.some((o) => o.value === wanted)) setType(wanted);
+      setCamp(detail?.camp?.id && detail.camp.name ? detail.camp : null);
+      openerRef.current = detail?.trigger ?? null;
       setStatus('open');
     };
     const w = window as Window & { __sbtFeedbackReady?: boolean };
@@ -80,7 +86,7 @@ export default function ReaderWidget() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           type,
-          message: message.trim(),
+          message: activeCamp ? `Camp listing: ${activeCamp.name} (${activeCamp.id})\n\n${message.trim()}` : message.trim(),
           page: window.location.href,
           email: email.trim() || undefined,
         }),
@@ -101,7 +107,13 @@ export default function ReaderWidget() {
   };
 
   const currentType = TYPE_OPTIONS.find(o => o.value === type)!;
+  const activeCamp = type === 'correction' ? camp : null;
   const canSend = message.trim().length > 0 && status !== 'sending';
+  const openFromButton = () => {
+    openerRef.current = null;
+    if (!message.trim()) setCamp(null);
+    setStatus('open');
+  };
 
   // Styles live in chrome.css (.rw-*). The fixed FAB sits above the safe-area
   // inset (iOS home-indicator strip) and rests at reduced opacity so it doesn't
@@ -109,7 +121,7 @@ export default function ReaderWidget() {
   // padding on phones.
   if (status === 'idle') {
     return (
-      <button ref={fabRef} type="button" className="rw-fab" onClick={() => setStatus('open')} aria-label="Submit a tip or feedback">
+      <button ref={fabRef} type="button" className="rw-fab" onClick={openFromButton} aria-label="Submit a tip or feedback">
         <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
           <path fillRule="evenodd" d="M10 2c-2.236 0-4.43.18-6.57.524C1.993 2.755 1 4.014 1 5.426v5.148c0 1.413.993 2.67 2.43 2.902 1.168.188 2.352.327 3.55.414.28.02.521.18.642.413l1.713 3.293a.75.75 0 0 0 1.33 0l1.713-3.293c.121-.233.362-.393.642-.413 1.198-.087 2.382-.226 3.55-.414 1.437-.231 2.43-1.49 2.43-2.902V5.426c0-1.413-.993-2.67-2.43-2.902A41.803 41.803 0 0 0 10 2Z" clipRule="evenodd" />
         </svg>
@@ -162,6 +174,7 @@ export default function ReaderWidget() {
           ))}
         </div>
 
+        {activeCamp && <p className="camps-feedback-context">Correction for <strong>{activeCamp.name}</strong></p>}
         <textarea
           ref={textareaRef}
           className="rw-field"
