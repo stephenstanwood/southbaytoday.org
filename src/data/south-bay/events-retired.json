@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-04T09:31:05.872Z",
+  "updatedAt": "2026-12-04T17:41:42.323Z",
   "retainDays": 90,
-  "count": 8161,
+  "count": 8162,
   "entries": [
     {
       "slug": "2026-09-11-a-gentleman-s-guide-to-love-and-murder",
@@ -167443,6 +167443,28 @@
       }
     },
     {
+      "slug": "2026-12-04-housing-resource-navigator-drop-in-hours",
+      "retiredAt": "2026-12-04T17:41:42.323Z",
+      "event": {
+        "id": "sjpl-6aee27daf4d1423e2ce5e6f4",
+        "title": "Housing Resource Navigator Drop-in Hours",
+        "date": "2026-12-04",
+        "time": "9:00 AM",
+        "endTime": "12:00 PM",
+        "venue": "King Library",
+        "address": "150 E San Fernando St San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6aee27daf4d1423e2ce5e6f4",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/dbf4242793db9894f428459f6bce2997/sjplbet_communityresources.png",
+        "blurb": "Meet with a peer navigator on a first-come, first-served basis to find shelter, sign up for services and take steps toward stable housing.",
+        "description": "Get help finding shelter and other services you need. Meet with a peer navigator from The United Effort Organization who can help you find resources, sign up for services, connect with your support team, and take steps toward stable housing. Navigators are available on a first-come, first-served basis. Assistance is available in Spanish, Vietnamese, and Chinese.",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "community",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
       "slug": "2026-12-04-joseph",
       "retiredAt": "2026-11-26T00:15:15.984Z",
       "event": {
@@ -167547,6 +167569,25 @@
         "kidFriendly": false,
         "category": "education",
         "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-04-rorate-caeli-a-mass-at-dawn",
+      "retiredAt": "2026-12-04T17:41:42.323Z",
+      "event": {
+        "id": "scu-0a025baee8e2776b",
+        "title": "Rorate Caeli: A Mass at Dawn",
+        "date": "2026-12-04",
+        "time": "6:15 AM",
+        "venue": "Jesuit Community Chapel",
+        "city": "santa-clara",
+        "url": "https://events.scu.edu/center-for-spirituality-and-faith/event/534717-rorate-caeli-a-mass-at-dawn",
+        "image": "https://events.scu.edu/live/image/gid/20/width/1260/height/630/crop/1/996_mass_5_2.jpg",
+        "blurb": "Attend Rorate Caeli, a Mass held at the Jesuit Community Chapel in the early morning hours before sunrise.",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "community",
+        "source": "Santa Clara University"
       }
     },
     {
@@ -174352,26 +174393,6 @@
         "kidFriendly": false,
         "category": "arts",
         "source": "The Pear Theatre"
-      }
-    },
-    {
-      "slug": "2027-05-02-lucas-and-arthur-jussen-piano-duo-recital",
-      "retiredAt": "2026-12-03T16:32:23.296Z",
-      "event": {
-        "id": "inbound-0c29dda73b33f997",
-        "title": "Lucas & Arthur Jussen Piano Duo Recital",
-        "date": "2027-05-02",
-        "time": "2:30 PM",
-        "venue": "Bing Concert Hall",
-        "address": "Bing Concert Hall, Stanford, CA",
-        "city": "palo-alto",
-        "url": "https://live.stanford.edu/events/26-27season/bing-concert-hall/lucas-and-arthur-jussen/",
-        "image": "https://images.unsplash.com/photo-1705353170452-e5b7be144833?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw0fHxwaWFubyUyMGtleXMlMjBrZXlib2FyZHxlbnwxfDJ8fHwxNzk2MzE4MjQ5fDA&ixlib=rb-4.1.0&q=80&w=400",
-        "blurb": "Hear piano duo Lucas and Arthur Jussen play two-piano and four-hand works by Mendelssohn, Schubert, and Milhaud, plus Ravel and Stravinsky adaptations.",
-        "description": "Leading piano duo Lucas and Arthur Jussen perform two-piano and four-hand rarities by Mendelssohn, Schubert, and Milhaud, plus adaptations of Ravel's La valse and Stravinsky's The Rite of Spring.",
-        "kidFriendly": false,
-        "category": "music",
-        "source": "City Newsletter"
       }
     },
     {

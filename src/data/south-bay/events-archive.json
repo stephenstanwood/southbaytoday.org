@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-04T13:40:18.696Z",
-  "eventCount": 4260,
+  "updatedAt": "2026-12-04T17:41:42.276Z",
+  "eventCount": 4262,
   "events": [
     {
       "id": "0173100d00aa",
@@ -100557,6 +100557,53 @@
       "blurb": "Visit Frosty's Christmas Bar, a holiday-themed pop-up at The Continental Bar's lounge and patio in San Jose.",
       "image": "https://images.unsplash.com/photo-1785918956153-6bcf4e8aa56f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxjb2NrdGFpbHMlMjBnbGFzcyUyMGJhcnxlbnwxfDJ8fHwxNzk2MzE4MjQ2fDA&ixlib=rb-4.1.0&q=80&w=400",
       "firstSeenAt": "2026-12-04T05:21:59.883Z"
+    },
+    {
+      "id": "scu-0a025baee8e2776b",
+      "title": "Rorate Caeli: A Mass at Dawn",
+      "date": "2026-12-04",
+      "displayDate": "Fri, Dec 4",
+      "time": "6:15 AM",
+      "endTime": null,
+      "venue": "Jesuit Community Chapel",
+      "address": "",
+      "city": "santa-clara",
+      "category": "community",
+      "cost": "free",
+      "description": "",
+      "url": "https://events.scu.edu/center-for-spirituality-and-faith/event/534717-rorate-caeli-a-mass-at-dawn",
+      "source": "Santa Clara University",
+      "kidFriendly": false,
+      "audienceAge": "all",
+      "blurb": "Attend Rorate Caeli, a Mass held at the Jesuit Community Chapel in the early morning hours before sunrise.",
+      "image": "https://events.scu.edu/live/image/gid/20/width/1260/height/630/crop/1/996_mass_5_2.jpg",
+      "firstSeenAt": "2026-11-30T18:08:59.091Z"
+    },
+    {
+      "id": "sjpl-6aee27daf4d1423e2ce5e6f4",
+      "title": "Housing Resource Navigator Drop-in Hours",
+      "date": "2026-12-04",
+      "displayDate": "Fri, Dec 4",
+      "time": "9:00 AM",
+      "endTime": "12:00 PM",
+      "venue": "King Library",
+      "address": "150 E San Fernando St San Jose",
+      "city": "san-jose",
+      "category": "community",
+      "cost": "free",
+      "description": "Get help finding shelter and other services you need. Meet with a peer navigator from The United Effort Organization who can help you find resources, sign up for services, connect with your support team, and take steps toward stable housing. Navigators are available on a first-come, first-served basis. Assistance is available in Spanish, Vietnamese, and Chinese.",
+      "sourceAudiences": [
+        "Adults, ages 18+",
+        "Seniors, ages 65+"
+      ],
+      "attendanceNote": "Navigators are available on a first-come, first-served basis.",
+      "url": "https://sjpl.bibliocommons.com/events/6aee27daf4d1423e2ce5e6f4",
+      "source": "San Jose Public Library",
+      "kidFriendly": false,
+      "audienceAge": "adult",
+      "blurb": "Meet with a peer navigator on a first-come, first-served basis to find shelter, sign up for services and take steps toward stable housing.",
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/dbf4242793db9894f428459f6bce2997/sjplbet_communityresources.png",
+      "firstSeenAt": "2026-12-01T23:11:55.715Z"
     }
   ]
 }
