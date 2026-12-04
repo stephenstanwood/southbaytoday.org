@@ -29,6 +29,7 @@ const NUMU_FESTIVE_NIGHT_ADMISSION = "$5 general admission. Free for NUMU member
 const SAMARA_JOY_PROGRAM = "https://sanjosejazz.org/events/an-evening-with-samara-joy/";
 const SUNNYVALE_SANTA_TICKETS = "https://anc.apm.activecommunities.com/sunnyvaleactivities/activity/search/detail/2146?onlineSiteId=0&locale=en-US&from_original_cui=true";
 const SUNNYVALE_SANTA_PRICE = "$15 per person before fees. Children 2 and under are free and do not need a ticket.";
+const CHANTICLEER_MATINEE_URL = "https://www.chanticleer.org/202627-concerts/2026/9/13/san-francisco-ksb3m-sstnd-yb6xe-b5nnr-zgl6d-99cy3-4ptxa-an42e-p9m93-3cbht-r84kd";
 
 const ALMADEN_TECH_HELP_COPY = [
   [/\bLibby \(formerly OverDrive\)/gi, "Libby from OverDrive"],
@@ -179,6 +180,44 @@ function gambleGardenAdmissionFacts(event, cost, costNote) {
 // Only the first matching correction applies. Extend an existing occurrence's
 // rule when revisiting it so newer metadata cannot mask its earlier copy repair.
 const CORRECTIONS = [
+  // The Chinese Historical & Cultural Project confirms the ceremony and
+  // location. The city's park page and council memo give different acreages.
+  // https://www.sanjoseca.gov/your-government/departments-offices/parks-recreation-neighborhood-services/in-the-works
+  {
+    date: "2026-12-09",
+    matches: (event) => event.source === "City Newsletter" && event.city === "san-jose"
+      && event.title === "Bill Kee Park Groundbreaking Ceremony" && /\bRinconada Drive\b/i.test(event.address || ""),
+    facts: {
+      url: "https://www.chcp.org/event-6937087",
+      venue: "Bill Kee Park site",
+      category: "community",
+      kidFriendly: false,
+      description: "San José breaks ground on Bill Kee Park at the end of Rinconada Drive. The park plans include a playground, a walking loop, a pollinator garden, public art and a stormwater capture area.",
+      blurb: "Join the Bill Kee Park groundbreaking at the end of Rinconada Drive in South San José.",
+    },
+  },
+  // Chanticleer's own matinee page gives the end time, and its box office
+  // confirms that tickets are sold for this performance.
+  // https://www.cityboxoffice.com/performancelisting.asp?venue=17&venuename=Mission+Santa+Clara+de+Asis
+  {
+    date: "2026-12-23",
+    url: CHANTICLEER_MATINEE_URL,
+    aliasUrls: ["https://events.scu.edu/center-for-spirituality-and-faith/event/517236-chanticleer-concert"],
+    facts: {
+      title: "A Chanticleer Christmas",
+      url: CHANTICLEER_MATINEE_URL,
+      time: "4:00 PM", endTime: "6:00 PM", cost: "paid",
+      address: "500 El Camino Real, Santa Clara, CA",
+      description: "Chanticleer performs its Christmas program at Mission Santa Clara de Asís. Purchase tickets through the concert page.",
+      blurb: "Hear Chanticleer sing its Christmas program at Mission Santa Clara de Asís.",
+    },
+  },
+  // Stanford Live sells tickets directly from the recital page.
+  {
+    date: "2027-05-02",
+    url: "https://live.stanford.edu/events/26-27season/bing-concert-hall/lucas-and-arthur-jussen/",
+    facts: { cost: "paid" },
+  },
   // The Stanford calendar confirms each tour's full schedule and free entry.
   // The imported newsletter links directly to the RSVP forms.
   {

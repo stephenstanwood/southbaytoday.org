@@ -19,6 +19,41 @@ import { isEventPublishable } from "./eventOccurrence.mjs";
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("Bill Kee Park's groundbreaking keeps its public event link and named location on refresh", () => {
+  const source = {
+    date: "2026-12-09", source: "City Newsletter", city: "san-jose",
+    title: "Bill Kee Park Groundbreaking Ceremony", venue: "Rinconada Drive",
+    address: "Rinconada Drive, adjacent to the Almaden Expressway and Curtner Avenue off-ramp, San José",
+    time: "10:00 AM", endTime: "10:45 AM", category: "outdoor", url: "",
+    description: "City leaders and Bill Kee's family break ground on a 1.2-acre project.",
+    blurb: "Watch city leaders break ground on a 1.2-acre site.",
+  };
+  const event = applyVerifiedEventFacts(source);
+  assert.equal(event.url, "https://www.chcp.org/event-6937087");
+  assert.equal(event.venue, "Bill Kee Park site");
+  assert.equal(event.address, source.address);
+  assert.equal(event.category, "community");
+  assert.doesNotMatch(`${event.description} ${event.blurb}`, /acre/);
+  assert.deepEqual(applyVerifiedEventFacts(event), event);
+});
+
+test("the verified Chanticleer matinee keeps its box-office facts on refresh", () => {
+  const source = {
+    date: "2026-12-23", time: "4:00 PM", title: "Chanticleer Concert", cost: "",
+    url: "https://events.scu.edu/center-for-spirituality-and-faith/event/517236-chanticleer-concert",
+  };
+  const event = applyVerifiedEventFacts(source);
+  assert.equal(event.title, "A Chanticleer Christmas");
+  assert.equal(event.cost, "paid");
+  assert.equal(event.time, "4:00 PM");
+  assert.equal(event.endTime, "6:00 PM");
+  assert.match(event.url, /^https:\/\/www\.chanticleer\.org\/202627-concerts\//);
+  assert.deepEqual(applyVerifiedEventFacts(event), event);
+
+  const otherEvent = { ...source, time: "6:30 PM", url: "https://events.scu.edu/another-concert" };
+  assert.deepEqual(applyVerifiedEventFacts(otherEvent), otherEvent);
+});
+
 test("Stanford curator tours keep their dated calendar links and free admission on refresh", () => {
   const tours = [
     {
