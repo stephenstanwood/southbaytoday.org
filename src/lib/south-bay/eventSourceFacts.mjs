@@ -4766,14 +4766,16 @@ const CORRECTIONS = [
   // Saratoga's calendar gives two concurrent programs at different venues.
   // Map the combined newsletter copy to the Plaza event, and let the separately
   // received carol sing keep its later start and church parking-lot location.
+  // Use the dated Calendar.aspx permalinks; the mobile detail pages return 502.
   {
     date: "2026-12-05",
-    url: "https://www.saratoga.ca.us/m/calendar/event/detail/2705",
+    url: "https://www.saratoga.ca.us/Calendar.aspx?EID=2705",
+    aliasUrls: ["https://www.saratoga.ca.us/m/calendar/event/detail/2705"],
     matches: event => event.source === "City Newsletter" && event.city === "saratoga"
       && /^(?:Saratoga )?Celebration of Light(?: & Community Carol Sing)?$/.test(event.title || "")
       && /^Blaney (?:Park|Plaza)\b/.test(event.venue || "") && !event.url,
     facts: {
-      title: "Saratoga Celebration of Light", url: "https://www.saratoga.ca.us/m/calendar/event/detail/2705",
+      title: "Saratoga Celebration of Light", url: "https://www.saratoga.ca.us/Calendar.aspx?EID=2705",
       venue: "Blaney Plaza", address: "Blaney Plaza, Historic Saratoga Village, Saratoga, CA 95070",
       time: "6:00 PM", endTime: "9:00 PM", category: "community",
       description: "The Saratoga Ministerial Association hosts an evening at Blaney Plaza to celebrate the community's diversity.",
@@ -4782,12 +4784,13 @@ const CORRECTIONS = [
   },
   {
     date: "2026-12-05",
-    url: "https://www.saratoga.ca.us/m/calendar/event/detail/2681",
+    url: "https://www.saratoga.ca.us/Calendar.aspx?EID=2681",
+    aliasUrls: ["https://www.saratoga.ca.us/m/calendar/event/detail/2681"],
     matches: event => event.source === "City Newsletter" && event.city === "saratoga"
       && /^(?:Saratoga Federated Church )?Community Carol Sing$/.test(event.title || "")
       && /^Saratoga Federated Church\b/.test(event.venue || "") && !event.url,
     facts: {
-      title: "Saratoga Federated Church Community Carol Sing", url: "https://www.saratoga.ca.us/m/calendar/event/detail/2681",
+      title: "Saratoga Federated Church Community Carol Sing", url: "https://www.saratoga.ca.us/Calendar.aspx?EID=2681",
       venue: "Saratoga Federated Church parking lot", address: "20390 Park Place, Saratoga, CA 95070",
       time: "6:30 PM", endTime: null, category: "music", kidFriendly: true, audienceAge: "all",
       description: "Sing carols around the Christmas tree in the Saratoga Federated Church parking lot. Free cocoa and snacks are available.",
@@ -4797,13 +4800,14 @@ const CORRECTIONS = [
   // Use the city's dated office-hours listing, which gives the exact lot.
   {
     date: "2026-12-05",
-    url: "https://www.saratoga.ca.us/m/calendar/event/detail/2548",
+    url: "https://www.saratoga.ca.us/Calendar.aspx?EID=2548",
+    aliasUrls: ["https://www.saratoga.ca.us/m/calendar/event/detail/2548"],
     matches: event => event.source === "City Newsletter" && event.city === "saratoga"
       && /^Join the Mayor(?: at the Saratoga Farmers['’] Market)?$/.test(event.title || "")
       && event.url === "https://www.cafarmersmkts.com/saratoga-farmers-market",
     facts: {
       title: "Mayor's Office Hours at the Saratoga Farmers' Market",
-      url: "https://www.saratoga.ca.us/m/calendar/event/detail/2548",
+      url: "https://www.saratoga.ca.us/Calendar.aspx?EID=2548",
       address: "West Valley College Parking Lot 3, 14000 Fruitvale Ave, Saratoga, CA 95070",
     },
   },

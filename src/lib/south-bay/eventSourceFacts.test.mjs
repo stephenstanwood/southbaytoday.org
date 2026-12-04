@@ -2152,18 +2152,38 @@ test("Saratoga's Celebration of Light and Community Carol Sing retain their own 
   const ceremony = applyVerifiedEventFacts(combined);
   const singing = applyVerifiedEventFacts(carols);
   assert.deepEqual(applyVerifiedEventFacts(plaza), ceremony);
+  assert.equal(ceremony.url, "https://www.saratoga.ca.us/Calendar.aspx?EID=2705");
   assert.equal(ceremony.venue, "Blaney Plaza");
   assert.equal(ceremony.endTime, "9:00 PM");
+  assert.equal(singing.url, "https://www.saratoga.ca.us/Calendar.aspx?EID=2681");
   assert.equal(singing.venue, "Saratoga Federated Church parking lot");
   assert.equal(singing.time, "6:30 PM");
   assert.equal(singing.endTime, null);
-  assert.notEqual(singing.url, ceremony.url);
+  assert.deepEqual(applyVerifiedEventFacts({
+    ...ceremony, url: "https://www.saratoga.ca.us/m/calendar/event/detail/2705",
+  }), ceremony);
+  assert.deepEqual(applyVerifiedEventFacts({
+    ...singing, url: "https://www.saratoga.ca.us/m/calendar/event/detail/2681",
+  }), singing);
   assert.deepEqual(fuzzyDedupEvents(deduplicateEventSlots([ceremony, applyVerifiedEventFacts(plaza), singing])).kept,
     [ceremony, singing]);
   assert.equal(ceremony.description, verifiedCase.reviewed);
   assert.deepEqual(applyVerifiedEventFacts({ ...ceremony, description: verifiedCase.refreshed }), ceremony);
   assert.deepEqual(applyVerifiedEventFacts(ceremony), ceremony);
   assert.deepEqual(applyVerifiedEventFacts(singing), singing);
+});
+
+test("Saratoga mayoral office hours keep the city's dated calendar permalink", () => {
+  const event = {
+    date: "2026-12-05", city: "saratoga", source: "City Newsletter",
+    title: "Join the Mayor", venue: "Saratoga Farmers' Market",
+    url: "https://www.cafarmersmkts.com/saratoga-farmers-market",
+  };
+  const verified = applyVerifiedEventFacts(event);
+  assert.equal(verified.url, "https://www.saratoga.ca.us/Calendar.aspx?EID=2548");
+  assert.deepEqual(applyVerifiedEventFacts({
+    ...verified, url: "https://www.saratoga.ca.us/m/calendar/event/detail/2548",
+  }), verified);
 });
 
 test("the church bulletin links Blue Christmas and both Christmas Eve services", () => {
