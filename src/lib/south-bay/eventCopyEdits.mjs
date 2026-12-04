@@ -382,6 +382,14 @@ const EDITS = {
     ],
     description: [
       [
+        "The theme of all four classes in December is Christmas/Winter!",
+        "All four December classes have a Christmas and winter theme.",
+      ],
+      [
+        "create their own Christmas and winter-themed props and characters for their movie",
+        "create their own props and characters with Christmas and winter themes for their movie",
+      ],
+      [
         "The librarian will also be there to answer any questions, recommend books, and talk to families! Free, with limited capacity. San José Public Library Storytimes are in alignment with the City's Education and Digital Literacy Initiative.",
         "Families can ask the librarian questions, get book recommendations, or stay to chat. Free, with limited capacity. San José Public Library storytimes align with the city's Education and Digital Literacy Initiative.",
       ],
@@ -2901,6 +2909,7 @@ const EDITS = {
       ],
     ],
     blurb: [
+      ["Make simple stop motion animations with toys and paper", "Make simple stop-motion animations with toys and paper"],
       [
         "Watch a 3D printer in action and learn the basics of designing a project in its software.",
         "Watch a 3D printer in action and learn how its slicing software prepares projects for printing.",
@@ -3541,6 +3550,20 @@ const EDITS = {
       SCCLD_ONLINE_REGISTRATION_EDIT,
     ],
     description: [
+      [
+        /\bCalling all (\d+)\s*[-–]\s*(\d+) graders to join our Freedom Readers Book Club!/g,
+        "Join the Freedom Readers Book Club if you're in grades $1 to $2!",
+      ],
+      ["Our book club selection this month is, ", "This month's book is "],
+      [
+        /\bIn-person registration required and opens on ([A-Za-z]+), ([A-Za-z]+ \d+)(?:st|nd|rd|th)? at the children's reference desk\./g,
+        "In-person registration is required and opens on $1, $2, at the children's reference desk.",
+      ],
+      [
+        "the total number of participants in your team when you register",
+        "the total number of participants on your team when you register",
+      ],
+      [/\bThis program is intended for children from ages (?=\d+ to \d+\.)/g, "This program is for children ages "],
       [
         "This month our book selection is, Blue Stars Vice Principal Problem By Kekla Magoon and Cynthia Leitich Smith.",
         "This month's pick is 'Blue Stars: Mission One: The Vice Principal Problem' by Kekla Magoon and Cynthia Leitich Smith.",
@@ -4197,6 +4220,22 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Team up with family and friends to answer trivia questions for prizes, with teams of 2 to 6 for kids in grades 2 and up with a caretaker.",
+        "Team up with family and friends to answer trivia questions for prizes. Teams of 2 to 6 must include at least one caretaker. Kids in grades 2 and up can play.",
+      ],
+      [
+        "Practice speaking English in a supportive group conversation and meet new people, with no registration and basic English recommended.",
+        "Practice speaking English and meet new people in a supportive group. No registration is required. Basic English is recommended.",
+      ],
+      [
+        "Paint with watercolors at an adult workshop with supplies provided, no registration needed, and seating first-come, first-served.",
+        "Paint with watercolors at a workshop for adults. Supplies are provided. No registration is needed, and seating is first come, first served.",
+      ],
+      [
+        "Hear poems read aloud or share your own at an open mic presented by Poetry Los Altos, no poet required.",
+        "Hear poems read aloud or share your own at an open mic presented by Poetry Los Altos. You don't have to be a poet to attend.",
+      ],
+      [
         "Join fellow 3rd and 4th graders to talk about Blue Star's Vice Principal Problem at this Monday afternoon book club.",
         "Discuss 'Blue Stars: Mission One: The Vice Principal Problem' with other 3rd and 4th graders at this Monday afternoon book club.",
       ],
@@ -4714,6 +4753,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        "and catch Stoney Mountain Ramblers play live at 9:30.",
+        "and hear live music from Stoney Mountain Ramblers at 9:30.",
+      ],
+      [
         "Watch Xina Xurner and Tzotzona perform loud electronic music with physical performance, set against visuals by Christopher Richmond.",
         "See Xina Xurner combine loud electronic music with physical performance. Tzotzona also performs, and Christopher Richmond provides visuals.",
       ],
@@ -4930,6 +4973,10 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "Weekly farmers' market, held rain or shine, with winter produce, baked goods, prepared foods and other vendors.",
+        "The weekly farmers' market runs rain or shine, with vendors selling winter produce, baked goods, prepared foods, and more.",
+      ],
       [
         "Advance registration is strongly recommended, walk-ins are welcome as space permits, and each tour is limited to 20 participants.",
         "Advance registration is strongly recommended. Walk-ins are welcome as space permits. Each tour is limited to 20 participants.",
@@ -5579,6 +5626,7 @@ const EDITS = {
       ],
     ],
     description: [
+      [/\bAmission Information:?\s+Free admission\.?$/g, "Free admission."],
       [
         "Ensemble OH? Presents an evening concert",
         "Ensemble OH? presents an evening concert",
@@ -5832,6 +5880,7 @@ const EDITS = {
   },
   "San Jose Theaters": {
     title: [
+      [/^Jess Lee Radiant (\d{4}) North America Tour-\s+San Jose$/g, "Jess Lee Radiant $1 North America Tour — San Jose"],
       COME_FROM_AWAY_NAME_EDIT,
       // The act's own spelling: https://valerieamyband.com/home
       ["Valeire: A Tribute to Amy Winehouse", "Valerie: A Tribute to Amy Winehouse"],
@@ -6043,6 +6092,11 @@ const EDITS = {
     ],
     blurb: [
       ["an arts-category program", "a program"],
+    ],
+  },
+  "Golden State Road Warriors": {
+    blurb: [
+      ["Sunday’s first game tips off", "Sunday's first game tips off"],
     ],
   },
   "Opera San José": {
