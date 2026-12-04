@@ -1,12 +1,12 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-04T05:14:55.004Z",
+    "generatedAt": "2026-12-04T09:23:56.370Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
-    "eventCount": 211,
+    "eventCount": 207,
     "sourceCount": 19,
     "sources": [
-      "San Jose Jazz (7)",
+      "San Jose Jazz (6)",
       "Linden Tree Books (3)",
       "History San Jose (3)",
       "Montalvo Arts Center (5)",
@@ -18,10 +18,10 @@
       "Santana Row (8)",
       "City of Cupertino (38)",
       "Opera San José (7)",
-      "TheatreWorks Silicon Valley (64)",
+      "TheatreWorks Silicon Valley (63)",
       "Levi's Stadium (1)",
       "SAP Center (12)",
-      "The Tech Interactive (15)",
+      "The Tech Interactive (13)",
       "Books Inc (12)",
       "San Jose Museum of Art (1)",
       "Peninsula Open Space Trust (2)"
@@ -67,8 +67,8 @@
         "id": "san-jose-jazz",
         "label": "San Jose Jazz",
         "status": "ok",
-        "count": 7,
-        "liveCount": 7,
+        "count": 6,
+        "liveCount": 6,
         "error": null,
         "sources": [
           "San Jose Jazz"
@@ -231,8 +231,8 @@
         "id": "theatreworks-silicon-valley",
         "label": "TheatreWorks Silicon Valley",
         "status": "ok",
-        "count": 64,
-        "liveCount": 64,
+        "count": 63,
+        "liveCount": 63,
         "error": null,
         "sources": [
           "TheatreWorks Silicon Valley"
@@ -273,8 +273,8 @@
         "id": "the-tech-upcoming",
         "label": "The Tech Upcoming",
         "status": "error",
-        "count": 15,
-        "liveCount": 15,
+        "count": 13,
+        "liveCount": 13,
         "error": "IMAX Daily Schedule has incomplete date coverage for Dune: Part Three",
         "sources": [
           "The Tech Interactive"
@@ -326,23 +326,6 @@
     ]
   },
   "events": [
-    {
-      "id": "d42e1c65bf1b",
-      "title": "Brass Queens",
-      "date": "2026-12-03",
-      "displayDate": "Thu, Dec 3",
-      "time": "8pm",
-      "endTime": null,
-      "venue": "SJZ Break Room",
-      "address": "",
-      "city": "san-jose",
-      "category": "music",
-      "cost": null,
-      "description": "Female-led New York brass band Brass Queens fuse New Orleans tradition with Big Apple energy, turning every show into a nonstop party of pop sing-alongs, reggaeton, and Frenchmen Street spirit. From Brooklyn street corners to Carnegie Hall, the Met Gala, and stages with David Byrne, they’ve earned their reputation as “the hardest working band in town.”",
-      "url": "https://sanjosejazz.org/events/brass-queens/",
-      "source": "San Jose Jazz",
-      "kidFriendly": false
-    },
     {
       "id": "5ba0f3ddfcd4",
       "title": "SJZ Break Room Jazz Jam",
@@ -734,10 +717,10 @@
       "kidFriendly": false
     },
     {
-      "id": "b64b72c781e7",
+      "id": "a4d48884e955",
       "title": "Queer American Memorials at the ICA",
-      "date": "2026-12-03",
-      "displayDate": "Thu, Dec 3",
+      "date": "2026-12-04",
+      "displayDate": "Fri, Dec 4",
       "time": null,
       "endTime": null,
       "ongoing": true,
@@ -754,10 +737,10 @@
       "kidFriendly": false
     },
     {
-      "id": "fde0d1c839f4",
+      "id": "65a631df70c0",
       "title": "Greg Ito: To Give and Take",
-      "date": "2026-12-03",
-      "displayDate": "Thu, Dec 3",
+      "date": "2026-12-04",
+      "displayDate": "Fri, Dec 4",
       "time": null,
       "endTime": null,
       "ongoing": true,
@@ -814,8 +797,8 @@
     {
       "id": "3b8344153fb5",
       "title": "Iceless Skating Rink",
-      "date": "2026-12-03",
-      "displayDate": "Thu, Dec 3",
+      "date": "2026-12-04",
+      "displayDate": "Fri, Dec 4",
       "time": null,
       "endTime": null,
       "ongoing": true,
@@ -833,10 +816,10 @@
       "kidFriendly": true
     },
     {
-      "id": "ca609d395897",
+      "id": "73bcc5ac2c2a",
       "title": "Toddler Storytime",
-      "date": "2026-12-03",
-      "displayDate": "Thu, Dec 3",
+      "date": "2026-12-04",
+      "displayDate": "Fri, Dec 4",
       "time": "11:30 am",
       "endTime": null,
       "venue": "Children's Discovery Museum",
@@ -1329,7 +1312,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-06",
-        "checkedAt": "2026-12-04T05:13:45.754Z"
+        "checkedAt": "2026-12-04T09:22:48.759Z"
       }
     },
     {
@@ -1352,7 +1335,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-08",
-        "checkedAt": "2026-12-04T05:13:45.758Z"
+        "checkedAt": "2026-12-04T09:22:48.766Z"
       }
     },
     {
@@ -1375,7 +1358,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-15",
-        "checkedAt": "2026-12-04T05:13:45.758Z"
+        "checkedAt": "2026-12-04T09:22:48.766Z"
       }
     },
     {
@@ -1398,7 +1381,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-08",
-        "checkedAt": "2026-12-04T05:13:45.760Z"
+        "checkedAt": "2026-12-04T09:22:48.770Z"
       }
     },
     {
@@ -1421,7 +1404,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-04T05:13:45.762Z"
+        "checkedAt": "2026-12-04T09:22:48.774Z"
       }
     },
     {
@@ -1444,7 +1427,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-04T05:13:45.762Z"
+        "checkedAt": "2026-12-04T09:22:48.774Z"
       }
     },
     {
@@ -1467,7 +1450,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-13",
-        "checkedAt": "2026-12-04T05:13:45.763Z"
+        "checkedAt": "2026-12-04T09:22:48.775Z"
       }
     },
     {
@@ -1490,7 +1473,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-14",
-        "checkedAt": "2026-12-04T05:13:45.763Z"
+        "checkedAt": "2026-12-04T09:22:48.775Z"
       }
     },
     {
@@ -2266,23 +2249,6 @@
       "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
       "url": "https://www.operasj.org/event/doctor-atomic-4",
       "source": "Opera San José",
-      "kidFriendly": false
-    },
-    {
-      "id": "2d55695d3bdb",
-      "title": "Alice, Formerly of Wonderland",
-      "date": "2026-12-03",
-      "displayDate": "Thu, Dec 3",
-      "time": "7:30 PM",
-      "endTime": null,
-      "venue": "Lucie Stern Theatre",
-      "address": "1305 Middlefield Rd, Palo Alto, CA 94301",
-      "city": "palo-alto",
-      "category": "arts",
-      "cost": "paid",
-      "description": "Seven-time Emmy Award-winning writer Mark Saltzman illuminates the beautiful coming of age story revealing the truth behind the fairytale between Alice Liddell—the real-life inspiration of Lewis Carroll’s classic tale—and Prince Leopold, Queen Victoria’s youngest son. Brimming with wit and emotional spark, this acapella musical weaves between Victorian reality and Wonderland whimsy, revealing a tender connection shaped by duty, distance, and the ache of what might have been. Perfect for the holiday season, Alice, Formerly of Wonderland glows with warmth, longing, and just enough wonder to feel like a gift.",
-      "url": "https://my.theatreworks.org/7461/7528",
-      "source": "TheatreWorks Silicon Valley",
       "kidFriendly": false
     },
     {
@@ -3394,7 +3360,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost",
         "date": "2026-12-05",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-04T05:14:08.629Z"
+        "checkedAt": "2026-12-04T09:23:10.148Z"
       }
     },
     {
@@ -3435,7 +3401,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-26",
         "date": "2026-12-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-04T05:14:08.630Z"
+        "checkedAt": "2026-12-04T09:23:10.148Z"
       }
     },
     {
@@ -3459,7 +3425,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-1",
         "date": "2026-12-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-04T05:14:08.630Z"
+        "checkedAt": "2026-12-04T09:23:10.148Z"
       }
     },
     {
@@ -3483,7 +3449,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-27",
         "date": "2026-12-11",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-04T05:14:08.630Z"
+        "checkedAt": "2026-12-04T09:23:10.148Z"
       }
     },
     {
@@ -3507,7 +3473,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-28",
         "date": "2026-12-14",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-04T05:14:08.633Z"
+        "checkedAt": "2026-12-04T09:23:10.151Z"
       }
     },
     {
@@ -3531,7 +3497,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/wang-leehom",
         "date": "2026-12-19",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-04T05:14:08.633Z"
+        "checkedAt": "2026-12-04T09:23:10.151Z"
       }
     },
     {
@@ -3555,7 +3521,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-29",
         "date": "2026-12-26",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-04T05:14:08.633Z"
+        "checkedAt": "2026-12-04T09:23:10.151Z"
       }
     },
     {
@@ -3579,7 +3545,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
         "date": "2026-12-27",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-04T05:14:08.633Z"
+        "checkedAt": "2026-12-04T09:23:10.151Z"
       }
     },
     {
@@ -3603,7 +3569,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-04T05:14:08.633Z"
+        "checkedAt": "2026-12-04T09:23:10.151Z"
       }
     },
     {
@@ -3627,7 +3593,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-04T05:14:08.633Z"
+        "checkedAt": "2026-12-04T09:23:10.151Z"
       }
     },
     {
@@ -3651,31 +3617,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-04T05:14:08.633Z"
-      }
-    },
-    {
-      "id": "ff0d85006dcd",
-      "title": "Hunger Games: Sunrise on the Reaping",
-      "date": "2026-12-03",
-      "displayDate": "Thu, Dec 3",
-      "time": "4:30PM",
-      "endTime": null,
-      "venue": "The Tech Interactive",
-      "address": "201 S Market St, San Jose, CA 95113",
-      "city": "san-jose",
-      "category": "arts",
-      "cost": "paid",
-      "description": "Return to Panem for the 50th Hunger Games! In “The Hunger Games: Sunrise on the Reaping,” young Haymitch Abernathy faces a deadly fight for survival as the Capitol doubles the number of tributes. Experience the action, suspense, and rebellion on the largest dome screen in the Bay Area in our IMAX® Dome Theater, featuring stunning visuals and powerful sound.",
-      "url": "https://tickets.thetech.org/events/01a0f8a9-e4e2-59f2-90c5-8daebe40da6e",
-      "source": "The Tech Interactive",
-      "kidFriendly": false,
-      "occurrenceEvidence": {
-        "kind": "first-party-occurrence-page",
-        "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
-        "date": "2026-12-03",
-        "time": "4:30 PM",
-        "checkedAt": "2026-12-04T05:13:54.278Z"
+        "checkedAt": "2026-12-04T09:23:10.151Z"
       }
     },
     {
@@ -3963,29 +3905,6 @@
         "kind": "first-party-occurrence-page",
         "sourceUrl": "https://www.thetech.org/explore/upcoming-events/",
         "date": "2026-12-05",
-        "time": "10:00 AM"
-      }
-    },
-    {
-      "id": "a0f6e8e1e7ec",
-      "title": "Member-Only Hour",
-      "date": "2026-12-06",
-      "displayDate": "Sun, Dec 6",
-      "time": "10:00AM",
-      "endTime": null,
-      "venue": "The Tech Interactive",
-      "address": "201 S Market St, San Jose, CA 95113",
-      "city": "san-jose",
-      "category": "community",
-      "cost": "paid",
-      "description": "",
-      "url": "https://www.thetech.org/visit/daily-schedule/",
-      "source": "The Tech Interactive",
-      "kidFriendly": true,
-      "occurrenceEvidence": {
-        "kind": "first-party-occurrence-page",
-        "sourceUrl": "https://www.thetech.org/explore/upcoming-events/",
-        "date": "2026-12-06",
         "time": "10:00 AM"
       }
     },
