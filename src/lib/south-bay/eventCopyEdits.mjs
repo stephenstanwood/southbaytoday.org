@@ -5801,6 +5801,10 @@ const EDITS = {
         "marking the $1 anniversary of the theater and the $2 anniversary of San José.",
       ],
       [
+        "Celebrate Symphony San Jose's 25th Anniversary Season by viewing the Pictures At An Exhibition show at the historic California Theatre!",
+        "At the historic California Theatre, Symphony San Jose performs Pictures at an Exhibition as part of its 25th anniversary season.",
+      ],
+      [
         "K-Pop revue with live vocals, choreography, bold costuming and cinematic visuals",
         "K-pop revue with live vocals, choreography, bold costumes, and cinematic visuals",
       ],
