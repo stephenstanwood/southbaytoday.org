@@ -3009,6 +3009,22 @@ test("the November 28 Elf Squad workday welcomes volunteers of all ages", () => 
   assert.equal(applyVerifiedEventFacts(nextYear), nextYear);
 });
 
+test("Campbell's December pool workshop uses the community category and a confirmed start", () => {
+  const event = {
+    date: "2026-12-05", title: "Campbell Aquatics Center Public Workshop", city: "campbell",
+    url: "https://www.campbellca.gov/1581/Aquatics", venue: "Roosevelt Redwood Room (Q80)",
+    address: "Roosevelt Redwood Room (Q80), Campbell Community Center",
+    category: "education", time: "10:00 AM", endTime: "11:00 AM",
+  };
+  const fixed = applyVerifiedEventFacts(event);
+  assert.deepEqual(fixed, {
+    ...event, address: "1 W. Campbell Ave., Campbell, CA 95008", category: "community", endTime: null,
+  });
+  assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+  const anotherDate = { ...event, date: "2027-01-09" };
+  assert.deepEqual(applyVerifiedEventFacts(anotherDate), anotherDate);
+});
+
 test("dated Montalvo concerts agree across the newsletter and box office", () => {
   for (const [date, title, ticketPath, programSlug] of [
     ["2026-12-10", "Irish Christmas in America", "3113/3157", "irish-christmas-2"],
@@ -3016,20 +3032,28 @@ test("dated Montalvo concerts agree across the newsletter and box office", () =>
   ]) {
     const newsletter = {
       date, title, time: "7:30 PM", city: "saratoga", category: "arts", venue: "Carriage House",
-      url: `https://montalvoarts.org/experience/carriage-house-concerts/${programSlug}/?promo=`,
+      source: "City Newsletter", url: `https://montalvoarts.org/experience/carriage-house-concerts/${programSlug}/?promo=`,
       blurb: 'Hear "Superman" and "100 Years" as part of the show.',
     };
     const ticketUrl = `https://my.montalvoarts.org/${ticketPath}`;
-    const direct = { ...newsletter, url: ticketUrl, venue: "Montalvo Arts Center", cost: "paid" };
+    const direct = { ...newsletter, source: "Montalvo Arts Center", url: ticketUrl, venue: "Montalvo Arts Center", cost: "paid" };
     const fixed = applyVerifiedEventFacts(newsletter);
     assert.deepEqual(fixed, applyVerifiedEventFacts(direct));
     assert.deepEqual(fixed, applyVerifiedEventFacts(fixed));
     assert.equal(fixed.url, ticketUrl);
+    assert.equal(fixed.source, "Montalvo Arts Center");
+    assert.deepEqual(fixed.occurrenceEvidence, {
+      kind: "first-party-occurrence-page", sourceUrl: ticketUrl, date, time: "7:30 PM",
+    });
+    const liveEvidence = { ...fixed.occurrenceEvidence, checkedAt: "2026-12-04T13:33:17.961Z" };
+    assert.equal(applyVerifiedEventFacts({ ...direct, occurrenceEvidence: liveEvidence }).occurrenceEvidence, liveEvidence);
     assert.equal(fixed.venue, "Carriage House Theatre");
     assert.equal(fixed.cost, "paid");
     assert.equal(fixed.category, "music");
     assert.doesNotMatch(fixed.blurb, /Superman|100 Years/);
-    assert.equal(applyVerifiedEventFacts({ ...newsletter, time: "8:00 PM" }).time, "8:00 PM");
+    const differentTime = applyVerifiedEventFacts({ ...newsletter, time: "8:00 PM" });
+    assert.equal(differentTime.time, "8:00 PM");
+    assert.equal(differentTime.occurrenceEvidence, undefined);
     const anotherDate = { ...newsletter, date: "2027-12-10" };
     assert.deepEqual(applyVerifiedEventFacts(anotherDate), anotherDate);
   }

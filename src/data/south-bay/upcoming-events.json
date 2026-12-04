@@ -25480,11 +25480,11 @@
       "date": "2026-12-05",
       "displayDate": "Sat, Dec 5",
       "time": "10:00 AM",
-      "endTime": "11:00 AM",
+      "endTime": null,
       "venue": "Roosevelt Redwood Room (Q80)",
-      "address": "Roosevelt Redwood Room (Q80), Campbell Community Center",
+      "address": "1 W. Campbell Ave., Campbell, CA 95008",
       "city": "campbell",
-      "category": "education",
+      "category": "community",
       "cost": null,
       "description": "Campbell Recreation's last public workshop of 2026 on the future Aquatics Center. Staff will review community survey results and gather more feedback to help a design consultant develop concepts.",
       "url": "https://www.campbellca.gov/1581/Aquatics",
@@ -35927,12 +35927,18 @@
       "cost": "paid",
       "description": "Singer-songwriter John Ondrasik performs as Five for Fighting with a string quartet.",
       "url": "https://my.montalvoarts.org/3114/3159",
-      "source": "City Newsletter",
+      "source": "Montalvo Arts Center",
       "kidFriendly": false,
       "blurb": "Hear Five for Fighting's John Ondrasik with a string quartet at the Carriage House Theatre.",
       "audienceAge": "all",
       "image": "https://images.unsplash.com/photo-1778258163113-3862a97fdb8c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwzfHx2aW9saW4lMjBjZWxsbyUyMHN0cmluZ3N8ZW58MXwyfHx8MTc5NjMxODI1MHww&ixlib=rb-4.1.0&q=80&w=400",
-      "firstSeenAt": "2026-11-22T00:44:23.450Z"
+      "firstSeenAt": "2026-11-22T00:44:23.450Z",
+      "occurrenceEvidence": {
+        "kind": "first-party-occurrence-page",
+        "sourceUrl": "https://my.montalvoarts.org/3114/3159",
+        "date": "2027-01-21",
+        "time": "7:30 PM"
+      }
     },
     {
       "id": "inbound-b5379a27a4613436",

@@ -1766,6 +1766,20 @@ const CORRECTIONS = [
     },
     appendAttendanceNote: "Register online, then pick up Stargirl at the Children's Reference Desk at Los Altos or Woodland Library and read it before the meeting.",
   },
+  // Campbell lists a community meeting with a 10 AM start and no finish time.
+  // https://www.campbellca.gov/1581/Aquatics
+  // https://www.campbellca.gov/404/Roosevelt-Redwood-Room
+  {
+    date: "2026-12-05",
+    url: "https://www.campbellca.gov/1581/Aquatics",
+    title: /^Campbell Aquatics Center Public Workshop$/,
+    venue: /^Roosevelt Redwood Room \(Q-?80\)$/,
+    facts: (event) => ({
+      address: "1 W. Campbell Ave., Campbell, CA 95008",
+      category: "community",
+      ...(event.endTime === "11:00 AM" ? { endTime: null } : {}),
+    }),
+  },
   // The organizer’s series and ticket pages agree on the official title and
   // December 5 at 7:30 PM. The roundup uses a shorter title and a promo URL.
   {
@@ -1812,10 +1826,15 @@ const CORRECTIONS = [
   ].map(({ date, title, url, programUrl, description, blurb }) => ({
     date, url,
     aliasUrls: [`${url}?promo=`, programUrl, `${programUrl}?promo=`],
-    facts: {
-      title, url, category: "music", cost: "paid", description, blurb,
+    facts: (event) => ({
+      title, url, source: "Montalvo Arts Center", category: "music", cost: "paid", description, blurb,
       venue: "Carriage House Theatre", address: "15400 Montalvo Rd, Saratoga, CA 95070",
-    },
+      // The producer's own newsletter can be the only feed row. Retain the
+      // box office attribution and its confirmed clock in that case too.
+      ...(event.time === "7:30 PM" && !event.occurrenceEvidence ? {
+        occurrenceEvidence: { kind: "first-party-occurrence-page", sourceUrl: url, date, time: event.time },
+      } : {}),
+    }),
   })),
   // The Mt. Pleasant occurrence advertises a drop-in and gives separate
   // signup instructions. Keep both facts visible until the library clarifies.
