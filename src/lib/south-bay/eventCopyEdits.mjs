@@ -382,6 +382,18 @@ const EDITS = {
     ],
     description: [
       [
+        "The librarian will also be there to answer any questions, recommend books, and talk to families! Free, with limited capacity. San José Public Library Storytimes are in alignment with the City's Education and Digital Literacy Initiative.",
+        "Families can ask the librarian questions, get book recommendations, or stay to chat. Free, with limited capacity. San José Public Library storytimes align with the city's Education and Digital Literacy Initiative.",
+      ],
+      [
+        "Learn the basics of 3D printing as well as see a 3D printer in action!",
+        "Learn the basics of 3D printing and see a 3D printer in action.",
+      ],
+      [
+        "Our expert staff person will show you some examples of 3D prints, explain how to design a 3D project in the machine's splicing software, and can answer your questions.",
+        "A staff expert will show you examples of 3D prints, explain how to prepare a 3D project in the printer's slicing software, and answer your questions.",
+      ],
+      [
         "Celebrate the magic of the season! Get ready for a flurry of fun with this merry North Pole lineup: Letters to the " +
           "North Pole: Send your holiday wishes straight to Santa's mailbox. Festive Crafts: Create a keepsake to brighten " +
           "your holiday. Gifts from Santa's Workshop: Book giveaways and more delightful surprises. Holiday Treats: Savor " +
@@ -825,7 +837,7 @@ const EDITS = {
         "Due to limited capacity, pick up a ticket at the information desk up to $1 minutes before storytime.",
       ],
       [
-        /Lapsit Storytime - (\d{1,2}(?::\d{2})? to \d{1,2}:\d{2} a\.m\.) Stay & Play - /g,
+        /Lapsit Storytime - (\d{1,2}(?::\d{2})? to \d{1,2}(?::\d{2})? a\.m\.) Stay & Play - /g,
         "Lapsit Storytime runs from $1 Stay & Play runs from ",
       ],
       [
@@ -2877,6 +2889,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Watch a 3D printer in action and learn the basics of designing a project in its software.",
+        "Watch a 3D printer in action and learn how its slicing software prepares projects for printing.",
+      ],
       [/\bTinkerCAD\b/g, "Tinkercad"],
       [
         /Bring kids ages (\d+[-–]\d+) and their caregivers to a pets-themed storytime, then stay to play at the stuffed-animal "Faux Paws" adoption\./g,
@@ -3509,6 +3525,14 @@ const EDITS = {
       SCCLD_ONLINE_REGISTRATION_EDIT,
     ],
     description: [
+      [
+        "This month our book selection is, Blue Stars Vice Principal Problem By Kekla Magoon and Cynthia Leitich Smith.",
+        "This month's pick is 'Blue Stars: Mission One: The Vice Principal Problem' by Kekla Magoon and Cynthia Leitich Smith.",
+      ],
+      [
+        "Please read the book and bring the book with you on the day of book club.",
+        "Please read the book before the meeting and bring it with you.",
+      ],
       [
         "This month, we will be discussing What Can We Know: A Novel, by Ian McEwan.",
         "This month, the club will discuss 'What Can We Know: A Novel' by Ian McEwan.",
@@ -4156,6 +4180,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Join fellow 3rd and 4th graders to talk about Blue Star's Vice Principal Problem at this Monday afternoon book club.",
+        "Discuss 'Blue Stars: Mission One: The Vice Principal Problem' with other 3rd and 4th graders at this Monday afternoon book club.",
+      ],
+      [
         "Make snowy-themed crafts and play winter-style games with your toddler or preschooler",
         "Make snow-themed crafts and play winter games with your toddler or preschooler",
       ],
@@ -4669,6 +4697,18 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Watch Xina Xurner and Tzotzona perform loud electronic music with physical performance, set against visuals by Christopher Richmond.",
+        "See Xina Xurner combine loud electronic music with physical performance. Tzotzona also performs, and Christopher Richmond provides visuals.",
+      ],
+      [
+        "Tour Patty Chang: surfacing with co-curator Marci Kwon, who leads a special walkthrough of this exhibition about the ocean.",
+        "Tour Patty Chang: surfacing, an exhibition about the ocean, with co-curator Marci Kwon.",
+      ],
+      [
+        "Tour the photosculpture exhibition Solid Pictures with Associate Curator of European Art Patrick R. Crowley, who leads this highlights walkthrough.",
+        "Tour the photosculpture exhibition Solid Pictures with Patrick R. Crowley, associate curator of European art.",
+      ],
+      [
         "Run or walk the 5K at Homestead High, or bring kids 5 and younger for the Kids Dash, with sponsor booths and awards.",
         "Run or walk the 5K at Homestead High, or bring children ages 5 and younger for the Kids Dash. The event includes sponsor booths and awards.",
       ],
@@ -4865,6 +4905,26 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "Advance registration is strongly recommended, walk-ins are welcome as space permits, and each tour is limited to 20 participants.",
+        "Advance registration is strongly recommended. Walk-ins are welcome as space permits. Each tour is limited to 20 participants.",
+      ],
+      [
+        "live acoustic holiday music from 4-6 PM",
+        "live acoustic holiday music from 4 to 6 PM",
+      ],
+      [
+        "Admission is $5 general, free for members, Los Gatos residents, and youth.",
+        "General admission is $5. Members, Los Gatos residents, and youth get in free.",
+      ],
+      [
+        "Evening performance of loud electronic music and physical performance by the duo Xina Xurner and Tzotzona, with visuals by Christopher Richmond.",
+        "The duo Xina Xurner combines loud electronic music with physical performance. The evening also features Tzotzona and visuals by Christopher Richmond.",
+      ],
+      [
+        "Marci Kwon, Co-Director of the Asian American Art Initiative,",
+        "Marci Kwon, co-director of the Asian American Art Initiative,",
+      ],
       [
         "as part of the library's Online Author Talk series. It can be watched live on this date, or as a recording any time afterward.",
         "as part of the library's Online Author Talk series. Watch the talk live on the scheduled date or view the recording any time afterward.",
@@ -5399,6 +5459,10 @@ const EDITS = {
   },
   "Stanford Events": {
     title: [
+      [
+        "Ensemble Oh?: Here I Love You",
+        "Ensemble OH?: Here I Love You",
+      ],
       [/^Gsis Seminar (?=\d)/g, "GSIS Seminar "],
       ["DAAAS x Ccsre Autumn Gathering", "DAAAS x CCSRE Autumn Gathering"],
       [/^Jana Hunter- (?=The Child of Freedom:)/g, "Jana Hunter — "],
@@ -5466,6 +5530,14 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "Ensemble OH? Presents an evening concert",
+        "Ensemble OH? presents an evening concert",
+      ],
+      [
+        "Maurice Ravel, George Gershwin, Phillip Glass",
+        "Maurice Ravel, George Gershwin, Philip Glass",
+      ],
       [
         /Please join us in celebrating Ta ?Sheena Thompson as she commissions as a Second Lieutenant in the United States Army, entering Active Duty as a Medical Service Corps Officer\./g,
         "Celebrate TaSheena Thompson's commissioning as a second lieutenant in the U.S. Army. She will enter active duty as a Medical Service Corps officer.",
@@ -5623,6 +5695,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Hear Ensemble Oh? play selections by Ravel,",
+        "Hear Ensemble OH? play selections by Ravel,",
+      ],
       [
         "Hear musicians and sound artists, including Xina Xurner with Tzotzona and Christopher Richmond, at Cantor Arts Center, with doors at 6 and performances at 6:30.",
         "Hear Xina Xurner with Tzotzona and Christopher Richmond at Cantor Arts Center. Doors open at 6 PM and performances start at 6:30 PM.",
