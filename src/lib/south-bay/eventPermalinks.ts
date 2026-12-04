@@ -9,6 +9,7 @@ type SnapshotEvent = EventPageRecord & SluggableEvent & {
   blurb?: string | null;
   locality?: string | null;
   address?: string | null;
+  audienceAge?: unknown;
 } & Record<string, unknown>;
 
 const current = (upcomingData as { events?: SnapshotEvent[] }).events ?? [];

@@ -166,10 +166,6 @@ const dayLabel = new Date(`${event.date}T12:00:00Z`).toLocaleDateString("en-US",
 });
 
 const timeLabel = event.endTime && event.time ? `${event.time}–${event.endTime}` : event.time ?? "";
-const metaBits = isVirtual
-  ? [timeLabel, "Online", event.venue].filter(Boolean)
-  : [timeLabel, event.venue, cityName].filter(Boolean);
-// Same facts as metaBits, with the time pulled out so it can lead in bold.
 const metaPlace = (isVirtual ? ["Online", event.venue] : [event.venue, cityName]).filter(Boolean);
 
 // <title> uncapped ran long on most events — drop the year (redundant with the

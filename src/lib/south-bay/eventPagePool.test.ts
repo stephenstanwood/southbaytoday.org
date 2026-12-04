@@ -75,7 +75,7 @@ test("verified timed entry keeps the same event URL before and after archiving",
 test("publication excludes a cancelled current occurrence even when the archive has its old facts", () => {
   const event = { id: "story", title: "Story Hour", date: "2026-10-02", time: "10:30 AM" };
   const cancelled = { ...event, time: null, status: "Cancelled" };
-  assert.deepEqual(eventPagePool([cancelled], [event], "2026-10-02"), []);
+  assert.deepEqual(eventPagePool<typeof cancelled | typeof event>([cancelled], [event], "2026-10-02"), []);
 });
 
 test("an ongoing exhibit has a permalink without contributing to a day's scheduled list", () => {
