@@ -7885,6 +7885,12 @@ async function fetchHappyHollowEvents({ wait = (ms) => new Promise((resolve) => 
 // ── MACLA (Movimiento de Arte y Cultura Latino Americana) ──
 // San Jose arts center — uses MEC WordPress plugin with mec:startDate in RSS
 
+const MACLA_THREADS_OF_IDENTITY = {
+  url: "https://maclaarte.org/events/threadsofidentity2026/",
+  startDate: "2026-12-04",
+  endDate: "2027-03-06",
+};
+
 async function fetchMaclaEvents() {
   console.log("  ⏳ MACLA...");
   try {
@@ -7892,6 +7898,7 @@ async function fetchMaclaEvents() {
     const items = parseRssItems(xml);
     const now = new Date();
     const today = isoDate(now);
+    const exhibit = MACLA_THREADS_OF_IDENTITY;
     let listedThreads = false;
     const events = items
       .map((item) => {
@@ -7909,11 +7916,9 @@ async function fetchMaclaEvents() {
         // MEC repeats the same exhibition on consecutive days, including
         // Monday and Tuesday when the gallery is closed. The exhibition body
         // gives the run and MACLA's gallery hours govern visiting.
-        // https://maclaarte.org/events/threadsofidentity2026/
-        if (item.link === "https://maclaarte.org/events/threadsofidentity2026/"
+        if (item.link === exhibit.url
             && /^December 4, 2026\s*[–—-]\s*March 6, 2027\b/i.test(fullText)) {
-          const startDate = "2026-12-04";
-          const endDate = "2027-03-06";
+          const { startDate, endDate } = exhibit;
           if (listedThreads || today > endDate) return null;
           listedThreads = true;
           const date = today < startDate ? startDate : today;
@@ -7996,6 +8001,33 @@ async function fetchMaclaEvents() {
     if (STRICT_EVENT_REFRESH) throw err;
     return [];
   }
+}
+
+// The refresh in bef1d0139 recorded ten December 4–13 copies of this
+// exhibition. The editorial correction in 1e0076f1 kept its opening-day ID.
+// Normalize only that stored baseline, after the same run is confirmed live.
+export function reconcileMaclaRegressionBaseline(previous, nextEvents = []) {
+  const health = previous?.sourceHealth;
+  if (previous?.generatedAt !== "2026-12-04T00:43:52.948Z" || !Array.isArray(health)) return health;
+
+  const { url, startDate, endDate } = MACLA_THREADS_OF_IDENTITY;
+  const id = h("macla", url, startDate);
+  const published = (previous.events ?? []).filter((event) => event.source === "MACLA");
+  if (!published.some((event) => event.id === id) || published.some((event) => event.url !== url)) return health;
+  if (!nextEvents.some((event) => (
+    event.id === id && event.url === url && event.ongoing && event.startDate === startDate && event.endDate === endDate
+  ))) return health;
+
+  return health.map((source) => {
+    if (source?.id !== fetchMaclaEvents.name || source.status !== "ok" || source.carriedForward || source.count !== 10) {
+      return source;
+    }
+    const buckets = Object.entries(source.dateCounts ?? {});
+    if (buckets.length !== 10 || buckets.some(([date, count]) => !/^2026-12-(0[4-9]|1[0-3])$/.test(date) || count !== 1)) {
+      return source;
+    }
+    return { ...source, count: 1, dateCounts: { [startDate]: 1 } };
+  });
 }
 
 // ── Heritage Theatre Campbell (the theatre's own calendar) ──
@@ -11761,8 +11793,9 @@ async function main() {
     throw new Error(`critical event sources failed: ${detail}`);
   }
 
+  const maclaResult = results[sources.findIndex(({ fn }) => fn === fetchMaclaEvents)];
   const sourceRegressions = sourceRegressionProblems({
-    previousSourceHealth: prevRun?.sourceHealth,
+    previousSourceHealth: reconcileMaclaRegressionBaseline(prevRun, maclaResult?.value),
     previousEvents: prevRun?.events,
     nextSourceHealth: sourceHealth,
     today,
