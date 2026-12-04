@@ -20,7 +20,7 @@ function stubCli(script) {
 }
 
 const FAILING_CLI = stubCli("#!/bin/sh\ncat >/dev/null\necho 'Claude usage limit reached' >&2\nexit 1\n");
-const WORKING_CLI = stubCli('#!/bin/sh\ncat >/dev/null\nprintf \'{"from":"cli"}\'\n');
+const WORKING_CLI = stubCli('#!/bin/sh\ncat >/dev/null\nprintf \'{"from":"cli","model":"%s"}\' "$3"\n');
 
 test("newsletter CLI receives subscription auth without inheriting API-key billing", async () => {
   const { claudeSubscriptionEnvironment } = await import("./lib.mjs");
@@ -54,7 +54,7 @@ function startMockAnthropic(text) {
   });
 }
 
-test("a working CLI is used directly and the API is never touched", async () => {
+test("a working CLI uses the pinned editorial model directly", async () => {
   process.env.CLAUDE_CLI_PATH = WORKING_CLI;
   process.env.ANTHROPIC_API_KEY = "sk-ant-unused";
   process.env.ANTHROPIC_BASE_URL = "http://127.0.0.1:1"; // any call here would fail
@@ -62,7 +62,7 @@ test("a working CLI is used directly and the API is never touched", async () => 
   const { callClaudeNewsletterEditor } = await import("./lib.mjs");
   const result = await callClaudeNewsletterEditor("packet");
   assert.equal(result.via, "claude-cli");
-  assert.equal(result.raw, '{"from":"cli"}');
+  assert.deepEqual(JSON.parse(result.raw), { from: "cli", model: "claude-fable-5-1" });
 });
 
 test("a usage-capped CLI falls through to the Anthropic API", async () => {

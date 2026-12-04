@@ -58,6 +58,7 @@ const SITE_URL = "https://southbaytoday.org";
 const BRAND_AVATAR_URL = `${SITE_URL}/images/sbt-newsletter-avatar.png`;
 const NEWSLETTER_ARCHIVE_PREFIX = "/newsletters";
 const NEWSLETTER_OPENING_MAX_AGE_DAYS = 6;
+const DEFAULT_EDITORIAL_MODEL = "claude-fable-5-1";
 const BLOCKED_NEWSLETTER_IMAGE_PATTERNS = [
   /images\.unsplash\.com\/photo-1585899873671-ade0aa28a821/i,
 ];
@@ -1202,8 +1203,8 @@ async function applyEditorialPass(data, candidates) {
     status: "claude",
     via,
     model: via === "anthropic-api"
-      ? (process.env.SBT_NEWSLETTER_API_MODEL || "claude-fable-5-1")
-      : (process.env.SBT_NEWSLETTER_CLAUDE_MODEL || "fable"),
+      ? (process.env.SBT_NEWSLETTER_API_MODEL || DEFAULT_EDITORIAL_MODEL)
+      : (process.env.SBT_NEWSLETTER_CLAUDE_MODEL || DEFAULT_EDITORIAL_MODEL),
     eventCandidates: candidates.eventCandidates.length,
     openingCandidates: candidates.openingCandidates.length,
     redditCandidates: candidates.redditCandidates.length,
@@ -1521,12 +1522,9 @@ export async function callClaudeNewsletterEditor(instructions) {
 }
 
 async function runClaudeCliEditor(instructions) {
-  // Fable default since 2026-07-14 — the editorial pass is pure taste work,
-  // so it gets the best model on the Max plan. Measured ~7-8 min on the full
-  // packet, hence the 10-min timeout and the 5:50am launchd start (send still
-  // lands ~6:00). A timeout degrades to the deterministic build, never a
-  // missed send.
-  const model = process.env.SBT_NEWSLETTER_CLAUDE_MODEL || "fable";
+  // Pin the newsletter's editorial model to the same version as the API
+  // fallback. The full packet takes about 7–8 minutes, with a 10-minute cap.
+  const model = process.env.SBT_NEWSLETTER_CLAUDE_MODEL || DEFAULT_EDITORIAL_MODEL;
   const timeoutMs = Number(process.env.SBT_NEWSLETTER_CLAUDE_TIMEOUT_MS || 600_000);
   return new Promise((resolve, reject) => {
     let stdout = "";
@@ -1568,7 +1566,7 @@ async function runClaudeCliEditor(instructions) {
 async function runAnthropicApiEditor(instructions) {
   const { default: Anthropic } = await import("@anthropic-ai/sdk");
   const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
-  const model = process.env.SBT_NEWSLETTER_API_MODEL || "claude-fable-5-1";
+  const model = process.env.SBT_NEWSLETTER_API_MODEL || DEFAULT_EDITORIAL_MODEL;
 
   const stream = client.beta.messages.stream({
     model,
