@@ -19,6 +19,40 @@ import { isEventPublishable } from "./eventOccurrence.mjs";
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("Stanford curator tours keep their dated calendar links and free admission on refresh", () => {
+  const tours = [
+    {
+      date: "2026-12-10",
+      sourceUrl: "https://thethirdplace.is/event/solidpictures1210",
+      url: "https://events.stanford.edu/event/copy-of-lunchtime-curator-talk-solid-pictures",
+      time: "12:00 PM", endTime: "1:00 PM", address: "328 Lomita Drive, Stanford, CA 94305",
+    },
+    {
+      date: "2026-12-14",
+      sourceUrl: "https://docs.google.com/forms/d/e/1FAIpQLScYwW-iVqLd5r6O7BeBrZMCDwXcbX1xDm-IBg0qU6jOuMgSiQ/viewform",
+      url: "https://events.stanford.edu/event/curator-led-talk-surfacing-dec",
+      time: "1:00 PM", endTime: "2:00 PM", address: "314 Lomita Drive, Stanford, CA 94305",
+    },
+  ];
+  for (const { date, sourceUrl, url, time, endTime, address } of tours) {
+    const source = { startsAt: `${date}T00:00:00-08:00`, sourceUrl };
+    const normalized = normalizeInboundEventPresentation(source);
+    assert.equal(normalized.url, url);
+    assert.equal(normalized.time, time);
+    assert.equal(normalized.endTime, endTime);
+
+    const event = { ...normalized, date };
+    const verified = applyVerifiedEventFacts(event);
+    assert.equal(verified.address, address);
+    assert.equal(verified.cost, "free");
+    assert.match(verified.attendanceNote, /asks guests to RSVP/);
+    assert.deepEqual(applyVerifiedEventFacts(verified), verified);
+
+    const otherDate = { url: sourceUrl, date: "2027-01-01" };
+    assert.deepEqual(applyVerifiedEventFacts(otherDate), otherDate);
+  }
+});
+
 test("Los Gatos author talk retains the library's schedule and advance registration on refresh", () => {
   const date = "2027-01-21";
   const url = "https://libraryc.org/losgatoscalibrary/260727";

@@ -179,6 +179,30 @@ function gambleGardenAdmissionFacts(event, cost, costNote) {
 // Only the first matching correction applies. Extend an existing occurrence's
 // rule when revisiting it so newer metadata cannot mask its earlier copy repair.
 const CORRECTIONS = [
+  // The Stanford calendar confirms each tour's full schedule and free entry.
+  // The imported newsletter links directly to the RSVP forms.
+  {
+    date: "2026-12-10",
+    url: "https://events.stanford.edu/event/copy-of-lunchtime-curator-talk-solid-pictures",
+    aliasUrls: ["https://thethirdplace.is/event/solidpictures1210"],
+    facts: {
+      url: "https://events.stanford.edu/event/copy-of-lunchtime-curator-talk-solid-pictures",
+      time: "12:00 PM", endTime: "1:00 PM", cost: "free",
+      address: "328 Lomita Drive, Stanford, CA 94305",
+    },
+    appendAttendanceNote: "Stanford asks guests to RSVP through the event page.",
+  },
+  {
+    date: "2026-12-14",
+    url: "https://events.stanford.edu/event/curator-led-talk-surfacing-dec",
+    aliasUrls: ["https://docs.google.com/forms/d/e/1FAIpQLScYwW-iVqLd5r6O7BeBrZMCDwXcbX1xDm-IBg0qU6jOuMgSiQ/viewform"],
+    facts: {
+      url: "https://events.stanford.edu/event/curator-led-talk-surfacing-dec",
+      time: "1:00 PM", endTime: "2:00 PM", cost: "free",
+      address: "314 Lomita Drive, Stanford, CA 94305",
+    },
+    appendAttendanceNote: "Meet in the Wisch Family Gallery. Stanford asks guests to RSVP through the event page.",
+  },
   // Los Gatos publishes the full hour; its webinar provider requires advance signup.
   // https://losgatosca.libcal.com/event/17939631
   // https://help.libraryc.org/library-patron-help-site-7
