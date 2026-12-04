@@ -8852,6 +8852,19 @@ export function fetchMiscHardcodedEvents({ fromDate = todayPT() } = {}) {
       checkedAt: "2026-12-01T09:27:37Z",
       kidFriendly: true,
     },
+    // SJSU's calendar carries Saturday only. The team's flyer confirms that
+    // the first of Sunday's three games starts at 9 AM.
+    {
+      title: "Duncan Memorial Wheelchair Basketball Tournament",
+      date: "2026-12-06", time: "9:00 AM",
+      venue: "Spartan Complex Gym", address: "1 Washington Square, San José, CA",
+      city: "san-jose", category: "sports", cost: "free",
+      url: "https://www.goldenstateroadwarriors.com/events/all-events/duncan-memorial-home-tournament",
+      source: "Golden State Road Warriors",
+      description: "The Golden State Road Warriors host a free wheelchair basketball tournament at San José State. Sunday's three games start at 9 AM, with the last tip-off at noon.",
+      checkedAt: "2026-12-04T22:12:38Z",
+      kidFriendly: true,
+    },
     // LGS Recreation runs the parade with the Los Gatos Lions Club. Its parade
     // page gives the date and 11 AM start. The 2026 FAQ and street-closure
     // letter give the route and the usual end, and say it is always the first

@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-04T22:00:12.323Z",
+  "updatedAt": "2026-12-04T22:16:03.144Z",
   "retainDays": 90,
-  "count": 8191,
+  "count": 8193,
   "entries": [
     {
       "slug": "2026-09-11-a-gentleman-s-guide-to-love-and-murder",
@@ -168123,6 +168123,28 @@
       }
     },
     {
+      "slug": "2026-12-05-12-5-and-12-6-duncan-memorial-wheelchair-basketball-tournament",
+      "retiredAt": "2026-12-04T22:16:03.144Z",
+      "event": {
+        "id": "sjsu-9a9b6dba4536382b",
+        "title": "12/5 & 12/6 Duncan Memorial Wheelchair Basketball Tournament",
+        "date": "2026-12-05",
+        "time": "9:00 AM",
+        "endTime": "5:00 PM",
+        "venue": "Spartan Complex Central",
+        "address": "One Washington Square, San José, CA 95192",
+        "city": "san-jose",
+        "url": "https://events.sjsu.edu/event/125-126-duncan-memorial-wheelchair-basketball-tournament",
+        "image": "https://images.unsplash.com/photo-1591103877275-f62e20079e47?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwyfHxiYXNrZXRiYWxsJTIwYmFsbCUyMGNvdXJ0fGVufDF8Mnx8fDE3OTYzMTgyNDd8MA&ixlib=rb-4.1.0&q=80&w=400",
+        "blurb": "Watch a wheelchair basketball tournament hosted by the KIN 159 Adapted Sport & Activity course at Spartan Complex Central.",
+        "description": "Come watch a wheelchair basketball tournament hosted by the KIN 159 Adapted Sport & Activity course!",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "education",
+        "source": "SJSU Events"
+      }
+    },
+    {
       "slug": "2026-12-05-adrian-uribe-50-y-pico-tour",
       "retiredAt": "2026-11-05T12:16:16.111Z",
       "event": {
@@ -171362,6 +171384,25 @@
         "kidFriendly": false,
         "category": "music",
         "source": "Ticketmaster"
+      }
+    },
+    {
+      "slug": "2026-12-23-chanticleer-concert",
+      "retiredAt": "2026-12-04T22:16:03.144Z",
+      "event": {
+        "id": "scu-6411ec7bc69a17ca",
+        "title": "Chanticleer Concert",
+        "date": "2026-12-23",
+        "time": "6:30 PM",
+        "venue": "Mission Santa Clara de Asís",
+        "city": "santa-clara",
+        "url": "https://events.scu.edu/center-for-spirituality-and-faith/event/517241-chanticleer-concert",
+        "image": "https://events.scu.edu/live/image/gid/20/width/1260/height/630/crop/1/10993_Mission_Santa_Clara.jpg",
+        "blurb": "Hear the vocal ensemble Chanticleer perform its December concert at Mission Santa Clara de Asís.",
+        "description": "Chanticleer's December Concert - Second Viewing",
+        "kidFriendly": false,
+        "category": "music",
+        "source": "Santa Clara University"
       }
     },
     {

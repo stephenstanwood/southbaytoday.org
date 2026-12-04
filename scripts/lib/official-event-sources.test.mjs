@@ -5,6 +5,7 @@ import { scrapeCupertinoOpenCities, scrapeHistorySJ, yearAwareDate } from "../pl
 
 import { eventSourceDefinitions, fetchMiscHardcodedEvents } from "../generate-events.mjs";
 import { isEventPublishable } from "../../src/lib/south-bay/eventOccurrence.mjs";
+import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFacts.mjs";
 
 test("Los Gatos's children's holiday parade has one organizer-confirmed occurrence", () => {
   const parades = fetchMiscHardcodedEvents({ fromDate: "2026-12-01" })
@@ -60,6 +61,26 @@ test("Palo Alto's tree lighting has one city-confirmed December occurrence", () 
   assert.equal(event.occurrenceEvidence.sourceUrl, event.url);
   assert.equal(event.occurrenceEvidence.date, event.date);
   assert.ok(!fetchMiscHardcodedEvents({ fromDate: "2026-12-05" }).some((row) => row.id === event.id));
+});
+
+test("the Duncan Memorial tournament publishes the organizer-confirmed Sunday games", () => {
+  const saturday = applyVerifiedEventFacts({
+    date: "2026-12-05", time: "9:00 AM", endTime: "5:00 PM",
+    category: "education", source: "SJSU Events", city: "san-jose",
+    title: "12/5 & 12/6 Duncan Memorial Wheelchair Basketball Tournament",
+    url: "https://events.sjsu.edu/event/125-126-duncan-memorial-wheelchair-basketball-tournament",
+  });
+  const events = fetchMiscHardcodedEvents({ fromDate: "2026-12-06" });
+  const sunday = events.find((event) => event.source === "Golden State Road Warriors");
+  assert.equal(saturday.title, sunday.title);
+  assert.equal(saturday.category, "sports");
+  assert.equal(saturday.endTime, null);
+  assert.equal(sunday.date, "2026-12-06");
+  assert.equal(sunday.time, "9:00 AM");
+  assert.equal(sunday.category, "sports");
+  assert.equal(sunday.cost, "free");
+  assert.ok(isEventPublishable(sunday));
+  assert.ok(!fetchMiscHardcodedEvents({ fromDate: "2026-12-07" }).some((event) => event.id === sunday.id));
 });
 
 test("dated calendar labels retain their explicit year beside a time range", () => {

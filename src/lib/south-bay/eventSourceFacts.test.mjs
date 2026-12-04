@@ -75,6 +75,131 @@ test("the verified Chanticleer matinee keeps its box-office facts on refresh", (
   assert.deepEqual(applyVerifiedEventFacts(otherEvent), otherEvent);
 });
 
+test("Chanticleer's evening performance uses its own paid concert listing", () => {
+  const source = {
+    id: "evening", date: "2026-12-23", time: "6:30 PM", title: "Chanticleer Concert",
+    source: "Santa Clara University", city: "santa-clara", venue: "Mission Santa Clara de Asís",
+    url: "https://events.scu.edu/center-for-spirituality-and-faith/event/517241-chanticleer-concert",
+  };
+  const evening = applyVerifiedEventFacts(source);
+  assert.equal(evening.time, "6:30 PM");
+  assert.equal(evening.endTime, "8:30 PM");
+  assert.equal(evening.cost, "paid");
+  assert.match(evening.url, /-der88$/);
+  assert.deepEqual(applyVerifiedEventFacts(evening), evening);
+  const matinee = applyVerifiedEventFacts({
+    ...source, id: "matinee", time: "4:00 PM",
+    url: "https://events.scu.edu/center-for-spirituality-and-faith/event/517236-chanticleer-concert",
+  });
+  assert.equal(fuzzyDedupEvents(deduplicateEventSlots([matinee, evening])).kept.length, 2);
+});
+
+test("SAP Center game listings distinguish the ticketed game from the Breakaway Bay package", () => {
+  for (const [slug, date, time, opposingTeam] of [
+    ["sharks-vs-kings-27", "2026-12-11", "7:00 PM", "Los Angeles Kings"],
+    ["sharks-vs-kings-31", "2027-01-02", "4:00 PM", "Toronto Maple Leafs"],
+  ]) {
+    const source = {
+      date, time, cost: "paid", title: "Sharks home game",
+      url: "https://www.sapcenter.com/events/detail/" + slug,
+      description: "Your Breakaway Bay Admission Includes a meal. Special Guest Appearances between 5-6:30.",
+      blurb: "Start with Breakaway Bay before puck drop.",
+    };
+    const game = applyVerifiedEventFacts(source);
+    assert.equal(game.url, source.url);
+    assert.equal(game.time, time);
+    assert.equal(game.cost, "paid");
+    assert.ok(game.description.includes(opposingTeam));
+    assert.doesNotMatch(game.description + game.blurb, /Breakaway Bay|5-6:30/);
+    assert.match(game.attendanceNote, /separately ticketed.*game ticket/);
+    assert.deepEqual(applyVerifiedEventFacts(game), game);
+  }
+});
+
+test("Sunnyvale programs inherit their dated bulletin only when the newsletter event has no link", () => {
+  const fixtures = [
+    {
+      date: "2026-12-12", title: "EasyTech Seniors: Emergency Features on Your Smartphone",
+      venue: "Sunnyvale Main Library Fiction Room", bulletin: "434ddd6",
+    },
+    {
+      date: "2027-03-06", title: "Community Clothing Swap",
+      venue: "Sunnyvale Community Center", bulletin: "43292b7",
+    },
+  ];
+  for (const { bulletin, ...event } of fixtures) {
+    const source = { ...event, source: "City Newsletter", city: "sunnyvale", url: "" };
+    const fixed = applyVerifiedEventFacts(source);
+    assert.ok(fixed.url.endsWith("/" + bulletin));
+    assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+    const directlyLinked = { ...source, url: "https://www.sunnyvale.ca.gov/example-event" };
+    assert.deepEqual(applyVerifiedEventFacts(directlyLinked), directlyLinked);
+  }
+});
+
+test("Saratoga's December Quarry Park workdays carry the volunteer signup and audience rules", () => {
+  for (const date of ["2026-12-16", "2026-12-19"]) {
+    const event = {
+      date, title: "Let's Work! Quarry Park Volunteer Clean-Up", source: "City Newsletter", city: "saratoga",
+      url: "https://saratoga.volunteerlocal.com/volunteer/?id=53322",
+      audienceAge: "kids", kidFriendly: true,
+    };
+    const fixed = applyVerifiedEventFacts(event);
+    assert.equal(requiresAdvanceRegistration(fixed), true);
+    assert.equal(fixed.audienceAge, "all");
+    assert.equal(fixed.kidFriendly, false);
+    assert.equal(applyVerifiedEventFacts({ ...event, registration: "full" }).registration, "full");
+  }
+});
+
+test("Cupertino's Family Trivia Day displays the conflicting registration guidance", () => {
+  const source = {
+    date: "2026-12-29",
+    url: "https://sccl.bibliocommons.com/v2/events/6afe82e4e4f7a1002c08eba4",
+    description: "Teams can have 2–6 people. Registration recommended.",
+    registration: "required",
+    registrationClosesBy: "2026-12-30T00:00:00.000Z",
+  };
+  const fixed = applyVerifiedEventFacts(source);
+  assert.equal(fixed.registration, null);
+  assert.equal(fixed.registrationClosesBy, null);
+  assert.equal(requiresAttendanceConfirmation(fixed), true);
+  assert.match(fixed.attendanceNote, /requires signup.*closes at 4 PM.*recommends signing up/);
+  assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+  const full = { ...source, registration: "full" };
+  assert.deepEqual(applyVerifiedEventFacts(full), full);
+});
+
+test("Bascom's origami signup conflict survives refresh without losing the program details", () => {
+  const source = {
+    date: "2026-12-08",
+    url: "https://sjpl.bibliocommons.com/v2/events/6a83713669166f088b92df7e",
+    description: "Supplies are provided. Registration is recommended but not required.",
+    registration: "required",
+    registrationClosesBy: "2026-12-08T23:14:00.000Z",
+  };
+  const fixed = applyVerifiedEventFacts(source);
+  assert.equal(fixed.description, "Supplies are provided.");
+  assert.equal(fixed.registration, null);
+  assert.equal(fixed.registrationClosesBy, null);
+  assert.equal(requiresAttendanceConfirmation(fixed), true);
+  assert.match(fixed.attendanceNote, /requires signup.*makes signup optional.*Bascom Library/);
+  assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+});
+
+test("Cupertino's Freedom Readers club carries its in-person signup requirement", () => {
+  const source = {
+    date: "2026-12-29",
+    url: "https://sccl.bibliocommons.com/v2/events/6afe842e22b92c0041aae375",
+    description: "In-person registration required at the children's reference desk.",
+    registration: null,
+  };
+  const fixed = applyVerifiedEventFacts(source);
+  assert.equal(requiresAdvanceRegistration(fixed), true);
+  assert.match(fixed.attendanceNote, /Register in person.*reference desk/);
+  assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+});
+
 test("Stanford curator tours keep their dated calendar links and free admission on refresh", () => {
   const tours = [
     {
@@ -7986,6 +8111,8 @@ test("the Downtown Palo Alto Farmers' Market keeps an operator link across newsl
     const event = { ...listing, date };
     assert.deepEqual(applyVerifiedEventFacts(event), { ...event, url: "https://www.pafarmersmarket.org/" });
   }
+  const volunteerPage = { ...listing, url: "https://www.pafarmersmarket.org/volunteers" };
+  assert.equal(applyVerifiedEventFacts(volunteerPage).url, "https://www.pafarmersmarket.org/");
   const linked = { ...listing, url: "https://www.pafarmersmarket.org/home" };
   assert.deepEqual(applyVerifiedEventFacts(linked), linked);
   const otherMarket = { ...listing, address: "California Avenue, Palo Alto" };

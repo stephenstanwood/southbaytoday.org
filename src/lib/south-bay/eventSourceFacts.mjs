@@ -30,6 +30,8 @@ const SAMARA_JOY_PROGRAM = "https://sanjosejazz.org/events/an-evening-with-samar
 const SUNNYVALE_SANTA_TICKETS = "https://anc.apm.activecommunities.com/sunnyvaleactivities/activity/search/detail/2146?onlineSiteId=0&locale=en-US&from_original_cui=true";
 const SUNNYVALE_SANTA_PRICE = "$15 per person before fees. Children 2 and under are free and do not need a ticket.";
 const CHANTICLEER_MATINEE_URL = "https://www.chanticleer.org/202627-concerts/2026/9/13/san-francisco-ksb3m-sstnd-yb6xe-b5nnr-zgl6d-99cy3-4ptxa-an42e-p9m93-3cbht-r84kd";
+const CHANTICLEER_EVENING_URL = "https://www.chanticleer.org/202627-concerts/2026/9/13/san-francisco-ksb3m-sstnd-yb6xe-b5nnr-zgl6d-99cy3-4ptxa-an42e-p9m93-3cbht-r84kd-der88";
+const SHARKS_BREAKAWAY_TICKET_NOTE = "Breakaway Bay is a separately ticketed hospitality area outside SAP Center. A game ticket is required to enter the arena.";
 
 const ALMADEN_TECH_HELP_COPY = [
   [/\bLibby \(formerly OverDrive\)/gi, "Libby from OverDrive"],
@@ -223,6 +225,119 @@ const CORRECTIONS = [
       description: "Chanticleer performs its Christmas program at Mission Santa Clara de Asís. Purchase tickets through the concert page.",
       blurb: "Hear Chanticleer sing its Christmas program at Mission Santa Clara de Asís.",
     },
+  },
+  // Chanticleer's dated evening page links directly to its box office.
+  {
+    date: "2026-12-23",
+    url: CHANTICLEER_EVENING_URL,
+    aliasUrls: ["https://events.scu.edu/center-for-spirituality-and-faith/event/517241-chanticleer-concert"],
+    facts: {
+      title: "A Chanticleer Christmas — Evening Performance",
+      url: CHANTICLEER_EVENING_URL,
+      time: "6:30 PM", endTime: "8:30 PM", cost: "paid",
+      address: "500 El Camino Real, Santa Clara, CA",
+      description: "Chanticleer performs its Christmas program at Mission Santa Clara de Asís. Purchase tickets through the concert page.",
+      blurb: "Hear Chanticleer's evening Christmas concert at Mission Santa Clara de Asís.",
+    },
+  },
+  // The team flyer gives the first and last tip-offs. SJSU and Visit San Jose
+  // list different Saturday end times, so the calendar omits the finish.
+  // https://www.goldenstateroadwarriors.com/events/all-events/duncan-memorial-home-tournament
+  // https://www.sanjose.org/events/golden-state-road-warriors-50th-anniversary-nwba-wheelchair-tournament
+  {
+    date: "2026-12-05",
+    url: "https://events.sjsu.edu/event/125-126-duncan-memorial-wheelchair-basketball-tournament",
+    facts: {
+      title: "Duncan Memorial Wheelchair Basketball Tournament", category: "sports",
+      venue: "Spartan Complex Gym", address: "1 Washington Square, San José, CA",
+      time: "9:00 AM", endTime: null, cost: "free", kidFriendly: true,
+      description: "The Golden State Road Warriors host a free tournament at San José State. Saturday's five games start at 9 AM, with the last tip-off at 3:30 PM. Sunday's games also start at 9 AM.",
+      blurb: "Watch the Golden State Road Warriors and visiting teams play wheelchair basketball at San José State.",
+    },
+  },
+  // SAP Center puts the hospitality package below the game's Buy Tickets
+  // button. The package copy, including its guest appearance times, is for
+  // separate admission outside the arena.
+  {
+    date: "2026-12-11",
+    url: "https://www.sapcenter.com/events/detail/sharks-vs-kings-27",
+    facts: {
+      description: "The San Jose Sharks host the Los Angeles Kings at SAP Center on Healthcare Heroes night.",
+      blurb: "Watch the Sharks play the Los Angeles Kings at SAP Center.",
+    },
+    appendAttendanceNote: SHARKS_BREAKAWAY_TICKET_NOTE,
+  },
+  {
+    date: "2027-01-02",
+    url: "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
+    facts: {
+      description: "The San Jose Sharks host the Toronto Maple Leafs at SAP Center for the Next Gen game. The team lists a Sharkie plush keychain giveaway.",
+      blurb: "Watch the Sharks play the Toronto Maple Leafs at SAP Center.",
+    },
+    appendAttendanceNote: SHARKS_BREAKAWAY_TICKET_NOTE,
+  },
+  {
+    date: "2026-12-12",
+    matches: (event) => event.source === "City Newsletter" && event.city === "sunnyvale"
+      && !event.url && event.title === "EasyTech Seniors: Emergency Features on Your Smartphone",
+    facts: {
+      url: "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/434ddd6",
+      registration: REGISTRATION_NONE,
+    },
+  },
+  {
+    date: "2027-03-06",
+    matches: (event) => event.source === "City Newsletter" && event.city === "sunnyvale"
+      && !event.url && event.title === "Community Clothing Swap" && /Sunnyvale Community Center/i.test(event.venue || ""),
+    facts: {
+      url: "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/43292b7",
+      venue: "Sunnyvale Community Center, Community Room",
+    },
+  },
+  // The December 4 city newsletter gives the two workdays and requires signup.
+  {
+    dateFrom: "2026-12-16", dateThrough: "2026-12-19",
+    matches: (event) => event.source === "City Newsletter" && event.city === "saratoga"
+      && ["2026-12-16", "2026-12-19"].includes(event.date)
+      && event.url === "https://saratoga.volunteerlocal.com/volunteer/?id=53322"
+      && /^Let's Work! Quarry Park Volunteer Clean-Up$/i.test(event.title || ""),
+    facts: { registration: REGISTRATION_REQUIRED, audienceAge: "all", kidFriendly: false },
+  },
+  // Stanford's public listing confirms free admission in the event description.
+  {
+    date: "2026-12-05",
+    url: "https://events.stanford.edu/event/mfa-open-studios-8590",
+    facts: { cost: "free" },
+  },
+  // Cupertino's booking panel requires signup and its event copy recommends it.
+  // https://sccl.bibliocommons.com/v2/events/6afe82e4e4f7a1002c08eba4
+  {
+    date: "2026-12-29",
+    matches: (event) => /^https:\/\/sccl\.bibliocommons\.com\/(?:v2\/)?events\/6afe82e4e4f7a1002c08eba4\/?$/.test(event.url || "")
+      && event.registration === REGISTRATION_REQUIRED
+      && /\bregistration recommended\./i.test(event.description || ""),
+    facts: { registration: null, registrationClosesBy: null, attendanceStatus: "needs-confirmation" },
+    copyReplacements: [[/\s*\bRegistration recommended\./i, ""]],
+    appendAttendanceNote: "The booking form requires signup and closes at 4 PM. The event description recommends signing up. Check with Cupertino Library about walk-ins.",
+  },
+  // Bascom's booking form requires signup and the program copy makes it optional.
+  // https://sjpl.bibliocommons.com/v2/events/6a83713669166f088b92df7e
+  {
+    date: "2026-12-08",
+    matches: (event) => /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/6a83713669166f088b92df7e\/?$/.test(event.url || "")
+      && event.registration === REGISTRATION_REQUIRED
+      && /\bregistration is recommended but not required\./i.test(event.description || ""),
+    facts: { registration: null, registrationClosesBy: null, attendanceStatus: "needs-confirmation" },
+    copyReplacements: [[/\s*\bRegistration is recommended but not required\./i, ""]],
+    appendAttendanceNote: "The booking form requires signup. The program description makes signup optional. Check with Bascom Library about walk-ins.",
+  },
+  // The book club takes registrations at its reference desk.
+  {
+    date: "2026-12-29",
+    matches: (event) => /^https:\/\/sccl\.bibliocommons\.com\/(?:v2\/)?events\/6afe842e22b92c0041aae375\/?$/.test(event.url || "")
+      && /\bin[- ]person registration required\b/i.test(event.description || ""),
+    facts: { registration: REGISTRATION_REQUIRED },
+    appendAttendanceNote: "Register in person at Cupertino Library’s children’s reference desk.",
   },
   // Stanford Live sells tickets directly from the recital page.
   {
@@ -10115,9 +10230,10 @@ export function applyVerifiedEventFacts(event, { preserveTicketSlotTime = false,
       && (!event.venue || event.venue === event.address)) {
     event = { ...event, venue: "Rent Stabilization Division Community Room" };
   }
-  // The market's weekly email can arrive without a link to the operator.
-  // https://www.pafarmersmarket.org/
-  if (!event?.url && event?.source === "City Newsletter" && event.city === "palo-alto"
+  // Use the operator's schedule when its weekly email omits a link or points
+  // to the volunteer page.
+  if (event?.source === "City Newsletter" && event.city === "palo-alto"
+      && (!event.url || /^https:\/\/(?:www\.)?pafarmersmarket\.org\/volunteers\/?$/i.test(event.url))
       && /^Downtown Palo Alto Farmers['’] Market$/i.test(event.title || "")
       && /\bGilman Street between Hamilton and Forest\b/i.test(event.address || "")) {
     event = { ...event, url: "https://www.pafarmersmarket.org/" };
