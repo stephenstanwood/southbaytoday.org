@@ -19,6 +19,27 @@ import { isEventPublishable } from "./eventOccurrence.mjs";
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("Kepler's wine tasting retains its adult audience and program details on refresh", () => {
+  const source = {
+    date: "2027-02-12",
+    url: "https://www.keplers.org/upcoming-events-internal/mondavi",
+    title: "Wine, Conversation & Stories with Michael Mondavi and David Glancy",
+    description: "Michael Mondavi joins David Glancy for a conversation and a glass or two.",
+    locality: "Menlo Park",
+    time: "5:30 PM",
+    audienceAge: "all",
+  };
+  const verified = applyVerifiedEventFacts(source);
+  assert.equal(verified.audienceAge, "adult");
+  assert.equal(verified.kidFriendly, false);
+  assert.match(verified.description, /wine tasting led by Kristin Campbell/i);
+  assert.equal(verified.locality, source.locality);
+  assert.equal(verified.time, source.time);
+  assert.deepEqual(applyVerifiedEventFacts(verified), verified);
+  const otherDate = { ...source, date: "2027-02-13" };
+  assert.deepEqual(applyVerifiedEventFacts(otherDate), otherDate);
+});
+
 test("Bill Kee Park's groundbreaking keeps its public event link and named location on refresh", () => {
   const source = {
     date: "2026-12-09", source: "City Newsletter", city: "san-jose",

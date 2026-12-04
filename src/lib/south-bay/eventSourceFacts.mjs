@@ -180,6 +180,18 @@ function gambleGardenAdmissionFacts(event, cost, costNote) {
 // Only the first matching correction applies. Extend an existing occurrence's
 // rule when revisiting it so newer metadata cannot mask its earlier copy repair.
 const CORRECTIONS = [
+  // The dated program includes a guided wine tasting. The calendar excerpt
+  // omits it, so the default audience classifier otherwise allows kids' plans.
+  {
+    date: "2027-02-12",
+    url: "https://www.keplers.org/upcoming-events-internal/mondavi",
+    facts: {
+      audienceAge: "adult",
+      kidFriendly: false,
+      description: "Michael Mondavi and David Glancy discuss the making of Napa Valley's wine industry. The program includes a wine tasting led by Kristin Campbell of San Francisco Wine School.",
+      blurb: "Hear Michael Mondavi and David Glancy discuss Napa Valley wine, then join a guided tasting.",
+    },
+  },
   // The Chinese Historical & Cultural Project confirms the ceremony and
   // location. The city's park page and council memo give different acreages.
   // https://www.sanjoseca.gov/your-government/departments-offices/parks-recreation-neighborhood-services/in-the-works
