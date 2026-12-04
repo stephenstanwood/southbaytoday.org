@@ -126,7 +126,7 @@ body {
 
 .sb-logo-signal-word {
   font-family: var(--sb-mono);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.42em;
   margin-right: -0.42em;
@@ -141,7 +141,7 @@ body {
   justify-content: center;
   align-items: baseline;
   gap: 4px 10px;
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1.4;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -308,7 +308,7 @@ body {
   /* PageHero sets --sb-hero-accent inline when it gets an `accent`. */
   color: var(--sb-hero-accent, var(--sb-muted));
   font-family: var(--sb-mono);
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -374,7 +374,7 @@ body {
   margin-top: 7px;
   color: var(--sb-muted);
   font-family: var(--sb-mono);
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -411,7 +411,7 @@ body {
 /* Shared eyebrow label (mono, tracked caps). */
 .sb-eyebrow {
   font-family: var(--sb-mono);
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -555,7 +555,7 @@ body {
   color: var(--sb-muted);
 }
 
-/* ── Footer (SiteFooter.tsx) ── */
+/* ── Footer (SiteFooter.astro) ── */
 .sb-footer {
   position: relative;
   max-width: var(--sb-max-width);
@@ -593,7 +593,7 @@ body {
 }
 
 .sb-footer-nav a {
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 650;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -796,22 +796,21 @@ body {
   text-align: center;
 }
 
-@media (max-width: 560px) {
-  .rw-fab { width: 44px; height: 44px; min-height: 0; padding: 0; justify-content: center; gap: 0; }
-  .rw-fab-label { display: none; }
+@media (max-width: 680px) {
+  .rw-fab { position: static; margin: 12px auto; min-height: 40px; box-shadow: none; }
   /* 16px keeps iOS from zooming the page when a field takes focus. */
   .rw-field { font-size: 16px; }
 }
 
 /* ── Responsive ── */
 @media (max-width: 640px) {
-  .sb-header { padding: 18px var(--sb-gutter) 14px; }
-  .sb-header-inner { gap: 8px; }
+  .sb-header { padding: 10px var(--sb-gutter) 8px; }
+  .sb-header-inner { gap: 4px; }
   .sb-brand { gap: 6px; }
-  .sb-brand-mark { width: 62px; height: 62px; border-width: 3px; }
+  .sb-brand-mark { width: 48px; height: 48px; border-width: 3px; }
   .sb-logo-the { font-size: 17px; }
   .sb-logo-south-bay { font-size: 36px; }
-  .sb-dateline { flex-direction: column; gap: 2px; font-size: 10.5px; }
+  .sb-dateline { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 8px; font-size: 12px; }
   .sb-dateline-sep { display: none; }
 
   /* Compact flag on phones: mark + wordmark only. The pages that carry it
@@ -821,7 +820,7 @@ body {
   .sb-header--compact .sb-brand-mark { width: 42px; height: 42px; border-width: 2px; }
   .sb-header--compact .sb-logo-the { font-size: 13px; }
   .sb-header--compact .sb-logo-south-bay { font-size: 27px; }
-  .sb-header--compact .sb-logo-signal-word { font-size: 9px; }
+  .sb-header--compact .sb-logo-signal-word { font-size: 12px; }
   .sb-header--compact .sb-dateline { display: none; }
 
   .sb-nav { padding: 0 8px; }
@@ -845,9 +844,6 @@ body {
    covers trailing page content on narrow viewports; tighter 2-up stat band
    so a real card clears the fold sooner on phones. */
 @media (max-width: 680px) {
-  .sb-main {
-    padding-bottom: calc(84px + env(safe-area-inset-bottom));
-  }
   .sb-page-hero {
     gap: 14px;
     padding-bottom: 16px;
@@ -892,7 +888,7 @@ body {
 /* The narrowest phones (320–359px) keep all six tabs on screen instead of
    clipping FOOD behind a sideways scroll. */
 @media (max-width: 359px) {
-  .sb-tab { padding: 13px 4px 12px; font-size: 11.5px; letter-spacing: 0.03em; }
+  .sb-tab { padding: 13px 4px 12px; font-size: 12px; letter-spacing: 0.03em; }
   .sb-tab::after { left: 3px; right: 3px; }
 }
 

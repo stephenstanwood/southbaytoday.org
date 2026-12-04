@@ -1,27 +1,14 @@
 ---
+import "../../styles/sbt/food.css";
 // Static food-business updates page — the crawlable surface for verified
 // openings, SCC final inspections, and coming-soon records.
-// The Food tab renders the same data interactively; this page is pure HTML,
-// month-stamped, regenerated nightly.
 import CalendarShell from "../../layouts/CalendarShell.astro";
-import openingsJson from "../../data/south-bay/scc-food-openings.json";
-import { CITY_MAP } from "../../lib/south-bay/cities";
+import { foodCityName, foodMapsHref, foodOpeningCities, foodOpeningGroups, foodShortDate, tileBlurb } from "../../lib/south-bay/foodOpenings";
 
-interface Opening {
-  id: string;
-  name: string;
-  address?: string | null;
-  cityId?: string | null;
-  cityName?: string | null;
-  date?: string | null;
-  inspectionDate?: string | null;
-  blurb?: string | null;
-}
-
-const data = openingsJson as { generatedAt?: string; opened?: Opening[]; inspections?: Opening[]; comingSoon?: Opening[] };
-const opened = data.opened ?? [];
-const inspections = data.inspections ?? [];
-const comingSoon = data.comingSoon ?? [];
+const [opened, inspections, comingSoon] = foodOpeningGroups.map(({ rows }) => rows.length);
+const openingLabel = opened === 1 ? "verified opening" : "verified openings";
+const inspectionLabel = inspections === 1 ? "final inspection" : "final inspections";
+const groups = foodOpeningGroups.filter(({ rows }) => rows.length > 0);
 
 const monthLabel = new Date().toLocaleDateString("en-US", {
   timeZone: "America/Los_Angeles",
@@ -30,36 +17,7 @@ const monthLabel = new Date().toLocaleDateString("en-US", {
 });
 
 const title = `South Bay food openings and permits (${monthLabel}) — South Bay Today`;
-const description = `${opened.length} verified openings, ${inspections.length} recent final inspections, and ${comingSoon.length} coming-soon food businesses across the South Bay.`;
-
-// The county dataset ships cityName in caps ("SAN JOSE"). Prefer the canonical
-// registry name via cityId so this page says "San José" like the rest of the
-// site; plain title-casing the raw string drops the accent.
-const tidyCity = (s?: string | null, cityId?: string | null) =>
-  (cityId && CITY_MAP[cityId as keyof typeof CITY_MAP]?.name) ||
-  (s ?? "")
-    .toLowerCase()
-    .replace(/\b[a-z]/g, (c) => c.toUpperCase());
-
-// "2026-09-18" → { mo: "Sep", day: "18" } for the date stamp.
-const dateParts = (d?: string | null) => {
-  if (!d || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return null;
-  const at = new Date(`${d}T12:00:00Z`);
-  return {
-    mo: at.toLocaleDateString("en-US", { timeZone: "UTC", month: "short" }),
-    day: at.toLocaleDateString("en-US", { timeZone: "UTC", day: "numeric" }),
-  };
-};
-
-// NBSP before each "·" so a wrapped meta line never starts with a separator.
-const meta = (r: Opening) =>
-  [r.address, tidyCity(r.cityName, r.cityId)].filter(Boolean).join("\u00a0· ");
-
-const groups = [
-  { id: "opened", tone: "open", heading: "Verified openings", rows: opened, dateOf: (r: Opening) => r.date },
-  { id: "inspections", tone: "inspection", heading: "Recent final inspections", rows: inspections, dateOf: (r: Opening) => r.inspectionDate },
-  { id: "coming-soon", tone: "soon", heading: "Coming soon", rows: comingSoon, dateOf: (r: Opening) => r.date },
-].filter((g) => g.rows.length > 0);
+const description = `${opened} ${openingLabel}, ${inspections} ${inspectionLabel}, and ${comingSoon} coming-soon food listings across the South Bay.`;
 
 const breadcrumbJsonLd = JSON.stringify({
   "@context": "https://schema.org",
@@ -78,62 +36,132 @@ const breadcrumbJsonLd = JSON.stringify({
   </Fragment>
 
   <nav class="cal-daynav" aria-label="Breadcrumb">
-    <a href="/food">← Food desk</a>
+    <a href="/food" data-food-archive-back>← Food desk</a>
     <span class="cal-kicker">South Bay / Food</span>
     <span />
   </nav>
 
   <h1>South Bay food openings and permits</h1>
   <p class="cal-sub fn-sub">
-    <strong>{opened.length}</strong>&nbsp;verified openings · <strong>{inspections.length}</strong>&nbsp;final inspections · <strong>{comingSoon.length}</strong>&nbsp;coming soon · refreshed daily ·{" "}
-    <a href="/food">browse the Food desk&nbsp;→</a>
+    <strong>{opened}</strong>&nbsp;{openingLabel} · <strong>{inspections}</strong>&nbsp;{inspectionLabel} · <strong>{comingSoon}</strong>&nbsp;coming soon across the South Bay
   </p>
 
-  {groups.map((g) => (
-    <section class={`fn-group fn-tone--${g.tone}`} aria-labelledby={`fn-${g.id}`}>
-      <h2 class="fn-section" id={`fn-${g.id}`}>
-        <span class="fn-dot" aria-hidden="true"></span>
-        {g.heading}
-        <span class="fn-count">{g.rows.length}</span>
-      </h2>
-      <ol class="cal-list">
-        {g.rows.map((r) => {
-          const when = dateParts(g.dateOf(r));
-          return (
-            <li class="cal-event fn-item">
-              <div class="cal-time fn-when">
-                {when ? (
-                  <span class="fn-stamp">
-                    <span class="fn-stamp-mo">{when.mo}</span>
-                    <span class="fn-stamp-day">{when.day}</span>
-                  </span>
-                ) : (
-                  <span class="fn-stamp fn-stamp--none">—</span>
-                )}
-              </div>
-              <div class="cal-body">
-                <h3 class="fn-name">{r.name}</h3>
-                <p class="cal-meta">{meta(r)}</p>
-                {r.blurb && <p class="cal-copy">{r.blurb}</p>}
-              </div>
-            </li>
-          );
-        })}
-      </ol>
-    </section>
-  ))}
+  {foodOpeningCities.length > 0 && (
+    <div class="food-city-filter" role="group" aria-label="Filter openings and permits by city" data-food-archive-filter hidden>
+      {[["", "All cities"], ...foodOpeningCities].map(([id, name]) => (
+        <button type="button" class="sb-chip food-city-chip" aria-pressed={id === ""} aria-controls="food-archive-results" data-food-city={id}>
+          {name}
+        </button>
+      ))}
+    </div>
+  )}
+  <p class="food-filter-summary fn-filter-summary" role="status" data-food-archive-status></p>
+
+  <div id="food-archive-results">
+    {groups.map((group) => (
+      <section class={`fn-group fn-tone--${group.tone}`} aria-labelledby={`fn-${group.id}`} data-food-archive-group>
+        <h2 class="fn-section" id={`fn-${group.id}`}>
+          <span class="fn-dot" aria-hidden="true"></span>
+          {group.heading}
+          <span class="fn-count" data-food-archive-count>{group.rows.length}</span>
+        </h2>
+        <ol class="cal-list">
+          {group.rows.map((row) => {
+            const date = group.id === "inspections" ? row.inspectionDate : row.date;
+            const when = foodShortDate(date);
+            const [month, day] = when.split(" ");
+            const city = foodCityName(row.cityId, row.cityName);
+            const meta = [row.address, city].filter(Boolean).join("\u00a0· ");
+            const blurb = tileBlurb(row.name, row.blurb);
+            return (
+              <li class="cal-event fn-item" data-food-archive-city={row.cityId ?? ""}>
+                <div class="cal-time fn-when">
+                  {when ? (
+                    <time class="fn-stamp" datetime={date ?? undefined}>
+                      <span class="fn-stamp-mo">{month}</span>{" "}
+                      <span class="fn-stamp-day">{day}</span>
+                    </time>
+                  ) : (
+                    <span class="fn-stamp fn-stamp--none" aria-hidden="true">—</span>
+                  )}
+                </div>
+                <div class="cal-body">
+                  <h3 class="fn-name">
+                    <a href={foodMapsHref(row.name, row.address, city)} target="_blank" rel="noopener noreferrer" aria-label={`${row.name} on Google Maps`}>
+                      {row.name} <span aria-hidden="true">↗</span>
+                    </a>
+                  </h3>
+                  <p class="cal-meta">{meta}</p>
+                  {blurb && <p class="cal-copy">{blurb}</p>}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    ))}
+  </div>
 
   {groups.length === 0 && (
     <p class="fn-empty">No new food permits on file right now. The county list refreshes nightly, so check back soon.</p>
   )}
 
   <p class="fn-note">
-    Final-inspection dates come from the county's environmental-health records and are not
-    opening dates. An item is labeled opened only when a separate source establishes the
-    date. Coming-soon dates are permit dates. Spot something wrong? Use the Tips &amp; Feedback button on the
-    <a href="/food">Food desk</a>.
+    Final-inspection and permit dates come from Santa Clara County records. Verified openings have a separately confirmed opening date.
+    Spot an error? Use the Tips &amp; Feedback button on this page.
   </p>
 </CalendarShell>
+
+<script>
+  const filter = document.querySelector<HTMLElement>("[data-food-archive-filter]");
+  if (filter) {
+    const chips = [...filter.querySelectorAll<HTMLButtonElement>("[data-food-city]")];
+    const groups = [...document.querySelectorAll<HTMLElement>("[data-food-archive-group]")];
+    const status = document.querySelector<HTMLElement>("[data-food-archive-status]");
+    const back = document.querySelector<HTMLAnchorElement>("[data-food-archive-back]");
+
+    const applyCity = (choice: HTMLButtonElement) => {
+      const city = choice.dataset.foodCity;
+      let total = 0;
+      for (const group of groups) {
+        const rows = group.querySelectorAll<HTMLElement>("[data-food-archive-city]");
+        let count = 0;
+        for (const row of rows) {
+          row.hidden = Boolean(city && row.dataset.foodArchiveCity !== city);
+          if (!row.hidden) count++;
+        }
+        group.hidden = count === 0;
+        const label = group.querySelector("[data-food-archive-count]");
+        if (label) label.textContent = String(count);
+        total += count;
+      }
+      for (const chip of chips) chip.setAttribute("aria-pressed", String(chip === choice));
+      if (back) back.href = city ? `/food?city=${encodeURIComponent(city)}` : "/food";
+      if (status) {
+        const label = `${total} ${total === 1 ? "listing" : "listings"}`;
+        status.textContent = city ? `${label} in ${choice.textContent?.trim()}` : `Showing all ${label}`;
+      }
+    };
+
+    const syncCity = () => {
+      const city = new URLSearchParams(location.search).get("city") ?? "";
+      applyCity(chips.find((chip) => chip.dataset.foodCity === city) ?? chips[0]);
+    };
+    syncCity();
+    filter.hidden = false;
+    window.addEventListener("popstate", syncCity);
+
+    for (const chip of chips) {
+      chip.addEventListener("click", () => {
+        const url = new URL(location.href);
+        if (chip.dataset.foodCity) url.searchParams.set("city", chip.dataset.foodCity);
+        else url.searchParams.delete("city");
+        history.replaceState(history.state, "", url);
+        applyCity(chip);
+      });
+    }
+  }
+</script>
 
 <style>
   .fn-sub strong {
@@ -142,8 +170,8 @@ const breadcrumbJsonLd = JSON.stringify({
     font-variant-numeric: tabular-nums;
   }
 
-  .fn-sub a {
-    white-space: nowrap;
+  .fn-filter-summary:empty {
+    margin: 0;
   }
 
   .fn-group {
@@ -153,8 +181,13 @@ const breadcrumbJsonLd = JSON.stringify({
   .fn-tone--inspection { --fn-tone: var(--sb-accent); }
   .fn-tone--soon { --fn-tone: #0e7490; }
 
-  .fn-group + .fn-group {
+  .fn-group:not([hidden]) ~ .fn-group {
     margin-top: 40px;
+  }
+
+  .fn-group[hidden],
+  .fn-item[hidden] {
+    display: none;
   }
 
   .fn-section {
@@ -189,7 +222,7 @@ const breadcrumbJsonLd = JSON.stringify({
     background: var(--sb-card);
     color: var(--sb-muted);
     font-family: var(--sb-mono);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.06em;
     line-height: 1;
@@ -221,7 +254,7 @@ const breadcrumbJsonLd = JSON.stringify({
   .fn-stamp-mo {
     color: var(--sb-muted);
     font-family: var(--sb-mono);
-    font-size: 10.5px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.14em;
     line-height: 1.2;
@@ -254,6 +287,27 @@ const breadcrumbJsonLd = JSON.stringify({
     text-wrap: balance;
   }
 
+  .fn-name a {
+    display: inline-block;
+    padding-block: 8px;
+    min-block-size: 40px;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .fn-name a:hover,
+  .fn-name a:focus-visible {
+    color: var(--sb-accent-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .fn-name a span {
+    color: var(--sb-muted);
+    font-family: var(--sb-sans);
+    font-size: 14px;
+  }
+
   .fn-item :global(.cal-meta) {
     font-size: 13.5px;
     line-height: 1.5;
@@ -281,16 +335,6 @@ const breadcrumbJsonLd = JSON.stringify({
     text-wrap: pretty;
   }
 
-  .fn-note a {
-    color: var(--sb-ink-2);
-    font-weight: 600;
-    text-underline-offset: 3px;
-  }
-
-  .fn-note a:hover {
-    color: var(--sb-accent-ink);
-  }
-
   @media (max-width: 540px) {
     .fn-section {
       font-size: 22px;
@@ -315,7 +359,7 @@ const breadcrumbJsonLd = JSON.stringify({
 
     .fn-stamp-day {
       font-family: var(--sb-mono);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.06em;
     }

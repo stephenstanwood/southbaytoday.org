@@ -11,6 +11,7 @@ import { canonicalCategory } from "./categories.mjs";
 import { mealOpenForService } from "./mealService.mjs";
 import {
   audienceBreadthPenalty,
+  isRoutineLibraryInstruction,
   REGIONAL_ROUTINE_PENALTY_CUTOFF,
   requiresChildToAttend,
   routineEventPenalty,
@@ -180,6 +181,14 @@ test("editorial quality signals penalize scraped and routine listings, not norma
   assert.ok(routineEventPenalty({ title: "Leisure Noon Origami" }) >= REGIONAL_ROUTINE_PENALTY_CUTOFF);
   assert.ok(routineEventPenalty({ title: "Spin the Wheel at Pearl Branch Library!" }) >= REGIONAL_ROUTINE_PENALTY_CUTOFF);
   assert.ok(routineEventPenalty({ title: "Live Music" }) >= REGIONAL_ROUTINE_PENALTY_CUTOFF);
+  assert.equal(isRoutineLibraryInstruction({
+    title: "Basic Computer Course for Beginners",
+    source: "San Jose Public Library",
+  }), true);
+  assert.equal(isRoutineLibraryInstruction({
+    title: "Meet Santa: Books & Photos",
+    source: "San Jose Public Library",
+  }), false);
   assert.ok(routineEventPenalty({ title: "One Night of Queen" }) === 0);
 });
 

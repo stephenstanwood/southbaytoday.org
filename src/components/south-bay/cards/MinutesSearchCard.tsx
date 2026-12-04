@@ -1,4 +1,7 @@
 import { useState, useRef } from "react";
+import { getCityName } from "../../../lib/south-bay/cities";
+import { COUNCIL_CITIES } from "../../../lib/south-bay/councilData";
+import type { City } from "../../../lib/south-bay/types";
 
 interface Citation {
   city: string;
@@ -7,6 +10,7 @@ interface Citation {
   topic: string;
   title: string;
   excerpt: string;
+  sourceUrl?: string;
 }
 
 interface AskResponse {
@@ -15,26 +19,6 @@ interface AskResponse {
   citations: Citation[];
   totalRecords: number;
 }
-
-const CITY_NAME_MAP: Record<string, string> = {
-  campbell: "Campbell",
-  "los-gatos": "Los Gatos",
-  saratoga: "Saratoga",
-  cupertino: "Cupertino",
-  sunnyvale: "Sunnyvale",
-  "mountain-view": "Mountain View",
-  "san-jose": "San José",
-  "santa-clara": "Santa Clara",
-  "palo-alto": "Palo Alto",
-  milpitas: "Milpitas",
-  "los-altos": "Los Altos",
-};
-
-// Display in a friendly geographic-ish order so the dropdown reads naturally.
-const CITY_ORDER = [
-  "san-jose", "santa-clara", "sunnyvale", "mountain-view", "palo-alto",
-  "los-altos", "cupertino", "campbell", "saratoga", "los-gatos", "milpitas",
-];
 
 const STARTERS: { label: string; q: string }[] = [
   { label: "What's happening with housing?",       q: "housing zoning affordable" },
@@ -45,8 +29,7 @@ const STARTERS: { label: string; q: string }[] = [
 ];
 
 function formatDate(iso: string): string {
-  const d = new Date(iso + "T12:00:00");
-  return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  return new Date(iso).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric", year: "numeric" });
 }
 
 function abbrevType(t: string): string {
@@ -61,7 +44,7 @@ function abbrevType(t: string): string {
 interface ChatTurn {
   id: string;
   question: string;
-  city: string; // city id at time of question
+  city: City;
   answer: string | null;
   followups: string[];
   citations: Citation[];
@@ -71,30 +54,22 @@ interface ChatTurn {
 }
 
 interface Props {
-  selectedCities: Set<string>;
+  city: City;
+  onCityChange: (city: City) => void;
 }
 
-export default function MinutesSearchCard({ selectedCities }: Props) {
-  // Default the picker to whichever city is most useful: if exactly one is in
-  // the global filter, use it; otherwise leave empty so the user must choose.
-  const initialCity = (() => {
-    const ids = [...selectedCities].filter((id) => id in CITY_NAME_MAP);
-    if (ids.length === 1) return ids[0];
-    return "";
-  })();
-
-  const [city, setCity] = useState<string>(initialCity);
+export default function MinutesSearchCard({ city, onCityChange }: Props) {
   const [query, setQuery] = useState("");
   const [loading, setLoading] = useState(false);
   const [history, setHistory] = useState<ChatTurn[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
 
-  const cityName = city ? CITY_NAME_MAP[city] : "";
-  const canSubmit = !!city && query.trim().length >= 2 && !loading;
+  const cityName = getCityName(city);
+  const canSubmit = query.trim().length >= 2 && !loading;
 
   const ask = async (display: string, searchQuery: string) => {
-    if (!city) return;
+    if (loading) return;
     const id = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
     const turn: ChatTurn = {
       id,
@@ -139,41 +114,28 @@ export default function MinutesSearchCard({ selectedCities }: Props) {
       });
     } finally {
       setLoading(false);
-      setTimeout(() => bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }), 80);
+      requestAnimationFrame(() => {
+        if (bottomRef.current?.dataset.city === city) bottomRef.current.scrollIntoView({ block: "nearest" });
+      });
     }
   };
 
-  const handleSubmit = (e?: React.FormEvent) => {
-    e?.preventDefault();
+  const handleSubmit: React.ComponentProps<"form">["onSubmit"] = (event) => {
+    event.preventDefault();
     if (!canSubmit) return;
     const q = query.trim();
     ask(q, q);
   };
 
-  const handleStarter = (s: { label: string; q: string }) => {
-    if (!city) {
-      inputRef.current?.focus();
-      return;
-    }
-    ask(s.label, s.q);
+  const toggleSources = (id: string) => {
+    setHistory((h) => h.map((turn) => turn.id === id ? { ...turn, showSources: !turn.showSources } : turn));
   };
 
-  // Toggle the "show sources" panel for a given turn.
-  const toggleSources = (i: number) => {
-    setHistory((h) => h.map((t, j) => (j === i ? { ...t, showSources: !t.showSources } : t)));
-  };
-
-  // Reset chat when city changes — keeps the model from confusing scopes.
-  const onCityChange = (newCity: string) => {
-    setCity(newCity);
-    setHistory([]);
-    setTimeout(() => inputRef.current?.focus(), 50);
-  };
-
-  const hasHistory = history.length > 0;
+  const visibleHistory = history.filter((turn) => turn.city === city);
+  const hasHistory = visibleHistory.length > 0;
 
   return (
-    <section className="gov-section gov-ask" aria-labelledby="gov-ask-title">
+    <section id="ask-the-records" className="gov-section gov-ask" aria-labelledby="gov-ask-title">
       <div className="sb-section-header gov-section-head gov-section-head--flush">
         <h2 id="gov-ask-title" className="sb-section-title">Ask the Records</h2>
       </div>
@@ -182,27 +144,27 @@ export default function MinutesSearchCard({ selectedCities }: Props) {
         {/* City picker — always visible at the top of the card */}
         <div className="gov-ask-bar">
           <label className="gov-ask-label" htmlFor="gov-ask-city">City</label>
-          <div className={`gov-ask-select${city ? " is-set" : ""}`}>
+          <div className="gov-ask-select is-set">
             <select
               id="gov-ask-city"
               value={city}
-              onChange={(e) => onCityChange(e.target.value)}
+              onChange={(event) => {
+                const nextCity = COUNCIL_CITIES.find((candidate) => candidate === event.target.value);
+                if (nextCity) onCityChange(nextCity);
+                setQuery("");
+              }}
             >
-              <option value="">Pick a city…</option>
-              {CITY_ORDER.map((id) => (
-                <option key={id} value={id}>{CITY_NAME_MAP[id]}</option>
+              {COUNCIL_CITIES.map((id) => (
+                <option key={id} value={id}>{getCityName(id)}</option>
               ))}
             </select>
             <span className="gov-ask-caret" aria-hidden="true" />
           </div>
-          {!city && (
-            <span className="gov-ask-hint">← pick one to start</span>
-          )}
-          {city && hasHistory && (
+          {hasHistory && (
             <button
               type="button"
               className="sb-btn sb-btn--quiet gov-ask-clear"
-              onClick={() => { setHistory([]); inputRef.current?.focus(); }}
+              onClick={() => { setHistory((turns) => turns.filter((turn) => turn.city !== city)); inputRef.current?.focus(); }}
             >
               Clear chat
             </button>
@@ -210,38 +172,22 @@ export default function MinutesSearchCard({ selectedCities }: Props) {
         </div>
 
         {/* Messages area */}
-        <div className="gov-ask-log">
-          {/* Greeting — shown until the first question lands */}
-          {!hasHistory && !loading && (
+        <div className="gov-ask-log" role="log" aria-label={`${cityName} records conversation`}>
+          {!hasHistory && (
             <BotBubble>
-              {city ? (
-                <>
-                  Hi! I&apos;ve read every recent <strong>{cityName}</strong> council meeting,
-                  agenda, and transcript so you don&apos;t have to. Ask about budget moves,
-                  housing votes, what&apos;s getting built, or who showed up for public comment.
-                  I&apos;ll answer in plain English and show the records I&apos;m pulling from.
-                </>
-              ) : (
-                <>
-                  Hi! 👋 I dig through council meetings, agendas, and transcripts for the
-                  South Bay&apos;s 11 cities and answer in plain English. Pick a city up top,
-                  then ask me anything: budgets, housing, parks, who voted how, what&apos;s
-                  being built.
-                </>
-              )}
+              Search recent <strong>{cityName}</strong> council records for decisions on housing, budgets, parks, and more.
             </BotBubble>
           )}
 
-          {/* Starter chips (always under greeting before first ask) */}
-          {!hasHistory && !loading && (
+          {!hasHistory && (
             <div className="gov-ask-starters">
               {STARTERS.map((s) => (
                 <button
                   key={s.label}
                   type="button"
                   className="gov-pill"
-                  onClick={() => handleStarter(s)}
-                  disabled={!city}
+                  onClick={() => ask(s.label, s.q)}
+                  disabled={loading}
                 >
                   {s.label}
                 </button>
@@ -250,8 +196,8 @@ export default function MinutesSearchCard({ selectedCities }: Props) {
           )}
 
           {/* Chat history */}
-          {history.map((turn, i) => (
-            <div key={i} className="gov-ask-turn">
+          {visibleHistory.map((turn, i) => (
+            <div key={turn.id} className="gov-ask-turn">
               {/* User bubble */}
               <div className="gov-ask-user">
                 <p>{turn.question}</p>
@@ -264,7 +210,7 @@ export default function MinutesSearchCard({ selectedCities }: Props) {
                 ) : turn.answer === null ? (
                   <span className="gov-ask-status">
                     <span className="sb-spinner gov-ask-spinner" aria-hidden="true" />
-                    Reading {CITY_NAME_MAP[turn.city]} meetings…
+                    Reading {getCityName(turn.city)} meetings…
                   </span>
                 ) : (
                   <>
@@ -276,7 +222,7 @@ export default function MinutesSearchCard({ selectedCities }: Props) {
                           type="button"
                           className="gov-pill gov-pill--sm"
                           aria-expanded={turn.showSources}
-                          onClick={() => toggleSources(i)}
+                          onClick={() => toggleSources(turn.id)}
                         >
                           {turn.showSources ? "▴ Hide sources" : `▾ ${turn.totalRecords > turn.citations.length ? `Top ${turn.citations.length} of ${turn.totalRecords}` : `${turn.citations.length}`} source${turn.citations.length === 1 ? "" : "s"}`}
                         </button>
@@ -286,12 +232,12 @@ export default function MinutesSearchCard({ selectedCities }: Props) {
                     {turn.showSources && turn.citations.length > 0 && (
                       <div className="gov-ask-sources">
                         {turn.citations.map((c, j) => (
-                          <SourceRow key={j} citation={c} />
+                          <SourceRow key={j} citation={c} city={turn.city} />
                         ))}
                       </div>
                     )}
 
-                    {turn.followups.length > 0 && i === history.length - 1 && !loading && (
+                    {turn.followups.length > 0 && i === visibleHistory.length - 1 && !loading && (
                       <div className="gov-ask-next">
                         <div className="sb-eyebrow">Try next</div>
                         {turn.followups.map((f) => (
@@ -312,17 +258,7 @@ export default function MinutesSearchCard({ selectedCities }: Props) {
             </div>
           ))}
 
-          {/* Loading shimmer (only if no in-flight turn already shows it) */}
-          {loading && history[history.length - 1]?.answer !== null && (
-            <BotBubble>
-              <span className="gov-ask-status">
-                <span className="sb-spinner gov-ask-spinner" aria-hidden="true" />
-                Reading {cityName} meetings…
-              </span>
-            </BotBubble>
-          )}
-
-          <div ref={bottomRef} />
+          <div ref={bottomRef} data-city={city} />
         </div>
 
         {/* Input bar */}
@@ -333,9 +269,10 @@ export default function MinutesSearchCard({ selectedCities }: Props) {
             className="gov-ask-input"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={city ? `Ask about ${cityName}…` : "Pick a city first ↑"}
-            aria-label={city ? `Ask about ${cityName} council records` : "Ask the records (pick a city first)"}
-            disabled={!city || loading}
+            placeholder={`Ask about ${cityName}…`}
+            aria-label={`Ask about ${cityName} council records`}
+            disabled={loading}
+            maxLength={200}
           />
           <button
             type="submit"
@@ -368,11 +305,11 @@ function BotBubble({ children }: { children: React.ReactNode }) {
   );
 }
 
-function SourceRow({ citation }: { citation: Citation }) {
+function SourceRow({ citation, city }: { citation: Citation; city: City }) {
   return (
     <div className="gov-ask-source">
       <div className="gov-ask-source-meta">
-        <span className="gov-ask-source-city">{citation.city}</span>
+        <span className="gov-ask-source-city">{getCityName(city)}</span>
         <span className="gov-ask-source-date">{formatDate(citation.date)}</span>
         <span className="gov-ask-source-sep" aria-hidden="true">·</span>
         <span>{abbrevType(citation.meetingType)}</span>
@@ -383,13 +320,14 @@ function SourceRow({ citation }: { citation: Citation }) {
           </>
         )}
       </div>
-      {citation.excerpt && (
-        <>
-          {citation.title && (
-            <div className="gov-ask-source-title">{citation.title}</div>
-          )}
-          <div className="gov-ask-source-excerpt">{citation.excerpt}</div>
-        </>
+      {citation.title && <div className="gov-ask-source-title">{citation.title}</div>}
+      {citation.excerpt && <div className="gov-ask-source-excerpt">{citation.excerpt}</div>}
+      {citation.sourceUrl ? (
+        <a href={citation.sourceUrl} target="_blank" rel="noopener noreferrer" className="gov-ask-source-link">
+          View source ↗
+        </a>
+      ) : (
+        <a href={`/gov/${city}`} className="gov-ask-source-link">{getCityName(city)} agendas and minutes →</a>
       )}
     </div>
   );

@@ -43,6 +43,9 @@ export interface TechCompany {
   // Dated local employment estimate in thousands. Cite the source and identify
   // its period and geographic coverage. Omit this field without a local estimate.
   sccEmployeesK?: number;
+  // Show the geographic scope next to the figure when the source counts a
+  // single city or when the scope needs to be distinguished from the HQ city.
+  jobsEstimateScope?: string;
   // Cite dated evidence for local jobs, layoff notices, or a company update.
   workforceNote: string;
   highlights: string[];
@@ -92,6 +95,7 @@ export const TECH_COMPANIES: TechCompany[] = [
     // https://www.caltrain.com/media/36986/download
     // https://files.santaclaracounty.gov/exjcpb1271/2025-05/fy-25-26-recommended_budget.pdf
     sccEmployeesK: 10.9,
+    jobsEstimateScope: "Santa Clara County",
     workforceNote: "Caltrain's financing disclosure estimates 10,936 Apple jobs in Santa Clara County in 2025. WARN notices cover 147 Cupertino and Sunnyvale positions effective Oct. 19, 2026.",
     highlights: [
       "Apple Intelligence on-device AI rolling out across iPhone, Mac, and iPad",
@@ -114,6 +118,7 @@ export const TECH_COMPANIES: TechCompany[] = [
     // Santa Clara's draft FY 2025–26 financial report, Table 18, p. 230:
     // https://santaclara.legistar.com/View.ashx?GUID=0924F60F-11FB-4B12-93D6-75409FC8FC52&ID=16166429&M=F
     sccEmployeesK: 7,
+    jobsEstimateScope: "Santa Clara only",
     workforceNote: "Santa Clara's draft FY 2025–26 financial report lists 7,001 Intel employees in the city. WARN notices cover 212 Santa Clara positions from August through November 2026, including 57 effective Nov. 15.",
     highlights: [
       // Intel's filings give the September 2025 stake, the shares still in
@@ -132,14 +137,14 @@ export const TECH_COMPANIES: TechCompany[] = [
     description:
       "CPU pioneer mid-restructuring under CEO Lip-Bu Tan. Once the defining company of Silicon Valley.",
     color: "#0071C5",
-    careersUrl: "https://jobs.intel.com",
+    careersUrl: "https://intel.wd1.myworkdayjobs.com/en-US/External",
   },
   {
     id: "cisco",
     name: "Cisco",
     chartName: "Cisco",
     ticker: "CSCO",
-    city: "San Jose",
+    city: "San José",
     category: "network",
     // San José FY 2025 airport financial report, Schedule J. Milpitas
     // FY 2024–25 financial report, Schedule 21, carries forward its prior count.
@@ -153,7 +158,7 @@ export const TECH_COMPANIES: TechCompany[] = [
       "A May 2026 restructuring cuts close to 4,000 roles globally — under 5% of staff — to move spending toward silicon, optics, security, and AI; 236 of the cuts hit the Tasman Drive headquarters",
     ],
     description:
-      "Enterprise networking, security, and observability. Its North San Jose campus is one of the city's biggest private employers.",
+      "Enterprise networking, security, and observability. Its North San José campus is one of the city's biggest private employers.",
     color: "#1BA0D7",
     careersUrl: "https://jobs.cisco.com",
   },
@@ -168,6 +173,7 @@ export const TECH_COMPANIES: TechCompany[] = [
     // 2025 employer list. The list also reports a separate Facebook entry.
     // https://www.sunnyvale.ca.gov/business-and-development/economic-development/community-and-business-profiles
     sccEmployeesK: 3,
+    jobsEstimateScope: "Sunnyvale only",
     workforceNote: "Sunnyvale listed 3,062 jobs under Meta Platforms in December 2025. WARN notices cover 439 Sunnyvale positions effective March–July 2026.",
     highlights: [
       "Llama open-source AI models advancing Meta AI across Facebook, Instagram, and WhatsApp",
@@ -188,6 +194,7 @@ export const TECH_COMPANIES: TechCompany[] = [
     // Santa Clara draft FY 2025–26 financial report, Table 18, p. 230.
     // https://santaclara.legistar.com/View.ashx?GUID=0924F60F-11FB-4B12-93D6-75409FC8FC52&ID=16166429&M=F
     sccEmployeesK: 2.5,
+    jobsEstimateScope: "Santa Clara only",
     workforceNote: "Santa Clara’s draft FY 2025–26 financial report estimates 2,500 NVIDIA jobs in the city.",
     highlights: [
       "Blackwell GPUs now deployed across every major cloud; the next-generation Vera Rubin platform ramps through 2026, with Jensen Huang projecting $1 trillion in Blackwell and Rubin orders by 2027",
@@ -205,12 +212,13 @@ export const TECH_COMPANIES: TechCompany[] = [
     name: "Adobe",
     chartName: "Adobe",
     ticker: "ADBE",
-    city: "San Jose",
+    city: "San José",
     category: "software",
     // San José's FY 2025 airport financial report, Schedule J, lists 2,604
     // Adobe employees in the city. Use that figure as the local estimate.
     // https://www.flysanjose.com/sites/default/files/financial/Airport%20ACFR%20FY25%2011.12.25_0.pdf
     sccEmployeesK: 3,
+    jobsEstimateScope: "San José only",
     // Adobe's 8-K gives the effective date of the CEO appointment.
     // https://www.sec.gov/Archives/edgar/data/796343/000079634326000144/adbe-20260902.htm
     workforceNote: "San José's FY 2025 figures list 2,604 Adobe employees in the city. Adobe named Anil Chakravarthy CEO effective December 1, 2026.",
@@ -230,18 +238,19 @@ export const TECH_COMPANIES: TechCompany[] = [
     name: "PayPal",
     chartName: "PayPal",
     ticker: "PYPL",
-    city: "San Jose",
+    city: "San José",
     category: "fintech",
     // San José FY 2025 airport financial report, Schedule J, lists 2,748.
     // https://www.sanjoseca.gov/home/showpublisheddocument/127017/639003723781700000
     sccEmployeesK: 2.7,
+    jobsEstimateScope: "San José only",
     workforceNote: "San José listed 2,748 PayPal employees for FY 2025. A WARN notice covers 251 positions at the San José headquarters effective Oct. 30, 2026.",
     highlights: [
       "Enrique Lores became CEO on March 1, 2026, succeeding Alex Chriss — the board moved after branded checkout, roughly half of PayPal's profit, grew just 1% in the fourth quarter",
       "Reorganized in April 2026 into three operating units, with Venmo carved out as a standalone business for the first time",
     ],
     description:
-      "Digital payments and Venmo. The San Jose fintech resetting under a CEO it recruited away from HP.",
+      "Digital payments and Venmo. The San José fintech resetting under a CEO it recruited away from HP.",
     color: "#003087",
     careersUrl: "https://careers.pypl.com",
   },
@@ -317,6 +326,7 @@ export const TECH_COMPANIES: TechCompany[] = [
     // Sunnyvale’s December 2025 employer list gives 587 under Juniper Networks.
     // https://www.sunnyvale.ca.gov/business-and-development/economic-development/community-and-business-profiles
     sccEmployeesK: 0.6,
+    jobsEstimateScope: "Sunnyvale only",
     workforceNote: "Sunnyvale listed 587 jobs under Juniper Networks in December 2025, after Hewlett Packard Enterprise acquired the company in July.",
     highlights: [
       "HPE acquisition closed July 2025 after a DOJ antitrust settlement — Juniper now part of the HPE networking portfolio",
@@ -332,12 +342,13 @@ export const TECH_COMPANIES: TechCompany[] = [
     name: "Western Digital",
     chartName: "W. Digital",
     ticker: "WDC",
-    city: "San Jose",
+    city: "San José",
     category: "hardware",
     // San José FY 2025 airport financial report, Schedule J, lists 2,221.
     // https://www.sanjoseca.gov/home/showpublisheddocument/127017/639003723781700000
     // https://edd.ca.gov/siteassets/files/jobs_and_training/warn/warn-report-for-7-1-25-to-6-30-26.pdf
     sccEmployeesK: 2.2,
+    jobsEstimateScope: "San José only",
     workforceNote: "San José listed 2,221 Western Digital employees for FY 2025. WARN notices cover 134 Great Oaks Parkway positions effective January 2026.",
     highlights: [
       "SanDisk spin-off completed February 2025 — WD now a focused hard drive company",
@@ -353,14 +364,15 @@ export const TECH_COMPANIES: TechCompany[] = [
     name: "eBay",
     chartName: "eBay",
     ticker: "EBAY",
-    city: "San Jose",
+    city: "San José",
     category: "ecommerce",
     // San José FY 2025 airport financial report, Schedule J, lists 2,364.
     // https://www.sanjoseca.gov/home/showpublisheddocument/127017/639003723781700000
     sccEmployeesK: 2.4,
+    jobsEstimateScope: "San José only",
     workforceNote: "San José listed 2,364 eBay employees for FY 2025. WARN notices cover 243 San José headquarters positions in February 2026 and 229 more in October.",
     highlights: [
-      "Cut 800 jobs — 6% of the company — in February 2026, a week after agreeing to buy resale app Depop for $1.2B; 243 of those were at the San Jose headquarters",
+      "Cut 800 jobs — 6% of the company — in February 2026, a week after agreeing to buy resale app Depop for $1.2B; 243 of those were at the San José headquarters",
       "Authenticity Guarantee expanding to more collectible and luxury product categories",
     ],
     description:
@@ -391,7 +403,7 @@ export const TECH_COMPANIES: TechCompany[] = [
     name: "Zoom",
     chartName: "Zoom",
     ticker: "ZM",
-    city: "San Jose",
+    city: "San José",
     category: "saas",
     // FY 2026 Form 10-K: https://investors.zoom.us/static-files/7370d7ce-5293-4f6f-b91e-6eb90c9a37b3
     workforceNote: "Zoom reported 4.4% year-over-year revenue growth in fiscal 2026.",
@@ -433,7 +445,7 @@ export const TECH_COMPANIES: TechCompany[] = [
     name: "Super Micro Computer",
     chartName: "Supermicro",
     ticker: "SMCI",
-    city: "San Jose",
+    city: "San José",
     category: "hardware",
     // Caltrain's financing disclosure, Appendix B, p. B-9: 2025 county estimate.
     // https://www.caltrain.com/media/36986/download
@@ -446,7 +458,7 @@ export const TECH_COMPANIES: TechCompany[] = [
     description:
       "AI servers and GPU systems for training, inference, and data-center workloads.",
     color: "#e07b39",
-    careersUrl: "https://www.supermicro.com/en/jobs",
+    careersUrl: "https://jobs.supermicro.com/",
   },
 ];
 
@@ -535,7 +547,7 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
   {
     id: "cadence",
     name: "Cadence Design",
-    city: "San Jose",
+    city: "San José",
     category: "eda",
     stage: "public",
     tagline: "Electronic design automation software used to develop advanced semiconductors.",
@@ -575,7 +587,7 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
   {
     id: "nutanix",
     name: "Nutanix",
-    city: "San Jose",
+    city: "San José",
     category: "cloud",
     stage: "public",
     tagline: "Hybrid cloud infrastructure software. Hyperconverged infrastructure pioneer finding its post-VMware moment.",
@@ -609,9 +621,9 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
     // IPO S-1: https://www.sec.gov/Archives/edgar/data/2021728/000162828026025762/cerebras-sx1april2026.htm
     employeesNote: "708 full-time employees globally (Dec 2025)",
   },
-  // Groq moved to San Jose and is no longer a chip company — both facts were
+  // Groq moved to San José and is no longer a chip company — both facts were
   // stale here for months. HQ: the company's SEC Form D filed 2026-07-24 lists
-  // 2700 Zanker Road, Suite 150, San Jose 95134 as Groq LLC's business and
+  // 2700 Zanker Road, Suite 150, San José 95134 as Groq LLC's business and
   // mailing address, and EDGAR carries the same address on the entity record.
   // That beats the older 400 Castro St, Mountain View address the directories
   // and Wikipedia still repeat. Groq's own 2026 press releases dateline "San
@@ -622,7 +634,7 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
   {
     id: "groq",
     name: "Groq",
-    city: "San Jose",
+    city: "San José",
     category: "cloud",
     stage: "growth",
     tagline: "Built the LPU inference chip, then licensed the technology to NVIDIA in a non-exclusive December 2025 deal reported at roughly $20B — one that took founder Jonathan Ross, president Sunny Madra, and much of the staff to NVIDIA with it. Groq stayed independent and rebuilt around the cloud instead of the silicon, running inference for more than six million developers under CEO Adam Winter.",
@@ -676,7 +688,7 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
   {
     id: "tylsemi",
     name: "TYLsemi",
-    city: "San Jose",
+    city: "San José",
     category: "chip",
     stage: "startup",
     tagline: "Sells the building blocks of a custom AI chip: ready-made chiplets for connectivity, power, and memory, plus a platform that takes a design from architecture through manufacturing. Came out of stealth in July 2026 with $43M.",
@@ -698,7 +710,7 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
   {
     id: "nile",
     name: "Nile",
-    city: "San Jose",
+    city: "San José",
     category: "network",
     stage: "growth",
     tagline: "Campus networking delivered as a subscription service — the WiFi and wired infrastructure for your building, managed end-to-end. Founded by ex-Cisco and Juniper veterans.",
@@ -714,10 +726,10 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
   {
     id: "figure-ai",
     name: "Figure AI",
-    city: "San Jose",
+    city: "San José",
     category: "robotics",
     stage: "startup",
-    tagline: "Humanoid robots for real warehouse and factory work, now mass-produced at its BotQ factory in San Jose. Raised $1B+ in a 2025 Series C at a $39B valuation, with backing from NVIDIA, Intel Capital, Qualcomm, and Salesforce. Its earlier Figure 02 robots finished an 11-month run at BMW's Spartanburg plant in late 2025, helping build more than 30,000 X3s.",
+    tagline: "Humanoid robots for real warehouse and factory work, now mass-produced at its BotQ factory in San José. Raised $1B+ in a 2025 Series C at a $39B valuation, with backing from NVIDIA, Intel Capital, Qualcomm, and Salesforce. Its earlier Figure 02 robots finished an 11-month run at BMW's Spartanburg plant in late 2025, helping build more than 30,000 X3s.",
     color: "#18181B",
     url: "https://figure.ai",
     employeesNote: "",
@@ -751,7 +763,7 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
   {
     id: "automation-anywhere",
     name: "Automation Anywhere",
-    city: "San Jose",
+    city: "San José",
     category: "saas",
     stage: "growth",
     tagline: "Agentic AI automation platform for enterprise workflows. One of the original RPA companies, now reinventing itself for the AI-agent era.",
@@ -763,7 +775,7 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
   {
     id: "cohesity",
     name: "Cohesity",
-    city: "San Jose",
+    city: "San José",
     category: "cloud",
     stage: "growth",
     // https://www.cohesity.com/blogs/open-letter-to-customers/
@@ -811,7 +823,7 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
   {
     id: "axiado",
     name: "Axiado",
-    city: "San Jose",
+    city: "San José",
     category: "security",
     stage: "growth",
     tagline: "Chips that embed security and AI monitoring directly into data center control hardware. Protects agentic AI infrastructure at the silicon level. $100M Series C+ in Dec 2025; growing 38% year over year.",
@@ -862,7 +874,7 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
     // Keep "lambda-labs" as the id and logo-manifest key so the logo resolves.
     id: "lambda-labs",
     name: "Lambda",
-    city: "San Jose",
+    city: "San José",
     category: "cloud",
     stage: "growth",
     tagline: "GPU cloud built for AI teams — H100 and A100 clusters you can rent by the hour without a hyperscaler contract. The go-to option for startups and researchers who can't get AWS quota. More than $3B raised, including a $1.5B Series E in late 2025; weighing a 2026 IPO.",
@@ -884,7 +896,7 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
   {
     id: "netapp",
     name: "NetApp",
-    city: "San Jose",
+    city: "San José",
     category: "cloud",
     stage: "public",
     tagline: "Cloud data management and storage for enterprise and AI workloads. Decades of storage expertise reinvented for hybrid and multi-cloud environments. Major platform for organizations managing petabytes of AI training data.",
@@ -918,13 +930,13 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
   {
     id: "lumentum",
     name: "Lumentum",
-    city: "San Jose",
+    city: "San José",
     category: "hardware",
     stage: "public",
-    tagline: "Lumentum makes VCSEL lasers for 3D sensing and optical transceivers that connect cloud data centers. Spun out of JDSU in 2015, headquartered in San Jose.",
+    tagline: "Lumentum makes VCSEL lasers for 3D sensing and optical transceivers that connect cloud data centers. Spun out of JDSU in 2015, headquartered in San José.",
     color: "#0077C8",
     url: "https://www.lumentum.com",
-    // FY 2026 10-K also confirms HQ at 1001 Ridder Park Drive, San Jose:
+    // FY 2026 10-K also confirms HQ at 1001 Ridder Park Drive, San José:
     // https://www.sec.gov/Archives/edgar/data/1633978/000162828026057358/lite-20260627.htm
     employeesNote: "~13,757 full-time employees globally (Jun 2026)",
   },
@@ -971,13 +983,13 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
   {
     id: "western-digital",
     name: "Western Digital",
-    city: "San Jose",
+    city: "San José",
     category: "hardware",
     stage: "public",
-    // The founding date is not the start of its San Jose presence: the company
+    // The founding date is not the start of its San José presence: the company
     // was founded in Santa Ana, per its FY 2021 Form 10-K, Business overview.
     // https://www.sec.gov/Archives/edgar/data/106040/000010604021000040/wdc-20210702.htm
-    tagline: "After spinning off SanDisk in February 2025, Western Digital focuses on hard drives and enterprise cloud storage for data centers. Founded in Santa Ana in 1970, it is now headquartered in San Jose.",
+    tagline: "After spinning off SanDisk in February 2025, Western Digital focuses on hard drives and enterprise cloud storage for data centers. Founded in Santa Ana in 1970, it is now headquartered in San José.",
     color: "#003DA5",
     url: "https://www.westerndigital.com",
     // FY 2026 10-K: https://investor.wdc.com/static-files/12a72667-a479-42d3-abfa-5046fa1050a0
@@ -997,7 +1009,7 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
   {
     id: "ayar-labs",
     name: "Ayar Labs",
-    city: "San Jose",
+    city: "San José",
     category: "chip",
     stage: "growth",
     tagline: "Co-packaged optics pioneer replacing copper interconnects with light in AI data centers — reducing latency and power consumption. $500M Series E in March 2026; backed by AMD, NVIDIA, MediaTek.",
@@ -1008,7 +1020,7 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
   {
     id: "kai-security",
     name: "Kai",
-    city: "San Jose",
+    city: "San José",
     category: "security",
     stage: "startup",
     tagline: "Agentic AI cybersecurity platform bridging IT and OT security — autonomous threat detection and response at machine speed. $125M in March 2026.",
@@ -1042,13 +1054,13 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
   {
     id: "arm-holdings",
     name: "Arm Holdings",
-    city: "San Jose",
+    city: "San José",
     category: "chip",
     stage: "public",
     // Arm's data-center material describes CPUs orchestrating accelerators;
     // it does not establish that most AI accelerators use Arm architecture.
     // https://www.arm.com/markets/cloud-ai/datacenter-ai
-    tagline: "Designs the processor architectures inside virtually every smartphone on Earth — including Apple Silicon and Qualcomm Snapdragon. Cambridge-headquartered, with a major North American campus in San Jose. Re-listed on NASDAQ in 2023.",
+    tagline: "Designs the processor architectures inside virtually every smartphone on Earth — including Apple Silicon and Qualcomm Snapdragon. Cambridge-headquartered, with a major North American campus in San José. Re-listed on NASDAQ in 2023.",
     color: "#0091BD",
     url: "https://www.arm.com",
     // FY 2026 20-F: https://www.sec.gov/Archives/edgar/data/1973239/000197323926000097/arm-20260331.htm
@@ -1057,7 +1069,7 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
   {
     id: "quantumscape",
     name: "QuantumScape",
-    city: "San Jose",
+    city: "San José",
     category: "hardware",
     stage: "public",
     // Eliminating one anode-interface loss mechanism is not zero battery fade.
@@ -1087,9 +1099,9 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
   {
     id: "stellar-cyber",
     name: "Stellar Cyber",
-    // Current California office and press-release dateline are in San Jose.
+    // Current California office and press-release dateline are in San José.
     // https://stellarcyber.ai/company/contact-us/
-    city: "San Jose",
+    city: "San José",
     category: "security",
     stage: "growth",
     tagline: "Open XDR security platform that combines data from endpoints, networks, identity systems, and cloud services for security teams and managed security providers.",
@@ -1157,7 +1169,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   // July 29 2026 Series A2 release carries a "Santa Clara, Calif." dateline and
   // its boilerplate reads "headquartered in Santa Clara, California," and the
   // company's own careers page lists HQ at 6280 America Center Drive, Suite 200,
-  // San Jose, with Goleta as a separate R&D office. The Pacific Coast Business
+  // San José, with Goleta as a separate R&D office. The Pacific Coast Business
   // Times — the Santa Barbara paper whose coverage anchored the old exclusion —
   // now writes that ChipAgents "is headquartered in Santa Clara but was founded
   // and still houses major operations in Goleta." Keep BOTH the A1 ($50M, Feb)
@@ -1250,8 +1262,8 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   // Note on Groq's city: the aggregators file the August round under "Mountain
   // View" and Wikipedia's infobox still says the same, but that address (400
   // Castro St) is stale. Groq LLC's SEC Form D filed 2026-07-24 gives 2700
-  // Zanker Road, Suite 150, San Jose 95134 as both business and mailing
-  // address, and EDGAR's entity record matches. San Jose is in coverage either
+  // Zanker Road, Suite 150, San José 95134 as both business and mailing
+  // address, and EDGAR's entity record matches. San José is in coverage either
   // way, so this is a precision fix rather than an include/exclude call — the
   // SCC_SPOTLIGHT entry above was corrected to match. Groq's own release
   // datelines "San Francisco, CA"; that is announcement issuance, not an HQ
@@ -1295,7 +1307,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   //     Spear Street Technology, an SF company, and SiliconANGLE, Qz, and the
   //     TechCrunch write-up all say SF. No source places it in coverage.
   //   • Lambda’s $926M senior secured term loan B (closed Aug 28 2026) is a
-  //     San Jose company and in coverage geographically, but it is debt, not an
+  //     San José company and in coverage geographically, but it is debt, not an
   //     equity round — every one of the ~100 entries here is venture equity or a
   //     convertible, and a $926M GPU-purchase facility would swamp the derived
   //     "Raised in …" total that TechnologyView computes off this list. Left out
@@ -1599,14 +1611,14 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   // (AlleyWatch's 9/21 weekly, Crunchbase's Sep 12-18 top ten) surfaced them.
   //   * Nex's city labels conflict three ways and the primary source settles
   //     it. FinSMEs and Crunchbase file the $150M round under San Francisco;
-  //     AlleyWatch's 9/21 weekly files it under San Jose; the company's own
+  //     AlleyWatch's 9/21 weekly files it under San José; the company's own
   //     Sep 17 announcement on nexplayground.com carries no dateline city and
   //     its boilerplate names none. The tiebreaker is company-authored: the
   //     privacy policy on nexplayground.com names the data controller as
-  //     "NEX Team Inc., 333 W San Carlos St, Suite 600, San Jose, CA 95110" —
+  //     "NEX Team Inc., 333 W San Carlos St, Suite 600, San José, CA 95110" —
   //     the same bar Owner's Platform Terms, Rune's footer, and Gaia Dynamics'
   //     privacy policy cleared — and CB Insights independently lists the same
-  //     address. In coverage as San Jose. The company announces more than
+  //     address. In coverage as San José. The company announces more than
   //     $150M in combined Series E equity and a JPMorgan credit facility,
   //     without disclosing the split. Keep the package figure in the tagline,
   //     but record the Series E amount as "Undisclosed" so the blended total
@@ -1667,8 +1679,8 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   //   * Euka AI ($5M seed led by Susa Ventures with Creator Ventures,
   //     announced Sep 17 2026 and picked up by FinSMEs on Sep 21; creator-
   //     commerce affiliate platform, the largest on TikTok Shop) is NOT here
-  //     despite FinSMEs filing it under "San Jose, CA" and the company's own
-  //     WebWire release datelining "San Jose, CA - Thursday, September 17,
+  //     despite FinSMEs filing it under "San José, CA" and the company's own
+  //     WebWire release datelining "San José, CA - Thursday, September 17,
   //     2026." The dateline is announcement issuance, not an HQ claim (the
   //     Groq rule), and the release's "About Euka AI" boilerplate names no
   //     city — so the tiebreaker has to be company-authored, and twice over it
@@ -1676,7 +1688,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   //     St, San Francisco 94108," and Euka's LinkedIn company page lists
   //     Headquarters "San Francisco" and San Francisco as its one Primary
   //     location. Exactly the Euno case in reverse — there a Sunnyvale
-  //     dateline lost to an SF boilerplate; here a San Jose dateline loses to
+  //     dateline lost to an SF boilerplate; here a San José dateline loses to
   //     an SF contact page. Out of coverage; do not add on the FinSMEs city
   //     tag or the dateline alone.
   //   * Corridor ($25M seed led by Bain Capital Ventures with BoxGroup and
@@ -1728,9 +1740,9 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   // Near-misses, recorded so the next cycle doesn't re-verify them:
   //   * Flatkey ($10M Series A, PR Newswire Sep 23-24 2026; one-API-key
   //     reseller of 100+ AI models and 1,000+ tools, launched July 2026) IS
-  //     San Jose — its boilerplate says "Headquartered in San Jose" — but is
+  //     San José — its boilerplate says "Headquartered in San José" — but is
   //     held, not added. The $10M is one combined round co-announced with
-  //     Realset AI (also San Jose), neither release names a lead or any
+  //     Realset AI (also San José), neither release names a lead or any
   //     investor, and the relationship between the two is unstated (Hunter Guo
   //     is named as founder in both releases). Missing > wrong: add only if a named investor or a
   //     per-company split surfaces.
@@ -1746,7 +1758,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   //     Bird.com (New York / Amsterdam), Sol (San Francisco). VC News Daily
   //     adds Mazama Energy (Dallas), Numeral (San Francisco), Topdog (New
   //     York), Ridgeline (Incline Village) — and files Nex under San
-  //     Francisco again, resolved above as San Jose. techstartups' Sep 23-24
+  //     Francisco again, resolved above as San José. techstartups' Sep 23-24
   //     roundups are Tekever, Chamelio, DeepSeek, 50Skills, ByteAsk, Kasvu,
   //     Puxi, F13, Brahma AI, Noxtua, StandardX — none South Bay.
   //   * Crunchbase's Sep 19-25 top ten publishes Friday Sep 25 — check it
@@ -1759,7 +1771,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   // in-coverage round, added below (Overlord Labs, already carded, was
   // re-posted by FinSMEs on Sep 28). The Business Wire release's boilerplate
   // names no city, so the HQ comes from the company's own privacy policy,
-  // which gives a San Jose, CA 95110 address — the same San Jose the April
+  // which gives a San José, CA 95110 address — the same San José the April
   // Micron card already carries. It sits on its own id beside the April card,
   // the Ayar Labs / Lyte two-card precedent.
   //   * Crunchbase's Sep 19-25 top ten, flagged in the three notes above, is
@@ -1898,20 +1910,20 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#7c3aed",
     url: "https://www.puppygraph.com",
   },
-  // geniosAI's Nov 9 release carries a "San Jose, California" dateline.
+  // geniosAI's Nov 9 release carries a "San José, California" dateline.
   // FactSet led the Series A, and the release gives only the combined
   // seed and Series A total. Zoom and General Catalyst also participated.
   // https://geniosai.co/press/
   {
     id: "geniosai-seed-series-a",
     name: "geniosAI",
-    city: "San Jose",
+    city: "San José",
     category: "fintech",
     round: "Seed + Series A",
     amount: "$19.1M",
     date: "2026-11-09",
     tagline:
-      "San Jose's geniosAI came out of stealth with $19.1M across seed and Series A rounds for an AI analysis platform built for CFO offices and investment teams, where every insight traces back to its source data, calculations and assumptions. FactSet led the Series A and provides financial data for the platform. Zoom and General Catalyst also invested. Co-founder Prabhdeep Singh is CEO.",
+      "San José's geniosAI came out of stealth with $19.1M across seed and Series A rounds for an AI analysis platform built for CFO offices and investment teams, where every insight traces back to its source data, calculations and assumptions. FactSet led the Series A and provides financial data for the platform. Zoom and General Catalyst also invested. Co-founder Prabhdeep Singh is CEO.",
     color: "#2563eb",
     url: "https://geniosai.com",
   },
@@ -2136,7 +2148,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#2563EB",
     url: "https://www.gmicloud.ai/",
   },
-  // Menos AI's own About page confirms San Jose HQ, beyond the release dateline:
+  // Menos AI's own About page confirms San José HQ, beyond the release dateline:
   // https://www.menosai.com/about
   // Its company-issued release is dated Sep 28, not the Sep 29 aggregator posts.
   // $5.1M is the new Pre-A round; more than $10M is cumulative funding.
@@ -2146,42 +2158,42 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   {
     id: "menos-ai",
     name: "Menos AI",
-    city: "San Jose",
+    city: "San José",
     category: "fintech",
     round: "Pre-A",
     amount: "$5.1M",
     date: "2026-09-28",
     tagline:
-      "San Jose's Menos AI helps asset managers and hedge funds organize their research, portfolio data, and investment reasoning for use by staff and AI agents. Copper Sky Capital led a $5.1M pre-A round, joined by Alpha Square Group, bringing total funding above $10M. The company has expanded beyond its Sonαr research agent into software for research, reporting, and operations.",
+      "San José's Menos AI helps asset managers and hedge funds organize their research, portfolio data, and investment reasoning for use by staff and AI agents. Copper Sky Capital led a $5.1M pre-A round, joined by Alpha Square Group, bringing total funding above $10M. The company has expanded beyond its Sonαr research agent into software for research, reporting, and operations.",
     color: "#2563EB",
     url: "https://www.menosai.com/",
   },
   {
     id: "sima-ai-series-c",
     name: "SiMa.ai",
-    city: "San Jose",
+    city: "San José",
     category: "chip",
     round: "Series C",
     amount: "$150M",
     date: "2026-09-28",
     tagline:
-      "SiMa.ai makes the chips and software that let robots, drones, and cars run AI on the device itself, not in a data center. The San Jose company raised a $150M Series C at a $1.45B valuation, bringing its total funding to $500M. Fidelity and Amplify co-led the round. Alter Venture Partners, Dell Technologies Capital, Maverick Capital, +ND Capital, Point72, and StepStone Group also invested, and AllianceBernstein, Baron Capital, J.P. Morgan, and the State of Michigan joined as new investors. SiMa.ai's current chip is the Modalix MLSoC, and its customers and partners include Bosch, Emerson, Micron, Synopsys, and TRUMPF. The money will scale Palette Neat, its agentic software for building physical-AI applications, and fund next-generation silicon rated at 1,000 dense TOPS. That hardware is slated for the first half of 2028 and is aimed at drones, humanoid robots, and driver-assistance systems.",
+      "SiMa.ai makes the chips and software that let robots, drones, and cars run AI on the device itself, not in a data center. The San José company raised a $150M Series C at a $1.45B valuation, bringing its total funding to $500M. Fidelity and Amplify co-led the round. Alter Venture Partners, Dell Technologies Capital, Maverick Capital, +ND Capital, Point72, and StepStone Group also invested, and AllianceBernstein, Baron Capital, J.P. Morgan, and the State of Michigan joined as new investors. SiMa.ai's current chip is the Modalix MLSoC, and its customers and partners include Bosch, Emerson, Micron, Synopsys, and TRUMPF. The money will scale Palette Neat, its agentic software for building physical-AI applications, and fund next-generation silicon rated at 1,000 dense TOPS. That hardware is slated for the first half of 2028 and is aimed at drones, humanoid robots, and driver-assistance systems.",
     color: "#0d9488",
     url: "https://siliconangle.com/2026/09/28/physical-ai-custom-chip-producer-sima-ai-raises-150m-at-1-45b-valuation/",
   },
-  // Overlord's Sep 25 release says "Headquartered in San Jose" in its own
+  // Overlord's Sep 25 release says "Headquartered in San José" in its own
   // boilerplate. The new round is a $4.35M seed extension; $10M is cumulative
   // funding and includes non-dilutive development money, not this round's size.
   {
     id: "overlord-labs",
     name: "Overlord Labs",
-    city: "San Jose",
+    city: "San José",
     category: "chip",
     round: "Seed extension",
     amount: "$4.35M",
     date: "2026-09-25",
     tagline:
-      "The San Jose chip startup is building battery-management hardware for power-hungry wearables and smart glasses. Overlord says its first GENESIS chip is working and is moving into validation before customer sampling. Band of Angels led a $4.35M seed extension, joined by Foothill Ventures, Unlock Pacific Ventures, NuFund Venture Group, Sand Hill Angels, and Castle Fund. Overlord has raised $7.25M in seed equity plus non-dilutive development funding, $10M altogether. The new money will support chip validation, firmware and battery-algorithm work, and preparations for production.",
+      "The San José chip startup is building battery-management hardware for power-hungry wearables and smart glasses. Overlord says its first GENESIS chip is working and is moving into validation before customer sampling. Band of Angels led a $4.35M seed extension, joined by Foothill Ventures, Unlock Pacific Ventures, NuFund Venture Group, Sand Hill Angels, and Castle Fund. Overlord has raised $7.25M in seed equity plus non-dilutive development funding, $10M altogether. The new money will support chip validation, firmware and battery-algorithm work, and preparations for production.",
     color: "#2563EB",
     url: "https://www.prnewswire.com/news-releases/overlord-labs-closes-oversubscribed-seed-financing-bringing-total-funding-to-10-million-to-advance-battery-intelligence-for-edge-ai-devices-302890280.html",
   },
@@ -2231,13 +2243,13 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   {
     id: "nex",
     name: "Nex",
-    city: "San Jose",
+    city: "San José",
     category: "hardware",
     round: "Series E",
     amount: "Undisclosed",
     date: "2026-09-17",
     tagline:
-      "San Jose's Nex makes Nex Playground, a camera-controlled console for active family games. Its September financing package exceeds $150M across a Series E co-led by Baillie Gifford and BAI Capital and a JPMorgan credit facility. Nex has not disclosed the equity and debt split, so the Series E amount is undisclosed. The company reports more than a million consoles sold; the money supports international expansion, retail distribution, and new games.",
+      "San José's Nex makes Nex Playground, a camera-controlled console for active family games. Its September financing package exceeds $150M across a Series E co-led by Baillie Gifford and BAI Capital and a JPMorgan credit facility. Nex has not disclosed the equity and debt split, so the Series E amount is undisclosed. The company reports more than a million consoles sold; the money supports international expansion, retail distribution, and new games.",
     color: "#7C3AED",
     url: "https://www.nexplayground.com/",
   },
@@ -2250,7 +2262,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     amount: "Undisclosed",
     date: "2026-09-17",
     tagline:
-      "Before a utility reroutes a feeder, a factory moves a line, or a hospital reshuffles a wing, Terragrit wants the change run in software first. The Santa Clara company, founded by CEO Sam Nagar — whose previous startup, the San Jose edge-computing company Pixeom, sold its edge platform to Siemens in 2019 — builds what it calls a virtualization engine for physical operations: cross-functional teams assemble a working model of a facility or a grid network, propose a change, and watch the platform map the downstream effects on capacity, constraints, resilience, cost, and sequencing before anyone touches the real thing — spreadsheet-simple to use, the company says, without the specialized engineering tools that usually gate that work. National Grid Partners, the venture arm of the utility that serves more than 80 million people across the U.K. and the U.S., made a strategic investment of undisclosed size and brought Terragrit into its NextGrid Alliance, a network of innovation executives from more than 170 utilities. The money goes to AI research and software engineering hiring, the collaborative modules, and customers across energy, manufacturing, transportation, supply chain, and healthcare.",
+      "Before a utility reroutes a feeder, a factory moves a line, or a hospital reshuffles a wing, Terragrit wants the change run in software first. The Santa Clara company, founded by CEO Sam Nagar — whose previous startup, the San José edge-computing company Pixeom, sold its edge platform to Siemens in 2019 — builds what it calls a virtualization engine for physical operations: cross-functional teams assemble a working model of a facility or a grid network, propose a change, and watch the platform map the downstream effects on capacity, constraints, resilience, cost, and sequencing before anyone touches the real thing — spreadsheet-simple to use, the company says, without the specialized engineering tools that usually gate that work. National Grid Partners, the venture arm of the utility that serves more than 80 million people across the U.K. and the U.S., made a strategic investment of undisclosed size and brought Terragrit into its NextGrid Alliance, a network of innovation executives from more than 170 utilities. The money goes to AI research and software engineering hiring, the collaborative modules, and customers across energy, manufacturing, transportation, supply chain, and healthcare.",
     color: "#1E3A8A",
     url: "https://terragrit.com/",
   },
@@ -2270,13 +2282,13 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   {
     id: "ayar-labs-series-e-extension",
     name: "Ayar Labs",
-    city: "San Jose",
+    city: "San José",
     category: "chip",
     round: "Series E extension",
     amount: "$150M",
     date: "2026-09-10",
     tagline:
-      "Six months after closing a $500M Series E at a $3.75B valuation, Ayar Labs has added $150M more to the same round — $650M of primary capital raised in 2026, and just over $1B since the San Jose company was founded in 2015. Ayar builds the TeraPHY optical engine and the SuperNova light source: co-packaged optics that move data between AI accelerators over light instead of copper, pitched at more than 100 Tbps of optical connectivity per accelerator and designed to scale to 1,024 accelerators and beyond. CEO Mark Wade's line is that copper interconnect is becoming the limiting factor for AI scale-up. Wiwynn, the Taiwanese server maker, came in as a strategic investor earlier in 2026 alongside Alchip, AMD, Intel, MediaTek, and NVIDIA. The extension pays for the move to high-volume manufacturing — product development, validation, and the surrounding manufacturing ecosystem — and for a new end-to-end silicon design center in Bengaluru led by VP of silicon engineering Sankara Venkateswaran, with Arun Balachandar as site lead. Wade has said volume-production qualification is the goal by the end of 2027, with the mass market in early 2028.",
+      "Six months after closing a $500M Series E at a $3.75B valuation, Ayar Labs has added $150M more to the same round — $650M of primary capital raised in 2026, and just over $1B since the San José company was founded in 2015. Ayar builds the TeraPHY optical engine and the SuperNova light source: co-packaged optics that move data between AI accelerators over light instead of copper, pitched at more than 100 Tbps of optical connectivity per accelerator and designed to scale to 1,024 accelerators and beyond. CEO Mark Wade's line is that copper interconnect is becoming the limiting factor for AI scale-up. Wiwynn, the Taiwanese server maker, came in as a strategic investor earlier in 2026 alongside Alchip, AMD, Intel, MediaTek, and NVIDIA. The extension pays for the move to high-volume manufacturing — product development, validation, and the surrounding manufacturing ecosystem — and for a new end-to-end silicon design center in Bengaluru led by VP of silicon engineering Sankara Venkateswaran, with Arun Balachandar as site lead. Wade has said volume-production qualification is the goal by the end of 2027, with the mass market in early 2028.",
     color: "#06B6D4",
     url: "https://ayarlabs.com/news/ayar-labs-expands-2026-funding-to-650-million/",
   },
@@ -2425,13 +2437,13 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   {
     id: "guickly",
     name: "Guickly",
-    city: "San Jose",
+    city: "San José",
     category: "saas",
     round: "Seed",
     amount: "$4.2M",
     date: "2026-09-01",
     tagline:
-      "Companies now spend about as much on AI as they do on cloud infrastructure, but cloud arrived with a decade of tooling for tracking who spent what and why, and AI did not. Guickly launched out of San Jose to sell that missing layer: a measurement system that maps every AI tool, user, and department automatically rather than by survey, surfaces the shadow AI nobody expensed, sets per-employee and per-tool budgets, and flags the waste — unused licenses, overpriced models, three tools doing one job. The pitch leans on a McKinsey finding the company cites, that only 39% of organizations can connect AI spending to a measurable business outcome. For security-conscious buyers, the differentiator is that prompts and source code stay on premises instead of being shipped to a vendor for analysis. Founder Prashant Jalan spent more than eight years as an applied AI lead at Google, where he helped build the Maps speed-limit feature and wrote a profiler for squeezing performance out of TPUs — the same instinct, turned on a company's AI bill instead of a chip. Engineering Capital led the $4.2M seed, with Converge VC, Neon Fund, and angel investors joining.",
+      "Companies now spend about as much on AI as they do on cloud infrastructure, but cloud arrived with a decade of tooling for tracking who spent what and why, and AI did not. Guickly launched out of San José to sell that missing layer: a measurement system that maps every AI tool, user, and department automatically rather than by survey, surfaces the shadow AI nobody expensed, sets per-employee and per-tool budgets, and flags the waste — unused licenses, overpriced models, three tools doing one job. The pitch leans on a McKinsey finding the company cites, that only 39% of organizations can connect AI spending to a measurable business outcome. For security-conscious buyers, the differentiator is that prompts and source code stay on premises instead of being shipped to a vendor for analysis. Founder Prashant Jalan spent more than eight years as an applied AI lead at Google, where he helped build the Maps speed-limit feature and wrote a profiler for squeezing performance out of TPUs — the same instinct, turned on a company's AI bill instead of a chip. Engineering Capital led the $4.2M seed, with Converge VC, Neon Fund, and angel investors joining.",
     color: "#2563eb",
     url: "https://guickly.com",
   },
@@ -2451,13 +2463,13 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   {
     id: "agentrys",
     name: "Agentrys",
-    city: "San Jose",
+    city: "San José",
     category: "eda",
     round: "Seed + Pre-Seed",
     amount: "$24.5M",
     date: "2026-08-26",
     tagline:
-      "Designing a chip is still mostly people running tools by hand, and the people who know how are the bottleneck. Agentrys sells the argument that the fix isn’t another vendor’s fixed agent but an agentic workforce each chipmaker builds and keeps: its Studio platform trains self-improving agents on a customer’s own designs, on the tools they already license, inside infrastructure they control, so the learning compounds in-house instead of in a vendor’s model. It has the demos to argue the ceiling is high — a multi-agent workflow that carried a 32-bit CPU from written spec to sign-off-clean GDS layout with no human in the loop, and better than 90% accuracy on NVIDIA’s public CVDP verification benchmark. Founder and CEO Mark Ren spent nearly three decades on EDA and AI research at IBM and NVIDIA, where he led ChipNeMo, the first industrial large language model for chip design; the founding team pulls from NVIDIA, Meta, AMD, Samsung, Google, and Siemens EDA. Etna Labs led an oversubscribed $19.1M seed on top of a $5.4M pre-seed led by MediaTek, the company’s first strategic backer, and the money goes to hiring, agent-native tooling, and customer work in verification and physical design. Several top fabless chipmakers, a global foundry, and a set of chip startups are already engaged; the company hires in San Jose, Austin, and Taiwan.",
+      "Designing a chip is still mostly people running tools by hand, and the people who know how are the bottleneck. Agentrys sells the argument that the fix isn’t another vendor’s fixed agent but an agentic workforce each chipmaker builds and keeps: its Studio platform trains self-improving agents on a customer’s own designs, on the tools they already license, inside infrastructure they control, so the learning compounds in-house instead of in a vendor’s model. It has the demos to argue the ceiling is high — a multi-agent workflow that carried a 32-bit CPU from written spec to sign-off-clean GDS layout with no human in the loop, and better than 90% accuracy on NVIDIA’s public CVDP verification benchmark. Founder and CEO Mark Ren spent nearly three decades on EDA and AI research at IBM and NVIDIA, where he led ChipNeMo, the first industrial large language model for chip design; the founding team pulls from NVIDIA, Meta, AMD, Samsung, Google, and Siemens EDA. Etna Labs led an oversubscribed $19.1M seed on top of a $5.4M pre-seed led by MediaTek, the company’s first strategic backer, and the money goes to hiring, agent-native tooling, and customer work in verification and physical design. Several top fabless chipmakers, a global foundry, and a set of chip startups are already engaged; the company hires in San José, Austin, and Taiwan.",
     color: "#4f46e5",
     url: "https://agentrys.ai",
   },
@@ -2519,8 +2531,8 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   },
   // City note: AlleyWatch's 8/31 roundup files this under "Santa Clara," but the
   // company's own release datelines "SAN JOSE, Calif." and its contact page puts
-  // HQ at 1321 Ridder Park Drive, San Jose. Primary sources win, as with the
-  // Naive and Groq city corrections above — San Jose either way is in coverage,
+  // HQ at 1321 Ridder Park Drive, San José. Primary sources win, as with the
+  // Naive and Groq city corrections above — San José either way is in coverage,
   // so this is a precision fix rather than an include/exclude call.
   // Round note: the release says only "convertible note financing" and names no
   // series, so it is filed the way Imperative Care's March convertible was
@@ -2528,7 +2540,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   {
     id: "shape-memory-medical-convertible",
     name: "Shape Memory Medical",
-    city: "San Jose",
+    city: "San José",
     category: "medtech",
     round: "Convertible",
     amount: "$10M",
@@ -2606,13 +2618,13 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   {
     id: "etched-aug-2026",
     name: "Etched",
-    city: "San Jose",
+    city: "San José",
     category: "chip",
     round: "Venture Round",
     amount: "$700M",
     date: "2026-08-18",
     tagline:
-      "Four weeks after closing a $300M Series C at $10.3B, Etched raised $700M more at $21B — and the thing that changed in between was a customer. Jane Street, the quantitative trading firm, tested Etched's first shipped cluster against its most demanding workloads, installed a rack in its own data center, and then led the round; Kleiner Perkins, Sequoia, Andreessen Horowitz, Tiger Global, Bain Capital Ventures, Blackstone, Neo, Stripes, Primary, and Positive Sum followed. Etched's bet since 2022 has been that transformers won, so the chip should only do transformers: the Sohu design drops everything a general-purpose GPU carries for other workloads, and the company added a dedicated prefill chip and a cluster-scale memory architecture alongside it. It manufactured its first homegrown silicon with TSMC in June against roughly $1B in booked orders, and runs production out of an 80,000-square-foot San Jose facility minutes from headquarters.",
+      "Four weeks after closing a $300M Series C at $10.3B, Etched raised $700M more at $21B — and the thing that changed in between was a customer. Jane Street, the quantitative trading firm, tested Etched's first shipped cluster against its most demanding workloads, installed a rack in its own data center, and then led the round; Kleiner Perkins, Sequoia, Andreessen Horowitz, Tiger Global, Bain Capital Ventures, Blackstone, Neo, Stripes, Primary, and Positive Sum followed. Etched's bet since 2022 has been that transformers won, so the chip should only do transformers: the Sohu design drops everything a general-purpose GPU carries for other workloads, and the company added a dedicated prefill chip and a cluster-scale memory architecture alongside it. It manufactured its first homegrown silicon with TSMC in June against roughly $1B in booked orders, and runs production out of an 80,000-square-foot San José facility minutes from headquarters.",
     color: "#7c3aed",
     url: "https://etched.com",
   },
@@ -2645,7 +2657,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   {
     id: "groq-series-a",
     name: "Groq",
-    city: "San Jose",
+    city: "San José",
     category: "cloud",
     round: "Series A",
     amount: "$350M",
@@ -2671,7 +2683,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   {
     id: "lumilens",
     name: "Lumilens",
-    city: "San Jose",
+    city: "San José",
     category: "chip",
     round: "Series C",
     amount: "$700M+",
@@ -2729,13 +2741,13 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   {
     id: "antora-energy",
     name: "Antora Energy",
-    city: "San Jose",
+    city: "San José",
     category: "hardware",
     round: "Series C",
     amount: "$550M",
     date: "2026-07-30",
     tagline:
-      "Batteries that store energy as heat instead of chemistry: Antora runs cheap off-peak or renewable electricity into blocks of solid carbon, holds them at up to 2,400°C for days, and gives the energy back as industrial heat or power — so a factory or data center can run around the clock on power it bought when it was cheapest. The $550M Series C was co-led by G2 Venture Partners and Eclipse, with Ribbit Capital, Salesforce Ventures, Activate Capital, John Doerr, the Westly Group, StepStone Group, and Liberty Mutual Strategic Ventures coming in new and Breakthrough Energy Ventures, Lowercarbon Capital, Decarbonization Partners, Impact Science Ventures, and Trust Ventures returning. Antora is expanding its San Jose plant — now a three-building campus staffed by welders, electricians, pipefitters, and machinists, and among the largest battery factories in the country — and adding a second US manufacturing hub.",
+      "Batteries that store energy as heat instead of chemistry: Antora runs cheap off-peak or renewable electricity into blocks of solid carbon, holds them at up to 2,400°C for days, and gives the energy back as industrial heat or power — so a factory or data center can run around the clock on power it bought when it was cheapest. The $550M Series C was co-led by G2 Venture Partners and Eclipse, with Ribbit Capital, Salesforce Ventures, Activate Capital, John Doerr, the Westly Group, StepStone Group, and Liberty Mutual Strategic Ventures coming in new and Breakthrough Energy Ventures, Lowercarbon Capital, Decarbonization Partners, Impact Science Ventures, and Trust Ventures returning. Antora is expanding its San José plant — now a three-building campus staffed by welders, electricians, pipefitters, and machinists, and among the largest battery factories in the country — and adding a second US manufacturing hub.",
     color: "#1e3a8a",
     url: "https://www.antora.com/insights/series-c",
   },
@@ -2839,7 +2851,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   {
     id: "tylsemi",
     name: "TYLsemi",
-    city: "San Jose",
+    city: "San José",
     category: "chip",
     round: "Early-Stage",
     amount: "$43M",
@@ -2852,7 +2864,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   {
     id: "spectro-cloud",
     name: "Spectro Cloud",
-    city: "San Jose",
+    city: "San José",
     category: "cloud",
     round: "Series D",
     amount: "$100M+",
@@ -2995,7 +3007,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   {
     id: "exaforce",
     name: "Exaforce",
-    city: "San Jose",
+    city: "San José",
     category: "security",
     round: "Series B",
     amount: "$125M",
@@ -3185,7 +3197,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   {
     id: "frore-systems",
     name: "Frore Systems",
-    city: "San Jose",
+    city: "San José",
     category: "chip",
     round: "Series D",
     amount: "$143M",
@@ -3233,7 +3245,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   {
     id: "epic-microsystems",
     name: "EPIC Microsystems",
-    city: "San Jose",
+    city: "San José",
     category: "chip",
     round: "Series A",
     amount: "$21M",
@@ -3305,7 +3317,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   {
     id: "axiado",
     name: "Axiado",
-    city: "San Jose",
+    city: "San José",
     category: "security",
     round: "Series C+",
     amount: "$100M",
@@ -3393,7 +3405,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   {
     id: "ayar-labs",
     name: "Ayar Labs",
-    city: "San Jose",
+    city: "San José",
     category: "chip",
     round: "Series E",
     amount: "$500M",
@@ -3405,7 +3417,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   {
     id: "kai-security",
     name: "Kai",
-    city: "San Jose",
+    city: "San José",
     category: "security",
     // Evolution Equity Partners, the lead investor, described the $125M as combined seed and Series A funding.
     // https://www.linkedin.com/posts/evolution-equity-partners_in-2025-alone-ai-startups-raised-76-billion-activity-7445468048062513154-fK85
@@ -3491,7 +3503,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   {
     id: "sima-ai",
     name: "SiMa.ai",
-    city: "San Jose",
+    city: "San José",
     category: "chip",
     round: "Strategic Investment",
     amount: "Undisclosed",
@@ -3617,12 +3629,12 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   {
     id: "etched",
     name: "Etched",
-    city: "San Jose",
+    city: "San José",
     category: "chip",
     round: "Series C",
     amount: "$300M",
     date: "2026-07-23",
-    tagline: "AI inference chips purpose-built for transformer models — the 'Sohu' chip does only what transformers need, delivering dramatic efficiency gains over general-purpose GPUs. The $300M Series C, led by Sequoia with a16z, Jane Street, and SK Hynix joining, values Etched at $10.3B — roughly double its December mark in about seven months — against some $1B in inference-chip orders. Founded 2022 by two Harvard dropouts; recently opened an 80,000-sq-ft San Jose facility minutes from HQ to scale production. Going after Nvidia from San Jose.",
+    tagline: "AI inference chips purpose-built for transformer models — the 'Sohu' chip does only what transformers need, delivering dramatic efficiency gains over general-purpose GPUs. The $300M Series C, led by Sequoia with a16z, Jane Street, and SK Hynix joining, values Etched at $10.3B — roughly double its December mark in about seven months — against some $1B in inference-chip orders. Founded 2022 by two Harvard dropouts; recently opened an 80,000-sq-ft San José facility minutes from HQ to scale production. Going after Nvidia from San José.",
     color: "#7c3aed",
     url: "https://etched.com",
   },
@@ -3665,7 +3677,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   {
     id: "ethernovia",
     name: "Ethernovia",
-    city: "San Jose",
+    city: "San José",
     category: "chip",
     round: "Series B",
     amount: "$90M+",
@@ -3677,7 +3689,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   {
     id: "gsme",
     name: "GSME",
-    city: "San Jose",
+    city: "San José",
     category: "chip",
     round: "Series B",
     amount: "$35M",
@@ -3747,7 +3759,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   // separate raise, so a second card would restate money the April card already
   // counted (the Upscale AI mistake noted further down). One card, current
   // total. HQ verified in coverage: the Business Wire release datelines "SAN
-  // JOSE, Calif., August 10, 2026" and the About boilerplate says San Jose.
+  // JOSE, Calif., August 10, 2026" and the About boilerplate says San José.
   // A WOWTALE write-up (Aug 12) claims "$80M extension, $140M cumulative";
   // that conflicts with the company's own release on both numbers — primary
   // source wins, so $136M total stands. The release does not break out how much
@@ -3755,7 +3767,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   {
     id: "point2-technology",
     name: "Point2 Technology",
-    city: "San Jose",
+    city: "San José",
     category: "chip",
     round: "Series B",
     amount: "$136M",
@@ -3840,7 +3852,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   {
     id: "tessera-labs",
     name: "Tessera Labs",
-    city: "San Jose",
+    city: "San José",
     category: "ai",
     round: "Series A",
     amount: "$60M",
@@ -3927,9 +3939,8 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   },
 ];
 
-// Pulse stats for the header strip. The third slot ("Raised in Q1–Q2 …") is
-// computed at render time in TechnologyView from RECENTLY_FUNDED, so it stays
-// accurate as new rounds land.
+// Employment stats for the header. The view calculates funding stats from the
+// rounds available through the current Pacific calendar day.
 const trackedJobsK = RANKED_TECH_EMPLOYERS.reduce((total, company) => total + company.sccEmployeesK, 0);
 const leadingEmployers = CHART_DATA.slice(0, 2);
 
@@ -3943,13 +3954,6 @@ export const TECH_PULSE = [
     value: leadingEmployers.map(({ name }) => name).join(" & "),
     label: "Largest employers tracked",
     note: `About ${leadingEmployers.map(({ headcount }) => `${headcount.toLocaleString("en-US")}K`).join(" and ")} local jobs, respectively`,
-  },
-  {
-    value: "Chip equipment",
-    label: "Hot category",
-    // Headquarters in company filings: https://ir.appliedmaterials.com/node/28666/ixbrl-viewer
-    // https://ir.kla.com/sec-filings/annual-reports/content/0000319201-26-000027/klac-20260630.htm
-    note: "Applied Materials in Santa Clara and KLA in Milpitas",
   },
 ];
 
@@ -4009,11 +4013,11 @@ export const TECH_MILESTONES: TechMilestone[] = [
   {
     id: "cisco",
     company: "Cisco",
-    city: "San Jose",
+    city: "San José",
     foundedYear: 1984,
     month: 12,
     day: 10,
-    tagline: "Networking and cybersecurity giant headquartered in San Jose.",
+    tagline: "Networking and cybersecurity giant headquartered in San José.",
     anniversaryNote: "Cisco was founded by Stanford computer scientists in December 1984. Their multi-protocol router helped build the modern internet.",
     url: "https://en.wikipedia.org/wiki/Cisco",
   },
@@ -4109,22 +4113,22 @@ export const TECH_MILESTONES: TechMilestone[] = [
   {
     id: "ebay",
     company: "eBay",
-    city: "San Jose",
+    city: "San José",
     foundedYear: 1995,
     month: 9,
     day: 3,
-    tagline: "Pioneer online marketplace launched from a San Jose living room — eBay proved that strangers on the internet could buy and sell anything.",
-    anniversaryNote: "eBay was founded September 3, 1995 by Pierre Omidyar from his San Jose home. The first item sold was a broken laser pointer for $14.83. By the dot-com boom it was the internet's town square for commerce.",
+    tagline: "Pioneer online marketplace launched from a San José living room — eBay proved that strangers on the internet could buy and sell anything.",
+    anniversaryNote: "eBay was founded September 3, 1995 by Pierre Omidyar from his San José home. The first item sold was a broken laser pointer for $14.83. By the dot-com boom it was the internet's town square for commerce.",
     url: "https://en.wikipedia.org/wiki/EBay",
   },
   {
     id: "adobe",
     company: "Adobe",
-    city: "San Jose",
+    city: "San José",
     foundedYear: 1982,
     month: 12,
     day: 2,
-    tagline: "Creative software giant headquartered in San Jose — Photoshop, Acrobat, and Premiere touch nearly every piece of digital content ever made.",
+    tagline: "Creative software giant headquartered in San José — Photoshop, Acrobat, and Premiere touch nearly every piece of digital content ever made.",
     anniversaryNote: "Adobe was founded December 2, 1982 by John Warnock and Charles Geschke after leaving Xerox PARC. Named after Adobe Creek in Los Altos, the company's PostScript language revolutionized desktop publishing and set the stage for the creative software industry.",
     url: "https://en.wikipedia.org/wiki/Adobe_Inc.",
   },
@@ -4503,14 +4507,14 @@ export const TECH_CONFERENCES: TechConference[] = [
     id: "nvidia-gtc",
     name: "NVIDIA GTC",
     organizer: "NVIDIA",
-    venue: "San Jose Convention Center",
-    city: "San Jose",
+    venue: "San José Convention Center",
+    city: "San José",
     typicalMonth: 3,
     // 2026 ran Mar 16–19 (announced at the Oct 2025 keynote); 2025 was Mar 17–21.
     // Keep typical timing pinned to the most recent actual run.
     typicalDay: 16,
     typicalEndDay: 19,
-    description: "The premier AI and accelerated computing conference — 300+ sessions, 1,000+ speakers. Jensen Huang's keynotes have become unmissable Silicon Valley events. Held annually at the San Jose Convention Center.",
+    description: "The premier AI and accelerated computing conference — 300+ sessions, 1,000+ speakers. Jensen Huang's keynotes have become unmissable Silicon Valley events. Held annually at the San José Convention Center.",
     url: "https://www.nvidia.com/gtc/",
     scale: "global",
   },
@@ -4597,12 +4601,12 @@ export const TECH_CONFERENCES: TechConference[] = [
     id: "ocp-global-summit",
     name: "OCP Global Summit",
     organizer: "Open Compute Project",
-    venue: "San Jose Convention Center",
-    city: "San Jose",
+    venue: "San José Convention Center",
+    city: "San José",
     typicalMonth: 10,
     typicalDay: 12,
     typicalEndDay: 15,
-    description: "The Open Compute Project's four-day annual gathering at the San Jose Convention Center, where its community presents open hardware and software work spanning racks, cooling, interconnects, and AI data centers. It is one of the largest events the building hosts — 10,835 people came in 2025 — and 2026 is the last San Jose edition: OCP has said the summit moves to Moscone Center in San Francisco starting in 2027. The 2026 summit (Oct 12–15) sold out, and OCP is not offering onsite registration.",
+    description: "The Open Compute Project's four-day annual gathering at the San José Convention Center, where its community presents open hardware and software work spanning racks, cooling, interconnects, and AI data centers. It is one of the largest events the building hosts — 10,835 people came in 2025 — and 2026 is the last San José edition: OCP has said the summit moves to Moscone Center in San Francisco starting in 2027. The 2026 summit (Oct 12–15) sold out, and OCP is not offering onsite registration.",
     // The old /summit/global-summit landing page 404s; the dated event page is
     // OCP's current canonical summit page (dates, sold-out notice, 2027 move).
     url: "https://www.opencompute.org/events/ocp-summit/2026-ocp-global-summit/",

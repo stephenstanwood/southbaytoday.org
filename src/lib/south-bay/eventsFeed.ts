@@ -3,49 +3,36 @@
 // for plan-day + other server consumers.
 //
 // Served-copy trims: past events (with a 1-day grace so paging back doesn't
-// hit an empty day) and the server-only `audienceAge` field. The optional
+// hit an empty day) and the server-only `audienceAge` field. Archive entries
+// still dated today are included in the all-day calendar count. The optional
 // windowDays cap is how the "near" feed stays small — clients that only show
 // the next week or two shouldn't pay for December's events on first paint.
 import upcomingData from "../../data/south-bay/upcoming-events.json";
-import { isEventPublishable } from "./eventOccurrence.mjs";
+import { isDatedEvent } from "./eventPagePool";
+import { eventPermalink, publishedEventListings } from "./eventPermalinks";
+import { addDaysIso } from "./timeHelpers";
+import { todayPT } from "./useTodayPT";
 
-const all = upcomingData as { generatedAt?: string; events?: Record<string, unknown>[] };
+const { generatedAt } = upcomingData as { generatedAt?: string };
 
-function ptDate(offsetDays: number): string {
-  const d = new Date();
-  d.setDate(d.getDate() + offsetDays);
-  return d.toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
-}
+export function buildEventsPayload(windowDays?: number, todayPt = todayPT()) {
+  const cutoff = addDaysIso(todayPt, -1);
+  const horizon = windowDays === undefined ? null : addDaysIso(todayPt, windowDays);
 
-export function buildEventsPayload(windowDays?: number): {
-  generatedAt?: string;
-  eventCount: number;
-  window?: { days: number; through: string };
-  events: Record<string, unknown>[];
-} {
-  const cutoff = ptDate(-1);
-  const horizon = windowDays ? ptDate(windowDays) : null;
-
-  const events = (all.events ?? [])
-    .filter((e) => isEventPublishable(e))
+  const events = publishedEventListings(todayPt).events
     .filter((e) => {
-      const date = e?.date;
-      if (typeof date !== "string") return true;
-      const day = date.slice(0, 10);
-      if (day < cutoff) return false;
-      if (horizon && day > horizon) return false;
-      return true;
+      if (!e.date || e.date < cutoff || (horizon && e.date > horizon)) return false;
+      return isDatedEvent(e) || e.date >= todayPt;
     })
     .map((e) => {
-      const trimmed = { ...e };
-      delete trimmed.audienceAge;
-      return trimmed;
+      const { audienceAge: _audienceAge, ...trimmed } = e;
+      return { ...trimmed, eventPageUrl: eventPermalink(e, todayPt) };
     });
 
   return {
-    generatedAt: all.generatedAt,
+    generatedAt,
     eventCount: events.length,
-    ...(windowDays && horizon ? { window: { days: windowDays, through: horizon } } : {}),
+    ...(windowDays !== undefined && horizon ? { window: { days: windowDays, through: horizon } } : {}),
     events,
   };
 }

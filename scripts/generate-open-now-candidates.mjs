@@ -19,7 +19,7 @@ import { readFileSync } from "fs";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
 import { writeFileAtomic } from "./lib/io.mjs";
-import { isPlaceTemporarilyUnavailable } from "../src/lib/south-bay/placeAvailability.mjs";
+import { isOpenNowVenue } from "../src/lib/south-bay/openNowVenue.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PLACES_PATH = join(__dirname, "..", "src", "data", "south-bay", "places.json");
@@ -32,15 +32,13 @@ const MAX_PER_CITY = 30;
 const places = JSON.parse(readFileSync(PLACES_PATH, "utf8")).places ?? [];
 
 const candidates = places.filter((p) => {
-  if (isPlaceTemporarilyUnavailable(p)) return false;
+  if (!p.city || !isOpenNowVenue(p, p.city)) return false;
   if (!p.hours || typeof p.hours !== "object") return false;
   if (typeof p.rating !== "number" || p.rating < MIN_RATING) return false;
   if (typeof p.ratingCount !== "number" || p.ratingCount < MIN_RATING_COUNT) return false;
-  if (!p.city) return false;
-  if (!p.name) return false;
   // At least one valid day range
   const dayKeys = ["sun","mon","tue","wed","thu","fri","sat"];
-  const hasAny = dayKeys.some((k) => /^\d{2}:\d{2}-\d{2}:\d{2}$/.test(p.hours[k] ?? ""));
+  const hasAny = dayKeys.some((k) => (p.hours[k] ?? "").split(",").some((range) => /^\d{2}:\d{2}-\d{2}:\d{2}$/.test(range.trim())));
   return hasAny;
 });
 
@@ -57,6 +55,7 @@ for (const cityId of Object.keys(byCity)) {
   byCity[cityId] = byCity[cityId].slice(0, MAX_PER_CITY).map((p) => ({
     id: p.id,
     name: p.name,
+    address: p.address,
     displayType: p.displayType ?? null,
     category: p.category ?? null,
     rating: p.rating,
@@ -80,7 +79,7 @@ const out = {
   cities: byCity,
 };
 
-writeFileAtomic(OUT_PATH, JSON.stringify(out));
+writeFileAtomic(OUT_PATH, JSON.stringify(out, null, 2) + "\n");
 
 console.log(`✓ Wrote ${out.stats.totalCandidates} candidates across ${Object.keys(byCity).length} cities → ${OUT_PATH}`);
 for (const [c, n] of Object.entries(out.stats.cities).sort((a, b) => b[1] - a[1])) {

@@ -2,8 +2,6 @@
    Home (Today tab), plus the pieces it shares with other pages:
    - forecast strip (ForecastCard) and photo marquee (PhotoStrip), which
      also render on /city/<slug>
-   - the newsletter form (NewsletterSignup), whose "minimal" variant sits
-     in the site footer on every page
    Area prefix: sbt-. Keyframes are prefixed too (sbt-home-*), because
    keyframe names are global across every area stylesheet.
    ===================================================================== */
@@ -102,6 +100,13 @@
 
 /* ── Forecast strip (ForecastCard — home + city pages) ──────────────── */
 
+.sbt-fc-caption {
+  margin: 0 0 4px;
+  color: var(--sb-muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+
 .sbt-fc {
   display: grid;
   grid-template-columns: repeat(var(--sbt-fc-n, 5), minmax(0, 1fr));
@@ -138,7 +143,7 @@
 
 .sbt-fc-label {
   font-family: var(--sb-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: 0.12em;
@@ -180,6 +185,7 @@
 
 .sbt-fc-sub {
   display: flex;
+  min-height: 1em;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: center;
@@ -196,7 +202,7 @@
 
 .sbt-fc-rain {
   font-family: var(--sb-mono);
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 1.2;
   white-space: nowrap;
@@ -223,28 +229,28 @@
 
 @media (max-width: 560px) {
   .sbt-fc-day {
-    gap: 5px;
-    padding: 11px 2px 10px;
+    gap: 4px;
+    padding: 8px 2px;
   }
 
   .sbt-fc-label {
-    font-size: 10.5px;
+    font-size: 12px;
     letter-spacing: 0.1em;
   }
 
   .sbt-fc-main {
-    flex-direction: column;
-    gap: 5px;
+    flex-wrap: wrap;
+    gap: 3px;
   }
 
   .sbt-fc-icon {
-    width: 24px;
-    height: 24px;
-    font-size: 20px;
+    width: 19px;
+    height: 21px;
+    font-size: 17px;
   }
 
   .sbt-fc-hi {
-    font-size: 25px;
+    font-size: 21px;
   }
 
   .sbt-fc-lo {
@@ -405,11 +411,11 @@
 
 @media (max-width: 520px) {
   .sbt-hero {
-    padding: 20px 18px 18px;
+    padding: 16px;
   }
 
   .sbt-hero-title {
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
 
   .sbt-seg {
@@ -518,7 +524,7 @@
 .sbt-strip-cap-credit {
   margin-top: 2px;
   font-family: var(--sb-mono);
-  font-size: 10.5px;
+  font-size: 12px;
   line-height: 1.4;
   color: rgba(255, 255, 255, 0.86);
 }
@@ -545,7 +551,7 @@
 
 .sbt-strip-fallback-credit {
   font-family: var(--sb-mono);
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--sb-muted);
 }
 
@@ -566,7 +572,7 @@
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   color: #fff;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1;
   cursor: pointer;
   transition: background 0.2s var(--sb-ease);
@@ -606,6 +612,12 @@
 
   .sbt-strip-pause {
     right: 16px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .sbt-strip-pause::before {
+    content: none;
   }
 }
 
@@ -702,7 +714,7 @@
 
 .sbt-plan-slot {
   font-family: var(--sb-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -725,7 +737,7 @@
   border: 1px solid transparent;
   border-radius: var(--sb-radius-pill);
   font-family: var(--sb-mono);
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 1.3;
   letter-spacing: 0.08em;
@@ -798,7 +810,7 @@
 }
 
 .sbt-plan-credit {
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.3;
   text-align: center;
   color: var(--sb-light);
@@ -1062,247 +1074,18 @@
   }
 }
 
-/* ── Newsletter (NewsletterSignup) ──────────────────────────────────── */
-
-.sbt-home-news {
-  margin-top: 16px;
-}
-
-.sbt-news-card {
-  position: relative;
-  padding: 26px 28px 24px;
-  background: var(--sb-card);
-  border: 1px solid var(--sb-line);
-  border-radius: var(--sb-radius-md);
-  box-shadow: var(--sb-shadow-sm);
-  overflow: hidden;
-}
-
-/* The house day-arc rule along the top edge. */
-.sbt-news-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: var(--sb-arc);
-}
-
-.sbt-nl-eyebrow {
-  font-family: var(--sb-mono);
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--sb-accent-ink);
-}
-
-.sbt-nl-headline {
-  margin: 6px 0 0;
-  font-family: var(--sb-serif);
-  font-size: 27px;
-  font-weight: 800;
-  line-height: 1.12;
-  letter-spacing: -0.01em;
-  color: var(--sb-ink);
-  text-wrap: balance;
-}
-
-.sbt-nl-tagline {
-  margin: 8px 0 0;
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--sb-muted);
-  text-wrap: pretty;
-}
-
-/* Input + button are a matched pair: same height, both pills. */
-.sbt-nl-form {
-  display: flex;
-  gap: 8px;
-}
-
-.sbt-nl-input {
-  flex: 1 1 auto;
-  min-width: 0;
-  height: 44px;
-  padding: 0 18px;
-  border: 1px solid var(--sb-line-strong);
-  border-radius: var(--sb-radius-pill);
-  background: #fff;
-  color: var(--sb-ink);
-  font-family: var(--sb-sans);
-  font-size: 15px;
-  transition: border-color 0.15s, box-shadow 0.15s;
-}
-
-.sbt-nl-input::placeholder {
-  color: var(--sb-light);
-}
-
-.sbt-nl-input:hover {
-  border-color: rgba(19, 7, 47, 0.3);
-}
-
-.sbt-nl-input:focus,
-.sbt-nl-input:focus-visible {
-  outline: none;
-  border-color: var(--sb-accent);
-  border-radius: var(--sb-radius-pill);
-  box-shadow: var(--sb-focus);
-}
-
-.sbt-nl-input:disabled {
-  background: var(--sb-surface-warm);
-}
-
-.sbt-nl-submit {
-  flex: none;
-  min-height: 44px;
-  padding: 0 22px;
-}
-
-.sbt-nl-submit:disabled {
-  cursor: wait;
-  opacity: 0.72;
-}
-
-.sbt-nl-error {
-  margin: 8px 0 0;
-  font-size: 13px;
-  line-height: 1.4;
-  color: #b42318;
-}
-
-.sbt-nl-done-title {
-  margin: 0;
-  font-family: var(--sb-serif);
-  font-size: 22px;
-  font-weight: 800;
-  line-height: 1.2;
-  color: var(--sb-ink);
-}
-
-.sbt-nl-done-text {
-  margin: 6px 0 0;
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--sb-muted);
-  text-wrap: pretty;
-}
-
-/* Inline: headline left, form right (home, under the day plan). */
-.sbt-nl-inline {
-  display: flex;
+.sbt-news-preview {
+  display: inline-flex;
   align-items: center;
-  gap: 32px;
-}
-
-.sbt-nl-inline-text {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
-.sbt-nl-inline-form {
-  flex: 0 0 340px;
-}
-
-/* Card: /newsletters archive page. */
-.sbt-nl-card {
-  padding: 24px 26px;
-  background: var(--sb-surface-tint);
-  border: 1px solid var(--sb-line);
-  border-radius: var(--sb-radius-md);
-}
-
-.sbt-nl-card .sbt-nl-tagline {
-  margin-bottom: 16px;
-}
-
-/* Minimal: the site footer on every page. */
-.sbt-nl-min {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  max-width: 460px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.sbt-nl-min-headline {
-  font-family: var(--sb-serif);
-  font-size: 23px;
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-  color: var(--sb-ink);
-  text-wrap: balance;
-}
-
-.sbt-nl-min-tagline {
+  min-height: 40px;
   margin-top: 4px;
-  font-size: 13.5px;
-  line-height: 1.4;
-  color: var(--sb-muted);
-}
-
-.sbt-nl-min .sbt-nl-form {
-  width: 100%;
-  max-width: 400px;
-}
-
-.sbt-nl-min .sbt-nl-input {
-  height: 42px;
-}
-
-.sbt-nl-min .sbt-nl-submit {
-  min-height: 42px;
-  padding: 0 20px;
-}
-
-.sbt-nl-min .sbt-nl-error {
-  width: 100%;
-  margin: 0;
-  text-align: center;
-}
-
-.sbt-nl-min-done {
+  color: var(--sb-accent-ink);
   font-size: 14px;
-  line-height: 1.5;
-  color: var(--sb-ink-2);
+  font-weight: 700;
+  text-underline-offset: 0.16em;
 }
 
-@media (max-width: 720px) {
-  .sbt-nl-inline {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 16px;
-  }
-
-  .sbt-nl-inline-form {
-    flex: none;
-    width: 100%;
-  }
-
-  .sbt-nl-headline {
-    font-size: 24px;
-  }
-}
-
-@media (max-width: 640px) {
-  .sbt-news-card {
-    padding: 22px 18px 18px;
-  }
-
-  /* 16px keeps iOS from zooming the page on focus. */
-  .sbt-nl-input {
-    font-size: 16px;
-  }
-}
-
-/* ── Photo tiles: The Weekend Ahead + The Conversation ──────────────── */
+/* ── Weekend picks ──────────────────────────────────────────────────── */
 
 .sbt-tiles {
   display: grid;
@@ -1311,178 +1094,89 @@
 }
 
 .sbt-tile {
-  position: relative;
-  display: block;
-  aspect-ratio: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--sb-line);
   border-radius: var(--sb-radius-md);
   overflow: hidden;
-  isolation: isolate;
-  color: #fff;
+  background: var(--sb-card);
+  color: var(--sb-ink);
   text-decoration: none;
   box-shadow: var(--sb-shadow-xs);
-  transition: transform 0.25s var(--sb-ease), box-shadow 0.25s var(--sb-ease);
+  transition: box-shadow 0.25s var(--sb-ease);
 }
 
 .sbt-tile:hover {
-  transform: translateY(-2px);
   box-shadow: var(--sb-shadow-hover);
 }
 
-.sbt-tile:focus-visible {
-  outline-offset: 3px;
+.sbt-tile:hover .sbt-tile-title {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.sbt-tile-media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
 }
 
 .sbt-tile-img {
-  position: absolute;
-  inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: opacity 0.35s var(--sb-ease), transform 0.6s var(--sb-ease);
 }
 
-.sbt-tile:hover .sbt-tile-img {
-  transform: scale(1.045);
+.sbt-tile-media.is-flyer {
+  background: var(--sb-ink);
 }
 
-.sbt-tile-img.is-pending {
-  opacity: 0;
-}
-
-.sbt-tile-shade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(19, 7, 47, 0) 30%, rgba(19, 7, 47, 0.5) 64%, rgba(19, 7, 47, 0.88) 100%);
-  pointer-events: none;
-}
-
-.sbt-tile-top {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  right: 10px;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-}
-
-.sbt-tile-badge {
-  max-width: 100%;
-  padding: 4px 9px;
-  border-radius: var(--sb-radius-pill);
-  background: rgba(255, 255, 255, 0.95);
-  color: var(--sb-ink);
-  font-family: var(--sb-mono);
-  font-size: 10.5px;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  box-shadow: 0 1px 2px rgba(19, 7, 47, 0.12);
-}
-
-.sbt-tile-badge--day {
-  color: #b43d0c;
+.sbt-tile-media.is-flyer .sbt-tile-img {
+  object-fit: contain;
 }
 
 .sbt-tile-bottom {
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 11px;
-  z-index: 2;
+  display: grid;
+  gap: 5px;
+  padding: 10px 12px 13px;
+}
+
+.sbt-tile-title,
+.sbt-tile-why,
+.sbt-tile-meta {
+  margin: 0;
+  overflow-wrap: break-word;
 }
 
 .sbt-tile-title {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  margin-bottom: 5px;
   font-size: 15px;
   font-weight: 800;
-  line-height: 1.22;
-  letter-spacing: -0.005em;
-  color: #fff;
-  text-shadow: 0 1px 2px rgba(19, 7, 47, 0.45);
+  line-height: 1.24;
   text-wrap: pretty;
 }
 
 .sbt-tile-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 6px;
+  color: var(--sb-muted);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 650;
   line-height: 1.3;
-  color: rgba(255, 255, 255, 0.9);
-  text-shadow: 0 1px 1px rgba(19, 7, 47, 0.4);
 }
 
-.sbt-tile-meta > span {
-  white-space: nowrap;
-}
-
-/* Weekend tiles: city + time. On two-up phone tiles "Mountain View ·
-   9:00 AM" doesn't fit one line, so the pair stacks (no dangling dot). */
-@media (max-width: 760px) {
-  .sbt-tile-meta--stack {
-    flex-direction: column;
-    gap: 1px;
-  }
-
-  .sbt-tile-meta--stack .sbt-tile-sep {
-    display: none;
-  }
-}
-
-/* Poster/flyer art shown whole over a blurred copy of itself. */
-.sbt-tile-backdrop {
-  position: absolute;
-  inset: -10%;
-  background-position: center;
-  background-size: cover;
-  filter: blur(18px) brightness(0.55);
-}
-
-.sbt-tile.is-flyer .sbt-tile-img {
-  object-fit: contain;
-}
-
-.sbt-tile.is-flyer:hover .sbt-tile-img {
-  transform: none;
-}
-
-/* No photo (or a dead one): the sunset end of the day arc. */
-.sbt-tile.is-fallback {
-  background: linear-gradient(135deg, var(--sb-sunset) 0%, var(--sb-coral) 100%);
+.sbt-tile-why {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  color: var(--sb-ink-2);
+  font-size: 14px;
+  line-height: 1.35;
 }
 
 @media (max-width: 760px) {
   .sbt-tiles {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
-  }
-
-  .sbt-tile-title {
-    font-size: 14px;
-  }
-
-  .sbt-tile-top {
-    top: 8px;
-    left: 8px;
-    right: 8px;
-  }
-
-  .sbt-tile-bottom {
-    left: 11px;
-    right: 11px;
-    bottom: 10px;
   }
 }
 
@@ -1499,7 +1193,7 @@
   align-items: center;
   gap: 8px;
   min-height: 40px;
-  padding: 5px 14px 5px 6px;
+  padding: 5px 14px;
   border: 1.5px solid var(--sb-ink);
   border-radius: var(--sb-radius-pill);
   background: #fff;
@@ -1514,33 +1208,11 @@
   transition: transform 0.2s var(--sb-ease), box-shadow 0.2s var(--sb-ease), background 0.15s, color 0.15s;
 }
 
-.sbt-city-pill-mono {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--sb-accent), var(--sb-coral));
-  color: #fff;
-  font-family: var(--sb-mono);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  transition: background 0.15s, color 0.15s;
-}
-
 .sbt-city-pill:hover {
   transform: translate(-1px, -1px);
   box-shadow: 3px 3px 0 var(--sb-ink);
   background: var(--sb-ink);
   color: #fff;
-}
-
-.sbt-city-pill:hover .sbt-city-pill-mono {
-  background: #fff;
-  color: var(--sb-accent-ink);
 }
 
 .sbt-city-pill:focus-visible {
@@ -1563,13 +1235,7 @@
 
   .sbt-city-pill {
     min-width: 0;
-    min-height: 42px;
-    padding-right: 10px;
-  }
-
-  .sbt-city-pill > span:last-child {
-    overflow: hidden;
-    text-overflow: ellipsis;
+    min-height: 44px;
   }
 }
 
@@ -1622,7 +1288,6 @@
     transform: none;
   }
 
-  .sbt-tile:hover .sbt-tile-img,
   .sbt-plan-card:hover .sbt-plan-thumb .sbt-img {
     transform: none;
   }

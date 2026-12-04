@@ -17,6 +17,7 @@ function place(id: string, extra: Partial<RawOpenNowCandidate> = {}): RawOpenNow
   return {
     id,
     name: `Place ${id}`,
+    address: "123 Main St, Santa Clara, CA 95050, USA",
     displayType: "Cafe",
     category: "food",
     rating: 4.7,
@@ -57,6 +58,19 @@ test("open-now candidates: only this city, minus unavailable places, trimmed to 
   assert.deepEqual(selectOpenNowCandidates(byCity, "saratoga"), []);
 });
 
+test("open-now candidates reject unverified cities and venues that require an appointment or ticket", () => {
+  const addresses = [
+    place("wrong-city", { address: "123 Main St, East Palo Alto, CA 94303, USA" }),
+    place("no-address", { address: "123 Main St" }),
+    place("private", { displayType: "Auditorium" }),
+    place("appointment", { displayType: "Skin care clinic" }),
+    place("membership", { name: "Example YMCA" }),
+    place("wrong-city-tag", { address: "123 Main St, Campbell, CA 95008, USA" }),
+    place("public"),
+  ];
+  assert.deepEqual(selectOpenNowCandidates({ "santa-clara": addresses }, "santa-clara").map((p) => p.id), ["public"]);
+});
+
 test("camps pointer counts summer programs and promotes interests with current dates", () => {
   const summer = CAMPS.programs.filter((p) =>
     p.term === "summer" && (p.citySlug === "sunnyvale" || p.cities?.includes("sunnyvale")));
@@ -72,6 +86,7 @@ test("camps pointer counts summer programs and promotes interests with current d
   assert.equal(pointer.summer, true);
   assert.equal(pointer.topics.length, Math.min(3, validTopics.size));
   assert.ok(pointer.topics.every((topic) => validTopics.has(topic)));
+  assert.deepEqual(getCityPageData("sunnyvale", "Sunnyvale").camps, pointer);
   assert.equal(campsForCity("no-such-city"), null);
 });
 

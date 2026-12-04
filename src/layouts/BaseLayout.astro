@@ -1,18 +1,9 @@
 ---
 import "../styles/global.css";
-// One site stylesheet for every page type (app tabs, static calendar pages,
-// city pages): tokens → chrome → per-area rules. Order matters.
 import "../styles/sbt/tokens.css";
 import "../styles/sbt/chrome.css";
-import "../styles/sbt/home.css";
-import "../styles/sbt/events.css";
-import "../styles/sbt/gov.css";
-import "../styles/sbt/tech.css";
-import "../styles/sbt/camps.css";
-import "../styles/sbt/food.css";
-import "../styles/sbt/city.css";
+import "../styles/sbt/newsletter.css";
 import Analytics from "@vercel/analytics/astro";
-import ReaderWidget from "../components/south-bay/ReaderWidget";
 
 interface Props {
   title: string;
@@ -31,7 +22,7 @@ interface Props {
 const {
   title,
   description,
-  themeColor = "#f8f4ef",
+  themeColor = "#ffffff",
   noindex = false,
   ogImage: ogImageProp,
 } = Astro.props;
@@ -52,7 +43,6 @@ const websiteSchema = JSON.stringify({
       url: siteUrl,
       logo: `${siteUrl}/icon-512.png`,
       email: "hello@southbaytoday.org",
-      sameAs: ["https://mastodon.social/@southbaytoday"],
       parentOrganization: {
         "@type": "Organization",
         name: "Stoa Works LLC",
@@ -95,19 +85,17 @@ const websiteSchema = JSON.stringify({
     <meta property="og:url" content={pageUrl} />
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@southbaytoday" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <link rel="canonical" href={pageUrl} />
-    <link rel="me" href="https://mastodon.social/@southbaytoday" />
     <script type="application/ld+json" set:html={websiteSchema} />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="alternate" type="application/rss+xml" title="The South Bay Today — Events" href="/rss.xml" />
@@ -124,16 +112,17 @@ const websiteSchema = JSON.stringify({
     <script is:inline>
       // Static pages never freeze a build date into the masthead (they ship
       // the neutral "Today"); fill the Pacific date now. Hydrated mastheads
-      // (SignalApp, CityPage) keep it current via useLiveTodayLabel.
-      (function () {
+      // (CityPage) keep it current via useLiveTodayLabel.
+      function refreshDate() {
         var label = new Date().toLocaleDateString("en-US", {
           weekday: "long", month: "long", day: "numeric", year: "numeric",
           timeZone: "America/Los_Angeles",
         });
         document.querySelectorAll("[data-sbt-today]").forEach(function (el) { el.textContent = label; });
-      })();
+      }
+      refreshDate();
+      window.setInterval(refreshDate, 60_000);
     </script>
-    <ReaderWidget client:idle />
     <script is:inline>
       if (location.search.includes('notrack')) localStorage.setItem('notrack', '1');
       if (localStorage.getItem('notrack')) window.webAnalyticsBeforeSend = () => null;

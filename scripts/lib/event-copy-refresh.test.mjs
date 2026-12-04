@@ -2025,7 +2025,7 @@ test("cache hits receive the same final repair without model generation", async 
   const sandbox = mkdtempSync(join(tmpdir(), "sbt-copy-cache-"));
   t.after(() => rmSync(sandbox, { recursive: true, force: true }));
   const repo = fileURLToPath(new URL("../../", import.meta.url));
-  for (const file of ["eventBlurbs.mjs", "eventSourceFacts.mjs", "eventFilters.mjs"]) {
+  for (const file of ["eventBlurbs.mjs", "eventBlurbStyle.mjs", "eventSourceFacts.mjs", "eventFilters.mjs"]) {
     mkdirSync(join(sandbox, "src/lib/south-bay"), { recursive: true });
     cpSync(join(repo, "src/lib/south-bay", file), join(sandbox, "src/lib/south-bay", file));
   }

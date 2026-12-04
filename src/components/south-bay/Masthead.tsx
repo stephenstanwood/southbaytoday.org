@@ -1,12 +1,10 @@
 // ---------------------------------------------------------------------------
 // Masthead — the one site header + tab nav, used by every page type:
-// the SignalApp tabs (hydrated), CityPage (hydrated), and the static
+// the main tabs, CityPage (hydrated), and the static
 // CalendarShell pages (server-rendered only). Styles live in
 // src/styles/sbt/chrome.css.
 //
 // Tabs are real links so crawlers, cmd-click, and no-JS readers all work.
-// SignalApp passes `onNavigate` to switch tabs in place instead of loading
-// a new page.
 //
 // The date: SSR/static HTML carries the neutral "Today" label (a static
 // build must never freeze a calendar date — see useLiveTodayLabel). Hydrated
@@ -20,7 +18,6 @@
 // header. The full flag cost 198px on a 390px phone and 212px on desktop.
 // ---------------------------------------------------------------------------
 
-import type { MouseEvent } from "react";
 import type { Tab } from "../../lib/south-bay/types";
 import { TABS } from "../../lib/south-bay/types";
 import { useLiveTodayLabel } from "../../lib/south-bay/useLiveTodayLabel";
@@ -38,20 +35,10 @@ export interface MastheadProps {
   /** Tab to highlight. Sub-routes (city pages, event pages) pass the closest
    *  parent tab or null. */
   activeTab?: Tab | null;
-  /** In-app tab switching (SignalApp). Plain modified clicks still open the
-   *  link normally. */
-  onNavigate?: (tab: Tab) => void;
 }
 
-export default function Masthead({ activeTab = null, onNavigate }: MastheadProps) {
+export default function Masthead({ activeTab = null }: MastheadProps) {
   const todayLabel = useLiveTodayLabel();
-
-  const handleClick = (tab: Tab) => (e: MouseEvent<HTMLAnchorElement>) => {
-    if (!onNavigate) return;
-    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    e.preventDefault();
-    onNavigate(tab);
-  };
 
   const compact = activeTab !== "overview";
 
@@ -99,7 +86,6 @@ export default function Masthead({ activeTab = null, onNavigate }: MastheadProps
                 href={TAB_HREF[tab.id] ?? "/"}
                 className={`sb-tab${active ? " sb-tab--active" : ""}`}
                 aria-current={active ? "page" : undefined}
-                onClick={handleClick(tab.id)}
               >
                 {tab.label}
               </a>

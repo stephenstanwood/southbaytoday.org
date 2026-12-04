@@ -6,8 +6,7 @@
 // newsletter signup (client:visible) and BaseLayout's feedback widget.
 import BaseLayout from "./BaseLayout.astro";
 import Masthead, { type MastheadProps } from "../components/south-bay/Masthead";
-import SiteFooter from "../components/south-bay/SiteFooter";
-import NewsletterSignup from "../components/south-bay/NewsletterSignup";
+import SiteFooter from "../components/south-bay/SiteFooter.astro";
 
 interface Props {
   title: string;
@@ -29,7 +28,6 @@ const { title, description, ogImage, activeTab = null, noindex = false, footerSi
   title={title}
   description={description}
   ogImage={ogImage}
-  themeColor="#FFFFFF"
   noindex={noindex}
 >
   <Fragment slot="head">
@@ -43,9 +41,7 @@ const { title, description, ogImage, activeTab = null, noindex = false, footerSi
       <slot />
     </main>
 
-    <SiteFooter>
-      {footerSignup && <NewsletterSignup variant="minimal" client:visible />}
-    </SiteFooter>
+    <SiteFooter signup={footerSignup} />
   </div>
 </BaseLayout>
 
@@ -74,7 +70,7 @@ const { title, description, ogImage, activeTab = null, noindex = false, footerSi
   }
   .cal-daynav a {
     font-family: var(--sb-mono);
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 700;
     color: var(--sb-ink-2);
     text-decoration: none;
@@ -88,7 +84,7 @@ const { title, description, ogImage, activeTab = null, noindex = false, footerSi
   }
   .cal-kicker {
     font-family: var(--sb-mono);
-    font-size: 10.5px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -170,7 +166,7 @@ const { title, description, ogImage, activeTab = null, noindex = false, footerSi
     color: #15803d;
     border-radius: 999px;
     font-family: var(--sb-mono);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -199,6 +195,7 @@ const { title, description, ogImage, activeTab = null, noindex = false, footerSi
     max-width: 62ch;
   }
   @media (max-width: 540px) {
+    .cal-daynav a { display: inline-flex; align-items: center; min-height: 40px; }
     .cal-event {
       grid-template-columns: 1fr;
       gap: 4px;

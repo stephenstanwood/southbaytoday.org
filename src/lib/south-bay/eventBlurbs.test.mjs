@@ -4,6 +4,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { displayEventBlurb, eventBlurbStyleConflict } from "./eventBlurbStyle.mjs";
 
 import {
   buildUserPrompt,
@@ -31,6 +32,33 @@ import {
 } from "./eventBlurbs.mjs";
 
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
+
+test("rejects a theatrical template while preserving actual program details", () => {
+  const event = { title: "Come From Away", venue: "Montgomery Theater", city: "san-jose" };
+  const template = "Watch the musical Come From Away unfold at Montgomery Theater.";
+  const detailed = "Watch Come From Away at Montgomery Theater as a Newfoundland town takes in stranded airline passengers.";
+  assert.equal(eventBlurbStyleConflict(template, event), "template repeats the title and venue");
+  assert.equal(displayEventBlurb({ ...event, blurb: template }), undefined);
+  assert.equal(displayEventBlurb({ ...event, blurb: detailed }), detailed);
+});
+
+test("the venue's Stanford address wins over its Palo Alto calendar coverage bucket", () => {
+  const event = {
+    title: "Fall Open Studios", venue: "McMurtry Building", city: "palo-alto",
+    address: "355 Roth Way, Stanford, CA 94305",
+  };
+  const repeated = "Visit the McMurtry Building for Fall Open Studios, an arts event on the Palo Alto campus.";
+  assert.equal(eventBlurbStyleConflict(repeated, event), "Stanford venue called the Palo Alto campus");
+  assert.equal(displayEventBlurb({ ...event, blurb: repeated }), undefined);
+  assert.equal(
+    displayEventBlurb({ ...event, blurb: "Meet the student artists who made the work on view on the Palo Alto campus." }),
+    "Meet the student artists who made the work on view on the Stanford campus.",
+  );
+  for (const prompt of [buildUserPrompt([{ event }]), buildUniqueUserPrompt(event, [])]) {
+    assert.match(prompt, /city: Stanford/);
+    assert.doesNotMatch(prompt, /city: palo-alto/);
+  }
+});
 
 test("both blurb prompts omit a book selection cut off by the description limit", () => {
   const event = {

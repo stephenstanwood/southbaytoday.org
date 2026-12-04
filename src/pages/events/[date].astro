@@ -1,15 +1,12 @@
 ---
 // Static per-date event listings — the crawlable layer for the events data.
-// The interactive Events tab fetches its list after it loads, so these pages
-// are what search engines (and no-JS readers) actually see. Pure Astro, no
-// hydration; regenerated on every nightly data build.
+// Complete dated lists, including past events through the archive window.
+// Regenerated with the calendar snapshot.
 import CalendarShell from "../../layouts/CalendarShell.astro";
-import upcomingData from "../../data/south-bay/upcoming-events.json";
-import archiveData from "../../data/south-bay/events-archive.json";
 import { CITIES } from "../../lib/south-bay/cities";
 import { parseClockTime } from "../../lib/south-bay/calendarLink";
-import { buildEventSlugs } from "../../lib/south-bay/eventSlug";
-import { eventPagePool } from "../../lib/south-bay/eventPagePool";
+import { isDatedEvent } from "../../lib/south-bay/eventPagePool";
+import { eventPermalink, publishedEventListings } from "../../lib/south-bay/eventPermalinks";
 import { eventListJsonLd, type SchemaEventRecord } from "../../lib/south-bay/eventSchema";
 import { isVirtualEvent, registrationLabel } from "../../lib/south-bay/eventFilters.mjs";
 
@@ -24,6 +21,7 @@ interface RawEvent {
   date?: string | null;
   time?: string | null;
   endTime?: string | null;
+  timedEntry?: boolean;
   venue?: string | null;
   address?: string | null;
   city?: string | null;
@@ -43,32 +41,11 @@ interface RawEvent {
 export function getStaticPaths() {
   const DateCtor = globalThis.Date; // see module-level alias note
   const cityNames = new Map<string, string>(CITIES.map((c) => [c.id, c.name]));
-  const all = (upcomingData as { events?: RawEvent[] }).events ?? [];
-  const archived = (archiveData as { events?: RawEvent[] }).events ?? [];
   const todayPt = new DateCtor().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
 
-  // Same pool as /event/[slug]: timed events in the current snapshot plus
-  // passed ones from the archive (90 days), so a passed day keeps resolving with a "this day
-  // has passed" banner instead of 404ing the next morning. Search engines,
-  // RSS readers, and IndexNow-fed indexes hold /events/<date> links well past
-  // the date — before this grace window, /404 was the most-viewed page on the
-  // site in Vercel analytics. Current facts win when the same occurrence is in
-  // both pools. Exhibits / no-time records stay off date listings.
-  const pool = eventPagePool(all, archived, todayPt);
-
-  // Keep each occurrence's detail URL, including a series that reuses its
-  // source id on different dates and timed records without a source id.
-  const slugByEvent = new Map<RawEvent, string>();
-  for (const [slug, e] of buildEventSlugs(pool)) {
-    slugByEvent.set(e, slug);
-  }
-
-  // A listing page for EVERY date with a timed event in the pool — no forward
-  // window. /event/[slug] pages exist for all of them and each links back to
-  // /events/<its date> (as do RSS, the breadcrumb JSON-LD, and the
-  // StaticLinkStrip), so a date page has to exist wherever an event does or
-  // that link 404s. The old 60-day cap left every event further out — 122 of
-  // 183 future dates at last count — pointing at a page that was never built.
+  // The full published day, including same-day events moved to the archive.
+  // Clockless exhibits have detail pages and appear separately on /events.
+  const pool = publishedEventListings(todayPt).events.filter(isDatedEvent);
   const byDate = new Map<string, RawEvent[]>();
   for (const e of pool) {
     const date = e.date as string;
@@ -91,7 +68,7 @@ export function getStaticPaths() {
         return {
           ...e,
           cityName: e.locality || (e.city ? cityNames.get(e.city) ?? null : null),
-          detailSlug: slugByEvent.get(e) ?? null,
+          eventPageUrl: eventPermalink(e, todayPt),
           // Minutes-since-midnight start time, used client-side to dim
           // already-started events when this date happens to be "today" in
           // the visitor's Pacific-time clock (the page itself is static and
@@ -114,7 +91,7 @@ export function getStaticPaths() {
 
 interface Props {
   date: string;
-  events: (RawEvent & { cityName: string | null; detailSlug: string | null; startMinutes: number | null })[];
+  events: (RawEvent & { cityName: string | null; eventPageUrl: string | null; startMinutes: number | null })[];
   passed: boolean;
   prevDate: string | null;
   nextDate: string | null;
@@ -154,7 +131,7 @@ const description = `${events.length} things ${passed ? "that happened" : "happe
 // the day has passed (same rule as /event/[slug]).
 const listJsonLd = passed ? null : eventListJsonLd(events.map((event) => ({
   ...event,
-  pageUrl: event.detailSlug ? `https://southbaytoday.org/event/${event.detailSlug}` : null,
+  pageUrl: event.eventPageUrl ? `https://southbaytoday.org${event.eventPageUrl}` : null,
 })) as SchemaEventRecord[], {
   name: `South Bay events on ${dayLabel}`,
   url: `https://southbaytoday.org/events/${date}`,
@@ -202,22 +179,27 @@ const breadcrumbJsonLd = JSON.stringify({
     <strong>{events.length} {events.length === 1 ? "event" : "events"}</strong> across {cityCount}{" "}
     {cityCount === 1 ? "city" : "South Bay cities"}
     <span class="evd-sub-sep" aria-hidden="true">·</span>
-    <a class="evd-sub-link" href="/events">search &amp; filter on the Events tab →</a>
+    <a class="evd-sub-link" href={passed ? "/events" : `/events?date=${date}`}>Search and filter events →</a>
   </p>
 
-  <ol class="cal-list evd-list">
+  <details class="evd-earlier" id="evd-earlier" hidden>
+    <summary>Earlier today</summary>
+    <ol class="cal-list evd-list"></ol>
+  </details>
+
+  <ol class="cal-list evd-list" id="evd-events">
     {events.map((e) => {
       const { clock, period } = splitClock(e.time);
       const registration = !passed ? registrationLabel(e) : "";
       return (
         <li class="cal-event evd-row" data-start-min={e.startMinutes ?? ""}>
           <div class="cal-time evd-time">
-            {clock}{period && <span class="evd-time-period"> {period}</span>}
+            {e.timedEntry && !clock ? "Timed entry" : clock}{period && <span class="evd-time-period"> {period}</span>}
           </div>
           <div class="cal-body evd-body">
             <h2>
-              {e.detailSlug ? (
-                <a href={`/event/${e.detailSlug}`}>{e.title}</a>
+              {e.eventPageUrl ? (
+                <a href={e.eventPageUrl}>{e.title}</a>
               ) : e.url ? (
                 <a href={e.url} rel="noopener noreferrer">{e.title}</a>
               ) : (
@@ -243,29 +225,25 @@ const breadcrumbJsonLd = JSON.stringify({
   </ol>
 
   <script define:vars={{ pageDate: date }}>
-    // This page is static (build-time rendered), so it can't know "now" —
-    // only the visitor's browser can. When the page's date matches today in
-    // Pacific time, dim any event whose start time has already passed and
-    // label it, instead of silently listing it alongside events still ahead.
-    const todayPt = new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
-    if (pageDate === todayPt) {
-      const now = new Date();
-      const nowPt = new Date(now.toLocaleString("en-US", { timeZone: "America/Los_Angeles" }));
-      const nowMinutes = nowPt.getHours() * 60 + nowPt.getMinutes();
-      document.querySelectorAll(".cal-event[data-start-min]").forEach((el) => {
-        const raw = el.getAttribute("data-start-min");
-        if (!raw) return;
-        const startMinutes = Number(raw);
-        if (!Number.isFinite(startMinutes) || startMinutes > nowMinutes) return;
-        el.classList.add("cal-event--started");
-        const meta = el.querySelector(".cal-meta");
-        if (meta && !meta.querySelector(".cal-chip--started")) {
-          const badge = document.createElement("span");
-          badge.className = "cal-chip evd-chip cal-chip--started";
-          badge.textContent = "Already started";
-          meta.appendChild(badge);
-        }
+    const now = new Date();
+    const timeZone = "America/Los_Angeles";
+    if (pageDate === now.toLocaleDateString("en-CA", { timeZone })) {
+      const [hour, minute] = now.toLocaleTimeString("en-GB", {
+        hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone,
+      }).split(":").map(Number);
+      const nowMinutes = hour * 60 + minute;
+      const list = document.getElementById("evd-events");
+      const earlier = document.getElementById("evd-earlier");
+      const started = Array.from(list.children).filter((row) => {
+        const start = row.dataset.startMin;
+        return start !== "" && Number(start) <= nowMinutes;
       });
+      if (started.length > 0) {
+        earlier.querySelector("summary").textContent = `${started.length} earlier today`;
+        earlier.querySelector("ol").append(...started);
+        earlier.hidden = false;
+        list.hidden = list.children.length === 0;
+      }
     }
   </script>
 
@@ -298,7 +276,7 @@ const breadcrumbJsonLd = JSON.stringify({
       background: rgba(255, 255, 255, 0.8);
       color: var(--sb-ink-2);
       font-family: var(--sb-mono);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.02em;
       text-decoration: none;
@@ -415,14 +393,27 @@ const breadcrumbJsonLd = JSON.stringify({
       font-weight: 700;
       text-underline-offset: 3px;
     }
-    .cal-event--started {
-      opacity: 0.55;
+    .evd-earlier {
+      margin: 0 0 18px;
+      padding: 0 14px;
+      border: 1px solid var(--sb-line-strong);
+      border-radius: var(--sb-radius-sm);
     }
-    /* Added by the inline script, so it carries no scoped attribute. */
-    :global(.cal-chip.cal-chip--started) {
-      border-color: var(--sb-line-strong);
-      background: transparent;
-      color: var(--sb-muted);
+    .evd-earlier summary {
+      min-height: 40px;
+      padding-block: 10px;
+      color: var(--sb-ink-2);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 650;
+    }
+    .evd-earlier[open] summary {
+      border-bottom: 1px solid var(--sb-line);
+      margin-bottom: 8px;
+    }
+    .evd-earlier[hidden],
+    .evd-list[hidden] {
+      display: none;
     }
 
     @media (max-width: 540px) {

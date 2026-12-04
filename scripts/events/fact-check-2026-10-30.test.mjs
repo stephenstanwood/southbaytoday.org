@@ -20,7 +20,7 @@ test("the captured farm cache cannot turn unspecified music into a live performa
   t.after(() => rmSync(sandbox, { recursive: true, force: true }));
   const repo = fileURLToPath(new URL("../../", import.meta.url));
   mkdirSync(join(sandbox, "src/lib/south-bay"), { recursive: true });
-  for (const file of ["eventBlurbs.mjs", "eventSourceFacts.mjs", "eventFilters.mjs", "eventCopyEdits.mjs"]) {
+  for (const file of ["eventBlurbs.mjs", "eventBlurbStyle.mjs", "eventSourceFacts.mjs", "eventFilters.mjs", "eventCopyEdits.mjs"]) {
     cpSync(join(repo, "src/lib/south-bay", file), join(sandbox, "src/lib/south-bay", file));
   }
   mkdirSync(join(sandbox, "scripts/lib"), { recursive: true });

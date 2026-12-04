@@ -10,6 +10,7 @@ import {
   escribeRowDateISO,
   extractEscribeAgendaItems,
   extractEscribeAgendaTitles,
+  fetchCivicClerkAgenda,
   fetchCivicClerkPastMeeting,
   fetchCivicEngagePastMeeting,
   fetchEscribePastMeeting,
@@ -623,6 +624,23 @@ test("the real Milpitas fallback recovers October 20 public business from CivicC
   assert.match(record.excerpt, /FY2026-27 Commission Work Plans for Eight Commissions/);
   assert.doesNotMatch(record.excerpt, /CONFERENCE WITH LEGAL COUNSEL|Staff Contact:|Milpitas City Council Agenda/);
   assert.equal(requested.length, 2, "one index and one official agenda; no speculative downloads");
+});
+
+test("CivicClerk PDF fallback recovers a published file with an empty text rendition", async (t) => {
+  const calls = [];
+  t.mock.method(globalThis, "fetch", async (input) => {
+    calls.push(new URL(input).pathname);
+    return new Response(calls.length === 1 ? "" : "%PDF-1.7\nfixture");
+  });
+  const items = await fetchCivicClerkAgenda(milpitasSource.apiHost, milpitasOctoberEvent, {
+    pdfToText: async (bytes, { joinWrappedHeadings }) => {
+      assert.ok(joinWrappedHeadings);
+      assert.match(new TextDecoder().decode(bytes), /^%PDF-/);
+      return milpitasOctoberAgenda;
+    },
+  });
+  assert.ok(items.some(({ title }) => /Callander Associates Landscape Architecture/.test(title)));
+  assert.deepEqual(calls, [true, false].map((plainText) => `/v1/Meetings/GetMeetingFileStream(fileId=5631,plainText=${plainText})`));
 });
 
 test("Milpitas recovery excludes future, deleted, cancelled and wholly closed sittings", async (t) => {

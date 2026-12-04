@@ -291,8 +291,9 @@ export function pickCivicClerkMeeting(events, today, { maxDays = 60 } = {}) {
   const endDate = end.toISOString().slice(0, 10);
 
   return (Array.isArray(events) ? events : [])
-    .filter((event) => event?.categoryName === "City Council")
+    .filter((event) => event?.categoryName === "City Council" && !event.isDeleted)
     .filter((event) => !isCancelledCivicClerkEvent(event))
+    .filter((event) => !isClosedSessionMeeting({ bodyName: event.eventName, description: event.eventDescription }))
     .filter((event) => {
       const date = String(event?.eventDate || "").slice(0, 10);
       return ISO_DATE.test(date) && date >= today && date <= endDate;
@@ -1019,6 +1020,10 @@ export function extractEscribeAgendaTitles(html) {
   return extractEscribeAgendaItems(html).map((item) => item.title);
 }
 
+export async function fetchEscribeAgendaTitles(url) {
+  return extractEscribeAgendaTitles(await escribeRequest(url));
+}
+
 /**
  * Keep only the agenda lines a resident would recognize as city business.
  *
@@ -1197,7 +1202,7 @@ const BROWSER_UA =
  * concatenating blind produced Saratoga's
  * "ApproveacontractwithSpecifiedPlayEquipmentCo.".
  */
-export async function pdfTextLines(buffer) {
+export async function pdfTextLines(buffer, { joinWrappedHeadings = false } = {}) {
   const { getDocumentProxy } = await import("unpdf");
   const pdf = await getDocumentProxy(new Uint8Array(buffer));
   const lines = [];
@@ -1208,8 +1213,9 @@ export async function pdfTextLines(buffer) {
       if (typeof item.str !== "string" || !item.str.trim()) continue;
       const y = Math.round(item.transform[5]);
       if (!rows.has(y)) rows.set(y, []);
-      rows.get(y).push({ x: item.transform[4], width: item.width ?? 0, str: item.str });
+      rows.get(y).push({ x: item.transform[4], width: item.width ?? 0, str: item.str, font: item.fontName });
     }
+    let heading = null;
     for (const y of [...rows.keys()].sort((a, b) => b - a)) {
       const runs = rows.get(y).sort((a, b) => a.x - b.x);
       let line = "";
@@ -1220,7 +1226,20 @@ export async function pdfTextLines(buffer) {
         line += run.str;
         cursor = run.x + run.width;
       }
-      lines.push(line);
+      // CivicClerk can leave its plaintext conversion empty. Los Altos's
+      // PDF distinguishes a wrapped title from its recommendation by the
+      // title font and the indent beneath the separately typeset number.
+      const [first, second] = runs;
+      const numbered = /^[C]?\d{1,2}\.$/i.test(first.str.trim());
+      if (joinWrappedHeadings && !numbered && heading && heading.y - y < 20
+          && Math.abs(first.x - heading.x) < 2 && first.font === heading.font) {
+        lines[lines.length - 1] += ` ${line.trim()}`;
+        heading.y = y;
+      } else {
+        lines.push(line);
+        heading = joinWrappedHeadings && numbered && second && first.font !== second.font
+          ? { x: second.x, font: second.font, y } : null;
+      }
     }
   }
   return lines.join("\n");
@@ -1248,12 +1267,36 @@ function agendaRecord({ id, date, items, sourceUrl, source }) {
   };
 }
 
+/** Read only a public agenda file attached to this exact CivicClerk event. */
+export async function fetchCivicClerkAgenda(apiHost, event, { pdfToText = pdfTextLines } = {}) {
+  if (!event.hasAgenda || isCancelledCivicClerkEvent(event)) return [];
+  const agenda = (event.publishedFiles ?? []).find((file) => file?.type === "Agenda" && /^[1-9]\d*$/.test(file.fileId));
+  if (!agenda) return [];
+
+  const fileUrl = `https://${apiHost}/v1/Meetings/GetMeetingFileStream(fileId=${agenda.fileId}`;
+  const fetchAgenda = (plainText) => fetch(`${fileUrl},plainText=${plainText})`, {
+    headers: { "User-Agent": AGENDA_UA },
+    signal: AbortSignal.timeout(30_000),
+  });
+  const plaintext = await fetchAgenda(true);
+  if (!plaintext.ok) throw Error(`CivicClerk agenda HTTP ${plaintext.status}`);
+  const text = await plaintext.text();
+  const parsed = looksLikeReadableAgenda(text) ? parseAgendaOutline(text) : [];
+  if (parsed.length) return parsed;
+
+  const pdf = await fetchAgenda(false);
+  if (!pdf.ok) throw Error(`CivicClerk agenda PDF HTTP ${pdf.status}`);
+  const bytes = new Uint8Array(await pdf.arrayBuffer());
+  if (new TextDecoder().decode(bytes.subarray(0, 5)) !== "%PDF-") return [];
+  const pdfText = await pdfToText(bytes, { joinWrappedHeadings: true });
+  return looksLikeReadableAgenda(pdfText) ? parseAgendaOutline(pdfText) : [];
+}
+
 /**
  * Most recent past council meeting published on a CivicClerk portal.
  *
- * CivicClerk stores the agenda as a PDF but will convert it on request:
- * `GetMeetingFileStream(fileId=N,plainText=true)` returns the text directly, so
- * this path never has to parse a PDF.
+ * Share the agenda reader with the upcoming-meeting refresh so either path
+ * can recover a PDF when the provider has no plaintext conversion yet.
  */
 export async function fetchCivicClerkPastMeeting({
   apiHost,
@@ -1285,26 +1328,17 @@ export async function fetchCivicClerkPastMeeting({
   const candidates = meetings.filter(({ event }) => event.hasAgenda);
 
   for (const { event, date } of candidates.slice(0, maxCandidates)) {
-    const agenda = (event.publishedFiles ?? []).find((f) => f?.type === "Agenda" && f?.fileId);
-    if (!agenda) continue;
-    const fileUrl = `https://${apiHost}/v1/Meetings/GetMeetingFileStream(fileId=${agenda.fileId},plainText=true)`;
-    let text;
+    let items;
     try {
-      const fileRes = await fetch(fileUrl, {
-        headers: { "User-Agent": AGENDA_UA },
-        signal: AbortSignal.timeout(30_000),
-      });
-      if (!fileRes.ok) continue;
-      text = await fileRes.text();
+      items = await fetchCivicClerkAgenda(apiHost, event);
     } catch {
       continue;
     }
-    if (!looksLikeReadableAgenda(text)) continue;
 
     const record = agendaRecord({
       id: `civicclerk-${apiHost}-${event.id}`,
       date,
-      items: parseAgendaOutline(text),
+      items,
       source: "civicclerk-direct",
       sourceUrl: `https://${apiHost.replace(/\.api\./, ".portal.")}/event/${event.id}/files`,
     });

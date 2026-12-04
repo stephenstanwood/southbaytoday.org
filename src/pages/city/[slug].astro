@@ -1,14 +1,16 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import CityPage from "../../components/south-bay/city/CityPage.tsx";
-import StaticLinkStrip from "../../components/south-bay/StaticLinkStrip.astro";
-import { CITIES } from "../../lib/south-bay/cities";
-import { getCityPageData } from "../../lib/south-bay/cityPageData";
-import upcomingData from "../../data/south-bay/upcoming-events.json";
-import archiveData from "../../data/south-bay/events-archive.json";
-import { eventListJsonLd, type SchemaEventRecord } from "../../lib/south-bay/eventSchema";
-import { buildEventSlugs } from "../../lib/south-bay/eventSlug";
-import { eventPagePool } from "../../lib/south-bay/eventPagePool";
+import SiteFooter from "../../components/south-bay/SiteFooter.astro";
+import "../../styles/sbt/home.css";
+import "../../styles/sbt/city.css";
+import { CITIES, cityHasDayPlan } from "../../lib/south-bay/cities";
+import { getCityPageData, getCityEvents } from "../../lib/south-bay/cityPageData";
+import { eventListJsonLd } from "../../lib/south-bay/eventSchema";
+import { addDaysIso } from "../../lib/south-bay/timeHelpers";
+import { todayPT } from "../../lib/south-bay/useTodayPT";
+import { buildDefaultCityPlan } from "../api/plan-day";
+import type { ViewPlan } from "../../lib/south-bay/dayPlanView";
 
 export function getStaticPaths() {
   return CITIES.map((city) => ({
@@ -19,44 +21,29 @@ export function getStaticPaths() {
 
 const { cityId, cityName } = Astro.props;
 const title = `${cityName} — South Bay Today`;
-const description = `What's happening in ${cityName} today: events, city council meetings, development updates, and local news.`;
-// This city's slice of the meetings, digests, and camps data.
-// CityPage is a client:load island, so importing the all-city files there
-// would ship every city's data to every city page. (Its Open Right Now pool
-// comes from ./[slug]/open-now.json.ts instead.)
+const description = `Plan a day in ${cityName} with local events, places open now, weather, and city council updates.`;
+const todayPt = todayPT();
 const cityData = getCityPageData(cityId, cityName);
+const cityEvents = getCityEvents(cityId, cityName, todayPt);
+const defaults: Record<string, ViewPlan> = {};
+if (cityHasDayPlan(cityId)) {
+  for (const [day, suffix] of [[todayPt, ""], [addDaysIso(todayPt, 1), ":tomorrow"]]) {
+    for (const [mode, kids] of [["adults", false], ["kids", true]] as const) {
+      try {
+        defaults[`${mode}${suffix}`] = await buildDefaultCityPlan(cityId, kids, day);
+      } catch (error) {
+        console.warn(`[city] No ${mode} plan for ${cityId} on ${day}:`, (error as Error).message);
+      }
+    }
+  }
+}
 // santa-cruz has no dedicated OG card — cities.ts marks it a case-by-case
 // pick, not full coverage (scripts/generate-og-images.mjs skips it too), so
 // it falls back to BaseLayout's shared default image.
 const absoluteOgImage =
   cityId !== "santa-cruz" ? `https://southbaytoday.org/og/og-city-${cityId}.jpg` : undefined;
 
-// Build-time JSON-LD block (next 7 days of the city's events). CityPage
-// server-renders its chrome now, but its events list still arrives via a
-// client fetch — this structured data is what crawlers index for events.
-// todayPt is also the island's build day: CityPage hydrates against it, then
-// switches to the reader's day (see useTodayPT).
-const todayPt = new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
-const weekOut = new Date();
-weekOut.setDate(weekOut.getDate() + 7);
-const weekOutPt = weekOut.toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
-const allEvents = ((upcomingData as { events?: SchemaEventRecord[] }).events ?? []);
-const archived = ((archiveData as { events?: SchemaEventRecord[] }).events ?? []);
-const slugById = new Map<string, string>();
-for (const [slug, event] of buildEventSlugs(eventPagePool(allEvents, archived, todayPt))) {
-  if (event.id) slugById.set(String(event.id), slug);
-}
-const cityEvents = allEvents
-  .filter((e) => e.city === cityId && e.time && e.date && e.date >= todayPt && e.date <= weekOutPt)
-  .map((e) => {
-    const slug = e.id ? slugById.get(String(e.id)) ?? null : null;
-    return {
-      ...e,
-      cityName,
-      pageUrl: slug ? `https://southbaytoday.org/event/${slug}` : null,
-    };
-  });
-const jsonLd = eventListJsonLd(cityEvents, {
+const jsonLd = eventListJsonLd(cityEvents.forSchema, {
   name: `Events in ${cityName} this week`,
   url: `https://southbaytoday.org/city/${cityId}`,
   limit: 25,
@@ -66,13 +53,22 @@ const jsonLd = eventListJsonLd(cityEvents, {
 <BaseLayout
   title={title}
   description={description}
-  themeColor="#FFF8F2"
   ogImage={absoluteOgImage}
 >
   <Fragment slot="head">
+    {cityId !== "santa-cruz" && <link rel="alternate" type="application/rss+xml" title={`Events in ${cityName}`} href={`/city/${cityId}/rss.xml`} />}
     {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
   </Fragment>
 
-  <CityPage cityId={cityId} cityName={cityName} data={cityData} buildDayPt={todayPt} client:load />
-  <StaticLinkStrip days govCities />
+  <CityPage
+    cityId={cityId}
+    cityName={cityName}
+    data={cityData}
+    events={cityEvents.events}
+    eventsGeneratedAt={cityEvents.generatedAt}
+    defaults={defaults}
+    buildDayPt={todayPt}
+    client:load
+  />
+  <SiteFooter days govCities />
 </BaseLayout>
