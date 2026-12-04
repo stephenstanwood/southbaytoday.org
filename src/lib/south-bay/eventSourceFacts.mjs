@@ -6509,16 +6509,16 @@ const CORRECTIONS = [
       ...(slug === "legally-blue-2" ? [[/\bblues and soul standards\b/g, "blues"]] : []),
     ],
   })),
-  // The dated detail page separates the two opening sets from the 7 PM jam.
-  // The archive card's older excerpt names a different opening act.
+  // The current dated schedule puts the quartet at 7:15 PM, after two
+  // school ensembles. The open jam follows from 8 to 9:30 PM.
   {
     date: "2026-12-04",
     url: "https://sanjosejazz.org/events/sjz-break-room-jazz-jam-3/",
     facts: {
       venue: "SJZ Break Room", address: "310 S First St, San Jose, CA 95113",
-      category: "music", cost: "free", time: "5:20 PM", endTime: "9:00 PM",
-      description: "The San Jose Jazz High School All Stars open at 5:20 PM, followed by the Michael Webster Quartet at 6:15 PM. The open jazz jam runs from 7 to 9 PM. All ages are welcome. Musicians can sign up to play.",
-      blurb: "Hear two opening sets from 5:20 PM, then listen or sign up to play in the all-ages jazz jam from 7 to 9 PM.",
+      category: "music", cost: "free", time: "5:20 PM", endTime: "9:30 PM",
+      description: "The San Jose Jazz High School All Stars play at 5:20 and 6:15 PM, followed by the Michael Webster Quartet at 7:15 PM. The all-ages jazz jam runs from 8 to 9:30 PM. Musicians can sign up to play.",
+      blurb: "Hear the High School All Stars and the Michael Webster Quartet, then listen or sign up to play in the all-ages jazz jam.",
     },
   },
   // Exact original city newsletters supply the attendance conditions that

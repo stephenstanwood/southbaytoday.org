@@ -61,14 +61,20 @@ test("the Jazz scraper reads advertised calendar pages and rejects a partial ref
   await assert.rejects(scrapeSJJazz(page, { today }), /calendar page 2 returned HTTP 404/);
 });
 
-test("the December Break Room jazz jam keeps its published open jam time", () => {
-  const raw = { date: "2026-12-04", url: "https://sanjosejazz.org/events/sjz-break-room-jazz-jam-3/",
-    description: "The SJZ U19s and the Michael Webster Group play before the jam." };
+test("the December Break Room listing separates the opening sets from the later open jam", () => {
+  const raw = {
+    date: "2026-12-04", url: "https://sanjosejazz.org/events/sjz-break-room-jazz-jam-3/",
+    endTime: "9:00 PM",
+    description: "The SJZ U19s and the Michael Webster Group play before the jam.",
+    blurb: "Sign up to play in the open jam from 7 to 9 PM.",
+  };
   const actual = applyVerifiedEventFacts(raw);
   assert.equal(actual.time, "5:20 PM");
-  assert.equal(actual.endTime, "9:00 PM");
-  assert.match(actual.description, /High School All Stars.*Michael Webster Quartet.*7 to 9 PM/);
-  assert.doesNotMatch(actual.description, /U19s/);
+  assert.equal(actual.endTime, "9:30 PM");
+  assert.match(actual.description, /High School All Stars play at 5:20 and 6:15 PM/);
+  assert.match(actual.description, /Michael Webster Quartet at 7:15 PM/);
+  assert.match(actual.description, /jazz jam runs from 8 to 9:30 PM/);
+  assert.doesNotMatch(actual.blurb, /7 to 9 PM/);
 });
 
 test("Edenvale's contradictory AM body stays visible with a confirmation notice until the source resolves it", async () => {
