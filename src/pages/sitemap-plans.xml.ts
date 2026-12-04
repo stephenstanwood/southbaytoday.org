@@ -1,16 +1,14 @@
 export const prerender = false;
 
 import type { APIRoute } from "astro";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { publishedPlans } from "../lib/south-bay/sharedPlanStore.server";
 import { canonicalizeSharedPlan } from "../lib/south-bay/canonicalizeCard.mjs";
 
 // Match the request-rendered /plan/[id] route's data and validity check.
 // These public saved plans are linked from the newsletter archive.
 export const GET: APIRoute = () => {
   try {
-    const plans = JSON.parse(readFileSync(join(process.cwd(), "src/data/south-bay/shared-plans.json"), "utf8"));
-    const urls = Object.entries(plans)
+    const urls = Object.entries(publishedPlans)
       .filter(([id, plan]) => /^[a-zA-Z0-9_-]+$/.test(id) && canonicalizeSharedPlan(plan))
       .map(([id]) => `  <url><loc>https://southbaytoday.org/plan/${id}</loc></url>`);
     return new Response([
