@@ -2472,6 +2472,8 @@ const EDITS = {
         "Free Reading Help for Students in Grades 1–3. Recommended for students in 2nd and 3rd grade.",
         "Free reading help is available for students in grades 1–3. The program is recommended for students in grades 2 and 3.",
       ],
+      ["Hỗ trợ đọc MIỄN PHÍ cho học sinh lớp", "Hỗ trợ đọc miễn phí cho học sinh lớp"],
+      ["Đăng ký trực tuyến — Hoàn toàn MIỄN PHÍ!", "Đăng ký trực tuyến — hoàn toàn miễn phí!"],
       [
         /Our staff can meet with you, approach your needs without judg(?:e)?ment, and help you find where to go for shelter, food, showers, mental health services, legal help, and more\./g,
         "Staff can meet with you without judgment and help you find shelter, food, showers, mental health services, legal help, and more.",
@@ -3265,6 +3267,10 @@ const EDITS = {
     ],
     blurb: [
       ["Meet Timnit Gebru in conversation with Haben Girma as she discusses her book Deep Unlearning and her path as a refugee in STEM.", "Hear Timnit Gebru talk with Haben Girma about Deep Unlearning and her path as a refugee in STEM."],
+      [
+        "Hear Michael Mondavi and David Glancy talk through the stories and legacy behind great wine, with a glass or two along the way.",
+        "Hear Michael Mondavi and David Glancy share stories about wine and its legacy over a glass or two.",
+      ],
     ],
   },
   "Montalvo Arts Center": {
