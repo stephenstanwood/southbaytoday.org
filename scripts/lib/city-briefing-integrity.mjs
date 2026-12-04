@@ -105,11 +105,21 @@ export function briefingMeetingContext(meeting, agendaLines) {
   return `${meeting.bodyName || "Civic"} agenda (${meeting.displayDate}):\n${agendaLines}`;
 }
 
+export function briefingAgendaTitle(meeting, item) {
+  // Mountain View's December 8 agenda item 205738 gives the wrong start year.
+  // https://destinationhomesv.org/documents/2026/10/2026-2030-community-plan-to-end-homelessness.pdf/
+  if (meeting?.date === "2026-12-08" && meeting.url?.startsWith("https://mountainview.legistar.com/")
+      && item.title === "County Presentation on 2025-2030 Community Plan to End Homelessness") {
+    return "County Presentation on the 2026–2030 Community Plan to End Homelessness";
+  }
+  return item.title;
+}
+
 export function briefingMeetingHighlight(meeting, item) {
   const council = /^(?:city|town) council\b/i.test(meeting.bodyName || "");
   return {
     type: council ? "council" : "cityhall",
-    title: item.title.replace(/\.$/, ""),
+    title: briefingAgendaTitle(meeting, item).replace(/\.$/, ""),
     when: meeting.displayDate,
     venue: council ? null : meeting.bodyName || null,
     category: "government",

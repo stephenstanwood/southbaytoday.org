@@ -3,7 +3,7 @@ import test from "node:test";
 import { readFileSync } from "node:fs";
 import { legistarEventBodyName, verifyLegistarBodyOnDate } from "../lib/civic-meetings.mjs";
 import { fetchNextMeeting } from "../generate-upcoming-meetings.mjs";
-import { briefingMeetingContext, briefingMeetingHighlight } from "../lib/city-briefing-integrity.mjs";
+import { briefingAgendaTitle, briefingMeetingContext, briefingMeetingHighlight } from "../lib/city-briefing-integrity.mjs";
 
 const fixture = JSON.parse(readFileSync(new URL("../lib/fixtures/cupertino-public-facilities-2026-11-16.json", import.meta.url)));
 const corporation = fixture.events.find(event => event.EventId === 5376);
@@ -58,4 +58,18 @@ test("a bundled council agenda gives its items a date without assigning a common
   const items = "- Convention Center financial reports\n- Westside Little League recognition";
   assert.equal(briefingMeetingContext(council, items),
     `City Council and Authorities Concurrent agenda (Tue, Nov 17):\n${items}`);
+});
+
+test("Mountain View's briefing uses the adopted county homelessness plan years", () => {
+  const meeting = {
+    date: "2026-12-08",
+    bodyName: "City Council",
+    displayDate: "Tue, Dec 8",
+    url: "https://mountainview.legistar.com/MeetingDetail.aspx?LEGID=3370",
+  };
+  const item = { title: "County Presentation on 2025-2030 Community Plan to End Homelessness" };
+  const title = "County Presentation on the 2026–2030 Community Plan to End Homelessness";
+  assert.equal(briefingAgendaTitle(meeting, item), title);
+  assert.equal(briefingMeetingHighlight(meeting, item).title, title);
+  assert.equal(briefingAgendaTitle({ ...meeting, date: "2026-12-15" }, item), item.title);
 });

@@ -27,6 +27,7 @@ import {
   hasReversedEventSequence,
   briefingEventContext,
   briefingEventWhen,
+  briefingAgendaTitle,
   briefingMeetingContext,
   briefingMeetingHighlight,
   isBriefingEventUpcoming,
@@ -162,7 +163,7 @@ async function generateBriefing(city, events, aroundItems, meetingData, { start,
   const agendaLines = (meetingData?.agendaItems ?? [])
     .filter((a) => a.title && !AGENDA_BOILERPLATE.some((p) => p.test(a.title.trim())))
     .slice(0, 3)
-    .map((a) => `- ${a.title}`)
+    .map((a) => `- ${briefingAgendaTitle(meetingData, a)}`)
     .join("\n");
 
   const hasSomething = events.length > 0 || aroundItems.length > 0 || (meetingData?.agendaItems?.length ?? 0) > 0;

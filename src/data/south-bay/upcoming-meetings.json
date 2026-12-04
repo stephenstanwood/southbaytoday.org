@@ -196,20 +196,20 @@
       }
     },
     "milpitas": {
-      "date": "2026-12-03",
-      "displayDate": "Thu, Dec 3",
-      "startTime": "19:00",
-      "bodyName": "City Council Adjourned Meeting",
-      "location": "Milpitas City Hall",
+      "date": "2026-12-08",
+      "displayDate": "Tue, Dec 8",
+      "startTime": "18:00",
+      "bodyName": "City Council Special Meeting",
+      "location": null,
       "closedSession": false,
       "url": "https://www.milpitas.gov/129/Agendas-Minutes",
-      "civicClerkEventId": 3086,
+      "civicClerkEventId": 3070,
       "agendaItems": [],
       "confirmation": {
         "status": "confirmed",
         "provider": "civicclerk",
-        "observedDate": "2026-12-03",
-        "sourceUrl": "https://milpitasca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-03T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
+        "observedDate": "2026-12-08",
+        "sourceUrl": "https://milpitasca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-04T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
       }
     },
     "los-altos": {

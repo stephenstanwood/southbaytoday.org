@@ -7198,19 +7198,24 @@ test("Gamble Garden separates adults-only opening-night admission from family-ni
   });
 });
 
-test("Gamble Garden's four 2026 Holiday Tea seatings are paid and require reservations", () => {
+test("Gamble Garden's Holiday Tea ticket status follows the exact seating", () => {
   const raw = {
     date: "2026-12-04", title: "Holiday Tea", source: "Gamble Garden", cost: null,
     url: "https://www.gamblegarden.org/event/holiday-tea/2026-12-04/1/",
   };
   const costNote = "$85 general admission. $68 for Gamble Garden members.";
-  for (const date of ["2026-12-04", "2026-12-05"]) {
-    for (const seating of ["1", "3"]) {
-      const event = { ...raw, date, url: `https://www.gamblegarden.org/event/holiday-tea/${date}/${seating}/` };
-      assert.deepEqual(applyVerifiedEventFacts(event), {
-        ...event, cost: "paid", costNote, attendanceNote: costNote, registration: "required",
-      });
-    }
+  for (const [date, seating, registration, notice] of [
+    ["2026-12-04", "1", "required", ""],
+    ["2026-12-05", "1", "required", ""],
+    ["2026-12-04", "3", "full", "The 1 PM seating is sold out."],
+    ["2026-12-05", "3", "closed", "Ticket sales for the 1 PM seating closed December 2 at 11:55 PM Pacific."],
+  ]) {
+    const event = { ...raw, date, url: `https://www.gamblegarden.org/event/holiday-tea/${date}/${seating}/` };
+    const verified = applyVerifiedEventFacts(event);
+    assert.deepEqual(verified, {
+      ...event, cost: "paid", costNote, attendanceNote: [costNote, notice].filter(Boolean).join(" "), registration,
+    });
+    assert.deepEqual(applyVerifiedEventFacts(verified), verified);
   }
   const closed = { ...raw, registration: "closed", attendanceNote: "Booking window closed." };
   assert.deepEqual(applyVerifiedEventFacts(closed), {

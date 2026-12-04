@@ -8785,10 +8785,27 @@ const CORRECTIONS = [
     dateFrom: "2026-12-04", dateThrough: "2026-12-05",
     matches: event => event.source === "Gamble Garden" && event.title === "Holiday Tea"
       && event.url?.startsWith(`https://www.gamblegarden.org/event/holiday-tea/${event.date}/`),
-    facts: event => ({
-      ...gambleGardenAdmissionFacts(event, "paid", "$85 general admission. $68 for Gamble Garden members."),
-      registration: REGISTRATION_REQUIRED,
-    }),
+    facts: event => {
+      const admission = gambleGardenAdmissionFacts(event, "paid", "$85 general admission. $68 for Gamble Garden members.");
+      // Humanitix lists both Friday 1 PM tiers as sold out and both Saturday
+      // 1 PM tiers as closed. Use the occurrence URL to distinguish the seats.
+      if (event.url !== `https://www.gamblegarden.org/event/holiday-tea/${event.date}/3/`) {
+        return { ...admission, registration: REGISTRATION_REQUIRED };
+      }
+
+      const friday = event.date === "2026-12-04";
+      const note = friday
+        ? "The 1 PM seating is sold out."
+        : "Ticket sales for the 1 PM seating closed December 2 at 11:55 PM Pacific.";
+      const attendanceNote = admission.attendanceNote ?? event.attendanceNote;
+      return {
+        ...admission,
+        registration: friday ? REGISTRATION_FULL : REGISTRATION_CLOSED,
+        attendanceNote: attendanceNote?.includes(note)
+          ? attendanceNote
+          : [attendanceNote, note].filter(Boolean).join(" "),
+      };
+    },
   },
   {
     date: "2026-12-05", title: /^History Park Heritage Holiday Tea$/i,
