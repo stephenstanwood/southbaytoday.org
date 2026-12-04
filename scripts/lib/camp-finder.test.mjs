@@ -135,6 +135,36 @@ test("separate dated school-break editions survive a reused ID with their own so
   assert.deepEqual(index.programs.map((r) => r.price), [[25000, 25000, "week"], [15000, 15000, "session"]]);
 });
 
+test("a break edition keeps the previous summer under a separate sourced URL", () => {
+  const staleSummer = record({ season: 2025, dates: [{ start: "2025-07-07", end: "2025-07-11" }] });
+  const lastSummer = record({
+    season: 2026,
+    dates: [{ start: "2026-07-13", end: "2026-07-17" }],
+    price: { unit: "session", rates: { Tuition: 15000 } },
+    url: "https://camp.example/summer-2026",
+    sources: { dates: src("https://camp.example/summer-2026/dates") },
+  });
+  const winter = record({
+    dates: [{ start: "2027-02-15", end: "2027-02-19" }],
+    price: { unit: "session", rates: { Tuition: 25000 } },
+    url: "https://camp.example/winter-2027",
+    sources: { dates: src("https://camp.example/winter-2027/dates") },
+  });
+  const opts = { region: "r", regionName: "R" };
+  const { snapshot, index } = buildSnapshot([staleSummer, winter, lastSummer], opts);
+  const [current, archive] = snapshot.programs;
+  assert.deepEqual(snapshot.programs.map((p) => p.id), [winter.id, winter.id + "-summer-2026"]);
+  assert.equal(current.term, "winter-break");
+  assert.equal(archive.term, "summer");
+  assert.equal(snapshot.urls[current.src.dates[0]], winter.sources.dates.url);
+  assert.equal(snapshot.urls[archive.src.dates[0]], lastSummer.sources.dates.url);
+  assert.deepEqual(index.programs.map((r) => r.price), [[25000, 25000, "week"], [15000, 15000, "week"]]);
+  assert.equal(index.programs[1].dateSummary, "Jul\u00a013–17");
+
+  const mixed = { ...winter, dates: [...winter.dates, { start: "2027-07-12", end: "2027-07-16" }] };
+  assert.deepEqual(buildSnapshot([lastSummer, mixed], opts).index.programs.map((r) => r.id), [mixed.id]);
+});
+
 test("multiple-site camps take their first site's city", () => {
   const { snapshot, index } = buildSnapshot(
     [JSON.stringify(record({

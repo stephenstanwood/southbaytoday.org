@@ -1486,6 +1486,9 @@ a.camps-type:hover {
 .camps-field > span:not(.camps-sr) { display:block; margin-bottom:5px; font-size:13px; font-weight:700; }
 .camps-week-head { justify-content:space-between; margin-bottom:8px; }
 .camps-week-match { display:flex; gap:6px; align-items:center; font-size:14px; min-height:40px; }
+.camps-search-leads { display:grid; gap:6px; margin-top:16px; }
+.camps-search-leads a { color:var(--camps-link); font-weight:700; }
+.camps-week:disabled .camps-week-bar span { transition:none; }
 .camps-week:disabled { cursor:default; opacity:.5; background:none; }
 .camps-save { position:relative; z-index:1; align-self:flex-start; margin-top:4px; }
 .camps-archive { display:inline-block; margin-right:8px; padding:3px 6px; background:var(--camps-soft); border-radius:4px; }

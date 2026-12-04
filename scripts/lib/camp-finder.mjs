@@ -404,14 +404,15 @@ export function parseLegacyCamps(source) {
 }
 
 /**
- * Raw JSONL lines → { snapshot, index, problems }. A newer summer edition
- * takes over the stable ID. Separate dated school breaks keep their own
- * edition page when a provider reuses the same ID across calendar years.
+ * Raw JSONL lines → { snapshot, index, problems }. The newest record keeps
+ * the stable ID. Separate school breaks and last summer's listing keep
+ * edition pages when the provider publishes a different term under the ID.
  */
 export function buildSnapshot(lines, { dataCommit = null, region, regionName, legacy = [] }) {
   const problems = [];
   const urls = new Map();
   const byId = new Map();
+  let latestSeason = 0;
   lines.forEach((line, i) => {
     let raw;
     try {
@@ -427,6 +428,7 @@ export function buildSnapshot(lines, { dataCommit = null, region, regionName, le
     }
     if (!byId.has(program.id)) byId.set(program.id, new Map());
     byId.get(program.id).set(program.season, program);
+    latestSeason = Math.max(latestSeason, program.season);
   });
 
   const usedIds = new Set(byId.keys());
@@ -435,7 +437,9 @@ export function buildSnapshot(lines, { dataCommit = null, region, regionName, le
     const [newest, ...prior] = [...versions.values()].sort((a, b) => b.season - a.season);
     editions.push(newest);
     for (const program of prior) {
-      if (!program.sessions.some((s) => s.term !== "summer")) continue;
+      const lastSummer = newest.term !== "summer" && program.term === "summer" && program.season === latestSeason - 1;
+      const schoolBreak = program.sessions.some((s) => s.term !== "summer");
+      if (!lastSummer && !schoolBreak) continue;
       const base = `${program.id}-${program.term}-${program.season}`;
       let id = base;
       for (let suffix = 2; usedIds.has(id); suffix += 1) id = `${base}-${suffix}`;
@@ -459,7 +463,6 @@ export function buildSnapshot(lines, { dataCommit = null, region, regionName, le
     for (const field of Object.keys(p.src)) p.src[field] = [remap(p.src[field][0]), p.src[field][1]];
   }
 
-  const latestSeason = kept.reduce((max, p) => Math.max(max, p.season), 0);
   const posted = (p) => p.season === latestSeason && p.sessions.length > 0;
   const cityEntries = kept.flatMap((p) => addressLocations(p.address).map((location) => [slugify(location.city), location.city]));
   const cityMap = new Map(cityEntries);

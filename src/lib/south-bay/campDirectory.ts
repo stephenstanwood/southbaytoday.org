@@ -136,6 +136,23 @@ const fold = (text: string) =>
     .replace(/\b(equestrian|horseback|horse riding|horseback riding)\b/g, "horse")
     .replace(/\b(coding|programming|computer programming)\b/g, "coding");
 
+/** An official provider link can answer a search while its listing is still being verified. */
+export function matchingLeads(index: CampIndex, query: string) {
+  const words = fold(query)
+    .trim()
+    .split(/\s+/)
+    .filter((word) => word.length > 1 && !["at", "camp", "camps", "summer", "in"].includes(word));
+  if (!words.length) return [];
+  return index.stillToCheck.filter((lead) => {
+    const name = fold(lead.name);
+    const location = fold(lead.city);
+    return (
+      words.some((word) => name.includes(word)) &&
+      words.every((word) => name.includes(word) || location.includes(word))
+    );
+  });
+}
+
 const haystacks = new WeakMap<CampIndex, Map<string, string>>();
 function haystack(row: CampRow, index: CampIndex) {
   let cache = haystacks.get(index);

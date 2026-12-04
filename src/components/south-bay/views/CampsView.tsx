@@ -15,6 +15,7 @@ import {
   PAGE,
   AGES,
   findCamps,
+  matchingLeads,
   readFilters,
   writeFilters,
   termRows,
@@ -66,6 +67,13 @@ const REGIONS: Record<string, string[]> = {
 };
 const toggleItem = (list: string[], value: string) =>
   list.includes(value) ? list.filter((v) => v !== value) : [...list, value];
+// Log short camp searches. Leave contact details, URLs and pasted prose out of analytics.
+function searchDemand(query: string) {
+  const words = query.toLowerCase().trim().replace(/\s+/g, " ");
+  return /[@:/]|(?:\d[\s().+-]*){6,}/.test(words) || words.length > 70 || words.split(" ").length > 8
+    ? ""
+    : words;
+}
 function logDemand(name: string, values: Record<string, string | number | boolean>) {
   try {
     track(name, values);
@@ -683,7 +691,7 @@ export default function CampsView({ buildDayPt, seed }: { buildDayPt?: string; s
         season: filters.breaks ? "breaks" : "summer",
         care: filters.care,
         budget: filters.budget,
-        query: filters.q.trim().slice(0, 100),
+        query: searchDemand(filters.q),
         results: found.results.length,
       };
       logDemand(found.results.length ? "Camp directory filter" : "Camp search with no results", props);
@@ -709,6 +717,7 @@ export default function CampsView({ buildDayPt, seed }: { buildDayPt?: string; s
     );
   const waiting = !full && Boolean(writeFilters(filters));
   const results = found?.results ?? index.programs;
+  const leads = !filters.breaks && found?.results.length === 0 ? matchingLeads(index, filters.q) : [];
   const count = found?.results.length ?? stats.total;
   const weekCounts = found?.weekCounts ?? seed?.weekCounts ?? [];
   const max = Math.max(...weekCounts, 1);
@@ -988,6 +997,24 @@ export default function CampsView({ buildDayPt, seed }: { buildDayPt?: string; s
           <div className="camps-empty">
             <h3>No camps match all of those</h3>
             <p>Remove a filter or choose another week.</p>
+            {leads.length > 0 && (
+              <div className="camps-search-leads">
+                <p>These providers publish their own updates while we verify their listings.</p>
+                {leads.map((lead) => (
+                  <a
+                    key={lead.url + lead.name}
+                    href={lead.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() =>
+                      logDemand("Camp coverage lead", { provider: lead.name, city: lead.city })
+                    }
+                  >
+                    {lead.name} ↗
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
         ) : mapOpen ? (
           full && <CampMap rows={results} />
