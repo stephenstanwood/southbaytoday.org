@@ -178,6 +178,12 @@ export function nonEventOfferNotice(event) {
       && /^Buy or Renew In-Person\b/i.test(String(event?.title || ""))) {
     return "This is a membership promotion offering vouchers for a separate activity, not a scheduled event.";
   }
+  // The museum reserves its first Sunday early-access hour for members.
+  // https://www.thetech.org/support/membership-options/memberevents/
+  if (event?.source === "The Tech Interactive"
+      && /^Member[- ]Only Hour$/i.test(String(event.title || "").trim())) {
+    return "The Tech Interactive reserves this early-access hour for museum members.";
+  }
   // Santana Row lists separate Thanksgiving meals with different hours.
   // The scraper picked up Suspiro's hours as the schedule for the whole page.
   if (event?.source === "Santana Row" && event.date === "2026-11-26"

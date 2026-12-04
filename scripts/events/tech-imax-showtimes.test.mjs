@@ -27,6 +27,10 @@ const memberParty = {
   title: "Mini Member Holiday Party", date: "December 6, 2026 10:00AM",
   link: "https://tickets.thetech.org/events/01a183c5-8cb3-f7bb-f423-48c4449a9667?tg=01a183c5-8cba-f7f0-cf6e-3b66897ee577",
 };
+const memberHour = {
+  title: "Member-Only Hour", date: "December 6, 2026 10:00AM",
+  link: TECH_INTERACTIVE_SCHEDULE_URL,
+};
 const publicEvent = {
   title: "Polar Play Days", date: "December 6, 2026 11:00AM",
   link: "https://tickets.thetech.org/events/f4a8a127-14ee-4150-ca58-24df1287e87c",
@@ -43,7 +47,7 @@ const schedule = [
 ];
 
 async function scrape({
-  cards = [run, memberParty, publicEvent], films = [{ title, link: ticket }], days = schedule, refused = null,
+  cards = [run, memberParty, memberHour, publicEvent], films = [{ title, link: ticket }], days = schedule, refused = null,
   previous = null, date = today,
 } = {}) {
   const requests = [];
@@ -81,7 +85,7 @@ test("the actual Nov 29 listing retains both historical IDs and distinct public 
   assert.match(health.error, /incomplete date coverage/);
   assert.equal(health.liveCount, 3);
   assert.equal(events.filter(event => event.title === publicEvent.title).length, 1);
-  assert.equal(events.some(event => event.title === memberParty.title), false);
+  assert.equal(events.some(event => event.title === memberParty.title || event.title === memberHour.title), false);
   const shows = fetchPlaywrightEvents({ events, today }).filter(event => event.title === title)
     .map(event => ({ ...event, time: normalizeClockTime(event.time) })).reverse();
   assert.deepEqual(deduplicateEventUrls(shows), shows);

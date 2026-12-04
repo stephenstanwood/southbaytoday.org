@@ -469,6 +469,10 @@ test("canonical food data keeps inspections out of the verified openings feed", 
     && /^\d{4}-\d{2}-\d{2}$/.test(record.inspectionDate)
   )), true);
   assert.equal((data.opened || []).some((record) => record.sourceId === "SR0884792"), false);
+  for (const [record_id, business_name] of [["SR0885918", "RTI - CQ TASTE"], ["SR0881969", "E-BZZ CLAY POT"]]) {
+    assert.equal(shouldSkip({ record_id, business_name, city: "CUPERTINO" }), true);
+    assert.equal([...data.comingSoon, ...data.inspections].some((record) => record.sourceId === record_id), false);
+  }
 });
 
 test("canonical food data ships business names, not permit jargon", () => {

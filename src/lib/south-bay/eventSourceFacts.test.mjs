@@ -1692,6 +1692,43 @@ test("December museum listings preserve verified admission, the tour finish, and
   }
 });
 
+test("San José Museum of Art's checkout links preserve the public event details", () => {
+  const tickets = "https://52102.blackbaudhosting.com/52102/tickets";
+  const cases = [
+    ["2026-12-09", "Walk with a Naturalist: a small ocean swallowed",
+      "?tab=2&txobjid=e4262008-9795-4c56-bc93-82c7e41af2df", "Walk with a Naturalist", "paid",
+      "https://sjmusart.org/programs-at-sjma/walk-with-a-naturalist"],
+    ["2026-12-18", "After-Hours: Maximalist",
+      "?tab=2&txobjid=5676697e-7639-4d03-a259-de8ffeba33c3", "After Hours: Maximalist", "free",
+      "https://sjmusart.org/event/after-hours-maximalist"],
+    ["2026-12-19", "Holiday Harp Music",
+      "?tab=3&txobjid=1b87ef14-b89d-4a5c-803f-79124cc2bcd8", "Holiday Harp Concert", "paid",
+      "https://sjmusart.org/event/holiday-harp-concert-2026"],
+  ];
+  for (const [date, title, query, expectedTitle, cost, url] of cases) {
+    const row = { date, title, url: tickets + query, cost: null };
+    const reviewed = applyVerifiedEventFacts(row);
+    assert.equal(reviewed.title, expectedTitle);
+    assert.equal(reviewed.url, url);
+    assert.equal(reviewed.cost, cost);
+    assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+    const differentDate = { ...row, date: "2027-01-01" };
+    assert.equal(applyVerifiedEventFacts(differentDate), differentDate);
+  }
+});
+
+test("Festive Night drops the stale day-of surcharge from retained attendance copy", () => {
+  const event = {
+    date: "2026-12-11",
+    url: "https://www.numulosgatos.org/events/festive2026",
+    attendanceNote: "$5 through December 10 and $10 on December 11. Free for NUMU members, Los Gatos residents, and guests under 18.",
+  };
+  const reviewed = applyVerifiedEventFacts(event);
+  assert.equal(reviewed.costNote, "$5 general admission. Free for NUMU members, Los Gatos residents, and guests under 18.");
+  assert.equal(reviewed.attendanceNote, reviewed.costNote);
+  assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+});
+
 test("Joseph uses the production page while keeping both dated Saturday performances", () => {
   const base = {
     title: "Joseph",

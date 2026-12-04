@@ -25,7 +25,7 @@ const CAMBRIAN_EARLY_TICKETS = /\s*A limited number of tickets will be distribut
 const PANAMA_DECEPTION_REMINDER = /\s*\bRegistration is not required, but (?:registering )?means you will receive a reminder email the day before\.?/i;
 const TURKEY_TROT_RACE_INFO = "https://www.svturkeytrot.com/general-race-info/";
 const SUNNYVALE_DECEMBER_ACTIVITIES = "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/4335026";
-const NUMU_FESTIVE_NIGHT_ADMISSION = "$5 through December 10 and $10 on December 11. Free for NUMU members, Los Gatos residents, and guests under 18.";
+const NUMU_FESTIVE_NIGHT_ADMISSION = "$5 general admission. Free for NUMU members, Los Gatos residents, and guests under 18.";
 const SAMARA_JOY_PROGRAM = "https://sanjosejazz.org/events/an-evening-with-samara-joy/";
 const SUNNYVALE_SANTA_TICKETS = "https://anc.apm.activecommunities.com/sunnyvaleactivities/activity/search/detail/2146?onlineSiteId=0&locale=en-US&from_original_cui=true";
 const SUNNYVALE_SANTA_PRICE = "$15 per person before fees. Children 2 and under are free and do not need a ticket.";
@@ -3858,7 +3858,10 @@ const CORRECTIONS = [
     date: "2026-12-11",
     url: "https://www.numulosgatos.org/events/festive2026",
     facts: { kidFriendly: true, cost: "low", costNote: NUMU_FESTIVE_NIGHT_ADMISSION },
-    copyReplacements: [[/\s+Admission is \$5 through Dec 10 and \$10 day-of(?:; always free|, and free) for NUMU members, Los Gatos residents, and youth under 18\./, ""]],
+    copyReplacements: [
+      [/\$5 through December 10 and \$10 on December 11\. Free for NUMU members, Los Gatos residents, and guests under 18\.(?: (?=\$5 general admission))?/, ""],
+      [/\s+Admission is \$5 through Dec 10 and \$10 day-of(?:; always free|, and free) for NUMU members, Los Gatos residents, and youth under 18\./, ""],
+    ],
     appendAttendanceNote: NUMU_FESTIVE_NIGHT_ADMISSION,
   },
   // This is the named poets' spoken-word performance, not a civic gathering.
@@ -9582,14 +9585,20 @@ const CORRECTIONS = [
       ? { address: "77 Harrison Ave, Campbell, CA 95008" } : {},
     appendAttendanceNote: "Registration opens December 2 at 6:30 PM.",
   },
-  // The museum's December calendar supplies the missing admission and tour
-  // terms. Keep the corrected link even when the original newsletter reruns.
+  // The museum's December pages link to these booking IDs and give the
+  // admission terms. Keep the venue's public details when a newsletter
+  // extraction uses the checkout link instead.
   {
     date: "2026-12-09",
     url: "https://sjmusart.org/programs-at-sjma/walk-with-a-naturalist",
-    aliasUrls: ["https://sjmusart.org/walk-naturalist-december-2026"],
+    aliasUrls: [
+      "https://sjmusart.org/walk-naturalist-december-2026",
+      "https://52102.blackbaudhosting.com/52102/tickets?tab=2&txobjid=e4262008-9795-4c56-bc93-82c7e41af2df",
+    ],
     facts: (event) => ({
-      ...(event.title === "Walk with a Naturalist Family Tour" ? { title: "Walk with a Naturalist" } : {}),
+      url: "https://sjmusart.org/programs-at-sjma/walk-with-a-naturalist",
+      ...(/^Walk with a Naturalist(?: Family Tour|: a small ocean swallowed)$/i.test(event.title || "")
+        ? { title: "Walk with a Naturalist" } : {}),
       blurb: "Explore the exhibition \"a small ocean swallowed\" on a guided tour for all ages. The tour is included with museum admission.",
       ...(event.time === "12:30 PM" && event.endTime == null ? { endTime: "1:30 PM" } : {}),
       ...(event.cost == null ? { cost: "paid", costNote: "Tour included with museum admission" } : {}),
@@ -9599,14 +9608,23 @@ const CORRECTIONS = [
   {
     date: "2026-12-18",
     url: "https://sjmusart.org/event/after-hours-maximalist",
-    facts: (event) => event.cost == null ? { cost: "free" } : {},
+    aliasUrls: ["https://52102.blackbaudhosting.com/52102/tickets?tab=2&txobjid=5676697e-7639-4d03-a259-de8ffeba33c3"],
+    facts: (event) => ({
+      url: "https://sjmusart.org/event/after-hours-maximalist",
+      ...(event.title === "After-Hours: Maximalist" ? { title: "After Hours: Maximalist" } : {}),
+      ...(event.cost == null ? { cost: "free" } : {}),
+    }),
   },
   {
     date: "2026-12-19",
     url: "https://sjmusart.org/event/holiday-harp-concert-2026",
-    aliasUrls: ["https://sjmusart.org/event/holiday-harps-2026"],
+    aliasUrls: [
+      "https://sjmusart.org/event/holiday-harps-2026",
+      "https://52102.blackbaudhosting.com/52102/tickets?tab=3&txobjid=1b87ef14-b89d-4a5c-803f-79124cc2bcd8",
+    ],
     facts: (event) => ({
       url: "https://sjmusart.org/event/holiday-harp-concert-2026",
+      ...(event.title === "Holiday Harp Music" ? { title: "Holiday Harp Concert", category: "music" } : {}),
       ...(event.cost == null ? { cost: "paid", costNote: "Concert included with museum admission" } : {}),
     }),
   },

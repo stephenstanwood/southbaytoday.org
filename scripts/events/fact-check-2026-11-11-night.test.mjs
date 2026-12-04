@@ -26,7 +26,7 @@ test("the newsletter path preserves verified categories, admission and audience 
   assert.equal(museum.time, "4:00 PM");
   assert.equal(museum.endTime, "8:00 PM");
   assert.equal(museum.cost, "low");
-  assert.match(museum.costNote, /\$5 through December 10 and \$10 on December 11/);
+  assert.match(museum.costNote, /^\$5 general admission\./);
   assert.match(museum.costNote, /Free for NUMU members, Los Gatos residents, and guests under 18/);
   assert.equal(museum.attendanceNote, museum.costNote);
   assert.doesNotMatch(museum.description, /Admission is/);

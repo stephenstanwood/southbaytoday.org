@@ -323,7 +323,7 @@ Return JSON with:
 Be concrete. Write for someone who wants to know what's happening in their city.
 When an agenda item includes several requests, keep each person, amount, and term attached to the specific request it applies to.
 Keep cancellations scoped to the exact body and meeting type. A canceled regular council meeting does not cancel a separately listed special or joint meeting on the same date; never flatten that distinction to "the meeting was canceled."
-Do not include meta-commentary about incomplete or truncated source data (e.g. "vendor name incomplete in agenda", "details not publicly shared", "agenda item unclear"). If a detail isn't in the source, just omit that bullet — do not substitute an invented one.
+Do not include meta-commentary about incomplete or truncated source data (e.g. "vendor name incomplete in agenda", "details not publicly shared", "agenda item unclear"). Omit unsupported details. An excerpt that omits the start time or public-comment instructions cannot establish whether those details appear in the full agenda.
 
 Agenda excerpts are often cut off mid-sentence ("...for FY 2026-", "provide direction on the"). Summarize only the part you can actually read; never guess how a truncated sentence ends or invent the missing object. Saratoga's June 3 2026 digest turned the fragment "provide direction on the" into a bullet about "implementing the chosen service level" — nothing in the source said that.
 

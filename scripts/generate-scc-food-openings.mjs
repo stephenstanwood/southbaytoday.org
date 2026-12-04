@@ -266,6 +266,12 @@ const SOURCE_ID_SKIP = new Set([
   // https://data.sccgov.org/resource/skd7-7ix3.json?record_id=SR0845400
   "SR0884416",
   "SR0885671", // https://www.bcmidtown.com/location/the-breakfast-club-at-midtown-san-jose/
+  // CQ Taste was already operating in suite 101B before this plan approval.
+  // https://eservices.sccgov.org/FacilityInspection/Home/ShowDetail/PR0433496
+  "SR0885918",
+  // The county inspected the existing Bzz Clay Pot in 2025 and documented equipment work.
+  // https://stgencep.sccgov.org/sccdineout/INSPECTIONREPORT_DA0VLDDRB.pdf
+  "SR0881969",
   "SR0885984", // https://www.umetea.com/en/stores (2215 The Alameda)
   "SR0886043", // https://stgencep.sccgov.org/sccdineout/INSPECTIONREPORT_DAI7XMYNU.pdf
   "SR0886237", // Sweetgreen, 261 Hamilton Ave: https://eservices.sccgov.org/FacilityInspection/Home/ShowDetail/PR0423462

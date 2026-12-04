@@ -8,7 +8,7 @@
     "updatedAt": "2026-12-03T14:33:19.000Z",
     "ageDays": 0,
     "newestRawInspection": "2026-12-01",
-    "newestEligibleInspection": "2026-11-25",
+    "newestEligibleInspection": "2026-11-24",
     "eligibleStatus": "recent"
   },
   "opened": [
@@ -32,18 +32,6 @@
     }
   ],
   "inspections": [
-    {
-      "id": "inspection-SR0881969",
-      "name": "Bzz Clay Pot",
-      "address": "10869 N Wolfe Rd",
-      "cityId": "cupertino",
-      "cityName": "CUPERTINO",
-      "inspectionDate": "2026-11-25",
-      "sourceId": "SR0881969",
-      "status": "inspection-complete",
-      "blurb": "Food business on N Wolfe Rd in Cupertino.",
-      "photoRef": "places/ChIJly1OUgC1j4ARClyAoTwRVtE/photos/AV-0GLeCxIqHSRlNSmSjTzBZtGL9dh2Ta9ewxjGRRV9lkCEYni1pzMSXxxSxwDkuHfMrN7fYXhrCFxFkwrJb-iluTVOF3f2GQiAkJbinv7_wOAoPuFxCpZCjsVl20A4BXu9swmIokApIsnAlSUBlpQuovNkolJ_mXxxpr_Yc3SCDfr6bkqqjL7j0ufcHiErRioIg3o_Iou6aixjXrnHO3Y2QYPO2IpY_uK9Unou0JljuBXreWI4So-ZNP5G-DWo0de-h1QRJsPs9ZFCm2DicsFA-V1Xaicy5hm-v5gpN87knjiAw4uU8gF8Ep5aPt95IocWyYnHGywjujZQ6gd4KsNA9gvg1sgVWgz9PFjx9vazEeKMWrpk_3yaVCorafLN_Q6SO6k5hGmwbNvo4mlzTbwsrnnDu2Oszlh3cZdsNaFmRF0blBQ"
-    },
     {
       "id": "inspection-SR0884003",
       "name": "Wing So Good",
@@ -178,18 +166,6 @@
     }
   ],
   "comingSoon": [
-    {
-      "id": "soon-SR0885918",
-      "name": "Cq Taste",
-      "address": "10815 N Wolfe Rd., Ste. 101b",
-      "cityId": "cupertino",
-      "cityName": "CUPERTINO",
-      "date": "2026-12-01",
-      "status": "coming-soon",
-      "sourceId": "SR0885918",
-      "blurb": "Food business planned on N Wolfe Rd in Cupertino.",
-      "photoRef": "places/ChIJ55aqQgWHhYARUIQUTYyldjQ/photos/AV-0GLcrQUS7XsHGPCnx4vVj3MiVK3s2jx6RyRHp6atasI4c2vGLUfe7WShiE1cGBObZEUoKujrTjIeKgFyK20Og6gepmeHumidvP9pigCN6MbllEJtRKMKgl6AQ0-z03A_450_Wk-Q3U5v8wHxju741CpGbcUM0teEq18Ki78RWgQWAm68MO-VauGLFnguLSAx3_L_Zi09gog4vQYyrrPtQUsEIXwwHcGXdjlBk62GMEy-p6Okhi3hOt9rvhim6wYxVkcZYMrKKklZZQ8bN4VlsOXNUqTMFHKs0TYk58uo0_S5nbck9XNVdIWO0GPAvkulbVCtmGJvF8ZKPTzULwyyQTV3H_H1r5fuhbAE3b1qLz_prz4a-9ruPjArFrTnDbOyZAv5BEklQQMSPkdLA7IPgd9PzmahDeXOZXCN3LRabKrec"
-    },
     {
       "id": "soon-SR0886430",
       "name": "Da Vien Coffee",
