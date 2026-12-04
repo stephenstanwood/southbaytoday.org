@@ -351,7 +351,8 @@ export function parseTheaterEventPage(html) {
     /<div class="listing-detail--content--block">([\s\S]*?)<\/div>/i,
   )?.[1] || "";
 
-  return { whenFocus, whenTimes, whereVenue, whereAddress, image, descriptionHtml };
+  const hasBookingLink = /<a\b[^>]*\bid=["']event-btn--booknow["'][^>]*>/i.test(when);
+  return { whenFocus, whenTimes, whereVenue, whereAddress, image, descriptionHtml, hasBookingLink };
 }
 
 /** Resolve which of the four houses a show is in, or null when the page cannot say. */

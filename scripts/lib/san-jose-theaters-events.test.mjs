@@ -110,7 +110,7 @@ function listing({ title, slug, start, end = start, dates = [start], venue, cate
   };
 }
 
-function detailPage({ focus, time = "", venue, street, copy }) {
+function detailPage({ focus, time = "", venue, street, copy, bookable = true }) {
   return `<!DOCTYPE html><html><body><div role="main">
 <div class="listing-detail--primary">
   <img loading="lazy" src="/sites/default/files/styles/listing_detail_image/public/show.jpg.webp?itok=Ge8D01bL" width="767" height="767" />
@@ -138,7 +138,7 @@ function detailPage({ focus, time = "", venue, street, copy }) {
       <div class="listing-detail--secondary--ticket-info"></div>
     </div>
     <a href="https://sanjosetheaters.org/event/show/" target="_blank" id="event-btn--visitwebsite" class="btn event-btn">Website</a>
-    <a href="https://www.ticketmaster.com/event/1C00649EF9B8E336" target="_blank" id="event-btn--booknow" class="btn event-btn">Ticket</a>
+    ${bookable ? '<a href="https://www.ticketmaster.com/event/1C00649EF9B8E336" target="_blank" id="event-btn--booknow" class="btn event-btn">Ticket</a>' : ""}
     <div class="listing-detail--secondary--section" itemprop="address" itemscope itemtype="http://schema.org/PostalAddress">
       <h3>Where</h3>
       <div class="listing-detail--secondary--section--focus">${venue}</div>
@@ -615,6 +615,31 @@ test("theater listings retain explicit admission ages beyond the short descripti
   assert.equal(allexcited.kidFriendly, false);
   assert.equal(familyImprov.attendanceNote, undefined);
   assert.equal(familyImprov.kidFriendly, true);
+});
+
+test("announced theater performances omit unverified offers until the booking link appears", async () => {
+  const night = dayPT(5);
+  const venue = "San Jose Civic";
+  const item = listing({ title: "Jess Lee Radiant Tour", slug: "jess-lee-radiant", start: night, venue });
+  const url = "https://www.sanjose.org/theaters/events/jess-lee-radiant";
+  const details = {
+    focus: longDate(night),
+    time: "08:00 PM",
+    venue,
+    street: "135 West San Carlos Street",
+    copy: `<p>${"Jess Lee brings her tour to San Jose Civic. ".repeat(7)}</p><p>Please note: A ticketing link is coming soon!</p>`,
+  };
+  const routes = { [SAN_JOSE_THEATERS_LISTINGS_URL]: JSON.stringify([item]) };
+  const { events: [pending] } = await runWith({ ...routes, [url]: detailPage({ ...details, bookable: false }) });
+  assert.equal(pending.cost, null);
+  assert.equal(pending.attendanceNote, "The venue says a ticket link is coming soon.");
+  assert.equal(pending.time, "8:00 PM");
+  assert.equal(pending.occurrenceEvidence.sourceUrl, url);
+
+  const { events: [bookable] } = await runWith({ ...routes, [url]: detailPage(details) });
+  assert.equal(bookable.id, pending.id);
+  assert.equal(bookable.cost, "paid");
+  assert.equal(bookable.attendanceNote, undefined);
 });
 
 test("specific theater source categories survive generic stage tags and incidental prose", async () => {

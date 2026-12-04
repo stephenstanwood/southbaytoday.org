@@ -10441,6 +10441,11 @@ async function fetchSanJoseTheatersEvents({ previousEvents = readJsonFile(OUT_PA
         const categories = stripHtml(item.categories || "");
         // The venue lists admission restrictions after the short description.
         const minimumAge = Number(copy.match(/\bstrictly for audiences aged (\d{1,2}) and (?:above|older|up)\b/i)?.[1] ?? 0);
+        const ticketLinkPending = !detail.hasBookingLink && /\bticket(?:ing)? link is coming soon\b/i.test(copy);
+        const attendanceNote = [
+          minimumAge ? `Admission is limited to ages ${minimumAge} and up.` : null,
+          ticketLinkPending ? "The venue says a ticket link is coming soon." : null,
+        ].filter(Boolean).join(" ");
         const kidFriendly = minimumAge < 13 && (/\bKids\s*&\s*Family\b/i.test(categories)
           || /\b(kid|child|family|story|youth|teen|toddler|baby|preschool|infant|lap[-\s]?sit|ages?\s*\d|grades?\s+[K0-9]|cmt|bluey|disney)\b/i.test(title));
         for (const { date, time } of performances) {
@@ -10458,8 +10463,8 @@ async function fetchSanJoseTheatersEvents({ previousEvents = readJsonFile(OUT_PA
             category: theaterCategoryFromSource({
               title, categories, fallback: inferCategory(title, description, "", venue),
             }),
-            cost: "paid",
-            ...(minimumAge ? { attendanceNote: `Admission is limited to ages ${minimumAge} and up.` } : {}),
+            cost: ticketLinkPending ? null : "paid",
+            ...(attendanceNote ? { attendanceNote } : {}),
             ...(minimumAge >= 18 ? { sourceAudiences: [`Adults, ages ${minimumAge}+`] } : {}),
             description,
             url: eventUrl,
