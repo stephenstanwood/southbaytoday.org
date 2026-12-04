@@ -103,7 +103,7 @@ const changed = current !== nextSnapshot || currentIndex !== nextIndex;
 const summary =
   `${snapshot.counts.programs} programs from ${snapshot.counts.operators} operators in ` +
   `${snapshot.counts.cities} cities; ${snapshot.counts.postedLatestSeason} with ${snapshot.counts.latestSeason} ` +
-  `dates and prices; data ${dataCommit ?? "(no commit)"}, checked through ${snapshot.checkedThrough}`;
+  `dates; data ${dataCommit ?? "(no commit)"}, checked through ${snapshot.checkedThrough}`;
 
 if (checkOnly) {
   console.log(`camp-finder: ${changed ? "OUT OF DATE" : "current"}: ${summary}`);

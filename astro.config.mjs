@@ -32,6 +32,8 @@ try {
   // digests.json not present at config-eval time — sitemap just falls back
   // to the build date for /gov/ pages too.
 }
+const campSnapshot = JSON.parse(readFileSync(new URL('./src/data/south-bay/camp-finder.json', import.meta.url), 'utf8'));
+const campLastmod = new Map(campSnapshot.programs.map((/** @type {{id:string, checked:string|null}} */ p) => [p.id, p.checked]));
 const buildDate = new Date().toISOString();
 
 // /event/<slug> URLs that left the feed before their date: 301 the ones with
@@ -73,12 +75,14 @@ export default defineConfig({
     filter: (page) => !page.includes('/admin')
       && !page.endsWith('/sitemap-newsletters.xml')
       && !page.endsWith('/sitemap-plans.xml')
+      && !/\/camps\/[^/]+\.json$/.test(page)
       && !isPastDatedUrl(page)
       && !retiredLeafPaths.has(new URL(page).pathname),
     serialize(item) {
       const govMatch = item.url.match(/\/gov\/([a-z-]+)\/?$/);
       const cityLastmod = govMatch ? govLastmodByCity[govMatch[1]] : undefined;
-      return { ...item, lastmod: cityLastmod || buildDate };
+      const campId = new URL(item.url).pathname.match(/^\/camps\/([^/]+)\/?$/)?.[1];
+      return { ...item, lastmod: campId ? campLastmod.get(campId) || undefined : cityLastmod || buildDate };
     },
   })],
   vite: {
