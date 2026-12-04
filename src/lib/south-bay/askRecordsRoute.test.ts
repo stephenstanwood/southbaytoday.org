@@ -47,7 +47,7 @@ test("Ask the Records retries after the upstream fails instead of caching an emp
 });
 
 test("a malformed or incomplete search is unavailable when it has no usable records", async (t) => {
-  t.mock.method(globalThis, "fetch", async (input) => (
+  t.mock.method(globalThis, "fetch", async (input: Parameters<typeof fetch>[0]) => (
     new URL(String(input)).searchParams.get("q") === "happy housing"
       ? Response.json({ records: [] })
       : Response.json({ error: "upstream unavailable", records: [] })
