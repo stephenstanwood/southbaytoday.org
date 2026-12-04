@@ -3484,9 +3484,11 @@ const EDITS = {
         "Saratoga Library in collaboration with SR Fine Arts invites you to an Indian Carnatic Music concert",
         "Saratoga Library, in collaboration with SR Fine Arts, invites you to an Indian Carnatic music concert",
       ],
+      // SR Fine Arts credits the percussionist as Amit Ranganathan.
+      // https://www.youtube.com/watch?v=v2-6U17QQhw
       [
         "The Carnatic vocal concert will be presented by Ashwin Srikant, supported by Vignesh Thyagarajan on Violin, Amit Ranganthan on Mrudangam and A.V. Krishnan on ghatam.",
-        "Vocalist Ashwin Srikant will perform with Vignesh Thyagarajan on violin, Amit Ranganthan on mrudangam, and A.V. Krishnan on ghatam.",
+        "Vocalist Ashwin Srikant will perform with Vignesh Thyagarajan on violin, Amit Ranganathan on mrudangam, and A.V. Krishnan on ghatam.",
       ],
       [
         "This program is for parents and caregivers of children from age zero to grade eight.",
