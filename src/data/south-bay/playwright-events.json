@@ -1,15 +1,15 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-04T09:23:56.370Z",
+    "generatedAt": "2026-12-04T13:33:02.974Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
-    "eventCount": 207,
+    "eventCount": 206,
     "sourceCount": 19,
     "sources": [
       "San Jose Jazz (6)",
       "Linden Tree Books (3)",
       "History San Jose (3)",
-      "Montalvo Arts Center (5)",
+      "Montalvo Arts Center (4)",
       "City Lights Theater (5)",
       "ICA San José (3)",
       "Mountain Winery (1)",
@@ -114,8 +114,8 @@
         "id": "montalvo-arts-center",
         "label": "Montalvo Arts Center",
         "status": "ok",
-        "count": 6,
-        "liveCount": 6,
+        "count": 4,
+        "liveCount": 4,
         "error": null,
         "sources": [
           "Montalvo Arts Center"
@@ -611,23 +611,6 @@
       "cost": "paid",
       "description": "",
       "url": "https://montalvoarts.org/experience/carriage-house-concerts/david-benoit/",
-      "source": "Montalvo Arts Center",
-      "kidFriendly": false
-    },
-    {
-      "id": "f2209239b273",
-      "title": "Five for Fighting with String Quartet",
-      "date": "2027-01-21",
-      "displayDate": "Thu, Jan 21",
-      "time": null,
-      "endTime": null,
-      "venue": "Montalvo Arts Center",
-      "address": "15400 Montalvo Rd, Saratoga, CA 95071",
-      "city": "saratoga",
-      "category": "arts",
-      "cost": "paid",
-      "description": "",
-      "url": "https://montalvoarts.org/experience/carriage-house-concerts/five-for-fighting/",
       "source": "Montalvo Arts Center",
       "kidFriendly": false
     },
@@ -1312,7 +1295,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-06",
-        "checkedAt": "2026-12-04T09:22:48.759Z"
+        "checkedAt": "2026-12-04T13:31:54.100Z"
       }
     },
     {
@@ -1335,7 +1318,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-08",
-        "checkedAt": "2026-12-04T09:22:48.766Z"
+        "checkedAt": "2026-12-04T13:31:54.107Z"
       }
     },
     {
@@ -1358,7 +1341,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-15",
-        "checkedAt": "2026-12-04T09:22:48.766Z"
+        "checkedAt": "2026-12-04T13:31:54.107Z"
       }
     },
     {
@@ -1381,7 +1364,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-08",
-        "checkedAt": "2026-12-04T09:22:48.770Z"
+        "checkedAt": "2026-12-04T13:31:54.109Z"
       }
     },
     {
@@ -1404,7 +1387,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-04T09:22:48.774Z"
+        "checkedAt": "2026-12-04T13:31:54.115Z"
       }
     },
     {
@@ -1427,7 +1410,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-04T09:22:48.774Z"
+        "checkedAt": "2026-12-04T13:31:54.116Z"
       }
     },
     {
@@ -1450,7 +1433,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-13",
-        "checkedAt": "2026-12-04T09:22:48.775Z"
+        "checkedAt": "2026-12-04T13:31:54.116Z"
       }
     },
     {
@@ -1473,7 +1456,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-14",
-        "checkedAt": "2026-12-04T09:22:48.775Z"
+        "checkedAt": "2026-12-04T13:31:54.116Z"
       }
     },
     {
@@ -3360,7 +3343,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost",
         "date": "2026-12-05",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-04T09:23:10.148Z"
+        "checkedAt": "2026-12-04T13:32:16.589Z"
       }
     },
     {
@@ -3401,7 +3384,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-26",
         "date": "2026-12-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-04T09:23:10.148Z"
+        "checkedAt": "2026-12-04T13:32:16.590Z"
       }
     },
     {
@@ -3425,7 +3408,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-1",
         "date": "2026-12-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-04T09:23:10.148Z"
+        "checkedAt": "2026-12-04T13:32:16.590Z"
       }
     },
     {
@@ -3449,7 +3432,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-27",
         "date": "2026-12-11",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-04T09:23:10.148Z"
+        "checkedAt": "2026-12-04T13:32:16.590Z"
       }
     },
     {
@@ -3473,7 +3456,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-28",
         "date": "2026-12-14",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-04T09:23:10.151Z"
+        "checkedAt": "2026-12-04T13:32:16.593Z"
       }
     },
     {
@@ -3497,7 +3480,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/wang-leehom",
         "date": "2026-12-19",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-04T09:23:10.151Z"
+        "checkedAt": "2026-12-04T13:32:16.593Z"
       }
     },
     {
@@ -3521,7 +3504,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-29",
         "date": "2026-12-26",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-04T09:23:10.151Z"
+        "checkedAt": "2026-12-04T13:32:16.593Z"
       }
     },
     {
@@ -3545,7 +3528,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
         "date": "2026-12-27",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-04T09:23:10.151Z"
+        "checkedAt": "2026-12-04T13:32:16.593Z"
       }
     },
     {
@@ -3569,7 +3552,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-04T09:23:10.151Z"
+        "checkedAt": "2026-12-04T13:32:16.593Z"
       }
     },
     {
@@ -3593,7 +3576,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-04T09:23:10.151Z"
+        "checkedAt": "2026-12-04T13:32:16.593Z"
       }
     },
     {
@@ -3617,7 +3600,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-04T09:23:10.151Z"
+        "checkedAt": "2026-12-04T13:32:16.593Z"
       }
     },
     {
