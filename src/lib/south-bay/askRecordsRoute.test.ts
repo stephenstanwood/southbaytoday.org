@@ -26,7 +26,7 @@ function ask(query: string) {
 
 test("Ask the Records retries after the upstream fails instead of caching an empty answer", async (t) => {
   let failed = true;
-  t.mock.method(globalThis, "fetch", async (input) => {
+  t.mock.method(globalThis, "fetch", async (input: Parameters<typeof fetch>[0]) => {
     const url = new URL(String(input));
     assert.equal(url.hostname, "www.stoa.works");
     assert.equal(url.searchParams.get("city"), "San Jose");
@@ -59,7 +59,7 @@ test("a malformed or incomplete search is unavailable when it has no usable reco
 
 test("partial records remain visible and the next search can fill in missing results", async (t) => {
   let failed = true;
-  t.mock.method(globalThis, "fetch", async (input) => {
+  t.mock.method(globalThis, "fetch", async (input: Parameters<typeof fetch>[0]) => {
     const query = new URL(String(input)).searchParams.get("q");
     if (query === "residential") {
       if (failed) throw new DOMException("timed out", "TimeoutError");
