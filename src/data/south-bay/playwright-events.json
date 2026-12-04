@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-04T00:34:27.274Z",
+    "generatedAt": "2026-12-04T05:14:55.004Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
-    "eventCount": 212,
+    "eventCount": 211,
     "sourceCount": 19,
     "sources": [
       "San Jose Jazz (7)",
@@ -21,7 +21,7 @@
       "TheatreWorks Silicon Valley (64)",
       "Levi's Stadium (1)",
       "SAP Center (12)",
-      "The Tech Interactive (16)",
+      "The Tech Interactive (15)",
       "Books Inc (12)",
       "San Jose Museum of Art (1)",
       "Peninsula Open Space Trust (2)"
@@ -273,8 +273,8 @@
         "id": "the-tech-upcoming",
         "label": "The Tech Upcoming",
         "status": "error",
-        "count": 16,
-        "liveCount": 16,
+        "count": 15,
+        "liveCount": 15,
         "error": "IMAX Daily Schedule has incomplete date coverage for Dune: Part Three",
         "sources": [
           "The Tech Interactive"
@@ -576,7 +576,7 @@
       "category": "arts",
       "cost": "paid",
       "description": "",
-      "url": "https://montalvoarts.org/christmas-carol/",
+      "url": "https://montalvoarts.org/experience/events-calendar/a-christmas-carol-2026/",
       "source": "Montalvo Arts Center",
       "kidFriendly": false
     },
@@ -806,7 +806,8 @@
       "category": "community",
       "cost": "paid",
       "description": "",
-      "url": "https://www.mountainwinery.com/events/detail?event_id=1683714",
+      "attendanceNote": "Children ages 3 and up need a ticket. Children under 3 enter without one.",
+      "url": "https://www.axs.com/events/1683714/puppies-pinot-santa-paws-edition-tickets?skin=mountainwinery",
       "source": "Mountain Winery",
       "kidFriendly": true
     },
@@ -1328,7 +1329,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-06",
-        "checkedAt": "2026-12-04T00:33:15.817Z"
+        "checkedAt": "2026-12-04T05:13:45.754Z"
       }
     },
     {
@@ -1351,7 +1352,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-08",
-        "checkedAt": "2026-12-04T00:33:15.820Z"
+        "checkedAt": "2026-12-04T05:13:45.758Z"
       }
     },
     {
@@ -1374,7 +1375,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-15",
-        "checkedAt": "2026-12-04T00:33:15.820Z"
+        "checkedAt": "2026-12-04T05:13:45.758Z"
       }
     },
     {
@@ -1397,7 +1398,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-08",
-        "checkedAt": "2026-12-04T00:33:15.822Z"
+        "checkedAt": "2026-12-04T05:13:45.760Z"
       }
     },
     {
@@ -1420,7 +1421,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-04T00:33:15.825Z"
+        "checkedAt": "2026-12-04T05:13:45.762Z"
       }
     },
     {
@@ -1443,7 +1444,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-04T00:33:15.826Z"
+        "checkedAt": "2026-12-04T05:13:45.762Z"
       }
     },
     {
@@ -1466,7 +1467,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-13",
-        "checkedAt": "2026-12-04T00:33:15.826Z"
+        "checkedAt": "2026-12-04T05:13:45.763Z"
       }
     },
     {
@@ -1489,7 +1490,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-14",
-        "checkedAt": "2026-12-04T00:33:15.826Z"
+        "checkedAt": "2026-12-04T05:13:45.763Z"
       }
     },
     {
@@ -2160,7 +2161,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
       "url": "https://www.operasj.org/event/doctor-atomic",
       "source": "Opera San José",
       "kidFriendly": false
@@ -3393,7 +3394,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost",
         "date": "2026-12-05",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-04T00:33:41.190Z"
+        "checkedAt": "2026-12-04T05:14:08.629Z"
       }
     },
     {
@@ -3434,7 +3435,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-26",
         "date": "2026-12-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-04T00:33:41.190Z"
+        "checkedAt": "2026-12-04T05:14:08.630Z"
       }
     },
     {
@@ -3458,7 +3459,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-1",
         "date": "2026-12-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-04T00:33:41.190Z"
+        "checkedAt": "2026-12-04T05:14:08.630Z"
       }
     },
     {
@@ -3482,7 +3483,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-27",
         "date": "2026-12-11",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-04T00:33:41.190Z"
+        "checkedAt": "2026-12-04T05:14:08.630Z"
       }
     },
     {
@@ -3506,7 +3507,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-28",
         "date": "2026-12-14",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-04T00:33:41.193Z"
+        "checkedAt": "2026-12-04T05:14:08.633Z"
       }
     },
     {
@@ -3530,7 +3531,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/wang-leehom",
         "date": "2026-12-19",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-04T00:33:41.194Z"
+        "checkedAt": "2026-12-04T05:14:08.633Z"
       }
     },
     {
@@ -3554,7 +3555,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-29",
         "date": "2026-12-26",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-04T00:33:41.194Z"
+        "checkedAt": "2026-12-04T05:14:08.633Z"
       }
     },
     {
@@ -3578,7 +3579,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
         "date": "2026-12-27",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-04T00:33:41.194Z"
+        "checkedAt": "2026-12-04T05:14:08.633Z"
       }
     },
     {
@@ -3602,7 +3603,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-04T00:33:41.194Z"
+        "checkedAt": "2026-12-04T05:14:08.633Z"
       }
     },
     {
@@ -3626,7 +3627,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-04T00:33:41.194Z"
+        "checkedAt": "2026-12-04T05:14:08.633Z"
       }
     },
     {
@@ -3650,7 +3651,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-04T00:33:41.194Z"
+        "checkedAt": "2026-12-04T05:14:08.633Z"
       }
     },
     {
@@ -3674,7 +3675,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-03",
         "time": "4:30 PM",
-        "checkedAt": "2026-12-04T00:33:25.584Z"
+        "checkedAt": "2026-12-04T05:13:54.278Z"
       }
     },
     {
@@ -3979,29 +3980,6 @@
       "cost": "paid",
       "description": "",
       "url": "https://www.thetech.org/visit/daily-schedule/",
-      "source": "The Tech Interactive",
-      "kidFriendly": true,
-      "occurrenceEvidence": {
-        "kind": "first-party-occurrence-page",
-        "sourceUrl": "https://www.thetech.org/explore/upcoming-events/",
-        "date": "2026-12-06",
-        "time": "10:00 AM"
-      }
-    },
-    {
-      "id": "bbd181e81508",
-      "title": "Mini Member Holiday Party",
-      "date": "2026-12-06",
-      "displayDate": "Sun, Dec 6",
-      "time": "10:00AM",
-      "endTime": null,
-      "venue": "The Tech Interactive",
-      "address": "201 S Market St, San Jose, CA 95113",
-      "city": "san-jose",
-      "category": "community",
-      "cost": "paid",
-      "description": "Get excited for a mini-party of awesome crafts and tasty snacks… because we’re excited to treat you! The Mini Member Holiday Party will feature a members-only Cookie Cutters workshop in an exclusive Members’ Lounge, plus snacks, drinks, and surprise bonus activities… all in a winter wonderland of refreshments and relaxation. See you there!",
-      "url": "https://tickets.thetech.org/events/01a183c5-8cb3-f7bb-f423-48c4449a9667?tg=01a183c5-8cba-f7f0-cf6e-3b66897ee577",
       "source": "The Tech Interactive",
       "kidFriendly": true,
       "occurrenceEvidence": {
