@@ -138,10 +138,10 @@ test("MACLA's repeated Threads of Identity dates describe one gallery run", asyn
   assert.equal(hours.tue, undefined);
   assert.equal(hours.wed, "12:00 PM-5:00 PM");
 
-  t.mock.timers.setTime(new Date("2027-03-06T20:00:00Z"));
+  t.mock.timers.setTime(new Date("2027-03-06T20:00:00Z").getTime());
   const [lastDay] = await fetchMaclaEvents();
   assert.equal(lastDay.id, exhibit.id);
   assert.equal(lastDay.date, "2027-03-06");
-  t.mock.timers.setTime(new Date("2027-03-07T20:00:00Z"));
+  t.mock.timers.setTime(new Date("2027-03-07T20:00:00Z").getTime());
   assert.deepEqual(await fetchMaclaEvents(), []);
 });
