@@ -150,6 +150,25 @@ async function collectMarket(today, { market = santanaRow, status = 200, html = 
   return { events, requests, alerts };
 }
 
+test("both calendars skip Saratoga's December 26 closure and retain the neighboring Saturdays", async () => {
+  const market = FARMERS_MARKETS.find(({ title }) => title === "Saratoga Farmers Market");
+  assert.ok(market);
+  const { events, alerts } = await collectMarket("2026-12-19", {
+    market,
+    html: "Saratoga Farmers’ Market, Every Saturday, 9:00 AM–1:00 PM",
+  });
+  assert.deepEqual(alerts, []);
+  for (const [date, open] of [
+    ["2026-12-19", true],
+    ["2026-12-26", false],
+    ["2027-01-02", true],
+  ]) {
+    const foodMarkets = farmersMarketsForWeek(date).find((day) => day.date === date)?.markets ?? [];
+    assert.equal(foodMarkets.some(({ id }) => id === "saratoga-village-market"), open, date);
+    assert.equal(events.some((event) => event.date === date), open, date);
+  }
+});
+
 test("expired Santana Row season neither verifies nor alerts, including the following year", async () => {
   for (const today of ["2026-10-01", "2027-07-28"]) {
     const result = await collectMarket(today, { status: 500 });

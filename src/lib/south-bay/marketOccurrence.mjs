@@ -11,6 +11,10 @@ export const MOUNTAIN_VIEW_MARKET_RELOCATIONS = {
   "2026-12-13": HOPE_STREET_LOTS,
 };
 
+// The operator closes on December 26, 2026 and reopens January 2, 2027.
+// https://www.cafarmersmkts.com/events/saratoga-closed-2026
+export const SARATOGA_MARKET_EXCLUDED_DATES = ["2026-12-26"];
+
 function decodeHtml(value) {
   return String(value || "")
     .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))

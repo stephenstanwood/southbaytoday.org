@@ -135,6 +135,7 @@ import { hasUnconfirmedStartTime, isEventExplicitlyInactive, isEventPublishable,
 import {
   marketOccurrenceEvidence,
   MOUNTAIN_VIEW_MARKET_RELOCATIONS,
+  SARATOGA_MARKET_EXCLUDED_DATES,
   verifyMarketScheduleSource,
 } from "../src/lib/south-bay/marketOccurrence.mjs";
 import { findMontalvoPerformanceUrl, parseMontalvoOccurrencePage } from "../src/lib/south-bay/montalvoOccurrence.mjs";
@@ -8637,6 +8638,7 @@ const FARMERS_MARKETS = [
     // Use CAFMA's Lot 3 directions for the published map destination.
     venue: "West Valley College, Lot 3", address: "Fruitvale Ave & Career Way, Saratoga", city: "saratoga",
     url: "https://www.cafarmersmkts.com/saratoga-farmers-market", season: [1, 12],
+    excludedDates: SARATOGA_MARKET_EXCLUDED_DATES,
     evidencePatterns: [/Saratoga Farmers[’']? Market/i, /Every Saturday/i, /9(?::00)?\s*(?:am|a\.m\.)\s*(?:to|[-–])\s*1(?::00)?\s*(?:pm|p\.m\.)/i],
   },
   {

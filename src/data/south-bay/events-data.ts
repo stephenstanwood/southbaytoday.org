@@ -6,7 +6,10 @@
 // ---------------------------------------------------------------------------
 
 import type { City } from "../../lib/south-bay/types";
-import { MOUNTAIN_VIEW_MARKET_RELOCATIONS } from "../../lib/south-bay/marketOccurrence.mjs";
+import {
+  MOUNTAIN_VIEW_MARKET_RELOCATIONS,
+  SARATOGA_MARKET_EXCLUDED_DATES,
+} from "../../lib/south-bay/marketOccurrence.mjs";
 
 export type EventCategory =
   | "market"
@@ -206,6 +209,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
   {
     id: "saratoga-village-market",
     title: "Saratoga Farmers Market",
+    excludedDates: SARATOGA_MARKET_EXCLUDED_DATES,
     city: "saratoga",
     venue: "West Valley College, Lot 3",
     address: "Fruitvale Ave & Career Way, Saratoga",
