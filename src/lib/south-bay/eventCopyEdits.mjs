@@ -4717,6 +4717,14 @@ const EDITS = {
         "At the Carriage House on Thursday evening, watch Irish-born comedian David Nihill mix observational storytelling with riffs on books he's read.",
       ],
       [
+        "Watch Irish-born comedian David Nihill mix observational storytelling with books he's read in his Taking Tangents Tour show.",
+        "On his Taking Tangents Tour, Irish-born comedian David Nihill mixes observational storytelling with riffs on books he's read.",
+      ],
+      [
+        "Hear the Silicon Valley Youth Harp Ensemble play seasonal songs at the museum, included with Museum admission.",
+        "Hear the Silicon Valley Youth Harp Ensemble play seasonal songs at the museum. The concert is included with admission.",
+      ],
+      [
         "Hear the Saint Michael Trio talk through and perform Beethoven's Archduke Trio in an informance that explains why his music matters.",
         "Hear the Saint Michael Trio perform Beethoven's Archduke Trio and explain why his music matters.",
       ],
@@ -4961,6 +4969,14 @@ const EDITS = {
       [
         "Comedy show by Irish-born David Nihill that mixes observational storytelling with books he's read. Part of the 2026-27 Carriage House Performing Arts Series.",
         "Irish-born comedian David Nihill mixes observational storytelling with riffs on books he's read. The show is part of the 2026-27 Carriage House Performing Arts Series.",
+      ],
+      [
+        "Opening of NUMU's annual juried Santa Clara County high school art exhibition, themed 'What We Carry.'",
+        "NUMU opens 'What We Carry,' its annual juried exhibition of art by Santa Clara County high school students.",
+      ],
+      [
+        "The Silicon Valley Youth Harp Ensemble plays songs of the season. Free with Museum admission.",
+        "The Silicon Valley Youth Harp Ensemble plays songs of the season. The concert is included with museum admission.",
       ],
       [
         "The Saint Michael Trio's talk-and-performance \"informance\" on Beethoven, built around his Archduke Trio.",
@@ -5217,6 +5233,14 @@ const EDITS = {
         "San José State Special Collections & Archives presents the first major exhibit of rare art prints from the Humanities Art Collection.",
       ],
       [
+        "Join us as we celebrate Beethoven's 256th Birthday! Enjoy an open house filled with music, birthday cake, and the timeless spirit of Beethoven himself.",
+        "Celebrate Beethoven's 256th birthday at an open house with music and birthday cake.",
+      ],
+      [
+        "Celebrate the Holiday Season with the final SJSU Choirs Concert of the year.",
+        "Celebrate the holiday season at the SJSU Choirs' final concert of the year.",
+      ],
+      [
         "Join the Spartan Marching Band for their end-of-the-year concert on the field at CEFCU Stadium! The Spartan Marching Band is under the direction of Dr. Grant Knox.",
         "The Spartan Marching Band gives its year-end concert on the field at CEFCU Stadium under the direction of Dr. Grant Knox.",
       ],
@@ -5259,6 +5283,14 @@ const EDITS = {
       [
         "Walk through an exhibit tracing Silicon Valley LGBTQ+ publications from 1950 to today in the Special Collections reading room.",
         "Visit the Special Collections reading room for an exhibit tracing Silicon Valley's LGBTQ+ publications from 1950 to today.",
+      ],
+      [
+        "See rare art prints spanning 500 years in the first major exhibit drawn from The Humanities Art Collection at SJSU Special Collections.",
+        "See rare art prints spanning 500 years in the first major exhibit drawn from the Humanities Art Collection at SJSU Special Collections.",
+      ],
+      [
+        "Tour the Beethoven Center open house, listen to live music, and have a slice of birthday cake for his 256th birthday.",
+        "Tour the Beethoven Center, listen to live music, and have a slice of cake at the open house celebrating Beethoven's 256th birthday.",
       ],
       [
         "See Halabi's personal artworks on Holocaust remembrance, loss, and resilience in the DiNapoli Gallery on the second floor of King Library.",
