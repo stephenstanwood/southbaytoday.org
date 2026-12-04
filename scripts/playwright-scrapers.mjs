@@ -1917,30 +1917,39 @@ export async function scrapeCupertinoOpenCities(page, { today = TODAY } = {}) {
     }
   };
 
-  const firstPage = await page.evaluate(cupertinoDirectoryPage) ?? await waitForPage([]);
-  let listing = firstPage;
+  let listing = await page.evaluate(cupertinoDirectoryPage) ?? await waitForPage([]);
   let listed = 0;
+  let total = null;
+  let pagerTimeout;
   for (let pageNo = 1; pageNo <= 4; pageNo++) {
+    total = listing.total ?? total;
     listed += listing.links.length;
     for (const link of listing.links) {
       if (seenLinks.has(link.href)) continue;
       seenLinks.add(link.href);
       links.push(link);
     }
+    if (pageNo === 4) break;
+
+    // OpenCities can render the new cards before it adds the pager links.
+    // If the count shows there are more cards, let click wait for the link.
+    const expectsMoreCards = total !== null && listed < total;
     const next = page.locator(`a[href$="#page-${pageNo + 1}"]`).first();
-    if ((await next.count()) === 0) {
-      const total = listing.total ?? firstPage.total;
-      if (total !== null && listed !== total) {
-        throw new Error(`Cupertino directory returned ${listed} of ${total} listed results`);
-      }
+    if (!expectsMoreCards && (await next.count()) === 0) break;
+    try {
+      await next.click({ timeout: 10_000 });
+    } catch (error) {
+      if (!expectsMoreCards || error.name !== "TimeoutError") throw error;
+      pagerTimeout = error;
       break;
     }
-    if (pageNo === 4) break;
-    await next.click({ timeout: 10_000 });
     // OpenCities keeps the previous results mounted while paging. A timeout
     // here lets the caller retain older verified rows instead of marking a
     // truncated collection healthy.
     listing = await waitForPage(listing.links.map(link => link.href));
+  }
+  if (total !== null && listed !== total) {
+    throw new Error(`Cupertino directory returned ${listed} of ${total} listed results`, { cause: pagerTimeout });
   }
 
   const raw = [];
