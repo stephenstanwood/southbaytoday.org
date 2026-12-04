@@ -4,6 +4,24 @@
 
 export const EVENT_EDITORIAL_SUPPRESSIONS = Object.freeze([
   Object.freeze({
+    date: "2026-12-04",
+    title: /^First Fridays at IDA \(Social\)$/i,
+    venue: /^Harmony House$/i,
+    matches: event => event.source === "Stanford Events" && event.time === "5:00 PM"
+      && event.url === "https://events.stanford.edu/event/first-fridays-at-ida-social",
+    reason: "Stanford's Institute for Diversity in the Arts lists the same December gathering as Heart & Hearth, with the program and signup link.",
+    source: "https://events.stanford.edu/event/f1rst-friday-3",
+  }),
+  Object.freeze({
+    date: "2027-04-22",
+    title: /^Spring Tour Preview Party$/i,
+    venue: /^Gamble Garden$/i,
+    matches: event => event.source === "Gamble Garden"
+      && event.url === "https://www.gamblegarden.org/event/spring-tour-preview-party/",
+    reason: "Gamble Garden sends invitations to tour underwriters, sponsors and qualifying donors.",
+    source: "https://www.gamblegarden.org/event/spring-tour-preview-party/",
+  }),
+  Object.freeze({
     date: "2026-12-06",
     title: /^Loose Florals in Watercolor Workshop$/i,
     venue: /^Pacific Art League(?:,|$)/i,

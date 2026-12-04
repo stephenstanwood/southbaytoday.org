@@ -62,6 +62,19 @@ test("Gamble preserves explicit free public admission from the event detail", as
   assert.equal(events[0].registration, undefined);
 });
 
+test("Gamble does not attach the final day's closing time to a multi-day tour's first day", async (t) => {
+  const { events } = await scrape(t, { rows: [{
+    ...row,
+    title: "Spring Tour",
+    start_date: "2027-04-23 10:00:00",
+    end_date: "2027-04-24 16:00:00",
+    description: "<p>The public Spring Tour runs April 23–24, 2027.</p>",
+  }] });
+  assert.equal(events[0].date, "2027-04-23");
+  assert.equal(events[0].time, "10:00 AM");
+  assert.equal(events[0].endTime, null);
+});
+
 test("a Gamble detail that redirects home does not suppress other events", async (t) => {
   t.mock.timers.enable({ apis: ["Date"], now: new Date("2026-11-17T23:00:00Z") });
   t.mock.method(globalThis, "fetch", async (input) => {

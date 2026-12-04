@@ -7891,6 +7891,8 @@ async function fetchMaclaEvents() {
     const xml = await fetchText("https://maclaarte.org/events/feed/");
     const items = parseRssItems(xml);
     const now = new Date();
+    const today = isoDate(now);
+    let listedThreads = false;
     const events = items
       .map((item) => {
         // mec:startDate / mec:endDate are date-only calendar dates ("2026-09-04").
@@ -7904,6 +7906,38 @@ async function fetchMaclaEvents() {
         // body already in this feed. Gallery admission does not establish a
         // concert's price. Unknown admission stays null, never assumed free.
         const fullText = stripHtml(item.content || item.description || "");
+        // MEC repeats the same exhibition on consecutive days, including
+        // Monday and Tuesday when the gallery is closed. The exhibition body
+        // gives the run and MACLA's gallery hours govern visiting.
+        // https://maclaarte.org/events/threadsofidentity2026/
+        if (item.link === "https://maclaarte.org/events/threadsofidentity2026/"
+            && /^December 4, 2026\s*[–—-]\s*March 6, 2027\b/i.test(fullText)) {
+          const startDate = "2026-12-04";
+          const endDate = "2027-03-06";
+          if (listedThreads || today > endDate) return null;
+          listedThreads = true;
+          const date = today < startDate ? startDate : today;
+          return {
+            id: h("macla", item.link, startDate),
+            title: item.title,
+            date,
+            displayDate: displayDate(parseDatePT(date)),
+            startDate,
+            endDate,
+            time: null,
+            endTime: null,
+            ongoing: true,
+            venue: "MACLA Gallery",
+            address: "510 S 1st St, San Jose, CA 95113",
+            city: "san-jose",
+            category: "arts",
+            cost: "free",
+            description: "A group exhibition of textile works by five California artists exploring history, migration and activism.",
+            url: item.link,
+            source: "MACLA",
+            kidFriendly: false,
+          };
+        }
         const generalAdmission = fullText.match(/\$(\d+(?:\.\d{1,2})?)\s+General Admission\b/i);
         const admissionPrice = generalAdmission ? Number(generalAdmission[1]) : null;
         const cost = admissionPrice !== null
@@ -10878,7 +10912,8 @@ async function fetchGambleGardenEvents({ wait = (ms) => new Promise((resolve) =>
           date,
           displayDate: displayDate(start),
           time: ev.all_day ? null : displayTime(start),
-          endTime: end && end.getTime() !== start.getTime() ? displayTime(end) : null,
+          // A multi-day entry's closing clock belongs to its last day.
+          endTime: end && isoDate(end) === date && end > start ? displayTime(end) : null,
           venue,
           address,
           city: "palo-alto",

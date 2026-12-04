@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { fetchMaclaEvents } from "../generate-events.mjs";
+import { applyVerifiedEventFacts, verifiedExhibitSchedule } from "../../src/lib/south-bay/eventSourceFacts.mjs";
 
 // MACLA's October 19 feed carries a short description and a complete
 // content:encoded body. MEC's start clock can be doors, not show time.
@@ -104,5 +105,43 @@ test("MACLA keeps an exhibition through its source closing clock on the final da
   assert.equal(event.time, null);
   assert.equal(event.endTime, null);
   t.mock.timers.setTime(new Date("2026-11-08T17:01:00-08:00").getTime());
+  assert.deepEqual(await fetchMaclaEvents(), []);
+});
+
+test("MACLA's repeated Threads of Identity dates describe one gallery run", async (t) => {
+  const url = "https://maclaarte.org/events/threadsofidentity2026/";
+  const items = ["2026-12-04", "2026-12-07", "2026-12-08"].map(date => `
+    <item>
+      <title>Threads of Identity</title><link>${url}</link>
+      <content:encoded><![CDATA[<p>December 4, 2026 – March 6, 2027</p>
+        <p>This group exhibition features California-based artists.</p>]]></content:encoded>
+      <mec:startDate>${date}</mec:startDate><mec:startHour>12:00 pm</mec:startHour>
+      <mec:endDate>${date}</mec:endDate><mec:endHour>5:00 pm</mec:endHour>
+    </item>`);
+  const xml = `<rss><channel>${items.join("")}</channel></rss>`;
+  t.mock.timers.enable({ apis: ["Date"], now: new Date("2026-12-03T20:00:00Z") });
+  t.mock.method(globalThis, "fetch", async () => new Response(xml));
+
+  const events = await fetchMaclaEvents();
+  assert.equal(events.length, 1);
+  const exhibit = applyVerifiedEventFacts(events[0]);
+  assert.equal(exhibit.date, "2026-12-04");
+  assert.equal(exhibit.startDate, "2026-12-04");
+  assert.equal(exhibit.endDate, "2027-03-06");
+  assert.equal(exhibit.ongoing, true);
+  assert.equal(exhibit.time, null);
+  assert.equal(exhibit.endTime, null);
+  assert.equal(exhibit.cost, "free");
+  assert.match(exhibit.attendanceNote, /Wednesday through Sunday, noon to 5 PM/);
+  const { hours } = verifiedExhibitSchedule(exhibit);
+  assert.equal(hours.mon, undefined);
+  assert.equal(hours.tue, undefined);
+  assert.equal(hours.wed, "12:00 PM-5:00 PM");
+
+  t.mock.timers.setTime(new Date("2027-03-06T20:00:00Z"));
+  const [lastDay] = await fetchMaclaEvents();
+  assert.equal(lastDay.id, exhibit.id);
+  assert.equal(lastDay.date, "2027-03-06");
+  t.mock.timers.setTime(new Date("2027-03-07T20:00:00Z"));
   assert.deepEqual(await fetchMaclaEvents(), []);
 });

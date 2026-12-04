@@ -18,6 +18,40 @@ import { isEventPublishable } from "./eventOccurrence.mjs";
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("dated attendance corrections keep public listings and remove their ineligible copies", () => {
+  const firstFriday = {
+    date: "2026-12-04", time: "5:00 PM", venue: "Harmony House", source: "Stanford Events",
+    title: "First Fridays at IDA (Social)", url: "https://events.stanford.edu/event/first-fridays-at-ida-social",
+  };
+  assert.equal(isEventPublishable(firstFriday), false);
+  assert.equal(isEventPublishable({ ...firstFriday, date: "2027-02-05" }), true);
+  assert.equal(isEventPublishable({
+    ...firstFriday, title: "F1RST FR(IDA)Y: heart & hearth", url: "https://events.stanford.edu/event/f1rst-friday-3",
+  }), true);
+
+  const preview = {
+    date: "2027-04-22", venue: "Gamble Garden", source: "Gamble Garden", title: "Spring Tour Preview Party",
+    url: "https://www.gamblegarden.org/event/spring-tour-preview-party/",
+  };
+  assert.equal(isEventPublishable(preview), false);
+  const tour = applyVerifiedEventFacts({
+    ...preview, date: "2027-04-23", title: "Spring Tour", endTime: "4:00 PM",
+    url: "https://www.gamblegarden.org/event/springtoursaturday/",
+  });
+  assert.equal(isEventPublishable(tour), true);
+  assert.equal(tour.endTime, null);
+  assert.match(tour.attendanceNote, /4 PM closing Saturday/);
+
+  const bookClub = applyVerifiedEventFacts({
+    date: "2026-12-13", time: "11:00 AM", source: "City Newsletter", city: "los-gatos",
+    title: "Nature Book Club: Raising Hare", url: "https://www.losgatosca.gov/2828/Los-Gatos-Public-Library",
+  });
+  assert.equal(bookClub.endTime, "12:00 PM");
+  assert.equal(bookClub.url, "https://losgatosca.libcal.com/event/18082692");
+  assert.match(bookClub.attendanceNote, /Conference Room/);
+  assert.deepEqual(applyVerifiedEventFacts(bookClub), bookClub);
+});
+
 test("dated source corrections retain public admission and venue facts on refresh", () => {
   const screening = {
     date: "2026-12-03", url: "https://events.stanford.edu/event/film-screening-of-ulya",

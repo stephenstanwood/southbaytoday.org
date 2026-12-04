@@ -179,6 +179,36 @@ function gambleGardenAdmissionFacts(event, cost, costNote) {
 // Only the first matching correction applies. Extend an existing occurrence's
 // rule when revisiting it so newer metadata cannot mask its earlier copy repair.
 const CORRECTIONS = [
+  {
+    date: "2026-12-13",
+    url: "https://losgatosca.libcal.com/event/18082692",
+    matches: event => event.source === "City Newsletter" && event.city === "los-gatos"
+      && event.title === "Nature Book Club: Raising Hare"
+      && event.url === "https://www.losgatosca.gov/2828/Los-Gatos-Public-Library",
+    facts: {
+      url: "https://losgatosca.libcal.com/event/18082692",
+      address: "100 Villa Ave., Los Gatos, CA 95030",
+      endTime: "12:00 PM",
+    },
+    appendAttendanceNote: "The in-person discussion meets in the Conference Room.",
+  },
+  {
+    date: "2026-12-04",
+    url: "https://events.stanford.edu/event/overt-listening-2026-a-screening-and-conversation-with-tiffany-sia",
+    appendAttendanceNote: "The screening is in Oshman Hall in the McMurtry Building.",
+  },
+  {
+    date: "2026-12-04",
+    url: "https://events.stanford.edu/event/special-december-first-friday-celebrating-2lt-tasheena-thompson",
+    facts: { cost: "free" },
+    appendAttendanceNote: "Stanford links to an RSVP form on the event page.",
+  },
+  {
+    date: "2027-04-23",
+    url: "https://www.gamblegarden.org/event/springtoursaturday/",
+    facts: { endTime: null },
+    appendAttendanceNote: "The tour runs April 23–24. Gamble Garden lists a 10 AM opening Friday and a 4 PM closing Saturday.",
+  },
   // Discovery returned 3 PM for this ticket ID. Both the arena and the
   // public ticket listing give 7 PM. Let any other feed time pass through.
   // https://www.techcuarena.com/events/detail/norcal-rumble-vs-dallas-pulse
@@ -9821,6 +9851,13 @@ const ALMADEN_SHORT_HOURS = "2:00 PM-6:00 PM";
 
 /** @type {Map<string, {from: string, through: string, hours: Record<string, string>, note: string}>} */
 const VERIFIED_EXHIBIT_SCHEDULES = new Map([
+  // https://maclaarte.org/events/threadsofidentity2026/
+  ["https://maclaarte.org/events/threadsofidentity2026/", {
+    from: "2026-12-04",
+    through: "2027-03-06",
+    hours: Object.fromEntries(["wed", "thu", "fri", "sat", "sun"].map(day => [day, "12:00 PM-5:00 PM"])),
+    note: "On view through March 6. Regular gallery hours are Wednesday through Sunday, noon to 5 PM.",
+  }],
   // https://art.stanford.edu/events/touch-me-not-12th-annual-undergraduate-juried-exhibition
   ["https://events.stanford.edu/event/touch-me-not-12th-annual-undergraduate-juried-exhibition", {
     from: "2026-11-30",
