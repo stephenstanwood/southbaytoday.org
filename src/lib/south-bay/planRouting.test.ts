@@ -2,6 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { generateDayPlan, pickPillarPairsWithClaude } from "../../pages/api/plan-day";
 import { dayPlanPairingIssues } from "./dayPlanPairs";
+import { eventDayPlanModes } from "./eventDayPlanEligibility";
+import { todayPT } from "./useTodayPT";
 
 test("public planner always requests Sonnet 5.5; identical input makes one paid call", async t => {
   const original = globalThis.fetch, oldKey = process.env.ANTHROPIC_API_KEY;
@@ -107,4 +109,54 @@ test("an outdoor place needs an opening window for the evening slot", async () =
       undefined, "2026-11-22", undefined, "sun", editorial);
     assert.equal(cards.find(card => card.bucket === "evening")?.id, expectedId);
   }
+});
+
+test("the Events button is withheld for incompatible attendance, audience, and hours", () => {
+  const event = {
+    id: "public-concert", date: "2026-12-12", title: "Community Concert", venue: "Community Hall",
+    city: "campbell", time: "4:00 PM", kidFriendly: true,
+  };
+  assert.deepEqual(eventDayPlanModes(event), { adults: true, kids: true });
+  assert.equal(eventDayPlanModes({ ...event, virtual: true } as typeof event), undefined);
+  assert.equal(eventDayPlanModes({ ...event, title: "Toddler Storytime" }), undefined);
+  assert.equal(eventDayPlanModes({ ...event, registration: "required" } as typeof event), undefined);
+  assert.deepEqual(eventDayPlanModes({ ...event, audienceAge: "adult" }), { adults: true, kids: false });
+  assert.deepEqual(eventDayPlanModes({ ...event, time: "8:00 PM" }), { adults: true, kids: false });
+});
+
+test("the event-specific entry point returns a nonretryable response for a filtered anchor", async (t) => {
+  const original = globalThis.fetch;
+  let requests = 0;
+  globalThis.fetch = (async () => {
+    requests++;
+    throw Error("Unexpected upstream request");
+  }) as typeof fetch;
+  t.after(() => { globalThis.fetch = original; });
+  const response = await generateDayPlan({
+    city: "san-jose", kids: false, scope: "regional", planDate: todayPT(), requiredEventId: "unavailable-test-anchor",
+  });
+  assert.equal(response.status, 422);
+  assert.match((await response.json()).error, /event is unavailable/);
+  assert.equal(requests, 0);
+});
+
+test("the required event stays in its meal pair and cannot anchor without a nearby meal", async () => {
+  const base = { city: "campbell", address: "1 Main St", lat: 37.3, lng: -121.9,
+    locationPrecision: "exact" as const, kidFriendly: true, score: 60 };
+  const activities = ["10:00 AM", "2:00 PM", "6:00 PM"].map((eventTime, index) => ({
+    ...base, id: `event:activity-${index}`, name: `Activity ${index}`, source: "event" as const, category: "arts", eventTime,
+  }));
+  const meals = ["Olive Cafe", "Maple Cafe", "Willow Cafe"].map((name) => ({
+    ...base, id: `place:${name}`, name, source: "place" as const, category: "food", primaryType: "restaurant",
+    types: ["cafe", "restaurant"], hours: { sun: "08:00-22:00" },
+  }));
+  const [morning, afternoon, required] = activities;
+  const select = (candidate: typeof required) => pickPillarPairsWithClaude(
+    [morning, afternoon, ...meals], [{ candidate, bucket: null }], null,
+    "campbell", "regional", false, undefined, "2026-11-22", undefined, "sun", "ranked", required.id,
+  );
+  const { cards } = await select(required);
+  assert.equal(cards.find((card) => card.bucket === "evening")?.id, required.id);
+  assert.deepEqual(dayPlanPairingIssues(cards), []);
+  await assert.rejects(select({ ...required, lat: 36.7 }), /No eligible dinner option/);
 });
