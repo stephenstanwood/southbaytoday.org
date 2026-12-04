@@ -18,7 +18,6 @@ import {
   ARCHAEOLOGY_STUDENT_SHOWCASE,
   isVirtualEvent,
   registrationLabel,
-  requiresAttendanceConfirmation,
 } from "../../../lib/south-bay/eventFilters.mjs";
 import { cleanDisplayCopy, cleanDisplayName } from "../../../lib/south-bay/displayText.mjs";
 import { eventPhotoSources, stockPhotoByUrl } from "../../../lib/south-bay/eventStockPhotos.mjs";
@@ -87,6 +86,7 @@ export interface UpcomingEvent {
   description: string;
   url: string;
   eventPageUrl?: string | null;
+  dayPlanModes?: { adults: boolean; kids: boolean };
   source: string;
   kidFriendly: boolean;
   ongoing?: boolean;
@@ -562,7 +562,8 @@ function UpcomingEventCard({
         )}
 
         <div className="sb-event-card-actions">
-          {event.id && event.date >= todayIso && event.city && !requiresAttendanceConfirmation(event) && (
+          {event.dayPlanModes?.[kids ? "kids" : "adults"] && event.date >= todayIso
+            && (event.date !== todayIso || hasNotStarted(event.time, nowMins)) && (
             <MakeItADayButton key={String(kids)} eventId={event.id} city={event.city} date={event.date} kids={kids} />
           )}
           <DirectionsButton event={event} />
@@ -697,13 +698,21 @@ function DirectionsButton({ event }: { event: UpcomingEvent }) {
 
 // ── "Make it a day" button ─────────────────────────────────────────────────
 
+type EventPlanState =
+  | { status: "idle" | "loading" | "retry" }
+  | { status: "ready"; path: string }
+  | { status: "unavailable"; message: string };
+
+function isPermanentPlanError(response: Response): boolean {
+  return response.status >= 400 && response.status < 500 && response.status !== 408 && response.status !== 429;
+}
+
 function MakeItADayButton({ eventId, city, date, kids }: { eventId: string; city: string; date: string; kids: boolean }) {
-  const [state, setState] = useState<"idle" | "loading" | "error">("idle");
-  const [planUrl, setPlanUrl] = useState<string | null>(null);
+  const [state, setState] = useState<EventPlanState>({ status: "idle" });
 
   const handleClick = async () => {
-    if (state === "loading" || planUrl) return;
-    setState("loading");
+    if (state.status !== "idle" && state.status !== "retry") return;
+    setState({ status: "loading" });
 
     try {
       const lockedId = `event:${eventId}`;
@@ -715,14 +724,23 @@ function MakeItADayButton({ eventId, city, date, kids }: { eventId: string; city
           scope: "regional",
           kids,
           lockedIds: [lockedId],
-          currentHour: 9,
+          requiredEventId: eventId,
           planDate: date,
         }),
       });
+      if (isPermanentPlanError(planRes)) {
+        const problem = planRes.status === 422 ? await planRes.json().catch(() => null) : null;
+        setState({
+          status: "unavailable",
+          message: typeof problem?.error === "string" ? problem.error : "This event is unavailable for a day plan.",
+        });
+        return;
+      }
       if (!planRes.ok) throw new Error("plan failed");
       const planData = await planRes.json();
       if (!Array.isArray(planData.cards) || !planData.cards.some((card: { id?: string }) => card.id === lockedId)) {
-        throw new Error("event missing from plan");
+        setState({ status: "unavailable", message: "This event is unavailable for a day plan." });
+        return;
       }
 
       const shareRes = await fetch("/api/share-plan", {
@@ -736,37 +754,44 @@ function MakeItADayButton({ eventId, city, date, kids }: { eventId: string; city
           planDate: date,
         }),
       });
+      if (isPermanentPlanError(shareRes)) {
+        setState({ status: "unavailable", message: "This day plan could not be saved." });
+        return;
+      }
       if (!shareRes.ok) throw new Error("share failed");
       const { url } = await shareRes.json();
       if (typeof url !== "string") throw new Error("plan URL missing");
       const path = new URL(url, window.location.origin).pathname;
       if (!/^\/plan\/[a-f0-9]{16}\/?$/.test(path)) throw new Error("invalid plan URL");
-      setPlanUrl(path);
-      setState("idle");
+      setState({ status: "ready", path });
     } catch {
-      setState("error");
+      setState({ status: "retry" });
     }
   };
 
+  const message = state.status === "ready" ? "Day plan ready."
+    : state.status === "retry" ? "Couldn’t build a plan for this event."
+    : state.status === "unavailable" ? state.message : "";
+
   return (
     <>
-      {planUrl ? (
-        <a className="sb-btn sb-btn--quiet sb-event-action sb-event-action--done" href={planUrl} target="_blank" rel="noopener">
+      {state.status === "ready" ? (
+        <a className="sb-btn sb-btn--quiet sb-event-action sb-event-action--done" href={state.path} target="_blank" rel="noopener">
           Open day plan
         </a>
-      ) : (
+      ) : state.status !== "unavailable" && (
         <button
           type="button"
           onClick={handleClick}
-          disabled={state === "loading"}
-          aria-busy={state === "loading" || undefined}
+          disabled={state.status === "loading"}
+          aria-busy={state.status === "loading" || undefined}
           className="sb-btn sb-btn--quiet sb-event-action"
         >
-          {state === "loading" ? "Building…" : state === "error" ? "Retry plan" : "Plan day"}
+          {state.status === "loading" ? "Building…" : state.status === "retry" ? "Retry plan" : "Plan day"}
         </button>
       )}
-      <span className={state === "error" ? "sb-event-plan-error" : "sb-events-visually-hidden"} role="status">
-        {planUrl ? "Day plan ready." : state === "error" ? "Couldn’t build a plan for this event." : ""}
+      <span className={state.status === "retry" || state.status === "unavailable" ? "sb-event-plan-error" : "sb-events-visually-hidden"} role="status">
+        {message}
       </span>
     </>
   );

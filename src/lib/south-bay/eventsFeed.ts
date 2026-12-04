@@ -8,6 +8,7 @@
 // windowDays cap is how the "near" feed stays small — clients that only show
 // the next week or two shouldn't pay for December's events on first paint.
 import upcomingData from "../../data/south-bay/upcoming-events.json";
+import { eventDayPlanModes } from "./eventDayPlanEligibility";
 import { isDatedEvent } from "./eventPagePool";
 import { eventPermalink, publishedEventListings } from "./eventPermalinks";
 import { addDaysIso } from "./timeHelpers";
@@ -26,7 +27,11 @@ export function buildEventsPayload(windowDays?: number, todayPt = todayPT()) {
     })
     .map((e) => {
       const { audienceAge: _audienceAge, ...trimmed } = e;
-      return { ...trimmed, eventPageUrl: eventPermalink(e, todayPt) };
+      return {
+        ...trimmed,
+        eventPageUrl: eventPermalink(e, todayPt),
+        dayPlanModes: e.date && e.date >= todayPt ? eventDayPlanModes(e) : undefined,
+      };
     });
 
   return {
