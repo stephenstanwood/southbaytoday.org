@@ -2488,6 +2488,35 @@ const EDITS = {
         /Teens Reach is the youth council for the San Jos[eé] Public Library for ages 13-18, providing a key way for young adults to build their leadership skills by developing and participating in library activities, as well as becoming library advisors and advocates\./g,
         "Teens Reach is the San José Public Library's youth council for ages 13–18. Members build leadership skills by organizing and taking part in library activities and serving as library advisors and advocates.",
       ],
+      [
+        /Por cita únicamente\. Por favor contactar a Marlene Sanchez por correo, marlene\.sanchez@sjlibrary\.org o tel[eé]fono, 408\.808\.3033 para agendar su cita\./g,
+        "Solo con cita. Para agendar una cita, comunícate con Marlene Sanchez por correo electrónico (marlene.sanchez@sjlibrary.org) o por teléfono (408.808.3033).",
+      ],
+      [
+        "Rose Garden's Teens Reach group meets monthly on the second Tuesday with socializing and fun at 4:00 pm. " +
+          "Our in-person meetup plans for this school year include: Teen Volunteer Opportunities; Election for Advisory Board; " +
+          "Community Youth Engagement; Games & Activities; Snacks; Guest Speakers. Bring a friend, and learn more about what to expect with volunteering this year.",
+        "Rose Garden's Teens Reach group meets at 4:00 PM on the second Tuesday of each month for activities and time to socialize. " +
+          "Plans for in-person meetings this school year include volunteer opportunities for teens, an advisory board election, " +
+          "community youth engagement, games and activities, snacks, and guest speakers. Bring a friend and learn what to expect from volunteering this year.",
+      ],
+      [
+        "Infant & Toddler Storytime invites babies and their caregivers to learn together by strengthening their relationship with each other " +
+          "through stories, songs, bounces, tickles, rhymes, books, and play.",
+        "Babies and their caregivers can learn and bond through stories, songs, bounces, tickles, rhymes, books, and play.",
+      ],
+      [
+        "Tuesdays, 1:30 PM - 3:00 PM: September: 1, 8, 15, 22, 29; October: 6, 13, 20; November: 10, 17; December: 1, 8, 15.",
+        "Classes meet on select Tuesdays from 1:30 PM to 3:00 PM, with dates in September (1, 8, 15, 22, 29), " +
+          "October (6, 13, 20), November (10, 17), and December (1, 8, 15).",
+      ],
+      [
+        "after school from 3:00 PM to 30 minutes before closing on weekdays from Monday, December 7 through Wednesday, " +
+          "December 16, except Tuesday, December 8. December 14-16 the space will open at 1 p.m. Light refreshments provided.",
+        "after school. The room will be open from 3:00 PM until 30 minutes before the library closes on weekdays from Monday, " +
+          "December 7, through Wednesday, December 16, except Tuesday, December 8. On December 14–16, the room will open at 1 PM. " +
+          "Light refreshments will be provided.",
+      ],
       ["children aged 2 to 5 years old", "children ages 2 to 5"],
       [
         "Sessions take place on the 1st and 3rd (& 5th, if applicable) Tuesdays.",
@@ -3480,6 +3509,10 @@ const EDITS = {
       SCCLD_ONLINE_REGISTRATION_EDIT,
     ],
     description: [
+      [
+        "This month, we will be discussing What Can We Know: A Novel, by Ian McEwan.",
+        "This month, the club will discuss 'What Can We Know: A Novel' by Ian McEwan.",
+      ],
       [
         "Saratoga Library in collaboration with SR Fine Arts invites you to an Indian Carnatic Music concert",
         "Saratoga Library, in collaboration with SR Fine Arts, invites you to an Indian Carnatic music concert",
@@ -4832,6 +4865,10 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "as part of the library's Online Author Talk series. It can be watched live on this date, or as a recording any time afterward.",
+        "as part of the library's Online Author Talk series. Watch the talk live on the scheduled date or view the recording any time afterward.",
+      ],
       [
         /Broadway San Jose presents the touring musical comedy Mrs\. Doubtfire, based on the film, ([A-Z][a-z]+ \d{1,2})[-–](\d{1,2}, \d{4})\./g,
         "From $1 to $2, Broadway San Jose presents Mrs. Doubtfire, a touring musical comedy based on the film.",
