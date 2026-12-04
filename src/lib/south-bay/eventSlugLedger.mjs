@@ -26,9 +26,9 @@
 // ---------------------------------------------------------------------------
 
 import { buildEventSlugs, slugifyTitle } from "./eventSlug.ts";
-import { eventPagePool } from "./eventPagePool.ts";
+import { eventPagePool, isDatedEvent } from "./eventPagePool.ts";
 import { applyVerifiedEventFacts } from "./eventSourceFacts.mjs";
-import { hasUnconfirmedStartTime, hasUnconfirmedOccurrenceDate, isEventExplicitlyInactive, isNonEventOffer, nonEventOfferNotice } from "./eventOccurrence.mjs";
+import { hasUnconfirmedStartTime, hasUnconfirmedOccurrenceDate, isEventExplicitlyInactive, isEventPublishable, isNonEventOffer, nonEventOfferNotice } from "./eventOccurrence.mjs";
 import { publicEventLinks } from "./unwrapTrackerUrl.mjs";
 
 export const RETAIN_DAYS = 90;
@@ -249,6 +249,19 @@ export function resolveRetired(ledger, upcomingEvents, archiveEvents, todayPt) {
     else {
       orphans.push({ slug: entry.slug, event: publicEventLinks(event), retiredAt: entry.retiredAt });
     }
+  }
+  // Older builds linked timed archive rows before applying today's
+  // publication checks. Keep those URLs on a notice if the ledger does
+  // not already resolve them.
+  const retiredPaths = new Set([...redirects.keys(), ...orphans.map(({ slug }) => slug)]);
+  const legacyPool = eventPagePool(upcomingEvents ?? [], archiveEvents ?? [], todayPt, { includeUnpublishable: true })
+    .filter(isDatedEvent);
+  for (const [slug, event] of buildEventSlugs(legacyPool)) {
+    if (event.date >= todayPt || live.has(slug) || retiredPaths.has(slug) || isEventPublishable(event)) continue;
+    const snapshot = snapshotEvent(event);
+    delete snapshot.time;
+    delete snapshot.endTime;
+    orphans.push({ slug, event: snapshot, retiredAt: null });
   }
   return { redirects, orphans };
 }
