@@ -6,58 +6,39 @@
 import CalendarShell from "../../layouts/CalendarShell.astro";
 import digestsJson from "../../data/south-bay/digests.json";
 import meetingsJson from "../../data/south-bay/upcoming-meetings.json";
-import { CITY_MAP } from "../../lib/south-bay/cities";
+import { CITY_MAP, getCityName } from "../../lib/south-bay/cities";
+import { COUNCIL_AGENDA_URLS, COUNCIL_CITIES, formatCouncilTime, type DigestData, type UpcomingCouncilMeeting } from "../../lib/south-bay/councilData";
 import {
   CIVIC_EVENT_IMAGE_URL,
   civicMeetingToSchema,
 } from "../../lib/south-bay/civicMeetingSchema";
 import type { City } from "../../lib/south-bay/types";
 
-interface Digest {
-  city: string;
-  cityName: string;
-  body: string;
-  meetingDate: string;
-  meetingDateIso: string;
-  title: string;
-  summary: string;
-  keyTopics?: string[];
-  schedule?: string | null;
-  sourceUrl?: string | null;
-}
-
-interface Meeting {
-  date?: string;
-  displayDate?: string;
-  bodyName?: string;
-  location?: string;
-  url?: string;
-  agendaItems?: { title: string }[];
-}
-
 export function getStaticPaths() {
-  const digests = digestsJson as Record<string, Digest>;
-  return Object.keys(digests).map((city) => ({
-    params: { city },
-    props: { digest: digests[city] },
+  const digests: Partial<Record<City, DigestData>> = digestsJson;
+  return COUNCIL_CITIES.map((cityId) => ({
+    params: { city: cityId },
+    props: { cityId, digest: digests[cityId] ?? null },
   }));
 }
 
 interface Props {
-  digest: Digest;
+  cityId: City;
+  digest: DigestData | null;
 }
 
-const { digest } = Astro.props;
-const cityId = digest.city;
-const cityName = digest.cityName;
+const { cityId, digest } = Astro.props;
+const cityName = getCityName(cityId);
+const councilName = cityId === "los-gatos" ? "Town Council" : "City Council";
 // A fresh snapshot can still contain yesterday's meeting after Pacific midnight.
 // Keep the next-meeting card, page title, and Event metadata on the same date gate.
 const buildDayPt = new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
-const candidateMeeting = ((meetingsJson as unknown as { meetings?: Record<string, Meeting> }).meetings ?? {})[cityId] ?? null;
-const meeting = candidateMeeting?.date && candidateMeeting.date >= buildDayPt ? candidateMeeting : null;
+const upcoming: Partial<Record<City, UpcomingCouncilMeeting>> = meetingsJson.meetings;
+const candidateMeeting = upcoming[cityId];
+const meeting = candidateMeeting && candidateMeeting.date >= buildDayPt ? candidateMeeting : null;
 
 const meetingDayLabel = meeting?.date
-  ? new Date(`${meeting.date}T12:00:00Z`).toLocaleDateString("en-US", {
+  ? new Date(meeting.date).toLocaleDateString("en-US", {
       timeZone: "UTC",
       weekday: "long",
       month: "long",
@@ -72,8 +53,8 @@ const meetingDayLabel = meeting?.date
 const hasConfirmedMeeting = Boolean(meeting && meetingDayLabel);
 
 const title = hasConfirmedMeeting
-  ? `${cityName} City Council — next meeting & summaries — South Bay Today`
-  : `${cityName} City Council — meeting summaries — South Bay Today`;
+  ? `${cityName} ${councilName} — next meeting & summaries — South Bay Today`
+  : `${cityName} ${councilName} — meeting summaries — South Bay Today`;
 
 // Trim to a word boundary rather than slicing mid-word, and use a real
 // ellipsis instead of implying the sentence just stops.
@@ -83,8 +64,10 @@ function truncateAtWord(text: string, maxLen: number): string {
   const lastSpace = cut.lastIndexOf(" ");
   return `${cut.slice(0, lastSpace > 0 ? lastSpace : maxLen)}…`;
 }
-const description = truncateAtWord(digest.summary, 155);
-const cityWebsite = CITY_MAP[cityId as City]?.website;
+const description = truncateAtWord(digest?.summary || `Council meeting dates, agendas, and public records for ${cityName}.`, 155);
+const meetingTime = formatCouncilTime(meeting?.startTime);
+const cityWebsite = CITY_MAP[cityId]?.website;
+const agendaArchive = COUNCIL_AGENDA_URLS[cityId];
 
 const schemas: Record<string, unknown>[] = [
   {
@@ -92,7 +75,7 @@ const schemas: Record<string, unknown>[] = [
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "South Bay Today", item: "https://southbaytoday.org" },
       { "@type": "ListItem", position: 2, name: "Local Government", item: "https://southbaytoday.org/gov" },
-      { "@type": "ListItem", position: 3, name: `${cityName} City Council`, item: `https://southbaytoday.org/gov/${cityId}` },
+      { "@type": "ListItem", position: 3, name: `${cityName} ${councilName}`, item: `https://southbaytoday.org/gov/${cityId}` },
     ],
   },
 ];
@@ -119,19 +102,24 @@ const agendaPreview = (meeting?.agendaItems ?? []).slice(0, 8);
     <span />
   </nav>
 
-  <h1>{cityName} City Council</h1>
+  <h1>{cityName} {councilName}</h1>
   <p class="cal-sub">
     Plain-English summaries of {cityName} council meetings, updated as agendas and
-    minutes post{digest.schedule ? ` · meets ${digest.schedule}` : ""} ·{" "}
+    minutes post{digest?.schedule ? ` · meets ${digest.schedule}` : ""} ·{" "}
     <a href={`/city/${cityId}`}>everything in {cityName} →</a>
+  </p>
+
+  <p class="gcity-ask-link">
+    <a class="sb-btn" href={`/gov?city=${cityId}#ask-the-records`}>Ask the Records about {cityName} →</a>
   </p>
 
   {meeting && meetingDayLabel ? (
     <section class="gcity-next" aria-labelledby="gcity-next-heading">
       <h2 id="gcity-next-heading" class="gcity-next-head">
         <span class="gcity-kicker">Next meeting</span>
-        <span class="gcity-next-date">{meetingDayLabel}</span>
+        <time class="gcity-next-date" datetime={meeting.date}>{meetingDayLabel}</time>
       </h2>
+      {meetingTime && <p class="gcity-muted">{meetingTime} PT</p>}
       {agendaPreview.length > 0 && (
         <>
           <h3 class="gcity-subhead">On the agenda</h3>
@@ -143,7 +131,7 @@ const agendaPreview = (meeting?.agendaItems ?? []).slice(0, 8);
         </>
       )}
       {meeting.url && (
-        <a class="sb-btn sb-btn--primary gcity-next-cta" href={meeting.url} rel="noopener noreferrer">
+        <a class="sb-btn sb-btn--primary gcity-next-cta" href={meeting.url} target="_blank" rel="noopener noreferrer">
           {agendaPreview.length ? "Full agenda ↗" : "Meeting details ↗"}
         </a>
       )}
@@ -154,45 +142,43 @@ const agendaPreview = (meeting?.agendaItems ?? []).slice(0, 8);
         <span class="gcity-kicker">Next meeting</span>
       </h2>
       <p class="gcity-muted">
-        No upcoming meeting confirmed yet. Check the{" "}
-        {cityWebsite ? (
-          <a href={cityWebsite} rel="noopener noreferrer">city's calendar ↗</a>
-        ) : (
-          "city's calendar"
-        )}.
+        No upcoming meeting confirmed yet.{" "}
+        {agendaArchive && <a href={agendaArchive} target="_blank" rel="noopener noreferrer">Check the official meeting calendar ↗</a>}
       </p>
     </section>
   )}
 
   <article class="gcity-digest" aria-labelledby="gcity-digest-heading">
-    <p class="gcity-kicker">Latest meeting</p>
-    <h2 id="gcity-digest-heading" class="gcity-digest-title">{digest.body} · {digest.meetingDate}</h2>
-    <p class="gcity-summary">{digest.summary}</p>
-    {(digest.keyTopics ?? []).length > 0 && (
+    <p class="gcity-kicker">Latest meeting on file</p>
+    <h2 id="gcity-digest-heading" class="gcity-digest-title">
+      {digest ? `${digest.body} · ${digest.meetingDate}` : "No digest on file yet"}
+    </h2>
+    {digest?.summary && <p class="gcity-summary">{digest.summary}</p>}
+    {digest?.keyTopics?.length ? (
       <>
         <h3 class="gcity-subhead">What came up</h3>
         <ul class="gcity-list gcity-list--topics">
-          {(digest.keyTopics ?? []).map((t) => (
-            <li>{t}</li>
-          ))}
+          {digest.keyTopics.map((topic) => <li>{topic}</li>)}
         </ul>
       </>
-    )}
+    ) : null}
     <p class="gcity-source">
-      Summarized from the official record.
-      {digest.sourceUrl && (
-        <>
-          {" "}
-          <a href={digest.sourceUrl} rel="noopener noreferrer">Agendas &amp; minutes ↗</a>
-        </>
+      {digest?.sourceUrl && (
+        <a href={digest.sourceUrl} target="_blank" rel="noopener noreferrer">Source for this digest ↗</a>
+      )}
+      {agendaArchive && agendaArchive !== digest?.sourceUrl && (
+        <a href={agendaArchive} target="_blank" rel="noopener noreferrer">All agendas and minutes ↗</a>
       )}
     </p>
   </article>
 
-  <div class="gcity-actions">
-    <a class="sb-btn" href="/gov">← All South Bay councils</a>
-    <a class="sb-btn sb-btn--quiet" href={`/city/${cityId}`}>{cityName} today →</a>
-  </div>
+  <nav class="gcity-actions" aria-label="South Bay councils">
+    {COUNCIL_CITIES.map((otherCity) => (
+      <a class="sb-btn sb-btn--quiet" href={`/gov/${otherCity}`} aria-current={otherCity === cityId ? "page" : undefined}>
+        {getCityName(otherCity)}
+      </a>
+    ))}
+  </nav>
 </CalendarShell>
 
 <style>
@@ -202,11 +188,15 @@ const agendaPreview = (meeting?.agendaItems ?? []).slice(0, 8);
     display: block;
     margin: 0;
     font-family: var(--sb-mono);
-    font-size: 10.5px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--sb-accent-ink);
+  }
+
+  .gcity-ask-link {
+    margin: 0 0 20px;
   }
 
   .gcity-next {
@@ -246,7 +236,7 @@ const agendaPreview = (meeting?.agendaItems ?? []).slice(0, 8);
   .gcity-subhead {
     margin: 20px 0 10px;
     font-family: var(--sb-mono);
-    font-size: 10.5px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -341,6 +331,9 @@ const agendaPreview = (meeting?.agendaItems ?? []).slice(0, 8);
   }
 
   .gcity-source {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
     margin: 22px 0 0;
     font-size: 13px;
     line-height: 1.5;
@@ -352,6 +345,13 @@ const agendaPreview = (meeting?.agendaItems ?? []).slice(0, 8);
     flex-wrap: wrap;
     gap: 10px;
     margin-top: 26px;
+  }
+
+  .gcity-actions [aria-current="page"] {
+    border-color: var(--sb-ink);
+    color: var(--sb-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   @media (max-width: 540px) {
@@ -376,7 +376,6 @@ const agendaPreview = (meeting?.agendaItems ?? []).slice(0, 8);
     }
 
     .gcity-actions .sb-btn {
-      flex: 1 1 auto;
       min-height: 44px;
     }
   }

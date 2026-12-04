@@ -1,87 +1,27 @@
 import { useEffect, useRef, useState } from "react";
-import sccFoodOpeningsJson from "../../../data/south-bay/scc-food-openings.json";
 import restaurantRadarJson from "../../../data/south-bay/restaurant-radar.json";
 import { farmersMarketsForWeek } from "../../../data/south-bay/events-data";
-import { useTodayPT } from "../../../lib/south-bay/useTodayPT";
+import {
+  type FoodOpening,
+  foodCityName,
+  foodMapsHref,
+  foodOpeningCities,
+  foodOpeningGroups,
+  foodOpeningsUpdatedAt,
+  foodShortDate,
+  foodSnapshotDate,
+  tileBlurb,
+} from "../../../lib/south-bay/foodOpenings";
+import { calendarDaysAgo, useTodayPT } from "../../../lib/south-bay/useTodayPT";
 import PageHero from "../PageHero";
 
 const DAY_LABEL  = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-
-const PT_ZONE = "America/Los_Angeles";
 
 // Inline meta separator. The NBSP glues the dot to the word before it, so a
 // wrapped line never begins with "·".
 const SEP = "\u00a0· ";
 
-const CITY_DISPLAY: Record<string, string> = {
-  "san-jose": "San José",
-  "mountain-view": "Mountain View",
-  "sunnyvale": "Sunnyvale",
-  "santa-clara": "Santa Clara",
-  "cupertino": "Cupertino",
-  "milpitas": "Milpitas",
-  "campbell": "Campbell",
-  "saratoga": "Saratoga",
-  "los-gatos": "Los Gatos",
-  "los-altos": "Los Altos",
-  "palo-alto": "Palo Alto",
-};
-
-function cityFor(cityId: string | null | undefined, fallback?: string): string {
-  if (cityId && CITY_DISPLAY[cityId]) return CITY_DISPLAY[cityId];
-  if (fallback) {
-    return fallback.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
-  }
-  return "";
-}
-
-function formatShortDate(iso: string | null): string {
-  if (!iso) return "";
-  return new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
-}
-
-// Data snapshots carry a UTC timestamp, and the nightly run lands after 5 PM
-// Pacific, so slicing the ISO date said "Updated Sep 23" on the evening of
-// Sep 22. Show the Pacific date instead. A fixed instant in a fixed zone, so
-// the prerendered HTML and the hydrating client always agree.
-function formatUpdated(iso: string | null | undefined): string {
-  const t = iso ? Date.parse(iso) : NaN;
-  if (!Number.isFinite(t)) return "";
-  return new Date(t).toLocaleDateString("en-US", { timeZone: PT_ZONE, month: "short", day: "numeric" });
-}
-
-// The permit window uses the snapshot timestamp until hydration.
-const RADAR_SNAPSHOT_MS = Date.parse((restaurantRadarJson as { generatedAt: string }).generatedAt);
-
-/**
- * The viewer's clock, read only after mount. The Food tab is prerendered at
- * build time and hydrated later, so reading the clock during render would bake
- * the build's day into the HTML and mismatch on hydration. Null until mounted;
- * callers fall back to their data snapshot's own timestamp.
- */
-function useMountedNow(): number | null {
-  const [now, setNow] = useState<number | null>(null);
-  useEffect(() => {
-    setNow(Date.now());
-  }, []);
-  return now;
-}
-
 // ── Openings, inspections, and coming soon ─────────────────────────────────
-
-type FoodItem = {
-  id: string;
-  name: string;
-  address: string | null;
-  cityId: string | null;
-  cityName: string;
-  date?: string | null;
-  inspectionDate?: string | null;
-  status: "opened" | "inspection-complete" | "coming-soon";
-  blurb?: string | null;
-  photoRef?: string | null;
-  image?: string | null;
-};
 
 type Tone = "open" | "inspection" | "soon";
 
@@ -101,20 +41,7 @@ function monogramFor(name: string): string {
   return letter ? letter[0].toUpperCase() : "";
 }
 
-// A county filing usually names no cuisine, so the generator's honest
-// fallback is a location-only line ("Food business on Lotus Street in San
-// Jose."). The tile already prints the city and street, so keep only the
-// business type the line names, and drop it when that is just "Food business".
-function tileBlurb(blurb: string | null | undefined): string | null {
-  const text = blurb?.trim();
-  if (!text) return null;
-  const located = /^(.{2,48}?)\s+(?:planned\s+)?(?:on|at)\s+[^.]+?\s+in\s+[A-Z][\w .'-]*\.?$/.exec(text);
-  if (!located) return text;
-  const kind = located[1].trim();
-  return /^food (?:business|spot|venue)$/i.test(kind) ? null : kind;
-}
-
-function FoodTile({ item }: { item: FoodItem }) {
+function FoodTile({ item }: { item: FoodOpening }) {
   const isOpen = item.status === "opened";
   const isInspection = item.status === "inspection-complete";
   const tone: Tone = isOpen ? "open" : isInspection ? "inspection" : "soon";
@@ -154,48 +81,47 @@ function FoodTile({ item }: { item: FoodItem }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const city = cityFor(item.cityId, item.cityName);
-  const mapsQuery = encodeURIComponent(
-    [item.name, item.address, city].filter(Boolean).join(" "),
-  );
-  const mapsHref = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
-  const dateLabel = formatShortDate(isInspection ? item.inspectionDate ?? null : item.date ?? null);
-  const blurb = tileBlurb(item.blurb);
+  const city = foodCityName(item.cityId, item.cityName);
+  const date = isInspection ? item.inspectionDate : item.date;
+  const dateLabel = foodShortDate(date);
+  const blurb = tileBlurb(item.name, item.blurb);
 
   return (
     <a
-      href={mapsHref}
+      href={foodMapsHref(item.name, item.address, city)}
       target="_blank"
       rel="noopener noreferrer"
       className={`food-tile food-tone--${tone}`}
       data-photo={photo}
     >
-      <span className="food-tile-ph" aria-hidden="true">
-        <span className="food-tile-mono">{monogramFor(item.name)}</span>
+      <span className="food-tile-media" aria-hidden="true">
+        <span className="food-tile-ph">
+          <span className="food-tile-mono">{monogramFor(item.name)}</span>
+        </span>
+        {src && photo !== "failed" && (
+          <img
+            ref={imgRef}
+            className="food-tile-img"
+            src={src}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            onLoad={() => setPhoto("ready")}
+            onError={fail}
+          />
+        )}
       </span>
-      {src && photo !== "failed" && (
-        <img
-          ref={imgRef}
-          className="food-tile-img"
-          src={src}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          onLoad={() => setPhoto("ready")}
-          onError={fail}
-        />
-      )}
-      <span className="food-tile-scrim" aria-hidden="true" />
       <span className="food-tile-badge">{STATUS_LABEL[tone]}</span>
       <span className="food-tile-body">
+        <span className="food-tile-scrim" aria-hidden="true" />
         {city && <span className="food-tile-city">{city}</span>}
         <span className="food-tile-name">{item.name}</span>
         {blurb && <span className="food-tile-blurb">{blurb}</span>}
         {item.address && <span className="food-tile-addr">{item.address}</span>}
         {dateLabel && (
-          <span className="food-tile-date">
+          <time className="food-tile-date" dateTime={date ?? undefined}>
             {isOpen ? `Opened ${dateLabel}` : isInspection ? `Final inspection ${dateLabel}` : `Permit ${dateLabel}`}
-          </span>
+          </time>
         )}
       </span>
     </a>
@@ -203,62 +129,81 @@ function FoodTile({ item }: { item: FoodItem }) {
 }
 
 function NewAndComingSoon() {
-  const data = sccFoodOpeningsJson as {
-    generatedAt: string;
-    opened: FoodItem[];
-    inspections: FoodItem[];
-    comingSoon: FoodItem[];
-  };
-  const openedAll = (data.opened ?? []).filter((i) => i.name && i.cityId);
-  const inspectionsAll = (data.inspections ?? []).filter((i) => i.name && i.cityId);
-  const comingSoonAll = (data.comingSoon ?? []).filter((i) => i.name && i.cityId);
-  const opened = openedAll.slice(0, 8);
-  const inspections = inspectionsAll.slice(0, 8);
-  const comingSoon = comingSoonAll.slice(0, 8);
-  if (opened.length === 0 && inspections.length === 0 && comingSoon.length === 0) return null;
+  const [city, setCity] = useState("");
+  useEffect(() => {
+    const readCity = () => {
+      const queryCity = new URLSearchParams(window.location.search).get("city");
+      setCity(foodOpeningCities.find(([id]) => id === queryCity)?.[0] ?? "");
+    };
+    readCity();
+    window.addEventListener("popstate", readCity);
+    return () => window.removeEventListener("popstate", readCity);
+  }, []);
 
-  const updated = formatUpdated(data.generatedAt);
+  const selectCity = (next: string) => {
+    setCity(next);
+    const url = new URL(window.location.href);
+    if (next) url.searchParams.set("city", next);
+    else url.searchParams.delete("city");
+    window.history.replaceState(window.history.state, "", url);
+  };
+
+  const groups = foodOpeningGroups.map((group) => ({
+    ...group,
+    rows: group.rows.filter((item) => !city || city === item.cityId),
+  }));
+  const total = groups.reduce((count, { rows }) => count + rows.length, 0);
+  if (!total) return null;
+
+  const updated = foodSnapshotDate(foodOpeningsUpdatedAt);
+  const fullListHref = city ? `/food/new?city=${encodeURIComponent(city)}` : "/food/new";
+  const visible = groups.reduce((count, { rows }) => count + Math.min(8, rows.length), 0);
+  const cityName = foodOpeningCities.find(([id]) => city === id)?.[1];
 
   return (
     <section className="food-section" aria-labelledby="food-openings-title">
       <header className="food-section-head">
         <h2 className="food-h2" id="food-openings-title">Food Openings &amp; Permits</h2>
-        <p className="food-sub">
-          Verified openings, final inspections + permits
-          {updated && <>{SEP}Updated {updated}</>}
-          {SEP}<a className="food-sub-link" href="/food/new">Full list</a>
-        </p>
+        <div className="food-openings-actions">
+          {updated && <p className="food-sub">Updated {updated}</p>}
+          <a className="food-sub-link" href={fullListHref}>Full list ({total}) <span aria-hidden="true">→</span></a>
+        </div>
       </header>
 
-      {opened.length > 0 && (
-        <div className="food-group food-tone--open">
-          <h3 className="food-group-label">Verified Openings</h3>
-          <div className="food-tile-grid">
-            {opened.map((item) => <FoodTile key={item.id} item={item} />)}
-          </div>
+      {foodOpeningCities.length > 0 && (
+        <div className="food-city-filter" role="group" aria-label="Filter openings and permits by city">
+          {[["", "All cities"], ...foodOpeningCities].map(([id, name]) => (
+            <button
+              key={id}
+              type="button"
+              className="sb-chip food-city-chip"
+              aria-pressed={city === id}
+              aria-controls="food-opening-results"
+              onClick={() => selectCity(id)}
+            >
+              {name}
+            </button>
+          ))}
         </div>
       )}
+      <p className="food-filter-summary" role="status">
+        {visible < total ? `Showing ${visible} of ${total} listings` : `${total} ${total === 1 ? "listing" : "listings"}`}
+        {cityName && ` in ${cityName}`}
+      </p>
 
-      {inspections.length > 0 && (
-        <div className="food-group food-tone--inspection">
-          <h3 className="food-group-label">Recent Final Inspections</h3>
-          <div className="food-tile-grid">
-            {inspections.map((item) => <FoodTile key={item.id} item={item} />)}
+      <div id="food-opening-results">
+        {groups.filter(({ rows }) => rows.length > 0).map(({ id, tone, heading, rows }) => (
+          <div key={id} className={`food-group food-tone--${tone}`}>
+            <h3 className="food-group-label">{heading}</h3>
+            <div className={`food-tile-grid${rows.length <= 2 ? " food-tile-grid--spotlight" : ""}`}>
+              {rows.slice(0, 8).map((item) => <FoodTile key={item.id} item={item} />)}
+            </div>
           </div>
-        </div>
-      )}
-
-      {comingSoon.length > 0 && (
-        <div className="food-group food-tone--soon">
-          <h3 className="food-group-label">Coming Soon</h3>
-          <div className="food-tile-grid">
-            {comingSoon.map((item) => <FoodTile key={item.id} item={item} />)}
-          </div>
-        </div>
-      )}
+        ))}
+      </div>
 
       <p className="food-note">
-        Sourced from Santa Clara County health-permit records{SEP}Tap a tile to find it on Google Maps
+        Santa Clara County health-permit records{SEP}Listings open in Google Maps
       </p>
     </section>
   );
@@ -282,6 +227,25 @@ type RadarItem = {
   blurb?: string | null;
 };
 
+const radar = restaurantRadarJson as { generatedAt: string; windowDays?: number; items: RadarItem[] };
+const openingNames = new Set(foodOpeningGroups.flatMap(({ rows }) => rows.map(({ name }) => name.trim().toLowerCase())));
+
+function isRoutinePermit(item: RadarItem): boolean {
+  if (item.label === "New Signage") return true;
+  if (item.label !== "Renovation") return false;
+  // A routine remodel is useful here only if the permit names a new tenant or location.
+  const context = `${item.description ?? ""} ${item.blurb ?? ""}`;
+  return !/\b(?:new (?:location|tenant|restaurant|café|cafe|bakery)|change of (?:use|occupancy)|first location)\b/i.test(context);
+}
+
+function permitAddress(address: string): string {
+  return address
+    .replace(/\bAv(?=\s*(?:#|,|$))/g, "Ave")
+    .replace(/\bBl(?=\s*(?:#|,|$))/g, "Blvd")
+    .replace(/\bEx(?=\s*(?:Auto Mall|#|,|$))/g, "Expwy")
+    .replace(/\bWy(?=\s*(?:#|,|$))/g, "Way");
+}
+
 function formatValuation(v: number | undefined): string | null {
   if (!v || v < 50_000) return null;
   if (v >= 1_000_000) return `$${(v / 1_000_000).toFixed(1).replace(/\.0$/, "")}M build`;
@@ -290,18 +254,16 @@ function formatValuation(v: number | undefined): string | null {
 
 function PermitPulseRow({ item }: { item: RadarItem }) {
   const isClose = item.signal === "closing";
-  const city = cityFor(item.city);
-  const dateLabel = formatShortDate(item.date);
+  const city = foodCityName(item.city);
+  const name = item.name?.replace(/\b(?:llc|llp|lp)\b/gi, (suffix) => suffix.toUpperCase()) ?? "Unnamed permit";
+  const address = permitAddress(item.address);
+  const dateLabel = foodShortDate(item.date);
   const valLabel = formatValuation(item.valuation);
-  const mapsQuery = encodeURIComponent(
-    [item.name, item.address, city].filter(Boolean).join(" "),
-  );
-  const mapsHref = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
   const icon = isClose ? "⚠" : item.signal === "opening" ? "✦" : "•";
 
   return (
     <a
-      href={mapsHref}
+      href={foodMapsHref(name, address, city)}
       target="_blank"
       rel="noopener noreferrer"
       className={`food-pulse-row food-pulse-row--${item.signal}`}
@@ -309,16 +271,16 @@ function PermitPulseRow({ item }: { item: RadarItem }) {
       <span className="food-pulse-icon" aria-hidden="true">{icon}</span>
       <span className="food-pulse-body">
         <span className="food-pulse-head">
-          <span className="food-pulse-name">{item.name ?? "Unnamed permit"}</span>
+          <span className="food-pulse-name">{name}</span>
           <span className="food-pulse-tag">{item.label}</span>
         </span>
         {item.blurb && <span className="food-pulse-blurb">{item.blurb}</span>}
         {/* Each " ·" is bound to the word before it (NBSP), so a wrapped
             line never starts with a separator. */}
         <span className="food-pulse-meta">
-          {item.address}{SEP}{city}
+          {address}{SEP}{city}
           {valLabel && <>{SEP}<span className="food-pulse-val">{valLabel}</span></>}
-          {dateLabel && <>{SEP}<span className="food-pulse-date">Permit {dateLabel}</span></>}
+          {dateLabel && <>{SEP}<time className="food-pulse-date" dateTime={item.date}>Permit {dateLabel}</time></>}
         </span>
       </span>
       <span className="food-pulse-go" aria-hidden="true">↗</span>
@@ -326,41 +288,13 @@ function PermitPulseRow({ item }: { item: RadarItem }) {
   );
 }
 
-function PermitPulse() {
-  const nowMs = useMountedNow();
-  const data = restaurantRadarJson as {
-    generatedAt: string;
-    windowDays?: number;
-    items: RadarItem[];
-  };
-  // De-dupe against scc-food-openings (already shown above) by lowercase name.
-  const sccData = sccFoodOpeningsJson as {
-    opened: Array<{ name?: string }>;
-    inspections: Array<{ name?: string }>;
-    comingSoon: Array<{ name?: string }>;
-  };
-  const sccNames = new Set<string>([
-    ...(sccData.opened ?? []).map((i) => (i.name ?? "").trim().toLowerCase()).filter(Boolean),
-    ...(sccData.inspections ?? []).map((i) => (i.name ?? "").trim().toLowerCase()).filter(Boolean),
-    ...(sccData.comingSoon ?? []).map((i) => (i.name ?? "").trim().toLowerCase()).filter(Boolean),
-  ]);
-
-  // Render-time staleness guard: if the regen falls behind, drop items older
-  // than the source's stated window so a Feb permit doesn't linger into May.
-  // Measured from the viewer's clock once mounted; the prerendered first pass
-  // measures from the snapshot itself so server and client HTML agree.
-  const windowDays = data.windowDays ?? 60;
-  const refMs = nowMs ?? RADAR_SNAPSHOT_MS;
-  const cutoffMs = Number.isFinite(refMs) ? refMs - windowDays * 86400_000 : -Infinity;
-
-  const items = (data.items ?? [])
-    .filter((it) => it.name)
-    .filter((it) => !sccNames.has(it.name!.trim().toLowerCase()))
-    .filter((it) => {
-      if (!it.date) return true;
-      const t = new Date(it.date + "T12:00:00").getTime();
-      return Number.isFinite(t) && t >= cutoffMs;
-    });
+function PermitPulse({ today }: { today: string }) {
+  const windowDays = radar.windowDays ?? 60;
+  const items = radar.items.filter((item) => {
+    if (!item.name || openingNames.has(item.name.trim().toLowerCase()) || isRoutinePermit(item)) return false;
+    const age = calendarDaysAgo(item.date, today);
+    return age >= 0 && age <= windowDays;
+  });
 
   if (items.length === 0) return null;
 
@@ -374,14 +308,14 @@ function PermitPulse() {
   });
   const visibleItems = items.slice(0, 8);
 
-  const updated = formatUpdated(data.generatedAt);
+  const updated = foodSnapshotDate(radar.generatedAt);
 
   return (
     <section className="food-section" aria-labelledby="food-signals-title">
       <header className="food-section-head">
-        <h2 className="food-h2" id="food-signals-title">Opening Signals</h2>
+        <h2 className="food-h2" id="food-signals-title">San José Opening Signals</h2>
         <p className="food-sub">
-          Building-permit hints before they turn into public opening records
+          Notable activity from city building permits
           {updated && <>{SEP}Updated {updated}</>}
         </p>
       </header>
@@ -389,7 +323,7 @@ function PermitPulse() {
         {visibleItems.map((item) => <PermitPulseRow key={item.id} item={item} />)}
       </div>
       <p className="food-note">
-        Sourced from San José building permits{SEP}Tap a row to find it on Google Maps
+        Permit locations open in Google Maps
       </p>
     </section>
   );
@@ -397,8 +331,7 @@ function PermitPulse() {
 
 // ── Farmers Markets ─────────────────────────────────────────────────────────
 
-function FarmersMarkets({ buildDayPt }: { buildDayPt?: string }) {
-  const today = useTodayPT(buildDayPt);
+function FarmersMarkets({ today }: { today: string }) {
   const visibleDays = farmersMarketsForWeek(today);
   if (visibleDays.length === 0) return null;
 
@@ -426,7 +359,7 @@ function FarmersMarkets({ buildDayPt }: { buildDayPt?: string }) {
                       <span className="food-market-body">
                         <span className="food-market-name">{m.title}</span>
                         <span className="food-market-meta">
-                          {m.venue}{SEP}{cityFor(m.city)}
+                          {m.venue}{SEP}{foodCityName(m.city)}
                           {m.time && <>{SEP}<span className="food-market-time">{m.time}</span></>}
                         </span>
                       </span>
@@ -472,12 +405,13 @@ function FoodHero() {
 }
 
 export default function FoodView({ buildDayPt }: { buildDayPt?: string }) {
+  const today = useTodayPT(buildDayPt);
   return (
     <div className="food-view">
       <FoodHero />
       <NewAndComingSoon />
-      <PermitPulse />
-      <FarmersMarkets buildDayPt={buildDayPt} />
+      <PermitPulse today={today} />
+      <FarmersMarkets today={today} />
     </div>
   );
 }

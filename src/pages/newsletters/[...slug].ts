@@ -1,10 +1,11 @@
 export const prerender = false;
 
 import type { APIRoute } from "astro";
-import { head } from "@vercel/blob";
-
-const FALLBACK_BLOB_BASE_URL = "https://x92cgaghviaolmmg.public.blob.vercel-storage.com";
-const SITE_URL = "https://southbaytoday.org";
+import { rewriteNewsletterEventThumbnails } from "../../lib/south-bay/newsletterEventThumbnails.mjs";
+import {
+  adjacentNewsletterDates, archivedNewsletterLead, archivedNewsletterUrl, formatNewsletterDate,
+  listArchivedNewsletterIssues, newsletterDateFromSlug, NEWSLETTER_SITE_URL,
+} from "../../lib/south-bay/newsletterArchive";
 
 function esc(value: string): string {
   return value
@@ -14,20 +15,9 @@ function esc(value: string): string {
     .replace(/>/g, "&gt;");
 }
 
-function dateFromSlug(slug: string | undefined): string | null {
-  const clean = String(slug || "").replace(/\.html$/i, "");
-  return /^\d{4}-\d{2}-\d{2}$/.test(clean) ? clean : null;
-}
-
-function fallbackBlobUrl(pathname: string): string {
-  const base = (import.meta.env.BLOB_PUBLIC_BASE_URL || FALLBACK_BLOB_BASE_URL).replace(/\/+$/, "");
-  return `${base}/${pathname}`;
-}
-
 /** "2026-09-22" → "Tuesday, September 22, 2026" (the email's own header format). */
 function longDate(date: string): string {
-  return new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", {
-    timeZone: "UTC",
+  return formatNewsletterDate(date, {
     weekday: "long",
     month: "long",
     day: "numeric",
@@ -36,99 +26,55 @@ function longDate(date: string): string {
 }
 
 // ── Archive chrome ──
-// The stored issue HTML is the email exactly as sent and is never edited.
-// Around it we add a slim site bar (brand + way back to the archive) and a
-// one-line footer. Class names are `sbt-archive-` prefixed so nothing can
-// collide with the email's inline-styled markup, and the bar follows the
-// email's own dark-mode switch so it never sits light-on-dark.
+// The issue carries its own masthead. Add only the web navigation and landmarks.
 const ARCHIVE_STYLE = `
 <style>
   .sbt-archive-bar, .sbt-archive-foot {
-    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  .sbt-archive-bar {
+    box-sizing: border-box;
     max-width: 620px;
     margin: 0 auto;
-    padding: 14px 0 12px;
+    color: #2a1f47;
+    background: #f7f6fb;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+  .sbt-archive-bar {
+    padding: 8px 12px;
+  }
+  .sbt-archive-nav, .sbt-archive-adjacent {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-  }
-  .sbt-archive-brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 40px;
-    color: #13072F;
-    text-decoration: none;
-  }
-  .sbt-archive-brand img {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    border: 2px solid #fff;
-    box-shadow: 0 2px 8px rgba(19, 7, 47, 0.14);
-    display: block;
-  }
-  .sbt-archive-word {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 18px;
-    font-weight: 900;
-    letter-spacing: -0.01em;
-    line-height: 1;
-  }
-  .sbt-archive-word i {
-    font-weight: 400;
-    font-size: 14px;
-    margin-right: 3px;
-  }
-  .sbt-archive-nav {
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    gap: 4px;
   }
   .sbt-archive-nav a {
     display: inline-flex;
     align-items: center;
-    min-height: 36px;
-    padding: 0 12px;
+    min-height: 44px;
+    padding: 0 9px;
     border-radius: 999px;
-    color: #2a1f47;
+    color: inherit;
     font-size: 13px;
     font-weight: 650;
     text-decoration: none;
     white-space: nowrap;
-    transition: background 0.15s, color 0.15s;
   }
   .sbt-archive-nav a:hover {
     background: rgba(19, 7, 47, 0.06);
-    color: #13072F;
   }
   .sbt-archive-nav .sbt-archive-sub {
-    border: 1.5px solid #13072F;
-    background: #13072F;
-    color: #fff;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-  .sbt-archive-nav .sbt-archive-sub:hover {
-    background: #2a1a57;
-    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
   .sbt-archive-foot {
-    max-width: 620px;
-    margin: 0 auto;
-    padding: 22px 0 36px;
+    padding: 8px 12px 24px;
     text-align: center;
     font-size: 13px;
-    color: #5f5870;
   }
   .sbt-archive-foot a {
-    color: #2a1f47;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: inherit;
     font-weight: 650;
     text-decoration: none;
   }
@@ -145,23 +91,23 @@ const ARCHIVE_STYLE = `
     outline: 2px solid rgba(135, 56, 245, 0.75);
     outline-offset: 2px;
   }
-  @media (max-width: 660px) {
-    .sbt-archive-bar { padding: 10px 14px; }
-    .sbt-archive-foot { padding: 20px 16px 32px; }
+  .sbt-archive-heading {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
-  /* Phones: the badge alone is the home link; the email's own header right
-     below carries the name. */
-  @media (max-width: 480px) {
-    .sbt-archive-word { display: none; }
-    .sbt-archive-nav a { padding: 0 11px; }
+  @media (max-width: 420px) {
+    .sbt-archive-bar { padding-inline: 6px; }
+    .sbt-archive-nav a { padding-inline: 7px; font-size: 12px; }
   }
   @media (prefers-color-scheme: dark) {
-    .sbt-archive-brand, .sbt-archive-nav a, .sbt-archive-foot a { color: #ececf3; }
-    .sbt-archive-nav a:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
-    .sbt-archive-nav .sbt-archive-sub { border-color: #ececf3; background: #ececf3; color: #16161f; }
-    .sbt-archive-nav .sbt-archive-sub:hover { background: #fff; color: #16161f; }
-    .sbt-archive-foot { color: #aeb6c6; }
-    .sbt-archive-brand img { border-color: #2e2e40; }
+    .sbt-archive-bar, .sbt-archive-foot { background: #1f1f2b; color: #ececf3; }
+    .sbt-archive-nav a:hover { background: rgba(255, 255, 255, 0.08); }
   }
 </style>`;
 
@@ -175,6 +121,12 @@ const ARCHIVE_IMAGE_FALLBACK = `
   document.addEventListener("error", function (event) {
     var img = event.target;
     if (!img || img.tagName !== "IMG" || img.dataset.sbtDead) return;
+    var original = img.dataset.sbtOriginalSrc;
+    if (original) {
+      delete img.dataset.sbtOriginalSrc;
+      img.src = original;
+      return;
+    }
     img.dataset.sbtDead = "1";
     img.removeAttribute("srcset");
     img.alt = "";
@@ -183,31 +135,34 @@ const ARCHIVE_IMAGE_FALLBACK = `
   }, true);
 </script>`;
 
-const ARCHIVE_BAR = `
+function archiveBar({ previous, next }: ReturnType<typeof adjacentNewsletterDates>): string {
+  const previousLink = previous ? `<a href="/newsletters/${previous}" rel="prev" aria-label="Previous issue, ${esc(longDate(previous))}">← Previous</a>` : "";
+  const nextLink = next ? `<a href="/newsletters/${next}" rel="next" aria-label="Next issue, ${esc(longDate(next))}">Next →</a>` : "";
+  return `
 <header class="sbt-archive-bar">
-  <a class="sbt-archive-brand" href="/" aria-label="The South Bay Today home">
-    <img src="/images/sbt-avatar-172.png" alt="" width="32" height="32">
-    <span class="sbt-archive-word"><i>the</i>South Bay Today</span>
-  </a>
   <nav class="sbt-archive-nav" aria-label="Newsletter archive">
-    <a href="/newsletters">← All issues</a>
+    <a href="/newsletters">All issues</a>
+    <div class="sbt-archive-adjacent">${previousLink}${nextLink}</div>
     <a class="sbt-archive-sub" href="/newsletters#subscribe">Subscribe</a>
   </nav>
 </header>`;
+}
 
 const ARCHIVE_FOOT = `
 <footer class="sbt-archive-foot">
   <a href="/newsletters">← Back to the archive</a><span aria-hidden="true">·</span><a href="/">southbaytoday.org</a>
 </footer>`;
 
-function archiveMetaHtml(date: string, body: string): string {
+function archiveMetaHtml(date: string, body: string, navigation: string): string {
   const pretty = longDate(date);
   const title = `South Bay Today — ${pretty}`;
-  const description = `The South Bay Today newsletter for ${pretty}: the day's plan, what's new, and what city hall did.`;
-  const canonical = `${SITE_URL}/newsletters/${date}`;
+  const description = archivedNewsletterLead(body) || `The South Bay Today newsletter for ${pretty}: the day's plan, what's new, and what city hall did.`;
+  const canonical = `${NEWSLETTER_SITE_URL}/newsletters/${date}`;
   // Email layouts often use styled table cells instead of headings. Give the
   // web archive a main heading without modifying the stored, sent issue.
-  const archiveHeading = /<h1\b/i.test(body) ? "" : `<h1 style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0">${esc(title)}</h1>`;
+  const archiveHeading = /<h1\b/i.test(body) ? "" : `<h1 class="sbt-archive-heading">${esc(title)}</h1>`;
+  const mainStart = `${navigation}<main>${archiveHeading}`;
+  const mainEnd = `</main>${ARCHIVE_FOOT}`;
 
   // Newer issues already carry a full, issue-specific head (lede as the
   // description, poster as og:image). Only fill what's missing so we never
@@ -233,11 +188,11 @@ function archiveMetaHtml(date: string, body: string): string {
   const headAdditions = `\n${tags.join("\n")}${ARCHIVE_STYLE}${ARCHIVE_IMAGE_FALLBACK}\n`;
 
   if (/<\/head>/i.test(body) && /<body[^>]*>/i.test(body)) {
-    let html = body.replace(/<\/head>/i, `${headAdditions}</head>`);
-    html = html.replace(/<body[^>]*>/i, (open) => `${open}${ARCHIVE_BAR}${archiveHeading}`);
+    let html = body.replace(/<\/head>/i, () => `${headAdditions}</head>`);
+    html = html.replace(/<body[^>]*>/i, (open) => `${open}${mainStart}`);
     html = /<\/body>/i.test(html)
-      ? html.replace(/<\/body>(?![\s\S]*<\/body>)/i, `${ARCHIVE_FOOT}\n</body>`)
-      : `${html}${ARCHIVE_FOOT}`;
+      ? html.replace(/<\/body>(?![\s\S]*<\/body>)/i, `${mainEnd}\n</body>`)
+      : `${html}${mainEnd}`;
     return html;
   }
 
@@ -249,37 +204,32 @@ function archiveMetaHtml(date: string, body: string): string {
 <title>${esc(title)}</title>
 ${headAdditions}
 </head>
-<body style="margin:0;background:#f7f6fb;">${ARCHIVE_BAR}${archiveHeading}${body}${ARCHIVE_FOOT}</body>
+<body style="margin:0;background:#f7f6fb;">${mainStart}${body}${mainEnd}</body>
 </html>`;
 }
 
 export const GET: APIRoute = async ({ params }) => {
-  const date = dateFromSlug(params.slug);
+  const date = newsletterDateFromSlug(params.slug);
   if (!date) return new Response("Not found", { status: 404 });
 
-  const pathname = `newsletters/${date}.html`;
-  const token = import.meta.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_READ_WRITE_TOKEN;
-  let archiveUrl = fallbackBlobUrl(pathname);
+  const issues = await listArchivedNewsletterIssues().catch(() => null);
+  try {
+    const res = await fetch(await archivedNewsletterUrl(date, issues), {
+      headers: { Accept: "text/html" },
+      signal: AbortSignal.timeout(5000),
+    });
+    if (res.status === 404) return new Response("Not found", { status: 404, headers: { "Cache-Control": "no-store" } });
+    if (!res.ok) throw new Error(`Newsletter issue unavailable (${res.status})`);
 
-  if (token) {
-    try {
-      archiveUrl = (await head(pathname, { token })).url;
-    } catch {
-      // Fall back to the public blob URL; old archives are public and stable.
-    }
+    const navigation = archiveBar(adjacentNewsletterDates(date, issues || []));
+    const html = archiveMetaHtml(date, rewriteNewsletterEventThumbnails(await res.text()), navigation);
+    return new Response(html, {
+      headers: {
+        "Content-Type": "text/html; charset=utf-8",
+        "Cache-Control": issues ? "public, max-age=300, s-maxage=300, stale-while-revalidate=86400" : "no-store",
+      },
+    });
+  } catch {
+    return new Response("Newsletter issue temporarily unavailable", { status: 503, headers: { "Cache-Control": "no-store" } });
   }
-
-  const res = await fetch(archiveUrl, {
-    headers: { Accept: "text/html" },
-  });
-  if (!res.ok) return new Response("Not found", { status: 404 });
-
-  const html = archiveMetaHtml(date, await res.text());
-  return new Response(html, {
-    status: 200,
-    headers: {
-      "Content-Type": "text/html; charset=utf-8",
-      "Cache-Control": "public, max-age=300, s-maxage=300, stale-while-revalidate=86400",
-    },
-  });
 };

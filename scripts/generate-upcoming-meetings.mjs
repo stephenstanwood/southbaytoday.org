@@ -10,8 +10,11 @@
  * Government tab can show a forward-looking preview of what's on the docket.
  *
  * Run: node scripts/generate-upcoming-meetings.mjs
+ * SBT_PALO_ALTO_AGENDA_FILE may point at an already-acquired PrimeGov HTML
+ * agenda. The city's calendar independently verifies the date, time and body.
  */
 
+import { readFile } from "node:fs/promises";
 import { join, dirname, resolve } from "path";
 import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "url";
@@ -20,6 +23,8 @@ import {
   confirmMeeting,
   escribeMeetingUrl,
   escribePost,
+  fetchCivicClerkAgenda,
+  fetchEscribeAgendaTitles,
   isCancelledLegistarEvent,
   isClosedSessionMeeting,
   legistarEventBodyName,
@@ -32,6 +37,9 @@ import {
   ptDateISO,
   resolvePublicStart,
 } from "./lib/civic-meetings.mjs";
+import {
+  agendaPreview, extractLegistarPublicTitles, extractPdfAgendaTitles, withPrimeGovPreview,
+} from "./lib/upcoming-council-agendas.mjs";
 import { fetchLosGatosMeeting, LOS_GATOS_PROVIDER } from "./lib/los-gatos-meetings.mjs";
 import {
   compareCouncilMeetings,
@@ -44,6 +52,8 @@ import {
   inCouncilWindow,
   isCancelledCalendarSlot,
 } from "./lib/upcoming-council-calendars.mjs";
+
+export { isSubstantiveItem } from "./lib/upcoming-council-agendas.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT_PATH = join(__dirname, "..", "src", "data", "south-bay", "upcoming-meetings.json");
@@ -62,129 +72,6 @@ export const LEGISTAR_CITIES = [
     departmentCalendar: "https://cupertino.legistar.com/DepartmentDetail.aspx?GUID=759DE527-B7CF-4B4C-88AB-B83875AB732D&ID=22534",
   },
   { city: "santa-clara",   client: "santaclara",   site: "santaclara",   body: "City Council and Authorities Concurrent" },
-];
-
-// Phrases that indicate a boilerplate/procedural agenda item to skip
-const SKIP_PREFIXES = [
-  "please scroll", "for live translation", "any member of the public",
-  "you may speak", "to speak online", "by email", "members of the public", "to request",
-  "the levine act", "how to", "fill out a", "each speaker", "notice to the public",
-  "all public records", "page break", "open forum",
-];
-const SKIP_EXACT = new Set([
-  "call to order", "roll call", "pledge of allegiance", "invocation",
-  "adjournment", "closed session", "open session", "recess",
-  "orders of the day", "postponements and orders of the day",
-  "closed session report", "consent calendar", "end of consent calendar",
-  "land use consent calendar", "ceremonial items", "strategic support",
-  "public safety services", "transportation & aviation services",
-  "environmental & utility services", "neighborhood services",
-  "community & economic development", "redevelopment – successor agency",
-  "land use", "land use - regular agenda", "regular agenda", "open forum",
-  "adjournment recognition", "public hearings", "special meeting",
-  "closed session, call to order in council chambers",
-  "american disability act", "public comment in person only",
-  "public comment", "public hearing",
-  "final adoption of ordinances", "final adoption of ordinances.",
-  "first reading of ordinances", "first reading of ordinances.",
-]);
-
-// Prefixes that indicate procedural/non-substantive items
-const SKIP_STARTS_WITH = [
-  "call to order", "roll call", "regular session,", "closed session,",
-  "morning session,", "afternoon session,", "evening session,",
-  "public comment", "subject:  conference with legal counsel",
-  "subject:  conference with real property",
-  // Invocation: drop the heading itself ("Invocation (District 5)") and the
-  // clergy speaker line that often follows it (Father/Pastor/Rabbi/...).
-  "invocation",
-];
-
-// Patterns matching purely procedural items that should never count as
-// substantive even when their wording sneaks past the prefix lists.
-const SKIP_REGEX = [
-  // "Approval of [date] City Council meeting minutes" — pure ratification
-  /\bapproval of (?:the )?(?:[a-z\d ,]+ )?(?:meeting )?minutes\b/i,
-  // "Monthly Treasurer's Report / Investment Report" — recurring filings
-  /\bmonthly treasurer'?s\s+(?:investment\s+)?report\b/i,
-  // Brown Act closed-session boilerplate without a "Subject:" wrapper.
-  // Mountain View posts these as bare titles, e.g.
-  // "Conference with Real Property Negotiator (California Government Code §54956.8)".
-  /^conference with (?:legal counsel|real property|labor)/i,
-  // Closed-session procedure. The council convening, or citing the Brown Act
-  // section it is convening under, is not public business — Sunnyvale's Aug 25
-  // agenda is nothing but these, and "Convene to Closed Session" shipped as the
-  // city's lead civic highlight for the week.
-  /^convene to closed session\b/i,
-  /^closed session held pursuant to\b/i,
-  /^adjourn(?:ment)? (?:from|to) closed session\b/i,
-  // Any "Adjourn ..." line ("Adjourn Special Meeting", "Adjourn in memory of").
-  // SKIP_EXACT only catches the bare word "adjournment".
-  /^adjourn\b/i,
-  // Sunnyvale's how-to-participate block is posted as one unnumbered item per
-  // heading — "In person public comment:", "Online participation:", "Written
-  // public comment:", "Public review of items:", "Planning a presentation for
-  // a City Council meeting?" — none of which start with "public comment", so
-  // the prefix lists missed them and "In person public comment:" shipped as
-  // the city's lead civic highlight for Sep 19, 2026. A short label that ends
-  // in a colon is a heading, never a business item.
-  /^[^.?!]{0,60}:$/,
-  /^(?:in[- ]person|online|written|virtual|remote|hybrid) (?:public )?(?:comment|participation)\b/i,
-  /^planning (?:a presentation|to provide materials)\b/i,
-  /^translation link\b/i,
-  /americans with disabilities act\b|\(ada\) notice\b/i,
-  // Personnel matters heard in closed session. Mountain View posts the bare
-  // Brown Act title with no "Conference with" prefix, so the rule above misses
-  // it: "Public Employee Performance Evaluation (California Government Code
-  // §54957(b)(1))" was the city's only listed item and became its highlight.
-  /^public (?:employee|employment)\b/i,
-  /government code\s*§?\s*(?:section\s*)?5495[6-9]/i,
-  // Standing procedural report slots that appear on every agenda: excused
-  // absences, councilmember travel reports, liaison reports, and the manager's
-  // verbal report. Recurring housekeeping, never news.
-  /^(?:mayor and )?council(?:member)?s? (?:excused absence|travel report)/i,
-  /^report (?:from|of) the (?:council liaison|city manager|city attorney|mayor)\b/i,
-  /^(?:city )?council travel reports?\b/i,
-  // "Public Participation and Access" — the how-to-attend block, sibling of the
-  // "public comment" prefix already listed above.
-  /^public participation\b/i,
-  // Section banners like "CONSENT CALENDAR (Items 5-18)" that escape the
-  // all-caps filter because of the parenthetical.
-  /^consent calendar\s*\(/i,
-  /^closed session\s*\(/i,
-  /^public hearings?\s*\(/i,
-  // Clergy invocation speaker lines. These are people's names attached to a
-  // church/temple/congregation — e.g. "Father Hugo Rojas, Our Lady of
-  // Guadalupe Church". Drop them; they are not agenda business.
-  /^(?:father|reverend|rev\.|pastor|rabbi|imam|bishop|deacon|chaplain|minister|monsignor|sister|brother)\b[^.]*?,\s*(?:[a-z' ]+ )?(?:church|temple|synagogue|mosque|congregation|parish|chapel|cathedral|fellowship|ministr(?:y|ies))\b/i,
-  // San José meta-procedural explainer attached to most agendas — text
-  // describing how items get added/dropped, not actual business.
-  /^items?\s+recommended\s+to\s+be\s+(?:added|dropped|deferred)/i,
-  // San José boilerplate translation/interpretation block. Two heading
-  // variants appear on different agendas — "Language Access Information:"
-  // (how to request written translation) and "Language Access
-  // Instructions / Instrucciones de interpretación / Hướng dẫn diễn giải"
-  // (the trilingual live-interpretation explainer). Both are agenda
-  // boilerplate, not business items.
-  /^language access (?:information|instructions|and translation)\b/i,
-  // The Spanish/Vietnamese halves of the trilingual block sometimes lead
-  // when the English heading is split off — match those defensively.
-  /^instrucciones de interpretaci[óo]n\b/i,
-  /^h[ưu][ớo]ng d[ẫa]n di[ễe]n gi[ảa]i\b/i,
-  // Payment ratification — recurring consent items, not news. Catches:
-  //   "Approve the List(s) of Claims and Bills..." (Sunnyvale)
-  //   "Ratifying Accounts Payable for the periods..." (Cupertino)
-  /^approve the list\(?s?\)? of claims and bills\b/i,
-  /^ratifying accounts payable\b/i,
-  // "Receipt of [Audit|Treasurer's|Quarterly Treasurer's] Report" — quarterly
-  // and annual financial filings the council just acknowledges receipt of.
-  /^receipt of (?:single audit|the treasurer'?s|treasurer'?s|quarterly treasurer'?s)\b/i,
-  // Items annotated "- DEFERRED TO MM/DD/YYYY PER ADMINISTRATION" aren't
-  // happening at the current meeting — drop them from the preview.
-  /\s[-–]\s*deferred\s+to\b[^.]*\bper\s+administration\b/i,
-  // Section-banner items like "Closed Session Agenda", "Land Use Agenda",
-  // "Consent Agenda" — these are navigation headers, not business items.
-  /^(?:closed session|public hearings?|consent|regular|land use|ceremonial|strategic support|special order(?:s)? of business)\s+agenda$/i,
 ];
 
 // Strip raw addresses, Brown Act teleconference disclosures, and noise from
@@ -230,66 +117,6 @@ function cleanLocation(raw) {
   return s;
 }
 
-// Tidy a Legistar agenda title for display: take the first line, strip the
-// "Subject:" wrapper that Cupertino/Saratoga/etc. prepend to every item, and
-// collapse whitespace.
-function cleanAgendaTitle(rawTitle) {
-  if (!rawTitle) return "";
-  let t = rawTitle.split(/\r?\n/)[0].trim();
-  t = t.replace(/^subject:\s*/i, "").trim();
-  t = t.replace(/\s+/g, " ");
-  return t;
-}
-
-export function isSubstantiveItem(rawTitle) {
-  if (!rawTitle) return false;
-  // Use only the first line (some items have addresses/details appended via \r\n)
-  const t = rawTitle.split(/\r?\n/)[0].trim();
-  if (t.length < 20 || t.length > 300) return false;
-
-  const lower = t.toLowerCase();
-
-  // Skip exact boilerplate
-  if (SKIP_EXACT.has(lower)) return false;
-
-  // Skip known boilerplate prefixes
-  for (const prefix of SKIP_PREFIXES) {
-    if (lower.startsWith(prefix)) return false;
-  }
-
-  // Skip SKIP_STARTS_WITH patterns
-  for (const prefix of SKIP_STARTS_WITH) {
-    if (lower.startsWith(prefix)) return false;
-  }
-
-  // Some Legistar feeds prefix every item with "Subject:" or "Subject:  ".
-  // Run prefix/regex checks against the unwrapped title too so a procedural
-  // item doesn't sneak through just because it's wrapped in a Subject:.
-  const unwrapped = lower.replace(/^subject:\s*/, "");
-  if (unwrapped !== lower) {
-    if (SKIP_EXACT.has(unwrapped)) return false;
-    for (const prefix of SKIP_PREFIXES) if (unwrapped.startsWith(prefix)) return false;
-    for (const prefix of SKIP_STARTS_WITH) if (unwrapped.startsWith(prefix)) return false;
-  }
-
-  // Skip purely procedural / ratification / section-banner items
-  for (const re of SKIP_REGEX) {
-    if (re.test(t) || re.test(unwrapped)) return false;
-  }
-
-  // Skip all-caps section headers (e.g. "CONSENT CALENDAR", "PUBLIC PARTICIPATION INFORMATION")
-  // Check: no lowercase letters present = it's a header/banner
-  if (t === t.toUpperCase() && /[A-Z]/.test(t)) return false;
-
-  // Skip items that are just a URL
-  if (/^https?:\/\//.test(t)) return false;
-
-  // Skip items that are just phone numbers or generic procedural notices
-  if (/^\d/.test(t) && t.length < 40) return false;
-
-  return true;
-}
-
 async function fetchAgendaItems(client, eventId) {
   const url = `https://webapi.legistar.com/v1/${client}/Events/${eventId}/EventItems`;
   try {
@@ -316,17 +143,31 @@ async function fetchAgendaItems(client, eventId) {
     const hasNumbering = items.some((i) => String(i.EventItemAgendaNumber ?? "").trim());
     const numbered = (item) => !hasNumbering || String(item.EventItemAgendaNumber ?? "").trim();
 
-    // Filter to substantive items and take up to 5
-    return items
-      .filter((item) => isSubstantiveItem(item.EventItemTitle) && numbered(item))
-      .slice(0, 5)
-      .map((item) => ({
-        title: cleanAgendaTitle(item.EventItemTitle),
-        sequence: item.EventItemAgendaSequence,
-      }));
+    return agendaPreview(items.filter(numbered)
+      .sort((a, b) => a.EventItemAgendaSequence - b.EventItemAgendaSequence)
+      .map((item) => item.EventItemTitle));
   } catch (err) {
     console.warn(`[upcoming-meetings] fetchAgendaItems: ${client}/${eventId} -> ${err.message} (${url})`);
     return [];
+  }
+}
+
+async function addPublicLegistarPreview(meeting) {
+  // The public record may be posted before Web API publishes the items or
+  // even the event itself. Use its own detailed page, only for that slot.
+  if (!meeting || meeting.agendaItems.length || new URL(meeting.url).pathname !== "/MeetingDetail.aspx") return meeting;
+  try {
+    const response = await fetch(meeting.url, {
+      headers: { "User-Agent": UA, Accept: "text/html" },
+      redirect: "error",
+      signal: AbortSignal.timeout(15_000),
+    });
+    if (!response.ok) throw Error(`HTTP ${response.status}`);
+    const agendaItems = agendaPreview(extractLegistarPublicTitles(await response.text(), meeting.date));
+    return { ...meeting, agendaItems };
+  } catch (error) {
+    console.warn(`Legistar public agenda unavailable for ${meeting.date}: ${error.message}`);
+    return meeting;
   }
 }
 
@@ -411,9 +252,9 @@ function civicEngagePublicSession(text, date) {
     const startTime = normalizeMeetingTime(clock);
     if (!startTime) continue;
     const venue = lines[i + 1]?.match(/^([^|]+)\s*\|\s*\d+\s+\S/)?.[1];
-    return { startTime, location: cleanLocation(venue) };
+    return { startTime, location: cleanLocation(venue), verifiedDate: true };
   }
-  return {};
+  return { verifiedDate: true };
 }
 
 export async function fetchCivicEngageMeeting(baseUrl, calendarId, {
@@ -447,6 +288,7 @@ export async function fetchCivicEngageMeeting(baseUrl, calendarId, {
   }
 
   let session = {};
+  let agendaItems = [];
   try {
     await sleep(10_000); // Saratoga requests ten seconds between requests.
     const agenda = await fetch(next.url, {
@@ -457,7 +299,11 @@ export async function fetchCivicEngageMeeting(baseUrl, calendarId, {
     if (!agenda.ok) throw Error(`HTTP ${agenda.status}`);
     const bytes = new Uint8Array(await agenda.arrayBuffer());
     if (new TextDecoder().decode(bytes.subarray(0, 5)) !== "%PDF-") throw Error("response is not a PDF");
-    session = civicEngagePublicSession(await pdfToText(bytes), next.date);
+    const text = await pdfToText(bytes);
+    const { verifiedDate, ...details } = civicEngagePublicSession(text, next.date);
+    session = details;
+    // A replacement PDF must match the date in the agenda link.
+    if (verifiedDate) agendaItems = agendaPreview(extractPdfAgendaTitles(text));
   } catch (error) {
     // The calendar still confirms the date when the agenda cannot be read.
     console.warn(`CivicEngage agenda details unavailable for ${next.date}: ${error.message}`);
@@ -474,7 +320,7 @@ export async function fetchCivicEngageMeeting(baseUrl, calendarId, {
     location: null,
     closedSession: false,
     url: next.url,
-    agendaItems: [],
+    agendaItems,
     ...session,
   };
   return confirmMeeting(meeting, {
@@ -511,7 +357,7 @@ function monthWindows(startIso, monthsAhead) {
   return windows;
 }
 
-async function fetchEscribeMeeting(host, today, cancelledDates) {
+export async function fetchEscribeMeeting(host, today, cancelledDates = new Set()) {
   const url = `https://${host}/MeetingsCalendarView.aspx/GetCalendarMeetings`;
   let sawAnyMeeting = false;
 
@@ -546,6 +392,15 @@ async function fetchEscribeMeeting(host, today, cancelledDates) {
 
     const { row, date, startTime, closedSessionStart } = upcoming[0];
     const d = new Date(`${date}T12:00:00Z`);
+    const meetingUrl = escribeMeetingUrl(host, row);
+    let agendaItems = [];
+    if (new URL(meetingUrl).pathname === "/Meeting.aspx") {
+      try {
+        agendaItems = agendaPreview(await fetchEscribeAgendaTitles(meetingUrl));
+      } catch (error) {
+        console.warn(`eScribe agenda unavailable for ${date}: ${error.message}`);
+      }
+    }
 
     const meeting = {
       date,
@@ -566,8 +421,8 @@ async function fetchEscribeMeeting(host, today, cancelledDates) {
       // `Meeting.aspx?Id=<guid>`, the same form the digests already link
       // through escribeAgendaUrl; fall back to the portal home when the row
       // carries no id.
-      url: escribeMeetingUrl(host, row),
-      agendaItems: [],
+      url: meetingUrl,
+      agendaItems,
     };
     return confirmMeeting(meeting, { provider: "escribe", sourceUrl: url, observedDate: date });
   }
@@ -585,8 +440,7 @@ const ESCRIBE_CITIES = [
 
 // ── CivicClerk (Milpitas, Los Altos) ────────────────────────────────────────
 
-async function fetchCivicClerkMeeting({ apiHost, location = null, meetingUrl }) {
-  const today = ptDateISO();
+export async function fetchCivicClerkMeeting({ apiHost, meetingUrl, today = ptDateISO() }) {
   const apiUrl = new URL(`https://${apiHost}/v1/Events`);
   apiUrl.searchParams.set("$filter", `categoryName eq 'City Council' and eventDate ge ${today}T00:00:00Z`);
   apiUrl.searchParams.set("$orderby", "eventDate asc");
@@ -612,6 +466,14 @@ async function fetchCivicClerkMeeting({ apiHost, location = null, meetingUrl }) 
     description: event.eventDescription,
   });
 
+  let agendaItems = [];
+  try {
+    const outline = await fetchCivicClerkAgenda(apiHost, event);
+    agendaItems = agendaPreview(outline.map(({ title }) => title));
+  } catch (error) {
+    console.warn(`CivicClerk agenda unavailable for ${date}: ${error.message}`);
+  }
+
   const meeting = {
     date,
     displayDate: dateObject.toLocaleDateString("en-US", {
@@ -620,14 +482,14 @@ async function fetchCivicClerkMeeting({ apiHost, location = null, meetingUrl }) 
     startTime,
     ...(closedSessionStart ? { closedSessionStart } : {}),
     bodyName: event.eventName || "City Council",
-    location,
+    location: cleanLocation(event.eventLocation?.address1),
     closedSession: isClosedSessionMeeting({
       bodyName: event.eventName,
       description: event.eventDescription,
     }),
-    url: meetingUrl(event),
+    url: meetingUrl(event, agendaItems.length > 0),
     civicClerkEventId: event.id,
-    agendaItems: [],
+    agendaItems,
   };
   return confirmMeeting(meeting, {
     provider: "civicclerk",
@@ -640,15 +502,14 @@ const CIVICCLERK_CITIES = [
   {
     city: "milpitas",
     apiHost: "milpitasca.api.civicclerk.com",
-    location: "Milpitas City Hall",
-    meetingUrl: () => "https://www.milpitas.gov/129/Agendas-Minutes",
+    meetingUrl: (event, hasItems) => hasItems ? `https://milpitasca.portal.civicclerk.com/event/${event.id}/files` : "https://www.milpitas.gov/129/Agendas-Minutes",
   },
   {
     // Los Altos moved off CivicEngage too — losaltosca.gov/AgendaCenter now
     // self-identifies as "Archived Agenda Center" and stops at 2025-04-22.
     city: "los-altos",
     apiHost: "losaltosca.api.civicclerk.com",
-    meetingUrl: (event) => `https://losaltosca.portal.civicclerk.com/event/${event.id}/overview`,
+    meetingUrl: (event, hasItems) => `https://losaltosca.portal.civicclerk.com/event/${event.id}/${hasItems ? "files" : "overview"}`,
   },
 ];
 
@@ -685,15 +546,28 @@ async function main() {
   const today = ptDateISO();
   for (const config of LEGISTAR_CITIES) {
     const { city, client, site, body } = config;
-    await runSource(city, "Legistar", () => findNextCouncilMeeting(
+    await runSource(city, "Legistar", async () => addPublicLegistarPreview(await findNextCouncilMeeting(
       () => fetchNextMeeting(client, site, body, today),
       () => fetchLegistarCalendar(config, today, cleanLocation),
-    ));
+    )));
   }
 
-  // PrimeGov disallows automated collection. The city's own public event
-  // directory includes special and regular council meetings.
-  await runSource("palo-alto", "City of Palo Alto public calendar", () => fetchPaloAltoMeeting(today));
+  // PrimeGov disallows automated collection. Confirm the public slot on the
+  // city's own website and use a separately acquired agenda only if supplied.
+  await runSource("palo-alto", "City of Palo Alto public calendar", async () => {
+    const meeting = await fetchPaloAltoMeeting(today);
+    if (!meeting) return null;
+    const previous = await readFile(OUT_PATH, "utf8").then(JSON.parse).catch(() => null);
+    let agendaHtml;
+    if (process.env.SBT_PALO_ALTO_AGENDA_FILE) {
+      try {
+        agendaHtml = await readFile(process.env.SBT_PALO_ALTO_AGENDA_FILE, "utf8");
+      } catch (error) {
+        console.warn(`Palo Alto captured agenda unavailable: ${error.message}`);
+      }
+    }
+    return withPrimeGovPreview(meeting, { agendaHtml, previousMeeting: previous?.meetings?.["palo-alto"] });
+  });
 
   for (const { city, baseUrl, calendarId, scheduleUrl } of CIVICENGAGE_CITIES) {
     await runSource(city, "CivicEngage", () => fetchCivicEngageMeeting(baseUrl, calendarId, { scheduleUrl }));

@@ -7,6 +7,7 @@ import {
   pacificDate,
   pacificDaysAgo,
 } from "./fundingAge.ts";
+import { fundingYearSummary } from "./techFunding.ts";
 
 const AUG28_MORNING = Date.parse("2026-08-28T07:17:00-07:00");
 const AUG28_LATE = Date.parse("2026-08-28T23:50:00-07:00");
@@ -75,4 +76,21 @@ test("fundingDateLabel falls back to an absolute Pacific date past 30 days", () 
 
 test("a future-dated round shows its date instead of a negative age", () => {
   assert.equal(fundingDateLabel("2026-09-10", AUG28), "Sep 10, 2026");
+});
+
+test("the funding recap uses the current Pacific year and excludes unannounced rounds", () => {
+  const rounds = [
+    { date: "2026-12-31", amount: "$1.5B", category: "hardware" },
+    { date: "2027-01-01", amount: "$23M", category: "robotics" },
+    { date: "2027-01-01", amount: "Undisclosed", category: "robotics" },
+    { date: "2027-01-02", amount: "$500M", category: "software" },
+  ] as const;
+  const beforeMidnight = pacificDate(Date.parse("2027-01-01T07:59:00Z"));
+  const afterMidnight = pacificDate(Date.parse("2027-01-01T08:00:00Z"));
+  assert.deepEqual(fundingYearSummary(rounds, beforeMidnight), {
+    year: "2026", roundCount: 1, total: "$1.5B", leadingCategory: ["hardware", 1],
+  });
+  assert.deepEqual(fundingYearSummary(rounds, afterMidnight), {
+    year: "2027", roundCount: 2, total: "$23M", leadingCategory: ["robotics", 2],
+  });
 });

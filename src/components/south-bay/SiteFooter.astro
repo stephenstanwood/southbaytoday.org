@@ -1,0 +1,39 @@
+---
+import { TABS } from "../../lib/south-bay/types";
+import { TAB_HREF } from "./Masthead";
+import StaticLinkStrip from "./StaticLinkStrip.astro";
+import NewsletterSignup from "./NewsletterSignup";
+import ReaderWidget from "./ReaderWidget";
+
+interface Props { signup?: boolean; days?: boolean; govCities?: boolean }
+const { signup = true, days, govCities } = Astro.props;
+---
+<footer class="sb-footer">
+  {signup && <div class="sb-footer-signup"><NewsletterSignup variant="minimal" client:visible /></div>}
+  <ul class="sb-footer-nav" aria-label="Sections">
+    {TABS.map((tab) => (
+      <li>
+        <a href={TAB_HREF[tab.id] ?? "/"}>{tab.label}</a>
+      </li>
+    ))}
+  </ul>
+  <p class="sb-footer-meta">
+    <span>
+      a project of{" "}
+      <a href="https://stanwood.dev" target="_blank" rel="noopener noreferrer" class="sb-footer-maker">
+        stanwood.dev
+      </a>
+    </span>
+    <span class="sb-footer-dot" aria-hidden="true">·</span>
+    <a href="/about">about</a>
+    <span class="sb-footer-dot" aria-hidden="true">·</span>
+    <a href="/newsletters">newsletter archive</a>
+    <span class="sb-footer-dot" aria-hidden="true">·</span>
+    <a href="/rss.xml">RSS</a>
+    <span class="sb-footer-dot" aria-hidden="true">·</span>
+    <a href="/privacy">privacy</a>
+  </p>
+  {(days || govCities) && <StaticLinkStrip days={days} govCities={govCities} />}
+  <ReaderWidget client:idle />
+  <p class="sb-footer-copy">© Stoa Works LLC</p>
+</footer>

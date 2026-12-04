@@ -197,6 +197,7 @@ if (!outputDir) {
         metrics.eventLeafPages += 1;
         const passed = /class=["']cal-passed["']/.test(html);
         const needsConfirmation = /<h1\b[^>]*\bdata-attendance-status=["']needs-confirmation["']/i.test(html);
+        const isOngoingListing = /<h1\b[^>]*\bdata-event-timing=["']ongoing["']/i.test(html);
         const events = parsedBlocks.flatMap((block) => collectTypedObjects(block, "Event"));
         if (passed) {
           if (events.length !== 0) {
@@ -210,6 +211,11 @@ if (!outputDir) {
           if (events.length !== 0) fail(`${url} needs organizer confirmation but still exposes ${events.length} Event object(s).`);
           if (!notice?.replace(/<[^>]+>/g, "").trim()) fail(`${url} needs organizer confirmation but has no visible attendance note.`);
           warn(`${url} awaits organizer confirmation; Event markup is intentionally omitted.`);
+        } else if (isOngoingListing) {
+          if (events.length !== 0) fail(`${url} is an ongoing listing but exposes a scheduled Event object.`);
+          if (!html.includes("Check the official page for visiting hours.")) {
+            fail(`${url} is an ongoing listing but does not explain where to verify visiting hours.`);
+          }
         } else {
           if (events.length !== 1) fail(`${url} must expose exactly one Event object; found ${events.length}.`);
           const event = events[0];

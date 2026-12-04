@@ -1,36 +1,35 @@
 ---
 import SignalShell from "../layouts/SignalShell.astro";
-import StaticLinkStrip from "../components/south-bay/StaticLinkStrip.astro";
-import upcomingData from "../data/south-bay/upcoming-events.json";
-import archiveData from "../data/south-bay/events-archive.json";
+import type { UpcomingEvent } from "../components/south-bay/views/EventsView";
 import { CITIES } from "../lib/south-bay/cities";
-import { eventListJsonLd, type SchemaEventRecord } from "../lib/south-bay/eventSchema";
-import { buildEventSlugs } from "../lib/south-bay/eventSlug";
-import { eventPagePool } from "../lib/south-bay/eventPagePool";
+import { parseClockTime } from "../lib/south-bay/calendarLink";
+import { eventListJsonLd } from "../lib/south-bay/eventSchema";
+import { buildEventsPayload } from "../lib/south-bay/eventsFeed";
+import { ptMinutesNow } from "../lib/south-bay/timeHelpers";
+import { todayPT } from "../lib/south-bay/useTodayPT";
+import "../styles/sbt/events.css";
 
-// The Events tab fetches its list after it loads, so crawlers never see the
-// rendered list — this build-time JSON-LD block is how today's events reach
-// search engines. The static /events/<date> pages carry the full window.
-const cityNames = new Map<string, string>(CITIES.map((c) => [c.id as string, c.name]));
-const allEvents = ((upcomingData as { events?: SchemaEventRecord[] }).events ?? []);
-const archived = ((archiveData as { events?: SchemaEventRecord[] }).events ?? []);
-const todayPt = new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
-const slugById = new Map<string, string>();
-for (const [slug, event] of buildEventSlugs(eventPagePool(allEvents, archived, todayPt))) {
-  if (event.id) slugById.set(String(event.id), slug);
-}
-const todaysEvents = allEvents
-  .filter((e) => e.date === todayPt && e.time)
-  .map((e) => {
-    const slug = e.id ? slugById.get(String(e.id)) ?? null : null;
-    return {
-      ...e,
-      cityName: e.city ? cityNames.get(e.city) ?? null : null,
-      pageUrl: slug ? `https://southbaytoday.org/event/${slug}` : null,
-    };
-  });
+const now = new Date();
+const todayPt = todayPT(now);
+const cityNames = new Map<string, string>(CITIES.map((c) => [c.id, c.name]));
+const todaysEvents = buildEventsPayload(0, todayPt).events
+  .filter((event) => event.date === todayPt && (event.time || event.timedEntry)) as unknown as UpcomingEvent[];
+const nowMins = ptMinutesNow(now);
+const initialEvents = todaysEvents
+  .map((event) => {
+    const clock = parseClockTime(event.time);
+    return { event, start: clock ? clock.h * 60 + clock.m : Infinity };
+  })
+  .filter(({ start }) => start > nowMins)
+  .sort((a, b) => a.start - b.start || a.event.title.localeCompare(b.event.title))
+  .slice(0, 15)
+  .map(({ event }) => event);
 
-const jsonLd = eventListJsonLd(todaysEvents, {
+const jsonLd = eventListJsonLd(todaysEvents.map((event) => ({
+  ...event,
+  cityName: event.locality || cityNames.get(event.city) || null,
+  pageUrl: event.eventPageUrl ? `https://southbaytoday.org${event.eventPageUrl}` : null,
+})), {
   name: "South Bay events today",
   url: "https://southbaytoday.org/events",
   limit: 40,
@@ -41,14 +40,11 @@ const jsonLd = eventListJsonLd(todaysEvents, {
   title="South Bay Events Today & This Weekend — South Bay Today"
   description="Find concerts, festivals, free events, and family outings today and this weekend in San José, Santa Clara, Campbell, and nearby South Bay cities."
   initialTab="events"
+  initialEvents={initialEvents}
+  initialEventCount={todaysEvents.length}
 >
   <Fragment slot="head">
     {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
-    {/* Start the 14-day feed during HTML parse instead of after the app
-        hydrates — EventsView's first fetch() then reuses this response.
-        crossorigin="anonymous" matches fetch()'s default credentials mode;
-        without it the preload is ignored and the feed downloads twice. */}
     <link rel="preload" href="/api/south-bay/upcoming-events-near" as="fetch" crossorigin="anonymous" />
   </Fragment>
-  <StaticLinkStrip days />
 </SignalShell>

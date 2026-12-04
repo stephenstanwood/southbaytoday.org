@@ -41,11 +41,6 @@
   color: var(--sb-light);
 }
 
-.tech-dot {
-  margin: 0 6px;
-  color: var(--sb-light);
-}
-
 /* Hero stats: line the value / label / note rows up across the four
    columns, so a two-line value ("Google & Apple") doesn't push its label
    out of step with its neighbors. (On phones the 2-up grid skips this.) */
@@ -81,7 +76,7 @@
   background: var(--tech-chip-bg, #fff);
   color: var(--tech-chip-ink, var(--sb-ink-2));
   font-family: var(--sb-mono);
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
   line-height: 1.35;
@@ -139,7 +134,7 @@
 
 .tech-leaderboard-row {
   display: grid;
-  grid-template-columns: 26px 36px minmax(150px, 1fr) minmax(80px, 2fr) 70px;
+  grid-template-columns: 26px 36px minmax(150px, 1fr) minmax(80px, 2fr) minmax(100px, 125px);
   align-items: center;
   gap: 14px;
   padding: 8px 12px 8px 8px;
@@ -185,7 +180,7 @@ a.tech-leaderboard-row:hover .tech-leaderboard-arrow-out {
 
 .tech-leaderboard-arrow-out {
   margin-left: 5px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--sb-light);
   transition: color 0.15s;
@@ -220,14 +215,23 @@ a.tech-leaderboard-row:hover .tech-leaderboard-arrow-out {
 
 .tech-leaderboard-num {
   display: flex;
-  align-items: baseline;
-  justify-content: flex-end;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
   font-family: var(--sb-mono);
   font-size: 14px;
   font-weight: 700;
   color: var(--sb-ink);
-  white-space: nowrap;
+  text-align: right;
   font-variant-numeric: tabular-nums;
+}
+
+.tech-job-scope {
+  color: var(--sb-muted);
+  font-family: var(--sb-sans);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
 }
 
 .tech-leaderboard-footnote {
@@ -239,58 +243,81 @@ a.tech-leaderboard-row:hover .tech-leaderboard-arrow-out {
   color: var(--sb-light);
 }
 
+/* ── Funding and company filters ── */
+.tech-directory {
+  display: grid;
+  gap: 12px;
+}
+
+.tech-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 640px;
+}
+
+.tech-filter {
+  display: grid;
+  gap: 4px;
+  color: var(--sb-muted);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.tech-filter select {
+  min-block-size: 42px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--sb-line-strong);
+  border-radius: var(--sb-radius-sm);
+  background: var(--sb-card);
+  color: var(--sb-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 550;
+}
+
+.tech-directory-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.tech-directory-count {
+  flex: 1 1 auto;
+  margin: 0;
+  color: var(--sb-muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.tech-filter-reset {
+  min-block-size: 40px;
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  color: var(--sb-accent-ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.tech-show-all {
+  min-block-size: 40px;
+}
+
 /* ── Recently Funded ── */
-.tech-funding {
-  overflow: hidden;
+.tech-funded-list {
+  margin: 0;
+  padding: 0;
   border: 1px solid var(--sb-line);
   border-radius: var(--sb-radius-md);
   background: var(--sb-card);
   box-shadow: var(--sb-shadow-sm);
-}
-
-.tech-funding-summary {
-  display: grid;
-  grid-template-columns: 216px minmax(0, 1fr);
-  align-items: center;
-  gap: 20px;
-  padding: 20px 24px;
-  border-bottom: 1px solid var(--sb-line);
-  background: linear-gradient(135deg, #f1fafb 0%, var(--sb-surface-tint) 70%);
-}
-
-.tech-funding-total strong {
-  display: block;
-  font-family: var(--sb-serif);
-  font-size: 38px;
-  font-weight: 900;
-  line-height: 1;
-  color: var(--sb-ink);
-  font-variant-numeric: lining-nums;
-}
-
-.tech-funding-total span {
-  display: block;
-  margin-top: 8px;
-  font-family: var(--sb-mono);
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--sb-muted);
-}
-
-.tech-funding-summary p {
-  max-width: 62ch;
-  margin: 0;
-  font-size: 14.5px;
-  line-height: 1.6;
-  color: var(--sb-muted);
-  text-wrap: pretty;
-}
-
-.tech-funded-list {
-  margin: 0;
-  padding: 0;
   list-style: none;
 }
 
@@ -312,6 +339,11 @@ a.tech-leaderboard-row:hover .tech-leaderboard-arrow-out {
 
 .tech-funded-row:hover {
   background: var(--sb-surface-warm);
+}
+
+.tech-funded-row:has(.tech-funded-link:focus-visible) {
+  outline: 2px solid var(--sb-accent-ink);
+  outline-offset: -2px;
 }
 
 .tech-funded-logo {
@@ -402,7 +434,7 @@ a.tech-leaderboard-row:hover .tech-leaderboard-arrow-out {
 }
 
 /* Breaks fall after a separator, never inside "Mountain View". */
-.tech-funded-where > span {
+.tech-funded-where > * {
   white-space: nowrap;
 }
 
@@ -437,7 +469,7 @@ a.tech-leaderboard-row:hover .tech-leaderboard-arrow-out {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 36px;
+  min-block-size: 40px;
   margin-top: 4px;
   padding: 6px 0;
   border: 0;
@@ -478,6 +510,7 @@ a.tech-leaderboard-row:hover .tech-leaderboard-arrow-out {
 }
 
 .tech-card {
+  position: relative;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -518,9 +551,40 @@ a.tech-leaderboard-row:hover .tech-leaderboard-arrow-out {
   color: var(--sb-ink);
 }
 
+.tech-card-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tech-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.tech-card-out {
+  color: var(--sb-muted);
+  font-family: var(--sb-sans);
+  font-size: 14px;
+}
+
+.tech-card-link:hover,
+.tech-card-link:focus-visible {
+  color: var(--tech-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.tech-card:has(.tech-card-link:focus-visible) {
+  outline: 2px solid var(--sb-accent-ink);
+  outline-offset: 2px;
+}
+
 .tech-card-ticker {
   font-family: var(--sb-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
   color: var(--sb-light);
@@ -579,7 +643,7 @@ a.tech-leaderboard-row:hover .tech-leaderboard-arrow-out {
 
 .tech-card-stat-label {
   font-family: var(--sb-mono);
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -588,7 +652,7 @@ a.tech-leaderboard-row:hover .tech-leaderboard-arrow-out {
 
 .tech-card-workforce-note {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 14px;
   line-height: 1.5;
   color: var(--sb-muted);
   text-wrap: pretty;
@@ -679,7 +743,7 @@ a.tech-leaderboard-row:hover .tech-leaderboard-arrow-out {
 
 .tech-workforce-out {
   margin-left: 4px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--sb-light);
 }
@@ -761,7 +825,7 @@ a.tech-workforce-row:hover .tech-workforce-out {
 
 .tech-spotlight-arrow {
   display: inline-block;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--sb-light);
   transition: color 0.15s, transform 0.2s var(--sb-ease);
@@ -817,16 +881,6 @@ a.tech-workforce-row:hover .tech-workforce-out {
 @media (max-width: 760px) {
   .tech-view {
     gap: 40px;
-  }
-
-  .tech-funding-summary {
-    grid-template-columns: 1fr;
-    gap: 10px;
-    padding: 18px 16px;
-  }
-
-  .tech-funding-total strong {
-    font-size: 34px;
   }
 
   .tech-funded-row {
@@ -893,7 +947,7 @@ a.tech-workforce-row:hover .tech-workforce-out {
   }
 
   .tech-leaderboard-row {
-    grid-template-columns: 20px 36px minmax(0, 1fr) auto;
+    grid-template-columns: 20px 36px minmax(0, 1fr) minmax(65px, 90px);
     grid-template-areas:
       "rank logo info num"
       "rank logo bar  num";
@@ -905,6 +959,12 @@ a.tech-workforce-row:hover .tech-workforce-out {
   .tech-leaderboard-logo { grid-area: logo; }
   .tech-leaderboard-info { grid-area: info; }
   .tech-leaderboard-num { grid-area: num; }
+
+  .tech-leaderboard-name,
+  .tech-leaderboard-meta {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
 
   .tech-leaderboard-bar-wrap {
     grid-area: bar;
@@ -950,191 +1010,12 @@ a.tech-workforce-row:hover .tech-workforce-out {
   }
 }
 
-/* ── Unrendered sections (FundingTicker, SvHistorySection) ──
-   These components are intentionally not called from TechnologyView; their
-   rules are kept as they were. */
-/* ── Funding ticker ──────────────────────────────────────────────── */
-.tech-ticker {
-  display: flex;
-  align-items: stretch;
-  background: linear-gradient(180deg, #faf5ff 0%, #f5f3ff 100%);
-  border: 1px solid #ddd6fe;
-  border-radius: 6px;
-  overflow: hidden;
-}
-
-.tech-ticker-label {
-  padding: 12px 14px;
-  font-size: 10px;
-  font-weight: 700;
-  font-family: 'Space Mono', monospace;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #6b21a8;
-  background: rgba(255,255,255,0.5);
-  border-right: 1px solid #ddd6fe;
-  align-self: stretch;
-  display: flex;
-  align-items: center;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.tech-ticker-viewport {
-  flex: 1;
-  overflow: hidden;
-  position: relative;
-  min-width: 0;
-  mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
-}
-
-.tech-ticker-track {
-  display: inline-flex;
-  gap: 0;
-  animation: tech-ticker-scroll 60s linear infinite;
-  will-change: transform;
-}
-
-.tech-ticker-viewport:hover .tech-ticker-track,
-.tech-ticker-track:focus-within {
-  animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tech-ticker-track {
-    animation: none;
+@media (max-width: 500px) {
+  .tech-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .tech-ticker-viewport {
-    overflow-x: auto;
-    mask-image: none;
-    -webkit-mask-image: none;
+
+  .tech-filter:last-child {
+    grid-column: 1 / -1;
   }
-}
-
-.tech-ticker-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 14px;
-  border-right: 1px solid #ede9fe;
-  text-decoration: none;
-  color: inherit;
-  white-space: nowrap;
-  transition: background 0.12s;
-}
-
-.tech-ticker-item:hover {
-  background: rgba(255,255,255,0.6);
-}
-
-.tech-ticker-text {
-  display: flex; flex-direction: column; gap: 1px;
-}
-
-.tech-ticker-name {
-  font-family: var(--sb-sans);
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--sb-ink);
-  line-height: 1.1;
-}
-
-.tech-ticker-meta {
-  display: flex;
-  gap: 6px;
-  font-size: 10px;
-  font-family: 'Space Mono', monospace;
-  line-height: 1.2;
-}
-
-.tech-ticker-amount {
-  color: #15803d; font-weight: 700;
-}
-
-.tech-ticker-round {
-  color: #6b21a8;
-}
-
-/* ── SV History milestones ───────────────────────────────────────── */
-.tech-milestone {
-  display: flex;
-  gap: 14px;
-  padding: 14px 16px;
-  background: #fdf8f0;
-  border: 1px solid var(--sb-border-light);
-  border-left: 4px solid #b45309;
-  border-radius: 6px;
-  align-items: flex-start;
-}
-
-.tech-milestone--upcoming {
-  background: #f9fafb;
-  border-left-color: #9ca3af;
-}
-
-.tech-milestone-top {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 4px;
-}
-
-.tech-milestone-name {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--sb-ink);
-  font-family: var(--sb-sans);
-}
-
-.tech-milestone-pill {
-  font-size: 10px;
-  font-weight: 700;
-  font-family: 'Space Mono', monospace;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 2px 7px;
-  border-radius: 3px;
-}
-
-.tech-milestone-pill--amber {
-  color: #b45309;
-  background: #fef3c7;
-}
-
-.tech-milestone-pill--gray {
-  color: #6b7280;
-  background: #f3f4f6;
-}
-
-.tech-milestone-loc {
-  font-size: 11px;
-  color: var(--sb-muted);
-  font-family: var(--sb-sans);
-}
-
-.tech-milestone-note {
-  margin: 0 0 6px;
-  font-size: 13px;
-  line-height: 1.55;
-  color: var(--sb-ink);
-}
-
-.tech-milestone-chm {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 11px;
-  color: #1d4ed8;
-  background: #eff6ff;
-  border: 1px solid #bfdbfe;
-  border-radius: 4px;
-  padding: 3px 8px;
-  margin-top: 2px;
-}
-
-@keyframes tech-ticker-scroll {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(-50%, 0, 0); }
 }

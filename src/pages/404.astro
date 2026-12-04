@@ -7,7 +7,7 @@ const title = "Page not found — South Bay Today";
 const description = "This page isn't on the calendar. Find today's plan, upcoming events, or a South Bay city page instead.";
 ---
 
-<CalendarShell title={title} description={description}>
+<CalendarShell noindex title={title} description={description}>
   <script is:inline>
     // The Astro analytics component stamps the build-time pathname, so every
     // missing URL reaches Vercel Web Analytics as one "/404" page row and the

@@ -1,34 +1,34 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
-import SignalApp from "../components/south-bay/SignalApp.tsx";
-import EventsApp from "../components/south-bay/apps/EventsApp.tsx";
-import GovApp from "../components/south-bay/apps/GovApp.tsx";
-import TechApp from "../components/south-bay/apps/TechApp.tsx";
-import FoodApp from "../components/south-bay/apps/FoodApp.tsx";
-import CampsApp from "../components/south-bay/apps/CampsApp.tsx";
-import type { Tab } from "../lib/south-bay/types";
-
+import { homePlanEventLinks } from "../lib/south-bay/homePlanEventLinks";
+import Masthead, { TAB_HREF } from "../components/south-bay/Masthead";
+import SiteFooter from "../components/south-bay/SiteFooter.astro";
+import SouthBayTodayView from "../components/south-bay/homepage/SouthBayTodayView";
+import EventsView, { type UpcomingEvent } from "../components/south-bay/views/EventsView";
+import GovernmentView from "../components/south-bay/views/GovernmentView";
+import TechnologyView from "../components/south-bay/views/TechnologyView";
+import FoodView from "../components/south-bay/views/FoodView";
+import CampsView from "../components/south-bay/views/CampsView";
 import { makeSeed, type CampIndex } from "../lib/south-bay/campDirectory";
 import campsIndex from "../data/south-bay/camp-finder-index.json";
+import type { Tab } from "../lib/south-bay/types";
 
 interface Props {
   title?: string;
   description?: string;
   initialTab?: Tab;
+  initialEvents?: UpcomingEvent[];
+  initialEventCount?: number;
   /** absolute URL for og:image / twitter:image (defaults to the site card) */
   ogImage?: string;
 }
 
-// Site styles load once for every page from BaseLayout (src/styles/sbt/).
-// The app shell server-renders at build time (client:load) on every page,
-// homepage included: crawlers and first paint get the masthead/nav/footer
-// plus each view's deterministic initial HTML. Views keep their first render
-// free of clock/localStorage/random reads (refined in mounted effects) so
-// hydration matches the build's HTML.
 const {
   title = "The South Bay Today",
   description = "What should we do today? Day plans, events, restaurants, and parks across Campbell, Los Gatos, Mountain View, San José, Palo Alto, and six more South Bay cities.",
-  initialTab,
+  initialTab = "overview",
+  initialEvents,
+  initialEventCount,
   ogImage,
 } = Astro.props;
 
@@ -41,19 +41,27 @@ const buildDayPt = new Date().toLocaleDateString("en-CA", { timeZone: "America/L
   title={title}
   description={description}
   ogImage={ogImage}
-  themeColor="#FFFFFF"
 >
   <Fragment slot="head">
     <slot name="head" />
   </Fragment>
 
-  {/* Each tab page hydrates an island that bundles its own view eagerly
-      (Astro can't put client:* on a dynamic tag, hence the explicit list). */}
-  {initialTab === "events" ? <EventsApp client:load buildDayPt={buildDayPt} />
-    : initialTab === "government" ? <GovApp client:load buildDayPt={buildDayPt} />
-    : initialTab === "technology" ? <TechApp client:load buildDayPt={buildDayPt} />
-    : initialTab === "food" ? <FoodApp client:load buildDayPt={buildDayPt} />
-    : initialTab === "camps" ? <CampsApp client:load seed={makeSeed(campsIndex as unknown as CampIndex, buildDayPt)} buildDayPt={buildDayPt} />
-    : <SignalApp client:load initialTab={initialTab} />}
-  <slot />
+  <script is:inline define:vars={{ tabs: TAB_HREF }}>
+    function followLegacyTab() {
+      const oldTab = location.hash.slice(1);
+      if (Object.hasOwn(tabs, oldTab)) location.replace(tabs[oldTab] + location.search);
+    }
+    followLegacyTab();
+    window.addEventListener("hashchange", followLegacyTab);
+  </script>
+  <Masthead activeTab={initialTab} />
+  <main class="sb-main" id="main-content">
+    {initialTab === "events" ? <EventsView client:load buildDayPt={buildDayPt} initialEvents={initialEvents} initialEventCount={initialEventCount} />
+      : initialTab === "government" ? <GovernmentView client:load buildDayPt={buildDayPt} />
+      : initialTab === "technology" ? <TechnologyView client:load buildDayPt={buildDayPt} />
+      : initialTab === "food" ? <FoodView client:load buildDayPt={buildDayPt} />
+      : initialTab === "camps" ? <CampsView client:load buildDayPt={buildDayPt} seed={makeSeed(campsIndex as unknown as CampIndex, buildDayPt)} />
+      : <SouthBayTodayView client:load eventLinks={homePlanEventLinks(buildDayPt)} buildDayPt={buildDayPt} />}
+  </main>
+  <SiteFooter signup={initialTab !== "overview"} days={initialTab === "events"} govCities={initialTab === "government"} />
 </BaseLayout>

@@ -101,7 +101,7 @@ export default function NewsletterSignup({
       <div className={isCard ? "sbt-nl-card sbt-nl-done" : "sbt-nl-done"} role="status">
         <p className="sbt-nl-done-title">Almost there. 📬</p>
         <p className="sbt-nl-done-text">
-          Check your inbox for a confirmation link. Click it and the first plan lands at 6:00&nbsp;AM.
+          Click the confirmation link in your inbox to get the newsletter every morning.
         </p>
       </div>
     );
@@ -153,7 +153,6 @@ export default function NewsletterSignup({
   if (isCard) {
     return (
       <div className="sbt-nl-card">
-        <div className="sbt-nl-eyebrow">Daily at 6:00&nbsp;AM</div>
         <div className="sbt-nl-headline">A fresh plan every morning.</div>
         <p className="sbt-nl-tagline">
           One email: the day's plan, what's new, what's opening, what city hall did. Once a day. That's the whole deal.
@@ -170,7 +169,6 @@ export default function NewsletterSignup({
   return (
     <div className="sbt-nl-inline">
       <div className="sbt-nl-inline-text">
-        <div className="sbt-nl-eyebrow">Daily at 6:00&nbsp;AM</div>
         <div className="sbt-nl-headline">A fresh plan every morning.</div>
         <p className="sbt-nl-tagline">
           Plus everything else we know about for the day.<br />

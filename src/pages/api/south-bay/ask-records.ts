@@ -3,7 +3,8 @@ import { MiniClaude } from "../../../lib/miniClaude";
 import { errJson, okJson, fetchWithTimeout, toErrMsg } from "../../../lib/apiHelpers";
 import { rateLimit, rateLimitResponse } from "../../../lib/rateLimit";
 import { CLAUDE_SONNET, extractText } from "../../../lib/models";
-import { CITIES } from "../../../lib/south-bay/cities";
+import { getCityName } from "../../../lib/south-bay/cities";
+import { COUNCIL_CITIES } from "../../../lib/south-bay/councilData";
 import type { City } from "../../../lib/south-bay/types";
 
 export const prerender = false;
@@ -17,6 +18,7 @@ interface StoaRecord {
   title: string;
   excerpt: string;
   keywords?: string[];
+  sourceUrl?: string;
 }
 
 interface Citation {
@@ -26,12 +28,10 @@ interface Citation {
   topic: string;
   title: string;
   excerpt: string;
+  sourceUrl?: string;
 }
 
-const VALID_CITY_IDS = new Set<City>(CITIES.map((c) => c.id));
-const CITY_ID_TO_NAME: Record<string, string> = Object.fromEntries(
-  CITIES.map((c) => [c.id, c.name]),
-);
+const VALID_CITY_IDS = new Set(COUNCIL_CITIES);
 
 // Tiny in-memory cache so identical follow-up queries (same city + question)
 // don't re-pay the Claude call. 30-min TTL is plenty for civic data.
@@ -61,16 +61,16 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     return errJson("Invalid JSON body", 400);
   }
 
-  const cityId = (body.city ?? "").trim().toLowerCase();
-  const query = (body.query ?? "").trim();
+  const cityId = typeof body?.city === "string" ? body.city.trim().toLowerCase() as City : null;
+  const query = typeof body?.query === "string" ? body.query.trim() : "";
 
-  if (!cityId || !VALID_CITY_IDS.has(cityId as City)) {
+  if (!cityId || !VALID_CITY_IDS.has(cityId)) {
     return errJson("Pick a city to search.", 400);
   }
   if (query.length < 2) return errJson("Query too short.", 400);
   if (query.length > 200) return errJson("Query too long.", 400);
 
-  const cityName = CITY_ID_TO_NAME[cityId];
+  const cityName = getCityName(cityId);
   const cacheKey = `${cityId}::${query.toLowerCase()}`;
   const hit = cache.get(cacheKey);
   if (hit && Date.now() - hit.ts < CACHE_TTL) {
@@ -83,7 +83,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const records = await searchStoa(cityName, query);
   if (records.length === 0) {
     const payload: AskResponse = {
-      answer: `I dug through every recent ${cityName} council meeting and didn't see anything specific about that. Try a different angle — e.g. one of the suggestions below — or ask in plain English about a topic you'd expect council to weigh in on.`,
+      answer: `I couldn't find matching records for ${cityName}. Try a shorter question or one of the suggestions below.`,
       followups: ["What's been the biggest housing decision recently?", "Any new park or trail funding?", "What's in the latest budget?"],
       citations: [],
       totalRecords: 0,
@@ -210,8 +210,10 @@ async function completeWithClaude(prompt: string): Promise<ClaudeAnswer> {
 
 async function searchStoa(cityName: string, query: string): Promise<StoaRecord[]> {
   const probes = buildSearchProbes(query);
+  // Stoa indexes ASCII city names, while reader-facing labels preserve accents.
+  const indexedCity = cityName.normalize("NFD").replace(/\p{M}/gu, "");
   const batches = await Promise.all(
-    probes.map((probe) => stoaFetch(new URLSearchParams({ city: cityName, q: probe, limit: "16" }))),
+    probes.map((probe) => stoaFetch(new URLSearchParams({ city: indexedCity, q: probe, limit: "16" }))),
   );
 
   const candidates = dedupeRecords(batches.flat());
@@ -382,6 +384,7 @@ function buildCitations(records: StoaRecord[], sourceIndices?: Array<number | st
     topic: r.topic,
     title: r.title,
     excerpt: truncate(r.excerpt || r.title, 260),
+    sourceUrl: r.sourceUrl && /^https?:\/\//i.test(r.sourceUrl) ? r.sourceUrl : undefined,
   }));
 }
 

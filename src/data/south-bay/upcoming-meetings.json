@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T05:39:28.908Z",
+  "generatedAt": "2026-12-04T23:01:24.734Z",
   "meetings": {
     "san-jose": {
       "date": "2026-12-08",
@@ -13,30 +13,30 @@
       "agendaItems": [
         {
           "title": "2027 Weed Abatement Program Commencement Report.",
-          "sequence": 42
+          "sequence": 1
         },
         {
-          "title": "Annual Comprehensive Financial Report for Fiscal Year Ended June 30, 2026. - TO BE HEARD CONCURRENTLY WITH ITEMS 3.4 AND 9.1",
-          "sequence": 46
+          "title": "Labor Negotiations Update.",
+          "sequence": 2
         },
         {
-          "title": "External Auditor’s Report: Report to Those Charged with Governance for the Year Ended June 30, 2026. - TO BE HEARD CONCURRENTLY WITH ITEMS 3.3 AND 9.1",
-          "sequence": 47
+          "title": "Annual Comprehensive Financial Report for Fiscal Year Ended June 30, 2026.",
+          "sequence": 3
+        },
+        {
+          "title": "External Auditor’s Report: Report to Those Charged with Governance for the Year Ended June 30, 2026.",
+          "sequence": 4
         },
         {
           "title": "Comprehensive Annual Debt Report for Fiscal Year Ended June 30, 2026.",
-          "sequence": 48
-        },
-        {
-          "title": "Amendment to the Advertising Concession Agreement with Clear Channel Outdoor, LLC.",
-          "sequence": 51
+          "sequence": 5
         }
       ],
       "confirmation": {
         "status": "confirmed",
         "provider": "legistar",
         "observedDate": "2026-12-08",
-        "sourceUrl": "https://webapi.legistar.com/v1/sanjose/Events?$filter=EventBodyName%20eq%20%27City%20Council%27%20and%20EventDate%20ge%20datetime%272026-12-03T00:00:00%27&$orderby=EventDate%20asc&$top=10"
+        "sourceUrl": "https://webapi.legistar.com/v1/sanjose/Events?$filter=EventBodyName%20eq%20%27City%20Council%27%20and%20EventDate%20ge%20datetime%272026-12-04T00:00:00%27&$orderby=EventDate%20asc&$top=10"
       }
     },
     "mountain-view": {
@@ -51,30 +51,30 @@
       "agendaItems": [
         {
           "title": "County Presentation on 2025-2030 Community Plan to End Homelessness",
+          "sequence": 1
+        },
+        {
+          "title": "Rowhouse Gatekeeper Project at 924-940 San Rafael Avenue - Zoning Map Amendment (Second Reading)",
+          "sequence": 2
+        },
+        {
+          "title": "City Code Amendments to Chapter 38: Regulating the Use of City Parks and Other City Facilities (Second Reading)",
+          "sequence": 3
+        },
+        {
+          "title": "Code Amendments Restricting Potable Irrigation of Nonfunctional Turfgrass and Updating the Recycled Water Service Area (Second Reading)",
+          "sequence": 4
+        },
+        {
+          "title": "Ordinances Amending Chapter 19 of the Mountain View City Code Relating to the Rental of Recreational Vehicles to be Used for Lodging within the Public Right-of-Way and Parking Unhitched Trailers in the Public Right-of-Way (Second Reading)",
           "sequence": 5
-        },
-        {
-          "title": "Fiscal Year 2025-26 Annual Compliance Reports for Development Impact Fees and Capacity Charges, and Informational Reporting of Park Land Dedication Fee",
-          "sequence": 14
-        },
-        {
-          "title": "R3 Zoning District Update-Adoption of R3 and R4 Zoning Ordinance Text and Zoning Map Amendments (Second Reading)",
-          "sequence": 11
-        },
-        {
-          "title": "Application to Renew City's Prohousing Designation",
-          "sequence": 15
-        },
-        {
-          "title": "Community for All Update and Action Plan",
-          "sequence": 16
         }
       ],
       "confirmation": {
         "status": "confirmed",
         "provider": "legistar",
         "observedDate": "2026-12-08",
-        "sourceUrl": "https://webapi.legistar.com/v1/mountainview/Events?$filter=EventBodyName%20eq%20%27City%20Council%27%20and%20EventDate%20ge%20datetime%272026-12-03T00:00:00%27&$orderby=EventDate%20asc&$top=10"
+        "sourceUrl": "https://webapi.legistar.com/v1/mountainview/Events?$filter=EventBodyName%20eq%20%27City%20Council%27%20and%20EventDate%20ge%20datetime%272026-12-04T00:00:00%27&$orderby=EventDate%20asc&$top=10"
       }
     },
     "sunnyvale": {
@@ -89,30 +89,30 @@
       "agendaItems": [
         {
           "title": "Discussion of Upcoming Selection of Vice Mayor",
-          "sequence": 5
-        },
-        {
-          "title": "Approve Sunnyvale Financing Authority Meeting Minutes of June 2, 2026",
-          "sequence": 30
-        },
-        {
-          "title": "Certification of the November 3, 2026 Election Results for Charter Amendment Ballot Measure G (Public Works Contracting), Charter Amendment Ballot Measure H (City Manager’s Authority to Settle Claims) and Charter Amendment Ballot Measure I (City Council Vacancies)",
-          "sequence": 23
+          "sequence": 1
         },
         {
           "title": "Award a Contract to American Asphalt Repair & Resurfacing Co., Inc. for the Slurry Seal 2026 B-SB1 Project in the Amount of $1,411,256.64, Determination of Bid Non-Responsiveness, and Finding of California Environmental Quality Act categorical exemption (PW27-08)",
-          "sequence": 18
+          "sequence": 2
         },
         {
-          "title": "Recognition of Outgoing Community Development Director",
-          "sequence": 12
+          "title": "Award a Five-Year Services Agreement to Zayo Group, LLC in the Amount of $685,788 for Network Connectivity Services to the City's Colocation Data Center and Disaster Recovery Site (F27-151)",
+          "sequence": 3
+        },
+        {
+          "title": "Accept $2,000,000 from the Community Project Funding/Congressionally Directed Spending Program for Safe Routes to Schools at Vargas & Lakewood Elementary Schools Project, Authorize the City Manager to Execute Grant-Related Documents, and Approve Budget Modification No. 10 in the Amount of $2,400,000",
+          "sequence": 4
+        },
+        {
+          "title": "Adopt a Resolution Approving the City Council Regular Meeting Calendar for April 2027 Through March 2028",
+          "sequence": 5
         }
       ],
       "confirmation": {
         "status": "confirmed",
         "provider": "legistar",
         "observedDate": "2026-12-08",
-        "sourceUrl": "https://webapi.legistar.com/v1/sunnyvaleca/Events?$filter=EventBodyName%20eq%20%27City%20Council%27%20and%20EventDate%20ge%20datetime%272026-12-03T00:00:00%27&$orderby=EventDate%20asc&$top=10"
+        "sourceUrl": "https://webapi.legistar.com/v1/sunnyvaleca/Events?$filter=EventBodyName%20eq%20%27City%20Council%27%20and%20EventDate%20ge%20datetime%272026-12-04T00:00:00%27&$orderby=EventDate%20asc&$top=10"
       }
     },
     "cupertino": {
@@ -133,18 +133,32 @@
     },
     "santa-clara": {
       "date": "2026-12-08",
-      "startTime": "19:00",
       "bodyName": "City Council and Authorities Concurrent",
-      "location": "Hybrid Meeting City Hall Council Chambers/Virtual",
-      "url": "https://santaclara.legistar.com/Calendar.aspx",
+      "startTime": "19:00",
       "closedSession": false,
-      "agendaItems": [],
+      "location": "Hybrid Meeting\r\nCity Hall Council Chambers/Virtual",
+      "url": "https://santaclara.legistar.com/MeetingDetail.aspx?LEGID=4895&GID=693&G=51628CB4-1CB3-4C6E-87AA-7605356B8A63",
+      "legistarEventId": 4895,
       "displayDate": "Tue, Dec 8",
+      "agendaItems": [
+        {
+          "title": "Acceptance of the Resignation of the District 2 Representative on the Community Advisory Committee (CAC), Notification of Vacancy, and Approval of the Appointment of District 2 Representative",
+          "sequence": 1
+        },
+        {
+          "title": "Action on a Resolution Declaring the Results of the Canvass of Returns of the Consolidated Municipal General Election held on November 3, 2026 with the Statewide Election",
+          "sequence": 2
+        },
+        {
+          "title": "Ceremonial Oaths Administered to Incoming Elected Officials",
+          "sequence": 3
+        }
+      ],
       "confirmation": {
         "status": "confirmed",
-        "provider": "legistar-public-calendar",
+        "provider": "legistar",
         "observedDate": "2026-12-08",
-        "sourceUrl": "https://santaclara.legistar.com/Calendar.aspx"
+        "sourceUrl": "https://webapi.legistar.com/v1/santaclara/Events?$filter=EventBodyName%20eq%20%27City%20Council%20and%20Authorities%20Concurrent%27%20and%20EventDate%20ge%20datetime%272026-12-04T00:00:00%27&$orderby=EventDate%20asc&$top=10"
       }
     },
     "palo-alto": {
@@ -171,7 +185,20 @@
       "location": "Saratoga Civic Theater, Council Chambers",
       "closedSession": false,
       "url": "https://www.saratoga.ca.us/AgendaCenter/ViewFile/Agenda/_12072026-1499",
-      "agendaItems": [],
+      "agendaItems": [
+        {
+          "title": "Declaration of the results for the November 3, 2026 General Municipal Election",
+          "sequence": 1
+        },
+        {
+          "title": "Oath of Office for Newly Elected City Council Members",
+          "sequence": 2
+        },
+        {
+          "title": "Appointment of Mayor & Vice Mayor",
+          "sequence": 3
+        }
+      ],
       "confirmation": {
         "status": "confirmed",
         "provider": "civicengage",
@@ -202,9 +229,22 @@
       "bodyName": "City Council Special Meeting",
       "location": null,
       "closedSession": false,
-      "url": "https://www.milpitas.gov/129/Agendas-Minutes",
+      "url": "https://milpitasca.portal.civicclerk.com/event/3070/files",
       "civicClerkEventId": 3070,
-      "agendaItems": [],
+      "agendaItems": [
+        {
+          "title": "Receive Report of Municipal Election Results of November 3, 2026, and Adopt a Resolution to Declare Final Results of Candidate and Ballot Measure Election",
+          "sequence": 1
+        },
+        {
+          "title": "Ceremonial Swearing-In of Re-Elected and Newly Elected City Officials",
+          "sequence": 2
+        },
+        {
+          "title": "Elect New Vice Mayor",
+          "sequence": 3
+        }
+      ],
       "confirmation": {
         "status": "confirmed",
         "provider": "civicclerk",
@@ -217,16 +257,37 @@
       "displayDate": "Tue, Dec 8",
       "startTime": "19:00",
       "bodyName": "City Council Regular Meeting",
-      "location": null,
+      "location": "City Council Chambers",
       "closedSession": false,
-      "url": "https://losaltosca.portal.civicclerk.com/event/3219/overview",
+      "url": "https://losaltosca.portal.civicclerk.com/event/3219/files",
       "civicClerkEventId": 3219,
-      "agendaItems": [],
+      "agendaItems": [
+        {
+          "title": "Award Design Contract to Freyer & Laureta, Inc. for the FY2026/27 Structural Reach Replacement, Project WW01002",
+          "sequence": 1
+        },
+        {
+          "title": "Approve Sewer System Management Plan (SSMP) Update",
+          "sequence": 2
+        },
+        {
+          "title": "Authorize the City Manager to Execute the Subdivision Improvement Agreement and Move to Approve Tract Map #10645 of 355 First Street",
+          "sequence": 3
+        },
+        {
+          "title": "Adopt a Resolution Endorsing the 2026-2030 Santa Clara County Community Plan to End Homelessness",
+          "sequence": 4
+        },
+        {
+          "title": "Adopt a Resolution accepting the Certification of Election Results from the Santa Clara County Registrar of Voters for the November 3, 2026 General Municipal Election",
+          "sequence": 5
+        }
+      ],
       "confirmation": {
         "status": "confirmed",
         "provider": "civicclerk",
         "observedDate": "2026-12-08",
-        "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-03T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
+        "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-04T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
       }
     },
     "los-gatos": {

@@ -30,6 +30,15 @@ test("the phantom December 10 tea URL redirects to the organizer's December 5 oc
   assert.equal(orphans.length, 0);
 });
 
+test("an older timed archive link survives the current publication check as a notice", () => {
+  const event = ev({ date: "2026-09-17", source: "Palo Alto Players", title: "Fall Play" });
+  assert.equal(isEventPublishable(event), false);
+  assert.equal(liveSlugs([], [event], TODAY).size, 0);
+  const { orphans } = resolveRetired({ entries: [] }, [], [event], TODAY);
+  assert.equal(orphans[0]?.slug, "2026-09-17-fall-play");
+  assert.equal(orphans[0]?.event.time, undefined);
+});
+
 test("a retired TBA game cannot keep advertising the extractor's invented kickoff", () => {
   const game = ev({
     id: "inbound-smu", title: "Stanford Football vs. SMU", date: "2026-11-28",

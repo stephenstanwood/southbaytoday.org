@@ -6243,6 +6243,15 @@ export function polishReviewedEventCopy(event) {
         "Kids can drop in at Alviso Library to hear a story or practice reading aloud with a volunteer, one-on-one or in a small group.",
       );
   }
+  // The Dec. 4 city newsletter printed a disputed 13-hour span for this session.
+  if (next.source === "City Newsletter" && next.date === "2026-12-12"
+      && next.url === "https://www.santaclaraca.gov/Home/Components/Calendar/Event/114648/"
+      && typeof next.description === "string") {
+    next.description = next.description.replace(
+      /(?:^| )The listing gives the time as 10:30 AM\s*[-–—]\s*11:30 PM, so the end time is unclear\./,
+      "",
+    );
+  }
   // Cached Reading with Pets copy can still name the room after fact-checking removed it.
   if (next.source === "City Newsletter" && next.title === "Reading with Pets at Central Park Library"
       && next.venue === "Central Park Library" && next.registration === "required"

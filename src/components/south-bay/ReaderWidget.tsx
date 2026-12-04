@@ -115,10 +115,7 @@ export default function ReaderWidget() {
     setStatus('open');
   };
 
-  // Styles live in chrome.css (.rw-*). The fixed FAB sits above the safe-area
-  // inset (iOS home-indicator strip) and rests at reduced opacity so it doesn't
-  // permanently occlude trailing page content; .sb-main gets matching bottom
-  // padding on phones.
+  // On phones the trigger sits in the footer; the dialog opens in the viewport.
   if (status === 'idle') {
     return (
       <button ref={fabRef} type="button" className="rw-fab" onClick={openFromButton} aria-label="Submit a tip or feedback">

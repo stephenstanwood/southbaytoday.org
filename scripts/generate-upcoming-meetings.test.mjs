@@ -1,9 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import {
-  LEGISTAR_CITIES, fetchCivicEngageMeeting, fetchNextMeeting, findNextCouncilMeeting, isSubstantiveItem,
+  LEGISTAR_CITIES, fetchCivicEngageMeeting, fetchEscribeMeeting, fetchNextMeeting, findNextCouncilMeeting, isSubstantiveItem,
 } from './generate-upcoming-meetings.mjs';
 import { ptDateISO } from './lib/civic-meetings.mjs';
+import { agendaPreview, extractLegistarPublicTitles, extractPdfAgendaTitles, withPrimeGovPreview } from './lib/upcoming-council-agendas.mjs';
 import { fetchLosGatosMeeting, LOS_GATOS_MEETINGS_PAGE, losGatosScheduleUrl,
   nextLosGatosScheduleDate } from './lib/los-gatos-meetings.mjs';
 import {
@@ -424,4 +426,84 @@ test('San Jose session headings do not become agenda previews, including a cance
   assert.equal(isSubstantiveItem('Evening Session, Council Chambers, City Hall – Cancelled'), false);
   assert.equal(isSubstantiveItem('Afternoon Session, Council Chambers, City Hall'), false);
   assert.equal(isSubstantiveItem('Approval of Cancellation of the Services Agreement with the Contractor.'), true);
+});
+
+
+test('agenda previews strip concurrent-hearing instructions and minutes ratification', () => {
+  const title = 'Funding for the South Bay Housing Program.';
+  assert.deepEqual(agendaPreview([
+    'Approve Sunnyvale Financing Authority Meeting Minutes of June 2, 2026',
+    `Subject: ${title} - TO BE HEARD CONCURRENTLY WITH ITEMS 3.4 AND 9.1`,
+    title,
+  ]), [{ title, sequence: 1 }]);
+});
+
+test('Legistar public agenda items only attach to the matching meeting date', () => {
+  const contents = `<span id="ctl00_ContentPlaceHolder1_lblDate"><font>12/8/2026</font></span>
+    <table><tr id="ctl00_ContentPlaceHolder1_gridMain_ctl00__0">
+    <td>26-1068</td><td>1</td><td>2.</td><td></td><td>Public Hearing</td>
+    <td>Action on a Resolution Declaring the Results of the Municipal Election.</td></tr></table>`;
+  assert.deepEqual(extractLegistarPublicTitles(contents, '2026-12-08'), [
+    'Action on a Resolution Declaring the Results of the Municipal Election.',
+  ]);
+  assert.deepEqual(extractLegistarPublicTitles(contents, '2026-12-10'), []);
+});
+
+test('Campbell extracts the agenda from the dated eScribe meeting itself', async t => {
+  const id = 'ff75a7db-bf51-444d-b2ca-bc990d341db4';
+  const origin = 'https://pub-campbell.escribemeetings.com';
+  const meetingUrl = `${origin}/Meeting.aspx?Id=${id}&Agenda=Agenda&lang=English`;
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    if (url.endsWith('/GetCalendarMeetings')) {
+      assert.equal(options.method, 'POST');
+      return Response.json({ d: [{ ID:id, MeetingName:'City Council Regular Session Meeting', StartDate:'2026/12/01 19:00:00' }] });
+    }
+    assert.equal(url, meetingUrl);
+    return new Response('<div class="AgendaItemTitle"><a>Approval of November Council Meeting Minutes</a></div>'
+      + '<div class="AgendaItemTitle"><a>Consider adoption of a replacement housing ordinance</a></div>');
+  });
+  const meeting = await fetchEscribeMeeting('pub-campbell.escribemeetings.com', '2026-12-01');
+  assert.equal(meeting.url, meetingUrl);
+  assert.equal(meeting.startTime, '19:00');
+  assert.deepEqual(meeting.agendaItems.map(({ title }) => title), ['Consider adoption of a replacement housing ordinance']);
+});
+
+test('Saratoga special agendas can identify substantive unnumbered items', () => {
+  const outline = `
+    CALL TO ORDER
+    AGENDA ITEMS
+    Declaration of the results for the November 3, 2026 General Municipal Election
+    Recommended Action:
+    Adopt the results.
+    Staff Report
+    Appointment of Mayor & Vice Mayor
+    Recommended Actions:
+    Accept nominations for the office of Mayor.
+    ADJOURNMENT
+    An unrelated assignment after the meeting
+    Recommended Action:
+  `;
+  assert.deepEqual(extractPdfAgendaTitles(outline), [
+    'Declaration of the results for the November 3, 2026 General Municipal Election', 'Appointment of Mayor & Vice Mayor',
+  ]);
+});
+
+test('a captured official PrimeGov agenda matches the independently confirmed Pacific slot', () => {
+  const agendaHtml = readFileSync(new URL('./fixtures/primegov/council-oct26.html', import.meta.url), 'utf8');
+  const calendar = {
+    date:'2026-10-26', startTime:'17:30', bodyName:'City Council Special Meeting',
+    url:'https://www.paloalto.gov/Events-Directory/City-Clerk/2026/City-Council-Special-Meeting', agendaItems:[],
+  };
+  const published = withPrimeGovPreview(calendar, { agendaHtml });
+  assert.equal(published.agendaItems.length, 5);
+  assert.match(published.agendaItems[0].title, /Appointment of Candidates to the Public Art Commission/);
+  assert.ok(!published.agendaItems.some(({ title }) => /approval of minutes|^conference/i.test(title)));
+  assert.deepEqual(withPrimeGovPreview(calendar, { previousMeeting: published }), published);
+  for (const differentSlot of [
+    { date:'2026-10-27' }, { startTime:'18:30' }, { bodyName:'City Council Regular Meeting' },
+  ]) {
+    const updatedCalendar = { ...calendar, ...differentSlot };
+    assert.equal(withPrimeGovPreview(updatedCalendar, { agendaHtml }), updatedCalendar);
+    assert.equal(withPrimeGovPreview(updatedCalendar, { previousMeeting: published }), updatedCalendar);
+  }
 });

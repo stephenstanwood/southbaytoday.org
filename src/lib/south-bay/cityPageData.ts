@@ -6,7 +6,7 @@
 // city's data on every city page (open-now-candidates.json alone was ~340 KB
 // of CityPage's chunk). Now each page gets only its own city's slice, trimmed
 // to the fields CityPage renders:
-//   - getCityPageData(): what the server render needs, passed as island props
+//   - getCityPageData() and getCityEvents(): the static city slices, passed as props
 //     by src/pages/city/[slug].astro.
 //   - getOpenNowCandidates(): the "Open Right Now" pool, served as
 //     /city/<slug>/open-now.json and fetched after mount (see that endpoint).
@@ -21,7 +21,14 @@
 import upcomingMeetingsJson from "../../data/south-bay/upcoming-meetings.json";
 import digestsJson from "../../data/south-bay/digests.json";
 import openNowCandidatesJson from "../../data/south-bay/open-now-candidates.json";
-import { isPlaceTemporarilyUnavailable } from "./placeAvailability.mjs";
+import { isOpenNowVenue } from "./openNowVenue.mjs";
+import { isVirtualEvent } from "./eventFilters.mjs";
+import { isEventPublishable } from "./eventOccurrence.mjs";
+import { isDatedEvent } from "./eventPagePool";
+import { eventPermalink } from "./eventPermalinks";
+import { addDaysIso } from "./timeHelpers";
+import type { SchemaEventRecord } from "./eventSchema";
+import upcomingEventsJson from "../../data/south-bay/upcoming-events.json";
 import { campsForCity, type CityCamps } from "./cityCamps";
 
 // ── Types (what CityPage receives) ──
@@ -41,7 +48,7 @@ export type CityMeeting = {
 export type CityDigest = {
   meetingDate: string;
   meetingDateIso: string | null;
-  summary: string;
+  keyTopics: string[];
 };
 
 /** A top-rated place from open-now-candidates.json. */
@@ -56,6 +63,23 @@ export type OpenNowCandidate = {
   mapsUrl: string | null;
   url: string | null;
   photoRef: string | null;
+};
+
+export type CityEvent = {
+  id: string;
+  title: string;
+  date: string;
+  time: string | null;
+  endTime: string | null;
+  timedEntry: boolean;
+  venue: string | null;
+  category: string;
+  cost: string | null;
+  url: string | null;
+  eventPageUrl: string | null;
+  source: string;
+  kidFriendly: boolean;
+  virtual: boolean;
 };
 
 export type CityPageData = {
@@ -79,11 +103,13 @@ type RawDigest = {
   meetingDate?: string;
   meetingDateIso?: string | null;
   summary?: string | null;
+  keyTopics?: string[];
 };
 
 export type RawOpenNowCandidate = {
   id: string;
   name: string;
+  address: string;
   displayType?: string | null;
   category?: string | null;
   rating: number;
@@ -111,12 +137,16 @@ function meetingFor(cityId: string): CityMeeting | null {
 
 function digestFor(cityId: string): CityDigest | null {
   const d = (digestsJson as unknown as Record<string, RawDigest | undefined>)[cityId];
-  // CityHallPanel only shows a digest that has a summary.
-  if (!d?.summary) return null;
+  if (!d?.summary && !d?.keyTopics?.length) return null;
+  const topics = (d.keyTopics ?? []).filter((topic) => topic.trim());
+  const sentences = topics.length || !d.summary ? [] :
+    [...new Intl.Segmenter("en-US", { granularity: "sentence" }).segment(d.summary)]
+      .map(({ segment }) => segment.trim())
+      .filter((sentence) => !/\b(?:closed session|regular session|reconvene)\b/i.test(sentence) && !/^the (?:agenda|summary) (?:includes|lists)\b/i.test(sentence));
   return {
     meetingDate: d.meetingDate ?? "",
     meetingDateIso: d.meetingDateIso ?? null,
-    summary: d.summary,
+    keyTopics: (topics.length ? topics : sentences).slice(0, 2),
   };
 }
 
@@ -130,7 +160,7 @@ export function selectOpenNowCandidates(
   cityId: string,
 ): OpenNowCandidate[] {
   return (byCity[cityId] ?? [])
-    .filter((place) => !isPlaceTemporarilyUnavailable(place))
+    .filter((place) => isOpenNowVenue(place, cityId))
     .map((p) => ({
       id: p.id,
       name: p.name,
@@ -158,4 +188,38 @@ export function getCityPageData(cityId: string, _cityName: string): CityPageData
 export function getOpenNowCandidates(cityId: string): OpenNowCandidate[] {
   const byCity = (openNowCandidatesJson as unknown as { cities?: Record<string, RawOpenNowCandidate[]> }).cities ?? {};
   return selectOpenNowCandidates(byCity, cityId);
+}
+
+type RawEvent = SchemaEventRecord & {
+  category?: string | null;
+  source?: string | null;
+  kidFriendly?: boolean;
+  ongoing?: boolean;
+  timedEntry?: boolean;
+};
+
+/** The event list paints from a compact city slice in the static HTML. */
+export function getCityEvents(cityId: string, cityName: string, buildDayPt: string) {
+  const snapshot = upcomingEventsJson as { generatedAt?: string; events?: RawEvent[] };
+  const horizon = addDaysIso(buildDayPt, 14);
+  const weekOut = addDaysIso(buildDayPt, 7);
+  const events: CityEvent[] = [];
+  const forSchema: SchemaEventRecord[] = [];
+  for (const event of snapshot.events ?? []) {
+    if (!event.id || !event.title || !event.date || event.city !== cityId ||
+        event.date < buildDayPt || event.date > horizon ||
+        (event.ongoing && !event.timedEntry) || !isEventPublishable(event)) continue;
+    const eventPageUrl = eventPermalink(event, buildDayPt);
+    events.push({
+      id: event.id, title: event.title, date: event.date,
+      time: event.time ?? null, endTime: event.endTime ?? null, timedEntry: event.timedEntry === true,
+      venue: event.venue ?? null, category: event.category ?? "", cost: event.cost ?? null,
+      url: event.url ?? null, eventPageUrl, source: event.source ?? "",
+      kidFriendly: event.kidFriendly === true, virtual: isVirtualEvent(event),
+    });
+    if (event.date <= weekOut && isDatedEvent(event)) {
+      forSchema.push({ ...event, cityName, pageUrl: eventPageUrl ? `https://southbaytoday.org${eventPageUrl}` : null });
+    }
+  }
+  return { events, forSchema, generatedAt: snapshot.generatedAt };
 }

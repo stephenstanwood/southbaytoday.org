@@ -21,8 +21,9 @@ specific one-off events retain a strong advantage. The model may exercise
 taste among close finalists, but its activity choice is ignored when it falls
 more than 10 deterministic score points behind the best available pillar.
 Routine listings with a 35-point-or-higher penalty do not enter regional
-finalist pools at all unless the reader explicitly locked one; city-scoped
-plans keep them available for genuinely thin local inventories.
+finalist pools at all unless the reader explicitly locked one. City-scoped
+plans keep most of them available for genuinely thin local inventories.
+Routine library skills classes need an explicit lock in either scope.
 Audience breadth is also a first-order quality signal. Affiliation-limited
 offers such as alumni nights, members-only previews, and institution-specific
 ticket sections remain searchable in the Events calendar, but do not enter an
@@ -202,9 +203,12 @@ city scopes and confirm all three reciprocal pairs, meal distances at or below
 
 ## Model routing and generation costs
 
-Visitor requests to `/api/plan-day` use `claude-sonnet-5-5` (including city
-pages and reshuffles). The Mini's existing default-plan LaunchAgent uses the
-same scoring and validation pipeline with a local Codex selector. It discovers
+City defaults for today and tomorrow are generated in both audiences during
+the static site build with the canonical ranking and pair validator. Opening a
+city page uses those embedded defaults. Explicit Reshuffle calls and other
+visitor requests to `/api/plan-day` use `claude-sonnet-5-5`. The Mini's existing
+regional default-plan LaunchAgent uses the same scoring and validation pipeline
+with a local Codex selector. It discovers
 the latest stable Sol with max effort, verifies ChatGPT login, strips API-key
 and endpoint environment overrides, and forces the OpenAI provider with
 ChatGPT auth. A missing login or usage cap fails closed; the prior published

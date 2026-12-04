@@ -107,6 +107,7 @@ export function parseAgendaOutline(text, { maxDetailChars = 260 } = {}) {
   // landscaping contract twice. Lock to the style of the first item seen and
   // let anything else fall through as detail, which is what it is.
   let style = null;
+  const seenNumbers = new Set();
 
   const flush = () => {
     if (!current) return;
@@ -136,8 +137,9 @@ export function parseAgendaOutline(text, { maxDetailChars = 260 } = {}) {
     // flat on its consent-calendar banner and every real 1.N item is then
     // rejected in favor of the nested recommended actions under them.
     const isNumberedBanner = match !== null && isBanner(match[2]);
-    if (match && !isNumberedBanner && (style === null || numberStyle(match[1]) === style)) {
+    if (match && !isNumberedBanner && !seenNumbers.has(match[1]) && (style === null || numberStyle(match[1]) === style)) {
       style ??= numberStyle(match[1]);
+      seenNumbers.add(match[1]);
       flush();
       current = { number: match[1], title: match[2], detail: [] };
       continue;

@@ -13,11 +13,13 @@ export const ROOT = dirname(fileURLToPath(import.meta.url));
 export const COPIED = [
   ["src/lib/placePhoto.mjs", "lib/placePhoto.mjs"],
   ["src/lib/photoCache.mjs", "lib/photoCache.mjs"],
+  ["src/lib/eventThumbnailResponse.mjs", "lib/eventThumbnailResponse.mjs"],
+  ["src/lib/south-bay/eventThumbnail.mjs", "lib/south-bay/eventThumbnail.mjs"],
   ["src/data/south-bay/venue-photos.json", "data/south-bay/venue-photos.json"],
 ];
 
 /** The project's own files, paths inside photo-cache/. */
-export const OWN = ["api/place-photo.mjs", "build.mjs", "ignore-build.mjs", "source-files.mjs", "package.json", "vercel.json"];
+export const OWN = ["api/place-photo.mjs", "api/event-thumbnail.mjs", "build.mjs", "ignore-build.mjs", "source-files.mjs", "package.json", "vercel.json"];
 
 export function sourceHash(root = ROOT) {
   const hash = createHash("sha256");

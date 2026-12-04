@@ -1,6 +1,6 @@
 /* Camps: the /camps directory (hero, interest tiles, finder, cities,
    organizations) and the static camp pages (/camps/<id>,
-   /camps/city|topic|operator/<slug>). Loaded site-wide from BaseLayout, so
+   /camps/city|topic|operator/<slug>). Loaded by the Camps routes, so
    every class here is camps- prefixed.
 
    The look is a summer poster series: the Recraft art set

@@ -64,6 +64,7 @@ export const LOGO_URL_BY_ID: Record<string, string> = {
 // we want to override the auto-derived value.
 export const LOGO_DOMAIN_BY_ID: Record<string, string> = {
   "applied-materials": "appliedmaterials.com",
+  "intel": "intel.com",
   "linkedin": "linkedin.com",
   "juniper": "juniper.net",
   "western-digital": "westerndigital.com",

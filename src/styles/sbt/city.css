@@ -1,5 +1,5 @@
 /* City pages (/city/<slug>) — CityPage.tsx.
-   BaseLayout loads this sheet site-wide with the other area sheets, so every
+   The city route loads this sheet together with home.css. Every
    selector is scoped by a `city-` class. Section heads reuse the shared
    `.sb-section-header` / `.sb-section-title` from chrome.css; the day plan
    reuses the homepage's `.sbt-plan-*` cards from home.css. */
@@ -137,20 +137,12 @@
 
 /* ── Day plan ──
    Cards, skeletons, and the loader are the homepage's own `.sbt-plan-*`
-   markup, styled by home.css (loaded site-wide). Only city-specific
+   markup, styled by home.css. Only city-specific
    placement lives here. */
 .city-plan {
   margin-top: 30px;
 }
 
-/* The homepage's question panel (.sbt-hero), minus its toolbar row. */
-.city-plan-hero .sbt-hero-title {
-  margin: 0;
-}
-
-/* Unsplash credit: on the homepage it sits under the thumbnail inside the
-   card link; here it follows the link (links can't nest), tucked under the
-   thumbnail column. */
 /* Photo fade shared by the Open Right Now cards. */
 .city-open-media img {
   position: absolute;
@@ -164,21 +156,6 @@
 
 .city-open-media img.is-loaded {
   opacity: 1;
-}
-
-/* Events skeleton: keeps the icon tile's box but lets the shimmer fill it. */
-.city-skel-box {
-  background: none;
-}
-
-.city-skel-box > .sb-skeleton {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-}
-
-.city-event-icon.city-skel-box {
-  position: relative;
 }
 
 /* ── Events ── */
@@ -231,7 +208,7 @@
 
 .city-seg-count {
   font-family: var(--sb-mono);
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -241,17 +218,6 @@
 
 .city-seg-btn[aria-pressed="true"] .city-seg-count {
   color: rgba(255, 255, 255, 0.82);
-}
-
-.city-seg-count .sb-skeleton {
-  width: 52px;
-  height: 9px;
-  margin: 2px 0;
-}
-
-.city-seg-btn[aria-pressed="true"] .sb-skeleton {
-  background: rgba(255, 255, 255, 0.22);
-  animation: none;
 }
 
 .city-events-tools {
@@ -327,7 +293,7 @@
   border-bottom: 1px solid var(--sb-line);
   background: var(--sb-surface-warm);
   font-family: var(--sb-mono);
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -415,7 +381,7 @@ a.city-event-link:focus-visible {
   align-self: center;
   padding: 3px 9px;
   border-radius: var(--sb-radius-pill);
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -473,10 +439,6 @@ a.city-event-link:focus-visible {
   color: var(--sb-muted);
 }
 
-.city-event--skeleton .city-event-link {
-  align-items: center;
-}
-
 /* ── Reddit tiles ── */
 .city-reddit-grid {
   display: grid;
@@ -523,7 +485,7 @@ a.city-event-link:focus-visible {
   border-radius: var(--sb-radius-pill);
   background: rgba(255, 255, 255, 0.95);
   color: var(--sb-ink);
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 800;
   line-height: 1;
   letter-spacing: 0.02em;
@@ -555,7 +517,7 @@ a.city-event-link:focus-visible {
   display: flex;
   flex-wrap: wrap;
   gap: 2px 6px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   color: rgba(255, 255, 255, 0.88);
   text-shadow: 0 1px 1px rgba(0, 0, 0, 0.4);
@@ -624,7 +586,7 @@ a.city-event-link:focus-visible {
 .city-open-kicker {
   overflow: hidden;
   font-family: var(--sb-mono);
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -730,7 +692,7 @@ a.city-event-link:focus-visible {
 .city-hall-kicker {
   margin: 0;
   font-family: var(--sb-mono);
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -772,19 +734,13 @@ a.city-event-link:focus-visible {
   color: var(--sb-light);
 }
 
-.city-hall-summary {
-  max-width: 65ch;
-  margin: 10px 0 0;
-  font-size: 14.5px;
-  line-height: 1.6;
-  color: var(--sb-muted);
-  text-wrap: pretty;
-}
-
 .city-hall-link {
+  display: inline-flex;
+  align-items: center;
   align-self: flex-start;
+  min-height: 44px;
   margin-top: auto;
-  padding-top: 14px;
+  padding-top: 4px;
   font-size: 13.5px;
   font-weight: 700;
   color: var(--sb-accent-ink);
@@ -797,13 +753,13 @@ a.city-event-link:focus-visible {
 }
 
 /* Meeting happening today: brand ink card with the day-arc edge. */
-.city-hall-card--tonight {
+.city-hall-card--today {
   background: var(--sb-ink);
   border-color: var(--sb-ink);
   color: #fff;
 }
 
-.city-hall-card--tonight::before {
+.city-hall-card--today::before {
   content: "";
   position: absolute;
   top: 0;
@@ -813,29 +769,35 @@ a.city-event-link:focus-visible {
   background: var(--sb-arc);
 }
 
-.city-hall-card--tonight .city-hall-kicker {
+.city-hall-card--today .city-hall-kicker {
   color: var(--sb-gold);
 }
 
-.city-hall-card--tonight .city-hall-title {
+.city-hall-card--today .city-hall-title {
   color: #fff;
 }
 
-.city-hall-card--tonight .city-hall-agenda li {
+.city-hall-card--today .city-hall-agenda li {
   border-left-color: rgba(255, 255, 255, 0.24);
   color: rgba(255, 255, 255, 0.88);
 }
 
-.city-hall-card--tonight .city-hall-agenda .city-hall-more {
+.city-hall-card--today .city-hall-agenda .city-hall-more {
   border-left-color: transparent;
   color: rgba(255, 255, 255, 0.7);
 }
 
-.city-hall-card--tonight .city-hall-link {
+.city-hall-card--today .city-hall-link {
   color: #d9c7ff;
 }
 
 /* ── Back row ── */
+.city-switch {
+  display: grid;
+  gap: 14px;
+  margin-top: clamp(32px, 5vw, 48px);
+}
+
 .city-backrow {
   display: flex;
   flex-wrap: wrap;

@@ -1,26 +1,42 @@
 import { useState, useEffect } from "react";
 import type { CSSProperties } from "react";
 import type { City } from "../../../lib/south-bay/types";
+import { getCityName } from "../../../lib/south-bay/cities";
+import { formatIsoDay } from "../../../lib/south-bay/timeHelpers";
+import { useTodayPT } from "../../../lib/south-bay/useTodayPT";
+import { shortForecastInfo } from "../../../lib/south-bay/weatherProvider.mjs";
 
 type ForecastDay = {
   date: string;
   emoji: string;
   desc: string;
   high: number;
-  low: number;
+  low: number | null;
   rainPct: number;
 };
 
-const DAY_LABELS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const SKELETON_DAYS = 5;
 
 interface Props {
-  homeCity: City | null;
+  homeCity: City;
+  buildDayPt: string;
+  initialForecast?: ForecastDay[];
+  showCity?: boolean;
 }
 
-function ptTodayISO(): string {
-  return new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
+/** Old nightly plans include the forecast's condition, high and rain odds.
+ *  SSR can use those known measurements until the full city forecast arrives. */
+export function forecastSeedFromPlans(plans: { planDate: string; weather: string | null }[]): ForecastDay[] {
+  const byDate = new Map<string, ForecastDay>();
+  for (const { planDate, weather } of plans) {
+    const match = weather?.match(/^(.+), high (-?\d+)°F(?:, (\d+)% chance of rain)?$/);
+    if (!match || byDate.has(planDate)) continue;
+    byDate.set(planDate, {
+      date: planDate, emoji: shortForecastInfo(match[1])[0], desc: match[1],
+      high: Number(match[2]), low: null, rainPct: Number(match[3] ?? 0),
+    });
+  }
+  return [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date));
 }
 
 // Colors verified >=4.5:1 against the composited warm page bg (#fbf1e6),
@@ -47,89 +63,77 @@ function tempTint(t: number): string {
   return "rgba(79,70,229,0.08)";
 }
 
-export default function ForecastCard({ homeCity }: Props) {
-  const [forecast, setForecast] = useState<ForecastDay[] | null>(null);
+export default function ForecastCard({ homeCity, buildDayPt, initialForecast, showCity = false }: Props) {
+  const todayISO = useTodayPT(buildDayPt);
+  const [live, setLive] = useState<{ city: City; date: string; days: ForecastDay[] } | null>(null);
   const [failed, setFailed] = useState(false);
-  const [todayISO, setTodayISO] = useState<string>(() => ptTodayISO());
-
-  // Roll the PT date forward once per minute so a tab left open past
-  // midnight refetches the forecast (dropping yesterday, marking the
-  // new day as TODAY).
-  useEffect(() => {
-    const id = setInterval(() => {
-      const next = ptTodayISO();
-      setTodayISO((prev) => (prev === next ? prev : next));
-    }, 60_000);
-    return () => clearInterval(id);
-  }, []);
+  const cityName = getCityName(homeCity);
 
   useEffect(() => {
-    const cityParam = homeCity ? `?city=${homeCity}` : "";
-    fetch(`/api/weather${cityParam}`)
-      .then((r) => r.json())
-      .then((d) => {
-        const next: ForecastDay[] | null = d.forecast ?? null;
-        setForecast(next);
-        setFailed(!next || next.length === 0);
+    const controller = new AbortController();
+    setFailed(false);
+    fetch(`/api/weather?city=${homeCity}`, { signal: controller.signal })
+      .then((response) => response.ok ? response.json() : null)
+      .then((data) => {
+        if (controller.signal.aborted) return;
+        if (data?.forecast?.length) setLive({ city: homeCity, date: todayISO, days: data.forecast });
+        else setFailed(true);
       })
-      .catch(() => setFailed(true));
+      .catch(() => { if (!controller.signal.aborted) setFailed(true); });
+    return () => controller.abort();
   }, [homeCity, todayISO]);
 
-  // Until the forecast lands, hold its exact footprint with a skeleton so
-  // the page below doesn't jump. A failed fetch (or an empty forecast)
-  // collapses the strip entirely.
-  if (!forecast || forecast.length === 0) {
-    if (failed) return null;
-    return (
-      <div className="sbt-fc" aria-hidden="true" style={{ "--sbt-fc-n": SKELETON_DAYS } as CSSProperties}>
-        {Array.from({ length: SKELETON_DAYS }, (_, i) => (
-          <div key={i} className="sbt-fc-day">
+  const liveForecast = live?.city === homeCity && live.date === todayISO ? live.days : null;
+  const forecast = (liveForecast ?? initialForecast ?? []).filter((day) => day.date >= todayISO);
+  if (!forecast.length && failed) return null;
+  const placeholders = liveForecast || failed ? 0 : Math.max(0, SKELETON_DAYS - forecast.length);
+
+  return (
+    <div className="sbt-fc-wrap">
+      {showCity && <p className="sbt-fc-caption">{cityName} forecast</p>}
+      <ul
+        className="sbt-fc"
+        aria-label={`${cityName} forecast`}
+        style={{ "--sbt-fc-n": forecast.length + placeholders } as CSSProperties}
+      >
+        {forecast.map((day) => {
+          const isToday = day.date === todayISO;
+          const label = isToday ? "Today" : formatIsoDay(day.date, { weekday: "short" });
+          const hasRainEmoji = /🌦|🌧|⛈|🌨/.test(day.emoji);
+          const showRain = day.rainPct >= 20 || hasRainEmoji;
+          const spoken = `${isToday ? "Today" : formatIsoDay(day.date, { weekday: "long" })}: ${day.desc || "forecast"}, high ${day.high}°${day.low === null ? "" : `, low ${day.low}°`}${showRain ? `, ${day.rainPct}% chance of rain` : ""}`;
+          return (
+            <li
+              key={day.date}
+              className={`sbt-fc-day${isToday ? " sbt-fc-day--today" : ""}`}
+              style={{ "--sbt-fc-color": tempColor(day.high), "--sbt-fc-tint": tempTint(day.high) } as CSSProperties}
+            >
+              <span className="sbt-sr">{spoken}</span>
+              <span className="sbt-fc-label" aria-hidden="true">{label}</span>
+              <div className="sbt-fc-main" aria-hidden="true">
+                <span className="sbt-fc-icon" title={day.desc || undefined}>{day.emoji}</span>
+                <span className="sbt-fc-hi">{day.high}°</span>
+              </div>
+              <div className="sbt-fc-sub" aria-hidden="true">
+                {day.low !== null && <span className="sbt-fc-lo">{day.low}°</span>}
+                {showRain && <span className="sbt-fc-rain">💧{day.rainPct}%</span>}
+              </div>
+            </li>
+          );
+        })}
+        {Array.from({ length: placeholders }, (_, i) => (
+          <li key={i} className="sbt-fc-day" aria-hidden="true">
             <span className="sbt-fc-label"><span className="sbt-fc-sk" style={{ width: 30 }} /></span>
             <div className="sbt-fc-main">
               <span className="sbt-fc-icon"><span className="sbt-fc-sk sbt-fc-sk--icon" /></span>
-              <span className="sbt-fc-hi"><span className="sbt-fc-sk" style={{ width: 44 }} /></span>
+              <span className="sbt-fc-hi"><span className="sbt-fc-sk" style={{ width: 40 }} /></span>
             </div>
             <div className="sbt-fc-sub">
               <span className="sbt-fc-lo"><span className="sbt-fc-sk" style={{ width: 24 }} /></span>
             </div>
-          </div>
-        ))}
-      </div>
-    );
-  }
-
-  return (
-    <ul
-      className="sbt-fc"
-      aria-label={`${forecast.length}-day forecast`}
-      style={{ "--sbt-fc-n": forecast.length } as CSSProperties}
-    >
-      {forecast.map((day) => {
-        const isToday = day.date === todayISO;
-        const d = new Date(day.date + "T12:00:00");
-        const label = isToday ? "Today" : DAY_LABELS[d.getDay()];
-        const hasRainEmoji = /🌦|🌧|⛈|🌨/.test(day.emoji);
-        const showRain = day.rainPct >= 20 || hasRainEmoji;
-        const spoken = `${isToday ? "Today" : DAY_NAMES[d.getDay()]}: ${day.desc || "forecast"}, high ${day.high}°, low ${day.low}°${showRain ? `, ${day.rainPct}% chance of rain` : ""}`;
-        return (
-          <li
-            key={day.date}
-            className={`sbt-fc-day${isToday ? " sbt-fc-day--today" : ""}`}
-            style={{ "--sbt-fc-color": tempColor(day.high), "--sbt-fc-tint": tempTint(day.high) } as CSSProperties}
-          >
-            <span className="sbt-sr">{spoken}</span>
-            <span className="sbt-fc-label" aria-hidden="true">{label}</span>
-            <div className="sbt-fc-main" aria-hidden="true">
-              <span className="sbt-fc-icon" title={day.desc || undefined}>{day.emoji}</span>
-              <span className="sbt-fc-hi">{day.high}°</span>
-            </div>
-            <div className="sbt-fc-sub" aria-hidden="true">
-              <span className="sbt-fc-lo">{day.low}°</span>
-              {showRain && <span className="sbt-fc-rain">💧{day.rainPct}%</span>}
-            </div>
           </li>
-        );
-      })}
-    </ul>
+        ))}
+      </ul>
+    </div>
   );
 }

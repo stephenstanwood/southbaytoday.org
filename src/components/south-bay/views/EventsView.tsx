@@ -9,9 +9,11 @@ import {
   matchesHolidayTheme,
   NAMED_HOLIDAYS,
 } from "../../../lib/south-bay/holidays";
-import { buildGoogleCalendarUrl } from "../../../lib/south-bay/calendarLink";
-import { todayPT, useTodayPT } from "../../../lib/south-bay/useTodayPT";
-import { weekendIsosFrom } from "../../../lib/south-bay/timeHelpers";
+import { buildGoogleCalendarUrl, parseClockTime } from "../../../lib/south-bay/calendarLink";
+import { useTodayPT } from "../../../lib/south-bay/useTodayPT";
+import { addDaysIso as addDays, ptMinutesNow, weekendIsosFrom } from "../../../lib/south-bay/timeHelpers";
+import { DEFAULT_EVENT_FILTERS, readEventFilters, writeEventFilters, type EventFilters } from "../../../lib/south-bay/eventSearchParams";
+import { readDayPlanKidsPreference } from "../../../lib/south-bay/dayPlanView";
 import {
   ARCHAEOLOGY_STUDENT_SHOWCASE,
   isVirtualEvent,
@@ -61,15 +63,14 @@ function meetingDisplayTitle(title: string, city: string): string {
 }
 
 interface Props {
-  selectedCities: Set<City>;
-  onToggleCity: (city: City) => void;
-  onToggleAllCities: () => void;
   /** Pacific date /events was built on. The first render uses it so hydration
    *  matches the static HTML. See useTodayPT. */
   buildDayPt?: string;
+  initialEvents?: UpcomingEvent[];
+  initialEventCount?: number;
 }
 
-interface UpcomingEvent {
+export interface UpcomingEvent {
   id: string;
   title: string;
   date: string;
@@ -85,6 +86,7 @@ interface UpcomingEvent {
   cost: string;
   description: string;
   url: string;
+  eventPageUrl?: string | null;
   source: string;
   kidFriendly: boolean;
   ongoing?: boolean;
@@ -103,9 +105,9 @@ interface UpcomingEvent {
 
 interface FeedState {
   events: UpcomingEvent[];
-  /** "near" = the 14-day slice from /upcoming-events-near; "full" = everything. */
-  stage: "near" | "full";
-  /** Last date the near slice covers (its `window.through`); null for the full feed. */
+  /** The baked preview, the 14-day slice, or the full feed. */
+  stage: "initial" | "near" | "full";
+  /** Last date the slice covers; null for the full feed. */
   through: string | null;
 }
 
@@ -136,7 +138,8 @@ function formatTimeRange(timeIn: string | null, endTimeIn: string | null, isSpor
   return `${time}–${endTime}`;
 }
 
-function hasNotStarted(time: string | null, nowMins: number): boolean {
+function hasNotStarted(time: string | null, nowMins: number | null): boolean {
+  if (nowMins === null) return true;
   if (!time) return true;
   const mins = parseTimeToMinutes(time);
   if (mins === null) return true;
@@ -148,18 +151,18 @@ function hasNotStarted(time: string | null, nowMins: number): boolean {
 // Long enough that someone checking once a day will still catch it; short
 // enough that it doesn't become wallpaper.
 const JUST_ADDED_WINDOW_HOURS = 72;
-function isJustAdded(firstSeenAt: string | null | undefined): boolean {
-  if (!firstSeenAt) return false;
+function isJustAdded(firstSeenAt: string | null | undefined, nowMs: number | null): boolean {
+  if (!firstSeenAt || nowMs === null) return false;
   const ts = new Date(firstSeenAt).getTime();
   if (!Number.isFinite(ts)) return false;
-  return (Date.now() - ts) <= JUST_ADDED_WINDOW_HOURS * 3600_000;
+  return (nowMs - ts) <= JUST_ADDED_WINDOW_HOURS * 3600_000;
 }
 
 // "Happening now": started, not yet ended. For events with no endTime, fall
 // back to a 2-hour fuzzy window (a typical performance/talk window).
 const FUZZY_DURATION_MIN = 120;
-function isInProgressNow(time: string | null, endTime: string | null, nowMins: number): boolean {
-  if (!time) return false;
+function isInProgressNow(time: string | null, endTime: string | null, nowMins: number | null): boolean {
+  if (!time || nowMins === null) return false;
   const start = parseTimeToMinutes(time);
   if (start === null) return false;
   if (start > nowMins) return false;
@@ -172,18 +175,15 @@ const TONIGHT_FROM_MIN = 17 * 60; // 5 PM
 
 // Live PT minutes — re-renders the page each minute so "starts in N min"
 // pills stay accurate when a tab is left open.
-function ptMinutesNow(): number {
-  const n = new Date();
-  const nPT = new Date(n.toLocaleString("en-US", { timeZone: "America/Los_Angeles" }));
-  return nPT.getHours() * 60 + nPT.getMinutes();
-}
-function useNowMinutes(): number {
-  const [mins, setMins] = useState<number>(() => ptMinutesNow());
+function useEventClock(): number | null {
+  const [nowMs, setNowMs] = useState<number | null>(null);
   useEffect(() => {
-    const id = setInterval(() => setMins(ptMinutesNow()), 60_000);
+    const update = () => setNowMs(Date.now());
+    update();
+    const id = setInterval(update, 60_000);
     return () => clearInterval(id);
   }, []);
-  return mins;
+  return nowMs;
 }
 
 // Kicker badge tones — colors live in events.css (.sb-event-badge--<tone>).
@@ -199,10 +199,10 @@ function urgencyPill(
   time: string | null,
   endTime: string | null,
   todayIso: string,
-  nowMins: number,
+  nowMins: number | null,
 ): UrgencyTag | null {
   if (date !== todayIso) return null;
-  if (!time) return null;
+  if (!time || nowMins === null) return null;
   const start = parseTimeToMinutes(time);
   if (start === null) return null;
   const end = endTime ? parseTimeToMinutes(endTime) : null;
@@ -222,16 +222,8 @@ function urgencyPill(
 }
 
 function parseTimeToMinutes(t: string): number | null {
-  const parts = t.split(/,/);
-  const target = parts[parts.length - 1].trim();
-  const m = target.match(/^(\d+)(?::(\d+))?\s*(am|pm)$/i);
-  if (!m) return null;
-  let h = parseInt(m[1]);
-  const min = parseInt(m[2] ?? "0");
-  const ampm = m[3].toLowerCase();
-  if (ampm === "pm" && h !== 12) h += 12;
-  if (ampm === "am" && h === 12) h = 0;
-  return h * 60 + min;
+  const clock = parseClockTime(t);
+  return clock ? clock.h * 60 + clock.m : null;
 }
 
 // Sort: pure start time ascending; events with no time come last
@@ -311,25 +303,19 @@ function normalizeEventForDisplay(event: UpcomingEvent): UpcomingEvent {
 
 // ── Date helpers ───────────────────────────────────────────────────────────
 
-function addDays(iso: string, n: number): string {
-  const d = new Date(iso + "T12:00:00");
-  d.setDate(d.getDate() + n);
-  return d.toLocaleDateString("en-CA");
-}
-
 function dayLabel(iso: string, todayIso: string, tomorrowIso: string): { primary: string; secondary: string } {
-  const d = new Date(iso + "T12:00:00");
-  const dateStr = d.toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
+  const d = new Date(`${iso}T12:00:00Z`);
+  const dateStr = d.toLocaleDateString("en-US", { timeZone: "UTC", weekday: "long", month: "short", day: "numeric" });
   if (iso === todayIso) return { primary: "TODAY", secondary: dateStr };
   if (iso === tomorrowIso) return { primary: "TOMORROW", secondary: dateStr };
-  const weekday = d.toLocaleDateString("en-US", { weekday: "long" }).toUpperCase();
-  const monthDay = d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  const weekday = d.toLocaleDateString("en-US", { timeZone: "UTC", weekday: "long" }).toUpperCase();
+  const monthDay = d.toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric" });
   return { primary: weekday, secondary: monthDay };
 }
 
 function shortDateLabel(iso: string): string {
-  const d = new Date(iso + "T12:00:00");
-  return d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+  const d = new Date(`${iso}T12:00:00Z`);
+  return d.toLocaleDateString("en-US", { timeZone: "UTC", weekday: "short", month: "short", day: "numeric" });
 }
 
 // ── Recurring detection ────────────────────────────────────────────────────
@@ -350,8 +336,8 @@ interface RecurringInfo {
 const DOW_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] as const;
 
 function dowFromIso(iso: string): number | null {
-  const d = new Date(iso + "T12:00:00");
-  const n = d.getDay();
+  const d = new Date(`${iso}T12:00:00Z`);
+  const n = d.getUTCDay();
   return Number.isFinite(n) ? n : null;
 }
 
@@ -406,12 +392,16 @@ function UpcomingEventCard({
   recurring,
   todayIso,
   nowMins,
+  nowMs,
+  kids,
 }: {
   event: UpcomingEvent;
   showDate?: boolean;
   recurring?: RecurringInfo | null;
   todayIso: string;
-  nowMins: number;
+  nowMins: number | null;
+  nowMs: number | null;
+  kids: boolean;
 }) {
   const badge = costBadge(event.cost);
   // Community/government events are always free, so the FREE badge adds nothing.
@@ -425,8 +415,7 @@ function UpcomingEventCard({
   const venuePhoto = event.photoRef && !virtual
     ? `/api/place-photo?ref=${encodeURIComponent(event.photoRef)}&w=240&h=240` : null;
   const [failedPhotos, setFailedPhotos] = useState<string[]>([]);
-  const [loadedPhoto, setLoadedPhoto] = useState<string | null>(null);
-  const photo = eventPhotoSources(event, venuePhoto).find(url => !failedPhotos.includes(url));
+  const photo = eventPhotoSources(event, venuePhoto, { thumbnail: true }).find(url => !failedPhotos.includes(url));
   const stockCredit = stockPhotoByUrl(photo);
   const regLabel = registrationLabel(event);
   const timeLabel = event.time ? formatTimeRange(event.time, event.endTime, event.category === "sports") : null;
@@ -445,12 +434,11 @@ function UpcomingEventCard({
         {photo ? (
           <img
             key={photo}
-            className={`sb-event-card-photo${loadedPhoto === photo ? " is-loaded" : ""}`}
+            className="sb-event-card-photo"
             src={photo}
             alt=""
             loading="lazy"
             decoding="async"
-            onLoad={() => setLoadedPhoto(photo)}
             onError={() => setFailedPhotos(failed => [...failed, photo])}
           />
         ) : (
@@ -503,7 +491,7 @@ function UpcomingEventCard({
                 {urgency.label}
               </span>
             )}
-            {!urgency && isJustAdded(event.firstSeenAt) && (
+            {!urgency && isJustAdded(event.firstSeenAt, nowMs) && (
               <span
                 className="sb-event-badge sb-event-badge--new"
                 title="Added to South Bay Today in the last 72 hours"
@@ -514,7 +502,9 @@ function UpcomingEventCard({
           </div>
 
           <h3 className="sb-event-card-title">
-            {event.url ? (
+            {event.eventPageUrl ? (
+              <a href={event.eventPageUrl}>{title}</a>
+            ) : event.url ? (
               <a
                 href={event.url}
                 target="_blank"
@@ -572,8 +562,8 @@ function UpcomingEventCard({
         )}
 
         <div className="sb-event-card-actions">
-          {event.date && event.city && !requiresAttendanceConfirmation(event) && (
-            <MakeItADayButton eventId={event.id} city={event.city} date={event.date} />
+          {event.id && event.date >= todayIso && event.city && !requiresAttendanceConfirmation(event) && (
+            <MakeItADayButton key={String(kids)} eventId={event.id} city={event.city} date={event.date} kids={kids} />
           )}
           <DirectionsButton event={event} />
           <AddToCalendarButton event={event} />
@@ -707,30 +697,33 @@ function DirectionsButton({ event }: { event: UpcomingEvent }) {
 
 // ── "Make it a day" button ─────────────────────────────────────────────────
 
-function MakeItADayButton({ eventId, city, date }: { eventId: string; city: string; date: string }) {
-  const [state, setState] = useState<"idle" | "loading" | "done">("idle");
+function MakeItADayButton({ eventId, city, date, kids }: { eventId: string; city: string; date: string; kids: boolean }) {
+  const [state, setState] = useState<"idle" | "loading" | "error">("idle");
+  const [planUrl, setPlanUrl] = useState<string | null>(null);
 
-  const handleClick = async (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    if (state !== "idle") return;
+  const handleClick = async () => {
+    if (state === "loading" || planUrl) return;
     setState("loading");
 
     try {
+      const lockedId = `event:${eventId}`;
       const planRes = await fetch("/api/plan-day", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           city,
           scope: "regional",
-          kids: false,
-          lockedIds: [`event:${eventId}`],
+          kids,
+          lockedIds: [lockedId],
           currentHour: 9,
           planDate: date,
         }),
       });
       if (!planRes.ok) throw new Error("plan failed");
       const planData = await planRes.json();
+      if (!Array.isArray(planData.cards) || !planData.cards.some((card: { id?: string }) => card.id === lockedId)) {
+        throw new Error("event missing from plan");
+      }
 
       const shareRes = await fetch("/api/share-plan", {
         method: "POST",
@@ -738,125 +731,124 @@ function MakeItADayButton({ eventId, city, date }: { eventId: string; city: stri
         body: JSON.stringify({
           cards: planData.cards,
           city: planData.city || city,
-          kids: false,
+          kids,
           weather: planData.weather,
           planDate: date,
         }),
       });
       if (!shareRes.ok) throw new Error("share failed");
       const { url } = await shareRes.json();
-
-      setState("done");
-      window.open(url, "_blank");
-    } catch {
+      if (typeof url !== "string") throw new Error("plan URL missing");
+      const path = new URL(url, window.location.origin).pathname;
+      if (!/^\/plan\/[a-f0-9]{16}\/?$/.test(path)) throw new Error("invalid plan URL");
+      setPlanUrl(path);
       setState("idle");
+    } catch {
+      setState("error");
     }
   };
 
   return (
-    <button
-      type="button"
-      onClick={handleClick}
-      disabled={state === "loading"}
-      aria-busy={state === "loading" || undefined}
-      className={`sb-btn sb-btn--quiet sb-event-action${state === "done" ? " sb-event-action--done" : ""}`}
-    >
-      {state === "loading" ? "Building…" : state === "done" ? "Plan ready" : "Plan day"}
-    </button>
+    <>
+      {planUrl ? (
+        <a className="sb-btn sb-btn--quiet sb-event-action sb-event-action--done" href={planUrl} target="_blank" rel="noopener">
+          Open day plan
+        </a>
+      ) : (
+        <button
+          type="button"
+          onClick={handleClick}
+          disabled={state === "loading"}
+          aria-busy={state === "loading" || undefined}
+          className="sb-btn sb-btn--quiet sb-event-action"
+        >
+          {state === "loading" ? "Building…" : state === "error" ? "Retry plan" : "Plan day"}
+        </button>
+      )}
+      <span className={state === "error" ? "sb-event-plan-error" : "sb-events-visually-hidden"} role="status">
+        {planUrl ? "Day plan ready." : state === "error" ? "Couldn’t build a plan for this event." : ""}
+      </span>
+    </>
   );
 }
 
 // ── Main view ──────────────────────────────────────────────────────────────
 
-export default function EventsView({ selectedCities, onToggleCity, onToggleAllCities, buildDayPt }: Props) {
-  const [category, setCategory] = useState<EventCategory | "all">("all");
+export default function EventsView({ buildDayPt, initialEvents, initialEventCount }: Props) {
+  const [filters, setFilters] = useState<EventFilters>(DEFAULT_EVENT_FILTERS);
   const [search, setSearch] = useState("");
-  const [showKidsOnly, setShowKidsOnly] = useState(false);
-  const [showFreeOnly, setShowFreeOnly] = useState(false);
-  // Tonight = today's events starting 5 PM or later that haven't begun yet.
-  // High-value toggle for "what's happening tonight?" — the most common
-  // question on a weekend afternoon.
-  const [showTonightOnly, setShowTonightOnly] = useState(false);
-  // Weekend = events on this Sat AND Sun, rendered grouped by day. The
-  // companion to Tonight: lets weekday users see the full weekend in one
-  // glance without flipping through date pills.
-  const [showWeekendOnly, setShowWeekendOnly] = useState(false);
-  // Live now = today's events that have started but haven't ended yet.
-  // Inverts the default "hide started events" rule so users can see the
-  // exhibit/festival/concert that's already going on right now.
-  const [showLiveNowOnly, setShowLiveNowOnly] = useState(false);
-  // Just added = events whose firstSeenAt is within the last 72 hours.
-  // Gives repeat visitors a way to scan only what's new since their last
-  // visit instead of re-reading the same list.
-  const [showJustAddedOnly, setShowJustAddedOnly] = useState(false);
-  // Active themed-holiday filter for a holiday that has theme keywords (e.g.
-  // Mother's Day → narrows that day's view to mom-themed picks instead of
-  // every event on Sunday). Auto-cleared when the user navigates to a
-  // different date so it doesn't sneakily filter unrelated days.
-  // Set from the `?holiday=` deep-link param after mount
-  // (/events?city=X&date=Y&holiday=Z).
-  const [activeThemedHolidayId, setActiveThemedHolidayId] = useState<string | null>(null);
-
-  // The build's day while hydrating, then the reader's (useTodayPT).
-  const todayIso = useTodayPT(buildDayPt);
-  const tomorrowIso = addDays(todayIso, 1);
-  // This weekend from today on: Sat + Sun, or just today on a Sunday. The
-  // feed keeps yesterday for paging back, and the lists only drop today's
-  // started events, so yesterday has to stay out of this set.
-  const weekendIsos = useMemo(() => weekendIsosFrom(todayIso), [todayIso]);
-
-  // Day selection — defaults to today; a `?date=YYYY-MM-DD` deep link is
-  // applied after mount (below) so the first render matches the server HTML.
-  const [selectedDate, setSelectedDate] = useState<string>(todayIso);
-  // When today moves on (hydrating an older build, or midnight in an open
-  // tab), a reader who was looking at today stays on today. The updater form
-  // lets a deep-linked date that lands in the same pass win.
-  const [prevTodayIso, setPrevTodayIso] = useState(todayIso);
-  if (prevTodayIso !== todayIso) {
-    setPrevTodayIso(todayIso);
-    setSelectedDate((cur) => (cur === prevTodayIso ? todayIso : cur));
-  }
-
-  // ── Feed loading ──
-  // Two-stage load. The 14-day near feed (~40% of the payload) paints the
-  // rail, the day list, and everything else inside its window right away. The
-  // full feed (~2.5 MB decompressed) follows as soon as the near slice has
-  // painted, or immediately when something needs it (search, a deep-linked
-  // date). Until it lands, anything that aggregates the whole feed — the
-  // Upcoming and Exhibits stats, Kids/Free/New and category/area counts,
-  // series badges, search — shows a loading state instead of a number that
-  // would jump, and a date past the near window shows skeleton rows rather
-  // than "nothing on the calendar". Every list the near slice can answer
-  // (dates inside its window, Tonight, Live now, Weekend) is identical in
-  // both feeds, so nothing reshuffles when the full feed swaps in.
-  const [feed, setFeed] = useState<FeedState | null>(null);
+  const searchEntry = useRef(false);
+  const [savedPlanKids, setSavedPlanKids] = useState(false);
+  const [feed, setFeed] = useState<FeedState | null>(() => initialEvents
+    ? { events: initialEvents, stage: "initial", through: buildDayPt ?? null }
+    : null);
   const [nearSettled, setNearSettled] = useState(false);
   const [fullFailed, setFullFailed] = useState(false);
   const [wantFullFeed, setWantFullFeed] = useState(false);
 
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const d = params.get("date");
-    // Compare with the reader's day: todayIso is still the build's here.
-    if (d && /^\d{4}-\d{2}-\d{2}$/.test(d) && d > todayPT()) {
-      setSelectedDate(d);
-      // We can't know yet whether that date falls inside the near window.
-      setWantFullFeed(true);
-    }
-    const h = params.get("holiday");
-    if (h && NAMED_HOLIDAYS.some((x) => x.id === h)) setActiveThemedHolidayId(h);
-    // Mount-only: deep links are read once, like the old state initializers.
-  }, []);
+  const {
+    category, cities, query, kids, free: showFreeOnly, recent: showJustAddedOnly,
+    mode, holiday: activeThemedHolidayId,
+  } = filters;
+  const showKidsOnly = kids === true;
+  const showTonightOnly = mode === "tonight";
+  const showWeekendOnly = mode === "weekend";
+  const showLiveNowOnly = mode === "live";
+  const isSearching = query.length > 0;
+  const searchQ = query.toLowerCase();
+  const todayIso = useTodayPT(buildDayPt);
+  const yesterdayIso = addDays(todayIso, -1);
+  const tomorrowIso = addDays(todayIso, 1);
+  const selectedDate = showTonightOnly || showLiveNowOnly ? todayIso : filters.date ?? todayIso;
+  const weekendIsos = useMemo(() => weekendIsosFrom(todayIso), [todayIso]);
+
+  const selectedCities = useMemo(() => new Set(cities ?? CITIES.map(({ id }) => id)), [cities]);
+  const allCities = cities === null;
+
+  useEffect(() => setSavedPlanKids(readDayPlanKidsPreference()), []);
 
   useEffect(() => {
-    // Near feed always loads — it's what paints the first real list. Only
-    // apply it if nothing has landed yet (a full-feed response always wins).
-    let cancelled = false;
-    fetch("/api/south-bay/upcoming-events-near")
+    const restore = () => {
+      searchEntry.current = false;
+      const next = readEventFilters(new URLSearchParams(window.location.search));
+      setFilters(next);
+      setSearch(next.query);
+      if (next.query || next.date) setWantFullFeed(true);
+    };
+    restore();
+    window.addEventListener("popstate", restore);
+    return () => window.removeEventListener("popstate", restore);
+  }, []);
+
+  const updateFilters = useCallback((patch: Partial<EventFilters>, history: "pushState" | "replaceState" = "pushState") => {
+    if (!("query" in patch)) searchEntry.current = false;
+    const next = { ...filters, ...patch };
+    setFilters(next);
+    const url = new URL(window.location.href);
+    writeEventFilters(url.searchParams, next);
+    if (url.search !== window.location.search) window.history[history](window.history.state, "", url);
+  }, [filters]);
+
+  useEffect(() => {
+    const nextQuery = search.trim();
+    if (nextQuery === query) return;
+    const timeout = window.setTimeout(() => {
+      // A burst of typing has one history entry. Back restores the filters
+      // from before the search, without walking every partial word.
+      updateFilters({ query: nextQuery, holiday: null }, searchEntry.current ? "replaceState" : "pushState");
+      searchEntry.current = true;
+      if (nextQuery) setWantFullFeed(true);
+    }, 150);
+    return () => window.clearTimeout(timeout);
+  }, [search, query, updateFilters]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/south-bay/upcoming-events-near", { signal: controller.signal })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
-        if (cancelled || !d) return;
-        setFeed((prev) => prev ?? {
+        if (controller.signal.aborted || !d) return;
+        setFeed((prev) => prev?.stage === "full" ? prev : {
           events: Array.isArray(d.events) ? d.events : [],
           stage: "near",
           through: typeof d.window?.through === "string" ? d.window.through : null,
@@ -864,76 +856,54 @@ export default function EventsView({ selectedCities, onToggleCity, onToggleAllCi
       })
       .catch(() => {})
       .finally(() => {
-        if (!cancelled) setNearSettled(true);
+        if (!controller.signal.aborted) setNearSettled(true);
       });
-    return () => { cancelled = true; };
+    return () => controller.abort();
   }, []);
 
   useEffect(() => {
     if (!wantFullFeed) return;
-    let cancelled = false;
-    fetch("/api/south-bay/upcoming-events")
+    const controller = new AbortController();
+    fetch("/api/south-bay/upcoming-events", { signal: controller.signal })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
       .then((d) => {
-        if (cancelled) return;
-        setFeed({ events: Array.isArray(d?.events) ? d.events : [], stage: "full", through: null });
+        if (!controller.signal.aborted) {
+          setFeed({ events: Array.isArray(d?.events) ? d.events : [], stage: "full", through: null });
+        }
       })
       .catch(() => {
-        // Keep whatever the near feed painted; it becomes the final answer.
-        if (!cancelled) setFullFailed(true);
+        if (!controller.signal.aborted) setFullFailed(true);
       });
-    return () => { cancelled = true; };
+    return () => controller.abort();
   }, [wantFullFeed]);
 
   useEffect(() => {
-    // Prefetch the full feed once the near slice has painted (on the next
-    // idle beat), with a 3s backstop if the near request is slow to settle.
+    // Fetch the larger feed on idle (or while the near response is stalled).
     if (wantFullFeed) return;
-    const w = window as Window & {
-      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-      cancelIdleCallback?: (id: number) => void;
-    };
-    if (nearSettled && w.requestIdleCallback) {
-      const id = w.requestIdleCallback(() => setWantFullFeed(true), { timeout: 1200 });
-      return () => w.cancelIdleCallback?.(id);
+    if (nearSettled && window.requestIdleCallback) {
+      const id = window.requestIdleCallback(() => setWantFullFeed(true), { timeout: 1200 });
+      return () => window.cancelIdleCallback(id);
     }
     const id = window.setTimeout(() => setWantFullFeed(true), nearSettled ? 250 : 3000);
     return () => window.clearTimeout(id);
   }, [wantFullFeed, nearSettled]);
 
-  // Whole-feed answers are final: the full feed landed, or it failed and the
-  // near slice is all we'll get.
-  const feedComplete = feed !== null && (feed.stage === "full" || fullFailed);
-  // Last date the loaded slice can vouch for while the full feed is pending.
-  const nearThrough = feed !== null && !feedComplete
-    ? (feed.through ?? addDays(todayIso, 14))
-    : null;
-  const loadFailed = feed === null && nearSettled && fullFailed;
-  const isLoadingEvents = feed === null && !loadFailed;
+  const initialOnly = feed?.stage === "initial";
+  const feedComplete = feed?.stage === "full" || (feed?.stage === "near" && fullFailed);
+  const feedExhausted = nearSettled && fullFailed;
+  const nearThrough = feed?.stage === "near" ? feed.through ?? addDays(todayIso, 14) : null;
 
   const allEvents = useMemo(
     () => (feed?.events ?? []).map(normalizeEventForDisplay),
     [feed],
   );
-  // Reclassify: an event with `ongoing: true` AND a clock time is a recurring
-  // event (weekly storytime, ESL class, multi-night theater run) that the
-  // multi-day-detection rules in generate-events.mjs over-flagged. Treat it
-  // as a normal event on its date so it shows up in the day view, not exiled
-  // to the Exhibits section. True exhibits have no clock time.
-  const upcomingEvents = useMemo(
-    () => allEvents.filter((e) => !e.ongoing || !!e.time),
-    [allEvents],
-  );
+  const upcomingEvents = useMemo(() => allEvents.filter((e) => Boolean(e.time || e.timedEntry)), [allEvents]);
   const ongoingEvents = useMemo(
-    () => allEvents.filter((e) => e.ongoing && !e.time && isOngoingExhibitEvent(e)),
+    () => allEvents.filter((e) => e.ongoing && !e.time && !e.timedEntry && isOngoingExhibitEvent(e)),
     [allEvents],
   );
 
-  // Build the recurring-series map once across the full upcoming set so cards
-  // can show "Every Tue" / "Recurring" badges without each one re-walking.
-  // Series detection needs the whole feed — a 14-day slice sees two or three
-  // dates of a weekly fixture and would mislabel or miss it — so badges wait
-  // for the full feed rather than change label when it lands.
+  // Series badges need the full feed to distinguish weeklies from short runs.
   const recurringMap = useMemo(
     () => (feedComplete ? computeRecurringMap(upcomingEvents) : null),
     [feedComplete, upcomingEvents],
@@ -941,343 +911,134 @@ export default function EventsView({ selectedCities, onToggleCity, onToggleAllCi
   const recurringFor = (e: UpcomingEvent): RecurringInfo | null =>
     recurringMap?.get(recurringKey(e.title, e.venue)) ?? null;
 
-  // Live ticker so "Starts in N min" / "Happening now" pills stay accurate
-  // when a tab is left open. Updates every 60s.
-  const nowMins = useNowMinutes();
+  const nowMs = useEventClock();
+  const nowMins = nowMs === null ? null : ptMinutesNow(new Date(nowMs));
+  // Keep a list's clock fixed for the day so cards do not disappear while
+  // someone reads. The small urgency labels keep ticking independently.
+  const [filterClock, setFilterClock] = useState<{ day: string; mins: number; ms: number } | null>(null);
+  useEffect(() => {
+    const now = new Date();
+    setFilterClock({ day: todayIso, mins: ptMinutesNow(now), ms: now.getTime() });
+  }, [todayIso]);
+  const filterNowMins = !initialOnly && filterClock?.day === todayIso ? filterClock.mins : null;
+  const filterNowMs = filterClock?.ms ?? null;
 
-  // The minute the lists and counts check today's events against: started
-  // ones drop out, and Live now keeps the ones still running. Unlike the
-  // ticker it holds still, so cards don't vanish while someone reads. It's
-  // read when the feed lands, so the first render reads no clock, and read
-  // again whenever today changes: a tab opened at 8 PM and back in use at
-  // 9 the next morning checks that day against 9 AM, not the 8 PM page load.
-  const [filterNow, setFilterNow] = useState<{ day: string; mins: number } | null>(null);
-  if (feed !== null && filterNow?.day !== todayIso) {
-    setFilterNow({ day: todayIso, mins: ptMinutesNow() });
-  }
-  // Every list is empty until the feed lands, so the fallback never counts.
-  const filterNowMins = filterNow?.mins ?? 0;
-
-  const allCities = selectedCities.size === CITIES.length;
-
-  // Search overrides single-day view
-  const isSearching = search.trim().length > 0;
-  const searchQ = search.trim().toLowerCase();
-
-  // The holiday object backing the active themed filter, plus its ISO date
-  // for the current year. Recomputed when the active id changes; null when
-  // no filter is set or the id no longer resolves.
   const themedHoliday = useMemo(() => {
-    if (!activeThemedHolidayId) return null;
-    const h = NAMED_HOLIDAYS.find((x) => x.id === activeThemedHolidayId);
-    if (!h) return null;
-    const iso = h.computeIso(Number(todayIso.slice(0, 4)));
-    return { holiday: h, iso };
-  }, [activeThemedHolidayId, todayIso]);
+    const holiday = NAMED_HOLIDAYS.find((item) => item.id === activeThemedHolidayId);
+    if (!holiday) return null;
+    const iso = holiday.computeIso(Number(selectedDate.slice(0, 4)));
+    return iso === selectedDate ? { holiday, iso } : null;
+  }, [activeThemedHolidayId, selectedDate]);
 
-  const matchesActiveThemedHoliday = useCallback((e: UpcomingEvent): boolean => {
-    if (!themedHoliday) return true;
-    // Only narrow the view on the holiday date itself — events on other
-    // dates pass through unaffected.
-    if (e.date !== themedHoliday.iso) return true;
-    const lower = `${e.title} ${e.blurb ?? ""} ${e.description ?? ""} ${e.venue ?? ""}`.toLowerCase();
-    return matchesHolidayTheme(themedHoliday.holiday, lower);
-  }, [themedHoliday]);
+  const matchesCity = useCallback((event: UpcomingEvent) =>
+    allCities || selectedCities.has(event.city as City), [allCities, selectedCities]);
+  const matchesCategory = useCallback((event: UpcomingEvent) =>
+    category === "all" || event.category === category, [category]);
+  const matchesQuery = useCallback((event: UpcomingEvent) => !isSearching ||
+    [event.title, event.blurb, event.description, event.city, event.locality, event.venue]
+      .some((field) => field?.toLowerCase().includes(searchQ)), [isSearching, searchQ]);
+  const matchesBasics = useCallback((event: UpcomingEvent) => {
+    if (!matchesQuery(event)) return false;
+    if (showKidsOnly && !event.kidFriendly) return false;
+    if (showFreeOnly && event.cost !== "free") return false;
+    if (showJustAddedOnly && !isJustAdded(event.firstSeenAt, filterNowMs)) return false;
+    return !themedHoliday || event.date !== themedHoliday.iso ||
+      matchesHolidayTheme(themedHoliday.holiday, eventTextBlob(event));
+  }, [matchesQuery, showKidsOnly, showFreeOnly, showJustAddedOnly, filterNowMs, themedHoliday]);
 
-  // Apply every active filter to an event. The lists below depend on this
-  // callback instead of naming filter state themselves, so a new filter only
-  // has to be added here and to this dep list.
-  const matchesFilters = useCallback((e: UpcomingEvent): boolean => {
-    if (!allCities && !selectedCities.has(e.city as City)) return false;
-    if (category !== "all" && e.category !== category) return false;
-    if (showKidsOnly && !e.kidFriendly) return false;
-    if (showFreeOnly && e.cost !== "free") return false;
-    if (showTonightOnly) {
-      if (e.date !== todayIso) return false;
-      if (!e.time) return false;
-      const m = parseTimeToMinutes(e.time);
-      if (m === null || m < TONIGHT_FROM_MIN) return false;
-    }
-    if (showWeekendOnly) {
-      if (!weekendIsos.includes(e.date)) return false;
-    }
-    if (showLiveNowOnly) {
-      if (e.date !== todayIso) return false;
-      if (!isInProgressNow(e.time, e.endTime, filterNowMins)) return false;
-    }
-    if (showJustAddedOnly && !isJustAdded(e.firstSeenAt)) return false;
-    if (!matchesActiveThemedHoliday(e)) return false;
-    if (isSearching) {
-      if (!e.title.toLowerCase().includes(searchQ) &&
-          !(e.blurb || "").toLowerCase().includes(searchQ) &&
-          !(e.description || "").toLowerCase().includes(searchQ) &&
-          !(e.city || "").toLowerCase().includes(searchQ) &&
-          !(e.venue || "").toLowerCase().includes(searchQ)) return false;
-    }
+  const startsTonight = useCallback((event: UpcomingEvent) =>
+    event.date === todayIso && !!event.time &&
+    (parseTimeToMinutes(event.time) ?? -1) >= TONIGHT_FROM_MIN, [todayIso]);
+  const isLive = useCallback((event: UpcomingEvent) =>
+    event.date === todayIso && isInProgressNow(event.time, event.endTime, filterNowMins), [todayIso, filterNowMins]);
+  const notStartedToday = useCallback((event: UpcomingEvent) =>
+    event.date !== todayIso || hasNotStarted(event.time, filterNowMins), [todayIso, filterNowMins]);
+  const matchesMode = useCallback((event: UpcomingEvent) => {
+    if (showLiveNowOnly) return isLive(event);
+    if (!isSearching && !notStartedToday(event)) return false;
+    if (showTonightOnly) return startsTonight(event);
+    if (showWeekendOnly) return weekendIsos.includes(event.date);
     return true;
-  }, [
-    allCities, selectedCities, category, showKidsOnly, showFreeOnly,
-    showTonightOnly, showWeekendOnly, showLiveNowOnly, showJustAddedOnly,
-    todayIso, filterNowMins, weekendIsos, matchesActiveThemedHoliday,
-    isSearching, searchQ,
-  ]);
+  }, [showLiveNowOnly, showTonightOnly, showWeekendOnly, isSearching, isLive, notStartedToday, startsTonight, weekendIsos]);
+  const matchesFilters = useCallback((event: UpcomingEvent) =>
+    matchesBasics(event) && matchesCity(event) && matchesCategory(event) && matchesMode(event),
+  [matchesBasics, matchesCity, matchesCategory, matchesMode]);
 
-  // Events visible for the currently selected day
-  const dayEvents = useMemo(() => {
-    if (isSearching) return [];
-    return upcomingEvents
-      .filter((e) => e.date === selectedDate)
-      .filter(matchesFilters)
-      // Hide today's events that have started — UNLESS the user has explicitly
-      // asked to see what's happening right now via the Live Now pill.
-      .filter((e) => showLiveNowOnly || !(e.date === todayIso && !hasNotStarted(e.time, filterNowMins)))
-      .sort(byStartTimeWithinDate);
-  }, [upcomingEvents, selectedDate, matchesFilters, showLiveNowOnly, todayIso, filterNowMins, isSearching]);
-
-  // Search-mode results (across all dates)
-  const searchResults = useMemo(() => {
-    if (!isSearching) return [];
-    return upcomingEvents
-      .filter(matchesFilters)
-      .filter((e) => e.date >= todayIso) // future only
-      .sort((a, b) => {
-        const dateCmp = a.date.localeCompare(b.date);
-        if (dateCmp !== 0) return dateCmp;
-        return byStartTimeWithinDate(a, b);
-      });
-  }, [upcomingEvents, matchesFilters, todayIso, isSearching]);
-
-  // Group search results by date for compact rendering
-  const searchGroups = useMemo(() => {
-    const groups: Record<string, UpcomingEvent[]> = {};
-    for (const e of searchResults) {
-      (groups[e.date] ||= []).push(e);
-    }
-    return Object.entries(groups).sort((a, b) => a[0].localeCompare(b[0]));
-  }, [searchResults]);
-
-  // Weekend-mode events — the weekend's days from today on, grouped by date
-  // for rendering. Today's started events (on a Sat or Sun) hide via
-  // hasNotStarted.
-  const weekendGroups = useMemo<[string, UpcomingEvent[]][]>(() => {
-    if (!showWeekendOnly || isSearching) return [];
-    const matches = upcomingEvents
-      .filter((e) => weekendIsos.includes(e.date))
-      .filter(matchesFilters)
-      .filter((e) => !(e.date === todayIso && !hasNotStarted(e.time, filterNowMins)))
-      .sort(byStartTimeWithinDate);
-    const groups: Record<string, UpcomingEvent[]> = {};
-    for (const e of matches) (groups[e.date] ||= []).push(e);
-    return weekendIsos
-      .filter((d) => (groups[d]?.length ?? 0) > 0)
-      .map((d) => [d, groups[d]] as [string, UpcomingEvent[]]);
-  }, [upcomingEvents, showWeekendOnly, weekendIsos, isSearching, matchesFilters, todayIso, filterNowMins]);
-
-  // Determine which dates have any events visible (after city/category/kids/search filters)
-  const datesWithEvents = useMemo(() => {
-    const set = new Set<string>();
-    for (const e of upcomingEvents) {
-      if (e.date < todayIso) continue;
-      if (!showLiveNowOnly && e.date === todayIso && !hasNotStarted(e.time, filterNowMins)) continue;
-      if (!matchesFilters(e)) continue;
-      set.add(e.date);
-    }
-    return [...set].sort();
-  }, [upcomingEvents, todayIso, filterNowMins, showLiveNowOnly, matchesFilters]);
-
-  // While only the near slice is loaded, a snap target past its window can't
-  // be known yet — hold the current date (showing skeleton rows) until the
-  // full feed answers, instead of snapping somewhere the full feed disagrees.
-  const clampPending = feed !== null
-    && !feedComplete
-    && !datesWithEvents.includes(selectedDate)
-    && !datesWithEvents.some((d) => d >= selectedDate);
-
-  // Auto-clamp selected date if it's no longer in datesWithEvents (e.g. user changed filters)
-  useEffect(() => {
-    if (isSearching) return;
-    // Nothing to clamp against until a feed has landed — clamping an empty
-    // list used to throw away `?date=` deep links before any data arrived.
-    if (feed === null || clampPending) return;
-    if (datesWithEvents.length === 0) {
-      if (selectedDate !== todayIso) setSelectedDate(todayIso);
-      return;
-    }
-    if (!datesWithEvents.includes(selectedDate)) {
-      // Snap to the nearest future date that has events
-      const nextDate = datesWithEvents.find((d) => d >= selectedDate) ?? datesWithEvents[0];
-      setSelectedDate(nextDate);
-    }
-  }, [datesWithEvents, selectedDate, todayIso, isSearching, feed, clampPending]);
-
-  // Auto-clear the themed-holiday filter when the user moves off the holiday
-  // date or starts a search. The filter is intentionally tied to that one
-  // date — silently filtering unrelated days would be surprising.
-  useEffect(() => {
-    if (!themedHoliday) return;
-    if (isSearching || selectedDate !== themedHoliday.iso) {
-      setActiveThemedHolidayId(null);
-    }
-  }, [themedHoliday, selectedDate, isSearching]);
-
-  // Per-category counts (for the category dropdown) — count across ALL
-  // upcoming events so users can see which categories have anything at all,
-  // regardless of which day is currently selected. Honors city, quick-filter,
-  // and search filters since those reflect the user's intent across the whole
-  // feed. Today's already-started events drop out as they do from the day
-  // list, except under Live now or a search, whose lists keep them.
-  const categoryCounts = useMemo(() => {
-    const counts: Record<string, number> = {};
-    for (const e of upcomingEvents) {
-      if (e.date < todayIso) continue;
-      if (!showLiveNowOnly && !isSearching && e.date === todayIso && !hasNotStarted(e.time, filterNowMins)) continue;
-      if (!allCities && !selectedCities.has(e.city as City)) continue;
-      if (showKidsOnly && !e.kidFriendly) continue;
-      if (showFreeOnly && e.cost !== "free") continue;
-      if (showTonightOnly) {
-        if (e.date !== todayIso) continue;
-        if (!e.time) continue;
-        const m = parseTimeToMinutes(e.time);
-        if (m === null || m < TONIGHT_FROM_MIN) continue;
-      }
-      if (showWeekendOnly) {
-        if (!weekendIsos.includes(e.date)) continue;
-      }
-      if (showLiveNowOnly) {
-        if (e.date !== todayIso) continue;
-        if (!isInProgressNow(e.time, e.endTime, filterNowMins)) continue;
-      }
-      if (showJustAddedOnly && !isJustAdded(e.firstSeenAt)) continue;
-      if (isSearching) {
-        if (!e.title.toLowerCase().includes(searchQ) &&
-            !(e.blurb || "").toLowerCase().includes(searchQ) &&
-            !(e.description || "").toLowerCase().includes(searchQ) &&
-            !(e.city || "").toLowerCase().includes(searchQ) &&
-            !(e.venue || "").toLowerCase().includes(searchQ)) continue;
-      }
-      counts[e.category] = (counts[e.category] || 0) + 1;
-    }
-    counts["all"] = Object.values(counts).reduce((a, b) => a + b, 0);
-    return counts;
-  }, [upcomingEvents, allCities, selectedCities, showKidsOnly, showFreeOnly, showTonightOnly, showWeekendOnly, showLiveNowOnly, showJustAddedOnly, weekendIsos, todayIso, filterNowMins, isSearching, searchQ]);
-
-  // Per-city counts (for badges on the Area chips) — same approach as
-  // categoryCounts but excludes the city filter so users can see what's
-  // available in each city given the current category, quick-filter, and
-  // search filters.
-  const cityCounts = useMemo(() => {
-    const counts: Record<string, number> = {};
-    let total = 0;
-    for (const e of upcomingEvents) {
-      if (e.date < todayIso) continue;
-      if (!showLiveNowOnly && !isSearching && e.date === todayIso && !hasNotStarted(e.time, filterNowMins)) continue;
-      if (category !== "all" && e.category !== category) continue;
-      if (showKidsOnly && !e.kidFriendly) continue;
-      if (showFreeOnly && e.cost !== "free") continue;
-      if (showTonightOnly) {
-        if (e.date !== todayIso) continue;
-        if (!e.time) continue;
-        const m = parseTimeToMinutes(e.time);
-        if (m === null || m < TONIGHT_FROM_MIN) continue;
-      }
-      if (showWeekendOnly) {
-        if (!weekendIsos.includes(e.date)) continue;
-      }
-      if (showLiveNowOnly) {
-        if (e.date !== todayIso) continue;
-        if (!isInProgressNow(e.time, e.endTime, filterNowMins)) continue;
-      }
-      if (showJustAddedOnly && !isJustAdded(e.firstSeenAt)) continue;
-      if (isSearching) {
-        if (!e.title.toLowerCase().includes(searchQ) &&
-            !(e.blurb || "").toLowerCase().includes(searchQ) &&
-            !(e.description || "").toLowerCase().includes(searchQ) &&
-            !(e.city || "").toLowerCase().includes(searchQ) &&
-            !(e.venue || "").toLowerCase().includes(searchQ)) continue;
-      }
-      counts[e.city] = (counts[e.city] || 0) + 1;
-      total++;
-    }
-    return { perCity: counts, total };
-  }, [upcomingEvents, category, showKidsOnly, showFreeOnly, showTonightOnly, showWeekendOnly, showLiveNowOnly, showJustAddedOnly, weekendIsos, todayIso, filterNowMins, isSearching, searchQ]);
-
-  // Ongoing/exhibits filter (separate from day view)
-  const filteredOngoing = useMemo(
-    () => ongoingEvents.filter(matchesFilters),
-    [ongoingEvents, matchesFilters],
+  const matchingEvents = useMemo(
+    () => upcomingEvents.filter(matchesFilters),
+    [upcomingEvents, matchesFilters],
   );
 
-  // Per-pill counts for Kids/Free/Tonight/Weekend badges. Each count answers
-  // "how many events would I see if I checked this box?" given the current
-  // city/category/search filters — independent of the other pill states so
-  // toggling one pill doesn't make the others' badges go to zero.
+  const dayEvents = useMemo(
+    () => isSearching ? [] : matchingEvents.filter((e) => e.date === selectedDate).sort(byStartTimeWithinDate),
+    [isSearching, matchingEvents, selectedDate],
+  );
+
+  const groupedEvents = useMemo(() => {
+    if (!isSearching && !showWeekendOnly) return [];
+    const groups: Record<string, UpcomingEvent[]> = {};
+    for (const event of matchingEvents) {
+      if (event.date >= todayIso) (groups[event.date] ||= []).push(event);
+    }
+    return Object.entries(groups)
+      .sort(([first], [second]) => first.localeCompare(second))
+      .map(([date, events]): [string, UpcomingEvent[]] => [date, events.sort(byStartTimeWithinDate)]);
+  }, [isSearching, showWeekendOnly, matchingEvents, todayIso]);
+
+  const datesWithEvents = useMemo(() => {
+    const dates = new Set(matchingEvents.filter((e) => e.date >= yesterdayIso).map((e) => e.date));
+    return [...dates].sort();
+  }, [matchingEvents, yesterdayIso]);
+
+  // Each facet counts the matches a reader could reach by changing that
+  // facet, given the other active filters.
+  const { categoryCounts, cityCounts } = useMemo(() => {
+    const byCategory: Record<string, number> = {};
+    const byCity: Record<string, number> = {};
+    let cityTotal = 0;
+    for (const event of upcomingEvents) {
+      if (event.date < todayIso || !matchesBasics(event) || !matchesMode(event)) continue;
+      if (matchesCity(event)) {
+        byCategory[event.category] = (byCategory[event.category] ?? 0) + 1;
+        byCategory.all = (byCategory.all ?? 0) + 1;
+      }
+      if (matchesCategory(event)) {
+        byCity[event.city] = (byCity[event.city] ?? 0) + 1;
+        cityTotal++;
+      }
+    }
+    return { categoryCounts: byCategory, cityCounts: { perCity: byCity, total: cityTotal } };
+  }, [upcomingEvents, todayIso, matchesBasics, matchesMode, matchesCity, matchesCategory]);
+
+  const filteredOngoing = useMemo(() => ongoingEvents.filter(matchesFilters), [ongoingEvents, matchesFilters]);
+
+  // Quick filters show their independent counts under the current query,
+  // category, and area. The Live count includes started events.
   const pillCounts = useMemo(() => {
     let kids = 0, free = 0, tonight = 0, weekend = 0, live = 0, justAdded = 0;
-    for (const e of upcomingEvents) {
-      if (e.date < todayIso) continue;
-      // Live count needs started-but-ongoing events, so don't apply the
-      // standard "hide started events" gate here. We bucket live separately.
-      const startedToday = e.date === todayIso && !hasNotStarted(e.time, filterNowMins);
-      if (!allCities && !selectedCities.has(e.city as City)) continue;
-      if (category !== "all" && e.category !== category) continue;
-      if (isSearching) {
-        if (!e.title.toLowerCase().includes(searchQ) &&
-            !(e.blurb || "").toLowerCase().includes(searchQ) &&
-            !(e.description || "").toLowerCase().includes(searchQ) &&
-            !(e.city || "").toLowerCase().includes(searchQ) &&
-            !(e.venue || "").toLowerCase().includes(searchQ)) continue;
-      }
-      if (e.date === todayIso && isInProgressNow(e.time, e.endTime, filterNowMins)) live++;
-      // Other pills only count not-yet-started events, like the day list.
-      // Search results keep today's started events, so a search counts them.
-      if (startedToday && !isSearching) continue;
-      if (e.kidFriendly) kids++;
-      if (e.cost === "free") free++;
-      if (e.date === todayIso && e.time) {
-        const m = parseTimeToMinutes(e.time);
-        if (m !== null && m >= TONIGHT_FROM_MIN) tonight++;
-      }
-      if (weekendIsos.includes(e.date)) weekend++;
-      if (isJustAdded(e.firstSeenAt)) justAdded++;
+    for (const event of upcomingEvents) {
+      if (event.date < todayIso || !matchesCity(event) || !matchesCategory(event) || !matchesQuery(event)) continue;
+      if (isLive(event)) live++;
+      if (!isSearching && !notStartedToday(event)) continue;
+      if (event.kidFriendly) kids++;
+      if (event.cost === "free") free++;
+      if (startsTonight(event)) tonight++;
+      if (weekendIsos.includes(event.date)) weekend++;
+      if (isJustAdded(event.firstSeenAt, filterNowMs)) justAdded++;
     }
     return { kids, free, tonight, weekend, live, justAdded };
-  }, [upcomingEvents, allCities, selectedCities, category, weekendIsos, todayIso, filterNowMins, isSearching, searchQ]);
+  }, [upcomingEvents, todayIso, matchesCity, matchesCategory, matchesQuery, isLive, isSearching,
+    notStartedToday, startsTonight, weekendIsos, filterNowMs]);
 
-  // Per-date counts for the 7-day strip — same filter logic as datesWithEvents
-  // but tallied per day so each pill in the strip can show how busy that day is.
-  // Tonight/Weekend toggles are intentionally NOT applied here: the strip is
-  // hidden in those modes anyway, and we want pure city/category/kids/free/
-  // new/search filtering so the numbers stay consistent with what the user
-  // sees when they tap a date pill. Live now isn't applied either: tapping any
-  // other day turns it off, so each pill still counts what that tap shows.
-  //
-  // Unlike dayEvents (which hides today's already-started events so the list
-  // reads as "what's still ahead"), this count intentionally does NOT apply
-  // hasNotStarted — it's the full day's total, matching what the static
-  // /events/[date] page and the "Today" hero stat report. That keeps the
-  // pill's number legible as "how many things are on the calendar today"
-  // even when some have already started; hasNotStarted still governs which
-  // events actually render in the list below (see dayEvents).
+  // The rail counts the whole calendar day, including started events.
   const eventCountByDate = useMemo(() => {
     const counts: Record<string, number> = {};
-    for (const e of upcomingEvents) {
-      if (e.date < todayIso) continue;
-      if (!allCities && !selectedCities.has(e.city as City)) continue;
-      if (category !== "all" && e.category !== category) continue;
-      if (showKidsOnly && !e.kidFriendly) continue;
-      if (showFreeOnly && e.cost !== "free") continue;
-      if (showJustAddedOnly && !isJustAdded(e.firstSeenAt)) continue;
-      if (isSearching) {
-        if (!e.title.toLowerCase().includes(searchQ) &&
-            !(e.blurb || "").toLowerCase().includes(searchQ) &&
-            !(e.description || "").toLowerCase().includes(searchQ) &&
-            !(e.city || "").toLowerCase().includes(searchQ) &&
-            !(e.venue || "").toLowerCase().includes(searchQ)) continue;
-      }
-      counts[e.date] = (counts[e.date] || 0) + 1;
+    for (const event of upcomingEvents) {
+      if (!matchesBasics(event) || !matchesCity(event) || !matchesCategory(event)) continue;
+      counts[event.date] = (counts[event.date] ?? 0) + 1;
     }
     return counts;
-  }, [upcomingEvents, allCities, selectedCities, category, showKidsOnly, showFreeOnly, showJustAddedOnly, todayIso, isSearching, searchQ]);
+  }, [upcomingEvents, matchesBasics, matchesCity, matchesCategory]);
 
   // Prev/next date buttons
   const prevDate = !isSearching && datesWithEvents.length > 0
@@ -1307,20 +1068,17 @@ export default function EventsView({ selectedCities, onToggleCity, onToggleAllCi
     !!activeThemedHolidayId,
     !allCities,
   ].filter(Boolean).length;
-  const visibleEventCount = isSearching
-    ? searchResults.length
-    : showWeekendOnly
-      ? weekendGroups.reduce((sum, [, events]) => sum + events.length, 0)
-      : dayEvents.length;
+  const groupCount = groupedEvents.reduce((sum, [, events]) => sum + events.length, 0);
 
-  // What the list area can show right now. Search spans every date, so it
-  // needs the full feed; the weekend and the rail's days sit inside the near
-  // window; a date past that window waits for the full feed.
+  // The preview is a sample of the unfiltered build day. A deep link or
+  // changed filter needs the actual feed before it can show a result count.
+  const usePreview = initialOnly && selectedDate === buildDayPt && activeFilterCount === 0 && !isSearching;
+  const waitingForNear = feed === null || (initialOnly && !usePreview);
+  const loadFailed = feedExhausted && waitingForNear;
   const searchPending = isSearching && !feedComplete && !loadFailed;
-  const dayPending = !loadFailed && (
-    isLoadingEvents || clampPending || (nearThrough !== null && selectedDate > nearThrough)
-  );
-  const listPending = isSearching ? searchPending : showWeekendOnly ? isLoadingEvents : dayPending;
+  const dayPending = !loadFailed && (waitingForNear || (!fullFailed && nearThrough !== null && selectedDate > nearThrough));
+  const listPending = isSearching ? searchPending : showWeekendOnly ? waitingForNear : dayPending;
+  const totalToday = usePreview ? initialEventCount ?? dayEvents.length : eventCountByDate[todayIso] ?? 0;
 
   const modeTitle = isSearching
     ? "Search results"
@@ -1337,8 +1095,8 @@ export default function EventsView({ selectedCities, onToggleCity, onToggleAllCi
       ? "Searching the full calendar…"
       : (
         <>
-          <strong>{searchResults.length.toLocaleString("en-US")} result{searchResults.length === 1 ? "" : "s"}</strong>
-          {" for "}&ldquo;{search.trim()}&rdquo;
+          <strong>{groupCount.toLocaleString("en-US")} result{groupCount === 1 ? "" : "s"}</strong>
+          {" for "}&ldquo;{query}&rdquo;
         </>
       )
     : showWeekendOnly
@@ -1349,12 +1107,38 @@ export default function EventsView({ selectedCities, onToggleCity, onToggleAllCi
           <span className="sb-events-mode-sep" aria-hidden="true">·</span>
           {listPending
             ? <><CountSkeleton className="sb-events-inline-skel" /><span className="sb-events-visually-hidden">Loading</span></>
-            : <strong>{eventsLabel(visibleEventCount)}</strong>}
+            : <strong>{usePreview
+              ? `${eventsLabel(totalToday)} today`
+              : `${eventsLabel(dayEvents.length)}${selectedDate === todayIso && mode === "day" ? " left today" : ""}`}</strong>}
         </>
       );
 
   // Keep the selected day in view when the rail scrolls sideways (phones).
   const railRef = useRef<HTMLDivElement>(null);
+  const areaRef = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const dismissOutside = (event: PointerEvent) => {
+      const area = areaRef.current;
+      if (area?.open && event.target instanceof Node && !area.contains(event.target)) area.open = false;
+    };
+    const dismissOnEscape = (event: KeyboardEvent) => {
+      const area = areaRef.current;
+      if (!area?.open || event.key !== "Escape") return;
+      const focusInside = area.contains(document.activeElement);
+      area.open = false;
+      if (focusInside) {
+        area.querySelector("summary")?.focus();
+        event.preventDefault();
+      }
+    };
+    document.addEventListener("pointerdown", dismissOutside);
+    document.addEventListener("keydown", dismissOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", dismissOutside);
+      document.removeEventListener("keydown", dismissOnEscape);
+    };
+  }, []);
+
   useEffect(() => {
     const rail = railRef.current;
     if (!rail || rail.scrollWidth <= rail.clientWidth + 1) return;
@@ -1365,23 +1149,27 @@ export default function EventsView({ selectedCities, onToggleCity, onToggleAllCi
     rail.scrollTo({ left, behavior: reduce ? "auto" : "smooth" });
   }, [selectedDate, isSearching, showWeekendOnly, showTonightOnly]);
 
+  const railDefaultEnd = addDays(todayIso, 6);
+  const railStart = selectedDate < todayIso ? selectedDate
+    : selectedDate > railDefaultEnd ? addDays(selectedDate, -6)
+      : todayIso;
+
   const chooseDate = (iso: string) => {
-    setSelectedDate(iso);
-    setActiveThemedHolidayId(null);
-    if (iso !== todayIso) setShowLiveNowOnly(false);
+    searchEntry.current = false;
+    updateFilters({ date: iso === todayIso ? null : iso, holiday: null, mode: "day" });
   };
 
   const clearFilters = () => {
+    searchEntry.current = false;
     setSearch("");
-    setCategory("all");
-    setShowKidsOnly(false);
-    setShowFreeOnly(false);
-    setShowTonightOnly(false);
-    setShowWeekendOnly(false);
-    setShowLiveNowOnly(false);
-    setShowJustAddedOnly(false);
-    setActiveThemedHolidayId(null);
-    if (!allCities) onToggleAllCities();
+    updateFilters({ ...DEFAULT_EVENT_FILTERS, date: filters.date });
+  };
+
+  const toggleCity = (city: City) => {
+    const nextCities = new Set(selectedCities);
+    if (nextCities.has(city)) nextCities.delete(city);
+    else nextCities.add(city);
+    updateFilters({ cities: nextCities.size === CITIES.length ? null : [...nextCities] });
   };
 
   const clearAction = activeFilterCount > 0 || isSearching ? (
@@ -1394,11 +1182,13 @@ export default function EventsView({ selectedCities, onToggleCity, onToggleAllCi
     <div className="sb-events-list">
       {events.map((event) => (
         <UpcomingEventCard
-          key={event.id}
+          key={event.eventPageUrl ?? `${event.date}:${event.id}`}
           event={event}
           recurring={recurringFor(event)}
           todayIso={todayIso}
           nowMins={nowMins}
+          nowMs={nowMs}
+          kids={kids ?? savedPlanKids}
         />
       ))}
     </div>
@@ -1450,38 +1240,38 @@ export default function EventsView({ selectedCities, onToggleCity, onToggleAllCi
         </div>
 
         {!isSearching && !showWeekendOnly && !showTonightOnly && (
-          <div className="sb-events-date-rail" role="tablist" aria-label="Pick a day" ref={railRef}>
-            {Array.from({ length: 7 }, (_, i) => addDays(todayIso, i)).map((iso) => {
+          <div className="sb-events-date-rail" role="group" aria-label="Pick a day" ref={railRef}>
+            {Array.from({ length: 7 }, (_, i) => addDays(railStart, i)).map((iso) => {
               const active = iso === selectedDate;
-              const count = eventCountByDate[iso] ?? 0;
-              // Unknown until a feed lands — don't grey every day out meanwhile.
-              const empty = !isLoadingEvents && count === 0;
-              const d = new Date(iso + "T12:00:00");
-              const wkd = d.toLocaleDateString("en-US", { weekday: "short" }).toUpperCase();
-              const dayNum = d.getDate();
+              const count = initialOnly && usePreview && iso === todayIso ? totalToday : eventCountByDate[iso] ?? 0;
+              const countReady = feed?.stage === "full" || (nearThrough !== null && iso <= nearThrough)
+                || (usePreview && iso === todayIso);
+              const empty = countReady && count === 0;
+              const d = new Date(`${iso}T12:00:00Z`);
+              const wkd = d.toLocaleDateString("en-US", { timeZone: "UTC", weekday: "short" }).toUpperCase();
+              const dayNum = d.getUTCDate();
               const isToday = iso === todayIso;
               const holiday = holidayOn(iso);
-              const ariaLabel = isLoadingEvents
-                ? `${wkd} ${dayNum}${holiday ? `, ${holiday.label}` : ""}`
-                : `${wkd} ${dayNum}, ${count} event${count === 1 ? "" : "s"}${holiday ? `, ${holiday.label}` : ""}`;
+              const ariaLabel = [
+                isToday ? "Today" : null, shortDateLabel(iso),
+                countReady ? eventsLabel(count) : null, holiday?.label,
+              ].filter(Boolean).join(", ");
               return (
                 <button
                   key={iso}
                   type="button"
-                  role="tab"
-                  aria-selected={active}
+                  aria-pressed={active}
                   aria-label={ariaLabel}
                   title={holiday ? holiday.label : undefined}
-                  disabled={empty && !active}
                   onClick={() => chooseDate(iso)}
                   className={`sb-events-date-pill${active ? " is-active" : ""}${empty ? " is-empty" : ""}${isToday ? " is-today" : ""}`}
                 >
                   {holiday && <span className="sb-events-date-holiday" aria-hidden="true">{holiday.emoji}</span>}
                   <span className="sb-events-date-weekday">{isToday ? "TODAY" : wkd}</span>
                   <span className="sb-events-date-number">{dayNum}</span>
-                  {isLoadingEvents
-                    ? <CountSkeleton className="sb-events-date-count sb-events-date-count--skel" />
-                    : <span className="sb-events-date-count">{count}</span>}
+                  {countReady
+                    ? <span className="sb-events-date-count">{count}</span>
+                    : <CountSkeleton className="sb-events-date-count sb-events-date-count--skel" />}
                 </button>
               );
             })}
@@ -1498,7 +1288,10 @@ export default function EventsView({ selectedCities, onToggleCity, onToggleAllCi
               enterKeyHint="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              onFocus={() => setWantFullFeed(true)}
+              onFocus={() => {
+                searchEntry.current = false;
+                setWantFullFeed(true);
+              }}
             />
           </label>
 
@@ -1506,7 +1299,7 @@ export default function EventsView({ selectedCities, onToggleCity, onToggleAllCi
             <span className="sb-events-field-label">Category</span>
             <select
               value={category}
-              onChange={(e) => setCategory(e.target.value as EventCategory | "all")}
+              onChange={(e) => updateFilters({ category: e.target.value as EventCategory | "all" })}
               className="sb-events-select"
             >
               {EVENT_CATEGORIES.map((cat) => {
@@ -1521,7 +1314,7 @@ export default function EventsView({ selectedCities, onToggleCity, onToggleAllCi
             </select>
           </label>
 
-          <details className="sb-events-refine">
+          <details className="sb-events-refine" ref={areaRef}>
             <summary className="sb-events-field">
               <span className="sb-events-field-label">Area</span>
               <span className="sb-events-refine-value">{citySummary}</span>
@@ -1529,7 +1322,7 @@ export default function EventsView({ selectedCities, onToggleCity, onToggleAllCi
             <div className="sb-events-city-panel">
               <button
                 type="button"
-                onClick={onToggleAllCities}
+                onClick={() => updateFilters({ cities: allCities ? [] : null })}
                 aria-pressed={allCities}
                 className={`sb-events-city-chip${allCities ? " is-active" : ""}`}
               >
@@ -1545,7 +1338,7 @@ export default function EventsView({ selectedCities, onToggleCity, onToggleAllCi
                   <button
                     key={c.id}
                     type="button"
-                    onClick={() => onToggleCity(c.id)}
+                    onClick={() => toggleCity(c.id)}
                     aria-pressed={inSelection}
                     className={`sb-events-city-chip${inSelection ? " is-active" : ""}`}
                   >
@@ -1564,7 +1357,7 @@ export default function EventsView({ selectedCities, onToggleCity, onToggleAllCi
           <button
             type="button"
             aria-pressed={showKidsOnly}
-            onClick={() => setShowKidsOnly((v) => !v)}
+            onClick={() => updateFilters({ kids: !showKidsOnly })}
             className={`sb-events-toggle${showKidsOnly ? " is-active" : ""}`}
           >
             Kids <ToggleCount value={pillCounts.kids} ready={feedComplete} />
@@ -1572,25 +1365,17 @@ export default function EventsView({ selectedCities, onToggleCity, onToggleAllCi
           <button
             type="button"
             aria-pressed={showFreeOnly}
-            onClick={() => setShowFreeOnly((v) => !v)}
+            onClick={() => updateFilters({ free: !showFreeOnly })}
             className={`sb-events-toggle${showFreeOnly ? " is-active" : ""}`}
             style={{ "--toggle-accent": "#15803D" } as React.CSSProperties}
           >
             Free <ToggleCount value={pillCounts.free} ready={feedComplete} />
           </button>
-          {pillCounts.live > 0 && (
+          {(pillCounts.live > 0 || showLiveNowOnly) && (
             <button
               type="button"
               aria-pressed={showLiveNowOnly}
-              onClick={() => {
-                const next = !showLiveNowOnly;
-                setShowLiveNowOnly(next);
-                if (next) {
-                  chooseDate(todayIso);
-                  setShowTonightOnly(false);
-                  setShowWeekendOnly(false);
-                }
-              }}
+              onClick={() => updateFilters({ mode: showLiveNowOnly ? "day" : "live", date: null, holiday: null })}
               className={`sb-events-toggle sb-events-toggle--live${showLiveNowOnly ? " is-active" : ""}`}
               style={{ "--toggle-accent": "#BE185D" } as React.CSSProperties}
             >
@@ -1600,41 +1385,26 @@ export default function EventsView({ selectedCities, onToggleCity, onToggleAllCi
           <button
             type="button"
             aria-pressed={showTonightOnly}
-            onClick={() => {
-              const next = !showTonightOnly;
-              setShowTonightOnly(next);
-              if (next) {
-                chooseDate(todayIso);
-                setShowWeekendOnly(false);
-                setShowLiveNowOnly(false);
-              }
-            }}
+            onClick={() => updateFilters({ mode: showTonightOnly ? "day" : "tonight", date: null, holiday: null })}
             className={`sb-events-toggle${showTonightOnly ? " is-active" : ""}`}
             style={{ "--toggle-accent": "#6D28D9" } as React.CSSProperties}
           >
-            Tonight <ToggleCount value={pillCounts.tonight} ready={feed !== null} />
+            Tonight <ToggleCount value={pillCounts.tonight} ready={!waitingForNear && !initialOnly} />
           </button>
           <button
             type="button"
             aria-pressed={showWeekendOnly}
-            onClick={() => {
-              const next = !showWeekendOnly;
-              setShowWeekendOnly(next);
-              if (next) {
-                setShowTonightOnly(false);
-                setShowLiveNowOnly(false);
-              }
-            }}
+            onClick={() => updateFilters({ mode: showWeekendOnly ? "day" : "weekend", holiday: null })}
             className={`sb-events-toggle${showWeekendOnly ? " is-active" : ""}`}
             style={{ "--toggle-accent": "#C2410C" } as React.CSSProperties}
           >
-            Weekend <ToggleCount value={pillCounts.weekend} ready={feed !== null} />
+            Weekend <ToggleCount value={pillCounts.weekend} ready={!waitingForNear && !initialOnly} />
           </button>
-          {pillCounts.justAdded > 0 && (
+          {(pillCounts.justAdded > 0 || showJustAddedOnly) && (
             <button
               type="button"
               aria-pressed={showJustAddedOnly}
-              onClick={() => setShowJustAddedOnly((v) => !v)}
+              onClick={() => updateFilters({ recent: !showJustAddedOnly })}
               className={`sb-events-toggle${showJustAddedOnly ? " is-active" : ""}`}
               style={{ "--toggle-accent": "#0E7490" } as React.CSSProperties}
             >
@@ -1660,25 +1430,25 @@ export default function EventsView({ selectedCities, onToggleCity, onToggleAllCi
         <section className="sb-events-results" aria-label="Search results">
           {searchPending ? (
             <EventListSkeleton label="Searching events" />
-          ) : searchResults.length === 0 ? (
+          ) : groupCount === 0 ? (
             <div className="sb-empty sb-events-empty">
-              <div className="sb-empty-title">No matches for &ldquo;{search.trim()}&rdquo;</div>
+              <div className="sb-empty-title">No matches for &ldquo;{query}&rdquo;</div>
               <div className="sb-empty-sub">Try a broader search or clear a filter.</div>
               {clearAction}
             </div>
-          ) : renderGroups(searchGroups)}
+          ) : renderGroups(groupedEvents)}
         </section>
       ) : showWeekendOnly ? (
         <section className="sb-events-results" aria-label="This weekend">
-          {isLoadingEvents ? (
+          {waitingForNear ? (
             <EventListSkeleton />
-          ) : weekendGroups.length === 0 ? (
+          ) : groupCount === 0 ? (
             <div className="sb-empty sb-events-empty">
               <div className="sb-empty-title">Nothing matches</div>
               <div className="sb-empty-sub">Try clearing a filter or searching the full calendar.</div>
               {clearAction}
             </div>
-          ) : renderGroups(weekendGroups)}
+          ) : renderGroups(groupedEvents)}
         </section>
       ) : (
         <section className="sb-events-results" aria-label={`${modeTitle} events`}>
@@ -1694,7 +1464,7 @@ export default function EventsView({ selectedCities, onToggleCity, onToggleAllCi
               <span className="sb-events-active-note-text">
                 Showing {themedHoliday.holiday.label} picks only
               </span>
-              <button type="button" onClick={() => setActiveThemedHolidayId(null)}>Show all</button>
+              <button type="button" onClick={() => updateFilters({ holiday: null })}>Show all</button>
             </div>
           )}
 
@@ -1702,7 +1472,9 @@ export default function EventsView({ selectedCities, onToggleCity, onToggleAllCi
             <EventListSkeleton />
           ) : dayEvents.length === 0 ? (
             <div className="sb-empty sb-events-empty">
-              <div className="sb-empty-title">Nothing on the calendar</div>
+              <div className="sb-empty-title">{selectedDate === todayIso && totalToday > 0 && mode === "day"
+                ? "Nothing left today"
+                : "Nothing on the calendar"}</div>
               <div className="sb-empty-sub">
                 Try a different day, fewer filters, or search for something specific.
               </div>
