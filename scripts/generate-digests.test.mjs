@@ -281,7 +281,7 @@ test("the Los Gatos digest cites the exact agenda for its verified regular meeti
   assert.equal(unrelated.sourceUrl, "https://losgatos-ca.municodemeetings.com/");
 });
 
-test("the Los Gatos December 1 digest keeps its direct public agenda on refresh", () => {
+test("the Los Gatos December 1 digest keeps the verified public agenda and its main items on refresh", () => {
   const record = {
     id: 7475, city: "Los Gatos", date: "2026-12-01", meetingType: "City Council", source: "ingest",
     title: "Approve the Minutes of the November 17, 2026, Closed Session Town Council Meeting.",
@@ -292,6 +292,17 @@ test("the Los Gatos December 1 digest keeps its direct public agenda on refresh"
   const card = digests["los-gatos"];
   assert.equal(card.meetingDateIso, "2026-12-01");
   assert.equal(card.sourceUrl, "https://mccmeetings.blob.core.usgovcloudapi.net/losgatos-pubu/MEET-Agenda-5e4b4238c05f46f6b7f9b2dfcd776cf3.pdf");
+  assert.match(card.summary, /North Forty.*SB 9.*winter storm emergency.*CalPERS/);
+  assert.equal(card.keyTopics.length, 5);
+  assert.match(card.keyTopics[0], /public hearing.*senior living/);
+  assert.match(card.keyTopics[3], /up to \$5\.5 million to CalPERS/);
+
+  const other = run({
+    losGatosRecord: { ...record, id: 7476 },
+    now: "2026-12-02T04:40:00Z",
+  }).digests["los-gatos"];
+  assert.equal(other.sourceUrl, "https://losgatos-ca.municodemeetings.com/");
+  assert.equal(other.keyTopics[0], "Review of winter storm preparedness activities");
 });
 
 test("Campbell recovers the November 17 council agenda from the PD EOC meeting type", () => {

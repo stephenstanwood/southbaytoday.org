@@ -105,6 +105,19 @@ const CITIES = [
         recordId: 7475,
         date: "2026-12-01",
         sourceUrl: "https://mccmeetings.blob.core.usgovcloudapi.net/losgatos-pubu/MEET-Agenda-5e4b4238c05f46f6b7f9b2dfcd776cf3.pdf",
+        // The original digest covered only consent items. The Town's complete
+        // agenda supplies the two public hearings and other business in items 10–13.
+        summary: "The December 1 Los Gatos Town Council agenda listed public hearings on allowing senior living in part of " +
+          "North Forty and updating local rules for lot splits and two-unit housing under SB 9. " +
+          "It also included proposals to declare a winter storm emergency, pay up to $5.5 million to CalPERS, " +
+          "and accept the Adult Recreation Center roof replacement as complete.",
+        keyTopics: [
+          "A public hearing on whether to allow a senior living facility as a permitted use in the Northern District of the North Forty Specific Plan.",
+          "A public hearing on a proposed zoning ordinance for urban lot splits and two-unit housing under SB 9.",
+          "A proposed local emergency declaration for the 2026–27 El Niño winter storm conditions.",
+          "A proposed one-time payment of up to $5.5 million to CalPERS and a change to future annual pension payments.",
+          "A request to accept the Adult Recreation Center roof replacement as complete and approve $1,040 in additional dry rot repairs.",
+        ],
       },
       {
         recordId: 7412,
@@ -693,9 +706,9 @@ async function main() {
       });
       const heading = bodyLabel.toLowerCase().startsWith(`${config.cityName.toLowerCase()} `)
         ? bodyLabel : `${config.cityName} ${bodyLabel}`;
-      const verifiedAgendaUrl = config.verifiedAgendas?.find(({ recordId, date }) =>
+      const verifiedAgenda = config.verifiedAgendas?.find(({ recordId, date }) =>
         recordId === meeting.id && date === meeting.date
-      )?.sourceUrl;
+      );
 
       digests[config.city] = {
         city: config.city,
@@ -704,8 +717,8 @@ async function main() {
         meetingDate: meetingDateFormatted,
         meetingDateIso: meeting.date,
         title: `${heading} — ${meetingDateFormatted}`,
-        summary: enforceCityName(config.cityName, parsed.summary ?? ""),
-        keyTopics: cleanKeyTopics(parsed.keyTopics ?? meeting.keywords.slice(0, 5))
+        summary: enforceCityName(config.cityName, verifiedAgenda?.summary ?? parsed.summary ?? ""),
+        keyTopics: cleanKeyTopics(verifiedAgenda?.keyTopics ?? parsed.keyTopics ?? meeting.keywords.slice(0, 5))
           .map((t) => enforceCityName(config.cityName, t)),
         // config.schedule describes the *council's* cadence. When the digest is
         // relabeled to a committee or commission above, that cadence doesn't
@@ -721,7 +734,7 @@ async function main() {
         sourceUrl:
           bodySourceUrl
           ?? meeting.sourceUrl
-          ?? verifiedAgendaUrl
+          ?? verifiedAgenda?.sourceUrl
           ?? (config.legistar ? legistarMeetingUrl(config.legistar, meeting.date) : config.agendaUrl),
         generatedAt: parsed.generationTimestamp || new Date().toISOString(),
       };
