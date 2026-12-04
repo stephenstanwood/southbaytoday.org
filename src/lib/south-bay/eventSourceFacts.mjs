@@ -2069,8 +2069,10 @@ const CORRECTIONS = [
       cost: "paid", registration: REGISTRATION_REQUIRED,
     },
   },
-  // Heritage Theatre's box office confirms paid admission for both shows.
+  // Heritage Theatre's box office confirms paid admission where the venue
+  // calendar has no offer. https://heritagetheatre.showare.com/eventperformances.asp?evt=74
   ...[
+    ["2026-12-06", "https://www.heritagetheatre.org/events/december-dreamscape-a-video-game-and-film-concert"],
     ["2027-01-30", "https://www.heritagetheatre.org/events/rob-schneider-presented-by-martin-media"],
     ["2027-02-06", "https://www.heritagetheatre.org/events/whose-live-anyway-presented-by-martin-media"],
   ].map(([date, url]) => ({
@@ -5716,11 +5718,22 @@ const CORRECTIONS = [
   // December 5 record describes pet adoption, vendors and Santa photos,
   // welcomes all ages and supplies the 11am–3pm window. Do not infer free
   // admission from the calendar's $0 price placeholders beside ticket sales.
-  // Evidence: docs/qa/2026-11-04-1607pt-fact-check.md.
+  // The calendar's detail URL returns a venue shell. The winery's signature
+  // events page links to the AXS listing, which gives the child ticket rule.
+  // https://www.mountainwinery.com/signature-events/
   {
-    date: "2026-12-05", url: "https://www.mountainwinery.com/events/detail?event_id=1683714",
-    aliasUrls: ["https://www.mountainwinery.com/events/detail/?event_id=1683714"],
-    facts: { category: "community", endTime: "3:00 PM", kidFriendly: true },
+    date: "2026-12-05",
+    url: "https://www.axs.com/events/1683714/puppies-pinot-santa-paws-edition-tickets?skin=mountainwinery",
+    aliasUrls: [
+      "https://www.mountainwinery.com/events/detail?event_id=1683714",
+      "https://www.mountainwinery.com/events/detail/?event_id=1683714",
+      "https://www.axs.com/events/1683714/puppies-pinot-santa-paws-edition-tickets",
+    ],
+    facts: {
+      url: "https://www.axs.com/events/1683714/puppies-pinot-santa-paws-edition-tickets?skin=mountainwinery",
+      category: "community", endTime: "3:00 PM", kidFriendly: true,
+    },
+    appendAttendanceNote: "Children ages 3 and up need a ticket. Children under 3 enter without one.",
   },
   // The event has a stray 7 after its phone link; the publisher's independent
   // accessibility page confirms (408) 540-3947 for help with the same form.

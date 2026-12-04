@@ -4215,7 +4215,7 @@ test("the Stanford collections visit discloses conflicting wings without guessin
   for (const other of [{ ...raw, date: "2026-11-12" }, { ...raw, url: "https://example.org/another-event" }]) assert.deepEqual(applyVerifiedEventFacts(other), other);
 });
 
-test("Santa Paws retains its organizer-backed community category, end time and all-ages admission through refresh", async () => {
+test("Santa Paws keeps the winery's ticket link and child admission terms through refresh", async () => {
   const capture = JSON.parse(readFileSync(new URL("../../../scripts/lib/fixtures/mountain-winery-santa-paws-2026-12-05.json", import.meta.url)));
   const { scrapeMountainWinery, normalizePlaywrightEvent } = await import("../../../scripts/playwright-scrapers.mjs");
   const page = {
@@ -4223,29 +4223,43 @@ test("Santa Paws retains its organizer-backed community category, end time and a
     evaluate: async () => [capture.card],
   };
   const [raw] = await scrapeMountainWinery(page, { today: "2026-11-04" });
-  assert.equal(raw.category, "community", "an adoption event must not inherit the concert calendar's music default");
-  assert.equal(raw.endTime, "3:00 PM");
-  assert.equal(raw.kidFriendly, true);
-  assert.equal(raw.cost, "paid", "zero-valued price placeholders do not verify free admission");
   const normalized = normalizePlaywrightEvent(raw);
-  for (const key of ["category", "endTime", "kidFriendly"]) assert.equal(normalized[key], raw[key], key);
-  const stale = { ...normalized, category: "music", endTime: null, kidFriendly: false };
+  const stale = {
+    ...normalized, url: capture.sourceUrl, category: "music", endTime: null, kidFriendly: false,
+  };
+  delete stale.attendanceNote;
   const fixed = applyVerifiedEventFacts(stale);
-  assert.equal(fixed.category, "community");
+  assert.equal(fixed.url, "https://www.axs.com/events/1683714/puppies-pinot-santa-paws-edition-tickets?skin=mountainwinery");
+  assert.equal(fixed.attendanceNote, "Children ages 3 and up need a ticket. Children under 3 enter without one.");
+  assert.equal(fixed.category, "community", "an adoption event must not inherit the concert calendar's music default");
   assert.equal(fixed.endTime, "3:00 PM");
   assert.equal(fixed.kidFriendly, true);
-  for (const key of Object.keys(stale).filter(key => !["category", "endTime", "kidFriendly"].includes(key))) assert.deepEqual(fixed[key], stale[key], key);
-  const events = [structuredClone(stale)];
-  await resolveEventBlurbs(events, { enabled: false });
-  for (const key of ["category", "endTime", "kidFriendly"]) assert.equal(events[0][key], fixed[key], key);
+  assert.equal(fixed.cost, "paid", "zero-valued price placeholders do not verify free admission");
+  assert.deepEqual(normalized, fixed);
   assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
   const aliasUrl = capture.sourceUrl.replace("/detail?", "/detail/?");
-  assert.deepEqual(applyVerifiedEventFacts({ ...stale, url: aliasUrl }), { ...fixed, url: aliasUrl });
+  assert.deepEqual(applyVerifiedEventFacts({ ...stale, url: aliasUrl }), fixed);
+  const events = [structuredClone(stale)];
+  await resolveEventBlurbs(events, { enabled: false });
+  for (const key of ["url", "attendanceNote", "category", "endTime", "kidFriendly"]) {
+    assert.equal(events[0][key], fixed[key], key);
+  }
   for (const other of [
     { ...stale, date: "2027-12-05" },
     { ...stale, url: "https://www.mountainwinery.com/events/detail?event_id=1350103" },
     { ...stale, url: "https://example.org/unrelated" },
   ]) assert.deepEqual(applyVerifiedEventFacts(other), other);
+});
+
+test("December Dreamscape keeps paid admission when the venue calendar omits its ticket offer", () => {
+  const raw = {
+    date: "2026-12-06",
+    url: "https://www.heritagetheatre.org/events/december-dreamscape-a-video-game-and-film-concert",
+    cost: null,
+  };
+  assert.deepEqual(applyVerifiedEventFacts(raw), { ...raw, cost: "paid" });
+  const otherDate = { ...raw, date: "2026-12-07" };
+  assert.deepEqual(applyVerifiedEventFacts(otherDate), otherDate);
 });
 
 test("the dated financial-literacy listing drops unsupported economic records across raw and refreshed copy", async () => {
