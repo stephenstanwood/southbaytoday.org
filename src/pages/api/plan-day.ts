@@ -24,7 +24,8 @@ import { CLAUDE_SONNET, extractText, stripFences } from "../../lib/models";
 import { CITY_MAP, cityHasDayPlan, getCityName } from "../../lib/south-bay/cities";
 import { normalizeName } from "../../lib/south-bay/normalizeName";
 import { logDecision } from "../../lib/south-bay/decisionLog.mjs";
-import { hasOutOfAreaDestination, isVirtualEvent, requiresAdvanceRegistration, requiresAttendanceConfirmation } from "../../lib/south-bay/eventFilters.mjs";
+import { hasOutOfAreaDestination } from "../../lib/south-bay/eventFilters.mjs";
+import { dayPlanAudienceExclusion, fitsFamilyEvening, isDayPlanActivity } from "../../lib/south-bay/eventDayPlanEligibility";
 import { applyVerifiedEventFacts, verifiedExhibitSchedule } from "../../lib/south-bay/eventSourceFacts.mjs";
 import { canonicalCategory } from "../../lib/south-bay/categories.mjs";
 import { holidayOn, matchesHolidayTheme } from "../../lib/south-bay/holidays";
@@ -33,7 +34,6 @@ import { fetchForecast, isRainyDay } from "../../lib/south-bay/weatherProvider.m
 import { weatherApiKey } from "../../lib/south-bay/weatherKey";
 import { chainBrandKey, chainInterestReasons, isNationalChain } from "../../lib/south-bay/chains.mjs";
 import { isPlaceTemporarilyUnavailable } from "../../lib/south-bay/placeAvailability.mjs";
-import { isEventPublishable } from "../../lib/south-bay/eventOccurrence.mjs";
 import {
   mealOpenForService,
   mealVenueMatchesService,
@@ -43,7 +43,6 @@ import {
   isMarqueeEvent,
   isRoutineLibraryInstruction,
   REGIONAL_ROUTINE_PENALTY_CUTOFF,
-  requiresChildToAttend,
   routineEventPenalty,
   titleQualityPenalty,
   UNPROMPTED_AUDIENCE_PENALTY_CUTOFF,
@@ -100,6 +99,8 @@ interface PlanRequest {
    *  city scope explicitly so their local promise remains honest. */
   scope?: "regional" | "city";
   lockedIds?: string[];
+  /** Raw calendar event ID. If it cannot anchor a pair, report that to the reader. */
+  requiredEventId?: string;
   /** Richer lock info: pairs an id with the bucket the user locked it into.
    *  Takes precedence over lockedIds when both are sent. timeBlock kept for
    *  back-compat with older clients that haven't picked up the bucket schema. */
@@ -610,19 +611,6 @@ export function parseHour(timeStr: string): number | null {
   return null;
 }
 
-function parseClockToMinutes(t: string | null | undefined): number | null {
-  if (!t) return null;
-  const m = t.match(/(\d{1,2}):(\d{2})\s*(AM|PM)?/i);
-  if (!m) return null;
-  let h = parseInt(m[1], 10);
-  const min = parseInt(m[2], 10);
-  const ampm = (m[3] || "").toUpperCase();
-  if (ampm === "PM" && h !== 12) h += 12;
-  if (ampm === "AM" && h === 12) h = 0;
-  if (!ampm && h < 8) h += 12;
-  return h * 60 + min;
-}
-
 // ---------------------------------------------------------------------------
 // Weather fetch (internal, same-origin)
 // ---------------------------------------------------------------------------
@@ -825,41 +813,14 @@ export function buildCandidatePool(
     return n ? dismissedNames.has(n) : false;
   };
 
-  const PLAN_TITLE_BLOCKLIST = [
-    /\bpractice\b/i,
-    /\brehearsal\b/i,
-    /\bboard meeting\b/i,
-    /\bstaff meeting\b/i,
-    /\bcommittee meeting\b/i,
-    /\bcommission\b.*\bmeeting\b/i,
-    /\bregular meeting\b/i,
-    /\bspecial meeting\b/i,
-    /\bsubcommittee\b/i,
-    /\bstudy session\b/i,
-    /\bstorytime\b/i,
-  ];
   const events = ((eventsData as any).events ?? [])
     .map((event: any) => applyVerifiedEventFacts(event, { forDayPlan: true }));
   for (const evt of events) {
     if (dismissedIds.has(`event:${evt.id}`)) continue;
     if (isDismissedByName(evt.title) || isDismissedByName(evt.venue)) continue;
-    if (!isEventPublishable(evt)) continue;
-    if (evt.virtual === true) continue;
-    if (isVirtualEvent(evt)) continue;
-
-    // A pillar is somewhere a reader can walk into at the stated time. An
-    // appointment-only or registration-required program is not that, however
-    // good it is: the Aug 12 2026 issue sent readers to Palo Alto's Vintage
-    // Media Lab at 1:00 PM for an afternoon of digitizing family cassettes,
-    // and the lab takes one pre-booked two-hour appointment per person per
-    // week. Hard-excluded rather than demoted, exactly like `virtual` above —
-    // a score penalty is something a genuinely good event outruns.
-    //
-    // The event itself stays in the corpus and on the Events tab, where it is
-    // labelled (registrationLabel) instead of silently dropped.
-    if (requiresAdvanceRegistration(evt)) continue;
-    if (requiresAttendanceConfirmation(evt)) continue;
-    if (evt.title && PLAN_TITLE_BLOCKLIST.some((re) => re.test(evt.title))) continue;
+    // A pillar must be an in-person activity the reader can attend without
+    // an advance booking. The public calendar can list other kinds of events.
+    if (!isDayPlanActivity(evt)) continue;
     if (isBlocked(evt.title) || isBlocked(evt.venue)) continue;
 
     // City-run day trips ship on the Events tab under their departure city
@@ -893,52 +854,14 @@ export function buildCandidatePool(
     if (!VALID_CITIES.has(evtCity)) continue;
     if (scope === "city" && evtCity !== city) continue;
 
-    // Hard skip: kids-mode events flagged kidFriendly:false.
-    if (kids && evt.kidFriendly === false) continue;
-
-    // Some source feeds label caregiver-and-child programming as "all ages."
-    // An adult plan explicitly means no kids are present, so these are not
-    // merely weak picks — the reader cannot meaningfully attend them.
-    if (!kids && requiresChildToAttend(evt)) {
-      if (logExclusions) logDecision({
+    const exclusion = dayPlanAudienceExclusion(evt, kids);
+    if (exclusion) {
+      if (logExclusions && exclusion !== "event is not kid-friendly") logDecision({
         script: "plan-day",
         action: "dropped",
         target: `${evt.title} (event:${evt.id})`,
-        reason: "requires a baby or young child in adult mode",
-        meta: { city, targetDate: today },
-      });
-      continue;
-    }
-
-    if (kids && evt.title && /\b(parents?|caregivers?|adults?\s+only|seniors?|memoir|estate planning|tax\s+(prep|help)|investing|retirement|widow|grief|alzheimer|dementia|book club for adults|esl)\b/i.test(evt.title)) {
-      if (logExclusions) logDecision({
-        script: "plan-day",
-        action: "dropped",
-        target: `${evt.title} (event:${evt.id})`,
-        reason: `title indicates adult-only programming, ignoring kidFriendly flag`,
-        meta: { city, targetDate: today, kidFriendly: evt.kidFriendly },
-      });
-      continue;
-    }
-
-    const aa = (evt as any).audienceAge as string | undefined;
-    if (aa === "kids" && !kids) {
-      if (logExclusions) logDecision({
-        script: "plan-day",
-        action: "dropped",
-        target: `${evt.title} (event:${evt.id})`,
-        reason: `kids-only event in adult plan`,
-        meta: { city, targetDate: today, audienceAge: aa },
-      });
-      continue;
-    }
-    if (aa === "adult" && kids) {
-      if (logExclusions) logDecision({
-        script: "plan-day",
-        action: "dropped",
-        target: `${evt.title} (event:${evt.id})`,
-        reason: `adult-only event in kids plan`,
-        meta: { city, targetDate: today, audienceAge: aa },
+        reason: exclusion,
+        meta: { city, targetDate: today, kidFriendly: evt.kidFriendly, audienceAge: evt.audienceAge },
       });
       continue;
     }
@@ -1159,12 +1082,7 @@ export function fitsPillarBucket(candidate: Candidate, bucket: PillarBucket, day
   if (candidate.source === "event") {
     if (candidate.eventTime) {
       if (bucketForEvent(candidate.eventTime, "events") !== bucket) return false;
-      if (kids && bucket === "evening") {
-        const start = parseClockToMinutes(candidate.eventTime);
-        const end = parseClockToMinutes(candidate.eventEndTime);
-        if (start !== null && start > 18 * 60 + 30) return false;
-        if (end !== null && end > 20 * 60) return false;
-      }
+      if (kids && bucket === "evening" && !fitsFamilyEvening(candidate.eventTime, candidate.eventEndTime)) return false;
       return true;
     }
     return candidate.ongoing === true && bucket !== "evening"
@@ -1442,6 +1360,8 @@ function toDayCard(
   };
 }
 
+class AnchoredPlanUnavailable extends Error {}
+
 export async function pickPillarPairsWithClaude(
   pool: Candidate[],
   lockedCandidates: Array<{ candidate: Candidate; bucket: Bucket | null }>,
@@ -1454,15 +1374,31 @@ export async function pickPillarPairsWithClaude(
   weekContext: PlanRequest["weekContext"],
   dayKey: DayKey,
   editorial?: PlanEditorial | "ranked",
+  requiredId?: string,
 ): Promise<{ cards: DayCard[]; editorialSucceeded: boolean }> {
   const allCandidates = [
     ...lockedCandidates.map(({ candidate }) => candidate),
     ...pool,
   ].filter((candidate, index, all) => all.findIndex((other) => other.id === candidate.id) === index);
 
+  const required = requiredId ? lockedCandidates.find(({ candidate }) => candidate.id === requiredId) : undefined;
+  const requiredBucket = required ? required.bucket || defaultBucketForLockedCandidate(required.candidate) : null;
+  if (requiredId && (!required || !isPillarBucket(requiredBucket)
+      || !fitsPillarBucket(required.candidate, requiredBucket, dayKey, kids))) {
+    throw new AnchoredPlanUnavailable("This event does not fit a day plan for the selected audience.");
+  }
+  if (required?.candidate.locationPrecision === "city") {
+    throw new AnchoredPlanUnavailable("A more precise venue is needed to pair this event with a meal.");
+  }
+
   const optionsByBucket = buildPillarOptions(allCandidates, lockedCandidates, dayKey, weekContext, kids, scope);
+  if (isPillarBucket(requiredBucket) && !optionsByBucket.get(requiredBucket)?.some(({ candidate }) => candidate.id === requiredId)) {
+    const meal = MEAL_BUCKET_BY_PILLAR[requiredBucket];
+    throw new AnchoredPlanUnavailable(`No eligible ${meal} option is available within ${MEAL_PAIR_MAX_MILES} miles of this event.`);
+  }
   for (const bucket of PILLAR_BUCKETS) {
     if (!(optionsByBucket.get(bucket)?.length)) {
+      if (requiredId) throw new AnchoredPlanUnavailable("There is no complete day plan available around this event.");
       throw new Error(`No viable ${bucket} pillar with a meal within ${MEAL_PAIR_MAX_MILES} miles`);
     }
   }
@@ -1606,7 +1542,12 @@ OUTPUT — JSON array only:
     !usedMeals.has(candidate.id) &&
     !usedMealBrands.has(mealBrandKey(candidate.name, candidate.id));
 
-  for (const bucket of PILLAR_BUCKETS) {
+  // Reserve the reader's event and its companion meal before choosing the
+  // other pairs. The final sort still presents the plan in order.
+  const selectionOrder = isPillarBucket(requiredBucket)
+    ? [requiredBucket, ...PILLAR_BUCKETS.filter((bucket) => bucket !== requiredBucket)]
+    : PILLAR_BUCKETS;
+  for (const bucket of selectionOrder) {
     const mealBucket = MEAL_BUCKET_BY_PILLAR[bucket];
     const options = optionsByBucket.get(bucket) || [];
     const lockedPillar = lockedCandidates.find((locked) => {
@@ -1655,7 +1596,10 @@ OUTPUT — JSON array only:
       option = options.find((entry) =>
         pillarIsAvailable(entry.candidate) && optionHasAvailableMeal(entry));
     }
-    if (!option) throw new Error(`Could not choose a unique ${bucket} pillar`);
+    if (!option) {
+      if (requiredId) throw new AnchoredPlanUnavailable("There is no complete day plan available around this event.");
+      throw new Error(`Could not choose a unique ${bucket} pillar`);
+    }
 
     const bestAvailableMeal = option.meals.find((entry) => mealIsAvailable(entry.candidate));
     const modelMeal = option.meals.find((entry) =>
@@ -1802,6 +1746,7 @@ export async function generateDayPlan(body: PlanRequest, editorial?: PlanEditori
     kids = false,
     scope = "regional",
     lockedIds = [],
+    requiredEventId,
     lockedCards = [],
     dismissedIds = [],
     dismissedNames = [],
@@ -1828,6 +1773,13 @@ export async function generateDayPlan(body: PlanRequest, editorial?: PlanEditori
   ) {
     return errJson("Too many items in request", 413);
   }
+  if (requiredEventId !== undefined && (typeof requiredEventId !== "string" || !requiredEventId.trim())) {
+    return errJson("Event ID is invalid", 400);
+  }
+  const requiredId = requiredEventId ? `event:${requiredEventId}` : undefined;
+  if (requiredId && !/^\d{4}-\d{2}-\d{2}$/.test(planDate)) return errJson("Event date is invalid", 400);
+  if (requiredId && planDate < todayStr()) return errJson("This event date has passed.", 422);
+  if (requiredId && !lockedIds.includes(requiredId)) lockedIds.push(requiredId);
 
   // Merge lockedCards into lockedIds + bucket map.
   const lockedBucketMap = new Map<string, Bucket | null>();
@@ -1846,7 +1798,7 @@ export async function generateDayPlan(body: PlanRequest, editorial?: PlanEditori
     return errJson('Invalid scope. Must be "regional" or "city"', 400);
   }
 
-  if (!editorial && !anthropicKey()) {
+  if (!editorial && !requiredId && !anthropicKey()) {
     return errJson("Server configuration error", 500);
   }
 
@@ -1871,10 +1823,6 @@ export async function generateDayPlan(body: PlanRequest, editorial?: PlanEditori
 
   try {
     const generate = async () => {
-    const weatherCity = scope === "regional" ? REGIONAL_WEATHER_CITY : city;
-    const weatherData = await fetchWeather(weatherCity, planDate);
-    const weatherContext: WeatherContext | null = weatherData.forecast?.[0] ?? null;
-
     const allCandidates = buildCandidatePool(
       city,
       kids,
@@ -1884,6 +1832,13 @@ export async function generateDayPlan(body: PlanRequest, editorial?: PlanEditori
       dismissedNameSet,
       scope,
     );
+    if (requiredId && !allCandidates.some((candidate) => candidate.id === requiredId && candidate.eventDate === planDate)) {
+      throw new AnchoredPlanUnavailable("This event is unavailable for a day plan on this date.");
+    }
+
+    const weatherCity = scope === "regional" ? REGIONAL_WEATHER_CITY : city;
+    const weatherData = await fetchWeather(weatherCity, planDate);
+    const weatherContext: WeatherContext | null = weatherData.forecast?.[0] ?? null;
 
     // Score with graduated variety penalty.
     const recentById = new Map<string, number>();
@@ -1908,7 +1863,7 @@ export async function generateDayPlan(body: PlanRequest, editorial?: PlanEditori
       editorial ? candidate => parseInt(planResultKey([planDate, kids, candidate.id]).slice(0, 8), 16) / 0xffffffff * 2 : undefined);
 
     // Extract locked candidates (and report any locked ids that are stale).
-    const lockedRaw = scored.filter((c) => lockedSet.has(c.id));
+    const lockedRaw = scored.filter((c) => lockedSet.has(c.id) && (c.id !== requiredId || c.eventDate === planDate));
     const foundLockedIds = new Set(lockedRaw.map((c) => c.id));
     const invalidLockedIds = [...lockedSet].filter((id) => !foundLockedIds.has(id));
     if (invalidLockedIds.length > 0) {
@@ -1940,7 +1895,8 @@ export async function generateDayPlan(body: PlanRequest, editorial?: PlanEditori
       planDate,
       weekContext,
       dayKey,
-      editorial,
+      editorial ?? (requiredId && !anthropicKey() ? "ranked" : undefined),
+      requiredId,
     );
 
     const responseData = {
@@ -1964,6 +1920,7 @@ export async function generateDayPlan(body: PlanRequest, editorial?: PlanEditori
     const responseData = isCacheableRequest ? await planResultCache(cacheKey, generate) : await generate();
     return okJson(responseData, { "Cache-Control": "private, no-store" });
   } catch (err) {
+    if (err instanceof AnchoredPlanUnavailable) return errJson(err.message, 422);
     console.error("[plan-day] error:", err);
     return errJson(err instanceof Error ? err.message : "Plan generation failed", 500);
   }

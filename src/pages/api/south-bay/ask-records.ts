@@ -80,8 +80,9 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   // 1. Pull recent records from Stoa, scoped to the picked city.
   // Stoa's public q filter AND-matches terms, so natural-language questions
   // need several narrower probes. Rank the combined result set locally.
-  const records = await searchStoa(cityName, query);
+  const { records, complete } = await searchStoa(cityName, query);
   if (records.length === 0) {
+    if (!complete) return errJson("Council records are temporarily unavailable. Please try again shortly.", 503);
     const payload: AskResponse = {
       answer: `I couldn't find matching records for ${cityName}. Try a shorter question or one of the suggestions below.`,
       followups: ["What's been the biggest housing decision recently?", "Any new park or trail funding?", "What's in the latest budget?"],
@@ -137,12 +138,12 @@ Output ONLY the JSON. No markdown fences, no preamble.`;
       totalRecords: records.length,
     };
 
-    cache.set(cacheKey, { ts: Date.now(), payload });
+    if (complete) cache.set(cacheKey, { ts: Date.now(), payload });
     return okJson(payload);
   } catch (e) {
     console.warn("ask-records model fallback:", toErrMsg(e));
     const payload = buildRecordsFallback(cityName, query, records);
-    cache.set(cacheKey, { ts: Date.now(), payload });
+    if (complete) cache.set(cacheKey, { ts: Date.now(), payload });
     return okJson(payload);
   }
 };
@@ -208,34 +209,45 @@ async function completeWithClaude(prompt: string): Promise<ClaudeAnswer> {
   throw new Error(errors.join(" | "));
 }
 
-async function searchStoa(cityName: string, query: string): Promise<StoaRecord[]> {
+async function searchStoa(cityName: string, query: string) {
   const probes = buildSearchProbes(query);
   // Stoa indexes ASCII city names, while reader-facing labels preserve accents.
   const indexedCity = cityName.normalize("NFD").replace(/\p{M}/gu, "");
-  const batches = await Promise.all(
+  const batches = await Promise.allSettled(
     probes.map((probe) => stoaFetch(new URLSearchParams({ city: indexedCity, q: probe, limit: "16" }))),
   );
 
-  const candidates = dedupeRecords(batches.flat());
+  const records: StoaRecord[] = [];
+  const failures = new Set<string>();
+  for (const batch of batches) {
+    if (batch.status === "fulfilled") records.push(...batch.value);
+    else failures.add(toErrMsg(batch.reason));
+  }
+  if (failures.size > 0) {
+    // Report source failures without putting a reader's question in the logs.
+    console.warn(`ask-records upstream for ${indexedCity}: ${[...failures].join(", ")}`);
+  }
+
+  const candidates = dedupeRecords(records);
   const substantive = candidates.filter(isSubstantiveRecord);
   const ranked = rankRecords(substantive.length > 0 ? substantive : candidates, query, probes);
 
-  return ranked.slice(0, 12);
+  return { records: ranked.slice(0, 12), complete: failures.size === 0 };
 }
 
 async function stoaFetch(params: URLSearchParams): Promise<StoaRecord[]> {
-  try {
-    const res = await fetchWithTimeout(
-      `https://www.stoa.works/api/council-meetings?${params.toString()}`,
-      { headers: { "User-Agent": "SouthBayToday/1.0 (ask-records)" } },
-      8000,
-    );
-    if (!res.ok) return [];
-    const data = (await res.json()) as { records?: StoaRecord[] };
-    return data.records ?? [];
-  } catch {
-    return [];
-  }
+  const res = await fetchWithTimeout(
+    `https://www.stoa.works/api/council-meetings?${params.toString()}`,
+    { headers: { "User-Agent": "SouthBayToday/1.0 (ask-records)" } },
+    8000,
+  ).catch((error) => {
+    throw new Error(error?.name === "TimeoutError" ? "Search timed out" : "Network request failed");
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+  const data = await res.json().catch(() => null) as { records?: StoaRecord[]; error?: unknown } | null;
+  if (!data || data.error || !Array.isArray(data.records)) throw new Error("Invalid search response");
+  return data.records;
 }
 
 function truncate(s: string, n: number): string {
