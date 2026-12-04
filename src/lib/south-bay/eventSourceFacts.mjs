@@ -179,6 +179,30 @@ function gambleGardenAdmissionFacts(event, cost, costNote) {
 // Only the first matching correction applies. Extend an existing occurrence's
 // rule when revisiting it so newer metadata cannot mask its earlier copy repair.
 const CORRECTIONS = [
+  // Los Gatos publishes the full hour; its webinar provider requires advance signup.
+  // https://losgatosca.libcal.com/event/17939631
+  // https://help.libraryc.org/library-patron-help-site-7
+  {
+    date: "2027-01-21",
+    url: "https://libraryc.org/losgatoscalibrary/260727",
+    aliasUrls: ["https://losgatosca.libcal.com/event/17939631"],
+    facts: {
+      time: "11:00 AM", endTime: "12:00 PM", cost: "free", registration: REGISTRATION_REQUIRED,
+    },
+    appendAttendanceNote: "Register in advance on the event page to watch live.",
+    copyReplacements: [[
+      /(?:It can be watched live on this date, or as a recording|Watch the talk live on the scheduled date or view the recording) any time afterward\./,
+      "A recording will be available after the talk.",
+    ]],
+  },
+  // The library's December 3 Nature Book Club newsletter confirms this date.
+  // Its book catalog link is for the memoir. Use the library's club page.
+  {
+    date: "2027-02-07",
+    matches: event => event.title === "Nature Book Club: The Blue Hours"
+      && event.url === "https://losgatos.aspendiscovery.org/Union/Search?view=list&lookfor=Stephanie%20Krzywonos&searchIndex=Keyword&searchSource=local",
+    facts: { url: "https://www.losgatosca.gov/2338/Book-Clubs" },
+  },
   {
     date: "2026-12-13",
     url: "https://losgatosca.libcal.com/event/18082692",

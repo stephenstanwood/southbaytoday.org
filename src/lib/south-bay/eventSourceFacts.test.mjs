@@ -4,6 +4,7 @@ import fs, { readFileSync } from "node:fs";
 import { syncBuiltinESMExports } from "node:module";
 import { fileURLToPath } from "node:url";
 import { deduplicateEventSlots } from "../../../scripts/lib/event-url-dedup.mjs";
+import { normalizeInboundEventPresentation } from "../../../scripts/lib/inbound-event-normalize.mjs";
 import {
   applyVerifiedEventFacts,
   copyMentionsEvent,
@@ -17,6 +18,40 @@ import { fuzzyDedupEvents } from "./eventFuzzyDedup.mjs";
 import { isEventPublishable } from "./eventOccurrence.mjs";
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
+
+test("Los Gatos author talk retains the library's schedule and advance registration on refresh", () => {
+  const date = "2027-01-21";
+  const url = "https://libraryc.org/losgatoscalibrary/260727";
+  const presentation = normalizeInboundEventPresentation({
+    startsAt: `${date}T00:00:00-08:00`, sourceUrl: url, virtual: true,
+  });
+  assert.equal(presentation.time, "11:00 AM");
+  assert.equal(presentation.endTime, "12:00 PM");
+
+  const event = {
+    ...presentation, date,
+    description: "Author Stephanie Krzywonos discusses her memoir. It can be watched live on this date, or as a recording any time afterward.",
+  };
+  const verified = applyVerifiedEventFacts(event);
+  assert.equal(verified.cost, "free");
+  assert.equal(requiresAdvanceRegistration(verified), true);
+  assert.match(verified.attendanceNote, /Register in advance/);
+  assert.equal(verified.description, "Author Stephanie Krzywonos discusses her memoir. A recording will be available after the talk.");
+  assert.deepEqual(applyVerifiedEventFacts(verified), verified);
+  assert.equal(applyVerifiedEventFacts({ ...event, registration: "closed" }).registration, "closed");
+});
+
+test("Los Gatos Nature Book Club links to the club from the dated newsletter listing", () => {
+  const event = {
+    title: "Nature Book Club: The Blue Hours",
+    startsAt: "2027-02-07T11:00:00-08:00",
+    sourceUrl: "https://losgatos.aspendiscovery.org/Union/Search?view=list&lookfor=Stephanie%20Krzywonos&searchIndex=Keyword&searchSource=local",
+  };
+  const presentation = normalizeInboundEventPresentation(event);
+  assert.equal(presentation.url, "https://www.losgatosca.gov/2338/Book-Clubs");
+  assert.equal(presentation.time, "11:00 AM");
+  assert.equal(normalizeInboundEventPresentation({ ...event, title: "Another book club" }).url, event.sourceUrl);
+});
 
 test("dated attendance corrections keep public listings and remove their ineligible copies", () => {
   const firstFriday = {
