@@ -2609,6 +2609,54 @@ test("Maples Pavilion uses the campus guide's street number", () => {
   assert.equal(applyVerifiedEventFacts(neighbor), neighbor);
 });
 
+test("Cardinal Kids Day copies resolve to the one paid 1 PM game", () => {
+  const newsletter = {
+    date: "2026-12-06", source: "City Newsletter", venue: "Maples Pavilion",
+    title: "Cardinal Kids Day at Stanford vs. Pacific Men's Basketball",
+    time: "12:00 PM", category: "sports",
+    url: "https://tickets.gostanford.com/events/6aa42f3d18db9fde45dc7752/6aecd0d65c621b96be40ac4b",
+  };
+  const localist = {
+    ...newsletter, source: "Stanford Events", title: "Cardinal Kids Day at Men's Basketball",
+    url: "https://events.stanford.edu/event/cardinal-kids-day-at-mens-basketball",
+    time: "1:00 PM", category: "family", cost: "free", attendanceNote: "Check ticket availability.",
+  };
+  const corrected = [newsletter, localist].map(event => applyVerifiedEventFacts(event));
+  assert.equal(deduplicateEventSlots(corrected).length, 1);
+  for (const event of corrected) {
+    assert.equal(event.url, newsletter.url);
+    assert.equal(event.time, "1:00 PM");
+    assert.equal(event.category, "sports");
+    assert.equal(event.cost, "paid");
+    assert.match(event.costNote, /eighth grade or younger/);
+    assert.deepEqual(applyVerifiedEventFacts(event), event);
+  }
+  assert.match(corrected[1].attendanceNote, /Check ticket availability\./);
+  const cancelled = { ...localist, title: "Cancelled: Cardinal Kids Day at Men's Basketball" };
+  assert.equal(isEventPublishable(applyVerifiedEventFacts(cancelled)), false);
+});
+
+test("each Vasona Fantasy of Lights night retains its county ticket details", () => {
+  const newsletter = {
+    source: "City Newsletter", title: "Fantasy of Lights Walk-Thru", venue: "Vasona Lake County Park",
+    url: "", cost: null, registration: "full",
+    description: "Each person, including children under 3, needs a ticket.",
+  };
+  const dates = ["2026-12-05", "2026-12-06", "2026-12-12", "2026-12-13"];
+  const corrected = dates.map(date => applyVerifiedEventFacts({ ...newsletter, date }));
+  assert.equal(deduplicateEventSlots(corrected).length, dates.length);
+  for (const event of corrected) {
+    assert.equal(event.url, "https://santaclaracountyparks.ticketspice.com/fantasy-of-lights-2026-walk-thru");
+    assert.equal(event.cost, "paid");
+    assert.equal(event.registration, "full");
+    assert.match(event.description, /ages 3 and under/);
+    assert.match(event.attendanceNote, /Last entry is at 8:30 PM/);
+    assert.deepEqual(applyVerifiedEventFacts(event), event);
+  }
+  const otherDate = { ...newsletter, date: "2026-12-07" };
+  assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
+});
+
 test("the dated Korean smartphone help listing keeps the library's booking instructions", () => {
   const event = {
     source: "City Newsletter", city: "santa-clara", date: "2026-12-07",

@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-05T02:09:46.334Z",
+  "updatedAt": "2026-12-05T03:14:03.862Z",
   "retainDays": 90,
-  "count": 8238,
+  "count": 8239,
   "entries": [
     {
       "slug": "2026-09-11-a-gentleman-s-guide-to-love-and-murder",
@@ -169566,20 +169566,41 @@
       }
     },
     {
-      "slug": "2026-12-06-cardinal-kids-day-stanford-men-s-basketball-vs-pacific",
-      "retiredAt": "2026-12-05T02:09:46.334Z",
+      "slug": "2026-12-06-cardinal-kids-day-at-men-s-basketball",
+      "retiredAt": "2026-12-05T03:14:03.862Z",
       "event": {
-        "id": "inbound-a685291e3036f144",
-        "title": "Cardinal Kids Day: Stanford Men's Basketball vs. Pacific",
+        "id": "stanford-54607411647922-2026-12-06",
+        "title": "Cardinal Kids Day at Men's Basketball",
         "date": "2026-12-06",
         "time": "1:00 PM",
         "venue": "Maples Pavilion",
-        "address": "Maples Pavilion, Stanford University",
+        "address": "655 Campus Drive, Stanford, CA 94305",
+        "city": "palo-alto",
+        "url": "https://events.stanford.edu/event/cardinal-kids-day-at-mens-basketball",
+        "image": "https://localist-images.azureedge.net/photos/54607460470119/huge/143987fc0182710178ac3152b4ed9d2834a0ed81.jpg",
+        "blurb": "Bring the kids to a Stanford men's basketball game with two free youth tickets per paid adult and kid-friendly activities throughout.",
+        "description": "The kids are taking over Maples Pavilion! Secure two (2) free youth tickets with a paid adult, and enjoy kid-friendly activations throughout the game.",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "family",
+        "source": "Stanford Events"
+      }
+    },
+    {
+      "slug": "2026-12-06-cardinal-kids-day-at-stanford-vs-pacific-men-s-basketball",
+      "retiredAt": "2026-12-05T03:14:03.862Z",
+      "event": {
+        "id": "inbound-d8f4884e91ab3288",
+        "title": "Cardinal Kids Day at Stanford vs. Pacific Men's Basketball",
+        "date": "2026-12-06",
+        "time": "12:00 PM",
+        "venue": "Maples Pavilion",
+        "address": "655 Campus Drive, Stanford, CA 94305",
         "city": "palo-alto",
         "url": "https://tickets.gostanford.com/events/6aa42f3d18db9fde45dc7752/6aecd0d65c621b96be40ac4b",
         "image": "https://render.vivenu.com/image?url=https%3A%2F%2Fs3.eu-central-1.amazonaws.com%2Fyt-s3%2F44bf3cd3-914c-4429-8195-a0979c43f692.jpg&forceWebP=true&objectFit=cover&width=1920&height=1080&upscale=false",
-        "blurb": "Watch Stanford men's basketball take on Pacific, visit the Cardinal Kids Zone, grab a fidget toy while supplies last, and get autographs after.",
-        "description": "Family-friendly Stanford men's basketball game against Pacific with a fidget toy giveaway while supplies last, a Cardinal Kids Zone on the south concourse, and a post-game autograph session with the team. Two free youth tickets come with the purchase of an adult ticket.",
+        "blurb": "Try pop-a-shot hoops, sign making, face painting, and a photobooth in the kids zone, then watch Stanford take on Pacific at 1 PM.",
+        "description": "Kid-friendly Stanford vs. Pacific game. The Cardinal Kids Zone on the south concourse runs 12-1 PM with pop-a-shot hoops, sign making, a photobooth, face painting and a free fidget toy while supplies last. Tip-off is at 1 PM, with a post-game autograph session. Two free youth tickets come with the purchase of a paid adult ticket.",
         "cost": "paid",
         "costNote": "Each paid adult ticket includes up to two free tickets for children in eighth grade or younger.",
         "kidFriendly": true,

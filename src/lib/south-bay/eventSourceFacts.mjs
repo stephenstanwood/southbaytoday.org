@@ -29,6 +29,10 @@ const NUMU_FESTIVE_NIGHT_ADMISSION = "$5 general admission. Free for NUMU member
 const SAMARA_JOY_PROGRAM = "https://sanjosejazz.org/events/an-evening-with-samara-joy/";
 const SUNNYVALE_SANTA_TICKETS = "https://anc.apm.activecommunities.com/sunnyvaleactivities/activity/search/detail/2146?onlineSiteId=0&locale=en-US&from_original_cui=true";
 const SUNNYVALE_SANTA_PRICE = "$15 per person before fees. Children 2 and under are free and do not need a ticket.";
+const STANFORD_PACIFIC_TICKETS = "https://tickets.gostanford.com/events/6aa42f3d18db9fde45dc7752/6aecd0d65c621b96be40ac4b";
+const STANFORD_PACIFIC_ADMISSION = "Each paid adult ticket includes up to two free tickets for children in eighth grade or younger.";
+const VASONA_LIGHTS_TICKETS = "https://santaclaracountyparks.ticketspice.com/fantasy-of-lights-2026-walk-thru";
+const VASONA_LIGHTS_ADMISSION = "$25 for ages 13 and up, $10 for ages 4–12, and free for ages 3 and under.";
 const CHANTICLEER_MATINEE_URL = "https://www.chanticleer.org/202627-concerts/2026/9/13/san-francisco-ksb3m-sstnd-yb6xe-b5nnr-zgl6d-99cy3-4ptxa-an42e-p9m93-3cbht-r84kd";
 const CHANTICLEER_EVENING_URL = "https://www.chanticleer.org/202627-concerts/2026/9/13/san-francisco-ksb3m-sstnd-yb6xe-b5nnr-zgl6d-99cy3-4ptxa-an42e-p9m93-3cbht-r84kd-der88";
 const SHARKS_BREAKAWAY_TICKET_NOTE = "Breakaway Bay is a separately ticketed hospitality area outside SAP Center. A game ticket is required to enter the arena.";
@@ -5375,18 +5379,72 @@ const CORRECTIONS = [
       blurb: "This wreath-making workshop at Montalvo's Creekside Studio is sold out; the organizer offers a waitlist.",
     },
   })),
-  // The exact organizer ticket instances confirm paid admission. The kids'
-  // promotion is limited to eighth grade or younger, not unrestricted youth.
-  // Evidence: docs/qa/2026-11-07-1207z-fact-check.md.
+  // Athletics and its box office give the tipoff. The noon newsletter row
+  // describes the pregame kids zone; Localist's free youth offer is conditional.
+  // https://gostanford.com/news/2026/12/04/mens-basketball-hosts-pacific-for-cardinal-kids-day
   {
     date: "2026-12-06",
-    matches: (event) => event.source === "City Newsletter" && event.venue === "Maples Pavilion"
-      && /^https:\/\/tickets\.gostanford\.com\/events\/6aa42f3d18db9fde45dc7752\/6aecd0d65c621b96be40ac4b(?:[/?#]|$)/.test(event.url || ""),
-    facts: {
-      cost: "paid",
-      costNote: "Each paid adult ticket includes up to two free tickets for children in eighth grade or younger.",
-      attendanceNote: "Each paid adult ticket includes up to two free tickets for children in eighth grade or younger.",
+    matches: event => {
+      if (event.venue !== "Maples Pavilion"
+          || !/^Cardinal Kids Day(?:: Stanford Men['’]s Basketball vs\. Pacific| at (?:Stanford vs\. Pacific )?Men['’]s Basketball)$/i.test(event.title || "")) {
+        return false;
+      }
+      const url = (event.url || "").split(/[?#]/, 1)[0].replace(/\/$/, "");
+      if (event.source === "Stanford Events") {
+        return url === "https://events.stanford.edu/event/cardinal-kids-day-at-mens-basketball";
+      }
+      return event.source === "City Newsletter" && [
+        "", STANFORD_PACIFIC_TICKETS,
+        "https://gostanford.com/promotions/mens-basketball-promotions",
+        "https://gostanford.com/news/2026/11/29/mens-basketball-flies-past-pilots-81-60",
+      ].includes(url);
     },
+    facts: {
+      title: "Cardinal Kids Day: Stanford Men's Basketball vs. Pacific",
+      url: STANFORD_PACIFIC_TICKETS,
+      time: "1:00 PM", endTime: null, category: "sports",
+      cost: "paid",
+      costNote: STANFORD_PACIFIC_ADMISSION,
+      kidFriendly: true, audienceAge: "all",
+    },
+    appendAttendanceNote: STANFORD_PACIFIC_ADMISSION,
+  },
+  // The county confirms four walk-through nights and publishes ticket prices
+  // and the walk-in entrance. Keep each date's provider availability intact.
+  // https://parks.santaclaracounty.gov/FantasyofLights
+  ...["2026-12-05", "2026-12-06", "2026-12-12", "2026-12-13"].map(date => ({
+    date,
+    title: /^Fantasy of Lights Walk-Thru$/i,
+    venue: /^Vasona Lake County Park$/i,
+    facts: {
+      url: VASONA_LIGHTS_TICKETS,
+      address: "333 Blossom Hill Road, Los Gatos, CA 95032",
+      time: "4:00 PM", endTime: "9:00 PM", cost: "paid",
+      costNote: VASONA_LIGHTS_ADMISSION,
+    },
+    copyReplacements: [[/including children under 3\b/gi, "including children ages 3 and under"]],
+    appendAttendanceNote: `${VASONA_LIGHTS_ADMISSION} Everyone needs a ticket. Buy ahead to guarantee entry. Last entry is at 8:30 PM.`,
+  })),
+  // The downtown newsletter lacks the genre and only supplies a venue name.
+  // The venue's occurrence page lists the concert, address and ticket link.
+  {
+    date: "2026-12-04",
+    url: "https://www.sanjose.org/theaters/events/mannheim-steamroller-christmas",
+    aliasUrls: ["https://www.ticketmaster.com/event/1C0064E73C898214"],
+    facts: { category: "music", cost: "paid", address: "135 West San Carlos Street, San Jose, CA 95113" },
+  },
+  // Stanford's published schedule gives the Stony Brook game a 6 PM start.
+  {
+    date: "2027-02-05",
+    url: "https://gostanford.com/sports/womens-lacrosse/schedule/season/2027",
+    copyReplacements: [[/\s*The start time was not given in the email\./i, ""]],
+  },
+  // https://www.projecthumanekind.org/
+  {
+    date: "2026-12-15",
+    url: "https://paloalto.bibliocommons.com/events/6aac872065abe8002a7a2a4e",
+    aliasUrls: ["https://paloalto.bibliocommons.com/v2/events/6aac872065abe8002a7a2a4e"],
+    copyReplacements: [[/\bProject Humane Kind\b/gi, "Project HumaneKind"]],
   },
   {
     date: "2026-12-06",
