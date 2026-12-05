@@ -395,6 +395,17 @@ test("rejects both full and truncated address-only display names", () => {
   );
 });
 
+test("rejects a remodel label only when it encodes the permit site", () => {
+  assert.equal(
+    isAddressDerivedBusinessName("E- REMODEL 338 UNIVERSITY AV", "338 UNIVERSITY AV., PALO ALTO, CA 94301"),
+    true,
+  );
+  assert.equal(
+    isAddressDerivedBusinessName("Remodel Kitchen", "338 UNIVERSITY AV., PALO ALTO, CA 94301"),
+    false,
+  );
+});
+
 test("keeps numeric restaurant brands that do not encode their site address", () => {
   assert.equal(
     isAddressDerivedBusinessName("7 Leaves Cafe", "7 Leaves Ln, San Jose, CA"),

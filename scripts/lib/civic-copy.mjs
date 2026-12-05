@@ -59,6 +59,14 @@ export function polishCivicModifiers(text, { cityId } = {}) {
 export function polishCivicCopy(text, { cityId } = {}) {
   return typeof text === "string"
     ? polishCivicModifiers(text, { cityId }).replace(FULL_DATE_IN_PROSE, "$1,").replace(SQUARE_FOOT_MODIFIER, "$1-square-foot ")
+      .replace(/\s+No start time appears in the excerpt\.$/, "")
+      .replace(/\s+The agenda text does not say what alternatives would be allowed\.$/, "")
+      .replace("annexation of a new zone (Vineyard One, Zone 53) into the Landscaping and Lighting Assessment District LLA-1 for FY 27-28",
+        "preliminary steps to annex Vineyard One (Zone 53) into Landscaping and Lighting Assessment District LLA-1 for FY 2027–28")
+      .replace("and public hearings on housing, a golf course apartment project, and the year-end budget.",
+        "the year-end budget report, and hearings on an apartment project at a golf course and a townhome subdivision.")
+      .replace("extend the term through March 31, 2032, raise the maximum compensation and approve related budget amendments.",
+        "extend the term through March 31, 2032, and raise the spending cap. The agenda also listed related budget amendments for approval.")
       .replace(/\bA Oct\. (?=\d{1,2}\b)/g, "An Oct. ")
       .replace("The agenda was for reviewing the draft December 1 council agenda.",
         "The committee was scheduled to review the draft December 1 City Council agenda.")

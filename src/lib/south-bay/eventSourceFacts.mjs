@@ -186,6 +186,28 @@ function gambleGardenAdmissionFacts(event, cost, costNote) {
 // Only the first matching correction applies. Extend an existing occurrence's
 // rule when revisiting it so newer metadata cannot mask its earlier copy repair.
 const CORRECTIONS = [
+  // Stanford lists these concerts in different rooms of Braun Music Center.
+  {
+    date: "2026-12-06",
+    url: "https://events.stanford.edu/event/matthew-welch-graduate-composers",
+    facts: { category: "music", venue: "Braun Music Center, Braun Rehearsal Hall" },
+  },
+  {
+    date: "2026-12-06",
+    url: "https://events.stanford.edu/event/azure-family-holiday-concert-2026",
+    facts: { venue: "Braun Music Center, Campbell Recital Hall" },
+  },
+  // https://montalvoarts.org/experience/carriage-house-concerts/jazz-at-lincoln-center-2/
+  {
+    date: "2027-01-27",
+    url: "https://my.montalvoarts.org/3115/3160",
+    aliasUrls: ["https://my.montalvoarts.org/3115/3160?promo="],
+    facts: {
+      category: "music",
+      venue: "Carriage House Theatre, Montalvo Arts Center",
+      url: "https://my.montalvoarts.org/3115/3160",
+    },
+  },
   // The dated program includes a guided wine tasting. The calendar excerpt
   // omits it, so the default audience classifier otherwise allows kids' plans.
   {

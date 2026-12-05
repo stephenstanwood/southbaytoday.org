@@ -30,6 +30,26 @@ test("the phantom December 10 tea URL redirects to the organizer's December 5 oc
   assert.equal(orphans.length, 0);
 });
 
+test("Montalvo's old World on a String listing redirects to the same box office performance", () => {
+  const old = ev({
+    id: "inbound-2fc2f72296d27e45", title: "Jazz at Lincoln Center Presents: World on a String",
+    date: "2027-01-27", time: "7:30 PM", city: "saratoga", venue: "Montalvo Arts Center",
+    url: "https://my.montalvoarts.org/3115/3160?promo=",
+  });
+  const live = ev({
+    ...old,
+    id: "montalvo-2376846eb323a302",
+    title: "World on a String",
+    venue: "Carriage House Theatre, Montalvo Arts Center",
+    url: "https://my.montalvoarts.org/3115/3160",
+  });
+  const ledger = retireSlugs({ entries: [] }, [old], [live], "2026-12-04");
+  const { redirects, orphans } = resolveRetired(ledger, [live], [], "2026-12-04");
+  assert.equal(redirects.get("2027-01-27-jazz-at-lincoln-center-presents-world-on-a-string"),
+    "2027-01-27-world-on-a-string");
+  assert.equal(orphans.length, 0);
+});
+
 test("an older timed archive link survives the current publication check as a notice", () => {
   const event = ev({ date: "2026-09-17", source: "Palo Alto Players", title: "Fall Play" });
   assert.equal(isEventPublishable(event), false);

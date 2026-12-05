@@ -244,7 +244,10 @@ export function normalizeSouthBayAddress(value) {
  * street type is an address placeholder, even when facility words follow it.
  */
 export function isAddressDerivedBusinessName(businessName, siteLocation) {
-  const nameTokens = words(String(businessName ?? "").replace(/^e-\s*/i, ""));
+  // SR0882968 files the remodel as "E- REMODEL 338 UNIVERSITY AV" without
+  // naming a tenant. Apply the same site-address match after the work label.
+  const permitName = String(businessName ?? "").replace(/^e-\s*/i, "");
+  const nameTokens = words(permitName.replace(/^remodel\s+/i, ""));
   const addressTokens = words(String(siteLocation ?? "").split(",", 1)[0]);
 
   if (!/^\d+[a-z]?$/.test(nameTokens[0] ?? "") || nameTokens[0] !== addressTokens[0]) {

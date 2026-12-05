@@ -112,6 +112,13 @@ export function briefingAgendaTitle(meeting, item) {
       && item.title === "County Presentation on 2025-2030 Community Plan to End Homelessness") {
     return "County Presentation on the 2026–2030 Community Plan to End Homelessness";
   }
+  // Los Altos's text feed drops the second line of this agenda heading.
+  // https://losaltosca.portal.civicclerk.com/event/3219/files, item 2.
+  if (meeting?.date === "2026-12-08"
+      && meeting.url === "https://losaltosca.portal.civicclerk.com/event/3219/files"
+      && item.title === "Award Design Contract to Freyer & Laureta, Inc. for the FY2026/27 Structural Reach") {
+    return item.title + " Replacement, Project WW01002";
+  }
   return item.title;
 }
 
