@@ -19,6 +19,32 @@ import { isEventPublishable } from "./eventOccurrence.mjs";
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("Jess Lee's paid ticket sale replaces the venue's placeholder for the verified show", () => {
+  const venueUrl = "https://www.sanjose.org/theaters/events/jess-lee-radiant-2027-north-america-tour-san-jose";
+  for (const url of [venueUrl, venueUrl + "-0"]) {
+    const event = {
+      date: "2027-02-28", title: "Jess Lee Radiant 2027 North America Tour — San Jose",
+      source: "San Jose Theaters", venue: "San Jose Civic", time: "8:00 PM", url,
+      cost: null,
+      description: "Jess Lee performs at San Jose Civic. Please note: A ticketing link is coming soon!",
+      attendanceNote: "The venue says a ticket link is coming soon.",
+      occurrenceEvidence: {
+        kind: "first-party-occurrence-page", date: "2027-02-28", time: "8:00 PM", sourceUrl: url,
+      },
+    };
+    const verified = applyVerifiedEventFacts(event);
+    assert.equal(verified.cost, "paid");
+    assert.equal(verified.description, "Jess Lee performs at San Jose Civic.");
+    assert.equal(verified.attendanceNote, "The organizer lists December 11 at 1 PM Pacific as the start of ticket sales on Eventbrite.");
+    assert.equal(verified.url, url);
+    assert.equal(verified.occurrenceEvidence, event.occurrenceEvidence);
+    assert.deepEqual(applyVerifiedEventFacts(verified), verified);
+
+    const otherDate = { ...event, date: "2027-03-01" };
+    assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
+  }
+});
+
 test("Kepler's wine tasting retains its adult audience and program details on refresh", () => {
   const source = {
     date: "2027-02-12",

@@ -10145,6 +10145,19 @@ const CORRECTIONS = [
       registration: REGISTRATION_REQUIRED,
     },
   },
+  // The promoter's ticket listing confirms paid admission and gives the sale
+  // start as 2026-12-11T13:00:00 in America/Los_Angeles.
+  // https://www.eventbrite.com/e/-jess-lee-radiant-2027-north-america-tour-san-jose-tickets-2005092420405
+  {
+    date: "2027-02-28",
+    url: "https://www.sanjose.org/theaters/events/jess-lee-radiant-2027-north-america-tour-san-jose",
+    aliasUrls: ["https://www.sanjose.org/theaters/events/jess-lee-radiant-2027-north-america-tour-san-jose-0"],
+    facts: { cost: "paid" },
+    copyReplacements: [
+      [/\s*(?:Please note:\s*)?A ticketing link is coming soon[.!]?/i, ""],
+      ["The venue says a ticket link is coming soon.", "The organizer lists December 11 at 1 PM Pacific as the start of ticket sales on Eventbrite."],
+    ],
+  },
   {
     id: "a322ab0c474f",
     date: "2026-12-04",
