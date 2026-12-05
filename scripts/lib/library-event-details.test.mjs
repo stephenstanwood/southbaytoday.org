@@ -81,6 +81,15 @@ test("the library's open game and craft gathering is a community event", async (
   assert.equal(inferCategory("Community Game & Craft Day", "Learn a new game, work on a craft, and meet fellow hobbyists.", "", "Santa Teresa Library"), "community");
 });
 
+test("the library's mindfulness session stays in Community when it moves to the art center", async () => {
+  const { inferCategory } = await import("../generate-events.mjs");
+  assert.equal(inferCategory(
+    "Location Change: Mindfulness Meditation",
+    "This session is open to all ages. Children under 10 must be accompanied by an adult.",
+    "Health & Science", "Art Center Meeting Room", ["Adults", "Kids (6-11)", "Teens (14-18)"],
+  ), "community");
+});
+
 test("Los Altos Library's drop-in Family Bingo belongs in the family category", async () => {
   const { inferCategory } = await import("../generate-events.mjs");
   assert.equal(inferCategory(

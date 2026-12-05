@@ -3770,6 +3770,9 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
       && audienceLabelsInviteKids(sourceAudiences)) return "family";
   // Santa Teresa Library lists this as an open gathering for games and crafts.
   if (/\blibrary\b/.test(venueLower) && /^community game (?:&|and) craft day$/.test(titleLower.trim())) return "community";
+  // The library's mindfulness series stays a wellness program when its
+  // location changes or the description includes an age supervision rule.
+  if (/^(?:location change:\s*)?mindfulness meditation$/.test(titleLower.trim())) return "community";
   // Calabazas calls this a drop-in game club. Learning a game is optional.
   if (venueLower === "calabazas library" && /^calabazas adult activities:\s*games$/.test(titleLower.trim())) return "community";
   // Library tutoring belongs with educational programs across branches.
