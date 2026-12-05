@@ -170,6 +170,11 @@ const SCU_MISSION_NAME_EDIT = [/\bMission Santa Clara de Asis\b/g, "Mission Sant
 // https://southbaymt.com/shows/ticket-sales/come-from-away/
 const COME_FROM_AWAY_NAME_EDIT = [/\bCome from Away\b/g, "Come From Away"];
 
+const PALO_ALTO_DROP_IN_TECH_PREP = [
+  "Help is given on a first-come, first-served basis. Please bring any devices you use, make sure they are charged, and have your necessary passwords. We look forward to helping you.",
+  "Help is first come, first served. Bring your charged devices and have any passwords you'll need.",
+];
+
 const EDITS = {
   "The Tech Interactive": {
     title: [
@@ -336,6 +341,10 @@ const EDITS = {
         /\b(?:The event is|This event will be) limited to the first five participants(?: only)?\./g,
         "Only the first five people can take part.",
       ],
+      [
+        /Must arrive by (\d{1,2}:\d{2} [ap]\.m\.) to sign[ -]in at the Information Desk\. Must sign a waiver form provided \(parents must sign for those under the age of 18\)\./g,
+        "Arrive by $1 to sign in at the information desk. Sign the provided waiver. A parent must sign for anyone under 18.",
+      ],
       SJPL_CHILD_TICKET_EDIT,
       SJPL_COMMUNITY_ROOM_SEATING_EDIT,
       SJPL_STORYTIME_TICKET_EDIT,
@@ -386,6 +395,25 @@ const EDITS = {
       ],
     ],
     description: [
+      ["a student run organization", "a student-run organization"],
+      [
+        "It can be holiday themed, but not necessarily. Can be a banned book, but not necessarily.",
+        "Holiday-themed books and banned books are welcome.",
+      ],
+      [
+        "Stop by Edenvale Branch at the Information desk to pick up a STEM Kit: Hovercraft. Assemble a hovercraft " +
+          "and explore how a hovercraft can glide smoothly. Test this on any smooth, flat surface! This provides an " +
+          "opportunity to practice observation and other science investigation skills.",
+        "Pick up a hovercraft STEM kit at the Edenvale Branch information desk. Assemble your hovercraft and test " +
+          "how it glides on a smooth, flat surface. You'll practice observation and other scientific investigation skills.",
+      ],
+      [
+        "December 2 - The Art of Pixels; December 9 - Robot Petting Zoo; December 16 - Gingerbread Architecture; " +
+          "December 23 & 30 - Canceled for Winter Break. Appropriate for ages 8 to 12.",
+        "The Art of Pixels is on December 2, Robot Petting Zoo is on December 9, and Gingerbread Architecture is on " +
+          "December 16. There are no sessions on December 23 or 30 because of winter break. The activities are " +
+          "suitable for ages 8 to 12.",
+      ],
       [
         "Let's get into the holiday spirit! Adults want to have fun too! Join us at the Berryessa Library to create some winter holiday crafts.",
         "Adults can make winter holiday crafts at Berryessa Library.",
@@ -3700,6 +3728,11 @@ const EDITS = {
       SCCLD_ONLINE_REGISTRATION_EDIT,
     ],
     description: [
+      ["as we countdown to a new year", "as we count down to the new year"],
+      [
+        "We will have a variety of board games and card games suitable for ages from 6 to adult.",
+        "Choose from board games and card games for ages 6 and up.",
+      ],
       [
         "Prices at 4-Day Sales are as follows: Books:",
         "During the 4-day sales, books cost",
@@ -4388,6 +4421,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Play board games and card games with the family, with choices suited to ages 6 through adult.",
+        "Bring the family to play board games and card games for ages 6 and up.",
+      ],
+      [
         "Team up with family and friends to answer trivia questions for prizes, with teams of 2 to 6 for kids in grades 2 and up with a caretaker.",
         "Team up with family and friends to answer trivia questions for prizes. Teams of 2 to 6 must include at least one caretaker. Kids in grades 2 and up can play.",
       ],
@@ -4539,7 +4576,11 @@ const EDITS = {
       [/^Documentary: UNAFF presents the Panama Deception$/gi, "Documentary: UNAFF presents The Panama Deception"],
       [/^Documentary Screening-Zora Neale Hurston: Claiming Space$/g, "Documentary Screening – Zora Neale Hurston: Claiming a Space"],
     ],
+    attendanceNote: [
+      PALO_ALTO_DROP_IN_TECH_PREP,
+    ],
     description: [
+      PALO_ALTO_DROP_IN_TECH_PREP,
       [
         "For December 6th: Topic: Epicurus's Challenge to Our Society: Raising a Tranquil Child ",
         "The December 6 discussion is titled \"Epicurus's Challenge to Our Society: Raising a Tranquil Child.\" ",

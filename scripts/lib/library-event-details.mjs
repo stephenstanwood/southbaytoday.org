@@ -11,10 +11,10 @@ export function correctSccLibraryAccessibilityContact(event) {
   // branch number in the copied instructions and contacts elsewhere in the event.
   // https://sccld.org/accessibility/
   const description = event.description.replace(
-    /sccld\.org\/accessibility\b[^.!?]*\.\s+If you need assistance with the form, speak with a staff member at your local library, call \(408\) \d{3}-\d{4}(?: ?7(?=,? or email us at\b))?\b(?:,? or email us at\s*ask@sccl\.org\b)?/gi,
+    /sccld\.org\/accessibility\b[^.!?]*\.\s+If you need assistance with the form, speak with a staff member at your local library, call \(408\) \d{3}-\d{4}(?: ?7(?=,? or email us at\b))?\b(?:,? or email us at\s*ask@(?:sccl\.org|\s+lib\.sccgov\.org)\b)?/gi,
     (contact) => contact
       .replace(/\(408\) 540-394(?:5|7 ?7)\b/g, "(408) 540-3947")
-      .replace(/\bat\s*ask@sccl\.org\b/i, "at ask@lib.sccgov.org"),
+      .replace(/\bat\s*ask@(?:sccl\.org|\s+lib\.sccgov\.org)\b/i, "at ask@lib.sccgov.org"),
   );
   return description === event.description ? event : { ...event, description };
 }

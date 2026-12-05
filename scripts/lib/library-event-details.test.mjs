@@ -64,6 +64,8 @@ test("the district's accessibility contact correction is scoped to the form", ()
     const origami = { ...event, description: currentAccommodation.replace("3947", token) + " " + circulation };
     assert.equal(correctSccLibraryAccessibilityContact(origami).description, corrected.description);
   }
+  const splitAddress = { ...event, description: currentAccommodation.replace("ask@lib", "ask@ lib") + " " + circulation };
+  assert.equal(correctSccLibraryAccessibilityContact(splitAddress).description, corrected.description);
   const extension = { ...corrected, description: corrected.description.replace("3947,", "3947 ext. 7,") };
   assert.equal(correctSccLibraryAccessibilityContact(extension), extension);
   const branch = { ...event, description: accommodation.replace("540-3945", "866-1991") };

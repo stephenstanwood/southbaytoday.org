@@ -1,0 +1,44 @@
+{
+  "reviewedAt": "2026-12-05T19:44:50.955Z",
+  "baseRevision": "8ea872d2f8a66829feeec56301368845b6f40e4d",
+  "priorPhraseEdits": [
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "before": "Help is given on a first-come, first-served basis. Please bring any devices you use, make sure they are charged, and have your necessary passwords. We look forward to helping you.",
+      "after": "Help is first come, first served. Bring your charged devices and have any passwords you'll need."
+    }
+  ],
+  "cases": [
+    {
+      "source": "Palo Alto City Library",
+      "field": "attendanceNote",
+      "events": [
+        {
+          "id": "paloalto-6abc28e90f56a0002cd4d67b",
+          "title": "Drop-in Tech Help",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6abc28e90f56a0002cd4d67b",
+          "date": "2027-03-23"
+        }
+      ],
+      "refreshed": "Help is given on a first-come, first-served basis. Please bring any devices you use, make sure they are charged, and have your necessary passwords. We look forward to helping you.",
+      "reviewed": "Help is first come, first served. Bring your charged devices and have any passwords you'll need."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "attendanceNote",
+      "events": [
+        {
+          "id": "sjpl-6ada5b4e29c3d6003331c055",
+          "title": "Volunteer Away Your Fines: Special Time",
+          "venue": "Cambrian Library",
+          "url": "https://sjpl.bibliocommons.com/events/6ada5b4e29c3d6003331c055",
+          "date": "2026-12-09"
+        }
+      ],
+      "refreshed": "Only the first five people can take part. Must arrive by 4:45 p.m. to sign-in at the Information Desk. Must sign a waiver form provided (parents must sign for those under the age of 18).",
+      "reviewed": "Only the first five people can take part. Arrive by 4:45 p.m. to sign in at the information desk. Sign the provided waiver. A parent must sign for anyone under 18."
+    }
+  ]
+}
