@@ -95,13 +95,13 @@ const ADULT_SIGNALS = [
  *   - "adult" — adults-only (21+, drag, wine tasting)
  *   - "all"   — mixed / family-friendly / no strong signal (default)
  */
-// Childcare and chaperone rules mention ages without restricting the event
-// audience. Mask those clauses before testing for children's programming;
-// explicit audience labels, titles and other age requirements still apply.
+// Childcare, chaperone and ticket rules can mention ages independently of
+// admission eligibility. Mask those clauses before testing for youth programs.
 const NON_AUDIENCE_AGE_PHRASES = [
   /\bchildcare\s+(?:available|provided|offered|on[-\s]site)?\s*for\s+ages?\s+\d{1,2}\+?/gi,
   /\bbabysit(?:ting|ter)\s+(?:available|provided)?\s*for\s+ages?\s+\d{1,2}\+?/gi,
   /\bchaperones?\s+(?:are\s+)?required\s+for\s+(?:those|participants|volunteers|children)\s+ages?\s+\d{1,2}\s+and\s+younger\b/gi,
+  /\btickets?,\s+including\s+children\s+ages?\s+\d{1,2}\s+and\s+under\b/gi,
 ];
 
 // An academic talk can study storytime without being a children's program.

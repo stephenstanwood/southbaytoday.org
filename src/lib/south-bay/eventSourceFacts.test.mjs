@@ -2671,10 +2671,10 @@ test("Cardinal Kids Day copies resolve to the one paid 1 PM game", () => {
   assert.equal(isEventPublishable(applyVerifiedEventFacts(cancelled)), false);
 });
 
-test("each Vasona Fantasy of Lights night retains its county ticket details", () => {
+test("each Vasona Fantasy of Lights night retains its all-ages admission and ticket details", () => {
   const newsletter = {
     source: "City Newsletter", title: "Fantasy of Lights Walk-Thru", venue: "Vasona Lake County Park",
-    url: "", cost: null, registration: "full",
+    url: "", cost: null, registration: "full", audienceAge: "kids",
     description: "Each person, including children under 3, needs a ticket.",
   };
   const dates = ["2026-12-05", "2026-12-06", "2026-12-12", "2026-12-13"];
@@ -2683,6 +2683,7 @@ test("each Vasona Fantasy of Lights night retains its county ticket details", ()
   for (const event of corrected) {
     assert.equal(event.url, "https://santaclaracountyparks.ticketspice.com/fantasy-of-lights-2026-walk-thru");
     assert.equal(event.cost, "paid");
+    assert.equal(event.audienceAge, "all");
     assert.equal(event.registration, "full");
     assert.match(event.description, /ages 3 and under/);
     assert.match(event.attendanceNote, /Last entry is at 8:30 PM/);

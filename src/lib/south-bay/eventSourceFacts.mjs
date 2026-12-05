@@ -5464,8 +5464,8 @@ const CORRECTIONS = [
     },
     appendAttendanceNote: STANFORD_PACIFIC_ADMISSION,
   },
-  // The county confirms four walk-through nights and publishes ticket prices
-  // and the walk-in entrance. Keep each date's provider availability intact.
+  // The county confirms four all-ages walk-through nights, ticket prices and
+  // the walk-in entrance. Keep each date's provider availability intact.
   // https://parks.santaclaracounty.gov/FantasyofLights
   ...["2026-12-05", "2026-12-06", "2026-12-12", "2026-12-13"].map(date => ({
     date,
@@ -5476,6 +5476,7 @@ const CORRECTIONS = [
       address: "333 Blossom Hill Road, Los Gatos, CA 95032",
       time: "4:00 PM", endTime: "9:00 PM", cost: "paid",
       costNote: VASONA_LIGHTS_ADMISSION,
+      audienceAge: "all",
     },
     copyReplacements: [[/including children under 3\b/gi, "including children ages 3 and under"]],
     appendAttendanceNote: `${VASONA_LIGHTS_ADMISSION} Everyone needs a ticket. Buy ahead to guarantee entry. Last entry is at 8:30 PM.`,

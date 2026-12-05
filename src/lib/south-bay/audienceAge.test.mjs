@@ -40,6 +40,13 @@ test("a volunteer chaperone rule does not restrict the event to children", () =>
   assert.equal(classifyAudienceAge({ ...ev("Garden workday", supervision), sourceAudiences: ["Children"] }), "kids");
 });
 
+test("a ticket requirement for every guest does not set an age limit", () => {
+  const tickets = "Every guest needs a ticket, including children ages 3 and under.";
+  assert.equal(classifyAudienceAge(ev("Fantasy of Lights Walk-Thru", tickets)), "all");
+  assert.equal(classifyAudienceAge(ev("Community Art", `Ages 6–12. ${tickets}`)), "kids");
+  assert.equal(classifyAudienceAge(ev("Holiday Gala (21+)", tickets)), "adult");
+});
+
 test("library audience labels survive sparse or misleading descriptions", () => {
   assert.equal(classifyAudienceAge({ title: "STEM: Balloon Car Derby", sourceAudiences: ["Kids, ages 5-10"] }), "kids");
   assert.equal(classifyAudienceAge({ title: "Narcan Training at the Library", description: "Families across the country…", sourceAudiences: ["Adults"] }), "adult");
