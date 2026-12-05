@@ -2913,6 +2913,101 @@ const EDITS = {
         "Students will explore how parachutes slow falling objects by creating air resistance and drag. They will build and test an initial parachute, then receive a new challenge, doubling the payload weight and redesigning their parachute to improve its performance. Learning Goals: By the end, students should be able to: Explain that gravity pulls objects downward. Explain that air resistance pushes against a falling object. Identify how parachute design affects how quickly something falls. Describe the engineering cycle: design → test → identify a problem → redesign → test again. Registration required: if you register, please arrive on time.",
         "Students will explore how parachutes use air resistance, or drag, to slow falling objects. They'll build and test a parachute, then redesign it to perform better with twice the payload weight. By the end, students should be able to explain how gravity pulls objects downward and how air resistance pushes against falling objects. They'll also identify how parachute design affects how quickly an object falls and describe the engineering cycle from design and testing through identifying a problem, redesigning, and testing again. Registration is required. Please arrive on time.",
       ],
+      [
+        "Do you want to build your English-language skills and your confidence? English Language Learners (ELL) can " +
+          "increase their English skills with our tutor in a welcoming and respectful environment for adult learners.",
+        "Adult English language learners can build their skills and confidence with a tutor in a welcoming, " +
+          "respectful setting.",
+      ],
+      [
+        "Topics may include learning new vocabulary, practicing pronunciation, and basic grammar. Suggested for " +
+          "English language learners with little to no experience.",
+        "Topics may include vocabulary, pronunciation, and basic grammar. The class is recommended for English " +
+          "language learners with little or no experience.",
+      ],
+      [
+        /Free\. Registration Required\. Please call (\(\d{3}\) \d{3}-\d{4}) to set up a free one-on-one counseling appointment\./g,
+        "Counseling is free, and registration is required. Call $1 to schedule a one-on-one appointment.",
+      ],
+      [
+        "Appointments are available in various languages upon request. HICAP Counselors do not sell or endorse and " +
+          "are not affiliated with any insurance companies.",
+        "Appointments are available in various languages upon request. HICAP counselors do not sell insurance, " +
+          "endorse insurance companies, or have ties to insurers.",
+      ],
+      [
+        "In celebration of National STEM/STEAM Day celebrated on November 8, we welcome you to join us to explore " +
+          "Hour of AI.",
+        "Explore Hour of AI in recognition of National STEM/STEAM Day, which is celebrated on November 8.",
+      ],
+      [
+        "Devices (iPads) will be provided for use during the program to those with tickets for the program. No " +
+          "teaching/coaching will be done. For youth ages 6 to 18. How to Participate Tickets are required to borrow a " +
+          "device for program.",
+        "This self-guided program is for youth ages 6 to 18. There is no teaching or coaching. You need a ticket to " +
+          "borrow an iPad.",
+      ],
+      [
+        "You can get a ticket at the Info Desk up to 60 minutes before the program begins. While supplies last. " +
+          "You're welcome to bring your own device without a ticket and join us.",
+        "You can get a ticket at the Info Desk up to 60 minutes before the program begins, while supplies last. You " +
+          "can also bring your own device and participate without a ticket.",
+      ],
+      [
+        "We'll supply you the ingredients and set you free to concoct the perfect blend for your tastebuds, whether " +
+          "it be chocolate peppermint, chocolate cherry, chocolate banana or vanilla. It's up to you. Supplies are " +
+          "limited. First-come, first-served. High School and Middle School students welcome.",
+        "We'll provide ingredients for you to make your own blend, whether you choose chocolate peppermint, chocolate " +
+          "cherry, chocolate banana, or vanilla. Supplies are limited and available on a first-come, first-served " +
+          "basis. Middle and high school students are welcome.",
+      ],
+      [
+        "This event will be limited to the first five participants only. Details and Requirements: Must arrive by " +
+          "4:45 p.m. to sign in at the Information Desk; Must sign a waiver form provided (parents must sign for those " +
+          "under the age of 18); Must be able to commit to the full session (5:00 p.m. to 6:00 p.m.); No experience or " +
+          "special skills necessary; Training and supplies will be provided.",
+        "The event is limited to the first five participants. Arrive by 4:45 p.m. to sign in at the Information Desk " +
+          "and sign the provided waiver. A parent must sign for anyone under 18. Volunteers must stay for the full " +
+          "session, from 5:00 p.m. to 6:00 p.m. No experience or special skills are needed. Training and supplies are " +
+          "provided.",
+      ],
+      [
+        "Caregivers get a chance to connect. Join us for winter playdates at the library! These events offer a " +
+          "fantastic opportunity for little ones and their caregivers to come together for fun-filled moments. Don't " +
+          "miss out on this chance to celebrate the joys of autumn while connecting with other families in the " +
+          "community. It's a wonderful way to learn through play and create lasting memories together!",
+        "Caregivers can get to know one another at these winter playdates.",
+      ],
+      [
+        "Dec 2nd: Cars Dec 9th: Superhero Obstacle Course (ages 3-8) Dec 16th: LEGO Duplo Blocks Dec 23rd: Cars Dec " +
+          "30th: LEGO Duplo Blocks Recommended for children ages 2–6.",
+        "Play with cars on December 2. On December 9, the superhero obstacle course is for ages 3–8. Play with LEGO " +
+          "DUPLO blocks on December 16, cars on December 23, and LEGO DUPLO blocks again on December 30. Playdates are " +
+          "recommended for children ages 2–6.",
+      ],
+      [
+        "Bringing your sewing machine is encouraged so you can get assistance with your own machine. We have two " +
+          "sewing machines available for participants, first-come, first-served. Ages 18+. Free. No registration is " +
+          "required. Limited seating to 15 participants.",
+        "You're encouraged to bring your sewing machine so you can get help with it. The library also has two " +
+          "machines available on a first-come, first-served basis. Ages 18+. Free. No registration is required. Space " +
+          "is limited to 15 participants.",
+      ],
+      [
+        "Brief Bio of Ajili Hodari Attended Michigan State University as a scholar athlete where he received his B.A. " +
+          "and M.A. degrees in Advertising.",
+        "Ajili Hodari attended Michigan State University as a scholar-athlete and earned B.A. and M.A. degrees in " +
+          "advertising.",
+      ],
+      [
+        "After a career in the printing and publishing industry in the San Francisco Bay area, he received his law " +
+          "degree",
+        "After a career in printing and publishing in the San Francisco Bay Area, he received his law degree",
+      ],
+      [
+        "In 2006 he relocated to Seattle, WA where he managed his own firm, Hodari Law Office.",
+        "In 2006, he moved to Seattle, WA, where he managed his own firm, Hodari Law Office.",
+      ],
     ],
     blurb: [
       ["Make simple stop motion animations with toys and paper", "Make simple stop-motion animations with toys and paper"],
@@ -3232,6 +3327,10 @@ const EDITS = {
       [
         "Learn how 3D printing works, try Tinkercad design software, and watch a live demonstration of a 3D printer in action.",
         "Learn how 3D printing works, try the Tinkercad design software, and watch a live 3D printer demonstration.",
+      ],
+      [
+        "Craft your own hot chocolate recipe in this monthly teen food-crafting session that mixes making and eating.",
+        "Create your own hot chocolate blend at this monthly food-crafting program for teens.",
       ],
     ],
   },
@@ -4239,6 +4338,16 @@ const EDITS = {
         "Stick around afterward for our popular \"Stay & Play\" session, where babies can explore fun, age-appropriate toys, and you can chat with other local parents and caregivers! It's the perfect weekly activity to boost early literacy, build community, and make some wonderful memories. Please feel free to bring a small blanket for your baby's comfort!",
         "Afterward, babies can explore age-appropriate toys during Stay & Play while parents and caregivers chat. The program helps build early literacy. You can bring a small blanket for your baby.",
       ],
+      [
+        "Calling all the children in Grades 1 and 2! Join us for a special book club session with the book, Sarah " +
+          "Ponakey, Story Catcher and Maskwa's Tipi Tales by Sita Mac Millan.",
+        "Children in grades 1 and 2 can join this special session to discuss \"Sarah Ponakey, Story Catcher and " +
+          "Maskwa's Tipi Tales\" by Sita Mac Millan.",
+      ],
+      [
+        "Register in-person at the Children's Reference Desk beginning December 1st.",
+        "Register in person at the Children's Reference Desk beginning December 1.",
+      ],
     ],
     blurb: [
       [
@@ -4380,6 +4489,12 @@ const EDITS = {
       ["supermassive blackholes grow", "supermassive black holes grow"],
       [/\bLego\b/g, "LEGO"],
       [/\bfourth to sixth graders\b/g, "fourth- to sixth-graders"],
+      [
+        "Join a first and second grade book club discussing Sarah Ponakey, Story Catcher and Maskwa's Tipi Tales by " +
+          "Sita Mac Millan.",
+        "Kids in first and second grade can discuss \"Sarah Ponakey, Story Catcher and Maskwa's Tipi Tales\" by Sita " +
+          "Mac Millan.",
+      ],
     ],
   },
   "Palo Alto City Library": {
@@ -5022,6 +5137,16 @@ const EDITS = {
         "Browse the book sale on the patio run by the Santa Clara City Library Foundation and Friends, which supports library programs.",
         "Browse the Santa Clara City Library Foundation and Friends book sale on the patio. The sale supports library programs.",
       ],
+      [
+        "Watch Stanford women's lacrosse begin its home schedule against Stony Brook, a team fresh off its first NCAA " +
+          "Quarterfinals trip.",
+        "Stanford women's lacrosse opens its home schedule against Stony Brook after reaching the NCAA quarterfinals " +
+          "for the first time.",
+      ],
+      [
+        "Hear Chris Davis's Mannheim Steamroller perform its Christmas classics live in the group's distinctive sound.",
+        "Hear Mannheim Steamroller perform its Christmas classics at San Jose Civic.",
+      ],
     ],
     description: [
       [
@@ -5326,6 +5451,16 @@ const EDITS = {
       [
         "Storytime reading of Kim Norman's Ten on the Sled, part of the museum's weekly Tuesday all-ages storytime.",
         "Kim Norman's Ten on the Sled is the featured book at the museum's weekly Tuesday storytime for all ages.",
+      ],
+      [
+        "Stanford women's lacrosse opens its 2027 regular season at home against Stony Brook. The team is coming off " +
+          "its first NCAA Quarterfinals trip.",
+        "Stanford women's lacrosse opens its 2027 regular season at home against Stony Brook. Stanford is coming off " +
+          "its first NCAA quarterfinal appearance.",
+      ],
+      [
+        "Chip Davis's Mannheim Steamroller performs its Christmas classics in the group's distinctive sound.",
+        "Chip Davis's Mannheim Steamroller performs its Christmas classics.",
       ],
     ],
   },
@@ -5848,6 +5983,11 @@ const EDITS = {
       [
         "In 2026 the David Rumsey Map Center celebrates its tenth year—a moment to reflect on how the Center has added value to scholarship on campus and around the world.",
         "In 2026, the David Rumsey Map Center marks its tenth year by looking back at how it has supported scholarship on campus and around the world.",
+      ],
+      [
+        "Join us for a special reading concert featuring new works by Stanford Undergraduate Composers performed by " +
+          "talented guest artists.",
+        "Guest artists perform new works by Stanford undergraduate composers at this reading concert.",
       ],
     ],
     blurb: [
