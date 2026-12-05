@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-05T02:02:20.005Z",
+    "generatedAt": "2026-12-05T06:11:38.480Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
-    "eventCount": 207,
+    "eventCount": 206,
     "sourceCount": 19,
     "sources": [
       "San Jose Jazz (6)",
@@ -16,7 +16,7 @@
       "Children's Discovery Museum (10)",
       "Guadalupe River Park Conservancy (14)",
       "Santana Row (8)",
-      "City of Cupertino (38)",
+      "City of Cupertino (37)",
       "Opera San José (7)",
       "TheatreWorks Silicon Valley (63)",
       "Levi's Stadium (1)",
@@ -209,8 +209,8 @@
         "id": "city-of-cupertino",
         "label": "City of Cupertino",
         "status": "ok",
-        "count": 38,
-        "liveCount": 38,
+        "count": 37,
+        "liveCount": 37,
         "error": null,
         "sources": [
           "City of Cupertino"
@@ -547,23 +547,6 @@
       "kidFriendly": false
     },
     {
-      "id": "c6e4a63cc888",
-      "title": "A Christmas Carol",
-      "date": "2026-12-04",
-      "displayDate": "Fri, Dec 4",
-      "time": null,
-      "endTime": null,
-      "venue": "Montalvo Arts Center",
-      "address": "15400 Montalvo Rd, Saratoga, CA 95071",
-      "city": "saratoga",
-      "category": "arts",
-      "cost": "paid",
-      "description": "",
-      "url": "https://montalvoarts.org/experience/events-calendar/a-christmas-carol-2026/",
-      "source": "Montalvo Arts Center",
-      "kidFriendly": false
-    },
-    {
       "id": "8291a3c2d210",
       "title": "Charo\nHave Yourself a Cuchi Little Christmas",
       "date": "2026-12-05",
@@ -628,6 +611,23 @@
       "cost": "paid",
       "description": "",
       "url": "https://montalvoarts.org/experience/carriage-house-concerts/five-for-fighting/",
+      "source": "Montalvo Arts Center",
+      "kidFriendly": false
+    },
+    {
+      "id": "0bc1fc183b7c",
+      "title": "Jazz at Lincoln Center Presents – \nWorld on a String",
+      "date": "2027-01-27",
+      "displayDate": "Wed, Jan 27",
+      "time": null,
+      "endTime": null,
+      "venue": "Montalvo Arts Center",
+      "address": "15400 Montalvo Rd, Saratoga, CA 95071",
+      "city": "saratoga",
+      "category": "arts",
+      "cost": "paid",
+      "description": "",
+      "url": "https://montalvoarts.org/experience/carriage-house-concerts/jazz-at-lincoln-center-2/",
       "source": "Montalvo Arts Center",
       "kidFriendly": false
     },
@@ -1312,7 +1312,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-06",
-        "checkedAt": "2026-12-05T02:01:07.472Z"
+        "checkedAt": "2026-12-05T06:10:31.123Z"
       }
     },
     {
@@ -1335,7 +1335,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-08",
-        "checkedAt": "2026-12-05T02:01:07.476Z"
+        "checkedAt": "2026-12-05T06:10:31.126Z"
       }
     },
     {
@@ -1358,7 +1358,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-15",
-        "checkedAt": "2026-12-05T02:01:07.476Z"
+        "checkedAt": "2026-12-05T06:10:31.126Z"
       }
     },
     {
@@ -1381,7 +1381,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-08",
-        "checkedAt": "2026-12-05T02:01:07.477Z"
+        "checkedAt": "2026-12-05T06:10:31.128Z"
       }
     },
     {
@@ -1404,7 +1404,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-05T02:01:07.480Z"
+        "checkedAt": "2026-12-05T06:10:31.130Z"
       }
     },
     {
@@ -1427,7 +1427,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-05T02:01:07.480Z"
+        "checkedAt": "2026-12-05T06:10:31.131Z"
       }
     },
     {
@@ -1450,7 +1450,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-13",
-        "checkedAt": "2026-12-05T02:01:07.480Z"
+        "checkedAt": "2026-12-05T06:10:31.131Z"
       }
     },
     {
@@ -1473,25 +1473,8 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-14",
-        "checkedAt": "2026-12-05T02:01:07.480Z"
+        "checkedAt": "2026-12-05T06:10:31.131Z"
       }
-    },
-    {
-      "id": "743b061a5272",
-      "title": "Tree Lighting",
-      "date": "2026-12-04",
-      "displayDate": "Fri, Dec 4",
-      "time": "06:00 PM",
-      "endTime": "08:00 PM",
-      "venue": "Quinlan Community Center",
-      "address": "Quinlan Community Center, 10185 North Stelling Road, Cupertino, CA, 95014, View Map",
-      "city": "cupertino",
-      "category": "family",
-      "cost": "free",
-      "description": "Kick off the holiday season at the City’s annual Community Tree Lighting! Enjoy the moment the tree is illuminated with hundreds of twinkling lights, live music from a local choir, and festive holiday cheer. After the tree lighting, families can visit Santa and take photos. For more information, please visit the Tree Lighting event page.",
-      "url": "https://www.cupertino.gov/Parks-Recreation/Events/Tree-Lighting/Tree-Lighting-Event",
-      "source": "City of Cupertino",
-      "kidFriendly": true
     },
     {
       "id": "d8ae1f6e6a6d",
@@ -3360,7 +3343,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost",
         "date": "2026-12-05",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-05T02:01:34.379Z"
+        "checkedAt": "2026-12-05T06:10:51.373Z"
       }
     },
     {
@@ -3401,7 +3384,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-26",
         "date": "2026-12-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-05T02:01:34.380Z"
+        "checkedAt": "2026-12-05T06:10:51.374Z"
       }
     },
     {
@@ -3425,7 +3408,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-1",
         "date": "2026-12-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-05T02:01:34.380Z"
+        "checkedAt": "2026-12-05T06:10:51.374Z"
       }
     },
     {
@@ -3449,7 +3432,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-27",
         "date": "2026-12-11",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-05T02:01:34.380Z"
+        "checkedAt": "2026-12-05T06:10:51.374Z"
       }
     },
     {
@@ -3473,7 +3456,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-28",
         "date": "2026-12-14",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-05T02:01:34.383Z"
+        "checkedAt": "2026-12-05T06:10:51.376Z"
       }
     },
     {
@@ -3497,7 +3480,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/wang-leehom",
         "date": "2026-12-19",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-05T02:01:34.383Z"
+        "checkedAt": "2026-12-05T06:10:51.376Z"
       }
     },
     {
@@ -3521,7 +3504,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-29",
         "date": "2026-12-26",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-05T02:01:34.383Z"
+        "checkedAt": "2026-12-05T06:10:51.376Z"
       }
     },
     {
@@ -3545,7 +3528,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
         "date": "2026-12-27",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-05T02:01:34.383Z"
+        "checkedAt": "2026-12-05T06:10:51.377Z"
       }
     },
     {
@@ -3569,7 +3552,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-05T02:01:34.383Z"
+        "checkedAt": "2026-12-05T06:10:51.377Z"
       }
     },
     {
@@ -3593,7 +3576,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-05T02:01:34.383Z"
+        "checkedAt": "2026-12-05T06:10:51.377Z"
       }
     },
     {
@@ -3617,7 +3600,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-05T02:01:34.383Z"
+        "checkedAt": "2026-12-05T06:10:51.377Z"
       }
     },
     {
