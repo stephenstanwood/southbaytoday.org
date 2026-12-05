@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-05T05:47:02.439Z",
-  "weekLabel": "Dec 4 – Dec 11",
-  "weekStart": "2026-12-04",
-  "weekEnd": "2026-12-11",
+  "generatedAt": "2026-12-05T11:27:08.749Z",
+  "weekLabel": "Dec 5 – Dec 12",
+  "weekStart": "2026-12-05",
+  "weekEnd": "2026-12-12",
   "cities": {
     "campbell": {
       "cityId": "campbell",
       "cityName": "Campbell",
-      "summary": "Saturday, Dec 5 stacks up with the Campbell Aquatics Center Public Workshop at 10:00 AM, Holiday Jazz Music at Campbell Library at 2:00 PM, and Carol of Lights in Downtown Campbell at 4:00 PM.",
+      "summary": "Carol of Lights fills Downtown Campbell on Saturday, December 5 at 4:00 PM, with the Campbell Aquatics Center Public Workshop at 10:00 AM and Holiday Jazz Music at Campbell Library at 2:00 PM earlier that day.",
       "highlights": [
         {
           "type": "event",
@@ -26,13 +26,13 @@
           "url": "https://sccl.bibliocommons.com/events/6a8e43e6be148200298a19de"
         }
       ],
-      "weekLabel": "Dec 4 – Dec 11",
-      "generatedAt": "2026-12-05T05:46:41.402Z"
+      "weekLabel": "Dec 5 – Dec 12",
+      "generatedAt": "2026-12-05T11:26:41.924Z"
     },
     "cupertino": {
       "cityId": "cupertino",
       "cityName": "Cupertino",
-      "summary": "Breakfast with Santa at Quinlan Community Center runs Saturday at 8:30 AM with preregistration required, and Monday's Winter Ramble at Rancho San Antonio Preserve follows; on December 1, the City Council agenda listed a Blue Pheasant restaurant RFP.",
+      "summary": "Breakfast with Santa at Quinlan Community Center runs Saturday, Dec 5 at 8:30 AM, and attendees ages 2 and older need to preregister, while children under 2 are free and don't register.",
       "highlights": [
         {
           "type": "event",
@@ -59,13 +59,13 @@
           "url": "https://cupertino.legistar.com/MeetingDetail.aspx?LEGID=5304&GID=341&G=74359C04-A5F0-4CB2-A97A-0032996BB90E"
         }
       ],
-      "weekLabel": "Dec 4 – Dec 11",
-      "generatedAt": "2026-12-05T05:46:43.295Z"
+      "weekLabel": "Dec 5 – Dec 12",
+      "generatedAt": "2026-12-05T11:26:45.136Z"
     },
     "los-gatos": {
       "cityId": "los-gatos",
       "cityName": "Los Gatos",
-      "summary": "Saturday brings the 70th Annual Los Gatos Children's Christmas/Holidays Parade downtown at 11:00 AM, then Fantasy of Lights Walk-Thru at Vasona Lake County Park at 4:00 PM, where everyone needs a ticket.",
+      "summary": "The 70th Annual Los Gatos Children's Christmas/Holidays Parade rolls through Downtown Los Gatos on Saturday, Dec 5 at 11:00 AM, and the Fantasy of Lights Walk-Thru at Vasona Lake County Park starts at 4:00 PM that same day.",
       "highlights": [
         {
           "type": "event",
@@ -84,13 +84,13 @@
           "url": "https://santaclaracountyparks.ticketspice.com/fantasy-of-lights-2026-walk-thru"
         }
       ],
-      "weekLabel": "Dec 4 – Dec 11",
-      "generatedAt": "2026-12-05T05:46:45.033Z"
+      "weekLabel": "Dec 5 – Dec 12",
+      "generatedAt": "2026-12-05T11:26:48.312Z"
     },
     "mountain-view": {
       "cityId": "mountain-view",
       "cityName": "Mountain View",
-      "summary": "Mountain View's Community Tree Lighting Celebration at Civic Center Plaza is Monday at 5:30 PM, and the City Council agenda Tuesday includes a county presentation on the 2026–2030 Community Plan to End Homelessness plus second readings on the 924-940 San Rafael Avenue rowhouse zoning amendment.",
+      "summary": "Mountain View's City Council agenda Tuesday, Dec 8 lists a county presentation on the 2026–2030 Community Plan to End Homelessness, while the Community Tree Lighting Celebration lights up Civic Center Plaza Monday at 5:30 PM.",
       "highlights": [
         {
           "type": "event",
@@ -117,13 +117,46 @@
           "url": "https://mountainview.legistar.com/MeetingDetail.aspx?LEGID=3370&GID=344&G=37932D0B-039B-4529-B6D8-73445A1D4799"
         }
       ],
-      "weekLabel": "Dec 4 – Dec 11",
-      "generatedAt": "2026-12-05T05:46:47.015Z"
+      "weekLabel": "Dec 5 – Dec 12",
+      "generatedAt": "2026-12-05T11:26:50.046Z"
+    },
+    "saratoga": {
+      "cityId": "saratoga",
+      "cityName": "Saratoga",
+      "summary": "Saratoga's City Council agenda for Monday, Dec 7 covers declaring the November 3, 2026 General Municipal Election results, swearing in newly elected council members, and appointing a mayor and vice mayor.",
+      "highlights": [
+        {
+          "type": "event",
+          "title": "Puppies & Pinot: Santa Paws Edition (11 AM-3 PM)",
+          "when": "Sat, Dec 5 · 11:00 AM",
+          "venue": "The Mountain Winery",
+          "category": "community",
+          "url": "https://www.axs.com/events/1683714/puppies-pinot-santa-paws-edition-tickets?skin=mountainwinery"
+        },
+        {
+          "type": "event",
+          "title": "Fratello Marionettes: The North Pole Review",
+          "when": "Sat, Dec 5 · 11:00 AM",
+          "venue": "Saratoga Library",
+          "category": "arts",
+          "url": "https://sccl.bibliocommons.com/events/6a9614c769166f088b9658ed"
+        },
+        {
+          "type": "council",
+          "title": "Declaration of the results for the November 3, 2026 General Municipal Election",
+          "when": "Mon, Dec 7",
+          "venue": null,
+          "category": "government",
+          "url": "https://www.saratoga.ca.us/AgendaCenter/ViewFile/Agenda/_12072026-1499"
+        }
+      ],
+      "weekLabel": "Dec 5 – Dec 12",
+      "generatedAt": "2026-12-05T11:26:53.279Z"
     },
     "sunnyvale": {
       "cityId": "sunnyvale",
       "cityName": "Sunnyvale",
-      "summary": "Sunnyvale's Saturday, Dec 5 runs from Breakfast with Santa at the Senior Center (reserve ahead) to the Farmers Market on Murphy Avenue, while the City Council agenda for Tuesday, Dec 8 includes a Vice Mayor selection discussion.",
+      "summary": "Sunnyvale's City Council agenda for Tuesday, December 8 includes a discussion of the upcoming selection of Vice Mayor, plus Slurry Seal 2026 B-SB1 and Zayo network connectivity contract awards.",
       "highlights": [
         {
           "type": "event",
@@ -150,13 +183,46 @@
           "url": "https://sunnyvaleca.legistar.com/MeetingDetail.aspx?LEGID=4531&GID=270&G=FA76FAAA-7A74-41EA-9143-F2DB1947F9A5"
         }
       ],
-      "weekLabel": "Dec 4 – Dec 11",
-      "generatedAt": "2026-12-05T05:46:51.911Z"
+      "weekLabel": "Dec 5 – Dec 12",
+      "generatedAt": "2026-12-05T11:26:54.880Z"
+    },
+    "san-jose": {
+      "cityId": "san-jose",
+      "cityName": "San José",
+      "summary": "The San José calendar lists “One-on-One Tech Mentor / கணினி உதவி” on Sat, Dec 5.",
+      "highlights": [
+        {
+          "type": "event",
+          "title": "Frosty's Christmas Bar - San Jose, CA",
+          "when": "Sat, Dec 5",
+          "venue": "The Continental Bar - Lounge and Patio",
+          "category": "community",
+          "url": "https://www.universe.com/events/frostys-christmas-bar-san-jose-ca-tickets-PDBG10?ref=ticketmaster"
+        },
+        {
+          "type": "event",
+          "title": "One-on-One Tech Mentor / கணினி உதவி",
+          "when": "Sat, Dec 5 · 1:00 PM",
+          "venue": "Edenvale Library",
+          "category": "education",
+          "url": "https://sjpl.bibliocommons.com/events/6b076acbdf15b4003a4452a3"
+        },
+        {
+          "type": "council",
+          "title": "2027 Weed Abatement Program Commencement Report",
+          "when": "Tue, Dec 8",
+          "venue": null,
+          "category": "government",
+          "url": "https://sanjose.legistar.com/MeetingDetail.aspx?LEGID=8127&GID=317&G=920296E4-80BE-4CA2-A78F-32C5EFCF78AF"
+        }
+      ],
+      "weekLabel": "Dec 5 – Dec 12",
+      "generatedAt": "2026-12-05T11:26:58.142Z"
     },
     "santa-clara": {
       "cityId": "santa-clara",
       "cityName": "Santa Clara",
-      "summary": "Saturday, December 5 brings the Santa Clara Historic Home Tour (ages 12 and up, ticketed) at the Woman's Club Adobe and the 27th Annual Festival of Lights at Mission Santa Clara, while the City Council and Authorities Concurrent agenda for Tuesday, December 8 lists the November 3 election canvass results.",
+      "summary": "The Santa Clara Historic Home Tour (Daytime Tour) runs Saturday, Dec 5 at the Santa Clara Woman's Club Adobe, with $30 tickets per person, ages 12 and up, and wristband pickup from 11:30 AM to 3 PM.",
       "highlights": [
         {
           "type": "event",
@@ -183,13 +249,13 @@
           "url": "https://santaclara.legistar.com/MeetingDetail.aspx?LEGID=4895&GID=693&G=51628CB4-1CB3-4C6E-87AA-7605356B8A63"
         }
       ],
-      "weekLabel": "Dec 4 – Dec 11",
-      "generatedAt": "2026-12-05T05:46:56.908Z"
+      "weekLabel": "Dec 5 – Dec 12",
+      "generatedAt": "2026-12-05T11:27:01.464Z"
     },
     "los-altos": {
       "cityId": "los-altos",
       "cityName": "Los Altos",
-      "summary": "Los Altos packs Saturday with Family Bingo at 2:00 PM at the library and Joseph and the Amazing Technicolor Dreamcoat at 8:00 PM at Bus Barn Theater, while the City Council's Tuesday agenda includes a Sewer System Management Plan update.",
+      "summary": "Joseph and the Amazing Technicolor Dreamcoat plays at Bus Barn Theater on Saturday, Dec. 5 at 8:00 PM, and the City Council's Dec. 8 agenda includes awarding a design contract to Freyer & Laureta, Inc.",
       "highlights": [
         {
           "type": "event",
@@ -216,13 +282,13 @@
           "url": "https://losaltosca.portal.civicclerk.com/event/3219/files"
         }
       ],
-      "weekLabel": "Dec 4 – Dec 11",
-      "generatedAt": "2026-12-05T05:46:58.682Z"
+      "weekLabel": "Dec 5 – Dec 12",
+      "generatedAt": "2026-12-05T11:27:04.896Z"
     },
     "palo-alto": {
       "cityId": "palo-alto",
       "cityName": "Palo Alto",
-      "summary": "Saturday, Dec 5 has Gamble Garden's Holiday Marketplace at 10:00 AM, Medicare Mysteries Solved! at Mitchell Park Library (reserve ahead), and a Two-Day Family Jewelry Making Workshop at the Palo Alto Art Center, where every participant must register.",
+      "summary": "Gamble Garden's Holiday Marketplace runs Saturday, December 5 at 10:00 AM with $10 admission covering both days and free entry for children 12 and under, while Mitchell Park Library hosts Medicare Mysteries Solved! at 1:00 PM, reserve ahead.",
       "highlights": [
         {
           "type": "event",
@@ -241,13 +307,13 @@
           "url": "https://paloalto.bibliocommons.com/events/6941b70d6724c63d00e73cf4"
         }
       ],
-      "weekLabel": "Dec 4 – Dec 11",
-      "generatedAt": "2026-12-05T05:47:00.404Z"
+      "weekLabel": "Dec 5 – Dec 12",
+      "generatedAt": "2026-12-05T11:27:06.725Z"
     },
     "milpitas": {
       "cityId": "milpitas",
       "cityName": "Milpitas",
-      "summary": "Milpitas Library hosts the Friends of the Milpitas Library Big Winter Book Sale Saturday and Sunday at 10 AM, while the City Council's Tuesday special meeting agenda covers November 3 election results and electing a new vice mayor.",
+      "summary": "The City Council's Tuesday, Dec 8 special meeting agenda includes receiving the November 3, 2026 election results and adopting a resolution declaring final results, plus electing a new vice mayor.",
       "highlights": [
         {
           "type": "event",
@@ -274,8 +340,8 @@
           "url": "https://milpitasca.portal.civicclerk.com/event/3070/files"
         }
       ],
-      "weekLabel": "Dec 4 – Dec 11",
-      "generatedAt": "2026-12-05T05:47:02.137Z"
+      "weekLabel": "Dec 5 – Dec 12",
+      "generatedAt": "2026-12-05T11:27:08.447Z"
     }
   }
 }
