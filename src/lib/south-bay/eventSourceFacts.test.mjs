@@ -1321,10 +1321,12 @@ test("verified admission and conflicting price handling survive event refreshes"
   for (const [date, id] of [["2027-02-05", "14294084"], ["2027-02-06", "14294074"]]) {
     const show = {
       date, url: `https://www.ticketweb.com/event/danny-gonzalez-friends-san-jose-improv-tickets/${id}`,
-      cost: "paid", costNote: "From $108",
+      cost: "paid",
     };
-    assert.deepEqual(applyVerifiedEventFacts(show), { ...show, costNote: undefined });
-    const updated = { ...show, costNote: "From $37" };
+    for (const costNote of ["From $108", "From $107.72"]) {
+      assert.deepEqual(applyVerifiedEventFacts({ ...show, costNote }), { ...show, costNote: undefined });
+    }
+    const updated = { ...show, costNote: "From $37.17" };
     assert.deepEqual(applyVerifiedEventFacts(updated), updated);
   }
 });
@@ -1465,6 +1467,18 @@ test("the December 1 CPMH seminar discloses conflicting public eligibility", () 
   assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
   const otherDate = { ...event, date: "2026-12-08" };
   assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
+});
+
+test("Stanford's Welch concert blurb preserves the composers without claiming a work count", () => {
+  const event = {
+    date: "2026-12-06",
+    url: "https://events.stanford.edu/event/matthew-welch-graduate-composers",
+    blurb: "Hear Matthew Welch premiere four new Highland bagpipe pieces by Stanford graduate composers Stella Song, Mercedes Montemayor Elosúa, Alexander Wu, and Nicholas Shaheed.",
+  };
+  assert.equal(
+    applyVerifiedEventFacts(event).blurb,
+    "Hear Matthew Welch premiere new works for Highland bagpipe by Stanford graduate composers Stella Song, Mercedes Montemayor Elosúa, Alexander Wu, and Nicholas Shaheed.",
+  );
 });
 
 test("Stanford's percussion concert uses Music and the venue's published spelling", () => {

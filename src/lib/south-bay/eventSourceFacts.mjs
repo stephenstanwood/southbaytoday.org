@@ -191,6 +191,8 @@ const CORRECTIONS = [
     date: "2026-12-06",
     url: "https://events.stanford.edu/event/matthew-welch-graduate-composers",
     facts: { category: "music", venue: "Braun Music Center, Braun Rehearsal Hall" },
+    // Stanford names four composers without giving the number of works.
+    copyReplacements: [["premiere four new Highland bagpipe pieces", "premiere new works for Highland bagpipe"]],
   },
   {
     date: "2026-12-06",
@@ -9942,13 +9944,14 @@ const CORRECTIONS = [
     } : {}),
     copyReplacements: RINCONADA_STUDY_COPY,
   })),
-  // The venue advertises $37.17 for these two late shows. TicketWeb checkout
-  // pricing could not be confirmed, so omit Discovery's conflicting minimum.
+  // The venue advertises $37.17, and TicketWeb lists $107.72 for VIP booth
+  // seating. Omit that rate in both the old rounded and current exact feeds.
   // https://improv.com/sanjose/event/danny%2Bgonzalez%2B%26%2Bfriends/14294084/
+  // https://www.ticketweb.com/event/danny-gonzalez-friends-san-jose-improv-tickets/14294074?REFID=sanjoseWP&pl=sanjoseimprov
   ...[["05", "14294084"], ["06", "14294074"]].map(([day, id]) => ({
     date: `2027-02-${day}`,
     url: `https://www.ticketweb.com/event/danny-gonzalez-friends-san-jose-improv-tickets/${id}`,
-    facts: event => event.costNote === "From $108" ? { costNote: undefined } : {},
+    facts: event => ["From $108", "From $107.72"].includes(event.costNote) ? { costNote: undefined } : {},
   })),
   // The calendar and the seminar organizer give different eligibility rules.
   // https://cpmh.stanford.edu/seminar-series
