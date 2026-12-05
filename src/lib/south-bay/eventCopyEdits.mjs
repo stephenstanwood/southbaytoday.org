@@ -513,10 +513,18 @@ const EDITS = {
         'Storytime runs from $1 to $2. Stay & Play and the "Faux Paws" pet adoption run from $3 to $4.',
       ],
       [
-        /using Micro: ?bit, a tiny computer board, and Micro ?Blocks, a visual block coding language\./gi,
+        /using (?:a )?Micro: ?bit, a tiny computer board, and Micro ?Blocks, a visual block coding language\./gi,
         "using a micro:bit, a tiny computer board, and MicroBlocks, a visual block coding language.",
       ],
       ["or a Mac Book with a USB-A adapter.", "or a MacBook with a USB-A adapter."],
+      [
+        "Students will use them together to learn how to make lights blink, create sound effects, utilize sensors, and write code to navigate a small programmable car.",
+        "Students will use both tools to learn to make lights blink, create sound effects, use sensors, and write code to control a small programmable car.",
+      ],
+      [
+        /If you have a question about a device, please direct it to ([^,.]+), ([\w.+-]+@[\w.-]+\.[A-Za-z]{2,})\./g,
+        "For device questions, email $1 at $2.",
+      ],
       [
         "Each participant will work on their own device with live instructor support throughout. There will be a live demonstration of the 3D printer working.",
         "Each participant will work on their own device with live instructor support throughout. See a live demonstration of a 3D printer.",
