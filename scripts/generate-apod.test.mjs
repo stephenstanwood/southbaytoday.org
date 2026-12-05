@@ -37,7 +37,7 @@ test("NASA's archive supplies 15 real dates, permalinks and titles, ordered newe
   assert.equal(entries.at(-1).date, "2026-10-07");
   assert.equal(entries[0].title, "New Ghosts Revealed in Cassiopeia");
   assert.equal(parseApodArchive(archive, { startDate: "2026-10-20", endDate: "2026-10-21" }).length, 2);
-  assert.throws(() => parseApodArchive(archive.replace("APOD: 2026 October 21", "APOD: 2026 October 22")), /label\/permalink/);
+  assert.throws(() => parseApodArchive(archive.replace("apod-2026-october-21-", "apod-2026-october-22-")), /label\/permalink/);
   assert.throws(() => parseApodArchive(archive.replace("https://science.nasa.gov/image-article/", "https://example.com/image-article/")), /permalink/);
 });
 
@@ -204,6 +204,56 @@ test("the generator writes only verified images, uses Eastern dates, and keeps s
   assert.deepEqual(JSON.parse(readFileSync(outPath, "utf8")), result);
   assert.equal(result.items[0].sourceUrl, entries[0].sourceUrl);
   assert.equal(requests.length, 4);
+});
+
+test("NASA's republished December 5 image requires a matching archive listing and canonical article", async t => {
+  const dir = mkdtempSync(join(tmpdir(), "sbt-apod-republished-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const outPath = join(dir, "apod.json");
+  const sourceUrl = "https://science.nasa.gov/image-article/apod-2011-october-8-messengers-first-day-2/";
+  const archiveHtml = fixture("archive-republished.html");
+  const articleHtml = fixture("messenger-first-day.html");
+  let articlePage = articleHtml;
+  const options = { outPath, now: new Date("2026-12-05T05:49:00Z"), report() {}, pause: async () => {},
+    fetchImpl: async (url, fetchOptions) => {
+      assert.equal(fetchOptions.redirect, "error");
+      if (url === APOD_ARCHIVE) return htmlResponse(archiveHtml);
+      assert.equal(url, sourceUrl);
+      return htmlResponse(articlePage);
+    } };
+
+  const result = await generateApod(options);
+  const [item] = result.items;
+  assert.equal(item.date, "2026-12-05");
+  assert.equal(item.title, "MESSENGER's First Day");
+  assert.equal(item.sourceUrl, sourceUrl);
+  assert.equal(item.copyright, "NASA/JHU APL/CIW");
+  assert.equal(item.url, "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/mercuryMonoColorMap_messenger.jpg?w=1619&h=992&fit=clip");
+  assert.equal(item.hdurl, "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/mercuryMonoColorMap_messenger.jpg");
+  const before = readFileSync(outPath, "utf8");
+  assert.deepEqual(JSON.parse(before), result);
+  validateApodItems(JSON.parse(before).items);
+  for (const unverified of [
+    { ...item, archiveEntry: undefined },
+    { ...item, date: "2026-12-06" },
+    { ...item, title: "A Different Mercury Image" },
+    { ...item, sourceUrl: sourceUrl.replace("october-8-", "october-7-") },
+  ]) assert.throws(() => validateApodItems([unverified]), /source\/date/);
+  assert.throws(() => validateApodItems([item, { ...older, sourceUrl,
+    archiveEntry: { sourceUrl, label: "APOD: 2026 October 17 – 3D 67P" },
+  }]), /Repeated NASA APOD source/);
+
+  for (const [invalid, reason] of [
+    [articleHtml.replace("December 5, 2026", "October 8, 2011"), /date\/title/],
+    [articleHtml.replace("s First Day</h1>", "s Other Day</h1>"), /date\/title/],
+    [articleHtml.replaceAll(sourceUrl, sourceUrl.replace("october-8-", "october-7-")), /canonical/],
+    [articleHtml.replace("Astronomy Picture of the Day", "Image of the Day"), /identity/],
+    [articleHtml.replaceAll("mercuryMonoColorMap_messenger.jpg", "nasa-logo.jpg"), /non-APOD image/],
+  ]) {
+    articlePage = invalid;
+    await assert.rejects(generateApod(options), reason);
+    assert.equal(readFileSync(outPath, "utf8"), before);
+  }
 });
 
 test("the generator fetches mixed permalink shapes verbatim and validates slash article dates", async t => {

@@ -1,6 +1,7 @@
 import { decodeHTML } from "entities";
 
 export const APOD_ARCHIVE = "https://science.nasa.gov/apod/archive/";
+const ARCHIVE_LABEL = /^APOD:\s*(\d{4})\s+(\w+)\s+(\d{1,2})\s+[–—-]\s+(.+)$/;
 // NASA's archive uses both apod-YYYY-... and apod/YYYY-... permalinks.
 const ARTICLE_PATH = /^\/image-article\/apod[-/](\d{4})-([a-z]+)-(\d{1,2})-.+\/$/;
 const MONTHS = "January February March April May June July August September October November December".split(" ");
@@ -52,17 +53,23 @@ export function parseApodArchive(html, { startDate, endDate } = {}) {
   if (!main) throw Error("Missing NASA APOD archive content");
   const entries = new Map();
   for (const anchor of main.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
-    const label = text(anchor[2]).match(/^APOD:\s*(\d{4})\s+(\w+)\s+(\d{1,2})\s+[–—-]\s+(.+)$/);
-    if (!label) continue;
-    const [, year, month, day, title] = label;
+    const label = text(anchor[2]);
+    const publication = label.match(ARCHIVE_LABEL);
+    if (!publication) continue;
+    const [, year, month, day, title] = publication;
     const date = isoDate(year, month, day);
     const sourceUrl = articleUrl(new URL(attr(anchor[1], "href"), APOD_ARCHIVE).href);
-    if (articleDate(sourceUrl) !== date) {
-      throw Error("NASA APOD archive label/permalink date mismatch");
-    }
+    const permalinkDate = articleDate(sourceUrl);
+    if (permalinkDate > date) throw Error("NASA APOD archive label/permalink date mismatch");
     if ((startDate && date < startDate) || (endDate && date > endDate)) continue;
+    const previous = entries.get(date);
+    if (previous && (previous.title !== title || previous.sourceUrl !== sourceUrl)) {
+      throw Error(`Conflicting NASA APOD entries: ${date}`);
+    }
     const entry = { date, title, sourceUrl };
-    if (entries.has(date) && JSON.stringify(entries.get(date)) !== JSON.stringify(entry)) throw Error(`Conflicting NASA APOD entries: ${date}`);
+    // NASA can republish an image at its original address. Keep the archive's
+    // listing so the matching article can establish the new publication date.
+    if (permalinkDate < date) entry.archiveEntry = { label, sourceUrl };
     entries.set(date, entry);
   }
   if (entries.size > 15) throw Error("Unexpected NASA APOD archive size");
@@ -101,6 +108,7 @@ export function parseApodArticle(html, entry) {
   const explanation = text(description).replace(/^Explanation:\s*/, "").split(/\s+Tomorrow['’]s picture:\s*/i)[0];
   const item = { date: entry.date, title, explanation, url, hdurl: linked || url,
     copyright: metadata.get("Credit & Copyright") || metadata.get("Credit") || null, sourceUrl: entry.sourceUrl };
+  if (entry.archiveEntry !== undefined) item.archiveEntry = entry.archiveEntry;
   validateApodItems([item]);
   // Preserve the source resource while encoding Unicode filenames for HTTP.
   item.url = new URL(item.url).href;
@@ -122,9 +130,16 @@ function imageKey(value, hasDatedSource) {
   return `${url.hostname}${path}`;
 }
 
+function matchesArchiveEntry({ archiveEntry, sourceUrl, date, title }) {
+  const publication = typeof archiveEntry?.label === "string" && archiveEntry.label.match(ARCHIVE_LABEL);
+  return publication && archiveEntry.sourceUrl === sourceUrl
+    && isoDate(publication[1], publication[2], publication[3]) === date
+    && titleKey(publication[4]) === titleKey(title);
+}
+
 export function validateApodItems(items, { startDate, endDate } = {}) {
   if (!Array.isArray(items) || !items.length || items.length > 12) throw Error("Expected 1–12 verified NASA APOD images");
-  const dates = new Set(), titles = new Set(), explanations = new Set(), images = new Set();
+  const dates = new Set(), titles = new Set(), explanations = new Set(), images = new Set(), sources = new Set();
   for (const [index, item] of items.entries()) {
     if (!validDate(item?.date) || (startDate && item.date < startDate) || (endDate && item.date > endDate)
       || dates.has(item.date) || (index && item.date >= items[index - 1].date)) throw Error("Invalid, repeated or unordered NASA APOD date");
@@ -134,7 +149,16 @@ export function validateApodItems(items, { startDate, endDate } = {}) {
     if (title.length < 3 || /^(?:nasa(?: science)?|apod|astronomy picture of the day)$/.test(title) || titles.has(title)) throw Error("Generic or repeated NASA APOD title");
     if (explanation.length < 80 || explanations.has(explanation) || /tomorrow['’]s picture:/i.test(explanation)) throw Error("Missing, repeated or unparsed NASA APOD explanation");
     const hasDatedSource = Boolean(item.sourceUrl);
-    if (hasDatedSource && articleDate(item.sourceUrl) !== item.date) throw Error("NASA APOD source/date mismatch");
+    if (!hasDatedSource && item.archiveEntry !== undefined) throw Error("NASA APOD source/date mismatch");
+    if (hasDatedSource) {
+      const permalinkDate = articleDate(item.sourceUrl);
+      const dateMatches = item.archiveEntry === undefined
+        ? permalinkDate === item.date
+        : permalinkDate < item.date && matchesArchiveEntry(item);
+      if (!dateMatches) throw Error("NASA APOD source/date mismatch");
+      if (sources.has(item.sourceUrl)) throw Error("Repeated NASA APOD source");
+      sources.add(item.sourceUrl);
+    }
     const assets = new Set([imageKey(item.url, hasDatedSource), imageKey(item.hdurl, hasDatedSource)]);
     if ([...assets].some(asset => images.has(asset))) throw Error("Repeated NASA APOD image");
     titles.add(title); explanations.add(explanation); assets.forEach(asset => images.add(asset));
