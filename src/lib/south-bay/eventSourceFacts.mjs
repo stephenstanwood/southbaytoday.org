@@ -6226,23 +6226,43 @@ const CORRECTIONS = [
     venue: /^History Park(?:, Empire Firehouse)?$/i,
     facts: { url: "https://historysanjose.org/programs-events/" },
   },
-  // The authenticated November 2 city newsletter announces open registration;
-  // it does not establish mandatory advance signup. Keep that distinction in
-  // retained intake copies as well as future publication of these exact dates.
-  // Evidence: docs/qa/2026-11-03-0507z-fact-check.md.
-  // Its public bulletin also confirms family audiences and the announced
-  // resident/nonresident fees, not current seat availability. Keep the copy
-  // repair in this same first-match rule.
-  // https://content.govdelivery.com/accounts/CASANTACLARA/bulletins/4311a7c
-  // Follow-up: docs/qa/2026-11-08-1007z-fact-check.md.
+  // The city's two December activity pages mark both sessions full, with a
+  // waitlist, and detail the registration requirements omitted by the bulletin.
+  // The bulletin gives the announced fees: https://content.govdelivery.com/accounts/CASANTACLARA/bulletins/4311a7c
+  // https://anc.apm.activecommunities.com/santaclara/activity/search/detail/29965?onlineSiteId=0&from_original_cui=true
+  // https://anc.apm.activecommunities.com/santaclara/activity/search/detail/29964?onlineSiteId=0&from_original_cui=true
   ...[
-    ["2026-12-12", "29965", { kidFriendly: true, cost: "paid", costNote: "Announced fees: residents $25; nonresidents $31." }],
-    ["2026-12-17", "29964", { category: "family", kidFriendly: true, cost: "paid", costNote: "Announced fees: residents $20; nonresidents $25." }],
-  ].map(([date, activity, facts]) => ({
+    {
+      date: "2026-12-12",
+      activity: "29965",
+      costNote: "Announced fees: residents $25; nonresidents $31.",
+      attendanceNote: "The session is full and the city has a waitlist. Each attendee must preregister. Children must come with a registered adult.",
+      copyReplacements: [[/, for all ages(?=\.)/i, ""]],
+    },
+    {
+      date: "2026-12-17",
+      activity: "29964",
+      costNote: "Announced fees: residents $20; nonresidents $25.",
+      attendanceNote: "The session is full and the city has a waitlist. Preregistration is required for ages 2 to 11.",
+      copyReplacements: [[/\bages 2\s*(?:[-–]|to)\s*12\b/gi, "ages 2 to 11"]],
+    },
+  ].map(({ date, activity, costNote, attendanceNote, copyReplacements }) => ({
     date,
-    url: `https://anc.apm.activecommunities.com/santaclara/activity/search/detail/${activity}?onlineSiteId=0&from_original_cui=true`,
-    facts,
-    copyReplacements: [[/\bRegistration required;/g, "Registration was announced as open;"]],
+    url: "https://anc.apm.activecommunities.com/santaclara/activity/search/detail/" + activity + "?onlineSiteId=0&from_original_cui=true",
+    facts: event => ({
+      kidFriendly: true,
+      category: "family",
+      cost: "paid",
+      costNote,
+      ...([REGISTRATION_CLOSED, REGISTRATION_APPOINTMENT].includes(event.registration) ? {} : {
+        registration: REGISTRATION_FULL,
+        attendanceNote,
+      }),
+    }),
+    copyReplacements: [
+      [/\bRegistration (?:was announced as open|required); resident (\$\d+), non-resident (\$\d+)\./i, "Announced fees are $1 for residents and $2 for nonresidents."],
+      ...copyReplacements,
+    ],
   })),
   // The organizer's current RSVP form resolves the newsletter's Saturday typo:
   // Friday, November 13 at 6 PM, San Pedro Square Market. Exclusive autographs
@@ -6594,18 +6614,26 @@ const CORRECTIONS = [
       address: "10185 N. Stelling Road, Cupertino, CA 95014",
     },
   },
-  // The city's event body excerpt omits the separate admission panel. That
-  // panel requires preregistration and prices residents/nonresidents, with
-  // an explicit exemption for children under two. Do not invent a deadline.
-  // Evidence: docs/qa/2026-10-31-1807-fact-check.md (fresh organizer page).
+  // Cupertino's Parks & Recreation page marks all three seatings sold out,
+  // gives the end of the last seating, and lists the current admission fees.
+  // https://www.cupertino.gov/Parks-Recreation/Events/Breakfast-with-Santa
   {
     date: "2026-12-05",
-    url: "https://www.cupertino.gov/Parks-Recreation/Events/Breakfast-with-Santa/Breakfast-with-Santa-Event",
-    facts: {
-      cost: "paid", registration: REGISTRATION_REQUIRED,
-      costNote: "$18 for residents; $22 for nonresidents. Children under 2 are free.",
-      attendanceNote: "Preregistration is required for attendees ages 2 and older: $18 for residents, $22 for nonresidents. Children under 2 are free and do not need to register.",
-    },
+    aliasUrls: [
+      "https://www.cupertino.gov/Parks-Recreation/Events/Breakfast-with-Santa/Breakfast-with-Santa-Event",
+      "https://www.cupertino.gov/Parks-Recreation/Events/Breakfast-with-Santa",
+    ],
+    facts: event => ({
+      url: "https://www.cupertino.gov/Parks-Recreation/Events/Breakfast-with-Santa",
+      endTime: "11:15 AM",
+      cost: "paid",
+      costNote: "$18 for residents and $23 for nonresidents. Children under 2 are free.",
+      ...([REGISTRATION_CLOSED, REGISTRATION_APPOINTMENT].includes(event.registration) ? {} : {
+        registration: REGISTRATION_FULL,
+        attendanceNote: "All three seatings sold out. Cupertino lists $18 for residents and $23 for nonresidents. Children under 2 were free and exempt from preregistration.",
+      }),
+    }),
+    copyReplacements: [[/\s*Registration opens in late July\./i, ""]],
   },
   // The newsletter excerpt omitted the Chinese tour's advance-registration
   // requirement. Its dated Stanford occurrence explicitly requires an RSVP;

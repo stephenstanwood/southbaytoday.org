@@ -22,11 +22,20 @@ test("newsletter ingestion preserves the verified family filters, fees and publi
   assert.equal(breakfast.kidFriendly, true);
   assert.equal(breakfast.cost, "paid");
   assert.match(breakfast.costNote, /residents \$25; nonresidents \$31/);
+  assert.equal(breakfast.registration, "full");
+  assert.match(breakfast.attendanceNote, /the city has a waitlist/i);
+  assert.match(breakfast.attendanceNote, /each attendee must preregister/i);
+  assert.match(breakfast.attendanceNote, /children must come with a registered adult/i);
+  assert.equal(breakfast.description, "Holiday breakfast in pajamas with kids' crafts and photos with Santa. Announced fees are $25 for residents and $31 for nonresidents.");
   assert.equal(evening.kidFriendly, true);
   assert.equal(evening.category, "family");
   assert.equal(evening.cost, "paid");
   assert.match(evening.costNote, /residents \$20; nonresidents \$25/);
-  assert.match(evening.description, /ages 2-12/);
+  assert.equal(evening.registration, "full");
+  assert.match(evening.attendanceNote, /the city has a waitlist/i);
+  assert.match(evening.attendanceNote, /preregistration is required for ages 2 to 11/i);
+  assert.equal(evening.description, "Festive evening with music, games, sing-alongs, dancing, and photos with Santa, for ages 2 to 11. Announced fees are $20 for residents and $25 for nonresidents.");
+  assert.match(evening.blurb, /ages 2 to 11/);
   const corita = named("Corita's Legacy: A Panel Discussion");
   assert.equal(corita.url, "https://paacf.org/event/coritas-legacy-a-panel-discussion/");
   assert.equal(corita.cost, "free");
@@ -34,6 +43,8 @@ test("newsletter ingestion preserves the verified family filters, fees and publi
   for (const event of events) {
     const published = fixture.published.find(row => row.id === event.id);
     for (const field of ["date", "time", "endTime", "venue", "address", "description", "blurb"]) {
+      if (field === "description" && (event === breakfast || event === evening)) continue;
+      if (field === "blurb" && event === evening) continue;
       assert.deepEqual(event[field], published[field], `${event.title}: preserve ${field}`);
     }
     assert.deepEqual(applyVerifiedEventFacts(event), event, "repeated publication is stable");

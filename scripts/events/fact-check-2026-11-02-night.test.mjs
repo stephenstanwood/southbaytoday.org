@@ -63,14 +63,15 @@ test("a retained cached invitation cannot reopen the reviewed game, and changed 
   ]) assert.deepEqual(applyVerifiedEventFacts(other), other);
 });
 
-test("Santa Clara's intake copies cannot turn an announcement of open registration into a requirement", () => {
+test("Santa Clara's published events use verified waitlist status while retaining announced fees", () => {
   for (const raw of fixture.intakeOriginals) {
     const date = raw.startsAt.slice(0, 10);
     const [imported] = fetchInboundEvents({ today: "2026-11-02", events: [raw] });
     const fixed = applyVerifiedEventFacts(imported);
-    assert.match(fixed.description, /Registration was announced as open/);
-    assert.doesNotMatch(fixed.description, /Registration required/);
-    assert.equal(fixed.registration, undefined);
+    assert.match(fixed.description, /Announced fees are/);
+    assert.doesNotMatch(fixed.description, /Registration was announced as open|Registration required/);
+    assert.equal(fixed.registration, "full");
+    assert.match(fixed.attendanceNote, /the city has a waitlist/i);
     assert.equal(fixed.date, date);
     assert.equal(fixed.time, imported.time);
     assert.equal(fixed.endTime, imported.endTime);
@@ -78,7 +79,8 @@ test("Santa Clara's intake copies cannot turn an announcement of open registrati
     const retained = applyVerifiedEventFacts({
       date, title: raw.title, url: raw.sourceUrl, venue: raw.location, description: raw.description,
     });
-    assert.match(retained.description, /Registration was announced as open/);
+    assert.equal(retained.description, fixed.description);
+    assert.equal(retained.registration, "full");
     assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
     for (const other of [
       { ...imported, date: "2027-12-12" },
@@ -87,7 +89,7 @@ test("Santa Clara's intake copies cannot turn an announcement of open registrati
     const updatedRequirement = { ...imported, description: "The organizer requires advance registration.", registration: "required" };
     const updated = applyVerifiedEventFacts(updatedRequirement);
     assert.equal(updated.description, updatedRequirement.description, "a later explicit requirement must not be rewritten");
-    assert.equal(updated.registration, "required");
+    assert.equal(updated.registration, "full");
     assert.match(raw.description, /Registration required/, "intake originals remain immutable");
   }
 });
