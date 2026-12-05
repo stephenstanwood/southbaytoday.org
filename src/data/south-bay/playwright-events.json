@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-05T18:34:13.759Z",
+    "generatedAt": "2026-12-05T22:42:30.253Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
-    "eventCount": 202,
+    "eventCount": 201,
     "sourceCount": 18,
     "sources": [
       "San Jose Jazz (5)",
@@ -16,7 +16,7 @@
       "Children's Discovery Museum (10)",
       "Guadalupe River Park Conservancy (14)",
       "Santana Row (8)",
-      "City of Cupertino (37)",
+      "City of Cupertino (36)",
       "Opera San José (7)",
       "TheatreWorks Silicon Valley (62)",
       "Levi's Stadium (1)",
@@ -203,8 +203,8 @@
         "id": "city-of-cupertino",
         "label": "City of Cupertino",
         "status": "ok",
-        "count": 37,
-        "liveCount": 37,
+        "count": 36,
+        "liveCount": 36,
         "error": null,
         "sources": [
           "City of Cupertino"
@@ -793,12 +793,12 @@
       "kidFriendly": true
     },
     {
-      "id": "d6aa9b4ec82e",
-      "title": "Toddler Storytime",
-      "date": "2026-12-05",
-      "displayDate": "Sat, Dec 5",
-      "time": "11:30 am",
-      "endTime": null,
+      "id": "bd3c8f0ff966",
+      "title": "Menorahs & Miracles",
+      "date": "2026-12-06",
+      "displayDate": "Sun, Dec 6",
+      "time": "10:00 am",
+      "endTime": "3:30 pm",
       "venue": "Children's Discovery Museum",
       "address": "180 Woz Way, San Jose, CA 95110",
       "city": "san-jose",
@@ -810,12 +810,12 @@
       "kidFriendly": true
     },
     {
-      "id": "bd3c8f0ff966",
-      "title": "Menorahs & Miracles",
-      "date": "2026-12-06",
-      "displayDate": "Sun, Dec 6",
-      "time": "10:00 am",
-      "endTime": "3:30 pm",
+      "id": "d6aa9b4ec82e",
+      "title": "Toddler Storytime",
+      "date": "2026-12-05",
+      "displayDate": "Sat, Dec 5",
+      "time": "11:30 am",
+      "endTime": null,
       "venue": "Children's Discovery Museum",
       "address": "180 Woz Way, San Jose, CA 95110",
       "city": "san-jose",
@@ -1289,7 +1289,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-06",
-        "checkedAt": "2026-12-05T18:33:03.789Z"
+        "checkedAt": "2026-12-05T22:41:22.257Z"
       }
     },
     {
@@ -1312,7 +1312,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-08",
-        "checkedAt": "2026-12-05T18:33:03.793Z"
+        "checkedAt": "2026-12-05T22:41:22.261Z"
       }
     },
     {
@@ -1335,7 +1335,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-15",
-        "checkedAt": "2026-12-05T18:33:03.793Z"
+        "checkedAt": "2026-12-05T22:41:22.261Z"
       }
     },
     {
@@ -1358,7 +1358,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-08",
-        "checkedAt": "2026-12-05T18:33:03.798Z"
+        "checkedAt": "2026-12-05T22:41:22.263Z"
       }
     },
     {
@@ -1381,7 +1381,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-05T18:33:03.804Z"
+        "checkedAt": "2026-12-05T22:41:22.265Z"
       }
     },
     {
@@ -1404,7 +1404,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-05T18:33:03.804Z"
+        "checkedAt": "2026-12-05T22:41:22.266Z"
       }
     },
     {
@@ -1427,7 +1427,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-13",
-        "checkedAt": "2026-12-05T18:33:03.805Z"
+        "checkedAt": "2026-12-05T22:41:22.266Z"
       }
     },
     {
@@ -1450,25 +1450,8 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-14",
-        "checkedAt": "2026-12-05T18:33:03.805Z"
+        "checkedAt": "2026-12-05T22:41:22.266Z"
       }
-    },
-    {
-      "id": "d8ae1f6e6a6d",
-      "title": "Breakfast with Santa",
-      "date": "2026-12-05",
-      "displayDate": "Sat, Dec 5",
-      "time": "08:30 AM",
-      "endTime": "11:30 AM",
-      "venue": "Quinlan Community Center",
-      "address": "Quinlan Community Center, 10185 North Stelling Road, 95014, View Map",
-      "city": "cupertino",
-      "category": "family",
-      "cost": null,
-      "description": "You and your family are invited to a festive breakfast celebration with Santa! Enjoy delicious North Pole pancakes prepared by Santa’s elves, take photos with Santa, and explore a holiday workshop filled with crafts and activities for children. Three seatings: 8:30 a.m., 9:30 a.m., 10:30 a.m. Register Registration opens in late July. For more information, please visit the Breakfast with Santa event page.",
-      "url": "https://www.cupertino.gov/Parks-Recreation/Events/Breakfast-with-Santa/Breakfast-with-Santa-Event",
-      "source": "City of Cupertino",
-      "kidFriendly": true
     },
     {
       "id": "d2e3788b718d",
@@ -3303,7 +3286,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost",
         "date": "2026-12-05",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-05T18:33:26.331Z"
+        "checkedAt": "2026-12-05T22:41:42.507Z"
       }
     },
     {
@@ -3344,7 +3327,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-26",
         "date": "2026-12-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-05T18:33:26.331Z"
+        "checkedAt": "2026-12-05T22:41:42.508Z"
       }
     },
     {
@@ -3368,7 +3351,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-1",
         "date": "2026-12-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-05T18:33:26.332Z"
+        "checkedAt": "2026-12-05T22:41:42.508Z"
       }
     },
     {
@@ -3392,7 +3375,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-27",
         "date": "2026-12-11",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-05T18:33:26.332Z"
+        "checkedAt": "2026-12-05T22:41:42.508Z"
       }
     },
     {
@@ -3416,7 +3399,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-28",
         "date": "2026-12-14",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-05T18:33:26.333Z"
+        "checkedAt": "2026-12-05T22:41:42.510Z"
       }
     },
     {
@@ -3440,7 +3423,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/wang-leehom",
         "date": "2026-12-19",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-05T18:33:26.333Z"
+        "checkedAt": "2026-12-05T22:41:42.510Z"
       }
     },
     {
@@ -3464,7 +3447,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-29",
         "date": "2026-12-26",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-05T18:33:26.333Z"
+        "checkedAt": "2026-12-05T22:41:42.510Z"
       }
     },
     {
@@ -3488,7 +3471,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
         "date": "2026-12-27",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-05T18:33:26.333Z"
+        "checkedAt": "2026-12-05T22:41:42.510Z"
       }
     },
     {
@@ -3512,7 +3495,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-05T18:33:26.333Z"
+        "checkedAt": "2026-12-05T22:41:42.511Z"
       }
     },
     {
@@ -3536,7 +3519,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-05T18:33:26.333Z"
+        "checkedAt": "2026-12-05T22:41:42.511Z"
       }
     },
     {
@@ -3560,7 +3543,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-05T18:33:26.333Z"
+        "checkedAt": "2026-12-05T22:41:42.511Z"
       }
     },
     {
