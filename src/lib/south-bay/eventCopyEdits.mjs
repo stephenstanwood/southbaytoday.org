@@ -382,6 +382,26 @@ const EDITS = {
     ],
     description: [
       [
+        "Let's get into the holiday spirit! Adults want to have fun too! Join us at the Berryessa Library to create some winter holiday crafts.",
+        "Adults can make winter holiday crafts at Berryessa Library.",
+      ],
+      [
+        "We will provide samples, and basic directions, but you will be welcome to create your own craft items with the supplies available, while they last.",
+        "The library provides samples and basic instructions. You can make your own crafts while supplies last.",
+      ],
+      [
+        "We encourage attendees to bring their go-to holiday recipe(s) to share with others. We will have paper and pens available to make copies.",
+        "If you'd like, bring favorite holiday recipes to share. The library provides paper and pens for making copies.",
+      ],
+      [
+        "Need ideas on tech security? Questions about accessing SJPL e-resources?",
+        "Have questions about tech security or accessing SJPL's online resources?",
+      ],
+      [
+        "There will be a chance to practice this meditation technique during the workshop.",
+        "You'll have a chance to practice a meditation technique during the workshop.",
+      ],
+      [
         "The theme of all four classes in December is Christmas/Winter!",
         "All four December classes have a Christmas and winter theme.",
       ],
@@ -2126,6 +2146,10 @@ const EDITS = {
         "Volunteers must commit to the full session, from $1 to $2.",
       ],
       ["gaining service hours for school/work", "gaining service hours for school or work"],
+      [
+        /^Join your community to help your Cambrian Branch Library\. Take part in this opportunity to Volunteer Away Your Fines at a rate of (\$\d+(?:\.\d{2})?) per hour\. This is a perfect opportunity for anyone who is interested in volunteering away their library fines or gaining service hours for school or work, or who just wants to volunteer\./g,
+        "Volunteer at Cambrian Branch Library to work off library fines at $1 per hour, earn service hours for school or work, or simply help out.",
+      ],
       ["For more information email ", "For more information, email "],
       [/Anyone under the age of (\d+) must volunteer alongside a parent\/guardian; No experience or special skills necessary; Training and supplies will be provided\./g, "Anyone under $1 must volunteer with a parent or guardian. No experience or special skills are needed. Training and supplies will be provided."],
       [
@@ -3010,6 +3034,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Make winter holiday crafts alongside other adults in a daytime library session built around the season and a recipe swap.",
+        "Make winter holiday crafts and swap recipes at a daytime session for adults at Berryessa Library.",
+      ],
       ["Make simple stop motion animations with toys and paper", "Make simple stop-motion animations with toys and paper"],
       [
         "Watch a 3D printer in action and learn the basics of designing a project in its software.",
