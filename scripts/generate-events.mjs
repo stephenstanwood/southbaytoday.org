@@ -3760,6 +3760,7 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
   // mentions sports (e.g. a runner discussing a memoir), it's an arts/literary
   // event, not a sports event. Check before the sports/education rules below.
   const venueLower = venue.toLowerCase();
+  const isComedyVenue = /\b(improv|comedy\s+club|rooster\s+t)\b/.test(venueLower);
   const isBookstoreVenue = /\b(books?|bookshop|bookstore)\b/.test(venueLower);
   if (isBookstoreVenue) return "arts";
   // Library board game sessions and Family Bingo are open play for families.
@@ -3785,8 +3786,11 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
   // routinely override (e.g. SJDA tags SoFA Market trivia nights "Music"
   // because the venue is music-coded; tags Marriott live-music nights
   // "Family"; "Amphitheater" / "Theatre" venues otherwise route concerts to
-  // arts). Trivia and live music are unambiguous when present in the title.
-  if (/\btrivia\b/.test(titleLower)) return "community";
+  // arts). A murder-mystery show at a comedy club uses trivia as part of the
+  // performance. Ordinary trivia nights are community events.
+  if (/\btrivia\b/.test(titleLower)) {
+    return isComedyVenue && /\bmurder mystery\b/.test(titleLower) ? "arts" : "community";
+  }
   if (/\blive\s+music\b/.test(titleLower)) return "music";
   // Holiday vendor markets often mention music and family activities in
   // their descriptions. A separately titled concert still counts as music.
@@ -4041,7 +4045,7 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
   // otherwise falls through to the "community" default. The venue itself
   // is the unambiguous signal. Runs after the title-anchored music/family
   // checks above so a hypothetical music night wouldn't be miscategorized.
-  if (/\b(improv|comedy\s+club|rooster\s+t)\b/.test(venueLower)) return "arts";
+  if (isComedyVenue) return "arts";
   // Body-copy art cues ("featuring local artists", "an evening of performances").
   // Weaker than the title-anchored version above — a concert bio trips both — so
   // this runs only after the music and comedy rules have had their say.
@@ -7005,6 +7009,10 @@ function mapTicketmasterEvent(e) {
     && ((priceRange.min === 263.35 && priceRange.max === 520.85)
       || (priceRange.min === 263.40 && priceRange.max === 520.90));
   const minPrice = ritzVipOnly ? undefined : priceRange?.min;
+  // The event page exposes this minimum as structured offer data.
+  const admissionPrice = Number.isFinite(minPrice) && minPrice > 0
+    ? minPrice.toFixed(2).replace(/\.00$/, "")
+    : null;
   // Ticketmaster's TicketWeb passthrough reports San Jose Improv events as
   // $0 even when the venue's canonical event page lists a paid ticket price.
   // Do not surface those shows as free; keep the ordinary $0 behavior for
@@ -7091,7 +7099,7 @@ function mapTicketmasterEvent(e) {
       : isDanceMusic ? "music"
       : inferCategory(e.name, genre, segment, venueName),
     cost,
-    costNote: minPrice ? `From $${Math.round(minPrice)}` : undefined,
+    costNote: admissionPrice ? `From $${admissionPrice}` : undefined,
     ...(soldOut ? { registration: REGISTRATION_FULL } : {}),
     ...(attendanceNotes.length ? { attendanceNote: attendanceNotes.join(" ") } : {}),
     ...(minimumAge ? { sourceAudiences: [`Adults, ages ${minimumAge}+`] } : {}),

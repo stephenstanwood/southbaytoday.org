@@ -16,6 +16,21 @@ const source = {
   pleaseNote: "This event is 21 and over. • ALL SALES ARE FINAL, unless the event is canceled. • Mandatory two-item minimum purchase per person in the showroom. • No photography during the show.",
 };
 
+test("the Improv's murder mystery keeps its category and exact ticket minimum", () => {
+  const title = "The Answer is Murder 2: Trivia Night Meets Murder Mystery";
+  const show = {
+    ...source,
+    name: title,
+    url: "https://www.ticketweb.com/event/the-answer-is-murder-2-san-jose-improv-tickets/14346604",
+    classifications: [{ segment: { name: "Miscellaneous" }, genre: { name: "Other" } }],
+    priceRanges: [{ min: 31.14, max: 101.65 }],
+  };
+  const mapped = mapTicketmasterEvent(show);
+  assert.equal(mapped.category, "arts");
+  assert.equal(mapped.costNote, "From $31.14");
+  assert.equal(mapTicketmasterEvent({ ...show, name: "Trivia Night" }).category, "community");
+});
+
 test("ticket purchase minimum survives truncated policy copy, normalization and cached blurbs", async () => {
   const e = mapTicketmasterEvent(source);
   assert.doesNotMatch(e.description, /minimum/);
@@ -103,5 +118,5 @@ test("the Ritz's booth and room rentals do not establish an admission price", ()
   }
   assert.equal(mapTicketmasterEvent({
     ...ritz, priceRanges: [{ type: "standard", currency: "USD", min: 25.73, max: 520.90 }],
-  }).costNote, "From $26");
+  }).costNote, "From $25.73");
 });

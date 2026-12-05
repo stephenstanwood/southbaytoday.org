@@ -209,7 +209,7 @@ test("Ticketmaster age restrictions survive policy cleanup and cached blurbs", a
   await resolveEventBlurbs(events, { enabled: false });
   assert.equal(classifyAudienceAge(events[0]), "adult");
   assert.equal(events[0].time, "7:00 PM");
-  assert.equal(events[0].costNote, "From $49");
+  assert.equal(events[0].costNote, "From $49.22");
   assert.match(events[0].attendanceNote, /Ages 21\+/);
 
   const soldOut = mapTicketmasterEvent({ ...raw, name: "SOLD OUT Trevor Wallace" });
