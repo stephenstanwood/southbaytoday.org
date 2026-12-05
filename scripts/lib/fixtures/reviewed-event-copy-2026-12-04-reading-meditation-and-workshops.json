@@ -1,0 +1,126 @@
+{
+  "priorPhraseEdits": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Our reading buddy will listen to children and help them build confidence in their ability to read. The reading buddy will ask questions about the books to help children understand what they read.",
+      "after": "The reading buddy listens and asks questions about the books to help children understand what they read and build confidence."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "before": "Our quarterly 4-Day Sales feature a large number of books and media from all genres.",
+      "after": "The quarterly 4-day sales offer a wide selection of books and media across genres."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "before": "Prices at 4-Day Sales are as follows: Books:",
+      "after": "During the 4-day sales, books cost"
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "before": "Each session is 30 minutes of sitting meditation and 15 minutes of releasing meditation followed by 15 minutes of group sharing and Q&A.",
+      "after": "Each session includes 30 minutes of sitting meditation and 15 minutes of releasing meditation, followed by 15 minutes of group sharing and Q&A."
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "before": "Use of machines will be on a first-come, first-served basis due to limited supply.",
+      "after": "Sewing machines are limited and available on a first-come, first-served basis."
+    },
+    {
+      "source": "City of Cupertino",
+      "field": "description",
+      "before": "The Cupertino Spelling Bee is an annual contest for Cupertino students in grades 2-5, and is organized by the Cupertino Parks and Recreation Department and the Cupertino Youth Activity Board. Please note: The Cupertino Spelling Bee is not affiliated with the National Scripps Spelling Bee and we cannot sponsor or send winners to the National Spelling Bee.",
+      "after": "The Cupertino Parks and Recreation Department and the Cupertino Youth Activity Board organize this annual contest for Cupertino students in grades 2-5. The Cupertino Spelling Bee is not affiliated with the National Scripps Spelling Bee. Organizers cannot sponsor or send winners to the National Spelling Bee."
+    }
+  ],
+  "cases": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6b109341821b6e002c0dc5ee",
+          "title": "Reading Buddies with Srushti",
+          "venue": "King Library",
+          "url": "https://sjpl.bibliocommons.com/events/6b109341821b6e002c0dc5ee"
+        }
+      ],
+      "refreshed": "Our reading buddy will listen to children and help them build confidence in their ability to read. The reading buddy will ask questions about the books to help children understand what they read.",
+      "reviewed": "The reading buddy listens and asks questions about the books to help children understand what they read and build confidence."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sccl-6aece6bc30b4d5b2f42beee3",
+          "title": "Friends of the Milpitas Library Big Winter Book Sale",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/6aece6bc30b4d5b2f42beee3"
+        }
+      ],
+      "refreshed": "Our quarterly 4-Day Sales feature a large number of books and media from all genres.",
+      "reviewed": "The quarterly 4-day sales offer a wide selection of books and media across genres."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sccl-6aece6bc30b4d5b2f42beee3",
+          "title": "Friends of the Milpitas Library Big Winter Book Sale",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/6aece6bc30b4d5b2f42beee3"
+        }
+      ],
+      "refreshed": "Prices at 4-Day Sales are as follows: Books:",
+      "reviewed": "During the 4-day sales, books cost"
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "paloalto-68faeb383cbc052f00816108",
+          "title": "Location Change: Mindfulness Meditation",
+          "venue": "Palo Alto Art Center, Meeting Room",
+          "url": "https://paloalto.bibliocommons.com/events/68faeb383cbc052f00816108"
+        }
+      ],
+      "refreshed": "Each session is 30 minutes of sitting meditation and 15 minutes of releasing meditation followed by 15 minutes of group sharing and Q&A.",
+      "reviewed": "Each session includes 30 minutes of sitting meditation and 15 minutes of releasing meditation, followed by 15 minutes of group sharing and Q&A."
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "paloalto-6acefb46a85a2c00337f6201",
+          "title": "Open Sewing Studio",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6acefb46a85a2c00337f6201"
+        }
+      ],
+      "refreshed": "Use of machines will be on a first-come, first-served basis due to limited supply.",
+      "reviewed": "Sewing machines are limited and available on a first-come, first-served basis."
+    },
+    {
+      "source": "City of Cupertino",
+      "field": "description",
+      "events": [
+        {
+          "id": "92b1ba6c8464",
+          "title": "Cupertino Spelling Bee",
+          "venue": "Cupertino Community Hall",
+          "url": "https://www.cupertino.gov/Parks-Recreation/Events/Cupertino-Spelling-Bee/Cupertino-Spelling-Bee-Event"
+        }
+      ],
+      "refreshed": "The Cupertino Spelling Bee is an annual contest for Cupertino students in grades 2-5, and is organized by the Cupertino Parks and Recreation Department and the Cupertino Youth Activity Board. Please note: The Cupertino Spelling Bee is not affiliated with the National Scripps Spelling Bee and we cannot sponsor or send winners to the National Spelling Bee.",
+      "reviewed": "The Cupertino Parks and Recreation Department and the Cupertino Youth Activity Board organize this annual contest for Cupertino students in grades 2-5. The Cupertino Spelling Bee is not affiliated with the National Scripps Spelling Bee. Organizers cannot sponsor or send winners to the National Spelling Bee."
+    }
+  ]
+}

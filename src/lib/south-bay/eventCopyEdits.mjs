@@ -2430,6 +2430,10 @@ const EDITS = {
         "The reading buddy will listen as children read, help them build confidence, and ask questions about the books to help them understand what they read. Children will enjoy one-on-one interaction with Grant,",
       ],
       [
+        "Our reading buddy will listen to children and help them build confidence in their ability to read. The reading buddy will ask questions about the books to help children understand what they read.",
+        "The reading buddy listens and asks questions about the books to help children understand what they read and build confidence.",
+      ],
+      [
         "Would you like to learn how to create an email, to search the internet, to create and edit Microsoft Word documents, to do online job searching or to complete online job applications? Increase your digital literacy today.",
         "Would you like to learn how to use email, search the internet, create and edit Microsoft Word documents, look for jobs online, or fill out online job applications?",
       ],
@@ -3561,6 +3565,14 @@ const EDITS = {
     ],
     description: [
       [
+        "Prices at 4-Day Sales are as follows: Books:",
+        "During the 4-day sales, books cost",
+      ],
+      [
+        "Our quarterly 4-Day Sales feature a large number of books and media from all genres.",
+        "The quarterly 4-day sales offer a wide selection of books and media across genres.",
+      ],
+      [
         /\bCalling all (\d+)\s*[-–]\s*(\d+) graders to join our Freedom Readers Book Club!/g,
         "Join the Freedom Readers Book Club if you're in grades $1 to $2!",
       ],
@@ -4376,6 +4388,10 @@ const EDITS = {
       [/^Documentary Screening-Zora Neale Hurston: Claiming Space$/g, "Documentary Screening – Zora Neale Hurston: Claiming a Space"],
     ],
     description: [
+      [
+        "Each session is 30 minutes of sitting meditation and 15 minutes of releasing meditation followed by 15 minutes of group sharing and Q&A.",
+        "Each session includes 30 minutes of sitting meditation and 15 minutes of releasing meditation, followed by 15 minutes of group sharing and Q&A.",
+      ],
       // Normalize the source sentence before matching the whole Music & Movement description.
       ["This program is meant for families with children and no previous experience is needed!", "This program is meant for families with children, and no previous experience is needed!"],
       [
@@ -4570,6 +4586,10 @@ const EDITS = {
       ["The timing will be repeated about three times.", "The group will repeat the sequence about three times."],
       [/Duration: (60|90) minutes$/g, "Duration: $1 minutes."],
       ["Note: Teens and Adults only. Use of", "Note: Teens and adults only. Use of"],
+      [
+        "Use of machines will be on a first-come, first-served basis due to limited supply.",
+        "Sewing machines are limited and available on a first-come, first-served basis.",
+      ],
       ["and beyond. Keep on hand all", "and beyond. Keep them on hand all"],
       ["کتاب‌های کودک، آناهیتا تمدن ، به ما بپیوندیددر این برنامه با", "کتاب‌های کودک، آناهیتا تمدن، به ما بپیوندید. در این برنامه با"],
       ["library for our drop in tech help Tuesday", "library for our drop-in tech help Tuesday"],
@@ -4719,6 +4739,10 @@ const EDITS = {
   },
   "City of Cupertino": {
     description: [
+      [
+        "The Cupertino Spelling Bee is an annual contest for Cupertino students in grades 2-5, and is organized by the Cupertino Parks and Recreation Department and the Cupertino Youth Activity Board. Please note: The Cupertino Spelling Bee is not affiliated with the National Scripps Spelling Bee and we cannot sponsor or send winners to the National Spelling Bee.",
+        "The Cupertino Parks and Recreation Department and the Cupertino Youth Activity Board organize this annual contest for Cupertino students in grades 2-5. The Cupertino Spelling Bee is not affiliated with the National Scripps Spelling Bee. Organizers cannot sponsor or send winners to the National Spelling Bee.",
+      ],
       [
         /All attendees must register and children must be accompanied by an adult\. (\$\d+) Resident \| (\$\d+) Non-resident\.?$/g,
         "Everyone must register. Children must be accompanied by an adult. Admission is $1 for residents and $2 for nonresidents.",
