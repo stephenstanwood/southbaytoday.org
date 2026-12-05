@@ -4504,6 +4504,14 @@ const EDITS = {
     ],
     description: [
       [
+        "Coloring pages will be available for the attendees. Registration required. Note: Registrations will be released for standby attendees at the start of the program.",
+        "Coloring pages will be available for attendees. Registration is required. The library will release unclaimed spots to standby attendees when the program starts.",
+      ],
+      [
+        "Learn more about them at www.clorofil.org.",
+        "Learn more about Clorofil at www.clorofil.org.",
+      ],
+      [
         "Each session is 30 minutes of sitting meditation and 15 minutes of releasing meditation followed by 15 minutes of group sharing and Q&A.",
         "Each session includes 30 minutes of sitting meditation and 15 minutes of releasing meditation, followed by 15 minutes of group sharing and Q&A.",
       ],
@@ -4915,6 +4923,18 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Try pop-a-shot hoops, sign making, face painting, and a photobooth in the kids zone, then watch Stanford take on Pacific at 1 PM.",
+        "Try pop-a-shot hoops, sign making, face painting, and a photo booth in the Cardinal Kids Zone. Stanford takes on Pacific at 1 PM.",
+      ],
+      [
+        "Stroll the lit-up park paths, try the family activity zones, and catch live entertainment and a weather-permitting drone light show.",
+        "Stroll the lit-up park paths, visit the family activity zones, and catch live entertainment. There's also a drone light show if weather allows.",
+      ],
+      [
+        "Walk the holiday lights, take photos at the display spots, and shop the holiday market, with every person needing a ticket.",
+        "Walk through the holiday lights, take photos at the display spots, and shop the holiday market. Every guest needs a ticket.",
+      ],
+      [
         "Get free one-on-one help with landlord and tenant questions from Project Sentinel staff, first-come, first-served for Santa Clara County residents.",
         "Project Sentinel staff offer Santa Clara County residents free one-on-one help with landlord-tenant questions. Help is first come, first served.",
       ],
@@ -5149,6 +5169,14 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "Kid-friendly Stanford vs. Pacific game. The Cardinal Kids Zone on the south concourse runs 12-1 PM with pop-a-shot hoops, sign making, a photobooth, face painting and a free fidget toy while supplies last.",
+        "Stanford hosts Pacific for a kid-friendly basketball game. The Cardinal Kids Zone on the south concourse is open from 12 PM to 1 PM for pop-a-shot hoops, sign making, a photo booth, and face painting. Free fidget toys are available while supplies last.",
+      ],
+      [
+        "Holiday lights walk-through with food trucks, family activity zones, photo opportunities, live entertainment, a holiday market, and a drone light show (weather permitting). Each person, including children ages 3 and under, needs a ticket.",
+        "The holiday lights walk-through features food trucks, family activity zones, photo opportunities, live entertainment, and a holiday market. A drone light show is also planned, weather permitting. Every guest needs a ticket, including children ages 3 and under.",
+      ],
       [
         "Weekly farmers' market, held rain or shine, with winter produce, baked goods, prepared foods and other vendors.",
         "The weekly farmers' market runs rain or shine, with vendors selling winter produce, baked goods, prepared foods, and more.",

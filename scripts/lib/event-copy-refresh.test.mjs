@@ -353,6 +353,7 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-04-basketball-lego-and-market.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-04-reading-meditation-and-workshops.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-04-playdates-ai-and-lacrosse.json", import.meta.url))));
+const cardinalAndLightsFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-04-cardinal-and-fantasy-of-lights.json", import.meta.url)));
 
 test("interview coaching keeps the verified signup and document deadlines distinct", () => {
   const { events, sourceText, reviewed, source } = interviewCoachingFixture.cases[0];
@@ -1983,6 +1984,23 @@ test("Milpitas winter campaign copy survives the library's ASL abbreviation in o
     assert.deepEqual(polishReviewedEventCopy(event), { ...event, description: row.reviewed });
   }
 });
+
+for (const { source, field, events, sourceText, refreshed, reviewed } of cardinalAndLightsFixture.cases) {
+  for (const occurrence of events) {
+    test(`final refresh keeps verified facts and reviewed ${field}: ${occurrence.id}`, () => {
+      const text = sourceText ?? refreshed;
+      const normalized = field === "description" ? polishDescription(text) : text;
+      const event = applyVerifiedEventFacts({ ...occurrence, source, [field]: normalized });
+      assert.equal(event[field], refreshed);
+      assert.deepEqual(numbers(reviewed), numbers(refreshed));
+      assert.deepEqual(identifiers(reviewed), identifiers(refreshed));
+
+      const expected = { ...event, [field]: reviewed };
+      assert.deepEqual(polishReviewedEventCopy(event), expected);
+      assert.deepEqual(polishReviewedEventCopy(applyVerifiedEventFacts(expected)), expected);
+    });
+  }
+}
 
 for (const row of reviewedCases) {
   for (const occurrence of row.events) {
