@@ -3451,6 +3451,14 @@ const EDITS = {
   "Los Altos Village Association": {
     description: [
       [/\bfrom (\d{1,2}(?::\d{2})?)\s*[-–]\s*(\d{1,2}(?::\d{2})? PM)\b/g, "from $1 to $2"],
+      [
+        /^Get in the spirit of the season at the annual Downtown Los Altos Holiday Market on State Street, Thursday, December (\d{1,2})(?:st|nd|rd|th)? and again on Thursday, December (\d{1,2})(?:st|nd|rd|th)? (from \d{1,2}(?::\d{2})? to \d{1,2}(?::\d{2})? [AP]M) each day\./g,
+        "The annual Downtown Los Altos Holiday Market returns to State Street on two Thursdays, December $1 and $2. It runs $3 each day.",
+      ],
+      [
+        /^Get in the spirit of the season at the final Downtown Los Altos Holiday Market on State Street, Thursday, December (\d{1,2})(?:st|nd|rd|th)? (from \d{1,2}(?::\d{2})? to \d{1,2}(?::\d{2})? [AP]M)\./g,
+        "On Thursday, December $1, the final Downtown Los Altos Holiday Market runs $2 on State Street.",
+      ],
       ["Join us Friday, October 30th for", "Join us Friday, October 30th, for"],
       [/^Date: Sunday, November 29th, 2026;? Time: 6:00 p\.m\.;? Place: Downtown Los Altos, California\.?(?= |$)/g, "On Sunday, November 29, 2026, the parade starts at 6:00 p.m. in downtown Los Altos, California."],
     ],
@@ -4550,6 +4558,11 @@ const EDITS = {
       ["founded in 2016 by international Kathak artist, Farah Yasmeen Shaikh, exemplifies", "founded in 2016 by international Kathak artist Farah Yasmeen Shaikh, exemplifies"],
       ["children engage in problem solving, teamwork, self-confidence, and creativity!", "children practice problem solving and teamwork while developing self-confidence and creativity!"],
       [
+        "We have the LEGOs! Bring your imagination and build something fun! LEGOs will stay at the library, so be sure to snap a pic of your creation!",
+        "Build with the library's LEGO bricks. Take a photo of your creation before you leave it at the library.",
+      ],
+      ["playing with LEGOs supports early childhood development because children practice problem solving", "playing with LEGO bricks supports early childhood development because children practice problem-solving"],
+      [
         "participants will draw together with pencils for 5, 4, 3, 2, and 1 minute—and sometimes even 30 seconds.",
         "participants will draw together with pencils for 5 minutes, then 4, 3, and 2 minutes, and finally 1 minute. Some rounds last just 30 seconds.",
       ],
@@ -4625,6 +4638,14 @@ const EDITS = {
       [
         "Paint custom ornaments with paints and textured materials in a teen-led program run by ArtSEE Expression's Sharvi.",
         "Use paint and textured materials to design ornaments in a teen-led program with Sharvi from ArtSEE Expression.",
+      ],
+      [
+        "Build whatever you imagine from the LEGOs at College Terrace Library in Palo Alto on Friday afternoons, then photograph your creation before leaving it behind.",
+        "Build with LEGO bricks at Palo Alto's College Terrace Library on Friday afternoons. Take a photo of your creation before you leave it at the library.",
+      ],
+      [
+        "Build whatever you imagine from the library's LEGOs on Tuesday afternoons, then snap a photo since creations stay at the library.",
+        "Build with the library's LEGO bricks on Tuesday afternoons. Take a photo of your creation before you leave it at the library.",
       ],
       [
         "Play trivia with the volunteer-run Bay Area Quiz Club at Mitchell Park Library, where the focus is friendly competition in an inclusive group.",
@@ -5286,6 +5307,10 @@ const EDITS = {
   },
   "SJSU Events": {
     title: [
+      [
+        "Men's Basketball - San Jose State vs. Long Beach St.",
+        "Men's Basketball — San Jose State vs. Long Beach State",
+      ],
       ["Msidt Open House", "MSIDT Open House"],
       ["Mlis Open House", "MLIS Open House"],
       [/\bUnlv\b/g, "UNLV"],
