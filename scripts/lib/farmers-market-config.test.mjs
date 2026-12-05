@@ -202,6 +202,7 @@ test("active and final-day occurrences still require verification and carry matc
     "2026-09-02", "2026-09-09", "2026-09-16", "2026-09-23", "2026-09-30",
   ]);
   for (const event of result.events) {
+    assert.equal(event.category, "market");
     assert.equal(event.occurrenceEvidence.kind, "first-party-market-schedule");
     assert.equal(event.occurrenceEvidence.date, event.date);
     assert.equal(event.occurrenceEvidence.sourceUrl, santanaRow.url);

@@ -13,6 +13,17 @@ test("Calabazas STEAM Club is educational even when one session names an art pro
   assert.equal(inferCategory("Art Club", "Learn about painting and drawing.", "", "Calabazas Library"), "arts");
 });
 
+test("West Valley’s MicroBlocks coding workshop is educational for the listed ages", async () => {
+  const { inferCategory } = await import("../generate-events.mjs");
+  assert.equal(inferCategory(
+    "Fun with Micro:bit and MicroBlocks",
+    "Children ages 9-14 can use a micro:bit board and MicroBlocks to program a small car.",
+    "",
+    "West Valley Library",
+    ["Pre-Teens, ages 10-12", "Teens, ages 12-18"],
+  ), "education");
+});
+
 test("Alviso’s workshop uses the live signup cutoff with seats open or full", async () => {
   const { deriveBiblioRegistration, inferCategory } = await import("../generate-events.mjs");
   const event = {

@@ -3777,10 +3777,10 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
   if (venueLower === "calabazas library" && /^calabazas adult activities:\s*games$/.test(titleLower.trim())) return "community";
   // Library tutoring belongs with educational programs across branches.
   if (/\blibrary\b/.test(venueLower) && /^homework help\b/.test(titleLower.trim())) return "education";
-  // Library science clubs teach engineering and science through projects.
+  // Library science clubs and coding lessons teach through hands-on projects.
   // Activity names such as "The Art of Pixels" describe individual sessions.
   if (/\blibrary\b/.test(venueLower)
-    && /^(?:engineering explorers|stea?m club)(?:\s*:|$)/.test(titleLower.trim())) return "education";
+    && /^(?:engineering explorers|stea?m club|fun with micro\s*:\s*bit and microblocks)(?:\s*:|$)/.test(titleLower.trim())) return "education";
   // SJPL's fine-credit shifts are library volunteering. Keep sessions advertised for families in Family.
   // https://sjpl.bibliocommons.com/v2/events/6984cee8cbf6405d35666d14
   if (/\blibrary\b/.test(venueLower) && /\bbranch buddy\b|^volunteer away your fines\b/.test(titleLower)) {
@@ -8763,7 +8763,7 @@ async function fetchFarmersMarketEvents({
         venue: relocation?.venue || m.venue,
         address: relocation?.address || m.address,
         city: m.city,
-        category: "food",
+        category: "market",
         cost: "free",
         description: relocation
           ? `Weekly open-air farmers market featuring local produce, artisan goods, and prepared foods. This date only, the market runs at ${relocation.venue} instead of its usual location.`
