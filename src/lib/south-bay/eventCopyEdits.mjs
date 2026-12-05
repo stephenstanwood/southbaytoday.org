@@ -4923,6 +4923,14 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Learn beginner car basics, including handling a flat tire, an overheating engine, a flashing check engine light and a dead key fob.",
+        "In this workshop for beginners, learn how to handle a flat tire, an overheating engine, a flashing check engine light, or a dead key fob.",
+      ],
+      [
+        "Watch Frank Capra's 1946 film \"It's a Wonderful Life\" with an introduction and post-film discussion led by film professor Christina Wright.",
+        "Watch Frank Capra's 1946 film \"It's a Wonderful Life.\" Film professor Christina Wright introduces the screening and leads a discussion afterward.",
+      ],
+      [
         "Try pop-a-shot hoops, sign making, face painting, and a photobooth in the kids zone, then watch Stanford take on Pacific at 1 PM.",
         "Try pop-a-shot hoops, sign making, face painting, and a photo booth in the Cardinal Kids Zone. Stanford takes on Pacific at 1 PM.",
       ],
@@ -5169,6 +5177,14 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "Beginner-friendly workshop on car basics, including handling a flat tire, an overheating engine, a flashing check engine light, and a dead key fob.",
+        "This beginner-friendly workshop covers what to do when you get a flat tire, your engine overheats, your check engine light flashes, or your key fob dies.",
+      ],
+      [
+        "Screening of Frank Capra's 1946 holiday classic, with an introduction and post-film discussion led by film studies professor Christina Wright.",
+        "Film studies professor Christina Wright introduces Frank Capra's 1946 holiday classic and leads a discussion after the screening.",
+      ],
       [
         "Kid-friendly Stanford vs. Pacific game. The Cardinal Kids Zone on the south concourse runs 12-1 PM with pop-a-shot hoops, sign making, a photobooth, face painting and a free fidget toy while supplies last.",
         "Stanford hosts Pacific for a kid-friendly basketball game. The Cardinal Kids Zone on the south concourse is open from 12 PM to 1 PM for pop-a-shot hoops, sign making, a photo booth, and face painting. Free fidget toys are available while supplies last.",
