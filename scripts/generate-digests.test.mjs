@@ -444,6 +444,27 @@ test("civic generation preserves the complete reviewed area summary and its fact
   assert.equal(polishCivicCopy(replacement), replacement.replace("2,450.5 square foot duplex", "2,450.5-square-foot duplex"));
 });
 
+test("digest copy fixes articles and modifiers while preserving the agenda item", () => {
+  const topics = [
+    [
+      "Council is asked to amend Title 15 of the Municipal Code.",
+      "The Council is asked to amend Title 15 of the Municipal Code.",
+    ],
+    [
+      "The agenda lists a contract for audio visual repair and maintenance with David Carroll and Associates.",
+      "The agenda lists a contract for audiovisual repair and maintenance with David Carroll and Associates.",
+    ],
+    [
+      "A separate resolution, joint with the Housing Authority, would approve a revised employee handbook.",
+      "A separate joint resolution with the Housing Authority would approve a revised employee handbook.",
+    ],
+  ];
+  for (const [before, after] of topics) {
+    assert.equal(polishCivicTopic(before), after);
+    assert.equal(polishCivicTopic(after), after);
+  }
+});
+
 test("civic area copy preserves measurements, prices, existing hyphens, and non-text values", () => {
   for (const value of [
     "The building measures 1,360 square feet and costs $300 per square foot.",
@@ -480,6 +501,10 @@ test("civic copy keeps agenda items distinct from meetings and outcomes", () => 
     [
       "Cupertino council closed session listed two lawsuits, including a YIMBY case",
       "Cupertino council agenda lists a closed session on two lawsuits, including a YIMBY case",
+    ],
+    [
+      "Council agenda listed extending Axon body camera and Taser contract to 2032",
+      "Council agenda lists Axon body camera and Taser contract extension through 2032",
     ],
     [
       "Cupertino council agenda listed ordinance on council pay",

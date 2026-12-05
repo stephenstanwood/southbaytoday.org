@@ -41,6 +41,8 @@ export function polishCivicModifiers(text, { cityId } = {}) {
         "Cupertino council agenda lists a closed session on two lawsuits against the city, including a YIMBY suit")
       .replace("Cupertino council closed session listed two lawsuits, including a YIMBY case",
         "Cupertino council agenda lists a closed session on two lawsuits, including a YIMBY case")
+      .replace(/^Council agenda listed extending Axon body camera and Taser contract to (\d{4})$/,
+        "Council agenda lists Axon body camera and Taser contract extension through $1")
       .replace("Cupertino council agenda listed ordinance on council pay",
         "Cupertino council agenda lists an ordinance on member pay")
       .replace("Proposal to create La Avenida Cultural District surfaces at Rules Committee",
@@ -79,6 +81,9 @@ export function polishCivicCopy(text, { cityId } = {}) {
       .replace("and a narrower landscape strip, and an aboveground transformer between the street and the building.",
         "and a narrower landscape strip. The proposal includes an aboveground transformer between the street and the building.")
       .replace(/\bwith up to (\d+(?:\.\d+)?%) for construction contingency(?=\.|$)/g, "with a construction contingency of up to $1")
+      .replace("audio visual repair and maintenance", "audiovisual repair and maintenance")
+      .replace("A separate resolution, joint with the Housing Authority, would approve",
+        "A separate joint resolution with the Housing Authority would approve")
       .replace("Hangul Day/Korean National Foundation Day", "Hangul Day / Korean National Foundation Day")
       .replace("take part: in-person, online, and written public comment", "take part: in person, online, and through written public comment")
       .replace("The source for the November 2, 2026, Campbell City Council meeting is a video transcript, so this describes what the transcript shows was before the Council.",
@@ -203,6 +208,7 @@ export function polishCivicTopic(text, options) {
   let copy = polishCivicCopy(text, options);
   if (typeof copy === "string") {
     copy = copy.replace("and second reading of Ordinance 26-2356", "and the second reading of Ordinance 26-2356")
+      .replace(/^Council is asked to /, "The Council is asked to ")
       .replace(/^Proposed contract with Lignum Mellis of San Francisco, for no more than (\$[\d,]+) plus up to (\d+(?:\.\d+)?%) contingency, to complete the Building B Park Expansion Project\b/,
         "Proposed contract with Lignum Mellis of San Francisco to complete the Building B Park Expansion Project for up to $1, plus a contingency of up to $2")
       .replace(/^(Proposed \$[\d,]+ contract with ELECCO of Milpitas, plus )up to (\d+(?:\.\d+)?%) contingency,/,

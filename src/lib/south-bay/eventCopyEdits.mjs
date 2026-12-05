@@ -3402,6 +3402,10 @@ const EDITS = {
       [/^Wreath Making Workshop (\d{1,2}(?::\d{2})? [AP]M)$/g, "The wreath-making workshop starts at $1."],
     ],
     blurb: [
+      [
+        "Catch an evening arts program at Montalvo's Saratoga campus, with the title World on a String as the only listed detail.",
+        "See World on a String, an evening performance at Montalvo's Saratoga campus.",
+      ],
       ["Attend the Yuletide Tea at Montalvo Arts Center on a Sunday, an arts event in Saratoga starting at 11:30 AM.", "Montalvo Arts Center lists Yuletide Tea in Saratoga at 11:30 AM on Sunday."],
     ],
   },
@@ -4923,7 +4927,23 @@ const EDITS = {
     ],
     blurb: [
       [
-        "Learn beginner car basics, including handling a flat tire, an overheating engine, a flashing check engine light and a dead key fob.",
+        "See the holiday lights on foot, eat from the food trucks, browse the market, and take photos; every person needs a ticket.",
+        "See the holiday lights on foot, get food from the trucks, browse the market, and take photos. Everyone needs a ticket.",
+      ],
+      [
+        "Watch Stanford take on Pacific after a pre-game Kids Zone with pop-a-shot hoops, sign making, face painting, and a photobooth.",
+        "Before Stanford plays Pacific, stop by the Cardinal Kids Zone for pop-a-shot hoops, sign making, face painting, and a photo booth.",
+      ],
+      [
+        "Watch Frank Capra's 1946 holiday classic, with an introduction and post-film discussion led by film studies professor Christina Wright.",
+        "Watch Frank Capra's 1946 holiday classic. Film studies professor Christina Wright introduces the screening and leads a discussion afterward.",
+      ],
+      [
+        "Watch Stanford women's lacrosse host Stony Brook, with the team coming off its first NCAA Quarterfinals trip.",
+        "Watch Stanford women's lacrosse host Stony Brook. The team is coming off its first appearance in the NCAA quarterfinals.",
+      ],
+      [
+        /^Learn beginner car basics, including (?:handling|how to handle) a flat tire, an overheating engine, a flashing check engine light,? and a dead key fob\.$/g,
         "In this workshop for beginners, learn how to handle a flat tire, an overheating engine, a flashing check engine light, or a dead key fob.",
       ],
       [
@@ -5864,6 +5884,14 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "works for the Highland Bagpipe by Stanford Graduate composers",
+        "works for the Highland bagpipe by Stanford graduate composers",
+      ],
+      [
+        "a free, friendly and engaging performance for families with children and young adults on the Autism spectrum",
+        "a free, friendly, and engaging performance for families with children and young adults on the autism spectrum",
+      ],
       [/\bAmission Information:?\s+Free admission\.?$/g, "Free admission."],
       [
         "Ensemble OH? Presents an evening concert",
@@ -6339,6 +6367,10 @@ const EDITS = {
   },
   "Golden State Road Warriors": {
     blurb: [
+      [
+        "Watch three wheelchair basketball games hosted by the Golden State Road Warriors, free to attend, with tip-offs starting in the morning.",
+        "The Golden State Road Warriors host three wheelchair basketball games starting in the morning. Admission is free.",
+      ],
       ["Sunday’s first game tips off", "Sunday's first game tips off"],
     ],
   },
