@@ -652,7 +652,7 @@ test("Los Gatos digest keeps the adoption and separate authorizations clear", ()
 test("Milpitas's December 3 digest distinguishes the salary effective dates", () => {
   const options = { cityId: "milpitas" };
   const before = "Mayor and Council salaries and employee benefits: the Council is asked to implement the Mayor and Council salaries set by Ordinance No. 128.13 through an amended job classification and salary table, effective December 8, 2026.";
-  const after = "The agenda listed a resolution to implement the mayor and Council salaries established by Ordinance No. 128.13 effective December 8, 2026. The amended citywide salary table would take effect December 27, 2026.";
+  const after = "Under a resolution on the agenda, the salaries set by Ordinance No. 128.13 for the mayor and City Council would take effect on December 8, 2026. The amended citywide salary table would take effect December 27, 2026.";
   const benefits = " A separate joint resolution with the Housing Authority would approve a revised Unrepresented Employee Benefit Handbook effective November 17, 2026.";
   assert.equal(polishCivicTopic(before + benefits, options), after + benefits);
   assert.equal(polishCivicTopic(after + benefits, options), after + benefits);

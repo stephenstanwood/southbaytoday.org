@@ -252,7 +252,7 @@ export function polishCivicTopic(text, options) {
   if (options?.cityId === "milpitas" && typeof copy === "string") {
     copy = copy.replace(
       "Mayor and Council salaries and employee benefits: the Council is asked to implement the Mayor and Council salaries set by Ordinance No. 128.13 through an amended job classification and salary table, effective December 8, 2026.",
-      "The agenda listed a resolution to implement the mayor and Council salaries established by Ordinance No. 128.13 effective December 8, 2026. The amended citywide salary table would take effect December 27, 2026.",
+      "Under a resolution on the agenda, the salaries set by Ordinance No. 128.13 for the mayor and City Council would take effect on December 8, 2026. The amended citywide salary table would take effect December 27, 2026.",
     );
   }
   // San José agenda item ROGC 26-404 names District 1 and Councilmember Kamei.
