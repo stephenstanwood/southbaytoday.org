@@ -3777,9 +3777,10 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
   if (venueLower === "calabazas library" && /^calabazas adult activities:\s*games$/.test(titleLower.trim())) return "community";
   // Library tutoring belongs with educational programs across branches.
   if (/\blibrary\b/.test(venueLower) && /^homework help\b/.test(titleLower.trim())) return "education";
-  // Engineering Explorers is a hands-on STEAM series. "Performance" describes
-  // the prototypes students test.
-  if (/\blibrary\b/.test(venueLower) && /^engineering explorers(?:\s*:|$)/.test(titleLower.trim())) return "education";
+  // Library science clubs teach engineering and science through projects.
+  // Activity names such as "The Art of Pixels" describe individual sessions.
+  if (/\blibrary\b/.test(venueLower)
+    && /^(?:engineering explorers|stea?m club)(?:\s*:|$)/.test(titleLower.trim())) return "education";
   // SJPL's fine-credit shifts are library volunteering. Keep sessions advertised for families in Family.
   // https://sjpl.bibliocommons.com/v2/events/6984cee8cbf6405d35666d14
   if (/\blibrary\b/.test(venueLower) && /\bbranch buddy\b|^volunteer away your fines\b/.test(titleLower)) {
@@ -4674,6 +4675,9 @@ async function fetchStanfordEvents() {
       const campusOnlyInPerson = /\bIn-person attendance is limited to (?:current\s+)?Stanford\b|^In-person (?:only )?for Stanford affiliates(?:[.;]|$)/i.test(restriction);
       // Some hybrid listings put the restriction for both formats in the body.
       if (/(?:^|[.!?]\s+)This event is only open to Stanford students, staff, faculty,?\s+(?:and|&)\s+affiliates[.!?](?:\s|$)/i.test(description)) return null;
+      // The Brain Resilience seminars put their series-wide eligibility in
+      // the description and can leave the structured audience fields blank.
+      if (/\bthese seminars\b[^.!?]*\b(?:only open to members of the Stanford community|open to members of the Stanford community only)\b/i.test(description)) return null;
       // Some organizers use a short two-clause eligibility field without
       // naming a streaming platform. Preserve public online access without
       // inventing Zoom or treating the affiliate-only room as public.

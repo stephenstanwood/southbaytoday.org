@@ -209,6 +209,31 @@ test("a retained Stanford row cannot republish the affiliate-only economic secur
   assert.equal(isEventEditoriallySuppressed({ ...event, date: "2026-12-10" }), false);
 });
 
+test("Stanford excludes seminars whose full description restricts the audience", async () => {
+  const tomorrow = dayPT(1);
+  const event = {
+    title: "Two researchers discuss their work",
+    instances: [{ start: atPT(tomorrow, "12:00:00"), end: atPT(tomorrow, "13:00:00") }],
+    description_text: "The series features talks and discussion. These seminars are not streamed/recorded and are only open to members of the Stanford community.",
+  };
+  const rows = await runWith([
+    localistEvent(event),
+    localistEvent({ ...event, id: 2, description_text: "These seminars are open to everyone." }),
+  ]);
+  assert.deepEqual(rows.map(row => row.id), [`stanford-2-${tomorrow}`]);
+});
+
+test("the December 7 seminar stays unpublished when a retained row omits eligibility", () => {
+  const event = {
+    source: "Stanford Events",
+    title: "Jian Xiong and Fei Deng",
+    date: "2026-12-07",
+    url: "https://events.stanford.edu/event/jian-xiong-and-fei-deng",
+  };
+  assert.equal(isEventEditoriallySuppressed(event), true);
+  assert.equal(isEventEditoriallySuppressed({ ...event, date: "2027-01-04" }), false);
+});
+
 test("Stanford visitor ID requirements survive a short display excerpt", async () => {
   const tomorrow = dayPT(1);
   const [event] = await runWith([localistEvent({

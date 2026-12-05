@@ -6,6 +6,13 @@ import { biblioEventOccurrence, correctSccLibraryAccessibilityContact, libraryEv
 const ongoingFixture = JSON.parse(readFileSync(new URL("./fixtures/biblio-ongoing-halloween-2026.json", import.meta.url)));
 const midnightWindowFixture = JSON.parse(readFileSync(new URL("./fixtures/sccl-teen-burton-2026-10-23.json", import.meta.url)));
 
+test("Calabazas STEAM Club is educational even when one session names an art project", async () => {
+  const { inferCategory } = await import("../generate-events.mjs");
+  const description = "Hands-on robotics, engineering, and science. December 2 - The Art of Pixels; December 9 - Robot Petting Zoo.";
+  assert.equal(inferCategory("STEAM Club", description, "", "Calabazas Library", ["Kids, ages 5-10"]), "education");
+  assert.equal(inferCategory("Art Club", "Learn about painting and drawing.", "", "Calabazas Library"), "arts");
+});
+
 test("Alviso’s workshop uses the live signup cutoff with seats open or full", async () => {
   const { deriveBiblioRegistration, inferCategory } = await import("../generate-events.mjs");
   const event = {

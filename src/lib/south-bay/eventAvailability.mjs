@@ -4,6 +4,15 @@
 
 export const EVENT_EDITORIAL_SUPPRESSIONS = Object.freeze([
   Object.freeze({
+    date: "2026-12-07",
+    title: /^Jian Xiong and Fei Deng$/i,
+    venue: /.*/,
+    matches: event => event.source === "Stanford Events"
+      && /^https:\/\/events\.stanford\.edu\/event\/jian-xiong-and-fei-deng(?:[/?#]|$)/.test(event.url || ""),
+    reason: "The Knight Initiative restricts the seminar to Stanford community members. The calendar feed can omit the description that states the restriction.",
+    source: "https://brainresilience.stanford.edu/event-series/brain-resilience-seminar-series",
+  }),
+  Object.freeze({
     date: "2026-12-04",
     title: /^First Fridays at IDA \(Social\)$/i,
     venue: /^Harmony House$/i,

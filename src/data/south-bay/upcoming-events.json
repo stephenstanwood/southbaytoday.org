@@ -1,6 +1,6 @@
 {
   "generatedAt": "2026-12-05T18:40:38.156Z",
-  "eventCount": 1655,
+  "eventCount": 1654,
   "sources": [
     "Stanford Events",
     "SJSU Events",
@@ -9419,7 +9419,7 @@
       "venue": "Calabazas Library",
       "address": "1230 S Blaney Ave San Jose",
       "city": "san-jose",
-      "category": "arts",
+      "category": "education",
       "cost": "free",
       "description": "Join us every Wednesday afternoon for a new hands-on STEAM activity in robotics, engineering, or science. December 2 - The Art of Pixels; December 9 - Robot Petting Zoo; December 16 - Gingerbread Architecture; December 23 & 30 - Canceled for Winter Break. Appropriate for ages 8 to 12. To manage space, adults are asked to stay outside of the class. If your child isn't able to participate independently, Junior STEAM (Thursdays) or Family STEAM (Saturdays) may be a better fit. Tickets are available at the desk 30 minutes before the program starts. Everyone attending needs a ticket and must be present to get one.",
       "sourceAudiences": [
@@ -21691,28 +21691,6 @@
       "image": "https://www.sanjose.org/sites/default/files/styles/listing_detail_image/public/holiday-tea-square_7E07C13C-0D75-325C-4D57FD8380D1522C_7e083ab9-c961-5569-dc44c85a623d74a0.png.webp?itok=FJz4l4tn",
       "audienceAge": "all",
       "firstSeenAt": "2026-10-16T09:46:57.818Z"
-    },
-    {
-      "id": "stanford-53768416913559-2026-12-07",
-      "title": "Jian Xiong and Fei Deng",
-      "date": "2026-12-07",
-      "displayDate": "Mon, Dec 7",
-      "time": "12:00 PM",
-      "endTime": "1:00 PM",
-      "ongoing": false,
-      "venue": "Stanford Neurosciences Building",
-      "address": "290 Jane Stanford Way, Stanford, CA 94305",
-      "city": "palo-alto",
-      "category": "education",
-      "cost": null,
-      "description": "",
-      "url": "https://events.stanford.edu/event/jian-xiong-and-fei-deng",
-      "source": "Stanford Events",
-      "kidFriendly": false,
-      "audienceAge": "all",
-      "blurb": "Hear Jian Xiong and Fei Deng speak in a midday session at the Stanford Neurosciences Building.",
-      "image": "https://localist-images.azureedge.net/photos/53768416869526/huge/2189f52ff608ae4099e80ed5a5d9ba090b1140c4.jpg",
-      "firstSeenAt": "2026-12-05T18:40:38.127Z"
     },
     {
       "id": "historysj-15dab78f24f4b614",
@@ -34852,15 +34830,17 @@
       "address": "550 Jane Stanford Way, Stanford, CA 94305",
       "city": "palo-alto",
       "category": "education",
-      "cost": null,
-      "description": "",
+      "cost": "free",
+      "description": "Hoover Institution archivists share photographs of World War I soldiers and the librarians who brought them reading materials. Coffee and donuts are available while supplies last.",
       "url": "https://events.stanford.edu/event/coffee-donuts-doughboys-at-hoover-tower",
       "source": "Stanford Events",
       "kidFriendly": false,
       "audienceAge": "all",
-      "blurb": "Start the morning with coffee and donuts at Hoover Tower for a Stanford campus program themed around doughboys.",
+      "blurb": "See World War I photographs and meet Hoover archivists. Coffee and donuts are available while supplies last.",
       "image": "https://localist-images.azureedge.net/photos/54552147317527/huge/ffcce92b8d475335d9b52f89021aec1878f3f066.jpg",
-      "firstSeenAt": "2026-12-05T18:40:38.127Z"
+      "firstSeenAt": "2026-12-05T18:40:38.127Z",
+      "registration": "none",
+      "attendanceNote": "Drop-ins welcome in the Hoover Tower Rotunda."
     },
     {
       "id": "sjsu-23aee925899ee595",

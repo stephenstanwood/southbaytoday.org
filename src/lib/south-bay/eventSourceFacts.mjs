@@ -186,6 +186,23 @@ function gambleGardenAdmissionFacts(event, cost, costNote) {
 // Only the first matching correction applies. Extend an existing occurrence's
 // rule when revisiting it so newer metadata cannot mask its earlier copy repair.
 const CORRECTIONS = [
+  // Stanford's event page lists free admission and welcomes drop-ins.
+  // The sparse Localist row omits those details and the room.
+  {
+    date: "2026-12-07",
+    matches: event => event.url === "https://events.stanford.edu/event/coffee-donuts-doughboys-at-hoover-tower"
+      && (event.cost == null || event.cost === "free")
+      && (event.registration == null || event.registration === REGISTRATION_NONE),
+    facts: (event) => ({
+      cost: "free",
+      registration: REGISTRATION_NONE,
+      ...(!event.description?.trim() ? {
+        description: "Hoover Institution archivists share photographs of World War I soldiers and the librarians who brought them reading materials. Coffee and donuts are available while supplies last.",
+        blurb: "See World War I photographs and meet Hoover archivists. Coffee and donuts are available while supplies last.",
+      } : {}),
+    }),
+    appendAttendanceNote: "Drop-ins welcome in the Hoover Tower Rotunda.",
+  },
   // Stanford lists these concerts in different rooms of Braun Music Center.
   {
     date: "2026-12-06",

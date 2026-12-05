@@ -19,6 +19,24 @@ import { isEventPublishable } from "./eventOccurrence.mjs";
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("the public Hoover Tower program keeps free walk-in admission on refresh", () => {
+  const event = {
+    date: "2026-12-07",
+    url: "https://events.stanford.edu/event/coffee-donuts-doughboys-at-hoover-tower",
+    venue: "Hoover Tower", time: "8:30 AM", endTime: "10:00 AM", cost: null, description: "",
+  };
+  const verified = applyVerifiedEventFacts(event);
+  assert.equal(verified.cost, "free");
+  assert.equal(verified.registration, "none");
+  assert.match(verified.attendanceNote, /Drop-ins welcome.*Hoover Tower Rotunda/);
+  assert.match(verified.description, /librarians who brought them reading materials/);
+  assert.equal(verified.time, event.time);
+  assert.equal(verified.endTime, event.endTime);
+  assert.deepEqual(applyVerifiedEventFacts(verified), verified);
+  const closed = { ...event, registration: "closed", attendanceNote: "The organizer has closed admission." };
+  assert.deepEqual(applyVerifiedEventFacts(closed), closed);
+});
+
 test("Jess Lee's paid ticket sale replaces the venue's placeholder for the verified show", () => {
   const venueUrl = "https://www.sanjose.org/theaters/events/jess-lee-radiant-2027-north-america-tour-san-jose";
   for (const url of [venueUrl, venueUrl + "-0"]) {
