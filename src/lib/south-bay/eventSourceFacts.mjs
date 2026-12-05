@@ -2126,6 +2126,39 @@ const CORRECTIONS = [
   // These dated LibCal pages give the location and sign-up instructions.
   // https://www.library.sunnyvale.ca.gov/about-us/locations-hours
   {
+    // LibCal labels the reminder form fully booked, but the event description
+    // explicitly says registration is unnecessary to attend the workshop.
+    date: "2026-12-08",
+    url: "https://sunnyvale.libcal.com/event/17838945",
+    facts: {
+      venue: "Sunnyvale Main Library, Program Room",
+      address: "665 W. Olive Ave., Sunnyvale, CA 94086",
+      cost: "free",
+      audienceAge: "adult",
+      sourceAudiences: ["Adults 18+"],
+      registration: REGISTRATION_NONE,
+      registrationClosesBy: null,
+    },
+    copyReplacements: [[/\s*\bRegistration is required\./gi, ""]],
+    appendAttendanceNote: "Drop-ins are welcome. Optional signup sends an email reminder.",
+  },
+  {
+    // LibCal's visible booking panel requires registration. Its event heading
+    // and structured data both identify this screening as in person.
+    date: "2026-12-09",
+    url: "https://sunnyvale.libcal.com/event/17762988",
+    facts: {
+      venue: "Sunnyvale Main Library, Program Room",
+      address: "665 W. Olive Ave., Sunnyvale, CA 94086",
+      cost: "free",
+      audienceAge: "adult",
+      sourceAudiences: ["Adults"],
+      registration: REGISTRATION_REQUIRED,
+    },
+    copyReplacements: [[/\s*\bRegistration is not required\./gi, ""]],
+    appendAttendanceNote: "The library's booking page asks attendees to register in advance.",
+  },
+  {
     date: "2026-12-03",
     url: "https://sunnyvale.libcal.com/event/16525085",
     facts: {

@@ -26296,19 +26296,25 @@
       "displayDate": "Tue, Dec 8",
       "time": "6:30 PM",
       "endTime": "7:30 PM",
-      "venue": "Sunnyvale Main Library Program Room",
-      "address": "Sunnyvale Main Library Program Room",
+      "venue": "Sunnyvale Main Library, Program Room",
+      "address": "665 W. Olive Ave., Sunnyvale, CA 94086",
       "city": "sunnyvale",
       "category": "education",
-      "cost": null,
-      "description": "Beginner-friendly workshop on car basics, including handling a flat tire, an overheating engine, a flashing check engine light, and a dead key fob. Registration is required.",
+      "cost": "free",
+      "description": "Beginner-friendly workshop on car basics, including handling a flat tire, an overheating engine, a flashing check engine light, and a dead key fob.",
       "url": "https://sunnyvale.libcal.com/event/17838945",
       "source": "City Newsletter",
       "kidFriendly": false,
-      "audienceAge": "all",
+      "audienceAge": "adult",
       "blurb": "Learn beginner car basics, including handling a flat tire, an overheating engine, a flashing check engine light and a dead key fob.",
       "image": "https://d68g328n4ug0e.cloudfront.net/misc/4934/events/14913/2026_10_16_10_21_38.png",
-      "firstSeenAt": "2026-12-04T22:00:12.034Z"
+      "firstSeenAt": "2026-12-04T22:00:12.034Z",
+      "sourceAudiences": [
+        "Adults 18+"
+      ],
+      "registration": "none",
+      "registrationClosesBy": null,
+      "attendanceNote": "Drop-ins are welcome. Optional signup sends an email reminder."
     },
     {
       "id": "inbound-8112c05abc0c2ee0",
@@ -26406,19 +26412,24 @@
       "displayDate": "Wed, Dec 9",
       "time": "6:00 PM",
       "endTime": "8:30 PM",
-      "venue": "Sunnyvale Main Library Program Room",
-      "address": "Sunnyvale Main Library Program Room",
+      "venue": "Sunnyvale Main Library, Program Room",
+      "address": "665 W. Olive Ave., Sunnyvale, CA 94086",
       "city": "sunnyvale",
       "category": "arts",
-      "cost": null,
-      "description": "Screening of Frank Capra's 1946 holiday classic, with an introduction and post-film discussion led by film studies professor Christina Wright. Registration is not required.",
+      "cost": "free",
+      "description": "Screening of Frank Capra's 1946 holiday classic, with an introduction and post-film discussion led by film studies professor Christina Wright.",
       "url": "https://sunnyvale.libcal.com/event/17762988",
       "source": "City Newsletter",
       "kidFriendly": false,
-      "audienceAge": "all",
+      "audienceAge": "adult",
       "blurb": "Watch Frank Capra's 1946 film \"It's a Wonderful Life\" with an introduction and post-film discussion led by film professor Christina Wright.",
       "image": "https://d68g328n4ug0e.cloudfront.net/misc/4934/events/14913/2026_10_19_14_39_08.png",
-      "firstSeenAt": "2026-12-04T22:00:12.034Z"
+      "firstSeenAt": "2026-12-04T22:00:12.034Z",
+      "sourceAudiences": [
+        "Adults"
+      ],
+      "registration": "required",
+      "attendanceNote": "The library's booking page asks attendees to register in advance."
     },
     {
       "id": "midpen-f95dda1c0501acbc",

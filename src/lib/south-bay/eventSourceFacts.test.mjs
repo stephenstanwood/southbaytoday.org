@@ -2071,6 +2071,41 @@ test("Stanford's strategic stability panel links the livestream after in-person 
   assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
 });
 
+test("Sunnyvale's auto workshop and film screening keep their distinct booking rules", () => {
+  const workshop = {
+    date: "2026-12-08",
+    url: "https://sunnyvale.libcal.com/event/17838945",
+    venue: "Sunnyvale Main Library Program Room",
+    address: "Sunnyvale Main Library Program Room",
+    description: "Learn basic vehicle maintenance. Registration is required.",
+  };
+  const film = {
+    ...workshop,
+    date: "2026-12-09",
+    url: "https://sunnyvale.libcal.com/event/17762988",
+    description: "Watch the film and discuss it. Registration is not required.",
+  };
+  const auto = applyVerifiedEventFacts(workshop);
+  const movie = applyVerifiedEventFacts(film);
+  for (const result of [auto, movie]) {
+    assert.equal(result.venue, "Sunnyvale Main Library, Program Room");
+    assert.equal(result.address, "665 W. Olive Ave., Sunnyvale, CA 94086");
+    assert.equal(result.cost, "free");
+    assert.equal(result.audienceAge, "adult");
+    assert.deepEqual(applyVerifiedEventFacts(result), result);
+  }
+  assert.equal(auto.registration, "none");
+  assert.equal(requiresAdvanceRegistration(auto), false);
+  assert.match(auto.attendanceNote, /Optional signup sends an email reminder/);
+  assert.doesNotMatch(auto.description, /registration is required/i);
+  assert.equal(movie.registration, "required");
+  assert.equal(requiresAdvanceRegistration(movie), true);
+  assert.doesNotMatch(movie.description, /registration is not required/i);
+  assert.equal(applyVerifiedEventFacts({ ...film, registration: "full" }).registration, "full");
+  const laterFilm = { ...film, date: "2026-12-16" };
+  assert.equal(applyVerifiedEventFacts(laterFilm), laterFilm);
+});
+
 test("Sunnyvale's dated workshop listings use the booking pages' locations and attendance terms", () => {
   const lipBalm = {
     date: "2026-12-03",
