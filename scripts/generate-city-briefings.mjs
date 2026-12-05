@@ -11,10 +11,10 @@
  * Run: node --env-file=.env.local scripts/generate-city-briefings.mjs
  */
 
-import { readFileSync } from "fs";
-import { writeFileAtomic } from "./lib/io.mjs";
-import { join, dirname } from "path";
-import { fileURLToPath } from "url";
+import { readFileSync } from "node:fs";
+import { join, dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { writeJsonAtomic } from "./lib/io.mjs";
 import { loadEnvLocal } from "./lib/env.mjs";
 import { callClaude as callClaudeApi } from "./lib/claude.mjs";
 import {
@@ -34,27 +34,16 @@ import {
   isBriefingEventAvailable,
   meetingWithinBriefingWindow,
 } from "./lib/city-briefing-integrity.mjs";
+import { registrationLabel } from "../src/lib/south-bay/eventFilters.mjs";
+import { applyVerifiedEventFacts } from "../src/lib/south-bay/eventSourceFacts.mjs";
 import { ptDateString } from "./social/lib/pt-clock.mjs";
 import {
   hasDownbeatDayLanguage,
   hasRelativeDayReference,
 } from "./social/lib/content-rules.mjs";
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-
-const EVENTS_PATH   = join(__dirname, "..", "src", "data", "south-bay", "upcoming-events.json");
-const AROUND_PATH   = join(__dirname, "..", "src", "data", "south-bay", "around-town.json");
-const MEETINGS_PATH = join(__dirname, "..", "src", "data", "south-bay", "upcoming-meetings.json");
-const OUT_PATH      = join(__dirname, "..", "src", "data", "south-bay", "city-briefings.json");
-
-loadEnvLocal();
-
-const ANTHROPIC_API_KEY = process.env.ANTHROPIC_API_KEY;
-if (!ANTHROPIC_API_KEY) {
-  console.error("ERROR: ANTHROPIC_API_KEY not set");
-  process.exit(1);
-}
-
+const SCRIPT_PATH = fileURLToPath(import.meta.url);
+const DATA_DIR = join(dirname(SCRIPT_PATH), "..", "src", "data", "south-bay");
 
 const CITIES = [
   { id: "campbell",      name: "Campbell" },
@@ -98,9 +87,8 @@ function getWeekRange(now) {
   return { start, end, label: `${labelDate(start)} – ${labelDate(end)}` };
 }
 
-async function callClaude(prompt) {
-  const text = await callClaudeApi(prompt, { maxTokens: 800, label: "city-briefings" });
-  return text.trim();
+function requestSummary(prompt) {
+  return callClaudeApi(prompt, { maxTokens: 800, label: "city-briefings" });
 }
 
 // Agenda items that carry no news. Council agendas open with procedural
@@ -148,8 +136,8 @@ function formatEventDate(iso) {
   return dt.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
 }
 
-async function generateBriefing(city, events, aroundItems, meetingData, { start, end, label }) {
-  const eventLines = events.slice(0, 5)
+async function generateBriefing(city, events, aroundItems, meetingData, { start, end, label }, draft) {
+  const eventLines = events
     .map((e) => briefingEventContext(e, formatEventDate(e.date)))
     .join("\n");
 
@@ -160,25 +148,25 @@ async function generateBriefing(city, events, aroundItems, meetingData, { start,
     return `- ${a.headline}${date}${body}${summary}`;
   }).join("\n");
 
-  const agendaLines = (meetingData?.agendaItems ?? [])
+  const agendaItems = meetingData?.closedSession ? [] : (meetingData?.agendaItems ?? []);
+  const agendaLines = agendaItems
     .filter((a) => a.title && !AGENDA_BOILERPLATE.some((p) => p.test(a.title.trim())))
     .slice(0, 3)
     .map((a) => `- ${briefingAgendaTitle(meetingData, a)}`)
     .join("\n");
 
-  const hasSomething = events.length > 0 || aroundItems.length > 0 || (meetingData?.agendaItems?.length ?? 0) > 0;
-  if (!hasSomething) return null;
-
   const parts = [];
-  if (eventLines) parts.push(`Upcoming events:\n${eventLines}`);
+  if (eventLines) parts.push(`Selected calendar listings, shown as individual occurrences:\n${eventLines}`);
   if (aroundLines) parts.push(`City hall highlights:\n${aroundLines}`);
   if (agendaLines && meetingData?.displayDate) {
     parts.push(briefingMeetingContext(meetingData, agendaLines));
   }
 
+  if (!parts.length) return null;
+
   const prompt = `You are the editorial voice of South Bay Signal, a hyperlocal news site for Silicon Valley residents.
 
-Write ONE sentence (20-30 words) summarizing what's most interesting or noteworthy happening in ${city.name} from ${label} (both dates included). Tone: crisp, local, specific — like a smart friend texting you what's going on in your city. Mention actual event names or city hall actions if relevant. No fluff.
+Write ONE sentence (20-30 words) summarizing what's most interesting or noteworthy happening in ${city.name} from ${label} (both dates included). Tone: crisp, local, specific — like a smart friend texting you what's going on in your city. Lead with a named event occurrence or an explicitly sourced city hall item. Prefer one specific item to a claim about the whole calendar. No fluff.
 
 Important rules:
 - Only reference facts that are explicitly present in the data below. Never invent or infer specifics like company names, dollar amounts, project types, ridership counts, square footage, or unit counts that aren't literally written in the data. If a number or proper noun isn't in the data, leave it out.
@@ -201,7 +189,7 @@ Important rules:
 - Match the verb to the source summary. If a city hall summary says the council "held a public hearing," your verb is "heard" or "reviewed" — not "approved." If the summary says "approved," "adopted," or "filed," use that exact verb. Never upgrade a hearing to an approval.
 - A hearing alone does not establish whether approval is still pending. Do not add "approvals pending" or an outcome unless the data explicitly states it.
 - A past agenda date does not prove a meeting occurred or an item was heard. If the source says "scheduled to," "set to," "expected to," or "council to hear/consider," preserve that uncertainty even after the date; never convert it to "heard," "considered," or another completed action.
-- Match tense to the date. City hall items show their date in parentheses; today is ${new Date().toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}. Items dated in the past must use past tense. Reserve present or future tense for items whose date is today or later.
+- Match tense to the date. City hall items show their date in parentheses; today is ${formatEventDate(start)}. Items dated in the past must use past tense. Reserve present or future tense for items whose date is today or later.
 - For city hall items dated before this briefing week, state the calendar date (such as "September 22") rather than a bare weekday. Do not imply that an old hearing happened this week or that a project remains under consideration unless the source confirms its current status.
 - The text after "at" in an event line is a VENUE, never an organizer, host, sponsor, or performer. Meetup venue names routinely carry a landmark or trailhead label ("PG&E @ Rancho San Antonio Park", "Our Hub - A Bay Area Art & Wellness Community"). Never write that a venue "leads," "hosts," "sponsors," "presents," or "runs" the event unless the data says so in words — describe the event itself ("a 4.3-mile group hike at Rancho San Antonio") and leave the organizer out when you don't have one.
 - For Meetup listings, distinguish the group's meeting point from the destination named in the title. A meetup at a store for a walk to a festival does not mean the festival is held at that store.
@@ -214,13 +202,8 @@ ${parts.join("\n\n")}
 
 Reply with ONLY the sentence, no quotes or preamble.`;
 
-  // Two rules the model breaks often enough to be worth checking rather than
-  // just asking for: downbeat day language (the site's loudest editorial
-  // standard) and relative day words (which go stale in a cached artifact).
-  // Both shipped on 2026-08-29. Retry once naming the offense, then drop the
-  // summary rather than publish it — a city without a briefing line reads
-  // better than one that is downbeat or points at the wrong day.
   const violations = (text) => {
+    if (!text) return ["it returned an empty lead"];
     const found = [];
     if (hasDownbeatDayLanguage(text)) {
       found.push(
@@ -254,25 +237,38 @@ Reply with ONLY the sentence, no quotes or preamble.`;
     return found;
   };
 
-  const first = await callClaude(prompt);
-  if (!first) return first;
+  const first = (await draft(prompt)).trim();
   const firstIssues = violations(first);
   if (!firstIssues.length) return first;
 
   console.log(`  ${city.name}: ${firstIssues.join("; ")} — retrying`);
-  const retry = await callClaude(
-    `${prompt}\n\nYour previous attempt broke the rules — ${firstIssues.join("; ")}:\n"${first}"\nRewrite it, keeping every fact, without those problems.`,
-  );
-  if (retry && !violations(retry).length) return retry;
-  console.log(`  ${city.name}: still violating after retry — dropping the summary`);
-  return "";
+  const retry = (await draft(
+    `${prompt}\n\nThe first draft failed validation because ${firstIssues.join("; ")}. Start afresh from the sources. Write about one named event occurrence or one explicitly sourced city hall item.`,
+  )).trim();
+  const retryIssues = violations(retry);
+  if (!retryIssues.length) return retry;
+
+  console.warn(`  ${city.name}: retry rejected because ${retryIssues.join("; ")}`);
+  for (const event of events) {
+    const listing = applyVerifiedEventFacts(event);
+    // A plain calendar mention can preserve a registration label. Listings
+    // with more nuanced admission or attendance instructions need editorial copy.
+    if (listing.attendanceNote) continue;
+    const registration = registrationLabel(listing);
+    const qualifier = registration ? ` (${registration.toLowerCase()})` : "";
+    const summary = `The ${city.name} calendar lists “${listing.title}” on ${formatEventDate(listing.date)}${qualifier}.`;
+    if (violations(summary).length) continue;
+    console.log(`  ${city.name}: used the dated listing for ${listing.title} after two rejected drafts`);
+    return summary;
+  }
+
+  throw new Error("No valid lead after retry and no calendar listing suitable for the fallback");
 }
 
-async function main() {
-  const { events: allEvents } = JSON.parse(readFileSync(EVENTS_PATH, "utf8"));
-  const around = JSON.parse(readFileSync(AROUND_PATH, "utf8"));
-  const meetingsData = JSON.parse(readFileSync(MEETINGS_PATH, "utf8"));
-  const now = new Date();
+export async function generateCityBriefings({ dataDir = DATA_DIR, now = new Date(), draft = requestSummary } = {}) {
+  const { events: allEvents } = JSON.parse(readFileSync(join(dataDir, "upcoming-events.json"), "utf8"));
+  const around = JSON.parse(readFileSync(join(dataDir, "around-town.json"), "utf8"));
+  const meetingsData = JSON.parse(readFileSync(join(dataDir, "upcoming-meetings.json"), "utf8"));
   const { start, end, label } = getWeekRange(now);
 
   // This script copies around-town headlines verbatim into city-hall highlights,
@@ -286,7 +282,7 @@ async function main() {
   // events and council agendas are read fresh — they just lose the city-hall
   // highlight until the run order is fixed upstream.
   const aroundAgeHours = around.generatedAt
-    ? (Date.now() - Date.parse(around.generatedAt)) / 3_600_000
+    ? (now.getTime() - Date.parse(around.generatedAt)) / 3_600_000
     : Infinity;
   const aroundIsFresh = aroundAgeHours < 6;
   const aroundItems = aroundIsFresh ? around.items : [];
@@ -301,6 +297,7 @@ async function main() {
   console.log(`Generating city briefings for ${label}…\n`);
 
   const result = {};
+  const failedCities = [];
 
   for (const city of CITIES) {
     const cityEvents = allEvents.filter(
@@ -312,7 +309,7 @@ async function main() {
 
     // Filter out non-public events (practices, rehearsals, etc.)
     const BRIEFING_SKIP = /\b(practice|rehearsal|staff meeting|board meeting)\b/i;
-    const publicEvents = cityEvents.filter((e) => !BRIEFING_SKIP.test(e.title) && isBriefingEventAvailable(e));
+    const publicEvents = cityEvents.filter((e) => !BRIEFING_SKIP.test(e.title) && isBriefingEventAvailable(e, now.getTime()));
 
     // Prefer non-sports events for the briefing lead; keep sports as fallback
     const interestingEvents = [
@@ -326,15 +323,10 @@ async function main() {
       ? nextCityMeeting
       : null;
 
-    if (!interestingEvents.length && !cityAroundItems.length && !cityMeeting?.agendaItems?.length) {
-      console.log(`  ${city.name}: no data — skipping`);
-      continue;
-    }
-
     try {
-      const summary = await generateBriefing(city, interestingEvents, cityAroundItems, cityMeeting, { start, end, label });
+      const summary = await generateBriefing(city, interestingEvents, cityAroundItems, cityMeeting, { start, end, label }, draft);
       if (!summary) {
-        console.log(`  ${city.name}: no summary generated — skipping`);
+        console.log(`  ${city.name}: no eligible data — skipping`);
         continue;
       }
 
@@ -379,6 +371,7 @@ async function main() {
 
       console.log(`  ✓ ${city.name}: ${summary}`);
     } catch (err) {
+      failedCities.push(city.name);
       console.error(`  ✗ ${city.name}: ${err.message}`);
     }
 
@@ -386,10 +379,13 @@ async function main() {
     await new Promise((r) => setTimeout(r, 300));
   }
 
-  // If no briefings were generated (e.g. API credits exhausted), preserve existing file
-  if (Object.keys(result).length === 0) {
-    console.warn("\n⚠️  No briefings generated — preserving existing city-briefings.json");
-    return;
+  // The artifact shares one date window. Keep the last complete edition if a
+  // city with usable sources could not be generated in this window.
+  if (failedCities.length) {
+    throw new Error(`City briefing generation failed for ${failedCities.join(", ")}. Preserving existing city-briefings.json.`);
+  }
+  if (!Object.keys(result).length) {
+    throw new Error("No city briefings have eligible source data. Preserving existing city-briefings.json.");
   }
 
   const output = {
@@ -400,8 +396,17 @@ async function main() {
     cities: result,
   };
 
-  writeFileAtomic(OUT_PATH, JSON.stringify(output, null, 2) + "\n");
+  writeJsonAtomic(join(dataDir, "city-briefings.json"), output);
   console.log(`\n✅ ${Object.keys(result).length} city briefings written to city-briefings.json`);
+  return output;
 }
 
-main().catch((err) => { console.error(err); process.exit(1); });
+async function main() {
+  loadEnvLocal();
+  if (!process.env.ANTHROPIC_API_KEY) throw new Error("ANTHROPIC_API_KEY not set");
+  await generateCityBriefings();
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === SCRIPT_PATH) {
+  main().catch((err) => { console.error(err.message); process.exitCode = 1; });
+}
