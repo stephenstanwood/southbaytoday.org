@@ -4508,6 +4508,14 @@ const EDITS = {
     ],
     description: [
       [
+        "For December 6th: Topic: Epicurus's Challenge to Our Society: Raising a Tranquil Child ",
+        "The December 6 discussion is titled \"Epicurus's Challenge to Our Society: Raising a Tranquil Child.\" ",
+      ],
+      [
+        "For December 20th: Topic: Becoming an Epicurean? ",
+        "The December 20 discussion is titled \"Becoming an Epicurean?\" ",
+      ],
+      [
         "Coloring pages will be available for the attendees. Registration required. Note: Registrations will be released for standby attendees at the start of the program.",
         "Coloring pages will be available for attendees. Registration is required. The library will release unclaimed spots to standby attendees when the program starts.",
       ],
@@ -4782,6 +4790,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Join the Graphic Novel Book Club at Mitchell Park Library to discuss the group's latest pick, Thursday evenings.",
+        "Discuss the club's latest graphic novel at Mitchell Park Library on Thursday evening.",
+      ],
       [
         "Paint custom ornaments with paints and textured materials in a teen-led program run by ArtSEE Expression's Sharvi.",
         "Use paint and textured materials to design ornaments in a teen-led program with Sharvi from ArtSEE Expression.",
