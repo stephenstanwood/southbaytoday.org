@@ -365,7 +365,7 @@ const CORRECTIONS = [
     matches: (event) => /^https:\/\/sccl\.bibliocommons\.com\/(?:v2\/)?events\/6afe842e22b92c0041aae375\/?$/.test(event.url || "")
       && /\bin[- ]person registration required\b/i.test(event.description || ""),
     facts: { registration: REGISTRATION_REQUIRED },
-    appendAttendanceNote: "Register in person at Cupertino Library’s children’s reference desk.",
+    appendAttendanceNote: "Register in person at Cupertino Library's children's reference desk.",
   },
   // Stanford Live sells tickets directly from the recital page.
   {

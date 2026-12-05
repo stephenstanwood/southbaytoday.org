@@ -331,6 +331,11 @@ const EDITS = {
     ],
     attendanceNote: [
       ...SJPL_TECH_APPOINTMENT_EDITS,
+      ["Space is limited to the first five volunteers.", "Only the first five volunteers can take part."],
+      [
+        /\b(?:The event is|This event will be) limited to the first five participants(?: only)?\./g,
+        "Only the first five people can take part.",
+      ],
       SJPL_CHILD_TICKET_EDIT,
       SJPL_COMMUNITY_ROOM_SEATING_EDIT,
       SJPL_STORYTIME_TICKET_EDIT,
