@@ -1987,11 +1987,13 @@ test("Milpitas winter campaign copy survives the library's ASL abbreviation in o
 
 const sunnyvaleLibraryFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-04-sunnyvale-library.json", import.meta.url)));
 const december4LateCalendarFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-04-evening-refresh.json", import.meta.url)));
+const december5CalendarFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-05-overnight.json", import.meta.url)));
 
 for (const { source, field, events, sourceText, refreshed, reviewed } of [
   ...cardinalAndLightsFixture.cases,
   ...sunnyvaleLibraryFixture.cases,
   ...december4LateCalendarFixture.cases,
+  ...december5CalendarFixture.cases,
 ]) {
   for (const occurrence of events) {
     test(`final refresh keeps verified facts and reviewed ${field}: ${occurrence.id}`, () => {

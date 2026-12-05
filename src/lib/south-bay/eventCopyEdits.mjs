@@ -4987,6 +4987,14 @@ const EDITS = {
         "Run or walk the 5K at Homestead High, or bring children ages 5 and younger for the Kids Dash. The event includes sponsor booths and awards.",
       ],
       [
+        "Run or walk the 5K at Homestead High School, with a Kids Dash for ages 5 and younger, sponsor booths and awards.",
+        "Run or walk the 5K at Homestead High School. There's also a Kids Dash for ages 5 and younger, plus sponsor booths and awards.",
+      ],
+      [
+        "Hear Peter Asher play songs from Peter & Gordon and tell stories from his six-decade music career, joined by Robert Berry and Aubrey Richmond.",
+        "Hear Peter Asher play songs from Peter & Gordon and tell stories from his six-decade music career. Robert Berry and Aubrey Richmond join him.",
+      ],
+      [
         "Watch Irish-born comedian David Nihill trade observational storytelling and riffs on books he's read in a Thursday evening show at the Carriage House.",
         "At the Carriage House on Thursday evening, watch Irish-born comedian David Nihill mix observational storytelling with riffs on books he's read.",
       ],
@@ -5197,6 +5205,14 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        /^(Stanford women's lacrosse (?:closes its \d{4} home schedule against Virginia|hosts national runner-up North Carolina)\.) The start time was not given in the email\.$/g,
+        "$1",
+      ],
+      [
+        "British Invasion legend Peter Asher performs songs from Peter & Gordon while sharing firsthand stories from his six-decade career in music, joined by Robert Berry and Aubrey Richmond.",
+        "British Invasion musician Peter Asher performs songs from Peter & Gordon and shares firsthand stories from his six-decade music career. Robert Berry and Aubrey Richmond join him.",
+      ],
       [
         "Beginner-friendly workshop on car basics, including handling a flat tire, an overheating engine, a flashing check engine light, and a dead key fob.",
         "This beginner-friendly workshop covers what to do when you get a flat tire, your engine overheats, your check engine light flashes, or your key fob dies.",
@@ -5892,6 +5908,10 @@ const EDITS = {
         "a free, friendly and engaging performance for families with children and young adults on the Autism spectrum",
         "a free, friendly, and engaging performance for families with children and young adults on the autism spectrum",
       ],
+      [
+        /The Stanford Flute Ensemble, under the direction of Karen Van Dyke, performs their (\d{4}) Fall concert program\./g,
+        "The Stanford Flute Ensemble, directed by Karen Van Dyke, performs its fall $1 concert program.",
+      ],
       [/\bAmission Information:?\s+Free admission\.?$/g, "Free admission."],
       [
         "Ensemble OH? Presents an evening concert",
@@ -6063,6 +6083,7 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [/\bon the Autism spectrum\b/g, "on the autism spectrum"],
       [
         "Hear Ensemble Oh? play selections by Ravel,",
         "Hear Ensemble OH? play selections by Ravel,",
@@ -6162,6 +6183,10 @@ const EDITS = {
     ],
     description: [
       [
+        'Flans returns with their newest solo tour "Flans - Sin Control" Tour 2027. Come join Flans as they come for one night only to San Jose doing their first solo show in ages.',
+        "Flans brings its 2027 Sin Control Tour to San Jose for one night. It's the group's first solo show in ages.",
+      ],
+      [
         /^San Jose Jazz is proud to present (.+?) at The California Theatre, as part of the celebrations for the theatre's (\d+(?:st|nd|rd|th)) anniversary and San Jose's (\d+(?:st|nd|rd|th))\./g,
         "San Jose Jazz presents $1 at the California Theatre as part of celebrations marking the theater's $2 anniversary and San José's $3.",
       ],
@@ -6213,6 +6238,14 @@ const EDITS = {
     ],
     blurb: [
       [
+        "See Flans perform her first solo show in ages, part of the Sin Control Tour, on a Thursday night.",
+        "See Flans perform on a Thursday night as part of the Sin Control Tour. It's the group's first solo show in ages.",
+      ],
+      [
+        "Hear Mando-pop singer Jess Lee perform her high-note ballads live at San Jose Civic on her North America tour.",
+        "Hear Mando-pop singer Jess Lee perform ballads with soaring high notes at San Jose Civic on her North America tour.",
+      ],
+      [
         "K-Pop revue with live vocals, choreography, bold costumes and cinematic visuals",
         "K-pop revue with live vocals, choreography, bold costumes, and cinematic visuals",
       ],
@@ -6226,6 +6259,22 @@ const EDITS = {
       [
         /^See Les Misérables on stage at San Jose's Montgomery Theater, a production listed in the family category\.$/g,
         "See Les Misérables on stage at the Montgomery Theater in San José.",
+      ],
+    ],
+  },
+  "ICA San José": {
+    blurb: [
+      [
+        "See the Queer American Memorials exhibition on view at ICA San José.",
+        "See the Queer American Memorials exhibition at ICA San José.",
+      ],
+    ],
+  },
+  "Los Altos Stage Company": {
+    blurb: [
+      [
+        "Catch a Thursday night performance of the stage production Floyd Collins in the Bus Barn's theater.",
+        "See Floyd Collins on stage at Bus Barn Theater on Thursday night.",
       ],
     ],
   },
