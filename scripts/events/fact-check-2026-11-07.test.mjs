@@ -40,12 +40,15 @@ test("verified newsletter fees and supervision survive actual ingestion and cach
   const events = fetchInboundEvents({ events: newsletter, today: "2026-11-07" });
   const originals = structuredClone(events);
   await resolveEventBlurbs(events, { enabled: false });
+  const updatedVenues = {
+    "kids-night": "Sunnyvale Recreation Center Ballroom",
+    meditation: "Palo Alto Art Center, Meeting Room",
+  };
   for (const [i, event] of events.entries()) {
     for (const field of ["id", "title", "date", "time", "endTime", "city"]) {
       assert.equal(event[field], originals[i][field], field);
     }
-    const expectedVenue = newsletter[i].id === "kids-night" ? "Sunnyvale Recreation Center Ballroom" : originals[i].venue;
-    assert.equal(event.venue, expectedVenue);
+    assert.equal(event.venue, updatedVenues[newsletter[i].id] ?? originals[i].venue);
     assert.equal(event.url, newsletter[i].id === "meditation" ? meditationUrl : originals[i].url);
     assert.deepEqual(applyVerifiedEventFacts(event), event);
   }
@@ -62,6 +65,7 @@ test("verified newsletter fees and supervision survive actual ingestion and cach
   assert.equal(events[2].cost, "free");
   assert.equal(events[2].registration, "none");
   assert.match(events[2].attendanceNote, /Children under 10 must be accompanied by an adult/);
+  assert.match(events[2].description, /in the Art Center meeting room/);
 });
 
 test("the Art Center meditation newsletter copy resolves to the library occurrence", () => {

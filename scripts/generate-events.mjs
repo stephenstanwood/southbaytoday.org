@@ -3777,10 +3777,10 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
   if (venueLower === "calabazas library" && /^calabazas adult activities:\s*games$/.test(titleLower.trim())) return "community";
   // Library tutoring belongs with educational programs across branches.
   if (/\blibrary\b/.test(venueLower) && /^homework help\b/.test(titleLower.trim())) return "education";
-  // Library science clubs and coding lessons teach through hands-on projects.
-  // Activity names such as "The Art of Pixels" describe individual sessions.
+  // Library science and technology workshops teach through hands-on projects.
+  // Hillview lists its stop-motion animation workshop under STEAM.
   if (/\blibrary\b/.test(venueLower)
-    && /^(?:engineering explorers|stea?m club|fun with micro\s*:\s*bit and microblocks)(?:\s*:|$)/.test(titleLower.trim())) return "education";
+    && /^(?:engineering explorers|stea?m club|fun with micro\s*:\s*bit and microblocks|make a holiday stop[- ]motion animation)(?:\s*:|$)/.test(titleLower.trim())) return "education";
   // SJPL's fine-credit shifts are library volunteering. Keep sessions advertised for families in Family.
   // https://sjpl.bibliocommons.com/v2/events/6984cee8cbf6405d35666d14
   if (/\blibrary\b/.test(venueLower) && /\bbranch buddy\b|^volunteer away your fines\b/.test(titleLower)) {
@@ -4314,7 +4314,7 @@ function inferUniversityCategory(title, desc, type, venue = "") {
   // Concert program notes and performer biographies can mention research,
   // reading or a class. The performance title outranks that body wording;
   // explicitly titled music lectures and courses remain educational.
-  if (/\b(?:concerts?|recitals?)\b|\bmusic\s*@\s*noon\b/.test(titleLower)
+  if (/\b(?:concerts?|recitals?|chamber music showcase)\b|\bmusic\s*@\s*noon\b/.test(titleLower)
     && !/\b(lectures?|workshops?|class|classes|courses?|seminars?|training)\b/.test(titleLower)) return "music";
 
   // A public film can accompany a course, and a startup can "showcase" its
@@ -5110,6 +5110,10 @@ function isAdminNonEvent(title, description = "") {
   if (ADMIN_KIOSK_TITLE.test(t)) return true;
   if (ADMIN_HOURS_NOTICE.test(t)) return true;
   if (ADMIN_EARLY_CLOSURE.test(t) || ADMIN_TIMED_LIBRARY_CLOSURE.test(t)) return true;
+  // Almaden takes print requests by email for later pickup. Its calendar
+  // shows an all-day service entry with no session to attend.
+  // https://sjpl.bibliocommons.com/v2/events/6ac02dd2de300e004517d41b
+  if (/^3d printing service over email$/i.test(t)) return true;
   if (ADMIN_BARE_CHECKIN_TITLE.test(t)) return ADMIN_CHECKIN_BLURB.test(`${t} ${description}`);
   return false;
 }

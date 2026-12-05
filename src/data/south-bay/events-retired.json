@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-05T22:49:16.667Z",
+  "updatedAt": "2026-12-05T23:15:49.685Z",
   "retainDays": 90,
-  "count": 8336,
+  "count": 8338,
   "entries": [
     {
       "slug": "2026-09-11-a-gentleman-s-guide-to-love-and-murder",
@@ -172263,6 +172263,28 @@
       }
     },
     {
+      "slug": "2026-12-08-hammer-presents-artist-s-reception-in-the-hammer2-gallery",
+      "retiredAt": "2026-12-05T23:15:49.685Z",
+      "event": {
+        "id": "sjsu-f3f50b2fba9540b0",
+        "title": "Hammer Presents Artist's Reception in the Hammer2 Gallery",
+        "date": "2026-12-08",
+        "time": "5:00 PM",
+        "endTime": "9:00 PM",
+        "venue": "Hammer Theatre Center",
+        "address": "101 Paseo De San Antonio, San José, CA 95113",
+        "city": "san-jose",
+        "url": "https://events.sjsu.edu/event/hammer-presents-artists-reception-in-the-hammer2-gallery",
+        "photoRef": "places/ChIJxfWisLvMj4ARLNfwpDgtJyY/photos/AV-0GLeYnXwooDK3ebNSr2_PoAPS0bQwZi9DQf4azkd2EgTiXeMkq98dgGL14e5_ljOwv7R8AGEdQM7DdEkV50DScVjBrSNje5thwxRBEPy3NwW_ZdTn66JxN2KvuFD3C8I6--zM7Qto1NlSgNE0RFZLyJnIRjNQDHUKFYAucwjCfIrfXXz0Wz8itMeqRF41f4c2g9OHn4eRq8yMIl-HX7GJaUOJ6Zf3h-6iCz4v4NzxM61M2G4VEwy7iSJNNcYhoCiq_L5RWANWI9JC9asBzCY8atWcjsBGz1HCfesDmBqI18mNqV95axk4esBnTsN_dacxhA_DIG0IoOLh9s7-Uhgg1gDB-9ee6nPEtB_hgNHjat67L5cGz9hbwWntte3cgEuI06gULIqX-zkv5UrrAXeF2iR00G4",
+        "blurb": "Meet the artists and view the \"Impressions\" exhibit at a reception in the Hammer2 Gallery.",
+        "description": "Hammer Presents \"Impressions\" Artist's Reception in the Hammer2 Gallery.",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "arts",
+        "source": "SJSU Events"
+      }
+    },
+    {
       "slug": "2026-12-08-homework-help-for-grades-k-6-3",
       "retiredAt": "2026-11-20T01:21:52.591Z",
       "event": {
@@ -172428,6 +172450,27 @@
         "kidFriendly": false,
         "category": "arts",
         "source": "MACLA"
+      }
+    },
+    {
+      "slug": "2026-12-09-3d-printing-service-over-email",
+      "retiredAt": "2026-12-05T23:15:49.685Z",
+      "event": {
+        "id": "sjpl-6ac02dd2de300e004517d41b",
+        "title": "3D Printing Service Over Email",
+        "date": "2026-12-09",
+        "time": "12:00 PM",
+        "venue": "Almaden Library",
+        "address": "6445 Camden Ave. San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6ac02dd2de300e004517d41b",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/55a16471c7d7249ca8cb7acb17a49de2/sjplbe_3dprinter.jpg",
+        "blurb": "Email in your STL model file to get it printed on the library's 3D printer, then pick up the print after 10 days.",
+        "description": "Want to get something printed on our 3D printer? Simply email your model in. STL format and pick up the print from the library after 10 days. Unlike our guided appointment sessions, this service is designed for those who do not require step-by-step assistance for model creation. Participants can choose a design from Thingiverse or provide their own in an emailable. STL file format. Prints must take under 1 hour and 30 minutes (estimated 60 grams of filament) and successfully load on our Creality K1C. The program lead has final approval. This free service requires registration (limited to on…",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "community",
+        "source": "San Jose Public Library"
       }
     },
     {

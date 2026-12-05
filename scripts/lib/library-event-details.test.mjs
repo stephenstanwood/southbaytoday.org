@@ -24,6 +24,15 @@ test("West Valley’s MicroBlocks coding workshop is educational for the listed 
   ), "education");
 });
 
+test("Hillview’s stop-motion workshop belongs with educational programs", async () => {
+  const { inferCategory } = await import("../generate-events.mjs");
+  assert.equal(inferCategory(
+    "Make a Holiday Stop Motion Animation",
+    "Make a stop-motion animation on an iPad with clay and paper. Recommended for ages 8+.",
+    "", "Hillview Library", ["Kids, ages 5-10", "Pre-Teens, ages 10-12"],
+  ), "education");
+});
+
 test("Alviso’s workshop uses the live signup cutoff with seats open or full", async () => {
   const { deriveBiblioRegistration, inferCategory } = await import("../generate-events.mjs");
   const event = {

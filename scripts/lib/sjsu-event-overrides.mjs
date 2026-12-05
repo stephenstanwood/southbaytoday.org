@@ -28,6 +28,11 @@ export function applyVerifiedSjsuEventOverride(event) {
   // external link is unrelated to the university, so the campus fallback
   // would assign a venue the listing does not establish.
   if (url === "https://events.sjsu.edu/event/thanksgiving-invitation") return null;
+  // The duplicate calendar entry says 5–9 PM in its header. The RSVP form
+  // linked by the organizer and the primary calendar entry both say 6–8 PM.
+  // https://events.sjsu.edu/event/opening-reception-hammer2-gallery-impressions
+  if (event.date === "2026-12-08"
+      && url === "https://events.sjsu.edu/event/hammer-presents-artists-reception-in-the-hammer2-gallery") return null;
   if (NOVEMBER_POSTER_DATES.has(url)) {
     if (event.date !== NOVEMBER_POSTER_DATES.get(url)) return null;
     return applyVerifiedEventFacts({ ...event, url });

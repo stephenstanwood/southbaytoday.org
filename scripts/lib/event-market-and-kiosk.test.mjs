@@ -174,6 +174,11 @@ test("early library closures are hours notices, while performances remain events
   assert.equal(isAdminNonEvent("Closing Reception: Early Works", ""), false);
 });
 
+test("the email-only library printing service has no timed session", () => {
+  assert.equal(isAdminNonEvent("3D Printing Service Over Email"), true);
+  assert.equal(isAdminNonEvent("3D Printing One-on-One Appointment"), false);
+});
+
 test("real events whose titles contain 'hours' survive", () => {
   // The qualifier list is closed for exactly this reason — both of these ran as
   // genuine listings alongside the Stanford notice.

@@ -107,6 +107,13 @@ test("SJSU's verified Savannah conference stays excluded without location metada
   assert.equal(applyVerifiedSjsuEventOverride(other), other);
 });
 
+test("SJSU retains only the Hammer2 reception with the hours on the organizer’s RSVP form", () => {
+  const duplicate = { date: "2026-12-08", url: "https://events.sjsu.edu/event/hammer-presents-artists-reception-in-the-hammer2-gallery" };
+  const canonical = { ...duplicate, url: "https://events.sjsu.edu/event/opening-reception-hammer2-gallery-impressions" };
+  assert.equal(applyVerifiedSjsuEventOverride(duplicate), null);
+  assert.equal(applyVerifiedSjsuEventOverride(canonical), canonical);
+});
+
 test("corrects SJSU's false multi-day September 10 reading occurrence", () => {
   const url = "https://events.sjsu.edu/event/september-10-campus-reading-discussion-and-film";
   assert.equal(applyVerifiedSjsuEventOverride({ url, date: "2026-09-09" }), null);

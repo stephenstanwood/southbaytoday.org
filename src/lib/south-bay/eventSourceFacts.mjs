@@ -205,6 +205,11 @@ const CORRECTIONS = [
   },
   // Stanford lists these concerts in different rooms of Braun Music Center.
   {
+    date: "2026-12-07",
+    url: "https://events.stanford.edu/event/chamber-showcase-1-fall26",
+    facts: { venue: "Braun Music Center, Campbell Recital Hall" },
+  },
+  {
     date: "2026-12-06",
     url: "https://events.stanford.edu/event/matthew-welch-graduate-composers",
     facts: { category: "music", venue: "Braun Music Center, Braun Rehearsal Hall" },
@@ -515,11 +520,16 @@ const CORRECTIONS = [
     url: "https://events.stanford.edu/event/film-screening-of-ulya",
     facts: { cost: "free", registration: REGISTRATION_REQUIRED },
   },
-  // The university's reception page also confirms registration at the door.
+  // The primary calendar entry and the organizer's RSVP agree on 6–8 PM.
+  // The old URL should resolve to that event when it appears in the ledger.
   {
     date: "2026-12-08",
-    url: "https://events.sjsu.edu/event/opening-reception-hammer2-gallery-impressions",
-    facts: { cost: "free" },
+    matches: event => event.url === "https://events.sjsu.edu/event/opening-reception-hammer2-gallery-impressions"
+      || event.url === "https://events.sjsu.edu/event/hammer-presents-artists-reception-in-the-hammer2-gallery",
+    facts: {
+      url: "https://events.sjsu.edu/event/opening-reception-hammer2-gallery-impressions",
+      time: "6:00 PM", endTime: "8:00 PM", cost: "free",
+    },
     appendAttendanceNote: "RSVP in advance or register at the door.",
   },
   // The athletics schedule supplies the venue and ticket link. The campus
@@ -5571,9 +5581,11 @@ const CORRECTIONS = [
       // The library and Art Center describe the same 1–2 PM session. Sharing
       // the library URL lets slot deduplication and retired pages find it.
       url: PALO_ALTO_ART_CENTER_MEDITATION_URL,
+      venue: "Palo Alto Art Center, Meeting Room",
       cost: "free", registration: REGISTRATION_NONE,
       attendanceNote: "No registration required. Children under 10 must be accompanied by an adult.",
     },
+    copyReplacements: [[/\bin the Art Center galleries\b/gi, "in the Art Center meeting room"]],
   },
   {
     date: "2026-12-05",
