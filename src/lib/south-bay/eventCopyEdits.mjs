@@ -282,6 +282,10 @@ const EDITS = {
   },
   "San Jose Public Library": {
     title: [
+      [
+        "Wacky Wednesdays: Bookworms and Caterpillars craft",
+        "Wacky Wednesdays: Bookworms and Caterpillars Craft",
+      ],
       [/^Fun with Micro: ?bit and MicroBlocks$/gi, "Fun with micro:bit and MicroBlocks"],
       [
         /^One-On-One Tech Help$/g,
@@ -395,6 +399,34 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "After the program, we we invite you to stay and play.",
+        "After the program, we invite you to stay and play.",
+      ],
+      [
+        "This program will cap at 25 participants",
+        "This program is capped at 25 participants",
+      ],
+      [
+        "Make your own holiday themed Stop-Motion animation with the Stop Motion app on iPad.",
+        "Make your own holiday-themed stop-motion animation on an iPad with the Stop Motion app.",
+      ],
+      [
+        "practice their story-telling skills",
+        "practice their storytelling skills",
+      ],
+      [
+        "clay, paper and other provided holiday themed items.",
+        "clay, paper, and other holiday-themed items provided.",
+      ],
+      [
+        "Supplies are limited, first-come, first-served.",
+        "Supplies are limited and available on a first-come, first-served basis.",
+      ],
+      [
+        "December 9 - Bookworms and Caterpillars craft.",
+        "On December 9, make a craft featuring bookworms and caterpillars.",
+      ],
       ["a student run organization", "a student-run organization"],
       [
         "It can be holiday themed, but not necessarily. Can be a banned book, but not necessarily.",
@@ -517,6 +549,10 @@ const EDITS = {
         "using a micro:bit, a tiny computer board, and MicroBlocks, a visual block coding language.",
       ],
       ["or a Mac Book with a USB-A adapter.", "or a MacBook with a USB-A adapter."],
+      [
+        "Children ages 9-14 are invited to register for this fun program where they will discover how hardware and software work together!",
+        "This workshop shows children ages 9–14 how hardware and software work together.",
+      ],
       [
         "Students will use them together to learn how to make lights blink, create sound effects, utilize sensors, and write code to navigate a small programmable car.",
         "Students will use both tools to learn to make lights blink, create sound effects, use sensors, and write code to control a small programmable car.",
@@ -3087,6 +3123,14 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Make a bookworms and caterpillars craft at the weekly Wednesday art session, with all supplies provided and no registration needed.",
+        "Make a craft featuring bookworms and caterpillars at the weekly Wednesday art session. All supplies are provided, and no registration is needed.",
+      ],
+      [
+        "Build a skate park in a hands-on STEM challenge, a drop-in Monday club for ages 5-10 and their families.",
+        "Build a skate park at this drop-in Monday STEM Club session for children ages 5–10 and their families.",
+      ],
+      [
         "Make winter holiday crafts alongside other adults in a daytime library session built around the season and a recipe swap.",
         "Make winter holiday crafts and swap recipes at a daytime session for adults at Berryessa Library.",
       ],
@@ -3747,6 +3791,10 @@ const EDITS = {
       SCCLD_ONLINE_REGISTRATION_EDIT,
     ],
     description: [
+      [
+        "We will be reading seasonal books, and maybe even sing a couple of songs!",
+        "We will read seasonal books and may sing a couple of songs.",
+      ],
       ["as we countdown to a new year", "as we count down to the new year"],
       [
         "We will have a variety of board games and card games suitable for ages from 6 to adult.",
@@ -4439,6 +4487,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Hear seasonal books and a few songs from Santa's Helpers at an evening storytime suited to all ages.",
+        "Santa's Helpers will read seasonal books and may sing a couple of songs at this evening storytime for all ages.",
+      ],
       [
         "Play board games and card games with the family, with choices suited to ages 6 through adult.",
         "Bring the family to play board games and card games for ages 6 and up.",
@@ -5310,6 +5362,10 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "For children 2nd grade and up; first-come, first-served.",
+        "For children in 2nd grade and up. Space is first come, first served.",
+      ],
       [
         /^(Stanford women's lacrosse (?:closes its \d{4} home schedule against Virginia|hosts national runner-up North Carolina)\.) The start time was not given in the email\.$/g,
         "$1",
@@ -6188,6 +6244,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Hear Suliana Manley discuss how mitochondria are compartmentalized and connected, in this Biology Seminar Series talk at Stanford.",
+        "At this Stanford Biology Seminar Series talk, Suliana Manley discusses how mitochondria are compartmentalized and connected.",
+      ],
       [/\bon the Autism spectrum\b/g, "on the autism spectrum"],
       [
         "Hear Ensemble Oh? play selections by Ravel,",
