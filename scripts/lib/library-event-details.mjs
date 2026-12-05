@@ -91,14 +91,15 @@ export function libraryEventDetails(event, entities = {}) {
     text(typeof label === "string" ? label : label?.name)).filter(Boolean))];
   const html = event.description || definition.description || event.shortdesc || "";
   const instructions = definition.registrationInfo?.instructions || "";
+  const paragraphs = `${html}\n${instructions}`
+    .split(/<\/(?:p|li|div)>|<br\s*\/?>|\n/gi)
+    .map(text);
   // Dedupe at the sentence, not the paragraph: SJPL's After-School STEaM page
   // carries "Free, with limited capacity. Tickets will be distributed starting
   // 60 minutes before the program." once as the series note and again inside
   // the week's own paragraph with an extra age line, so a paragraph-level Set
   // printed the ticket sentence twice in the 2026-09-15 issue.
-  const attendanceParagraphs = `${html}\n${instructions}`
-    .split(/<\/(?:p|li|div)>|<br\s*\/?>|\n/gi)
-    .map(text)
+  const attendanceParagraphs = paragraphs
     .filter((paragraph) => {
       // A board-game name and a lesson on booking museum passes do not
       // establish admission instructions for the library event itself.
@@ -111,6 +112,12 @@ export function libraryEventDetails(event, entities = {}) {
       // pickup condition in Chinese. Preserve that original paragraph too.
       return /\b(?:tickets?|first[-\s]come|space is limited|limited (?:space|seating))\b|\b(?:registration|enrollment)\s+(?:is\s+)?(?:now\s+)?closed\b|\bthis\s+(?:event|class|session|program)\s+is\s+(?:now\s+)?full\b|\b(?:by\s+)?appointments?\s+only\b|\b(?:one|1)\s+appointment\s+per\s+(?:week|month)\s+per\s+person\b|\bpor\s+cita\s+(?:únicamente|unicamente|previa)\b|座位数量有限|门票将在故事时间开始前\s*\d+\s*分钟/i.test(attendanceText);
     });
+  // Same-day check-in can be mandatory even when the event has no signup form.
+  const arrivalInstructions = paragraphs.filter((paragraph) =>
+    /^(?:(?:you|volunteers|participants|attendees)\s+)?(?:must\s+)?(?:arrive|(?:check|sign)[ -]in)\s+by\s+\d{1,2}(?::[0-5]\d)?\s*[ap]\.?m\b/i.test(paragraph)
+    || /\blimited to the first \w+ (?:participants|attendees|volunteers)\b/i.test(paragraph)
+    || /\bmust sign (?:a|the) waiver\b/i.test(paragraph),
+  ).map((paragraph) => /[.!?]$/.test(paragraph) ? paragraph : `${paragraph}.`);
   // An optional appointment must not hide the condition on walk-up access.
   // Select only that sentence, since unused booking directions can name a
   // different branch and the source may HTML-encode its paragraph breaks.
@@ -120,7 +127,7 @@ export function libraryEventDetails(event, entities = {}) {
   // instruction visible even when there is no online registration form.
   const bookPickup = text(html).split(/(?<=[.!?])\s+/)
     .filter((sentence) => /^sign up and pick up a copy\b/i.test(sentence));
-  const attendanceNote = uniqueSentences([...attendanceParagraphs, ...walkUpCaveats, ...bookPickup]);
+  const attendanceNote = uniqueSentences([...attendanceParagraphs, ...arrivalInstructions, ...walkUpCaveats, ...bookPickup]);
   return {
     description: stripHtml(String(html).replace(/<!--[^]*?-->/g, ""), { preserveLists: true }),
     ...(sourceAudiences.length ? { sourceAudiences } : {}),

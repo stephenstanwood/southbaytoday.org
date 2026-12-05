@@ -498,6 +498,38 @@ test("same-day tickets stay distinct from advance registration and ordinary drop
   assert.equal(libraryEventDetails({ description: "<p>Drop in for board games.</p>" }).attendanceNote, undefined);
 });
 
+test("Cambrian's first-five volunteer session keeps the deadline and waiver without marking it as advance signup", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: new Date("2026-12-05T16:00:00Z") });
+  const { fetchBiblioEvents } = await import("../generate-events.mjs");
+  const event = {
+    id: "6ada5b4e29c3d6003331c055",
+    definition: {
+      title: "Volunteer Away Your Fines: Special Time",
+      start: "2026-12-09T17:00", end: "2026-12-09T18:00",
+      branchLocationId: "12",
+      description: [
+        "<p>Help out at Cambrian Library.</p>",
+        "<p>The event is limited to the first five participants.</p>",
+        "<ul><li>Must arrive by 4:45 p.m. to sign in at the Information Desk</li>",
+        "<li>Must sign a waiver (a parent signs for anyone under 18)</li>",
+        "<li>Training and supplies are provided</li></ul>",
+      ].join(""),
+    },
+  };
+  t.mock.method(globalThis, "fetch", async () => Response.json({
+    entities: { events: { [event.id]: event }, locations: { "12": { name: "Cambrian" } } },
+  }));
+  const [row] = await fetchBiblioEvents("sjpl", "San Jose Public Library", () => "san-jose");
+  assert.equal(row.time, "5:00 PM");
+  assert.equal(row.endTime, "6:00 PM");
+  assert.equal(requiresAdvanceRegistration(row), false);
+  assert.equal(requiresAttendanceConfirmation(row), false);
+  assert.match(row.attendanceNote, /first five participants\./);
+  assert.match(row.attendanceNote, /4:45 p\.m\. to sign in at the Information Desk\./);
+  assert.match(row.attendanceNote, /waiver \(a parent signs for anyone under 18\)\./);
+  assert.doesNotMatch(row.attendanceNote, /training|supplies/i);
+});
+
 test("optional appointments retain the drop-in availability caveat through library ingestion", async (t) => {
   // Captured from the October 21 Santa Teresa occurrence. Its unused booking
   // directions name a different branch; preserve only the access caveat.
