@@ -401,6 +401,17 @@ const EDITS = {
         "Holiday-themed books and banned books are welcome.",
       ],
       [
+        "Join the Pearl Avenue Book Club for a special nostalgic meeting for the holiday season! Look back at what " +
+          "informed your love of reading and share it with the group! For December, read your favorite children's " +
+          "book and talk about how it affected you.",
+        "For its December holiday meeting, the Pearl Avenue Book Club invites you to read your favorite children's " +
+          "book and tell the group how it shaped your love of reading.",
+      ],
+      [
+        "What formed your love of reading? The Pearl Avenue Book Club meets monthly",
+        "The Pearl Avenue Book Club meets monthly",
+      ],
+      [
         "Stop by Edenvale Branch at the Information desk to pick up a STEM Kit: Hovercraft. Assemble a hovercraft " +
           "and explore how a hovercraft can glide smoothly. Test this on any smooth, flat surface! This provides an " +
           "opportunity to practice observation and other science investigation skills.",
