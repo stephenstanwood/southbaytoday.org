@@ -269,6 +269,9 @@ const SOURCE_ID_SKIP = new Set([
   // CQ Taste was already operating in suite 101B before this plan approval.
   // https://eservices.sccgov.org/FacilityInspection/Home/ShowDetail/PR0433496
   "SR0885918",
+  // The Farm at 2450 Park Blvd was operating before this tenant improvement.
+  // https://eservices.sccgov.org/FacilityInspection/Home/ShowDetail/PR0302117
+  "SR0886526",
   // The county inspected the existing Bzz Clay Pot in 2025 and documented equipment work.
   // https://stgencep.sccgov.org/sccdineout/INSPECTIONREPORT_DA0VLDDRB.pdf
   "SR0881969",

@@ -246,6 +246,15 @@ export function polishCivicTopic(text, options) {
       .replace(", and the Town Manager's authority to execute a certificate of acceptance and notice of completion for another project.",
         ". It also listed a request to authorize the Town Manager to execute a certificate of acceptance and notice of completion for another project.");
   }
+  // Milpitas's December 3 agenda, item C11, gives separate effective dates
+  // for elected officials' pay and the replacement citywide salary table.
+  // https://milpitasca.portal.civicclerk.com/event/3086/files
+  if (options?.cityId === "milpitas" && typeof copy === "string") {
+    copy = copy.replace(
+      "Mayor and Council salaries and employee benefits: the Council is asked to implement the Mayor and Council salaries set by Ordinance No. 128.13 through an amended job classification and salary table, effective December 8, 2026.",
+      "The agenda listed a resolution to implement the mayor and Council salaries established by Ordinance No. 128.13 effective December 8, 2026. The amended citywide salary table would take effect December 27, 2026.",
+    );
+  }
   // San José agenda item ROGC 26-404 names District 1 and Councilmember Kamei.
   // https://sanjose.legistar.com/LegislationDetail.aspx?GUID=944C7922-21AF-4970-8270-CDE7733FDE83&ID=8321451
   if (options?.cityId === "san-jose" && typeof copy === "string") {

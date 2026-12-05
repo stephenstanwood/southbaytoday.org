@@ -177,6 +177,7 @@ test("permits for operating food businesses and private facilities stay off the 
     { record_id: "SR0885984", business_name: "RTI UME TEA", site_location: "2215 THE ALAMEDA", city: "SANTA CLARA" },
     { record_id: "SR0886043", business_name: "RTI - ALMADEN MARKET", site_location: "5965 ALMADEN EXPRESS WY", city: "SAN JOSE" },
     { record_id: "SR0886237", business_name: "RTI SWEETGREEN RESTAURANT", site_location: "261 HAMILTON AVE", city: "PALO ALTO" },
+    { record_id: "SR0886526", business_name: "RTI THE FARM", site_location: "2450 PARK BLVD, PALO ALTO, CA 94306", city: "PALO ALTO" },
     { record_id: "SR0886435", business_name: "RTI ULAS ENTERPRISES LLC", site_location: "14554 BIG BASIN WY A.", city: "SARATOGA" },
     { record_id: "SR0886514", business_name: "RTI HABIBIZ CHINESE", site_location: "262 E SANTA CLARA ST", city: "SAN JOSE" },
     { record_id: "SR0885829", business_name: "RTI FREEZN SCOOPZ", site_location: "4072 MONTEREY RD", city: "SAN JOSE" },
@@ -480,7 +481,11 @@ test("canonical food data keeps inspections out of the verified openings feed", 
     && /^\d{4}-\d{2}-\d{2}$/.test(record.inspectionDate)
   )), true);
   assert.equal((data.opened || []).some((record) => record.sourceId === "SR0884792"), false);
-  for (const [record_id, business_name] of [["SR0885918", "RTI - CQ TASTE"], ["SR0881969", "E-BZZ CLAY POT"]]) {
+  for (const [record_id, business_name] of [
+    ["SR0885918", "RTI - CQ TASTE"],
+    ["SR0881969", "E-BZZ CLAY POT"],
+    ["SR0886526", "RTI THE FARM"],
+  ]) {
     assert.equal(shouldSkip({ record_id, business_name, city: "CUPERTINO" }), true);
     assert.equal([...data.comingSoon, ...data.inspections].some((record) => record.sourceId === record_id), false);
   }
