@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-05T05:44:43.500Z",
+  "updatedAt": "2026-12-05T06:18:09.519Z",
   "retainDays": 90,
-  "count": 8250,
+  "count": 8252,
   "entries": [
     {
       "slug": "2026-09-11-a-gentleman-s-guide-to-love-and-murder",
@@ -169050,6 +169050,28 @@
       }
     },
     {
+      "slug": "2026-12-04-tree-lighting",
+      "retiredAt": "2026-12-05T06:18:09.519Z",
+      "event": {
+        "id": "743b061a5272",
+        "title": "Tree Lighting",
+        "date": "2026-12-04",
+        "time": "6:00 PM",
+        "endTime": "8:00 PM",
+        "venue": "Quinlan Community Center",
+        "address": "Quinlan Community Center, 10185 North Stelling Road, Cupertino, CA, 95014",
+        "city": "cupertino",
+        "url": "https://www.cupertino.gov/Parks-Recreation/Events/Tree-Lighting/Tree-Lighting-Event",
+        "photoRef": "places/ChIJY64uQEy0j4ARPwLhW1VLJRI/photos/AV-0GLeEYW82INryIKbReKX8MqKdMh5Sagh_4j416jkf4pLFQW7OCMQCn5bBOzWYMVIW8sZzw0xNd12gMlnBub5hZrAiXLTN26NL-wryaxtiRcHRs6uVQ75jLKS9YID_Kculq7N3OJpXQBFQwHiEirPocpTRz7Vz6jbD_3APZ24qb1R_dttPfgvo_4utzTpqHP5PPRruVM5EUSqbg2_9J7gM95mkEXDF5SkojaDFjdYEfzTMZPPnPeEStZnhiD1h9ztRnxL8LLMTHMzUekhiaTInfdzKGxx1fI-sHoHUdAWZ60yCMR7BBFNhsgx0vRsaZa6M5sJvytdGuhsrh-9Ln5yQ-Z9n3Duwg4v0Bol_41VQpkXjk26xceEEAJlwlVpytF7kZgEfUuOtZm7uapVlvwVWiRnnVthzXUo",
+        "blurb": "Watch the community tree light up, hear a local choir sing, and visit Santa for photos afterward.",
+        "description": "Kick off the holiday season at the City's annual Community Tree Lighting! Watch the tree light up with hundreds of twinkling lights and hear live music from a local choir. After the tree lighting, families can visit Santa and take photos.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "family",
+        "source": "City of Cupertino"
+      }
+    },
+    {
       "slug": "2026-12-04-u-s-army-commissioning-ceremony-2lt-tasheena-thompson",
       "retiredAt": "2026-12-04T22:00:12.323Z",
       "event": {
@@ -169068,6 +169090,27 @@
         "kidFriendly": false,
         "category": "education",
         "source": "Stanford Events"
+      }
+    },
+    {
+      "slug": "2026-12-04-usama-siddiquee",
+      "retiredAt": "2026-12-05T06:18:09.519Z",
+      "event": {
+        "id": "tm-rZ7HnEZ1Afaya0",
+        "title": "Usama Siddiquee",
+        "date": "2026-12-04",
+        "time": "9:45 PM",
+        "venue": "San Jose Improv",
+        "address": "62 S Second St",
+        "city": "san-jose",
+        "url": "https://www.ticketweb.com/event/usama-siddiquee-san-jose-improv-tickets/14279264",
+        "image": "https://i.ticketweb.com/i/00/12/99/45/34_Edp.jpg?v=5",
+        "blurb": "Catch comedian Usama Siddiquee live on stage at San Jose Improv.",
+        "cost": "paid",
+        "costNote": "From $31",
+        "kidFriendly": false,
+        "category": "arts",
+        "source": "Ticketmaster"
       }
     },
     {

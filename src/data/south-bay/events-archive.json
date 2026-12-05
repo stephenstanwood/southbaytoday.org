@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-05T05:44:43.414Z",
-  "eventCount": 4333,
+  "updatedAt": "2026-12-05T06:18:09.421Z",
+  "eventCount": 4335,
   "events": [
     {
       "id": "0173100d00aa",
@@ -100559,6 +100559,27 @@
       "firstSeenAt": "2026-12-04T05:21:59.883Z"
     },
     {
+      "id": "743b061a5272",
+      "title": "Tree Lighting",
+      "date": "2026-12-04",
+      "displayDate": "Fri, Dec 4",
+      "time": "6:00 PM",
+      "endTime": "8:00 PM",
+      "venue": "Quinlan Community Center",
+      "address": "Quinlan Community Center, 10185 North Stelling Road, Cupertino, CA, 95014",
+      "city": "cupertino",
+      "category": "family",
+      "cost": "free",
+      "description": "Kick off the holiday season at the City's annual Community Tree Lighting! Watch the tree light up with hundreds of twinkling lights and hear live music from a local choir. After the tree lighting, families can visit Santa and take photos.",
+      "url": "https://www.cupertino.gov/Parks-Recreation/Events/Tree-Lighting/Tree-Lighting-Event",
+      "source": "City of Cupertino",
+      "kidFriendly": true,
+      "audienceAge": "all",
+      "blurb": "Watch the community tree light up, hear a local choir sing, and visit Santa for photos afterward.",
+      "photoRef": "places/ChIJY64uQEy0j4ARPwLhW1VLJRI/photos/AV-0GLeEYW82INryIKbReKX8MqKdMh5Sagh_4j416jkf4pLFQW7OCMQCn5bBOzWYMVIW8sZzw0xNd12gMlnBub5hZrAiXLTN26NL-wryaxtiRcHRs6uVQ75jLKS9YID_Kculq7N3OJpXQBFQwHiEirPocpTRz7Vz6jbD_3APZ24qb1R_dttPfgvo_4utzTpqHP5PPRruVM5EUSqbg2_9J7gM95mkEXDF5SkojaDFjdYEfzTMZPPnPeEStZnhiD1h9ztRnxL8LLMTHMzUekhiaTInfdzKGxx1fI-sHoHUdAWZ60yCMR7BBFNhsgx0vRsaZa6M5sJvytdGuhsrh-9Ln5yQ-Z9n3Duwg4v0Bol_41VQpkXjk26xceEEAJlwlVpytF7kZgEfUuOtZm7uapVlvwVWiRnnVthzXUo",
+      "firstSeenAt": "2026-07-20T03:31:13.255Z"
+    },
+    {
       "id": "paloalto-6946005fea69de6e001069ce",
       "title": "Family Storytime",
       "date": "2026-12-04",
@@ -102319,6 +102340,32 @@
       "blurb": "Watch the San Jose Barracuda face off against the Texas Stars at Tech CU Arena.",
       "photoRef": "places/ChIJJx_xws8zjoARo9omW6ZKHGg/photos/AV-0GLfczbcvpYlHqCO8e9Yhh9uaPa-Yq48lAOFkzbcQFRMEbFIg4RL8J3cczKP6g8UeshporfR7tTsU1eO1ISYT6TrCm4mPCsuIyn4i4seljFW-K-QNuljVx1XdepHAh8WYz5-y5fQbxj6EuhKBkinQxRQkorzi2nE4S0vsqRgdi7s4xxOOb35bWOgRINm83MNs35GgilwBNTo9eXlL53r7iGu7v2Qmvrui5Nh7UnfKp2e27Rs7jj2LI1vbLFEJ7vzj2cmu5gW9uKJk0B3FUmhaTSD9n609wyhLxQvCcKe_63KFdtMZBVhxs_E7JKV5k_zIlLBI3aKIVeXf1hl5aVMnTqjUjB0fGTAcvWJKdsiwLJAJTd_RDraeN0yN55LpUKxyTwxBgJG7ZL-UF7cmgBuSFZOlKq9J",
       "firstSeenAt": "2026-10-15T03:49:31.059Z"
+    },
+    {
+      "id": "tm-rZ7HnEZ1Afaya0",
+      "title": "Usama Siddiquee",
+      "date": "2026-12-04",
+      "displayDate": "Fri, Dec 4",
+      "time": "9:45 PM",
+      "endTime": null,
+      "venue": "San Jose Improv",
+      "address": "62 S Second St",
+      "city": "san-jose",
+      "category": "arts",
+      "cost": "paid",
+      "costNote": "From $31",
+      "attendanceNote": "Ages 21+. Valid ID required. Two-item minimum purchase per person.",
+      "sourceAudiences": [
+        "Adults, ages 21+"
+      ],
+      "description": "",
+      "url": "https://www.ticketweb.com/event/usama-siddiquee-san-jose-improv-tickets/14279264",
+      "source": "Ticketmaster",
+      "kidFriendly": false,
+      "audienceAge": "adult",
+      "blurb": "Catch comedian Usama Siddiquee live on stage at San Jose Improv.",
+      "image": "https://i.ticketweb.com/i/00/12/99/45/34_Edp.jpg?v=5",
+      "firstSeenAt": "2026-10-16T03:52:48.712Z"
     },
     {
       "id": "tm-rZ7HnEZ1Afayaf",
