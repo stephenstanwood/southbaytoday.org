@@ -79,6 +79,13 @@ test("GitHub is a same-night independent check with explicit failure alerting", 
   assert.match(workflow, /checkout\.py history --branch main/);
   assert.match(workflow, /node scripts\/events\/publish-refresh\.mjs/);
   assert.doesNotMatch(workflow, /^\s*git push\s*$/m);
+
+  const generate = workflow.indexOf("run: node scripts/generate-events.mjs");
+  const finalizeCopy = workflow.indexOf("finalizeReviewedEventCopy(process.cwd())");
+  const verify = workflow.indexOf("node scripts/events/verify-refresh-output.mjs");
+  const publish = workflow.indexOf("node scripts/events/publish-refresh.mjs");
+  assert.ok(generate >= 0 && generate < finalizeCopy && finalizeCopy < verify && verify < publish,
+    "apply reviewed copy before verification and publication");
 });
 
 test("the refresh and its PR checks use the same native Node runtime", () => {

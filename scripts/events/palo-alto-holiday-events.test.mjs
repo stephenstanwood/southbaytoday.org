@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { eventSourceDefinitions, isPublicEvent, polishDescription } from "../generate-events.mjs";
+import { eventSourceDefinitions, isPublicEvent, polishAttendanceNote } from "../generate-events.mjs";
 import { CHRISTMAS_CRECHE_VISIT_URL } from "../lib/christmas-creche-events.mjs";
 import { MOAH_CALENDAR_URL } from "../lib/squarespace-public-events.mjs";
 import { isEventPublishable } from "../../src/lib/south-bay/eventOccurrence.mjs";
@@ -87,12 +87,13 @@ test("the Crèche visit page produces dated exhibit hours with the right program
     assert.deepEqual([row.time, row.endTime, row.city, row.address, row.cost, row.kidFriendly], [
       "12:30 PM", "8:30 PM", "palo-alto", "3865 Middlefield Road, Palo Alto, CA", "free", true,
     ]);
-    const description = polishDescription(row.description);
-    assert.match(description, /4:30 PM, 5:30 PM, and 6:30 PM/);
-    assert.match(description, /7:00 PM/);
-    assert.match(description, /Free admission and parking/);
-    assert.deepEqual(programs.filter((program) => description.includes(program)), [programs[index]]);
-    assert.ok(isEventPublishable(row) && isPublicEvent(row.title, row.source, description, row.venue));
+    const attendanceNote = polishAttendanceNote(row.attendanceNote);
+    assert.match(attendanceNote, /4:30 PM, 5:30 PM, and 6:30 PM/);
+    assert.match(attendanceNote, /7:00 PM/);
+    assert.match(attendanceNote, /Free admission and parking/);
+    assert.deepEqual(programs.filter((program) => attendanceNote.includes(program)), [programs[index]]);
+    assert.ok(!row.description.includes(attendanceNote), "the event page shows an attendance note separate from the description");
+    assert.ok(isEventPublishable(row) && isPublicEvent(row.title, row.source, row.description, row.venue));
   }
   assert.deepEqual(await fetchCreche("2026-12-06"), rows.slice(1));
   assert.deepEqual(await fetchCreche("2026-12-10"), []);

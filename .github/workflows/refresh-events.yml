@@ -67,6 +67,14 @@ jobs:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
         run: node scripts/generate-events.mjs
 
+      - name: Apply reviewed event copy
+        run: |
+          node --input-type=module <<'NODE'
+          import { finalizeReviewedEventCopy } from "./scripts/events/publish-refresh.mjs";
+          const revised = finalizeReviewedEventCopy(process.cwd());
+          console.log(`Retained reviewed copy on ${revised} generated event(s)`);
+          NODE
+
       - name: Verify generated health contract
         run: node scripts/events/verify-refresh-output.mjs --max-age-hours 1 --snapshot-max-age-hours 8
 
