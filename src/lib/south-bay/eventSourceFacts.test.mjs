@@ -9209,3 +9209,50 @@ test("uses the Santa Clara library bulletin's December signup links instead of i
   assert.equal(computerClass.registration, "required");
   assert.deepEqual(applyVerifiedEventFacts(computerClass), computerClass);
 });
+
+test("December and January home basketball listings carry the official arena and admission", () => {
+  const event = {
+    date: "2026-12-29",
+    city: "san-jose",
+    source: "SJSU Events",
+    url: "https://events.sjsu.edu/event/mens-basketball-san-jose-state-vs-lincoln-1859",
+    time: "4:30 PM",
+    venue: "San Jose, Calif.",
+    address: "",
+  };
+  const corrected = applyVerifiedEventFacts(event);
+  assert.equal(corrected.venue, "Provident Credit Union Event Center");
+  assert.equal(corrected.address, "290 S. 7th St., San Jose, CA 95112");
+  assert.equal(corrected.cost, "paid");
+  assert.equal(corrected.time, event.time);
+  const moved = { ...event, venue: "Alternate arena", address: "123 Event Way", cost: "free" };
+  assert.deepEqual(applyVerifiedEventFacts(moved), moved);
+  const differentDate = { ...event, date: "2026-12-15" };
+  assert.deepEqual(applyVerifiedEventFacts(differentDate), differentDate);
+});
+
+test("SCORE's December 7 workshop shows free registration without reopening a closed session", () => {
+  const event = {
+    date: "2026-12-07",
+    url: "https://www.santaclaraca.gov/Home/Components/Calendar/Event/115270/",
+  };
+  const corrected = applyVerifiedEventFacts(event);
+  assert.equal(corrected.registration, "required");
+  assert.equal(corrected.cost, "free");
+  assert.equal(corrected.venue, "Central Park Library, Margie Edinger Community Room");
+  assert.match(corrected.attendanceNote, /confirmation email/);
+  const closed = applyVerifiedEventFacts({ ...event, registration: "closed" });
+  assert.equal(closed.registration, "closed");
+});
+
+test("the Special Collections exhibit uses reading-room hours through December 15", () => {
+  const event = {
+    ongoing: true,
+    date: "2026-12-06",
+    url: "https://events.sjsu.edu/event/something-sensational",
+  };
+  const schedule = verifiedExhibitSchedule(event);
+  assert.deepEqual(Object.keys(schedule.hours), ["mon", "tue", "wed"]);
+  assert.equal(schedule.hours.mon, "12:00 PM-5:00 PM");
+  assert.equal(verifiedExhibitSchedule(event, "2026-12-16"), null);
+});

@@ -3331,6 +3331,34 @@ const CORRECTIONS = [
       ...(!event.cost && !event.costNote ? { cost: "paid" } : {}),
     }),
   },
+  // SJSU Athletics lists these home games at the Event Center and links
+  // tickets. The campus calendar supplies the start times but omits the arena.
+  // https://sjsuspartans.com/sports/mens-basketball/schedule
+  // https://sjsuspartans.com/sports/womens-basketball/schedule
+  // https://sjsuspartans.com/facilities/provident-credit-union-event-center
+  ...[
+    ["2026-12-22", "mens-basketball-san-jose-state-vs-uc-san-diego"],
+    ["2026-12-29", "mens-basketball-san-jose-state-vs-lincoln-1859"],
+    ["2026-12-30", "womens-basketball-san-jose-state-vs-grand-canyon-1369"],
+    ["2027-01-02", "mens-basketball-san-jose-state-vs-hawaii"],
+    ["2027-01-06", "womens-basketball-san-jose-state-vs-unlv-3067"],
+    ["2027-01-09", "mens-basketball-san-jose-state-vs-unlv-6248"],
+  ].map(([date, slug]) => ({
+    date,
+    matches: event => event.source === "SJSU Events" && event.city === "san-jose" && !event.virtual
+      && event.url === `https://events.sjsu.edu/event/${slug}`,
+    facts: event => {
+      const arena = "Provident Credit Union Event Center";
+      const venue = event.venue && !/^San Jos[eé](?:, Calif\.?| State University)$/i.test(event.venue)
+        ? event.venue : arena;
+      return {
+        ...(venue === arena ? {
+          venue, address: event.address || "290 S. 7th St., San Jose, CA 95112",
+        } : {}),
+        ...(!event.cost && !event.costNote ? { cost: "paid" } : {}),
+      };
+    },
+  })),
   // The athletics schedule identifies both UNLV matches at Spartan Gym.
   // This rule is for the Thursday 3 PM listing in the campus calendar.
   // https://sjsuspartans.com/news/2026/11/17/this-week-in-spartan-athletics-november-17-22
@@ -6339,6 +6367,20 @@ const CORRECTIONS = [
       description: "Political scientist Sharan Grewal discusses Tunisia's democratic transition and collapse, and the risks of prolonged power-sharing.",
       blurb: "Join Sharan Grewal online for a talk about Tunisia's democratic transition and the risks of power-sharing.",
     },
+  },
+  // SCORE confirms free registration, the room, and check-in requirements.
+  {
+    date: "2026-12-07",
+    url: "https://www.santaclaraca.gov/Home/Components/Calendar/Event/115270/",
+    aliasUrls: ["https://www.score.org/ca/silicon-valley/business-education/will-anyone-buy-it-test-your-business-idea-and-sales-pitch-with-ai-12-7-26/"],
+    facts: {
+      url: "https://www.score.org/ca/silicon-valley/business-education/will-anyone-buy-it-test-your-business-idea-and-sales-pitch-with-ai-12-7-26/",
+      venue: "Central Park Library, Margie Edinger Community Room",
+      address: "2635 Homestead Rd, Santa Clara, CA 95051",
+      cost: "free",
+      registration: REGISTRATION_REQUIRED,
+    },
+    appendAttendanceNote: "SCORE asks attendees to bring their registration confirmation email for check-in.",
   },
   // SCORE gives the boardroom location and asks attendees to bring their
   // confirmation email. Match both links because intake may resolve the city URL.
@@ -10524,6 +10566,13 @@ const ALMADEN_SHORT_HOURS = "2:00 PM-6:00 PM";
 
 /** @type {Map<string, {from: string, through: string, hours: Record<string, string>, note: string}>} */
 const VERIFIED_EXHIBIT_SCHEDULES = new Map([
+  // https://library.sjsu.edu/sjsu-special-collections/sjsu-special-collections-archives
+  ["https://events.sjsu.edu/event/something-sensational", {
+    from: "2026-12-06",
+    through: "2026-12-15",
+    hours: { mon: "12:00 PM-5:00 PM", tue: "12:00 PM-5:00 PM", wed: "12:00 PM-5:00 PM" },
+    note: "The Special Collections reading room is open to the public Monday through Wednesday, noon to 5 PM, and by appointment.",
+  }],
   // https://maclaarte.org/events/threadsofidentity2026/
   ["https://maclaarte.org/events/threadsofidentity2026/", {
     from: "2026-12-04",

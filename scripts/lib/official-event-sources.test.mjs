@@ -329,6 +329,7 @@ import {
   parseSantanaRowOccurrences,
 } from "./official-event-sources.mjs";
 import { parseHistorySjDateRange } from "./history-sj.mjs";
+import { missingVerifiedDecemberEvents } from "./verified-december-events-2026.mjs";
 import { scrapeSapCenter, normalizePlaywrightEvent } from "../playwright-scrapers.mjs";
 import { fuzzyDedupEvents } from "../../src/lib/south-bay/eventFuzzyDedup.mjs";
 
@@ -361,6 +362,19 @@ test("SAP Center's listed same-day performances survive normalization and dedupl
     assert.equal(event.occurrenceEvidence.time, event.time);
   }
   assert.equal(fuzzyDedupEvents(events).kept.length, 6);
+});
+
+test("verified December events fill calendar omissions while current records and dates win", () => {
+  const [polar, heritage] = missingVerifiedDecemberEvents([], "2026-12-06");
+  assert.equal(polar.id, "83a4803c84f1");
+  assert.equal(polar.time, "11:00 AM");
+  assert.equal(heritage.id, "historysj-15dab78f24f4b614");
+  assert.equal(heritage.occurrenceEvidence.date, "2026-12-19");
+  assert.equal(heritage.endTime, "6:00 PM");
+  const liveHeritage = { ...heritage, id: "new-source-id", time: "3:00 PM" };
+  assert.deepEqual(missingVerifiedDecemberEvents([liveHeritage], "2026-12-06"), [polar]);
+  assert.deepEqual(missingVerifiedDecemberEvents([], "2026-12-07"), [heritage]);
+  assert.deepEqual(missingVerifiedDecemberEvents([], "2026-12-20"), []);
 });
 
 test("History San Jose date paragraphs preserve ranges and reject impossible dates", () => {

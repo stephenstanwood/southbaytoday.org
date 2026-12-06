@@ -143,6 +143,7 @@ import { PUBLIC_SQUARESPACE_CALENDARS, fetchSquarespacePublicItems } from "./lib
 import { mergeLosGatosSummerConcerts } from "./lib/los-gatos-summer-concerts-2026.mjs";
 import { mergePaloAltoStateOfTheCity } from "./lib/palo-alto-state-of-the-city-2026.mjs";
 import { mergeCampbellOktoberfest } from "./lib/campbell-oktoberfest-2026.mjs";
+import { missingVerifiedDecemberEvents } from "./lib/verified-december-events-2026.mjs";
 import { normalizeInboundEventPresentation } from "./lib/inbound-event-normalize.mjs";
 import { applyVerifiedMeetupEventOverride } from "./lib/meetup-event-overrides.mjs";
 import { rehomeScrapedEvent, resolveEventCity } from "./lib/event-city.mjs";
@@ -11918,6 +11919,11 @@ async function main() {
   allEvents.length = 0;
   allEvents.push(...oktoberfest.events);
   for (const event of oktoberfest.canonicalEvents) {
+    if (!sourceNames.includes(event.source)) sourceNames.push(event.source);
+  }
+
+  for (const event of missingVerifiedDecemberEvents(allEvents, today)) {
+    allEvents.push(event);
     if (!sourceNames.includes(event.source)) sourceNames.push(event.source);
   }
 
