@@ -6748,6 +6748,40 @@ test("Stanford's Crossover uses the outdoor fan-fest site without claiming free 
   assert.equal(applyVerifiedEventFacts(other), other);
 });
 
+test("Don Ross and Julie Malía link to tickets and show both advertised times", () => {
+  const raw = {
+    date: "2027-01-16",
+    time: null,
+    cost: null,
+    url: "https://live.stanford.edu/news/discover-don-ross-and-julie-malia-german-precision-meets-canadian-groove",
+  };
+  const reviewed = applyVerifiedEventFacts(raw);
+  assert.deepEqual(reviewed, {
+    date: raw.date,
+    time: "7:00 PM",
+    cost: "paid",
+    url: "https://live.stanford.edu/events/26-27season/studio/don-ross-and-julie-malia/",
+    address: "327 Lasuen St, Stanford, CA 94305",
+    attendanceNote: "Stanford Live lists performances at 7 PM and 9 PM.",
+  });
+  assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+  assert.equal(applyVerifiedEventFacts({ ...reviewed, time: "9:00 PM" }).time, "9:00 PM");
+  const anotherDate = { ...raw, date: "2027-01-17" };
+  assert.deepEqual(applyVerifiedEventFacts(anotherDate), anotherDate);
+});
+
+test("Stanford's December 8 tabletop game night appears under Community", () => {
+  const raw = {
+    date: "2026-12-08",
+    category: "arts",
+    url: "https://events.stanford.edu/event/game-nights-green-timescape-charles-dickens-dilemma-2026",
+    attendanceNote: "Room 118.",
+  };
+  assert.deepEqual(applyVerifiedEventFacts(raw), { ...raw, category: "community" });
+  const anotherEvent = { ...raw, url: "https://events.stanford.edu/event/a-dickens-reading" };
+  assert.deepEqual(applyVerifiedEventFacts(anotherEvent), anotherEvent);
+});
+
 test("the verified Stanford Live performances retain their music category", () => {
   for (const raw of [
     { date: "2026-10-23", time: "7:00 PM", url: "https://live.stanford.edu/events/26-27season/studio/jontavious-willis/", category: "community" },

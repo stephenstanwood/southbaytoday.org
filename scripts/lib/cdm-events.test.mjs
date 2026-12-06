@@ -54,6 +54,21 @@ test("museum keeps dated special events and rejects unrecognized recurrence", as
   ]);
 });
 
+test("the dated Nowruz celebration gets the museum's full schedule", async () => {
+  const url = "https://www.cdm.org/event/nowruz/";
+  const [row] = await scrapeChildrensDiscoveryMuseum(calendarPage([{
+    celebration: true, title: "Nowruz around the World", date: "Saturday, March 20", url,
+  }]), { today: "2026-12-06" });
+  const raw = normalizePlaywrightEvent(row);
+  const reviewed = applyVerifiedEventFacts(raw);
+  assert.deepEqual([reviewed.date, reviewed.time, reviewed.endTime], ["2027-03-20", "10:00 AM", "2:00 PM"]);
+  assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+  const revised = { ...raw, time: "11:00 AM", endTime: "3:00 PM" };
+  assert.deepEqual(applyVerifiedEventFacts(revised), revised);
+  const anotherYear = { ...raw, date: "2028-03-20" };
+  assert.deepEqual(applyVerifiedEventFacts(anotherYear), anotherYear);
+});
+
 test("the Purple Museum's holiday season cannot become a timed opening on December 12", () => {
   const newsletter = {
     id: "purple-museum-holiday-newsletter",

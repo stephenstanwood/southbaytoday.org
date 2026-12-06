@@ -918,6 +918,26 @@ const CORRECTIONS = [
     facts: { address: "327 Lasuen St, Stanford, CA 94305" },
     appendAttendanceNote: "Stanford Live lists a second performance at 9 PM. Check ticket availability for your preferred show.",
   },
+  // Stanford Live's newsletter links an interview. Its show page links to
+  // tickets and confirms two performances at The Studio on January 16.
+  {
+    date: "2027-01-16",
+    url: "https://live.stanford.edu/events/26-27season/studio/don-ross-and-julie-malia/",
+    aliasUrls: ["https://live.stanford.edu/news/discover-don-ross-and-julie-malia-german-precision-meets-canadian-groove"],
+    facts: event => ({
+      url: "https://live.stanford.edu/events/26-27season/studio/don-ross-and-julie-malia/",
+      address: "327 Lasuen St, Stanford, CA 94305",
+      time: event.time ?? "7:00 PM",
+      cost: "paid",
+    }),
+    appendAttendanceNote: "Stanford Live lists performances at 7 PM and 9 PM.",
+  },
+  // Stanford Libraries describes this as a public tabletop game night.
+  {
+    date: "2026-12-08",
+    url: "https://events.stanford.edu/event/game-nights-green-timescape-charles-dickens-dilemma-2026",
+    facts: { category: "community" },
+  },
   // The Palo Alto Art Center's December 1 newsletter requests an RSVP and
   // links to the city's form for this occurrence.
   {
@@ -4254,6 +4274,16 @@ const CORRECTIONS = [
       description: "Children and families can explore Chinese and Vietnamese Lunar New Year traditions through live performances and hands-on activities.",
       blurb: "Celebrate Lunar New Year with live performances and hands-on activities at the Children's Discovery Museum.",
     },
+  },
+  // The museum's calendar dates this celebration. The detail page gives the
+  // full clock range that the date-only card and start-time backfill omit.
+  // https://www.cdm.org/calendar/
+  {
+    date: "2027-03-20",
+    url: "https://www.cdm.org/event/nowruz/",
+    facts: event => !event.time || event.time === "10:00 AM"
+      ? { time: "10:00 AM", endTime: event.endTime ?? "2:00 PM" }
+      : {},
   },
   // The campus calendar supplies the free admission and exact occurrence.
   // Stanford Medicine's own invitation supplies the audience and RSVP details.
