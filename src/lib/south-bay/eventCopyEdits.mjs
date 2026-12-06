@@ -204,6 +204,7 @@ const EDITS = {
         "Join us for the return of Polar Play Days at The Tech Interactive, where we're ready to chill out and have some STEM-tastic fun! Get ready to slip and slide your way into the coolest winter event around.",
         "Try hands-on winter-themed STEM activities at The Tech Interactive during Polar Play Days.",
       ],
+      ["hands-on winter-themed STEM activities", "hands-on, winter-themed STEM activities"],
       [
         "Get excited for a mini-party of awesome crafts and tasty snacks… because we're excited to treat you! The Mini Member Holiday Party will feature a members-only Cookie Cutters workshop in an exclusive Members' Lounge, plus snacks, drinks, and surprise bonus activities… all in a winter wonderland of refreshments and relaxation. See you there!",
         "Celebrate the holidays with crafts, snacks, drinks, and surprise activities. The party includes a members-only Cookie Cutters workshop in the Members' Lounge.",
@@ -224,6 +225,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Try hands-on winter-themed STEM activities at The Tech Interactive during Polar Play Days, a returning cold-weather event.",
+        "Polar Play Days returns to The Tech Interactive with hands-on, winter-themed STEM activities.",
+      ],
       [
         "Sketch a \"suspect\" from a key witness's description, then practice forensic drawing, codes, and fingerprinting as a Junior or Cadette Girl Scout.",
         "Sketch a \"suspect\" from a key witness's description. Then use codes and take fingerprints in this workshop for Junior and Cadette Girl Scouts.",
@@ -5181,6 +5186,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Practice everyday English speaking for work and daily life in a beginner-level class for adults 18 and older, with no registration needed.",
+        "Practice speaking English for work and daily life in a beginner class for adults 18 and older. No registration is needed.",
+      ],
+      [
         "See the holiday lights on foot, eat from the food trucks, browse the market, and take photos; every person needs a ticket.",
         "See the holiday lights on foot, get food from the trucks, browse the market, and take photos. Everyone needs a ticket.",
       ],
@@ -5459,6 +5468,10 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "Beginning-level English as a Second Language class for adults 18 and older who speak little to no English, focused on practical speaking for work and daily life.",
+        "This beginner class in English as a second language is for adults 18 and older who speak little or no English. Practice speaking English for work and daily life.",
+      ],
       [
         "A high school student volunteer teaches older adults the emergency features on iPhone and Android phones, including SOS calls, emergency contacts, and Medical ID.",
         "A high school student volunteer shows older adults how to use emergency features on iPhone and Android phones, including SOS calls, emergency contacts, and Medical ID.",
@@ -5910,6 +5923,7 @@ const EDITS = {
       ],
       ["history, culture and artform of Mariachi music at SJSU's", "history, culture and art form of mariachi music at SJSU's"],
       ["Catch San Jose State's men's basketball team take on", "Watch San Jose State's men's basketball team take on"],
+      ["Catch the San Jose State men's basketball team face Lincoln", "Watch San Jose State's men's basketball team face Lincoln"],
       [/\bat Provident Credit Union Event Center\b/g, "at the Provident Credit Union Event Center"],
       ["Hear a Candlelight concert at Hammer Theatre Center built around the title pairing of Queen and ABBA.", "Hear Queen and ABBA songs in a Candlelight concert at Hammer Theatre Center."],
       [
