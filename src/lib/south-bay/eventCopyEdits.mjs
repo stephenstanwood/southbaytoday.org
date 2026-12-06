@@ -6831,12 +6831,34 @@ export function polishReviewedEventCopy(event) {
   if (next.source === "San Jose Public Library" && next.title === "STEM Sundays: Earth, Sun, & Moon"
       && typeof next.description === "string") {
     next.description = next.description
+      .replace(
+        "Join us at the Alviso Branch Library where we will host special STEM-themed programs on the 1st & 3rd Sundays of each month. "
+          + "For each STEM Sunday, we will feature a fun, hands-on activity to help learners develop their science, tech, engineering, or math skills and experience.",
+        "Alviso Branch Library hosts STEM programs on the 1st and 3rd Sundays of each month. "
+          + "Each session features a hands-on activity in science, technology, engineering, or math.",
+      )
+      .replace(
+        "For more information on these programs, please check the website frequently for updates or call us at 408-808-3052.",
+        "Check the library's website for updates or call 408-808-3052.",
+      )
       .replace("On this day, we will be exploring the Earth, Sun & Moon.", "In this session, explore Earth, the Sun, and the Moon.")
       .replace(/Recommended for ages (\d+-\d+\+) and up\./, "Recommended for ages $1.")
       .replace(
         /In-person registration required\. Participants can register for the program (\d+) minutes prior to the start of the program at the information desk\./,
         "In-person registration is required. Sign up at the information desk $1 minutes before the program.",
       );
+  }
+  if (next.source === "Santa Clara County Library" && next.venue === "Los Altos Library"
+      && next.title === "Growing Readers: Help Your Aspiring Writer" && typeof next.description === "string") {
+    next.description = next.description.replace(
+      "A free workshop for parents and caregivers presented by the Santa Clara County Office of Education and The Reading Program of the Santa Clara County Library District. "
+        + "Help your child gain confidence as a writer. Learn how to help your child write clearer sentences and develop their ideas. "
+        + "No registration needed. For parents and caregivers with children in third grade and above.",
+      "This free workshop is for parents and caregivers of children in third grade and above. "
+        + "Learn how to help your child write clearer sentences, develop their ideas, and gain confidence as a writer. "
+        + "The Santa Clara County Office of Education and The Reading Program of the Santa Clara County Library District present the workshop. "
+        + "No registration is needed.",
+    );
   }
   // San José Public Library uses the same application and grade guidance across Reading Partners branches.
   // See the Evergreen and Village Square listings: 6a7b5896a821f90037ed21c8 and 6a7b589eb204780029922cbe.
