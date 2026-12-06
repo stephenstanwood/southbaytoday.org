@@ -71,6 +71,10 @@ const SJPL_COMMUNITY_ROOM_SEATING_EDIT = [
   "Seating in the $1-floor Community Room is first come, first served.",
 ];
 const SJPL_DESK_TICKET_COPY = "Tickets are available at the desk 30 minutes before the program starts. Everyone attending needs a ticket and must be present to get one.";
+const SJPL_HAPPY_BIRDS_TICKET_EDIT = [
+  "No tickets and one combined program (no storytime A and B tickets are required).",
+  "There is one combined program. No tickets are required.",
+];
 const SJPL_TICKETS_AND_PARTICIPATION_EDIT = ["Tickets and Participation Free.", "Tickets and Participation: Free."];
 const SJPL_ONLINE_SIGNUP_COPY = "Register online. For help registering, call or visit the library's information desk.";
 const SJPL_TECH_APPOINTMENT_EDITS = [
@@ -380,8 +384,13 @@ const EDITS = {
         SJPL_STORYTIME_TICKET_COPY + " Everyone needs a ticket and must be present to get one.",
       ],
       [
-        /^Tickets available at the desk 30 minutes before the program starts\. All individuals \(of any age\) attending need a ticket and must be present to receive their ticket\.$/g,
+        /\bTickets available at the desk 30 minutes before the program starts\. All individuals \(of any age\) attending need a ticket and must be present to receive their ticket\.$/g,
         SJPL_DESK_TICKET_COPY,
+      ],
+      SJPL_HAPPY_BIRDS_TICKET_EDIT,
+      [
+        "Free! Space is limited - tickets will be available at the desk 30 minutes in advance of the program. All individuals attending must be present to receive their ticket.",
+        "Admission is free, and space is limited. Tickets are available at the desk 30 minutes before the program. Everyone attending must be present to get a ticket.",
       ],
       ["Tickets and participation Free.", "Tickets and participation are free."],
       SJPL_TICKETS_AND_PARTICIPATION_EDIT,
@@ -3213,8 +3222,33 @@ const EDITS = {
         "In 2006 he relocated to Seattle, WA where he managed his own firm, Hodari Law Office.",
         "In 2006, he moved to Seattle, WA, where he managed his own firm, Hodari Law Office.",
       ],
+      [
+        "Generously sponsored by the Friends of the Cambrian Branch Library. Join us at Cambrian Branch Library for some adult-only craft time.",
+        "The Friends of the Cambrian Branch Library sponsor this program. Join us at the branch for an adults-only craft session.",
+      ],
+      [
+        "Get creative and enjoy a relaxing afternoon of creative! Join us to make your own festive felt ornaments.",
+        "Spend a relaxing afternoon making your own festive felt ornaments.",
+      ],
+      [
+        "Cuentos en familia está diseñado para una variedad de edades e invita a toda la familia",
+        "La hora del cuento en familia está pensada para distintas edades e invita a toda la familia",
+      ],
+      ["Then we'll a kinara that lights up!", "Then we'll make a kinara that lights up!"],
+      SJPL_HAPPY_BIRDS_TICKET_EDIT,
+      [
+        "Volunteers are needed to help with: Tables and Chairs Cleaning – Wipe down crucial furniture used for library events; " +
+          "Book Cover Cleaning – Use disinfecting wipes to reinvigorate dingy books; Material Inspection – Check books for torn pages, pen marks, etc. " +
+          "Details and Requirements: Must be able to commit to the full session; Anyone under the age of 15 must volunteer alongside a parent/guardian; No experience or special skills necessary.",
+        "Volunteers wipe down the tables and chairs used for library events, clean book covers with disinfecting wipes, and check books for torn pages, pen marks, and similar damage. " +
+          "Volunteers must commit to the full session. Anyone under the age of 15 must volunteer alongside a parent or guardian. No experience or special skills are needed.",
+      ],
     ],
     blurb: [
+      [
+        "Make your own festive felt ornaments in an adult crafts session, no previous experience necessary.",
+        "Make festive felt ornaments at this craft session for adults. No previous experience is needed.",
+      ],
       [
         "Hear Santa lead a holiday storytime with Mrs. Claus, then stay for photos with them, with kids of all ages and caregivers welcome.",
         "Hear Santa lead a holiday storytime with Mrs. Claus, then stay for photos with them. Children of all ages and their caregivers are welcome.",
