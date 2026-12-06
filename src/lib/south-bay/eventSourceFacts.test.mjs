@@ -3551,6 +3551,31 @@ test("dated Montalvo concerts agree across the newsletter and box office", () =>
   }
 });
 
+test("David Benoit's Montalvo concert uses the theatre and music category without changing the waitlist", () => {
+  const date = "2026-12-11";
+  const url = "https://my.montalvoarts.org/3112/3156";
+  const sparse = {
+    date, title: "David Benoit Christmas Tribute to Charlie Brown",
+    url: "https://montalvoarts.org/experience/carriage-house-concerts/david-benoit/",
+    venue: "Montalvo Arts Center", category: "arts", time: null,
+  };
+  const fixed = applyVerifiedEventFacts(sparse);
+  assert.deepEqual(fixed, {
+    ...sparse, url, venue: "Carriage House Theatre",
+    address: "15400 Montalvo Rd, Saratoga, CA 95070", category: "music", time: "7:30 PM",
+  });
+  const boxOffice = {
+    ...sparse, url, time: "7:30 PM", cost: null, registration: "full",
+    attendanceNote: "Sold out. The organizer offers a waitlist.",
+    occurrenceEvidence: { kind: "first-party-occurrence-page", sourceUrl: url, date },
+  };
+  assert.deepEqual(applyVerifiedEventFacts(boxOffice), {
+    ...boxOffice, venue: fixed.venue, address: fixed.address, category: fixed.category,
+  });
+  const otherDate = { ...sparse, date: "2027-12-11" };
+  assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
+});
+
 test("the Mt. Pleasant volunteer listing keeps signup uncertainty visible", () => {
   const event = {
     id: "sjpl-6ae233d229c3d60033331a04", date: "2026-11-25",

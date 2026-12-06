@@ -243,6 +243,25 @@ const CORRECTIONS = [
     url: "https://events.stanford.edu/event/azure-family-holiday-concert-2026",
     facts: { venue: "Braun Music Center, Campbell Recital Hall" },
   },
+  // The program identifies this as a jazz concert at the Carriage House
+  // Theatre. Keep availability and pricing from the dated box office page.
+  // https://montalvoarts.org/experience/carriage-house-concerts/david-benoit/
+  {
+    date: "2026-12-11",
+    url: "https://my.montalvoarts.org/3112/3156",
+    aliasUrls: [
+      "https://my.montalvoarts.org/3112/3156?promo=",
+      "https://montalvoarts.org/experience/carriage-house-concerts/david-benoit/",
+      "https://montalvoarts.org/experience/carriage-house-concerts/david-benoit/?promo=",
+    ],
+    facts: (event) => ({
+      url: "https://my.montalvoarts.org/3112/3156",
+      venue: "Carriage House Theatre",
+      address: "15400 Montalvo Rd, Saratoga, CA 95070",
+      category: "music",
+      time: event.time ?? "7:30 PM",
+    }),
+  },
   // https://montalvoarts.org/experience/carriage-house-concerts/jazz-at-lincoln-center-2/
   {
     date: "2027-01-27",
