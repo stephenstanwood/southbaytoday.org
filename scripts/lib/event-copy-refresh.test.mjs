@@ -621,6 +621,19 @@ test("SCU concert copy distinguishes the performances and removes the title echo
   }
 });
 
+test("SCU library workshop copy survives refresh and preserves expanded source copy", () => {
+  const description = "Learn how to use LibKey to access articles faster.";
+  for (const toolName of ["Lib Key", "LibKey"]) {
+    const sourceCopy = `Finding an article you need shouldn't feel like an endless loop. Enter: ${toolName}, a tool designed to connect you to articles more quickly.`;
+    const event = { source: "Santa Clara University", description: polishDescription(sourceCopy) };
+    const reviewed = { ...event, description };
+    assert.deepEqual(polishReviewedEventCopy(event), reviewed);
+    assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
+    const expanded = { ...event, description: `${event.description} Bring a citation to practice with.` };
+    assert.deepEqual(polishReviewedEventCopy(expanded), expanded);
+  }
+});
+
 test("the book sale's conflicting count stays out of refreshed descriptions and cached blurbs", () => {
   const [bookSale] = paloAltoLibraryFixture.cases;
   const event = {

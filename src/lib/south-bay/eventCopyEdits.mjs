@@ -6708,6 +6708,10 @@ const EDITS = {
     ],
     description: [
       [
+        /^Finding an article you need shouldn't feel like an endless loop\. Enter: Lib ?Key, a tool designed to connect you to articles more quickly\.$/g,
+        "Learn how to use LibKey to access articles faster.",
+      ],
+      [
         "Join Santa Clara Women's Basketball as the Broncos take on Montana State on Monday, December 21, at 1:00 PM at the Leavey Center!",
         "Santa Clara's women's basketball team hosts Montana State at the Leavey Center on Monday, December 21, at 1:00 PM.",
       ],
