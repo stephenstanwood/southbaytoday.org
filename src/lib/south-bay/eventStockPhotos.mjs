@@ -59,6 +59,11 @@ const activities = [
 
 function eventPhotoTopic(event, title) {
   const { venue, source } = event;
+  // This museum series takes place in the exhibition galleries.
+  // https://sjmusart.org/programs-at-sjma/walk-with-a-naturalist
+  if (/^San Jos[eé] Museum of Art$/i.test(venue) && /^walk with a naturalist\b/i.test(title)) {
+    return "gallery";
+  }
   // The introduction can identify an activity behind a series name. Stop
   // before registration, parking and other boilerplate later in the listing.
   const intro = (event.description || event.blurb || "").split(/[.!?\n]/, 1)[0].slice(0, 200);

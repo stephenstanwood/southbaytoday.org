@@ -35,6 +35,18 @@ test("stock illustrates the activity first, then the setting, and a broad catego
   assert.deepEqual(eventStockPhoto(library), eventStockPhoto({ ...library, id: "next", date: "2027-01-01" }));
 });
 
+test("the San José Museum of Art naturalist tour uses gallery stock", () => {
+  const title = "Walk with a Naturalist";
+  const trail = eventStockPhoto({ title, venue: "Rancho San Antonio Preserve" });
+  const museum = { title, venue: "San José Museum of Art", city: "san-jose" };
+  const gallery = eventStockPhoto(museum);
+
+  assert.ok(photos.trails.includes(trail));
+  assert.ok(photos.gallery.includes(gallery));
+  assert.equal(eventStockPhotoProblem({ ...museum, image: trail.image }), "stock photo does not match the activity or setting");
+  assert.deepEqual(eventPhotoSources({ ...museum, image: trail.image }, null), [gallery.image]);
+});
+
 test("listings and saved day plans keep real sources first and drop old category photos of any crop", () => {
   const actual = "https://images.unsplash.com/photo-organizer-supplied?w=200";
   const ref = "/api/place-photo?ref=venue";
