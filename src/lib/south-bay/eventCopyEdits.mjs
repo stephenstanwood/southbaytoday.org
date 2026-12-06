@@ -4485,6 +4485,19 @@ const EDITS = {
         "Register in-person at the Children's Reference Desk beginning December 1st.",
         "Register in person at the Children's Reference Desk beginning December 1.",
       ],
+      // Apply the homework introduction after the source hours are normalized.
+      [
+        "Are you a student in grades K-6 who needs help with homework? Tutors offer homework help Monday through Thursday from 4 p.m. to 5:30 p.m.",
+        "Tutors help students in grades K-6 with homework Monday through Thursday from 4 p.m. to 5:30 p.m.",
+      ],
+      [
+        "Are you a student in grades K-6 who needs help with homework? Tutors are available to help with homework on Mondays and Wednesdays from 4 to 5:30 p.m.",
+        "Tutors help students in grades K-6 with homework on Mondays and Wednesdays from 4 to 5:30 p.m.",
+      ],
+      [
+        "Please note: As a parent or caregiver, you must stay in the Courtyard or Children's Room while your child participates in the program.",
+        "Parents and caregivers must stay in the Courtyard or Children's Room while their children participate.",
+      ],
     ],
     blurb: [
       [
@@ -6482,6 +6495,22 @@ const EDITS = {
       SCU_MISSION_NAME_EDIT,
     ],
     description: [
+      [
+        "Join Santa Clara Women's Basketball as the Broncos take on Montana State on Monday, December 21, at 1:00 PM at the Leavey Center!",
+        "Santa Clara's women's basketball team hosts Montana State at the Leavey Center on Monday, December 21, at 1:00 PM.",
+      ],
+      [
+        "Join Santa Clara Women's Basketball as the Broncos take on Dominican on Monday, December 28, at 7:00 PM at the Leavey Center!",
+        "Santa Clara's women's basketball team hosts Dominican at the Leavey Center on Monday, December 28, at 7:00 PM.",
+      ],
+      [
+        "Join Santa Clara Men's Basketball as the Broncos take on Dominican on Tuesday, December 29, at 5:00 PM at the Leavey Center!",
+        "Santa Clara's men's basketball team hosts Dominican at the Leavey Center on Tuesday, December 29, at 5:00 PM.",
+      ],
+      [
+        "Join Santa Clara Women's Basketball as the Broncos take on Portland on Saturday, January 2, at 1:00 PM at the Leavey Center!",
+        "Santa Clara's women's basketball team hosts Portland at the Leavey Center on Saturday, January 2, at 1:00 PM.",
+      ],
       [
         /^I ?Sing's December Concert [-–—] Night Three\.?$/gi,
         "iSing gives the third performance of its December concert.",
