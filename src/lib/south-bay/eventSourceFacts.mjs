@@ -1639,6 +1639,17 @@ const CORRECTIONS = [
       kidFriendly: true,
     }),
   },
+  // Stanford lists this as a free book event in Oshman Hall.
+  // https://news.stanford.edu/stories/2026/12/winter-learning-opportunities
+  {
+    date: "2026-12-07",
+    url: "https://events.stanford.edu/event/the-poetic-and-the-photographic-a-conversation-between-jason-francisco-and-alexander-nemerov",
+    facts: event => ({
+      category: "arts",
+      ...(!event.cost && !event.costNote ? { cost: "free" } : {}),
+      ...(!event.virtual && event.venue === "McMurtry Building" ? { venue: "McMurtry Building, Oshman Hall" } : {}),
+    }),
+  },
   // The SCU Athletics ticket store lists paid admission for these Leavey
   // Center games. Its prices can change between now and tipoff or first serve.
   ...[
@@ -1647,6 +1658,10 @@ const CORRECTIONS = [
     ["2026-11-28", "525213-santa-clara-university-mens-basketball-vs-utah", "santa-clara-mens-basketball-vs-utah-tech-l93udr"],
     ["2026-12-02", "525212-santa-clara-university-mens-basketball-vs-fresno", "santa-clara-mens-basketball-vs-fresno-state-0shd8h"],
     ["2026-12-03", "525253-santa-clara-university-womens-basketball-vs-san", "santa-clara-womens-basketball-vs-san-diego-state-5agcuo"],
+    ["2026-12-21", "525249-santa-clara-university-womens-basketball-vs", "santa-clara-womens-basketball-vs-montana-state-xrymg5"],
+    ["2026-12-28", "525248-santa-clara-university-womens-basketball-vs", "santa-clara-womens-basketball-vs-dominican-zfrudb"],
+    ["2026-12-29", "525206-santa-clara-university-mens-basketball-vs", "santa-clara-mens-basketball-vs-dominican-pt2v0v"],
+    ["2027-01-02", "525246-santa-clara-university-womens-basketball-vs", "santa-clara-womens-basketball-vs-portland-yb3ids"],
   ].map(([date, calendarPath, ticketPath]) => {
     const url = `https://scubroncos.scu.edu/events/${ticketPath}`;
     return {
@@ -10459,6 +10474,15 @@ export function applyVerifiedEventFacts(event, { preserveTicketSlotTime = false,
       && event.title === "Saturday Fun: Arts, Crafts, and More"
       && /\ball ages are welcome\b/i.test(event.description || "")) {
     event = { ...event, audienceAge: "all" };
+  }
+  // Show the caregiver rule on event cards when the branch publishes it.
+  // https://sccl.bibliocommons.com/v2/events/6a85008636204e08fbb56cb4
+  const milpitasCaregiverNote = "A parent or caregiver must stay in the Courtyard or Children's Room during the program.";
+  if (event?.source === "Santa Clara County Library" && event.venue === "Milpitas Library"
+      && event.title === "Homework Help for Grades K-6"
+      && /\bparent or caregiver,\s+(?:it is mandatory to|you must) stay in the Courtyard or Children['’]s Room\b/i.test(event.description || "")
+      && !event.attendanceNote?.includes(milpitasCaregiverNote)) {
+    event = { ...event, attendanceNote: [event.attendanceNote, milpitasCaregiverNote].filter(Boolean).join(" ") };
   }
   // Both branches welcome all ages in the event description. Their adult
   // audience tag identifies the target audience, so retain it for the badge.

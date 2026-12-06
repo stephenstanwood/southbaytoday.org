@@ -3182,26 +3182,70 @@ test("Saratoga holiday dates retain the city's hours and direct occurrence links
 });
 
 test("SCU home games with official ticket pages retain their paid admission on refresh", () => {
-  const incoming = {
-    title: "Santa Clara University Women's Volleyball vs San Diego",
-    date: "2026-11-23",
-    url: "https://events.scu.edu/bronco-athletics/event/486885-santa-clara-university-womens-volleyball-vs-san",
-    cost: "",
-    address: "",
-  };
-  const fixed = {
-    ...incoming,
-    url: "https://scubroncos.scu.edu/events/santa-clara-volleyball-vs-san-diego-1tnrm0",
-    cost: "paid",
-    address: "500 El Camino Real, Santa Clara",
-  };
+  for (const [date, calendarPath, ticketPath] of [
+    ["2026-11-23", "486885-santa-clara-university-womens-volleyball-vs-san", "santa-clara-volleyball-vs-san-diego-1tnrm0"],
+    ["2026-12-21", "525249-santa-clara-university-womens-basketball-vs", "santa-clara-womens-basketball-vs-montana-state-xrymg5"],
+    ["2026-12-28", "525248-santa-clara-university-womens-basketball-vs", "santa-clara-womens-basketball-vs-dominican-zfrudb"],
+    ["2026-12-29", "525206-santa-clara-university-mens-basketball-vs", "santa-clara-mens-basketball-vs-dominican-pt2v0v"],
+    ["2027-01-02", "525246-santa-clara-university-womens-basketball-vs", "santa-clara-womens-basketball-vs-portland-yb3ids"],
+  ]) {
+    const incoming = {
+      date,
+      url: `https://events.scu.edu/bronco-athletics/event/${calendarPath}`,
+      cost: "",
+      address: "",
+    };
+    const fixed = {
+      ...incoming,
+      url: `https://scubroncos.scu.edu/events/${ticketPath}`,
+      cost: "paid",
+      address: "500 El Camino Real, Santa Clara",
+    };
+    assert.deepEqual(applyVerifiedEventFacts(incoming), fixed);
+    assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+    const newSourceFacts = { ...incoming, cost: "low", costNote: "$10", address: "Verified venue entrance" };
+    assert.deepEqual(applyVerifiedEventFacts(newSourceFacts), { ...newSourceFacts, url: fixed.url });
+    const otherDate = { ...incoming, date: "2026-11-24" };
+    assert.deepEqual(applyVerifiedEventFacts(otherDate), otherDate);
+  }
+});
 
-  assert.deepEqual(applyVerifiedEventFacts(incoming), fixed);
-  assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
-  const newSourceFacts = { ...incoming, cost: "low", costNote: "$10", address: "Verified venue entrance" };
-  assert.deepEqual(applyVerifiedEventFacts(newSourceFacts), { ...newSourceFacts, url: fixed.url });
-  const otherDate = { ...incoming, date: "2026-11-24" };
-  assert.deepEqual(applyVerifiedEventFacts(otherDate), otherDate);
+test("Stanford's December 7 photography book talk keeps the verified category, venue, and admission", () => {
+  const event = {
+    date: "2026-12-07",
+    url: "https://events.stanford.edu/event/the-poetic-and-the-photographic-a-conversation-between-jason-francisco-and-alexander-nemerov",
+    category: "education",
+    venue: "McMurtry Building",
+    cost: null,
+  };
+  const corrected = { ...event, category: "arts", venue: "McMurtry Building, Oshman Hall", cost: "free" };
+  assert.deepEqual(applyVerifiedEventFacts(event), corrected);
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+  const relocated = { ...event, venue: "Another Building", cost: "paid" };
+  assert.deepEqual(applyVerifiedEventFacts(relocated), { ...relocated, category: "arts" });
+});
+
+test("Milpitas homework help shows the caregiver rule when the library publishes it", () => {
+  const event = {
+    date: "2026-12-08",
+    title: "Homework Help for Grades K-6",
+    source: "Santa Clara County Library",
+    venue: "Milpitas Library",
+    description: "As a parent or caregiver, it is mandatory to stay in the Courtyard or Children's Room while your child participates.",
+  };
+  const corrected = {
+    ...event,
+    attendanceNote: "A parent or caregiver must stay in the Courtyard or Children's Room during the program.",
+  };
+  assert.deepEqual(applyVerifiedEventFacts(event), corrected);
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+  const polished = {
+    ...event,
+    description: "As a parent or caregiver, you must stay in the Courtyard or Children's Room while your child participates.",
+  };
+  assert.deepEqual(applyVerifiedEventFacts(polished), { ...polished, attendanceNote: corrected.attendanceNote });
+  const noRule = { ...event, description: "Parents are welcome to stay." };
+  assert.deepEqual(applyVerifiedEventFacts(noRule), noRule);
 });
 
 test("Stanford's November 30 Gunn Rotunda talk has the institute's street address", () => {
