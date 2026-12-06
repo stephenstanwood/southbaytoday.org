@@ -12432,15 +12432,12 @@ async function main() {
   for (const e of collapsedEvents) {
     Object.assign(e, applyVerifiedEventFacts(e));
     e.audienceAge = classifyAudienceAge(e);
-    // Keep verified eligibility after the text fallback. A volunteer notice
-    // can mention ages 10–14 without restricting participation to children.
-    Object.assign(e, applyVerifiedEventFacts(e));
-    const tag = e.audienceAge;
-    // The event's own audience labels decide the Kids badge. An ingest-time
-    // keyword match on "teen" counted adult-and-teen programs as kids' events.
+    // Use the organizer's audience labels when no verified correction applies.
     const labelsInviteKids = audienceLabelsInviteKids(e.sourceAudiences);
     if (labelsInviteKids !== null) e.kidFriendly = labelsInviteKids;
-    audienceCounts[tag]++;
+    // A dated description can be more specific than the library's broad tags.
+    Object.assign(e, applyVerifiedEventFacts(e));
+    audienceCounts[e.audienceAge]++;
   }
   console.log(`   👥 audience: kids=${audienceCounts.kids} adult=${audienceCounts.adult} all=${audienceCounts.all}`);
 

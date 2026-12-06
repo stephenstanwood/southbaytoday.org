@@ -17,7 +17,44 @@ import { polishReviewedEventCopy } from "./eventCopyEdits.mjs";
 import { fuzzyDedupEvents } from "./eventFuzzyDedup.mjs";
 import { isEventPublishable } from "./eventOccurrence.mjs";
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
-import { isRegistrationClosedForDay, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
+import { isRegistrationClosedForDay, registrationLabel, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
+
+test("Alviso's STEM Sunday opens sign-up in person before the program", () => {
+  const event = {
+    date: "2026-12-06",
+    url: "https://sjpl.bibliocommons.com/v2/events/69c588e69057005337d09001",
+    registration: "required",
+    description: "Free. In-person registration required. Participants can register for the program 30 minutes prior to the start of the program at the information desk.",
+  };
+  const verified = applyVerifiedEventFacts(event);
+  assert.equal(registrationLabel(verified), "Register in person");
+  assert.equal(verified.description, `Free. ${verified.attendanceNote}`);
+  assert.equal(verified.attendanceNote, "In-person registration opens at the information desk 30 minutes before the program.");
+  assert.equal(requiresAdvanceRegistration(verified), true);
+  assert.deepEqual(applyVerifiedEventFacts(verified), verified);
+
+  const full = applyVerifiedEventFacts({ ...event, registration: "full" });
+  assert.equal(registrationLabel(full), "Registration full");
+  assert.equal(registrationLabel(event), "Reserve ahead");
+});
+
+test("the Los Altos writing workshop is for caregivers despite a broad library audience tag", () => {
+  const event = {
+    date: "2026-12-07",
+    url: "https://sccl.bibliocommons.com/events/6a8e25f42dac6e003721b7ac",
+    category: "family",
+    kidFriendly: true,
+    audienceAge: "all",
+    sourceAudiences: ["Adults", "Kids: Grades K-8", "Older Adults"],
+  };
+  const verified = applyVerifiedEventFacts(event);
+  assert.equal(verified.category, "education");
+  assert.equal(verified.kidFriendly, false);
+  assert.equal(verified.audienceAge, "adult");
+  assert.deepEqual(verified.sourceAudiences, event.sourceAudiences);
+  const otherDate = { ...event, date: "2026-12-08" };
+  assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
+});
 
 test("December 8 Stanford listings keep the organizer's admission and online details", () => {
   const saroyan = {

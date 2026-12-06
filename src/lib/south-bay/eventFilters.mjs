@@ -651,7 +651,10 @@ export function requiresAttendanceConfirmation(event) {
 export function registrationLabel(event) {
   const state = typeof event === "string" ? event : event?.registration;
   if (state === REGISTRATION_APPOINTMENT) return "Appointment required";
-  if (state === REGISTRATION_REQUIRED) return "Reserve ahead";
+  if (state === REGISTRATION_REQUIRED) {
+    const sameDaySignup = /\bin-person registration opens\b[^.]*\bminutes before the program\b/i;
+    return sameDaySignup.test(event?.attendanceNote || "") ? "Register in person" : "Reserve ahead";
+  }
   if (state === REGISTRATION_FULL) return "Registration full";
   if (state === REGISTRATION_CLOSED) return "Registration closed";
   return "";

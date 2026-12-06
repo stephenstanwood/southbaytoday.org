@@ -186,7 +186,28 @@ function gambleGardenAdmissionFacts(event, cost, costNote) {
 
 // Only the first matching correction applies. Extend an existing occurrence's
 // rule when revisiting it so newer metadata cannot mask its earlier copy repair.
+const ALVISO_STEM_SIGNUP = "In-person registration opens at the information desk 30 minutes before the program.";
+
 const CORRECTIONS = [
+  // The library opens sign-up at the desk on the day of this session.
+  {
+    date: "2026-12-06",
+    url: "https://sjpl.bibliocommons.com/events/69c588e69057005337d09001",
+    aliasUrls: ["https://sjpl.bibliocommons.com/v2/events/69c588e69057005337d09001"],
+    facts: { registration: REGISTRATION_REQUIRED },
+    appendAttendanceNote: ALVISO_STEM_SIGNUP,
+    copyReplacements: [[
+      /\bIn-person registration(?: is)? required\. (?:Participants can register for the program 30 minutes prior to the start of the program at the information desk|Sign up at the information desk 30 minutes before the program)\./i,
+      ALVISO_STEM_SIGNUP,
+    ]],
+  },
+  // The description identifies parents and caregivers as the workshop audience.
+  {
+    date: "2026-12-07",
+    url: "https://sccl.bibliocommons.com/events/6a8e25f42dac6e003721b7ac",
+    aliasUrls: ["https://sccl.bibliocommons.com/v2/events/6a8e25f42dac6e003721b7ac"],
+    facts: { category: "education", audienceAge: "adult", kidFriendly: false },
+  },
   // Stanford's event page lists free admission and welcomes drop-ins.
   // The sparse Localist row omits those details and the room.
   {
