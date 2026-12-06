@@ -1,14 +1,14 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-06T02:51:14.943Z",
+    "generatedAt": "2026-12-06T06:59:31.651Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
-    "eventCount": 202,
+    "eventCount": 201,
     "sourceCount": 18,
     "sources": [
       "San Jose Jazz (5)",
       "Linden Tree Books (3)",
-      "History San Jose (3)",
+      "History San Jose (2)",
       "Montalvo Arts Center (5)",
       "City Lights Theater (5)",
       "ICA San José (3)",
@@ -97,8 +97,8 @@
         "id": "history-san-jose",
         "label": "History San Jose",
         "status": "ok",
-        "count": 6,
-        "liveCount": 6,
+        "count": 4,
+        "liveCount": 4,
         "error": null,
         "sources": [
           "History San Jose"
@@ -510,40 +510,6 @@
       "kidFriendly": false
     },
     {
-      "id": "fc8e02e611b6",
-      "title": "History Park Heritage Holiday",
-      "date": "2026-12-19",
-      "displayDate": "Sat, Dec 19",
-      "time": "2:00 pm",
-      "endTime": "6:00 pm",
-      "venue": "History Park",
-      "address": "635 Phelan Ave., San José",
-      "city": "san-jose",
-      "category": "community",
-      "cost": "paid",
-      "description": "",
-      "url": "https://historysanjose.org/programs-events/",
-      "source": "History San Jose",
-      "kidFriendly": false
-    },
-    {
-      "id": "8291a3c2d210",
-      "title": "Charo\nHave Yourself a Cuchi Little Christmas",
-      "date": "2026-12-05",
-      "displayDate": "Sat, Dec 5",
-      "time": null,
-      "endTime": null,
-      "venue": "Montalvo Arts Center",
-      "address": "15400 Montalvo Rd, Saratoga, CA 95071",
-      "city": "saratoga",
-      "category": "arts",
-      "cost": "paid",
-      "description": "",
-      "url": "https://montalvoarts.org/experience/carriage-house-concerts/charo/",
-      "source": "Montalvo Arts Center",
-      "kidFriendly": false
-    },
-    {
       "id": "92bdb7ecc279",
       "title": "Irish Christmas in America",
       "date": "2026-12-10",
@@ -608,6 +574,23 @@
       "cost": "paid",
       "description": "",
       "url": "https://montalvoarts.org/experience/carriage-house-concerts/jazz-at-lincoln-center-2/",
+      "source": "Montalvo Arts Center",
+      "kidFriendly": false
+    },
+    {
+      "id": "7f411e611ec9",
+      "title": "Legends: Keola Beamer & Henry Kapono with Moanalani Beamer",
+      "date": "2027-01-28",
+      "displayDate": "Thu, Jan 28",
+      "time": null,
+      "endTime": null,
+      "venue": "Montalvo Arts Center",
+      "address": "15400 Montalvo Rd, Saratoga, CA 95071",
+      "city": "saratoga",
+      "category": "arts",
+      "cost": "paid",
+      "description": "",
+      "url": "https://montalvoarts.org/experience/carriage-house-concerts/legends/",
       "source": "Montalvo Arts Center",
       "kidFriendly": false
     },
@@ -1274,7 +1257,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-06",
-        "checkedAt": "2026-12-06T02:50:01.471Z"
+        "checkedAt": "2026-12-06T06:58:20.169Z"
       }
     },
     {
@@ -1297,7 +1280,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-08",
-        "checkedAt": "2026-12-06T02:50:01.475Z"
+        "checkedAt": "2026-12-06T06:58:20.173Z"
       }
     },
     {
@@ -1320,7 +1303,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-15",
-        "checkedAt": "2026-12-06T02:50:01.475Z"
+        "checkedAt": "2026-12-06T06:58:20.173Z"
       }
     },
     {
@@ -1343,7 +1326,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-08",
-        "checkedAt": "2026-12-06T02:50:01.477Z"
+        "checkedAt": "2026-12-06T06:58:20.175Z"
       }
     },
     {
@@ -1366,7 +1349,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-06T02:50:01.481Z"
+        "checkedAt": "2026-12-06T06:58:20.178Z"
       }
     },
     {
@@ -1389,7 +1372,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-06T02:50:01.481Z"
+        "checkedAt": "2026-12-06T06:58:20.178Z"
       }
     },
     {
@@ -1412,7 +1395,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-13",
-        "checkedAt": "2026-12-06T02:50:01.481Z"
+        "checkedAt": "2026-12-06T06:58:20.178Z"
       }
     },
     {
@@ -1435,7 +1418,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-14",
-        "checkedAt": "2026-12-06T02:50:01.482Z"
+        "checkedAt": "2026-12-06T06:58:20.178Z"
       }
     },
     {
@@ -2072,7 +2055,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic",
       "source": "Opera San José",
       "kidFriendly": false
@@ -2089,7 +2072,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-6",
       "source": "Opera San José",
       "kidFriendly": false
@@ -2106,7 +2089,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-2",
       "source": "Opera San José",
       "kidFriendly": false
@@ -3288,7 +3271,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-26",
         "date": "2026-12-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-06T02:50:24.403Z"
+        "checkedAt": "2026-12-06T06:58:42.451Z"
       }
     },
     {
@@ -3312,7 +3295,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-1",
         "date": "2026-12-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-06T02:50:24.403Z"
+        "checkedAt": "2026-12-06T06:58:42.451Z"
       }
     },
     {
@@ -3336,7 +3319,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-27",
         "date": "2026-12-11",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-06T02:50:24.403Z"
+        "checkedAt": "2026-12-06T06:58:42.451Z"
       }
     },
     {
@@ -3360,7 +3343,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-28",
         "date": "2026-12-14",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-06T02:50:24.406Z"
+        "checkedAt": "2026-12-06T06:58:42.454Z"
       }
     },
     {
@@ -3384,7 +3367,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/wang-leehom",
         "date": "2026-12-19",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-06T02:50:24.406Z"
+        "checkedAt": "2026-12-06T06:58:42.454Z"
       }
     },
     {
@@ -3408,7 +3391,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-29",
         "date": "2026-12-26",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-06T02:50:24.406Z"
+        "checkedAt": "2026-12-06T06:58:42.454Z"
       }
     },
     {
@@ -3432,7 +3415,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
         "date": "2026-12-27",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-06T02:50:24.406Z"
+        "checkedAt": "2026-12-06T06:58:42.454Z"
       }
     },
     {
@@ -3456,7 +3439,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-06T02:50:24.406Z"
+        "checkedAt": "2026-12-06T06:58:42.454Z"
       }
     },
     {
@@ -3480,7 +3463,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-06T02:50:24.406Z"
+        "checkedAt": "2026-12-06T06:58:42.454Z"
       }
     },
     {
@@ -3504,7 +3487,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-06T02:50:24.406Z"
+        "checkedAt": "2026-12-06T06:58:42.454Z"
       }
     },
     {
@@ -3528,7 +3511,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-32",
         "date": "2027-01-04",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-06T02:50:24.406Z"
+        "checkedAt": "2026-12-06T06:58:42.454Z"
       }
     },
     {
