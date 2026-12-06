@@ -20,7 +20,7 @@ const RINCONADA_STUDY_END = /\bWednesday,\s+December 9:\s*4:00(?:\s*PM)?\s*[-–
 const RINCONADA_STUDY_COPY = [[RINCONADA_STUDY_END, "Wednesday, December 9: 4:00 PM (confirm the end time with Rinconada Library)"]];
 
 const CAMBRIAN_OPENING_TICKETS = /\s*(?:A limited number of tickets will be distributed at the Information Desk when the Library opens|The library starts handing out a limited number of tickets at the information desk when the branch opens)\./i;
-const CAMBRIAN_EARLY_TICKETS = /\s*A limited number of tickets will be distributed at the Information Desk 30 minutes prior to the start of Storytime\./i;
+const STORYTIME_EARLY_TICKETS = /\s*A limited number of tickets will be distributed at the Information Desk 30 minutes prior to the start of Storytime\./i;
 
 const PANAMA_DECEPTION_REMINDER = /\s*\bRegistration is not required, but (?:registering )?means you will receive a reminder email the day before\.?/i;
 const TURKEY_TROT_RACE_INFO = "https://www.svturkeytrot.com/general-race-info/";
@@ -400,7 +400,28 @@ const CORRECTIONS = [
   {
     date: "2027-05-02",
     url: "https://live.stanford.edu/events/26-27season/bing-concert-hall/lucas-and-arthur-jussen/",
-    facts: { cost: "paid" },
+    matches: event => event.source === "City Newsletter"
+      && event.title === "Lucas & Arthur Jussen Piano Duo Recital"
+      && event.venue === "Bing Concert Hall" && event.city === "palo-alto"
+      && event.url === "https://stanfordlive.stanford.edu",
+    facts: {
+      url: "https://live.stanford.edu/events/26-27season/bing-concert-hall/lucas-and-arthur-jussen/",
+      cost: "paid",
+    },
+  },
+  // Stanford's event page labels the workshop free and links to signup.
+  {
+    date: "2026-12-08",
+    url: "https://events.stanford.edu/event/how-to-buy-a-bike",
+    facts: { cost: "free", registration: REGISTRATION_REQUIRED },
+    appendAttendanceNote: "Register through Stanford's event page to join the online workshop.",
+  },
+  // The library's event page and directions name the room inside Green Library.
+  {
+    date: "2026-12-08",
+    matches: event => event.url === "https://events.stanford.edu/event/special-unique-and-rare-home"
+      && event.venue === "Green Library, Bing Wing",
+    facts: { venue: "Green Library, Bing Wing, Hohbach Hall 123" },
   },
   // The Stanford calendar confirms each tour's full schedule and free entry.
   // The imported newsletter links directly to the RSVP forms.
@@ -2075,19 +2096,51 @@ const CORRECTIONS = [
       description: "Singer-songwriter John Ondrasik performs as Five for Fighting with a string quartet.",
       blurb: "Hear Five for Fighting's John Ondrasik with a string quartet at the Carriage House Theatre.",
     },
-  ].map(({ date, title, url, programUrl, description, blurb }) => ({
+    {
+      date: "2027-01-28", title: "Legends: Keola Beamer & Henry Kapono with Moanalani Beamer",
+      url: "https://my.montalvoarts.org/3116/3161",
+      programUrl: "https://montalvoarts.org/experience/carriage-house-concerts/legends/",
+      startTime: "7:30 PM",
+      description: "Keola Beamer and Henry Kapono perform separate sets and then play together, with Moanalani Beamer also on the program.",
+      blurb: "Hear Hawaiian musicians Keola Beamer and Henry Kapono at the Carriage House Theatre, with Moanalani Beamer.",
+    },
+    {
+      date: "2027-01-29", title: "Kings Return",
+      url: "https://my.montalvoarts.org/2693/2710",
+      programUrl: "https://montalvoarts.org/experience/carriage-house-concerts/kings-return/",
+      startTime: "7:30 PM",
+      description: "A cappella quartet Kings Return performs arrangements that draw on jazz, gospel, R&B, and pop.",
+      blurb: "Hear Kings Return sing a cappella at the Carriage House Theatre.",
+    },
+  ].map(({ date, title, url, programUrl, startTime, description, blurb }) => ({
     date, url,
     aliasUrls: [`${url}?promo=`, programUrl, `${programUrl}?promo=`],
-    facts: (event) => ({
-      title, url, source: "Montalvo Arts Center", category: "music", cost: "paid", description, blurb,
-      venue: "Carriage House Theatre", address: "15400 Montalvo Rd, Saratoga, CA 95070",
-      // The producer's own newsletter can be the only feed row. Retain the
-      // box office attribution and its confirmed clock in that case too.
-      ...(event.time === "7:30 PM" && !event.occurrenceEvidence ? {
-        occurrenceEvidence: { kind: "first-party-occurrence-page", sourceUrl: url, date, time: event.time },
-      } : {}),
-    }),
+    facts: (event) => {
+      const time = event.time ?? startTime;
+      return {
+        title, url, source: "Montalvo Arts Center", category: "music", cost: "paid", description, blurb,
+        venue: "Carriage House Theatre", address: "15400 Montalvo Rd, Saratoga, CA 95070",
+        ...(startTime && !event.time ? { time: startTime } : {}),
+        // The producer's newsletter can be the only feed row. Keep its
+        // verified clock and link to the box office.
+        ...(time === "7:30 PM" && !event.occurrenceEvidence ? {
+          occurrenceEvidence: { kind: "first-party-occurrence-page", sourceUrl: url, date, time },
+        } : {}),
+      };
+    },
   })),
+  // The organizer's program page lists $200 for the benefit and performance.
+  {
+    date: "2026-12-12",
+    matches: event => event.title === "Fezziwig's Yuletide: A Christmas Carol Benefit"
+      && /^https:\/\/www\.svshakespeare\.org\/(?:tickets(?:\?promo=)?|carol)\/?$/.test(event.url || ""),
+    facts: {
+      url: "https://www.svshakespeare.org/carol",
+      cost: "paid", costNote: "$200 including the performance",
+      registration: REGISTRATION_REQUIRED,
+    },
+    appendAttendanceNote: "Tickets cost $200 and include the benefit and performance.",
+  },
   // The Mt. Pleasant occurrence advertises a drop-in and gives separate
   // signup instructions. Keep both facts visible until the library clarifies.
   // https://sjpl.bibliocommons.com/v2/events/6ae233d229c3d60033331a04
@@ -3328,11 +3381,17 @@ const CORRECTIONS = [
   ...[
     ["2026-12-02", "69f10f4bfb87a3c2e2ac6ff3"],
     ["2026-12-03", "69f10f4bfb87a3c2e2ac6ff4"],
+    ["2026-12-08", "69f10f4bfb87a3c2e2ac6ff5"],
+    ["2026-12-09", "69f10f4bfb87a3c2e2ac6ff6"],
   ].map(([date, id]) => ({
     date,
     url: `https://sjpl.bibliocommons.com/events/${id}`,
     aliasUrls: [`https://sjpl.bibliocommons.com/v2/events/${id}`],
-    copyReplacements: [...ALMADEN_TECH_HELP_COPY, ...ALMADEN_CONFLICTING_BOOKING_COPY],
+    copyReplacements: [
+      ...ALMADEN_TECH_HELP_COPY, ...ALMADEN_CONFLICTING_BOOKING_COPY,
+      // The eResources FAQ confirms Consumer Reports is currently unavailable.
+      ...(date >= "2026-12-08" ? [[/\bAccessing and searching Consumer Reports;\s*/i, ""]] : []),
+    ],
     appendAttendanceNote: "Confirm session length and how often you can book with Almaden Library.",
   })),
   // The sold-out occurrence page confirms a workshop fee and supplies. It
@@ -10002,10 +10061,20 @@ const CORRECTIONS = [
     date: "2026-12-03",
     matches: event => /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/6a74e3dd88e9bf2800360534\/?$/.test(event.url || "")
       && CAMBRIAN_OPENING_TICKETS.test(event.description || "")
-      && CAMBRIAN_EARLY_TICKETS.test(event.attendanceNote || ""),
+      && STORYTIME_EARLY_TICKETS.test(event.attendanceNote || ""),
     facts: { attendanceStatus: "needs-confirmation" },
-    copyReplacements: [[CAMBRIAN_OPENING_TICKETS, ""], [CAMBRIAN_EARLY_TICKETS, ""]],
+    copyReplacements: [[CAMBRIAN_OPENING_TICKETS, ""], [STORYTIME_EARLY_TICKETS, ""]],
     appendAttendanceNote: "Cambrian Library's event page gives two times for ticket pickup. Its description says pickup starts when the branch opens. Its signup instructions say 30 minutes before storytime. Confirm the pickup time with the library.",
+  },
+  // Pearl Avenue's public event page gives only the branch opening time.
+  {
+    date: "2026-12-09",
+    url: "https://sjpl.bibliocommons.com/events/695477f8cba30d92b60b3b80",
+    aliasUrls: ["https://sjpl.bibliocommons.com/v2/events/695477f8cba30d92b60b3b80"],
+    copyReplacements: [
+      [STORYTIME_EARLY_TICKETS, ""],
+      [/\bwhen the (?:branch|library) opens\./i, "when the library opens at 10 AM."],
+    ],
   },
   // Stanford's exact event page lists free admission and the organizer's
   // linked registration page asks guests to sign up.

@@ -154,6 +154,49 @@ test("reposted newsletters leave room for a later occurrence under the source ca
   ]);
 });
 
+test("verified Montalvo listings and a canonical recital URL keep both May recitals in the calendar", () => {
+  const earlier = Array.from({ length: 198 }, (_, i) => ({
+    source: "City Newsletter", date: "2026-12-05", time: "7:30 PM",
+    url: `https://example.edu/event/${i}`,
+  }));
+  const montalvo = { source: "City Newsletter", city: "saratoga", venue: "Montalvo Arts Center" };
+  const legends = {
+    ...montalvo, date: "2027-01-28", time: null, title: "Keola Beamer & Henry Kapono",
+    url: "https://my.montalvoarts.org/3116/3161?promo=",
+  };
+  const kings = {
+    ...montalvo, date: "2027-01-29", time: "7:30 PM", title: "Kings Return",
+    url: "https://montalvoarts.org/experience/carriage-house-concerts/kings-return/?promo=",
+  };
+  const bing = { source: "City Newsletter", city: "palo-alto", venue: "Bing Concert Hall" };
+  const jussen = {
+    ...bing, date: "2027-05-02", time: "2:30 PM", title: "Lucas & Arthur Jussen Piano Duo Recital",
+    url: "https://live.stanford.edu/events/26-27season/bing-concert-hall/lucas-and-arthur-jussen/",
+    description: "The pianists perform works for two pianos and four hands.",
+  };
+  const repost = { ...jussen, url: "https://stanfordlive.stanford.edu", description: "" };
+  const sheku = {
+    ...bing, date: "2027-05-05", time: "7:30 PM", title: "Sheku Kanneh-Mason and Benjamin Grosvenor Recital",
+    url: "https://live.stanford.edu/events/26-27season/bing-concert-hall/sheku-kanneh-mason-and-benjamin-grosvenor-recital/",
+  };
+  const rows = [...earlier, legends, kings, jussen, repost, sheku];
+  assert.deepEqual(capUpcomingEventSources(rows, "2026-12-05").slice(-2), [legends, kings]);
+
+  const corrected = rows.map((event) => applyVerifiedEventFacts(event));
+  const kept = capUpcomingEventSources(corrected, "2026-12-05").slice(198);
+  assert.deepEqual(kept.map((event) => event.url), [
+    "https://my.montalvoarts.org/3116/3161", "https://my.montalvoarts.org/2693/2710", jussen.url, sheku.url,
+  ]);
+  for (const concert of kept.slice(0, 2)) {
+    assert.equal(concert.source, "Montalvo Arts Center");
+    assert.equal(concert.category, "music");
+    assert.equal(concert.cost, "paid");
+    assert.equal(concert.venue, "Carriage House Theatre");
+    assert.equal(concert.time, "7:30 PM");
+  }
+  assert.match(kept[0].title, /Moanalani Beamer/);
+});
+
 test("Stanford's source cap keeps an exhibit moved to its verified reopening date", () => {
   const today = "2026-11-28";
   const earlier = Array.from({ length: 30 }, (_, index) => ({
