@@ -360,7 +360,8 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-05-microblocks.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-05-afternoon-refresh.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-05-basketball-and-homework.json", import.meta.url))));
-audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-05-evening-refresh.json", import.meta.url))));
+const december5EveningFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-05-evening-refresh.json", import.meta.url)));
+audits.push(december5EveningFixture);
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-05-santa-storytime.json", import.meta.url))));
 const libraryAndWorshipFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-06-library-and-worship.json", import.meta.url)));
 audits.push(libraryAndWorshipFixture);
@@ -862,6 +863,18 @@ test("Almaden appointment copy states the requirement once and keeps the confirm
     assert.deepEqual(polishReviewedEventCopy(applyVerifiedEventFacts({ ...event, description })), expected);
   }
   assert.deepEqual(polishReviewedEventCopy(expected), expected);
+});
+
+test("Almaden's reviewed description survives the first refresh and publication check", () => {
+  const { beforeFacts, events, source, reviewed } = december5EveningFixture.cases[0];
+  for (const occurrence of events) {
+    const verified = applyVerifiedEventFacts({
+      ...occurrence, source, description: polishDescription(beforeFacts),
+    });
+    const serialized = JSON.parse(JSON.stringify(polishReviewedEventCopy(verified)));
+    assert.deepEqual(polishReviewedEventCopy(serialized), serialized, occurrence.id);
+    assert.deepEqual(serialized, { ...verified, description: reviewed }, occurrence.id);
+  }
 });
 
 test("Willow Glen storytime copy preserves the pickup conflict and capacity", () => {
