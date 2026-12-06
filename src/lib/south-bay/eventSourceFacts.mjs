@@ -6347,12 +6347,24 @@ const CORRECTIONS = [
       blurb: "Decorate a gingerbread house at the Empire Firehouse, with supplies included.",
     },
   },
-  // The organizer's December 19 listing links to an older booking calendar.
+  // History San José confirms the hours and admission on its current calendar.
+  // The calendar's ticket button still points to December 2024.
+  // https://historysanjose.org/programs-events/
+  // https://www.chcp.org/event-6918749
   {
     date: "2026-12-19",
     title: /^History Park Heritage Holiday$/i,
     venue: /^History Park(?:, Empire Firehouse)?$/i,
-    facts: { url: "https://historysanjose.org/programs-events/" },
+    facts: {
+      url: "https://historysanjose.org/programs-events/",
+      category: "community",
+      cost: "paid",
+      costNote: "$5–$10",
+      attendanceNote: "Admission is $5–$10.",
+      kidFriendly: true,
+      description: "Celebrate the holidays at History Park with crafts, seasonal treats, and cultural performances. Santa visits from 2:30 to 5 PM.",
+      blurb: "Make holiday crafts and see cultural performances at History Park.",
+    },
   },
   // The city's two December activity pages mark both sessions full, with a
   // waitlist, and detail the registration requirements omitted by the bulletin.

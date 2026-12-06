@@ -8426,6 +8426,25 @@ test("the December gingerbread workshop keeps its dated booking link and event i
   assert.deepEqual(applyVerifiedEventFacts(verified), verified);
 });
 
+test("History Park Heritage Holiday keeps current admission and the organizer calendar", () => {
+  const event = {
+    date: "2026-12-19", title: "History Park Heritage Holiday", source: "History San Jose",
+    venue: "History Park", time: "2:00 PM", endTime: "6:00 PM",
+    url: "https://fareharbor.com/embeds/book/historysanjose/items/314585/calendar/2024/12/?full-items=yes",
+  };
+  const verified = applyVerifiedEventFacts(event);
+  assert.equal(verified.url, "https://historysanjose.org/programs-events/");
+  assert.equal(verified.cost, "paid");
+  assert.equal(verified.costNote, "$5–$10");
+  assert.equal(verified.attendanceNote, "Admission is $5–$10.");
+  assert.equal(verified.kidFriendly, true);
+  assert.equal(verified.time, "2:00 PM");
+  assert.equal(verified.endTime, "6:00 PM");
+  assert.deepEqual(applyVerifiedEventFacts(verified), verified);
+  const differentDate = { ...event, date: "2027-12-19" };
+  assert.equal(applyVerifiedEventFacts(differentDate), differentDate);
+});
+
 test("verified artist identity and performance copy survive sparse ingest and blurb resolution", async () => {
   const events = [
     { title: "Rihab Chaieb: Nomad—the Eternal Wanderer", date: "2027-02-24", venue: "Bing Concert Hall", description: "Tunisian violinist Rihab Chaieb", blurb: "Hear violinist Rihab Chaieb." },
