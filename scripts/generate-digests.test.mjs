@@ -798,6 +798,10 @@ test("refreshed council topics keep the reviewed parallel wording and preserve a
       "Proposed $417,400 contract with ELECCO of Milpitas, plus a contingency of up to 15%, to replace the Police Department's back-up generator",
     ],
     [
+      "Park and public safety contracts: the Council is asked to authorize the City Manager to sign an agreement with Lignum Mellis of San Francisco for the Building B Park Expansion Project (not to exceed $166,225, plus up to 10% construction contingency), and an agreement with ELECCO of Milpitas for the Police Department Back-Up Generator Replacement Project ($417,400, plus up to 15% construction contingency).",
+      "Park and public safety contracts: the Council is asked to authorize the City Manager to sign an agreement with Lignum Mellis of San Francisco for the Building B Park Expansion Project (not to exceed $166,225, plus a construction contingency of up to 10%), and an agreement with ELECCO of Milpitas for the Police Department Back-Up Generator Replacement Project ($417,400, plus a construction contingency of up to 15%).",
+    ],
+    [
       "Discussion of a potential annexation of the Mountain Winery property, with Council asked to direct staff on any additional work it wants done",
       "The agenda listed a discussion of the possible annexation of the Mountain Winery property. The Council was asked to give staff direction on any follow-up work.",
     ],

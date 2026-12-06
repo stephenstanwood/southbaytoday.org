@@ -81,6 +81,7 @@ export function polishCivicCopy(text, { cityId } = {}) {
       .replace("and a narrower landscape strip, and an aboveground transformer between the street and the building.",
         "and a narrower landscape strip. The proposal includes an aboveground transformer between the street and the building.")
       .replace(/\bwith up to (\d+(?:\.\d+)?%) for construction contingency(?=\.|$)/g, "with a construction contingency of up to $1")
+      .replace(/\bplus up to (\d+(?:\.\d+)?%) construction contingency(?=[.),]|$)/g, "plus a construction contingency of up to $1")
       .replace("audio visual repair and maintenance", "audiovisual repair and maintenance")
       .replace("A separate resolution, joint with the Housing Authority, would approve",
         "A separate joint resolution with the Housing Authority would approve")
