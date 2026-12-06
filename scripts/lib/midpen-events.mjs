@@ -214,6 +214,11 @@ function guidedReservationDeadline(body, eventDate) {
   };
 }
 
+// Midpen identifies the parking lot at the end of its driving directions.
+// https://www.openspace.org/events/guided-activities/winter-ramble-rancho
+const RANCHO_LOT_SIX_DIRECTIONS =
+  /^Meet near the restroom at the bottom of the hill in the preserve parking lot farthest to the right\..*\bCristo Rey Drive\b.*\bto Lot 6[.\s]*$/i;
+
 /** Pull optional activity copy, trailhead, times and live volunteer capacity. */
 export function parseMidpenDetail(html) {
   const text = String(html || "")
@@ -257,6 +262,7 @@ export function parseMidpenDetail(html) {
     minorTerms,
     deadline ? `${deadline}.` : null,
     guidedDeadline?.attendanceNote,
+    RANCHO_LOT_SIX_DIRECTIONS.test(meetingPlace || "") ? "Meet by the restroom in Lot 6." : null,
     gate ? `Meet at gate ${gate}, not the main lot.` : null,
   ].filter(Boolean);
 
@@ -358,6 +364,7 @@ export function recheckMidpenEvent(html, event, today) {
 export function midpenTrailhead(meetingPlace) {
   const text = midpenText(meetingPlace).replace(/^Meet at (?:the )?/i, "");
   if (!text) return null;
+  if (RANCHO_LOT_SIX_DIRECTIONS.test(text)) return "Lot 6, Cristo Rey Drive";
   // Midpen lists the Jones Trailhead after the drive across the dam.
   if (/^From southbound Highway 17\b/i.test(text)
       && /\bAlma Bridge (?:Road|Rd)\b/i.test(text)

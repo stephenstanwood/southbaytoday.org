@@ -289,6 +289,21 @@ test("midpenTrailhead keeps the meeting point and drops the route", () => {
   assert.equal(midpenTrailhead(null), null);
 });
 
+test("Midpen uses Rancho San Antonio's named parking lot and retains the meeting instructions", () => {
+  const directions = "Meet near the restroom at the bottom of the hill in the preserve parking lot farthest to the right. Turn onto Cristo Rey Drive and follow the road to <a href='https://goo.gl/maps/XNTnA8ExXQ5vWBos8'>Lot 6</a>.";
+  const html = `<h2>Where to Meet</h2><p>${directions}</p><p>Link to Google Map</p>`;
+  const detail = parseMidpenDetail(html);
+  assert.equal(midpenTrailhead(detail.meetingPlace), "Lot 6, Cristo Rey Drive");
+  assert.equal(detail.attendanceNote, "Meet by the restroom in Lot 6.");
+
+  const differentLot = parseMidpenDetail(html.replace("Lot 6", "Lot 4"));
+  assert.equal(
+    midpenTrailhead(differentLot.meetingPlace),
+    "Meet near the restroom at the bottom of the hill in the preserve parking lot farthest to the right",
+  );
+  assert.equal(differentLot.attendanceNote, null);
+});
+
 test("midpenTrailhead distinguishes meeting points from highway directions", () => {
   const route = "From southbound Highway 17, take the Bear Creek Road exit and go north to Alma Bridge Road.";
   assert.equal(

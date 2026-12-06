@@ -405,6 +405,8 @@ const EDITS = {
       ],
     ],
     description: [
+      // https://mhsstemgirls.wixsite.com/mhsstemgirls
+      ["Brought to you by MHS STEM Girls.", "Presented by Milpitas High STEMgirls."],
       [
         "Some of the activities will be done in groups at Alviso branch while others may be kits you can work on at the library or take home!",
         "Some activities take place in groups at the Alviso Branch Library. Others may be offered as kits to use at the library or take home.",
