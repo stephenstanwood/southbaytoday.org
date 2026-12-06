@@ -42,7 +42,7 @@ test("Fourfold's bad county locality is corrected for the confirmed Campbell add
   });
 });
 
-test("city and restaurant sources correct two specific county inspection addresses", () => {
+test("local sources correct specific county inspection addresses", () => {
   const cases = [
     {
       record: {
@@ -59,6 +59,14 @@ test("city and restaurant sources correct two specific county inspection address
         city: "PALO ALTO",
       },
       expected: { address: "2180 W Bayshore Rd., #120", cityId: "palo-alto", cityName: "PALO ALTO" },
+    },
+    {
+      record: {
+        record_id: "SR0884418",
+        site_location: "3933 RIVERMARK PY, SANTA CLARA, CA 95054",
+        city: "SANTA CLARA",
+      },
+      expected: { address: "3933 Rivermark Plaza", cityId: "santa-clara", cityName: "SANTA CLARA" },
     },
   ];
   for (const { record, expected } of cases) {

@@ -618,6 +618,12 @@ const PERMIT_LOCATION_OVERRIDES = {
     countyAddress: /^2180 W Bayshore Dr\., #120$/,
     address: "2180 W Bayshore Rd., #120",
   },
+  // The bakery and its ribbon-cutting listing place it in Rivermark Plaza.
+  // https://members.svcentralchamber.com/events/details/ribbon-cutting-nothing-bundt-cakes-rivermark-plaza-12549
+  SR0884418: {
+    countyAddress: /^3933 Rivermark Pkwy$/,
+    address: "3933 Rivermark Plaza",
+  },
 };
 
 export function permitLocation({ record_id: sourceId, site_location: siteLocation, city }) {
