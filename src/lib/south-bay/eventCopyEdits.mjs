@@ -5186,6 +5186,14 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Use free AI tools to research customers, draft a sales pitch, and build a seven-day demand test; bring a laptop and idea.",
+        "Use free AI tools to research customers, draft a sales pitch, and plan a seven-day test of customer demand. Bring a laptop and a business idea.",
+      ],
+      [
+        "Hear pianist Hélène Grimaud play Rachmaninoff followed by late sonatas by Beethoven and Schubert.",
+        "Hear pianist Hélène Grimaud play pieces by Rachmaninoff, then late sonatas by Beethoven and Schubert.",
+      ],
+      [
         "Practice everyday English speaking for work and daily life in a beginner-level class for adults 18 and older, with no registration needed.",
         "Practice speaking English for work and daily life in a beginner class for adults 18 and older. No registration is needed.",
       ],
@@ -6368,6 +6376,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Hear a talk on China's strained local government finances and ideas for rebuilding their fiscal foundation, held at midday at Stanford.",
+        "This midday talk at Stanford looks at ways to rebuild the fiscal foundation of China's financially strained local governments.",
+      ],
+      [
         "Hear Suliana Manley discuss how mitochondria are compartmentalized and connected, in this Biology Seminar Series talk at Stanford.",
         "At this Stanford Biology Seminar Series talk, Suliana Manley discusses how mitochondria are compartmentalized and connected.",
       ],
@@ -6858,8 +6870,13 @@ export function polishReviewedEventCopy(event) {
       .replace("On this day, we will be exploring the Earth, Sun & Moon.", "In this session, explore Earth, the Sun, and the Moon.")
       .replace(/Recommended for ages (\d+-\d+\+) and up\./, "Recommended for ages $1.")
       .replace(
-        /In-person registration required\. Participants can register for the program (\d+) minutes prior to the start of the program at the information desk\./,
-        "In-person registration is required. Sign up at the information desk $1 minutes before the program.",
+        /In-person registration(?: is)? required\. (?:Participants can register for the program|Sign up at the information desk) (\d+) minutes (?:prior to the start of the program at the information desk|before the program)\./,
+        (_match, minutes) => {
+          const signup = `In-person registration opens at the information desk ${minutes} minutes before the program.`;
+          return next.attendanceNote?.includes(signup)
+            ? signup
+            : `In-person registration is required. Sign up at the information desk ${minutes} minutes before the program.`;
+        },
       );
   }
   if (next.source === "Santa Clara County Library" && next.venue === "Los Altos Library"

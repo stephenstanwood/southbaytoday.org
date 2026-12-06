@@ -217,6 +217,7 @@ export function polishCivicTopic(text, options) {
         "The agenda listed a discussion of the possible annexation of the Mountain Winery property. The Council was asked to give staff direction on any follow-up work.")
       .replace("Cal Water presentation on water conservation measures, and a proposed Transit Signal Priority Policy",
         "Cal Water presentation on water conservation measures and a proposed Transit Signal Priority Policy")
+      .replace("(mixed-use) and the other is at ", "(mixed-use), and the other is at ")
       .replace("S & H Construction, Inc. for the Plaza del Sol Phase II ReBid Project",
         "S & H Construction, Inc., for the Plaza del Sol Phase II ReBid Project");
   }

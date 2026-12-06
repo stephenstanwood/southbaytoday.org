@@ -810,6 +810,10 @@ test("refreshed council topics keep the reviewed parallel wording and preserve a
       "Cal Water presentation on water conservation measures and a proposed Transit Signal Priority Policy on behalf of VTA",
     ],
     [
+      "One is at 749 West El Camino Real (mixed-use) and the other is at 901-987 North Rengstorff Avenue (residential).",
+      "One is at 749 West El Camino Real (mixed-use), and the other is at 901-987 North Rengstorff Avenue (residential).",
+    ],
+    [
       "The agenda listed a $3,268,600 contract with S & H Construction, Inc. for the Plaza del Sol Phase II ReBid Project.",
       "The agenda listed a $3,268,600 contract with S & H Construction, Inc., for the Plaza del Sol Phase II ReBid Project.",
     ],

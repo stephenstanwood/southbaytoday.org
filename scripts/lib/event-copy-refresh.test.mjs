@@ -364,6 +364,7 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-05-santa-storytime.json", import.meta.url))));
 const libraryAndWorshipFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-06-library-and-worship.json", import.meta.url)));
 audits.push(libraryAndWorshipFixture);
+audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-06-recital-workshop-and-talk.json", import.meta.url))));
 const cardinalAndLightsFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-04-cardinal-and-fantasy-of-lights.json", import.meta.url)));
 
 test("interview coaching keeps the verified signup and document deadlines distinct", () => {
@@ -2047,7 +2048,8 @@ for (const row of reviewedCases) {
       const original = {
         ...occurrence, title: reviewedTitle, source: row.source,
         date: "2026-11-01", time: "3:30 PM", endTime: "5:00 PM",
-        cost: "low", costNote: "$75", attendanceNote: "Registration required; 30 tickets.",
+        cost: "low", costNote: "$75",
+        attendanceNote: occurrence.attendanceNote ?? "Registration required; 30 tickets.",
         [row.field]: sourceText,
       };
       const untouched = structuredClone(original);
