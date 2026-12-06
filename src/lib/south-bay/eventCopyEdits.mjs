@@ -4756,6 +4756,20 @@ const EDITS = {
       ],
     ],
   },
+  "Children's Discovery Museum": {
+    description: [
+      [
+        /^Welcome spring, new beginnings, and the renewal of nature with this ancient holiday observed by more than (\d+(?:\.\d+)?) million people worldwide\./g,
+        "Nowruz is an ancient holiday that marks the arrival of spring, new beginnings, and the renewal of nature. More than $1 million people worldwide observe it.",
+      ],
+    ],
+    blurb: [
+      [
+        /^Celebrate the Persian new year with a family-friendly program marking spring's arrival, a holiday observed by more than (\d+(?:\.\d+)?) million people worldwide\.$/g,
+        "Celebrate the Persian New Year and the arrival of spring in a family-friendly program. More than $1 million people worldwide observe the holiday.",
+      ],
+    ],
+  },
   "Palo Alto City Library": {
     title: [
       [/^Documentary: UNAFF presents the Panama Deception$/gi, "Documentary: UNAFF presents The Panama Deception"],
@@ -4785,6 +4799,14 @@ const EDITS = {
       [
         "Each session is 30 minutes of sitting meditation and 15 minutes of releasing meditation followed by 15 minutes of group sharing and Q&A.",
         "Each session includes 30 minutes of sitting meditation and 15 minutes of releasing meditation, followed by 15 minutes of group sharing and Q&A.",
+      ],
+      [
+        /(\bfollowed by \d+ minutes of group sharing and Q&A\.) It is open to all levels of experience, and no registration is required\./g,
+        "$1 People of all experience levels can attend without registering.",
+      ],
+      [
+        "Registration required for children only. Adults do not need to register.",
+        "Only children need to register.",
       ],
       // Normalize the source sentence before matching the whole Music & Movement description.
       ["This program is meant for families with children and no previous experience is needed!", "This program is meant for families with children, and no previous experience is needed!"],
