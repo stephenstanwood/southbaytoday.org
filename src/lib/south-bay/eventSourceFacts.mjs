@@ -25,6 +25,7 @@ const CAMBRIAN_EARLY_TICKETS = /\s*A limited number of tickets will be distribut
 const PANAMA_DECEPTION_REMINDER = /\s*\bRegistration is not required, but (?:registering )?means you will receive a reminder email the day before\.?/i;
 const TURKEY_TROT_RACE_INFO = "https://www.svturkeytrot.com/general-race-info/";
 const SUNNYVALE_DECEMBER_ACTIVITIES = "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/4335026";
+const SUNNYVALE_EASYTECH_BULLETIN = "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/434ddd6";
 const NUMU_FESTIVE_NIGHT_ADMISSION = "$5 general admission. Free for NUMU members, Los Gatos residents, and guests under 18.";
 const SAMARA_JOY_PROGRAM = "https://sanjosejazz.org/events/an-evening-with-samara-joy/";
 const SUNNYVALE_SANTA_TICKETS = "https://anc.apm.activecommunities.com/sunnyvaleactivities/activity/search/detail/2146?onlineSiteId=0&locale=en-US&from_original_cui=true";
@@ -329,11 +330,17 @@ const CORRECTIONS = [
   {
     date: "2026-12-12",
     matches: (event) => event.source === "City Newsletter" && event.city === "sunnyvale"
-      && !event.url && event.title === "EasyTech Seniors: Emergency Features on Your Smartphone",
-    facts: {
-      url: "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/434ddd6",
-      registration: REGISTRATION_NONE,
-    },
+      && (!event.url || event.url === SUNNYVALE_EASYTECH_BULLETIN)
+      && event.title === "EasyTech Seniors: Emergency Features on Your Smartphone",
+    // The bulletin confirms the Fiction Room and free walk-in admission.
+    // https://www.library.sunnyvale.ca.gov/about-us/locations-hours
+    facts: event => ({
+      url: SUNNYVALE_EASYTECH_BULLETIN,
+      address: event.address && event.address !== event.venue
+        ? event.address : "665 W. Olive Ave., Sunnyvale, CA 94086",
+      cost: "free",
+      registration: event.registration ?? REGISTRATION_NONE,
+    }),
   },
   {
     date: "2027-03-06",
@@ -1805,7 +1812,16 @@ const CORRECTIONS = [
     // The museum invites all ages to sketch in the galleries.
     dateFrom: "2026-11-27", dateThrough: "2027-09-24",
     url: "https://events.stanford.edu/event/anderson-friday-drop-in-drawing",
-    facts: { category: "arts", kidFriendly: true },
+    facts: event => ({
+      category: "arts", kidFriendly: true,
+      // Use the published December 11 hours for that session only.
+      ...(event.date === "2026-12-11" ? {
+        address: event.address && event.address !== event.venue
+          ? event.address : "314 Lomita Dr, Stanford, CA 94305",
+        time: "12:00 PM", endTime: "1:00 PM", cost: "free",
+        registration: event.registration ?? REGISTRATION_NONE,
+      } : {}),
+    }),
   },
   {
     // Stanford's full description names the intended audience after the
@@ -4185,7 +4201,11 @@ const CORRECTIONS = [
   {
     date: "2026-12-11",
     url: "https://www.numulosgatos.org/events/festive2026",
-    facts: { kidFriendly: true, cost: "low", costNote: NUMU_FESTIVE_NIGHT_ADMISSION },
+    facts: event => ({
+      address: event.address && event.address !== event.venue
+        ? event.address : "106 E. Main St., Los Gatos, CA 95030",
+      kidFriendly: true, cost: "low", costNote: NUMU_FESTIVE_NIGHT_ADMISSION,
+    }),
     copyReplacements: [
       [/\$5 through December 10 and \$10 on December 11\. Free for NUMU members, Los Gatos residents, and guests under 18\.(?: (?=\$5 general admission))?/, ""],
       [/\s+Admission is \$5 through Dec 10 and \$10 day-of(?:; always free|, and free) for NUMU members, Los Gatos residents, and youth under 18\./, ""],

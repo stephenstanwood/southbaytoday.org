@@ -181,6 +181,39 @@ test("Sunnyvale programs inherit their dated bulletin only when the newsletter e
   }
 });
 
+test("the EasyTech bulletin fills in free admission and the library street address", () => {
+  const event = {
+    date: "2026-12-12", city: "sunnyvale", source: "City Newsletter",
+    title: "EasyTech Seniors: Emergency Features on Your Smartphone",
+    venue: "Sunnyvale Main Library Fiction Room",
+    address: "Sunnyvale Main Library Fiction Room", cost: null,
+    url: "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/434ddd6",
+  };
+  const verified = applyVerifiedEventFacts(event);
+  assert.equal(verified.address, "665 W. Olive Ave., Sunnyvale, CA 94086");
+  assert.equal(verified.venue, event.venue);
+  assert.equal(verified.cost, "free");
+  assert.equal(verified.registration, "none");
+  assert.deepEqual(applyVerifiedEventFacts(verified), verified);
+});
+
+test("December 11 drop-in drawing uses the Anderson's published hours and admission", () => {
+  const event = {
+    date: "2026-12-11", url: "https://events.stanford.edu/event/anderson-friday-drop-in-drawing",
+    venue: "Anderson Collection at Stanford University",
+    address: "Anderson Collection at Stanford University", endTime: null, cost: null,
+  };
+  const verified = applyVerifiedEventFacts(event);
+  assert.equal(verified.address, "314 Lomita Dr, Stanford, CA 94305");
+  assert.equal(verified.time, "12:00 PM");
+  assert.equal(verified.endTime, "1:00 PM");
+  assert.equal(verified.cost, "free");
+  assert.equal(verified.registration, "none");
+  assert.deepEqual(applyVerifiedEventFacts(verified), verified);
+  assert.equal(applyVerifiedEventFacts({ ...event, registration: "closed" }).registration, "closed");
+  assert.equal(applyVerifiedEventFacts({ ...event, date: "2027-01-08" }).endTime, null);
+});
+
 test("Saratoga's December Quarry Park workdays carry the volunteer signup and audience rules", () => {
   for (const date of ["2026-12-16", "2026-12-19"]) {
     const event = {
@@ -1996,9 +2029,13 @@ test("Festive Night drops the stale day-of surcharge from retained attendance co
   const event = {
     date: "2026-12-11",
     url: "https://www.numulosgatos.org/events/festive2026",
+    venue: "New Museum Los Gatos (NUMU)",
+    address: "New Museum Los Gatos (NUMU)",
     attendanceNote: "$5 through December 10 and $10 on December 11. Free for NUMU members, Los Gatos residents, and guests under 18.",
   };
   const reviewed = applyVerifiedEventFacts(event);
+  assert.equal(reviewed.address, "106 E. Main St., Los Gatos, CA 95030");
+  assert.equal(reviewed.venue, event.venue);
   assert.equal(reviewed.costNote, "$5 general admission. Free for NUMU members, Los Gatos residents, and guests under 18.");
   assert.equal(reviewed.attendanceNote, reviewed.costNote);
   assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
