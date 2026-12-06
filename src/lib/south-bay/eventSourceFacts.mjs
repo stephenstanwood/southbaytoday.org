@@ -9969,6 +9969,24 @@ const CORRECTIONS = [
     facts: { cost: "free" },
     appendAttendanceNote: "Use the Register link on Stanford's event page to sign up for the webinar.",
   },
+  // The organizer offers separate signups for CEMEX Auditorium and Zoom.
+  // https://historicalsociety.stanford.edu/chinese-railroad-workers
+  {
+    date: "2026-12-08",
+    url: "https://events.stanford.edu/event/chinese-railroad-workers",
+    facts: event => ({
+      onlineUrl: event.onlineUrl || "https://forms.gle/cvWNJZT3um7gfhuy5",
+    }),
+    appendAttendanceNote: "Use the Stanford Historical Society's event listing to register for in-person or Zoom attendance.",
+  },
+  // The event page lists free admission despite Localist's unset free flag.
+  // Stanford requests registration and locates the event in the Bender Room.
+  {
+    date: "2026-12-08",
+    url: "https://events.stanford.edu/event/2026-saroyan-prize",
+    facts: event => ({ cost: event.cost ?? "free" }),
+    appendAttendanceNote: "Bender Room, fifth floor. Stanford asks attendees to register through the event page.",
+  },
   // Stanford's dated event page gives the room and Zoom registration link.
   // The department confirms that the series welcomes the public.
   // https://med.stanford.edu/pediatrics/education/grandrounds.html

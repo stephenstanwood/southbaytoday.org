@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { fetchStanfordEvents } from "../generate-events.mjs";
+import { cleanTitle, fetchStanfordEvents, polishDescription } from "../generate-events.mjs";
 import { isEventEditoriallySuppressed } from "../../src/lib/south-bay/eventAvailability.mjs";
 import { parseDatePT } from "./dates.mjs";
 
@@ -162,6 +162,28 @@ test("Stanford preserves the published room and livestream for hybrid events", a
   assert.equal(onlineOnly.address, "");
   assert.equal(onlineOnly.virtual, true);
   for (const row of [inPerson, noStream, noAddress]) assert.equal(row.onlineUrl, undefined);
+});
+
+test("Stanford's eWEAR listing preserves XR and limits the Zoom signup to online attendance", async () => {
+  const title = "eWEAR Seminar: AI-XR Co-Scientist";
+  const description = "The eWEAR seminar covers AI-XR research.";
+  const streamUrl = "https://stanford.zoom.us/webinar/register/example";
+  const [event] = await runWith([localistEvent({
+    title,
+    description_text: description,
+    experience: "hybrid",
+    location_name: "Spilker",
+    room_number: "232",
+    address: "348 Via Pueblo Mall, Stanford, CA 94305",
+    stream_url: streamUrl,
+    instances: [{ start: atPT(dayPT(1), "15:00:00") }],
+  })]);
+  assert.equal(cleanTitle(event.title), title);
+  assert.equal(polishDescription(event.description), description);
+  assert.equal(event.attendanceNote, "Room 232. Register through the event page to attend on Zoom.");
+  assert.equal(event.onlineUrl, streamUrl);
+  assert.equal(event.registration, undefined);
+  assert.equal(event.virtual, undefined);
 });
 
 test("conditional free admission never masks published paid Localist ticket tiers", async () => {

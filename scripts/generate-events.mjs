@@ -1166,7 +1166,7 @@ const SOURCE_EVENT_ACRONYMS = [
   // Reviewed tech/library listings name AI, SWOT analysis and autonomous
   // vehicle types. Protect the same source tokens in titles and both prose
   // passes so a refresh cannot undo the reviewed uppercase spellings.
-  "AI", "SWOT", "UAV", "USV", "UUV",
+  "AI", "XR", "SWOT", "UAV", "USV", "UUV",
   // Stanford Medicine's published liver-disease initialism, in seminar titles
   // and descriptions. Preserve uppercase source tokens without guessing case.
   "MASLD",
@@ -3036,6 +3036,7 @@ function polishDescription(text) {
   // Restore them after the generic splitter, including previously split copy.
   t = t.replace(/\bSMa Rt Station\b/gi, "SMaRT Station");
   t = t.replace(/\bSTE Mtober\b/gi, "STEMtober");
+  t = t.replace(/\be WEAR\b/g, "eWEAR");
   t = t.replace(/\bour Annual STEMtober science celebration\b/g, "our annual STEMtober science celebration");
   // Los Gatos Music in the Park performer The BentPeter Band uses a closed-up
   // stage name; the generic camel-case splitter must not rewrite that proper noun.
@@ -4902,9 +4903,13 @@ async function fetchStanfordEvents() {
         && !new RegExp("\\b" + roomCode + "\\b", "i").test(namedVenue)
         ? `Room ${roomCode}.`
         : null;
+      // A Zoom registration URL is a signup for the online option only.
+      const onlineNote = /^https:\/\/(?:[\w-]+\.)*zoom\.us\/(?:meeting|webinar)\/register\//i.test(onlineUrl ?? "")
+        ? "Register through the event page to attend on Zoom."
+        : "Livestream available through the event page.";
       const attendanceNotes = [
         ...(roomNote ? [roomNote] : []),
-        ...(onlineUrl ? ["Livestream available through the event page."] : []),
+        ...(onlineUrl ? [onlineNote] : []),
         ...(publicVirtualOnly ? ["Public attendance is online. In-person attendance is limited to Stanford affiliates."] : []),
         ...(publicZoomOnly ? [`Public attendance is via Zoom. ${restriction}`] : []),
         ...(cantorHours ? [`Museum hours: ${cantorHours.replace(/[.!?]+$/, "")}.`] : []),

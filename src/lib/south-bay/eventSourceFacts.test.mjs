@@ -19,6 +19,33 @@ import { isEventPublishable } from "./eventOccurrence.mjs";
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("December 8 Stanford listings keep the organizer's admission and online details", () => {
+  const saroyan = {
+    date: "2026-12-08", url: "https://events.stanford.edu/event/2026-saroyan-prize",
+    cost: null, venue: "Green Library, Bing Wing",
+  };
+  const ceremony = applyVerifiedEventFacts(saroyan);
+  assert.equal(ceremony.cost, "free");
+  assert.match(ceremony.attendanceNote, /Bender Room.*register through the event page/);
+  assert.deepEqual(applyVerifiedEventFacts(ceremony), ceremony);
+
+  const talk = {
+    date: "2026-12-08", url: "https://events.stanford.edu/event/chinese-railroad-workers",
+    venue: "CEMEX Auditorium", registration: "required", attendanceNote: "Registration required.",
+  };
+  const hybrid = applyVerifiedEventFacts(talk);
+  assert.equal(hybrid.onlineUrl, "https://forms.gle/cvWNJZT3um7gfhuy5");
+  assert.match(hybrid.attendanceNote, /Registration required.*in-person or Zoom attendance/);
+  assert.equal(hybrid.venue, talk.venue);
+  assert.equal(hybrid.registration, talk.registration);
+  assert.deepEqual(applyVerifiedEventFacts(hybrid), hybrid);
+
+  for (const event of [saroyan, talk]) {
+    const anotherDate = { ...event, date: "2026-12-09" };
+    assert.equal(applyVerifiedEventFacts(anotherDate), anotherDate);
+  }
+});
+
 test("the public Hoover Tower program keeps free walk-in admission on refresh", () => {
   const event = {
     date: "2026-12-07",
