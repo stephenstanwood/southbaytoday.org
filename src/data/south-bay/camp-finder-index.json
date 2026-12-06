@@ -1242,6 +1242,10 @@
    "name": "World United Futsal Academy"
   },
   {
+   "slug": "x-arts",
+   "name": "X ARTS"
+  },
+  {
    "slug": "yg-national-speech-debate-academy",
    "name": "YG National Speech & Debate Academy"
   },
@@ -1605,6 +1609,99 @@
     [
      "2026-12-28",
      "2026-12-31"
+    ]
+   ],
+   "price": [
+    68400,
+    68400,
+    "week"
+   ],
+   "weeklyCents": 68400,
+   "fullDay": true,
+   "hours": "9 a.m.–3:30 p.m."
+  },
+  {
+   "id": "2027-winter-music-afternoon-camp-joyful-melodies-music-school-cupertino-ca",
+   "name": "2027 Winter Music Afternoon Camp",
+   "op": 135,
+   "city": "cupertino",
+   "season": 2027,
+   "term": "winter-break",
+   "topics": [
+    "music"
+   ],
+   "venue": "Joyful Melodies Music School",
+   "searchText": "10455 Bandley Dr., Suite 300",
+   "ages": [
+    5,
+    10
+   ],
+   "sessions": [
+    [
+     "2027-02-16",
+     "2027-02-19"
+    ]
+   ],
+   "price": [
+    38000,
+    38000,
+    "week"
+   ],
+   "weeklyCents": 38000,
+   "halfDay": true,
+   "hours": "12:30–3:30 p.m."
+  },
+  {
+   "id": "2027-winter-music-morning-camp-joyful-melodies-music-school-cupertino-ca",
+   "name": "2027 Winter Music Morning Camp",
+   "op": 135,
+   "city": "cupertino",
+   "season": 2027,
+   "term": "winter-break",
+   "topics": [
+    "music"
+   ],
+   "venue": "Joyful Melodies Music School",
+   "searchText": "10455 Bandley Dr., Suite 300",
+   "ages": [
+    5,
+    10
+   ],
+   "sessions": [
+    [
+     "2027-02-16",
+     "2027-02-19"
+    ]
+   ],
+   "price": [
+    38000,
+    38000,
+    "week"
+   ],
+   "weeklyCents": 38000,
+   "halfDay": true,
+   "hours": "9 a.m.–noon"
+  },
+  {
+   "id": "2027-winter-music-whole-day-camp-joyful-melodies-music-school-cupertino-ca",
+   "name": "2027 Winter Music Whole Day Camp",
+   "op": 135,
+   "city": "cupertino",
+   "season": 2027,
+   "term": "winter-break",
+   "topics": [
+    "music"
+   ],
+   "venue": "Joyful Melodies Music School",
+   "searchText": "10455 Bandley Dr., Suite 300",
+   "ages": [
+    5,
+    10
+   ],
+   "sessions": [
+    [
+     "2027-02-16",
+     "2027-02-19"
     ]
    ],
    "price": [
@@ -4098,7 +4195,9 @@
     41500,
     41500,
     "session"
-   ]
+   ],
+   "fullDay": true,
+   "hours": "9 a.m.–4 p.m."
   },
   {
    "id": "ai-startup-academy-ai-mil-design-your-startup-vc-pitch-daves-avenue-elementary-school-monte-sereno-ca",
@@ -4126,7 +4225,9 @@
     41500,
     41500,
     "session"
-   ]
+   ],
+   "fullDay": true,
+   "hours": "9 a.m.–4 p.m."
   },
   {
    "id": "air-dry-clay-and-slime-camp-braly-park-sunnyvale-ca",
@@ -5513,7 +5614,7 @@
   {
    "id": "april-break-camp-schallenberger-school-san-jose-ca",
    "name": "April Break Camp",
-   "op": 295,
+   "op": 296,
    "city": "san-jose",
    "season": 2027,
    "term": "spring-break",
@@ -5538,6 +5639,8 @@
     "week"
    ],
    "weeklyCents": 41300,
+   "fullDay": true,
+   "hours": "8 a.m.–5 p.m.",
    "aid": true
   },
   {
@@ -7211,7 +7314,7 @@
   {
    "id": "awesome-anatomy-vasona-lake-county-park-los-gatos-ca",
    "name": "Awesome Anatomy",
-   "op": 296,
+   "op": 297,
    "city": "los-gatos",
    "season": 2026,
    "term": "summer",
@@ -8786,7 +8889,7 @@
   {
    "id": "bike-explorers-vasona-lake-county-park-los-gatos-ca",
    "name": "Bike Explorers",
-   "op": 296,
+   "op": 297,
    "city": "los-gatos",
    "season": 2026,
    "term": "summer",
@@ -8813,7 +8916,7 @@
   {
    "id": "bike-hike-vasona-lake-county-park-los-gatos-ca",
    "name": "Bike Hike",
-   "op": 296,
+   "op": 297,
    "city": "los-gatos",
    "season": 2026,
    "term": "summer",
@@ -8987,7 +9090,7 @@
   {
    "id": "boomin-biomes-vasona-lake-county-park-los-gatos-ca",
    "name": "Boomin' Biomes",
-   "op": 296,
+   "op": 297,
    "city": "los-gatos",
    "season": 2026,
    "term": "summer",
@@ -10630,7 +10733,7 @@
   {
    "id": "camp-create-mid-year-break-2-16-2-19-1st-3rd-stevens-creek-elementary-school-cupertino-ca",
    "name": "Camp Create - Mid-Year Break 2/16-2/19 1st-3rd",
-   "op": 295,
+   "op": 296,
    "city": "cupertino",
    "season": 2027,
    "term": "winter-break",
@@ -10651,12 +10754,14 @@
     "week"
    ],
    "weeklyCents": 36000,
+   "fullDay": true,
+   "hours": "8 a.m.–5 p.m.",
    "aid": true
   },
   {
    "id": "camp-create-mid-year-break-2-16-2-19-4th-6th-stevens-creek-elementary-school-cupertino-ca",
    "name": "Camp Create - Mid-Year Break 2/16-2/19 4th-6th",
-   "op": 295,
+   "op": 296,
    "city": "cupertino",
    "season": 2027,
    "term": "winter-break",
@@ -10677,12 +10782,14 @@
     "week"
    ],
    "weeklyCents": 36000,
+   "fullDay": true,
+   "hours": "8 a.m.–5 p.m.",
    "aid": true
   },
   {
    "id": "camp-create-winter-break-12-28-12-31-1st-3rd-almond-elementary-school-los-altos-ca",
    "name": "Camp Create - Winter Break 12/28-12/31 1st-3rd",
-   "op": 295,
+   "op": 296,
    "city": "los-altos",
    "season": 2026,
    "term": "winter-break",
@@ -10703,12 +10810,14 @@
     "week"
    ],
    "weeklyCents": 33000,
+   "fullDay": true,
+   "hours": "8 a.m.–5 p.m.",
    "aid": true
   },
   {
    "id": "camp-create-winter-break-12-28-12-31-4th-6th-almond-elementary-school-los-altos-ca",
    "name": "Camp Create - Winter Break 12/28-12/31 4th-6th",
-   "op": 295,
+   "op": 296,
    "city": "los-altos",
    "season": 2026,
    "term": "winter-break",
@@ -10729,6 +10838,8 @@
     "week"
    ],
    "weeklyCents": 33000,
+   "fullDay": true,
+   "hours": "8 a.m.–5 p.m.",
    "aid": true
   },
   {
@@ -10802,7 +10913,7 @@
     "general"
    ],
    "venue": "Washington Community Swim Center",
-   "searchText": "840 W Washington Avenue",
+   "searchText": "255 S Pastoria Avenue",
    "ages": [
     6,
     10
@@ -12611,7 +12722,7 @@
   {
    "id": "chemistry-and-physics-jr-camp-vasona-lake-county-park-los-gatos-ca",
    "name": "Chemistry and Physics Jr. Camp",
-   "op": 296,
+   "op": 297,
    "city": "los-gatos",
    "season": 2026,
    "term": "summer",
@@ -12636,7 +12747,7 @@
   {
    "id": "chemistry-and-physics-vasona-lake-county-park-los-gatos-ca",
    "name": "Chemistry and Physics",
-   "op": 296,
+   "op": 297,
    "city": "los-gatos",
    "season": 2026,
    "term": "summer",
@@ -13757,7 +13868,7 @@
   {
    "id": "clay-creations-in-service-2-12-jane-l-stanford-jls-middle-school-palo-alto-ca",
    "name": "Clay Creations - In-Service 2/12",
-   "op": 295,
+   "op": 296,
    "city": "palo-alto",
    "season": 2027,
    "term": "in-service",
@@ -13777,12 +13888,14 @@
     8500,
     "day"
    ],
+   "fullDay": true,
+   "hours": "8 a.m.–5 p.m.",
    "aid": true
   },
   {
    "id": "clay-creations-in-service-3-19-amy-imai-elementary-mountain-view-ca",
    "name": "Clay Creations - In-Service 3/19",
-   "op": 295,
+   "op": 296,
    "city": "mountain-view",
    "season": 2027,
    "term": "in-service",
@@ -13802,6 +13915,8 @@
     8500,
     "day"
    ],
+   "fullDay": true,
+   "hours": "8 a.m.–5 p.m.",
    "aid": true
   },
   {
@@ -14788,7 +14903,7 @@
   {
    "id": "comic-book-desgin-in-service-3-15-3-16-jane-l-stanford-jls-middle-school-palo-alto-ca",
    "name": "Comic Book Design - In-Service 3/15-3/16",
-   "op": 295,
+   "op": 296,
    "city": "palo-alto",
    "season": 2027,
    "term": "in-service",
@@ -14807,12 +14922,14 @@
     17000,
     17000,
     "session"
-   ]
+   ],
+   "fullDay": true,
+   "hours": "8 a.m.–5 p.m."
   },
   {
    "id": "congressional-debate-and-speech-yg-national-speech-debate-academy-cupertino-ca-grades-4-5",
    "name": "Congressional Debate and Speech",
-   "op": 294,
+   "op": 295,
    "city": "cupertino",
    "season": 2027,
    "term": "summer",
@@ -14852,7 +14969,7 @@
   {
    "id": "congressional-debate-and-speech-yg-national-speech-debate-academy-cupertino-ca-grades-6-8",
    "name": "Congressional Debate and Speech",
-   "op": 294,
+   "op": 295,
    "city": "cupertino",
    "season": 2027,
    "term": "summer",
@@ -14892,7 +15009,7 @@
   {
    "id": "congressional-debate-yg-national-speech-debate-academy-cupertino-ca-grades-4-5",
    "name": "Congressional Debate",
-   "op": 294,
+   "op": 295,
    "city": "cupertino",
    "season": 2027,
    "term": "summer",
@@ -14932,7 +15049,7 @@
   {
    "id": "congressional-debate-yg-national-speech-debate-academy-cupertino-ca-grades-6-8",
    "name": "Congressional Debate",
-   "op": 294,
+   "op": 295,
    "city": "cupertino",
    "season": 2027,
    "term": "summer",
@@ -16198,7 +16315,7 @@
   {
    "id": "curiosity-camp-vasona-lake-county-park-los-gatos-ca",
    "name": "Curiosity Camp",
-   "op": 296,
+   "op": 297,
    "city": "los-gatos",
    "season": 2026,
    "term": "summer",
@@ -17055,7 +17172,7 @@
   {
    "id": "december-week-1-break-camp-reed-elementary-school-san-jose-ca",
    "name": "December Week 1 Break Camp",
-   "op": 295,
+   "op": 296,
    "city": "san-jose",
    "season": 2026,
    "term": "winter-break",
@@ -17079,12 +17196,14 @@
     24800,
     "session"
    ],
+   "fullDay": true,
+   "hours": "8 a.m.–5 p.m.",
    "aid": true
   },
   {
    "id": "december-week-2-break-camp-reed-elementary-school-san-jose-ca",
    "name": "December Week 2 Break Camp",
-   "op": 295,
+   "op": 296,
    "city": "san-jose",
    "season": 2026,
    "term": "winter-break",
@@ -17108,6 +17227,8 @@
     24800,
     "session"
    ],
+   "fullDay": true,
+   "hours": "8 a.m.–5 p.m.",
    "aid": true
   },
   {
@@ -17920,7 +18041,7 @@
   {
    "id": "discovery-camp-vasona-lake-county-park-los-gatos-ca",
    "name": "Discovery Camp",
-   "op": 296,
+   "op": 297,
    "city": "los-gatos",
    "season": 2026,
    "term": "summer",
@@ -18029,7 +18150,7 @@
   {
    "id": "diy-mid-year-break-2-16-2-19-1st-3rd-almond-elementary-school-los-altos-ca",
    "name": "DIY - Mid-Year Break 2/16-2/19 1st-3rd",
-   "op": 295,
+   "op": 296,
    "city": "los-altos",
    "season": 2027,
    "term": "winter-break",
@@ -18050,12 +18171,14 @@
     "week"
    ],
    "weeklyCents": 36000,
+   "fullDay": true,
+   "hours": "8 a.m.–5 p.m.",
    "aid": true
   },
   {
    "id": "diy-mid-year-break-2-16-2-19-4th-6th-almond-elementary-school-los-altos-ca",
    "name": "DIY - Mid-Year Break 2/16-2/19 4th-6th",
-   "op": 295,
+   "op": 296,
    "city": "los-altos",
    "season": 2027,
    "term": "winter-break",
@@ -18076,6 +18199,8 @@
     "week"
    ],
    "weeklyCents": 36000,
+   "fullDay": true,
+   "hours": "8 a.m.–5 p.m.",
    "aid": true
   },
   {
@@ -20260,7 +20385,7 @@
   {
    "id": "explorers-camp-vasona-lake-county-park-los-gatos-ca",
    "name": "Explorers Camp",
-   "op": 296,
+   "op": 297,
    "city": "los-gatos",
    "season": 2026,
    "term": "summer",
@@ -20306,7 +20431,7 @@
   {
    "id": "extemporaneous-speech-yg-national-speech-debate-academy-cupertino-ca-grades-8-12",
    "name": "Extemporaneous Speech",
-   "op": 294,
+   "op": 295,
    "city": "cupertino",
    "season": 2027,
    "term": "summer",
@@ -20750,7 +20875,7 @@
   {
    "id": "feathers-furs-and-scales-vasona-lake-county-park-los-gatos-ca",
    "name": "Feathers, Furs, and Scales",
-   "op": 296,
+   "op": 297,
    "city": "los-gatos",
    "season": 2026,
    "term": "summer",
@@ -20824,7 +20949,7 @@
   {
    "id": "february-break-camp-schallenberger-school-san-jose-ca",
    "name": "February Break Camp",
-   "op": 295,
+   "op": 296,
    "city": "san-jose",
    "season": 2027,
    "term": "winter-break",
@@ -20849,6 +20974,8 @@
     "week"
    ],
    "weeklyCents": 33100,
+   "fullDay": true,
+   "hours": "8 a.m.–5 p.m.",
    "aid": true
   },
   {
@@ -21068,7 +21195,7 @@
   {
    "id": "fishy-fun-vasona-lake-county-park-los-gatos-ca",
    "name": "Fishy Fun",
-   "op": 296,
+   "op": 297,
    "city": "los-gatos",
    "season": 2026,
    "term": "summer",
@@ -23535,7 +23662,7 @@
   {
    "id": "game-on-in-service-1-4-jane-l-stanford-jls-middle-school-palo-alto-ca",
    "name": "Game On - In-Service 1/4",
-   "op": 295,
+   "op": 296,
    "city": "palo-alto",
    "season": 2027,
    "term": "in-service",
@@ -23555,6 +23682,8 @@
     8500,
     "day"
    ],
+   "fullDay": true,
+   "hours": "8 a.m.–5 p.m.",
    "aid": true
   },
   {
@@ -23585,7 +23714,7 @@
   {
    "id": "game-on-spring-break-4-5-4-9-1st-3rd-almond-elementary-school-los-altos-ca",
    "name": "Game On - Spring Break 4/5-4/9 1st-3rd",
-   "op": 295,
+   "op": 296,
    "city": "los-altos",
    "season": 2027,
    "term": "spring-break",
@@ -23606,12 +23735,14 @@
     "week"
    ],
    "weeklyCents": 45000,
+   "fullDay": true,
+   "hours": "8 a.m.–5 p.m.",
    "aid": true
   },
   {
    "id": "game-on-spring-break-4-5-4-9-4th-6th-almond-elementary-school-los-altos-ca",
    "name": "Game On - Spring Break 4/5-4/9 4th-6th",
-   "op": 295,
+   "op": 296,
    "city": "los-altos",
    "season": 2027,
    "term": "spring-break",
@@ -23632,12 +23763,14 @@
     "week"
    ],
    "weeklyCents": 45000,
+   "fullDay": true,
+   "hours": "8 a.m.–5 p.m.",
    "aid": true
   },
   {
    "id": "game-on-winter-break-12-28-12-31-1st-3rd-stevens-creek-elementary-school-cupertino-ca",
    "name": "Game On - Winter Break 12/28-12/31 1st-3rd",
-   "op": 295,
+   "op": 296,
    "city": "cupertino",
    "season": 2026,
    "term": "winter-break",
@@ -23662,12 +23795,14 @@
     "week"
    ],
    "weeklyCents": 33000,
+   "fullDay": true,
+   "hours": "8 a.m.–5 p.m.",
    "aid": true
   },
   {
    "id": "game-on-winter-break-12-28-12-31-4th-6th-stevens-creek-elementary-school-cupertino-ca",
    "name": "Game On - Winter Break 12/28-12/31 4th-6th",
-   "op": 295,
+   "op": 296,
    "city": "cupertino",
    "season": 2026,
    "term": "winter-break",
@@ -23692,6 +23827,8 @@
     "week"
    ],
    "weeklyCents": 33000,
+   "fullDay": true,
+   "hours": "8 a.m.–5 p.m.",
    "aid": true
   },
   {
@@ -26389,7 +26526,7 @@
   {
    "id": "holiday-break-camp-east-valley-east-valley-family-ymca-san-jose-ca",
    "name": "Holiday Break Camp @ East Valley",
-   "op": 295,
+   "op": 296,
    "city": "san-jose",
    "season": 2027,
    "term": "winter-break",
@@ -26418,7 +26555,41 @@
     "week"
    ],
    "weeklyCents": 31200,
+   "fullDay": true,
+   "hours": "8 a.m.–5 p.m.",
    "aid": true
+  },
+  {
+   "id": "holiday-day-camps-x-arts-studio-san-jose-ca",
+   "name": "Holiday Day Camps",
+   "op": 294,
+   "city": "san-jose",
+   "season": 2026,
+   "term": "winter-break",
+   "topics": [
+    "arts"
+   ],
+   "venue": "X Arts Studio",
+   "searchText": "2050 Concourse Drive, Unit 66",
+   "sessions": [
+    [
+     "2026-12-21",
+     "2026-12-25"
+    ],
+    [
+     "2026-12-28",
+     "2027-01-01"
+    ]
+   ],
+   "price": [
+    65000,
+    65000,
+    "week"
+   ],
+   "weeklyCents": 65000,
+   "fullDay": true,
+   "extendedCare": true,
+   "hours": "9 a.m.–4 p.m."
   },
   {
    "id": "holiday-mini-camp-1-golden-state-shoot-360-almaden-san-jose-ca",
@@ -28217,7 +28388,7 @@
   {
    "id": "investigators-camp-vasona-lake-county-park-los-gatos-ca",
    "name": "Investigators Camp",
-   "op": 296,
+   "op": 297,
    "city": "los-gatos",
    "season": 2026,
    "term": "summer",
@@ -29249,6 +29420,38 @@
     "week"
    ],
    "weeklyCents": 32900
+  },
+  {
+   "id": "junior-development-tennis-camp-santa-clara-tennis-center-santa-clara-ca-mlk-2027",
+   "name": "Junior Development Tennis Camp",
+   "op": 149,
+   "city": "santa-clara",
+   "season": 2027,
+   "term": "in-service",
+   "topics": [
+    "sports"
+   ],
+   "venue": "Santa Clara Tennis Center",
+   "variant": "Mlk 2027",
+   "searchText": "2625 Hayward Dr",
+   "ages": [
+    7,
+    15
+   ],
+   "sessions": [
+    [
+     "2027-01-18",
+     "2027-01-18"
+    ]
+   ],
+   "price": [
+    6600,
+    7600,
+    "day"
+   ],
+   "halfDay": true,
+   "hours": "9 a.m.–noon",
+   "opens": "2026-10-27"
   },
   {
    "id": "junior-development-tennis-camp-sunnyvale-tennis-center-sunnyvale-ca",
@@ -32980,7 +33183,7 @@
   {
    "id": "lincoln-douglas-ld-debate-and-speech-yg-national-speech-debate-academy-cupertino-ca-grades-7-8",
    "name": "Lincoln Douglas (LD) Debate and Speech",
-   "op": 294,
+   "op": 295,
    "city": "cupertino",
    "season": 2027,
    "term": "summer",
@@ -33012,7 +33215,7 @@
   {
    "id": "lincoln-douglas-ld-debate-yg-national-speech-debate-academy-cupertino-ca-grades-7-8",
    "name": "Lincoln Douglas (LD) Debate",
-   "op": 294,
+   "op": 295,
    "city": "cupertino",
    "season": 2027,
    "term": "summer",
@@ -34170,6 +34373,38 @@
    "weeklyCents": 42000,
    "halfDay": true,
    "hours": "9 a.m.–noon"
+  },
+  {
+   "id": "little-tennis-little-rallyer-camp-santa-clara-tennis-center-santa-clara-ca-mlk-2027",
+   "name": "Little Tennis/Little Rallyer Camp",
+   "op": 149,
+   "city": "santa-clara",
+   "season": 2027,
+   "term": "in-service",
+   "topics": [
+    "sports"
+   ],
+   "venue": "Santa Clara Tennis Center",
+   "variant": "Mlk 2027",
+   "searchText": "2625 Hayward Dr",
+   "ages": [
+    4,
+    6
+   ],
+   "sessions": [
+    [
+     "2027-01-18",
+     "2027-01-18"
+    ]
+   ],
+   "price": [
+    6600,
+    7600,
+    "day"
+   ],
+   "halfDay": true,
+   "hours": "9–11 a.m.",
+   "opens": "2026-10-27"
   },
   {
    "id": "little-tennis-little-rallyer-camp-sunnyvale-tennis-center-sunnyvale-ca",
@@ -39001,7 +39236,7 @@
   {
    "id": "painting-in-service-4-30-jane-l-stanford-jls-middle-school-palo-alto-ca",
    "name": "Painting - In-Service 4/30",
-   "op": 295,
+   "op": 296,
    "city": "palo-alto",
    "season": 2027,
    "term": "in-service",
@@ -39021,6 +39256,8 @@
     8500,
     "day"
    ],
+   "fullDay": true,
+   "hours": "8 a.m.–5 p.m.",
    "aid": true
   },
   {
@@ -39639,6 +39876,38 @@
     "week"
    ],
    "weeklyCents": 28000
+  },
+  {
+   "id": "pickleball-camp-santa-clara-tennis-center-santa-clara-ca-mlk-2027",
+   "name": "Pickleball Camp",
+   "op": 149,
+   "city": "santa-clara",
+   "season": 2027,
+   "term": "in-service",
+   "topics": [
+    "sports"
+   ],
+   "venue": "Santa Clara Tennis Center",
+   "variant": "Mlk 2027",
+   "searchText": "2625 Hayward Dr",
+   "ages": [
+    7,
+    15
+   ],
+   "sessions": [
+    [
+     "2027-01-18",
+     "2027-01-18"
+    ]
+   ],
+   "price": [
+    6500,
+    7500,
+    "day"
+   ],
+   "halfDay": true,
+   "hours": "9 a.m.–noon",
+   "opens": "2026-10-27"
   },
   {
    "id": "pickleball-camp-sunnyvale-tennis-center-sunnyvale-ca",
@@ -40561,7 +40830,7 @@
   {
    "id": "predators-vs-prey-vasona-lake-county-park-los-gatos-ca",
    "name": "Predators vs. Prey",
-   "op": 296,
+   "op": 297,
    "city": "los-gatos",
    "season": 2026,
    "term": "summer",
@@ -40667,6 +40936,33 @@
      "2027-08-20"
     ]
    ]
+  },
+  {
+   "id": "president-s-day-break-chess-camp-bay-area-chess-office-san-jose-ca",
+   "name": "President's Day Break Chess Camp",
+   "op": 24,
+   "city": "san-jose",
+   "season": 2027,
+   "term": "winter-break",
+   "topics": [
+    "academic"
+   ],
+   "venue": "Bay Area Chess Office",
+   "searchText": "2050 Concourse Drive, #42",
+   "sessions": [
+    [
+     "2027-02-16",
+     "2027-02-19"
+    ]
+   ],
+   "price": [
+    33700,
+    33700,
+    "week"
+   ],
+   "weeklyCents": 33700,
+   "halfDay": true,
+   "hours": "9 a.m.–1 p.m."
   },
   {
    "id": "president-s-week-camp-usa-ninja-challenge-san-jose-ca",
@@ -41410,7 +41706,7 @@
   {
    "id": "public-forum-pf-debate-and-speech-yg-national-speech-debate-academy-cupertino-ca-grades-7-11",
    "name": "Public Forum (PF) Debate and Speech",
-   "op": 294,
+   "op": 295,
    "city": "cupertino",
    "season": 2027,
    "term": "summer",
@@ -41450,7 +41746,7 @@
   {
    "id": "public-forum-pf-debate-yg-national-speech-debate-academy-cupertino-ca-grades-7-11",
    "name": "Public Forum (PF) Debate",
-   "op": 294,
+   "op": 295,
    "city": "cupertino",
    "season": 2027,
    "term": "summer",
@@ -42397,7 +42693,7 @@
   {
    "id": "questers-camp-vasona-lake-county-park-los-gatos-ca",
    "name": "Questers Camp",
-   "op": 296,
+   "op": 297,
    "city": "los-gatos",
    "season": 2026,
    "term": "summer",
@@ -42523,7 +42819,7 @@
   {
    "id": "radical-reptiles-vasona-lake-county-park-los-gatos-ca",
    "name": "Radical Reptiles",
-   "op": 296,
+   "op": 297,
    "city": "los-gatos",
    "season": 2026,
    "term": "summer",
@@ -45275,7 +45571,7 @@
   {
    "id": "school-break-camp-trace-4-5-4-9-trace-elementary-school-san-jose-ca",
    "name": "School Break Camp @ Trace 4/5-4/9",
-   "op": 295,
+   "op": 296,
    "city": "san-jose",
    "season": 2027,
    "term": "spring-break",
@@ -45296,6 +45592,8 @@
     "week"
    ],
    "weeklyCents": 41300,
+   "fullDay": true,
+   "hours": "8 a.m.–5 p.m.",
    "aid": true
   },
   {
@@ -45560,7 +45858,7 @@
   {
    "id": "science-of-art-jr-vasona-lake-county-park-los-gatos-ca",
    "name": "Science of Art Jr.",
-   "op": 296,
+   "op": 297,
    "city": "los-gatos",
    "season": 2026,
    "term": "summer",
@@ -45586,7 +45884,7 @@
   {
    "id": "science-of-art-vasona-lake-county-park-los-gatos-ca",
    "name": "Science of Art",
-   "op": 296,
+   "op": 297,
    "city": "los-gatos",
    "season": 2026,
    "term": "summer",
@@ -45894,7 +46192,7 @@
   {
    "id": "sea-u-tiful-science-vasona-lake-county-park-los-gatos-ca",
    "name": "Sea-u-tiful Science",
-   "op": 296,
+   "op": 297,
    "city": "los-gatos",
    "season": 2026,
    "term": "summer",
@@ -48702,7 +49000,7 @@
   {
    "id": "something-s-fishy-vasona-lake-county-park-los-gatos-ca",
    "name": "Something's Fishy",
-   "op": 296,
+   "op": 297,
    "city": "los-gatos",
    "season": 2026,
    "term": "summer",
@@ -48987,7 +49285,7 @@
   {
    "id": "speech-and-persuasive-writing-yg-national-speech-debate-academy-cupertino-ca-grades-2-3",
    "name": "Speech and Persuasive Writing",
-   "op": 294,
+   "op": 295,
    "city": "cupertino",
    "season": 2027,
    "term": "summer",
@@ -49050,7 +49348,7 @@
   {
    "id": "speech-yg-national-speech-debate-academy-cupertino-ca-grades-4-5",
    "name": "Speech",
-   "op": 294,
+   "op": 295,
    "city": "cupertino",
    "season": 2027,
    "term": "summer",
@@ -49086,7 +49384,7 @@
   {
    "id": "speech-yg-national-speech-debate-academy-cupertino-ca-grades-6-8",
    "name": "Speech",
-   "op": 294,
+   "op": 295,
    "city": "cupertino",
    "season": 2027,
    "term": "summer",
@@ -49339,6 +49637,40 @@
    ],
    "weeklyCents": 7500,
    "deadline": "2027-01-07"
+  },
+  {
+   "id": "spring-break-camp-2027-vasona-lake-county-park-los-gatos-ca",
+   "name": "Call of the Wild Spring Break Camp (Planned)",
+   "op": 131,
+   "city": "los-gatos",
+   "season": 2027,
+   "term": "spring-break",
+   "topics": [
+    "nature",
+    "adventure",
+    "arts"
+   ],
+   "venue": "Vasona Lake County Park",
+   "searchText": "333 Blossom Hill Road",
+   "ages": [
+    5,
+    10
+   ],
+   "sessions": [
+    [
+     "2027-04-05",
+     "2027-04-09"
+    ]
+   ],
+   "price": [
+    64995,
+    64995,
+    "week"
+   ],
+   "weeklyCents": 64995,
+   "fullDay": true,
+   "hours": "8:30 a.m.–4:30 p.m.",
+   "aid": true
   },
   {
    "id": "spring-break-camp-gold-star-gymnastics-sunnyvale-ca",
@@ -55297,7 +55629,7 @@
   {
    "id": "the-art-of-grades-1-to-3-almond-elementary-school-los-altos-ca",
    "name": "The Art Of… (grades 1 to 3)",
-   "op": 295,
+   "op": 296,
    "city": "los-altos",
    "season": 2026,
    "term": "winter-break",
@@ -55327,7 +55659,7 @@
   {
    "id": "the-art-of-grades-4-to-6-almond-elementary-school-los-altos-ca",
    "name": "The Art Of… (grades 4 to 6)",
-   "op": 295,
+   "op": 296,
    "city": "los-altos",
    "season": 2026,
    "term": "winter-break",
@@ -55897,7 +56229,7 @@
   {
    "id": "tiny-artists-almond-elementary-school-los-altos-ca",
    "name": "Tiny Artists",
-   "op": 295,
+   "op": 296,
    "city": "los-altos",
    "season": 2026,
    "term": "winter-break",
@@ -55927,7 +56259,7 @@
   {
    "id": "tiny-builders-almond-elementary-school-los-altos-ca",
    "name": "Tiny Builders",
-   "op": 295,
+   "op": 296,
    "city": "los-altos",
    "season": 2026,
    "term": "winter-break",
@@ -55957,7 +56289,7 @@
   {
    "id": "tiny-gamers-stevens-creek-elementary-school-cupertino-ca",
    "name": "Tiny Gamers",
-   "op": 295,
+   "op": 296,
    "city": "cupertino",
    "season": 2026,
    "term": "winter-break",
@@ -56889,7 +57221,8 @@
     "week"
    ],
    "weeklyCents": 40800,
-   "fullDay": true
+   "fullDay": true,
+   "hours": "9 a.m.–3 p.m."
   },
   {
    "id": "valley-sports-basketball-winter-break-camp-half-day-fisher-middle-school-los-gatos-ca",
@@ -56923,7 +57256,8 @@
     "week"
    ],
    "weeklyCents": 32000,
-   "halfDay": true
+   "halfDay": true,
+   "hours": "9 a.m.–noon"
   },
   {
    "id": "valley-sports-multi-sport-camp-full-day-fisher-middle-school-los-gatos-ca",
@@ -56957,7 +57291,8 @@
     "week"
    ],
    "weeklyCents": 40800,
-   "fullDay": true
+   "fullDay": true,
+   "hours": "9 a.m.–3 p.m."
   },
   {
    "id": "valley-sports-multi-sport-camp-half-day-fisher-middle-school-los-gatos-ca",
@@ -56991,7 +57326,8 @@
     "week"
    ],
    "weeklyCents": 32000,
-   "halfDay": true
+   "halfDay": true,
+   "hours": "9 a.m.–noon"
   },
   {
    "id": "vaulting-camp-garrod-farms-saratoga-ca",
@@ -58466,7 +58802,7 @@
   {
    "id": "wacky-weather-vasona-lake-county-park-los-gatos-ca",
    "name": "Wacky Weather",
-   "op": 296,
+   "op": 297,
    "city": "los-gatos",
    "season": 2026,
    "term": "summer",
@@ -58670,7 +59006,7 @@
   {
    "id": "water-world-vasona-lake-county-park-los-gatos-ca",
    "name": "Water World",
-   "op": 296,
+   "op": 297,
    "city": "los-gatos",
    "season": 2026,
    "term": "summer",
@@ -59054,7 +59390,7 @@
   {
    "id": "wildlife-wonders-vasona-lake-county-park-los-gatos-ca",
    "name": "Wildlife Wonders",
-   "op": 296,
+   "op": 297,
    "city": "los-gatos",
    "season": 2026,
    "term": "summer",
@@ -62051,6 +62387,38 @@
     17
    ],
    "dateSummary": "Jun 15–25"
+  },
+  {
+   "id": "youth-improvement-tennis-camp-santa-clara-tennis-center-santa-clara-ca-mlk-2027",
+   "name": "Youth Improvement Tennis Camp",
+   "op": 149,
+   "city": "santa-clara",
+   "season": 2027,
+   "term": "in-service",
+   "topics": [
+    "sports"
+   ],
+   "venue": "Santa Clara Tennis Center",
+   "variant": "Mlk 2027",
+   "searchText": "2625 Hayward Dr",
+   "ages": [
+    7,
+    15
+   ],
+   "sessions": [
+    [
+     "2027-01-18",
+     "2027-01-18"
+    ]
+   ],
+   "price": [
+    6600,
+    7600,
+    "day"
+   ],
+   "halfDay": true,
+   "hours": "9 a.m.–noon",
+   "opens": "2026-10-27"
   },
   {
    "id": "youth-improvement-tennis-camp-sunnyvale-tennis-center-sunnyvale-ca",
