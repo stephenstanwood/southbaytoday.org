@@ -230,6 +230,10 @@ const EDITS = {
         "Polar Play Days returns to The Tech Interactive with hands-on, winter-themed STEM activities.",
       ],
       [
+        "Try hands-on, winter-themed STEM activities built around cold-weather science, with experiments you can touch and test yourself.",
+        "Explore cold-weather science through hands-on experiments and other winter-themed STEM activities.",
+      ],
+      [
         "Sketch a \"suspect\" from a key witness's description, then practice forensic drawing, codes, and fingerprinting as a Junior or Cadette Girl Scout.",
         "Sketch a \"suspect\" from a key witness's description. Then use codes and take fingerprints in this workshop for Junior and Cadette Girl Scouts.",
       ],
@@ -1837,6 +1841,13 @@ const EDITS = {
       [
         /^(The Almaden Branch offers one-on-one tech help by appointment\.(?: .*?\.)?) (?:Appointments are required|By appointment only)\.(?= |$)/g,
         "$1",
+      ],
+      [
+        "Bring your imagination to life with digital art. We will explore creative tools and techniques using the popular Sketchbook app. " +
+          "We will learn to use Sketchbook, a beginner drawing app for the iPad. This is a fun class for students to bring their imagination " +
+          "and ideas to life, all while learning to use good design principles. All materials needed will be provided.",
+        "Learn to draw on an iPad with Sketchbook, a drawing app for beginners. Explore digital drawing tools, techniques, and basic design " +
+          "principles as you turn your ideas into drawings. All materials are provided.",
       ],
       ["High School and Middle School students are welcome Free program.", "Middle and high school students are welcome. The program is free."],
       [
@@ -5191,6 +5202,10 @@ const EDITS = {
         "Use free AI tools to research customers, draft a sales pitch, and plan a seven-day test of customer demand. Bring a laptop and a business idea.",
       ],
       [
+        "Learn to use free AI tools to research customers and competitors, draft a sales pitch, and build a seven-day demand test; bring a laptop and your business idea.",
+        "Use free AI tools to research customers and competitors, draft a sales pitch, and plan a seven-day test of customer demand. Bring a laptop and your business idea.",
+      ],
+      [
         "Hear pianist Hélène Grimaud play Rachmaninoff followed by late sonatas by Beethoven and Schubert.",
         "Hear pianist Hélène Grimaud play pieces by Rachmaninoff, then late sonatas by Beethoven and Schubert.",
       ],
@@ -5498,6 +5513,10 @@ const EDITS = {
         "For children in 2nd grade and up. Space is first come, first served.",
       ],
       [
+        /(For children in \d+(?:st|nd|rd|th) grade and up\.) Space is first[- ]come, first[- ]served\./g,
+        "$1 Spots are available on a first-come, first-served basis.",
+      ],
+      [
         /^(Stanford women's lacrosse (?:closes its \d{4} home schedule against Virginia|hosts national runner-up North Carolina)\.) The start time was not given in the email\.$/g,
         "$1",
       ],
@@ -5528,6 +5547,10 @@ const EDITS = {
       [
         "Advance registration is strongly recommended, walk-ins are welcome as space permits, and each tour is limited to 20 participants.",
         "Advance registration is strongly recommended. Walk-ins are welcome as space permits. Each tour is limited to 20 participants.",
+      ],
+      [
+        "Guided, observation-based tour of the exhibition a small ocean swallowed, exploring how artists see water as a model of interconnectivity. Free with Museum admission.",
+        'Take a guided, observation-based tour of the exhibition "a small ocean swallowed" to explore how artists see water as a model of interconnectivity. The tour is included with museum admission.',
       ],
       [
         "live acoustic holiday music from 4-6 PM",
@@ -5597,6 +5620,10 @@ const EDITS = {
       [
         /Holiday gift market with (\d+\+) South Bay artisans, live creative process demos, and fresh inventory, set downtown on Castro Street\./g,
         "This holiday gift market brings $1 South Bay artisans, new items, and live demonstrations of how the work is made to downtown Castro Street.",
+      ],
+      [
+        /This holiday gift market brings (\d+\+) South Bay artisans, new items, and live demonstrations of how the work is made to downtown Castro Street\./g,
+        "This holiday gift market on downtown Castro Street features $1 South Bay artisans, new items to browse, and live craft demonstrations.",
       ],
       [
         /Two-day oil portrait workshop with Dustin Adamson, meeting Thursdays December (\d+) and (\d+), (\d{1,2}(?::\d{2})? [ap]\.m\.)[–-](\d{1,2}(?::\d{2})? [ap]\.m\.) The fee is/g,
@@ -5933,6 +5960,8 @@ const EDITS = {
       ["history, culture and artform of Mariachi music at SJSU's", "history, culture and art form of mariachi music at SJSU's"],
       ["Catch San Jose State's men's basketball team take on", "Watch San Jose State's men's basketball team take on"],
       ["Catch the San Jose State men's basketball team face Lincoln", "Watch San Jose State's men's basketball team face Lincoln"],
+      ["Catch San Jose State's women's basketball team face ", "Watch San Jose State's women's basketball team face "],
+      ["Catch San Jose State's women's team take on ", "Watch San Jose State's women's team take on "],
       [/\bat Provident Credit Union Event Center\b/g, "at the Provident Credit Union Event Center"],
       ["Hear a Candlelight concert at Hammer Theatre Center built around the title pairing of Queen and ABBA.", "Hear Queen and ABBA songs in a Candlelight concert at Hammer Theatre Center."],
       [
