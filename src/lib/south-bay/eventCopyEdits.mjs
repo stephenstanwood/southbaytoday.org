@@ -6828,6 +6828,16 @@ export function polishReviewedEventCopy(event) {
       );
     }
   }
+  if (next.source === "San Jose Public Library" && next.title === "STEM Sundays: Earth, Sun, & Moon"
+      && typeof next.description === "string") {
+    next.description = next.description
+      .replace("On this day, we will be exploring the Earth, Sun & Moon.", "In this session, explore Earth, the Sun, and the Moon.")
+      .replace(/Recommended for ages (\d+-\d+\+) and up\./, "Recommended for ages $1.")
+      .replace(
+        /In-person registration required\. Participants can register for the program (\d+) minutes prior to the start of the program at the information desk\./,
+        "In-person registration is required. Sign up at the information desk $1 minutes before the program.",
+      );
+  }
   // San José Public Library uses the same application and grade guidance across Reading Partners branches.
   // See the Evergreen and Village Square listings: 6a7b5896a821f90037ed21c8 and 6a7b589eb204780029922cbe.
   if (next.source === "San Jose Public Library" && next.title === "Reading Partners One-on-One Reading Tutoring"
