@@ -1813,6 +1813,12 @@ const EDITS = {
           `El curso ESL 502 comienza el ${startDate.toLowerCase()} y termina el ${endDate.toLowerCase()}. Las clases son los ${days.toLowerCase()} de ${startTime} a ${endTime} El instructor está por definir.`,
       ],
       ["After, we'll take what we've learned to create art of our own!", "Then we'll use what we've learned to make art of our own."],
+      // The full Almaden rewrite matches the list after these phrase edits.
+      [
+        "Using the library's pay-to-print system; Walking you through a Digital Skills Building Pathways lesson; And much more!",
+        "Using the library's pay-to-print system and working through a Digital Skills Building Pathways lesson, among other topics.",
+      ],
+      ["Using Discover & Go to reserve free or reduced tickets", "Using Discover & Go to reserve free or reduced-price tickets"],
       ...SJPL_TECH_APPOINTMENT_EDITS,
       [
         SJPL_ALMADEN_TECH_INTRO + " an appointment for assistance with: " +
@@ -2829,11 +2835,6 @@ const EDITS = {
         "*Desafortunadamente, no podemos ayudar con ninguna información personal/sensible (por ejemplo, número de seguro social, información bancaria, formularios de impuestos, etc.).",
         "No podemos ayudarle con información personal o sensible, como números de Seguro Social, datos bancarios o formularios de impuestos.",
       ],
-      [
-        "Using the library's pay-to-print system; Walking you through a Digital Skills Building Pathways lesson; And much more!",
-        "Using the library's pay-to-print system and working through a Digital Skills Building Pathways lesson, among other topics.",
-      ],
-      ["Using Discover & Go to reserve free or reduced tickets", "Using Discover & Go to reserve free or reduced-price tickets"],
       ["develop and increase English language and vocabulary skills. Participants will be practicing", "develop their English skills and build their vocabulary. Participants will practice"],
       [
         "¿Estás cansado de no poder hacer cosas tecnológicas por ti mismo? ¿Cansado de esperar a que los miembros de tu familia te ayuden o hagan las cosas por ti? ¡Ahora puedes aprender a hacer todo eso por ti mismo!",
