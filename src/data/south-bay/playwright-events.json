@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-05T22:42:30.253Z",
+    "generatedAt": "2026-12-06T02:51:14.943Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
-    "eventCount": 201,
+    "eventCount": 202,
     "sourceCount": 18,
     "sources": [
       "San Jose Jazz (5)",
@@ -12,7 +12,6 @@
       "Montalvo Arts Center (5)",
       "City Lights Theater (5)",
       "ICA San José (3)",
-      "Mountain Winery (1)",
       "Children's Discovery Museum (10)",
       "Guadalupe River Park Conservancy (14)",
       "Santana Row (8)",
@@ -20,9 +19,10 @@
       "Opera San José (7)",
       "TheatreWorks Silicon Valley (62)",
       "Levi's Stadium (1)",
-      "SAP Center (12)",
+      "SAP Center (13)",
       "The Tech Interactive (13)",
       "Books Inc (12)",
+      "Mountain Winery (1)",
       "Peninsula Open Space Trust (1)"
     ],
     "sourceHealth": [
@@ -149,13 +149,16 @@
       {
         "id": "mountain-winery",
         "label": "Mountain Winery",
-        "status": "ok",
+        "status": "error",
         "count": 1,
-        "liveCount": 1,
-        "error": null,
+        "liveCount": 0,
+        "error": "unexpected empty result after retry; previous snapshot still has 1 future event(s) from Mountain Winery",
         "sources": [
           "Mountain Winery"
-        ]
+        ],
+        "retainedCount": 1,
+        "carriedForward": true,
+        "carryForwardReason": "scraper errored; retained previous run's events"
       },
       {
         "id": "hammer-theatre",
@@ -256,8 +259,8 @@
         "id": "sap-center",
         "label": "SAP Center",
         "status": "ok",
-        "count": 12,
-        "liveCount": 12,
+        "count": 13,
+        "liveCount": 13,
         "error": null,
         "sources": [
           "SAP Center"
@@ -752,24 +755,6 @@
       "url": "https://www.icasanjose.org/upcoming-exhibitions/nimahgobirfamiliar/",
       "source": "ICA San José",
       "kidFriendly": false
-    },
-    {
-      "id": "864efa207e5c",
-      "title": "Puppies & Pinot: Santa Paws Edition with 11am-3pm",
-      "date": "2026-12-05",
-      "displayDate": "Sat, Dec 5",
-      "time": "11:00 AM",
-      "endTime": "3:00 PM",
-      "venue": "The Mountain Winery",
-      "address": "14831 Pierce Rd, Saratoga, CA 95070",
-      "city": "saratoga",
-      "category": "community",
-      "cost": "paid",
-      "description": "",
-      "attendanceNote": "Children ages 3 and up need a ticket. Children under 3 enter without one.",
-      "url": "https://www.axs.com/events/1683714/puppies-pinot-santa-paws-edition-tickets?skin=mountainwinery",
-      "source": "Mountain Winery",
-      "kidFriendly": true
     },
     {
       "id": "3b8344153fb5",
@@ -1289,7 +1274,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-06",
-        "checkedAt": "2026-12-05T22:41:22.257Z"
+        "checkedAt": "2026-12-06T02:50:01.471Z"
       }
     },
     {
@@ -1312,7 +1297,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-08",
-        "checkedAt": "2026-12-05T22:41:22.261Z"
+        "checkedAt": "2026-12-06T02:50:01.475Z"
       }
     },
     {
@@ -1335,7 +1320,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-15",
-        "checkedAt": "2026-12-05T22:41:22.261Z"
+        "checkedAt": "2026-12-06T02:50:01.475Z"
       }
     },
     {
@@ -1358,7 +1343,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-08",
-        "checkedAt": "2026-12-05T22:41:22.263Z"
+        "checkedAt": "2026-12-06T02:50:01.477Z"
       }
     },
     {
@@ -1381,7 +1366,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-05T22:41:22.265Z"
+        "checkedAt": "2026-12-06T02:50:01.481Z"
       }
     },
     {
@@ -1404,7 +1389,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-05T22:41:22.266Z"
+        "checkedAt": "2026-12-06T02:50:01.481Z"
       }
     },
     {
@@ -1427,7 +1412,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-13",
-        "checkedAt": "2026-12-05T22:41:22.266Z"
+        "checkedAt": "2026-12-06T02:50:01.481Z"
       }
     },
     {
@@ -1450,8 +1435,44 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-14",
-        "checkedAt": "2026-12-05T22:41:22.266Z"
+        "checkedAt": "2026-12-06T02:50:01.482Z"
       }
+    },
+    {
+      "id": "25900bc66117",
+      "title": "City Council Swearing-In Ceremony",
+      "date": "2026-12-10",
+      "displayDate": "Thu, Dec 10",
+      "time": "07:00 PM",
+      "endTime": null,
+      "venue": "Cupertino Community Hall",
+      "address": "Cupertino Community Hall, 10350 Torre Avenue, 95014, View Map",
+      "city": "cupertino",
+      "category": "community",
+      "cost": null,
+      "description": "The City of Cupertino cordially invites you to the City Council Swearing-In Ceremony. Join us as we say farewell to outgoing councilmembers and welcome incoming councilmembers. The event will also include the election of the Mayor and Vice Mayor. Light food and refreshments will be served. Event Details: Date: Thursday, December 10, 2026 Time: Doors open at 6:30 p.m., event start at 7 p.m. Location: Cupertino Community Hall, 10350 Torre Avenue How to Participate: Register to attend virtually: Zoom Webinar Registration Watch the livestream: City of Cupertino YouTube Channel",
+      "url": "https://www.cupertino.gov/Events-directory/City-Council-Swearing-In-Ceremony",
+      "source": "City of Cupertino",
+      "kidFriendly": false
+    },
+    {
+      "id": "a2b447b7251a",
+      "title": "Signing Santa",
+      "date": "2026-12-12",
+      "displayDate": "Sat, Dec 12",
+      "time": "10:00 AM",
+      "endTime": "12:00 PM",
+      "venue": "Quinlan Community Center",
+      "address": "Quinlan Community Center, 10185 North Stelling Road, 95014, View Map",
+      "city": "cupertino",
+      "registration": "required",
+      "category": "family",
+      "cost": "low",
+      "costNote": "Resident Rate: $5 Non-Resident Rate: $6 Pre-registration is required and all attending children and adults must be registered.",
+      "description": "Deaf and hard of hearing children, along with their families, are invited to spend time with a Santa who understands sign language! Santa only communicates using sign language but an interpreter will be on-site to help translate for friends and family. Register Registration opens in late July. For more information, please visit the Signing Santa event page.",
+      "url": "https://www.cupertino.gov/Parks-Recreation/Events/Signing-Santa/Signing-Santa-Event",
+      "source": "City of Cupertino",
+      "kidFriendly": true
     },
     {
       "id": "d2e3788b718d",
@@ -1535,42 +1556,6 @@
       "cost": "free",
       "description": "Drop by the Environmental Education Center (EEC) at McClellan Ranch Preserve every Saturday from 11 a.m. to 3 p.m. for family fun and discovery. Meet the City's animal ambassadors, explore local wildlife, engage with preserve staff and park rangers, and enjoy hands-on activities that bring nature to life.",
       "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Environmental-Education-Center-Open-House",
-      "source": "City of Cupertino",
-      "kidFriendly": true
-    },
-    {
-      "id": "25900bc66117",
-      "title": "City Council Swearing-In Ceremony",
-      "date": "2026-12-10",
-      "displayDate": "Thu, Dec 10",
-      "time": "07:00 PM",
-      "endTime": null,
-      "venue": "Cupertino Community Hall",
-      "address": "Cupertino Community Hall, 10350 Torre Avenue, 95014, View Map",
-      "city": "cupertino",
-      "category": "community",
-      "cost": null,
-      "description": "The City of Cupertino cordially invites you to the City Council Swearing-In Ceremony. Join us as we say farewell to outgoing councilmembers and welcome incoming councilmembers. The event will also include the election of the Mayor and Vice Mayor. Light food and refreshments will be served. Event Details: Date: Thursday, December 10, 2026 Time: Doors open at 6:30 p.m., event start at 7 p.m. Location: Cupertino Community Hall, 10350 Torre Avenue How to Participate: Register to attend virtually: Zoom Webinar Registration Watch the livestream: City of Cupertino YouTube Channel",
-      "url": "https://www.cupertino.gov/Events-directory/City-Council-Swearing-In-Ceremony",
-      "source": "City of Cupertino",
-      "kidFriendly": false
-    },
-    {
-      "id": "a2b447b7251a",
-      "title": "Signing Santa",
-      "date": "2026-12-12",
-      "displayDate": "Sat, Dec 12",
-      "time": "10:00 AM",
-      "endTime": "12:00 PM",
-      "venue": "Quinlan Community Center",
-      "address": "Quinlan Community Center, 10185 North Stelling Road, 95014, View Map",
-      "city": "cupertino",
-      "registration": "required",
-      "category": "family",
-      "cost": "low",
-      "costNote": "Resident Rate: $5 Non-Resident Rate: $6 Pre-registration is required and all attending children and adults must be registered.",
-      "description": "Deaf and hard of hearing children, along with their families, are invited to spend time with a Santa who understands sign language! Santa only communicates using sign language but an interpreter will be on-site to help translate for friends and family. Register Registration opens in late July. For more information, please visit the Signing Santa event page.",
-      "url": "https://www.cupertino.gov/Parks-Recreation/Events/Signing-Santa/Signing-Santa-Event",
       "source": "City of Cupertino",
       "kidFriendly": true
     },
@@ -2087,7 +2072,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
       "url": "https://www.operasj.org/event/doctor-atomic",
       "source": "Opera San José",
       "kidFriendly": false
@@ -2104,7 +2089,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
       "url": "https://www.operasj.org/event/doctor-atomic-6",
       "source": "Opera San José",
       "kidFriendly": false
@@ -2121,7 +2106,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
       "url": "https://www.operasj.org/event/doctor-atomic-2",
       "source": "Opera San José",
       "kidFriendly": false
@@ -3266,30 +3251,6 @@
       "kidFriendly": false
     },
     {
-      "id": "8a2708ecf1e2",
-      "title": "San Jose Sea Lions vs. Minnesota Frost",
-      "date": "2026-12-05",
-      "displayDate": "Sat, Dec 5",
-      "time": "4:00 PM",
-      "endTime": null,
-      "venue": "SAP Center",
-      "address": "525 W Santa Clara St, San Jose, CA 95113",
-      "city": "san-jose",
-      "category": "sports",
-      "cost": "paid",
-      "description": "",
-      "url": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost",
-      "source": "SAP Center",
-      "kidFriendly": false,
-      "occurrenceEvidence": {
-        "kind": "first-party-occurrence-page",
-        "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost",
-        "date": "2026-12-05",
-        "time": "4:00 PM",
-        "checkedAt": "2026-12-05T22:41:42.507Z"
-      }
-    },
-    {
       "id": "99cb1c9690ad",
       "title": "Rush",
       "date": "2026-12-06",
@@ -3327,7 +3288,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-26",
         "date": "2026-12-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-05T22:41:42.508Z"
+        "checkedAt": "2026-12-06T02:50:24.403Z"
       }
     },
     {
@@ -3351,7 +3312,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-1",
         "date": "2026-12-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-05T22:41:42.508Z"
+        "checkedAt": "2026-12-06T02:50:24.403Z"
       }
     },
     {
@@ -3375,7 +3336,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-27",
         "date": "2026-12-11",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-05T22:41:42.508Z"
+        "checkedAt": "2026-12-06T02:50:24.403Z"
       }
     },
     {
@@ -3399,7 +3360,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-28",
         "date": "2026-12-14",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-05T22:41:42.510Z"
+        "checkedAt": "2026-12-06T02:50:24.406Z"
       }
     },
     {
@@ -3423,7 +3384,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/wang-leehom",
         "date": "2026-12-19",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-05T22:41:42.510Z"
+        "checkedAt": "2026-12-06T02:50:24.406Z"
       }
     },
     {
@@ -3447,7 +3408,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-29",
         "date": "2026-12-26",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-05T22:41:42.510Z"
+        "checkedAt": "2026-12-06T02:50:24.406Z"
       }
     },
     {
@@ -3471,7 +3432,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
         "date": "2026-12-27",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-05T22:41:42.510Z"
+        "checkedAt": "2026-12-06T02:50:24.406Z"
       }
     },
     {
@@ -3495,7 +3456,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-05T22:41:42.511Z"
+        "checkedAt": "2026-12-06T02:50:24.406Z"
       }
     },
     {
@@ -3519,7 +3480,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-05T22:41:42.511Z"
+        "checkedAt": "2026-12-06T02:50:24.406Z"
       }
     },
     {
@@ -3543,8 +3504,49 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-05T22:41:42.511Z"
+        "checkedAt": "2026-12-06T02:50:24.406Z"
       }
+    },
+    {
+      "id": "40ddbb3e4515",
+      "title": "Sharks vs Devils",
+      "date": "2027-01-04",
+      "displayDate": "Mon, Jan 4",
+      "time": "7:00 PM",
+      "endTime": null,
+      "venue": "SAP Center",
+      "address": "525 W Santa Clara St, San Jose, CA 95113",
+      "city": "san-jose",
+      "category": "sports",
+      "cost": "paid",
+      "description": "",
+      "url": "https://www.sapcenter.com/events/detail/sharks-vs-kings-32",
+      "source": "SAP Center",
+      "kidFriendly": false,
+      "occurrenceEvidence": {
+        "kind": "first-party-occurrence-page",
+        "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-32",
+        "date": "2027-01-04",
+        "time": "7:00 PM",
+        "checkedAt": "2026-12-06T02:50:24.406Z"
+      }
+    },
+    {
+      "id": "8a2708ecf1e2",
+      "title": "San Jose Sea Lions vs. Minnesota Frost",
+      "date": "2026-12-05",
+      "displayDate": "Sat, Dec 5",
+      "time": "4:00 PM",
+      "endTime": null,
+      "venue": "SAP Center",
+      "address": "525 W Santa Clara St, San Jose, CA 95113",
+      "city": "san-jose",
+      "category": "sports",
+      "cost": "paid",
+      "description": "",
+      "url": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost",
+      "source": "SAP Center",
+      "kidFriendly": false
     },
     {
       "id": "a74177bcaf5f",
@@ -4060,6 +4062,24 @@
       "url": "https://www.booksinc.com/pages/events",
       "source": "Books Inc",
       "kidFriendly": false
+    },
+    {
+      "id": "864efa207e5c",
+      "title": "Puppies & Pinot: Santa Paws Edition with 11am-3pm",
+      "date": "2026-12-05",
+      "displayDate": "Sat, Dec 5",
+      "time": "11:00 AM",
+      "endTime": "3:00 PM",
+      "venue": "The Mountain Winery",
+      "address": "14831 Pierce Rd, Saratoga, CA 95070",
+      "city": "saratoga",
+      "category": "community",
+      "cost": "paid",
+      "description": "",
+      "attendanceNote": "Children ages 3 and up need a ticket. Children under 3 enter without one.",
+      "url": "https://www.axs.com/events/1683714/puppies-pinot-santa-paws-edition-tickets?skin=mountainwinery",
+      "source": "Mountain Winery",
+      "kidFriendly": true
     },
     {
       "id": "d0efe24ec54e",
