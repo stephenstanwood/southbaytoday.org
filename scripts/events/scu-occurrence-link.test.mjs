@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { capUpcomingEventSources, fetchScuEvents, isStudentOnlyEvent } from "../generate-events.mjs";
+import { capUpcomingEventSources, fetchScuEvents, isStudentOnlyEvent, polishDescription } from "../generate-events.mjs";
 import { isEventPublishable } from "../../src/lib/south-bay/eventOccurrence.mjs";
 import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFacts.mjs";
 import { resolveEventBlurbs } from "../../src/lib/south-bay/eventBlurbs.mjs";
@@ -128,6 +128,23 @@ test("the Mass link repair requires the exact date, clock, title, venue and sour
     const event = { ...occurrence, registration, attendanceNote: "Current organizer access conditions." };
     assert.deepEqual(applyVerifiedEventFacts(event), { ...event, url: occurrenceUrl });
   }
+});
+
+test("the online SCU library workshop keeps the LibKey spelling and its dated Zoom signup", () => {
+  const raw = {
+    date: "2027-01-07",
+    url: "https://events.scu.edu/library/event/534895-find-it-scu-libraries",
+    description: "Learn how LibKey can connect you to articles more quickly.",
+    virtual: true,
+  };
+  const event = applyVerifiedEventFacts({ ...raw, description: polishDescription(raw.description) });
+  assert.equal(event.description, raw.description);
+  assert.equal(event.url, "https://scu.zoom.us/meeting/register/ddBSK6I_Rr-RtMclOYYVOQ");
+  assert.equal(event.registration, "required");
+  assert.equal(event.attendanceNote, "Register on Zoom to receive the meeting link.");
+  assert.equal(applyVerifiedEventFacts({ ...raw, registration: "closed" }).registration, "closed");
+  const otherDate = { ...raw, date: "2027-01-14" };
+  assert.deepEqual(applyVerifiedEventFacts(otherDate), otherDate);
 });
 
 test("SCU keeps explicit RSS finish times for the matching timed occurrences", async (t) => {

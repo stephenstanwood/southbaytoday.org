@@ -212,6 +212,7 @@ test("the museum's calendar card uses the same Menorahs & Miracles identity as t
   assert.equal(corrected.venue, "Children's Discovery Museum of San Jose");
   assert.equal(corrected.url, "https://www.cdm.org/event/menorahs-miracles/");
   assert.match(corrected.description, /Yavneh Day School choir at 11 AM/);
+  assert.equal(applyVerifiedEventFacts({ ...corrected, audienceAge: "kids" }).audienceAge, "all");
   assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
   const otherCalendarEvent = { ...calendar, title: "Another program" };
   assert.equal(applyVerifiedEventFacts(otherCalendarEvent), otherCalendarEvent);

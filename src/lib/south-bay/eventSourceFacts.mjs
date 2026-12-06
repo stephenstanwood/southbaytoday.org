@@ -2551,6 +2551,18 @@ const CORRECTIONS = [
       return facts;
     },
   },
+  // The university's RSS body links the Zoom signup form as the way to attend.
+  // https://events.scu.edu/live/rss/events (event 534895)
+  {
+    date: "2027-01-07",
+    url: "https://events.scu.edu/library/event/534895-find-it-scu-libraries",
+    aliasUrls: ["https://events.scu.edu/event/534895-find-it-scu-libraries"],
+    facts: {
+      url: "https://scu.zoom.us/meeting/register/ddBSK6I_Rr-RtMclOYYVOQ",
+      registration: REGISTRATION_REQUIRED,
+    },
+    appendAttendanceNote: "Register on Zoom to receive the meeting link.",
+  },
   // SCU's dated calendar has a typo in the name of the annual reenactment.
   // https://news.scu.edu/faith-and-fiesta-2/
   {
@@ -7334,6 +7346,9 @@ const CORRECTIONS = [
     facts: {
       id: "823629d06776", title: "Menorahs & Miracles",
       time: "10:00 AM", endTime: "3:30 PM", cost: "paid", kidFriendly: true,
+      // Co-organizer Jewish Silicon Valley welcomes all museum visitors.
+      // https://www.jvalley.org/organizer/jewish-silicon-valley/
+      audienceAge: "all",
       venue: "Children's Discovery Museum of San Jose",
       address: "180 Woz Way, San Jose, CA 95110",
       url: "https://www.cdm.org/event/menorahs-miracles/",
