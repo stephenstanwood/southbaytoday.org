@@ -234,6 +234,14 @@ export function polishCivicTopic(text, options) {
       "Consumer and Environmental Protection Agency ($253,405 for FY 2027-28) or another provider. A third was to give " +
       "notice of non-renewal and work with the county on a revised scope before signing.";
   }
+  if (options?.cityId === "santa-clara" && typeof copy === "string") {
+    copy = copy.replace("at 400 Saratoga Avenue, which also involves reconfiguring the existing",
+      "at 400 Saratoga Avenue. The project also involves reconfiguring the existing")
+      .replace(/a not-to-exceed (\$[\d,.]+ million) authorization for IT purchases\b/,
+        "authorization for up to $1 in IT purchases")
+      .replace("not-to-exceed cap across three Levi's Stadium inspection and materials-testing agreements",
+        "cap across three Levi's Stadium inspection and materials-testing agreements");
+  }
   // The April 21 staff report names the curb, gutter and sidewalk project
   // whose abbreviated title came through the November 17 agenda extract.
   // https://meetings.municode.com/adaHtmlDocument/index?cc=LOSGATOS&ip=True&me=3423e578564544c4b346a056e5fd6d16

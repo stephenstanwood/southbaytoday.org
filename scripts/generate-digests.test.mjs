@@ -536,6 +536,29 @@ test("refreshed Campbell digest keeps the reviewed transcript and fence wording"
   assert.equal(polishCivicTopic(reviewedTopic), reviewedTopic);
 });
 
+test("Santa Clara's digest keeps its reviewed project and spending cap wording", () => {
+  const options = { cityId: "santa-clara" };
+  const examples = [
+    [
+      "Public hearing on a 316-unit apartment building at 400 Saratoga Avenue, which also involves reconfiguring the existing nine-hole golf course.",
+      "Public hearing on a 316-unit apartment building at 400 Saratoga Avenue. The project also involves reconfiguring the existing nine-hole golf course.",
+    ],
+    [
+      "Consent calendar items include a not-to-exceed $12 million authorization for IT purchases and a $3.5 million not-to-exceed cap across three Levi's Stadium inspection and materials-testing agreements.",
+      "Consent calendar items include authorization for up to $12 million in IT purchases and a $3.5 million cap across three Levi's Stadium inspection and materials-testing agreements.",
+    ],
+    [
+      "Consent calendar items include a not-to-exceed $12.5 million authorization for IT purchases.",
+      "Consent calendar items include authorization for up to $12.5 million in IT purchases.",
+    ],
+  ];
+  for (const [before, after] of examples) {
+    assert.equal(polishCivicTopic(before, options), after);
+    assert.equal(polishCivicTopic(after, options), after);
+    assert.equal(polishCivicTopic(before, { cityId: "another-city" }), before);
+  }
+});
+
 test("refreshed council summaries keep their reviewed agenda wording", () => {
   const examples = [
     [

@@ -406,6 +406,10 @@ const EDITS = {
     ],
     description: [
       [
+        "Some of the activities will be done in groups at Alviso branch while others may be kits you can work on at the library or take home!",
+        "Some activities take place in groups at the Alviso Branch Library. Others may be offered as kits to use at the library or take home.",
+      ],
+      [
         "After the program, we we invite you to stay and play.",
         "After the program, we invite you to stay and play.",
       ],
@@ -3866,6 +3870,10 @@ const EDITS = {
     ],
     description: [
       [
+        "presented by Santa Clara County Office of Education and The Reading Program of Santa Clara County Library District.",
+        "presented by the Santa Clara County Office of Education and The Reading Program of the Santa Clara County Library District.",
+      ],
+      [
         "We will be reading seasonal books, and maybe even sing a couple of songs!",
         "We will read seasonal books and may sing a couple of songs.",
       ],
@@ -6743,6 +6751,12 @@ export function isTitleOnlyDescription(title, description) {
 export function polishReviewedEventCopy(event) {
   const next = { ...event };
   if (isTitleOnlyDescription(next.title, next.description)) next.description = "";
+  const worshipTitlePrefix = "University Public Worship: ";
+  if (next.source === "Stanford Events" && typeof next.title === "string"
+      && next.title.startsWith(worshipTitlePrefix)
+      && isTitleOnlyDescription(next.title.slice(worshipTitlePrefix.length), next.description)) {
+    next.description = "";
+  }
   const fields = EDITS[event.source];
   if (!fields) return next;
   for (const [field, edits] of Object.entries(fields)) {

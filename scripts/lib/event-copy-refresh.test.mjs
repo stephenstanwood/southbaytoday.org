@@ -362,6 +362,8 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-05-basketball-and-homework.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-05-evening-refresh.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-05-santa-storytime.json", import.meta.url))));
+const libraryAndWorshipFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-06-library-and-worship.json", import.meta.url)));
+audits.push(libraryAndWorshipFixture);
 const cardinalAndLightsFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-04-cardinal-and-fantasy-of-lights.json", import.meta.url)));
 
 test("interview coaching keeps the verified signup and document deadlines distinct", () => {
@@ -414,6 +416,18 @@ test("Faux Paws storytime copy keeps revised times and supply conditions", () =>
   assert.deepEqual(polishReviewedEventCopy(source), { ...source, description: laterTimes(row.reviewed) });
   const otherPublisher = { ...source, source: "Different publisher" };
   assert.deepEqual(polishReviewedEventCopy(otherPublisher), otherPublisher);
+});
+
+test("Stanford worship descriptions retain details beyond the title", () => {
+  const { events, refreshed, source } = libraryAndWorshipFixture.cases.find(row => row.source === "Stanford Events");
+  const original = { ...events[0], source, description: refreshed };
+  for (const event of [
+    { ...original, description: refreshed + " A reception follows the service." },
+    { ...original, source: "Different publisher" },
+    { ...original, title: "University Public Worship: Sunday Service" },
+  ]) {
+    assert.deepEqual(polishReviewedEventCopy(event), event);
+  }
 });
 
 test("Montalvo removes the concert shorthand only when it is the whole description", () => {
@@ -1086,7 +1100,7 @@ test("November 12 post-refresh copy repairs retain updated facts and publisher s
       url: "https://example.org/updated",
     };
     const next = polishReviewedEventCopy(original);
-    assert.deepEqual(next, { ...original, [row.field]: revise(row.reviewed) + suffix });
+    assert.deepEqual(next, { ...original, [row.field]: revise(latestReviewedCopy(row)) + suffix });
     assert.deepEqual(numbers(next[row.field]), numbers(original[row.field]));
     assert.deepEqual(identifiers(next[row.field]), identifiers(original[row.field]));
     assert.deepEqual(polishReviewedEventCopy(next), next);
