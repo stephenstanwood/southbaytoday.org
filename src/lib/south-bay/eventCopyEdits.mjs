@@ -821,6 +821,12 @@ const EDITS = {
         "Tickets are required for photos. Seating is first come, first served.",
       ],
       [
+        "Tickets are required for photo ops. Seating for Storytime is available on a first-come, first-served basis. " +
+          "A limited number of tickets will be distributed at the Information Desk when the library opens",
+        "Tickets are required for photos. Seating is first come, first served. The library starts handing out " +
+          "a limited number of tickets at the information desk when the branch opens",
+      ],
+      [
         /^Special story time for children with Santa in the picture book area of the library\. Join us for stories, songs, and craft\. Photo opportunity afterward\. This program is geared for children of all ages and their parents\/caregivers!/g,
         "Join Santa for stories, songs, and a craft in the library's picture book area. Stay afterward for a photo. Children of all ages and their parents or caregivers are welcome.",
       ],
@@ -3186,6 +3192,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Hear Santa lead a holiday storytime with Mrs. Claus, then stay for photos with them, with kids of all ages and caregivers welcome.",
+        "Hear Santa lead a holiday storytime with Mrs. Claus, then stay for photos with them. Children of all ages and their caregivers are welcome.",
+      ],
       [
         "Make a bookworms and caterpillars craft at the weekly Wednesday art session, with all supplies provided and no registration needed.",
         "Make a craft featuring bookworms and caterpillars at the weekly Wednesday art session. All supplies are provided, and no registration is needed.",
