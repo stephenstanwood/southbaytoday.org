@@ -6514,6 +6514,10 @@ const EDITS = {
         "Browse the David Rumsey Map Center's decennial exhibit reflecting on ten years of its collections.",
         "See highlights from the David Rumsey Map Center's collections in a tenth-anniversary exhibit.",
       ],
+      [
+        "Play Timescape: Charles Dickens' Dilemma, a game-night session at Hohbach Hall on the Stanford campus.",
+        "Play Timescape: Charles Dickens' Dilemma at a Stanford game night in Hohbach Hall.",
+      ],
     ],
   },
   "NHL": {
