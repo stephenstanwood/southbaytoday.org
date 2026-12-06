@@ -102,8 +102,9 @@ export function parseChristmasCrecheVisit(html, today) {
     occurrences.push({
       date, time, endTime,
       venue: venue[1], address: `${venue[2]}, Palo Alto, CA`,
-      description: [
-        "See nativity scenes from around the world.",
+      description: "See nativity scenes from around the world, with live marionette shows and evening performances.",
+      // Keep the actual schedule visible when an event page leads with a blurb.
+      attendanceNote: [
         `All-ages marionette shows at ${showList}.`,
         programs.get(date),
         freeParking ? "Free admission and parking." : "Free admission.",
