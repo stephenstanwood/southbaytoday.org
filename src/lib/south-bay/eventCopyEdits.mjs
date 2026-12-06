@@ -122,6 +122,12 @@ const SJPL_BRANCH_BUDDY_TASKS = [
 ].join(" ");
 const SJPL_BRANCH_BUDDY_TASK_COPY = "Volunteers will clean book covers with disinfecting wipes, dust shelves, and organize library materials. They will also use disinfecting wipes on computer mice and mouse pads, clear dust and debris with compressed air, and check books for damage such as torn pages or pen marks.";
 
+const SJPL_KING_FINES_TASKS = "Volunteers will be responsible for: Bookshelves – Dust shelves and organize library materials. " +
+  "Deep cleaning computers – Use disinfecting wipes to disinfect computer mice and mouse pads and compressed air to remove any dust particles or debris. " +
+  "Material inspection – Check books for torn pages, pen marks, etc. Book cover cleaning – Use disinfecting wipes to reinvigorate dingy books; " +
+  "Other special projects as needed.";
+const SJPL_KING_FINES_TASK_COPY = SJPL_BRANCH_BUDDY_TASK_COPY + " Volunteers may also help with special projects as needed.";
+
 const SCCLD_BOOK_BUGS_DECEMBER_INTRO = "Are you a second or third grader? Do you like to read books and talk about them with other kids? Then The Book Bugs Club is for you! Our December book selection is The Storm by Cynthia Rylant. At our book club meeting, we will discuss the book and enjoy a fun craft or activity.";
 const SCCLD_BOOK_BUGS_DECEMBER_COPY = `${SCCLD_BOOK_BUGS_DECEMBER_INTRO} Please pick up a copy of the book at the Children's Desk at Los Altos Library or at Woodland Library to check out. Please read the book at home before our meeting. Space is limited. This event will take place in the Los Altos Library Orchard Room.`;
 const SCCLD_BOOK_BUGS_DECEMBER_ATTENDANCE = "Check out a copy at the Los Altos Library Children's Desk or at Woodland Library. Please read the book at home before the meeting. Space is limited. We'll meet in the Los Altos Library Orchard Room.";
@@ -802,6 +808,17 @@ const EDITS = {
       [
         /Details and Requirements: Must be able to commit to the (\d+)-minute session; Anyone under the age of (\d+) must volunteer alongside a parent\/guardian; No experience or special skills necessary; The library will provide supplies\./g,
         "Volunteers must be able to commit to the $1-minute session. Anyone under $2 must volunteer with a parent or guardian. No experience or special skills are required. The library provides supplies.",
+      ],
+      [
+        "Join us as we celebrate the holiday season with a visit from Santa and Mrs. Claus. " +
+          "Santa will lead our Storytime and then will be present for photo ops afterwards. " +
+          "This program is geared for children of all ages and their parents/caregivers!",
+        "Celebrate the holidays with Santa and Mrs. Claus. Santa will lead storytime and stay afterward for photos. " +
+          "The program is for children of all ages and their parents or caregivers.",
+      ],
+      [
+        /Tickets are required for photo ops\. Seating is first[- ]come, first[- ]served\./g,
+        "Tickets are required for photos. Seating is first come, first served.",
       ],
       [
         /^Special story time for children with Santa in the picture book area of the library\. Join us for stories, songs, and craft\. Photo opportunity afterward\. This program is geared for children of all ages and their parents\/caregivers!/g,
@@ -1786,6 +1803,15 @@ const EDITS = {
         "The Almaden Branch offers one-on-one tech help by appointment. " + SJPL_ALMADEN_TECH_COPY,
       ],
       [
+        SJPL_ALMADEN_TECH_INTRO + " an appointment for assistance with: " +
+          SJPL_ALMADEN_TECH_LIST_VARIANT.replace("Accessing and searching Consumer Reports; ", "") + " Appointments are required.",
+        "The Almaden Branch offers one-on-one tech help by appointment. " +
+          SJPL_ALMADEN_TECH_COPY.replace(
+            "reading the New York Times and the San Jose Mercury News online, or accessing and searching Consumer Reports.",
+            "or reading either the New York Times or the San Jose Mercury News online.",
+          ),
+      ],
+      [
         /^(The Almaden Branch offers one-on-one tech help by appointment\.(?: .*?\.)?) (?:Appointments are required|By appointment only)\.(?= |$)/g,
         "$1",
       ],
@@ -2245,6 +2271,10 @@ const EDITS = {
         "Volunteers must commit to the full $1-minute session. Anyone under $2 must volunteer with a parent or guardian. No experience or special skills are needed. The library provides supplies.",
       ],
       [
+        /Other special projects as needed\. Details and Requirements: Must be able to commit to the full session; Anyone under the age of (\d+) must volunteer alongside a parent\/guardian; No experience or special skills necessary\./g,
+        "Other special projects as needed. Volunteers must commit to the full session. Anyone under $1 must volunteer with a parent or guardian. No experience or special skills are needed.",
+      ],
+      [
         /Details and Requirements: Must be able to commit to the full session; (?=Anyone under \d+ must volunteer with a parent or guardian\.)/g,
         "Volunteers must commit to the full session. ",
       ],
@@ -2264,6 +2294,12 @@ const EDITS = {
         `Every now and then, libraries need a little extra love from the communities they serve. You can volunteer away your library fines at a rate of $20 per hour while helping the library maintain a clean and welcoming environment. ${SJPL_BRANCH_BUDDY_TASK_COPY} Volunteers must commit to the full session. Anyone under 15 must volunteer with a parent or guardian.`,
         `Help keep the library clean and welcoming. The library credits $20 toward your fines for each hour you volunteer. ${SJPL_BRANCH_BUDDY_TASK_COPY} Volunteers must commit to the full session. Anyone under 15 must volunteer with a parent or guardian.`,
       ],
+      [
+        /Every now and then, libraries need a little extra love from the communities they serve\. Volunteer away your fines at a rate of (\$\d+(?:\.\d{2})?) per hour while helping the library maintain a clean and welcoming environment\.(?= Volunteers will be responsible for: Bookshelves – Dust shelves and organize library materials\.)/g,
+        "Help keep the library clean and welcoming. The library credits $1 toward your fines for each hour you volunteer.",
+      ],
+      [SJPL_KING_FINES_TASKS, SJPL_KING_FINES_TASK_COPY],
+      [SJPL_KING_FINES_TASKS.replace("etc. Book cover", "etc.; Book cover"), SJPL_KING_FINES_TASK_COPY],
       [
         "Join us for a free, fun-filled program with arts, crafts & more! All supplies will be provided. All ages are welcome and no registration is required.",
         "Drop in for free arts, crafts, and more. All supplies are provided. All ages are welcome, and no registration is required.",
@@ -2641,6 +2677,34 @@ const EDITS = {
       [
         /Por cita únicamente\. Por favor contactar a Marlene Sanchez por correo, marlene\.sanchez@sjlibrary\.org o tel[eé]fono, 408\.808\.3033 para agendar su cita\./g,
         "Solo con cita. Para agendar una cita, comunícate con Marlene Sanchez por correo electrónico (marlene.sanchez@sjlibrary.org) o por teléfono (408.808.3033).",
+      ],
+      [
+        /Teens Reach is the youth council for the San Jos[eé] Public Library, providing a key way for young adults to build their leadership skills by developing and participating in library activities, as well as becoming library advisors and advocates\. For ages (\d+)[-–](\d+)\./g,
+        "Teens Reach is the San José Public Library's youth council for ages $1–$2. Members build leadership skills by developing and taking part in library activities and serving as library advisors and advocates.",
+      ],
+      [
+        /This program is for teens, ages (\d+)[-–](\d+), who are new to volunteering for Teens Reach at the Joyce Ellington Branch Library\./g,
+        "This program is for teens ages $1–$2 who are new to volunteering with Teens Reach at the Joyce Ellington Branch Library.",
+      ],
+      [
+        /Attend the orientation and stay afterwards, (\d{1,2}:\d{2})[-–](\d{1,2}:\d{2} [AP]M), to attend your first Joyce Ellington Teens Reach Meeting where you'll meet other teen volunteers and start earning volunteer service hours\. Teens Reach Orientation: (\d{1,2}:\d{2})[-–](\d{1,2}:\d{2} [AP]M); Teens Reach Meeting: \1[-–]\2\./g,
+        "Orientation runs from $3 to $4. Stay for your first Joyce Ellington Teens Reach meeting from $1 to $2. You'll meet other teen volunteers and start earning volunteer service hours.",
+      ],
+      [
+        /Our in-person (?:meetup|meeting) plans: Teen Volunteer Opportunities; SJPL Teen Programs; Games & Activities; Snacks; Guest Speakers \(occasionally\)\./g,
+        "Plans for the in-person meeting include teen volunteer opportunities, library programs for teens, games and activities, snacks, and occasional guest speakers.",
+      ],
+      [
+        "Bring a friend, and learn more about what to expect with volunteering this year. " +
+          "If you are new to volunteering with the San Jose Public Library, please visit the Teens Reach: Community Service webpage: " +
+          'https://www.sjpl.org/teensreach for more information and make sure to create your online volunteer account (click "Sign Me Up" under Joyce Ellington Branch Library)',
+        "Bring a friend and learn what to expect from volunteering this year. " +
+          "If you're new to volunteering with the San José Public Library, visit https://www.sjpl.org/teensreach for more information " +
+          'and click "Sign Me Up" under Joyce Ellington Branch Library to create your online volunteer account',
+      ],
+      [
+        "to create your online volunteer account and attend a Joyce Ellington Teens Reach Orientation.",
+        "to create your online volunteer account. New volunteers also need to attend a Joyce Ellington Teens Reach orientation.",
       ],
       [
         "Rose Garden's Teens Reach group meets monthly on the second Tuesday with socializing and fun at 4:00 pm. " +
@@ -5375,6 +5439,18 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "A high school student volunteer teaches older adults the emergency features on iPhone and Android phones, including SOS calls, emergency contacts, and Medical ID.",
+        "A high school student volunteer shows older adults how to use emergency features on iPhone and Android phones, including SOS calls, emergency contacts, and Medical ID.",
+      ],
+      [
+        "Bring your own device if you'd like hands-on practice; registration is not required.",
+        "Bring your own device if you'd like hands-on practice. No registration is required.",
+      ],
+      [
+        "Free, loosely supervised drawing session in the galleries for all ages and skill levels, with all materials provided.",
+        "Drop in for a free, loosely supervised drawing session in the galleries. All ages and skill levels are welcome. All materials are provided.",
+      ],
       [
         "For children 2nd grade and up; first-come, first-served.",
         "For children in 2nd grade and up. Space is first come, first served.",
