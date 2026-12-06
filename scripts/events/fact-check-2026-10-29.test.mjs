@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFacts.mjs";
+import { eventPagePool } from "../../src/lib/south-bay/eventPagePool.ts";
 import { resolveEventBlurbs } from "../../src/lib/south-bay/eventBlurbs.mjs";
 import { classify } from "../audit-events.mjs";
 import { hasOutOfAreaDestination, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "../../src/lib/south-bay/eventFilters.mjs";
@@ -44,6 +45,14 @@ test("museum event clocks come from their own schedules and unknown clocks survi
     assert.doesNotMatch(actual.description, /start is the museum's weekend opening time/);
     if (title.startsWith("Menorahs & Miracles")) {
       assert.equal(actual.cost, "paid", "the museum links to paid tickets for December 6");
+      assert.equal(actual.title, "Menorahs & Miracles");
+      assert.equal(actual.address, "180 Woz Way, San Jose, CA 95110");
+      const archived = {
+        ...ingested, id: "823629d06776", title: "Menorahs & Miracles",
+        source: "Children's Discovery Museum", url,
+      };
+      assert.equal(actual.id, archived.id);
+      assert.deepEqual(eventPagePool([actual], [archived], date), [actual]);
       assert.match(actual.description, /Yavneh Day School choir at 11 AM/);
       assert.match(actual.blurb, /noon menorah lighting/);
     } else {

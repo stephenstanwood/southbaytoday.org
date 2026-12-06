@@ -7316,7 +7316,10 @@ const CORRECTIONS = [
     },
     copyReplacements: [[/\s*The newsletter gives no event time, so the start is the museum's weekend opening time\./g, ""]],
   },
-  // The museum's December 6 family program runs until 3:30 PM.
+  // The museum and newsletter describe the same December 6 program. Keep
+  // the museum's title and published occurrence ID when either source wins
+  // so an intraday source change cannot put both records on the calendar.
+  // https://www.cdm.org/event/menorahs-miracles/
   // Its linked admission form is dated December 6 and charges for tickets.
   // https://14945.blackbaudhosting.com/14945/page.aspx?pid=196&tab=2&txobjid=1afb913e-c86c-40b6-8dfa-87d0f9e29681
   {
@@ -7325,7 +7328,9 @@ const CORRECTIONS = [
     venue: /^Children's Discovery Museum of San Jose(?:,|$)/i,
     url: "https://www.cdm.org/event/menorahs-miracles/",
     facts: {
+      id: "823629d06776", title: "Menorahs & Miracles",
       time: "10:00 AM", endTime: "3:30 PM", cost: "paid", kidFriendly: true,
+      address: "180 Woz Way, San Jose, CA 95110",
       url: "https://www.cdm.org/event/menorahs-miracles/",
       description: "Play dreidel, hear the Yavneh Day School choir at 11 AM, and join a noon menorah lighting. Hanukkah storytimes follow in English, Hebrew, and Russian.",
       blurb: "Celebrate Hanukkah with dreidel games, a noon menorah lighting, and storytime in three languages.",
