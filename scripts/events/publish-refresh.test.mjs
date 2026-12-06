@@ -7,7 +7,7 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 
 import { MINI_REQUIRED_SNAPSHOT_NAMES, REQUIRED_SOURCE_IDS } from "./event-refresh-health.mjs";
-import { publishEventRefresh } from "./publish-refresh.mjs";
+import { finalizeReviewedEventCopy, publishEventRefresh } from "./publish-refresh.mjs";
 
 const OUTPUT = "src/data/south-bay/upcoming-events.json";
 const SNAPSHOT = "src/data/south-bay/playwright-events.json";
@@ -263,7 +263,8 @@ test("a fresh refresh cannot publish the old cached iSing blurb", (t) => {
   assert.equal(git(remote, "rev-parse", "main"), prior);
 
   const reviewed = ISING_REVIEWED_EVENT;
-  put(checkout, OUTPUT, { ...data, events: [reviewed] });
+  assert.equal(finalizeReviewedEventCopy(checkout), 1);
+  assert.equal(finalizeReviewedEventCopy(checkout), 0);
   commit(checkout, "apply reviewed event copy");
   assert.equal(publishEventRefresh({ repoRoot: checkout, log() {} }).pushed, true);
   assert.deepEqual(JSON.parse(git(remote, "show", "main:" + OUTPUT)).events, [reviewed]);

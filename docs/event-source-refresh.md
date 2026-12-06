@@ -110,9 +110,11 @@ failure alerts. Keep the eight-hour input snapshot ceiling; stale inputs are a
 separate recovery problem, not a reason to relax the workflow.
 
 The workflow publishes through `scripts/events/publish-refresh.mjs`, using the
-same guarded Git preflight as the Mini's scheduled publishers. It fetches and
-merges competing `main` commits before pushing, retries a rejected push at most
-three times, and preserves the remote version of conflicting generated JSON.
+same guarded Git preflight as the Mini's scheduled publishers. Both paths
+apply reviewed event copy to the generated file before verification and commit.
+The publisher fetches and merges competing `main` commits before pushing, retries
+a rejected push at most three times, and preserves the remote version of
+conflicting generated JSON. It rejects reviewed-copy mismatches after reconciliation.
 Mini snapshots and concurrent editorial/source commits remain in the merged
 history. The one-hour output and eight-hour input-snapshot health gates run
 again after every merge, including a no-op, so a conflict cannot quietly replace
