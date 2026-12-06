@@ -7327,9 +7327,14 @@ const CORRECTIONS = [
     title: /^Menorahs & Miracles(?: Hanukkah Celebration)?$/i,
     venue: /^Children's Discovery Museum of San Jose(?:,|$)/i,
     url: "https://www.cdm.org/event/menorahs-miracles/",
+    matches: (event) => event.source === "Children's Discovery Museum"
+      && event.title === "Menorahs & Miracles"
+      && event.venue === "Children's Discovery Museum"
+      && event.url === "https://www.cdm.org/calendar/",
     facts: {
       id: "823629d06776", title: "Menorahs & Miracles",
       time: "10:00 AM", endTime: "3:30 PM", cost: "paid", kidFriendly: true,
+      venue: "Children's Discovery Museum of San Jose",
       address: "180 Woz Way, San Jose, CA 95110",
       url: "https://www.cdm.org/event/menorahs-miracles/",
       description: "Play dreidel, hear the Yavneh Day School choir at 11 AM, and join a noon menorah lighting. Hanukkah storytimes follow in English, Hebrew, and Russian.",

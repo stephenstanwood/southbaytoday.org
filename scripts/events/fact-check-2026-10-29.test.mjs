@@ -198,6 +198,48 @@ test("SCU's World Cup listing identifies its local departure trip and cannot bec
   }
 });
 
+test("the museum's calendar card uses the same Menorahs & Miracles identity as the dated page", () => {
+  const calendar = {
+    id: "bd3c8f0ff966",
+    date: "2026-12-06",
+    title: "Menorahs & Miracles",
+    venue: "Children's Discovery Museum",
+    url: "https://www.cdm.org/calendar/",
+    source: "Children's Discovery Museum",
+  };
+  const corrected = applyVerifiedEventFacts(calendar);
+  assert.equal(corrected.id, "823629d06776");
+  assert.equal(corrected.venue, "Children's Discovery Museum of San Jose");
+  assert.equal(corrected.url, "https://www.cdm.org/event/menorahs-miracles/");
+  assert.match(corrected.description, /Yavneh Day School choir at 11 AM/);
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+  const otherCalendarEvent = { ...calendar, title: "Another program" };
+  assert.equal(applyVerifiedEventFacts(otherCalendarEvent), otherCalendarEvent);
+});
+
+test("Stanford's San Diego bowl game stays off the local calendar", () => {
+  const event = {
+    id: "poinsettia-bowl",
+    title: "Stanford vs. Oregon State at the SDCCU Poinsettia Bowl",
+    cityKey: "palo-alto",
+    location: "Snapdragon Stadium, San Diego, CA",
+    startsAt: "2026-12-23T16:30:00-08:00",
+    sourceUrl: "https://gostanford.com/stanford-football-bowl-central",
+    description: "Stanford and Oregon State play in San Diego at 4:30 PM.",
+  };
+  const nearby = {
+    ...event,
+    id: "home-game",
+    title: "Stanford vs. Oregon State",
+    location: "Stanford Stadium, Stanford, CA 94305",
+  };
+  const published = fetchInboundEvents({ today: "2026-12-06", events: [event, nearby] });
+  assert.deepEqual(published.map((item) => item.title), [nearby.title]);
+  const destination = { title: event.title, city: "palo-alto", address: event.location };
+  assert.ok(hasOutOfAreaDestination(destination));
+  assert.ok(classify(destination).some((item) => item.reason === "out-of-area" && item.severity === "hard"));
+});
+
 test("Ticketmaster age restrictions survive policy cleanup and cached blurbs", async () => {
   // Exact Discovery records: docs/qa/2026-10-29-0407-fact-check.md.
   const raw = {
