@@ -360,6 +360,23 @@ test("availability notices and Spanish appointments retain the organizer's atten
   assert.equal(libraryEventDetails({ definition: { description: `<p>${closure}</p>` } }).attendanceNote, closure);
 });
 
+test("King Library's off-site signup directions survive as an attendance note", () => {
+  const signup = "To register, please call 408-808-2347 during library open hours or email anilu.padilla@sjlibrary.org";
+  const registrationInfo = {
+    provider: "EXTERNAL",
+    instructions: "<p>Bring your card.</p><p><strong>" + signup + "</strong></p>",
+  };
+  const definition = { description: "<p>Help keep the library clean.</p>", registrationInfo };
+
+  assert.deepEqual(libraryEventDetails({ definition }), {
+    description: "Help keep the library clean.",
+    attendanceNote: signup + ".",
+  });
+  assert.equal(libraryEventDetails({
+    definition: { ...definition, registrationInfo: { ...registrationInfo, provider: "BIBLIO_EVENTS" } },
+  }).attendanceNote, undefined);
+});
+
 test("book club signup and pickup survive as an attendance note without an online registration gate", async (t) => {
   t.mock.timers.enable({ apis: ["Date"], now: new Date("2026-11-21T12:00:00Z") });
   const { fetchScclEvents } = await import("../generate-events.mjs");

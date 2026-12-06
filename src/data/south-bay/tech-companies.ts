@@ -215,9 +215,9 @@ export const TECH_COMPANIES: TechCompany[] = [
     city: "San José",
     category: "software",
     // San José's FY 2025 airport financial report, Schedule J, lists 2,604
-    // Adobe employees in the city. Use that figure as the local estimate.
+    // Adobe employees in the city, or 2.6K to the nearest hundred.
     // https://www.flysanjose.com/sites/default/files/financial/Airport%20ACFR%20FY25%2011.12.25_0.pdf
-    sccEmployeesK: 3,
+    sccEmployeesK: 2.6,
     jobsEstimateScope: "San José only",
     // Adobe's 8-K gives the effective date of the CEO appointment.
     // https://www.sec.gov/Archives/edgar/data/796343/000079634326000144/adbe-20260902.htm
@@ -1847,9 +1847,8 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   // says "over $100 million in Series C funding" led by InterVest. It gives no
   // cumulative total, so the card states none. Kevin Pope succeeds Marco
   // Chisari as CEO.
-  // Avicena's press index dates the announcement Nov 24. The body of the
-  // standalone company release uses a conflicting September dateline.
-  // https://avicena.tech/press-releases/
+  // Avicena's own release confirms the Nov 24 dateline and cites its first
+  // product as a goal for 2027.
   // https://www.businesswire.com/news/home/20261124576977/en/
   {
     id: "avicena-series-c",
@@ -1860,9 +1859,9 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     amount: "$100M+",
     date: "2026-11-24",
     tagline:
-      "Sunnyvale's Avicena raised more than $100M in a Series C led by InterVest for LightBundle, its laser-free optical links that use tiny microLEDs to move data between AI processors, memory, and switches. Tiger Global, Cerberus Capital Management, SK hynix Ventures, Samsung Catalyst Fund, AMD Ventures, Prosperity7 Ventures, Diamond Edge Ventures, and Hitachi Ventures also invested. The money goes toward a bigger team and the company's first commercial product next year, with Kevin Pope taking over as CEO from Marco Chisari.",
+      "Sunnyvale's Avicena raised more than $100M in a Series C led by InterVest for LightBundle, its laser-free optical links that use tiny microLEDs to move data between AI processors, memory, and switches. Tiger Global, Cerberus Capital Management, SK hynix Ventures, Samsung Catalyst Fund, AMD Ventures, Prosperity7 Ventures, Diamond Edge Ventures, and Hitachi Ventures also invested. Kevin Pope is succeeding Marco Chisari as CEO and says the company aims to launch its first commercial product in 2027.",
     color: "#2563EB",
-    url: "https://avicena.tech",
+    url: "https://avicena.tech/avicena-raises-100-million-series-c-to-accelerate-commercialization-of-microled-optical-interconnects-for-ai-infrastructure/",
   },
   // Note on the Nov 11-22 2026 sweep: BrightAI is the one in-coverage round.
   // Near-misses recorded so the next cycle doesn't re-verify them: Postround's

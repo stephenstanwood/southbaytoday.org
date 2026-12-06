@@ -121,13 +121,23 @@ export function libraryEventDetails(event, entities = {}) {
   // An optional appointment must not hide the condition on walk-up access.
   // Select only that sentence, since unused booking directions can name a
   // different branch and the source may HTML-encode its paragraph breaks.
-  const walkUpCaveats = text(instructions).split(/(?<=[.!?])\s+/)
+  const signupSentences = text(instructions).split(/(?<=[.!?])\s+/);
+  const walkUpCaveats = signupSentences
     .filter((sentence) => /\b(?:drop[-\s]?ins?|walk[-\s]?ins?)\b[^.!?]*\b(?:availability|space|capacity)\b/i.test(sentence));
+  // These events have no inline booking form. Keep explicit directions for
+  // registering by phone or email from the provider's signup panel.
+  const externalSignup = definition.registrationInfo?.provider === "EXTERNAL"
+    ? signupSentences
+      .filter((sentence) => /^to register,?\s+(?:please\s+)?(?:call|email)\b/i.test(sentence))
+      .map((sentence) => /[.!?]$/.test(sentence) ? sentence : `${sentence}.`)
+    : [];
   // Book club signup can be in the description alone. Keep the pickup
   // instruction visible even when there is no online registration form.
   const bookPickup = text(html).split(/(?<=[.!?])\s+/)
     .filter((sentence) => /^sign up and pick up a copy\b/i.test(sentence));
-  const attendanceNote = uniqueSentences([...attendanceParagraphs, ...arrivalInstructions, ...walkUpCaveats, ...bookPickup]);
+  const attendanceNote = uniqueSentences([
+    ...attendanceParagraphs, ...arrivalInstructions, ...walkUpCaveats, ...externalSignup, ...bookPickup,
+  ]);
   return {
     description: stripHtml(String(html).replace(/<!--[^]*?-->/g, ""), { preserveLists: true }),
     ...(sourceAudiences.length ? { sourceAudiences } : {}),
