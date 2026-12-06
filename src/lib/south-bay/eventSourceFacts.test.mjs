@@ -3239,13 +3239,37 @@ test("Milpitas homework help shows the caregiver rule when the library publishes
   };
   assert.deepEqual(applyVerifiedEventFacts(event), corrected);
   assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
-  const polished = {
-    ...event,
-    description: "As a parent or caregiver, you must stay in the Courtyard or Children's Room while your child participates.",
-  };
-  assert.deepEqual(applyVerifiedEventFacts(polished), { ...polished, attendanceNote: corrected.attendanceNote });
+  for (const description of [
+    "As a parent or caregiver, you must stay in the Courtyard or Children's Room while your child participates.",
+    "Parents and caregivers must stay in the Courtyard or Children's Room while their children participate.",
+  ]) {
+    const polished = { ...event, description };
+    assert.deepEqual(applyVerifiedEventFacts(polished), { ...polished, attendanceNote: corrected.attendanceNote });
+  }
   const noRule = { ...event, description: "Parents are welcome to stay." };
   assert.deepEqual(applyVerifiedEventFacts(noRule), noRule);
+});
+
+test("Los Altos homework help shows the library's request for caregivers to stay nearby", () => {
+  for (const description of [
+    "As a parent or caregiver, please stay\u00a0near the Conference Room while your child participates.",
+    "Parents and caregivers should stay near the Conference Room while their children participate.",
+  ]) {
+    const event = {
+      title: "Homework Help for Grades K-6",
+      source: "Santa Clara County Library",
+      venue: "Los Altos Library",
+      description,
+    };
+    const corrected = {
+      ...event,
+      attendanceNote: "Parents and caregivers should stay near the Conference Room while their children participate.",
+    };
+    assert.deepEqual(applyVerifiedEventFacts(event), corrected);
+    assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+    const otherBranch = { ...event, venue: "Milpitas Library" };
+    assert.deepEqual(applyVerifiedEventFacts(otherBranch), otherBranch);
+  }
 });
 
 test("Stanford's November 30 Gunn Rotunda talk has the institute's street address", () => {

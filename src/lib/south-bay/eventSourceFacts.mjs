@@ -10475,14 +10475,22 @@ export function applyVerifiedEventFacts(event, { preserveTicketSlotTime = false,
       && /\ball ages are welcome\b/i.test(event.description || "")) {
     event = { ...event, audienceAge: "all" };
   }
-  // Show the caregiver rule on event cards when the branch publishes it.
-  // https://sccl.bibliocommons.com/v2/events/6a85008636204e08fbb56cb4
-  const milpitasCaregiverNote = "A parent or caregiver must stay in the Courtyard or Children's Room during the program.";
-  if (event?.source === "Santa Clara County Library" && event.venue === "Milpitas Library"
-      && event.title === "Homework Help for Grades K-6"
-      && /\bparent or caregiver,\s+(?:it is mandatory to|you must) stay in the Courtyard or Children['’]s Room\b/i.test(event.description || "")
-      && !event.attendanceNote?.includes(milpitasCaregiverNote)) {
-    event = { ...event, attendanceNote: [event.attendanceNote, milpitasCaregiverNote].filter(Boolean).join(" ") };
+  // Surface each branch's published caregiver guidance on event cards.
+  if (event?.source === "Santa Clara County Library" && event.title === "Homework Help for Grades K-6") {
+    const description = event.description || "";
+    let caregiverNote;
+    if (event.venue === "Milpitas Library"
+        && /\b(?:parent or caregiver,\s+(?:it is mandatory to|you must)|parents and caregivers must) stay in the Courtyard or Children['’]s Room\b/i.test(description)) {
+      // https://sccl.bibliocommons.com/v2/events/6a85008636204e08fbb56cb4
+      caregiverNote = "A parent or caregiver must stay in the Courtyard or Children's Room during the program.";
+    } else if (event.venue === "Los Altos Library"
+        && /\b(?:parent or caregiver,\s+please|parents and caregivers should) stay\s+near the Conference Room\b/i.test(description)) {
+      // https://sccl.bibliocommons.com/v2/events/6a88c57a2656cb0046723967
+      caregiverNote = "Parents and caregivers should stay near the Conference Room while their children participate.";
+    }
+    if (caregiverNote && !event.attendanceNote?.includes(caregiverNote)) {
+      event = { ...event, attendanceNote: [event.attendanceNote, caregiverNote].filter(Boolean).join(" ") };
+    }
   }
   // Both branches welcome all ages in the event description. Their adult
   // audience tag identifies the target audience, so retain it for the badge.
