@@ -143,6 +143,7 @@ import { PUBLIC_SQUARESPACE_CALENDARS, fetchSquarespacePublicItems } from "./lib
 import { mergeLosGatosSummerConcerts } from "./lib/los-gatos-summer-concerts-2026.mjs";
 import { mergePaloAltoStateOfTheCity } from "./lib/palo-alto-state-of-the-city-2026.mjs";
 import { mergeCampbellOktoberfest } from "./lib/campbell-oktoberfest-2026.mjs";
+import { CAMPBELL_RECREATION_EVENTS } from "./lib/campbell-recreation-events.mjs";
 import { missingVerifiedDecemberEvents } from "./lib/verified-december-events-2026.mjs";
 import { normalizeInboundEventPresentation } from "./lib/inbound-event-normalize.mjs";
 import { applyVerifiedMeetupEventOverride } from "./lib/meetup-event-overrides.mjs";
@@ -8806,6 +8807,7 @@ async function fetchFarmersMarketEvents({
 export function fetchMiscHardcodedEvents({ fromDate = todayPT() } = {}) {
   console.log("  ⏳ Misc hardcoded events...");
   const raw = [
+    ...CAMPBELL_RECREATION_EVENTS,
     {
       title: "46th Annual Eggstravaganza Easter Egg Hunt",
       date: "2026-04-04", time: "9:00 AM",
@@ -8925,6 +8927,8 @@ export function fetchMiscHardcodedEvents({ fromDate = todayPT() } = {}) {
         category: e.category ?? "community",
         cost: e.cost,
         ...(e.costNote ? { costNote: e.costNote } : {}),
+        ...(e.registration ? { registration: e.registration } : {}),
+        ...(e.attendanceNote ? { attendanceNote: e.attendanceNote } : {}),
         description: e.description ?? "",
         url: e.url,
         source: e.source ?? "South Bay Signal",

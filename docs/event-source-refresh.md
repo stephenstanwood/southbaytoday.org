@@ -649,6 +649,63 @@ on October 1, which looks the same in source health as an adapter that broke. Ch
 coverage would need an adapter for its ChamberMaster calendar, which robots
 allows apart from `/events/search`.
 
+## Campbell Recreation coverage gap on December 6
+
+The December 6 refresh at 19:28 UTC reported `fetchCampbellEvents` healthy
+with three theatre listings. A fresh read of the configured community feed
+also omitted Storytime with Santa. The incident check found zero items in
+the separate Recreation & Community Services and Campbell Community Event
+Calendar RSS categories. The city's Special Events page mainly covers
+permits and projects. [Community RSS](https://www.campbellca.gov/RSSFeed.aspx?ModID=58&CID=14-Community-Event-Calendar) · [Special Events page](https://www.campbellca.gov/396/Events-Initiatives-Projects)
+
+- The November 4 commission packet lists two $30 Storytime with Santa dates
+  at the Campbell Community Center. Public packets vary with the meeting
+  schedule. The December 2 entry was a meeting cancellation notice.
+  [November packet, page 14](https://campbellca.gov/AgendaCenter/ViewFile/Agenda/_11042026-3295#page=14) · [Commission agenda index](https://campbellca.gov/AgendaCenter/Parks-Recreation-Commission-5)
+- The fall guide confirms Room M49 and a sibling discount. The catalog showed
+  activity 7900.22 on Sunday, December 6, 2–4 PM, for ages 12 and under.
+  Registration closed at 2 PM and enrollment was 30 of 36 when checked. The
+  catalog repeated the activity under Toddler Classes, Youth Specialty
+  Classes and Special Events. The guide's December 4 session had dropped
+  out of the catalog by December 6.
+  [Fall guide, page 11](https://campbellca.hflip.co/e0cb8717aa.html) · [Registration listing](https://secure.rec1.com/CA/campbell-ca/catalog/index/aa849137a458956c897eb84221909331?filter=c2VhcmNoPXN0b3J5dGltZQ%3D%3D)
+- The city's holiday announcement links to the catalog's Special Events
+  category. It listed Elves’ Fun Shop on December 12 (7901.20, 10 AM–3 PM,
+  $52) and five separately booked Kids’ Nights from January through May
+  (7902.30–7902.34, 6–9:30 PM, $36), all in Room M49. The city also published
+  the February 6 Valentine Fun Run schedule and fees. The catalog lists race
+  sponsorship offers alongside public registration.
+  [City holiday announcement](https://nextdoor.com/agency-post/ca/campbell/city-of-campbell/the-holiday-season-is-almost-here-and-campbell-recreation-has-some-festive-529327291/) · [Valentine Fun Run](https://www.campbellca.gov/valentine) · [Winter/spring guide](https://campbellca.hflip.co/88844359cf.html)
+
+CivicRec serves the catalog through a JavaScript registration interface.
+Its robots file is empty. CivicPlus's terms address automated extraction
+and expressly authorized feeds. The earlier camp-price code uses browser
+selectors. The city's robots rules exclude its iCalendar paths and also
+exclude the calendar and RSS feed paths for named AI crawlers. The
+flipbook host limits use of its materials to viewing. [Catalog terms](https://www.civicplus.help/legal-center/docs/civicplus-terms-of-use) · [City robots rules](https://www.campbellca.gov/robots.txt) · [Flipbook terms](https://api.heyzine.com/legal/terms-of-service)
+
+Automatic coverage remains unresolved. CivicPlus supports a public event
+feed that the city can generate. The city also offers its own Recreation
+newsletter. The inbound snapshot contains Campbell's theatre newsletter.
+Delivery and event coverage for the Recreation newsletter remain unverified.
+[Recreation newsletter](https://www.campbellca.gov/Recreation/index.htm) · [Public feed setup](https://www.civicplus.help/recreation-management/docs/integrate-recreation-management-and-web-central-calendars)
+
+Until an authorized feed is available, use the existing editorial intake in
+`scripts/lib/campbell-recreation-events.mjs`. Keep the community RSS import
+for the listings it carries. Review the current seasonal guide and Special
+Events category, then verify the date, Pacific time, venue, age rule, fee and
+registration status against the matching city listing. Enter one row per
+independently bookable occurrence and omit ordinary classes, sponsorships
+and registration deadlines. The usual refresh filters past dates and
+deduplicates syndicated copies. [Current activity guide](https://campbellca.gov/230/Activity-Guide-Registration)
+
+Keep enrollment counters in the source. A waitlist can stay active after the
+headcount drops, and staff can hide closed or canceled sessions. A missing
+row leaves cancellation unconfirmed. Update the dated record when the
+organizer confirms a change. Use the existing registration status for
+confirmed full or closed sessions and the existing cancellation handling
+for confirmed cancellations. [Waitlists](https://www.civicplus.help/recreation-management/docs/activate-a-waiting-list) · [Closed sessions](https://www.civicplus.help/recreation-management/docs/hide-program-period-sessions) · [Cancellation visibility](https://www.civicplus.help/recreation-management/docs/organization-options-guide)
+
 ## The Tech Interactive's IMAX listings
 
 The Playwright collector identifies multi-day film runs by their official
