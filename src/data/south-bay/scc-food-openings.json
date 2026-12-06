@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-05T05:47:37.769Z",
+  "generatedAt": "2026-12-06T05:46:27.094Z",
   "lookbackDays": 45,
   "sourceUrl": "https://data.sccgov.org/resource/skd7-7ix3",
   "sourceHealth": {
     "status": "current",
-    "checkedAt": "2026-12-05T05:47:37.769Z",
-    "updatedAt": "2026-12-04T14:42:23.000Z",
+    "checkedAt": "2026-12-06T05:46:27.094Z",
+    "updatedAt": "2026-12-05T14:44:52.000Z",
     "ageDays": 0,
-    "newestRawInspection": "2026-12-01",
-    "newestEligibleInspection": "2026-11-24",
+    "newestRawInspection": "2026-12-03",
+    "newestEligibleInspection": "2026-12-03",
     "eligibleStatus": "recent"
   },
   "opened": [
@@ -33,6 +33,54 @@
   ],
   "inspections": [
     {
+      "id": "inspection-SR0867819",
+      "name": "Urban Grill Indian Cuisine",
+      "address": "1214 Apollo Way # 404b",
+      "cityId": "sunnyvale",
+      "cityName": "SUNNYVALE",
+      "inspectionDate": "2026-12-03",
+      "sourceId": "SR0867819",
+      "status": "inspection-complete",
+      "blurb": null,
+      "photoRef": "places/ChIJey9RZ9W3j4ARCdhptdU5N7A/photos/Af18TIrVJCabXrs-939dCupNw8RW56dlD65AaIWS68M3U7OHTRo6WSB5qz59IjkcA-N_LUeLUo7cXtFDBja8NSciwWM2qndRlv5s6coC5Rkoiv6WpK0v_y11t-FkalfiqWZgXjRjA3Dw_O1oIUZya55KZccKFgAcndcQpkQgb2Aev9kEqCpIpiUA3xOTANvy2fr7gr4t8HvKmAsYqZVluuNzWTdg7_KmEUbuu7J2oOCvOiVZo2s7w8vN0iG56krEg5DoGWFxwjhDW8FOpbaH9g7k2QF_9NQgP8FytrWPt7VH0nV2RNzhaLG6jvv9smrjioKrZbgQNf_6L03LNEpUDxnP6ZnHY6GE5do9qf3eifqFLeiB4ke4ULLJyHgDhWcfl_8tlTldawP7ACczxLyn-BIcy6pTrkUM"
+    },
+    {
+      "id": "inspection-SR0877709",
+      "name": "Luna Los Altos",
+      "address": "145 & 151 1st Street",
+      "cityId": "los-altos",
+      "cityName": "LOS ALTOS",
+      "inspectionDate": "2026-12-03",
+      "sourceId": "SR0877709",
+      "status": "inspection-complete",
+      "blurb": "Food business on 1st Street in Los Altos.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0877709-450.webp"
+    },
+    {
+      "id": "inspection-SR0884182",
+      "name": "Joe & The Juice",
+      "address": "269 S Murphy Ave",
+      "cityId": "sunnyvale",
+      "cityName": "SUNNYVALE",
+      "inspectionDate": "2026-12-03",
+      "sourceId": "SR0884182",
+      "status": "inspection-complete",
+      "blurb": null,
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0884182-450.webp"
+    },
+    {
+      "id": "inspection-SR0886603",
+      "name": "Octe",
+      "address": "1627 Hollenbeck Ave",
+      "cityId": "sunnyvale",
+      "cityName": "SUNNYVALE",
+      "inspectionDate": "2026-12-03",
+      "sourceId": "SR0886603",
+      "status": "inspection-complete",
+      "blurb": "Food business on Hollenbeck Ave in Sunnyvale.",
+      "photoRef": "places/ChIJKY1-piS1j4ARPdSfU4jvwoE/photos/Af18TIrvDXeCW_TrnuJv20BSemIDGAz5iO5GG5BS4UZh8CkrMFUsOSSJmGbiyBCaJNji1khqXJbTntzB-olvEbxm24Kv_cipxrT_uspKbbxsfA7yria4ooaGpkBL0D-Yd1nu_Z_d30mIVsWh4bNtWr4x2IdRkrRWIzEvhZlcuNVE1LKd6I9_koVUsxVpfZZcT-GHkG_JSHiReIxLSrPbG1EKoNlXwFMQF85KeBZLm8VS4j56G1QkVJyaAdEZXOYqbL81AWEqzH0wYESGcGdis7Dc4WglMWxtsigbM2qkM3nsk7sItkVB__4CtJfko-gKcqsqkOC-17rKfwJAoi52y_1Bp8tZfkQA34cQYwapGBWjlRSisnn4BXj2nY9LeOrxEHbc0FnLaxm67J0iMV0i4mzkfd4WatnVRTnDzWiuovVcD-UZ"
+    },
+    {
       "id": "inspection-SR0884003",
       "name": "Wing So Good",
       "address": "660 San Antonio Rd., Ste. A",
@@ -41,20 +89,8 @@
       "inspectionDate": "2026-11-24",
       "sourceId": "SR0884003",
       "status": "inspection-complete",
-      "blurb": "Food business on San Antonio Rd in Mountain View.",
+      "blurb": "Food business on San Antonio Road in Mountain View.",
       "photoRef": "places/ChIJ7bP7KF2xj4ARMaNXyffXJ6Q/photos/Ab43m-tqPihPd3Z8Y7-W0ML4EBHcoiJfMC6wmWKqVwqmV4MmvZTvjQmoifwaFM18u-6N9CVECvV6gCes9ck-RS5c7DjVV8O3m1Bwg3z5eWmju1NOVWZGWzDH_AEv60FA8EQ_S2VEn_11XMxsk3XQOXqol272TtdXZholUZyOJyf1h11usrvNhlM4rXwpeMATR3pDmZoti1NbV95FMiQwsuFK6_cyAVjmKhlV53EwZ1kq4Q7HQ9hxVFm1LyX0OR1AubxEJ7XUkdCf87ZRG15nrGPLVC1x1rOrgnx6_NY7fyY1EgG40A"
-    },
-    {
-      "id": "inspection-SR0878962",
-      "name": "Yafa Hummus",
-      "address": "132 E El Camino Real",
-      "cityId": "sunnyvale",
-      "cityName": "SUNNYVALE",
-      "inspectionDate": "2026-11-20",
-      "sourceId": "SR0878962",
-      "status": "inspection-complete",
-      "blurb": null,
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0878962-450.webp"
     },
     {
       "id": "inspection-SR0886625",
@@ -69,6 +105,18 @@
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886625-450.webp"
     },
     {
+      "id": "inspection-SR0878962",
+      "name": "Yafa Hummus",
+      "address": "132 E El Camino Real",
+      "cityId": "sunnyvale",
+      "cityName": "SUNNYVALE",
+      "inspectionDate": "2026-11-20",
+      "sourceId": "SR0878962",
+      "status": "inspection-complete",
+      "blurb": null,
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0878962-450.webp"
+    },
+    {
       "id": "inspection-SR0884418",
       "name": "Nothing Bundt Cakes",
       "address": "3933 Rivermark Pkwy",
@@ -77,7 +125,7 @@
       "inspectionDate": "2026-11-20",
       "sourceId": "SR0884418",
       "status": "inspection-complete",
-      "blurb": "Bundt cake business on Rivermark Pkwy in Santa Clara.",
+      "blurb": "Bundt cake shop on Rivermark Parkway in Santa Clara.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0884418-450.webp"
     },
     {
@@ -89,7 +137,7 @@
       "inspectionDate": "2026-11-19",
       "sourceId": "SR0886640",
       "status": "inspection-complete",
-      "blurb": "Bar and kitchen on North San Pedro St in San Jose.",
+      "blurb": "Bar and kitchen on North San Pedro Street in San Jose.",
       "photoRef": "places/ChIJ8e8NJwDNj4ARK6ayxMr5paI/photos/AV-0GLd0pGYqr3y6iGCF_7yQgI7_npjR8Z6nS5yeVJiFr3esJp6UZ1gR_qWlwhl2XZg89Rx2kEOfO0XbeaBZ6R9UEqB4pJlbHLfx1HBVOfnYcpmzRlDgWe_jkd1a7ChUtt3RNA9utHJfwhvlJIhcjdcy1QjGNMx0DfNrH-KDqAdpl9kufZbf21ywaGMarF2M2yT7_-H9lIuw3ToHTXZmFurV58p3NcRpwItnA-8bSTVSAvnDbevZ439UZZlRJobXuoGCeols89luMaiWUi8fv2zpA1hEJs4tcYMXbmNE8AQ14K3yECjeIuN13bJQhOE4uI0z5AWqJwOWb48PqdtOs3YbwjAq0Tz9pn0A0HL24jWLyxM0UEJxGcPJIA4_zBEObpWPoAGzX7YyDHi9yDToJNvJDHjXdoHr_9ihll9VPKRJ2iSOww"
     },
     {
@@ -113,7 +161,7 @@
       "inspectionDate": "2026-11-16",
       "sourceId": "SR0886537",
       "status": "inspection-complete",
-      "blurb": "Food business on East Santa Clara St in San Jose.",
+      "blurb": "Food business on East Santa Clara Street in San Jose.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886537-450.webp"
     },
     {
@@ -125,59 +173,23 @@
       "inspectionDate": "2026-11-12",
       "sourceId": "SR0882351",
       "status": "inspection-complete",
-      "blurb": "Kitchen business on West Bayshore Rd in Palo Alto.",
+      "blurb": null,
       "photoRef": "places/ChIJTamC_qi7j4ARMAC_ZB2hHMI/photos/AV-0GLf4IxYllB1Ih1qr0KKvDooNZFUWmjPO4BDf0A-HpfpPUKACX4feZcOTQVLq65KNEig48eU-yn5eS76XeaDfTpbnxGCGKEP3avh0TCXmi5JV3dKFaHciafBKMJtEza2x8Wp-Zrv7E5_tlQMXUdNCE43Kqy440GcykuPlw0-eQLcqh9ts8v0aFnKfVGSg7jIU-m6Eedc4MpP-haroSLuUDcmhBjmzTbAcoOmBhBs-7ftnedmYU-HOhyWSk68IribWi0A4v6au-ndNs_HJL2QhJwoXn8ivzV9VdxseJOQJxRDryFVdsagtlPSuDekTeiD4n2JijQzW8BvIC1Qfk-xTbQKqfzoy3QvrNiWTEHhEvku6q79d5g6WnNLrixZj0htbPhxwfJP_6pjZTxW-dBHvhUI2lBn_Unw"
-    },
-    {
-      "id": "inspection-SR0884058",
-      "name": "Hikalogy Cake And Desserts",
-      "address": "1171 Homestead Rd. #120",
-      "cityId": "santa-clara",
-      "cityName": "SANTA CLARA",
-      "inspectionDate": "2026-11-12",
-      "sourceId": "SR0884058",
-      "status": "inspection-complete",
-      "blurb": "Cake and dessert business on Homestead Rd in Santa Clara.",
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0884058-450.webp"
-    },
-    {
-      "id": "inspection-SR0885856",
-      "name": "A New Sunrise Cafe",
-      "address": "463 Blossom Hill Rd",
-      "cityId": "san-jose",
-      "cityName": "SAN JOSE",
-      "inspectionDate": "2026-11-10",
-      "sourceId": "SR0885856",
-      "status": "inspection-complete",
-      "blurb": "Cafe on Blossom Hill Rd in San Jose.",
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885856-450.webp"
-    },
-    {
-      "id": "inspection-SR0878199",
-      "name": "Jin Jin Gourmet",
-      "address": "927 E Arques Ave # 141",
-      "cityId": "sunnyvale",
-      "cityName": "SUNNYVALE",
-      "inspectionDate": "2026-11-06",
-      "sourceId": "SR0878199",
-      "status": "inspection-complete",
-      "blurb": "Food business on East Arques Ave in Sunnyvale.",
-      "photoRef": "places/ChIJeWd8gD22j4ARAhzHtIe-rKY/photos/AVoNoXSia--f7CwEIYU1f_I-MpAK_z45FS4VLuUIrTdCjdf-YgWmfHX8hxVJus8A8XfXIsZAXl38qg0Zjbppty7PQBoQTsCGdZmTbFBeC93e2N7t9Ky9wwcU5eNyOzOpDSmajaywGerouKpmMZWkQXjwtUMcs6k6VKpJqe8ncuSIwh0VVgKZ2qNxvRy8kbdrOI3PZsNrUnYsFwgC_c6DgPEtDxVauvyKYndhsNX327znhERgakWCErU9aSIeQpcpCkOO_otZvMrJr8hlYVKzpPGt1rXg155zcTG07XR4COZuIfIaafVJ42bwjIz5oWa1y9izQyiRPxa3PmRUtRcdHre9tFitIISXa6XAtqid3fGut7t8kOA4MQZkzD1SYw_d69i_PSlP1z0IXRPjJZ1kEnd5KQer70ziTDAYqDuTyyzTBsxWsho"
-    },
-    {
-      "id": "inspection-SR0881373",
-      "name": "Peet's Coffee",
-      "address": "2035 Camden Ave",
-      "cityId": "san-jose",
-      "cityName": "SAN JOSE",
-      "inspectionDate": "2026-11-06",
-      "sourceId": "SR0881373",
-      "status": "inspection-complete",
-      "blurb": "Coffee business on Camden Ave in San Jose.",
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0881373-450.webp"
     }
   ],
   "comingSoon": [
+    {
+      "id": "soon-SR0884822",
+      "name": "Imperio Gaucho",
+      "address": "89 W El Camino Real",
+      "cityId": "mountain-view",
+      "cityName": "MOUNTAIN VIEW",
+      "date": "2026-12-03",
+      "status": "coming-soon",
+      "sourceId": "SR0884822",
+      "blurb": "Food business planned on West El Camino Real in Mountain View.",
+      "photoRef": "places/ChIJVV-iRxm3j4AR-WVIty7rVGI/photos/Af18TIo8tQh8MkCQQ0ga81hh0VpleGnTEgoNDwrJPI8UWerxakSqKqUcqds7zycp_qj5nerPOL2MkPKMctbqKubaWB7wCEuSqqWv3RL29PunKNcNeycI7YWCka7_JSxyxB-hGLeLP9SIX5SC5OqYAaPhJCwOq5bLKvm6U-F6YPAFDBOWMaiixawud8dxYV1lse_5PZxju85Az3EqleTKWzT0PYW1iWoHkp58zYJ4CJbtxWk5v4tVjLzO7_gHwgFBHwwNuJdq5jv9az0zFkWFWcJsuTKi8iL7W9jwpHDEshwe1gVEhiYzXJz9Lq51JSFyl3cQFEa41sPzQDroENOkHybvY2YqphqXuBxz2VG98rtYffCnvFzkhwgO41J6ozaEQoWzEIjm8FInQW21-ITvjGxdU520EPTaMMxCGc_F0MLZR6-JSg"
+    },
     {
       "id": "soon-SR0886784",
       "name": "Hey-Tin Rice Ball",
@@ -187,7 +199,7 @@
       "date": "2026-12-02",
       "status": "coming-soon",
       "sourceId": "SR0886784",
-      "blurb": "Rice ball shop planned on Hostetter Road in San Jose.",
+      "blurb": "Rice ball business planned on Hostetter Road in San Jose.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886784-450.webp"
     },
     {
@@ -199,7 +211,7 @@
       "date": "2026-11-30",
       "status": "coming-soon",
       "sourceId": "SR0886430",
-      "blurb": "Coffee shop planned on East Capitol Expressway in San Jose.",
+      "blurb": "Coffee business planned on East Capitol Expressway in San Jose.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886430-450.webp"
     },
     {
@@ -247,7 +259,7 @@
       "date": "2026-11-20",
       "status": "coming-soon",
       "sourceId": "SR0886645",
-      "blurb": "Momo kitchen planned on West El Camino Real in Sunnyvale.",
+      "blurb": null,
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886645-450.webp"
     },
     {
@@ -297,6 +309,18 @@
       "sourceId": "SR0883776",
       "blurb": "Food business planned on University Avenue in Palo Alto.",
       "photoRef": "places/ChIJA-9NXQC7j4ARHw3OIce4aA4/photos/Ab43m-tteBzecbMVt0r8veRwlsaIY6DZJJifGrxlZjqnHT4q7NB_Jetg49BYqHtEJ0HbhpoD7FZqqCHC7g4jOHEf8a_XRaIOTGqKdFXRem4b62fPMsnBQLkM-E1dWPOachxItXeXncyBBIiZOiBQ7z9ip1V6c_k6JBGcJPizTC0R2tKptbAB2RjagJkGRvOJ7puDKTrgxcRPrer5HsGANJ85FfcSbkvsgHr17S1u2oV9-u8VgvZYEcNjx2z79AvY73IT6t5tvAroiEH9t1Ack1FvpKNKInwdiYJeNJb-f-bCnwEI9QC1DnGXR7GRSbqm4ylskL9u70iOWLaO-4XOV723GPdwK_mN2pC9d_sTyLnpKUg58vT8cEag58szSPx4nOGoV9iEKf14OiEEPOKlRMeHTXKC-jsqow92unkpJBwfkwLwWP_8Y6MWtbaW2lIdN_-8"
+    },
+    {
+      "id": "soon-SR0886238",
+      "name": "Maison Saigon",
+      "address": "611 Emerson St",
+      "cityId": "palo-alto",
+      "cityName": "PALO ALTO",
+      "date": "2026-11-06",
+      "status": "coming-soon",
+      "sourceId": "SR0886238",
+      "blurb": "Food business planned on Emerson Street in Palo Alto.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886238-450.webp"
     }
   ]
 }
