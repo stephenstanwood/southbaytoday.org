@@ -265,6 +265,21 @@ alone would miss that ordering regression.
   Match the visible heading and occurrence date, retain event-scoped body
   admission/audience evidence, and never turn a started single-day workshop
   into an ongoing exhibit. See `qa/2026-11-07-0107z-fact-check.md`.
+  The museum files its [BayLUG Holiday LEGO Show](https://www.moah.org/moahevents/baylug-holiday-lego-show)
+  as one Squarespace record spanning the whole run. The calendar still carried
+  it on December 6, but the generic run mapper discarded the record after its
+  December 5 opening time. Build dated occurrences only on the Saturdays and
+  Sundays in the museum's published interval. For December 5, 2026 through
+  January 9, 2027, [BayLUG](https://baylug.org/baylug_event/annual-holiday-show-2026-2027/)
+  confirms 11 AM to 4 PM with last admission at 3:30 PM and no listed weekend
+  exceptions.
+- The Christmas Crèche Exhibit reads its organizer's
+  [Plan Your Visit page](https://www.christmascreche.org/plan-your-visit).
+  The site's robots policy allows this public, server-rendered Wix page. The
+  adapter uses the explicit season and daily hours, checks each program
+  heading against that season, and includes the day's marionette times and
+  evening program on the exhibit listing. Expired seasons produce no rows.
+  An unreadable page or a broken schedule surfaces as a source error.
 - San Jose Theaters (California Theatre, San Jose Civic, Center for the
   Performing Arts, Montgomery Theater) moved from sanjosetheaters.org to Visit
   San Jose in September 2026. The old All-in-One Event Calendar iCal export

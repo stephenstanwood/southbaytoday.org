@@ -139,7 +139,8 @@ import {
   verifyMarketScheduleSource,
 } from "../src/lib/south-bay/marketOccurrence.mjs";
 import { findMontalvoPerformanceUrl, parseMontalvoOccurrencePage } from "../src/lib/south-bay/montalvoOccurrence.mjs";
-import { PUBLIC_SQUARESPACE_CALENDARS, fetchSquarespacePublicItems } from "./lib/squarespace-public-events.mjs";
+import { MOAH_CALENDAR_URL, PUBLIC_SQUARESPACE_CALENDARS, fetchSquarespacePublicItems, moahBayLugOccurrences } from "./lib/squarespace-public-events.mjs";
+import { CHRISTMAS_CRECHE_VISIT_URL, parseChristmasCrecheVisit } from "./lib/christmas-creche-events.mjs";
 import { mergeLosGatosSummerConcerts } from "./lib/los-gatos-summer-concerts-2026.mjs";
 import { mergePaloAltoStateOfTheCity } from "./lib/palo-alto-state-of-the-city-2026.mjs";
 import { mergeCampbellOktoberfest } from "./lib/campbell-oktoberfest-2026.mjs";
@@ -1099,6 +1100,8 @@ const SOURCE_EVENT_ACRONYMS = [
   // KCAT Public Media, the Los Gatos station that live-streams the Children's
   // Holiday Parade. https://lgsrecreation.org/holidayparade/
   "KCAT",
+  // The Christmas Crèche Exhibit credits the CRANDAL Chamber Group.
+  "CRANDAL",
   // Stanford's Entrepreneurial Thought Leaders speaker series.
   "ETL",
   // Korean Peninsula Energy Development Organization, as published in
@@ -2239,7 +2242,7 @@ function polishDescription(text) {
   // Keep source-supplied brand/artwork spelling intact through camel-case
   // splitting and sentence capitalization, including sentence-initial iPad.
   const sourceNames = [];
-  t = t.replace(/\b(?:OpenAI|ChatGPT|SketchUp|LinkedIn|OverDrive|iPads?|FlipaClip|DreamWorks|MacArthur|BayPiggies|WayV|eBay|patty chang: surfacing|JJJJ ?Jerome Ellis)\b/g,
+  t = t.replace(/\b(?:OpenAI|ChatGPT|SketchUp|LinkedIn|OverDrive|iPads?|FlipaClip|DreamWorks|MacArthur|BayPiggies|WayV|eBay|iSing Silicon Valley|patty chang: surfacing|JJJJ ?Jerome Ellis)\b/g,
     (name) => `\uE003${sourceNames.push(name) - 1}\uE004`);
   // Rich-text editors leak zero-width spacing into otherwise plain prose.
   // Keep word breaks, remove word-joiner/BOM noise, and leave ZWJ emoji and
@@ -9391,7 +9394,7 @@ function squarespaceCost(title, copy, source) {
 }
 
 // Shared Squarespace mapping; MHP reads its permitted public HTML pages.
-async function fetchSquarespaceEvents(pageUrl, source, defaultCity, defaultVenue, defaultAddress, { now = new Date() } = {}) {
+async function fetchSquarespaceEvents(pageUrl, source, defaultCity, defaultVenue, defaultAddress, { now = new Date(), fetchImpl, wait } = {}) {
   console.log(`  ⏳ ${source}...`);
   try {
     let items;
@@ -9400,7 +9403,7 @@ async function fetchSquarespaceEvents(pageUrl, source, defaultCity, defaultVenue
     } else if (PUBLIC_SQUARESPACE_CALENDARS.has(pageUrl)) {
       // These sites' robots policies exclude ?format=json; their ordinary
       // public calendars link dated HTML pages with exact Event schemas.
-      items = await fetchSquarespacePublicItems(pageUrl, { headers: { "User-Agent": UA } });
+      items = await fetchSquarespacePublicItems(pageUrl, { headers: { "User-Agent": UA }, fetchImpl, wait });
     } else {
       const res = await fetch(`${pageUrl}?format=json`, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(15_000) });
       if (!res.ok) throw new Error(`${res.status}`);
@@ -9409,8 +9412,8 @@ async function fetchSquarespaceEvents(pageUrl, source, defaultCity, defaultVenue
     }
 
     const events = items
-      .map((item) => {
-        if (!item.startDate || !item.title) return null;
+      .flatMap((item) => {
+        if (!item.startDate || !item.title) return [];
         const start = new Date(item.startDate);
         const end = item.endDate ? new Date(item.endDate) : null;
         const loc = item.location || {};
@@ -9427,48 +9430,48 @@ async function fetchSquarespaceEvents(pageUrl, source, defaultCity, defaultVenue
         // and Collage Capsules previews omit the full bodies' explicit FREE.
         // Use the already-fetched body without lengthening the display copy.
         const eventText = `${desc} ${stripHtml(item.body || "")}`;
-        // Museums on Squarespace file a months-long show as one item whose
-        // start date is opening day. JAMsj's "Now on View" redress exhibit runs
-        // Feb–Sep and was being dropped the day after it opened.
-        const run = resolveRunWindow(start, end, now, {
-          title: item.title,
-          description: eventText,
-          venue,
-        });
-        if (!run) return null;
         const fullUrl = item.fullUrl
           ? (item.fullUrl.startsWith("http") ? item.fullUrl : pageUrl.replace(/\/[^/]*$/, "") + item.fullUrl)
           : pageUrl;
-
-        return {
-          id: h(source.toLowerCase().replace(/[^a-z]/g, ""), fullUrl, isoDate(start)),
-          title: item.title.trim(),
+        const idPrefix = source.toLowerCase().replace(/[^a-z]/g, "");
+        const weekendVisits = pageUrl === MOAH_CALENDAR_URL ? moahBayLugOccurrences(item, isoDate(now)) : null;
+        // Museums on Squarespace file an exhibition as one item whose start
+        // date is opening day. Retain the existing handling for those runs.
+        const run = weekendVisits ? null : resolveRunWindow(start, end, now, { title: item.title, description: eventText, venue });
+        if (!weekendVisits && !run) return [];
+        const slots = weekendVisits ?? [{
           date: isoDate(run.date),
           displayDate: displayDate(run.date),
           time: run.ongoing ? null : displayTime(start),
-          endTime: run.ongoing
-            ? null
-            : (end && end.getTime() !== start.getTime() ? displayTime(end) : null),
+          endTime: run.ongoing ? null : (end && end.getTime() !== start.getTime() ? displayTime(end) : null),
           ...(run.ongoing ? { ongoing: true } : {}),
+        }];
+        const category = weekendVisits ? "family"
+          : (pageUrl === MHP_CALENDAR_URL ? item.category : undefined) ?? inferCategory(item.title, desc, "", venue);
+        const cost = squarespaceCost(item.title, eventText, source);
+        const kidFriendly = weekendVisits !== null || squarespaceKidFriendly(item.title, eventText);
+        return slots.map(({ description, ...slot }) => ({
+          id: h(idPrefix, fullUrl, weekendVisits ? slot.date : isoDate(start)),
+          title: item.title.trim(),
+          ...slot,
           venue,
           address: addr,
           city,
           ...(locality ? { locality } : {}),
-          category: (pageUrl === MHP_CALENDAR_URL ? item.category : undefined) ?? inferCategory(item.title, desc, "", venue),
-          cost: squarespaceCost(item.title, eventText, source),
-          description: desc,
+          category,
+          cost,
+          description: description ?? desc,
           url: fullUrl,
           source,
-          kidFriendly: squarespaceKidFriendly(item.title, eventText),
-        };
-      })
-      .filter(Boolean);
+          kidFriendly,
+        }));
+      });
 
     console.log(`  ✅ ${source}: ${events.length} events`);
     return events;
   } catch (err) {
     console.log(`  ⚠️  ${source}: ${err.message}`);
-    if (STRICT_EVENT_REFRESH) throw err;
+    if (STRICT_EVENT_REFRESH || pageUrl === MOAH_CALENDAR_URL) throw err;
     return [];
   }
 }
@@ -9504,14 +9507,31 @@ async function fetchMexicanHeritagePlazaEvents(options) {
   );
 }
 
-async function fetchMuseumOfAmericanHeritageEvents() {
+async function fetchMuseumOfAmericanHeritageEvents(options) {
   return fetchSquarespaceEvents(
-    "https://www.moah.org/moahevents",
+    MOAH_CALENDAR_URL,
     "Museum of American Heritage",
     "palo-alto",
     "Museum of American Heritage",
     "351 Homer Avenue, Palo Alto, CA 94301",
+    options,
   );
+}
+
+async function fetchChristmasCrecheEvents({ today = todayPT(), fetchImpl = fetch } = {}) {
+  const html = await fetchText(CHRISTMAS_CRECHE_VISIT_URL, { fetchImpl });
+  return parseChristmasCrecheVisit(html, today).map((occurrence) => ({
+    ...occurrence,
+    id: h("christmascreche", occurrence.date),
+    title: "Christmas Crèche Exhibit",
+    displayDate: displayDate(parseDatePT(occurrence.date)),
+    city: "palo-alto",
+    category: "family",
+    cost: "free",
+    kidFriendly: true,
+    url: CHRISTMAS_CRECHE_VISIT_URL,
+    source: "Christmas Crèche Exhibit",
+  }));
 }
 
 // Hicklebee's live adapter retired 2026-10-22. Its current robots policy
@@ -11711,7 +11731,8 @@ export function eventSourceDefinitions() {
     source(fetchGambleGardenEvents, { label: "Gamble Garden", preserveOnTransientFailure: true }),
     source(fetchMidpenEvents, { label: "Midpen Open Space" }),
     source(fetchMexicanHeritagePlazaEvents),
-    source(fetchMuseumOfAmericanHeritageEvents),
+    source(fetchMuseumOfAmericanHeritageEvents, { label: "Museum of American Heritage" }),
+    source(fetchChristmasCrecheEvents, { label: "Christmas Crèche Exhibit" }),
     source(fetchPlaywrightEvents, { label: "Playwright source snapshot", critical: true }),
     source(fetchInboundEvents, { label: "Inbound newsletter snapshot", critical: true }),
   ];

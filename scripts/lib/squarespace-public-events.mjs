@@ -1,11 +1,51 @@
 import { stripHtml } from "./event-html.mjs";
-import { isoDate } from "./dates.mjs";
+import { addIsoDays, displayDate, displayTime, isoDate, isoDateParts, parseDatePT } from "./dates.mjs";
+import { normalizeClockTime } from "./clock-time.mjs";
+
+export const MOAH_CALENDAR_URL = "https://www.moah.org/moahevents";
 
 export const PUBLIC_SQUARESPACE_CALENDARS = new Set([
-  "https://www.moah.org/moahevents",
+  MOAH_CALENDAR_URL,
   "https://www.keplers.org/upcoming-events-internal",
   "https://www.eastwestbooks.org/events",
 ]);
+
+// Squarespace supplies the first and last dates. Only the museum's
+// event-specific visiting hours establish which days inside the range are open.
+export function moahBayLugOccurrences(item, today) {
+  if (!/^BayLUG Holiday LEGO®? Show$/i.test(item.title) || !item.endDate) return null;
+  const first = isoDate(new Date(item.startDate));
+  const last = isoDate(new Date(item.endDate));
+  if (first === last) return null;
+  if (last < today) return [];
+
+  const text = stripHtml(item.body);
+  const hours = text.match(/\bSaturdays? (?:and|&) Sundays?(?: only)?[,.]?\s+(\d{1,2}(?::\d{2})?\s*[ap]m)\s*(?:[-–—]|to)\s*(\d{1,2}(?::\d{2})?\s*[ap]m)\b/i);
+  const time = displayTime(new Date(item.startDate));
+  const advertisedEnd = displayTime(new Date(item.endDate));
+  if (!hours || !time || !advertisedEnd
+    || normalizeClockTime(hours[1]) !== time || normalizeClockTime(hours[2]) !== advertisedEnd
+    || /\b(?:except|closed|cancell?ed|postponed)\b/i.test(text) || last > addIsoDays(first, 90)) {
+    throw new Error(`Unrecognized BayLUG Holiday Show schedule: ${item.fullUrl}`);
+  }
+
+  // The club distinguishes last admission from closing for the 2026 run.
+  // https://baylug.org/baylug_event/annual-holiday-show-2026-2027/
+  const confirmed2026Hours = first === "2026-12-05" && last === "2027-01-09"
+    && time === "11:00 AM" && advertisedEnd === "3:30 PM";
+  const endTime = confirmed2026Hours ? "4:00 PM" : advertisedEnd;
+  const hasSpaceDisplay = /\bouter space\b/i.test(text) && /\btens of thousands of LEGO\b/i.test(text);
+  const occurrences = [];
+  for (let date = first < today ? today : first; date <= last; date = addIsoDays(date, 1)) {
+    if (![0, 6].includes(isoDateParts(date).weekday)) continue;
+    occurrences.push({
+      date, displayDate: displayDate(parseDatePT(date)), time, endTime,
+      ...(confirmed2026Hours ? { attendanceNote: `Last admission at ${advertisedEnd}.` } : {}),
+      ...(hasSpaceDisplay ? { description: "Explore outer space built from tens of thousands of LEGO bricks by the Bay Area LEGO Users Group." } : {}),
+    });
+  }
+  return occurrences;
+}
 
 /** Read only links in the public calendar's upcoming-event cards. */
 export function parseSquarespacePublicCalendar(html, calendarUrl) {
