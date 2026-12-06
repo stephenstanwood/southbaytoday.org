@@ -511,6 +511,13 @@ const CORRECTIONS = [
       && event.url === "https://losgatos.aspendiscovery.org/Union/Search?view=list&lookfor=Stephanie%20Krzywonos&searchIndex=Keyword&searchSource=local",
     facts: { url: "https://www.losgatosca.gov/2338/Book-Clubs" },
   },
+  // The dated library calendar lists this under Food and Drink.
+  {
+    date: "2026-12-09",
+    url: "https://losgatosca.libcal.com/event/17377130",
+    facts: { category: "food" },
+    appendAttendanceNote: "The swap meets in the Conference Room.",
+  },
   {
     date: "2026-12-13",
     url: "https://losgatosca.libcal.com/event/18082692",

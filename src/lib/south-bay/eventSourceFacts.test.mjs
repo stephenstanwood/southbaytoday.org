@@ -443,6 +443,25 @@ test("dated attendance corrections keep public listings and remove their ineligi
   assert.deepEqual(applyVerifiedEventFacts(bookClub), bookClub);
 });
 
+test("the Los Gatos Cookbook Swap keeps the library's category and room on refresh", () => {
+  const event = {
+    date: "2026-12-09",
+    title: "Cookbook Swap",
+    url: "https://losgatosca.libcal.com/event/17377130",
+    venue: "Los Gatos Library",
+    category: "education",
+  };
+  const corrected = applyVerifiedEventFacts(event);
+  assert.deepEqual(corrected, {
+    ...event,
+    category: "food",
+    attendanceNote: "The swap meets in the Conference Room.",
+  });
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+  const otherDate = { ...event, date: "2026-12-16" };
+  assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
+});
+
 test("dated source corrections retain public admission and venue facts on refresh", () => {
   const screening = {
     date: "2026-12-03", url: "https://events.stanford.edu/event/film-screening-of-ulya",
