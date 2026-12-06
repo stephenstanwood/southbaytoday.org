@@ -50,6 +50,7 @@ test("Campbell's independently booked winter and spring sessions stay on their o
   const runs = events.filter((event) => event.date === "2027-02-06" && event.title.includes("Valentine Fun Run"));
   assert.deepEqual(runs.map((event) => event.title), ["Campbell Valentine Fun Run"]);
   assert.equal(runs[0].venue, "Campbell Park");
+  assert.equal(runs[0].category, "community");
   assert.equal(runs[0].time, "9:00 AM");
   assert.match(runs[0].costNote, /\$15 for ages 6 and under/);
   for (const event of [...nights, ...runs]) {

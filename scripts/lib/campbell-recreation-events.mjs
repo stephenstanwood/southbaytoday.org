@@ -40,7 +40,7 @@ export const CAMPBELL_RECREATION_EVENTS = [
     endTime: "11:30 AM",
     venue: "Campbell Park",
     address: "E Campbell Ave & Gilman Ave, Campbell, CA 95008",
-    category: "sports",
+    category: "community",
     costNote: "$50 for the 5K or 10K, $25 for ages 21 and under. The Kids’ Dash is $15 for ages 6 and under.",
     description: "The 50th annual run and walk follows the Los Gatos Creek Trail. The Kids’ Dash starts at 9 AM, the 10K at 9:15 AM and the 5K at 9:25 AM.",
     url: "https://www.campbellca.gov/valentine",

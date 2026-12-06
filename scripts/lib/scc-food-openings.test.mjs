@@ -104,6 +104,22 @@ test("newer school, mobile-food and vending finals remain intentional exclusions
   assert.equal(shouldSkip({ business_name: "CAFE BISTRO", city: "MOUNTAIN VIEW" }), false);
 });
 
+test("the late final inspection of Urban Grill's 2022 plan stays out of the food radar", () => {
+  const record = {
+    record_id: "SR0867819",
+    business_name: "E-URBAN GRILL INDIAN CUISINE",
+    site_location: "1214 APOLLO WY # 404B, SUNNYVALE CA 94085",
+    city: "SUNNYVALE",
+    received_date: "2022-01-07T00:00:00.000",
+    final_inspection: "2026-12-03T00:00:00.000",
+  };
+  assert.equal(shouldSkip(record), true);
+  assert.equal(shouldSkip({ ...record, record_id: "another-record" }), false);
+
+  const feed = JSON.parse(readFileSync(new URL("../../src/data/south-bay/scc-food-openings.json", import.meta.url)));
+  assert.ok([...feed.opened, ...feed.inspections, ...feed.comingSoon].every((row) => row.sourceId !== record.record_id));
+});
+
 test("food photos shared across different cities are suppressed across feed groups and cached as missing", () => {
   const inspection = {
     sourceId: "SR0884734", name: "Bonbon Matcha", cityId: "palo-alto",

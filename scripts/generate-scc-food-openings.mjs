@@ -254,6 +254,11 @@ const BLURB_OVERRIDES = {
 
 // Source IDs to explicitly skip — non-public venues, existing restaurants with equipment-only permits, etc.
 const SOURCE_ID_SKIP = new Set([
+  // Urban Grill's 2022 plan was finalized in December 2026. The county
+  // recorded a routine inspection at the same address in March 2024.
+  // https://data.sccgov.org/resource/skd7-7ix3.json?record_id=SR0867819
+  // https://stgencep.sccgov.org/sccdineout/INSPECTIONREPORT_DAGVCLY0M.pdf
+  "SR0867819",
   // Tenant improvements at operating businesses. Match the permit IDs so a
   // separate opening at another branch remains eligible.
   // County inspections show the diner was already operating at this address.
