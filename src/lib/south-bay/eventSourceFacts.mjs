@@ -3050,7 +3050,7 @@ const CORRECTIONS = [
     facts: { category: "family", registration: REGISTRATION_NONE },
   },
   // The organizer confirms the four dated sale sessions. Only the Thursday
-  // preview requires membership, which attendees can buy at the door.
+  // preview requires membership. Sunday's sale charges $5 per bag.
   // https://friendsofthemilpitaslibrary.org/booksales.php
   // https://friendsofthemilpitaslibrary.org/membership.php
   ...[
@@ -3060,6 +3060,7 @@ const CORRECTIONS = [
     ["2026-12-06", "6aece6bc30b4d5b2f42beee4"],
   ].map(([date, id]) => {
     const preview = date === "2026-12-03";
+    const bargainDay = date === "2026-12-06";
     return {
       date,
       url: `https://sccl.bibliocommons.com/events/${id}`,
@@ -3067,6 +3068,10 @@ const CORRECTIONS = [
       facts: {
         category: "market",
         ...(preview && { cost: "low", costNote: "$5 individual or $10 family membership for nonmembers" }),
+        ...(bargainDay && {
+          description: "The Friends of the Milpitas Library winter sale is open to the public from 10 AM to 4 PM on Bargain Day. Fill a paper grocery bag with books and media for $5.",
+          blurb: "Fill a paper grocery bag with books and media for $5 on the last day of the Milpitas Library winter book sale.",
+        }),
       },
       ...(preview && {
         appendAttendanceNote: "Members-only preview. Nonmembers can join at the door for $5 individually or $10 per family. Enter at the rear (east side) of the library.",

@@ -4185,7 +4185,7 @@ test("Cars and Croissants uses Santana Row's explicit spectator admission and dr
   assert.equal(applyVerifiedEventFacts({ ...event, cost: "paid", costNote: "$5 spectator admission" }).cost, "paid");
 });
 
-test("Milpitas winter book sale applies the membership charge only to the preview", () => {
+test("Milpitas winter book sale distinguishes preview admission and Bargain Day prices", () => {
   const source = "https://sccl.bibliocommons.com";
   const preview = { date: "2026-12-03", cost: "free", category: "education",
     url: `${source}/events/6aece6bc30b4d5b2f42beee1` };
@@ -4196,6 +4196,23 @@ test("Milpitas winter book sale applies the membership charge only to the previe
   assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
   const publicSale = { ...preview, date: "2026-12-04", url: `${source}/v2/events/6aece6bc30b4d5b2f42beee2` };
   assert.deepEqual(applyVerifiedEventFacts(publicSale), { ...publicSale, category: "market" });
+
+  const sunday = {
+    ...publicSale,
+    date: "2026-12-06",
+    url: source + "/events/6aece6bc30b4d5b2f42beee4",
+    description: "Books: $1.50 per inch. Bargain Day Sales: $5 per paper grocery bag.",
+    blurb: "Browse books priced by the inch.",
+  };
+  const bargainDay = applyVerifiedEventFacts(sunday);
+  assert.match(bargainDay.description, /Bargain Day.*bag with books and media for \$5/);
+  assert.match(bargainDay.blurb, /paper grocery bag with books and media for \$5/);
+  assert.equal(bargainDay.cost, "free");
+  assert.equal(bargainDay.url, sunday.url);
+  assert.deepEqual(applyVerifiedEventFacts(bargainDay), bargainDay);
+
+  const saturday = { ...sunday, date: "2026-12-05", url: source + "/events/6aece6bc30b4d5b2f42beee3" };
+  assert.deepEqual(applyVerifiedEventFacts(saturday), { ...saturday, category: "market" });
 });
 
 test("Cupertino's Big Bunny calendar distinguishes the race start from same-day registration", () => {
