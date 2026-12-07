@@ -6102,6 +6102,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        /^Dance to a Daft Punk-themed night, open to guests (\d+) and over with valid ID required at the door\.$/g,
+        "Dance at this Daft Punk-themed event. Guests must be $1 or older and show valid ID at the door.",
+      ],
+      [
         "Watch the touring musical comedy Mrs. Doubtfire at the San Jose Center for the Performing Arts, a story about what " +
         "people do to stay together.",
         "See Mrs. Doubtfire, a touring musical comedy about what people do to stay together, at the San Jose Center for the " +
