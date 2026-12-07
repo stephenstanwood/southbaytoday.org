@@ -5108,9 +5108,11 @@ const EDITS = {
         /How to Access: Check the Vintage Media Lab page\. If appointments are still available for the month, click the (Book@(?:Mitchell Park|Rinconada)) button near the top of the page\. Otherwise, check back on the first Monday of the month for another chance to sign up\. Each appointment includes a skilled volunteer or staff person to assist you\./g,
         "To book, check the Vintage Media Lab page. If appointments are available for the month, select $1 near the top of the page. Otherwise, check back on the first Monday of the month. A skilled volunteer or staff member will be there to help during each appointment.",
       ],
+      // The lab recommends a laptop and lists storage options for different equipment.
+      // https://library.cityofpaloalto.org/vintage-media-lab/
       [
         "What to Bring: Laptop; SD Card, Memory Card; USB Drive, Flash Drive or Memory Stick; External Hard Drive; Your Vintage Media!",
-        "Bring your vintage media, along with a laptop, a memory card (such as an SD card), a USB drive (such as a flash drive or memory stick), and an external hard drive.",
+        "Bring your vintage media and a way to save your files, such as an SD card, a USB drive, or an external drive. The library recommends bringing a laptop.",
       ],
       [
         "Here are links to a few videos from Nathan's YouTube channel to put you in the mood: The Vision by Rob Reich, May 2025; Comes Love, October 2022; House of the Rising Sun, December 2024.",

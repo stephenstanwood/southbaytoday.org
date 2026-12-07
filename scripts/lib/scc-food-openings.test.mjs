@@ -562,15 +562,25 @@ test("minor remodels and single-fixture adds are not openings", () => {
   }), true);
 });
 
-test("an operating restaurant's plan approval is excluded by its county record ID", () => {
-  const record = {
-    business_name: "RTI HEARTH BBQ",
-    site_location: "1151 S DE ANZA BL., SAN JOSE, CA 95129",
-    city: "SAN JOSE",
-    record_id: "SR0886680",
-  };
-  assert.equal(shouldSkip(record), true);
-  assert.equal(shouldSkip({ ...record, record_id: "different-record" }), false);
+test("operating restaurants' plan approvals are excluded by county record ID", () => {
+  const records = [
+    {
+      business_name: "RTI HEARTH BBQ",
+      site_location: "1151 S DE ANZA BL., SAN JOSE, CA 95129",
+      city: "SAN JOSE",
+      record_id: "SR0886680",
+    },
+    {
+      business_name: "E-IMPERIO GAUCHO",
+      site_location: "89 W EL CAMINO REAL, MOUNTAIN VIEW, CA 94040",
+      city: "MOUNTAIN VIEW",
+      record_id: "SR0884822",
+    },
+  ];
+  for (const record of records) {
+    assert.equal(shouldSkip(record), true);
+    assert.equal(shouldSkip({ ...record, record_id: "different-record" }), false);
+  }
 });
 
 test("a misspelled plan approval for a previously inspected restaurant is excluded by record ID", () => {

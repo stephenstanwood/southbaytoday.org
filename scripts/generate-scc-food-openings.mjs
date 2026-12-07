@@ -255,6 +255,10 @@ const BLURB_OVERRIDES = {
 
 // Source IDs to explicitly skip — non-public venues, existing restaurants with equipment-only permits, etc.
 const SOURCE_ID_SKIP = new Set([
+  // Império Gaúcho takes dining reservations at the same Mountain View address.
+  // https://www.imperiogauchousa.com/contact-us
+  // https://www.opentable.com/r/imperio-gaucho-brazilian-steakhouse-mountain-view
+  "SR0884822",
   // The county inspected Tortas Ahogadas Atemajac at 1535 S Winchester
   // in August. The December plan approval misspells the name as ATEMJAC.
   // https://eservices.sccgov.org/facilityinspection/Home/ShowDetail/PR0301391
