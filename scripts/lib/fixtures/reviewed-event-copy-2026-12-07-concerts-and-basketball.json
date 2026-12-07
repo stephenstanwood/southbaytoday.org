@@ -1,0 +1,66 @@
+{
+  "reviewedAt": "2026-12-07T15:41:08.343Z",
+  "baseRevision": "8e8eca2174bb03072268ad5d9311a3b7b569b08a",
+  "cases": [
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "inbound-a82178b4b595ccd7",
+          "title": "SHS Jazz & Choir Winter Concert",
+          "venue": "McAfee Performing Arts and Lecture Center",
+          "url": "https://www.saratogamusicboosters.org/events.html",
+          "date": "2026-12-09"
+        }
+      ],
+      "refreshed": "Hear Saratoga High School choir and jazz students perform their winter concert, with community members welcome to attend.",
+      "reviewed": "Hear Saratoga High School choir and jazz students perform their winter concert at the McAfee Performing Arts and Lecture Center. The public is welcome."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "inbound-6ef8ee160122c6b1",
+          "title": "SHS Orchestra Winter Concert",
+          "venue": "McAfee Performing Arts and Lecture Center",
+          "url": "https://www.saratogamusicboosters.org/events.html",
+          "date": "2026-12-11"
+        }
+      ],
+      "refreshed": "Hear Saratoga High School orchestra students perform their winter concert, with community members invited to take a seat in the audience.",
+      "reviewed": "Hear Saratoga High School orchestra students perform their winter concert at the McAfee Performing Arts and Lecture Center. The public is welcome."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "inbound-e4a5d609e5ce17b1",
+          "title": "SHS Band Winter Concert",
+          "venue": "McAfee Performing Arts and Lecture Center",
+          "url": "https://www.saratogamusicboosters.org/events.html",
+          "date": "2026-12-08"
+        }
+      ],
+      "refreshed": "Hear Saratoga High School band students perform their winter concert, with community members welcome to attend the evening show.",
+      "reviewed": "Hear the Saratoga High School band play its winter concert at the McAfee Performing Arts and Lecture Center. The evening performance is open to the public."
+    },
+    {
+      "source": "SJSU Events",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sjsu-a8e3b769458d66dd",
+          "title": "Men's Basketball - San Jose State vs. Grand Canyon",
+          "venue": "Provident Credit Union Event Center",
+          "url": "https://events.sjsu.edu/event/mens-basketball-san-jose-state-vs-grand-canyon-7050",
+          "date": "2027-01-13"
+        }
+      ],
+      "refreshed": "Catch a Wednesday night men's college basketball game as the Spartans host Grand Canyon on their home court in San Jose.",
+      "reviewed": "On Wednesday night in San José, the Spartans host Grand Canyon in men's college basketball."
+    }
+  ]
+}

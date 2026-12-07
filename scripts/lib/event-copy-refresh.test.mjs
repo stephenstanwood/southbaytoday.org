@@ -379,10 +379,16 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 const saratogaWinterConcertsFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-07-saratoga-winter-concerts.json", import.meta.url)));
 audits.push(saratogaWinterConcertsFixture);
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-07-cookbook-swap-and-trl.json", import.meta.url))));
+const concertsAndBasketballFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-07-concerts-and-basketball.json", import.meta.url)));
+audits.push(concertsAndBasketballFixture);
 const cardinalAndLightsFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-04-cardinal-and-fantasy-of-lights.json", import.meta.url)));
 
 test("Saratoga concert blurbs use McAfee only when the listing confirms that venue", () => {
-  for (const { events, source, refreshed, reviewed } of saratogaWinterConcertsFixture.cases) {
+  const concertCases = [
+    ...saratogaWinterConcertsFixture.cases,
+    ...concertsAndBasketballFixture.cases.filter(({ source }) => source === "City Newsletter"),
+  ];
+  for (const { events, source, refreshed, reviewed } of concertCases) {
     const event = { ...events[0], source, blurb: refreshed };
     assert.deepEqual(polishReviewedEventCopy(event), { ...event, blurb: reviewed });
     for (const updated of [

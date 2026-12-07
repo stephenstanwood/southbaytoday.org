@@ -6075,6 +6075,10 @@ const EDITS = {
         "Watch San Jose State take on Grand Canyon in a men's college basketball game under the lights.",
         "Watch San Jose State take on Grand Canyon in a men's college basketball game.",
       ],
+      [
+        "Catch a Wednesday night men's college basketball game as the Spartans host Grand Canyon on their home court in San Jose.",
+        "On Wednesday night in San José, the Spartans host Grand Canyon in men's college basketball.",
+      ],
       [/\bat Provident Credit Union Event Center\b/g, "at the Provident Credit Union Event Center"],
       ["Hear a Candlelight concert at Hammer Theatre Center built around the title pairing of Queen and ABBA.", "Hear Queen and ABBA songs in a Candlelight concert at Hammer Theatre Center."],
       [
@@ -6982,15 +6986,24 @@ export function polishReviewedEventCopy(event) {
       && next.description === "Join Maggie Dethloff, Assistant Curator of Photography and New Media, on this special tour of California Current: Art and Histories from the Bay Area. RSVP here.") {
     next.description = "Tour California Current: Art and Histories from the Bay Area with Maggie Dethloff, assistant curator of photography and new media.";
   }
-  // Carry the verified venue into the two concert blurbs that still say "at the school".
+  // Use the venue confirmed on the listing in reviewed Saratoga winter concert blurbs.
   if (next.source === "City Newsletter"
       && next.url === "https://www.saratogamusicboosters.org/events.html"
       && next.venue === "McAfee Performing Arts and Lecture Center"
       && typeof next.blurb === "string") {
-    next.blurb = next.blurb.replace(
-      /^(Hear Saratoga High School (?:choir and jazz|orchestra) students perform their winter concert) at the school\.$/,
-      `$1 at the ${next.venue}.`,
-    );
+    next.blurb = next.blurb
+      .replace(
+        /^(Hear Saratoga High School (?:choir and jazz|orchestra) students perform their winter concert) at the school\.$/,
+        `$1 at the ${next.venue}.`,
+      )
+      .replace(
+        /^(Hear Saratoga High School (?:choir and jazz|orchestra) students perform their winter concert), with community members (?:welcome to attend|invited to take a seat in the audience)\.$/,
+        `$1 at the ${next.venue}. The public is welcome.`,
+      )
+      .replace(
+        "Hear Saratoga High School band students perform their winter concert, with community members welcome to attend the evening show.",
+        `Hear the Saratoga High School band play its winter concert at the ${next.venue}. The evening performance is open to the public.`,
+      );
   }
   // The campus calendar uses this same preview for several Candlelight programs.
   if (next.source === "SJSU Events" && next.title === "Candlelight - Christmas Carols on Strings"
