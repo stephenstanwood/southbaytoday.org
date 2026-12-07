@@ -252,7 +252,7 @@ function Hero({
             <strong>{fmt(stats.total)}</strong> programs
           </li>
           <li>
-            <strong>{fmt(stats.posted)}</strong> with {index.latestSeason} dates
+            <strong>{fmt(stats.posted)}</strong> with {filters.breaks ? "upcoming" : index.latestSeason} dates
           </li>
           <li>
             <strong>{stats.cityCount}</strong> cities
@@ -673,8 +673,8 @@ export default function CampsView({ buildDayPt, seed }: { buildDayPt?: string; s
 
   const pool = useMemo(() => (full ? termRows(full, filters.breaks) : []), [full, filters.breaks]);
   const stats = useMemo(
-    () => (full ? termStats(pool, full, today) : seed?.stats),
-    [full, pool, today, seed],
+    () => (full ? termStats(pool, full, today, filters.breaks) : seed?.stats),
+    [full, pool, today, seed, filters.breaks],
   );
   const found = useMemo(
     () => (full ? findCamps(full, filters, today, pool) : null),
@@ -877,7 +877,7 @@ export default function CampsView({ buildDayPt, seed }: { buildDayPt?: string; s
           {(
             [
               ["aid", "Financial aid"],
-              ["posted", index.latestSeason + " dates"],
+              ["posted", filters.breaks ? "Upcoming dates" : index.latestSeason + " dates"],
               ["overnight", "Overnight"],
             ] as const
           ).map(([k, l]) => (

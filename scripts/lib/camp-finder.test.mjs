@@ -313,6 +313,26 @@ test("legacy coverage matches the provider across registrars and retains other t
   assert.deepEqual(index.stillToCheck.map((l) => l.name), ["Camp Cardinal at Stanford", "Mountain View Summer Camps"]);
 });
 
+test("a published lower age bound survives import and reads as 'and up'", () => {
+  // validate.py allows ages with only a minimum ("ages 12 and up"); on December 7, 2026 the importer
+  // dropped 36 of them, so their pages said the age was not stated.
+  const { snapshot, index, problems } = buildSnapshot(
+    [JSON.stringify(record({ ages: { min: 12, unit: "years" } }))],
+    { region: "r", regionName: "R" },
+  );
+  assert.deepEqual(problems, []);
+  assert.deepEqual(snapshot.programs[0].ages, { min: 12, max: null, unit: "years" });
+  assert.deepEqual(index.programs[0].ages, [12, null]);
+  assert.equal(formatAges([12, null]), "Ages 12 and up");
+  assert.equal(matchesAge([12, null], false, 17), true);
+  assert.equal(matchesAge([12, null], false, 11), false);
+  const reversed = buildSnapshot(
+    [JSON.stringify(record({ ages: { min: 12, max: 9, unit: "years" } }))],
+    { region: "r", regionName: "R" },
+  );
+  assert.equal(reversed.snapshot.programs[0].ages, null);
+});
+
 test("match typical ages in grades and honor specific topics in artwork", () => {
   assert.equal(matchesAge([2, 4], false, 2), true);
   assert.equal(matchesAge([0, 2], true, 5), true);

@@ -138,12 +138,14 @@ function addressLocations(address) {
   return address ? (address.multiple ?? [address]) : [];
 }
 
+/** Many camps publish only a lower bound ("ages 12 and up"), which the data
+ *  records as a minimum without a maximum: keep it, with `max: null`. */
 function normalizeAges(ages) {
   if (!ages || typeof ages !== "object") return null;
-  if (ages.min == null || ages.max == null || ages.min === "" || ages.max === "") return null;
+  if (ages.min == null || ages.min === "") return null;
   const min = Number(ages.min);
-  const max = Number(ages.max);
-  if (!Number.isFinite(min) || !Number.isFinite(max) || min > max) return null;
+  const max = ages.max == null || ages.max === "" ? null : Number(ages.max);
+  if (!Number.isFinite(min) || (max !== null && (!Number.isFinite(max) || min > max))) return null;
   return { min, max, unit: ages.unit === "grades" ? "grades" : "years" };
 }
 

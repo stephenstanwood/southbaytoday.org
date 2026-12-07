@@ -117,7 +117,10 @@ const ages = Array.from({ length: 17 }, (_, i) => i + 2);
           element,
           id: element.dataset.campRow!,
           text: element.dataset.campSearch ?? "",
-          ages: element.dataset.campAges ? element.dataset.campAges.split(",").map(Number) as [number, number] : null,
+          // "12," is a camp that gives only a minimum age ("12 and up").
+          ages: element.dataset.campAges
+            ? element.dataset.campAges.split(",").map((n) => n === "" ? null : Number(n)) as [number, number | null]
+            : null,
           grades: element.dataset.campGrades === "true",
           posted: element.dataset.campPosted === "true",
         })),
