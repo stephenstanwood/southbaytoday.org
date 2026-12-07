@@ -2060,17 +2060,6 @@ const CORRECTIONS = [
     matches: event => /^https:\/\/paloalto\.bibliocommons\.com\/(?:v2\/)?events\/69adb99845f57dfccb1945c[89a-d]\/?$/.test(event.url || ""),
     copyReplacements: [[/\s+on the second Sunday of every month,?(?=\s+at Mitchell Park Library\b)/i, ""]],
   },
-  // Evergreen's December 1 session is dated independently of the copied
-  // fourth-Tuesday schedule in both languages.
-  // https://sjpl.bibliocommons.com/v2/events/6a6270e288e9bf280032dae3
-  {
-    date: "2026-12-01",
-    matches: event => /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/6a6270e288e9bf280032dae3\/?$/.test(event.url || ""),
-    copyReplacements: [
-      [/, plus a special bilingual session on the fourth Tuesday of each month\.?/i, "."],
-      [/;\s*riêng thứ Ba tuần thứ tư hằng tháng sẽ có chương trình kể chuyện song ngữ đặc biệt\.?/iu, "."],
-    ],
-  },
   // The December 4 Knit-Alongs program lists Room 201A under Location and
   // Room 201B in its first-Friday instructions. Use the confirmed branch.
   // https://sccl.bibliocommons.com/v2/events/69309193caa2e62f001e8bc8
@@ -8997,21 +8986,6 @@ const CORRECTIONS = [
     venue: /^Blaney Plaza(?:, Downtown Saratoga)?$/i,
     facts: { url: "https://www.saratoga.ca.us/Calendar.aspx?EID=2695" },
   },
-  // Evergreen's dated occurrences are October 19 (Monday) and October 20
-  // (the third Tuesday), while their bilingual body repeats a fourth-Tuesday
-  // schedule. Keep both sessions and the separate Friday programming; omit
-  // only the conflicting clauses.
-  // Evidence: docs/qa/2026-10-18-1707-fact-check.md.
-  ...[
-    ["2026-10-19", "6a555243dee4ff5300c93bf4"],
-    ["2026-10-20", "6a5553c764ed854800a5510a"],
-  ].map(([date, sourceId]) => ({
-    date, url: `https://sjpl.bibliocommons.com/events/${sourceId}`,
-    copyReplacements: [
-      [/,\s+plus a special bilingual session on the fourth Tuesday of each month\b/gi, ""],
-      [/;\s*riêng thứ Ba tuần thứ tư hằng tháng sẽ có chương trình kể chuyện song ngữ đặc biệt/gi, ""],
-    ],
-  })),
   // This BioBlitz uses the Milpitas section of a trail spanning several cities.
   // The dated organizer page names the Ranch Drive entrance; its volunteer
   // listing requires Eventbrite registration. A trail name alone is not a city.
@@ -10928,6 +10902,25 @@ export function applyVerifiedEventFacts(event, { preserveTicketSlotTime = false,
         if (cadence.test(event[field] || "")) {
           event = { ...event, [field]: event[field].replace(cadence, "Come join us for our") };
         }
+      }
+    }
+  }
+  // Evergreen's October and December occurrence pages repeat a fourth-Tuesday
+  // schedule even on other dates. Keep the dated session and the separate
+  // Friday program in both languages.
+  // https://sjpl.bibliocommons.com/v2/events/6a5e909bf4e5db3d00c30f10
+  // https://sjpl.bibliocommons.com/v2/events/6a6270e288e9bf280032dae4
+  if (sjplId && event.date && event.venue === "Evergreen Library"
+      && /^Music and Movement in Vietnamese and English and Craft(?:\s*\/.*)?$/i.test(event.title || "")) {
+    const day = new Date(`${event.date}T12:00:00Z`);
+    const isFourthTuesday = day.getUTCDay() === 2 && day.getUTCDate() >= 22 && day.getUTCDate() <= 28;
+    if (Number.isFinite(day.getTime()) && !isFourthTuesday) {
+      for (const field of ["description", "blurb", "attendanceNote"]) {
+        if (typeof event[field] !== "string") continue;
+        const copy = event[field]
+          .replace(/,\s+plus a special bilingual session on the fourth Tuesday of each month\.?/i, ".")
+          .replace(/;\s*riêng thứ Ba tuần thứ tư hằng tháng sẽ có chương trình kể chuyện song ngữ đặc biệt\.?/iu, ".");
+        if (copy !== event[field]) event = { ...event, [field]: copy };
       }
     }
   }

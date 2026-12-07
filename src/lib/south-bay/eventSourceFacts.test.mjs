@@ -1885,21 +1885,36 @@ test("Quiz Club listings keep their individual schedules when the series has an 
   }
 });
 
-test("Evergreen's December 1 bilingual event keeps its date and separate Friday program", () => {
-  const event = {
-    date: "2026-12-01",
-    time: "4:30 PM",
-    url: "https://sjpl.bibliocommons.com/events/6a6270e288e9bf280032dae3",
-    description: "We host Vietnamese Storytime and Craft every Friday, plus a special bilingual session on the fourth Tuesday of each month. Free. No registration is required. "
-      + "Thứ Sáu hằng tuần có hoạt động kể chuyện và thủ công tiếng Việt; riêng thứ Ba tuần thứ tư hằng tháng sẽ có chương trình kể chuyện song ngữ đặc biệt. Chương trình hoàn toàn miễn phí và không cần phải đăng ký trước.",
-  };
-  const reviewed = {
-    ...event,
-    description: "We host Vietnamese Storytime and Craft every Friday. Free. No registration is required. "
-      + "Thứ Sáu hằng tuần có hoạt động kể chuyện và thủ công tiếng Việt. Chương trình hoàn toàn miễn phí và không cần phải đăng ký trước.",
-  };
-  assert.deepEqual(applyVerifiedEventFacts(event), reviewed);
-  assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+test("Evergreen's December bilingual listings keep each date and the separate Friday program", () => {
+  for (const [date, urlSuffix] of [
+    ["2026-12-01", "events/6a6270e288e9bf280032dae3"],
+    ["2026-12-07", "v2/events/6a5e909bf4e5db3d00c30f10"],
+    ["2026-12-08", "events/6a6270e288e9bf280032dae4"],
+  ]) {
+    const event = {
+      title: "Music and Movement in Vietnamese and English and Craft / Múa Hát Song Ngữ Anh-Việt và Thủ công",
+      venue: "Evergreen Library",
+      date,
+      time: "4:30 PM",
+      endTime: "5:30 PM",
+      cost: "free",
+      url: `https://sjpl.bibliocommons.com/${urlSuffix}`,
+      description: "We host Vietnamese Storytime and Craft every Friday, plus a special bilingual session on the fourth Tuesday of each month. Free. No registration is required. "
+        + "Thứ Sáu hằng tuần có hoạt động kể chuyện và thủ công tiếng Việt; riêng thứ Ba tuần thứ tư hằng tháng sẽ có chương trình kể chuyện song ngữ đặc biệt. Chương trình hoàn toàn miễn phí và không cần phải đăng ký trước.",
+    };
+    const reviewed = {
+      ...event,
+      description: "We host Vietnamese Storytime and Craft every Friday. Free. No registration is required. "
+        + "Thứ Sáu hằng tuần có hoạt động kể chuyện và thủ công tiếng Việt. Chương trình hoàn toàn miễn phí và không cần phải đăng ký trước.",
+    };
+    assert.deepEqual(applyVerifiedEventFacts(event), reviewed);
+    assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+    for (const unchanged of [
+      { ...event, date: "2026-12-22" },
+      { ...event, venue: "Other Library" },
+      { ...event, title: "Family Storytime" },
+    ]) assert.equal(applyVerifiedEventFacts(unchanged), unchanged);
+  }
 });
 
 test("Cupertino Knit-Alongs leaves the conflicting December 4 room for the library to confirm", () => {
