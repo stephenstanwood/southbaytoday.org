@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-07T19:09:33.867Z",
-  "eventCount": 4592,
+  "updatedAt": "2026-12-07T23:18:40.822Z",
+  "eventCount": 4598,
   "events": [
     {
       "id": "15fb1b8194a0",
@@ -108844,6 +108844,106 @@
       "firstSeenAt": "2026-11-16T02:46:45.510Z"
     },
     {
+      "id": "sjpl-69e68861defec6489cbf190f",
+      "title": "Tech Mentor: One-on-One Computer Help",
+      "date": "2026-12-07",
+      "displayDate": "Mon, Dec 7",
+      "time": "1:00 PM",
+      "endTime": "5:00 PM",
+      "venue": "Joyce Ellington Library",
+      "address": "491 E. Empire St San Jose",
+      "city": "san-jose",
+      "category": "education",
+      "cost": "free",
+      "description": "Confused by your computer? Get personalized tech assistance. Help is available for basic tasks such as printing, using email, connecting to Wi-Fi, creating documents, and accessing library resources such as e-books. We can also provide basic instructions for using devices such as laptops, smartphones, and e-readers. Free. No registration or appointment required. Just drop by and ask for assistance.",
+      "sourceAudiences": [
+        "Adults, ages 18+",
+        "Seniors, ages 65+"
+      ],
+      "url": "https://sjpl.bibliocommons.com/events/69e68861defec6489cbf190f",
+      "source": "San Jose Public Library",
+      "kidFriendly": false,
+      "audienceAge": "adult",
+      "blurb": "Get personalized help with email, printing, Wi-Fi, and more at this Monday tech session.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/event-images/tech-mentor-one-on-one-computer-help-joyce-ellington-library-san-jose-1780053071718.png",
+      "firstSeenAt": "2026-12-03T19:59:05.746Z"
+    },
+    {
+      "id": "sjpl-69e7a8c91e64afd01e6aad5a",
+      "title": "Reading to Children with Aysha",
+      "date": "2026-12-07",
+      "displayDate": "Mon, Dec 7",
+      "time": "3:00 PM",
+      "endTime": "4:00 PM",
+      "venue": "Cambrian Library",
+      "address": "1780 Hillsdale Ave San Jose",
+      "city": "san-jose",
+      "category": "family",
+      "cost": "free",
+      "description": "Participating in the Reading to Children program is a great way for children to develop their imagination and spark a love for books, reading and learning. Children will enjoy one-on-one or small-group interaction with our volunteer. Kids are also welcome to practice reading to our volunteer. Reading to Children will take place in the Children's Area.",
+      "sourceAudiences": [
+        "Kids, ages 5-10",
+        "Young Children, ages 0-5"
+      ],
+      "url": "https://sjpl.bibliocommons.com/events/69e7a8c91e64afd01e6aad5a",
+      "source": "San Jose Public Library",
+      "kidFriendly": true,
+      "audienceAge": "kids",
+      "blurb": "Read one-on-one or in a small group with volunteer Aysha to build reading confidence and a love of books.",
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/f367c5a8f941de8b0745986021955eb2/Readingtochildren1780x445.png",
+      "firstSeenAt": "2026-12-03T19:59:05.746Z"
+    },
+    {
+      "id": "sjpl-6a8371874cb69d003e216eb0",
+      "title": "Coloring for Adults",
+      "date": "2026-12-07",
+      "displayDate": "Mon, Dec 7",
+      "time": "1:00 PM",
+      "endTime": "6:30 PM",
+      "venue": "Bascom Library",
+      "address": "1000 S. Bascom Ave San Jose",
+      "city": "san-jose",
+      "category": "community",
+      "cost": "free",
+      "description": "Color in the Bascom Library lobby on Mondays from 1:00 to 6:30 PM. The library provides coloring sheets and pencils. All ages are welcome, and no registration is required.",
+      "sourceAudiences": [
+        "Adults, ages 18+"
+      ],
+      "url": "https://sjpl.bibliocommons.com/events/6a8371874cb69d003e216eb0",
+      "source": "San Jose Public Library",
+      "kidFriendly": false,
+      "audienceAge": "all",
+      "blurb": "Color in the Bascom Library lobby on Monday afternoons. The library provides coloring sheets and pencils.",
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/5e256116c78203cd2fb73b094b79dbdc/natalie-kinnear-uzotOU9Kn4k-unsplash.jpg",
+      "firstSeenAt": "2026-12-04T00:43:52.915Z"
+    },
+    {
+      "id": "sjpl-6a99d7713b6c71003e5d98ae",
+      "title": "One-on-One Tech Mentor / Mentor Tecnológico",
+      "date": "2026-12-07",
+      "displayDate": "Mon, Dec 7",
+      "time": "1:30 PM",
+      "endTime": "3:30 PM",
+      "venue": "Edenvale Library",
+      "address": "101 Branham Lane East San Jose",
+      "city": "san-jose",
+      "registration": "appointment-only",
+      "category": "education",
+      "cost": "free",
+      "description": "Get one-on-one computer help at your own pace. Sessions are free and offered in person in English or Spanish. ¿Te gustaría aprender más sobre computadoras? ¡Aprende a tu propio ritmo!",
+      "sourceAudiences": [
+        "Adults, ages 18+",
+        "Seniors, ages 65+"
+      ],
+      "url": "https://sjpl.bibliocommons.com/events/6a99d7713b6c71003e5d98ae",
+      "source": "San Jose Public Library",
+      "kidFriendly": false,
+      "audienceAge": "adult",
+      "blurb": "Get one-on-one computer help at your own pace from a tech mentor, offered in person in English or Spanish.",
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/5e232e080f2b3edce00461408689555e/sjplbe_techmentorst.jpg",
+      "firstSeenAt": "2026-12-03T19:59:05.746Z"
+    },
+    {
       "id": "sjpl-6aa1bad556fe62004a2f2bbe",
       "title": "Music and Movement",
       "date": "2026-12-07",
@@ -108866,6 +108966,57 @@
       "blurb": "Sing songs, trade rhymes, and move along with early literacy activities built for families with kids of mixed ages.",
       "image": "https://images.unsplash.com/photo-1671202201112-a98948cc879d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
       "firstSeenAt": "2026-12-03T19:59:05.746Z"
+    },
+    {
+      "id": "sjpl-6aecbae0938566ae4f579827",
+      "title": "1-on-1 Tech Help",
+      "date": "2026-12-07",
+      "displayDate": "Mon, Dec 7",
+      "time": "3:00 PM",
+      "endTime": "5:00 PM",
+      "venue": "Bascom Library",
+      "address": "1000 S. Bascom Ave San Jose",
+      "city": "san-jose",
+      "registration": "appointment-only",
+      "category": "education",
+      "cost": "free",
+      "description": "By appointment only. Do you need help using the computer? Don't know how to send an email or set up a Zoom meeting? Our tech mentor can help! Learn to open an email account, connect to Wi-Fi or a hotspot, use laptops or Chromebooks, and work in Microsoft Office. A mentor can also help you fill out simple forms online, use social media, and navigate the SJPL website. Free. Registration required. Availability is not guaranteed. For more information or to make an appointment, please call the branch at (408) 808-3077 or email eric.debold@sjlibrary.org.",
+      "sourceAudiences": [
+        "Adults, ages 18+",
+        "Seniors, ages 65+"
+      ],
+      "attendanceNote": "By appointment only.",
+      "url": "https://sjpl.bibliocommons.com/events/6aecbae0938566ae4f579827",
+      "source": "San Jose Public Library",
+      "kidFriendly": false,
+      "audienceAge": "adult",
+      "blurb": "Get one-on-one help from a tech mentor with computer basics, sending email, or setting up a Zoom meeting, by appointment only.",
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/4683a379d37e048208de9efe37fbeec7/1on1TechHelp_ENG.jpg",
+      "firstSeenAt": "2026-12-03T19:59:05.746Z"
+    },
+    {
+      "id": "sjpl-6b06060b3377ce00332d69b1",
+      "title": "Fall Finals Study Hall",
+      "date": "2026-12-07",
+      "displayDate": "Mon, Dec 7",
+      "time": "3:00 PM",
+      "endTime": "5:30 PM",
+      "venue": "Almaden Library",
+      "address": "6445 Camden Ave. San Jose",
+      "city": "san-jose",
+      "category": "community",
+      "cost": "free",
+      "description": "Need a place to study? Almaden Library will open its Program Room as additional quiet study space after school. The room will be open from 3:00 PM until 30 minutes before the library closes on weekdays from Monday, December 7, through Wednesday, December 16, except Tuesday, December 8. On December 14–16, the room will open at 1 PM. Light refreshments will be provided.",
+      "sourceAudiences": [
+        "Teens, ages 12-18"
+      ],
+      "url": "https://sjpl.bibliocommons.com/events/6b06060b3377ce00332d69b1",
+      "source": "San Jose Public Library",
+      "kidFriendly": true,
+      "audienceAge": "kids",
+      "blurb": "Study in the Almaden Library Program Room, opened as extra quiet space after school during finals.",
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/e2cad8654fc7dc79f59230677c6e9454/sjplbe_almadenteen.jpg",
+      "firstSeenAt": "2026-12-04T00:43:52.915Z"
     },
     {
       "id": "stanford-54552139730140-2026-12-07",
