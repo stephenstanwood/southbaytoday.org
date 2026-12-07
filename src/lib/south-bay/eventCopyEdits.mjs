@@ -6974,6 +6974,16 @@ export function polishReviewedEventCopy(event) {
       && next.description === "Join Maggie Dethloff, Assistant Curator of Photography and New Media, on this special tour of California Current: Art and Histories from the Bay Area. RSVP here.") {
     next.description = "Tour California Current: Art and Histories from the Bay Area with Maggie Dethloff, assistant curator of photography and new media.";
   }
+  // Carry the verified venue into the two concert blurbs that still say "at the school".
+  if (next.source === "City Newsletter"
+      && next.url === "https://www.saratogamusicboosters.org/events.html"
+      && next.venue === "McAfee Performing Arts and Lecture Center"
+      && typeof next.blurb === "string") {
+    next.blurb = next.blurb.replace(
+      /^(Hear Saratoga High School (?:choir and jazz|orchestra) students perform their winter concert) at the school\.$/,
+      `$1 at the ${next.venue}.`,
+    );
+  }
   // The campus calendar uses this same preview for several Candlelight programs.
   if (next.source === "SJSU Events" && next.title === "Candlelight - Christmas Carols on Strings"
       && next.description === "Candlelight presents a unique concert experience featuring a diverse range of musical genres in an intimate and captivating setting.") {

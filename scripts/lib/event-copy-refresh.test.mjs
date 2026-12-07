@@ -376,7 +376,23 @@ audits.push(evergreenStorytimeFixture);
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-06-daft-punk-night.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-06-lab-theatre-and-volunteers.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-07-prep-basketball-and-symphony.json", import.meta.url))));
+const saratogaWinterConcertsFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-07-saratoga-winter-concerts.json", import.meta.url)));
+audits.push(saratogaWinterConcertsFixture);
 const cardinalAndLightsFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-04-cardinal-and-fantasy-of-lights.json", import.meta.url)));
+
+test("Saratoga concert blurbs use McAfee only when the listing confirms that venue", () => {
+  for (const { events, source, refreshed, reviewed } of saratogaWinterConcertsFixture.cases) {
+    const event = { ...events[0], source, blurb: refreshed };
+    assert.deepEqual(polishReviewedEventCopy(event), { ...event, blurb: reviewed });
+    for (const updated of [
+      { ...event, venue: "Saratoga High School" },
+      { ...event, url: "https://example.org/another-concert" },
+      { ...event, blurb: "Hear the concert in the courtyard." },
+    ]) {
+      assert.deepEqual(polishReviewedEventCopy(updated), updated);
+    }
+  }
+});
 
 test("interview coaching keeps the verified signup and document deadlines distinct", () => {
   const { events, sourceText, reviewed, source } = interviewCoachingFixture.cases[0];

@@ -1,0 +1,36 @@
+{
+  "reviewedAt": "2026-12-07T12:40:58.057Z",
+  "baseRevision": "87f724321ab4406de9ef8801f7d9e85c15130f7c",
+  "cases": [
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "inbound-a82178b4b595ccd7",
+          "title": "SHS Jazz & Choir Winter Concert",
+          "venue": "McAfee Performing Arts and Lecture Center",
+          "url": "https://www.saratogamusicboosters.org/events.html",
+          "date": "2026-12-09"
+        }
+      ],
+      "refreshed": "Hear Saratoga High School choir and jazz students perform their winter concert at the school.",
+      "reviewed": "Hear Saratoga High School choir and jazz students perform their winter concert at the McAfee Performing Arts and Lecture Center."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "inbound-6ef8ee160122c6b1",
+          "title": "SHS Orchestra Winter Concert",
+          "venue": "McAfee Performing Arts and Lecture Center",
+          "url": "https://www.saratogamusicboosters.org/events.html",
+          "date": "2026-12-11"
+        }
+      ],
+      "refreshed": "Hear Saratoga High School orchestra students perform their winter concert at the school.",
+      "reviewed": "Hear Saratoga High School orchestra students perform their winter concert at the McAfee Performing Arts and Lecture Center."
+    }
+  ]
+}
