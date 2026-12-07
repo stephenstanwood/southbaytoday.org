@@ -1716,7 +1716,7 @@ const CORRECTIONS = [
     facts: {
       title: "49ers Museum — NFC Championship Game (if necessary)",
       attendanceStatus: "needs-confirmation",
-      blurb: "The museum has a ticketed opening planned for the possible home playoff game. Ticketmaster will refund tickets if the event doesn't take place.",
+      blurb: "The 49ers Museum plans to open for ticketed visits if the team hosts the NFC Championship Game. Ticketmaster will issue full refunds if the museum event doesn't take place.",
     },
     appendAttendanceNote: "This museum opening is tied to a possible NFC Championship Game at Levi's Stadium. Check with the venue before going.",
   },

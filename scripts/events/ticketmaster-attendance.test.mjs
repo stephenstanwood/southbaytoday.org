@@ -41,6 +41,11 @@ test("conditional NFC Championship tickets require confirmation for the game and
     assert.match(verified.attendanceNote, /before going/);
     assert.deepEqual(applyVerifiedEventFacts(verified), verified);
   }
+  const museum = applyVerifiedEventFacts(mapTicketmasterEvent(listings[1]));
+  assert.equal(
+    museum.blurb,
+    "The 49ers Museum plans to open for ticketed visits if the team hosts the NFC Championship Game. Ticketmaster will issue full refunds if the museum event doesn't take place.",
+  );
   const confirmedGame = { ...listings[0], name: "San Francisco 49ers vs. Seattle Seahawks — NFC Championship Game" };
   assert.equal(applyVerifiedEventFacts(mapTicketmasterEvent(confirmedGame)).attendanceStatus, undefined);
 });

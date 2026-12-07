@@ -880,6 +880,26 @@ test("the Saratoga digest ties the spending cap and dates to the Axon agreement"
   assert.equal(polishCivicTopic(updatedCap(before), options), updatedCap(after));
 });
 
+test("the Saratoga digest distinguishes County approval from the policy change", () => {
+  const before = "License plate readers: the Council is asked to authorize the City Manager to enter into an agreement " +
+    "with Axon for automatic license plate reader technology, with a spending cap of $816,527.29 for the " +
+    "term from January 1, 2027, to November 30, 2031, pending County approval of an updated agreement " +
+    "allowing the County to operate the city's system, and to adopt an updated ALPR policy. The city's " +
+    "2023 contract with Flock was terminated June 30, 2026.";
+  const after = "License plate readers: the Council is asked to authorize the City Manager to enter into an agreement " +
+    "with Axon for automatic license plate reader technology, pending County approval of an updated " +
+    "agreement allowing the County to operate the city's system. The proposed Axon agreement would run " +
+    "from January 1, 2027, to November 30, 2031, with a spending cap of $816,527.29. The Council is also " +
+    "asked to adopt an updated ALPR policy. The city's 2023 contract with Flock was terminated June 30, " +
+    "2026.";
+  const options = { cityId: "saratoga" };
+  assert.equal(polishCivicTopic(before, options), after);
+  assert.equal(polishCivicTopic(after, options), after);
+  assert.equal(polishCivicTopic(before, { cityId: "another-city" }), before);
+  const updatedTerms = text => text.replace("$816,527.29", "$825,000").replace("November 30, 2031", "December 31, 2031");
+  assert.equal(polishCivicTopic(updatedTerms(before), options), updatedTerms(after));
+});
+
 test("refreshed Golden Oak Court copy identifies the site being divided", () => {
   const options = { cityId: "sunnyvale" };
   assert.equal(polishCivicModifiers("Nine townhomes proposed on Golden Oak Court single-family lot", options),

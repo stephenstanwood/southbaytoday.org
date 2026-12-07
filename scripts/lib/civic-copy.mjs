@@ -251,7 +251,11 @@ export function polishCivicTopic(text, options) {
       .replace(/12991 Pierce Road, a ([\d.]+)-acre site, to be divided into ([^.]+)\./,
         "12991 Pierce Road. The proposal would divide the $1-acre site into $2.")
       .replace(/enter an agreement with Axon for automatic license plate reader technology, not to exceed (\$[\d,.]+) from 1\/01\/2027 to 11\/30\/2031,/,
-        "enter into an agreement with Axon for automatic license plate reader technology, with a spending cap of $1 for the term from January 1, 2027, to November 30, 2031,");
+        "enter into an agreement with Axon for automatic license plate reader technology, with a spending cap of $1 for the term from January 1, 2027, to November 30, 2031,")
+      .replace(
+        /(Axon for automatic license plate reader technology), with a spending cap of (\$[\d,.]+) for the term (from \w+ \d{1,2}, \d{4}, to \w+ \d{1,2}, \d{4}), (pending County approval of [^.]+), and to adopt an updated ALPR policy\./,
+        "$1, $4. The proposed Axon agreement would run $3, with a spending cap of $2. The Council is also asked to adopt an updated ALPR policy.",
+      );
   }
   if (options?.cityId === "saratoga" && copy === "Public hearing on an appeal of the Planning Commission's denial of a 69-unit project at 14076 Quito Road (55 townhome/condominium units plus 14 attached affordable accessory dwelling units on a 3.85-acre site split into 14 lots); staff recommended upholding the appeal and conditionally approving the project") {
     copy = "The agenda listed a public hearing on the appeal of the Planning Commission's denial of a 69-unit project at 14076 Quito Road. The project would split the 3.85-acre site into 14 lots and add 55 townhome or condominium units and 14 attached affordable accessory dwelling units. Staff recommended upholding the appeal and conditionally approving the project.";
