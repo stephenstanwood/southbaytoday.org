@@ -37,6 +37,9 @@ export interface UpcomingCouncilMeeting {
   closedSession?: boolean;
   url: string;
   agendaItems?: AgendaItem[];
+  /** The meeting after this one. Show the stored row through
+   * nextCouncilMeeting(), which rolls forward once this one has passed. */
+  following?: UpcomingCouncilMeeting;
 }
 
 // Canonical city order in the turnstile when "all" are selected. San José leads

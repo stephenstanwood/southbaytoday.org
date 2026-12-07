@@ -17,7 +17,11 @@ state cannot authorize stealing/releasing another owner's lock. A timed-out
 request persists outside Git and is retried by the next existing run.
 
 Meetings run first. `check` refuses stale/past/unconfirmed rows or incomplete
-provider outcomes. `complete`, called after push while the same mutex remains
+provider outcomes. Each city's row also stores the meeting after its next one
+under `following`. That meeting meets the same bar and must fall on a later
+date. Readers show the first of the two dated on or after their Pacific day, so
+a city rolls forward the morning after a meeting instead of going blank until
+this refresh runs. `complete`, called after push while the same mutex remains
 held, requires fresh artifact bytes identical to the committed main version and
 an actual remote main SHA matching HEAD. Only then is pending recovery cleared;
 the completion receipt preserves unresolved provider errors. A green timer,

@@ -2,11 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  LEGISTAR_CITIES, fetchCivicEngageMeeting, fetchEscribeMeeting, fetchNextMeeting, findNextCouncilMeeting, isSubstantiveItem,
+  LEGISTAR_CITIES, fetchCivicClerkMeeting, fetchCivicEngageMeeting, fetchEscribeMeeting, fetchNextMeeting,
+  findNextCouncilMeeting, isSubstantiveItem, publishableMeetings, withPaloAltoPreviews,
 } from './generate-upcoming-meetings.mjs';
-import { ptDateISO } from './lib/civic-meetings.mjs';
+import { confirmMeeting, ptDateISO } from './lib/civic-meetings.mjs';
 import { agendaPreview, extractLegistarPublicTitles, extractPdfAgendaTitles, withPrimeGovPreview } from './lib/upcoming-council-agendas.mjs';
-import { fetchLosGatosMeeting, LOS_GATOS_MEETINGS_PAGE, losGatosScheduleUrl,
+import { fetchLosGatosMeeting, LOS_GATOS_MEETINGS_PAGE, losGatosScheduleDates, losGatosScheduleUrl,
   nextLosGatosScheduleDate } from './lib/los-gatos-meetings.mjs';
 import {
   fetchCampbellCalendar, fetchCampbellCouncilSchedule, fetchLegistarCalendar, fetchPaloAltoMeeting,
@@ -107,6 +108,11 @@ test('Los Gatos checks the town notice for the next public special meeting', asy
   assert.equal(special.bodyName, 'Town Council Special Meeting');
   assert.equal(special.url, noticeUrl);
   assert.equal(special.confirmation.sourceUrl, noticeUrl);
+  // The regular meeting after the special one comes from the annual schedule.
+  assert.equal(special.following.date, '2026-12-15');
+  assert.equal(special.following.bodyName, 'Town Council');
+  assert.equal(special.following.url, LOS_GATOS_MEETINGS_PAGE);
+  assert.equal(special.following.confirmation.sourceUrl, scheduleUrl);
 
   const cancelled = await read('2026-12-03', announcement.replace('<title>', '<title>Cancelled: '));
   assert.equal(cancelled.date, '2026-12-15');
@@ -275,6 +281,9 @@ test('Campbell uses explicit council schedule dates when the live calendars cann
   assert.equal(next.location, null);
   assert.equal(next.confirmation.sourceUrl, url);
   assert.equal(next.confirmation.provider, 'campbell-council-schedule');
+  // The cancelled January 5 date is skipped for the meeting after it too.
+  assert.equal(next.following.date, '2027-01-19');
+  assert.equal(next.following.confirmation.provider, 'campbell-council-schedule');
   const following = await fetchCampbellCouncilSchedule('2026-12-02', new Set(['2026-12-15']));
   assert.equal(following.date, '2027-01-19');
   assert.equal(await fetchCampbellCouncilSchedule('2027-01-20'), null);
@@ -324,14 +333,21 @@ test('Palo Alto selects the first public special or regular event and checks rob
   assert.equal(november.startTime, '17:30');
   assert.equal(november.location, 'Community Meeting Room');
   assert.ok(november.url.endsWith(special));
+  // The meeting after it is read from its own detail page too.
+  assert.equal(november.following.date, '2026-12-07');
+  assert.equal(november.following.startTime, '17:30');
+  assert.ok(november.following.url.endsWith(regular));
+  assert.equal(november.following.confirmation.observedDate, '2026-12-07');
+  assert.equal(november.following.following, undefined);
   const december = await fetchPaloAltoMeeting('2026-12-01');
   assert.equal(december.date, '2026-12-07');
   assert.equal(december.startTime, '17:30');
+  assert.equal(december.following, undefined);
   const january = await fetchPaloAltoMeeting('2027-01-01');
   assert.equal(january.date, '2027-01-11');
   assert.equal(january.startTime, null);
   assert.match(january.confirmation.sourceUrl, /Events-Directory\?/);
-  assert.equal(totalDetails, 2);
+  assert.equal(totalDetails, 3);
 });
 
 test('Saratoga reads the first public session from the dated English agenda', async t => {
@@ -506,4 +522,264 @@ test('a captured official PrimeGov agenda matches the independently confirmed Pa
     assert.equal(withPrimeGovPreview(updatedCalendar, { agendaHtml }), updatedCalendar);
     assert.equal(withPrimeGovPreview(updatedCalendar, { previousMeeting: published }), updatedCalendar);
   }
+});
+
+// ── The meeting after the next one ──────────────────────────────────────────
+//
+// The refresh runs once each evening. Each city's row also stores the meeting
+// after its next one, so readers can roll forward the morning after a meeting
+// instead of losing the city until the next refresh.
+
+test('the Legistar feed stores the meeting after the next one, with its own agenda', async t => {
+  const event = (id, date, extra = {}) => ({
+    EventId: id, EventDate: `${date}T00:00:00`, EventBodyName: 'City Council', EventTime: '1:30 PM',
+    EventInSiteURL: `https://sanjose.legistar.com/MeetingDetail.aspx?LEGID=${id}&GID=317`, ...extra,
+  });
+  const itemRequests = [];
+  t.mock.method(globalThis, 'fetch', async url => {
+    const eventId = String(url).match(/\/Events\/(\d+)\/EventItems$/)?.[1];
+    if (!eventId) {
+      return Response.json([
+        event(1, '2026-12-08'),
+        event(2, '2026-12-08', { EventTime: '6:00 PM' }),
+        event(3, '2026-12-10', { EventAgendaStatusName: 'Cancelled' }),
+        event(4, '2026-12-15'),
+        event(5, '2026-12-16'),
+      ]);
+    }
+    itemRequests.push(Number(eventId));
+    return Response.json([{ EventItemAgendaSequence: 1, EventItemAgendaNumber: '3.1',
+      EventItemTitle: `Consider adoption of a replacement housing ordinance, part ${eventId}` }]);
+  });
+  const meeting = await fetchNextMeeting('sanjose', 'sanjose', 'City Council', '2026-12-07');
+  assert.equal(meeting.date, '2026-12-08');
+  assert.equal(meeting.startTime, '13:30');
+  // A second session on the same day is not a following meeting; a cancelled one is skipped.
+  assert.equal(meeting.following.date, '2026-12-15');
+  assert.equal(meeting.following.displayDate, 'Tue, Dec 15');
+  assert.equal(meeting.following.url, 'https://sanjose.legistar.com/MeetingDetail.aspx?LEGID=4&GID=317');
+  assert.deepEqual(meeting.following.agendaItems.map(({ title }) => title),
+    ['Consider adoption of a replacement housing ordinance, part 4']);
+  assert.equal(meeting.following.confirmation.observedDate, '2026-12-15');
+  assert.equal(meeting.following.following, undefined);
+  assert.deepEqual(itemRequests, [1, 4]);
+});
+
+test('feed and calendar reconcile the following meeting the way they reconcile the next one', async () => {
+  const feedNext = { date: '2026-12-08', startTime: '13:30', agendaItems: [{ title: 'Feed agenda' }] };
+  const feedAfter = { date: '2026-12-15', startTime: '13:30', agendaItems: [{ title: 'Feed agenda, December 15' }] };
+  const feed = { ...feedNext, following: feedAfter };
+  const calendar = (meeting, cancellations = []) => async () => ({ meeting, cancellations });
+
+  // Both sources agree: the feed's rows win the ties and keep their agendas.
+  const agreed = await findNextCouncilMeeting(async () => feed, calendar({
+    ...feedNext, agendaItems: [], following: { ...feedAfter, agendaItems: [] },
+  }));
+  assert.deepEqual(agreed, feed);
+
+  // The calendar publishes a session between the feed's two.
+  const special = { date: '2026-12-10', startTime: '17:00', agendaItems: [] };
+  const between = await findNextCouncilMeeting(async () => feed, calendar({ ...feedNext, agendaItems: [], following: special }));
+  assert.deepEqual(between, { ...feedNext, following: special });
+
+  // A calendar cancellation of the feed's next slot promotes the feed's following meeting.
+  const promoted = await findNextCouncilMeeting(async () => feed, calendar(null, [{ date: feedNext.date, scheduledTime: '13:30' }]));
+  assert.deepEqual(promoted, feedAfter);
+
+  // Without the feed, the calendar supplies both.
+  const fromCalendar = await findNextCouncilMeeting(async () => { throw Error('HTTP 500'); }, calendar({ ...special, following: feedAfter }));
+  assert.deepEqual(fromCalendar, { ...special, following: feedAfter });
+});
+
+test('public Legistar calendars also confirm the meeting after the next one', async t => {
+  const config = LEGISTAR_CITIES.find(city => city.city === 'mountain-view');
+  const row = (n, date, note = '') => `
+    <tr id="ctl00_ContentPlaceHolder1_gridUpcomingMeetings_ctl00__${n}">
+      <td>City Council</td><td>${date}</td><td></td><td>6:30 PM</td>
+      <td>Council Chambers<br/><em>${note}</em></td><td>Meeting details</td><td>Not available</td>
+    </tr>`;
+  t.mock.method(globalThis, 'fetch', async () => new Response(`<table id="ctl00_ContentPlaceHolder1_gridUpcomingMeetings_ctl00">
+    ${row(0, '12/8/2026')}${row(1, '12/15/2026', 'CANCELLED')}${row(2, '1/12/2027')}</table>`));
+  const { meeting } = await fetchLegistarCalendar(config, '2026-12-07', location => location);
+  assert.equal(meeting.date, '2026-12-08');
+  assert.equal(meeting.following.date, '2027-01-12');
+  assert.equal(meeting.following.startTime, '18:30');
+  assert.equal(meeting.following.confirmation.provider, 'legistar-public-calendar');
+});
+
+test('Campbell stores the next eScribe meeting and the one after it, across a month boundary', async t => {
+  const ids = ['11111111-1111-4111-8111-111111111111', '22222222-2222-4222-8222-222222222222'];
+  const windows = [];
+  const agendas = [];
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    if (url.endsWith('/GetCalendarMeetings')) {
+      const { calendarStartDate } = JSON.parse(options.body);
+      windows.push(calendarStartDate);
+      return Response.json({ d: calendarStartDate === '2026-12-01' ? [
+        { ID: ids[0], MeetingName: 'City Council Regular Session Meeting', StartDate: '2026/12/15 19:00:00' },
+        { ID: ids[1], MeetingName: 'City Council Regular Meeting - Cancelled', StartDate: '2026/12/29 19:00:00' },
+      ] : [
+        { ID: ids[1], MeetingName: 'City Council Regular Session Meeting', StartDate: '2027/01/05 19:00:00' },
+      ] });
+    }
+    agendas.push(url);
+    return new Response('<div class="AgendaItemTitle"><a>Consider adoption of a replacement housing ordinance</a></div>');
+  });
+  const cancelledDates = new Set();
+  const meeting = await fetchEscribeMeeting('pub-campbell.escribemeetings.com', '2026-12-07', cancelledDates);
+  assert.equal(meeting.date, '2026-12-15');
+  assert.equal(meeting.following.date, '2027-01-05');
+  assert.equal(meeting.following.startTime, '19:00');
+  assert.equal(meeting.following.url,
+    `https://pub-campbell.escribemeetings.com/Meeting.aspx?Id=${ids[1]}&Agenda=Agenda&lang=English`);
+  assert.equal(meeting.following.agendaItems.length, 1);
+  assert.equal(meeting.following.confirmation.observedDate, '2027-01-05');
+  assert.deepEqual(windows, ['2026-12-01', '2027-01-01']);
+  assert.deepEqual([...cancelledDates], ['2026-12-29']);
+  assert.equal(agendas.length, 2);
+});
+
+test('a failed later eScribe month keeps the next meeting without a following one', async t => {
+  let posts = 0;
+  t.mock.method(globalThis, 'fetch', async url => {
+    if (!url.endsWith('/GetCalendarMeetings')) return new Response('');
+    if (++posts > 1) return new Response('unavailable', { status: 503 });
+    return Response.json({ d: [{ ID: '11111111-1111-4111-8111-111111111111',
+      MeetingName: 'City Council Regular Session Meeting', StartDate: '2026/12/15 19:00:00' }] });
+  });
+  const meeting = await fetchEscribeMeeting('pub-campbell.escribemeetings.com', '2026-12-07');
+  assert.equal(meeting.date, '2026-12-15');
+  assert.equal(meeting.following, undefined);
+  assert.equal(posts, 2);
+});
+
+test('CivicClerk stores the meeting after the next one as its own event', async t => {
+  const event = (id, date, extra = {}) => ({ id, categoryName: 'City Council', eventName: 'City Council Regular Meeting',
+    eventDate: `${date}T19:00:00Z`, startDateTime: `${date}T19:00:00Z`, eventLocation: { address1: 'Council Chambers' }, ...extra });
+  t.mock.method(globalThis, 'fetch', async url => {
+    assert.match(String(url), /^https:\/\/losaltosca\.api\.civicclerk\.com\/v1\/Events\?/);
+    return Response.json({ value: [
+      event(3218, '2026-12-08'),
+      event(3219, '2026-12-08', { eventName: 'City Council Closed Session', startDateTime: '2026-12-08T17:00:00Z' }),
+      event(3220, '2027-01-12'),
+    ] });
+  });
+  const meeting = await fetchCivicClerkMeeting({
+    apiHost: 'losaltosca.api.civicclerk.com', today: '2026-12-07',
+    meetingUrl: (event, hasItems) => `https://losaltosca.portal.civicclerk.com/event/${event.id}/${hasItems ? 'files' : 'overview'}`,
+  });
+  assert.equal(meeting.date, '2026-12-08');
+  assert.equal(meeting.civicClerkEventId, 3218);
+  assert.equal(meeting.following.date, '2027-01-12');
+  assert.equal(meeting.following.civicClerkEventId, 3220);
+  assert.equal(meeting.following.startTime, '19:00');
+  assert.equal(meeting.following.url, 'https://losaltosca.portal.civicclerk.com/event/3220/overview');
+  assert.equal(meeting.following.confirmation.provider, 'civicclerk');
+});
+
+test('Saratoga stores the meeting after its posted agenda from the next agenda or the dated schedule', async t => {
+  t.mock.timers.enable({ apis: ['Date'], now: new Date('2026-12-03T09:07:06Z') });
+  const base = 'https://www.saratoga.ca.us';
+  const index = base + '/AgendaCenter/City-Council-13';
+  const scheduleUrl = base + '/241/City-Council';
+  const agenda = '/AgendaCenter/ViewFile/Agenda/_12072026-1501';
+  const laterAgenda = '/AgendaCenter/ViewFile/Agenda/_12162026-1502';
+  const calls = [];
+  let postedLater = false;
+  let scheduleFails = false;
+  t.mock.method(globalThis, 'fetch', async url => {
+    calls.push(url);
+    if (url === index) {
+      return new Response(`<a href="${agenda}">City Council Special Meeting Agenda</a>`
+        + (postedLater ? `<a href="${laterAgenda}">City Council Regular Meeting Agenda</a>` : ''));
+    }
+    if (url.startsWith(base + '/AgendaCenter/ViewFile/')) return new Response('%PDF-1.7');
+    assert.equal(url, scheduleUrl);
+    if (scheduleFails) return new Response('unavailable', { status: 503 });
+    return new Response(`
+      <div data-event-list-row="true">
+      <input type="hidden" value="[&quot;2026-12-07&quot;,&quot;2026-12-16&quot;]" name="day-list" />
+      <ol>
+        <li data-event-i-d="2669">
+          <h4 class="widgetTitle">Mon, Dec. 7</h4>
+          <div><strong><a href="/Calendar.aspx?EID=2669">City Council Meeting - Special Meeting</a></strong></div>
+        </li>
+        <li data-event-i-d="2518">
+          <h4 class="widgetTitle">Wed, Dec. 16</h4>
+          <div><strong><a href="/Calendar.aspx?EID=2518">City Council Meeting - Regular Meeting</a></strong></div>
+        </li>
+      </ol></div>
+    `);
+  });
+  const options = { scheduleUrl, sleep: async ms => calls.push(ms), pdfToText: async () => '' };
+
+  const scheduled = await fetchCivicEngageMeeting(base, 'City-Council-13', options);
+  assert.deepEqual(calls, [index, 10_000, base + agenda, 10_000, scheduleUrl]);
+  assert.equal(scheduled.date, '2026-12-07');
+  assert.equal(scheduled.url, base + agenda);
+  assert.equal(scheduled.following.date, '2026-12-16');
+  assert.equal(scheduled.following.url, base + '/Calendar.aspx?EID=2518');
+  assert.equal(scheduled.following.confirmation.sourceUrl, scheduleUrl);
+
+  // A posted agenda for the later meeting is read the same way as the first.
+  calls.length = 0;
+  postedLater = true;
+  const posted = await fetchCivicEngageMeeting(base, 'City-Council-13', options);
+  assert.deepEqual(calls, [index, 10_000, base + agenda, 10_000, base + laterAgenda]);
+  assert.equal(posted.following.date, '2026-12-16');
+  assert.equal(posted.following.url, base + laterAgenda);
+  assert.equal(posted.following.confirmation.provider, 'civicengage');
+
+  // The schedule can fail without costing the next meeting.
+  postedLater = false;
+  scheduleFails = true;
+  const alone = await fetchCivicEngageMeeting(base, 'City-Council-13', options);
+  assert.equal(alone.date, '2026-12-07');
+  assert.equal(alone.following, undefined);
+});
+
+test('Los Gatos reads the next posted date and the one after it from the same schedule', async () => {
+  assert.deepEqual(losGatosScheduleDates(schedule, { today: '2026-10-21' }), ['2026-11-02', '2026-11-17']);
+  assert.deepEqual(losGatosScheduleDates(schedule, { today: '2026-11-17' }), ['2026-11-17', '2026-12-15']);
+  assert.deepEqual(losGatosScheduleDates(schedule, { today: '2026-12-01' }), ['2026-12-15']);
+  assert.deepEqual(losGatosScheduleDates(schedule, { today: '2026-07-01' }), []);
+  const meeting = await fetchLosGatosMeeting({ today: '2026-10-21',
+    fetchFn: async url => new Response(url === LOS_GATOS_MEETINGS_PAGE ? schedulePage : '%PDF-1.7'),
+    sleep: async () => {}, pdfToText: async () => schedule });
+  assert.equal(meeting.date, '2026-11-02');
+  assert.equal(meeting.following.date, '2026-11-17');
+  assert.equal(meeting.following.displayDate, 'Tue, Nov 17');
+  assert.equal(meeting.following.startTime, null);
+  assert.equal(meeting.following.confirmation.provider, 'town-of-los-gatos-schedule');
+  assert.equal(meeting.following.confirmation.sourceUrl, scheduleUrl);
+});
+
+test('a Palo Alto preview captured for the following meeting carries over once it is next', async () => {
+  const agendaHtml = readFileSync(new URL('./fixtures/primegov/council-oct26.html', import.meta.url), 'utf8');
+  const oct26 = {
+    date: '2026-10-26', startTime: '17:30', bodyName: 'City Council Special Meeting',
+    url: 'https://www.paloalto.gov/Events-Directory/City-Clerk/2026/City-Council-Special-Meeting', agendaItems: [],
+  };
+  const oct19 = { ...oct26, date: '2026-10-19', url: 'https://www.paloalto.gov/Events-Directory/City-Clerk/2026/City-Council-Meeting' };
+  const previous = await withPaloAltoPreviews({ ...oct19, following: oct26 }, { agendaHtml });
+  assert.deepEqual(previous.agendaItems, []);
+  assert.equal(previous.following.agendaItems.length, 5);
+  const current = await withPaloAltoPreviews(oct26, { previousMeeting: previous });
+  assert.deepEqual(current.agendaItems, previous.following.agendaItems);
+  assert.equal(current.agendaSource, 'primegov-html');
+});
+
+test('the publication gate keeps only a confirmed, later following meeting inside the window', () => {
+  const confirmed = date => confirmMeeting({ date, bodyName: 'City Council', url: 'https://sanjose.legistar.com/Calendar.aspx' },
+    { provider: 'legistar', sourceUrl: 'https://webapi.legistar.com/v1/sanjose/Events' });
+  const gate = following => publishableMeetings({ 'san-jose': { ...confirmed('2026-12-08'), following } }, '2026-12-07')['san-jose'];
+  assert.equal(gate(confirmed('2026-12-15')).following.date, '2026-12-15');
+  // A projected date without its own observation, the same day, or past the window: next meeting only.
+  assert.deepEqual(gate({ date: '2026-12-15', bodyName: 'City Council' }), confirmed('2026-12-08'));
+  assert.deepEqual(gate(confirmed('2026-12-08')), confirmed('2026-12-08'));
+  assert.deepEqual(gate(confirmed('2027-02-10')), confirmed('2026-12-08'));
+  // Only one meeting follows.
+  assert.equal(gate({ ...confirmed('2026-12-15'), following: confirmed('2026-12-22') }).following.following, undefined);
+  // An unconfirmed next meeting still keeps the whole city out.
+  assert.deepEqual(publishableMeetings({ 'san-jose': { date: '2026-12-08', following: confirmed('2026-12-15') } }, '2026-12-07'), {});
 });

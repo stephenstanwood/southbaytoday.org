@@ -266,11 +266,42 @@ export function isConfirmedMeeting(meeting) {
   return Boolean(String(confirmation.provider || "").trim() && safeHttpUrl(confirmation.sourceUrl));
 }
 
+// upcoming-meetings.json is refreshed once each evening. Each city's row is its
+// next meeting, carrying the meeting after it under `following`, so readers can
+// roll forward the morning after a meeting instead of showing a blank city until
+// the evening refresh (src/lib/south-bay/nextCouncilMeeting.mjs picks the row).
+
+/** The meeting without its nested `following` row; the same object when it has none. */
+export function withoutFollowingMeeting(meeting) {
+  if (!meeting || typeof meeting !== "object" || !Object.hasOwn(meeting, "following")) return meeting;
+  const { following: _following, ...rest } = meeting;
+  return rest;
+}
+
+/** The stored row: `meeting`, with `following` attached only when it is on a later date. */
+export function withFollowingMeeting(meeting, following) {
+  if (!meeting) return null;
+  const next = withoutFollowingMeeting(meeting);
+  const after = withoutFollowingMeeting(following);
+  return after?.date && after.date > next.date ? { ...next, following: after } : next;
+}
+
+/** A stored row's meetings in date order: the next one, then the following one. */
+export function storedMeetings(meeting) {
+  if (!meeting) return [];
+  return [withoutFollowingMeeting(meeting), withoutFollowingMeeting(meeting.following)].filter(Boolean);
+}
+
 /** Final fail-closed publication gate. Recurrence projections have no exact
- * first-party observation and therefore cannot enter the committed artifact. */
+ * first-party observation and therefore cannot enter the committed artifact.
+ * A following meeting needs its own confirmation to stay on the row. */
 export function onlyConfirmedMeetings(meetings) {
   return Object.fromEntries(
-    Object.entries(meetings || {}).filter(([, meeting]) => isConfirmedMeeting(meeting)),
+    Object.entries(meetings || {})
+      .filter(([, meeting]) => isConfirmedMeeting(meeting))
+      .map(([city, meeting]) => [city, withFollowingMeeting(
+        meeting, isConfirmedMeeting(meeting.following) ? meeting.following : null,
+      )]),
   );
 }
 
@@ -283,9 +314,9 @@ function isCancelledCivicClerkEvent(event) {
       && /\b(?:(?:cancell?ation|postponement) notice|notice of (?:cancell?ation|postponement))\b/i.test(file.name || ""));
 }
 
-/** Select the next concrete CivicClerk event in a bounded window. */
-export function pickCivicClerkMeeting(events, today, { maxDays = 60 } = {}) {
-  if (!ISO_DATE.test(String(today || ""))) return null;
+/** Concrete CivicClerk events in a bounded window, soonest first. */
+export function pickCivicClerkMeetings(events, today, { maxDays = 60 } = {}) {
+  if (!ISO_DATE.test(String(today || ""))) return [];
   const end = new Date(`${today}T12:00:00Z`);
   end.setUTCDate(end.getUTCDate() + maxDays);
   const endDate = end.toISOString().slice(0, 10);
@@ -298,7 +329,12 @@ export function pickCivicClerkMeeting(events, today, { maxDays = 60 } = {}) {
       const date = String(event?.eventDate || "").slice(0, 10);
       return ISO_DATE.test(date) && date >= today && date <= endDate;
     })
-    .sort((a, b) => String(a.eventDate).localeCompare(String(b.eventDate)))[0] || null;
+    .sort((a, b) => String(a.eventDate).localeCompare(String(b.eventDate)));
+}
+
+/** Select the next concrete CivicClerk event in a bounded window. */
+export function pickCivicClerkMeeting(events, today, options) {
+  return pickCivicClerkMeetings(events, today, options)[0] || null;
 }
 
 // ---------------------------------------------------------------------------

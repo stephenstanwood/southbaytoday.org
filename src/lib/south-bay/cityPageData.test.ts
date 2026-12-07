@@ -7,9 +7,11 @@ import { TOPIC_LABELS } from "./campFormat";
 import { campsForCity } from "./cityCamps";
 import {
   getCityPageData,
+  meetingFor,
   selectOpenNowCandidates,
   type RawOpenNowCandidate,
 } from "./cityPageData";
+import { nextCouncilMeeting } from "./nextCouncilMeeting.mjs";
 
 const DE_SAISSET_ID = "ChIJUVuaM6zLj4ARoQSjNyb1ebQ"; // flagged temporarily unavailable
 
@@ -107,4 +109,30 @@ test("CityPage imports no all-city data (only types from cityPageData)", () => {
     assert.doesNotMatch(spec, /\.json$|\/data\/|cityCamps|placeAvailability/, `CityPage imports ${spec}`);
     if (/cityPageData$/.test(spec)) assert.ok(typeOnly, "CityPage may only `import type` from cityPageData");
   }
+});
+
+test("a city's meeting slice keeps the following meeting for the reader's day to choose", () => {
+  const confirmation = { status: "confirmed", provider: "escribe", observedDate: "2026-12-15", sourceUrl: "https://pub-campbell.escribemeetings.com/" };
+  const meetings = {
+    campbell: {
+      date: "2026-12-15", displayDate: "Tue, Dec 15", bodyName: "City Council", location: "Council Chamber",
+      url: "https://pub-campbell.escribemeetings.com/Meeting.aspx?Id=1", agendaItems: [], confirmation,
+      following: {
+        date: "2027-01-05", displayDate: "Tue, Jan 5", bodyName: "City Council", location: "Council Chamber",
+        url: "https://pub-campbell.escribemeetings.com/Meeting.aspx?Id=2", confirmation: { ...confirmation, observedDate: "2027-01-05" },
+      },
+    },
+  };
+  const slice = meetingFor("campbell", meetings);
+  assert.deepEqual(slice, {
+    date: "2026-12-15", displayDate: "Tue, Dec 15", bodyName: "City Council",
+    url: "https://pub-campbell.escribemeetings.com/Meeting.aspx?Id=1", agendaItems: [],
+    following: {
+      date: "2027-01-05", displayDate: "Tue, Jan 5", bodyName: "City Council",
+      url: "https://pub-campbell.escribemeetings.com/Meeting.aspx?Id=2", agendaItems: [],
+    },
+  });
+  assert.equal(nextCouncilMeeting(slice, "2026-12-15")?.date, "2026-12-15");
+  assert.equal(nextCouncilMeeting(slice, "2026-12-16")?.date, "2027-01-05");
+  assert.equal(meetingFor("saratoga", meetings), null);
 });

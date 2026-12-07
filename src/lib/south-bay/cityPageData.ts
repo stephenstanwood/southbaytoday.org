@@ -35,13 +35,16 @@ import { campsForCity, type CityCamps } from "./cityCamps";
 
 export type AgendaItem = { title: string; sequence: number };
 
-/** The city's next scheduled meeting (upcoming-meetings.json). */
+/** The city's next scheduled meeting (upcoming-meetings.json), carrying the
+ *  meeting after it. CityPage shows the first dated on or after the reader's
+ *  day (nextCouncilMeeting), so it rolls forward once the first has passed. */
 export type CityMeeting = {
   date: string;
   displayDate: string | null;
   bodyName: string;
   url: string | null;
   agendaItems: AgendaItem[];
+  following?: CityMeeting;
 };
 
 /** The city's last summarized meeting (digests.json). */
@@ -91,12 +94,13 @@ export type CityPageData = {
 
 // ── Raw file shapes (only the fields read here) ──
 
-type RawMeeting = {
+export type RawMeeting = {
   date: string;
   displayDate?: string | null;
   bodyName: string;
   url?: string | null;
   agendaItems?: AgendaItem[];
+  following?: RawMeeting | null;
 };
 
 type RawDigest = {
@@ -123,9 +127,7 @@ export type RawOpenNowCandidate = {
 
 // ── Meeting + digest ──
 
-function meetingFor(cityId: string): CityMeeting | null {
-  const m = (upcomingMeetingsJson as unknown as { meetings?: Record<string, RawMeeting> }).meetings?.[cityId];
-  if (!m) return null;
+function cityMeeting(m: RawMeeting): CityMeeting {
   return {
     date: m.date,
     displayDate: m.displayDate ?? null,
@@ -133,6 +135,14 @@ function meetingFor(cityId: string): CityMeeting | null {
     url: m.url ?? null,
     agendaItems: m.agendaItems ?? [],
   };
+}
+
+export function meetingFor(cityId: string, meetings: Record<string, RawMeeting | undefined> | undefined =
+  (upcomingMeetingsJson as unknown as { meetings?: Record<string, RawMeeting> }).meetings): CityMeeting | null {
+  const m = meetings?.[cityId];
+  if (!m) return null;
+  // Whether the first one has passed depends on the reader's day, so CityPage decides.
+  return m.following ? { ...cityMeeting(m), following: cityMeeting(m.following) } : cityMeeting(m);
 }
 
 function digestFor(cityId: string): CityDigest | null {

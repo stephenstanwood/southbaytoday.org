@@ -1,0 +1,24 @@
+// upcoming-meetings.json is refreshed once each evening. Each city's row is its
+// next council meeting, carrying the meeting after it under `following`
+// (scripts/generate-upcoming-meetings.mjs). Readers take the first of the two
+// dated on or after their Pacific day, so the morning after a meeting a city
+// shows its following meeting instead of going blank until the next refresh.
+
+/**
+ * The stored meeting to show on `todayIso` (a Pacific YYYY-MM-DD day), without
+ * its nested `following` row, or null when both stored meetings have passed.
+ *
+ * @template {{ date?: string | null, following?: unknown }} T
+ * @param {T | null | undefined} stored
+ * @param {string} todayIso
+ * @returns {Omit<T, "following"> | null}
+ */
+export function nextCouncilMeeting(stored, todayIso) {
+  for (const candidate of [stored, stored?.following]) {
+    if (candidate && typeof candidate === "object" && typeof candidate.date === "string" && candidate.date >= todayIso) {
+      const { following: _following, ...meeting } = candidate;
+      return meeting;
+    }
+  }
+  return null;
+}

@@ -1,5 +1,6 @@
 import {
   confirmMeeting, isClosedSessionMeeting, legistarEventBodyName, normalizeMeetingTime, resolvePublicStart,
+  withFollowingMeeting,
 } from "./civic-meetings.mjs";
 import { stripHtml } from "./event-html.mjs";
 
@@ -31,6 +32,12 @@ export function compareCouncilMeetings(a, b) {
   return a.date.localeCompare(b.date) || (a.startTime ?? "").localeCompare(b.startTime ?? "");
 }
 
+/** The first of `meetings` and, as its following meeting, the first on a later date. */
+export function nextAndFollowing(meetings) {
+  const [next, ...rest] = [...meetings].sort(compareCouncilMeetings);
+  return next ? { next, following: rest.find(meeting => meeting.date > next.date) ?? null } : null;
+}
+
 function calendarMeeting({ date, startTime, bodyName, location = null, url, closedSessionStart }, provider, sourceUrl) {
   return confirmMeeting({
     date, startTime, bodyName, location, url, closedSession: false, agendaItems: [],
@@ -59,9 +66,13 @@ export function isCancelledCalendarSlot(meeting, cancellations) {
 function confirmedCalendar(rows, today, provider, sourceUrl) {
   const upcoming = rows.filter(row => inCouncilWindow(row.date, today));
   const cancellations = upcoming.filter(row => row.cancelled && !row.closed);
-  const first = upcoming.filter(row => !row.cancelled && !row.closed && !isCancelledCalendarSlot(row, cancellations))
-    .sort(compareCouncilMeetings)[0];
-  return { meeting: first ? calendarMeeting(first, provider, sourceUrl) : null, cancellations };
+  const slots = nextAndFollowing(upcoming.filter(row =>
+    !row.cancelled && !row.closed && !isCancelledCalendarSlot(row, cancellations)));
+  const meeting = slots && withFollowingMeeting(
+    calendarMeeting(slots.next, provider, sourceUrl),
+    slots.following && calendarMeeting(slots.following, provider, sourceUrl),
+  );
+  return { meeting: meeting ?? null, cancellations };
 }
 
 function publicLegistarLink(href, calendarUrl) {
@@ -296,6 +307,8 @@ function paloAltoMeetingTime(html, date) {
 export async function fetchPaloAltoMeeting(today) {
   const allowed = paloAltoAccess(await getText(`${PALO_ALTO}/robots.txt`));
   const candidates = [];
+  // Read the public slots on the first two dates: the next meeting and the one after it.
+  const lastNeededDate = () => [...new Set(candidates.map(meeting => meeting.date))][1];
   let pages = 1;
   for (let page = 1; page <= pages; page++) {
     const url = paloAltoIndex(today, page);
@@ -306,7 +319,7 @@ export async function fetchPaloAltoMeeting(today) {
     if (pagination && Number(pagination[1]) !== page) throw Error("Palo Alto event pagination changed");
     pages = Number(pagination?.[2] ?? 1);
     for (const row of rows.filter(row => row.council && inCouncilWindow(row.date, today))) {
-      if (candidates.length && row.date > candidates[0].date) break;
+      if (lastNeededDate() && row.date > lastNeededDate()) break;
       const detail = allowed(row.url) ? paloAltoMeetingTime(await getText(row.url), row.date) : {};
       if (detail.ineligible) continue;
       candidates.push(calendarMeeting({
@@ -314,8 +327,15 @@ export async function fetchPaloAltoMeeting(today) {
       }, "palo-alto-city-calendar", detail.startTime ? row.url : url));
     }
     const lastDate = rows.at(-1)?.date;
-    if (lastDate && (lastDate > candidates[0]?.date || (lastDate > today && !inCouncilWindow(lastDate, today)))) break;
-    if (page === 8 && page < pages) throw Error("Palo Alto calendar did not cover the upcoming window within eight pages");
+    const neededDate = lastNeededDate();
+    if (lastDate && ((neededDate && lastDate > neededDate) || (lastDate > today && !inCouncilWindow(lastDate, today)))) break;
+    if (page === 8 && page < pages) {
+      // The next meeting is settled once a later row appears. The one after
+      // it is optional, so stop here rather than lose the next meeting.
+      if (lastDate && lastDate > candidates[0]?.date) break;
+      throw Error("Palo Alto calendar did not cover the upcoming window within eight pages");
+    }
   }
-  return candidates.sort(compareCouncilMeetings)[0] ?? null;
+  const slots = nextAndFollowing(candidates);
+  return slots ? withFollowingMeeting(slots.next, slots.following) : null;
 }

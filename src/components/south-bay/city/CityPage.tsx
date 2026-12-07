@@ -8,6 +8,7 @@ import {
   addDaysIso, formatIsoDay, formatTimeRange, hasNotStarted, parseMinutes, weekdayOfIso, weekendIsosFrom,
 } from "../../../lib/south-bay/timeHelpers";
 import { calendarDaysAgo, todayPT } from "../../../lib/south-bay/useTodayPT";
+import { nextCouncilMeeting } from "../../../lib/south-bay/nextCouncilMeeting.mjs";
 import { readPlanClock, useDayPlan, useDayPlanClock, type PlanClock, type ViewPlan } from "../../../lib/south-bay/dayPlanView";
 import type {
   AgendaItem, CityDigest, CityEvent, CityMeeting, CityPageData, OpenNowCandidate,
@@ -96,9 +97,10 @@ type Props = {
 export default function CityPage({ cityId, cityName, data, events, eventsGeneratedAt, defaults, buildDayPt }: Props) {
   const clock = useDayPlanClock(buildDayPt);
   const { todayIso } = clock;
-  const { nextMeeting, digest } = data;
+  const { digest } = data;
+  // The stored meeting, or the one after it once that has passed.
+  const nextMeeting = nextCouncilMeeting(data.nextMeeting, todayIso);
   const meetingIsToday = nextMeeting?.date === todayIso;
-  const meetingIsPast = !!nextMeeting?.date && nextMeeting.date < todayIso;
   const digestAge = digest?.meetingDateIso ? calendarDaysAgo(digest.meetingDateIso, todayIso) : Infinity;
   const city = CITY_MAP[cityId];
 
@@ -155,7 +157,7 @@ export default function CityPage({ cityId, cityName, data, events, eventsGenerat
             side-by-side. */}
         <CityHallPanel
           cityId={cityId}
-          nextMeeting={meetingIsPast ? null : nextMeeting}
+          nextMeeting={nextMeeting}
           meetingIsToday={meetingIsToday}
           digest={digest}
           digestAge={digestAge}

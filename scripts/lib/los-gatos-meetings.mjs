@@ -1,5 +1,5 @@
 import { setTimeout as delay } from 'node:timers/promises';
-import { confirmMeeting, normalizeMeetingTime, pdfTextLines, ptDateISO } from './civic-meetings.mjs';
+import { confirmMeeting, normalizeMeetingTime, pdfTextLines, ptDateISO, withFollowingMeeting } from './civic-meetings.mjs';
 import { stripHtml } from './event-html.mjs';
 
 export const LOS_GATOS_MEETINGS_PAGE = 'https://www.losgatosca.gov/3044/Town-Council-Public-Meetings-Information';
@@ -34,7 +34,12 @@ export function losGatosScheduleUrl(html) {
 }
 
 /** Exact dated rows, including cancellations and moved meetings; never recurrence math. */
-export function nextLosGatosScheduleDate(text, { today = ptDateISO(), maxDays = 60 } = {}) {
+export function nextLosGatosScheduleDate(text, options) {
+  return losGatosScheduleDates(text, options)[0] ?? null;
+}
+
+/** The next two uncancelled regular-meeting dates in the window, soonest first. */
+export function losGatosScheduleDates(text, { today = ptDateISO(), maxDays = 60 } = {}) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(today) || !Number.isFinite(maxDays) || maxDays < 0) {
     throw Error('Invalid Los Gatos meeting window');
   }
@@ -56,12 +61,30 @@ export function nextLosGatosScheduleDate(text, { today = ptDateISO(), maxDays = 
     rows.push({ date: iso, cancelled: Boolean(cancelled) });
   }
   if (!rows.length) throw Error('No dated council meetings parsed from the Los Gatos schedule');
-  const next = rows.filter(row => !row.cancelled && row.date >= today)
-    .sort((a, b) => a.date.localeCompare(b.date))[0];
+  const upcoming = rows.filter(row => !row.cancelled && row.date >= today)
+    .sort((a, b) => a.date.localeCompare(b.date));
   // An exhausted/obsolete document cannot establish a recess or next year's dates.
-  if (!next) throw Error('Los Gatos published schedule has no future uncancelled meeting to verify');
-  return Date.parse(`${next.date}T12:00:00Z`) - Date.parse(`${today}T12:00:00Z`) <= maxDays * 86_400_000
-    ? next.date : null;
+  if (!upcoming.length) throw Error('Los Gatos published schedule has no future uncancelled meeting to verify');
+  return upcoming
+    .filter(row => Date.parse(`${row.date}T12:00:00Z`) - Date.parse(`${today}T12:00:00Z`) <= maxDays * 86_400_000)
+    .slice(0, 2)
+    .map(row => row.date);
+}
+
+function scheduledMeeting(date, sourceUrl) {
+  // The annual schedule supplies a date. It includes no time, venue or agenda.
+  return confirmMeeting({
+    date,
+    displayDate: new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US', {
+      weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC',
+    }),
+    startTime: null,
+    bodyName: 'Town Council',
+    location: null,
+    closedSession: false,
+    url: LOS_GATOS_MEETINGS_PAGE,
+    agendaItems: [],
+  }, { provider: 'town-of-los-gatos-schedule', sourceUrl });
 }
 
 function reorganizationStartTime(html) {
@@ -95,7 +118,8 @@ export async function fetchLosGatosMeeting({ fetchFn = globalThis.fetch, today =
   if (new TextDecoder().decode(bytes.subarray(0, 5)) !== '%PDF-') {
     throw Error('Los Gatos meeting schedule response is not a PDF');
   }
-  const regularDate = nextLosGatosScheduleDate(await pdfToText(bytes), { today });
+  const regularDates = losGatosScheduleDates(await pdfToText(bytes), { today });
+  const regularDate = regularDates[0] ?? null;
   // The annual PDF covers regular meetings. Check the town's dated special
   // meeting notice while its announced slot could be the next public meeting.
   let specialTime = null;
@@ -112,21 +136,22 @@ export async function fetchLosGatosMeeting({ fetchFn = globalThis.fetch, today =
 
   const date = specialTime ? REORGANIZATION_NOTICE.date : regularDate;
   if (!date) return null;
-  return confirmMeeting({
+  // The notice supplies this special meeting's time and venue, but no agenda.
+  const next = specialTime ? confirmMeeting({
     date,
     displayDate: new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US', {
       weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC',
     }),
-    // The annual schedule supplies a date. The notice supplies this special
-    // meeting's time and venue. Neither includes an agenda preview.
     startTime: specialTime,
-    bodyName: specialTime ? 'Town Council Special Meeting' : 'Town Council',
-    location: specialTime ? 'Council Chambers, 110 E Main St' : null,
+    bodyName: 'Town Council Special Meeting',
+    location: 'Council Chambers, 110 E Main St',
     closedSession: false,
-    url: specialTime ? REORGANIZATION_NOTICE.url : LOS_GATOS_MEETINGS_PAGE,
+    url: REORGANIZATION_NOTICE.url,
     agendaItems: [],
   }, {
-    provider: specialTime ? 'town-of-los-gatos-notice' : 'town-of-los-gatos-schedule',
-    sourceUrl: specialTime ? REORGANIZATION_NOTICE.url : sourceUrl,
-  });
+    provider: 'town-of-los-gatos-notice',
+    sourceUrl: REORGANIZATION_NOTICE.url,
+  }) : scheduledMeeting(date, sourceUrl);
+  const followingDate = regularDates.find(regular => regular > date);
+  return withFollowingMeeting(next, followingDate && scheduledMeeting(followingDate, sourceUrl));
 }
