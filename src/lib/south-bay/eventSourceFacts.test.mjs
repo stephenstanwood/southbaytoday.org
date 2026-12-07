@@ -83,6 +83,24 @@ test("December 8 Stanford listings keep the organizer's admission and online det
   }
 });
 
+test("Stanford's Sudan webinar requires Zoom registration and is free", () => {
+  const event = {
+    date: "2026-12-09",
+    url: "https://events.stanford.edu/event/challenges-in-humanitarian-health-focus-on-sudan",
+    cost: null,
+    virtual: true,
+    description: "",
+  };
+  const fixed = applyVerifiedEventFacts(event);
+  assert.equal(fixed.cost, "free");
+  assert.equal(fixed.registration, "required");
+  assert.equal(fixed.onlineUrl, "https://stanford.zoom.us/webinar/register/WN_2c-5muWkToepx9iYecQ5Xw");
+  assert.match(fixed.description, /patients and health workers face in Sudan/);
+  assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+  const closed = { ...event, registration: "closed" };
+  assert.equal(applyVerifiedEventFacts(closed).registration, "closed");
+});
+
 test("the public Hoover Tower program keeps free walk-in admission on refresh", () => {
   const event = {
     date: "2026-12-07",
@@ -847,16 +865,26 @@ test("the organizer's sold-out Stargazing Night ticket listing applies to Decemb
   assert.equal(applyVerifiedEventFacts(laterDate), laterDate);
 });
 
-test("Campbell's Nutcracker uses the performer's online ticket range on both calendar entries", () => {
+test("both Campbell Nutcracker listings keep the theatre's hours and the producer's admission rules", () => {
   for (const url of [
     "https://www.campbellca.gov/Calendar.aspx?EID=3974",
     "https://www.heritagetheatre.org/events/world-ballet-company-the-nutcracker",
   ]) {
-    const event = { url, date: "2026-12-16", category: "community", costNote: "From $65" };
+    const event = {
+      url, date: "2026-12-16", time: "7:00 PM", category: "community",
+      costNote: "From $65", kidFriendly: false, description: "A ballet for audiences of all ages.",
+    };
     const verified = applyVerifiedEventFacts(event);
     assert.equal(verified.category, "arts");
+    assert.equal(verified.time, "7:00 PM");
+    assert.equal(verified.endTime, "9:00 PM");
+    assert.equal(verified.kidFriendly, true);
+    assert.equal(verified.audienceAge, "all");
     assert.equal(verified.costNote, "$76.50–$126.50 online, including fees");
-    assert.equal(verified.attendanceNote, "Online tickets are $76.50–$126.50 including fees.");
+    assert.match(verified.attendanceNote, /Online tickets are \$76\.50–\$126\.50 including fees\./);
+    assert.match(verified.attendanceNote, /ages 2 and up/);
+    assert.match(verified.attendanceNote, /1 hour and 40 minutes/);
+    assert.doesNotMatch(verified.description, /all ages/);
     assert.deepEqual(applyVerifiedEventFacts(verified), verified);
     const otherDate = { ...event, date: "2026-12-17" };
     assert.deepEqual(applyVerifiedEventFacts(otherDate), otherDate);

@@ -225,6 +225,18 @@ const CORRECTIONS = [
     }),
     appendAttendanceNote: "Drop-ins welcome in the Hoover Tower Rotunda.",
   },
+  // The event page lists free admission and links to Zoom webinar registration.
+  {
+    date: "2026-12-09",
+    url: "https://events.stanford.edu/event/challenges-in-humanitarian-health-focus-on-sudan",
+    facts: {
+      cost: "free",
+      registration: REGISTRATION_REQUIRED,
+      onlineUrl: "https://stanford.zoom.us/webinar/register/WN_2c-5muWkToepx9iYecQ5Xw",
+      description: "Humanitarian aid experts discuss what patients and health workers face in Sudan and how they deliver care during the conflict.",
+    },
+    appendAttendanceNote: "Select Register on Stanford’s event page to sign up for the free Zoom webinar.",
+  },
   // Stanford lists these concerts in different rooms of Braun Music Center.
   {
     date: "2026-12-07",
@@ -838,15 +850,26 @@ const CORRECTIONS = [
     aliasUrls: ["https://sjpl.bibliocommons.com/v2/events/6b10808ea2cc91003a51cfdb"],
     facts: { category: "family" },
   },
-  // The city lists the base ticket tiers plus facility and online fees.
-  // World Ballet Company gives the resulting online price range.
+  // The theatre posts the 7–9 PM event window. The producer confirms the
+  // minimum age, online price, and running time within that window.
   // https://worldballetcompany.com/event/heritage-theatre-3/
   {
     date: "2026-12-16",
     url: "https://www.campbellca.gov/Calendar.aspx?EID=3974",
     aliasUrls: ["https://www.heritagetheatre.org/events/world-ballet-company-the-nutcracker"],
-    facts: { category: "arts", cost: "paid", costNote: "$76.50–$126.50 online, including fees" },
-    appendAttendanceNote: "Online tickets are $76.50–$126.50 including fees.",
+    facts: (event) => {
+      const price = "Online tickets are $76.50–$126.50 including fees.";
+      return {
+        endTime: "9:00 PM",
+        category: "arts", cost: "paid", costNote: "$76.50–$126.50 online, including fees",
+        kidFriendly: true, audienceAge: "all",
+        description: "World Ballet Company performs The Nutcracker at Campbell's Heritage Theatre.",
+        attendanceNote: event.attendanceNote?.includes(price)
+          ? event.attendanceNote
+          : [event.attendanceNote, price].filter(Boolean).join(" "),
+      };
+    },
+    appendAttendanceNote: "Admission is for ages 2 and up. The performance runs 1 hour and 40 minutes, including intermission.",
   },
   // The Huddle's live December calendar gives Saturday, December 12, noon to
   // 2 PM, and links to RSVP. PAL's November newsletter and event page say Friday.
