@@ -5594,6 +5594,10 @@ const EDITS = {
     ],
     description: [
       [
+        "The Library's Cookbook Club hosts its first-ever Cookbook Swap. The monthly club meeting is not happening this month.",
+        "The library's Cookbook Club hosts its first cookbook swap in place of its regular meeting this month.",
+      ],
+      [
         "Beginning-level English as a Second Language class for adults 18 and older who speak little to no English, focused on practical speaking for work and daily life.",
         "This beginner class in English as a second language is for adults 18 and older who speak little or no English. Practice speaking English for work and daily life.",
       ],
@@ -6123,6 +6127,10 @@ const EDITS = {
       [/\. DO NOT…$/g, "."],
     ],
     blurb: [
+      [
+        "Dance to a 2000s throwback party at The Ritz, an 18-and-over night with valid ID required at the door.",
+        "Dance to music from the 2000s at The Ritz. Guests must be 18 or older and show valid ID at the door.",
+      ],
       [
         /^Dance to a Daft Punk-themed night, open to guests (\d+) and over with valid ID required at the door\.$/g,
         "Dance at this Daft Punk-themed event. Guests must be $1 or older and show valid ID at the door.",

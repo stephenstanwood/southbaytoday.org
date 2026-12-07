@@ -1,0 +1,36 @@
+{
+  "reviewedAt": "2026-12-07T14:41:00.872Z",
+  "baseRevision": "6a6ef59c1b54682da877e1f1e1c6611d4a4e4075",
+  "cases": [
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "events": [
+        {
+          "id": "inbound-242a12bfc4ef9d55",
+          "title": "Cookbook Swap",
+          "venue": "Los Gatos Library",
+          "url": "https://losgatosca.libcal.com/event/17377130",
+          "date": "2026-12-09"
+        }
+      ],
+      "refreshed": "The Library's Cookbook Club hosts its first-ever Cookbook Swap. The monthly club meeting is not happening this month.",
+      "reviewed": "The library's Cookbook Club hosts its first cookbook swap in place of its regular meeting this month."
+    },
+    {
+      "source": "Ticketmaster",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "tm-rZ7HnEZ1A4vy-K",
+          "title": "The TRL Party: The Ultimate 2000s Throwback Party",
+          "venue": "The Ritz",
+          "url": "https://www.ticketweb.com/event/the-trl-party-the-ultimate-the-ritz-tickets/15079853",
+          "date": "2027-01-15"
+        }
+      ],
+      "refreshed": "Dance to a 2000s throwback party at The Ritz, an 18-and-over night with valid ID required at the door.",
+      "reviewed": "Dance to music from the 2000s at The Ritz. Guests must be 18 or older and show valid ID at the door."
+    }
+  ]
+}
