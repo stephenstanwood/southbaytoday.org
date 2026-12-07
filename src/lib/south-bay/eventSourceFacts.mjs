@@ -4770,10 +4770,11 @@ const CORRECTIONS = [
     date: "2026-12-09",
     url: "https://computerhistory.org/events/20-20-vision-is-this-the-moment-for-smart-glasses/",
     facts: {
+      category: "education",
       cost: "free",
       endTime: "8:15 PM",
-      description: "Product leaders from Meta and Applied Materials discuss smart glasses, including advances in hardware and AI and the privacy questions raised by wearable cameras.",
-      blurb: "Hear product leaders from Meta and Applied Materials discuss how smart glasses work and what they mean for privacy.",
+      description: "Product leaders from Meta, Google, and Applied Materials discuss smart glasses, including advances in hardware and AI and the privacy questions raised by wearable cameras.",
+      blurb: "Hear product leaders from Meta, Google, and Applied Materials discuss how smart glasses work and what they mean for privacy.",
       registration: REGISTRATION_REQUIRED,
     },
     appendAttendanceNote: "Register for the 7 PM program through the museum. The 6 PM reception is for members.",
