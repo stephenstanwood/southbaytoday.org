@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mapTicketmasterEvent } from "../generate-events.mjs";
+import { cleanTitle, mapTicketmasterEvent } from "../generate-events.mjs";
 import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFacts.mjs";
 import { resolveEventBlurbs } from "../../src/lib/south-bay/eventBlurbs.mjs";
 
@@ -119,4 +119,24 @@ test("the Ritz's booth and room rentals do not establish an admission price", ()
   assert.equal(mapTicketmasterEvent({
     ...ritz, priceRanges: [{ type: "standard", currency: "USD", min: 25.73, max: 520.90 }],
   }).costNote, "From $25.73");
+});
+
+test("a music tour ticket at a theatre excludes the non-admission upgrade from its price", () => {
+  const listing = {
+    id: "rZ7HnEZ1A4efaN",
+    name: "2027 ONEWE WORLD TOUR 'O! NEW E!volution VI' IN USA Live in San Jose, CA!",
+    url: "https://www.ticketweb.com/event/2027-onewe-world-tour-o-hammer-theater-center-tickets/15094263",
+    dates: { start: { localDate: "2027-02-02", localTime: "19:00:00" }, status: { code: "offsale" } },
+    _embedded: { venues: [{ name: "Hammer Theater Center ", city: { name: " San Jose" } }] },
+    classifications: [{ segment: { name: "Music" }, genre: { name: "Pop" } }],
+    priceRanges: [{ type: "standard", currency: "USD", min: 25.23, max: 535.33 }],
+    info: "Korean rock band ONEWE returns to the United States. General Admission: $50 - First-come, first-served. UPGRADES: Skip The Line: $20 (This does not include a concert ticket)",
+  };
+  const event = mapTicketmasterEvent(listing);
+  assert.match(cleanTitle(event.title), /\bONEWE\b/);
+  assert.equal(event.category, "music");
+  assert.equal(event.cost, "paid");
+  assert.equal(event.costNote, "General admission is $50 before fees.");
+  assert.equal(event.attendanceNote, event.costNote);
+  assert.equal(mapTicketmasterEvent({ ...listing, info: "Standard tickets are available." }).costNote, "From $25.23");
 });

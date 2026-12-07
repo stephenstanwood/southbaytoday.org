@@ -1011,6 +1011,7 @@ const PROPER_NOUN_FIXES = {
   // Keep already-cached spellings consistent with these first-party names.
   "Flascc": "FLASCC",
   "Px Floro": "PX Floro",
+  Onewe: "ONEWE", // https://www.leopresents.com/tm-attraction/onewe/
   "Dlcl Department": "DLCL Department",
   // Stanford's CBPA event heading misplaces the accent; its own body and
   // IDA staff page agree on Sánchez. https://ida.stanford.edu/about-us/
@@ -7020,6 +7021,13 @@ function mapTicketmasterEvent(e) {
 
   const priceRange = e.priceRanges?.[0];
   const isTicketWeb = /ticketweb\.com/i.test(e.url || "");
+  const rawInfo = (e.info || "").trim();
+  const rawNote = (e.pleaseNote || "").trim();
+  // The lowest TicketWeb offer can be a standalone upgrade without admission.
+  // If the listing says so and names a general-admission price, use that price.
+  const generalAdmissionPrice = isTicketWeb && /\bdoes not include a concert ticket\b/i.test(rawInfo)
+    ? rawInfo.match(/\bgeneral admission:\s*\$(\d+(?:\.\d{1,2})?)(?![\d,]|\.\d)/i)?.[1]
+    : undefined;
   // Discovery sometimes exposes only this venue's two VIP rentals as the
   // "standard" range. Neither the booth nor the room includes admission.
   // https://www.ticketweb.com/event/sparta-public-opinion-the-ritz-tickets/15038543
@@ -7027,10 +7035,14 @@ function mapTicketmasterEvent(e) {
     && priceRange?.currency === "USD"
     && ((priceRange.min === 263.35 && priceRange.max === 520.85)
       || (priceRange.min === 263.40 && priceRange.max === 520.90));
-  const minPrice = ritzVipOnly ? undefined : priceRange?.min;
+  const rangeMinimum = ritzVipOnly ? undefined : priceRange?.min;
+  const minPrice = generalAdmissionPrice ? Number(generalAdmissionPrice) : rangeMinimum;
   // The event page exposes this minimum as structured offer data.
   const admissionPrice = Number.isFinite(minPrice) && minPrice > 0
     ? minPrice.toFixed(2).replace(/\.00$/, "")
+    : null;
+  const generalAdmissionNote = generalAdmissionPrice && admissionPrice
+    ? `General admission is $${admissionPrice} before fees.`
     : null;
   // Ticketmaster's TicketWeb passthrough reports San Jose Improv events as
   // $0 even when the venue's canonical event page lists a paid ticket price.
@@ -7060,6 +7072,8 @@ function mapTicketmasterEvent(e) {
   // Use that source genre for club nights before the performing-arts keywords.
   const isDanceMusic = classifications.some(item =>
     item?.segment?.name === "Music" && item.genre?.name === "Dance/Electronic");
+  // Keep music tours in Music even when the venue name contains "Theatre".
+  const isMusicTour = segment === "Music" && /\bworld\s+tour\b/i.test(e.name || "");
 
   // Drop parking-pass listings — Ticketmaster sells these as separate "events"
   // with the same title as the concert (e.g. "BTS World Tour 'Arirang' IN
@@ -7076,8 +7090,6 @@ function mapTicketmasterEvent(e) {
   // Prefer `info` (real event copy). Fall through to `pleaseNote` only if it
   // isn't venue-policy boilerplate — at SAP Center and Tech CU Arena the
   // pleaseNote is bag-policy text that has nothing to do with the show.
-  const rawInfo = (e.info || "").trim();
-  const rawNote = (e.pleaseNote || "").trim();
   // Admission age gates are facts even when the surrounding venue policy is
   // unsuitable for a description. A venue or legalAgeEnforced boolean
   // alone does not establish an age limit or an ID requirement.
@@ -7094,6 +7106,7 @@ function mapTicketmasterEvent(e) {
     minimumAge && `Ages ${minimumAge}+.`,
     requiresAgeId && "Valid ID required.",
     ticketmasterItemMinimum(rawInfo, rawNote),
+    generalAdmissionNote,
   ].filter(Boolean);
   let descCandidate = "";
   if (rawInfo && !looksLikeVenuePolicy(rawInfo)) {
@@ -7115,10 +7128,10 @@ function mapTicketmasterEvent(e) {
     // Ice Shows is the seller's performance genre. Tech CU Arena's sponsor
     // name must not turn an ice show into a technology lesson.
     category: genre === "Ice Shows" ? "arts"
-      : isDanceMusic ? "music"
+      : isDanceMusic || isMusicTour ? "music"
       : inferCategory(e.name, genre, segment, venueName),
     cost,
-    costNote: admissionPrice ? `From $${admissionPrice}` : undefined,
+    costNote: generalAdmissionNote ?? (admissionPrice ? `From $${admissionPrice}` : undefined),
     ...(soldOut ? { registration: REGISTRATION_FULL } : {}),
     ...(attendanceNotes.length ? { attendanceNote: attendanceNotes.join(" ") } : {}),
     ...(minimumAge ? { sourceAudiences: [`Adults, ages ${minimumAge}+`] } : {}),

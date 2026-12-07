@@ -1,6 +1,6 @@
 {
   "generatedAt": "2026-12-07T17:01:46.677Z",
-  "eventCount": 1622,
+  "eventCount": 1623,
   "sources": [
     "Stanford Events",
     "SJSU Events",
@@ -26933,7 +26933,7 @@
       "kidFriendly": false,
       "registration": "required",
       "onlineUrl": "https://stanford.zoom.us/webinar/register/WN_2c-5muWkToepx9iYecQ5Xw",
-      "attendanceNote": "Select Register on Stanford's event page to sign up for the free Zoom webinar. Select Register on Stanford’s event page to sign up for the free Zoom webinar.",
+      "attendanceNote": "Select Register on Stanford’s event page to sign up for the free Zoom webinar.",
       "audienceAge": "all",
       "blurb": "Join an online discussion with humanitarian aid experts on what patients and health workers in Sudan face and how care continues during the conflict.",
       "image": "https://localist-images.azureedge.net/photos/54560000101728/huge/e8046e9a543381aa561a397ac3722b16fb0be814.jpg",
@@ -31088,6 +31088,32 @@
       "firstSeenAt": "2026-12-05T05:44:43.337Z"
     },
     {
+      "id": "tm-rZ7HnEZ1AfooJ7",
+      "title": "Daft Punk Night",
+      "date": "2027-02-26",
+      "displayDate": "Fri, Feb 26",
+      "time": "9:00 PM",
+      "endTime": null,
+      "venue": "The Ritz",
+      "address": "400 S 1st St",
+      "city": "san-jose",
+      "category": "music",
+      "cost": "low",
+      "costNote": "From $15.96",
+      "attendanceNote": "Ages 21+. Valid ID required.",
+      "sourceAudiences": [
+        "Adults, ages 21+"
+      ],
+      "description": "You must be 21 or older and show valid ID that proves your age to get in.",
+      "url": "https://www.ticketweb.com/event/daft-punk-night-the-ritz-tickets/14451984",
+      "source": "Ticketmaster",
+      "kidFriendly": false,
+      "audienceAge": "adult",
+      "blurb": "Dance at this Daft Punk-themed event. Guests must be 21 or older and show valid ID at the door.",
+      "image": "https://i.ticketweb.com/i/00/13/15/84/44_Edp.jpg?v=3",
+      "firstSeenAt": "2026-12-07T06:44:34.517Z"
+    },
+    {
       "id": "sanjosetheaters-5fc7fb3eb14c1d88",
       "title": "Valerie: A Tribute to Amy Winehouse",
       "date": "2027-01-23",
@@ -33247,7 +33273,7 @@
     },
     {
       "id": "tm-rZ7HnEZ1A4efaN",
-      "title": "2027 Onewe World Tour 'O! New E!volution VI' in USA Live in San Jose, CA!",
+      "title": "2027 ONEWE World Tour 'O! New E!volution VI' in USA Live in San Jose, CA!",
       "date": "2027-02-02",
       "displayDate": "Tue, Feb 2",
       "time": "7:00 PM",
@@ -33255,10 +33281,11 @@
       "venue": "Hammer Theatre Center",
       "address": "101 Paseo de San Antonio",
       "city": "san-jose",
-      "category": "arts",
+      "category": "music",
       "cost": "paid",
-      "costNote": "From $25.23",
-      "description": "Korean rock band Onewe are returning to the United States for their 2027 Onewe World Tour 'O! NEW E! Volution VI' IN USA!",
+      "costNote": "General admission is $50 before fees.",
+      "attendanceNote": "General admission is $50 before fees.",
+      "description": "Korean rock band ONEWE are returning to the United States for their 2027 ONEWE World Tour 'O! NEW E! Volution VI' IN USA!",
       "url": "https://www.ticketweb.com/event/2027-onewe-world-tour-o-hammer-theater-center-tickets/15094263",
       "source": "Ticketmaster",
       "kidFriendly": false,

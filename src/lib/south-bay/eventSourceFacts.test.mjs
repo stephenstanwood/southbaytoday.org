@@ -53,6 +53,17 @@ test("Stanford's December 9 listings preserve each event's attendance conditions
   assert.equal(applyVerifiedEventFacts(full).registration, "full");
 });
 
+test("a retained attendance note survives display apostrophe normalization without repeating", () => {
+  const source = {
+    date: "2026-12-09",
+    url: "https://events.stanford.edu/event/challenges-in-humanitarian-health-focus-on-sudan",
+    attendanceNote: "Select Register on Stanford's event page to sign up for the free Zoom webinar. Keep the confirmation email.",
+  };
+  const corrected = applyVerifiedEventFacts(source);
+  assert.equal(corrected.attendanceNote, "Select Register on Stanford’s event page to sign up for the free Zoom webinar. Keep the confirmation email.");
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+});
+
 test("Alviso's STEM Sunday opens sign-up in person before the program", () => {
   const event = {
     date: "2026-12-06",

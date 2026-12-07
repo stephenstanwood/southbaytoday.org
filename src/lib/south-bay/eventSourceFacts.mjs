@@ -11092,9 +11092,13 @@ export function applyVerifiedEventFacts(event, { preserveTicketSlotTime = false,
     exhibitSchedule?.note,
   ]) {
     if (!note || corrected.attendanceNote?.includes(note)) continue;
-    // Replace a saved copy with curly apostrophes before checking for duplicates.
-    const attendance = (corrected.attendanceNote || "").replace(note.replaceAll("'", "’"), () => note);
-    corrected.attendanceNote = attendance.includes(note) ? attendance : [attendance, note].filter(Boolean).join(" ");
+    // Display cleanup straightens apostrophes in retained listings. Match
+    // either spelling and restore the verified note without appending it again.
+    const attendance = corrected.attendanceNote || "";
+    const offset = attendance.replaceAll("’", "'").indexOf(note.replaceAll("’", "'"));
+    corrected.attendanceNote = offset === -1
+      ? [attendance, note].filter(Boolean).join(" ")
+      : attendance.slice(0, offset) + note + attendance.slice(offset + note.length);
   }
   // Attendance notes also carry source copy and need the same verified fixes.
   for (const field of ["description", "blurb", "attendanceNote"]) {
