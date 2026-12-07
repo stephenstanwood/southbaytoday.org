@@ -141,23 +141,34 @@ export function sessionLength(start: string, end: string): string {
   return days === 1 ? "1 day" : `${days} days`;
 }
 
-/** [7, 9] → "Ages 7–9"; grade ranges read "Grades K–5". */
-export function formatAges(ages: readonly [number, number] | undefined | null, grades = false): string {
+/** A camp's published ages: [7, 9], or [12, null] when it gives only a minimum. */
+export type AgeRange = readonly [number, number | null];
+
+/** [7, 9] → "Ages 7–9"; [12, null] → "Ages 12 and up"; grade ranges read "Grades K–5". */
+export function formatAges(ages: AgeRange | undefined | null, grades = false): string {
   if (!ages) return "Ages not stated";
   const [min, max] = ages;
   if (grades) {
     const g = (n: number) => n < 0 ? "TK" : n === 0 ? "K" : String(n);
+    if (max == null) return `Grade ${g(min)} and up`;
     return min === max ? `Grade ${g(min)}` : `Grades ${g(min)}–${g(max)}`;
   }
+  if (max == null) return `Ages ${min} and up`;
   return min === max ? `Age ${min}` : `Ages ${min}–${max}`;
 }
 
 /** Published grades match the typical ages during that grade, e.g. K is
  * ages 5–6. The finder can surface unstated ages separately. */
-export function matchesAge(ages: readonly [number, number] | null | undefined, grades: boolean | undefined, age: number): boolean {
+export function matchesAge(ages: AgeRange | null | undefined, grades: boolean | undefined, age: number): boolean {
   if (!ages || !Number.isFinite(age)) return false;
   const [min, max] = ages;
-  return grades ? age >= min + 5 && age <= max + 6 : age >= min && age <= max;
+  const top = max ?? Infinity;
+  return grades ? age >= min + 5 && age <= top + 6 : age >= min && age <= top;
+}
+
+/** A dated listing whose last session hasn't ended yet. */
+export function hasUpcomingSession(sessions: ReadonlyArray<readonly [string, string]> | undefined, todayIso: string): boolean {
+  return !!sessions?.some(([, end]) => end >= todayIso);
 }
 
 /** Registration line for a reader on `todayIso`, or null when nothing useful

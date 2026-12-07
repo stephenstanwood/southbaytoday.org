@@ -5,6 +5,8 @@ import {
   findCamps,
   makeSeed,
   readFilters,
+  termRows,
+  termStats,
   writeFilters,
   type CampIndex,
   type CampRow,
@@ -93,6 +95,27 @@ test("server seed and filters use the same term and posted-date definition", () 
     ["winter", "studio"],
   );
   assert.deepEqual(breaks[1].sessions, summer.breakSessions);
+});
+test("school-break dates count as posted while a session is ahead, whatever season they were filed under", () => {
+  // December 7, 2026: an upcoming Palo Alto winter camp filed under 2026 read "2026 archive" and
+  // vanished under Dates posted, because the break view used the summer season rule.
+  const ended: CampRow = { ...school, id: "spring-2026", term: "spring-break", sessions: [["2026-04-06", "2026-04-10"]] };
+  const pool: CampIndex = { ...index, programs: [...index.programs, ended] };
+  const breaks = (patch: Partial<typeof EMPTY> = {}) =>
+    findCamps(pool, { ...EMPTY, breaks: true, ...patch }, today).results.map((r) => r.id);
+  assert.deepEqual(breaks({ posted: true }), ["winter", "studio"]);
+  assert.equal(breaks().at(-1), "spring-2026");
+  assert.equal(termStats(termRows(pool, true), pool, today, true).posted, 2);
+  // Summer keeps its season rule.
+  assert.deepEqual(ids({ posted: true }).sort(), ["drop-in", "free", "studio"]);
+});
+test("an age range with only a minimum matches older children and is not 'not stated'", () => {
+  const teen: CampRow = { ...free, id: "teen", name: "Teen lab", ages: [12, null], grades: false };
+  const pool: CampIndex = { ...index, programs: [...index.programs, teen] };
+  const byAge = (age: string) => findCamps(pool, { ...EMPTY, age }, today).results.map((r) => r.id);
+  assert.ok(byAge("16").includes("teen"));
+  assert.ok(!byAge("10").includes("teen"));
+  assert.ok(!byAge("unknown").includes("teen"));
 });
 test("multiple weeks support any and all; repeated cities and old links round-trip", () => {
   const weeks = index.weeks.map((w) => w.start);

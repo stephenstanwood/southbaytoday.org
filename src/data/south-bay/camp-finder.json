@@ -9944,7 +9944,11 @@
     "state": "CA",
     "zip": "95014"
    },
-   "ages": null,
+   "ages": {
+    "min": 10,
+    "max": null,
+    "unit": "years"
+   },
    "season": 2026,
    "term": "winter-break",
    "sessions": [
@@ -10065,7 +10069,11 @@
     "state": "CA",
     "zip": "95014"
    },
-   "ages": null,
+   "ages": {
+    "min": 10,
+    "max": null,
+    "unit": "years"
+   },
    "season": 2026,
    "term": "winter-break",
    "sessions": [
@@ -49562,7 +49570,11 @@
     "state": "CA",
     "zip": "94024"
    },
-   "ages": null,
+   "ages": {
+    "min": 6,
+    "max": null,
+    "unit": "years"
+   },
    "season": 2027,
    "term": "in-service",
    "sessions": [
@@ -92487,7 +92499,11 @@
     "state": "CA",
     "zip": "95125"
    },
-   "ages": null,
+   "ages": {
+    "min": 6,
+    "max": null,
+    "unit": "years"
+   },
    "season": 2026,
    "term": "winter-break",
    "sessions": [
@@ -92595,7 +92611,11 @@
     "state": "CA",
     "zip": "95125"
    },
-   "ages": null,
+   "ages": {
+    "min": 6,
+    "max": null,
+    "unit": "years"
+   },
    "season": 2026,
    "term": "winter-break",
    "sessions": [
@@ -95377,7 +95397,11 @@
     "state": "CA",
     "zip": "95131"
    },
-   "ages": null,
+   "ages": {
+    "min": 3.5,
+    "max": null,
+    "unit": "years"
+   },
    "season": 2026,
    "term": "winter-break",
    "sessions": [
@@ -95854,7 +95878,11 @@
     "state": "CA",
     "zip": "94022"
    },
-   "ages": null,
+   "ages": {
+    "min": 7,
+    "max": null,
+    "unit": "years"
+   },
    "season": 2027,
    "term": "summer",
    "sessions": [],
@@ -99307,7 +99335,11 @@
     "state": "CA",
     "zip": "95125"
    },
-   "ages": null,
+   "ages": {
+    "min": 8,
+    "max": null,
+    "unit": "years"
+   },
    "season": 2026,
    "term": "winter-break",
    "sessions": [
@@ -99850,7 +99882,11 @@
     "state": "CA",
     "zip": "95125"
    },
-   "ages": null,
+   "ages": {
+    "min": 8,
+    "max": null,
+    "unit": "years"
+   },
    "season": 2026,
    "term": "winter-break",
    "sessions": [
@@ -99963,7 +99999,11 @@
     "state": "CA",
     "zip": "95125"
    },
-   "ages": null,
+   "ages": {
+    "min": 8,
+    "max": null,
+    "unit": "years"
+   },
    "season": 2026,
    "term": "winter-break",
    "sessions": [
@@ -101006,7 +101046,11 @@
     "state": "CA",
     "zip": "95050"
    },
-   "ages": null,
+   "ages": {
+    "min": 5,
+    "max": null,
+    "unit": "years"
+   },
    "season": 2027,
    "term": "summer",
    "sessions": [
@@ -113199,7 +113243,11 @@
     "state": "CA",
     "zip": "95014"
    },
-   "ages": null,
+   "ages": {
+    "min": 4,
+    "max": null,
+    "unit": "years"
+   },
    "season": 2026,
    "term": "winter-break",
    "sessions": [
@@ -114811,7 +114859,11 @@
     "state": "CA",
     "zip": "95032"
    },
-   "ages": null,
+   "ages": {
+    "min": 7,
+    "max": null,
+    "unit": "years"
+   },
    "season": 2027,
    "term": "in-service",
    "sessions": [
@@ -121694,7 +121746,11 @@
     "state": "CA",
     "zip": "95125"
    },
-   "ages": null,
+   "ages": {
+    "min": 8,
+    "max": null,
+    "unit": "years"
+   },
    "season": 2026,
    "term": "winter-break",
    "sessions": [
@@ -132916,7 +132972,11 @@
     "state": "CA",
     "zip": "95111"
    },
-   "ages": null,
+   "ages": {
+    "min": 12,
+    "max": null,
+    "unit": "years"
+   },
    "season": 2027,
    "term": "summer",
    "sessions": [
@@ -135714,7 +135774,11 @@
     "state": "CA",
     "zip": "94087"
    },
-   "ages": null,
+   "ages": {
+    "min": 3.5,
+    "max": null,
+    "unit": "years"
+   },
    "season": 2026,
    "term": "winter-break",
    "sessions": [
@@ -137021,7 +137085,11 @@
     "state": "CA",
     "zip": "94306"
    },
-   "ages": null,
+   "ages": {
+    "min": 5,
+    "max": null,
+    "unit": "years"
+   },
    "season": 2027,
    "term": "in-service",
    "sessions": [
@@ -137128,7 +137196,11 @@
     "state": "CA",
     "zip": "94306"
    },
-   "ages": null,
+   "ages": {
+    "min": 5,
+    "max": null,
+    "unit": "years"
+   },
    "season": 2027,
    "term": "in-service",
    "sessions": [
@@ -151468,7 +151540,11 @@
     "state": "CA",
     "zip": "95131"
    },
-   "ages": null,
+   "ages": {
+    "min": 5,
+    "max": null,
+    "unit": "years"
+   },
    "season": 2027,
    "term": "winter-break",
    "sessions": [
@@ -151576,7 +151652,11 @@
     "state": "CA",
     "zip": "94306"
    },
-   "ages": null,
+   "ages": {
+    "min": 5,
+    "max": null,
+    "unit": "years"
+   },
    "season": 2027,
    "term": "winter-break",
    "sessions": [
@@ -159415,7 +159495,11 @@
     "state": "CA",
     "zip": "95131"
    },
-   "ages": null,
+   "ages": {
+    "min": 5,
+    "max": null,
+    "unit": "years"
+   },
    "season": 2026,
    "term": "winter-break",
    "sessions": [
@@ -159522,7 +159606,11 @@
     "state": "CA",
     "zip": "95131"
    },
-   "ages": null,
+   "ages": {
+    "min": 5,
+    "max": null,
+    "unit": "years"
+   },
    "season": 2026,
    "term": "winter-break",
    "sessions": [
@@ -159629,7 +159717,11 @@
     "state": "CA",
     "zip": "95131"
    },
-   "ages": null,
+   "ages": {
+    "min": 5,
+    "max": null,
+    "unit": "years"
+   },
    "season": 2026,
    "term": "winter-break",
    "sessions": [
@@ -159737,7 +159829,11 @@
     "state": "CA",
     "zip": "95131"
    },
-   "ages": null,
+   "ages": {
+    "min": 5,
+    "max": null,
+    "unit": "years"
+   },
    "season": 2026,
    "term": "winter-break",
    "sessions": [
@@ -159845,7 +159941,11 @@
     "state": "CA",
     "zip": "94306"
    },
-   "ages": null,
+   "ages": {
+    "min": 5,
+    "max": null,
+    "unit": "years"
+   },
    "season": 2026,
    "term": "winter-break",
    "sessions": [
@@ -159952,7 +160052,11 @@
     "state": "CA",
     "zip": "94306"
    },
-   "ages": null,
+   "ages": {
+    "min": 5,
+    "max": null,
+    "unit": "years"
+   },
    "season": 2026,
    "term": "winter-break",
    "sessions": [
@@ -160059,7 +160163,11 @@
     "state": "CA",
     "zip": "94306"
    },
-   "ages": null,
+   "ages": {
+    "min": 5,
+    "max": null,
+    "unit": "years"
+   },
    "season": 2026,
    "term": "winter-break",
    "sessions": [
@@ -160167,7 +160275,11 @@
     "state": "CA",
     "zip": "94306"
    },
-   "ages": null,
+   "ages": {
+    "min": 5,
+    "max": null,
+    "unit": "years"
+   },
    "season": 2026,
    "term": "winter-break",
    "sessions": [
@@ -172333,7 +172445,11 @@
     "state": "CA",
     "zip": "95112"
    },
-   "ages": null,
+   "ages": {
+    "min": 12,
+    "max": null,
+    "unit": "years"
+   },
    "season": 2027,
    "term": "in-service",
    "sessions": [
@@ -184542,7 +184658,11 @@
     "state": "CA",
     "zip": "94024"
    },
-   "ages": null,
+   "ages": {
+    "min": 7,
+    "max": null,
+    "unit": "years"
+   },
    "season": 2027,
    "term": "spring-break",
    "sessions": [
@@ -190077,7 +190197,11 @@
     "state": "CA",
     "zip": "95125"
    },
-   "ages": null,
+   "ages": {
+    "min": 8,
+    "max": null,
+    "unit": "years"
+   },
    "season": 2027,
    "term": "winter-break",
    "sessions": [
@@ -211998,7 +212122,11 @@
     "state": "CA",
     "zip": "95050"
    },
-   "ages": null,
+   "ages": {
+    "min": 8,
+    "max": null,
+    "unit": "years"
+   },
    "season": 2027,
    "term": "summer",
    "sessions": [],
@@ -223233,7 +223361,11 @@
     "state": "CA",
     "zip": "94024"
    },
-   "ages": null,
+   "ages": {
+    "min": 6,
+    "max": null,
+    "unit": "years"
+   },
    "season": 2027,
    "term": "winter-break",
    "sessions": [
@@ -224071,7 +224203,11 @@
     "state": "CA",
     "zip": "95136"
    },
-   "ages": null,
+   "ages": {
+    "min": 4,
+    "max": null,
+    "unit": "years"
+   },
    "season": 2026,
    "term": "winter-break",
    "sessions": [
@@ -224669,7 +224805,11 @@
     "state": "CA",
     "zip": "94041"
    },
-   "ages": null,
+   "ages": {
+    "min": 9,
+    "max": null,
+    "unit": "years"
+   },
    "season": 2026,
    "term": "winter-break",
    "sessions": [
@@ -224900,7 +225040,11 @@
     "state": "CA",
     "zip": "95032"
    },
-   "ages": null,
+   "ages": {
+    "min": 7,
+    "max": null,
+    "unit": "years"
+   },
    "season": 2026,
    "term": "winter-break",
    "sessions": [

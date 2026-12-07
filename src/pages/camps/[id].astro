@@ -20,6 +20,8 @@ const { program: p } = Astro.props as { program: Program };
 const latest = p.season === LATEST_SEASON;
 const summer = isSummerCamp(p);
 const today = todayPT();
+// A winter break filed under the previous season is still this year's listing while a session is ahead.
+const upcoming = p.sessions.some((s) => s.end >= today);
 const ages = p.ages ? formatAges([p.ages.min, p.ages.max], p.ages.unit === "grades") : null;
 const places = [...new Set(addressLines(p).filter(Boolean))];
 const opHref = operatorHref(p.operatorSlug);
@@ -95,7 +97,7 @@ const jsonLd = campProgramJsonLd(p, cityPath, description, direct?.href === p.ur
       </ul>
     )}
 
-    {!latest && (
+    {!latest && !upcoming && (
       <p class="camps-note">
         This listing has {p.season} details. Check the camp’s page for {LATEST_SEASON} dates and prices.
       </p>

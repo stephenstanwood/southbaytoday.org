@@ -6,6 +6,7 @@ import { LATEST_SEASON, addressLines, programLine, type Program } from "../../..
 import { TOPIC_ART, TOPIC_COLOR, TOPIC_LABELS, artTopic } from "../../../lib/south-bay/campFormat";
 import { CAMP_TERM_LABELS } from "../../../lib/south-bay/campPages";
 import { normalizeName } from "../../../lib/south-bay/normalizeName";
+import { todayPT } from "../../../lib/south-bay/useTodayPT";
 
 interface Props {
   programs: Program[];
@@ -17,6 +18,7 @@ interface Props {
 }
 
 const { programs, showOperator = false, showCity = false, filterable = false } = Astro.props;
+const today = todayPT();
 ---
 
 <ul class="camps-rows">
@@ -33,7 +35,7 @@ const { programs, showOperator = false, showCity = false, filterable = false } =
         data-color={(topic && TOPIC_COLOR[topic]) || "violet"}
         data-camp-row={filterable ? p.id : undefined}
         data-camp-search={search}
-        data-camp-ages={filterable && p.ages ? [p.ages.min, p.ages.max].join(",") : undefined}
+        data-camp-ages={filterable && p.ages ? [p.ages.min, p.ages.max ?? ""].join(",") : undefined}
         data-camp-grades={filterable && p.ages?.unit === "grades" ? "true" : undefined}
         data-camp-posted={filterable && p.season === LATEST_SEASON && p.sessions.length > 0 ? "true" : undefined}
       >
@@ -44,7 +46,8 @@ const { programs, showOperator = false, showCity = false, filterable = false } =
           <a href={`/camps/${p.id}`}>{p.name}</a>
           {variant && <p class="camps-row-variant">{variant}</p>}
           <p>{[
-            p.season !== LATEST_SEASON ? p.season + " archive" : null,
+            // An older season with a session still ahead (December's winter break) is current.
+            p.season !== LATEST_SEASON ? `${p.season} ${p.sessions.some((s) => s.end >= today) ? "dates" : "archive"}` : null,
             term,
             showOperator ? p.operator : null,
             showCity ? p.city : null,

@@ -1,4 +1,4 @@
-import { TOPIC_LABELS, matchesAge, runsDuringWeek, type PricePer } from "./campFormat";
+import { TOPIC_LABELS, hasUpcomingSession, matchesAge, runsDuringWeek, type AgeRange, type PricePer } from "./campFormat";
 
 export interface CampRow {
   id: string;
@@ -9,7 +9,7 @@ export interface CampRow {
   season: number;
   term: string;
   topics: string[];
-  ages?: [number, number];
+  ages?: AgeRange;
   grades?: boolean;
   sessions?: Array<[string, string]>;
   breakSessions?: Array<[string, string]>;
@@ -188,8 +188,13 @@ export function termRows(index: CampIndex, breaks: boolean) {
     r.term !== "summer" ? [r] : r.breakSessions?.length ? [{ ...r, sessions: r.breakSessions }] : [],
   );
 }
-export const posted = (row: CampRow, index: CampIndex) =>
-  row.season === index.latestSeason && !!row.sessions?.length;
+/** Summer listings count as posted once the newest season has dates. School
+ *  breaks count while a session is still ahead, whatever season the camp filed
+ *  them under: December's winter break belongs to the season before. */
+export const posted = (row: CampRow, index: CampIndex, today: string, breaks = false) =>
+  breaks
+    ? hasUpcomingSession(row.sessions, today)
+    : row.season === index.latestSeason && !!row.sessions?.length;
 export const openingSoon = (row: CampRow, today: string) => !!row.opens && row.opens > today;
 const inWeek = (r: CampRow, w: CampIndex["weeks"][number], latest: number) =>
   r.season === latest && runsDuringWeek(r.sessions, w.start, w.end);
@@ -204,7 +209,7 @@ export function findCamps(
   const base = pool.filter((r) => {
     if (f.city.length && !f.city.some((c) => c === r.city || r.cities?.includes(c))) return false;
     if (f.topic && !r.topics.includes(f.topic)) return false;
-    if ((f.aid && !r.aid) || (f.overnight && !r.overnight) || (f.posted && !posted(r, index)))
+    if ((f.aid && !r.aid) || (f.overnight && !r.overnight) || (f.posted && !posted(r, index, today, f.breaks)))
       return false;
     if ((f.opening && !openingSoon(r, today)) || (f.care && !r[f.care])) return false;
     if (f.age === "unknown" ? !!r.ages : f.age && !matchesAge(r.ages, !!r.grades, Number(f.age)))
@@ -225,7 +230,9 @@ export function findCamps(
         ? selected.every((w) => inWeek(r, w, index.latestSeason))
         : selected.some((w) => inWeek(r, w, index.latestSeason))),
   );
-  const tier = (r: CampRow) => (r.season === index.latestSeason ? (posted(r, index) ? 0 : 1) : 2);
+  const tier = (r: CampRow) =>
+    posted(r, index, today, f.breaks) ? 0 : r.season === index.latestSeason ? 1 : 2;
+  const current = (r: CampRow) => (f.breaks ? posted(r, index, today, true) : r.season === index.latestSeason);
   const next = (r: CampRow) => r.sessions?.find((s) => s[1] >= today)?.[0] ?? "9999";
   results.sort((a, b) => {
     if (f.sort === "opening") {
@@ -235,9 +242,9 @@ export function findCamps(
       if (cmp) return cmp;
     }
     if (f.sort === "price") {
-      const current = Number(b.season === index.latestSeason) - Number(a.season === index.latestSeason);
+      const first = Number(current(b)) - Number(current(a));
       const cmp = (a.weeklyCents ?? Infinity) - (b.weeklyCents ?? Infinity);
-      if (current || cmp) return current || cmp;
+      if (first || cmp) return first || cmp;
     }
     if (f.breaks && f.sort === "soonest") {
       const cmp = next(a).localeCompare(next(b));
@@ -259,10 +266,10 @@ export function counts(rows: CampRow[], key: (r: CampRow) => string[]) {
   for (const r of rows) for (const k of new Set(key(r))) out[k] = (out[k] ?? 0) + 1;
   return out;
 }
-export function termStats(rows: CampRow[], index: CampIndex, today: string) {
+export function termStats(rows: CampRow[], index: CampIndex, today: string, breaks = false) {
   return {
     total: rows.length,
-    posted: rows.filter((r) => posted(r, index)).length,
+    posted: rows.filter((r) => posted(r, index, today, breaks)).length,
     upcoming: rows.some((r) => openingSoon(r, today)),
     topics: counts(rows, (r) => r.topics),
     cityCount: new Set(rows.flatMap((r) => [r.city, ...(r.cities ?? [])])).size,

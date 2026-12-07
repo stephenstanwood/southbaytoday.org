@@ -47,7 +47,8 @@ export interface Program {
   venue?: string;
   variant?: string;
   address: Address | { multiple: Address[] } | null;
-  ages: { min: number; max: number; unit: "years" | "grades" } | null;
+  /** `max` is null when the camp publishes only a minimum ("ages 12 and up"). */
+  ages: { min: number; max: number | null; unit: "years" | "grades" } | null;
   season: number;
   term: CampTerm;
   sessions: Array<{ start: string; end: string; term: CampTerm }>;
@@ -237,7 +238,7 @@ export function ageSpan(list: Program[]): string | null {
     const span = ages.filter((a) => a.unit === unit);
     if (!span.length) return [];
     const min = Math.min(...span.map((a) => a.min));
-    const max = Math.max(...span.map((a) => a.max));
+    const max = span.some((a) => a.max == null) ? null : Math.max(...span.map((a) => a.max as number));
     return [formatAges([min, max], unit === "grades")];
   });
   return spans.length ? spans.join(" · ") : null;
