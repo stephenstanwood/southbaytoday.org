@@ -3551,6 +3551,31 @@ const CORRECTIONS = [
     facts: { cost: "free" },
     appendAttendanceNote: "The event page links to Stanford's RSVP form.",
   },
+  // Stanford lists free admission. Its in-person booking page allows
+  // walk-ins when space is available, while the livestream requires signup.
+  // https://www.eventbrite.com/e/hai-seminar-with-angele-christin-in-conversation-with-hannah-zeavin-tickets-1997983828415
+  {
+    date: "2026-12-09",
+    matches: event => event.source === "Stanford Events"
+      && event.url === "https://events.stanford.edu/event/hai-seminar-with-angele-christin-in-conversation-with-hannah-zeavin"
+      && event.venue === "Gates Computer Science Building" && event.time === "12:00 PM",
+    facts: event => ({
+      ...(!event.cost && !event.costNote ? { cost: "free" } : {}),
+      ...(!event.attendanceNote || event.attendanceNote === "Room 119. Register through the event page to attend on Zoom."
+        ? { attendanceNote: "Register ahead to guarantee a seat in Room 119. Walk-ins are welcome if space is available. Register through the event page to attend on Zoom." }
+        : {}),
+    }),
+  },
+  // Stanford Medicine names the audience and gives the room and Zoom details.
+  // https://medicine.stanford.edu/education/grand-rounds.html
+  {
+    date: "2026-12-09",
+    matches: event => event.source === "Stanford Events"
+      && event.url === "https://events.stanford.edu/event/medicine-grand-rounds-with-marc-abrahams"
+      && event.venue === "Li Ka Shing Center" && event.time === "12:00 PM",
+    facts: { venue: "Li Ka Shing Center, Berg Hall", attendanceStatus: "needs-confirmation" },
+    appendAttendanceNote: "Stanford invites members of its community to attend. Confirm public access with the Department of Medicine. Its Grand Rounds page has Zoom details.",
+  },
   {
     date: "2026-11-18",
     matches: event => event.source === "Stanford Events"

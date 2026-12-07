@@ -34545,8 +34545,8 @@
       "city": "palo-alto",
       "onlineUrl": "https://stanford.zoom.us/webinar/register/WN_oNm5zUqVS5WO0JywL4KyTQ#/registration",
       "category": "education",
-      "cost": null,
-      "attendanceNote": "Room 119. Register through the event page to attend on Zoom.",
+      "cost": "free",
+      "attendanceNote": "Register ahead to guarantee a seat in Room 119. Walk-ins are welcome if space is available. Register through the event page to attend on Zoom.",
       "description": "",
       "url": "https://events.stanford.edu/event/hai-seminar-with-angele-christin-in-conversation-with-hannah-zeavin",
       "source": "Stanford Events",
@@ -34564,7 +34564,7 @@
       "time": "12:00 PM",
       "endTime": "1:00 PM",
       "ongoing": false,
-      "venue": "Li Ka Shing Center",
+      "venue": "Li Ka Shing Center, Berg Hall",
       "address": "291 Campus Drive, Stanford, CA 94305",
       "city": "palo-alto",
       "category": "education",
@@ -34576,7 +34576,9 @@
       "audienceAge": "all",
       "blurb": "Learn about improbable research and the Ig Nobel Prizes at this midday talk on the Stanford campus.",
       "image": "https://localist-images.azureedge.net/photos/53992970318613/huge/820199799ac50c349e1b652f781b89bf6876c0b6.jpg",
-      "firstSeenAt": "2026-12-07T05:45:24.049Z"
+      "firstSeenAt": "2026-12-07T05:45:24.049Z",
+      "attendanceStatus": "needs-confirmation",
+      "attendanceNote": "Stanford invites members of its community to attend. Confirm public access with the Department of Medicine. Its Grand Rounds page has Zoom details."
     },
     {
       "id": "sjsu-27874fcd58dd4af4",

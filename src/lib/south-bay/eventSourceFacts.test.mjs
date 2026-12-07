@@ -19,6 +19,40 @@ import { isEventPublishable } from "./eventOccurrence.mjs";
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, registrationLabel, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("Stanford's December 9 listings preserve each event's attendance conditions", () => {
+  const raw = { source: "Stanford Events", date: "2026-12-09", time: "12:00 PM", cost: null };
+  const seminar = {
+    ...raw,
+    url: "https://events.stanford.edu/event/hai-seminar-with-angele-christin-in-conversation-with-hannah-zeavin",
+    venue: "Gates Computer Science Building",
+    attendanceNote: "Room 119. Register through the event page to attend on Zoom.",
+  };
+  const rounds = {
+    ...raw,
+    url: "https://events.stanford.edu/event/medicine-grand-rounds-with-marc-abrahams",
+    venue: "Li Ka Shing Center",
+  };
+  const verifiedSeminar = applyVerifiedEventFacts(seminar);
+  assert.equal(verifiedSeminar.cost, "free");
+  assert.match(verifiedSeminar.attendanceNote, /Walk-ins are welcome if space is available/);
+  assert.match(verifiedSeminar.attendanceNote, /register through the event page to attend on Zoom/i);
+  assert.equal(verifiedSeminar.registration, undefined);
+
+  const verifiedRounds = applyVerifiedEventFacts(rounds);
+  assert.equal(verifiedRounds.venue, "Li Ka Shing Center, Berg Hall");
+  assert.equal(requiresAttendanceConfirmation(verifiedRounds), true);
+  assert.match(verifiedRounds.attendanceNote, /members of its community/);
+  for (const [before, after] of [[seminar, verifiedSeminar], [rounds, verifiedRounds]]) {
+    assert.deepEqual(applyVerifiedEventFacts(after), after);
+    const moved = { ...before, date: "2026-12-10" };
+    assert.deepEqual(applyVerifiedEventFacts(moved), moved);
+  }
+
+  const full = { ...seminar, registration: "full", attendanceNote: "In-person tickets are sold out." };
+  assert.equal(applyVerifiedEventFacts(full).attendanceNote, full.attendanceNote);
+  assert.equal(applyVerifiedEventFacts(full).registration, "full");
+});
+
 test("Alviso's STEM Sunday opens sign-up in person before the program", () => {
   const event = {
     date: "2026-12-06",

@@ -170,6 +170,7 @@ const NAME_OVERRIDES = {
   "SR0884719": "FujiSan Sushi @ Tawa1702",
   "SR0883776": "Auntea Jenny", // https://aunteajenny.us/discover.html
   "SR0886162": "Wagyu Factory", // https://wagyufactory.com/project/mountain-view/
+  "SR0886676": "juice co. LG", // https://www.juicecolg.com/
   "SR0886085": "MIXT", // https://www.mixt.com/locations/
   "SR0886649": "Vegetarian House Vegan Go", // https://www.vegetarianhouse.com/sunnyvale
   "SR0884003": "Wing So Good", // https://wingsogood.com/
@@ -254,6 +255,10 @@ const BLURB_OVERRIDES = {
 
 // Source IDs to explicitly skip — non-public venues, existing restaurants with equipment-only permits, etc.
 const SOURCE_ID_SKIP = new Set([
+  // Hearth BBQ was already operating at this address before the December
+  // permit approval. The county's routine inspection was June 18, 2026.
+  // https://eservices.sccgov.org/FacilityInspection/Home/ShowDetail/PR0431208
+  "SR0886680",
   // Urban Grill's 2022 plan was finalized in December 2026. The county
   // recorded a routine inspection at the same address in March 2024.
   // https://data.sccgov.org/resource/skd7-7ix3.json?record_id=SR0867819

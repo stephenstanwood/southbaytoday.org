@@ -562,6 +562,17 @@ test("minor remodels and single-fixture adds are not openings", () => {
   }), true);
 });
 
+test("an operating restaurant's plan approval is excluded by its county record ID", () => {
+  const record = {
+    business_name: "RTI HEARTH BBQ",
+    site_location: "1151 S DE ANZA BL., SAN JOSE, CA 95129",
+    city: "SAN JOSE",
+    record_id: "SR0886680",
+  };
+  assert.equal(shouldSkip(record), true);
+  assert.equal(shouldSkip({ ...record, record_id: "different-record" }), false);
+});
+
 test("an existing restaurant's kitchen upgrade is not a coming opening", () => {
   const record = {
     business_name: "RTI ZINGSTERS KITCHEN UPGRADE",
