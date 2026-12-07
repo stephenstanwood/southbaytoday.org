@@ -49567,6 +49567,12 @@
     "https://www.ticketweb.com/event/daft-punk-night-the-ritz-tickets/14451984": {
       "image": "https://i.ticketweb.com/i/00/13/15/84/44_Edp.jpg?v=3",
       "fetchedAt": "2026-12-07T06:44:34.420Z"
+    },
+    "https://events.sjsu.edu/event/mens-basketball-san-jose-state-vs-grand-canyon-7050": {
+      "image": null,
+      "rejected": "https://localist-images.azureedge.net/platform/logo/scaled/31149777678971/605f28de17e0ea10468f7bc6a7460f27f87f0c2b.png",
+      "rejectReason": "filename pattern",
+      "fetchedAt": "2026-12-07T10:54:49.724Z"
     }
   },
   "byFingerprint": {
@@ -53661,5 +53667,5 @@
       "generatedAt": "2026-12-06T22:14:23.377Z"
     }
   },
-  "generatedAt": "2026-12-07T06:44:34.445Z"
+  "generatedAt": "2026-12-07T10:54:49.745Z"
 }
