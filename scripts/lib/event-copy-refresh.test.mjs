@@ -381,6 +381,7 @@ audits.push(saratogaWinterConcertsFixture);
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-07-cookbook-swap-and-trl.json", import.meta.url))));
 const concertsAndBasketballFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-07-concerts-and-basketball.json", import.meta.url)));
 audits.push(concertsAndBasketballFixture);
+audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-07-onewe.json", import.meta.url))));
 const cardinalAndLightsFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-04-cardinal-and-fantasy-of-lights.json", import.meta.url)));
 
 test("Saratoga concert blurbs use McAfee only when the listing confirms that venue", () => {

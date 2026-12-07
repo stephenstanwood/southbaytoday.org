@@ -6108,6 +6108,10 @@ const EDITS = {
     ],
     description: [
       [
+        /^Korean rock band ONEWE are returning to the United States for their (\d{4}) ONEWE World Tour 'O! NEW E!\s*volution VI' IN USA!/gi,
+        "Korean rock band ONEWE returns to the United States on its $1 'O! New E!volution VI' world tour.",
+      ],
+      [
         "San Jose Open Mic: When is the Open Mic? Second Wednesday of the month with a few exceptions. Please check our website to confirm.",
         "San Jose Improv usually holds its open mic on the second Wednesday of the month. Check the venue's website to confirm the date.",
       ],
