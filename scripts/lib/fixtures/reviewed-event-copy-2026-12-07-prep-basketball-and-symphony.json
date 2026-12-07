@@ -1,0 +1,66 @@
+{
+  "reviewedAt": "2026-12-07T11:41:04.185Z",
+  "baseRevision": "e3e4314b1bc2233a0f015c4b621edb719ce4fdba",
+  "cases": [
+    {
+      "source": "SJSU Events",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjsu-f395b873bb62da92",
+          "title": "SHRM Test Prep Course Informational Session",
+          "venue": "San Jose State University",
+          "url": "https://events.sjsu.edu/event/shrm-test-prep-course-informational-session-8124",
+          "date": "2027-01-15"
+        }
+      ],
+      "refreshed": "Are you ready to establish yourself as a globally recognized HR expert? Want to prepare to earn your SHRM-CP and SHRM-SCP?",
+      "reviewed": "Learn about the prep course for the SHRM-CP and SHRM-SCP certification exams."
+    },
+    {
+      "source": "SJSU Events",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sjsu-a8e3b769458d66dd",
+          "title": "Men's Basketball - San Jose State vs. Grand Canyon",
+          "venue": "Provident Credit Union Event Center",
+          "url": "https://events.sjsu.edu/event/mens-basketball-san-jose-state-vs-grand-canyon-7050",
+          "date": "2027-01-13"
+        }
+      ],
+      "refreshed": "Watch San Jose State take on Grand Canyon in a men's college basketball game under the lights.",
+      "reviewed": "Watch San Jose State take on Grand Canyon in a men's college basketball game."
+    },
+    {
+      "source": "San Jose Theaters",
+      "field": "description",
+      "events": [
+        {
+          "id": "sanjosetheaters-1f89e4ed00a61238",
+          "title": "Ode to Joy – Symphony San Jose",
+          "venue": "California Theatre",
+          "url": "https://www.sanjose.org/theaters/events/ode-joy-symphony-san-jose",
+          "date": "2027-06-05"
+        }
+      ],
+      "refreshed": "Celebrate the final show of Symphony San Jose's 25th Anniversary Season!",
+      "reviewed": "This program closes Symphony San Jose's 25th anniversary season."
+    },
+    {
+      "source": "San Jose Theaters",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sanjosetheaters-1f89e4ed00a61238",
+          "title": "Ode to Joy – Symphony San Jose",
+          "venue": "California Theatre",
+          "url": "https://www.sanjose.org/theaters/events/ode-joy-symphony-san-jose",
+          "date": "2027-06-05"
+        }
+      ],
+      "refreshed": "Hear Symphony San Jose perform Ode to Joy at the California Theatre, a concert celebrating the orchestra's 25th Anniversary Season.",
+      "reviewed": "Symphony San Jose celebrates its 25th anniversary season with Ode to Joy at the California Theatre."
+    }
+  ]
+}

@@ -6032,6 +6032,10 @@ const EDITS = {
         "The SJSU Latin Jazz Ensemble will feature a performance of Afro-Latin jazz and popular music repertoires of the US, the Caribbean, and Latin America.",
         "The SJSU Latin Jazz Ensemble will perform Afro-Latin jazz and popular music from the US, the Caribbean, and Latin America.",
       ],
+      [
+        "Are you ready to establish yourself as a globally recognized HR expert? Want to prepare to earn your SHRM-CP and SHRM-SCP?",
+        "Learn about the prep course for the SHRM-CP and SHRM-SCP certification exams.",
+      ],
     ],
     blurb: [
       [
@@ -6063,6 +6067,10 @@ const EDITS = {
       ["Catch the San Jose State men's basketball team face Lincoln", "Watch San Jose State's men's basketball team face Lincoln"],
       ["Catch San Jose State's women's basketball team face ", "Watch San Jose State's women's basketball team face "],
       ["Catch San Jose State's women's team take on ", "Watch San Jose State's women's team take on "],
+      [
+        "Watch San Jose State take on Grand Canyon in a men's college basketball game under the lights.",
+        "Watch San Jose State take on Grand Canyon in a men's college basketball game.",
+      ],
       [/\bat Provident Credit Union Event Center\b/g, "at the Provident Credit Union Event Center"],
       ["Hear a Candlelight concert at Hammer Theatre Center built around the title pairing of Queen and ABBA.", "Hear Queen and ABBA songs in a Candlelight concert at Hammer Theatre Center."],
       [
@@ -6676,6 +6684,10 @@ const EDITS = {
         /\bWay ?V is a Chinese boy band, debuting in China in January 2019 with their impressive single "Regular\." Way ?V has gained acclaim both in Asia and internationally\./g,
         'WayV is a Chinese boy band that debuted in China in January 2019 with the single "Regular." The group has gained acclaim in Asia and beyond.',
       ],
+      [
+        "Celebrate the final show of Symphony San Jose's 25th Anniversary Season!",
+        "This program closes Symphony San Jose's 25th anniversary season.",
+      ],
     ],
     blurb: [
       [
@@ -6700,6 +6712,10 @@ const EDITS = {
       [
         /^See Les Misérables on stage at San Jose's Montgomery Theater, a production listed in the family category\.$/g,
         "See Les Misérables on stage at the Montgomery Theater in San José.",
+      ],
+      [
+        "Hear Symphony San Jose perform Ode to Joy at the California Theatre, a concert celebrating the orchestra's 25th Anniversary Season.",
+        "Symphony San Jose celebrates its 25th anniversary season with Ode to Joy at the California Theatre.",
       ],
     ],
   },
