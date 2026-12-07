@@ -634,6 +634,18 @@ test("SCU library workshop copy survives refresh and preserves expanded source c
   }
 });
 
+test("Ticketmaster's Love in the Club subtitle uses a plural decade", () => {
+  const event = {
+    source: "Ticketmaster",
+    title: cleanTitle("Love in the Club: 2000’s Hip Hop & R&B Dance Party"),
+  };
+  const reviewed = { ...event, title: "Love in the Club: 2000s Hip Hop & R&B Dance Party" };
+  assert.deepEqual(polishReviewedEventCopy(event), reviewed);
+  assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
+  const otherSource = { ...event, source: "Different publisher" };
+  assert.deepEqual(polishReviewedEventCopy(otherSource), otherSource);
+});
+
 test("the book sale's conflicting count stays out of refreshed descriptions and cached blurbs", () => {
   const [bookSale] = paloAltoLibraryFixture.cases;
   const event = {

@@ -6034,6 +6034,7 @@ const EDITS = {
   "Ticketmaster": {
     title: [
       [/^The Trl Party:/g, "The TRL Party:"],
+      [/^Love in the Club: 2000's\b/g, "Love in the Club: 2000s"],
       ["Uw- Milwaukee Panthers", "UW-Milwaukee Panthers"],
       ["vs. Unlv Rebels Football", "vs. UNLV Rebels Football"],
     ],
