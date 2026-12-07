@@ -3415,6 +3415,7 @@ const CORRECTIONS = [
     ["2027-01-02", "mens-basketball-san-jose-state-vs-hawaii"],
     ["2027-01-06", "womens-basketball-san-jose-state-vs-unlv-3067"],
     ["2027-01-09", "mens-basketball-san-jose-state-vs-unlv-6248"],
+    ["2027-01-13", "mens-basketball-san-jose-state-vs-grand-canyon-7050"],
   ].map(([date, slug]) => ({
     date,
     matches: event => event.source === "SJSU Events" && event.city === "san-jose" && !event.virtual
