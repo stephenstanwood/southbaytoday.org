@@ -1285,6 +1285,7 @@ const EDITS = {
       ["one-on-one time with the Librarian for", "one-on-one time with the librarian for"],
       ["a job description they are interested in applying for.", "a job description for a position they are interested in applying for."],
       ["Do you have pile of clothing", "Do you have a pile of clothing"],
+      ["Limited colors of thread, fabric scraps, and buttons available.", "A limited selection of thread colors, fabric scraps, and buttons is available."],
       [/Must arrive no later than (\d+) minutes late\./g, "Must arrive no more than $1 minutes late."],
       // Remove the paired display markup, preserving the entire HICAP notice.
       [/\*\* (HICAP Counselors [^*]+?) \*\*/g, "$1"],
@@ -2334,6 +2335,10 @@ const EDITS = {
         SJPL_BRANCH_BUDDY_TASK_COPY,
       ],
       [
+        `Volunteers will help with: ${SJPL_BRANCH_BUDDY_TASKS} This is a perfect opportunity for anyone interested in volunteering away their library fines.`,
+        SJPL_BRANCH_BUDDY_TASK_COPY,
+      ],
+      [
         `Every now and then, libraries need a little extra love from the communities they serve. You can volunteer away your library fines at a rate of $20 per hour while helping the library maintain a clean and welcoming environment. ${SJPL_BRANCH_BUDDY_TASK_COPY} Volunteers must commit to the full session. Anyone under 15 must volunteer with a parent or guardian.`,
         `Help keep the library clean and welcoming. The library credits $20 toward your fines for each hour you volunteer. ${SJPL_BRANCH_BUDDY_TASK_COPY} Volunteers must commit to the full session. Anyone under 15 must volunteer with a parent or guardian.`,
       ],
@@ -3144,10 +3149,8 @@ const EDITS = {
         "Counseling is free, and registration is required. Call $1 to schedule a one-on-one appointment.",
       ],
       [
-        "Appointments are available in various languages upon request. HICAP Counselors do not sell or endorse and " +
-          "are not affiliated with any insurance companies.",
-        "Appointments are available in various languages upon request. HICAP counselors do not sell insurance, " +
-          "endorse insurance companies, or have ties to insurers.",
+        "HICAP Counselors do not sell or endorse and are not affiliated with any insurance companies.",
+        "HICAP counselors do not sell insurance, endorse insurance companies, or have ties to insurers.",
       ],
       [
         "In celebration of National STEM/STEAM Day celebrated on November 8, we welcome you to join us to explore " +
@@ -3443,6 +3446,10 @@ const EDITS = {
       [
         "Bring your pre-walking baby to listen to stories and rhymes built for little ones.",
         "Bring your pre-walking baby for stories and rhymes.",
+      ],
+      [
+        "Bring your baby to sing, bounce and read through stories, songs, rhymes and play with other caregivers at Baby Lapsit Storytime.",
+        "Join other caregivers for stories, songs, and rhymes at Baby Lapsit Storytime, with time to bounce and play with your baby.",
       ],
       [
         "Learn the basics of Swift, the language for iOS and macOS apps, working at your own pace in the Swift Playgrounds app.",
