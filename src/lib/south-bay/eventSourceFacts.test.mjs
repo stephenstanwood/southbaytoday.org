@@ -867,6 +867,26 @@ test("Los Gatos High School concerts use the site and hours in the school's cale
   assert.equal(applyVerifiedEventFacts({ ...original, date: "2027-12-02" }).venue, original.venue);
 });
 
+test("Saratoga High School winter concerts use the McAfee Center street address", () => {
+  const url = "https://www.saratogamusicboosters.org/events.html";
+  for (const [date, id] of [
+    ["2026-12-08", "inbound-e4a5d609e5ce17b1"],
+    ["2026-12-09", "inbound-a82178b4b595ccd7"],
+    ["2026-12-11", "inbound-6ef8ee160122c6b1"],
+  ]) {
+    const event = {
+      date, id, url, city: "saratoga", time: "7:00 PM",
+      venue: "Saratoga High School", address: "Saratoga High School",
+    };
+    const corrected = applyVerifiedEventFacts(event);
+    assert.equal(corrected.venue, "McAfee Performing Arts and Lecture Center");
+    assert.equal(corrected.address, "20300 Herriman Ave, Saratoga, CA 95070");
+    assert.equal(corrected.time, event.time);
+    assert.equal(corrected.url, url);
+    assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+  }
+});
+
 test("the Athena Project distinguishes recommended signup from a required booking", () => {
   const event = {
     date: "2026-12-05", url: "https://sjpl.bibliocommons.com/v2/events/6b049c0495b0491ca0048618",

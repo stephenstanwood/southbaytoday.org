@@ -169,7 +169,6 @@ const MCAFEE_CONCERT_VENUE = {
   venue: "McAfee Performing Arts and Lecture Center",
   address: "20300 Herriman Ave, Saratoga, CA 95070",
   city: "saratoga",
-  url: LOS_GATOS_HIGH_SCHOOL_CALENDAR,
 };
 
 function gambleGardenAdmissionFacts(event, cost, costNote) {
@@ -797,7 +796,7 @@ const CORRECTIONS = [
     ["2026-12-02", "inbound-09f2b14611c38d51", "LGHS Orchestra Winter Concert", "9:00 PM"],
     ["2026-12-03", "inbound-1b6a272a98f61d2b", "LGHS Choir Winter Concert", "8:00 PM"],
   ].map(([date, id, title, endTime]) => ({
-    date, id, facts: { ...MCAFEE_CONCERT_VENUE, title, endTime },
+    date, id, facts: { ...MCAFEE_CONCERT_VENUE, title, endTime, url: LOS_GATOS_HIGH_SCHOOL_CALENDAR },
   })),
   {
     date: "2026-12-10", id: "inbound-1cd5b8260a0226cc",
@@ -809,12 +808,16 @@ const CORRECTIONS = [
       endTime: "8:30 PM",
     },
   },
+  // The boosters confirm the dates. Patch's calendar identifies McAfee Center
+  // for all three concerts, and the school lists its street address.
+  // https://patch.com/california/saratoga/calendar
+  // https://www.saratogahigh.org/community/mcafee-center
   ...[
     ["2026-12-08", "inbound-e4a5d609e5ce17b1", "SHS Band Winter Concert"],
     ["2026-12-09", "inbound-a82178b4b595ccd7", "SHS Jazz & Choir Winter Concert"],
     ["2026-12-11", "inbound-6ef8ee160122c6b1", "SHS Orchestra Winter Concert"],
   ].map(([date, id, title]) => ({
-    date, id, facts: { title, url: "https://www.saratogamusicboosters.org/events.html" },
+    date, id, facts: { ...MCAFEE_CONCERT_VENUE, title, url: "https://www.saratogamusicboosters.org/events.html" },
   })),
   // Project Sentinel's dated listing confirms the lobby and walk-in terms.
   // The city's newsletter supplies the price. Use the organizer's public link.
