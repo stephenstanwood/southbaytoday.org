@@ -2526,6 +2526,17 @@ test("the Carpenters tribute uses its verified concert category and theatre", ()
   assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
 });
 
+test("the Mountain View tree lighting appears in the Kids filter with its community category", () => {
+  const event = {
+    date: "2026-12-07", title: "Community Tree Lighting Celebration", venue: "Civic Center Plaza",
+    url: "https://www.mountainview.gov/our-city/departments/community-services/special-events/community-tree-lighting-celebration/",
+    category: "community", cost: "free", kidFriendly: false,
+  };
+  assert.deepEqual(applyVerifiedEventFacts(event), { ...event, kidFriendly: true });
+  const otherDate = { ...event, date: "2027-12-06" };
+  assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
+});
+
 test("the Santa Clara tree lighting appears in the Kids filter with its community category", () => {
   const event = {
     date: "2026-12-04", title: "Annual Holiday Tree Lighting", venue: "Central Park",

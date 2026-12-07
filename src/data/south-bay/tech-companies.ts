@@ -1891,11 +1891,13 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#0ea5e9",
     url: "https://www.bright.ai",
   },
-  // PuppyGraph's own Nov 10 post says the round was "led by Particle Future
-  // with participation from defy.vc" (some coverage says co-led; follow the
-  // company). Its site footer and contact page list 1978 Garzoni Pl, Santa
-  // Clara. ARR "grew 7x" is company-reported with no dollar figure.
+  // PuppyGraph's Nov 10 blog names Particle Future as the lead. Its press
+  // release names both firms as leads, so the card only names the investors.
+  // The release datelines Santa Clara. The company's contact page lists
+  // 1978 Garzoni Pl, Santa Clara. The company reports sevenfold annual
+  // recurring revenue growth without giving a dollar figure.
   // https://www.puppygraph.com/blog/series-a
+  // https://www.businesswire.com/news/home/20261110709159/en/
   {
     id: "puppygraph-series-a",
     name: "PuppyGraph",
@@ -1905,7 +1907,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     amount: "$10M",
     date: "2026-11-10",
     tagline:
-      "Santa Clara's PuppyGraph raised a $10M Series A led by Particle Future, with defy.vc returning, to build its graph query engine: it lets AI agents explore a company's existing databases as one connected graph without copying the data. The round follows its 1.0 release and brings total funding to $15M; AMD and Palo Alto Networks are among the customers it names.",
+      "Santa Clara's PuppyGraph raised a $10M Series A from Particle Future and returning investor defy.vc to build its graph query engine. The software lets AI agents explore a company's existing databases as one connected graph without copying the data. The round follows its 1.0 release and brings total funding to $15M; AMD and Palo Alto Networks are among the customers it names.",
     color: "#7c3aed",
     url: "https://www.puppygraph.com",
   },

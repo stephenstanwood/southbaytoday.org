@@ -2857,11 +2857,13 @@ const CORRECTIONS = [
     facts: { category: "community", kidFriendly: true },
     appendAttendanceNote: "The tree lighting is at 6 PM.",
   },
+  // The city lists a holiday train ride, crafts, and a visit from Santa.
+  // https://www.mountainview.gov/Home/Components/Calendar/Event/3490/
   {
     date: "2026-12-07",
     matches: event => /^Community Tree Lighting Celebration$/i.test(event.title || "")
       && /^https:\/\/www\.mountainview\.gov\/our-city\/departments\/community-services\/special-events\/community-tree-lighting-celebration\/?$/.test(event.url || ""),
-    facts: event => ({ category: "community", cost: event.cost ?? "free" }),
+    facts: event => ({ category: "community", cost: event.cost ?? "free", kidFriendly: true }),
   },
   // Stanford's full webinar description establishes free admission even
   // though the Localist price field is empty.
