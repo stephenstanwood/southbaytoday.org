@@ -5299,6 +5299,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Meet the TRUST team at their information table and learn about mental health and substance use crisis support that responds without law enforcement.",
+        "Meet the TRUST team at its information table and learn how it responds to mental health and substance use crises without involving law enforcement.",
+      ],
+      [
         "Use free AI tools to research customers, draft a sales pitch, and build a seven-day demand test; bring a laptop and idea.",
         "Use free AI tools to research customers, draft a sales pitch, and plan a seven-day test of customer demand. Bring a laptop and a business idea.",
       ],
@@ -6095,6 +6099,9 @@ const EDITS = {
   "Ticketmaster": {
     title: [
       [/^The Trl Party:/g, "The TRL Party:"],
+      [/^San Francisco 49ers v(?:s\.?)? (.+?)\s*[\u0096–]\s*(?=Nfc Championship Game$)/gi, "San Francisco 49ers vs. $1 — "],
+      [/^49ers Museum - (?=Nfc Championship Game$)/gi, "49ers Museum — "],
+      [/\bNfc Championship Game\b/g, "NFC Championship Game"],
       [/^The TRL Party: The Ultimate 2000's\b/g, "The TRL Party: The Ultimate 2000s"],
       [/^Love in the Club: 2000's\b/g, "Love in the Club: 2000s"],
       ["Uw- Milwaukee Panthers", "UW-Milwaukee Panthers"],
@@ -6142,6 +6149,18 @@ const EDITS = {
       [
         /^Dance to a Daft Punk-themed night, open to guests (\d+) and over with valid ID required at the door\.$/g,
         "Dance at this Daft Punk-themed event. Guests must be $1 or older and show valid ID at the door.",
+      ],
+      [
+        "Watch the 49ers play in an NFC Championship playoff game, with a full refund if the game is not held at this stadium.",
+        "The 49ers could host the NFC Championship Game at Levi's Stadium. Ticket buyers receive a full refund if the game isn't played there.",
+      ],
+      [
+        "See Korean rock band ONEWE perform live on their U.S. leg of the 'O! NEW E! Volution VI' world tour.",
+        "See Korean rock band ONEWE on the U.S. leg of its 'O! New E!volution VI' world tour.",
+      ],
+      [
+        "Catch Julian Gonzalez's stand-up set at San Jose Improv's evening show.",
+        "Catch Julian Gonzalez's evening stand-up set at San Jose Improv.",
       ],
       [
         "Watch the touring musical comedy Mrs. Doubtfire at the San Jose Center for the Performing Arts, a story about what " +
@@ -6282,6 +6301,7 @@ const EDITS = {
   },
   "Stanford Events": {
     title: [
+      ["A View from the Wto with ", "A View from the WTO with "],
       [
         "Ensemble Oh?: Here I Love You",
         "Ensemble OH?: Here I Love You",
