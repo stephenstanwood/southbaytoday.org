@@ -10,6 +10,7 @@ import {
   finishNewsletterAssembly,
   pickEditorialEventCandidates,
   civicMeetingsHeading,
+  civicMeetingsOn,
   planCardPriceBand,
   renderEmail,
   loadRedditPulse,
@@ -1265,6 +1266,34 @@ test("an ordinary meeting gains no closed-session note", () => {
     time: "1:30 PM",
     location: "Hybrid Meeting - Council Chambers",
   }]);
+});
+
+// ── Civic meetings: the issue after a meeting night ─────────────────────────
+//
+// The meetings artifact is generated the evening before the issue. A city
+// whose stored meeting was last night carries its following meeting, which
+// may be today.
+
+test("a following meeting dated today reaches the morning issue, without its nested row", () => {
+  const meeting = (date, extra = {}) => ({
+    date, startTime: "17:30", bodyName: "City Council", location: "Council Chambers",
+    closedSession: false, url: `https://example.gov/council/${date}`, ...extra,
+  });
+  const meetings = {
+    "palo-alto": { ...meeting("2026-12-07"), following: meeting("2026-12-08") },
+    saratoga: { ...meeting("2026-12-07"), following: meeting("2026-12-16") },
+    "san-jose": { ...meeting("2026-12-08", { startTime: "13:30" }), following: meeting("2026-12-15") },
+    campbell: meeting("2026-12-15"),
+  };
+
+  const tuesday = civicMeetingsOn(meetings, "2026-12-08");
+  assert.deepEqual(tuesday, [
+    { city: "palo-alto", ...meeting("2026-12-08") },
+    { city: "san-jose", ...meeting("2026-12-08", { startTime: "13:30" }) },
+  ]);
+  assert.deepEqual(civicMeetingsOn(meetings, "2026-12-07").map(({ city }) => city), ["palo-alto", "saratoga"]);
+  assert.deepEqual(civicMeetingsOn(meetings, "2026-12-09"), []);
+  assert.deepEqual(civicMeetingsOn(undefined, "2026-12-08"), []);
 });
 
 // ── Day plan: a paired meal's price band ───────────────────────────────────

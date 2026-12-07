@@ -33,6 +33,7 @@ import { applyVerifiedEventFacts, copyMentionsEvent, eventCopyFactConflict } fro
 import { normalizeAbsoluteHttpUrl } from "../../src/lib/south-bay/httpUrl.mjs";
 import { dayKeyForIsoDate, mealServiceIssue } from "../../src/lib/south-bay/mealService.mjs";
 import { selectDatedDefaultPlan } from "../../src/lib/south-bay/defaultPlanSelection.mjs";
+import { nextCouncilMeeting } from "../../src/lib/south-bay/nextCouncilMeeting.mjs";
 import {
   audienceBreadthPenalty,
   isMarqueeEvent,
@@ -201,6 +202,15 @@ export function loadMeetings() {
   return loadOptional(ARTIFACTS.meetings, { meetings: {} }, "meetings");
 }
 
+/** Council meetings on `date`. The artifact is generated the evening before,
+ * so a city whose stored meeting has passed contributes the one after it. */
+export function civicMeetingsOn(meetings, date) {
+  return Object.entries(meetings || {}).flatMap(([city, stored]) => {
+    const meeting = nextCouncilMeeting(stored, date);
+    return meeting?.date === date ? [{ city, ...meeting }] : [];
+  });
+}
+
 export function loadRedditPulse() {
   // Retired 2026-10-19: no approved Reddit data access; never reuse the old cache.
   return { posts: [] };
@@ -323,10 +333,7 @@ export async function assembleNewsletterData(date, opts = {}) {
   // the section heading, not this filter, decides whether "tonight" is a claim
   // the email is entitled to make. startTime and closedSession ride along from
   // the artifact so the renderer can be specific about both.
-  const meetings = loadMeetings().meetings || {};
-  const civicMeetings = Object.entries(meetings)
-    .filter(([, m]) => m?.date === date)
-    .map(([city, m]) => ({ city, ...m }));
+  const civicMeetings = civicMeetingsOn(loadMeetings().meetings, date);
 
   const [, monthStr, dayStr] = date.split("-");
   const milestones = loadMilestones();

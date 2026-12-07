@@ -2,6 +2,7 @@ import { useRef, useState, type KeyboardEvent } from "react";
 import type { City } from "../../../lib/south-bay/types";
 import { getCityName } from "../../../lib/south-bay/cities";
 import { COUNCIL_AGENDA_URLS, COUNCIL_CITIES, formatCouncilTime, type DigestData, type UpcomingCouncilMeeting } from "../../../lib/south-bay/councilData";
+import { nextCouncilMeeting } from "../../../lib/south-bay/nextCouncilMeeting.mjs";
 import { calendarDaysAgo } from "../../../lib/south-bay/useTodayPT";
 
 interface Props {
@@ -63,7 +64,7 @@ export default function CouncilDigestTurnstile({ city, onCityChange, digests, up
       {COUNCIL_CITIES.map((candidate) => {
         const active = city === candidate;
         const digest = digests[candidate];
-        const upcoming = upcomingMeetings[candidate];
+        const upcoming = nextCouncilMeeting(upcomingMeetings[candidate], todayIso);
         return (
           <div
             key={candidate}
@@ -77,7 +78,7 @@ export default function CouncilDigestTurnstile({ city, onCityChange, digests, up
               <DigestBody
                 city={candidate}
                 digest={digest}
-                nextMeeting={upcoming && upcoming.date >= todayIso ? upcoming : undefined}
+                nextMeeting={upcoming ?? undefined}
                 stale={Boolean(digest?.meetingDateIso && calendarDaysAgo(digest.meetingDateIso, todayIso) > 21)}
               />
             )}

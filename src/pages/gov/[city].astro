@@ -8,6 +8,7 @@ import digestsJson from "../../data/south-bay/digests.json";
 import meetingsJson from "../../data/south-bay/upcoming-meetings.json";
 import { CITY_MAP, getCityName } from "../../lib/south-bay/cities";
 import { COUNCIL_AGENDA_URLS, COUNCIL_CITIES, formatCouncilTime, type DigestData, type UpcomingCouncilMeeting } from "../../lib/south-bay/councilData";
+import { nextCouncilMeeting } from "../../lib/south-bay/nextCouncilMeeting.mjs";
 import {
   CIVIC_EVENT_IMAGE_URL,
   civicMeetingToSchema,
@@ -31,11 +32,12 @@ const { cityId, digest } = Astro.props;
 const cityName = getCityName(cityId);
 const councilName = cityId === "los-gatos" ? "Town Council" : "City Council";
 // A fresh snapshot can still contain yesterday's meeting after Pacific midnight.
-// Keep the next-meeting card, page title, and Event metadata on the same date gate.
+// The row also stores the meeting after it, so a build the morning after a
+// meeting shows that one. Keep the next-meeting card, page title, and Event
+// metadata on the same date gate.
 const buildDayPt = new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
 const upcoming: Partial<Record<City, UpcomingCouncilMeeting>> = meetingsJson.meetings;
-const candidateMeeting = upcoming[cityId];
-const meeting = candidateMeeting && candidateMeeting.date >= buildDayPt ? candidateMeeting : null;
+const meeting = nextCouncilMeeting(upcoming[cityId], buildDayPt);
 
 const meetingDayLabel = meeting?.date
   ? new Date(meeting.date).toLocaleDateString("en-US", {

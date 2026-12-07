@@ -4,6 +4,7 @@ import MinutesSearchCard from "../cards/MinutesSearchCard";
 import type { City } from "../../../lib/south-bay/types";
 import { getCityName } from "../../../lib/south-bay/cities";
 import { COUNCIL_CITIES, formatCouncilTime, type DigestData, type UpcomingCouncilMeeting } from "../../../lib/south-bay/councilData";
+import { nextCouncilMeeting } from "../../../lib/south-bay/nextCouncilMeeting.mjs";
 import { calendarDaysAgo, useTodayPT } from "../../../lib/south-bay/useTodayPT";
 import digestsJson from "../../../data/south-bay/digests.json";
 import upcomingMeetingsJson from "../../../data/south-bay/upcoming-meetings.json";
@@ -21,7 +22,7 @@ const monthDay = new Intl.DateTimeFormat("en-US", { timeZone: "UTC", month: "sho
 
 function CouncilWeekAhead({ todayIso }: { todayIso: string }) {
   const rows = COUNCIL_CITIES.flatMap((city) => {
-    const meeting = upcomingMeetings[city];
+    const meeting = nextCouncilMeeting(upcomingMeetings[city], todayIso);
     if (!meeting) return [];
     const daysUntil = -calendarDaysAgo(meeting.date, todayIso);
     return daysUntil >= 0 && daysUntil <= 7 ? [{ city, meeting, daysUntil }] : [];

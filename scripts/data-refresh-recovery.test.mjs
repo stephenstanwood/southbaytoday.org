@@ -116,3 +116,32 @@ test('recovery clears only after the fresh artifact matches committed and pushed
   assert.equal(fs.existsSync(path.join(stateDir, 'pending.json')), false);
   assert.equal(JSON.parse(fs.readFileSync(path.join(stateDir, 'completed.json'))).meetings, 1);
 });
+
+test('the following meeting meets the same publication bar as the next one', () => {
+  const now = Date.now();
+  const day = days => new Date(Date.parse(`${ptDateISO(new Date(now))}T12:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
+  const confirmed = (date, extra = {}) => confirmMeeting({ date, bodyName: 'City Council',
+    url: 'https://sanjose.legistar.com/MeetingDetail.aspx?LEGID=8108', ...extra },
+  { provider: 'legistar', sourceUrl: 'https://webapi.legistar.com/v1/sanjose/Events' });
+  const withFollowing = following => {
+    const artifact = data(now);
+    artifact.meetings['san-jose'].following = following;
+    return artifact;
+  };
+
+  assert.equal(validateMeetings(withFollowing(confirmed(day(7))), { now }).meetings, 1);
+  const unconfirmed = confirmed(day(7)); delete unconfirmed.confirmation;
+  assert.throws(() => validateMeetings(withFollowing(unconfirmed), { now }), /unconfirmed/);
+  assert.throws(() => validateMeetings(withFollowing(confirmed(day(70))), { now }), /expired or invalid/);
+  assert.throws(() => validateMeetings(withFollowing(confirmed(day(7), { bodyName: 'Planning Commission' })), { now }), /invalid council meeting/);
+  assert.throws(() => validateMeetings(withFollowing(confirmed(day(7), { url: 'http://sanjose.legistar.com/' })), { now }), /invalid council meeting/);
+  // It must be one meeting, on a later date than the next one.
+  assert.throws(() => validateMeetings(withFollowing(confirmed(day(0))), { now }), /one later meeting/);
+  assert.throws(() => validateMeetings(withFollowing({ ...confirmed(day(7)), following: confirmed(day(14)) }), { now }), /one later meeting/);
+
+  const santaClara = withFollowing(undefined);
+  santaClara.sourceHealth['santa-clara'].status = 'ok';
+  santaClara.meetings['santa-clara'] = { ...confirmed(day(1), { bodyName: 'City Council and Authorities Concurrent' }),
+    following: confirmed(day(8)) };
+  assert.throws(() => validateMeetings(santaClara, { now }), /santa-clara: unexpected council body/);
+});

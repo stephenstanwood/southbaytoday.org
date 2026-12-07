@@ -6,6 +6,10 @@
  * next scheduled council meeting and writes the results to
  * src/data/south-bay/upcoming-meetings.json.
  *
+ * Each city's row is its next meeting. It also carries the meeting after that
+ * under `following`, so readers roll forward the morning after a meeting
+ * instead of losing the city until the next evening refresh.
+ *
  * Also fetches the top substantive agenda items for each meeting so the
  * Government tab can show a forward-looking preview of what's on the docket.
  *
@@ -33,9 +37,12 @@ import {
   onlyConfirmedMeetings,
   parseCivicEngageAgendaLinks,
   pdfTextLines,
-  pickCivicClerkMeeting,
+  pickCivicClerkMeetings,
   ptDateISO,
   resolvePublicStart,
+  storedMeetings,
+  withFollowingMeeting,
+  withoutFollowingMeeting,
 } from "./lib/civic-meetings.mjs";
 import {
   agendaPreview, extractLegistarPublicTitles, extractPdfAgendaTitles, withPrimeGovPreview,
@@ -51,6 +58,7 @@ import {
   hasCupertinoPublicBlock,
   inCouncilWindow,
   isCancelledCalendarSlot,
+  nextAndFollowing,
 } from "./lib/upcoming-council-calendars.mjs";
 
 export { isSubstantiveItem } from "./lib/upcoming-council-agendas.mjs";
@@ -152,6 +160,13 @@ async function fetchAgendaItems(client, eventId) {
   }
 }
 
+// Run one meeting-level step on the next meeting and on the one after it.
+async function eachStoredMeeting(meeting, step) {
+  const [next, following] = storedMeetings(meeting);
+  if (!next) return meeting ?? null;
+  return withFollowingMeeting(await step(next), following && await step(following));
+}
+
 async function addPublicLegistarPreview(meeting) {
   // The public record may be posted before Web API publishes the items or
   // even the event itself. Use its own detailed page, only for that slot.
@@ -209,27 +224,29 @@ export async function fetchNextMeeting(client, site, body, today = ptDateISO()) 
       legistarEventId: event.EventId,
     });
   }
-  const meeting = candidates.sort(compareCouncilMeetings)[0];
-  if (!meeting) return null;
+  const slots = nextAndFollowing(candidates);
+  if (!slots) return null;
 
-  const { date, legistarEventId } = meeting;
-  return confirmMeeting({
+  const confirmed = async (meeting) => confirmMeeting({
     ...meeting,
-    displayDate: new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", {
+    displayDate: new Date(`${meeting.date}T12:00:00Z`).toLocaleDateString("en-US", {
       weekday: "short", month: "short", day: "numeric", timeZone: "UTC",
     }),
-    agendaItems: await fetchAgendaItems(client, legistarEventId),
-  }, { provider: "legistar", sourceUrl: url, observedDate: date });
+    agendaItems: await fetchAgendaItems(client, meeting.legistarEventId),
+  }, { provider: "legistar", sourceUrl: url, observedDate: meeting.date });
+  const next = await confirmed(slots.next);
+  return withFollowingMeeting(next, next && slots.following && await confirmed(slots.following));
 }
 
 // A calendar can publish an earlier session or mark a feed entry cancelled.
-// Keep the feed's agenda preview when both sources agree on the first slot.
+// Keep the feed's agenda preview when both sources agree on a slot.
 export async function findNextCouncilMeeting(fetchPrimary, fetchCalendar) {
   const [feed, calendar] = await Promise.allSettled([fetchPrimary(), fetchCalendar()]);
   const cancellations = calendar.value?.cancellations ?? [];
-  const fromFeed = feed.value && !isCancelledCalendarSlot(feed.value, cancellations) ? feed.value : null;
-  const candidates = [fromFeed, calendar.value?.meeting].filter(Boolean);
-  if (candidates.length) return candidates.sort(compareCouncilMeetings)[0];
+  // Feed meetings come first so they win ties in the stable sort.
+  const fromFeed = storedMeetings(feed.value).filter(meeting => !isCancelledCalendarSlot(meeting, cancellations));
+  const slots = nextAndFollowing([...fromFeed, ...storedMeetings(calendar.value?.meeting)]);
+  if (slots) return withFollowingMeeting(slots.next, slots.following);
   const errors = [feed, calendar].filter(source => source.status === "rejected");
   if (errors.length) throw Error(errors.map(source => source.reason.message).join(" | "));
   return null;
@@ -257,6 +274,49 @@ function civicEngagePublicSession(text, date) {
   return { verifiedDate: true };
 }
 
+async function civicEngageAgendaMeeting(agendaLink, { sleep, pdfToText }) {
+  let session = {};
+  let agendaItems = [];
+  try {
+    await sleep(10_000); // Saratoga requests ten seconds between requests.
+    const agenda = await fetch(agendaLink.url, {
+      headers: { "User-Agent": UA, Accept: "application/pdf" },
+      signal: AbortSignal.timeout(20_000),
+      redirect: "error",
+    });
+    if (!agenda.ok) throw Error(`HTTP ${agenda.status}`);
+    const bytes = new Uint8Array(await agenda.arrayBuffer());
+    if (new TextDecoder().decode(bytes.subarray(0, 5)) !== "%PDF-") throw Error("response is not a PDF");
+    const text = await pdfToText(bytes);
+    const { verifiedDate, ...details } = civicEngagePublicSession(text, agendaLink.date);
+    session = details;
+    // A replacement PDF must match the date in the agenda link.
+    if (verifiedDate) agendaItems = agendaPreview(extractPdfAgendaTitles(text));
+  } catch (error) {
+    // The calendar still confirms the date when the agenda cannot be read.
+    console.warn(`CivicEngage agenda details unavailable for ${agendaLink.date}: ${error.message}`);
+  }
+
+  const meeting = {
+    date: agendaLink.date,
+    displayDate: new Date(`${agendaLink.date}T12:00:00Z`).toLocaleDateString("en-US", {
+      weekday: "short", month: "short", day: "numeric",
+      timeZone: "America/Los_Angeles",
+    }),
+    startTime: null,
+    bodyName: "City Council",
+    location: null,
+    closedSession: false,
+    url: agendaLink.url,
+    agendaItems,
+    ...session,
+  };
+  return confirmMeeting(meeting, {
+    provider: "civicengage",
+    sourceUrl: agendaLink.url,
+  });
+}
+
 export async function fetchCivicEngageMeeting(baseUrl, calendarId, {
   sleep = delay, pdfToText = pdfTextLines, scheduleUrl,
 } = {}) {
@@ -279,54 +339,34 @@ export async function fetchCivicEngageMeeting(baseUrl, calendarId, {
   const staleDays = (Date.parse(todayIso) - Date.parse(newest)) / 86_400_000;
   if (staleDays > 120) throw new Error(`agenda page frozen — newest posting ${newest} (${Math.round(staleDays)}d old)`);
 
-  const next = agendas.findLast(({ date, label }) => date >= todayIso
-    && !isClosedSessionMeeting({ bodyName: label.replace(/\s+agenda(?:\s*\(PDF\))?$/i, "") }));
+  // Agendas arrive newest first. Reversed, the soonest public agenda leads.
+  const upcoming = agendas.filter(({ date, label }) => date >= todayIso
+    && !isClosedSessionMeeting({ bodyName: label.replace(/\s+agenda(?:\s*\(PDF\))?$/i, "") })).reverse();
+  const next = upcoming[0];
   if (!next || !inCouncilWindow(next.date, todayIso)) {
     if (!scheduleUrl) return null;
     await sleep(10_000); // Saratoga requests ten seconds between requests.
     return fetchSaratogaCouncilSchedule(scheduleUrl, todayIso, cancelledDates);
   }
 
-  let session = {};
-  let agendaItems = [];
-  try {
-    await sleep(10_000); // Saratoga requests ten seconds between requests.
-    const agenda = await fetch(next.url, {
-      headers: { "User-Agent": UA, Accept: "application/pdf" },
-      signal: AbortSignal.timeout(20_000),
-      redirect: "error",
-    });
-    if (!agenda.ok) throw Error(`HTTP ${agenda.status}`);
-    const bytes = new Uint8Array(await agenda.arrayBuffer());
-    if (new TextDecoder().decode(bytes.subarray(0, 5)) !== "%PDF-") throw Error("response is not a PDF");
-    const text = await pdfToText(bytes);
-    const { verifiedDate, ...details } = civicEngagePublicSession(text, next.date);
-    session = details;
-    // A replacement PDF must match the date in the agenda link.
-    if (verifiedDate) agendaItems = agendaPreview(extractPdfAgendaTitles(text));
-  } catch (error) {
-    // The calendar still confirms the date when the agenda cannot be read.
-    console.warn(`CivicEngage agenda details unavailable for ${next.date}: ${error.message}`);
+  const meeting = await civicEngageAgendaMeeting(next, { sleep, pdfToText });
+  if (!meeting) return null;
+  // The meeting after it comes from its own posted agenda, or else from the
+  // council's dated schedule. Either can fail without losing the next meeting.
+  const posted = upcoming.find(({ date }) => date > next.date && inCouncilWindow(date, todayIso));
+  let following = null;
+  if (posted) {
+    following = await civicEngageAgendaMeeting(posted, { sleep, pdfToText });
+  } else if (scheduleUrl) {
+    try {
+      await sleep(10_000); // Saratoga requests ten seconds between requests.
+      const scheduled = await fetchSaratogaCouncilSchedule(scheduleUrl, todayIso, cancelledDates);
+      following = storedMeetings(scheduled).find(({ date }) => date > next.date) ?? null;
+    } catch (error) {
+      console.warn(`CivicEngage schedule unavailable for the meeting after ${next.date}: ${error.message}`);
+    }
   }
-
-  const meeting = {
-    date: next.date,
-    displayDate: new Date(`${next.date}T12:00:00Z`).toLocaleDateString("en-US", {
-      weekday: "short", month: "short", day: "numeric",
-      timeZone: "America/Los_Angeles",
-    }),
-    startTime: null,
-    bodyName: "City Council",
-    location: null,
-    closedSession: false,
-    url: next.url,
-    agendaItems,
-    ...session,
-  };
-  return confirmMeeting(meeting, {
-    provider: "civicengage",
-    sourceUrl: next.url,
-  });
+  return withFollowingMeeting(meeting, following);
 }
 
 const CIVICENGAGE_CITIES = [
@@ -357,12 +397,58 @@ function monthWindows(startIso, monthsAhead) {
   return windows;
 }
 
+async function escribeCouncilMeeting(host, sourceUrl, { row, date, startTime, closedSessionStart }) {
+  const d = new Date(`${date}T12:00:00Z`);
+  const meetingUrl = escribeMeetingUrl(host, row);
+  let agendaItems = [];
+  if (new URL(meetingUrl).pathname === "/Meeting.aspx") {
+    try {
+      agendaItems = agendaPreview(await fetchEscribeAgendaTitles(meetingUrl));
+    } catch (error) {
+      console.warn(`eScribe agenda unavailable for ${date}: ${error.message}`);
+    }
+  }
+
+  const meeting = {
+    date,
+    displayDate: d.toLocaleDateString("en-US", {
+      weekday: "short", month: "short", day: "numeric",
+      timeZone: "America/Los_Angeles",
+    }),
+    startTime,
+    ...(closedSessionStart ? { closedSessionStart } : {}),
+    bodyName: row.MeetingName || "City Council",
+    location: cleanLocation(row.Location),
+    closedSession: false,
+    // The calendar payload's `Url` is the SPA route
+    // `MeetingsCalendarView.aspx/Meeting?Id=<guid>`, which eScribe only
+    // resolves inside its calendar page — opened directly it is an ASP.NET
+    // 404, which is where the 2026-09-15 issue's Campbell "Civic meetings
+    // today" link sent readers. The server-rendered meeting page is
+    // `Meeting.aspx?Id=<guid>`, the same form the digests already link
+    // through escribeAgendaUrl; fall back to the portal home when the row
+    // carries no id.
+    url: meetingUrl,
+    agendaItems,
+  };
+  return confirmMeeting(meeting, { provider: "escribe", sourceUrl, observedDate: date });
+}
+
 export async function fetchEscribeMeeting(host, today, cancelledDates = new Set()) {
   const url = `https://${host}/MeetingsCalendarView.aspx/GetCalendarMeetings`;
   let sawAnyMeeting = false;
+  const found = [];
 
   for (const [calendarStartDate, calendarEndDate] of monthWindows(today, ESCRIBE_MONTHS_AHEAD)) {
-    const payload = await escribePost(url, { calendarStartDate, calendarEndDate }, { ua: UA });
+    let payload;
+    try {
+      payload = await escribePost(url, { calendarStartDate, calendarEndDate }, { ua: UA });
+    } catch (error) {
+      // Once the next meeting is known, the one after it is optional.
+      if (!found.length) throw error;
+      console.warn(`eScribe calendar unavailable after ${found[0].date}: ${error.message}`);
+      break;
+    }
     const rows = Array.isArray(payload?.d) ? payload.d : [];
     if (rows.length) sawAnyMeeting = true;
 
@@ -388,50 +474,21 @@ export async function fetchEscribeMeeting(host, today, cancelledDates = new Set(
       }))
       .sort(compareCouncilMeetings);
 
-    if (!upcoming.length) continue;
-
-    const { row, date, startTime, closedSessionStart } = upcoming[0];
-    const d = new Date(`${date}T12:00:00Z`);
-    const meetingUrl = escribeMeetingUrl(host, row);
-    let agendaItems = [];
-    if (new URL(meetingUrl).pathname === "/Meeting.aspx") {
-      try {
-        agendaItems = agendaPreview(await fetchEscribeAgendaTitles(meetingUrl));
-      } catch (error) {
-        console.warn(`eScribe agenda unavailable for ${date}: ${error.message}`);
-      }
-    }
-
-    const meeting = {
-      date,
-      displayDate: d.toLocaleDateString("en-US", {
-        weekday: "short", month: "short", day: "numeric",
-        timeZone: "America/Los_Angeles",
-      }),
-      startTime,
-      ...(closedSessionStart ? { closedSessionStart } : {}),
-      bodyName: row.MeetingName || "City Council",
-      location: cleanLocation(row.Location),
-      closedSession: false,
-      // The calendar payload's `Url` is the SPA route
-      // `MeetingsCalendarView.aspx/Meeting?Id=<guid>`, which eScribe only
-      // resolves inside its calendar page — opened directly it is an ASP.NET
-      // 404, which is where the 2026-09-15 issue's Campbell "Civic meetings
-      // today" link sent readers. The server-rendered meeting page is
-      // `Meeting.aspx?Id=<guid>`, the same form the digests already link
-      // through escribeAgendaUrl; fall back to the portal home when the row
-      // carries no id.
-      url: meetingUrl,
-      agendaItems,
-    };
-    return confirmMeeting(meeting, { provider: "escribe", sourceUrl: url, observedDate: date });
+    found.push(...upcoming);
+    // Two dates settle the next meeting and the one after it.
+    if (new Set(found.map(({ date }) => date)).size > 1) break;
   }
 
-  // No council meeting posted in the window. An eScribe calendar that returns
-  // nothing at all for three straight months is more likely a moved portal
-  // than a three-month recess — say so rather than reporting a clean recess.
-  if (!sawAnyMeeting) throw new Error("eScribe calendar returned no meetings for the next 3 months");
-  return null;
+  const slots = nextAndFollowing(found);
+  if (!slots) {
+    // No council meeting posted in the window. An eScribe calendar that returns
+    // nothing at all for three straight months is more likely a moved portal
+    // than a three-month recess — say so rather than reporting a clean recess.
+    if (!sawAnyMeeting) throw new Error("eScribe calendar returned no meetings for the next 3 months");
+    return null;
+  }
+  const meeting = await escribeCouncilMeeting(host, url, slots.next);
+  return withFollowingMeeting(meeting, meeting && slots.following && await escribeCouncilMeeting(host, url, slots.following));
 }
 
 const ESCRIBE_CITIES = [
@@ -451,9 +508,17 @@ export async function fetchCivicClerkMeeting({ apiHost, meetingUrl, today = ptDa
   });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const payload = await res.json();
-  const event = pickCivicClerkMeeting(payload.value, today);
+  const [event, ...later] = pickCivicClerkMeetings(payload.value, today);
   if (!event) return null;
 
+  const eventDay = (candidate) => String(candidate.eventDate).slice(0, 10);
+  const followingEvent = later.find((candidate) => eventDay(candidate) > eventDay(event));
+  const meeting = await civicClerkCouncilMeeting({ apiHost, meetingUrl, sourceUrl: apiUrl.href }, event);
+  return withFollowingMeeting(meeting, meeting && followingEvent
+    && await civicClerkCouncilMeeting({ apiHost, meetingUrl, sourceUrl: apiUrl.href }, followingEvent));
+}
+
+async function civicClerkCouncilMeeting({ apiHost, meetingUrl, sourceUrl }, event) {
   const date = String(event.eventDate).slice(0, 10);
   const dateObject = new Date(`${date}T12:00:00Z`);
   // CivicClerk stamps the city's own wall clock with a trailing Z that is not
@@ -493,7 +558,7 @@ export async function fetchCivicClerkMeeting({ apiHost, meetingUrl, today = ptDa
   };
   return confirmMeeting(meeting, {
     provider: "civicclerk",
-    sourceUrl: apiUrl.href,
+    sourceUrl,
     observedDate: date,
   });
 }
@@ -513,7 +578,27 @@ const CIVICCLERK_CITIES = [
   },
 ];
 
+// ── Palo Alto (city calendar, PrimeGov agenda previews) ─────────────────────
+
+/** PrimeGov previews for both stored meetings. Yesterday's following meeting
+ * can be today's next one, so a carried-over preview is matched by date. */
+export function withPaloAltoPreviews(meeting, { agendaHtml, previousMeeting } = {}) {
+  const previous = storedMeetings(previousMeeting);
+  return eachStoredMeeting(meeting, slot => withPrimeGovPreview(slot, {
+    agendaHtml, previousMeeting: previous.find(({ date }) => date === slot.date),
+  }));
+}
+
 // ── Main ────────────────────────────────────────────────────────────────────
+
+/** The publication gate: confirmed rows only. A row keeps its following
+ * meeting only when that meeting is confirmed too and inside the window. */
+export function publishableMeetings(candidates, today) {
+  return Object.fromEntries(Object.entries(onlyConfirmedMeetings(candidates)).map(([city, meeting]) => [
+    city,
+    meeting.following && !inCouncilWindow(meeting.following.date, today) ? withoutFollowingMeeting(meeting) : meeting,
+  ]));
+}
 
 async function main() {
   console.log("Fetching upcoming council meetings...\n");
@@ -532,7 +617,8 @@ async function main() {
         candidates[city] = next;
         sourceHealth[city] = { provider, status: "ok" };
         const itemCount = next.agendaItems?.length ?? 0;
-        console.log(` ✅ ${next.displayDate}${itemCount ? ` (${itemCount} agenda items)` : ""}`);
+        const following = next.following ? ` · then ${next.following.displayDate}` : "";
+        console.log(` ✅ ${next.displayDate}${itemCount ? ` (${itemCount} agenda items)` : ""}${following}`);
       } else {
         sourceHealth[city] = { provider, status: "no-meeting" };
         console.log(` — none scheduled`);
@@ -546,10 +632,10 @@ async function main() {
   const today = ptDateISO();
   for (const config of LEGISTAR_CITIES) {
     const { city, client, site, body } = config;
-    await runSource(city, "Legistar", async () => addPublicLegistarPreview(await findNextCouncilMeeting(
+    await runSource(city, "Legistar", async () => eachStoredMeeting(await findNextCouncilMeeting(
       () => fetchNextMeeting(client, site, body, today),
       () => fetchLegistarCalendar(config, today, cleanLocation),
-    )));
+    ), addPublicLegistarPreview));
   }
 
   // PrimeGov disallows automated collection. Confirm the public slot on the
@@ -566,7 +652,7 @@ async function main() {
         console.warn(`Palo Alto captured agenda unavailable: ${error.message}`);
       }
     }
-    return withPrimeGovPreview(meeting, { agendaHtml, previousMeeting: previous?.meetings?.["palo-alto"] });
+    return withPaloAltoPreviews(meeting, { agendaHtml, previousMeeting: previous?.meetings?.["palo-alto"] });
   });
 
   for (const { city, baseUrl, calendarId, scheduleUrl } of CIVICENGAGE_CITIES) {
@@ -599,7 +685,7 @@ async function main() {
 
   await runSource("los-gatos", LOS_GATOS_PROVIDER, () => fetchLosGatosMeeting());
 
-  const meetings = onlyConfirmedMeetings(candidates);
+  const meetings = publishableMeetings(candidates, today);
   const rejected = Object.keys(candidates).length - Object.keys(meetings).length;
   if (rejected > 0) console.warn(`⚠️  publication gate rejected ${rejected} unconfirmed meeting(s)`);
 

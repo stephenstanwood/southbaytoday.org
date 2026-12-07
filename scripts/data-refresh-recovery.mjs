@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { setTimeout as delay } from 'node:timers/promises';
-import { isConfirmedMeeting, ptDateISO } from './lib/civic-meetings.mjs';
+import { isConfirmedMeeting, ptDateISO, storedMeetings } from './lib/civic-meetings.mjs';
 import { writeJsonAtomic } from './lib/io.mjs';
 
 export const TASK = 'southbaysignal-data-refresh';
@@ -30,13 +30,22 @@ export function validateMeetings(data, { now = Date.now(), maxAgeMs = 2 * 60 * 6
     if (health.status === 'error' && !health.detail?.trim()) throw Error(`${city}: failure needs its actual reason`);
     if ((health.status === 'ok') !== Boolean(meeting)) throw Error(`${city}: meeting/source outcome mismatch`);
     if (!meeting) continue;
-    if (!isConfirmedMeeting(meeting) || meeting.date < today
-      || Date.parse(`${meeting.date}T12:00:00Z`) - now > 61 * 86_400_000
-      || !/council/i.test(meeting.bodyName || '') || !/^https:\/\//.test(meeting.url || '')) {
-      throw Error(`${city}: unconfirmed, expired or invalid council meeting`);
+    // The row's following meeting (for the morning after the next one) meets
+    // the same bar: confirmed, current, a council session, on a later date.
+    const { following } = meeting;
+    if (following != null && (typeof following !== 'object' || following.following != null
+      || !(following.date > meeting.date))) {
+      throw Error(`${city}: the following meeting must be one later meeting`);
     }
-    if (city === 'santa-clara' && meeting.bodyName !== 'City Council and Authorities Concurrent') {
-      throw Error('santa-clara: unexpected council body');
+    for (const row of storedMeetings(meeting)) {
+      if (!isConfirmedMeeting(row) || row.date < today
+        || Date.parse(`${row.date}T12:00:00Z`) - now > 61 * 86_400_000
+        || !/council/i.test(row.bodyName || '') || !/^https:\/\//.test(row.url || '')) {
+        throw Error(`${city}: unconfirmed, expired or invalid council meeting`);
+      }
+      if (city === 'santa-clara' && row.bodyName !== 'City Council and Authorities Concurrent') {
+        throw Error('santa-clara: unexpected council body');
+      }
     }
   }
   if (Object.keys(data.meetings).some(city => !CITIES.includes(city))) throw Error('Unknown meeting city');
