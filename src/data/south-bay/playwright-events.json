@@ -1,20 +1,20 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-06T22:09:10.328Z",
+    "generatedAt": "2026-12-07T02:30:46.750Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
-    "eventCount": 194,
+    "eventCount": 190,
     "sourceCount": 17,
     "sources": [
       "San Jose Jazz (3)",
-      "Linden Tree Books (3)",
+      "Linden Tree Books (1)",
       "History San Jose (1)",
       "Montalvo Arts Center (5)",
       "City Lights Theater (5)",
       "ICA San José (3)",
-      "Children's Discovery Museum (10)",
+      "Children's Discovery Museum (9)",
       "Guadalupe River Park Conservancy (13)",
-      "Santana Row (8)",
+      "Santana Row (7)",
       "City of Cupertino (36)",
       "Opera San José (7)",
       "TheatreWorks Silicon Valley (61)",
@@ -85,8 +85,8 @@
         "id": "linden-tree-books",
         "label": "Linden Tree Books",
         "status": "ok",
-        "count": 3,
-        "liveCount": 3,
+        "count": 1,
+        "liveCount": 1,
         "error": null,
         "sources": [
           "Linden Tree Books"
@@ -167,8 +167,8 @@
         "id": "children-s-discovery-museum",
         "label": "Children's Discovery Museum",
         "status": "ok",
-        "count": 10,
-        "liveCount": 10,
+        "count": 9,
+        "liveCount": 9,
         "error": null,
         "sources": [
           "Children's Discovery Museum"
@@ -189,8 +189,8 @@
         "id": "santana-row",
         "label": "Santana Row",
         "status": "ok",
-        "count": 8,
-        "liveCount": 8,
+        "count": 7,
+        "liveCount": 7,
         "error": null,
         "sources": [
           "Santana Row"
@@ -367,51 +367,6 @@
       "url": "https://sanjosejazz.org/events/hsas-big-band-at-christmas-in-the-park-2/",
       "source": "San Jose Jazz",
       "kidFriendly": false
-    },
-    {
-      "id": "8953dacf2e98",
-      "title": "Storytime with Claire Wrenn Bobrow",
-      "date": "2026-12-06",
-      "displayDate": "Sun, Dec 6",
-      "time": "10:30am",
-      "endTime": null,
-      "venue": "Linden Tree Books",
-      "address": "265 State St, Los Altos, CA 94022",
-      "city": "los-altos",
-      "category": "arts",
-      "cost": null,
-      "description": "Join us for a special storytime as author Claire Wrenn Bobrow returns to Linden Tree to share her delightful new picture book, Party Pony! Not another party! Parties used to be Pony’s favorite—until every bash turned him into a work horse! Now Pony is a party pooper. How will Pony's friends show him he's worthy of a party too? For any kid who’s ever felt left out, this witty picture book is a must-have for the home or school library, and it's perfect for gifting and reading at parties. Grab your copy and join the celebration!",
-      "url": "https://www.lindentreebooks.com/events-calendar/",
-      "source": "Linden Tree Books",
-      "kidFriendly": true,
-      "occurrenceEvidence": {
-        "kind": "first-party-occurrence-page",
-        "sourceUrl": "https://www.lindentreebooks.com/events-calendar/",
-        "date": "2026-12-06"
-      }
-    },
-    {
-      "id": "4f86bef9787c",
-      "title": "Middle Grade Book Club: The Wish Ring Cipher",
-      "date": "2026-12-06",
-      "displayDate": "Sun, Dec 6",
-      "time": "4pm",
-      "endTime": null,
-      "venue": "Linden Tree Books",
-      "address": "265 State St, Los Altos, CA 94022",
-      "city": "los-altos",
-      "registration": "required",
-      "category": "arts",
-      "cost": null,
-      "description": "It’s the next meeting of our middle grade book club for ages 9+! Led by bookseller extraordinaire Lorilee, we hope to introduce interested readers to amazing new books and the opportunity to talk about them in a fun, relaxed group setting. This month’s book is The Wish Ring Cipher by Alexandra Ott, a fast paced adventure novel filled with puzzle solving, a hint of magic, and new school fears. Please email lorilee@lindentreebooks.com to RSVP. Emma Avery has always loved solving puzzles and codes, and now that she’s processing a recent autism diagnosis and facing down seventh grade at a new school, they’re even more important to her. Then Emma meets Nate Lin. He’s popular and funny and... loves codes, too. He introduces Emma to the Codebreakers, a group of his friends dedicated to cracking codes that have been discovered in the ruins of a nearby ghost town, which are believed to lead to magical objects. But they’re not the only ones on the hunt, and when their sinister rivals close in on an object that grants unlimited wishes, the Codebreakers must race to beat them to it before they use it for dark magic.",
-      "url": "https://www.lindentreebooks.com/events-calendar/",
-      "source": "Linden Tree Books",
-      "kidFriendly": true,
-      "occurrenceEvidence": {
-        "kind": "first-party-occurrence-page",
-        "sourceUrl": "https://www.lindentreebooks.com/events-calendar/",
-        "date": "2026-12-06"
-      }
     },
     {
       "id": "0378620788f8",
@@ -700,23 +655,6 @@
       "costNote": "Included with museum admission",
       "description": "The indoor skating exhibit is next to TapeScape in the Traveling Exhibit Hall and is available during museum hours.",
       "url": "https://www.cdm.org/event/iceless-skating-rink/2026-11-21/",
-      "source": "Children's Discovery Museum",
-      "kidFriendly": true
-    },
-    {
-      "id": "bd3c8f0ff966",
-      "title": "Menorahs & Miracles",
-      "date": "2026-12-06",
-      "displayDate": "Sun, Dec 6",
-      "time": "10:00 am",
-      "endTime": "3:30 pm",
-      "venue": "Children's Discovery Museum",
-      "address": "180 Woz Way, San Jose, CA 95110",
-      "city": "san-jose",
-      "category": "family",
-      "cost": "paid",
-      "description": "",
-      "url": "https://www.cdm.org/calendar/",
       "source": "Children's Discovery Museum",
       "kidFriendly": true
     },
@@ -1157,29 +1095,6 @@
       }
     },
     {
-      "id": "70e5f77dacc7",
-      "title": "Hanukkah Celebration",
-      "date": "2026-12-06",
-      "displayDate": "Sun, Dec 6",
-      "time": "4:00 PM",
-      "endTime": "7:00 PM",
-      "venue": "Santana Row",
-      "address": "377 Santana Row, San Jose, CA 95128",
-      "city": "san-jose",
-      "category": "community",
-      "cost": null,
-      "description": "DECEMBER 6, 2026  Join us for a joyful Hanukkah Celebration at Santana Row on Sunday, December 6th from 4pm-7pm in Park Valencia (in front of Maggiano’s).Enjoy a festive evening featuring a menorah lighting, live music, and family-friendly activities that bring the spirit of the season to life. Come together for light, laughter, and community!",
-      "url": "https://santanarow.com/event/hanukkah-celebration/",
-      "source": "Santana Row",
-      "kidFriendly": true,
-      "occurrenceEvidence": {
-        "kind": "first-party-calendar",
-        "sourceUrl": "https://www.santanarow.com/events/",
-        "date": "2026-12-06",
-        "checkedAt": "2026-12-06T22:08:00.950Z"
-      }
-    },
-    {
       "id": "c5dca7929791",
       "title": "Spirit of The Row",
       "date": "2026-12-08",
@@ -1199,7 +1114,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-08",
-        "checkedAt": "2026-12-06T22:08:00.953Z"
+        "checkedAt": "2026-12-07T02:29:33.901Z"
       }
     },
     {
@@ -1222,7 +1137,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-15",
-        "checkedAt": "2026-12-06T22:08:00.953Z"
+        "checkedAt": "2026-12-07T02:29:33.901Z"
       }
     },
     {
@@ -1245,7 +1160,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-08",
-        "checkedAt": "2026-12-06T22:08:00.953Z"
+        "checkedAt": "2026-12-07T02:29:33.902Z"
       }
     },
     {
@@ -1268,7 +1183,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-06T22:08:00.954Z"
+        "checkedAt": "2026-12-07T02:29:33.908Z"
       }
     },
     {
@@ -1291,7 +1206,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-06T22:08:00.954Z"
+        "checkedAt": "2026-12-07T02:29:33.908Z"
       }
     },
     {
@@ -1314,7 +1229,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-13",
-        "checkedAt": "2026-12-06T22:08:00.954Z"
+        "checkedAt": "2026-12-07T02:29:33.908Z"
       }
     },
     {
@@ -1337,7 +1252,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-14",
-        "checkedAt": "2026-12-06T22:08:00.954Z"
+        "checkedAt": "2026-12-07T02:29:33.909Z"
       }
     },
     {
@@ -1974,7 +1889,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1991,7 +1906,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-6",
       "source": "Opera San José",
       "kidFriendly": false
@@ -2008,7 +1923,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-2",
       "source": "Opera San José",
       "kidFriendly": false
@@ -2025,7 +1940,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-7",
       "source": "Opera San José",
       "kidFriendly": false
@@ -2042,7 +1957,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-3",
       "source": "Opera San José",
       "kidFriendly": false
@@ -2059,7 +1974,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-8",
       "source": "Opera San José",
       "kidFriendly": false
@@ -2076,7 +1991,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-4",
       "source": "Opera San José",
       "kidFriendly": false
@@ -3173,7 +3088,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-26",
         "date": "2026-12-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-06T22:08:22.675Z"
+        "checkedAt": "2026-12-07T02:29:58.833Z"
       }
     },
     {
@@ -3197,7 +3112,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-1",
         "date": "2026-12-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-06T22:08:22.675Z"
+        "checkedAt": "2026-12-07T02:29:58.833Z"
       }
     },
     {
@@ -3221,7 +3136,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-27",
         "date": "2026-12-11",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-06T22:08:22.675Z"
+        "checkedAt": "2026-12-07T02:29:58.833Z"
       }
     },
     {
@@ -3245,7 +3160,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-28",
         "date": "2026-12-14",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-06T22:08:22.676Z"
+        "checkedAt": "2026-12-07T02:29:58.836Z"
       }
     },
     {
@@ -3269,7 +3184,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/wang-leehom",
         "date": "2026-12-19",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-06T22:08:22.676Z"
+        "checkedAt": "2026-12-07T02:29:58.836Z"
       }
     },
     {
@@ -3293,7 +3208,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-29",
         "date": "2026-12-26",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-06T22:08:22.676Z"
+        "checkedAt": "2026-12-07T02:29:58.836Z"
       }
     },
     {
@@ -3317,7 +3232,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
         "date": "2026-12-27",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-06T22:08:22.676Z"
+        "checkedAt": "2026-12-07T02:29:58.836Z"
       }
     },
     {
@@ -3341,7 +3256,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-06T22:08:22.676Z"
+        "checkedAt": "2026-12-07T02:29:58.836Z"
       }
     },
     {
@@ -3365,7 +3280,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-06T22:08:22.676Z"
+        "checkedAt": "2026-12-07T02:29:58.836Z"
       }
     },
     {
@@ -3389,7 +3304,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-06T22:08:22.676Z"
+        "checkedAt": "2026-12-07T02:29:58.836Z"
       }
     },
     {
@@ -3413,7 +3328,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-32",
         "date": "2027-01-04",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-06T22:08:22.676Z"
+        "checkedAt": "2026-12-07T02:29:58.836Z"
       }
     },
     {
