@@ -250,6 +250,7 @@ export const LOGO_SITE_OVERRIDES = {
   tabapay: "https://tabapay.com", // card links FTV Capital's release
   piston: "https://www.piston.com", // card links the ACCESS Newswire release
   naive: "https://usenaive.ai", // card links the WebWire release
+  "realsenseid-spinout": "https://realsenseid.com/", // card links the Business Wire release
   primemas: "https://www.primemas.com/", // card links counsel’s financing announcement
   "overlord-labs": "https://overlord-labs.com", // card links the PR Newswire release
   "sonire-therapeutics": "https://www.sonire-therapeutics.com/en/", // card links the Series A announcement

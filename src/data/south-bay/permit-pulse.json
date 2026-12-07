@@ -1,17 +1,17 @@
 {
   "cities": {
     "san-jose": {
-      "generatedAt": "2026-12-07T05:39:33.134Z",
+      "generatedAt": "2026-12-07T16:14:14.069Z",
       "city": "San Jose",
       "source": "data.sanjoseca.gov",
       "sourceUrl": "https://data.sanjoseca.gov/dataset/last-30-days-building-permits",
       "windowDays": 7,
-      "dateRange": "Nov 29 – Dec 6",
+      "dateRange": "Nov 30 – Dec 7",
       "stats": {
-        "total": 449,
-        "notable": 30,
-        "newUnits": 8,
-        "totalValuation": 44787185
+        "total": 516,
+        "notable": 37,
+        "newUnits": 11,
+        "totalValuation": 46562876
       },
       "permits": [
         {
@@ -24,6 +24,18 @@
           "valuation": 220418,
           "units": 1,
           "issueDate": "2026-12-02",
+          "subtype": "ADU   Accessory Dwelling Unit"
+        },
+        {
+          "id": "2025-147098-RS",
+          "address": "6483 Baguio Ct #2",
+          "category": "residential-new",
+          "categoryLabel": "Accessory Dwelling Unit",
+          "workType": "New Construction",
+          "description": "Detached ADU",
+          "valuation": 175744,
+          "units": 1,
+          "issueDate": "2026-12-04",
           "subtype": "ADU   Accessory Dwelling Unit"
         },
         {
@@ -63,6 +75,18 @@
           "subtype": "ADU   Accessory Dwelling Unit"
         },
         {
+          "id": "2026-142839-RS",
+          "address": "6645 Mt Hope Dr #2",
+          "category": "residential-new",
+          "categoryLabel": "Accessory Dwelling Unit",
+          "workType": "New Construction",
+          "description": "Epr Preapproved ADU Site Specific Livelarge Home 795 Sq Ft ADU Hcd Manufactured",
+          "valuation": 139856,
+          "units": 1,
+          "issueDate": "2026-12-04",
+          "subtype": "ADU   Accessory Dwelling Unit"
+        },
+        {
           "id": "2023-085030-RS",
           "address": "10175 Singleton Rd #2",
           "category": "residential-new",
@@ -87,6 +111,18 @@
           "subtype": "ADU   Accessory Dwelling Unit"
         },
         {
+          "id": "2026-121746-RS",
+          "address": "1295 Vernon Av #2",
+          "category": "residential-new",
+          "categoryLabel": "Accessory Dwelling Unit",
+          "workType": "New Construction",
+          "description": "Attached ADU",
+          "valuation": 122792,
+          "units": 1,
+          "issueDate": "2026-12-04",
+          "subtype": "ADU   Accessory Dwelling Unit"
+        },
+        {
           "id": "2026-130154-RS",
           "address": "1571 Endicott Dr #2",
           "category": "residential-new",
@@ -97,42 +133,6 @@
           "units": 1,
           "issueDate": "2026-12-02",
           "subtype": "ADU   Accessory Dwelling Unit"
-        },
-        {
-          "id": "2025-111592-RS",
-          "address": "2981 Towers Ln #2",
-          "category": "residential-new",
-          "categoryLabel": "Accessory Dwelling Unit",
-          "workType": "New Construction",
-          "description": "Code Case Garage Conversion to JADU",
-          "valuation": 60692,
-          "units": 1,
-          "issueDate": "2026-12-02",
-          "subtype": "ADU   Accessory Dwelling Unit"
-        },
-        {
-          "id": "2026-149630-CI",
-          "address": "321 Park Av",
-          "category": "commercial-large",
-          "categoryLabel": "Commercial Project",
-          "workType": "Tenant Improvement",
-          "description": "Adobe Tenant Improvement",
-          "valuation": 13000000,
-          "units": 0,
-          "issueDate": "2026-11-30",
-          "subtype": "Office"
-        },
-        {
-          "id": "2026-122999-CI",
-          "address": "276 International Cl",
-          "category": "commercial-large",
-          "categoryLabel": "Commercial Project",
-          "workType": "Tenant Improvement",
-          "description": "Mob Building 1 - Ahu Replacement",
-          "valuation": 6857758,
-          "units": 0,
-          "issueDate": "2026-12-01",
-          "subtype": "Medical/Dental Clinic"
         }
       ]
     }

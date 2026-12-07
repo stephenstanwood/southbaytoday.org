@@ -1138,8 +1138,9 @@ export interface RecentlyFunded {
   city: string;
   category: TechCategory | "medtech" | "eda";
   round: string;
-  // Amount raised in the named round. Use "Undisclosed" when the source
-  // provides only cumulative funding, an offering target, or interim sales.
+  // Amount raised in the named round. Prefix a published ceiling with "Up to"
+  // to show it on the card and exclude it from the annual total raised.
+  // Use "Undisclosed" for cumulative funding, offering targets, or interim sales.
   amount: string;
   // Funding announcement date, not the coverage or correction date.
   // ISO YYYY-MM-DD; use YYYY-MM-01 when only the month is known.

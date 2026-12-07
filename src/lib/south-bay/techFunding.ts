@@ -29,6 +29,7 @@ export function fundingYearSummary(
     if (round.date.slice(0, 4) !== year || round.date > todayIso) continue;
     roundCount++;
     categories.set(round.category, (categories.get(round.category) ?? 0) + 1);
+    if (/^up to\s/i.test(round.amount.trim())) continue;
     const amount = fundingAmountMillions(round.amount);
     if (amount !== null) totalMillions = (totalMillions ?? 0) + amount;
   }

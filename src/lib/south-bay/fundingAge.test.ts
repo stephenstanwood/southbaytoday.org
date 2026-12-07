@@ -94,3 +94,16 @@ test("the funding recap uses the current Pacific year and excludes unannounced r
     year: "2027", roundCount: 2, total: "$23M", leadingCategory: ["robotics", 2],
   });
 });
+
+test("the funding recap counts rounds with funding ceilings without adding the ceiling", () => {
+  const ceiling = { date: "2026-12-02", amount: "Up to $19M", category: "security" } as const;
+  assert.deepEqual(fundingYearSummary([ceiling], "2026-12-02"), {
+    year: "2026", roundCount: 1, total: null, leadingCategory: ["security", 1],
+  });
+  assert.deepEqual(fundingYearSummary([
+    { date: "2026-12-01", amount: "$20M", category: "medtech" },
+    ceiling,
+  ], "2026-12-02"), {
+    year: "2026", roundCount: 2, total: "$20M", leadingCategory: ["medtech", 1],
+  });
+});
