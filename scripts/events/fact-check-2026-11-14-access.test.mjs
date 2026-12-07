@@ -12,22 +12,25 @@ const genealogy = fixture.events.find(event => event.source === "City Newsletter
 
 test("the real library adapter preserves optional appointments and conditional walk-ins after publication", async t => {
   t.mock.timers.enable({ apis: ["Date"], now: new Date("2026-11-14T22:00:00Z") });
-  const laterDate = "2026-11-25";
-  const laterMentor = {
+  const laterOccurrences = [
+    ["2026-11-25", "69aa040645f57dfccb18b40e"],
+    ["2026-12-09", "69aa040645f57dfccb18b410"],
+  ].map(([date, id]) => ({
     ...fixture.source,
-    id: "69aa040645f57dfccb18b40e",
+    id,
     definition: {
       ...fixture.source.definition,
-      start: `${laterDate}T15:00`,
-      end: `${laterDate}T17:00`,
+      start: `${date}T15:00`,
+      end: `${date}T17:00`,
     },
-  };
+  }));
+  const sourceEvents = [fixture.source, ...laterOccurrences];
   t.mock.method(globalThis, "fetch", async () => Response.json({ entities: {
-    events: { [fixture.source.id]: fixture.source, [laterMentor.id]: laterMentor },
+    events: Object.fromEntries(sourceEvents.map(event => [event.id, event])),
     locations: fixture.locations,
   } }));
   const events = await fetchBiblioEvents("sjpl", "San Jose Public Library", () => "san-jose");
-  assert.deepEqual(events.map(event => event.date).sort(), [mentor.date, laterDate]);
+  assert.deepEqual(events.map(event => event.date).sort(), [mentor.date, "2026-11-25", "2026-12-09"]);
   for (const ingested of events) {
     assert.equal(requiresAdvanceRegistration(ingested), true);
     const event = applyVerifiedEventFacts({ ...ingested, title: cleanTitle(ingested.title) });

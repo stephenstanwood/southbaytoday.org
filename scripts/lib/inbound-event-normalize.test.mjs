@@ -28,6 +28,9 @@ test("Mountain View's senior newsletter listings keep the verified rooms and adu
     assert.ok(event.url.includes(`/file_attachments/${flyer}/`));
     assert.equal(classifyAudienceAge(event), "adult");
     assert.equal(event.kidFriendly, false);
+    if (flyer === "3862919") {
+      assert.equal(applyVerifiedEventFacts({ ...row, category: "arts" }).category, "community");
+    }
     assert.deepEqual(applyVerifiedEventFacts(event), event);
   }
   const otherCity = { ...rows[0], city: "sunnyvale" };

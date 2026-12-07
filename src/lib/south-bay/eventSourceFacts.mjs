@@ -3997,9 +3997,11 @@ const CORRECTIONS = [
   // appointments. Verify each occurrence on its own first-party event page.
   // https://sjpl.bibliocommons.com/v2/events/69aa040645f57dfccb18b40d
   // https://sjpl.bibliocommons.com/v2/events/69aa040645f57dfccb18b40e
+  // https://sjpl.bibliocommons.com/v2/events/69aa040645f57dfccb18b410
   ...[
     ["2026-11-18", "69aa040645f57dfccb18b40d"],
     ["2026-11-25", "69aa040645f57dfccb18b40e"],
+    ["2026-12-09", "69aa040645f57dfccb18b410"],
   ].map(([date, eventId]) => ({
     date,
     matches: event => !event.virtual && event.source === "San Jose Public Library"
@@ -10485,18 +10487,19 @@ const CORRECTIONS = [
   },
   // The December Senior Center newsletter names the room for each event.
   // The city's public flyers give readers the dated source.
+  // The city describes the gala as a social dance with refreshments.
   ...[
     ["2026-12-03", "Cocoa with a Cop (Ages 55+)", "Lobby",
       "https://content.govdelivery.com/attachments/CAMOUNTAINVIEW/2026/11/18/file_attachments/3862898/Cocoa%20With%20A%20Cop%20%281%29.png"],
     ["2026-12-09", "Senior Holiday Gala (Ages 55+)", "Social Hall",
-      "https://content.govdelivery.com/attachments/CAMOUNTAINVIEW/2026/11/18/file_attachments/3862919/Holiday%20Gala%202026.pdf"],
+      "https://content.govdelivery.com/attachments/CAMOUNTAINVIEW/2026/11/18/file_attachments/3862919/Holiday%20Gala%202026.pdf", { category: "community" }],
     ["2026-12-10", "Chanukah Celebration (Ages 55+)", "Arts & Crafts Room",
       "https://content.govdelivery.com/attachments/CAMOUNTAINVIEW/2026/11/25/file_attachments/3872550/2026%20Chanukah%20Celebration.pdf"],
-  ].map(([date, title, room, url]) => ({
+  ].map(([date, title, room, url, additionalFacts]) => ({
     date,
     matches: (event) => event.source === "City Newsletter" && event.city === "mountain-view"
       && event.title === title && (!event.url || event.url === url),
-    facts: { url, venue: `Mountain View Senior Center, ${room}`, address: "266 Escuela Ave., Mountain View, CA 94040" },
+    facts: { url, venue: `Mountain View Senior Center, ${room}`, address: "266 Escuela Ave., Mountain View, CA 94040", ...additionalFacts },
   })),
   // The recreation bulletin links to the city's booking page for this session.
   {
