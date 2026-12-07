@@ -682,6 +682,30 @@ test("Milpitas's December 3 digest distinguishes the salary effective dates", ()
   assert.equal(polishCivicTopic(before + benefits, { cityId: "another-city" }), before + benefits);
 });
 
+test("Milpitas travel requests keep the named attendees and event date on repeated copy passes", () => {
+  const options = { cityId: "milpitas" };
+  const firstEvent = "the Silicon Valley Chamber of Commerce's Holiday Extravaganza on December 2, 2026";
+  const otherAttendees = "Mayor Montano, Councilmember Lam, and City Manager Hopkins";
+  const secondEvent = "the Cities Association of Santa Clara County's Annual Winter Event.";
+  const before = "Separate travel requests are also listed: Mayor Montano to " + firstEvent + ", and " + otherAttendees + " to " + secondEvent;
+  const after = "The agenda lists a separate travel request for Mayor Montano to attend " + firstEvent
+    + ". A second request is for " + otherAttendees + " to attend " + secondEvent;
+  assert.equal(polishCivicTopic(before, options), after);
+  assert.equal(polishCivicTopic(after, options), after);
+  assert.equal(polishCivicTopic(before, { cityId: "another-city" }), before);
+});
+
+test("refreshed San José permit summaries retain the stated valuation", () => {
+  const options = { cityId: "san-jose" };
+  const work = "A building permit was issued for an interior tenant improvement to an office building at 321 Park Avenue, listed as Adobe's.";
+  const reviewed = "A building permit covers interior tenant improvements at 321 Park Avenue. It identifies the office building as Adobe's and lists a valuation of ";
+  for (const valuation of ["$13,000,000", "$13,000,499.50"]) {
+    const expected = reviewed + valuation + " for the work.";
+    assert.equal(polishCivicCopy(work + " The permit valuation is " + valuation + ".", options), expected);
+    assert.equal(polishCivicCopy(expected, options), expected);
+  }
+});
+
 test("San José's holiday book drive keeps the district in the published agenda", () => {
   const shortTopic = "A proclamation and council-sponsored special event for the Holiday Children Book Drive in Council District 11 (Kamei).";
   const eventApprovals = "Council District 6 (Mulcahy) had an item seeking retroactive approval and approval of various council-sponsored events, and District 11 (Kamei) had an item seeking approval of a proclamation and a Holiday Children Book Drive event";

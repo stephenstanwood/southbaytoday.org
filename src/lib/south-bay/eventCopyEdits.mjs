@@ -1286,7 +1286,15 @@ const EDITS = {
       ["a job description they are interested in applying for.", "a job description for a position they are interested in applying for."],
       ["Do you have pile of clothing", "Do you have a pile of clothing"],
       ["Limited colors of thread, fabric scraps, and buttons available.", "A limited selection of thread colors, fabric scraps, and buttons is available."],
+      [
+        /Bring in (\d+)[-–](\d+) items of clothing you would like to mend, and receive hands-on sewing instruction\. Alterations & Mending: replace buttons; fix tears or holes; shorten hems; cover stains; & more\./g,
+        "Bring $1–$2 items of clothing to mend and get hands-on sewing instruction. The workshop covers repairs such as replacing buttons, fixing tears or holes, shortening hems, and covering stains.",
+      ],
       [/Must arrive no later than (\d+) minutes late\./g, "Must arrive no more than $1 minutes late."],
+      [
+        /Details and Requirements: Must be able to commit to the full session; Anyone under the age of (\d+) must volunteer alongside a parent\/guardian; No experience or special skills necessary; Training and supplies will be provided?; Must arrive no more than (\d+) minutes late\./g,
+        "Volunteers must commit to the full session. Anyone under $1 must volunteer with a parent or guardian. No experience or special skills are required. The library provides training and supplies. Arrive no later than $2 minutes after the session starts.",
+      ],
       // Remove the paired display markup, preserving the entire HICAP notice.
       [/\*\* (HICAP Counselors [^*]+?) \*\*/g, "$1"],
       ["So are we, come explore with us!", "So are we! Come explore with us!"],
@@ -2343,8 +2351,8 @@ const EDITS = {
         SJPL_BRANCH_BUDDY_TASK_COPY,
       ],
       [
-        `Every now and then, libraries need a little extra love from the communities they serve. You can volunteer away your library fines at a rate of $20 per hour while helping the library maintain a clean and welcoming environment. ${SJPL_BRANCH_BUDDY_TASK_COPY} Volunteers must commit to the full session. Anyone under 15 must volunteer with a parent or guardian.`,
-        `Help keep the library clean and welcoming. The library credits $20 toward your fines for each hour you volunteer. ${SJPL_BRANCH_BUDDY_TASK_COPY} Volunteers must commit to the full session. Anyone under 15 must volunteer with a parent or guardian.`,
+        /^Every now and then, libraries need a little extra love from the communities they serve\. You can volunteer away your library fines at a rate of (\$\d+(?:\.\d{2})?) per hour while helping the library maintain a clean and welcoming environment\.(?= Volunteers will clean book covers[^.]*\. They will also use disinfecting wipes[^.]*\. Volunteers must commit to the full session\. Anyone under \d+ must volunteer with a parent or guardian\.)/g,
+        "Help keep the library clean and welcoming. The library credits $1 toward your fines for each hour you volunteer.",
       ],
       [
         /Every now and then, libraries need a little extra love from the communities they serve\. Volunteer away your fines at a rate of (\$\d+(?:\.\d{2})?) per hour while helping the library maintain a clean and welcoming environment\.(?= Volunteers will be responsible for: Bookshelves – Dust shelves and organize library materials\.)/g,
@@ -3151,6 +3159,18 @@ const EDITS = {
       [
         /Free\. Registration Required\. Please call (\(\d{3}\) \d{3}-\d{4}) to set up a free one-on-one counseling appointment\./g,
         "Counseling is free, and registration is required. Call $1 to schedule a one-on-one appointment.",
+      ],
+      [
+        /Free\. Registration Required\. Please call (\(\d{3}\) \d{3}-\d{4}) Monday[-–]Friday between (\d{1,2}(?::\d{2})? [AP]M) and (\d{1,2}(?::\d{2})? [AP]M) to set up a free one-on-one counseling appointment\./g,
+        "Counseling is free, and registration is required. To schedule a one-on-one appointment, call $1 Monday through Friday between $2 and $3.",
+      ],
+      [
+        "HICAP Counselors answer questions about: Original Medicare (Part A & B); Medicare Advantage Plans (Part C); " +
+          "Prescription Drug Coverage (Part D); Supplemental Insurance (Medigap); Limited Income Programs for Medicare; " +
+          "Medicare and Medi-Cal Options; Tips for Avoiding Medicare Fraud.",
+        "HICAP counselors answer questions about Original Medicare (Parts A and B), Medicare Advantage plans (Part C), " +
+          "prescription drug coverage (Part D), supplemental insurance (Medigap), Medicare programs for people with limited incomes, " +
+          "Medicare and Medi-Cal options, and how to avoid Medicare fraud.",
       ],
       [
         "HICAP Counselors do not sell or endorse and are not affiliated with any insurance companies.",

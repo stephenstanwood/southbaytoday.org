@@ -1453,7 +1453,8 @@ test("ukulele capitalization preserves revised session details and publisher sco
 test("late library copy repairs preserve changed hours, lateness limits, contacts and publisher scope", () => {
   const revise = text => text.replaceAll("11:00 a.m.", "10:30 a.m.")
     .replaceAll("5:00 p.m.", "4:45 p.m.").replaceAll("15-minute", "25-minute")
-    .replaceAll("10 minutes late", "5 minutes late").replaceAll("$20", "$30")
+    .replaceAll("10 minutes late", "5 minutes late")
+    .replaceAll("10 minutes after the session starts", "5 minutes after the session starts").replaceAll("$20", "$30")
     .replaceAll("408-808-3043", "650-555-0199")
     .replaceAll("je.sjpl@sjlibrary.org", "updated@example.org");
   const suffix = " Registration required; ages 12+; tickets $25. See https://example.org/updated.";

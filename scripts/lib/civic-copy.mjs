@@ -78,6 +78,10 @@ export function polishCivicCopy(text, { cityId } = {}) {
         "A permit listed under Lattice Semiconductor Corp. covers a tenant improvement to an existing office building at 2115 O'Nel Drive.")
       .replace(/A permit was issued for an office tenant improvement for Lattice Semiconductor Corp at 2115 O'Nel Drive, with a permit valuation of (\$[\d,]+)\. It is an interior build-out of an existing building\./,
         "A permit covers Lattice Semiconductor Corp.'s interior office build-out in an existing building at 2115 O'Nel Drive. The permit lists a valuation of $1.")
+      .replace(/A permit was issued for an air handling unit \(AHU\) replacement at Medical Office Building 1 at 276 International Circle, a medical\/dental clinic use\. The tenant improvement carries a permit valuation of (\$[\d,]+(?:\.\d{2})?)\./,
+        "A permit covers replacement of an air-handling unit (AHU) in Medical Office Building 1 at 276 International Circle. The permit lists the building's use as a medical/dental clinic and values the work at $1.")
+      .replace(/A building permit was issued for an interior tenant improvement to an office building at 321 Park Avenue, listed as Adobe's\. The permit valuation is (\$[\d,]+(?:\.\d{2})?)\./,
+        "A building permit covers interior tenant improvements at 321 Park Avenue. It identifies the office building as Adobe's and lists a valuation of $1 for the work.")
       .replace("and a narrower landscape strip, and an aboveground transformer between the street and the building.",
         "and a narrower landscape strip. The proposal includes an aboveground transformer between the street and the building.")
       .replace(/\bwith up to (\d+(?:\.\d+)?%) for construction contingency(?=\.|$)/g, "with a construction contingency of up to $1")
@@ -184,6 +188,10 @@ export function polishCivicCopy(text, { cityId } = {}) {
         "The November 23 Planning Commission agenda listed a hearing, continued from November 9, on a proposed 16,000-square-foot, two-story childcare and preschool facility at 855 E. Homestead Road.")
       .replace("a contract for designing a replacement of the Community Center pool.",
         "a contract to design a replacement for the Community Center pool.")
+      .replace(/recognition of retiring City Attorney William Seligmann after (\d+ years)(?=,)/,
+        "recognition of retiring City Attorney William Seligmann for $1 of service")
+      .replace("Public hearings are scheduled on rezoning a single-family home at 480 Chapman Drive, extending an interim ordinance on detention facilities, a street plan lines map for East Campbell Avenue,",
+        "Public hearings are scheduled on a rezoning for a single-family home at 480 Chapman Drive, an extension of the interim ordinance on detention facilities, the East Campbell Avenue Plan Lines Map,")
       .replace("an urgency ordinance to set a temporary moratorium on approving applications for, and the establishment or operation of, detention or custodial detention facilities and custodial processing facilities.",
         "an urgency ordinance for a temporary moratorium on approving applications for detention facilities, custodial detention facilities, or custodial processing facilities. The moratorium would also cover establishing or operating those facilities.")
       .replace("design of the Community Center Pool Replacement Project, and to authorize the City Manager",
@@ -221,6 +229,27 @@ export function polishCivicTopic(text, options) {
       .replace("(mixed-use) and the other is at ", "(mixed-use), and the other is at ")
       .replace("S & H Construction, Inc. for the Plaza del Sol Phase II ReBid Project",
         "S & H Construction, Inc., for the Plaza del Sol Phase II ReBid Project");
+  }
+  if (options?.cityId === "campbell" && typeof copy === "string") {
+    copy = copy.replace(/; the Planning Commission recommends approval\.?$/, ". The Planning Commission recommends approval.")
+      .replace(/a resolution honoring William Seligmann's (\d+ years) of service on retirement, and/,
+        "a resolution honoring retiring City Attorney William Seligmann for $1 of service, plus")
+      .replace(/; also on the agenda are acceptance of Library Renovations \(Measure O\) improvements and an Organized Retail Theft Prevention grant\.?$/,
+        ". The agenda also lists acceptance of the Library Renovations (Measure O) improvements and an Organized Retail Theft Prevention grant.");
+  }
+  if (options?.cityId === "palo-alto" && typeof copy === "string") {
+    copy = copy.replace("Park Boulevard property purchases: Council is asked", "Park Boulevard property purchases: The Council is asked")
+      .replace("authorize the City Manager or designee to sign related documents", "authorize the City Manager or a designee to sign related documents")
+      .replace("on city-owned parking lot Lot T,", "on Lot T, a city-owned parking lot,")
+      .replace("or operation bases for civil immigration enforcement", "or bases of operations for civil immigration enforcement");
+  }
+  if (options?.cityId === "saratoga" && typeof copy === "string") {
+    copy = copy.replace("continue with San Jose Animal Care and Services, or to give notice",
+      "continue with San Jose Animal Care and Services or give notice")
+      .replace(/and either sign with (the County of Santa Clara Consumer and Environmental Protection Agency \([^)]*\)) or another provider\./,
+        "and sign either with $1 or with another provider.")
+      .replace(/12991 Pierce Road, a ([\d.]+)-acre site, to be divided into ([^.]+)\./,
+        "12991 Pierce Road. The proposal would divide the $1-acre site into $2.");
   }
   if (options?.cityId === "saratoga" && copy === "Public hearing on an appeal of the Planning Commission's denial of a 69-unit project at 14076 Quito Road (55 townhome/condominium units plus 14 attached affordable accessory dwelling units on a 3.85-acre site split into 14 lots); staff recommended upholding the appeal and conditionally approving the project") {
     copy = "The agenda listed a public hearing on the appeal of the Planning Commission's denial of a 69-unit project at 14076 Quito Road. The project would split the 3.85-acre site into 14 lots and add 55 townhome or condominium units and 14 attached affordable accessory dwelling units. Staff recommended upholding the appeal and conditionally approving the project.";
@@ -263,7 +292,10 @@ export function polishCivicTopic(text, options) {
     copy = copy.replace(
       "Mayor and Council salaries and employee benefits: the Council is asked to implement the Mayor and Council salaries set by Ordinance No. 128.13 through an amended job classification and salary table, effective December 8, 2026.",
       "Under a resolution on the agenda, the salaries set by Ordinance No. 128.13 for the mayor and City Council would take effect on December 8, 2026. The amended citywide salary table would take effect December 27, 2026.",
-    );
+    ).replace(/Separate travel requests are also listed: Mayor Montano to (.+?), and Mayor Montano, Councilmember Lam, and City Manager Hopkins to /,
+      "The agenda lists a separate travel request for Mayor Montano to attend $1. A second request is for Mayor Montano, Councilmember Lam, and City Manager Hopkins to attend ")
+      .replace(/(a separate five-year agreement with Badger Meter, Inc\. for water meters, parts, software, accessories, and services) running ([^.]+)\.$/,
+        "$1. The Badger Meter agreement would run from $2.");
   }
   // San José agenda item ROGC 26-404 names District 1 and Councilmember Kamei.
   // https://sanjose.legistar.com/LegislationDetail.aspx?GUID=944C7922-21AF-4970-8270-CDE7733FDE83&ID=8321451
