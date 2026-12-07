@@ -11140,7 +11140,7 @@ async function fetchMidpenEvents() {
       let access = detailFailed ? prior : detail;
       if (detail.registrationClosesBy && detail.date !== row.date) access = null;
       const registration = isVolunteer ? midpenVolunteerRegistration(detail, prior) : access?.registration;
-      const { attendanceNote, registrationClosesBy } = access ?? {};
+      const { attendanceNote, registrationClosesBy, sourceAudiences } = access ?? {};
       const descriptionParts = [detail.description];
       if (row.miles) descriptionParts.push(`Approximately ${row.miles} miles.`);
       const description = truncate(
@@ -11178,6 +11178,7 @@ async function fetchMidpenEvents() {
         ...(registration ? { registration } : {}),
         ...(attendanceNote ? { attendanceNote } : {}),
         ...(registrationClosesBy ? { registrationClosesBy } : {}),
+        ...(sourceAudiences ? { sourceAudiences } : {}),
         kidFriendly: /\b(kid|child|family|families|youth|teen|all ages|junior)\b/i.test(
           `${title} ${description}`,
         ),

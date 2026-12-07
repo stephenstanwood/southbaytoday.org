@@ -252,13 +252,14 @@ export function parseMidpenDetail(html) {
   // them as attendance terms rather than turning waiver text into the blurb.
   const requirements = [...String(html || "").matchAll(/<tr\b[^>]*class=["'][^"']*\brequirement\b[^"']*["'][^>]*>([\s\S]*?)<\/tr>/gi)]
     .map((row) => midpenText(row[1].match(/<td\b[^>]*class=["'][^"']*\btext\b[^"']*["'][^>]*>([\s\S]*?)<\/td>/i)?.[1]));
-  const minimumAge = requirements.find((value) => /^\d{1,2} and older$/i.test(value));
+  const ageRequirement = requirements.find((value) => /^\d{1,2} and older$/i.test(value));
+  const minimumAge = Number.parseInt(ageRequirement, 10);
   const deadline = requirements.find((value) => /^Register by [A-Za-z]+ \d{1,2}, \d{4}$/i.test(value));
   const minorTerms = body.match(/(?:^|\n)(All minors under the age of 18[^\n]+)/)?.[1];
   const gate = /not the main lot/i.test(volunteerMeet?.[1] || "")
     ? volunteerMeet?.[2].match(/\bgate\s+([A-Z0-9]+)\b/i)?.[1] : null;
   const attendanceNotes = [
-    minimumAge ? `Ages ${minimumAge}.` : null,
+    ageRequirement ? `Ages ${ageRequirement}.` : null,
     minorTerms,
     deadline ? `${deadline}.` : null,
     guidedDeadline?.attendanceNote,
@@ -313,6 +314,7 @@ export function parseMidpenDetail(html) {
     description: paragraph?.replace(/\s+([.,;!?])/g, "$1") || null,
     meetingPlace,
     attendanceNote: attendanceNotes.length ? attendanceNotes.join(" ") : null,
+    ...(minimumAge >= 18 ? { sourceAudiences: [`Adults, ages ${minimumAge}+`] } : {}),
     registrationClosesBy: guidedDeadline?.registrationClosesBy ?? null,
     startTime: rangeMatch ? midpenClockTime(rangeMatch[1]) : null,
     endTime: rangeMatch ? midpenClockTime(rangeMatch[2]) : null,
@@ -338,11 +340,15 @@ export function midpenDetailConfirmsEvent(html, event, today) {
 export function recheckMidpenEvent(html, event, today) {
   if (!midpenDetailConfirmsEvent(html, event, today)) return null;
   const detail = parseMidpenDetail(html);
-  const registration = midpenVolunteerUrl(event)
+  const isVolunteer = Boolean(midpenVolunteerUrl(event));
+  const registration = isVolunteer
     ? midpenVolunteerRegistration(detail, event) : detail.registration;
+  const { sourceAudiences: previousAudiences, ...eventFields } = event;
+  const sourceAudiences = isVolunteer ? detail.sourceAudiences : previousAudiences;
   return {
-    ...event,
+    ...eventFields,
     ...(registration || event.registrationClosesBy ? { registration } : {}),
+    ...(sourceAudiences ? { sourceAudiences } : {}),
     ...(detail.endTime ? { endTime: detail.endTime } : {}),
     ...(detail.meetingPlace ? { address: midpenTrailhead(detail.meetingPlace) } : {}),
     ...(detail.attendanceNote || event.registrationClosesBy ? { attendanceNote: detail.attendanceNote } : {}),

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { audienceLabelsInviteKids, classifyAudienceAge } from "../../src/lib/south-bay/audienceAge.mjs";
 import { isRegistrationClosedForDay } from "../../src/lib/south-bay/eventFilters.mjs";
 import { isEventPublishable } from "../../src/lib/south-bay/eventOccurrence.mjs";
 
@@ -49,6 +50,35 @@ test("volunteer age is source-specific, and prose alone does not establish a req
   assert.equal(parseMidpenDetail(prose).attendanceNote, null);
   assert.equal(parseMidpenDetail(prose).meetingPlace, null);
   assert.equal(parseMidpenDetail(DETAIL).attendanceNote, null);
+});
+
+test("the published volunteer age floor classifies fresh and recovered 18+ events as adult-only", () => {
+  const event = {
+    title: "Bear Creek Redwoods Preserve - Fence Maintenance: Stables Area",
+    source: "Midpen Open Space",
+    url: "https://www.openspace.org/events/volunteer-projects/bear-creek-redwoods-preserve-fence-maintenance-stables-area",
+    date: "2027-01-23",
+    time: "9:30 AM",
+  };
+  const html = `
+    <h1 class="panel-title">${event.title}</h1>
+    <section class="address-time">
+      <table><tr><td class="text">Happens On Jan 23, 2027</td></tr></table>
+      <p>9:30 a.m. - 2:00 p.m.</p>
+    </section>
+    <table><tr class="requirement"><td class="text">18 and older</td></tr></table>`;
+
+  const fresh = { ...event, ...parseMidpenDetail(html) };
+  const recovered = recheckMidpenEvent(html, event, "2027-01-22");
+  for (const listing of [fresh, recovered]) {
+    assert.deepEqual(listing.sourceAudiences, ["Adults, ages 18+"]);
+    assert.equal(classifyAudienceAge(listing), "adult");
+    assert.equal(audienceLabelsInviteKids(listing.sourceAudiences), false);
+  }
+
+  const relaxed = recheckMidpenEvent(html.replace("18 and older", "14 and older"), recovered, "2027-01-22");
+  assert.equal(relaxed.attendanceNote, "Ages 14 and older.");
+  assert.equal(classifyAudienceAge(relaxed), "all");
 });
 
 test("volunteer capacity uses the live count, never the conditional waitlist instructions", () => {
