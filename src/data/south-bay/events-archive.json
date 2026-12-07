@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-07T17:01:46.732Z",
-  "eventCount": 4589,
+  "updatedAt": "2026-12-07T19:09:33.867Z",
+  "eventCount": 4592,
   "events": [
     {
       "id": "15fb1b8194a0",
@@ -108816,6 +108816,80 @@
       "blurb": "See Slow Joy, aWannabe, and Casino Youth play a live show at The Ritz in San Jose.",
       "image": "https://i.ticketweb.com/i/00/13/10/67/44_Edp.jpg?v=3",
       "firstSeenAt": "2026-10-21T18:37:09.219Z"
+    },
+    {
+      "id": "sccl-699dd40c1c129a205bccfe1d",
+      "title": "Monday Morning Meditation & Mindfulness",
+      "date": "2026-12-07",
+      "displayDate": "Mon, Dec 7",
+      "time": "10:30 AM",
+      "endTime": "11:00 AM",
+      "venue": "Los Altos Library",
+      "address": "",
+      "city": "los-altos",
+      "category": "community",
+      "cost": "free",
+      "description": "Join us for a series of mindfulness and meditation classes. Meditate with instructor Manisha for 20 minutes, then ask questions for 10 minutes.",
+      "sourceAudiences": [
+        "Adults",
+        "Older Adults",
+        "Teens"
+      ],
+      "url": "https://sccl.bibliocommons.com/events/699dd40c1c129a205bccfe1d",
+      "source": "Santa Clara County Library",
+      "kidFriendly": false,
+      "audienceAge": "all",
+      "blurb": "Practice 20 minutes of meditation with instructor Manisha, then spend 10 minutes asking questions in this Monday morning class.",
+      "photoRef": "places/ChIJIz10w-6wj4ARxi32a6iumfw/photos/AV-0GLedlohQ0U2KiuoOEuaw2cUQLZfGqDO02vxler9pjeQwhyBIv7imURP9y47FqL9wlRVHt5rLQitC13IWgKLN0x60Xd8qOcFGwaXddeb4oJDN98y5kPb5lrOkoa4_h5TYRKPf6SL5Iu4X8ltmq11ze89XQPU61GI0U_LJQo_lyVR4w5cd-TJzsY50REsGHYlCkPZt7fIKclcsKbugxaJKGf60v6K44buigMJ89cTmk-e-OpVToNP4Wmnfbol_I9jQ7ZioKM055G0WyucTuUonmTkpo_1O14G8G42qStUC3LWyCD-uGnjG5QVyoP87LfIzqAsZLY2XwQYw53lRt89nuox7rvAeQwSL36VLTWhykzApm0etJShjW1XwojaBF-xlgw2b1U_7-EgIZ6Qx496gJ28NK-sj4Hg",
+      "firstSeenAt": "2026-11-16T02:46:45.510Z"
+    },
+    {
+      "id": "sjpl-6aa1bad556fe62004a2f2bbe",
+      "title": "Music and Movement",
+      "date": "2026-12-07",
+      "displayDate": "Mon, Dec 7",
+      "time": "11:00 AM",
+      "endTime": "12:00 PM",
+      "venue": "Mt. Pleasant Library",
+      "address": "3411 Rocky Mountain Dr San Jose",
+      "city": "san-jose",
+      "category": "family",
+      "cost": "free",
+      "description": "Children of all ages, along with their families or caregivers, can build early literacy skills through songs, rhymes, fingerplays, and movement. Free. This program is developed to align with the Early Education Quality Standards.",
+      "sourceAudiences": [
+        "Young Children, ages 0-5"
+      ],
+      "url": "https://sjpl.bibliocommons.com/events/6aa1bad556fe62004a2f2bbe",
+      "source": "San Jose Public Library",
+      "kidFriendly": true,
+      "audienceAge": "kids",
+      "blurb": "Sing songs, trade rhymes, and move along with early literacy activities built for families with kids of mixed ages.",
+      "image": "https://images.unsplash.com/photo-1671202201112-a98948cc879d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
+      "firstSeenAt": "2026-12-03T19:59:05.746Z"
+    },
+    {
+      "id": "stanford-54552139730140-2026-12-07",
+      "title": "Coffee, Donuts, & Doughboys",
+      "date": "2026-12-07",
+      "displayDate": "Mon, Dec 7",
+      "time": "8:30 AM",
+      "endTime": "10:00 AM",
+      "ongoing": false,
+      "venue": "Hoover Tower",
+      "address": "550 Jane Stanford Way, Stanford, CA 94305",
+      "city": "palo-alto",
+      "category": "education",
+      "cost": "free",
+      "description": "Hoover Institution archivists share photographs of World War I soldiers and the librarians who brought them reading materials. Coffee and donuts are available while supplies last.",
+      "url": "https://events.stanford.edu/event/coffee-donuts-doughboys-at-hoover-tower",
+      "source": "Stanford Events",
+      "kidFriendly": false,
+      "registration": "none",
+      "blurb": "See World War I photographs and meet Hoover archivists. Coffee and donuts are available while supplies last.",
+      "attendanceNote": "Drop-ins welcome in the Hoover Tower Rotunda.",
+      "audienceAge": "all",
+      "image": "https://localist-images.azureedge.net/photos/54552147317527/huge/ffcce92b8d475335d9b52f89021aec1878f3f066.jpg",
+      "firstSeenAt": "2026-12-05T18:40:38.127Z"
     }
   ]
 }

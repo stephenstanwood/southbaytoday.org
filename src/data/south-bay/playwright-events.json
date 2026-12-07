@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-07T16:04:00.550Z",
+    "generatedAt": "2026-12-07T19:04:06.717Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
     "eventCount": 187,
@@ -10,6 +10,7 @@
       "Linden Tree Books (1)",
       "History San Jose (1)",
       "Montalvo Arts Center (5)",
+      "City Lights Theater (5)",
       "ICA San José (3)",
       "Children's Discovery Museum (8)",
       "Guadalupe River Park Conservancy (12)",
@@ -21,7 +22,6 @@
       "SAP Center (12)",
       "The Tech Interactive (13)",
       "Books Inc (12)",
-      "City Lights Theater (5)",
       "Peninsula Open Space Trust (1)"
     ],
     "sourceHealth": [
@@ -117,16 +117,13 @@
       {
         "id": "city-lights-theater",
         "label": "City Lights Theater",
-        "status": "error",
+        "status": "ok",
         "count": 5,
-        "liveCount": 0,
-        "error": "page.goto: Timeout 20000ms exceeded.\nCall log:\n  - navigating to \"https://cltc.org/\", waiting until \"networkidle\"\n",
+        "liveCount": 5,
+        "error": null,
         "sources": [
           "City Lights Theater"
-        ],
-        "retainedCount": 5,
-        "carriedForward": true,
-        "carryForwardReason": "scraper errored; retained previous run's events"
+        ]
       },
       {
         "id": "ica-san-jose",
@@ -493,6 +490,91 @@
       "description": "",
       "url": "https://montalvoarts.org/experience/carriage-house-concerts/legends/",
       "source": "Montalvo Arts Center",
+      "kidFriendly": false
+    },
+    {
+      "id": "7b4b9e03681f",
+      "title": "The 1940s Radio Hour",
+      "date": "2026-12-20",
+      "displayDate": "Sun, Dec 20",
+      "time": null,
+      "endTime": null,
+      "venue": "City Lights Theater Company",
+      "address": "529 S Second St, San Jose, CA 95112",
+      "city": "san-jose",
+      "category": "arts",
+      "cost": "paid",
+      "description": "",
+      "url": "https://cltc.org/event/radio-hour/",
+      "source": "City Lights Theater",
+      "kidFriendly": false
+    },
+    {
+      "id": "cc29148cd947",
+      "title": "Based on a Totally True Story",
+      "date": "2027-02-14",
+      "displayDate": "Sun, Feb 14",
+      "time": null,
+      "endTime": null,
+      "venue": "City Lights Theater Company",
+      "address": "529 S Second St, San Jose, CA 95112",
+      "city": "san-jose",
+      "category": "arts",
+      "cost": "paid",
+      "description": "",
+      "url": "https://cltc.org/event/true-story/",
+      "source": "City Lights Theater",
+      "kidFriendly": false
+    },
+    {
+      "id": "193c9b4a1345",
+      "title": "Arsenic and Old Lace",
+      "date": "2027-04-11",
+      "displayDate": "Sun, Apr 11",
+      "time": null,
+      "endTime": null,
+      "venue": "City Lights Theater Company",
+      "address": "529 S Second St, San Jose, CA 95112",
+      "city": "san-jose",
+      "category": "arts",
+      "cost": "paid",
+      "description": "",
+      "url": "https://cltc.org/event/arsenic/",
+      "source": "City Lights Theater",
+      "kidFriendly": false
+    },
+    {
+      "id": "5b4b7b1f885c",
+      "title": "Dream Hou$e",
+      "date": "2027-06-06",
+      "displayDate": "Sun, Jun 6",
+      "time": null,
+      "endTime": null,
+      "venue": "City Lights Theater Company",
+      "address": "529 S Second St, San Jose, CA 95112",
+      "city": "san-jose",
+      "category": "arts",
+      "cost": "paid",
+      "description": "",
+      "url": "https://cltc.org/event/dream-house/",
+      "source": "City Lights Theater",
+      "kidFriendly": false
+    },
+    {
+      "id": "9bc57a33ff7d",
+      "title": "Company",
+      "date": "2027-08-22",
+      "displayDate": "Sun, Aug 22",
+      "time": null,
+      "endTime": null,
+      "venue": "City Lights Theater Company",
+      "address": "529 S Second St, San Jose, CA 95112",
+      "city": "san-jose",
+      "category": "arts",
+      "cost": "paid",
+      "description": "",
+      "url": "https://cltc.org/event/company/",
+      "source": "City Lights Theater",
       "kidFriendly": false
     },
     {
@@ -993,7 +1075,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-08",
-        "checkedAt": "2026-12-07T16:02:52.342Z"
+        "checkedAt": "2026-12-07T19:02:58.481Z"
       }
     },
     {
@@ -1016,7 +1098,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-15",
-        "checkedAt": "2026-12-07T16:02:52.343Z"
+        "checkedAt": "2026-12-07T19:02:58.481Z"
       }
     },
     {
@@ -1039,7 +1121,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-08",
-        "checkedAt": "2026-12-07T16:02:52.343Z"
+        "checkedAt": "2026-12-07T19:02:58.482Z"
       }
     },
     {
@@ -1062,7 +1144,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-07T16:02:52.345Z"
+        "checkedAt": "2026-12-07T19:02:58.484Z"
       }
     },
     {
@@ -1085,7 +1167,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-07T16:02:52.345Z"
+        "checkedAt": "2026-12-07T19:02:58.484Z"
       }
     },
     {
@@ -1108,7 +1190,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-13",
-        "checkedAt": "2026-12-07T16:02:52.345Z"
+        "checkedAt": "2026-12-07T19:02:58.484Z"
       }
     },
     {
@@ -1131,7 +1213,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-14",
-        "checkedAt": "2026-12-07T16:02:52.345Z"
+        "checkedAt": "2026-12-07T19:02:58.485Z"
       }
     },
     {
@@ -2933,7 +3015,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-26",
         "date": "2026-12-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-07T16:03:12.609Z"
+        "checkedAt": "2026-12-07T19:03:22.621Z"
       }
     },
     {
@@ -2957,7 +3039,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-1",
         "date": "2026-12-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-07T16:03:12.609Z"
+        "checkedAt": "2026-12-07T19:03:22.621Z"
       }
     },
     {
@@ -2981,7 +3063,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-27",
         "date": "2026-12-11",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-07T16:03:12.609Z"
+        "checkedAt": "2026-12-07T19:03:22.621Z"
       }
     },
     {
@@ -3005,7 +3087,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-28",
         "date": "2026-12-14",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-07T16:03:12.611Z"
+        "checkedAt": "2026-12-07T19:03:22.623Z"
       }
     },
     {
@@ -3029,7 +3111,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/wang-leehom",
         "date": "2026-12-19",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-07T16:03:12.611Z"
+        "checkedAt": "2026-12-07T19:03:22.623Z"
       }
     },
     {
@@ -3053,7 +3135,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-29",
         "date": "2026-12-26",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-07T16:03:12.611Z"
+        "checkedAt": "2026-12-07T19:03:22.623Z"
       }
     },
     {
@@ -3077,7 +3159,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
         "date": "2026-12-27",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-07T16:03:12.611Z"
+        "checkedAt": "2026-12-07T19:03:22.623Z"
       }
     },
     {
@@ -3101,7 +3183,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-07T16:03:12.611Z"
+        "checkedAt": "2026-12-07T19:03:22.623Z"
       }
     },
     {
@@ -3125,7 +3207,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-07T16:03:12.611Z"
+        "checkedAt": "2026-12-07T19:03:22.623Z"
       }
     },
     {
@@ -3149,7 +3231,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-07T16:03:12.611Z"
+        "checkedAt": "2026-12-07T19:03:22.623Z"
       }
     },
     {
@@ -3173,7 +3255,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-32",
         "date": "2027-01-04",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-07T16:03:12.611Z"
+        "checkedAt": "2026-12-07T19:03:22.623Z"
       }
     },
     {
@@ -3197,7 +3279,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-33",
         "date": "2027-01-06",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-07T16:03:12.611Z"
+        "checkedAt": "2026-12-07T19:03:22.623Z"
       }
     },
     {
@@ -3713,91 +3795,6 @@
       "description": "",
       "url": "https://www.booksinc.com/pages/events",
       "source": "Books Inc",
-      "kidFriendly": false
-    },
-    {
-      "id": "7b4b9e03681f",
-      "title": "The 1940s Radio Hour",
-      "date": "2026-12-20",
-      "displayDate": "Sun, Dec 20",
-      "time": null,
-      "endTime": null,
-      "venue": "City Lights Theater Company",
-      "address": "529 S Second St, San Jose, CA 95112",
-      "city": "san-jose",
-      "category": "arts",
-      "cost": "paid",
-      "description": "",
-      "url": "https://cltc.org/event/radio-hour/",
-      "source": "City Lights Theater",
-      "kidFriendly": false
-    },
-    {
-      "id": "cc29148cd947",
-      "title": "Based on a Totally True Story",
-      "date": "2027-02-14",
-      "displayDate": "Sun, Feb 14",
-      "time": null,
-      "endTime": null,
-      "venue": "City Lights Theater Company",
-      "address": "529 S Second St, San Jose, CA 95112",
-      "city": "san-jose",
-      "category": "arts",
-      "cost": "paid",
-      "description": "",
-      "url": "https://cltc.org/event/true-story/",
-      "source": "City Lights Theater",
-      "kidFriendly": false
-    },
-    {
-      "id": "193c9b4a1345",
-      "title": "Arsenic and Old Lace",
-      "date": "2027-04-11",
-      "displayDate": "Sun, Apr 11",
-      "time": null,
-      "endTime": null,
-      "venue": "City Lights Theater Company",
-      "address": "529 S Second St, San Jose, CA 95112",
-      "city": "san-jose",
-      "category": "arts",
-      "cost": "paid",
-      "description": "",
-      "url": "https://cltc.org/event/arsenic/",
-      "source": "City Lights Theater",
-      "kidFriendly": false
-    },
-    {
-      "id": "5b4b7b1f885c",
-      "title": "Dream Hou$e",
-      "date": "2027-06-06",
-      "displayDate": "Sun, Jun 6",
-      "time": null,
-      "endTime": null,
-      "venue": "City Lights Theater Company",
-      "address": "529 S Second St, San Jose, CA 95112",
-      "city": "san-jose",
-      "category": "arts",
-      "cost": "paid",
-      "description": "",
-      "url": "https://cltc.org/event/dream-house/",
-      "source": "City Lights Theater",
-      "kidFriendly": false
-    },
-    {
-      "id": "9bc57a33ff7d",
-      "title": "Company",
-      "date": "2027-08-22",
-      "displayDate": "Sun, Aug 22",
-      "time": null,
-      "endTime": null,
-      "venue": "City Lights Theater Company",
-      "address": "529 S Second St, San Jose, CA 95112",
-      "city": "san-jose",
-      "category": "arts",
-      "cost": "paid",
-      "description": "",
-      "url": "https://cltc.org/event/company/",
-      "source": "City Lights Theater",
       "kidFriendly": false
     },
     {
