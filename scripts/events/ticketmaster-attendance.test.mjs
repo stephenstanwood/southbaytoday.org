@@ -16,6 +16,35 @@ const source = {
   pleaseNote: "This event is 21 and over. • ALL SALES ARE FINAL, unless the event is canceled. • Mandatory two-item minimum purchase per person in the showroom. • No photography during the show.",
 };
 
+test("conditional NFC Championship tickets require confirmation for the game and museum", () => {
+  const listings = [
+    {
+      id: "G5vYZ_4CWvd9X",
+      name: "San Francisco 49ers v TBD — NFC Championship Game",
+      pleaseNote: "If the NFC Championship playoff game is not played at Levi's Stadium, your payment will be refunded in full.",
+    },
+    {
+      id: "G5vYZ_9-BxgKQ",
+      name: "49ers Museum - NFC Championship Game",
+      pleaseNote: "If the event does not take place, your payment will be refunded in full.",
+    },
+  ].map(listing => ({
+    ...listing,
+    dates: { start: { localDate: "2027-01-31", localTime: "12:00:00" }, status: { code: "onsale" } },
+    _embedded: { venues: [{ name: "Levi's® Stadium", city: { name: "Santa Clara" } }] },
+  }));
+
+  for (const listing of listings) {
+    const verified = applyVerifiedEventFacts(mapTicketmasterEvent(listing));
+    assert.match(verified.title, /\(if necessary\)$/);
+    assert.equal(verified.attendanceStatus, "needs-confirmation");
+    assert.match(verified.attendanceNote, /before going/);
+    assert.deepEqual(applyVerifiedEventFacts(verified), verified);
+  }
+  const confirmedGame = { ...listings[0], name: "San Francisco 49ers vs. Seattle Seahawks — NFC Championship Game" };
+  assert.equal(applyVerifiedEventFacts(mapTicketmasterEvent(confirmedGame)).attendanceStatus, undefined);
+});
+
 test("the Improv's murder mystery keeps its category and exact ticket minimum", () => {
   const title = "The Answer is Murder 2: Trivia Night Meets Murder Mystery";
   const show = {

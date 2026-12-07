@@ -1,6 +1,6 @@
 {
   "generatedAt": "2026-12-07T19:09:33.786Z",
-  "eventCount": 1624,
+  "eventCount": 1627,
   "sources": [
     "Stanford Events",
     "SJSU Events",
@@ -31110,6 +31110,38 @@
       "firstSeenAt": "2026-12-05T05:44:43.337Z"
     },
     {
+      "id": "tm-rZ7HnEZ1AfooJ7",
+      "title": "Daft Punk Night",
+      "date": "2027-02-26",
+      "displayDate": "Fri, Feb 26",
+      "time": "9:00 PM",
+      "endTime": null,
+      "venue": "The Ritz",
+      "address": "400 S 1st St",
+      "city": "san-jose",
+      "category": "music",
+      "cost": "low",
+      "costNote": "From $15.96",
+      "attendanceNote": "Ages 21+. Valid ID required.",
+      "sourceAudiences": [
+        "Adults, ages 21+"
+      ],
+      "description": "You must be 21 or older and show valid ID that proves your age to get in.",
+      "url": "https://www.ticketweb.com/event/daft-punk-night-the-ritz-tickets/14451984",
+      "source": "Ticketmaster",
+      "kidFriendly": false,
+      "audienceAge": "adult",
+      "blurb": "Dance at this Daft Punk-themed event. Guests must be 21 or older and show valid ID at the door.",
+      "image": "https://i.ticketweb.com/i/00/13/15/84/44_Edp.jpg?v=3",
+      "firstSeenAt": "2026-12-07T06:44:34.517Z",
+      "occurrenceEvidence": {
+        "kind": "first-party-occurrence-page",
+        "sourceUrl": "https://www.ticketweb.com/event/daft-punk-night-the-ritz-tickets/14451984",
+        "date": "2027-02-26",
+        "time": "9:00 PM"
+      }
+    },
+    {
       "id": "sanjosetheaters-5fc7fb3eb14c1d88",
       "title": "Valerie: A Tribute to Amy Winehouse",
       "date": "2027-01-23",
@@ -33739,7 +33771,7 @@
     },
     {
       "id": "tm-G5vYZ_4CWvd9X",
-      "title": "San Francisco 49ers vs. TBD — NFC Championship Game",
+      "title": "San Francisco 49ers — NFC Championship Game (if necessary)",
       "date": "2027-01-31",
       "displayDate": "Sun, Jan 31",
       "time": "12:00 PM",
@@ -33756,7 +33788,9 @@
       "audienceAge": "all",
       "blurb": "The 49ers could host the NFC Championship Game at Levi's Stadium. Ticket buyers receive a full refund if the game isn't played there.",
       "image": "https://images.unsplash.com/photo-1730657882933-688f3e843a52?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw1fHxhbWVyaWNhbiUyMGZvb3RiYWxsJTIwYmFsbHxlbnwxfHx8fDE3OTYzMTgyODB8MA&ixlib=rb-4.1.0&q=80&w=400",
-      "firstSeenAt": "2026-12-07T19:09:33.766Z"
+      "firstSeenAt": "2026-12-07T19:09:33.766Z",
+      "attendanceStatus": "needs-confirmation",
+      "attendanceNote": "Levi's Stadium will host this game only if the 49ers earn home field for the NFC Championship. Check the team's playoff schedule before going."
     },
     {
       "id": "tm-G5vYZ_Crhp_Vj",
@@ -36054,7 +36088,7 @@
     },
     {
       "id": "tm-G5vYZ_9-BxgKQ",
-      "title": "49ers Museum — NFC Championship Game",
+      "title": "49ers Museum — NFC Championship Game (if necessary)",
       "date": "2027-01-31",
       "displayDate": "Sun, Jan 31",
       "time": "9:00 AM",
@@ -36069,9 +36103,11 @@
       "source": "Ticketmaster",
       "kidFriendly": false,
       "audienceAge": "all",
-      "blurb": "Tour the 49ers Museum on NFC Championship Game day, with a full refund if the event does not take place.",
+      "blurb": "The museum has a ticketed opening planned for the possible home playoff game. Ticketmaster will refund tickets if the event doesn't take place.",
       "image": "https://images.unsplash.com/photo-1719518701287-72bb9b3366ee?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw0fHxhbWVyaWNhbiUyMGZvb3RiYWxsJTIwYmFsbHxlbnwxfHx8fDE3OTYzMTgyODB8MA&ixlib=rb-4.1.0&q=80&w=400",
-      "firstSeenAt": "2026-12-07T19:09:33.766Z"
+      "firstSeenAt": "2026-12-07T19:09:33.766Z",
+      "attendanceStatus": "needs-confirmation",
+      "attendanceNote": "This museum opening is tied to a possible NFC Championship Game at Levi's Stadium. Check with the venue before going."
     },
     {
       "id": "sanjosetheaters-1f89e4ed00a61238",
@@ -36121,6 +36157,33 @@
       "blurb": "Watch Disney characters skate through the Jump In! ice show, a family outing for fans of all ages.",
       "photoRef": "places/ChIJq56TmaDMj4ARJJCpWy9v-i0/photos/AV-0GLdiX-h1OOT1tzF2zPo4cj_GX319mZKWz3PytVPEcuOGmzcmfZTb-6MfHg_8VRhSlMWfd_SBQVveDvbVqgw_I82vO28zy59QaEO5lmkTArMoxPqlk8WYcrt9GwCdEQxp6cWCH2y-Mq8JUsE5i39pTI9vcRBbJAm5E5ZO3LlEI7Ntpw2RF6zwRygLjZU1OufkiKJfSFz_xrCFychqAEXTZZufBNHf8rZIgojhb4YMMF1YA3RWsEVvq1NfuX50BKSmrInlLk21ecyGcw8C63JAyGQSpn6OqdN_UqirU8UeM3ZZ8kbBKifagfzX26EbvG4e_XJ0kUtMLwXqE5Mh23UfjPouTqD8c4cKBL_PFON6PYO-Ow-ZLZKGQyB0yte6bgsAQDXsWTVz_TA8JowMQi0HkLYkEiLr0z4",
       "firstSeenAt": "2026-12-07T02:37:08.708Z"
+    },
+    {
+      "id": "tm-G5vYZ_fQRtFhM",
+      "title": "Disney on Ice presents Jump In!",
+      "date": "2027-02-26",
+      "displayDate": "Fri, Feb 26",
+      "time": "7:00 PM",
+      "endTime": null,
+      "venue": "SAP Center at San Jose",
+      "address": "525 W Santa Clara",
+      "city": "san-jose",
+      "category": "arts",
+      "cost": "paid",
+      "description": "There's nothing more special than sharing Disney magic with loved ones.",
+      "url": "https://www.ticketmaster.com/disney-on-ice-presents-jump-in-san-jose-california-02-26-2027/event/1C006546AFA486F7",
+      "source": "Ticketmaster",
+      "kidFriendly": true,
+      "audienceAge": "all",
+      "blurb": "Watch Disney characters skate through the Jump In! ice show, a family outing for fans of all ages.",
+      "photoRef": "places/ChIJq56TmaDMj4ARJJCpWy9v-i0/photos/AV-0GLdiX-h1OOT1tzF2zPo4cj_GX319mZKWz3PytVPEcuOGmzcmfZTb-6MfHg_8VRhSlMWfd_SBQVveDvbVqgw_I82vO28zy59QaEO5lmkTArMoxPqlk8WYcrt9GwCdEQxp6cWCH2y-Mq8JUsE5i39pTI9vcRBbJAm5E5ZO3LlEI7Ntpw2RF6zwRygLjZU1OufkiKJfSFz_xrCFychqAEXTZZufBNHf8rZIgojhb4YMMF1YA3RWsEVvq1NfuX50BKSmrInlLk21ecyGcw8C63JAyGQSpn6OqdN_UqirU8UeM3ZZ8kbBKifagfzX26EbvG4e_XJ0kUtMLwXqE5Mh23UfjPouTqD8c4cKBL_PFON6PYO-Ow-ZLZKGQyB0yte6bgsAQDXsWTVz_TA8JowMQi0HkLYkEiLr0z4",
+      "firstSeenAt": "2026-12-07T05:45:24.049Z",
+      "occurrenceEvidence": {
+        "kind": "first-party-occurrence-page",
+        "sourceUrl": "https://www.ticketmaster.com/disney-on-ice-presents-jump-in-san-jose-california-02-26-2027/event/1C006546AFA486F7",
+        "date": "2027-02-26",
+        "time": "7:00 PM"
+      }
     },
     {
       "id": "sanjosetheaters-7cb840078758fc97",
@@ -41219,6 +41282,37 @@
       "blurb": "Catch comedian Brad Williams doing a live stand-up set at the San Jose Improv.",
       "image": "https://i.ticketweb.com/i/00/13/53/53/93_Edp.jpg?v=6",
       "firstSeenAt": "2026-12-07T02:37:08.708Z"
+    },
+    {
+      "id": "tm-rZ7HnEZ1Af0yJd",
+      "title": "Brad Williams",
+      "date": "2027-02-26",
+      "displayDate": "Fri, Feb 26",
+      "time": "7:00 PM",
+      "endTime": null,
+      "venue": "San Jose Improv",
+      "address": "62 S Second St",
+      "city": "san-jose",
+      "category": "arts",
+      "cost": "paid",
+      "attendanceNote": "Ages 21+. Valid ID required. Two-item minimum purchase per person.",
+      "sourceAudiences": [
+        "Adults, ages 21+"
+      ],
+      "description": "",
+      "url": "https://www.ticketweb.com/event/brad-williams-san-jose-improv-tickets/14939983",
+      "source": "Ticketmaster",
+      "kidFriendly": false,
+      "audienceAge": "adult",
+      "blurb": "Catch comedian Brad Williams doing a live stand-up set at the San Jose Improv.",
+      "image": "https://i.ticketweb.com/i/00/13/53/53/93_Edp.jpg?v=6",
+      "firstSeenAt": "2026-12-07T02:37:08.708Z",
+      "occurrenceEvidence": {
+        "kind": "first-party-occurrence-page",
+        "sourceUrl": "https://www.ticketweb.com/event/brad-williams-san-jose-improv-tickets/14939983",
+        "date": "2027-02-26",
+        "time": "7:00 PM"
+      }
     },
     {
       "id": "sanjosetheaters-63685d38d2129eb2",

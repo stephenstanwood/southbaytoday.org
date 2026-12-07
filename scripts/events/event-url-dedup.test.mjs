@@ -324,6 +324,32 @@ test("the Ticketmaster cap keeps both separately ticketed Bodyguard shows", () =
   assert.deepEqual(capUpcomingEventSources([...earlier, changed]), earlier);
 });
 
+test("the Ticketmaster cap keeps the three verified February 26 shows", () => {
+  const earlier = Array.from({ length: 200 }, (_, index) => ({
+    source: "Ticketmaster", date: "2027-02-25", time: "7:30 PM", venue: `Venue ${index}`,
+  }));
+  const shows = [
+    {
+      title: "Disney on Ice presents Jump In!", venue: "SAP Center at San Jose", time: "7:00 PM",
+      url: "https://www.ticketmaster.com/disney-on-ice-presents-jump-in-san-jose-california-02-26-2027/event/1C006546AFA486F7",
+    },
+    {
+      title: "Brad Williams", venue: "San Jose Improv", time: "7:00 PM",
+      url: "https://www.ticketweb.com/event/brad-williams-san-jose-improv-tickets/14939983",
+    },
+    {
+      title: "Daft Punk Night", venue: "The Ritz", time: "9:00 PM",
+      url: "https://www.ticketweb.com/event/daft-punk-night-the-ritz-tickets/14451984",
+    },
+  ].map(show => ({ ...show, source: "Ticketmaster", date: "2027-02-26", city: "san-jose" }));
+
+  assert.deepEqual(capUpcomingEventSources([...earlier, ...shows]), earlier);
+  const verified = shows.map(applyVerifiedEventFacts);
+  const revisedShow = applyVerifiedEventFacts({ ...shows[2], time: "10:00 PM" });
+  assert.equal(revisedShow.occurrenceEvidence, undefined);
+  assert.deepEqual(capUpcomingEventSources([...earlier, ...verified, revisedShow]), [...earlier, ...verified]);
+});
+
 test("Stanford ticket promotions cannot supply a start time for an individual game", () => {
   const event = { date: "2027-02-19", time: null, url: "https://tickets.gostanford.com/p/cardinal-friday" };
   assert.equal(isEventTimeBackfillCandidate(event), false);

@@ -1696,6 +1696,30 @@ const CORRECTIONS = [
       };
     },
   },
+  // Ticketmaster is taking conditional bookings for a possible home playoff
+  // game. Use the current placeholder title or refund notice as evidence.
+  {
+    date: "2027-01-31",
+    matches: event => event.id === "tm-G5vYZ_4CWvd9X" && event.venue === "Levi's Stadium"
+      && /\bTBD\b/i.test(event.title || ""),
+    facts: {
+      title: "San Francisco 49ers — NFC Championship Game (if necessary)",
+      attendanceStatus: "needs-confirmation",
+      blurb: "The 49ers could host the NFC Championship Game at Levi's Stadium. Ticket buyers receive a full refund if the game isn't played there.",
+    },
+    appendAttendanceNote: "Levi's Stadium will host this game only if the 49ers earn home field for the NFC Championship. Check the team's playoff schedule before going.",
+  },
+  {
+    date: "2027-01-31",
+    matches: event => event.id === "tm-G5vYZ_9-BxgKQ" && event.venue === "Levi's Stadium"
+      && /\bIf the event does not take place, your payment will be refunded in full\b/i.test(event.description || ""),
+    facts: {
+      title: "49ers Museum — NFC Championship Game (if necessary)",
+      attendanceStatus: "needs-confirmation",
+      blurb: "The museum has a ticketed opening planned for the possible home playoff game. Ticketmaster will refund tickets if the event doesn't take place.",
+    },
+    appendAttendanceNote: "This museum opening is tied to a possible NFC Championship Game at Levi's Stadium. Check with the venue before going.",
+  },
   {
     date: "2026-12-12",
     matches: event => event.url === "https://www.sanjose.org/theaters/events/virtual-riot-blanke-far-home"
@@ -4701,6 +4725,23 @@ const CORRECTIONS = [
       date: "2027-02-06", time: "7:00 PM", venue: "San Jose Improv",
       url: "https://www.ticketweb.com/event/danny-gonzalez-friends-san-jose-improv-tickets/14294064",
       appendAttendanceNote: "Waitlist only when checked November 27. See San Jose Improv for current availability.",
+    },
+    // Ticketmaster Discovery confirms all three showtimes. The venue and
+    // promoter listings also confirm the February 26 dates.
+    // https://www.sapcenter.com/events/detail/disney-on-ice-presents-jump-in
+    // https://improv.com/sanjose/comic/brad%2Bwilliams/
+    // https://ra.co/events/2587873
+    {
+      date: "2027-02-26", time: "7:00 PM", venue: "SAP Center at San Jose",
+      url: "https://www.ticketmaster.com/disney-on-ice-presents-jump-in-san-jose-california-02-26-2027/event/1C006546AFA486F7",
+    },
+    {
+      date: "2027-02-26", time: "7:00 PM", venue: "San Jose Improv",
+      url: "https://www.ticketweb.com/event/brad-williams-san-jose-improv-tickets/14939983",
+    },
+    {
+      date: "2027-02-26", time: "9:00 PM", venue: "The Ritz",
+      url: "https://www.ticketweb.com/event/daft-punk-night-the-ritz-tickets/14451984",
     },
     ...[
       ["02", "7:30 PM", "1C00651FC9A068FC"],
