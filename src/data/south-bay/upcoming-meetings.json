@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T05:39:32.874Z",
+  "generatedAt": "2026-12-07T11:30:12.519Z",
   "meetings": {
     "palo-alto": {
       "date": "2026-12-07",
@@ -89,7 +89,7 @@
         "status": "confirmed",
         "provider": "civicclerk",
         "observedDate": "2026-12-08",
-        "sourceUrl": "https://milpitasca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-06T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
+        "sourceUrl": "https://milpitasca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-07T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
       }
     },
     "los-altos": {
@@ -127,7 +127,7 @@
         "status": "confirmed",
         "provider": "civicclerk",
         "observedDate": "2026-12-08",
-        "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-06T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
+        "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-07T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
       }
     },
     "los-gatos": {
@@ -145,33 +145,113 @@
         "observedDate": "2026-12-08",
         "sourceUrl": "https://www.losgatosca.gov/m/newsflash/home/detail/3046"
       }
+    },
+    "san-jose": {
+      "date": "2026-12-08",
+      "startTime": "13:30",
+      "displayDate": "Tue, Dec 8",
+      "bodyName": "City Council",
+      "closedSession": false,
+      "location": "City Hall Council Chambers",
+      "url": "https://www.postrecord.news/LegalNotices/SJR-2026-11-23.pdf#page=6",
+      "agendaItems": [],
+      "confirmation": {
+        "status": "confirmed",
+        "provider": "City of San José public hearing notice",
+        "observedDate": "2026-12-08",
+        "sourceUrl": "https://www.postrecord.news/LegalNotices/SJR-2026-11-23.pdf"
+      }
+    },
+    "mountain-view": {
+      "date": "2026-12-08",
+      "startTime": "18:30",
+      "displayDate": "Tue, Dec 8",
+      "bodyName": "City Council",
+      "closedSession": false,
+      "location": "City Hall Council Chambers",
+      "url": "https://mountainview.granicus.com/ViewPublisher.php?view_id=3#upcoming",
+      "agendaItems": [],
+      "confirmation": {
+        "status": "confirmed",
+        "provider": "City of Mountain View webcast calendar",
+        "observedDate": "2026-12-08",
+        "sourceUrl": "https://mountainview.granicus.com/ViewPublisher.php?view_id=3"
+      }
+    },
+    "sunnyvale": {
+      "date": "2026-12-08",
+      "startTime": "18:45",
+      "displayDate": "Tue, Dec 8",
+      "bodyName": "City Council",
+      "closedSession": false,
+      "location": "City Hall Council Chambers",
+      "url": "https://calendar.google.com/calendar/embed?src=cityclerksunnyvale%40gmail.com&ctz=America%2FLos_Angeles&mode=AGENDA",
+      "agendaItems": [],
+      "confirmation": {
+        "status": "confirmed",
+        "provider": "Sunnyvale City Clerk public meetings calendar",
+        "observedDate": "2026-12-08",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/cityclerksunnyvale%40gmail.com/public/basic.ics"
+      }
+    },
+    "cupertino": {
+      "date": "2026-12-10",
+      "startTime": "19:00",
+      "displayDate": "Thu, Dec 10",
+      "bodyName": "City Council",
+      "closedSession": false,
+      "location": "Cupertino Community Hall",
+      "url": "https://www.cupertino.gov/Events-directory/City-Council-Swearing-In-Ceremony",
+      "agendaItems": [],
+      "confirmation": {
+        "status": "confirmed",
+        "provider": "City of Cupertino meeting calendar and notice",
+        "observedDate": "2026-12-10",
+        "sourceUrl": "https://www.cupertino.gov/Events-directory/City-Council-Swearing-In-Ceremony"
+      }
+    },
+    "santa-clara": {
+      "date": "2026-12-08",
+      "startTime": "19:00",
+      "displayDate": "Tue, Dec 8",
+      "bodyName": "City Council and Authorities Concurrent",
+      "closedSession": false,
+      "location": "City Hall Council Chambers",
+      "url": "https://santaclara.granicus.com/DocumentViewer.php?file=santaclara_4fe488d77e1318f28be31b12c8e638fa.pdf&view=1",
+      "agendaItems": [],
+      "confirmation": {
+        "status": "confirmed",
+        "provider": "City of Santa Clara meeting agenda and webcast calendar",
+        "observedDate": "2026-12-08",
+        "sourceUrl": "https://santaclara.granicus.com/DocumentViewer.php?file=santaclara_4fe488d77e1318f28be31b12c8e638fa.pdf&view=1"
+      }
     }
   },
   "sourceHealth": {
     "san-jose": {
-      "provider": "Legistar",
-      "status": "error",
-      "detail": "HTTP 500 | fetch failed"
+      "provider": "City of San José public hearing notice",
+      "status": "ok",
+      "detail": "Legistar source error: HTTP 500 | fetch failed"
     },
     "mountain-view": {
-      "provider": "Legistar",
-      "status": "error",
-      "detail": "HTTP 500 | fetch failed"
+      "provider": "City of Mountain View webcast calendar",
+      "status": "ok",
+      "detail": "Legistar source error: HTTP 500 | fetch failed"
     },
     "sunnyvale": {
-      "provider": "Legistar",
-      "status": "error",
-      "detail": "HTTP 500 | fetch failed"
+      "provider": "Sunnyvale City Clerk public meetings calendar",
+      "status": "ok",
+      "detail": "Legistar source error: HTTP 500 | fetch failed"
     },
     "cupertino": {
-      "provider": "Legistar",
-      "status": "error",
-      "detail": "HTTP 500 | fetch failed"
+      "provider": "City of Cupertino meeting calendar and notice",
+      "status": "ok",
+      "detail": "Legistar source error: HTTP 500 | fetch failed"
     },
     "santa-clara": {
-      "provider": "Legistar",
-      "status": "error",
-      "detail": "HTTP 500 | fetch failed"
+      "provider": "City of Santa Clara meeting agenda and webcast calendar",
+      "status": "ok",
+      "detail": "Legistar source error: The operation was aborted due to timeout | fetch failed"
     },
     "palo-alto": {
       "provider": "City of Palo Alto public calendar",
