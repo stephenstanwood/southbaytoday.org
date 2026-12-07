@@ -371,6 +371,8 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-06-stanford-game-night.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-06-library-refresh.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-06-storytime-volunteers-and-workshops.json", import.meta.url))));
+const evergreenStorytimeFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-06-evergreen-storytime.json", import.meta.url)));
+audits.push(evergreenStorytimeFixture);
 const cardinalAndLightsFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-04-cardinal-and-fantasy-of-lights.json", import.meta.url)));
 
 test("interview coaching keeps the verified signup and document deadlines distinct", () => {
@@ -841,18 +843,22 @@ test("restored Ticketmaster copy drops the clipped warning and keeps ticket deta
 });
 
 test("Evergreen bilingual storytime keeps its reviewed copy after the refresh removes the conflicting schedule", () => {
-  const [listing] = bilingualStorytimeFixture.cases;
-  const description = listing.refreshed
-    .replace("every Friday. Free. No registration is required.", "every Friday, plus a special bilingual session on the fourth Tuesday of each month. Free, no registration is required.")
-    .replace("thủ công tiếng Việt.", "thủ công tiếng Việt; riêng thứ Ba tuần thứ tư hằng tháng sẽ có chương trình kể chuyện song ngữ đặc biệt.");
-  const event = {
-    ...listing.events[0], source: listing.source, date: "2026-12-01", description: polishDescription(description),
-  };
-  const verified = applyVerifiedEventFacts(event);
-  assert.equal(verified.description, listing.refreshed.replace("Free. No registration is required.", "Free, no registration is required."));
-  const reviewed = { ...verified, description: listing.reviewed };
-  assert.deepEqual(polishReviewedEventCopy(verified), reviewed);
-  assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
+  const listings = [bilingualStorytimeFixture.cases[0], evergreenStorytimeFixture.cases[0]];
+  for (const listing of listings) {
+    const description = listing.refreshed
+      .replace("every Friday. Free. No registration is required.", "every Friday, plus a special bilingual session on the fourth Tuesday of each month. Free, no registration is required.")
+      .replace("thủ công tiếng Việt.", "thủ công tiếng Việt; riêng thứ Ba tuần thứ tư hằng tháng sẽ có chương trình kể chuyện song ngữ đặc biệt.");
+    for (const occurrence of listing.events) {
+      const event = {
+        date: "2026-12-01", ...occurrence, source: listing.source, description: polishDescription(description),
+      };
+      const verified = applyVerifiedEventFacts(event);
+      assert.equal(verified.description, listing.refreshed.replace("Free. No registration is required.", "Free, no registration is required."));
+      const reviewed = { ...verified, description: listing.reviewed };
+      assert.deepEqual(polishReviewedEventCopy(verified), reviewed);
+      assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
+    }
+  }
 });
 
 test("Almaden's source facts and copy survive description normalization", () => {

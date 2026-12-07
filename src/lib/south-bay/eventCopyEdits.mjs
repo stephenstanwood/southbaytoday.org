@@ -1747,10 +1747,14 @@ const EDITS = {
       [
         "Bilingual Music and Movement in English and Vietnamese is designed to accommodate a mix of ages and invites the entire family to participate in early literacy activities through songs, rhymes, finger plays, and movement activities both in English and Vietnamese. " +
           "Music and Movement is a fun and interactive experience for the whole family that promotes the joys of learning for all ages. This program is geared for children of all ages and their parents/caregivers! " +
-          "Following the Storytime, kids will learn to make a simple and creative craft to take home! We host Vietnamese Storytime and Craft every Friday. " +
-          "Free. No registration is required. Please note that this will be an indoor program. This program is developed to align with the Early Education Quality Standards.",
+          "Following the Storytime, kids will learn to make a simple and creative craft to take home!",
         "Children of all ages and their families or caregivers can build early literacy skills through songs, rhymes, fingerplays, and movement in English and Vietnamese. " +
-          "After storytime, children learn to make a simple craft they can take home. This free indoor program requires no registration. " +
+          "After storytime, kids will learn to make a simple craft to take home.",
+      ],
+      [
+        "After storytime, kids will learn to make a simple craft to take home. We host Vietnamese Storytime and Craft every Friday. " +
+          "Free. No registration is required. Please note that this will be an indoor program. This program is developed to align with the Early Education Quality Standards.",
+        "After storytime, children learn to make a simple craft they can take home. This free indoor program requires no registration. " +
           "It was designed to align with the Early Education Quality Standards. The library also hosts Vietnamese Storytime and Craft every Friday.",
       ],
       [
