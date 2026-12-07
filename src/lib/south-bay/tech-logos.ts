@@ -71,6 +71,7 @@ export const LOGO_DOMAIN_BY_ID: Record<string, string> = {
   "palo-alto": "paloaltonetworks.com",
   "supermicro": "supermicro.com",
   "naive": "usenaive.ai",
+  "realsenseid-spinout": "realsenseid.com",
   "primemas": "primemas.com",
   "sun-microsystems": "oracle.com",
   "netscape": "mozilla.org",

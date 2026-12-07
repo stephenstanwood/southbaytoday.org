@@ -1837,6 +1837,48 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#4f46e5",
     url: "https://www.discoveryloop.com/blog/our-seed-round/",
   },
+  // Note on the Dec 1-7 2026 sweep: RealSenseID and Vantis Vascular are the
+  // in-coverage announced rounds. Crosswalk's Dec 2-3 lists also show Form D
+  // filings with no announcement for EraDrive (Palo Alto, $19M of $19.7M),
+  // MemVerge (Milpitas, $30.5M of $45M), and Noetive AI (Palo Alto, $41.3M),
+  // and Cura Inc. (Campbell, $500K) on Dec 4; re-check if any announces.
+  // Near-misses: Polarity Surgical ($10.5M seed) is Menlo Park, Upstage AI is
+  // Burlingame, Ora, Outset, Legion Health, Augment, and Kernel are San
+  // Francisco, and Hoid's Dec 7 $7.8M seed coverage names no city.
+  // RealSenseID's Dec 2 Business Wire launch release, as reported by ID Tech,
+  // gives "a head office in Cupertino, California" and about 27 employees.
+  // The release names no other investor besides dormakaba and no CEO; Nadav
+  // Orbach is executive chairman. "Up to" stays in the amount.
+  // https://idtechwire.com/realsenseid-launches-as-independent-facial-authentication-company-with-up-to-19-million/
+  {
+    id: "realsenseid-spinout",
+    name: "RealSenseID",
+    city: "Cupertino",
+    category: "security",
+    round: "Strategic",
+    amount: "Up to $19M",
+    date: "2026-12-02",
+    tagline:
+      "Cupertino's RealSenseID spun out of depth-camera maker RealSense as an independent company with up to $19M led by Swiss access-control firm dormakaba, whose CTO David Fuller joins the board. Its face authentication runs on the device itself, pairing an active stereo depth sensor with a neural network, and its F500 platform adds tailgating detection and barcode reading for doors, kiosks, and border control. The company launches with about 27 employees.",
+    color: "#4338ca",
+    url: "https://www.businesswire.com/news/home/20261202332727/en/RealSenseID-Launches-as-Independent-Company-With-up-to-%2419-Million-in-Funding",
+  },
+  // Vantis Vascular's own release datelines "SAN JOSE, Calif." Dec 1 and says
+  // the company "is based in San Jose, California." It names no investors.
+  // CEO Jason Turner. Formerly CrossLiner.
+  {
+    id: "vantis-vascular-series-c",
+    name: "Vantis Vascular",
+    city: "San José",
+    category: "medtech",
+    round: "Series C",
+    amount: "$20M",
+    date: "2026-12-01",
+    tagline:
+      "San José's Vantis Vascular closed a $20M Series C to keep selling CrossFAST, a microcatheter delivery system that helps cardiologists reach hard-to-cross spots in coronary and peripheral arteries and place devices there. Since its January 2025 launch, CrossFAST has been used in more than 1,000 procedures and ordered by more than 60 U.S. hospitals, and the FDA cleared a larger 6F model in October. CEO Jason Turner says the money goes to commercialization and new products.",
+    color: "#0369a1",
+    url: "https://vantisvascular.com/vantis-vascular-closes-20-million-series-c-financing/",
+  },
   // Note on the Nov 23-26 2026 sweep: Avicena is the one in-coverage round.
   // Marlowe disclosed $277M in total seed funding on Nov 23. GeekWire's
   // interview with the founders places it in Bellevue and Redwood City.
