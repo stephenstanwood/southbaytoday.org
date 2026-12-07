@@ -423,6 +423,14 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "Participants will have the opportunity to develop their grammar skills, expand their English vocabulary and more. Suggested for high beginner or intermediate English language learners.",
+        "Practice English grammar and build your vocabulary. The club is recommended for learners at the high-beginner or intermediate level.",
+      ],
+      [
+        "Learn to create an animated holiday or New Year's card in Keynote by adding text, images, outlines, and motion pathing objects!",
+        "Learn to create an animated holiday or New Year's card in Keynote. Add text, images, and outlines, then animate objects along a path.",
+      ],
       // https://mhsstemgirls.wixsite.com/mhsstemgirls
       ["Brought to you by MHS STEM Girls.", "Presented by Milpitas High STEMgirls."],
       [
@@ -3277,6 +3285,14 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Make a snow globe to take home by adding decorations, glitter, and liquid, then shake it and watch it swirl.",
+        "Make a snow globe to take home. Add decorations, glitter, and liquid, then shake the globe and watch the glitter swirl.",
+      ],
+      [
+        "Learn to build an animated holiday or New Year's card in Keynote using text, images, outlines, and motion pathing objects.",
+        "Create a holiday or New Year's card in Keynote and learn to animate objects along a path.",
+      ],
+      [
         "Make your own festive felt ornaments in an adult crafts session, no previous experience necessary.",
         "Make festive felt ornaments at this craft session for adults. No previous experience is needed.",
       ],
@@ -5299,6 +5315,14 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Watch the oath of office for the incoming mayor and two councilmembers, and hear recognition of the outgoing elected officials.",
+        "See Santa Clara's incoming mayor and two councilmembers take the oath of office. The city will also recognize its outgoing elected officials.",
+      ],
+      [
+        "Read aloud for 10 minutes one-on-one with a Canine Companions therapy dog, open to kids in grades K-8 with registration for one time slot.",
+        "Spend 10 minutes reading aloud to a Canine Companions therapy dog. Kids in grades K–8 must register for one slot.",
+      ],
+      [
         "Meet the TRUST team at their information table and learn about mental health and substance use crisis support that responds without law enforcement.",
         "Meet the TRUST team at its information table and learn how it responds to mental health and substance use crises without involving law enforcement.",
       ],
@@ -5597,6 +5621,18 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "Oath of office for Mayor-elect Karen Hardy and Councilmembers-elect Kimberley Williams (District 2) and Eric Crutchlow (District 3), plus recognition of outgoing Mayor Lisa Gillmor and Councilmembers Raj Chahal and Karen Hardy.",
+        "Mayor-elect Karen Hardy and Councilmembers-elect Kimberley Williams (District 2) and Eric Crutchlow (District 3) will take the oath of office. The city will also recognize outgoing Mayor Lisa Gillmor and Councilmembers Raj Chahal and Karen Hardy.",
+      ],
+      [
+        "Held during the regular Council Meeting, open to the public, and no RSVP is required.",
+        "The ceremony takes place during the regular City Council meeting. The public is welcome, and no RSVP is required.",
+      ],
+      [
+        "Kids in grades K-8 get 10 minutes of one-on-one reading time with a Canine Companions therapy dog. Registration is required, for one time slot only. The start time isn't listed in the email; the date is the third Tuesday of December, matching the subject's 'next week'.",
+        "Kids in grades K–8 get 10 minutes of one-on-one reading time with a Canine Companions therapy dog. Each child must register for one time slot.",
+      ],
       [
         "The Library's Cookbook Club hosts its first-ever Cookbook Swap. The monthly club meeting is not happening this month.",
         "The library's Cookbook Club hosts its first cookbook swap in place of its regular meeting this month.",
