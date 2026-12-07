@@ -255,6 +255,11 @@ const BLURB_OVERRIDES = {
 
 // Source IDs to explicitly skip — non-public venues, existing restaurants with equipment-only permits, etc.
 const SOURCE_ID_SKIP = new Set([
+  // The county inspected Tortas Ahogadas Atemajac at 1535 S Winchester
+  // in August. The December plan approval misspells the name as ATEMJAC.
+  // https://eservices.sccgov.org/facilityinspection/Home/ShowDetail/PR0301391
+  // https://data.sccgov.org/resource/skd7-7ix3.json?record_id=SR0885800
+  "SR0885800",
   // Hearth BBQ was already operating at this address before the December
   // permit approval. The county's routine inspection was June 18, 2026.
   // https://eservices.sccgov.org/FacilityInspection/Home/ShowDetail/PR0431208

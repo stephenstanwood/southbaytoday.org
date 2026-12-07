@@ -573,6 +573,17 @@ test("an operating restaurant's plan approval is excluded by its county record I
   assert.equal(shouldSkip({ ...record, record_id: "different-record" }), false);
 });
 
+test("a misspelled plan approval for a previously inspected restaurant is excluded by record ID", () => {
+  const record = {
+    business_name: "RTI - TORTAS AHOGADAS ATEMJAC",
+    site_location: "1535 S WINCHESTER BL., SAN JOSE, CA 95128",
+    city: "SAN JOSE",
+    record_id: "SR0885800",
+  };
+  assert.equal(shouldSkip(record), true);
+  assert.equal(shouldSkip({ ...record, record_id: "different-record" }), false);
+});
+
 test("an existing restaurant's kitchen upgrade is not a coming opening", () => {
   const record = {
     business_name: "RTI ZINGSTERS KITCHEN UPGRADE",
