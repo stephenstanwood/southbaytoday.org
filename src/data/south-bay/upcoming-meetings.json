@@ -1,166 +1,6 @@
 {
-  "generatedAt": "2026-12-06T05:38:20.105Z",
+  "generatedAt": "2026-12-07T05:39:32.874Z",
   "meetings": {
-    "san-jose": {
-      "date": "2026-12-08",
-      "bodyName": "City Council",
-      "startTime": "13:30",
-      "closedSession": false,
-      "location": "Hybrid Meeting - Council Chambers",
-      "url": "https://sanjose.legistar.com/MeetingDetail.aspx?LEGID=8127&GID=317&G=920296E4-80BE-4CA2-A78F-32C5EFCF78AF",
-      "legistarEventId": 8127,
-      "displayDate": "Tue, Dec 8",
-      "agendaItems": [
-        {
-          "title": "2027 Weed Abatement Program Commencement Report.",
-          "sequence": 1
-        },
-        {
-          "title": "Labor Negotiations Update.",
-          "sequence": 2
-        },
-        {
-          "title": "Annual Comprehensive Financial Report for Fiscal Year Ended June 30, 2026.",
-          "sequence": 3
-        },
-        {
-          "title": "External Auditor’s Report: Report to Those Charged with Governance for the Year Ended June 30, 2026.",
-          "sequence": 4
-        },
-        {
-          "title": "Comprehensive Annual Debt Report for Fiscal Year Ended June 30, 2026.",
-          "sequence": 5
-        }
-      ],
-      "confirmation": {
-        "status": "confirmed",
-        "provider": "legistar",
-        "observedDate": "2026-12-08",
-        "sourceUrl": "https://webapi.legistar.com/v1/sanjose/Events?$filter=EventBodyName%20eq%20%27City%20Council%27%20and%20EventDate%20ge%20datetime%272026-12-05T00:00:00%27&$orderby=EventDate%20asc&$top=10"
-      }
-    },
-    "mountain-view": {
-      "date": "2026-12-08",
-      "bodyName": "City Council",
-      "startTime": "18:30",
-      "closedSession": false,
-      "location": "Council Chambers and Video Conference",
-      "url": "https://mountainview.legistar.com/MeetingDetail.aspx?LEGID=3370&GID=344&G=37932D0B-039B-4529-B6D8-73445A1D4799",
-      "legistarEventId": 3370,
-      "displayDate": "Tue, Dec 8",
-      "agendaItems": [
-        {
-          "title": "County Presentation on 2025-2030 Community Plan to End Homelessness",
-          "sequence": 1
-        },
-        {
-          "title": "Rowhouse Gatekeeper Project at 924-940 San Rafael Avenue - Zoning Map Amendment (Second Reading)",
-          "sequence": 2
-        },
-        {
-          "title": "City Code Amendments to Chapter 38: Regulating the Use of City Parks and Other City Facilities (Second Reading)",
-          "sequence": 3
-        },
-        {
-          "title": "Code Amendments Restricting Potable Irrigation of Nonfunctional Turfgrass and Updating the Recycled Water Service Area (Second Reading)",
-          "sequence": 4
-        },
-        {
-          "title": "Ordinances Amending Chapter 19 of the Mountain View City Code Relating to the Rental of Recreational Vehicles to be Used for Lodging within the Public Right-of-Way and Parking Unhitched Trailers in the Public Right-of-Way (Second Reading)",
-          "sequence": 5
-        }
-      ],
-      "confirmation": {
-        "status": "confirmed",
-        "provider": "legistar",
-        "observedDate": "2026-12-08",
-        "sourceUrl": "https://webapi.legistar.com/v1/mountainview/Events?$filter=EventBodyName%20eq%20%27City%20Council%27%20and%20EventDate%20ge%20datetime%272026-12-05T00:00:00%27&$orderby=EventDate%20asc&$top=10"
-      }
-    },
-    "sunnyvale": {
-      "date": "2026-12-08",
-      "bodyName": "City Council",
-      "startTime": "18:45",
-      "closedSession": false,
-      "location": "Online and Council Chambers, City Hall",
-      "url": "https://sunnyvaleca.legistar.com/MeetingDetail.aspx?LEGID=4531&GID=270&G=FA76FAAA-7A74-41EA-9143-F2DB1947F9A5",
-      "legistarEventId": 4531,
-      "displayDate": "Tue, Dec 8",
-      "agendaItems": [
-        {
-          "title": "Discussion of Upcoming Selection of Vice Mayor",
-          "sequence": 1
-        },
-        {
-          "title": "Award a Contract to American Asphalt Repair & Resurfacing Co., Inc. for the Slurry Seal 2026 B-SB1 Project in the Amount of $1,411,256.64, Determination of Bid Non-Responsiveness, and Finding of California Environmental Quality Act categorical exemption (PW27-08)",
-          "sequence": 2
-        },
-        {
-          "title": "Award a Five-Year Services Agreement to Zayo Group, LLC in the Amount of $685,788 for Network Connectivity Services to the City's Colocation Data Center and Disaster Recovery Site (F27-151)",
-          "sequence": 3
-        },
-        {
-          "title": "Accept $2,000,000 from the Community Project Funding/Congressionally Directed Spending Program for Safe Routes to Schools at Vargas & Lakewood Elementary Schools Project, Authorize the City Manager to Execute Grant-Related Documents, and Approve Budget Modification No. 10 in the Amount of $2,400,000",
-          "sequence": 4
-        },
-        {
-          "title": "Adopt a Resolution Approving the City Council Regular Meeting Calendar for April 2027 Through March 2028",
-          "sequence": 5
-        }
-      ],
-      "confirmation": {
-        "status": "confirmed",
-        "provider": "legistar",
-        "observedDate": "2026-12-08",
-        "sourceUrl": "https://webapi.legistar.com/v1/sunnyvaleca/Events?$filter=EventBodyName%20eq%20%27City%20Council%27%20and%20EventDate%20ge%20datetime%272026-12-05T00:00:00%27&$orderby=EventDate%20asc&$top=10"
-      }
-    },
-    "cupertino": {
-      "date": "2026-12-10",
-      "startTime": null,
-      "bodyName": "City Council",
-      "location": null,
-      "url": "https://cupertino.legistar.com/DepartmentDetail.aspx?GUID=759DE527-B7CF-4B4C-88AB-B83875AB732D&ID=22534",
-      "closedSession": false,
-      "agendaItems": [],
-      "displayDate": "Thu, Dec 10",
-      "confirmation": {
-        "status": "confirmed",
-        "provider": "legistar-public-calendar",
-        "observedDate": "2026-12-10",
-        "sourceUrl": "https://cupertino.legistar.com/DepartmentDetail.aspx?GUID=759DE527-B7CF-4B4C-88AB-B83875AB732D&ID=22534"
-      }
-    },
-    "santa-clara": {
-      "date": "2026-12-08",
-      "bodyName": "City Council and Authorities Concurrent",
-      "startTime": "19:00",
-      "closedSession": false,
-      "location": "Hybrid Meeting\r\nCity Hall Council Chambers/Virtual",
-      "url": "https://santaclara.legistar.com/MeetingDetail.aspx?LEGID=4895&GID=693&G=51628CB4-1CB3-4C6E-87AA-7605356B8A63",
-      "legistarEventId": 4895,
-      "displayDate": "Tue, Dec 8",
-      "agendaItems": [
-        {
-          "title": "Acceptance of the Resignation of the District 2 Representative on the Community Advisory Committee (CAC), Notification of Vacancy, and Approval of the Appointment of District 2 Representative",
-          "sequence": 1
-        },
-        {
-          "title": "Action on a Resolution Declaring the Results of the Canvass of Returns of the Consolidated Municipal General Election held on November 3, 2026 with the Statewide Election",
-          "sequence": 2
-        },
-        {
-          "title": "Ceremonial Oaths Administered to Incoming Elected Officials",
-          "sequence": 3
-        }
-      ],
-      "confirmation": {
-        "status": "confirmed",
-        "provider": "legistar",
-        "observedDate": "2026-12-08",
-        "sourceUrl": "https://webapi.legistar.com/v1/santaclara/Events?$filter=EventBodyName%20eq%20%27City%20Council%20and%20Authorities%20Concurrent%27%20and%20EventDate%20ge%20datetime%272026-12-05T00:00:00%27&$orderby=EventDate%20asc&$top=10"
-      }
-    },
     "palo-alto": {
       "date": "2026-12-07",
       "startTime": "17:30",
@@ -249,7 +89,7 @@
         "status": "confirmed",
         "provider": "civicclerk",
         "observedDate": "2026-12-08",
-        "sourceUrl": "https://milpitasca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-05T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
+        "sourceUrl": "https://milpitasca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-06T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
       }
     },
     "los-altos": {
@@ -287,7 +127,7 @@
         "status": "confirmed",
         "provider": "civicclerk",
         "observedDate": "2026-12-08",
-        "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-05T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
+        "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-06T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
       }
     },
     "los-gatos": {
@@ -310,23 +150,28 @@
   "sourceHealth": {
     "san-jose": {
       "provider": "Legistar",
-      "status": "ok"
+      "status": "error",
+      "detail": "HTTP 500 | fetch failed"
     },
     "mountain-view": {
       "provider": "Legistar",
-      "status": "ok"
+      "status": "error",
+      "detail": "HTTP 500 | fetch failed"
     },
     "sunnyvale": {
       "provider": "Legistar",
-      "status": "ok"
+      "status": "error",
+      "detail": "HTTP 500 | fetch failed"
     },
     "cupertino": {
       "provider": "Legistar",
-      "status": "ok"
+      "status": "error",
+      "detail": "HTTP 500 | fetch failed"
     },
     "santa-clara": {
       "provider": "Legistar",
-      "status": "ok"
+      "status": "error",
+      "detail": "HTTP 500 | fetch failed"
     },
     "palo-alto": {
       "provider": "City of Palo Alto public calendar",
