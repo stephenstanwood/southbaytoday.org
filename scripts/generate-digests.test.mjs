@@ -869,6 +869,17 @@ test("the Saratoga digest separates the animal control options", () => {
   assert.deepEqual(after.match(/\d+/g), before.match(/\d+/g));
 });
 
+test("the Saratoga digest ties the spending cap and dates to the Axon agreement", () => {
+  const before = "License plate readers: the Council is asked to authorize the City Manager to enter an agreement with Axon for automatic license plate reader technology, not to exceed $816,527.29 from 1/01/2027 to 11/30/2031, pending County approval.";
+  const after = "License plate readers: the Council is asked to authorize the City Manager to enter into an agreement with Axon for automatic license plate reader technology, with a spending cap of $816,527.29 for the term from January 1, 2027, to November 30, 2031, pending County approval.";
+  const options = { cityId: "saratoga" };
+  assert.equal(polishCivicTopic(before, options), after);
+  assert.equal(polishCivicTopic(after, options), after);
+  assert.equal(polishCivicTopic(before, { cityId: "another-city" }), before);
+  const updatedCap = (text) => text.replace("$816,527.29", "$825,000");
+  assert.equal(polishCivicTopic(updatedCap(before), options), updatedCap(after));
+});
+
 test("refreshed Golden Oak Court copy identifies the site being divided", () => {
   const options = { cityId: "sunnyvale" };
   assert.equal(polishCivicModifiers("Nine townhomes proposed on Golden Oak Court single-family lot", options),

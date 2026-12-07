@@ -948,7 +948,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     costNote: "Group tickets from $20 per seat (10+ people)",
     kidFriendly: true,
     description:
-      "Bay FC is the Bay Area's NWSL women's soccer team at PayPal Park. High-level women's soccer in an intimate, family-friendly stadium.",
+      "Bay FC, the Bay Area's National Women's Soccer League team, plays at PayPal Park, an intimate, family-friendly stadium.",
     url: "https://www.bayfc.com/schedule",
     emoji: "⚽",
   },

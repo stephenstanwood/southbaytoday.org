@@ -2317,6 +2317,10 @@ const EDITS = {
       ],
       ["gaining service hours for school/work", "gaining service hours for school or work"],
       [
+        /^Come volunteer away your library fines at a rate of (\$\d+(?:\.\d{2})?) per hour by helping us tidy and clean the library as a Branch Buddy! This is a perfect opportunity for anyone interested in volunteering away their library fines or gaining service hours for school or work\. You do not need to have fines to participate!/g,
+        "Work off library fines at $1 per hour by helping clean and tidy the library as a Branch Buddy. You can also earn service hours for school or work. You can volunteer even if you have no fines.",
+      ],
+      [
         /^Join your community to help your Cambrian Branch Library\. Take part in this opportunity to Volunteer Away Your Fines at a rate of (\$\d+(?:\.\d{2})?) per hour\. This is a perfect opportunity for anyone who is interested in volunteering away their library fines or gaining service hours for school or work, or who just wants to volunteer\./g,
         "Volunteer at Cambrian Branch Library to work off library fines at $1 per hour, earn service hours for school or work, or simply help out.",
       ],
@@ -5101,6 +5105,14 @@ const EDITS = {
       ["Danièle Archambault, Ph. D. (Linguistics)", "Danièle Archambault, Ph.D. (Linguistics)"],
       ["Appointments are limited to a single two-hour appointment per week per person.", "Each person can book one two-hour appointment per week."],
       [
+        /How to Access: Check the Vintage Media Lab page\. If appointments are still available for the month, click the (Book@(?:Mitchell Park|Rinconada)) button near the top of the page\. Otherwise, check back on the first Monday of the month for another chance to sign up\. Each appointment includes a skilled volunteer or staff person to assist you\./g,
+        "To book, check the Vintage Media Lab page. If appointments are available for the month, select $1 near the top of the page. Otherwise, check back on the first Monday of the month. A skilled volunteer or staff member will be there to help during each appointment.",
+      ],
+      [
+        "What to Bring: Laptop; SD Card, Memory Card; USB Drive, Flash Drive or Memory Stick; External Hard Drive; Your Vintage Media!",
+        "Bring your vintage media, along with a laptop, a memory card (such as an SD card), a USB drive (such as a flash drive or memory stick), and an external hard drive.",
+      ],
+      [
         "Here are links to a few videos from Nathan's YouTube channel to put you in the mood: The Vision by Rob Reich, May 2025; Comes Love, October 2022; House of the Rising Sun, December 2024.",
         "Nathan's YouTube channel has recordings of The Vision by Rob Reich (May 2025), Comes Love (October 2022), and House of the Rising Sun (December 2024).",
       ],
@@ -6702,6 +6714,14 @@ const EDITS = {
       [
         "Catch a Thursday night performance of the stage production Floyd Collins in the Bus Barn's theater.",
         "See Floyd Collins on stage at Bus Barn Theater on Thursday night.",
+      ],
+    ],
+  },
+  "TheatreWorks Silicon Valley": {
+    description: [
+      [
+        "Seven-time Emmy Award-winning writer Mark Saltzman illuminates the beautiful coming-of-age story revealing the truth behind the fairy tale between Alice Liddell—the real-life inspiration of Lewis Carroll's classic tale—and Prince Leopold, Queen Victoria's youngest son.",
+        "In this coming-of-age story, seven-time Emmy Award-winning writer Mark Saltzman explores the relationship between Alice Liddell, who inspired Lewis Carroll's classic tale, and Prince Leopold, Queen Victoria's youngest son.",
       ],
     ],
   },
