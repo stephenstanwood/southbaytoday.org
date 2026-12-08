@@ -1,6 +1,6 @@
 {
   "generatedAt": "2026-12-07T23:18:40.735Z",
-  "eventCount": 1629,
+  "eventCount": 1630,
   "sources": [
     "Stanford Events",
     "SJSU Events",
@@ -3728,14 +3728,15 @@
       "locality": "Menlo Park",
       "category": "arts",
       "cost": "paid",
-      "description": "Technical expertise gets you to the top, but emotional intelligence makes you a great leader. Join leadership and organizational development expert Linda Keegan and The Eq School founder, Genny Rumancik, to explore why.",
+      "description": "Technical expertise gets you to the top, but emotional intelligence makes you a great leader. Join leadership and organizational development expert Linda Keegan and The EQ School founder, Genny Rumancik, to explore why.",
       "url": "https://www.keplers.org/upcoming-events-internal/keegan-rumancik",
       "source": "Kepler's Books",
       "kidFriendly": false,
       "audienceAge": "all",
-      "blurb": "Hear leadership expert Linda Keegan and Eq School founder Genny Rumancik explain why emotional intelligence makes a great leader.",
+      "blurb": "Hear leadership expert Linda Keegan and The EQ School founder Genny Rumancik explain why emotional intelligence makes a great leader.",
       "image": "https://static1.squarespace.com/static/57f40997ff7c50a82fded7c9/57f40ce93e00becf61a25cae/6b11b0411e7cce266aa80e6e/1796323469463/1.png?format=1500w",
-      "firstSeenAt": "2026-12-03T19:59:05.746Z"
+      "firstSeenAt": "2026-12-03T19:59:05.746Z",
+      "attendanceNote": "Wine reception at 5:30 PM, conversation at 6 PM, and book signing at 7 PM."
     },
     {
       "id": "keplersbooks-7bdae418ea3f1931",
@@ -33835,6 +33836,29 @@
       "blurb": "See the San Jose Sharks face the Chicago Blackhawks in an NHL game at SAP Center.",
       "photoRef": "places/ChIJq56TmaDMj4ARJJCpWy9v-i0/photos/AV-0GLdiX-h1OOT1tzF2zPo4cj_GX319mZKWz3PytVPEcuOGmzcmfZTb-6MfHg_8VRhSlMWfd_SBQVveDvbVqgw_I82vO28zy59QaEO5lmkTArMoxPqlk8WYcrt9GwCdEQxp6cWCH2y-Mq8JUsE5i39pTI9vcRBbJAm5E5ZO3LlEI7Ntpw2RF6zwRygLjZU1OufkiKJfSFz_xrCFychqAEXTZZufBNHf8rZIgojhb4YMMF1YA3RWsEVvq1NfuX50BKSmrInlLk21ecyGcw8C63JAyGQSpn6OqdN_UqirU8UeM3ZZ8kbBKifagfzX26EbvG4e_XJ0kUtMLwXqE5Mh23UfjPouTqD8c4cKBL_PFON6PYO-Ow-ZLZKGQyB0yte6bgsAQDXsWTVz_TA8JowMQi0HkLYkEiLr0z4",
       "firstSeenAt": "2026-11-19T02:35:24.038Z"
+    },
+    {
+      "id": "tm-G5vYZ_9-BxgKQ",
+      "title": "49ers Museum — NFC Championship Game (if necessary)",
+      "date": "2027-01-31",
+      "displayDate": "Sun, Jan 31",
+      "time": "9:00 AM",
+      "endTime": null,
+      "venue": "Levi's Stadium",
+      "address": "4900 Marie P. DeBartolo Way",
+      "city": "santa-clara",
+      "category": "arts",
+      "cost": "paid",
+      "description": "If the event does not take place, your payment will be refunded in full.",
+      "url": "https://www.ticketmaster.com/49ers-museum-nfc-championship-game-santa-clara-california-01-31-2027/event/1C0065787A8B54DA",
+      "source": "Ticketmaster",
+      "kidFriendly": false,
+      "audienceAge": "all",
+      "blurb": "The 49ers Museum plans to open for ticketed visits if the team hosts the NFC Championship Game. Ticketmaster will issue full refunds if the museum event doesn't take place.",
+      "image": "https://images.unsplash.com/photo-1719518701287-72bb9b3366ee?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw0fHxhbWVyaWNhbiUyMGZvb3RiYWxsJTIwYmFsbHxlbnwxfHx8fDE3OTYzMTgyODB8MA&ixlib=rb-4.1.0&q=80&w=400",
+      "firstSeenAt": "2026-12-07T19:09:33.766Z",
+      "attendanceStatus": "needs-confirmation",
+      "attendanceNote": "This museum opening is tied to a possible NFC Championship Game at Levi's Stadium. Check with the venue before going."
     },
     {
       "id": "tm-G5vYZ_4CWvd9X",

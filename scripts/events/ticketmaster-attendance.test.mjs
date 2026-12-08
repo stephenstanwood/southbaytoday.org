@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { cleanTitle, mapTicketmasterEvent } from "../generate-events.mjs";
+import { cleanTitle, fetchTicketmasterEvents, mapTicketmasterEvent } from "../generate-events.mjs";
 import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFacts.mjs";
 import { resolveEventBlurbs } from "../../src/lib/south-bay/eventBlurbs.mjs";
 
@@ -48,6 +48,45 @@ test("conditional NFC Championship tickets require confirmation for the game and
   );
   const confirmedGame = { ...listings[0], name: "San Francisco 49ers vs. Seattle Seahawks — NFC Championship Game" };
   assert.equal(applyVerifiedEventFacts(mapTicketmasterEvent(confirmedGame)).attendanceStatus, undefined);
+});
+
+test("a missing regional museum ticket is recovered only from its live conditional record", async () => {
+  const museum = {
+    id: "G5vYZ_9-BxgKQ",
+    name: "49ers Museum - NFC Championship Game",
+    dates: { start: { localDate: "2027-01-31", localTime: "09:00:00" }, status: { code: "onsale" } },
+    _embedded: { venues: [{ name: "Levi's® Stadium", city: { name: "Santa Clara" } }] },
+    pleaseNote: "If the event does not take place, your payment will be refunded in full.",
+  };
+  let exactRequests = 0;
+  let regionalRows = [];
+  let detail = museum;
+  const options = {
+    now: new Date("2026-12-07T23:18:00Z"),
+    apiKey: "sample-key",
+    fetchImpl: async (url) => {
+      const path = new URL(url).pathname;
+      if (path === "/discovery/v2/events.json") {
+        return Response.json({ _embedded: { events: regionalRows } });
+      }
+      assert.equal(path, "/discovery/v2/events/G5vYZ_9-BxgKQ.json");
+      exactRequests++;
+      return Response.json(detail);
+    },
+  };
+  const [restored] = await fetchTicketmasterEvents(options);
+  assert.equal(restored?.time, "9:00 AM");
+  assert.equal(applyVerifiedEventFacts(restored).attendanceStatus, "needs-confirmation");
+  assert.equal(exactRequests, 1);
+  regionalRows = [museum];
+  assert.equal((await fetchTicketmasterEvents(options)).length, 1);
+  assert.equal(exactRequests, 1);
+  regionalRows = [];
+  detail = { ...museum, dates: { ...museum.dates, status: { code: "cancelled" } } };
+  assert.deepEqual(await fetchTicketmasterEvents(options), []);
+  assert.equal(exactRequests, 2);
+  assert.deepEqual(await fetchTicketmasterEvents({ ...options, now: new Date("2027-02-01T00:00:00Z") }), []);
+  assert.equal(exactRequests, 2);
 });
 
 test("the Improv's murder mystery keeps its category and exact ticket minimum", () => {

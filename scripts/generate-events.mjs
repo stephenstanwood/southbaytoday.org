@@ -7223,9 +7223,8 @@ function fixTicketmasterUrl(url, eventName, city, dateStr) {
 }
 
 
-async function fetchTicketmasterEvents() {
+async function fetchTicketmasterEvents({ now = new Date(), apiKey = process.env.TICKETMASTER_API_KEY, fetchImpl } = {}) {
   console.log("  ⏳ Ticketmaster...");
-  const apiKey = process.env.TICKETMASTER_API_KEY;
   if (!apiKey) {
     console.log("  ⚠️  Ticketmaster: no API key");
     if (STRICT_EVENT_REFRESH) throw new Error("Ticketmaster API key is missing");
@@ -7233,10 +7232,11 @@ async function fetchTicketmasterEvents() {
   }
 
   try {
-    const now = new Date();
     const future = new Date(now.getTime() + 90 * 24 * 60 * 60 * 1000); // 90 days out
     const startStr = now.toISOString().replace(/\.\d{3}Z$/, "Z");
     const endStr = future.toISOString().replace(/\.\d{3}Z$/, "Z");
+
+    const fetchOptions = { timeout: 20_000, ...TICKETMASTER_FETCH, fetchImpl };
 
     const baseParams = {
       apikey: apiKey,
@@ -7266,10 +7266,7 @@ async function fetchTicketmasterEvents() {
         url.searchParams.set("latlong", latlong);
         url.searchParams.set("page", String(page));
 
-        const data = await fetchJson(url.toString(), {
-          timeout: 20_000,
-          ...TICKETMASTER_FETCH,
-        });
+        const data = await fetchJson(url.toString(), fetchOptions);
 
         const raw = data?._embedded?.events || [];
         for (const e of raw) {
@@ -7288,6 +7285,26 @@ async function fetchTicketmasterEvents() {
     }
 
     const events = allRaw.map(mapTicketmasterEvent).filter(Boolean);
+
+    // The dated 49ers Museum ticket can disappear from the regional query
+    // while the exact Discovery record is still on sale with a refund notice.
+    const museumId = "G5vYZ_9-BxgKQ";
+    const museumStartsAt = "2027-01-31T17:00:00Z";
+    if (!seenIds.has(museumId) && startStr <= museumStartsAt && museumStartsAt <= endStr) {
+      const url = new URL("https://app.ticketmaster.com/discovery/v2/events/" + museumId + ".json");
+      url.searchParams.set("apikey", apiKey);
+      try {
+        const detail = await fetchJson(url.toString(), { ...fetchOptions, attempts: 1 });
+        const museum = detail?.id === museumId && detail.dates?.status?.code === "onsale"
+          ? mapTicketmasterEvent(detail) : null;
+        if (museum?.date === "2027-01-31" && museum.time === "9:00 AM"
+          && applyVerifiedEventFacts(museum).attendanceStatus === "needs-confirmation") {
+          events.push(museum);
+        }
+      } catch (error) {
+        console.warn("  ⚠️ Ticketmaster: 49ers Museum detail lookup failed", error.name);
+      }
+    }
 
     console.log(`  ✅ Ticketmaster: ${events.length} events`);
     return events;
@@ -12681,6 +12698,7 @@ export {
   parseChmEventDateTime,
   looksLikeEmbedCode,
   mapTicketmasterEvent,
+  fetchTicketmasterEvents,
   resolveBiblioLocationFields,
   fetchCampbellEvents,
   fetchCivicPlusIcal,

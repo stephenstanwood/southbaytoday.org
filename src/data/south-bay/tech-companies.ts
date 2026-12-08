@@ -4327,12 +4327,14 @@ export const TECH_MILESTONES: TechMilestone[] = [
     month: 9,
     day: 18,
     tagline: "Eight scientists and engineers left Shockley Semiconductor to start the Palo Alto chipmaker that built the first planar integrated circuit.",
+    // Shockley's notebook and the signed dollar bill are dated separately.
+    // https://archive.computerhistory.org/resources/access/text/2012/10/102746515-05-01-acc.pdf#page=126
     // Computer History Museum chronology and Jay Last's oral history:
     // https://www.computerhistory.org/siliconengine/first-planar-integrated-circuit-is-fabricated/
     // https://www.semi.org/en/Oral-History-Interview-Jay-Last
     // Endeavor Insight's 2014 study traces companies through multiple generations.
     // https://endeavor.org/wp-content/uploads/2022/04/How-Did-Silicon-Valley-Become-Silicon-Valley.pdf#page=12
-    anniversaryNote: "On September 18, 1957, eight engineers — Robert Noyce, Gordon Moore, Jean Hoerni, Jay Last, Victor Grinich, Eugene Kleiner, Sheldon Roberts, and Julius Blank — walked out of Shockley Semiconductor Laboratory in Mountain View and signed their names to a dollar bill, a symbol of their mutual commitment. They became known as the 'Traitorous Eight.' Arthur Rock, a young New York banker, found them funding from Fairchild Camera and Instrument. Jean Hoerni developed the planar manufacturing process, Robert Noyce used it to design a monolithic integrated circuit, and Jay Last's team fabricated Fairchild's first working planar integrated circuit in 1960. Noyce and Moore later co-founded Intel. Eugene Kleiner co-founded Kleiner Perkins. In 2014, Endeavor Insight traced 92 publicly traded Bay Area tech companies to Fairchild's founders and employees. Journalist Don Hoefler popularized the name Silicon Valley in a 1971 series on the region's semiconductor industry.",
+    anniversaryNote: "On September 18, 1957, eight scientists and engineers announced their resignations from Shockley Semiconductor Laboratory in Mountain View. Robert Noyce, Gordon Moore, Jean Hoerni, Jay Last, Victor Grinich, Eugene Kleiner, Sheldon Roberts, and Julius Blank became known as the 'Traitorous Eight.' On September 19, the founders and their bankers signed dollar bills as a symbolic agreement. Bankers Arthur Rock and Alfred Coyle helped arrange funding from Fairchild Camera and Instrument. Jean Hoerni developed the planar manufacturing process, Robert Noyce used it to design a monolithic integrated circuit, and Jay Last's team fabricated Fairchild's first working planar integrated circuit in 1960. Noyce and Moore later co-founded Intel. Eugene Kleiner co-founded Kleiner Perkins. In 2014, Endeavor Insight traced 92 publicly traded Bay Area tech companies to Fairchild's founders and employees. Journalist Don Hoefler popularized the name Silicon Valley in a 1971 series on the region's semiconductor industry.",
     url: "https://computerhistory.org/blog/fairchild-semiconductor-the-60th-anniversary-of-a-silicon-valley-legend/",
     defunct: true,
   },

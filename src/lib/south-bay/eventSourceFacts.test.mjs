@@ -19,6 +19,25 @@ import { isEventPublishable } from "./eventOccurrence.mjs";
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, registrationLabel, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("Kepler's distinguishes the February 9 reception from the conversation", () => {
+  const event = {
+    date: "2027-02-09",
+    url: "https://www.keplers.org/upcoming-events-internal/keegan-rumancik",
+    time: "5:30 PM",
+    endTime: "7:00 PM",
+    description: "Hear The Eq School founder Genny Rumancik.",
+  };
+  const verified = applyVerifiedEventFacts(event);
+  assert.equal(verified.time, "5:30 PM");
+  assert.equal(verified.attendanceNote, "Wine reception at 5:30 PM, conversation at 6 PM, and book signing at 7 PM.");
+  assert.equal(verified.description, "Hear The EQ School founder Genny Rumancik.");
+  assert.deepEqual(applyVerifiedEventFacts(verified), verified);
+  const rescheduled = { ...event, date: "2027-02-10" };
+  assert.deepEqual(applyVerifiedEventFacts(rescheduled), rescheduled);
+  const differentStart = { ...event, time: "6:00 PM" };
+  assert.deepEqual(applyVerifiedEventFacts(differentStart), differentStart);
+});
+
 test("Stanford's December 9 listings preserve each event's attendance conditions", () => {
   const raw = { source: "Stanford Events", date: "2026-12-09", time: "12:00 PM", cost: null };
   const seminar = {

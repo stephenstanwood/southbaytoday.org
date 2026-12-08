@@ -1360,6 +1360,15 @@ const CORRECTIONS = [
     aliasUrls: ["https://sjpl.bibliocommons.com/v2/events/6aff31010ad4ed003a045829"],
     facts: { category: "family" },
   },
+  // The schedule and ticket page give the reception and the talk different
+  // start times. Explain both while the calendar carries the reception time.
+  {
+    date: "2027-02-09",
+    matches: event => event.url === "https://www.keplers.org/upcoming-events-internal/keegan-rumancik"
+      && event.time === "5:30 PM" && event.endTime === "7:00 PM",
+    appendAttendanceNote: "Wine reception at 5:30 PM, conversation at 6 PM, and book signing at 7 PM.",
+    copyReplacements: [[/\b(?:The )?Eq School\b/gi, "The EQ School"]],
+  },
   // Kepler's links to paid ticketing for this book talk. Keep any more
   // specific price tier supplied by the source.
   // https://www.eventbrite.com/e/yongey-mingyur-rinpoche-tickets-2004622582106
