@@ -392,6 +392,7 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-08-library-participation.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-08-drop-in-and-cupertino.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-08-cherry-springs.json", import.meta.url))));
+audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-08-library-programs.json", import.meta.url))));
 const cardinalAndLightsFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-04-cardinal-and-fantasy-of-lights.json", import.meta.url)));
 
 test("Saratoga concert blurbs use McAfee only when the listing confirms that venue", () => {
@@ -1316,7 +1317,8 @@ test("evening library grammar and casing retain revised source details and publi
       url: "https://example.org/new-program",
     };
     const next = polishReviewedEventCopy(original);
-    assert.deepEqual(next, { ...original, [row.field]: revise(row.reviewed) + suffix });
+    const reviewed = row.field === "description" ? latestReviewedCopy(row) : row.reviewed;
+    assert.deepEqual(next, { ...original, [row.field]: revise(reviewed) + suffix });
     assert.deepEqual(numbers(next[row.field]), numbers(original[row.field]));
     assert.deepEqual(identifiers(next[row.field]), identifiers(original[row.field]));
     assert.deepEqual(polishReviewedEventCopy(next), next);

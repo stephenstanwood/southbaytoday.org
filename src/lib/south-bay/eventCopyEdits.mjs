@@ -169,6 +169,14 @@ const SCCLD_OPEN_MIC_EDITS = [
   ],
 ];
 
+// The book publishers confirm the spelling of the authors' names.
+// https://www.harperreach.com/products/the-borrowed-life-of-frederick-fife-anna-johnston-9780008848682/
+// https://www.penguinrandomhouse.com/books/603656/drive-your-plow-over-the-bones-of-the-dead-by-olga-tokarczuk-translated-by-antonia-lloyd-jones/9780525541332/
+const PALO_ALTO_FREDERICK_FIFE_AUTHOR_EDIT = [
+  /\b(The Borrowed Life of Frederick Fife by Anna) Johnson\b/g,
+  "$1 Johnston",
+];
+
 // Palo Alto City Library credits the host as Matthew TW Huang.
 // https://paloalto.bibliocommons.com/events/6a397278c7d3cd5800621210
 const PALO_ALTO_PHOTOGRAPHY_NAME_EDIT = [/\bMatthew Tw Huang\b/g, "Matthew TW Huang"];
@@ -310,6 +318,7 @@ const EDITS = {
         "Wacky Wednesdays: Bookworms and Caterpillars Craft",
       ],
       [/^Fun with Micro: ?bit and MicroBlocks$/gi, "Fun with micro:bit and MicroBlocks"],
+      [/^Code for the Holidays with micro: bits$/g, "Code for the Holidays with micro:bits"],
       [
         /^One-On-One Tech Help$/g,
         "One-on-One Tech Help",
@@ -791,8 +800,64 @@ const EDITS = {
         "In this interactive digital literacy workshop, learn how AI makes decisions by sorting and classifying items, making predictions, and completing a matching exercise.",
       ],
       [
-        "Participants must being their own headphone. It is highly recommend participants also bring their own device.",
+        "Participants will work through puzzles making the program react to events. At the end of the puzzle, you will have the opportunity to customize their game with different speeds and sounds.",
+        "Work through puzzles that make the program react to events. Then customize your game with different speeds and sounds.",
+      ],
+      [
+        /Participants must (?:bring|being) their own headphone\. It is highly recommend participants also bring their own device\./g,
         "Participants must bring their own headphones. The library also strongly recommends bringing your own device.",
+      ],
+      ["Discover coding and creativity with micro: bits!", "Discover coding and creativity with micro:bits!"],
+      ["through fun winter holiday themed projects.", "through projects themed around the winter holidays."],
+      ["Learn how to code the micro: bit to", "Learn how to code the micro:bit to"],
+      ["create your own holiday light show! No prior experience needed. All materials", "create your own holiday light show! All materials"],
+      [
+        "Designs are considered printable if able to load and save on a Creality K1C, but library staff have the right to refuse any print job.",
+        "A design is printable if it can be loaded and saved on a Creality K1C. Library staff may refuse any print job.",
+      ],
+      [
+        /All prints must take less than (\d+) hours to print\. All prints are free and must meet the criteria above and below\./g,
+        "Each print must take less than $1 hours. Printing is free for designs that meet these requirements.",
+      ],
+      [
+        "Each week, participants will experience an exciting, new STEAM adventure involving hands-on activities that integrate different aspects of STEAM and showcase how STEAM concepts are applied in the real world (a list of session topics may be found here).",
+        "Each week, a new hands-on activity brings several STEAM subjects together and shows how they apply in the real world.",
+      ],
+      [
+        "This free, interactive workshop is led by local high school students from Next Vision AI, whose community AI education work was recently featured in the Mercury News, and helps older adults explore AI—no prior experience required.",
+        "Local high school students from Next Vision AI lead this free, interactive AI workshop for older adults. The Mercury News recently featured their community AI education work. No prior experience is required.",
+      ],
+      [
+        "Through a guided ChatGPT demonstration and hands-on practice,* participants",
+        "Through a guided ChatGPT demonstration and hands-on practice, participants",
+      ],
+      [
+        "*A laptop, smartphone or iPad is recommended for the hands-on portion of the workshop but is not required. Participants who wish to follow along are encouraged to create a free ChatGPT account beforehand. *Participants may bring their own laptop, smartphone, or iPad. Library iPads will be provided for participants who do not have a device.",
+        "A laptop, smartphone, or iPad is recommended for hands-on practice. The library will provide iPads for anyone without a device. If you'd like to follow along, consider creating a free ChatGPT account beforehand.",
+      ],
+      [
+        "Celebrate the Winter Holidays with fun activities, arts & crafts, games, prize drawings, and balloon art.",
+        "Celebrate the winter holidays with activities, arts and crafts, games, prize drawings, and balloon art.",
+      ],
+      [
+        "Santa will also be making a special appearance at the library to hear your wishes and wish all attendees a Happy Holidays.",
+        "Santa will visit the library to hear your wishes and wish everyone happy holidays.",
+      ],
+      [
+        /This program is primarily for children age (\d+-\d+) and their parents\/caregivers,/g,
+        "This program is primarily for children ages $1 and their parents or caregivers,",
+      ],
+      [
+        "Come join us as we use the burst effect on the iPad to capture an epic, live action shot! Once we've found our perfect photo, we'll be using the Keynote app to add your own personal flair to your masterpiece.",
+        "Use the iPad's burst effect to capture a live-action shot. Then choose your favorite photo and add your own touches in Keynote.",
+      ],
+      [
+        /Props will be available; there is no requirement for recording yourself\. Recommended ages (\d+)\+ Free\./g,
+        "Props will be available. You don't have to record yourself. Recommended for ages $1 and up. Free.",
+      ],
+      [
+        "Join us for as we ring in the holiday season by making ornaments! Its holiday fun for the whole family!",
+        "Join us as we ring in the holiday season by making ornaments! It's holiday fun for the whole family!",
       ],
       [
         /(The library also strongly recommends bringing your own device\. Free, with limited capacity\. Tickets available at the desk \d+ minutes before) program starts\./g,
@@ -1307,6 +1372,10 @@ const EDITS = {
       [/(^|[.!?]\s)Program is recommended for patrons (\d+-\d+)\./g, "$1The program is recommended for patrons ages $2."],
       ["first-come, first-served; capacities limited.", "first-come, first-served; capacity is limited."],
       ["Monthly meet up with tea and biscuits.", "Monthly meetup with tea and biscuits."],
+      [
+        /Monthly meetup with tea and biscuits\. All are welcome to BYOC \(Bring Your Own Cup\)\. We'll have paper cups available also\. Refreshments are subject to limitation\./gi,
+        "This monthly meetup serves tea and biscuits. You're welcome to bring your own cup. Paper cups will also be available. Refreshments are limited.",
+      ],
       ["every Second Friday of each month.", "every second Friday of each month."],
       [/click "Sign Me Up" under Almaden Branch Library$/g, "$&."],
       ["learn fundamentals for photo editing.", "learn the fundamentals of photo editing."],
@@ -3325,6 +3394,15 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Build winter holiday themed projects with micro:bits, a hands-on intro to basic coding and STEM for kids, teens, and families with no experience needed.",
+        "Use micro:bits to build projects themed around the winter holidays. This hands-on introduction to coding and STEM is for kids, teens, and families. No experience is needed.",
+      ],
+      ["capture a live action shot, then add your own touches", "capture a live-action shot, then add your own touches"],
+      [
+        "Make holiday ornaments with all supplies provided, in a family-friendly Friday craft session sponsored by the Pearl Avenue Friends of the Library.",
+        "Make holiday ornaments at a family-friendly Friday craft session sponsored by the Pearl Avenue Friends of the Library. All supplies are provided.",
+      ],
+      [
         "Learn clothing alteration and repair basics, and try out a sewing machine on clothes, stuffed animals, or secondhand finds.",
         "Learn basic alteration and repair techniques and try using a sewing machine on clothes, stuffed animals, or secondhand finds.",
       ],
@@ -3629,7 +3707,10 @@ const EDITS = {
         "Get personalized tech help in Spanish at the Biblioteca Latinoamericana and practice doing the tasks yourself.",
       ],
       ["free play with Legos", "free play with LEGOs"],
-      ["Sip tea and biscuits while chatting with neighbors at this monthly library meetup, bring your own cup.", "Have tea and biscuits while chatting with neighbors at this monthly library meetup; bring your own cup."],
+      [
+        /(?:Have|Sip) tea and biscuits while chatting with neighbors at this monthly library meetup[;,] bring your own cup\./g,
+        "Have tea and biscuits with neighbors at this monthly library meetup. Bring your own cup if you like.",
+      ],
       ["Sip an English-style tea service", "Enjoy an English-style tea service"],
       [/\bApple pencils\b/g, "Apple Pencils"],
       [/a huge collection of (?:Lego|LEGO) and Duplo bricks/g, "a huge collection of LEGO and DUPLO bricks"],
@@ -4942,6 +5023,8 @@ const EDITS = {
   },
   "Palo Alto City Library": {
     title: [
+      PALO_ALTO_FREDERICK_FIFE_AUTHOR_EDIT,
+      [/\b(Drive Your Plow Over the Bones of the Dead by Olga) Togarczuk\b/g, "$1 Tokarczuk"],
       [/^Documentary: UNAFF presents the Panama Deception$/gi, "Documentary: UNAFF presents The Panama Deception"],
       [/^Documentary Screening-Zora Neale Hurston: Claiming Space$/g, "Documentary Screening – Zora Neale Hurston: Claiming a Space"],
     ],
@@ -5263,6 +5346,7 @@ const EDITS = {
       ],
     ],
     blurb: [
+      PALO_ALTO_FREDERICK_FIFE_AUTHOR_EDIT,
       [
         "Join the Graphic Novel Book Club at Mitchell Park Library to discuss the group's latest pick, Thursday evenings.",
         "Discuss the club's latest graphic novel at Mitchell Park Library on Thursday evening.",
