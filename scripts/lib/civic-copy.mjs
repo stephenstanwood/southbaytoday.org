@@ -273,6 +273,12 @@ export function polishCivicTopic(text, options) {
     ).replace(
       /^Action Calendar: a Capital Improvement Programs Status Report, and the City Manager's First Quarter Financial Report/,
       "The action calendar lists a Capital Improvement Programs Status Report and the City Manager's First Quarter Financial Report",
+    ).replace(
+      "; and declaring properties as potential fire hazards from weeds for the Weed Abatement Program, with a hearing set for ",
+      ". The agenda also lists a Weed Abatement Program item to declare that weeds pose potential fire hazards on certain properties, with a hearing set for ",
+    ).replace(
+      /(for a \$[\d,.]+ increase) to fund balance\b/,
+      "$1 in the fund balance",
     );
   }
   if (options?.cityId === "palo-alto" && typeof copy === "string") {
@@ -361,7 +367,10 @@ export function polishCivicTopic(text, options) {
         .replace(/^Council District 6 \(Mulcahy\) had an item seeking retroactive approval and approval of various council-sponsored events, and District 1 \(Kamei\) had an item seeking approval of a proclamation and a Holiday Children Book Drive event\.?$/,
           "Council District 6 (Mulcahy) sought approval for several council-sponsored events, including retroactive approval for some. District 1 (Kamei) sought approval for the Holiday Children Book Drive and its proclamation.");
     }
-    copy = copy.replace(/^(Council District 9 \(Foley\) and District 7 \(Doan\) each had an item seeking retroactive approval of a Senior Symposium and a bus visit to the Vietnam Traveling Memorial Wall, respectively, as council-sponsored events using city funds and donated materials and services)$/,
+    copy = copy.replace(
+      /^Homelessness and housing: Items include (endorsing .+?), actions on affordable housing at /,
+      "Homelessness and housing items include $1, taking action on affordable housing at ",
+    ).replace(/^(Council District 9 \(Foley\) and District 7 \(Doan\) each had an item seeking retroactive approval of a Senior Symposium and a bus visit to the Vietnam Traveling Memorial Wall, respectively, as council-sponsored events using city funds and donated materials and services)$/,
       "$1.");
   }
   // Finish declarative topic sentences, leaving agenda-title fragments alone.

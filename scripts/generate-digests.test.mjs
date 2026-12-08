@@ -1137,17 +1137,19 @@ test("refreshed Golden Oak Court copy identifies the site being divided", () => 
 });
 
 test("Cupertino agenda topics introduce the consent items and reports with complete phrases", () => {
-  const consentItem = "second reading of an ordinance amending Municipal Code Section 2.16.020 on City Council compensation.";
+  const consentItem = "second reading of an ordinance amending Municipal Code Section 2.16.020 on City Council compensation";
   const financialReport = "the City Manager's First Quarter Financial Report for Fiscal Year 2026-27 with a proposed budget " +
-    "modification increasing appropriations by $1,309,701 and revenues by $1,400,939.";
+    "modification increasing appropriations by $1,309,701 and revenues by $1,400,939";
   const cases = [
     [
-      "Consent Calendar (Items 2-12, routine items that may be approved with one motion) includes: " + consentItem,
-      "The consent calendar covers routine Items 2-12, which may be approved in one motion. It includes a " + consentItem,
+      "Consent Calendar (Items 2-12, routine items that may be approved with one motion) includes: " + consentItem +
+        "; and declaring properties as potential fire hazards from weeds for the Weed Abatement Program, with a hearing set for March 2, 2027.",
+      "The consent calendar covers routine Items 2-12, which may be approved in one motion. It includes a " + consentItem +
+        ". The agenda also lists a Weed Abatement Program item to declare that weeds pose potential fire hazards on certain properties, with a hearing set for March 2, 2027.",
     ],
     [
-      "Action Calendar: a Capital Improvement Programs Status Report, and " + financialReport,
-      "The action calendar lists a Capital Improvement Programs Status Report and " + financialReport,
+      "Action Calendar: a Capital Improvement Programs Status Report, and " + financialReport + ", for a $91,238 increase to fund balance.",
+      "The action calendar lists a Capital Improvement Programs Status Report and " + financialReport + ", for a $91,238 increase in the fund balance.",
     ],
   ];
   for (const [before, after] of cases) {
@@ -1155,6 +1157,18 @@ test("Cupertino agenda topics introduce the consent items and reports with compl
     assert.equal(polishCivicTopic(after, { cityId: "cupertino" }), after);
     assert.equal(polishCivicTopic(before, { cityId: "sunnyvale" }), before);
   }
+});
+
+test("San José housing and homelessness agenda items use parallel wording", () => {
+  const plan = "endorsing the Santa Clara County 2026-2030 Community Plan to End Homelessness, " +
+    "amending the agreement with the County's Office of Supportive Housing for Homelessness Prevention System funding";
+  const housing = "affordable housing at 3707 Williams Road, and clarifying city tax exemptions for affordable housing projects.";
+  const before = "Homelessness and housing: Items include " + plan + ", actions on " + housing;
+  const after = "Homelessness and housing items include " + plan + ", taking action on " + housing;
+  const options = { cityId: "san-jose" };
+  assert.equal(polishCivicTopic(before, options), after);
+  assert.equal(polishCivicTopic(after, options), after);
+  assert.equal(polishCivicTopic(before, { cityId: "another-city" }), before);
 });
 
 test("Santa Clara digest distinguishes the rink request from year-end budget business", () => {

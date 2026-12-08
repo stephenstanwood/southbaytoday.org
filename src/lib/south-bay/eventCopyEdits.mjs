@@ -2749,6 +2749,10 @@ const EDITS = {
         "Staff can meet with you without judgment and help you find shelter, food, showers, mental health services, legal help, and more.",
       ],
       [
+        /^(The Social Workers in the Library program offers free advice, [^.]+\. Staff can meet with you [^.]+\.) Free\. No registration required\./g,
+        "$1 No registration is required.",
+      ],
+      [
         "We will try our best to get you connected to any resource we know of that could suit your needs.",
         "We'll do our best to connect you with resources that meet your needs.",
       ],
@@ -5373,6 +5377,14 @@ const EDITS = {
       ["Ctsc-sponsored", "CTSC-sponsored"],
       ["Raffle winner must", "The raffle winner must"],
       ["Register Registration will open", "Registration will open"],
+      [
+        "join the excitement of an egg hunt. Registration will open with spring activity registration.",
+        "join the excitement of an egg hunt. Sign up when spring activity registration opens.",
+      ],
+      [
+        "Your registration includes soccer ball rental, green fees, snacks, and prizes for top overall scores.",
+        "Registration includes a soccer ball rental, green fees, and snacks. Prizes are awarded for the top overall scores.",
+      ],
       ["Deaf and hard of hearing children, along with", "Deaf and hard-of-hearing children, along with"],
       ["Santa only communicates using sign language but an interpreter will be on-site to help translate for friends and family.", "Santa communicates only in sign language, but an interpreter will be on-site to help translate for friends and family."],
       ["about early Cupertino history, the craft of blacksmithing, and learn from our experienced", "about early Cupertino history and the craft of blacksmithing. Learn from our experienced"],
