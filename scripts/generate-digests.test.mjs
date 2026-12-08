@@ -554,6 +554,10 @@ test("the Campbell consent calendar and agenda topics keep their punctuation", (
 
 test("the Palo Alto items keep proposal and zoning details clear", () => {
   const options = { cityId: "palo-alto" };
+  const headline = "Keys School campus expansion with parking garage up for early review";
+  const reviewedHeadline = "Board agenda listed early review of Keys School expansion and parking garage";
+  assert.equal(polishCivicModifiers(headline, options), reviewedHeadline);
+  assert.equal(polishCivicModifiers(reviewedHeadline, options), reviewedHeadline);
   const cases = [
     [
       "The plan includes new buildings, a parking garage, and a lot merger with 3945 El Camino Real, on land zoned Service Commercial (CS) and High-Density Multiple-Family Residential (RM-40).",
@@ -562,6 +566,18 @@ test("the Palo Alto items keep proposal and zoning details clear", () => {
     [
       "The November 30 City Council agenda listed approval of purchase agreements for two Park Boulevard properties. 3525 Park Boulevard was priced at $2,200,000, and 3543 Park Boulevard was also on the list.",
       "Two Park Boulevard purchase agreements were up for approval on the November 30 City Council agenda. One covered 3525 Park Boulevard at $2,200,000. The other covered 3543 Park Boulevard.",
+    ],
+    [
+      "The proposal includes new buildings, a parking garage, and a lot merger with 3945 El Camino Real, on land zoned Service Commercial (CS) and High-Density Multiple-Family Residential (RM-40).",
+      "The proposal includes new buildings, a parking garage, and a merger with the lot at 3945 El Camino Real. The land is zoned Service Commercial (CS) and High-Density Multiple-Family Residential (RM-40).",
+    ],
+    [
+      "The Architectural Review Board's December 3 agenda included a study session on objective design standards for the South of Forest Area (SOFA) Coordinated Area Plan. The item was listed as exempt from CEQA.",
+      "The Architectural Review Board's December 3 agenda included a study session on objective design standards for the South of Forest Area (SOFA) Coordinated Area Plan. The item was listed as exempt from the California Environmental Quality Act.",
+    ],
+    [
+      "The November 30 City Council agenda listed approval of purchase agreements for two Park Boulevard properties. One is 3525 Park Boulevard (APN 132-34-054) at $2,200,000. The other is 3543 Park Boulevard.",
+      "Two Park Boulevard purchase agreements were up for approval on the November 30 City Council agenda. One covered 3525 Park Boulevard (parcel 132-34-054) at $2,200,000. The other covered 3543 Park Boulevard.",
     ],
     [
       "The closed session portion of the agenda listed potential litigation regarding 156 North California Avenue, with the city as defendant.",

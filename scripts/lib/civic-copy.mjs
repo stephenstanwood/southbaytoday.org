@@ -45,6 +45,8 @@ export function polishCivicModifiers(text, { cityId } = {}) {
         "Council agenda lists Axon body camera and Taser contract extension through $1")
       .replace("Cupertino council agenda listed ordinance on council pay",
         "Cupertino council agenda lists an ordinance on member pay")
+      .replace("Keys School campus expansion with parking garage up for early review",
+        "Board agenda listed early review of Keys School expansion and parking garage")
       .replace("Proposal to create La Avenida Cultural District surfaces at Rules Committee",
         "Rules Committee agenda lists La Avenida Cultural District proposal")
       .replace("69-stall surface parking lot proposed on demolished site at 2740 Scott Boulevard",
@@ -213,12 +215,20 @@ export function polishCivicCopy(text, { cityId } = {}) {
       .replace("medium-density mixed use, change its North Ventura area plan designation to match the zoning of the adjacent parcel at 2951 El Camino Real, and add the Olive Avenue parcel as a housing inventory site.",
         "medium-density mixed use and change its North Ventura Coordinated Area Plan designation to match the zoning of the adjacent parcel at 2951 El Camino Real. The changes would support city staff's determination to add the property to the housing inventory.")
       .replace(
-        "The plan includes new buildings, a parking garage, and a lot merger with 3945 El Camino Real, on land zoned Service Commercial (CS) and High-Density Multiple-Family Residential (RM-40).",
-        "The plan includes new buildings, a parking garage, and a merger with the lot at 3945 El Camino Real. The land is zoned Service Commercial (CS) and High-Density Multiple-Family Residential (RM-40).",
+        /(\b(?:plan|proposal) includes new buildings, a parking garage, and) a lot merger with (3945 El Camino Real), on land zoned /,
+        "$1 a merger with the lot at $2. The land is zoned ",
+      )
+      .replace(
+        "Coordinated Area Plan. The item was listed as exempt from CEQA.",
+        "Coordinated Area Plan. The item was listed as exempt from the California Environmental Quality Act.",
       )
       .replace(
         /The November 30 City Council agenda listed approval of purchase agreements for two Park Boulevard properties\. 3525 Park Boulevard was priced at (\$[\d,]+), and 3543 Park Boulevard was also on the list\./,
         "Two Park Boulevard purchase agreements were up for approval on the November 30 City Council agenda. One covered 3525 Park Boulevard at $1. The other covered 3543 Park Boulevard.",
+      )
+      .replace(
+        /The November 30 City Council agenda listed approval of purchase agreements for two Park Boulevard properties\. One is 3525 Park Boulevard \(APN ([\d-]+)\) at (\$[\d,]+)\. The other is 3543 Park Boulevard\./,
+        "Two Park Boulevard purchase agreements were up for approval on the November 30 City Council agenda. One covered 3525 Park Boulevard (parcel $1) at $2. The other covered 3543 Park Boulevard.",
       )
       .replace(
         "The closed session portion of the agenda listed potential litigation regarding 156 North California Avenue, with the city as defendant.",
