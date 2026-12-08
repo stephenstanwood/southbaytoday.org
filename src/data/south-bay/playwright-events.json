@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-08T20:53:37.844Z",
+    "generatedAt": "2026-12-08T21:34:22.144Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
-    "eventCount": 189,
+    "eventCount": 190,
     "sourceCount": 17,
     "sources": [
       "San Jose Jazz (3)",
@@ -14,7 +14,7 @@
       "ICA San José (3)",
       "Children's Discovery Museum (9)",
       "Guadalupe River Park Conservancy (12)",
-      "Santana Row (7)",
+      "Santana Row (8)",
       "City of Cupertino (36)",
       "Opera San José (7)",
       "TheatreWorks Silicon Valley (60)",
@@ -189,8 +189,8 @@
         "id": "santana-row",
         "label": "Santana Row",
         "status": "ok",
-        "count": 7,
-        "liveCount": 7,
+        "count": 8,
+        "liveCount": 8,
         "error": null,
         "sources": [
           "Santana Row"
@@ -1109,7 +1109,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-08",
-        "checkedAt": "2026-12-08T20:52:27.650Z"
+        "checkedAt": "2026-12-08T21:33:16.168Z"
       }
     },
     {
@@ -1132,7 +1132,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-15",
-        "checkedAt": "2026-12-08T20:52:27.650Z"
+        "checkedAt": "2026-12-08T21:33:16.168Z"
       }
     },
     {
@@ -1155,7 +1155,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-08",
-        "checkedAt": "2026-12-08T20:52:27.652Z"
+        "checkedAt": "2026-12-08T21:33:16.169Z"
       }
     },
     {
@@ -1178,7 +1178,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-08T20:52:27.654Z"
+        "checkedAt": "2026-12-08T21:33:16.169Z"
       }
     },
     {
@@ -1201,7 +1201,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-08T20:52:27.655Z"
+        "checkedAt": "2026-12-08T21:33:16.169Z"
       }
     },
     {
@@ -1224,7 +1224,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-13",
-        "checkedAt": "2026-12-08T20:52:27.655Z"
+        "checkedAt": "2026-12-08T21:33:16.169Z"
       }
     },
     {
@@ -1247,7 +1247,30 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-14",
-        "checkedAt": "2026-12-08T20:52:27.655Z"
+        "checkedAt": "2026-12-08T21:33:16.169Z"
+      }
+    },
+    {
+      "id": "ba99507c4257",
+      "title": "New Year's Eve on The Row",
+      "date": "2026-12-31",
+      "displayDate": "Thu, Dec 31",
+      "time": "12:00 AM",
+      "endTime": "11:30 AM",
+      "venue": "Santana Row",
+      "address": "377 Santana Row, San Jose, CA 95128",
+      "city": "san-jose",
+      "category": "community",
+      "cost": null,
+      "description": "DECEMBER 31, 2026  Ring in 2027 at Santana Row. Make New Year’s Eve unforgettable in the heart of San Jose with dinner, drinks, and midnight celebrations! Discover exclusive offers from your favorite restaurants and hotel. Dine, celebrate, and welcome an amazing 2027.Suspiro – Celebrate New Year’s Eve with a special NYE featured menu alongside the classic menu, served 11:30 AM to 11 PM on December 31 (reservations recommended). After dinner, head to SBAR for the Retro Glam Party, with special drinks made just for the occasion and a countdown to 2027, from 5 PM to 2 AM. The party is walk-in only, so anyone on the Row that night can join. Suspiro also serves brunch and its Trio de Ceviches on January 1 from 10:30 AM to 11 PM. Make a reservation HERE.Fitoor – Give your last night of 2026 a grand entrance at Fitoor’s GLAM & GLITZ New Year’s Eve celebration. Enjoy live entertainment, signature cocktails, small bites, a champagne toast, and a midnight balloon drop. Join us December 31 from 10:00 PM to 1:00 AM. Book your VIP table HERE.Oveja Negra (at Hotel Valencia) – Welcome 2027 beneath the stars in Oveja Negra’s tented courtyard at Hotel Valencia Santana Row on …",
+      "url": "https://santanarow.com/event/new-years-eve-on-the-row/",
+      "source": "Santana Row",
+      "kidFriendly": false,
+      "occurrenceEvidence": {
+        "kind": "first-party-calendar",
+        "sourceUrl": "https://www.santanarow.com/events/",
+        "date": "2026-12-31",
+        "checkedAt": "2026-12-08T21:33:16.169Z"
       }
     },
     {
@@ -3049,7 +3072,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-26",
         "date": "2026-12-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-08T20:52:51.443Z"
+        "checkedAt": "2026-12-08T21:33:35.340Z"
       }
     },
     {
@@ -3073,7 +3096,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-1",
         "date": "2026-12-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-08T20:52:51.444Z"
+        "checkedAt": "2026-12-08T21:33:35.340Z"
       }
     },
     {
@@ -3097,7 +3120,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-27",
         "date": "2026-12-11",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-08T20:52:51.444Z"
+        "checkedAt": "2026-12-08T21:33:35.341Z"
       }
     },
     {
@@ -3121,7 +3144,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-28",
         "date": "2026-12-14",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-08T20:52:51.447Z"
+        "checkedAt": "2026-12-08T21:33:35.342Z"
       }
     },
     {
@@ -3145,7 +3168,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/wang-leehom",
         "date": "2026-12-19",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-08T20:52:51.448Z"
+        "checkedAt": "2026-12-08T21:33:35.342Z"
       }
     },
     {
@@ -3169,7 +3192,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-29",
         "date": "2026-12-26",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-08T20:52:51.448Z"
+        "checkedAt": "2026-12-08T21:33:35.342Z"
       }
     },
     {
@@ -3193,7 +3216,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
         "date": "2026-12-27",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-08T20:52:51.448Z"
+        "checkedAt": "2026-12-08T21:33:35.342Z"
       }
     },
     {
@@ -3217,7 +3240,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-08T20:52:51.448Z"
+        "checkedAt": "2026-12-08T21:33:35.342Z"
       }
     },
     {
@@ -3241,7 +3264,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-08T20:52:51.448Z"
+        "checkedAt": "2026-12-08T21:33:35.342Z"
       }
     },
     {
@@ -3265,7 +3288,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-08T20:52:51.448Z"
+        "checkedAt": "2026-12-08T21:33:35.342Z"
       }
     },
     {
@@ -3289,7 +3312,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-32",
         "date": "2027-01-04",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-08T20:52:51.448Z"
+        "checkedAt": "2026-12-08T21:33:35.342Z"
       }
     },
     {
@@ -3313,7 +3336,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-33",
         "date": "2027-01-06",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-08T20:52:51.448Z"
+        "checkedAt": "2026-12-08T21:33:35.342Z"
       }
     },
     {
