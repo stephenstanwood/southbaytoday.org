@@ -269,6 +269,22 @@
         "provider": "civicclerk",
         "observedDate": "2026-12-08",
         "sourceUrl": "https://milpitasca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-07T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
+      },
+      "following": {
+        "date": "2026-12-15",
+        "displayDate": "Tue, Dec 15",
+        "startTime": "19:00",
+        "bodyName": "City Council Regular Meeting",
+        "location": null,
+        "closedSession": false,
+        "url": "https://www.milpitas.gov/881/Meeting-Schedule",
+        "agendaItems": [],
+        "confirmation": {
+          "status": "confirmed",
+          "provider": "City of Milpitas adopted meeting schedule",
+          "observedDate": "2026-12-15",
+          "sourceUrl": "https://www.milpitas.gov/881/Meeting-Schedule"
+        }
       }
     },
     "los-altos": {
