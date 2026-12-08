@@ -4008,10 +4008,10 @@ export const TECH_PULSE = [
 export interface TechMilestone {
   id: string;
   company: string;
-  city: string;           // headquarters city
+  city: string;           // headquarters associated with the milestone
   foundedYear: number;
   month: number;          // 1-12
-  day: number;            // 1-31
+  day: number;            // day used for the display window and anniversary posts
   tagline: string;        // one-line company description
   anniversaryNote: string; // what makes this milestone notable
   url?: string;           // official company URL
@@ -4027,9 +4027,11 @@ export const TECH_MILESTONES: TechMilestone[] = [
     foundedYear: 1976,
     month: 4,
     day: 1,
-    tagline: "Consumer electronics, software, and services — founded in the garage of the Jobs family home in Los Altos.",
-    anniversaryNote: "Apple celebrates its {ordinal} anniversary this month. From the garage at 2066 Crist Drive in Los Altos — a designated historic resource, and the Cupertino company's actual birthplace — to the first company ever valued at $3 trillion, it's the most consequential story in Silicon Valley history.",
-    url: "https://en.wikipedia.org/wiki/History_of_Apple_Inc.",
+    tagline: "Steve Jobs, Steve Wozniak, and Ron Wayne formed the Apple Computer partnership on April 1, 1976.",
+    // Los Altos lists the Jobs family garage in its Historic Resources Inventory.
+    // https://www.losaltosca.gov/DocumentCenter/View/1473/Section-IV---Historic-Resources-PDF#page=1
+    anniversaryNote: "Apple marks its {ordinal} anniversary this month. Steve Jobs, Steve Wozniak, and Ron Wayne formed the partnership in April 1976. The Jobs family garage in Los Altos is on the city's historic resources inventory. Apple incorporated in January 1977.",
+    url: "https://computerhistory.org/apple-timeline/",
     chmExhibit: "Apple at 50",
   },
   {
@@ -4050,9 +4052,11 @@ export const TECH_MILESTONES: TechMilestone[] = [
     foundedYear: 1968,
     month: 7,
     day: 18,
-    tagline: "Semiconductor giant that put Silicon in Silicon Valley, founded 1968.",
-    anniversaryNote: "Robert Noyce and Gordon Moore founded Intel on July 18, 1968 — the company that literally named the era.",
-    url: "https://en.wikipedia.org/wiki/Intel",
+    tagline: "Robert Noyce and Gordon Moore incorporated Intel on July 18, 1968.",
+    // Intel's timeline documents the move from Mountain View to Santa Clara in 1971.
+    // https://timeline.intel.com/1971/intel%27s-first-company-owned-facility
+    anniversaryNote: "Robert Noyce and Gordon Moore incorporated Intel on July 18, 1968. The company began operations that August in a leased building in Mountain View and moved to its own facility in Santa Clara in 1971.",
+    url: "https://www.intel.com/content/www/us/en/history/virtual-vault/articles/intels-founding.html",
   },
   {
     id: "cisco",
@@ -4138,9 +4142,9 @@ export const TECH_MILESTONES: TechMilestone[] = [
     foundedYear: 1982,
     month: 2,
     day: 24,
-    tagline: "Founded at Stanford in 1982, Sun built the workstations and servers that powered the internet age before Oracle acquired it in 2010.",
-    anniversaryNote: "Sun Microsystems was founded February 24, 1982, by Stanford students Scott McNealy, Andy Bechtolsheim, and Vinod Khosla. 'The network is the computer' was their rallying cry — and they were right. Java and Solaris are Sun's lasting contributions to computing.",
-    url: "https://en.wikipedia.org/wiki/Sun_Microsystems",
+    tagline: "Sun Microsystems grew out of a workstation Andy Bechtolsheim built at Stanford.",
+    anniversaryNote: "Stanford alumni Andy Bechtolsheim, Vinod Khosla, and Scott McNealy incorporated Sun Microsystems in February 1982. Bill Joy, who helped develop Berkeley Unix, joined soon after and led Sun's software work. The company took its name from the Stanford University Network.",
+    url: "https://computerhistory.org/events/sun-founders-panel/",
     defunct: true,
   },
   {
@@ -4242,9 +4246,11 @@ export const TECH_MILESTONES: TechMilestone[] = [
     foundedYear: 1971,
     month: 11,
     day: 15,
-    tagline: "The world's first commercial microprocessor — designed at Intel in Santa Clara and published November 15, 1971.",
-    anniversaryNote: "On November 15, 1971, Intel published the 4004 — the world's first commercially available microprocessor. Designed by Ted Hoff, Federico Faggin, and Stan Mazor at Intel's Santa Clara facility, it packed 2,300 transistors onto a chip the size of a fingernail. Every CPU, GPU, and smartphone chip today is a direct descendant of this moment. The entire digital age begins here, in Santa Clara.",
-    url: "https://en.wikipedia.org/wiki/Intel_4004",
+    tagline: "Intel announced the commercial release of its 4004 microprocessor on November 15, 1971.",
+    // Intel's timeline gives the announcement date and the 2,300-transistor count.
+    // https://timeline.intel.com/1971/the-first-programmable-microprocessor%3A-the-4004
+    anniversaryNote: "The Intel 4004 began as a project for Japanese calculator maker Busicom. Intel engineers Ted Hoff, Federico Faggin, and Stan Mazor worked with Busicom's Masatoshi Shima on the chipset. The 4004 put a programmable processor with 2,300 transistors on one chip.",
+    url: "https://www.intel.com/content/www/us/en/history/virtual-vault/articles/the-intel-4004.html",
     defunct: false,
   },
   {
@@ -4266,21 +4272,25 @@ export const TECH_MILESTONES: TechMilestone[] = [
     foundedYear: 1972,
     month: 6,
     day: 27,
-    tagline: "The company that invented the video game industry — founded in Sunnyvale by Nolan Bushnell and Ted Dabney on June 27, 1972.",
-    anniversaryNote: "Atari was founded June 27, 1972 in Sunnyvale by Nolan Bushnell and Ted Dabney. Their first product, Pong — a coin-operated arcade cabinet — launched the entire video game industry from a Sunnyvale warehouse. Within a few years, Atari was the fastest-growing company in American history. Before Nintendo, before Sony, before Xbox: it all started here.",
-    url: "https://en.wikipedia.org/wiki/Atari",
+    tagline: "Nolan Bushnell and Ted Dabney founded Atari on June 27, 1972. Its first hit was the arcade game Pong.",
+    // https://www.computerhistory.org/siliconengine/companies/
+    anniversaryNote: "Nolan Bushnell and Ted Dabney had already designed the arcade game Computer Space before they founded Atari. Engineer Allan Alcorn built the Pong prototype, which Atari tested at Andy Capp's bar in Sunnyvale in 1972.",
+    url: "https://computerhistory.org/stories/computers-and-games-love-story/",
     defunct: true,
   },
   {
     id: "palm-computing",
     company: "Palm Computing",
-    city: "Santa Clara",
+    city: "Los Altos",
     foundedYear: 1992,
-    month: 1,
-    day: 14,
-    tagline: "Creator of the Palm Pilot, the device that made the personal digital assistant mainstream — founded in Santa Clara in 1992.",
-    anniversaryNote: "Palm Computing was founded in January 1992 in Santa Clara by Jeff Hawkins and Donna Dubinsky. Their Palm Pilot, launched in 1996, was the first PDA most people actually used — a million sold in the first 18 months. Before the iPhone, before Android, before smartwatches: the Palm Pilot was Silicon Valley's first great attempt to put a computer in everyone's pocket.",
-    url: "https://en.wikipedia.org/wiki/Palm,_Inc.",
+    // Palm's first public software announcement gives an exact date.
+    month: 2,
+    day: 19,
+    tagline: "Palm Computing announced plans to develop handheld software on February 19, 1992.",
+    // Palm's anniversary timeline dates its founding to January and Dubinsky's arrival later.
+    // https://www.pencomputing.com/palm/palm_timeline.pdf
+    anniversaryNote: "Jeff Hawkins founded Palm Computing in January 1992, and Donna Dubinsky joined later that year. The company announced its handheld software work from Menlo Park on February 19. By 1993 it was based in Los Altos, where it went on to develop the Pilot organizer.",
+    url: "https://archive.computerhistory.org/resources/access/text/2022/12/102776430-05-01-acc.pdf#page=39",
     defunct: true,
   },
   {
@@ -4397,9 +4407,9 @@ export const TECH_MILESTONES: TechMilestone[] = [
     foundedYear: 1997,
     month: 9,
     day: 28,
-    tagline: "The ad campaign that announced Apple's return from the brink — 'Think Different' launched September 28, 1997, one year before Apple's comeback was complete.",
-    anniversaryNote: "On September 28, 1997, Apple aired 'Think Different' during the Emmy Awards — the most important advertisement in Silicon Valley history. Steve Jobs had returned to Cupertino three months earlier to find a company that had lost $1 billion in a single year, was by his own account about 90 days from insolvency, and whose stock had fallen 80% from its peak. The spot showed no products. No prices. Just black-and-white photos of Einstein, Gandhi, Picasso, Amelia Earhart, Muhammad Ali, and Martin Luther King Jr., over a voiceover: 'Here's to the crazy ones.' The campaign — created with TBWA\\Chiat\\Day — was a declaration that Apple still stood for something. Within a year the iMac launched in translucent Bondi blue, and Apple closed fiscal 1998 with a $309 million profit — its first in years. The iPod was still three years out. By 2012, Apple was the most valuable company on Earth. It started with a 60-second commercial on a September Sunday in Cupertino.",
-    url: "https://en.wikipedia.org/wiki/Think_different",
+    tagline: "Apple's first 'Think Different' commercial aired during ABC's broadcast of Toy Story on September 28, 1997.",
+    anniversaryNote: "Apple and TBWA Chiat/Day launched the campaign with a 60-second spot during ABC's broadcast of Toy Story. The ad featured black-and-white images of people including Albert Einstein, Amelia Earhart, and Muhammad Ali. The campaign also ran in print and on billboards.",
+    url: "https://www.mactech.com/1997/09/27/md1-apple-launches-brand-advertising-campaign/",
     defunct: false,
   },
   {
@@ -4428,14 +4438,16 @@ export const TECH_MILESTONES: TechMilestone[] = [
   },
   {
     id: "palmpilot-launch",
-    company: "PalmPilot",
-    city: "Santa Clara",
+    company: "Pilot 1000 and 5000",
+    city: "Los Altos",
     foundedYear: 1996,
-    month: 3,
-    day: 10,
-    tagline: "The PDA that put a computer in your pocket — the PalmPilot 1000 and 5000 shipped March 10, 1996, a year before the smartphone era anyone imagined.",
-    anniversaryNote: "On March 10, 1996, US Robotics shipped the PalmPilot 1000 and 5000 — the first PDAs that people actually carried everywhere. Jeff Hawkins and Donna Dubinsky's Santa Clara company (Palm Computing, acquired by US Robotics in 1995) had built the device Hawkins famously prototyped by carrying a block of wood the size of a shirt pocket. The PalmPilot sold a million units in its first 18 months. Before the BlackBerry, before the iPhone, before Android: the Palm Pilot was Silicon Valley's proof that a computer could fit in your hand. Every smartphone you use today owes something to what shipped from Santa Clara in March 1996.",
-    url: "https://en.wikipedia.org/wiki/PalmPilot",
+    month: 1,
+    day: 29,
+    tagline: "U.S. Robotics announced the Pilot 1000 and 5000 handheld organizers on January 29, 1996.",
+    // Palm's trademark filing distinguishes the 1996 Pilot and 1997 PalmPilot models.
+    // https://ttabvue.uspto.gov/ttabvue/ttabvue-91154759-OPP-17.pdf#page=24
+    anniversaryNote: "U.S. Robotics announced the Pilot 1000 and 5000 in January 1996. Developed by Palm Computing in Los Altos, the organizers went on sale that March and could sync contacts and appointments with a PC. The PalmPilot Personal and Professional followed in March 1997.",
+    url: "https://www.palminfocenter.com/news/8493/pilot-1000-retrospective",
     defunct: true,
   },
   {
@@ -4535,9 +4547,11 @@ export const TECH_MILESTONES: TechMilestone[] = [
     foundedYear: 2007,
     month: 6,
     day: 29,
-    tagline: "The original iPhone went on sale June 29, 2007 — the Cupertino product that turned a Macworld demo into the device the world carries in its pocket.",
-    anniversaryNote: "On June 29, 2007, the original iPhone went on sale at 6 p.m. local time, almost six months after Steve Jobs first showed it off at Macworld. Lines wrapped around Apple and AT&T stores for days beforehand — the most anticipated gadget launch the industry had ever seen. It shipped in two models, a 4GB at $499 and an 8GB at $599, both tied to a two-year AT&T contract, and Apple reported selling 270,000 units in the first 30 hours. There was no App Store yet, no copy-and-paste, no 3G — and it still rewrote the rules: a full-screen multi-touch phone with a real web browser at a moment when rivals were still selling keyboards and styluses. The hardware, the software, and the launch were all designed on Apple's campus in Cupertino, and within a decade the iPhone had become the best-selling consumer electronics product in history.",
-    url: "https://en.wikipedia.org/wiki/IPhone_(1st_generation)",
+    tagline: "The original iPhone went on sale in the U.S. on June 29, 2007, at Apple and select AT&T stores.",
+    // Apple's Form 10-Q gives the sales count through June 30.
+    // https://www.sec.gov/Archives/edgar/data/320193/000110465907059873/a07-19295_110q.htm
+    anniversaryNote: "The original iPhone went on sale at 6 p.m. local time on June 29, 2007. The 4 GB model cost $499 and the 8 GB model cost $599. Apple reported 270,000 iPhones sold through June 30, the end of its fiscal quarter.",
+    url: "https://www.apple.com/newsroom/2007/06/28iPhone-Premieres-This-Friday-Night-at-Apple-Retail-Stores/",
     defunct: false,
   },
 ];
