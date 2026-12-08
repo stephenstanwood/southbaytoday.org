@@ -49725,6 +49725,18 @@
     "https://events.scu.edu/arts-and-sciences/event/510201-the-sinatra-series-creating-momentum-through-dance-le": {
       "image": "https://events.scu.edu/live/image/gid/10/width/1260/height/630/crop/1/10902_Photo_by_Oscar_ORyan...jpg",
       "fetchedAt": "2026-12-08T03:22:15.906Z"
+    },
+    "https://events.sjsu.edu/event/womens-basketball-san-jose-state-vs-air-force-7809": {
+      "image": null,
+      "rejected": "https://localist-images.azureedge.net/platform/logo/scaled/31149777678971/605f28de17e0ea10468f7bc6a7460f27f87f0c2b.png",
+      "rejectReason": "filename pattern",
+      "fetchedAt": "2026-12-08T08:37:05.090Z"
+    },
+    "https://events.sjsu.edu/event/womens-basketball-san-jose-state-vs-new-mexico-713": {
+      "image": null,
+      "rejected": "https://localist-images.azureedge.net/platform/logo/scaled/31149777678971/605f28de17e0ea10468f7bc6a7460f27f87f0c2b.png",
+      "rejectReason": "filename pattern",
+      "fetchedAt": "2026-12-08T08:37:05.237Z"
     }
   },
   "byFingerprint": {
@@ -53824,5 +53836,5 @@
       "generatedAt": "2026-12-07T23:18:40.656Z"
     }
   },
-  "generatedAt": "2026-12-08T03:22:15.924Z"
+  "generatedAt": "2026-12-08T08:37:05.255Z"
 }
