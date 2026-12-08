@@ -277,6 +277,7 @@ Return ONLY a JSON array of 8 objects (4 S-codes ranked best-first, then 4 U-cod
         time: e.time,
         endTime: e.endTime,
         city: e.city,
+        locality: e.locality,
         venue: isFestivalMeetup && e.venue ? `${e.venue} (meeting point)` : e.venue,
         cost: e.cost,
         url: e.url,
