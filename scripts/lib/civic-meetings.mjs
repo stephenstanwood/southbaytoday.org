@@ -305,7 +305,7 @@ export function onlyConfirmedMeetings(meetings) {
   );
 }
 
-function isCancelledCivicClerkEvent(event) {
+export function isCancelledCivicClerkEvent(event) {
   // Los Altos kept the regular title for its November 10, 2026 meeting and
   // published a cancellation notice as the only agenda (event 2111).
   const files = Array.isArray(event.publishedFiles) ? event.publishedFiles : [];
