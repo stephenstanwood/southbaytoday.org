@@ -6,6 +6,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { polishCivicCopy, polishCivicModifiers, polishCivicTopic } from "./lib/civic-copy.mjs";
+import { recoverDocketCityDigest } from "./lib/docket-city-digest.mjs";
 
 const scripts = dirname(fileURLToPath(import.meta.url));
 const cities = ["campbell", "saratoga", "los-altos", "los-gatos", "san-jose", "mountain-view", "sunnyvale", "cupertino", "santa-clara", "milpitas", "palo-alto"];
@@ -13,6 +14,7 @@ const CAMPBELL_NOV_17_ID = "2d32a975-87ba-41aa-9897-6233cdfc7e72";
 const MOUNTAIN_VIEW_COUNCIL_URL = "https://mountainview.legistar.com/MeetingDetail.aspx?LEGID=3369";
 function run({ publishedDate = "2026-10-15", unavailable = false, runs = 1, campbellRecord = null, losGatosRecord = null,
   campbellPdEoc = false, santaClaraDate = null, santaClaraCouncilDate = null, sunnyvaleCalendar = null, mountainView = false, now,
+  docketCity = null,
   keyTopics = ['Review of winter storm preparedness activities', 'Proposed stream corridor protection changes'],
   summary = "The agenda listed winter storm preparedness and proposed changes to stream corridor protection." } = {}) {
   const root = mkdtempSync(join(tmpdir(), "sbt-digest-source-"));
@@ -40,6 +42,12 @@ function run({ publishedDate = "2026-10-15", unavailable = false, runs = 1, camp
       writeFileSync(join(root, "src/data/south-bay/upcoming-meetings.json"), JSON.stringify({
         meetings: { sunnyvale: sunnyvaleCalendar },
       }));
+    }
+    const archive = join(root, "stoa-council-archive.json");
+    if (docketCity) {
+      previous.sunnyvale.meetingDateIso = "2026-12-01";
+      previous.sunnyvale.carriedForwardRuns = 3;
+      writeFileSync(archive, JSON.stringify(docketCity.stoaArchive));
     }
     const output = join(root, "src/data/south-bay/digests.json");
     writeFileSync(output, JSON.stringify(previous));
@@ -75,8 +83,16 @@ function run({ publishedDate = "2026-10-15", unavailable = false, runs = 1, camp
         { EventId: 4529, EventDate: '2026-11-17T00:00:00', EventBodyName: 'City Council',
           EventInSiteURL: 'https://sunnyvaleca.legistar.com/MeetingDetail.aspx?LEGID=4529' },
       ];
+      const archive = ${JSON.stringify(docketCity?.pages ?? null)};
       globalThis.fetch = async (input, init) => {
         const url = new URL(String(input));
+        if (archive && url.hostname === 'webapi.legistar.com') {
+          return new Response('Legistar access denied', { status: 403 });
+        }
+        if (archive && Object.hasOwn(archive, url.href)) {
+          const value = archive[url.href];
+          return typeof value === 'string' ? new Response(value) : Response.json(value);
+        }
         if (url.hostname === 'www.stoa.works' && url.pathname === '/api/council-meetings') {
           if (url.searchParams.get('city') === 'Mountain View' && mountainView) {
             return Response.json({records: [{
@@ -211,7 +227,8 @@ function run({ publishedDate = "2026-10-15", unavailable = false, runs = 1, camp
     rmSync(capture, { force: true });
     log = execFileSync(process.execPath, ["--import", join(root, "source-mocks.mjs"), join(root, "scripts/generate-digests.mjs")], {
       cwd: root, encoding: "utf8", timeout: 30_000,
-      env: { ...process.env, ANTHROPIC_API_KEY: "offline-fixture", SBT_NOTIFICATION_TEST_DIR: join(root, "notifications"), SBT_GENERATION_CACHE_DIR: join(root, "cache") },
+      env: { ...process.env, ANTHROPIC_API_KEY: "offline-fixture", SBT_STOA_COUNCIL_ARCHIVE: archive,
+        SBT_NOTIFICATION_TEST_DIR: join(root, "notifications"), SBT_GENERATION_CACHE_DIR: join(root, "cache") },
       stdio: ["ignore", "pipe", "pipe"],
     });
     try { requestCounts.push(JSON.parse(readFileSync(capture)).length); } catch { requestCounts.push(0); }
@@ -247,6 +264,137 @@ test("a rerun recovers before the published-date guard instead of becoming stuck
   assert.equal(digests["palo-alto"].body, "City Council");
   assert.equal(digests["palo-alto"].carriedForward, undefined);
   assert.equal(prompts.length, 1);
+});
+
+const docketOrigin = "https://www.docketcity.com";
+const docketIndex = docketOrigin + "/api/v1/jurisdictions/ca/sunnyvale/meetings?limit=60";
+const docketListing = docketOrigin + "/ca/sunnyvale/meetings";
+const docketAgenda = docketOrigin + "/ca/sunnyvale/meeting/515403";
+const officialSunnyvale = "https://sunnyvaleca.legistar.com/MeetingDetail.aspx?LEGID=4530";
+const parking = "Consider a change to residential off-street parking requirements";
+const crossing = "Award a five-year contract for school crossing guard services";
+const museum = "Review additional funding for the Orchard Heritage Park Museum expansion";
+function docketFixture() {
+  const date = "2026-12-01";
+  const row = {
+    ext_id: "4530", body_name: "City Council", date, time: "5:30 PM", status: "Final",
+    source_url: officialSunnyvale, item_count: 3,
+  };
+  const pages = {
+    [docketOrigin + "/robots.txt"]: "User-agent: *\nAllow: /\nDisallow: /admin/\n",
+    [docketIndex]: { results: [
+      { ...row, ext_id: "4531", date: "2026-12-31" },
+      { ...row, ext_id: "4600", body_name: "Audit Committee", date: "2026-12-07" },
+      { ...row, ext_id: "4532", date: "2026-12-07", status: "Cancelled" },
+      { ...row, ext_id: "4533", date: "2026-12-06", body_name: "City Council Closed Session" },
+      row,
+    ] },
+    [docketListing]: '<a class="row" href="/ca/sunnyvale/meeting/515403">' +
+      '<span class="row-title">City Council</span><span class="row-meta"><span>Dec 1, 2026</span></span></a>',
+    [docketAgenda]: '<h1 class="doc">City Council</h1><div class="docmeta">' +
+      '<span>December 1, 2026</span><span>·</span><span>5:30 PM</span><span>Final</span></div>' +
+      `<a href="${officialSunnyvale}">Official record ↗</a><h2 class="sec">Agenda — 3 items</h2>` +
+      '<ol class="agenda">' + [parking, crossing, museum].map((title, i) =>
+        `<li id="item-${i}"><span class="num">${i + 1}.</span><span class="t">${title}</span></li>`).join("") + "</ol>",
+  };
+  return { row, pages, stoaArchive: [{
+    city: "Sunnyvale", date, legistarEventId: 4530, legistarBodyName: "City Council",
+    fullAgendaText: parking + ". " + crossing,
+  }] };
+}
+
+const sunnyvaleConfirmation = {
+  date: "2026-12-08", startTime: "18:45", closedSession: false, bodyName: "City Council",
+  confirmation: {
+    status: "confirmed", provider: "Sunnyvale City Clerk public meetings calendar",
+    observedDate: "2026-12-08", sourceUrl: "https://calendar.google.com/calendar/",
+  },
+};
+
+test("the generator recovers a complete, independently verified agenda when Legistar returns 403", () => {
+  const docketCity = docketFixture();
+  const { digests, prompts } = run({ docketCity, sunnyvaleCalendar: sunnyvaleConfirmation, now: "2026-12-08T11:30:00Z" });
+  const card = digests.sunnyvale;
+  assert.equal(card.meetingDateIso, "2026-12-01");
+  assert.equal(card.body, "City Council");
+  assert.equal(card.sourceUrl, officialSunnyvale);
+  assert.equal(card.agendaArchiveUrl, docketAgenda);
+  assert.equal(card.carriedForwardRuns, undefined);
+  assert.deepEqual(card.sourceHealth, { provider: "Legistar", status: "error", detail: "HTTP 403" });
+  assert.match(JSON.stringify(prompts), /Orchard Heritage Park Museum expansion/);
+  assert.doesNotMatch(JSON.stringify(prompts), /Award of construction contract for Plaza del Sol/);
+});
+
+test("archive metadata alone cannot reset a carry-forward streak", () => {
+  const docketCity = docketFixture();
+  docketCity.stoaArchive[0].legistarEventId = 9999;
+  const { digests, previous, prompts } = run({ docketCity, sunnyvaleCalendar: sunnyvaleConfirmation, now: "2026-12-08T11:30:00Z" });
+  const card = digests.sunnyvale;
+  assert.equal(card.carriedForwardRuns, 4);
+  assert.equal(card.carryForwardReason, "source-regressed");
+  assert.equal(card.sourceUrl, previous.sunnyvale.sourceUrl);
+  assert.equal(card.summary, previous.sunnyvale.summary);
+  assert.doesNotMatch(JSON.stringify(prompts), /Orchard Heritage Park Museum expansion/);
+});
+
+test("the archive refuses a partial agenda, mismatched source link and disallowed detail path", async t => {
+  const { pages, stoaArchive } = docketFixture();
+  const requests = [];
+  t.mock.method(globalThis, "fetch", async url => {
+    requests.push(url);
+    const value = pages[url];
+    return typeof value === "string" ? new Response(value) : Response.json(value ?? {});
+  });
+  const options = {
+    config: { city: "sunnyvale", stoaCity: "Sunnyvale", legistarApi: "sunnyvaleca" },
+    today: "2026-12-08", clock: "03:30", publishedDate: "2026-12-01", stoaArchive,
+  };
+  const original = pages[docketAgenda];
+  pages[docketAgenda] = original.replace(/<li id="item-2">.*?<\/li>/, "");
+  await assert.rejects(recoverDocketCityDigest(options), /items are missing/);
+  pages[docketAgenda] = original.replace("LEGID=4530", "LEGID=9999");
+  await assert.rejects(recoverDocketCityDigest(options), /did not provide the indexed council agenda/);
+  pages[docketAgenda] = original;
+  pages[docketOrigin + "/robots.txt"] += "Disallow: /ca/sunnyvale/meeting/\n";
+  const count = requests.filter(url => url === docketAgenda).length;
+  await assert.rejects(recoverDocketCityDigest(options), /policy excludes/);
+  assert.equal(requests.filter(url => url === docketAgenda).length, count);
+});
+
+test("the archive respects the published date and a newer started official council slot", async t => {
+  const { pages, stoaArchive } = docketFixture();
+  t.mock.method(globalThis, "fetch", async url => {
+    const value = pages[url];
+    return typeof value === "string" ? new Response(value) : Response.json(value ?? {});
+  });
+  const options = {
+    config: { city: "sunnyvale", stoaCity: "Sunnyvale", legistarApi: "sunnyvaleca" },
+    today: "2026-12-08", clock: "03:30", publishedDate: "2026-12-01", stoaArchive, calendar: sunnyvaleConfirmation,
+  };
+  assert.equal((await recoverDocketCityDigest(options)).date, "2026-12-01");
+  await assert.rejects(recoverDocketCityDigest({ ...options, publishedDate: "2026-12-02" }), /at or after 2026-12-02/);
+  await assert.rejects(recoverDocketCityDigest({ ...options, clock: "20:00" }), /at or after 2026-12-08/);
+});
+
+test("a same-day archived agenda needs an exact started public slot or the Stoa record as well", async t => {
+  const { pages, row } = docketFixture();
+  row.date = "2026-12-08";
+  row.time = "6:45 PM";
+  pages[docketListing] = pages[docketListing].replace("Dec 1, 2026", "Dec 8, 2026");
+  pages[docketAgenda] = pages[docketAgenda].replace("December 1, 2026", "December 8, 2026").replace("5:30 PM", "6:45 PM");
+  t.mock.method(globalThis, "fetch", async url => {
+    const value = pages[url];
+    return typeof value === "string" ? new Response(value) : Response.json(value ?? {});
+  });
+  const options = {
+    config: { city: "sunnyvale", stoaCity: "Sunnyvale", legistarApi: "sunnyvaleca" },
+    today: "2026-12-08", clock: "20:00", publishedDate: "2026-12-01", calendar: sunnyvaleConfirmation,
+  };
+  await assert.rejects(recoverDocketCityDigest({ ...options, clock: "18:44" }), /no eligible council agenda/);
+  assert.equal((await recoverDocketCityDigest(options)).date, "2026-12-08");
+  await assert.rejects(recoverDocketCityDigest({ ...options, stoaArchive: [{
+    city: "Sunnyvale", date: "2026-12-08", legistarEventId: 4530, legistarBodyName: "Audit Committee",
+  }] }), /different date or body/);
 });
 
 test("the Campbell transcript keeps the verified agenda link for its record and meeting date", () => {

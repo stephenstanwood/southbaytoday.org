@@ -13,6 +13,7 @@
  */
 
 import { readFileSync } from "fs";
+import { homedir } from "node:os";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
 import { cachedGeneration } from "./lib/generation-cache.mjs";
@@ -27,6 +28,7 @@ import { writeFileAtomic } from "./lib/io.mjs";
 import { polishCivicCopy, polishCivicTopic } from "./lib/civic-copy.mjs";
 import { catSignal } from "./lib/notify.mjs";
 import { agendaTextForMeeting, recoverLegistarDigestSource, recoverPrimeGovDigestSource, recoverUnattributedMeetingAgenda } from "./lib/digest-source.mjs";
+import { recoverDocketCityDigest } from "./lib/docket-city-digest.mjs";
 import { hasUnsupportedMeetingAction, hasUnscopedMeetingCancellation } from "./lib/around-town-meetings.mjs";
 import { ptClockString } from "./social/lib/pt-clock.mjs";
 import {
@@ -229,10 +231,10 @@ async function fetchStoaMeetings() {
 // instead. Ordered by preference: Legistar returns structured event items, the
 // rest return an agenda document this has to parse. A city with no entry here
 // has no fallback — it carries forward and the freshness audit says so.
-function pastMeetingFallback(config) {
+function pastMeetingFallback(config, onLegistarUnavailable) {
   if (config.legistarApi) {
     return { provider: "Legistar", fetch: (today) => fetchLegistarPastMeeting({
-      client: config.legistarApi, bodyNames: config.legistarBodies, today,
+      client: config.legistarApi, bodyNames: config.legistarBodies, today, onUnavailable: onLegistarUnavailable,
     }) };
   }
   if (config.escribe) {
@@ -414,6 +416,7 @@ async function main() {
   const previousDigests = loadJson(OUT_PATH);
   const upcomingMeetings = loadJson(UPCOMING_MEETINGS_PATH)?.meetings ?? {};
   const records = await fetchStoaMeetings();
+  let stoaArchive;
 
   // Group by city name (keep most recent City Council meeting per city)
   // PT, not UTC: the nightly run fires ~8pm PT, which is already "tomorrow" in
@@ -499,7 +502,7 @@ async function main() {
   // indefinitely-stale carried-forward data. Logs loudly (was a silent
   // `continue` before) so a persistent source gap is debuggable rather than
   // just watching the city quietly 404 a few weeks later.
-  function carryForward(config, reason) {
+  function carryForward(config, reason, sourceHealth) {
     const prev = previousDigests[config.city];
     if (!prev) {
       console.warn(`  ⚠️  ${config.cityName}: no source meeting AND no previous digest to carry forward (city=${config.city}, reason=${reason})`);
@@ -518,6 +521,7 @@ async function main() {
       carriedForward: true,
       carryForwardReason: reason,
       carriedForwardRuns: runs,
+      ...(sourceHealth ? { sourceHealth } : {}),
     };
     console.warn(`  ↻ ${config.cityName}: carrying forward previous digest (${prev.meetingDateIso}), run ${runs} in a row (city=${config.city}, reason=${reason})`);
   }
@@ -529,6 +533,13 @@ async function main() {
   for (const config of CITIES) {
     let meeting = byCity[config.stoaCity];
     let directLegistarEventId;
+    let sourceHealth;
+    const markLegistarUnavailable = detail => {
+      if (sourceHealth) return;
+      sourceHealth = { provider: "Legistar", status: "error", detail };
+      console.warn(`  ⚠️  ${config.cityName}: Legistar unavailable (${detail})`);
+    };
+    const carry = reason => carryForward(config, reason, sourceHealth);
 
     if (config.escribe && meeting) {
       try {
@@ -540,7 +551,7 @@ async function main() {
         meeting = null;
       }
       if (!meeting) {
-        carryForward(config, "source-unverified");
+        carry("source-unverified");
         continue;
       }
     }
@@ -553,6 +564,24 @@ async function main() {
     // The meetings refresh can confirm a newer sitting when Stoa lacks a
     // usable agenda for it. That date can trigger the direct-source fallback.
     const calendar = upcomingMeetings[config.city];
+    let archiveAttempt;
+    let verifiedArchive;
+    const recoverArchivedAgenda = () => archiveAttempt ??= (async () => {
+      stoaArchive ??= loadJson(process.env.SBT_STOA_COUNCIL_ARCHIVE
+        || join(homedir(), "Projects", "stoa.works", "src", "data", "council-meetings.json"));
+      try {
+        const archived = await recoverDocketCityDigest({
+          config, today, clock: currentClock, publishedDate: publishedIso, calendar,
+          stoaArchive: Array.isArray(stoaArchive) ? stoaArchive : [],
+        });
+        verifiedArchive = archived;
+        console.log(`  ↻ ${config.cityName}: verified ${archived.date} agenda from Docket City (${archived.archiveUrl})`);
+        return archived;
+      } catch (error) {
+        console.warn(`  ⚠️  ${config.cityName}: archive recovery failed: ${error.message}`);
+        return null;
+      }
+    })();
     const calendarHasNewerCouncil = config.legistarApi && meeting
       && calendar?.confirmation?.status === "confirmed"
       && calendar.confirmation.provider === "legistar"
@@ -560,7 +589,7 @@ async function main() {
       && councilBodies.includes(calendar.bodyName)
       && calendar.date > meeting.date
       && (calendar.date < today || (calendar.date === today && calendar.startTime && calendar.startTime <= currentClock));
-    const fallbackSource = pastMeetingFallback(config);
+    const fallbackSource = pastMeetingFallback(config, markLegistarUnavailable);
     if ((stoaStale || sourceRegressed || calendarHasNewerCouncil) && fallbackSource) {
       const stoaDateLabel = meeting ? meeting.date : "none";
       const reason = sourceRegressed ? "regressed" : calendarHasNewerCouncil ? "behind the city calendar" : "stale";
@@ -585,18 +614,22 @@ async function main() {
           console.log(` — no newer record`);
         }
       } catch (e) {
+        if (config.legistarApi) markLegistarUnavailable(e.message);
         console.log(` ⚠️  ${e.message}`);
       }
+    }
+    if (sourceHealth && (!meeting || meeting.date < staleIso || (publishedIso && meeting.date < publishedIso))) {
+      meeting = await recoverArchivedAgenda() ?? meeting;
     }
 
     if (!meeting) {
       console.warn(`  ⚠️  ${config.cityName}: no recent City Council meeting from any source (city=${config.city}, stoaCity=${config.stoaCity}, legistarApi=${config.legistarApi ?? "none"})`);
-      carryForward(config, "no-source-meeting");
+      carry("no-source-meeting");
       continue;
     }
     if (meeting.date < staleIso) {
       console.warn(`  ⏭️  ${config.cityName}: most recent record is ${meeting.date} (>9 months old, skipping) (city=${config.city})`);
-      carryForward(config, "source-meeting-too-old");
+      carry("source-meeting-too-old");
       continue;
     }
 
@@ -609,7 +642,7 @@ async function main() {
     // Saratoga May 20 → March 18, neither city having a Legistar fallback.
     if (publishedIso && meeting.date < publishedIso) {
       console.warn(`  ⏮️  ${config.cityName}: source meeting ${meeting.date} predates published ${publishedIso} — holding previous digest (city=${config.city})`);
-      carryForward(config, "source-regressed");
+      carry("source-regressed");
       continue;
     }
 
@@ -631,9 +664,16 @@ async function main() {
         // Pass the record's own text: when several bodies met that day, the
         // verifier needs it to tell which one this agenda came from.
         const recordText = `${meeting.title || ""} ${agendaTextForMeeting(meeting)}`;
-        let actual = config.legistarApi
-          ? await verifyLegistarBodyOnDate(config.legistarApi, meeting.date, recordText, { eventId: directLegistarEventId })
-          : await verifyPrimeGovBodyOnDate(config.primegov, meeting.date, recordText);
+        let actual = null;
+        if (meeting === verifiedArchive) {
+          actual = { councilMet: true, sourceUrl: meeting.sourceUrl };
+        } else if (config.legistarApi && !sourceHealth) {
+          actual = await verifyLegistarBodyOnDate(config.legistarApi, meeting.date, recordText, {
+            eventId: directLegistarEventId, onUnavailable: markLegistarUnavailable,
+          });
+        } else if (config.primegov) {
+          actual = await verifyPrimeGovBodyOnDate(config.primegov, meeting.date, recordText);
+        }
         if (config.legistarApi && (!actual || actual.body || actual.councilMet === false)) {
           const publishedCouncilDate = councilBodies.includes(previousDigest?.body) ? publishedIso : null;
           // When Council takes precedence, compare Council dates independently
@@ -641,21 +681,27 @@ async function main() {
           // replacing a Council digest with an older Council meeting.
           const councilFloor = publishedCouncilDate && publishedCouncilDate > stoaStaleCutoff
             ? publishedCouncilDate : stoaStaleCutoff;
-          const recovered = await recoverLegistarDigestSource({
+          const recovered = sourceHealth ? null : await recoverLegistarDigestSource({
             client: config.legistarApi,
             bodyNames: config.legistarBodies,
             publishedDate: config.preferRecentCouncilAgenda ? councilFloor : publishedIso,
             newerThan: actual?.body && !config.preferRecentCouncilAgenda ? meeting.date : undefined,
             today,
+            onUnavailable: markLegistarUnavailable,
           });
+          const archived = !recovered && sourceHealth ? await recoverArchivedAgenda() : null;
           if (recovered) {
             meeting = recovered.meeting;
             actual = recovered.actual;
             bodyLabel = meeting.meetingType;
             console.log(`  ↻ ${config.cityName}: recovered verified ${bodyLabel} agenda (${meeting.date}) from Legistar`);
+          } else if (archived) {
+            meeting = archived;
+            bodyLabel = archived.meetingType;
+            actual = { councilMet: true, sourceUrl: archived.sourceUrl };
           } else if (actual?.body && config.preferRecentCouncilAgenda
               && publishedCouncilDate && publishedCouncilDate >= stoaStaleCutoff) {
-            carryForward(config, "council-source-unavailable");
+            carry("council-source-unavailable");
             continue;
           }
         }
@@ -685,7 +731,7 @@ async function main() {
           // the calendar contradicts. Hold the previous digest instead — the
           // one option that asserts nothing false.
           console.warn(`  ⚠️  ${config.cityName}: no City Council meeting on ${meeting.date} and the record's body is ambiguous — holding previous digest (city=${config.city})`);
-          carryForward(config, "body-unresolved");
+          carry("body-unresolved");
           continue;
         } else if (!actual) {
           // The verifier could not answer (fetch failed, or the date is absent
@@ -698,7 +744,7 @@ async function main() {
           // link; the identical PrimeGov call resolved the committee correctly
           // when replayed. Hold the previous digest and let the log say why.
           console.warn(`  ⚠️  ${config.cityName}: could not verify which body met on ${meeting.date} — holding previous digest (city=${config.city})`);
-          carryForward(config, "body-unverified");
+          carry("body-unverified");
           continue;
         }
       }
@@ -747,12 +793,14 @@ async function main() {
           ?? verifiedAgenda?.sourceUrl
           ?? (config.legistar ? legistarMeetingUrl(config.legistar, meeting.date) : config.agendaUrl),
         generatedAt: parsed.generationTimestamp || new Date().toISOString(),
+        ...(meeting === verifiedArchive ? { agendaArchiveUrl: meeting.archiveUrl } : {}),
+        ...(sourceHealth ? { sourceHealth } : {}),
       };
 
       console.log(`  ✅ ${config.cityName}: ${meetingDateFormatted}`);
     } catch (err) {
       console.error(`  ❌ ${config.cityName}: summarize failed (city=${config.city}, meetingDate=${meeting.date}, source=${meeting.source ?? "stoa"}): ${err.message}`);
-      carryForward(config, "summarize-failed");
+      carry("summarize-failed");
     }
 
     // Be polite — small delay between Claude calls
