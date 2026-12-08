@@ -2864,6 +2864,26 @@ const EDITS = {
         "Teens Reach is the San José Public Library's youth council for ages $1–$2. Members build leadership skills by developing and taking part in library activities and serving as library advisors and advocates.",
       ],
       [
+        /Teens Reach is the youth council for the San Jos[eé] Public Library, providing a key way for young adults to build their leadership skills by developing and participating in library activities, as well as becoming library advisors and advocates\./g,
+        "Teens Reach is the San José Public Library's youth council. Members build leadership skills by developing and taking part in library activities and serving as library advisors and advocates.",
+      ],
+      [
+        "This leadership and volunteer service group for teens ages 13-18 meets in person from 4-5 PM in the Community Room.",
+        "This leadership and volunteer service group for teens ages 13–18 meets in person from 4 to 5 PM in the Community Room.",
+      ],
+      [
+        "Our monthly meetings include: Snacks; Teen volunteer opportunities; Updates on upcoming library teen programs and new materials; Games and activities.",
+        "Monthly meetings include snacks, games, and activities. Members also hear about teen volunteer opportunities, upcoming library programs for teens, and new materials.",
+      ],
+      [
+        "Join our teen service group and earn community service credit, supporting the community by assisting with book displays, presenting children's programs, running book sales and more.",
+        "Join our teen service group and earn community service credit by helping with book displays, presenting children's programs, running book sales, and more.",
+      ],
+      [
+        "Learn about teen volunteer opportunities by attending our monthly meetings - every second Friday of each month.",
+        "Learn about teen volunteer opportunities at our meetings on the second Friday of each month.",
+      ],
+      [
         /This program is for teens, ages (\d+)[-–](\d+), who are new to volunteering for Teens Reach at the Joyce Ellington Branch Library\./g,
         "This program is for teens ages $1–$2 who are new to volunteering with Teens Reach at the Joyce Ellington Branch Library.",
       ],
@@ -3393,6 +3413,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Meet with other teens ages 13-18 in the Community Room for a leadership and volunteer service group.",
+        "Meet other teens ages 13–18 in the Community Room to build leadership skills and hear about volunteer opportunities.",
+      ],
       [
         "Build winter holiday themed projects with micro:bits, a hands-on intro to basic coding and STEM for kids, teens, and families with no experience needed.",
         "Use micro:bits to build projects themed around the winter holidays. This hands-on introduction to coding and STEM is for kids, teens, and families. No experience is needed.",
