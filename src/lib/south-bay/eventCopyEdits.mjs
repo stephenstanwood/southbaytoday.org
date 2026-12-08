@@ -6180,6 +6180,10 @@ const EDITS = {
       ["Catch San Jose State's women's basketball team face ", "Watch San Jose State's women's basketball team face "],
       ["Catch San Jose State's women's team take on ", "Watch San Jose State's women's team take on "],
       [
+        "Catch San Jose State face New Mexico in a Wednesday evening women's college basketball game.",
+        "Watch San Jose State face New Mexico in women's college basketball on Wednesday evening.",
+      ],
+      [
         "Watch San Jose State take on Grand Canyon in a men's college basketball game under the lights.",
         "Watch San Jose State take on Grand Canyon in a men's college basketball game.",
       ],
@@ -6261,6 +6265,10 @@ const EDITS = {
       [
         "See Korean rock band ONEWE perform live on their U.S. leg of the 'O! NEW E! Volution VI' world tour.",
         "See Korean rock band ONEWE on the U.S. leg of its 'O! New E!volution VI' world tour.",
+      ],
+      [
+        "Catch comedian Eric Schwartz perform a stand-up show at San Jose Improv.",
+        "See comedian Eric Schwartz perform stand-up at San Jose Improv.",
       ],
       [
         "Catch Julian Gonzalez's stand-up set at San Jose Improv's evening show.",
@@ -6868,6 +6876,14 @@ const EDITS = {
       [
         "Hear Symphony San Jose perform Ode to Joy at the California Theatre, a concert celebrating the orchestra's 25th Anniversary Season.",
         "Symphony San Jose celebrates its 25th anniversary season with Ode to Joy at the California Theatre.",
+      ],
+    ],
+  },
+  "City Lights Theater": {
+    blurb: [
+      [
+        "See a staged production of Dream Hou$e performed live by City Lights Theater Company at a Sunday matinee.",
+        "See City Lights Theater Company perform Dream Hou$e at a Sunday matinee.",
       ],
     ],
   },

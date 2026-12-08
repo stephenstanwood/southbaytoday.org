@@ -1,0 +1,50 @@
+{
+  "baseRevision": "e246a00e9652f4c3feb6ba748d2e78a98e78b8ed",
+  "cases": [
+    {
+      "source": "City Lights Theater",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "5b4b7b1f885c",
+          "title": "Dream Hou$e",
+          "venue": "City Lights Theater Company",
+          "url": "https://cltc.org/event/dream-house/",
+          "date": "2027-06-06"
+        }
+      ],
+      "refreshed": "See a staged production of Dream Hou$e performed live by City Lights Theater Company at a Sunday matinee.",
+      "reviewed": "See City Lights Theater Company perform Dream Hou$e at a Sunday matinee."
+    },
+    {
+      "source": "SJSU Events",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sjsu-0699cf9e6968d98f",
+          "title": "Women's Basketball - San Jose State vs. New Mexico",
+          "venue": "Provident Credit Union Event Center",
+          "url": "https://events.sjsu.edu/event/womens-basketball-san-jose-state-vs-new-mexico-713",
+          "date": "2027-01-20"
+        }
+      ],
+      "refreshed": "Catch San Jose State face New Mexico in a Wednesday evening women's college basketball game.",
+      "reviewed": "Watch San Jose State face New Mexico in women's college basketball on Wednesday evening."
+    },
+    {
+      "source": "Ticketmaster",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "tm-rZ7HnEZ1Afag-0",
+          "title": "Eric Schwartz",
+          "venue": "San Jose Improv",
+          "url": "https://www.ticketweb.com/event/eric-schwartz-san-jose-improv-tickets/14275864",
+          "date": "2027-01-20"
+        }
+      ],
+      "refreshed": "Catch comedian Eric Schwartz perform a stand-up show at San Jose Improv.",
+      "reviewed": "See comedian Eric Schwartz perform stand-up at San Jose Improv."
+    }
+  ]
+}
