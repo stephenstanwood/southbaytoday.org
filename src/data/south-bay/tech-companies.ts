@@ -4345,9 +4345,13 @@ export const TECH_MILESTONES: TechMilestone[] = [
     foundedYear: 2001,
     month: 10,
     day: 23,
-    tagline: "Apple's iPod — announced October 23, 2001 in Cupertino, putting 1,000 songs in your pocket and signaling the beginning of the iPhone era.",
-    anniversaryNote: "On October 23, 2001, Steve Jobs reached into the pocket of his jeans and pulled out a white rectangle no larger than a deck of cards. '1,000 songs in your pocket,' he said. The iPod was $399 and available in five days. It didn't just replace the Discman — it rewired the music industry. iTunes followed in January 2003; the iTunes Music Store in April 2003. By 2007, Apple had sold 100 million iPods and Jobs was ready to make the next announcement: 'An iPod, a phone, and an internet communicator.' The iPod was the proof of concept for the iPhone, both built from Apple's Cupertino campus.",
-    url: "https://en.wikipedia.org/wiki/IPod",
+    tagline: "Apple announced the first iPod in Cupertino on October 23, 2001. Its 5 GB drive could hold up to 1,000 songs.",
+    // iTunes debuted before the iPod. The separate music store opened in 2003.
+    // https://www.apple.com/newsroom/2001/01/09Apple-Introduces-iTunes-Worlds-Best-and-Easiest-To-Use-Jukebox-Software/
+    // https://www.apple.com/newsroom/2003/04/28Apple-Launches-the-iTunes-Music-Store/
+    // https://www.apple.com/newsroom/2007/04/09100-Million-iPods-Sold/
+    anniversaryNote: "Apple introduced the iPod on October 23, 2001, and put it on sale November 10 for $399. The player synced songs and playlists from iTunes, which Apple had introduced that January. Apple opened the iTunes Music Store in April 2003 and announced in April 2007 that it had sold 100 million iPods.",
+    url: "https://www.apple.com/newsroom/2001/10/23Apple-Presents-iPod/",
     defunct: true,
   },
   {
@@ -4453,9 +4457,11 @@ export const TECH_MILESTONES: TechMilestone[] = [
     foundedYear: 2008,
     month: 7,
     day: 10,
-    tagline: "Apple opened the App Store on July 10, 2008 — the Cupertino-built marketplace that turned every iPhone into a platform and minted thousands of new tech companies.",
-    anniversaryNote: "On July 10, 2008, Apple launched the App Store alongside iPhone OS 2.0 with about 500 apps — and over its first weekend, more than 10 million apps had been downloaded. Steve Jobs had been skeptical at first; the original iPhone shipped with no third-party apps. But developers pushed, Phil Schiller championed the idea, and Cupertino relented. The App Store changed what software distribution meant: no retail shelf space, no publisher gatekeeping, just a developer account and a good idea. The first week saw apps like AIM, Loopt, and dozens of games. By 2024, the App Store had paid out over $320 billion to developers worldwide. The app economy — which now employs millions of people — was born from a decision made on Apple's Infinite Loop campus in Cupertino.",
-    url: "https://en.wikipedia.org/wiki/App_Store_(Apple)",
+    tagline: "The App Store opened through iTunes on July 10, 2008, and reached the original iPhone through a software update the next day.",
+    // Apple's July 14 release gives the first-weekend download count.
+    // https://www.apple.com/newsroom/2008/07/14iPhone-App-Store-Downloads-Top-10-Million-in-First-Weekend/
+    anniversaryNote: "Apple opened the App Store through iTunes on July 10, 2008. The iPhone 3G went on sale the next day with the store built in, and existing iPhone owners could get it with the free iPhone 2.0 update. More than 500 native apps were available at launch, and Apple reported more than 10 million downloads over the first weekend.",
+    url: "https://www.apple.com/newsroom/2008/07/10iPhone-3G-on-Sale-Tomorrow/",
     defunct: false,
   },
   {
@@ -4492,9 +4498,11 @@ export const TECH_MILESTONES: TechMilestone[] = [
     foundedYear: 2007,
     month: 1,
     day: 9,
-    tagline: "Apple introduced the original iPhone on January 9, 2007 — the Cupertino product that redefined what a phone could be and launched the smartphone era.",
-    anniversaryNote: "On January 9, 2007, Steve Jobs took the stage at Macworld Expo in San Francisco and announced the original iPhone. 'Every once in a while, a revolutionary product comes along that changes everything,' he said — and this was one. The iPhone combined a phone, an iPod, and an internet communicator into a single glass touchscreen, with no hardware keyboard. The audience gasped when Jobs scrolled through music with a flick of his finger. RIM, Nokia, and Motorola had dismissed touch-only smartphones as impractical. Two years later, the App Store launched. By 2017, Apple had sold over 1.2 billion iPhones. The device that rewired personal communication, disrupted entire industries, and made Cupertino a household name around the world was designed — start to finish — on Apple's campus in Cupertino.",
-    url: "https://en.wikipedia.org/wiki/IPhone_(1st_generation)",
+    tagline: "Apple announced the original iPhone at Macworld Expo on January 9, 2007, combining a phone, an iPod and a web browser.",
+    // Apple's App Store opened in July 2008, about 18 months after the iPhone announcement.
+    // https://www.apple.com/newsroom/2008/07/10iPhone-3G-on-Sale-Tomorrow/
+    anniversaryNote: "Steve Jobs introduced the original iPhone at Macworld Expo in San Francisco on January 9, 2007. It combined phone calls, music and web browsing on a multi-touch screen with an on-screen keyboard. Apple announced 4 GB and 8 GB models at $499 and $599, respectively. The App Store opened in July 2008.",
+    url: "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/",
     defunct: false,
   },
   {
@@ -4504,9 +4512,9 @@ export const TECH_MILESTONES: TechMilestone[] = [
     foundedYear: 2001,
     month: 5,
     day: 19,
-    tagline: "Apple opened its first retail stores on May 19, 2001 — a Cupertino bet that tech could be sold face-to-face, and it became the highest-revenue retail concept per square foot in history.",
-    anniversaryNote: "On May 19, 2001, Apple opened its first two retail stores — at Tysons Corner Center in Virginia and Glendale Galleria in California — a move industry analysts widely predicted would fail. Business Week ran the headline: 'Sorry Steve: Here's Why Apple Stores Won't Work.' Ron Johnson, recruited by Jobs from Target, designed every detail: the open wooden tables, the hands-on demo stations, the Genius Bar. The first weekend brought $1 million in sales. By 2012, Apple's retail stores were generating more revenue per square foot than any retailer in history — more than Tiffany & Co., more than Best Buy. The stores didn't just sell computers; they made technology feel welcoming and human. Every decision behind the Apple Store concept was made on Apple's campus in Cupertino.",
-    url: "https://en.wikipedia.org/wiki/Apple_Store",
+    tagline: "Apple opened its first two retail stores on May 19, 2001, at Tysons Corner Center in Virginia and Glendale Galleria in California.",
+    anniversaryNote: "Apple opened its first two stores on May 19, 2001. The stores let shoppers try Macs and get help at the Genius Bar. Apple reported $599,000 in combined sales during the first two days.",
+    url: "https://www.apple.com/newsroom/2001/05/21Apple-Retail-Stores-Welcome-Over-7700-People-in-First-Two-Days/",
     defunct: false,
   },
   {
