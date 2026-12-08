@@ -579,7 +579,7 @@ export function isCancelledLegistarEvent(event) {
   return fields.some((f) => /cancel(?:led|ed)|postponed/i.test(String(f ?? "")));
 }
 
-export async function verifyLegistarBodyOnDate(client, dateIso, recordText = "", { eventId } = {}) {
+export async function verifyLegistarBodyOnDate(client, dateIso, recordText = "", { eventId, onUnavailable } = {}) {
   try {
     const url =
       `https://webapi.legistar.com/v1/${client}/Events` +
@@ -589,7 +589,10 @@ export async function verifyLegistarBodyOnDate(client, dateIso, recordText = "",
       headers: { "User-Agent": LEGISTAR_UA, Accept: "application/json" },
       signal: AbortSignal.timeout(15_000),
     });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      onUnavailable?.(`HTTP ${res.status}`);
+      return null;
+    }
     const events = await res.json();
     if (!Array.isArray(events) || events.length === 0) return null;
 
@@ -689,7 +692,8 @@ export async function verifyLegistarBodyOnDate(client, dateIso, recordText = "",
     // Commission sat that day. Hand back councilMet:false so the caller can
     // tell "the label checks out" from "the label is wrong and I can't fix it".
     return resolved ?? { body: null, sourceUrl: null, councilMet: false };
-  } catch {
+  } catch (error) {
+    onUnavailable?.(error.message);
     return null;
   }
 }
@@ -1087,6 +1091,7 @@ export async function fetchLegistarPastMeeting({
   bodyNames = ["City Council"],
   today = ptDateISO(),
   maxCandidates = 3,
+  onUnavailable,
 } = {}) {
   const url = new URL(`https://webapi.legistar.com/v1/${client}/Events`);
   const bodyFilter = bodyNames.map((name) => `EventBodyName eq '${name.replace(/'/g, "''")}'`).join(" or ");
@@ -1098,7 +1103,10 @@ export async function fetchLegistarPastMeeting({
     signal: AbortSignal.timeout(15_000),
   });
   const response = await fetch(url, options());
-  if (!response.ok) return null;
+  if (!response.ok) {
+    onUnavailable?.(`HTTP ${response.status}`);
+    return null;
+  }
   const events = await response.json();
   if (!Array.isArray(events)) return null;
 
@@ -1112,7 +1120,13 @@ export async function fetchLegistarPastMeeting({
     const itemsResponse = await fetch(
       `https://webapi.legistar.com/v1/${client}/Events/${event.EventId}/EventItems`, options(),
     );
-    if (!itemsResponse.ok) continue;
+    if (!itemsResponse.ok) {
+      if ([401, 403, 429].includes(itemsResponse.status)) {
+        onUnavailable?.(`agenda items HTTP ${itemsResponse.status}`);
+        return null;
+      }
+      continue;
+    }
     const items = await itemsResponse.json();
     if (!Array.isArray(items)) continue;
     const substantive = substantiveAgendaTitles(items.map((item) => item.EventItemTitle));
