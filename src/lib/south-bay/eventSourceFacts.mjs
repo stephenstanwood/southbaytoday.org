@@ -2472,6 +2472,20 @@ const CORRECTIONS = [
       category: "market",
     },
   },
+  // The library calendar gives the program window and requires a separate
+  // signup for each child's reading slot.
+  // https://sunnyvale.libcal.com/event/17103779
+  {
+    date: "2026-12-15",
+    url: "https://sunnyvale.libcal.com/event/17103779",
+    facts: (event) => ({
+      time: event.time || "3:30 PM",
+      endTime: event.endTime || "4:30 PM",
+      registration: REGISTRATION_REQUIRED,
+      kidFriendly: true,
+    }),
+    appendAttendanceNote: "Register for one time slot through the library's event page.",
+  },
   // The dated LibCal listing gives the Teen Space and asks teens to sign up
   // only for a reminder in its description, but labels booking required in
   // its signup panel. The November 25 bulletin also calls signup optional.

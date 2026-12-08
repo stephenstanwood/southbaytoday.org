@@ -42,6 +42,31 @@ test("Bascom's December 10 chess club makes advance registration optional", () =
   }
 });
 
+test("Sunnyvale's December 15 Paws to Read uses its scheduled slots and required signup", () => {
+  const url = "https://sunnyvale.libcal.com/event/17103779";
+  const inbound = {
+    title: "Paws to Read",
+    startsAt: "2026-12-15T00:00:00-08:00",
+    endsAt: null,
+    sourceUrl: url,
+  };
+  const presentation = normalizeInboundEventPresentation(inbound);
+  assert.equal(presentation.time, "3:30 PM");
+  assert.equal(presentation.endTime, "4:30 PM");
+  assert.equal(presentation.kidFriendly, true);
+
+  const event = { ...presentation, date: "2026-12-15" };
+  const corrected = applyVerifiedEventFacts(event);
+  assert.equal(requiresAdvanceRegistration(corrected), true);
+  assert.equal(corrected.attendanceNote, "Register for one time slot through the library's event page.");
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+  for (const registration of ["full", "closed"]) {
+    assert.equal(applyVerifiedEventFacts({ ...event, registration }).registration, registration);
+  }
+  const later = { ...event, date: "2027-01-19" };
+  assert.deepEqual(applyVerifiedEventFacts(later), later);
+});
+
 test("the December 8 Los Altos concert links to both performances and keeps its dated evidence", () => {
   const event = {
     date: "2026-12-08",
