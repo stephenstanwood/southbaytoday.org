@@ -302,6 +302,10 @@ const EDITS = {
   "San Jose Public Library": {
     title: [
       [
+        /^1 on 1 Tech Assistance \/ Asistencia tecnológica$/g,
+        "1-on-1 Tech Assistance / Asistencia tecnológica",
+      ],
+      [
         "Wacky Wednesdays: Bookworms and Caterpillars craft",
         "Wacky Wednesdays: Bookworms and Caterpillars Craft",
       ],
@@ -423,6 +427,34 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        /^Do you have (?:a )?pile of clothing you've been meaning to repair, but don't know where to start\?/g,
+        "Have clothes to mend and need help getting started?",
+      ],
+      [
+        "Learn clothing alteration and repair basics to adjust your clothes, stuffed animals, and secondhand finds.",
+        "Learn basic alteration and repair techniques for clothes, stuffed animals, and secondhand finds.",
+      ],
+      [
+        "Participants can also use their session to read away their fines! Just inform your Reading Buddy (open to youth only).",
+        "Youth participants can also read away their library fines during the session. Tell your Reading Buddy if you'd like to take part.",
+      ],
+      [
+        /^Perfect for young teens just starting out their volunteering journey\s*[-–—]\s*come to Rose Garden to get some in-person volunteering experience!/g,
+        "Teens who are new to volunteering can get in-person experience at Rose Garden Library.",
+      ],
+      [
+        "creating and building book displays, tidying up spaces, decorating for holidays, maintaining craft materials and supplies, etc. No previous experience is needed, just a desire to help!",
+        "creating book displays, tidying up, decorating for holidays, and looking after craft materials and supplies. No experience is needed.",
+      ],
+      [
+        "This event is a Volunteer Away Your Fines event. This is a free event; no prior registration is required.",
+        "The session is part of Volunteer Away Your Fines. It's free, and no advance registration is required.",
+      ],
+      [
+        /Note: 2nd Friday of every month is free play with (?:LEGOs|Legos)!/g,
+        "The 2nd Friday of each month is for free play with LEGO bricks.",
+      ],
       [
         "Participants will have the opportunity to develop their grammar skills, expand their English vocabulary and more. Suggested for high beginner or intermediate English language learners.",
         "Practice English grammar and build your vocabulary. The club is recommended for learners at the high-beginner or intermediate level.",
@@ -3285,6 +3317,14 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Learn clothing alteration and repair basics, and try out a sewing machine on clothes, stuffed animals, or secondhand finds.",
+        "Learn basic alteration and repair techniques and try using a sewing machine on clothes, stuffed animals, or secondhand finds.",
+      ],
+      [
+        /^Drop in for free play with (?:LEGOs|Legos) and build whatever your imagination comes up with\.$/g,
+        "Drop in for free play with LEGO bricks and build whatever you like.",
+      ],
+      [
         "Make a snow globe to take home by adding decorations, glitter, and liquid, then shake it and watch it swirl.",
         "Make a snow globe to take home. Add decorations, glitter, and liquid, then shake the globe and watch the glitter swirl.",
       ],
@@ -3977,6 +4017,26 @@ const EDITS = {
       SCCLD_ONLINE_REGISTRATION_EDIT,
     ],
     description: [
+      [
+        /Our Intermediate Session meets every other week for (\d+) weeks,? and is designed for players who already have experience playing (?:Dn ?D|D&D)\./g,
+        "The intermediate session meets every other week for $1 weeks and is for players who already have experience with D&D.",
+      ],
+      [
+        /Players must attend our ([A-Z][a-z]+ \d{1,2})(?:st|nd|rd|th)? meeting in order to register, as this is when we will starting a new part of our ongoing campaign\./g,
+        "Players must attend the $1 meeting to register. We'll start a new part of the ongoing campaign at that meeting.",
+      ],
+      [
+        /^([A-Z][a-z]+, [A-Z][a-z]+ \d{1,2}, \d{4}),? (\d{1,2}(?::\d{2})? [AP]M), (Room \d+) (?=The beginning of the year is a natural time)/g,
+        "The class meets on $1, at $2 in $3. ",
+      ],
+      [
+        "This class would cover areas such as budgeting and emergency savings",
+        "The class covers topics such as budgeting and emergency savings",
+      ],
+      [
+        "Attendees would leave with a practical checklist they can use to evaluate their own financial situation.",
+        "Attendees will leave with a checklist to assess their finances.",
+      ],
       [
         "presented by Santa Clara County Office of Education and The Reading Program of Santa Clara County Library District.",
         "presented by the Santa Clara County Office of Education and The Reading Program of the Santa Clara County Library District.",
@@ -4690,6 +4750,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        /^Learn ten things to review in your finances at the start of the year, and set new goals in (Room \d+)\.$/g,
+        "Review ten areas of your finances and set goals for the new year. The class meets in $1.",
+      ],
       [
         "Hear seasonal books and a few songs from Santa's Helpers at an evening storytime suited to all ages.",
         "Santa's Helpers will read seasonal books and may sing a couple of songs at this evening storytime for all ages.",
@@ -6414,6 +6478,10 @@ const EDITS = {
     ],
     description: [
       [
+        /^Come meet our brilliant Student Makers from the Product Realization Lab who will present their Amazing Autumn quarter projects!$/g,
+        "Meet student makers from the Product Realization Lab as they present their autumn quarter projects.",
+      ],
+      [
         "works for the Highland Bagpipe by Stanford Graduate composers",
         "works for the Highland bagpipe by Stanford graduate composers",
       ],
@@ -6858,6 +6926,10 @@ const EDITS = {
       SCU_MISSION_NAME_EDIT,
     ],
     description: [
+      [
+        "Join the College for this panel featuring local, statewide and internationally-situated dance artists.",
+        "Join the College for a panel featuring dance artists based locally, across the state, and abroad.",
+      ],
       [
         /^Finding an article you need shouldn't feel like an endless loop\. Enter: Lib ?Key, a tool designed to connect you to articles more quickly\.$/g,
         "Learn how to use LibKey to access articles faster.",
