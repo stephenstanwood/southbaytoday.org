@@ -33,6 +33,7 @@ test("Los Altos Stage Company keeps dated repeat performances after opening nigh
   ]);
   const events = await fetchLosAltosStageEvents({
     today: "2026-11-29",
+    previousEvents: [],
     fetchImpl: async (url) => {
       assert.ok(responses.has(url), `Unexpected fetch: ${url}`);
       return new Response(responses.get(url));
@@ -66,4 +67,21 @@ test("Los Altos Stage Company keeps dated repeat performances after opening nigh
     assert.equal(event.occurrenceEvidence.sourceUrl, feedUrl);
     assert.equal(event.occurrenceEvidence.time, event.time);
   }
+
+  // The discovery index temporarily omits Joseph, but the show's own
+  // calendar still lists the matinee and explicitly excludes the evening.
+  const liveCalendar = calendar.replace(
+    "EXDATE;TZID=America/Los_Angeles:20261213T150000",
+    "EXDATE;TZID=America/Los_Angeles:20261212T200000,20261213T150000",
+  );
+  const rechecked = await fetchLosAltosStageEvents({
+    today: "2026-12-08",
+    previousEvents: corrected,
+    fetchImpl: async (url) => {
+      if (url === "https://losaltosstage.org/wp-json/wp/v2/events?per_page=50") return new Response("[]");
+      assert.equal(url, feedUrl);
+      return new Response(liveCalendar);
+    },
+  });
+  assert.deepEqual(rechecked, [corrected[0]]);
 });

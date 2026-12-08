@@ -10679,11 +10679,11 @@ async function fetchSouthBayMusicalTheatreEvents() {
   return events;
 }
 
-function parseLosAltosStageOccurrences(ical, pageUrl) {
+function parseLosAltosStageOccurrences(ical, identifiesShow) {
   const show = parseIcalEvents(assertIcalCalendar(ical, "Los Altos Stage Company"))
-    .find((event) => event.url === pageUrl);
+    .find(identifiesShow);
   if (!show) throw new Error("The iCal feed does not identify this production");
-  if (isEventExplicitlyInactive({ status: show.status })) return [];
+  if (isEventExplicitlyInactive({ status: show.status })) return { pageUrl: show.url, times: [] };
 
   // Calendarize It lists repeat performances as explicit RDATE periods. Its
   // period ends often equal the start or show midnight, so use the starts only.
@@ -10694,13 +10694,16 @@ function parseLosAltosStageOccurrences(ical, pageUrl) {
       .map(parseIcalDate).filter(Boolean).map((date) => date.getTime()),
   );
   if (!starts.size) throw new Error("The iCal feed has no valid performance start");
-  return [...starts].filter((time) => !excluded.has(time)).sort((a, b) => a - b).map((time) => {
+  const times = [...starts].filter((time) => !excluded.has(time)).sort((a, b) => a - b).map((time) => {
     const start = new Date(time);
     return { date: isoDate(start), time: displayTime(start) };
   });
+  return { pageUrl: show.url, times };
 }
 
-async function fetchLosAltosStageEvents({ today = todayPT(), fetchImpl = fetch } = {}) {
+async function fetchLosAltosStageEvents({
+  today = todayPT(), fetchImpl = fetch, previousEvents = readJsonFile(OUT_PATH)?.events ?? [],
+} = {}) {
   console.log("  ⏳ Los Altos Stage Company...");
   try {
     const request = { timeout: 20_000, fetchImpl };
@@ -10719,7 +10722,9 @@ async function fetchLosAltosStageEvents({ today = todayPT(), fetchImpl = fetch }
           if (!isLosAltosStageCalendarUrl(feedUrl)) {
             throw new Error("Unexpected Los Altos Stage Company iCal URL");
           }
-          showtimes = parseLosAltosStageOccurrences(await fetchText(feedUrl, request), pageUrl);
+          showtimes = parseLosAltosStageOccurrences(
+            await fetchText(feedUrl, request), (show) => show.url === pageUrl,
+          ).times;
         } else {
           const match = cleanEscapedCalendarText(html).match(/\bStart date\s+([A-Za-z]+)\s+(\d{1,2}),\s+(20\d{2})\s+(\d{1,2}:\d{2})\s*(am|pm)\b/i);
           showtimes = match ? [parseNaturalDateTime(...match.slice(1))] : [];
@@ -10768,6 +10773,32 @@ async function fetchLosAltosStageEvents({ today = todayPT(), fetchImpl = fetch }
         await new Promise((r) => setTimeout(r, 150));
       } catch (err) {
         console.log(`  ↳ Los Altos Stage detail failed for ${title}: ${err.message}`);
+        if (STRICT_EVENT_REFRESH) throw err;
+      }
+    }
+
+    // The REST index and detail pages can briefly omit a production whose
+    // public iCal still lists performances. Recheck only the affected feeds,
+    // and keep a previous row only when the same showtime is still listed.
+    const currentIds = new Set(events.map((event) => event.id));
+    const missing = previousEvents.filter((event) => {
+      const evidence = event.occurrenceEvidence;
+      return event.source === "Los Altos Stage Company" && event.date >= today
+        && !currentIds.has(event.id) && evidence?.kind === "first-party-occurrence-page"
+        && isLosAltosStageCalendarUrl(evidence.sourceUrl)
+        && evidence.date === event.date && evidence.time === event.time;
+    });
+    for (const [feedUrl, rows] of Map.groupBy(missing, (event) => event.occurrenceEvidence.sourceUrl)) {
+      try {
+        const ical = await fetchText(feedUrl, { ...request, headers: { "Cache-Control": "no-cache" } });
+        const { pageUrl, times } = parseLosAltosStageOccurrences(ical, (show) =>
+          rows.some((event) => event.id === h("losaltosstage", show.url, event.date, event.time)));
+        const verifiedIds = new Set(times.map(({ date, time }) => h("losaltosstage", pageUrl, date, time)));
+        const restored = rows.filter((event) => verifiedIds.has(event.id));
+        events.push(...restored);
+        console.log(`  ↳ Los Altos Stage rechecked ${rows.length} missing showtime(s): ${restored.length} still listed`);
+      } catch (err) {
+        console.log(`  ↳ Los Altos Stage showtime recheck failed: ${err.message}`);
         if (STRICT_EVENT_REFRESH) throw err;
       }
     }
