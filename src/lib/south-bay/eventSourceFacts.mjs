@@ -188,6 +188,17 @@ function gambleGardenAdmissionFacts(event, cost, costNote) {
 const ALVISO_STEM_SIGNUP = "In-person registration opens at the information desk 30 minutes before the program.";
 
 const CORRECTIONS = [
+  // The December 11 occurrence and branch calendar agree on the time.
+  // Omit the conflicting recurrence only for this dated meeting.
+  {
+    date: "2026-12-11",
+    url: "https://sjpl.bibliocommons.com/events/690e61a19b8793410094ae67",
+    aliasUrls: ["https://sjpl.bibliocommons.com/v2/events/690e61a19b8793410094ae67"],
+    copyReplacements: [[
+      /\b(meets in person) on the third Friday of each month(?= from 4\s*[-–]\s*5\s*PM in the Community Room\.)/i,
+      "$1",
+    ]],
+  },
   // The library opens sign-up at the desk on the day of this session.
   {
     date: "2026-12-06",

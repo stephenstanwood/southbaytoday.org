@@ -2068,6 +2068,31 @@ test("Quiz Club listings keep their individual schedules when the series has an 
   }
 });
 
+test("Santa Teresa Teens Reach keeps the dated December 11 meeting without the conflicting recurrence", () => {
+  const intro = "This leadership and volunteer service group for teens ages 13-18 meets in person";
+  const rest = " from 4-5 PM in the Community Room. Teens Reach is the youth council for the San José Public Library.";
+  const event = {
+    date: "2026-12-11",
+    time: "4:00 PM",
+    endTime: "5:00 PM",
+    url: "https://sjpl.bibliocommons.com/events/690e61a19b8793410094ae67",
+    description: `${intro} on the third Friday of each month${rest}`,
+  };
+  const corrected = { ...event, description: intro + rest };
+  assert.deepEqual(applyVerifiedEventFacts(event), corrected);
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+
+  const v2Url = event.url.replace("/events/", "/v2/events/");
+  assert.deepEqual(applyVerifiedEventFacts({ ...event, url: v2Url }), { ...corrected, url: v2Url });
+  for (const unchanged of [
+    { ...event, date: "2026-12-18" },
+    { ...event, url: "https://sjpl.bibliocommons.com/events/another-occurrence" },
+    { ...event, description: intro + " on the second Friday of each month" + rest },
+  ]) {
+    assert.deepEqual(applyVerifiedEventFacts(unchanged), unchanged);
+  }
+});
+
 test("Evergreen's December bilingual listings keep each date and the separate Friday program", () => {
   for (const [date, urlSuffix] of [
     ["2026-12-01", "events/6a6270e288e9bf280032dae3"],
