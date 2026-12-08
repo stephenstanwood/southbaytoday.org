@@ -2376,7 +2376,7 @@ test("Stanford's strategic stability panel links the livestream after in-person 
   assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
 });
 
-test("Sunnyvale's auto workshop and film screening keep their distinct booking rules", () => {
+test("Sunnyvale's auto workshop and film screening treat reminder forms as optional", () => {
   const workshop = {
     date: "2026-12-08",
     url: "https://sunnyvale.libcal.com/event/17838945",
@@ -2388,7 +2388,10 @@ test("Sunnyvale's auto workshop and film screening keep their distinct booking r
     ...workshop,
     date: "2026-12-09",
     url: "https://sunnyvale.libcal.com/event/17762988",
-    description: "Watch the film and discuss it. Registration is not required.",
+    description: "Watch the film and discuss it. Registration is required.",
+    registration: "required",
+    registrationClosesBy: "2026-12-10T02:00:00Z",
+    attendanceNote: "The library's booking page asks attendees to register in advance.",
   };
   const auto = applyVerifiedEventFacts(workshop);
   const movie = applyVerifiedEventFacts(film);
@@ -2403,10 +2406,12 @@ test("Sunnyvale's auto workshop and film screening keep their distinct booking r
   assert.equal(requiresAdvanceRegistration(auto), false);
   assert.match(auto.attendanceNote, /Optional signup sends an email reminder/);
   assert.doesNotMatch(auto.description, /registration is required/i);
-  assert.equal(movie.registration, "required");
-  assert.equal(requiresAdvanceRegistration(movie), true);
-  assert.doesNotMatch(movie.description, /registration is not required/i);
-  assert.equal(applyVerifiedEventFacts({ ...film, registration: "full" }).registration, "full");
+  assert.equal(movie.registration, "none");
+  assert.equal(movie.registrationClosesBy, null);
+  assert.equal(requiresAdvanceRegistration(movie), false);
+  assert.equal(movie.attendanceNote, "Signup is optional and sends an email reminder.");
+  assert.equal(movie.description, "Watch the film and discuss it.");
+  assert.equal(applyVerifiedEventFacts({ ...film, registration: "full" }).registration, "none");
   const laterFilm = { ...film, date: "2026-12-16" };
   assert.equal(applyVerifiedEventFacts(laterFilm), laterFilm);
 });
