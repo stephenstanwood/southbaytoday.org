@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T05:12:55.984Z",
+  "generatedAt": "2026-12-08T22:39:23.460Z",
   "meetings": {
     "san-jose": {
       "date": "2026-12-08",
@@ -15,6 +15,22 @@
         "provider": "City of San José public hearing notice",
         "observedDate": "2026-12-08",
         "sourceUrl": "https://www.postrecord.news/LegalNotices/SJR-2026-11-23.pdf"
+      },
+      "following": {
+        "date": "2026-12-15",
+        "startTime": "13:30",
+        "displayDate": "Tue, Dec 15",
+        "bodyName": "City Council",
+        "closedSession": false,
+        "location": "City Hall Council Chambers",
+        "url": "https://sanjose.legistar.com/MeetingDetail.aspx?GUID=A02918C1-4B7D-4B88-9F21-582D80561D48&ID=1427106&Options=&Search=",
+        "agendaItems": [],
+        "confirmation": {
+          "status": "confirmed",
+          "provider": "City of San José final council agenda",
+          "observedDate": "2026-12-15",
+          "sourceUrl": "https://sanjose.legistar.com/MeetingDetail.aspx?GUID=A02918C1-4B7D-4B88-9F21-582D80561D48&ID=1427106&Options=&Search="
+        }
       }
     },
     "mountain-view": {
@@ -31,6 +47,22 @@
         "provider": "City of Mountain View webcast calendar",
         "observedDate": "2026-12-08",
         "sourceUrl": "https://mountainview.granicus.com/ViewPublisher.php?view_id=3"
+      },
+      "following": {
+        "date": "2026-12-15",
+        "startTime": "18:30",
+        "displayDate": "Tue, Dec 15",
+        "bodyName": "City Council",
+        "closedSession": false,
+        "location": "City Hall Council Chambers",
+        "url": "https://mountainview.legistar.com/Calendar.aspx",
+        "agendaItems": [],
+        "confirmation": {
+          "status": "confirmed",
+          "provider": "City of Mountain View public meetings calendar",
+          "observedDate": "2026-12-15",
+          "sourceUrl": "https://mountainview.legistar.com/Calendar.aspx"
+        }
       }
     },
     "sunnyvale": {
@@ -47,6 +79,22 @@
         "provider": "Sunnyvale City Clerk public meetings calendar",
         "observedDate": "2026-12-08",
         "sourceUrl": "https://calendar.google.com/calendar/ical/cityclerksunnyvale%40gmail.com/public/basic.ics"
+      },
+      "following": {
+        "date": "2027-01-12",
+        "startTime": "19:00",
+        "displayDate": "Tue, Jan 12",
+        "bodyName": "City Council",
+        "closedSession": false,
+        "location": "City Hall Council Chambers",
+        "url": "https://calendar.google.com/calendar/embed?src=cityclerksunnyvale%40gmail.com&ctz=America%2FLos_Angeles&mode=AGENDA",
+        "agendaItems": [],
+        "confirmation": {
+          "status": "confirmed",
+          "provider": "Sunnyvale City Clerk public meetings calendar",
+          "observedDate": "2027-01-12",
+          "sourceUrl": "https://calendar.google.com/calendar/ical/cityclerksunnyvale%40gmail.com/public/basic.ics"
+        }
       }
     },
     "cupertino": {
@@ -95,83 +143,70 @@
         "provider": "City of Santa Clara meeting agenda and webcast calendar",
         "observedDate": "2026-12-08",
         "sourceUrl": "https://santaclara.granicus.com/DocumentViewer.php?file=santaclara_4fe488d77e1318f28be31b12c8e638fa.pdf&view=1"
+      },
+      "following": {
+        "date": "2026-12-11",
+        "startTime": "15:00",
+        "displayDate": "Fri, Dec 11",
+        "bodyName": "City Council and Authorities Concurrent",
+        "closedSession": false,
+        "location": "City Hall Council Chambers",
+        "url": "https://santaclara.legistar.com/Calendar.aspx",
+        "agendaItems": [],
+        "confirmation": {
+          "status": "confirmed",
+          "provider": "City of Santa Clara legislative public meetings calendar",
+          "observedDate": "2026-12-11",
+          "sourceUrl": "https://santaclara.legistar.com/Calendar.aspx"
+        }
       }
     },
     "palo-alto": {
-      "date": "2026-12-07",
-      "startTime": "17:30",
+      "date": "2026-12-14",
+      "startTime": "16:30",
       "bodyName": "City Council Meeting",
-      "location": null,
-      "url": "https://www.paloalto.gov/Events-Directory/City-Clerk/2026/City-Council-Meeting",
+      "location": "Council Chambers",
+      "url": "https://www.paloalto.gov/Events-Directory/City-Clerk/2026/121426-City-Council-Meeting",
       "closedSession": false,
       "agendaItems": [],
-      "displayDate": "Mon, Dec 7",
+      "displayDate": "Mon, Dec 14",
       "confirmation": {
         "status": "confirmed",
         "provider": "palo-alto-city-calendar",
-        "observedDate": "2026-12-07",
-        "sourceUrl": "https://www.paloalto.gov/Events-Directory/City-Clerk/2026/City-Council-Meeting"
+        "observedDate": "2026-12-14",
+        "sourceUrl": "https://www.paloalto.gov/Events-Directory/City-Clerk/2026/121426-City-Council-Meeting"
       },
       "following": {
-        "date": "2026-12-14",
-        "startTime": "16:30",
+        "date": "2027-01-11",
+        "startTime": null,
         "bodyName": "City Council Meeting",
-        "location": "Council Chambers",
-        "url": "https://www.paloalto.gov/Events-Directory/City-Clerk/2026/121426-City-Council-Meeting",
+        "location": null,
+        "url": "https://www.paloalto.gov/Events-Directory/City-Clerk/2027/2027-City-Council-Meeting",
         "closedSession": false,
         "agendaItems": [],
-        "displayDate": "Mon, Dec 14",
+        "displayDate": "Mon, Jan 11",
         "confirmation": {
           "status": "confirmed",
           "provider": "palo-alto-city-calendar",
-          "observedDate": "2026-12-14",
-          "sourceUrl": "https://www.paloalto.gov/Events-Directory/City-Clerk/2026/121426-City-Council-Meeting"
+          "observedDate": "2027-01-11",
+          "sourceUrl": "https://www.paloalto.gov/Events-Directory?dlv_OC%20CL%20Public%20Events%20Listing=(dd_OC%20Composite%20Date=Dec%208%202026)(dd_OC%20Event%20Categories=City%20Council%20Meetings)"
         }
       }
     },
     "saratoga": {
-      "date": "2026-12-07",
-      "displayDate": "Mon, Dec 7",
-      "startTime": "19:00",
+      "date": "2026-12-16",
+      "startTime": null,
       "bodyName": "City Council",
-      "location": "Saratoga Civic Theater, Council Chambers",
+      "location": null,
+      "url": "https://www.saratoga.ca.us/Calendar.aspx?EID=2518",
       "closedSession": false,
-      "url": "https://www.saratoga.ca.us/AgendaCenter/ViewFile/Agenda/_12072026-1499",
-      "agendaItems": [
-        {
-          "title": "Declaration of the results for the November 3, 2026 General Municipal Election",
-          "sequence": 1
-        },
-        {
-          "title": "Oath of Office for Newly Elected City Council Members",
-          "sequence": 2
-        },
-        {
-          "title": "Appointment of Mayor & Vice Mayor",
-          "sequence": 3
-        }
-      ],
+      "agendaItems": [],
+      "displayDate": "Wed, Dec 16",
       "confirmation": {
         "status": "confirmed",
-        "provider": "civicengage",
-        "observedDate": "2026-12-07",
-        "sourceUrl": "https://www.saratoga.ca.us/AgendaCenter/ViewFile/Agenda/_12072026-1499"
-      },
-      "following": {
-        "date": "2026-12-16",
-        "startTime": null,
-        "bodyName": "City Council",
-        "location": null,
-        "url": "https://www.saratoga.ca.us/Calendar.aspx?EID=2518",
-        "closedSession": false,
-        "agendaItems": [],
-        "displayDate": "Wed, Dec 16",
-        "confirmation": {
-          "status": "confirmed",
-          "provider": "civicengage-public-calendar",
-          "observedDate": "2026-12-16",
-          "sourceUrl": "https://www.saratoga.ca.us/241/City-Council"
-        }
+        "provider": "civicengage-public-calendar",
+        "observedDate": "2026-12-16",
+        "sourceUrl": "https://www.saratoga.ca.us/241/City-Council"
       }
     },
     "campbell": {
