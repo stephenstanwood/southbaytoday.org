@@ -21,18 +21,19 @@ export async function recoverUnattributedMeetingAgenda(meeting, { fetchAgenda } 
 // A recent Stoa record can be misattributed or describe another body.
 // A correctly identified other body remains usable unless the city has a
 // later, verified council agenda. The published date is also a lower bound.
-export async function recoverLegistarDigestSource({ client, bodyNames, publishedDate, newerThan, today } = {}) {
+export async function recoverLegistarDigestSource({ client, bodyNames, publishedDate, newerThan, today, onUnavailable } = {}) {
   let meeting;
   try {
-    meeting = await fetchLegistarPastMeeting({ client, bodyNames, today });
-  } catch {
+    meeting = await fetchLegistarPastMeeting({ client, bodyNames, today, onUnavailable });
+  } catch (error) {
+    onUnavailable?.(error.message);
     return null;
   }
   if (!meeting || (publishedDate && meeting.date < publishedDate)
       || (newerThan && meeting.date <= newerThan)) return null;
   const actual = await verifyLegistarBodyOnDate(
     client, meeting.date, `${meeting.title} ${agendaTextForMeeting(meeting)}`,
-    { eventId: meeting.legistarEventId },
+    { eventId: meeting.legistarEventId, onUnavailable },
   );
   if (!actual || actual.councilMet !== true || actual.body) return null;
   return { meeting, actual };

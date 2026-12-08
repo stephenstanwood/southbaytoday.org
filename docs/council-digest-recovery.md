@@ -21,6 +21,26 @@ published-date floor, content checks, carry-forward streaks and freshness audit
 remain in force. Recovery runs before the date-regression guard as well as
 after a failed attribution, so the next run can retain the recovered date.
 
+## Legistar outages
+
+The five Legistar cities can recover agendas through [Docket City’s public records archive](https://www.docketcity.com/api)
+when the direct provider reports an error. The generator uses the archive’s
+public meetings API and the corresponding published agenda page. It checks
+the archive’s crawl policy, matches the exact official meeting link, body and
+Pacific date, and checks the numbered agenda against the index’s item count.
+It rejects canceled, closed and future meetings and keeps the published date
+and any newer, already-started official calendar date as lower bounds.
+
+The archive needs independent corroboration. The Mini’s Stoa snapshot
+(`~/Projects/stoa.works/src/data/council-meetings.json`) preserves the original
+Legistar event ID and body omitted from the public Stoa search response. The
+digest also checks distinctive agenda items against that snapshot. A confirmed
+first-party calendar entry for the same body and date can corroborate the
+event by ID or matching local time. A conflicting Stoa event is rejected.
+The digest still cites the city’s official record, preserves the archive URL
+and records the Legistar error. Missing proof or a lagging archive keeps the
+published card and its freshness alert.
+
 ## Mini runtime
 
 As verified October 28, 2026, native Claude `CCDScheduledTasks` runs the enabled
