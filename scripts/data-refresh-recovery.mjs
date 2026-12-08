@@ -7,7 +7,9 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { setTimeout as delay } from 'node:timers/promises';
+import { isDeepStrictEqual } from 'node:util';
 import { isConfirmedMeeting, ptDateISO, storedMeetings } from './lib/civic-meetings.mjs';
+import { inCouncilWindow, isCancelledCalendarSlot, retainPublishedMeetings } from './lib/upcoming-council-calendars.mjs';
 import { writeJsonAtomic } from './lib/io.mjs';
 
 export const TASK = 'southbaysignal-data-refresh';
@@ -19,7 +21,7 @@ const STATE = path.join(os.homedir(), '.local/state/sbt-data-refresh');
 const HELPER = path.join(os.homedir(), '.claude/scheduled-tasks/lib/repo-lock.sh');
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 
-export function validateMeetings(data, { now = Date.now(), maxAgeMs = 2 * 60 * 60_000 } = {}) {
+export function validateMeetings(data, { previous, now = Date.now(), maxAgeMs = 2 * 60 * 60_000 } = {}) {
   const age = now - Date.parse(data?.generatedAt);
   if (!Number.isFinite(age) || age < -60_000 || age > maxAgeMs) throw Error('Meetings artifact is not freshly generated');
   if (!data.meetings || !data.sourceHealth) throw Error('Meetings and source health are required');
@@ -27,8 +29,27 @@ export function validateMeetings(data, { now = Date.now(), maxAgeMs = 2 * 60 * 6
   for (const city of CITIES) {
     const health = data.sourceHealth[city], meeting = data.meetings[city];
     if (!health?.provider || !['ok', 'no-meeting', 'error'].includes(health.status)) throw Error(`${city}: missing source outcome`);
-    if (health.status === 'error' && !health.detail?.trim()) throw Error(`${city}: failure needs its actual reason`);
-    if ((health.status === 'ok') !== Boolean(meeting)) throw Error(`${city}: meeting/source outcome mismatch`);
+    const { retainedDates = [], cancellations = [] } = health;
+    if (!Array.isArray(retainedDates) || !Array.isArray(cancellations) || cancellations.some(row =>
+      !inCouncilWindow(row?.date, today) || (row.scheduledTime != null && !/^([01]\d|2[0-3]):[0-5]\d$/.test(row.scheduledTime)))) {
+      throw Error(`${city}: invalid failure metadata`);
+    }
+    const failed = typeof health.detail === 'string' && health.detail.trim();
+    if ((health.status === 'error' || retainedDates.length || cancellations.length) && !failed) {
+      throw Error(`${city}: failure needs its actual reason`);
+    }
+    const hasMeeting = health.status === 'ok' || (health.status === 'error' && retainedDates.length > 0);
+    if (hasMeeting !== Boolean(meeting) || (failed && health.status === 'no-meeting')
+      || (retainedDates.length > 0 && health.status !== 'error')) throw Error(`${city}: meeting/source outcome mismatch`);
+    if (failed) {
+      const observed = storedMeetings(meeting).filter(row => !retainedDates.includes(row.date));
+      const expected = retainPublishedMeetings(previous?.meetings?.[city], observed, cancellations, today);
+      if (!isDeepStrictEqual(retainedDates, expected.retainedDates)
+        || !isDeepStrictEqual(meeting ?? null, expected.meeting)
+        || observed.some(row => isCancelledCalendarSlot(row, cancellations))) {
+        throw Error(`${city}: source failure changed or dropped a confirmed published meeting without a verified update`);
+      }
+    }
     if (!meeting) continue;
     // The row's following meeting (for the morning after the next one) meets
     // the same bar: confirmed, current, a council session, on a later date.
@@ -103,12 +124,16 @@ export function completeRefresh({ root = ROOT, stateDir = STATE, helper = HELPER
     || Date.parse(data.generatedAt) < Date.parse(pending.acquiredAt)) {
     throw Error('Meetings must be generated during this acquired refresh, not inherited from an earlier run');
   }
-  const summary = validateMeetings(data);
   const git = args => execFileSync('git', ['-C', root, ...args], { encoding: 'utf8' }).trim();
   const head = git(['rev-parse', 'HEAD']);
   const committed = execFileSync('git', ['-C', root, 'show', `HEAD:${DATA}`]);
   const remote = git(['ls-remote', 'origin', 'refs/heads/main']).split(/\s/)[0];
   if (!bytes.equals(committed) || head !== remote) throw Error('Meetings must match the pushed main commit before clearing recovery');
+  // Use the parent of the commit that changed the artifact, even when other
+  // commits since publication left its bytes alone.
+  const [previousCommit] = git(['log', '-1', '--format=%P', 'HEAD', '--', DATA]).split(' ');
+  const previous = previousCommit ? readPublishedMeetings(root, previousCommit) : undefined;
+  const summary = validateMeetings(data, { previous });
   const receipt = { task: TASK, status: 'published', checkedAt: new Date().toISOString(),
     commit: head, artifactSha256: hash(bytes), ...summary };
   writeJsonAtomic(path.join(stateDir, 'completed.json'), receipt);
@@ -116,11 +141,16 @@ export function completeRefresh({ root = ROOT, stateDir = STATE, helper = HELPER
   return receipt;
 }
 
+function readPublishedMeetings(root, commit = 'HEAD') {
+  return JSON.parse(execFileSync('git', ['-C', root, 'show', commit + ':' + DATA], { encoding: 'utf8' }));
+}
+
 async function main(args) {
   if (args[0] === 'wait') {
     if (!await waitForRefreshLock()) process.exitCode = 75;
   } else if (args[0] === 'check') {
-    console.log(JSON.stringify(validateMeetings(JSON.parse(fs.readFileSync(path.join(ROOT, DATA), 'utf8')))));
+    const data = JSON.parse(fs.readFileSync(path.join(ROOT, DATA), 'utf8'));
+    console.log(JSON.stringify(validateMeetings(data, { previous: readPublishedMeetings(ROOT) })));
   } else if (args[0] === 'complete') {
     console.log(JSON.stringify(completeRefresh()));
   } else throw Error('Use data-refresh-recovery.mjs wait|check|complete');

@@ -45,9 +45,16 @@ without touching the production lock.
 The five Legistar cities and Campbell check their public calendars alongside
 the agenda feeds. A published cancellation supersedes the same slot in the
 feed. When the first public slot matches, the feed can still supply the agenda
-preview. Cupertino's schedule can confirm a meeting date while the first
-public start remains uncertain. The collector leaves the time blank until the
-public session is identified.
+preview. During Legistar outages Cupertino's televised meeting schedule can
+confirm dated public sessions and cancellations.
+
+When a city source fails, the collector retains still-current, previously
+confirmed slots that lack an observed replacement or cancellation. The
+artifact records the provider failure and any retained dates. The publication
+check compares the candidate with the committed artifact and rejects a
+retained slot whose original details or confirmation changed. At completion
+the same check uses the preceding version of the published artifact. A
+successful empty calendar can still clear a city's schedule.
 
 Palo Alto reads the city's public event directory for regular and special
 meetings. It checks the city's robots policy before fetching event details.

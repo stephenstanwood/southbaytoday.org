@@ -2,15 +2,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  LEGISTAR_CITIES, fetchCivicClerkMeeting, fetchCivicEngageMeeting, fetchEscribeMeeting, fetchNextMeeting,
-  findNextCouncilMeeting, isSubstantiveItem, publishableMeetings, withPaloAltoPreviews,
+  LEGISTAR_CITIES, cityMeetingOutcome, fetchCivicClerkMeeting, fetchCivicEngageMeeting, fetchEscribeMeeting,
+  fetchLegistarSchedule, fetchNextMeeting, findLegistarCouncilMeeting, findNextCouncilMeeting, isSubstantiveItem,
+  publishableMeetings, withPaloAltoPreviews,
 } from './generate-upcoming-meetings.mjs';
 import { confirmMeeting, ptDateISO } from './lib/civic-meetings.mjs';
 import { agendaPreview, extractLegistarPublicTitles, extractPdfAgendaTitles, withPrimeGovPreview } from './lib/upcoming-council-agendas.mjs';
 import { fetchLosGatosMeeting, LOS_GATOS_MEETINGS_PAGE, losGatosScheduleDates, losGatosScheduleUrl,
   nextLosGatosScheduleDate } from './lib/los-gatos-meetings.mjs';
 import {
-  fetchCampbellCalendar, fetchCampbellCouncilSchedule, fetchLegistarCalendar, fetchPaloAltoMeeting,
+  fetchCampbellCalendar, fetchCampbellCouncilSchedule, fetchCupertinoSchedule, fetchLegistarCalendar, fetchPaloAltoMeeting,
 } from './lib/upcoming-council-calendars.mjs';
 
 const schedule = `TOWN COUNCIL
@@ -235,6 +236,77 @@ test('calendar reconciliation uses the earlier public slot, rejects a cancelled 
   ])), null);
   assert.equal(await findNextCouncilMeeting(async () => { throw Error('HTTP 503'); }, fallback(early)), early);
   await assert.rejects(findNextCouncilMeeting(async () => null, async () => { throw Error('calendar markup changed'); }), /markup changed/);
+});
+
+test('Cupertino uses its dated televised schedule during Legistar outages and applies explicit cancellations', async t => {
+  const today = '2026-12-07';
+  const document = '<div><h2>Live Televised Meeting/Event Schedule</h2><p>'
+    + '<strong><br />City Council Oath of Office Ceremony<br />Thursday, December 10, 2026 - 7 p.m. (Live)<br />'
+    + 'City Council Meeting<br />Tuesday, December 15, 2026 - 6:45 p.m. (Live)<br />'
+    + 'City Council Meeting<br />Tuesday, January 5, 2027 - 6:45 p.m. (Canceled)<br />'
+    + 'Planning Commission Meeting<br />Tuesday, January 12, 2027 - 6:45 p.m. (Live)</strong></p></div>';
+  let robots = 'User-agent: *\nDisallow: /Sandbox/';
+  t.mock.method(globalThis, 'fetch', async url => {
+    const page = new URL(url);
+    assert.equal(page.origin, 'https://www.cupertino.gov');
+    if (page.pathname === '/robots.txt') return new Response(robots);
+    assert.match(page.pathname, /\/Televised-Meeting-Schedule$/);
+    return new Response(document);
+  });
+  const fail = async () => { throw Error('HTTP 403'); };
+  const schedule = await findLegistarCouncilMeeting(fail, fail, () => fetchCupertinoSchedule(today));
+  assert.equal(schedule.meeting.date, '2026-12-10');
+  assert.equal(schedule.meeting.startTime, '19:00');
+  assert.equal(schedule.meeting.confirmation.provider, 'cupertino-televised-schedule');
+  assert.equal(schedule.meeting.following.date, '2026-12-15');
+  assert.deepEqual(schedule.cancellations, [{ date: '2027-01-05', scheduledTime: '18:45' }]);
+  assert.match(schedule.detail, /Legistar Web API: HTTP 403.*Legistar calendar: HTTP 403/);
+
+  robots = 'User-agent: *\nDisallow: /Your-City/';
+  await assert.rejects(fetchCupertinoSchedule(today), /excluded by robots/);
+});
+
+test('an explicit Legistar cancellation still clears a published date during a calendar failure', async t => {
+  const today = '2026-12-07', date = '2026-12-08';
+  const url = 'https://sanjose.legistar.com/MeetingDetail.aspx?LEGID=417';
+  const previous = confirmMeeting({ date, legistarEventId: 417, startTime: '13:30', bodyName: 'City Council', url },
+    { provider: 'legistar', sourceUrl: url });
+  t.mock.method(globalThis, 'fetch', async () => Response.json([
+    { EventId: 417, EventDate: date, EventBodyName: 'City Council', EventTime: '1:30 PM', EventAgendaStatusName: 'Cancelled' },
+  ]));
+  const schedule = await findLegistarCouncilMeeting(
+    () => fetchLegistarSchedule('sanjose', 'sanjose', 'City Council', today),
+    async () => { throw Error('HTTP 503'); },
+  );
+  const outcome = cityMeetingOutcome('Legistar', schedule, previous, today);
+  assert.equal(outcome.meeting, null);
+  assert.deepEqual(outcome.health.cancellations, [{ date, scheduledTime: '13:30', legistarEventId: 417 }]);
+  assert.equal(outcome.health.status, 'error');
+  assert.equal(outcome.health.retainedDates, undefined);
+});
+
+test('an incomplete schedule retains only current dates without an observed replacement', () => {
+  const today = '2026-12-08';
+  const url = 'https://sanjose.legistar.com/Calendar.aspx';
+  const slot = (date, legistarEventId, startTime = '13:30') =>
+    confirmMeeting({ date, legistarEventId, startTime, bodyName: 'City Council', url },
+      { provider: 'legistar', sourceUrl: url });
+  const next = slot('2026-12-08', 1);
+  const following = slot('2026-12-15', 2);
+  const previous = { ...next, following };
+  const detail = 'Legistar calendar: HTTP 403';
+  const resolve = meeting => cityMeetingOutcome('Legistar', { meeting, detail }, previous, today);
+
+  assert.deepEqual(resolve(null).meeting, previous);
+  assert.deepEqual(resolve(null).health.retainedDates, [next.date, following.date]);
+  assert.deepEqual(resolve(slot(next.date, 1, '15:00')).meeting, { ...slot(next.date, 1, '15:00'), following });
+  const moved = slot('2026-12-09', 1);
+  assert.deepEqual(resolve(moved).meeting, { ...moved, following });
+  const after = cityMeetingOutcome('Legistar', { meeting: null, detail }, previous, '2026-12-09');
+  assert.deepEqual(after.meeting, following);
+  assert.deepEqual(after.health.retainedDates, [following.date]);
+  assert.deepEqual(cityMeetingOutcome('Legistar', { meeting: null }, previous, today),
+    { meeting: null, health: { provider: 'Legistar', status: 'no-meeting' } });
 });
 
 test('Campbell falls back to the dated city calendar and skips closed and cancelled sessions', async t => {
