@@ -98,6 +98,26 @@ test("Santana Row’s Thanksgiving dining guide retires without restaurant-speci
   assert.match(event.description, /Hours and reservations vary by restaurant/);
 });
 
+test("Santana Row’s New Year’s Eve guide retires without a shared schedule", () => {
+  const guide = ev({
+    title: "New Year's Eve on the Row", date: "2026-12-31",
+    time: "12:00 AM", endTime: "11:30 AM", venue: "Santana Row", source: "Santana Row",
+    url: "https://santanarow.com/event/new-years-eve-on-the-row/",
+  });
+  assert.equal(isEventPublishable(guide), false);
+  assert.equal(isEventPublishable({ ...guide, url: "https://santanarow.com/event/a-restaurant-party/" }), true);
+
+  const ledger = retireSlugs({ entries: [] }, [guide], [], "2026-12-08");
+  const { orphans } = resolveRetired(ledger, [], [], "2026-12-08");
+  assert.equal(orphans.length, 1);
+  const { slug, event } = orphans[0];
+  assert.equal(slug, "2026-12-31-new-year-s-eve-on-the-row");
+  assert.equal(event.url, guide.url);
+  assert.equal(event.time, undefined);
+  assert.equal(event.endTime, undefined);
+  assert.match(event.description, /separate dinners and parties/);
+});
+
 test("Santana Row’s Black Friday guide retires without Hoka’s store hours", () => {
   const guide = ev({
     title: "On Your Mark, Get Set, Shop Black Friday", date: "2026-11-27",

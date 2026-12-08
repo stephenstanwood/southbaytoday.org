@@ -61,6 +61,7 @@ import { describeRefreshFailureContext } from "./lib/host-load.mjs";
 import { applyVerifiedEventFacts } from "../src/lib/south-bay/eventSourceFacts.mjs";
 import {
   isEventPublishable,
+  isNonEventOffer,
   showtimeEvidenceMatchesUrl,
   TECH_INTERACTIVE_CALENDAR_URL,
   TECH_INTERACTIVE_SCHEDULE_URL,
@@ -1883,7 +1884,8 @@ export async function scrapeSantanaRow(page, { today = TODAY } = {}) {
           date: occurrence.date,
           checkedAt: new Date().toISOString(),
         },
-      }));
+      }))
+      .filter((event) => !isNonEventOffer(event));
   });
 }
 

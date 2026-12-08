@@ -199,6 +199,12 @@ export function nonEventOfferNotice(event) {
       && /^https:\/\/(?:www\.)?santanarow\.com\/event\/on-your-mark-get-set-shop-black-friday\/?$/i.test(event.url || "")) {
     return "Santana Row’s Black Friday guide lists offers from individual shops. Hours and terms vary by store.";
   }
+  // https://santanarow.com/event/new-years-eve-on-the-row/
+  // The December 31 guide lists individual restaurant dinners and parties.
+  if (event?.source === "Santana Row" && event.date === "2026-12-31"
+      && /^https:\/\/(?:www\.)?santanarow\.com\/event\/new-years-eve-on-the-row\/?$/i.test(event.url || "")) {
+    return "Santana Row’s New Year’s Eve guide lists separate dinners and parties. Check each venue’s hours and reservation details.";
+  }
   // The museum's November 26 newsletter lists a season of activities.
   // The backfill picked up the museum's opening hours as an event start.
   if (event?.source === "City Newsletter" && event.date === "2026-12-12"
