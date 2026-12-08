@@ -12,6 +12,7 @@ type WeekendPick = {
   date: string;
   time: string | null;
   city: string;
+  locality?: string | null;
   url: string;
   why: string;
   photoRef?: string | null;
@@ -104,7 +105,7 @@ function WeekendTile({ pick, day, eventLink }: { pick: WeekendPick; day: string;
         )}
       </div>
       <div className="sbt-tile-bottom">
-        <p className="sbt-tile-meta">{day} · {getCityName(pick.city as City)}{pick.time ? ` · ${pick.time}` : ""}</p>
+        <p className="sbt-tile-meta">{day} · {pick.locality || getCityName(pick.city as City)}{pick.time ? ` · ${pick.time}` : ""}</p>
         <h3 className="sbt-tile-title">{pick.title}</h3>
         {pick.why && <p className="sbt-tile-why">{pick.why}</p>}
       </div>
