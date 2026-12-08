@@ -1157,6 +1157,18 @@ test("Cupertino agenda topics introduce the consent items and reports with compl
   }
 });
 
+test("Santa Clara digest distinguishes the rink request from year-end budget business", () => {
+  const before = "Councilmember Park's request to place a future discussion on the agenda about providing a winter ice skating rink in Santa Clara, " +
+    "along with the FY 2025/26 budget year-end report and related budget amendments";
+  const after = "The agenda lists Councilmember Park's request for a future discussion about providing a winter ice skating rink in Santa Clara. " +
+    "It also lists the FY 2025/26 year-end budget report and related budget amendments.";
+  const options = { cityId: "santa-clara" };
+  assert.equal(polishCivicTopic(before, options), after);
+  assert.equal(polishCivicTopic(before + ".", options), after);
+  assert.equal(polishCivicTopic(after, options), after);
+  assert.equal(polishCivicTopic(before, { cityId: "sunnyvale" }), before);
+});
+
 test("the real digest generator finishes sentence topics but preserves fragments and identifiers", () => {
   const keyTopics = [
     "The agenda listed a proposed agreement not to exceed $165,000 for fiscal year 2026-27",
