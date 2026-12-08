@@ -91,7 +91,17 @@ const CITIES = [
   // eleven weeks — the June 17 one is a 17-char stub ("RESOLUTION 26-034")
   // that fails hasRealContent — while the council met on Aug 11 and Aug 19.
   { city: "saratoga",      stoaCity: "Saratoga",      cityName: "Saratoga",      schedule: "1st and 3rd Wednesday", agendaUrl: "https://www.saratoga.ca.us/AgendaCenter/City-Council-13",
-    civicengage: { baseUrl: "https://www.saratoga.ca.us", calendarId: "City-Council-13" } },
+    civicengage: { baseUrl: "https://www.saratoga.ca.us", calendarId: "City-Council-13" },
+    // Item 3.1 of the published agenda lists six affordable accessory units alongside the 22 single-family homes.
+    verifiedAgendaSummary: {
+      date: "2026-12-02",
+      body: "City Council",
+      sourceUrl: "https://www.saratoga.ca.us/AgendaCenter/ViewFile/Agenda/_12022026-1498",
+      summary: "The Saratoga City Council's December 2, 2026, agenda lists recognition ceremonies, routine consent items, " +
+        "two general business items (license plate reader cameras and animal services), and a public hearing on an appeal " +
+        "involving 22 single-family homes and six attached affordable accessory dwelling units at 12991 Pierce Road. " +
+        "The agenda was posted November 25, 2026.",
+    } },
   // Los Altos had no digest at all between 2026-04-13 and 2026-08-27: Stoa
   // returns only far-future CivicClerk stubs for it, so there was never a past
   // meeting to summarize and carryForward had nothing left to hold onto.
