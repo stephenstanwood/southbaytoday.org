@@ -26607,8 +26607,9 @@
       "sourceAudiences": [
         "Adults"
       ],
-      "registration": "required",
-      "attendanceNote": "The library's booking page asks attendees to register in advance.",
+      "registration": "none",
+      "registrationClosesBy": null,
+      "attendanceNote": "Signup is optional and sends an email reminder.",
       "blurb": "Watch Frank Capra's 1946 holiday classic. Film studies professor Christina Wright introduces the screening and leads a discussion afterward.",
       "image": "https://d68g328n4ug0e.cloudfront.net/misc/4934/events/14913/2026_10_19_14_39_08.png",
       "firstSeenAt": "2026-12-04T22:00:12.034Z"
@@ -27001,7 +27002,7 @@
       "venue": "Building 550, Peterson Laboratory",
       "address": "416 Escondido Mall, Stanford, CA 94305",
       "city": "palo-alto",
-      "category": "sports",
+      "category": "arts",
       "cost": null,
       "description": "Meet student makers from the Product Realization Lab as they present their autumn quarter projects.",
       "url": "https://events.stanford.edu/event/AY27AUT-meet-the-makers",

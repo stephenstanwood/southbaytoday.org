@@ -2376,8 +2376,7 @@ const CORRECTIONS = [
   // These dated LibCal pages give the location and sign-up instructions.
   // https://www.library.sunnyvale.ca.gov/about-us/locations-hours
   {
-    // LibCal labels the reminder form fully booked, but the event description
-    // explicitly says registration is unnecessary to attend the workshop.
+    // The workshop's event description says signup only sends an email reminder.
     date: "2026-12-08",
     url: "https://sunnyvale.libcal.com/event/17838945",
     facts: {
@@ -2393,8 +2392,8 @@ const CORRECTIONS = [
     appendAttendanceNote: "Drop-ins are welcome. Optional signup sends an email reminder.",
   },
   {
-    // LibCal's visible booking panel requires registration. Its event heading
-    // and structured data both identify this screening as in person.
+    // The library's bulletin says the LibCal form only sends email reminders.
+    // https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/434ddd6
     date: "2026-12-09",
     url: "https://sunnyvale.libcal.com/event/17762988",
     facts: {
@@ -2403,10 +2402,14 @@ const CORRECTIONS = [
       cost: "free",
       audienceAge: "adult",
       sourceAudiences: ["Adults"],
-      registration: REGISTRATION_REQUIRED,
+      registration: REGISTRATION_NONE,
+      registrationClosesBy: null,
     },
-    copyReplacements: [[/\s*\bRegistration is not required\./gi, ""]],
-    appendAttendanceNote: "The library's booking page asks attendees to register in advance.",
+    copyReplacements: [
+      [/\s*\bRegistration is (?:not )?required\./gi, ""],
+      [/The library['’]s booking page asks attendees to register in advance\.\s*/gi, ""],
+    ],
+    appendAttendanceNote: "Signup is optional and sends an email reminder.",
   },
   {
     date: "2026-12-03",

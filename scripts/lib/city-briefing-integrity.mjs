@@ -313,7 +313,10 @@ export function hasReversedEventSequence(text, events = []) {
       const left = mentions[i - 1], right = mentions[i];
       if (right.start < left.end) continue;
       const between = words.slice(left.end, right.start);
-      const forward = /\b(?:followed by|then)(?:\s+(?:a|an|the))?\s*$/.test(between)
+      const followsEarlierMention = /\band(?:\s+(?:a|an|the))?\s*$/.test(between)
+        && /^\s+follows(?:\s+(?:on|at|(?:mon|tues|wednes|thurs|fri|satur|sun)day)\b|\s*$)/.test(words.slice(right.end));
+      const forward = followsEarlierMention
+        || /\b(?:followed by|then)(?:\s+(?:a|an|the))?\s*$/.test(between)
         || (/\b(?:runs?|running|starts?|starting|begins?|beginning) from(?:\s+(?:a|an|the))?\s*$/.test(words.slice(0, left.start))
           && /\bto(?:\s+(?:a|an|the))?\s*$/.test(between));
       if (!forward) continue;

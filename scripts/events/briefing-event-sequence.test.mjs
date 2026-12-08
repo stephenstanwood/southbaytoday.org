@@ -52,3 +52,22 @@ test("sequence checks honor actual dates, AM/PM, unknown clocks and recurring am
   assert.equal(hasReversedEventSequence(text, [rows[0], rows[1], { ...rows[1], date: "2026-11-12" }]), false);
   assert.equal(hasReversedEventSequence("Morning Crafts at 9 PM. Afternoon Music at 9 AM.", rows), false);
 });
+
+test("a Los Gatos briefing cannot say Thursday's jazz concert follows Friday's museum event", () => {
+  const events = [
+    { title: "Festive Night at the Museum", date: "2026-12-11", time: "4:00 PM" },
+    { title: "LGHS Winter Jazz Concert", date: "2026-12-10", time: "7:00 PM" },
+  ];
+  assert.equal(hasReversedEventSequence(
+    "Festive Night at the Museum runs Friday at 4:00 PM, and the LGHS Winter Jazz Concert follows Thursday.",
+    events,
+  ), true);
+  assert.equal(hasReversedEventSequence(
+    "The LGHS Winter Jazz Concert starts Thursday at 7:00 PM, and Festive Night at the Museum follows Friday.",
+    events,
+  ), false);
+  assert.equal(hasReversedEventSequence(
+    "Festive Night at the Museum runs Friday at 4:00 PM, and the LGHS Winter Jazz Concert is Thursday.",
+    events,
+  ), false);
+});

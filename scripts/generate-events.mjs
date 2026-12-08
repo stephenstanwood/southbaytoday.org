@@ -4154,7 +4154,11 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
   // + venue). Library events about gardening or insects pick up "sports" tags from
   // BiblioCommons type fields ("Activity / Sports") or descriptions that mention
   // physical activities incidentally, even when the actual program is a lecture.
-  const sportsHaystack = isLibraryVenue ? titleLower : t;
+  // An exhibition can feature sports equipment without hosting a sport.
+  const sportsDescription = cleanDesc.replace(/\bsports\s+equipment\b/gi, "equipment");
+  const sportsHaystack = isLibraryVenue
+    ? titleLower
+    : `${title} ${sportsDescription} ${type} ${venue}`.toLowerCase();
   // Use word-boundary regex (not substring includes) for short sports tokens that
   // collide with common words/proper nouns: "game" → "Burlingame", "polo" →
   // "metropolitan", "track" → "soundtrack"/"racetrack", "crew" → "screw"/"crewneck".

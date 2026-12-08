@@ -159,3 +159,29 @@ test("Stanford reads attendance requirements from the full source before shorten
     source: "Stanford Events", date: "2026-11-20", url: affiliateUrl, time: "12:00 PM",
   }), false, "the shortened retained listing must stay out of the public calendar");
 });
+
+test("Stanford's student exhibition stays in Arts when the projects include sports equipment", async t => {
+  t.mock.timers.enable({ apis: ["Date"], now: new Date("2026-12-07T18:00:00-08:00") });
+  const showcase = {
+    id: 54249250966768, title: "Meet the Makers!",
+    localist_url: "https://events.stanford.edu/event/AY27AUT-meet-the-makers",
+    location_name: "Building 550, Peterson Laboratory",
+    description_text: "Student makers present autumn quarter projects, including sports equipment and educational devices.",
+    event_instances: [{ event_instance: { start: "2026-12-09T20:00:00-08:00", end: "2026-12-09T21:30:00-08:00" } }],
+    filters: { event_types: [{ name: "Exhibition" }] },
+  };
+  const matchup = {
+    ...showcase,
+    id: 54249250966769, title: "Stanford Basketball vs. Santa Clara",
+    localist_url: "https://events.stanford.edu/event/sample-basketball",
+    location_name: "Maples Pavilion",
+  };
+  t.mock.method(globalThis, "fetch", async () => Response.json({
+    events: [{ event: showcase }, { event: matchup }],
+  }));
+  const events = await source().fn();
+  assert.deepEqual(events.map(({ title, category }) => [title, category]), [
+    ["Meet the Makers!", "arts"],
+    ["Stanford Basketball vs. Santa Clara", "sports"],
+  ]);
+});
