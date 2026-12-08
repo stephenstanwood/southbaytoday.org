@@ -17,7 +17,7 @@
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { writeFileAtomic } from "./lib/io.mjs";
 import { catSignal } from "./lib/notify.mjs";
 import {
@@ -38,7 +38,7 @@ import {
   blurbDayOfWeekConflict,
 } from "../src/lib/south-bay/eventBlurbs.mjs";
 
-const ROOT = resolve(new URL("..", import.meta.url).pathname);
+const ROOT = process.env.SBT_EVENTS_REPO_ROOT || fileURLToPath(new URL("..", import.meta.url));
 const UPCOMING = resolve(ROOT, "src/data/south-bay/upcoming-events.json");
 const INBOUND = resolve(ROOT, "src/data/south-bay/inbound-events.json");
 const REPORT = resolve(ROOT, "src/data/south-bay/events-suspected-issues.json");
@@ -365,7 +365,7 @@ function blockersForReason(sources, reason) {
   return blockers;
 }
 
-async function main() {
+async function main({ checkOnly }) {
   const upcoming = auditSource("upcoming-events.json", UPCOMING);
   const inbound = auditSource("inbound-events.json", INBOUND);
   const report = {
@@ -373,7 +373,7 @@ async function main() {
     upcoming,
     inbound,
   };
-  writeFileAtomic(REPORT, JSON.stringify(report, null, 2) + "\n");
+  if (!checkOnly) writeFileAtomic(REPORT, JSON.stringify(report, null, 2) + "\n");
 
   for (const src of [upcoming, inbound]) {
     console.log(`\n=== ${src.label} ===`);
@@ -391,7 +391,7 @@ async function main() {
       if (src.hard.length > 20) console.log(`    ... and ${src.hard.length - 20} more`);
     }
   }
-  console.log(`\nReport: ${REPORT}`);
+  if (!checkOnly) console.log(`\nReport: ${REPORT}`);
 
   const blockers = blockersForReason([upcoming, inbound], "virtual-not-flagged");
   if (blockers.length) {
@@ -400,7 +400,7 @@ async function main() {
       `   Every downstream surface will publish them as a physical destination.\n` +
       blockers.map((b) => `   - ${b}`).join("\n"),
     );
-    await catSignal({
+    if (!checkOnly) await catSignal({
       key: "events-virtual-not-flagged",
       title: `${blockers.length} virtual event(s) not flagged`,
       body: blockers.join("\n"),
@@ -425,7 +425,7 @@ async function main() {
       `   The same sentence publishes on every date in the run, so it is wrong on all but one.\n` +
       unique.map((b) => `   - ${b}`).join("\n"),
     );
-    await catSignal({
+    if (!checkOnly) await catSignal({
       key: `events-${reason}`,
       title: `${unique.length} blurb(s) ${label}`,
       body: unique.join("\n"),
@@ -435,5 +435,5 @@ async function main() {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  await main();
+  await main({ checkOnly: process.argv.includes("--check-only") });
 }

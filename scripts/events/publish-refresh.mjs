@@ -10,7 +10,7 @@ import { inspectEventRefreshOutput } from "./event-refresh-health.mjs";
 import { writeJsonAtomic } from "../lib/io.mjs";
 import { polishReviewedEventCopy } from "../../src/lib/south-bay/eventCopyEdits.mjs";
 
-const EVENT_OUTPUT = "src/data/south-bay/upcoming-events.json";
+export const EVENT_OUTPUT = "src/data/south-bay/upcoming-events.json";
 
 /** Apply the copy desk's reviewed wording to the generated file before audit. */
 export function finalizeReviewedEventCopy(repoRoot) {
@@ -25,6 +25,16 @@ export function finalizeReviewedEventCopy(repoRoot) {
   }
   if (revised > 0) writeJsonAtomic(outputPath, data);
   return revised;
+}
+
+export function inspectEventPublication(data, options) {
+  const health = inspectEventRefreshOutput({ data, maxAgeHours: 1, ...options });
+  if (!health.ok) return health;
+
+  const unrevised = data.events.find((event) => !isDeepStrictEqual(event, polishReviewedEventCopy(event)));
+  return unrevised
+    ? { ...health, ok: false, problems: ["reviewed display copy regressed for " + (unrevised.id || unrevised.title)] }
+    : health;
 }
 
 // The workflow has already committed its generated data. The publisher preserves
@@ -42,18 +52,7 @@ export function publishEventRefresh({
   let overlappingHead;
 
   function inspect(output) {
-    const data = JSON.parse(output);
-    const health = inspectEventRefreshOutput({
-      data, maxAgeHours: 1, snapshotMaxAgeHours, requiredSnapshotNames,
-    });
-    if (!health.ok) return health;
-
-    // Check the actual candidate after Git reconciliation, when the generator
-    // has finished and a competing publication can no longer slip through.
-    const unrevised = data.events.find((event) => !isDeepStrictEqual(event, polishReviewedEventCopy(event)));
-    return unrevised
-      ? { ...health, ok: false, problems: ["reviewed display copy regressed for " + (unrevised.id || unrevised.title)] }
-      : health;
+    return inspectEventPublication(JSON.parse(output), { snapshotMaxAgeHours, requiredSnapshotNames });
   }
 
   function publish() {

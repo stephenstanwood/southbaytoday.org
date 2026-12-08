@@ -40,6 +40,24 @@ against the installed mutex using its existing `SBT_REPO_LOCK` and
 real contention, delayed release, timeout retention, and an old live owner
 without touching the production lock.
 
+## Event publication
+
+On December 7 the general generator normalized a meditation description and a
+cached Mahjong blurb only after the corresponding reviewed-copy rules had
+already run. The dedicated event job finished the copy before publication.
+The general job published the intermediate wording from generation.
+
+Both library edits now settle in the first pass. The general job also calls
+`data-refresh-publish.mjs prepare-events` to apply the shared finalizer and run
+the health and audit gates before staging. Its publisher reconciles Git before
+each push and checks the actual resulting event files with the current rules.
+The Playwright, inbound and official snapshots must pass the existing four-hour
+Mini health ceiling. If event collection or preparation fails, the recipe
+restores the event artifacts and publishes the other data through the same
+publisher, which checks that the reconciled commit contains no event changes
+of its own. `npm run test:event-refresh` covers the first-pass wording and a
+concurrent Git update that brings older wording back into the candidate.
+
 ## Upcoming council calendars
 
 The five Legistar cities and Campbell check their public calendars alongside

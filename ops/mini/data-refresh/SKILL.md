@@ -61,7 +61,8 @@ Generate/refresh Node scripts that call the Anthropic SDK must be run as `node -
 git pull --ff-only origin main
 ```
 
-3. Run each script in order. If a script fails, log the error and continue — do not stop the whole run:
+3. Run each script in order and capture its actual exit status. Log failures
+   and continue with unrelated generators:
    - `node --env-file=.env.local scripts/generate-upcoming-meetings.mjs`
    - `node scripts/data-refresh-recovery.mjs check` **BLOCKING for meetings**:
      on failure, do not publish that artifact or clear pending recovery. Keep the
@@ -77,35 +78,43 @@ git pull --ff-only origin main
    - `node --env-file=.env.local scripts/generate-weekend-picks.mjs`
    - `node --env-file=.env.local scripts/generate-scc-food-openings.mjs`
    - `node --env-file=.env.local scripts/generate-restaurant-radar.mjs`
-   - `node --env-file=.env.local scripts/generate-reddit-pulse.mjs`
    - `node --env-file=.env.local scripts/generate-photos.mjs`  (requires FLICKR_API_KEY — loaded from .env.local in step 1)
    - `node --env-file=.env.local scripts/generate-apod.mjs`
 
-4. **Gate the event data — BLOCKING, unlike every other script above.**
+4. **Gate the event data.** If both inbound collection and event generation
+   succeeded, apply the reviewed copy to the generated file and validate its
+   input freshness and event audit before staging:
 ```bash
-node --env-file=.env.local scripts/audit-events.mjs
+node --env-file=.env.local scripts/data-refresh-publish.mjs prepare-events
 ```
-   - Exit 0 → continue normally.
-   - **Non-zero exit** → the refresh produced events that read as virtual but are
-     not flagged `virtual`, so every surface would publish them as a physical
-     destination with a venue and a map link (the 2026-08-05 CRC newsletter
-     error). Do NOT commit the event data:
-     `git checkout -- src/data/south-bay/upcoming-events.json src/data/south-bay/inbound-events.json`
-     Commit the rest of the refresh normally, and put the audit's `BLOCKED` lines
-     verbatim at the TOP of your completion summary.
+   If either generator or the gate fails, restore these event artifacts from
+   this run's clean HEAD before staging. Publish the remaining data with
+   `--without-events` below and include the exact failure in the summary.
+```bash
+git restore -- src/data/south-bay/{upcoming-events,inbound-events,events-archive,events-retired,events-suspected-issues}.json
+```
 
 5. Check if any JSON files changed:
 ```bash
 git status --short src/data/south-bay/
 ```
 
-6. If files changed, commit and push:
+6. Commit this run's generated JSON if it changed. Keep the mutex through
+   publication and use the guarded publisher even if there is no new commit:
 ```bash
-git checkout main && git pull --rebase
-git add src/data/south-bay/
-git commit -m "chore: data refresh $(date '+%Y-%m-%d %H:%M PT')"
-git push origin main
+git add -- ':(glob)src/data/south-bay/*.json'
+if ! git diff --cached --quiet; then
+  git commit -m "chore: data refresh $(TZ=America/Los_Angeles date '+%Y-%m-%d %H:%M PT')"
+fi
+node scripts/data-refresh-publish.mjs publish
 ```
+   Use `node scripts/data-refresh-publish.mjs publish --without-events` if step
+   4 restored the event artifacts. The publisher reconciles competing main
+   commits and verifies the resulting files again before every push. It checks
+   reviewed copy, input freshness and the event audit against that checkout,
+   and checks changed council data against its reconciled published baseline.
+   If the publisher fails, keep recovery pending and report its actual error.
+   Stop at this gate instead of retrying with a direct Git push.
 
 7. After a successful push (or verified no-change run), while still holding
    this task's mutex, run:
@@ -117,9 +126,9 @@ git push origin main
    Report any unresolved provider failures from its JSON receipt. Release last.
 
 ## Rules
+- Reddit ingestion was retired by Stephen on October 19, 2026. See `docs/reddit-retirement.md`.
 - Only commit if at least one JSON file actually changed (git status shows modified files)
 - Do NOT modify source files — run the installed recovery helper and generators and commit only this run's JSON outputs.
-- If git push fails due to a conflict, do `git pull --rebase origin main` then push again
 - Respect rate limits: if a script prints a rate limit warning, move on without retrying
 ## Final summary — REQUIRED (Stop hook posts this to #tasks; do NOT call any Discord tool)
 
