@@ -14,6 +14,7 @@ const CAMPBELL = "https://campbellca.gov/m/calendar";
 const CAMPBELL_COUNCIL = "https://www.campbellca.gov/189/City-Council";
 const CUPERTINO = "https://www.cupertino.gov";
 const CUPERTINO_SCHEDULE = CUPERTINO + "/Your-City/Divisions/Communications/City-Channel/Televised-Meeting-Schedule";
+const MILPITAS_SCHEDULE = "https://www.milpitas.gov/881/Meeting-Schedule";
 const PALO_ALTO = "https://www.paloalto.gov";
 
 const attribute = (tag, name) => tag.match(new RegExp(`\\s${name}=(["'])(.*?)\\1`, "i"))?.[2];
@@ -64,8 +65,17 @@ function sameLegistarEvent(a, b) {
   return Number.isSafeInteger(a.legistarEventId) && a.legistarEventId === b.legistarEventId;
 }
 
+function sameCivicClerkEvent(a, b) {
+  return Number.isSafeInteger(a.civicClerkEventId) && a.civicClerkEventId === b.civicClerkEventId;
+}
+
+export function isRegularCouncilMeeting({ bodyName }) {
+  return /^City Council (?:Regular )?Meeting$/i.test(bodyName);
+}
+
 export function isCancelledCalendarSlot(meeting, cancellations) {
-  return cancellations.some(row => sameLegistarEvent(row, meeting) || (row.date === meeting.date
+  return cancellations.some(row => sameLegistarEvent(row, meeting) || sameCivicClerkEvent(row, meeting)
+    || (row.date === meeting.date && (!row.regularOnly || isRegularCouncilMeeting(meeting))
     && (!row.scheduledTime || [meeting.startTime, meeting.closedSessionStart, meeting.scheduledTime].includes(row.scheduledTime))));
 }
 
@@ -74,7 +84,7 @@ export function isCancelledCalendarSlot(meeting, cancellations) {
 export function retainPublishedMeetings(previous, observed, cancellations, today) {
   const retained = storedMeetings(previous).filter(row => isConfirmedMeeting(row)
     && inCouncilWindow(row.date, today) && !isCancelledCalendarSlot(row, cancellations)
-    && !observed.some(meeting => meeting.date === row.date || sameLegistarEvent(meeting, row)));
+    && !observed.some(meeting => meeting.date === row.date || sameLegistarEvent(meeting, row) || sameCivicClerkEvent(meeting, row)));
   const slots = nextAndFollowing([...observed, ...retained]);
   return {
     meeting: slots ? withFollowingMeeting(slots.next, slots.following) : null,
@@ -254,6 +264,86 @@ export async function fetchCampbellCouncilSchedule(today, cancelledDates = new S
       cancelled: CANCELLED.test(note) || cancelledDates.has(date) });
   }
   return confirmedCalendar(rows, today, "campbell-council-schedule", CAMPBELL_COUNCIL).meeting;
+}
+
+const MILPITAS_DATE = /\b([A-Za-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?(?:,\s*(\d{4}))?\b/i;
+const STRUCK = /<(?:s|strike|del)\b|text-decoration(?:-line)?\s*:\s*line-through/i;
+
+function milpitasDate(fields, replacementDate) {
+  if (!fields) return null;
+  const [, month, day, explicitYear] = fields;
+  const monthNumber = MONTHS.findIndex(value => value.toLowerCase() === month.slice(0, 3).toLowerCase()) + 1;
+  if (!monthNumber || (!explicitYear && !replacementDate)) return null;
+  const [replacementYear, replacementMonth] = replacementDate?.split("-").map(Number) ?? [];
+  // An "in lieu of" note can omit the year for a move across New Year's Day.
+  const monthOffset = monthNumber - replacementMonth;
+  const year = explicitYear ?? replacementYear - (monthOffset > 6 ? 1 : monthOffset < -6 ? -1 : 0);
+  return isoDate(year, monthNumber, day);
+}
+
+export async function fetchMilpitasCouncilSchedule(today) {
+  // The public page pairs concrete dates, times and notes. Its 2027 table also
+  // includes two December 2026 rows, so use each row's year.
+  const sections = (await getText(MILPITAS_SCHEDULE)).split(/<h[2-6]\b[^>]*>/i);
+  const meetings = [];
+  const cancellations = [];
+  const revisedRegularDates = new Set();
+  let datedRows = 0;
+  let currentCalendar = false;
+  for (const section of sections) {
+    const year = section.match(/^\s*(\d{4})\s+Meeting Dates\s*<\/h[2-6]>/i)?.[1];
+    if (!year || !/\bAdopted by City Council\b/i.test(section)) continue;
+    const table = section.match(/<table\b[^>]*>([\s\S]*?)<\/table>/i)?.[1];
+    if (!table || !/Meeting Type and Notes/i.test(table)) throw Error("Unrecognized Milpitas council schedule table");
+    if (year >= today.slice(0, 4)) currentCalendar = true;
+
+    for (const [, row] of table.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
+      const cells = Array.from(row.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi), match => match[1]);
+      if (!cells.length || (cells.length === 1 && /^No Meetings Scheduled\b/i.test(stripHtml(cells[0])))) continue;
+      const date = milpitasDate(stripHtml(cells[0]).match(MILPITAS_DATE));
+      if (!date || cells.length !== 3) throw Error("Unrecognized Milpitas council schedule date");
+      datedRows++;
+
+      const times = cells[1].split(/<br\b[^>]*>/i);
+      const notes = cells[2].split(/<br\b[^>]*>/i);
+      for (const [index, html] of notes.entries()) {
+        const note = stripHtml(html);
+        if (!note) continue;
+        const timeHtml = times[index] ?? "";
+        const time = stripHtml(timeHtml);
+        const startTime = normalizeMeetingTime(time.replace(CANCELLED, "").trim());
+        const cancelled = CANCELLED.test(`${time} ${note}`) || CANCELLED.test(stripHtml(cells[0]))
+          || /\brescheduled to\b/i.test(note)
+          || [cells[0], timeHtml, html].some(cell => STRUCK.test(cell));
+        const bodyName = /\bstudy session\b/i.test(note) ? "City Council Study Session"
+          : /\bspecial\b/i.test(note) ? "City Council Special Meeting" : "City Council Regular Meeting";
+        if (CLOSED_TITLE.test(note)) continue;
+        if (cancelled) {
+          if (inCouncilWindow(date, today)) {
+            cancellations.push({ date, scheduledTime: startTime, ...(!startTime && isRegularCouncilMeeting({ bodyName }) ? { regularOnly: true } : {}) });
+          }
+          continue;
+        }
+        if (/\b(?:tentative|if needed)\b/i.test(note)) continue;
+        if (!/\b(?:regular meeting|special meeting|study session)\b/i.test(note)) {
+          throw Error("Unrecognized Milpitas council schedule meeting type");
+        }
+
+        const replacementNote = note.match(/\b(?:in lieu of|rescheduled from)\s+(.+)/i)?.[1];
+        const replacedDate = replacementNote && milpitasDate(replacementNote.match(MILPITAS_DATE), date);
+        if (replacedDate && replacedDate !== date && inCouncilWindow(replacedDate, today)) {
+          cancellations.push({ date: replacedDate, regularOnly: true });
+        }
+        if (!inCouncilWindow(date, today)) continue;
+        if (!startTime) throw Error("Unrecognized Milpitas council schedule time");
+        if (isRegularCouncilMeeting({ bodyName }) && /<(?:em|i)\b/i.test(timeHtml)) revisedRegularDates.add(date);
+        meetings.push(calendarMeeting({ date, startTime, bodyName, url: MILPITAS_SCHEDULE },
+          "City of Milpitas adopted meeting schedule", MILPITAS_SCHEDULE));
+      }
+    }
+  }
+  if (!currentCalendar || !datedRows) throw Error("Missing current adopted Milpitas council schedule");
+  return { meetings, cancellations, revisedRegularDates };
 }
 
 // Saratoga's council page lists dated public meetings before the Agenda

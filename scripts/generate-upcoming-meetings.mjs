@@ -29,6 +29,7 @@ import {
   escribePost,
   fetchCivicClerkAgenda,
   fetchEscribeAgendaTitles,
+  isCancelledCivicClerkEvent,
   isCancelledLegistarEvent,
   isClosedSessionMeeting,
   legistarEventBodyName,
@@ -54,11 +55,13 @@ import {
   fetchCampbellCouncilSchedule,
   fetchCupertinoSchedule,
   fetchLegistarCalendar,
+  fetchMilpitasCouncilSchedule,
   fetchPaloAltoMeeting,
   fetchSaratogaCouncilSchedule,
   hasCupertinoPublicBlock,
   inCouncilWindow,
   isCancelledCalendarSlot,
+  isRegularCouncilMeeting,
   nextAndFollowing,
   retainPublishedMeetings,
 } from "./lib/upcoming-council-calendars.mjs";
@@ -527,7 +530,7 @@ const ESCRIBE_CITIES = [
 
 // ── CivicClerk (Milpitas, Los Altos) ────────────────────────────────────────
 
-export async function fetchCivicClerkMeeting({ apiHost, meetingUrl, today = ptDateISO() }) {
+async function fetchCivicClerkEvents(apiHost, today) {
   const apiUrl = new URL(`https://${apiHost}/v1/Events`);
   apiUrl.searchParams.set("$filter", `categoryName eq 'City Council' and eventDate ge ${today}T00:00:00Z`);
   apiUrl.searchParams.set("$orderby", "eventDate asc");
@@ -538,28 +541,37 @@ export async function fetchCivicClerkMeeting({ apiHost, meetingUrl, today = ptDa
   });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const payload = await res.json();
-  const [event, ...later] = pickCivicClerkMeetings(payload.value, today);
+  return { sourceUrl: apiUrl.href, events: payload.value };
+}
+
+export async function fetchCivicClerkMeeting({ apiHost, meetingUrl, today = ptDateISO() }) {
+  const { sourceUrl, events } = await fetchCivicClerkEvents(apiHost, today);
+  const [event, ...later] = pickCivicClerkMeetings(events, today);
   if (!event) return null;
 
   const eventDay = (candidate) => String(candidate.eventDate).slice(0, 10);
   const followingEvent = later.find((candidate) => eventDay(candidate) > eventDay(event));
-  const meeting = await civicClerkCouncilMeeting({ apiHost, meetingUrl, sourceUrl: apiUrl.href }, event);
+  const meeting = await civicClerkCouncilMeeting({ apiHost, meetingUrl, sourceUrl }, event);
   return withFollowingMeeting(meeting, meeting && followingEvent
-    && await civicClerkCouncilMeeting({ apiHost, meetingUrl, sourceUrl: apiUrl.href }, followingEvent));
+    && await civicClerkCouncilMeeting({ apiHost, meetingUrl, sourceUrl }, followingEvent));
 }
 
-async function civicClerkCouncilMeeting({ apiHost, meetingUrl, sourceUrl }, event) {
-  const date = String(event.eventDate).slice(0, 10);
-  const dateObject = new Date(`${date}T12:00:00Z`);
+function civicClerkStart(event) {
   // CivicClerk stamps the city's own wall clock with a trailing Z that is not
   // UTC (see normalizeMeetingTime). Milpitas's 2026-08-11 special meeting
   // reads "…T16:00:00Z" and starts at 4:00 PM, not 9:00 AM. Milpitas and Los
   // Altos post each session as its own event, so the resolution below is a
   // no-op today — it runs anyway so every provider follows the same rule.
-  const { startTime, closedSessionStart } = resolvePublicStart({
+  return resolvePublicStart({
     startTime: normalizeMeetingTime(event.startDateTime || event.eventDate),
     description: event.eventDescription,
   });
+}
+
+async function civicClerkCouncilMeeting({ apiHost, meetingUrl, sourceUrl }, event) {
+  const date = String(event.eventDate).slice(0, 10);
+  const dateObject = new Date(`${date}T12:00:00Z`);
+  const { startTime, closedSessionStart } = civicClerkStart(event);
 
   let agendaItems = [];
   try {
@@ -593,20 +605,69 @@ async function civicClerkCouncilMeeting({ apiHost, meetingUrl, sourceUrl }, even
   });
 }
 
-const CIVICCLERK_CITIES = [
-  {
-    city: "milpitas",
-    apiHost: "milpitasca.api.civicclerk.com",
-    meetingUrl: (event, hasItems) => hasItems ? `https://milpitasca.portal.civicclerk.com/event/${event.id}/files` : "https://www.milpitas.gov/129/Agendas-Minutes",
-  },
-  {
-    // Los Altos moved off CivicEngage too — losaltosca.gov/AgendaCenter now
-    // self-identifies as "Archived Agenda Center" and stops at 2025-04-22.
-    city: "los-altos",
-    apiHost: "losaltosca.api.civicclerk.com",
-    meetingUrl: (event, hasItems) => `https://losaltosca.portal.civicclerk.com/event/${event.id}/${hasItems ? "files" : "overview"}`,
-  },
-];
+const MILPITAS_API = "milpitasca.api.civicclerk.com";
+const MILPITAS_NOTICE = /\b(?:notice of (?:cancell?ation|postponement|rescheduling)|meeting (?:has been |is )(?:cancel(?:led|ed)|postponed|rescheduled to))\b/i;
+
+function isMilpitasScheduleNotice(event) {
+  const name = event.eventName || "";
+  return isCancelledCivicClerkEvent(event) || /\brescheduled to\b/i.test(name)
+    || (!event.hasAgenda && /\brescheduled\s*$/i.test(name))
+    || [event.eventNotice, event.eventDescription].some(text => MILPITAS_NOTICE.test(text || ""))
+    || (event.publishedFiles ?? []).some(file => file?.type === "Agenda"
+      && /\b(?:rescheduling notice|notice of rescheduling)\b/i.test(file.name || ""));
+}
+
+async function fetchMilpitasCivicClerkSchedule(today) {
+  const { sourceUrl, events } = await fetchCivicClerkEvents(MILPITAS_API, today);
+  if (!Array.isArray(events)) throw Error("Unrecognized Milpitas CivicClerk events response");
+  const council = events.filter(event => event?.categoryName === "City Council" && !event.isDeleted
+    && event.isPublished !== false && inCouncilWindow(String(event.eventDate).slice(0, 10), today)
+    && !isClosedSessionMeeting({ bodyName: event.eventName, description: event.eventDescription }));
+  const notices = council.filter(isMilpitasScheduleNotice);
+  const cancellations = notices.map(event => ({
+    date: event.eventDate.slice(0, 10),
+    scheduledTime: normalizeMeetingTime(event.startDateTime || event.eventDate),
+    civicClerkEventId: event.id,
+  }));
+  const meetings = council.filter(event => !notices.includes(event)).map(event => ({
+    date: event.eventDate.slice(0, 10), ...civicClerkStart(event),
+    bodyName: event.eventName, civicClerkEventId: event.id, event,
+  }));
+  return { sourceUrl, meetings, cancellations };
+}
+
+export async function fetchMilpitasCouncilMeeting(today = ptDateISO()) {
+  const [feed, calendar] = await Promise.allSettled([
+    fetchMilpitasCivicClerkSchedule(today),
+    fetchMilpitasCouncilSchedule(today),
+  ]);
+  const cancellations = [...feed.value?.cancellations ?? [], ...calendar.value?.cancellations ?? []];
+  const active = source => (source.value?.meetings ?? []).filter(row => !isCancelledCalendarSlot(row, cancellations));
+  const scheduled = active(calendar);
+  const feedMeetings = active(feed);
+  const fromFeed = feedMeetings.filter(row => {
+    const regular = scheduled.find(slot => slot.date === row.date && isRegularCouncilMeeting(slot));
+    if (!regular || !isRegularCouncilMeeting(row) || row.startTime === regular.startTime) return true;
+    // A revised schedule can supersede a stale agenda. Otherwise a posted
+    // regular agenda can update the usual hour, but an agenda-less stub cannot.
+    return row.event.hasAgenda && !calendar.value.revisedRegularDates.has(row.date)
+      && !feedMeetings.some(slot => slot.date === row.date && slot.startTime === regular.startTime && slot.event.hasAgenda);
+  });
+  const withoutAgenda = scheduled.filter(slot => !fromFeed.some(row => row.event.hasAgenda && row.date === slot.date
+    && (row.startTime === slot.startTime || (isRegularCouncilMeeting(row) && isRegularCouncilMeeting(slot)))));
+  const slots = nextAndFollowing([...withoutAgenda, ...fromFeed]);
+  const confirm = row => row?.event ? civicClerkCouncilMeeting({
+    apiHost: MILPITAS_API,
+    sourceUrl: feed.value.sourceUrl,
+    meetingUrl: event => `https://milpitasca.portal.civicclerk.com/event/${event.id}/${event.hasAgenda ? "files" : "overview"}`,
+  }, row.event) : row;
+  const detail = [
+    feed.status === "rejected" ? `CivicClerk: ${feed.reason.message}` : "",
+    calendar.status === "rejected" ? `adopted schedule: ${calendar.reason.message}` : "",
+  ].filter(Boolean).join(" | ");
+  const meeting = slots ? withFollowingMeeting(await confirm(slots.next), await confirm(slots.following)) : null;
+  return { meeting, detail, cancellations };
+}
 
 // ── Palo Alto (city calendar, PrimeGov agenda previews) ─────────────────────
 
@@ -727,9 +788,12 @@ async function main() {
     });
   }
 
-  for (const { city, ...config } of CIVICCLERK_CITIES) {
-    await runMeetingSource(city, "CivicClerk", () => fetchCivicClerkMeeting(config));
-  }
+  await runSource("milpitas", "CivicClerk / City of Milpitas adopted meeting schedule", () => fetchMilpitasCouncilMeeting(today));
+  // Los Altos moved off CivicEngage too. Its archived agenda center stops at April 2025.
+  await runMeetingSource("los-altos", "CivicClerk", () => fetchCivicClerkMeeting({
+    apiHost: "losaltosca.api.civicclerk.com",
+    meetingUrl: (event, hasItems) => `https://losaltosca.portal.civicclerk.com/event/${event.id}/${hasItems ? "files" : "overview"}`,
+  }));
 
   await runMeetingSource("los-gatos", LOS_GATOS_PROVIDER, () => fetchLosGatosMeeting());
 

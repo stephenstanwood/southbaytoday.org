@@ -3,10 +3,11 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   LEGISTAR_CITIES, cityMeetingOutcome, fetchCivicClerkMeeting, fetchCivicEngageMeeting, fetchEscribeMeeting,
-  fetchLegistarSchedule, fetchNextMeeting, findLegistarCouncilMeeting, findNextCouncilMeeting, isSubstantiveItem,
+  fetchLegistarSchedule, fetchMilpitasCouncilMeeting, fetchNextMeeting, findLegistarCouncilMeeting, findNextCouncilMeeting, isSubstantiveItem,
   publishableMeetings, withPaloAltoPreviews,
 } from './generate-upcoming-meetings.mjs';
 import { confirmMeeting, ptDateISO } from './lib/civic-meetings.mjs';
+import { nextCouncilMeeting } from '../src/lib/south-bay/nextCouncilMeeting.mjs';
 import { agendaPreview, extractLegistarPublicTitles, extractPdfAgendaTitles, withPrimeGovPreview } from './lib/upcoming-council-agendas.mjs';
 import { fetchLosGatosMeeting, LOS_GATOS_MEETINGS_PAGE, losGatosScheduleDates, losGatosScheduleUrl,
   nextLosGatosScheduleDate } from './lib/los-gatos-meetings.mjs';
@@ -747,6 +748,134 @@ test('CivicClerk stores the meeting after the next one as its own event', async 
   assert.equal(meeting.following.startTime, '19:00');
   assert.equal(meeting.following.url, 'https://losaltosca.portal.civicclerk.com/event/3220/overview');
   assert.equal(meeting.following.confirmation.provider, 'civicclerk');
+});
+
+const milpitasScheduleUrl = 'https://www.milpitas.gov/881/Meeting-Schedule';
+const milpitasRow = (date, time, note) => `<tr><td>${date}</td><td>${time}</td><td>${note}</td></tr>`;
+const december15 = milpitasRow('December 15, 2026<br>', '7:00 PM<br>', 'Regular Meeting<br>');
+const january12 = milpitasRow('January 12, 2027', '5:30 PM', 'Special Meeting (in lieu of January 5th)');
+const january19 = milpitasRow('January 19, 2027', '7:00 PM', 'Regular Meeting');
+const milpitasPage = rows => `<h3>2027 Meeting Dates</h3>
+  <p>Adopted by City Council November 17, 2026<br><em>Revised meeting date and times in italics</em></p>
+  <table><tbody><tr><th>Date</th><th>Time</th><th>Meeting Type and Notes</th></tr>
+  ${rows.join('')}</tbody></table>`;
+const milpitasEvent = (id, date, time, other) => ({
+  id, categoryName: 'City Council', eventName: 'City Council Meeting',
+  eventDate: `${date}T${time}:00Z`, isPublished: 'Published', ...other,
+});
+
+function mockMilpitas(t, { events, rows = [december15, january12, january19], agenda } = {}) {
+  const agendaRequests = [];
+  t.mock.method(globalThis, 'fetch', async input => {
+    const url = new URL(input);
+    if (url.href === milpitasScheduleUrl) {
+      return rows ? new Response(milpitasPage(rows)) : new Response('Unavailable', { status: 503 });
+    }
+    assert.equal(url.host, 'milpitasca.api.civicclerk.com');
+    if (url.pathname === '/v1/Events') {
+      const from = url.searchParams.get('$filter').match(/eventDate ge (\d{4}-\d{2}-\d{2})/)[1];
+      return Response.json({ value: (events ?? []).filter(event => event.eventDate.slice(0, 10) >= from) });
+    }
+    agendaRequests.push(url.pathname);
+    return new Response(agenda ?? '');
+  });
+  return agendaRequests;
+}
+
+test('Milpitas keeps the December 15 regular meeting when the feed only lists the December 8 special meeting', async t => {
+  mockMilpitas(t, { events: [milpitasEvent(3070, '2026-12-08', '18:00', { eventName: 'City Council Special Meeting' })] });
+  const first = await fetchMilpitasCouncilMeeting('2026-12-08');
+  const published = publishableMeetings({ milpitas: first.meeting }, '2026-12-08').milpitas;
+  assert.equal(published.civicClerkEventId, 3070);
+  assert.equal(published.following.date, '2026-12-15');
+  assert.equal(published.following.startTime, '19:00');
+  assert.equal(published.following.url, milpitasScheduleUrl);
+  assert.equal(published.following.confirmation.observedDate, '2026-12-15');
+  assert.deepEqual(nextCouncilMeeting(published, '2026-12-09'), published.following);
+
+  const refreshed = await fetchMilpitasCouncilMeeting('2026-12-09');
+  assert.deepEqual(nextCouncilMeeting(refreshed.meeting, '2026-12-09'), published.following);
+  assert.equal(refreshed.meeting.following.date, '2027-01-12');
+  assert.equal(refreshed.detail, '');
+});
+
+test('Milpitas uses the matching posted agenda and keeps a different same-day event out of its preview', async t => {
+  const calls = mockMilpitas(t, { events: [
+    milpitasEvent(3120, '2026-12-15', '18:00', { eventName: 'City Council Special Closed Session Meeting' }),
+    milpitasEvent(3121, '2026-12-15', '18:30'),
+    milpitasEvent(3122, '2026-12-15', '19:00', { hasAgenda: true, publishedFiles: [{ type: 'Agenda', fileId: 5801 }] }),
+  ], agenda: 'CALL TO ORDER\nROLL CALL\n1. Approve a replacement housing element\n'
+    + 'Recommendation: adopt the proposed housing plan and direct staff to submit the plan for state review.\n'
+    + '2. Consider funding for improvements at the public library\n'
+    + 'Recommendation: approve the funding allocation for the construction phase.\nADJOURNMENT' });
+  const { meeting } = await fetchMilpitasCouncilMeeting('2026-12-09');
+  assert.equal(meeting.civicClerkEventId, 3122);
+  assert.equal(meeting.startTime, '19:00');
+  assert.match(meeting.url, /\/event\/3122\/files$/);
+  assert.equal(meeting.agendaItems[0].title, 'Approve a replacement housing element');
+  assert.equal(meeting.following.date, '2027-01-12');
+  assert.deepEqual(calls, ['/v1/Meetings/GetMeetingFileStream(fileId=5801,plainText=true)']);
+});
+
+test('a dated Milpitas cancellation notice removes only its council slot', async t => {
+  mockMilpitas(t, { events: [
+    milpitasEvent(3122, '2026-12-15', '19:00', {
+      hasAgenda: true, publishedFiles: [{ type: 'Agenda', name: '12.15.26 Cancellation Notice', fileId: 5801 }],
+    }),
+    milpitasEvent(3123, '2026-12-15', '17:30', { eventName: 'City Council Special Meeting' }),
+    milpitasEvent(3124, '2027-01-12', '17:30', { categoryName: 'Planning Commission', eventName: 'Meeting - CANCELLED' }),
+  ] });
+  const { meeting, cancellations } = await fetchMilpitasCouncilMeeting('2026-12-09');
+  assert.equal(meeting.civicClerkEventId, 3123);
+  assert.equal(meeting.following.date, '2027-01-12');
+  assert.ok(cancellations.some(({ civicClerkEventId }) => civicClerkEventId === 3122));
+  assert.ok(cancellations.every(({ civicClerkEventId }) => civicClerkEventId !== 3124));
+});
+
+test('Milpitas honors struck dates, a reschedule notice and the official replacement date', async t => {
+  mockMilpitas(t, { rows: [
+    milpitasRow('<s>December 15, 2026</s>', '7:00 PM', 'Regular Meeting'),
+    milpitasRow('<em>December 17, 2026</em>', '7:00 PM', 'Regular Meeting'),
+    january12, january19,
+  ], events: [
+    milpitasEvent(3122, '2026-12-15', '19:00'),
+    milpitasEvent(3123, '2026-12-16', '19:00', {
+      hasAgenda: true, publishedFiles: [{ type: 'Agenda', name: 'Notice of Rescheduling', fileId: 5802 }],
+    }),
+    milpitasEvent(3124, '2027-01-05', '18:30'),
+  ] });
+  const { meeting } = await fetchMilpitasCouncilMeeting('2026-12-09');
+  assert.equal(meeting.date, '2026-12-17');
+  assert.equal(meeting.confirmation.sourceUrl, milpitasScheduleUrl);
+  assert.equal(meeting.following.date, '2027-01-12');
+});
+
+test('the revised hour in Milpitas’s adopted schedule supersedes an old agenda time', async t => {
+  const calls = mockMilpitas(t, { rows: [
+    milpitasRow('December 15, 2026', '<em>7:30 PM</em>', 'Regular Meeting'), january12,
+  ], events: [milpitasEvent(3122, '2026-12-15', '19:00', {
+    hasAgenda: true, publishedFiles: [{ type: 'Agenda', fileId: 5801 }],
+  })] });
+  const { meeting } = await fetchMilpitasCouncilMeeting('2026-12-09');
+  assert.equal(meeting.startTime, '19:30');
+  assert.equal(meeting.confirmation.sourceUrl, milpitasScheduleUrl);
+  assert.deepEqual(calls, []);
+});
+
+test('a Milpitas schedule outage retains only previously verified dates without a dated cancellation', async t => {
+  mockMilpitas(t, { rows: null, events: [
+    milpitasEvent(3122, '2026-12-15', '19:00', { eventName: 'City Council Meeting - Cancelled' }),
+  ] });
+  const previous = confirmMeeting({ date: '2026-12-15', startTime: '19:00', bodyName: 'City Council Regular Meeting',
+    url: milpitasScheduleUrl }, { provider: 'adopted schedule', sourceUrl: milpitasScheduleUrl });
+  previous.following = confirmMeeting({ date: '2027-01-12', startTime: '17:30', bodyName: 'City Council Special Meeting',
+    url: milpitasScheduleUrl }, { provider: 'adopted schedule', sourceUrl: milpitasScheduleUrl });
+  const schedule = await fetchMilpitasCouncilMeeting('2026-12-09');
+  const result = cityMeetingOutcome('CivicClerk / City of Milpitas adopted meeting schedule', schedule, previous, '2026-12-09');
+  assert.deepEqual(result.meeting, previous.following);
+  assert.deepEqual(result.health.retainedDates, ['2027-01-12']);
+  assert.equal(result.health.status, 'error');
+  assert.match(result.health.detail, /adopted schedule: HTTP 503/);
 });
 
 test('Saratoga stores the meeting after its posted agenda from the next agenda or the dated schedule', async t => {
