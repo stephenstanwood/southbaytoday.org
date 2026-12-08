@@ -29,6 +29,7 @@ const USER_AGENT = "Mozilla/5.0 (compatible; SouthBayTodayBot/1.0; +https://sout
 const FETCH_TIMEOUT_MS = 12_000;
 const CONCURRENCY = 3;
 const POLITE_DELAY_MS = 200;
+const CUSTOMER_IO_TRACKER = /^https?:\/\/e\.customeriomail\.com(?::\d+)?\/e\/c(?:[/?#]|$)/i;
 
 // Hosts/path patterns that wrap a real destination URL inside a redirect.
 // Conservative — only match patterns we KNOW are tracker wrappers, not
@@ -50,6 +51,7 @@ const TRACKER_PATTERNS = [
   /\be\.wordfly\.com\/click\?/i,                // WordFly
   /\bemail-link\.parentsquare\.com\b/i,         // ParentSquare
   /\bct\.sendgrid\.net\b/i,                     // SendGrid click tracking
+  CUSTOMER_IO_TRACKER,                       // Customer.io click tracking
   /\bclick\.icptrack\.com\b/i,                  // iContact
   /\btrk\.klclick\d*\.com\b/i,                  // Klaviyo
   /\bclicks\.aweber\.com\b/i,                   // AWeber
@@ -126,7 +128,7 @@ const TRACKING_PARAMS = new Set([
 
 export function isTrackerUrl(url) {
   if (!url || typeof url !== "string") return false;
-  return TRACKER_PATTERNS.some((re) => re.test(url));
+  return TRACKER_PATTERNS.some((re) => re.test(url.trim()));
 }
 
 export function stripTrackingParams(url) {
@@ -148,10 +150,27 @@ export function stripTrackingParams(url) {
   }
 }
 
+// Customer.io stores the destination and per-send metadata in a base64url
+// JSON path segment. Read the destination locally without registering a click.
+function decodeCustomerIo(url) {
+  try {
+    const payload = new URL(url).pathname.split("/")[3];
+    if (!payload || !/^[A-Za-z0-9_-]+={0,2}$/.test(payload)) return null;
+    const destination = JSON.parse(Buffer.from(payload, "base64url").toString("utf8"))?.href;
+    if (typeof destination !== "string") return null;
+    const parsed = new URL(destination);
+    return parsed.username || parsed.password ? null : destination;
+  } catch {
+    return null;
+  }
+}
+
 /** Keep the organizer destination only when it can be published directly. */
 export function publicEventSourceUrl(url) {
-  if (typeof url !== "string" || !normalizeAbsoluteHttpUrl(url) || isTrackerUrl(url)) return null;
-  return stripTrackingParams(url.replace(/&amp;/gi, "&"));
+  if (typeof url !== "string") return null;
+  const destination = CUSTOMER_IO_TRACKER.test(url.trim()) ? decodeCustomerIo(url) : url;
+  if (!destination || !normalizeAbsoluteHttpUrl(destination) || isTrackerUrl(destination)) return null;
+  return stripTrackingParams(destination.replace(/&amp;/gi, "&"));
 }
 
 /** Public copies of archived and retired listings need only their clean links. */
@@ -198,6 +217,8 @@ function saveCache(cache) {
 // ---------------------------------------------------------------------------
 
 async function resolveOne(url, depth = 0) {
+  if (CUSTOMER_IO_TRACKER.test(url.trim())) return publicEventSourceUrl(url);
+
   // GovDelivery embeds the destination in the path — decode it directly,
   // no fetch needed (and the tracker URL expires after the email blast).
   const govDest = decodeGovDelivery(url);

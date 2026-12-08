@@ -38,6 +38,8 @@ const TRACKER_FALLBACKS = [
 // Each replacement points to the organizer's official event or calendar page.
 // October follow-up evidence: docs/qa/2026-10-02-primary-url-disposition.json.
 const VERIFIED_INBOUND_URLS = new Map([
+  // SVCE's public special-meeting agenda confirms the time and address.
+  ["2026-12-09|Silicon Valley Clean Energy Year-End Celebration", "https://www.svcleanenergy.org/wp-content/uploads/2026-1209-SVCE-December-BOD-Special-Meeting-Agenda-scrubbed.pdf"],
   // Exact receiving originals and public first-party pages, November 9.
   // Evidence: docs/qa/2026-11-09-2007z-fact-check.md.
   ["2026-11-13|Ceremonial Check Presentation for Fire Truck Replacement Funding", "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/431c99d"],
@@ -116,7 +118,8 @@ const SUNNYVALE_OCTOBER_CALENDAR =
   "https://www.library.sunnyvale.ca.gov/events/calendar-month-view/-curm-10/-cury-2026/-direct-true";
 
 function detrack(url) {
-  if (!isTrackerUrl(url)) return publicEventSourceUrl(url);
+  const destination = publicEventSourceUrl(url);
+  if (destination || !isTrackerUrl(url)) return destination;
   const fallback = TRACKER_FALLBACKS.find((f) => f.match.test(url));
   return fallback ? fallback.url : "";
 }

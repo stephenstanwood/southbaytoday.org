@@ -706,3 +706,13 @@ test("LibCal ingestion preserves a real exhausted occurrence through normalizati
   assert.equal(event.url, occurrence.url);
   assert.equal(requiresAdvanceRegistration(event), true);
 });
+
+test("library coding workshops stay in Education when the project is a sports game", async () => {
+  const { inferCategory } = await import("../generate-events.mjs");
+  assert.equal(inferCategory(
+    "Computer Science Education Week: Code Your Own Sports Game",
+    "Explore coding and customize the speed and sounds of your game.",
+    "",
+    "Edenvale Library",
+  ), "education");
+});

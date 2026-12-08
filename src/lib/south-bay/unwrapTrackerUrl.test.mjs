@@ -47,6 +47,19 @@ test("flags JAMsj newsletter click wrappers before publication", () => {
   );
 });
 
+test("Customer.io links retain only the embedded public destination", () => {
+  const wrap = (href) => {
+    const payload = Buffer.from(JSON.stringify({ href, email_id: "sample-message" })).toString("base64url");
+    return `https://e.customeriomail.com/e/c/${payload}/sample-signature`;
+  };
+  const url = wrap("https://example.com/board-meetings/?item=1&utm_source=newsletter");
+  assert.equal(isTrackerUrl(url), true);
+  assert.equal(publicEventSourceUrl(url), "https://example.com/board-meetings/?item=1");
+  assert.equal(publicEventSourceUrl("https://e.customeriomail.com/e/c/broken/signature"), null);
+  assert.equal(publicEventSourceUrl(wrap("https://recipient:password@example.com/event")), null);
+  assert.equal(publicEventSourceUrl(wrap("https://ct.sendgrid.net/click?recipient=sample")), null);
+});
+
 test("leaves real event pages alone", () => {
   assert.equal(isTrackerUrl("https://levisstadium.com/event/chris-brown-usher-the-randb-tour/"), false);
   assert.equal(isTrackerUrl("https://www.mountainwinery.com/events/detail?event_id=1374384"), false);

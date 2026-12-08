@@ -3785,7 +3785,7 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
   // Library science and technology workshops teach through hands-on projects.
   // Hillview lists its stop-motion animation workshop under STEAM.
   if (/\blibrary\b/.test(venueLower)
-    && /^(?:engineering explorers|stea?m club|fun with micro\s*:\s*bit and microblocks|make a holiday stop[- ]motion animation)(?:\s*:|$)/.test(titleLower.trim())) return "education";
+    && /^(?:engineering explorers|stea?m club|computer science education week|fun with micro\s*:\s*bit and microblocks|make a holiday stop[- ]motion animation)(?:\s*:|$)/.test(titleLower.trim())) return "education";
   // SJPL's fine-credit shifts are library volunteering. Keep sessions advertised for families in Family.
   // https://sjpl.bibliocommons.com/v2/events/6984cee8cbf6405d35666d14
   if (/\blibrary\b/.test(venueLower) && /\bbranch buddy\b|^volunteer away your fines\b/.test(titleLower)) {
