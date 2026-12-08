@@ -42,6 +42,28 @@ test("Bascom's December 10 chess club makes advance registration optional", () =
   }
 });
 
+test("Cupertino's May 1 FootGolf tournament publishes the player signup terms", () => {
+  const event = {
+    date: "2027-05-01",
+    url: "https://www.cupertino.gov/Parks-Recreation/Events/FootGolf-Tournament/FootGolf-Tournament-Event",
+    category: "community",
+    kidFriendly: false,
+    cost: null,
+  };
+  const corrected = applyVerifiedEventFacts(event);
+  assert.equal(corrected.category, "sports");
+  assert.equal(corrected.kidFriendly, true);
+  assert.equal(requiresAdvanceRegistration(corrected), true);
+  assert.equal(corrected.attendanceNote, "Registration to play opens in February 2027.");
+  assert.equal(corrected.cost, null);
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+
+  const later = { ...event, date: "2028-05-01" };
+  assert.deepEqual(applyVerifiedEventFacts(later), later);
+  const full = { ...event, registration: "full" };
+  assert.equal(applyVerifiedEventFacts(full).registration, "full");
+});
+
 test("Sunnyvale's December 15 Paws to Read uses its scheduled slots and required signup", () => {
   const url = "https://sunnyvale.libcal.com/event/17103779";
   const inbound = {

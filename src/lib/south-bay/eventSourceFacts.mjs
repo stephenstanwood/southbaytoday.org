@@ -8320,6 +8320,15 @@ const CORRECTIONS = [
       attendanceNote: "The 5K starts at 8:30 AM on Torre Avenue in front of Cupertino City Hall and costs $47–$60. The kids' run starts at 9:30 AM on Library Field for ages 7 and under and costs $30–$35. Same-day registration is available from 7 to 8:15 AM at Cupertino Community Hall if spots remain.",
     },
   },
+  // The dated calendar tags this as Sports and welcomes families. The
+  // program page gives February 2027 as the opening of player registration.
+  // https://www.cupertino.gov/Parks-Recreation/Events/FootGolf-Tournament
+  {
+    date: "2027-05-01",
+    url: "https://www.cupertino.gov/Parks-Recreation/Events/FootGolf-Tournament/FootGolf-Tournament-Event",
+    facts: { category: "sports", kidFriendly: true, registration: REGISTRATION_REQUIRED },
+    appendAttendanceNote: "Registration to play opens in February 2027.",
+  },
   // The city provides the venue, prices and registration terms on the
   // program page. Its separate calendar detail omits those fields.
   // https://www.cupertino.gov/Parks-Recreation/Events/Hop-n-Hunt
