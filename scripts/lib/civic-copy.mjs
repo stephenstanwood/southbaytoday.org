@@ -218,6 +218,13 @@ export function polishCivicCopy(text, { cityId } = {}) {
         /(\b(?:plan|proposal) includes new buildings, a parking garage, and) a lot merger with (3945 El Camino Real), on land zoned /,
         "$1 a merger with the lot at $2. The land is zoned ",
       )
+      // The December 3 agenda heading says RM-40. The Item 3 staff report's
+      // parcel table and zoning analysis identify the split 3945 parcel as CS and RM-30.
+      // https://cityofpaloalto.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=bd02dd4a-b9ee-4797-bb7d-40f8455b6553
+      .replace(
+        "a merger with the lot at 3945 El Camino Real. The land is zoned Service Commercial (CS) and High-Density Multiple-Family Residential (RM-40).",
+        "a merger with the lot at 3945 El Camino Real. The staff report identifies split zoning on that parcel, with Service Commercial (CS) and medium-density multifamily residential (RM-30).",
+      )
       .replace(
         "Coordinated Area Plan. The item was listed as exempt from CEQA.",
         "Coordinated Area Plan. The item was listed as exempt from the California Environmental Quality Act.",

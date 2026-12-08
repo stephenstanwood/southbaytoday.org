@@ -709,7 +709,7 @@ test("the Palo Alto items keep proposal and zoning details clear", () => {
   const cases = [
     [
       "The plan includes new buildings, a parking garage, and a lot merger with 3945 El Camino Real, on land zoned Service Commercial (CS) and High-Density Multiple-Family Residential (RM-40).",
-      "The plan includes new buildings, a parking garage, and a merger with the lot at 3945 El Camino Real. The land is zoned Service Commercial (CS) and High-Density Multiple-Family Residential (RM-40).",
+      "The plan includes new buildings, a parking garage, and a merger with the lot at 3945 El Camino Real. The staff report identifies split zoning on that parcel, with Service Commercial (CS) and medium-density multifamily residential (RM-30).",
     ],
     [
       "The November 30 City Council agenda listed approval of purchase agreements for two Park Boulevard properties. 3525 Park Boulevard was priced at $2,200,000, and 3543 Park Boulevard was also on the list.",
@@ -717,7 +717,11 @@ test("the Palo Alto items keep proposal and zoning details clear", () => {
     ],
     [
       "The proposal includes new buildings, a parking garage, and a lot merger with 3945 El Camino Real, on land zoned Service Commercial (CS) and High-Density Multiple-Family Residential (RM-40).",
+      "The proposal includes new buildings, a parking garage, and a merger with the lot at 3945 El Camino Real. The staff report identifies split zoning on that parcel, with Service Commercial (CS) and medium-density multifamily residential (RM-30).",
+    ],
+    [
       "The proposal includes new buildings, a parking garage, and a merger with the lot at 3945 El Camino Real. The land is zoned Service Commercial (CS) and High-Density Multiple-Family Residential (RM-40).",
+      "The proposal includes new buildings, a parking garage, and a merger with the lot at 3945 El Camino Real. The staff report identifies split zoning on that parcel, with Service Commercial (CS) and medium-density multifamily residential (RM-30).",
     ],
     [
       "The Architectural Review Board's December 3 agenda included a study session on objective design standards for the South of Forest Area (SOFA) Coordinated Area Plan. The item was listed as exempt from CEQA.",
