@@ -3950,6 +3950,7 @@ const EDITS = {
   },
   "Midpen Open Space": {
     description: [
+      ["for a leisurely paced hike at a limited-access area.", "for a leisurely hike in a limited-access area."],
       [
         /^Why "wildcard"\? Because you and other participants will help choose the route together depending on the weather, trail conditions, and how you feel\. Here's one possibility: Will the creek have water\?$/g,
         "Hikers will choose the route together based on the weather, trail conditions, and how the group feels.",
