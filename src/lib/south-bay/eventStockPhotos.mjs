@@ -67,8 +67,11 @@ function eventPhotoTopic(event, title) {
   // The introduction can identify an activity behind a series name. Stop
   // before registration, parking and other boilerplate later in the listing.
   const intro = (event.description || event.blurb || "").split(/[.!?\n]/, 1)[0].slice(0, 200);
+  const isRoseGardenLibrary = /^Rose Garden Library$/i.test(venue);
   for (const text of [title, intro]) {
-    const activity = activities.find(([, pattern]) => pattern.test(text));
+    // The library also calls this branch "Rose Garden" in its listings.
+    const subject = isRoseGardenLibrary ? text.replace(/\bRose Garden(?: Library)?\b/gi, " ") : text;
+    const activity = activities.find(([, pattern]) => pattern.test(subject));
     if (activity) return activity[0];
   }
   // A gallery inside a library is a more specific setting than its building.

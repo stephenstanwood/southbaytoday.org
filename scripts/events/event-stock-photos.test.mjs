@@ -47,6 +47,30 @@ test("the San José Museum of Art naturalist tour uses gallery stock", () => {
   assert.deepEqual(eventPhotoSources({ ...museum, image: trail.image }, null), [gallery.image]);
 });
 
+test("Rose Garden Library branch names do not select gardening stock", () => {
+  const venue = "Rose Garden Library";
+  const title = "Drop-in Teens Reach Volunteering";
+  for (const event of [
+    { title, venue, description: "New volunteers can get in-person experience at Rose Garden Library." },
+    { title, venue, description: "Come to Rose Garden to get some in-person volunteering experience!" },
+    { title: "Rose Garden Teens Reach Meeting", venue },
+  ]) {
+    const bookPhoto = eventStockPhoto(event);
+    assert.ok(photos.books.includes(bookPhoto), event.description ?? event.title);
+    assert.equal(eventStockPhotoProblem({ ...event, image: photos.gardening[0].image }), "stock photo does not match the activity or setting");
+    assert.equal(eventStockPhotoProblem({ ...event, image: bookPhoto.image }), null);
+  }
+
+  const gardenEvent = {
+    title: "Volunteer Hour",
+    venue,
+    description: "Meet at Rose Garden Library to help with planting and garden maintenance.",
+  };
+  const gardenPhoto = eventStockPhoto(gardenEvent);
+  assert.ok(photos.gardening.includes(gardenPhoto));
+  assert.equal(eventStockPhotoProblem({ ...gardenEvent, image: gardenPhoto.image }), null);
+});
+
 test("listings and saved day plans keep real sources first and drop old category photos of any crop", () => {
   const actual = "https://images.unsplash.com/photo-organizer-supplied?w=200";
   const ref = "/api/place-photo?ref=venue";
