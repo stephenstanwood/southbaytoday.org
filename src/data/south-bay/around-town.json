@@ -1,25 +1,29 @@
 {
   "items": [
     {
-      "id": "san-jose-2026-12-01-43a7832c",
-      "cityId": "san-jose",
-      "cityName": "San José",
-      "date": "2026-12-01",
-      "headline": "Medical office building HVAC replacement permitted on International Circle",
-      "summary": "A permit covers replacement of an air-handling unit (AHU) in Medical Office Building 1 at 276 International Circle. The permit lists the building's use as a medical/dental clinic and values the work at $6,857,758.",
-      "sourceUrl": "https://data.sanjoseca.gov/dataset/last-30-days-building-permits",
-      "source": "permit"
+      "id": "palo-alto-2026-12-03-67558d4a",
+      "cityId": "palo-alto",
+      "cityName": "Palo Alto",
+      "date": "2026-12-03",
+      "headline": "Keys School campus expansion with parking garage up for board review",
+      "sourceRecordId": "55",
+      "meetingBody": "Architectural Review Board",
+      "summary": "The December 3 Architectural Review Board agenda listed a preliminary review of the Keys School expansion at 3981 El Camino Real. The plan includes new buildings, a parking garage, and a lot merger with 3945 El Camino Real, on land zoned Service Commercial (CS) and High-Density Multiple-Family Residential (RM-40). The same agenda listed a study session on objective design standards for the South of Forest Area (SOFA) Coordinated Area Plan.",
+      "sourceUrl": "https://cityofpaloalto.primegov.com/Portal/Meeting?compiledMeetingDocumentFileId=22117",
+      "source": "council"
     },
     {
-      "id": "san-jose-2026-11-30-3f2055a9",
-      "cityId": "san-jose",
-      "cityName": "San José",
+      "id": "palo-alto-2026-11-30-54401ab0",
+      "cityId": "palo-alto",
+      "cityName": "Palo Alto",
       "date": "2026-11-30",
-      "headline": "Adobe tenant improvement permit issued at 321 Park Avenue",
-      "summary": "A building permit covers interior tenant improvements at 321 Park Avenue. It identifies the office building as Adobe's and lists a valuation of $13,000,000 for the work.",
-      "sourceUrl": "https://data.sanjoseca.gov/dataset/last-30-days-building-permits",
-      "source": "permit"
+      "headline": "Council agenda listed $2.2 million Park Boulevard property purchase",
+      "sourceRecordId": "53",
+      "meetingBody": "City Council",
+      "summary": "The November 30 City Council agenda listed approval of purchase agreements for two Park Boulevard properties. 3525 Park Boulevard was priced at $2,200,000, and 3543 Park Boulevard was also on the list. The closed session portion of the agenda listed potential litigation regarding 156 North California Avenue, with the city as defendant.",
+      "sourceUrl": "https://cityofpaloalto.primegov.com/Portal/Meeting?compiledMeetingDocumentFileId=22165",
+      "source": "council"
     }
   ],
-  "generatedAt": "2026-12-07T05:46:02.232Z"
+  "generatedAt": "2026-12-08T04:20:16.288Z"
 }
