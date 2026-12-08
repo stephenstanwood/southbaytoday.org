@@ -1,0 +1,107 @@
+{
+  "baseRevision": "920daa945fb081317142fbbc2ae1d34cada99b00",
+  "priorPhraseEdits": [
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "before": "Unfortunately, helping you fix damaged hardware or software is not within our scope.",
+      "after": "Drop-in help excludes repairs to damaged hardware or software."
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "before": "Our staff is only available to support very basic projects. Please keep in mind Open Sewing Studio is limited to 1.5 hours.",
+      "after": "Staff can help with very basic projects only. Open Sewing Studio sessions are limited to 1.5 hours."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "before": "This program is first-come, first-served, while supplies last. No registration required.",
+      "after": "Participation is first come, first served while supplies last. No registration is required."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "before": "No registration required. Space is limited. First-come, first-served.",
+      "after": "No registration is required. Space is limited, with spots available on a first-come, first-served basis."
+    }
+  ],
+  "cases": [
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "paloalto-6abc28e90f56a0002cd4d66c",
+          "title": "Drop-in Tech Help",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6abc28e90f56a0002cd4d66c",
+          "date": "2026-12-08"
+        }
+      ],
+      "refreshed": "Stuck with a technology question? Need help with an ongoing issue or learning something new? Stop by the Rinconada branch library for our drop-in tech help Tuesday mornings. Staff can show you how to use Libby or Hoopla, access library databases and services, download and stream content, navigate the City of Palo Alto Library website, and download and use the new PACL app. They can also help with Wi-Fi, printing, setting up an email account, basic computer skills, and installing and using common apps. Unfortunately, helping you fix damaged hardware or software is not within our scope. Help is first come, first served. Bring your charged devices and have any passwords you'll need.",
+      "reviewed": "Stuck with a technology question? Need help with an ongoing issue or learning something new? Stop by the Rinconada branch library for our drop-in tech help Tuesday mornings. Staff can show you how to use Libby or Hoopla, access library databases and services, download and stream content, navigate the City of Palo Alto Library website, and download and use the new PACL app. They can also help with Wi-Fi, printing, setting up an email account, basic computer skills, and installing and using common apps. Drop-in help excludes repairs to damaged hardware or software. Help is first come, first served. Bring your charged devices and have any passwords you'll need.",
+      "sourceText": "Stuck with a technology question? Need help with an ongoing issue or learning something new? Stop by the Rinconada branch library for our drop-in tech help Tuesday mornings. Staff is available to help with a variety of tech questions including: Learning to use Libby and/or Hoopla; Accessing library databases and services; Downloading and streaming content; Navigating the City of Palo Alto Library website; Downloading and using the new PACL app; Wi-Fi connection; Printing; Creating an email account; Basic computer skills; Installing and using common apps; And more… Unfortunately, helping you fix damaged hardware or software is not within our scope. Help is given on a first-come, first-served basis. Please bring any devices you use, make sure they are charged, and have your necessary passwords. We look forward to helping you."
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "paloalto-6acefb46a85a2c00337f6201",
+          "title": "Open Sewing Studio",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6acefb46a85a2c00337f6201",
+          "date": "2027-01-16"
+        }
+      ],
+      "refreshed": "Do you have a sewing project but need the equipment and space? Want to learn how to use a sewing machine? Open Sewing Studio welcomes beginners and gives experienced sewists time and space to work on their projects. We will have sewing machines, table space, fabric scraps, and tools available for attendees. Bring your own projects and have fun! Note: Teens and adults only. Sewing machines are limited and available on a first-come, first-served basis. Our staff is only available to support very basic projects. Please keep in mind Open Sewing Studio is limited to 1.5 hours.",
+      "reviewed": "Do you have a sewing project but need the equipment and space? Want to learn how to use a sewing machine? Open Sewing Studio welcomes beginners and gives experienced sewists time and space to work on their projects. We will have sewing machines, table space, fabric scraps, and tools available for attendees. Bring your own projects and have fun! Note: Teens and adults only. Sewing machines are limited and available on a first-come, first-served basis. Staff can help with very basic projects only. Open Sewing Studio sessions are limited to 1.5 hours."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sccl-6afe37a632ce6d08d54bde25",
+          "title": "Make Your Own Seasonal Candles",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/6afe37a632ce6d08d54bde25",
+          "date": "2026-12-19"
+        }
+      ],
+      "refreshed": "In this class, local maker and textile artist Bea Byrne will guide you through designing and mixing your own personalized candles. Choose the colors and scents that best suit you personally, mixing and matching to create unique combinations. Each student will leave class with 3 individual candles, as well as the know-how to make more at home! This program is first-come, first-served, while supplies last. No registration required. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "In this class, local maker and textile artist Bea Byrne will guide you through designing and mixing your own personalized candles. Choose the colors and scents that best suit you personally, mixing and matching to create unique combinations. Each student will leave class with 3 individual candles, as well as the know-how to make more at home! Participation is first come, first served while supplies last. No registration is required. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sccl-6a55401ddee4ff5300c938aa",
+          "title": "LEGO Club",
+          "venue": "Saratoga Library",
+          "url": "https://sccl.bibliocommons.com/events/6a55401ddee4ff5300c938aa",
+          "date": "2026-12-16"
+        }
+      ],
+      "refreshed": "Kids ages 5 and up can build with LEGO bricks. Kids younger than 5 can build with larger DUPLO bricks. Parents, grandparents, and caregivers of children under ten must stay in the room with them. No registration required. Space is limited. First-come, first-served. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "Kids ages 5 and up can build with LEGO bricks. Kids younger than 5 can build with larger DUPLO bricks. Parents, grandparents, and caregivers of children under ten must stay in the room with them. No registration is required. Space is limited, with spots available on a first-come, first-served basis. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sccl-6aebb7a6fb96d55bb888d365",
+          "title": "LEGO Club",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/events/6aebb7a6fb96d55bb888d365",
+          "date": "2026-12-17"
+        }
+      ],
+      "refreshed": "Kids ages 5 and up can build with LEGO bricks. Kids younger than 5 can build with larger DUPLO bricks. Parents, grandparents, and caregivers of children under ten must stay in the room with them. Come and use your imagination and skills to build. No registration required. Space is limited. First-come, first-served. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 866-1991 or email us at ask@lib.sccgov.org.",
+      "reviewed": "Kids ages 5 and up can build with LEGO bricks. Kids younger than 5 can build with larger DUPLO bricks. Parents, grandparents, and caregivers of children under ten must stay in the room with them. Come and use your imagination and skills to build. No registration is required. Space is limited, with spots available on a first-come, first-served basis. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 866-1991 or email us at ask@lib.sccgov.org."
+    }
+  ]
+}

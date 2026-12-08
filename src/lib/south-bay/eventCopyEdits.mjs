@@ -4140,6 +4140,14 @@ const EDITS = {
           "Patterns from past workshops and a limited number of circular knitting needles and crochet hooks will be available to borrow. Drop in. No registration is required.",
       ],
       [
+        "This program is first-come, first-served, while supplies last. No registration required.",
+        "Participation is first come, first served while supplies last. No registration is required.",
+      ],
+      [
+        "No registration required. Space is limited. First-come, first-served.",
+        "No registration is required. Space is limited, with spots available on a first-come, first-served basis.",
+      ],
+      [
         "The Adult & Teen Crafternoon is moving to the 2nd Saturday of the month just for November and December!",
         "For November and December only, Adult & Teen Crafternoon meets on the 2nd Saturday of the month.",
       ],
@@ -5125,6 +5133,14 @@ const EDITS = {
       [". *A detailed list of readings for each meeting", ". A detailed list of readings for each meeting"],
       [" * Unfortunately, helping you fix damaged hardware or software", " Unfortunately, helping you fix damaged hardware or software"],
       [" *This event will be held in the ", " This event will be held in the "],
+      [
+        "Unfortunately, helping you fix damaged hardware or software is not within our scope.",
+        "Drop-in help excludes repairs to damaged hardware or software.",
+      ],
+      [
+        "Our staff is only available to support very basic projects. Please keep in mind Open Sewing Studio is limited to 1.5 hours.",
+        "Staff can help with very basic projects only. Open Sewing Studio sessions are limited to 1.5 hours.",
+      ],
       [
         "invasion of Panama; the events which led to it; the excessive force used; the enormity of the death and destruction; and the devastating aftermath.",
         "invasion of Panama, including the events that led to it, the excessive force used, the enormity of the death and destruction, and the devastating aftermath.",

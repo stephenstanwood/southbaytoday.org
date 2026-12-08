@@ -320,7 +320,12 @@ export function polishCivicTopic(text, options) {
       .replace(/a not-to-exceed (\$[\d,.]+ million) authorization for IT purchases\b/,
         "authorization for up to $1 in IT purchases")
       .replace("not-to-exceed cap across three Levi's Stadium inspection and materials-testing agreements",
-        "cap across three Levi's Stadium inspection and materials-testing agreements");
+        "cap across three Levi's Stadium inspection and materials-testing agreements")
+      .replace(
+        /^Councilmember Park's request to place a future discussion on the agenda about providing a winter ice skating rink in Santa Clara, along with the (FY \d{4}\/\d{2}) budget year-end report and related budget amendments\.?$/,
+        "The agenda lists Councilmember Park's request for a future discussion about providing a winter ice skating rink in Santa Clara. " +
+          "It also lists the $1 year-end budget report and related budget amendments.",
+      );
   }
   // The April 21 staff report names the curb, gutter and sidewalk project
   // whose abbreviated title came through the November 17 agenda extract.
