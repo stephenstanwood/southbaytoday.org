@@ -6,11 +6,15 @@ import { dirname, join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
+import { prepareEventData, publishDataRefresh } from "../data-refresh-publish.mjs";
+import { polishReviewedEventCopy } from "../../src/lib/south-bay/eventCopyEdits.mjs";
 import { MINI_REQUIRED_SNAPSHOT_NAMES, REQUIRED_SOURCE_IDS } from "./event-refresh-health.mjs";
 import { finalizeReviewedEventCopy, publishEventRefresh } from "./publish-refresh.mjs";
 
 const OUTPUT = "src/data/south-bay/upcoming-events.json";
 const SNAPSHOT = "src/data/south-bay/playwright-events.json";
+const INBOUND = "src/data/south-bay/inbound-events.json";
+const AUDIT = "src/data/south-bay/events-suspected-issues.json";
 const ISING_SOURCE_EVENT = {
   id: "scu-1f18f9ebffe82f96",
   title: "iSing's Holiday Concert",
@@ -61,6 +65,7 @@ function setup(t) {
   git(seed, "config", "user.email", "test@southbaytoday.org");
   put(seed, OUTPUT, output("previous"));
   put(seed, SNAPSHOT, { events: [{ id: "previous-input" }] });
+  put(seed, INBOUND, { events: [] });
   commit(seed, "previous events");
   git(seed, "push", "-u", "origin", "main");
   git(root, "clone", remote, checkout);
@@ -268,6 +273,94 @@ test("a fresh refresh cannot publish the old cached iSing blurb", (t) => {
   commit(checkout, "apply reviewed event copy");
   assert.equal(publishEventRefresh({ repoRoot: checkout, log() {} }).pushed, true);
   assert.deepEqual(JSON.parse(git(remote, "show", "main:" + OUTPUT)).events, [reviewed]);
+});
+
+const MEDITATION_IDS = [
+  "paloalto-68faeb383cbc052f00816109",
+  ...["0", "1", "2", "3", "4", "6", "7", "8", "9", "a", "b", "c"].map((suffix) => "paloalto-6ac95b00a85a2c00337e759" + suffix),
+];
+const MEDITATION_INTRO = "Come and improve your mental and physical health in mindfulness meditation sessions led by Phuong Pham. ";
+const MEDITATION_OUTRO = " Participants are encouraged to bring their own yoga mats and/or meditation cushions. Chairs are available for those who do not bring them. Phuong is a Buddhist nun experienced in leading mindfulness meditation. See the library's event page to learn more about Phuong and find her videos on the library's YouTube channel.";
+const MEDITATION_TIMING = "Each session includes 30 minutes of sitting meditation and 15 minutes of releasing meditation, followed by 15 minutes of group sharing and Q&A. ";
+const MAHJONG_CACHED = "Learn Hong Kong style Mahjong, from what the tiles mean to how to build sets and win, whether beginner or seasoned.";
+const MAHJONG_REVIEWED = "Learn what the tiles mean and how to build sets and win at Hong Kong-style Mahjong. Beginners and experienced players are welcome.";
+
+function libraryEvents(description, blurb) {
+  return [
+    ...MEDITATION_IDS.map((id) => ({
+      id, title: "Mindfulness Meditation", source: "Palo Alto City Library", description,
+    })),
+    {
+      id: "sjpl-6a3dafd3c52cdc3600eceb79", title: "Mahjong Club", source: "San Jose Public Library", blurb,
+    },
+  ];
+}
+
+const reviewedLibraryEvents = libraryEvents(
+  MEDITATION_INTRO + MEDITATION_TIMING + "People of all experience levels can attend without registering." + MEDITATION_OUTRO,
+  MAHJONG_REVIEWED,
+);
+const regressedLibraryEvents = libraryEvents(
+  MEDITATION_INTRO + MEDITATION_TIMING + "It is open to all levels of experience, and no registration is required." + MEDITATION_OUTRO,
+  MAHJONG_CACHED.replace("Hong Kong style", "Hong Kong-style"),
+);
+
+test("the first copy pass preserves the reviewed wording for all 14 library occurrences", () => {
+  const rawEvents = libraryEvents(
+    MEDITATION_INTRO
+      + "Each session is 30 minutes of sitting meditation and 15 minutes of releasing meditation followed by 15 minutes of group sharing and Q&A. "
+      + "It is open to all levels of experience and no registration is required." + MEDITATION_OUTRO,
+    MAHJONG_CACHED,
+  );
+  assert.deepEqual(rawEvents.map(polishReviewedEventCopy), reviewedLibraryEvents);
+  assert.deepEqual(reviewedLibraryEvents.map(polishReviewedEventCopy), reviewedLibraryEvents);
+});
+
+test("general publication blocks older library copy introduced by Git reconciliation", (t) => {
+  const { remote, seed, checkout } = setup(t);
+  const { id } = reviewedLibraryEvents[0];
+  const data = { ...output(id), eventCount: reviewedLibraryEvents.length, events: regressedLibraryEvents };
+  put(checkout, OUTPUT, data);
+  put(checkout, "src/data/south-bay/around-town.json", { headlines: ["Local update"] });
+  prepareEventData(checkout);
+  assert.deepEqual(JSON.parse(readFileSync(join(checkout, OUTPUT))).events, reviewedLibraryEvents);
+  const candidate = commit(checkout, "prepare evening data");
+
+  let competing;
+  const logs = [];
+  assert.throws(() => publishDataRefresh({ repoRoot: checkout, log(line) {
+    logs.push(line);
+    if (!competing && line.includes("verified state=")) {
+      put(seed, OUTPUT, data);
+      put(seed, "README.md", "Competing source update\n");
+      competing = commit(seed, "publish older library wording from another checkout");
+      git(seed, "push");
+    }
+  } }), /reviewed display copy regressed for paloalto-68faeb383cbc052f00816109/);
+  assert.ok(logs.some((line) => line.includes("verified state=merged-remote-with-local-data")));
+  assert.equal(git(remote, "rev-parse", "main"), competing);
+  assert.equal(spawnSync("git", ["-C", checkout, "merge-base", "--is-ancestor", candidate, "origin/main"]).status, 1);
+
+  prepareEventData(checkout);
+  commit(checkout, "restore reviewed copy on the reconciled feed");
+  const audit = git(checkout, "show", "HEAD:" + AUDIT);
+  assert.equal(publishDataRefresh({ repoRoot: checkout, log() {} }).pushed, true);
+  assert.deepEqual(JSON.parse(git(remote, "show", "main:" + OUTPUT)).events, reviewedLibraryEvents);
+  assert.equal(git(remote, "show", "main:README.md"), "Competing source update");
+  assert.deepEqual(JSON.parse(git(remote, "show", "main:src/data/south-bay/around-town.json")), { headlines: ["Local update"] });
+  assert.equal(git(remote, "show", "main:" + AUDIT), audit, "post-reconciliation audit is read-only");
+});
+
+test("general publication can keep event data on main and publish the other artifacts", (t) => {
+  const { remote, seed, checkout } = setup(t);
+  assert.throws(() => publishDataRefresh({ repoRoot: checkout, includeEvents: false, log() {} }),
+    /event data changed despite a failed or skipped event refresh/);
+  const publishedEvents = git(seed, "show", "HEAD:" + OUTPUT);
+  put(checkout, OUTPUT, publishedEvents + "\n");
+  put(checkout, "src/data/south-bay/around-town.json", { headlines: ["Local update"] });
+  commit(checkout, "publish other data");
+  assert.equal(publishDataRefresh({ repoRoot: checkout, includeEvents: false, log() {} }).pushed, true);
+  assert.equal(git(remote, "show", "main:" + OUTPUT), publishedEvents);
 });
 
 test("an already-published no-op still verifies output health", (t) => {

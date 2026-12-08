@@ -3422,6 +3422,7 @@ const EDITS = {
         "Sing songs, rhymes, and movement activities with the whole family at Joyce Ellington Library.",
         "Sing songs, recite rhymes, and get moving with the whole family at Joyce Ellington Library.",
       ],
+      ["Hong Kong style Mahjong", "Hong Kong-style Mahjong"],
       [
         "Learn Hong Kong-style Mahjong, from what the tiles mean to how to build sets and win, whether beginner or seasoned.",
         "Learn what the tiles mean and how to build sets and win at Hong Kong-style Mahjong. Beginners and experienced players are welcome.",
@@ -3629,7 +3630,6 @@ const EDITS = {
       ["short stop motion animations with the Stop Motion Studio app", "short stop-motion animations with the Stop Motion Studio app"],
       ["Trade Pokemon cards", "Trade Pokémon cards"],
       ["from a SJPL Works Business Librarian", "from an SJPL Works business librarian"],
-      ["Hong Kong style Mahjong", "Hong Kong-style Mahjong"],
       ["Pair up with a teen reading coach for one-on-one practice as a grades TK-5 reading buddy.", "Students in grades TK-5 can pair up with a teen reading coach for one-on-one reading practice."],
       ["at Hillview Library; bring your own mat, no registration needed.", "at Hillview Library; bring your own mat. No registration needed."],
       ["create art alongside other kids, no registration needed.", "create art alongside other kids; no registration needed."],
@@ -4953,6 +4953,7 @@ const EDITS = {
         "Each session is 30 minutes of sitting meditation and 15 minutes of releasing meditation followed by 15 minutes of group sharing and Q&A.",
         "Each session includes 30 minutes of sitting meditation and 15 minutes of releasing meditation, followed by 15 minutes of group sharing and Q&A.",
       ],
+      ["It is open to all levels of experience and no registration is required.", "It is open to all levels of experience, and no registration is required."],
       [
         /(\bfollowed by \d+ minutes of group sharing and Q&A\.) It is open to all levels of experience, and no registration is required\./g,
         "$1 People of all experience levels can attend without registering.",
@@ -5134,7 +5135,6 @@ const EDITS = {
       ["never before seen footage", "never-before-seen footage"],
       ["It is impossible to leave the pleasant life", "It is impossible to live the pleasant life"],
       ["Registration is not required but you will receive", "Registration is not required, but you will receive"],
-      ["It is open to all levels of experience and no registration is required.", "It is open to all levels of experience, and no registration is required."],
       ["In this workshop folks will make", "In this workshop, folks will make"],
       ["We will be only hand sewing in this workshop.", "We will only be hand sewing in this workshop."],
       ["Workshop suitable for the advanced beginner, intermediate, or advanced sewist.", "The workshop is suitable for the advanced beginner, intermediate, or advanced sewist."],
