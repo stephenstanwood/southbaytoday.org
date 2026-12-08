@@ -85,6 +85,32 @@ test('publication rejects stale, past, unconfirmed and missing-provider data whi
   assert.throws(() => validateMeetings(failed, { now }), /outcome mismatch/);
 });
 
+test('publication rejects losing or silently changing a confirmed date during provider failure', () => {
+  const now = Date.parse('2026-12-08T04:30:00Z');
+  const previous = data(now);
+  const city = 'san-jose';
+  const date = '2026-12-08';
+  const row = previous.meetings[city];
+  const upcoming = { ...row, date, startTime: '13:30', confirmation: { ...row.confirmation, observedDate: date } };
+  previous.meetings[city] = upcoming;
+  const failed = data(now);
+  delete failed.meetings[city];
+  const health = { provider: 'Legistar', status: 'error', detail: 'HTTP 403' };
+  failed.sourceHealth[city] = health;
+  assert.throws(() => validateMeetings(failed, { now, previous }), /source failure changed or dropped/);
+
+  const retained = { ...failed, meetings: { [city]: upcoming },
+    sourceHealth: { ...failed.sourceHealth, [city]: { ...health, retainedDates: [date] } } };
+  assert.equal(validateMeetings(retained, { now, previous }).meetings, 1);
+  retained.meetings[city] = { ...upcoming, startTime: '15:00' };
+  assert.throws(() => validateMeetings(retained, { now, previous }), /source failure changed or dropped/);
+
+  failed.sourceHealth[city] = { ...health, cancellations: [{ date, scheduledTime: '13:30' }] };
+  assert.equal(validateMeetings(failed, { now, previous }).meetings, 0);
+  failed.sourceHealth[city] = { provider: 'Legistar', status: 'no-meeting' };
+  assert.equal(validateMeetings(failed, { now, previous }).meetings, 0);
+});
+
 test('recovery clears only after the fresh artifact matches committed and pushed main', t => {
   const temporaryRoot = temporary(t), root = path.join(temporaryRoot, 'repo');
   const remote = path.join(temporaryRoot, 'remote.git'), stateDir = path.join(temporaryRoot, 'state');
@@ -115,6 +141,17 @@ test('recovery clears only after the fresh artifact matches committed and pushed
   assert.equal(completeRefresh({ root, stateDir, helper }).status, 'published');
   assert.equal(fs.existsSync(path.join(stateDir, 'pending.json')), false);
   assert.equal(JSON.parse(fs.readFileSync(path.join(stateDir, 'completed.json'))).meetings, 1);
+
+  const dropped = data();
+  delete dropped.meetings['san-jose'];
+  dropped.sourceHealth['san-jose'] = { provider: 'Legistar', status: 'error', detail: 'HTTP 403' };
+  fs.writeFileSync(pendingFile, JSON.stringify(pending));
+  fs.writeFileSync(artifact, JSON.stringify(dropped));
+  git(['add', '.']);
+  git(['-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.com', 'commit', '-m', 'incomplete refresh']);
+  git(['push', 'origin', 'main']);
+  assert.throws(() => completeRefresh({ root, stateDir, helper }), /source failure changed or dropped/);
+  assert.ok(fs.existsSync(pendingFile));
 });
 
 test('the following meeting meets the same publication bar as the next one', () => {

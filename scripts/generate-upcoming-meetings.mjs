@@ -52,6 +52,7 @@ import {
   compareCouncilMeetings,
   fetchCampbellCalendar,
   fetchCampbellCouncilSchedule,
+  fetchCupertinoSchedule,
   fetchLegistarCalendar,
   fetchPaloAltoMeeting,
   fetchSaratogaCouncilSchedule,
@@ -59,6 +60,7 @@ import {
   inCouncilWindow,
   isCancelledCalendarSlot,
   nextAndFollowing,
+  retainPublishedMeetings,
 } from "./lib/upcoming-council-calendars.mjs";
 
 export { isSubstantiveItem } from "./lib/upcoming-council-agendas.mjs";
@@ -186,7 +188,7 @@ async function addPublicLegistarPreview(meeting) {
   }
 }
 
-export async function fetchNextMeeting(client, site, body, today = ptDateISO()) {
+export async function fetchLegistarSchedule(client, site, body, today = ptDateISO()) {
   const url =
     `https://webapi.legistar.com/v1/${client}/Events` +
     `?$filter=EventBodyName eq '${body}' and EventDate ge datetime'${today}T00:00:00'` +
@@ -200,13 +202,13 @@ export async function fetchNextMeeting(client, site, body, today = ptDateISO()) 
 
   const events = await res.json();
   const candidates = [];
+  const cancellations = [];
   for (const event of events) {
     const date = String(event.EventDate).slice(0, 10);
     const bodyName = legistarEventBodyName(event);
     const comment = event.EventComment;
     const description = event.EventDescription;
-    if (event.EventBodyName?.trim() !== body || !inCouncilWindow(date, today)
-      || isCancelledLegistarEvent(event) || /cancel(?:led|ed)|postponed/i.test(description ?? "")) continue;
+    if (event.EventBodyName?.trim() !== body || !inCouncilWindow(date, today)) continue;
 
     const closed = isClosedSessionMeeting({ bodyName, comment, description });
     const mixedCupertinoSession = site === "cupertino" && hasCupertinoPublicBlock(`${comment ?? ""} ${description ?? ""}`);
@@ -214,7 +216,12 @@ export async function fetchNextMeeting(client, site, body, today = ptDateISO()) 
 
     // Sunnyvale may post one row covering several blocks, with the real
     // running order in the note rather than the calendar's opening time.
-    const publicStart = resolvePublicStart({ startTime: normalizeMeetingTime(event.EventTime), comment, description });
+    const scheduledTime = normalizeMeetingTime(event.EventTime);
+    const publicStart = resolvePublicStart({ startTime: scheduledTime, comment, description });
+    if (isCancelledLegistarEvent(event) || /cancel(?:led|ed)|postponed/i.test(description ?? "")) {
+      cancellations.push({ date, scheduledTime, legistarEventId: event.EventId });
+      continue;
+    }
     const startTime = closed && !publicStart.closedSessionStart ? null : publicStart.startTime;
     candidates.push({
       date, bodyName, startTime, closedSession: false,
@@ -224,8 +231,8 @@ export async function fetchNextMeeting(client, site, body, today = ptDateISO()) 
       legistarEventId: event.EventId,
     });
   }
-  const slots = nextAndFollowing(candidates);
-  if (!slots) return null;
+  const slots = nextAndFollowing(candidates.filter(row => !isCancelledCalendarSlot(row, cancellations)));
+  if (!slots) return { meeting: null, cancellations };
 
   const confirmed = async (meeting) => confirmMeeting({
     ...meeting,
@@ -235,7 +242,11 @@ export async function fetchNextMeeting(client, site, body, today = ptDateISO()) 
     agendaItems: await fetchAgendaItems(client, meeting.legistarEventId),
   }, { provider: "legistar", sourceUrl: url, observedDate: meeting.date });
   const next = await confirmed(slots.next);
-  return withFollowingMeeting(next, next && slots.following && await confirmed(slots.following));
+  return { meeting: withFollowingMeeting(next, next && slots.following && await confirmed(slots.following)), cancellations };
+}
+
+export async function fetchNextMeeting(client, site, body, today = ptDateISO()) {
+  return (await fetchLegistarSchedule(client, site, body, today)).meeting;
 }
 
 // A calendar can publish an earlier session or mark a feed entry cancelled.
@@ -250,6 +261,25 @@ export async function findNextCouncilMeeting(fetchPrimary, fetchCalendar) {
   const errors = [feed, calendar].filter(source => source.status === "rejected");
   if (errors.length) throw Error(errors.map(source => source.reason.message).join(" | "));
   return null;
+}
+
+export async function findLegistarCouncilMeeting(fetchPrimary, fetchCalendar, fetchMunicipalSchedule) {
+  const results = await Promise.allSettled([fetchPrimary(), fetchCalendar()]);
+  if (fetchMunicipalSchedule && results.some(result => result.status === "rejected")) {
+    results.push(...await Promise.allSettled([fetchMunicipalSchedule()]));
+  }
+  const names = ["Legistar Web API", "Legistar calendar", "city schedule"];
+  const detail = results.flatMap((result, index) => result.status === "rejected"
+    ? [names[index] + ": " + result.reason.message] : []).join(" | ");
+  const cancellations = results.flatMap(result => result.value?.cancellations ?? []);
+  const active = schedule => storedMeetings(schedule?.meeting).filter(row => !isCancelledCalendarSlot(row, cancellations));
+  const legistar = [...active(results[0].value), ...active(results[1].value)];
+  const municipal = active(results[2]?.value).filter(row => !legistar.some(meeting => meeting.date === row.date && meeting.startTime));
+  const slots = nextAndFollowing([
+    ...legistar.filter(row => row.startTime || !municipal.some(meeting => meeting.date === row.date)),
+    ...municipal,
+  ]);
+  return { meeting: slots ? withFollowingMeeting(slots.next, slots.following) : null, detail, cancellations };
 }
 
 // ── CivicEngage HTML scraping (Saratoga) ────────────────────────────────────
@@ -600,50 +630,68 @@ export function publishableMeetings(candidates, today) {
   ]));
 }
 
+export function cityMeetingOutcome(provider, { meeting, detail, cancellations = [] }, previous, today) {
+  if (!detail) return { meeting, health: { provider, status: meeting ? "ok" : "no-meeting" } };
+  const recovered = retainPublishedMeetings(previous, storedMeetings(meeting), cancellations, today);
+  return { meeting: recovered.meeting, health: {
+    provider,
+    status: recovered.meeting && !recovered.retainedDates.length ? "ok" : "error",
+    detail,
+    ...(recovered.retainedDates.length ? { retainedDates: recovered.retainedDates } : {}),
+    ...(cancellations.length ? { cancellations } : {}),
+  } };
+}
+
 async function main() {
   console.log("Fetching upcoming council meetings...\n");
 
+  const today = ptDateISO();
+  const previous = await readFile(OUT_PATH, "utf8").then(JSON.parse).catch(error => {
+    if (error.code !== "ENOENT") throw error;
+    return null;
+  });
   const candidates = {};
   const sourceHealth = {};
 
-  // Run one city's fetcher and record whether it succeeded, genuinely had no
-  // meeting on the calendar, or failed — so a broken scraper is never silently
-  // indistinguishable from a council in recess.
-  async function runSource(city, provider, fetchFn) {
+  async function runSource(city, provider, fetchSchedule) {
     process.stdout.write(`  ⏳ ${city} (${provider})...`);
+    let schedule;
     try {
-      const next = await fetchFn();
-      if (next) {
-        candidates[city] = next;
-        sourceHealth[city] = { provider, status: "ok" };
-        const itemCount = next.agendaItems?.length ?? 0;
-        const following = next.following ? ` · then ${next.following.displayDate}` : "";
-        console.log(` ✅ ${next.displayDate}${itemCount ? ` (${itemCount} agenda items)` : ""}${following}`);
-      } else {
-        sourceHealth[city] = { provider, status: "no-meeting" };
-        console.log(` — none scheduled`);
-      }
+      schedule = await fetchSchedule();
     } catch (err) {
-      sourceHealth[city] = { provider, status: "error", detail: err.message };
-      console.log(` ⚠️  ${err.message}`);
+      schedule = { meeting: null, detail: err.message };
     }
+    const { meeting, health } = cityMeetingOutcome(provider, schedule, previous?.meetings?.[city], today);
+    sourceHealth[city] = health;
+    if (meeting) {
+      candidates[city] = meeting;
+      const following = meeting.following ? " · then " + meeting.following.displayDate : "";
+      console.log(" " + meeting.displayDate + following + (health.retainedDates ? " (retained published dates)" : ""));
+    } else if (health.status === "no-meeting") {
+      console.log(" — none scheduled");
+    }
+    if (health.detail) console.log(" ⚠️  " + health.detail);
   }
 
-  const today = ptDateISO();
+  const runMeetingSource = (city, provider, fetchMeeting) =>
+    runSource(city, provider, async () => ({ meeting: await fetchMeeting() }));
   for (const config of LEGISTAR_CITIES) {
     const { city, client, site, body } = config;
-    await runSource(city, "Legistar", async () => eachStoredMeeting(await findNextCouncilMeeting(
-      () => fetchNextMeeting(client, site, body, today),
-      () => fetchLegistarCalendar(config, today, cleanLocation),
-    ), addPublicLegistarPreview));
+    await runSource(city, city === "cupertino" ? "Legistar / Cupertino televised schedule" : "Legistar", async () => {
+      const schedule = await findLegistarCouncilMeeting(
+        () => fetchLegistarSchedule(client, site, body, today),
+        () => fetchLegistarCalendar(config, today, cleanLocation),
+        city === "cupertino" ? () => fetchCupertinoSchedule(today) : undefined,
+      );
+      return { ...schedule, meeting: await eachStoredMeeting(schedule.meeting, addPublicLegistarPreview) };
+    });
   }
 
   // PrimeGov disallows automated collection. Confirm the public slot on the
   // city's own website and use a separately acquired agenda only if supplied.
-  await runSource("palo-alto", "City of Palo Alto public calendar", async () => {
+  await runMeetingSource("palo-alto", "City of Palo Alto public calendar", async () => {
     const meeting = await fetchPaloAltoMeeting(today);
     if (!meeting) return null;
-    const previous = await readFile(OUT_PATH, "utf8").then(JSON.parse).catch(() => null);
     let agendaHtml;
     if (process.env.SBT_PALO_ALTO_AGENDA_FILE) {
       try {
@@ -656,11 +704,11 @@ async function main() {
   });
 
   for (const { city, baseUrl, calendarId, scheduleUrl } of CIVICENGAGE_CITIES) {
-    await runSource(city, "CivicEngage", () => fetchCivicEngageMeeting(baseUrl, calendarId, { scheduleUrl }));
+    await runMeetingSource(city, "CivicEngage", () => fetchCivicEngageMeeting(baseUrl, calendarId, { scheduleUrl }));
   }
 
   for (const { city, host } of ESCRIBE_CITIES) {
-    await runSource(city, "eScribe", async () => {
+    await runMeetingSource(city, "eScribe", async () => {
       const cancelledDates = new Set();
       try {
         return await findNextCouncilMeeting(
@@ -680,10 +728,10 @@ async function main() {
   }
 
   for (const { city, ...config } of CIVICCLERK_CITIES) {
-    await runSource(city, "CivicClerk", () => fetchCivicClerkMeeting(config));
+    await runMeetingSource(city, "CivicClerk", () => fetchCivicClerkMeeting(config));
   }
 
-  await runSource("los-gatos", LOS_GATOS_PROVIDER, () => fetchLosGatosMeeting());
+  await runMeetingSource("los-gatos", LOS_GATOS_PROVIDER, () => fetchLosGatosMeeting());
 
   const meetings = publishableMeetings(candidates, today);
   const rejected = Object.keys(candidates).length - Object.keys(meetings).length;
@@ -704,7 +752,7 @@ async function main() {
   const broken = Object.entries(sourceHealth).filter(([, s]) => s.status === "error");
   console.log(`\n✅ Done — ${count} cities with upcoming meetings → ${OUT_PATH}`);
   if (broken.length > 0) {
-    console.warn(`\n⚠️  ${broken.length} source(s) failed — these are NOT "no meeting scheduled":`);
+    console.warn(`\n⚠️  ${broken.length} source(s) had unresolved failures:`);
     for (const [city, s] of broken) console.warn(`   ${city} (${s.provider}): ${s.detail}`);
   }
 }

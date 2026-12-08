@@ -1,6 +1,6 @@
 import {
-  confirmMeeting, isClosedSessionMeeting, legistarEventBodyName, normalizeMeetingTime, resolvePublicStart,
-  withFollowingMeeting,
+  confirmMeeting, isClosedSessionMeeting, isConfirmedMeeting, legistarEventBodyName, normalizeMeetingTime,
+  resolvePublicStart, storedMeetings, withFollowingMeeting,
 } from "./civic-meetings.mjs";
 import { stripHtml } from "./event-html.mjs";
 
@@ -12,6 +12,8 @@ const COUNCIL_TITLE = /^(?:palo alto )?(?:city )?council(?: (?:regular|special|a
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const CAMPBELL = "https://campbellca.gov/m/calendar";
 const CAMPBELL_COUNCIL = "https://www.campbellca.gov/189/City-Council";
+const CUPERTINO = "https://www.cupertino.gov";
+const CUPERTINO_SCHEDULE = CUPERTINO + "/Your-City/Divisions/Communications/City-Channel/Televised-Meeting-Schedule";
 const PALO_ALTO = "https://www.paloalto.gov";
 
 const attribute = (tag, name) => tag.match(new RegExp(`\\s${name}=(["'])(.*?)\\1`, "i"))?.[2];
@@ -58,14 +60,32 @@ async function getText(url) {
   return response.text();
 }
 
+function sameLegistarEvent(a, b) {
+  return Number.isSafeInteger(a.legistarEventId) && a.legistarEventId === b.legistarEventId;
+}
+
 export function isCancelledCalendarSlot(meeting, cancellations) {
-  return cancellations.some(row => row.date === meeting.date
-    && (!row.scheduledTime || [meeting.startTime, meeting.closedSessionStart, meeting.scheduledTime].includes(row.scheduledTime)));
+  return cancellations.some(row => sameLegistarEvent(row, meeting) || (row.date === meeting.date
+    && (!row.scheduledTime || [meeting.startTime, meeting.closedSessionStart, meeting.scheduledTime].includes(row.scheduledTime))));
+}
+
+// An incomplete refresh can update a date or cancel a known slot explicitly.
+// For the other dates it may only reuse exact, still-current published rows.
+export function retainPublishedMeetings(previous, observed, cancellations, today) {
+  const retained = storedMeetings(previous).filter(row => isConfirmedMeeting(row)
+    && inCouncilWindow(row.date, today) && !isCancelledCalendarSlot(row, cancellations)
+    && !observed.some(meeting => meeting.date === row.date || sameLegistarEvent(meeting, row)));
+  const slots = nextAndFollowing([...observed, ...retained]);
+  return {
+    meeting: slots ? withFollowingMeeting(slots.next, slots.following) : null,
+    retainedDates: slots ? [slots.next, slots.following].filter(row => retained.includes(row)).map(row => row.date) : [],
+  };
 }
 
 function confirmedCalendar(rows, today, provider, sourceUrl) {
   const upcoming = rows.filter(row => inCouncilWindow(row.date, today));
-  const cancellations = upcoming.filter(row => row.cancelled && !row.closed);
+  const cancellations = upcoming.filter(row => row.cancelled && !row.closed)
+    .map(({ date, scheduledTime }) => ({ date, scheduledTime }));
   const slots = nextAndFollowing(upcoming.filter(row =>
     !row.cancelled && !row.closed && !isCancelledCalendarSlot(row, cancellations)));
   const meeting = slots && withFollowingMeeting(
@@ -150,6 +170,34 @@ export async function fetchLegistarCalendar({ site, body, departmentCalendar }, 
     };
   });
   return confirmedCalendar(council, today, "legistar-public-calendar", url);
+}
+
+// The city posts its public broadcasts independently of Legistar. This
+// schedule is useful for positive dates and explicit cancellations only.
+export async function fetchCupertinoSchedule(today) {
+  const allowed = publicCalendarAccess(await getText(CUPERTINO + "/robots.txt"), "Cupertino");
+  if (!allowed(CUPERTINO_SCHEDULE)) throw Error("Cupertino televised schedule is excluded by robots.txt");
+  const html = await getText(CUPERTINO_SCHEDULE);
+  const section = html.match(/<h2\b[^>]*>\s*Live Televised Meeting\/Event Schedule\s*<\/h2>([\s\S]*?)<\/div>/i)?.[1];
+  if (!section) throw Error("Missing Cupertino televised meeting schedule");
+  const lines = section.split(/<br\b[^>]*>|<\/p>/i).map(stripHtml).filter(Boolean);
+  const rows = [];
+  for (const [index, title] of lines.entries()) {
+    if (!/^(?:City Council(?: (?:Regular|Special|Study Session))?(?: Meeting)?|City Council (?:Oath of Office|Swearing-In) Ceremony)$/i.test(title)) continue;
+    const [, month, day, year, time, status] = lines[index + 1]?.match(
+      /^\w+,\s+([A-Za-z]+)\s+(\d{1,2}),\s+(\d{4})\s*[-–—]\s*(.+?)\s*\((Live|Canceled|Cancelled|Postponed)\)$/i,
+    ) ?? [];
+    const monthNumber = MONTHS.findIndex(value => value === month?.slice(0, 3)) + 1;
+    const date = monthNumber && isoDate(year, monthNumber, day);
+    const startTime = normalizeMeetingTime(time);
+    if (!date || !startTime) throw Error("Unrecognized Cupertino televised council meeting");
+    rows.push({
+      date, startTime, scheduledTime: startTime, bodyName: "City Council", location: "Cupertino Community Hall",
+      url: CUPERTINO_SCHEDULE, cancelled: CANCELLED.test(status),
+    });
+  }
+  if (!rows.length) throw Error("Cupertino televised schedule has no dated council entries");
+  return confirmedCalendar(rows, today, "cupertino-televised-schedule", CUPERTINO_SCHEDULE);
 }
 
 function shortDate(date) {
@@ -251,10 +299,10 @@ function paloAltoIndex(today, page) {
 
 // The city's current robots file has one wildcard group and path exclusions.
 // Check it before following dynamic detail URLs, including future years.
-function paloAltoAccess(robots) {
+function publicCalendarAccess(robots, city) {
   const agents = Array.from(robots.matchAll(/^User-agent:[ \t]*(\S+)[ \t\r]*$/gim), match => match[1]);
   if (agents.length !== 1 || agents[0] !== "*" || /^(?:Allow|Crawl-delay):/im.test(robots)) {
-    throw Error("Palo Alto robots policy changed");
+    throw Error(city + " robots policy changed");
   }
   const denied = Array.from(robots.matchAll(/^Disallow:[ \t]*(\S+)/gim), ([, value]) => {
     const anchored = value.endsWith("$");
@@ -305,7 +353,7 @@ function paloAltoMeetingTime(html, date) {
 }
 
 export async function fetchPaloAltoMeeting(today) {
-  const allowed = paloAltoAccess(await getText(`${PALO_ALTO}/robots.txt`));
+  const allowed = publicCalendarAccess(await getText(PALO_ALTO + "/robots.txt"), "Palo Alto");
   const candidates = [];
   // Read the public slots on the first two dates: the next meeting and the one after it.
   const lastNeededDate = () => [...new Set(candidates.map(meeting => meeting.date))][1];
