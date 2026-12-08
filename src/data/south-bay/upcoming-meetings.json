@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T22:39:23.460Z",
+  "generatedAt": "2026-12-08T23:48:25.774Z",
   "meetings": {
     "san-jose": {
       "date": "2026-12-08",
@@ -268,17 +268,17 @@
         "status": "confirmed",
         "provider": "civicclerk",
         "observedDate": "2026-12-08",
-        "sourceUrl": "https://milpitasca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-07T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
+        "sourceUrl": "https://milpitasca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-08T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
       },
       "following": {
         "date": "2026-12-15",
-        "displayDate": "Tue, Dec 15",
         "startTime": "19:00",
         "bodyName": "City Council Regular Meeting",
         "location": null,
-        "closedSession": false,
         "url": "https://www.milpitas.gov/881/Meeting-Schedule",
+        "closedSession": false,
         "agendaItems": [],
+        "displayDate": "Tue, Dec 15",
         "confirmation": {
           "status": "confirmed",
           "provider": "City of Milpitas adopted meeting schedule",
@@ -322,7 +322,7 @@
         "status": "confirmed",
         "provider": "civicclerk",
         "observedDate": "2026-12-08",
-        "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-07T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
+        "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-08T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
       },
       "following": {
         "date": "2027-01-12",
@@ -338,7 +338,7 @@
           "status": "confirmed",
           "provider": "civicclerk",
           "observedDate": "2027-01-12",
-          "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-07T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
+          "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-08T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
         }
       }
     },
@@ -381,7 +381,8 @@
       "status": "error",
       "detail": "Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403: https://sanjose.legistar.com/DepartmentDetail.aspx?G=920296E4-80BE-4CA2-A78F-32C5EFCF78AF&GUID=ACCCCFF5-F14A-4E1A-8540-9065F45A8A90&ID=21676",
       "retainedDates": [
-        "2026-12-08"
+        "2026-12-08",
+        "2026-12-15"
       ]
     },
     "mountain-view": {
@@ -389,7 +390,8 @@
       "status": "error",
       "detail": "Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403: https://mountainview.legistar.com/Calendar.aspx",
       "retainedDates": [
-        "2026-12-08"
+        "2026-12-08",
+        "2026-12-15"
       ]
     },
     "sunnyvale": {
@@ -397,7 +399,8 @@
       "status": "error",
       "detail": "Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403: https://sunnyvaleca.legistar.com/Calendar.aspx",
       "retainedDates": [
-        "2026-12-08"
+        "2026-12-08",
+        "2027-01-12"
       ]
     },
     "cupertino": {
@@ -416,7 +419,8 @@
       "status": "error",
       "detail": "Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403: https://santaclara.legistar.com/Calendar.aspx",
       "retainedDates": [
-        "2026-12-08"
+        "2026-12-08",
+        "2026-12-11"
       ]
     },
     "palo-alto": {
@@ -432,7 +436,7 @@
       "status": "ok"
     },
     "milpitas": {
-      "provider": "CivicClerk",
+      "provider": "CivicClerk / City of Milpitas adopted meeting schedule",
       "status": "ok"
     },
     "los-altos": {
