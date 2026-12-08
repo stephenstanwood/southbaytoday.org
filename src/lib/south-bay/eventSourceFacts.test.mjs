@@ -9207,6 +9207,8 @@ test("dated SJSU home-game details fill sparse calendar rows", () => {
     ["2026-11-19", "3:00 PM", "womens-volleyball-san-jose-state-vs-unlv-7924", "Spartan Gym", null],
     ["2026-12-02", "7:00 PM", "womens-basketball-san-jose-state-vs-pepperdine", "Provident Credit Union Event Center", "paid"],
     ["2027-01-13", "8:00 PM", "mens-basketball-san-jose-state-vs-grand-canyon-7050", "Provident Credit Union Event Center", "paid"],
+    ["2027-01-16", "2:00 PM", "womens-basketball-san-jose-state-vs-air-force-7809", "Provident Credit Union Event Center", "paid"],
+    ["2027-01-20", "7:00 PM", "womens-basketball-san-jose-state-vs-new-mexico-713", "Provident Credit Union Event Center", "paid"],
   ];
   for (const [date, time, slug, venue, cost] of rows) {
     const raw = {

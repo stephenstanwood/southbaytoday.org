@@ -3461,8 +3461,9 @@ const CORRECTIONS = [
   // SJSU Athletics lists these home games at the Event Center and links
   // tickets. The campus calendar supplies the start times but omits the arena.
   // https://sjsuspartans.com/sports/mens-basketball/schedule
-  // https://sjsuspartans.com/sports/womens-basketball/schedule
+  // https://sjsuspartans.com/sports/womens-basketball/schedule/season/2026-27
   // https://sjsuspartans.com/facilities/provident-credit-union-event-center
+  // https://sjsuspartans.evenue.net/events/SGWB
   ...[
     ["2026-12-22", "mens-basketball-san-jose-state-vs-uc-san-diego"],
     ["2026-12-29", "mens-basketball-san-jose-state-vs-lincoln-1859"],
@@ -3471,6 +3472,8 @@ const CORRECTIONS = [
     ["2027-01-06", "womens-basketball-san-jose-state-vs-unlv-3067"],
     ["2027-01-09", "mens-basketball-san-jose-state-vs-unlv-6248"],
     ["2027-01-13", "mens-basketball-san-jose-state-vs-grand-canyon-7050"],
+    ["2027-01-16", "womens-basketball-san-jose-state-vs-air-force-7809"],
+    ["2027-01-20", "womens-basketball-san-jose-state-vs-new-mexico-713"],
   ].map(([date, slug]) => ({
     date,
     matches: event => event.source === "SJSU Events" && event.city === "san-jose" && !event.virtual
