@@ -266,6 +266,15 @@ export function polishCivicTopic(text, options) {
       .replace(/; also on the agenda are acceptance of Library Renovations \(Measure O\) improvements and an Organized Retail Theft Prevention grant\.?$/,
         ". The agenda also lists acceptance of the Library Renovations (Measure O) improvements and an Organized Retail Theft Prevention grant.");
   }
+  if (options?.cityId === "cupertino" && typeof copy === "string") {
+    copy = copy.replace(
+      /^Consent Calendar \(Items (\d+[-–]\d+), routine items that may be approved with one motion\) includes: second reading of /,
+      "The consent calendar covers routine Items $1, which may be approved in one motion. It includes a second reading of ",
+    ).replace(
+      /^Action Calendar: a Capital Improvement Programs Status Report, and the City Manager's First Quarter Financial Report/,
+      "The action calendar lists a Capital Improvement Programs Status Report and the City Manager's First Quarter Financial Report",
+    );
+  }
   if (options?.cityId === "palo-alto" && typeof copy === "string") {
     copy = copy.replace("Park Boulevard property purchases: Council is asked", "Park Boulevard property purchases: The Council is asked")
       .replace("authorize the City Manager or designee to sign related documents", "authorize the City Manager or a designee to sign related documents")

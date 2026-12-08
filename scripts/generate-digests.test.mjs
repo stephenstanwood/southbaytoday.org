@@ -1136,6 +1136,27 @@ test("refreshed Golden Oak Court copy identifies the site being divided", () => 
   assert.equal(polishCivicCopy(reviewed, options), reviewed);
 });
 
+test("Cupertino agenda topics introduce the consent items and reports with complete phrases", () => {
+  const consentItem = "second reading of an ordinance amending Municipal Code Section 2.16.020 on City Council compensation.";
+  const financialReport = "the City Manager's First Quarter Financial Report for Fiscal Year 2026-27 with a proposed budget " +
+    "modification increasing appropriations by $1,309,701 and revenues by $1,400,939.";
+  const cases = [
+    [
+      "Consent Calendar (Items 2-12, routine items that may be approved with one motion) includes: " + consentItem,
+      "The consent calendar covers routine Items 2-12, which may be approved in one motion. It includes a " + consentItem,
+    ],
+    [
+      "Action Calendar: a Capital Improvement Programs Status Report, and " + financialReport,
+      "The action calendar lists a Capital Improvement Programs Status Report and " + financialReport,
+    ],
+  ];
+  for (const [before, after] of cases) {
+    assert.equal(polishCivicTopic(before, { cityId: "cupertino" }), after);
+    assert.equal(polishCivicTopic(after, { cityId: "cupertino" }), after);
+    assert.equal(polishCivicTopic(before, { cityId: "sunnyvale" }), before);
+  }
+});
+
 test("the real digest generator finishes sentence topics but preserves fragments and identifiers", () => {
   const keyTopics = [
     "The agenda listed a proposed agreement not to exceed $165,000 for fiscal year 2026-27",
