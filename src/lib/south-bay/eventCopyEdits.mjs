@@ -3668,6 +3668,10 @@ const EDITS = {
   "Kepler's Books": {
     description: [
       [
+        /Join leadership and organizational development expert Linda Keegan and The E[Qq] School founder, Genny Rumancik, to explore why\./g,
+        "Join Linda Keegan, an expert in leadership and organizational development, and Genny Rumancik, founder of The EQ School, to explore why.",
+      ],
+      [
         "Yongey Mingyur Rinpoche, world-renowned meditation teacher and founder of the Tergar Mandala of organizations, " +
           "joins us with A World of Difference, his practical, foundational guide to finding peace and freedom in a world of chaos.",
         "Yongey Mingyur Rinpoche, a world-renowned meditation teacher and founder of the Tergar Mandala of organizations, " +
