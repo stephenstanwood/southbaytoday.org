@@ -1,17 +1,17 @@
 {
   "cities": {
     "san-jose": {
-      "generatedAt": "2026-12-08T05:12:56.162Z",
+      "generatedAt": "2026-12-08T14:14:19.788Z",
       "city": "San Jose",
       "source": "data.sanjoseca.gov",
       "sourceUrl": "https://data.sanjoseca.gov/dataset/last-30-days-building-permits",
       "windowDays": 7,
-      "dateRange": "Nov 30 – Dec 7",
+      "dateRange": "Dec 1 – Dec 8",
       "stats": {
-        "total": 516,
-        "notable": 37,
-        "newUnits": 11,
-        "totalValuation": 46562876
+        "total": 427,
+        "notable": 29,
+        "newUnits": 10,
+        "totalValuation": 31768044
       },
       "permits": [
         {
@@ -60,18 +60,6 @@
           "valuation": 140208,
           "units": 1,
           "issueDate": "2026-12-01",
-          "subtype": "ADU   Accessory Dwelling Unit"
-        },
-        {
-          "id": "2026-133266-RS",
-          "address": "2849 Evergreen Wy #2",
-          "category": "residential-new",
-          "categoryLabel": "Accessory Dwelling Unit",
-          "workType": "New Construction",
-          "description": "Attached ADU",
-          "valuation": 139954,
-          "units": 1,
-          "issueDate": "2026-11-30",
           "subtype": "ADU   Accessory Dwelling Unit"
         },
         {
@@ -130,6 +118,18 @@
           "workType": "New Construction",
           "description": "Garage Conversion to JADU",
           "valuation": 87960,
+          "units": 1,
+          "issueDate": "2026-12-02",
+          "subtype": "ADU   Accessory Dwelling Unit"
+        },
+        {
+          "id": "2025-111592-RS",
+          "address": "2981 Towers Ln #2",
+          "category": "residential-new",
+          "categoryLabel": "Accessory Dwelling Unit",
+          "workType": "New Construction",
+          "description": "Code Case Garage Conversion to JADU",
+          "valuation": 60692,
           "units": 1,
           "issueDate": "2026-12-02",
           "subtype": "ADU   Accessory Dwelling Unit"

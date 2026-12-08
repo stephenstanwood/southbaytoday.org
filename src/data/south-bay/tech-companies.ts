@@ -4405,9 +4405,9 @@ export const TECH_MILESTONES: TechMilestone[] = [
     foundedYear: 1980,
     month: 12,
     day: 12,
-    tagline: "Apple Computer went public December 12, 1980 — the largest IPO since Ford Motor Company, making Silicon Valley's garage mythology into Wall Street reality.",
-    anniversaryNote: "On December 12, 1980, Apple Computer sold 4.6 million shares at $22 each on the NASDAQ — and the modern Silicon Valley IPO was born. The offering raised $100 million and valued Apple at $1.79 billion, the largest American IPO since Ford Motor Company went public in 1956. Some 300 Apple employees became instant millionaires. Steve Jobs, 25 years old, saw his stake valued at over $200 million. The frenzy that followed — oversubscribed by 30x — established a template that every South Bay startup since has chased: build something people love, take it public, change the world. The garage in Cupertino had become a Wall Street event. Every VC, every engineer, every founder who's ever dreamed of an IPO has been chasing the December morning when Apple proved it could be done.",
-    url: "https://en.wikipedia.org/wiki/Apple_Inc.",
+    tagline: "Cupertino's Apple Computer went public on December 12, 1980, at $22 a share.",
+    anniversaryNote: "Apple's prospectus priced the initial 4.6 million shares at $22 each, for a $101.2 million offering. Apple offered 4 million shares and expected to receive $82.8 million after underwriting fees and before other expenses. Existing shareholders offered the remaining 600,000 shares. At the offer price, the share count in the prospectus put Apple's market value at about $1.19 billion. By then, Apple was based on Bandley Drive in Cupertino.",
+    url: "https://assets.fastcompany.com/asset_files/-/2016/04/01/Apple_IPO-2.pdf",
     defunct: false,
   },
   {
@@ -4470,6 +4470,9 @@ export const TECH_MILESTONES: TechMilestone[] = [
     url: "https://en.wikipedia.org/wiki/History_of_Google",
     defunct: false,
   },
+  // Apple's December 20 announcement put the deal at $400M. The 1997 10-K
+  // records the February closing and final purchase price, including costs.
+  // https://d1lge852tjjqow.cloudfront.net/CIK-0000320193/1062fb43-abf2-4c3b-aa96-749883b02bdd.pdf#page=7
   {
     id: "apple-acquires-next",
     company: "Apple",
@@ -4477,9 +4480,9 @@ export const TECH_MILESTONES: TechMilestone[] = [
     foundedYear: 1996,
     month: 12,
     day: 20,
-    tagline: "Apple acquired NeXT for $429 million on December 20, 1996 — bringing Steve Jobs back to Cupertino and setting the stage for the iMac, iPod, iPhone, and everything that followed.",
-    anniversaryNote: "On December 20, 1996, Apple Computer announced it would acquire NeXT Software for $429 million in cash and stock. The deal brought Steve Jobs back to Cupertino after 11 years away — he had been forced out of Apple in 1985. NeXT's operating system became the foundation of macOS and iOS; every iPhone and Mac today runs software descended from what Jobs built in Redwood City after leaving Apple. By Jobs's own later account, Apple came within about 90 days of insolvency in the year that followed. Jobs returned as an advisor, then interim CEO, then CEO. Within 18 months he had launched the iMac. Within five years, the iPod. The $429 million Apple paid for NeXT is one of the greatest bargains in business history — it didn't just save a company, it set the stage for Apple becoming the first American company worth $1 trillion.",
-    url: "https://en.wikipedia.org/wiki/NeXT",
+    tagline: "Apple announced its deal to buy NeXT on December 20, 1996, bringing Steve Jobs back to Cupertino.",
+    anniversaryNote: "Apple announced on December 20, 1996 that it had agreed to buy Redwood City's NeXT Software in a deal then valued at $400 million. The acquisition closed on February 4, 1997. Apple's annual filing recorded a $427 million purchase price, including closing costs and assumed liabilities. Jobs returned as an adviser and became interim CEO later that year. NeXT's operating system became the basis for Mac OS X and later iOS.",
+    url: "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000320193/b0bcedc7-e4d8-4a39-8f03-5b99f88e8f91.html",
     defunct: false,
   },
   {
