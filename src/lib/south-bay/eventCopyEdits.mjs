@@ -1437,6 +1437,10 @@ const EDITS = {
         "The sessions are designed for beginners.",
       ],
       SJPL_TICKETS_AND_PARTICIPATION_EDIT,
+      [
+        /(^|[.!?] )Free, no registration required\.(?= |$)/g,
+        "$1Admission is free. No registration is required.",
+      ],
       ["Presented by Alicia, who has been practicing yoga for years.", "Alicia, who has practiced yoga for years, leads the class."],
       [/(Recommended for ages \d+-\d+) Free\. Registration Required\./g, "$1. Free. Registration required."],
       ["join us for an family Rock Painting workshop", "join us for a family rock painting workshop"],
@@ -5191,6 +5195,10 @@ const EDITS = {
       [
         /How to Access: Check the Vintage Media Lab page\. If appointments are still available for the month, click the (Book@(?:Mitchell Park|Rinconada)) button near the top of the page\. Otherwise, check back on the first Monday of the month for another chance to sign up\. Each appointment includes a skilled volunteer or staff person to assist you\./g,
         "To book, check the Vintage Media Lab page. If appointments are available for the month, select $1 near the top of the page. Otherwise, check back on the first Monday of the month. A skilled volunteer or staff member will be there to help during each appointment.",
+      ],
+      [
+        "Because space and time in the Vintage Media Lab are limited, we appreciate your cooperation in regard to equipment, storage and cleanliness.",
+        "Space and time in the Vintage Media Lab are limited. Please be considerate when using lab equipment and storage, and keep the space clean.",
       ],
       // The lab recommends a laptop and lists storage options for different equipment.
       // https://library.cityofpaloalto.org/vintage-media-lab/
