@@ -15,9 +15,61 @@ import {
 import { eventBlurbCacheKey, resolveEventBlurbs } from "./eventBlurbs.mjs";
 import { polishReviewedEventCopy } from "./eventCopyEdits.mjs";
 import { fuzzyDedupEvents } from "./eventFuzzyDedup.mjs";
-import { isEventPublishable } from "./eventOccurrence.mjs";
+import { isEventPublishable, showtimeEvidenceMatchesUrl } from "./eventOccurrence.mjs";
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, registrationLabel, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
+
+test("Bascom's December 10 chess club makes advance registration optional", () => {
+  const event = {
+    date: "2026-12-10",
+    url: "https://sjpl.bibliocommons.com/v2/events/6a83721e4cb69d003e216ef6",
+    description: "Registration encouraged but not required.",
+    registration: "required",
+    registrationClosesBy: "2026-12-11T00:00:00.000Z",
+  };
+  const corrected = applyVerifiedEventFacts(event);
+  assert.equal(requiresAdvanceRegistration(corrected), false);
+  assert.equal(corrected.registrationClosesBy, null);
+  assert.equal(corrected.attendanceNote, "Registration is encouraged but not required.");
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+  for (const changed of [
+    { ...event, registration: "full" },
+    { ...event, registration: "closed" },
+    { ...event, description: "Registration is required." },
+    { ...event, date: "2026-12-17" },
+  ]) {
+    assert.deepEqual(applyVerifiedEventFacts(changed), changed);
+  }
+});
+
+test("the December 8 Los Altos concert links to both performances and keeps its dated evidence", () => {
+  const event = {
+    date: "2026-12-08",
+    time: "7:30 PM",
+    source: "Los Altos Stage Company",
+    category: "arts",
+    url: "https://losaltosstage.org/events/james-lanman-king-of-christmas-2/",
+    occurrenceEvidence: {
+      kind: "first-party-occurrence-page",
+      sourceUrl: "https://losaltosstage.org/?rhc_action=get_icalendar_events&ID=11420",
+      date: "2026-12-08",
+      time: "7:30 PM",
+    },
+  };
+  const corrected = applyVerifiedEventFacts(event);
+  assert.equal(corrected.url, "https://losaltosstage.org/james-lanman-concert/");
+  assert.equal(corrected.category, "music");
+  assert.deepEqual(corrected.occurrenceEvidence, event.occurrenceEvidence);
+  assert.equal(showtimeEvidenceMatchesUrl(corrected), true);
+  assert.equal(showtimeEvidenceMatchesUrl({
+    ...corrected,
+    occurrenceEvidence: {
+      ...corrected.occurrenceEvidence,
+      sourceUrl: "https://losaltosstage.org/?rhc_action=get_icalendar_events&ID=11179",
+    },
+  }), false);
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+});
 
 test("Kepler's distinguishes the February 9 reception from the conversation", () => {
   const event = {

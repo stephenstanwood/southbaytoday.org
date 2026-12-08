@@ -12,6 +12,12 @@ export function isLosAltosStageCalendarUrl(url) {
   return /^https:\/\/(?:www\.)?losaltosstage\.org\/\?rhc_action=get_icalendar_events&ID=\d+$/i.test(url);
 }
 
+// These ticket pages link to calendar entries whose feeds date each show.
+const LOS_ALTOS_STAGE_PRODUCTION_FEEDS = new Map([
+  ["https://losaltosstage.org/joseph/", "https://losaltosstage.org/?rhc_action=get_icalendar_events&ID=11179"],
+  ["https://losaltosstage.org/james-lanman-concert/", "https://losaltosstage.org/?rhc_action=get_icalendar_events&ID=11420"],
+]);
+
 export function showtimeEvidenceMatchesUrl(event) {
   const sourceUrl = event.occurrenceEvidence?.sourceUrl;
   if (!event.url) return false;
@@ -23,11 +29,8 @@ export function showtimeEvidenceMatchesUrl(event) {
       && isTechInteractiveTicketUrl(event.url);
   }
   if (event.source !== "Los Altos Stage Company") return false;
-  // The full Joseph production page links to the calendar entry backed by
-  // this iCal feed. Other productions still use their calendar entry URLs.
-  if (event.url === "https://losaltosstage.org/joseph/") {
-    return sourceUrl === "https://losaltosstage.org/?rhc_action=get_icalendar_events&ID=11179";
-  }
+  const productionFeed = LOS_ALTOS_STAGE_PRODUCTION_FEEDS.get(event.url);
+  if (productionFeed) return sourceUrl === productionFeed;
   return /^https:\/\/(?:www\.)?losaltosstage\.org\/events\/[^/?#]+\/?$/i.test(event.url)
     && isLosAltosStageCalendarUrl(sourceUrl);
 }

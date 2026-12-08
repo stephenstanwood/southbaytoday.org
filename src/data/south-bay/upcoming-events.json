@@ -20207,8 +20207,8 @@
       "venue": "Bascom Library",
       "address": "1000 S. Bascom Ave San Jose",
       "city": "san-jose",
-      "registration": "required",
-      "registrationClosesBy": "2026-12-11T00:00:00.000Z",
+      "registration": "none",
+      "registrationClosesBy": null,
       "category": "family",
       "cost": "free",
       "description": "Come learn to play chess, or just play a game! This is an informal and welcoming program. The club is open to children up to age 12 and their families. It meets in the children's area. Registration is encouraged but not required.",
@@ -20222,7 +20222,8 @@
       "audienceAge": "kids",
       "blurb": "Learn chess or play a casual game with other kids and families at Bascom Library.",
       "image": "https://images.unsplash.com/photo-1560174038-da43ac74f01b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxjaGVzcyUyMHBpZWNlcyUyMGNoZXNzYm9hcmR8ZW58MXwyfHx8MTc5NjMxODI0M3ww&ixlib=rb-4.1.0&q=80&w=400",
-      "firstSeenAt": "2026-12-08T03:22:15.977Z"
+      "firstSeenAt": "2026-12-08T03:22:15.977Z",
+      "attendanceNote": "Registration is encouraged but not required."
     },
     {
       "id": "sjpl-6a5fd804cca66c2f00a509f7",
@@ -36990,10 +36991,10 @@
       "venue": "Bus Barn Theater",
       "address": "97 Hillview Ave, Los Altos, CA 94022",
       "city": "los-altos",
-      "category": "arts",
+      "category": "music",
       "cost": "paid",
       "description": "",
-      "url": "https://losaltosstage.org/events/james-lanman-king-of-christmas-2/",
+      "url": "https://losaltosstage.org/james-lanman-concert/",
       "source": "Los Altos Stage Company",
       "occurrenceEvidence": {
         "kind": "first-party-occurrence-page",

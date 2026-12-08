@@ -3000,6 +3000,8 @@ const CORRECTIONS = [
     ["2026-12-01", "6a83713669166f088b92df7d", "Registration is recommended. Walk-ins are welcome."],
     // https://sjpl.bibliocommons.com/v2/events/6a83721e4cb69d003e216ef5
     ["2026-12-03", "6a83721e4cb69d003e216ef5", "Registration is encouraged. Walk-ins are welcome."],
+    // https://sjpl.bibliocommons.com/v2/events/6a83721e4cb69d003e216ef6
+    ["2026-12-10", "6a83721e4cb69d003e216ef6", "Registration is encouraged but not required."],
   ].map(([date, id, attendanceNote]) => ({
     date,
     matches: event => event.registration === REGISTRATION_REQUIRED
@@ -5518,6 +5520,17 @@ const CORRECTIONS = [
       sourceAudiences: ["Families"],
       audienceAge: "all",
       kidFriendly: true,
+    },
+  },
+  // The concert page names both December performances. The linked calendar
+  // entry displays the first date, while its iCal feed dates the second show.
+  {
+    date: "2026-12-08",
+    url: "https://losaltosstage.org/events/james-lanman-king-of-christmas-2/",
+    aliasUrls: ["https://losaltosstage.org/james-lanman-concert/"],
+    facts: {
+      url: "https://losaltosstage.org/james-lanman-concert/",
+      category: "music",
     },
   },
   // The Chamber lists 6–9 PM with 5 PM check-in and door sales until 7:30 PM.
