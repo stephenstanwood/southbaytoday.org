@@ -190,6 +190,8 @@ export function polishCivicCopy(text, { cityId } = {}) {
         "a contract to design a replacement for the Community Center pool.")
       .replace(/recognition of retiring City Attorney William Seligmann after (\d+ years)(?=,)/,
         "recognition of retiring City Attorney William Seligmann for $1 of service")
+      .replace(/\(meeting minutes, bills totaling (\$[\d,.]+), financial reports\)/,
+        "(meeting minutes, bills totaling $1, and financial reports)")
       .replace("Public hearings are scheduled on rezoning a single-family home at 480 Chapman Drive, extending an interim ordinance on detention facilities, a street plan lines map for East Campbell Avenue,",
         "Public hearings are scheduled on a rezoning for a single-family home at 480 Chapman Drive, an extension of the interim ordinance on detention facilities, the East Campbell Avenue Plan Lines Map,")
       .replace("an urgency ordinance to set a temporary moratorium on approving applications for, and the establishment or operation of, detention or custodial detention facilities and custodial processing facilities.",
@@ -210,6 +212,22 @@ export function polishCivicCopy(text, { cityId } = {}) {
         "medium-density mixed use, change its North Ventura area plan designation to match the zoning of the adjacent parcel at 2951 El Camino Real, and add the Olive Avenue parcel as a housing inventory site.")
       .replace("medium-density mixed use, change its North Ventura area plan designation to match the zoning of the adjacent parcel at 2951 El Camino Real, and add the Olive Avenue parcel as a housing inventory site.",
         "medium-density mixed use and change its North Ventura Coordinated Area Plan designation to match the zoning of the adjacent parcel at 2951 El Camino Real. The changes would support city staff's determination to add the property to the housing inventory.")
+      .replace(
+        "The plan includes new buildings, a parking garage, and a lot merger with 3945 El Camino Real, on land zoned Service Commercial (CS) and High-Density Multiple-Family Residential (RM-40).",
+        "The plan includes new buildings, a parking garage, and a merger with the lot at 3945 El Camino Real. The land is zoned Service Commercial (CS) and High-Density Multiple-Family Residential (RM-40).",
+      )
+      .replace(
+        /The November 30 City Council agenda listed approval of purchase agreements for two Park Boulevard properties\. 3525 Park Boulevard was priced at (\$[\d,]+), and 3543 Park Boulevard was also on the list\./,
+        "Two Park Boulevard purchase agreements were up for approval on the November 30 City Council agenda. One covered 3525 Park Boulevard at $1. The other covered 3543 Park Boulevard.",
+      )
+      .replace(
+        "The closed session portion of the agenda listed potential litigation regarding 156 North California Avenue, with the city as defendant.",
+        "The agenda also listed a closed session on potential litigation involving 156 North California Avenue, with the city as defendant.",
+      )
+      .replace("a proposed ban on using city-owned property as staging areas for civil immigration enforcement",
+        "a proposed ban on staging civil immigration enforcement on city-owned property")
+      .replace("closed-session discussions of potential litigation and a proclamation for Dementia Awareness Month",
+        "a proclamation for Dementia Awareness Month and closed-session discussions of potential litigation")
     : text;
 }
 
@@ -234,6 +252,7 @@ export function polishCivicTopic(text, options) {
     copy = copy.replace(/; the Planning Commission recommends approval\.?$/, ". The Planning Commission recommends approval.")
       .replace(/a resolution honoring William Seligmann's (\d+ years) of service on retirement, and/,
         "a resolution honoring retiring City Attorney William Seligmann for $1 of service, plus")
+      .replace(/(the city's Housing Element|for city attorney services|on an amended East Campbell Avenue Plan Lines Map)$/, "$1.")
       .replace(/; also on the agenda are acceptance of Library Renovations \(Measure O\) improvements and an Organized Retail Theft Prevention grant\.?$/,
         ". The agenda also lists acceptance of the Library Renovations (Measure O) improvements and an Organized Retail Theft Prevention grant.");
   }
@@ -241,6 +260,7 @@ export function polishCivicTopic(text, options) {
     copy = copy.replace("Park Boulevard property purchases: Council is asked", "Park Boulevard property purchases: The Council is asked")
       .replace("authorize the City Manager or designee to sign related documents", "authorize the City Manager or a designee to sign related documents")
       .replace("on city-owned parking lot Lot T,", "on Lot T, a city-owned parking lot,")
+      .replace("prohibit use of city-owned or controlled property", "prohibit the use of city-owned or city-controlled property")
       .replace("or operation bases for civil immigration enforcement", "or bases of operations for civil immigration enforcement");
   }
   if (options?.cityId === "saratoga" && typeof copy === "string") {
@@ -255,6 +275,10 @@ export function polishCivicTopic(text, options) {
       .replace(
         /(Axon for automatic license plate reader technology), with a spending cap of (\$[\d,.]+) for the term (from \w+ \d{1,2}, \d{4}, to \w+ \d{1,2}, \d{4}), (pending County approval of [^.]+), and to adopt an updated ALPR policy\./,
         "$1, $4. The proposed Axon agreement would run $3, with a spending cap of $2. The Council is also asked to adopt an updated ALPR policy.",
+      )
+      .replace(
+        /^License plate reader cameras: (?:The )?Council is asked to authorize the City Manager to sign an agreement with Axon for up to (\$[\d,.]+), running 1\/01\/2027 through 11\/30\/2031, (pending County approval of [^.]+), and to adopt an updated ALPR policy\./,
+        "License plate reader cameras: The Council is asked to authorize the City Manager to sign an agreement with Axon, $2. The proposed Axon agreement would run from January 1, 2027, through November 30, 2031, with a spending cap of $1. The Council is also asked to adopt an updated policy on automatic license plate readers.",
       );
   }
   if (options?.cityId === "saratoga" && copy === "Public hearing on an appeal of the Planning Commission's denial of a 69-unit project at 14076 Quito Road (55 townhome/condominium units plus 14 attached affordable accessory dwelling units on a 3.85-acre site split into 14 lots); staff recommended upholding the appeal and conditionally approving the project") {

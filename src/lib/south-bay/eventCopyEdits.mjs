@@ -6604,6 +6604,10 @@ const EDITS = {
       ["The Stanford Symphony Orchestra, conducted by Paul Phillips, presents their ", "The Stanford Symphony Orchestra, conducted by Paul Phillips, presents its "],
       ["We are excited to playing for you again.", "We are excited to play for you again."],
       ["Sims is a monthly online research seminar", "SIMS is a monthly online research seminar"],
+      [
+        "SIMS is a monthly online research seminar organized by the Immigration Policy Lab focused on scientific studies of international migration.",
+        "The Immigration Policy Lab organizes SIMS, a monthly online seminar on scientific research into international migration.",
+      ],
       ["data infrastructure that allow jobseekers", "data infrastructure that allows jobseekers"],
       ["Jessie Wong, PhD Clinical Associate Professor, Department of Pediatrics, Stanford University \"", "Jessie Wong, PhD, Clinical Associate Professor, Department of Pediatrics, Stanford University. \""],
       ["NO Late Seating Written By", "No late seating. Written by"],
@@ -6724,6 +6728,10 @@ const EDITS = {
       ["and early 20th century changed art history.", "and early 20th centuries changed art history."],
       ["live music, activities, and light bites, all welcome.", "live music, activities, and light bites. All are welcome."],
       ["music, activities, and light bites, all welcome.", "music, activities, and light bites. All are welcome."],
+      [
+        "Join online for a monthly research seminar from the Immigration Policy Lab, where scholars present scientific studies of international migration.",
+        "Join the Immigration Policy Lab online for a monthly seminar where scholars present scientific research on international migration.",
+      ],
       ["inside the Jane! exhibition", "inside the JANE! exhibition"],
       ["Tour the Cantor Arts Center exhibit on Jane Stanford's Gilded Age excess and mysterious death.", "The Cantor Arts Center exhibit explores Jane Stanford's Gilded Age excess and mysterious death."],
       [

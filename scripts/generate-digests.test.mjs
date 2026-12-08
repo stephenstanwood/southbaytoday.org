@@ -536,6 +536,52 @@ test("refreshed Campbell digest keeps the reviewed transcript and fence wording"
   assert.equal(polishCivicTopic(reviewedTopic), reviewedTopic);
 });
 
+test("the Campbell consent calendar and agenda topics keep their punctuation", () => {
+  const summary = "The agenda includes a routine consent calendar (meeting minutes, bills totaling $1,338,827.86, financial reports).";
+  const reviewed = "The agenda includes a routine consent calendar (meeting minutes, bills totaling $1,338,827.86, and financial reports).";
+  assert.equal(polishCivicCopy(summary), reviewed);
+  assert.equal(polishCivicCopy(reviewed), reviewed);
+  const options = { cityId: "campbell" };
+  for (const topic of [
+    "Replacement Housing and Demolition Control Ordinance: first reading of rules implementing the state Housing Crisis Act of 2019 and the city's Housing Element",
+    "City Attorney transition: a proposed agreement with David Lim for city attorney services",
+    "Extension of the interim urgency ordinance on detention facilities (Ordinance No. 26-2357) for 10 months and 15 days, plus a public hearing on an amended East Campbell Avenue Plan Lines Map",
+  ]) {
+    assert.equal(polishCivicTopic(topic, options), topic + ".");
+    assert.equal(polishCivicTopic(topic + ".", options), topic + ".");
+  }
+});
+
+test("the Palo Alto items keep proposal and zoning details clear", () => {
+  const options = { cityId: "palo-alto" };
+  const cases = [
+    [
+      "The plan includes new buildings, a parking garage, and a lot merger with 3945 El Camino Real, on land zoned Service Commercial (CS) and High-Density Multiple-Family Residential (RM-40).",
+      "The plan includes new buildings, a parking garage, and a merger with the lot at 3945 El Camino Real. The land is zoned Service Commercial (CS) and High-Density Multiple-Family Residential (RM-40).",
+    ],
+    [
+      "The November 30 City Council agenda listed approval of purchase agreements for two Park Boulevard properties. 3525 Park Boulevard was priced at $2,200,000, and 3543 Park Boulevard was also on the list.",
+      "Two Park Boulevard purchase agreements were up for approval on the November 30 City Council agenda. One covered 3525 Park Boulevard at $2,200,000. The other covered 3543 Park Boulevard.",
+    ],
+    [
+      "The closed session portion of the agenda listed potential litigation regarding 156 North California Avenue, with the city as defendant.",
+      "The agenda also listed a closed session on potential litigation involving 156 North California Avenue, with the city as defendant.",
+    ],
+    [
+      "It includes a proposed ban on using city-owned property as staging areas for civil immigration enforcement. The agenda also includes closed-session discussions of potential litigation and a proclamation for Dementia Awareness Month.",
+      "It includes a proposed ban on staging civil immigration enforcement on city-owned property. The agenda also includes a proclamation for Dementia Awareness Month and closed-session discussions of potential litigation.",
+    ],
+  ];
+  for (const [before, after] of cases) {
+    assert.equal(polishCivicCopy(before, options), after);
+    assert.equal(polishCivicCopy(after, options), after);
+  }
+  const before = "A resolution to prohibit use of city-owned or controlled property, including parking lots.";
+  const after = "A resolution to prohibit the use of city-owned or city-controlled property, including parking lots.";
+  assert.equal(polishCivicTopic(before, options), after);
+  assert.equal(polishCivicTopic(after, options), after);
+});
+
 test("Santa Clara's digest keeps its reviewed project and spending cap wording", () => {
   const options = { cityId: "santa-clara" };
   const examples = [
@@ -898,6 +944,22 @@ test("the Saratoga digest distinguishes County approval from the policy change",
   assert.equal(polishCivicTopic(before, { cityId: "another-city" }), before);
   const updatedTerms = text => text.replace("$816,527.29", "$825,000").replace("November 30, 2031", "December 31, 2031");
   assert.equal(polishCivicTopic(updatedTerms(before), options), updatedTerms(after));
+});
+
+test("the refreshed Saratoga camera item distinguishes the contract from the policy", () => {
+  const before = "License plate reader cameras: Council is asked to authorize the City Manager to sign an agreement " +
+    "with Axon for up to $816,527.29, running 1/01/2027 through 11/30/2031, pending County approval of an updated " +
+    "agreement allowing the County to operate the city's system, and to adopt an updated ALPR policy. " +
+    "The city's 2023 contract with Flock was terminated June 30, 2026.";
+  const after = "License plate reader cameras: The Council is asked to authorize the City Manager to sign an " +
+    "agreement with Axon, pending County approval of an updated agreement allowing the County to operate the " +
+    "city's system. The proposed Axon agreement would run from January 1, 2027, through November 30, 2031, with " +
+    "a spending cap of $816,527.29. The Council is also asked to adopt an updated policy on automatic license " +
+    "plate readers. The city's 2023 contract with Flock was terminated June 30, 2026.";
+  const options = { cityId: "saratoga" };
+  assert.equal(polishCivicTopic(before, options), after);
+  assert.equal(polishCivicTopic(after, options), after);
+  assert.equal(polishCivicTopic(before, { cityId: "another-city" }), before);
 });
 
 test("refreshed Golden Oak Court copy identifies the site being divided", () => {

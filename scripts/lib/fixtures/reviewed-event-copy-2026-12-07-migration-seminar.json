@@ -1,0 +1,35 @@
+{
+  "baseRevision": "2c9170d94852a75e31ec94d0d4799bba59f76f46",
+  "cases": [
+    {
+      "source": "Stanford Events",
+      "field": "description",
+      "events": [
+        {
+          "id": "stanford-54409901750595-2026-12-10",
+          "title": "Science of International Migration Seminar",
+          "venue": "Online",
+          "url": "https://events.stanford.edu/event/science-of-international-migration-seminar",
+          "date": "2026-12-10"
+        }
+      ],
+      "refreshed": "SIMS is a monthly online research seminar organized by the Immigration Policy Lab focused on scientific studies of international migration.",
+      "reviewed": "The Immigration Policy Lab organizes SIMS, a monthly online seminar on scientific research into international migration."
+    },
+    {
+      "source": "Stanford Events",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "stanford-54409901750595-2026-12-10",
+          "title": "Science of International Migration Seminar",
+          "venue": "Online",
+          "url": "https://events.stanford.edu/event/science-of-international-migration-seminar",
+          "date": "2026-12-10"
+        }
+      ],
+      "refreshed": "Join online for a monthly research seminar from the Immigration Policy Lab, where scholars present scientific studies of international migration.",
+      "reviewed": "Join the Immigration Policy Lab online for a monthly seminar where scholars present scientific research on international migration."
+    }
+  ]
+}
