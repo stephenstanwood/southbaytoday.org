@@ -5382,8 +5382,16 @@ const EDITS = {
         "join the excitement of an egg hunt. Sign up when spring activity registration opens.",
       ],
       [
+        "Enjoy a family-friendly evening of 9-hole Foot Golf, a fun twist on traditional golf where you kick a soccer ball toward the hole.",
+        "Play a 9-hole round of FootGolf, a version of golf in which you kick a soccer ball toward the hole.",
+      ],
+      [
         "Your registration includes soccer ball rental, green fees, snacks, and prizes for top overall scores.",
         "Registration includes a soccer ball rental, green fees, and snacks. Prizes are awarded for the top overall scores.",
+      ],
+      [
+        "Prizes are awarded for the top overall scores. Perfect for all ages and skill levels.",
+        "Prizes are awarded for the top overall scores. Players of all ages and skill levels are welcome.",
       ],
       ["Deaf and hard of hearing children, along with", "Deaf and hard-of-hearing children, along with"],
       ["Santa only communicates using sign language but an interpreter will be on-site to help translate for friends and family.", "Santa communicates only in sign language, but an interpreter will be on-site to help translate for friends and family."],
