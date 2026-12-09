@@ -19,6 +19,7 @@ export interface CampRow {
   overnight?: boolean;
   opens?: string;
   deadline?: string;
+  deadlineTime?: string;
   fullDay?: boolean;
   halfDay?: boolean;
   extendedCare?: boolean;

@@ -6,7 +6,7 @@ import CampSource from "../../components/south-bay/camps/CampSource.astro";
 import CampFeedback from "../../components/south-bay/camps/CampFeedback.astro";
 import CampPricing from "../../components/south-bay/camps/CampPricing.astro";
 import { CAMPS, CITY_GROUPS, LATEST_SEASON, addressLines, cityHref, operatorHref, programLine, sourceFor, topicHref, type Program } from "../../lib/south-bay/campFinder";
-import { TOPIC_ART, TOPIC_COLOR, TOPIC_LABELS, artTopic, formatAges, formatRange, fullDate, sessionLength } from "../../lib/south-bay/campFormat";
+import { TOPIC_ART, TOPIC_COLOR, TOPIC_LABELS, artTopic, formatAges, formatCutoffTime, formatRange, fullDate, sessionLength } from "../../lib/south-bay/campFormat";
 import { CAMPS_OG_IMAGE, CAMPS_ORIGIN, CAMP_TERM_LABELS, campProgramJsonLd, isSummerCamp } from "../../lib/south-bay/campPages";
 import { campRegistration, registrationReminder, similarCamps, sourceFormat } from "../../lib/south-bay/campDetail";
 import { todayPT } from "../../lib/south-bay/useTodayPT";
@@ -172,7 +172,7 @@ const jsonLd = campProgramJsonLd(p, cityPath, description, direct?.href === p.ur
         <dt>Registration</dt>
         <dd>
           {registration?.opens && <>{registration.opens >= today ? "Opens" : "Opened"} {fullDate(registration.opens)}<br /></>}
-          {registration?.deadline && <>Deadline {fullDate(registration.deadline)}<br /></>}
+          {registration?.deadline && <>Deadline {fullDate(registration.deadline)}{registration.deadlineTime ? `, ${formatCutoffTime(registration.deadlineTime)}` : ""}<br /></>}
           {registration?.opens || registration?.deadline
             ? <CampSource source={sourceFor(p, "registration")} />
             : "Check the camp’s page for dates and sign-up instructions."}

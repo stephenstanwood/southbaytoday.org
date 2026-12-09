@@ -59,7 +59,7 @@ export interface Program {
   fullDay?: boolean;
   halfDay?: boolean;
   extendedCare?: boolean;
-  registration: { opens?: string; deadline?: string } | null;
+  registration: { opens?: string; deadline?: string; deadlineTime?: string } | null;
   financialAid: "yes" | "no" | "not stated";
   topics: string[];
   url: string;
