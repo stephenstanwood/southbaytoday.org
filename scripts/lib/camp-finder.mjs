@@ -174,7 +174,13 @@ function normalizeRegistration(registration) {
   if (!registration || typeof registration !== "object") return null;
   const out = {};
   if (validDate(registration.opens)) out.opens = registration.opens;
-  if (validDate(registration.deadline)) out.deadline = registration.deadline;
+  if (validDate(registration.deadline)) {
+    out.deadline = registration.deadline;
+    // Local (Pacific) wall-clock cutoff, HH:MM; only meaningful beside a deadline date.
+    if (typeof registration.deadlineTime === "string" && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(registration.deadlineTime)) {
+      out.deadlineTime = registration.deadlineTime;
+    }
+  }
   return Object.keys(out).length ? out : null;
 }
 
@@ -548,6 +554,7 @@ export function buildSnapshot(lines, { dataCommit = null, region, regionName, le
       if (p.kind === "overnight") row.overnight = true;
       if (p.registration?.opens) row.opens = p.registration.opens;
       if (p.registration?.deadline) row.deadline = p.registration.deadline;
+      if (p.registration?.deadline && p.registration.deadlineTime) row.deadlineTime = p.registration.deadlineTime;
       return row;
     }),
   };

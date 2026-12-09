@@ -123,6 +123,13 @@ export function fullDate(iso: string): string {
   return `${MONTHS[m - 1]} ${d}, ${y}`;
 }
 
+/** "8:59 p.m. PT" from a Pacific "HH:MM" cutoff; "9 a.m. PT" on the hour. */
+export function formatCutoffTime(hhmm: string): string {
+  const [h, m] = hhmm.split(":").map(Number);
+  const hour = h % 12 || 12;
+  return `${hour}${m ? `:${String(m).padStart(2, "0")}` : ""} ${h < 12 ? "a.m." : "p.m."} PT`;
+}
+
 /** One session: "Jul 12–16", "Jun 28–Jul 2", or a single day "Jul 12". */
 export function formatRange(start: string, end: string): string {
   return formatCampDateRange(start, end);
@@ -177,9 +184,10 @@ export function formatRegistration(
   opens: string | undefined,
   deadline: string | undefined,
   todayIso: string,
+  deadlineTime?: string,
 ): string | null {
   if (opens && opens > todayIso) return `Registration opens ${fullDate(opens)}`;
-  if (deadline && deadline >= todayIso) return `Register by ${fullDate(deadline)}`;
+  if (deadline && deadline >= todayIso) return `Register by ${fullDate(deadline)}${deadlineTime ? `, ${formatCutoffTime(deadlineTime)}` : ""}`;
   if (opens) return `Registration opened ${fullDate(opens)}`;
   return null;
 }
