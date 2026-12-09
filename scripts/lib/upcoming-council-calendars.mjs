@@ -92,7 +92,7 @@ export function retainPublishedMeetings(previous, observed, cancellations, today
   };
 }
 
-function confirmedCalendar(rows, today, provider, sourceUrl) {
+export function confirmedCalendar(rows, today, provider, sourceUrl) {
   const upcoming = rows.filter(row => inCouncilWindow(row.date, today));
   const cancellations = upcoming.filter(row => row.cancelled && !row.closed)
     .map(({ date, scheduledTime }) => ({ date, scheduledTime }));
