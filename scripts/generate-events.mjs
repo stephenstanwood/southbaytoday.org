@@ -145,7 +145,7 @@ import { mergeLosGatosSummerConcerts } from "./lib/los-gatos-summer-concerts-202
 import { mergePaloAltoStateOfTheCity } from "./lib/palo-alto-state-of-the-city-2026.mjs";
 import { mergeCampbellOktoberfest } from "./lib/campbell-oktoberfest-2026.mjs";
 import { CAMPBELL_RECREATION_EVENTS } from "./lib/campbell-recreation-events.mjs";
-import { missingVerifiedDecemberEvents } from "./lib/verified-december-events-2026.mjs";
+import { isVerifiedDecemberOccurrence, missingVerifiedDecemberEvents } from "./lib/verified-december-events-2026.mjs";
 import { normalizeInboundEventPresentation } from "./lib/inbound-event-normalize.mjs";
 import { applyVerifiedMeetupEventOverride } from "./lib/meetup-event-overrides.mjs";
 import { rehomeScrapedEvent, resolveEventCity } from "./lib/event-city.mjs";
@@ -11380,7 +11380,8 @@ function fetchInboundEvents({ events: suppliedEvents, today = todayPT() } = {}) 
       const presentation = normalizeInboundEventPresentation(e);
       const sourceDate = presentation.date || e.startsAt.slice(0, 10);
       const ongoing = presentation.ongoing && presentation.endDate >= today;
-      const dateKey = ongoing && sourceDate < today ? today : sourceDate;
+      const eventStart = ongoing && presentation.startDate ? presentation.startDate : sourceDate;
+      const dateKey = ongoing && eventStart < today ? today : eventStart;
       if (dateKey < today) { skipPast++; continue; }
       // The extractor occasionally omits cityKey even for senders it normally
       // identifies correctly. Recover only from exact official sender addresses;
@@ -11490,7 +11491,7 @@ function fetchInboundEvents({ events: suppliedEvents, today = todayPT() } = {}) 
         title: e.title,
         date: dateKey,
         displayDate: displayDate(startDate),
-        ...(ongoing ? { ongoing: true, startDate: sourceDate, endDate: presentation.endDate } : {}),
+        ...(ongoing ? { ongoing: true, startDate: eventStart, endDate: presentation.endDate } : {}),
         time,
         endTime,
         venue: venueName,
@@ -11592,6 +11593,8 @@ export function capUpcomingEventSources(events, today = todayPT()) {
     const count = (sourceCounts.get(source) ?? 0) + 1;
     sourceCounts.set(source, count);
     if (count <= (caps[source] ?? 200)) return true;
+    // Keep explicitly verified occurrences when a busy source reaches its cap.
+    if (event.date >= today && isVerifiedDecemberOccurrence(event)) return true;
     // Stanford's ongoing exhibits ordinarily sort with today's listings.
     // Keep a verified next visiting date when a closure moves it past the cap.
     return source === "Stanford Events" && isVerifiedExhibitReopening(event, today);

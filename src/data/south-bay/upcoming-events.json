@@ -1,6 +1,6 @@
 {
   "generatedAt": "2026-12-09T06:16:13.631Z",
-  "eventCount": 1633,
+  "eventCount": 1634,
   "sources": [
     "Stanford Events",
     "SJSU Events",
@@ -3653,7 +3653,7 @@
       "city": "san-jose",
       "category": "sports",
       "cost": "paid",
-      "description": "Sharks x Love Island tote bag giveaway. Kick off your Sharks game day at Breakaway Bay Party Zone, the ultimate pregame gathering spot. Get your crew together before puck drop and enjoy great food, entertainment, games and more before heading into the Tank to cheer on Team Teal. Whether you're celebrating a special occasion, hosting a company outing or just looking to make your Sharks night even more memorable, Breakaway Bay is where game day gets started. Breakaway Bay admission includes access to the party zone, one meal from a rotating food truck per admission purchased, and one alcoholic beverage. A cash bar is available afterward. Themed entertainment runs for two and a half hours before puck drop. Special guests appear from 5 to 6:30. There are also photo spots and yard games. All attendees receive a giveaway tote. Breakaway Bay is outside SAP Center. You'll need a separate Ticketmaster-issued ticket to attend the game inside. Questions? Please email Group Sales at GroupSales@SJSharks.com!",
+      "description": "The San Jose Sharks host the Washington Capitals at SAP Center on Sharks x Love Island night. The team lists a themed tote bag giveaway.",
       "url": "https://www.sapcenter.com/events/detail/sharks-vs-kings-34",
       "source": "SAP Center",
       "kidFriendly": false,
@@ -3665,9 +3665,10 @@
         "checkedAt": "2026-12-09T06:08:37.208Z"
       },
       "audienceAge": "all",
-      "blurb": "Head to Breakaway Bay Party Zone before the Sharks game, which features a Sharks x Love Island tote bag giveaway.",
+      "blurb": "Watch the San Jose Sharks play the Washington Capitals on Sharks x Love Island night.",
       "photoRef": "places/ChIJq56TmaDMj4ARJJCpWy9v-i0/photos/AV-0GLdiX-h1OOT1tzF2zPo4cj_GX319mZKWz3PytVPEcuOGmzcmfZTb-6MfHg_8VRhSlMWfd_SBQVveDvbVqgw_I82vO28zy59QaEO5lmkTArMoxPqlk8WYcrt9GwCdEQxp6cWCH2y-Mq8JUsE5i39pTI9vcRBbJAm5E5ZO3LlEI7Ntpw2RF6zwRygLjZU1OufkiKJfSFz_xrCFychqAEXTZZufBNHf8rZIgojhb4YMMF1YA3RWsEVvq1NfuX50BKSmrInlLk21ecyGcw8C63JAyGQSpn6OqdN_UqirU8UeM3ZZ8kbBKifagfzX26EbvG4e_XJ0kUtMLwXqE5Mh23UfjPouTqD8c4cKBL_PFON6PYO-Ow-ZLZKGQyB0yte6bgsAQDXsWTVz_TA8JowMQi0HkLYkEiLr0z4",
-      "firstSeenAt": "2026-12-09T06:16:13.601Z"
+      "firstSeenAt": "2026-12-09T06:16:13.601Z",
+      "attendanceNote": "Breakaway Bay is a separately ticketed hospitality area outside SAP Center. A game ticket is required to enter the arena."
     },
     {
       "id": "2630d6d8180e",
@@ -10238,6 +10239,41 @@
       "blurb": "Kids can drop in at Alviso Library to hear a story or practice reading aloud with a volunteer, one-on-one or in a small group.",
       "image": "https://images.unsplash.com/photo-1671202201112-a98948cc879d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
       "firstSeenAt": "2026-12-09T02:07:26.348Z"
+    },
+    {
+      "id": "sjpl-6a3f10c0f56bd86e00b95e70",
+      "title": "Language and Culture Swap",
+      "date": "2026-12-12",
+      "displayDate": "Sat, Dec 12",
+      "time": "4:30 PM",
+      "endTime": "5:30 PM",
+      "venue": "Alum Rock Library",
+      "address": "3090 Alum Rock Ave San Jose",
+      "city": "san-jose",
+      "registration": "none",
+      "registrationClosesBy": null,
+      "category": "education",
+      "cost": "free",
+      "description": "¿Hablas español y quieres aprender inglés? Speak English and want to learn Spanish? Build community with people from different linguistic and cultural backgrounds. Everyone has something to contribute! Construye comunidad con personas de diferentes antecedentes lingüísticos y culturales. ¡Todos tienen algo que aportar! Participants who are proficient in English or Spanish and know little of the other language will share their languages and cultures. Both groups will learn from each other. Las personas que dominan el inglés o el español y saben poco del otro idioma compartirán sus idiomas y culturas. Cada grupo aprenderá del otro. Free. Registration requested but not required.",
+      "sourceAudiences": [
+        "Adults, ages 18+",
+        "Seniors, ages 65+",
+        "Teens, ages 12-18"
+      ],
+      "url": "https://sjpl.bibliocommons.com/events/6a3f10c0f56bd86e00b95e70",
+      "source": "San Jose Public Library",
+      "kidFriendly": false,
+      "audienceAge": "all",
+      "blurb": "Practice English or Spanish and learn about your neighbors' cultures at Alum Rock Library.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/event-images/language-and-culture-swap-alum-rock-library-san-jose-1795386344091-280.webp",
+      "firstSeenAt": "2026-12-09T02:07:26.348Z",
+      "attendanceNote": "Registration is optional.",
+      "occurrenceEvidence": {
+        "kind": "first-party-occurrence-page",
+        "sourceUrl": "https://sjpl.bibliocommons.com/events/6a3f10c0f56bd86e00b95e70",
+        "date": "2026-12-12",
+        "time": "4:30 PM"
+      }
     },
     {
       "id": "sccl-6a68e7d14523092f00332633",
@@ -27946,7 +27982,7 @@
       "time": "6:00 PM",
       "endTime": null,
       "venue": "Circle of Palms Plaza",
-      "address": "Circle of Palms Plaza, Downtown San Jose",
+      "address": "127 S Market St, San Jose, CA 95113",
       "city": "san-jose",
       "category": "community",
       "cost": null,
@@ -27957,7 +27993,10 @@
       "audienceAge": "all",
       "blurb": "Watch a light and sound show with snow flurries every 30 minutes. Take photos by the glowing sphere tree and enjoy Snowman Hot Chocolate.",
       "image": "https://ik.imagekit.io/vibemap/original_images_image_UNStfJYTq.jpeg?updatedAt=1795553578114",
-      "firstSeenAt": "2026-12-09T06:16:13.601Z"
+      "firstSeenAt": "2026-12-09T06:16:13.601Z",
+      "ongoing": true,
+      "startDate": "2026-11-27",
+      "endDate": "2027-01-03"
     },
     {
       "id": "envvolunteers-73bddf6d9b8f2ea2",

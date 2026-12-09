@@ -405,6 +405,32 @@ const CORRECTIONS = [
     appendAttendanceNote: SHARKS_BREAKAWAY_TICKET_NOTE,
   },
   {
+    date: "2027-01-08",
+    url: "https://www.sapcenter.com/events/detail/sharks-vs-kings-34",
+    facts: {
+      description: "The San Jose Sharks host the Washington Capitals at SAP Center on Sharks x Love Island night. The team lists a themed tote bag giveaway.",
+      blurb: "Watch the San Jose Sharks play the Washington Capitals on Sharks x Love Island night.",
+    },
+    appendAttendanceNote: SHARKS_BREAKAWAY_TICKET_NOTE,
+  },
+  // Visit San Jose confirms the nightly run. Newsletter intake captured only December 9.
+  // https://www.sanjose.org/events/snowfall-circle
+  {
+    dateFrom: "2026-11-27",
+    dateThrough: "2027-01-03",
+    url: "https://sjdowntown.com/event-details/?slug=snowfall-on-the-circle",
+    title: /^Snowfall on the Circle$/,
+    facts: {
+      ongoing: true,
+      startDate: "2026-11-27",
+      endDate: "2027-01-03",
+      time: "6:00 PM",
+      endTime: null,
+      venue: "Circle of Palms Plaza",
+      address: "127 S Market St, San Jose, CA 95113",
+    },
+  },
+  {
     date: "2026-12-12",
     matches: (event) => event.source === "City Newsletter" && event.city === "sunnyvale"
       && (!event.url || event.url === SUNNYVALE_EASYTECH_BULLETIN)

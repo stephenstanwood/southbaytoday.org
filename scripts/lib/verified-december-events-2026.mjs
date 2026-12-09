@@ -86,6 +86,11 @@ const verifiedOccurrences = [
   },
 ];
 
+export function isVerifiedDecemberOccurrence(event) {
+  return verifiedOccurrences.some(verified => event.id === verified.id
+    && event.source === verified.source && event.date === verified.date && event.time === verified.time);
+}
+
 export function missingVerifiedDecemberEvents(events, today) {
   return verifiedOccurrences
     .filter(verified => verified.date >= today && !events.some(event => (

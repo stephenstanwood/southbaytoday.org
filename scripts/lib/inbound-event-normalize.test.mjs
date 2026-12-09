@@ -6,6 +6,24 @@ import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFact
 import { VIRTUAL_TITLE_SIGNALS } from "../social/lib/content-rules.mjs";
 import { classifyAudienceAge } from "../../src/lib/south-bay/audienceAge.mjs";
 
+test("Snowfall on the Circle stays listed throughout its verified nightly run", () => {
+  const newsletter = {
+    id: "snowfall-on-the-circle", cityKey: "san-jose", title: "Snowfall on the Circle",
+    startsAt: "2026-12-09T18:00:00-08:00", location: "Circle of Palms Plaza, Downtown San Jose",
+    sourceUrl: "https://sjdowntown.com/event-details/?slug=snowfall-on-the-circle",
+  };
+  const [initial] = fetchInboundEvents({ today: "2026-12-08", events: [newsletter] });
+  const [later] = fetchInboundEvents({ today: "2027-01-03", events: [newsletter] });
+  assert.equal(initial.id, later.id);
+  assert.equal(initial.date, "2026-12-08");
+  assert.equal(later.date, "2027-01-03");
+  assert.equal(later.ongoing, true);
+  assert.equal(later.startDate, "2026-11-27");
+  assert.equal(later.endDate, "2027-01-03");
+  assert.equal(later.time, "6:00 PM");
+  assert.deepEqual(fetchInboundEvents({ today: "2027-01-04", events: [newsletter] }), []);
+});
+
 test("Mountain View's senior newsletter listings keep the verified rooms and adult audience", () => {
   const seniorEvents = [
     ["Cocoa with a Cop (Ages 55+)", "2026-12-03", "09:30", "Lobby", "3862898"],

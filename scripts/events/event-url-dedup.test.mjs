@@ -6,6 +6,7 @@ import { deduplicateEventSlots, deduplicateEventTitles, deduplicateEventUrls } f
 import { capUpcomingEventSources, cleanTitle, deduplicateSameDaySports, fetchPlaywrightEvents, isEventTimeBackfillCandidate, stripRedundantVenueSuffix } from "../generate-events.mjs";
 import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFacts.mjs";
 import { resolveRetired } from "../../src/lib/south-bay/eventSlugLedger.mjs";
+import { missingVerifiedDecemberEvents } from "../lib/verified-december-events-2026.mjs";
 
 const fixture = JSON.parse(readFileSync(new URL("../lib/fixtures/booksinc-calendar-2026-11-17.json", import.meta.url)));
 const books = () => parseBooksIncEvents([JSON.stringify(fixture.events)], { today: "2026-11-03" });
@@ -152,6 +153,16 @@ test("reposted newsletters leave room for a later occurrence under the source ca
   assert.deepEqual(capUpcomingEventSources([...earlier, copy, later, outsideCap]), [
     ...earlier.slice(1), copy, later,
   ]);
+});
+
+test("the verified Alum Rock conversation swap survives a full library calendar", () => {
+  const today = "2026-12-08";
+  const swap = missingVerifiedDecemberEvents([], today).find(event => event.title === "Language and Culture Swap");
+  const earlier = Array.from({ length: 200 }, (_, i) => ({
+    id: "earlier-library-event-" + i, source: swap.source, date: today,
+  }));
+  const differentOccurrence = { ...swap, date: "2026-12-19" };
+  assert.deepEqual(capUpcomingEventSources([...earlier, swap, differentOccurrence], today), [...earlier, swap]);
 });
 
 test("verified Montalvo listings and a canonical recital URL keep both May recitals in the calendar", () => {
