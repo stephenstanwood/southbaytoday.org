@@ -50017,6 +50017,18 @@
     "https://sjdowntown.com/event-details/?slug=snowfall-on-the-circle": {
       "image": "https://ik.imagekit.io/vibemap/original_images_image_UNStfJYTq.jpeg?updatedAt=1795553578114",
       "fetchedAt": "2026-12-09T06:16:13.518Z"
+    },
+    "https://events.sjsu.edu/event/stack-infrastructure-hiring-event": {
+      "image": null,
+      "rejected": "https://localist-images.azureedge.net/platform/logo/scaled/31149777678971/605f28de17e0ea10468f7bc6a7460f27f87f0c2b.png",
+      "rejectReason": "filename pattern",
+      "fetchedAt": "2026-12-09T10:24:15.635Z"
+    },
+    "https://events.sjsu.edu/event/mens-basketball-san-jose-state-vs-nevada-7249": {
+      "image": null,
+      "rejected": "https://localist-images.azureedge.net/platform/logo/scaled/31149777678971/605f28de17e0ea10468f7bc6a7460f27f87f0c2b.png",
+      "rejectReason": "filename pattern",
+      "fetchedAt": "2026-12-09T10:24:15.991Z"
     }
   },
   "byFingerprint": {
@@ -54129,7 +54141,12 @@
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/event-images/english-language-learner-ell-conversation-club-hillview-online-san-jose-1796782046047-280.webp",
       "tier": "recraft",
       "generatedAt": "2026-12-09T02:07:26.274Z"
+    },
+    "stack-infrastructure-hiring-event|tbd|san-jose": {
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/event-images/stack-infrastructure-hiring-event-tbd-san-jose-1796811859929-280.webp",
+      "tier": "recraft",
+      "generatedAt": "2026-12-09T10:24:20.597Z"
     }
   },
-  "generatedAt": "2026-12-09T06:16:13.545Z"
+  "generatedAt": "2026-12-09T10:24:20.599Z"
 }
