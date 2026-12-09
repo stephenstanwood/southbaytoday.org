@@ -4175,6 +4175,10 @@ const EDITS = {
     blurb: [
       ["cast members from Whose Line Is It Anyway improvise scenes built", "cast members from \"Whose Line Is It Anyway?\" improvise scenes built"],
       [/\bGg Orchestra\b/g, "GG Orchestra"],
+      [
+        "Watch the Academy of Classical Ballet bring a winter-themed production to life on the Heritage Theatre stage.",
+        "Watch the Academy of Classical Ballet perform A Winter Wonderland at the Heritage Theatre.",
+      ],
     ],
   },
   "Midpen Open Space": {
@@ -6475,6 +6479,14 @@ const EDITS = {
       [
         /^Meet representatives from Stack Infrastructure, a digital infrastructure company, at a hiring event for people looking at job openings\.$/g,
         "Meet representatives from Stack Infrastructure, a digital infrastructure company, and learn about job openings.",
+      ],
+      [
+        "Meet recruiters from a digital infrastructure company and learn about open roles supporting the data centers behind fast-growing tech businesses.",
+        "Meet Stack Infrastructure recruiters and learn about jobs supporting data centers for fast-growing tech companies.",
+      ],
+      [
+        "Hear the Takács Quartet perform Beethoven's String Quartet in B-flat major, opus 130, live in a chamber music concert.",
+        "Hear the Takács Quartet play Beethoven's String Quartet in B-flat major, opus 130.",
       ],
       [
         "Hear Christmas carols performed on strings in the Sobrato Auditorium at Hammer Theatre Center, in a Candlelight concert of mixed musical styles.",
