@@ -19,43 +19,45 @@ import { isEventPublishable, showtimeEvidenceMatchesUrl } from "./eventOccurrenc
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, registrationLabel, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
-test("Bascom's December 10 chess club makes advance registration optional", () => {
-  const event = {
-    date: "2026-12-10",
-    url: "https://sjpl.bibliocommons.com/v2/events/6a83721e4cb69d003e216ef6",
-    description: "Registration encouraged but not required.",
-    registration: "required",
-    registrationClosesBy: "2026-12-11T00:00:00.000Z",
-  };
-  const corrected = applyVerifiedEventFacts(event);
-  assert.equal(requiresAdvanceRegistration(corrected), false);
-  assert.equal(corrected.registrationClosesBy, null);
-  assert.equal(corrected.attendanceNote, "Registration is encouraged but not required.");
-  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
-  for (const changed of [
-    { ...event, registration: "full" },
-    { ...event, registration: "closed" },
-    { ...event, description: "Registration is required." },
-    { ...event, date: "2026-12-17" },
-  ]) {
-    assert.deepEqual(applyVerifiedEventFacts(changed), changed);
-  }
-});
+test("dated San José library listings preserve the conflict between the signup panel and the description", () => {
+  const cases = [
+    {
+      date: "2026-12-10",
+      url: "https://sjpl.bibliocommons.com/v2/events/6a83721e4cb69d003e216ef6",
+      venue: "Bascom Library",
+      description: "Learn to play chess. Registration encouraged but not required.",
+      registrationClosesBy: "2026-12-11T00:00:00.000Z",
+      correctedDescription: "Learn to play chess.",
+    },
+    {
+      date: "2026-12-12",
+      url: "https://sjpl.bibliocommons.com/events/6a3f10c0f56bd86e00b95e70",
+      venue: "Alum Rock Library",
+      description: "Free. Registration requested but not required.",
+      registrationClosesBy: "2026-12-13T00:30:00.000Z",
+      correctedDescription: "Free.",
+    },
+  ];
 
-test("Alum Rock's December 12 language swap accepts optional signup", () => {
-  const event = {
-    date: "2026-12-12",
-    url: "https://sjpl.bibliocommons.com/events/6a3f10c0f56bd86e00b95e70",
-    description: "Free. Registration requested but not required.",
-    registration: "required",
-    registrationClosesBy: "2026-12-13T00:30:00.000Z",
-  };
-  const corrected = applyVerifiedEventFacts(event);
-  assert.equal(requiresAdvanceRegistration(corrected), false);
-  assert.equal(corrected.registrationClosesBy, null);
-  assert.equal(corrected.attendanceNote, "Registration is optional.");
-  const updated = { ...event, description: "Registration is now required." };
-  assert.deepEqual(applyVerifiedEventFacts(updated), updated);
+  for (const { correctedDescription, ...listing } of cases) {
+    const event = { ...listing, registration: "required" };
+    const corrected = applyVerifiedEventFacts(event);
+    assert.equal(requiresAdvanceRegistration(corrected), false);
+    assert.equal(requiresAttendanceConfirmation(corrected), true);
+    assert.equal(corrected.registrationClosesBy, null);
+    assert.equal(corrected.description, correctedDescription);
+    assert.equal(corrected.attendanceNote, "The signup panel says registration is required. The event description says it is optional. Confirm registration with " + listing.venue + ".");
+    assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+    for (const changed of [
+      { ...event, registration: "full" },
+      { ...event, registration: "closed" },
+      { ...event, registration: "none" },
+      { ...event, description: "Registration is now required." },
+      { ...event, date: "2026-12-17" },
+    ]) {
+      assert.deepEqual(applyVerifiedEventFacts(changed), changed);
+    }
+  }
 });
 
 test("Cupertino's May 1 FootGolf tournament publishes the player signup terms", () => {

@@ -373,7 +373,9 @@ test("verified December events fill calendar omissions while current records and
   assert.equal(heritage.endTime, "6:00 PM");
   assert.equal(swap.occurrenceEvidence.sourceUrl, swap.url);
   assert.equal(swap.time, "4:30 PM");
-  assert.equal(swap.attendanceNote, "Registration is optional.");
+  assert.equal(swap.attendanceStatus, "needs-confirmation");
+  assert.match(swap.attendanceNote, /signup panel says registration is required/);
+  assert.match(swap.attendanceNote, /event description says it is optional/);
   const liveHeritage = { ...heritage, id: "new-source-id", time: "3:00 PM" };
   assert.deepEqual(missingVerifiedDecemberEvents([liveHeritage], "2026-12-06"), [polar, swap]);
   assert.deepEqual(missingVerifiedDecemberEvents([swap], "2026-12-07"), [heritage]);

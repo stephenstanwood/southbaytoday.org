@@ -1583,6 +1583,10 @@ const EDITS = {
         "The club is open to children up to age 12 and their families. It meets in the children's area. Registration is encouraged but not required.",
       ],
       [
+        "For ages up to 12 and families. Located in the children's area.",
+        "The club is open to children up to age 12 and their families. It meets in the children's area.",
+      ],
+      [
         "This is a self-directed program in which all supplies and instructions are made available. A staff member or volunteer will be available for assistance.",
         "Supplies and instructions are provided for this self-directed program. A staff member or volunteer can help if needed.",
       ],
@@ -2401,6 +2405,10 @@ const EDITS = {
       [
         "Cada grupo aprenderá del otro. Free. Registration requested but not required.",
         "Cada grupo aprenderá del otro. The program is free. The library encourages registration, which is optional.",
+      ],
+      [
+        "Cada grupo aprenderá del otro. Free.",
+        "Cada grupo aprenderá del otro. The program is free.",
       ],
       ["interaction with Kristina who has been trained", "interaction with Kristina, who has been trained"],
       ["an exhilarating volunteer- led Bollywood dance session!", "an exhilarating volunteer-led Bollywood dance session!"],

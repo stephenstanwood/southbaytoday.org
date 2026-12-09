@@ -3066,9 +3066,6 @@ const CORRECTIONS = [
     ["2026-12-01", "6a83713669166f088b92df7d", "Registration is recommended. Walk-ins are welcome."],
     // https://sjpl.bibliocommons.com/v2/events/6a83721e4cb69d003e216ef5
     ["2026-12-03", "6a83721e4cb69d003e216ef5", "Registration is encouraged. Walk-ins are welcome."],
-    // https://sjpl.bibliocommons.com/v2/events/6a83721e4cb69d003e216ef6
-    ["2026-12-10", "6a83721e4cb69d003e216ef6", "Registration is encouraged but not required."],
-    ["2026-12-12", "6a3f10c0f56bd86e00b95e70", "Registration is optional."],
   ].map(([date, id, attendanceNote]) => ({
     date,
     matches: event => event.registration === REGISTRATION_REQUIRED
@@ -3104,16 +3101,18 @@ const CORRECTIONS = [
   // These dated SJPL pages give conflicting signup instructions. The program
   // copy calls registration optional, while the signup panel labels it required.
   ...[
-    ["6a3f10cc4407827f8aa7ada2", "Alum Rock Library"],
-    ["6a88a8afb2047800299484a3", "Alum Rock Library"],
-    ["6ac6a0e7fee2d21deb21c21a", "Bascom Library"],
-  ].map(([id, venue]) => ({
-    date: "2026-11-22",
+    ["2026-11-22", "6a3f10cc4407827f8aa7ada2", "Alum Rock Library"],
+    ["2026-11-22", "6a88a8afb2047800299484a3", "Alum Rock Library"],
+    ["2026-11-22", "6ac6a0e7fee2d21deb21c21a", "Bascom Library"],
+    ["2026-12-10", "6a83721e4cb69d003e216ef6", "Bascom Library"],
+    ["2026-12-12", "6a3f10c0f56bd86e00b95e70", "Alum Rock Library"],
+  ].map(([date, id, venue]) => ({
+    date,
     matches: event => event.registration === REGISTRATION_REQUIRED
       && ["events", "v2/events"].some(path => event.url?.replace(/\/$/, "") === `https://sjpl.bibliocommons.com/${path}/${id}`)
-      && /\bregistration (?:is )?(?:requested|recommended),? but not required\b/i.test(event.description || ""),
+      && /\bregistration (?:is )?(?:requested|recommended|encouraged),? but not required\b/i.test(event.description || ""),
     facts: { registration: REGISTRATION_NONE, registrationClosesBy: null, attendanceStatus: "needs-confirmation" },
-    copyReplacements: [[/\s*\bRegistration (?:is )?(?:requested|recommended),? but not required\./gi, ""]],
+    copyReplacements: [[/\s*\bRegistration (?:is )?(?:requested|recommended|encouraged),? but not required\./gi, ""]],
     appendAttendanceNote: `The signup panel says registration is required. The event description says it is optional. Confirm registration with ${venue}.`,
   })),
   // https://sjpl.bibliocommons.com/v2/events/6a6265aae9de6536001dc48f
