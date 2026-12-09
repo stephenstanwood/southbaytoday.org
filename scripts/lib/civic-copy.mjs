@@ -6,7 +6,16 @@ const FULL_DATE_IN_PROSE = /\b((?:January|February|March|April|May|June|July|Aug
 // "1,360 square feet" and "1 square foot per resident" must stay unchanged.
 const SQUARE_FOOT_MODIFIER = /\b(\d[\d,]*(?:\.\d+)?) square foot (?=(?:apartment|building|duplex|facility|home|house|office|warehouse)\b)/g;
 
-function correctCampbellTechParkCopy(text, cityId) {
+function correctCivicSourceCopy(text, cityId) {
+  // Mountain View's December 8 agenda item 205738 gives the wrong start year.
+  // https://destinationhomesv.org/documents/2026/10/2026-2030-community-plan-to-end-homelessness.pdf/
+  if (cityId === "mountain-view") {
+    return text.replace(
+      /\b(presentation on )(?:the )?2025[-–]2030 (?=Community Plan to End Homelessness\b)/gi,
+      "$1the 2026–2030 ",
+    ).replace(/\b2025[-–]2030 (?=Community Plan to End Homelessness\b)/gi, "2026–2030 ");
+  }
+
   // Campbell Tech Park MMRP (September 22, 2026), MM TRANS-1, printed p. 6:
   // https://files.ceqanet.lci.ca.gov/310279-4/attachment/tOj7zYwWQUM8M0_NzkE-L6HSWqPEnD63mOmfrMIjFv19ogX-e1K6jaRB7AfALPtLxr5CrqKieBeqQzWj0
   // It names Parkway / East McGlincy Lane and also requires ramps, driveway
@@ -23,7 +32,7 @@ function correctCampbellTechParkCopy(text, cityId) {
 // for headlines without applying prose-only date commas to a heading.
 export function polishCivicModifiers(text, { cityId } = {}) {
   return typeof text === "string"
-    ? correctCampbellTechParkCopy(text, cityId).replace(/\bbelow market rate (?=in-lieu fees?\b|ownership housing requirement\b)/g, "below-market-rate ")
+    ? correctCivicSourceCopy(text, cityId).replace(/\bbelow market rate (?=in-lieu fees?\b|ownership housing requirement\b)/g, "below-market-rate ")
       .replace(/\bsquare footage-based fee\b/g, "square-footage-based fee")
       .replace(/\bCity Council sponsored special event\b/g, "City Council-sponsored special event")
       .replace(/\bHistoric-listed home\b/g, "Home listed as historic")

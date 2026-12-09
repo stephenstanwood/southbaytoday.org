@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { writeFileAtomic } from "./io.mjs";
+import { polishCivicModifiers } from "./civic-copy.mjs";
 import {
   REGISTRATION_CLOSED,
   REGISTRATION_FULL,
@@ -106,11 +107,9 @@ export function briefingMeetingContext(meeting, agendaLines) {
 }
 
 export function briefingAgendaTitle(meeting, item) {
-  // Mountain View's December 8 agenda item 205738 gives the wrong start year.
-  // https://destinationhomesv.org/documents/2026/10/2026-2030-community-plan-to-end-homelessness.pdf/
   if (meeting?.date === "2026-12-08" && meeting.url?.startsWith("https://mountainview.legistar.com/")
       && item.title === "County Presentation on 2025-2030 Community Plan to End Homelessness") {
-    return "County Presentation on the 2026–2030 Community Plan to End Homelessness";
+    return polishCivicModifiers(item.title, { cityId: "mountain-view" });
   }
   // Los Altos's text feed drops the second line of this agenda heading.
   // https://losaltosca.portal.civicclerk.com/event/3219/files, item 2.

@@ -554,10 +554,11 @@ test("the regular digest generator recovers the December 8 Mountain View agenda 
     results: [{ body_name: "City Council", date: "2026-11-17", time: "5:00 PM", status: "Final" }],
   };
   const summary = "The Mountain View City Council's December 8, 2026, agenda covers a wide range of city business, " +
-    "including a county presentation on homelessness, several zoning, water, and parks rules up for final approval, " +
+    "including the 2025–2030 Community Plan to End Homelessness, several zoning, water, and parks rules up for final approval, " +
     "and a proposed increase to the hotel tax. Items also include certifying the November 3 election results, " +
     "city pay updates, and agreements for trails, streets, and the Shoreline golf course.";
   const keyTopics = [
+    "County presentation on 2025-2030 Community Plan to End Homelessness, plus an update and action plan under the Community for All item",
     "Proposed ordinance to raise the city's Transient Occupancy (hotel) Tax rate to 15%, alongside park fee studies, a park project list, and park fees",
   ];
   const { digests, prompts, log } = run({
@@ -568,8 +569,10 @@ test("the regular digest generator recovers the December 8 Mountain View agenda 
   assert.equal(card.body, "City Council");
   assert.equal(card.sourceUrl, mountainViewDec8Agenda.sourceUrl);
   assert.equal(card.agendaArchiveUrl, mountainViewDec8Agenda.archiveUrl);
-  assert.equal(card.summary, summary.replace("Items also include certifying", "Other items include certification of"));
+  assert.equal(card.summary, summary.replace("Items also include certifying", "Other items include certification of")
+    .replace("2025–2030", "2026–2030"));
   assert.deepEqual(card.keyTopics, [
+    "County presentation on the 2026–2030 Community Plan to End Homelessness, plus an update and action plan under the Community for All item",
     "A proposed ordinance would raise the city's hotel tax (Transient Occupancy Tax) to 15%. A separate agenda item covers park fee studies, a park project list, and park fees.",
   ]);
   assert.equal(card.carriedForward, undefined);
