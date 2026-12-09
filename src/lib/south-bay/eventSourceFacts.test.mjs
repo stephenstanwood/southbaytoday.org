@@ -5045,6 +5045,8 @@ test("December Rose Garden tech help allows walk-ins when slots are available", 
   ];
   for (const [date, title, path] of [
     ["2026-12-03", "1 on 1 Tech Assistance / Asistencia tecnológica", "events/6920f0bad6833e76917eb5ec"],
+    ["2026-12-10", "1 on 1 Tech Assistance / Asistencia tecnológica", "v2/events/6920f0bad6833e76917eb5ed"],
+    ["2026-12-10", "1-on-1 Tech Assistance / Asistencia tecnológica", "events/6920f0bad6833e76917eb5ed"],
     ["2026-12-12", "1 on 1 Tech Assistance (In-Person)", "v2/events/6920f111c313c23700e355ad"],
     ["2026-12-12", "1-on-1 Tech Assistance (In-Person)", "events/6920f111c313c23700e355ad"],
   ]) {

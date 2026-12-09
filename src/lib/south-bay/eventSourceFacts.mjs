@@ -4739,9 +4739,13 @@ const CORRECTIONS = [
         "Sessions last 30 minutes, and appointments are strongly recommended. Drop-ins are welcome on a first-come, first-served basis when slots are available.",
       ]],
     ],
-    // The December listing keeps the same conditional walk-in policy.
+    // These December listings keep the same conditional walk-in policy.
     // https://sjpl.bibliocommons.com/v2/events/6920f0bad6833e76917eb5ec
     ["2026-12-03", "6920f0bad6833e76917eb5ec", "1 on 1 Tech Assistance / Asistencia tecnológica", "Rose Garden Library",
+      /\bappointments are (?:highly|strongly) encouraged\b/i,
+      /\bdrop-ins (?:can be taken\b[^.!?]*\bif times|are welcome\b[^.!?]*\bwhen slots) are available\b/i],
+    // https://sjpl.bibliocommons.com/v2/events/6920f0bad6833e76917eb5ed
+    ["2026-12-10", "6920f0bad6833e76917eb5ed", "1 on 1 Tech Assistance / Asistencia tecnológica", "Rose Garden Library",
       /\bappointments are (?:highly|strongly) encouraged\b/i,
       /\bdrop-ins (?:can be taken\b[^.!?]*\bif times|are welcome\b[^.!?]*\bwhen slots) are available\b/i],
     // https://sjpl.bibliocommons.com/v2/events/6920f111c313c23700e355ad
