@@ -348,7 +348,7 @@ function CampCard({
   const latest = row.season === index.latestSeason;
   const price = formatPriceRange(row.price);
   const upcoming = !!row.sessions?.some(([, end]) => end >= todayIso);
-  const registration = latest || upcoming ? formatRegistration(row.opens, row.deadline, todayIso) : null;
+  const registration = latest || upcoming ? formatRegistration(row.opens, row.deadline, todayIso, row.deadlineTime) : null;
   const topic = artTopic(row.name, row.topics);
   const dates = row.sessions?.length ? formatSessions(row.sessions, row.season) : row.dateSummary;
 

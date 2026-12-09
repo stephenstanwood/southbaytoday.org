@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { buildSnapshot, canonicalCity, displayName, rateLabel, siteKey, summerWeeks, weekLabel } from "./camp-finder.mjs";
-import { artTopic, formatAges, formatPriceRange, matchesAge, sessionLength } from "../../src/lib/south-bay/campFormat.ts";
+import { artTopic, formatAges, formatCutoffTime, formatRegistration, formatPriceRange, matchesAge, sessionLength } from "../../src/lib/south-bay/campFormat.ts";
 
 const checked = "2026-11-23";
 const src = (url) => ({ url, checked });
@@ -345,4 +345,26 @@ test("match typical ages in grades and honor specific topics in artwork", () => 
   assert.equal(artTopic("Ancestral Survival Skills: The Art of the Scout", ["nature", "adventure"]), "nature");
   assert.equal(artTopic("Emergency Vet", ["stem"]), "stem");
   assert.equal(artTopic("Advanced Sailing", ["sports"]), "swim");
+});
+
+test("a sourced cutoff time rides with its deadline; date-only deadlines are unchanged", () => {
+  const timed = record({ id: "timed-sunnyvale-ca", registration: { deadline: "2026-12-11", deadlineTime: "20:59" } });
+  const plain = record({ id: "plain-sunnyvale-ca", registration: { deadline: "2026-12-11" } });
+  const stray = record({ id: "stray-sunnyvale-ca", registration: { opens: "2026-12-01", deadlineTime: "20:59" } });
+  const { snapshot, index } = buildSnapshot([timed, plain, stray].map((r) => JSON.stringify(r)), {
+    dataCommit: "abc123", region: "santa-clara-county-ca", regionName: "Santa Clara County",
+  });
+  const byId = (rows) => Object.fromEntries(rows.map((r) => [r.id, r]));
+  const programs = byId(snapshot.programs);
+  assert.deepEqual(programs["timed-sunnyvale-ca"].registration, { deadline: "2026-12-11", deadlineTime: "20:59" });
+  assert.deepEqual(programs["plain-sunnyvale-ca"].registration, { deadline: "2026-12-11" });
+  assert.deepEqual(programs["stray-sunnyvale-ca"].registration, { opens: "2026-12-01" });
+  const rows = byId(index.programs);
+  assert.equal(rows["timed-sunnyvale-ca"].deadlineTime, "20:59");
+  assert.equal("deadlineTime" in rows["plain-sunnyvale-ca"], false);
+  assert.equal(formatCutoffTime("20:59"), "8:59 p.m. PT");
+  assert.equal(formatCutoffTime("09:00"), "9 a.m. PT");
+  assert.equal(formatCutoffTime("23:59"), "11:59 p.m. PT");
+  assert.equal(formatRegistration(undefined, "2026-12-11", "2026-12-09", "20:59"), "Register by Dec 11, 2026, 8:59 p.m. PT");
+  assert.equal(formatRegistration(undefined, "2026-12-11", "2026-12-09"), "Register by Dec 11, 2026");
 });
