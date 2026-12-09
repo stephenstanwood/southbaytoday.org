@@ -1,0 +1,30 @@
+{
+  "baseRevision": "5c974bd2e7a997e1bb953674cc4e9e1a555168b6",
+  "priorPhraseEdits": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Registration is required. Drop-ins are welcome if space is available.",
+      "after": "Advance registration is required to reserve a spot. Drop-ins are welcome if space is available."
+    }
+  ],
+  "cases": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6a3dafd3c52cdc3600eceb79",
+          "date": "2026-12-10",
+          "title": "Mahjong Club",
+          "venue": "Seven Trees Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a3dafd3c52cdc3600eceb79",
+          "registration": "full",
+          "attendanceNote": "Online registration is full. The library allows drop-ins if space is available."
+        }
+      ],
+      "refreshed": "Play Hong Kong-style Mahjong at the library! Seasoned players and beginners are welcome. Learn the basics or refresh your knowledge of the game. You'll learn how to start the game, what the tiles mean, and how to create sets. You'll also learn the rules, including how to play and win. Playing Mahjong improves cognitive function, helps reduce stress, and creates a sense of community. This program is suitable for adults and seniors. Free. Registration is required. Drop-ins are welcome if space is available.",
+      "reviewed": "Play Hong Kong-style Mahjong at the library! Seasoned players and beginners are welcome. Learn the basics or refresh your knowledge of the game. You'll learn how to start the game, what the tiles mean, and how to create sets. You'll also learn the rules, including how to play and win. Playing Mahjong improves cognitive function, helps reduce stress, and creates a sense of community. This program is suitable for adults and seniors. Free. Advance registration is required to reserve a spot. Drop-ins are welcome if space is available."
+    }
+  ]
+}

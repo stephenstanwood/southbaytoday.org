@@ -1567,8 +1567,8 @@ const EDITS = {
       ["This event is recommended for children 5 and older.", "This event is recommended for children ages 5 and older."],
       ["Hong Kong style Mahjong", "Hong Kong-style Mahjong"],
       [
-        "Registration required. Drop-ins welcome depending on space.",
-        "Registration is required. Drop-ins are welcome if space is available.",
+        /Registration (?:is )?required\. Drop-ins (?:are )?welcome (?:depending on space|if space is available)\./g,
+        "Advance registration is required to reserve a spot. Drop-ins are welcome if space is available.",
       ],
       [/(by the City of San Jos[eé]) no cost to them\b/g, "$1 at no cost to them"],
       ["we meet in-person", "we meet in person"],
