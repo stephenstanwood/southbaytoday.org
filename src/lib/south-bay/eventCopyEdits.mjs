@@ -4194,7 +4194,37 @@ const EDITS = {
     ],
   },
   "SAP Center": {
+    description: [
+      [
+        /^Sharks x Love Island Tote Bag Giveaway Start the Party Before Puck Drop /g,
+        "Sharks x Love Island tote bag giveaway. ",
+      ],
+      [
+        "Your Breakaway Bay Admission Includes: Access to the Breakaway Bay Party Zone Rotating Food Truck (one meal per admission purchased) + one alcoholic beverage (cash bar afterwards).",
+        "Breakaway Bay admission includes access to the party zone, one meal from a rotating food truck per admission purchased, and one alcoholic beverage. A cash bar is available afterward.",
+      ],
+      [
+        "Themed Entertainment for two and a half hours before puck drop.",
+        "Themed entertainment runs for two and a half hours before puck drop.",
+      ],
+      [
+        /Special Guest Appearances between (\d{1,2}(?::\d{2})?)\s*[-–]\s*(\d{1,2}:\d{2})\./g,
+        "Special guests appear from $1 to $2.",
+      ],
+      [
+        "Photo spots and yard games. Special giveaway tote for all attendees.",
+        "There are also photo spots and yard games. All attendees receive a giveaway tote.",
+      ],
+      [
+        /This is an external hospitality space Outside of SAP Center [-–] a (?:seperate|separate) Ticketmaster[- ]issued game ticket is needed to attend the game inside(?= Questions\?)/g,
+        "Breakaway Bay is outside SAP Center. You'll need a separate Ticketmaster-issued ticket to attend the game inside.",
+      ],
+    ],
     blurb: [
+      [
+        "Start at the Breakaway Bay Party Zone pregame gathering before puck drop, with a Sharks x Love Island tote bag giveaway tied to the game.",
+        "Head to Breakaway Bay Party Zone before the Sharks game, which features a Sharks x Love Island tote bag giveaway.",
+      ],
       ["Catch the Sharks face", "Watch the Sharks face"],
     ],
   },
@@ -5647,6 +5677,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Watch a light and sound show with snow flurries every 30 minutes, then pose by the glowing sphere tree with Snowman Hot Chocolate.",
+        "Watch a light and sound show with snow flurries every 30 minutes. Take photos by the glowing sphere tree and enjoy Snowman Hot Chocolate.",
+      ],
+      [
         "Watch the oath of office for the incoming mayor and two councilmembers, and hear recognition of the outgoing elected officials.",
         "See Santa Clara's incoming mayor and two councilmembers take the oath of office. The city will also recognize its outgoing elected officials.",
       ],
@@ -5953,6 +5987,10 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        /^A light and sound show with snow flurries every (\d+ minutes?) each night, starting at (\d{1,2}:\d{2}) pm, plus a glowing sphere tree for photos and Snowman Hot Chocolate\. Runs nightly through /gi,
+        "A light and sound show brings snow flurries every $1, starting at $2 PM each night. Take photos by the glowing sphere tree and enjoy Snowman Hot Chocolate. The show runs through ",
+      ],
       [
         "Oath of office for Mayor-elect Karen Hardy and Councilmembers-elect Kimberley Williams (District 2) and Eric Crutchlow (District 3), plus recognition of outgoing Mayor Lisa Gillmor and Councilmembers Raj Chahal and Karen Hardy.",
         "Mayor-elect Karen Hardy and Councilmembers-elect Kimberley Williams (District 2) and Eric Crutchlow (District 3) will take the oath of office. The city will also recognize outgoing Mayor Lisa Gillmor and Councilmembers Raj Chahal and Karen Hardy.",
