@@ -4178,9 +4178,9 @@ export const TECH_MILESTONES: TechMilestone[] = [
     foundedYear: 1982,
     month: 12,
     day: 2,
-    tagline: "Creative software giant headquartered in San José — Photoshop, Acrobat, and Premiere touch nearly every piece of digital content ever made.",
+    tagline: "San José-based maker of Photoshop, Acrobat, and Premiere.",
     anniversaryNote: "Adobe was founded December 2, 1982 by John Warnock and Charles Geschke after leaving Xerox PARC. Named after Adobe Creek in Los Altos, the company's PostScript language revolutionized desktop publishing and set the stage for the creative software industry.",
-    url: "https://en.wikipedia.org/wiki/Adobe_Inc.",
+    url: "https://knowledge.wharton.upenn.edu/article/adobe-co-founder-john-warnock-on-the-competitive-advantages-of-aesthetics-and-the-right-technology/",
   },
   {
     id: "netscape",

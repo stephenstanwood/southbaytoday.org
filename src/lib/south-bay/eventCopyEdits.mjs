@@ -2911,6 +2911,12 @@ const EDITS = {
         "to create your online volunteer account and attend a Joyce Ellington Teens Reach Orientation.",
         "to create your online volunteer account. New volunteers also need to attend a Joyce Ellington Teens Reach orientation.",
       ],
+      // Use the branch-specific signup labels on the current Teens Reach page.
+      // https://www.sjpl.org/teens/teensreach/
+      [
+        /\b(click(?:ing)?) "Sign Me Up" under (Almaden|Joyce Ellington|Rose Garden|Santa Teresa) Branch(?: Library)?\b/g,
+        '$1 "Sign up at $2"',
+      ],
       [
         "Rose Garden's Teens Reach group meets monthly on the second Tuesday with socializing and fun at 4:00 pm. " +
           "Our in-person meetup plans for this school year include: Teen Volunteer Opportunities; Election for Advisory Board; " +
