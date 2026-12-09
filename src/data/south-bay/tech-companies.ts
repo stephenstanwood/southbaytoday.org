@@ -4066,8 +4066,10 @@ export const TECH_MILESTONES: TechMilestone[] = [
     month: 12,
     day: 10,
     tagline: "Networking and cybersecurity giant headquartered in San José.",
-    anniversaryNote: "Cisco was founded by Stanford computer scientists in December 1984. Their multi-protocol router helped build the modern internet.",
-    url: "https://en.wikipedia.org/wiki/Cisco",
+    // Cisco dates its founding to December 10, 1984.
+    // https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2009/m12/cisco-celebrates-25-years-of-technology-innovation-and-corporate-social-responsibility.html
+    anniversaryNote: "Stanford staff members Len Bosack and Sandy Lerner founded Cisco in December 1984. Its first commercial router built on software Stanford research engineer Bill Yeager developed. Cisco later licensed the software from Stanford.",
+    url: "https://otl.stanford.edu/news/inside-invention-stanford-router-inspired-cisco",
   },
   {
     id: "amd",
@@ -4324,9 +4326,11 @@ export const TECH_MILESTONES: TechMilestone[] = [
     foundedYear: 1984,
     month: 1,
     day: 24,
-    tagline: "The original Macintosh — introduced January 24, 1984 at De Anza College in Cupertino, changing personal computing forever.",
-    anniversaryNote: "On January 24, 1984, Steve Jobs walked onto the stage at De Anza College in Cupertino, reached into a canvas bag, and pulled out the Macintosh. The computer introduced itself: 'Hello.' It was the first mass-market personal computer with a graphical user interface and mouse. No command lines. No manual. Just point and click. The 1984 Super Bowl ad had run two days earlier. In one afternoon in Cupertino, Jobs showed the world what personal computing could be — and every computer made since has been chasing that vision.",
-    url: "https://en.wikipedia.org/wiki/Macintosh_128K",
+    tagline: "Apple introduced the Macintosh on January 24, 1984, at De Anza College in Cupertino.",
+    // The original Macintosh manual was published by Apple in 1984.
+    // https://lastin.dti.supsi.ch/VET/sys/Apple/MAC-128K/Macintosh_Manual_1984.pdf#page=2
+    anniversaryNote: "Steve Jobs demonstrated the Macintosh at De Anza College on January 24, 1984. The computer shipped with a mouse, a graphical desktop, and an owner's manual that explained how to use them. Apple's Macintosh commercial had aired during the Super Bowl two days earlier.",
+    url: "https://www.computerhistory.org/tdih/january/24/",
     defunct: false,
   },
   {
@@ -4371,9 +4375,12 @@ export const TECH_MILESTONES: TechMilestone[] = [
     foundedYear: 2007,
     month: 11,
     day: 5,
-    tagline: "Google's Android OS — announced November 5, 2007 from Mountain View, now running on 3 billion devices worldwide.",
-    anniversaryNote: "On November 5, 2007, Google and the Open Handset Alliance announced Android — a free, open-source operating system for mobile phones. Andy Rubin had founded Android Inc. in Palo Alto in 2003, and Google acquired it in 2005 for about $50 million. Two years later, the announcement from Mountain View set off the smartphone revolution on the non-Apple side of the aisle. The first Android phone, the T-Mobile G1 (HTC Dream), shipped October 22, 2008. Today Android runs on more than 3 billion active devices — phones, tablets, TVs, cars, watches. The operating system that runs most of the world's technology was born at Google's Mountain View campus.",
-    url: "https://en.wikipedia.org/wiki/Android_(operating_system)",
+    tagline: "Google and the Open Handset Alliance announced the Android mobile platform on November 5, 2007.",
+    // T-Mobile's October release confirms the U.S. retail date.
+    // https://www.t-mobile.com/news/press/t-mobile-launches-the-highly-anticipatedt-mobile-g1
+    // https://www.t-mobile.com/news/press/t-mobile-unveils-the-t-mobile-g1-the-first-phone-powered-by
+    anniversaryNote: "Google and its Open Handset Alliance partners announced Android as an open-source platform for mobile phones in November 2007. The first Android phone was the HTC-built T-Mobile G1, which went on sale in the U.S. on October 22, 2008.",
+    url: "https://googlepress.blogspot.com/2007/11/industry-leaders-announce-open-platform.html",
     defunct: false,
   },
   {
@@ -4383,9 +4390,11 @@ export const TECH_MILESTONES: TechMilestone[] = [
     foundedYear: 2003,
     month: 7,
     day: 1,
-    tagline: "Tesla — incorporated July 1, 2003, with Palo Alto as its long-time engineering home and the company that forced the auto industry into the electric era.",
-    anniversaryNote: "Tesla Motors was incorporated July 1, 2003 by Martin Eberhard and Marc Tarpenning, two Silicon Valley engineers who believed electric cars didn't have to be slow or ugly. Elon Musk led the Series A round in 2004 and became chairman. The company's engineering center at 3500 Deer Creek Road in Palo Alto became its beating heart — where the Model S, Model 3, and Autopilot were developed. The Roadster debuted in 2008. The Model S launched in 2012. The Model 3 became the world's best-selling electric car. Tesla didn't just build EVs — it forced every legacy automaker on the planet to go electric. The company that started that transformation called Palo Alto home for nearly two decades.",
-    url: "https://en.wikipedia.org/wiki/Tesla,_Inc.",
+    tagline: "Tesla Motors incorporated on July 1, 2003, and moved its headquarters to Palo Alto in 2010.",
+    // Tesla's December 2021 filing gives the date of the Austin move.
+    // https://www.sec.gov/Archives/edgar/data/1318605/000156459021058953/tsla-8k_20211201.htm
+    anniversaryNote: "Martin Eberhard and Marc Tarpenning founded Tesla Motors in 2003. Tesla's 2010 filings describe its move to 3500 Deer Creek Road in Palo Alto for headquarters and powertrain operations. The company relocated its headquarters to Austin on December 1, 2021.",
+    url: "https://www.sec.gov/Archives/edgar/data/1318605/000119312510017054/ds1.htm",
     defunct: false,
   },
   {
@@ -4395,9 +4404,9 @@ export const TECH_MILESTONES: TechMilestone[] = [
     foundedYear: 2006,
     month: 7,
     day: 27,
-    tagline: "Intel's architecture comeback — the Core 2 Duo reclaimed the performance crown for Santa Clara after years of Pentium 4 heat and AMD pressure.",
-    anniversaryNote: "On July 27, 2006, Intel launched the Core 2 Duo from Santa Clara — and it was a turning point. The Pentium 4 era had been bruising: the later Prescott-generation chips ran so hot and drew so much power that the design became a cautionary tale in the chip world. AMD's Athlon 64 had beaten Intel on nearly every benchmark for two years. The Core 2 Duo (codenamed 'Conroe') changed all of that in a single day. It beat AMD's best chip by 20–40% in benchmarks and used less power doing it. PC makers raced to design new systems around it; it became one of the best-reviewed chips Intel ever made. The Core 2 line — desktop, laptop, and server variants — restored Intel's dominance and laid the architectural groundwork for every Intel chip through 2015. It was Silicon Valley's most dramatic corporate comeback in the chip wars.",
-    url: "https://en.wikipedia.org/wiki/Intel_Core_2",
+    tagline: "Intel introduced Core 2 Duo and Core 2 Extreme processors in Santa Clara on July 27, 2006.",
+    anniversaryNote: "Intel unveiled Core 2 Duo and Core 2 Extreme chips for desktop and laptop PCs and workstations. Intel reported up to 40% better performance for the desktop version in comparisons with Intel's previous top processor.",
+    url: "https://www.intel.com/pressroom/archive/releases/2006/20060727comp.htm",
     defunct: false,
   },
   {
@@ -4431,9 +4440,11 @@ export const TECH_MILESTONES: TechMilestone[] = [
     foundedYear: 1978,
     month: 6,
     day: 8,
-    tagline: "The processor that built the PC era — Intel's 8086, launched June 8, 1978, created the x86 architecture that still runs almost every Windows PC and server on Earth.",
-    anniversaryNote: "On June 8, 1978, Intel introduced the 8086 processor from its Santa Clara facility — and unknowingly defined the next half-century of computing. The 8086 was a 16-bit chip that could address 1 MB of memory, extraordinary for its time. Three years later, IBM chose Intel's compatible 8088 for its first personal computer, locking the PC industry into the x86 instruction set. That decision cascaded through history: the Intel 286, 386, 486, Pentium, Core i9, and every AMD Ryzen and EPYC chip today all trace their lineage back to Santa Clara, 1978. Even Apple's transition from PowerPC to Intel (2006) and now to Apple Silicon (2020) is part of the x86 story — ARM ate x86's lunch only because x86 spent 40 years eating everyone else's. No single chip architecture has ever touched more human lives.",
-    url: "https://en.wikipedia.org/wiki/Intel_8086",
+    tagline: "Intel introduced the 8086 on June 8, 1978, establishing the x86 instruction set.",
+    // IBM documents the processor used for its 1981 PC.
+    // https://www.ibm.com/history/personal-computer
+    anniversaryNote: "The Intel 8086 was a 16-bit processor that could address 1 MB of memory. IBM chose the related 8088 for its first personal computer, released in 1981.",
+    url: "https://www.intel.com/pressroom/kits/quickrefyr.htm",
     defunct: false,
   },
   {
@@ -4453,13 +4464,15 @@ export const TECH_MILESTONES: TechMilestone[] = [
   {
     id: "hp35-calculator",
     company: "Hewlett-Packard",
-    city: "Palo Alto",
+    city: "Cupertino",
     foundedYear: 1972,
-    month: 2,
-    day: 1,
-    tagline: "HP announced the HP-35 on February 1, 1972 — the world's first scientific pocket calculator, made in Palo Alto, that made the slide rule obsolete overnight.",
-    anniversaryNote: "On February 1, 1972, Hewlett-Packard announced the HP-35 scientific pocket calculator, priced at $395. It was the first pocket calculator capable of trigonometric and logarithmic functions — everything engineers had needed a slide rule for. Bill Hewlett challenged his engineers to build it ('make the shirt-pocket calculator'), and they did, from HP's Palo Alto campus. Within two years, the slide rule industry had essentially ceased to exist. The HP-35 was named for its 35 keys; it weighed 9 ounces and could fit in a shirt pocket. Every scientific calculator, graphing calculator, and engineering tool today descends from what HP built in Palo Alto in 1972.",
-    url: "https://en.wikipedia.org/wiki/HP-35",
+    month: 1,
+    day: 4,
+    tagline: "Hewlett-Packard introduced the HP-35, the first handheld scientific calculator, in January 1972.",
+    // HP's January 1972 magazine identifies the Cupertino group and the price.
+    // https://www.hp.com/hpinfo/abouthp/histnfacts/publications/measure/pdf/1972_01.pdf#page=2
+    anniversaryNote: "HP dates the HP-35's introduction to January 4, 1972. Its Advanced Products group in Cupertino developed the 35-key calculator. It sold for $395 and could perform trigonometric and logarithmic calculations in a device small enough for a shirt pocket.",
+    url: "https://www.hewlettpackardhistory.com/item/marketed-to-the-consumer-2/",
     defunct: false,
   },
   {
@@ -4483,9 +4496,12 @@ export const TECH_MILESTONES: TechMilestone[] = [
     foundedYear: 2004,
     month: 8,
     day: 19,
-    tagline: "Google went public August 19, 2004 at $85 a share — the Mountain View search engine that became one of the most valuable companies in history.",
-    anniversaryNote: "On August 19, 2004, Google held its IPO on NASDAQ at $85 per share, valuing the company at $23 billion. Larry Page and Sergey Brin had founded the company six years earlier in a Menlo Park garage, moved to Mountain View, and turned a PhD research project into the world's dominant search engine. The IPO made Google's founders and early employees instantly wealthy — and funded the infrastructure that would soon include Gmail, Google Maps, YouTube, and Android. At the time, $85 seemed like a lot. Two splits later — 2-for-1 in April 2014, which created the non-voting Class C shares, and 20-for-1 in July 2022 — that one IPO share has become 40. Google now sits under Alphabet, still headquartered in Mountain View, with more than 180,000 employees — and it all started with two Stanford grad students arguing about how to rank web pages.",
-    url: "https://en.wikipedia.org/wiki/History_of_Google",
+    tagline: "Google began trading on Nasdaq on August 19, 2004, after pricing its IPO at $85 a share.",
+    // Nasdaq documents the first trading day. Google dates the launch of Gmail to April 1.
+    // https://www.nasdaq.com/articles/if-you-had-invested-google-its-ipo-youd-have-much-today
+    // https://blog.google/products-and-platforms/products/gmail/hitting-send-on-the-next-15-years-of-gmail/
+    anniversaryNote: "Google's IPO priced just over 19.6 million shares at $85 each, valuing the company at about $23 billion. Gmail was already available when Google went public. The company had launched it on April 1, 2004.",
+    url: "https://www.sec.gov/Archives/edgar/data/1288776/000119312504143377/d424b4.htm",
     defunct: false,
   },
   // Apple's December 20 announcement put the deal at $400M. The 1997 10-K
