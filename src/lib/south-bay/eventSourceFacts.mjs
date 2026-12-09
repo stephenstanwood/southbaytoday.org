@@ -5772,7 +5772,7 @@ const CORRECTIONS = [
     url: `https://sjpl.bibliocommons.com/events/${id}`,
     aliasUrls: [`https://sjpl.bibliocommons.com/v2/events/${id}`],
     facts: {
-      description: CALABAZAS_MANDARIN_ART_DESCRIPTION + " Free, with limited seating. Tickets are available at the Information Desk 30 minutes before the program starts.",
+      description: CALABAZAS_MANDARIN_ART_DESCRIPTION + " Admission is free, and seating is limited. Tickets are available at the Information Desk 30 minutes before the program starts.",
       attendanceNote: "Limited seating. Tickets are available at the Information Desk 30 minutes before the program starts.",
       blurb: CALABAZAS_MANDARIN_ART_BLURB,
     },
