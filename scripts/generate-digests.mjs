@@ -146,9 +146,9 @@ const CITIES = [
       date: "2026-12-08",
       body: "City Council",
       sourceUrl: "https://sanjose.legistar.com/MeetingDetail.aspx?LEGID=8127&GID=317&G=920296E4-80BE-4CA2-A78F-32C5EFCF78AF",
-      summary: "San José's final December 8, 2026, City Council agenda lists a 1:30 p.m. regular session in Council Chambers and marks the closed and evening sessions canceled. Items for consideration include the city's year-end financial and debt reports, a change to the airport advertising contract, and new citywide rules for large energy projects.",
+      summary: "San José's final December 8, 2026, City Council agenda lists a 1:30 p.m. regular session in Council Chambers. It marks the closed and evening sessions as canceled. Items for consideration include the city's year-end financial and debt reports, a change to the airport advertising contract, and new citywide rules for large energy projects.",
       keyTopics: [
-        "The final agenda lists a 1:30 p.m. regular session and marks the 9:30 a.m. closed session and 6:00 p.m. evening session canceled.",
+        "The final agenda lists a 1:30 p.m. regular session and marks the 9:30 a.m. closed session and the 6:00 p.m. evening session as canceled.",
         "Annual Comprehensive Financial Report for the fiscal year ended June 30, 2026 (Item 3.3), heard together with the external auditor's report (Item 3.4) and the Successor Agency to the Redevelopment Agency's audited financial statements (Item 9.1)",
         "Comprehensive Annual Debt Report for the fiscal year ended June 30, 2026 (Item 3.5)",
         "Amendment to the Advertising Concession Agreement with Clear Channel Outdoor, LLC (Item 5.1)",

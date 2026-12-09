@@ -261,7 +261,7 @@ export function polishAroundTownItem(item) {
     return {
       ...item,
       headline: "Town notice set Dec. 8 for Los Gatos council reorganization",
-      summary: "The Town of Los Gatos scheduled a Dec. 8 swearing-in and Town Council reorganization. The notice listed selection of the 2026–27 mayor and vice mayor and recognition of the November election certification.",
+      summary: "The Town of Los Gatos scheduled a Dec. 8 swearing-in and Town Council reorganization. The notice said the council would choose its mayor and vice mayor for 2026–27 and acknowledge the certification of the November election.",
       meetingBody: "Town Council",
       sourceUrl: "https://www.losgatosca.gov/m/newsflash/home/detail/3046",
     };

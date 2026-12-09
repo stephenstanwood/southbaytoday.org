@@ -2384,6 +2384,20 @@ const EDITS = {
       ["No registration available nor required.", "No registration is available or required."],
       ["sign a Exercise Program Waiver", "sign an Exercise Program Waiver"],
       ["limited Spanish skills and vice-versa", "limited Spanish skills and vice versa"],
+      [
+        "In this program, Spanish-proficient participants with limited English skills will share their linguistic and " +
+          "cultural knowledge with English-proficient participants with limited Spanish skills and vice versa to create " +
+          "a mutually enriching learning experience.",
+        "Participants who are proficient in English or Spanish and know little of the other language will share their " +
+          "languages and cultures. Both groups will learn from each other.",
+      ],
+      [
+        "En este programa, los participantes con dominio del español y habilidades limitadas en inglés compartirán sus " +
+          "conocimientos lingüísticos y culturales con participantes con dominio del inglés y habilidades limitadas en " +
+          "español, y viceversa, para crear una experiencia de aprendizaje mutuamente enriquecedora.",
+        "Las personas que dominan el inglés o el español y saben poco del otro idioma compartirán sus idiomas y culturas. " +
+          "Cada grupo aprenderá del otro.",
+      ],
       ["interaction with Kristina who has been trained", "interaction with Kristina, who has been trained"],
       ["an exhilarating volunteer- led Bollywood dance session!", "an exhilarating volunteer-led Bollywood dance session!"],
       ["with the Mt Pleasant Neighborhood Library!", "with the Mt. Pleasant Neighborhood Library!"],
@@ -3495,6 +3509,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Swap English and Spanish conversation with neighbors building cross-cultural friendships at Alum Rock Library.",
+        "Practice English or Spanish and learn about your neighbors' cultures at Alum Rock Library.",
+      ],
       [
         "Bring a favorite read or pick a new middle or high school level book from the collection, then bedazzle it.",
         "Bring a favorite book or choose one from the library's collection for middle and high school students, then bedazzle it.",
