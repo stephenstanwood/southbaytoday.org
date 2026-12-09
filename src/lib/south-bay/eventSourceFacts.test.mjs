@@ -5038,27 +5038,48 @@ test("Rose Garden tech help keeps conditional drop-in access for the November 19
   assert.deepEqual(applyVerifiedEventFacts(noWalkIns), noWalkIns);
 });
 
-test("December 3 Rose Garden tech help allows walk-ins when slots are available", () => {
-  const event = {
-    date: "2026-12-03",
-    title: "1 on 1 Tech Assistance / Asistencia tecnológica",
-    source: "San Jose Public Library",
-    venue: "Rose Garden Library",
-    url: "https://sjpl.bibliocommons.com/events/6920f0bad6833e76917eb5ec",
-    registration: "required",
-    registrationClosesBy: "2026-12-04T01:00:00Z",
-  };
+test("December Rose Garden tech help allows walk-ins when slots are available", () => {
   const descriptions = [
     "Sessions are 30 minutes and appointments are highly encouraged, though drop-ins can be taken on a first-come, first-served basis if times are available.",
     "Sessions last 30 minutes. Appointments are strongly encouraged. Drop-ins are welcome on a first-come, first-served basis when slots are available.",
   ];
-  for (const description of descriptions) {
-    const listing = { ...event, description };
-    assert.deepEqual(applyVerifiedEventFacts(listing), { ...listing, registration: "none", registrationClosesBy: null });
-    assert.equal(applyVerifiedEventFacts({ ...listing, registration: "closed" }).registration, "closed");
+  for (const [date, title, path] of [
+    ["2026-12-03", "1 on 1 Tech Assistance / Asistencia tecnológica", "events/6920f0bad6833e76917eb5ec"],
+    ["2026-12-12", "1 on 1 Tech Assistance (In-Person)", "v2/events/6920f111c313c23700e355ad"],
+    ["2026-12-12", "1-on-1 Tech Assistance (In-Person)", "events/6920f111c313c23700e355ad"],
+  ]) {
+    const event = {
+      date, title, source: "San Jose Public Library", venue: "Rose Garden Library",
+      url: `https://sjpl.bibliocommons.com/${path}`,
+      registration: "required", registrationClosesBy: `${date}T20:00:00Z`,
+    };
+    for (const description of descriptions) {
+      const listing = { ...event, description };
+      assert.deepEqual(applyVerifiedEventFacts(listing), { ...listing, registration: "none", registrationClosesBy: null });
+      for (const registration of ["closed", "full"]) {
+        const unavailable = { ...listing, registration };
+        assert.deepEqual(applyVerifiedEventFacts(unavailable), unavailable);
+      }
+    }
+    const updated = { ...event, description: "Registration is required. No drop-ins." };
+    assert.deepEqual(applyVerifiedEventFacts(updated), updated);
   }
-  const updated = { ...event, description: "Registration is required. No drop-ins." };
-  assert.deepEqual(applyVerifiedEventFacts(updated), updated);
+});
+
+test("the December 12 robotics listing uses the current date in both translated headings", () => {
+  const event = {
+    date: "2026-12-12", registration: "required", registrationClosesBy: "2026-12-11T20:00:00.000Z",
+    url: "https://sjpl.bibliocommons.com/v2/events/6ac3c7f7ebad2200454330e1",
+    description: "Sábado, 5 de Diciembre de 2026. La sesión del 12 de diciembre repite la clase del 5 de diciembre. Thứ Bảy, ngày 5 tháng 12 năm 2026.",
+  };
+  const corrected = applyVerifiedEventFacts(event);
+  assert.deepEqual(corrected, {
+    ...event,
+    description: "Sábado, 12 de Diciembre de 2026. La sesión del 12 de diciembre repite la clase del 5 de diciembre. Thứ Bảy, ngày 12 tháng 12 năm 2026.",
+  });
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+  const priorClass = { ...event, date: "2026-12-05" };
+  assert.deepEqual(applyVerifiedEventFacts(priorClass), priorClass);
 });
 
 test("Almaden tech help keeps current resources and appointment terms", () => {

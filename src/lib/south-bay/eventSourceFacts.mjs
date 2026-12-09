@@ -205,6 +205,18 @@ function gambleGardenAdmissionFacts(event, cost, costNote) {
 const ALVISO_STEM_SIGNUP = "In-person registration opens at the information desk 30 minutes before the program.";
 
 const CORRECTIONS = [
+  // The December 12 calendar slot and all three descriptions' repeat-class
+  // instructions agree. The Spanish and Vietnamese headings still say Dec 5.
+  // https://sjpl.bibliocommons.com/v2/events/6ac3c7f7ebad2200454330e1
+  {
+    date: "2026-12-12",
+    url: "https://sjpl.bibliocommons.com/events/6ac3c7f7ebad2200454330e1",
+    aliasUrls: ["https://sjpl.bibliocommons.com/v2/events/6ac3c7f7ebad2200454330e1"],
+    copyReplacements: [
+      [/(?<heading>\bSábado,?\s+)5(?=\s+de diciembre de 2026\b)/iu, "$<heading>12"],
+      [/(?<heading>\bThứ Bảy,\s+ngày\s+)5(?=\s+tháng 12 năm 2026\b)/u, "$<heading>12"],
+    ],
+  },
   // The Milpitas Library listing addresses parents and caregivers of children
   // from birth through eighth grade. The category in its feed is a library tag.
   {
@@ -4732,12 +4744,19 @@ const CORRECTIONS = [
     ["2026-12-03", "6920f0bad6833e76917eb5ec", "1 on 1 Tech Assistance / Asistencia tecnológica", "Rose Garden Library",
       /\bappointments are (?:highly|strongly) encouraged\b/i,
       /\bdrop-ins (?:can be taken\b[^.!?]*\bif times|are welcome\b[^.!?]*\bwhen slots) are available\b/i],
+    // https://sjpl.bibliocommons.com/v2/events/6920f111c313c23700e355ad
+    ["2026-12-12", "6920f111c313c23700e355ad", "1 on 1 Tech Assistance (In-Person)", "Rose Garden Library",
+      /\bappointments are (?:highly|strongly) encouraged\b/i,
+      /\bdrop-ins (?:can be taken\b[^.!?]*\bif times|are welcome\b[^.!?]*\bwhen slots) are available\b/i],
     ["2026-11-14", "6ab6f970129d8e0031f52185", "Holiday Bath Bombs", "East SJ Carnegie Library",
       /\bregistration is recommended\b/i, /\bwalk-ins are welcome\b/i],
   ].map(([date, sourceId, title, venue, optional, walkIn, copyReplacements]) => ({
     date,
-    matches: event => event.url === `https://sjpl.bibliocommons.com/events/${sourceId}`
-      && event.title === title && event.venue === venue
+    matches: event => [
+      `https://sjpl.bibliocommons.com/events/${sourceId}`,
+      `https://sjpl.bibliocommons.com/v2/events/${sourceId}`,
+    ].includes(event.url)
+      && event.title?.replace(/^1-on-1\b/, "1 on 1") === title && event.venue === venue
       && optional.test(event.description || "") && walkIn.test(event.description || "")
       && !/\bregistration\s+(?:is\s+)?(?:required|mandatory)\b|\bno\s+(?:walk|drop)-ins\b/i.test(event.description || "")
       && ![REGISTRATION_FULL, REGISTRATION_CLOSED, REGISTRATION_APPOINTMENT].includes(event.registration),
