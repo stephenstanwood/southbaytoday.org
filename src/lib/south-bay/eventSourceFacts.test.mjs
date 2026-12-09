@@ -75,6 +75,7 @@ test("STACK interview signup shows both organizer dates and requires a confirmed
 
 test("Max Amini's February 26 San Jose listing retains the box office age minimum", () => {
   const listings = [
+    "https://www.sanjose.org/theaters/events/max-amini-live-san-jose",
     "https://www.sanjose.org/theaters/events/max-amini-live-san-jose-0",
     "https://www.ticketmaster.com/max-amini-live-in-san-jose-san-jose-california-02-26-2027/event/1C00658492ED9857",
   ];
@@ -3128,32 +3129,87 @@ test("library exhibits skip Thanksgiving weekend when their rooms are closed", (
   }
 });
 
-test("both Winter Wonderland performances show family eligibility and box-office fees", () => {
-  for (const [date, time] of [["2026-12-12", "19-00"], ["2026-12-13", "15-00"]]) {
-    const event = {
-      date,
-      url: `https://www.heritagetheatre.org/events/academy-of-classical-ballet-ca-a-winter-wonderland-${date}-${time}`,
-      cost: null,
-      kidFriendly: false,
-    };
-    const fixed = applyVerifiedEventFacts(event);
-    assert.deepEqual(fixed, {
-      ...event,
-      cost: "paid",
-      costNote: "$45 listed by the academy",
-      kidFriendly: true,
-      attendanceNote: "The box office lists a $4 facility fee and a $5 online processing fee.",
-    });
-    assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+test("Winter Wonderland keeps family eligibility and fees on both venue and city calendar listings", () => {
+  const performances = [
+    ["2026-12-12", "19-00", 4022],
+    ["2026-12-13", "15-00", 4023],
+  ];
+  for (const [date, time, calendarId] of performances) {
+    const listings = [
+      `https://www.heritagetheatre.org/events/academy-of-classical-ballet-ca-a-winter-wonderland-${date}-${time}`,
+      `https://www.campbellca.gov/Calendar.aspx?EID=${calendarId}`,
+    ];
+    for (const url of listings) {
+      const event = { date, url, cost: null, kidFriendly: false };
+      const fixed = applyVerifiedEventFacts(event);
+      assert.deepEqual(fixed, {
+        ...event,
+        cost: "paid",
+        costNote: "$45 listed by the academy",
+        kidFriendly: true,
+        attendanceNote: "The box office lists a $4 facility fee and a $5 online processing fee.",
+      });
+      assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
 
-    const oldPrice = { ...event, cost: "paid", costNote: "$45 + $5 online fee" };
-    assert.deepEqual(applyVerifiedEventFacts(oldPrice), fixed);
-    const livePrice = { ...event, cost: "paid", costNote: "From $49" };
-    assert.deepEqual(applyVerifiedEventFacts(livePrice), { ...fixed, costNote: livePrice.costNote });
+      const oldPrice = { ...event, cost: "paid", costNote: "$45 + $5 online fee" };
+      assert.deepEqual(applyVerifiedEventFacts(oldPrice), fixed);
+      const livePrice = { ...event, cost: "paid", costNote: "From $49" };
+      assert.deepEqual(applyVerifiedEventFacts(livePrice), { ...fixed, costNote: livePrice.costNote });
 
-    const other = { ...event, date: "2026-12-14" };
-    assert.deepEqual(applyVerifiedEventFacts(other), other);
+      const other = { ...event, date: "2026-12-14" };
+      assert.deepEqual(applyVerifiedEventFacts(other), other);
+    }
   }
+});
+
+test("Bascom Library's adult AI workshop stays out of children's picks", () => {
+  const event = {
+    date: "2026-12-11",
+    url: "https://sjpl.bibliocommons.com/v2/events/6b049338682b471c94d11457",
+    sourceAudiences: ["Kids, ages 5-10", "Pre-Teens, ages 10-12"],
+    kidFriendly: true,
+    audienceAge: "kids",
+    registration: "required",
+    registrationClosesBy: "2026-12-12T00:15:00.000Z",
+  };
+  const corrected = applyVerifiedEventFacts(event);
+  assert.deepEqual(corrected, { ...event, sourceAudiences: ["Adults", "Seniors"], kidFriendly: false, audienceAge: "adult" });
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+  const other = { ...event, date: "2026-12-18" };
+  assert.deepEqual(applyVerifiedEventFacts(other), other);
+});
+
+test("Stanford's December 11 map tour shows the advance signup deadline", () => {
+  const event = {
+    date: "2026-12-11",
+    url: "https://events.stanford.edu/event/david-rumsey-map-center-tour",
+  };
+  const corrected = applyVerifiedEventFacts(event);
+  assert.equal(corrected.cost, "free");
+  assert.equal(requiresAdvanceRegistration(corrected), true);
+  assert.equal(corrected.registrationClosesBy, "2026-12-11T00:00:00.000Z");
+  assert.match(corrected.attendanceNote, /Drop-in visitors can explore the center on their own/);
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+  assert.equal(applyVerifiedEventFacts({ ...event, registration: "full" }).registration, "full");
+  const nextTour = { ...event, date: "2027-01-08" };
+  assert.deepEqual(applyVerifiedEventFacts(nextTour), nextTour);
+});
+
+test("History Park's winter listing gives the organizer's open days and address", () => {
+  const event = {
+    date: "2026-12-21",
+    source: "History San Jose",
+    title: "Welcome in Winter",
+    venue: "History Park",
+    url: "https://historysanjose.org/programs-events/",
+  };
+  const corrected = applyVerifiedEventFacts(event);
+  assert.match(corrected.description, /December 21–23 and 28–31/);
+  assert.match(corrected.blurb, /historic buildings/);
+  assert.equal(corrected.address, "635 Phelan Ave., San Jose, CA 95112");
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+  const other = { ...event, title: "Another History Park listing" };
+  assert.deepEqual(applyVerifiedEventFacts(other), other);
 });
 
 test("California Current and Patty Chang use the museums' free admission and Cantor supplies the run dates", () => {

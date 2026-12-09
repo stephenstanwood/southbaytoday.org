@@ -3591,7 +3591,10 @@ const CORRECTIONS = [
   {
     date: "2027-02-26",
     url: "https://www.sanjose.org/theaters/events/max-amini-live-san-jose-0",
-    aliasUrls: ["https://www.ticketmaster.com/max-amini-live-in-san-jose-san-jose-california-02-26-2027/event/1C00658492ED9857"],
+    aliasUrls: [
+      "https://www.sanjose.org/theaters/events/max-amini-live-san-jose",
+      "https://www.ticketmaster.com/max-amini-live-in-san-jose-san-jose-california-02-26-2027/event/1C00658492ED9857",
+    ],
     appendAttendanceNote: "Ages 13 and up.",
   },
   // The athletics schedule identifies both UNLV matches at Spartan Gym.
@@ -4869,6 +4872,11 @@ const CORRECTIONS = [
     {
       date: "2027-02-26", time: "7:00 PM", venue: "SAP Center at San Jose",
       url: "https://www.ticketmaster.com/disney-on-ice-presents-jump-in-san-jose-california-02-26-2027/event/1C006546AFA486F7",
+    },
+    // The venue and the individual ticket page both list the Saturday matinee.
+    {
+      date: "2027-02-27", time: "11:00 AM", venue: "SAP Center at San Jose",
+      url: "https://www.ticketmaster.com/disney-on-ice-presents-jump-in-san-jose-california-02-27-2027/event/1C006546AFAA872C",
     },
     {
       date: "2027-02-26", time: "7:00 PM", venue: "San Jose Improv",
@@ -7934,16 +7942,50 @@ const CORRECTIONS = [
       };
     },
   },
+  // Bascom Library tags this workshop for children, while the dated title
+  // and description both identify adults and seniors as the audience.
+  {
+    date: "2026-12-11",
+    url: "https://sjpl.bibliocommons.com/events/6b049338682b471c94d11457",
+    aliasUrls: ["https://sjpl.bibliocommons.com/v2/events/6b049338682b471c94d11457"],
+    facts: { sourceAudiences: ["Adults", "Seniors"], audienceAge: "adult", kidFriendly: false },
+  },
+  // Stanford distinguishes the free guided tour, which requires signup,
+  // from ordinary drop-in visits to the center.
+  {
+    date: "2026-12-11",
+    url: "https://events.stanford.edu/event/david-rumsey-map-center-tour",
+    facts: {
+      cost: "free",
+      registration: REGISTRATION_REQUIRED,
+      registrationClosesBy: "2026-12-11T00:00:00.000Z",
+    },
+    appendAttendanceNote: "Register by 4 PM Thursday, December 10 for the guided tour. Drop-in visitors can explore the center on their own.",
+  },
+  // The programs page gives winter hours. The visitor page specifies the
+  // open dates within the advertised December 21–31 span.
+  // https://historysanjose.org/plan-your-visit/history-park/
+  {
+    date: "2026-12-21",
+    matches: event => event.source === "History San Jose" && event.title === "Welcome in Winter"
+      && event.venue === "History Park" && event.url === "https://historysanjose.org/programs-events/",
+    facts: {
+      address: "635 Phelan Ave., San Jose, CA 95112",
+      description: "Special visiting hours are 11 AM to 4 PM on December 21–23 and 28–31. The historic buildings are open noon to 3:45 PM. O’Brien’s Ice Cream Parlor and G&A’s Gift Shop are open 11 AM to 3:45 PM.",
+      blurb: "Visit History Park’s historic buildings, ice cream parlor, and gift shop during its holiday hours on December 21–23 and 28–31.",
+    },
+  },
   // The academy welcomes families and lists a $45 ticket for both shows.
   // The theatre's box office separately discloses facility and online fees.
   // https://www.aocballet.com/performance-schedule
   // https://heritagetheatre.showare.com/eventperformances.asp?evt=64
   ...[
-    ["2026-12-12", "19-00"],
-    ["2026-12-13", "15-00"],
-  ].map(([date, time]) => ({
+    ["2026-12-12", "19-00", 4022],
+    ["2026-12-13", "15-00", 4023],
+  ].map(([date, time, calendarId]) => ({
     date,
     url: `https://www.heritagetheatre.org/events/academy-of-classical-ballet-ca-a-winter-wonderland-${date}-${time}`,
+    aliasUrls: [`https://www.campbellca.gov/Calendar.aspx?EID=${calendarId}`],
     facts: (event) => {
       const needsPrice = (event.cost == null && event.costNote == null)
         || event.costNote === "$45 + $5 online fee";

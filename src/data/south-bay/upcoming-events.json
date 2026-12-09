@@ -1,6 +1,6 @@
 {
   "generatedAt": "2026-12-09T19:00:37.500Z",
-  "eventCount": 1626,
+  "eventCount": 1627,
   "sources": [
     "Stanford Events",
     "SJSU Events",
@@ -3248,16 +3248,16 @@
       "time": "11:00 AM",
       "endTime": "4:00 PM",
       "venue": "History Park",
-      "address": "",
+      "address": "635 Phelan Ave., San Jose, CA 95112",
       "city": "san-jose",
       "category": "community",
       "cost": null,
-      "description": "",
+      "description": "Special visiting hours are 11 AM to 4 PM on December 21–23 and 28–31. The historic buildings are open noon to 3:45 PM. O’Brien’s Ice Cream Parlor and G&A’s Gift Shop are open 11 AM to 3:45 PM.",
       "url": "https://historysanjose.org/programs-events/",
       "source": "History San Jose",
       "kidFriendly": false,
       "audienceAge": "all",
-      "blurb": "Join a community winter gathering at History Park on a Monday late morning, with details kept general since no program was listed.",
+      "blurb": "Visit History Park’s historic buildings, ice cream parlor, and gift shop during its holiday hours on December 21–23 and 28–31.",
       "photoRef": "places/ChIJj67qoGUzjoARpofMbag2H7o/photos/AV-0GLfTtbpV0xgZkT6_JCU4mMeQ_2HGSjyFSbLX_9uY7msTOnBJHtICumwlNwWIjICs_JYaq-MSQa-SWLGYrU-UodRmaavXw6Fy96-kElhyfAspKeV7PvIkqr48orXWiABcxoLbfduuVsaVf3TAkS5PwHWTnwfn5SYlJOkbb-Wzerf8tM0038qQEn3p6oLrcy1tjlqM4EHwIFIacudc9j7MuxT1DnX02HcG7Wf5WoZyuRinereiSUHDjWb-au9sgk5wbO6ISL74JXm6GCO6Mae5_4VBuTWYS-wWl2GtBiQi2cW4ESzFMTGdbIuKCT6_20u8_3bMDlpHc3aqkoGjDvEqCawJhynew7lP83yQHiyUmZdvVwabgAHZGjpXPsTa9YPEA63f_URb77r0Br-o4ZuMdAdf4DIGBUA",
       "firstSeenAt": "2026-12-09T18:39:33.435Z"
     },
@@ -4701,7 +4701,8 @@
       "kidFriendly": false,
       "audienceAge": "all",
       "blurb": "Watch comedian Max Amini perform stand-up from his touring show, which has sold out venues across five continents.",
-      "firstSeenAt": "2026-12-08T20:59:22.209Z"
+      "firstSeenAt": "2026-12-08T20:59:22.209Z",
+      "attendanceNote": "Ages 13 and up."
     },
     {
       "id": "gamblegarden-b7c354e79114ba43",
@@ -9447,13 +9448,13 @@
       "cost": "free",
       "description": "Local high school students from Next Vision AI lead this free, interactive AI workshop for older adults. The Mercury News recently featured their community AI education work. No prior experience is required. The workshop covers common AI tools and explains how to recognize AI-generated content, identify scams and understand AI hallucinations. Through a guided ChatGPT demonstration and hands-on practice, participants will explore everyday uses such as planning trips, finding recipes and organizing schedules. They will also learn how to protect personal information and check AI-generated responses for accuracy. Questions are welcome throughout the workshop. A laptop, smartphone, or iPad is recommended for hands-on practice. The library will provide iPads for anyone without a device. If you'd like to follow along, consider creating a free ChatGPT account beforehand.",
       "sourceAudiences": [
-        "Kids, ages 5-10",
-        "Pre-Teens, ages 10-12"
+        "Adults",
+        "Seniors"
       ],
       "url": "https://sjpl.bibliocommons.com/events/6b049338682b471c94d11457",
       "source": "San Jose Public Library",
-      "kidFriendly": true,
-      "audienceAge": "kids",
+      "kidFriendly": false,
+      "audienceAge": "adult",
       "blurb": "Learn the basics of AI in a hands-on workshop led by local high school students from Next Vision AI, with no prior experience needed.",
       "image": "https://images.unsplash.com/photo-1671202201112-a98948cc879d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
       "firstSeenAt": "2026-12-08T21:39:32.080Z"
@@ -26822,7 +26823,7 @@
       "address": "557 Escondido Mall, Stanford, CA 94305",
       "city": "palo-alto",
       "category": "arts",
-      "cost": null,
+      "cost": "free",
       "description": "Explore the World of Maps at the David Rumsey Map Center Join us for a guided tour of the David Rumsey Map Center at Stanford Libraries.",
       "url": "https://events.stanford.edu/event/david-rumsey-map-center-tour",
       "source": "Stanford Events",
@@ -26830,7 +26831,10 @@
       "audienceAge": "all",
       "blurb": "Take a guided tour of the David Rumsey Map Center and see how Stanford Libraries presents its maps.",
       "image": "https://localist-images.azureedge.net/photos/45864850942816/huge/4cc594315a3137bbea4f148c26a5cbc31631a6f9.jpg",
-      "firstSeenAt": "2026-12-09T18:39:33.435Z"
+      "firstSeenAt": "2026-12-09T18:39:33.435Z",
+      "registration": "required",
+      "registrationClosesBy": "2026-12-11T00:00:00.000Z",
+      "attendanceNote": "Register by 4 PM Thursday, December 10 for the guided tour. Drop-in visitors can explore the center on their own."
     },
     {
       "id": "scu-22e11ad91af3bf19",
@@ -31821,8 +31825,8 @@
       "description": "You have never experienced a winter quite like this!",
       "url": "https://www.campbellca.gov/Calendar.aspx?EID=4022",
       "source": "City of Campbell",
-      "kidFriendly": false,
-      "costNote": "$45 + $5 online fee",
+      "kidFriendly": true,
+      "costNote": "$45 listed by the academy",
       "occurrenceEvidence": {
         "kind": "first-party-occurrence-page",
         "sourceUrl": "https://www.campbellca.gov/Calendar.aspx?EID=4022",
@@ -31832,7 +31836,8 @@
       "audienceAge": "all",
       "blurb": "Watch the Academy of Classical Ballet - CA stage its Winter Wonderland performance at Heritage Theatre in Campbell.",
       "photoRef": "places/ChIJKX2XuyY1joAR7pkIzoFk-AM/photos/AV-0GLcVkoXQZ_bNGDRNS1bMbI7Ie9vQ91OxeA7Ag1PqT-fvxU9w_LRc0rJUyyKT1c-Gsj-YwSbi55q4ObZc_AU5Ag7bNfMBvBOoGCWGgii6Nd_kjrW9A116UJkcVgrhQsARF2SljtroEgX3Wa40884NsoZAZahFSLYXQccRFXjk99Sr0zdRytsQEHjA1i3P_uUy7KgQw9OFEvlv6d3yqDP20McAoSA2Wo-m81B43qd-LYwSLA5Ock7cVRlv6lhi_YGHeerNA5uqdpFQ8lsKe2LbUaEKZIXNMqaeH-CHlwRORcNf307BwpUhEFkDY4bo7M7_bh7kW40K3z6PSi5vTHvt095DHddvhnpeY6AcpIi7GkMaOgBC2r0fUtKX6-wDveQgGhuCSmSrZXSVKLujq3JBmlOFut4F_NA",
-      "firstSeenAt": "2026-11-28T10:26:26.974Z"
+      "firstSeenAt": "2026-11-28T10:26:26.974Z",
+      "attendanceNote": "The box office lists a $4 facility fee and a $5 online processing fee."
     },
     {
       "id": "campbell-c554e7a9578f836c",
@@ -31849,8 +31854,8 @@
       "description": "You have never experienced a winter quite like this!",
       "url": "https://www.campbellca.gov/Calendar.aspx?EID=4023",
       "source": "City of Campbell",
-      "kidFriendly": false,
-      "costNote": "$45 + $5 online fee",
+      "kidFriendly": true,
+      "costNote": "$45 listed by the academy",
       "occurrenceEvidence": {
         "kind": "first-party-occurrence-page",
         "sourceUrl": "https://www.campbellca.gov/Calendar.aspx?EID=4023",
@@ -31860,7 +31865,8 @@
       "audienceAge": "all",
       "blurb": "Watch the Academy of Classical Ballet - CA stage its Winter Wonderland performance at Heritage Theatre in Campbell.",
       "photoRef": "places/ChIJKX2XuyY1joAR7pkIzoFk-AM/photos/AV-0GLcVkoXQZ_bNGDRNS1bMbI7Ie9vQ91OxeA7Ag1PqT-fvxU9w_LRc0rJUyyKT1c-Gsj-YwSbi55q4ObZc_AU5Ag7bNfMBvBOoGCWGgii6Nd_kjrW9A116UJkcVgrhQsARF2SljtroEgX3Wa40884NsoZAZahFSLYXQccRFXjk99Sr0zdRytsQEHjA1i3P_uUy7KgQw9OFEvlv6d3yqDP20McAoSA2Wo-m81B43qd-LYwSLA5Ock7cVRlv6lhi_YGHeerNA5uqdpFQ8lsKe2LbUaEKZIXNMqaeH-CHlwRORcNf307BwpUhEFkDY4bo7M7_bh7kW40K3z6PSi5vTHvt095DHddvhnpeY6AcpIi7GkMaOgBC2r0fUtKX6-wDveQgGhuCSmSrZXSVKLujq3JBmlOFut4F_NA",
-      "firstSeenAt": "2026-11-29T11:16:32.192Z"
+      "firstSeenAt": "2026-11-29T11:16:32.192Z",
+      "attendanceNote": "The box office lists a $4 facility fee and a $5 online processing fee."
     },
     {
       "id": "tm-rZ7HnEZ1AfG3OV",
@@ -36180,6 +36186,33 @@
       "blurb": "Watch Disney characters skate through the Jump In! ice show, a family outing for fans of all ages.",
       "photoRef": "places/ChIJq56TmaDMj4ARJJCpWy9v-i0/photos/AV-0GLdiX-h1OOT1tzF2zPo4cj_GX319mZKWz3PytVPEcuOGmzcmfZTb-6MfHg_8VRhSlMWfd_SBQVveDvbVqgw_I82vO28zy59QaEO5lmkTArMoxPqlk8WYcrt9GwCdEQxp6cWCH2y-Mq8JUsE5i39pTI9vcRBbJAm5E5ZO3LlEI7Ntpw2RF6zwRygLjZU1OufkiKJfSFz_xrCFychqAEXTZZufBNHf8rZIgojhb4YMMF1YA3RWsEVvq1NfuX50BKSmrInlLk21ecyGcw8C63JAyGQSpn6OqdN_UqirU8UeM3ZZ8kbBKifagfzX26EbvG4e_XJ0kUtMLwXqE5Mh23UfjPouTqD8c4cKBL_PFON6PYO-Ow-ZLZKGQyB0yte6bgsAQDXsWTVz_TA8JowMQi0HkLYkEiLr0z4",
       "firstSeenAt": "2026-12-07T05:45:24.049Z"
+    },
+    {
+      "id": "tm-G5vYZ_fQRnIji",
+      "title": "Disney on Ice presents Jump In!",
+      "date": "2027-02-27",
+      "displayDate": "Sat, Feb 27",
+      "time": "11:00 AM",
+      "endTime": null,
+      "venue": "SAP Center at San Jose",
+      "address": "525 W Santa Clara",
+      "city": "san-jose",
+      "category": "arts",
+      "cost": "paid",
+      "description": "There's nothing more special than sharing Disney magic with loved ones.",
+      "url": "https://www.ticketmaster.com/disney-on-ice-presents-jump-in-san-jose-california-02-27-2027/event/1C006546AFAA872C",
+      "source": "Ticketmaster",
+      "kidFriendly": true,
+      "audienceAge": "all",
+      "blurb": "Watch Disney characters skate through the Jump In! ice show, a family outing for fans of all ages.",
+      "photoRef": "places/ChIJq56TmaDMj4ARJJCpWy9v-i0/photos/AV-0GLdiX-h1OOT1tzF2zPo4cj_GX319mZKWz3PytVPEcuOGmzcmfZTb-6MfHg_8VRhSlMWfd_SBQVveDvbVqgw_I82vO28zy59QaEO5lmkTArMoxPqlk8WYcrt9GwCdEQxp6cWCH2y-Mq8JUsE5i39pTI9vcRBbJAm5E5ZO3LlEI7Ntpw2RF6zwRygLjZU1OufkiKJfSFz_xrCFychqAEXTZZufBNHf8rZIgojhb4YMMF1YA3RWsEVvq1NfuX50BKSmrInlLk21ecyGcw8C63JAyGQSpn6OqdN_UqirU8UeM3ZZ8kbBKifagfzX26EbvG4e_XJ0kUtMLwXqE5Mh23UfjPouTqD8c4cKBL_PFON6PYO-Ow-ZLZKGQyB0yte6bgsAQDXsWTVz_TA8JowMQi0HkLYkEiLr0z4",
+      "firstSeenAt": "2026-12-09T10:24:20.641Z",
+      "occurrenceEvidence": {
+        "kind": "first-party-occurrence-page",
+        "sourceUrl": "https://www.ticketmaster.com/disney-on-ice-presents-jump-in-san-jose-california-02-27-2027/event/1C006546AFAA872C",
+        "date": "2027-02-27",
+        "time": "11:00 AM"
+      }
     },
     {
       "id": "sanjosetheaters-7cb840078758fc97",
