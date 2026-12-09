@@ -79,10 +79,19 @@ export const LEGISTAR_CITIES = [
     departmentCalendar: "https://sanjose.legistar.com/DepartmentDetail.aspx?G=920296E4-80BE-4CA2-A78F-32C5EFCF78AF&GUID=ACCCCFF5-F14A-4E1A-8540-9065F45A8A90&ID=21676",
   },
   { city: "mountain-view", client: "mountainview", site: "mountainview", body: "City Council" },
-  { city: "sunnyvale",     client: "sunnyvaleca",  site: "sunnyvaleca",  body: "City Council" },
+  {
+    city: "sunnyvale", client: "sunnyvaleca", site: "sunnyvaleca", body: "City Council",
+    municipalProvider: "Sunnyvale public meetings calendar",
+    fetchMunicipalSchedule: async today => {
+      const { fetchSunnyvaleCouncilCalendar } = await import("./lib/sunnyvale-meetings.mjs");
+      return fetchSunnyvaleCouncilCalendar(today);
+    },
+  },
   {
     city: "cupertino", client: "cupertino", site: "cupertino", body: "City Council",
     departmentCalendar: "https://cupertino.legistar.com/DepartmentDetail.aspx?GUID=759DE527-B7CF-4B4C-88AB-B83875AB732D&ID=22534",
+    municipalProvider: "Cupertino televised schedule",
+    fetchMunicipalSchedule: fetchCupertinoSchedule,
   },
   { city: "santa-clara",   client: "santaclara",   site: "santaclara",   body: "City Council and Authorities Concurrent" },
 ];
@@ -272,8 +281,10 @@ export async function findLegistarCouncilMeeting(fetchPrimary, fetchCalendar, fe
     results.push(...await Promise.allSettled([fetchMunicipalSchedule()]));
   }
   const names = ["Legistar Web API", "Legistar calendar", "city schedule"];
-  const detail = results.flatMap((result, index) => result.status === "rejected"
-    ? [names[index] + ": " + result.reason.message] : []).join(" | ");
+  const detail = results.flatMap((result, index) => {
+    const problem = result.status === "rejected" ? result.reason.message : result.value?.detail;
+    return problem ? [names[index] + ": " + problem] : [];
+  }).join(" | ");
   const cancellations = results.flatMap(result => result.value?.cancellations ?? []);
   const active = schedule => storedMeetings(schedule?.meeting).filter(row => !isCancelledCalendarSlot(row, cancellations));
   const legistar = [...active(results[0].value), ...active(results[1].value)];
@@ -283,6 +294,16 @@ export async function findLegistarCouncilMeeting(fetchPrimary, fetchCalendar, fe
     ...municipal,
   ]);
   return { meeting: slots ? withFollowingMeeting(slots.next, slots.following) : null, detail, cancellations };
+}
+
+export async function fetchLegistarCitySchedule(config, today) {
+  const { client, site, body, fetchMunicipalSchedule } = config;
+  const schedule = await findLegistarCouncilMeeting(
+    () => fetchLegistarSchedule(client, site, body, today),
+    () => fetchLegistarCalendar(config, today, cleanLocation),
+    fetchMunicipalSchedule && (() => fetchMunicipalSchedule(today)),
+  );
+  return { ...schedule, meeting: await eachStoredMeeting(schedule.meeting, addPublicLegistarPreview) };
 }
 
 // ── CivicEngage HTML scraping (Saratoga) ────────────────────────────────────
@@ -737,15 +758,9 @@ async function main() {
   const runMeetingSource = (city, provider, fetchMeeting) =>
     runSource(city, provider, async () => ({ meeting: await fetchMeeting() }));
   for (const config of LEGISTAR_CITIES) {
-    const { city, client, site, body } = config;
-    await runSource(city, city === "cupertino" ? "Legistar / Cupertino televised schedule" : "Legistar", async () => {
-      const schedule = await findLegistarCouncilMeeting(
-        () => fetchLegistarSchedule(client, site, body, today),
-        () => fetchLegistarCalendar(config, today, cleanLocation),
-        city === "cupertino" ? () => fetchCupertinoSchedule(today) : undefined,
-      );
-      return { ...schedule, meeting: await eachStoredMeeting(schedule.meeting, addPublicLegistarPreview) };
-    });
+    const { city, municipalProvider } = config;
+    const provider = municipalProvider ? "Legistar / " + municipalProvider : "Legistar";
+    await runSource(city, provider, () => fetchLegistarCitySchedule(config, today));
   }
 
   // PrimeGov disallows automated collection. Confirm the public slot on the

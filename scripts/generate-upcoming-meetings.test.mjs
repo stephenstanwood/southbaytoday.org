@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   LEGISTAR_CITIES, cityMeetingOutcome, fetchCivicClerkMeeting, fetchCivicEngageMeeting, fetchEscribeMeeting,
-  fetchLegistarSchedule, fetchMilpitasCouncilMeeting, fetchNextMeeting, findLegistarCouncilMeeting, findNextCouncilMeeting, isSubstantiveItem,
+  fetchLegistarCitySchedule, fetchLegistarSchedule, fetchMilpitasCouncilMeeting, fetchNextMeeting, findLegistarCouncilMeeting,
+  findNextCouncilMeeting, isSubstantiveItem,
   publishableMeetings, withPaloAltoPreviews,
 } from './generate-upcoming-meetings.mjs';
 import { confirmMeeting, ptDateISO } from './lib/civic-meetings.mjs';
@@ -11,6 +12,7 @@ import { nextCouncilMeeting } from '../src/lib/south-bay/nextCouncilMeeting.mjs'
 import { agendaPreview, extractLegistarPublicTitles, extractPdfAgendaTitles, withPrimeGovPreview } from './lib/upcoming-council-agendas.mjs';
 import { fetchLosGatosMeeting, LOS_GATOS_MEETINGS_PAGE, losGatosScheduleDates, losGatosScheduleUrl,
   nextLosGatosScheduleDate } from './lib/los-gatos-meetings.mjs';
+import { SUNNYVALE_CALENDAR_FEED, sunnyvaleCalendarSchedule } from './lib/sunnyvale-meetings.mjs';
 import {
   fetchCampbellCalendar, fetchCampbellCouncilSchedule, fetchCupertinoSchedule, fetchLegistarCalendar, fetchPaloAltoMeeting,
 } from './lib/upcoming-council-calendars.mjs';
@@ -265,6 +267,90 @@ test('Cupertino uses its dated televised schedule during Legistar outages and ap
 
   robots = 'User-agent: *\nDisallow: /Your-City/';
   await assert.rejects(fetchCupertinoSchedule(today), /excluded by robots/);
+});
+
+const sunnyvaleIcal = [
+  'BEGIN:VCALENDAR', 'VERSION:2.0', 'X-WR-CALNAME:Sunnyvale Public Meetings Calendar',
+  'X-WR-TIMEZONE:America/Los_Angeles',
+  'BEGIN:VEVENT', 'UID:december', 'SUMMARY:City Council Meeting', 'DTSTART:20261201T190000',
+  'RRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=TU;UNTIL=20261229T190000', 'EXDATE:20261229T190000', 'END:VEVENT',
+  'BEGIN:VEVENT', 'UID:december', 'SUMMARY:City Council Meeting', 'RECURRENCE-ID:20261215T190000',
+  'DTSTART:20261208T184500', 'DESCRIPTION:Special Meeting: Study Session - 6:45 PM<br>Regular Meeting - 7 PM', 'END:VEVENT',
+  'BEGIN:VEVENT', 'UID:january', 'SUMMARY:City Council Meeting', 'DTSTART:20270112T190000',
+  'RRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=TU;UNTIL=20270223T190000', 'END:VEVENT',
+  'BEGIN:VEVENT', 'UID:january', 'RECURRENCE-ID:20270126T190000', 'STATUS:CANCELLED', 'END:VEVENT',
+  'BEGIN:VEVENT', 'UID:retreat', 'SUMMARY:City Council', 'DTSTART:20270114T163000Z',
+  'DESCRIPTION:Special Meeting: Council Retreat - 8:30 AM', 'END:VEVENT',
+  'BEGIN:VEVENT', 'UID:closed', 'SUMMARY:City Council Meeting', 'DTSTART:20270105T170000',
+  'DESCRIPTION:<b>Special Meeting:</b> Closed Session - 5 PM<br>Participation information', 'END:VEVENT',
+  'BEGIN:VEVENT', 'UID:committee', 'SUMMARY:City Council Transportation Committee', 'DTSTART:20270106T190000', 'END:VEVENT',
+  'END:VCALENDAR',
+].join('\r\n');
+
+test('the Sunnyvale city refresh replaces moved dates and rolls through the Clerk’s public calendar during Legistar denials', async t => {
+  const config = LEGISTAR_CITIES.find(({ city }) => city === 'sunnyvale');
+  const calls = [];
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    calls.push(new URL(url).hostname);
+    if (url !== SUNNYVALE_CALENDAR_FEED) return new Response(null, { status: 403 });
+    assert.equal(options.redirect, 'error');
+    assert.equal(options.headers.Accept, 'text/calendar');
+    return new Response(sunnyvaleIcal);
+  });
+  const schedule = await fetchLegistarCitySchedule(config, '2026-12-08');
+  assert.deepEqual(calls, ['webapi.legistar.com', 'sunnyvaleca.legistar.com', 'calendar.google.com']);
+  assert.equal(schedule.meeting.date, '2026-12-08');
+  assert.equal(schedule.meeting.startTime, '18:45');
+  assert.equal(schedule.meeting.confirmation.sourceUrl, SUNNYVALE_CALENDAR_FEED);
+  assert.equal(schedule.meeting.following.date, '2027-01-12');
+  assert.match(schedule.detail, /Legistar Web API: HTTP 403.*Legistar calendar: HTTP 403/);
+
+  const today = '2026-12-09';
+  const moved = confirmMeeting({ date: '2026-12-15', startTime: '19:00' }, {
+    provider: 'legistar', sourceUrl: 'https://sunnyvaleca.legistar.com/Calendar.aspx',
+  });
+  const refreshed = await fetchLegistarCitySchedule(config, today);
+  const outcome = cityMeetingOutcome('Legistar / Sunnyvale public meetings calendar', refreshed, moved, today);
+  assert.equal(outcome.health.status, 'ok');
+  assert.equal(outcome.health.retainedDates, undefined);
+  assert.equal(outcome.meeting.date, '2027-01-12');
+  assert.equal(outcome.meeting.following.date, '2027-01-14');
+  assert.equal(nextCouncilMeeting(outcome.meeting, '2027-01-13').startTime, '08:30');
+  assert.deepEqual(refreshed.cancellations, [
+    { date: '2026-12-15', scheduledTime: '19:00' },
+    { date: '2026-12-29', scheduledTime: '19:00' },
+    { date: '2027-01-26', scheduledTime: '19:00' },
+  ]);
+  assert.equal(sunnyvaleCalendarSchedule(sunnyvaleIcal, '2027-01-15').meeting.date, '2027-02-09');
+});
+
+test('an empty, invalid or denied Sunnyvale subscription preserves the existing failure guard', async t => {
+  const today = '2026-12-09';
+  const first = '2027-01-12';
+  const previous = sunnyvaleCalendarSchedule(sunnyvaleIcal, today).meeting;
+  const config = LEGISTAR_CITIES.find(({ city }) => city === 'sunnyvale');
+  let response = () => new Response(null, { status: 403 });
+  t.mock.method(globalThis, 'fetch', async url =>
+    url === SUNNYVALE_CALENDAR_FEED ? response() : new Response(null, { status: 403 }));
+  for (const failure of [
+    { body: null, status: 403, error: /Sunnyvale calendar HTTP 403/ },
+    { body: '<html>Unavailable</html>', status: 200, error: /city schedule/ },
+    {
+      body: sunnyvaleIcal.replace(/BEGIN:VEVENT[\s\S]*END:VEVENT\r\n/, ''), status: 200,
+      error: /did not confirm a future public council meeting/,
+    },
+  ]) {
+    response = () => new Response(failure.body, { status: failure.status });
+    const schedule = await fetchLegistarCitySchedule(config, today);
+    assert.match(schedule.detail, failure.error);
+    const outcome = cityMeetingOutcome('Legistar', schedule, previous, today);
+    assert.equal(outcome.health.status, 'error');
+    assert.deepEqual(outcome.health.retainedDates, [first, '2027-01-14']);
+    assert.deepEqual(outcome.meeting, previous);
+  }
+  const expired = sunnyvaleCalendarSchedule(sunnyvaleIcal, '2027-04-15');
+  assert.equal(expired.meeting, null);
+  assert.match(expired.detail, /did not confirm a future public council meeting/);
 });
 
 test('an explicit Legistar cancellation still clears a published date during a calendar failure', async t => {

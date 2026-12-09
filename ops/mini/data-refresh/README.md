@@ -63,8 +63,14 @@ concurrent Git update that brings older wording back into the candidate.
 The five Legistar cities and Campbell check their public calendars alongside
 the agenda feeds. A published cancellation supersedes the same slot in the
 feed. When the first public slot matches, the feed can still supply the agenda
-preview. During Legistar outages Cupertino's televised meeting schedule can
-confirm dated public sessions and cancellations.
+preview. During Legistar outages Cupertino's televised meeting schedule and
+[Sunnyvale's City Clerk subscription](https://www.sunnyvale.ca.gov/your-government/governance/city-council/subscribe-to-public-meetings-calendar)
+can confirm dated public sessions and cancellations. The Mini uses the exact
+public iCalendar URL the City Clerk publishes for calendar applications.
+Sunnyvale uses the subscription's Pacific and UTC times, published repeating
+events, exclusions and rescheduled occurrences. An exhausted or unreadable
+subscription leaves the schedule unconfirmed. When installing this adapter on
+the Mini, install the locked dependencies before running the generator.
 
 When a city source fails, the collector retains still-current, previously
 confirmed slots that lack an observed replacement or cancellation. The
