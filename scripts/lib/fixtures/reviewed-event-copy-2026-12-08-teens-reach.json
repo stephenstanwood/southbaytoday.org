@@ -34,6 +34,12 @@
     {
       "source": "San Jose Public Library",
       "field": "description",
+      "before": "If you are new to volunteering with the San Jose Public Library, please visit the Teens Reach: Community Service webpage for more information and be sure to create your online volunteer account (click \"Sign up at Rose Garden\").",
+      "after": "If you're new to volunteering with the San José Public Library, see the Teens Reach: Community Service page. Click \"Sign up at Rose Garden\" to create your online volunteer account."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
       "before": "clicking \"Sign Me Up\" under Santa Teresa Branch Library",
       "after": "clicking \"Sign up at Santa Teresa\""
     }

@@ -2918,6 +2918,11 @@ const EDITS = {
         '$1 "Sign up at $2"',
       ],
       [
+        'If you are new to volunteering with the San Jose Public Library, please visit the Teens Reach: Community Service webpage for more information and be sure to create your online volunteer account (click "Sign up at Rose Garden").',
+        "If you're new to volunteering with the San José Public Library, see the Teens Reach: Community Service page. " +
+          'Click "Sign up at Rose Garden" to create your online volunteer account.',
+      ],
+      [
         "Rose Garden's Teens Reach group meets monthly on the second Tuesday with socializing and fun at 4:00 pm. " +
           "Our in-person meetup plans for this school year include: Teen Volunteer Opportunities; Election for Advisory Board; " +
           "Community Youth Engagement; Games & Activities; Snacks; Guest Speakers. Bring a friend, and learn more about what to expect with volunteering this year.",
