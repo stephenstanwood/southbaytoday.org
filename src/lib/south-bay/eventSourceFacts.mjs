@@ -10504,9 +10504,8 @@ const CORRECTIONS = [
     },
     appendAttendanceNote: "The library's booking panel requires registration. The description recommends it to reserve a spot. Check with Seven Trees Library before dropping in.",
   },
-  // These December 3 signup panels conflict with the libraries' own descriptions.
+  // The December 3 signup panel conflicts with the library's description.
   // https://sjpl.bibliocommons.com/v2/events/6a02181d43b41b3d0065b7ee
-  // https://sjpl.bibliocommons.com/v2/events/68df10f9023ff328007ce8dd
   {
     date: "2026-12-03",
     matches: event => /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/6a02181d43b41b3d0065b7ee\/?$/.test(event.url || "")
@@ -10519,21 +10518,41 @@ const CORRECTIONS = [
     ],
     appendAttendanceNote: "The calendar lists a 10 AM start. The description says 10:30 AM and says signup is optional. The booking panel requires registration. Confirm the start time and signup with Cambrian Library.",
   },
+  // Willow Glen's description says it may consider drop-ins even when its
+  // booking panel requires a reservation or the online form has closed.
+  // https://sjpl.bibliocommons.com/v2/events/68df10f9023ff328007ce8dd
+  // https://sjpl.bibliocommons.com/v2/events/68df10f9023ff328007ce8e1
+  ...[
+    ["2026-12-03", "68df10f9023ff328007ce8dd"],
+    ["2026-12-12", "68df10f9023ff328007ce8e1"],
+  ].flatMap(([date, sourceId]) => {
+    const matchesOccurrence = event =>
+      /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/([0-9a-f]{24})\/?$/.exec(event.url || "")?.[1] === sourceId
+      && /\bdrop-ins(?: are)? also considered\b/i.test(event.description || "");
+    return [
+      {
+        date,
+        matches: event => event.registration === REGISTRATION_REQUIRED && matchesOccurrence(event),
+        facts: { registration: null, registrationClosesBy: null, attendanceStatus: "needs-confirmation" },
+        appendAttendanceNote: "The booking panel requires registration. The description says the library may consider drop-ins. Confirm walk-in availability with Willow Glen Library.",
+      },
+      {
+        date,
+        matches: event => event.registration === REGISTRATION_CLOSED && matchesOccurrence(event),
+        facts: { attendanceStatus: "needs-confirmation" },
+        appendAttendanceNote: "Online registration has closed. The library may still consider drop-ins. Call Willow Glen Library at 408-808-3045 to check availability.",
+      },
+    ];
+  }),
+  // The December 10 Seven Trees form is full, but the dated event description
+  // allows drop-ins if space is available.
+  // https://sjpl.bibliocommons.com/v2/events/6a3dafd3c52cdc3600eceb79
   {
-    date: "2026-12-03",
-    matches: event => /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/68df10f9023ff328007ce8dd\/?$/.test(event.url || "")
-      && event.registration === REGISTRATION_REQUIRED
-      && /\bdrop-ins(?: are)? also considered\b/i.test(event.description || ""),
-    facts: { registration: null, registrationClosesBy: null, attendanceStatus: "needs-confirmation" },
-    appendAttendanceNote: "The booking panel requires registration. The description says the library may consider drop-ins. Confirm walk-in availability with Willow Glen Library.",
-  },
-  {
-    date: "2026-12-03",
-    matches: event => /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/68df10f9023ff328007ce8dd\/?$/.test(event.url || "")
-      && event.registration === REGISTRATION_CLOSED
-      && /\bdrop-ins(?: are)? also considered\b/i.test(event.description || ""),
-    facts: { attendanceStatus: "needs-confirmation" },
-    appendAttendanceNote: "Online registration has closed. The library may still consider drop-ins. Call Willow Glen Library at 408-808-3045 to check availability.",
+    date: "2026-12-10",
+    matches: event => /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/6a3dafd3c52cdc3600eceb79\/?$/.test(event.url || "")
+      && event.registration === REGISTRATION_FULL
+      && /\bdrop-ins (?:are )?welcome (?:depending on space|if space is available)\b/i.test(event.description || ""),
+    appendAttendanceNote: "Online registration is full. The library allows drop-ins if space is available.",
   },
   // Cambrian's public event copy and embedded signup instructions give two
   // different ticket pickup times for the same storytime.

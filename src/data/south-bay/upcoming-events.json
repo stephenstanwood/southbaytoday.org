@@ -9699,8 +9699,8 @@
       "venue": "Willow Glen Library",
       "address": "1157 Minnesota Ave San Jose",
       "city": "san-jose",
-      "registration": "required",
-      "registrationClosesBy": "2026-12-11T18:00:00.000Z",
+      "registration": null,
+      "registrationClosesBy": null,
       "category": "education",
       "cost": "free",
       "description": "Tech tutors can help you create a Word document, Excel spreadsheet, or PowerPoint presentation. They can also help you submit an online job application or a government document, or learn to use a new online tool. Wednesday sessions meet at 4:00 PM in the Internet Cafe. Thursday sessions meet at 11 AM in the Group Study Room, with help in English or Mandarin Chinese. Saturday sessions meet at 10 AM in the Group Study Room. Advance registration is encouraged. Drop-ins are also considered.",
@@ -9715,7 +9715,9 @@
       "audienceAge": "all",
       "blurb": "Get one-on-one help brushing up on your computer skills at Willow Glen Library.",
       "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/360c8dba1f811b4e3efbc6bc8dd56fc7/Volunteer%20Tech%20Mentors%20-%20Joy%20and%20Christie%202.jpg",
-      "firstSeenAt": "2026-12-08T21:39:32.080Z"
+      "firstSeenAt": "2026-12-08T21:39:32.080Z",
+      "attendanceStatus": "needs-confirmation",
+      "attendanceNote": "The booking panel requires registration. The description says the library may consider drop-ins. Confirm walk-in availability with Willow Glen Library."
     },
     {
       "id": "sjpl-6a063389177319280019cdc4",
@@ -15625,7 +15627,8 @@
       "audienceAge": "adult",
       "blurb": "Learn what the tiles mean and how to build sets and win at Hong Kong-style Mahjong. Beginners and experienced players are welcome.",
       "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/52b7d73bb3d6eb00d9812e987be6e008/crustina-game-7272111_1920.png",
-      "firstSeenAt": "2026-12-07T23:18:40.714Z"
+      "firstSeenAt": "2026-12-07T23:18:40.714Z",
+      "attendanceNote": "Online registration is full. The library allows drop-ins if space is available."
     },
     {
       "id": "950d040aa6ff",

@@ -1566,7 +1566,7 @@ test("the Dec. 3 King Library workshop omits the unsourced hiring percentage", (
   assert.equal(applyVerifiedEventFacts(edited).description, "In this workshop, learn networking skills. No registration required.");
 });
 
-test("the December 3 library listings show conflicting signup terms without a required badge", () => {
+test("the December library listings show conflicting signup terms without a required badge", () => {
   const coloring = {
     date: "2026-12-03",
     url: "https://sjpl.bibliocommons.com/v2/events/6a02181d43b41b3d0065b7ee",
@@ -1583,7 +1583,14 @@ test("the December 3 library listings show conflicting signup terms without a re
     registrationClosesBy: "2026-12-02T19:00:00.000Z",
     description: "Advance registration is encouraged. Drop-ins are also considered.",
   };
-  for (const event of [coloring, techHelp]) {
+  const saturdayTechHelp = {
+    ...techHelp,
+    date: "2026-12-12",
+    url: "https://sjpl.bibliocommons.com/v2/events/68df10f9023ff328007ce8e1",
+    time: "10:00 AM",
+    registrationClosesBy: "2026-12-11T18:00:00.000Z",
+  };
+  for (const event of [coloring, techHelp, saturdayTechHelp]) {
     const reviewed = applyVerifiedEventFacts(event);
     assert.equal(reviewed.time, event.time);
     assert.equal(requiresAdvanceRegistration(reviewed), false);
@@ -1596,17 +1603,38 @@ test("the December 3 library listings show conflicting signup terms without a re
   const reviewedColoring = applyVerifiedEventFacts(coloring);
   assert.match(reviewedColoring.attendanceNote, /10 AM.*10:30 AM.*Confirm the start time and signup/);
   assert.equal(reviewedColoring.description, "Coloring sheets and pencils are provided every first Thursday of the month in Group Study Room B.");
-  assert.match(applyVerifiedEventFacts(techHelp).attendanceNote, /requires registration.*may consider drop-ins.*Willow Glen Library/);
+  for (const event of [techHelp, saturdayTechHelp]) {
+    assert.match(applyVerifiedEventFacts(event).attendanceNote, /requires registration.*may consider drop-ins.*Willow Glen Library/);
 
-  const closedTechHelp = { ...techHelp, registration: "closed" };
-  const reviewedClosed = applyVerifiedEventFacts(closedTechHelp);
-  assert.equal(reviewedClosed.registration, "closed");
-  assert.equal(reviewedClosed.registrationClosesBy, techHelp.registrationClosesBy);
-  assert.equal(requiresAttendanceConfirmation(reviewedClosed), true);
-  assert.match(reviewedClosed.attendanceNote, /Online registration has closed.*may still consider drop-ins.*408-808-3045/);
-  assert.deepEqual(applyVerifiedEventFacts(reviewedClosed), reviewedClosed);
-  const changed = { ...closedTechHelp, description: "Advance registration is required." };
-  assert.equal(applyVerifiedEventFacts(changed), changed);
+    const closed = { ...event, registration: "closed" };
+    const reviewedClosed = applyVerifiedEventFacts(closed);
+    assert.equal(reviewedClosed.registration, "closed");
+    assert.equal(reviewedClosed.registrationClosesBy, event.registrationClosesBy);
+    assert.equal(requiresAttendanceConfirmation(reviewedClosed), true);
+    assert.match(reviewedClosed.attendanceNote, /Online registration has closed.*may still consider drop-ins.*408-808-3045/);
+    assert.deepEqual(applyVerifiedEventFacts(reviewedClosed), reviewedClosed);
+
+    const changed = { ...event, description: "Advance registration is required." };
+    assert.equal(applyVerifiedEventFacts(changed), changed);
+  }
+  const differentDate = { ...saturdayTechHelp, date: "2026-12-19" };
+  assert.equal(applyVerifiedEventFacts(differentDate), differentDate);
+});
+
+test("the Seven Trees Mahjong listing retains full signup and explains conditional drop-ins", () => {
+  const event = {
+    date: "2026-12-10",
+    url: "https://sjpl.bibliocommons.com/v2/events/6a3dafd3c52cdc3600eceb79",
+    registration: "full",
+    description: "Free. Registration required. Drop-ins welcome depending on space.",
+    attendanceNote: "Arrive at the Quiet Study Room.",
+  };
+  const reviewed = applyVerifiedEventFacts(event);
+  assert.equal(registrationLabel(reviewed), "Registration full");
+  assert.equal(reviewed.attendanceNote, "Arrive at the Quiet Study Room. Online registration is full. The library allows drop-ins if space is available.");
+  assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+  const reopened = { ...event, registration: "required" };
+  assert.equal(applyVerifiedEventFacts(reopened), reopened);
 });
 
 test("December 5 Berryessa copy drops the old display dates while preserving the 2026 event", () => {
