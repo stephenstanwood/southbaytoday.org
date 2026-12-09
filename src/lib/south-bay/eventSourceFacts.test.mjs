@@ -6380,6 +6380,33 @@ test("Hillview's Halloween conflict stays explicit through refresh without inven
   assert.deepEqual(raw, original);
 });
 
+test("December listings preserve the parent workshop audience and free Denning House admission", () => {
+  const workshop = {
+    date: "2026-12-13",
+    url: "https://sccl.bibliocommons.com/v2/events/6b18acbe46eae020a0a30147",
+    category: "family", audienceAge: "all", kidFriendly: true,
+    sourceAudiences: ["Kids: Family Events"],
+  };
+  assert.deepEqual(applyVerifiedEventFacts(workshop), {
+    ...workshop, category: "education", audienceAge: "adult", kidFriendly: false,
+  });
+
+  const tour = {
+    date: "2026-12-10",
+    url: "https://events.stanford.edu/event/copy-of-fulltour-denning-house-home-to-knight-hennessy-scholars-8294",
+    cost: null, registration: "full",
+    attendanceNote: "Registration is required to attend a tour of Denning House.",
+  };
+  const verifiedTour = applyVerifiedEventFacts(tour);
+  assert.deepEqual(verifiedTour, {
+    ...tour, cost: "free",
+    attendanceNote: "Registration is required to attend a tour of Denning House. Tour size is limited.",
+  });
+  assert.deepEqual(applyVerifiedEventFacts(verifiedTour), verifiedTour);
+  const otherDate = { ...tour, date: "2026-12-11" };
+  assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
+});
+
 test("Stanford's full tour and location-by-RSVP talk retain their dated attendance terms", async () => {
   const rows = [
     {

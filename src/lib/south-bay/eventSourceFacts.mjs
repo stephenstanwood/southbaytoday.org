@@ -188,6 +188,21 @@ function gambleGardenAdmissionFacts(event, cost, costNote) {
 const ALVISO_STEM_SIGNUP = "In-person registration opens at the information desk 30 minutes before the program.";
 
 const CORRECTIONS = [
+  // The Milpitas Library listing addresses parents and caregivers of children
+  // from birth through eighth grade. The category in its feed is a library tag.
+  {
+    date: "2026-12-13",
+    url: "https://sccl.bibliocommons.com/events/6b18acbe46eae020a0a30147",
+    aliasUrls: ["https://sccl.bibliocommons.com/v2/events/6b18acbe46eae020a0a30147"],
+    facts: { category: "education", audienceAge: "adult", kidFriendly: false },
+  },
+  // Stanford's December 10 listing describes a free tour with limited capacity.
+  {
+    date: "2026-12-10",
+    url: "https://events.stanford.edu/event/copy-of-fulltour-denning-house-home-to-knight-hennessy-scholars-8294",
+    facts: event => ({ cost: event.cost ?? "free" }),
+    appendAttendanceNote: "Tour size is limited.",
+  },
   // The December 11 occurrence and branch calendar agree on the time.
   // Omit the conflicting recurrence only for this dated meeting.
   {

@@ -4041,9 +4041,9 @@ export const TECH_MILESTONES: TechMilestone[] = [
     foundedYear: 1993,
     month: 4,
     day: 5,
-    tagline: "GPU pioneer and AI accelerator giant headquartered in Santa Clara.",
-    anniversaryNote: "NVIDIA was founded April 5, 1993 — {years} years ago this week. Jensen Huang's bet on parallel computing went from gaming GPUs to powering the entire AI revolution.",
-    url: "https://en.wikipedia.org/wiki/Nvidia",
+    tagline: "NVIDIA began with 3D graphics for games and multimedia.",
+    anniversaryNote: "Jensen Huang, Chris Malachowsky, and Curtis Priem founded NVIDIA on April 5, 1993. The company introduced CUDA in 2006, opening GPU parallel computing to science and research.",
+    url: "https://www.nvidia.com/en-us/about-nvidia/corporate-timeline/",
   },
   {
     id: "intel",
@@ -4078,9 +4078,9 @@ export const TECH_MILESTONES: TechMilestone[] = [
     foundedYear: 1969,
     month: 5,
     day: 1,
-    tagline: "Chip maker challenging Intel and NVIDIA across CPUs, GPUs, and AI accelerators.",
-    anniversaryNote: "AMD was founded May 1, 1969 by Jerry Sanders. Now one of Santa Clara's most important semiconductor companies.",
-    url: "https://en.wikipedia.org/wiki/AMD",
+    tagline: "Chipmaker whose products include CPUs, graphics processors, and AI accelerators.",
+    anniversaryNote: "AMD was founded on May 1, 1969, and established its headquarters in Sunnyvale. The company now has its headquarters in Santa Clara.",
+    url: "https://ir.amd.com/contacts-faq/faq",
   },
   {
     id: "hp",
@@ -4100,9 +4100,11 @@ export const TECH_MILESTONES: TechMilestone[] = [
     foundedYear: 1998,
     month: 9,
     day: 4,
-    tagline: "Search, cloud, and AI giant anchoring Mountain View's economy.",
-    anniversaryNote: "Google was incorporated September 4, 1998 — Larry Page and Sergey Brin's Stanford research project became the world's most powerful information company.",
-    url: "https://en.wikipedia.org/wiki/Google",
+    tagline: "Google grew out of a search engine that Larry Page and Sergey Brin built at Stanford.",
+    // The court's opinion records the day Google filed its California incorporation papers.
+    // https://www.govinfo.gov/content/pkg/USCOURTS-ilnd-1_09-cv-02572/pdf/USCOURTS-ilnd-1_09-cv-02572-2.pdf#page=2
+    anniversaryNote: "Google filed its California incorporation papers on September 4, 1998. Its first office was in Susan Wojcicki's garage in Menlo Park.",
+    url: "https://about.google/company-info/our-story/",
   },
   {
     id: "yahoo",
@@ -4130,12 +4132,13 @@ export const TECH_MILESTONES: TechMilestone[] = [
     id: "intuit",
     company: "Intuit",
     city: "Mountain View",
-    foundedYear: 1983,
-    month: 4,
-    day: 1,
-    tagline: "Makers of TurboTax and QuickBooks — the financial software backbone of millions of households and small businesses.",
-    anniversaryNote: "Intuit was founded in April 1983 by Scott Cook and Tom Proulx in Palo Alto. TurboTax and QuickBooks together reach over 100 million customers — from every South Bay household filing taxes to every small business on Castro Street.",
-    url: "https://en.wikipedia.org/wiki/Intuit",
+    foundedYear: 1993,
+    month: 3,
+    day: 12,
+    tagline: "The maker of Quicken went public on March 12, 1993.",
+    // Intuit documents the month it began operations and the exact IPO date.
+    anniversaryNote: "Intuit went public on March 12, 1993. Co-founders Scott Cook and Tom Proulx began operations in March 1983 and developed Quicken to help people manage their finances.",
+    url: "https://investors.intuit.com/company-information/faq",
   },
   {
     id: "sun-microsystems",
@@ -4225,9 +4228,11 @@ export const TECH_MILESTONES: TechMilestone[] = [
     foundedYear: 2003,
     month: 5,
     day: 5,
-    tagline: "The world's professional network — launched from Mountain View and now the default platform for 1 billion careers worldwide.",
-    anniversaryNote: "LinkedIn launched publicly on May 5, 2003, from its original offices in Mountain View. Founded by Reid Hoffman and co-founders just months after leaving PayPal, LinkedIn pioneered the idea of putting your resume online and connecting with colleagues — before social networking was a category. In 2016, Microsoft acquired it for $26.2 billion, the largest tech acquisition of that year. LinkedIn's DNA is entirely South Bay: founded, built, and scaled from the Peninsula.",
-    url: "https://en.wikipedia.org/wiki/Timeline_of_LinkedIn",
+    tagline: "LinkedIn launched its professional networking site on May 5, 2003.",
+    // Microsoft announced the acquisition agreement and its value in June 2016.
+    // https://news.microsoft.com/source/2016/06/13/microsoft-to-acquire-linkedin/
+    anniversaryNote: "LinkedIn launched publicly on May 5, 2003, after starting in co-founder Reid Hoffman's living room. In June 2016, Microsoft announced a $26.2 billion deal to buy LinkedIn.",
+    url: "https://careers.linkedin.com/WhyLinkedIn",
   },
   {
     id: "java",
