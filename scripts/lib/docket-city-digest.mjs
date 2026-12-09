@@ -1,7 +1,7 @@
 import {
-  isClosedSessionMeeting, isConfirmedMeeting, normalizeMeetingTime, pickBodyByItemTitles,
-  storedMeetings, substantiveAgendaTitles,
+  isClosedSessionMeeting, normalizeMeetingTime, pickBodyByItemTitles, substantiveAgendaTitles,
 } from "./civic-meetings.mjs";
+import { archivedLegistarEventUrl, startedCouncilMeetings } from "./digest-source.mjs";
 import { stripHtml } from "./event-html.mjs";
 
 const ORIGIN = "https://www.docketcity.com";
@@ -46,13 +46,6 @@ async function publicAccess() {
     }
     return get(url, accept);
   };
-}
-
-function eventUrl(value, client, eventId) {
-  const url = URL.parse(value ?? "");
-  if (url?.origin !== `https://${client}.legistar.com` || url.username || url.password
-      || url.pathname !== "/MeetingDetail.aspx" || url.searchParams.get("LEGID") !== String(eventId)) return null;
-  return url.href;
 }
 
 function agendaLinks(html, city, row) {
@@ -103,9 +96,7 @@ export async function recoverDocketCityDigest({
   config, today, clock, publishedDate, calendar, stoaArchive = [],
 }) {
   const { city, stoaCity, legistarApi, legistarBodies = ["City Council"] } = config;
-  const startedCouncil = storedMeetings(calendar).filter(slot => isConfirmedMeeting(slot)
-    && slot.closedSession === false && legistarBodies.includes(slot.bodyName)
-    && (slot.date < today || (slot.date === today && slot.startTime && slot.startTime <= clock)));
+  const startedCouncil = startedCouncilMeetings(calendar, legistarBodies, today, clock);
   const floor = [publishedDate, ...startedCouncil.map(slot => slot.date)].filter(Boolean).sort().at(-1);
   const request = await publicAccess();
   const index = await (await request(`${ORIGIN}/api/v1/jurisdictions/ca/${city}/meetings?limit=60`, "application/json")).json();
@@ -121,7 +112,7 @@ export async function recoverDocketCityDigest({
   const listing = await (await request(`${ORIGIN}/ca/${city}/meetings`, "text/html")).text();
   for (const candidate of candidates.slice(0, 3)) {
     const { date, body_name: body, ext_id: id } = candidate;
-    const sourceUrl = eventUrl(candidate.source_url, legistarApi, id);
+    const sourceUrl = archivedLegistarEventUrl(candidate.source_url, legistarApi, id);
     if (!/^\d+$/.test(id) || !sourceUrl || !Number.isSafeInteger(candidate.item_count) || candidate.item_count < 2) {
       throw Error(`Docket City lacks an exact city record or full agenda for ${date}`);
     }

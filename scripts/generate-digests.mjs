@@ -27,8 +27,12 @@ import { loadEnvLocal } from "./lib/env.mjs";
 import { writeFileAtomic } from "./lib/io.mjs";
 import { polishCivicCopy, polishCivicTopic } from "./lib/civic-copy.mjs";
 import { catSignal } from "./lib/notify.mjs";
-import { agendaTextForMeeting, recoverLegistarDigestSource, recoverPrimeGovDigestSource, recoverUnattributedMeetingAgenda } from "./lib/digest-source.mjs";
+import {
+  agendaTextForMeeting, recoverCapturedLegistarAgenda, recoverLegistarDigestSource,
+  recoverPrimeGovDigestSource, recoverUnattributedMeetingAgenda,
+} from "./lib/digest-source.mjs";
 import { recoverDocketCityDigest } from "./lib/docket-city-digest.mjs";
+import mountainViewDec8Agenda from "./lib/verified-agendas/mountain-view-2026-12-08.json" with { type: "json" };
 import { hasUnsupportedMeetingAction, hasUnscopedMeetingCancellation } from "./lib/around-town-meetings.mjs";
 import { ptClockString } from "./social/lib/pt-clock.mjs";
 import {
@@ -157,7 +161,7 @@ const CITIES = [
     } },
   { city: "mountain-view", stoaCity: "Mountain View", cityName: "Mountain View", schedule: "2nd and 4th Tuesday",   agendaUrl: "https://mountainview.legistar.com/Calendar.aspx", legistar: "mountainview", legistarApi: "mountainview",
     // The upstream feed tags routine advisory committee agendas as City Council.
-    preferRecentCouncilAgenda: true },
+    preferRecentCouncilAgenda: true, capturedAgenda: mountainViewDec8Agenda },
   { city: "sunnyvale",     stoaCity: "Sunnyvale",     cityName: "Sunnyvale",     schedule: "Tuesdays",                agendaUrl: "https://sunnyvaleca.legistar.com/Calendar.aspx",  legistar: "sunnyvaleca",  legistarApi: "sunnyvaleca" },
   { city: "cupertino",     stoaCity: "Cupertino",     cityName: "Cupertino",     schedule: "1st and 3rd Tuesday",   agendaUrl: "https://cupertino.legistar.com/Calendar.aspx",    legistar: "cupertino",    legistarApi: "cupertino" },
   { city: "santa-clara",   stoaCity: "Santa Clara",   cityName: "Santa Clara",   schedule: "2nd and 4th Tuesday",   agendaUrl: "https://santaclara.legistar.com/Calendar.aspx",   legistar: "santaclara",   legistarApi: "santaclara",
@@ -583,18 +587,24 @@ async function main() {
     const recoverArchivedAgenda = () => archiveAttempt ??= (async () => {
       stoaArchive ??= loadJson(process.env.SBT_STOA_COUNCIL_ARCHIVE
         || join(homedir(), "Projects", "stoa.works", "src", "data", "council-meetings.json"));
+      const options = {
+        config, today, clock: currentClock, publishedDate: publishedIso, calendar,
+        stoaArchive: Array.isArray(stoaArchive) ? stoaArchive : [],
+      };
+      const captured = recoverCapturedLegistarAgenda(config.capturedAgenda, options);
       try {
-        const archived = await recoverDocketCityDigest({
-          config, today, clock: currentClock, publishedDate: publishedIso, calendar,
-          stoaArchive: Array.isArray(stoaArchive) ? stoaArchive : [],
+        verifiedArchive = await recoverDocketCityDigest({
+          ...options, publishedDate: captured?.date ?? publishedIso,
         });
-        verifiedArchive = archived;
-        console.log(`  ↻ ${config.cityName}: verified ${archived.date} agenda from Docket City (${archived.archiveUrl})`);
-        return archived;
       } catch (error) {
         console.warn(`  ⚠️  ${config.cityName}: archive recovery failed: ${error.message}`);
-        return null;
+        verifiedArchive = captured;
       }
+      if (verifiedArchive) {
+        const source = verifiedArchive === captured ? "a verified agenda capture" : "Docket City";
+        console.log(`  ↻ ${config.cityName}: verified ${verifiedArchive.date} agenda from ${source} (${verifiedArchive.archiveUrl})`);
+      }
+      return verifiedArchive;
     })();
     const calendarHasNewerCouncil = config.legistarApi && meeting
       && calendar?.confirmation?.status === "confirmed"

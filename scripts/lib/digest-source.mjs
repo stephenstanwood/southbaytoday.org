@@ -1,9 +1,57 @@
-import { fetchLegistarPastMeeting, fetchPrimeGovPastMeeting, verifyLegistarBodyOnDate, verifyPrimeGovBodyOnDate } from "./civic-meetings.mjs";
+import {
+  fetchLegistarPastMeeting, fetchPrimeGovPastMeeting, isConfirmedMeeting, storedMeetings,
+  substantiveAgendaTitles, verifyLegistarBodyOnDate, verifyPrimeGovBodyOnDate,
+} from "./civic-meetings.mjs";
 
 // Stoa's excerpt is a 500-character search-card preview. Prefer the ingested
 // agenda for BOTH attribution and summarization so they read the same source.
 export function agendaTextForMeeting(meeting) {
   return meeting.fullAgendaText?.trim() || meeting.excerpt || "";
+}
+
+export function startedCouncilMeetings(calendar, bodyNames, today, clock) {
+  return storedMeetings(calendar).filter(slot => isConfirmedMeeting(slot)
+    && slot.closedSession === false && bodyNames.includes(slot.bodyName)
+    && (slot.date < today || (slot.date === today && slot.startTime && slot.startTime <= clock)));
+}
+
+export function archivedLegistarEventUrl(value, client, eventId) {
+  const url = URL.parse(value ?? "");
+  if (url?.origin !== `https://${client}.legistar.com` || url.username || url.password
+      || url.pathname !== "/MeetingDetail.aspx" || url.searchParams.get("LEGID") !== String(eventId)) return null;
+  return url.href;
+}
+
+// This path receives only an agenda checked against independent public records
+// and committed with the generator. It can recover that exact sitting offline.
+export function recoverCapturedLegistarAgenda(agenda, {
+  config, today, clock, publishedDate, calendar, stoaArchive,
+}) {
+  if (!agenda) return null;
+  const { id, date, body, status, startTime, items } = agenda;
+  const bodyNames = config.legistarBodies ?? ["City Council"];
+  const sourceUrl = archivedLegistarEventUrl(agenda.sourceUrl, config.legistarApi, id);
+  const started = startedCouncilMeetings(calendar, bodyNames, today, clock);
+  if (!sourceUrl || status !== "Final" || !bodyNames.includes(body)
+      || date > today || (date === today && (!clock || startTime > clock))
+      || (publishedDate && date < publishedDate) || started.some(slot => slot.date > date)) return null;
+
+  const conflictingRecord = stoaArchive.some(row => row.city === config.stoaCity
+    && String(row.legistarEventId) === String(id) && (row.date !== date || row.legistarBodyName !== body));
+  if (conflictingRecord || !Array.isArray(items) || items.length !== agenda.itemCount
+      || new Set(items.map(item => item.number)).size !== items.length
+      || items.some(item => !item.number || !item.title)) return null;
+
+  const keywords = [...new Set(substantiveAgendaTitles(items.map(item => item.title)))];
+  if (keywords.length < 2) return null;
+  return {
+    id: `captured-legistar-${config.legistarApi}-${id}`,
+    date, meetingType: body, title: `${body} — ${date}`,
+    fullAgendaText: items.map(({ number, title, recommendation }) =>
+      [`${number} ${title}`, recommendation].filter(Boolean).join("\n")).join("\n\n"),
+    keywords: keywords.slice(0, 5),
+    source: "captured-legistar", sourceUrl, archiveUrl: agenda.archiveUrl,
+  };
 }
 
 // Some upstream records contain auto-caption fragments but are labeled only
