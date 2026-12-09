@@ -281,6 +281,26 @@ test("library refresh checks whether a closed series still has an active waitlis
   }
 });
 
+test("Teens Reach volunteer meetings are Community events", async () => {
+  const { inferCategory } = await import("../generate-events.mjs");
+  const teenAudience = ["Teens, ages 12-18"];
+  assert.equal(inferCategory(
+    "Almaden Teens Reach Meeting",
+    "Earn community service credit by helping with book displays and presenting children's programs.",
+    "", "Almaden Library", teenAudience,
+  ), "community");
+  assert.equal(inferCategory(
+    "Joyce Ellington Teens Reach Meeting",
+    "Meet other teen volunteers and learn about library activities. New volunteers must attend a Teens Reach orientation.",
+    "", "Joyce Ellington Library", teenAudience,
+  ), "community");
+  assert.equal(inferCategory(
+    "Reading Buddies with Teens Reach",
+    "Reading practice for children in grades K-3.",
+    "", "Cambrian Library", ["Kids, ages 5-10"],
+  ), "family");
+});
+
 test("Branch Buddy categories follow the session's advertised audience", async () => {
   const { inferCategory } = await import("../generate-events.mjs");
   assert.equal(inferCategory("Branch Buddy Volunteering for Families", "Training and supplies are provided.", "", "King Library"), "family");
