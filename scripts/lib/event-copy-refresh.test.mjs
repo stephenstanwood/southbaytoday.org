@@ -402,6 +402,8 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-09-ballet-hiring-and-quartet.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-09-library-and-map-tour.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-09-library-appointments.json", import.meta.url))));
+audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-09-seven-trees-mahjong.json", import.meta.url))));
+audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-09-afternoon-copy.json", import.meta.url))));
 const cardinalAndLightsFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-04-cardinal-and-fantasy-of-lights.json", import.meta.url)));
 
 test("Saratoga concert blurbs use McAfee only when the listing confirms that venue", () => {
@@ -2556,6 +2558,7 @@ test("cached chess blurbs keep the organizer's independent-play requirement", ()
 test("reviewed library and market blurbs leave new wording and other publishers alone", () => {
   for (const row of libraryAndMarketFixture.cases) {
     const event = { ...row.events[0], source: row.source, blurb: row.refreshed };
+    if (event.description) event.description = latestReviewedField("description", event.description, row.source);
     const revised = { ...event, blurb: event.blurb + " Check the new program details." };
     assert.deepEqual(polishReviewedEventCopy(revised), revised);
     const otherPublisher = { ...event, source: "Different publisher" };

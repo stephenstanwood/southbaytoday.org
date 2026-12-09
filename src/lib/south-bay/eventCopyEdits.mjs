@@ -438,6 +438,84 @@ const EDITS = {
     ],
     description: [
       [
+        "Volunteers are needed to help with: Book cover cleaning - Use disinfecting wipes to reinvigorate dingy " +
+        "books; Children's toys cleanup - Use disinfecting wipes to disinfect children's toys; Material " +
+        "inspection - Check books for torn pages, pen marks, etc. Tabletop/windows/grounds cleanup - Help " +
+        "reinvigorate our branch by wiping down tabletops, cleaning dusty windows, and picking up litter and " +
+        "sweeping outside the library. Details and Requirements: Must be able to commit to the full session; " +
+        "Anyone under the age of 15 must volunteer alongside a parent/guardian; No experience or special skills " +
+        "necessary.",
+        "Volunteers use disinfecting wipes to clean book covers and children's toys. They also check books for torn pages, pen marks, or other damage, " +
+        "wipe down tabletops and clean windows. They pick up litter and sweep outside the library. Volunteers must stay for the full session. " +
+        "Anyone under 15 must volunteer with a parent or guardian. No experience or special skills are needed.",
+      ],
+      [
+        "Registration required. To make an appointment, stop by the Vineland Library or call us at 408-808-3000.",
+        "Appointments are required. To book one, visit Vineland Library or call 408-808-3000.",
+      ],
+      [
+        "Mini Makers: Jewelry Edition Unleash your creativity",
+        "Unleash your creativity",
+      ],
+      [
+        "Mini Creadores: Edición de Joyería ¡Deja volar",
+        "Mini Creadores: Edición de Joyería. ¡Deja volar",
+      ],
+      [
+        "Join us for a special winter holiday event and enjoy: Outdoor snow play on our patio; Photo " +
+        "opportunities with Santa Claus at 11 a.m. Hey Balloon Lady- Winter Holiday themed face painting; Winter" +
+        " themed crafts; Photo station for those wee littles who may not enjoy Santa yet; Resource tables. " +
+        "Recommended for ages 0 to 5, families of all ages are welcome.",
+        "Play in the snow on the library patio, take a photo with Santa Claus at 11 a.m., and enjoy winter " +
+        "crafts and face painting by Hey Balloon Lady. There's a separate photo station for young children who " +
+        "aren't ready to meet Santa, plus resource tables. The library recommends the event for ages 0 to 5. " +
+        "Families of all ages are welcome.",
+      ],
+      [
+        "To celebrate the Hanukkah season, please come out and join the Almaden Library for a special, festive " +
+        "performance of \"The Hanukkah Miracle\" -- a fun puppet show that brings Hanukkah to life!",
+        "Celebrate Hanukkah at Almaden Library with \"The Hanukkah Miracle,\" a puppet show that brings the " +
+        "holiday to life.",
+      ],
+      [
+        "Prices: 3$ For 1 Book; 10$ for 4 Books; Free Christmas Books w/ Purchase.",
+        "Books cost $3 for 1 or $10 for 4. Christmas books are free with a purchase.",
+      ],
+      [
+        /Note for parents and caregivers: Please join the meeting\(s\) with your child\(ren\) as needed to make sure they are able to use Zoom to participate in the$/g,
+        "Parents and caregivers, please join your children as needed to help them use Zoom.",
+      ],
+      [
+        "Lawyers in the Library program connects you with an attorney for a Free 20 minute legal advice. " +
+        "Consultations will only be in English. Registrants can provide their own interpreters as needed. " +
+        "Registration required. Make an appointment by using our Online Calendar. Be sure to provide a valid " +
+        "email address, phone number, and detailed question. An appointment reminder will be sent to you via the" +
+        " provided email.",
+        "Lawyers in the Library connects you with an attorney for a free 20-minute consultation. Consultations " +
+        "are in English. Registrants can provide their own interpreters as needed. Registration is required. Use" +
+        " the online calendar to book an appointment. Provide a valid email address, phone number, and detailed " +
+        "question. The library will email you a reminder.",
+      ],
+      [
+        "Please stand by your phone. An attorney gives you a call between 4:00 and 6:00 PM on the appointment " +
+        "date. If you miss our call, you will not be able to register again until the next calendar quarter. " +
+        "Please Note: You will receive a call from an attorney Anytime during the 4-6 pm program time regardless" +
+        " of your specified time; Appointment are only available for registering 30-DAY before the event " +
+        "regardless of variant months; Due to high demand, only ONE Appointment is allowed per customer each " +
+        "quarter; Appointments will not be available on Nov. 11, Dec. 23 & 30, 2026.",
+        "An attorney will call between 4:00 and 6:00 PM on your appointment date. Keep your phone nearby for the full 4–6 PM window, " +
+        "even if you selected a specific time. If you miss the call, you can't register again until the next calendar quarter. " +
+        "Appointments open 30 days before the event, regardless of the month. Because demand is high, each person may book only one appointment per quarter. " +
+        "Appointments will not be available on Nov. 11 or Dec. 23 and 30, 2026.",
+      ],
+      [
+        "Who Are the Lawyers? Attorneys from the Pro Bono Project have generously donated their time to make " +
+        "Lawyers in the Library happen. Availabilities are limited. If you could not find an appointment within " +
+        "your required timeline, please consider other options listed on this page (sjpl.org/law).",
+        "Attorneys from the Pro Bono Project volunteer their time. Appointments are limited. If you can't find " +
+        "an appointment in time, see sjpl.org/law for other options.",
+      ],
+      [
         "December 12th is a repeat of the class taught on December 5th. On December 12th, priority will be given to students who did not attend December 5th.",
         "The December 12 session repeats the December 5 class. On December 12, students who missed the December 5 class have priority.",
       ],
@@ -1567,8 +1645,8 @@ const EDITS = {
       ["This event is recommended for children 5 and older.", "This event is recommended for children ages 5 and older."],
       ["Hong Kong style Mahjong", "Hong Kong-style Mahjong"],
       [
-        "Registration required. Drop-ins welcome depending on space.",
-        "Registration is required. Drop-ins are welcome if space is available.",
+        /Registration (?:is )?required\. Drop-ins (?:are )?welcome (?:depending on space|if space is available)\./g,
+        "Advance registration is required to reserve a spot. Drop-ins are welcome if space is available.",
       ],
       [/(by the City of San Jos[eé]) no cost to them\b/g, "$1 at no cost to them"],
       ["we meet in-person", "we meet in person"],
@@ -1912,7 +1990,7 @@ const EDITS = {
       ["in the Reading to Children corner, within the Children's Area.", "in the Reading to Children corner of the Children's Area."],
       [
         new RegExp(
-          "((?:interaction with our volunteer\\. They are also welcome to practice reading to our volunteer\\.|A volunteer reads to children in a small group\\.) " +
+          "((?:interaction with our volunteer(?:, Janani)?\\. They are also welcome to practice reading to our volunteer\\.|A volunteer reads to children in a small group\\.) " +
             "Pre-registration is not required, and children may drop in to hear a story any time during the program\\..+? Free\\.) No registration required\\.$",
           "g",
         ),
@@ -3549,6 +3627,22 @@ const EDITS = {
         "Volunteers wipe down the tables and chairs used for library events, clean book covers with disinfecting wipes, and check books for torn pages, pen marks, and similar damage. " +
           "Volunteers must commit to the full session. Anyone under the age of 15 must volunteer alongside a parent or guardian. No experience or special skills are needed.",
       ],
+      [
+        "No experience necessary; participants do not have to participate in all sessions.",
+        "No experience is necessary. You can attend individual sessions.",
+      ],
+      [
+        "Appropriate for ages 8+ - younger children will need to be accompanied by an adult to assist them with " +
+        "their design. One dedicated helper needed per child under 8. Space is limited - tickets will be " +
+        "available at the desk 30 minutes before the program begins. One ticket per participant; " +
+        "helpers/spectators do not need a ticket. Each person participating must be present in order to receive " +
+        "their ticket. There are two sessions, one at 3:30 and one at 4:45 pm, to help with crowding. These " +
+        "sessions are identical.",
+        "The library recommends this program for ages 8 and up. Children under 8 must each come with an adult to help with their design. " +
+        "Space is limited. The library hands out tickets at the desk 30 minutes before the program begins. " +
+        "Each participant must be present to get a ticket. Helpers and spectators do not need tickets. " +
+        "The two identical sessions start at 3:30 and 4:45 p.m. to reduce crowding.",
+      ],
     ],
     blurb: [
       [
@@ -4334,6 +4428,28 @@ const EDITS = {
       SCCLD_ONLINE_REGISTRATION_EDIT,
     ],
     description: [
+      [
+        /^Open to all adults who love to read and discuss non-fiction(?:al)? literature\./g,
+        "Open to all adults who love to read and discuss nonfiction.",
+      ],
+      [
+        "by Matthew Walker, Ph. D. (2017).",
+        "by Matthew Walker, Ph.D. (2017).",
+      ],
+      [
+        "the benefits and importance of sleep to our long term well-being is one of the least understood aspects" +
+        " of human health.",
+        "the role of sleep in our long-term well-being is one of the least understood aspects of human health.",
+      ],
+      [
+        "In Why we sleep, Professor Walker illustrates the vital and beneficial importance of sleep, and how it " +
+        "enhances our power to learn, make sound decisions; maintain our physical health, improve our immune " +
+        "system and regulate our appetite, even to the extent of making us less vulnerable to cancer The " +
+        "Nonfiction Book Discussion",
+        "In \"Why We Sleep,\" Professor Walker explains how sleep helps us learn, make sound decisions, maintain " +
+        "our physical health, strengthen our immune system, and regulate our appetite. He also describes how " +
+        "sleep can make us less vulnerable to cancer. The Nonfiction Book Discussion",
+      ],
       [
         "Please note there is no Storytime on: April 17th June 19th.",
         "There is no storytime on April 17 or June 19.",
@@ -7188,6 +7304,12 @@ const EDITS = {
     ],
     description: [
       [
+        "Show Cancelled Due to a family emergency, Jamey Johnson's performance at the San Jose Civic on " +
+        "Wednesday, Dec. 9 has been cancelled. Refunds are available at point of purchase.",
+        "Jamey Johnson's performance at the San Jose Civic on Wednesday, Dec. 9, was canceled due to a family " +
+        "emergency. Refunds are available at the point of purchase.",
+      ],
+      [
         'Flans returns with their newest solo tour "Flans - Sin Control" Tour 2027. Come join Flans as they come for one night only to San Jose doing their first solo show in ages.',
         "Flans brings its 2027 Sin Control Tour to San Jose for one night. It's the group's first solo show in ages.",
       ],
@@ -7581,6 +7703,25 @@ export function polishReviewedEventCopy(event) {
       /\b(?:Registration is required and closes|You must register for this event and registration ends) the Thursday before the program\./i,
       "Registration is required. Signup closes at midnight at the start of Thursday, December 3.",
     );
+  }
+  // The December 12 robotics listing permits walk-ins when there are seats left.
+  if (next.source === "San Jose Public Library" && next.id === "sjpl-6ac3c7f7ebad2200454330e1"
+      && typeof next.description === "string"
+      && next.description.includes("If seats are still available, students in grades 4–8 can walk in")) {
+    next.description = next.description
+      .replace(
+        "Free. Registration is required. This series is taught in English only.",
+        "Free. Register in advance to reserve a seat. This series is taught in English only.",
+      )
+      .replace(/Sábado, 12 de [Dd]iciembre de 2026 \| 3:00–4:30 p\.m\./g, "Sábado 12 de diciembre de 2026, de 3:00 a 4:30 p.m.")
+      .replace(
+        "Gratis. Es necesario registrarse. Esta serie será enseñada únicamente en inglés.",
+        "Gratis. Inscríbase con antelación para reservar un lugar. Esta serie se imparte únicamente en inglés.",
+      )
+      .replace(
+        "Miễn phí. Xin vui lòng ghi danh trước. Lớp học được chỉ dạy hoàn toàn bằng tiếng Anh.",
+        "Miễn phí. Vui lòng ghi danh trước để giữ chỗ. Lớp học chỉ được dạy bằng tiếng Anh.",
+      );
   }
   // The library keeps the series signup instructions in the description
   // after the source's occurrence-level registration window has closed.
