@@ -185,29 +185,23 @@
     "city": "santa-clara",
     "cityName": "Santa Clara",
     "body": "City Council and Authorities Concurrent",
-    "meetingDate": "December 1, 2026",
-    "meetingDateIso": "2026-12-01",
-    "title": "Santa Clara City Council and Authorities Concurrent — December 1, 2026",
-    "summary": "The Santa Clara City Council has called a special meeting for December 1, 2026, with a closed session scheduled for 6:00 PM and a joint City Council/Stadium Authority Board meeting scheduled for 7:00 PM, held in the Council Chambers and via Zoom. The agenda lists a proclamation, a consent calendar of contracts and routine items, three public hearings or business items on development and budget matters, and a Councilmember request about a winter ice skating rink.",
+    "meetingDate": "December 8, 2026",
+    "meetingDateIso": "2026-12-08",
+    "title": "Santa Clara City Council and Authorities Concurrent — December 8, 2026",
+    "summary": "Santa Clara's December 8 agenda listed a 7 PM City Council meeting in the Council Chambers and online. The council was scheduled to consider certifying the November election results and filling a vacancy on the City Hall Community Advisory Committee. The agenda also listed recognition of outgoing officials and oaths for the incoming mayor and two councilmembers.",
     "keyTopics": [
-      "Closed session at 6:00 PM: performance evaluation of the City Attorney and City Manager, with the item listing a review of the performance appraisal process",
-      "Public hearing on a proposed five-story, 316-unit apartment building at 400 Saratoga Avenue. The project also involves reconfiguring the existing nine-hole golf course and dedicating land for a public park, with an Environmental Impact Report, General Plan amendment, rezone, tentative parcel map, and scenic easement amendment",
-      "Public hearing on a vesting tentative subdivision map for 14 townhomes and a duplex building with commercial space at 860 and 858 Civic Center Drive and 1526 Alviso Street",
-      "Consent calendar items include a first amendment to the Axon Enterprise agreement for body-worn cameras, conducted energy weapons, and digital evidence management (extending the term through March 31, 2032, and increasing maximum compensation), plus up to $12 million in IT purchases through cooperative purchasing agreements",
-      "The agenda lists Councilmember Park's request for a future discussion about providing a winter ice skating rink in Santa Clara. It also lists the FY 2025/26 year-end budget report and related budget amendments."
+      "The consent calendar called for accepting Kimberley Williams's resignation as the committee's District 2 representative and appointing Diego Jimenez to fill the seat.",
+      "A proposed resolution would certify the November 3 results, including the election of Kimberley Williams in District 2, Eric Crutchlow in District 3, and Karen Hardy as mayor. The resolution also listed the passage of Measure C, the public works charter amendment.",
+      "The agenda listed recognition of outgoing councilmembers Raj Chahal and Karen Hardy and outgoing Mayor Lisa Gillmor, followed by ceremonial oaths for the incoming officeholders."
     ],
     "schedule": null,
-    "sourceUrl": "https://santaclara.legistar.com/MeetingDetail.aspx?LEGID=5057&GID=693&G=51628CB4-1CB3-4C6E-87AA-7605356B8A63",
-    "generatedAt": "2026-12-08T11:38:46.287Z",
-    "agendaArchiveUrl": "https://www.docketcity.com/ca/santa-clara/meeting/516719",
+    "sourceUrl": "https://santaclara.granicus.com/DocumentViewer.php?file=santaclara_4fe488d77e1318f28be31b12c8e638fa.pdf&view=1",
+    "generatedAt": "2026-12-09T12:17:45.714Z",
     "sourceHealth": {
       "provider": "Legistar",
       "status": "error",
       "detail": "HTTP 403"
-    },
-    "carriedForward": true,
-    "carryForwardReason": "source-regressed",
-    "carriedForwardRuns": 1
+    }
   },
   "milpitas": {
     "city": "milpitas",

@@ -3586,6 +3586,14 @@ const CORRECTIONS = [
     }),
     appendAttendanceNote: "Book a 30-minute interview on January 27 or 28. Slots run from 9 AM to 6 PM both days. Bring a résumé and photo ID. Check the organizer’s signup page for the location.",
   },
+  // Visit San Jose omits the ticketing page's minimum age for this performance.
+  // https://www.ticketmaster.com/max-amini-live-in-san-jose-san-jose-california-02-26-2027/event/1C00658492ED9857
+  {
+    date: "2027-02-26",
+    url: "https://www.sanjose.org/theaters/events/max-amini-live-san-jose-0",
+    aliasUrls: ["https://www.ticketmaster.com/max-amini-live-in-san-jose-san-jose-california-02-26-2027/event/1C00658492ED9857"],
+    appendAttendanceNote: "Ages 13 and up.",
+  },
   // The athletics schedule identifies both UNLV matches at Spartan Gym.
   // This rule is for the Thursday 3 PM listing in the campus calendar.
   // https://sjsuspartans.com/news/2026/11/17/this-week-in-spartan-athletics-november-17-22

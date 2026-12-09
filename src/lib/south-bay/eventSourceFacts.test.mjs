@@ -73,6 +73,21 @@ test("STACK interview signup shows both organizer dates and requires a confirmed
   assert.equal(requiresAttendanceConfirmation(updated), false);
 });
 
+test("Max Amini's February 26 San Jose listing retains the box office age minimum", () => {
+  const listings = [
+    "https://www.sanjose.org/theaters/events/max-amini-live-san-jose-0",
+    "https://www.ticketmaster.com/max-amini-live-in-san-jose-san-jose-california-02-26-2027/event/1C00658492ED9857",
+  ];
+  for (const url of listings) {
+    const event = { date: "2027-02-26", url, attendanceNote: "Check ticket availability." };
+    const corrected = applyVerifiedEventFacts(event);
+    assert.equal(corrected.attendanceNote, "Check ticket availability. Ages 13 and up.");
+    assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+    const anotherDate = { ...event, date: "2027-02-27" };
+    assert.deepEqual(applyVerifiedEventFacts(anotherDate), anotherDate);
+  }
+});
+
 test("dated San José library listings preserve the conflict between the signup panel and the description", () => {
   const cases = [
     {
