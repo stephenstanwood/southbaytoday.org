@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-08T21:34:22.144Z",
+    "generatedAt": "2026-12-09T02:01:25.518Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
     "eventCount": 190,
@@ -14,14 +14,14 @@
       "ICA San José (3)",
       "Children's Discovery Museum (9)",
       "Guadalupe River Park Conservancy (12)",
-      "Santana Row (8)",
+      "Santana Row (7)",
       "City of Cupertino (36)",
       "Opera San José (7)",
       "TheatreWorks Silicon Valley (60)",
       "Levi's Stadium (1)",
       "SAP Center (12)",
       "The Tech Interactive (13)",
-      "Books Inc (12)",
+      "Books Inc (13)",
       "Peninsula Open Space Trust (1)"
     ],
     "sourceHealth": [
@@ -189,8 +189,8 @@
         "id": "santana-row",
         "label": "Santana Row",
         "status": "ok",
-        "count": 8,
-        "liveCount": 8,
+        "count": 7,
+        "liveCount": 7,
         "error": null,
         "sources": [
           "Santana Row"
@@ -275,8 +275,8 @@
         "id": "books-inc",
         "label": "Books Inc",
         "status": "ok",
-        "count": 12,
-        "liveCount": 12,
+        "count": 13,
+        "liveCount": 13,
         "error": null,
         "sources": [
           "Books Inc"
@@ -1090,75 +1090,6 @@
       }
     },
     {
-      "id": "c5dca7929791",
-      "title": "Spirit of The Row",
-      "date": "2026-12-08",
-      "displayDate": "Tue, Dec 8",
-      "time": "6:00 PM",
-      "endTime": "8:00 PM",
-      "venue": "Santana Row",
-      "address": "377 Santana Row, San Jose, CA 95128",
-      "city": "san-jose",
-      "category": "community",
-      "cost": null,
-      "description": "Get in the Spirit of The Row sponsored by Lindeza! Join us for the first 3 Tuesdays in December from 6pm-8pm leading up to Christmas, for a live holiday show featuring local arts and community groups, Snow Showers in Park Valencia, free photos with Santa, balloons, and more.Spirit of The Row Entertainment Line-Up:Tuesday, December 1• San Jose Dance Theater• Greg Farbizio’s Vocal School• Volare Studio• Santa Clara Elite Dance Team• Archbishop Mitty High School• West Valley Dance Company• AoDai Festival• Children’s Musical TheaterTuesday, December 8• The New Ballet• Harker School• The Dance Company of Los Gatos• SheNova x Tingna kpop Dance Group• Sreenidhi Mudigonda• Almaden Spirit Athletics• Grupo Folklorico Los Laureles• Dancyn Studio• Dance Expressions• St Francis High School Dance TeamsTuesday, December 15• Fantasy Dance• Presentation High School Dance Team• NorCal Dance• San Francisco Dance Company• Fusion Dance Company• Greg Farbizio’s Vocal School• Natalie Ramskov",
-      "url": "https://santanarow.com/event/spirit-of-the-row/",
-      "source": "Santana Row",
-      "kidFriendly": true,
-      "occurrenceEvidence": {
-        "kind": "first-party-calendar",
-        "sourceUrl": "https://www.santanarow.com/events/",
-        "date": "2026-12-08",
-        "checkedAt": "2026-12-08T21:33:16.168Z"
-      }
-    },
-    {
-      "id": "08501729ca98",
-      "title": "Spirit of The Row",
-      "date": "2026-12-15",
-      "displayDate": "Tue, Dec 15",
-      "time": "6:00 PM",
-      "endTime": "8:00 PM",
-      "venue": "Santana Row",
-      "address": "377 Santana Row, San Jose, CA 95128",
-      "city": "san-jose",
-      "category": "community",
-      "cost": null,
-      "description": "Get in the Spirit of The Row sponsored by Lindeza! Join us for the first 3 Tuesdays in December from 6pm-8pm leading up to Christmas, for a live holiday show featuring local arts and community groups, Snow Showers in Park Valencia, free photos with Santa, balloons, and more.Spirit of The Row Entertainment Line-Up:Tuesday, December 1• San Jose Dance Theater• Greg Farbizio’s Vocal School• Volare Studio• Santa Clara Elite Dance Team• Archbishop Mitty High School• West Valley Dance Company• AoDai Festival• Children’s Musical TheaterTuesday, December 8• The New Ballet• Harker School• The Dance Company of Los Gatos• SheNova x Tingna kpop Dance Group• Sreenidhi Mudigonda• Almaden Spirit Athletics• Grupo Folklorico Los Laureles• Dancyn Studio• Dance Expressions• St Francis High School Dance TeamsTuesday, December 15• Fantasy Dance• Presentation High School Dance Team• NorCal Dance• San Francisco Dance Company• Fusion Dance Company• Greg Farbizio’s Vocal School• Natalie Ramskov",
-      "url": "https://santanarow.com/event/spirit-of-the-row/",
-      "source": "Santana Row",
-      "kidFriendly": true,
-      "occurrenceEvidence": {
-        "kind": "first-party-calendar",
-        "sourceUrl": "https://www.santanarow.com/events/",
-        "date": "2026-12-15",
-        "checkedAt": "2026-12-08T21:33:16.168Z"
-      }
-    },
-    {
-      "id": "2af3861052cc",
-      "title": "Photos with Santa Claus",
-      "date": "2026-12-08",
-      "displayDate": "Tue, Dec 8",
-      "time": "6:00 PM",
-      "endTime": "8:00 PM",
-      "venue": "Santana Row",
-      "address": "377 Santana Row, San Jose, CA 95128",
-      "city": "san-jose",
-      "category": "community",
-      "cost": null,
-      "description": "DECEMBER 8, 2026  Get into the holiday spirit with free photos with Santa and Mrs. Claus in the Oak Tree Lounge (in front of Blue Bottle) on December 1, 8, and 15 from 6pm–8pm during Spirit of The Row—capture a festive moment with the merry duo!",
-      "url": "https://santanarow.com/event/photos-with-santa-claus/",
-      "source": "Santana Row",
-      "kidFriendly": false,
-      "occurrenceEvidence": {
-        "kind": "first-party-calendar",
-        "sourceUrl": "https://www.santanarow.com/events/",
-        "date": "2026-12-08",
-        "checkedAt": "2026-12-08T21:33:16.169Z"
-      }
-    },
-    {
       "id": "2630d6d8180e",
       "title": "Santa Paws hosted by Humane Society Silicon Valley",
       "date": "2026-12-12",
@@ -1178,7 +1109,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-08T21:33:16.169Z"
+        "checkedAt": "2026-12-09T02:00:11.539Z"
       }
     },
     {
@@ -1201,7 +1132,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-08T21:33:16.169Z"
+        "checkedAt": "2026-12-09T02:00:11.544Z"
       }
     },
     {
@@ -1224,7 +1155,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-13",
-        "checkedAt": "2026-12-08T21:33:16.169Z"
+        "checkedAt": "2026-12-09T02:00:11.544Z"
       }
     },
     {
@@ -1247,30 +1178,76 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-14",
-        "checkedAt": "2026-12-08T21:33:16.169Z"
+        "checkedAt": "2026-12-09T02:00:11.546Z"
       }
     },
     {
-      "id": "ba99507c4257",
-      "title": "New Year's Eve on The Row",
-      "date": "2026-12-31",
-      "displayDate": "Thu, Dec 31",
-      "time": "12:00 AM",
-      "endTime": "11:30 AM",
+      "id": "c5dca7929791",
+      "title": "Spirit of The Row",
+      "date": "2026-12-08",
+      "displayDate": "Tue, Dec 8",
+      "time": "6:00 PM",
+      "endTime": "8:00 PM",
       "venue": "Santana Row",
       "address": "377 Santana Row, San Jose, CA 95128",
       "city": "san-jose",
       "category": "community",
       "cost": null,
-      "description": "DECEMBER 31, 2026  Ring in 2027 at Santana Row. Make New Year’s Eve unforgettable in the heart of San Jose with dinner, drinks, and midnight celebrations! Discover exclusive offers from your favorite restaurants and hotel. Dine, celebrate, and welcome an amazing 2027.Suspiro – Celebrate New Year’s Eve with a special NYE featured menu alongside the classic menu, served 11:30 AM to 11 PM on December 31 (reservations recommended). After dinner, head to SBAR for the Retro Glam Party, with special drinks made just for the occasion and a countdown to 2027, from 5 PM to 2 AM. The party is walk-in only, so anyone on the Row that night can join. Suspiro also serves brunch and its Trio de Ceviches on January 1 from 10:30 AM to 11 PM. Make a reservation HERE.Fitoor – Give your last night of 2026 a grand entrance at Fitoor’s GLAM & GLITZ New Year’s Eve celebration. Enjoy live entertainment, signature cocktails, small bites, a champagne toast, and a midnight balloon drop. Join us December 31 from 10:00 PM to 1:00 AM. Book your VIP table HERE.Oveja Negra (at Hotel Valencia) – Welcome 2027 beneath the stars in Oveja Negra’s tented courtyard at Hotel Valencia Santana Row on …",
-      "url": "https://santanarow.com/event/new-years-eve-on-the-row/",
+      "description": "Get in the Spirit of The Row sponsored by Lindeza! Join us for the first 3 Tuesdays in December from 6pm-8pm leading up to Christmas, for a live holiday show featuring local arts and community groups, Snow Showers in Park Valencia, free photos with Santa, balloons, and more.Spirit of The Row Entertainment Line-Up:Tuesday, December 1• San Jose Dance Theater• Greg Farbizio’s Vocal School• Volare Studio• Santa Clara Elite Dance Team• Archbishop Mitty High School• West Valley Dance Company• AoDai Festival• Children’s Musical TheaterTuesday, December 8• The New Ballet• Harker School• The Dance Company of Los Gatos• SheNova x Tingna kpop Dance Group• Sreenidhi Mudigonda• Almaden Spirit Athletics• Grupo Folklorico Los Laureles• Dancyn Studio• Dance Expressions• St Francis High School Dance TeamsTuesday, December 15• Fantasy Dance• Presentation High School Dance Team• NorCal Dance• San Francisco Dance Company• Fusion Dance Company• Greg Farbizio’s Vocal School• Natalie Ramskov",
+      "url": "https://santanarow.com/event/spirit-of-the-row/",
+      "source": "Santana Row",
+      "kidFriendly": true,
+      "occurrenceEvidence": {
+        "kind": "first-party-calendar",
+        "sourceUrl": "https://www.santanarow.com/events/",
+        "date": "2026-12-08",
+        "checkedAt": "2026-12-09T02:00:11.547Z"
+      }
+    },
+    {
+      "id": "08501729ca98",
+      "title": "Spirit of The Row",
+      "date": "2026-12-15",
+      "displayDate": "Tue, Dec 15",
+      "time": "6:00 PM",
+      "endTime": "8:00 PM",
+      "venue": "Santana Row",
+      "address": "377 Santana Row, San Jose, CA 95128",
+      "city": "san-jose",
+      "category": "community",
+      "cost": null,
+      "description": "Get in the Spirit of The Row sponsored by Lindeza! Join us for the first 3 Tuesdays in December from 6pm-8pm leading up to Christmas, for a live holiday show featuring local arts and community groups, Snow Showers in Park Valencia, free photos with Santa, balloons, and more.Spirit of The Row Entertainment Line-Up:Tuesday, December 1• San Jose Dance Theater• Greg Farbizio’s Vocal School• Volare Studio• Santa Clara Elite Dance Team• Archbishop Mitty High School• West Valley Dance Company• AoDai Festival• Children’s Musical TheaterTuesday, December 8• The New Ballet• Harker School• The Dance Company of Los Gatos• SheNova x Tingna kpop Dance Group• Sreenidhi Mudigonda• Almaden Spirit Athletics• Grupo Folklorico Los Laureles• Dancyn Studio• Dance Expressions• St Francis High School Dance TeamsTuesday, December 15• Fantasy Dance• Presentation High School Dance Team• NorCal Dance• San Francisco Dance Company• Fusion Dance Company• Greg Farbizio’s Vocal School• Natalie Ramskov",
+      "url": "https://santanarow.com/event/spirit-of-the-row/",
+      "source": "Santana Row",
+      "kidFriendly": true,
+      "occurrenceEvidence": {
+        "kind": "first-party-calendar",
+        "sourceUrl": "https://www.santanarow.com/events/",
+        "date": "2026-12-15",
+        "checkedAt": "2026-12-09T02:00:11.547Z"
+      }
+    },
+    {
+      "id": "b00bfa0c6f29",
+      "title": "Photos with Santa Claus",
+      "date": "2026-12-15",
+      "displayDate": "Tue, Dec 15",
+      "time": "6:00 PM",
+      "endTime": "8:00 PM",
+      "venue": "Santana Row",
+      "address": "377 Santana Row, San Jose, CA 95128",
+      "city": "san-jose",
+      "category": "community",
+      "cost": null,
+      "description": "DECEMBER 15, 2026  Get into the holiday spirit with free photos with Santa and Mrs. Claus in the Oak Tree Lounge (in front of Blue Bottle) on December 1, 8, and 15 from 6pm–8pm during Spirit of The Row—capture a festive moment with the merry duo!",
+      "url": "https://santanarow.com/event/photos-with-santa-claus/",
       "source": "Santana Row",
       "kidFriendly": false,
       "occurrenceEvidence": {
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
-        "date": "2026-12-31",
-        "checkedAt": "2026-12-08T21:33:16.169Z"
+        "date": "2026-12-15",
+        "checkedAt": "2026-12-09T02:00:11.548Z"
       }
     },
     {
@@ -1907,7 +1884,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1924,7 +1901,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-6",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1941,7 +1918,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-2",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1958,7 +1935,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-7",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1975,7 +1952,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-3",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1992,7 +1969,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-8",
       "source": "Opera San José",
       "kidFriendly": false
@@ -2009,7 +1986,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-4",
       "source": "Opera San José",
       "kidFriendly": false
@@ -3072,7 +3049,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-26",
         "date": "2026-12-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-08T21:33:35.340Z"
+        "checkedAt": "2026-12-09T02:00:37.686Z"
       }
     },
     {
@@ -3096,7 +3073,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-1",
         "date": "2026-12-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-08T21:33:35.340Z"
+        "checkedAt": "2026-12-09T02:00:37.686Z"
       }
     },
     {
@@ -3120,7 +3097,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-27",
         "date": "2026-12-11",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-08T21:33:35.341Z"
+        "checkedAt": "2026-12-09T02:00:37.686Z"
       }
     },
     {
@@ -3144,7 +3121,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-28",
         "date": "2026-12-14",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-08T21:33:35.342Z"
+        "checkedAt": "2026-12-09T02:00:37.689Z"
       }
     },
     {
@@ -3168,7 +3145,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/wang-leehom",
         "date": "2026-12-19",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-08T21:33:35.342Z"
+        "checkedAt": "2026-12-09T02:00:37.689Z"
       }
     },
     {
@@ -3192,7 +3169,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-29",
         "date": "2026-12-26",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-08T21:33:35.342Z"
+        "checkedAt": "2026-12-09T02:00:37.689Z"
       }
     },
     {
@@ -3216,7 +3193,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
         "date": "2026-12-27",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-08T21:33:35.342Z"
+        "checkedAt": "2026-12-09T02:00:37.689Z"
       }
     },
     {
@@ -3240,7 +3217,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-08T21:33:35.342Z"
+        "checkedAt": "2026-12-09T02:00:37.689Z"
       }
     },
     {
@@ -3264,7 +3241,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-08T21:33:35.342Z"
+        "checkedAt": "2026-12-09T02:00:37.689Z"
       }
     },
     {
@@ -3288,7 +3265,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-08T21:33:35.342Z"
+        "checkedAt": "2026-12-09T02:00:37.689Z"
       }
     },
     {
@@ -3312,7 +3289,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-32",
         "date": "2027-01-04",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-08T21:33:35.342Z"
+        "checkedAt": "2026-12-09T02:00:37.689Z"
       }
     },
     {
@@ -3336,7 +3313,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-33",
         "date": "2027-01-06",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-08T21:33:35.342Z"
+        "checkedAt": "2026-12-09T02:00:37.689Z"
       }
     },
     {
@@ -3830,6 +3807,23 @@
       "venue": "Books Inc. Pruneyard",
       "address": "1875 S Bascom Ave, Campbell, CA 95008",
       "city": "campbell",
+      "category": "arts",
+      "cost": null,
+      "description": "",
+      "url": "https://www.booksinc.com/pages/events",
+      "source": "Books Inc",
+      "kidFriendly": false
+    },
+    {
+      "id": "93ecbb89eb31",
+      "title": "CLARA WARD: POST VALENTINES DAY BOOK CELEBRATION",
+      "date": "2027-02-23",
+      "displayDate": "Tue, Feb 23",
+      "time": "4:34 PM",
+      "endTime": null,
+      "venue": "Books Inc. Mountain View",
+      "address": "317 Castro St, Mountain View, CA 94041",
+      "city": "mountain-view",
       "category": "arts",
       "cost": null,
       "description": "",
