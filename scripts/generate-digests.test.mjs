@@ -553,12 +553,25 @@ test("the regular digest generator recovers the December 8 Mountain View agenda 
   docketCity.pages[docketOrigin + "/api/v1/jurisdictions/ca/mountain-view/meetings?limit=60"] = {
     results: [{ body_name: "City Council", date: "2026-11-17", time: "5:00 PM", status: "Final" }],
   };
-  const { digests, prompts, log } = run({ mountainView: true, docketCity, now: "2026-12-09T11:30:00Z" });
+  const summary = "The Mountain View City Council's December 8, 2026, agenda covers a wide range of city business, " +
+    "including a county presentation on homelessness, several zoning, water, and parks rules up for final approval, " +
+    "and a proposed increase to the hotel tax. Items also include certifying the November 3 election results, " +
+    "city pay updates, and agreements for trails, streets, and the Shoreline golf course.";
+  const keyTopics = [
+    "Proposed ordinance to raise the city's Transient Occupancy (hotel) Tax rate to 15%, alongside park fee studies, a park project list, and park fees",
+  ];
+  const { digests, prompts, log } = run({
+    mountainView: true, docketCity, now: "2026-12-09T11:30:00Z", summary, keyTopics,
+  });
   const card = digests["mountain-view"];
   assert.equal(card.meetingDateIso, "2026-12-08");
   assert.equal(card.body, "City Council");
   assert.equal(card.sourceUrl, mountainViewDec8Agenda.sourceUrl);
   assert.equal(card.agendaArchiveUrl, mountainViewDec8Agenda.archiveUrl);
+  assert.equal(card.summary, summary.replace("Items also include certifying", "Other items include certification of"));
+  assert.deepEqual(card.keyTopics, [
+    "A proposed ordinance would raise the city's hotel tax (Transient Occupancy Tax) to 15%. A separate agenda item covers park fee studies, a park project list, and park fees.",
+  ]);
   assert.equal(card.carriedForward, undefined);
   assert.deepEqual(card.sourceHealth, { provider: "Legistar", status: "error", detail: "HTTP 403" });
   assert.match(log, /verified 2026-12-08 agenda from a verified agenda capture/);

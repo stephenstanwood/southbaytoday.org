@@ -152,6 +152,10 @@ export function polishCivicCopy(text, { cityId } = {}) {
         (original) => cityId === "los-gatos" ? "" : original)
       .replace("Also listed were several council-sponsored community events seeking approval to spend city funds and accept donations, and a proposal to establish the La Avenida Cultural District.",
         "The agenda also listed a proposal to establish the La Avenida Cultural District and requests to spend city funds and accept donations for several council-sponsored community events.")
+      .replace(
+        /\bItems also include certifying (?=the [A-Z][a-z]+ \d{1,2} election results, city pay updates, and agreements for trails, streets, and the Shoreline golf course\.$)/,
+        "Other items include certification of ",
+      )
       .replace("to irrigate nonfunctional turfgrass, and updating the recycled water service area",
         "to irrigate nonfunctional turfgrass and updating the recycled water service area")
       .replace("and considering an RV permit parking program on Caribbean Drive along with studying a safe parking pilot",
@@ -329,6 +333,14 @@ export function polishCivicTopic(text, options) {
     ).replace(
       /(for a \$[\d,.]+ increase) to fund balance\b/,
       "$1 in the fund balance",
+    );
+  }
+  // The December 8 Mountain View agenda lists park fees under item 6.1
+  // and the proposed hotel tax increase under item 7.1.
+  if (options?.cityId === "mountain-view" && typeof copy === "string") {
+    copy = copy.replace(
+      /^Proposed ordinance to raise the city's Transient Occupancy \(hotel\) Tax rate to (\d+(?:\.\d+)?%), alongside (park fee studies, a park project list, and park fees)\.?$/,
+      "A proposed ordinance would raise the city's hotel tax (Transient Occupancy Tax) to $1. A separate agenda item covers $2.",
     );
   }
   if (options?.cityId === "palo-alto" && typeof copy === "string") {
