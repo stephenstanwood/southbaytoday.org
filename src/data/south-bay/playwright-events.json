@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-09T02:01:25.518Z",
+    "generatedAt": "2026-12-09T06:09:20.880Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
-    "eventCount": 190,
+    "eventCount": 191,
     "sourceCount": 17,
     "sources": [
       "San Jose Jazz (3)",
@@ -19,7 +19,7 @@
       "Opera San José (7)",
       "TheatreWorks Silicon Valley (60)",
       "Levi's Stadium (1)",
-      "SAP Center (12)",
+      "SAP Center (13)",
       "The Tech Interactive (13)",
       "Books Inc (13)",
       "Peninsula Open Space Trust (1)"
@@ -253,8 +253,8 @@
         "id": "sap-center",
         "label": "SAP Center",
         "status": "ok",
-        "count": 12,
-        "liveCount": 12,
+        "count": 13,
+        "liveCount": 13,
         "error": null,
         "sources": [
           "SAP Center"
@@ -1109,7 +1109,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-09T02:00:11.539Z"
+        "checkedAt": "2026-12-09T06:08:13.390Z"
       }
     },
     {
@@ -1132,7 +1132,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-09T02:00:11.544Z"
+        "checkedAt": "2026-12-09T06:08:13.395Z"
       }
     },
     {
@@ -1155,7 +1155,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-13",
-        "checkedAt": "2026-12-09T02:00:11.544Z"
+        "checkedAt": "2026-12-09T06:08:13.396Z"
       }
     },
     {
@@ -1178,7 +1178,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-14",
-        "checkedAt": "2026-12-09T02:00:11.546Z"
+        "checkedAt": "2026-12-09T06:08:13.397Z"
       }
     },
     {
@@ -1201,7 +1201,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-08",
-        "checkedAt": "2026-12-09T02:00:11.547Z"
+        "checkedAt": "2026-12-09T06:08:13.398Z"
       }
     },
     {
@@ -1224,7 +1224,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-15",
-        "checkedAt": "2026-12-09T02:00:11.547Z"
+        "checkedAt": "2026-12-09T06:08:13.398Z"
       }
     },
     {
@@ -1247,7 +1247,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-15",
-        "checkedAt": "2026-12-09T02:00:11.548Z"
+        "checkedAt": "2026-12-09T06:08:13.398Z"
       }
     },
     {
@@ -3029,30 +3029,6 @@
       "kidFriendly": false
     },
     {
-      "id": "22f55169ecb2",
-      "title": "Sharks vs Kraken",
-      "date": "2026-12-08",
-      "displayDate": "Tue, Dec 8",
-      "time": "7:00 PM",
-      "endTime": null,
-      "venue": "SAP Center",
-      "address": "525 W Santa Clara St, San Jose, CA 95113",
-      "city": "san-jose",
-      "category": "sports",
-      "cost": "paid",
-      "description": "",
-      "url": "https://www.sapcenter.com/events/detail/sharks-vs-kings-26",
-      "source": "SAP Center",
-      "kidFriendly": false,
-      "occurrenceEvidence": {
-        "kind": "first-party-occurrence-page",
-        "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-26",
-        "date": "2026-12-08",
-        "time": "7:00 PM",
-        "checkedAt": "2026-12-09T02:00:37.686Z"
-      }
-    },
-    {
       "id": "277fc28ca3e5",
       "title": "San Jose Sea Lions vs. Seattle Torrent",
       "date": "2026-12-09",
@@ -3073,7 +3049,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-1",
         "date": "2026-12-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-09T02:00:37.686Z"
+        "checkedAt": "2026-12-09T06:08:37.203Z"
       }
     },
     {
@@ -3097,7 +3073,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-27",
         "date": "2026-12-11",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-09T02:00:37.686Z"
+        "checkedAt": "2026-12-09T06:08:37.204Z"
       }
     },
     {
@@ -3121,7 +3097,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-28",
         "date": "2026-12-14",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-09T02:00:37.689Z"
+        "checkedAt": "2026-12-09T06:08:37.207Z"
       }
     },
     {
@@ -3145,7 +3121,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/wang-leehom",
         "date": "2026-12-19",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-09T02:00:37.689Z"
+        "checkedAt": "2026-12-09T06:08:37.207Z"
       }
     },
     {
@@ -3169,7 +3145,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-29",
         "date": "2026-12-26",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-09T02:00:37.689Z"
+        "checkedAt": "2026-12-09T06:08:37.207Z"
       }
     },
     {
@@ -3193,7 +3169,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
         "date": "2026-12-27",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-09T02:00:37.689Z"
+        "checkedAt": "2026-12-09T06:08:37.207Z"
       }
     },
     {
@@ -3217,7 +3193,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-09T02:00:37.689Z"
+        "checkedAt": "2026-12-09T06:08:37.207Z"
       }
     },
     {
@@ -3241,7 +3217,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-09T02:00:37.689Z"
+        "checkedAt": "2026-12-09T06:08:37.207Z"
       }
     },
     {
@@ -3265,7 +3241,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-09T02:00:37.689Z"
+        "checkedAt": "2026-12-09T06:08:37.207Z"
       }
     },
     {
@@ -3289,7 +3265,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-32",
         "date": "2027-01-04",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-09T02:00:37.689Z"
+        "checkedAt": "2026-12-09T06:08:37.208Z"
       }
     },
     {
@@ -3313,8 +3289,49 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-33",
         "date": "2027-01-06",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-09T02:00:37.689Z"
+        "checkedAt": "2026-12-09T06:08:37.208Z"
       }
+    },
+    {
+      "id": "4dbe501f34c4",
+      "title": "Sharks vs Capitals — Sharks x Love Island",
+      "date": "2027-01-08",
+      "displayDate": "Fri, Jan 8",
+      "time": "7:00 PM",
+      "endTime": null,
+      "venue": "SAP Center",
+      "address": "525 W Santa Clara St, San Jose, CA 95113",
+      "city": "san-jose",
+      "category": "sports",
+      "cost": "paid",
+      "description": "Sharks x Love Island Tote Bag Giveaway Start the Party Before Puck Drop Kick off your Sharks game day at Breakaway Bay Party Zone, the ultimate pregame gathering spot. Get your crew together before puck drop and enjoy great food, entertainment, games and more before heading into the Tank to cheer on Team Teal. Whether you're celebrating a special occasion, hosting a company outing or just looking to make your Sharks night even more memorable, Breakaway Bay is where game day gets started. Your Breakaway Bay Admission Includes: Access to the Breakaway Bay Party Zone Rotating Food Truck (one meal per admission purchased) + one alcoholic beverage (cash bar afterwards). Themed Entertainment for two and a half hours before puck drop. Special Guest Appearances between 5-6:30. Photo spots and yard games. Special giveaway tote for all attendees. This is an external hospitality space OUTSIDE of SAP Center - a seperate Ticketmaster issued game ticket is needed to attend the game inside Questions? Please email Group Sales at GroupSales@SJSharks.com!",
+      "url": "https://www.sapcenter.com/events/detail/sharks-vs-kings-34",
+      "source": "SAP Center",
+      "kidFriendly": false,
+      "occurrenceEvidence": {
+        "kind": "first-party-occurrence-page",
+        "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-34",
+        "date": "2027-01-08",
+        "time": "7:00 PM",
+        "checkedAt": "2026-12-09T06:08:37.208Z"
+      }
+    },
+    {
+      "id": "22f55169ecb2",
+      "title": "Sharks vs Kraken",
+      "date": "2026-12-08",
+      "displayDate": "Tue, Dec 8",
+      "time": "7:00 PM",
+      "endTime": null,
+      "venue": "SAP Center",
+      "address": "525 W Santa Clara St, San Jose, CA 95113",
+      "city": "san-jose",
+      "category": "sports",
+      "cost": "paid",
+      "description": "",
+      "url": "https://www.sapcenter.com/events/detail/sharks-vs-kings-26",
+      "source": "SAP Center",
+      "kidFriendly": false
     },
     {
       "id": "a74177bcaf5f",
