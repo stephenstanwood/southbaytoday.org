@@ -41,6 +41,20 @@ The digest still cites the city’s official record, preserves the archive URL
 and records the Legistar error. Missing proof or a lagging archive keeps the
 published card and its freshness alert.
 
+On December 8, 2026, Mountain View's agenda vendor was offline and Docket City
+still ended at the November 17 council meeting. The generator can use the
+reviewed December 8 agenda capture during a Legistar outage. Legigram's
+public copy includes the original Legistar event 3370, the final agenda status
+and 18 numbered items. All 18 item numbers and titles match [the independent
+agenda listing](https://areamatter.com/ca/mountain-view/city-council-7916ba068d).
+The city's calendar and [official meeting
+detail](https://mountainview.legistar.com/MeetingDetail.aspx?GUID=D39CE018-E9FB-4EF3-AC1B-7A34BA76E053&ID=1352192)
+confirm the body and the 6:30 p.m. Pacific regular session. The capture is
+eligible after that start time and yields to a newer published digest or
+newer confirmed council meeting that has started. The runtime reads the
+checked-in capture and keeps the official record and archive links with the
+digest.
+
 ## Mini runtime
 
 As verified October 28, 2026, native Claude `CCDScheduledTasks` runs the enabled

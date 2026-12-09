@@ -6,7 +6,9 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { polishCivicCopy, polishCivicModifiers, polishCivicTopic } from "./lib/civic-copy.mjs";
+import { recoverCapturedLegistarAgenda } from "./lib/digest-source.mjs";
 import { recoverDocketCityDigest } from "./lib/docket-city-digest.mjs";
+import mountainViewDec8Agenda from "./lib/verified-agendas/mountain-view-2026-12-08.json" with { type: "json" };
 
 const scripts = dirname(fileURLToPath(import.meta.url));
 const cities = ["campbell", "saratoga", "los-altos", "los-gatos", "san-jose", "mountain-view", "sunnyvale", "cupertino", "santa-clara", "milpitas", "palo-alto"];
@@ -544,6 +546,52 @@ test("Mountain View recovers its latest council agenda when newer advisory meeti
   assert.equal(card.carriedForward, undefined);
   assert.match(log, /recovered verified City Council agenda \(2026-11-17\) from Legistar/);
   assert.match(log, /digest-cache.+mountain-view.+reused result/);
+});
+
+test("the regular digest generator recovers the December 8 Mountain View agenda when the live archives lag", () => {
+  const docketCity = docketFixture();
+  docketCity.pages[docketOrigin + "/api/v1/jurisdictions/ca/mountain-view/meetings?limit=60"] = {
+    results: [{ body_name: "City Council", date: "2026-11-17", time: "5:00 PM", status: "Final" }],
+  };
+  const { digests, prompts, log } = run({ mountainView: true, docketCity, now: "2026-12-09T11:30:00Z" });
+  const card = digests["mountain-view"];
+  assert.equal(card.meetingDateIso, "2026-12-08");
+  assert.equal(card.body, "City Council");
+  assert.equal(card.sourceUrl, mountainViewDec8Agenda.sourceUrl);
+  assert.equal(card.agendaArchiveUrl, mountainViewDec8Agenda.archiveUrl);
+  assert.equal(card.carriedForward, undefined);
+  assert.deepEqual(card.sourceHealth, { provider: "Legistar", status: "error", detail: "HTTP 403" });
+  assert.match(log, /verified 2026-12-08 agenda from a verified agenda capture/);
+  const prompt = prompts.find(call => call.messages[0].content.includes("Mountain View, CA")).messages[0].content;
+  const numbers = [...prompt.matchAll(/^(?:Agenda highlights: )?([3467]\.\d+) /gm)].map(match => match[1]);
+  assert.deepEqual(numbers, [
+    "3.1", "4.1", "4.2", "4.3", "4.4", "4.5", "4.6", "4.7", "4.8", "4.9", "4.10", "4.11",
+    "4.12", "4.13", "4.14", "6.1", "6.2", "7.1",
+  ]);
+  assert.match(prompt, /Historic Register Update and Downtown Historic District Initiation/);
+  assert.doesNotMatch(prompt, /Neighborhood Meetings and Neighborhood Grant Program Review/);
+});
+
+test("the captured agenda cannot bypass completeness, identity, or the published and calendar dates", () => {
+  const options = {
+    config: { legistarApi: "mountainview", stoaCity: "Mountain View" },
+    today: "2026-12-08", clock: "18:30", publishedDate: "2026-11-17", stoaArchive: [],
+  };
+  assert.equal(recoverCapturedLegistarAgenda(mountainViewDec8Agenda, options)?.date, "2026-12-08");
+  assert.equal(recoverCapturedLegistarAgenda(mountainViewDec8Agenda, { ...options, clock: "18:29" }), null);
+  assert.equal(recoverCapturedLegistarAgenda(mountainViewDec8Agenda, { ...options, publishedDate: "2026-12-09" }), null);
+  const incomplete = { ...mountainViewDec8Agenda, items: mountainViewDec8Agenda.items.slice(0, -1) };
+  assert.equal(recoverCapturedLegistarAgenda(incomplete, options), null);
+  const stoaArchive = [{ city: "Mountain View", date: "2026-12-08", legistarEventId: 3370, legistarBodyName: "Planning Commission" }];
+  assert.equal(recoverCapturedLegistarAgenda(mountainViewDec8Agenda, { ...options, stoaArchive }), null);
+  const calendar = {
+    date: "2026-12-15", startTime: "18:30", closedSession: false, bodyName: "City Council",
+    confirmation: {
+      status: "confirmed", provider: "legistar", observedDate: "2026-12-15",
+      sourceUrl: "https://mountainview.legistar.com/Calendar.aspx",
+    },
+  };
+  assert.equal(recoverCapturedLegistarAgenda(mountainViewDec8Agenda, { ...options, calendar, today: "2026-12-15" }), null);
 });
 
 const sunnyvaleCalendar = {
