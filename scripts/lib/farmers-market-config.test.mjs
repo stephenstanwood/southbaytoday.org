@@ -117,6 +117,17 @@ test("the Food calendar skips downtown San Jose's announced winter break", () =>
   }
 });
 
+test("the Food calendar skips the Milpitas market's December 20 closure", () => {
+  for (const [date, open] of [
+    ["2026-12-13", true],
+    ["2026-12-20", false],
+    ["2026-12-27", true],
+  ]) {
+    const markets = farmersMarketsForWeek(date).find((day) => day.date === date)?.markets ?? [];
+    assert.equal(markets.some(({ id }) => id === "milpitas-market"), open, date);
+  }
+});
+
 test("the Food calendar offers the Los Altos market only within published seasons", () => {
   const marketId = "los-altos-village-market";
   for (const [date, open] of [

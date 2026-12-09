@@ -233,6 +233,8 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     category: "market",
     recurrence: "weekly",
     days: ["sunday"],
+    // PCFMA's market alert: https://www.pcfma.org/milpitas
+    excludedDates: ["2026-12-20"],
     time: "8am – 1pm",
     cost: "free",
     kidFriendly: true,
