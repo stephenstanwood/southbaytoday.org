@@ -27624,7 +27624,7 @@
       "displayDate": "Wed, Jan 27",
       "time": "9:00 AM",
       "endTime": "6:00 PM",
-      "venue": "TBD",
+      "venue": null,
       "address": "",
       "city": "san-jose",
       "category": "education",
@@ -27636,7 +27636,10 @@
       "kidFriendly": false,
       "audienceAge": "all",
       "blurb": "Meet representatives from Stack Infrastructure, a digital infrastructure company, and learn about job openings.",
-      "firstSeenAt": "2026-12-09T10:24:20.641Z"
+      "firstSeenAt": "2026-12-09T10:24:20.641Z",
+      "attendanceStatus": "needs-confirmation",
+      "registration": "required",
+      "attendanceNote": "Book a 30-minute interview on January 27 or 28. Slots run from 9 AM to 6 PM both days. Bring a résumé and photo ID. Check the organizer’s signup page for the location."
     },
     {
       "id": "midpen-0fac5c525aab2730",
@@ -34380,11 +34383,11 @@
       "displayDate": "Sat, Jan 23",
       "time": "2:00 PM",
       "endTime": "4:00 PM",
-      "venue": null,
-      "address": "",
+      "venue": "Provident Credit Union Event Center",
+      "address": "290 S. 7th St., San Jose, CA 95112",
       "city": "san-jose",
       "category": "sports",
-      "cost": null,
+      "cost": "paid",
       "description": "",
       "url": "https://events.sjsu.edu/event/mens-basketball-san-jose-state-vs-nevada-7249",
       "source": "SJSU Events",
@@ -35054,7 +35057,9 @@
       "audienceAge": "all",
       "blurb": "Hear the Takács Quartet perform a program that includes a Beethoven string quartet in B-flat major.",
       "photoRef": "places/ChIJxfWisLvMj4ARLNfwpDgtJyY/photos/AV-0GLeYnXwooDK3ebNSr2_PoAPS0bQwZi9DQf4azkd2EgTiXeMkq98dgGL14e5_ljOwv7R8AGEdQM7DdEkV50DScVjBrSNje5thwxRBEPy3NwW_ZdTn66JxN2KvuFD3C8I6--zM7Qto1NlSgNE0RFZLyJnIRjNQDHUKFYAucwjCfIrfXXz0Wz8itMeqRF41f4c2g9OHn4eRq8yMIl-HX7GJaUOJ6Zf3h-6iCz4v4NzxM61M2G4VEwy7iSJNNcYhoCiq_L5RWANWI9JC9asBzCY8atWcjsBGz1HCfesDmBqI18mNqV95axk4esBnTsN_dacxhA_DIG0IoOLh9s7-Uhgg1gDB-9ee6nPEtB_hgNHjat67L5cGz9hbwWntte3cgEuI06gULIqX-zkv5UrrAXeF2iR00G4",
-      "firstSeenAt": "2026-12-09T10:24:20.641Z"
+      "firstSeenAt": "2026-12-09T10:24:20.641Z",
+      "costNote": "Pay-what-you-can tickets.",
+      "attendanceNote": "Tickets are pay what you can."
     },
     {
       "id": "sc-warriors-d64a0166dc1097ad",

@@ -3543,6 +3543,8 @@ const CORRECTIONS = [
     ["2027-01-13", "mens-basketball-san-jose-state-vs-grand-canyon-7050"],
     ["2027-01-16", "womens-basketball-san-jose-state-vs-air-force-7809"],
     ["2027-01-20", "womens-basketball-san-jose-state-vs-new-mexico-713"],
+    // https://sjsuspartans.com/boxscore/8951
+    ["2027-01-23", "mens-basketball-san-jose-state-vs-nevada-7249"],
   ].map(([date, slug]) => ({
     date,
     matches: event => event.source === "SJSU Events" && event.city === "san-jose" && !event.virtual
@@ -3559,6 +3561,31 @@ const CORRECTIONS = [
       };
     },
   })),
+  // SJSU lists pay-what-you-can tickets without a fixed price.
+  // https://events.sjsu.edu/event/the-takacs-quartet-concert
+  {
+    date: "2027-01-23",
+    matches: event => event.source === "SJSU Events"
+      && event.url === "https://events.sjsu.edu/event/the-takacs-quartet-concert"
+      && !event.cost && !event.costNote,
+    facts: { costNote: "Pay-what-you-can tickets." },
+    appendAttendanceNote: "Tickets are pay what you can.",
+  },
+  // The employer lists two interview days and a signup form with 30-minute
+  // slots. Its public event page still gives the location as TBD.
+  // https://stackinfra.swoogo.com/svy-critical-ops-hiring-jan27
+  // https://stackinfra.swoogo.com/svy-critical-ops-hiring-jan27/register
+  {
+    date: "2027-01-27",
+    matches: event => event.source === "SJSU Events"
+      && event.url === "https://events.sjsu.edu/event/stack-infrastructure-hiring-event",
+    facts: event => ({
+      ...(!event.address && (!event.venue || /^(?:TBD|San Jose State University)$/i.test(event.venue))
+        ? { venue: null, attendanceStatus: "needs-confirmation" } : {}),
+      registration: event.registration ?? REGISTRATION_REQUIRED,
+    }),
+    appendAttendanceNote: "Book a 30-minute interview on January 27 or 28. Slots run from 9 AM to 6 PM both days. Bring a résumé and photo ID. Check the organizer’s signup page for the location.",
+  },
   // The athletics schedule identifies both UNLV matches at Spartan Gym.
   // This rule is for the Thursday 3 PM listing in the campus calendar.
   // https://sjsuspartans.com/news/2026/11/17/this-week-in-spartan-athletics-november-17-22

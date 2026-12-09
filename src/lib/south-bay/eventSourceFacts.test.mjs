@@ -19,6 +19,60 @@ import { isEventPublishable, showtimeEvidenceMatchesUrl } from "./eventOccurrenc
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, registrationLabel, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("SJSU calendar corrections retain verified January venue and admission details", () => {
+  const nevada = {
+    source: "SJSU Events",
+    city: "san-jose",
+    date: "2027-01-23",
+    url: "https://events.sjsu.edu/event/mens-basketball-san-jose-state-vs-nevada-7249",
+    time: "2:00 PM",
+    venue: null,
+    address: "",
+    cost: null,
+  };
+  const game = applyVerifiedEventFacts(nevada);
+  assert.equal(game.venue, "Provident Credit Union Event Center");
+  assert.equal(game.address, "290 S. 7th St., San Jose, CA 95112");
+  assert.equal(game.cost, "paid");
+  assert.equal(game.time, nevada.time);
+  const moved = { ...nevada, venue: "Different Arena", address: "1 Example Way" };
+  assert.equal(applyVerifiedEventFacts(moved).venue, moved.venue);
+
+  const takacs = {
+    source: "SJSU Events",
+    date: "2027-01-23",
+    url: "https://events.sjsu.edu/event/the-takacs-quartet-concert",
+    cost: null,
+  };
+  const concert = applyVerifiedEventFacts(takacs);
+  assert.equal(concert.cost, null);
+  assert.equal(concert.attendanceNote, "Tickets are pay what you can.");
+  assert.deepEqual(applyVerifiedEventFacts(concert), concert);
+  assert.deepEqual(applyVerifiedEventFacts({ ...takacs, date: "2027-01-24" }), { ...takacs, date: "2027-01-24" });
+});
+
+test("STACK interview signup shows both organizer dates and requires a confirmed venue", () => {
+  const listing = {
+    source: "SJSU Events",
+    date: "2027-01-27",
+    url: "https://events.sjsu.edu/event/stack-infrastructure-hiring-event",
+    venue: "TBD",
+    address: "",
+  };
+  const event = applyVerifiedEventFacts(listing);
+  assert.equal(event.venue, null);
+  assert.equal(requiresAttendanceConfirmation(event), true);
+  assert.equal(requiresAdvanceRegistration(event), true);
+  assert.match(event.attendanceNote, /30-minute interview on January 27 or 28/);
+  assert.deepEqual(applyVerifiedEventFacts(event), event);
+
+  const sourceUpdate = { ...listing, venue: "New Venue", address: "1 Example Way", registration: "full" };
+  const updated = applyVerifiedEventFacts(sourceUpdate);
+  assert.equal(updated.venue, sourceUpdate.venue);
+  assert.equal(updated.registration, "full");
+  assert.equal(requiresAttendanceConfirmation(updated), false);
+});
+
 test("dated San José library listings preserve the conflict between the signup panel and the description", () => {
   const cases = [
     {
