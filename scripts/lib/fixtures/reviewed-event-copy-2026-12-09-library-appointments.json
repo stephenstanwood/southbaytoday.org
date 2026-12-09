@@ -1,0 +1,68 @@
+{
+  "baseRevision": "f416f0dcc1c517f600a8d66ea60b5e694f7e2e43",
+  "priorPhraseEdits": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Do you need to brush up on your computer skills? Whether you need assistance putting together a Word document, Excel spreadsheet, or PowerPoint presentation, submitting an online job application or a government document, or learning a new online tool, our experienced and dedicated tech tutor can help!",
+      "after": "A tech tutor can help you create a Word document, Excel spreadsheet, or PowerPoint presentation. You can also get help submitting online job applications or government documents, or learning to use a new online tool."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Register by calling the Rose Garden Branch Library at 408-808-3070 or in person during the library's open hours.",
+      "after": "To make an appointment, call the Rose Garden Branch Library at 408-808-3070 or visit during library hours."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "December 12th is a repeat of the class taught on December 5th. On December 12th, priority will be given to students who did not attend December 5th.",
+      "after": "The December 12 session repeats the December 5 class. On December 12, students who missed the December 5 class have priority."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Registration closes at 12 PM the day before class. However, if seats are still available, students in grades 4-8 can walk in on Saturday if they arrive before 3 PM to sign in.",
+      "after": "Advance registration closes at 12 PM the day before class. If seats are still available, students in grades 4–8 can walk in and sign in before 3 PM on Saturday."
+    }
+  ],
+  "cases": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6920f0bad6833e76917eb5ed",
+          "date": "2026-12-10",
+          "title": "1-on-1 Tech Assistance / Asistencia tecnológica",
+          "venue": "Rose Garden Library",
+          "url": "https://sjpl.bibliocommons.com/events/6920f0bad6833e76917eb5ed"
+        },
+        {
+          "id": "sjpl-6920f111c313c23700e355ad",
+          "date": "2026-12-12",
+          "title": "1-on-1 Tech Assistance (In-Person)",
+          "venue": "Rose Garden Library",
+          "url": "https://sjpl.bibliocommons.com/events/6920f111c313c23700e355ad"
+        }
+      ],
+      "refreshed": "Do you need to brush up your computer skills? Whether you need assistance putting together a Word document, Excel spreadsheet, or PowerPoint presentation, or receiving help submitting an online job application or other government document to learning a new online tool, our experienced and dedicated tech tutor can help! Sessions are 30 minutes and appointments are highly encouraged, though drop-ins can be taken on a first come-first-serve basis if times are available. Register by calling the Rose Garden Branch Library at 408-808-3070 or in person during the library's open hours. Free.",
+      "reviewed": "A tech tutor can help you create a Word document, Excel spreadsheet, or PowerPoint presentation. You can also get help submitting online job applications or government documents, or learning to use a new online tool. Sessions last 30 minutes. Appointments are strongly encouraged. Drop-ins are welcome on a first-come, first-served basis when slots are available. To make an appointment, call the Rose Garden Branch Library at 408-808-3070 or visit during library hours. Free."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sjpl-6ac3c7f7ebad2200454330e1",
+          "date": "2026-12-12",
+          "title": "Everyone Can Code: Sphero Bolt Robot with Sphero Edu App",
+          "venue": "King Library",
+          "url": "https://sjpl.bibliocommons.com/events/6ac3c7f7ebad2200454330e1"
+        }
+      ],
+      "refreshed": "Learn JavaScript coding and robotics by programming a Sphero Bolt on iPads, with a program geared to kids in grades 4-8.",
+      "reviewed": "Kids in grades 4–8 can use iPads to program Sphero Bolt robots and learn JavaScript and robotics."
+    }
+  ]
+}

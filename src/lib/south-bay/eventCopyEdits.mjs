@@ -438,6 +438,16 @@ const EDITS = {
     ],
     description: [
       [
+        "December 12th is a repeat of the class taught on December 5th. On December 12th, priority will be given to students who did not attend December 5th.",
+        "The December 12 session repeats the December 5 class. On December 12, students who missed the December 5 class have priority.",
+      ],
+      [
+        "Registration closes at 12 PM the day before class. However, if seats are still available, students in grades 4-8 can " +
+          "walk in on Saturday if they arrive before 3 PM to sign in.",
+        "Advance registration closes at 12 PM the day before class. If seats are still available, students in grades 4–8 can " +
+          "walk in and sign in before 3 PM on Saturday.",
+      ],
+      [
         "Viruses cause many common illnesses, including the COVID-19 global pandemic six years ago.",
         "Viruses cause many common illnesses. One caused the global COVID-19 pandemic six years ago.",
       ],
@@ -3229,6 +3239,17 @@ const EDITS = {
       ],
       ["submitting an online job application or other government document", "submitting an online job application or a government document"],
       [
+        "Do you need to brush up on your computer skills? Whether you need assistance putting together a Word document, " +
+          "Excel spreadsheet, or PowerPoint presentation, submitting an online job application or a government document, or " +
+          "learning a new online tool, our experienced and dedicated tech tutor can help!",
+        "A tech tutor can help you create a Word document, Excel spreadsheet, or PowerPoint presentation. You can also get " +
+          "help submitting online job applications or government documents, or learning to use a new online tool.",
+      ],
+      [
+        /\bRegister by calling the Rose Garden Branch Library at (\d{3}-\d{3}-\d{4}) or in person during the library's open hours\./g,
+        "To make an appointment, call the Rose Garden Branch Library at $1 or visit during library hours.",
+      ],
+      [
         /Sessions are (\d+) minutes and appointments are highly encouraged, though drop-ins can be taken on a first-come, first-served basis if times are available\./g,
         "Sessions last $1 minutes. Appointments are strongly encouraged. Drop-ins are welcome on a first-come, first-served basis when slots are available.",
       ],
@@ -3530,6 +3551,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Learn JavaScript coding and robotics by programming a Sphero Bolt on iPads, with a program geared to kids in grades 4-8.",
+        "Kids in grades 4–8 can use iPads to program Sphero Bolt robots and learn JavaScript and robotics.",
+      ],
       [
         "Learn what a virus actually is and how viruses spread in a kids' science session that starts from the COVID-19 pandemic.",
         "Learn what viruses are and how they spread in a kids' science program that uses the COVID-19 pandemic as an example.",
