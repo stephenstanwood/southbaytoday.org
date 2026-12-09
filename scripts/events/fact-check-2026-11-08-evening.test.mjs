@@ -37,6 +37,38 @@ test("the actual Chinese-only library records retain the second-Thursday art ses
   }
 });
 
+test("new Calabazas listings use the Chinese activity on the second Thursday", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: new Date("2026-12-09T09:00:00Z") });
+  const { events, ...entities } = fixture.library.entities;
+  const program = Object.values(events)[0];
+  const listings = [
+    { id: "art", date: "2026-12-10", description: program.definition.description },
+    { id: "other-week", date: "2026-12-17", description: program.definition.description },
+    { id: "different-activity", date: "2026-12-10", description: "中文故事 / 唱歌跳舞" },
+  ].map(({ id, date, description }) => [id, {
+    ...program,
+    id,
+    definition: {
+      ...program.definition,
+      start: `${date}T10:30`,
+      end: `${date}T11:00`,
+      description,
+    },
+  }]);
+
+  let page = 0;
+  t.mock.method(globalThis, "fetch", async () => new Response(JSON.stringify(
+    page++ === 0 ? { entities: { ...entities, events: Object.fromEntries(listings) } } : { entities: { events: {} } },
+  )));
+  const [art, otherWeek, differentActivity] = await fetchBiblioEvents("sjpl", "San Jose Public Library", () => "san-jose");
+  assert.match(art.description, /art activities in Mandarin and English/);
+  assert.match(art.blurb, /art activity in Mandarin and English/);
+  assert.match(art.attendanceNote, /30 分钟/);
+  assert.equal(art.time, "10:30 AM");
+  assert.equal(otherWeek.blurb, undefined);
+  assert.equal(differentActivity.blurb, undefined);
+});
+
 test("the translated occurrence details stay on the verified date and exact library identities", () => {
   for (const event of fixture.published) {
     for (const other of [

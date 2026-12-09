@@ -75,7 +75,7 @@ import { stripHtml } from "./lib/event-html.mjs";
 import { paloAltoPlayersTicketSource, paloAltoPlayersOccurrence } from "./lib/palo-alto-players-events.mjs";
 import { fetchMhpItems, MHP_CALENDAR_URL } from "./lib/mexican-heritage-plaza-events.mjs";
 import { audienceLabelsInviteKids, classifyAudienceAge, titleHasAdultMinimum } from "../src/lib/south-bay/audienceAge.mjs";
-import { applyVerifiedEventFacts, isVerifiedExhibitReopening } from "../src/lib/south-bay/eventSourceFacts.mjs";
+import { applyVerifiedEventFacts, calabazasMandarinArtCopy, isVerifiedExhibitReopening } from "../src/lib/south-bay/eventSourceFacts.mjs";
 import { normalizeAbsoluteHttpUrl } from "../src/lib/south-bay/httpUrl.mjs";
 import { isTitleOnlyDescription } from "../src/lib/south-bay/eventCopyEdits.mjs";
 import { canonicalHistorySjUrl, historySjEndTime, inferHistorySjCost, parseHistorySjDateRange, parseHistorySjLocation } from "./lib/history-sj.mjs";
@@ -6743,7 +6743,7 @@ async function fetchBiblioEvents(libraryId, libraryName, cityMapper) {
         });
         const displayVenue = place.venue;
 
-        results.push({
+        const listing = {
           id: `${libraryId}-${ev.id}`,
           title,
           ...occurrence.fields,
@@ -6766,7 +6766,9 @@ async function fetchBiblioEvents(libraryId, libraryName, cityMapper) {
             const name = typeof a === "string" ? a : a?.name || "";
             return /child|teen|family|baby|toddler/i.test(name);
           }) || /\b(kid|child|family|story|youth|teen|toddler|baby|preschool|infant|lap[-\s]?sit|puppet show|ages?\s*\d|grades?\s+[K0-9])/i.test(title + " " + stripHtml(desc)),
-        });
+        };
+        // Read the branch's localized activity before display cleanup.
+        results.push(Object.assign(listing, calabazasMandarinArtCopy(listing)));
       }
     }
 

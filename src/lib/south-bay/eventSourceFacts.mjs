@@ -22,6 +22,23 @@ const RINCONADA_STUDY_COPY = [[RINCONADA_STUDY_END, "Wednesday, December 9: 4:00
 const CAMBRIAN_OPENING_TICKETS = /\s*(?:A limited number of tickets will be distributed at the Information Desk when the Library opens|The library starts handing out a limited number of tickets at the information desk when the branch opens)\./i;
 const STORYTIME_EARLY_TICKETS = /\s*A limited number of tickets will be distributed at the Information Desk 30 minutes prior to the start of Storytime\./i;
 
+const CALABAZAS_MANDARIN_ART_DESCRIPTION = "This second-Thursday family session offers art activities in Mandarin and English.";
+const CALABAZAS_MANDARIN_ART_BLURB = "Join a family art activity in Mandarin and English at Calabazas Library's second-Thursday session.";
+
+// The series title describes stories and songs, but the branch publishes a
+// different activity in Chinese on the second Thursday of each month.
+// https://sjpl.bibliocommons.com/v2/events/6a7e0a6ed4b10d00300645c2
+export function calabazasMandarinArtCopy(event) {
+  if (event.source !== "San Jose Public Library" || event.venue !== "Calabazas Library"
+      || !/^2nd[ _]+Mandarin Stories and Songs\b/i.test(event.title || "")
+      || !/第二[個个]星期四\s*[:：]\s*中英[雙双][語语]小小[藝艺][術术]活[動动]/u.test(event.description || "")) return null;
+
+  const day = new Date(`${event.date}T12:00:00Z`);
+  if (day.getUTCDay() !== 4 || day.getUTCDate() < 8 || day.getUTCDate() > 14) return null;
+
+  return { description: CALABAZAS_MANDARIN_ART_DESCRIPTION, blurb: CALABAZAS_MANDARIN_ART_BLURB };
+}
+
 const PANAMA_DECEPTION_REMINDER = /\s*\bRegistration is not required, but (?:registering )?means you will receive a reminder email the day before\.?/i;
 const TURKEY_TROT_RACE_INFO = "https://www.svturkeytrot.com/general-race-info/";
 const SUNNYVALE_DECEMBER_ACTIVITIES = "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/4335026";
@@ -5742,19 +5759,22 @@ const CORRECTIONS = [
     matches: event => /^https:\/\/www\.eventbrite\.com\/e\/fred-korematsu-day-of-civil-liberties-the-constitution-tickets-2003742722422\/?(?:[?#].*)?$/.test(event.url || ""),
     facts: { category: "community", cost: "free" },
   },
-  // The exact SJPL records publish a Mandarin/English art activity on the
-  // second Thursday. Their Chinese-only body was lost during display cleanup,
-  // leaving the series title to generate an incorrect stories-and-songs blurb.
-  // Translate only these verified November 12 sessions, including walk-up
-  // ticket pickup; this list neither projects dates nor changes the clocks.
-  // Evidence: docs/qa/2026-11-08-0207z-fact-check.md.
-  ...["6a7e0aa9d4b10d0030064609", "6a7e0a6ed4b10d00300645be"].map(id => ({
-    date: "2026-11-12",
+  // Retained November and December rows can lack the Chinese schedule that
+  // fresh BiblioCommons records carry. Both dated listings give the same
+  // walk-up ticket terms. November evidence: docs/qa/2026-11-08-0207z-fact-check.md.
+  ...[
+    ["2026-11-12", "6a7e0aa9d4b10d0030064609"],
+    ["2026-11-12", "6a7e0a6ed4b10d00300645be"],
+    ["2026-12-10", "6a7e0aa9d4b10d003006460d"],
+    ["2026-12-10", "6a7e0a6ed4b10d00300645c2"],
+  ].map(([date, id]) => ({
+    date,
     url: `https://sjpl.bibliocommons.com/events/${id}`,
+    aliasUrls: [`https://sjpl.bibliocommons.com/v2/events/${id}`],
     facts: {
-      description: "This second-Thursday family session offers art activities in Mandarin and English. Free, with limited seating. Tickets are available at the Information Desk 30 minutes before the program starts.",
+      description: CALABAZAS_MANDARIN_ART_DESCRIPTION + " Free, with limited seating. Tickets are available at the Information Desk 30 minutes before the program starts.",
       attendanceNote: "Limited seating. Tickets are available at the Information Desk 30 minutes before the program starts.",
-      blurb: "Join a family art activity in Mandarin and English at Calabazas Library's second-Thursday session.",
+      blurb: CALABAZAS_MANDARIN_ART_BLURB,
     },
   })),
   // The Improv's own dated Event offers say SoldOut and its show cards offer
