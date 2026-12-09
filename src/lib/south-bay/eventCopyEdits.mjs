@@ -2884,6 +2884,10 @@ const EDITS = {
         "Learn about teen volunteer opportunities at our meetings on the second Friday of each month.",
       ],
       [
+        "If you are new to volunteering with San Jose Public Library, please check out Teens Reach: Community Service for more information.",
+        "If you're new to volunteering with the San José Public Library, see the Teens Reach: Community Service page.",
+      ],
+      [
         /This program is for teens, ages (\d+)[-–](\d+), who are new to volunteering for Teens Reach at the Joyce Ellington Branch Library\./g,
         "This program is for teens ages $1–$2 who are new to volunteering with Teens Reach at the Joyce Ellington Branch Library.",
       ],
