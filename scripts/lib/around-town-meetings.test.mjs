@@ -51,14 +51,15 @@ test("the Keys School zoning correction survives a regenerated headline and summ
   assert.deepEqual(polishAroundTownItem(withCorrectZoning), { ...withCorrectZoning, headline: old.headline });
 });
 
-test("Los Gatos reorganization cites the dated Town Council notice", () => {
+test("Los Gatos reorganization cites the amended Town Council agenda", () => {
   const draft = { cityId: "los-gatos", date: "2026-12-08", sourceRecordId: "12", meetingBody: "City Council",
     headline: "Los Gatos to pick new mayor and vice mayor Dec. 8", summary: "The council agenda lists an election.",
-    sourceUrl: "https://losgatos-ca.municodemeetings.com/" };
+    sourceUrl: "https://www.losgatosca.gov/m/newsflash/home/detail/3046" };
   const corrected = polishAroundTownItem(draft);
   assert.equal(corrected.meetingBody, "Town Council");
-  assert.equal(corrected.sourceUrl, "https://www.losgatosca.gov/m/newsflash/home/detail/3046");
-  assert.match(corrected.summary, /scheduled a Dec. 8 swearing-in/);
+  assert.equal(corrected.sourceUrl, "https://mccmeetings.blob.core.usgovcloudapi.net/losgatos-pubu/MEET-Packet-2e9e7bfefb53479ba182a6df306eb0d3.pdf");
+  assert.match(corrected.summary, /accepting the certified Nov\. 3 election results/);
+  assert.match(corrected.summary, /electing a mayor and vice mayor/);
   assert.deepEqual(polishAroundTownItem(corrected), corrected);
   const otherMeeting = { ...draft, sourceRecordId: "13" };
   assert.deepEqual(polishAroundTownItem(otherMeeting), otherMeeting);

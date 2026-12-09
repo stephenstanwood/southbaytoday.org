@@ -256,14 +256,14 @@ export function polishCivicCopy(text, { cityId } = {}) {
 }
 
 export function polishAroundTownItem(item) {
-  // The dated Town notice confirms the body and the reorganization agenda.
+  // The amended agenda confirms the body and the December 8 business.
   if (item.cityId === "los-gatos" && item.date === "2026-12-08" && item.sourceRecordId === "12") {
     return {
       ...item,
-      headline: "Town notice set Dec. 8 for Los Gatos council reorganization",
-      summary: "The Town of Los Gatos scheduled a Dec. 8 swearing-in and Town Council reorganization. The notice said the council would choose its mayor and vice mayor for 2026–27 and acknowledge the certification of the November election.",
+      headline: "Dec. 8 agenda listed Los Gatos council reorganization",
+      summary: "The Dec. 8 special meeting agenda called for accepting the certified Nov. 3 election results, recognizing Mayor Rob Moore and two outgoing councilmembers, and electing a mayor and vice mayor.",
       meetingBody: "Town Council",
-      sourceUrl: "https://www.losgatosca.gov/m/newsflash/home/detail/3046",
+      sourceUrl: "https://mccmeetings.blob.core.usgovcloudapi.net/losgatos-pubu/MEET-Packet-2e9e7bfefb53479ba182a6df306eb0d3.pdf",
     };
   }
 
