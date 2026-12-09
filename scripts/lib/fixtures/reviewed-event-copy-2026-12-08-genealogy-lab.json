@@ -1,0 +1,43 @@
+{
+  "baseRevision": "1a95d4ae7d9ae0919ca1d8310835a0cebb906161",
+  "priorPhraseEdits": [
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "before": "(e.g., a computer, reference materials, notebook)",
+      "after": "(e.g., a computer, reference materials, or a notebook)"
+    }
+  ],
+  "cases": [
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sccl-6b04cae804009d00338ab427",
+          "title": "Genealogy Lab",
+          "venue": "Los Altos Library",
+          "url": "https://sccl.bibliocommons.com/events/6b04cae804009d00338ab427",
+          "date": "2027-01-08"
+        }
+      ],
+      "refreshed": "Come to the Los Altos Library to work on your current family history research project in the company of other genealogy hobbyists. Bring whatever you need for your work (e.g., a computer, reference materials, notebook). While this is not an instructional session, you can get peer support for questions as well as access to the library's genealogy collection, including Ancestry and other databases. Sessions run from 10 a.m. to noon on the 2nd and 4th Fridays of most months, September through June. Hosted by volunteers from the Los Altos Chapter, Daughters of the American Revolution.",
+      "reviewed": "Come to the Los Altos Library to work on your current family history research project in the company of other genealogy hobbyists. Bring whatever you need for your work (e.g., a computer, reference materials, or a notebook). While this is not an instructional session, you can get peer support for questions as well as access to the library's genealogy collection, including Ancestry and other databases. Sessions run from 10 a.m. to noon on the 2nd and 4th Fridays of most months, September through June. Hosted by volunteers from the Los Altos Chapter, Daughters of the American Revolution."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sccl-6b04cae804009d00338ab427",
+          "title": "Genealogy Lab",
+          "venue": "Los Altos Library",
+          "url": "https://sccl.bibliocommons.com/events/6b04cae804009d00338ab427",
+          "date": "2027-01-08"
+        }
+      ],
+      "refreshed": "Work on your own family history research alongside other genealogy hobbyists, using whatever computer, reference materials, or notebook you bring.",
+      "reviewed": "Work on your family history research alongside other genealogy hobbyists. Bring what you need, such as a computer, reference materials, or a notebook."
+    }
+  ]
+}

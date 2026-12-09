@@ -4701,7 +4701,7 @@ const EDITS = {
       ["Stories and Songs for 1-2-year-olds.", "Stories and songs for ages 1 to 2."],
       ["Join Uc Master Gardeners", "Join UC Master Gardeners"],
       SCCLD_NO_REGISTRATION_SPACE_EDIT,
-      ["(e.g. computer, reference materials, notebook)", "(e.g., a computer, reference materials, notebook)"],
+      [/\(e\.g\.,? (?:a )?computer, reference materials, notebook\)/g, "(e.g., a computer, reference materials, or a notebook)"],
       ["Sessions at 10 a.m.-noon on the 2nd and 4th Fridays of most months September through June.", "Sessions run from 10 a.m. to noon on the 2nd and 4th Fridays of most months, September through June."],
       ["Do you have...... a stuffed animal with the stuffing leaking out?... a shirt with a missing button?... a hole you want to patch?... a stain you want to cover up?", "Do you have a stuffed animal with the stuffing leaking out, a shirt with a missing button, a hole you want to patch, or a stain you want to cover up?"],
       ["Komi Can't Communicate Available as a: Book and e Book (Libby)", "Komi Can't Communicate. Available as a book and e-book (Libby)."],
@@ -4961,6 +4961,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Work on your own family history research alongside other genealogy hobbyists, using whatever computer, reference materials, or notebook you bring.",
+        "Work on your family history research alongside other genealogy hobbyists. Bring what you need, such as a computer, reference materials, or a notebook.",
+      ],
       [
         /^Learn ten things to review in your finances at the start of the year, and set new goals in (Room \d+)\.$/g,
         "Review ten areas of your finances and set goals for the new year. The class meets in $1.",

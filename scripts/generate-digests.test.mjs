@@ -1207,3 +1207,42 @@ test("the real digest generator finishes sentence topics but preserves fragments
     assert.equal(polishCivicTopic(value), value);
   }
 });
+
+test("December agenda briefs clarify pending actions and drop repeated election copy", () => {
+  const election = "The Dec. 8 council agenda has the council adopting a resolution to accept certification of the " +
+    "November 3, 2026, election, recognizing outgoing Mayor Rob Moore, and electing a mayor and vice mayor. " +
+    "The council will choose who leads it going forward.";
+  const reviewedElection = "The Dec. 8 council agenda lists a resolution to accept certification of the November 3, 2026, " +
+    "election, recognition of outgoing Mayor Rob Moore, and the election of a mayor and vice mayor.";
+  const purchase = "The City Council's November 30 agenda listed approval of purchase agreements for 3525 Park Boulevard " +
+    "at $2,200,000 and for the neighboring property at 3543 Park Boulevard.";
+  const reviewedPurchase = "The City Council's November 30 agenda listed two purchase agreements for approval. " +
+    "One covered 3525 Park Boulevard at $2,200,000. The other covered the neighboring property at 3543 Park Boulevard.";
+  for (const [before, after] of [[election, reviewedElection], [purchase, reviewedPurchase]]) {
+    assert.equal(polishCivicCopy(before), after);
+    assert.equal(polishCivicCopy(after), after);
+  }
+  assert.equal(polishCivicCopy(purchase.replace("$2,200,000", "$2,400,000")),
+    reviewedPurchase.replace("$2,200,000", "$2,400,000"));
+});
+
+test("San José session and Palo Alto ordinance topics retain times, agenda items and dates", () => {
+  const session = "Closed session at 9:30 a.m. begins in open session with a labor negotiations update (Item 3.2), then " +
+    "adjourns to a closed session; the regular session starts at 1:30 p.m. and the evening session at 6:00 p.m. " +
+    "(or after all afternoon items are heard, whichever is later)";
+  const reviewedSession = "The council meets in open session at 9:30 a.m. for a labor negotiations update (Item 3.2), " +
+    "then adjourns to closed session. The regular session starts at 1:30 p.m. The evening session starts at 6:00 p.m. " +
+    "or after all afternoon items are heard, whichever is later.";
+  const ordinance = "A first reading of a temporary ordinance putting new state laws taking effect January 1, 2027, into place.";
+  const reviewedOrdinance = "A first reading of a temporary ordinance to implement new state laws that take effect January 1, 2027.";
+  for (const [cityId, before, after] of [
+    ["san-jose", session, reviewedSession],
+    ["palo-alto", ordinance, reviewedOrdinance],
+  ]) {
+    assert.equal(polishCivicTopic(before, { cityId }), after);
+    assert.equal(polishCivicTopic(after, { cityId }), after);
+    assert.equal(polishCivicTopic(before, { cityId: "another-city" }), before);
+  }
+  assert.equal(polishCivicTopic(session.replace("6:00 p.m.", "7:00 p.m."), { cityId: "san-jose" }),
+    reviewedSession.replace("6:00 p.m.", "7:00 p.m."));
+});

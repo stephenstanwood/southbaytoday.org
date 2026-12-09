@@ -230,6 +230,15 @@ export function polishCivicCopy(text, { cityId } = {}) {
         "Coordinated Area Plan. The item was listed as exempt from the California Environmental Quality Act.",
       )
       .replace(
+        /(The Dec\. \d{1,2} council agenda) has the council adopting a resolution to accept certification of the (November \d{1,2}, \d{4},) election, recognizing outgoing Mayor Rob Moore, and electing a mayor and vice mayor\. The council will choose who leads it going forward\./,
+        "$1 lists a resolution to accept certification of the $2 election, recognition of outgoing Mayor Rob Moore, and the election of a mayor and vice mayor.",
+      )
+      .replace(
+        /The City Council's November 30 agenda listed approval of purchase agreements for 3525 Park Boulevard at (\$[\d,]+) and for the neighboring property at 3543 Park Boulevard\./,
+        "The City Council's November 30 agenda listed two purchase agreements for approval. " +
+          "One covered 3525 Park Boulevard at $1. The other covered the neighboring property at 3543 Park Boulevard.",
+      )
+      .replace(
         /The November 30 City Council agenda listed approval of purchase agreements for two Park Boulevard properties\. 3525 Park Boulevard was priced at (\$[\d,]+), and 3543 Park Boulevard was also on the list\./,
         "Two Park Boulevard purchase agreements were up for approval on the November 30 City Council agenda. One covered 3525 Park Boulevard at $1. The other covered 3543 Park Boulevard.",
       )
@@ -293,7 +302,11 @@ export function polishCivicTopic(text, options) {
       .replace("authorize the City Manager or designee to sign related documents", "authorize the City Manager or a designee to sign related documents")
       .replace("on city-owned parking lot Lot T,", "on Lot T, a city-owned parking lot,")
       .replace("prohibit use of city-owned or controlled property", "prohibit the use of city-owned or city-controlled property")
-      .replace("or operation bases for civil immigration enforcement", "or bases of operations for civil immigration enforcement");
+      .replace("or operation bases for civil immigration enforcement", "or bases of operations for civil immigration enforcement")
+      .replace(
+        /a temporary ordinance putting new state laws taking effect (\w+ \d{1,2}, \d{4}), into place\./,
+        "a temporary ordinance to implement new state laws that take effect $1.",
+      );
   }
   if (options?.cityId === "saratoga" && typeof copy === "string") {
     copy = copy.replace("continue with San Jose Animal Care and Services, or to give notice",
@@ -377,6 +390,10 @@ export function polishCivicTopic(text, options) {
     copy = copy.replace(
       /^Homelessness and housing: Items include (endorsing .+?), actions on affordable housing at /,
       "Homelessness and housing items include $1, taking action on affordable housing at ",
+    ).replace(
+      /^Closed session at (\d{1,2}:\d{2} a\.m\.) begins in open session with a labor negotiations update \(Item ([\d.]+)\), then adjourns to a closed session; the regular session starts at (\d{1,2}:\d{2} p\.m\.) and the evening session at (\d{1,2}:\d{2} p\.m\.) \(or after all afternoon items are heard, whichever is later\)\.?$/,
+      "The council meets in open session at $1 for a labor negotiations update (Item $2), then adjourns to closed session. " +
+        "The regular session starts at $3 The evening session starts at $4 or after all afternoon items are heard, whichever is later.",
     ).replace(/^(Council District 9 \(Foley\) and District 7 \(Doan\) each had an item seeking retroactive approval of a Senior Symposium and a bus visit to the Vietnam Traveling Memorial Wall, respectively, as council-sponsored events using city funds and donated materials and services)$/,
       "$1.");
   }
