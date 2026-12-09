@@ -3128,19 +3128,32 @@ test("library exhibits skip Thanksgiving weekend when their rooms are closed", (
   }
 });
 
-test("Campbell's ballet price fills a missing theatre offer and preserves a published price", () => {
-  const event = {
-    date: "2026-12-13",
-    url: "https://www.heritagetheatre.org/events/academy-of-classical-ballet-ca-a-winter-wonderland-2026-12-13-15-00",
-    cost: null,
-  };
-  const fixed = applyVerifiedEventFacts(event);
-  assert.deepEqual(fixed, { ...event, cost: "paid", costNote: "$45 + $5 online fee" });
-  assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
-  const updated = { ...event, cost: "paid", costNote: "From $49" };
-  assert.deepEqual(applyVerifiedEventFacts(updated), updated);
-  const other = { ...event, date: "2026-12-14" };
-  assert.deepEqual(applyVerifiedEventFacts(other), other);
+test("both Winter Wonderland performances show family eligibility and box-office fees", () => {
+  for (const [date, time] of [["2026-12-12", "19-00"], ["2026-12-13", "15-00"]]) {
+    const event = {
+      date,
+      url: `https://www.heritagetheatre.org/events/academy-of-classical-ballet-ca-a-winter-wonderland-${date}-${time}`,
+      cost: null,
+      kidFriendly: false,
+    };
+    const fixed = applyVerifiedEventFacts(event);
+    assert.deepEqual(fixed, {
+      ...event,
+      cost: "paid",
+      costNote: "$45 listed by the academy",
+      kidFriendly: true,
+      attendanceNote: "The box office lists a $4 facility fee and a $5 online processing fee.",
+    });
+    assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+
+    const oldPrice = { ...event, cost: "paid", costNote: "$45 + $5 online fee" };
+    assert.deepEqual(applyVerifiedEventFacts(oldPrice), fixed);
+    const livePrice = { ...event, cost: "paid", costNote: "From $49" };
+    assert.deepEqual(applyVerifiedEventFacts(livePrice), { ...fixed, costNote: livePrice.costNote });
+
+    const other = { ...event, date: "2026-12-14" };
+    assert.deepEqual(applyVerifiedEventFacts(other), other);
+  }
 });
 
 test("California Current and Patty Chang use the museums' free admission and Cantor supplies the run dates", () => {

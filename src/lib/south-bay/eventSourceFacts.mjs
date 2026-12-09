@@ -7934,18 +7934,25 @@ const CORRECTIONS = [
       };
     },
   },
-  // Campbell publishes the ticket price and online-only fee for both
-  // performances. The theatre's own occurrence pages can omit pricing.
-  // https://campbellca.gov/m/calendar/event/detail/4022
-  // https://campbellca.gov/m/calendar/event/detail/4023
+  // The academy welcomes families and lists a $45 ticket for both shows.
+  // The theatre's box office separately discloses facility and online fees.
+  // https://www.aocballet.com/performance-schedule
+  // https://heritagetheatre.showare.com/eventperformances.asp?evt=64
   ...[
     ["2026-12-12", "19-00"],
     ["2026-12-13", "15-00"],
   ].map(([date, time]) => ({
     date,
     url: `https://www.heritagetheatre.org/events/academy-of-classical-ballet-ca-a-winter-wonderland-${date}-${time}`,
-    facts: (event) => event.cost == null && event.costNote == null
-      ? { cost: "paid", costNote: "$45 + $5 online fee" } : {},
+    facts: (event) => {
+      const needsPrice = (event.cost == null && event.costNote == null)
+        || event.costNote === "$45 + $5 online fee";
+      return {
+        kidFriendly: true,
+        ...(needsPrice ? { cost: "paid", costNote: "$45 listed by the academy" } : {}),
+      };
+    },
+    appendAttendanceNote: "The box office lists a $4 facility fee and a $5 online processing fee.",
   })),
   // The School of Music lists this as a concert.
   {
