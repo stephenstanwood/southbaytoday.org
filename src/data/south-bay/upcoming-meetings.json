@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T04:11:31.306Z",
+  "generatedAt": "2026-12-09T04:49:04.625Z",
   "meetings": {
     "san-jose": {
       "date": "2026-12-08",
@@ -68,30 +68,30 @@
     "sunnyvale": {
       "date": "2026-12-08",
       "startTime": "18:45",
-      "displayDate": "Tue, Dec 8",
-      "bodyName": "City Council",
-      "closedSession": false,
-      "location": "City Hall Council Chambers",
+      "bodyName": "City Council Meeting",
+      "location": "Council Chambers",
       "url": "https://calendar.google.com/calendar/embed?src=cityclerksunnyvale%40gmail.com&ctz=America%2FLos_Angeles&mode=AGENDA",
+      "closedSession": false,
       "agendaItems": [],
+      "displayDate": "Tue, Dec 8",
       "confirmation": {
         "status": "confirmed",
-        "provider": "Sunnyvale City Clerk public meetings calendar",
+        "provider": "city-of-sunnyvale-public-meetings-calendar",
         "observedDate": "2026-12-08",
         "sourceUrl": "https://calendar.google.com/calendar/ical/cityclerksunnyvale%40gmail.com/public/basic.ics"
       },
       "following": {
         "date": "2027-01-12",
         "startTime": "19:00",
-        "displayDate": "Tue, Jan 12",
-        "bodyName": "City Council",
-        "closedSession": false,
-        "location": "City Hall Council Chambers",
+        "bodyName": "City Council Meeting",
+        "location": "Council Chambers",
         "url": "https://calendar.google.com/calendar/embed?src=cityclerksunnyvale%40gmail.com&ctz=America%2FLos_Angeles&mode=AGENDA",
+        "closedSession": false,
         "agendaItems": [],
+        "displayDate": "Tue, Jan 12",
         "confirmation": {
           "status": "confirmed",
-          "provider": "Sunnyvale City Clerk public meetings calendar",
+          "provider": "city-of-sunnyvale-public-meetings-calendar",
           "observedDate": "2027-01-12",
           "sourceUrl": "https://calendar.google.com/calendar/ical/cityclerksunnyvale%40gmail.com/public/basic.ics"
         }
@@ -395,12 +395,22 @@
       ]
     },
     "sunnyvale": {
-      "provider": "Legistar",
-      "status": "error",
+      "provider": "Legistar / Sunnyvale public meetings calendar",
+      "status": "ok",
       "detail": "Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403: https://sunnyvaleca.legistar.com/Calendar.aspx",
-      "retainedDates": [
-        "2026-12-08",
-        "2027-01-12"
+      "cancellations": [
+        {
+          "date": "2026-12-15",
+          "scheduledTime": "19:00"
+        },
+        {
+          "date": "2026-12-29",
+          "scheduledTime": "19:00"
+        },
+        {
+          "date": "2027-01-26",
+          "scheduledTime": "19:00"
+        }
       ]
     },
     "cupertino": {
