@@ -309,9 +309,10 @@ const EDITS = {
   },
   "San Jose Public Library": {
     title: [
+      [/^1 on 1 Tech Assistance(?= |$)/g, "1-on-1 Tech Assistance"],
       [
-        /^1 on 1 Tech Assistance \/ Asistencia tecnológica$/g,
-        "1-on-1 Tech Assistance / Asistencia tecnológica",
+        /^Everyone Can Code: Sphero Bolt Robot with Sphero Edu app$/g,
+        "Everyone Can Code: Sphero Bolt Robot with Sphero Edu App",
       ],
       [
         "Wacky Wednesdays: Bookworms and Caterpillars craft",
@@ -436,6 +437,14 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "Viruses cause many common illnesses, including the COVID-19 global pandemic six years ago.",
+        "Viruses cause many common illnesses. One caused the global COVID-19 pandemic six years ago.",
+      ],
+      [
+        "Space is limited to 15 participants, and tickets will be available at the Front Desk one hour before the event begins to secure a spot.",
+        "Space is limited to 15 participants. Tickets are available at the front desk starting one hour before the event begins.",
+      ],
       [
         /^Do you have (?:a )?pile of clothing you've been meaning to repair, but don't know where to start\?/g,
         "Have clothes to mend and need help getting started?",
@@ -3522,6 +3531,14 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Learn what a virus actually is and how viruses spread in a kids' science session that starts from the COVID-19 pandemic.",
+        "Learn what viruses are and how they spread in a kids' science program that uses the COVID-19 pandemic as an example.",
+      ],
+      [
+        "while learning how energy transfers, air pressure, and projectile motion work.",
+        "while exploring energy transfer, air pressure, and projectile motion.",
+      ],
+      [
         "Swap English and Spanish conversation with neighbors building cross-cultural friendships at Alum Rock Library.",
         "Practice English or Spanish and learn about your neighbors' cultures at Alum Rock Library.",
       ],
@@ -4292,6 +4309,10 @@ const EDITS = {
       SCCLD_ONLINE_REGISTRATION_EDIT,
     ],
     description: [
+      [
+        "Please note there is no Storytime on: April 17th June 19th.",
+        "There is no storytime on April 17 or June 19.",
+      ],
       [
         /Our Intermediate Session meets every other week for (\d+) weeks,? and is designed for players who already have experience playing (?:Dn ?D|D&D)\./g,
         "The intermediate session meets every other week for $1 weeks and is for players who already have experience with D&D.",
@@ -5221,6 +5242,10 @@ const EDITS = {
       PALO_ALTO_DROP_IN_TECH_PREP,
     ],
     description: [
+      [
+        /^\* The (March \d{1,2}) Mindfulness Meditation [Pp]rogram will be in the Ventura Technology Room \(Reboot Room\) on the 2nd Floor of the Mitchell Park Library\. \* /g,
+        "The $1 session meets in the Ventura Technology Room (Reboot Room) on the 2nd floor of Mitchell Park Library. ",
+      ],
       PALO_ALTO_DROP_IN_TECH_PREP,
       [
         "For December 6th: Topic: Epicurus's Challenge to Our Society: Raising a Tranquil Child ",
@@ -6605,6 +6630,10 @@ const EDITS = {
         "See Korean rock band ONEWE on the U.S. leg of its 'O! New E!volution VI' world tour.",
       ],
       [
+        "See Korean rock band ONEWE play live on their U.S. tour stop for the 'O! NEW E! Volution VI' tour.",
+        "See Korean rock band ONEWE on its 'O! New E!volution VI' U.S. tour.",
+      ],
+      [
         "Catch comedian Eric Schwartz perform a stand-up show at San Jose Improv.",
         "See comedian Eric Schwartz perform stand-up at San Jose Improv.",
       ],
@@ -6823,6 +6852,10 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "Explore the World of Maps at the David Rumsey Map Center Join us for a guided tour of the David Rumsey Map Center at Stanford Libraries.",
+        "Explore the world of maps on a guided tour of the David Rumsey Map Center at Stanford Libraries.",
+      ],
       [
         /^Come meet our brilliant Student Makers from the Product Realization Lab who will present their Amazing Autumn quarter projects!$/g,
         "Meet student makers from the Product Realization Lab as they present their autumn quarter projects.",
