@@ -3139,6 +3139,13 @@ function polishDescription(text) {
     "$1. $2",
   );
 
+  // Keep the complete SJSU program heading when the preview clips the next
+  // paragraph. The sentence splitter otherwise mistakes "op." for a stop.
+  t = t.replace(
+    /^Performers: The Takács Quartet Program: Beethoven: String Quartet in B-flat Major, op\. (\d+)(?=\s+The Ira F\. Brilliant Center\b|$)/i,
+    "The Takács Quartet performs Beethoven's String Quartet in B-flat major, opus $1.",
+  );
+
   // Split into sentences and drop boilerplate. Capture trailing closers
   // (`"`, `'`, `)`, `]`) as part of the terminator group so a quoted clause
   // ending the sentence (`...as an "urgent manifesto for our tumultuous time."`)

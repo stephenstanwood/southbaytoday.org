@@ -28,6 +28,16 @@ test("a preview clipped at a speaker's middle initial drops the incomplete sente
   assert.equal(polishDescription(suppliedInitial), suppliedInitial);
 });
 
+test("SJSU's Takács Quartet preview keeps the complete opus number", () => {
+  const program = "Performers: The Takács Quartet Program: Beethoven: String Quartet in B-flat Major, op. 130";
+  const clipped = " The Ira F. Brilliant Center for Beethoven Studies and American Beethoven Society proudly present…";
+  const expected = "The Takács Quartet performs Beethoven's String Quartet in B-flat major, opus 130.";
+  assert.equal(polishDescription(program + clipped), expected);
+  assert.equal(polishDescription(program), expected);
+  assert.equal(polishDescription((program + clipped).replace("130", "18")), expected.replace("130", "18"));
+  assert.equal(polishDescription(expected), expected);
+});
+
 test("truncated previews preserve a middle initial before a two-letter surname", () => {
   // Actual flattened/truncated importer output: the unfinished sentence must
   // disappear in full, rather than making "Lan A." look like a complete credit.

@@ -1,0 +1,50 @@
+{
+  "baseRevision": "243bd084cb259fd745bb5f62bc14234a3d9877b1",
+  "cases": [
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sjpl-6a3f10c0f56bd86e00b95e70",
+          "title": "Language and Culture Swap",
+          "venue": "Alum Rock Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a3f10c0f56bd86e00b95e70",
+          "date": "2026-12-12"
+        }
+      ],
+      "refreshed": "Practice English or Spanish in conversation with people from different linguistic and cultural backgrounds, whichever language you're learning.",
+      "reviewed": "Practice English or Spanish with people from different linguistic and cultural backgrounds."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sjpl-6a83721e4cb69d003e216ef6",
+          "title": "Chess Club for Kids",
+          "venue": "Bascom Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a83721e4cb69d003e216ef6",
+          "date": "2026-12-10"
+        }
+      ],
+      "refreshed": "Learn chess or play a casual game in the children's area, in an informal program for kids up to 12 and their families.",
+      "reviewed": "Children up to age 12 and their families can learn chess or play a casual game in the children's area."
+    },
+    {
+      "source": "SJSU Events",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sjsu-84c475a066c7de1a",
+          "title": "Stack Infrastructure Hiring Event",
+          "venue": "TBD",
+          "url": "https://events.sjsu.edu/event/stack-infrastructure-hiring-event",
+          "date": "2027-01-27"
+        }
+      ],
+      "refreshed": "Meet representatives from Stack Infrastructure, a digital infrastructure company, at a hiring event for people looking at job openings.",
+      "reviewed": "Meet representatives from Stack Infrastructure, a digital infrastructure company, and learn about job openings."
+    }
+  ]
+}

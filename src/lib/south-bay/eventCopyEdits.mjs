@@ -3526,6 +3526,14 @@ const EDITS = {
         "Practice English or Spanish and learn about your neighbors' cultures at Alum Rock Library.",
       ],
       [
+        /^Practice English or Spanish in conversation with people from different linguistic and cultural backgrounds, whichever language you're learning\.$/g,
+        "Practice English or Spanish with people from different linguistic and cultural backgrounds.",
+      ],
+      [
+        /^Learn chess or play a casual game in the children's area, in an informal program for kids up to 12 and their families\.$/g,
+        "Children up to age 12 and their families can learn chess or play a casual game in the children's area.",
+      ],
+      [
         "Bring a favorite read or pick a new middle or high school level book from the collection, then bedazzle it.",
         "Bring a favorite book or choose one from the library's collection for middle and high school students, then bedazzle it.",
       ],
@@ -6464,6 +6472,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        /^Meet representatives from Stack Infrastructure, a digital infrastructure company, at a hiring event for people looking at job openings\.$/g,
+        "Meet representatives from Stack Infrastructure, a digital infrastructure company, and learn about job openings.",
+      ],
       [
         "Hear Christmas carols performed on strings in the Sobrato Auditorium at Hammer Theatre Center, in a Candlelight concert of mixed musical styles.",
         "A string quartet plays Christmas carols by candlelight in Hammer Theatre Center's Sobrato Auditorium.",
