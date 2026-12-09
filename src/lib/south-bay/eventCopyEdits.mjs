@@ -2398,6 +2398,10 @@ const EDITS = {
         "Las personas que dominan el inglés o el español y saben poco del otro idioma compartirán sus idiomas y culturas. " +
           "Cada grupo aprenderá del otro.",
       ],
+      [
+        "Cada grupo aprenderá del otro. Free. Registration requested but not required.",
+        "Cada grupo aprenderá del otro. The program is free. The library encourages registration, which is optional.",
+      ],
       ["interaction with Kristina who has been trained", "interaction with Kristina, who has been trained"],
       ["an exhilarating volunteer- led Bollywood dance session!", "an exhilarating volunteer-led Bollywood dance session!"],
       ["with the Mt Pleasant Neighborhood Library!", "with the Mt. Pleasant Neighborhood Library!"],
