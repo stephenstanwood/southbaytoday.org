@@ -394,6 +394,7 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-08-cherry-springs.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-08-library-programs.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-08-teens-reach.json", import.meta.url))));
+audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-08-evening-library-refresh.json", import.meta.url))));
 const cardinalAndLightsFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-04-cardinal-and-fantasy-of-lights.json", import.meta.url)));
 
 test("Saratoga concert blurbs use McAfee only when the listing confirms that venue", () => {
@@ -561,7 +562,7 @@ test("library booking and ticket copy preserves revised timing and publisher sco
   )) {
     const refreshed = polishDescription(reviseTiming(row.sourceText ?? row.refreshed)) + suffix;
     const original = {
-      source: row.source, title: latestReviewedTitle(row.events[0].title, row.source), description: refreshed,
+      source: row.source, title: latestReviewedField("title", row.events[0].title, row.source), description: refreshed,
     };
     const revised = polishReviewedEventCopy(original);
     assert.deepEqual(revised, { ...original, description: reviseTiming(latestReviewedCopy(row)) + suffix });
@@ -836,8 +837,8 @@ const reviewedCases = audits.flatMap((audit, auditIndex) => audit.cases.map(row 
 }));
 const latestReviewedCopy = row => reviewedCases.find(candidate => candidate.source === row.source
   && candidate.field === row.field && candidate.refreshed === row.refreshed).reviewed;
-const latestReviewedTitle = (title, source) => reviewedCases.find(candidate => candidate.field === "title"
-  && candidate.source === source && candidate.refreshed === title)?.reviewed ?? title;
+const latestReviewedField = (field, text, source) => reviewedCases.find(candidate => candidate.field === field
+  && candidate.source === source && candidate.refreshed === text)?.reviewed ?? text;
 const numbers = (text) => text.match(/\d+/g);
 const identifiers = (text) => (text.match(/https?:\/\/[^\s]+|\b[\w.%+-]+@[\w.-]+\.[a-z]{2,}/gi) || [])
   .map(value => value.replace(/[.,;!?]+$/, ""));
@@ -907,7 +908,7 @@ test("Almaden's source facts and copy survive description normalization", () => 
   for (const event of events) {
     const description = polishDescription(beforeFacts);
     const verified = applyVerifiedEventFacts({ ...event, description });
-    const title = latestReviewedTitle(verified.title, verified.source);
+    const title = latestReviewedField("title", verified.title, verified.source);
     assert.equal(verified.description, refreshed);
     assert.deepEqual(applyVerifiedEventFacts({ ...event, title, description }), { ...verified, title });
     assert.deepEqual(polishReviewedEventCopy(verified), { ...verified, title, description: reviewed });
@@ -928,7 +929,7 @@ test("Almaden appointment copy states the requirement once and keeps the confirm
   const sourceDescription = serviceList.beforeFacts.replace(/By appointment only\. .*$/, sourceNotice);
   const expected = {
     ...event,
-    title: latestReviewedTitle(event.title, event.source),
+    title: latestReviewedField("title", event.title, event.source),
     description: listing.reviewed
       .replace("offers 30-minute tech help appointments", "offers one-on-one tech help by appointment")
       .replace(" Appointments are required. Each person can book one appointment per week.", ""),
@@ -978,7 +979,7 @@ test("November 16 library copy repairs preserve revised facts, conditions and pu
     .replaceAll("(408) 350-3239", "(650) 555-0123");
   for (const row of november16EveningFixture.cases) {
     const original = {
-      ...row.events[0], source: row.source, title: latestReviewedTitle(row.events[0].title, row.source),
+      ...row.events[0], source: row.source, title: latestReviewedField("title", row.events[0].title, row.source),
       [row.field]: revise(row.refreshed) + " Tickets $45. Register at https://example.org/updated.",
       date: "2027-01-20", time: "11:45 AM", endTime: "1:15 PM", registration: "required",
       venue: "Updated Venue", address: "500 Updated Avenue", city: "san-jose", category: "education",
@@ -2131,7 +2132,7 @@ for (const row of reviewedCases) {
       // Replay each field with its other copy already reviewed. Historical
       // description/blurb evidence keeps the old title; the title's own case
       // separately replays that original spelling from source.
-      const reviewedTitle = latestReviewedTitle(occurrence.title, row.source);
+      const reviewedTitle = latestReviewedField("title", occurrence.title, row.source);
       // A later edit can link to the prior reviewed text and still replay
       // the organizer's original spelling and punctuation through ingestion.
       const sourceText = row.sourceText ?? row.refreshed;
@@ -2142,6 +2143,9 @@ for (const row of reviewedCases) {
         attendanceNote: occurrence.attendanceNote ?? "Registration required; 30 tickets.",
         [row.field]: sourceText,
       };
+      if (row.field !== "description" && typeof original.description === "string") {
+        original.description = latestReviewedField("description", original.description, row.source);
+      }
       const untouched = structuredClone(original);
       // Compare factual tokens after decoding a duplicated date or glued email.
       const factText = row.tokenRepair ? sourceText.replace(...row.tokenRepair) : sourceText;

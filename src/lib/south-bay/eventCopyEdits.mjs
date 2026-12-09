@@ -1882,6 +1882,73 @@ const EDITS = {
         /^Participating in the Reading to Children program is a great way for children to develop their imagination and spark a love for books, reading and learning\. Throughout this (\d+)-minute session, our trained volunteer or a staff member of the library will not only read to your kids but also engage with them using music, felts and finger plays\. As a result of participating in Reading to Children, your child will develop (?:their )?imagination and (?:a )?love of books and reading\./g,
         "In this $1-minute session, a trained volunteer or library staff member reads to children and leads activities with music, felt pieces, and fingerplays to help them develop their imaginations and a love of books, reading, and learning.",
       ],
+      [
+        "Children will enjoy a small group interaction with our volunteer. Pre-registration is not required,",
+        "A volunteer reads to children in a small group. Pre-registration is not required,",
+      ],
+      ["in the Reading to Children corner, within the Children's Area.", "in the Reading to Children corner of the Children's Area."],
+      [
+        new RegExp(
+          "((?:interaction with our volunteer\\. They are also welcome to practice reading to our volunteer\\.|A volunteer reads to children in a small group\\.) " +
+            "Pre-registration is not required, and children may drop in to hear a story any time during the program\\..+? Free\\.) No registration required\\.$",
+          "g",
+        ),
+        "$1",
+      ],
+      [
+        "Bring your favorite read and/or pick a new book from our collection of middle and high school level books, then get bedazzling. " +
+          "Books and bedazzling supplies provided. Limit one book to take home and one book to bedazzle per teen.",
+        "Bring a favorite book, choose one from the library's collection of books for middle and high school students, or do both. " +
+          "The library provides books and bedazzling supplies. Each teen may take home one book and bedazzle one book.",
+      ],
+      [
+        /This program is first-come, first-served, up to (\d+) teens\. Please arrive as close to the start of the program as possible since bedazzling can be an involved and time consuming process\./g,
+        "The program is open to the first $1 teens who arrive. Please arrive as close to the start as possible, since bedazzling takes time.",
+      ],
+      [
+        "This program is for current Middle (6th-8th) and High School (9th-12th) grade students only. This birthday-themed program is in recognition of TeenHQ's 10th Anniversary!",
+        "Students must currently be in middle school (6th–8th grade) or high school (9th–12th grade). This birthday-themed program celebrates TeenHQ's 10th anniversary.",
+      ],
+      [/(\S) TeenHQ Turns 10 Logo[.!]?$/g, "$1"],
+      [
+        /December 2026: Agnes Aubert's Mystical Cat Shelter by Heather Fawcett January 2027: Strangers: A Memoir of Marriage by Belle Burden February 2027: Villa Coco by Andrew Sean Greer\.?$/g,
+        "The December 2026 selection is Agnes Aubert's Mystical Cat Shelter by Heather Fawcett. " +
+          "In January 2027, the club will read Strangers: A Memoir of Marriage by Belle Burden. " +
+          "The February 2027 selection is Villa Coco by Andrew Sean Greer.",
+      ],
+      [
+        "December 5 - Secret Messages; December 12 - micro: bit 101; December 19 - Gingerbread Architecture; December 26 & January 2 - Canceled for Winter Break.",
+        "The December 5 project is Secret Messages. On December 12, try micro:bit 101. The December 19 project is Gingerbread Architecture. " +
+          "The December 26 and January 2 sessions are canceled for winter break.",
+      ],
+      [
+        "Recommended for ages 4 and up with adult help, and 8 and up solo. Tickets available at the desk 30 minutes before the program starts. " +
+          "All individuals attending need a ticket and must be present to receive their ticket.",
+        "Recommended for ages 4 and up with adult help and ages 8 and up on their own. " + SJPL_DESK_TICKET_COPY,
+      ],
+      [
+        "This program is designed for children with disabilities who use, or would benefit from, means of communication other than their voice. " +
+          "They use AAC devices, iPads, pictures, pointing, or exchanging pictures to communicate. " +
+          "It is designed for emergent communicators five years old and up (emergent communicators are new/existing AAC users who typically communicate with single words). " +
+          "Open to children of all abilities! A parent/caregiver must accompany the child for all the sessions. Due to limited seating, we request that only 1 caregiver per child attend.",
+        "This storytime is designed for children with disabilities who use or would benefit from ways to communicate beyond speech. " +
+          "Children may communicate using AAC devices, iPads, or pictures, or by pointing or exchanging pictures. " +
+          "It's designed for emergent communicators ages five and up. Emergent communicators are new or existing AAC users who typically communicate with single words. " +
+          "Children of all abilities are welcome. A parent or caregiver must accompany each child at every session. " +
+          "Because seating is limited, the library asks that only 1 caregiver attend per child.",
+      ],
+      [
+        "Join us to practice, build, and strengthen your English-speaking skills. This is a fun, welcoming and respectful environment for adult English learners. " +
+          "Club meetings are held weekly and led online by a trained facilitator. Our dedicated and experienced volunteer, Patricia, leads the program and will help you build confidence in your English-speaking abilities. " +
+          "Please be sure to register by clicking the Register button. By providing your email address, you will receive the Zoom meeting link before the program begins.",
+        "Adults can practice speaking English and build confidence in a welcoming, respectful setting. Patricia, a trained and experienced volunteer, leads meetings online each week. " +
+          "Use the Register button and provide your email address to receive the Zoom link before the program begins.",
+      ],
+      [
+        "Messy Play presents Winter Slime! The Mt. Pleasant Neighborhood Library is bringing Messy Play to the library. " +
+          "Winter Slime is a fun activity for learning how to make slime. Participants get to choose which color Winter Slime they want to make, mix all the ingredients, and take their slime concoction home! Recommended for ages 3-10.",
+        "Make winter slime with Messy Play at the Mt. Pleasant Neighborhood Library. Choose a color, mix the ingredients, and take your slime home. Recommended for ages 3 to 10.",
+      ],
       ["For the best experience we recommend bringing your own mobile device", "For the best experience, we recommend bringing your own mobile device"],
       ["an overview of SJPL's e-books collections from the library website with a focus on Libby/Overdrive", "an overview of SJPL's e-book collections on the library website, with a focus on Libby from OverDrive"],
       ["If time allows, another app - Hoopla will be covered.", "If time allows, the session will also cover Hoopla."],
@@ -3429,6 +3496,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Bring a favorite read or pick a new middle or high school level book from the collection, then bedazzle it.",
+        "Bring a favorite book or choose one from the library's collection for middle and high school students, then bedazzle it.",
+      ],
+      [
         "Meet with other teens ages 13-18 in the Community Room for a leadership and volunteer service group.",
         "Meet other teens ages 13–18 in the Community Room to build leadership skills and hear about volunteer opportunities.",
       ],
@@ -4092,6 +4163,9 @@ const EDITS = {
     ],
   },
   "Books Inc": {
+    title: [
+      [/^Clara Ward: Post Valentines Day Book Celebration$/g, "Clara Ward: Post-Valentine's Day Book Celebration"],
+    ],
     blurb: [
       ["her at Books Inc Palo Alto.", "her at Books Inc. Palo Alto."],
     ],
