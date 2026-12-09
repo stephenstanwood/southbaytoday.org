@@ -239,7 +239,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     cost: "free",
     kidFriendly: true,
     description:
-      "Year-round Sunday market at the Great Mall. Fresh produce and local vendors; accepts CalFresh EBT and Market Match.",
+      "This year-round Sunday market at the Great Mall features fresh produce and local vendors. It accepts CalFresh EBT and Market Match.",
     url: "https://www.pcfma.org/market/milpitas-farmers-market",
     emoji: "🥬",
   },
