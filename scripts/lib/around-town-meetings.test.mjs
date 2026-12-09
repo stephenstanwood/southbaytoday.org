@@ -1,6 +1,54 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { resolveAroundTownMeetingSources, recoverAroundTownMeetingAgendas, aroundTownSourceForItem, hasUnsupportedNonDisclosureClaim, hasUnsupportedMeetingAction, hasPastAgendaFutureFraming, hasUnscopedMeetingCancellation, hasUnsupportedRetailSpaceClaim } from "./around-town-meetings.mjs";
+import { polishAroundTownItem } from "./civic-copy.mjs";
+
+test("the Keys School zoning correction survives a regenerated headline and summary", () => {
+  const meeting = {
+    cityId: "palo-alto",
+    date: "2026-12-03",
+    meetingBody: "Architectural Review Board",
+    sourceRecordId: "55",
+    sourceUrl: "https://cityofpaloalto.primegov.com/Portal/Meeting?compiledMeetingDocumentFileId=22117",
+  };
+  const old = {
+    ...meeting,
+    id: "palo-alto-2026-12-03-38fb504d",
+    headline: "Board agenda listed early review of Keys School expansion and parking garage",
+    summary: "The December 3 Architectural Review Board agenda listed a preliminary review of the Keys School campus expansion at 3981 El Camino Real. " +
+      "The proposal includes new buildings, a parking garage, and a merger with the lot at 3945 El Camino Real. " +
+      "The land is zoned Service Commercial (CS) and High-Density Multiple-Family Residential (RM-40).",
+  };
+  const refreshed = {
+    ...meeting,
+    id: "palo-alto-2026-12-03-5c1dff36",
+    headline: "Keys School campus expansion on El Camino gets preliminary design review",
+    summary: "The Architectural Review Board's December 3 agenda listed a preliminary review of the Keys School campus expansion at 3981 El Camino Real. " +
+      "The proposal includes new buildings, a parking garage, and a lot merger with 3945 El Camino Real. " +
+      "The site spans Service Commercial (CS) and High-Density Multiple-Family Residential (RM-40) zoning.",
+  };
+  const expected = "The December 3 Architectural Review Board agenda listed a preliminary review of the Keys School campus expansion at 3981 El Camino Real. " +
+    "The proposal includes new buildings, a parking garage, and a merger with the lot at 3945 El Camino Real. " +
+    "The staff report lists the school parcel as Service Commercial (CS) and the adjoining lot as split between CS and medium-density multifamily residential (RM-30).";
+
+  for (const item of [old, refreshed, { ...refreshed, summary: "The proposed lot merger spans CS and RM‑40." }]) {
+    const corrected = { ...item, summary: expected };
+    assert.deepEqual(polishAroundTownItem(item), corrected);
+    assert.deepEqual(polishAroundTownItem(corrected), corrected);
+  }
+
+  for (const change of [
+    { cityId: "sunnyvale" },
+    { date: "2026-12-04" },
+    { sourceRecordId: "56" },
+    { meetingBody: "Planning Commission" },
+    { headline: "Board reviews a housing proposal", summary: "The proposal is in RM-40." },
+    { summary: "The staff report identifies part of the 3945 El Camino Real lot as RM-30." },
+  ]) {
+    const item = { ...refreshed, ...change };
+    assert.deepEqual(polishAroundTownItem(item), item);
+  }
+});
 
 test("a proposed commercial space cannot become a shop based on an existing use", () => {
   // Santa Clara Planning Commission, November 18, 2026, file 26-1093.

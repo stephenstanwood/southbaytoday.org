@@ -218,9 +218,7 @@ export function polishCivicCopy(text, { cityId } = {}) {
         /(\b(?:plan|proposal) includes new buildings, a parking garage, and) a lot merger with (3945 El Camino Real), on land zoned /,
         "$1 a merger with the lot at $2. The land is zoned ",
       )
-      // The December 3 agenda heading says RM-40. The Item 3 staff report's
-      // parcel table and zoning analysis identify the split 3945 parcel as CS and RM-30.
-      // https://cityofpaloalto.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=bd02dd4a-b9ee-4797-bb7d-40f8455b6553
+      // Keep the original phrasing correction for callers without Around Town source metadata.
       .replace(
         "a merger with the lot at 3945 El Camino Real. The land is zoned Service Commercial (CS) and High-Density Multiple-Family Residential (RM-40).",
         "a merger with the lot at 3945 El Camino Real. The staff report identifies split zoning on that parcel, with Service Commercial (CS) and medium-density multifamily residential (RM-30).",
@@ -255,6 +253,29 @@ export function polishCivicCopy(text, { cityId } = {}) {
       .replace("closed-session discussions of potential litigation and a proclamation for Dementia Awareness Month",
         "a proclamation for Dementia Awareness Month and closed-session discussions of potential litigation")
     : text;
+}
+
+export function polishAroundTownItem(item) {
+  const options = { cityId: item.cityId };
+  const headline = polishCivicModifiers(item.headline, options);
+  let summary = item.summary;
+
+  if (
+    item.cityId === "palo-alto" &&
+    item.date === "2026-12-03" &&
+    item.sourceRecordId === "55" &&
+    item.meetingBody === "Architectural Review Board" &&
+    /\bKeys School\b/i.test(headline + " " + summary) &&
+    /\bRM[-\u2010-\u2014\s]*40\b/i.test(summary)
+  ) {
+    // Item 3's heading says RM-40. The parcel table and zoning analysis give the parcel-specific designations.
+    // https://cityofpaloalto.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=bd02dd4a-b9ee-4797-bb7d-40f8455b6553
+    summary = "The December 3 Architectural Review Board agenda listed a preliminary review of the Keys School campus expansion at 3981 El Camino Real. " +
+      "The proposal includes new buildings, a parking garage, and a merger with the lot at 3945 El Camino Real. " +
+      "The staff report lists the school parcel as Service Commercial (CS) and the adjoining lot as split between CS and medium-density multifamily residential (RM-30).";
+  }
+
+  return { ...item, headline, summary: polishCivicCopy(summary, options) };
 }
 
 export function polishCivicTopic(text, options) {

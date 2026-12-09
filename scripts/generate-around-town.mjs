@@ -21,7 +21,7 @@ import { resolveAroundTownMeetingSources, recoverAroundTownMeetingAgendas, aroun
 import { agendaTextForMeeting } from "./lib/digest-source.mjs";
 import { isAroundTownPermitCandidate, permitValuationForPrompt, hasUnsupportedZeroPermitValuation } from "./lib/around-town-permits.mjs";
 import { todayPT } from "./lib/dates.mjs";
-import { polishCivicCopy, polishCivicModifiers } from "./lib/civic-copy.mjs";
+import { polishAroundTownItem } from "./lib/civic-copy.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT_PATH = join(__dirname, "..", "src", "data", "south-bay", "around-town.json");
@@ -640,11 +640,7 @@ async function main() {
     return true;
   });
 
-  const topItems = deduped.slice(0, 8).map((item) => ({
-    ...item,
-    headline: polishCivicModifiers(item.headline, { cityId: item.cityId }),
-    summary: polishCivicCopy(item.summary, { cityId: item.cityId }),
-  }));
+  const topItems = deduped.slice(0, 8).map(polishAroundTownItem);
 
   const output = {
     items: topItems,
