@@ -1,27 +1,27 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-09T18:33:51.215Z",
+    "generatedAt": "2026-12-09T22:41:43.219Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
-    "eventCount": 189,
+    "eventCount": 190,
     "sourceCount": 17,
     "sources": [
       "San Jose Jazz (3)",
       "Linden Tree Books (1)",
       "History San Jose (3)",
       "Montalvo Arts Center (5)",
+      "City Lights Theater (5)",
       "ICA San José (3)",
       "Children's Discovery Museum (9)",
       "Guadalupe River Park Conservancy (12)",
       "Santana Row (6)",
-      "City of Cupertino (36)",
+      "City of Cupertino (37)",
       "Opera San José (7)",
       "TheatreWorks Silicon Valley (59)",
       "Levi's Stadium (1)",
       "SAP Center (12)",
       "The Tech Interactive (13)",
       "Books Inc (13)",
-      "City Lights Theater (5)",
       "Peninsula Open Space Trust (1)"
     ],
     "sourceHealth": [
@@ -117,16 +117,13 @@
       {
         "id": "city-lights-theater",
         "label": "City Lights Theater",
-        "status": "error",
+        "status": "ok",
         "count": 5,
-        "liveCount": 0,
-        "error": "page.goto: Timeout 20000ms exceeded.\nCall log:\n  - navigating to \"https://cltc.org/\", waiting until \"networkidle\"\n",
+        "liveCount": 5,
+        "error": null,
         "sources": [
           "City Lights Theater"
-        ],
-        "retainedCount": 5,
-        "carriedForward": true,
-        "carryForwardReason": "scraper errored; retained previous run's events"
+        ]
       },
       {
         "id": "ica-san-jose",
@@ -203,8 +200,8 @@
         "id": "city-of-cupertino",
         "label": "City of Cupertino",
         "status": "ok",
-        "count": 36,
-        "liveCount": 36,
+        "count": 37,
+        "liveCount": 37,
         "error": null,
         "sources": [
           "City of Cupertino"
@@ -527,6 +524,91 @@
       "description": "",
       "url": "https://montalvoarts.org/experience/carriage-house-concerts/legends/",
       "source": "Montalvo Arts Center",
+      "kidFriendly": false
+    },
+    {
+      "id": "7b4b9e03681f",
+      "title": "The 1940s Radio Hour",
+      "date": "2026-12-20",
+      "displayDate": "Sun, Dec 20",
+      "time": null,
+      "endTime": null,
+      "venue": "City Lights Theater Company",
+      "address": "529 S Second St, San Jose, CA 95112",
+      "city": "san-jose",
+      "category": "arts",
+      "cost": "paid",
+      "description": "",
+      "url": "https://cltc.org/event/radio-hour/",
+      "source": "City Lights Theater",
+      "kidFriendly": false
+    },
+    {
+      "id": "cc29148cd947",
+      "title": "Based on a Totally True Story",
+      "date": "2027-02-14",
+      "displayDate": "Sun, Feb 14",
+      "time": null,
+      "endTime": null,
+      "venue": "City Lights Theater Company",
+      "address": "529 S Second St, San Jose, CA 95112",
+      "city": "san-jose",
+      "category": "arts",
+      "cost": "paid",
+      "description": "",
+      "url": "https://cltc.org/event/true-story/",
+      "source": "City Lights Theater",
+      "kidFriendly": false
+    },
+    {
+      "id": "193c9b4a1345",
+      "title": "Arsenic and Old Lace",
+      "date": "2027-04-11",
+      "displayDate": "Sun, Apr 11",
+      "time": null,
+      "endTime": null,
+      "venue": "City Lights Theater Company",
+      "address": "529 S Second St, San Jose, CA 95112",
+      "city": "san-jose",
+      "category": "arts",
+      "cost": "paid",
+      "description": "",
+      "url": "https://cltc.org/event/arsenic/",
+      "source": "City Lights Theater",
+      "kidFriendly": false
+    },
+    {
+      "id": "5b4b7b1f885c",
+      "title": "Dream Hou$e",
+      "date": "2027-06-06",
+      "displayDate": "Sun, Jun 6",
+      "time": null,
+      "endTime": null,
+      "venue": "City Lights Theater Company",
+      "address": "529 S Second St, San Jose, CA 95112",
+      "city": "san-jose",
+      "category": "arts",
+      "cost": "paid",
+      "description": "",
+      "url": "https://cltc.org/event/dream-house/",
+      "source": "City Lights Theater",
+      "kidFriendly": false
+    },
+    {
+      "id": "9bc57a33ff7d",
+      "title": "Company",
+      "date": "2027-08-22",
+      "displayDate": "Sun, Aug 22",
+      "time": null,
+      "endTime": null,
+      "venue": "City Lights Theater Company",
+      "address": "529 S Second St, San Jose, CA 95112",
+      "city": "san-jose",
+      "category": "arts",
+      "cost": "paid",
+      "description": "",
+      "url": "https://cltc.org/event/company/",
+      "source": "City Lights Theater",
       "kidFriendly": false
     },
     {
@@ -1044,7 +1126,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-09T18:32:40.559Z"
+        "checkedAt": "2026-12-09T22:40:25.762Z"
       }
     },
     {
@@ -1067,7 +1149,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-09T18:32:40.563Z"
+        "checkedAt": "2026-12-09T22:40:25.766Z"
       }
     },
     {
@@ -1090,7 +1172,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-13",
-        "checkedAt": "2026-12-09T18:32:40.564Z"
+        "checkedAt": "2026-12-09T22:40:25.766Z"
       }
     },
     {
@@ -1113,7 +1195,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-14",
-        "checkedAt": "2026-12-09T18:32:40.565Z"
+        "checkedAt": "2026-12-09T22:40:25.767Z"
       }
     },
     {
@@ -1136,7 +1218,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-15",
-        "checkedAt": "2026-12-09T18:32:40.566Z"
+        "checkedAt": "2026-12-09T22:40:25.769Z"
       }
     },
     {
@@ -1159,7 +1241,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-15",
-        "checkedAt": "2026-12-09T18:32:40.566Z"
+        "checkedAt": "2026-12-09T22:40:25.769Z"
       }
     },
     {
@@ -1299,6 +1381,23 @@
       "url": "https://www.cupertino.gov/Parks-Recreation/Events/Cupertino-Caf%C3%A9",
       "source": "City of Cupertino",
       "kidFriendly": true
+    },
+    {
+      "id": "77ccbef8c4ec",
+      "title": "Discuss Use of the Space at the Former Blue Pheasant Restaurant",
+      "date": "2026-12-17",
+      "displayDate": "Thu, Dec 17",
+      "time": "06:30 PM",
+      "endTime": "07:30 PM",
+      "venue": "Quinlan Community Center",
+      "address": "Quinlan Community Center, 10185 North Stelling Road, 95014, View Map",
+      "city": "cupertino",
+      "category": "food",
+      "cost": "free",
+      "description": "",
+      "url": "https://www.cupertino.gov/Meetings/Notice-of-Neighborhood-Meeting",
+      "source": "City of Cupertino",
+      "kidFriendly": false
     },
     {
       "id": "db16d19d3bfe",
@@ -1847,7 +1946,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-7",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1864,7 +1963,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-3",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1881,7 +1980,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-8",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1898,7 +1997,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-4",
       "source": "Opera San José",
       "kidFriendly": false
@@ -2944,7 +3043,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-1",
         "date": "2026-12-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-09T18:33:06.712Z"
+        "checkedAt": "2026-12-09T22:40:59.880Z"
       }
     },
     {
@@ -2968,7 +3067,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-27",
         "date": "2026-12-11",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-09T18:33:06.713Z"
+        "checkedAt": "2026-12-09T22:40:59.881Z"
       }
     },
     {
@@ -2992,7 +3091,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-28",
         "date": "2026-12-14",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-09T18:33:06.716Z"
+        "checkedAt": "2026-12-09T22:40:59.884Z"
       }
     },
     {
@@ -3016,7 +3115,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/wang-leehom",
         "date": "2026-12-19",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-09T18:33:06.716Z"
+        "checkedAt": "2026-12-09T22:40:59.884Z"
       }
     },
     {
@@ -3040,7 +3139,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-29",
         "date": "2026-12-26",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-09T18:33:06.716Z"
+        "checkedAt": "2026-12-09T22:40:59.884Z"
       }
     },
     {
@@ -3064,7 +3163,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
         "date": "2026-12-27",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-09T18:33:06.716Z"
+        "checkedAt": "2026-12-09T22:40:59.885Z"
       }
     },
     {
@@ -3088,7 +3187,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-09T18:33:06.716Z"
+        "checkedAt": "2026-12-09T22:40:59.885Z"
       }
     },
     {
@@ -3112,7 +3211,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-09T18:33:06.716Z"
+        "checkedAt": "2026-12-09T22:40:59.885Z"
       }
     },
     {
@@ -3136,7 +3235,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-09T18:33:06.716Z"
+        "checkedAt": "2026-12-09T22:40:59.885Z"
       }
     },
     {
@@ -3160,7 +3259,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-32",
         "date": "2027-01-04",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-09T18:33:06.716Z"
+        "checkedAt": "2026-12-09T22:40:59.885Z"
       }
     },
     {
@@ -3184,7 +3283,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-33",
         "date": "2027-01-06",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-09T18:33:06.716Z"
+        "checkedAt": "2026-12-09T22:40:59.885Z"
       }
     },
     {
@@ -3208,7 +3307,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-34",
         "date": "2027-01-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-09T18:33:06.716Z"
+        "checkedAt": "2026-12-09T22:40:59.885Z"
       }
     },
     {
@@ -3741,91 +3840,6 @@
       "description": "",
       "url": "https://www.booksinc.com/pages/events",
       "source": "Books Inc",
-      "kidFriendly": false
-    },
-    {
-      "id": "7b4b9e03681f",
-      "title": "The 1940s Radio Hour",
-      "date": "2026-12-20",
-      "displayDate": "Sun, Dec 20",
-      "time": null,
-      "endTime": null,
-      "venue": "City Lights Theater Company",
-      "address": "529 S Second St, San Jose, CA 95112",
-      "city": "san-jose",
-      "category": "arts",
-      "cost": "paid",
-      "description": "",
-      "url": "https://cltc.org/event/radio-hour/",
-      "source": "City Lights Theater",
-      "kidFriendly": false
-    },
-    {
-      "id": "cc29148cd947",
-      "title": "Based on a Totally True Story",
-      "date": "2027-02-14",
-      "displayDate": "Sun, Feb 14",
-      "time": null,
-      "endTime": null,
-      "venue": "City Lights Theater Company",
-      "address": "529 S Second St, San Jose, CA 95112",
-      "city": "san-jose",
-      "category": "arts",
-      "cost": "paid",
-      "description": "",
-      "url": "https://cltc.org/event/true-story/",
-      "source": "City Lights Theater",
-      "kidFriendly": false
-    },
-    {
-      "id": "193c9b4a1345",
-      "title": "Arsenic and Old Lace",
-      "date": "2027-04-11",
-      "displayDate": "Sun, Apr 11",
-      "time": null,
-      "endTime": null,
-      "venue": "City Lights Theater Company",
-      "address": "529 S Second St, San Jose, CA 95112",
-      "city": "san-jose",
-      "category": "arts",
-      "cost": "paid",
-      "description": "",
-      "url": "https://cltc.org/event/arsenic/",
-      "source": "City Lights Theater",
-      "kidFriendly": false
-    },
-    {
-      "id": "5b4b7b1f885c",
-      "title": "Dream Hou$e",
-      "date": "2027-06-06",
-      "displayDate": "Sun, Jun 6",
-      "time": null,
-      "endTime": null,
-      "venue": "City Lights Theater Company",
-      "address": "529 S Second St, San Jose, CA 95112",
-      "city": "san-jose",
-      "category": "arts",
-      "cost": "paid",
-      "description": "",
-      "url": "https://cltc.org/event/dream-house/",
-      "source": "City Lights Theater",
-      "kidFriendly": false
-    },
-    {
-      "id": "9bc57a33ff7d",
-      "title": "Company",
-      "date": "2027-08-22",
-      "displayDate": "Sun, Aug 22",
-      "time": null,
-      "endTime": null,
-      "venue": "City Lights Theater Company",
-      "address": "529 S Second St, San Jose, CA 95112",
-      "city": "san-jose",
-      "category": "arts",
-      "cost": "paid",
-      "description": "",
-      "url": "https://cltc.org/event/company/",
-      "source": "City Lights Theater",
       "kidFriendly": false
     },
     {
