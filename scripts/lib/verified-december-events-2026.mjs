@@ -10,6 +10,56 @@
 // https://www.chcp.org/event-6918749
 const verifiedOccurrences = [
   {
+    // Visit San Jose removed its listing. The box office and AXS still list
+    // the March 20 show. Bridge the gap until the 90-day Ticketmaster feed.
+    // https://www.axs.com/events/1538329/the-bald-and-the-beautiful-tickets
+    id: "sanjosetheaters-d41036745b3bc769",
+    title: "The Bald and the Beautiful Live: Very Bald, Very Beautiful",
+    date: "2027-03-20",
+    displayDate: "Sat, Mar 20",
+    time: "7:30 PM",
+    endTime: null,
+    venue: "Center for the Performing Arts",
+    address: "255 South Almaden Boulevard, San Jose, CA 95113",
+    city: "san-jose",
+    category: "arts",
+    cost: "paid",
+    description: "Trixie Mattel and Katya Zamolodchikova bring their comedy podcast to the stage.",
+    blurb: "See Trixie Mattel and Katya Zamolodchikova perform The Bald and the Beautiful live.",
+    url: "https://www.ticketmaster.com/the-bald-and-the-beautiful-live-san-jose-california-03-20-2027/event/1C0064F195F0B0D1",
+    source: "Ticketmaster",
+    kidFriendly: false,
+    fallbackThrough: "2026-12-20",
+  },
+  {
+    // Cantor lists a second December 12 tour at 3 PM with its own event page.
+    // https://events.stanford.edu/department/cantor_arts_center/calendar
+    id: "stanford-53737452675144-2026-12-12",
+    title: "Public Tour | A Closer Look",
+    date: "2026-12-12",
+    displayDate: "Sat, Dec 12",
+    time: "3:00 PM",
+    endTime: "4:00 PM",
+    venue: "Cantor Arts Center",
+    address: "328 Lomita Drive, Stanford, CA 94305",
+    city: "palo-alto",
+    category: "arts",
+    cost: "free",
+    description: "A guide leads a discussion of three or four works connected by a theme. Check in at the visitor services desk.",
+    blurb: "Look closely at a few artworks with a guide at the Cantor Arts Center.",
+    url: "https://events.stanford.edu/event/copy-of-public-tour-a-closer-look",
+    source: "Stanford Events",
+    kidFriendly: false,
+    image: "https://localist-images.azureedge.net/photos/53737452629063/huge/f500728ae5e56c44731683d92cf98a10c5fbbf1e.jpg",
+    occurrenceEvidence: {
+      kind: "first-party-occurrence-page",
+      sourceUrl: "https://events.stanford.edu/event/copy-of-public-tour-a-closer-look",
+      date: "2026-12-12",
+      time: "3:00 PM",
+    },
+    distinctShowtime: true,
+  },
+  {
     id: "83a4803c84f1",
     title: "Polar Play Days",
     date: "2026-12-06",
@@ -94,10 +144,12 @@ export function isVerifiedDecemberOccurrence(event) {
 
 export function missingVerifiedDecemberEvents(events, today) {
   return verifiedOccurrences
-    .filter(verified => verified.date >= today && !events.some(event => (
+    .filter(verified => verified.date >= today && today <= (verified.fallbackThrough ?? verified.date))
+    .filter(verified => !events.some(event => (
       event.id === verified.id || (
         event.date === verified.date && event.source === verified.source && event.title === verified.title
+        && (!verified.distinctShowtime || event.url === verified.url || event.time === verified.time)
       )
     )))
-    .map(event => ({ ...event, occurrenceEvidence: { ...event.occurrenceEvidence } }));
+    .map(({ distinctShowtime, fallbackThrough, ...event }) => ({ ...event, occurrenceEvidence: { ...event.occurrenceEvidence } }));
 }

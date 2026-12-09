@@ -204,7 +204,50 @@ function gambleGardenAdmissionFacts(event, cost, costNote) {
 // rule when revisiting it so newer metadata cannot mask its earlier copy repair.
 const ALVISO_STEM_SIGNUP = "In-person registration opens at the information desk 30 minutes before the program.";
 
+const BALD_AND_BEAUTIFUL_TICKETS = "https://www.ticketmaster.com/the-bald-and-the-beautiful-live-san-jose-california-03-20-2027/event/1C0064F195F0B0D1";
+
 const CORRECTIONS = [
+  // The box office confirms the March 20 performance and an 18+ minimum.
+  {
+    date: "2027-03-20",
+    matches: event => /^https:\/\/(?:www\.)?ticketmaster\.com\/(?:[^/]+\/)?event\/1C0064F195F0B0D1\/?(?:[?#]|$)/i.test(event.url || ""),
+    facts: event => ({
+      url: BALD_AND_BEAUTIFUL_TICKETS,
+      audienceAge: "adult", kidFriendly: false, sourceAudiences: ["Adults, ages 18+"],
+      ...(event.time === "7:30 PM" ? {
+        occurrenceEvidence: {
+          kind: "first-party-occurrence-page", sourceUrl: BALD_AND_BEAUTIFUL_TICKETS, date: event.date, time: event.time,
+        },
+      } : {}),
+    }),
+    appendAttendanceNote: "Ages 18 and up.",
+  },
+  // Cupertino's notice describes a neighborhood meeting about the former
+  // restaurant space. File it with other civic discussions.
+  {
+    date: "2026-12-17",
+    url: "https://www.cupertino.gov/Meetings/Notice-of-Neighborhood-Meeting",
+    facts: { category: "community" },
+  },
+  // Both Calabazas workshops have participants design in Tinkercad and pick
+  // up the resulting print later. The December 12 project is a snowflake.
+  ...["69ebedec1e64afd01e6b7c52", "6a945a1a29a7dd0d6747c642"].map(id => ({
+    date: "2026-12-12",
+    url: "https://sjpl.bibliocommons.com/events/" + id,
+    aliasUrls: ["https://sjpl.bibliocommons.com/v2/events/" + id],
+    facts: { blurb: "Design a snowflake in Tinkercad at Calabazas Library and pick up your 3D print later." },
+  })),
+  // For these Seven Trees sessions the signup form requires registration
+  // and the organizer's description only recommends it. Preserve any later
+  // full/closed status, or a change that makes the two instructions agree.
+  {
+    date: "2026-12-12",
+    matches: (event) => /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/(?:6b049c0495b0491ca0048619|6b04a094682b471c94d11909)\/?$/.test(event.url || "")
+      && event.registration === REGISTRATION_REQUIRED
+      && /\bregistration (?:is )?recommended(?: for a guaranteed spot)?\./i.test(event.description || ""),
+    facts: { registration: null, registrationClosesBy: null, attendanceStatus: "needs-confirmation" },
+    appendAttendanceNote: "The booking form requires signup. The event description recommends it. Check with Seven Trees Library before dropping in.",
+  },
   // The December 12 calendar slot and all three descriptions' repeat-class
   // instructions agree. The Spanish and Vietnamese headings still say Dec 5.
   // https://sjpl.bibliocommons.com/v2/events/6ac3c7f7ebad2200454330e1

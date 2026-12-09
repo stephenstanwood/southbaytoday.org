@@ -19,6 +19,51 @@ import { isEventPublishable, showtimeEvidenceMatchesUrl } from "./eventOccurrenc
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, registrationLabel, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("December 12 library facts preserve the workshop pickup and explain conflicting registration", () => {
+  for (const id of ["69ebedec1e64afd01e6b7c52", "6a945a1a29a7dd0d6747c642"]) {
+    const workshop = {
+      date: "2026-12-12",
+      url: "https://sjpl.bibliocommons.com/events/" + id,
+      blurb: "Watch your design be printed.",
+    };
+    assert.match(applyVerifiedEventFacts(workshop).blurb, /pick up your 3D print later/);
+  }
+  for (const [id, description] of [
+    ["6b049c0495b0491ca0048619", "Registration is recommended."],
+    ["6b04a094682b471c94d11909", "Registration is recommended for a guaranteed spot."],
+  ]) {
+    const event = {
+      date: "2026-12-12",
+      url: "https://sjpl.bibliocommons.com/v2/events/" + id,
+      registration: "required",
+      registrationClosesBy: "2026-12-12T20:00:00.000Z",
+      description,
+    };
+    const reviewed = applyVerifiedEventFacts(event);
+    assert(requiresAttendanceConfirmation(reviewed));
+    assert.equal(reviewed.registration, null);
+    assert.equal(reviewed.registrationClosesBy, null);
+    assert.match(reviewed.attendanceNote, /form requires signup.*description recommends it/);
+    assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+    for (const status of ["full", "closed"]) {
+      assert.equal(applyVerifiedEventFacts({ ...event, registration: status }).registration, status);
+    }
+    const updated = { ...event, description: "Registration is required." };
+    assert.equal(applyVerifiedEventFacts(updated), updated);
+  }
+});
+
+test("Cupertino's December 17 neighborhood meeting is categorized as community", () => {
+  const event = {
+    date: "2026-12-17",
+    url: "https://www.cupertino.gov/Meetings/Notice-of-Neighborhood-Meeting",
+    category: "food",
+  };
+  assert.equal(applyVerifiedEventFacts(event).category, "community");
+  const otherDate = { ...event, date: "2026-12-18" };
+  assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
+});
+
 test("SJSU calendar corrections retain verified January venue and admission details", () => {
   const nevada = {
     source: "SJSU Events",

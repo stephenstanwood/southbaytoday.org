@@ -1,6 +1,6 @@
 {
   "generatedAt": "2026-12-09T22:47:26.897Z",
-  "eventCount": 1626,
+  "eventCount": 1628,
   "sources": [
     "Stanford Events",
     "SJSU Events",
@@ -9998,7 +9998,7 @@
       "source": "San Jose Public Library",
       "kidFriendly": true,
       "audienceAge": "all",
-      "blurb": "Design a project in Tinkercad and watch it printed on a 3D printer at Calabazas Library.",
+      "blurb": "Design a snowflake in Tinkercad at Calabazas Library and pick up your 3D print later.",
       "image": "https://images.unsplash.com/photo-1671202201112-a98948cc879d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
       "firstSeenAt": "2026-12-09T22:47:26.868Z"
     },
@@ -10026,7 +10026,7 @@
       "source": "San Jose Public Library",
       "kidFriendly": true,
       "audienceAge": "all",
-      "blurb": "Design a project in Tinkercad and watch it printed on a 3D printer at Calabazas Library.",
+      "blurb": "Design a snowflake in Tinkercad at Calabazas Library and pick up your 3D print later.",
       "image": "https://images.unsplash.com/photo-1671202201112-a98948cc879d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
       "firstSeenAt": "2026-12-09T22:47:26.868Z"
     },
@@ -10091,8 +10091,8 @@
       "venue": "Seven Trees Library",
       "address": "3590 Cas Dr. San Jose",
       "city": "san-jose",
-      "registration": "required",
-      "registrationClosesBy": "2026-12-12T23:00:00.000Z",
+      "registration": null,
+      "registrationClosesBy": null,
       "category": "arts",
       "cost": "free",
       "description": "Spark curiosity and discover the joy of learning with the Athena Project! This interactive enrichment program for students in grades 2 to 5 combines the principles of classical education with hands-on activities that bring mathematics, language arts, history, science, and literature to life. Through games, crafts, experiments, storytelling, role-play, and collaborative projects, participants will strengthen critical thinking, problem-solving, creativity, and communication skills while exploring new ideas in a supportive and engaging environment. Every session is designed to inspire confidence, curiosity, and a lifelong love of learning. Recommended for ages 7 to 11 (2nd to 5th grade). Registration is recommended.",
@@ -10106,7 +10106,9 @@
       "audienceAge": "kids",
       "blurb": "Join the Athena Project at Seven Trees Library for a hands-on learning session built around curiosity.",
       "image": "https://images.unsplash.com/photo-1709385283561-2f1cb9259df4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw0fHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
-      "firstSeenAt": "2026-12-09T22:47:26.868Z"
+      "firstSeenAt": "2026-12-09T22:47:26.868Z",
+      "attendanceStatus": "needs-confirmation",
+      "attendanceNote": "The booking form requires signup. The event description recommends it. Check with Seven Trees Library before dropping in."
     },
     {
       "id": "sjpl-6b04a094682b471c94d11909",
@@ -10118,22 +10120,23 @@
       "venue": "Seven Trees Library",
       "address": "3590 Cas Dr. San Jose",
       "city": "san-jose",
-      "registration": "required",
-      "registrationClosesBy": "2026-12-12T20:00:00.000Z",
+      "registration": null,
+      "registrationClosesBy": null,
       "category": "education",
       "cost": "free",
       "description": "Get help preparing for college. Our knowledgeable volunteer will provide free, one-on-one tutoring at the library. These in-person sessions can help you build your knowledge, clarify your goals, and improve your letter-writing and test-taking skills as you prepare your college application. Topics may also include ACT and SAT test prep. Get general high school or college advice on choosing classes, joining clubs, making study plans or setting career goals, networking with teachers or professors, preparing for summer opportunities, and writing resumes or applying for jobs. Get help with general questions about applying to college, application timelines, choosing colleges, essay reviews, and interview practice. Learn what kinds of financial aid are available and how they can help. Please note that no specific financial advice will be given outside of general information and best practices. Space is limited so the volunteer can give each student individual attention. Registration is recommended for a guaranteed spot.",
       "sourceAudiences": [
         "Teens, ages 12-18"
       ],
-      "attendanceNote": "Space is limited so the volunteer can give each student individual attention.",
+      "attendanceNote": "Space is limited so the volunteer can give each student individual attention. The booking form requires signup. The event description recommends it. Check with Seven Trees Library before dropping in.",
       "url": "https://sjpl.bibliocommons.com/events/6b04a094682b471c94d11909",
       "source": "San Jose Public Library",
       "kidFriendly": true,
       "audienceAge": "kids",
       "blurb": "Get free one-on-one tutoring from a volunteer and personal advice on basic college readiness at Seven Trees Library.",
       "image": "https://images.unsplash.com/photo-1772452591742-711023a30e09?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw3fHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
-      "firstSeenAt": "2026-12-09T22:47:26.868Z"
+      "firstSeenAt": "2026-12-09T22:47:26.868Z",
+      "attendanceStatus": "needs-confirmation"
     },
     {
       "id": "sjpl-6b04a256682b471c94d1194e",
@@ -30658,6 +30661,34 @@
       "firstSeenAt": "2026-12-09T22:47:26.868Z"
     },
     {
+      "id": "stanford-53737452675144-2026-12-12",
+      "title": "Public Tour | A Closer Look",
+      "date": "2026-12-12",
+      "displayDate": "Sat, Dec 12",
+      "time": "3:00 PM",
+      "endTime": "4:00 PM",
+      "venue": "Cantor Arts Center",
+      "address": "328 Lomita Drive, Stanford, CA 94305",
+      "city": "palo-alto",
+      "category": "arts",
+      "cost": "free",
+      "description": "A guide leads a discussion of three or four works connected by a theme. Check in at the visitor services desk.",
+      "blurb": "Look closely at a few artworks with a guide at the Cantor Arts Center.",
+      "url": "https://events.stanford.edu/event/copy-of-public-tour-a-closer-look",
+      "source": "Stanford Events",
+      "kidFriendly": false,
+      "image": "https://localist-images.azureedge.net/photos/53737452629063/huge/f500728ae5e56c44731683d92cf98a10c5fbbf1e.jpg",
+      "occurrenceEvidence": {
+        "kind": "first-party-occurrence-page",
+        "sourceUrl": "https://events.stanford.edu/event/copy-of-public-tour-a-closer-look",
+        "date": "2026-12-12",
+        "time": "3:00 PM"
+      },
+      "registration": "none",
+      "attendanceNote": "Tours are first come, first served.",
+      "audienceAge": "all"
+    },
+    {
       "id": "inbound-8f2a32b9aa5600a1",
       "title": "Holiday Toy Drive: Stanford vs. San Jose State",
       "date": "2026-12-18",
@@ -34266,7 +34297,7 @@
       "venue": "Quinlan Community Center",
       "address": "Quinlan Community Center, 10185 North Stelling Road, 95014",
       "city": "cupertino",
-      "category": "food",
+      "category": "community",
       "cost": "free",
       "description": "",
       "url": "https://www.cupertino.gov/Meetings/Notice-of-Neighborhood-Meeting",
@@ -42664,6 +42695,35 @@
       "audienceAge": "all",
       "blurb": "See Stewart Copeland's Police Deranged at the Center for the Performing Arts on a Wednesday evening.",
       "firstSeenAt": "2026-12-04T09:31:05.605Z"
+    },
+    {
+      "id": "sanjosetheaters-d41036745b3bc769",
+      "title": "The Bald and the Beautiful Live: Very Bald, Very Beautiful",
+      "date": "2027-03-20",
+      "displayDate": "Sat, Mar 20",
+      "time": "7:30 PM",
+      "endTime": null,
+      "venue": "Center for the Performing Arts",
+      "address": "255 South Almaden Boulevard, San Jose, CA 95113",
+      "city": "san-jose",
+      "category": "arts",
+      "cost": "paid",
+      "description": "Trixie Mattel and Katya Zamolodchikova bring their comedy podcast to the stage.",
+      "blurb": "See Trixie Mattel and Katya Zamolodchikova perform The Bald and the Beautiful live.",
+      "url": "https://www.ticketmaster.com/the-bald-and-the-beautiful-live-san-jose-california-03-20-2027/event/1C0064F195F0B0D1",
+      "source": "Ticketmaster",
+      "kidFriendly": false,
+      "occurrenceEvidence": {
+        "kind": "first-party-occurrence-page",
+        "sourceUrl": "https://www.ticketmaster.com/the-bald-and-the-beautiful-live-san-jose-california-03-20-2027/event/1C0064F195F0B0D1",
+        "date": "2027-03-20",
+        "time": "7:30 PM"
+      },
+      "audienceAge": "adult",
+      "sourceAudiences": [
+        "Adults, ages 18+"
+      ],
+      "attendanceNote": "Ages 18 and up."
     },
     {
       "id": "losaltosstage-58b3bef7dc487e71",

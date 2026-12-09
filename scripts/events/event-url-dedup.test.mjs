@@ -165,6 +165,51 @@ test("the verified Alum Rock conversation swap survives a full library calendar"
   assert.deepEqual(capUpcomingEventSources([...earlier, swap, differentOccurrence], today), [...earlier, swap]);
 });
 
+test("Cantor's December 12 afternoon tour survives the Stanford cap alongside the earlier tour", () => {
+  const today = "2026-12-09";
+  const date = "2026-12-12";
+  const first = {
+    id: "stanford-53737430719656-2026-12-12",
+    title: "Public Tour | A Closer Look",
+    date, time: "1:00 PM", source: "Stanford Events", venue: "Cantor Arts Center", city: "palo-alto",
+    url: "https://events.stanford.edu/event/public-tour-a-closer-look",
+  };
+  const restored = missingVerifiedDecemberEvents([first], today).find(event => event.title === first.title);
+  assert.equal(restored.time, "3:00 PM");
+  assert.equal(restored.occurrenceEvidence.sourceUrl, restored.url);
+  assert.equal("distinctShowtime" in restored, false);
+  assert(!missingVerifiedDecemberEvents([first, restored], today).some(event => event.id === restored.id));
+  assert(!missingVerifiedDecemberEvents([first, { ...restored, id: "updated", time: "3:15 PM" }], today)
+    .some(event => event.id === restored.id));
+  const earlier = Array.from({ length: 29 }, (_, i) => ({
+    id: "earlier-stanford-event-" + i, source: first.source, date: today,
+    title: "Earlier Stanford event " + i,
+  }));
+  const capped = capUpcomingEventSources([...earlier, first, restored], today);
+  assert.deepEqual(deduplicateEventTitles(deduplicateEventSlots(capped)).slice(-2), [first, restored]);
+});
+
+test("the March 20 ticket page bridges the 90-day feed window and retains the age restriction", () => {
+  const title = "The Bald and the Beautiful Live: Very Bald, Very Beautiful";
+  const today = "2026-12-09";
+  const fallback = missingVerifiedDecemberEvents([], today).find(event => event.title === title);
+  const reviewed = applyVerifiedEventFacts(fallback);
+  assert.equal(reviewed.audienceAge, "adult");
+  assert.match(reviewed.attendanceNote, /Ages 18 and up/);
+  assert.equal(reviewed.occurrenceEvidence.sourceUrl, reviewed.url);
+  const discoveryCopy = { ...fallback, url: "https://www.ticketmaster.com/event/1C0064F195F0B0D1" };
+  assert.deepEqual(applyVerifiedEventFacts(discoveryCopy), reviewed);
+  assert.equal("fallbackThrough" in fallback, false);
+  assert(!missingVerifiedDecemberEvents([fallback], today).some(event => event.title === title));
+  assert(!missingVerifiedDecemberEvents([], "2026-12-21").some(event => event.title === title));
+
+  const occupiedCap = Array.from({ length: 200 }, (_, index) => ({
+    source: "Ticketmaster", date: today, title: "Earlier show " + index,
+    time: "6:00 PM", venue: "Venue " + index,
+  }));
+  assert.deepEqual(capUpcomingEventSources([...occupiedCap, reviewed], today), [...occupiedCap, reviewed]);
+});
+
 test("verified Montalvo listings and a canonical recital URL keep both May recitals in the calendar", () => {
   const earlier = Array.from({ length: 198 }, (_, i) => ({
     source: "City Newsletter", date: "2026-12-05", time: "7:30 PM",
