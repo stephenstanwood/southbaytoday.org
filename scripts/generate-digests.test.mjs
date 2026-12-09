@@ -14,7 +14,7 @@ const CAMPBELL_NOV_17_ID = "2d32a975-87ba-41aa-9897-6233cdfc7e72";
 const MOUNTAIN_VIEW_COUNCIL_URL = "https://mountainview.legistar.com/MeetingDetail.aspx?LEGID=3369";
 function run({ publishedDate = "2026-10-15", unavailable = false, runs = 1, campbellRecord = null, losGatosRecord = null,
   campbellPdEoc = false, santaClaraDate = null, santaClaraCouncilDate = null, sunnyvaleCalendar = null, mountainView = false, now,
-  docketCity = null,
+  docketCity = null, sanJoseDigest = null,
   keyTopics = ['Review of winter storm preparedness activities', 'Proposed stream corridor protection changes'],
   summary = "The agenda listed winter storm preparedness and proposed changes to stream corridor protection." } = {}) {
   const root = mkdtempSync(join(tmpdir(), "sbt-digest-source-"));
@@ -43,6 +43,7 @@ function run({ publishedDate = "2026-10-15", unavailable = false, runs = 1, camp
         meetings: { sunnyvale: sunnyvaleCalendar },
       }));
     }
+    if (sanJoseDigest) Object.assign(previous["san-jose"], sanJoseDigest);
     const archive = join(root, "stoa-council-archive.json");
     if (docketCity) {
       previous.sunnyvale.meetingDateIso = "2026-12-01";
@@ -256,6 +257,21 @@ test("the real digest generator recovers Council content from a fresh mislabeled
     assert.equal(digests[city].summary, previous[city].summary);
     assert.equal(digests[city].generatedAt, previous[city].generatedAt);
   }
+});
+
+test("San José uses the final agenda for the December 8 session cancellations", () => {
+  const stale = { meetingDateIso: "2026-12-08", summary: "The closed session starts at 9:30 a.m.",
+    keyTopics: ["The evening session starts at 6:00 p.m."],
+    sourceUrl: "https://www.docketcity.com/ca/san-jose/meeting/516711" };
+  const now = "2026-12-09T05:00:00Z";
+  const exact = run({ now, sanJoseDigest: stale }).digests["san-jose"];
+  assert.equal(exact.carriedForward, true);
+  assert.match(exact.sourceUrl, /^https:\/\/sanjose\.legistar\.com\/MeetingDetail\.aspx\?LEGID=8127&/);
+  assert.match(exact.summary, /1:30 p\.m\. regular session.+closed and evening sessions canceled/);
+  assert.match(exact.keyTopics[0], /9:30 a\.m\. closed session and 6:00 p\.m\. evening session canceled/);
+  const other = run({ now, sanJoseDigest: { ...stale, meetingDateIso: "2026-12-01" } }).digests["san-jose"];
+  assert.equal(other.summary, stale.summary);
+  assert.deepEqual(other.keyTopics, stale.keyTopics);
 });
 
 test("a rerun recovers before the published-date guard instead of becoming stuck again", () => {

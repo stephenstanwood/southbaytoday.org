@@ -32,7 +32,7 @@ test("the Keys School zoning correction survives a regenerated headline and summ
     "The staff report lists the school parcel as Service Commercial (CS) and the adjoining lot as split between CS and medium-density multifamily residential (RM-30).";
 
   for (const item of [old, refreshed, { ...refreshed, summary: "The proposed lot merger spans CS and RM‑40." }]) {
-    const corrected = { ...item, summary: expected };
+    const corrected = { ...item, headline: old.headline, summary: expected };
     assert.deepEqual(polishAroundTownItem(item), corrected);
     assert.deepEqual(polishAroundTownItem(corrected), corrected);
   }
@@ -43,11 +43,25 @@ test("the Keys School zoning correction survives a regenerated headline and summ
     { sourceRecordId: "56" },
     { meetingBody: "Planning Commission" },
     { headline: "Board reviews a housing proposal", summary: "The proposal is in RM-40." },
-    { summary: "The staff report identifies part of the 3945 El Camino Real lot as RM-30." },
   ]) {
     const item = { ...refreshed, ...change };
     assert.deepEqual(polishAroundTownItem(item), item);
   }
+  const withCorrectZoning = { ...refreshed, summary: expected };
+  assert.deepEqual(polishAroundTownItem(withCorrectZoning), { ...withCorrectZoning, headline: old.headline });
+});
+
+test("Los Gatos reorganization cites the dated Town Council notice", () => {
+  const draft = { cityId: "los-gatos", date: "2026-12-08", sourceRecordId: "12", meetingBody: "City Council",
+    headline: "Los Gatos to pick new mayor and vice mayor Dec. 8", summary: "The council agenda lists an election.",
+    sourceUrl: "https://losgatos-ca.municodemeetings.com/" };
+  const corrected = polishAroundTownItem(draft);
+  assert.equal(corrected.meetingBody, "Town Council");
+  assert.equal(corrected.sourceUrl, "https://www.losgatosca.gov/m/newsflash/home/detail/3046");
+  assert.match(corrected.summary, /scheduled a Dec. 8 swearing-in/);
+  assert.deepEqual(polishAroundTownItem(corrected), corrected);
+  const otherMeeting = { ...draft, sourceRecordId: "13" };
+  assert.deepEqual(polishAroundTownItem(otherMeeting), otherMeeting);
 });
 
 test("a proposed commercial space cannot become a shop based on an existing use", () => {

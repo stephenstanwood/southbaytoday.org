@@ -140,7 +140,21 @@ const CITIES = [
   },
   // A Rules Committee agenda can arrive tagged as Council. Keep the
   // latest verified regular Council agenda while it is recent.
-  { city: "san-jose",      stoaCity: "San Jose",      cityName: "San José",      schedule: "Tuesdays",                agendaUrl: "https://sanjose.legistar.com/Calendar.aspx",      legistar: "sanjose",      legistarApi: "sanjose", preferRecentCouncilAgenda: true },
+  { city: "san-jose",      stoaCity: "San Jose",      cityName: "San José",      schedule: "Tuesdays",                agendaUrl: "https://sanjose.legistar.com/Calendar.aspx",      legistar: "sanjose",      legistarApi: "sanjose", preferRecentCouncilAgenda: true,
+    // The final city agenda supersedes the archived schedule for this meeting.
+    verifiedAgendaSummary: {
+      date: "2026-12-08",
+      body: "City Council",
+      sourceUrl: "https://sanjose.legistar.com/MeetingDetail.aspx?LEGID=8127&GID=317&G=920296E4-80BE-4CA2-A78F-32C5EFCF78AF",
+      summary: "San José's final December 8, 2026, City Council agenda lists a 1:30 p.m. regular session in Council Chambers and marks the closed and evening sessions canceled. Items for consideration include the city's year-end financial and debt reports, a change to the airport advertising contract, and new citywide rules for large energy projects.",
+      keyTopics: [
+        "The final agenda lists a 1:30 p.m. regular session and marks the 9:30 a.m. closed session and 6:00 p.m. evening session canceled.",
+        "Annual Comprehensive Financial Report for the fiscal year ended June 30, 2026 (Item 3.3), heard together with the external auditor's report (Item 3.4) and the Successor Agency to the Redevelopment Agency's audited financial statements (Item 9.1)",
+        "Comprehensive Annual Debt Report for the fiscal year ended June 30, 2026 (Item 3.5)",
+        "Amendment to the Advertising Concession Agreement with Clear Channel Outdoor, LLC (Item 5.1)",
+        "Large Energy Projects Uniform Development Standards (Item 8.1), heard together with a Zoning Code (Title 20) amendment and the creation of City Council Policy 6-39 for the same standards (Item 10.2)",
+      ],
+    } },
   { city: "mountain-view", stoaCity: "Mountain View", cityName: "Mountain View", schedule: "2nd and 4th Tuesday",   agendaUrl: "https://mountainview.legistar.com/Calendar.aspx", legistar: "mountainview", legistarApi: "mountainview",
     // The upstream feed tags routine advisory committee agendas as City Council.
     preferRecentCouncilAgenda: true },
@@ -820,6 +834,7 @@ async function main() {
     if (!digest) continue;
     if (verifiedAgendaSummary && digest.meetingDateIso === verifiedAgendaSummary.date && digest.body === verifiedAgendaSummary.body) {
       digest.summary = verifiedAgendaSummary.summary;
+      if (verifiedAgendaSummary.keyTopics) digest.keyTopics = verifiedAgendaSummary.keyTopics;
       digest.sourceUrl = verifiedAgendaSummary.sourceUrl;
     }
     const options = { cityId: city };

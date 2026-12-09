@@ -256,8 +256,19 @@ export function polishCivicCopy(text, { cityId } = {}) {
 }
 
 export function polishAroundTownItem(item) {
+  // The dated Town notice confirms the body and the reorganization agenda.
+  if (item.cityId === "los-gatos" && item.date === "2026-12-08" && item.sourceRecordId === "12") {
+    return {
+      ...item,
+      headline: "Town notice set Dec. 8 for Los Gatos council reorganization",
+      summary: "The Town of Los Gatos scheduled a Dec. 8 swearing-in and Town Council reorganization. The notice listed selection of the 2026–27 mayor and vice mayor and recognition of the November election certification.",
+      meetingBody: "Town Council",
+      sourceUrl: "https://www.losgatosca.gov/m/newsflash/home/detail/3046",
+    };
+  }
+
   const options = { cityId: item.cityId };
-  const headline = polishCivicModifiers(item.headline, options);
+  let headline = polishCivicModifiers(item.headline, options);
   let summary = item.summary;
 
   if (
@@ -265,14 +276,16 @@ export function polishAroundTownItem(item) {
     item.date === "2026-12-03" &&
     item.sourceRecordId === "55" &&
     item.meetingBody === "Architectural Review Board" &&
-    /\bKeys School\b/i.test(headline + " " + summary) &&
-    /\bRM[-\u2010-\u2014\s]*40\b/i.test(summary)
+    /\bKeys School\b/i.test(headline + " " + summary)
   ) {
-    // Item 3's heading says RM-40. The parcel table and zoning analysis give the parcel-specific designations.
-    // https://cityofpaloalto.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=bd02dd4a-b9ee-4797-bb7d-40f8455b6553
-    summary = "The December 3 Architectural Review Board agenda listed a preliminary review of the Keys School campus expansion at 3981 El Camino Real. " +
-      "The proposal includes new buildings, a parking garage, and a merger with the lot at 3945 El Camino Real. " +
-      "The staff report lists the school parcel as Service Commercial (CS) and the adjoining lot as split between CS and medium-density multifamily residential (RM-30).";
+    headline = "Board agenda listed early review of Keys School expansion and parking garage";
+    if (/\bRM[-\u2010-\u2014\s]*40\b/i.test(summary)) {
+      // Item 3's parcel table gives the parcel-specific designations.
+      // https://cityofpaloalto.primegov.com/api/compilemeetingattachmenthistory/historyattachment/?historyId=bd02dd4a-b9ee-4797-bb7d-40f8455b6553
+      summary = "The December 3 Architectural Review Board agenda listed a preliminary review of the Keys School campus expansion at 3981 El Camino Real. " +
+        "The proposal includes new buildings, a parking garage, and a merger with the lot at 3945 El Camino Real. " +
+        "The staff report lists the school parcel as Service Commercial (CS) and the adjoining lot as split between CS and medium-density multifamily residential (RM-30).";
+    }
   }
 
   return { ...item, headline, summary: polishCivicCopy(summary, options) };

@@ -856,6 +856,13 @@ test("normalizes internal underscore separators in titles", () => {
   );
 });
 
+test("a Teen Movie listing is a film screening", () => {
+  assert.equal(inferCategory("Teen Movie: How the Grinch Stole Christmas",
+    "Teens ages 13 to 18 are invited to watch the movie.", "", "Educational Park Library", ["Teens, ages 12-18"]), "arts");
+  assert.equal(inferCategory("Teen Movie Making Workshop",
+    "Learn camera techniques and make a short video.", "", "Educational Park Library"), "education");
+});
+
 test("classifies one-on-one technology help as education", () => {
   assert.equal(
     inferCategory(

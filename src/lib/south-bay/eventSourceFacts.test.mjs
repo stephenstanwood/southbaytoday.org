@@ -42,6 +42,22 @@ test("Bascom's December 10 chess club makes advance registration optional", () =
   }
 });
 
+test("Alum Rock's December 12 language swap accepts optional signup", () => {
+  const event = {
+    date: "2026-12-12",
+    url: "https://sjpl.bibliocommons.com/events/6a3f10c0f56bd86e00b95e70",
+    description: "Free. Registration requested but not required.",
+    registration: "required",
+    registrationClosesBy: "2026-12-13T00:30:00.000Z",
+  };
+  const corrected = applyVerifiedEventFacts(event);
+  assert.equal(requiresAdvanceRegistration(corrected), false);
+  assert.equal(corrected.registrationClosesBy, null);
+  assert.equal(corrected.attendanceNote, "Registration is optional.");
+  const updated = { ...event, description: "Registration is now required." };
+  assert.deepEqual(applyVerifiedEventFacts(updated), updated);
+});
+
 test("Cupertino's May 1 FootGolf tournament publishes the player signup terms", () => {
   const event = {
     date: "2027-05-01",

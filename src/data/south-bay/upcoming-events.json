@@ -1,6 +1,6 @@
 {
   "generatedAt": "2026-12-09T04:16:49.697Z",
-  "eventCount": 1630,
+  "eventCount": 1631,
   "sources": [
     "Stanford Events",
     "SJSU Events",
@@ -10190,6 +10190,41 @@
       "firstSeenAt": "2026-12-09T02:07:26.348Z"
     },
     {
+      "id": "sjpl-6a3f10c0f56bd86e00b95e70",
+      "title": "Language and Culture Swap",
+      "date": "2026-12-12",
+      "displayDate": "Sat, Dec 12",
+      "time": "4:30 PM",
+      "endTime": "5:30 PM",
+      "venue": "Alum Rock Library",
+      "address": "3090 Alum Rock Ave San Jose",
+      "city": "san-jose",
+      "registration": "none",
+      "registrationClosesBy": null,
+      "category": "education",
+      "cost": "free",
+      "description": "¿Hablas español y quieres aprender inglés? Speak English and want to learn Spanish? Build community with people from different linguistic and cultural backgrounds. Everyone has something to contribute! Construye comunidad con personas de diferentes antecedentes lingüísticos y culturales. ¡Todos tienen algo que aportar! In this program, Spanish-proficient participants with limited English skills will share their linguistic and cultural knowledge with English-proficient participants with limited Spanish skills and vice versa to create a mutually enriching learning experience. En este programa, los participantes con dominio del español y habilidades limitadas en inglés compartirán sus conocimientos lingüísticos y culturales con participantes con dominio del inglés y habilidades limitadas en español, y viceversa, para crear una experiencia de aprendizaje mutuamente enriquecedora. Free. Registration requested but not required.",
+      "sourceAudiences": [
+        "Adults, ages 18+",
+        "Seniors, ages 65+",
+        "Teens, ages 12-18"
+      ],
+      "url": "https://sjpl.bibliocommons.com/events/6a3f10c0f56bd86e00b95e70",
+      "source": "San Jose Public Library",
+      "kidFriendly": false,
+      "audienceAge": "all",
+      "blurb": "Swap English and Spanish conversation with neighbors building cross-cultural friendships at Alum Rock Library.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/event-images/language-and-culture-swap-alum-rock-library-san-jose-1795386344091-280.webp",
+      "firstSeenAt": "2026-12-09T02:07:26.348Z",
+      "attendanceNote": "Registration is optional.",
+      "occurrenceEvidence": {
+        "kind": "first-party-occurrence-page",
+        "sourceUrl": "https://sjpl.bibliocommons.com/events/6a3f10c0f56bd86e00b95e70",
+        "date": "2026-12-12",
+        "time": "4:30 PM"
+      }
+    },
+    {
       "id": "sccl-6a68e7d14523092f00332633",
       "title": "Tiny Toots Concert: Farmer Arann",
       "date": "2026-12-12",
@@ -19679,7 +19714,7 @@
       "venue": "Educational Park Library",
       "address": "1772 Educational Park Dr. San Jose",
       "city": "san-jose",
-      "category": "community",
+      "category": "arts",
       "cost": "free",
       "description": "Get cozy with a movie at the library! Teens ages 13 to 18 are invited to watch How the Grinch Stole Christmas and enjoy free snacks. This movie is rated PG. The runtime is 1 hour and 45 minutes. This program is sponsored by the San José Public Library Foundation.",
       "sourceAudiences": [

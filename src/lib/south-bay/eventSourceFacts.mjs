@@ -3042,6 +3042,7 @@ const CORRECTIONS = [
     ["2026-12-03", "6a83721e4cb69d003e216ef5", "Registration is encouraged. Walk-ins are welcome."],
     // https://sjpl.bibliocommons.com/v2/events/6a83721e4cb69d003e216ef6
     ["2026-12-10", "6a83721e4cb69d003e216ef6", "Registration is encouraged but not required."],
+    ["2026-12-12", "6a3f10c0f56bd86e00b95e70", "Registration is optional."],
   ].map(([date, id, attendanceNote]) => ({
     date,
     matches: event => event.registration === REGISTRATION_REQUIRED
