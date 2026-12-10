@@ -1,0 +1,65 @@
+{
+  "baseRevision": "5efcf2126905cba890f9a640bea05891a57178c1",
+  "cases": [
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "events": [
+        {
+          "id": "inbound-60b94f961af412fd",
+          "title": "Kid's Career Fair: Academic Pathways Initiative",
+          "venue": "Children's Discovery Museum of San Jose",
+          "url": "https://www.cdm.org/event/career-pathways/",
+          "date": "2026-12-13"
+        }
+      ],
+      "refreshed": "Student-run event led by Irvington High School's Academic Pathways Initiative, with seven hands-on activity stations where families explore careers like doctor, engineer, coder, and lawyer.",
+      "reviewed": "Irvington High School students from the Academic Pathways Initiative lead seven hands-on stations where families can explore what doctors, engineers, coders, and lawyers do."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "inbound-60b94f961af412fd",
+          "title": "Kid's Career Fair: Academic Pathways Initiative",
+          "venue": "Children's Discovery Museum of San Jose",
+          "url": "https://www.cdm.org/event/career-pathways/",
+          "date": "2026-12-13"
+        }
+      ],
+      "refreshed": "Try seven hands-on stations run by Irvington High students, where kids test out jobs like doctor, engineer, coder, and lawyer.",
+      "reviewed": "Try out roles like doctor, engineer, coder, or lawyer at seven hands-on stations led by Irvington High students."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "events": [
+        {
+          "id": "inbound-a5d6f18e9e4f1f68",
+          "title": "All Ages Storytime: Baby Beluga",
+          "venue": "Brandenburg Theatre",
+          "url": "https://www.cdm.org/recurring-event/all-ages-storytime/",
+          "date": "2026-12-15"
+        }
+      ],
+      "refreshed": "Storytime reading of Raffi's Baby Beluga, about a playful baby whale splashing and singing with ocean friends.",
+      "reviewed": "Storytime features Raffi's Baby Beluga. In the story, a playful baby whale splashes and sings with ocean friends."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "inbound-d3abfa4e41717a42",
+          "title": "Ugly Sweater Day at the Purple Museum",
+          "venue": "Children's Discovery Museum of San Jose",
+          "url": "https://www.cdm.org/recurring-event/discover-the-holidays-at-the-purple-museum/",
+          "date": "2026-12-18"
+        }
+      ],
+      "refreshed": "Wear an outrageous holiday sweater to the museum and save $2 on admission while the kids play.",
+      "reviewed": "Wear an outrageous, festive, or ugly holiday sweater and save $2 on museum admission."
+    }
+  ]
+}

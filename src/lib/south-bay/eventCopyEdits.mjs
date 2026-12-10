@@ -6063,6 +6063,14 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Try seven hands-on stations run by Irvington High students, where kids test out jobs like doctor, engineer, coder, and lawyer.",
+        "Try out roles like doctor, engineer, coder, or lawyer at seven hands-on stations led by Irvington High students.",
+      ],
+      [
+        "Wear an outrageous holiday sweater to the museum and save $2 on admission while the kids play.",
+        "Wear an outrageous, festive, or ugly holiday sweater and save $2 on museum admission.",
+      ],
+      [
         "Watch a light and sound show with snow flurries every 30 minutes, then pose by the glowing sphere tree with Snowman Hot Chocolate.",
         "Watch a light and sound show with snow flurries every 30 minutes. Take photos by the glowing sphere tree and enjoy Snowman Hot Chocolate.",
       ],
@@ -6373,6 +6381,16 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "Student-run event led by Irvington High School's Academic Pathways Initiative, with seven hands-on activity stations " +
+          "where families explore careers like doctor, engineer, coder, and lawyer.",
+        "Irvington High School students from the Academic Pathways Initiative lead seven hands-on stations " +
+          "where families can explore what doctors, engineers, coders, and lawyers do.",
+      ],
+      [
+        "Storytime reading of Raffi's Baby Beluga, about a playful baby whale splashing and singing with ocean friends.",
+        "Storytime features Raffi's Baby Beluga. In the story, a playful baby whale splashes and sings with ocean friends.",
+      ],
       [
         /^A light and sound show with snow flurries every (\d+ minutes?) each night, starting at (\d{1,2}:\d{2}) pm, plus a glowing sphere tree for photos and Snowman Hot Chocolate\. Runs nightly through /gi,
         "A light and sound show brings snow flurries every $1, starting at $2 PM each night. Take photos by the glowing sphere tree and enjoy Snowman Hot Chocolate. The show runs through ",
