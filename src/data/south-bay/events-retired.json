@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-10T04:17:44.079Z",
+  "updatedAt": "2026-12-10T07:03:02.544Z",
   "retainDays": 90,
-  "count": 8752,
+  "count": 8756,
   "entries": [
     {
       "slug": "2026-09-11-a-gentleman-s-guide-to-love-and-murder",
@@ -181983,6 +181983,50 @@
       }
     },
     {
+      "slug": "2026-12-14-chess-club-for-kids",
+      "retiredAt": "2026-12-10T07:03:02.544Z",
+      "event": {
+        "id": "sjpl-6931d4246f9261360009395b",
+        "title": "Chess Club for Kids",
+        "date": "2026-12-14",
+        "time": "4:00 PM",
+        "endTime": "5:00 PM",
+        "venue": "Willow Glen Library",
+        "address": "1157 Minnesota Ave San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6931d4246f9261360009395b",
+        "image": "https://images.unsplash.com/photo-1764105720662-8022d9569ba0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw0fHxjaGVzcyUyMHBpZWNlcyUyMGNoZXNzYm9hcmR8ZW58MXwyfHx8MTc5NjMxODI0M3ww&ixlib=rb-4.1.0&q=80&w=400",
+        "blurb": "Learn chess moves or jump into a casual game with other kids and families.",
+        "description": "Come learn to play chess, or just play a game! This is an informal and welcoming program for kids up to age 12 and their families. Chess Club meets every Monday. Check the event listing for cancellations and library holidays.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "family",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-14-chess-for-beginners",
+      "retiredAt": "2026-12-10T07:03:02.544Z",
+      "event": {
+        "id": "sjpl-6a7e0ad9d4b10d0030064676",
+        "title": "Chess for Beginners",
+        "date": "2026-12-14",
+        "time": "4:00 PM",
+        "endTime": "5:00 PM",
+        "venue": "Hillview Library",
+        "address": "1600 Hopkins Dr San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6a7e0ad9d4b10d0030064676",
+        "image": "https://images.unsplash.com/photo-1764105720662-8022d9569ba0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw0fHxjaGVzcyUyMHBpZWNlcyUyMGNoZXNzYm9hcmR8ZW58MXwyfHx8MTc5NjMxODI0M3ww&ixlib=rb-4.1.0&q=80&w=400",
+        "blurb": "Learn chess moves and strategy or sharpen your game against other beginners and intermediate players.",
+        "description": "Join us for beginner & intermediate chess! Whether you're brand new to the game or looking to sharpen your skills, you're invited to learn and play chess in a relaxed, supportive environment. Walk-ins are welcome, and all materials are provided. Free. No registration required.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "education",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
       "slug": "2026-12-14-crochet-club",
       "retiredAt": "2026-12-10T04:17:44.079Z",
       "event": {
@@ -182022,28 +182066,6 @@
         "kidFriendly": false,
         "category": "outdoor",
         "source": "Gamble Garden"
-      }
-    },
-    {
-      "slug": "2026-12-14-family-storytime-and-community-resources",
-      "retiredAt": "2026-12-10T04:17:44.079Z",
-      "event": {
-        "id": "sjpl-6af26aea3c35b95bcb2ae220",
-        "title": "Family Storytime & Community Resources",
-        "date": "2026-12-14",
-        "time": "11:00 AM",
-        "endTime": "12:00 PM",
-        "venue": "Biblioteca Latinoamericana Branch Library",
-        "address": "921 South First St San Jose",
-        "city": "san-jose",
-        "url": "https://sjpl.bibliocommons.com/events/6af26aea3c35b95bcb2ae220",
-        "photoRef": "places/ChIJFwHhuUozjoARtQNA_O_Jdz4/photos/AV-0GLeicuf1ho7aqSftnGERZOdulHMezTxkt-kpefUNF1z1T37wLFXbERL5AdVz8B0ALYQfqp-6xUPddHtFj6uOEtRpBeSUzSlX5aWwJ2LNw5qSTkAuei1pQohr_zeVqZ3UGvRxjevRycN-4be5K1KC3HnueNzer2olf08-MoBSdZX3b_PLSCuG4dyjPOu8OuGkLFXlEey62-QQ00yvkLUQssjn2ILScFnlXh-pfGepVjRL1OOi99sViYjlvmzwf4gbf-ZttBA_OjU3cOhWsH1dNM-oK-R72VxV7Z4W31pnDIbHyC4aMywZNnhhGY3dPHWJ8Y9jDleXkdQQEOfuSi73clE7_eHcee3EeOw4gpaFm6_wbcjubNJT3BDoDRXJUsBC7DkyJSuGUxC5Q7prIcod4yiHkVU",
-        "blurb": "Bring the kids to a bilingual storytime while adults join a workshop presented by Next Door Solutions.",
-        "description": "Join us for a bilingual storytime for children while adults have the opportunity to participate in a workshop presented by Next Door Solutions. The workshop will explore the foundations of healthy relationships, including communication, mutual respect, personal boundaries, and building positive connections. Free. No registration required.",
-        "cost": "free",
-        "kidFriendly": true,
-        "category": "family",
-        "source": "San Jose Public Library"
       }
     },
     {
@@ -182218,6 +182240,28 @@
         "kidFriendly": false,
         "category": "sports",
         "source": "City Newsletter"
+      }
+    },
+    {
+      "slug": "2026-12-14-stem-club-ocean-zones",
+      "retiredAt": "2026-12-10T07:03:02.544Z",
+      "event": {
+        "id": "sjpl-6a5008e7cca66c2f00a25b0c",
+        "title": "STEM Club: Ocean Zones",
+        "date": "2026-12-14",
+        "time": "4:00 PM",
+        "endTime": "5:00 PM",
+        "venue": "King Library",
+        "address": "150 E San Fernando St San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6a5008e7cca66c2f00a25b0c",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/9a842eda2d597f1b7e7ae42178a4df4c/RectangleImage-2025-09-03T104935.012.png",
+        "blurb": "Drop in for a free STEM club session on ocean zones, aimed at ages 5 to 10 with all families welcome.",
+        "description": "Drop in every Monday from 4 to 5 PM for family STEM activities. This club is intended for ages 5-10, but all families are welcome. Free. No registration required. 12/14 - Ocean Zones",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "education",
+        "source": "San Jose Public Library"
       }
     },
     {
@@ -183911,6 +183955,27 @@
       }
     },
     {
+      "slug": "2027-01-09-san-jose-sharks-vs-new-york-rangers",
+      "retiredAt": "2026-12-10T07:03:02.544Z",
+      "event": {
+        "id": "tm-G5vYZ_Crh8aSK",
+        "title": "San Jose Sharks vs. New York Rangers",
+        "date": "2027-01-09",
+        "time": "7:00 PM",
+        "venue": "SAP Center at San Jose",
+        "address": "525 W Santa Clara",
+        "city": "san-jose",
+        "url": "https://www.ticketmaster.com/san-jose-sharks-vs-new-york-san-jose-california-01-09-2027/event/1C0064E79B409CD3",
+        "photoRef": "places/ChIJq56TmaDMj4ARJJCpWy9v-i0/photos/AV-0GLdiX-h1OOT1tzF2zPo4cj_GX319mZKWz3PytVPEcuOGmzcmfZTb-6MfHg_8VRhSlMWfd_SBQVveDvbVqgw_I82vO28zy59QaEO5lmkTArMoxPqlk8WYcrt9GwCdEQxp6cWCH2y-Mq8JUsE5i39pTI9vcRBbJAm5E5ZO3LlEI7Ntpw2RF6zwRygLjZU1OufkiKJfSFz_xrCFychqAEXTZZufBNHf8rZIgojhb4YMMF1YA3RWsEVvq1NfuX50BKSmrInlLk21ecyGcw8C63JAyGQSpn6OqdN_UqirU8UeM3ZZ8kbBKifagfzX26EbvG4e_XJ0kUtMLwXqE5Mh23UfjPouTqD8c4cKBL_PFON6PYO-Ow-ZLZKGQyB0yte6bgsAQDXsWTVz_TA8JowMQi0HkLYkEiLr0z4",
+        "blurb": "Watch the Sharks host the New York Rangers in an NHL game at SAP Center on Saturday evening.",
+        "description": "When you buy a ticket, you share your contact information and ticket sales data with the NHL and the San Jose Sharks.",
+        "cost": "paid",
+        "kidFriendly": false,
+        "category": "sports",
+        "source": "Ticketmaster"
+      }
+    },
+    {
       "slug": "2027-01-09-sharks-vs-rangers",
       "retiredAt": "2026-11-20T23:19:52.481Z",
       "event": {
@@ -183947,6 +184012,27 @@
         "category": "sports",
         "source": "City Newsletter",
         "blurb": "Stanford lists the January 10 dual at Maples Pavilion. The official schedule has yet to announce a start time."
+      }
+    },
+    {
+      "slug": "2027-01-11-warlords-of-the-air-raptors",
+      "retiredAt": "2026-12-10T07:03:02.544Z",
+      "event": {
+        "id": "sccl-6b17366f6aa6bd003a335d81",
+        "title": "Warlords of the Air: Raptors",
+        "date": "2027-01-11",
+        "time": "7:00 PM",
+        "endTime": "8:30 PM",
+        "venue": "Los Altos Library",
+        "city": "los-altos",
+        "url": "https://sccl.bibliocommons.com/events/6b17366f6aa6bd003a335d81",
+        "photoRef": "places/ChIJIz10w-6wj4ARxi32a6iumfw/photos/AV-0GLedlohQ0U2KiuoOEuaw2cUQLZfGqDO02vxler9pjeQwhyBIv7imURP9y47FqL9wlRVHt5rLQitC13IWgKLN0x60Xd8qOcFGwaXddeb4oJDN98y5kPb5lrOkoa4_h5TYRKPf6SL5Iu4X8ltmq11ze89XQPU61GI0U_LJQo_lyVR4w5cd-TJzsY50REsGHYlCkPZt7fIKclcsKbugxaJKGf60v6K44buigMJ89cTmk-e-OpVToNP4Wmnfbol_I9jQ7ZioKM055G0WyucTuUonmTkpo_1O14G8G42qStUC3LWyCD-uGnjG5QVyoP87LfIzqAsZLY2XwQYw53lRt89nuox7rvAeQwSL36VLTWhykzApm0etJShjW1XwojaBF-xlgw2b1U_7-EgIZ6Qx496gJ28NK-sj4Hg",
+        "blurb": "See wildlife photographer Joan Sparks present her images of owls, hawks, falcons, vultures, and eagles in a talk on raptors.",
+        "description": "Join wildlife photographer Joan Sparks on a journey to see the warlords of the air – owls, hawks, falcons, vultures and eagles, also referred to as raptors. These birds of prey are superbly equipped for their lives as predators and swiftly carry out the roles given to them by nature. Come and see these amazing birds that might call your backyard home!",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "community",
+        "source": "Santa Clara County Library"
       }
     },
     {
