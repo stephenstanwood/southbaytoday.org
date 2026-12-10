@@ -365,22 +365,30 @@ test("SAP Center's listed same-day performances survive normalization and dedupl
 });
 
 test("verified December events fill calendar omissions while current records and dates win", () => {
-  const [polar, swap, heritage] = missingVerifiedDecemberEvents([], "2026-12-06");
-  assert.equal(polar.id, "83a4803c84f1");
-  assert.equal(polar.time, "11:00 AM");
-  assert.equal(heritage.id, "historysj-15dab78f24f4b614");
-  assert.equal(heritage.occurrenceEvidence.date, "2026-12-19");
-  assert.equal(heritage.endTime, "6:00 PM");
-  assert.equal(swap.occurrenceEvidence.sourceUrl, swap.url);
-  assert.equal(swap.time, "4:30 PM");
-  assert.equal(swap.attendanceStatus, "needs-confirmation");
+  const restored = missingVerifiedDecemberEvents([], "2026-12-06");
+  const idList = events => events.map(event => event.id).sort();
+  const polar = restored.find(event => event.id === "83a4803c84f1");
+  const swap = restored.find(event => event.id === "sjpl-6a3f10c0f56bd86e00b95e70");
+  const heritage = restored.find(event => event.id === "historysj-15dab78f24f4b614");
+  const cantor = restored.find(event => event.id === "stanford-53737452675144-2026-12-12");
+  const show = restored.find(event => event.id === "sanjosetheaters-d41036745b3bc769");
+  assert.equal(polar?.time, "11:00 AM");
+  assert.equal(heritage?.occurrenceEvidence.date, "2026-12-19");
+  assert.equal(heritage?.endTime, "6:00 PM");
+  assert.equal(swap?.occurrenceEvidence.sourceUrl, swap?.url);
+  assert.equal(swap?.time, "4:30 PM");
+  assert.equal(swap?.attendanceStatus, "needs-confirmation");
   assert.match(swap.attendanceNote, /signup panel says registration is required/);
   assert.match(swap.attendanceNote, /event description says it is optional/);
+  assert.equal(cantor?.time, "3:00 PM");
+  assert.equal(show?.date, "2027-03-20");
+
   const liveHeritage = { ...heritage, id: "new-source-id", time: "3:00 PM" };
-  assert.deepEqual(missingVerifiedDecemberEvents([liveHeritage], "2026-12-06"), [polar, swap]);
-  assert.deepEqual(missingVerifiedDecemberEvents([swap], "2026-12-07"), [heritage]);
-  assert.deepEqual(missingVerifiedDecemberEvents([], "2026-12-13"), [heritage]);
-  assert.deepEqual(missingVerifiedDecemberEvents([], "2026-12-20"), []);
+  assert.deepEqual(idList(missingVerifiedDecemberEvents([liveHeritage], "2026-12-06")), idList([show, cantor, polar, swap]));
+  assert.deepEqual(idList(missingVerifiedDecemberEvents([swap], "2026-12-07")), idList([show, cantor, heritage]));
+  assert.deepEqual(idList(missingVerifiedDecemberEvents([], "2026-12-13")), idList([show, heritage]));
+  assert.deepEqual(missingVerifiedDecemberEvents([], "2026-12-20"), [show]);
+  assert.deepEqual(missingVerifiedDecemberEvents([], "2026-12-21"), []);
 });
 
 test("History San Jose date paragraphs preserve ranges and reject impossible dates", () => {

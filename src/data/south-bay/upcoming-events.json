@@ -3867,15 +3867,22 @@
       "address": "1431 Waverley Street, Palo Alto, CA, 94301",
       "city": "palo-alto",
       "category": "arts",
-      "cost": null,
+      "cost": "paid",
       "description": "Join watercolor artist Jean Choe for a cozy and festive workshop at Gamble Garden, where we'll slow down and paint a lush holiday bouquet featuring poinsettias, evergreen sprigs, and pinecones.",
       "url": "https://www.gamblegarden.org/event/watercolor/",
       "source": "Gamble Garden",
-      "kidFriendly": true,
+      "kidFriendly": false,
       "audienceAge": "all",
       "blurb": "Paint a holiday bouquet of poinsettias, evergreen sprigs, and pinecones with watercolor artist Jean Choe.",
       "photoRef": "places/ChIJ0yK_PBm7j4ARbWeM5E9YaJA/photos/AV-0GLeFS44Q7W_F4-TCPniBu9p9aVkzakXyHvnm0DXItd6cxPZ3HO8TVEufJZoAEJCRU2OtB-CxdGCODOQjs2Oe67Ual_N69uglX_d1NbZQN-G2JA7DzDHQ3WoRoAIkmaptyqb4O1CFt9UqV8RMy-AUG_gbgMMkBGdphLUpm84598RndL9Ba5l-nlNpO3r_mk9XlzjbQD68TopRHBA-mv8cwpw6z87aUyVgDyI_GP8F42UKgQsfffC1WiVqJRpWN-GZBja2kn2V6zRU43-8ivFpmQpRuvQF6sX4f_Hgz2pd2uOESI1KiD65ggo4RdmdIkausA2vXjV8Q5__IPPUBU-2t63sd2mDaVo_Gj1mjOt1zyMhBDOE8-d2cC2za43_YQV7kk_SegQap3M_srhjQUAz2ZJGLlGuJqs",
-      "firstSeenAt": "2026-10-29T22:13:58.287Z"
+      "firstSeenAt": "2026-10-29T22:13:58.287Z",
+      "costNote": "$90 general admission. $72 for Gamble Garden members.",
+      "attendanceNote": "$90 general admission. $72 for Gamble Garden members. Ages 13 and up.",
+      "registration": "full",
+      "sourceAudiences": [
+        "Adults",
+        "Teens"
+      ]
     },
     {
       "id": "paloalto-6ad5440ee06996003a846369",
@@ -4265,7 +4272,7 @@
       "address": "1431 Waverley Street, Palo Alto, CA, 94301",
       "city": "palo-alto",
       "category": "education",
-      "cost": null,
+      "cost": "paid",
       "description": "Gain the knowledge and confidence to prune your roses with skill and intention in this interactive class at Gamble Garden.",
       "url": "https://www.gamblegarden.org/event/rose-pruning-workshop/",
       "source": "Gamble Garden",
@@ -4273,7 +4280,10 @@
       "audienceAge": "all",
       "blurb": "Learn to prune roses with skill and intention in this interactive garden class.",
       "photoRef": "places/ChIJ0yK_PBm7j4ARbWeM5E9YaJA/photos/AV-0GLeFS44Q7W_F4-TCPniBu9p9aVkzakXyHvnm0DXItd6cxPZ3HO8TVEufJZoAEJCRU2OtB-CxdGCODOQjs2Oe67Ual_N69uglX_d1NbZQN-G2JA7DzDHQ3WoRoAIkmaptyqb4O1CFt9UqV8RMy-AUG_gbgMMkBGdphLUpm84598RndL9Ba5l-nlNpO3r_mk9XlzjbQD68TopRHBA-mv8cwpw6z87aUyVgDyI_GP8F42UKgQsfffC1WiVqJRpWN-GZBja2kn2V6zRU43-8ivFpmQpRuvQF6sX4f_Hgz2pd2uOESI1KiD65ggo4RdmdIkausA2vXjV8Q5__IPPUBU-2t63sd2mDaVo_Gj1mjOt1zyMhBDOE8-d2cC2za43_YQV7kk_SegQap3M_srhjQUAz2ZJGLlGuJqs",
-      "firstSeenAt": "2026-09-01T10:04:52.988Z"
+      "firstSeenAt": "2026-09-01T10:04:52.988Z",
+      "costNote": "$40 general admission. $32 for Gamble Garden members.",
+      "attendanceNote": "$40 general admission. $32 for Gamble Garden members.",
+      "registration": "required"
     },
     {
       "id": "gamblegarden-139b508c9de63b70",
@@ -4334,16 +4344,19 @@
       "address": "1431 Waverley Street, Palo Alto, CA, 94301",
       "city": "palo-alto",
       "category": "food",
-      "cost": null,
+      "cost": "paid",
       "description": "Among Gamble Garden's most beloved traditions, our Holiday Luncheons are the perfect setting to celebrate the holidays.",
       "url": "https://www.gamblegarden.org/event/holiday-luncheon-wednesday/",
       "source": "Gamble Garden",
-      "registration": "required",
+      "registration": "closed",
       "kidFriendly": false,
       "audienceAge": "all",
       "blurb": "Enjoy a Wednesday midday holiday luncheon on Gamble Garden's grounds in Palo Alto.",
       "photoRef": "places/ChIJ0yK_PBm7j4ARbWeM5E9YaJA/photos/AV-0GLeFS44Q7W_F4-TCPniBu9p9aVkzakXyHvnm0DXItd6cxPZ3HO8TVEufJZoAEJCRU2OtB-CxdGCODOQjs2Oe67Ual_N69uglX_d1NbZQN-G2JA7DzDHQ3WoRoAIkmaptyqb4O1CFt9UqV8RMy-AUG_gbgMMkBGdphLUpm84598RndL9Ba5l-nlNpO3r_mk9XlzjbQD68TopRHBA-mv8cwpw6z87aUyVgDyI_GP8F42UKgQsfffC1WiVqJRpWN-GZBja2kn2V6zRU43-8ivFpmQpRuvQF6sX4f_Hgz2pd2uOESI1KiD65ggo4RdmdIkausA2vXjV8Q5__IPPUBU-2t63sd2mDaVo_Gj1mjOt1zyMhBDOE8-d2cC2za43_YQV7kk_SegQap3M_srhjQUAz2ZJGLlGuJqs",
-      "firstSeenAt": "2026-08-29T03:12:21.234Z"
+      "firstSeenAt": "2026-08-29T03:12:21.234Z",
+      "costNote": "$75 general admission. $60 for Gamble Garden members.",
+      "attendanceNote": "$75 general admission. $60 for Gamble Garden members. Online ticket sales ended December 7 at 9 AM Pacific.",
+      "registrationClosesBy": "2026-12-07T17:00:00.000Z"
     },
     {
       "id": "gamblegarden-37140158076e4fbe",
@@ -4356,16 +4369,19 @@
       "address": "1431 Waverley Street, Palo Alto, CA, 94301",
       "city": "palo-alto",
       "category": "food",
-      "cost": null,
+      "cost": "paid",
       "description": "Among Gamble Garden's most beloved traditions, our Holiday Luncheons are the perfect setting to celebrate the holidays.",
       "url": "https://www.gamblegarden.org/event/holiday-luncheon-thursday/",
       "source": "Gamble Garden",
-      "registration": "required",
+      "registration": "closed",
       "kidFriendly": false,
       "audienceAge": "all",
       "blurb": "Join Gamble Garden's Thursday holiday luncheon in Palo Alto for a midday seated celebration with fellow guests.",
       "photoRef": "places/ChIJ0yK_PBm7j4ARbWeM5E9YaJA/photos/AV-0GLeFS44Q7W_F4-TCPniBu9p9aVkzakXyHvnm0DXItd6cxPZ3HO8TVEufJZoAEJCRU2OtB-CxdGCODOQjs2Oe67Ual_N69uglX_d1NbZQN-G2JA7DzDHQ3WoRoAIkmaptyqb4O1CFt9UqV8RMy-AUG_gbgMMkBGdphLUpm84598RndL9Ba5l-nlNpO3r_mk9XlzjbQD68TopRHBA-mv8cwpw6z87aUyVgDyI_GP8F42UKgQsfffC1WiVqJRpWN-GZBja2kn2V6zRU43-8ivFpmQpRuvQF6sX4f_Hgz2pd2uOESI1KiD65ggo4RdmdIkausA2vXjV8Q5__IPPUBU-2t63sd2mDaVo_Gj1mjOt1zyMhBDOE8-d2cC2za43_YQV7kk_SegQap3M_srhjQUAz2ZJGLlGuJqs",
-      "firstSeenAt": "2026-08-29T03:12:21.234Z"
+      "firstSeenAt": "2026-08-29T03:12:21.234Z",
+      "costNote": "$75 general admission. $60 for Gamble Garden members.",
+      "attendanceNote": "$75 general admission. $60 for Gamble Garden members. Online ticket sales ended December 7 at 9 AM Pacific.",
+      "registrationClosesBy": "2026-12-07T17:00:00.000Z"
     },
     {
       "id": "gamblegarden-35d88636b2fee46c",
@@ -4378,16 +4394,18 @@
       "address": "1431 Waverley Street, Palo Alto, CA, 94301",
       "city": "palo-alto",
       "category": "food",
-      "cost": null,
+      "cost": "paid",
       "description": "Among Gamble Garden's most beloved traditions, our Holiday Luncheons are the perfect setting to celebrate the holidays.",
       "url": "https://www.gamblegarden.org/event/holiday-luncheon-friday/",
       "source": "Gamble Garden",
-      "registration": "required",
+      "registration": "full",
       "kidFriendly": false,
       "audienceAge": "all",
       "blurb": "Join Gamble Garden's Friday luncheon in Palo Alto for a midday holiday meal among fellow garden lovers.",
       "photoRef": "places/ChIJ0yK_PBm7j4ARbWeM5E9YaJA/photos/AV-0GLeFS44Q7W_F4-TCPniBu9p9aVkzakXyHvnm0DXItd6cxPZ3HO8TVEufJZoAEJCRU2OtB-CxdGCODOQjs2Oe67Ual_N69uglX_d1NbZQN-G2JA7DzDHQ3WoRoAIkmaptyqb4O1CFt9UqV8RMy-AUG_gbgMMkBGdphLUpm84598RndL9Ba5l-nlNpO3r_mk9XlzjbQD68TopRHBA-mv8cwpw6z87aUyVgDyI_GP8F42UKgQsfffC1WiVqJRpWN-GZBja2kn2V6zRU43-8ivFpmQpRuvQF6sX4f_Hgz2pd2uOESI1KiD65ggo4RdmdIkausA2vXjV8Q5__IPPUBU-2t63sd2mDaVo_Gj1mjOt1zyMhBDOE8-d2cC2za43_YQV7kk_SegQap3M_srhjQUAz2ZJGLlGuJqs",
-      "firstSeenAt": "2026-08-29T03:12:21.234Z"
+      "firstSeenAt": "2026-08-29T03:12:21.234Z",
+      "costNote": "$75 general admission. $60 for Gamble Garden members.",
+      "attendanceNote": "$75 general admission. $60 for Gamble Garden members. The ticket seller offers a waitlist."
     },
     {
       "id": "gamblegarden-9cfbf216f7b04ece",
@@ -4400,16 +4418,19 @@
       "address": "1431 Waverley Street, Palo Alto, CA, 94301",
       "city": "palo-alto",
       "category": "food",
-      "cost": null,
+      "cost": "paid",
       "description": "Among Gamble Garden's most beloved traditions, our Holiday Luncheons are the perfect setting to celebrate the holidays.",
       "url": "https://www.gamblegarden.org/event/holiday-luncheon-saturday/",
       "source": "Gamble Garden",
-      "registration": "required",
+      "registration": "closed",
       "kidFriendly": false,
       "audienceAge": "all",
       "blurb": "Join fellow guests at Gamble Garden in Palo Alto for a Saturday midday holiday luncheon on the garden grounds.",
       "photoRef": "places/ChIJ0yK_PBm7j4ARbWeM5E9YaJA/photos/AV-0GLeFS44Q7W_F4-TCPniBu9p9aVkzakXyHvnm0DXItd6cxPZ3HO8TVEufJZoAEJCRU2OtB-CxdGCODOQjs2Oe67Ual_N69uglX_d1NbZQN-G2JA7DzDHQ3WoRoAIkmaptyqb4O1CFt9UqV8RMy-AUG_gbgMMkBGdphLUpm84598RndL9Ba5l-nlNpO3r_mk9XlzjbQD68TopRHBA-mv8cwpw6z87aUyVgDyI_GP8F42UKgQsfffC1WiVqJRpWN-GZBja2kn2V6zRU43-8ivFpmQpRuvQF6sX4f_Hgz2pd2uOESI1KiD65ggo4RdmdIkausA2vXjV8Q5__IPPUBU-2t63sd2mDaVo_Gj1mjOt1zyMhBDOE8-d2cC2za43_YQV7kk_SegQap3M_srhjQUAz2ZJGLlGuJqs",
-      "firstSeenAt": "2026-08-29T03:12:21.234Z"
+      "firstSeenAt": "2026-08-29T03:12:21.234Z",
+      "costNote": "$75 general admission. $60 for Gamble Garden members.",
+      "attendanceNote": "$75 general admission. $60 for Gamble Garden members. Online ticket sales ended December 7 at 9 AM Pacific.",
+      "registrationClosesBy": "2026-12-07T17:00:00.000Z"
     },
     {
       "id": "scu-f40949000a6acf4c",
@@ -4546,11 +4567,11 @@
       "displayDate": "Tue, Dec 15",
       "time": "1:30 PM",
       "endTime": "3:00 PM",
-      "venue": "Gamble Garden",
+      "venue": "Gamble Garden, Main House Front Steps",
       "address": "1431 Waverley Street, Palo Alto, CA, 94301",
       "city": "palo-alto",
       "category": "outdoor",
-      "cost": null,
+      "cost": "paid",
       "description": "Step back in time to explore the life of Elizabeth Gamble and her historic house and gardens.",
       "url": "https://www.gamblegarden.org/event/decembertour/",
       "source": "Gamble Garden",
@@ -4558,7 +4579,10 @@
       "audienceAge": "all",
       "blurb": "Walk the historic house and gardens with a guide sharing the life of Elizabeth Gamble.",
       "photoRef": "places/ChIJ0yK_PBm7j4ARbWeM5E9YaJA/photos/AV-0GLeFS44Q7W_F4-TCPniBu9p9aVkzakXyHvnm0DXItd6cxPZ3HO8TVEufJZoAEJCRU2OtB-CxdGCODOQjs2Oe67Ual_N69uglX_d1NbZQN-G2JA7DzDHQ3WoRoAIkmaptyqb4O1CFt9UqV8RMy-AUG_gbgMMkBGdphLUpm84598RndL9Ba5l-nlNpO3r_mk9XlzjbQD68TopRHBA-mv8cwpw6z87aUyVgDyI_GP8F42UKgQsfffC1WiVqJRpWN-GZBja2kn2V6zRU43-8ivFpmQpRuvQF6sX4f_Hgz2pd2uOESI1KiD65ggo4RdmdIkausA2vXjV8Q5__IPPUBU-2t63sd2mDaVo_Gj1mjOt1zyMhBDOE8-d2cC2za43_YQV7kk_SegQap3M_srhjQUAz2ZJGLlGuJqs",
-      "firstSeenAt": "2026-10-29T22:13:58.287Z"
+      "firstSeenAt": "2026-10-29T22:13:58.287Z",
+      "costNote": "$15 for nonmember adults and $5 for nonmembers under 18. Free for Gamble Garden members.",
+      "attendanceNote": "$15 for nonmember adults and $5 for nonmembers under 18. Free for Gamble Garden members. Ages 10 and up.",
+      "registration": "required"
     },
     {
       "id": "gamblegarden-77bed1daee3f26c7",
@@ -4715,15 +4739,22 @@
       "address": "1431 Waverley Street, Palo Alto, CA, 94301",
       "city": "palo-alto",
       "category": "education",
-      "cost": null,
+      "cost": "paid",
       "description": "Ring in the Holiday Season with a Wreath-Making Workshop at Gamble Garden!",
       "url": "https://www.gamblegarden.org/event/wreath-making-workshop-thursday/",
       "source": "Gamble Garden",
-      "kidFriendly": true,
+      "kidFriendly": false,
       "audienceAge": "all",
       "blurb": "Build your own holiday wreath in a guided evening workshop.",
       "photoRef": "places/ChIJ0yK_PBm7j4ARbWeM5E9YaJA/photos/AV-0GLeFS44Q7W_F4-TCPniBu9p9aVkzakXyHvnm0DXItd6cxPZ3HO8TVEufJZoAEJCRU2OtB-CxdGCODOQjs2Oe67Ual_N69uglX_d1NbZQN-G2JA7DzDHQ3WoRoAIkmaptyqb4O1CFt9UqV8RMy-AUG_gbgMMkBGdphLUpm84598RndL9Ba5l-nlNpO3r_mk9XlzjbQD68TopRHBA-mv8cwpw6z87aUyVgDyI_GP8F42UKgQsfffC1WiVqJRpWN-GZBja2kn2V6zRU43-8ivFpmQpRuvQF6sX4f_Hgz2pd2uOESI1KiD65ggo4RdmdIkausA2vXjV8Q5__IPPUBU-2t63sd2mDaVo_Gj1mjOt1zyMhBDOE8-d2cC2za43_YQV7kk_SegQap3M_srhjQUAz2ZJGLlGuJqs",
-      "firstSeenAt": "2026-10-29T22:13:58.287Z"
+      "firstSeenAt": "2026-10-29T22:13:58.287Z",
+      "costNote": "$185 general admission. $148 for Gamble Garden members.",
+      "attendanceNote": "$185 general admission. $148 for Gamble Garden members. For adults and teens. Bring floral clippers.",
+      "registration": "closed",
+      "sourceAudiences": [
+        "Adults",
+        "Teens"
+      ]
     },
     {
       "id": "gamblegarden-5d2a3d2f336507e1",
@@ -4736,15 +4767,22 @@
       "address": "1431 Waverley Street, Palo Alto, CA, 94301",
       "city": "palo-alto",
       "category": "education",
-      "cost": null,
+      "cost": "paid",
       "description": "Ring in the Holiday Season with a Wreath-Making Workshop at Gamble Garden!",
       "url": "https://www.gamblegarden.org/event/wreath-making-workshop-saturday/",
       "source": "Gamble Garden",
-      "kidFriendly": true,
+      "kidFriendly": false,
       "audienceAge": "all",
       "blurb": "Build your own holiday wreath in a guided afternoon workshop.",
       "photoRef": "places/ChIJ0yK_PBm7j4ARbWeM5E9YaJA/photos/AV-0GLeFS44Q7W_F4-TCPniBu9p9aVkzakXyHvnm0DXItd6cxPZ3HO8TVEufJZoAEJCRU2OtB-CxdGCODOQjs2Oe67Ual_N69uglX_d1NbZQN-G2JA7DzDHQ3WoRoAIkmaptyqb4O1CFt9UqV8RMy-AUG_gbgMMkBGdphLUpm84598RndL9Ba5l-nlNpO3r_mk9XlzjbQD68TopRHBA-mv8cwpw6z87aUyVgDyI_GP8F42UKgQsfffC1WiVqJRpWN-GZBja2kn2V6zRU43-8ivFpmQpRuvQF6sX4f_Hgz2pd2uOESI1KiD65ggo4RdmdIkausA2vXjV8Q5__IPPUBU-2t63sd2mDaVo_Gj1mjOt1zyMhBDOE8-d2cC2za43_YQV7kk_SegQap3M_srhjQUAz2ZJGLlGuJqs",
-      "firstSeenAt": "2026-10-29T22:13:58.287Z"
+      "firstSeenAt": "2026-10-29T22:13:58.287Z",
+      "costNote": "$185 general admission. $148 for Gamble Garden members.",
+      "attendanceNote": "$185 general admission. $148 for Gamble Garden members. For adults and teens. Bring floral clippers.",
+      "registration": "closed",
+      "sourceAudiences": [
+        "Adults",
+        "Teens"
+      ]
     },
     {
       "id": "gamblegarden-bd23af0245309aa9",

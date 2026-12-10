@@ -8458,6 +8458,50 @@ test("Gamble Garden's Holiday Tea ticket status follows the exact seating", () =
   }
 });
 
+test("Gamble Garden holiday luncheons retain the ticket status of each date", () => {
+  const urlFor = day => `https://www.gamblegarden.org/event/holiday-luncheon-${day}/`;
+  for (const [date, day, registration] of [
+    ["2026-12-09", "wednesday", "closed"],
+    ["2026-12-10", "thursday", "closed"],
+    ["2026-12-11", "friday", "full"],
+    ["2026-12-12", "saturday", "closed"],
+  ]) {
+    const event = { date, url: urlFor(day), registration: "required", cost: null };
+    const corrected = applyVerifiedEventFacts(event);
+    assert.equal(corrected.registration, registration);
+    assert.equal(corrected.costNote, "$75 general admission. $60 for Gamble Garden members.");
+    if (registration === "closed") {
+      assert.equal(corrected.registrationClosesBy, "2026-12-07T17:00:00.000Z");
+    } else {
+      assert.match(corrected.attendanceNote, /offers a waitlist/);
+      assert.equal(corrected.registrationClosesBy, undefined);
+    }
+    assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+  }
+  const sameUrlNextYear = { date: "2027-12-11", url: urlFor("friday"), registration: "required" };
+  assert.equal(applyVerifiedEventFacts(sameUrlNextYear), sameUrlNextYear);
+});
+
+test("Gamble Garden workshops and the guided tour keep their verified admission terms", () => {
+  for (const [date, slug, registration, price, admissionNote] of [
+    ["2026-12-10", "wreath-making-workshop-thursday", "closed", "$185", /adults and teens/],
+    ["2026-12-12", "wreath-making-workshop-saturday", "closed", "$185", /adults and teens/],
+    ["2026-12-12", "rose-pruning-workshop", "required", "$40", /\$32 for Gamble Garden members/],
+    ["2026-12-15", "watercolor", "full", "$90", /Ages 13 and up/],
+    ["2026-12-15", "decembertour", "required", "$15", /Ages 10 and up/],
+  ]) {
+    const event = { date, url: `https://www.gamblegarden.org/event/${slug}/`, cost: null };
+    const corrected = applyVerifiedEventFacts(event);
+    assert.equal(corrected.cost, "paid");
+    assert.ok(corrected.costNote.startsWith(price));
+    assert.equal(corrected.registration, registration);
+    assert.match(corrected.attendanceNote, admissionNote);
+    if (slug === "decembertour") assert.equal(corrected.venue, "Gamble Garden, Main House Front Steps");
+    if (slug.startsWith("wreath-making") || slug === "watercolor") assert.equal(corrected.kidFriendly, false);
+    assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+  }
+});
+
 test("History Park tea uses both verified seatings, the current booking calendar, and inclusive prices", () => {
   const raw = {
     date: "2026-12-05", title: "History Park Heritage Holiday Tea", venue: "History Park", category: "outdoor",

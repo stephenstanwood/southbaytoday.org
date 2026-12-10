@@ -9817,6 +9817,79 @@ const CORRECTIONS = [
       };
     },
   },
+  // The garden lists one price for the luncheon series. Its ticket seller
+  // lists the December 11 seating as sold out and the other three as closed.
+  // https://www.gamblegarden.org/luncheons/
+  // https://events.humanitix.com/holiday-luncheon-2026-wednesday/tickets
+  // https://events.humanitix.com/holiday-luncheon-2026-thursday/tickets
+  // https://events.humanitix.com/holiday-luncheon-2026-friday/tickets
+  // https://events.humanitix.com/holiday-luncheon-2026-saturday/tickets
+  ...[
+    ["2026-12-09", "wednesday", REGISTRATION_CLOSED],
+    ["2026-12-10", "thursday", REGISTRATION_CLOSED],
+    ["2026-12-11", "friday", REGISTRATION_FULL],
+    ["2026-12-12", "saturday", REGISTRATION_CLOSED],
+  ].map(([date, day, registration]) => ({
+    date, url: `https://www.gamblegarden.org/event/holiday-luncheon-${day}/`,
+    facts: event => ({
+      ...gambleGardenAdmissionFacts(event, "paid", "$75 general admission. $60 for Gamble Garden members."),
+      registration,
+      ...(registration === REGISTRATION_CLOSED ? { registrationClosesBy: "2026-12-07T17:00:00.000Z" } : {}),
+    }),
+    appendAttendanceNote: registration === REGISTRATION_FULL
+      ? "The ticket seller offers a waitlist."
+      : "Online ticket sales ended December 7 at 9 AM Pacific.",
+  })),
+  // Both workshop pages give a December 7 signup cutoff and specify the
+  // audience and member price. Keep these facts tied to the exact sessions.
+  // https://www.gamblegarden.org/event/wreath-making-workshop-thursday/
+  // https://www.gamblegarden.org/event/wreath-making-workshop-saturday/
+  ...[
+    ["2026-12-10", "thursday"],
+    ["2026-12-12", "saturday"],
+  ].map(([date, day]) => ({
+    date, url: `https://www.gamblegarden.org/event/wreath-making-workshop-${day}/`,
+    facts: event => ({
+      ...gambleGardenAdmissionFacts(event, "paid", "$185 general admission. $148 for Gamble Garden members."),
+      registration: REGISTRATION_CLOSED,
+      kidFriendly: false,
+      sourceAudiences: ["Adults", "Teens"],
+      audienceAge: "all",
+    }),
+    appendAttendanceNote: "For adults and teens. Bring floral clippers.",
+  })),
+  {
+    // https://events.humanitix.com/rose-pruning-workshop-r9artly7/tickets
+    date: "2026-12-12", url: "https://www.gamblegarden.org/event/rose-pruning-workshop/",
+    facts: event => ({
+      ...gambleGardenAdmissionFacts(event, "paid", "$40 general admission. $32 for Gamble Garden members."),
+      registration: REGISTRATION_REQUIRED,
+    }),
+  },
+  {
+    // https://www.gamblegarden.org/event/watercolor/
+    // https://events.humanitix.com/holiday-watercolor-botanical-cards-workshop/tickets
+    date: "2026-12-15", url: "https://www.gamblegarden.org/event/watercolor/",
+    facts: event => ({
+      ...gambleGardenAdmissionFacts(event, "paid", "$90 general admission. $72 for Gamble Garden members."),
+      registration: REGISTRATION_FULL,
+      kidFriendly: false,
+      sourceAudiences: ["Adults", "Teens"],
+      audienceAge: "all",
+    }),
+    appendAttendanceNote: "Ages 13 and up.",
+  },
+  {
+    // https://www.gamblegarden.org/event/decembertour/
+    // https://events.humanitix.com/december-tour-of-elizabeth-gamble-house-and-garden-4qv56kq5
+    date: "2026-12-15", url: "https://www.gamblegarden.org/event/decembertour/",
+    facts: event => ({
+      ...gambleGardenAdmissionFacts(event, "paid", "$15 for nonmember adults and $5 for nonmembers under 18. Free for Gamble Garden members."),
+      registration: REGISTRATION_REQUIRED,
+      venue: "Gamble Garden, Main House Front Steps",
+    }),
+    appendAttendanceNote: "Ages 10 and up.",
+  },
   {
     date: "2026-12-05", title: /^History Park Heritage Holiday Tea$/i,
     venue: /^History Park(?:, Empire Fire House)?$/i,
