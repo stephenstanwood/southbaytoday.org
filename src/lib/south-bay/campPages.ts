@@ -5,6 +5,21 @@ import { TOPIC_LABELS, formatPriceRange, type PricePer } from "./campFormat";
 export const CAMPS_ORIGIN = "https://southbaytoday.org";
 export const CAMPS_OG_IMAGE = CAMPS_ORIGIN + "/og/og-camps.jpg";
 
+// Field citations can point to a brochure or registration vendor. Use the
+// organizer's own site and check any additional registration landing directly.
+const eventSources = new Map<string, { organizerUrl: string; registrationPage?: string }>([
+  ["lifetime-activities", { organizerUrl: "https://www.lifetimeactivities.com/" }],
+  ["ramon-moreno-school-of-ballet", {
+    organizerUrl: "https://www.ramonmorenoballet.com/",
+    registrationPage: "https://www.ramonmorenoballet.com/winter-intensive",
+  }],
+  ["stanford-men-s-soccer", {
+    organizerUrl: "https://gostanford.com/sports/mens-soccer",
+    // Stanford Athletics links to the camp's Teamworks store from its Winter ID Clinic announcement.
+    registrationPage: "https://stanfordmenssoccercamps.totalcamps.com/shop/product/714344",
+  }],
+]);
+
 export const CAMP_TERM_LABELS = {
   summer: "Summer",
   "winter-break": "Winter break",
@@ -118,18 +133,29 @@ export function campProgramJsonLd(p: Program, cityPath: string, description: str
     },
   } : undefined;
   const organization = { "@type": "Organization", name: p.operator };
+  const dates = p.sessions.map((s) => ({ startDate: s.start, endDate: s.end }));
+  const isEvent = dates.length === 1 && location;
+  const source = isEvent ? eventSources.get(p.operatorSlug) : undefined;
+  // An additional registration landing must also be linked on the camp page.
+  const offerUrl = source?.registrationPage === p.url ? p.url : registrationHref;
   const summaryPrice = priceRangeFor(p);
   const offers = summaryPrice ? {
     ...(summaryPrice[0] === summaryPrice[1]
       ? { "@type": "Offer", price: summaryPrice[0] / 100 }
       : { "@type": "AggregateOffer", lowPrice: summaryPrice[0] / 100, highPrice: summaryPrice[1] / 100 }),
     priceCurrency: "USD",
-    url: registrationHref,
+    url: offerUrl,
   } : undefined;
-  const dates = p.sessions.map((s) => ({ startDate: s.start, endDate: s.end }));
   const core = { name: p.name, description, url, image: CAMPS_OG_IMAGE, offers };
-  if (dates.length === 1 && location) {
-    nodes.push({ "@type": "Event", ...core, ...dates[0], location, organizer: organization });
+  if (isEvent) {
+    nodes.push({
+      "@type": "Event",
+      ...core,
+      ...dates[0],
+      location,
+      eventStatus: "https://schema.org/EventScheduled",
+      ...(source && { organizer: { ...organization, url: source.organizerUrl } }),
+    });
   } else {
     nodes.push({
       "@type": "Course",
