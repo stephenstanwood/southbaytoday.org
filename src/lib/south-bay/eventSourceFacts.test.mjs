@@ -3303,7 +3303,8 @@ test("History Park's winter listing gives the organizer's open days and address"
   };
   const corrected = applyVerifiedEventFacts(event);
   assert.match(corrected.description, /December 21–23 and 28–31/);
-  assert.match(corrected.blurb, /historic buildings/);
+  assert.match(corrected.description, /O'Brien's Ice Cream Parlor and G&A's Gift Shop/);
+  assert.match(corrected.blurb, /History Park's historic buildings/);
   assert.equal(corrected.address, "635 Phelan Ave., San Jose, CA 95112");
   assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
   const other = { ...event, title: "Another History Park listing" };

@@ -343,6 +343,9 @@ export function polishCivicTopic(text, options) {
       /^Action Calendar: a Capital Improvement Programs Status Report, and the City Manager's First Quarter Financial Report/,
       "The action calendar lists a Capital Improvement Programs Status Report and the City Manager's First Quarter Financial Report",
     ).replace(
+      /(; )(on-call environmental review agreements with [^;]+); (?=a second amendment with David Carroll and Associates, Inc\. for audiovisual repair and maintenance\b)/,
+      "$1and $2. The consent calendar also includes ",
+    ).replace(
       "; and declaring properties as potential fire hazards from weeds for the Weed Abatement Program, with a hearing set for ",
       ". The agenda also lists a Weed Abatement Program item to declare that weeds pose potential fire hazards on certain properties, with a hearing set for ",
     ).replace(

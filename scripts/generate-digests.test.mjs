@@ -1221,14 +1221,21 @@ test("refreshed Golden Oak Court copy identifies the site being divided", () => 
 });
 
 test("Cupertino agenda topics introduce the consent items and reports with complete phrases", () => {
-  const consentItem = "second reading of an ordinance amending Municipal Code Section 2.16.020 on City Council compensation";
+  const consentItems = "second reading of an ordinance amending Municipal Code Section 2.16.020 on City Council compensation" +
+    "; adoption of the Active Transportation Plan";
+  const environmentalAgreements = "on-call environmental review agreements with LSA Associates, MIG, PlaceWorks, Inc., " +
+    "and David J. Powers & Associates, totaling no more than $1,500,000 over three years";
+  const audiovisualAmendment = "a second amendment with David Carroll and Associates, Inc. for audiovisual repair and maintenance, " +
+    "adding $290,400 for a total not to exceed $446,000 and extending the contract through December 31, 2029";
   const financialReport = "the City Manager's First Quarter Financial Report for Fiscal Year 2026-27 with a proposed budget " +
     "modification increasing appropriations by $1,309,701 and revenues by $1,400,939";
   const cases = [
     [
-      "Consent Calendar (Items 2-12, routine items that may be approved with one motion) includes: " + consentItem +
+      "Consent Calendar (Items 2-12, routine items that may be approved with one motion) includes: " + consentItems +
+        "; " + environmentalAgreements + "; " + audiovisualAmendment +
         "; and declaring properties as potential fire hazards from weeds for the Weed Abatement Program, with a hearing set for March 2, 2027.",
-      "The consent calendar covers routine Items 2-12, which may be approved in one motion. It includes a " + consentItem +
+      "The consent calendar covers routine Items 2-12, which may be approved in one motion. It includes a " + consentItems +
+        "; and " + environmentalAgreements + ". The consent calendar also includes " + audiovisualAmendment +
         ". The agenda also lists a Weed Abatement Program item to declare that weeds pose potential fire hazards on certain properties, with a hearing set for March 2, 2027.",
     ],
     [

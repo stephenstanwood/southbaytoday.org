@@ -8073,8 +8073,8 @@ const CORRECTIONS = [
       && event.venue === "History Park" && event.url === "https://historysanjose.org/programs-events/",
     facts: {
       address: "635 Phelan Ave., San Jose, CA 95112",
-      description: "Special visiting hours are 11 AM to 4 PM on December 21–23 and 28–31. The historic buildings are open noon to 3:45 PM. O’Brien’s Ice Cream Parlor and G&A’s Gift Shop are open 11 AM to 3:45 PM.",
-      blurb: "Visit History Park’s historic buildings, ice cream parlor, and gift shop during its holiday hours on December 21–23 and 28–31.",
+      description: "Special visiting hours are 11 AM to 4 PM on December 21–23 and 28–31. The historic buildings are open noon to 3:45 PM. O'Brien's Ice Cream Parlor and G&A's Gift Shop are open 11 AM to 3:45 PM.",
+      blurb: "Visit History Park's historic buildings, ice cream parlor, and gift shop during its holiday hours on December 21–23 and 28–31.",
     },
   },
   // The academy welcomes families and lists a $45 ticket for both shows.
