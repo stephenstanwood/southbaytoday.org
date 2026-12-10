@@ -184,6 +184,10 @@ const PALO_ALTO_FREDERICK_FIFE_AUTHOR_EDIT = [
   /\b(The Borrowed Life of Frederick Fife by Anna) Johnson\b/g,
   "$1 Johnston",
 ];
+const PALO_ALTO_DRIVE_YOUR_PLOW_EDIT = [
+  /\bDrive Your Plow Over the Bones(?: of the Dead)? by Olga (?:Togarczuk|Tokarczuk)\b/g,
+  "Drive Your Plow Over the Bones of the Dead by Olga Tokarczuk",
+];
 
 // Palo Alto City Library credits the host as Matthew TW Huang.
 // https://paloalto.bibliocommons.com/events/6a397278c7d3cd5800621210
@@ -446,6 +450,14 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "Rescue Readers is a one-hour program for all readers, where participants read to the animals at the SJ Animal Care Adoption Center.",
+        "Rescue Readers is a one-hour program open to all readers. Participants read to animals at the SJ Animal Care Adoption Center.",
+      ],
+      [
+        "Depending on attendance, objects may not be available to pick up by the end of the club meeting date.",
+        "Depending on attendance, your print may not be ready for pickup on the day of the meeting.",
+      ],
       [
         /\b((?:Volunteer Hour every second Friday afternoon|STEAM Club every Friday|the class is scheduled) from \d{1,2}(?::\d{2})?(?: [AP]M)?) *[-–] *(\d{1,2}(?::\d{2})? [AP]M)\b/g,
         "$1 to $2",
@@ -3803,6 +3815,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Study at extended library hours for high school students with a valid school ID, with snacks and therapy dogs on hand.",
+        "High school students can stay late at the library to study. Bring a valid school ID. Snacks and therapy dogs will be there.",
+      ],
+      [
         "Get a clearer picture of artificial intelligence in a free, interactive workshop designed for adults and seniors, with registration requested.",
         "Explore everyday uses of AI and learn to spot AI-generated content and scams in a free workshop for adults and seniors.",
       ],
@@ -5623,7 +5639,7 @@ const EDITS = {
   "Palo Alto City Library": {
     title: [
       PALO_ALTO_FREDERICK_FIFE_AUTHOR_EDIT,
-      [/\b(Drive Your Plow Over the Bones of the Dead by Olga) Togarczuk\b/g, "$1 Tokarczuk"],
+      PALO_ALTO_DRIVE_YOUR_PLOW_EDIT,
       [/^Documentary: UNAFF presents the Panama Deception$/gi, "Documentary: UNAFF presents The Panama Deception"],
       [/^Documentary Screening-Zora Neale Hurston: Claiming Space$/g, "Documentary Screening – Zora Neale Hurston: Claiming a Space"],
     ],
@@ -5631,6 +5647,8 @@ const EDITS = {
       PALO_ALTO_DROP_IN_TECH_PREP,
     ],
     description: [
+      PALO_ALTO_FREDERICK_FIFE_AUTHOR_EDIT,
+      PALO_ALTO_DRIVE_YOUR_PLOW_EDIT,
       [
         /^\* The (March \d{1,2}) Mindfulness Meditation [Pp]rogram will be in the Ventura Technology Room \(Reboot Room\) on the 2nd Floor of the Mitchell Park Library\. \* /g,
         "The $1 session meets in the Ventura Technology Room (Reboot Room) on the 2nd floor of Mitchell Park Library. ",
@@ -5950,6 +5968,7 @@ const EDITS = {
     ],
     blurb: [
       PALO_ALTO_FREDERICK_FIFE_AUTHOR_EDIT,
+      PALO_ALTO_DRIVE_YOUR_PLOW_EDIT,
       [
         "Join the Graphic Novel Book Club at Mitchell Park Library to discuss the group's latest pick, Thursday evenings.",
         "Discuss the club's latest graphic novel at Mitchell Park Library on Thursday evening.",
