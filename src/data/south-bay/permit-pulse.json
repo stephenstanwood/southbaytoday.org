@@ -1,19 +1,31 @@
 {
   "cities": {
     "san-jose": {
-      "generatedAt": "2026-12-09T04:11:31.454Z",
+      "generatedAt": "2026-12-10T01:15:11.494Z",
       "city": "San Jose",
       "source": "data.sanjoseca.gov",
       "sourceUrl": "https://data.sanjoseca.gov/dataset/last-30-days-building-permits",
       "windowDays": 7,
-      "dateRange": "Dec 1 – Dec 8",
+      "dateRange": "Dec 2 – Dec 9",
       "stats": {
-        "total": 427,
-        "notable": 29,
-        "newUnits": 10,
-        "totalValuation": 31768044
+        "total": 410,
+        "notable": 26,
+        "newUnits": 11,
+        "totalValuation": 19693782
       },
       "permits": [
+        {
+          "id": "2025-143611-RS",
+          "address": "1386 San Tomas Aquino Rd",
+          "category": "residential-new",
+          "categoryLabel": "New Home",
+          "workType": "New Construction",
+          "description": "Lot 2 New SFR",
+          "valuation": 410179,
+          "units": 1,
+          "issueDate": "2026-12-07",
+          "subtype": "Single-Family"
+        },
         {
           "id": "2025-113716-RS",
           "address": "2721 Clover Meadow Ct #2",
@@ -24,6 +36,18 @@
           "valuation": 220418,
           "units": 1,
           "issueDate": "2026-12-02",
+          "subtype": "ADU   Accessory Dwelling Unit"
+        },
+        {
+          "id": "2026-132488-RS",
+          "address": "449 Auzerais Av #2",
+          "category": "residential-new",
+          "categoryLabel": "Accessory Dwelling Unit",
+          "workType": "New Construction",
+          "description": "Detached ADU",
+          "valuation": 178117,
+          "units": 1,
+          "issueDate": "2026-12-07",
           "subtype": "ADU   Accessory Dwelling Unit"
         },
         {
@@ -39,30 +63,6 @@
           "subtype": "ADU   Accessory Dwelling Unit"
         },
         {
-          "id": "2025-146796-RS",
-          "address": "970 S 8th St #2",
-          "category": "residential-new",
-          "categoryLabel": "Accessory Dwelling Unit",
-          "workType": "New Construction",
-          "description": "New Detached ADU at Duplex",
-          "valuation": 140208,
-          "units": 1,
-          "issueDate": "2026-12-01",
-          "subtype": "ADU   Accessory Dwelling Unit"
-        },
-        {
-          "id": "2025-146797-RS",
-          "address": "972 S 8th St #2",
-          "category": "residential-new",
-          "categoryLabel": "Accessory Dwelling Unit",
-          "workType": "New Construction",
-          "description": "New Detached ADU at Duplex",
-          "valuation": 140208,
-          "units": 1,
-          "issueDate": "2026-12-01",
-          "subtype": "ADU   Accessory Dwelling Unit"
-        },
-        {
           "id": "2026-142839-RS",
           "address": "6645 Mt Hope Dr #2",
           "category": "residential-new",
@@ -72,18 +72,6 @@
           "valuation": 139856,
           "units": 1,
           "issueDate": "2026-12-04",
-          "subtype": "ADU   Accessory Dwelling Unit"
-        },
-        {
-          "id": "2023-085030-RS",
-          "address": "10175 Singleton Rd #2",
-          "category": "residential-new",
-          "categoryLabel": "Accessory Dwelling Unit",
-          "workType": "New Construction",
-          "description": "New Detached ADU",
-          "valuation": 133896,
-          "units": 1,
-          "issueDate": "2026-12-01",
           "subtype": "ADU   Accessory Dwelling Unit"
         },
         {
@@ -123,15 +111,27 @@
           "subtype": "ADU   Accessory Dwelling Unit"
         },
         {
-          "id": "2025-111592-RS",
-          "address": "2981 Towers Ln #2",
+          "id": "2026-128694-RS",
+          "address": "5407 Entrada Olmos #2",
           "category": "residential-new",
           "categoryLabel": "Accessory Dwelling Unit",
           "workType": "New Construction",
-          "description": "Code Case Garage Conversion to JADU",
-          "valuation": 60692,
+          "description": "Garage Conversion to JADU",
+          "valuation": 87784,
           "units": 1,
-          "issueDate": "2026-12-02",
+          "issueDate": "2026-12-07",
+          "subtype": "ADU   Accessory Dwelling Unit"
+        },
+        {
+          "id": "2026-101961-RS",
+          "address": "1221 Michigan Av #2",
+          "category": "residential-new",
+          "categoryLabel": "Accessory Dwelling Unit",
+          "workType": "New Construction",
+          "description": "New Detached ADU",
+          "valuation": 87256,
+          "units": 1,
+          "issueDate": "2026-12-07",
           "subtype": "ADU   Accessory Dwelling Unit"
         }
       ]

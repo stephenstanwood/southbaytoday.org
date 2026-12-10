@@ -525,6 +525,9 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     category: "food",
     recurrence: "biweekly",
     days: ["thursday"],
+    // West Valley Community Services marks December 24 closed on page 6.
+    // https://www.wvcommunityservices.org/_files/ugd/26d890_66a16875d49f4d47b7a8c5fefd6ff3b0.pdf#page=6
+    excludedDates: ["2026-12-24"],
     time: "10am – 11:15am",
     cost: "free",
     kidFriendly: true,
