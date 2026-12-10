@@ -23,6 +23,13 @@ const today = todayPT();
 // A winter break filed under the previous season is still this year's listing while a session is ahead.
 const upcoming = p.sessions.some((s) => s.end >= today);
 const ages = p.ages ? formatAges([p.ages.min, p.ages.max], p.ages.unit === "grades") : null;
+// The camp's own words on who may attend. When they only restate the age line with a
+// qualifier ("Entering grades 1–7" for "Grades 1–7") they replace it; otherwise they follow it.
+const eligibility = p.eligibility ?? null;
+const restatesAges = eligibility != null && ages != null
+  && eligibility.toLowerCase().replace(/^(?:entering|incoming|rising|currently in|current)\s+/, "") === ages.toLowerCase();
+const ageLine = restatesAges ? eligibility : ages ?? eligibility;
+const ageNote = !restatesAges && ages && eligibility ? eligibility : null;
 const places = [...new Set(addressLines(p).filter(Boolean))];
 const opHref = operatorHref(p.operatorSlug);
 const kind = p.kind === "overnight" ? "Overnight camp" : "Day camp";
@@ -121,8 +128,9 @@ const jsonLd = campProgramJsonLd(p, cityPath, description, direct?.href === p.ur
       <div>
         <dt>Age or grade</dt>
         <dd>
-          {ages ?? "Not stated on the camp’s pages"}
-          {ages && <><br /><CampSource source={sourceFor(p, "ages")} /></>}
+          {ageLine ?? "Not stated on the camp’s pages"}
+          {ageNote && <><br />{ageNote}</>}
+          {ageLine && <><br /><CampSource source={sourceFor(p, "ages")} /></>}
         </dd>
       </div>
       <div>
