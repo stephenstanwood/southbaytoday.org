@@ -12,7 +12,25 @@ import {
   normalizeComingSoonDiscovery,
   placeMatchesFoodItem,
 } from "./scc-food-openings.mjs";
-import { cleanAddress, cleanName, permitLocation, shouldSkip } from "../generate-scc-food-openings.mjs";
+import {
+  cleanAddress, cleanName, collectVerifiedOpenings, permitLocation, shouldSkip,
+} from "../generate-scc-food-openings.mjs";
+
+test("a first-party opening survives an omitted county record within the lookback", () => {
+  const current = collectVerifiedOpenings([], "2026-10-26");
+  assert.equal(current.length, 1);
+  const [opening] = current;
+  assert.equal(opening.sourceId, "SR0886649");
+  assert.equal(opening.name, "Vegetarian House Vegan Go");
+  assert.equal(opening.address, "1026 W Evelyn Ave");
+  assert.equal(opening.date, "2026-11-20");
+  assert.equal(opening.inspectionDate, null);
+  assert.ok(isVerifiedOpeningRecord(opening));
+
+  const countyOpening = { ...opening, inspectionDate: "2026-11-17" };
+  assert.deepEqual(collectVerifiedOpenings([countyOpening], "2026-11-20"), [countyOpening]);
+  assert.deepEqual(collectVerifiedOpenings([], "2026-11-21"), []);
+});
 
 test("county addresses retain food-court and lettered suites when removing city/state", () => {
   // Live county records SR0882555 and SR0884438, verified November 5, 2026.

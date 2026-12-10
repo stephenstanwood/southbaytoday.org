@@ -48,8 +48,8 @@ const API_BASE = "https://data.sccgov.org/resource/skd7-7ix3.json";
 const LOOKBACK_DAYS = 45;
 const LOOKBACK_DATE = new Date(Date.now() - LOOKBACK_DAYS * 86400000).toISOString().split("T")[0];
 
-// A final inspection is not an opening date. Only records in this map may
-// enter the `opened` feed, and their date comes from the cited opening source.
+// The cited opening source establishes the date. Include a venue only when
+// that source also confirms the business and address independently of SCC.
 const VERIFIED_OPENING_EVIDENCE = {
   SR0884792: {
     date: "2026-03-15",
@@ -60,6 +60,13 @@ const VERIFIED_OPENING_EVIDENCE = {
     date: "2026-11-20",
     url: "https://www.vegetarianhouse.com/",
     source: "Vegetarian House Vegan grand opening announcement",
+    // https://www.vegetarianhouse.com/sunnyvale
+    venue: {
+      name: "Vegetarian House Vegan Go",
+      address: "1026 W Evelyn Ave",
+      cityId: "sunnyvale",
+      cityName: "SUNNYVALE",
+    },
   },
 };
 
@@ -173,7 +180,7 @@ const NAME_OVERRIDES = {
   "SR0886162": "Wagyu Factory", // https://wagyufactory.com/project/mountain-view/
   "SR0886676": "juice co. LG", // https://www.juicecolg.com/
   "SR0886085": "MIXT", // https://www.mixt.com/locations/
-  "SR0886649": "Vegetarian House Vegan Go", // https://www.vegetarianhouse.com/sunnyvale
+  "SR0886649": VERIFIED_OPENING_EVIDENCE.SR0886649.venue.name,
   "SR0884003": "Wing So Good", // https://wingsogood.com/
   "SR0882351": "Chef Zhao Kitchen", // https://chefzhaokitchen.com/
   // County permit says "Teriyaki City Cafe." The plaza directory names its tenant.
@@ -1190,6 +1197,20 @@ async function fetchPage(whereClause, orderField, limit = 50) {
   return fetchSccFoodPage(url);
 }
 
+export function collectVerifiedOpenings(finalized, lookbackDate = LOOKBACK_DATE) {
+  const openings = new Map(finalized
+    .filter(isVerifiedOpeningRecord)
+    .map((item) => [item.sourceId, item]));
+  for (const [sourceId, evidence] of Object.entries(VERIFIED_OPENING_EVIDENCE)) {
+    if (!evidence.venue || openings.has(sourceId) || SOURCE_ID_SKIP.has(sourceId)) continue;
+    const opening = classifyFinalInspection({ ...evidence.venue, sourceId }, evidence);
+    if (isVerifiedOpeningRecord(opening)) openings.set(sourceId, opening);
+  }
+  return [...openings.values()]
+    .filter((item) => item.date >= lookbackDate)
+    .sort((a, b) => b.date.localeCompare(a.date));
+}
+
 async function main() {
   console.log("Fetching SCC restaurant permit data…\n");
 
@@ -1225,9 +1246,7 @@ async function main() {
   // new display name that no individual source record had.
   const finalizedDeduped = dedupeByAddress(finalized)
     .filter((item) => !isAddressDerivedBusinessName(item.name, item.address));
-  const openedDeduped = finalizedDeduped
-    .filter(isVerifiedOpeningRecord)
-    .filter((item) => item.date >= LOOKBACK_DATE);
+  const openedDeduped = collectVerifiedOpenings(finalizedDeduped);
   const inspectionsDeduped = finalizedDeduped
     .filter((item) => item.status === "inspection-complete");
 
@@ -1262,7 +1281,9 @@ async function main() {
   // A final inspection closes the coming-soon permit state even when we cannot
   // honestly claim the business opened.
   const finalizedAddresses = new Set(finalizedDeduped.map((i) => addressKey(i)));
-  const comingSoonFinal = comingSoonDeduped.filter((i) => !finalizedAddresses.has(addressKey(i)));
+  const openedSourceIds = new Set(openedDeduped.map((item) => item.sourceId));
+  const comingSoonFinal = comingSoonDeduped.filter((item) =>
+    !finalizedAddresses.has(addressKey(item)) && !openedSourceIds.has(item.sourceId));
 
   // Manual overrides are hand-verified — trust them outright. AI-generated
   // blurbs get a post-gen city-mismatch check (D55): a plaza named after a
