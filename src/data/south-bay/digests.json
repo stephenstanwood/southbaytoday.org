@@ -54,7 +54,10 @@
     ],
     "schedule": "2nd and 4th Tuesday",
     "sourceUrl": "https://losaltosca.portal.civicclerk.com/event/3219/files",
-    "generatedAt": "2026-12-08T11:38:19.453Z"
+    "generatedAt": "2026-12-08T11:38:19.453Z",
+    "carriedForward": true,
+    "carryForwardReason": "no-source-meeting",
+    "carriedForwardRuns": 1
   },
   "los-gatos": {
     "city": "los-gatos",
@@ -71,7 +74,10 @@
     ],
     "schedule": "1st and 3rd Tuesday",
     "sourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/losgatos-pubu/MEET-Packet-2e9e7bfefb53479ba182a6df306eb0d3.pdf",
-    "generatedAt": "2026-12-09T13:12:06.566Z"
+    "generatedAt": "2026-12-09T13:12:06.566Z",
+    "carriedForward": true,
+    "carryForwardReason": "source-regressed",
+    "carriedForwardRuns": 1
   },
   "san-jose": {
     "city": "san-jose",
@@ -90,7 +96,7 @@
     ],
     "schedule": "Tuesdays",
     "sourceUrl": "https://sanjose.legistar.com/MeetingDetail.aspx?LEGID=8127&GID=317&G=920296E4-80BE-4CA2-A78F-32C5EFCF78AF",
-    "generatedAt": "2026-12-09T04:17:03.447Z",
+    "generatedAt": "2026-12-10T04:18:16.492Z",
     "agendaArchiveUrl": "https://www.docketcity.com/ca/san-jose/meeting/516711",
     "sourceHealth": {
       "provider": "Legistar",
@@ -144,7 +150,10 @@
       "provider": "Legistar",
       "status": "error",
       "detail": "HTTP 403"
-    }
+    },
+    "carriedForward": true,
+    "carryForwardReason": "source-regressed",
+    "carriedForwardRuns": 1
   },
   "cupertino": {
     "city": "cupertino",
@@ -191,7 +200,10 @@
       "provider": "Legistar",
       "status": "error",
       "detail": "HTTP 403"
-    }
+    },
+    "carriedForward": true,
+    "carryForwardReason": "source-regressed",
+    "carriedForwardRuns": 1
   },
   "milpitas": {
     "city": "milpitas",
@@ -209,7 +221,10 @@
     ],
     "schedule": "1st and 3rd Tuesday",
     "sourceUrl": "https://milpitasca.portal.civicclerk.com/event/3070/files",
-    "generatedAt": "2026-12-08T11:38:50.953Z"
+    "generatedAt": "2026-12-08T11:38:50.953Z",
+    "carriedForward": true,
+    "carryForwardReason": "source-regressed",
+    "carriedForwardRuns": 1
   },
   "palo-alto": {
     "city": "palo-alto",

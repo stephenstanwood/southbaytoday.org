@@ -1,37 +1,42 @@
 {
-  "generatedAt": "2026-12-09T04:18:04.357Z",
+  "generatedAt": "2026-12-10T04:19:37.441Z",
   "lookbackDays": 45,
   "sourceUrl": "https://data.sccgov.org/resource/skd7-7ix3",
   "sourceHealth": {
     "status": "current",
-    "checkedAt": "2026-12-09T04:18:04.357Z",
-    "updatedAt": "2026-12-08T14:40:02.000Z",
+    "checkedAt": "2026-12-10T04:19:37.440Z",
+    "updatedAt": "2026-12-09T15:04:02.000Z",
     "ageDays": 0,
-    "newestRawInspection": "2026-12-04",
-    "newestEligibleInspection": "2026-12-03",
+    "newestRawInspection": "2026-12-08",
+    "newestEligibleInspection": "2026-12-08",
     "eligibleStatus": "recent"
   },
-  "opened": [
-    {
-      "id": "opened-SR0886649",
-      "name": "Vegetarian House Vegan Go",
-      "address": "1026 W Evelyn Ave",
-      "cityId": "sunnyvale",
-      "cityName": "SUNNYVALE",
-      "inspectionDate": "2026-11-17",
-      "sourceId": "SR0886649",
-      "status": "opened",
-      "date": "2026-11-20",
-      "openingEvidence": {
-        "date": "2026-11-20",
-        "url": "https://www.vegetarianhouse.com/",
-        "source": "Vegetarian House Vegan grand opening announcement"
-      },
-      "blurb": "Vegan pickup and delivery only from Sunny's Food Hub.",
-      "photoRef": "places/ChIJe-4L03q3j4ARz5ky3Hr5zRE/photos/AV-0GLcCwEdgX8Q49J2r3BMyrRTj0ioJuU9ECAFbbMpNRbV0ejqE8Rbp8zw_fhfm44pfjt-qvS8UpB6Ss-xl8-intAhMRNgWJPvPOalChc_quUIbbSkBxrpjEZFIepW7S_wV7xmGNCTHaWdEM_hPBERH0mw0eviUirj7VFne-Z20RVioUgCLnzaThcq1GpopYdm3plZ8mNl5siLmS_J88PmLCD-K5eHYCZKCd8CNacaOzZQyanGDNIKV-GZvpusEJuJLtUbQiQXjGrFhLM5Bu7PWyjJ1F6S1T-Urcze81O56ff1tYeuNlU6KAi-4Y3Ezzz5gnSoTowqtoiPffqyfEskdb3y1exjPx5zn6W8hpeG6FXUJjtGzU-81OxyHuUiYex6U7zGfRAxoCF6GQiJu_gfv4ujZV3kNNjEGBCjqSCzC3Dtr"
-    }
-  ],
+  "opened": [],
   "inspections": [
+    {
+      "id": "inspection-SR0884144",
+      "name": "Qamaria Yemeni Coffee",
+      "address": "2880 Stevens Creek Blvd, Ste. 110",
+      "cityId": "san-jose",
+      "cityName": "SAN JOSE",
+      "inspectionDate": "2026-12-08",
+      "sourceId": "SR0884144",
+      "status": "inspection-complete",
+      "blurb": "Yemeni coffee business on Stevens Creek Blvd in San Jose.",
+      "photoRef": "places/ChIJLeDhUwDrj4ARMwWfL_6MK6k/photos/Ab43m-v6OoJuvH88sAyZ2NuZ3En93sb71bPJ2IYO-_NEqLwSShtV3wYBz5R0drgg_LB7EzuvSh3tz71z1KWG-RkWr29Neuw_9k5FRa42Lh8NKs_uq8Rrcn24BnkQnSxBbP9WsCfZtqHomD_F1J7Dfc8X-AKkNeGl8aomJyqA8_zGx3mQqYOMlETFsWsTV0N4nI7n12cRCUNrK5vjqUGqfblz_5nBEMhcLtLacbQPyjzz6DHDYAZ8ZmbLWMEmU1Qx39egqi-cld0J8tTdJ0bNuGBWhoZl78ghYjBR786RSfjS614RivhNVv7i54JyVSWAQWT0RbqFbxH0BWNmLiSxufINPLd8RF0Wg0M9xfPB6dmb9Pn5lirTJNmZpatusRytqm2G8rCUw585-cQqGVQmBbsJb6i-N0BQ-iJbbwg_hZYVJY75rq8NrXICrIN4ZxuIiQ"
+    },
+    {
+      "id": "inspection-SR0881910",
+      "name": "Coco Ichibanya Curry House",
+      "address": "19900 Valco Pkwy, Ste. B100",
+      "cityId": "cupertino",
+      "cityName": "CUPERTINO",
+      "inspectionDate": "2026-12-07",
+      "sourceId": "SR0881910",
+      "status": "inspection-complete",
+      "blurb": "Curry house on Valco Pkwy in Cupertino.",
+      "photoRef": "places/ChIJE78cewC1j4ARhNOKkalbx9s/photos/Af18TIoPITi3xZwoVu2x8fPTIZMy7UyCfiwoug7vUBhjd7AMyVlBL50a0OvudCEWvhzINGBC1LG0ufqYOkf3ZjVNLTOnHbgf4LKbt-bkeYoZI38BIAoil9uV_iqlRqjXGNK7v5kV-SUNcWOB7mHAx-hSWbR4NehmujlO3Jd5s4bqE0CFIQnfsV3OLoEI8c0GobuamPmY2hfm9Nj3mD1h36vSnsBBcSJ28tVPczPjCQyiJYcLKuQBJVF22vy24YfbVzUj7MlvCnK3aGl-FB9-77hMcVWP6PIazabwQzyEj67HQPGpABKylUw8zwnou5IVYSIm8mgdhySqCdntGkJtUiDGrsmBewp6tSgfOxArm4csFqfr5vwvsv7bPm0UEkrZn-vcaG_f57BFGzhxhaoj4FGwI3N9P6SXo53xLiXk8e5bknIPMA"
+    },
     {
       "id": "inspection-SR0877709",
       "name": "Luna Los Altos",
@@ -41,7 +46,7 @@
       "inspectionDate": "2026-12-03",
       "sourceId": "SR0877709",
       "status": "inspection-complete",
-      "blurb": "Food business at 145 & 151 1st Street in Los Altos.",
+      "blurb": "Food business on 1st Street in Los Altos.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0877709-450.webp"
     },
     {
@@ -77,32 +82,8 @@
       "inspectionDate": "2026-11-24",
       "sourceId": "SR0884003",
       "status": "inspection-complete",
-      "blurb": null,
+      "blurb": "Wing-focused food business on San Antonio Rd in Mountain View.",
       "photoRef": "places/ChIJ7bP7KF2xj4ARMaNXyffXJ6Q/photos/Ab43m-tqPihPd3Z8Y7-W0ML4EBHcoiJfMC6wmWKqVwqmV4MmvZTvjQmoifwaFM18u-6N9CVECvV6gCes9ck-RS5c7DjVV8O3m1Bwg3z5eWmju1NOVWZGWzDH_AEv60FA8EQ_S2VEn_11XMxsk3XQOXqol272TtdXZholUZyOJyf1h11usrvNhlM4rXwpeMATR3pDmZoti1NbV95FMiQwsuFK6_cyAVjmKhlV53EwZ1kq4Q7HQ9hxVFm1LyX0OR1AubxEJ7XUkdCf87ZRG15nrGPLVC1x1rOrgnx6_NY7fyY1EgG40A"
-    },
-    {
-      "id": "inspection-SR0878962",
-      "name": "Yafa Hummus",
-      "address": "132 E El Camino Real",
-      "cityId": "sunnyvale",
-      "cityName": "SUNNYVALE",
-      "inspectionDate": "2026-11-20",
-      "sourceId": "SR0878962",
-      "status": "inspection-complete",
-      "blurb": "Hummus-focused food business on E El Camino Real in Sunnyvale.",
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0878962-450.webp"
-    },
-    {
-      "id": "inspection-SR0886625",
-      "name": "Restaurante Yoschimy",
-      "address": "82 E Santa Clara St",
-      "cityId": "san-jose",
-      "cityName": "SAN JOSE",
-      "inspectionDate": "2026-11-20",
-      "sourceId": "SR0886625",
-      "status": "inspection-complete",
-      "blurb": null,
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886625-450.webp"
     },
     {
       "id": "inspection-SR0884418",
@@ -127,18 +108,6 @@
       "status": "inspection-complete",
       "blurb": "Food business on Big Basin Way in Saratoga.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886629-450.webp"
-    },
-    {
-      "id": "inspection-SR0886640",
-      "name": "The Silk Route Bar And Kitchen",
-      "address": "17 N San Pedro St",
-      "cityId": "san-jose",
-      "cityName": "SAN JOSE",
-      "inspectionDate": "2026-11-19",
-      "sourceId": "SR0886640",
-      "status": "inspection-complete",
-      "blurb": "Bar and kitchen on N San Pedro St in San Jose.",
-      "photoRef": "places/ChIJ8e8NJwDNj4ARK6ayxMr5paI/photos/AV-0GLd0pGYqr3y6iGCF_7yQgI7_npjR8Z6nS5yeVJiFr3esJp6UZ1gR_qWlwhl2XZg89Rx2kEOfO0XbeaBZ6R9UEqB4pJlbHLfx1HBVOfnYcpmzRlDgWe_jkd1a7ChUtt3RNA9utHJfwhvlJIhcjdcy1QjGNMx0DfNrH-KDqAdpl9kufZbf21ywaGMarF2M2yT7_-H9lIuw3ToHTXZmFurV58p3NcRpwItnA-8bSTVSAvnDbevZ439UZZlRJobXuoGCeols89luMaiWUi8fv2zpA1hEJs4tcYMXbmNE8AQ14K3yECjeIuN13bJQhOE4uI0z5AWqJwOWb48PqdtOs3YbwjAq0Tz9pn0A0HL24jWLyxM0UEJxGcPJIA4_zBEObpWPoAGzX7YyDHi9yDToJNvJDHjXdoHr_9ihll9VPKRJ2iSOww"
     },
     {
       "id": "inspection-SR0886537",
@@ -175,9 +144,33 @@
       "status": "inspection-complete",
       "blurb": "Cake and dessert business on Homestead Rd in Santa Clara.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0884058-450.webp"
+    },
+    {
+      "id": "inspection-SR0885856",
+      "name": "A New Sunrise Cafe",
+      "address": "463 Blossom Hill Rd",
+      "cityId": "san-jose",
+      "cityName": "SAN JOSE",
+      "inspectionDate": "2026-11-10",
+      "sourceId": "SR0885856",
+      "status": "inspection-complete",
+      "blurb": "Cafe on Blossom Hill Rd in San Jose.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885856-450.webp"
     }
   ],
   "comingSoon": [
+    {
+      "id": "soon-SR0886600",
+      "name": "New Restaurant (Name Tbd)",
+      "address": "374 S 1st St",
+      "cityId": "san-jose",
+      "cityName": "SAN JOSE",
+      "date": "2026-12-08",
+      "status": "coming-soon",
+      "sourceId": "SR0886600",
+      "blurb": "County records show a restaurant planned at 374 South First Street in San José.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886600-450.webp"
+    },
     {
       "id": "soon-SR0886676",
       "name": "juice co. LG",
@@ -295,7 +288,7 @@
       "date": "2026-11-17",
       "status": "coming-soon",
       "sourceId": "SR0886162",
-      "blurb": "Wagyu-focused food business planned on West El Camino Real in Mountain View.",
+      "blurb": "Food business planned on West El Camino Real in Mountain View.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886162-450.webp"
     },
     {
@@ -309,18 +302,6 @@
       "sourceId": "SR0879467",
       "blurb": "Bistro and lounge planned at Stanford Shopping Center in Palo Alto.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0879467-450.webp"
-    },
-    {
-      "id": "soon-SR0883776",
-      "name": "Auntea Jenny",
-      "address": "328 University Ave",
-      "cityId": "palo-alto",
-      "cityName": "PALO ALTO",
-      "date": "2026-11-09",
-      "status": "coming-soon",
-      "sourceId": "SR0883776",
-      "blurb": "Food business planned on University Avenue in Palo Alto.",
-      "photoRef": "places/ChIJA-9NXQC7j4ARHw3OIce4aA4/photos/Ab43m-tteBzecbMVt0r8veRwlsaIY6DZJJifGrxlZjqnHT4q7NB_Jetg49BYqHtEJ0HbhpoD7FZqqCHC7g4jOHEf8a_XRaIOTGqKdFXRem4b62fPMsnBQLkM-E1dWPOachxItXeXncyBBIiZOiBQ7z9ip1V6c_k6JBGcJPizTC0R2tKptbAB2RjagJkGRvOJ7puDKTrgxcRPrer5HsGANJ85FfcSbkvsgHr17S1u2oV9-u8VgvZYEcNjx2z79AvY73IT6t5tvAroiEH9t1Ack1FvpKNKInwdiYJeNJb-f-bCnwEI9QC1DnGXR7GRSbqm4ylskL9u70iOWLaO-4XOV723GPdwK_mN2pC9d_sTyLnpKUg58vT8cEag58szSPx4nOGoV9iEKf14OiEEPOKlRMeHTXKC-jsqow92unkpJBwfkwLwWP_8Y6MWtbaW2lIdN_-8"
     }
   ]
 }

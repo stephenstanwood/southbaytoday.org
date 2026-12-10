@@ -1,98 +1,66 @@
 {
-  "generatedAt": "2026-12-09T04:49:04.625Z",
+  "generatedAt": "2026-12-10T04:12:33.808Z",
   "meetings": {
     "san-jose": {
-      "date": "2026-12-08",
+      "date": "2026-12-15",
       "startTime": "13:30",
-      "displayDate": "Tue, Dec 8",
+      "displayDate": "Tue, Dec 15",
       "bodyName": "City Council",
       "closedSession": false,
       "location": "City Hall Council Chambers",
-      "url": "https://www.postrecord.news/LegalNotices/SJR-2026-11-23.pdf#page=6",
+      "url": "https://sanjose.legistar.com/MeetingDetail.aspx?GUID=A02918C1-4B7D-4B88-9F21-582D80561D48&ID=1427106&Options=&Search=",
       "agendaItems": [],
       "confirmation": {
         "status": "confirmed",
-        "provider": "City of San José public hearing notice",
-        "observedDate": "2026-12-08",
-        "sourceUrl": "https://www.postrecord.news/LegalNotices/SJR-2026-11-23.pdf"
-      },
-      "following": {
-        "date": "2026-12-15",
-        "startTime": "13:30",
-        "displayDate": "Tue, Dec 15",
-        "bodyName": "City Council",
-        "closedSession": false,
-        "location": "City Hall Council Chambers",
-        "url": "https://sanjose.legistar.com/MeetingDetail.aspx?GUID=A02918C1-4B7D-4B88-9F21-582D80561D48&ID=1427106&Options=&Search=",
-        "agendaItems": [],
-        "confirmation": {
-          "status": "confirmed",
-          "provider": "City of San José final council agenda",
-          "observedDate": "2026-12-15",
-          "sourceUrl": "https://sanjose.legistar.com/MeetingDetail.aspx?GUID=A02918C1-4B7D-4B88-9F21-582D80561D48&ID=1427106&Options=&Search="
-        }
+        "provider": "City of San José final council agenda",
+        "observedDate": "2026-12-15",
+        "sourceUrl": "https://sanjose.legistar.com/MeetingDetail.aspx?GUID=A02918C1-4B7D-4B88-9F21-582D80561D48&ID=1427106&Options=&Search="
       }
     },
     "mountain-view": {
-      "date": "2026-12-08",
+      "date": "2026-12-15",
       "startTime": "18:30",
-      "displayDate": "Tue, Dec 8",
+      "displayDate": "Tue, Dec 15",
       "bodyName": "City Council",
       "closedSession": false,
       "location": "City Hall Council Chambers",
-      "url": "https://mountainview.granicus.com/ViewPublisher.php?view_id=3#upcoming",
+      "url": "https://mountainview.legistar.com/Calendar.aspx",
       "agendaItems": [],
       "confirmation": {
         "status": "confirmed",
-        "provider": "City of Mountain View webcast calendar",
-        "observedDate": "2026-12-08",
-        "sourceUrl": "https://mountainview.granicus.com/ViewPublisher.php?view_id=3"
-      },
-      "following": {
-        "date": "2026-12-15",
-        "startTime": "18:30",
-        "displayDate": "Tue, Dec 15",
-        "bodyName": "City Council",
-        "closedSession": false,
-        "location": "City Hall Council Chambers",
-        "url": "https://mountainview.legistar.com/Calendar.aspx",
-        "agendaItems": [],
-        "confirmation": {
-          "status": "confirmed",
-          "provider": "City of Mountain View public meetings calendar",
-          "observedDate": "2026-12-15",
-          "sourceUrl": "https://mountainview.legistar.com/Calendar.aspx"
-        }
+        "provider": "City of Mountain View public meetings calendar",
+        "observedDate": "2026-12-15",
+        "sourceUrl": "https://mountainview.legistar.com/Calendar.aspx"
       }
     },
     "sunnyvale": {
-      "date": "2026-12-08",
-      "startTime": "18:45",
+      "date": "2027-01-12",
+      "startTime": "19:00",
       "bodyName": "City Council Meeting",
       "location": "Council Chambers",
       "url": "https://calendar.google.com/calendar/embed?src=cityclerksunnyvale%40gmail.com&ctz=America%2FLos_Angeles&mode=AGENDA",
       "closedSession": false,
       "agendaItems": [],
-      "displayDate": "Tue, Dec 8",
+      "displayDate": "Tue, Jan 12",
       "confirmation": {
         "status": "confirmed",
         "provider": "city-of-sunnyvale-public-meetings-calendar",
-        "observedDate": "2026-12-08",
+        "observedDate": "2027-01-12",
         "sourceUrl": "https://calendar.google.com/calendar/ical/cityclerksunnyvale%40gmail.com/public/basic.ics"
       },
       "following": {
-        "date": "2027-01-12",
-        "startTime": "19:00",
-        "bodyName": "City Council Meeting",
-        "location": "Council Chambers",
+        "date": "2027-01-14",
+        "startTime": "08:30",
+        "bodyName": "City Council",
+        "location": null,
         "url": "https://calendar.google.com/calendar/embed?src=cityclerksunnyvale%40gmail.com&ctz=America%2FLos_Angeles&mode=AGENDA",
         "closedSession": false,
         "agendaItems": [],
-        "displayDate": "Tue, Jan 12",
+        "displayDate": "Thu, Jan 14",
         "confirmation": {
           "status": "confirmed",
           "provider": "city-of-sunnyvale-public-meetings-calendar",
-          "observedDate": "2027-01-12",
+          "observedDate": "2027-01-14",
           "sourceUrl": "https://calendar.google.com/calendar/ical/cityclerksunnyvale%40gmail.com/public/basic.ics"
         }
       }
@@ -130,35 +98,19 @@
       }
     },
     "santa-clara": {
-      "date": "2026-12-08",
-      "startTime": "19:00",
-      "displayDate": "Tue, Dec 8",
+      "date": "2026-12-11",
+      "startTime": "15:00",
+      "displayDate": "Fri, Dec 11",
       "bodyName": "City Council and Authorities Concurrent",
       "closedSession": false,
       "location": "City Hall Council Chambers",
-      "url": "https://santaclara.granicus.com/DocumentViewer.php?file=santaclara_4fe488d77e1318f28be31b12c8e638fa.pdf&view=1",
+      "url": "https://santaclara.legistar.com/Calendar.aspx",
       "agendaItems": [],
       "confirmation": {
         "status": "confirmed",
-        "provider": "City of Santa Clara meeting agenda and webcast calendar",
-        "observedDate": "2026-12-08",
-        "sourceUrl": "https://santaclara.granicus.com/DocumentViewer.php?file=santaclara_4fe488d77e1318f28be31b12c8e638fa.pdf&view=1"
-      },
-      "following": {
-        "date": "2026-12-11",
-        "startTime": "15:00",
-        "displayDate": "Fri, Dec 11",
-        "bodyName": "City Council and Authorities Concurrent",
-        "closedSession": false,
-        "location": "City Hall Council Chambers",
-        "url": "https://santaclara.legistar.com/Calendar.aspx",
-        "agendaItems": [],
-        "confirmation": {
-          "status": "confirmed",
-          "provider": "City of Santa Clara legislative public meetings calendar",
-          "observedDate": "2026-12-11",
-          "sourceUrl": "https://santaclara.legistar.com/Calendar.aspx"
-        }
+        "provider": "City of Santa Clara legislative public meetings calendar",
+        "observedDate": "2026-12-11",
+        "sourceUrl": "https://santaclara.legistar.com/Calendar.aspx"
       }
     },
     "palo-alto": {
@@ -189,7 +141,7 @@
           "status": "confirmed",
           "provider": "palo-alto-city-calendar",
           "observedDate": "2027-01-11",
-          "sourceUrl": "https://www.paloalto.gov/Events-Directory?dlv_OC%20CL%20Public%20Events%20Listing=(dd_OC%20Composite%20Date=Dec%208%202026)(dd_OC%20Event%20Categories=City%20Council%20Meetings)"
+          "sourceUrl": "https://www.paloalto.gov/Events-Directory?dlv_OC%20CL%20Public%20Events%20Listing=(dd_OC%20Composite%20Date=Dec%209%202026)(dd_OC%20Event%20Categories=City%20Council%20Meetings)"
         }
       }
     },
@@ -242,136 +194,68 @@
       }
     },
     "milpitas": {
-      "date": "2026-12-08",
-      "displayDate": "Tue, Dec 8",
-      "startTime": "18:00",
-      "bodyName": "City Council Special Meeting",
+      "date": "2026-12-15",
+      "startTime": "19:00",
+      "bodyName": "City Council Regular Meeting",
       "location": null,
+      "url": "https://www.milpitas.gov/881/Meeting-Schedule",
       "closedSession": false,
-      "url": "https://milpitasca.portal.civicclerk.com/event/3070/files",
-      "civicClerkEventId": 3070,
-      "agendaItems": [
-        {
-          "title": "Receive Report of Municipal Election Results of November 3, 2026, and Adopt a Resolution to Declare Final Results of Candidate and Ballot Measure Election",
-          "sequence": 1
-        },
-        {
-          "title": "Ceremonial Swearing-In of Re-Elected and Newly Elected City Officials",
-          "sequence": 2
-        },
-        {
-          "title": "Elect New Vice Mayor",
-          "sequence": 3
-        }
-      ],
+      "agendaItems": [],
+      "displayDate": "Tue, Dec 15",
       "confirmation": {
         "status": "confirmed",
-        "provider": "civicclerk",
-        "observedDate": "2026-12-08",
-        "sourceUrl": "https://milpitasca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-08T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
+        "provider": "City of Milpitas adopted meeting schedule",
+        "observedDate": "2026-12-15",
+        "sourceUrl": "https://www.milpitas.gov/881/Meeting-Schedule"
       },
       "following": {
-        "date": "2026-12-15",
-        "startTime": "19:00",
-        "bodyName": "City Council Regular Meeting",
+        "date": "2027-01-12",
+        "startTime": "17:30",
+        "bodyName": "City Council Special Meeting",
         "location": null,
         "url": "https://www.milpitas.gov/881/Meeting-Schedule",
         "closedSession": false,
         "agendaItems": [],
-        "displayDate": "Tue, Dec 15",
+        "displayDate": "Tue, Jan 12",
         "confirmation": {
           "status": "confirmed",
           "provider": "City of Milpitas adopted meeting schedule",
-          "observedDate": "2026-12-15",
+          "observedDate": "2027-01-12",
           "sourceUrl": "https://www.milpitas.gov/881/Meeting-Schedule"
         }
       }
     },
     "los-altos": {
-      "date": "2026-12-08",
-      "displayDate": "Tue, Dec 8",
+      "date": "2027-01-12",
+      "displayDate": "Tue, Jan 12",
       "startTime": "19:00",
       "bodyName": "City Council Regular Meeting",
       "location": "City Council Chambers",
       "closedSession": false,
-      "url": "https://losaltosca.portal.civicclerk.com/event/3219/files",
-      "civicClerkEventId": 3219,
-      "agendaItems": [
-        {
-          "title": "Award Design Contract to Freyer & Laureta, Inc. for the FY2026/27 Structural Reach",
-          "sequence": 1
-        },
-        {
-          "title": "Approve Sewer System Management Plan (SSMP) Update",
-          "sequence": 2
-        },
-        {
-          "title": "Authorize the City Manager to Execute the Subdivision Improvement Agreement and Move to",
-          "sequence": 3
-        },
-        {
-          "title": "Adopt a Resolution Endorsing the 2026-2030 Santa Clara County Community Plan to End",
-          "sequence": 4
-        },
-        {
-          "title": "Adopt a Resolution accepting the Certification of Election Results from the Santa Clara",
-          "sequence": 5
-        }
-      ],
-      "confirmation": {
-        "status": "confirmed",
-        "provider": "civicclerk",
-        "observedDate": "2026-12-08",
-        "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-08T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
-      },
-      "following": {
-        "date": "2027-01-12",
-        "displayDate": "Tue, Jan 12",
-        "startTime": "19:00",
-        "bodyName": "City Council Regular Meeting",
-        "location": "City Council Chambers",
-        "closedSession": false,
-        "url": "https://losaltosca.portal.civicclerk.com/event/2184/overview",
-        "civicClerkEventId": 2184,
-        "agendaItems": [],
-        "confirmation": {
-          "status": "confirmed",
-          "provider": "civicclerk",
-          "observedDate": "2027-01-12",
-          "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-08T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
-        }
-      }
-    },
-    "los-gatos": {
-      "date": "2026-12-08",
-      "displayDate": "Tue, Dec 8",
-      "startTime": "19:00",
-      "bodyName": "Town Council Special Meeting",
-      "location": "Council Chambers, 110 E Main St",
-      "closedSession": false,
-      "url": "https://www.losgatosca.gov/m/newsflash/home/detail/3046",
+      "url": "https://losaltosca.portal.civicclerk.com/event/2184/overview",
+      "civicClerkEventId": 2184,
       "agendaItems": [],
       "confirmation": {
         "status": "confirmed",
-        "provider": "town-of-los-gatos-notice",
-        "observedDate": "2026-12-08",
-        "sourceUrl": "https://www.losgatosca.gov/m/newsflash/home/detail/3046"
-      },
-      "following": {
-        "date": "2026-12-15",
-        "displayDate": "Tue, Dec 15",
-        "startTime": null,
-        "bodyName": "Town Council",
-        "location": null,
-        "closedSession": false,
-        "url": "https://www.losgatosca.gov/3044/Town-Council-Public-Meetings-Information",
-        "agendaItems": [],
-        "confirmation": {
-          "status": "confirmed",
-          "provider": "town-of-los-gatos-schedule",
-          "observedDate": "2026-12-15",
-          "sourceUrl": "https://www.losgatosca.gov/DocumentCenter/View/16888/Town-Council-Meeting-Schedule-"
-        }
+        "provider": "civicclerk",
+        "observedDate": "2027-01-12",
+        "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-08T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
+      }
+    },
+    "los-gatos": {
+      "date": "2026-12-15",
+      "displayDate": "Tue, Dec 15",
+      "startTime": null,
+      "bodyName": "Town Council",
+      "location": null,
+      "closedSession": false,
+      "url": "https://www.losgatosca.gov/3044/Town-Council-Public-Meetings-Information",
+      "agendaItems": [],
+      "confirmation": {
+        "status": "confirmed",
+        "provider": "town-of-los-gatos-schedule",
+        "observedDate": "2026-12-15",
+        "sourceUrl": "https://www.losgatosca.gov/DocumentCenter/View/16888/Town-Council-Meeting-Schedule-"
       }
     }
   },
@@ -381,7 +265,6 @@
       "status": "error",
       "detail": "Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403: https://sanjose.legistar.com/DepartmentDetail.aspx?G=920296E4-80BE-4CA2-A78F-32C5EFCF78AF&GUID=ACCCCFF5-F14A-4E1A-8540-9065F45A8A90&ID=21676",
       "retainedDates": [
-        "2026-12-08",
         "2026-12-15"
       ]
     },
@@ -390,7 +273,6 @@
       "status": "error",
       "detail": "Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403: https://mountainview.legistar.com/Calendar.aspx",
       "retainedDates": [
-        "2026-12-08",
         "2026-12-15"
       ]
     },
@@ -429,7 +311,6 @@
       "status": "error",
       "detail": "Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403: https://santaclara.legistar.com/Calendar.aspx",
       "retainedDates": [
-        "2026-12-08",
         "2026-12-11"
       ]
     },
@@ -447,11 +328,22 @@
     },
     "milpitas": {
       "provider": "CivicClerk / City of Milpitas adopted meeting schedule",
-      "status": "ok"
+      "status": "ok",
+      "detail": "CivicClerk: The operation was aborted due to timeout",
+      "cancellations": [
+        {
+          "date": "2027-01-05",
+          "regularOnly": true
+        }
+      ]
     },
     "los-altos": {
       "provider": "CivicClerk",
-      "status": "ok"
+      "status": "error",
+      "detail": "The operation was aborted due to timeout",
+      "retainedDates": [
+        "2027-01-12"
+      ]
     },
     "los-gatos": {
       "provider": "Town of Los Gatos",
