@@ -166,6 +166,7 @@ const VENUE_ADDRESS_PATTERNS = /\bAIRPORT\s+BL(?:VD)?\b|\bSJC\b|\bTERM(INAL)?\s+
 // doesn't match the brand (e.g. "SWEET GREENS" plural → "sweetgreen" actual chain).
 const NAME_OVERRIDES = {
   "SR0881648": "sweetgreen",
+  "SR0881910": "CoCo Ichibanya Curry House",
   "SR0884144": "Qamaria Yemeni Coffee", // SCC record truncates name to "...Coffee Ti"
   "SR0884719": "FujiSan Sushi @ Tawa1702",
   "SR0883776": "Auntea Jenny", // https://aunteajenny.us/discover.html
@@ -618,6 +619,12 @@ export function cleanAddress(raw) {
 
 // Apply a correction only to the specific county record and address it covers.
 const PERMIT_LOCATION_OVERRIDES = {
+  // Cupertino's business update lists Vallco Parkway, Suite 100.
+  // https://content.govdelivery.com/accounts/CACUPERTINO/bulletins/432a39c
+  SR0881910: {
+    countyAddress: /^19900 Valco Pkwy, Ste\. B100$/,
+    address: "19900 Vallco Pkwy, Ste. 100",
+  },
   // Campbell's permit record identifies the site in San Tomas Plaza.
   // https://www.campbellca.gov/AgendaCenter/ViewFile/Minutes/173
   SR0886880: {
