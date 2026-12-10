@@ -1,0 +1,93 @@
+{
+  "baseRevision": "1677e47c46eee55fc93ad9ef2b4d6669b7fb0eaf",
+  "cases": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6b0cc404d1d542002cca2b68",
+          "title": "Engineering Explorers: Flashlights",
+          "venue": "Berryessa Library",
+          "url": "https://sjpl.bibliocommons.com/events/6b0cc404d1d542002cca2b68",
+          "date": "2026-12-13",
+          "time": "3:30 PM",
+          "endTime": "4:30 PM"
+        }
+      ],
+      "refreshed": "Students will explore the basic components of a simple electrical circuit by identifying conductors and explaining how a switch controls a circuit. By the end, students should be able to explain why electricity needs a complete path, identify aluminum foil as a conductor, and explain what a battery and an LED do. They'll also learn how a switch opens and closes a circuit and use the engineering process to improve an existing design. Registration required: if you register, please arrive on time. Registrants who are more than 15 minutes late may lose their registered spot to a walk-in participant.",
+      "reviewed": "Students will explore the basic components of a simple electrical circuit by identifying conductors and explaining how a switch controls a circuit. By the end, students should be able to explain why electricity needs a complete path, identify aluminum foil as a conductor, and explain what a battery and an LED do. They'll also learn how a switch opens and closes a circuit and use the engineering process to improve an existing design. Registration is required. Please arrive on time. Registrants who are more than 15 minutes late may lose their registered spot to a walk-in participant."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6ac6a10829c3d600332e5407",
+          "title": "AI Scams & Misinformation: How to Spot What's Real",
+          "venue": "Bascom Library",
+          "url": "https://sjpl.bibliocommons.com/events/6ac6a10829c3d600332e5407",
+          "date": "2026-12-13",
+          "time": "2:00 PM",
+          "endTime": "3:00 PM"
+        }
+      ],
+      "refreshed": "Artificial Intelligence (AI) is transforming the way we communicate, but it is also making scams and misinformation more convincing than ever. In this free interactive workshop, participants will learn how to identify AI-generated images, videos, and voice recordings. They will also learn about the real-world effects of AI-generated misinformation and how to reduce them. In addition to AI-generated misinformation, this workshop will also cover broader digital literacy skills, including fact-checking, online scams, and more. Participants will learn how to identify reliable sources, search for the origin of a claim, judge the quality of an article or post, and be equipped to navigate the online world. The presentation is designed to be easy to understand, engaging, and appropriate for community members with little or no technical background.",
+      "reviewed": "Artificial intelligence (AI) is transforming the way we communicate, but it is also making scams and misinformation more convincing than ever. In this free interactive workshop, participants will learn how to identify AI-generated images, videos, and voice recordings. They will also learn about the real-world effects of AI-generated misinformation and how to reduce them. The workshop also covers other digital literacy skills, including fact-checking and spotting online scams. Participants will learn how to identify reliable sources, trace claims to their origins, and evaluate articles and posts. These skills can help them navigate the internet. The presentation is designed to be easy to understand, engaging, and appropriate for community members with little or no technical background."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "title",
+      "events": [
+        {
+          "id": "sjpl-6a060f20748daf857d58a480",
+          "title": "3D Printing and TinkerCAD Workshop",
+          "venue": "Cambrian Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a060f20748daf857d58a480",
+          "date": "2026-12-13",
+          "time": "1:00 PM",
+          "endTime": "2:00 PM"
+        }
+      ],
+      "refreshed": "3D Printing and TinkerCAD Workshop",
+      "reviewed": "3D Printing and Tinkercad Workshop"
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6a060f20748daf857d58a480",
+          "title": "3D Printing and TinkerCAD Workshop",
+          "venue": "Cambrian Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a060f20748daf857d58a480",
+          "date": "2026-12-13",
+          "time": "1:00 PM",
+          "endTime": "2:00 PM"
+        }
+      ],
+      "refreshed": "Come join us for an introduction to 3D printing and CAD! We will learn how to use Tinkercad and how 3D printing works. There will be a live demonstration of the 3D printer working. Participants may receive a 3D-printed giveaway for taking part. Free. Ages 8-14. Computers and space are limited. Registration is required.",
+      "reviewed": "This workshop introduces 3D printing and computer-aided design (CAD). Learn to use Tinkercad for 3D design and see how a 3D printer works in a live demonstration. Participants may receive a 3D-printed giveaway for taking part. Free. Ages 8-14. Computers and space are limited. Registration is required."
+    }
+  ],
+  "priorPhraseEdits": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Artificial Intelligence (AI) is transforming the way we communicate",
+      "after": "Artificial intelligence (AI) is transforming the way we communicate"
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "In addition to AI-generated misinformation, this workshop will also cover broader digital literacy skills, including fact-checking, online scams, and more.",
+      "after": "The workshop also covers other digital literacy skills, including fact-checking and spotting online scams."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Participants will learn how to identify reliable sources, search for the origin of a claim, judge the quality of an article or post, and be equipped to navigate the online world.",
+      "after": "Participants will learn how to identify reliable sources, trace claims to their origins, and evaluate articles and posts. These skills can help them navigate the internet."
+    }
+  ]
+}

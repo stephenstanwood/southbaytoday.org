@@ -362,6 +362,7 @@ const EDITS = {
       [/^One-On-One Reading Coach for Kids$/g, "One-on-One Reading Coach for Kids"],
       ["Drop In for TinkerCad 3D Printing", "Drop In for Tinkercad 3D Printing"],
       ["TinkerCAD Workshop for Kids", "Tinkercad Workshop for Kids"],
+      ["3D Printing and TinkerCAD Workshop", "3D Printing and Tinkercad Workshop"],
       ["Lego Club!", "LEGO Club!"],
       [/^Lego Engineering$/g, "LEGO Engineering"],
       ["Friday Fun: Legos Fun", "Friday Fun: LEGO Fun"],
@@ -760,6 +761,12 @@ const EDITS = {
       [
         "Each participant will work on their own device with live instructor support throughout. There will be a live demonstration of the 3D printer working.",
         "Each participant will work on their own device with live instructor support throughout. See a live demonstration of a 3D printer.",
+      ],
+      [
+        "Come join us for an introduction to 3D printing and CAD! We will learn how to use Tinkercad and how 3D printing works. There will be a live demonstration of the 3D printer working." +
+          " Participants may receive a 3D-printed giveaway for taking part.",
+        "This workshop introduces 3D printing and computer-aided design (CAD). Learn to use Tinkercad for 3D design and see how a 3D printer works in a live demonstration." +
+          " Participants may receive a 3D-printed giveaway for taking part.",
       ],
       [
         "Parents need to stay with their children if the children do not have/know their username and password for Tinkercad.",
@@ -3521,6 +3528,7 @@ const EDITS = {
         "Students will explore how parachutes slow falling objects by creating air resistance and drag. They will build and test an initial parachute, then receive a new challenge, doubling the payload weight and redesigning their parachute to improve its performance. Learning Goals: By the end, students should be able to: Explain that gravity pulls objects downward. Explain that air resistance pushes against a falling object. Identify how parachute design affects how quickly something falls. Describe the engineering cycle: design → test → identify a problem → redesign → test again. Registration required: if you register, please arrive on time.",
         "Students will explore how parachutes use air resistance, or drag, to slow falling objects. They'll build and test a parachute, then redesign it to perform better with twice the payload weight. By the end, students should be able to explain how gravity pulls objects downward and how air resistance pushes against falling objects. They'll also identify how parachute design affects how quickly an object falls and describe the engineering cycle from design and testing through identifying a problem, redesigning, and testing again. Registration is required. Please arrive on time.",
       ],
+      ["Registration required: if you register, please arrive on time.", "Registration is required. Please arrive on time."],
       [
         "Do you want to build your English-language skills and your confidence? English Language Learners (ELL) can " +
           "increase their English skills with our tutor in a welcoming and respectful environment for adult learners.",
@@ -3668,6 +3676,15 @@ const EDITS = {
         "mitigate its impacts In addition to AI-generated misinformation,",
         "They will also learn about the real-world effects of AI-generated misinformation and how to reduce them. In " +
         "addition to AI-generated misinformation,",
+      ],
+      ["Artificial Intelligence (AI) is transforming the way we communicate", "Artificial intelligence (AI) is transforming the way we communicate"],
+      [
+        "In addition to AI-generated misinformation, this workshop will also cover broader digital literacy skills, including fact-checking, online scams, and more.",
+        "The workshop also covers other digital literacy skills, including fact-checking and spotting online scams.",
+      ],
+      [
+        "Participants will learn how to identify reliable sources, search for the origin of a claim, judge the quality of an article or post, and be equipped to navigate the online world.",
+        "Participants will learn how to identify reliable sources, trace claims to their origins, and evaluate articles and posts. These skills can help them navigate the internet.",
       ],
       [
         "a better understanding of Artificial Intelligence are invited",
