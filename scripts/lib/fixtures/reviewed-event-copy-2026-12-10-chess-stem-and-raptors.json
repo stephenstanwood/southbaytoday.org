@@ -1,0 +1,120 @@
+{
+  "baseRevision": "2ad44dd6997f949cead0d48654823bda6e2ac940",
+  "cases": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6a7e0ad9d4b10d0030064676",
+          "title": "Chess for Beginners",
+          "venue": "Hillview Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a7e0ad9d4b10d0030064676",
+          "date": "2026-12-14",
+          "time": "4:00 PM",
+          "endTime": "5:00 PM"
+        }
+      ],
+      "refreshed": "Join us for beginner & intermediate chess! Whether you're brand new to the game or looking to sharpen your skills, you're invited to learn and play chess in a relaxed, supportive environment. Walk-ins are welcome, and all materials are provided. Free. No registration required.",
+      "reviewed": "Beginners and intermediate players can learn and play chess in a relaxed, supportive setting. The library provides all materials. Walk in for free without registering."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6931d4246f9261360009395b",
+          "title": "Chess Club for Kids",
+          "venue": "Willow Glen Library",
+          "url": "https://sjpl.bibliocommons.com/events/6931d4246f9261360009395b",
+          "date": "2026-12-14",
+          "time": "4:00 PM",
+          "endTime": "5:00 PM"
+        }
+      ],
+      "refreshed": "Come learn to play chess, or just play a game! This is an informal and welcoming program for kids up to age 12 and their families. Chess Club meets every Monday. Check the event listing for cancellations and library holidays.",
+      "reviewed": "Learn to play chess or join a game. This is an informal and welcoming program for kids up to age 12 and their families. Chess Club meets every Monday. Check the event listing for cancellations and library holidays."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6a83721e4cb69d003e216ef6",
+          "title": "Chess Club for Kids",
+          "venue": "Bascom Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a83721e4cb69d003e216ef6",
+          "date": "2026-12-10",
+          "time": "4:00 PM",
+          "endTime": "5:30 PM",
+          "registration": "none"
+        }
+      ],
+      "refreshed": "Come learn to play chess, or just play a game! This is an informal and welcoming program. The club is open to children up to age 12 and their families. It meets in the children's area.",
+      "reviewed": "Learn to play chess or join a game. This is an informal and welcoming program. The club is open to children up to age 12 and their families. It meets in the children's area."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6a5008e7cca66c2f00a25b0c",
+          "title": "STEM Club: Ocean Zones",
+          "venue": "King Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a5008e7cca66c2f00a25b0c",
+          "date": "2026-12-14",
+          "time": "4:00 PM",
+          "endTime": "5:00 PM"
+        }
+      ],
+      "refreshed": "Drop in every Monday from 4 to 5 PM for family STEM activities. This club is intended for ages 5-10, but all families are welcome. Free. No registration required. 12/14 - Ocean Zones",
+      "reviewed": "Drop in every Monday from 4 to 5 PM for family STEM activities. This club is intended for ages 5-10, but all families are welcome. Free. No registration required. Explore ocean zones on December 14.",
+      "tokenRepair": [
+        "12/14",
+        "December 14"
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sjpl-6a5008e7cca66c2f00a25b0c",
+          "title": "STEM Club: Ocean Zones",
+          "venue": "King Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a5008e7cca66c2f00a25b0c",
+          "date": "2026-12-14",
+          "time": "4:00 PM",
+          "endTime": "5:00 PM"
+        }
+      ],
+      "refreshed": "Drop in for a free STEM club session on ocean zones, aimed at ages 5 to 10 with all families welcome.",
+      "reviewed": "Explore ocean zones at a free drop-in STEM Club session. It's designed for ages 5 to 10, and all families are welcome."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sccl-6b17366f6aa6bd003a335d81",
+          "title": "Warlords of the Air: Raptors",
+          "venue": "Los Altos Library",
+          "url": "https://sccl.bibliocommons.com/events/6b17366f6aa6bd003a335d81",
+          "date": "2027-01-11",
+          "time": "7:00 PM",
+          "endTime": "8:30 PM"
+        }
+      ],
+      "refreshed": "Join wildlife photographer Joan Sparks on a journey to see the warlords of the air – owls, hawks, falcons, vultures and eagles, also referred to as raptors. These birds of prey are superbly equipped for their lives as predators and swiftly carry out the roles given to them by nature. Come and see these amazing birds that might call your backyard home!",
+      "reviewed": "Wildlife photographer Joan Sparks shares images of owls, hawks, falcons, vultures, and eagles. Learn how these birds of prey, known as raptors, are adapted for life in the wild. Some may even live near you."
+    }
+  ],
+  "priorPhraseEdits": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Come learn to play chess, or just play a game!",
+      "after": "Learn to play chess or join a game."
+    }
+  ]
+}

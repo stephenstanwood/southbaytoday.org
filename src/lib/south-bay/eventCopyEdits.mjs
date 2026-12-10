@@ -847,6 +847,7 @@ const EDITS = {
         "Sphero Edu. $1. ",
       ],
       [/\b12\/7 [-–—] Skate Park Build Challenge\.?$/g, "Try the Skate Park Build Challenge on 12/7."],
+      [/\b12\/14 [-–—] Ocean Zones\.?$/g, "Explore ocean zones on December 14."],
       [
         "La sesión del 12 de Diciembre es una repetición de la clase impartida el 5 de Diciembre. Ese día se dará prioridad a los estudiantes que no hayan asistido a la sesión del5 de Diciembre.",
         "La sesión del 12 de diciembre repite la clase del 5 de diciembre. Ese día se dará prioridad a los estudiantes que no hayan asistido a la sesión del 5 de diciembre.",
@@ -2755,6 +2756,13 @@ const EDITS = {
         "Use your hand to make a turkey in this classic Thanksgiving craft. Decorate your card and share what you're grateful for.",
       ],
       ["Please check the website event listing for possible date cancellations and library holidays.", "Check the event listing for cancellations and library holidays."],
+      ["Come learn to play chess, or just play a game!", "Learn to play chess or join a game."],
+      [
+        "Join us for beginner & intermediate chess! Whether you're brand new to the game or looking to sharpen your skills, you're invited to learn and play chess in a relaxed, supportive environment. " +
+          "Walk-ins are welcome, and all materials are provided. Free. No registration required.",
+        "Beginners and intermediate players can learn and play chess in a relaxed, supportive setting. " +
+          "The library provides all materials. Walk in for free without registering.",
+      ],
       [/(\d{1,2}\/\d{1,2}) - Straw Airplane Challenge\.?$/g, "$1: Straw Airplane Challenge."],
       ["playing Pokemon, trading cards", "playing Pokémon, trading cards"],
       ["by David Talbot No registration needed.", "by David Talbot. No registration is needed."],
@@ -3762,6 +3770,10 @@ const EDITS = {
       [
         "Sing songs, trade rhymes, and move along with early literacy activities built for families with kids of mixed ages.",
         "Families with children of all ages can sing songs, say rhymes, and move together while building early literacy skills.",
+      ],
+      [
+        "Drop in for a free STEM club session on ocean zones, aimed at ages 5 to 10 with all families welcome.",
+        "Explore ocean zones at a free drop-in STEM Club session. It's designed for ages 5 to 10, and all families are welcome.",
       ],
       [
         "Learn basic English vocabulary, simple grammar, reading, and sentence writing in a free class taught by a bilingual English-Vietnamese teacher.",
@@ -5348,6 +5360,13 @@ const EDITS = {
       [
         "Join wildlife photographer, Joan Sparks on a journey",
         "Join wildlife photographer Joan Sparks on a journey",
+      ],
+      [
+        "Join wildlife photographer Joan Sparks on a journey to see the warlords of the air – owls, hawks, falcons, vultures and eagles, also referred to as raptors. " +
+          "These birds of prey are superbly equipped for their lives as predators and swiftly carry out the roles given to them by nature. " +
+          "Come and see these amazing birds that might call your backyard home!",
+        "Wildlife photographer Joan Sparks shares images of owls, hawks, falcons, vultures, and eagles. " +
+          "Learn how these birds of prey, known as raptors, are adapted for life in the wild. Some may even live near you.",
       ],
     ],
     blurb: [
