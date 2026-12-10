@@ -3663,8 +3663,76 @@ const EDITS = {
         "Each participant must be present to get a ticket. Helpers and spectators do not need tickets. " +
         "The two identical sessions start at 3:30 and 4:45 p.m. to reduce crowding.",
       ],
+      [
+        "They will also understand the real-world impacts that AI-generated misinformation can have, and learn ways to " +
+        "mitigate its impacts In addition to AI-generated misinformation,",
+        "They will also learn about the real-world effects of AI-generated misinformation and how to reduce them. In " +
+        "addition to AI-generated misinformation,",
+      ],
+      [
+        "a better understanding of Artificial Intelligence are invited",
+        "a better understanding of artificial intelligence are invited",
+      ],
+      [
+        "How to Attend Registration required.",
+        "Registration is required.",
+      ],
+      [
+        "Computers and space are limited, registration required.",
+        "Computers and space are limited. Registration is required.",
+      ],
+      [
+        "decorate and build a pre-printed* model.",
+        "decorate and assemble a preprinted model.",
+      ],
+      [
+        /(Participants will leave with a customized winter-themed model\. [^.]+\. )After learning about a topic, the experimentation and note taking parts of the scientific process will be conducted through a craft\./g,
+        "$1After learning about a topic, participants will experiment and take notes during a craft project.",
+      ],
+      [
+        "Construcción de modelos impresos en 3D ¡Los mundos de la ciencia y arte se juntan en domingos STEAM.",
+        "Construcción de modelos impresos en 3D. ¡Los mundos de la ciencia y el arte se juntan los domingos STEAM!",
+      ],
+      [
+        "Calabazas Branch Library will be open for extra hours for high school students Only (valid school ID required!) " +
+        "We'll have: Snacks; Therapy Dogs; Good vibes.",
+        "Calabazas Branch Library will stay open longer for high school students only. A valid school ID is required. " +
+        "We'll have snacks, therapy dogs, and good vibes.",
+      ],
+      [
+        "Winner Selection Winners will be announced and contacted",
+        "Winners will be announced and contacted",
+      ],
+      [
+        "Learning Goals: By the end, students should be able to: Explain that a circuit needs a complete path for " +
+        "electricity to flow. Identify aluminum foil as a conductor. Explain the basic purpose of a battery and LED. " +
+        "Understand how a switch opens and closes a circuit. Use the engineering process to improve an existing design.",
+        "By the end, students should be able to explain why electricity needs a complete path, identify aluminum foil as " +
+        "a conductor, and explain what a battery and an LED do. They'll also learn how a switch opens and closes a " +
+        "circuit and use the engineering process to improve an existing design.",
+      ],
+      [
+        "Join us for Fratello Marionettes' winter extravaganza, \"The North Pole Review\" as we get into the holiday spirit.",
+        "Get into the holiday spirit with Fratello Marionettes' winter show \"The North Pole Review.\"",
+      ],
+      [
+        "a special Christmas themed button making activity",
+        "a special Christmas-themed button-making activity",
+      ],
+      [
+        "Lesson Overview: Understand how computers work; Basic terms and vocabulary; Common computer tasks; Working with files.",
+        "Learn how computers work, what common tech terms mean, and how to handle everyday tasks and work with files.",
+      ],
     ],
     blurb: [
+      [
+        "models from 3D printed pieces",
+        "models from 3D-printed pieces",
+      ],
+      [
+        "a holiday-spirited puppet production.",
+        "a festive puppet production.",
+      ],
       SJPL_MOEMS_EDIT,
       [
         "Learn JavaScript coding and robotics by programming a Sphero Bolt on iPads, with a program geared to kids in grades 4-8.",
@@ -5218,6 +5286,14 @@ const EDITS = {
       [
         "Please note: As a parent or caregiver, you must stay in the Courtyard or Children's Room while your child participates in the program.",
         "Parents and caregivers must stay in the Courtyard or Children's Room while their children participate.",
+      ],
+      [
+        "Limited copies of A Court of Splintered Harmony will be available at the adult reference desk, these are not holdable or renewable.",
+        "Limited copies of A Court of Splintered Harmony will be available at the adult reference desk. These copies can't be placed on hold or renewed.",
+      ],
+      [
+        "Join wildlife photographer, Joan Sparks on a journey",
+        "Join wildlife photographer Joan Sparks on a journey",
       ],
     ],
     blurb: [
