@@ -156,6 +156,32 @@ test("the December 5 holiday program publishes with its page's end time, age rul
   assert.equal(event.source, "Environmental Volunteers");
 });
 
+test("an EcoCenter board game meetup stays under community even near the nature trails", async () => {
+  const url = "https://www.eventbrite.com/e/board-games-in-the-baylands-registration-2006420639143";
+  const { events } = await runWith({
+    [ORGANIZER_URL]: organizerPage([listing({
+      id: "2006420639143",
+      eventbrite_event_id: "2006420639143",
+      name: "Board Games in the Baylands",
+      url,
+      start_date: "2027-01-30",
+      start_time: "14:00:00",
+      end_date: "2027-01-30",
+    })]),
+    [url]: eventPage({
+      summary: "Play board games at the EcoCenter in the Palo Alto Baylands Nature Preserve.",
+      start: "2027-01-30T14:00:00",
+      end: "2027-01-30T17:00:00",
+      ageRestriction: "all_ages",
+    }),
+  });
+
+  assert.equal(events.length, 1);
+  assert.equal(events[0].category, "community");
+  assert.equal(events[0].cost, "free");
+  assert.equal(events[0].kidFriendly, true);
+});
+
 test("the listing's walk times and drop-in hours reach the card", async () => {
   const { events } = await runWith({
     [ORGANIZER_URL]: organizerPage([listing()]),

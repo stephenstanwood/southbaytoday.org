@@ -8650,7 +8650,9 @@ async function fetchEnvironmentalVolunteersEvents({
         venue: online ? "Online" : raw?.primary_venue?.name || "",
         address: online ? "" : eventbriteStreetAddress(address),
         city,
-        category: "outdoor",
+        // Board game sessions take place at the EcoCenter. Any trail walk
+        // mentioned in their description is a separate activity.
+        category: /\bboard games?\b/i.test(title) ? "community" : "outdoor",
         ...eventbriteTicketCost(raw?.ticket_availability),
         ...(age.attendanceNote ? { attendanceNote: age.attendanceNote } : {}),
         description: summary

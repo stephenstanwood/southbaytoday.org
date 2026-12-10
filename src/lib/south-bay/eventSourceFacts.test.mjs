@@ -53,6 +53,73 @@ test("December 12 library facts preserve the workshop pickup and explain conflic
   }
 });
 
+test("the Earthquakes' February home opener links to the team's official ticketing page", () => {
+  const event = {
+    id: "tm-Z7r9jZ1AA7S46",
+    source: "Ticketmaster",
+    date: "2027-02-27",
+    time: "5:00 PM",
+    venue: "PayPal Park",
+    title: "San Jose Earthquakes vs. Houston Dynamo",
+    url: "https://www.ticketmaster.com/san-jose-earthquakes-vs-houston-dynamo-san-jose-california-02-27-2027/event/Z7r9jZ1AA7S46",
+  };
+  const reviewed = applyVerifiedEventFacts(event);
+  assert.equal(reviewed.title, "San Jose Earthquakes vs. Houston Dynamo FC");
+  assert.equal(reviewed.url, "https://www.tixr.com/groups/sjearthquakes/events/san-jose-earthquakes-vs-houston-dynamo-fc-196035");
+  assert.equal(reviewed.occurrenceEvidence.date, event.date);
+  assert.equal(reviewed.occurrenceEvidence.time, event.time);
+  assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+  const otherGame = { ...event, id: "tm-unrelated" };
+  assert.equal(applyVerifiedEventFacts(otherGame), otherGame);
+});
+
+test("Pageturners explains conflicting sign-up information and preserves availability restrictions", () => {
+  const event = {
+    date: "2027-04-08",
+    venue: "Rinconada Library",
+    url: "https://paloalto.bibliocommons.com/v2/events/6759fea0da3a5e3d00ca4d1f",
+    description: "The group has met International Booker Prize winner Andrey Kurkov. You don't have to register, but you will receive a reminder email if you do.",
+    registration: "required",
+    registrationClosesBy: "2026-12-10T02:30:00.000Z",
+  };
+  const reviewed = applyVerifiedEventFacts(event);
+  assert.equal(reviewed.description, "The group has met Andrey Kurkov.");
+  assert.equal(reviewed.registration, null);
+  assert.equal(reviewed.registrationClosesBy, null);
+  assert(requiresAttendanceConfirmation(reviewed));
+  assert.match(reviewed.attendanceNote, /sign-up as optional.*booking panel lists registration as required/);
+  assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+  for (const registration of ["full", "closed"]) {
+    const unavailable = { ...event, registration };
+    const stillUnavailable = applyVerifiedEventFacts(unavailable);
+    assert.equal(stillUnavailable.registration, registration);
+    assert.equal(stillUnavailable.registrationClosesBy, event.registrationClosesBy);
+    assert.equal(stillUnavailable.attendanceStatus, undefined);
+  }
+});
+
+test("Letters to Santa stops before the Seven Trees branch's two-day closure", () => {
+  const event = {
+    date: "2026-12-10",
+    endDate: "2026-12-25",
+    ongoing: true,
+    url: "https://sjpl.bibliocommons.com/events/6b1b0c92821b6e002c1188e5",
+    description: "Write a letter to Santa Clause. Santa stationary is available.",
+  };
+  const reviewed = applyVerifiedEventFacts(event);
+  assert.equal(reviewed.endDate, "2026-12-23");
+  assert.equal(reviewed.description, "Write a letter to Santa Claus. Santa stationery is available.");
+  assert.match(reviewed.attendanceNote, /closed December 24 and 25/);
+  assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+  assert.equal(isEventPublishable(reviewed), true);
+  assert.equal(isEventPublishable(applyVerifiedEventFacts({ ...event, date: "2026-12-23" })), true);
+  for (const date of ["2026-12-24", "2026-12-25"]) {
+    const closed = { ...event, date };
+    assert.equal(isEventPublishable(closed), false);
+    assert.equal(isEventPublishable(applyVerifiedEventFacts(closed)), false);
+  }
+});
+
 test("the February 9 Hermanos de Leche listing links to the venue's event page", () => {
   const event = {
     date: "2027-02-09",

@@ -4,6 +4,12 @@
 
 export const EVENT_EDITORIAL_SUPPRESSIONS = Object.freeze([
   Object.freeze({
+    ids: Object.freeze(["sjpl-6b1b0c92821b6e002c1188e5"]),
+    matches: event => ["2026-12-24", "2026-12-25"].includes(normalizeDate(event.date)),
+    reason: "The Seven Trees branch closes December 24 and 25. Letters to Santa is only accessible during library hours.",
+    source: "https://www.sjpl.org/locations/seven-trees/",
+  }),
+  Object.freeze({
     date: "2026-12-09",
     title: /^Jamey Johnson\s*[-–—]\s*Traveling Tr(?:ue|ou)badour Tour$/i,
     venue: /^San Jose Civic$/i,

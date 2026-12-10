@@ -46,6 +46,7 @@ export function calabazasMandarinArtCopy(event) {
 }
 
 const PANAMA_DECEPTION_REMINDER = /\s*\bRegistration is not required, but (?:registering )?means you will receive a reminder email the day before\.?/i;
+const PAGETURNERS_OPTIONAL_SIGNUP = /\s*\bYou don['’]t have to register, but you will receive a reminder email if you do\.?/i;
 const TURKEY_TROT_RACE_INFO = "https://www.svturkeytrot.com/general-race-info/";
 const SUNNYVALE_DECEMBER_ACTIVITIES = "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/4335026";
 const SUNNYVALE_EASYTECH_BULLETIN = "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/434ddd6";
@@ -109,6 +110,7 @@ const HILLVIEW_HALLOWEEN_TIMING = "The library lists the event for 12:30–1:30 
 const COOL_YULE_URL = "https://events.sjsu.edu/event/hammer-presents-cool-yule-2026";
 const EARTHQUAKES_GAME_3_TITLE = "San Jose Earthquakes vs. Houston Dynamo FC – MLS Cup Playoffs Round One, Game 3";
 const EARTHQUAKES_GAME_3_TICKETS = "https://www.tixr.com/groups/sjearthquakes/events/audi-mls-cup-playoffs-rd-1-gm-3-earthquakes-vs-houston-dynamo-fc-213290";
+const EARTHQUAKES_HOME_OPENER_TICKETS = "https://www.tixr.com/groups/sjearthquakes/events/san-jose-earthquakes-vs-houston-dynamo-fc-196035";
 const EARTHQUAKES_GAME_3_CONDITIONAL_NOTE = "This match only takes place if the series goes to a third game. Check the Earthquakes' playoff schedule before going.";
 const BVA_CAFE_PROGRAM_URL = "https://www.scu.edu/cioccacenter/bronco-ventures/bronco-venture-accelerator/bva-cafe/";
 const LINKEDIN_STREAM_DESCRIPTION = "Stream-processing meetup hosted by LinkedIn, focused on Apache Kafka, Apache Flink, and Change Data Capture.";
@@ -1638,6 +1640,24 @@ const CORRECTIONS = [
         kind: "first-party-occurrence-page",
         sourceUrl: "https://levisstadium.com/event/rams-vs-49ers-week-14-2026/",
         date: "2026-12-13", time: "1:25 PM",
+      },
+    },
+  },
+  // The club's Sprint Season schedule confirms the opener and sends buyers
+  // to Tixr. The ticket page's FAQ still contains older dates.
+  // https://www.sjearthquakes.com/news/san-jose-earthquakes-announce-tickets-on-sale-tomorrow-for-2027-major-league-soccer-sprint-season
+  {
+    date: "2027-02-27",
+    matches: event => event.source === "Ticketmaster" && event.id === "tm-Z7r9jZ1AA7S46"
+      && event.venue === "PayPal Park" && event.time === "5:00 PM",
+    facts: {
+      title: "San Jose Earthquakes vs. Houston Dynamo FC",
+      url: EARTHQUAKES_HOME_OPENER_TICKETS,
+      occurrenceEvidence: {
+        kind: "first-party-occurrence-page",
+        sourceUrl: "https://www.sjearthquakes.com/news/san-jose-earthquakes-announce-tickets-on-sale-tomorrow-for-2027-major-league-soccer-sprint-season",
+        date: "2027-02-27",
+        time: "5:00 PM",
       },
     },
   },
@@ -9744,23 +9764,47 @@ const CORRECTIONS = [
       [/\s*This program is open for 2nd-7th graders only\./gi, ""],
     ],
   })),
-  // The library's shared reading-list body misspells Backman's surname and
+  // The library's shared reading list misspells Backman's surname and
   // calls Kurkov an International Booker winner. The publisher identifies
   // Fredrik Backman; the prize organizer records Kurkov as a judge/longlistee.
-  // Keep the author's name and omit the unsupported accolade on these dates.
+  // From December through April, the description calls sign-up optional and
+  // the shared booking panel says registration is required.
   // https://www.simonandschuster.com/books/My-Friends/Fredrik-Backman/9781982112837
   // https://thebookerprizes.com/the-booker-library/authors/andrey-kurkov
-  // Evidence: docs/qa/2026-10-17-0007-fact-check.md.
+  // https://paloalto.bibliocommons.com/v2/events/6759fea0da3a5e3d00ca4d1f
+  // Earlier evidence: docs/qa/2026-10-17-0007-fact-check.md.
   ...[
     ["2026-11-12", "6759fea0da3a5e3d00ca4d1a"],
     ["2026-12-10", "6759fea0da3a5e3d00ca4d1b"],
-  ].map(([date, sourceId]) => ({
-    date, url: `https://paloalto.bibliocommons.com/events/${sourceId}`,
-    copyReplacements: [
-      [/\bFredrik Bachman\b/gi, "Fredrik Backman"],
-      [/\bInternational Booker Prize winner Andrey Kurkov\b/gi, "Andrey Kurkov"],
-    ],
-  })),
+    ["2027-01-14", "6759fea0da3a5e3d00ca4d1c"],
+    ["2027-02-11", "6759fea0da3a5e3d00ca4d1d"],
+    ["2027-03-11", "6759fea0da3a5e3d00ca4d1e"],
+    ["2027-04-08", "6759fea0da3a5e3d00ca4d1f"],
+  ].map(([date, sourceId]) => {
+    const checkSignup = date >= "2026-12-10";
+    return {
+      date,
+      url: "https://paloalto.bibliocommons.com/events/" + sourceId,
+      aliasUrls: ["https://paloalto.bibliocommons.com/v2/events/" + sourceId],
+      facts: event => {
+        if (!checkSignup || !PAGETURNERS_OPTIONAL_SIGNUP.test(event.description || "")
+          || ![null, undefined, REGISTRATION_NONE, REGISTRATION_REQUIRED].includes(event.registration)) return {};
+        const note = "The library describes sign-up as optional. Its series booking panel lists registration as required. Confirm with Rinconada Library before attending.";
+        return {
+          registration: null,
+          registrationClosesBy: null,
+          attendanceStatus: "needs-confirmation",
+          attendanceNote: event.attendanceNote?.includes(note)
+            ? event.attendanceNote : [event.attendanceNote, note].filter(Boolean).join(" "),
+        };
+      },
+      copyReplacements: [
+        [/\bFredrik Bachman\b/gi, "Fredrik Backman"],
+        [/\bInternational Booker Prize winner Andrey Kurkov\b/gi, "Andrey Kurkov"],
+        ...(checkSignup ? [[PAGETURNERS_OPTIONAL_SIGNUP, ""]] : []),
+      ],
+    };
+  }),
   // Hammer's VBO card reuses an ABBA intro for the Halloween concert. Fever's
   // own program identifies Halloween music performed by a string quartet.
   // Apply before blurb resolution so the misleading cached copy cannot return.
@@ -10730,6 +10774,19 @@ const CORRECTIONS = [
       attendanceStatus: "needs-confirmation",
     },
     appendAttendanceNote: "The library's booking panel requires registration. The description recommends it to reserve a spot. Check with Seven Trees Library before dropping in.",
+  },
+  // The listing runs through Christmas, but the branch is closed both
+  // December 24 and 25. Keep the last date when letters can be dropped off.
+  // https://sjpl.bibliocommons.com/v2/events/6b1b0c92821b6e002c1188e5
+  // https://www.sjpl.org/locations/seven-trees/
+  {
+    dateFrom: "2026-12-09",
+    dateThrough: "2026-12-25",
+    matches: event => event.ongoing && event.endDate === "2026-12-25"
+      && /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/6b1b0c92821b6e002c1188e5\/?$/.test(event.url || ""),
+    facts: { endDate: "2026-12-23" },
+    copyReplacements: [[/\bSanta Clause\b/g, "Santa Claus"], [/\bSanta stationary\b/g, "Santa stationery"]],
+    appendAttendanceNote: "Drop off letters during library hours. Seven Trees Library is closed December 24 and 25.",
   },
   // The December 3 signup panel conflicts with the library's description.
   // https://sjpl.bibliocommons.com/v2/events/6a02181d43b41b3d0065b7ee
