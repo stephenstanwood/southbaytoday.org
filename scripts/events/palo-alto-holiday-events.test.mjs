@@ -42,10 +42,13 @@ test("the museum's BayLUG range publishes only open weekend dates past the first
     "2026-12-26", "2026-12-27", "2027-01-02", "2027-01-03", "2027-01-09",
   ]);
   assert.equal(new Set(rows.map((r) => r.id)).size, rows.length);
+  const costNote = "$4 per person. Museum members enter free. "
+    + "Children under 3 enter free when carried by an adult, one child per adult.";
   for (const row of rows) {
-    assert.deepEqual([row.time, row.endTime, row.attendanceNote], ["11:00 AM", "4:00 PM", "Last admission at 3:30 PM."]);
+    assert.deepEqual([row.time, row.endTime], ["11:00 AM", "4:00 PM"]);
+    assert.equal(row.attendanceNote, `Last admission at 3:30 PM. ${costNote}`);
     assert.deepEqual([row.city, row.cost, row.kidFriendly, row.ongoing, row.url], ["palo-alto", "low", true, undefined, museumUrl]);
-    assert.equal(row.costNote, "$4 per person. Museum members enter free.");
+    assert.equal(row.costNote, costNote);
     assert.ok(isEventPublishable(row) && isPublicEvent(row.title, row.source, row.description, row.venue));
   }
   assert.deepEqual((await fetchMuseum("2026-12-05T20:00:00Z")).map((r) => r.date), ["2026-12-05", ...rows.map((r) => r.date)]);

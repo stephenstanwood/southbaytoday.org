@@ -43,7 +43,15 @@ export function moahBayLugOccurrences(item, today) {
     if (/\bmuseum members\s*=\s*free admission\b/i.test(text)) {
       admission.costNote += " Museum members enter free.";
     }
+    // BayLUG and the museum confirm free admission for carried children.
+    // https://baylug.org/holiday-show/ and https://www.moah.org/baylug-lego-holidays
+    if (confirmed2026Hours && amount === 4) {
+      admission.costNote += " Children under 3 enter free when carried by an adult, one child per adult.";
+    }
   }
+  const attendanceNote = confirmed2026Hours
+    ? [`Last admission at ${advertisedEnd}.`, admission.costNote].filter(Boolean).join(" ")
+    : null;
   const hasSpaceDisplay = /\bouter space\b/i.test(text) && /\btens of thousands of LEGO\b/i.test(text);
   const occurrences = [];
   for (let date = first < today ? today : first; date <= last; date = addIsoDays(date, 1)) {
@@ -51,7 +59,7 @@ export function moahBayLugOccurrences(item, today) {
     occurrences.push({
       date, displayDate: displayDate(parseDatePT(date)), time, endTime,
       ...admission,
-      ...(confirmed2026Hours ? { attendanceNote: `Last admission at ${advertisedEnd}.` } : {}),
+      ...(attendanceNote ? { attendanceNote } : {}),
       ...(hasSpaceDisplay ? { description: "Explore outer space built from tens of thousands of LEGO bricks by the Bay Area LEGO Users Group." } : {}),
     });
   }
