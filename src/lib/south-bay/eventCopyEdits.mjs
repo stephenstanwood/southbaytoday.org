@@ -148,9 +148,12 @@ const SCCLD_ONLINE_REGISTRATION_EDIT = [
   "Space is limited. Online registration is required.",
 ];
 
-const SCCLD_NO_REGISTRATION_SPACE_EDIT = [
-  "No registration required, space available on a first-come, first-served basis.",
-  "No registration required. Space is available on a first-come, first-served basis.",
+const SCCLD_NO_REGISTRATION_SPACE_EDITS = [
+  [
+    "No registration required, space available on a first-come, first-served basis.",
+    "No registration required. Space is available on a first-come, first-served basis.",
+  ],
+  ["No registration is required but space is limited.", "No registration is required, but space is limited."],
 ];
 
 const SCCLD_CUPERTINO_ESL_MEETING_EDIT = [
@@ -3757,6 +3760,18 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Sing songs, trade rhymes, and move along with early literacy activities built for families with kids of mixed ages.",
+        "Families with children of all ages can sing songs, say rhymes, and move together while building early literacy skills.",
+      ],
+      [
+        "Learn basic English vocabulary, simple grammar, reading, and sentence writing in a free class taught by a bilingual English-Vietnamese teacher.",
+        "Practice basic English vocabulary and grammar, read simple texts, and write sentences in a free class taught by a teacher who speaks English and Vietnamese.",
+      ],
+      [
+        "Learn basic English vocabulary, simple grammar, reading, and sentence writing in a free beginner class at Alum Rock Library.",
+        "Practice basic English vocabulary and grammar, read simple texts, and write sentences in a free beginner class at Alum Rock Library.",
+      ],
+      [
         "models from 3D printed pieces",
         "models from 3D-printed pieces",
       ],
@@ -4531,7 +4546,7 @@ const EDITS = {
       ...SCCLD_OPEN_MIC_EDITS,
       ...SCCLD_BOOK_DISCUSSION_EDITS,
       SCCLD_LOS_ALTOS_STORYTIME_TICKET_EDIT,
-      SCCLD_NO_REGISTRATION_SPACE_EDIT,
+      ...SCCLD_NO_REGISTRATION_SPACE_EDITS,
       ["Registration is not required but space is limited.", "Registration is not required, but space is limited."],
       ["KinderReadiness!", "Kinder Readiness!"],
       ["different themes and hands on activities.", "different themes and hands-on activities."],
@@ -4553,6 +4568,10 @@ const EDITS = {
     ],
     description: [
       SCCLD_WHY_WE_SLEEP_TITLE_EDIT,
+      [
+        "Join us for an hour of fun building with LEGOs! Children will use their creativity and engineering skills to free-build anything they can imagine.",
+        "Children can spend an hour using their creativity and engineering skills to build whatever they imagine with LEGO bricks.",
+      ],
       [
         /^Open to all adults who love to read and discuss non-fiction(?:al)? literature\./g,
         "Open to all adults who love to read and discuss nonfiction.",
@@ -5059,7 +5078,7 @@ const EDITS = {
       ["This is not a drop off program, caregivers must stay with their children at all times.", "This is not a drop-off program; caregivers must stay with their children at all times."],
       ["Stories and Songs for 1-2-year-olds.", "Stories and songs for ages 1 to 2."],
       ["Join Uc Master Gardeners", "Join UC Master Gardeners"],
-      SCCLD_NO_REGISTRATION_SPACE_EDIT,
+      ...SCCLD_NO_REGISTRATION_SPACE_EDITS,
       [/\(e\.g\.,? (?:a )?computer, reference materials, notebook\)/g, "(e.g., a computer, reference materials, or a notebook)"],
       ["Sessions at 10 a.m.-noon on the 2nd and 4th Fridays of most months September through June.", "Sessions run from 10 a.m. to noon on the 2nd and 4th Fridays of most months, September through June."],
       ["Do you have...... a stuffed animal with the stuffing leaking out?... a shirt with a missing button?... a hole you want to patch?... a stain you want to cover up?", "Do you have a stuffed animal with the stuffing leaking out, a shirt with a missing button, a hole you want to patch, or a stain you want to cover up?"],
@@ -5332,6 +5351,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Build whatever you imagine with LEGOs in a free-build session for kids in grades K-8, with drop-in, no-registration attendance and limited space.",
+        "Kids in grades K-8 can build whatever they imagine with LEGO bricks. Drop in without registering. Space is limited.",
+      ],
       [
         "Bring K-6 homework to the library's Monday tutors, who help students work through assignments during the 4:00 PM session; walk-ins are welcome as space allows.",
         "Tutors help students in grades K-6 with homework at Monday's 4:00 PM session. Walk-ins are welcome as space allows.",
