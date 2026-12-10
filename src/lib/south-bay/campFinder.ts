@@ -49,6 +49,8 @@ export interface Program {
   address: Address | { multiple: Address[] } | null;
   /** `max` is null when the camp publishes only a minimum ("ages 12 and up"). */
   ages: { min: number; max: number | null; unit: "years" | "grades" } | null;
+  /** The camp's own words on who may attend: grades, girls or boys only, auditions, prerequisites. */
+  eligibility?: string;
   season: number;
   term: CampTerm;
   sessions: Array<{ start: string; end: string; term: CampTerm }>;

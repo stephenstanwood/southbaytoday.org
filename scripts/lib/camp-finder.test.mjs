@@ -85,6 +85,28 @@ test("a snapshot keeps facts and their sources, and the index stays slim", () =>
   assert.equal("src" in row, false);
 });
 
+test("the camp's own eligibility words reach its page, without our data notes", () => {
+  const words = "Entering grades K–5. Age 5 by the first day. Prior experience hiking at least 3 miles over a day on varied terrain and independent toileting required.";
+  const lines = [
+    record({ ages: { min: 5, max: 10, unit: "years", sourceGrade: words } }),
+    record({ id: "robot-lab-two-sunnyvale-ca", ages: { min: 14, max: 18, unit: "years", sourceGrade: "Current grades 9–12. U.S. citizens or permanent residents currently living in the U.S. Ages converted from grades." } }),
+    record({ id: "robot-lab-three-sunnyvale-ca", ages: { min: 5, max: 11, unit: "years", sourceGrade: "Grades K–5; boys in the posted 2026 sessions" } }),
+    record({ id: "robot-lab-four-sunnyvale-ca", ages: { min: 1, max: 2, unit: "grades", sourceGrade: "Rising Grades 1-2" } }),
+    record({ id: "robot-lab-five-sunnyvale-ca", ages: { min: 8, max: 12, unit: "years", sourceGrade: "Ages converted from grades." } }),
+  ];
+  const { snapshot, index, problems } = buildSnapshot(lines.map((line) => JSON.stringify(line)), { region: "r", regionName: "R" });
+  assert.deepEqual(problems, []);
+  const byId = Object.fromEntries(snapshot.programs.map((p) => [p.id, p]));
+  assert.equal(byId["robot-lab-sunnyvale-ca"].eligibility, words);
+  assert.deepEqual(byId["robot-lab-sunnyvale-ca"].ages, { min: 5, max: 10, unit: "years" });
+  assert.equal(byId["robot-lab-two-sunnyvale-ca"].eligibility, "Current grades 9–12. U.S. citizens or permanent residents currently living in the U.S.");
+  assert.equal(byId["robot-lab-three-sunnyvale-ca"].eligibility, "Grades K–5; boys in the 2026 sessions");
+  assert.equal(byId["robot-lab-four-sunnyvale-ca"].eligibility, "Rising Grades 1–2");
+  assert.equal("eligibility" in byId["robot-lab-five-sunnyvale-ca"], false);
+  // The directory list stays slim: the words live on the camp's own page.
+  assert.equal(JSON.stringify(index).includes("toileting"), false);
+});
+
 test("posted-later fields stay empty instead of guessed", () => {
   const { snapshot } = buildSnapshot(
     [JSON.stringify(record({ dates: "not yet posted", price: "not yet posted", registration: "not stated", financialAid: "not stated" }))],
