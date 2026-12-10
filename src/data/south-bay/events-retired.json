@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T19:25:01.076Z",
+  "updatedAt": "2026-12-10T20:12:24.397Z",
   "retainDays": 90,
   "count": 8789,
   "entries": [
@@ -182631,6 +182631,26 @@
       }
     },
     {
+      "slug": "2026-12-13-49ers-vs-rams",
+      "retiredAt": "2026-12-10T20:12:24.397Z",
+      "event": {
+        "id": "inbound-cca9bf5e1e4d524a",
+        "title": "49ers vs. Rams",
+        "date": "2026-12-13",
+        "time": "1:25 PM",
+        "venue": "Levi's Stadium",
+        "address": "Levi's Stadium, Santa Clara",
+        "city": "santa-clara",
+        "url": "https://levisstadium.com/",
+        "image": "https://images.unsplash.com/photo-1730657882933-688f3e843a52?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw1fHxhbWVyaWNhbiUyMGZvb3RiYWxsJTIwYmFsbHxlbnwxfHx8fDE3OTYzMTgyODB8MA&ixlib=rb-4.1.0&q=80&w=400",
+        "blurb": "Watch the 49ers host the Rams on Sunday afternoon, with gates opening at 11:25 AM for early arrivals and tailgating before kickoff.",
+        "description": "The San Francisco 49ers host the Los Angeles Rams. Gates open at 11:25 AM and parking lots open at 9:55 AM. Expect road closures, including Tasman Drive, and heavy traffic around the stadium.",
+        "kidFriendly": false,
+        "category": "sports",
+        "source": "City Newsletter"
+      }
+    },
+    {
       "slug": "2026-12-13-academy-of-classical-ballet-ca-a-winter-wonderland",
       "retiredAt": "2026-12-09T18:39:33.753Z",
       "event": {
@@ -182773,27 +182793,6 @@
         "kidFriendly": true,
         "category": "family",
         "source": "City Newsletter"
-      }
-    },
-    {
-      "slug": "2026-12-13-san-francisco-49ers-vs-los-angeles-rams",
-      "retiredAt": "2026-12-10T19:25:01.076Z",
-      "event": {
-        "id": "tm-G5vYZ_k28I7fZ",
-        "title": "San Francisco 49ers vs. Los Angeles Rams",
-        "date": "2026-12-13",
-        "time": "1:25 PM",
-        "venue": "Levi's Stadium",
-        "address": "4900 Marie P. DeBartolo Way",
-        "city": "santa-clara",
-        "url": "https://www.ticketmaster.com/san-francisco-49ers-vs-los-angeles-santa-clara-california-12-13-2026/event/1C006463D0A04500",
-        "image": "https://images.unsplash.com/photo-1719518701287-72bb9b3366ee?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw0fHxhbWVyaWNhbiUyMGZvb3RiYWxsJTIwYmFsbHxlbnwxfHx8fDE3OTYzMTgyODB8MA&ixlib=rb-4.1.0&q=80&w=400",
-        "blurb": "Watch the San Francisco 49ers take on the Los Angeles Rams at Levi's Stadium.",
-        "description": "Flex Schedule: Some games are subject to flexible scheduling, so their dates and times may change.",
-        "cost": "paid",
-        "kidFriendly": false,
-        "category": "sports",
-        "source": "Ticketmaster"
       }
     },
     {

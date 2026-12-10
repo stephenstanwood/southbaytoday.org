@@ -127,6 +127,32 @@ test("the Seahawks game keeps the stadium's exact event link and paid admission"
   assert.deepEqual(applyVerifiedEventFacts(rescheduled), rescheduled);
 });
 
+test("either source for the Rams game keeps the stadium's dated ticket guide", () => {
+  const newsletter = {
+    id: "inbound-cca9bf5e1e4d524a", source: "City Newsletter", title: "49ers vs. Rams",
+    city: "santa-clara", venue: "Levi's Stadium", date: "2026-12-13", time: "1:25 PM",
+    cost: null, url: "https://levisstadium.com/",
+  };
+  const discovery = {
+    ...newsletter, id: "tm-G5vYZ_k28I7fZ", source: "Ticketmaster", cost: "paid",
+    title: "San Francisco 49ers vs. Los Angeles Rams",
+    url: "https://www.ticketmaster.com/event/1C006463D0A04500",
+  };
+  const corrected = [newsletter, discovery].map((event) => applyVerifiedEventFacts(event));
+  assert.deepEqual(deduplicateEventSlots(corrected), [corrected[0]]);
+  for (const event of corrected) {
+    assert.equal(event.title, discovery.title);
+    assert.equal(event.cost, "paid");
+    assert.equal(event.url, "https://levisstadium.com/event/rams-vs-49ers-week-14-2026/");
+    assert.deepEqual(event.occurrenceEvidence, {
+      kind: "first-party-occurrence-page", sourceUrl: event.url, date: event.date, time: event.time,
+    });
+    assert.deepEqual(applyVerifiedEventFacts(event), event);
+  }
+  const changedKickoff = { ...newsletter, time: "5:20 PM" };
+  assert.deepEqual(applyVerifiedEventFacts(changedKickoff), changedKickoff);
+});
+
 test("Stanford's individual game links establish paid admission and their published tipoffs", () => {
   const game = {
     source: "City Newsletter", date: "2026-12-22", time: null, venue: "Maples Pavilion",

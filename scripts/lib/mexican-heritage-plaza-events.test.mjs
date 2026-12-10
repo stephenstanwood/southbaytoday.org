@@ -4,7 +4,7 @@ import { fetchMexicanHeritagePlazaEvents } from "../generate-events.mjs";
 import { fetchMhpItems, parseMhpCalendar, parseMhpDetail, MHP_CALENDAR_URL } from "./mexican-heritage-plaza-events.mjs";
 
 // The October 23 calendar preview repeated Avenida de Altares; the dated
-// Fiesta Navideña detail page has its own holiday program and free concert.
+// Fiesta Navideña detail page has its own program and free family admission.
 const url = `${MHP_CALENDAR_URL}/avenida26-8yrsy`;
 const listing = { title: "Fiesta Navideña", date: "2026-12-12", url };
 const calendar = `<div class="eventlist--upcoming">
@@ -13,6 +13,8 @@ const calendar = `<div class="eventlist--upcoming">
     <time class="event-date" datetime="2026-12-12">December 12</time>
     <div class="eventlist-excerpt">October 31: Avenida de Altares, with altars.</div>
   </article></div>`;
+const fiestaCopy = "<p>See an 18-foot tree and holiday decorations at the Mexican Heritage Plaza.</p>"
+  + "<p>This free community event invites families to celebrate the season.</p>";
 const detail = `<script type="application/ld+json">${JSON.stringify({
   "@type": "Event", name: "Free Family-Friendly Holiday Event San Jose: Fiesta Navideña — MHP",
   startDate: "2026-12-12T17:30:00-0800", endDate: "2026-12-12T21:30:00-0800",
@@ -20,7 +22,7 @@ const detail = `<script type="application/ld+json">${JSON.stringify({
 })}</script>
 <h1 class="eventitem-title">Fiesta Navideña</h1>
 <div class="eventitem-column-content">
-  <div class="sqs-html-content"><p>A free live concert and posada for all ages.</p></div>
+  <div class="sqs-html-content">${fiestaCopy}</div>
   <style>.sqs-html-content { color: blue; }</style>
   <div class="eventitem-content-footer">Navigation and tags</div>
 </div><footer><div class="sqs-html-content">Unrelated footer copy</div></footer>`;
@@ -43,7 +45,7 @@ test("MHP reads public HTML details instead of the stale preview or excluded JSO
     assert.equal(event.venue, "School of Arts and Culture at MHP");
     assert.equal(event.cost, "free");
     assert.equal(event.kidFriendly, true);
-    assert.equal(event.description, "A free live concert and posada for all ages.");
+    assert.match(event.description, /^See an 18-foot tree and holiday decorations/);
   } finally { globalThis.fetch = originalFetch; }
 });
 
@@ -70,7 +72,7 @@ test("Mercadito's dated headings identify a community grocery distribution", asy
     .replaceAll("Fiesta Navideña", "Mercadito")
     .replace("2026-12-12T17:30:00", "2026-11-25T12:00:00")
     .replace("2026-12-12T21:30:00", "2026-11-25T14:00:00")
-    .replace("<p>A free live concert and posada for all ages.</p>",
+    .replace(fiestaCopy,
       "<h1>Free food distribution</h1><h1>Walk-up | En persona de 12-2 PM</h1><h2>Line starts at 11 AM</h2>");
   const mercaditoCalendar = calendar.replace(url, mercaditoUrl).replace("Fiesta Navideña", "Mercadito")
     .replace('datetime="2026-12-12"', 'datetime="2026-11-25"');

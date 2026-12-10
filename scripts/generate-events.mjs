@@ -9406,6 +9406,7 @@ const SQUARESPACE_FAMILY_INVITATIONS = [
   /\bfamil(?:y|ies)[-\s]+(?:friendly|fun|activities)\b/i,
   /\b(?:whole|entire)\s+family\b/i,
   /\b(?:kids?|children|families)\s+(?:are\s+)?(?:welcome|invited|admitted|enter\b|under\s+\d+)\b/i,
+  /\bthis\s+(?:free\s+)?(?:community\s+)?event\s+invites\s+families\b/i,
   /\b(?:for|bring\s+your|designed\s+for)\s+(?:kids?|children|families|toddlers?|preschoolers?|teens?|tweens?|youth)\b/i,
   /\b(?:for|open\s+to)\s+all\s+ages\b|\ball\s+ages\s+welcome\b/i,
   /\bsupport\s+your\s+family\b/i,
@@ -9429,7 +9430,7 @@ function squarespaceCost(title, copy, source) {
   // A complimentary perk or a children's discount does not waive admission.
   if (/\b(?:admission(?:\s+fee)?|tickets?|entry(?:\s+fee)?|registration(?:\s+fee)?)\s*(?:(?:is|are|costs?|from|at|starts? at)\s*)?[:–-]?\s*\$\s*[1-9]\d*/i.test(text)) return "paid";
   if (/^free\b/i.test(title.trim())
-    || /\bfree\s+(?:admission|event|(?:live\s+)?concert|workshop|family\s+fun|community\s+crafting|food\s+distribution|with\s+(?:RSVP|registration))\b/i.test(text)
+    || /\bfree\s+(?:admission|(?:community\s+)?event|(?:live\s+)?concert|workshop|family\s+fun|community\s+crafting|food\s+distribution|with\s+(?:RSVP|registration))\b/i.test(text)
     || /\badmission\s+is\s+free\b/i.test(text)) return "free";
   // Kepler's offers help paying for tickets on the dated event page.
   // https://www.keplers.org/upcoming-events-internal/duran-borsook

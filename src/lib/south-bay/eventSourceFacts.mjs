@@ -1618,6 +1618,29 @@ const CORRECTIONS = [
       },
     },
   },
+  // The stadium publishes the kickoff and its official ticket link.
+  // https://levisstadium.com/event/rams-vs-49ers-week-14-2026/
+  {
+    date: "2026-12-13",
+    matches: event => event.city === "santa-clara" && event.venue === "Levi's Stadium"
+      && event.time === "1:25 PM" && /^(?:San Francisco )?49ers vs\. (?:Los Angeles )?Rams$/i.test(event.title || "")
+      && ((event.source === "City Newsletter"
+        && /^https:\/\/levisstadium\.com\/(?:event\/rams-vs-49ers-week-14-2026\/)?$/.test(event.url || ""))
+        || (event.source === "Ticketmaster" && event.id === "tm-G5vYZ_k28I7fZ")),
+    facts: {
+      title: "San Francisco 49ers vs. Los Angeles Rams",
+      url: "https://levisstadium.com/event/rams-vs-49ers-week-14-2026/",
+      address: "4900 Marie P. DeBartolo Way, Santa Clara, CA 95054",
+      cost: "paid",
+      description: "The San Francisco 49ers host the Los Angeles Rams at Levi's Stadium. The stadium's event page links to tickets.",
+      blurb: "Watch the 49ers host the Rams at Levi's Stadium.",
+      occurrenceEvidence: {
+        kind: "first-party-occurrence-page",
+        sourceUrl: "https://levisstadium.com/event/rams-vs-49ers-week-14-2026/",
+        date: "2026-12-13", time: "1:25 PM",
+      },
+    },
+  },
   // Stanford's official single-game listings confirm paid entry and Maples
   // Pavilion's address. The newsletter clock caveat predates those listings.
   // https://tickets.gostanford.com/p/mens-basketball
