@@ -2573,6 +2573,53 @@ test("the Tinkercad preview reflects the library's later pickup instructions", (
   assert.deepEqual(polishReviewedEventCopy(otherPublisher), otherPublisher);
 });
 
+test("Palo Alto book discussion blurbs keep Anna Johnston's name in possessive form", () => {
+  const event = {
+    source: "Palo Alto City Library",
+    title: "Pageturners: The Borrowed Life of Frederick Fife by Anna Johnston",
+    blurb: "Join a library book group to discuss Anna Johnson's The Borrowed Life of Frederick Fife with other readers.",
+  };
+  const reviewed = { ...event, blurb: event.blurb.replace("Anna Johnson", "Anna Johnston") };
+  assert.deepEqual(polishReviewedEventCopy(event), reviewed);
+  assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
+  const otherBook = { ...event, blurb: "Read Anna Johnson's latest book." };
+  assert.deepEqual(polishReviewedEventCopy(otherBook), otherBook);
+});
+
+test("the Woodland book club blurb mentions the waitlist only when the listing is full", () => {
+  const event = {
+    source: "Santa Clara County Library",
+    title: "Woodland Adult Book Discussion",
+    registration: "full",
+    description: "This monthly book club discusses contemporary fiction and nonfiction. Note: We are full at this time, but you can email to be on a waiting list.",
+    blurb: "Join the monthly book club discussion of a contemporary fiction or non-fiction title at Woodland Library.",
+  };
+  const reviewed = {
+    ...event,
+    blurb: "Woodland Library's monthly book club for contemporary fiction and nonfiction is full. Email the library to join the waitlist.",
+  };
+  assert.deepEqual(polishReviewedEventCopy(event), reviewed);
+  assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
+  const open = { ...event, registration: "required" };
+  assert.deepEqual(polishReviewedEventCopy(open), open);
+  const noWaitlist = { ...event, description: "This monthly book club is full." };
+  assert.deepEqual(polishReviewedEventCopy(noWaitlist), noWaitlist);
+});
+
+test("the Music & Movement blurb names the activities for children and caregivers", () => {
+  const event = {
+    source: "San Jose Public Library",
+    title: "Music & Movement",
+    blurb: "Sing songs and rhymes, and enjoy fingerplays with the whole family at Music & Movement, an early literacy program for all ages.",
+  };
+  const reviewed = {
+    ...event,
+    blurb: "Enjoy songs, rhymes, fingerplays, and movement at an early literacy program for children of all ages and their caregivers.",
+  };
+  assert.deepEqual(polishReviewedEventCopy(event), reviewed);
+  assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
+});
+
 test("cached chess blurbs keep the organizer's independent-play requirement", () => {
   const chess = {
     source: "Santa Clara County Library",

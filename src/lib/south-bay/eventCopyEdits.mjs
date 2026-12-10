@@ -4234,6 +4234,10 @@ const EDITS = {
       ["in the Group Study Room, in a weekly club for adult learners.", "in the Group Study Room at this weekly club for adult learners."],
       ["help brushing up your computer skills", "help brushing up on your computer skills"],
       ["Sing songs, rhymes, and fingerplays with the", "Sing songs and rhymes, and enjoy fingerplays with the"],
+      [
+        "Sing songs and rhymes, and enjoy fingerplays with the whole family at Music & Movement, an early literacy program for all ages.",
+        "Enjoy songs, rhymes, fingerplays, and movement at an early literacy program for children of all ages and their caregivers.",
+      ],
       ["club at Almaden Library, no registration required.", "club at Almaden Library. No registration required."],
       ["Get one-on-one help with your technology questions from the library at Almaden Library.", "Seniors can bring their technology questions to Almaden Library for one-on-one help."],
       ["Make your own foldable sunflower fan at Pearl Avenue Library, with all supplies provided, free, and no registration required.", "Make a foldable sunflower fan at Pearl Avenue Library. Supplies are provided, and the program is free with no registration required."],
@@ -5980,6 +5984,7 @@ const EDITS = {
     ],
     blurb: [
       PALO_ALTO_FREDERICK_FIFE_AUTHOR_EDIT,
+      [/\bAnna Johnson(?=['’]s The Borrowed Life of Frederick Fife\b)/g, "Anna Johnston"],
       PALO_ALTO_DRIVE_YOUR_PLOW_EDIT,
       [
         "Join the Graphic Novel Book Club at Mitchell Park Library to discuss the group's latest pick, Thursday evenings.",
@@ -8111,6 +8116,12 @@ export function polishReviewedEventCopy(event) {
       && next.description.includes("will be printed out for pickup later.")
       && next.blurb === "Design a project in Tinkercad and watch it print on the library's 3D printer.") {
     next.blurb = "Design a project in Tinkercad and pick up your 3D print later.";
+  }
+  if (next.source === "Santa Clara County Library" && next.title === "Woodland Adult Book Discussion"
+      && next.registration === "full" && typeof next.description === "string"
+      && next.description.includes("We are full at this time, but you can email to be on a waiting list.")
+      && next.blurb === "Join the monthly book club discussion of a contemporary fiction or non-fiction title at Woodland Library.") {
+    next.blurb = "Woodland Library's monthly book club for contemporary fiction and nonfiction is full. Email the library to join the waitlist.";
   }
   // The club is a drop-in for children who already know how to play.
   // https://sccl.bibliocommons.com/events/69fa6349caf93436005a035e
