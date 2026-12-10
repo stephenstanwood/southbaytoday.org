@@ -82,23 +82,29 @@ test("Cupertino's December 17 neighborhood meeting is categorized as community",
 });
 
 test("SJSU calendar corrections retain verified January venue and admission details", () => {
-  const nevada = {
-    source: "SJSU Events",
-    city: "san-jose",
-    date: "2027-01-23",
-    url: "https://events.sjsu.edu/event/mens-basketball-san-jose-state-vs-nevada-7249",
-    time: "2:00 PM",
-    venue: null,
-    address: "",
-    cost: null,
-  };
-  const game = applyVerifiedEventFacts(nevada);
-  assert.equal(game.venue, "Provident Credit Union Event Center");
-  assert.equal(game.address, "290 S. 7th St., San Jose, CA 95112");
-  assert.equal(game.cost, "paid");
-  assert.equal(game.time, nevada.time);
-  const moved = { ...nevada, venue: "Different Arena", address: "1 Example Way" };
-  assert.equal(applyVerifiedEventFacts(moved).venue, moved.venue);
+  for (const [date, slug, time] of [
+    ["2027-01-23", "mens-basketball-san-jose-state-vs-nevada-7249", "2:00 PM"],
+    ["2027-01-27", "womens-basketball-san-jose-state-vs-wyoming-5420", "7:00 PM"],
+  ]) {
+    const listing = {
+      source: "SJSU Events",
+      city: "san-jose",
+      date,
+      url: `https://events.sjsu.edu/event/${slug}`,
+      time,
+      venue: null,
+      address: "",
+      cost: null,
+    };
+    const game = applyVerifiedEventFacts(listing);
+    assert.equal(game.venue, "Provident Credit Union Event Center");
+    assert.equal(game.address, "290 S. 7th St., San Jose, CA 95112");
+    assert.equal(game.cost, "paid");
+    assert.equal(game.time, time);
+    const moved = { ...listing, venue: "Different Arena", address: "1 Example Way" };
+    assert.equal(applyVerifiedEventFacts(moved).venue, moved.venue);
+    assert.deepEqual(applyVerifiedEventFacts(game), game);
+  }
 
   const takacs = {
     source: "SJSU Events",

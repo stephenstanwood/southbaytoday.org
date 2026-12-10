@@ -1,6 +1,6 @@
 {
   "generatedAt": "2026-12-10T11:10:26.821Z",
-  "eventCount": 1613,
+  "eventCount": 1614,
   "sources": [
     "Stanford Events",
     "SJSU Events",
@@ -34227,11 +34227,11 @@
       "displayDate": "Wed, Jan 27",
       "time": "7:00 PM",
       "endTime": "9:00 PM",
-      "venue": null,
-      "address": "",
+      "venue": "Provident Credit Union Event Center",
+      "address": "290 S. 7th St., San Jose, CA 95112",
       "city": "san-jose",
       "category": "sports",
-      "cost": null,
+      "cost": "paid",
       "description": "",
       "url": "https://events.sjsu.edu/event/womens-basketball-san-jose-state-vs-wyoming-5420",
       "source": "SJSU Events",
@@ -42842,6 +42842,35 @@
       "blurb": "Browse Branner Library's book and map exhibit on water history in the American West.",
       "image": "https://localist-images.azureedge.net/photos/53993508503863/huge/3e08e99def3fbd1aff649846c087c260c42e9ce0.jpg",
       "firstSeenAt": "2026-09-19T02:20:13.812Z"
+    },
+    {
+      "id": "inbound-7f6195a49aa38796",
+      "title": "Snowfall on the Circle",
+      "date": "2026-12-10",
+      "city": "san-jose",
+      "category": "community",
+      "cost": null,
+      "description": "A light show with holiday music and snow flurries runs every 30 minutes, starting at 6 PM nightly through January 3.",
+      "url": "https://sjdowntown.com/event-details/?slug=snowfall-on-the-circle",
+      "source": "City Newsletter",
+      "kidFriendly": false,
+      "ongoing": true,
+      "startDate": "2026-11-27",
+      "endDate": "2027-01-03",
+      "time": "6:00 PM",
+      "endTime": null,
+      "venue": "Circle of Palms Plaza",
+      "address": "127 S Market St, San Jose, CA 95113",
+      "displayDate": "Thu, Dec 10",
+      "occurrenceEvidence": {
+        "kind": "first-party-calendar",
+        "sourceUrl": "https://www.sanjose.org/events/snowfall-circle",
+        "date": "2026-12-10",
+        "time": "6:00 PM"
+      },
+      "audienceAge": "all",
+      "blurb": "See snow flurries and a holiday light show at the Circle of Palms.",
+      "firstSeenAt": "2026-12-09T06:16:13.601Z"
     }
   ]
 }

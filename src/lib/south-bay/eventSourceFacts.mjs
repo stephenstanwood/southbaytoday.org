@@ -3645,6 +3645,8 @@ const CORRECTIONS = [
     ["2027-01-20", "womens-basketball-san-jose-state-vs-new-mexico-713"],
     // https://sjsuspartans.com/boxscore/8951
     ["2027-01-23", "mens-basketball-san-jose-state-vs-nevada-7249"],
+    // https://sjsuspartans.com/boxscore/9093
+    ["2027-01-27", "womens-basketball-san-jose-state-vs-wyoming-5420"],
   ].map(([date, slug]) => ({
     date,
     matches: event => event.source === "SJSU Events" && event.city === "san-jose" && !event.virtual

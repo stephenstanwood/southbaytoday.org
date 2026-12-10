@@ -386,9 +386,32 @@ test("verified December events fill calendar omissions while current records and
   const liveHeritage = { ...heritage, id: "new-source-id", time: "3:00 PM" };
   assert.deepEqual(idList(missingVerifiedDecemberEvents([liveHeritage], "2026-12-06")), idList([show, cantor, polar, swap]));
   assert.deepEqual(idList(missingVerifiedDecemberEvents([swap], "2026-12-07")), idList([show, cantor, heritage]));
-  assert.deepEqual(idList(missingVerifiedDecemberEvents([], "2026-12-13")), idList([show, heritage]));
-  assert.deepEqual(missingVerifiedDecemberEvents([], "2026-12-20"), [show]);
-  assert.deepEqual(missingVerifiedDecemberEvents([], "2026-12-21"), []);
+  const snowfallId = "inbound-7f6195a49aa38796";
+  const [snowfall] = missingVerifiedDecemberEvents([], "2026-12-21");
+  assert.equal(snowfall?.id, snowfallId);
+  assert.deepEqual(idList(missingVerifiedDecemberEvents([], "2026-12-13")), idList([show, heritage, snowfall]));
+  assert.deepEqual(idList(missingVerifiedDecemberEvents([], "2026-12-20")), idList([show, snowfall]));
+});
+
+test("Snowfall stays listed after the December 9 newsletter row leaves the snapshot", () => {
+  const id = "inbound-7f6195a49aa38796";
+  const firstRestored = missingVerifiedDecemberEvents([], "2026-12-10").find(event => event.id === id);
+  assert.equal(firstRestored?.date, "2026-12-10");
+  assert.equal(firstRestored.displayDate, "Thu, Dec 10");
+  assert.equal(firstRestored.ongoing, true);
+  assert.equal(firstRestored.venue, "Circle of Palms Plaza");
+  assert.equal(firstRestored.time, "6:00 PM");
+  assert.deepEqual(firstRestored.occurrenceEvidence, {
+    kind: "first-party-calendar",
+    sourceUrl: "https://www.sanjose.org/events/snowfall-circle",
+    date: "2026-12-10",
+    time: "6:00 PM",
+  });
+  assert(!missingVerifiedDecemberEvents([firstRestored], "2026-12-10").some(event => event.id === id));
+  const currentOrganizerListing = { url: firstRestored.occurrenceEvidence.sourceUrl };
+  assert(!missingVerifiedDecemberEvents([currentOrganizerListing], "2026-12-10").some(event => event.id === id));
+  assert.equal(missingVerifiedDecemberEvents([], "2027-01-03").find(event => event.id === id)?.date, "2027-01-03");
+  assert(!missingVerifiedDecemberEvents([], "2027-01-04").some(event => event.id === id));
 });
 
 test("History San Jose date paragraphs preserve ranges and reject impossible dates", () => {

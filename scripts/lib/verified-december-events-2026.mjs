@@ -1,3 +1,23 @@
+import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFacts.mjs";
+import { displayDate, parseDatePT } from "./dates.mjs";
+
+// The newsletter snapshot dropped the December 9 occurrence after that date.
+// Visit San Jose confirms the show runs nightly through January 3.
+const snowfallOnTheCircle = applyVerifiedEventFacts({
+  id: "inbound-7f6195a49aa38796",
+  title: "Snowfall on the Circle",
+  date: "2026-12-09",
+  city: "san-jose",
+  category: "community",
+  cost: null,
+  description: "A light show with holiday music and snow flurries runs every 30 minutes, starting at 6 PM nightly through January 3.",
+  blurb: "See snow flurries and a holiday light show at the Circle of Palms.",
+  url: "https://sjdowntown.com/event-details/?slug=snowfall-on-the-circle",
+  source: "City Newsletter",
+  kidFriendly: false,
+});
+const snowfallScheduleUrl = "https://www.sanjose.org/events/snowfall-circle";
+
 // The Tech's December 6 calendar card and dated daily schedule confirm the
 // 11 AM public opening after its members-only hour. A newer calendar response
 // exposed only the following weekend's cards.
@@ -143,7 +163,7 @@ export function isVerifiedDecemberOccurrence(event) {
 }
 
 export function missingVerifiedDecemberEvents(events, today) {
-  return verifiedOccurrences
+  const missing = verifiedOccurrences
     .filter(verified => verified.date >= today && today <= (verified.fallbackThrough ?? verified.date))
     .filter(verified => !events.some(event => (
       event.id === verified.id || (
@@ -152,4 +172,17 @@ export function missingVerifiedDecemberEvents(events, today) {
       )
     )))
     .map(({ distinctShowtime, fallbackThrough, ...event }) => ({ ...event, occurrenceEvidence: { ...event.occurrenceEvidence } }));
+
+  if (today > snowfallOnTheCircle.date && today <= snowfallOnTheCircle.endDate
+      && !events.some(event => event.id === snowfallOnTheCircle.id
+        || event.url === snowfallOnTheCircle.url || event.url === snowfallScheduleUrl)) {
+    const { time } = snowfallOnTheCircle;
+    missing.push({
+      ...snowfallOnTheCircle,
+      date: today,
+      displayDate: displayDate(parseDatePT(today)),
+      occurrenceEvidence: { kind: "first-party-calendar", sourceUrl: snowfallScheduleUrl, date: today, time },
+    });
+  }
+  return missing;
 }
