@@ -10086,6 +10086,17 @@ const CORRECTIONS = [
     date, url: `https://sccl.bibliocommons.com/events/${sourceId}`,
     copyReplacements: [[/\bThe Milpitas Library Book Discussion Group meets on the 4th Wednesday morning and 4th Thursday evening of each month with the exception of November and December, when we will reschedule to accommodate holiday schedules\.\s*/gi, ""]],
   })),
+  // The January 11 calendar slot ends at 1 PM. The description says 2 PM.
+  // https://sccl.bibliocommons.com/events/6b11f54aad4af600f899ba74
+  {
+    date: "2027-01-11",
+    url: "https://sccl.bibliocommons.com/events/6b11f54aad4af600f899ba74",
+    aliasUrls: ["https://sccl.bibliocommons.com/v2/events/6b11f54aad4af600f899ba74"],
+    copyReplacements: [
+      [/Come join us from 10 am to 2 pm in the conference room; there are always extra seats!/gi, "Stop by the conference room. Extra seats are always available."],
+      [/\bStop by the conference room from 10 am to 2 pm\./gi, "Stop by the conference room."],
+    ],
+  },
   // The October Cafecito occurrence is on the third Thursday, and its
   // Location is Technology Lab. The bilingual body repeats a second-Thursday
   // cadence and conference-room directions; omit those conflicting clauses.

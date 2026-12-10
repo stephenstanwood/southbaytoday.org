@@ -8828,6 +8828,24 @@ test("October Milpitas book discussions retain dated sessions without contradict
   }
 });
 
+test("the January Milpitas stitch-in keeps its calendar hours and drops the conflicting end time in prose", () => {
+  const event = {
+    date: "2027-01-11", time: "10:00 AM", endTime: "1:00 PM",
+    url: "https://sccl.bibliocommons.com/events/6b11f54aad4af600f899ba74",
+    title: "The South Bay Needlepointers (SBN) Stitch-In", venue: "Milpitas Library",
+  };
+  for (const description of [
+    "Come join us from 10 am to 2 pm in the conference room; there are always extra seats!",
+    "Stop by the conference room from 10 AM to 2 PM. Extra seats are always available.",
+  ]) {
+    const published = applyVerifiedEventFacts({ ...event, description });
+    assert.deepEqual(published, { ...event, description: "Stop by the conference room. Extra seats are always available." });
+    assert.deepEqual(applyVerifiedEventFacts(published), published);
+    const anotherDate = { ...event, date: "2027-01-25", description };
+    assert.deepEqual(applyVerifiedEventFacts(anotherDate), anotherDate);
+  }
+});
+
 test("October Cafecito omits conflicting English and Spanish cadence and room directions", async () => {
   for (const spanishClock of ["a.m.", "a. m."]) {
     const raw = {

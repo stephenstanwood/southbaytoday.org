@@ -44,7 +44,8 @@ test("the museum's BayLUG range publishes only open weekend dates past the first
   assert.equal(new Set(rows.map((r) => r.id)).size, rows.length);
   for (const row of rows) {
     assert.deepEqual([row.time, row.endTime, row.attendanceNote], ["11:00 AM", "4:00 PM", "Last admission at 3:30 PM."]);
-    assert.deepEqual([row.city, row.cost, row.kidFriendly, row.ongoing, row.url], ["palo-alto", "paid", true, undefined, museumUrl]);
+    assert.deepEqual([row.city, row.cost, row.kidFriendly, row.ongoing, row.url], ["palo-alto", "low", true, undefined, museumUrl]);
+    assert.equal(row.costNote, "$4 per person. Museum members enter free.");
     assert.ok(isEventPublishable(row) && isPublicEvent(row.title, row.source, row.description, row.venue));
   }
   assert.deepEqual((await fetchMuseum("2026-12-05T20:00:00Z")).map((r) => r.date), ["2026-12-05", ...rows.map((r) => r.date)]);
@@ -54,6 +55,13 @@ test("the museum's BayLUG range publishes only open weekend dates past the first
 test("a BayLUG hours change or closure does not silently publish the original weekend schedule", async () => {
   await assert.rejects(fetchMuseum("2026-12-06T19:28:44Z", museumBody.replace("3:30pm", "2:30pm")), /unrecognized BayLUG/i);
   await assert.rejects(fetchMuseum("2026-12-06T19:28:44Z", museumBody + "<p>Closed December 26.</p>"), /unrecognized BayLUG/i);
+});
+
+test("BayLUG prices use the museum's published amount and member terms", async () => {
+  const body = museumBody.replace("$4/person", "$18/person").replace("<br>Museum members = free admission", "");
+  const [row] = await fetchMuseum("2026-12-06T19:28:44Z", body);
+  assert.equal(row.cost, "paid");
+  assert.equal(row.costNote, "$18 per person.");
 });
 
 const crecheVisit = `<main>

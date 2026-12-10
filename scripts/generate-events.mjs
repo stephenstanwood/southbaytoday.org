@@ -9495,7 +9495,7 @@ async function fetchSquarespaceEvents(pageUrl, source, defaultCity, defaultVenue
           : (pageUrl === MHP_CALENDAR_URL ? item.category : undefined) ?? inferCategory(item.title, desc, "", venue);
         const cost = squarespaceCost(item.title, eventText, source);
         const kidFriendly = weekendVisits !== null || squarespaceKidFriendly(item.title, eventText);
-        return slots.map(({ description, ...slot }) => ({
+        return slots.map(({ description, cost: slotCost = cost, ...slot }) => ({
           id: h(idPrefix, fullUrl, weekendVisits ? slot.date : isoDate(start)),
           title: item.title.trim(),
           ...slot,
@@ -9504,7 +9504,7 @@ async function fetchSquarespaceEvents(pageUrl, source, defaultCity, defaultVenue
           city,
           ...(locality ? { locality } : {}),
           category,
-          cost,
+          cost: slotCost,
           description: description ?? desc,
           url: fullUrl,
           source,

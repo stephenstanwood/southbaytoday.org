@@ -34,12 +34,23 @@ export function moahBayLugOccurrences(item, today) {
   const confirmed2026Hours = first === "2026-12-05" && last === "2027-01-09"
     && time === "11:00 AM" && advertisedEnd === "3:30 PM";
   const endTime = confirmed2026Hours ? "4:00 PM" : advertisedEnd;
+  const ticketPrice = /\btickets?\s+\$(\d+(?:\.\d{1,2})?)\s*\/\s*person\b/i.exec(text)?.[1];
+  const admission = {};
+  if (ticketPrice !== undefined) {
+    const amount = Number(ticketPrice);
+    admission.cost = amount === 0 ? "free" : amount < 15 ? "low" : "paid";
+    admission.costNote = `$${ticketPrice} per person.`;
+    if (/\bmuseum members\s*=\s*free admission\b/i.test(text)) {
+      admission.costNote += " Museum members enter free.";
+    }
+  }
   const hasSpaceDisplay = /\bouter space\b/i.test(text) && /\btens of thousands of LEGO\b/i.test(text);
   const occurrences = [];
   for (let date = first < today ? today : first; date <= last; date = addIsoDays(date, 1)) {
     if (![0, 6].includes(isoDateParts(date).weekday)) continue;
     occurrences.push({
       date, displayDate: displayDate(parseDatePT(date)), time, endTime,
+      ...admission,
       ...(confirmed2026Hours ? { attendanceNote: `Last admission at ${advertisedEnd}.` } : {}),
       ...(hasSpaceDisplay ? { description: "Explore outer space built from tens of thousands of LEGO bricks by the Bay Area LEGO Users Group." } : {}),
     });
