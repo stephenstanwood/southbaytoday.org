@@ -1,0 +1,113 @@
+{
+  "baseRevision": "5b112746676e8bc7bf886156ec8cc391348e531d",
+  "cases": [
+    {
+      "source": "Gamble Garden",
+      "field": "description",
+      "events": [
+        {
+          "id": "gamblegarden-4be38a8c9eff8e5a",
+          "title": "Holiday Luncheon (Wednesday)",
+          "venue": "Gamble Garden",
+          "url": "https://www.gamblegarden.org/event/holiday-luncheon-wednesday/",
+          "date": "2026-12-09",
+          "time": "12:00 PM",
+          "endTime": "2:00 PM",
+          "registration": "closed",
+          "costNote": "$75 general admission. $60 for Gamble Garden members.",
+          "attendanceNote": "$75 general admission. $60 for Gamble Garden members. Online ticket sales ended December 7 at 9 AM Pacific."
+        },
+        {
+          "id": "gamblegarden-37140158076e4fbe",
+          "title": "Holiday Luncheon (Thursday)",
+          "venue": "Gamble Garden",
+          "url": "https://www.gamblegarden.org/event/holiday-luncheon-thursday/",
+          "date": "2026-12-10",
+          "time": "12:00 PM",
+          "endTime": "2:00 PM",
+          "registration": "closed",
+          "costNote": "$75 general admission. $60 for Gamble Garden members.",
+          "attendanceNote": "$75 general admission. $60 for Gamble Garden members. Online ticket sales ended December 7 at 9 AM Pacific."
+        },
+        {
+          "id": "gamblegarden-35d88636b2fee46c",
+          "title": "Holiday Luncheon (Friday)",
+          "venue": "Gamble Garden",
+          "url": "https://www.gamblegarden.org/event/holiday-luncheon-friday/",
+          "date": "2026-12-11",
+          "time": "12:00 PM",
+          "endTime": "2:00 PM",
+          "registration": "full",
+          "costNote": "$75 general admission. $60 for Gamble Garden members.",
+          "attendanceNote": "$75 general admission. $60 for Gamble Garden members. The ticket seller offers a waitlist."
+        },
+        {
+          "id": "gamblegarden-9cfbf216f7b04ece",
+          "title": "Holiday Luncheon (Saturday)",
+          "venue": "Gamble Garden",
+          "url": "https://www.gamblegarden.org/event/holiday-luncheon-saturday/",
+          "date": "2026-12-12",
+          "time": "12:00 PM",
+          "endTime": "2:00 PM",
+          "registration": "closed",
+          "costNote": "$75 general admission. $60 for Gamble Garden members.",
+          "attendanceNote": "$75 general admission. $60 for Gamble Garden members. Online ticket sales ended December 7 at 9 AM Pacific."
+        }
+      ],
+      "refreshed": "Among Gamble Garden's most beloved traditions, our Holiday Luncheons are the perfect setting to celebrate the holidays.",
+      "reviewed": "Holiday luncheons are a favorite tradition at Gamble Garden."
+    },
+    {
+      "source": "Gamble Garden",
+      "field": "description",
+      "events": [
+        {
+          "id": "gamblegarden-b7c354e79114ba43",
+          "title": "Wreath-Making Workshop (Thursday)",
+          "venue": "Gamble Garden",
+          "url": "https://www.gamblegarden.org/event/wreath-making-workshop-thursday/",
+          "date": "2026-12-10",
+          "time": "6:00 PM",
+          "endTime": "8:00 PM",
+          "registration": "closed",
+          "costNote": "$185 general admission. $148 for Gamble Garden members.",
+          "attendanceNote": "$185 general admission. $148 for Gamble Garden members. For adults and teens. Bring floral clippers."
+        },
+        {
+          "id": "gamblegarden-5d2a3d2f336507e1",
+          "title": "Wreath-Making Workshop (Saturday)",
+          "venue": "Gamble Garden",
+          "url": "https://www.gamblegarden.org/event/wreath-making-workshop-saturday/",
+          "date": "2026-12-12",
+          "time": "1:00 PM",
+          "endTime": "3:00 PM",
+          "registration": "closed",
+          "costNote": "$185 general admission. $148 for Gamble Garden members.",
+          "attendanceNote": "$185 general admission. $148 for Gamble Garden members. For adults and teens. Bring floral clippers."
+        }
+      ],
+      "refreshed": "Ring in the Holiday Season with a Wreath-Making Workshop at Gamble Garden!",
+      "reviewed": "Ring in the holiday season with a wreath-making workshop at Gamble Garden."
+    },
+    {
+      "source": "Gamble Garden",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "gamblegarden-c25ddc08682ef562",
+          "title": "Guided Tour",
+          "venue": "Gamble Garden, Main House Front Steps",
+          "url": "https://www.gamblegarden.org/event/decembertour/",
+          "date": "2026-12-15",
+          "time": "1:30 PM",
+          "endTime": "3:00 PM",
+          "registration": "required",
+          "costNote": "$15 for nonmember adults and $5 for nonmembers under 18. Free for Gamble Garden members.",
+          "attendanceNote": "$15 for nonmember adults and $5 for nonmembers under 18. Free for Gamble Garden members. Ages 10 and up."
+        }
+      ],
+      "refreshed": "Walk the historic house and gardens with a guide sharing the life of Elizabeth Gamble.",
+      "reviewed": "Tour the historic house and gardens and learn about Elizabeth Gamble's life from your guide."
+    }
+  ]
+}

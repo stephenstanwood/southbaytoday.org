@@ -4350,8 +4350,11 @@ const EDITS = {
   "Gamble Garden": {
     description: [
       ["One of Gamble Garden's most beloved traditions, our Holiday Luncheons are", "Among Gamble Garden's most beloved traditions, our Holiday Luncheons are"],
+      ["Among Gamble Garden's most beloved traditions, our Holiday Luncheons are the perfect setting to celebrate the holidays.", "Holiday luncheons are a favorite tradition at Gamble Garden."],
+      ["Ring in the Holiday Season with a Wreath-Making Workshop at Gamble Garden!", "Ring in the holiday season with a wreath-making workshop at Gamble Garden."],
     ],
     blurb: [
+      ["Walk the historic house and gardens with a guide sharing the life of Elizabeth Gamble.", "Tour the historic house and gardens and learn about Elizabeth Gamble's life from your guide."],
       ["Taste a Wednesday midday holiday luncheon among Gamble Garden's grounds in Palo Alto.", "Enjoy a Wednesday midday holiday luncheon on Gamble Garden's grounds in Palo Alto."],
       ["a Saturday midday holiday luncheon among the garden grounds.", "a Saturday midday holiday luncheon on the garden grounds."],
       [
