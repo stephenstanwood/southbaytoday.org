@@ -1000,6 +1000,7 @@ const EDITS = {
       ["Join us for a welcoming and respectful environment for adult learners to practice and gain confidence speaking English.", "Adult learners can practice speaking English and build confidence in a welcoming, respectful group."],
       ["Students will practice writing in real-world applications for home, school, and work.", "Students will practice writing for everyday situations at home, school, and work."],
       [/#digitalskillbuildingpathways #dsb Digital Skills:? Free\./g, "Free."],
+      [/([.!?]) (?:#digitalskillbuildingpathways )?#dsb Digital Skills\.?$/g, "$1"],
       [
         /Advanc(?:e|ed) registration required[;,] drop-ins not available\. Please call or stop by the Vineland Branch Library to book a (\d+)-minute session with our staff\. Only one (\d+)-minute appointment per day,? please\./g,
         "Call or visit Vineland Branch Library in advance to book a $1-minute session with a staff member. Drop-ins are unavailable. Limit one $2-minute appointment per day.",
@@ -2514,6 +2515,10 @@ const EDITS = {
       ["empowered and connected– no dance experience", "empowered and connected – no dance experience"],
       ["First 25 participants to arrive will be admitted.", "The first 25 participants to arrive will be admitted."],
       ["No registration available nor required.", "No registration is available or required."],
+      [
+        /Free\. No registration required\. (Bring your own mat\. For added comfort and support, you can bring [^.]+\.) (?:The first|First) (\d+) participants to arrive will be admitted\. No registration is available or required\./g,
+        "Free. No registration is required or available. $1 The first $2 participants to arrive will be admitted.",
+      ],
       ["sign a Exercise Program Waiver", "sign an Exercise Program Waiver"],
       ["limited Spanish skills and vice-versa", "limited Spanish skills and vice versa"],
       [
@@ -3734,6 +3739,17 @@ const EDITS = {
         "Construcción de modelos impresos en 3D. ¡Los mundos de la ciencia y el arte se juntan los domingos STEAM!",
       ],
       [
+        "Participants will leave with a customized winter-themed model. Through a brief lecture and hands-on " +
+          "experimenting and creating, STEAM Sundays allow participants to learn about science, technology, " +
+          "engineering, and math while working on an art project.",
+        "Participants will leave with a customized winter-themed model. At STEAM Sundays, participants learn about " +
+          "science, technology, engineering, and math through a brief talk, hands-on experiments, and an art project.",
+      ],
+      [
+        /(Al finalizar, cada participante podrá llevarse a casa un modelo personalizado con temática invernal\. [^.]+\. )Después de aprender sobre cierto tema, la experimentación y el tomar apuntes de este proceso científico se llevarán a cabo por medio de una artesanía\./g,
+        "$1Después de aprender sobre un tema, los participantes harán experimentos y tomarán notas mientras trabajan en una manualidad.",
+      ],
+      [
         "Calabazas Branch Library will be open for extra hours for high school students Only (valid school ID required!) " +
         "We'll have: Snacks; Therapy Dogs; Good vibes.",
         "Calabazas Branch Library will stay open longer for high school students only. A valid school ID is required. " +
@@ -3754,6 +3770,13 @@ const EDITS = {
       [
         "Join us for Fratello Marionettes' winter extravaganza, \"The North Pole Review\" as we get into the holiday spirit.",
         "Get into the holiday spirit with Fratello Marionettes' winter show \"The North Pole Review.\"",
+      ],
+      [
+        "This music-based production showcases our graceful ice skater Crystal Chandelier, the high-kicking antics of " +
+          "the Russian Trepak Dancers, and a trio of dazzling acrobatic penguins. Puppeteers perform in full view of the audience. " +
+          "Perfect for family events, corporate parties, or any festive gathering.",
+        "The music-based show features ice skater Crystal Chandelier, the high-kicking Russian Trepak Dancers, " +
+          "and a trio of acrobatic penguins. The puppeteers perform in full view of the audience.",
       ],
       [
         "a special Christmas themed button making activity",
@@ -3779,6 +3802,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Get a clearer picture of artificial intelligence in a free, interactive workshop designed for adults and seniors, with registration requested.",
+        "Explore everyday uses of AI and learn to spot AI-generated content and scams in a free workshop for adults and seniors.",
+      ],
       [
         "Sing songs, trade rhymes, and move along with early literacy activities built for families with kids of mixed ages.",
         "Families with children of all ages can sing songs, say rhymes, and move together while building early literacy skills.",
@@ -4592,6 +4619,14 @@ const EDITS = {
     ],
     description: [
       SCCLD_WHY_WE_SLEEP_TITLE_EDIT,
+      [
+        /Come join us from (\d{1,2}(?::\d{2})?) am to (\d{1,2}(?::\d{2})?) pm in the conference room; there are always extra seats!/g,
+        "Stop by the conference room from $1 AM to $2 PM. Extra seats are always available.",
+      ],
+      [
+        "If you would like to find out more about SBN, please join us at one of our meetings or contact us at: ",
+        "To learn more about SBN, attend one of the chapter's meetings or email ",
+      ],
       [
         "Join us for an hour of fun building with LEGOs! Children will use their creativity and engineering skills to free-build anything they can imagine.",
         "Children can spend an hour using their creativity and engineering skills to build whatever they imagine with LEGO bricks.",
