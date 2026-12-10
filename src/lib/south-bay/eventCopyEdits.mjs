@@ -4628,6 +4628,23 @@ const EDITS = {
         "To learn more about SBN, attend one of the chapter's meetings or email ",
       ],
       [
+        "We meet monthly at the Milpitas Police Department Community Room. " +
+          "At our meetings we present programs which encourage and inspire members to explore new techniques " +
+          "in needlepoint, learn about design, color, texture and perspective, and provide an opportunity " +
+          "to network with others who share a passion for needlepoint.",
+        "The chapter meets monthly at the Milpitas Police Department Community Room. " +
+          "Its programs help members explore new needlepoint techniques, learn about design, color, texture, " +
+          "and perspective, and connect with others who share their interest.",
+      ],
+      [
+        "The purpose of the American Needlepoint Guild is for education and cultural development through " +
+          "participation in and encouragement of interest in the art of needlepoint, which is defined as " +
+          "needlework executed by hand with a threaded needle on a readily counted ground.",
+        "The American Needlepoint Guild promotes education and cultural development by encouraging people " +
+          "to learn about and practice needlepoint. In needlepoint, you stitch by hand with a threaded needle " +
+          "on a material whose threads are easy to count.",
+      ],
+      [
         "Join us for an hour of fun building with LEGOs! Children will use their creativity and engineering skills to free-build anything they can imagine.",
         "Children can spend an hour using their creativity and engineering skills to build whatever they imagine with LEGO bricks.",
       ],
