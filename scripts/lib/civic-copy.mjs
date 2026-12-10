@@ -250,6 +250,12 @@ export function polishCivicCopy(text, { cityId } = {}) {
           "One covered 3525 Park Boulevard at $1. The other covered the neighboring property at 3543 Park Boulevard.",
       )
       .replace(
+        /The November 30 City Council agenda listed approval of purchase agreements for 3525 Park Boulevard at (\$[\d,]+) and for 3543 Park Boulevard\. The agenda is the only record supplied, so the outcome isn't confirmed\./,
+        "The November 30 City Council agenda listed two purchase agreements for approval. " +
+          "One covered 3525 Park Boulevard at $1. The other covered 3543 Park Boulevard. " +
+          "The agenda doesn't say whether the council approved either agreement.",
+      )
+      .replace(
         /The November 30 City Council agenda listed approval of purchase agreements for two Park Boulevard properties\. 3525 Park Boulevard was priced at (\$[\d,]+), and 3543 Park Boulevard was also on the list\./,
         "Two Park Boulevard purchase agreements were up for approval on the November 30 City Council agenda. One covered 3525 Park Boulevard at $1. The other covered 3543 Park Boulevard.",
       )

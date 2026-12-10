@@ -3723,6 +3723,20 @@ const EDITS = {
         "Lesson Overview: Understand how computers work; Basic terms and vocabulary; Common computer tasks; Working with files.",
         "Learn how computers work, what common tech terms mean, and how to handle everyday tasks and work with files.",
       ],
+      [
+        "This program is for babies that are not yet walking confidently and their caregivers. Baby Lapsit invites newborns, young infants,",
+        "This program is for babies who aren't yet walking confidently and for their caregivers. Baby Lapsit invites newborns, young infants,",
+      ],
+      [
+        "After Storytime concludes, we invite you to Stay & Play! Special toys will be available,",
+        "You're invited to Stay & Play after storytime. Special toys will be available,",
+      ],
+      [
+        "Experience the soothing calm of yoga and meditation, as presented by our partner, The Heartfulness Institute, each Saturday. " +
+        "Yoga is taught by certified instructors and meditation is taught by a Heartfulness-certified instructor.",
+        "The library's partner, the Heartfulness Institute, presents yoga and meditation each Saturday. " +
+        "Certified instructors teach yoga, and a Heartfulness-certified instructor leads meditation.",
+      ],
     ],
     blurb: [
       [
@@ -5288,6 +5302,10 @@ const EDITS = {
         "Parents and caregivers must stay in the Courtyard or Children's Room while their children participate.",
       ],
       [
+        "Please note: As a parent or caregiver, please stay in the Children's Room while your child participates in the program.",
+        "Parents and caregivers, please stay in the Children's Room while your child participates in the program.",
+      ],
+      [
         "Limited copies of A Court of Splintered Harmony will be available at the adult reference desk, these are not holdable or renewable.",
         "Limited copies of A Court of Splintered Harmony will be available at the adult reference desk. These copies can't be placed on hold or renewed.",
       ],
@@ -5297,6 +5315,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Bring K-6 homework to the library's Monday tutors, who help students work through assignments during the 4:00 PM session; walk-ins are welcome as space allows.",
+        "Tutors help students in grades K-6 with homework at Monday's 4:00 PM session. Walk-ins are welcome as space allows.",
+      ],
       SCCLD_WHY_WE_SLEEP_TITLE_EDIT,
       [
         "Work on your own family history research alongside other genealogy hobbyists, using whatever computer, reference materials, or notebook you bring.",
@@ -7101,6 +7123,10 @@ const EDITS = {
         "Explore the world of maps on a guided tour of the David Rumsey Map Center at Stanford Libraries.",
       ],
       [
+        "Ecumenical Christian Service with Rev. Jim Black, Chaplain Affiliate, Preaching.",
+        "Rev. Jim Black, a chaplain affiliate, will preach at this ecumenical Christian service.",
+      ],
+      [
         /^Come meet our brilliant Student Makers from the Product Realization Lab who will present their Amazing Autumn quarter projects!$/g,
         "Meet student makers from the Product Realization Lab as they present their autumn quarter projects.",
       ],
@@ -7576,6 +7602,10 @@ const EDITS = {
         "Join the College for a panel featuring dance artists based locally, across the state, and abroad.",
       ],
       [
+        '"Listen with the Ear of the Heart" counseled St. Benedict to his monks in the 6th Century.',
+        'In the 6th century, St. Benedict counseled his monks to "listen with the ear of the heart."',
+      ],
+      [
         /^Finding an article you need shouldn't feel like an endless loop\. Enter: Lib ?Key, a tool designed to connect you to articles more quickly\.$/g,
         "Learn how to use LibKey to access articles faster.",
       ],
@@ -7653,6 +7683,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "mental health accompaniment, in a Saturday morning session",
+        "mental health accompaniment in a Saturday morning session",
+      ],
       // Normalize the venue spelling before matching the cached concert blurbs.
       SCU_MISSION_NAME_EDIT,
       [

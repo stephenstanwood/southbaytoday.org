@@ -51,6 +51,25 @@ test("the Keys School zoning correction survives a regenerated headline and summ
   assert.deepEqual(polishAroundTownItem(withCorrectZoning), { ...withCorrectZoning, headline: old.headline });
 });
 
+test("a refreshed Park Boulevard brief keeps the proposed price and approval wording", () => {
+  const draft = {
+    cityId: "palo-alto",
+    date: "2026-11-30",
+    sourceRecordId: "53",
+    headline: "Council agenda listed Park Boulevard property purchases, including $2.2 million parcel",
+    summary: "The November 30 City Council agenda listed approval of purchase agreements for 3525 Park Boulevard at $2,200,000 and for 3543 Park Boulevard. " +
+      "The agenda is the only record supplied, so the outcome isn't confirmed.",
+  };
+  const expected = {
+    ...draft,
+    summary: "The November 30 City Council agenda listed two purchase agreements for approval. " +
+      "One covered 3525 Park Boulevard at $2,200,000. The other covered 3543 Park Boulevard. " +
+      "The agenda doesn't say whether the council approved either agreement.",
+  };
+  assert.deepEqual(polishAroundTownItem(draft), expected);
+  assert.deepEqual(polishAroundTownItem(expected), expected);
+});
+
 test("Los Gatos reorganization cites the amended Town Council agenda", () => {
   const draft = { cityId: "los-gatos", date: "2026-12-08", sourceRecordId: "12", meetingBody: "City Council",
     headline: "Los Gatos to pick new mayor and vice mayor Dec. 8", summary: "The council agenda lists an election.",
