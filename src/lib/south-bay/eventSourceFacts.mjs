@@ -205,8 +205,17 @@ function gambleGardenAdmissionFacts(event, cost, costNote) {
 const ALVISO_STEM_SIGNUP = "In-person registration opens at the information desk 30 minutes before the program.";
 
 const BALD_AND_BEAUTIFUL_TICKETS = "https://www.ticketmaster.com/the-bald-and-the-beautiful-live-san-jose-california-03-20-2027/event/1C0064F195F0B0D1";
+const HERMANOS_DE_LECHE_VENUE_PAGE = "https://improv.com/sanjose/event/hermanos+de+leche+%28en%2Bespa%C3%B1ol%29/15104613/";
 
 const CORRECTIONS = [
+  // The venue lists the February 9 show and links to its box office. The
+  // partner link supplied by Ticketmaster does not reliably open.
+  {
+    date: "2027-02-09",
+    matches: event => event.source === "Ticketmaster"
+      && /^https:\/\/(?:www\.)?ticketweb\.com\/event\/[^/]+\/15104613\/?(?:[?#]|$)/i.test(event.url || ""),
+    facts: { url: HERMANOS_DE_LECHE_VENUE_PAGE },
+  },
   // The box office confirms the March 20 performance and an 18+ minimum.
   {
     date: "2027-03-20",
@@ -244,7 +253,7 @@ const CORRECTIONS = [
     date: "2026-12-12",
     matches: (event) => /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/(?:6b049c0495b0491ca0048619|6b04a094682b471c94d11909)\/?$/.test(event.url || "")
       && event.registration === REGISTRATION_REQUIRED
-      && /\bregistration (?:is )?recommended(?: for a guaranteed spot)?\./i.test(event.description || ""),
+      && /\bregistration (?:is )?recommended\b/i.test(event.description || ""),
     facts: { registration: null, registrationClosesBy: null, attendanceStatus: "needs-confirmation" },
     appendAttendanceNote: "The booking form requires signup. The event description recommends it. Check with Seven Trees Library before dropping in.",
   },
@@ -10642,7 +10651,7 @@ const CORRECTIONS = [
     appendAttendanceNote: "The calendar lists a 10 AM start. The description says 10:30 AM and says signup is optional. The booking panel requires registration. Confirm the start time and signup with Cambrian Library.",
   },
   // Willow Glen's description says it may consider drop-ins even when its
-  // booking panel requires a reservation or the online form has closed.
+  // booking panel requires a reservation, is full, or has closed.
   // https://sjpl.bibliocommons.com/v2/events/68df10f9023ff328007ce8dd
   // https://sjpl.bibliocommons.com/v2/events/68df10f9023ff328007ce8e1
   ...[
@@ -10664,6 +10673,12 @@ const CORRECTIONS = [
         matches: event => event.registration === REGISTRATION_CLOSED && matchesOccurrence(event),
         facts: { attendanceStatus: "needs-confirmation" },
         appendAttendanceNote: "Online registration has closed. The library may still consider drop-ins. Call Willow Glen Library at 408-808-3045 to check availability.",
+      },
+      {
+        date,
+        matches: event => event.registration === REGISTRATION_FULL && matchesOccurrence(event),
+        facts: { attendanceStatus: "needs-confirmation" },
+        appendAttendanceNote: "Online registration is full. The library may still consider drop-ins. Call Willow Glen Library at 408-808-3045 to check availability.",
       },
     ];
   }),

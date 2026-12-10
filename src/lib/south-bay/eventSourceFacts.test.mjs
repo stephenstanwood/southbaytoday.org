@@ -29,7 +29,7 @@ test("December 12 library facts preserve the workshop pickup and explain conflic
     assert.match(applyVerifiedEventFacts(workshop).blurb, /pick up your 3D print later/);
   }
   for (const [id, description] of [
-    ["6b049c0495b0491ca0048619", "Registration is recommended."],
+    ["6b049c0495b0491ca0048619", "Registration Recommended"],
     ["6b04a094682b471c94d11909", "Registration is recommended for a guaranteed spot."],
   ]) {
     const event = {
@@ -51,6 +51,23 @@ test("December 12 library facts preserve the workshop pickup and explain conflic
     const updated = { ...event, description: "Registration is required." };
     assert.equal(applyVerifiedEventFacts(updated), updated);
   }
+});
+
+test("the February 9 Hermanos de Leche listing links to the venue's event page", () => {
+  const event = {
+    date: "2027-02-09",
+    source: "Ticketmaster",
+    time: "7:30 PM",
+    url: "https://www.ticketweb.com/event/hermanos-de-leche-en-espaol-san-jose-improv-tickets/15104613",
+  };
+  const reviewed = applyVerifiedEventFacts(event);
+  assert.deepEqual(reviewed, {
+    ...event,
+    url: "https://improv.com/sanjose/event/hermanos+de+leche+%28en%2Bespa%C3%B1ol%29/15104613/",
+  });
+  assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+  const otherDate = { ...event, date: "2027-02-10" };
+  assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
 });
 
 test("Cupertino's December 17 neighborhood meeting is categorized as community", () => {
@@ -1658,6 +1675,14 @@ test("the December library listings show conflicting signup terms without a requ
     assert.equal(requiresAttendanceConfirmation(reviewedClosed), true);
     assert.match(reviewedClosed.attendanceNote, /Online registration has closed.*may still consider drop-ins.*408-808-3045/);
     assert.deepEqual(applyVerifiedEventFacts(reviewedClosed), reviewedClosed);
+
+    const full = { ...event, registration: "full" };
+    const reviewedFull = applyVerifiedEventFacts(full);
+    assert.equal(registrationLabel(reviewedFull), "Registration full");
+    assert.equal(reviewedFull.registrationClosesBy, event.registrationClosesBy);
+    assert.equal(requiresAttendanceConfirmation(reviewedFull), true);
+    assert.match(reviewedFull.attendanceNote, /Online registration is full.*may still consider drop-ins.*408-808-3045/);
+    assert.deepEqual(applyVerifiedEventFacts(reviewedFull), reviewedFull);
 
     const changed = { ...event, description: "Advance registration is required." };
     assert.equal(applyVerifiedEventFacts(changed), changed);

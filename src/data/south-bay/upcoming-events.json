@@ -8675,7 +8675,9 @@
       "audienceAge": "all",
       "blurb": "Get one-on-one help brushing up on your computer skills at Willow Glen Library.",
       "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/360c8dba1f811b4e3efbc6bc8dd56fc7/Volunteer%20Tech%20Mentors%20-%20Joy%20and%20Christie%202.jpg",
-      "firstSeenAt": "2026-12-08T21:39:32.080Z"
+      "firstSeenAt": "2026-12-08T21:39:32.080Z",
+      "attendanceStatus": "needs-confirmation",
+      "attendanceNote": "Online registration is full. The library may still consider drop-ins. Call Willow Glen Library at 408-808-3045 to check availability."
     },
     {
       "id": "sjpl-6a063389177319280019cdc4",
@@ -9377,8 +9379,8 @@
       "venue": "Seven Trees Library",
       "address": "3590 Cas Dr. San Jose",
       "city": "san-jose",
-      "registration": "required",
-      "registrationClosesBy": "2026-12-12T23:00:00.000Z",
+      "registration": null,
+      "registrationClosesBy": null,
       "category": "arts",
       "cost": "free",
       "description": "Spark curiosity and discover the joy of learning with the Athena Project! This interactive enrichment program for students in grades 2 to 5 combines the principles of classical education with hands-on activities that bring mathematics, language arts, history, science, and literature to life. Through games, crafts, experiments, storytelling, role-play, and collaborative projects, participants will strengthen critical thinking, problem-solving, creativity, and communication skills while exploring new ideas in a supportive and engaging environment. Every session is designed to inspire confidence, curiosity, and a lifelong love of learning. Recommended for ages 7 to 11 (2nd to 5th grade). Registration is recommended.",
@@ -9392,7 +9394,9 @@
       "audienceAge": "kids",
       "blurb": "Join the Athena Project at Seven Trees Library for a hands-on learning session built around curiosity.",
       "image": "https://images.unsplash.com/photo-1709385283561-2f1cb9259df4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw0fHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
-      "firstSeenAt": "2026-12-09T22:47:26.868Z"
+      "firstSeenAt": "2026-12-09T22:47:26.868Z",
+      "attendanceStatus": "needs-confirmation",
+      "attendanceNote": "The booking form requires signup. The event description recommends it. Check with Seven Trees Library before dropping in."
     },
     {
       "id": "sjpl-6b04a094682b471c94d11909",
@@ -40464,7 +40468,7 @@
         "Adults, ages 21+"
       ],
       "description": "",
-      "url": "https://www.ticketweb.com/event/hermanos-de-leche-en-espaol-san-jose-improv-tickets/15104613",
+      "url": "https://improv.com/sanjose/event/hermanos+de+leche+%28en%2Bespa%C3%B1ol%29/15104613/",
       "source": "Ticketmaster",
       "kidFriendly": false,
       "audienceAge": "adult",
