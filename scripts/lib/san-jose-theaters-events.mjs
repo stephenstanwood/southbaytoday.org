@@ -422,6 +422,9 @@ export function parsePerformanceLines(descriptionHtml, { start, end }) {
 export function theaterPerformances(item, detail) {
   const early = listingSkipReason(item);
   if (early) return { performances: [], skip: early };
+  if (isEventExplicitlyInactive({ title: item.title, description: stripHtml(detail.descriptionHtml) })) {
+    return { performances: [], skip: "performance withdrawn" };
+  }
   const range = listingDateRange(item);
   const singleNight = range.start === range.end;
 
@@ -437,8 +440,7 @@ export function theaterPerformances(item, detail) {
   if (fromCopy.length) return { performances: fromCopy, skip: null };
   if (listingUrl(item) === VALLEY_CHRISTIAN_CHRISTMAS.venueUrl
       && item.venue === "California Theatre" && detail.whereVenue === "California Theatre"
-      && range.start === "2026-12-07" && range.end === "2026-12-10"
-      && !isEventExplicitlyInactive({ title: item.title, description: stripHtml(detail.descriptionHtml) })) {
+      && range.start === "2026-12-07" && range.end === "2026-12-10") {
     return {
       performances: VALLEY_CHRISTIAN_CHRISTMAS_PERFORMANCES.map(({ date, time }) => ({ date, time })),
       skip: null,

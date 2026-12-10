@@ -250,11 +250,18 @@ const CORRECTIONS = [
   },
   // The December 12 calendar slot and all three descriptions' repeat-class
   // instructions agree. The Spanish and Vietnamese headings still say Dec 5.
+  // The booking panel tracks reservations and the body explains walk-in access.
   // https://sjpl.bibliocommons.com/v2/events/6ac3c7f7ebad2200454330e1
   {
     date: "2026-12-12",
     url: "https://sjpl.bibliocommons.com/events/6ac3c7f7ebad2200454330e1",
     aliasUrls: ["https://sjpl.bibliocommons.com/v2/events/6ac3c7f7ebad2200454330e1"],
+    facts: event => {
+      const walkInTerms = /\bif seats are still available, students in grades 4[-–]8 can walk in\b[^.!?]*\bbefore 3\s*PM\b/i;
+      const note = "Students in grades 4–8 can walk in and sign in before 3 PM if seats are available.";
+      if (!walkInTerms.test(event.description || "") || event.attendanceNote?.includes(note)) return {};
+      return { attendanceNote: [event.attendanceNote, note].filter(Boolean).join(" ") };
+    },
     copyReplacements: [
       [/(?<heading>\bSábado,?\s+)5(?=\s+de diciembre de 2026\b)/iu, "$<heading>12"],
       [/(?<heading>\bThứ Bảy,\s+ngày\s+)5(?=\s+tháng 12 năm 2026\b)/u, "$<heading>12"],

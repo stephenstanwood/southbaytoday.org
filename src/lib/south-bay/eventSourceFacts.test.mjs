@@ -5155,6 +5155,20 @@ test("the December 12 robotics listing uses the current date in both translated 
   assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
   const priorClass = { ...event, date: "2026-12-05" };
   assert.deepEqual(applyVerifiedEventFacts(priorClass), priorClass);
+  for (const description of [
+    "Registration closes at 12pm the day before class. However, if seats are still available, students in grades 4-8 can walk in on Saturday if they arrive before 3pm to sign in.",
+    "If seats are still available, students in grades 4–8 can walk in and sign in before 3 PM on Saturday.",
+  ]) {
+    for (const registration of ["required", "full", "closed"]) {
+      const listing = { ...event, registration, description };
+      const withNote = {
+        ...listing,
+        attendanceNote: "Students in grades 4–8 can walk in and sign in before 3 PM if seats are available.",
+      };
+      assert.deepEqual(applyVerifiedEventFacts(listing), withNote);
+      assert.deepEqual(applyVerifiedEventFacts(withNote), withNote);
+    }
+  }
 });
 
 test("Almaden tech help keeps current resources and appointment terms", () => {

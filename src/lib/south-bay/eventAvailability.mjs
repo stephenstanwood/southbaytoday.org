@@ -4,6 +4,13 @@
 
 export const EVENT_EDITORIAL_SUPPRESSIONS = Object.freeze([
   Object.freeze({
+    date: "2026-12-09",
+    title: /^Jamey Johnson\s*[-–—]\s*Traveling Tr(?:ue|ou)badour Tour$/i,
+    venue: /^San Jose Civic$/i,
+    reason: "Visit San Jose canceled the December 9 show. An earlier newsletter still links to the original ticket listing.",
+    source: "https://www.sanjose.org/theaters/events/jamey-johnson-traveling-truebadour-tour",
+  }),
+  Object.freeze({
     date: "2026-12-07",
     title: /^Jian Xiong and Fei Deng$/i,
     venue: /.*/,

@@ -23,6 +23,23 @@ import {
   sourceRegressionProblems,
 } from "./event-source-health.mjs";
 
+test("a cancellation heading overrides the old Visit San Jose showtime", () => {
+  const item = {
+    title: "Jamey Johnson – Traveling Truebadour Tour",
+    venue: "San Jose Civic",
+    start_date: "12/9/2026",
+    end_date: "12/9/2026",
+  };
+  const detail = {
+    descriptionHtml: "<p><strong>SHOW CANCELLED</strong></p><p>Due to a family emergency, the December 9 performance has been cancelled.</p>",
+    whenTimes: ["8:00 PM"],
+  };
+  assert.deepEqual(theaterPerformances(item, detail).performances, []);
+  assert.deepEqual(theaterPerformances(item, {
+    ...detail, descriptionHtml: "<p>If the show is canceled, the box office will notify ticket holders.</p>",
+  }).performances, [{ date: "2026-12-09", time: "8:00 PM" }]);
+});
+
 test("the 2026 California Theatre Christmas run uses the presenter's verified starts", () => {
   const listing = {
     title: "Christmas at the California",

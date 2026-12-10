@@ -93,8 +93,13 @@ export function isEventExplicitlyInactive(event) {
   // POSTPOINED." Require an affirmative, complete notice; conditional policy
   // copy and a move to an explicitly named replacement date are not holds.
   const postponementNotice = /(?:^|[.!?])\s*this\s+(?:event|show|performance|concert)\s+(?:has\s+been|is|was)\s+(?:postponed|postpoined)\s*(?:[.!?]|$)/i;
-  return [event.description, event.blurb].some((value) =>
-    postponementNotice.test(String(value || "").replace(/<[^>]*>/g, " ")));
+  // Visit San Jose can add a cancellation heading while leaving the original
+  // title, showtime and ticket link on the page.
+  const cancellationHeading = /^\s*(?:show|concert|performance)\s+cancell?ed\s*(?:[.!:–—-]|due to\b|$)/i;
+  return [event.description, event.blurb].some((value) => {
+    const text = String(value || "").replace(/<[^>]*>/g, " ");
+    return postponementNotice.test(text) || cancellationHeading.test(text);
+  });
 }
 
 export function hasRequiredOccurrenceEvidence(event) {

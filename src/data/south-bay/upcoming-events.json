@@ -1,6 +1,6 @@
 {
   "generatedAt": "2026-12-09T22:47:26.897Z",
-  "eventCount": 1628,
+  "eventCount": 1627,
   "sources": [
     "Stanford Events",
     "SJSU Events",
@@ -4703,34 +4703,6 @@
       "audienceAge": "all",
       "blurb": "Watch comedian Max Amini perform stand-up from his touring show, which has sold out venues across five continents.",
       "firstSeenAt": "2026-12-08T20:59:22.209Z"
-    },
-    {
-      "id": "sanjosetheaters-0bd0e9107c72ffdc",
-      "title": "Jamey Johnson – Traveling Truebadour Tour",
-      "date": "2026-12-09",
-      "displayDate": "Wed, Dec 9",
-      "time": "8:00 PM",
-      "endTime": null,
-      "venue": "San Jose Civic",
-      "address": "135 West San Carlos Street, San Jose, CA 95113",
-      "city": "san-jose",
-      "category": "music",
-      "cost": "paid",
-      "description": "Jamey Johnson's performance at the San Jose Civic on Wednesday, Dec. 9, was canceled due to a family emergency. Refunds are available at the point of purchase.",
-      "url": "https://www.sanjose.org/theaters/events/jamey-johnson-traveling-truebadour-tour",
-      "source": "San Jose Theaters",
-      "image": "https://www.sanjose.org/sites/default/files/styles/listing_detail_image/public/Static_Venue-Outdoor_1080x1080_JameyJohnson_2026_Regional_SanJoseCivic_1209_122180E9-C7C0-75F6-208808DC8983518B_1222207b-fd28-d365-55deaaacf1feba8e.jpg.webp?itok=oublMJw_",
-      "occurrenceEvidence": {
-        "kind": "first-party-occurrence-page",
-        "sourceUrl": "https://www.sanjose.org/theaters/events/jamey-johnson-traveling-truebadour-tour",
-        "date": "2026-12-09",
-        "time": "8:00 PM",
-        "checkedAt": "2026-12-09T22:42:19.902Z"
-      },
-      "kidFriendly": false,
-      "audienceAge": "all",
-      "blurb": "Note that this Jamey Johnson show has been cancelled due to a family emergency, with refunds available at the point of purchase.",
-      "firstSeenAt": "2026-09-23T03:22:11.158Z"
     },
     {
       "id": "gamblegarden-b7c354e79114ba43",
@@ -9836,7 +9808,8 @@
       "audienceAge": "kids",
       "blurb": "Learn JavaScript coding by programming a Sphero Bolt robot on iPads, making it roll, aim, change heading and detect collisions.",
       "image": "https://images.unsplash.com/photo-1720556405438-d67f0f9ecd44?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxsYXB0b3AlMjBjb21wdXRlciUyMGtleWJvYXJkfGVufDF8Mnx8fDE3OTYzMTgyNTN8MA&ixlib=rb-4.1.0&q=80&w=400",
-      "firstSeenAt": "2026-12-09T18:39:33.435Z"
+      "firstSeenAt": "2026-12-09T18:39:33.435Z",
+      "attendanceNote": "Students in grades 4–8 can walk in and sign in before 3 PM if seats are available."
     },
     {
       "id": "sjpl-6b04c7beb1e1ac335334f752",

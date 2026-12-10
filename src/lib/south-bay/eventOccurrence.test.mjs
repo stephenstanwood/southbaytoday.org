@@ -10,6 +10,19 @@ import {
 import { isEventEditoriallySuppressed } from "./eventAvailability.mjs";
 import { snapshotEvent } from "./eventSlugLedger.mjs";
 
+test("the canceled December 9 San Jose Civic show cannot return from the newsletter", () => {
+  const event = {
+    title: "Jamey Johnson - Traveling Truebadour Tour",
+    date: "2026-12-09",
+    time: "8:00 PM",
+    venue: "San Jose Civic",
+    source: "City Newsletter",
+    url: "https://www.ticketmaster.com/jamey-johnson-traveling-truebadour-tour-san-jose-california-12-09-2026/event/1C0064C1B9B8ECF4",
+  };
+  assert.equal(isEventPublishable(event), false);
+  assert.equal(isEventPublishable({ ...event, date: "2026-12-10" }), true);
+});
+
 test("withholds the Milpitas crafts calendar copy and preserves the exact library occurrence", () => {
   const newsletter = {
     title: "Fall Crafts for Grades K-5", date: "2026-11-24", time: "3:30 PM",
