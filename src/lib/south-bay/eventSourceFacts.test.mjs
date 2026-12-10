@@ -4628,13 +4628,16 @@ test("the December 12 Peninsula Women's Chorus concert keeps the published finis
 
 test("conflicting SJPL signup instructions are disclosed without a reservation badge", () => {
   const source = "https://sjpl.bibliocommons.com";
-  for (const [path, description, venue] of [
-    ["events/6a3f10cc4407827f8aa7ada2", "Free. Registration requested, but not required.", "Alum Rock Library"],
-    ["v2/events/6a88a8afb2047800299484a3", "Free. Registration requested, but not required.", "Alum Rock Library"],
-    ["events/6ac6a0e7fee2d21deb21c21a", "Free. Registration recommended but not required.", "Bascom Library"],
+  for (const [date, path, description, venue] of [
+    ["2026-11-22", "events/6a3f10cc4407827f8aa7ada2", "Free. Registration requested, but not required.", "Alum Rock Library"],
+    ["2026-11-22", "v2/events/6a88a8afb2047800299484a3", "Free. Registration requested, but not required.", "Alum Rock Library"],
+    ["2026-11-22", "events/6ac6a0e7fee2d21deb21c21a", "Free. Registration recommended but not required.", "Bascom Library"],
+    ["2026-12-13", "v2/events/6ac6a10829c3d600332e5407", "Free. Registration recommended but not required.", "Bascom Library"],
+    ["2026-12-13", "events/6a3f10cc4407827f8aa7ada5", "Free. Registration requested, but not required.", "Alum Rock Library"],
+    ["2026-12-13", "v2/events/6a88a8afb2047800299484a6", "Free. Registration requested, but not required.", "Alum Rock Library"],
   ]) {
-    const event = { date: "2026-11-22", url: `${source}/${path}`, description,
-      registration: "required", registrationClosesBy: "2026-11-22T22:00:00.000Z" };
+    const event = { date, url: `${source}/${path}`, description,
+      registration: "required", registrationClosesBy: `${date}T22:00:00.000Z` };
     const fixed = applyVerifiedEventFacts(event);
     assert.equal(requiresAdvanceRegistration(fixed), false);
     assert.equal(requiresAttendanceConfirmation(fixed), true);
@@ -4644,11 +4647,41 @@ test("conflicting SJPL signup instructions are disclosed without a reservation b
     assert(fixed.attendanceNote.includes(venue));
     assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
     for (const changed of [
-      { ...event, date: "2026-11-29" },
+      { ...event, date: "2026-12-20" },
       { ...event, registration: "closed" },
       { ...event, description: "Registration required." },
     ]) assert.deepEqual(applyVerifiedEventFacts(changed), changed);
   }
+});
+
+test("the December 13 flashlight workshop keeps the walk-in terms when advance registration is full", () => {
+  const event = {
+    date: "2026-12-13",
+    url: "https://sjpl.bibliocommons.com/v2/events/6b0cc404d1d542002cca2b68",
+    registration: "full",
+    description: "Registration required: if you register, please arrive on time. Registrants who are more than 15 minutes late may lose their registered spot to a walk-in participant.",
+  };
+  const fixed = applyVerifiedEventFacts(event);
+  assert.equal(fixed.registration, "full");
+  assert.equal(fixed.attendanceNote, "Walk-ins may take spots released by registrants who are more than 15 minutes late.");
+  assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+  const updated = { ...event, description: "Registration is required." };
+  assert.deepEqual(applyVerifiedEventFacts(updated), updated);
+});
+
+test("the December 13 Cambrian 3D printing workshop describes the demonstration and giveaway", () => {
+  const event = {
+    date: "2026-12-13",
+    url: "https://sjpl.bibliocommons.com/events/6a060f20748daf857d58a480",
+    registration: "full",
+    blurb: "Design a piece in Tinkercad and watch a live demonstration of a 3D printer bringing it to life.",
+  };
+  const fixed = applyVerifiedEventFacts(event);
+  assert.deepEqual(fixed, {
+    ...event,
+    blurb: "Learn the basics of Tinkercad and watch a 3D printer demonstration. Participants may receive a 3D-printed giveaway.",
+  });
+  assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
 });
 
 test("Alviso's November 24 reading keeps the library's story-language wording on refresh", async () => {

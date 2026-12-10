@@ -9835,7 +9835,8 @@
       "audienceAge": "kids",
       "blurb": "Learn how a simple electrical circuit works by identifying conductors and seeing how a switch controls the flow, building toward a flashlight.",
       "image": "https://images.unsplash.com/photo-1671202201112-a98948cc879d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
-      "firstSeenAt": "2026-12-10T02:55:08.930Z"
+      "firstSeenAt": "2026-12-10T02:55:08.930Z",
+      "attendanceNote": "Walk-ins may take spots released by registrants who are more than 15 minutes late."
     },
     {
       "id": "sjpl-6a722151e30fe4845966cabe",
@@ -9872,11 +9873,11 @@
       "venue": "Bascom Library",
       "address": "1000 S. Bascom Ave San Jose",
       "city": "san-jose",
-      "registration": "required",
-      "registrationClosesBy": "2026-12-13T22:00:00.000Z",
+      "registration": "none",
+      "registrationClosesBy": null,
       "category": "education",
       "cost": "free",
-      "description": "Artificial Intelligence (AI) is transforming the way we communicate, but it is also making scams and misinformation more convincing than ever. In this free interactive workshop, participants will learn how to identify AI-generated images, videos, and voice recordings. They will also learn about the real-world effects of AI-generated misinformation and how to reduce them. In addition to AI-generated misinformation, this workshop will also cover broader digital literacy skills, including fact-checking, online scams, and more. Participants will learn how to identify reliable sources, search for the origin of a claim, judge the quality of an article or post, and be equipped to navigate the online world. The presentation is designed to be easy to understand, engaging, and appropriate for community members with little or no technical background. Registration recommended but not required.",
+      "description": "Artificial Intelligence (AI) is transforming the way we communicate, but it is also making scams and misinformation more convincing than ever. In this free interactive workshop, participants will learn how to identify AI-generated images, videos, and voice recordings. They will also learn about the real-world effects of AI-generated misinformation and how to reduce them. In addition to AI-generated misinformation, this workshop will also cover broader digital literacy skills, including fact-checking, online scams, and more. Participants will learn how to identify reliable sources, search for the origin of a claim, judge the quality of an article or post, and be equipped to navigate the online world. The presentation is designed to be easy to understand, engaging, and appropriate for community members with little or no technical background.",
       "sourceAudiences": [
         "Adults, ages 18+",
         "Seniors, ages 65+",
@@ -9888,7 +9889,9 @@
       "audienceAge": "all",
       "blurb": "Learn how to identify AI-generated images, videos, and voice recordings in a free interactive workshop on scams and misinformation.",
       "image": "https://images.unsplash.com/photo-1772452591742-711023a30e09?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw3fHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
-      "firstSeenAt": "2026-12-10T02:55:08.930Z"
+      "firstSeenAt": "2026-12-10T02:55:08.930Z",
+      "attendanceStatus": "needs-confirmation",
+      "attendanceNote": "The signup panel says registration is required. The event description says it is optional. Confirm registration with Bascom Library."
     },
     {
       "id": "sjpl-6ac13257377296003a496fa8",
@@ -18926,7 +18929,7 @@
       "source": "San Jose Public Library",
       "kidFriendly": true,
       "audienceAge": "kids",
-      "blurb": "Design a piece in Tinkercad and watch a live demonstration of a 3D printer bringing it to life.",
+      "blurb": "Learn the basics of Tinkercad and watch a 3D printer demonstration. Participants may receive a 3D-printed giveaway.",
       "image": "https://images.unsplash.com/photo-1671202201112-a98948cc879d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
       "firstSeenAt": "2026-12-10T02:55:08.930Z"
     },
@@ -19149,11 +19152,11 @@
       "venue": "Alum Rock Library",
       "address": "3090 Alum Rock Ave San Jose",
       "city": "san-jose",
-      "registration": "required",
-      "registrationClosesBy": "2026-12-13T23:00:00.000Z",
+      "registration": "none",
+      "registrationClosesBy": null,
       "category": "education",
       "cost": "free",
-      "description": "Learn the basics of English in an inclusive and welcoming environment! Practice using basic vocabulary and grammar, reading simple texts, and writing basic sentences. Lớp này sẽ được giảng dạy bởi một giáo viên có khả năng song ngữ Anh-Việt. Free. Registration requested, but not required.",
+      "description": "Learn the basics of English in an inclusive and welcoming environment! Practice using basic vocabulary and grammar, reading simple texts, and writing basic sentences. Lớp này sẽ được giảng dạy bởi một giáo viên có khả năng song ngữ Anh-Việt. Free.",
       "sourceAudiences": [
         "Adults, ages 18+"
       ],
@@ -19163,7 +19166,9 @@
       "audienceAge": "adult",
       "blurb": "Build basic English vocabulary and grammar and practice reading and writing simple sentences with a bilingual teacher.",
       "image": "https://images.unsplash.com/photo-1709385283561-2f1cb9259df4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw0fHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
-      "firstSeenAt": "2026-12-10T02:55:08.930Z"
+      "firstSeenAt": "2026-12-10T02:55:08.930Z",
+      "attendanceStatus": "needs-confirmation",
+      "attendanceNote": "The signup panel says registration is required. The event description says it is optional. Confirm registration with Alum Rock Library."
     },
     {
       "id": "sjpl-6b0f12d26aa6bd003a31aded",
@@ -20146,10 +20151,10 @@
       "venue": "Alum Rock Library",
       "address": "3090 Alum Rock Ave San Jose",
       "city": "san-jose",
-      "registration": "required",
+      "registration": "none",
       "category": "education",
       "cost": "free",
-      "description": "Learn the basics of English in an inclusive and welcoming environment! Practice using basic vocabulary and grammar, reading simple texts, and writing basic sentences. Free. Registration requested, but not required.",
+      "description": "Learn the basics of English in an inclusive and welcoming environment! Practice using basic vocabulary and grammar, reading simple texts, and writing basic sentences. Free.",
       "sourceAudiences": [
         "Adults, ages 18+"
       ],
@@ -20159,7 +20164,10 @@
       "audienceAge": "adult",
       "blurb": "Learn basic English vocabulary, simple grammar, and beginner reading and writing in a welcoming classroom setting.",
       "image": "https://images.unsplash.com/photo-1671202201112-a98948cc879d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
-      "firstSeenAt": "2026-12-10T02:55:08.930Z"
+      "firstSeenAt": "2026-12-10T02:55:08.930Z",
+      "registrationClosesBy": null,
+      "attendanceStatus": "needs-confirmation",
+      "attendanceNote": "The signup panel says registration is required. The event description says it is optional. Confirm registration with Alum Rock Library."
     },
     {
       "id": "sjpl-690e9c8c886bb73600b9c823",

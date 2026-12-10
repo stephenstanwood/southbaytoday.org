@@ -386,7 +386,7 @@ export function wildcardPrompt(item, subtype, styleDirection) {
 
 ${item.company || item.title || item.name}
 ${item.tagline || (item.blurb || "").slice(0, 100)}
-${item.foundedYear ? `Est. ${item.foundedYear}` : ""}
+${item.foundedYear || ""}
 
 southbaytoday.org
 

@@ -309,7 +309,7 @@ export async function generateSvHistoryCopy(milestone, ptTime) {
 MILESTONE:
 - Company: ${milestone.company}
 - City: ${milestone.city}
-- Founded/Occurred: ${milestone.month}/${milestone.day}/${milestone.foundedYear}
+- Date of milestone: ${milestone.month}/${milestone.day}/${milestone.foundedYear}
 - Age: ${age} years (${ordinal(age)} anniversary)
 - Tagline: ${milestone.tagline}
 - Anniversary context: ${milestone.anniversaryNote}${defunctNote}${chmNote}
@@ -319,7 +319,7 @@ URL FOR BLUESKY/MASTODON ONLY: ${milestone.url}
 TONE FOR THIS POST TYPE:
 - This is a "Silicon Valley history" post, not a breaking news item
 - Lead with the anniversary angle: "${age} years ago today..." or "On this day in ${milestone.foundedYear}..."
-- Be reverent but not stuffy — these are origin stories, not textbook entries
+- Describe what happened on that date using the anniversary context
 - Connect the past to why it matters NOW in the South Bay
 - If the company still exists locally, nod to its current presence
 - If defunct, frame it as legacy/influence, not loss

@@ -7,6 +7,7 @@ import {
   ORIGINAL_POSTER_ART_RULE,
   assertOriginalStyleDirection,
   dayPlanPrompt,
+  wildcardPrompt,
 } from "./poster-styles.mjs";
 
 test("day-plan poster groups each activity pillar with its nearby meal", () => {
@@ -43,4 +44,15 @@ test("poster prompts reject named third-party style references and require origi
   const prompt = dayPlanPrompt({ cards: [] }, "2026-07-19", "original editorial poster");
   assert.ok(prompt.includes(ORIGINAL_POSTER_ART_RULE));
   assert.match(prompt, /Do not invent a South Bay Today logo, mascot, seal, or icon/);
+});
+
+test("a history poster shows the milestone year without labeling it a founding year", () => {
+  const prompt = wildcardPrompt({
+    company: "Intuit",
+    tagline: "Intuit went public on March 12, 1993.",
+    foundedYear: 1993,
+  }, "sv-history", "original editorial poster");
+
+  assert.match(prompt, /^Intuit went public on March 12, 1993\.\n1993$/m);
+  assert.doesNotMatch(prompt, /Est\. 1993/);
 });
