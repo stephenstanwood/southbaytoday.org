@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-10T19:25:00.938Z",
-  "eventCount": 4853,
+  "updatedAt": "2026-12-10T20:54:28.602Z",
+  "eventCount": 4859,
   "events": [
     {
       "id": "30b37c083e3c",
@@ -114923,6 +114923,33 @@
       "firstSeenAt": "2026-10-11T02:20:11.672Z"
     },
     {
+      "id": "paloalto-6a270e7b703c3363002d255a",
+      "title": "Vintage Media Lab",
+      "date": "2026-12-10",
+      "displayDate": "Thu, Dec 10",
+      "time": "12:00 PM",
+      "endTime": "2:00 PM",
+      "venue": "Rinconada Library",
+      "address": "1213 Newell Rd. Palo Alto",
+      "city": "palo-alto",
+      "registration": "appointment-only",
+      "category": "education",
+      "cost": "free",
+      "description": "Preserve your old photographs, home movies, records and cassettes! To book, check the Vintage Media Lab page. If appointments are available for the month, select Book@Rinconada near the top of the page. Otherwise, check back on the first Monday of the month. A skilled volunteer or staff member will be there to help during each appointment. Each person can book one two-hour appointment per week. Space and time in the Vintage Media Lab are limited. Please be considerate when using lab equipment and storage, and keep the space clean. Bring your vintage media and a way to save your files, such as an SD card, a USB drive, or an external drive. The library recommends bringing a laptop.",
+      "sourceAudiences": [
+        "Adults",
+        "Seniors"
+      ],
+      "attendanceNote": "Space is limited! Check the Vintage Media Lab page to see if appointments are still available for the month.",
+      "url": "https://paloalto.bibliocommons.com/events/6a270e7b703c3363002d255a",
+      "source": "Palo Alto City Library",
+      "kidFriendly": false,
+      "audienceAge": "adult",
+      "blurb": "Book a session at Rinconada Library to digitize old photos, home movies, records, and cassettes.",
+      "photoRef": "places/ChIJ44hkHAW7j4ARgHyd2BdSyN8/photos/AV-0GLevhurAuSYfChCTdPJKFeTGsYYw8wehcU3qYcTSBXmLMj0U3cDfAekC4c1mUh7U2Uk7YJ0Fo-87RcOoqX6dt77tWEtzDgbBbpB39-AJUkuEIWcPf29iSHcLGp3rtMJBqVF5Lr_5zMt9eEn5TguoCeeLNgQ0KNtxLSfb3YXXWSbJv_7Llb-LBmmjRhrhhathBO9-v734TGZUWmovslnrSQm19TsdNVWk96lom60NeMyXvXbbngpmLcWL93qRRHEFco-5Zme7319gwuPwyAWFftMkL69fj0ITWBCdHlm-GnHO4iFTYlK23-zpyAEo23_YAr45zFI2XnRJPvv0HIfdI_Qxg4VH00ZZxOuSfcde1JuYh2qyG--jnXSmHO2imjgYx_8LefwG2mn6PY8iv3PHanhXfEI",
+      "firstSeenAt": "2026-10-11T02:20:11.672Z"
+    },
+    {
       "id": "sccl-6940a942b5ff47300056e4a1",
       "title": "Chinese Book Club",
       "date": "2026-12-10",
@@ -115221,6 +115248,31 @@
       "firstSeenAt": "2026-12-07T23:18:40.714Z"
     },
     {
+      "id": "sjpl-6944509fea69de6e001047ef",
+      "title": "ELL Intermediate English: Grammar & Vocabulary Club",
+      "date": "2026-12-10",
+      "displayDate": "Thu, Dec 10",
+      "time": "11:45 AM",
+      "endTime": "12:45 PM",
+      "venue": "Vineland Library",
+      "address": "1450 Blossom Hill Rd San Jose",
+      "city": "san-jose",
+      "category": "education",
+      "cost": "free",
+      "description": "Do you want to build your English-language skills and your confidence? The English Language Learner (ELL) Vocabulary and Grammar Club is a welcoming and respectful environment for adult learners to learn and practice their English. Practice English grammar and build your vocabulary. The club is recommended for learners at the high-beginner or intermediate level. The ELL Grammar and Vocabulary Club meets weekly in the library's Community Room with a trained facilitator. Free. No registration required. Vineland's English Learning series includes these programs. ELL Beginning English: The Basics is for beginners with limited English skills (approximately levels 0–2). ELL Intermediate English: Grammar and Vocabulary Club is for intermediate learners who know some English and want to develop more advanced skills (approximately levels 2–3). ELL Advanced English: Conversation Club is for advanced learners who want to practice speaking and listening and learn about American culture and idioms (approximately levels 3–4). ELL Writing Club helps learners from high beginner through advanced develop and practice their English writing skills (approximately levels 2–4).",
+      "sourceAudiences": [
+        "Adults, ages 18+",
+        "Seniors, ages 65+"
+      ],
+      "url": "https://sjpl.bibliocommons.com/events/6944509fea69de6e001047ef",
+      "source": "San Jose Public Library",
+      "kidFriendly": false,
+      "audienceAge": "adult",
+      "blurb": "Practice English grammar and vocabulary with other adult learners at the Vineland Library's intermediate ELL club.",
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/18995efd4b02a21729f627925be92e5f/sjplbet_learnenglish.png",
+      "firstSeenAt": "2026-12-07T23:18:40.714Z"
+    },
+    {
       "id": "sjpl-6946ec16e3e3999b5c038ac7",
       "title": "Indoor Family Storytime",
       "date": "2026-12-10",
@@ -115269,6 +115321,32 @@
       "blurb": "Move through an hour of Tai Chi exercises built to boost balance, flexibility, and cardiovascular fitness.",
       "image": "https://images.unsplash.com/photo-1772452591742-711023a30e09?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw3fHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
       "firstSeenAt": "2026-12-06T22:14:23.411Z"
+    },
+    {
+      "id": "sjpl-69f10f4bfb87a3c2e2ac6ff7",
+      "title": "Digital Skills: One-on-One Tech Help for Seniors",
+      "date": "2026-12-10",
+      "displayDate": "Thu, Dec 10",
+      "time": "12:00 PM",
+      "endTime": "5:00 PM",
+      "venue": "Almaden Library",
+      "address": "6445 Camden Ave. San Jose",
+      "city": "san-jose",
+      "registration": "appointment-only",
+      "category": "education",
+      "cost": "free",
+      "description": "Do you have questions or need assistance with technology? At the Almaden Branch, you can make a 30-minute appointment for assistance with: Learning to use Libby (formerly OverDrive) to read ebooks and listen to e-audiobooks; Accessing non-OverDrive e-books and audiobooks from Boundless, Cloud Library, and Enki; Using Hoopla to read, listen and watch; Accessing the New York Times and/or the San Jose Mercury News online; Accessing and searching Consumer Reports; Learning a new language with Mango; Connecting to Wi-Fi/hotspots; Using Discover & Go to reserve free or reduced-price tickets to local museums and attractions; Navigating the SJPL website; Checking out a 7-day pass to access Great Courses from Libby or Hoopla; Using the library's pay-to-print system and working through a Digital Skills Building Pathways lesson, among other topics. Appointments are required. Each person can book one appointment per week. For questions or to book, call (408) 808-3040 or email ab.sjpl@sjlibrary.org.",
+      "sourceAudiences": [
+        "Seniors, ages 65+"
+      ],
+      "attendanceNote": "Appointments are required. Each person can book one appointment per week. For questions or to book, call (408) 808-3040 or email ab.sjpl@sjlibrary.org.",
+      "url": "https://sjpl.bibliocommons.com/events/69f10f4bfb87a3c2e2ac6ff7",
+      "source": "San Jose Public Library",
+      "kidFriendly": false,
+      "audienceAge": "adult",
+      "blurb": "Bring your technology questions to Almaden Library and work through them with a helper in a one-on-one digital skills session for seniors.",
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/053124cee8d0d193a209b33e748168d3/sjplbet_computerhelp.png",
+      "firstSeenAt": "2026-12-07T23:18:40.714Z"
     },
     {
       "id": "sjpl-69f53e6924bd39b0b5e92ceb",
@@ -115346,6 +115424,31 @@
       "blurb": "Beginning English learners can practice reading, writing, speaking, and listening in this free, noncredit class at Edenvale Library. The class also covers vocabulary and grammar.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/event-images/esl-classes-with-evergreen-valley-college-evc-esl-501-reading-writing-1-edenvale-library-san-jose-1778958678845-280.webp",
       "firstSeenAt": "2026-12-06T22:14:23.411Z"
+    },
+    {
+      "id": "sjpl-6a21e0423afbb4961bdc1ba9",
+      "title": "Seven Trees Overfelt Adult Education ESL Class",
+      "date": "2026-12-10",
+      "displayDate": "Thu, Dec 10",
+      "time": "12:30 PM",
+      "endTime": "3:30 PM",
+      "venue": "Seven Trees Library",
+      "address": "3590 Cas Dr. San Jose",
+      "city": "san-jose",
+      "registration": "required",
+      "category": "education",
+      "cost": "free",
+      "description": "The class is free. A placement test and registration are required. Learn basic reading, writing, speaking, and listening skills. A certified English instructor leads the class in person at Seven Trees Branch Library in collaboration with Overfelt Adult Education Center. Call the library at (408) 808-3056.",
+      "sourceAudiences": [
+        "Adults, ages 18+"
+      ],
+      "url": "https://sjpl.bibliocommons.com/events/6a21e0423afbb4961bdc1ba9",
+      "source": "San Jose Public Library",
+      "kidFriendly": false,
+      "audienceAge": "adult",
+      "blurb": "Build basic English reading, writing, speaking, and listening skills in a free Overfelt Adult Education class, with a placement test and registration required.",
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/f39a2258c7c1cd14bc61507f6171f6cb/IMG_2322(1).png",
+      "firstSeenAt": "2026-12-07T19:09:33.766Z"
     },
     {
       "id": "sjpl-6a33121d1e67cd9cb33aa521",
@@ -115602,6 +115705,29 @@
       "firstSeenAt": "2026-12-06T22:14:23.411Z"
     },
     {
+      "id": "stanford-52941065398626-2026-12-10",
+      "title": "Lunchtime Curator Talk | Solid Pictures",
+      "date": "2026-12-10",
+      "displayDate": "Thu, Dec 10",
+      "time": "12:00 PM",
+      "endTime": "1:00 PM",
+      "ongoing": false,
+      "venue": "Cantor Arts Center",
+      "address": "328 Lomita Drive, Stanford, CA 94305",
+      "city": "palo-alto",
+      "category": "education",
+      "cost": "free",
+      "description": "Join Patrick R. Crowley, Associate Curator of European Art, on this special highlights tour of Solid Pictures. Before 3D printing, there was photosculpture.",
+      "url": "https://events.stanford.edu/event/copy-of-lunchtime-curator-talk-solid-pictures",
+      "source": "Stanford Events",
+      "kidFriendly": false,
+      "attendanceNote": "Stanford asks guests to RSVP through the event page.",
+      "audienceAge": "all",
+      "blurb": "Hear Associate Curator of European Art Patrick R. Crowley lead a highlights tour of Solid Pictures, tracing photosculpture as a forerunner of 3D printing.",
+      "image": "https://localist-images.azureedge.net/photos/52941065362784/huge/d1414674e79654e15ea95ba8f4daa9d6dac9a71d.jpg",
+      "firstSeenAt": "2026-12-08T16:44:04.662Z"
+    },
+    {
       "id": "stanford-54409901750595-2026-12-10",
       "title": "Science of International Migration Seminar",
       "date": "2026-12-10",
@@ -115625,6 +115751,29 @@
       "blurb": "Join the Immigration Policy Lab online for a monthly seminar where scholars present scientific research on international migration.",
       "image": "https://localist-images.azureedge.net/photos/54409963765590/huge/92f015a7ac161cfa9272ec1e87992fd9336f06db.jpg",
       "firstSeenAt": "2026-12-08T04:13:04.340Z"
+    },
+    {
+      "id": "stanford-54658531821943-2026-12-10",
+      "title": "The Laws of the Buddha and the Laws of the Land: Buddhism, Law, and the Practices of Legal Pluralism in Sri Lanka",
+      "date": "2026-12-10",
+      "displayDate": "Thu, Dec 10",
+      "time": "12:00 PM",
+      "endTime": null,
+      "ongoing": false,
+      "venue": "Encina Commons",
+      "address": "615 Crothers Way, Stanford, CA 94305",
+      "city": "palo-alto",
+      "category": "education",
+      "cost": null,
+      "attendanceNote": "Room 123.",
+      "description": "",
+      "url": "https://events.stanford.edu/event/the-laws-of-the-buddha-and-the-laws-of-the-land-buddhism-law-and-the-practices-of-legal-pluralism-in-sri-lanka",
+      "source": "Stanford Events",
+      "kidFriendly": false,
+      "audienceAge": "all",
+      "blurb": "Hear a talk on Buddhism, law, and legal pluralism in Sri Lanka on the Stanford campus.",
+      "image": "https://localist-images.azureedge.net/photos/54658539000803/huge/0d46732a6477477c68548b2e7186c54933f52f5a.jpg",
+      "firstSeenAt": "2026-12-08T20:59:22.209Z"
     }
   ]
 }
