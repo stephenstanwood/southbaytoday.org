@@ -2553,6 +2553,26 @@ test("Reading Partners blurbs preserve application and grade guidance across lib
   }
 });
 
+test("the Tinkercad preview reflects the library's later pickup instructions", () => {
+  const event = {
+    source: "San Jose Public Library",
+    title: "Drop In for Tinkercad 3D Printing",
+    venue: "Mt. Pleasant Library",
+    description: "Learn the basics of design in Tinkercad and see your creation come to life with our 3D printer! "
+      + "Participants will have the opportunity to create a project that will be printed out for pickup later. "
+      + "Recommended for ages 8+. Parents must supervise children under 8. "
+      + "Reminder: Laptops are available for only 8 participants. Participants are welcome to bring their own laptops.",
+    blurb: "Design a project in Tinkercad and watch it print on the library's 3D printer.",
+  };
+  const reviewed = { ...event, blurb: "Design a project in Tinkercad and pick up your 3D print later." };
+  assert.deepEqual(polishReviewedEventCopy(event), reviewed);
+  assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
+  const livePrinting = { ...event, description: "Participants can watch the 3D printer make their projects during the workshop." };
+  assert.deepEqual(polishReviewedEventCopy(livePrinting), livePrinting);
+  const otherPublisher = { ...event, source: "Different publisher" };
+  assert.deepEqual(polishReviewedEventCopy(otherPublisher), otherPublisher);
+});
+
 test("cached chess blurbs keep the organizer's independent-play requirement", () => {
   const chess = {
     source: "Santa Clara County Library",

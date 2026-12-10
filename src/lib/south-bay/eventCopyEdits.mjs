@@ -8106,6 +8106,12 @@ export function polishReviewedEventCopy(event) {
       && next.description.includes("applications are reviewed")) {
     next.blurb = `Apply for free one-on-one reading tutoring at ${next.venue} for students in grades 1–3. The library recommends it for grades 2 and 3.`;
   }
+  if (next.source === "San Jose Public Library" && next.title === "Drop In for Tinkercad 3D Printing"
+      && typeof next.description === "string"
+      && next.description.includes("will be printed out for pickup later.")
+      && next.blurb === "Design a project in Tinkercad and watch it print on the library's 3D printer.") {
+    next.blurb = "Design a project in Tinkercad and pick up your 3D print later.";
+  }
   // The club is a drop-in for children who already know how to play.
   // https://sccl.bibliocommons.com/events/69fa6349caf93436005a035e
   if (next.source === "Santa Clara County Library" && next.title === "Milpitas Children's Chess Club"
