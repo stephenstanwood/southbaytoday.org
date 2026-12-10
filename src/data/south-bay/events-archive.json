@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-10T20:54:28.602Z",
-  "eventCount": 4859,
+  "updatedAt": "2026-12-10T23:32:01.515Z",
+  "eventCount": 4871,
   "events": [
     {
       "id": "30b37c083e3c",
@@ -114950,6 +114950,59 @@
       "firstSeenAt": "2026-10-11T02:20:11.672Z"
     },
     {
+      "id": "paloalto-6a270e7b703c3363002d255b",
+      "title": "Vintage Media Lab",
+      "date": "2026-12-10",
+      "displayDate": "Thu, Dec 10",
+      "time": "2:00 PM",
+      "endTime": "4:00 PM",
+      "venue": "Rinconada Library",
+      "address": "1213 Newell Rd. Palo Alto",
+      "city": "palo-alto",
+      "registration": "appointment-only",
+      "category": "education",
+      "cost": "free",
+      "description": "Preserve your old photographs, home movies, records and cassettes! To book, check the Vintage Media Lab page. If appointments are available for the month, select Book@Rinconada near the top of the page. Otherwise, check back on the first Monday of the month. A skilled volunteer or staff member will be there to help during each appointment. Each person can book one two-hour appointment per week. Space and time in the Vintage Media Lab are limited. Please be considerate when using lab equipment and storage, and keep the space clean. Bring your vintage media and a way to save your files, such as an SD card, a USB drive, or an external drive. The library recommends bringing a laptop.",
+      "sourceAudiences": [
+        "Adults",
+        "Seniors"
+      ],
+      "attendanceNote": "Space is limited! Check the Vintage Media Lab page to see if appointments are still available for the month.",
+      "url": "https://paloalto.bibliocommons.com/events/6a270e7b703c3363002d255b",
+      "source": "Palo Alto City Library",
+      "kidFriendly": false,
+      "audienceAge": "adult",
+      "blurb": "Book a session at Rinconada Library to digitize old photos, home movies, records, and cassettes.",
+      "photoRef": "places/ChIJ44hkHAW7j4ARgHyd2BdSyN8/photos/AV-0GLevhurAuSYfChCTdPJKFeTGsYYw8wehcU3qYcTSBXmLMj0U3cDfAekC4c1mUh7U2Uk7YJ0Fo-87RcOoqX6dt77tWEtzDgbBbpB39-AJUkuEIWcPf29iSHcLGp3rtMJBqVF5Lr_5zMt9eEn5TguoCeeLNgQ0KNtxLSfb3YXXWSbJv_7Llb-LBmmjRhrhhathBO9-v734TGZUWmovslnrSQm19TsdNVWk96lom60NeMyXvXbbngpmLcWL93qRRHEFco-5Zme7319gwuPwyAWFftMkL69fj0ITWBCdHlm-GnHO4iFTYlK23-zpyAEo23_YAr45zFI2XnRJPvv0HIfdI_Qxg4VH00ZZxOuSfcde1JuYh2qyG--jnXSmHO2imjgYx_8LefwG2mn6PY8iv3PHanhXfEI",
+      "firstSeenAt": "2026-10-10T02:20:45.546Z"
+    },
+    {
+      "id": "sccl-692f74b6d8681b29004207a4",
+      "title": "ESL Conversation Club",
+      "date": "2026-12-10",
+      "displayDate": "Thu, Dec 10",
+      "time": "1:30 PM",
+      "endTime": "3:00 PM",
+      "venue": "Los Altos Library",
+      "address": "",
+      "city": "los-altos",
+      "category": "education",
+      "cost": "free",
+      "description": "Practice speaking English in an informal and supportive group; make new friends too! No registration is required, and you do not need to attend every week. A basic knowledge of English is recommended.",
+      "sourceAudiences": [
+        "Adults",
+        "Older Adults",
+        "Teens"
+      ],
+      "url": "https://sccl.bibliocommons.com/events/692f74b6d8681b29004207a4",
+      "source": "Santa Clara County Library",
+      "kidFriendly": false,
+      "audienceAge": "all",
+      "blurb": "Practice speaking English and meet new people in a supportive group. No registration is required. Basic English is recommended.",
+      "photoRef": "places/ChIJIz10w-6wj4ARxi32a6iumfw/photos/AV-0GLedlohQ0U2KiuoOEuaw2cUQLZfGqDO02vxler9pjeQwhyBIv7imURP9y47FqL9wlRVHt5rLQitC13IWgKLN0x60Xd8qOcFGwaXddeb4oJDN98y5kPb5lrOkoa4_h5TYRKPf6SL5Iu4X8ltmq11ze89XQPU61GI0U_LJQo_lyVR4w5cd-TJzsY50REsGHYlCkPZt7fIKclcsKbugxaJKGf60v6K44buigMJ89cTmk-e-OpVToNP4Wmnfbol_I9jQ7ZioKM055G0WyucTuUonmTkpo_1O14G8G42qStUC3LWyCD-uGnjG5QVyoP87LfIzqAsZLY2XwQYw53lRt89nuox7rvAeQwSL36VLTWhykzApm0etJShjW1XwojaBF-xlgw2b1U_7-EgIZ6Qx496gJ28NK-sj4Hg",
+      "firstSeenAt": "2026-11-19T02:35:24.038Z"
+    },
+    {
       "id": "sccl-6940a942b5ff47300056e4a1",
       "title": "Chinese Book Club",
       "date": "2026-12-10",
@@ -115075,6 +115128,32 @@
       "firstSeenAt": "2026-11-19T02:35:24.038Z"
     },
     {
+      "id": "sccl-6aee20009dbc2b002c93d313",
+      "title": "Hand-Embroidered Cards",
+      "date": "2026-12-10",
+      "displayDate": "Thu, Dec 10",
+      "time": "1:00 PM",
+      "endTime": "2:00 PM",
+      "venue": "Saratoga Library",
+      "address": "",
+      "city": "saratoga",
+      "registration": "full",
+      "registrationClosesBy": "2026-12-10T21:00:00.000Z",
+      "category": "arts",
+      "cost": "free",
+      "description": "Local maker and textile artist Bea Byrne will guide you through embroidering and making your own holiday cards. Personalize your designs and learn three embroidery stitches. Choose the colors and designs from a wide range available in class to make exactly what you desire. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "sourceAudiences": [
+        "Adults"
+      ],
+      "url": "https://sccl.bibliocommons.com/events/6aee20009dbc2b002c93d313",
+      "source": "Santa Clara County Library",
+      "kidFriendly": false,
+      "audienceAge": "adult",
+      "blurb": "Embroider your own holiday cards with textile artist Bea Byrne while learning three embroidery stitches and choosing your colors and designs.",
+      "photoRef": "places/ChIJ9cJggsdKjoARoiQXrLqm_dM/photos/AV-0GLddFK5ZmQyk0zhWxQrSXLPpS8xcm9IJN7Mgx-KPZvJv-Z7ZbSO_z3UsgbkoIsqv1_DzGnRKy61g9HsGszdtrIYwXdbeCvJj5MO-N6bEhiZuBUsNRxGXh1-1a7dj-WMiM6ifL4g7t8tMRWGfE_cLX5AOIpg8JGMSJgDf6U-jWZc9QR4ccSKPpAyAYSLD6COElMzPL5fHq-EFQQJMkh60b8Ig1DJB1oqB2VidOIQ9V8_lcfR_kqYlAJhmie-mCk1_Tz3mQKJECyptI6DFeqe6jR4PH7r6k0k1u8AW6W9ogKa9ZZNJ_o6N5-tdY9AMTi3BuNmZtsugLpzozK93tAUzzu4oNn3XKX3diQP_qoO_eAAChmSEwJ3Dho0VWy_pIr7IvaAt1-MYo5QT4Kbuylm6E4RZqjCISuvg4AYcbH2hy7mGWg",
+      "firstSeenAt": "2026-11-19T02:35:24.038Z"
+    },
+    {
       "id": "sccl-6af3996f899b61003312ce4f",
       "title": "Baby Lapsit for Ages 0 - 18 Months",
       "date": "2026-12-10",
@@ -115124,6 +115203,32 @@
       "firstSeenAt": "2026-12-06T22:14:23.411Z"
     },
     {
+      "id": "sjpl-68fc01d5d272945e0068f2b4",
+      "title": "Arts and Crafts for Adults: Felt Ornaments",
+      "date": "2026-12-10",
+      "displayDate": "Thu, Dec 10",
+      "time": "1:00 PM",
+      "endTime": "2:30 PM",
+      "venue": "Pearl Avenue Library",
+      "address": "4270 Pearl Ave. San Jose",
+      "city": "san-jose",
+      "registration": "full",
+      "registrationClosesBy": "2026-12-10T21:00:00.000Z",
+      "category": "arts",
+      "cost": "free",
+      "description": "Spend a relaxing afternoon making your own festive felt ornaments. All tools and supplies are provided. No previous experience necessary. Free. Registration required. This program is generously sponsored by the Pearl Avenue Friends of the Library. This event is part of our Winter Holidays and Christmas celebrations at the library.",
+      "sourceAudiences": [
+        "Adults, ages 18+"
+      ],
+      "url": "https://sjpl.bibliocommons.com/events/68fc01d5d272945e0068f2b4",
+      "source": "San Jose Public Library",
+      "kidFriendly": false,
+      "audienceAge": "adult",
+      "blurb": "Make festive felt ornaments at this craft session for adults. No previous experience is needed.",
+      "image": "https://images.unsplash.com/photo-1599601821513-00e3f9fa1e6a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw1fHxwYWludCUyMGJydXNoZXMlMjB3YXRlcmNvbG9yJTIwcGFsZXR0ZXxlbnwxfDJ8fHwxNzk2MzE4MjQ0fDA&ixlib=rb-4.1.0&q=80&w=400",
+      "firstSeenAt": "2026-12-06T22:14:23.411Z"
+    },
+    {
       "id": "sjpl-690ce4919b879341009474a6",
       "title": "Bilingual Family Storytime / Hora de Cuentos & Stay and Play",
       "date": "2026-12-10",
@@ -115147,6 +115252,32 @@
       "blurb": "Join the whole family for bilingual stories, rhymes, fingerplays, and movement activities, then stay for play time afterward at Hillview Library on Thursday morning.",
       "image": "https://images.unsplash.com/photo-1709385283561-2f1cb9259df4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw0fHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
       "firstSeenAt": "2026-12-06T22:14:23.411Z"
+    },
+    {
+      "id": "sjpl-692e0f52f8747e3e0024fb19",
+      "title": "Health Insurance Counseling & Advocacy Program (HICAP)",
+      "date": "2026-12-10",
+      "displayDate": "Thu, Dec 10",
+      "time": "1:00 PM",
+      "endTime": "4:00 PM",
+      "venue": "Bascom Library",
+      "address": "1000 S. Bascom Ave San Jose",
+      "city": "san-jose",
+      "registration": "appointment-only",
+      "category": "community",
+      "cost": "free",
+      "description": "Counseling is free, and registration is required. To schedule a one-on-one appointment, call (408) 350-3239 Monday through Friday between 8 AM and 5 PM. Do you have questions about Medicare or Medi-Cal? Sourcewise's HICAP counselors offer one-on-one counseling for those looking to make an informed decision about their Medicare and Medi-Cal options. HICAP counselors answer questions about Original Medicare (Parts A and B), Medicare Advantage plans (Part C), prescription drug coverage (Part D), supplemental insurance (Medigap), Medicare programs for people with limited incomes, Medicare and Medi-Cal options, and how to avoid Medicare fraud. Appointments are available in other languages upon request. HICAP counselors do not sell insurance, endorse insurance companies, or have ties to insurers. HICAP's goal is to inform and educate the community so that individuals can make an informed decision about their healthcare options.",
+      "sourceAudiences": [
+        "Adults, ages 18+",
+        "Seniors, ages 65+"
+      ],
+      "url": "https://sjpl.bibliocommons.com/events/692e0f52f8747e3e0024fb19",
+      "source": "San Jose Public Library",
+      "kidFriendly": false,
+      "audienceAge": "adult",
+      "blurb": "Sit down with a HICAP counselor for a free one-on-one session on your Medicare and Medi-Cal questions, booked ahead by phone.",
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/75f05043ac456df6aa79ea69b1863703/sourcewiselogo.jpg",
+      "firstSeenAt": "2026-12-07T02:37:08.708Z"
     },
     {
       "id": "sjpl-6933313904caba2f00d37113",
@@ -115269,6 +115400,31 @@
       "kidFriendly": false,
       "audienceAge": "adult",
       "blurb": "Practice English grammar and vocabulary with other adult learners at the Vineland Library's intermediate ELL club.",
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/18995efd4b02a21729f627925be92e5f/sjplbet_learnenglish.png",
+      "firstSeenAt": "2026-12-07T23:18:40.714Z"
+    },
+    {
+      "id": "sjpl-694450aa571fb4d550be62cc",
+      "title": "ELL Advanced English: Conversation Club",
+      "date": "2026-12-10",
+      "displayDate": "Thu, Dec 10",
+      "time": "1:00 PM",
+      "endTime": "2:00 PM",
+      "venue": "Vineland Library",
+      "address": "1450 Blossom Hill Rd San Jose",
+      "city": "san-jose",
+      "category": "education",
+      "cost": "free",
+      "description": "Do you want to build your English-language skills and your confidence? The English Language Learner (ELL) Conversation Club is a welcoming and respectful environment for adult learners to practice their English conversation skills. Participants can build their speaking and listening skills and learn about American culture, common phrases, and idioms. Suggested for intermediate or advanced English language learners. No registration required. The ELL Conversation Club meets weekly in the library's Community Room with a trained facilitator. Vineland's English Learning series includes these programs. ELL Beginning English: The Basics is for beginners with limited English skills (approximately levels 0–2). ELL Intermediate English: Grammar and Vocabulary Club is for intermediate learners who know some English and want to develop more advanced skills (approximately levels 2–3). ELL Advanced English: Conversation Club is for advanced learners who want to practice speaking and listening and learn about American culture and idioms (approximately levels 3–4). ELL Writing Club helps learners from high beginner through advanced develop and practice their English writing skills (approximately levels 2–4).",
+      "sourceAudiences": [
+        "Adults, ages 18+",
+        "Seniors, ages 65+"
+      ],
+      "url": "https://sjpl.bibliocommons.com/events/694450aa571fb4d550be62cc",
+      "source": "San Jose Public Library",
+      "kidFriendly": false,
+      "audienceAge": "adult",
+      "blurb": "Practice English conversation with fellow adult learners at the Vineland Library's advanced ELL conversation club.",
       "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/18995efd4b02a21729f627925be92e5f/sjplbet_learnenglish.png",
       "firstSeenAt": "2026-12-07T23:18:40.714Z"
     },
@@ -115630,6 +115786,57 @@
       "firstSeenAt": "2026-12-07T23:18:40.714Z"
     },
     {
+      "id": "sjpl-6a99d554aafa61002961600d",
+      "title": "Reading to Children",
+      "date": "2026-12-10",
+      "displayDate": "Thu, Dec 10",
+      "time": "2:00 PM",
+      "endTime": "3:00 PM",
+      "venue": "Joyce Ellington Library",
+      "address": "491 E. Empire St San Jose",
+      "city": "san-jose",
+      "category": "family",
+      "cost": "free",
+      "description": "Participating in the Reading to Children program is a great way for children to develop their imagination and spark a love for books, reading, and learning. Children will enjoy one-on-one or small-group interactions with our librarian. Kids are also welcome to practice reading aloud. Reading to Children will take place in the Children's Area.",
+      "sourceAudiences": [
+        "Kids, ages 5-10",
+        "Young Children, ages 0-5"
+      ],
+      "url": "https://sjpl.bibliocommons.com/events/6a99d554aafa61002961600d",
+      "source": "San Jose Public Library",
+      "kidFriendly": true,
+      "audienceAge": "kids",
+      "blurb": "Kids can join a librarian one-on-one or in a small group at Joyce Ellington Library. They can also practice reading aloud.",
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/f367c5a8f941de8b0745986021955eb2/Readingtochildren1780x445.png",
+      "firstSeenAt": "2026-12-07T02:37:08.708Z"
+    },
+    {
+      "id": "sjpl-6aa49028101eb7003f2f6e04",
+      "title": "Line Dancing for Beginners / Improvers",
+      "date": "2026-12-10",
+      "displayDate": "Thu, Dec 10",
+      "time": "1:30 PM",
+      "endTime": "2:30 PM",
+      "venue": "Calabazas Library",
+      "address": "1230 S Blaney Ave San Jose",
+      "city": "san-jose",
+      "category": "arts",
+      "cost": "free",
+      "description": "Volunteer instructor Audrey Chen leads indoor line dancing classes set to music. Schedule: Thursdays, 1:30 PM - 2:30 PM. September: 3, 10, 17, 24; October: 1, 8, 15, 22, 29; November: 5, 12, 19; December: 3, 10, 17. Admission is free and space is limited. Tickets are available at the desk 30 minutes before the class. Everyone attending must be present to get a ticket. First-time participants will need to sign a waiver form.",
+      "sourceAudiences": [
+        "Adults, ages 18+",
+        "Seniors, ages 65+"
+      ],
+      "attendanceNote": "Admission is free, and space is limited. Tickets are available at the desk 30 minutes before the program. Everyone attending must be present to get a ticket.",
+      "url": "https://sjpl.bibliocommons.com/events/6aa49028101eb7003f2f6e04",
+      "source": "San Jose Public Library",
+      "kidFriendly": false,
+      "audienceAge": "adult",
+      "blurb": "Practice line dancing indoors to music with volunteer instructor Audrey Chen.",
+      "image": "https://images.unsplash.com/photo-1772452591742-711023a30e09?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw3fHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
+      "firstSeenAt": "2026-12-06T22:14:23.411Z"
+    },
+    {
       "id": "sjpl-6ab2adbb8cf597003f95a29b",
       "title": "Baby Lapsit Storytime",
       "date": "2026-12-10",
@@ -115680,6 +115887,80 @@
       "firstSeenAt": "2026-12-06T22:14:23.411Z"
     },
     {
+      "id": "sjpl-6ad91580de300e00451bee57",
+      "title": "Social Workers in the Library Drop-In Hours",
+      "date": "2026-12-10",
+      "displayDate": "Thu, Dec 10",
+      "time": "3:00 PM",
+      "endTime": "6:00 PM",
+      "venue": "Tully Library",
+      "address": "880 Tully Rd San Jose",
+      "city": "san-jose",
+      "category": "community",
+      "cost": "free",
+      "description": "The Social Workers in the Library program offers free advice, information about social services, and referrals. Staff can meet with you without judgment and help you find shelter, food, showers, mental health services, legal help, and more. No registration is required. Disclaimer: SJPL's Social Work in the Library does not establish a social worker-client relationship. SJPL does not offer case management or extensive follow-up services. We'll do our best to connect you with resources that meet your needs. Asesoramiento, información y referencias. Este programa ofrece sin costo información y referencias sobre servicios sociales. Nuestro personal puede reunirse con usted, abordar sus necesidades sin juicio y ayudarle a encontrar dónde ir para obtener refugio, comida, duchas, servicios de salud mental, ayuda legal y más. Gratis. No se requiere registro. Aviso: El Trabajo Social en la Biblioteca de SJPL no establece una relación de Trabajador Social-Cliente. SJPL no ofrece gestión de casos ni servicios de seguimiento extensos. Haremos todo lo posible por ponerle en contacto con cualquier recurso que conozcamos y que pueda satisfacer sus necesidades. Tư vấn, thông tin và giới thiệu. Nhân Viên Xã Hội trong Thư Viện cung cấp miễn phí thông tin về những dịch vụ xã hội và giới thiệu. Nhân viên của chúng tôi có thể gặp gỡ bạn, tiếp cận với nhu cầu của bạn mà không đánh giá, và giúp bạn tìm những nơi để đến trú ẩn, thực phẩm, tắm rửa, những dịch vụ sức khoẻ tâm thần, trợ giúp pháp lý, và nhiều hơn nữa. Miễn phí. Không bắt buộc phải đăng ký. Từ chối trách nhiệm: Nhân Viên Xã Hội của SJPL trong Thư Viện không thiết lập mối quan hệ giữa một nhân viên xã hội và khách hàng. SJPL không cung cấp quản lý các trường hợp hoặc dịch vụ theo dõi mở rộng. Chúng tôi sẽ cố gắng hết sức để kết nối bạn với bất kỳ nguồn nào chúng tôi biết có thể phù hợp với nhu cầu của bạn.",
+      "sourceAudiences": [
+        "Adults, ages 18+"
+      ],
+      "url": "https://sjpl.bibliocommons.com/events/6ad91580de300e00451bee57",
+      "source": "San Jose Public Library",
+      "kidFriendly": false,
+      "audienceAge": "adult",
+      "blurb": "Stop by the drop-in table at Tully Library to ask a social worker for free social service information and referrals.",
+      "image": "https://images.unsplash.com/photo-1709385283561-2f1cb9259df4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw0fHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
+      "firstSeenAt": "2026-12-08T03:22:15.977Z"
+    },
+    {
+      "id": "sjpl-6aea769c377296003a50de3e",
+      "title": "ESL Class for Beginners (Level 0-1) / Clase de inglés para principiantes (Nivel 0-1)",
+      "date": "2026-12-10",
+      "displayDate": "Thu, Dec 10",
+      "time": "1:00 PM",
+      "endTime": "2:30 PM",
+      "venue": "Educational Park Library",
+      "address": "1772 Educational Park Dr. San Jose",
+      "city": "san-jose",
+      "registration": "required",
+      "category": "education",
+      "cost": "free",
+      "description": "Start your English learning journey in a friendly and inclusive classroom! Build an everyday English vocabulary and learn basic grammar. Practice reading simple texts and writing basic sentences to gain confidence using English in daily life. Previous assessment and registration are required. ¡Comienza tu camino para aprender inglés en un ambiente amigable e inclusivo! Aprende vocabulario en inglés para la vida diaria y conceptos básicos de gramática. Practica la lectura de textos sencillos y la escritura de oraciones básicas para usar el inglés con más confianza. El cupo es limitado. Se requieren una evaluación y una inscripción previas.",
+      "sourceAudiences": [
+        "Adults, ages 18+"
+      ],
+      "attendanceNote": "Register now—space is limited! Previous assessment and registration are required.",
+      "url": "https://sjpl.bibliocommons.com/events/6aea769c377296003a50de3e",
+      "source": "San Jose Public Library",
+      "kidFriendly": false,
+      "audienceAge": "adult",
+      "blurb": "Build everyday English vocabulary, learn basic grammar, and practice reading and writing simple sentences in this beginner ESL class.",
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/25cf82f6f04309a17afd30b9342aff16/UntitledDesign(23).png",
+      "firstSeenAt": "2026-12-07T19:09:33.766Z"
+    },
+    {
+      "id": "sjpl-6b06060b3377ce00332d69b3",
+      "title": "Fall Finals Study Hall",
+      "date": "2026-12-10",
+      "displayDate": "Thu, Dec 10",
+      "time": "3:00 PM",
+      "endTime": "6:30 PM",
+      "venue": "Almaden Library",
+      "address": "6445 Camden Ave. San Jose",
+      "city": "san-jose",
+      "category": "community",
+      "cost": "free",
+      "description": "Need a place to study? Almaden Library will open its Program Room as additional quiet study space after school. The room will be open from 3:00 PM until 30 minutes before the library closes on weekdays from Monday, December 7, through Wednesday, December 16, except Tuesday, December 8. On December 14–16, the room will open at 1 PM. Light refreshments will be provided.",
+      "sourceAudiences": [
+        "Teens, ages 12-18"
+      ],
+      "url": "https://sjpl.bibliocommons.com/events/6b06060b3377ce00332d69b3",
+      "source": "San Jose Public Library",
+      "kidFriendly": true,
+      "audienceAge": "kids",
+      "blurb": "Study in the Almaden Library Program Room, opened as extra quiet space after school during finals.",
+      "image": "https://images.unsplash.com/photo-1772452591742-711023a30e09?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw3fHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
+      "firstSeenAt": "2026-12-08T03:22:15.977Z"
+    },
+    {
       "id": "sjpl-6b11f291bc2a23003352ed29",
       "title": "Winter Holidays Storytime",
       "date": "2026-12-10",
@@ -115703,6 +115984,32 @@
       "blurb": "Hear stories and songs about winter holidays and traditions from around the world in a festive storytime for children.",
       "image": "https://images.unsplash.com/photo-1709385283561-2f1cb9259df4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw0fHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
       "firstSeenAt": "2026-12-06T22:14:23.411Z"
+    },
+    {
+      "id": "sjpl-6b172bf8bc2a230033558718",
+      "title": "Rose STEM Arts & Crafts: Make a Snow Globe",
+      "date": "2026-12-10",
+      "displayDate": "Thu, Dec 10",
+      "time": "3:00 PM",
+      "endTime": "4:00 PM",
+      "venue": "Rose Garden Library",
+      "address": "1580 Naglee Ave. San Jose",
+      "city": "san-jose",
+      "category": "arts",
+      "cost": "free",
+      "description": "Capture the season in a snow globe that you can take home! Add decorations, glitter, and liquid, then shake it up and watch it swirl!",
+      "sourceAudiences": [
+        "Kids, ages 5-10",
+        "Pre-Teens, ages 10-12",
+        "Teens, ages 12-18"
+      ],
+      "url": "https://sjpl.bibliocommons.com/events/6b172bf8bc2a230033558718",
+      "source": "San Jose Public Library",
+      "kidFriendly": true,
+      "audienceAge": "kids",
+      "blurb": "Make a snow globe to take home. Add decorations, glitter, and liquid, then shake the globe and watch the glitter swirl.",
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/8ef1d7bb7b5a81da24ec569531f45f74/MakeYourOwnSnowGlobeTRIMMED.jpg",
+      "firstSeenAt": "2026-12-07T23:18:40.714Z"
     },
     {
       "id": "stanford-52941065398626-2026-12-10",
