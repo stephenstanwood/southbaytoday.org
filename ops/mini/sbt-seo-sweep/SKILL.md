@@ -5,8 +5,8 @@ description: Weekly combined Search Console, product, editorial, source, traffic
 
 # South Bay Today weekly SEO and growth review
 
-Runs Tuesday 01:15 Pacific as the native `sbt-seo-sweep` Codex automation on
-Stephen's Mac Mini. The scheduled source checkout is
+Runs Tuesday 01:15 Pacific through the Mini LaunchAgent
+`dev.stanwood.efficiency.sbt-seo-sweep`. The scheduled source checkout is
 `/Users/stephenstanwood/Projects/southbaytoday.org`; source edits and builds run
 in a prepared isolated worktree, never in that shared scheduled checkout.
 Inspect Google Search Console in the browser, ship high-confidence technical
@@ -301,7 +301,7 @@ require Stephen. Stage only files necessary for the verified improvement.
    property; 28-day search comparison; 7/30-day traffic comparisons; source
    and product findings; changes, checks, deployment proof and unresolved work.
 5. Keep routine success, shipped changes, and unchanged findings in the saved
-   receipt and native run chat. Call
+   receipt and saved run result. Call
    `node ops/mini/sbt-seo-sweep/send-seo-dm.mjs --outcome no_change "🔍 SBT SEO sweep — report saved: EXACT PATH"`
    to clear any recovered failure locally without sending a message.
    For a genuine decision or human-only blocker, use the same helper with
