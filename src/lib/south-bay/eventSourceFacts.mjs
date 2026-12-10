@@ -1715,6 +1715,13 @@ const CORRECTIONS = [
     facts: { kidFriendly: true },
     appendAttendanceNote: "Everyone needs a ticket, including children. The theater offers no lap seats.",
   })),
+  // The dance company's public matinee is designed for young children.
+  // https://www.sjdt.org/once-upon-a-nutcracker/
+  {
+    date: "2026-12-11",
+    url: "https://www.sanjose.org/events/once-upon-a-nutcracker",
+    facts: { kidFriendly: true, audienceAge: "kids" },
+  },
   // Silicon Valley Shakespeare's box office lists December 4 at 7:30 PM.
   // The venue's 6 PM page directs readers to the producer for tickets.
   // The producer also rates the show for all ages.

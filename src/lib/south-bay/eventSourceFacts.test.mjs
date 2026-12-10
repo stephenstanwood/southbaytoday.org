@@ -2932,6 +2932,26 @@ test("the Hip Hop Nutcracker welcomes families and requires a ticket for each ch
   }
 });
 
+test("Once Upon a Nutcracker's public matinee is a ballet for young audiences", () => {
+  const matinee = {
+    date: "2026-12-11", time: "1:00 PM", category: "arts",
+    title: "Once Upon a Nutcracker", kidFriendly: false, audienceAge: "all",
+    url: "https://www.sanjose.org/events/once-upon-a-nutcracker",
+  };
+  const reviewed = { ...matinee, kidFriendly: true, audienceAge: "kids" };
+  assert.deepEqual(applyVerifiedEventFacts(matinee), reviewed);
+  assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+
+  const otherDate = { ...matinee, date: "2026-12-12" };
+  const fullBallet = {
+    ...matinee,
+    title: "The Original San Jose Nutcracker",
+    url: "https://www.sanjose.org/theaters/events/original-san-jose-nutcracker",
+  };
+  assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
+  assert.equal(applyVerifiedEventFacts(fullBallet), fullBallet);
+});
+
 test("the Christmas Carol opening follows the producer's dated sold-out performance", () => {
   const show = {
     date: "2026-12-04", title: "A Christmas Carol presented by Silicon Valley Shakespeare",
