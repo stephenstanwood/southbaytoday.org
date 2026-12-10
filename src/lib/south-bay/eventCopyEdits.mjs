@@ -15,6 +15,10 @@ const SCCLD_SENSORY_PLAY_AUDIENCE_EDIT = [
   "The program is for babies and toddlers with their parents or caregivers.",
 ];
 
+const SCCLD_WHY_WE_SLEEP_TITLE_EDIT = [
+  /\bWhy we sleep: unlocking the power of sleep and dreams\b/gi,
+  "Why We Sleep: Unlocking the Power of Sleep and Dreams",
+];
 const SCCLD_BOOK_DISCUSSION_EDITS = [
   ["our monthly book club meeting, as we discuss", "our monthly book club meeting to discuss"],
   ["Space is limited, and regular/ongoing attendees do not need to register.", "Space is limited. Regular attendees do not need to register."],
@@ -118,6 +122,7 @@ const SJPL_EASY_TECH_VOICE_ASSISTANT_COPY = "On November 28, learn to turn on an
 // https://www.vexrobotics.com/v5/products/vexcode
 // Description normalization can split the already-correct spelling into "VE Xcode".
 const SJPL_VEXCODE_EDIT = [/\b(?:VEX\s*code|VE Xcode)\b/gi, "VEXcode"];
+const SJPL_MOEMS_EDIT = [/\bMoems(?= (?:Math Olympiad|math competition|competition)\b)/gi, "MOEMS"];
 const SJPL_BRANCH_BUDDY_TASKS = [
   "Book cover cleaning – Use disinfecting wipes to reinvigorate dingy books.",
   "Bookshelves – Dust shelves and organize library materials.",
@@ -457,6 +462,13 @@ const EDITS = {
         "wipe down tabletops and clean windows. They pick up litter and sweep outside the library. Volunteers must stay for the full session. " +
         "Anyone under 15 must volunteer with a parent or guardian. No experience or special skills are needed.",
       ],
+      [
+        "They also check books for torn pages, pen marks, or other damage, wipe down tabletops and clean windows. " +
+        "They pick up litter and sweep outside the library.",
+        "They also check books for torn pages, pen marks, or other damage. " +
+        "They wipe down tabletops, clean windows, pick up litter, and sweep outside the library.",
+      ],
+      SJPL_MOEMS_EDIT,
       [
         "Registration required. To make an appointment, stop by the Vineland Library or call us at 408-808-3000.",
         "Appointments are required. To book one, visit Vineland Library or call 408-808-3000.",
@@ -3653,6 +3665,7 @@ const EDITS = {
       ],
     ],
     blurb: [
+      SJPL_MOEMS_EDIT,
       [
         "Learn JavaScript coding and robotics by programming a Sphero Bolt on iPads, with a program geared to kids in grades 4-8.",
         "Kids in grades 4–8 can use iPads to program Sphero Bolt robots and learn JavaScript and robotics.",
@@ -4398,6 +4411,7 @@ const EDITS = {
   },
   "Santa Clara County Library": {
     title: [
+      SCCLD_WHY_WE_SLEEP_TITLE_EDIT,
       [/^Campbell Library Closes at 5pm for Christmas$/gi, "Campbell Library Closes at 5 p.m. on Christmas Eve"],
       [/^Los Altos Library Closes at 5pm for Christmas Eve$/gi, "Los Altos Library Closes at 5 p.m. on Christmas Eve"],
       [/^Winter Origami for School Age Kids$/g, "Winter Origami for School-Age Kids"],
@@ -4436,6 +4450,7 @@ const EDITS = {
       SCCLD_ONLINE_REGISTRATION_EDIT,
     ],
     description: [
+      SCCLD_WHY_WE_SLEEP_TITLE_EDIT,
       [
         /^Open to all adults who love to read and discuss non-fiction(?:al)? literature\./g,
         "Open to all adults who love to read and discuss nonfiction.",
@@ -5203,6 +5218,7 @@ const EDITS = {
       ],
     ],
     blurb: [
+      SCCLD_WHY_WE_SLEEP_TITLE_EDIT,
       [
         "Work on your own family history research alongside other genealogy hobbyists, using whatever computer, reference materials, or notebook you bring.",
         "Work on your family history research alongside other genealogy hobbyists. Bring what you need, such as a computer, reference materials, or a notebook.",
