@@ -124,6 +124,14 @@ test("the library's open game and craft gathering is a community event", async (
   assert.equal(inferCategory("Community Game & Craft Day", "Learn a new game, work on a craft, and meet fellow hobbyists.", "", "Santa Teresa Library"), "community");
 });
 
+test("Hillview's Game Zone stays under community when its description mentions learning rules", async () => {
+  const { inferCategory } = await import("../generate-events.mjs");
+  assert.equal(inferCategory(
+    "Game Zone", "Learn the basics, play video, board and card games, or hang out in the Teen Room.",
+    "", "Hillview Library", ["Pre-Teens, ages 10-12", "Teens, ages 12-18"],
+  ), "community");
+});
+
 test("the library's mindfulness session stays in Community when it moves to the art center", async () => {
   const { inferCategory } = await import("../generate-events.mjs");
   assert.equal(inferCategory(

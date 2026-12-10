@@ -3777,6 +3777,9 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
   if (isBookstoreVenue) return "arts";
   // Library board game sessions and Family Bingo are open play for families.
   if (/\blibrary\b/.test(venueLower) && /^(?:board game zone|family bingo)$/.test(titleLower.trim())) return "family";
+  // Hillview's Game Zone is drop-in recreation for preteens and teens.
+  // https://sjpl.bibliocommons.com/v2/events/6a67cb469943bdf31ea202fe
+  if (venueLower === "hillview library" && titleLower.trim() === "game zone") return "community";
   // Library LEGO clubs can list a grade range without saying "kids" in the copy.
   if (/\blibrary\b/.test(venueLower) && /^lego club$/.test(titleLower.trim())
       && audienceLabelsInviteKids(sourceAudiences)) return "family";
