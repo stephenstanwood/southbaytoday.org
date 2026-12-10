@@ -149,6 +149,24 @@ function normalizeAges(ages) {
   return { min, max, unit: ages.unit === "grades" ? "grades" : "years" };
 }
 
+/** The camp's own words on who may attend ("Girls only, rising grades 6–9",
+ *  "Age 5 by the first day. Independent toileting required."), shown on the
+ *  camp's page under its age range. The data keeps them in `ages.sourceGrade`.
+ *  Sentences about how the data was worked out ("Ages converted from grades.")
+ *  are ours, not the camp's, and are dropped. */
+export function eligibilityText(ages) {
+  const text = typeof ages?.sourceGrade === "string" ? ages.sourceGrade.replace(/\s+/g, " ").trim() : "";
+  if (!text) return null;
+  const kept = text
+    .split(/(?<=\.)\s+/)
+    .filter((sentence) => !/\b(?:converted|estimated)\b/i.test(sentence))
+    .join(" ")
+    .replace(/\bin the posted (\d{4} sessions?)\b/g, "in the $1")
+    .replace(/(\d)-(\d)/g, "$1–$2")
+    .trim();
+  return kept || null;
+}
+
 function normalizeSessions(dates, term, name) {
   if (!Array.isArray(dates)) return [];
   return dates
@@ -251,6 +269,7 @@ export function normalizeRecord(raw, urls) {
   const kind = raw.kind === "overnight" ? "overnight" : "day";
   const topics = (Array.isArray(raw.topics) ? raw.topics : []).filter((t) => t in TOPIC_LABELS);
   const aid = raw.financialAid === "yes" || raw.financialAid === "no" ? raw.financialAid : "not stated";
+  const eligibility = eligibilityText(raw.ages);
 
   return {
     program: {
@@ -265,6 +284,7 @@ export function normalizeRecord(raw, urls) {
       ...labels,
       address,
       ages: normalizeAges(raw.ages),
+      ...(eligibility && { eligibility }),
       season,
       term,
       sessions,
