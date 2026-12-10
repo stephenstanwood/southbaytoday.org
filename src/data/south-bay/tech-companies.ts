@@ -4009,7 +4009,7 @@ export interface TechMilestone {
   id: string;
   company: string;
   city: string;           // headquarters associated with the milestone
-  foundedYear: number;
+  foundedYear: number;    // year of the milestone, such as a founding, launch, or IPO
   month: number;          // 1-12
   day: number;            // day used for the display window and anniversary posts
   tagline: string;        // one-line company description

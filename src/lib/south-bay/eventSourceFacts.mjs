@@ -238,6 +238,23 @@ const CORRECTIONS = [
     url: "https://www.cupertino.gov/Meetings/Notice-of-Neighborhood-Meeting",
     facts: { category: "community" },
   },
+  // The Berryessa listing still allows walk-ins to take forfeited seats
+  // when the signup panel shows that advance registration is full.
+  {
+    date: "2026-12-13",
+    matches: event => /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/6b0cc404d1d542002cca2b68\/?$/.test(event.url || "")
+      && /\bRegistrants who are more than 15 minutes late may lose their registered spot to a walk-in participant\b/i.test(event.description || ""),
+    appendAttendanceNote: "Walk-ins may take spots released by registrants who are more than 15 minutes late.",
+  },
+  // Cambrian advertises a printer demonstration and a possible giveaway.
+  {
+    date: "2026-12-13",
+    url: "https://sjpl.bibliocommons.com/events/6a060f20748daf857d58a480",
+    aliasUrls: ["https://sjpl.bibliocommons.com/v2/events/6a060f20748daf857d58a480"],
+    facts: {
+      blurb: "Learn the basics of Tinkercad and watch a 3D printer demonstration. Participants may receive a 3D-printed giveaway.",
+    },
+  },
   // Both Calabazas workshops have participants design in Tinkercad and pick
   // up the resulting print later. The December 12 project is a snowflake.
   ...["69ebedec1e64afd01e6b7c52", "6a945a1a29a7dd0d6747c642"].map(id => ({
@@ -3194,6 +3211,9 @@ const CORRECTIONS = [
     ["2026-11-22", "6ac6a0e7fee2d21deb21c21a", "Bascom Library"],
     ["2026-12-10", "6a83721e4cb69d003e216ef6", "Bascom Library"],
     ["2026-12-12", "6a3f10c0f56bd86e00b95e70", "Alum Rock Library"],
+    ["2026-12-13", "6ac6a10829c3d600332e5407", "Bascom Library"],
+    ["2026-12-13", "6a3f10cc4407827f8aa7ada5", "Alum Rock Library"],
+    ["2026-12-13", "6a88a8afb2047800299484a6", "Alum Rock Library"],
   ].map(([date, id, venue]) => ({
     date,
     matches: event => event.registration === REGISTRATION_REQUIRED
