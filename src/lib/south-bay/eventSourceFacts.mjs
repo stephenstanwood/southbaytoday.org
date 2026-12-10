@@ -22,6 +22,12 @@ const RINCONADA_STUDY_COPY = [[RINCONADA_STUDY_END, "Wednesday, December 9: 4:00
 const CAMBRIAN_OPENING_TICKETS = /\s*(?:A limited number of tickets will be distributed at the Information Desk when the Library opens|The library starts handing out a limited number of tickets at the information desk when the branch opens)\./i;
 const STORYTIME_EARLY_TICKETS = /\s*A limited number of tickets will be distributed at the Information Desk 30 minutes prior to the start of Storytime\./i;
 
+const MAHJONG_HEALTH_COPY = [
+  /(^|\s+)(?:Did you know\?\s+)?Playing Mahjong (?:helps improve|improves) cognitive function, helps reduce stress, and creates a sense of community\.(\s+|$)/gi,
+  (_match, before, after) => before && after ? " " : "",
+];
+const MAHJONG_DROP_IN_NOTE = "The library allows drop-ins if space is available.";
+
 const CALABAZAS_MANDARIN_ART_DESCRIPTION = "This second-Thursday family session offers art activities in Mandarin and English.";
 const CALABAZAS_MANDARIN_ART_BLURB = "Join a family art activity in Mandarin and English at Calabazas Library's second-Thursday session.";
 
@@ -3355,10 +3361,7 @@ const CORRECTIONS = [
     date,
     url: `https://sjpl.bibliocommons.com/events/${id}`,
     aliasUrls: [`https://sjpl.bibliocommons.com/v2/events/${id}`],
-    copyReplacements: [[
-      /(^|\s+)(?:Did you know\?\s+)?Playing Mahjong (?:helps improve|improves) cognitive function, helps reduce stress, and creates a sense of community\.(\s+|$)/gi,
-      (_match, before, after) => before && after ? " " : "",
-    ]],
+    copyReplacements: [MAHJONG_HEALTH_COPY],
   })),
   {
     date: "2026-11-25",
@@ -4640,6 +4643,33 @@ const CORRECTIONS = [
     date: "2027-02-06",
     url: "https://www.sanjose.org/theaters/events/2026-27-wayv-concert-tour-born-way-usa",
     copyReplacements: [[/\bWay V\b/g, "WayV"]],
+  },
+  // Career Pathways is a museum program. The event's ticket link goes to
+  // regular museum admission for December 13.
+  // https://www.cdm.org/event/career-pathways/
+  {
+    date: "2026-12-13",
+    url: "https://www.cdm.org/event/career-pathways/",
+    facts: { cost: "paid", costNote: "Included with museum admission." },
+  },
+  // The museum's December 10 newsletter confirms its December 18 admission
+  // discount. The discount amount belongs in the copy, not in the ticket price.
+  // https://www.cdm.org/recurring-event/discover-the-holidays-at-the-purple-museum/
+  {
+    date: "2026-12-18",
+    matches: event => event.title === "Ugly Sweater Day at the Purple Museum"
+      && event.url === "https://www.cdm.org/recurring-event/discover-the-holidays-at-the-purple-museum/",
+    facts: { cost: "paid", costNote: "Museum admission required.", kidFriendly: true },
+  },
+  // Midpen links this occurrence to a sold-out reservation page.
+  // https://www.eventbrite.com/e/tails-twilight-trails-tickets-2003511658303
+  {
+    date: "2026-12-13",
+    url: "https://www.openspace.org/events/guided-activities/tails-twilight-trails-4",
+    facts: {
+      registration: REGISTRATION_FULL,
+      attendanceNote: "The organizer's reservation page lists this hike as sold out.",
+    },
   },
   // The museum now has a dedicated page for the December 13 calendar listing.
   // https://www.cdm.org/event/team-quixilver-robotics/
@@ -8561,19 +8591,19 @@ const CORRECTIONS = [
       attendanceNote: "After October 19, Cupertino's city calendar lists $22 residents / $26 nonresidents; its main event page lists $23 / $28. Confirm current pricing with the city. Children must register and attend with an adult; adults do not need to register separately.",
     },
   },
-  // Cupertino's dated occurrence puts both residency rates and mandatory
-  // registration for every child/adult in a Pricing sidebar. Older browser
-  // snapshots only read Cost and omit those terms. Keep this edition correct
-  // through refresh without imposing its prices on another year's event.
-  // https://www.cupertino.gov/Parks-Recreation/Events/Signing-Santa/Signing-Santa-Event
-  // Evidence: docs/qa/2026-10-24-2307-fact-check.md.
+  // The two city pages list different prices. The booking system's public
+  // fee panels give the amounts charged for adult and child registration.
+  // https://anc.apm.activecommunities.com/cupertino/activity/search/detail/28754
+  // https://anc.apm.activecommunities.com/cupertino/activity/search/detail/28755
   {
     date: "2026-12-12",
     url: "https://www.cupertino.gov/Parks-Recreation/Events/Signing-Santa/Signing-Santa-Event",
+    aliasUrls: ["https://www.cupertino.gov/Parks-Recreation/Events/Signing-Santa"],
     facts: {
-      cost: "low", costNote: "$5 residents; $6 nonresidents.",
+      cost: "low",
+      costNote: "Adults $5.23 resident / $7.32 nonresident. Children $10.45 resident / $13.59 nonresident.",
       registration: REGISTRATION_REQUIRED,
-      attendanceNote: "$5 residents; $6 nonresidents. Preregistration is required for every attending child and adult.",
+      attendanceNote: "Preregistration is required for every attending child and adult. Register adults and children separately.",
     },
   },
   // The city's race page publishes separate starts, fees, and audiences.
@@ -10713,15 +10743,22 @@ const CORRECTIONS = [
       },
     ];
   }),
-  // The December 10 Seven Trees form is full, but the dated event description
-  // allows drop-ins if space is available.
+  // Seven Trees allows space-available drop-ins while the booking panel
+  // independently reports the current registration state.
   // https://sjpl.bibliocommons.com/v2/events/6a3dafd3c52cdc3600eceb79
   {
     date: "2026-12-10",
-    matches: event => /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/6a3dafd3c52cdc3600eceb79\/?$/.test(event.url || "")
-      && event.registration === REGISTRATION_FULL
-      && /\bdrop-ins (?:are )?welcome (?:depending on space|if space is available)\b/i.test(event.description || ""),
-    appendAttendanceNote: "Online registration is full. The library allows drop-ins if space is available.",
+    url: "https://sjpl.bibliocommons.com/events/6a3dafd3c52cdc3600eceb79",
+    aliasUrls: ["https://sjpl.bibliocommons.com/v2/events/6a3dafd3c52cdc3600eceb79"],
+    facts: ({ description, attendanceNote }) => {
+      if (!/\bdrop-ins (?:are )?welcome (?:depending on space|if space is available)\b/i.test(description || "")
+          || attendanceNote?.includes(MAHJONG_DROP_IN_NOTE)) return {};
+      return { attendanceNote: [attendanceNote, MAHJONG_DROP_IN_NOTE].filter(Boolean).join(" ") };
+    },
+    copyReplacements: [
+      MAHJONG_HEALTH_COPY,
+      [/\bOnline registration is full\. (?=The library allows drop-ins if space is available\.)/g, ""],
+    ],
   },
   // Cambrian's public event copy and embedded signup instructions give two
   // different ticket pickup times for the same storytime.

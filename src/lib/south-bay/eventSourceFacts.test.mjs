@@ -1698,20 +1698,24 @@ test("the December library listings show conflicting signup terms without a requ
   assert.equal(applyVerifiedEventFacts(differentDate), differentDate);
 });
 
-test("the Seven Trees Mahjong listing retains full signup and explains conditional drop-ins", () => {
+test("Seven Trees Mahjong keeps space-available drop-ins without repeating a stale booking state", () => {
   const event = {
     date: "2026-12-10",
     url: "https://sjpl.bibliocommons.com/v2/events/6a3dafd3c52cdc3600eceb79",
-    registration: "full",
-    description: "Free. Registration required. Drop-ins welcome depending on space.",
-    attendanceNote: "Arrive at the Quiet Study Room.",
+    description: "Play Hong Kong-style mahjong. Playing Mahjong improves cognitive function, helps reduce stress, and creates a sense of community. Free. Registration required. Drop-ins welcome depending on space.",
+    attendanceNote: "Arrive at the Quiet Study Room. Online registration is full. The library allows drop-ins if space is available.",
   };
-  const reviewed = applyVerifiedEventFacts(event);
-  assert.equal(registrationLabel(reviewed), "Registration full");
-  assert.equal(reviewed.attendanceNote, "Arrive at the Quiet Study Room. Online registration is full. The library allows drop-ins if space is available.");
-  assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
-  const reopened = { ...event, registration: "required" };
-  assert.equal(applyVerifiedEventFacts(reopened), reopened);
+  for (const registration of ["required", "full", "closed"]) {
+    const reviewed = applyVerifiedEventFacts({ ...event, registration });
+    assert.equal(reviewed.registration, registration);
+    assert.equal(reviewed.attendanceNote, "Arrive at the Quiet Study Room. The library allows drop-ins if space is available.");
+    assert.equal(reviewed.description, "Play Hong Kong-style mahjong. Free. Registration required. Drop-ins welcome depending on space.");
+    assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+  }
+  const noDropIns = { ...event, description: "Free. Registration required.", attendanceNote: undefined };
+  assert.equal(applyVerifiedEventFacts(noDropIns).attendanceNote, undefined);
+  const statedWaitlist = applyVerifiedEventFacts({ ...event, registration: "full", attendanceNote: "Waitlist closes at 10 AM." });
+  assert.equal(statedWaitlist.attendanceNote, "Waitlist closes at 10 AM. The library allows drop-ins if space is available.");
 });
 
 test("December 5 Berryessa copy drops the old display dates while preserving the 2026 event", () => {
@@ -6222,7 +6226,7 @@ test("Monster Mash discloses conflicting city prices and retains mandatory child
   assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
 });
 
-test("Cupertino's Signing Santa retains resident pricing and registration for every attendee", async () => {
+test("Cupertino's Signing Santa keeps separate adult and child booking fees", async () => {
   const raw = {
     id: "a2b447b7251a", date: "2026-12-12", title: "Signing Santa",
     url: "https://www.cupertino.gov/Parks-Recreation/Events/Signing-Santa/Signing-Santa-Event",
@@ -6233,9 +6237,9 @@ test("Cupertino's Signing Santa retains resident pricing and registration for ev
   const events = [{ ...raw }];
   await resolveEventBlurbs(events, { enabled: false });
   assert.equal(events[0].cost, "low");
-  assert.equal(events[0].costNote, "$5 residents; $6 nonresidents.");
+  assert.equal(events[0].costNote, "Adults $5.23 resident / $7.32 nonresident. Children $10.45 resident / $13.59 nonresident.");
   assert.equal(events[0].registration, "required");
-  assert.match(events[0].attendanceNote, /\$5 residents; \$6 nonresidents/);
+  assert.match(events[0].attendanceNote, /register adults and children separately/i);
   assert.match(events[0].attendanceNote, /every attending child and adult/i);
   for (const field of ["id", "title", "date", "time", "endTime", "venue", "url", "description", "blurb"]) {
     assert.equal(events[0][field], raw[field]);
@@ -6248,6 +6252,22 @@ test("Cupertino's Signing Santa retains resident pricing and registration for ev
     { ...raw, date: "2027-12-12" },
     { ...raw, url: "https://www.cupertino.gov/Parks-Recreation/Events/another-event" },
   ]) assert.equal(applyVerifiedEventFacts(other), other);
+});
+
+test("Midpen's sold-out hike only changes the December 13 occurrence", () => {
+  const hike = {
+    date: "2026-12-13",
+    title: "Tails & Twilight Trails",
+    source: "Midpen Open Space",
+    url: "https://www.openspace.org/events/guided-activities/tails-twilight-trails-4",
+    registration: "required",
+  };
+  const reviewed = applyVerifiedEventFacts(hike);
+  assert.equal(reviewed.registration, "full");
+  assert.match(reviewed.attendanceNote, /sold out/i);
+  assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+  const later = { ...hike, date: "2027-02-21", url: hike.url.replace(/-4$/, "-5") };
+  assert.equal(applyVerifiedEventFacts(later), later);
 });
 
 test("History Park's Halloween Haunt cannot acquire unverified program details from cached copy", async () => {

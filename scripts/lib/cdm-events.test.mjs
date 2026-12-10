@@ -114,6 +114,25 @@ test("December 1 Polar Bear storytime keeps its all-ages audience and named book
   });
 });
 
+test("two December museum newsletter listings retain paid admission", () => {
+  const base = { cost: null, category: "family", source: "City Newsletter" };
+  const career = applyVerifiedEventFacts({
+    ...base, date: "2026-12-13", url: "https://www.cdm.org/event/career-pathways/",
+  });
+  assert.equal(career.cost, "paid");
+  assert.equal(career.costNote, "Included with museum admission.");
+  const sweater = applyVerifiedEventFacts({
+    ...base, date: "2026-12-18", title: "Ugly Sweater Day at the Purple Museum",
+    url: "https://www.cdm.org/recurring-event/discover-the-holidays-at-the-purple-museum/",
+    blurb: "Wear a holiday sweater and save $2 on museum admission.",
+  });
+  assert.equal(sweater.cost, "paid");
+  assert.equal(sweater.kidFriendly, true);
+  assert.equal(sweater.costNote, "Museum admission required.");
+  assert.match(sweater.blurb, /save \$2/);
+  assert.deepEqual(applyVerifiedEventFacts(sweater), sweater);
+});
+
 test("the iceless rink stays listed as an exhibit during its confirmed run", () => {
   const events = [{
     id: "rink-newsletter", title: "Sock Skating at the Children's Discovery Museum",

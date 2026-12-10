@@ -15407,11 +15407,11 @@
       "venue": "Seven Trees Library",
       "address": "3590 Cas Dr. San Jose",
       "city": "san-jose",
-      "registration": "closed",
-      "registrationClosesBy": "2026-12-10T17:00:00.000Z",
+      "registration": "full",
+      "registrationClosesBy": "2026-12-10T18:00:00.000Z",
       "category": "education",
       "cost": "free",
-      "description": "Play Hong Kong-style Mahjong at the library! Seasoned players and beginners are welcome. Learn the basics or refresh your knowledge of the game. You'll learn how to start the game, what the tiles mean, and how to create sets. You'll also learn the rules, including how to play and win. Playing Mahjong improves cognitive function, helps reduce stress, and creates a sense of community. This program is suitable for adults and seniors. Free. Advance registration is required to reserve a spot. Drop-ins are welcome if space is available.",
+      "description": "Play Hong Kong-style Mahjong at the library! Seasoned players and beginners are welcome. Learn the basics or refresh your knowledge of the game. You'll learn how to start the game, what the tiles mean, and how to create sets. You'll also learn the rules, including how to play and win. This program is suitable for adults and seniors. Free. Advance registration is required to reserve a spot. Drop-ins are welcome if space is available.",
       "sourceAudiences": [
         "Adults, ages 18+",
         "Seniors, ages 65+"
@@ -15422,7 +15422,8 @@
       "audienceAge": "adult",
       "blurb": "Learn what the tiles mean and how to build sets and win at Hong Kong-style Mahjong. Beginners and experienced players are welcome.",
       "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/52b7d73bb3d6eb00d9812e987be6e008/crustina-game-7272111_1920.png",
-      "firstSeenAt": "2026-12-07T23:18:40.714Z"
+      "firstSeenAt": "2026-12-07T23:18:40.714Z",
+      "attendanceNote": "Waitlist closes at 10 AM. The library allows drop-ins if space is available."
     },
     {
       "id": "sjpl-6ae0f60c9d27a0004553b6e8",
@@ -24534,12 +24535,12 @@
       "registration": "required",
       "category": "family",
       "cost": "low",
-      "costNote": "$5 residents; $6 nonresidents.",
+      "costNote": "Adults $5.23 resident / $7.32 nonresident. Children $10.45 resident / $13.59 nonresident.",
       "description": "Deaf and hard-of-hearing children, along with their families, are invited to spend time with a Santa who understands sign language! Santa communicates only in sign language, but an interpreter will be on-site to help translate for friends and family. Registration opens in late July.",
       "url": "https://www.cupertino.gov/Parks-Recreation/Events/Signing-Santa/Signing-Santa-Event",
       "source": "City of Cupertino",
       "kidFriendly": true,
-      "attendanceNote": "$5 residents; $6 nonresidents. Preregistration is required for every attending child and adult.",
+      "attendanceNote": "Preregistration is required for every attending child and adult. Register adults and children separately.",
       "audienceAge": "all",
       "blurb": "Meet a sign-language-fluent Santa with an on-site interpreter for deaf and hard-of-hearing families.",
       "photoRef": "places/ChIJY64uQEy0j4ARPwLhW1VLJRI/photos/AV-0GLeEYW82INryIKbReKX8MqKdMh5Sagh_4j416jkf4pLFQW7OCMQCn5bBOzWYMVIW8sZzw0xNd12gMlnBub5hZrAiXLTN26NL-wryaxtiRcHRs6uVQ75jLKS9YID_Kculq7N3OJpXQBFQwHiEirPocpTRz7Vz6jbD_3APZ24qb1R_dttPfgvo_4utzTpqHP5PPRruVM5EUSqbg2_9J7gM95mkEXDF5SkojaDFjdYEfzTMZPPnPeEStZnhiD1h9ztRnxL8LLMTHMzUekhiaTInfdzKGxx1fI-sHoHUdAWZ60yCMR7BBFNhsgx0vRsaZa6M5sJvytdGuhsrh-9Ln5yQ-Z9n3Duwg4v0Bol_41VQpkXjk26xceEEAJlwlVpytF7kZgEfUuOtZm7uapVlvwVWiRnnVthzXUo",
@@ -25250,7 +25251,7 @@
       "address": "Children's Discovery Museum of San Jose, 180 Woz Way, San Jose, CA 95110",
       "city": "san-jose",
       "category": "family",
-      "cost": null,
+      "cost": "paid",
       "description": "Irvington High School students from the Academic Pathways Initiative lead seven hands-on stations where families can explore what doctors, engineers, coders, and lawyers do.",
       "url": "https://www.cdm.org/event/career-pathways/",
       "source": "City Newsletter",
@@ -25258,7 +25259,8 @@
       "audienceAge": "all",
       "blurb": "Try out roles like doctor, engineer, coder, or lawyer at seven hands-on stations led by Irvington High students.",
       "photoRef": "places/ChIJHyD5sa_Mj4ARURwnBwmTwTU/photos/AV-0GLeDW6pnyV1cOryirAw81yM5V1NNMAWA-zwGVdUmJceAaMMzLQ_RxuBNRU73bBZAQNasJ35jWpt-MBuYW4U0E0HdDDNXDBfAXchHqNmPM1hlL-5Jyc2o3YWTb2MS95HoVk2pLNBut4yvndQPXcwZNAWZmXV6OhpmWjkEhlmpJWGxDfDHmoUE9A5wLqPpZAZYeMwlESwofq1wMpYZWxlZrdKM-FGU4ALYq5QsaXW3jkI8zCJaYFM1ZNhDl0eVeCScROOvPS5m8ehrll9CL9-DTXapgHdNOg9AG0tZCiW8VH1AazwAZnXOY7dq3mcmtYCFrymiSE_evqMWQxGk1UXG8yGSfbUSWGPmLvjyhqK4i-2MTk9ccFAZG20UYYHLB8BMhhpgOps6MpY3EP8l0ASV9kAhy98qqbc",
-      "firstSeenAt": "2026-12-10T15:17:30.696Z"
+      "firstSeenAt": "2026-12-10T15:17:30.696Z",
+      "costNote": "Included with museum admission."
     },
     {
       "id": "midpen-990f9c939f4fff73",
@@ -25751,8 +25753,8 @@
       "description": "Join Docent Naturalists Ani Agahian and Minh Pham for a serene sunset adventure at Hunters Point, a 900-foot-high hilltop with breathtaking views of the Santa Clara Valley.",
       "url": "https://www.openspace.org/events/guided-activities/tails-twilight-trails-4",
       "source": "Midpen Open Space",
-      "registration": "required",
-      "attendanceNote": "Reservations close December 11 at 2 PM PT.",
+      "registration": "full",
+      "attendanceNote": "The organizer's reservation page lists this hike as sold out.",
       "registrationClosesBy": "2026-12-11T22:00:00.000Z",
       "kidFriendly": false,
       "audienceAge": "all",
@@ -33721,15 +33723,16 @@
       "address": "Children's Discovery Museum of San Jose, 180 Woz Way, San Jose, CA 95110",
       "city": "san-jose",
       "category": "family",
-      "cost": null,
+      "cost": "paid",
       "description": "Visitors who wear an outrageous, festive, or ugly holiday sweater to the museum save $2 on admission.",
       "url": "https://www.cdm.org/recurring-event/discover-the-holidays-at-the-purple-museum/",
       "source": "City Newsletter",
-      "kidFriendly": false,
+      "kidFriendly": true,
       "audienceAge": "all",
       "blurb": "Wear an outrageous, festive, or ugly holiday sweater and save $2 on museum admission.",
       "photoRef": "places/ChIJHyD5sa_Mj4ARURwnBwmTwTU/photos/AV-0GLeDW6pnyV1cOryirAw81yM5V1NNMAWA-zwGVdUmJceAaMMzLQ_RxuBNRU73bBZAQNasJ35jWpt-MBuYW4U0E0HdDDNXDBfAXchHqNmPM1hlL-5Jyc2o3YWTb2MS95HoVk2pLNBut4yvndQPXcwZNAWZmXV6OhpmWjkEhlmpJWGxDfDHmoUE9A5wLqPpZAZYeMwlESwofq1wMpYZWxlZrdKM-FGU4ALYq5QsaXW3jkI8zCJaYFM1ZNhDl0eVeCScROOvPS5m8ehrll9CL9-DTXapgHdNOg9AG0tZCiW8VH1AazwAZnXOY7dq3mcmtYCFrymiSE_evqMWQxGk1UXG8yGSfbUSWGPmLvjyhqK4i-2MTk9ccFAZG20UYYHLB8BMhhpgOps6MpY3EP8l0ASV9kAhy98qqbc",
-      "firstSeenAt": "2026-12-10T15:17:30.696Z"
+      "firstSeenAt": "2026-12-10T15:17:30.696Z",
+      "costNote": "Museum admission required."
     },
     {
       "id": "sanjosetheaters-6f3d30fa10f8f174",
