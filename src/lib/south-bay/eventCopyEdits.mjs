@@ -2758,6 +2758,18 @@ const EDITS = {
       ["Please check the website event listing for possible date cancellations and library holidays.", "Check the event listing for cancellations and library holidays."],
       ["Come learn to play chess, or just play a game!", "Learn to play chess or join a game."],
       [
+        "Participants will practice basic conversation in day-to-day life at the Calabazas Library. " +
+          "We will work on vocabulary and review basic sentence structures. For adults who need more practice and are not fluent in English. Knowledge of English is needed.",
+        "Practice everyday English conversation, build vocabulary, and review basic sentence structures at Calabazas Library. " +
+          "The class is for adults who know some English and need more speaking practice.",
+      ],
+      [
+        "Participants can choose a design from Thingiverse, or provide their own design. " +
+          "Designs must be in .stl format and able to be emailed or provided on a USB drive.",
+        "Choose a design from Thingiverse or use your own. " +
+          "Submit the .stl file by email or on a USB drive.",
+      ],
+      [
         "Join us for beginner & intermediate chess! Whether you're brand new to the game or looking to sharpen your skills, you're invited to learn and play chess in a relaxed, supportive environment. " +
           "Walk-ins are welcome, and all materials are provided. Free. No registration required.",
         "Beginners and intermediate players can learn and play chess in a relaxed, supportive setting. " +
