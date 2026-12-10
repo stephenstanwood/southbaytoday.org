@@ -68,6 +68,20 @@ test("Alviso’s workshop uses the live signup cutoff with seats open or full", 
   assert.equal(inferCategory("Homework Club", "Help with school assignments.", "", "Joyce Ellington Library"), "education");
 });
 
+test("Edenvale's phone or email appointment instructions survive without a signup provider", () => {
+  const description = "Free computer help in English or Spanish.";
+  const registrationInfo = {
+    provider: null,
+    instructions: "&lt;p&gt;Please call or email the branch to schedule an appointment.&lt;/p&gt;",
+  };
+  assert.deepEqual(libraryEventDetails({ description, definition: { registrationInfo } }), {
+    description,
+    attendanceNote: "Please call or email the branch to schedule an appointment.",
+  });
+  const dropIn = { ...registrationInfo, instructions: "<p>Call the branch if you have questions.</p>" };
+  assert.deepEqual(libraryEventDetails({ description, definition: { registrationInfo: dropIn } }), { description });
+});
+
 test("the district's accessibility contact correction is scoped to the form", () => {
   const accommodation = "Request accommodations at sccld.org/accessibility 7+ days ahead. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3945 or email us at ask@sccl.org.";
   const circulation = "Call (408) 540-3945 or email us at ask@sccl.org for circulation.";

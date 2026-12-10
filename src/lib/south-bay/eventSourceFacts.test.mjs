@@ -537,6 +537,7 @@ test("SAP Center game listings distinguish the ticketed game from the Breakaway 
   for (const [slug, date, time, opposingTeam] of [
     ["sharks-vs-kings-27", "2026-12-11", "7:00 PM", "Los Angeles Kings"],
     ["sharks-vs-kings-31", "2027-01-02", "4:00 PM", "Toronto Maple Leafs"],
+    ["sharks-vs-kings-35", "2027-01-09", "7:00 PM", "New York Rangers"],
   ]) {
     const source = {
       date, time, cost: "paid", title: "Sharks home game",

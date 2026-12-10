@@ -518,6 +518,15 @@ const CORRECTIONS = [
     },
     appendAttendanceNote: SHARKS_BREAKAWAY_TICKET_NOTE,
   },
+  {
+    date: "2027-01-09",
+    url: "https://www.sapcenter.com/events/detail/sharks-vs-kings-35",
+    facts: {
+      description: "The San Jose Sharks host the New York Rangers at SAP Center on First Responders Appreciation night.",
+      blurb: "Watch the Sharks play the New York Rangers on First Responders Appreciation night.",
+    },
+    appendAttendanceNote: SHARKS_BREAKAWAY_TICKET_NOTE,
+  },
   // Visit San Jose confirms the nightly run. Newsletter intake captured only December 9.
   // https://www.sanjose.org/events/snowfall-circle
   {

@@ -124,13 +124,15 @@ export function libraryEventDetails(event, entities = {}) {
   const signupSentences = text(instructions).split(/(?<=[.!?])\s+/);
   const walkUpCaveats = signupSentences
     .filter((sentence) => /\b(?:drop[-\s]?ins?|walk[-\s]?ins?)\b[^.!?]*\b(?:availability|space|capacity)\b/i.test(sentence));
-  // These events have no inline booking form. Keep explicit directions for
-  // registering by phone or email from the provider's signup panel.
-  const externalSignup = definition.registrationInfo?.provider === "EXTERNAL"
-    ? signupSentences
-      .filter((sentence) => /^to register,?\s+(?:please\s+)?(?:call|email)\b/i.test(sentence))
-      .map((sentence) => /[.!?]$/.test(sentence) ? sentence : `${sentence}.`)
-    : [];
+  // Keep phone and email booking directions from the signup panel. Edenvale
+  // publishes them for its tech mentor appointments with no provider set.
+  const externalSignup = signupSentences
+    .filter((sentence) =>
+      /^(?:please\s+)?(?:call|email)\b.*\bto\s+(?:book|make|schedule)\s+(?:an?|your)\s+appointment\b/i.test(sentence)
+      || (definition.registrationInfo?.provider === "EXTERNAL"
+        && /^to register,?\s+(?:please\s+)?(?:call|email)\b/i.test(sentence)),
+    )
+    .map((sentence) => /[.!?]$/.test(sentence) ? sentence : `${sentence}.`);
   // Book club signup can be in the description alone. Keep the pickup
   // instruction visible even when there is no online registration form.
   const bookPickup = text(html).split(/(?<=[.!?])\s+/)
