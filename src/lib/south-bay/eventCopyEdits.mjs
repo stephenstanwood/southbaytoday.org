@@ -438,6 +438,14 @@ const EDITS = {
     ],
     description: [
       [
+        /\b((?:Volunteer Hour every second Friday afternoon|STEAM Club every Friday|the class is scheduled) from \d{1,2}(?::\d{2})?(?: [AP]M)?) *[-–] *(\d{1,2}(?::\d{2})? [AP]M)\b/g,
+        "$1 to $2",
+      ],
+      [
+        /\b(la clase está programada de \d{1,2}(?::\d{2})?) *[-–] *(\d{1,2}(?::\d{2})? [ap]\.m\.)/g,
+        "$1 a $2",
+      ],
+      [
         "Volunteers are needed to help with: Book cover cleaning - Use disinfecting wipes to reinvigorate dingy " +
         "books; Children's toys cleanup - Use disinfecting wipes to disinfect children's toys; Material " +
         "inspection - Check books for torn pages, pen marks, etc. Tabletop/windows/grounds cleanup - Help " +
