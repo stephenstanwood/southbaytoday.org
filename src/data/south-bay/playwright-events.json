@@ -1,25 +1,25 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-10T06:57:20.943Z",
+    "generatedAt": "2026-12-10T11:05:01.342Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
-    "eventCount": 193,
+    "eventCount": 189,
     "sourceCount": 17,
     "sources": [
       "San Jose Jazz (3)",
       "Linden Tree Books (1)",
       "History San Jose (3)",
-      "Montalvo Arts Center (6)",
+      "Montalvo Arts Center (5)",
       "City Lights Theater (5)",
       "ICA San José (3)",
       "Children's Discovery Museum (9)",
-      "Guadalupe River Park Conservancy (12)",
+      "Guadalupe River Park Conservancy (11)",
       "Santana Row (6)",
       "City of Cupertino (37)",
       "Opera San José (7)",
-      "TheatreWorks Silicon Valley (59)",
+      "TheatreWorks Silicon Valley (58)",
       "Levi's Stadium (1)",
-      "SAP Center (13)",
+      "SAP Center (12)",
       "The Tech Interactive (13)",
       "Books Inc (14)",
       "Peninsula Open Space Trust (1)"
@@ -107,8 +107,8 @@
         "id": "montalvo-arts-center",
         "label": "Montalvo Arts Center",
         "status": "ok",
-        "count": 7,
-        "liveCount": 7,
+        "count": 6,
+        "liveCount": 6,
         "error": null,
         "sources": [
           "Montalvo Arts Center"
@@ -178,8 +178,8 @@
         "id": "guadalupe-river-park",
         "label": "Guadalupe River Park",
         "status": "ok",
-        "count": 12,
-        "liveCount": 12,
+        "count": 11,
+        "liveCount": 11,
         "error": null,
         "sources": [
           "Guadalupe River Park Conservancy"
@@ -222,8 +222,8 @@
         "id": "theatreworks-silicon-valley",
         "label": "TheatreWorks Silicon Valley",
         "status": "ok",
-        "count": 59,
-        "liveCount": 59,
+        "count": 58,
+        "liveCount": 58,
         "error": null,
         "sources": [
           "TheatreWorks Silicon Valley"
@@ -253,8 +253,8 @@
         "id": "sap-center",
         "label": "SAP Center",
         "status": "ok",
-        "count": 13,
-        "liveCount": 13,
+        "count": 12,
+        "liveCount": 12,
         "error": null,
         "sources": [
           "SAP Center"
@@ -442,23 +442,6 @@
       "kidFriendly": false
     },
     {
-      "id": "a9bb37b0d79e",
-      "title": "Events Calendar",
-      "date": "2026-12-10",
-      "displayDate": "Thu, Dec 10",
-      "time": null,
-      "endTime": null,
-      "venue": "Montalvo Arts Center",
-      "address": "15400 Montalvo Rd, Saratoga, CA 95071",
-      "city": "saratoga",
-      "category": "arts",
-      "cost": "paid",
-      "description": "",
-      "url": "https://montalvoarts.org/",
-      "source": "Montalvo Arts Center",
-      "kidFriendly": false
-    },
-    {
       "id": "92bdb7ecc279",
       "title": "Irish Christmas in America",
       "date": "2026-12-10",
@@ -629,10 +612,10 @@
       "kidFriendly": false
     },
     {
-      "id": "6bd84961b536",
+      "id": "422acb8fc79a",
       "title": "Queer American Memorials at the ICA",
-      "date": "2026-12-09",
-      "displayDate": "Wed, Dec 9",
+      "date": "2026-12-10",
+      "displayDate": "Thu, Dec 10",
       "time": null,
       "endTime": null,
       "ongoing": true,
@@ -649,10 +632,10 @@
       "kidFriendly": false
     },
     {
-      "id": "12fa8559eec0",
+      "id": "6ff1d76ae361",
       "title": "Greg Ito: To Give and Take",
-      "date": "2026-12-09",
-      "displayDate": "Wed, Dec 9",
+      "date": "2026-12-10",
+      "displayDate": "Thu, Dec 10",
       "time": null,
       "endTime": null,
       "ongoing": true,
@@ -691,8 +674,8 @@
     {
       "id": "3b8344153fb5",
       "title": "Iceless Skating Rink",
-      "date": "2026-12-09",
-      "displayDate": "Wed, Dec 9",
+      "date": "2026-12-10",
+      "displayDate": "Thu, Dec 10",
       "time": null,
       "endTime": null,
       "ongoing": true,
@@ -710,10 +693,10 @@
       "kidFriendly": true
     },
     {
-      "id": "5d43e363905e",
+      "id": "9421680174eb",
       "title": "Toddler Storytime",
-      "date": "2026-12-09",
-      "displayDate": "Wed, Dec 9",
+      "date": "2026-12-10",
+      "displayDate": "Thu, Dec 10",
       "time": "11:30 am",
       "endTime": null,
       "venue": "Children's Discovery Museum",
@@ -844,30 +827,6 @@
       "url": "https://www.cdm.org/event/nowruz/",
       "source": "Children's Discovery Museum",
       "kidFriendly": true
-    },
-    {
-      "id": "bea622cd3c58",
-      "title": "Volunteer in the Historic Orchard with UC Master Gardeners!",
-      "date": "2026-12-09",
-      "displayDate": "Wed, Dec 9",
-      "time": "9:30 AM",
-      "endTime": "11:30 AM",
-      "venue": "Historic Orchard",
-      "address": "",
-      "city": "san-jose",
-      "registration": "required",
-      "category": "outdoor",
-      "cost": null,
-      "description": "The Historic Orchard is a 3.3-acre site planted in 1994 and located in Guadalupe Gardens just south of Taylor Street, adjacent to the Heritage Rose Garden and River Park trails. In the 1930s and ’40s almost everyone who lived here was engaged in the business of fruit production: growing, picking, packing, canning, selling, or otherwise supporting the industry. Today, with very few orchards remaining, this is a place where adults and children can come to experience a piece of local history. Fruit harvested from the Historic Orchard is donated to Second Harvest of Silicon Valley and local shelters. Help us maintain the River Park's Historic Orchard including: - tree planting and pruning- disease diagnosis and treatment- sun scald prevention painting- sheet mulching- experimenting with different types of irrigation or ground cover- grafting for improved pollination Chaperones are required for those age 15 and younger. School groups or corporate teams must contact the Volunteer Coordinator at volunteer@grpg.org to schedule events. Register HERE Please note this event may cancel in the case of inclement weather. Restrooms are available at the Rotary PlayGarden and will require staff assistance. Address for Parking: 438 Coleman Ave. Jose, CA 95110 Meeting Location: Historic Orchard (Refer to registration form for map) Time: 9:30 AM - 11:30 AM Recurring Dates: Every Wednesday",
-      "attendanceNote": "Advance registration is required through Guadalupe River Park Conservancy. Meet at Historic Orchard; see the organizer's registration form for the meeting map. Chaperones are required for those age 15 and younger.",
-      "url": "https://grpg.org/calendar/events/",
-      "source": "Guadalupe River Park Conservancy",
-      "kidFriendly": true,
-      "occurrenceEvidence": {
-        "kind": "first-party-occurrence-page",
-        "sourceUrl": "https://grpg.org/calendar/events/",
-        "date": "2026-12-09"
-      }
     },
     {
       "id": "08171d9f36fa",
@@ -1143,7 +1102,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-10T06:56:11.616Z"
+        "checkedAt": "2026-12-10T11:03:50.434Z"
       }
     },
     {
@@ -1166,7 +1125,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-10T06:56:11.621Z"
+        "checkedAt": "2026-12-10T11:03:50.438Z"
       }
     },
     {
@@ -1189,7 +1148,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-13",
-        "checkedAt": "2026-12-10T06:56:11.621Z"
+        "checkedAt": "2026-12-10T11:03:50.438Z"
       }
     },
     {
@@ -1212,7 +1171,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-14",
-        "checkedAt": "2026-12-10T06:56:11.623Z"
+        "checkedAt": "2026-12-10T11:03:50.439Z"
       }
     },
     {
@@ -1235,7 +1194,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-15",
-        "checkedAt": "2026-12-10T06:56:11.624Z"
+        "checkedAt": "2026-12-10T11:03:50.440Z"
       }
     },
     {
@@ -1258,7 +1217,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-15",
-        "checkedAt": "2026-12-10T06:56:11.624Z"
+        "checkedAt": "2026-12-10T11:03:50.440Z"
       }
     },
     {
@@ -2017,23 +1976,6 @@
       "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
       "url": "https://www.operasj.org/event/doctor-atomic-4",
       "source": "Opera San José",
-      "kidFriendly": false
-    },
-    {
-      "id": "b44d36c34f8c",
-      "title": "Alice, Formerly of Wonderland",
-      "date": "2026-12-09",
-      "displayDate": "Wed, Dec 9",
-      "time": "7:30 PM",
-      "endTime": null,
-      "venue": "Lucie Stern Theatre",
-      "address": "1305 Middlefield Rd, Palo Alto, CA 94301",
-      "city": "palo-alto",
-      "category": "arts",
-      "cost": "paid",
-      "description": "Seven-time Emmy Award-winning writer Mark Saltzman illuminates the beautiful coming of age story revealing the truth behind the fairytale between Alice Liddell—the real-life inspiration of Lewis Carroll’s classic tale—and Prince Leopold, Queen Victoria’s youngest son. Brimming with wit and emotional spark, this acapella musical weaves between Victorian reality and Wonderland whimsy, revealing a tender connection shaped by duty, distance, and the ache of what might have been. Perfect for the holiday season, Alice, Formerly of Wonderland glows with warmth, longing, and just enough wonder to feel like a gift.",
-      "url": "https://my.theatreworks.org/7461/7534",
-      "source": "TheatreWorks Silicon Valley",
       "kidFriendly": false
     },
     {
@@ -3060,7 +3002,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-27",
         "date": "2026-12-11",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-10T06:56:38.895Z"
+        "checkedAt": "2026-12-10T11:04:18.100Z"
       }
     },
     {
@@ -3084,7 +3026,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-28",
         "date": "2026-12-14",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-10T06:56:38.898Z"
+        "checkedAt": "2026-12-10T11:04:18.103Z"
       }
     },
     {
@@ -3108,7 +3050,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/wang-leehom",
         "date": "2026-12-19",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-10T06:56:38.898Z"
+        "checkedAt": "2026-12-10T11:04:18.103Z"
       }
     },
     {
@@ -3132,7 +3074,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-29",
         "date": "2026-12-26",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-10T06:56:38.898Z"
+        "checkedAt": "2026-12-10T11:04:18.103Z"
       }
     },
     {
@@ -3156,7 +3098,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
         "date": "2026-12-27",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-10T06:56:38.898Z"
+        "checkedAt": "2026-12-10T11:04:18.103Z"
       }
     },
     {
@@ -3180,7 +3122,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-10T06:56:38.898Z"
+        "checkedAt": "2026-12-10T11:04:18.103Z"
       }
     },
     {
@@ -3204,7 +3146,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-10T06:56:38.898Z"
+        "checkedAt": "2026-12-10T11:04:18.103Z"
       }
     },
     {
@@ -3228,7 +3170,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-10T06:56:38.898Z"
+        "checkedAt": "2026-12-10T11:04:18.103Z"
       }
     },
     {
@@ -3252,7 +3194,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-32",
         "date": "2027-01-04",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-10T06:56:38.899Z"
+        "checkedAt": "2026-12-10T11:04:18.104Z"
       }
     },
     {
@@ -3276,7 +3218,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-33",
         "date": "2027-01-06",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-10T06:56:38.899Z"
+        "checkedAt": "2026-12-10T11:04:18.104Z"
       }
     },
     {
@@ -3300,7 +3242,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-34",
         "date": "2027-01-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-10T06:56:38.899Z"
+        "checkedAt": "2026-12-10T11:04:18.104Z"
       }
     },
     {
@@ -3324,25 +3266,8 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-35",
         "date": "2027-01-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-10T06:56:38.899Z"
+        "checkedAt": "2026-12-10T11:04:18.104Z"
       }
-    },
-    {
-      "id": "277fc28ca3e5",
-      "title": "San Jose Sea Lions vs. Seattle Torrent",
-      "date": "2026-12-09",
-      "displayDate": "Wed, Dec 9",
-      "time": "7:00 PM",
-      "endTime": null,
-      "venue": "SAP Center",
-      "address": "525 W Santa Clara St, San Jose, CA 95113",
-      "city": "san-jose",
-      "category": "sports",
-      "cost": "paid",
-      "description": "",
-      "url": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-1",
-      "source": "SAP Center",
-      "kidFriendly": false
     },
     {
       "id": "a74177bcaf5f",

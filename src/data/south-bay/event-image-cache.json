@@ -50385,6 +50385,12 @@
     "https://sjpl.bibliocommons.com/events/6a99d7713b6c71003e5d98af": {
       "image": null,
       "fetchedAt": "2026-12-10T07:03:02.124Z"
+    },
+    "https://events.sjsu.edu/event/womens-basketball-san-jose-state-vs-wyoming-5420": {
+      "image": null,
+      "rejected": "https://localist-images.azureedge.net/platform/logo/scaled/31149777678971/605f28de17e0ea10468f7bc6a7460f27f87f0c2b.png",
+      "rejectReason": "filename pattern",
+      "fetchedAt": "2026-12-10T11:10:26.703Z"
     }
   },
   "byFingerprint": {
@@ -54519,5 +54525,5 @@
       "generatedAt": "2026-12-10T02:55:08.858Z"
     }
   },
-  "generatedAt": "2026-12-10T07:03:02.154Z"
+  "generatedAt": "2026-12-10T11:10:26.730Z"
 }
