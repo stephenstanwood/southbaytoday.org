@@ -451,6 +451,14 @@ const EDITS = {
     ],
     description: [
       [
+        "Join us transform classic wooden alphabet blocks, colorful felt, and wooden beads into charming, elf ornament for your tree, mantel, or gift wrapping.",
+        "Make a charming elf ornament from classic wooden alphabet blocks, colorful felt, and wooden beads. Use it to decorate your tree, mantel, or a wrapped gift.",
+      ],
+      [
+        "Write a letter to Santa Claus in the North Pole. Special Santa stationery, envelopes, and color your own stamps are available in the Children's Room. Be sure to remember to add Santa's address and a stamp to the envelope of your letter and then put it in the Santa mailbox.",
+        "Write a letter to Santa Claus at the North Pole. The Children's Room has Santa stationery, envelopes, and stamps you can color. Write Santa's address on your envelope, add a stamp, and drop it in the Santa mailbox.",
+      ],
+      [
         "Rescue Readers is a one-hour program for all readers, where participants read to the animals at the SJ Animal Care Adoption Center.",
         "Rescue Readers is a one-hour program open to all readers. Participants read to animals at the SJ Animal Care Adoption Center.",
       ],
@@ -5649,6 +5657,10 @@ const EDITS = {
     description: [
       PALO_ALTO_FREDERICK_FIFE_AUTHOR_EDIT,
       PALO_ALTO_DRIVE_YOUR_PLOW_EDIT,
+      [
+        "Local authors like Mike Trigg, Susie Hara and Olga Zilberbourg and visiting Andrey Kurkov (Diary of an Invasion) have attended our discussions",
+        "Local authors such as Mike Trigg, Susie Hara, and Olga Zilberbourg, along with visiting author Andrey Kurkov (Diary of an Invasion), have attended our discussions",
+      ],
       [
         /^\* The (March \d{1,2}) Mindfulness Meditation [Pp]rogram will be in the Ventura Technology Room \(Reboot Room\) on the 2nd Floor of the Mitchell Park Library\. \* /g,
         "The $1 session meets in the Ventura Technology Room (Reboot Room) on the 2nd floor of Mitchell Park Library. ",
