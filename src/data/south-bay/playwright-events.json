@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-11T07:33:59.480Z",
+    "generatedAt": "2026-12-11T11:41:07.945Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
-    "eventCount": 191,
+    "eventCount": 189,
     "sourceCount": 17,
     "sources": [
       "San Jose Jazz (3)",
@@ -15,9 +15,9 @@
       "Children's Discovery Museum (9)",
       "Guadalupe River Park Conservancy (11)",
       "Santana Row (6)",
-      "City of Cupertino (37)",
+      "City of Cupertino (36)",
       "Opera San José (7)",
-      "TheatreWorks Silicon Valley (58)",
+      "TheatreWorks Silicon Valley (57)",
       "Levi's Stadium (1)",
       "SAP Center (12)",
       "The Tech Interactive (13)",
@@ -200,8 +200,8 @@
         "id": "city-of-cupertino",
         "label": "City of Cupertino",
         "status": "ok",
-        "count": 37,
-        "liveCount": 37,
+        "count": 36,
+        "liveCount": 36,
         "error": null,
         "sources": [
           "City of Cupertino"
@@ -222,8 +222,8 @@
         "id": "theatreworks-silicon-valley",
         "label": "TheatreWorks Silicon Valley",
         "status": "ok",
-        "count": 58,
-        "liveCount": 58,
+        "count": 57,
+        "liveCount": 57,
         "error": null,
         "sources": [
           "TheatreWorks Silicon Valley"
@@ -612,10 +612,10 @@
       "kidFriendly": false
     },
     {
-      "id": "422acb8fc79a",
+      "id": "29384ea062c7",
       "title": "Queer American Memorials at the ICA",
-      "date": "2026-12-10",
-      "displayDate": "Thu, Dec 10",
+      "date": "2026-12-11",
+      "displayDate": "Fri, Dec 11",
       "time": null,
       "endTime": null,
       "ongoing": true,
@@ -632,10 +632,10 @@
       "kidFriendly": false
     },
     {
-      "id": "6ff1d76ae361",
+      "id": "25854e811148",
       "title": "Greg Ito: To Give and Take",
-      "date": "2026-12-10",
-      "displayDate": "Thu, Dec 10",
+      "date": "2026-12-11",
+      "displayDate": "Fri, Dec 11",
       "time": null,
       "endTime": null,
       "ongoing": true,
@@ -674,8 +674,8 @@
     {
       "id": "3b8344153fb5",
       "title": "Iceless Skating Rink",
-      "date": "2026-12-10",
-      "displayDate": "Thu, Dec 10",
+      "date": "2026-12-11",
+      "displayDate": "Fri, Dec 11",
       "time": null,
       "endTime": null,
       "ongoing": true,
@@ -693,10 +693,10 @@
       "kidFriendly": true
     },
     {
-      "id": "9421680174eb",
+      "id": "4bb0bbdc9605",
       "title": "Toddler Storytime",
-      "date": "2026-12-10",
-      "displayDate": "Thu, Dec 10",
+      "date": "2026-12-11",
+      "displayDate": "Fri, Dec 11",
       "time": "11:30 am",
       "endTime": null,
       "venue": "Children's Discovery Museum",
@@ -1102,7 +1102,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-11T07:32:49.214Z"
+        "checkedAt": "2026-12-11T11:39:56.868Z"
       }
     },
     {
@@ -1125,7 +1125,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-11T07:32:49.217Z"
+        "checkedAt": "2026-12-11T11:39:56.874Z"
       }
     },
     {
@@ -1148,7 +1148,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-13",
-        "checkedAt": "2026-12-11T07:32:49.218Z"
+        "checkedAt": "2026-12-11T11:39:56.874Z"
       }
     },
     {
@@ -1171,7 +1171,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-14",
-        "checkedAt": "2026-12-11T07:32:49.220Z"
+        "checkedAt": "2026-12-11T11:39:56.876Z"
       }
     },
     {
@@ -1194,7 +1194,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-15",
-        "checkedAt": "2026-12-11T07:32:49.221Z"
+        "checkedAt": "2026-12-11T11:39:56.878Z"
       }
     },
     {
@@ -1217,25 +1217,8 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-15",
-        "checkedAt": "2026-12-11T07:32:49.222Z"
+        "checkedAt": "2026-12-11T11:39:56.878Z"
       }
-    },
-    {
-      "id": "25900bc66117",
-      "title": "City Council Swearing-In Ceremony",
-      "date": "2026-12-10",
-      "displayDate": "Thu, Dec 10",
-      "time": "07:00 PM",
-      "endTime": null,
-      "venue": "Cupertino Community Hall",
-      "address": "Cupertino Community Hall, 10350 Torre Avenue, 95014, View Map",
-      "city": "cupertino",
-      "category": "community",
-      "cost": null,
-      "description": "The City of Cupertino cordially invites you to the City Council Swearing-In Ceremony. Join us as we say farewell to outgoing councilmembers and welcome incoming councilmembers. The event will also include the election of the Mayor and Vice Mayor. Light food and refreshments will be served. Event Details: Date: Thursday, December 10, 2026 Time: Doors open at 6:30 p.m., event start at 7 p.m. Location: Cupertino Community Hall, 10350 Torre Avenue How to Participate: Register to attend virtually: Zoom Webinar Registration Watch the livestream: City of Cupertino YouTube Channel",
-      "url": "https://www.cupertino.gov/Events-directory/City-Council-Swearing-In-Ceremony",
-      "source": "City of Cupertino",
-      "kidFriendly": false
     },
     {
       "id": "a2b447b7251a",
@@ -1871,7 +1854,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1888,7 +1871,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-6",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1976,23 +1959,6 @@
       "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-4",
       "source": "Opera San José",
-      "kidFriendly": false
-    },
-    {
-      "id": "b19c79710617",
-      "title": "Alice, Formerly of Wonderland",
-      "date": "2026-12-10",
-      "displayDate": "Thu, Dec 10",
-      "time": "7:30 PM",
-      "endTime": null,
-      "venue": "Lucie Stern Theatre",
-      "address": "1305 Middlefield Rd, Palo Alto, CA 94301",
-      "city": "palo-alto",
-      "category": "arts",
-      "cost": "paid",
-      "description": "Seven-time Emmy Award-winning writer Mark Saltzman illuminates the beautiful coming of age story revealing the truth behind the fairytale between Alice Liddell—the real-life inspiration of Lewis Carroll’s classic tale—and Prince Leopold, Queen Victoria’s youngest son. Brimming with wit and emotional spark, this acapella musical weaves between Victorian reality and Wonderland whimsy, revealing a tender connection shaped by duty, distance, and the ache of what might have been. Perfect for the holiday season, Alice, Formerly of Wonderland glows with warmth, longing, and just enough wonder to feel like a gift.",
-      "url": "https://my.theatreworks.org/7461/7535",
-      "source": "TheatreWorks Silicon Valley",
       "kidFriendly": false
     },
     {
@@ -3002,7 +2968,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-27",
         "date": "2026-12-11",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-11T07:33:16.453Z"
+        "checkedAt": "2026-12-11T11:40:29.702Z"
       }
     },
     {
@@ -3026,7 +2992,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-28",
         "date": "2026-12-14",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-11T07:33:16.456Z"
+        "checkedAt": "2026-12-11T11:40:29.705Z"
       }
     },
     {
@@ -3050,7 +3016,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/wang-leehom",
         "date": "2026-12-19",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-11T07:33:16.456Z"
+        "checkedAt": "2026-12-11T11:40:29.710Z"
       }
     },
     {
@@ -3074,7 +3040,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-29",
         "date": "2026-12-26",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-11T07:33:16.456Z"
+        "checkedAt": "2026-12-11T11:40:29.711Z"
       }
     },
     {
@@ -3098,7 +3064,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
         "date": "2026-12-27",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-11T07:33:16.456Z"
+        "checkedAt": "2026-12-11T11:40:29.711Z"
       }
     },
     {
@@ -3122,7 +3088,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-11T07:33:16.456Z"
+        "checkedAt": "2026-12-11T11:40:29.711Z"
       }
     },
     {
@@ -3146,7 +3112,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-11T07:33:16.456Z"
+        "checkedAt": "2026-12-11T11:40:29.712Z"
       }
     },
     {
@@ -3170,7 +3136,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-11T07:33:16.456Z"
+        "checkedAt": "2026-12-11T11:40:29.712Z"
       }
     },
     {
@@ -3194,7 +3160,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-32",
         "date": "2027-01-04",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-11T07:33:16.456Z"
+        "checkedAt": "2026-12-11T11:40:29.712Z"
       }
     },
     {
@@ -3218,7 +3184,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-33",
         "date": "2027-01-06",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-11T07:33:16.457Z"
+        "checkedAt": "2026-12-11T11:40:29.713Z"
       }
     },
     {
@@ -3242,7 +3208,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-34",
         "date": "2027-01-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-11T07:33:16.457Z"
+        "checkedAt": "2026-12-11T11:40:29.713Z"
       }
     },
     {
@@ -3266,7 +3232,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-35",
         "date": "2027-01-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-11T07:33:16.457Z"
+        "checkedAt": "2026-12-11T11:40:29.713Z"
       }
     },
     {

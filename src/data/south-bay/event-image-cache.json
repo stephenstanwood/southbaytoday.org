@@ -50643,6 +50643,12 @@
     "https://www.ticketweb.com/event/earlybirds-club-the-ritz-tickets/15097423": {
       "image": "https://i.ticketweb.com/i/00/13/69/14/23_Edp.jpg?v=8",
       "fetchedAt": "2026-12-11T04:16:38.381Z"
+    },
+    "https://events.sjsu.edu/event/blockchain-tax-conference-2027": {
+      "image": null,
+      "rejected": "https://localist-images.azureedge.net/platform/logo/scaled/31149777678971/605f28de17e0ea10468f7bc6a7460f27f87f0c2b.png",
+      "rejectReason": "filename pattern",
+      "fetchedAt": "2026-12-11T11:46:05.889Z"
     }
   },
   "byFingerprint": {
@@ -54780,7 +54786,12 @@
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/event-images/matchbox-twenty-30-shoreline-amphitheatre-mountain-view-1796959336441-280.webp",
       "tier": "recraft",
       "generatedAt": "2026-12-11T03:22:17.124Z"
+    },
+    "blockchain-tax-conference-2027|delta-hotels-santa-clara-silicon-valley|santa-clara": {
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/event-images/blockchain-tax-conference-2027-delta-hotels-santa-clara-silicon-valley-santa-clara-1796989571359-280.webp",
+      "tier": "recraft",
+      "generatedAt": "2026-12-11T11:46:12.045Z"
     }
   },
-  "generatedAt": "2026-12-11T04:16:38.399Z"
+  "generatedAt": "2026-12-11T11:46:12.049Z"
 }
