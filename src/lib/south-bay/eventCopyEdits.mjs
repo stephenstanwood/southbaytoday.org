@@ -5553,6 +5553,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        /^Play a campaign alongside other kids ages (\d+[-–]\d+) who already know D&D, in a session that meets every other week for (\d+) weeks\.$/g,
+        "Kids ages $1 who already know D&D can play in a campaign. The group meets every other week for $2 weeks.",
+      ],
+      [
         "Learn to play Dungeons and Dragons from scratch in a biweekly 12-week series for kids ages 8-12, with registration.",
         "Learn to play Dungeons and Dragons from scratch in a 12-week series for kids ages 8-12. The group meets every other week. Registration is required.",
       ],
