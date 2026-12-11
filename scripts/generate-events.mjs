@@ -1048,6 +1048,7 @@ const PROPER_NOUN_FIXES = {
   // SCCL's citizenship-prep listings title-case the agency acronym in both the
   // heading area and body ("128 Uscis civics questions") — 2026-10-05.
   Uscis: "USCIS",
+  "Swana Heritage Month": "SWANA Heritage Month",
   // Cupertino Library names its open studio series "Create CU".
   // https://sccl.bibliocommons.com/events/6b00e89832ce6d08d54c761a
   "Create Cu:": "Create CU:",
@@ -1081,6 +1082,9 @@ const SOURCE_EVENT_ACRONYMS = [
   "MOAA",
   // Public broadcaster named in Palo Alto City Library's screening copy.
   "KQED",
+  // Palo Alto City Library's Southwest Asian and North African Heritage Month.
+  // https://paloalto.bibliocommons.com/v2/events/6a3313053e640a440019dd8b
+  "SWANA",
   // November 2026 first-party listings: SCU's language conference, Improv's
   // performer and Stanford's Division of Literatures, Cultures, and Languages.
   "FLASCC", "PX", "DLCL",
@@ -4716,6 +4720,10 @@ async function fetchStanfordEvents() {
       // invitation without public audience tags resolves this workshop's
       // eligibility; unfamiliar tags alone still do not exclude an event.
       if (!publicAudience && /\bOpen to all Stanford University community member\s*s\b/i.test(description)) return null;
+      // Medicine Grand Rounds uses this invitation without an audience tag.
+      // The department's Zoom instructions also address its community.
+      // https://medicine.stanford.edu/education/grand-rounds.html
+      if (!publicAudience && /\bStanford Department of Medicine would like to invite all Stanford community members to attend this instance of the Medicine Grand Rounds\b/i.test(description)) return null;
       const publicZoomOnly = campusOnlyInPerson
         && (/\bMembers of the public are invited to participate via Zoom\b/i.test(restriction)
           || (ev.experience === "hybrid" && publicAudience

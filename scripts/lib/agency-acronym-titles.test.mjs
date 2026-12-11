@@ -14,6 +14,14 @@ test("preserves KQED's source-published call letters in titles and prose", () =>
   assert.equal(cleanTitle("Kqed is a source-spelled name"), "Kqed is a source-spelled name");
 });
 
+test("preserves Palo Alto City Library's SWANA Heritage Month title", () => {
+  const title = "Family Storytime: Celebrate SWANA Heritage Month!";
+  assert.equal(cleanTitle(title), title);
+  assert.equal(cleanTitle(title.replace("SWANA", "Swana")), title);
+  assert.equal(polishDescription("Celebrate SWANA Heritage Month at Mitchell Park Library."),
+    "Celebrate SWANA Heritage Month at Mitchell Park Library.");
+});
+
 test("preserves FLASCC, PX Floro and DLCL source spellings across refresh and cached prose", () => {
   for (const [source, expected] of [
     ["FLASCC Fall 2026 Conference", "FLASCC Fall 2026 Conference"],

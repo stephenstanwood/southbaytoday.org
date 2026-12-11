@@ -3501,6 +3501,7 @@ const CORRECTIONS = [
   ...[
     ["2026-12-01", "699ca8673cc3e0c9ecbb1798"],
     ["2026-12-03", "6a3dafd3c52cdc3600eceb78"],
+    ["2026-12-15", "699ca8673cc3e0c9ecbb179a"],
   ].map(([date, id]) => ({
     date,
     url: `https://sjpl.bibliocommons.com/events/${id}`,

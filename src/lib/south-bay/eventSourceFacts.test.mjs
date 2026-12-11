@@ -7245,6 +7245,7 @@ test("the dated Mahjong listings retain game and signup details without health c
   for (const [date, id, claim, signup, registration] of [
     ["2026-12-01", "699ca8673cc3e0c9ecbb1798", "Did you know? Playing Mahjong helps improve", "No registration needed.", undefined],
     ["2026-12-03", "6a3dafd3c52cdc3600eceb78", "Playing Mahjong improves", "Registration required. Drop-ins welcome depending on space.", "full"],
+    ["2026-12-15", "699ca8673cc3e0c9ecbb179a", "Did you know? Playing Mahjong helps improve", "No registration needed.", undefined],
   ]) {
     const event = {
       date,

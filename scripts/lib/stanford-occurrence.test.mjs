@@ -220,6 +220,32 @@ test("Stanford keeps explicitly restricted audiences out of the public feed", as
   assert.deepEqual(rows.map(row => row.id), [`stanford-2-${tomorrow}`]);
 });
 
+test("Stanford excludes the community-only Medicine Grand Rounds invitation", async () => {
+  const tomorrow = dayPT(1);
+  const event = {
+    title: "Fireside Chat with Anne Wojcicki",
+    location_name: "Assembly Hall",
+    experience: "hybrid",
+    description_text: "Stanford Department of Medicine would like to invite all Stanford community members to attend this instance of the Medicine Grand Rounds (MGR) series.",
+    instances: [{ start: atPT(tomorrow, "12:00:00"), end: atPT(tomorrow, "13:00:00") }],
+  };
+  const rows = await runWith([
+    localistEvent(event),
+    localistEvent({ ...event, id: 2, filters: { event_audience: [{ name: "General Public" }] } }),
+  ]);
+  assert.deepEqual(rows.map(row => row.id), [`stanford-2-${tomorrow}`]);
+
+  const retained = {
+    source: "Stanford Events",
+    title: event.title,
+    date: "2026-12-16",
+    url: "https://events.stanford.edu/event/fireside-chat-with-anne-wojcicki-7984",
+  };
+  assert.equal(isEventEditoriallySuppressed(retained), true);
+  assert.equal(isEventEditoriallySuppressed({ ...retained, date: "2026-12-17" }), false);
+  assert.equal(isEventEditoriallySuppressed({ ...retained, description: "Open to the public." }), false);
+});
+
 test("a retained Stanford row cannot republish the affiliate-only economic security talk", () => {
   const event = {
     source: "Stanford Events",

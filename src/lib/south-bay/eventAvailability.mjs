@@ -99,6 +99,15 @@ export const EVENT_EDITORIAL_SUPPRESSIONS = Object.freeze([
     source: "https://app.paradecloud.com/lineup/1534/82d25e3e67f2b6177ed22b1d53dc358b",
   }),
   Object.freeze({
+    date: "2026-12-16",
+    title: /^Fireside Chat with Anne Wojcicki$/i,
+    venue: /.*/,
+    matches: event => event.source === "Stanford Events" && !event.description
+      && /^https:\/\/events\.stanford\.edu\/event\/fireside-chat-with-anne-wojcicki-7984(?:[/?#]|$)/.test(event.url || ""),
+    reason: "Stanford Medicine invites the Stanford community to the fireside chat and its Zoom stream. The retained listing omits the invitation.",
+    source: "https://medicine.stanford.edu/education/grand-rounds.html",
+  }),
+  Object.freeze({
     date: "2026-12-03",
     title: /^Economic Security and the New World Order$/i,
     venue: /.*/,
