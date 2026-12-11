@@ -8,7 +8,7 @@ export const SUNNYVALE_FARMERS_MARKET_LOCATION = {
 };
 
 // https://www.cafarmersmkts.com/mountain-view-farmers-market
-const HOPE_STREET_LOTS = { venue: "Hope St. Lots (Lots 4 & 8)", address: "Hope St, Mountain View" };
+const HOPE_STREET_LOTS = { venue: "Hope St. Lots (Lots 4 & 8)", address: "190 Hope St, Mountain View, CA 94041" };
 export const MOUNTAIN_VIEW_MARKET_RELOCATIONS = {
   "2026-09-20": HOPE_STREET_LOTS,
   "2026-09-27": HOPE_STREET_LOTS,

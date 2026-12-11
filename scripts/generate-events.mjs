@@ -8699,7 +8699,6 @@ const FARMERS_MARKETS = [
   // `relocations` carries the market's published alternate-location Sundays.
   // The same page lists six of them, and on those dates the market is not at
   // the Caltrain lot at all — it moves to the Hope St. lots a few blocks away.
-  // No street number is published for the alternate site, so none is invented.
   {
     title: "Mountain View Farmers Market", day: 0, time: "9:00 AM", endTime: "1:00 PM",
     venue: "Caltrain Station", address: "600 W Evelyn Ave, Mountain View", city: "mountain-view",

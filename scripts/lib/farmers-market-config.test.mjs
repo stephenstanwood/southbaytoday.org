@@ -279,7 +279,7 @@ test("year-round markets retain date-specific closures and relocations", async (
   assert.deepEqual(result.alerts, []);
   const relocated = result.events.find((event) => event.date === "2026-10-04");
   assert.equal(relocated.venue, "Hope St. Lots (Lots 4 & 8)");
-  assert.equal(relocated.address, "Hope St, Mountain View");
+  assert.equal(relocated.address, "190 Hope St, Mountain View, CA 94041");
   assert.equal(result.events.find((event) => event.date === "2026-10-11").venue, market.venue);
   const santaClara = FARMERS_MARKETS.find((m) => m.title === "Santa Clara Farmers Market");
   const closed = await collectMarket("2026-10-01", {
