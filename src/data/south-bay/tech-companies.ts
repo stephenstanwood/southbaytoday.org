@@ -2365,6 +2365,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     url: "https://rune.energy/",
   },
   {
+    // https://verifaix.com/verifaix-raises-5m-seed-funding-co-led-by-bluehill-vc-and-endiya-partners/
     id: "verifaix",
     name: "VerifAIX",
     city: "Cupertino",
@@ -2373,7 +2374,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     amount: "$5M",
     date: "2026-09-16",
     tagline:
-      "AI can now draft a chip design in an afternoon, but proving that design actually works is still the slowest, most expensive part of getting to silicon — and a bug that slips through means a re-spin. VerifAIX, a Cupertino startup founded in 2024 by CEO Madhulima Tewari, chief architect Kenneth Roe, and Avner Landver, is building a verification platform around what it calls a Formal Brain: a mathematically grounded model of the design that reads the specification, the RTL, and the existing test assets together, flags where they disagree, and then drives the verification plan, testbenches, assertions, formal analysis, simulation, and coverage closure from there. The pitch is that AI-generated verification needs an independent check that isn't itself a language model guessing. The $5M seed was co-led by Endiya Partners and Bluehill VC, and the company says the platform is already deployed at semiconductor companies on complex control logic and protocol work. The money goes to product development, customer deployments, and engineering hiring across the U.S., India, and Israel, with fabless chipmakers, IP vendors, AI-accelerator startups, and hyperscalers designing their own silicon as the target customers.",
+      "VerifAIX, a Cupertino startup founded in 2024 by CEO Madhulima Tewari, chief architect Kenneth Roe, and Avner Landver, is building a verification platform around what it calls a Formal Brain: a mathematically grounded model of the design that reads the specification, the RTL, and the existing test assets together, flags where they disagree, and then drives the verification plan, testbenches, assertions, formal analysis, simulation, and coverage closure from there. The pitch is that AI-generated verification needs an independent check that isn't itself a language model guessing. The $5M seed was co-led by Endiya Partners and Bluehill VC, and the company says the platform is already deployed at semiconductor companies on complex control logic and protocol work. The money goes to product development, customer deployments, and engineering hiring across the U.S., India, and Israel, with fabless chipmakers, IP vendors, AI-accelerator startups, and hyperscalers designing their own silicon as the target customers.",
     color: "#2563EB",
     url: "https://www.verifaix.com/",
   },
@@ -4619,28 +4620,30 @@ export const TECH_CONFERENCES: TechConference[] = [
   },
   {
     id: "startup-grind",
-    name: "Startup Grind Global",
+    name: "Startup Grind Conference",
     organizer: "Startup Grind",
     venue: "Fox Theatre",
     city: "Redwood City",
     typicalMonth: 4,
     typicalDay: 28,
     typicalEndDay: 29,
-    description: "World's largest startup conference — 5,000+ founders, investors, and operators from 125+ countries. Held in Redwood City, minutes from Sand Hill Road and the heart of Silicon Valley's VC ecosystem.",
+    // The organizer describes its global community separately from attendance at the Fox Theatre.
+    // https://www.startupgrind.com/events/details/startup-grind-silicon-valley-san-francisco-bay-area-presents-startup-grind-conference/cohost-kamwokya/
+    description: "Startup Grind brings founders, investors, and startup teams to Redwood City to discuss fundraising and building companies.",
     url: "https://www.startupgrind.com/conference/",
     scale: "global",
   },
   {
     id: "rsa-conference",
     name: "RSA Conference",
-    organizer: "RSA Security",
+    organizer: "RSA Conference LLC",
     venue: "Moscone Center",
     city: "San Francisco",
+    // Dates vary by year. The 2026 edition ran March 23–26 and the 2027 dates are April 5–8.
+    // https://www.rsaconference.com/library/press-release/2026-opening-release
+    // https://www.rsaconference.com/library/press-release/2026
     typicalMonth: 4,
-    typicalDay: 27,
-    typicalEndMonth: 5,
-    typicalEndDay: 1,
-    description: "The world's leading cybersecurity event — 40,000+ attendees. Security is one of the South Bay's fastest-growing tech sectors; RSAC is where the industry sets the agenda for the year.",
+    description: "This annual cybersecurity conference drew nearly 44,000 attendees to San Francisco's Moscone Center in March 2026.",
     url: "https://www.rsaconference.com/",
     scale: "global",
   },
@@ -4651,7 +4654,7 @@ export const TECH_CONFERENCES: TechConference[] = [
     venue: "Shoreline Amphitheatre",
     city: "Mountain View",
     typicalMonth: 5,
-    description: "Google's annual developer conference at Shoreline Amphitheatre, right next to the Googleplex. Keynotes stream free online. A Mountain View landmark event every May — and one of the most-watched tech announcements of the year.",
+    description: "Google's annual developer conference at Shoreline Amphitheatre, right next to the Googleplex. Keynotes stream free online.",
     url: "https://io.google",
     scale: "global",
   },
@@ -4705,9 +4708,8 @@ export const TECH_CONFERENCES: TechConference[] = [
     typicalMonth: 10,
     typicalDay: 12,
     typicalEndDay: 15,
-    description: "The Open Compute Project's four-day annual gathering at the San José Convention Center, where its community presents open hardware and software work spanning racks, cooling, interconnects, and AI data centers. It is one of the largest events the building hosts — 10,835 people came in 2025 — and 2026 is the last San José edition: OCP has said the summit moves to Moscone Center in San Francisco starting in 2027. The 2026 summit (Oct 12–15) sold out, and OCP is not offering onsite registration.",
-    // The old /summit/global-summit landing page 404s; the dated event page is
-    // OCP's current canonical summit page (dates, sold-out notice, 2027 move).
+    description: "The Open Compute Project's annual gathering covers open hardware and software for racks, cooling, interconnects, and AI data centers. The sold-out October 2026 summit drew 15,000 attendees to San José, up from 10,835 in 2025. The summit moves to Moscone Center in San Francisco in 2027.",
+    // https://www.opencompute.org/events/ocp-summit/2027-ocp-global-summit/
     url: "https://www.opencompute.org/events/ocp-summit/2026-ocp-global-summit/",
     scale: "global",
   },
@@ -4733,7 +4735,7 @@ export const TECH_CONFERENCES: TechConference[] = [
     typicalMonth: 8,
     typicalDay: 23,
     typicalEndDay: 25,
-    description: "The semiconductor industry's leading conference on high-performance chips since 1989 — where companies first unveil the architectures behind new processors, GPUs, and AI accelerators. Held each August at Stanford, it's a must-watch for the South Bay's deep bench of chip designers.",
+    description: "At this conference on high-performance chips, companies present the architectures behind new processors, GPUs, and AI accelerators. Stanford hosted the August 2026 conference.",
     url: "https://hotchips.org/",
     scale: "global",
   },

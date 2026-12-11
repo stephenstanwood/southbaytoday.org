@@ -7214,6 +7214,60 @@ test("Pearl Avenue Storytime qualifies pickup and keeps the confirmed ticket pol
   }
 });
 
+test("December 15 Almaden tech help reconciles the booking panel and both versions of the resource list", () => {
+  const { cases } = JSON.parse(readFileSync(new URL(
+    "../../../scripts/lib/fixtures/reviewed-event-copy-2026-12-11-library-tech-and-activities.json", import.meta.url,
+  )));
+  const listing = cases.find(row => row.events[0].id === "sjpl-69f10f4bfb87a3c2e2ac6ff8");
+  const occurrence = { ...listing.events[0], source: listing.source };
+  const panel = "Please call or stop by the Almaden Branch Library to book a 15- or 30-minute session with our staff. Only one appointment per day, please.";
+  for (const event of [
+    { ...occurrence, description: listing.refreshed },
+    { ...occurrence, description: listing.reviewed },
+    { ...occurrence, url: occurrence.url.replace("/events/", "/v2/events/"), description: listing.refreshed, attendanceNote: panel },
+  ]) {
+    const fixed = polishReviewedEventCopy(applyVerifiedEventFacts(event));
+    assert.match(fixed.description, /Libby from OverDrive.*Enki.*7-day pass.*Great Courses through Libby/);
+    assert.match(fixed.description, /808-3040.*ab\.sjpl@sjlibrary\.org/);
+    assert.doesNotMatch(fixed.description + fixed.attendanceNote, /formerly|Boundless|Cloud\s*Library|Hoopla|Consumer Reports|\d+-minute|per (day|week)/i);
+    assert.match(fixed.attendanceNote, /Confirm session length and how often you can book/);
+    assert.equal(fixed.registration, "appointment-only");
+    assert.deepEqual({ ...fixed, description: event.description, attendanceNote: event.attendanceNote }, event);
+    assert.deepEqual(polishReviewedEventCopy(applyVerifiedEventFacts(fixed)), fixed);
+  }
+  for (const registration of ["full", "closed"]) {
+    const event = { ...occurrence, description: listing.reviewed, registration, attendanceNote: "No openings." };
+    const fixed = applyVerifiedEventFacts(event);
+    assert.equal(fixed.registration, registration);
+    assert.match(fixed.attendanceNote, /^No openings\./);
+  }
+  const later = { ...occurrence, date: "2026-12-16", description: listing.refreshed };
+  const cleaned = applyVerifiedEventFacts(later);
+  assert.doesNotMatch(cleaned.description, /Boundless|Cloud\s*Library|Hoopla/);
+  assert.match(cleaned.description, /30-minute/);
+  assert.equal(cleaned.attendanceNote, later.attendanceNote);
+  const elsewhere = { ...later, venue: "Another Library" };
+  assert.deepEqual(applyVerifiedEventFacts(elsewhere), elsewhere);
+});
+
+test("Pearl Avenue writing workshop drops the unsourced draft request and respects the booking state", () => {
+  const event = {
+    date: "2026-12-15", url: "https://sjpl.bibliocommons.com/events/69caccbe66c3387a9d054713",
+    registration: "full",
+    description: "Are you a budding creative writer? Whether you've written for years or started yesterday, register for fresh inspiration to make your story shine! Young writers in 2nd through 5th grade (ages 7-11) are invited.",
+    blurb: "Bring your work in progress and get fresh inspiration to sharpen your storytelling.",
+  };
+  const fixed = applyVerifiedEventFacts(event);
+  assert.match(fixed.blurb, /characters.*plot/);
+  assert.match(fixed.description, /^Young writers/);
+  assert.equal(fixed.registration, "full");
+  assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+  const revised = { ...event, registration: "required", blurb: "Learn about plot." };
+  assert.deepEqual(applyVerifiedEventFacts(revised), revised);
+  const other = { ...event, date: "2026-12-16" };
+  assert.deepEqual(applyVerifiedEventFacts(other), other);
+});
+
 test("December 2 and 3 Almaden tech help keep verified booking contacts and current resources", () => {
   for (const [date, id] of [
     ["2026-12-02", "69f10f4bfb87a3c2e2ac6ff3"],

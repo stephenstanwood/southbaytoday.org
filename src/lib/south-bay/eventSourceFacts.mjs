@@ -69,7 +69,9 @@ const ALMADEN_TECH_HELP_COPY = [
   [/\bLibby \(formerly OverDrive\)/gi, "Libby from OverDrive"],
   [/\bAccessing non-OverDrive e-?books and audiobooks from Boundless, Cloud\s*Library, and Enki;\s*/gi, "Finding e-books from Enki; "],
   [/\bUsing Hoopla to read, listen and watch;\s*/gi, ""],
-  [/\b(Checking out a 7-day pass to access Great Courses from Libby) or Hoopla\b/gi, "$1"],
+  // Retained listings may already have gone through the copy editor.
+  [/ or through Boundless, Cloud\s*Library, and Enki\. You can also learn to read, listen, and watch with Hoopla\./gi, " and finding ebooks from Enki."],
+  [/\b(Great Courses (?:from|through) Libby) or Hoopla\b/gi, "$1"],
 ];
 
 // These booking panels and descriptions give different session lengths and
@@ -77,6 +79,7 @@ const ALMADEN_TECH_HELP_COPY = [
 // https://sjpl.bibliocommons.com/v2/events/69f10f4bfb87a3c2e2ac6ff0
 // https://sjpl.bibliocommons.com/v2/events/69f10f4bfb87a3c2e2ac6ff3
 // https://sjpl.bibliocommons.com/v2/events/69f10f4bfb87a3c2e2ac6ff4
+// https://sjpl.bibliocommons.com/v2/events/69f10f4bfb87a3c2e2ac6ff8
 const ALMADEN_CONFLICTING_BOOKING_COPY = [
   [
     "The Almaden Branch offers 30-minute tech help appointments.",
@@ -3939,6 +3942,7 @@ const CORRECTIONS = [
     ["2026-12-03", "69f10f4bfb87a3c2e2ac6ff4"],
     ["2026-12-08", "69f10f4bfb87a3c2e2ac6ff5"],
     ["2026-12-09", "69f10f4bfb87a3c2e2ac6ff6"],
+    ["2026-12-15", "69f10f4bfb87a3c2e2ac6ff8"],
   ].map(([date, id]) => ({
     date,
     url: `https://sjpl.bibliocommons.com/events/${id}`,
@@ -3946,10 +3950,27 @@ const CORRECTIONS = [
     copyReplacements: [
       ...ALMADEN_TECH_HELP_COPY, ...ALMADEN_CONFLICTING_BOOKING_COPY,
       // The eResources FAQ confirms Consumer Reports is currently unavailable.
-      ...(date >= "2026-12-08" ? [[/\bAccessing and searching Consumer Reports;\s*/i, ""]] : []),
+      ...(date >= "2026-12-08" ? [
+        [/\bAccessing and searching Consumer Reports;\s*/i, ""],
+        [/ online or search Consumer Reports\./i, " online."],
+      ] : []),
     ],
     appendAttendanceNote: "Confirm session length and how often you can book with Almaden Library.",
   })),
+  // Pearl Avenue lists character and plot exercises, with no draft to bring.
+  // https://sjpl.bibliocommons.com/v2/events/69caccbe66c3387a9d054713
+  {
+    date: "2026-12-15",
+    url: "https://sjpl.bibliocommons.com/events/69caccbe66c3387a9d054713",
+    aliasUrls: ["https://sjpl.bibliocommons.com/v2/events/69caccbe66c3387a9d054713"],
+    facts: event => [REGISTRATION_FULL, REGISTRATION_CLOSED].includes(event.registration) && event.description
+      ? { description: event.description.replace(/^Are you a budding creative writer\? Whether you['’]ve written for years or started yesterday, register for fresh inspiration to make your story shine!\s*/, "") }
+      : {},
+    copyReplacements: [[
+      "Bring your work in progress and get fresh inspiration to sharpen your storytelling.",
+      "Writers in grades 2–5 practice creating characters and developing plots across genres.",
+    ]],
+  },
   // The sold-out occurrence page confirms a workshop fee and supplies. It
   // gives no price amount. Leave the waitlist and any current price intact.
   {
@@ -11494,6 +11515,16 @@ export function verifiedExhibitSchedule(event, date = event?.date) {
 }
 
 export function applyVerifiedEventFacts(event, { preserveTicketSlotTime = false, forDayPlan = false } = {}) {
+  // The same stale list returns under new occurrence IDs. Retire only these
+  // services across the series. Booking conflicts and temporary outages stay dated.
+  // https://www.sjpl.org/faq/ebooks-emedia-faqs/
+  if (event?.source === "San Jose Public Library" && event.venue === "Almaden Library"
+      && event.date >= "2026-12-15" && /^Digital Skills: One-[Oo]n-One Tech Help for Seniors$/.test(event.title || "")
+      && /Boundless, Cloud\s*Library, and Enki/i.test(event.description || "")) {
+    let description = event.description;
+    for (const [pattern, replacement] of ALMADEN_TECH_HELP_COPY) description = description.replace(pattern, replacement);
+    event = { ...event, description };
+  }
   // The event calendar names the park and street in one field. Move the
   // street after the browser snapshot assigns its venue-derived event ID.
   // https://grpg.org/calendar/events/
