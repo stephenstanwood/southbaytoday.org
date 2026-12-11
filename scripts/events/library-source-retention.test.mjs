@@ -3,6 +3,34 @@ import test from "node:test";
 import { eventSourceDefinitions, fetchBiblioEvents, fetchScclEvents } from "../generate-events.mjs";
 import { buildSourceHealth, eventsForSourceResult, retainFailedOptionalSources, sourceProblems } from "../lib/event-source-health.mjs";
 
+test("SCCL keeps street addresses from the event page's branch metadata", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: new Date("2026-12-11T09:00:00Z") });
+  const definition = {
+    branchLocationId: "CA",
+    start: "2027-01-13T15:30:00-08:00",
+    end: "2027-01-13T17:00:00-08:00",
+  };
+  t.mock.method(globalThis, "fetch", async (url) => Response.json({
+    entities: new URL(url).searchParams.get("page") === "1" ? {
+      events: {
+        physical: { id: "physical", title: "Introduction to Dungeons and Dragons for Tweens", definition },
+        virtual: { id: "virtual", title: "Online workshop", definition: { ...definition, isVirtual: true } },
+        missing: { id: "missing", title: "Book discussion", definition: { ...definition, branchLocationId: "WO" } },
+      },
+      locations: {
+        CA: { name: "Campbell Library", address: { number: "77", street: "Harrison Ave.", city: "Campbell" } },
+      },
+    } : {},
+  }));
+  const [physical, virtual, missing] = await fetchScclEvents();
+  assert.equal(physical.venue, "Campbell Library");
+  assert.equal(physical.address, "77 Harrison Ave. Campbell");
+  assert.equal(virtual.virtual, true);
+  assert.equal(virtual.address, "");
+  assert.equal(missing.venue, "Woodland Library");
+  assert.equal(missing.address, "");
+});
+
 for (const [name, fetchEvents] of [
   ["SJPL/Palo Alto", () => fetchBiblioEvents("sjpl", "San Jose Public Library", () => "san-jose")],
   ["SCCL", fetchScclEvents],

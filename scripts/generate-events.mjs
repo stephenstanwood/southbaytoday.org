@@ -6854,8 +6854,10 @@ async function fetchScclEvents() {
         `https://gateway.bibliocommons.com/v2/libraries/${libraryId}/events?limit=50&page=${page}`,
       );
       if (data.error) break;
-      const eventList = data.entities?.events ? Object.values(data.entities.events) : [];
+      const entities = data.entities || {};
+      const eventList = Object.values(entities.events || {});
       if (eventList.length === 0) break;
+      const locations = entities.locations || entities.branches;
 
       for (const ev of eventList) {
         if (seenIds.has(ev.id)) continue;
@@ -6872,7 +6874,7 @@ async function fetchScclEvents() {
         const { start, end } = occurrence;
         const title = ev.title || ev.definition?.title || "";
         const desc = ev.description || ev.definition?.description || "";
-        const details = libraryEventDetails(ev, data.entities);
+        const details = libraryEventDetails(ev, entities);
         const branchVenue = SCCL_LOCATION_BRANCH[locationCode] || libraryName;
         // See fetchBiblioEvents: BiblioCommons' definition.isVirtual is the
         // canonical online-only marker. SCCL doesn't typically use it (no
@@ -6886,7 +6888,7 @@ async function fetchScclEvents() {
           title,
           ...occurrence.fields,
           venue: branchVenue,
-          address: "",
+          address: isVirtual ? "" : formatBiblioAddress(locations?.[locationCode]?.address),
           city,
           ...(isVirtual ? { virtual: true } : {}),
           ...(registration !== REGISTRATION_NONE ? { registration } : {}),
