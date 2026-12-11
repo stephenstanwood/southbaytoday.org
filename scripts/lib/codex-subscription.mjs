@@ -18,14 +18,14 @@ export function subscriptionEnvironment(source = process.env) {
   return env;
 }
 
-export function latestStableSol(catalog) {
-  const models = (catalog.models || []).filter(m => /^gpt-\d+(?:\.\d+)*-sol$/.test(m.slug)
-    && m.visibility !== "hidden" && m.supported_reasoning_levels?.some(r => r.effort === "max"));
-  models.sort((a, b) => b.slug.localeCompare(a.slug, undefined, { numeric: true }));
-  if (!models.length) throw new Error("No stable Sol model with max effort in the live Codex catalog");
-  return models[0].slug;
+// Stephen's December 11 selection stays pinned until he changes it.
+export function planEditorialModel(catalog) {
+  const model = catalog.models?.find(m => m.slug === "gpt-6.3-astra"
+    && !m.hidden && (!m.visibility || m.visibility === "list")
+    && m.supported_reasoning_levels?.some(r => r.effort === "max"));
+  if (!model) throw new Error("GPT-6.3 Astra with Max is unavailable in the live Codex catalog");
+  return model.slug;
 }
-
 
 // Keep a stalled selector below the gap between the first two launchd slots.
 // A fresh process gets one retry for transport failures only; auth and caps
@@ -81,7 +81,7 @@ export function createCodexPlanEditorial({ run = spawnSync, env = process.env,
     throw new Error(`Default plans require ChatGPT subscription auth. On this host run: ${cli} login --device-auth`);
   }
   const catalog = JSON.parse(invoke(["debug", "models", "-c", 'model_provider="openai"']).stdout);
-  const model = latestStableSol(catalog);
+  const model = planEditorialModel(catalog);
   console.log(`[default-plans] Codex ChatGPT auth verified; live model=${model}, effort=max`);
 
   return { provider: "codex-subscription", model, strict: true,
