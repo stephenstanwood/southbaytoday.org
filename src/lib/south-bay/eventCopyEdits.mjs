@@ -451,6 +451,13 @@ const EDITS = {
     ],
     description: [
       [
+        "If you register & are over 5 minutes late, you may have to wait until the next available staff member or volunteer is available. " +
+          "You Must remain in the room with your gifts while they are being wrapped.",
+        "If you register and are over 5 minutes late, you may have to wait for the next staff member or volunteer who can help. " +
+          "You must remain in the room with your gifts while they are being wrapped.",
+      ],
+      ["join Bascom Library Teens Reach in-person every ", "join Bascom Library Teens Reach in person every "],
+      [
         "Join us transform classic wooden alphabet blocks, colorful felt, and wooden beads into charming, elf ornament for your tree, mantel, or gift wrapping.",
         "Make a charming elf ornament from classic wooden alphabet blocks, colorful felt, and wooden beads. Use it to decorate your tree, mantel, or a wrapped gift.",
       ],
@@ -3241,7 +3248,8 @@ const EDITS = {
         "The open rehearsal features the erhu, a traditional Chinese two-stringed bowed instrument often called the Chinese violin. The public can watch the group prepare for an upcoming performance and take part in a Q&A.",
       ],
       [
-        / \(50\+\) Harmony Chinese Chamber Orchestra Stanley Wong, Ming Tsai and Joyce Lin, \(Overdrive\)\. Overdirve:,$/g,
+        // The event heading supplies the rehearsal date. The scraped suffix includes an unlabeled date and e-book links.
+        / \(50\+\)(?: 6\/29\/2027)? Harmony Chinese Chamber Orchestra Stanley Wong, Ming Tsai and Joyce Lin, \(Overdrive\)\. Overdirve:,$/g,
         " Stanley Wong, Ming Tsai, and Joyce Lin of the Harmony Chinese Chamber Orchestra lead the 50+ series.",
       ],
       ["freshen up on your skills", "brush up on your skills"],
@@ -3822,6 +3830,18 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Study in the Program Room's extra quiet space after school, with light refreshments provided.",
+        "The Program Room has extra space for quiet study after school, with light refreshments.",
+      ],
+      [
+        "Bring your little one and a caregiver for a winter playdate built around hands-on building at the library.",
+        "Little ones and their caregivers can try the Wee Build play set at a winter library playdate.",
+      ],
+      [
+        "Join Bascom's teen volunteer group for crafts, games, volunteer projects, and time with peers, held the third Tuesday of each month.",
+        "Join Bascom's teen volunteer group on the third Tuesday of each month for crafts, games, volunteer projects, and time with peers.",
+      ],
       [
         /^Study in the Almaden Library Program Room, opened as extra quiet space after school during finals\.$/g,
         "Almaden Library opens its Program Room for quiet study after school during finals.",
@@ -4650,6 +4670,9 @@ const EDITS = {
       SCCLD_ONLINE_REGISTRATION_EDIT,
     ],
     description: [
+      ["Our Introduction to Session meets", "The introductory session meets"],
+      ["for 12 weeks, and is perfect for players", "for 12 weeks and is perfect for players"],
+      ["The library has ear defenders available on player request.", "Players can ask the library for ear defenders."],
       SCCLD_WHY_WE_SLEEP_TITLE_EDIT,
       [
         /Come join us from (\d{1,2}(?::\d{2})?) am to (\d{1,2}(?::\d{2})?) pm in the conference room; there are always extra seats!/g,
@@ -5663,6 +5686,15 @@ const EDITS = {
       PALO_ALTO_DROP_IN_TECH_PREP,
     ],
     description: [
+      [/\b(December \d{1,2}: \d{1,2}:\d{2})-\s+(\d{1,2}:\d{2}) pm\./gi, "$1–$2 PM."],
+      ["Participants will have tablespace to", "Participants will have table space to"],
+      [
+        "Noon: Publishers' presentations 1 p.m. Panel discussion with five authors 1:35 p.m. Presentations " +
+          "2-3 p.m. Break 3 p.m. Panel discussion with five authors 3:30 p.m. Presentations",
+        "Publishers' presentations start at noon. A panel discussion with five authors starts at 1 p.m. " +
+          "Presentations begin at 1:35 p.m. The break runs from 2 to 3 p.m. " +
+          "A panel discussion with five authors starts at 3 p.m., followed by presentations at 3:30 p.m.",
+      ],
       PALO_ALTO_FREDERICK_FIFE_AUTHOR_EDIT,
       PALO_ALTO_DRIVE_YOUR_PLOW_EDIT,
       [
@@ -7227,6 +7259,7 @@ const EDITS = {
   },
   "Stanford Events": {
     title: [
+      [/^Abc Coffee Convo(?=:|$)/g, "ABC Coffee Convo"],
       ["A View from the Wto with ", "A View from the WTO with "],
       [
         "Ensemble Oh?: Here I Love You",
