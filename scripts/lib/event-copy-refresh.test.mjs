@@ -2725,6 +2725,12 @@ test("Berryessa Pokémon copy distinguishes the cards provided from library memb
 test("reviewed calendar descriptions survive refresh", () => {
   const samples = [
     {
+      source: "SJSU Events",
+      title: "Blockchain Tax Conference 2027",
+      description: "The 4th Annual SJSU Blockchain Tax Conference will take place on Friday, January 29, 2027 at the Delta Hotel in Santa Clara.",
+      reviewed: "The 4th Annual SJSU Blockchain Tax Conference will take place on Friday, January 29, 2027, at the Delta Hotel in Santa Clara.",
+    },
+    {
       source: "Ticketmaster",
       title: "Earlybirds Club",
       description: "Ladies, leave your man at home! Earlybirds Club is a dance party designed for women and gender-expansive folks that starts at 6 PM and ends at 10 PM because we have shit to do in the morning!",
