@@ -425,6 +425,7 @@ audits.push(storytimesAndHolidayRaffleFixture);
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-11-library-signup-and-waitlist.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-11-campbell-dungeons-and-dragons.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-11-campbell-and-evergreen.json", import.meta.url))));
+audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-11-milpitas-and-seven-trees.json", import.meta.url))));
 const cardinalAndLightsFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-04-cardinal-and-fantasy-of-lights.json", import.meta.url)));
 
 test("Saratoga concert blurbs use McAfee only when the listing confirms that venue", () => {

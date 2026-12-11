@@ -1414,6 +1414,10 @@ const EDITS = {
           "applying to college, application timelines, choosing colleges, essay reviews, and interview practice. " +
           "Learn what kinds of financial aid are available and how they can help.",
       ],
+      [
+        "Please note that no specific financial advice will be given outside of general information and best practices.",
+        "Financial aid guidance is limited to general information and best practices.",
+      ],
       ["This week -- Like to play games with other kids?", "Do you like playing games with other kids?"],
       ["answering your AI questions/concerns", "addressing your questions or concerns about AI"],
       [/ \*Cash Only$/g, " Cash only."],
@@ -4944,6 +4948,12 @@ const EDITS = {
         "For November and December only, Adult & Teen Crafternoon meets on the 2nd Saturday of the month.",
       ],
       ["December's craft is Felted Snowmen! Come learn the basics of needle felting", "We'll make felted snowmen in December. Learn the basics of needle felting"],
+      [
+        "You are welcome to drop in at any time, but please note most projects will take over 30 minutes to complete. " +
+          "Any demonstrations will take place at the start of the program at 3 PM, though there will be instructions and staff to answer questions at any time.",
+        "You can drop in at any time. Most projects take more than 30 minutes. " +
+          "If there are demonstrations, they begin at 3 PM. Instructions and staff help are available throughout the program.",
+      ],
       // Normalize the library's abbreviation before matching the campaign copy.
       ["For accessibility accommodations (ex. ASL),", "For accessibility accommodations (e.g., ASL),"],
       [
