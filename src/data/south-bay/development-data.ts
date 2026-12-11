@@ -84,12 +84,12 @@ export const DEV_PROJECTS: DevProject[] = [
     category: "mixed-use",
     status: "approved",
     description:
-      "Formerly CityPlace Santa Clara, this planned mixed-use development next to Levi's Stadium includes offices, hotels, retail, and entertainment. Santa Clara approved the project in June 2016. San José challenged the environmental review, and the cities reached a settlement in January 2018.",
-    scale: "Multi-building campus",
+      "Formerly CityPlace Santa Clara, this planned development next to Levi's Stadium includes housing, offices, hotels, retail, and entertainment. Santa Clara approved the project in June 2016. San José challenged the environmental review, and the cities reached a settlement in January 2018. A September 2025 amendment gives the developer the option to use two eastern parcels for light industry, including data centers, in place of the offices planned there.",
+    scale: "240-acre mixed-use site",
     developer: "Related Companies",
     timeline: "TBD",
     featured: false,
-    sourceNote: "City of Santa Clara project record: https://www.santaclaraca.gov/Home/Components/BusinessDirectory/BusinessDirectory/216/2495. Joint settlement announcement: https://www.santaclaraca.gov/Home/Components/News/News/36280/3171",
+    sourceNote: "City of Santa Clara project record: https://www.santaclaraca.gov/Home/Components/BusinessDirectory/BusinessDirectory/216/2495. Joint settlement announcement: https://www.santaclaraca.gov/Home/Components/News/News/36280/3171. The City Council adopted Ordinance 2078 on September 16, 2025, implementing the optional land-use amendment for parcels 1 and 2: https://santaclara.legistar.com/LegislationDetail.aspx?FullText=1&GUID=815DA1DE-4859-4DC1-A0BC-8665B7568F3B&ID=7660315&Options=&Search=",
   },
 
   // ── UNDER CONSTRUCTION ──────────────────────────────────────────────────
