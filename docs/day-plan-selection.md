@@ -208,8 +208,8 @@ the static site build with the canonical ranking and pair validator. Opening a
 city page uses those embedded defaults. Explicit Reshuffle calls and other
 visitor requests to `/api/plan-day` use `claude-sonnet-5-5`. The Mini's existing
 regional default-plan LaunchAgent uses the same scoring and validation pipeline
-with a local Codex selector. It discovers
-the latest stable Sol with max effort, verifies ChatGPT login, strips API-key
+with a local Codex selector. It requires
+GPT-6.3 Astra at Max in the live catalog, verifies ChatGPT login, strips API-key
 and endpoint environment overrides, and forces the OpenAI provider with
 ChatGPT auth. A missing login or usage cap fails closed; the prior published
 plans remain intact and the three guarded retry slots remain unchanged.
