@@ -153,10 +153,10 @@ const CITIES = [
       summary: "San José's final December 8, 2026, City Council agenda lists a 1:30 p.m. regular session in Council Chambers. It marks the closed and evening sessions as canceled. Items for consideration include the city's year-end financial and debt reports, a change to the airport advertising contract, and new citywide rules for large energy projects.",
       keyTopics: [
         "The final agenda lists a 1:30 p.m. regular session and marks the 9:30 a.m. closed session and the 6:00 p.m. evening session as canceled.",
-        "Annual Comprehensive Financial Report for the fiscal year ended June 30, 2026 (Item 3.3), heard together with the external auditor's report (Item 3.4) and the Successor Agency to the Redevelopment Agency's audited financial statements (Item 9.1)",
+        "The agenda grouped the Annual Comprehensive Financial Report for the fiscal year ended June 30, 2026 (Item 3.3) with the external auditor's report (Item 3.4) and the Successor Agency to the Redevelopment Agency's audited financial statements (Item 9.1).",
         "Comprehensive Annual Debt Report for the fiscal year ended June 30, 2026 (Item 3.5)",
         "Amendment to the Advertising Concession Agreement with Clear Channel Outdoor, LLC (Item 5.1)",
-        "Large Energy Projects Uniform Development Standards (Item 8.1), heard together with a Zoning Code (Title 20) amendment and the creation of City Council Policy 6-39 for the same standards (Item 10.2)",
+        "The agenda grouped the Large Energy Projects Uniform Development Standards (Item 8.1) with a Zoning Code (Title 20) amendment and the creation of City Council Policy 6-39 for the same standards (Item 10.2).",
       ],
     } },
   { city: "mountain-view", stoaCity: "Mountain View", cityName: "Mountain View", schedule: "2nd and 4th Tuesday",   agendaUrl: "https://mountainview.legistar.com/Calendar.aspx", legistar: "mountainview", legistarApi: "mountainview",

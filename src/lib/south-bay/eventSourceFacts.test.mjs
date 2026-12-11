@@ -291,6 +291,22 @@ test("dated San José library listings preserve the conflict between the signup 
       registrationClosesBy: "2026-12-13T00:30:00.000Z",
       correctedDescription: "Free.",
     },
+    {
+      date: "2026-12-15",
+      url: "https://sjpl.bibliocommons.com/events/6a83703f69166f088b92df1d",
+      venue: "Bascom Library",
+      description: "The meeting is for ages 13-18 and takes place in Group Study Room 2. Registration recommended but not required.",
+      registrationClosesBy: "2026-12-16T01:00:00.000Z",
+      correctedDescription: "The meeting is for ages 13-18 and takes place in Group Study Room 2.",
+    },
+    {
+      date: "2026-12-15",
+      url: "https://sjpl.bibliocommons.com/v2/events/6a83713669166f088b92df7f",
+      venue: "Bascom Library",
+      description: "Recommended for ages 6 to 12. Registration is recommended but not required. The library suggests reading Origami Zoo.",
+      registrationClosesBy: "2026-12-15T23:14:00.000Z",
+      correctedDescription: "Recommended for ages 6 to 12. The library suggests reading Origami Zoo.",
+    },
   ];
 
   for (const { correctedDescription, ...listing } of cases) {

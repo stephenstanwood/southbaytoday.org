@@ -9819,11 +9819,11 @@
       "venue": "Bascom Library",
       "address": "1000 S. Bascom Ave San Jose",
       "city": "san-jose",
-      "registration": "required",
-      "registrationClosesBy": "2026-12-16T01:00:00.000Z",
+      "registration": "none",
+      "registrationClosesBy": null,
       "category": "community",
       "cost": "free",
-      "description": "Teens can join Bascom Library's Teens Reach group in person on the 3rd Tuesday of each month. This program features fun volunteer opportunities, craft activities, games, and chances to hang out with your peers and learn new skills and information. To join Teens Reach, you must be 13-18 years of age, have a strong interest in the library, enjoy working with people of all ages and cultures, and be willing to learn new skills. Membership requires regular attendance at meetings, participation in and support of library activities and events, and a sense of fun and adventure. As a bonus, Teens Reach members can earn community service hours through participation in meetings and activities. Visit www.SJPL.org/teensReach for details. The meeting is for ages 13-18 and takes place in Group Study Room 2. Registration recommended but not required.",
+      "description": "Teens can join Bascom Library's Teens Reach group in person on the 3rd Tuesday of each month. This program features fun volunteer opportunities, craft activities, games, and chances to hang out with your peers and learn new skills and information. To join Teens Reach, you must be 13-18 years of age, have a strong interest in the library, enjoy working with people of all ages and cultures, and be willing to learn new skills. Membership requires regular attendance at meetings, participation in and support of library activities and events, and a sense of fun and adventure. As a bonus, Teens Reach members can earn community service hours through participation in meetings and activities. Visit www.SJPL.org/teensReach for details. The meeting is for ages 13-18 and takes place in Group Study Room 2.",
       "sourceAudiences": [
         "Teens, ages 12-18"
       ],
@@ -9833,7 +9833,9 @@
       "audienceAge": "kids",
       "blurb": "Join Bascom's teen volunteer group on the third Tuesday of each month for crafts, games, volunteer projects, and time with peers.",
       "image": "https://images.unsplash.com/photo-1772452591742-711023a30e09?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw3fHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
-      "firstSeenAt": "2026-12-11T03:22:17.198Z"
+      "firstSeenAt": "2026-12-11T03:22:17.198Z",
+      "attendanceStatus": "needs-confirmation",
+      "attendanceNote": "The signup panel says registration is required. The event description says it is optional. Confirm registration with Bascom Library."
     },
     {
       "id": "sjpl-6a569a0564ed854800a56fb4",
@@ -16192,11 +16194,11 @@
       "venue": "Bascom Library",
       "address": "1000 S. Bascom Ave San Jose",
       "city": "san-jose",
-      "registration": "required",
-      "registrationClosesBy": "2026-12-15T23:14:00.000Z",
+      "registration": "none",
+      "registrationClosesBy": null,
       "category": "family",
       "cost": "free",
-      "description": "Make designs like a sailboat, penguin, frog, or samurai helmet using colorful paper. Then decorate your origami with markers. Supplies and instructions are provided for this self-directed program. A staff member or volunteer can help if needed. Recommended for ages 6 to 12. Registration is recommended but not required. The library suggests reading \"Origami for the First Time\" and \"Origami for Fun!\" It also recommends \"Folding for Fun\" and \"Origami Zoo.\"",
+      "description": "Make designs like a sailboat, penguin, frog, or samurai helmet using colorful paper. Then decorate your origami with markers. Supplies and instructions are provided for this self-directed program. A staff member or volunteer can help if needed. Recommended for ages 6 to 12. The library suggests reading \"Origami for the First Time\" and \"Origami for Fun!\" It also recommends \"Folding for Fun\" and \"Origami Zoo.\"",
       "sourceAudiences": [
         "Kids, ages 5-10",
         "Pre-Teens, ages 10-12"
@@ -16207,7 +16209,9 @@
       "audienceAge": "kids",
       "blurb": "Fold a paper sailboat, penguin, frog, or samurai helmet at your own pace, then decorate it with markers. Supplies and instructions are provided.",
       "image": "https://images.unsplash.com/photo-1671202201112-a98948cc879d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
-      "firstSeenAt": "2026-12-11T03:22:17.198Z"
+      "firstSeenAt": "2026-12-11T03:22:17.198Z",
+      "attendanceStatus": "needs-confirmation",
+      "attendanceNote": "The signup panel says registration is required. The event description says it is optional. Confirm registration with Bascom Library."
     },
     {
       "id": "sjpl-6941d6e46724c63d00e747f1",

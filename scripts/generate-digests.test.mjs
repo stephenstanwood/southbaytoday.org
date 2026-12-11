@@ -271,6 +271,8 @@ test("San José uses the final agenda for the December 8 session cancellations",
   assert.match(exact.sourceUrl, /^https:\/\/sanjose\.legistar\.com\/MeetingDetail\.aspx\?LEGID=8127&/);
   assert.match(exact.summary, /1:30 p\.m\. regular session.+closed and evening sessions as canceled/);
   assert.match(exact.keyTopics[0], /9:30 a\.m\. closed session and the 6:00 p\.m\. evening session as canceled/);
+  assert.match(exact.keyTopics[1], /^The agenda grouped.+Item 3\.3.+Item 3\.4.+Item 9\.1/);
+  assert.match(exact.keyTopics[4], /^The agenda grouped.+Item 8\.1.+Item 10\.2/);
   const other = run({ now, sanJoseDigest: { ...stale, meetingDateIso: "2026-12-01" } }).digests["san-jose"];
   assert.equal(other.summary, stale.summary);
   assert.deepEqual(other.keyTopics, stale.keyTopics);

@@ -3330,6 +3330,8 @@ const CORRECTIONS = [
     ["2026-12-13", "6ac6a10829c3d600332e5407", "Bascom Library"],
     ["2026-12-13", "6a3f10cc4407827f8aa7ada5", "Alum Rock Library"],
     ["2026-12-13", "6a88a8afb2047800299484a6", "Alum Rock Library"],
+    ["2026-12-15", "6a83703f69166f088b92df1d", "Bascom Library"],
+    ["2026-12-15", "6a83713669166f088b92df7f", "Bascom Library"],
   ].map(([date, id, venue]) => ({
     date,
     matches: event => event.registration === REGISTRATION_REQUIRED
