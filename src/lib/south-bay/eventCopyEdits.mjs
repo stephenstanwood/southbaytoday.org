@@ -2387,6 +2387,10 @@ const EDITS = {
       ["Paper Rockets Learn what makes", "Paper Rockets. Learn what makes"],
       ["Origami for the First Time Origami for Fun! Folding for Fun Origami Zoo", '"Origami for the First Time"; "Origami for Fun!"; "Folding for Fun"; "Origami Zoo".'],
       ['"Origami Zoo".', '"Origami Zoo."'],
+      [
+        "The library suggests reading Origami for the First Time, Origami for Fun!, Folding for Fun, and Origami Zoo.",
+        'The library suggests reading "Origami for the First Time" and "Origami for Fun!" It also recommends "Folding for Fun" and "Origami Zoo."',
+      ],
       ["(Recommended ages 5 years and up due to small parts).", "(Recommended for ages 5 years and up due to small parts.)"],
       ["their own Graham Cracker Haunted House for Halloween!", "their own graham cracker haunted house for Halloween!"],
       ["is for Middle and High Schoolers (grades 6-12) only.", "is for middle and high schoolers (grades 6-12) only."],
@@ -2468,6 +2472,14 @@ const EDITS = {
         "Children can practice reading aloud to gentle, trained assistance dogs.",
       ],
       ["To join Teens Reach you must", "To join Teens Reach, you must"],
+      [
+        "Teens are invited to join Bascom Library Teens Reach in person every 3rd Tuesday of the month!",
+        "Teens can join Bascom Library's Teens Reach group in person on the 3rd Tuesday of each month.",
+      ],
+      [
+        /For more information go to: (www\.sjpl\.org\/teensreach)\. For ages (\d+[-–]\d+)\. Held in (Group Study Room \d+)\./gi,
+        "Visit $1 for details. The meeting is for ages $2 and takes place in $3.",
+      ],
       [
         "Pick/Elect Leadership + Perler Beads",
         "Choose group leaders and work with Perler beads",

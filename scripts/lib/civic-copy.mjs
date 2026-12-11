@@ -475,7 +475,15 @@ export function polishCivicTopic(text, options) {
     ).replace(/Separate travel requests are also listed: Mayor Montano to (.+?), and Mayor Montano, Councilmember Lam, and City Manager Hopkins to /,
       "The agenda lists a separate travel request for Mayor Montano to attend $1. A second request is for Mayor Montano, Councilmember Lam, and City Manager Hopkins to attend ")
       .replace(/(a separate five-year agreement with Badger Meter, Inc\. for water meters, parts, software, accessories, and services) running ([^.]+)\.$/,
-        "$1. The Badger Meter agreement would run from $2.");
+        "$1. The Badger Meter agreement would run from $2.")
+      .replace(
+        "declaring the final results of the candidate and ballot measure election.",
+        "declaring the final results for candidates and ballot measures.",
+      )
+      .replace(
+        /^Swearing-in: A ceremonial swearing-in is listed for (.+?)\. The agenda notes the Council will take a short recess to reorganize\.$/,
+        "Swearing-in: The agenda lists ceremonial oaths of office for $1. It also notes a short recess for the council to reorganize.",
+      );
   }
   // San José agenda item ROGC 26-404 names District 1 and Councilmember Kamei.
   // https://sanjose.legistar.com/LegislationDetail.aspx?GUID=944C7922-21AF-4970-8270-CDE7733FDE83&ID=8321451

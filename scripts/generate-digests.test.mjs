@@ -1350,7 +1350,7 @@ test("December agenda briefs clarify pending actions and drop repeated election 
     reviewedPurchase.replace("$2,200,000", "$2,400,000"));
 });
 
-test("San José session and Palo Alto ordinance topics retain times, agenda items and dates", () => {
+test("December agenda topics retain times, dates, and officeholders after copy edits", () => {
   const session = "Closed session at 9:30 a.m. begins in open session with a labor negotiations update (Item 3.2), then " +
     "adjourns to a closed session; the regular session starts at 1:30 p.m. and the evening session at 6:00 p.m. " +
     "(or after all afternoon items are heard, whichever is later)";
@@ -1359,9 +1359,19 @@ test("San José session and Palo Alto ordinance topics retain times, agenda item
     "or after all afternoon items are heard, whichever is later.";
   const ordinance = "A first reading of a temporary ordinance putting new state laws taking effect January 1, 2027, into place.";
   const reviewedOrdinance = "A first reading of a temporary ordinance to implement new state laws that take effect January 1, 2027.";
+  const election = "The Council is asked to adopt a resolution confirming the official canvass and " +
+    "declaring the final results of the candidate and ballot measure election.";
+  const reviewedElection = "The Council is asked to adopt a resolution confirming the official canvass and " +
+    "declaring the final results for candidates and ballot measures.";
+  const oath = "Swearing-in: A ceremonial swearing-in is listed for Mayor Carmen Montano, Councilmember Bill Chuan, and " +
+    "Councilmember Seema Kanani. The agenda notes the Council will take a short recess to reorganize.";
+  const reviewedOath = "Swearing-in: The agenda lists ceremonial oaths of office for Mayor Carmen Montano, Councilmember Bill Chuan, and " +
+    "Councilmember Seema Kanani. It also notes a short recess for the council to reorganize.";
   for (const [cityId, before, after] of [
     ["san-jose", session, reviewedSession],
     ["palo-alto", ordinance, reviewedOrdinance],
+    ["milpitas", election, reviewedElection],
+    ["milpitas", oath, reviewedOath],
   ]) {
     assert.equal(polishCivicTopic(before, { cityId }), after);
     assert.equal(polishCivicTopic(after, { cityId }), after);
