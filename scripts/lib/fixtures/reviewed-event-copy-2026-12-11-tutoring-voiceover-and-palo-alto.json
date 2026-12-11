@@ -1,0 +1,112 @@
+{
+  "baseRevision": "0f46cc81ae25d3ccb7f44ed6e46672d12ac6fd01",
+  "priorPhraseEdits": [
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "before": "Here's our reading list since January 2023. Here's our reading list, so far, for 2027",
+      "after": "The group's reading list goes back to January 2023. Here's the 2027 list so far"
+    }
+  ],
+  "cases": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6ac02397de300e004517d0ef",
+          "title": "Math Buddies",
+          "venue": "West Valley Library",
+          "url": "https://sjpl.bibliocommons.com/events/6ac02397de300e004517d0ef",
+          "date": "2026-12-15",
+          "time": "4:00 PM",
+          "endTime": "5:00 PM"
+        }
+      ],
+      "refreshed": "Math Buddies provides students in grades K-3 with an opportunity to improve their math skills by working one-on-one with a volunteer. At Math Buddies, volunteers sit with participating children for an individual 15- to 20-minute tutoring session. Volunteers may help participants complete math homework assignments or math worksheets provided by Math Buddies volunteers. Math Buddies creates a positive learning experience for students who may be struggling with math or lack confidence as math students. Free. No advance registration is required. Tutoring is first come, first served. The number of sessions may depend on how many volunteers and children attend.",
+      "reviewed": "Students in grades K-3 can build math skills with a volunteer. One-on-one tutoring sessions last 15 to 20 minutes. Volunteers can help students with math homework or work through worksheets from the program. Math Buddies creates a positive learning experience for students who may be struggling with math or lack confidence as math students. Free. No advance registration is required. Tutoring is first come, first served. The number of sessions may depend on how many volunteers and children attend."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6b0f128d14ad16002cb78e81",
+          "title": "Teen Voiceover Challenge: North Pole Employee Orientation",
+          "venue": "King Library",
+          "url": "https://sjpl.bibliocommons.com/events/6b0f128d14ad16002cb78e81",
+          "date": "2026-12-15",
+          "time": "4:00 PM",
+          "endTime": "5:30 PM"
+        }
+      ],
+      "refreshed": "Do you have the voice for animations, commercials, announcements, podcasts? Let's find out. Join us for monthly voice-over challenges. We supply you the character type and short script; you supply our mic with your talent. TeenHQ's recording studio wants to hear your best take on the \"The North Pole Employee Orientation\". It has to be tough joining the elven workforce right before the Christmas rush, but the burnt out Top Elf is tired of the company spiel and tells it like it is. Give life to the Top Elf as he shares job expectations to the latest additions to Santa's team. The short script is quick, witty and fun, but the interpretation of the character and delivery of the lines are up to you. High and Middle School students welcome. Free. No registration required.",
+      "reviewed": "Do you have the voice for animations, commercials, announcements, or podcasts? Let's find out. Join us for monthly voice-over challenges. We'll give you a character type and a short script to record. TeenHQ's recording studio wants to hear your best take on \"The North Pole Employee Orientation.\" It has to be tough joining the elven workforce right before the Christmas rush, but the burnt-out Top Elf is tired of the company spiel and tells it like it is. Give life to the Top Elf as he explains the job to the newest members of Santa's team. The short script is quick, witty and fun, but the interpretation of the character and delivery of the lines are up to you. Middle and high school students are welcome. Free. No registration required."
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "paloalto-6a750a3788e9bf28003613ac",
+          "title": "Noon Year's Eve Celebration!",
+          "venue": "Mitchell Park Community Center (Adobe Room)",
+          "url": "https://paloalto.bibliocommons.com/events/6a750a3788e9bf28003613ac",
+          "date": "2026-12-31",
+          "time": "11:30 AM",
+          "endTime": "12:30 PM"
+        }
+      ],
+      "refreshed": "Not planning to stay up until midnight on New Year's Eve with your little ones? Then join us for a \"Noon\" Year's Eve celebration! We will count down to noon on Thursday, December 31, complete with a \"ball and bubble\" drop. We'll ring in the new year with crafts, dancing and music, so bring your party hats and noisemakers! Come dressed in party attire if you'd like! * Registration is not required, but recommended if you'd like to get an email reminder. Room capacity is limited so please arrive on time. This event will take place in the Adobe Room of the Mitchell Park Community Center.",
+      "reviewed": "Not planning to stay up until midnight on New Year's Eve with your little ones? Then join us for a \"Noon\" Year's Eve celebration! We will count down to noon on Thursday, December 31, complete with a \"ball and bubble\" drop. We'll ring in the new year with crafts, dancing and music, so bring your party hats and noisemakers! Come dressed in party attire if you'd like! Registration is optional. Sign up if you'd like an email reminder. Space is limited, so please arrive on time. This event will take place in the Adobe Room of the Mitchell Park Community Center."
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "paloalto-6759fea0da3a5e3d00ca4d1c",
+          "title": "Pageturners: The Borrowed Life of Frederick Fife by Anna Johnston",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6759fea0da3a5e3d00ca4d1c",
+          "date": "2027-01-14",
+          "time": "6:30 PM",
+          "endTime": "7:45 PM",
+          "registration": null
+        },
+        {
+          "id": "paloalto-6759fea0da3a5e3d00ca4d1d",
+          "title": "Pageturners: Double Play on the Red Line by Raj Oza",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6759fea0da3a5e3d00ca4d1d",
+          "date": "2027-02-11",
+          "time": "6:30 PM",
+          "endTime": "7:45 PM",
+          "registration": null
+        },
+        {
+          "id": "paloalto-6759fea0da3a5e3d00ca4d1e",
+          "title": "Pageturners: Drive Your Plow Over the Bones of the Dead by Olga Tokarczuk",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6759fea0da3a5e3d00ca4d1e",
+          "date": "2027-03-11",
+          "time": "6:30 PM",
+          "endTime": "7:45 PM",
+          "registration": null
+        },
+        {
+          "id": "paloalto-6759fea0da3a5e3d00ca4d1f",
+          "title": "Pageturners: Etna by Paul Yoon",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6759fea0da3a5e3d00ca4d1f",
+          "date": "2027-04-08",
+          "time": "6:30 PM",
+          "endTime": "7:45 PM",
+          "registration": null
+        }
+      ],
+      "refreshed": "Pageturners read widely, from nonfiction like Palo Alto: A History of California, Capitalism, and the World by Malcolm Harris to fiction like James by Percival Everett to biography like The Worlds I See: Curiosity, Exploration, and Discovery at the Dawn of AI by Fei-Fei Li and graphic novels like The Best We Could Do by Thi Bui. Local authors such as Mike Trigg, Susie Hara, and Olga Zilberbourg, along with visiting author Andrey Kurkov (Diary of an Invasion), have attended our discussions and talked to us about their books and their writing. Join us the second Thursday of the month in the Embarcadero Room. Here's our reading list since January 2023. Here's our reading list, so far, for 2027: January - The Borrowed Life of Frederick Fife by Anna Johnston, a Silicon Valley Reads selection; February - Double Play on the Red Line by Rajesh C. Oza, a local author; March - Drive Your Plow Over the Bones of the Dead by Olga Tokarczuk; April - Etna by Paul Yoon; May - Everything Is Tuberculosis by John Green; June - Last Man in Tower by Aravind Adiga; July - Love and Longing in Bombay by Vikram Chandra; August - White Teeth by Zadie Smith.",
+      "reviewed": "Pageturners read widely, from nonfiction like Palo Alto: A History of California, Capitalism, and the World by Malcolm Harris to fiction like James by Percival Everett to biography like The Worlds I See: Curiosity, Exploration, and Discovery at the Dawn of AI by Fei-Fei Li and graphic novels like The Best We Could Do by Thi Bui. Local authors such as Mike Trigg, Susie Hara, and Olga Zilberbourg, along with visiting author Andrey Kurkov (Diary of an Invasion), have attended our discussions and talked to us about their books and their writing. Join us the second Thursday of the month in the Embarcadero Room. The group's reading list goes back to January 2023. Here's the 2027 list so far: January - The Borrowed Life of Frederick Fife by Anna Johnston, a Silicon Valley Reads selection; February - Double Play on the Red Line by Rajesh C. Oza, a local author; March - Drive Your Plow Over the Bones of the Dead by Olga Tokarczuk; April - Etna by Paul Yoon; May - Everything Is Tuberculosis by John Green; June - Last Man in Tower by Aravind Adiga; July - Love and Longing in Bombay by Vikram Chandra; August - White Teeth by Zadie Smith."
+    }
+  ]
+}

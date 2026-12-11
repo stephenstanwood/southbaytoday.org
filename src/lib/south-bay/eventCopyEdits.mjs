@@ -3182,9 +3182,29 @@ const EDITS = {
       ["an individual, 15-20-minute tutoring session", "an individual 15- to 20-minute tutoring session"],
       ["math worksheet(s) provided by Math Buddies volunteers", "math worksheets provided by Math Buddies volunteers"],
       [
+        "Math Buddies provides students in grades K-3 with an opportunity to improve their math skills by working one-on-one with a volunteer. " +
+          "At Math Buddies, volunteers sit with participating children for an individual 15- to 20-minute tutoring session.",
+        "Students in grades K-3 can build math skills with a volunteer. One-on-one tutoring sessions last 15 to 20 minutes.",
+      ],
+      [
+        "Volunteers may help participants complete math homework assignments or math worksheets provided by Math Buddies volunteers.",
+        "Volunteers can help students with math homework or work through worksheets from the program.",
+      ],
+      [
         "Pre-registration not required. However, tutoring sessions are available on a first-come, first-served basis, and the availability of sessions may be limited depending on the number of volunteers and/or participating children.",
         "No advance registration is required. Tutoring is first come, first served. The number of sessions may depend on how many volunteers and children attend.",
       ],
+      ["Tutoring is first-come, first-served.", "Tutoring is first come, first served."],
+      ["Do you have the voice for animations, commercials, announcements, podcasts?", "Do you have the voice for animations, commercials, announcements, or podcasts?"],
+      [
+        "We supply you the character type and short script; you supply our mic with your talent. " +
+          "TeenHQ's recording studio wants to hear your best take on the \"The North Pole Employee Orientation\".",
+        "We'll give you a character type and a short script to record. " +
+          "TeenHQ's recording studio wants to hear your best take on \"The North Pole Employee Orientation.\"",
+      ],
+      ["the burnt out Top Elf", "the burnt-out Top Elf"],
+      ["as he shares job expectations to the latest additions to Santa's team.", "as he explains the job to the newest members of Santa's team."],
+      ["High and Middle School students welcome.", "Middle and high school students are welcome."],
       [
         "iPads will be provided however, they are limited, so registration will be required. If slots are available at the start of the program we will accept walk-ins.",
         "The library provides a limited number of iPads, so registration is required. Walk-ins are welcome if space is available when the program starts.",
@@ -5816,6 +5836,15 @@ const EDITS = {
     description: [
       [/\b(December \d{1,2}: \d{1,2}:\d{2})-\s+(\d{1,2}:\d{2}) pm\./gi, "$1–$2 PM."],
       ["Participants will have tablespace to", "Participants will have table space to"],
+      [
+        " * Registration is not required, but recommended if you'd like to get an email reminder. " +
+          "Room capacity is limited so please arrive on time.",
+        " Registration is optional. Sign up if you'd like an email reminder. Space is limited, so please arrive on time.",
+      ],
+      [
+        "Here's our reading list since January 2023. Here's our reading list, so far, for 2027",
+        "The group's reading list goes back to January 2023. Here's the 2027 list so far",
+      ],
       [
         "Noon: Publishers' presentations 1 p.m. Panel discussion with five authors 1:35 p.m. Presentations " +
           "2-3 p.m. Break 3 p.m. Panel discussion with five authors 3:30 p.m. Presentations",
