@@ -1,0 +1,64 @@
+{
+  "baseRevision": "762ec04d2d61dfa40a86474ece85f34c965960ea",
+  "priorPhraseEdits": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Due to limited capacity, tickets will be available at the desk 30 minutes prior to the start of the program.",
+      "after": "Space is limited. Tickets are available at the desk starting 30 minutes before the program."
+    }
+  ],
+  "cases": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6aadda9a129d8e0031f371c7",
+          "title": "Visit with Santa",
+          "venue": "Alum Rock Library",
+          "url": "https://sjpl.bibliocommons.com/events/6aadda9a129d8e0031f371c7",
+          "date": "2026-12-12",
+          "time": "1:00 PM",
+          "endTime": "2:00 PM"
+        }
+      ],
+      "refreshed": "Santa will be making a special appearance at the library to hear from all the children visiting. Have your Christmas wishes ready to share with him. Please note that Santa will need to return to his workshop after his visit. Santa will try to accommodate as many as possible while listening attentively to each child. This event is part of our Winter Holidays and Christmas celebrations at the library. #sjplsantavisit",
+      "reviewed": "Santa is coming to the library to hear children's Christmas wishes. He'll listen to as many children as he can before returning to his workshop. This event is part of our Winter Holidays and Christmas celebrations at the library. #sjplsantavisit"
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6aa1ac02129d8e0031f0ddff",
+          "title": "Calabazas Adult Activities: Crafts",
+          "venue": "Calabazas Library",
+          "url": "https://sjpl.bibliocommons.com/events/6aa1ac02129d8e0031f0ddff",
+          "date": "2026-12-15",
+          "time": "4:30 PM",
+          "endTime": "5:30 PM"
+        }
+      ],
+      "refreshed": "Join us at the Calabazas Library on the third Tuesday of every month for our Crafts Club! If you enjoy crafting or would like to explore your creative side, we would be happy to have you join us. Due to limited capacity, tickets will be available at the desk 30 minutes prior to the start of the program.",
+      "reviewed": "Join us at the Calabazas Library on the third Tuesday of every month for our Crafts Club! If you enjoy crafting or would like to explore your creative side, we would be happy to have you join us. Space is limited. Tickets are available at the desk starting 30 minutes before the program."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "events": [
+        {
+          "id": "inbound-e74cbd9a251a9baf",
+          "title": "Puppet Art Theater: Jack and the Beanstalk",
+          "venue": "Central Park Library",
+          "url": "https://www.sclibrary.org/Home/Components/Calendar/Event/115173/67?curm=12&cury=2026",
+          "date": "2026-12-21",
+          "time": "2:00 PM",
+          "endTime": null
+        }
+      ],
+      "refreshed": "Puppet Art Theater group performs a puppet show of Jack and the Beanstalk. Attendance is limited and first-come, first-served.",
+      "reviewed": "Puppet Art Theater performs Jack and the Beanstalk. Seating is limited and available on a first-come, first-served basis."
+    }
+  ]
+}

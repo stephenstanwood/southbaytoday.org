@@ -451,6 +451,18 @@ const EDITS = {
     ],
     description: [
       [
+        "Santa will be making a special appearance at the library to hear from all the children visiting. " +
+          "Have your Christmas wishes ready to share with him. " +
+          "Please note that Santa will need to return to his workshop after his visit. " +
+          "Santa will try to accommodate as many as possible while listening attentively to each child.",
+        "Santa is coming to the library to hear children's Christmas wishes. " +
+          "He'll listen to as many children as he can before returning to his workshop.",
+      ],
+      [
+        "Due to limited capacity, tickets will be available at the desk 30 minutes prior to the start of the program.",
+        "Space is limited. Tickets are available at the desk starting 30 minutes before the program.",
+      ],
+      [
         "Get ready to celebrate Christmas by attending our Christmas storytime at the library. " +
           "Children can immerse themselves in Christmas stories and festive fun. " +
           "Storytime is designed to accommodate a mix of ages and invites the entire family to participate in early literacy activities such as stories, songs, rhymes, fingerplays, and movement activities. " +
@@ -6618,6 +6630,10 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "Puppet Art Theater group performs a puppet show of Jack and the Beanstalk. Attendance is limited and first-come, first-served.",
+        "Puppet Art Theater performs Jack and the Beanstalk. Seating is limited and available on a first-come, first-served basis.",
+      ],
       [/^Free final Palo Alto Art Walk of 2026\./g, "The final Palo Alto Art Walk of 2026 is free."],
       [
         "Student-run event led by Irvington High School's Academic Pathways Initiative, with seven hands-on activity stations " +
