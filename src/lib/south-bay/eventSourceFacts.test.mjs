@@ -2936,7 +2936,7 @@ test("Once Upon a Nutcracker's public matinee is a ballet for young audiences", 
   const matinee = {
     date: "2026-12-11", time: "1:00 PM", category: "arts",
     title: "Once Upon a Nutcracker", kidFriendly: false, audienceAge: "all",
-    url: "https://www.sanjose.org/events/once-upon-a-nutcracker",
+    url: "https://www.sanjose.org/events/once-upon-nutcracker",
   };
   const reviewed = { ...matinee, kidFriendly: true, audienceAge: "kids" };
   assert.deepEqual(applyVerifiedEventFacts(matinee), reviewed);
@@ -2950,6 +2950,41 @@ test("Once Upon a Nutcracker's public matinee is a ballet for young audiences", 
   };
   assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
   assert.equal(applyVerifiedEventFacts(fullBallet), fullBallet);
+});
+
+test("My Very First Symphony remains music with a young audience", () => {
+  const concert = {
+    date: "2027-03-07", time: "11:00 AM", category: "music",
+    title: "My Very First Symphony – Symphony San Jose", kidFriendly: true, audienceAge: "all",
+    url: "https://www.sanjose.org/theaters/events/my-very-first-symphony-symphony-san-jose",
+  };
+  assert.deepEqual(applyVerifiedEventFacts(concert), { ...concert, audienceAge: "kids" });
+});
+
+test("Almaden's study hall displays dated hours without conflicting series copy", () => {
+  const session = {
+    date: "2026-12-14", time: "2:00 PM", endTime: "5:30 PM",
+    source: "San Jose Public Library", venue: "Almaden Library", title: "Fall Finals Study Hall",
+    url: "https://sjpl.bibliocommons.com/events/6b06060b3377ce00332d69b5",
+  };
+  const intro = "Almaden Library will open its Program Room as additional quiet study space after school";
+  const raw = {
+    ...session,
+    description: intro + " from 3:00 PM to 30 minutes before closing on weekdays from Monday, December 7 through Wednesday, " +
+      "December 16, except Tuesday, December 8. December 14-16 the space will open at 1 p.m. Light refreshments provided.",
+  };
+  const cached = {
+    ...session,
+    description: intro + ". The room will be open from 3:00 PM until 30 minutes before the library closes on weekdays from Monday, " +
+      "December 7, through Wednesday, December 16, except Tuesday, December 8. On December 14–16, the room will open at 1 PM. " +
+      "Light refreshments will be provided.",
+  };
+  const reviewed = { ...session, description: intro + ". Light refreshments will be provided." };
+  assert.deepEqual(applyVerifiedEventFacts(raw), reviewed);
+  assert.deepEqual(applyVerifiedEventFacts(cached), reviewed);
+  assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+  const unrelated = { ...raw, venue: "Berryessa Library" };
+  assert.equal(applyVerifiedEventFacts(unrelated), unrelated);
 });
 
 test("the Christmas Carol opening follows the producer's dated sold-out performance", () => {

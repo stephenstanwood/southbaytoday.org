@@ -1719,7 +1719,14 @@ const CORRECTIONS = [
   // https://www.sjdt.org/once-upon-a-nutcracker/
   {
     date: "2026-12-11",
-    url: "https://www.sanjose.org/events/once-upon-a-nutcracker",
+    url: "https://www.sanjose.org/events/once-upon-nutcracker",
+    facts: { kidFriendly: true, audienceAge: "kids" },
+  },
+  // The symphony designed this concert for toddlers and young children.
+  // https://www.symphonysanjose.org/attend/2026-2027-season/concerts/my-very-first-symphony/
+  {
+    date: "2027-03-07",
+    url: "https://www.sanjose.org/theaters/events/my-very-first-symphony-symphony-san-jose",
     facts: { kidFriendly: true, audienceAge: "kids" },
   },
   // Silicon Valley Shakespeare's box office lists December 4 at 7:30 PM.
@@ -6607,6 +6614,26 @@ const CORRECTIONS = [
       /^Weekly all-ages storytime featuring Bill Martin Jr\.'s book\./,
       "The December 1 all-ages storytime features Bill Martin Jr.'s book.",
     ]],
+  },
+  // The dated December 14 listing shows 2 PM, while the same description
+  // advertises 1 PM for December 14–16. Keep the per-occurrence time.
+  // https://sjpl.bibliocommons.com/events/6b06060b3377ce00332d69b5
+  {
+    dateFrom: "2026-12-10", dateThrough: "2026-12-16",
+    matches: event => event.source === "San Jose Public Library" && event.venue === "Almaden Library"
+      && event.title === "Fall Finals Study Hall",
+    copyReplacements: [
+      [
+        "after school from 3:00 PM to 30 minutes before closing on weekdays from Monday, December 7 through Wednesday, " +
+          "December 16, except Tuesday, December 8. December 14-16 the space will open at 1 p.m. Light refreshments provided.",
+        "after school. Light refreshments will be provided.",
+      ],
+      [
+        " The room will be open from 3:00 PM until 30 minutes before the library closes on weekdays from Monday, " +
+          "December 7, through Wednesday, December 16, except Tuesday, December 8. On December 14–16, the room will open at 1 PM.",
+        "",
+      ],
+    ],
   },
   // This occurrence's booking panel conflicts with its no-registration prose.
   // Preserve the gate, disclose the conflict, and use the current published

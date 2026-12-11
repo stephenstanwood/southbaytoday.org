@@ -18913,7 +18913,7 @@
       "city": "san-jose",
       "category": "community",
       "cost": "free",
-      "description": "Need a place to study? Almaden Library will open its Program Room as additional quiet study space after school. The room will be open from 3:00 PM until 30 minutes before the library closes on weekdays from Monday, December 7, through Wednesday, December 16, except Tuesday, December 8. On December 14–16, the room will open at 1 PM. Light refreshments will be provided.",
+      "description": "Need a place to study? Almaden Library will open its Program Room as additional quiet study space after school. Light refreshments will be provided.",
       "sourceAudiences": [
         "Teens, ages 12-18"
       ],
@@ -18937,7 +18937,7 @@
       "city": "san-jose",
       "category": "community",
       "cost": "free",
-      "description": "Need a place to study? Almaden Library will open its Program Room as additional quiet study space after school. The room will be open from 3:00 PM until 30 minutes before the library closes on weekdays from Monday, December 7, through Wednesday, December 16, except Tuesday, December 8. On December 14–16, the room will open at 1 PM. Light refreshments will be provided.",
+      "description": "Need a place to study? Almaden Library will open its Program Room as additional quiet study space after school. Light refreshments will be provided.",
       "sourceAudiences": [
         "Teens, ages 12-18"
       ],
@@ -32595,8 +32595,8 @@
         "time": "1:00 PM",
         "checkedAt": "2026-12-10T23:27:23.199Z"
       },
-      "kidFriendly": false,
-      "audienceAge": "all",
+      "kidFriendly": true,
+      "audienceAge": "kids",
       "blurb": "Watch a shortened, kid-friendly staging of The Nutcracker made for young audiences.",
       "firstSeenAt": "2026-10-22T10:15:07.101Z"
     },
@@ -33892,7 +33892,9 @@
       "blurb": "See Irish dancers and hear traditional music and holiday stories at the Carriage House Theatre.",
       "audienceAge": "all",
       "image": "https://images.unsplash.com/photo-1545129139-1beb780cf337?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw2fHx0aGVhdHJlJTIwc3RhZ2UlMjByZWQlMjBjdXJ0YWluc3xlbnwxfHx8fDE3OTYzMTgyNzd8MA&ixlib=rb-4.1.0&q=80&w=400",
-      "firstSeenAt": "2026-11-22T00:44:23.450Z"
+      "firstSeenAt": "2026-11-22T00:44:23.450Z",
+      "registration": "full",
+      "attendanceNote": "Sold out according to the organizer's ticket page."
     },
     {
       "id": "tm-G5vYZ_onRX7DO",
@@ -41509,7 +41511,7 @@
         "checkedAt": "2026-12-10T23:27:23.199Z"
       },
       "kidFriendly": true,
-      "audienceAge": "all",
+      "audienceAge": "kids",
       "blurb": "Hear Symphony San Jose introduce young listeners to orchestral music at the California Theatre.",
       "firstSeenAt": "2026-09-23T03:22:11.158Z"
     },
