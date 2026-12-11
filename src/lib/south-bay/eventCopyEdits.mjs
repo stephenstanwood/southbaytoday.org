@@ -2262,6 +2262,19 @@ const EDITS = {
           ),
       ],
       [
+        SJPL_ALMADEN_TECH_INTRO + " a 30-minute appointment for assistance with: Learning to use Libby (formerly OverDrive) to read ebooks and listen to e-audiobooks; " +
+          "Accessing non-OverDrive e-books and audiobooks from Boundless, Cloud Library, and Enki; Using Hoopla to read, listen and watch; " +
+          "Accessing the New York Times and/or the San Jose Mercury News online; Accessing and searching Consumer Reports; Learning a new language with Mango; " +
+          "Connecting to Wi-Fi/hotspots; Using Discover & Go to reserve free or reduced-price tickets to local museums and attractions; " +
+          "Navigating the SJPL website; Checking out a 7-day pass to access Great Courses from Libby or Hoopla; " +
+          "Using the library's pay-to-print system and working through a Digital Skills Building Pathways lesson, among other topics. Appointments are required.",
+        "The Almaden Branch offers 30-minute tech help appointments. Get help reading ebooks and listening to audiobooks through Libby (formerly OverDrive) or through Boundless, Cloud Library, and Enki. " +
+          "You can also learn to read, listen, and watch with Hoopla. The library can help you read the New York Times and the San Jose Mercury News online or search Consumer Reports. " +
+          "Get help learning a language with Mango, connecting to Wi-Fi or a hotspot, or reserving free or reduced-price tickets to local museums and attractions through Discover & Go. " +
+          "Other topics include navigating the SJPL website, checking out a 7-day pass to Great Courses through Libby or Hoopla, using the library's pay-to-print system, " +
+          "and working through a Digital Skills Building Pathways lesson.",
+      ],
+      [
         /^(The Almaden Branch offers one-on-one tech help by appointment\.(?: .*?\.)?) (?:Appointments are required|By appointment only)\.(?= |$)/g,
         "$1",
       ],
@@ -2996,7 +3009,7 @@ const EDITS = {
       ],
       ["Crear o actualizar tu resumen (currículum)", "Crear o actualizar su currículum"],
       ["Llenar formas de solicitudes de trabajo", "Completar formularios de solicitud de empleo"],
-      ["en Serv Safe (Tarjeta para manipuladores de alimentos)", "en ServSafe (tarjeta para manipuladores de alimentos)"],
+      [/\ben Serv Safe \([Tt]arjeta para manipuladores de alimentos\)/g, "en ServSafe (tarjeta para manipuladores de alimentos)"],
       [
         "El personal de la biblioteca estará allí para guiarte en todo, pero serás tú quien controle la computadora.",
         "El personal de la biblioteca le guiará. Usted manejará la computadora.",
@@ -3230,6 +3243,21 @@ const EDITS = {
         "Las Madres offers playgroups for parents and children, organized by children's ages and by neighborhood clubs. The organization is based in Santa Clara County, California.",
       ],
       [
+        "Este es un programa presencial organizado en la Sucursal de la Biblioteca Latinoamericana. El personal de la biblioteca le guiará. Usted manejará la computadora.",
+        "El programa se realiza en la sucursal de la Biblioteca Latinoamericana. El personal le brindará orientación mientras usted usa la computadora.",
+      ],
+      [
+        "Participating in the Reading to Children program is a great way for children to develop their imagination and spark a love for books, reading and learning. " +
+          "Children will enjoy one-on-one or small-group interaction with our volunteer. Kids are also welcome to practice reading to our volunteer. Reading to Children will take place in the Children's Area.",
+        "The program helps children use their imaginations and develop a love of books, reading, and learning. A volunteer reads to children one-on-one or in small groups. " +
+          "Children can also practice reading aloud to the volunteer. The program takes place in the Children's Area.",
+      ],
+      [
+        "English Language Learner (ELL) Conversation Clubs create a welcoming and respectful environment for adult learners of English to practice their English conversation skills. " +
+          "Clubs meet weekly at the library in the Group Study Room with a trained facilitator.",
+        "Adults learning English can practice conversation in a welcoming, respectful setting. A trained facilitator leads the weekly meetings in the library's Group Study Room.",
+      ],
+      [
         /Teens Reach is the youth council for the San Jos[eé] Public Library for ages 13-18, providing a key way for young adults to build their leadership skills by developing and participating in library activities, as well as becoming library advisors and advocates\./g,
         "Teens Reach is the San José Public Library's youth council for ages 13–18. Members build leadership skills by organizing and taking part in library activities and serving as library advisors and advocates.",
       ],
@@ -3336,6 +3364,10 @@ const EDITS = {
       ],
       ["Please register for each session of this workshop you are looking to attend.", "Register for each session you plan to attend."],
       [
+        "Register for each session you plan to attend. Free. Registration is required.",
+        "Sessions are free, and registration is required for each one.",
+      ],
+      [
         "Children and teens ages 5-18 are invited to join us as we practice fine motor skills while we create fun diamond art stickers.",
         "Children and teens ages 5 to 18 can practice fine motor skills by making diamond art stickers.",
       ],
@@ -3408,6 +3440,11 @@ const EDITS = {
         "No podemos ayudarle con información personal o sensible, como números de Seguro Social, datos bancarios o formularios de impuestos.",
       ],
       ["develop and increase English language and vocabulary skills. Participants will be practicing", "develop their English skills and build their vocabulary. Participants will practice"],
+      [
+        "The Santa Teresa Branch Library presents an in-person adult English Language Learner (ELL) Conversation Club. " +
+          "This is a welcoming and respectful environment for adult learners who want to develop their English skills and build their vocabulary. Participants will practice a variety of literacy activities.",
+        "Adults learning English can practice conversation, build vocabulary, and take part in literacy activities in a welcoming, respectful setting. The club meets in person at Santa Teresa Branch Library.",
+      ],
       [
         "¿Estás cansado de no poder hacer cosas tecnológicas por ti mismo? ¿Cansado de esperar a que los miembros de tu familia te ayuden o hagan las cosas por ti? ¡Ahora puedes aprender a hacer todo eso por ti mismo!",
         "¿Quieres aprender a usar la tecnología por tu cuenta?",
@@ -4787,6 +4824,10 @@ const EDITS = {
       ["Our Introduction to Session meets", "The introductory session meets"],
       ["for 12 weeks, and is perfect for players", "for 12 weeks and is perfect for players"],
       ["The library has ear defenders available on player request.", "Players can ask the library for ear defenders."],
+      [
+        "Join local, sustainable artist Gigi Farmer for this fun craft where participants will create their own earrings! All materials will be provided. Program is designed for adults and teens.",
+        "Make your own earrings with Gigi Farmer, a local artist who works sustainably. All materials are provided. The program is designed for adults and teens.",
+      ],
       SCCLD_WHY_WE_SLEEP_TITLE_EDIT,
       [
         /Come join us from (\d{1,2}(?::\d{2})?) am to (\d{1,2}(?::\d{2})?) pm in the conference room; there are always extra seats!/g,
