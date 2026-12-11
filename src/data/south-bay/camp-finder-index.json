@@ -1873,6 +1873,39 @@
    ]
   },
   {
+   "id": "3d-architect-campbell-community-center-l-54-campbell-ca",
+   "name": "3D Architect",
+   "op": 66,
+   "city": "campbell",
+   "season": 2027,
+   "term": "spring-break",
+   "topics": [
+    "stem"
+   ],
+   "venue": "Campbell Community Center L 54",
+   "searchText": "1 W. Campbell Ave.",
+   "ages": [
+    7,
+    10
+   ],
+   "sessions": [
+    [
+     "2027-04-05",
+     "2027-04-09"
+    ]
+   ],
+   "price": [
+    33000,
+    55000,
+    "week"
+   ],
+   "weeklyCents": 33000,
+   "fullDay": true,
+   "halfDay": true,
+   "aid": true,
+   "opens": "2026-12-02"
+  },
+  {
    "id": "3d-design-and-3d-printing-for-robotics-evodyne-robotics-mountain-view-ca",
    "name": "3D Design and 3D Printing for Robotics",
    "op": 97,
@@ -6269,6 +6302,7 @@
    "weeklyCents": 23000,
    "halfDay": true,
    "hours": "2–5 p.m.",
+   "aid": true,
    "opens": "2026-11-16"
   },
   {
@@ -12046,6 +12080,7 @@
    "weeklyCents": 35000,
    "fullDay": true,
    "hours": "9 a.m.–4:30 p.m.",
+   "aid": true,
    "opens": "2026-11-16"
   },
   {
@@ -14490,7 +14525,6 @@
    "weeklyCents": 35000,
    "fullDay": true,
    "halfDay": true,
-   "hours": "9 a.m.–4 p.m. or 9 a.m.–noon",
    "aid": true,
    "opens": "2026-12-02"
   },
@@ -16311,6 +16345,36 @@
    ],
    "halfDay": true,
    "hours": "5–8 p.m."
+  },
+  {
+   "id": "date-night-winter-characters-drawn2art-los-altos-ca",
+   "name": "Date Night: Winter Characters",
+   "op": 88,
+   "city": "los-altos",
+   "season": 2026,
+   "term": "in-service",
+   "topics": [
+    "arts"
+   ],
+   "searchText": "941 Fremont Ave.",
+   "ages": [
+    6,
+    null
+   ],
+   "sessions": [
+    [
+     "2026-12-18",
+     "2026-12-18"
+    ]
+   ],
+   "price": [
+    6400,
+    6400,
+    "day"
+   ],
+   "halfDay": true,
+   "hours": "5–8 p.m.",
+   "deadline": "2026-12-17"
   },
   {
    "id": "day-camp-at-the-ccc-campbell-community-center-m-49-campbell-ca",
@@ -33486,6 +33550,39 @@
    "hours": "9–10:30 a.m."
   },
   {
+   "id": "little-thinkers-big-builders-campbell-community-center-l-54-campbell-ca",
+   "name": "Little Thinkers, Big Builders",
+   "op": 66,
+   "city": "campbell",
+   "season": 2027,
+   "term": "winter-break",
+   "topics": [
+    "stem"
+   ],
+   "venue": "Campbell Community Center L 54",
+   "searchText": "1 W. Campbell Ave.",
+   "ages": [
+    4,
+    6
+   ],
+   "sessions": [
+    [
+     "2027-02-16",
+     "2027-02-19"
+    ]
+   ],
+   "price": [
+    33000,
+    55000,
+    "week"
+   ],
+   "weeklyCents": 33000,
+   "fullDay": true,
+   "halfDay": true,
+   "aid": true,
+   "opens": "2026-12-02"
+  },
+  {
    "id": "little-zoologist-mountain-view-ca",
    "name": "Little Zoologist",
    "op": 73,
@@ -49804,8 +49901,9 @@
    "price": [
     15000,
     15000,
-    "day"
+    "week"
    ],
+   "weeklyCents": 15000,
    "opens": "2026-03-01"
   },
   {
@@ -57563,19 +57661,18 @@
    "sessions": [
     [
      "2026-12-21",
-     "2026-12-24"
+     "2026-12-23"
     ],
     [
      "2026-12-28",
-     "2026-12-31"
+     "2026-12-30"
     ]
    ],
    "price": [
-    39900,
-    39900,
-    "week"
+    35000,
+    35000,
+    "session"
    ],
-   "weeklyCents": 39900,
    "halfDay": true,
    "hours": "9 a.m.–noon"
   },
@@ -57765,6 +57862,38 @@
    ],
    "fullDay": true,
    "hours": "9 a.m.–3 p.m."
+  },
+  {
+   "id": "winter-camp-vantage-school-sunnyvale-ca",
+   "name": "Winter Camp",
+   "op": 297,
+   "city": "sunnyvale",
+   "season": 2026,
+   "term": "winter-break",
+   "topics": [
+    "academic",
+    "language"
+   ],
+   "venue": "Vantage School",
+   "searchText": "826 E Fremont Avenue, Suite C",
+   "sessions": [
+    [
+     "2026-12-21",
+     "2026-12-24"
+    ],
+    [
+     "2026-12-28",
+     "2026-12-31"
+    ]
+   ],
+   "price": [
+    31000,
+    48500,
+    "week"
+   ],
+   "weeklyCents": 31000,
+   "halfDay": true,
+   "hours": "9:30–11:30 a.m. or 9 a.m.–noon"
   },
   {
    "id": "winter-camps-osipova-ballet-academy-mountain-view-ca",
@@ -58304,6 +58433,39 @@
    "weeklyCents": 65000,
    "halfDay": true,
    "hours": "9 a.m.–noon"
+  },
+  {
+   "id": "winter-wonderland-engineering-using-lego-material-campbell-community-center-m-52-campbell-ca",
+   "name": "Winter Wonderland Engineering Using Lego Material",
+   "op": 66,
+   "city": "campbell",
+   "season": 2027,
+   "term": "winter-break",
+   "topics": [
+    "stem"
+   ],
+   "venue": "Campbell Community Center M 52",
+   "searchText": "1 W. Campbell Ave.",
+   "ages": [
+    5,
+    10
+   ],
+   "sessions": [
+    [
+     "2027-02-16",
+     "2027-02-19"
+    ]
+   ],
+   "price": [
+    20800,
+    20800,
+    "week"
+   ],
+   "weeklyCents": 20800,
+   "halfDay": true,
+   "hours": "9 a.m.–noon",
+   "aid": true,
+   "opens": "2026-12-02"
   },
   {
    "id": "winter-wonderland-engineering-using-lego-materials-mountain-view-community-center-mountain-view-ca",
