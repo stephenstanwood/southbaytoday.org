@@ -2494,14 +2494,15 @@ const CORRECTIONS = [
     {
       date: "2027-01-29", title: "Kings Return",
       url: "https://my.montalvoarts.org/2693/2710",
+      aliasUrls: ["https://my.montalvoarts.org/3209/2710", "https://my.montalvoarts.org/3209/2710?promo="],
       programUrl: "https://montalvoarts.org/experience/carriage-house-concerts/kings-return/",
       startTime: "7:30 PM",
       description: "A cappella quartet Kings Return performs arrangements that draw on jazz, gospel, R&B, and pop.",
       blurb: "Hear Kings Return sing a cappella at the Carriage House Theatre.",
     },
-  ].map(({ date, title, url, programUrl, startTime, description, blurb }) => ({
+  ].map(({ date, title, url, programUrl, aliasUrls = [], startTime, description, blurb }) => ({
     date, url,
-    aliasUrls: [`${url}?promo=`, programUrl, `${programUrl}?promo=`],
+    aliasUrls: [`${url}?promo=`, programUrl, `${programUrl}?promo=`, ...aliasUrls],
     facts: (event) => {
       const time = event.time ?? startTime;
       return {

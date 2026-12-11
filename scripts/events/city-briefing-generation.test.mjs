@@ -63,6 +63,22 @@ for (const [day, instant] of [
   });
 }
 
+test("repeat occurrences of one listing share a briefing slot", async (t) => {
+  const now = new Date("2026-12-04T05:48:33Z");
+  const first = { ...polarPlayDays, date: "2026-12-04", url: "https://example.com/holiday-program" };
+  const repeat = { ...first, date: "2026-12-05" };
+  const other = { ...bookSale, date: "2026-12-06", url: first.url };
+  const dataDir = prepareData(t, [first, repeat, other], now);
+  const output = await generateCityBriefings({
+    dataDir,
+    now,
+    draft: async () => "Polar Play Days is at The Tech Interactive on Friday, December 4.",
+  });
+  assert.deepEqual(output.cities["san-jose"].highlights.map(({ title }) => title), [
+    first.title, other.title,
+  ]);
+});
+
 test("one eligible city failing after another succeeds keeps the previous artifact intact", async (t) => {
   const now = new Date("2026-12-05T05:46:54Z");
   const campbellEvent = { ...bookSale, city: "campbell", title: "Carol of Lights", venue: "Downtown Campbell" };

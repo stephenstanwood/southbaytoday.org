@@ -4244,6 +4244,7 @@ test("dated Montalvo concerts agree across the newsletter and box office", () =>
   for (const [date, title, ticketPath, programSlug] of [
     ["2026-12-10", "Irish Christmas in America", "3113/3157", "irish-christmas-2"],
     ["2027-01-21", "Five for Fighting with String Quartet", "3114/3159", "five-for-fighting"],
+    ["2027-01-29", "Kings Return", "2693/2710", "kings-return"],
   ]) {
     const newsletter = {
       date, title, time: "7:30 PM", city: "saratoga", category: "arts", venue: "Carriage House",
@@ -4254,6 +4255,10 @@ test("dated Montalvo concerts agree across the newsletter and box office", () =>
     const direct = { ...newsletter, source: "Montalvo Arts Center", url: ticketUrl, venue: "Montalvo Arts Center", cost: "paid" };
     const fixed = applyVerifiedEventFacts(newsletter);
     assert.deepEqual(fixed, applyVerifiedEventFacts(direct));
+    if (title === "Kings Return") {
+      const calendarTicketUrl = "https://my.montalvoarts.org/3209/2710";
+      assert.deepEqual(fixed, applyVerifiedEventFacts({ ...direct, url: calendarTicketUrl }));
+    }
     assert.deepEqual(fixed, applyVerifiedEventFacts(fixed));
     assert.equal(fixed.url, ticketUrl);
     assert.equal(fixed.source, "Montalvo Arts Center");

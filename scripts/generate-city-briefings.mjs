@@ -311,11 +311,17 @@ export async function generateCityBriefings({ dataDir = DATA_DIR, now = new Date
     const BRIEFING_SKIP = /\b(practice|rehearsal|staff meeting|board meeting)\b/i;
     const publicEvents = cityEvents.filter((e) => !BRIEFING_SKIP.test(e.title) && isBriefingEventAvailable(e, now.getTime()));
 
-    // Prefer non-sports events for the briefing lead; keep sports as fallback
+    // Prefer non-sports events, and give a recurring listing one briefing slot.
+    const seenListings = new Set();
     const interestingEvents = [
       ...publicEvents.filter((e) => e.category !== "sports"),
       ...publicEvents.filter((e) => e.category === "sports"),
-    ].slice(0, 5);
+    ].filter((event) => {
+      const key = JSON.stringify([event.title, event.venue, event.url]);
+      if (seenListings.has(key)) return false;
+      seenListings.add(key);
+      return true;
+    }).slice(0, 5);
 
     const cityAroundItems = aroundItems.filter((a) => a.cityId === city.id);
     const nextCityMeeting = meetingsData.meetings?.[city.id] ?? null;
