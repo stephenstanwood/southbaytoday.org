@@ -48,6 +48,7 @@ export function calabazasMandarinArtCopy(event) {
 const PANAMA_DECEPTION_REMINDER = /\s*\bRegistration is not required, but (?:registering )?means you will receive a reminder email the day before\.?/i;
 const PAGETURNERS_OPTIONAL_SIGNUP = /\s*\bYou don['’]t have to register, but you will receive a reminder email if you do\.?/i;
 const LINE_DANCING_OPTIONAL_SIGNUP = /\s*\bRegistration is not required\.\s*If you register, (?:you will get an email reminder for the program including a link to the class playlist to practice|you['’]ll get a reminder email with a link to the class playlist for practice)\./i;
+const NOON_YEARS_EVE_OPTIONAL_SIGNUP = /\s*(?:\*\s*)?\b(?:Registration is not required, but recommended if you['’]d like to get an email reminder|Registration is optional\. Sign up if you['’]d like an email reminder)\./i;
 const TURKEY_TROT_RACE_INFO = "https://www.svturkeytrot.com/general-race-info/";
 const SUNNYVALE_DECEMBER_ACTIVITIES = "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/4335026";
 const SUNNYVALE_EASYTECH_BULLETIN = "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/434ddd6";
@@ -9265,7 +9266,20 @@ const CORRECTIONS = [
   {
     date: "2026-12-31", url: "https://paloalto.bibliocommons.com/events/6a750a3788e9bf28003613ac",
     aliasUrls: ["https://paloalto.bibliocommons.com/v2/events/6a750a3788e9bf28003613ac"],
-    facts: { category: "family" },
+    // The dated signup panel says registration is required, while the
+    // description says the form is optional and only sends a reminder.
+    facts: event => {
+      const facts = { category: "family" };
+      if (!NOON_YEARS_EVE_OPTIONAL_SIGNUP.test(event.description || "")) return facts;
+      const note = "The signup panel says registration is required. The description says signup is optional and sends an email reminder. Confirm with Palo Alto City Library before attending.";
+      facts.attendanceNote = event.attendanceNote?.includes(note)
+        ? event.attendanceNote : [event.attendanceNote, note].filter(Boolean).join(" ");
+      if ([undefined, null, REGISTRATION_NONE, REGISTRATION_REQUIRED].includes(event.registration)) {
+        Object.assign(facts, { registration: null, registrationClosesBy: null, attendanceStatus: "needs-confirmation" });
+      }
+      return facts;
+    },
+    copyReplacements: [[NOON_YEARS_EVE_OPTIONAL_SIGNUP, ""]],
   },
   // Stanford's dated location note directs attendees to Huffington Barn at
   // 555 Fremont Road and explicitly rejects the farm's generic map address.

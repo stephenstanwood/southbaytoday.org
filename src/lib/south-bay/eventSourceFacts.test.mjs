@@ -19,6 +19,38 @@ import { isEventPublishable, showtimeEvidenceMatchesUrl } from "./eventOccurrenc
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, registrationLabel, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("the December 31 noon celebration explains the library's conflicting signup instructions", () => {
+  const event = {
+    date: "2026-12-31",
+    url: "https://paloalto.bibliocommons.com/v2/events/6a750a3788e9bf28003613ac",
+    registration: "required",
+    registrationClosesBy: "2026-12-31T16:00:00.000Z",
+    description: "Count down to noon. * Registration is not required, but recommended if you'd like to get an email reminder. Space is limited.",
+  };
+  const retained = {
+    ...event,
+    url: "https://paloalto.bibliocommons.com/events/6a750a3788e9bf28003613ac",
+    registration: undefined,
+    description: "Count down to noon. Registration is optional. Sign up if you'd like an email reminder. Space is limited.",
+  };
+  for (const entry of [event, retained]) {
+    const fixed = applyVerifiedEventFacts(entry);
+    assert.equal(fixed.description, "Count down to noon. Space is limited.");
+    assert.equal(fixed.registration, null);
+    assert.equal(fixed.registrationClosesBy, null);
+    assert.equal(requiresAttendanceConfirmation(fixed), true);
+    assert.match(fixed.attendanceNote, /panel says registration is required.*description says signup is optional.*Palo Alto City Library/);
+    assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+  }
+  for (const registration of ["full", "closed"]) {
+    const later = applyVerifiedEventFacts({ ...event, registration });
+    assert.equal(later.registration, registration);
+    assert.equal(later.registrationClosesBy, event.registrationClosesBy);
+  }
+  const updated = { ...event, description: "Count down to noon. Registration is required." };
+  assert.deepEqual(applyVerifiedEventFacts(updated), { ...updated, category: "family" });
+});
+
 test("Sunnyvale newsletter events keep verified links, addresses and access details through refresh", () => {
   const cafe = { id: "inbound-1f3d8a25864e2564", date: "2026-12-14", url: "", cost: null };
   const reviewedCafe = applyVerifiedEventFacts(cafe);
