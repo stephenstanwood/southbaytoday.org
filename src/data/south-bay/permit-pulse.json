@@ -1,17 +1,17 @@
 {
   "cities": {
     "san-jose": {
-      "generatedAt": "2026-12-10T04:12:33.950Z",
+      "generatedAt": "2026-12-11T04:11:48.161Z",
       "city": "San Jose",
       "source": "data.sanjoseca.gov",
       "sourceUrl": "https://data.sanjoseca.gov/dataset/last-30-days-building-permits",
       "windowDays": 7,
-      "dateRange": "Dec 2 – Dec 9",
+      "dateRange": "Dec 3 – Dec 10",
       "stats": {
         "total": 410,
-        "notable": 26,
+        "notable": 24,
         "newUnits": 11,
-        "totalValuation": 19693782
+        "totalValuation": 14858592
       },
       "permits": [
         {
@@ -25,18 +25,6 @@
           "units": 1,
           "issueDate": "2026-12-07",
           "subtype": "Single-Family"
-        },
-        {
-          "id": "2025-113716-RS",
-          "address": "2721 Clover Meadow Ct #2",
-          "category": "residential-new",
-          "categoryLabel": "Accessory Dwelling Unit",
-          "workType": "New Construction",
-          "description": "ADU - Detached",
-          "valuation": 220418,
-          "units": 1,
-          "issueDate": "2026-12-02",
-          "subtype": "ADU   Accessory Dwelling Unit"
         },
         {
           "id": "2026-132488-RS",
@@ -75,18 +63,6 @@
           "subtype": "ADU   Accessory Dwelling Unit"
         },
         {
-          "id": "2026-119353-RS",
-          "address": "1213 Almaden Av #2",
-          "category": "residential-new",
-          "categoryLabel": "Accessory Dwelling Unit",
-          "workType": "New Construction",
-          "description": "Detached ADU",
-          "valuation": 131764,
-          "units": 1,
-          "issueDate": "2026-12-02",
-          "subtype": "ADU   Accessory Dwelling Unit"
-        },
-        {
           "id": "2026-121746-RS",
           "address": "1295 Vernon Av #2",
           "category": "residential-new",
@@ -99,15 +75,39 @@
           "subtype": "ADU   Accessory Dwelling Unit"
         },
         {
-          "id": "2026-130154-RS",
-          "address": "1571 Endicott Dr #2",
+          "id": "2026-126569-RS",
+          "address": "5877 Chris Dr #2",
+          "category": "residential-new",
+          "categoryLabel": "Accessory Dwelling Unit",
+          "workType": "New Construction",
+          "description": "Hud Detached ADU",
+          "valuation": 103793,
+          "units": 1,
+          "issueDate": "2026-12-08",
+          "subtype": "ADU   Accessory Dwelling Unit"
+        },
+        {
+          "id": "2025-133775-RS",
+          "address": "2329 Markham Av #2",
           "category": "residential-new",
           "categoryLabel": "Accessory Dwelling Unit",
           "workType": "New Construction",
           "description": "Garage Conversion to JADU",
           "valuation": 87960,
           "units": 1,
-          "issueDate": "2026-12-02",
+          "issueDate": "2026-12-08",
+          "subtype": "ADU   Accessory Dwelling Unit"
+        },
+        {
+          "id": "2025-130632-RS",
+          "address": "3756 Marchant Dr #2",
+          "category": "residential-new",
+          "categoryLabel": "Accessory Dwelling Unit",
+          "workType": "New Construction",
+          "description": "Code Case Garage Conversion to ADU",
+          "valuation": 87784,
+          "units": 1,
+          "issueDate": "2026-12-08",
           "subtype": "ADU   Accessory Dwelling Unit"
         },
         {
@@ -123,15 +123,15 @@
           "subtype": "ADU   Accessory Dwelling Unit"
         },
         {
-          "id": "2026-101961-RS",
-          "address": "1221 Michigan Av #2",
+          "id": "2026-129605-RS",
+          "address": "408 Harmony Ln #2",
           "category": "residential-new",
           "categoryLabel": "Accessory Dwelling Unit",
           "workType": "New Construction",
-          "description": "New Detached ADU",
-          "valuation": 87256,
+          "description": "Garage Conversion to JADU",
+          "valuation": 87608,
           "units": 1,
-          "issueDate": "2026-12-07",
+          "issueDate": "2026-12-08",
           "subtype": "ADU   Accessory Dwelling Unit"
         }
       ]

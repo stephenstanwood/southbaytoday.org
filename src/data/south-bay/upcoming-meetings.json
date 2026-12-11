@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T04:12:33.808Z",
+  "generatedAt": "2026-12-11T04:11:47.998Z",
   "meetings": {
     "san-jose": {
       "date": "2026-12-15",
@@ -141,56 +141,82 @@
           "status": "confirmed",
           "provider": "palo-alto-city-calendar",
           "observedDate": "2027-01-11",
-          "sourceUrl": "https://www.paloalto.gov/Events-Directory?dlv_OC%20CL%20Public%20Events%20Listing=(dd_OC%20Composite%20Date=Dec%209%202026)(dd_OC%20Event%20Categories=City%20Council%20Meetings)"
+          "sourceUrl": "https://www.paloalto.gov/Events-Directory?dlv_OC%20CL%20Public%20Events%20Listing=(dd_OC%20Composite%20Date=Dec%2010%202026)(dd_OC%20Event%20Categories=City%20Council%20Meetings)"
         }
       }
     },
     "saratoga": {
       "date": "2026-12-16",
-      "startTime": null,
-      "bodyName": "City Council",
-      "location": null,
-      "url": "https://www.saratoga.ca.us/Calendar.aspx?EID=2518",
-      "closedSession": false,
-      "agendaItems": [],
       "displayDate": "Wed, Dec 16",
+      "startTime": "19:00",
+      "bodyName": "City Council",
+      "location": "City Hall, Linda Callon Conference Room",
+      "closedSession": false,
+      "url": "https://www.saratoga.ca.us/AgendaCenter/ViewFile/Agenda/_12162026-1502",
+      "agendaItems": [
+        {
+          "title": "Accounts Payable Check Registers",
+          "sequence": 1
+        },
+        {
+          "title": "Commission Local Appointments List and Terms Expiring in 2027",
+          "sequence": 2
+        },
+        {
+          "title": "AB1600 Development Impact Fee Annual Report",
+          "sequence": 3
+        },
+        {
+          "title": "Annual Comprehensive Financial Report (ACFR)",
+          "sequence": 4
+        },
+        {
+          "title": "Agreements with the Los Gatos-Saratoga Union High School District and the Saratoga Union",
+          "sequence": 5
+        }
+      ],
       "confirmation": {
         "status": "confirmed",
-        "provider": "civicengage-public-calendar",
+        "provider": "civicengage",
         "observedDate": "2026-12-16",
-        "sourceUrl": "https://www.saratoga.ca.us/241/City-Council"
+        "sourceUrl": "https://www.saratoga.ca.us/AgendaCenter/ViewFile/Agenda/_12162026-1502"
       }
     },
     "campbell": {
       "date": "2026-12-15",
-      "startTime": null,
-      "bodyName": "City Council",
-      "location": null,
-      "url": "https://www.campbellca.gov/189/City-Council",
-      "closedSession": false,
-      "agendaItems": [],
       "displayDate": "Tue, Dec 15",
+      "startTime": "19:00",
+      "bodyName": "City Council Regular Session Meeting",
+      "location": "City Hall Council Chamber",
+      "closedSession": false,
+      "url": "https://pub-campbell.escribemeetings.com/Meeting.aspx?Id=1f04de64-a608-4344-bf2e-f677614b88cf&Agenda=Agenda&lang=English",
+      "agendaItems": [
+        {
+          "title": "Second Reading of Ordinance 26-2361 Adopting the Amended East Campbell Avenue Plan Lines Map",
+          "sequence": 1
+        },
+        {
+          "title": "Adoption of Ordinance 26-2358 of the 2025 Editions of the California Building & Fire Codes and local amendments: (PLN-2022-112) to Title 17 (Fire Protection) and 18 (Building Codes and Regulations) of the Campbell Municipal Code",
+          "sequence": 2
+        },
+        {
+          "title": "Second Reading of Ordinance 26-2360 Approving a Zoning Map Amendment for property located at 480 Chapman Drive",
+          "sequence": 3
+        },
+        {
+          "title": "Second Reading of Ordinance 26-2362 adopting a Replacement Housing and Demolition Control Ordinance",
+          "sequence": 4
+        },
+        {
+          "title": "Declaring the Canvass of Returns and Results of the General Municipal Election Held on November 3, 2026",
+          "sequence": 5
+        }
+      ],
       "confirmation": {
         "status": "confirmed",
-        "provider": "campbell-council-schedule",
+        "provider": "escribe",
         "observedDate": "2026-12-15",
-        "sourceUrl": "https://www.campbellca.gov/189/City-Council"
-      },
-      "following": {
-        "date": "2027-01-19",
-        "startTime": null,
-        "bodyName": "City Council",
-        "location": null,
-        "url": "https://www.campbellca.gov/189/City-Council",
-        "closedSession": false,
-        "agendaItems": [],
-        "displayDate": "Tue, Jan 19",
-        "confirmation": {
-          "status": "confirmed",
-          "provider": "campbell-council-schedule",
-          "observedDate": "2027-01-19",
-          "sourceUrl": "https://www.campbellca.gov/189/City-Council"
-        }
+        "sourceUrl": "https://pub-campbell.escribemeetings.com/MeetingsCalendarView.aspx/GetCalendarMeetings"
       }
     },
     "milpitas": {
@@ -239,7 +265,24 @@
         "status": "confirmed",
         "provider": "civicclerk",
         "observedDate": "2027-01-12",
-        "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-08T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
+        "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-10T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
+      },
+      "following": {
+        "date": "2027-01-26",
+        "displayDate": "Tue, Jan 26",
+        "startTime": "19:00",
+        "bodyName": "City Council Regular Meeting",
+        "location": "City Council Chambers",
+        "closedSession": false,
+        "url": "https://losaltosca.portal.civicclerk.com/event/6571/overview",
+        "civicClerkEventId": 6571,
+        "agendaItems": [],
+        "confirmation": {
+          "status": "confirmed",
+          "provider": "civicclerk",
+          "observedDate": "2027-01-26",
+          "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-10T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
+        }
       }
     },
     "los-gatos": {
@@ -328,22 +371,11 @@
     },
     "milpitas": {
       "provider": "CivicClerk / City of Milpitas adopted meeting schedule",
-      "status": "ok",
-      "detail": "CivicClerk: The operation was aborted due to timeout",
-      "cancellations": [
-        {
-          "date": "2027-01-05",
-          "regularOnly": true
-        }
-      ]
+      "status": "ok"
     },
     "los-altos": {
       "provider": "CivicClerk",
-      "status": "error",
-      "detail": "The operation was aborted due to timeout",
-      "retainedDates": [
-        "2027-01-12"
-      ]
+      "status": "ok"
     },
     "los-gatos": {
       "provider": "Town of Los Gatos",

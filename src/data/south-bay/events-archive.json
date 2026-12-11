@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-11T03:22:17.370Z",
-  "eventCount": 4909,
+  "updatedAt": "2026-12-11T04:16:38.462Z",
+  "eventCount": 4911,
   "events": [
     {
       "id": "30b37c083e3c",
@@ -114897,6 +114897,35 @@
       "firstSeenAt": "2026-10-18T02:19:01.182Z"
     },
     {
+      "id": "montalvo-33f026e3a7d915cd",
+      "title": "Irish Christmas in America",
+      "date": "2026-12-10",
+      "displayDate": "Thu, Dec 10",
+      "time": "7:30 PM",
+      "endTime": null,
+      "venue": "Carriage House Theatre",
+      "address": "15400 Montalvo Rd, Saratoga, CA 95070",
+      "city": "saratoga",
+      "category": "music",
+      "cost": "paid",
+      "description": "Fiddler Oisín Mac Diarmada produces this holiday show of traditional Irish music, dance, and storytelling.",
+      "url": "https://my.montalvoarts.org/3113/3157",
+      "source": "Montalvo Arts Center",
+      "kidFriendly": false,
+      "registration": "full",
+      "attendanceNote": "Sold out according to the organizer's ticket page.",
+      "occurrenceEvidence": {
+        "kind": "first-party-occurrence-page",
+        "sourceUrl": "https://my.montalvoarts.org/3113/3157",
+        "date": "2026-12-10",
+        "checkedAt": "2026-12-11T03:17:04.490Z"
+      },
+      "blurb": "See Irish dancers and hear traditional music and holiday stories at the Carriage House Theatre.",
+      "audienceAge": "all",
+      "image": "https://images.unsplash.com/photo-1545129139-1beb780cf337?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw2fHx0aGVhdHJlJTIwc3RhZ2UlMjByZWQlMjBjdXJ0YWluc3xlbnwxfHx8fDE3OTYzMTgyNzd8MA&ixlib=rb-4.1.0&q=80&w=400",
+      "firstSeenAt": "2026-11-22T00:44:23.450Z"
+    },
+    {
       "id": "paloalto-6759fea0da3a5e3d00ca4d1b",
       "title": "Pageturners: The Amazing Adventures of Kavalier & Clay by Michael Chabon",
       "date": "2026-12-10",
@@ -117028,6 +117057,32 @@
       "blurb": "Hear a talk on Buddhism, law, and legal pluralism in Sri Lanka on the Stanford campus.",
       "image": "https://localist-images.azureedge.net/photos/54658539000803/huge/0d46732a6477477c68548b2e7186c54933f52f5a.jpg",
       "firstSeenAt": "2026-12-08T20:59:22.209Z"
+    },
+    {
+      "id": "tm-rZ7HnEZ1Af-t0S",
+      "title": "Nataly Aukar",
+      "date": "2026-12-10",
+      "displayDate": "Thu, Dec 10",
+      "time": "7:30 PM",
+      "endTime": null,
+      "venue": "San Jose Improv",
+      "address": "62 S Second St",
+      "city": "san-jose",
+      "category": "arts",
+      "cost": "paid",
+      "costNote": "From $31.14",
+      "attendanceNote": "Ages 21+. Valid ID required. Two-item minimum purchase per person.",
+      "sourceAudiences": [
+        "Adults, ages 21+"
+      ],
+      "description": "",
+      "url": "https://www.ticketweb.com/event/nataly-aukar-san-jose-improv-tickets/14869933",
+      "source": "Ticketmaster",
+      "kidFriendly": false,
+      "audienceAge": "adult",
+      "blurb": "Catch Nataly Aukar's stand-up set at San Jose Improv.",
+      "image": "https://images.unsplash.com/photo-1545129139-1beb780cf337?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw2fHx0aGVhdHJlJTIwc3RhZ2UlMjByZWQlMjBjdXJ0YWluc3xlbnwxfHx8fDE3OTYzMTgyNzd8MA&ixlib=rb-4.1.0&q=80&w=400",
+      "firstSeenAt": "2026-10-18T09:34:58.553Z"
     },
     {
       "id": "tm-rZ7HnEZ1AfC7OV",

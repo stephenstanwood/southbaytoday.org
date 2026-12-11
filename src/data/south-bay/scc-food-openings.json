@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-10T04:19:37.441Z",
+  "generatedAt": "2026-12-11T04:18:21.853Z",
   "lookbackDays": 45,
   "sourceUrl": "https://data.sccgov.org/resource/skd7-7ix3",
   "sourceHealth": {
     "status": "current",
-    "checkedAt": "2026-12-10T04:19:37.440Z",
-    "updatedAt": "2026-12-09T15:04:02.000Z",
+    "checkedAt": "2026-12-11T04:18:21.852Z",
+    "updatedAt": "2026-12-10T14:54:54.000Z",
     "ageDays": 0,
     "newestRawInspection": "2026-12-08",
     "newestEligibleInspection": "2026-12-08",
@@ -13,15 +13,15 @@
   },
   "opened": [
     {
-      "id": "opened-SR0886649",
       "name": "Vegetarian House Vegan Go",
       "address": "1026 W Evelyn Ave",
       "cityId": "sunnyvale",
       "cityName": "SUNNYVALE",
-      "inspectionDate": null,
       "sourceId": "SR0886649",
+      "id": "opened-SR0886649",
       "status": "opened",
       "date": "2026-11-20",
+      "inspectionDate": null,
       "openingEvidence": {
         "date": "2026-11-20",
         "url": "https://www.vegetarianhouse.com/",
@@ -45,6 +45,18 @@
       "photoRef": "places/ChIJLeDhUwDrj4ARMwWfL_6MK6k/photos/Ab43m-v6OoJuvH88sAyZ2NuZ3En93sb71bPJ2IYO-_NEqLwSShtV3wYBz5R0drgg_LB7EzuvSh3tz71z1KWG-RkWr29Neuw_9k5FRa42Lh8NKs_uq8Rrcn24BnkQnSxBbP9WsCfZtqHomD_F1J7Dfc8X-AKkNeGl8aomJyqA8_zGx3mQqYOMlETFsWsTV0N4nI7n12cRCUNrK5vjqUGqfblz_5nBEMhcLtLacbQPyjzz6DHDYAZ8ZmbLWMEmU1Qx39egqi-cld0J8tTdJ0bNuGBWhoZl78ghYjBR786RSfjS614RivhNVv7i54JyVSWAQWT0RbqFbxH0BWNmLiSxufINPLd8RF0Wg0M9xfPB6dmb9Pn5lirTJNmZpatusRytqm2G8rCUw585-cQqGVQmBbsJb6i-N0BQ-iJbbwg_hZYVJY75rq8NrXICrIN4ZxuIiQ"
     },
     {
+      "id": "inspection-SR0878709",
+      "name": "Griffis South Bay",
+      "address": "501 Murphy Ranch Rd",
+      "cityId": "milpitas",
+      "cityName": "MILPITAS",
+      "inspectionDate": "2026-12-07",
+      "sourceId": "SR0878709",
+      "status": "inspection-complete",
+      "blurb": "Food business on Murphy Ranch Rd in Milpitas.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0878709-450.webp"
+    },
+    {
       "id": "inspection-SR0881910",
       "name": "CoCo Ichibanya Curry House",
       "address": "19900 Vallco Pkwy, Ste. 100",
@@ -53,7 +65,7 @@
       "inspectionDate": "2026-12-07",
       "sourceId": "SR0881910",
       "status": "inspection-complete",
-      "blurb": "Curry house on Vallco Parkway in Cupertino.",
+      "blurb": "Curry house on Vallco Pkwy in Cupertino.",
       "photoRef": "places/ChIJE78cewC1j4ARhNOKkalbx9s/photos/Af18TIoPITi3xZwoVu2x8fPTIZMy7UyCfiwoug7vUBhjd7AMyVlBL50a0OvudCEWvhzINGBC1LG0ufqYOkf3ZjVNLTOnHbgf4LKbt-bkeYoZI38BIAoil9uV_iqlRqjXGNK7v5kV-SUNcWOB7mHAx-hSWbR4NehmujlO3Jd5s4bqE0CFIQnfsV3OLoEI8c0GobuamPmY2hfm9Nj3mD1h36vSnsBBcSJ28tVPczPjCQyiJYcLKuQBJVF22vy24YfbVzUj7MlvCnK3aGl-FB9-77hMcVWP6PIazabwQzyEj67HQPGpABKylUw8zwnou5IVYSIm8mgdhySqCdntGkJtUiDGrsmBewp6tSgfOxArm4csFqfr5vwvsv7bPm0UEkrZn-vcaG_f57BFGzhxhaoj4FGwI3N9P6SXo53xLiXk8e5bknIPMA"
     },
     {
@@ -101,7 +113,7 @@
       "inspectionDate": "2026-11-24",
       "sourceId": "SR0884003",
       "status": "inspection-complete",
-      "blurb": "Wing-focused food business on San Antonio Rd in Mountain View.",
+      "blurb": "Wing business on San Antonio Rd in Mountain View.",
       "photoRef": "places/ChIJ7bP7KF2xj4ARMaNXyffXJ6Q/photos/Ab43m-tqPihPd3Z8Y7-W0ML4EBHcoiJfMC6wmWKqVwqmV4MmvZTvjQmoifwaFM18u-6N9CVECvV6gCes9ck-RS5c7DjVV8O3m1Bwg3z5eWmju1NOVWZGWzDH_AEv60FA8EQ_S2VEn_11XMxsk3XQOXqol272TtdXZholUZyOJyf1h11usrvNhlM4rXwpeMATR3pDmZoti1NbV95FMiQwsuFK6_cyAVjmKhlV53EwZ1kq4Q7HQ9hxVFm1LyX0OR1AubxEJ7XUkdCf87ZRG15nrGPLVC1x1rOrgnx6_NY7fyY1EgG40A"
     },
     {
@@ -163,32 +175,56 @@
       "status": "inspection-complete",
       "blurb": "Cake and dessert business on Homestead Rd in Santa Clara.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0884058-450.webp"
-    },
-    {
-      "id": "inspection-SR0885856",
-      "name": "A New Sunrise Cafe",
-      "address": "463 Blossom Hill Rd",
-      "cityId": "san-jose",
-      "cityName": "SAN JOSE",
-      "inspectionDate": "2026-11-10",
-      "sourceId": "SR0885856",
-      "status": "inspection-complete",
-      "blurb": "Cafe on Blossom Hill Rd in San Jose.",
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885856-450.webp"
     }
   ],
   "comingSoon": [
+    {
+      "id": "soon-SR0883898",
+      "name": "L &  L Hawaiian Barbecue",
+      "address": "1546 Camden Ave",
+      "cityId": "campbell",
+      "cityName": "CAMPBELL",
+      "date": "2026-12-09",
+      "status": "coming-soon",
+      "sourceId": "SR0883898",
+      "blurb": null,
+      "photoRef": "places/ChIJT2l7t0g1joARaAs1J7HDhYM/photos/Af18TIpzR0fRlzBOWKmzisEeB5rBXS7akK1w-ck3SQ-JcMkMI9reCci5oTVrWeRZ5ZfqLezFKM4wdAfxJEzTxTZgP3NfsFHxeyexiYI27991BedAwsUdKX8rH7n2HA_VTH1jguNa6vFyYX48pzgXAkpv-qNqx46XHNrpw_ZX0USME0Ri1lyLOTu-NOU5sxvA0eNv5cW6b67MbymTQwSei983bRcqRB4xrIBTMgByvLqpt9czngZbcJgRKXneM3sBWpvuocW3eF1MVP_DwkkD1sYTy_RsjwUHwbR0_gFlpdy5lQJriFKAkA5Fars3a4may0bu9It86xYaSClZCFBdVz6BXMhditYlmNqTBYUXqdmnMTdg-E60CK8f6apOdftp3LPhQrbKU59pSJGEy5hLTgAckgVm_Ndl"
+    },
+    {
+      "id": "soon-SR0885461",
+      "name": "Matcha Town",
+      "address": "1704 Oakland Rd., Ste. 200",
+      "cityId": "san-jose",
+      "cityName": "SAN JOSE",
+      "date": "2026-12-09",
+      "status": "coming-soon",
+      "sourceId": "SR0885461",
+      "blurb": "Matcha-focused business planned on Oakland Road in San Jose.",
+      "photoRef": "places/ChIJyY14mNfNj4ARDxHRSEs92Vk/photos/Af18TIoskmfhgqs7wkHTKNQbSQIVQ6EfpHKmHHnOk6SwPiTwzeSmCzoNEhGVZqUlBrLM1-Jo0D6_DKI5Zv6wz8gd3cC83tHV9xD2IM2W6Bjm5lQVgwxZnRyoytduIrbe8xHdIe0HPDNc63DKLhWulO4xAKQYtJKRodWqJ5nEpPSfxEnhJs4_kM0W4yberVQSNqokaRAfGkrqdyBeDbuUGwKCBBuse1HRZC7l6nZCKEUgOLJt4ZZlcUiAh3BKTjbkAO-gErCoOTlFLtGk6qnPez7xfnwlzdiKoexShzHrCJxNsGsHFTH_qdF0-hGp4Ee_wqoiugGQf4lfAbMLaypWSRBINJgZMGdy7o9EYhEEqI2H5goFrSCtHgPt1ziswqkg-DtormReQAbiw-KsWSfRjJ8QOK1oCdvNf81pGSJtKmbHm_W5"
+    },
     {
       "id": "soon-SR0886600",
       "name": "New Restaurant (Name Tbd)",
       "address": "374 S 1st St",
       "cityId": "san-jose",
       "cityName": "SAN JOSE",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "status": "coming-soon",
       "sourceId": "SR0886600",
       "blurb": "County records show a restaurant planned at 374 South First Street in San José.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886600-450.webp"
+    },
+    {
+      "id": "soon-SR0886427",
+      "name": "Cold Stone Creamery",
+      "address": "5255 Prospect Rd",
+      "cityId": "san-jose",
+      "cityName": "SAN JOSE",
+      "date": "2026-12-09",
+      "status": "coming-soon",
+      "sourceId": "SR0886427",
+      "blurb": "Creamery planned on Prospect Road in San Jose.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886427-450.webp"
     },
     {
       "id": "soon-SR0886676",
@@ -211,7 +247,7 @@
       "date": "2026-12-02",
       "status": "coming-soon",
       "sourceId": "SR0886784",
-      "blurb": null,
+      "blurb": "Rice ball shop planned on Hostetter Road in San Jose.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886784-450.webp"
     },
     {
@@ -285,42 +321,6 @@
       "sourceId": "SR0886645",
       "blurb": "Momo kitchen planned on West El Camino Real in Sunnyvale.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886645-450.webp"
-    },
-    {
-      "id": "soon-SR0886085",
-      "name": "MIXT",
-      "address": "1640-A S Bascom Ave",
-      "cityId": "campbell",
-      "cityName": "CAMPBELL",
-      "date": "2026-11-18",
-      "status": "coming-soon",
-      "sourceId": "SR0886085",
-      "blurb": "Food business planned on South Bascom Avenue in Campbell.",
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886085-450.webp"
-    },
-    {
-      "id": "soon-SR0886162",
-      "name": "Wagyu Factory",
-      "address": "2540 W El Camino Real",
-      "cityId": "mountain-view",
-      "cityName": "MOUNTAIN VIEW",
-      "date": "2026-11-17",
-      "status": "coming-soon",
-      "sourceId": "SR0886162",
-      "blurb": "Food business planned on West El Camino Real in Mountain View.",
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886162-450.webp"
-    },
-    {
-      "id": "soon-SR0879467",
-      "name": "Cedar & Sage (Stanford Shopping Center)",
-      "address": "180 El Camino Real #1301",
-      "cityId": "palo-alto",
-      "cityName": "PALO ALTO",
-      "date": "2026-11-10",
-      "status": "coming-soon",
-      "sourceId": "SR0879467",
-      "blurb": "Bistro and lounge planned at Stanford Shopping Center in Palo Alto.",
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0879467-450.webp"
     }
   ]
 }
