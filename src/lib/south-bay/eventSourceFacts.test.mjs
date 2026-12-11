@@ -19,6 +19,37 @@ import { isEventPublishable, showtimeEvidenceMatchesUrl } from "./eventOccurrenc
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, registrationLabel, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("Sunnyvale newsletter events keep verified links, addresses and access details through refresh", () => {
+  const cafe = { id: "inbound-1f3d8a25864e2564", date: "2026-12-14", url: "", cost: null };
+  const reviewedCafe = applyVerifiedEventFacts(cafe);
+  assert.equal(reviewedCafe.url, "https://deathcafe.com/deathcafe/25940/");
+  assert.equal(reviewedCafe.venue, "Sunnyvale Main Library, Program Room");
+  assert.equal(reviewedCafe.address, "665 W. Olive Ave., Sunnyvale, CA 94086");
+  assert.equal(reviewedCafe.cost, "free");
+  const laterCafe = { ...cafe, date: "2027-01-11" };
+  assert.equal(applyVerifiedEventFacts(laterCafe), laterCafe);
+
+  const bookGroup = { id: "inbound-468c1b13ee50dba2", date: "2026-12-18", url: "", audienceAge: "all" };
+  const reviewedBookGroup = applyVerifiedEventFacts(bookGroup);
+  assert.equal(reviewedBookGroup.url, "https://sunnyvale.bibliocommons.com/v2/list/display/1629367999/2884811877");
+  assert.equal(reviewedBookGroup.cost, "free");
+  assert.equal(reviewedBookGroup.audienceAge, "adult");
+  assert.match(reviewedBookGroup.attendanceNote, /50 and older/);
+  assert.deepEqual(applyVerifiedEventFacts(reviewedBookGroup), reviewedBookGroup);
+
+  const workshop = {
+    date: "2026-12-15",
+    url: "https://sunnyvale.libcal.com/event/17087180",
+    registration: "required",
+  };
+  const reviewedWorkshop = applyVerifiedEventFacts(workshop);
+  assert.equal(reviewedWorkshop.registration, "none");
+  assert.equal(reviewedWorkshop.venue, "Sunnyvale Main Library, Program Room");
+  assert.equal(reviewedWorkshop.audienceAge, "adult");
+  assert.match(reviewedWorkshop.attendanceNote, /18 and older.*optional signup/i);
+  assert.deepEqual(applyVerifiedEventFacts(reviewedWorkshop), reviewedWorkshop);
+});
+
 test("Evergreen's gift wrapping keeps the booking methods and five-gift slot limit", () => {
   const event = {
     date: "2026-12-15",

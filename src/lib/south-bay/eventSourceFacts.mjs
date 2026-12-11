@@ -218,6 +218,43 @@ const BALD_AND_BEAUTIFUL_TICKETS = "https://www.ticketmaster.com/the-bald-and-th
 const HERMANOS_DE_LECHE_VENUE_PAGE = "https://improv.com/sanjose/event/hermanos+de+leche+%28en%2Bespa%C3%B1ol%29/15104613/";
 
 const CORRECTIONS = [
+  // The facilitators' December 14 listing confirms the room and free entry.
+  {
+    date: "2026-12-14",
+    id: "inbound-1f3d8a25864e2564",
+    facts: (event) => ({
+      url: event.url || "https://deathcafe.com/deathcafe/25940/",
+      venue: "Sunnyvale Main Library, Program Room",
+      address: "665 W. Olive Ave., Sunnyvale, CA 94086",
+      cost: "free",
+    }),
+  },
+  // The library's reading list gives the December title, time and age minimum.
+  {
+    date: "2026-12-18",
+    id: "inbound-468c1b13ee50dba2",
+    facts: (event) => ({
+      url: event.url || "https://sunnyvale.bibliocommons.com/v2/list/display/1629367999/2884811877",
+      address: "550 E. Remington Drive, Sunnyvale, CA 94087",
+      cost: "free",
+      audienceAge: "adult",
+    }),
+    appendAttendanceNote: "Open to ages 50 and older. No membership required.",
+  },
+  // LibCal's program details specify ages 18+ and signup for a reminder.
+  {
+    date: "2026-12-15",
+    url: "https://sunnyvale.libcal.com/event/17087180",
+    facts: {
+      venue: "Sunnyvale Main Library, Program Room",
+      address: "665 W. Olive Ave., Sunnyvale, CA 94086",
+      audienceAge: "adult",
+      registration: REGISTRATION_NONE,
+      description: "Make holiday gift bows from old books. Supplies are first-come, first-served.",
+      blurb: "Make holiday gift bows from old books, with supplies available first-come, first-served.",
+    },
+    appendAttendanceNote: "Open to adults 18 and older. Optional signup sends an email reminder.",
+  },
   // The library's signup panel names the booking methods and sets a five-gift
   // maximum. Its body gives conflicting instructions about exactly five gifts.
   // https://sjpl.bibliocommons.com/v2/events/6af623969bd80b004519050a
