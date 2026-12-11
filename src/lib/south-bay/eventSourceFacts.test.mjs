@@ -3588,11 +3588,12 @@ test("Cardinal Kids Day copies resolve to the one paid 1 PM game", () => {
   assert.equal(isEventPublishable(applyVerifiedEventFacts(cancelled)), false);
 });
 
-test("each Vasona Fantasy of Lights night retains its all-ages admission and ticket details", () => {
+test("each Vasona Fantasy of Lights night keeps its arrival and ticket instructions", () => {
   const newsletter = {
     source: "City Newsletter", title: "Fantasy of Lights Walk-Thru", venue: "Vasona Lake County Park",
     url: "", cost: null, registration: "full", audienceAge: "kids",
     description: "Each person, including children under 3, needs a ticket.",
+    attendanceNote: "Check the county's ticket page for availability.",
   };
   const dates = ["2026-12-05", "2026-12-06", "2026-12-12", "2026-12-13"];
   const corrected = dates.map(date => applyVerifiedEventFacts({ ...newsletter, date }));
@@ -3603,6 +3604,10 @@ test("each Vasona Fantasy of Lights night retains its all-ages admission and tic
     assert.equal(event.audienceAge, "all");
     assert.equal(event.registration, "full");
     assert.match(event.description, /ages 3 and under/);
+    assert.equal(event.address, "333 Blossom Hill Road, Los Gatos, CA 95032");
+    assert.match(event.attendanceNote, /Check the county's ticket page for availability/);
+    assert.match(event.attendanceNote, /Park at Netflix, 121 Albright Way, for the free shuttle/);
+    assert.match(event.attendanceNote, /last shuttle to Vasona leaves at 8:15 PM/);
     assert.match(event.attendanceNote, /Last entry is at 8:30 PM/);
     assert.deepEqual(applyVerifiedEventFacts(event), event);
   }

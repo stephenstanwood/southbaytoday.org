@@ -58,6 +58,7 @@ const STANFORD_PACIFIC_TICKETS = "https://tickets.gostanford.com/events/6aa42f3d
 const STANFORD_PACIFIC_ADMISSION = "Each paid adult ticket includes up to two free tickets for children in eighth grade or younger.";
 const VASONA_LIGHTS_TICKETS = "https://santaclaracountyparks.ticketspice.com/fantasy-of-lights-2026-walk-thru";
 const VASONA_LIGHTS_ADMISSION = "$25 for ages 13 and up, $10 for ages 4–12, and free for ages 3 and under.";
+const VASONA_LIGHTS_ARRIVAL = "Park at Netflix, 121 Albright Way, for the free shuttle. The last shuttle to Vasona leaves at 8:15 PM. Use the Blossom Hill Road entrance if arriving on foot.";
 const CHANTICLEER_MATINEE_URL = "https://www.chanticleer.org/202627-concerts/2026/9/13/san-francisco-ksb3m-sstnd-yb6xe-b5nnr-zgl6d-99cy3-4ptxa-an42e-p9m93-3cbht-r84kd";
 const CHANTICLEER_EVENING_URL = "https://www.chanticleer.org/202627-concerts/2026/9/13/san-francisco-ksb3m-sstnd-yb6xe-b5nnr-zgl6d-99cy3-4ptxa-an42e-p9m93-3cbht-r84kd-der88";
 const SHARKS_BREAKAWAY_TICKET_NOTE = "Breakaway Bay is a separately ticketed hospitality area outside SAP Center. A game ticket is required to enter the arena.";
@@ -6231,20 +6232,23 @@ const CORRECTIONS = [
     },
     appendAttendanceNote: STANFORD_PACIFIC_ADMISSION,
   },
-  // The county confirms four all-ages walk-through nights, ticket prices and
-  // the walk-in entrance. Keep each date's provider availability intact.
+  // The county lists the walk-in entrance at Vasona and event parking at
+  // Netflix. Keep each date's provider availability intact.
   // https://parks.santaclaracounty.gov/FantasyofLights
   ...["2026-12-05", "2026-12-06", "2026-12-12", "2026-12-13"].map(date => ({
     date,
     title: /^Fantasy of Lights Walk-Thru$/i,
     venue: /^Vasona Lake County Park$/i,
-    facts: {
+    facts: event => ({
       url: VASONA_LIGHTS_TICKETS,
       address: "333 Blossom Hill Road, Los Gatos, CA 95032",
       time: "4:00 PM", endTime: "9:00 PM", cost: "paid",
       costNote: VASONA_LIGHTS_ADMISSION,
       audienceAge: "all",
-    },
+      attendanceNote: event.attendanceNote?.includes(VASONA_LIGHTS_ARRIVAL)
+        ? event.attendanceNote
+        : [event.attendanceNote, VASONA_LIGHTS_ARRIVAL].filter(Boolean).join(" "),
+    }),
     copyReplacements: [[/including children under 3\b/gi, "including children ages 3 and under"]],
     appendAttendanceNote: `${VASONA_LIGHTS_ADMISSION} Everyone needs a ticket. Buy ahead to guarantee entry. Last entry is at 8:30 PM.`,
   })),
