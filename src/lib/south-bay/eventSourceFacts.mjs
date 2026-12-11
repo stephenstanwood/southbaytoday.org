@@ -216,6 +216,36 @@ const BALD_AND_BEAUTIFUL_TICKETS = "https://www.ticketmaster.com/the-bald-and-th
 const HERMANOS_DE_LECHE_VENUE_PAGE = "https://improv.com/sanjose/event/hermanos+de+leche+%28en%2Bespa%C3%B1ol%29/15104613/";
 
 const CORRECTIONS = [
+  // The Pacific Art League newsletter confirms free admission. Its public
+  // calendar gives the date and time and supplies a direct link.
+  {
+    date: "2026-12-12",
+    id: "inbound-089c31705e16847f",
+    facts: {
+      cost: "free",
+      url: "https://www.pacificartleague.org/community-events/palo-alto-art-walk-1-e544y",
+    },
+  },
+  // The Digital Economy Lab lists separate signups for Room 119 and Zoom.
+  // https://digitaleconomy.stanford.edu/event/annie-liang-del-seminar-series/
+  {
+    date: "2026-12-14",
+    url: "https://events.stanford.edu/event/annie-liang-ai-and-the-production-of-ideas",
+    facts: event => ({
+      onlineUrl: event.onlineUrl || "https://stanford.zoom.us/webinar/register/WN_O5bHzkZERAix1uazFXPuJQ",
+    }),
+    appendAttendanceNote: "Use the organizer's event page to register for in-person or Zoom attendance.",
+  },
+  // The public calendar lists the Grand Rounds Room and a Zoom registration
+  // link for this occurrence. The signup applies only to Zoom attendance.
+  {
+    date: "2026-12-15",
+    url: "https://events.stanford.edu/event/copy-of-pediatric-grand-rounds-cme-the-pediatricians-role-in-enhancing-longevity",
+    facts: event => ({
+      onlineUrl: event.onlineUrl || "https://stanford.zoom.us/webinar/register/WN_hWgzeAjQTzGXbN3tWaXRBQ",
+    }),
+    appendAttendanceNote: "Attend in the Grand Rounds Room or register through Stanford's event page to join by Zoom.",
+  },
   // The venue lists the February 9 show and links to its box office. The
   // partner link supplied by Ticketmaster does not reliably open.
   {

@@ -183,6 +183,7 @@ const NAME_OVERRIDES = {
   "SR0886649": VERIFIED_OPENING_EVIDENCE.SR0886649.venue.name,
   "SR0884003": "Wing So Good", // https://wingsogood.com/
   "SR0882351": "Chef Zhao Kitchen", // https://chefzhaokitchen.com/
+  "SR0883898": "L&L Hawaiian Barbecue", // https://www.hawaiianbarbecue.com/locations/campbell
   // County permit says "Teriyaki City Cafe." The plaza directory names its tenant.
   // https://www.regencycenters.com/property/detail/90016/Snell-Branham-Plaza
   "SR0885067": "Teriyaki City Grill",
@@ -197,6 +198,7 @@ const NAME_OVERRIDES = {
 
 const BLURB_OVERRIDES = {
   "SR0886649": "Vegan pickup and delivery only from Sunny's Food Hub.",
+  "SR0883898": "L&L is moving its Campbell location from West Campbell Avenue to Camden Avenue.",
   "SR0886600": "County records show a restaurant planned at 374 South First Street in San José.",
   // The county plan approval identifies the concept and address for this branch.
   // https://data.sccgov.org/resource/skd7-7ix3.json?record_id=SR0883952
@@ -263,6 +265,9 @@ const BLURB_OVERRIDES = {
 
 // Source IDs to explicitly skip — non-public venues, existing restaurants with equipment-only permits, etc.
 const SOURCE_ID_SKIP = new Set([
+  // Griffis South Bay at 501 Murphy Ranch Road is an apartment community.
+  // https://griffisresidential.com/property/south-bay/
+  "SR0878709",
   // Império Gaúcho takes dining reservations at the same Mountain View address.
   // https://www.imperiogauchousa.com/contact-us
   // https://www.opentable.com/r/imperio-gaucho-brazilian-steakhouse-mountain-view

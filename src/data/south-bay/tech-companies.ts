@@ -1867,6 +1867,8 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   // Vantis Vascular's own release datelines "SAN JOSE, Calif." Dec 1 and says
   // the company "is based in San Jose, California." It names no investors.
   // CEO Jason Turner. Formerly CrossLiner.
+  // The FDA decision was September 18. Vantis announced the clearance in October.
+  // https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K262817
   {
     id: "vantis-vascular-series-c",
     name: "Vantis Vascular",
@@ -1876,7 +1878,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     amount: "$20M",
     date: "2026-12-01",
     tagline:
-      "San José's Vantis Vascular closed a $20M Series C to keep selling CrossFAST, a microcatheter delivery system that helps cardiologists reach hard-to-cross spots in coronary and peripheral arteries and place devices there. Since its January 2025 launch, CrossFAST has been used in more than 1,000 procedures and ordered by more than 60 U.S. hospitals, and the FDA cleared a larger 6F model in October. CEO Jason Turner says the money goes to commercialization and new products.",
+      "San José's Vantis Vascular closed a $20M Series C to keep selling CrossFAST, a microcatheter delivery system that helps cardiologists reach hard-to-cross spots in coronary and peripheral arteries and place devices there. Since its January 2025 launch, CrossFAST has been used in more than 1,000 procedures and ordered by more than 60 U.S. hospitals, and the FDA cleared a larger 6F model on September 18. CEO Jason Turner says the money goes to commercialization and new products.",
     color: "#0369a1",
     url: "https://vantisvascular.com/vantis-vascular-closes-20-million-series-c-financing/",
   },

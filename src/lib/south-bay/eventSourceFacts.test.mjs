@@ -19,6 +19,36 @@ import { isEventPublishable, showtimeEvidenceMatchesUrl } from "./eventOccurrenc
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, registrationLabel, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("the Holiday Art Walk keeps its direct Pacific Art League link after refresh", () => {
+  const listing = { id: "inbound-089c31705e16847f", date: "2026-12-12", url: "", cost: null };
+  const reviewed = applyVerifiedEventFacts(listing);
+  assert.equal(reviewed.url, "https://www.pacificartleague.org/community-events/palo-alto-art-walk-1-e544y");
+  assert.equal(reviewed.cost, "free");
+  const differentDate = { ...listing, date: "2026-12-13" };
+  assert.equal(applyVerifiedEventFacts(differentDate), differentDate);
+});
+
+test("the December 14 and 15 Stanford talks keep the published Zoom registration options", () => {
+  const seminar = {
+    date: "2026-12-14",
+    url: "https://events.stanford.edu/event/annie-liang-ai-and-the-production-of-ideas",
+    attendanceNote: "Room 119.",
+  };
+  const reviewedSeminar = applyVerifiedEventFacts(seminar);
+  assert.equal(reviewedSeminar.onlineUrl, "https://stanford.zoom.us/webinar/register/WN_O5bHzkZERAix1uazFXPuJQ");
+  assert.match(reviewedSeminar.attendanceNote, /^Room 119\..*in-person or Zoom/);
+  assert.deepEqual(applyVerifiedEventFacts(reviewedSeminar), reviewedSeminar);
+
+  const grandRounds = {
+    date: "2026-12-15",
+    url: "https://events.stanford.edu/event/copy-of-pediatric-grand-rounds-cme-the-pediatricians-role-in-enhancing-longevity",
+  };
+  const reviewedGrandRounds = applyVerifiedEventFacts(grandRounds);
+  assert.equal(reviewedGrandRounds.onlineUrl, "https://stanford.zoom.us/webinar/register/WN_hWgzeAjQTzGXbN3tWaXRBQ");
+  assert.match(reviewedGrandRounds.attendanceNote, /in the Grand Rounds Room or register.*by Zoom/);
+  assert.equal(reviewedGrandRounds.registration, undefined);
+});
+
 test("December 12 library facts preserve the workshop pickup and explain conflicting registration", () => {
   for (const id of ["69ebedec1e64afd01e6b7c52", "6a945a1a29a7dd0d6747c642"]) {
     const workshop = {

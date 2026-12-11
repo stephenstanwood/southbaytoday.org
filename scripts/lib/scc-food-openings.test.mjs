@@ -16,6 +16,15 @@ import {
   cleanAddress, cleanName, collectVerifiedOpenings, permitLocation, shouldSkip,
 } from "../generate-scc-food-openings.mjs";
 
+test("the Griffis South Bay apartment inspection does not become a food listing", () => {
+  assert.equal(shouldSkip({
+    record_id: "SR0878709",
+    business_name: "E-GRIFFIS SOUTH BAY",
+    site_location: "501 MURPHY RANCH RD., MILPITAS, CA 95035",
+    city: "MILPITAS",
+  }), true);
+});
+
 test("a first-party opening survives an omitted county record within the lookback", () => {
   const current = collectVerifiedOpenings([], "2026-10-26");
   assert.equal(current.length, 1);
