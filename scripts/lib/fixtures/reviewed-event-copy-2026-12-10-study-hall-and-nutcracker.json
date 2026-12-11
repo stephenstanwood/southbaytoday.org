@@ -1,0 +1,65 @@
+{
+  "baseRevision": "bedd90dce2ac22e3681054901cf0e4b5815b32e9",
+  "cases": [
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sjpl-6b06060b3377ce00332d69b4",
+          "title": "Fall Finals Study Hall",
+          "venue": "Almaden Library",
+          "url": "https://sjpl.bibliocommons.com/events/6b06060b3377ce00332d69b4",
+          "date": "2026-12-11",
+          "time": "3:00 PM",
+          "endTime": "5:30 PM"
+        },
+        {
+          "id": "sjpl-6b06060b3377ce00332d69b5",
+          "title": "Fall Finals Study Hall",
+          "venue": "Almaden Library",
+          "url": "https://sjpl.bibliocommons.com/events/6b06060b3377ce00332d69b5",
+          "date": "2026-12-14",
+          "time": "2:00 PM",
+          "endTime": "5:30 PM"
+        }
+      ],
+      "refreshed": "Study in the Almaden Library Program Room, opened as extra quiet space after school during finals.",
+      "reviewed": "Almaden Library opens its Program Room for quiet study after school during finals."
+    },
+    {
+      "source": "San Jose Theaters",
+      "field": "description",
+      "events": [
+        {
+          "id": "sanjosetheaters-78c97ce521f08c9a",
+          "title": "Once Upon a Nutcracker",
+          "venue": "Center for the Performing Arts",
+          "url": "https://www.sanjose.org/events/once-upon-nutcracker",
+          "date": "2026-12-11",
+          "time": "1:00 PM",
+          "endTime": null
+        }
+      ],
+      "refreshed": "The perfect introduction to The Nutcracker for young audiences. Step into the magic of the holiday season with Once Upon a Nutcracker!",
+      "reviewed": "This holiday performance introduces young audiences to The Nutcracker."
+    },
+    {
+      "source": "San Jose Theaters",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sanjosetheaters-78c97ce521f08c9a",
+          "title": "Once Upon a Nutcracker",
+          "venue": "Center for the Performing Arts",
+          "url": "https://www.sanjose.org/events/once-upon-nutcracker",
+          "date": "2026-12-11",
+          "time": "1:00 PM",
+          "endTime": null
+        }
+      ],
+      "refreshed": "Watch a shortened, kid-friendly staging of The Nutcracker made for young audiences.",
+      "reviewed": "Watch a shortened staging of The Nutcracker for children."
+    }
+  ]
+}

@@ -3823,6 +3823,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        /^Study in the Almaden Library Program Room, opened as extra quiet space after school during finals\.$/g,
+        "Almaden Library opens its Program Room for quiet study after school during finals.",
+      ],
+      [
         "Study at extended library hours for high school students with a valid school ID, with snacks and therapy dogs on hand.",
         "High school students can stay late at the library to study. Bring a valid school ID. Snacks and therapy dogs will be there.",
       ],
@@ -7610,6 +7614,10 @@ const EDITS = {
     ],
     description: [
       [
+        /^The perfect introduction to The Nutcracker for young audiences\. Step into the magic of the holiday season with Once Upon a Nutcracker!$/g,
+        "This holiday performance introduces young audiences to The Nutcracker.",
+      ],
+      [
         "Show Cancelled Due to a family emergency, Jamey Johnson's performance at the San Jose Civic on " +
         "Wednesday, Dec. 9 has been cancelled. Refunds are available at point of purchase.",
         "Jamey Johnson's performance at the San Jose Civic on Wednesday, Dec. 9, was canceled due to a family " +
@@ -7674,6 +7682,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        /^Watch a shortened, kid-friendly staging of The Nutcracker made for young audiences\.$/g,
+        "Watch a shortened staging of The Nutcracker for children.",
+      ],
       [
         "See Flans perform her first solo show in ages, part of the Sin Control Tour, on a Thursday night.",
         "See Flans perform on a Thursday night as part of the Sin Control Tour. It's the group's first solo show in ages.",
