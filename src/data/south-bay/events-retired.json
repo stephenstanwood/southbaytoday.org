@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-11T22:13:27.645Z",
+  "updatedAt": "2026-12-11T23:44:14.329Z",
   "retainDays": 90,
-  "count": 8888,
+  "count": 8890,
   "entries": [
     {
       "slug": "2026-09-12-a-gentleman-s-guide-to-love-and-murder",
@@ -183721,6 +183721,28 @@
       }
     },
     {
+      "slug": "2026-12-11-annual-sing-play-along-messiah",
+      "retiredAt": "2026-12-11T23:44:14.329Z",
+      "event": {
+        "id": "stanford-54003485129117-2026-12-11",
+        "title": "Annual Sing/Play Along Messiah",
+        "date": "2026-12-11",
+        "time": "7:30 PM",
+        "endTime": "9:00 PM",
+        "venue": "Memorial Church",
+        "address": "450 Jane Stanford Way, Building. 500, Stanford, CA 94305",
+        "city": "palo-alto",
+        "url": "https://events.stanford.edu/event/messiah-fall26",
+        "image": "https://localist-images.azureedge.net/photos/54003485098393/huge/23c46937c6f0f52d3464615e8770126faa2452f1.jpg",
+        "blurb": "Sing or play along with Handel's Messiah, led by conductor Stephen M. Sano, in this annual campus and community tradition.",
+        "description": "This annual \"sing and play it yourself\" celebration of Handel's masterwork, conducted by Stephen M. Sano, is a favorite of campus and community!",
+        "cost": "paid",
+        "kidFriendly": false,
+        "category": "music",
+        "source": "Stanford Events"
+      }
+    },
+    {
       "slug": "2026-12-11-asistencia-para-la-busqueda-de-trabajo",
       "retiredAt": "2026-12-11T22:00:29.793Z",
       "event": {
@@ -184363,6 +184385,28 @@
         "cost": "free",
         "kidFriendly": true,
         "category": "family",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-12-friends-of-the-alum-rock-library-booksale",
+      "retiredAt": "2026-12-11T23:44:14.329Z",
+      "event": {
+        "id": "sjpl-6b0773d8df15b4003a4454b5",
+        "title": "Friends of the Alum Rock Library Booksale",
+        "date": "2026-12-12",
+        "time": "10:00 AM",
+        "endTime": "3:00 PM",
+        "venue": "Alum Rock Library",
+        "address": "3090 Alum Rock Ave San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6b0773d8df15b4003a4454b5",
+        "image": "https://images.unsplash.com/photo-1671202201112-a98948cc879d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
+        "blurb": "Browse tables of slightly used books for all ages, with a free Christmas book offered with purchase and prices of $3 for one or $10 for four.",
+        "description": "Choose from a collection of slightly used books for all ages and interests. Come support your local library branch and find new literary treasures for yourself! Books cost $3 for 1 or $10 for 4. Christmas books are free with a purchase. Proceeds go toward funding library programs and supplies. Hosted by the Friends of the Alum Rock Branch Library.",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "education",
         "source": "San Jose Public Library"
       }
     },

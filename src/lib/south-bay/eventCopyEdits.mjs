@@ -383,6 +383,7 @@ const EDITS = {
       ["Wacky Wednesdays: Coffee Filter Turkey craft", "Wacky Wednesdays: Coffee Filter Turkey Craft"],
       [/^Cambrian Pokemon Club$/g, "Cambrian Pokémon Club"],
       [/^Bingo for adults and seniors$/g, "Bingo for Adults and Seniors"],
+      [/^Friends of the Alum Rock Library Booksale$/g, "Friends of the Alum Rock Library Book Sale"],
     ],
     attendanceNote: [
       ...SJPL_TECH_APPOINTMENT_EDITS,
@@ -3971,6 +3972,61 @@ const EDITS = {
         "The library's partner, the Heartfulness Institute, presents yoga and meditation each Saturday. " +
         "Certified instructors teach yoga, and a Heartfulness-certified instructor leads meditation.",
       ],
+      [
+        "Teens of all ages are welcome to join our Drop-In Volunteer Hour every second Friday afternoon from 4 PM to 5 PM to help " +
+          "with a variety of library tasks, such as creating book displays, tidying up, decorating for holidays, and looking after " +
+          "craft materials and supplies.",
+        "Teens of all ages can join Drop-In Volunteer Hour every second Friday from 4 PM to 5 PM. Volunteers create book displays, " +
+          "tidy up, decorate for holidays, and look after craft materials and supplies.",
+      ],
+      [
+        "A parent signature is required to participate in this program. Please reach out to jeff.brenion@sjlibrary.org for a PDF " +
+          "copy of the form that can be printed and signed prior to participating.",
+        "A parent must sign the form before you volunteer. Email jeff.brenion@sjlibrary.org for a printable PDF.",
+      ],
+      [
+        "La biblioteca te brindará apoyo para: Abrir una cuenta de correo electrónico; Conectarte a un punto de acceso o a una red " +
+          "Wi-Fi; Usar Chromebooks o computadoras; Usar Zoom; Encontrar clases de la biblioteca e inscribirte en ellas; Obtener una " +
+          "tarjeta de la biblioteca; Reservar materiales; Usar aplicaciones de la biblioteca; Usar un teléfono móvil; Buscar en " +
+          "internet.",
+        "La biblioteca te ayuda a abrir una cuenta de correo electrónico, conectarte a un punto de acceso o a una red Wi-Fi y buscar " +
+          "en internet. Puedes aprender a usar Chromebooks, computadoras, Zoom y teléfonos móviles. También puedes pedir ayuda para " +
+          "encontrar clases de la biblioteca e inscribirte en ellas, obtener una tarjeta de la biblioteca, reservar materiales y usar " +
+          "las aplicaciones de la biblioteca.",
+      ],
+      [
+        "Este es un programa presencial organizado en la Sucursal de la Biblioteca Latinoamericana. El personal de la biblioteca o " +
+          "un voluntario estará allí para guiarte en todo, pero serás tú quien controle la computadora.",
+        "Las sesiones son presenciales en la Biblioteca Latinoamericana. El personal de la biblioteca o un voluntario te guiará " +
+          "mientras tú manejas la computadora.",
+      ],
+      [
+        "Young writers in 2nd through 5th grade (ages 7-11) are invited to join us for this creative writing workshop series hosted " +
+          "at the Pearl Avenue Branch Library.",
+        "Pearl Avenue Branch Library hosts this creative writing workshop series for students in grades 2–5 (ages 7–11).",
+      ],
+      [
+        "This series will run from Tuesday, May 5th to Tuesday, December 15th, 2026.",
+        "The series runs from Tuesday, May 5, to Tuesday, December 15, 2026.",
+      ],
+      [
+        "Grab your project and join us every week in the Almaden Library living room (behind the Tech Center where the newspapers " +
+          "and magazines are kept) for crochet, knitting, embroidery, tatting, and conversation with other crafters.",
+        "Bring your project to the weekly gathering for crochet, knitting, embroidery, tatting, and conversation. The group meets in " +
+          "the Almaden Library living room (behind the Tech Center where the newspapers and magazines are kept).",
+      ],
+      [
+        "Are you between the ages of 5 and 12 and want to learn Vietnamese? Tully Branch Library will be offering a class for " +
+          "children to learn basic Vietnamese language, grammar, spelling, dictation, writing, and reading. In-person registration " +
+          "required at Tully Library.",
+        "Children ages 5 to 12 can learn basic Vietnamese at Tully Branch Library. The class covers grammar, spelling, dictation, " +
+          "writing, and reading. Registration is required in person at Tully Library.",
+      ],
+      [
+        "Looking for a safe place to study? We got you! Calabazas Branch Library will stay open longer for high school students " +
+          "only.",
+        "Calabazas Branch Library will stay open late for high school students only.",
+      ],
     ],
     blurb: [
       [
@@ -5672,6 +5728,24 @@ const EDITS = {
         "Wildlife photographer Joan Sparks shares images of owls, hawks, falcons, vultures, and eagles. " +
           "Learn how these birds of prey, known as raptors, are adapted for life in the wild. Some may even live near you.",
       ],
+      [
+        "Join us for a fun, interactive, and informative event at Cupertino Library with Alyanna Poniente, a pediatric occupational " +
+          "therapist from Development Is Child's Play, as she explores sensory regulation and resources for babies and toddlers!",
+        "Alyanna Poniente, a pediatric occupational therapist from Development Is Child's Play, will lead an interactive session at " +
+          "Cupertino Library on sensory regulation and resources for babies and toddlers.",
+      ],
+      [
+        "NASA's SOFIA mission was remarkable for several achievements. It confirmed the presence of water molecules on the surface " +
+          "of the Moon, studied Pluto's atmosphere by capturing high-precision observations of Pluto crossing in front of distant " +
+          "stars, mapped galactic magnetic fields, and analyzed interstellar chemistry in the Milky Way and star-forming regions.",
+        "NASA's SOFIA mission confirmed the presence of water molecules on the Moon's surface. To study Pluto's atmosphere, the team " +
+          "made high-precision observations as Pluto passed in front of distant stars. The mission mapped galactic magnetic fields and " +
+          "analyzed interstellar chemistry in the Milky Way and in star-forming regions.",
+      ],
+      [
+        "In addition to its many scientific discoveries, it recruited and trained science teachers to participate in SOFIA flights.",
+        "The SOFIA team also recruited and trained science teachers to join the flights.",
+      ],
     ],
     blurb: [
       [
@@ -6233,6 +6307,29 @@ const EDITS = {
         "The group meets every 1st Saturday from 10 AM–6 PM.",
         "The group meets every 1st Saturday from 10 AM to 6 PM.",
       ],
+      [
+        "Pageturners read widely, from nonfiction like Palo Alto: A History of California, Capitalism, and the World by Malcolm " +
+          "Harris to fiction like James by Percival Everett to biography like The Worlds I See: Curiosity, Exploration, and Discovery " +
+          "at the Dawn of AI by Fei-Fei Li and graphic novels like The Best We Could Do by Thi Bui.",
+        "The Pageturners book group reads nonfiction such as Malcolm Harris's Palo Alto: A History of California, Capitalism, and " +
+          "the World. Its fiction picks include Percival Everett's James. Members also read biographies like Fei-Fei Li's The Worlds I " +
+          "See: Curiosity, Exploration, and Discovery at the Dawn of AI and graphic novels like Thi Bui's The Best We Could Do.",
+      ],
+      [
+        "Members of Pen & Pipette, a nonprofit publisher for children's books run entirely by high school students, will share what " +
+          "inspired the book, explore how art and science come together, and lead a hands-on workshop where you can experiment with " +
+          "your own creative ideas.",
+        "Pen & Pipette, a nonprofit publisher of children's books, is run entirely by high school students. Members will share what " +
+          "inspired the book and explore how art and science come together. They'll also lead a hands-on workshop where you can try " +
+          "out your own ideas.",
+      ],
+      [
+        "In addition to being a great way to introduce the engineering and art concepts of STEAM, playing with LEGO bricks supports " +
+          "early childhood development because children practice problem-solving and teamwork while developing self-confidence and " +
+          "creativity!",
+        "Building with LEGO bricks introduces young children to engineering and art, both part of STEAM. As they play, children " +
+          "practice solving problems and working together while developing confidence and creativity.",
+      ],
     ],
     blurb: [
       PALO_ALTO_FREDERICK_FIFE_AUTHOR_EDIT,
@@ -6400,6 +6497,7 @@ const EDITS = {
       [/^Celebrate Diwali by Painting Diya$/g, "Celebrate Diwali by Painting Diyas"],
       [/^Should I Start a Business\? presented by SCORE Silicon Valley$/g, "Should I Start a Business? Presented by SCORE Silicon Valley"],
       [/^(The Story of Christ's Birth:) [Ss]hort [Ff]ilm by the Chosen$/g, "$1 Short Film by The Chosen"],
+      [/^Parents Night Out \(Ages 3-5\)$/g, "Parents' Night Out (Ages 3-5)"],
     ],
     blurb: [
       [/^Walk downtown galleries, shop local retailers for holiday gifts, /g, "Visit downtown galleries, shop for holiday gifts at local retailers, "],
@@ -7282,6 +7380,7 @@ const EDITS = {
       [/^Love in the Club: 2000's\b/g, "Love in the Club: 2000s"],
       ["Uw- Milwaukee Panthers", "UW-Milwaukee Panthers"],
       ["vs. Unlv Rebels Football", "vs. UNLV Rebels Football"],
+      [/^The Answer is Murder 2: Trivia Night Meets Murder Mystery$/g, "The Answer Is Murder 2: Trivia Night Meets Murder Mystery"],
     ],
     attendanceNote: [
       [
@@ -7320,6 +7419,12 @@ const EDITS = {
       ["Rock En Espanol Night Fri November 6, 9 PM 21+ A night of", "Rock En Espanol Night. Fri, November 6, 9 PM. 21+. A night of"],
       // A restored listing can carry a clipped warning after complete ticket details.
       [/\. DO NOT…$/g, "."],
+      [
+        "You may be photographed, videotaped and/or recorded. Please be advised this performance will be recorded and therefore will " +
+          "start promptly at the advertised time.",
+        "The performance will be recorded, so it will start promptly at the advertised time. You may appear in photos, videos, or " +
+          "other recordings.",
+      ],
     ],
     blurb: [
       [
@@ -7549,6 +7654,7 @@ const EDITS = {
       ["Jane! An intimate exploration of Gilded Age excess", "JANE! An intimate exploration of Gilded Age excess"],
       // https://library.stanford.edu/news/its-all-details
       ["Electric Contrasts: the Art of the Detail", "Electric Contrasts: The Art of the Detail"],
+      [/^Annual Sing\/Play Along Messiah$/g, "Annual Sing-Along / Play-Along Messiah"],
     ],
     venue: [
       ["Nvidia Auditorium", "NVIDIA Auditorium"],

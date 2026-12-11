@@ -432,6 +432,8 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-11-tutoring-voiceover-and-palo-alto.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-11-reading-partners.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-11-library-tech-and-activities.json", import.meta.url))));
+const titlesAndProgramsFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-11-titles-and-programs.json", import.meta.url)));
+audits.push(titlesAndProgramsFixture);
 const cardinalAndLightsFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-04-cardinal-and-fantasy-of-lights.json", import.meta.url)));
 
 test("Saratoga concert blurbs use McAfee only when the listing confirms that venue", () => {
@@ -572,12 +574,22 @@ test("SOFIA copy keeps the verified mission names and altitude through a refresh
   };
   const verified = applyVerifiedEventFacts(original);
   assert.deepEqual(verified, { ...original, title: occurrence.title, description: row.refreshed });
-  const reviewed = polishReviewedEventCopy(verified);
-  assert.deepEqual(reviewed, { ...verified, description: row.reviewed });
-  assert.deepEqual(polishReviewedEventCopy(applyVerifiedEventFacts(reviewed)), reviewed);
   const published = holidayAndLibraryFixture.verifiedCase;
-  const withoutFooter = { ...verified, description: published.refreshed };
-  assert.deepEqual(polishReviewedEventCopy(withoutFooter), { ...withoutFooter, description: published.reviewed });
+  const current = titlesAndProgramsFixture.verifiedCase;
+  assert.equal(current.refreshed, published.reviewed);
+  assert.ok(row.reviewed.startsWith(current.refreshed));
+  const footer = row.reviewed.slice(current.refreshed.length);
+  for (const [description, expected] of [
+    [verified.description, current.reviewed + footer],
+    [published.refreshed, current.reviewed],
+    [current.refreshed, current.reviewed],
+  ]) {
+    const reviewed = polishReviewedEventCopy({ ...verified, description });
+    assert.deepEqual(reviewed, { ...verified, description: expected });
+    assert.deepEqual(numbers(expected), numbers(description));
+    assert.deepEqual(identifiers(expected), identifiers(description));
+    assert.deepEqual(polishReviewedEventCopy(applyVerifiedEventFacts(reviewed)), reviewed);
+  }
 });
 
 test("Christmas carol copy leaves other Candlelight programs and updated source descriptions intact", () => {
