@@ -486,6 +486,7 @@ const EDITS = {
         "If you register and are over 5 minutes late, you may have to wait for the next staff member or volunteer who can help. " +
           "You must remain in the room with your gifts while they are being wrapped.",
       ],
+      ["'Tis the season for giving and we're here to help!", "'Tis the season for giving, and we're here to help!"],
       [
         "Walk-ins with fewer than 5 gifts are welcome and will be accommodated as time permits. Registered participants will be given priority.",
         "Walk-ins with fewer than 5 gifts can get help as time permits. Registered participants get priority.",
@@ -4799,6 +4800,14 @@ const EDITS = {
       [
         /Our Intermediate Session meets every other week for (\d+) weeks,? and is designed for players who already have experience playing (?:Dn ?D|D&D)\./g,
         "The intermediate session meets every other week for $1 weeks and is for players who already have experience with D&D.",
+      ],
+      [
+        "Please see contact information to register or receive more information on Tween Dungeons and Dragons sessions.",
+        "Use the listed contact details to register or ask about Dungeons and Dragons sessions for tweens.",
+      ],
+      [
+        /(?:Our Intermediate Session|The introductory session) meets every other week from (\d{1,2}:\d{2})[-–](\d{1,2}:\d{2}), for ([a-z-]+|\d+) meetings total\./g,
+        "The group meets every other week from $1 to $2 for $3 meetings.",
       ],
       [
         /Players must attend our ([A-Z][a-z]+ \d{1,2})(?:st|nd|rd|th)? meeting in order to register, as this is when we will starting a new part of our ongoing campaign\./g,
