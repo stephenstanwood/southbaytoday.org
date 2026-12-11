@@ -8150,6 +8150,19 @@ export function polishReviewedEventCopy(event) {
       && next.description === "Candlelight presents a unique concert experience featuring a diverse range of musical genres in an intimate and captivating setting.") {
     next.description = "A string quartet plays Christmas carols by candlelight at Hammer Theatre Center.";
   }
+  if (next.source === "San Jose Public Library" && next.title === "Bascom Teens Reach Meeting"
+      && typeof next.description === "string") {
+    next.description = next.description
+      .replace(
+        "This program features fun volunteer opportunities, craft activities, games, "
+          + "and chances to hang out with your peers and learn new skills and information.",
+        "Teens can volunteer, make crafts, play games, spend time with their peers, and learn new skills.",
+      )
+      .replace(
+        /(To join Teens Reach, you must be (\d+[-–]\d+) years of age,.*?)The meeting is for ages \2 and takes place in (Group Study Room \d+)\./,
+        "$1The meeting takes place in $3.",
+      );
+  }
   // The library keeps this boilerplate in its description after registration fills or closes.
   const signupNote = `${SJPL_ONLINE_SIGNUP_COPY} Space is limited.`;
   if (next.source === "San Jose Public Library" && ["full", "closed"].includes(next.registration)
