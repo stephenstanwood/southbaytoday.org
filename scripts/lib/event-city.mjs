@@ -102,6 +102,9 @@ const FIXED_VENUE_CITY = [
   [/\bsanta\s+clara\s+county\s+fairgrounds\b/i, "san-jose"],
   [/\bshoreline\s+amphitheatre\b/i, "mountain-view"],
   [/\bmountain\s+winery\b/i, "saratoga"],
+  // Palo Alto's preserve uses Los Altos Hills in its entrance address.
+  // https://www.paloalto.gov/Departments/Community-Services/Parks-Open-Space-Golf-Division/Neighborhood-Parks/Foothills-Nature-Preserve
+  [/\bfoothills\s+nature\s+preserve\b/i, "palo-alto"],
 ];
 
 export function cityForFixedVenue(location = "") {

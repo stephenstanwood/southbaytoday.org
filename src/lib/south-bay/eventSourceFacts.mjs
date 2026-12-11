@@ -1269,15 +1269,16 @@ const CORRECTIONS = [
     url: "https://www.eventbrite.com/e/holiday-hikes-hands-on-fun-with-environmental-volunteers-tickets-2003473352730",
     appendAttendanceNote: "Guided nature walks start at 10:30 AM, 11:30 AM and 1 PM. Space is limited, so sign up ahead. Nature crafts are drop-in from 10 AM to 2 PM.",
   },
-  // Environmental Volunteers confirms the meeting point and signup. Palo
-  // Alto's preserve page confirms the standard vehicle fee on December 12.
-  // https://www.environmentalvolunteers.org/our-programs/public-programs/family-nature-walks/
+  // The organizer names Boronda Lake dock. Palo Alto's December 9 notice
+  // confirms the T-dock closure, so the meeting point needs confirmation.
+  // https://www.paloalto.gov/News-Articles/Community-Services/Open-Space-Preserve-Alerts-Notifications-and-Closures
   // https://www.paloalto.gov/Departments/Community-Services/Parks-Open-Space-Golf-Division/Neighborhood-Parks/Foothills-Nature-Preserve
   {
     date: "2026-12-12",
     url: "https://www.eventbrite.com/e/family-nature-walks-at-foothills-nature-preserve-20262027-tickets-1988640037886",
-    facts: { registration: REGISTRATION_REQUIRED },
-    appendAttendanceNote: "Register to reserve a spot and meet at the Boronda Lake dock. The walk is free. Preserve entry costs $6 per standard passenger vehicle.",
+    facts: { registration: REGISTRATION_REQUIRED, attendanceStatus: "needs-confirmation" },
+    copyReplacements: [[/Register to reserve a spot and meet at the Boronda Lake dock\. The walk is free\. Preserve entry costs \$6 per standard passenger vehicle\.\s*/i, ""]],
+    appendAttendanceNote: "Palo Alto has closed the Boronda Lake T-dock. Confirm the meeting point with Environmental Volunteers when you register. The walk is free. Preserve entry costs $6 per standard passenger vehicle.",
   },
   // The organizer's dated Baylands listing gives an end time that the
   // Eventbrite summary feed does not carry.

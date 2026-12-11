@@ -7,6 +7,7 @@ import {
   parseEventbriteEventPage,
 } from "../generate-events.mjs";
 import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFacts.mjs";
+import { rehomeScrapedEvent } from "./event-city.mjs";
 
 // On 2026-12-01 a family outing search found Environmental Volunteers' free
 // December 5 "Holiday Hikes & Hands-on Fun" at the Palo Alto Baylands, and SBT
@@ -224,10 +225,26 @@ test("a series walk takes its date and clock from the organizer list, never the 
   // The series page's 12:30 PM is the end of the whole run. Publishing it
   // would claim an end time for this walk that no source gives.
   assert.equal(walk.endTime, null);
-  // Los Altos Hills folds into Los Altos in the canonical city map.
-  assert.equal(walk.city, "los-altos");
-  assert.equal(walk.address, "11799 Page Mill Road, Los Altos Hills, CA 94022");
+  const published = rehomeScrapedEvent(walk);
+  assert.equal(published.city, "palo-alto");
+  assert.equal(published.address, "11799 Page Mill Road, Los Altos Hills, CA 94022");
   assert.equal(walk.kidFriendly, true);
+
+  const verified = applyVerifiedEventFacts({
+    ...published,
+    attendanceNote: walk.attendanceNote
+      + " Register to reserve a spot and meet at the Boronda Lake dock."
+      + " The walk is free. Preserve entry costs $6 per standard passenger vehicle.",
+  });
+  assert.equal(verified.registration, "required");
+  assert.equal(verified.attendanceStatus, "needs-confirmation");
+  assert.equal(
+    verified.attendanceNote,
+    "Children under 14 must come with a parent or guardian. Palo Alto has closed the Boronda Lake T-dock. "
+      + "Confirm the meeting point with Environmental Volunteers when you register. "
+      + "The walk is free. Preserve entry costs $6 per standard passenger vehicle.",
+  );
+  assert.equal(applyVerifiedEventFacts(verified).attendanceNote, verified.attendanceNote);
 });
 
 test("an unavailable event page keeps the organizer's facts without inventing the rest", async () => {
