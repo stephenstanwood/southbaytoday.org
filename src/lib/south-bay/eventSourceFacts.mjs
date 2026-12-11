@@ -47,6 +47,7 @@ export function calabazasMandarinArtCopy(event) {
 
 const PANAMA_DECEPTION_REMINDER = /\s*\bRegistration is not required, but (?:registering )?means you will receive a reminder email the day before\.?/i;
 const PAGETURNERS_OPTIONAL_SIGNUP = /\s*\bYou don['’]t have to register, but you will receive a reminder email if you do\.?/i;
+const LINE_DANCING_OPTIONAL_SIGNUP = /\s*\bRegistration is not required\.\s*If you register, (?:you will get an email reminder for the program including a link to the class playlist to practice|you['’]ll get a reminder email with a link to the class playlist for practice)\./i;
 const TURKEY_TROT_RACE_INFO = "https://www.svturkeytrot.com/general-race-info/";
 const SUNNYVALE_DECEMBER_ACTIVITIES = "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/4335026";
 const SUNNYVALE_EASYTECH_BULLETIN = "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/434ddd6";
@@ -9203,6 +9204,21 @@ const CORRECTIONS = [
     copyReplacements: [[/\s*\bRegistration isn['’]t needed but means you will receive an email reminder\.?/gi, ""]],
     appendAttendanceNote: "The signup panel says registration is required. The event description says signup is optional and sends an email reminder. Confirm registration with Rinconada Library.",
   },
+  // The two dated line dancing pages say signup is required in the panel
+  // and optional in the class description. The feed can omit registration
+  // when it sees reminder language. Keep later full and closed states.
+  ...[
+    ["2027-02-04", "6ac93f2febad220045444264"],
+    ["2027-03-04", "6ac93f2febad220045444265"],
+  ].map(([date, id]) => ({
+    date,
+    matches: event => event.url?.replace("/v2/events/", "/events/") === "https://paloalto.bibliocommons.com/events/" + id
+      && [undefined, null, REGISTRATION_NONE, REGISTRATION_REQUIRED].includes(event.registration)
+      && LINE_DANCING_OPTIONAL_SIGNUP.test(event.description || ""),
+    facts: { registration: null, registrationClosesBy: null, attendanceStatus: "needs-confirmation" },
+    copyReplacements: [[LINE_DANCING_OPTIONAL_SIGNUP, ""]],
+    appendAttendanceNote: "The signup panel says registration is required. The class description says signup is optional and sends an email reminder with the practice playlist. Confirm with Mitchell Park Library before attending.",
+  })),
   {
     date: "2026-12-06", url: "https://www.keplers.org/upcoming-events-internal/holiday-party-2026",
     // The party page publishes no admission price. A generic Eventbrite

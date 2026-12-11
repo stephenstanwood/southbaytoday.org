@@ -68,6 +68,41 @@ test("the December 14 and 15 Stanford talks keep the published Zoom registration
   assert.equal(reviewedGrandRounds.registration, undefined);
 });
 
+test("February and March line dancing listings explain conflicting signup instructions", () => {
+  const sessions = [
+    {
+      date: "2027-02-04",
+      url: "https://paloalto.bibliocommons.com/v2/events/6ac93f2febad220045444264",
+      registration: "required",
+      registrationClosesBy: "2027-02-04T23:30:00.000Z",
+      description: "Meet at the Mitchell Park Bowl. Registration is not required. If you register, you will get an email reminder for the program including a link to the class playlist to practice.",
+    },
+    {
+      date: "2027-03-04",
+      url: "https://paloalto.bibliocommons.com/events/6ac93f2febad220045444265",
+      description: "Meet at the Mitchell Park Bowl. Registration is not required. If you register, you'll get a reminder email with a link to the class playlist for practice.",
+    },
+  ];
+  for (const session of sessions) {
+    const reviewed = applyVerifiedEventFacts(session);
+    assert.equal(reviewed.description, "Meet at the Mitchell Park Bowl.");
+    assert.equal(reviewed.registration, null);
+    assert.equal(reviewed.registrationClosesBy, null);
+    assert.equal(requiresAttendanceConfirmation(reviewed), true);
+    assert.match(reviewed.attendanceNote, /panel says registration is required.*description says signup is optional.*Mitchell Park Library/);
+    assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+
+    for (const updated of [
+      { ...session, registration: "full" },
+      { ...session, registration: "closed" },
+      { ...session, description: "Meet at the Mitchell Park Bowl. Registration is required." },
+      { ...session, date: "2027-05-06" },
+    ]) {
+      assert.deepEqual(applyVerifiedEventFacts(updated), updated);
+    }
+  }
+});
+
 test("December 12 library facts preserve the workshop pickup and explain conflicting registration", () => {
   for (const id of ["69ebedec1e64afd01e6b7c52", "6a945a1a29a7dd0d6747c642"]) {
     const workshop = {
