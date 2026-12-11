@@ -6186,6 +6186,7 @@ const EDITS = {
       [/^(The Story of Christ's Birth:) [Ss]hort [Ff]ilm by the Chosen$/g, "$1 Short Film by The Chosen"],
     ],
     blurb: [
+      [/^Walk downtown galleries, shop local retailers for holiday gifts, /g, "Visit downtown galleries, shop for holiday gifts at local retailers, "],
       [
         "Try seven hands-on stations run by Irvington High students, where kids test out jobs like doctor, engineer, coder, and lawyer.",
         "Try out roles like doctor, engineer, coder, or lawyer at seven hands-on stations led by Irvington High students.",
@@ -6505,6 +6506,7 @@ const EDITS = {
       ],
     ],
     description: [
+      [/^Free final Palo Alto Art Walk of 2026\./g, "The final Palo Alto Art Walk of 2026 is free."],
       [
         "Student-run event led by Irvington High School's Academic Pathways Initiative, with seven hands-on activity stations " +
           "where families explore careers like doctor, engineer, coder, and lawyer.",
@@ -7650,6 +7652,10 @@ const EDITS = {
       [/^Luka Sulic (?:of 2Cellos|\(formerly of 2Cellos\))$/gi, "Luka Sulic (formerly of 2CELLOS)"],
     ],
     description: [
+      [
+        "a special one-act presentation of The San Jose Nutcracker ideal for families",
+        "a special one-act presentation of The San Jose Nutcracker. It's ideal for families",
+      ],
       [
         /^The perfect introduction to The Nutcracker for young audiences\. Step into the magic of the holiday season with Once Upon a Nutcracker!$/g,
         "This holiday performance introduces young audiences to The Nutcracker.",

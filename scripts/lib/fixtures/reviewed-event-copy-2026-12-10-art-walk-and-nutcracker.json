@@ -1,0 +1,83 @@
+{
+  "baseRevision": "ad6f6848fd4996eb52e050916c37fe496c3df4fb",
+  "cases": [
+    {
+      "source": "San Jose Theaters",
+      "field": "description",
+      "events": [
+        {
+          "id": "sanjosetheaters-d94dc81819a3f596",
+          "title": "My Very First Nutcracker – New Ballet & Symphony San Jose",
+          "venue": "California Theatre",
+          "url": "https://www.sanjose.org/theaters/events/my-very-first-nutcracker-new-ballet-symphony-san-jose",
+          "date": "2026-12-20",
+          "time": "11:00 AM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-e1664cd91f0102bd",
+          "title": "My Very First Nutcracker – New Ballet & Symphony San Jose",
+          "venue": "California Theatre",
+          "url": "https://www.sanjose.org/theaters/events/my-very-first-nutcracker-new-ballet-symphony-san-jose",
+          "date": "2026-12-22",
+          "time": "11:00 AM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-bda1016ff6895d30",
+          "title": "My Very First Nutcracker – New Ballet & Symphony San Jose",
+          "venue": "California Theatre",
+          "url": "https://www.sanjose.org/theaters/events/my-very-first-nutcracker-new-ballet-symphony-san-jose",
+          "date": "2026-12-23",
+          "time": "11:00 AM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-1919416af2d8500e",
+          "title": "My Very First Nutcracker – New Ballet & Symphony San Jose",
+          "venue": "California Theatre",
+          "url": "https://www.sanjose.org/theaters/events/my-very-first-nutcracker-new-ballet-symphony-san-jose",
+          "date": "2026-12-27",
+          "time": "11:00 AM",
+          "endTime": null
+        }
+      ],
+      "refreshed": "My Very First Nutcracker is a special one-act presentation of The San Jose Nutcracker ideal for families with toddlers, preschoolers, and young children.",
+      "reviewed": "My Very First Nutcracker is a special one-act presentation of The San Jose Nutcracker. It's ideal for families with toddlers, preschoolers, and young children."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "events": [
+        {
+          "id": "inbound-089c31705e16847f",
+          "title": "Palo Alto Holiday Art Walk",
+          "venue": "Downtown Palo Alto",
+          "url": "https://www.pacificartleague.org/community-events/palo-alto-art-walk-1-e544y",
+          "date": "2026-12-12",
+          "time": "5:00 PM",
+          "endTime": "7:00 PM"
+        }
+      ],
+      "refreshed": "Free final Palo Alto Art Walk of 2026. Explore downtown galleries, shop for holiday gifts at local retailers, and eat at neighborhood restaurants.",
+      "reviewed": "The final Palo Alto Art Walk of 2026 is free. Explore downtown galleries, shop for holiday gifts at local retailers, and eat at neighborhood restaurants."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "inbound-089c31705e16847f",
+          "title": "Palo Alto Holiday Art Walk",
+          "venue": "Downtown Palo Alto",
+          "url": "https://www.pacificartleague.org/community-events/palo-alto-art-walk-1-e544y",
+          "date": "2026-12-12",
+          "time": "5:00 PM",
+          "endTime": "7:00 PM"
+        }
+      ],
+      "refreshed": "Walk downtown galleries, shop local retailers for holiday gifts, and grab dinner at neighborhood restaurants during this free art walk.",
+      "reviewed": "Visit downtown galleries, shop for holiday gifts at local retailers, and grab dinner at neighborhood restaurants during this free art walk."
+    }
+  ]
+}
