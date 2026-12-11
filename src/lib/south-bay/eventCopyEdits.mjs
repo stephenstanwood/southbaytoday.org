@@ -486,6 +486,14 @@ const EDITS = {
         "If you register and are over 5 minutes late, you may have to wait for the next staff member or volunteer who can help. " +
           "You must remain in the room with your gifts while they are being wrapped.",
       ],
+      [
+        "Walk-ins with fewer than 5 gifts are welcome and will be accommodated as time permits. Registered participants will be given priority.",
+        "Walk-ins with fewer than 5 gifts can get help as time permits. Registered participants get priority.",
+      ],
+      [
+        "If you register and are over 5 minutes late, you may have to wait for the next staff member or volunteer who can help.",
+        "If you register and arrive more than 5 minutes late, you may have to wait for the next available staff member or volunteer.",
+      ],
       ["join Bascom Library Teens Reach in-person every ", "join Bascom Library Teens Reach in person every "],
       [
         "Join us transform classic wooden alphabet blocks, colorful felt, and wooden beads into charming, elf ornament for your tree, mantel, or gift wrapping.",
@@ -4785,6 +4793,14 @@ const EDITS = {
         "Players must attend the $1 meeting to register. We'll start a new part of the ongoing campaign at that meeting.",
       ],
       [
+        /Players must attend our ([A-Z][a-z]+ \d{1,2})(?:st|nd|rd|th)? meeting in order to register, as this is when we will be making our characters\./g,
+        "Players must attend the $1 meeting to register. We'll make characters at that meeting.",
+      ],
+      [
+        "Dungeons and Dragons is played in small groups, but may still include noticeable noise such as background music and excited player discussion.",
+        "Players meet in small groups. You may still hear noise from background music or excited conversation.",
+      ],
+      [
         /^([A-Z][a-z]+, [A-Z][a-z]+ \d{1,2}, \d{4}),? (\d{1,2}(?::\d{2})? [AP]M), (Room \d+) (?=The beginning of the year is a natural time)/g,
         "The class meets on $1, at $2 in $3. ",
       ],
@@ -5537,6 +5553,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Learn to play Dungeons and Dragons from scratch in a biweekly 12-week series for kids ages 8-12, with registration.",
+        "Learn to play Dungeons and Dragons from scratch in a 12-week series for kids ages 8-12. The group meets every other week. Registration is required.",
+      ],
+      [
         "Build whatever you imagine with LEGOs in a free-build session for kids in grades K-8, with drop-in, no-registration attendance and limited space.",
         "Kids in grades K-8 can build whatever they imagine with LEGO bricks. Drop in without registering. Space is limited.",
       ],
@@ -5753,6 +5773,16 @@ const EDITS = {
         "The $1 session meets in the Ventura Technology Room (Reboot Room) on the 2nd floor of Mitchell Park Library. ",
       ],
       PALO_ALTO_DROP_IN_TECH_PREP,
+      [
+        "On Being and Becoming: an Existentialist Approach to Life",
+        "On Being and Becoming: An Existentialist Approach to Life",
+      ],
+      [
+        "In order to ensure an engaging discussion in which all can participate, attendance is limited to registrants. " +
+          "If the maximum capacity has been reached, please join the waitlist and you will be notified if you have been added to the group.",
+        "Attendance is limited to registrants so everyone can take part in the discussion. " +
+          "If the group is full, join the waitlist. You'll be notified if you're added to the group.",
+      ],
       [
         "For December 6th: Topic: Epicurus's Challenge to Our Society: Raising a Tranquil Child ",
         "The December 6 discussion is titled \"Epicurus's Challenge to Our Society: Raising a Tranquil Child.\" ",

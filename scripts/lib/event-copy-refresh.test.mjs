@@ -422,6 +422,7 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-10-art-walk-and-nutcracker.json", import.meta.url))));
 const storytimesAndHolidayRaffleFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-10-storytimes-and-holiday-raffle.json", import.meta.url)));
 audits.push(storytimesAndHolidayRaffleFixture);
+audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-11-library-signup-and-waitlist.json", import.meta.url))));
 const cardinalAndLightsFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-04-cardinal-and-fantasy-of-lights.json", import.meta.url)));
 
 test("Saratoga concert blurbs use McAfee only when the listing confirms that venue", () => {
@@ -1997,6 +1998,7 @@ test("philosophy typo repair preserves publisher scope and revised wording", () 
   const row = philosophyFixture.cases[0];
   const markupRow = november7MarkupFixture.cases.find(candidate => candidate.refreshed === row.reviewed);
   assert.ok(markupRow, "the later audit captures the complete wording after the typo repair");
+  const reviewed = latestReviewedCopy(markupRow);
   const otherPublisher = { source: "Different publisher", description: row.refreshed };
   assert.deepEqual(polishReviewedEventCopy(otherPublisher), otherPublisher);
   const revised = {
@@ -2005,11 +2007,11 @@ test("philosophy typo repair preserves publisher scope and revised wording", () 
   };
   assert.deepEqual(polishReviewedEventCopy(revised), {
     ...revised,
-    description: markupRow.reviewed.replace("It is impossible to live the pleasant life", "It is impossible to enjoy a pleasant life"),
+    description: reviewed.replace("It is impossible to live the pleasant life", "It is impossible to enjoy a pleasant life"),
   });
   const suffix = " Registration required. Ages 12+; $25. Contact updated@example.org.";
   const extended = { source: row.source, description: row.refreshed + suffix };
-  assert.deepEqual(polishReviewedEventCopy(extended), { ...extended, description: markupRow.reviewed + suffix });
+  assert.deepEqual(polishReviewedEventCopy(extended), { ...extended, description: reviewed + suffix });
 });
 
 test("November grammar repairs preserve other publishers and later source instructions", () => {
