@@ -318,6 +318,23 @@ export function polishAroundTownItem(item) {
     }
   }
 
+  if (
+    item.cityId === "palo-alto" &&
+    item.date === "2026-11-30" &&
+    item.sourceRecordId === "53" &&
+    item.meetingBody === "City Council" &&
+    /\b3525 Park Boulevard\b/i.test(summary) &&
+    /\b3543 Park Boulevard\b/i.test(summary)
+  ) {
+    // Item 5 gives both proposed purchase prices.
+    // https://cityofpaloalto.primegov.com/Portal/Meeting?compiledMeetingDocumentFileId=22165
+    return {
+      ...item,
+      headline: "Palo Alto agenda listed two Park Boulevard purchase agreements",
+      summary: "The November 30 City Council agenda listed purchase agreements for 3525 Park Boulevard at $2,200,000 and 3543 Park Boulevard at $2,498,000.",
+    };
+  }
+
   return { ...item, headline, summary: polishCivicCopy(summary, options) };
 }
 

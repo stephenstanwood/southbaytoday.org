@@ -63,21 +63,21 @@ test("the Keys School zoning correction survives a regenerated headline and summ
   });
 });
 
-test("a refreshed Park Boulevard brief keeps the proposed price and approval wording", () => {
+test("a refreshed Park Boulevard brief lists both proposed prices from the agenda", () => {
   const draft = {
     cityId: "palo-alto",
     date: "2026-11-30",
     sourceRecordId: "53",
+    meetingBody: "City Council",
+    sourceUrl: "https://cityofpaloalto.primegov.com/Portal/Meeting?compiledMeetingDocumentFileId=22165",
     headline: "Council agenda listed Park Boulevard property purchases, including $2.2 million parcel",
     summary: "The November 30 City Council agenda listed approval of purchase agreements for 3525 Park Boulevard at $2,200,000 and for 3543 Park Boulevard. " +
       "The agenda is the only record supplied, so the outcome isn't confirmed.",
   };
   const expected = {
     ...draft,
-    headline: "Council agenda listed Park Boulevard purchase agreements, one for $2.2 million",
-    summary: "The November 30 City Council agenda listed two purchase agreements for approval. " +
-      "One covered 3525 Park Boulevard at $2,200,000. The other covered 3543 Park Boulevard. " +
-      "The agenda doesn't say whether the council approved either agreement.",
+    headline: "Palo Alto agenda listed two Park Boulevard purchase agreements",
+    summary: "The November 30 City Council agenda listed purchase agreements for 3525 Park Boulevard at $2,200,000 and 3543 Park Boulevard at $2,498,000.",
   };
   assert.deepEqual(polishAroundTownItem(draft), expected);
   assert.deepEqual(polishAroundTownItem(expected), expected);
@@ -88,14 +88,10 @@ test("a refreshed Park Boulevard brief keeps the proposed price and approval wor
     summary: "The November 30 City Council agenda listed approval of purchase agreements for 3525 Park Boulevard at $2,200,000 and for 3543 Park Boulevard. " +
       "The agenda text supplied does not show the price of the second parcel.",
   };
-  const updatedExpected = {
-    ...expected,
-    summary: "The November 30 City Council agenda listed two purchase agreements for approval. " +
-      "One covered 3525 Park Boulevard at $2,200,000. The other covered 3543 Park Boulevard. " +
-      "The available agenda text gives no price for the second parcel.",
-  };
-  assert.deepEqual(polishAroundTownItem(updatedDraft), updatedExpected);
-  assert.deepEqual(polishAroundTownItem(updatedExpected), updatedExpected);
+  assert.deepEqual(polishAroundTownItem(updatedDraft), expected);
+
+  const anotherAgenda = { ...updatedDraft, sourceRecordId: "54" };
+  assert.doesNotMatch(polishAroundTownItem(anotherAgenda).summary, /\$2,498,000/);
 });
 
 test("Los Gatos reorganization cites the amended Town Council agenda", () => {

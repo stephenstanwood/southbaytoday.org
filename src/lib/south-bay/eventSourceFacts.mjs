@@ -216,6 +216,19 @@ const BALD_AND_BEAUTIFUL_TICKETS = "https://www.ticketmaster.com/the-bald-and-th
 const HERMANOS_DE_LECHE_VENUE_PAGE = "https://improv.com/sanjose/event/hermanos+de+leche+%28en%2Bespa%C3%B1ol%29/15104613/";
 
 const CORRECTIONS = [
+  // The library's signup panel names the booking methods and sets a five-gift
+  // maximum. Its body gives conflicting instructions about exactly five gifts.
+  // https://sjpl.bibliocommons.com/v2/events/6af623969bd80b004519050a
+  {
+    date: "2026-12-15",
+    url: "https://sjpl.bibliocommons.com/events/6af623969bd80b004519050a",
+    aliasUrls: ["https://sjpl.bibliocommons.com/v2/events/6af623969bd80b004519050a"],
+    appendAttendanceNote: "Reserve in person at Evergreen Library or call 408-808-3060. Walk-ins with fewer than five gifts are welcome as time allows.",
+    copyReplacements: [[
+      "Limit 5 gifts per 15-minute time slot: Please register for multiple time slots if you have 5 or more gifts.",
+      "Each 15-minute slot covers up to five gifts.",
+    ]],
+  },
   // The Pacific Art League newsletter confirms free admission. Its public
   // calendar gives the date and time and supplies a direct link.
   {

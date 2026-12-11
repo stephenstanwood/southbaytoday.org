@@ -19,6 +19,25 @@ import { isEventPublishable, showtimeEvidenceMatchesUrl } from "./eventOccurrenc
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, registrationLabel, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("Evergreen's gift wrapping keeps the booking methods and five-gift slot limit", () => {
+  const event = {
+    date: "2026-12-15",
+    url: "https://sjpl.bibliocommons.com/v2/events/6af623969bd80b004519050a",
+    registration: "required",
+    description: "Register to reserve your spot. Limit 5 gifts per 15-minute time slot: Please register for multiple time slots if you have 5 or more gifts.",
+  };
+
+  const reviewed = applyVerifiedEventFacts(event);
+  assert.equal(reviewed.registration, "required");
+  assert.equal(reviewed.description, "Register to reserve your spot. Each 15-minute slot covers up to five gifts.");
+  assert.equal(reviewed.attendanceNote,
+    "Reserve in person at Evergreen Library or call 408-808-3060. Walk-ins with fewer than five gifts are welcome as time allows.");
+  assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+
+  const differentDate = { ...event, date: "2026-12-16" };
+  assert.equal(applyVerifiedEventFacts(differentDate), differentDate);
+});
+
 test("the Holiday Art Walk keeps its direct Pacific Art League link after refresh", () => {
   const listing = { id: "inbound-089c31705e16847f", date: "2026-12-12", url: "", cost: null };
   const reviewed = applyVerifiedEventFacts(listing);
