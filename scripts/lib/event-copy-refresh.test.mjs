@@ -420,6 +420,8 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-10-study-hall-and-nutcracker.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-10-evening-calendar.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-10-art-walk-and-nutcracker.json", import.meta.url))));
+const storytimesAndHolidayRaffleFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-10-storytimes-and-holiday-raffle.json", import.meta.url)));
+audits.push(storytimesAndHolidayRaffleFixture);
 const cardinalAndLightsFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-04-cardinal-and-fantasy-of-lights.json", import.meta.url)));
 
 test("Saratoga concert blurbs use McAfee only when the listing confirms that venue", () => {
@@ -1171,7 +1173,11 @@ test("November 13 evening copy repairs preserve new source facts and publisher s
     .replaceAll("3rd week", "4th week").replaceAll("2nd week", "3rd week")
     .replaceAll("5 registrants", "8 registrants").replaceAll("5 people to register", "8 people to register")
     .replaceAll("1 week", "2 weeks");
-  const revisions = [...november19NightRefreshFixture.cases, ...november29LibraryPickupFixture.cases];
+  const revisions = [
+    ...november19NightRefreshFixture.cases,
+    ...november29LibraryPickupFixture.cases,
+    ...storytimesAndHolidayRaffleFixture.cases,
+  ];
   const suffix = " New session: January 14, 2027; tickets $25. Register at https://example.org/new-session.";
   for (const row of november13EveningFixture.cases) {
     const occurrence = row.events[0];

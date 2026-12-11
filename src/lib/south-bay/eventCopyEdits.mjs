@@ -451,6 +451,36 @@ const EDITS = {
     ],
     description: [
       [
+        "Get ready to celebrate Christmas by attending our Christmas storytime at the library. " +
+          "Children can immerse themselves in Christmas stories and festive fun. " +
+          "Storytime is designed to accommodate a mix of ages and invites the entire family to participate in early literacy activities such as stories, songs, rhymes, fingerplays, and movement activities. " +
+          "Storytime is a fun and interactive experience for the whole family that promotes the joys of reading and learning for all ages. " +
+          "This program is geared for children of all ages and their parents/caregivers!",
+        "Celebrate Christmas at the library with stories, songs, rhymes, fingerplays, and movement that build early literacy skills. " +
+          "Children of all ages are welcome with their parents or caregivers.",
+      ],
+      [
+        "Staff/volunteers are not responsible for lost/stolen items. Items left unattended will be placed in Lost & Found, " +
+          "and if not claimed before closing, these items will not be accessible until the next business day during open hours.",
+        "Staff and volunteers are not responsible for lost or stolen items. The library puts unattended items in the lost and found. " +
+          "If you don't claim them by closing, you can pick them up during open hours on the next business day.",
+      ],
+      [
+        "Buddy, Hillview Branch Library's very own special elf, is back this year! Find Buddy for a chance to win a prize! " +
+          "How to Play: Find Buddy: Search for Buddy, the Elf on the Bookshelf, in the library anytime from ",
+        "Buddy the elf is back at Hillview Branch Library. Look for him any time ",
+      ],
+      [
+        "Tell Staff & Fill Out a Raffle Ticket: Each time you find the Elf, let the staff member at the Information Desk know " +
+          "and complete a ticket entry for a chance to win a wonderful prize! Repeat: Come back the next day, find him in a different spot, and increase your chances of winning.",
+        "Each time you find Buddy, tell a staff member at the information desk and fill out a raffle ticket. " +
+          "Come back the next day to look for him in a new spot and enter again.",
+      ],
+      [
+        "You won't want to miss this event. Not only could you win a prize, but a jolly guy in a red suit will make a special appearance!",
+        "A special guest in a red suit will appear at the event.",
+      ],
+      [
         "If you register & are over 5 minutes late, you may have to wait until the next available staff member or volunteer is available. " +
           "You Must remain in the room with your gifts while they are being wrapped.",
         "If you register and are over 5 minutes late, you may have to wait for the next staff member or volunteer who can help. " +
@@ -2324,6 +2354,15 @@ const EDITS = {
       [/\bLapsit Storytime (?=\d{1,2} to \d{1,2}:\d{2} a\.m\.)/g, "Lapsit Storytime: "],
       [/\bIcan\b/g, "ICAN"],
       [/\b(sjpl\.org\/storytimes) (?=Giờ kể chuyện)/g, "$1. "],
+      [
+        "Vietnamese Storytime with ICAN welcomes children and their caregivers to participate in early literacy activities in both Vietnamese and English. " +
+          "This program is geared for children of all ages and their parents/caregivers!",
+        "Children of all ages and their parents or caregivers can take part in early literacy activities in Vietnamese and English at this storytime with ICAN.",
+      ],
+      [
+        "Chương trình này dành cho trẻ em ở mọi lứa tuổi và phụ huynh/người chăm sóc!",
+        "Chương trình này dành cho trẻ em ở mọi lứa tuổi và phụ huynh hoặc người chăm sóc.",
+      ],
       ["Caregivers are welcomed to join.", "Caregivers are welcome to join."],
       ["takes the forms of seminars, workshops and roundtable discussions.", "takes the form of seminars, workshops and roundtable discussions."],
       ["English in-person at the Biblioteca Latinoamericana!", "English in person at the Biblioteca Latinoamericana!"],
@@ -3831,6 +3870,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Search the library for Buddy the elf on the bookshelf, and find him for a chance to win a prize.",
+        "Find Buddy the elf at Hillview Branch Library and fill out a raffle ticket for a chance to win a prize.",
+      ],
+      [
         "Study in the Program Room's extra quiet space after school, with light refreshments provided.",
         "The Program Room has extra space for quiet study after school, with light refreshments.",
       ],
@@ -4632,6 +4675,10 @@ const EDITS = {
   "Santa Clara County Library": {
     title: [
       SCCLD_WHY_WE_SLEEP_TITLE_EDIT,
+      [
+        "Finders Keepers: a Tale of Archaeological Plunder and Obsession",
+        "Finders Keepers: A Tale of Archaeological Plunder and Obsession",
+      ],
       [/^Campbell Library Closes at 5pm for Christmas$/gi, "Campbell Library Closes at 5 p.m. on Christmas Eve"],
       [/^Los Altos Library Closes at 5pm for Christmas Eve$/gi, "Los Altos Library Closes at 5 p.m. on Christmas Eve"],
       [/^Winter Origami for School Age Kids$/g, "Winter Origami for School-Age Kids"],
