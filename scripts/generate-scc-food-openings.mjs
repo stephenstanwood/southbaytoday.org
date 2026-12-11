@@ -270,6 +270,11 @@ const BLURB_OVERRIDES = {
 
 // Source IDs to explicitly skip — non-public venues, existing restaurants with equipment-only permits, etc.
 const SOURCE_ID_SKIP = new Set([
+  // Matcha Town passed a routine county inspection at this same suite on
+  // November 3, before the December 9 tenant-improvement plan approval.
+  // https://eservices.sccgov.org/FacilityInspection/Home/ShowDetail/PR0350114
+  // https://data.sccgov.org/resource/skd7-7ix3.json?record_id=SR0885461
+  "SR0885461",
   // Griffis South Bay at 501 Murphy Ranch Road is an apartment community.
   // https://griffisresidential.com/property/south-bay/
   "SR0878709",
