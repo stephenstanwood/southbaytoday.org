@@ -184,6 +184,11 @@ const NAME_OVERRIDES = {
   "SR0884003": "Wing So Good", // https://wingsogood.com/
   "SR0882351": "Chef Zhao Kitchen", // https://chefzhaokitchen.com/
   "SR0883898": "L&L Hawaiian Barbecue", // https://www.hawaiianbarbecue.com/locations/campbell
+  "SR0886603": "OCTÉ", // https://www.octeonline.com/ gives the name and Hollenbeck Avenue address.
+  // The Town Crier's July 19, 2026 interview with the owner identifies the
+  // First Street branch under the restaurant's public name.
+  // https://muckrack.com/niaz-alasti/articles
+  "SR0877709": "LUNA Mexican Kitchen",
   // County permit says "Teriyaki City Cafe." The plaza directory names its tenant.
   // https://www.regencycenters.com/property/detail/90016/Snell-Branham-Plaza
   "SR0885067": "Teriyaki City Grill",
@@ -1082,7 +1087,8 @@ async function generateRecraftPrompts(items) {
 
   const prompt = `Generate a Recraft image prompt for each food spot below. Each prompt must:
 - Be a short bold flat-color illustration prompt (12-22 words)
-- Center on the food/cuisine type, not the building or signage
+- Use food only when the supplied name or blurb identifies it
+- Use a generic plate and utensils if only the cuisine is known or no food type is given
 - Include a vivid 2-color palette hint (vary between items so the grid feels colorful)
 - End with: "no text, no people, no logos, no faces"
 
@@ -1144,7 +1150,7 @@ async function generateFallbackImages(items) {
   console.log(`  Recraft fallbacks: ${cachedHits.length} cached, generating ${fresh.length} new…`);
   for (const item of fresh) {
     const baseCue = prompts[item.sourceId]
-      || `stylized food illustration for ${item.name}, bold flat-color graphic, vivid colors, no text, no people, no logos, no faces`;
+      || "stylized plate and utensils, bold flat-color graphic, vivid colors, no text, no people, no logos, no faces";
     const fullPrompt = `${baseCue}. Bold flat-color illustration, vibrant colors, decorative composition, square 1:1 ratio. Absolutely NO TEXT, no letters, no words, no logos, no people, no faces.`;
 
     let url = null;
