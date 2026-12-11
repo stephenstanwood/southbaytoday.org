@@ -257,6 +257,25 @@ test("STACK interview signup shows both organizer dates and requires a confirmed
   assert.equal(requiresAttendanceConfirmation(updated), false);
 });
 
+test("the SJSU Blockchain Tax Conference uses the organizer's year and paid signup", () => {
+  const listing = {
+    date: "2027-01-29",
+    time: "8:30 AM",
+    url: "https://events.sjsu.edu/event/blockchain-tax-conference-2027",
+    description: "The conference will take place on Friday January 29, 2026 at the Delta Hotel in Santa Clara.",
+    cost: null,
+  };
+  const event = applyVerifiedEventFacts(listing);
+  assert.match(event.description, /Friday, January 29, 2027/);
+  assert.equal(event.date, listing.date);
+  assert.equal(event.time, listing.time);
+  assert.equal(event.cost, "paid");
+  assert.equal(event.registration, "required");
+  assert.match(event.costNote, /\$250.*\$125.*rise by \$50 on January 15/);
+  assert.deepEqual(applyVerifiedEventFacts(event), event);
+  assert.equal(applyVerifiedEventFacts({ ...listing, registration: "closed" }).registration, "closed");
+});
+
 test("Max Amini's February 26 San Jose listing retains the box office age minimum", () => {
   const listings = [
     "https://www.sanjose.org/theaters/events/max-amini-live-san-jose",

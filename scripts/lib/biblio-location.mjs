@@ -27,15 +27,17 @@
 // is the one case where the host library is the only thing known.
 // ---------------------------------------------------------------------------
 
-/** BiblioCommons address objects arrive with stray padding on `street`
- *  (" Harriet Street "). Same component order the feed has always rendered —
- *  number, street, city — just without the doubled spaces. */
-export function formatBiblioAddress(addr) {
+/** Collapse feed padding and include the published region and ZIP when requested. */
+export function formatBiblioAddress(addr, { includeRegionAndZip = false } = {}) {
   if (!addr || typeof addr !== "object") return "";
-  return [addr.number, addr.street, addr.city]
-    .map((part) => String(part ?? "").replace(/\s+/g, " ").trim())
-    .filter(Boolean)
-    .join(" ");
+  const [number, street, city, state, zip] = [addr.number, addr.street, addr.city, addr.state, addr.zip]
+    .map((part) => String(part ?? "").replace(/\s+/g, " ").trim());
+  const streetAddress = [number, street].filter(Boolean).join(" ");
+  const regionAndZip = [state, zip].filter(Boolean).join(" ");
+  if (includeRegionAndZip && regionAndZip) {
+    return [streetAddress, city, regionAndZip].filter(Boolean).join(", ");
+  }
+  return [streetAddress, city].filter(Boolean).join(" ");
 }
 
 /** A branch's public name. BiblioCommons stores "Downtown", "Mitchell Park"

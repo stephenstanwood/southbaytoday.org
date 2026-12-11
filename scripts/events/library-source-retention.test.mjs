@@ -3,7 +3,7 @@ import test from "node:test";
 import { eventSourceDefinitions, fetchBiblioEvents, fetchScclEvents } from "../generate-events.mjs";
 import { buildSourceHealth, eventsForSourceResult, retainFailedOptionalSources, sourceProblems } from "../lib/event-source-health.mjs";
 
-test("SCCL keeps street addresses from the event page's branch metadata", async (t) => {
+test("SCCL keeps complete addresses from the event page's branch metadata", async (t) => {
   t.mock.timers.enable({ apis: ["Date"], now: new Date("2026-12-11T09:00:00Z") });
   const definition = {
     branchLocationId: "CA",
@@ -18,13 +18,16 @@ test("SCCL keeps street addresses from the event page's branch metadata", async 
         missing: { id: "missing", title: "Book discussion", definition: { ...definition, branchLocationId: "WO" } },
       },
       locations: {
-        CA: { name: "Campbell Library", address: { number: "77", street: "Harrison Ave.", city: "Campbell" } },
+        CA: {
+          name: "Campbell Library",
+          address: { number: "77", street: "Harrison Ave.", city: "Campbell", state: "CA", zip: "95008" },
+        },
       },
     } : {},
   }));
   const [physical, virtual, missing] = await fetchScclEvents();
   assert.equal(physical.venue, "Campbell Library");
-  assert.equal(physical.address, "77 Harrison Ave. Campbell");
+  assert.equal(physical.address, "77 Harrison Ave., Campbell, CA 95008");
   assert.equal(virtual.virtual, true);
   assert.equal(virtual.address, "");
   assert.equal(missing.venue, "Woodland Library");

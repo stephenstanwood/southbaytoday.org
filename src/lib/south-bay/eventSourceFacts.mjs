@@ -3794,6 +3794,20 @@ const CORRECTIONS = [
     }),
     appendAttendanceNote: "Book a 30-minute interview on January 27 or 28. Slots run from 9 AM to 6 PM both days. Bring a résumé and photo ID. Check the organizer’s signup page for the location.",
   },
+  // The Tax Institute's agenda and fees page confirm January 29, 2027.
+  // The campus calendar's description says 2026 and leaves admission blank.
+  // https://www.sjsu.edu/taxinstitute/conference-details/agenda.php
+  // https://www.sjsu.edu/taxinstitute/conference-details/registration.php
+  {
+    date: "2027-01-29",
+    url: "https://events.sjsu.edu/event/blockchain-tax-conference-2027",
+    facts: {
+      cost: "paid",
+      registration: REGISTRATION_REQUIRED,
+      costNote: "Before January 15, general registration is $250 and government registration is $125. Both fees rise by $50 on January 15.",
+    },
+    copyReplacements: [[/\bFriday,? January 29,? 2026\b/gi, "Friday, January 29, 2027"]],
+  },
   // Visit San Jose omits the ticketing page's minimum age for this performance.
   // https://www.ticketmaster.com/max-amini-live-in-san-jose-san-jose-california-02-26-2027/event/1C00658492ED9857
   {

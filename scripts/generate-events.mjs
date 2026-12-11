@@ -6888,7 +6888,7 @@ async function fetchScclEvents() {
           title,
           ...occurrence.fields,
           venue: branchVenue,
-          address: isVirtual ? "" : formatBiblioAddress(locations?.[locationCode]?.address),
+          address: isVirtual ? "" : formatBiblioAddress(locations?.[locationCode]?.address, { includeRegionAndZip: true }),
           city,
           ...(isVirtual ? { virtual: true } : {}),
           ...(registration !== REGISTRATION_NONE ? { registration } : {}),
