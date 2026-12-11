@@ -5183,6 +5183,37 @@ test("Wang Leehom's SAP Center listing keeps its tour subtitle and music categor
   assert.deepEqual(applyVerifiedEventFacts(differentDate), differentDate);
 });
 
+test("December Improv waitlists apply only to the verified performances", () => {
+  const show = {
+    date: "2026-12-19",
+    time: "9:30 PM",
+    venue: "San Jose Improv",
+    cost: "paid",
+    costNote: "From $42.50",
+    attendanceNote: "Ages 21+. Valid ID required. Two-item minimum purchase per person.",
+    url: "https://www.ticketweb.com/event/jason-cheny-san-jose-improv-tickets/14861623?pl=sanjoseimprov&REFID=sanjoseWP",
+  };
+  const saturday = {
+    ...show,
+    date: "2026-12-12",
+    time: "7:00 PM",
+    costNote: "From $49.22",
+    url: "https://www.ticketweb.com/event/zoltan-kaszas-worldwideish-tour-san-jose-improv-tickets/14884653",
+  };
+  for (const event of [show, saturday]) {
+    const reviewed = applyVerifiedEventFacts(event);
+    assert.equal(reviewed.registration, "full");
+    assert.equal(reviewed.costNote, null);
+    assert.equal(reviewed.cost, "paid");
+    assert.match(reviewed.attendanceNote, /Ages 21\+.*minimum.*sold out with a waitlist on December 10/);
+    assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+  }
+  const differentTime = { ...show, time: "8:00 PM" };
+  assert.equal(applyVerifiedEventFacts(differentTime), differentTime);
+  const availableLateShow = { ...saturday, time: "9:30 PM", url: saturday.url.replace("14884653", "14884633") };
+  assert.equal(applyVerifiedEventFacts(availableLateShow), availableLateShow);
+});
+
 test("only the exact Improv show times get the verified availability notes", () => {
   const ticketUrl = (id) => `https://www.ticketweb.com/event/gianmarco-soresi-san-jose-improv-tickets/${id}`;
   const show = { title: "Gianmarco Soresi", venue: "San Jose Improv", date: "2026-11-21",

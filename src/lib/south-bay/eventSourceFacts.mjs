@@ -6041,6 +6041,23 @@ const CORRECTIONS = [
       attendanceNote: "Sold out. The organizer offers a waitlist. Ages 21+. Two-item minimum purchase per person.",
     },
   })),
+  // The venue's dated buttons and offers agree these shows were sold out on December 10.
+  // https://improv.com/comic/jason%20cheny/
+  // https://improv.com/sanjose/event/zoltan%2Bkaszas:%2Bworldwide(ish)%2Btour/14884623/
+  ...[
+    ["2026-12-18", "7:30 PM", "jason-cheny", "14861593"],
+    ["2026-12-18", "9:45 PM", "jason-cheny", "14861603"],
+    ["2026-12-19", "3:30 PM", "jason-cheny", "14447754"],
+    ["2026-12-19", "7:00 PM", "jason-cheny", "14861613"],
+    ["2026-12-19", "9:30 PM", "jason-cheny", "14861623"],
+    ["2026-12-12", "7:00 PM", "zoltan-kaszas-worldwideish-tour", "14884653"],
+  ].map(([date, time, slug, ticketId]) => ({
+    date,
+    matches: event => event.time === time && event.venue === "San Jose Improv"
+      && event.url?.split(/[?#]/, 1)[0].replace(/\/$/, "") === `https://www.ticketweb.com/event/${slug}-san-jose-improv-tickets/${ticketId}`,
+    facts: { registration: REGISTRATION_FULL, costNote: null },
+    appendAttendanceNote: "San Jose Improv listed this show as sold out with a waitlist on December 10.",
+  })),
   // The venue's dated show links and structured offers agree these tickets
   // were sold out with a waitlist when checked November 19.
   // https://improv.com/comic/gianmarco%20soresi/
