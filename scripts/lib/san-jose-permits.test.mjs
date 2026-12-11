@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parseSanJosePermitCsv, fetchSanJosePermitRecords, SAN_JOSE_PERMITS_CSV_URL } from "./san-jose-permits.mjs";
-import { generatePermitPulse } from "../generate-permits.mjs";
+import { cleanDescription, generatePermitPulse } from "../generate-permits.mjs";
 import { generateRestaurantRadar } from "../generate-restaurant-radar.mjs";
 
 const headers = ["gx_location", "FOLDERNUMBER", "FOLDERDESC", "FOLDERNAME", "WORKDESCRIPTION", "SUBTYPEDESCRIPTION", "ISSUEDATE", "DWELLINGUNITS", "PERMITVALUATION", "APPLICANT"];
@@ -94,6 +94,14 @@ test("labels garage conversions by the city's ADU subtype without changing housi
       ["residential-new", "Accessory Dwelling Unit"],
     ]);
   } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test("ADU permit descriptions preserve the city's vendor name and abbreviations", () => {
+  assert.equal(
+    cleanDescription("EPR PREAPPROVED ADU SITE SPECIFIC (BEPM 100%) LIVELARGE HOME 795 SQ FT ADU HCD MANUFACTURED"),
+    "EPR Preapproved ADU Site Specific LiveLarge Home 795 Sq Ft ADU HCD Manufactured",
+  );
+  assert.equal(cleanDescription("HUD (BEPM100%) DETACHED ADU"), "HUD Detached ADU");
 });
 
 test("a failed or malformed download leaves each generator's existing artifact intact", async () => {

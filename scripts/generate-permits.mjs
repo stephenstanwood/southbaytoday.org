@@ -88,7 +88,7 @@ export function cleanDescription(raw, workType, subtype) {
     // SFD = single-family dwelling, MF = multi-family, DU = dwelling unit —
     // the same shape as ADU/SFR and just as unreadable title-cased ("Mf ADU
     // Unit 10", "Comm Hill 3.2 New Sfd").
-    .replace(/\b(Adu|Adus|Jadu|Ti|Sfr|Sfd|Mf|Du|Hvac|Pld|Ups|Bbq)\b/g, (m) => m.toUpperCase())
+    .replace(/\b(Adu|Adus|Jadu|Ti|Sfr|Sfd|Mf|Du|Hvac|Pld|Ups|Bbq|Epr|Hcd|Hud)\b/g, (m) => m.toUpperCase())
     .replace(/(?<=\p{L})(['’])S\b/gu, "$1s")
     // Restore the single-letter block/phase/building designation the small-word
     // rule above downcases. "Block A Family Affordable Apts" is a phase name,
@@ -98,6 +98,9 @@ export function cleanDescription(raw, workType, subtype) {
     // generic title-case turns the brand into "Kb Home".
     .replace(/\bKb Home\b/g, "KB Home")
     .replace(/\bLattice Semi-Conductor Corp\b/g, "Lattice Semiconductor Corp")
+    // San José's preapproved ADU list spells the vendor's name LiveLarge.
+    // https://www.sanjoseca.gov/business/development-services-permit-center/accessory-dwelling-units-adus/preapproved-adus
+    .replace(/\bLivelarge\b/g, "LiveLarge")
     .replace(/^(\w)/, (c) => c.toUpperCase());
 }
 
