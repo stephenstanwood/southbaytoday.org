@@ -573,6 +573,7 @@ const EDITS = {
         "aren't ready to meet Santa, plus resource tables. The library recommends the event for ages 0 to 5. " +
         "Families of all ages are welcome.",
       ],
+      ["Families of all ages are welcome.", "Family members of all ages are welcome."],
       [
         "To celebrate the Hanukkah season, please come out and join the Almaden Library for a special, festive " +
         "performance of \"The Hanukkah Miracle\" -- a fun puppet show that brings Hanukkah to life!",
@@ -1621,6 +1622,11 @@ const EDITS = {
       ["In this drop-in session visitors", "In this drop-in session, visitors"],
       ["and checkout some objects", "and check out some objects"],
       ["this program is intended as an explorative demo, we will", "this program is intended as an explorative demo; we will"],
+      [
+        "This program will be presented in English. " +
+          "Please note: this program is intended as an explorative demo; we will not be printing personal files or teaching how to make files.",
+        "This program will be presented in English. This demonstration excludes printing personal files and teaching participants how to create files.",
+      ],
       ["Demostración y exhibición de impresión 3D ¿Te interesa", "Demostración y exhibición de impresión 3D: ¿Te interesa"],
       ["Come try Swift Playground!", "Come try Swift Playgrounds!"],
       [/\bi OS\b/g, "iOS"],
@@ -5321,6 +5327,10 @@ const EDITS = {
       ["Do you have...... a stuffed animal with the stuffing leaking out?... a shirt with a missing button?... a hole you want to patch?... a stain you want to cover up?", "Do you have a stuffed animal with the stuffing leaking out, a shirt with a missing button, a hole you want to patch, or a stain you want to cover up?"],
       ["Komi Can't Communicate Available as a: Book and e Book (Libby)", "Komi Can't Communicate. Available as a book and e-book (Libby)."],
       ["bring your own items to mend, project to work on, or practice basic stitches with our fabric scraps!", "bring your own items to mend or a project to work on, or practice basic stitches with our fabric scraps!"],
+      [
+        "Children are welcome to accompany their caregiver and learn alongside them.",
+        "Children are welcome to attend and learn with their caregivers.",
+      ],
       ["Hercule Poirot's Christmas by Agatha Christie (1938) A family reunion", "Hercule Poirot's Christmas by Agatha Christie (1938). A family reunion"],
       ["CDs: (music and software) ", "CDs (music and software): "],
       ["Audio books, DVDs, VCDs and Blu Ray discs", "Audiobooks, DVDs, VCDs and Blu-ray discs"],
