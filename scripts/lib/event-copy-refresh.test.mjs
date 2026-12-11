@@ -2715,6 +2715,12 @@ test("Berryessa Pokémon copy distinguishes the cards provided from library memb
 test("reviewed calendar descriptions survive refresh", () => {
   const samples = [
     {
+      source: "Ticketmaster",
+      title: "Earlybirds Club",
+      description: "Ladies, leave your man at home! Earlybirds Club is a dance party designed for women and gender-expansive folks that starts at 6 PM and ends at 10 PM because we have shit to do in the morning!",
+      reviewed: "Ladies, leave your man at home! Earlybirds Club is a dance party designed for women and gender-expansive folks. It starts at 6 PM and ends at 10 PM because we have shit to do in the morning!",
+    },
+    {
       source: "San Jose Public Library",
       title: "One-on-One Computer Help with our Tech Mentor",
       description: "Stop by the West Valley Branch Library for one-on-one computer help with our experienced, friendly Tech Mentor! Our Tech Mentor volunteer can help you with basic computer issues like: Learning the basics of Microsoft Word and Excel; Setting up an email account; Using social networking services like Facebook; Submitting an online job application: Downloading an e-book from the library's web site; And much more! No appointment necessary. Patrons will be helped on a first-come, first-served basis. Appointment times may be limited depending on patron demand.",

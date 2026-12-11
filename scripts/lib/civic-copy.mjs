@@ -56,6 +56,8 @@ export function polishCivicModifiers(text, { cityId } = {}) {
         "Cupertino council agenda lists an ordinance on member pay")
       .replace("Keys School campus expansion with parking garage up for early review",
         "Board agenda listed early review of Keys School expansion and parking garage")
+      .replace(/^Council agenda listed Park Boulevard property purchases, (?:one at|including) (\$[\d.]+ million)(?: parcel)?$/,
+        "Council agenda listed Park Boulevard purchase agreements, one for $1")
       .replace("Proposal to create La Avenida Cultural District surfaces at Rules Committee",
         "Rules Committee agenda lists La Avenida Cultural District proposal")
       .replace("69-stall surface parking lot proposed on demolished site at 2740 Scott Boulevard",
@@ -72,6 +74,8 @@ export function polishCivicModifiers(text, { cityId } = {}) {
 export function polishCivicCopy(text, { cityId } = {}) {
   return typeof text === "string"
     ? polishCivicModifiers(text, { cityId }).replace(FULL_DATE_IN_PROSE, "$1,").replace(SQUARE_FOOT_MODIFIER, "$1-square-foot ")
+      .replace(/\b(a (?:new )?)Mayor and Vice Mayor\b/g, "$1mayor and vice mayor")
+      .replace("a new Vice Mayor", "a new vice mayor")
       .replace(/\s+No start time appears in the excerpt\.$/, "")
       .replace(/\s+The agenda text does not say what alternatives would be allowed\.$/, "")
       .replace("annexation of a new zone (Vineyard One, Zone 53) into the Landscaping and Lighting Assessment District LLA-1 for FY 27-28",
@@ -256,6 +260,11 @@ export function polishCivicCopy(text, { cityId } = {}) {
           "The agenda doesn't say whether the council approved either agreement.",
       )
       .replace(
+        /listed approval of purchase agreements for 3525 Park Boulevard at (\$[\d,]+) and for 3543 Park Boulevard\. The agenda text supplied does not show the price of the second parcel\./,
+        "listed two purchase agreements for approval. One covered 3525 Park Boulevard at $1. " +
+          "The other covered 3543 Park Boulevard. The available agenda text gives no price for the second parcel.",
+      )
+      .replace(
         /The November 30 City Council agenda listed approval of purchase agreements for two Park Boulevard properties\. 3525 Park Boulevard was priced at (\$[\d,]+), and 3543 Park Boulevard was also on the list\./,
         "Two Park Boulevard purchase agreements were up for approval on the November 30 City Council agenda. One covered 3525 Park Boulevard at $1. The other covered 3543 Park Boulevard.",
       )
@@ -304,6 +313,8 @@ export function polishAroundTownItem(item) {
       summary = "The December 3 Architectural Review Board agenda listed a preliminary review of the Keys School campus expansion at 3981 El Camino Real. " +
         "The proposal includes new buildings, a parking garage, and a merger with the lot at 3945 El Camino Real. " +
         "The staff report lists the school parcel as Service Commercial (CS) and the adjoining lot as split between CS and medium-density multifamily residential (RM-30).";
+    } else if (typeof summary === "string") {
+      summary = summary.replace("a lot merger with 3945 El Camino Real.", "a merger with the lot at 3945 El Camino Real.");
     }
   }
 
@@ -315,6 +326,8 @@ export function polishCivicTopic(text, options) {
   if (typeof copy === "string") {
     copy = copy.replace("and second reading of Ordinance 26-2356", "and the second reading of Ordinance 26-2356")
       .replace(/^Council is asked to /, "The Council is asked to ")
+      .replace(/^Vice Mayor: /, "Vice mayor: ")
+      .replace("serve as Vice Mayor,", "serve as vice mayor,")
       .replace(/^Proposed contract with Lignum Mellis of San Francisco, for no more than (\$[\d,]+) plus up to (\d+(?:\.\d+)?%) contingency, to complete the Building B Park Expansion Project\b/,
         "Proposed contract with Lignum Mellis of San Francisco to complete the Building B Park Expansion Project for up to $1, plus a contingency of up to $2")
       .replace(/^(Proposed \$[\d,]+ contract with ELECCO of Milpitas, plus )up to (\d+(?:\.\d+)?%) contingency,/,
@@ -351,6 +364,12 @@ export function polishCivicTopic(text, options) {
     ).replace(
       /(for a \$[\d,.]+ increase) to fund balance\b/,
       "$1 in the fund balance",
+    ).replace(
+      "Oath of office for the recently elected Councilmembers",
+      "Oath of office for the recently elected councilmembers",
+    ).replace(
+      "Councilmembers to elect a Mayor and a Vice Mayor, followed by the Mayor and Vice Mayor taking their oaths of office",
+      "Councilmembers to elect a mayor and vice mayor, followed by oaths of office for both",
     );
   }
   // The December 8 Mountain View agenda lists park fees under item 6.1

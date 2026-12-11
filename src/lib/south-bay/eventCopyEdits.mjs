@@ -7065,6 +7065,10 @@ const EDITS = {
     ],
     description: [
       [
+        "Earlybirds Club is a dance party designed for women and gender-expansive folks that starts at ",
+        "Earlybirds Club is a dance party designed for women and gender-expansive folks. It starts at ",
+      ],
+      [
         /^Korean rock band ONEWE are returning to the United States for their (\d{4}) ONEWE World Tour 'O! NEW E!\s*volution VI' IN USA!/gi,
         "Korean rock band ONEWE returns to the United States on its $1 'O! New E!volution VI' world tour.",
       ],

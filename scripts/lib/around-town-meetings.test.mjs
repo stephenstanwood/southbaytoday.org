@@ -49,6 +49,18 @@ test("the Keys School zoning correction survives a regenerated headline and summ
   }
   const withCorrectZoning = { ...refreshed, summary: expected };
   assert.deepEqual(polishAroundTownItem(withCorrectZoning), { ...withCorrectZoning, headline: old.headline });
+  const withStudySession = {
+    ...old,
+    summary: "The Architectural Review Board's December 3 agenda listed a preliminary review of the Keys School campus expansion at 3981 El Camino Real. " +
+      "The proposal includes new buildings, a parking garage, and a lot merger with 3945 El Camino Real. " +
+      "The same agenda listed a study session on objective design standards for the South of Forest Area (SOFA) plan.",
+  };
+  assert.deepEqual(polishAroundTownItem(withStudySession), {
+    ...withStudySession,
+    summary: "The Architectural Review Board's December 3 agenda listed a preliminary review of the Keys School campus expansion at 3981 El Camino Real. " +
+      "The proposal includes new buildings, a parking garage, and a merger with the lot at 3945 El Camino Real. " +
+      "The same agenda listed a study session on objective design standards for the South of Forest Area (SOFA) plan.",
+  });
 });
 
 test("a refreshed Park Boulevard brief keeps the proposed price and approval wording", () => {
@@ -62,12 +74,28 @@ test("a refreshed Park Boulevard brief keeps the proposed price and approval wor
   };
   const expected = {
     ...draft,
+    headline: "Council agenda listed Park Boulevard purchase agreements, one for $2.2 million",
     summary: "The November 30 City Council agenda listed two purchase agreements for approval. " +
       "One covered 3525 Park Boulevard at $2,200,000. The other covered 3543 Park Boulevard. " +
       "The agenda doesn't say whether the council approved either agreement.",
   };
   assert.deepEqual(polishAroundTownItem(draft), expected);
   assert.deepEqual(polishAroundTownItem(expected), expected);
+
+  const updatedDraft = {
+    ...draft,
+    headline: "Council agenda listed Park Boulevard property purchases, one at $2.2 million",
+    summary: "The November 30 City Council agenda listed approval of purchase agreements for 3525 Park Boulevard at $2,200,000 and for 3543 Park Boulevard. " +
+      "The agenda text supplied does not show the price of the second parcel.",
+  };
+  const updatedExpected = {
+    ...expected,
+    summary: "The November 30 City Council agenda listed two purchase agreements for approval. " +
+      "One covered 3525 Park Boulevard at $2,200,000. The other covered 3543 Park Boulevard. " +
+      "The available agenda text gives no price for the second parcel.",
+  };
+  assert.deepEqual(polishAroundTownItem(updatedDraft), updatedExpected);
+  assert.deepEqual(polishAroundTownItem(updatedExpected), updatedExpected);
 });
 
 test("Los Gatos reorganization cites the amended Town Council agenda", () => {

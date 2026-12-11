@@ -753,6 +753,43 @@ test("civic copy keeps agenda items distinct from meetings and outcomes", () => 
   assert.equal(polishCivicCopy(after), after);
 });
 
+test("council digests keep generic titles lowercase", () => {
+  assert.equal(
+    polishCivicCopy("The agenda includes the selection of a new Mayor and Vice Mayor."),
+    "The agenda includes the selection of a new mayor and vice mayor.",
+  );
+  assert.equal(
+    polishCivicCopy("The agenda includes choosing a new Vice Mayor."),
+    "The agenda includes choosing a new vice mayor.",
+  );
+  const topics = [
+    [
+      "los-altos",
+      "The agenda lists nominations and election of a Mayor and Vice Mayor for 2026/2027.",
+      "The agenda lists nominations and election of a mayor and vice mayor for 2026/2027.",
+    ],
+    [
+      "milpitas",
+      "Vice Mayor: Mayor Montano is to recommend one councilmember to serve as Vice Mayor, and the Council is asked to move to approve that choice.",
+      "Vice mayor: Mayor Montano is to recommend one councilmember to serve as vice mayor, and the Council is asked to move to approve that choice.",
+    ],
+    [
+      "cupertino",
+      "Oath of office for the recently elected Councilmembers",
+      "Oath of office for the recently elected councilmembers",
+    ],
+    [
+      "cupertino",
+      "Councilmembers to elect a Mayor and a Vice Mayor, followed by the Mayor and Vice Mayor taking their oaths of office",
+      "Councilmembers to elect a mayor and vice mayor, followed by oaths of office for both",
+    ],
+  ];
+  for (const [cityId, before, after] of topics) {
+    assert.equal(polishCivicTopic(before, { cityId }), after);
+    assert.equal(polishCivicTopic(after, { cityId }), after);
+  }
+});
+
 test("refreshed Campbell digest keeps the reviewed transcript and fence wording", () => {
   const summary = "The source for the November 2, 2026, Campbell City Council meeting is a video transcript, so this describes what the transcript shows was before the Council. The agenda centered on a 290-home housing development.";
   const topic = "The proposal would increase fence/wall height to 8 ft along Highway 17. Staff described it as a 'builder's remedy' project.";
