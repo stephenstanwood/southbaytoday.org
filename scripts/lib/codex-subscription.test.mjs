@@ -3,11 +3,17 @@ import assert from "node:assert/strict";
 import { mkdtempSync, writeFileSync, realpathSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { delimiter, dirname, join } from "node:path";
-import { createCodexPlanEditorial, latestStableSol, subscriptionEnvironment, SELECTION_TIMEOUT_MS, SELECTION_ATTEMPTS } from "./codex-subscription.mjs";
+import { createCodexPlanEditorial, planEditorialModel, subscriptionEnvironment, SELECTION_TIMEOUT_MS, SELECTION_ATTEMPTS } from "./codex-subscription.mjs";
 
 const model = slug => ({ slug, supported_reasoning_levels: [{ effort: "max" }] });
-test("live stable Sol discovery excludes preview and sorts versions numerically", () => {
-  assert.equal(latestStableSol({ models: [model("gpt-6-sol"), model("gpt-6.1-sol"), model("gpt-6.2-sol-preview")] }), "gpt-6.1-sol");
+test("day plans require the exact listed GPT-6.3 Astra with Max", () => {
+  const astra = model("gpt-6.3-astra");
+  const alternatives = [model("gpt-6.2-sol"), model("gpt-6.4-astra"), model("gpt-6.3-astra-preview")];
+  assert.equal(planEditorialModel({ models: [...alternatives, astra] }), astra.slug);
+  for (const entry of [{ ...astra, hidden: true }, { ...astra, visibility: "hide" },
+    { ...astra, supported_reasoning_levels: [{ effort: "ultra" }] }]) {
+    assert.throws(() => planEditorialModel({ models: [...alternatives, entry] }), /Astra with Max/);
+  }
 });
 test("subscription process cannot inherit API credentials or endpoint overrides", () => {
   assert.deepEqual(subscriptionEnvironment({ HOME: "/home/test", PATH: "/bin", CODEX_API_KEY: "bad", OPENAI_API_KEY: "bad",
@@ -23,14 +29,14 @@ test("a Node-shebang Codex launcher works when the scheduler PATH has no node", 
   const cli = join(root, "codex");
   writeFileSync(cli, `#!/usr/bin/env node
 if (process.argv[2] === "login") console.log("Logged in using ChatGPT");
-else if (process.argv[2] === "debug") console.log(JSON.stringify({ models: [${JSON.stringify(model("gpt-6.1-sol"))}] }));
+else if (process.argv[2] === "debug") console.log(JSON.stringify({ models: [${JSON.stringify(model("gpt-6.3-astra"))}] }));
 else process.exit(1);
 `, { mode: 0o700 });
   // Exercise a real subprocess, not a spawn mock. This directory deliberately
   // contains no node executable, just like launchd's system-only PATH on Mini.
   const editorial = createCodexPlanEditorial({ cli, env: { HOME: root, PATH: root } });
   assert.equal(editorial.provider, "codex-subscription");
-  assert.equal(editorial.model, "gpt-6.1-sol");
+  assert.equal(editorial.model, "gpt-6.3-astra");
 });
 test("structured subscription execution pins auth/provider and reuses a completed result", async t => {
   const root = mkdtempSync(join(tmpdir(), "sbt-codex-")); t.after(() => rmSync(root, { recursive: true, force: true }));
@@ -41,7 +47,7 @@ test("structured subscription execution pins auth/provider and reuses a complete
       assert.equal(opts.env.CODEX_API_KEY, undefined);
       assert.equal(opts.env.CODEX_HOME, root);
       if (args[0] === "login") return { status: 0, stdout: "", stderr: "Logged in using ChatGPT" };
-      if (args[0] === "debug") return { status: 0, stdout: JSON.stringify({ models: [model("gpt-6.1-sol")] }) };
+      if (args[0] === "debug") return { status: 0, stdout: JSON.stringify({ models: [model("gpt-6.3-astra")] }) };
       generations++;
       if (process.platform === "darwin") {
         assert.equal(program, "/usr/bin/sandbox-exec");
@@ -70,7 +76,7 @@ function selectorFixture(t, execute) {
   return createCodexPlanEditorial({ cacheRoot: root, env: { HOME: root },
     run: (_cli, args, options) => {
       if (args[0] === "login") return { status: 0, stdout: "Logged in using ChatGPT" };
-      if (args[0] === "debug") return { status: 0, stdout: JSON.stringify({ models: [model("gpt-6.1-sol")] }) };
+      if (args[0] === "debug") return { status: 0, stdout: JSON.stringify({ models: [model("gpt-6.3-astra")] }) };
       return execute(args, options);
     } });
 }
