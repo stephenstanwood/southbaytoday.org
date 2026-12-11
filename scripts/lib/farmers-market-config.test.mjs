@@ -161,6 +161,23 @@ async function collectMarket(today, { market = santanaRow, status = 200, html = 
   return { events, requests, alerts };
 }
 
+test("both calendars use the Sunnyvale market operator's Washington Avenue intersection", async () => {
+  const market = FARMERS_MARKETS.find(({ title }) => title === "Sunnyvale Farmers Market");
+  assert.ok(market);
+  const { events, alerts } = await collectMarket("2026-12-12", {
+    market,
+    html: "Sunnyvale Farmers Market, Saturdays 9AM - 1PM. Location: Murphy Avenue at Washington.",
+  });
+  assert.deepEqual(alerts, []);
+  const projected = events.find(({ date }) => date === "2026-12-12");
+  const saturday = farmersMarketsForWeek("2026-12-12").find(({ date }) => date === "2026-12-12");
+  const foodListing = saturday.markets.find(({ id }) => id === "sunnyvale-murphy-market");
+  for (const { venue, address } of [projected, foodListing]) {
+    assert.equal(venue, "Murphy Avenue at West Washington Avenue");
+    assert.equal(address, "W Washington Ave & S Murphy Ave, Sunnyvale");
+  }
+});
+
 test("both calendars skip Saratoga's December 26 closure and retain the neighboring Saturdays", async () => {
   const market = FARMERS_MARKETS.find(({ title }) => title === "Saratoga Farmers Market");
   assert.ok(market);

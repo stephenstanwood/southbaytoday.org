@@ -136,6 +136,7 @@ import {
   marketOccurrenceEvidence,
   MOUNTAIN_VIEW_MARKET_RELOCATIONS,
   SARATOGA_MARKET_EXCLUDED_DATES,
+  SUNNYVALE_FARMERS_MARKET_LOCATION,
   verifyMarketScheduleSource,
 } from "../src/lib/south-bay/marketOccurrence.mjs";
 import { findMontalvoPerformanceUrl, parseMontalvoOccurrencePage } from "../src/lib/south-bay/montalvoOccurrence.mjs";
@@ -8744,7 +8745,7 @@ const FARMERS_MARKETS = [
   },
   {
     title: "Sunnyvale Farmers Market", day: 6, time: "9:00 AM", endTime: "1:00 PM",
-    venue: "Murphy Avenue", address: "Murphy Ave, Sunnyvale", city: "sunnyvale",
+    ...SUNNYVALE_FARMERS_MARKET_LOCATION, city: "sunnyvale",
     url: "https://uvfm.org/sunnyvale-saturday", season: [1, 12],
     excludedDates: ["2026-06-06", "2026-07-04"],
     evidencePatterns: [/Sunnyvale Farmers[’']? Market/i, /Saturdays/i, /9(?::00)?\s*(?:am|a\.m\.)\s*(?:to|[-–])\s*1(?::00)?\s*(?:pm|p\.m\.)/i],

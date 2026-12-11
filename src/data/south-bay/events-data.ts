@@ -9,6 +9,7 @@ import type { City } from "../../lib/south-bay/types";
 import {
   MOUNTAIN_VIEW_MARKET_RELOCATIONS,
   SARATOGA_MARKET_EXCLUDED_DATES,
+  SUNNYVALE_FARMERS_MARKET_LOCATION,
 } from "../../lib/south-bay/marketOccurrence.mjs";
 
 export type EventCategory =
@@ -123,8 +124,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     id: "sunnyvale-murphy-market",
     title: "Sunnyvale Farmers Market",
     city: "sunnyvale",
-    venue: "Murphy Ave",
-    address: "Murphy Ave, Sunnyvale",
+    ...SUNNYVALE_FARMERS_MARKET_LOCATION,
     category: "market",
     recurrence: "weekly",
     days: ["saturday"],
@@ -132,7 +132,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     cost: "free",
     kidFriendly: true,
     description:
-      "Weekly market on charming Murphy Ave in downtown Sunnyvale. Local produce, artisan foods, and fresh flowers.",
+      "Weekly market in downtown Sunnyvale with local produce, artisan foods, and fresh flowers.",
     url: "https://uvfm.org/sunnyvale-saturday",
     emoji: "🥦",
   },

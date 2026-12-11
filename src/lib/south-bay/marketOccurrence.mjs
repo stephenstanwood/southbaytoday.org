@@ -1,5 +1,12 @@
 const DEFAULT_TIMEOUT_MS = 12_000;
 
+// The operator lists Murphy Avenue at Washington.
+// https://uvfm.org/sunnyvale-saturday
+export const SUNNYVALE_FARMERS_MARKET_LOCATION = {
+  venue: "Murphy Avenue at West Washington Avenue",
+  address: "W Washington Ave & S Murphy Ave, Sunnyvale",
+};
+
 // https://www.cafarmersmkts.com/mountain-view-farmers-market
 const HOPE_STREET_LOTS = { venue: "Hope St. Lots (Lots 4 & 8)", address: "Hope St, Mountain View" };
 export const MOUNTAIN_VIEW_MARKET_RELOCATIONS = {
