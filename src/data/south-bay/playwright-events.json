@@ -1,15 +1,15 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-11T15:48:11.586Z",
+    "generatedAt": "2026-12-11T16:03:57.121Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
-    "eventCount": 188,
+    "eventCount": 189,
     "sourceCount": 17,
     "sources": [
       "San Jose Jazz (3)",
       "Linden Tree Books (1)",
       "History San Jose (3)",
-      "Montalvo Arts Center (4)",
+      "Montalvo Arts Center (5)",
       "City Lights Theater (5)",
       "ICA San José (3)",
       "Children's Discovery Museum (9)",
@@ -107,8 +107,8 @@
         "id": "montalvo-arts-center",
         "label": "Montalvo Arts Center",
         "status": "ok",
-        "count": 4,
-        "liveCount": 4,
+        "count": 6,
+        "liveCount": 6,
         "error": null,
         "sources": [
           "Montalvo Arts Center"
@@ -506,6 +506,23 @@
       "cost": "paid",
       "description": "",
       "url": "https://montalvoarts.org/experience/carriage-house-concerts/legends/",
+      "source": "Montalvo Arts Center",
+      "kidFriendly": false
+    },
+    {
+      "id": "b069d96b605d",
+      "title": "Kings Return",
+      "date": "2027-01-29",
+      "displayDate": "Fri, Jan 29",
+      "time": null,
+      "endTime": null,
+      "venue": "Montalvo Arts Center",
+      "address": "15400 Montalvo Rd, Saratoga, CA 95071",
+      "city": "saratoga",
+      "category": "arts",
+      "cost": "paid",
+      "description": "",
+      "url": "https://montalvoarts.org/experience/carriage-house-concerts/kings-return/",
       "source": "Montalvo Arts Center",
       "kidFriendly": false
     },
@@ -1085,7 +1102,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-11T15:47:01.916Z"
+        "checkedAt": "2026-12-11T16:02:50.873Z"
       }
     },
     {
@@ -1108,7 +1125,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-11T15:47:01.921Z"
+        "checkedAt": "2026-12-11T16:02:50.875Z"
       }
     },
     {
@@ -1131,7 +1148,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-13",
-        "checkedAt": "2026-12-11T15:47:01.922Z"
+        "checkedAt": "2026-12-11T16:02:50.876Z"
       }
     },
     {
@@ -1154,7 +1171,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-14",
-        "checkedAt": "2026-12-11T15:47:01.923Z"
+        "checkedAt": "2026-12-11T16:02:50.876Z"
       }
     },
     {
@@ -1177,7 +1194,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-15",
-        "checkedAt": "2026-12-11T15:47:01.924Z"
+        "checkedAt": "2026-12-11T16:02:50.876Z"
       }
     },
     {
@@ -1200,7 +1217,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-15",
-        "checkedAt": "2026-12-11T15:47:01.924Z"
+        "checkedAt": "2026-12-11T16:02:50.877Z"
       }
     },
     {
@@ -1837,7 +1854,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1854,7 +1871,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-6",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1871,7 +1888,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-2",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1888,7 +1905,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-7",
       "source": "Opera San José",
       "kidFriendly": false
@@ -2951,7 +2968,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-27",
         "date": "2026-12-11",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-11T15:47:29.540Z"
+        "checkedAt": "2026-12-11T16:03:13.929Z"
       }
     },
     {
@@ -2975,7 +2992,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-28",
         "date": "2026-12-14",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-11T15:47:29.543Z"
+        "checkedAt": "2026-12-11T16:03:13.930Z"
       }
     },
     {
@@ -2999,7 +3016,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/wang-leehom",
         "date": "2026-12-19",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-11T15:47:29.543Z"
+        "checkedAt": "2026-12-11T16:03:13.931Z"
       }
     },
     {
@@ -3023,7 +3040,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-29",
         "date": "2026-12-26",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-11T15:47:29.543Z"
+        "checkedAt": "2026-12-11T16:03:13.931Z"
       }
     },
     {
@@ -3047,7 +3064,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
         "date": "2026-12-27",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-11T15:47:29.543Z"
+        "checkedAt": "2026-12-11T16:03:13.931Z"
       }
     },
     {
@@ -3071,7 +3088,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-11T15:47:29.543Z"
+        "checkedAt": "2026-12-11T16:03:13.931Z"
       }
     },
     {
@@ -3095,7 +3112,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-11T15:47:29.543Z"
+        "checkedAt": "2026-12-11T16:03:13.931Z"
       }
     },
     {
@@ -3119,7 +3136,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-11T15:47:29.543Z"
+        "checkedAt": "2026-12-11T16:03:13.931Z"
       }
     },
     {
@@ -3143,7 +3160,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-32",
         "date": "2027-01-04",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-11T15:47:29.543Z"
+        "checkedAt": "2026-12-11T16:03:13.931Z"
       }
     },
     {
@@ -3167,7 +3184,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-33",
         "date": "2027-01-06",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-11T15:47:29.543Z"
+        "checkedAt": "2026-12-11T16:03:13.931Z"
       }
     },
     {
@@ -3191,7 +3208,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-34",
         "date": "2027-01-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-11T15:47:29.543Z"
+        "checkedAt": "2026-12-11T16:03:13.931Z"
       }
     },
     {
@@ -3215,7 +3232,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-35",
         "date": "2027-01-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-11T15:47:29.544Z"
+        "checkedAt": "2026-12-11T16:03:13.931Z"
       }
     },
     {
