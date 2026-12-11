@@ -1,0 +1,71 @@
+{
+  "baseRevision": "2515b98f143dbf45f5accb24b7c99fa771ad08f4",
+  "priorPhraseEdits": [
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "before": "Teens are welcome to drop in and watch the game. The game is currently full,",
+      "after": "Teens are welcome to drop in and watch. The game is currently full,"
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "before": "You are welcome to practice before and after by checking out their special playlist for this class.",
+      "after": "Use the class playlist to practice before or after the session."
+    }
+  ],
+  "cases": [
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sccl-693b4639ddf5632800207373",
+          "title": "Teen Dungeons and Dragons Social Club",
+          "venue": "Los Altos Library",
+          "url": "https://sccl.bibliocommons.com/events/693b4639ddf5632800207373",
+          "date": "2026-12-17",
+          "time": "4:30 PM",
+          "endTime": "6:30 PM"
+        },
+        {
+          "id": "sccl-6b00cd8332ce6d08d54c6ffa",
+          "title": "Teen Dungeons and Dragons Social Club",
+          "venue": "Los Altos Library",
+          "url": "https://sccl.bibliocommons.com/events/6b00cd8332ce6d08d54c6ffa",
+          "date": "2027-01-07",
+          "time": "4:30 PM",
+          "endTime": "6:30 PM"
+        }
+      ],
+      "refreshed": "The club plays a long-running game of Dungeons and Dragons (5th edition), with occasional shorter one-shots. Teens are welcome to drop in and watch the game. The game is currently full, but spots for new players occasionally open up. Please check in at the adult reference desk upon arrival. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "The club plays a long-running game of Dungeons and Dragons (5th edition), with occasional shorter one-shots. Teens are welcome to drop in and watch. The game is currently full, but spots for new players occasionally open up. Please check in at the adult reference desk upon arrival. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org."
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "paloalto-6ac93f2febad220045444264",
+          "title": "Line Dancing with Sandy and Kent",
+          "venue": "Mitchell Park (Mitchell Park Bowl)",
+          "url": "https://paloalto.bibliocommons.com/events/6ac93f2febad220045444264",
+          "date": "2027-02-04",
+          "time": "3:30 PM",
+          "endTime": "4:30 PM"
+        },
+        {
+          "id": "paloalto-6ac93f2febad220045444265",
+          "title": "Line Dancing with Sandy and Kent",
+          "venue": "Mitchell Park (Mitchell Park Bowl)",
+          "url": "https://paloalto.bibliocommons.com/events/6ac93f2febad220045444265",
+          "date": "2027-03-04",
+          "time": "3:30 PM",
+          "endTime": "4:30 PM"
+        }
+      ],
+      "refreshed": "Join Sandy and Kent for a family-friendly line dancing class! Exercise your brain and body and enhance your balance while dancing to a variety of international music. Beginners are welcome, and you don't need a partner. You are welcome to practice before and after by checking out their special playlist for this class. This class will take place in the Mitchell Park Bowl. (In the event of rain, the class will move to the Midtown Room inside the Mitchell Park Library.) Sandy and Kent have taught line dancing throughout the Bay Area for ten years. Learn more about them on their YouTube channel. Registration is not required. If you register, you'll get a reminder email with a link to the class playlist for practice.",
+      "reviewed": "Join Sandy and Kent for a family-friendly line dancing class! Exercise your brain and body and enhance your balance while dancing to a variety of international music. Beginners are welcome, and you don't need a partner. Use the class playlist to practice before or after the session. This class will take place in the Mitchell Park Bowl. (In the event of rain, the class will move to the Midtown Room inside the Mitchell Park Library.) Sandy and Kent have taught line dancing throughout the Bay Area for ten years. Learn more about them on their YouTube channel. Registration is not required. If you register, you'll get a reminder email with a link to the class playlist for practice."
+    }
+  ]
+}

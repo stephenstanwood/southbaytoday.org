@@ -5412,6 +5412,10 @@ const EDITS = {
         "A long-running game of Dungeons and Dragons, 5th edition and sometimes shorter one-shots. Teen drop-ins to watch the game are welcome.",
         "The club plays a long-running game of Dungeons and Dragons (5th edition), with occasional shorter one-shots. Teens are welcome to drop in and watch the game.",
       ],
+      [
+        "Teens are welcome to drop in and watch the game. The game is currently full,",
+        "Teens are welcome to drop in and watch. The game is currently full,",
+      ],
       // Retain the provider and class logistics from the listing.
       [
         /\bArts Foundation\. Relieve Stress and anxiety; Increase energy and vitality; Improve physical health\. Friday afternoons, 1-3 PM In the Auditorium(?:\.|(?= |$))/g,
@@ -5974,6 +5978,10 @@ const EDITS = {
         "Register once for the full $1-week series and double-check your email address.",
       ],
       ["No partner needed and beginners welcome!", "Beginners are welcome, and you don't need a partner."],
+      [
+        "You are welcome to practice before and after by checking out their special playlist for this class.",
+        "Use the class playlist to practice before or after the session.",
+      ],
       [
         "If you register, you will get an email reminder for the program including a link to the class playlist to practice.",
         "If you register, you'll get a reminder email with a link to the class playlist for practice.",
