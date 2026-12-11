@@ -3165,6 +3165,10 @@ const EDITS = {
         "Free Reading Help for Students in Grades 1–3. Recommended for students in 2nd and 3rd grade.",
         "Free reading help is available for students in grades 1–3. The program is recommended for students in grades 2 and 3.",
       ],
+      [
+        "Give your child extra support to become a stronger, more confident reader! Reading Partners provides free one-on-one reading tutoring with trained volunteer tutors.",
+        "Trained Reading Partners volunteers tutor children one-on-one to build reading skills and confidence.",
+      ],
       ["Hỗ trợ đọc MIỄN PHÍ cho học sinh lớp", "Hỗ trợ đọc miễn phí cho học sinh lớp"],
       ["Đăng ký trực tuyến — Hoàn toàn MIỄN PHÍ!", "Đăng ký trực tuyến — hoàn toàn miễn phí!"],
       [
