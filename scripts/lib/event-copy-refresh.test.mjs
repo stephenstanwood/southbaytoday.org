@@ -483,6 +483,8 @@ const libraryAdmissionAndActivities = JSON.parse(readFileSync(new URL("./fixture
 audits.push(libraryAdmissionAndActivities);
 const libraryRangesAndTourDates = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-12-library-ranges-and-tour-dates.json", import.meta.url)));
 audits.push(libraryRangesAndTourDates);
+const techHelpAndReading = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-12-tech-help-and-reading.json", import.meta.url)));
+audits.push(techHelpAndReading);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -1041,9 +1043,16 @@ test("ticket and concert copy follows the current capacity, second session and p
   }
 });
 
+// Replay the attendance note with the latest reviewed companion description.
+function attendanceEvent(row) {
+  const event = { ...row.events[0], source: row.source };
+  if (event.description) event.description = latestReviewedField("description", event.description, row.source);
+  return event;
+}
+
 test("verified attendance notes appear once after fresh and retained listings pass through copy editing", () => {
   for (const row of trailsAndRegistration.cases.filter(row => row.field === "attendanceNote")) {
-    const original = { ...row.events[0], source: row.source };
+    const original = attendanceEvent(row);
     const verified = applyVerifiedEventFacts(original);
     assert.equal(verified.attendanceNote, row.reviewed);
     assert.deepEqual(applyVerifiedEventFacts(verified), verified);
@@ -1059,10 +1068,7 @@ test("retained registration copy keeps other notices and changed prices, times a
   ]) {
     const row = trailsAndRegistration.cases.find(r => r.field === "attendanceNote" && r.reviewed.includes(before));
     const update = " Check the calendar for updates.";
-    const retained = {
-      ...row.events[0], source: row.source,
-      attendanceNote: row.refreshed + update,
-    };
+    const retained = { ...attendanceEvent(row), attendanceNote: row.refreshed + update };
     const rechecked = applyVerifiedEventFacts(retained);
     assert.equal(rechecked.attendanceNote, retained.attendanceNote + " " + row.reviewed);
     assert.equal(polishReviewedEventCopy(rechecked).attendanceNote, row.reviewed + update);
@@ -1313,7 +1319,7 @@ test("reviewed event descriptions preserve registration and walk-in signals", ()
   for (const row of [
     ...libraryProgramsAndBookFair.cases, ...cupertinoAndClasses.cases,
     ...stageBooksAndMass.cases, ...libraryWorkshopsAndSocial.cases,
-    ...libraryAdmissionAndActivities.cases, ...libraryRangesAndTourDates.cases,
+    ...libraryAdmissionAndActivities.cases, ...libraryRangesAndTourDates.cases, ...techHelpAndReading.cases,
   ].filter(r => r.field === "description")) {
     for (const occurrence of row.events) {
       const event = { ...occurrence, source: row.source, description: row.refreshed };
@@ -1528,6 +1534,33 @@ test("calendar edits follow revised dates, times, grades and ages without changi
   assert.equal(revised.registration, "required");
 });
 
+test("library copy keeps revised grades, game hours, room deadlines and course lengths", () => {
+  for (const [title, revise] of [
+    ["Reading to Children", text => text.replace(/K(?: to |–)3/, "K–4")],
+    ["Board Game Night for Adults", text => text.replace("6 to 8 p.m.", "5:30 to 7 p.m.")],
+    ["Board Game Sunday!", text => text.replace("2:00 PM to 3:30 PM", "1:15 PM to 3:00 PM")
+      .replace("closes at 3:30 PM", "closes at 3:15 PM")],
+    ["Learn English: Beyond the Basics", text => text.replace("8-week", "10-week")],
+  ]) {
+    const row = techHelpAndReading.cases.find(candidate => candidate.events[0].title === title);
+    const suffix = " Check in at the desk 10 minutes early.";
+    const event = { ...row.events[0], source: row.source, [row.field]: revise(row.refreshed) + suffix };
+    assert.notEqual(event[row.field], row.refreshed + suffix);
+    const expected = { ...event, [row.field]: revise(latestReviewedCopy(row)) + suffix };
+    assert.deepEqual(polishReviewedEventCopy(event), expected);
+    assert.deepEqual(polishReviewedEventCopy(expected), expected);
+  }
+});
+
+test("the line dancing introduction preserves the instructor's current experience guidance", () => {
+  const row = techHelpAndReading.cases.find(c => c.field === "description" && c.events[0].title.startsWith("Line Dancing"));
+  const note = " Some line dancing experience is preferred but not required.";
+  const event = { ...row.events[0], source: row.source, description: row.refreshed.replace(note, "") };
+  assert.equal(polishReviewedEventCopy(event).description, latestReviewedCopy(row).replace(note, ""));
+  const changed = { ...event, description: row.refreshed.replace(note, " Prior experience is required.") };
+  assert.deepEqual(polishReviewedEventCopy(changed), changed);
+});
+
 test("West Valley workshop copy keeps eligibility and advance signup rules after registration ends", () => {
   for (const [title, audience, requirement] of [
     ["The Science of Viruses for Kids", /children ages 9–13/i, "Pre-registration is required."],
@@ -1583,7 +1616,7 @@ test("December 11 and 12 copy survives a second normalization pass and stays wit
     ...clubsAndClasses.cases, ...readingAndTechHelp.cases, ...readingAndWorkshops.cases,
     ...libraryProgramsAndBookFair.cases, ...bookClubAndHolidayEvents.cases, ...storytimeAndSignups.cases,
     ...cupertinoAndClasses.cases, ...stageBooksAndMass.cases, ...libraryWorkshopsAndSocial.cases,
-    ...libraryAdmissionAndActivities.cases, ...libraryRangesAndTourDates.cases,
+    ...libraryAdmissionAndActivities.cases, ...libraryRangesAndTourDates.cases, ...techHelpAndReading.cases,
   ]) {
     const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(other), other);
@@ -3535,8 +3568,11 @@ test("reviewed library and market blurbs leave new wording and other publishers 
     if (event.description) {
       const updated = {
         ...event,
-        description: event.description.replace("children may drop in to hear a story any time during the program.", "children must register in advance."),
+        description: event.description
+          .replace("Pre-registration is not required, and children may drop in to hear a story any time during the program.", "Children must register in advance.")
+          .replace("Pre-registration is not required. Children can drop in for a story at any time during the program.", "Children must register in advance."),
       };
+      assert.notEqual(updated.description, event.description);
       assert.deepEqual(polishReviewedEventCopy(updated), updated);
     }
   }
@@ -3617,7 +3653,7 @@ test("reviewed calendar descriptions survive refresh", () => {
       title: "One-on-One Computer Help with our Tech Mentor",
       reviewedTitle: "One-on-One Computer Help with Our Tech Mentor",
       description: "Stop by the West Valley Branch Library for one-on-one computer help with our experienced, friendly Tech Mentor! Our Tech Mentor volunteer can help you with basic computer issues like: Learning the basics of Microsoft Word and Excel; Setting up an email account; Using social networking services like Facebook; Submitting an online job application: Downloading an e-book from the library's web site; And much more! No appointment necessary. Patrons will be helped on a first-come, first-served basis. Appointment times may be limited depending on patron demand.",
-      reviewed: "Stop by the West Valley Branch Library for one-on-one computer help with our experienced, friendly Tech Mentor! Our Tech Mentor volunteer can help you learn the basics of Microsoft Word and Excel, set up an email account, and use social networks like Facebook. You can also get help submitting an online job application or downloading an e-book from the library's website, among other tasks. No appointment is needed. Help is available on a first-come, first-served basis. Appointment times may be limited when demand is high.",
+      reviewed: "A volunteer tech mentor at West Valley Branch Library offers one-on-one computer help. Learn the basics of Microsoft Word and Excel, set up an email account, or use social networks like Facebook. You can also get help submitting an online job application or downloading an e-book from the library's website, among other tasks. No appointment is needed. Help is available on a first-come, first-served basis. Appointment times may be limited when demand is high.",
     },
     {
       source: "Palo Alto City Library",

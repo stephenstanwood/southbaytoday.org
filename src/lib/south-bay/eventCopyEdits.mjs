@@ -49,6 +49,7 @@ const SJPL_TUTORING_AVAILABILITY_EDIT = [
   "Pre-registration not required. However, tutoring sessions are available on a first-come, first-served basis, and the availability of sessions may be limited depending on the number of volunteers and/or participating children.",
   "No advance registration is required. Tutoring is first come, first served. The number of sessions may depend on how many volunteers and children attend.",
 ];
+const SJPL_READING_DROP_IN = "Pre-registration is not required. Children can drop in for a story at any time during the program.";
 const SJPL_READING_SESSION_EDITS = [
   [
     "Pre-registration not required. However, reading sessions are available on a first-come, first-served basis and the duration of reading sessions may be limited depending on the number of participating students.",
@@ -1170,8 +1171,8 @@ const EDITS = {
         "Be ready to share a current resume and the job description.",
       ],
       [
-        "Join our wonderful volunteer instructor Audrey Chen for line dancing classes. Have fun and enjoy music while performing calorie-burning dance movements! Please note this will be an indoor program.",
-        "Volunteer instructor Audrey Chen leads indoor line dancing classes set to music.",
+        /Join our wonderful volunteer instructor Audrey Chen for line dancing classes\. Have fun and enjoy music while performing calorie-burning dance movements!( Some line dancing experience is preferred but not required\.)? Please note this will be an indoor program\./g,
+        "Volunteer instructor Audrey Chen leads indoor line dancing classes set to music.$1",
       ],
       [
         /Please note that there is a (\d+) minute buffer to include any set up and help prevent any overlap between appointments\./g,
@@ -4799,6 +4800,130 @@ const EDITS = {
         /This club is intended for ages (\d+)-(\d+), but all families are welcome\./g,
         "This club is intended for ages $1–$2, but all families are welcome.",
       ],
+      [
+        "Pre-registration is not required, and children may drop in to hear a story any time during the program.",
+        SJPL_READING_DROP_IN,
+      ],
+      [
+        /This program is best suited for preschoolers and children in grades K(?: to |[-–])(\d+) and will be held in the (Children's(?: Picture Book)?) area\./g,
+        "The program is best suited to preschoolers and students in grades K–$1. It takes place in the $2 Area.",
+      ],
+      [
+        /In One-on-One Reading Tutor for Kids, students in grades K[-–](\d+) practice reading with a coach\. The coach helps beginning and developing readers build confidence\./g,
+        "Beginning and developing readers in grades K–$1 can build confidence by practicing one-on-one with a reading coach.",
+      ],
+      [
+        "Our reading coach will listen to children read and provide support in phonics, sight words, and comprehension. Students can bring " +
+          "their favorite book or choose from the available selection at the Cambrian Branch Library to read aloud to their reading coach.",
+        "The coach listens as children read aloud and helps with phonics, sight words, and comprehension. Children can bring a favorite " +
+          "book or choose one at Cambrian Branch Library.",
+      ],
+      [
+        "Help your child build confidence and strengthen their English or Spanish reading skills in a fun and supportive environment! " +
+          "Children in kindergarten through 3rd grade are invited to read aloud in English or Spanish to trained teen volunteers who will " +
+          "offer encouragement and help with pronunciation when needed.",
+        "Children in kindergarten through 3rd grade can read aloud in English or Spanish to trained teen volunteers. The volunteers offer " +
+          "encouragement and help with pronunciation as needed.",
+      ],
+      [
+        "Children will enjoy one-on-one or small-group interaction with our volunteers Mike, Sally, and Matt. Kids are also welcome to " +
+          "practice reading to one of the volunteers.",
+        "Volunteers Mike, Sally, and Matt read with children one-on-one or in small groups. Children can also practice reading aloud to a " +
+          "volunteer.",
+      ],
+      [
+        "Do you need help using a computer? Want to set up an email account? Stop by the Edenvale Branch Library for one-on-one computer " +
+          "help with our Tech Mentor! The tech mentor can help you with tasks such as setting up an email account, sending email, and " +
+          "searching the web. Free.",
+        "Get free one-on-one computer help at Edenvale Branch Library. A tech mentor can show you how to set up an email account, send " +
+          "email, and search the web.",
+      ],
+      [
+        "Do you need help using a computer? Want to set up an email account? Stop by the Santa Teresa Branch Library for a session with our " +
+          "experienced volunteer! They can help you set up an email account, write and send emails, use attachments, search the web, and " +
+          "enter data.",
+        "A volunteer at Santa Teresa Branch Library can show you how to set up an email account, write and send emails, and use " +
+          "attachments. Learn to search the web and enter data.",
+      ],
+      [
+        "Stop by the West Valley Branch Library for one-on-one computer help with our experienced, friendly Tech Mentor! Our Tech Mentor " +
+          "volunteer can help you learn the basics of Microsoft Word and Excel, set up an email account, and use social networks like Facebook.",
+        "A volunteer tech mentor at West Valley Branch Library offers one-on-one computer help. Learn the basics of Microsoft Word and " +
+          "Excel, set up an email account, or use social networks like Facebook.",
+      ],
+      [
+        "Do you need help using the computer? Don't know how to send an email or set up a Zoom meeting? Our tech mentor can help!",
+        "A tech mentor can show you how to use a computer, send an email, or set up a Zoom meeting.",
+      ],
+      [
+        "Confused by your computer? Get personalized tech assistance. Help is available for basic tasks such as printing, using email, " +
+          "connecting to Wi-Fi, creating documents, and accessing library resources",
+        "Get personalized help with computer basics, including printing, using email, connecting to Wi-Fi, creating documents, and " +
+          "accessing library resources",
+      ],
+      [
+        "We can also provide basic instructions for using devices such as laptops, smartphones, and e-readers.",
+        "You can also learn the basics of using a laptop, smartphone, or e-reader.",
+      ],
+      [
+        "Need help printing or using Word and Excel? Want to set up an email account? Have questions about tech security or accessing " +
+          "SJPL's online resources? Volunteer tech mentors can help with basic tasks and more advanced troubleshooting.",
+        "Ask volunteer tech mentors about printing, Word and Excel, email setup, tech security, or access to SJPL's online resources. They " +
+          "can help with basic tasks and more advanced troubleshooting.",
+      ],
+      [
+        "Build up your knowledge and boost your confidence with technology! Learn the essentials for your work and personal life. Learn how " +
+          "computers work, what common tech terms mean, and how to handle everyday tasks and work with files. Use your own device or borrow " +
+          "one of ours during the program!",
+        "Learn how computers work and what common tech terms mean. Practice managing files and handling everyday tasks at work and at home. " +
+          "Bring your own device or borrow one during the program.",
+      ],
+      [
+        "A tech mentor can help you set up and use email, download and use apps, make video calls with tools like Zoom, FaceTime, and " +
+          "Google Meet, browse the internet, use search engines, run simple searches, and use the SJPL website and digital resources.",
+        "A tech mentor can show you how to set up and use email, download and use apps, and make video calls with tools like Zoom, " +
+          "FaceTime, and Google Meet. You can also learn to browse the web, run simple searches, and use SJPL's website and digital resources.",
+      ],
+      [
+        "A Tech Mentor can help with basic smartphone, tablet, and computer tasks. Examples include setting up and using email, downloading " +
+          "and using apps, making video calls with Zoom, FaceTime, or Google Meet, browsing the web, running simple searches, navigating the " +
+          "SJPL website and digital resources, and using the 311 app.",
+        "A tech mentor can help you use a smartphone, tablet, or computer. Learn to set up and use email, download and use apps, and make " +
+          "video calls with Zoom, FaceTime, or Google Meet. You can also browse the web, run simple searches, explore SJPL's website and " +
+          "digital resources, or learn to use the 311 app.",
+      ],
+      [
+        "Please note: Tech Mentor support is limited to basic technology questions.",
+        "Help is limited to basic technology questions.",
+      ],
+      [
+        "In this free interactive workshop, participants will learn how to identify AI-generated images, videos, and voice recordings. They " +
+          "will also learn about the real-world effects of AI-generated misinformation and how to reduce them. The workshop also covers other " +
+          "digital literacy skills, including fact-checking and spotting online scams. Participants will learn how to identify reliable " +
+          "sources, trace claims to their origins, and evaluate articles and posts. These skills can help them navigate the internet.",
+        "In this free, interactive workshop, learn to spot AI-generated images, videos, and voice recordings. Explore how AI-generated " +
+          "misinformation affects people and how to limit its impact. The workshop also covers fact-checking and spotting online scams. Learn " +
+          "to identify reliable sources, trace claims to their origins, and evaluate articles and posts.",
+      ],
+      [
+        "'Tis the season for giving, and we're here to help! Join us and our Teens Reach volunteers at the library and let us take care of " +
+          "the finishing touches on your holiday presents. We'll carefully wrap them with beautiful paper, ribbons, and bows, all provided " +
+          "free of charge. Available while supplies last.",
+        "Library staff and Teens Reach volunteers will wrap your holiday gifts for free while supplies last. Paper, ribbons, and bows are " +
+          "included.",
+      ],
+      [
+        "Santa will be making a special appearance at the library for pictures. Please bring your camera or phone to capture the magic. " +
+          "There will also be treats for kids to take home! Please note that Santa will need to return to his workshop after his visit. Santa " +
+          "will try to pose for photos with as many children as possible.",
+        "Bring a camera or phone for pictures with Santa at the library. Santa will try to pose with as many children as possible before " +
+          "returning to his workshop. Kids can take home treats.",
+      ],
+      [
+        "The presentation is designed to be easy to understand, engaging, and appropriate for community members with little or no technical " +
+          "background.",
+        "The presentation is designed for people with little or no technical background.",
+      ],
     ],
     blurb: [
       [
@@ -5509,6 +5634,22 @@ const EDITS = {
         "Kids ages $1–$2 can practice solving math problems on Zoom to prepare for the MOEMS competition.",
       ],
       [/leadership skills with other teens ages (\d+)-(\d+)\./g, "leadership skills with other teens ages $1–$2."],
+      [
+        "Sharpen your computer basics and boost tech confidence at this free Sunday drop-in session.",
+        "Learn how computers work and practice managing files at this free Sunday drop-in session.",
+      ],
+      [
+        "Sit down one-on-one with a Tech Mentor for help with smartphones, tablets, and computer basics.",
+        "Get one-on-one help with the basics of using a smartphone, tablet, or computer.",
+      ],
+      [
+        "Learn line dance steps to music with volunteer instructor Audrey Chen in an indoor class for beginners and improvers.",
+        "Volunteer instructor Audrey Chen leads an indoor line dancing class for beginners and dancers looking to improve.",
+      ],
+      [
+        "Pose for pictures with Santa using your own camera or phone, and take home treats for the kids.",
+        "Bring your camera or phone for photos with Santa. Kids can take home treats.",
+      ],
     ],
   },
   "Linden Tree Books": {
@@ -7397,6 +7538,36 @@ const EDITS = {
         "Students in grades K–$1 can get free homework help at Saratoga Library. College volunteers explain concepts and help students practice what they've learned.",
       ],
       LIBRARY_GRADE_RANGE_EDIT,
+      [
+        /Join us for a fun game night at the Saratoga Library! We will have a variety of board games to choose from\. Drop in anytime from (\d+(?::\d+)?) to (\d+(?::\d+)?) p\.m\. to play\./g,
+        "Drop in at Saratoga Library anytime from $1 to $2 p.m. and choose from a variety of board games.",
+      ],
+      [
+        /Everyone is invited to play board games! Join us on the second Sunday of the month from (\d+:\d+ [AP]M) to (\d+:\d+ [AP]M)\. We have board games for all ages: adults, teens, and children\. Come with friends & family! \(The room closes at (\d+:\d+ [AP]M), so come early enough to have time to finish your game\.\)/g,
+        "Bring friends and family to play board games on the second Sunday of the month from $1 to $2. There are games for adults, teens, " +
+          "and children. The room closes at $3, so allow enough time to finish your game.",
+      ],
+      [
+        "Calling all 3rd and 4th graders! Please join us for Voyagers Book Club.",
+        "Voyagers Book Club is for 3rd and 4th graders.",
+      ],
+      [
+        "Kids are invited to join our Holiday Craft Series! Each session features a different hands-on project to celebrate the magic of " +
+          "the holiday season. Come make memories (and decorations!) with us.",
+        "Kids try a different hands-on project at each session of the Holiday Craft Series. Projects include holiday decorations.",
+      ],
+      [
+        "Let's discuss the adventures and themes throughout the book and make a craft.",
+        "Talk about the adventures in the book, explore its themes, and make a craft.",
+      ],
+      [
+        "A craft and snacks will be provided. In-person signup opens",
+        "The meeting includes a craft and snacks. In-person signup opens",
+      ],
+      [
+        /Join the Freedom Readers Book Club if you're in grades (\d+) to (\d+)! This month's book is/g,
+        "This month's Freedom Readers Book Club pick for grades $1–$2 is",
+      ],
     ],
     blurb: [
       [", with no registration or sign-up required.", ". No registration is required."],
@@ -8365,6 +8536,12 @@ const EDITS = {
         "The class meets at the Mitchell Park Bowl. If it rains, the class moves to the Midtown Room inside Mitchell Park " +
           "Library.",
       ],
+      [
+        "Learn how to navigate the City of Palo Alto Library website and download and use the new PACL app. You can also get help with " +
+          "Wi-Fi, printing, email setup, basic computer skills, and installing and using common apps.",
+        "Get help navigating the City of Palo Alto Library website or downloading and using the new PACL app. You can also ask about " +
+          "Wi-Fi, printing, and email setup. Staff can walk you through computer basics, including how to install and use common apps.",
+      ],
     ],
     blurb: [
       [
@@ -8562,6 +8739,11 @@ const EDITS = {
         "Meet the authors behind The Brave Fuzzy and learn how creative writing and science can blend together in an interactive " +
           "talk.",
         "Meet the authors of \"The Brave Fuzzy\" at an interactive talk about how science and creative writing come together.",
+      ],
+      [
+        /Practice English grammar, pronunciation, and idioms in an in-person (\d+)-week class at Mitchell Park Library on Friday afternoons\./g,
+        "Practice English grammar, pronunciation, and idioms in this $1-week class. It meets in person at Mitchell Park Library on Friday " +
+          "afternoons.",
       ],
     ],
   },
@@ -11334,7 +11516,8 @@ export function polishReviewedEventCopy(event) {
       && typeof next.description === "string" && typeof next.blurb === "string"
       && (next.description.includes("They are also welcome to practice reading to our volunteer.")
         || next.description.includes("Children can listen to stories or practice reading aloud with our volunteer"))
-      && next.description.includes("children may drop in to hear a story any time during the program.")) {
+      && (next.description.includes(SJPL_READING_DROP_IN)
+        || next.description.includes("children may drop in to hear a story any time during the program."))) {
     next.blurb = next.blurb
       .replace(
         /^Bring your child to read one-on-one or in a small group with volunteer Janani\.$/,
