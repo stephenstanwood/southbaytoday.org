@@ -1416,6 +1416,21 @@ test("the Books Inc calendar and retained launch copy agree on the speakers, eve
   }
 });
 
+test("full-length San Jose Nutcracker blurbs distinguish the ballet company and orchestra", () => {
+  const source = "San Jose Theaters";
+  const expected = "See New Ballet perform The San Jose Nutcracker in full at the California Theatre, with live music by Symphony San Jose.";
+  for (const blurb of [
+    "Watch Symphony San Jose's full production of The San Jose Nutcracker at the California Theatre.",
+    "Watch Symphony San Jose's production of The San Jose Nutcracker at the California Theatre during their 25th Anniversary Season.",
+    expected,
+  ]) {
+    assert.equal(polishReviewedEventCopy({ source, blurb }).blurb, expected);
+    assert.equal(polishReviewedEventCopy({ source: "Another publisher", blurb }).blurb, blurb);
+  }
+  const short = "My Very First Nutcracker is a one-act performance.";
+  assert.equal(polishReviewedEventCopy({ source, blurb: short }).blurb, short);
+});
+
 test("concert and Mass copy keeps revised times, runtime and any additional ticket details", () => {
   for (const [title, before, after] of [
     ["MusiComedy", "7:30 p.m.", "8:15 p.m."],

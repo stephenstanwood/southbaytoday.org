@@ -217,6 +217,10 @@ const HISTORY_PARK_HOLIDAY_TEA_FACTS = {
 };
 
 const LOS_GATOS_HIGH_SCHOOL_CALENDAR = "https://www.lghs.net/about-us/upcoming-events-calendar";
+// The footer lists PO Box 158, ZIP 95071. Use the campus directions for events.
+// https://montalvoarts.org/learn/pass/ and https://montalvoarts.org/about/contact/
+export const MONTALVO_VISITOR_ADDRESS = "15400 Montalvo Rd, Saratoga, CA 95070";
+
 const MCAFEE_CONCERT_VENUE = {
   venue: "McAfee Performing Arts and Lecture Center",
   address: "20300 Herriman Ave, Saratoga, CA 95070",
@@ -714,7 +718,7 @@ const CORRECTIONS = [
     facts: (event) => ({
       url: "https://my.montalvoarts.org/3112/3156",
       venue: "Carriage House Theatre",
-      address: "15400 Montalvo Rd, Saratoga, CA 95070",
+      address: MONTALVO_VISITOR_ADDRESS,
       category: "music",
       time: event.time ?? "7:30 PM",
     }),
@@ -723,12 +727,17 @@ const CORRECTIONS = [
   {
     date: "2027-01-27",
     url: "https://my.montalvoarts.org/3115/3160",
-    aliasUrls: ["https://my.montalvoarts.org/3115/3160?promo="],
-    facts: {
+    aliasUrls: [
+      "https://my.montalvoarts.org/3115/3160?promo=",
+      "https://montalvoarts.org/experience/carriage-house-concerts/jazz-at-lincoln-center-2/",
+    ],
+    facts: event => ({
       category: "music",
       venue: "Carriage House Theatre, Montalvo Arts Center",
       url: "https://my.montalvoarts.org/3115/3160",
-    },
+      time: event.time ?? "7:30 PM",
+      ...(event.address === "15400 Montalvo Rd, Saratoga, CA 95071" ? { address: MONTALVO_VISITOR_ADDRESS } : {}),
+    }),
   },
   // The dated program includes a guided wine tasting. The calendar excerpt
   // omits it, so the default audience classifier otherwise allows kids' plans.
@@ -2777,7 +2786,7 @@ const CORRECTIONS = [
       url: "https://my.montalvoarts.org/3111/3155",
       time: event.time ?? "7:30 PM",
       cost: event.cost ?? "paid",
-      address: "15400 Montalvo Rd, Saratoga, CA 95070",
+      address: MONTALVO_VISITOR_ADDRESS,
       description: "Charo's holiday show features flamenco guitar, comedy, and dancing.",
       blurb: "Charo brings flamenco guitar, comedy, and dance to Montalvo's Carriage House Theatre.",
     }),
@@ -2803,6 +2812,7 @@ const CORRECTIONS = [
       date: "2027-01-21", title: "Five for Fighting with String Quartet",
       url: "https://my.montalvoarts.org/3114/3159",
       programUrl: "https://montalvoarts.org/experience/carriage-house-concerts/five-for-fighting/",
+      startTime: "7:30 PM",
       description: "Singer-songwriter John Ondrasik performs as Five for Fighting with a string quartet.",
       blurb: "Hear Five for Fighting's John Ondrasik with a string quartet at the Carriage House Theatre.",
     },
@@ -2838,7 +2848,7 @@ const CORRECTIONS = [
       const time = event.time ?? startTime;
       return {
         title, url, source: "Montalvo Arts Center", category: "music", cost: "paid", description, blurb,
-        venue: "Carriage House Theatre", address: "15400 Montalvo Rd, Saratoga, CA 95070",
+        venue: "Carriage House Theatre", address: MONTALVO_VISITOR_ADDRESS,
         ...(startTime && !event.time ? { time: startTime } : {}),
         // The producer's newsletter can be the only feed row. Keep its
         // verified clock and link to the box office.
@@ -4873,7 +4883,7 @@ const CORRECTIONS = [
       && event.time === "7:30 PM" && [null, undefined, "paid"].includes(event.cost),
     facts: {
       title: "Marc Broussard", venue: "Montalvo Arts Center",
-      address: "15400 Montalvo Rd, Saratoga, CA 95070",
+      address: MONTALVO_VISITOR_ADDRESS,
       url: "https://my.montalvoarts.org/3232/3246", category: "music", cost: "paid",
     },
   },
@@ -4920,9 +4930,9 @@ const CORRECTIONS = [
         "https://my.montalvoarts.org/3108/3151"].includes(event.url)
       && event.title === "The Smithereens" && event.venue === "Montalvo Arts Center"
       && event.time === "7:30 PM" && ["arts", "music"].includes(event.category)
-      && ["15400 Montalvo Rd, Saratoga, CA 95071", "15400 Montalvo Rd, Saratoga, CA 95070",
+      && ["15400 Montalvo Rd, Saratoga, CA 95071", MONTALVO_VISITOR_ADDRESS,
         "15400 Montalvo Rd, Saratoga"].includes(event.address),
-    facts: { category: "music", address: "15400 Montalvo Rd, Saratoga, CA 95070" },
+    facts: { category: "music", address: MONTALVO_VISITOR_ADDRESS },
   },
   {
     date: "2026-11-20",
@@ -4931,12 +4941,12 @@ const CORRECTIONS = [
         "https://montalvoarts.org/experience/carriage-house-concerts/pablo-cruise/"].includes(event.url)
       && event.title === "Pablo Cruise" && event.venue === "Montalvo Arts Center"
       && event.time === "7:30 PM" && ["arts", "music"].includes(event.category)
-      && ["15400 Montalvo Rd, Saratoga, CA 95071", "15400 Montalvo Rd, Saratoga, CA 95070",
+      && ["15400 Montalvo Rd, Saratoga, CA 95071", MONTALVO_VISITOR_ADDRESS,
         "15400 Montalvo Rd, Saratoga"].includes(event.address),
     // The production-page fallback shares this occurrence. Its location block
     // gives 95070; the ticketing footer's 95071 belongs to the mailing PO box.
     // Evidence: docs/qa/2026-11-13-1307z-fact-check.md.
-    facts: { category: "music", address: "15400 Montalvo Rd, Saratoga, CA 95070" },
+    facts: { category: "music", address: MONTALVO_VISITOR_ADDRESS },
   },
   // Stanford explicitly tags this event PhD Defense and Everyone. Preserve
   // public eligibility and unknown admission cost; repair the arts fallback
@@ -6600,7 +6610,6 @@ const CORRECTIONS = [
   // Both exact November 15 ticket instances say sold out and offer a waitlist.
   // The overview is a duplicate of the morning occurrence at its stated clock,
   // not a third workshop. The old newsletter's finish times are unconfirmed.
-  // Its postal code is also wrong: the organizer publishes 95071.
   // Evidence: docs/qa/2026-11-07-1407z-fact-check.md.
   ...[["3276", "10:00 AM"], ["3277", "3:00 PM"]].map(([performance, time]) => ({
     date: "2026-11-15",
@@ -6610,7 +6619,7 @@ const CORRECTIONS = [
       url: `https://my.montalvoarts.org/3275/${performance}`,
       time, endTime: null, cost: "paid", registration: REGISTRATION_FULL,
       venue: "Creekside Studio at Montalvo Arts Center",
-      address: "15400 Montalvo Rd, Saratoga, CA 95071",
+      address: MONTALVO_VISITOR_ADDRESS,
       sourceAudiences: ["Adults"], audienceAge: "adult", kidFriendly: false,
       attendanceNote: "Sold out. The organizer offers a waitlist. All supplies are included in the workshop fee.",
       blurb: "This wreath-making workshop at Montalvo's Creekside Studio is sold out; the organizer offers a waitlist.",

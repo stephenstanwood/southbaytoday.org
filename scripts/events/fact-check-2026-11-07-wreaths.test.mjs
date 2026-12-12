@@ -71,7 +71,7 @@ test("real newsletter ingestion and cached copy retain sold-out sessions and one
     assert.equal(event.cost, "paid");
     assert.equal(event.endTime, null, "the old extracted finish is not confirmed on the current occurrence");
     assert.equal(event.venue, "Creekside Studio at Montalvo Arts Center");
-    assert.match(event.address, /95071$/);
+    assert.equal(event.address, "15400 Montalvo Rd, Saratoga, CA 95070");
     assert.equal(classifyAudienceAge(event), "adult");
     assert.match(event.blurb, /sold out.*waitlist/);
     assert.deepEqual(applyVerifiedEventFacts(event), event);

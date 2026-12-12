@@ -3950,7 +3950,9 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
   if (/\bconcert\b/.test(titleLower) || /\bchoir\b/.test(titleLower) || /\bsymphony\b/.test(titleLower) || /\borchestra\b/.test(titleLower) || /\bphilharmonic\b/.test(titleLower)
       || /\b(?:band|ensemble)\s+presents?\b/.test(titleLower)
       || /\bmessiah sing$/.test(titleLower.trim())
-      || (/^performance:/.test(titleLower) && /\bconcert\b/i.test(cleanDesc))) return "music";
+      // Rinconada's HTML ends boldface a letter early ("concer</strong>t").
+      // Classification sees the space from stripHtml before copy cleanup.
+      || (/^performance:/.test(titleLower) && /\bconcer\s*t\b/i.test(cleanDesc))) return "music";
   // A library's room directions or referral to other programs can mention
   // children even when the listed audience is teens and adults.
   const familyText = audienceLabelsInviteKids(sourceAudiences) === false
@@ -10653,20 +10655,22 @@ async function fetchSanJoseTheatersEvents({ previousEvents = readJsonFile(OUT_PA
 
 async function fetchSouthBayMusicalTheatreEvents() {
   console.log("  ⏳ South Bay Musical Theatre...");
-  const comeFromAwayUrl = "https://southbaymt.com/shows/ticket-sales/come-from-away/";
-  const pages = [
-    "https://southbaymt.com/shows/ticket-sales/in-the-heights/",
-    "https://southbaymt.com/shows/ticket-sales/ouam/",
-    "https://southbaymt.com/shows/ticket-sales/holiday-sunshine/",
-    comeFromAwayUrl,
-    "https://southbaymt.com/shows/ticket-sales/musicomedy/",
-    "https://southbaymt.com/shows/ticket-sales/southpacific2027/",
-    "https://southbaymt.com/shows/ticket-sales/candide/",
+  // The season separates its concert series from staged musicals, even
+  // when the title omits "concert". https://southbaymt.com/shows/2026-27/
+  const shows = [
+    ["in-the-heights", "arts"],
+    ["ouam", "arts"],
+    ["holiday-sunshine", "music"],
+    ["come-from-away", "arts"],
+    ["musicomedy", "music"],
+    ["southpacific2027", "arts"],
+    ["candide", "music"],
   ];
   const today = todayPT();
   const events = [];
 
-  for (const pageUrl of pages) {
+  for (const [slug, category] of shows) {
+    const pageUrl = `https://southbaymt.com/shows/ticket-sales/${slug}/`;
     try {
       const html = await fetchText(pageUrl, { timeout: 20_000 });
       const title = cleanEscapedCalendarText(html.match(/<title[^>]*>([^<]+)/i)?.[1] || "")
@@ -10677,7 +10681,7 @@ async function fetchSouthBayMusicalTheatreEvents() {
         .trim();
       const sectionStart = bodyText.search(/SHOW DATES\s*(?:&|AND)?\s*TIMES|DATES\s*(?:&|AND)?\s*TIMES/i);
       let dateText = sectionStart >= 0 ? bodyText.slice(sectionStart, sectionStart + 2500) : bodyText;
-      if (pageUrl === comeFromAwayUrl) {
+      if (slug === "come-from-away") {
         // The season brochure confirms the closing matinee's year.
         // https://southbaymt.com/wp-content/uploads/2026/02/season-64-brochure-final-spreads.pdf
         dateText = dateText.replace(
@@ -10722,7 +10726,7 @@ async function fetchSouthBayMusicalTheatreEvents() {
           venue: "Saratoga Civic Theater",
           address: "13777 Fruitvale Avenue, Saratoga, CA 95070",
           city: "saratoga",
-          category: "arts",
+          category,
           cost: "paid",
           // Ticket tables vary by production, performance, and eligibility.
           // Omit a numeric floor until those source prices are actually parsed.

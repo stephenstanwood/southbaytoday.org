@@ -10349,6 +10349,12 @@ const EDITS = {
       ],
     ],
     blurb: [
+      // New Ballet stages the full production. Symphony San Jose accompanies it.
+      // https://newballet.com/nutcracker
+      [
+        /^Watch Symphony San Jose's (?:full )?production of The San Jose Nutcracker at the California Theatre(?: during their 25th Anniversary Season)?\.$/g,
+        "See New Ballet perform The San Jose Nutcracker in full at the California Theatre, with live music by Symphony San Jose.",
+      ],
       [
         /^Watch a shortened, kid-friendly staging of The Nutcracker made for young audiences\.$/g,
         "Watch a shortened staging of The Nutcracker for children.",

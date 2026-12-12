@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { runInNewContext } from "node:vm";
-import { scrapeCupertinoOpenCities, scrapeHistorySJ, yearAwareDate } from "../playwright-scrapers.mjs";
+import { scrapeCupertinoOpenCities, scrapeHistorySJ, scrapeMontalvo, yearAwareDate } from "../playwright-scrapers.mjs";
 
 import { eventSourceDefinitions, fetchMiscHardcodedEvents } from "../generate-events.mjs";
 import { isEventPublishable } from "../../src/lib/south-bay/eventOccurrence.mjs";
@@ -497,7 +497,39 @@ test("History San Jose preserves multiline downtown locations without inventing 
   }
 });
 
-test("South Bay Musical Theatre never invents a shared ticket floor for different productions", async () => {
+test("Montalvo calendar and retained rows use the campus ZIP and dated concert programs", async () => {
+  const series = "https://montalvoarts.org/experience/carriage-house-concerts/";
+  const programs = [
+    ["2027-01-21", "five-for-fighting"],
+    ["2027-01-27", "jazz-at-lincoln-center-2"],
+    ["2027-01-28", "legends"],
+    ["2027-01-29", "kings-return"],
+    ["2027-02-04", "daniel-lanois"],
+  ];
+  const raw = programs.map(([date, slug]) => ({ title: slug, date, link: series + slug + "/" }));
+  const rows = await scrapeMontalvo({
+    goto: async () => {},
+    waitForTimeout: async () => {},
+    evaluate: async () => [...raw, { ...raw[0], date: "2027-02-05" }],
+  }, { today: "2026-12-12" });
+  assert.equal(rows.length, 6);
+  for (const [index, event] of rows.slice(0, 5).entries()) {
+    assert.equal(event.url, raw[index].link);
+    assert.equal(event.category, "music");
+    assert.equal(event.address, "15400 Montalvo Rd, Saratoga, CA 95070");
+    const retained = { ...event, category: "arts", address: "15400 Montalvo Rd, Saratoga, CA 95071" };
+    const corrected = applyVerifiedEventFacts(retained);
+    assert.equal(corrected.address, event.address);
+    assert.equal(corrected.time, "7:30 PM");
+    assert.equal(corrected.category, "music");
+    assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+    assert.equal(applyVerifiedEventFacts({ ...retained, time: "8:00 PM" }).time, "8:00 PM");
+  }
+  assert.equal(rows.at(-1).category, "arts");
+  assert.equal(applyVerifiedEventFacts(rows.at(-1)).time, null);
+});
+
+test("South Bay Musical Theatre distinguishes concerts from musicals without inventing a shared ticket floor", async () => {
   const date = new Date(Date.now() + 14 * 86400000).toLocaleDateString("en-US", {
     timeZone: "America/Los_Angeles", month: "long", day: "numeric", year: "numeric",
   });
@@ -519,6 +551,9 @@ test("South Bay Musical Theatre never invents a shared ticket floor for differen
     const events = await fetchSouthBayMusicalTheatreEvents();
     assert.equal(requested.length, 7);
     assert.equal(events.length, 7);
+    assert.deepEqual(events.filter(event => event.category === "music").map(event => event.url.split("/").at(-2)),
+      ["holiday-sunshine", "musicomedy", "candide"]);
+    assert.equal(events.filter(event => event.category === "arts").length, 4);
     assert.ok(events.every((event) => event.cost === "paid" && event.time === "8:00 PM"));
     assert.ok(events.every((event) => !Object.hasOwn(event, "costNote")),
       "an unparsed ticket table must not become an assumed $30 minimum");

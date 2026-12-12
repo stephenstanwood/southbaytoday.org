@@ -242,6 +242,11 @@ test("book discussions and concerts keep their activity category before copy edi
     "", "Rinconada Library",
   ), "music");
   assert.equal(inferCategory(
+    "Performance: Nathan's Fearless Five returns!",
+    "&lt;strong&gt;special 90-minute concer&lt;/strong&gt;t in the Embarcadero Room.",
+    "", "Rinconada Library",
+  ), "music");
+  assert.equal(inferCategory(
     "Schola Cantorum's 60th Annual Messiah Sing", "A sing-along of Handel's Messiah with a full orchestra.",
     "", "Mountain View Center for the Performing Arts",
   ), "music");

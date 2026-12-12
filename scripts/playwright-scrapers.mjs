@@ -58,7 +58,7 @@ import {
   sourceTaskId,
 } from "./lib/playwright-source-resilience.mjs";
 import { describeRefreshFailureContext } from "./lib/host-load.mjs";
-import { applyVerifiedEventFacts } from "../src/lib/south-bay/eventSourceFacts.mjs";
+import { applyVerifiedEventFacts, MONTALVO_VISITOR_ADDRESS } from "../src/lib/south-bay/eventSourceFacts.mjs";
 import {
   isEventPublishable,
   isNonEventOffer,
@@ -924,7 +924,7 @@ export async function scrapeHistorySJ(page, { today = TODAY } = {}) {
 
 // ── Montalvo Arts Center ──
 
-async function scrapeMontalvo(page) {
+export async function scrapeMontalvo(page, { today = TODAY } = {}) {
   await page.goto("https://montalvoarts.org/experience/events-calendar/", {
     waitUntil: "domcontentloaded", timeout: 20_000,
   });
@@ -975,14 +975,14 @@ async function scrapeMontalvo(page) {
   return raw
     .map((r) => {
       const date = tryParseDate(r.date);
-      if (!date || date < TODAY) return null;
-      return {
+      if (!date || date < today) return null;
+      const event = {
         title: r.title,
         date,
         time: normalizeTime(r.time),
         endTime: null,
         venue: r.venue || "Montalvo Arts Center",
-        address: "15400 Montalvo Rd, Saratoga, CA 95071",
+        address: MONTALVO_VISITOR_ADDRESS,
         city: "saratoga",
         url: r.link || "https://montalvoarts.org/experience/events-calendar/",
         source: "Montalvo Arts Center",
@@ -990,6 +990,9 @@ async function scrapeMontalvo(page) {
         cost: "paid",
         kidFriendly: /\b(kid|child|family|story|youth|teen|toddler|baby|preschool|infant|lap[-\s]?sit|ages?\s*\d|grades?\s+[K0-9])/i.test(r.title),
       };
+      // Keep the calendar URL, title and identity fields in the snapshot.
+      // The Carriage House series includes comedy as well as concerts.
+      return { ...event, category: applyVerifiedEventFacts(event).category };
     })
     .filter(Boolean);
 }
