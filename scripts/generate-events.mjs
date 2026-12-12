@@ -3791,6 +3791,17 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
   // Rinconada lists Pageturners under Book Clubs. Its raw reading list
   // doesn't say "book group" until the reviewed copy is applied.
   if (venueLower === "rinconada library" && /^pageturners:/.test(titleLower)) return "arts";
+  // Palo Alto lists both branches under Computers & Technology and History
+  // & Genealogy. The Mitchell Park location also mentions a volunteer.
+  // https://paloalto.bibliocommons.com/events/6af377f415292a005cfb87b9
+  // https://paloalto.bibliocommons.com/events/6a270e7b703c3363002d255f
+  if (/^(?:mitchell park|rinconada) library$/.test(venueLower) && titleLower.trim() === "vintage media lab") return "education";
+  // The county files Joan Sparks' wildlife talk under STEM and science.
+  // https://sccl.bibliocommons.com/events/6b17366f6aa6bd003a335d81
+  if (venueLower === "los altos library" && titleLower.trim() === "warlords of the air: raptors") return "education";
+  // Edenvale's drop-in anime screenings have no instructional component.
+  // https://sjpl.bibliocommons.com/events/6aecc7e4f4d1423e2ce5c79f
+  if (venueLower === "edenvale library" && titleLower.trim() === "nameless anime club") return "arts";
   // Library board game sessions and Family Bingo are open play for families.
   if (/\blibrary\b/.test(venueLower) && /^(?:board game zone|family bingo)$/.test(titleLower.trim())) return "family";
   // Use the library's audience for family activities whose descriptions
@@ -11017,6 +11028,21 @@ function gambleGardenProgramDescription(html) {
   return stripHtml(program.replace(/<\/li\s*>/gi, "; "));
 }
 
+// The displayed excerpt ends before the organizer's admission rules. Read
+// both tiers together so a member waiver never implies free public entry.
+// https://www.gamblegarden.org/event/itajime/
+// https://www.gamblegarden.org/event/januarytour-2/
+function gambleGardenTerms(program) {
+  const workshop = program.match(/\bNon-Member Cost:\s*(\$[1-9]\d*(?:\.\d{2})?)\s*\|\s*Member Cost:\s*(\$[1-9]\d*(?:\.\d{2})?)(?=\s|[.](?!\d)|$)/i);
+  const tour = program.match(/\bMembers\s*:\s*FREE\s+Non-members\s*:\s*(\$\d+) adults,\s*(\$\d+) under 18\b/i);
+  const costNote = workshop ? workshop[1] + " general admission. " + workshop[2] + " for Gamble Garden members."
+    : tour ? tour[1] + " for nonmember adults and " + tour[2] + " for nonmembers under 18. Free for Gamble Garden members."
+    : null;
+  const minimumAge = program.match(/\bAudience:\s*Ages?\s*(\d{1,2})\+(?=[.\s]|$)/i)?.[1]
+    ?? program.match(/\bappropriate for adults and children age (\d{1,2}) and up\b/i)?.[1];
+  return { costNote, minimumAge: minimumAge ? Number(minimumAge) : null };
+}
+
 function gambleGardenPageDescription(html) {
   // The Events Calendar API omits Gamble Garden's descriptions. Read only
   // the event's own body, never the family/education links in site navigation.
@@ -11121,6 +11147,15 @@ async function fetchGambleGardenEvents({ wait = (ms) => new Promise((resolve) =>
           || ((timedEntry || /(?:^|[.!?:]\s+)(?:advance\s+)?(?:reservations?|registration|rsvps?)\s+(?:(?:is|are)\s+)?required\b/i.test(sourceDescription))
             ? REGISTRATION_REQUIRED : null);
         const image = ev.image?.url || "";
+        const terms = gambleGardenTerms(sourceDescription);
+        const costNote = !ev.cost && !freeAdmission ? terms.costNote : null;
+        const advertisedFree = /\bfree\b/i.test([ev.cost, title, apiExcerpt].join(" ")) || (!ev.cost && freeAdmission);
+        const attendanceNote = [timedEntry, checkIn, costNote,
+          terms.minimumAge && "Ages " + terms.minimumAge + " and up."].filter(Boolean).join(" ");
+        // Instructor names and garden vocabulary in the first sentence can
+        // hide a class. Keep the category of tours and other outdoor events.
+        const category = inferCategory(title, description, "", venue);
+        const isClass = /\b(?:this|hands-on) class\b/i.test(sourceDescription);
 
         events.push({
           id: h("gamblegarden", ev.id || ev.url, date, displayTime(start) || ""),
@@ -11133,20 +11168,21 @@ async function fetchGambleGardenEvents({ wait = (ms) => new Promise((resolve) =>
           venue,
           address,
           city: "palo-alto",
-          category: inferCategory(title, description, "", venue),
+          category: category === "outdoor" && isClass ? "education" : category,
           // Supplement a missing API price with explicit public admission.
-          cost: /\bfree\b/i.test(`${ev.cost || ""} ${title} ${apiExcerpt}`) || (!ev.cost && freeAdmission)
-            ? "free" : (ev.cost ? "paid" : null),
+          ...(costNote ? { costNote } : {}),
+          cost: costNote ? "paid" : advertisedFree ? "free" : ev.cost ? "paid" : null,
           description,
           url: ev.url || "https://www.gamblegarden.org/events/",
           source: "Gamble Garden",
           ...(registration ? { registration } : {}),
-          ...(timedEntry ? { attendanceNote: [timedEntry, checkIn].filter(Boolean).join(" ") } : {}),
+          ...(attendanceNote ? { attendanceNote } : {}),
           ...(image ? { image } : {}),
           // Use the complete first-party audience text before truncation.
           // A renamed title can drop "Family Night" while its body still
           // welcomes "kids and families" or describes children's crafts.
-          kidFriendly: /\b(kids?|child(?:ren)?|famil(?:y|ies)|stor(?:y|ies)|youth|teens?|toddlers?|bab(?:y|ies)|preschool|infants?|lap[-\s]?sit|ages?\s*(?:\d|1[0-7])|grades?\s+[K0-9]|second saturday|scavenger|crafts?)\b/i.test(title + " " + sourceDescription),
+          kidFriendly: terms.minimumAge != null ? terms.minimumAge <= 12
+            : /\b(kids?|child(?:ren)?|famil(?:y|ies)|stor(?:y|ies)|youth|teens?|toddlers?|bab(?:y|ies)|preschool|infants?|lap[-\s]?sit|ages?\s*(?:\d|1[0-7])|grades?\s+[K0-9]|second saturday|scavenger|crafts?)\b/i.test(title + " " + sourceDescription),
         });
       }
       if (page >= (data.total_pages || 1)) break;

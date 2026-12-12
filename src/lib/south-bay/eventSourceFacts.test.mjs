@@ -1292,6 +1292,8 @@ test("the Laguna Seca BioBlitz links to the organizer's registration", () => {
   const corrected = applyVerifiedEventFacts(event);
   assert.equal(corrected.url, "https://www.eventbrite.com/e/laguna-seca-bioblitz-tickets-2003830495955");
   assert.equal(corrected.venue, "Laguna Seca Open Space Preserve");
+  assert.equal(corrected.category, "outdoor");
+  assert.equal(corrected.kidFriendly, true);
   assert.equal(requiresAdvanceRegistration(corrected), true);
   assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
 });
@@ -5054,6 +5056,9 @@ test("dated library events follow the organizer's program type and audience", ()
   for (const event of [game, nextGame]) {
     assert.deepEqual(applyVerifiedEventFacts(event), { ...event, category: "family" });
   }
+  const december = { ...game, title: "Game on at the Library", date: "2026-12-13",
+    url: "https://sjpl.bibliocommons.com/events/6aa4453c65abe8002a78720f" };
+  assert.deepEqual(applyVerifiedEventFacts(december), { ...december, category: "family" });
   const otherBranch = { ...nextGame, venue: "Hillview Library" };
   assert.deepEqual(applyVerifiedEventFacts(otherBranch), otherBranch);
   const cafe = {
@@ -9358,6 +9363,43 @@ test("Willow Glen tech assistance preserves the source's tutor role through blur
     const staffClaim = { ...raw, blurb: "Sit down one-on-one with library staff to get help sharpening your computer skills." };
     assert.equal(applyVerifiedEventFacts(staffClaim).blurb,
       "Sit down one-on-one with a tech tutor to get help sharpening your computer skills.");
+  }
+});
+
+test("Stanford's open gaming evening is community recreation", () => {
+  const session = { date: "2026-12-15", url: "https://events.stanford.edu/event/game-nights-green-open-gaming",
+    venue: "Hohbach Hall", attendanceNote: "Room 118.", category: "arts" };
+  assert.deepEqual(applyVerifiedEventFacts(session), { ...session, category: "community" });
+  const other = { ...session, date: "2027-01-12" };
+  assert.deepEqual(applyVerifiedEventFacts(other), other);
+});
+
+test("Mend with Friends admits children with caregivers despite the broad library labels", () => {
+  const event = { title: "Mend with Friends", source: "Santa Clara County Library", venue: "Milpitas Library",
+    sourceAudiences: ["Adults", "Older Adults", "Teens"], kidFriendly: false };
+  for (const description of [
+    "Children are welcome to accompany their caregiver and learn alongside them.",
+    "Children are welcome to attend and learn with their caregivers.",
+  ]) {
+    const corrected = applyVerifiedEventFacts({ ...event, description });
+    assert.deepEqual(corrected, { ...event, description, kidFriendly: true });
+    assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+  }
+  assert.equal(applyVerifiedEventFacts({ ...event, description: "Bring a stuffed animal to mend." }).kidFriendly, false);
+});
+
+test("Edenvale removes a conflicting fourth-Sunday claim from new sessions and cached copy only when needed", () => {
+  const event = { date: "2026-12-13", time: "12:00 PM", endTime: "4:00 PM",
+    url: "https://sjpl.bibliocommons.com/v2/events/6aecc7e4f4d1423e2ce5c79f",
+    title: "Nameless Anime Club", venue: "Edenvale Library",
+    description: "Watch anime every fourth Sunday of the month! Drop in anytime.",
+    blurb: "Meet other fans every fourth Sunday of the month." };
+  const corrected = applyVerifiedEventFacts(event);
+  assert.deepEqual(corrected, { ...event, description: "Watch anime! Drop in anytime.", blurb: "Meet other fans." });
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+  for (const change of [{ date: "2026-12-27" }, { venue: "Another Library" }, { title: "Other Club" }]) {
+    const other = { ...event, ...change };
+    assert.deepEqual(applyVerifiedEventFacts(other), other);
   }
 });
 

@@ -910,12 +910,19 @@ const CORRECTIONS = [
       && event.url === "https://www.ticketmaster.com/norcal-rumble-vs-dallas-pulse-volleyball-san-jose-california-01-17-2027/event/1C006577001C4CA3",
     facts: { time: "7:00 PM" },
   },
+  // Stanford lists board and tabletop games for the public after finals.
+  {
+    date: "2026-12-15", url: "https://events.stanford.edu/event/game-nights-green-open-gaming",
+    facts: { category: "community" },
+  },
   // Peninsula Open Space Trust's calendar links the organizer's dated signup.
+  // The organizer invites families to survey wildlife in the preserve.
   {
     date: "2026-12-13",
     matches: (event) => event.source === "City Newsletter" && !event.url
       && event.title === "Laguna Seca BioBlitz" && event.venue === "Laguna Seca",
     facts: {
+      category: "outdoor", kidFriendly: true,
       url: "https://www.eventbrite.com/e/laguna-seca-bioblitz-tickets-2003830495955",
       venue: "Laguna Seca Open Space Preserve",
       registration: REGISTRATION_REQUIRED,
@@ -10446,14 +10453,6 @@ const CORRECTIONS = [
       [/\bwith library staff\b/gi, "with a tech tutor"],
     ],
   })),
-  // The library's occurrence confirms October 18, the third Sunday, while its
-  // shared body says fourth Sunday. Keep the dated session and walk-in terms.
-  // https://sjpl.bibliocommons.com/events/6a02128243b41b3d0065b38d
-  // Evidence: docs/qa/2026-10-15-1207-fact-check.md.
-  {
-    date: "2026-10-18", url: "https://sjpl.bibliocommons.com/events/6a02128243b41b3d0065b38d",
-    copyReplacements: [[/\s+every fourth Sunday of the month\b/gi, ""]],
-  },
   // The occurrence and explicit date list confirm October 20, the third
   // Tuesday. Omit the incompatible second-Tuesday clause; preserve signup,
   // caregiver participation, age limits, and every published series date.
@@ -11469,6 +11468,17 @@ const FAMILY_GAME_ZONE_SEPTEMBER_ROOM = /\s*\b(?:The Friday, September 18 event 
 const FOPAL_UNVERIFIED_COUNT = /\b(?:over\s+)?70,?000\+?\s+(?=(?:new and gently used |used )?(?:books|items)\b)/gi;
 
 function staleEventCopyFor(event) {
+  // Edenvale reused the fourth-Sunday text on Oct 18 and Dec 13. Keep
+  // the dated session and remove that phrase only on a conflicting Sunday.
+  // https://sjpl.bibliocommons.com/v2/events/6aecc7e4f4d1423e2ce5c79f
+  // https://sjpl.bibliocommons.com/v2/events/6a02128243b41b3d0065b38d
+  if (event?.title === "Nameless Anime Club" && event.venue === "Edenvale Library"
+      && /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/[a-f0-9]+\/?$/.test(event.url || "")) {
+    const day = new Date(`${event.date}T12:00:00Z`);
+    if (day.getUTCDay() === 0 && (day.getUTCDate() < 22 || day.getUTCDate() > 28)) {
+      return /\s+every fourth Sunday of the month\b/gi;
+    }
+  }
   // The organizer advertises 50,000-plus items. Omit the library calendar's
   // conflicting 70,000-item claim from both source copy and cached blurbs.
   // https://www.fopal.org/book-sale-info
@@ -11820,10 +11830,19 @@ export function applyVerifiedEventFacts(event, { preserveTicketSlotTime = false,
     };
   }
   const sjplId = /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/([a-f0-9]+)\/?(?:[?#].*)?$/.exec(event?.url || "")?.[1];
+  // Milpitas tags the club for teens and adults but also expressly
+  // welcomes children attending with caregivers. Check raw and reviewed copy.
+  // https://sccl.bibliocommons.com/events/6934d94204caba2f00d3a3dd
+  // https://sccl.bibliocommons.com/events/6934d94204caba2f00d3a3de
+  if (event?.source === "Santa Clara County Library" && event.venue === "Milpitas Library"
+      && event.title === "Mend with Friends" && !event.kidFriendly
+      && /Children are welcome to (?:accompany their caregiver and learn alongside them|attend and learn with their caregivers)\./i.test(event.description || "")) {
+    event = { ...event, kidFriendly: true };
+  }
   // SJPL lists this recurring Joyce Ellington series as family entertainment.
   // https://sjpl.bibliocommons.com/v2/events/6aa4453c65abe8002a78720d
   if (sjplId && event.source === "San Jose Public Library" && event.venue === "Joyce Ellington Library"
-      && event.title === "Game On at the Library" && /\bboard games?\b/i.test(event.description || "")
+      && /^Game On at the Library$/i.test(event.title || "") && /\bboard games?\b/i.test(event.description || "")
       && event.category !== "family") {
     event = { ...event, category: "family" };
   }

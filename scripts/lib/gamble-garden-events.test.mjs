@@ -195,6 +195,37 @@ test("Gamble does not treat an instructor's family biography as the class audien
   assert.equal(events[0].description, "Create spring floral arrangements with Jacqueline Pham.");
 });
 
+test("Gamble retains published age limits and both class prices beyond the opening sentence", async (t) => {
+  const { events } = await scrape(t, { rows: [{ ...row, title: "Itajime Workshop" }], html: `
+    <div class="tribe-events-single-event-description">
+      <p>Learn paper dyeing.</p><p>Audience: Ages 13+</p>
+      <p>Non-Member Cost: $95&nbsp;| Member Cost: $75</p>
+      <h2>Instructor Bio</h2><p>She teaches children.</p>
+    </div>` });
+  const [event] = events;
+  assert.equal(event.cost, "paid");
+  assert.equal(event.costNote, "$95 general admission. $75 for Gamble Garden members.");
+  assert.equal(event.attendanceNote, event.costNote + " Ages 13 and up.");
+  assert.equal(event.kidFriendly, false);
+  assert.equal(event.description, "Learn paper dyeing.");
+});
+
+test("Gamble member-only free tours keep public prices and the minimum age", async (t) => {
+  const { events } = await scrape(t, { rows: [{ ...row, title: "February Tour of Gamble House and Garden",
+    description: "<p>Appropriate for adults and children age 10 and up.</p><p>Members: FREE</p><p><strong>Non-members</strong>: $15 adults, $5 under 18.</p>" }] });
+  assert.equal(events[0].cost, "paid");
+  assert.equal(events[0].kidFriendly, true);
+  assert.equal(events[0].attendanceNote, "$15 for nonmember adults and $5 for nonmembers under 18. Free for Gamble Garden members. Ages 10 and up.");
+});
+
+test("Gamble classes keep their topic when the excerpt mentions a garden and the price list is incomplete", async (t) => {
+  const { events } = await scrape(t, { rows: [{ ...row, title: "Peony Flower Arranging",
+    description: "Work with garden flowers in a hands-on class. Member Cost: $32." }] });
+  assert.equal(events[0].category, "education");
+  assert.equal(events[0].cost, null);
+  assert.equal(events[0].attendanceNote, undefined);
+});
+
 test("Gamble keeps an explicit audience before its instructor biography", async (t) => {
   const { events } = await scrape(t, { rows: [{ ...row, title: "Guided Tour" }], html: `
     <div class="tribe-events-single-event-description">

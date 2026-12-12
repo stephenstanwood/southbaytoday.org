@@ -4203,7 +4203,7 @@
       "venue": "Gamble Garden",
       "address": "1431 Waverley Street, Palo Alto, CA, 94301",
       "city": "palo-alto",
-      "category": "outdoor",
+      "category": "education",
       "cost": null,
       "description": "Create stunning spring floral arrangements under the expert guidance of Jacqueline Pham, owner of Phamily Peony Garden in Los Altos Hills.",
       "url": "https://www.gamblegarden.org/event/peony_arranging/",
@@ -4225,15 +4225,17 @@
       "address": "1431 Waverley Street, Palo Alto, CA, 94301",
       "city": "palo-alto",
       "category": "education",
-      "cost": null,
+      "cost": "paid",
       "description": "Learn this exciting Japanese technique (Itajime) of folding and dyeing paper inspired by the cheerful springtime colors of the garden.",
       "url": "https://www.gamblegarden.org/event/itajime/",
       "source": "Gamble Garden",
-      "kidFriendly": true,
+      "kidFriendly": false,
       "audienceAge": "all",
       "blurb": "Learn the Japanese Itajime technique of folding and dyeing paper at Gamble Garden.",
       "photoRef": "places/ChIJ0yK_PBm7j4ARbWeM5E9YaJA/photos/AV-0GLeFS44Q7W_F4-TCPniBu9p9aVkzakXyHvnm0DXItd6cxPZ3HO8TVEufJZoAEJCRU2OtB-CxdGCODOQjs2Oe67Ual_N69uglX_d1NbZQN-G2JA7DzDHQ3WoRoAIkmaptyqb4O1CFt9UqV8RMy-AUG_gbgMMkBGdphLUpm84598RndL9Ba5l-nlNpO3r_mk9XlzjbQD68TopRHBA-mv8cwpw6z87aUyVgDyI_GP8F42UKgQsfffC1WiVqJRpWN-GZBja2kn2V6zRU43-8ivFpmQpRuvQF6sX4f_Hgz2pd2uOESI1KiD65ggo4RdmdIkausA2vXjV8Q5__IPPUBU-2t63sd2mDaVo_Gj1mjOt1zyMhBDOE8-d2cC2za43_YQV7kk_SegQap3M_srhjQUAz2ZJGLlGuJqs",
-      "firstSeenAt": "2026-08-29T03:12:21.234Z"
+      "firstSeenAt": "2026-08-29T03:12:21.234Z",
+      "costNote": "$95 general admission. $75 for Gamble Garden members.",
+      "attendanceNote": "$95 general admission. $75 for Gamble Garden members. Ages 13 and up."
     },
     {
       "id": "ea63c669d798",
@@ -4500,8 +4502,8 @@
       "venue": "Gamble Garden",
       "address": "1431 Waverley Street, Palo Alto, CA, 94301",
       "city": "palo-alto",
-      "category": "outdoor",
-      "cost": null,
+      "category": "education",
+      "cost": "paid",
       "description": "Every gardener knows the feeling: turn your back for a week, and suddenly something uninvited has taken over.",
       "url": "https://www.gamblegarden.org/event/weeds101/",
       "source": "Gamble Garden",
@@ -4509,7 +4511,9 @@
       "audienceAge": "all",
       "blurb": "Learn to identify common garden weeds and how to manage them before they take over.",
       "photoRef": "places/ChIJ0yK_PBm7j4ARbWeM5E9YaJA/photos/AV-0GLeFS44Q7W_F4-TCPniBu9p9aVkzakXyHvnm0DXItd6cxPZ3HO8TVEufJZoAEJCRU2OtB-CxdGCODOQjs2Oe67Ual_N69uglX_d1NbZQN-G2JA7DzDHQ3WoRoAIkmaptyqb4O1CFt9UqV8RMy-AUG_gbgMMkBGdphLUpm84598RndL9Ba5l-nlNpO3r_mk9XlzjbQD68TopRHBA-mv8cwpw6z87aUyVgDyI_GP8F42UKgQsfffC1WiVqJRpWN-GZBja2kn2V6zRU43-8ivFpmQpRuvQF6sX4f_Hgz2pd2uOESI1KiD65ggo4RdmdIkausA2vXjV8Q5__IPPUBU-2t63sd2mDaVo_Gj1mjOt1zyMhBDOE8-d2cC2za43_YQV7kk_SegQap3M_srhjQUAz2ZJGLlGuJqs",
-      "firstSeenAt": "2026-08-10T11:07:59.099Z"
+      "firstSeenAt": "2026-08-10T11:07:59.099Z",
+      "costNote": "$40 general admission. $32 for Gamble Garden members.",
+      "attendanceNote": "$40 general admission. $32 for Gamble Garden members."
     },
     {
       "id": "envvolunteers-b4e1a682fc9e876b",
@@ -4542,8 +4546,8 @@
       "venue": "Gamble Garden",
       "address": "1431 Waverley Street, Palo Alto, CA, 94301",
       "city": "palo-alto",
-      "category": "outdoor",
-      "cost": null,
+      "category": "education",
+      "cost": "paid",
       "description": "Not every insect in your garden is out to get your plants — some of them are actually working for you.",
       "url": "https://www.gamblegarden.org/event/bughelpers/",
       "source": "Gamble Garden",
@@ -4551,7 +4555,9 @@
       "audienceAge": "all",
       "blurb": "Learn which garden insects actually help your plants instead of harming them.",
       "photoRef": "places/ChIJ0yK_PBm7j4ARbWeM5E9YaJA/photos/AV-0GLeFS44Q7W_F4-TCPniBu9p9aVkzakXyHvnm0DXItd6cxPZ3HO8TVEufJZoAEJCRU2OtB-CxdGCODOQjs2Oe67Ual_N69uglX_d1NbZQN-G2JA7DzDHQ3WoRoAIkmaptyqb4O1CFt9UqV8RMy-AUG_gbgMMkBGdphLUpm84598RndL9Ba5l-nlNpO3r_mk9XlzjbQD68TopRHBA-mv8cwpw6z87aUyVgDyI_GP8F42UKgQsfffC1WiVqJRpWN-GZBja2kn2V6zRU43-8ivFpmQpRuvQF6sX4f_Hgz2pd2uOESI1KiD65ggo4RdmdIkausA2vXjV8Q5__IPPUBU-2t63sd2mDaVo_Gj1mjOt1zyMhBDOE8-d2cC2za43_YQV7kk_SegQap3M_srhjQUAz2ZJGLlGuJqs",
-      "firstSeenAt": "2026-10-06T02:19:52.514Z"
+      "firstSeenAt": "2026-10-06T02:19:52.514Z",
+      "costNote": "$40 general admission. $32 for Gamble Garden members.",
+      "attendanceNote": "$40 general admission. $32 for Gamble Garden members."
     },
     {
       "id": "gamblegarden-c25ddc08682ef562",
@@ -4588,7 +4594,7 @@
       "address": "1431 Waverley Street, Palo Alto, CA, 94301",
       "city": "palo-alto",
       "category": "outdoor",
-      "cost": null,
+      "cost": "paid",
       "description": "Step back in time to explore the life of Elizabeth Gamble and her historic house and gardens.",
       "url": "https://www.gamblegarden.org/event/januarytour-2/",
       "source": "Gamble Garden",
@@ -4596,7 +4602,9 @@
       "audienceAge": "all",
       "blurb": "Tour the historic Gamble House and its gardens on a Tuesday afternoon while learning about the life of Elizabeth Gamble.",
       "photoRef": "places/ChIJ0yK_PBm7j4ARbWeM5E9YaJA/photos/AV-0GLeFS44Q7W_F4-TCPniBu9p9aVkzakXyHvnm0DXItd6cxPZ3HO8TVEufJZoAEJCRU2OtB-CxdGCODOQjs2Oe67Ual_N69uglX_d1NbZQN-G2JA7DzDHQ3WoRoAIkmaptyqb4O1CFt9UqV8RMy-AUG_gbgMMkBGdphLUpm84598RndL9Ba5l-nlNpO3r_mk9XlzjbQD68TopRHBA-mv8cwpw6z87aUyVgDyI_GP8F42UKgQsfffC1WiVqJRpWN-GZBja2kn2V6zRU43-8ivFpmQpRuvQF6sX4f_Hgz2pd2uOESI1KiD65ggo4RdmdIkausA2vXjV8Q5__IPPUBU-2t63sd2mDaVo_Gj1mjOt1zyMhBDOE8-d2cC2za43_YQV7kk_SegQap3M_srhjQUAz2ZJGLlGuJqs",
-      "firstSeenAt": "2026-11-18T04:34:23.991Z"
+      "firstSeenAt": "2026-11-18T04:34:23.991Z",
+      "costNote": "$15 for nonmember adults and $5 for nonmembers under 18. Free for Gamble Garden members.",
+      "attendanceNote": "$15 for nonmember adults and $5 for nonmembers under 18. Free for Gamble Garden members. Ages 10 and up."
     },
     {
       "id": "gamblegarden-3f5658479b4eb1be",
@@ -4609,7 +4617,7 @@
       "address": "1431 Waverley Street, Palo Alto, CA, 94301",
       "city": "palo-alto",
       "category": "outdoor",
-      "cost": null,
+      "cost": "paid",
       "description": "Step back in time to explore the life of Elizabeth Gamble and her historic house and gardens.",
       "url": "https://www.gamblegarden.org/event/februarytour-2/",
       "source": "Gamble Garden",
@@ -4617,7 +4625,9 @@
       "audienceAge": "all",
       "blurb": "Walk through Gamble Garden in Palo Alto and hear how Elizabeth Gamble lived in her historic house, starting at 1:30 PM.",
       "photoRef": "places/ChIJ0yK_PBm7j4ARbWeM5E9YaJA/photos/AV-0GLeFS44Q7W_F4-TCPniBu9p9aVkzakXyHvnm0DXItd6cxPZ3HO8TVEufJZoAEJCRU2OtB-CxdGCODOQjs2Oe67Ual_N69uglX_d1NbZQN-G2JA7DzDHQ3WoRoAIkmaptyqb4O1CFt9UqV8RMy-AUG_gbgMMkBGdphLUpm84598RndL9Ba5l-nlNpO3r_mk9XlzjbQD68TopRHBA-mv8cwpw6z87aUyVgDyI_GP8F42UKgQsfffC1WiVqJRpWN-GZBja2kn2V6zRU43-8ivFpmQpRuvQF6sX4f_Hgz2pd2uOESI1KiD65ggo4RdmdIkausA2vXjV8Q5__IPPUBU-2t63sd2mDaVo_Gj1mjOt1zyMhBDOE8-d2cC2za43_YQV7kk_SegQap3M_srhjQUAz2ZJGLlGuJqs",
-      "firstSeenAt": "2026-11-18T04:34:23.991Z"
+      "firstSeenAt": "2026-11-18T04:34:23.991Z",
+      "costNote": "$15 for nonmember adults and $5 for nonmembers under 18. Free for Gamble Garden members.",
+      "attendanceNote": "$15 for nonmember adults and $5 for nonmembers under 18. Free for Gamble Garden members. Ages 10 and up."
     },
     {
       "id": "sanjosetheaters-35d5183ac2536012",
@@ -7407,7 +7417,7 @@
       ],
       "url": "https://sccl.bibliocommons.com/events/6934d94204caba2f00d3a3dd",
       "source": "Santa Clara County Library",
-      "kidFriendly": false,
+      "kidFriendly": true,
       "audienceAge": "all",
       "blurb": "Bring a damaged stuffed animal or clothing that needs a button or patch, and mend it with others.",
       "photoRef": "places/ChIJndQ-LdTIj4ARBgBr-nlY0eY/photos/AV-0GLeQs71XYKZ2OuJx46ukxEOeW_-HFDuq3lGyR87N7Wx73Sa6wuhn7LU1QGcyGdUw2fe3w41mQJv1MKWyWq5Z5_g8c27t-OLJF4IPQFF4E5pDASgrgNwbUEWE-hXFypSbYJKpO_bsXg18w-Y_cLMGRqlFPo1avbpUaYBAKUPGK4Xyi65fFvEXXrDLgDJoxAwKSz87vPOoz2kQZrADPD0mnY-Gh8Oi_PbsBEH9w3E0ycSvhOXmRGrzSffgl80JWLh1RVBC6jd3AHlDDbktBnwoPZyFZ765vSIO7pRSHNJ42PunB-75Kk_SlVmt7E4qTEy1SzMtznv_L2IP_D8-uOfAY2E7wxhWK95CVincZZ9Jay6Fw6MdId_tZAPf9ZK0Wj3tKOOPQ7B2ytzDJCMmdsG8gXl4L1pX",
@@ -8590,7 +8600,7 @@
       "address": "3700 Middlefield Rd Palo Alto",
       "city": "palo-alto",
       "registration": "full",
-      "category": "community",
+      "category": "education",
       "cost": "free",
       "description": "Preserve your old photographs, home movies, records and cassettes! To book, check the Vintage Media Lab page. If appointments are available for the month, select Book@Mitchell Park near the top of the page. Otherwise, check back on the first Monday of the month. A skilled volunteer or staff member will be there to help during each appointment. Each person can book one two-hour appointment per week. Space and time in the Vintage Media Lab are limited. Please be considerate when using lab equipment and storage, and keep the space clean. Bring your vintage media and a way to save your files, such as an SD card, a USB drive, or an external drive. The library recommends bringing a laptop.",
       "sourceAudiences": [
@@ -10246,7 +10256,7 @@
       "address": "3700 Middlefield Rd Palo Alto",
       "city": "palo-alto",
       "registration": "full",
-      "category": "community",
+      "category": "education",
       "cost": "free",
       "description": "Preserve your old photographs, home movies, records and cassettes! To book, check the Vintage Media Lab page. If appointments are available for the month, select Book@Mitchell Park near the top of the page. Otherwise, check back on the first Monday of the month. A skilled volunteer or staff member will be there to help during each appointment. Each person can book one two-hour appointment per week. Space and time in the Vintage Media Lab are limited. Please be considerate when using lab equipment and storage, and keep the space clean. Bring your vintage media and a way to save your files, such as an SD card, a USB drive, or an external drive. The library recommends bringing a laptop.",
       "sourceAudiences": [
@@ -10273,7 +10283,7 @@
       "address": "3700 Middlefield Rd Palo Alto",
       "city": "palo-alto",
       "registration": "full",
-      "category": "community",
+      "category": "education",
       "cost": "free",
       "description": "Preserve your old photographs, home movies, records and cassettes! To book, check the Vintage Media Lab page. If appointments are available for the month, select Book@Mitchell Park near the top of the page. Otherwise, check back on the first Monday of the month. A skilled volunteer or staff member will be there to help during each appointment. Each person can book one two-hour appointment per week. Space and time in the Vintage Media Lab are limited. Please be considerate when using lab equipment and storage, and keep the space clean. Bring your vintage media and a way to save your files, such as an SD card, a USB drive, or an external drive. The library recommends bringing a laptop.",
       "sourceAudiences": [
@@ -10300,7 +10310,7 @@
       "address": "3700 Middlefield Rd Palo Alto",
       "city": "palo-alto",
       "registration": "appointment-only",
-      "category": "community",
+      "category": "education",
       "cost": "free",
       "description": "Preserve your old photographs, home movies, records and cassettes! To book, check the Vintage Media Lab page. If appointments are available for the month, select Book@Mitchell Park near the top of the page. Otherwise, check back on the first Monday of the month. A skilled volunteer or staff member will be there to help during each appointment. Each person can book one two-hour appointment per week. Space and time in the Vintage Media Lab are limited. Please be considerate when using lab equipment and storage, and keep the space clean. Bring your vintage media and a way to save your files, such as an SD card, a USB drive, or an external drive. The library recommends bringing a laptop.",
       "sourceAudiences": [
@@ -11194,7 +11204,7 @@
       "address": "3700 Middlefield Rd Palo Alto",
       "city": "palo-alto",
       "registration": "appointment-only",
-      "category": "community",
+      "category": "education",
       "cost": "free",
       "description": "Preserve your old photographs, home movies, records and cassettes! To book, check the Vintage Media Lab page. If appointments are available for the month, select Book@Mitchell Park near the top of the page. Otherwise, check back on the first Monday of the month. A skilled volunteer or staff member will be there to help during each appointment. Each person can book one two-hour appointment per week. Space and time in the Vintage Media Lab are limited. Please be considerate when using lab equipment and storage, and keep the space clean. Bring your vintage media and a way to save your files, such as an SD card, a USB drive, or an external drive. The library recommends bringing a laptop.",
       "sourceAudiences": [
@@ -12200,7 +12210,7 @@
       "address": "3700 Middlefield Rd Palo Alto",
       "city": "palo-alto",
       "registration": "appointment-only",
-      "category": "community",
+      "category": "education",
       "cost": "free",
       "description": "Preserve your old photographs, home movies, records and cassettes! To book, check the Vintage Media Lab page. If appointments are available for the month, select Book@Mitchell Park near the top of the page. Otherwise, check back on the first Monday of the month. A skilled volunteer or staff member will be there to help during each appointment. Each person can book one two-hour appointment per week. Space and time in the Vintage Media Lab are limited. Please be considerate when using lab equipment and storage, and keep the space clean. Bring your vintage media and a way to save your files, such as an SD card, a USB drive, or an external drive. The library recommends bringing a laptop.",
       "sourceAudiences": [
@@ -12435,7 +12445,7 @@
       ],
       "url": "https://sccl.bibliocommons.com/events/6934d94204caba2f00d3a3de",
       "source": "Santa Clara County Library",
-      "kidFriendly": false,
+      "kidFriendly": true,
       "audienceAge": "all",
       "blurb": "Bring a damaged stuffed animal or clothing that needs a button or patch, and mend it with others.",
       "photoRef": "places/ChIJndQ-LdTIj4ARBgBr-nlY0eY/photos/AV-0GLeQs71XYKZ2OuJx46ukxEOeW_-HFDuq3lGyR87N7Wx73Sa6wuhn7LU1QGcyGdUw2fe3w41mQJv1MKWyWq5Z5_g8c27t-OLJF4IPQFF4E5pDASgrgNwbUEWE-hXFypSbYJKpO_bsXg18w-Y_cLMGRqlFPo1avbpUaYBAKUPGK4Xyi65fFvEXXrDLgDJoxAwKSz87vPOoz2kQZrADPD0mnY-Gh8Oi_PbsBEH9w3E0ycSvhOXmRGrzSffgl80JWLh1RVBC6jd3AHlDDbktBnwoPZyFZ765vSIO7pRSHNJ42PunB-75Kk_SlVmt7E4qTEy1SzMtznv_L2IP_D8-uOfAY2E7wxhWK95CVincZZ9Jay6Fw6MdId_tZAPf9ZK0Wj3tKOOPQ7B2ytzDJCMmdsG8gXl4L1pX",
@@ -12967,7 +12977,7 @@
       "address": "3700 Middlefield Rd Palo Alto",
       "city": "palo-alto",
       "registration": "appointment-only",
-      "category": "community",
+      "category": "education",
       "cost": "free",
       "description": "Preserve your old photographs, home movies, records and cassettes! To book, check the Vintage Media Lab page. If appointments are available for the month, select Book@Mitchell Park near the top of the page. Otherwise, check back on the first Monday of the month. A skilled volunteer or staff member will be there to help during each appointment. Each person can book one two-hour appointment per week. Space and time in the Vintage Media Lab are limited. Please be considerate when using lab equipment and storage, and keep the space clean. Bring your vintage media and a way to save your files, such as an SD card, a USB drive, or an external drive. The library recommends bringing a laptop.",
       "sourceAudiences": [
@@ -13327,7 +13337,7 @@
       "address": "3700 Middlefield Rd Palo Alto",
       "city": "palo-alto",
       "registration": "appointment-only",
-      "category": "community",
+      "category": "education",
       "cost": "free",
       "description": "Preserve your old photographs, home movies, records and cassettes! To book, check the Vintage Media Lab page. If appointments are available for the month, select Book@Mitchell Park near the top of the page. Otherwise, check back on the first Monday of the month. A skilled volunteer or staff member will be there to help during each appointment. Each person can book one two-hour appointment per week. Space and time in the Vintage Media Lab are limited. Please be considerate when using lab equipment and storage, and keep the space clean. Bring your vintage media and a way to save your files, such as an SD card, a USB drive, or an external drive. The library recommends bringing a laptop.",
       "sourceAudiences": [
@@ -13512,7 +13522,7 @@
       "address": "3700 Middlefield Rd Palo Alto",
       "city": "palo-alto",
       "registration": "appointment-only",
-      "category": "community",
+      "category": "education",
       "cost": "free",
       "description": "Preserve your old photographs, home movies, records and cassettes! To book, check the Vintage Media Lab page. If appointments are available for the month, select Book@Mitchell Park near the top of the page. Otherwise, check back on the first Monday of the month. A skilled volunteer or staff member will be there to help during each appointment. Each person can book one two-hour appointment per week. Space and time in the Vintage Media Lab are limited. Please be considerate when using lab equipment and storage, and keep the space clean. Bring your vintage media and a way to save your files, such as an SD card, a USB drive, or an external drive. The library recommends bringing a laptop.",
       "sourceAudiences": [
@@ -18311,7 +18321,7 @@
       "venue": "Los Altos Library",
       "address": "13 S. San Antonio Road, Los Altos, CA 94022",
       "city": "los-altos",
-      "category": "community",
+      "category": "education",
       "cost": "free",
       "description": "Wildlife photographer Joan Sparks shares images of owls, hawks, falcons, vultures, and eagles. Learn how these birds of prey, known as raptors, are adapted for life in the wild. Some may even live near you.",
       "sourceAudiences": [
@@ -18849,7 +18859,7 @@
       "venue": "Joyce Ellington Library",
       "address": "491 E. Empire St San Jose",
       "city": "san-jose",
-      "category": "education",
+      "category": "family",
       "cost": "free",
       "description": "Play board games at the Joyce Ellington Branch every Sunday at 1:00 p.m. Choose from a large selection of new and classic games for all ages. Bring your family and friends, roll the dice, and enjoy some friendly competition! No registration required.",
       "sourceAudiences": [
@@ -18901,9 +18911,9 @@
       "venue": "Edenvale Library",
       "address": "101 Branham Lane East San Jose",
       "city": "san-jose",
-      "category": "education",
+      "category": "arts",
       "cost": "free",
-      "description": "Do you enjoy anime and manga? Join Edenvale Branch Library's Nameless Anime Club every fourth Sunday of the month! Watch classic anime and newer series while making new friends! Participants are welcome to drop in anytime during our program. We hope to see you there! Free. No registration required.",
+      "description": "Do you enjoy anime and manga? Join Edenvale Branch Library's Nameless Anime Club! Watch classic anime and newer series while making new friends! Participants are welcome to drop in anytime during our program. We hope to see you there! Free. No registration required.",
       "sourceAudiences": [
         "Adults, ages 18+",
         "Pre-Teens, ages 10-12",
@@ -31197,12 +31207,12 @@
       "venue": "Laguna Seca Open Space Preserve",
       "address": "Laguna Seca, Coyote Valley",
       "city": "san-jose",
-      "category": "community",
+      "category": "outdoor",
       "cost": null,
       "description": "A community event to document plants and animals in Coyote Valley.",
       "url": "https://www.eventbrite.com/e/laguna-seca-bioblitz-tickets-2003830495955",
       "source": "City Newsletter",
-      "kidFriendly": false,
+      "kidFriendly": true,
       "registration": "required",
       "attendanceNote": "Register with Keep Coyote Creek Beautiful for access to the preserve.",
       "audienceAge": "all",
@@ -33992,7 +34002,7 @@
       "venue": "Hohbach Hall",
       "address": "557 Escondido Mall, Stanford, CA 94305",
       "city": "palo-alto",
-      "category": "arts",
+      "category": "community",
       "cost": null,
       "attendanceNote": "Room 118.",
       "description": "",

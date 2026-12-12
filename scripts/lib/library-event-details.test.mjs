@@ -6,6 +6,15 @@ import { biblioEventOccurrence, correctSccLibraryAccessibilityContact, libraryEv
 const ongoingFixture = JSON.parse(readFileSync(new URL("./fixtures/biblio-ongoing-halloween-2026.json", import.meta.url)));
 const midnightWindowFixture = JSON.parse(readFileSync(new URL("./fixtures/sccl-teen-burton-2026-10-23.json", import.meta.url)));
 
+test("library categories follow the program across branches and copy revisions", async () => {
+  const { inferCategory } = await import("../generate-events.mjs");
+  for (const venue of ["Mitchell Park Library", "Rinconada Library"]) {
+    assert.equal(inferCategory("Vintage Media Lab", "A skilled volunteer helps at each appointment.", "", venue), "education");
+  }
+  assert.equal(inferCategory("Warlords of the Air: Raptors", "Join wildlife photographer Joan Sparks.", "", "Los Altos Library"), "education");
+  assert.equal(inferCategory("Nameless Anime Club", "Drop in to watch anime.", "", "Edenvale Library"), "arts");
+});
+
 test("Calabazas STEAM Club is educational even when one session names an art project", async () => {
   const { inferCategory } = await import("../generate-events.mjs");
   const description = "Hands-on robotics, engineering, and science. December 2 - The Art of Pixels; December 9 - Robot Petting Zoo.";
