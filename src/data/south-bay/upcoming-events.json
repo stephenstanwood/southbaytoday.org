@@ -7130,7 +7130,7 @@
       "city": "san-jose",
       "registration": "closed",
       "registrationClosesBy": "2026-12-11T20:00:00.000Z",
-      "category": "family",
+      "category": "education",
       "cost": "free",
       "description": "Kids in grades 4–8 will learn JavaScript coding and robotics with Sphero Bolt robots and iPads. They'll learn to roll and aim a robot, control its LEDs, change its heading, and detect collisions. Seating is limited. The December 12 session repeats the December 5 class. On December 12, students who missed the December 5 class have priority. All materials will be provided. Free. Register in advance to reserve a seat. This series is taught in English only. This is a repeat of the Winter 2026 class. Advance registration closes at 12 PM the day before class. If seats are still available, students in grades 4–8 can walk in and sign in before 3 PM on Saturday. Maximum class size is 15. Although the class is scheduled from 3 to 4:30 PM, students who finish their projects early are welcome to leave early. Sábado 12 de diciembre de 2026, de 3:00 a 4:30 p.m. Niños y niñas de 4.º a 8.º grado aprenderán programación en JavaScript y robótica utilizando robots Sphero Bolt y iPads. Los participantes explorarán cómo hacer rodar y dirigir el robot, controlar las luces LED, cambiar la orientación, detectar colisiones y mucho más. El cupo es limitado. La sesión del 12 de diciembre repite la clase del 5 de diciembre. Ese día se dará prioridad a los estudiantes que no hayan asistido a la sesión del 5 de diciembre. Todos los materiales serán proporcionados. Gratis. Inscríbase con antelación para reservar un lugar. Esta serie se imparte únicamente en inglés. La inscripción cierra a las 12 p.m. el día antes de la clase. Si quedan espacios disponibles, los alumnos de grado 4 a 8 pueden venir el sábado e inscribirse antes de las 15:00. La clase tiene un cupo máximo de 15 alumnos. Aunque la clase está programada de 3 a 4:30 p.m., los alumnos que terminan sus proyectos antes podrán retirarse si lo desean. Mọi Người Đều Có Thể Lập Trình: Robot Sphero Bolt với Ứng Dụng Sphero Edu. Thứ Bảy, ngày 12 tháng 12 năm 2026, từ 3:00 chiều đến 4:30 chiều. Trẻ em từ lớp 4 đến lớp 8 sẽ học lập trình JavaScript và robot với Sphero Bolt và iPad! Học cách lăn, nhắm mục tiêu, điều khiển các đèn LED, thay đổi hướng và phát hiện sự va chạm, và nhiều hơn nữa! Số lượng chỗ ngồi có hạn. Buổi học ngày 12 tháng 12 là buổi học được lặp lại của buổi học ngày 5 tháng 12. Buổi học ngày 12 tháng 12, ưu tiên sẽ được dành cho những học sinh chưa tham gia buổi học ngày 5 tháng 12. Tất cả những dụng cụ cần thiết sẽ được chuẩn bị sẵn cho các học sinh khi vào lớp. Miễn phí. Vui lòng ghi danh trước để giữ chỗ. Lớp học chỉ được dạy bằng tiếng Anh. Thời hạn ghi danh kết thúc vào 12 giờ trưa ngày trước khi lớp học bắt đầu. Tuy nhiên, nếu vẫn còn chỗ trống, học sinh lớp 4-8 có thể đến trực tiếp vào thứ Bảy nếu đến trước 3 giờ chiều để điểm danh. Lớp học tối đa là 15 học sinh. Mặc dù lớp học được lên lịch từ 3 đến 4 giờ 30 chiều, nhưng học sinh nào hoàn thành bài tập sớm có thể về sớm.",
       "sourceAudiences": [
@@ -20601,7 +20601,7 @@
       "venue": "Rose Garden Library",
       "address": "1580 Naglee Ave. San Jose",
       "city": "san-jose",
-      "category": "community",
+      "category": "education",
       "cost": "free",
       "description": "Roll up, down, and all around our obstacle course with Sphero robots! You write the code that lets these rolling robots navigate through twists, turns, jumps, drops, and more!",
       "sourceAudiences": [
@@ -25243,10 +25243,10 @@
       "time": "11:00 AM",
       "endTime": "6:00 PM",
       "venue": "South Hall",
-      "address": "South Hall, Downtown San Jose",
+      "address": "435 S. Market Street, San José, CA 95110",
       "city": "san-jose",
-      "category": "arts",
-      "cost": null,
+      "category": "market",
+      "cost": "free",
       "description": "4th annual holiday market from San José Made with 250+ makers, artists, designers and bakers, plus a Mini Cat Town Kitten Lounge. Free admission, all ages. Runs Dec 12-13, 11 AM-6 PM each day.",
       "url": "https://www.sanjosemade.com/pages/winter-wonder-market-2026",
       "source": "City Newsletter",
@@ -25254,7 +25254,11 @@
       "audienceAge": "all",
       "blurb": "Shop holiday gifts from more than 250 makers, artists, designers, and bakers, then visit the Mini Cat Town Kitten Lounge.",
       "image": "https://www.sanjosemade.com/cdn/shop/files/2021-03_new-sjmade-website-welcome_v02-01_46861bea-e78a-4dae-a8be-a9c92456ddea_1200x667.png?v=1618590516",
-      "firstSeenAt": "2026-12-12T03:21:45.568Z"
+      "firstSeenAt": "2026-12-12T03:21:45.568Z",
+      "ongoing": true,
+      "startDate": "2026-12-12",
+      "endDate": "2026-12-13",
+      "attendanceNote": "Market admission is free. The optional Mini Cat Town kitten lounge costs $15 per person for 15 minutes."
     },
     {
       "id": "c500f492f281",
@@ -33669,10 +33673,10 @@
       "time": "3:00 PM",
       "endTime": null,
       "venue": "Downtown San Jose",
-      "address": "Downtown San Jose",
+      "address": "W. Santa Clara Street and Almaden Avenue, San José, CA 95113",
       "city": "san-jose",
       "category": "community",
-      "cost": null,
+      "cost": "paid",
       "description": "Run through downtown streets dressed as Santa Claus. Street closures will be in effect during the event.",
       "url": "https://www.santarunsv.com/Race/CA/SanJose/SantaRunSiliconValley",
       "source": "City Newsletter",
@@ -33680,7 +33684,9 @@
       "audienceAge": "all",
       "blurb": "Run through downtown streets dressed as Santa Claus, with street closures in effect along the course.",
       "photoRef": "places/ChIJXXPo5aLMj4ARsvYH9l4oNis/photos/AV-0GLcJs5M8oDzSM-5XQVjTuGHpHtC4Wu6_0btiOZPWgAJL_vHUWDxrcavPOmK8gmCtkoqPOggLKJJuA7VVMKyVioa6e9R0Pqw97M5F4e9NEN8y2ff7qEZuB6wuAPH74HDGJcU46utLcVBGZJCL6Ec2TGHBHscYEq94_3nh0vosx57SO9lC6Ec-u4GtvwCSFGmER9UxjEfG6M6tapJKVIUfRF5Bb02TuP0S-otZ_3M8Pk7Ptuw6dbaFOiw-6HPuXwr1IvoxIg2b7BJBEiEiIwulhPD0rIP5f37juBjzHanb5qtu8CraXAWT-oab20pPDWe2ARuelYKZGreFtbAzmtj-Y46cny5R1OWnualJnr9dUtrqyiLzHcvmWfEWLyd2EM1sz-b7djelvhplTKp0L4vrC0rzUA",
-      "firstSeenAt": "2026-12-12T03:21:45.568Z"
+      "firstSeenAt": "2026-12-12T03:21:45.568Z",
+      "registration": "required",
+      "attendanceNote": "The 5K starts at 3 PM. The Kids Reindeer Dash for ages 2–7 starts at 4:30 PM at the finish line, 125 S. Market Street."
     },
     {
       "id": "tm-G5vYZ_onRX7DO",

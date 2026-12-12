@@ -3813,7 +3813,7 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
   // Library science and technology workshops teach through hands-on projects.
   // Hillview lists its stop-motion animation workshop under STEAM.
   if (/\blibrary\b/.test(venueLower)
-    && /^(?:engineering explorers|stea?m club|computer science education week|fun with micro\s*:\s*bit and microblocks|make a holiday stop[- ]motion animation)(?:\s*:|$)/.test(titleLower.trim())) return "education";
+    && /^(?:engineering explorers|stea?m club|everyone can code|computer science education week|fun with micro\s*:\s*bit and microblocks|make a holiday stop[- ]motion animation)(?:\s*:|$)/.test(titleLower.trim())) return "education";
   // SJPL lists Teens Reach meetings as volunteer opportunities. Descriptions
   // mention children's programs and training that the volunteers help provide.
   // https://www.sjpl.org/teens/teensreach/
@@ -3836,6 +3836,7 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
   // Holiday vendor markets often mention music and family activities in
   // their descriptions. A separately titled concert still counts as music.
   if (/^holiday\s+(?:market(?:place)?|bazaar)(?:\s*[-–—:]\s*(?:indoor\s+)?(?:handmade\s+)?craft fair)?$/.test(titleLower.trim())) return "market";
+  if (/^(?:san jos[eé] )?winter wonder market$/.test(titleLower.trim())) return "market";
   // A ballet company's production remains performing arts even when its
   // title or score contains "symphony" (Nutcracker: Symphony of Lights).
   if (/\bballet(?:\s+company\s*:|(?:\s*[-–—]\s*ca)?\s+(?:presents|performs)\b)/.test(titleLower)) return "arts";

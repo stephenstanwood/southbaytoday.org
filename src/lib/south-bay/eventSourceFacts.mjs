@@ -666,6 +666,31 @@ const CORRECTIONS = [
     },
     appendAttendanceNote: SHARKS_BREAKAWAY_TICKET_NOTE,
   },
+  // The newsletter captured Saturday only. San José Made lists both days
+  // and sells timed kitten lounge tickets separately from market entry.
+  {
+    dateFrom: "2026-12-12",
+    dateThrough: "2026-12-13",
+    matches: event => event.url === "https://www.sanjosemade.com/pages/winter-wonder-market-2026"
+      && /^San Jos[eé] Winter Wonder Market$/i.test(event.title || ""),
+    facts: {
+      ongoing: true, startDate: "2026-12-12", endDate: "2026-12-13",
+      time: "11:00 AM", endTime: "6:00 PM", cost: "free",
+      address: "435 S. Market Street, San José, CA 95110",
+    },
+    appendAttendanceNote: "Market admission is free. The optional Mini Cat Town kitten lounge costs $15 per person for 15 minutes.",
+  },
+  // The 3 PM 5K and the later children's race have different start lines.
+  {
+    date: "2026-12-13",
+    matches: event => event.title === "Silicon Valley Santa Run"
+      && event.url === "https://www.santarunsv.com/Race/CA/SanJose/SantaRunSiliconValley",
+    facts: {
+      cost: "paid", registration: REGISTRATION_REQUIRED,
+      address: "W. Santa Clara Street and Almaden Avenue, San José, CA 95113",
+    },
+    appendAttendanceNote: "The 5K starts at 3 PM. The Kids Reindeer Dash for ages 2–7 starts at 4:30 PM at the finish line, 125 S. Market Street.",
+  },
   // Visit San Jose confirms the nightly run. Newsletter intake captured only December 9.
   // https://www.sanjose.org/events/snowfall-circle
   {

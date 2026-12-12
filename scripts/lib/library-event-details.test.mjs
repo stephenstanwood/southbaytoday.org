@@ -13,6 +13,14 @@ test("Calabazas STEAM Club is educational even when one session names an art pro
   assert.equal(inferCategory("Art Club", "Learn about painting and drawing.", "", "Calabazas Library"), "arts");
 });
 
+test("SJPL's Everyone Can Code workshops stay in Education for both age groups", async () => {
+  const { inferCategory } = await import("../generate-events.mjs");
+  assert.equal(inferCategory("Everyone Can Code: Sphero Parkour",
+    "Write code to navigate an obstacle course.", "", "Rose Garden Library", ["Kids, ages 5-10"]), "education");
+  assert.equal(inferCategory("Everyone Can Code: Sphero Bolt Robot with Sphero Edu App",
+    "Kids in grades 4–8 will learn JavaScript.", "", "King Library", ["Pre-Teens, ages 10-12"]), "education");
+});
+
 test("West Valley’s MicroBlocks coding workshop is educational for the listed ages", async () => {
   const { inferCategory } = await import("../generate-events.mjs");
   assert.equal(inferCategory(

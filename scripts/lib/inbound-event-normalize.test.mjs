@@ -6,6 +6,44 @@ import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFact
 import { VIRTUAL_TITLE_SIGNALS } from "../social/lib/content-rules.mjs";
 import { classifyAudienceAge } from "../../src/lib/south-bay/audienceAge.mjs";
 
+test("Winter Wonder Market covers both days and distinguishes the paid lounge from free entry", () => {
+  const market = {
+    id: "winter-market", cityKey: "san-jose", title: "San Jose Winter Wonder Market",
+    startsAt: "2026-12-12T11:00:00-08:00", endsAt: "2026-12-12T18:00:00-08:00",
+    location: "South Hall, Downtown San Jose", description: "Shop for gifts from local artists.",
+    sourceUrl: "https://www.sanjosemade.com/pages/winter-wonder-market-2026",
+  };
+  const get = (today) => fetchInboundEvents({ today, events: [market] }).map(e => applyVerifiedEventFacts(e));
+  const [sat] = get("2026-12-11");
+  const [sun] = get("2026-12-13");
+  assert.equal(sat.id, sun.id);
+  assert.equal(sat.date, "2026-12-12");
+  assert.equal(sun.date, "2026-12-13");
+  assert.equal(sun.ongoing, true);
+  assert.equal(sun.startDate, sat.date);
+  assert.equal(sat.endDate, sun.date);
+  assert.deepEqual([sun.time, sun.endTime, sun.category, sun.cost], ["11:00 AM", "6:00 PM", "market", "free"]);
+  assert.match(sun.attendanceNote, /\$15 per person for 15 minutes/);
+  assert.deepEqual(applyVerifiedEventFacts(sun), sun);
+  assert.deepEqual(get("2026-12-14"), []);
+  assert.equal(inferCategory("Live Music at Winter Wonder Market", "", "", "South Hall"), "music");
+  const separate = { title: "Kitten Lounge", date: sat.date, url: market.sourceUrl, cost: "paid" };
+  assert.deepEqual(applyVerifiedEventFacts(separate), separate);
+});
+
+test("Santa Run registration and starting lines stay specific to the December 13 race", () => {
+  const race = {
+    title: "Silicon Valley Santa Run", date: "2026-12-13", time: "3:00 PM", category: "community",
+    url: "https://www.santarunsv.com/Race/CA/SanJose/SantaRunSiliconValley",
+  };
+  const fixed = applyVerifiedEventFacts(race);
+  assert.deepEqual([fixed.category, fixed.cost, fixed.registration], ["community", "paid", "required"]);
+  assert.match(fixed.address, /Santa Clara Street and Almaden Avenue/);
+  assert.match(fixed.attendanceNote, /5K starts at 3 PM.*4:30 PM.*125 S. Market/);
+  const other = { ...race, title: "Virtual Santa Run" };
+  assert.deepEqual(applyVerifiedEventFacts(other), other);
+});
+
 test("Snowfall on the Circle stays listed throughout its verified nightly run", () => {
   const newsletter = {
     id: "snowfall-on-the-circle", cityKey: "san-jose", title: "Snowfall on the Circle",
