@@ -319,7 +319,7 @@ const CORRECTIONS = [
       description: "Make holiday gift bows from old books. Supplies are available on a first-come, first-served basis.",
       blurb: "Turn old books into holiday gift bows. Participants get supplies in order of arrival.",
     },
-    appendAttendanceNote: "Open to adults 18 and older. Optional signup sends an email reminder.",
+    appendAttendanceNote: "Open to adults 18 and older. Use the optional signup to receive an email reminder.",
   },
   // The library's signup panel names the booking methods and sets a five-gift
   // maximum. Its body gives conflicting instructions about exactly five gifts.
@@ -4615,7 +4615,7 @@ const CORRECTIONS = [
       && ![REGISTRATION_FULL, REGISTRATION_CLOSED, REGISTRATION_APPOINTMENT].includes(event.registration)
       && !/\bregistration\s+(?:is\s+)?(?:required|mandatory|(?:now\s+)?closed)\b|\b(?:this|the)\s+(?:event|program|session)\s+is\s+(?:now\s+)?(?:closed|full)\b|\bno\s+(?:walk|drop)[-\s]?ins\b|\bmust\s+(?:register|reserve|book)\b/i.test(`${event.description || ""} ${event.attendanceNote || ""}`),
     facts: { registration: REGISTRATION_NONE, registrationClosesBy: null },
-    appendAttendanceNote: "Appointments are optional. Walk-ins may start between 3 and 4:30 PM if space is available.",
+    appendAttendanceNote: "Appointments are optional. Walk-ins are welcome between 3 and 4:30 PM if space is available.",
   })),
   // The authenticated city email requires Eventbrite registration. Extraction
   // retained that sentence but lost the structured gate used by the planner.
@@ -6106,7 +6106,7 @@ const CORRECTIONS = [
       url: "https://isingsv.com/whatson/2024/12/21/holidays-the-mission-na4hf",
       endTime: "6:00 PM", cost: "paid", address: "500 El Camino Real, Santa Clara, CA 95053",
     },
-    appendAttendanceNote: "Ages 6 and up. Seating is reserved. Check the box office for availability for the 4:30 PM show.",
+    appendAttendanceNote: "Ages 6 and up. Seating is reserved. Ask the box office if tickets are available for the 4:30 PM show.",
   },
   // The calendar uses a short title and links to its timing page. The
   // production page gives the full title, family audience and ticket link.
@@ -7287,14 +7287,14 @@ const CORRECTIONS = [
       date: "2026-12-12",
       activity: "29965",
       costNote: "Announced fees: residents $25; nonresidents $31.",
-      attendanceNote: "The session is full and the city has a waitlist. Each attendee must preregister. Children must come with a registered adult.",
+      attendanceNote: "The session is full, and the city has a waitlist. Each attendee must preregister. Children must come with a registered adult.",
       copyReplacements: [[/, for all ages(?=\.)/i, ""]],
     },
     {
       date: "2026-12-17",
       activity: "29964",
       costNote: "Announced fees: residents $20; nonresidents $25.",
-      attendanceNote: "The session is full and the city has a waitlist. Preregistration is required for ages 2 to 11.",
+      attendanceNote: "The session is full, and the city has a waitlist. Preregistration is required for ages 2 to 11.",
       copyReplacements: [[/\bages 2\s*(?:[-–]|to)\s*12\b/gi, "ages 2 to 11"]],
     },
   ].map(({ date, activity, costNote, attendanceNote, copyReplacements }) => ({
@@ -8999,7 +8999,7 @@ const CORRECTIONS = [
       cost: "low",
       costNote: "Adults $5.23 resident / $7.32 nonresident. Children $10.45 resident / $13.59 nonresident.",
       registration: REGISTRATION_REQUIRED,
-      attendanceNote: "Preregistration is required for every attending child and adult. Register adults and children separately.",
+      attendanceNote: "Every attending child and adult must register in advance. Register adults and children separately.",
     },
   },
   // The city's race page publishes separate starts, fees, and audiences.
@@ -9037,7 +9037,7 @@ const CORRECTIONS = [
       costNote: "$10 for ages 13+. $20 for ages 2–12.",
       registration: REGISTRATION_REQUIRED,
     },
-    appendAttendanceNote: "Registration starts February 9. Register each attendee ages 2 and up. Ages 2–12 cost $20 and ages 13+ cost $10. Register children under 2 if they join the activities or need their own plate of food.",
+    appendAttendanceNote: "Registration starts February 9. Register everyone age 2 or older. Admission for ages 2–12 is $20. For ages 13 and up, it's $10. Register children under 2 if they join the activities or need their own plate of food.",
   },
   // The program page lists a 6 PM opening and ages 13–18. The calendar
   // lists 6:30 PM. Disclose the conflict while the calendar shows that start.

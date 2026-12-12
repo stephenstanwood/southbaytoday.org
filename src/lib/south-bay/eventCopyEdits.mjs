@@ -291,6 +291,15 @@ const PALO_ALTO_DROP_IN_TECH_PREP = [
   "Help is first come, first served. Bring your charged devices and have any passwords you'll need.",
 ];
 
+// A retained listing can still have the old note when verification appends
+// the revised one. Collapse only exact repeats, keeping booking updates.
+function appendedNoteEdits(original, reviewed) {
+  return [
+    [original, reviewed],
+    [` ${reviewed}`, (match, offset, note) => note.slice(0, offset).includes(reviewed) ? "" : match],
+  ];
+}
+
 const EDITS = {
   "The Tech Interactive": {
     title: [
@@ -492,6 +501,10 @@ const EDITS = {
     ],
     attendanceNote: [
       SJPL_FRONT_DESK_TICKET_EDIT,
+      ...appendedNoteEdits(
+        "Appointments are optional. Walk-ins may start between 3 and 4:30 PM if space is available.",
+        "Appointments are optional. Walk-ins are welcome between 3 and 4:30 PM if space is available.",
+      ),
       ...SJPL_TECH_APPOINTMENT_EDITS,
       SJPL_STORYTIME_CAREGIVER_EDIT,
       SJPL_TUTORING_AVAILABILITY_EDIT,
@@ -4363,6 +4376,14 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Design an object in Tinkercad and print it on a 3D printer at this monthly Monday club meeting.",
+        "At the club's monthly meeting on Monday, design an object in Tinkercad and print it on a 3D printer.",
+      ],
+      [
+        "Drop by Edenvale Library to watch anime old and new and meet fellow fans at Nameless Anime Club.",
+        "Meet fellow fans at Edenvale Library's Nameless Anime Club and watch classic and newer anime series.",
+      ],
+      [
         "Flow through a slow-paced, mindful yoga practice with certified instructor Jessica Sunday afternoon.",
         "On Sunday afternoon, certified instructor Jessica leads a slow, mindful yoga practice.",
       ],
@@ -5207,11 +5228,81 @@ const EDITS = {
     ],
     description: [
       ["Join Midpen staff for a fun workday of removing invasive French broom from", "Help Midpen staff remove invasive French broom from"],
+      [
+        /Join Midpen staff for a trail maintenance workday at ([A-Za-z ]+ Open Space Preserve) on ((?:a section of )?the [A-Za-z ]+ Trail)\./g,
+        "Help Midpen staff maintain $2 at $1.",
+      ],
+      [
+        "Join Midpen staff for a trail maintenance workday at Bear Creek Redwoods Open Space Preserve in the north area of the preserve on the Lower Pete Siemens and possibly Toad Hollow Trails.",
+        "Help Midpen staff maintain the Lower Pete Siemens Trail in the northern part of Bear Creek Redwoods Open Space Preserve. The crew may also work on the Toad Hollow Trail.",
+      ],
+      [
+        "Join Midpen staff for a trail maintenance workday at Sierra Azul Open Space Preserve on Mt. Umunhum Trail, offering spectacular views and diverse plant life.",
+        "Help Midpen staff maintain the Mt. Umunhum Trail at Sierra Azul Open Space Preserve. The trail offers sweeping views and a variety of plant life.",
+      ],
+      [
+        "Join Midpen staff for a fence maintenance workday at Bear Creek Redwoods Open Space Preserve near the horse stables in the north area of the preserve.",
+        "Help Midpen staff maintain fencing near the horse stables in the northern part of Bear Creek Redwoods Open Space Preserve.",
+      ],
+      [
+        /Feel refreshed on a late-winter morning stroll with (Docent Naturalists [^.]+) through meadow and creekside habitats to visit the historic Deer Hollow Farm\./g,
+        "Join $1 for a late-winter morning stroll through meadows and creekside habitats to historic Deer Hollow Farm.",
+      ],
+      [
+        "on a family-friendly hike looking for one of the most charismatic amphibians calling the Santa Cruz Mountains home: Newts!",
+        "on a family-friendly hike in search of newts, some of the most charismatic amphibians in the Santa Cruz Mountains.",
+      ],
+      [
+        /Learn about the importance of watersheds and the rich variety of plants, animals, and other living creatures that depend on them with (Docent Naturalists [^.]+)\./g,
+        "$1 explain why watersheds matter and how plants, animals, and other organisms depend on them.",
+      ],
+      [
+        "Hike one of the peninsula's iconic peaks while appreciating the twilight on an evening excursion with Docent Naturalists",
+        "Hike one of the Peninsula's iconic peaks at twilight with Docent Naturalists",
+      ],
+      [
+        "Want to connect to the living, breathing world of plants, other animals, water, and fresh air, and disconnect from the world of digital technology?",
+        "Take a break from digital devices. Enjoy the fresh air and notice the plants, animals, and water around you.",
+      ],
+      [
+        "Much of the Santa Cruz Mountains is part of a continuous swath of protected, public lands.",
+        "A continuous stretch of protected public land covers much of the Santa Cruz Mountains.",
+      ],
       ["for a leisurely paced hike at a limited-access area.", "for a leisurely hike in a limited-access area."],
       [
         /^Why "wildcard"\? Because you and other participants will help choose the route together depending on the weather, trail conditions, and how you feel\. Here's one possibility: Will the creek have water\?$/g,
         "Hikers will choose the route together based on the weather, trail conditions, and how the group feels.",
       ],
+    ],
+    blurb: [
+      [
+        "Help choose your own route with fellow hikers based on weather and trail conditions at Rancho.",
+        "At Rancho, choose a route with fellow hikers based on the weather and trail conditions.",
+      ],
+      [
+        "Work alongside Midpen staff on a trail maintenance workday on the Bear Meadow Trail at Picchetti Ranch Preserve.",
+        "Spend the workday with Midpen staff maintaining the Bear Meadow Trail at Picchetti Ranch Preserve.",
+      ],
+      [
+        "Work alongside Midpen staff on a trail maintenance workday along the Lower Pete Siemens Trail, and possibly Toad Hollow, in the preserve's north area.",
+        "Help Midpen staff maintain the Lower Pete Siemens Trail in the northern part of the preserve. Work may extend to the Toad Hollow Trail.",
+      ],
+      [
+        "explain how watersheds support plants, animals, and other wildlife.",
+        "explain how watersheds support plants, animals, and other forms of life.",
+      ],
+      [
+        "Hike a single loop through grasslands, mixed evergreen forest, and chaparral with a docent naturalist at a limited-access preserve, at a leisurely pace.",
+        "Take a leisurely loop hike with a docent naturalist through grasslands, mixed evergreen forest, and chaparral in a limited-access area.",
+      ],
+      [
+        "Help Midpen staff maintain the Mt. Umunhum Trail at Sierra Azul, a workday on a route known for broad views and varied plant life.",
+        "Help Midpen staff maintain Sierra Azul's Mt. Umunhum Trail, known for its sweeping views and varied plant life.",
+      ],
+      ["along the Lower Meadow, Wildcat, and Coyote trails with three Docent Naturalists.", "along the Lower Meadow, Wildcat, and Coyote trails with three docent naturalists."],
+      ["with docent naturalists at a limited-access area of Sierra Azul Preserve.", "with docent naturalists in a limited-access area of Sierra Azul Preserve."],
+      [/Walk a winter ramble of about (\d+(?:\.\d+)?) miles through Rancho San Antonio Preserve\./g, "Take a winter walk of about $1 miles through Rancho San Antonio Preserve."],
+      ["Walk the trails at Monte Bello Preserve on this outdoor outing.", "Walk the trails at Monte Bello Preserve."],
     ],
   },
   "Gamble Garden": {
@@ -7187,6 +7278,18 @@ const EDITS = {
     title: [
       [/^Big Bunny 5K and Kids Fun Run$/g, "Big Bunny 5K and Kids' Fun Run"],
     ],
+    attendanceNote: [
+      [
+        "Preregistration is required for every attending child and adult. Register adults and children separately.",
+        "Every attending child and adult must register in advance. Register adults and children separately.",
+      ],
+      ...appendedNoteEdits(
+        "Registration starts February 9. Register each attendee ages 2 and up. Ages 2–12 cost $20 and ages 13+ cost $10. " +
+          "Register children under 2 if they join the activities or need their own plate of food.",
+        "Registration starts February 9. Register everyone age 2 or older. Admission for ages 2–12 is $20. For ages 13 and up, it's $10. " +
+          "Register children under 2 if they join the activities or need their own plate of food.",
+      ),
+    ],
     description: [
       [
         /Join the Cupertino Senior Center for the Live Well Age Well Health Expo designed for individuals ages (\d+) and better\./g,
@@ -7294,9 +7397,22 @@ const EDITS = {
       [/^All Ages Storytime: Baby Beluga$/g, "All-Ages Storytime: Baby Beluga"],
     ],
     attendanceNote: [
+      ["The session is full and the city has a waitlist.", "The session is full, and the city has a waitlist."],
+      ...appendedNoteEdits(
+        "Open to adults 18 and older. Optional signup sends an email reminder.",
+        "Open to adults 18 and older. Use the optional signup to receive an email reminder.",
+      ),
       [/^Ages (\d+)\+; select the afternoon teen\/adult workshop when registering\.$/g, "Ages $1+. When registering, choose the afternoon workshop for teens and adults."],
     ],
     blurb: [
+      [
+        /Help clear invasive, non-native plants from the park on a volunteer workday; teens (\d+) and older can join solo, while ages (\d+) to (\d+) need an adult\./g,
+        "Help clear invasive, non-native plants from the park. Volunteers $1 and older can work independently. An adult must accompany volunteers ages $2 to $3.",
+      ],
+      [
+        "Listen to winter storytime with pop-up books, then browse a winter-themed pop-up collection; blankets and stuffies are welcome.",
+        "Listen to stories from pop-up books, then browse the winter collection. Blankets and stuffies are welcome.",
+      ],
       [
         "Join kids' games and crafts, catch the special entertainment, and cheer the countdown to noon with an eco-friendly confetti cannon blast.",
         "Kids can play games, make crafts, and enjoy special entertainment. Count down to noon with a blast from an eco-friendly confetti cannon.",
@@ -8098,6 +8214,25 @@ const EDITS = {
         "Chip Davis's Mannheim Steamroller performs its Christmas classics.",
       ],
       ["Volunteers help remove non-native invasive plants from Quarry Park.", "Help remove invasive non-native plants from Quarry Park."],
+      [
+        /Festive evening with music, games, sing-alongs, dancing, and photos with Santa, for ages (\d+ to \d+)\./g,
+        "Children ages $1 can enjoy an evening of music, games, sing-alongs, dancing, and photos with Santa.",
+      ],
+      [
+        "Holiday breakfast in pajamas with kids' crafts and photos with Santa.",
+        "Wear your pajamas to a holiday breakfast with kids' crafts and photos with Santa.",
+      ],
+      [
+        /Senior Center day trip for ages (\d+) and up to see San Francisco Ballet's The Nutcracker\. Costs (\$\d+) for residents and (\$\d+) for nonresidents; lunch not included\./g,
+        "The Senior Center offers a day trip for people ages $1 and up to see San Francisco Ballet's The Nutcracker. " +
+          "The trip costs $2 for residents and $3 for nonresidents. Lunch is not included.",
+      ],
+      [
+        "Cozy winter storytime featuring pop-up books donated by William Ray, followed by time to explore a winter-themed pop-up book collection. " +
+          "Each child takes a pop-up book home while supplies last; blankets and stuffies welcome.",
+        "Storytime features pop-up books donated by William Ray. Afterward, explore the winter pop-up book collection. " +
+          "Each child can take home a pop-up book while supplies last. Blankets and stuffies are welcome.",
+      ],
       [
         /Volunteers must be (\d+) or older to participate independently, and ages (\d+[-–]\d+) must be accompanied by an adult\./g,
         "Volunteers ages $1 and older can work independently. An adult must accompany volunteers ages $2.",
@@ -9092,6 +9227,12 @@ const EDITS = {
       // https://www.scu.edu/business/about/lucashall/rooms/available-spaces/
       [/^Lucas Hall, Forbes Family Conference Room,\s*126$/g, "Lucas Hall, Forbes Family Conference Room 126"],
       SCU_MISSION_NAME_EDIT,
+    ],
+    attendanceNote: [
+      ...appendedNoteEdits(
+        "Ages 6 and up. Seating is reserved. Check the box office for availability for the 4:30 PM show.",
+        "Ages 6 and up. Seating is reserved. Ask the box office if tickets are available for the 4:30 PM show.",
+      ),
     ],
     description: [
       [

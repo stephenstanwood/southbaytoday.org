@@ -451,6 +451,8 @@ const gardenAndLibrary = JSON.parse(readFileSync(new URL("./fixtures/reviewed-ev
 audits.push(gardenAndLibrary);
 const concertsAndTickets = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-11-concerts-and-library-tickets.json", import.meta.url)));
 audits.push(concertsAndTickets);
+const trailsAndRegistration = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-12-trails-and-registration.json", import.meta.url)));
+audits.push(trailsAndRegistration);
 const cardinalAndLightsFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-04-cardinal-and-fantasy-of-lights.json", import.meta.url)));
 
 test("Palo Alto's conflicting signup notices survive fresh and retained listings exactly once", () => {
@@ -1005,9 +1007,47 @@ test("ticket and concert copy follows the current capacity, second session and p
   }
 });
 
-test("December 11 copy survives a second normalization pass and stays with its publisher", () => {
+test("verified attendance notes appear once after fresh and retained listings pass through copy editing", () => {
+  for (const row of trailsAndRegistration.cases.filter(row => row.field === "attendanceNote")) {
+    const original = { ...row.events[0], source: row.source };
+    const verified = applyVerifiedEventFacts(original);
+    assert.equal(verified.attendanceNote, row.reviewed);
+    assert.deepEqual(applyVerifiedEventFacts(verified), verified);
+    const retained = applyVerifiedEventFacts({ ...original, attendanceNote: row.refreshed });
+    assert.deepEqual(polishReviewedEventCopy(retained), verified);
+  }
+});
+
+test("retained registration copy keeps other notices and changed prices, times and conditions", () => {
+  for (const [before, after] of [
+    ["$20", "$25"], ["4:30 PM show", "7:00 PM show"], ["4:30 PM if space", "5:00 PM if space"],
+    ["optional signup", "required signup"],
+  ]) {
+    const row = trailsAndRegistration.cases.find(r => r.field === "attendanceNote" && r.reviewed.includes(before));
+    const update = " Check the calendar for updates.";
+    const retained = {
+      ...row.events[0], source: row.source,
+      attendanceNote: row.refreshed + update,
+    };
+    const rechecked = applyVerifiedEventFacts(retained);
+    assert.equal(rechecked.attendanceNote, retained.attendanceNote + " " + row.reviewed);
+    assert.equal(polishReviewedEventCopy(rechecked).attendanceNote, row.reviewed + update);
+    const changed = { ...rechecked, attendanceNote: row.reviewed + update + " " + row.reviewed.replace(before, after) };
+    assert.deepEqual(polishReviewedEventCopy(changed), changed);
+  }
+});
+
+test("outdoor copy follows updated volunteer ages, distances and trail names", () => {
+  for (const [before, after] of [["15", "16"], ["5.5", "6.25"], ["Bear Meadow", "Oak Ridge"]]) {
+    const row = trailsAndRegistration.cases.find(r => r.refreshed.includes(before));
+    const event = { ...row.events[0], source: row.source, [row.field]: row.refreshed.replace(before, after) };
+    assert.deepEqual(polishReviewedEventCopy(event), { ...event, [row.field]: row.reviewed.replace(before, after) });
+  }
+});
+
+test("December 11 and 12 copy survives a second normalization pass and stays with its publisher", () => {
   const normalize = { title: cleanTitle, description: polishDescription, attendanceNote: polishAttendanceNote, blurb: text => text };
-  for (const row of [...gardenAndLibrary.cases, ...concertsAndTickets.cases]) {
+  for (const row of [...gardenAndLibrary.cases, ...concertsAndTickets.cases, ...trailsAndRegistration.cases]) {
     const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(other), other);
     const retained = { ...row.events[0], source: row.source, [row.field]: normalize[row.field](row.reviewed) };
