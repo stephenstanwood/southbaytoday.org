@@ -295,6 +295,10 @@ const SCU_MISSION_NAME_EDIT = [/\bMission Santa Clara de Asis\b/g, "Mission Sant
 // https://southbaymt.com/shows/ticket-sales/come-from-away/
 const COME_FROM_AWAY_NAME_EDIT = [/\bCome from Away\b/g, "Come From Away"];
 
+// Both the original listing and the retained wording include the period in a.m. or p.m.
+const MUSICOMEDY_DESCRIPTION = "South Bay Musical Theatre presents a concert of comic songs at $1 " +
+  "The show's creator and director, Brad Handshy, also created the company's \"Broadway By The Decade\" series.";
+
 const PALO_ALTO_DROP_IN_TECH_PREP_EDITS = [
   [
     "Help is given on a first-come, first-served basis. Please bring any devices you use, make sure they are charged, and have your necessary passwords. We look forward to helping you.",
@@ -5314,6 +5318,10 @@ const EDITS = {
         "Hear Michael Mondavi and David Glancy talk through the stories and legacy behind great wine, with a glass or two along the way.",
         "Hear Michael Mondavi and David Glancy share stories about wine and its legacy over a glass or two.",
       ],
+      [
+        "Hear Basil Baccouche tell the story of Stanford heart transplant pioneer Norman Shumway, in conversation with Alvin E. Roth.",
+        "In conversation with Alvin E. Roth, Basil Baccouche tells the story of Stanford heart transplant pioneer Norman Shumway.",
+      ],
     ],
   },
   "Montalvo Arts Center": {
@@ -5725,6 +5733,12 @@ const EDITS = {
       [/^Clara Ward: Post Valentines Day Book Celebration$/g, "Clara Ward: Post-Valentine's Day Book Celebration"],
       [/^Barbara Bond MD: The Wrong One Died$/g, "Barbara Bond, MD: The Wrong One Died"],
     ],
+    description: [
+      [
+        "Mike Chen launches The Haunting of Santo Domingo Street in conversation with Yangsze Choo, followed by a reading and audience Q&A.",
+        "Mike Chen discusses The Haunting of Santo Domingo Street with Yangsze Choo at the book launch. A reading and an audience Q&A follow.",
+      ],
+    ],
     blurb: [
       ["her at Books Inc Palo Alto.", "her at Books Inc. Palo Alto."],
       [
@@ -5734,6 +5748,10 @@ const EDITS = {
       [
         "Meet author Barbara Bond MD at Books Inc. Mountain View for an evening event featuring her book The Wrong One Died.",
         "Meet Barbara Bond, MD, at Books Inc. Mountain View for an evening featuring her book The Wrong One Died.",
+      ],
+      [
+        "Hear Mike Chen discuss his San José-set novel The Haunting of Santo Domingo Street with Yangsze Choo.",
+        "Hear Mike Chen talk with Yangsze Choo about The Haunting of Santo Domingo Street, his novel set in San José.",
       ],
     ],
   },
@@ -10325,6 +10343,10 @@ const EDITS = {
         "Celebrate the final show of Symphony San Jose's 25th Anniversary Season!",
         "This program closes Symphony San Jose's 25th anniversary season.",
       ],
+      [
+        /Roy Orbison Returns is a (\d+)-minute live performance of Roy Orbison's most popular songs with humor, personal and professional history\./g,
+        "The $1-minute show combines live performances of Roy Orbison's most popular songs with humor and stories about his life and career.",
+      ],
     ],
     blurb: [
       [
@@ -10403,6 +10425,17 @@ const EDITS = {
         "Karen Zacarías retells a Wild West classic through the voices of people often left out of stories about the American " +
           "frontier.",
       ],
+      ["The play unfolds in the vast Wyoming prairies,", "The play unfolds on Wyoming's vast prairies,"],
+      [
+        "Set against the vibrant music scene of the 1950s and 1960s, the journey follows love, resilience, the sort of friendships that shape a life—and a career that changed music forever.",
+        "Set in the vibrant music scene of the 1950s and 1960s, the show explores how love, resilience, and friendship shaped King's life and career.",
+      ],
+    ],
+    blurb: [
+      [
+        "Watch a Wild West drama unfold on the Wyoming prairie, told through voices often left out of the legend.",
+        "This drama set on the Wyoming prairie gives voice to people often left out of Wild West legends.",
+      ],
     ],
   },
   "South Bay Musical Theatre": {
@@ -10414,7 +10447,11 @@ const EDITS = {
       ],
       [
         /^At (\d{1,2}:\d{2} [ap]\.m\.) Created and directed by Brad Handshy\. From Brad Handshy, the creator of SBMT's beloved "Broadway By The Decade" series, comes a new concert with a twist: every song will be funny\./g,
-        'At $1, South Bay Musical Theatre presents a concert of comic songs created and directed by Brad Handshy. He also created the company\'s "Broadway By The Decade" series.',
+        MUSICOMEDY_DESCRIPTION,
+      ],
+      [
+        /At (\d{1,2}:\d{2} [ap]\.m\.), South Bay Musical Theatre presents a concert of comic songs created and directed by Brad Handshy\. He also created the company's "Broadway By The Decade" series\./g,
+        MUSICOMEDY_DESCRIPTION,
       ],
     ],
     blurb: [
@@ -10541,6 +10578,14 @@ const EDITS = {
         /^I Sing's December Concert - Night One\.?$/g,
         "The first night of iSing's December concert.",
       ],
+      [
+        /Celebrate the magic of Christmas with our special evening Mass services at (\d{1,2}(?::\d{2})? PM)\./g,
+        "Celebrate Christmas with us at the $1 Mass.",
+      ],
+      [
+        /Wednesday Student Mass at (\d{1,2}(?::\d{2})? PM) at Mission Santa Clara\./g,
+        "Student Mass at Mission Santa Clara begins at $1 on Wednesday.",
+      ],
     ],
     blurb: [
       [
@@ -10576,6 +10621,14 @@ const EDITS = {
       ["Kb Brookins", "KB Brookins"],
       ["Meet Executive MBA programs and alumni", "Meet Executive MBA program representatives and alumni"],
       ["Meet other Silicon Valley professionals at this Thursday evening networking session hosted by Santa Clara University, and look for your next connection or opportunity.", "Meet other Silicon Valley professionals at Santa Clara University's Thursday evening networking session."],
+      [
+        /Attend an evening Christmas Eve Mass at the historic mission church, one of the special holiday services held at (\d{1,2}(?::\d{2})? PM)\./g,
+        "Attend the $1 Christmas Eve Mass at the historic mission church.",
+      ],
+      [
+        "Attend a late-evening Christmas Eve Mass at the mission, one of the special holiday services held there.",
+        "Attend a late Christmas Eve Mass at the mission.",
+      ],
     ],
   },
   "Museum of American Heritage": {
