@@ -9980,6 +9980,46 @@ export function polishReviewedEventCopy(event) {
       && next.attendanceNote?.includes(signupNote)) {
     next.attendanceNote = next.attendanceNote.replace(signupNote, "").trim() || undefined;
   }
+  // Midpen leaves the registration deadline in place even at zero open spots.
+  // The portal does not state a waitlist deadline.
+  // https://volunteer.openspace.org/need/detail/?need_id=1338581
+  if (next.source === "Midpen Open Space" && next.registration === "full"
+      && /^https:\/\/(?:www\.)?openspace\.org\/events\/volunteer-projects\//.test(next.url || "") && typeof next.attendanceNote === "string") {
+    next.attendanceNote = next.attendanceNote.replace(
+      /\bRegister by ([A-Za-z]+ \d{1,2}, \d{4})\./,
+      "The registration deadline is $1. Check the project page for waitlist options.",
+    );
+  }
+  // The Tully class retains in-person signup instructions even when full.
+  // Keep availability in the live badge, out of the reusable class blurb.
+  // https://sjpl.bibliocommons.com/v2/events/6a95d33a36204e08fbb88e5a
+  if (next.source === "San Jose Public Library" && next.title === "Vietnamese Class for Kids"
+      && next.venue === "Tully Library" && ["full", "closed"].includes(next.registration)) {
+    if (typeof next.description === "string") {
+      next.description = next.description.replace(
+        "Registration is required in person at Tully Library.",
+        "When space is available, registration is in person at Tully Library.",
+      );
+    }
+    if (typeof next.blurb === "string") {
+      next.blurb = next.blurb.replace(
+        /Kids ages (\d+) to (\d+) can practice speaking, reading, and writing in Vietnamese and learn basic spelling and grammar\. Register in person at the library\./,
+        "Kids ages $1 to $2 practice reading and writing in Vietnamese and learn basic spelling and grammar.",
+      );
+    }
+  }
+  // The Thursday registration cutoff and the deadline to send documents
+  // are separate. Keep the document instructions for booked participants.
+  // https://sjpl.bibliocommons.com/v2/events/69cd48c08089f23c6765fcc4
+  if (next.source === "San Jose Public Library" && next.title === "Job Interview Coaching for Adults & Teens"
+      && next.registration === "closed" && typeof next.description === "string") {
+    next.description = next.description
+      .replace("Registration is required and closes the Thursday before the program.",
+        "Registration closed the Thursday before the program.")
+      .replace(/Please email documents to (\S+@\S+) by 5 PM on the Thursday before your Saturday session\./,
+        "The deadline to email documents to $1 is 5 PM on the Thursday before the Saturday session.")
+      .replace(" Registration Information: Please register using a valid email address. Double-check that your email address is correct before confirming your registration.", "");
+  }
   // The library's booking panel closes signup at 12:00 AM Pacific on December 3.
   // The 5 PM deadline in the description is for sending documents after signup.
   // https://sjpl.bibliocommons.com/v2/events/69cd48c08089f23c6765fcc3
@@ -10008,6 +10048,16 @@ export function polishReviewedEventCopy(event) {
         "Miễn phí. Xin vui lòng ghi danh trước. Lớp học được chỉ dạy hoàn toàn bằng tiếng Anh.",
         "Miễn phí. Vui lòng ghi danh trước để giữ chỗ. Lớp học chỉ được dạy bằng tiếng Anh.",
       );
+    // Remove the invitations to reserve without losing walk-in instructions.
+    // https://sjpl.bibliocommons.com/v2/events/6ac3c7f7ebad2200454330e1
+    if (next.registration === "closed") {
+      next.description = next.description
+        .replace("Register in advance to reserve a seat. ", "")
+        .replace("Advance registration closes at 12 PM the day before class.", "Advance registration closed at noon the day before class.")
+        .replace("Inscríbase con antelación para reservar un lugar. ", "")
+        .replace("La inscripción cierra a las 12 p.m. el día antes de la clase.", "La inscripción cerró al mediodía del día anterior a la clase.")
+        .replace("Vui lòng ghi danh trước để giữ chỗ. ", "");
+    }
   }
   // The library keeps the series signup instructions in the description
   // after the source's occurrence-level registration window has closed.

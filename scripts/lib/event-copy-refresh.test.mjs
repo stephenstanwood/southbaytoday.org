@@ -404,7 +404,8 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-09-library-appointments.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-09-seven-trees-mahjong.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-09-afternoon-copy.json", import.meta.url))));
-audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-09-library-time-ranges.json", import.meta.url))));
+const libraryTimeRanges = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-09-library-time-ranges.json", import.meta.url)));
+audits.push(libraryTimeRanges);
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-09-books-math-and-volunteering.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-09-gamble-garden.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-09-library-workshops-and-notices.json", import.meta.url))));
@@ -1143,6 +1144,61 @@ test("club and class copy keeps revised ages, schedules, ticket windows and regi
   const row = clubsAndClasses.cases.find(r => r.field === "blurb" && r.refreshed.includes("walk-ins welcome as space allows"));
   const event = { ...row.events[0], source: row.source, blurb: row.refreshed.replace("no registration required", "advance registration required") };
   assert.deepEqual(polishReviewedEventCopy(event), event);
+});
+
+test("a full Tully class keeps its ages and signup method without sending families to register", () => {
+  const row = clubsAndClasses.cases.find(r => r.events[0].title === "Vietnamese Class for Kids");
+  const details = titlesAndProgramsFixture.cases.find(r => r.events[0].id === row.events[0].id);
+  const event = { ...row.events[0], source: row.source, description: details.refreshed, blurb: row.refreshed };
+  for (const registration of ["full", "closed"]) {
+    for (const blurb of [row.refreshed, row.reviewed]) {
+      const result = polishReviewedEventCopy({ ...event, registration, blurb });
+      assert.equal(result.registration, registration);
+      assert.match(result.blurb, /ages 5 to 12.*Vietnamese/);
+      assert.doesNotMatch(result.blurb, /register|speaking/i);
+      assert.match(result.description, /When space is available, registration is in person at Tully Library/);
+      assert.deepEqual(polishReviewedEventCopy(result), result);
+    }
+  }
+  assert.equal(polishReviewedEventCopy({ ...event, registration: "required" }).blurb, row.reviewed);
+});
+
+test("closed San José coaching signup is distinct from the document deadline", () => {
+  const row = eveningRefreshDec11.cases.find(r => r.events[0].id === "sjpl-69cd48c08089f23c6765fcc4");
+  const event = { ...row.events[0], source: row.source, description: row.reviewed, registration: "closed" };
+  const result = polishReviewedEventCopy(event);
+  assert.match(result.description, /Registration closed the Thursday/);
+  assert.match(result.description, /deadline to email documents to Jeff\.Tibayan@sjlibrary\.org is 5 PM/);
+  assert.doesNotMatch(result.description, /please register|please email/i);
+  assert.deepEqual(polishReviewedEventCopy(result), result);
+  assert.equal(polishReviewedEventCopy({ ...event, registration: "required" }).description, row.reviewed);
+});
+
+test("the closed robotics signup keeps the conditional walk-in terms in all three languages", () => {
+  const row = libraryTimeRanges.cases.find(r => r.events[0].id === "sjpl-6ac3c7f7ebad2200454330e1");
+  const event = { ...row.events[0], source: row.source, description: row.reviewed };
+  const result = polishReviewedEventCopy({ ...event, registration: "closed" });
+  const fresh = { ...event, registration: "closed", description: polishDescription(row.sourceText) };
+  assert.deepEqual(polishReviewedEventCopy(fresh), result);
+  assert.doesNotMatch(result.description, /Register in advance|Inscríbase con antelación|Vui lòng ghi danh trước/);
+  assert.match(result.description, /closed at noon.*walk in.*before 3 PM/);
+  assert.match(result.description, /Si quedan espacios disponibles.*antes de las 15:00/);
+  assert.match(result.description, /nếu vẫn còn chỗ trống.*trước 3 giờ chiều/);
+  assert.equal(result.attendanceNote, event.attendanceNote);
+  assert.deepEqual(polishReviewedEventCopy(result), result);
+  assert.match(polishReviewedEventCopy({ ...event, registration: "required" }).description, /Register in advance/);
+});
+
+test("a full Midpen project keeps the gate and deadline without an invitation to register", () => {
+  const row = libraryAndVolunteerFixture.cases.find(r => r.field === "attendanceNote" && r.refreshed.includes("gate BC01"));
+  const event = { ...row.events[0], source: row.source, registration: "full", attendanceNote: row.refreshed };
+  const result = polishReviewedEventCopy(event);
+  assert.match(result.attendanceNote, /Ages 14.*deadline is Dec 18, 2026\..*waitlist.*gate BC01/);
+  assert.doesNotMatch(result.attendanceNote, /Register by/);
+  assert.deepEqual(polishReviewedEventCopy(result), result);
+  for (const other of [{ registration: "required" }, { url: "https://www.openspace.org/events/guided-activities/walk" }]) {
+    assert.equal(polishReviewedEventCopy({ ...event, ...other }).attendanceNote, row.reviewed);
+  }
 });
 
 test("Campbell academy copy keeps the verified schedule, price and eligibility on fresh and retained listings", () => {
