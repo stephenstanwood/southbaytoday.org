@@ -455,6 +455,8 @@ const trailsAndRegistration = JSON.parse(readFileSync(new URL("./fixtures/review
 audits.push(trailsAndRegistration);
 const accessibilityAndStorytime = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-12-accessibility-and-storytime.json", import.meta.url)));
 audits.push(accessibilityAndStorytime);
+const workshopsAndMeetings = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-12-workshops-and-meetings.json", import.meta.url)));
+audits.push(workshopsAndMeetings);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -1065,9 +1067,37 @@ test("county library accessibility notices keep the supplied lead time, form and
   }
 });
 
+test("reviewed copy keeps later prices, age limits, page counts and interpretation details", () => {
+  for (const [field, phrase, before, after] of [
+    ["description", "Holiday craft morning", "ages 6", "ages 7"],
+    ["blurb", "charm bracelet", "ages 13", "ages 16"],
+    ["description", "ink painting workshop", "ages 13", "ages 14"],
+    ["blurb", "crab and pasta", "$85", "$92.50"],
+    ["description", "Ginseng Roots", "448 pages", "464 pages"],
+    ["description", "Chef Michele", "$5.15", "$8.25"],
+    ["blurb", "Valentine Fun Run", "50th", "51st"],
+  ]) {
+    const row = workshopsAndMeetings.cases.find(r => r.field === field && r.refreshed.includes(phrase));
+    const revise = text => text.replace(before, after) + " Check the organizer's page for updates.";
+    const event = { ...row.events[0], source: row.source, [field]: revise(row.refreshed) };
+    assert.ok(event[field].includes(after));
+    assert.deepEqual(polishReviewedEventCopy(event), { ...event, [field]: revise(row.reviewed) });
+  }
+
+  const meeting = workshopsAndMeetings.cases.find(r => r.field === "blurb" && r.refreshed.includes("Mandarin"));
+  const updated = {
+    ...meeting.events[0], source: meeting.source,
+    blurb: meeting.refreshed.replace("Spanish, Mandarin, and Vietnamese interpretation", "Cantonese interpretation on request"),
+  };
+  assert.deepEqual(polishReviewedEventCopy(updated), updated);
+});
+
 test("December 11 and 12 copy survives a second normalization pass and stays with its publisher", () => {
   const normalize = { title: cleanTitle, description: polishDescription, attendanceNote: polishAttendanceNote, blurb: text => text };
-  for (const row of [...gardenAndLibrary.cases, ...concertsAndTickets.cases, ...trailsAndRegistration.cases, ...accessibilityAndStorytime.cases]) {
+  for (const row of [
+    ...gardenAndLibrary.cases, ...concertsAndTickets.cases, ...trailsAndRegistration.cases,
+    ...accessibilityAndStorytime.cases, ...workshopsAndMeetings.cases,
+  ]) {
     const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(other), other);
     const reviewed = latestReviewedCopy(row);

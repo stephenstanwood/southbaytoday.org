@@ -6765,6 +6765,10 @@ const EDITS = {
         "Adults and teens can make mixed-media earrings with local artist Gigi Farmer, who works sustainably. All materials are " +
           "provided.",
       ],
+      [
+        /Make your own festive book or gift bag with markers, stencils, and other designs, in a session for teens ages (\d+)-(\d+)\./g,
+        "Teens ages $1–$2 can use markers and stencils to decorate a book bag or gift bag with festive designs.",
+      ],
     ],
   },
   "Children's Discovery Museum": {
@@ -7213,6 +7217,16 @@ const EDITS = {
         /(?:Make sure to follow|Follow) us on YouTube for more stories, songs and rhymes, including a playlist of all of our favorite songs to sing!/g,
         "Follow us on YouTube for more stories, songs, and rhymes, including a playlist of our favorite songs.",
       ],
+      [/(\d{4})-(\d{4}) titles: (?=[A-Z][a-z]+ \d{1,2} - )/g, "$1–$2 titles: "],
+      [/\((\d{4})\) (\d+) pages\./g, "($1, $2 pages)."],
+      [
+        "The Winter of the Cartoonist by Paco Roca (author) and Andrea Rosenberg (translator)",
+        "The Winter of the Cartoonist by Paco Roca, translated by Andrea Rosenberg",
+      ],
+      [
+        "Illegal: A Graphic Novel by Eoin Colfer (Author), Andrew Donkin (Author), Giovanni Rigano (Illustrator)",
+        "Illegal: A Graphic Novel by Eoin Colfer and Andrew Donkin, illustrated by Giovanni Rigano",
+      ],
     ],
     blurb: [
       [
@@ -7321,6 +7335,22 @@ const EDITS = {
       [
         "Bring your technology questions or ongoing device problems to Rinconada Library for drop-in help on Tuesday mornings.",
         "Bring your technology questions to Rinconada Library for drop-in help on Tuesday mornings.",
+      ],
+    ],
+  },
+  "Campbell Recreation": {
+    blurb: [
+      [
+        /Drop off kids ages (\d+)-(\d+) for an evening of crafts, games and a pizza dinner with fruit and dessert\./g,
+        "Drop off kids ages $1–$2 for an evening of crafts, games, and a pizza dinner with fruit and dessert.",
+      ],
+      [
+        /Drop off kids ages (\d+)-(\d+) for holiday crafts and games led by Campbell Recreation day camp leaders; pack a lunch and water bottle\./g,
+        "Drop off kids ages $1–$2 for holiday crafts and games led by Campbell Recreation day camp leaders. Pack a lunch and a water bottle.",
+      ],
+      [
+        /Run or walk the (\d+(?:st|nd|rd|th)) annual Valentine Fun Run along the Los Gatos Creek Trail, with a Kids' Dash, (\d+K) and (\d+K)\./g,
+        "Run or walk along the Los Gatos Creek Trail at the $1 annual Valentine Fun Run. Events include a Kids' Dash, a $2, and a $3.",
       ],
     ],
   },
@@ -7848,6 +7878,62 @@ const EDITS = {
         "Learn iPhone and Android emergency features like SOS calls, emergency contacts and Medical ID from a high school volunteer, with your own device for practice.",
         "A high school volunteer explains SOS calls, emergency contacts, and Medical ID on iPhone and Android phones. Bring your phone if you'd like to practice.",
       ],
+      [
+        /Sit down to a crab and pasta dinner hosted by the Country Woman's Club of Campbell, a fundraiser with (\$[\d,.]+) tickets\./g,
+        "Join the Country Woman's Club of Campbell for a fundraising dinner of crab and pasta. Tickets cost $1.",
+      ],
+      [
+        /Parks, Recreation, and Neighborhood Services Director, with (Spanish(?:, Mandarin, and Vietnamese| and Vietnamese)? interpretation)(?: provided)?\./g,
+        "Parks, Recreation, and Neighborhood Services Director. $1 will be provided.",
+      ],
+      [
+        "Parks, Recreation, and Neighborhood Services Director, with Spanish interpretation available Wednesday evening.",
+        "Parks, Recreation, and Neighborhood Services Director. Spanish interpretation will be available Wednesday evening.",
+      ],
+      [
+        "Practice English reading, speaking, and listening in a group discussion of One for the Murphys by Lynda Mullaly Hunt, with no registration required.",
+        "Practice reading, speaking, and listening in English as you discuss 'One for the Murphys' by Lynda Mullaly Hunt. No registration is required.",
+      ],
+      [
+        "Paint with ink on canvas in a Year of the Ram workshop led by Mei-Ying Dell'Aquila, with materials provided.",
+        "Paint with ink on canvas in Mei-Ying Dell'Aquila's Year of the Ram workshop. Materials are provided.",
+      ],
+      [
+        "Join this online talk where Stephanie Krzywonos discusses her Antarctica memoir The Blue Hours, with a recording available afterward.",
+        "Join Stephanie Krzywonos online as she discusses her memoir of Antarctica, 'The Blue Hours.' A recording will be available afterward.",
+      ],
+      [
+        "Discuss Hans Rosling's Factfulness with fellow readers in person, picking up a copy beforehand at the Senior Center front desk.",
+        "Discuss Hans Rosling's 'Factfulness' in person with fellow readers. You can pick up a copy in advance at the Senior Center front desk.",
+      ],
+      [
+        /Design ornaments, customize a stocking, and make a snow globe at a Saturday morning holiday craft session for kids ages (\d+)-(\d+), with registration required\./g,
+        "Kids ages $1–$2 can design ornaments, customize a stocking, and make a snow globe on Saturday morning. Registration is required.",
+      ],
+      [
+        /Watch Chef Michele demonstrate how to bake classic brown butter chocolate chip cookies, in a session for ages (\d+) and up\./g,
+        "Watch Chef Michele demonstrate how to bake classic brown butter chocolate chip cookies. This session is for people ages $1 and up.",
+      ],
+      [
+        /Make kawaii-style winter artwork with instructor Ava Xiaosy Chen in a workshop for ages (\d+)-(\d+), with all materials included\./g,
+        "Make kawaii-style winter art with instructor Ava Xiaosy Chen in this workshop for ages $1–$2. All materials are included.",
+      ],
+      [
+        /Make your own charm bracelet with Em Sweet in a workshop for ages (\d+) and up, with materials included\./g,
+        "Make your own charm bracelet with Em Sweet in this workshop for ages $1 and up. Materials are included.",
+      ],
+      [
+        "Bring clothing in good condition you no longer wear and browse the racks to take home new-to-you pieces.",
+        "Bring clothes you no longer wear, as long as they're in good condition. Browse the racks for pieces to take home.",
+      ],
+      [
+        "Join the discussion of William Trevor's Felicia's Journey, presented by Linda, with newcomers welcome in person or by Zoom.",
+        "Linda presents William Trevor's \"Felicia's Journey\" for discussion. Newcomers are welcome in person or by Zoom.",
+      ],
+      [
+        "Run through downtown streets dressed as Santa Claus, with street closures in effect along the course.",
+        "Dress as Santa Claus and run through downtown. Streets along the course will be closed.",
+      ],
     ],
     description: [
       [
@@ -8352,6 +8438,43 @@ const EDITS = {
         /Free after-hours showcase of (\d+–\d+) projection-based interactive artworks by San José State University ART (\d+) students, themed around neurons and networks, with music by Column\./g,
         "This free after-hours showcase features $1 interactive works of projection art by San José State University ART $2 students. The works explore neurons and networks. Column provides the music.",
       ],
+      [
+        "In-person community meeting for residents to share feedback on San José's search for a new Parks, Recreation, and Neighborhood Services Director.",
+        "At this in-person meeting, residents can share their views on San José's search for a new Parks, Recreation, and Neighborhood Services Director.",
+      ],
+      [
+        "A monthly book club for people practicing English reading, speaking, and listening. This session discusses",
+        "Practice reading, speaking, and listening in English at this monthly book club. The group will discuss",
+      ],
+      [
+        /In-person ink painting workshop led by Mei-Ying Dell'Aquila celebrating the Year of the Ram\. For ages (\d+)\+\. All levels are welcome\./g,
+        "Mei-Ying Dell'Aquila leads an in-person ink painting workshop celebrating the Year of the Ram. Participants ages $1 and up are welcome at any skill level.",
+      ],
+      [
+        "In-person book discussion of Factfulness by Hans Rosling. Copies can be picked up at the Senior Center front desk.",
+        "Join an in-person book discussion of 'Factfulness' by Hans Rosling. You can pick up a copy at the Senior Center front desk.",
+      ],
+      [
+        /Holiday craft morning for kids ages (\d+)-(\d+), including designing ornaments, customizing a stocking and making a snow globe\. Registration required\./g,
+        "Kids ages $1–$2 can design ornaments, customize a stocking, and make a snow globe at this morning workshop. Registration is required.",
+      ],
+      [
+        /Chef Michele demonstrates how to make classic brown butter chocolate chip cookies\. For ages (\d+) and up\./g,
+        "Chef Michele shows people ages $1 and up how to make classic brown butter chocolate chip cookies.",
+      ],
+      [
+        /Kawaii-style winter art workshop for ages (\d+)-(\d+) with Ava Xiaosy Chen\. All materials included\./g,
+        "Ava Xiaosy Chen leads a kawaii-style winter art workshop for ages $1–$2. All materials are included.",
+      ],
+      [
+        "The Los Gatos Library Nature Book Club discusses 'The Blue Hours' by Stephanie Krzywonos, a memoir of life in Antarctica.",
+        "The Los Gatos Library Nature Book Club discusses 'The Blue Hours,' Stephanie Krzywonos's memoir of life in Antarctica.",
+      ],
+      [
+        "The Monday Morning Book Club discusses Felicia's Journey by William Trevor, with Linda presenting.",
+        "Linda presents \"Felicia's Journey\" by William Trevor for discussion at the Monday Morning Book Club.",
+      ],
+      ["Run through downtown streets dressed as Santa Claus.", "Dress as Santa Claus and run through downtown streets."],
     ],
   },
   "SJSU Events": {
