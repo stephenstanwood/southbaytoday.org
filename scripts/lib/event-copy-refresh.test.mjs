@@ -464,6 +464,8 @@ const clubsAndClasses = JSON.parse(readFileSync(new URL("./fixtures/reviewed-eve
 audits.push(clubsAndClasses);
 const readingAndTechHelp = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-12-reading-and-tech-help.json", import.meta.url)));
 audits.push(readingAndTechHelp);
+const readingAndWorkshops = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-12-reading-and-workshops.json", import.meta.url)));
+audits.push(readingAndWorkshops);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -1252,12 +1254,50 @@ test("library session instructions keep their punctuation in descriptions and at
   }
 });
 
+test("reading, class and fair edits follow the publisher's new names, dates and limits", () => {
+  for (const [phrase, before, after, expected] of [
+    ["practice with Pearl", "Pearl", "Luz", "Luz works one-on-one with children"],
+    ["practice with Pearl", "Saturdays", "Tuesdays", "On Tuesdays, children in grades K–5 can practice reading with Pearl."],
+    ["practice with Grant", "K–5", "K–4", "grades K–4"],
+    ["Instruction on the week's concept", "15-20 minutes", "20-25 minutes", "first 20–25 minutes"],
+    ["weekly drop-in program. For children", "grades 3-5", "grades 4-6", "only to children in grades 4–6"],
+    ["Let's make a winter craft", "ages 5+", "ages 8+", "ages 8 and up"],
+    ["Play chess and meet other kids", "grades K-8", "grades K-6", "grades K–6"],
+    ["Makers Market's Local Artist Street Fair", "December 12, 2026", "January 9, 2027", "on January 9, 2027."],
+    ["form will be posted here", "in January", "in March", "in March. Register to receive email updates."],
+  ]) {
+    const { source, field, refreshed } = readingAndWorkshops.cases.find(row => row.refreshed.includes(phrase));
+    assert.ok(refreshed.includes(before));
+    const text = refreshed.replaceAll(before, after) + " See the updated schedule.";
+    const event = { source, [field]: text };
+    const next = polishReviewedEventCopy(event);
+    assert.ok(next[field].includes(expected), expected);
+    assert.ok(next[field].endsWith(" See the updated schedule."));
+    assert.deepEqual(numbers(next[field]), numbers(text));
+    assert.deepEqual(polishReviewedEventCopy(next), next);
+  }
+});
+
+test("revised library pickup and registration instructions supersede the old event page directions", () => {
+  for (const [before, after] of [
+    ["Or you can place a copy on hold here.", "The waitlist is closed."],
+    ["The registration form will be posted here in January.", "Register by phone starting in March."],
+  ]) {
+    const { source, refreshed } = readingAndWorkshops.cases.find(row => row.refreshed.includes(before));
+    const event = { source, description: refreshed.replace(before, after) };
+    const next = polishReviewedEventCopy(event);
+    assert.ok(next.description.includes(after));
+    assert.doesNotMatch(next.description, /library's event page|on its event page/);
+    assert.deepEqual(polishReviewedEventCopy(next), next);
+  }
+});
+
 test("December 11 and 12 copy survives a second normalization pass and stays with its publisher", () => {
   const normalize = { title: cleanTitle, description: polishDescription, attendanceNote: polishAttendanceNote, blurb: text => text };
   for (const row of [
     ...gardenAndLibrary.cases, ...concertsAndTickets.cases, ...trailsAndRegistration.cases,
     ...accessibilityAndStorytime.cases, ...workshopsAndMeetings.cases, ...readingListsAndClasses.cases,
-    ...clubsAndClasses.cases, ...readingAndTechHelp.cases,
+    ...clubsAndClasses.cases, ...readingAndTechHelp.cases, ...readingAndWorkshops.cases,
   ]) {
     const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(other), other);
@@ -1729,7 +1769,10 @@ test("Tech description repairs preserve revised source facts, later instructions
       url: "https://example.org/updated",
     };
     const next = polishReviewedEventCopy(original);
-    assert.deepEqual(next, { ...original, description: revise(row.reviewed) + suffix });
+    // The laser show has a later edit. The film's new ordinal must still bypass the 50th Games rewrite.
+    const revision = readingAndWorkshops.cases.find(candidate => candidate.source === row.source
+      && candidate.field === row.field && candidate.refreshed === row.reviewed);
+    assert.deepEqual(next, { ...original, description: revise(revision?.reviewed ?? row.reviewed) + suffix });
     assert.deepEqual(numbers(next.description), numbers(original.description));
     assert.deepEqual(identifiers(next.description), identifiers(original.description));
     const otherPublisher = { ...original, source: "Different publisher" };

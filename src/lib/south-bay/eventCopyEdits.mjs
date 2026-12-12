@@ -347,11 +347,35 @@ const EDITS = {
       ["Juniors begin by animating their own artwork, then learning about video game design.", "Juniors begin by animating their own artwork, then learn about video game design."],
       ["images & glasses, and experiment with sound.", "images and glasses and experiment with sound."],
       [
+        'Juniors and Cadettes will begin by practicing the art of forensic drawing by sketching a "suspect" as described by a "key witness."',
+        'Juniors and Cadettes practice forensic drawing by sketching a "suspect" from a key witness\'s description.',
+      ],
+      [
+        "Daisies will have the opportunity to design and build their own simple roller coaster cart, construct a model of their own roller coaster, and test their creation.",
+        "Daisies design and build a simple roller coaster cart, then build and test a model roller coaster.",
+      ],
+      [
+        "Vibrant animations and gorgeous abstracts dance above your heads, as the music takes you away from the hustle and bustle.",
+        "Colorful animations and abstract patterns dance overhead in time with the music.",
+      ],
+      [
         'Return to Panem for the 50th Hunger Games! In "The Hunger Games: Sunrise on the Reaping," young Haymitch Abernathy faces a deadly fight for survival as the Capitol doubles the number of tributes. Experience the action, suspense, and rebellion on the largest dome screen in the Bay Area in our IMAX Dome Theater, featuring stunning visuals and powerful sound.',
         "Young Haymitch Abernathy fights to survive the 50th Hunger Games in Panem as the Capitol doubles the number of tributes. See the film at The Tech Interactive's IMAX Dome Theater, home to the Bay Area's largest dome screen.",
       ],
     ],
     blurb: [
+      [
+        "Make pepper dance with electricity, then use pantry items as a kitchen chemist in this Brownies Home Scientist program.",
+        "In the Home Scientist program, Brownies make pepper dance with electricity and try kitchen chemistry with pantry staples.",
+      ],
+      [
+        "Animate your own artwork, learn about video game design, and build roller coaster prototypes in this Juniors Amusement Innovator program.",
+        "In the Amusement Innovator program, Juniors animate their artwork, learn about video game design, and build roller coaster prototypes.",
+      ],
+      [
+        "Design and build a simple roller coaster cart, construct a model coaster, and test it in this Daisies badge program.",
+        "In this badge program, Daisies design and build a simple roller coaster cart, then build and test a model coaster.",
+      ],
       [
         "Try hands-on winter-themed STEM activities at The Tech Interactive during Polar Play Days, a returning cold-weather event.",
         "Polar Play Days returns to The Tech Interactive with hands-on, winter-themed STEM activities.",
@@ -3344,10 +3368,6 @@ const EDITS = {
         "Practice everyday English vocabulary, listening, reading, and speaking with a friendly group at the library.",
       ],
       [
-        "Our reading buddy will listen to children and help them build confidence in their ability to read. The reading buddy will ask questions about the books to help children understand what they read. Children will enjoy one-on-one interaction with Grant,",
-        "The reading buddy will listen as children read, help them build confidence, and ask questions about the books to help them understand what they read. Children will enjoy one-on-one interaction with Grant,",
-      ],
-      [
         "Our reading buddy will listen to children and help them build confidence in their ability to read. The reading buddy will ask questions about the books to help children understand what they read.",
         "The reading buddy listens and asks questions about the books to help children understand what they read and build confidence.",
       ],
@@ -4466,6 +4486,30 @@ const EDITS = {
         "You can also learn the basics of Microsoft Word, Excel, or web tools such as Google Docs. Ask for help using the library's " +
           "pay-for-print and photocopy machines or downloading apps to your phone or tablet.",
       ],
+      [
+        /Children in grades K(?: to |[-–])(\d{1,2}) will discover the joy of reading while improving their reading skills through practice with ([\p{L}'’-]+) on ((?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)days)\./gu,
+        "On $3, children in grades K–$1 can practice reading with $2.",
+      ],
+      [
+        /Children will enjoy one-on-one interaction with ([\p{L}'’-]+), who has been trained to create a positive reading experience for beginning and developing readers\./gu,
+        "$1 works one-on-one with children and is trained to support beginning and developing readers.",
+      ],
+      [
+        "The reading buddy will listen as children read, help them build confidence, and ask questions about the books to help them understand what they read.",
+        "The reading buddy listens and asks questions about the books to help children understand what they read and build confidence.",
+      ],
+      [
+        "Each session is led by library staff who can speak Vietnamese. Free. Registration & placement testing required.",
+        "Library staff who speak Vietnamese lead each session. The class is free. Registration and a placement test are required.",
+      ],
+      [
+        /Improve your math skills and apply them through fun math-related activities! Participants will focus on a variety of math concepts and do hands-on math activities in this weekly drop-in program\. For children in grades (\d+)[-–](\d+) only\./g,
+        "This weekly drop-in club is open only to children in grades $1–$2. Kids explore math concepts through hands-on activities.",
+      ],
+      [
+        /Instruction on the week's concept will occur during the first (\d+)[-–](\d+) minutes, so please arrive on time\./g,
+        "Please arrive on time. The group spends the first $1–$2 minutes learning about the week's topic.",
+      ],
       SJPL_GRADE_RANGE_EDIT,
     ],
     blurb: [
@@ -5075,6 +5119,38 @@ const EDITS = {
         "Get free one-on-one tutoring from a volunteer and personal advice on basic college readiness at Seven Trees Library.",
         "A volunteer at Seven Trees Library offers free one-on-one tutoring and personal advice on preparing for college.",
       ],
+      [
+        /Read aloud to ([\p{L}'’-]+), the reading buddy, who listens as kids in grades K to (\d+) practice, in Spanish or English\./gu,
+        "Kids in grades K–$2 can practice reading aloud to $1 in Spanish or English.",
+      ],
+      [
+        "Practice beginner English conversation with library staff who speak Vietnamese at Seven Trees Library.",
+        "Practice basic English conversation at Seven Trees Library with staff who speak Vietnamese.",
+      ],
+      [
+        "Get one-on-one computer help from a Tech Mentor, such as setting up an email account, at Edenvale Library.",
+        "Meet one-on-one with a tech mentor at Edenvale Library for help with computer basics, including setting up an email account.",
+      ],
+      [
+        /Get one-on-one computer help at your own pace from a tech mentor, offered in person in English or (Vietnamese|Spanish)\./g,
+        "Meet in person with a tech mentor for one-on-one computer help in English or $1. Learn at your own pace.",
+      ],
+      [
+        "Join other teens for volunteer projects, craft activities, and games while picking up new skills and meeting peers at the library's monthly Teens Reach meeting.",
+        "Meet other teens and learn new skills through volunteer projects, crafts, and games at the library's monthly Teens Reach meeting.",
+      ],
+      [
+        /Tackle hands-on math activities and concepts each week in this drop-in club for grades (\d+)[-–](\d+)\./g,
+        "Kids in grades $1–$2 can explore math concepts through hands-on activities at this weekly drop-in club.",
+      ],
+      [
+        "Practice conversational English and build vocabulary with other adult learners at an in-person ELL Conversation Club in a welcoming setting.",
+        "Meet in person with other adult learners to practice speaking English and build your vocabulary.",
+      ],
+      [
+        "Sit down with a volunteer reader for one-on-one or small group story time that encourages kids' imagination and love of books.",
+        "A volunteer reads to children one-on-one or in small groups to spark their imaginations and encourage a love of books.",
+      ],
       SJPL_GRADE_RANGE_EDIT,
     ],
   },
@@ -5245,6 +5321,10 @@ const EDITS = {
       [/everything (November \d{1,2}–\d{1,2}), in-stores\./g, "everything in stores $1."],
       [/Yeti – Free Hat With Eligible (\$\d+) Spend\./g, "Yeti offers a free hat with an eligible $1 purchase."],
       [/^([A-Z][a-z]+ \d{1,2}, \d{4}) (?=Makers Market's Local Artist Street Fair\b)/g, "$1. "],
+      [
+        /^([A-Z][a-z]+ \d{1,2}, \d{4})\. Makers Market's Local Artist Street Fair is returning to Santana Row!/g,
+        "Makers Market's Local Artist Street Fair returns to Santana Row on $1.",
+      ],
       ["local Artists, Crafters, Designers, and Makers", "local artists, crafters, designers, and makers"],
       ["shopping experience for every second Saturday of every month", "shopping experience on the second Saturday of every month"],
       [/(\b\d+\+) Local Makers Handmade jewelry/g, "$1 local makers offer handmade jewelry"],
@@ -5288,6 +5368,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        /Shop booths of local artists, crafters, designers, and makers at Santana Row's street fair, open from (\d{1,2}(?::\d{2})? [AP]M)\./g,
+        "Browse booths run by local artists, crafters, designers, and makers at Santana Row's street fair. The fair opens at $1.",
+      ],
       [
         /^Join a Hanukkah celebration in Park Valencia at Santana Row, in front of Maggiano's, on a ([A-Z][a-z]+) starting at (\d{1,2}(?::\d{2})? [AP]M)\.$/g,
         "Celebrate Hanukkah at $2 $1 in Park Valencia at Santana Row, in front of Maggiano's.",
@@ -6566,6 +6650,24 @@ const EDITS = {
         "Limited copies of A Court of Splintered Harmony will be available at the adult reference desk. These copies can't be placed on hold or renewed.",
       ],
       [
+        "Bring your thoughts and theories to share for the next book. Let's dive into the magic together!",
+        "Share your thoughts on the book and your theories about what happens next.",
+      ],
+      [
+        "Limited copies of A Court of Splintered Harmony will be available at the adult reference desk. " +
+          "These copies can't be placed on hold or renewed. Or you can place a copy on hold here.",
+        "The adult reference desk will have a limited number of copies of A Court of Splintered Harmony. " +
+          "You can't place those copies on hold or renew them. To place a hold on another copy, see the library's event page.",
+      ],
+      [
+        "Try your luck at Winter Bingo! For children in grades TK and up. Generously sponsored by the Friends of Cupertino Library.",
+        "Children in transitional kindergarten and up can play Winter Bingo. The game is sponsored by the Friends of Cupertino Library.",
+      ],
+      [
+        /Let's make a winter craft together! For children ages (\d+)\+\. Generously sponsored by the Friends of Cupertino Library\./g,
+        "Children ages $1 and up can make a winter craft together. The activity is sponsored by the Friends of Cupertino Library.",
+      ],
+      [
         "Join wildlife photographer, Joan Sparks on a journey",
         "Join wildlife photographer Joan Sparks on a journey",
       ],
@@ -7029,6 +7131,22 @@ const EDITS = {
       [
         "Talk through Sarah J. Maas's A Court of Splintered Harmony with fellow readers and share your theories for the next book.",
         "Discuss Sarah J. Maas's \"A Court of Splintered Harmony\" and share your theories about the next book.",
+      ],
+      [
+        /Play chess and meet other kids in grades K-(\d+); registration isn't required, though space is limited, and it's not a class\./g,
+        "Kids in grades K–$1 meet to play chess without formal lessons. Space is limited, but registration isn't required.",
+      ],
+      [
+        "Get homework help from tutors on Mondays and Wednesdays; walk-ins are welcome as space allows and basic school supplies are provided.",
+        "Tutors offer homework help on Mondays and Wednesdays. Walk-ins are welcome as space allows. Basic school supplies are provided.",
+      ],
+      [
+        "Play winter-themed bingo at the Cupertino Library with other kids in grades TK and up.",
+        "Kids in transitional kindergarten and up can play winter-themed bingo at Cupertino Library.",
+      ],
+      [
+        /Make a winter craft with other kids ages (\d+) and up, sponsored by the Friends of Cupertino Library\./g,
+        "Kids ages $1 and up can make a winter craft at this event sponsored by the Friends of Cupertino Library.",
       ],
     ],
   },
@@ -7548,6 +7666,10 @@ const EDITS = {
         "Staff can show you how to use Libby or Hoopla, access library databases and services, and download and stream content. Learn how " +
           "to navigate the City of Palo Alto Library website and download and use the new PACL app. You can also get help with Wi-Fi, " +
           "printing, email setup, basic computer skills, and installing and using common apps.",
+      ],
+      [
+        "The registration form will be posted here in ",
+        "The library will post the registration form on its event page in ",
       ],
     ],
     blurb: [
@@ -8320,6 +8442,18 @@ const EDITS = {
         "Meet San Jose professionals and special guests at a holiday happy hour hosted by downtown business groups, free with an Eventbrite RSVP.",
         "Meet San Jose professionals and special guests at a free holiday happy hour hosted by downtown business groups. RSVP via Eventbrite.",
       ],
+      [
+        "Learn how AI is changing college admissions, from evolving policies to ethical use in applications, in a workshop open to teens and parents.",
+        "Teens and parents can learn how AI is changing college admissions. The workshop covers evolving policies and ethical use of AI in applications.",
+      ],
+      [
+        "Bring an unfinished craft project to work on alongside other crafters while library staff work on their own projects too.",
+        "Bring an unfinished craft project and work alongside other crafters. Library staff will bring their own projects, too.",
+      ],
+      [
+        "View Belle Yang's ink and color works weaving personal history and cultural inheritance into narrative art.",
+        "See how Belle Yang uses ink and color to tell stories about her life and cultural heritage.",
+      ],
     ],
     description: [
       [
@@ -8873,6 +9007,10 @@ const EDITS = {
         /A holiday happy hour to meet San Jose professionals and special guests, hosted by the San Jose Downtown Association, Rotary Club of San Jose, (Visit|Team) San Jose and the San Jose Silicon Valley Chamber of Commerce\. Free; RSVP via Eventbrite\./g,
         "Meet San Jose professionals and special guests at a holiday happy hour. The San Jose Downtown Association, Rotary Club of San " +
           "Jose, $1 San Jose, and the San Jose Silicon Valley Chamber of Commerce host the event. Admission is free. RSVP via Eventbrite.",
+      ],
+      [
+        "Exhibition of work by Taiwanese author and illustrator Belle Yang, featuring a distinctive visual language that weaves ink, color, and narrative from personal history, cultural inheritance, and everyday life.",
+        "This exhibition features work by Taiwanese author and illustrator Belle Yang. She uses ink and color to tell stories drawn from her personal history, cultural heritage, and everyday life.",
       ],
     ],
   },

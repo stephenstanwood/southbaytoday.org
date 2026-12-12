@@ -1,0 +1,668 @@
+{
+  "baseRevision": "0a851942f9de86fb6a5e04483f99e83fe1ea104d",
+  "priorPhraseEdits": [
+    {
+      "source": "Santana Row",
+      "field": "description",
+      "atStart": true,
+      "before": "November 14, 2026. Makers Market's Local Artist Street Fair is returning to Santana Row!",
+      "after": "Makers Market's Local Artist Street Fair returns to Santana Row on November 14, 2026."
+    },
+    {
+      "source": "Santana Row",
+      "field": "description",
+      "atStart": true,
+      "before": "November 21, 2026. Makers Market's Local Artist Street Fair is returning to Santana Row!",
+      "after": "Makers Market's Local Artist Street Fair returns to Santana Row on November 21, 2026."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Children in grades K–5 will discover the joy of reading while improving their reading skills through practice with Chloe on Saturdays.",
+      "after": "On Saturdays, children in grades K–5 can practice reading with Chloe."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Children will enjoy one-on-one interaction with Chloe, who has been trained to create a positive reading experience for beginning and developing readers.",
+      "after": "Chloe works one-on-one with children and is trained to support beginning and developing readers."
+    }
+  ],
+  "cases": [
+    {
+      "source": "The Tech Interactive",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "31966d3cfe04",
+          "title": "Girl Scout Program: Home Scientist (Brownies)",
+          "venue": "The Tech Interactive",
+          "url": "https://tickets.thetech.org/events/83826980-b70f-fb75-4702-2d95e2d30b67",
+          "date": "2027-01-16",
+          "time": "2:00 PM",
+          "endTime": null
+        }
+      ],
+      "refreshed": "Make pepper dance with electricity, then use pantry items as a kitchen chemist in this Brownies Home Scientist program.",
+      "reviewed": "In the Home Scientist program, Brownies make pepper dance with electricity and try kitchen chemistry with pantry staples."
+    },
+    {
+      "source": "The Tech Interactive",
+      "field": "description",
+      "events": [
+        {
+          "id": "2d72c4e97c54",
+          "title": "Girl Scout Program: Tech Detective (Juniors and Cadettes)",
+          "venue": "The Tech Interactive",
+          "url": "https://tickets.thetech.org/events/019b8b3f-014a-0e52-3d08-bd957bbd685d",
+          "date": "2027-01-24",
+          "time": "10:30 AM",
+          "endTime": null
+        }
+      ],
+      "refreshed": "Do you have what it takes to be a Tech Detective? Juniors and Cadettes will begin by practicing the art of forensic drawing by sketching a \"suspect\" as described by a \"key witness.\" Next, they learn how codes and fingerprinting work, then practice using codes and taking fingerprints. Juniors will explore the role of DNA in forensics — what it is, what it does, and how it helps solve crimes. They then get to perform an experiment to extract real DNA, and finally use what they have learnt to identify someone from ancient DNA! This program covers all five steps required to earn the Juniors Detective badge or the Cadette Special Agent badge. Participants will receive the badge and a Tech fun patch at the end of the session.",
+      "reviewed": "Do you have what it takes to be a Tech Detective? Juniors and Cadettes practice forensic drawing by sketching a \"suspect\" from a key witness's description. Next, they learn how codes and fingerprinting work, then practice using codes and taking fingerprints. Juniors will explore the role of DNA in forensics — what it is, what it does, and how it helps solve crimes. They then get to perform an experiment to extract real DNA, and finally use what they have learnt to identify someone from ancient DNA! This program covers all five steps required to earn the Juniors Detective badge or the Cadette Special Agent badge. Participants will receive the badge and a Tech fun patch at the end of the session."
+    },
+    {
+      "source": "The Tech Interactive",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "f51fffc42f0d",
+          "title": "Girl Scout Program: Amusement Innovator (Juniors)",
+          "venue": "The Tech Interactive",
+          "url": "https://tickets.thetech.org/events/019b8b2e-17d0-7d9e-5d5d-1f379736e20f",
+          "date": "2027-01-24",
+          "time": "2:00 PM",
+          "endTime": null
+        }
+      ],
+      "refreshed": "Animate your own artwork, learn about video game design, and build roller coaster prototypes in this Juniors Amusement Innovator program.",
+      "reviewed": "In the Amusement Innovator program, Juniors animate their artwork, learn about video game design, and build roller coaster prototypes."
+    },
+    {
+      "source": "The Tech Interactive",
+      "field": "description",
+      "events": [
+        {
+          "id": "16fb04e07000",
+          "title": "Girl Scout Program: Roller Coaster Design Challenge (Daisies)",
+          "venue": "The Tech Interactive",
+          "url": "https://tickets.thetech.org/events/019b8b06-fc50-53d6-b671-2a493024a4d0",
+          "date": "2027-01-16",
+          "time": "10:30 AM",
+          "endTime": null
+        }
+      ],
+      "refreshed": "Discover the thrills, science, and creativity of roller coaster design in our newest badge program. Daisies will have the opportunity to design and build their own simple roller coaster cart, construct a model of their own roller coaster, and test their creation. This program covers all three steps required to earn the Roller Coaster Design Daisy badge. Participants will receive the badge and a Tech fun patch at the end of the session.",
+      "reviewed": "Discover the thrills, science, and creativity of roller coaster design in our newest badge program. Daisies design and build a simple roller coaster cart, then build and test a model roller coaster. This program covers all three steps required to earn the Roller Coaster Design Daisy badge. Participants will receive the badge and a Tech fun patch at the end of the session."
+    },
+    {
+      "source": "The Tech Interactive",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "16fb04e07000",
+          "title": "Girl Scout Program: Roller Coaster Design Challenge (Daisies)",
+          "venue": "The Tech Interactive",
+          "url": "https://tickets.thetech.org/events/019b8b06-fc50-53d6-b671-2a493024a4d0",
+          "date": "2027-01-16",
+          "time": "10:30 AM",
+          "endTime": null
+        }
+      ],
+      "refreshed": "Design and build a simple roller coaster cart, construct a model coaster, and test it in this Daisies badge program.",
+      "reviewed": "In this badge program, Daisies design and build a simple roller coaster cart, then build and test a model coaster."
+    },
+    {
+      "source": "The Tech Interactive",
+      "field": "description",
+      "events": [
+        {
+          "id": "38f9ee77cb10",
+          "title": "Lasers: Holiday Magic",
+          "venue": "The Tech Interactive",
+          "url": "https://tickets.thetech.org/events/01a1a3be-32b9-0fc7-7ea5-14eec1399131",
+          "date": "2026-12-22",
+          "time": "4:45 PM",
+          "endTime": null
+        }
+      ],
+      "refreshed": "We've gathered a selection of our favorite holiday tunes and brought them to life with gorgeous laser choreography. Vibrant animations and gorgeous abstracts dance above your heads, as the music takes you away from the hustle and bustle. It might be cold outside, but it's nice and toasty under the dome. Gather up your loved ones and share the one-of-a-kind experience that is Laser Holiday Magic.",
+      "reviewed": "We've gathered a selection of our favorite holiday tunes and brought them to life with gorgeous laser choreography. Colorful animations and abstract patterns dance overhead in time with the music. It might be cold outside, but it's nice and toasty under the dome. Gather up your loved ones and share the one-of-a-kind experience that is Laser Holiday Magic."
+    },
+    {
+      "source": "Santana Row",
+      "field": "description",
+      "events": [
+        {
+          "id": "05020ad26e40",
+          "title": "Makers Market's Local Artist Street Fair",
+          "venue": "Santana Row",
+          "url": "https://santanarow.com/event/makers-market-in-the-park/",
+          "date": "2026-12-12",
+          "time": "11:00 AM",
+          "endTime": "6:00 PM"
+        }
+      ],
+      "refreshed": "December 12, 2026. Makers Market's Local Artist Street Fair is returning to Santana Row! Browse work by local artists, crafters, designers, and makers from 11 AM to 6 PM. 60+ local makers offer handmade jewelry, permanent jewelry, ceramics, woodwork, apparel, leather goods, glass art, candles, local honey, apothecary, art, crochet, pet treats and products, handbags, plants, and more. Bring your kids and pets to this sip-and-stroll event. Food and drinks are available at surrounding eateries. Enjoy live music by local artists. Free to attend. Visit the Makers Market shop next to the fair for American-made jewelry, apparel, body products, home goods, and more from 100+ makers.",
+      "reviewed": "Makers Market's Local Artist Street Fair returns to Santana Row on December 12, 2026. Browse work by local artists, crafters, designers, and makers from 11 AM to 6 PM. 60+ local makers offer handmade jewelry, permanent jewelry, ceramics, woodwork, apparel, leather goods, glass art, candles, local honey, apothecary, art, crochet, pet treats and products, handbags, plants, and more. Bring your kids and pets to this sip-and-stroll event. Food and drinks are available at surrounding eateries. Enjoy live music by local artists. Free to attend. Visit the Makers Market shop next to the fair for American-made jewelry, apparel, body products, home goods, and more from 100+ makers."
+    },
+    {
+      "source": "Santana Row",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "05020ad26e40",
+          "title": "Makers Market's Local Artist Street Fair",
+          "venue": "Santana Row",
+          "url": "https://santanarow.com/event/makers-market-in-the-park/",
+          "date": "2026-12-12",
+          "time": "11:00 AM",
+          "endTime": "6:00 PM"
+        }
+      ],
+      "refreshed": "Shop booths of local artists, crafters, designers, and makers at Santana Row's street fair, open from 11 AM.",
+      "reviewed": "Browse booths run by local artists, crafters, designers, and makers at Santana Row's street fair. The fair opens at 11 AM."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6b109331a2cc91003a51d7c2",
+          "title": "Reading Buddies with Pearl in Spanish or English",
+          "venue": "King Library",
+          "url": "https://sjpl.bibliocommons.com/events/6b109331a2cc91003a51d7c2",
+          "date": "2026-12-12",
+          "time": "1:30 PM",
+          "endTime": "3:00 PM"
+        }
+      ],
+      "refreshed": "Children in grades K to 5 will discover the joy of reading while improving their reading skills through practice with Pearl on Saturdays. The reading buddy listens and asks questions about the books to help children understand what they read and build confidence. Children will enjoy one-on-one interaction with Pearl, who has been trained to create a positive reading experience for beginning and developing readers. Reading Buddies are available on a first-come, first-served basis.",
+      "reviewed": "On Saturdays, children in grades K–5 can practice reading with Pearl. The reading buddy listens and asks questions about the books to help children understand what they read and build confidence. Pearl works one-on-one with children and is trained to support beginning and developing readers. Reading Buddies are available on a first-come, first-served basis."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6b109341821b6e002c0dc5ef",
+          "title": "Reading Buddies with Srushti",
+          "venue": "King Library",
+          "url": "https://sjpl.bibliocommons.com/events/6b109341821b6e002c0dc5ef",
+          "date": "2026-12-12",
+          "time": "1:30 PM",
+          "endTime": "3:00 PM"
+        }
+      ],
+      "refreshed": "Children in grades K to 5 will discover the joy of reading while improving their reading skills through practice with Srushti on Saturdays. The reading buddy listens and asks questions about the books to help children understand what they read and build confidence. Children will enjoy one-on-one interaction with Srushti, who has been trained to create a positive reading experience for beginning and developing readers. Reading Buddies are available on a first-come, first-served basis.",
+      "reviewed": "On Saturdays, children in grades K–5 can practice reading with Srushti. The reading buddy listens and asks questions about the books to help children understand what they read and build confidence. Srushti works one-on-one with children and is trained to support beginning and developing readers. Reading Buddies are available on a first-come, first-served basis."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6a8e202b4cb69d003e2361cc",
+          "title": "Reading Buddies with Kristina",
+          "venue": "King Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a8e202b4cb69d003e2361cc",
+          "date": "2026-12-12",
+          "time": "12:00 PM",
+          "endTime": "1:30 PM"
+        }
+      ],
+      "refreshed": "Children in grades K to 5 will discover the joy of reading while improving their reading skills through practice with Kristina on Saturdays. The reading buddy listens and asks questions about the books to help children understand what they read and build confidence. Children will enjoy one-on-one interaction with Kristina, who has been trained to create a positive reading experience for beginning and developing readers. Reading Buddies are available on a first-come, first-served basis.",
+      "reviewed": "On Saturdays, children in grades K–5 can practice reading with Kristina. The reading buddy listens and asks questions about the books to help children understand what they read and build confidence. Kristina works one-on-one with children and is trained to support beginning and developing readers. Reading Buddies are available on a first-come, first-served basis."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6a8e202257c264087ad3cba8",
+          "title": "Reading Buddies with Christian in Spanish or English",
+          "venue": "King Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a8e202257c264087ad3cba8",
+          "date": "2026-12-12",
+          "time": "12:00 PM",
+          "endTime": "1:30 PM"
+        }
+      ],
+      "refreshed": "Children in grades K to 5 will discover the joy of reading while improving their reading skills through practice with Christian on Saturdays. The reading buddy listens and asks questions about the books to help children understand what they read and build confidence. Children will enjoy one-on-one interaction with Christian, who has been trained to create a positive reading experience for beginning and developing readers. Reading Buddies are available on a first-come, first-served basis.",
+      "reviewed": "On Saturdays, children in grades K–5 can practice reading with Christian. The reading buddy listens and asks questions about the books to help children understand what they read and build confidence. Christian works one-on-one with children and is trained to support beginning and developing readers. Reading Buddies are available on a first-come, first-served basis."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6b0efd826aa6bd003a31a67f",
+          "title": "Reading Buddies with Grant",
+          "venue": "King Library",
+          "url": "https://sjpl.bibliocommons.com/events/6b0efd826aa6bd003a31a67f",
+          "date": "2026-12-14",
+          "time": "5:00 PM",
+          "endTime": "6:00 PM"
+        }
+      ],
+      "refreshed": "Children in grades K–5 will discover the joy of reading while improving their reading skills through practice with Grant on Mondays. The reading buddy will listen as children read, help them build confidence, and ask questions about the books to help them understand what they read. Children will enjoy one-on-one interaction with Grant, who has been trained to create a positive reading experience for beginning and developing readers. Reading Buddies are available on a first-come, first-served basis.",
+      "reviewed": "On Mondays, children in grades K–5 can practice reading with Grant. The reading buddy listens and asks questions about the books to help children understand what they read and build confidence. Grant works one-on-one with children and is trained to support beginning and developing readers. Reading Buddies are available on a first-come, first-served basis."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sjpl-6b109331a2cc91003a51d7c2",
+          "title": "Reading Buddies with Pearl in Spanish or English",
+          "venue": "King Library",
+          "url": "https://sjpl.bibliocommons.com/events/6b109331a2cc91003a51d7c2",
+          "date": "2026-12-12",
+          "time": "1:30 PM",
+          "endTime": "3:00 PM"
+        }
+      ],
+      "refreshed": "Read aloud to Pearl, the reading buddy, who listens as kids in grades K to 5 practice, in Spanish or English.",
+      "reviewed": "Kids in grades K–5 can practice reading aloud to Pearl in Spanish or English."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6a751bec3f18b57d5233febb",
+          "title": "ESL Conversation Club: Beginning (Tiếng Việt)",
+          "venue": "Seven Trees Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a751bec3f18b57d5233febb",
+          "date": "2026-12-12",
+          "time": "10:30 AM",
+          "endTime": "12:00 PM",
+          "registration": "required"
+        }
+      ],
+      "refreshed": "Xây dựng kỹ năng giao tiếp với những người học trình độ mới bắt đầu khác trong một môi trường chào đón và tôn trọng. Khóa học này sẽ sử dụng Confidence and Connections và Mango Languages. Sử dụng tài nguyên điện tử này miễn phí với thẻ thư viện. Mỗi buổi học được hướng dẫn bởi nhân viên thư viện có thể nói được tiếng Việt. Miễn phí. Phải đăng ký và làm bài kiểm tra xếp lớp. Build conversation skills with other beginner-level adult learners in a welcoming and respectful environment. This course will use Confidence and Connections and Mango Languages. Use this e-resource for free with a library card. Each session is led by library staff who can speak Vietnamese. Free. Registration & placement testing required.",
+      "reviewed": "Xây dựng kỹ năng giao tiếp với những người học trình độ mới bắt đầu khác trong một môi trường chào đón và tôn trọng. Khóa học này sẽ sử dụng Confidence and Connections và Mango Languages. Sử dụng tài nguyên điện tử này miễn phí với thẻ thư viện. Mỗi buổi học được hướng dẫn bởi nhân viên thư viện có thể nói được tiếng Việt. Miễn phí. Phải đăng ký và làm bài kiểm tra xếp lớp. Build conversation skills with other beginner-level adult learners in a welcoming and respectful environment. This course will use Confidence and Connections and Mango Languages. Use this e-resource for free with a library card. Library staff who speak Vietnamese lead each session. The class is free. Registration and a placement test are required."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sjpl-6a751bec3f18b57d5233febb",
+          "title": "ESL Conversation Club: Beginning (Tiếng Việt)",
+          "venue": "Seven Trees Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a751bec3f18b57d5233febb",
+          "date": "2026-12-12",
+          "time": "10:30 AM",
+          "endTime": "12:00 PM",
+          "registration": "required"
+        }
+      ],
+      "refreshed": "Practice beginner English conversation with library staff who speak Vietnamese at Seven Trees Library.",
+      "reviewed": "Practice basic English conversation at Seven Trees Library with staff who speak Vietnamese."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sjpl-6b076acbdf15b4003a4452a4",
+          "title": "One-on-One Tech Mentor / கணினி உதவி",
+          "venue": "Edenvale Library",
+          "url": "https://sjpl.bibliocommons.com/events/6b076acbdf15b4003a4452a4",
+          "date": "2026-12-12",
+          "time": "1:00 PM",
+          "endTime": "3:00 PM"
+        }
+      ],
+      "refreshed": "Get one-on-one computer help from a Tech Mentor, such as setting up an email account, at Edenvale Library.",
+      "reviewed": "Meet one-on-one with a tech mentor at Edenvale Library for help with computer basics, including setting up an email account."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sjpl-6a83703f69166f088b92df1d",
+          "title": "Bascom Teens Reach Meeting",
+          "venue": "Bascom Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a83703f69166f088b92df1d",
+          "date": "2026-12-15",
+          "time": "5:00 PM",
+          "endTime": "6:00 PM",
+          "registration": "none"
+        }
+      ],
+      "refreshed": "Join other teens for volunteer projects, craft activities, and games while picking up new skills and meeting peers at the library's monthly Teens Reach meeting.",
+      "reviewed": "Meet other teens and learn new skills through volunteer projects, crafts, and games at the library's monthly Teens Reach meeting."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sccl-6b05d5396d2424003a01ce6d",
+          "title": "Milpitas Children's Chess Club",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/6b05d5396d2424003a01ce6d",
+          "date": "2027-01-06",
+          "time": "6:30 PM",
+          "endTime": "7:30 PM"
+        },
+        {
+          "id": "sccl-6b05d5396d2424003a01ce6e",
+          "title": "Milpitas Children's Chess Club",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/6b05d5396d2424003a01ce6e",
+          "date": "2027-01-13",
+          "time": "6:30 PM",
+          "endTime": "7:30 PM"
+        }
+      ],
+      "refreshed": "Play chess and meet other kids in grades K-8; registration isn't required, though space is limited, and it's not a class.",
+      "reviewed": "Kids in grades K–8 meet to play chess without formal lessons. Space is limited, but registration isn't required."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sccl-6b0645055ce6ca0041ec4f41",
+          "title": "Book Discussion: A Court of Splintered Harmony",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/events/6b0645055ce6ca0041ec4f41",
+          "date": "2027-01-10",
+          "time": "2:00 PM",
+          "endTime": "3:00 PM"
+        }
+      ],
+      "refreshed": "Join us for a lively discussion on Sarah J. Maas's new book, A Court of Splintered Harmony. Bring your thoughts and theories to share for the next book. Let's dive into the magic together! Limited copies of A Court of Splintered Harmony will be available at the adult reference desk. These copies can't be placed on hold or renewed. Or you can place a copy on hold here. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "Join us for a lively discussion on Sarah J. Maas's new book, A Court of Splintered Harmony. Share your thoughts on the book and your theories about what happens next. The adult reference desk will have a limited number of copies of A Court of Splintered Harmony. You can't place those copies on hold or renew them. To place a hold on another copy, see the library's event page. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sccl-6b0dffbfd1d542002cca62bd",
+          "title": "Homework Help for Grades K-6",
+          "venue": "Los Altos Library",
+          "url": "https://sccl.bibliocommons.com/events/6b0dffbfd1d542002cca62bd",
+          "date": "2027-01-11",
+          "time": "4:00 PM",
+          "endTime": "5:30 PM"
+        },
+        {
+          "id": "sccl-6b0dffbfd1d542002cca62be",
+          "title": "Homework Help for Grades K-6",
+          "venue": "Los Altos Library",
+          "url": "https://sccl.bibliocommons.com/events/6b0dffbfd1d542002cca62be",
+          "date": "2027-01-13",
+          "time": "4:00 PM",
+          "endTime": "5:30 PM"
+        }
+      ],
+      "refreshed": "Get homework help from tutors on Mondays and Wednesdays; walk-ins are welcome as space allows and basic school supplies are provided.",
+      "reviewed": "Tutors offer homework help on Mondays and Wednesdays. Walk-ins are welcome as space allows. Basic school supplies are provided."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6a74e698cca66c2f00a8b66a",
+          "title": "Math Club",
+          "venue": "Vineland Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a74e698cca66c2f00a8b66a",
+          "date": "2026-12-13",
+          "time": "1:30 PM",
+          "endTime": "2:30 PM"
+        }
+      ],
+      "refreshed": "Improve your math skills and apply them through fun math-related activities! Participants will focus on a variety of math concepts and do hands-on math activities in this weekly drop-in program. For children in grades 3-5 only. No registration is required. Instruction on the week's concept will occur during the first 15-20 minutes, so please arrive on time. This program meets in person during the school year. We may cancel some meetings during school or holiday breaks, or if volunteers are unavailable.",
+      "reviewed": "This weekly drop-in club is open only to children in grades 3–5. Kids explore math concepts through hands-on activities. No registration is required. Please arrive on time. The group spends the first 15–20 minutes learning about the week's topic. This program meets in person during the school year. We may cancel some meetings during school or holiday breaks, or if volunteers are unavailable."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sjpl-6a74e698cca66c2f00a8b66a",
+          "title": "Math Club",
+          "venue": "Vineland Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a74e698cca66c2f00a8b66a",
+          "date": "2026-12-13",
+          "time": "1:30 PM",
+          "endTime": "2:30 PM"
+        }
+      ],
+      "refreshed": "Tackle hands-on math activities and concepts each week in this drop-in club for grades 3-5.",
+      "reviewed": "Kids in grades 3–5 can explore math concepts through hands-on activities at this weekly drop-in club."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sccl-6b04c5d922b92c0041abfc17",
+          "title": "Winter Bingo for Kids",
+          "venue": "Cupertino Library",
+          "url": "https://sccl.bibliocommons.com/events/6b04c5d922b92c0041abfc17",
+          "date": "2026-12-23",
+          "time": "4:00 PM",
+          "endTime": "5:00 PM"
+        }
+      ],
+      "refreshed": "Try your luck at Winter Bingo! For children in grades TK and up. Generously sponsored by the Friends of Cupertino Library. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "Children in transitional kindergarten and up can play Winter Bingo. The game is sponsored by the Friends of Cupertino Library. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sccl-6b04c5d922b92c0041abfc17",
+          "title": "Winter Bingo for Kids",
+          "venue": "Cupertino Library",
+          "url": "https://sccl.bibliocommons.com/events/6b04c5d922b92c0041abfc17",
+          "date": "2026-12-23",
+          "time": "4:00 PM",
+          "endTime": "5:00 PM"
+        }
+      ],
+      "refreshed": "Play winter-themed bingo at the Cupertino Library with other kids in grades TK and up.",
+      "reviewed": "Kids in transitional kindergarten and up can play winter-themed bingo at Cupertino Library."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sccl-6b04c6278b254c003adb8181",
+          "title": "Festive Winter Craft",
+          "venue": "Cupertino Library",
+          "url": "https://sccl.bibliocommons.com/events/6b04c6278b254c003adb8181",
+          "date": "2026-12-22",
+          "time": "3:00 PM",
+          "endTime": "4:00 PM"
+        }
+      ],
+      "refreshed": "Let's make a winter craft together! For children ages 5+. Generously sponsored by the Friends of Cupertino Library. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "Children ages 5 and up can make a winter craft together. The activity is sponsored by the Friends of Cupertino Library. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sccl-6b04c6278b254c003adb8181",
+          "title": "Festive Winter Craft",
+          "venue": "Cupertino Library",
+          "url": "https://sccl.bibliocommons.com/events/6b04c6278b254c003adb8181",
+          "date": "2026-12-22",
+          "time": "3:00 PM",
+          "endTime": "4:00 PM"
+        }
+      ],
+      "refreshed": "Make a winter craft with other kids ages 5 and up, sponsored by the Friends of Cupertino Library.",
+      "reviewed": "Kids ages 5 and up can make a winter craft at this event sponsored by the Friends of Cupertino Library."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sjpl-6a0f682dc7d3cd58005abe42",
+          "title": "ELL (English Language Learner) Conversation Club",
+          "venue": "Santa Teresa Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a0f682dc7d3cd58005abe42",
+          "date": "2026-12-15",
+          "time": "11:00 AM",
+          "endTime": "12:00 PM"
+        }
+      ],
+      "refreshed": "Practice conversational English and build vocabulary with other adult learners at an in-person ELL Conversation Club in a welcoming setting.",
+      "reviewed": "Meet in person with other adult learners to practice speaking English and build your vocabulary."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sjpl-6ad91b45e06996003a851082",
+          "title": "Reading to Children with Ms. Lee",
+          "venue": "Cambrian Library",
+          "url": "https://sjpl.bibliocommons.com/events/6ad91b45e06996003a851082",
+          "date": "2026-12-15",
+          "time": "4:00 PM",
+          "endTime": "5:00 PM"
+        }
+      ],
+      "refreshed": "Sit down with a volunteer reader for one-on-one or small group story time that encourages kids' imagination and love of books.",
+      "reviewed": "A volunteer reads to children one-on-one or in small groups to spark their imaginations and encourage a love of books."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sjpl-6a99d76e3b6c71003e5d9891",
+          "title": "One-on-One Tech Mentor / Giáo Viên Máy Tính",
+          "venue": "Edenvale Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a99d76e3b6c71003e5d9891",
+          "date": "2026-12-13",
+          "time": "12:30 PM",
+          "endTime": "2:30 PM",
+          "registration": "appointment-only"
+        }
+      ],
+      "refreshed": "Get one-on-one computer help at your own pace from a tech mentor, offered in person in English or Vietnamese.",
+      "reviewed": "Meet in person with a tech mentor for one-on-one computer help in English or Vietnamese. Learn at your own pace."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sjpl-6a99d7713b6c71003e5d98af",
+          "title": "One-on-One Tech Mentor / Mentor Tecnológico",
+          "venue": "Edenvale Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a99d7713b6c71003e5d98af",
+          "date": "2026-12-14",
+          "time": "1:30 PM",
+          "endTime": "3:30 PM",
+          "registration": "appointment-only"
+        }
+      ],
+      "refreshed": "Get one-on-one computer help at your own pace from a tech mentor, offered in person in English or Spanish.",
+      "reviewed": "Meet in person with a tech mentor for one-on-one computer help in English or Spanish. Learn at your own pace."
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "paloalto-6a4d39c49bc7ad432012454b",
+          "title": "Rinconada Book Fair",
+          "venue": "Art Center Auditorium",
+          "url": "https://paloalto.bibliocommons.com/events/6a4d39c49bc7ad432012454b",
+          "date": "2027-04-10",
+          "time": "12:00 PM",
+          "endTime": "4:00 PM"
+        }
+      ],
+      "refreshed": "Join us for an afternoon of author presentations—from nonfiction and fiction writers to poets. Participants will have table space to display and sell their books, as well as the opportunity to connect with practicing and aspiring writers to discuss their craft. Whether you're a reader, writer, or simply a lover of books, this event offers the perfect opportunity to discover new voices, gain insights into writing and publishing, and celebrate local literary talent. Registration is optional. Sign up to get a reminder email the day before. Publishers' presentations start at noon. A panel discussion with five authors starts at 1 p.m. Presentations begin at 1:35 p.m. The break runs from 2 to 3 p.m. A panel discussion with five authors starts at 3 p.m., followed by presentations at 3:30 p.m. The auditorium will be open until 4:45 p.m. The registration form will be posted here in January. Register to receive email updates.",
+      "reviewed": "Join us for an afternoon of author presentations—from nonfiction and fiction writers to poets. Participants will have table space to display and sell their books, as well as the opportunity to connect with practicing and aspiring writers to discuss their craft. Whether you're a reader, writer, or simply a lover of books, this event offers the perfect opportunity to discover new voices, gain insights into writing and publishing, and celebrate local literary talent. Registration is optional. Sign up to get a reminder email the day before. Publishers' presentations start at noon. A panel discussion with five authors starts at 1 p.m. Presentations begin at 1:35 p.m. The break runs from 2 to 3 p.m. A panel discussion with five authors starts at 3 p.m., followed by presentations at 3:30 p.m. The auditorium will be open until 4:45 p.m. The library will post the registration form on its event page in January. Register to receive email updates."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "inbound-b9a01b3d66ac7da7",
+          "title": "College Admissions in the Age of AI: Policies, Ethics, and Impact",
+          "venue": "The View Teen Center",
+          "url": "https://anc.apm.activecommunities.com/mountainviewrecreation/activity/search/detail/19730?onlineSiteId=0&from_original_cui=true",
+          "date": "2027-01-21",
+          "time": "5:30 PM",
+          "endTime": "6:30 PM"
+        }
+      ],
+      "refreshed": "Learn how AI is changing college admissions, from evolving policies to ethical use in applications, in a workshop open to teens and parents.",
+      "reviewed": "Teens and parents can learn how AI is changing college admissions. The workshop covers evolving policies and ethical use of AI in applications."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "inbound-2160ff8f4660de8e",
+          "title": "Mission Crafting Club",
+          "venue": "Mission Branch Library",
+          "url": "https://www.santaclaraca.gov/Home/Components/Calendar/Event/114614/",
+          "date": "2026-12-15",
+          "time": "6:00 PM",
+          "endTime": "7:00 PM"
+        }
+      ],
+      "refreshed": "Bring an unfinished craft project to work on alongside other crafters while library staff work on their own projects too.",
+      "reviewed": "Bring an unfinished craft project and work alongside other crafters. Library staff will bring their own projects, too."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "events": [
+        {
+          "id": "inbound-02e798811380ecbc",
+          "title": "Belle Yang: Between Memory and Becoming",
+          "venue": "New Museum Los Gatos",
+          "url": "https://www.numulosgatos.org/exhibitions-2/belle-yang",
+          "date": "2027-01-22",
+          "time": "10:00 AM",
+          "endTime": null
+        }
+      ],
+      "refreshed": "Exhibition of work by Taiwanese author and illustrator Belle Yang, featuring a distinctive visual language that weaves ink, color, and narrative from personal history, cultural inheritance, and everyday life.",
+      "reviewed": "This exhibition features work by Taiwanese author and illustrator Belle Yang. She uses ink and color to tell stories drawn from her personal history, cultural heritage, and everyday life."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "inbound-02e798811380ecbc",
+          "title": "Belle Yang: Between Memory and Becoming",
+          "venue": "New Museum Los Gatos",
+          "url": "https://www.numulosgatos.org/exhibitions-2/belle-yang",
+          "date": "2027-01-22",
+          "time": "10:00 AM",
+          "endTime": null
+        }
+      ],
+      "refreshed": "View Belle Yang's ink and color works weaving personal history and cultural inheritance into narrative art.",
+      "reviewed": "See how Belle Yang uses ink and color to tell stories about her life and cultural heritage."
+    }
+  ]
+}
