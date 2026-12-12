@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
-import { eventSourceDefinitions } from '../generate-events.mjs';
+import { eventSourceDefinitions, inferCategory } from '../generate-events.mjs';
 import { buildSourceHealth, eventsForSourceResult, retainFailedOptionalSources } from '../lib/event-source-health.mjs';
 import { applyVerifiedEventFacts } from '../../src/lib/south-bay/eventSourceFacts.mjs';
 import { deduplicateEventSlots } from '../lib/event-url-dedup.mjs';
@@ -10,6 +10,14 @@ import { requiresAttendanceConfirmation } from '../../src/lib/south-bay/eventFil
 const capture = JSON.parse(readFileSync(new URL('../lib/fixtures/league-schedule-retention-2026-11-05.json', import.meta.url)));
 const today = '2026-11-05';
 const adapter = () => eventSourceDefinitions().find(source => source.id === 'fetchSantaCruzWarriorsSchedule');
+
+test('a gymnastics matchup stays in Sports on a family promotion night', () => {
+  for (const promo of ["Kids Night Out", "Kids' Night Out"]) {
+    assert.equal(inferCategory("Stanford Women's Gymnastics " + promo + " vs. Michigan",
+      "Home meet with kids' activities.", "", "Maples Pavilion"), "sports");
+  }
+  assert.equal(inferCategory("Kids Gymnastics", "For children.", "", "Community Center"), "family");
+});
 
 test('a real Warriors schedule failure preserves 24 captured games and original provenance', async t => {
   const source = adapter();

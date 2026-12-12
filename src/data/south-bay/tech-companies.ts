@@ -488,9 +488,9 @@ export interface SccTechSpotlight {
   tagline: string;
   color: string;
   url: string;
-  // Companywide unless explicitly labeled SCC/local. Date filing-backed counts;
-  // mark estimates with "~" and omit a headcount when it has no reliable source.
-  // Preserve full-time vs. total scope and cite the filing beside the entry.
+  // Date every headcount and cite the source beside the entry. For an undated
+  // company page, give the month checked. Use "~" for estimates or "" if unverified.
+  // Name the scope (companywide, full-time, engineering, or explicitly SCC/local).
   // A global filing count never establishes or replaces an SCC-local estimate.
   employeesNote: string;
 }
@@ -701,13 +701,15 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
   {
     id: "sambanova",
     name: "SambaNova Systems",
-    city: "Palo Alto",
+    // Both the July round below and the Dec 9 update identify the San José HQ.
+    // https://sambanova.ai/press/sambanova-adds-five-leaders-to-executive-team-as-demand-for-performance-inference-surges
+    city: "San José",
     category: "chip",
     stage: "growth",
     tagline: "Full-stack AI inference built on its Reconfigurable Dataflow Unit (RDU) chip, paired with a software layer tuned for large models. Co-founded by Stanford CS professors.",
     color: "#E85D04",
     url: "https://sambanova.ai",
-    employeesNote: "~300 employees",
+    employeesNote: "",
   },
   {
     id: "nile",
@@ -718,7 +720,9 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
     tagline: "Campus networking delivered as a subscription service — the WiFi and wired infrastructure for your building, managed end-to-end. Founded by ex-Cisco and Juniper veterans.",
     color: "#0EA5E9",
     url: "https://www.nilesecure.com",
-    employeesNote: "~200 employees",
+    // UW–Madison's profile of founder Pankaj Patel, p. 10.
+    // https://engineering.wisc.edu/wp-content/uploads/2025/11/ECE-Fall_2025-newsletter.pdf#page=10
+    employeesNote: "230+ employees globally (Fall 2025)",
   },
   // Figure's BMW line was stale ("BMW pilot underway"). The Figure 02 fleet
   // finished an 11-month run at BMW Spartanburg and was retired in late 2025
@@ -747,7 +751,9 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
     tagline: "Enterprise AI search across every app your company uses — Slack, Drive, GitHub, Salesforce, and more. Series F at $7.2B valuation; crossed $300M ARR in May 2026.",
     color: "#7C3AED",
     url: "https://www.glean.com",
-    employeesNote: "~1,000 employees",
+    // CEO Arvind Jain, Sep 9, 2026.
+    // https://realalpha.app/s/gleans-edge-depends-on-learning-how-enterprise-work-gets/
+    employeesNote: "~1,500 employees globally (Sep 2026)",
   },
   {
     id: "rubrik",
@@ -772,7 +778,7 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
     color: "#FF6B00",
     // The main site's TLS certificate expired Nov. 23, 2026. Link to the company's documentation.
     url: "https://docs.automationanywhere.com/",
-    employeesNote: "~3,000 employees globally",
+    employeesNote: "",
   },
   {
     id: "cohesity",
@@ -828,10 +834,11 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
     city: "San José",
     category: "security",
     stage: "growth",
-    tagline: "Chips that embed security and AI monitoring directly into data center control hardware. Protects agentic AI infrastructure at the silicon level. $100M Series C+ in Dec 2025; growing 38% year over year.",
+    // See the Series C+ announcement below. It gives no annual growth rate.
+    tagline: "Axiado makes chips that monitor and secure servers in AI data centers. It raised more than $100M in a Series C+ round in December 2025.",
     color: "#DC2626",
     url: "https://axiado.com",
-    employeesNote: "~128 employees",
+    employeesNote: "",
   },
   {
     id: "marvell",
@@ -868,7 +875,9 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
     tagline: "Photonic interconnect chips that move data between AI accelerators using light instead of copper — solving the bandwidth bottleneck that limits today's GPU clusters. $400M Series D in 2024. Founded by MIT researchers.",
     color: "#7C3AED",
     url: "https://lightmatter.com",
-    employeesNote: "~300 employees",
+    // Lightmatter's ChipCon presentation, slide 2.
+    // https://lightmatter.co/wp-content/uploads/2025/08/ChipCon-July25_Sandeep-Sane_July25-Final.pdf#page=2
+    employeesNote: "284 employees globally (Jul 2025)",
   },
   {
     // The company dropped "Labs" and later moved from lambda.ai to lambda.com:
@@ -879,10 +888,11 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
     city: "San José",
     category: "cloud",
     stage: "growth",
-    tagline: "GPU cloud built for AI teams — H100 and A100 clusters you can rent by the hour without a hyperscaler contract. The go-to option for startups and researchers who can't get AWS quota. More than $3B raised, including a $1.5B Series E in late 2025; weighing a 2026 IPO.",
+    // https://lambda.com/blog/lambda-raises-over-1.5b-from-twg-global-usit-to-build-superintelligence-cloud-infrastructure
+    tagline: "Lambda rents GPU clusters by the hour to AI teams. It raised more than $1.5B in a Series E round in November 2025.",
     color: "#EA580C",
     url: "https://lambda.com",
-    employeesNote: "~250 employees",
+    employeesNote: "",
   },
   {
     id: "applied-intuition",
@@ -893,7 +903,8 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
     tagline: "Simulation and testing software for autonomous vehicles. Used by Ford, GM, Mercedes, Toyota, and most major AV/ADAS programs to validate self-driving systems before they hit the road. Valued at $15B after a $600M Series F in June 2025.",
     color: "#0052cc",
     url: "https://appliedintuition.com",
-    employeesNote: "~1,200 employees",
+    // https://www.appliedintuition.com/careers counts engineers only.
+    employeesNote: "1,000 engineers (Dec 2026)",
   },
   {
     id: "netapp",
@@ -904,7 +915,8 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
     tagline: "Cloud data management and storage for enterprise and AI workloads. Decades of storage expertise reinvented for hybrid and multi-cloud environments. Major platform for organizations managing petabytes of AI training data.",
     color: "#00b8d9",
     url: "https://www.netapp.com",
-    employeesNote: "~12K employees globally",
+    // FY 2026 Form 10-K, Human Capital. https://www.sec.gov/Archives/edgar/data/1002047/000119312526259683/ntap-20260424.htm
+    employeesNote: "~11,700 employees globally (Apr 2026)",
   },
   {
     id: "sandisk",
@@ -927,7 +939,8 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
     tagline: "Enterprise cybersecurity platform (XDR) formed in 2022 from the merger of McAfee Enterprise and FireEye. Protects governments and large enterprises from advanced persistent threats.",
     color: "#C41E3A",
     url: "https://www.trellix.com",
-    employeesNote: "~4K employees",
+    // https://www.trellix.com/assets/other/trellix-2026-corporate-fact-sheet.pdf
+    employeesNote: "~3,400 employees globally (2026)",
   },
   {
     id: "lumentum",
@@ -980,7 +993,7 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
     tagline: "Email security and cloud backup protecting 200,000+ businesses from spam, ransomware, and data loss. Founded in 2003 by Dean Drako, Michael Perone, and Zach Levow; privately held after KKR bought it from Thoma Bravo in 2022.",
     color: "#E01E24",
     url: "https://www.barracuda.com",
-    employeesNote: "~2K employees",
+    employeesNote: "",
   },
   {
     id: "western-digital",
@@ -1003,10 +1016,11 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
     city: "Mountain View",
     category: "chip",
     stage: "startup",
-    tagline: "AI chip startup building LLM training processors claimed to be 10× more efficient than Nvidia GPUs. Founded by ex-Google hardware engineers; $500M Series B in Feb 2026.",
+    // https://matx.com/research/series_b describes a chip in development.
+    tagline: "Former Google hardware engineers founded MatX to build chips for large language models. Its $500M Series B in February 2026 will fund development and manufacturing of MatX One.",
     color: "#7C3AED",
     url: "https://matx.com",
-    employeesNote: "~50 employees (early stage)",
+    employeesNote: "",
   },
   {
     id: "ayar-labs",
@@ -1017,7 +1031,8 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
     tagline: "Co-packaged optics pioneer replacing copper interconnects with light in AI data centers — reducing latency and power consumption. $500M Series E in March 2026; backed by AMD, NVIDIA, MediaTek.",
     color: "#06B6D4",
     url: "https://ayarlabs.com",
-    employeesNote: "~200 employees",
+    // https://ayarlabs.com/about
+    employeesNote: "200+ employees globally (Dec 2026)",
   },
   {
     id: "kai-security",
@@ -1080,7 +1095,8 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
     tagline: "Developing solid-state lithium-metal battery cells for next-gen EVs, designed for higher energy density and faster charging. Volkswagen is a lead strategic partner.",
     color: "#0066CC",
     url: "https://www.quantumscape.com",
-    employeesNote: "~700 employees",
+    // FY 2025 Form 10-K. https://www.sec.gov/Archives/edgar/data/1811414/000119312526071556/qs-20251231.htm
+    employeesNote: "~700 employees globally (Dec 2025)",
   },
   // Celestial AI was removed 2026-08-07: Marvell completed its $3.25B acquisition
   // on 2026-02-02, so it is no longer an independent company and doesn't belong in
@@ -1093,10 +1109,11 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
     city: "Santa Clara",
     category: "robotics",
     stage: "growth",
-    tagline: "AI-powered collaborative robots that can handle unstructured tasks — think assembly, polishing, and precision handling that used to require a human. $201M raised; deployed on factory floors at Apple and automotive suppliers.",
+    // https://flexiv.com/history does not disclose a cumulative funding total.
+    tagline: "Flexiv makes collaborative robots for assembly, polishing and precision handling.",
     color: "#0EA5E9",
     url: "https://flexiv.com",
-    employeesNote: "~300 employees",
+    employeesNote: "",
   },
   {
     id: "stellar-cyber",
@@ -2931,15 +2948,17 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   {
     id: "sambanova-series-f",
     name: "SambaNova Systems",
-    city: "Palo Alto",
+    // The July 8 release is datelined at the Paris conference. Its company
+    // profile places headquarters in San José, as does the Dec 9 release.
+    city: "San José",
     category: "chip",
     round: "Series F",
     amount: "$1B",
     date: "2026-07-08",
     tagline:
-      "Full-stack AI inference built on its Reconfigurable Dataflow Unit (RDU) chip — a Nvidia challenger co-founded by Stanford professors and run by CEO Rodrigo Liang. This $1B first close of a Series F values SambaNova at $11B and was led by General Atlantic, with Seligman Ventures, T. Rowe Price, Capital Group, Battery Ventures, BlackRock-managed funds, Intel Capital, and the Qatar Investment Authority joining; a second close is expected within weeks. Announced alongside the round: JPMorganChase picked SambaNova as an inference-infrastructure partner, deploying its SN40 and SN50 systems for secure, on-prem AI.",
+      "SambaNova builds chips and systems for running AI models. General Atlantic led the $1B first close of its Series F, valuing the company at $11B. JPMorganChase also chose SambaNova’s SN40 and SN50 systems to run AI models in its own data centers.",
     color: "#7c3aed",
-    url: "https://sambanova.ai",
+    url: "https://sambanova.ai/press/sambanova-completes-first-close-of-1b-financing-at-11b-valuation",
   },
   {
     id: "bespoke-labs",
@@ -3356,16 +3375,17 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     url: "https://dazzle.ai",
   },
   {
+    // Axiado's San José release gives Dec 2 and specifies "$100+ million" in the body.
     id: "axiado",
     name: "Axiado",
     city: "San José",
     category: "security",
     round: "Series C+",
-    amount: "$100M",
-    date: "2025-12-01",
-    tagline: "Chips that embed AI security monitoring directly into data center control hardware — protecting agentic AI infrastructure at the silicon level. Growing 38% year over year.",
+    amount: "$100M+",
+    date: "2025-12-02",
+    tagline: "Axiado makes chips that monitor and secure servers in AI data centers. Maverick Silicon led the round.",
     color: "#DC2626",
-    url: "https://axiado.com",
+    url: "https://axiado.com/axiado-corporation-raises-100m-in-series-c-funding-to-advance-platform-security-and-system-management-solutions-for-ai-data-centers/",
   },
   {
     id: "vinci",
@@ -3439,9 +3459,9 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     round: "Series B",
     amount: "$500M",
     date: "2026-02-24",
-    tagline: "Building AI chips for LLM training claimed to be 10× more efficient than Nvidia GPUs. Founded by ex-Google hardware engineers; manufacturing via TSMC with first chips targeting 2027.",
+    tagline: "MatX is developing a processor for large language models. Jane Street and Situational Awareness co-led the round.",
     color: "#7C3AED",
-    url: "https://matx.com",
+    url: "https://matx.com/research/series_b",
   },
   {
     id: "ayar-labs",

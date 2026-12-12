@@ -6354,6 +6354,23 @@ const CORRECTIONS = [
     },
     appendAttendanceNote: STANFORD_KIDS_DAY_ADMISSION,
   },
+  // The promotions page calls March 14 a Saturday. Stanford's box office
+  // confirms Sunday and all three opponents for this particular meet.
+  {
+    date: "2027-03-14",
+    matches: event => event.source === "City Newsletter"
+      && event.url === "https://gostanford.com/promotions/womens-gymnastics-promotions"
+      && event.venue === "Maples Pavilion" && /\bgymnastics quad meet\b/i.test(event.title || "")
+      && /The flyer labels the date ['’]Sat, Mar\. 14['’]\./.test(event.description || ""),
+    facts: {
+      url: "https://tickets.gostanford.com/events/womens-gymnastics-quad-meet-arizona-state-sacram-maub6a",
+    },
+    copyReplacements: [
+      [/Home quad meet vs\. Sac State, Washington and ASU, with Senior Day and a T-shirt giveaway\./g,
+        "Stanford hosts Sacramento State, Washington and Arizona State for Senior Day. T-shirts are available while supplies last."],
+      [/\s*The flyer labels the date ['’]Sat, Mar\. 14['’]\./g, ""],
+    ],
+  },
   // The box office confirms the venue, paid adult ticket and grade limit.
   // https://gostanford.com/promotions/womens-basketball-promotions
   {

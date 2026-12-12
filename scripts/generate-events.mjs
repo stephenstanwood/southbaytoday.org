@@ -3762,6 +3762,8 @@ function inferCity(location, address) {
 const FILM_SCREENING_TITLE = /^(?:(?:teen\s+)?movie|family movie club)\s*:\s*\S|\b(movie|film)\s+(?:event|day|night|screening)\b|\b(?:test|documentary)\s+screening\b|\bscreening\s+of\b/i;
 const STARTUP_PITCH_EVENT = /\b(pitch\s+jam|incubator\s+pitch|startup\s+pitch|pitch\s+competition|pitch\s+night|pitch\s+circuit)\b/i;
 
+const TEAM_SPORT = /\b(football|basketball|baseball|softball|soccer|hockey|volleyball|lacrosse|water polo|rugby|gymnastics)\b/;
+
 function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
   // Some callers pass raw RSS HTML descriptions. Strip tags/entities defensively
   // so anchor hrefs and class names ("...athletics-page", class="sports-tag")
@@ -3773,6 +3775,8 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
   // BiblioCommons may prefix the source title before display cleanup.
   // https://www.sjpl.org/friends/
   if (/^(?:external event:\s*)?(?:friends of\b.*|foundation and friends|fopal|persian)\s+book\s*sale$/.test(titleLower.trim())) return "market";
+  // Vineland puts the Friends group after the sale, and lists children's books in the inventory.
+  if (/^(?:holiday )?book (?:&|and) media sale with friends of the .+ library$/.test(titleLower.trim())) return "market";
   // Bookstores host author talks and book launches — even when the description
   // mentions sports (e.g. a runner discussing a memoir), it's an arts/literary
   // event, not a sports event. Check before the sports/education rules below.
@@ -3785,6 +3789,12 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
   if (venueLower === "rinconada library" && /^pageturners:/.test(titleLower)) return "arts";
   // Library board game sessions and Family Bingo are open play for families.
   if (/\blibrary\b/.test(venueLower) && /^(?:board game zone|family bingo)$/.test(titleLower.trim())) return "family";
+  // Use the library's audience for family activities whose descriptions
+  // sometimes say only "all ages". Ordinary trivia remains a community event.
+  if (/\blibrary\b/.test(venueLower) && audienceLabelsInviteKids(sourceAudiences)
+      && /^(?:family trivia day|family coloring|wee explore the north pole)$|\b(?:winter magic show|winter ventriloquist)$/.test(titleLower.trim())) return "family";
+  // SJPL lists its English language learner conversation club under Adult Literacy & ESL.
+  if (/\blibrary\b/.test(venueLower) && /^(?:ell\s*\/\s*)?ell conversation club$/.test(titleLower.trim())) return "education";
   // Hillview's Game Zone is drop-in recreation for preteens and teens.
   // https://sjpl.bibliocommons.com/v2/events/6a67cb469943bdf31ea202fe
   if (venueLower === "hillview library" && titleLower.trim() === "game zone") return "community";
@@ -3891,7 +3901,7 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
   // "artist" in the description hits the arts rule, and "Cardinal Kids Day"
   // hits the family rule. All three shipped as miscategorized games.
   const titleHasVs = titleLower.includes("vs.") || titleLower.includes(" vs ");
-  if (titleHasVs && /\b(football|basketball|baseball|softball|soccer|hockey|volleyball|lacrosse|water polo|rugby)\b/.test(titleLower)) return "sports";
+  if (titleHasVs && TEAM_SPORT.test(titleLower)) return "sports";
   // The organizer's Rivalry Tour is a basketball game. Tech CU Arena's
   // sponsor name must not turn it into a technology lesson. Match the tour
   // title, leaving lectures and separately named ticket upgrades alone.
@@ -4337,12 +4347,11 @@ function inferUniversityCategory(title, desc, type, venue = "") {
   // inferCategory already guards this case, but it only runs as the fallback at
   // the bottom of this function — too late. Run the same matchup test first.
   const hasMatchup = titleLower.includes("vs.") || titleLower.includes(" vs ");
-  if (hasMatchup && /\b(football|basketball|baseball|softball|soccer|hockey|volleyball|lacrosse|water polo|rugby)\b/.test(titleLower)) return "sports";
+  if (hasMatchup && TEAM_SPORT.test(titleLower)) return "sports";
   // Away fixtures may say "Soccer at Stanford" instead of "vs". The
   // publisher's Athletics format establishes a sporting event; "University"
   // alone must not route it to education. Do not infer this from a venue.
-  if (/^athletics$/i.test(type.trim())
-    && /\b(football|basketball|baseball|softball|soccer|hockey|volleyball|lacrosse|water polo|rugby)\b/.test(titleLower)) return "sports";
+  if (/^athletics$/i.test(type.trim()) && TEAM_SPORT.test(titleLower)) return "sports";
 
   // Concert program notes and performer biographies can mention research,
   // reading or a class. The performance title outranks that body wording;

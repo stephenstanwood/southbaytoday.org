@@ -19,6 +19,26 @@ import { isEventPublishable, showtimeEvidenceMatchesUrl } from "./eventOccurrenc
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, registrationLabel, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("Stanford's quad meet links to the Sunday ticket listing when the flyer has the wrong weekday", () => {
+  const meet = {
+    date: "2027-03-14", displayDate: "Sun, Mar 14", time: "2:00 PM", source: "City Newsletter",
+    title: "Stanford Women's Gymnastics Quad Meet and Senior Day", venue: "Maples Pavilion",
+    url: "https://gostanford.com/promotions/womens-gymnastics-promotions",
+    description: "Home quad meet vs. Sac State, Washington and ASU, with Senior Day and a T-shirt giveaway. The flyer labels the date 'Sat, Mar. 14'.",
+  };
+  const fixed = applyVerifiedEventFacts(meet);
+  assert.equal(fixed.displayDate, "Sun, Mar 14");
+  assert.doesNotMatch(fixed.description, /Sat,|flyer/);
+  assert.match(fixed.description, /Sacramento State.*Washington.*Arizona State.*while supplies last/);
+  assert.match(fixed.url, /^https:\/\/tickets\.gostanford\.com\/events\/womens-gymnastics-quad-meet-/);
+  assert.equal(fixed.date, meet.date);
+  assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+  for (const update of [{ date: "2027-03-13" }, { title: "Open practice" }, { description: "Revised meet details." }]) {
+    const other = { ...meet, ...update };
+    assert.deepEqual(applyVerifiedEventFacts(other), other);
+  }
+});
+
 test("Stanford Kids Day tickets retain the paid adult and grade limits on refresh", async () => {
   const game = {
     date: "2027-01-10", time: "11:00 AM", city: "palo-alto", source: "City Newsletter",

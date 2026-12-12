@@ -149,12 +149,36 @@ test("Los Altos Library's drop-in Family Bingo belongs in the family category", 
   ), "family");
 });
 
+test("library family activities use their audience labels before general trivia or community rules", async () => {
+  const { inferCategory } = await import("../generate-events.mjs");
+  for (const [title, venue] of [
+    ["Family Trivia Day", "Cupertino Library"],
+    ["Family Coloring", "Los Altos Library"],
+    ["Marc Griffiths Presents Winter Ventriloquist", "Milpitas Library"],
+    ["Mike Della Penna: Winter Magic Show", "Saratoga Library"],
+  ]) {
+    assert.equal(inferCategory(title, "All ages welcome.", "", venue, ["Kids: Family Events"]), "family", title);
+  }
+  assert.equal(inferCategory("WEE Explore the North Pole", "Play in the snow.", "",
+    "Educational Park Library", ["Young Children, ages 0-5"]), "family");
+  assert.equal(inferCategory("Trivia Night", "", "", "Cupertino Library", ["Adults"]), "community");
+  assert.equal(inferCategory("Family Trivia Day", "", "", "Community Center"), "community");
+});
+
+test("a library ELL conversation club teaches English even without the full name", async () => {
+  const { inferCategory } = await import("../generate-events.mjs");
+  assert.equal(inferCategory("ELL Conversation Club", "Practice speaking and listening.", "",
+    "Village Square Library", ["Adults, ages 18+"]), "education");
+  assert.equal(inferCategory("Conversation Club", "", "", "Village Square Library"), "community");
+});
+
 test("library Friends book sales appear under Markets", async () => {
   const { inferCategory } = await import("../generate-events.mjs");
   const description = "Buy used books, children's games, and music CDs.";
   for (const [title, venue] of [
     ["Friends of the Tully Branch Book Sale", "Tully Library"],
     ["Persian Book Sale", "West Valley Library"],
+    ["Holiday Book & Media Sale with Friends of the Vineland Branch Library", "Vineland Library"],
     ["Friends of The Alum Rock Library Booksale", "Alum Rock Library"],
     ["Friends of the Alum Rock Library Book Sale", "Alum Rock Library"],
     ["Friends of the Campbell Library Used Book Sale", "Campbell Library"],
