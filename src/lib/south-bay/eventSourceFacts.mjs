@@ -50,7 +50,9 @@ const PAGETURNERS_OPTIONAL_SIGNUP = /\s*\bYou don['’]t have to register, but y
 const CONCERT_REMINDER = /\s*\b(?:No need to register, but registering means you will receive a reminder email the day before|Registration is optional\. Sign up to get a reminder email the day before)\.?/i;
 const CHAIR_YOGA_REMINDER = /\s*\b(?:Registration isn['’]t needed but means you will receive an email reminder|Registration is optional\. If you register, you['’]ll receive an email reminder)\.?/i;
 const RINCONADA_OLD_REMINDER_NOTE = /Registration is not required[.;] optional signup provides (?:a reminder email the day before|an email reminder)\./i;
-const RINCONADA_SIGNUP_NOTE = "The signup panel says registration is required. The event description says signup is optional and sends an email reminder. Confirm registration with Rinconada Library.";
+const PREVIOUS_PALO_ALTO_REMINDER_COPY = "description says signup is optional and sends an email reminder";
+const PALO_ALTO_REMINDER_COPY = "description says signup is optional and that registrants receive an email reminder";
+const RINCONADA_SIGNUP_NOTE = `The signup panel says registration is required. The event ${PALO_ALTO_REMINDER_COPY}. Confirm registration with Rinconada Library.`;
 const CONCERT_DURATION_NOTE = "The library lists 2–3:30 PM, while its description calls this a two-hour concert. Confirm the finish with Rinconada Library.";
 
 // Older copies of Nathan's performance still disagree with the header.
@@ -297,8 +299,8 @@ const CORRECTIONS = [
       address: "665 W. Olive Ave., Sunnyvale, CA 94086",
       audienceAge: "adult",
       registration: REGISTRATION_NONE,
-      description: "Make holiday gift bows from old books. Supplies are first-come, first-served.",
-      blurb: "Make holiday gift bows from old books, with supplies available first-come, first-served.",
+      description: "Make holiday gift bows from old books. Supplies are available on a first-come, first-served basis.",
+      blurb: "Turn old books into holiday gift bows. Participants get supplies in order of arrival.",
     },
     appendAttendanceNote: "Open to adults 18 and older. Optional signup sends an email reminder.",
   },
@@ -9343,7 +9345,7 @@ const CORRECTIONS = [
       && LINE_DANCING_OPTIONAL_SIGNUP.test(event.description || ""),
     facts: { registration: null, registrationClosesBy: null, attendanceStatus: "needs-confirmation" },
     copyReplacements: [[LINE_DANCING_OPTIONAL_SIGNUP, ""]],
-    appendAttendanceNote: "The signup panel says registration is required. The class description says signup is optional and sends an email reminder with the practice playlist. Confirm with Mitchell Park Library before attending.",
+    appendAttendanceNote: `The signup panel says registration is required. The class ${PALO_ALTO_REMINDER_COPY} with the practice playlist. Confirm with Mitchell Park Library before attending.`,
   })),
   {
     date: "2026-12-06", url: "https://www.keplers.org/upcoming-events-internal/holiday-party-2026",
@@ -9359,7 +9361,7 @@ const CORRECTIONS = [
     facts: event => {
       const facts = { category: "family" };
       if (!NOON_YEARS_EVE_OPTIONAL_SIGNUP.test(event.description || "")) return facts;
-      const note = "The signup panel says registration is required. The description says signup is optional and sends an email reminder. Confirm with Palo Alto City Library before attending.";
+      const note = `The signup panel says registration is required. The ${PALO_ALTO_REMINDER_COPY}. Confirm with Palo Alto City Library before attending.`;
       facts.attendanceNote = event.attendanceNote?.includes(note)
         ? event.attendanceNote : [event.attendanceNote, note].filter(Boolean).join(" ");
       if ([undefined, null, REGISTRATION_NONE, REGISTRATION_REQUIRED].includes(event.registration)) {
@@ -11580,6 +11582,10 @@ export function verifiedExhibitSchedule(event, date = event?.date) {
 }
 
 export function applyVerifiedEventFacts(event, { preserveTicketSlotTime = false, forDayPlan = false } = {}) {
+  // Match a retained warning before the dated corrections check whether to append it.
+  if (event?.source === "Palo Alto City Library" && event.attendanceNote?.includes(PREVIOUS_PALO_ALTO_REMINDER_COPY)) {
+    event = { ...event, attendanceNote: event.attendanceNote.replace(PREVIOUS_PALO_ALTO_REMINDER_COPY, PALO_ALTO_REMINDER_COPY) };
+  }
   // The same stale list returns under new occurrence IDs. Retire only these
   // services across the series. Booking conflicts and temporary outages stay dated.
   // https://www.sjpl.org/faq/ebooks-emedia-faqs/

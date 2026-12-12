@@ -1,0 +1,512 @@
+{
+  "baseRevision": "a83f19ca7164e9f760aef4fd57588b5c6d504da5",
+  "priorPhraseEdits": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Participating in the Reading to Children program is a great way for children to develop their imagination and spark a love for books, reading and learning. Children will enjoy one-on-one or small-group interaction with our volunteer. They are also welcome to practice reading to our volunteer.",
+      "after": "The program aims to spark children's imaginations and encourage a love of books and learning. Children can listen to stories or practice reading aloud with our volunteer. Sessions are one-on-one or in small groups."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Participating in the Reading to Children program is a great way for children to develop their imagination and spark a love for books, reading and learning. Children will enjoy one-on-one or small-group interaction with our volunteer, Janani. They are also welcome to practice reading to our volunteer.",
+      "after": "The program aims to spark children's imaginations and encourage a love of books and learning. Children can listen to stories or practice reading aloud with our volunteer, Janani. Sessions are one-on-one or in small groups."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "before": "This storytime series is suitable for children ages 0 to 1 and will feature stories, songs, fingerplays, and more, all to encourage the development of crucial early literacy skills. Parents and babies will listen together, learn together, and play together.",
+      "after": "Stories, songs, and fingerplays help babies ages 0 to 1 build early literacy skills. Parents and babies listen, learn, and play together."
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "before": "From New York, Oberlin, Stanford and points in between,",
+      "after": "From New York, Oberlin, Stanford, and points in between,"
+    }
+  ],
+  "cases": [
+    {
+      "source": "San Jose Public Library",
+      "field": "title",
+      "events": [
+        {
+          "id": "sjpl-6aff99220f200f185985f96a",
+          "title": "STEAM Sunday: 3D Printed Model Building",
+          "venue": "Biblioteca Latinoamericana Branch Library",
+          "url": "https://sjpl.bibliocommons.com/events/6aff99220f200f185985f96a",
+          "date": "2026-12-13",
+          "time": "2:00 PM",
+          "endTime": "3:30 PM"
+        }
+      ],
+      "refreshed": "STEAM Sunday: 3D Printed Model Building",
+      "reviewed": "STEAM Sunday: 3D-Printed Model Building"
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "title",
+      "events": [
+        {
+          "id": "sccl-6a8627110c0e3a002aeadee5",
+          "title": "Baby Storytime (0-12 months) + Stay and Play",
+          "venue": "Cupertino Library",
+          "url": "https://sccl.bibliocommons.com/events/6a8627110c0e3a002aeadee5",
+          "date": "2026-12-17",
+          "time": "10:30 AM",
+          "endTime": "11:45 AM"
+        },
+        {
+          "id": "sccl-6a8627110c0e3a002aeadee7",
+          "title": "Baby Storytime (0-12 months) + Stay and Play",
+          "venue": "Cupertino Library",
+          "url": "https://sccl.bibliocommons.com/events/6a8627110c0e3a002aeadee7",
+          "date": "2027-01-07",
+          "time": "10:30 AM",
+          "endTime": "11:45 AM"
+        },
+        {
+          "id": "sccl-6a8627110c0e3a002aeadee8",
+          "title": "Baby Storytime (0-12 months) + Stay and Play",
+          "venue": "Cupertino Library",
+          "url": "https://sccl.bibliocommons.com/events/6a8627110c0e3a002aeadee8",
+          "date": "2027-01-14",
+          "time": "10:30 AM",
+          "endTime": "11:45 AM"
+        }
+      ],
+      "refreshed": "Baby Storytime (0-12 months) + Stay and Play",
+      "reviewed": "Baby Storytime (0-12 Months) + Stay and Play"
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "title",
+      "events": [
+        {
+          "id": "paloalto-6b033b1fc58b38184c08b23f",
+          "title": "TLAB presents: STEM Sense Workshop [Ages 8-11]",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6b033b1fc58b38184c08b23f",
+          "date": "2026-12-21",
+          "time": "2:00 PM",
+          "endTime": "3:00 PM"
+        }
+      ],
+      "refreshed": "TLAB presents: STEM Sense Workshop [Ages 8-11]",
+      "reviewed": "TLAB Presents: STEM Sense Workshop [Ages 8-11]"
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "title",
+      "events": [
+        {
+          "id": "paloalto-6afcebd404009d0033893d4b",
+          "title": "TLAB presents: The Brave Fuzzy Author Talk",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6afcebd404009d0033893d4b",
+          "date": "2027-01-24",
+          "time": "3:00 PM",
+          "endTime": "4:00 PM"
+        }
+      ],
+      "refreshed": "TLAB presents: The Brave Fuzzy Author Talk",
+      "reviewed": "TLAB Presents: The Brave Fuzzy Author Talk"
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6ae13f7efee2d21deb263689",
+          "title": "Reading to Children",
+          "venue": "Alviso Library",
+          "url": "https://sjpl.bibliocommons.com/events/6ae13f7efee2d21deb263689",
+          "date": "2026-12-12",
+          "time": "3:00 PM",
+          "endTime": "4:00 PM"
+        }
+      ],
+      "refreshed": "Participating in the Reading to Children program is a great way for children to develop their imagination and spark a love for books, reading and learning. Children will enjoy one-on-one or small-group interaction with our volunteer. They are also welcome to practice reading to our volunteer. Pre-registration is not required, and children may drop in to hear a story any time during the program. This program is best suited for preschoolers and children in grades K to 3 and will be held in the Children's area. Free.",
+      "reviewed": "The program aims to spark children's imaginations and encourage a love of books and learning. Children can listen to stories or practice reading aloud with our volunteer. Sessions are one-on-one or in small groups. Pre-registration is not required, and children may drop in to hear a story any time during the program. This program is best suited for preschoolers and children in grades K to 3 and will be held in the Children's area. Free."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6ae25612035faf0033dfbcbc",
+          "title": "Reading to Children",
+          "venue": "Alviso Library",
+          "url": "https://sjpl.bibliocommons.com/events/6ae25612035faf0033dfbcbc",
+          "date": "2026-12-13",
+          "time": "2:00 PM",
+          "endTime": "3:00 PM"
+        }
+      ],
+      "refreshed": "Participating in the Reading to Children program is a great way for children to develop their imagination and spark a love for books, reading and learning. Children will enjoy one-on-one or small-group interaction with our volunteer, Janani. They are also welcome to practice reading to our volunteer. Pre-registration is not required, and children may drop in to hear a story any time during the program. This program is best suited for preschoolers and children in grades K-3 and will be held in the Children's area. Free.",
+      "reviewed": "The program aims to spark children's imaginations and encourage a love of books and learning. Children can listen to stories or practice reading aloud with our volunteer, Janani. Sessions are one-on-one or in small groups. Pre-registration is not required, and children may drop in to hear a story any time during the program. This program is best suited for preschoolers and children in grades K-3 and will be held in the Children's area. Free."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6ac13257377296003a496fa8",
+          "title": "Reading to Children",
+          "venue": "Vineland Library",
+          "url": "https://sjpl.bibliocommons.com/events/6ac13257377296003a496fa8",
+          "date": "2026-12-13",
+          "time": "12:30 PM",
+          "endTime": "1:30 PM"
+        }
+      ],
+      "refreshed": "Participating in the Reading to Children program is a great way for children to develop their imagination and spark a love for books, reading and learning. Children will enjoy one-on-one or small-group interaction with our volunteer. They are also welcome to practice reading to our volunteer. Pre-registration is not required, and children may drop in to hear a story any time during the program. This program is best suited for preschoolers and children in grades K-3 and will be held in the Children's Picture Book area. This program runs at the same time as Baby & Toddler Storytime and offers children a quieter, lower-energy option. Free.",
+      "reviewed": "The program aims to spark children's imaginations and encourage a love of books and learning. Children can listen to stories or practice reading aloud with our volunteer. Sessions are one-on-one or in small groups. Pre-registration is not required, and children may drop in to hear a story any time during the program. This program is best suited for preschoolers and children in grades K-3 and will be held in the Children's Picture Book area. This program runs at the same time as Baby & Toddler Storytime and offers children a quieter, lower-energy option. Free."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sccl-6a8627110c0e3a002aeadee5",
+          "title": "Baby Storytime (0-12 months) + Stay and Play",
+          "venue": "Cupertino Library",
+          "url": "https://sccl.bibliocommons.com/events/6a8627110c0e3a002aeadee5",
+          "date": "2026-12-17",
+          "time": "10:30 AM",
+          "endTime": "11:45 AM"
+        },
+        {
+          "id": "sccl-6a8627110c0e3a002aeadee7",
+          "title": "Baby Storytime (0-12 months) + Stay and Play",
+          "venue": "Cupertino Library",
+          "url": "https://sccl.bibliocommons.com/events/6a8627110c0e3a002aeadee7",
+          "date": "2027-01-07",
+          "time": "10:30 AM",
+          "endTime": "11:45 AM"
+        },
+        {
+          "id": "sccl-6a8627110c0e3a002aeadee8",
+          "title": "Baby Storytime (0-12 months) + Stay and Play",
+          "venue": "Cupertino Library",
+          "url": "https://sccl.bibliocommons.com/events/6a8627110c0e3a002aeadee8",
+          "date": "2027-01-14",
+          "time": "10:30 AM",
+          "endTime": "11:45 AM"
+        }
+      ],
+      "refreshed": "Join us for Storytime for Babies in our first-floor program room! This storytime series is suitable for children ages 0 to 1 and will feature stories, songs, fingerplays, and more, all to encourage the development of crucial early literacy skills. Parents and babies will listen together, learn together, and play together. This storytime is for pre-walkers and is limited to the first 30 babies, with a maximum of 2 adults per family group. Please bring a yoga mat or blanket to sit on. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "Join us for Storytime for Babies in our first-floor program room! Stories, songs, and fingerplays help babies ages 0 to 1 build early literacy skills. Parents and babies listen, learn, and play together. This storytime is for pre-walkers and is limited to the first 30 babies, with a maximum of 2 adults per family group. Please bring a yoga mat or blanket to sit on. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org."
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "paloalto-6ad7a697295d793e2d1803ec",
+          "title": "Performance: Nathan's Fearless Five Returns!",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6ad7a697295d793e2d1803ec",
+          "date": "2026-12-19",
+          "time": "2:00 PM",
+          "endTime": "3:30 PM"
+        }
+      ],
+      "refreshed": "The men in black are back! From New York, Oberlin, Stanford and points in between, patron favorite Nathan's Fearless Five returns for a special 90-minute concert in the Embarcadero Room. Nathan's YouTube channel has recordings of The Vision by Rob Reich (May 2025), Comes Love (October 2022), and House of the Rising Sun (December 2024).",
+      "reviewed": "The men in black are back! From New York, Oberlin, Stanford, and points in between, patron favorite Nathan's Fearless Five returns for a special 90-minute concert in the Embarcadero Room. Nathan's YouTube channel has recordings of The Vision by Rob Reich (May 2025), Comes Love (October 2022), and House of the Rising Sun (December 2024)."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6ae236cb035faf0033dfb037",
+          "title": "Persian Book Sale",
+          "venue": "West Valley Library",
+          "url": "https://sjpl.bibliocommons.com/events/6ae236cb035faf0033dfb037",
+          "date": "2026-12-12",
+          "time": "10:00 AM",
+          "endTime": "2:00 PM"
+        }
+      ],
+      "refreshed": "Choose from a large collection of Persian books and media, both donations and discarded library items. Proceeds go toward funding library programs, books, and supplies! Come support your local library branch and find new literary treasures for yourself. This event is hosted by the Friends of the West Valley Branch Library. Free for all. ما شما را به حراج کتاب های فارسی دعوت می کنیم",
+      "reviewed": "Browse a large selection of Persian books and media, including donations and items the library has withdrawn from its collection. The Friends of the West Valley Branch Library host the sale. Proceeds support library programs, books, and supplies. Admission is free for everyone. ما شما را به حراج کتاب های فارسی دعوت می کنیم."
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "paloalto-6ab8557e607483003829d148",
+          "title": "Chair Yoga with Patricia Becker",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6ab8557e607483003829d148",
+          "date": "2027-01-02",
+          "time": "11:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "paloalto-6ab8557e607483003829d149",
+          "title": "Chair Yoga with Patricia Becker",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6ab8557e607483003829d149",
+          "date": "2027-03-06",
+          "time": "11:00 AM",
+          "endTime": "12:00 PM"
+        }
+      ],
+      "refreshed": "Join local yoga teacher Patricia Becker in Rinconada Library's Embarcadero Room for exercises to loosen joints, improve flexibility and cognition, and build strength. Here are the dates for 2027: January 2; March 6; May 1; July 3; September 4; November 6.",
+      "reviewed": "Join local yoga teacher Patricia Becker in Rinconada Library's Embarcadero Room for exercises to loosen joints, improve flexibility and cognition, and build strength. The 2027 sessions are on January 2, March 6, May 1, July 3, September 4, and November 6."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6b0773d8df15b4003a4454b5",
+          "title": "Friends of the Alum Rock Library Book Sale",
+          "venue": "Alum Rock Library",
+          "url": "https://sjpl.bibliocommons.com/events/6b0773d8df15b4003a4454b5",
+          "date": "2026-12-12",
+          "time": "10:00 AM",
+          "endTime": "3:00 PM"
+        }
+      ],
+      "refreshed": "Choose from a collection of slightly used books for all ages and interests. Come support your local library branch and find new literary treasures for yourself! Books cost $3 for 1 or $10 for 4. Christmas books are free with a purchase. Proceeds go toward funding library programs and supplies. Hosted by the Friends of the Alum Rock Branch Library.",
+      "reviewed": "Browse a selection of gently used books for all ages and interests. Books cost $3 for 1 or $10 for 4. Christmas books are free with a purchase. Proceeds support library programs and supplies. The Friends of the Alum Rock Branch Library host this event."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6b0e2c38815fe002b5c5f477",
+          "title": "Friends of the Berryessa Branch Library Book Sale",
+          "venue": "Berryessa Library",
+          "url": "https://sjpl.bibliocommons.com/events/6b0e2c38815fe002b5c5f477",
+          "date": "2026-12-12",
+          "time": "10:00 AM",
+          "endTime": "3:00 PM"
+        }
+      ],
+      "refreshed": "Hosted by the Friends of the Berryessa Branch Library. Choose from a large collection of slightly used books for all ages and interests. Come support your local library branch and find new literary treasures for yourself! Proceeds go toward funding library programs and supplies.",
+      "reviewed": "The Friends of the Berryessa Branch Library host this event. Browse a large selection of gently used books for all ages and interests. Proceeds support library programs and supplies."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-69389c8c94297d36009f164f",
+          "title": "Family Games: Cards & Board Games",
+          "venue": "Tully Library",
+          "url": "https://sjpl.bibliocommons.com/events/69389c8c94297d36009f164f",
+          "date": "2026-12-13",
+          "time": "1:00 PM",
+          "endTime": "2:00 PM"
+        }
+      ],
+      "refreshed": "Children, teens, and their families are invited to play a selection of board games and card games. The games included will be a mix of strategy-based games, educational games, and luck-based games. Come together to have fun with friends and family!",
+      "reviewed": "Children, teens, and their families can play board and card games with friends. Choose from educational games and games that rely on strategy or luck."
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "paloalto-6a750a3788e9bf28003613ac",
+          "title": "Noon Year's Eve Celebration!",
+          "venue": "Mitchell Park Community Center (Adobe Room)",
+          "url": "https://paloalto.bibliocommons.com/events/6a750a3788e9bf28003613ac",
+          "date": "2026-12-31",
+          "time": "11:30 AM",
+          "endTime": "12:30 PM"
+        }
+      ],
+      "refreshed": "Not planning to stay up until midnight on New Year's Eve with your little ones? Then join us for a \"Noon\" Year's Eve celebration! We will count down to noon on Thursday, December 31, complete with a \"ball and bubble\" drop. We'll ring in the new year with crafts, dancing and music, so bring your party hats and noisemakers! Come dressed in party attire if you'd like! Room capacity is limited so please arrive on time. This event will take place in the Adobe Room of the Mitchell Park Community Center.",
+      "reviewed": "Not planning to stay up until midnight on New Year's Eve with your little ones? Then join us for a \"Noon\" Year's Eve celebration! We will count down to noon on Thursday, December 31, complete with a \"ball and bubble\" drop. We'll ring in the new year with crafts, dancing and music, so bring your party hats and noisemakers! Come dressed in party attire if you'd like! Space is limited, so please arrive on time. This event will take place in the Adobe Room of the Mitchell Park Community Center."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "events": [
+        {
+          "id": "inbound-6255fc04260442f2",
+          "title": "Schola Cantorum's 60th Annual Messiah Sing",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://tickets.mvcpa.com/eventperformances.asp?evt=801",
+          "date": "2026-12-21",
+          "time": "7:30 PM",
+          "endTime": "9:30 PM"
+        }
+      ],
+      "refreshed": "A sing-along of Handel's Messiah with a full orchestra, where the audience is the chorus and anyone can sing the solos. Covers all of Part 1 plus selections from Parts 2 and 3, including the Hallelujah Chorus.",
+      "reviewed": "Sing Handel's Messiah with a full orchestra. The audience sings the choruses, and anyone can sing a solo. The program includes all of Part 1 and selections from Parts 2 and 3, including the Hallelujah Chorus."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "events": [
+        {
+          "id": "inbound-b8c8296b10c1af16",
+          "title": "Adults Create: Upcycled Paper Bows",
+          "venue": "Sunnyvale Main Library, Program Room",
+          "url": "https://sunnyvale.libcal.com/event/17087180",
+          "date": "2026-12-15",
+          "time": "6:00 PM",
+          "endTime": "7:00 PM"
+        }
+      ],
+      "refreshed": "Make holiday gift bows from old books. Supplies are first-come, first-served.",
+      "reviewed": "Make holiday gift bows from old books. Supplies are available on a first-come, first-served basis."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sccl-6a8627110c0e3a002aeadee5",
+          "title": "Baby Storytime (0-12 months) + Stay and Play",
+          "venue": "Cupertino Library",
+          "url": "https://sccl.bibliocommons.com/events/6a8627110c0e3a002aeadee5",
+          "date": "2026-12-17",
+          "time": "10:30 AM",
+          "endTime": "11:45 AM"
+        },
+        {
+          "id": "sccl-6a8627110c0e3a002aeadee7",
+          "title": "Baby Storytime (0-12 months) + Stay and Play",
+          "venue": "Cupertino Library",
+          "url": "https://sccl.bibliocommons.com/events/6a8627110c0e3a002aeadee7",
+          "date": "2027-01-07",
+          "time": "10:30 AM",
+          "endTime": "11:45 AM"
+        },
+        {
+          "id": "sccl-6a8627110c0e3a002aeadee8",
+          "title": "Baby Storytime (0-12 months) + Stay and Play",
+          "venue": "Cupertino Library",
+          "url": "https://sccl.bibliocommons.com/events/6a8627110c0e3a002aeadee8",
+          "date": "2027-01-14",
+          "time": "10:30 AM",
+          "endTime": "11:45 AM"
+        }
+      ],
+      "refreshed": "Bring your baby to hear stories, songs, and fingerplays, then stay for playtime after.",
+      "reviewed": "Bring your baby for stories, songs, and fingerplays, then stay for playtime."
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "paloalto-6ab8557e607483003829d149",
+          "title": "Chair Yoga with Patricia Becker",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6ab8557e607483003829d149",
+          "date": "2027-03-06",
+          "time": "11:00 AM",
+          "endTime": "12:00 PM"
+        }
+      ],
+      "refreshed": "Stretch through chair exercises with local yoga teacher Patricia Becker, aimed at loosening joints and building flexibility, cognition, and strength.",
+      "reviewed": "Join local yoga teacher Patricia Becker for chair exercises designed to loosen joints, improve flexibility and cognition, and build strength."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "inbound-b8c8296b10c1af16",
+          "title": "Adults Create: Upcycled Paper Bows",
+          "venue": "Sunnyvale Main Library, Program Room",
+          "url": "https://sunnyvale.libcal.com/event/17087180",
+          "date": "2026-12-15",
+          "time": "6:00 PM",
+          "endTime": "7:00 PM"
+        }
+      ],
+      "refreshed": "Make holiday gift bows from old books, with supplies available first-come, first-served.",
+      "reviewed": "Turn old books into holiday gift bows. Participants get supplies in order of arrival."
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "attendanceNote",
+      "events": [
+        {
+          "id": "paloalto-6ad7a697295d793e2d1803ec",
+          "title": "Performance: Nathan's Fearless Five Returns!",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6ad7a697295d793e2d1803ec",
+          "date": "2026-12-19",
+          "time": "2:00 PM",
+          "endTime": "3:30 PM"
+        },
+        {
+          "id": "paloalto-6ab8557e607483003829d148",
+          "title": "Chair Yoga with Patricia Becker",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6ab8557e607483003829d148",
+          "date": "2027-01-02",
+          "time": "11:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "paloalto-6ab8557e607483003829d149",
+          "title": "Chair Yoga with Patricia Becker",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6ab8557e607483003829d149",
+          "date": "2027-03-06",
+          "time": "11:00 AM",
+          "endTime": "12:00 PM"
+        }
+      ],
+      "refreshed": "The signup panel says registration is required. The event description says signup is optional and sends an email reminder. Confirm registration with Rinconada Library.",
+      "reviewed": "The signup panel says registration is required. The event description says signup is optional and that registrants receive an email reminder. Confirm registration with Rinconada Library."
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "attendanceNote",
+      "events": [
+        {
+          "id": "paloalto-6a750a3788e9bf28003613ac",
+          "title": "Noon Year's Eve Celebration!",
+          "venue": "Mitchell Park Community Center (Adobe Room)",
+          "url": "https://paloalto.bibliocommons.com/events/6a750a3788e9bf28003613ac",
+          "date": "2026-12-31",
+          "time": "11:30 AM",
+          "endTime": "12:30 PM"
+        }
+      ],
+      "refreshed": "The signup panel says registration is required. The description says signup is optional and sends an email reminder. Confirm with Palo Alto City Library before attending.",
+      "reviewed": "The signup panel says registration is required. The description says signup is optional and that registrants receive an email reminder. Confirm with Palo Alto City Library before attending."
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "attendanceNote",
+      "events": [
+        {
+          "id": "paloalto-6ac93f2febad220045444264",
+          "title": "Line Dancing with Sandy and Kent",
+          "venue": "Mitchell Park (Mitchell Park Bowl)",
+          "url": "https://paloalto.bibliocommons.com/events/6ac93f2febad220045444264",
+          "date": "2027-02-04",
+          "time": "3:30 PM",
+          "endTime": "4:30 PM"
+        },
+        {
+          "id": "paloalto-6ac93f2febad220045444265",
+          "title": "Line Dancing with Sandy and Kent",
+          "venue": "Mitchell Park (Mitchell Park Bowl)",
+          "url": "https://paloalto.bibliocommons.com/events/6ac93f2febad220045444265",
+          "date": "2027-03-04",
+          "time": "3:30 PM",
+          "endTime": "4:30 PM"
+        }
+      ],
+      "refreshed": "The signup panel says registration is required. The class description says signup is optional and sends an email reminder with the practice playlist. Confirm with Mitchell Park Library before attending.",
+      "reviewed": "The signup panel says registration is required. The class description says signup is optional and that registrants receive an email reminder with the practice playlist. Confirm with Mitchell Park Library before attending."
+    }
+  ]
+}

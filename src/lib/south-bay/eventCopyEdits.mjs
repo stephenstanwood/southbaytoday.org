@@ -329,6 +329,7 @@ const EDITS = {
   },
   "San Jose Public Library": {
     title: [
+      [/^STEAM Sunday: 3D Printed Model Building$/g, "STEAM Sunday: 3D-Printed Model Building"],
       [/^One-on-One Computer Help with our Tech Mentor$/g, "One-on-One Computer Help with Our Tech Mentor"],
       [/^1 on 1 Tech Assistance(?= |$)/g, "1-on-1 Tech Assistance"],
       [
@@ -598,6 +599,25 @@ const EDITS = {
       [
         "Prices: 3$ For 1 Book; 10$ for 4 Books; Free Christmas Books w/ Purchase.",
         "Books cost $3 for 1 or $10 for 4. Christmas books are free with a purchase.",
+      ],
+      [
+        "Choose from a large collection of Persian books and media, both donations and discarded library items. " +
+          "Proceeds go toward funding library programs, books, and supplies! Come support your local library branch and find new literary treasures for yourself. " +
+          "This event is hosted by the Friends of the West Valley Branch Library. Free for all.",
+        "Browse a large selection of Persian books and media, including donations and items the library has withdrawn from its collection. " +
+          "The Friends of the West Valley Branch Library host the sale. Proceeds support library programs, books, and supplies. Admission is free for everyone.",
+      ],
+      [/ما شما را به حراج کتاب های فارسی دعوت می کنیم$/gu, "ما شما را به حراج کتاب های فارسی دعوت می کنیم."],
+      [
+        /Choose from a (large )?collection of slightly used books for all ages and interests\. Come support your local library branch and find new literary treasures for yourself!/g,
+        "Browse a $1selection of gently used books for all ages and interests.",
+      ],
+      ["Proceeds go toward funding library programs and supplies.", "Proceeds support library programs and supplies."],
+      [/Hosted by the Friends of the (Alum Rock|Berryessa) Branch Library\./g, "The Friends of the $1 Branch Library host this event."],
+      [
+        "Children, teens, and their families are invited to play a selection of board games and card games. " +
+          "The games included will be a mix of strategy-based games, educational games, and luck-based games. Come together to have fun with friends and family!",
+        "Children, teens, and their families can play board and card games with friends. Choose from educational games and games that rely on strategy or luck.",
       ],
       [
         /Note for parents and caregivers: Please join the meeting\(s\) with your child\(ren\) as needed to make sure they are able to use Zoom to participate in the$/g,
@@ -3272,6 +3292,11 @@ const EDITS = {
           "Children can also practice reading aloud to the volunteer. The program takes place in the Children's Area.",
       ],
       [
+        /^Participating in the Reading to Children program is a great way for children to develop their imagination and spark a love for books, reading and learning\. Children will enjoy one-on-one or small-group interaction with our volunteer(, Janani)?\. They are also welcome to practice reading to our volunteer\./g,
+        "The program aims to spark children's imaginations and encourage a love of books and learning. " +
+          "Children can listen to stories or practice reading aloud with our volunteer$1. Sessions are one-on-one or in small groups.",
+      ],
+      [
         "English Language Learner (ELL) Conversation Clubs create a welcoming and respectful environment for adult learners of English to practice their English conversation skills. " +
           "Clubs meet weekly at the library in the Group Study Room with a trained facilitator.",
         "Adults learning English can practice conversation in a welcoming, respectful setting. A trained facilitator leads the weekly meetings in the library's Group Study Room.",
@@ -5025,6 +5050,7 @@ const EDITS = {
   "Santa Clara County Library": {
     title: [
       SCCLD_WHY_WE_SLEEP_TITLE_EDIT,
+      [/^Baby Storytime \((\d+[-–]\d+) months\) \+ Stay and Play$/g, "Baby Storytime ($1 Months) + Stay and Play"],
       [/^Non-[Ff]iction Book Discussion\b/g, "Nonfiction Book Discussion"],
       [/^Baby Storytime \((\d+) months & younger\)$/g, "Baby Storytime ($1 Months & Younger)"],
       [
@@ -5072,6 +5098,11 @@ const EDITS = {
       SCCLD_ONLINE_REGISTRATION_EDIT,
     ],
     description: [
+      [
+        "This storytime series is suitable for children ages 0 to 1 and will feature stories, songs, fingerplays, and more, all to encourage the development of crucial early literacy skills. " +
+          "Parents and babies will listen together, learn together, and play together.",
+        "Stories, songs, and fingerplays help babies ages 0 to 1 build early literacy skills. Parents and babies listen, learn, and play together.",
+      ],
       [
         "Do you love to knit and/or crochet? Join us on Friday afternoons for our knit and crochet circle.",
         "Join the knitting and crochet circle on Friday afternoons.",
@@ -5967,6 +5998,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Bring your baby to hear stories, songs, and fingerplays, then stay for playtime after.",
+        "Bring your baby for stories, songs, and fingerplays, then stay for playtime.",
+      ],
+      [
         /^Play a campaign alongside other kids ages (\d+[-–]\d+) who already know D&D, in a session that meets every other week for (\d+) weeks\.$/g,
         "Kids ages $1 who already know D&D can play in a campaign. The group meets every other week for $2 weeks.",
       ],
@@ -6174,6 +6209,7 @@ const EDITS = {
   },
   "Palo Alto City Library": {
     title: [
+      [/^TLAB presents: (STEM Sense Workshop \[Ages \d+[-–]\d+\]|The Brave Fuzzy Author Talk)$/g, "TLAB Presents: $1"],
       [/^Performance: Nathan's Fearless Five returns!$/g, "Performance: Nathan's Fearless Five Returns!"],
       [/^Family Craft: Pom Pom Photo Frames$/g, "Family Craft: Pom-Pom Photo Frames"],
       PALO_ALTO_FREDERICK_FIFE_AUTHOR_EDIT,
@@ -6188,6 +6224,10 @@ const EDITS = {
     ],
     attendanceNote: [
       PALO_ALTO_DROP_IN_TECH_PREP,
+      [
+        "description says signup is optional and sends an email reminder",
+        "description says signup is optional and that registrants receive an email reminder",
+      ],
     ],
     description: [
       [/\b(December \d{1,2}: \d{1,2}:\d{2})-\s+(\d{1,2}:\d{2}) pm\./gi, "$1–$2 PM."],
@@ -6196,6 +6236,13 @@ const EDITS = {
         " * Registration is not required, but recommended if you'd like to get an email reminder. " +
           "Room capacity is limited so please arrive on time.",
         " Registration is optional. Sign up if you'd like an email reminder. Space is limited, so please arrive on time.",
+      ],
+      // The verified signup warning can move to the attendance note before this pass.
+      ["Room capacity is limited so please arrive on time.", "Space is limited, so please arrive on time."],
+      ["From New York, Oberlin, Stanford and points in between,", "From New York, Oberlin, Stanford, and points in between,"],
+      [
+        "Here are the dates for 2027: January 2; March 6; May 1; July 3; September 4; November 6.",
+        "The 2027 sessions are on January 2, March 6, May 1, July 3, September 4, and November 6.",
       ],
       [
         "Here's our reading list since January 2023. Here's our reading list, so far, for 2027",
@@ -6574,6 +6621,10 @@ const EDITS = {
     ],
     blurb: [
       PALO_ALTO_FREDERICK_FIFE_AUTHOR_EDIT,
+      [
+        "Stretch through chair exercises with local yoga teacher Patricia Becker, aimed at loosening joints and building flexibility, cognition, and strength.",
+        "Join local yoga teacher Patricia Becker for chair exercises designed to loosen joints, improve flexibility and cognition, and build strength.",
+      ],
       [/\bAnna Johnson(?=['’]s The Borrowed Life of Frederick Fife\b)/g, "Anna Johnston"],
       PALO_ALTO_DRIVE_YOUR_PLOW_EDIT,
       [
@@ -6776,6 +6827,10 @@ const EDITS = {
       [/^Ages (\d+)\+; select the afternoon teen\/adult workshop when registering\.$/g, "Ages $1+. When registering, choose the afternoon workshop for teens and adults."],
     ],
     blurb: [
+      [
+        "Make holiday gift bows from old books, with supplies available first-come, first-served.",
+        "Turn old books into holiday gift bows. Participants get supplies in order of arrival.",
+      ],
       [/^Walk downtown galleries, shop local retailers for holiday gifts, /g, "Visit downtown galleries, shop for holiday gifts at local retailers, "],
       [
         "Try seven hands-on stations run by Irvington High students, where kids test out jobs like doctor, engineer, coder, and lawyer.",
@@ -7106,6 +7161,13 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "A sing-along of Handel's Messiah with a full orchestra, where the audience is the chorus and anyone can sing the solos. " +
+          "Covers all of Part 1 plus selections from Parts 2 and 3, including the Hallelujah Chorus.",
+        "Sing Handel's Messiah with a full orchestra. The audience sings the choruses, and anyone can sing a solo. " +
+          "The program includes all of Part 1 and selections from Parts 2 and 3, including the Hallelujah Chorus.",
+      ],
+      ["Supplies are first-come, first-served.", "Supplies are available on a first-come, first-served basis."],
       [
         "Puppet Art Theater group performs a puppet show of Jack and the Beanstalk. Attendance is limited and first-come, first-served.",
         "Puppet Art Theater performs Jack and the Beanstalk. Seating is limited and available on a first-come, first-served basis.",
@@ -8860,7 +8922,8 @@ export function polishReviewedEventCopy(event) {
   }
   if (next.source === "San Jose Public Library" && next.title === "Reading to Children"
       && typeof next.description === "string" && typeof next.blurb === "string"
-      && next.description.includes("They are also welcome to practice reading to our volunteer.")
+      && (next.description.includes("They are also welcome to practice reading to our volunteer.")
+        || next.description.includes("Children can listen to stories or practice reading aloud with our volunteer"))
       && next.description.includes("children may drop in to hear a story any time during the program.")) {
     next.blurb = next.blurb
       .replace(

@@ -438,7 +438,35 @@ const craftsAndVolunteersFixture = JSON.parse(readFileSync(new URL("./fixtures/r
 audits.push(craftsAndVolunteersFixture);
 const libraryAndVolunteerFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-11-library-and-volunteer-notices.json", import.meta.url)));
 audits.push(libraryAndVolunteerFixture);
+const storytimeAndSignupFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-11-storytime-and-library-signup.json", import.meta.url)));
+audits.push(storytimeAndSignupFixture);
 const cardinalAndLightsFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-04-cardinal-and-fantasy-of-lights.json", import.meta.url)));
+
+test("Palo Alto's conflicting signup notices survive fresh and retained listings exactly once", () => {
+  const reminders = {
+    "Performance: Nathan's Fearless Five Returns!": "No need to register, but registering means you will receive a reminder email the day before.",
+    "Chair Yoga with Patricia Becker": "Registration isn't needed but means you will receive an email reminder.",
+    "Line Dancing with Sandy and Kent": "Registration is not required. If you register, you will get an email reminder for the program including a link to the class playlist to practice.",
+    "Noon Year's Eve Celebration!": "Registration is not required, but recommended if you'd like to get an email reminder.",
+  };
+  for (const row of storytimeAndSignupFixture.cases.filter(r => r.field === "attendanceNote")) {
+    for (const occurrence of row.events) {
+      const event = { ...occurrence, source: row.source, registration: "required" };
+      const descriptions = ["Join us. " + reminders[event.title]];
+      if (event.venue === "Rinconada Library") descriptions.push("");
+      for (const description of descriptions) {
+        for (const note of ["", row.refreshed, row.reviewed]) {
+          const input = { ...event, description, attendanceNote: ("Doors open early. " + note).trim() };
+          const refreshed = applyVerifiedEventFacts(input);
+          assert.equal(refreshed.attendanceNote, "Doors open early. " + row.reviewed, event.id);
+          assert.equal(refreshed.attendanceStatus, "needs-confirmation");
+          assert.equal(refreshed.registration, null);
+          assert.deepEqual(polishReviewedEventCopy(applyVerifiedEventFacts(refreshed)), refreshed);
+        }
+      }
+    }
+  }
+});
 
 test("Midpen copy keeps the current age, deadline, gate and any revised approval terms", () => {
   const row = libraryAndVolunteerFixture.cases.find(entry => entry.field === "attendanceNote" && entry.refreshed.includes("gate BC01"));
@@ -2822,7 +2850,7 @@ test("reviewed calendar descriptions survive refresh", () => {
       source: "Palo Alto City Library",
       title: "Chair Yoga with Patricia Becker",
       description: "Join established local yoga teacher Patricia Becker as she takes us through exercises to loosen joints, improve flexibility, improve cognition, and increase strength in Rinconada Library's Embarcadero Room. Registration isn't needed but means you will receive an email reminder. Here are the dates for 2027: January 2; March 6; May 1; July 3; September 4; November 6.",
-      reviewed: "Join local yoga teacher Patricia Becker in Rinconada Library's Embarcadero Room for exercises to loosen joints, improve flexibility and cognition, and build strength. Registration is optional. If you register, you'll receive an email reminder. Here are the dates for 2027: January 2; March 6; May 1; July 3; September 4; November 6.",
+      reviewed: "Join local yoga teacher Patricia Becker in Rinconada Library's Embarcadero Room for exercises to loosen joints, improve flexibility and cognition, and build strength. Registration is optional. If you register, you'll receive an email reminder. The 2027 sessions are on January 2, March 6, May 1, July 3, September 4, and November 6.",
     },
     {
       source: "City Newsletter",
