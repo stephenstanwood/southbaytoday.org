@@ -234,6 +234,57 @@ test("Saratoga's January 14 book club needs confirmation only while the series o
   ]) assert.deepEqual(applyVerifiedEventFacts(other), other);
 });
 
+test("Palo Alto's reminder text cannot promise walk-in admission when the signup panel requires registration", () => {
+  const writers = "Registration is not required, but if you register, you'll receive an email reminder the day before the event.";
+  for (const [date, id, branch, reminder] of [
+    ["2026-12-18", "6a7bdbcb60ccaf01c01da5dc", "Mitchell Park Library",
+      "Registration is optional. If you register, you will receive an email reminder."],
+    ["2027-01-21", "694ae5edb5ff473000577f55", "Rinconada Library", writers],
+    ["2027-03-18", "694ae5edb5ff473000577f57", "Rinconada Library", writers],
+    ["2027-04-10", "6a4d39c49bc7ad432012454b", "Palo Alto City Library",
+      "(You don't have to register but doing so means you'll receive a reminder email the day before.)"],
+  ]) {
+    const event = {
+      date, source: "Palo Alto City Library", url: "https://paloalto.bibliocommons.com/events/" + id,
+      description: "Join us. " + reminder + " Doors open at noon.",
+      attendanceNote: "Bring a notebook.",
+    };
+    for (const input of [event, {
+      ...polishReviewedEventCopy(event), url: event.url.replace("/events/", "/v2/events/") + "/",
+      registration: "required", registrationClosesBy: date + "T20:00:00Z",
+    }]) {
+      const fixed = applyVerifiedEventFacts(input);
+      assert.equal(fixed.description, "Join us. Doors open at noon.");
+      assert.equal(requiresAttendanceConfirmation(fixed), true);
+      assert.equal(registrationLabel(fixed), "");
+      assert.ok(!fixed.registrationClosesBy);
+      assert.match(fixed.attendanceNote, /^Bring a notebook\. .*registration is required.*optional.*email reminder/);
+      assert.ok(fixed.attendanceNote.includes(branch));
+      assert.deepEqual(polishReviewedEventCopy(applyVerifiedEventFacts(fixed)), fixed);
+    }
+    for (const update of [
+      { registration: "full" }, { registration: "closed" }, { registration: REGISTRATION_APPOINTMENT },
+      { description: "Registration is required." }, { date: "2027-04-11" }, { url: event.url + "1" },
+    ]) {
+      const other = { ...event, ...update };
+      assert.deepEqual(applyVerifiedEventFacts(other), other);
+    }
+  }
+});
+
+test("Rinconada Book Fair keeps the program schedule without directing readers to wait for a form already open", () => {
+  const fixture = new URL("../../../scripts/lib/fixtures/reviewed-event-copy-2026-12-12-reading-and-workshops.json", import.meta.url);
+  const row = JSON.parse(readFileSync(fixture)).cases.find(r => r.events[0].title === "Rinconada Book Fair" && r.field === "description");
+  for (const description of [row.refreshed, row.reviewed]) {
+    const event = { ...row.events[0], source: row.source, description };
+    const fixed = polishReviewedEventCopy(applyVerifiedEventFacts(event));
+    assert.match(fixed.description, /Publishers' presentations start at noon.*open until 4:45 p\.m\.$/);
+    assert.doesNotMatch(fixed.description, /registration|register|reminder/i);
+    assert.ok(requiresAttendanceConfirmation(fixed));
+    assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+  }
+});
+
 test("Yalda Night flags the conflicting reminder without dropping the bilingual description or later booking states", () => {
   const event = {
     date: "2026-12-19", url: "https://paloalto.bibliocommons.com/events/6abc44f5295b3b0033ca0dd7",

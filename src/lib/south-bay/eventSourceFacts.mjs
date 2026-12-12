@@ -46,6 +46,10 @@ export function calabazasMandarinArtCopy(event) {
 }
 
 const PANAMA_DECEPTION_REMINDER = /\s*\bRegistration is not required, but (?:registering )?means you will receive a reminder email the day before\.?/i;
+const HOLIDAY_ENGLISH_REMINDER = /\s*\bRegistration is optional\. If you register, you will receive an email reminder\./i;
+const WRITERS_REMINDER = /\s*\bRegistration is not required, but if you register, you['’]ll receive an email reminder the day before the event\./i;
+const BOOK_FAIR_REMINDER = /\s*(?:\(You don['’]t have to register but doing so means you['’]ll receive a reminder email the day before\.\)|Registration is optional\. Sign up to get a reminder email the day before\.)/i;
+const BOOK_FAIR_FORM = /\s*The (?:registration form will be posted here|library will post the registration form on its event page) in January\. Register to receive email updates\./i;
 const YALDA_REMINDER = /\s*\bWhile registration isn['’]t required and doesn['’]t guarantee a spot, it is recommended if you['’]d like a reminder about the event\./i;
 const PAGETURNERS_OPTIONAL_SIGNUP = /\s*\bYou don['’]t have to register, but you will receive a reminder email if you do\.?/i;
 const CONCERT_REMINDER = /\s*\b(?:No need to register, but registering means you will receive a reminder email the day before|Registration is optional\. Sign up to get a reminder email the day before)\.?/i;
@@ -288,6 +292,25 @@ const CORRECTIONS = [
     ]],
     appendAttendanceNote: "Guests under 21 must come with a parent or legal guardian.",
   },
+  // These dated Palo Alto pages label registration as required but offer
+  // optional reminders in the body. The book fair form is already open.
+  // Limit corrections to the observed text and keep later booking states.
+  ...[
+    ["2026-12-18", "6a7bdbcb60ccaf01c01da5dc", HOLIDAY_ENGLISH_REMINDER, "Mitchell Park Library"],
+    ["2027-01-21", "694ae5edb5ff473000577f55", WRITERS_REMINDER, "Rinconada Library"],
+    ["2027-03-18", "694ae5edb5ff473000577f57", WRITERS_REMINDER, "Rinconada Library"],
+    ["2027-04-10", "6a4d39c49bc7ad432012454b", BOOK_FAIR_REMINDER, "Palo Alto City Library"],
+  ].map(([date, id, reminder, library]) => ({
+    date,
+    matches: event => event.url?.replace("/v2/events/", "/events/").replace(/\/$/, "") === "https://paloalto.bibliocommons.com/events/" + id
+      && [undefined, null, REGISTRATION_NONE, REGISTRATION_REQUIRED].includes(event.registration)
+      && reminder.test(event.description || ""),
+    facts: { registration: null, registrationClosesBy: null, attendanceStatus: "needs-confirmation" },
+    copyReplacements: reminder === BOOK_FAIR_REMINDER
+      ? [[reminder, ""], [BOOK_FAIR_FORM, ""]]
+      : [[reminder, ""]],
+    appendAttendanceNote: `The signup panel says registration is required. The event ${PALO_ALTO_REMINDER_COPY}. Confirm registration with ${library}.`,
+  })),
   // The library's signup panel and description disagree. Keep the notice
   // specific to the conflicting wording on this occurrence.
   {
