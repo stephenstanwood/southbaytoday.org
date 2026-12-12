@@ -256,6 +256,36 @@ test("city highlights exclude full and closed programs without excluding availab
   assert.equal(isBriefingEventAvailable({}), true);
 });
 
+test("a calendar summary follows the exact session's registration, even without a matching highlight", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "sbt-briefing-registration-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const path = join(dir, "briefing.json");
+  const event = {
+    city: "san-jose", title: "STEM Saturday: Pearl Avenue Chess Club", date: "2026-12-12",
+    registration: "full", registrationClosesBy: "2026-12-12T21:00:00.000Z",
+  };
+  const closes = Date.parse(event.registrationClosesBy);
+  const lead = "The San José calendar lists “STEM Saturday: Pearl Avenue Chess Club” on Sat, Dec 12";
+  const summary = lead + " (reserve ahead).";
+  const briefing = { cityName: "San José", summary, highlights: [], generatedAt: "2026-12-12T04:17:16.149Z" };
+  const input = { weekStart: "2026-12-11", weekEnd: "2026-12-18", cities: { "san-jose": briefing } };
+  writeFileSync(path, JSON.stringify(input));
+  const check = (events, now, expected) => {
+    assert.equal(refreshBriefingAvailability(path, events, now), 0);
+    assert.deepEqual(JSON.parse(readFileSync(path, "utf8")).cities["san-jose"], { ...briefing, summary: expected });
+  };
+  const open = { ...event, registration: "required" };
+  check([{ ...event, city: "campbell" }, { ...event, date: "2026-12-13" }], closes - 1, summary);
+  check([event, { ...open, time: "3:00 PM" }], closes - 1, summary);
+  check([event], closes - 1, lead + " (registration full).");
+  check([open], closes - 1, summary);
+  check([open], closes, lead + " (registration closed).");
+  check([], closes, lead + " (registration closed).");
+  briefing.summary = "Chess players meet on Saturday (reserve ahead).";
+  writeFileSync(path, JSON.stringify(input));
+  check([event], closes, briefing.summary);
+});
+
 test("city briefings stop recommending an event at its published signup cutoff", (t) => {
   const dir = mkdtempSync(join(tmpdir(), "sbt-briefing-deadline-"));
   t.after(() => rmSync(dir, { recursive: true, force: true }));

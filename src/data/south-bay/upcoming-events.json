@@ -9385,11 +9385,11 @@
       "venue": "Vineland Library",
       "address": "1450 Blossom Hill Rd San Jose",
       "city": "san-jose",
-      "registration": "required",
-      "registrationClosesBy": "2026-12-16T20:30:00.000Z",
+      "registration": null,
+      "registrationClosesBy": null,
       "category": "education",
       "cost": "free",
-      "description": "Learn to control a Sphero Bolt robot with an app. Each participant will have an iPad to use. Guide your spherical robot through a series of obstacles across the library. Practice aiming the robot, making it roll, controlling its LEDs, changing direction, and detecting collisions. Then try simple coding activities to give the robot instructions. Activities are available for different skill levels. Free. Recommended for ages 8-15. Registration highly recommended. Supplies are limited.",
+      "description": "Learn to control a Sphero Bolt robot with an app. Each participant will have an iPad to use. Guide your spherical robot through a series of obstacles across the library. Practice aiming the robot, making it roll, controlling its LEDs, changing direction, and detecting collisions. Then try simple coding activities to give the robot instructions. Activities are available for different skill levels. Free. Recommended for ages 8-15. Supplies are limited.",
       "sourceAudiences": [
         "Kids, ages 5-10",
         "Pre-Teens, ages 10-12"
@@ -9400,7 +9400,9 @@
       "audienceAge": "kids",
       "blurb": "Use the iPad provided to steer a Sphero Bolt robot through obstacles around the library.",
       "image": "https://images.unsplash.com/photo-1772452591742-711023a30e09?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw3fHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
-      "firstSeenAt": "2026-12-12T20:33:58.044Z"
+      "firstSeenAt": "2026-12-12T20:33:58.044Z",
+      "attendanceStatus": "needs-confirmation",
+      "attendanceNote": "The booking form requires registration by 12:30 PM on December 16. The class description strongly recommends signing up. Check with Vineland Library about walk-ins."
     },
     {
       "id": "sjpl-69fbb1fd43b41b3d0064a3f6",
@@ -9408,7 +9410,7 @@
       "date": "2026-12-16",
       "displayDate": "Wed, Dec 16",
       "time": "5:30 PM",
-      "endTime": "6:15 PM",
+      "endTime": "6:10 PM",
       "venue": "King Library",
       "address": "150 E San Fernando St San Jose",
       "city": "san-jose",
@@ -9844,18 +9846,19 @@
       "city": "san-jose",
       "category": "family",
       "cost": "free",
-      "description": "Children of all ages and their families or caregivers can build early literacy skills through stories, songs, rhymes, fingerplays, and movement. Free. Capacity is limited to 50 participants. Tickets are required to enter. Seating is first come, first served. The library starts handing out a limited number of tickets at the information desk when the branch opens. Try to arrive early to get your tickets. This program is developed to align with the Early Education Quality Standards.",
+      "description": "Children of all ages and their families or caregivers can build early literacy skills through stories, songs, rhymes, fingerplays, and movement. Free. Capacity is limited to 50 participants. Tickets are required to enter. Seating is first come, first served. Try to arrive early to get your tickets. This program is developed to align with the Early Education Quality Standards.",
       "sourceAudiences": [
         "Young Children, ages 0-5"
       ],
-      "attendanceNote": "Free, with limited capacity of 50 participants. Tickets are required to enter. Seating for Storytime is available on a first-come, first-served basis. A limited number of tickets will be distributed at the Information Desk when the Library opens. Try to arrive early to get your tickets. A limited number of tickets will be distributed at the Information Desk 30 minutes prior to the start of Storytime.",
+      "attendanceNote": "Free, with limited capacity of 50 participants. Tickets are required to enter. Seating for Storytime is available on a first-come, first-served basis. Try to arrive early to get your tickets. The description says ticket pickup starts when the library opens. The signup instructions say 30 minutes before storytime. Confirm the pickup time with Pearl Avenue Library.",
       "url": "https://sjpl.bibliocommons.com/events/695477f8cba30d92b60b3b81",
       "source": "San Jose Public Library",
       "kidFriendly": true,
       "audienceAge": "kids",
       "blurb": "Join the whole family for stories, songs, rhymes, fingerplays, and movement activities at Pearl Avenue Library's storytime for mixed ages.",
       "image": "https://images.unsplash.com/photo-1671202201112-a98948cc879d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
-      "firstSeenAt": "2026-12-12T20:33:58.044Z"
+      "firstSeenAt": "2026-12-12T20:33:58.044Z",
+      "attendanceStatus": "needs-confirmation"
     },
     {
       "id": "sccl-6a55401ddee4ff5300c938aa",
@@ -16472,7 +16475,7 @@
       "city": "san-jose",
       "category": "community",
       "cost": "free",
-      "description": "Looking to make new friends and have fun at the same time? Teen Craft & Connect (ages 12–18) is a welcoming weekly program created to help teens hang out, get creative, and build real connections in a friendly, relaxed setting. October 7 - Trinket Trays; October 14 - Tote Bags; October 21 - Mini Pumpkins; October 28 - Bedazzling. Free supplies provided while they last. No registration—just show up and be ready to have fun!",
+      "description": "Looking to make new friends and have fun at the same time? Teen Craft & Connect (ages 12–18) is a welcoming weekly program created to help teens hang out, get creative, and build real connections in a friendly, relaxed setting. Free supplies provided while they last. No registration—just show up and be ready to have fun!",
       "sourceAudiences": [
         "Teens, ages 12-18"
       ],

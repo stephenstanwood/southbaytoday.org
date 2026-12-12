@@ -3052,6 +3052,62 @@ test("Educational Park Teens Reach shows the signup conflict without a reservati
   assert.equal(applyVerifiedEventFacts(updated), updated);
 });
 
+test("Vineland's December 16 robotics class explains the conflicting booking advice and retains the cutoff", () => {
+  const event = {
+    date: "2026-12-16", url: "https://sjpl.bibliocommons.com/events/6af74ec922b92c0041a99a62",
+    registration: "required", registrationClosesBy: "2026-12-16T20:30:00.000Z",
+    description: "Free. Recommended for ages 8-15. Registration highly recommended. Supplies are limited.",
+  };
+  const fixed = applyVerifiedEventFacts(event);
+  assert.equal(requiresAttendanceConfirmation(fixed), true);
+  assert.equal(registrationLabel(fixed), "");
+  assert.equal(fixed.registrationClosesBy, null);
+  assert.equal(fixed.description, "Free. Recommended for ages 8-15. Supplies are limited.");
+  assert.match(fixed.attendanceNote, /requires registration by 12:30 PM.*strongly recommends.*Vineland Library/);
+  assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+  for (const updated of [
+    { ...event, registration: "full" }, { ...event, registration: "closed" },
+    { ...event, registrationClosesBy: "2026-12-16T22:00:00.000Z" },
+    { ...event, description: "Registration is required." }, { ...event, date: "2026-12-23" },
+  ]) assert.deepEqual(applyVerifiedEventFacts(updated), updated);
+});
+
+test("Pearl Avenue's December 16 ticket conflict keeps the entry rules and defers to corrected instructions", () => {
+  const opening = "A limited number of tickets will be distributed at the Information Desk when the Library opens.";
+  const early = "A limited number of tickets will be distributed at the Information Desk 30 minutes prior to the start of Storytime.";
+  const event = {
+    date: "2026-12-16", time: "11:00 AM", url: "https://sjpl.bibliocommons.com/v2/events/695477f8cba30d92b60b3b81",
+    description: "Tickets are required. " + opening,
+    attendanceNote: "Capacity is limited to 50 participants. " + opening + " " + early,
+  };
+  const fixed = applyVerifiedEventFacts(event);
+  assert.equal(requiresAttendanceConfirmation(fixed), true);
+  assert.equal(fixed.description, "Tickets are required.");
+  assert.match(fixed.attendanceNote, /^Capacity is limited to 50 participants\. The description says.*opens.*30 minutes.*Pearl Avenue Library/);
+  assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+  const polished = { ...event, description: "Tickets are required. The library starts handing out a limited number of tickets at the information desk when the branch opens." };
+  assert.deepEqual(applyVerifiedEventFacts(polished), fixed);
+  for (const updated of [
+    { ...event, attendanceNote: opening }, { ...event, description: early },
+    { ...event, date: "2026-12-23" }, { ...event, time: "10:30 AM" },
+  ]) assert.deepEqual(applyVerifiedEventFacts(updated), updated);
+});
+
+test("Calabazas drops October's craft list only from the dated December teen session", () => {
+  const list = "October 7 - Trinket Trays; October 14 - Tote Bags; October 21 - Mini Pumpkins; October 28 - Bedazzling.";
+  const event = {
+    date: "2026-12-16", venue: "Calabazas Library", title: "Teen Craft & Connect",
+    url: "https://sjpl.bibliocommons.com/events/6a945bfc29a7dd0d6747c754",
+    description: "Ages 12–18. " + list + " Free supplies provided while they last.",
+  };
+  const fixed = applyVerifiedEventFacts(event);
+  assert.equal(fixed.description, "Ages 12–18. Free supplies provided while they last.");
+  assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+  for (const updated of [
+    { ...event, date: "2026-10-07" }, { ...event, description: "December 16 - Paper crafts." },
+  ]) assert.deepEqual(applyVerifiedEventFacts(updated), updated);
+});
+
 test("King Library Music and Movement uses the published program finish", () => {
   const event = {
     date: "2026-12-02",
@@ -3063,6 +3119,15 @@ test("King Library Music and Movement uses the published program finish", () => 
   const corrected = applyVerifiedEventFacts(event);
   assert.equal(corrected.endTime, "6:10 PM");
   assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+  const december16 = {
+    ...event, date: "2026-12-16", url: "https://sjpl.bibliocommons.com/v2/events/69fbb1fd43b41b3d0064a3f6",
+    description: "The program finishes by 6:10 PM.",
+  };
+  assert.equal(applyVerifiedEventFacts(december16).endTime, "6:10 PM");
+  for (const updated of [
+    { ...december16, description: "The program finishes by 6:15 PM." },
+    { ...december16, date: event.date }, { ...december16, endTime: "6:00 PM" },
+  ]) assert.deepEqual(applyVerifiedEventFacts(updated), updated);
   const changedSlot = { ...event, time: "5:45 PM" };
   assert.equal(applyVerifiedEventFacts(changedSlot), changedSlot);
 });

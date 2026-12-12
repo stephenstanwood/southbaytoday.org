@@ -19,7 +19,7 @@ const MITCHELL_PARK_SUNDAY_COPY = [
 const RINCONADA_STUDY_END = /\bWednesday,\s+December 9:\s*4:00(?:\s*PM)?\s*[-–]\s*8:55\s*PM\b/i;
 const RINCONADA_STUDY_COPY = [[RINCONADA_STUDY_END, "Wednesday, December 9: 4:00 PM (confirm the end time with Rinconada Library)"]];
 
-const CAMBRIAN_OPENING_TICKETS = /\s*(?:A limited number of tickets will be distributed at the Information Desk when the Library opens|The library starts handing out a limited number of tickets at the information desk when the branch opens)\./i;
+const STORYTIME_OPENING_TICKETS = /\s*(?:A limited number of tickets will be distributed at the Information Desk when the Library opens|The library starts handing out a limited number of tickets at the information desk when the branch opens)\./i;
 const STORYTIME_EARLY_TICKETS = /\s*A limited number of tickets will be distributed at the Information Desk 30 minutes prior to the start of Storytime\./i;
 
 const MAHJONG_HEALTH_COPY = [
@@ -933,6 +933,19 @@ const CORRECTIONS = [
     date: "2026-12-05",
     url: "https://events.stanford.edu/event/mfa-open-studios-8590",
     facts: { cost: "free" },
+  },
+  // The Vineland booking form requires signup by 12:30, but the class
+  // description only recommends it. Preserve any later full or closed state.
+  // https://sjpl.bibliocommons.com/v2/events/6af74ec922b92c0041a99a62
+  {
+    date: "2026-12-16",
+    matches: event => /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/6af74ec922b92c0041a99a62\/?$/.test(event.url || "")
+      && event.registration === REGISTRATION_REQUIRED
+      && event.registrationClosesBy === "2026-12-16T20:30:00.000Z"
+      && /\bRegistration highly recommended\./i.test(event.description || ""),
+    facts: { registration: null, registrationClosesBy: null, attendanceStatus: "needs-confirmation" },
+    copyReplacements: [[/\s*\bRegistration highly recommended\./i, ""]],
+    appendAttendanceNote: "The booking form requires registration by 12:30 PM on December 16. The class description strongly recommends signing up. Check with Vineland Library about walk-ins.",
   },
   // Cupertino's booking panel requires signup and its event copy recommends it.
   // https://sccl.bibliocommons.com/v2/events/6afe82e4e4f7a1002c08eba4
@@ -3747,16 +3760,18 @@ const CORRECTIONS = [
     ]],
     appendAttendanceNote: "The signup panel requires registration. The event description says that signup is for a headcount and that walk-ins are welcome. Confirm with Educational Park Library before going.",
   },
-  // King Library's calendar slot ends at 6:15 PM. The program description
-  // gives 6:10 PM as the latest finish.
-  // https://sjpl.bibliocommons.com/v2/events/69fbb1fd43b41b3d0064a3f4
-  {
-    date: "2026-12-02",
-    matches: event => /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/69fbb1fd43b41b3d0064a3f4\/?$/.test(event.url || "")
+  // King Library reserves the slot until 6:15 PM, but these descriptions
+  // specify that the program finishes by 6:10 PM.
+  ...[
+    ["2026-12-02", "69fbb1fd43b41b3d0064a3f4"],
+    ["2026-12-16", "69fbb1fd43b41b3d0064a3f6"],
+  ].map(([date, id]) => ({
+    date,
+    matches: event => ["events", "v2/events"].some(path => event.url?.replace(/\/$/, "") === `https://sjpl.bibliocommons.com/${path}/${id}`)
       && event.time === "5:30 PM" && event.endTime === "6:15 PM"
       && /\bprogram finishes by 6:10\s*pm\b/i.test(event.description || ""),
     facts: { endTime: "6:10 PM" },
-  },
+  })),
   // The dated Alviso listing says the volunteer reads in Mandarin or English.
   // https://sjpl.bibliocommons.com/v2/events/6ab40cd2da318a10e6363672
   {
@@ -11479,11 +11494,24 @@ const CORRECTIONS = [
   {
     date: "2026-12-03",
     matches: event => /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/6a74e3dd88e9bf2800360534\/?$/.test(event.url || "")
-      && CAMBRIAN_OPENING_TICKETS.test(event.description || "")
+      && STORYTIME_OPENING_TICKETS.test(event.description || "")
       && STORYTIME_EARLY_TICKETS.test(event.attendanceNote || ""),
     facts: { attendanceStatus: "needs-confirmation" },
-    copyReplacements: [[CAMBRIAN_OPENING_TICKETS, ""], [STORYTIME_EARLY_TICKETS, ""]],
+    copyReplacements: [[STORYTIME_OPENING_TICKETS, ""], [STORYTIME_EARLY_TICKETS, ""]],
     appendAttendanceNote: "Cambrian Library's event page gives two times for ticket pickup. Its description says pickup starts when the branch opens. Its signup instructions say 30 minutes before storytime. Confirm the pickup time with the library.",
+  },
+  // The December 16 page gives a 10 AM opening for the 11 AM storytime.
+  // Its embedded registration instructions instead say 30 minutes before.
+  // https://sjpl.bibliocommons.com/v2/events/695477f8cba30d92b60b3b81
+  {
+    date: "2026-12-16",
+    matches: event => /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/695477f8cba30d92b60b3b81\/?$/.test(event.url || "")
+      && event.time === "11:00 AM"
+      && STORYTIME_OPENING_TICKETS.test(event.description || "")
+      && STORYTIME_EARLY_TICKETS.test(event.attendanceNote || ""),
+    facts: { attendanceStatus: "needs-confirmation" },
+    copyReplacements: [[STORYTIME_OPENING_TICKETS, ""], [STORYTIME_EARLY_TICKETS, ""]],
+    appendAttendanceNote: "The description says ticket pickup starts when the library opens. The signup instructions say 30 minutes before storytime. Confirm the pickup time with Pearl Avenue Library.",
   },
   // Pearl Avenue's public event page gives only the branch opening time.
   {
@@ -11762,6 +11790,12 @@ const FAMILY_GAME_ZONE_SEPTEMBER_ROOM = /\s*\b(?:The Friday, September 18 event 
 const FOPAL_UNVERIFIED_COUNT = /\b(?:over\s+)?70,?000\+?\s+(?=(?:new and gently used |used )?(?:books|items)\b)/gi;
 
 function staleEventCopyFor(event) {
+  // Calabazas reused October's craft list on the December 16 teen program.
+  // https://sjpl.bibliocommons.com/v2/events/6a945bfc29a7dd0d6747c754
+  if (event?.date === "2026-12-16" && event.venue === "Calabazas Library"
+      && /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/6a945bfc29a7dd0d6747c754\/?$/.test(event.url || "")) {
+    return /\s*\bOctober 7 - Trinket Trays; October 14 - Tote Bags; October 21 - Mini Pumpkins; October 28 - Bedazzling\.?/gi;
+  }
   // Edenvale reused the fourth-Sunday text on Oct 18 and Dec 13. Keep
   // the dated session and remove that phrase only on a conflicting Sunday.
   // https://sjpl.bibliocommons.com/v2/events/6aecc7e4f4d1423e2ce5c79f

@@ -4,6 +4,7 @@ import { polishCivicModifiers } from "./civic-copy.mjs";
 import {
   REGISTRATION_CLOSED,
   REGISTRATION_FULL,
+  REGISTRATION_REQUIRED,
   declaredRegistrationAvailability,
   registrationLabel,
   requiresAdvanceRegistration,
@@ -56,6 +57,34 @@ export function briefingEventContext(event, dateLabel = event.displayDate || eve
   return `- ${e.title}${e.venue ? ` at ${e.venue}` : ""}${dateLabel ? ` (${dateLabel})` : ""}${e.time ? ` @ ${e.time}` : ""} — ${e.category}${e.source ? `; source: ${e.source}` : ""}${e.source === "Meetup" && e.blurb ? `; outing details: ${e.blurb.slice(0, 180)}` : ""}${registration ? `; ${registration}` : ""}${e.attendanceNote ? `; attendance details: ${e.attendanceNote}` : ""}`;
 }
 
+export function formatEventDate(iso) {
+  if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso ?? "";
+  // Parse as local date (avoid UTC shift) and emit "Mon, May 4"
+  const [y, m, d] = iso.split("-").map(Number);
+  const dt = new Date(y, m - 1, d);
+  return dt.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+}
+
+export function briefingCalendarSummary(cityName, event, label = registrationLabel(event)) {
+  const qualifier = label ? ` (${label.toLowerCase()})` : "";
+  return `The ${cityName} calendar lists “${event.title}” on ${formatEventDate(event.date)}${qualifier}.`;
+}
+
+// Only update the generated one-event sentence. It has no time or link, so
+// two listings with the same title on the same day are ambiguous.
+function refreshCalendarSummary(city, briefing, weeklyEvents, now) {
+  const label = briefing.summary?.match(/ \((reserve ahead|registration full|registration closed)\)\.$/)?.[1];
+  if (!label) return briefing.summary;
+  const matches = weeklyEvents.filter(event => event.city === city && briefing.summary.includes(event.title)
+    && briefingCalendarSummary(briefing.cityName, event, label) === briefing.summary);
+  if (matches.length !== 1) return briefing.summary;
+  const listing = applyVerifiedEventFacts(matches[0]);
+  if (![REGISTRATION_REQUIRED, REGISTRATION_FULL, REGISTRATION_CLOSED].includes(listing.registration)
+      || requiresAttendanceConfirmation(listing)) return briefing.summary;
+  const state = Date.parse(listing.registrationClosesBy) <= now ? REGISTRATION_CLOSED : listing.registration;
+  return briefingCalendarSummary(briefing.cityName, listing, registrationLabel(state));
+}
+
 /** Event refreshes can close registration after the weekly briefing is written. */
 export function refreshBriefingAvailability(path, events, now = Date.now()) {
   let briefings;
@@ -67,13 +96,19 @@ export function refreshBriefingAvailability(path, events, now = Date.now()) {
   }
 
   const key = (city, item, when) => JSON.stringify([city, item.title, item.url || null, when]);
-  const unavailable = new Set(events
-    .filter((event) => event.date >= briefings.weekStart && event.date <= briefings.weekEnd
-      && !isBriefingEventAvailable(event, now))
+  const weeklyEvents = events.filter(event => event.date >= briefings.weekStart && event.date <= briefings.weekEnd);
+  const unavailable = new Set(weeklyEvents
+    .filter(event => !isBriefingEventAvailable(event, now))
     .map((event) => key(event.city, event, briefingEventWhen(event))));
 
   let removed = 0;
+  let updated = false;
   for (const [city, briefing] of Object.entries(briefings.cities || {})) {
+    const summary = refreshCalendarSummary(city, briefing, weeklyEvents, now);
+    if (summary !== briefing.summary) {
+      briefing.summary = summary;
+      updated = true;
+    }
     briefing.highlights = (briefing.highlights || []).filter((highlight) => {
       // Preserve other occurrences and historical highlights absent from the
       // current feed. A missing row does not establish a cancellation.
@@ -83,7 +118,7 @@ export function refreshBriefingAvailability(path, events, now = Date.now()) {
     });
   }
   // Do not imply that the lead was regenerated or replace an unverified slot.
-  if (removed) writeFileAtomic(path, JSON.stringify(briefings, null, 2) + "\n");
+  if (removed || updated) writeFileAtomic(path, JSON.stringify(briefings, null, 2) + "\n");
   return removed;
 }
 

@@ -25,7 +25,9 @@ import {
   hasUnsupportedSharedEventVenue,
   hasUnsupportedSharedEventTime,
   hasReversedEventSequence,
+  briefingCalendarSummary,
   briefingEventContext,
+  formatEventDate,
   briefingEventWhen,
   briefingAgendaTitle,
   briefingMeetingContext,
@@ -34,7 +36,6 @@ import {
   isBriefingEventAvailable,
   meetingWithinBriefingWindow,
 } from "./lib/city-briefing-integrity.mjs";
-import { registrationLabel } from "../src/lib/south-bay/eventFilters.mjs";
 import { applyVerifiedEventFacts } from "../src/lib/south-bay/eventSourceFacts.mjs";
 import { ptDateString } from "./social/lib/pt-clock.mjs";
 import {
@@ -126,14 +127,6 @@ const AGENDA_BOILERPLATE = [
 
 function firstSubstantiveAgendaItem(agendaItems) {
   return agendaItems?.find((a) => a.title && !AGENDA_BOILERPLATE.some((p) => p.test(a.title.trim()))) ?? null;
-}
-
-function formatEventDate(iso) {
-  if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso ?? "";
-  // Parse as local date (avoid UTC shift) and emit "Mon, May 4"
-  const [y, m, d] = iso.split("-").map(Number);
-  const dt = new Date(y, m - 1, d);
-  return dt.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
 }
 
 async function generateBriefing(city, events, aroundItems, meetingData, { start, end, label }, draft) {
@@ -254,9 +247,7 @@ Reply with ONLY the sentence, no quotes or preamble.`;
     // A plain calendar mention can preserve a registration label. Listings
     // with more nuanced admission or attendance instructions need editorial copy.
     if (listing.attendanceNote) continue;
-    const registration = registrationLabel(listing);
-    const qualifier = registration ? ` (${registration.toLowerCase()})` : "";
-    const summary = `The ${city.name} calendar lists “${listing.title}” on ${formatEventDate(listing.date)}${qualifier}.`;
+    const summary = briefingCalendarSummary(city.name, listing);
     if (violations(summary).length) continue;
     console.log(`  ${city.name}: used the dated listing for ${listing.title} after two rejected drafts`);
     return summary;
