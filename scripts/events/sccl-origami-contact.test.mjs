@@ -10,6 +10,9 @@ const fixture = JSON.parse(readFileSync(new URL("../lib/fixtures/sccl-origami-co
 const expectedDescription = fixture.publishedBefore.description.replace("(408) 540-3947 7", "(408) 540-3947");
 
 const publishedDescription = expectedDescription.replace(
+  "Generously sponsored by the Friends of Cupertino Library.",
+  "The Friends of Cupertino Library sponsor this program.",
+).replace(
   "For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event.",
   "To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event.",
 );

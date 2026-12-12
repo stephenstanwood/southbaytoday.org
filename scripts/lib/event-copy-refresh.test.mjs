@@ -469,6 +469,8 @@ const readingAndWorkshops = JSON.parse(readFileSync(new URL("./fixtures/reviewed
 audits.push(readingAndWorkshops);
 const libraryProgramsAndBookFair = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-12-library-programs-and-book-fair.json", import.meta.url)));
 audits.push(libraryProgramsAndBookFair);
+const bookClubAndHolidayEvents = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-12-book-club-and-holiday-events.json", import.meta.url)));
+audits.push(bookClubAndHolidayEvents);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -1321,13 +1323,40 @@ test("library activities keep revised team sizes, age ranges and capacity limits
   }
 });
 
+test("holiday and book club edits preserve new times, signup instructions and book selections", () => {
+  const rows = bookClubAndHolidayEvents.cases.filter(row => row.field === "description");
+  for (const [title, revise] of [
+    ["Wee Explore the North Pole", text => text.replace("11 a.m.", "10 a.m.")],
+    ["Changemakers Book Club for Grades 1 and 2", text => text.replace("December 1", "December 3")],
+  ]) {
+    const row = rows.find(r => r.events[0].title === title);
+    const event = { ...row.events[0], source: row.source, description: revise(row.refreshed) };
+    assert.notEqual(event.description, row.refreshed);
+    assert.deepEqual(polishReviewedEventCopy(event), { ...event, description: revise(latestReviewedCopy(row)) });
+  }
+  const club = rows.find(row => row.events[0].title.startsWith("Changemakers Book Club"));
+  const revised = club.refreshed.replace(/"Sarah Ponakey, [^"]+" by Sita MacMillan/, '"A Different Book" by A. Writer');
+  const next = polishReviewedEventCopy({ source: club.source, description: revised });
+  assert.match(next.description, /"A Different Book" by A\. Writer/);
+  assert.doesNotMatch(next.description, /Sarah Ponakey|Sita MacMillan/);
+});
+
+test("concert blurbs follow revised age limits and leave different ID policies alone", () => {
+  for (const row of bookClubAndHolidayEvents.cases.filter(row => row.source === "Ticketmaster")) {
+    const event = { ...row.events[0], source: row.source, blurb: row.refreshed.replace("21", "18") };
+    assert.deepEqual(polishReviewedEventCopy(event), { ...event, blurb: latestReviewedCopy(row).replace("21", "18") });
+    const updated = { ...event, blurb: event.blurb.replace("valid ID", "a passport") };
+    assert.deepEqual(polishReviewedEventCopy(updated), updated);
+  }
+});
+
 test("December 11 and 12 copy survives a second normalization pass and stays with its publisher", () => {
   const normalize = { title: cleanTitle, description: polishDescription, attendanceNote: polishAttendanceNote, blurb: text => text };
   for (const row of [
     ...gardenAndLibrary.cases, ...concertsAndTickets.cases, ...trailsAndRegistration.cases,
     ...accessibilityAndStorytime.cases, ...workshopsAndMeetings.cases, ...readingListsAndClasses.cases,
     ...clubsAndClasses.cases, ...readingAndTechHelp.cases, ...readingAndWorkshops.cases,
-    ...libraryProgramsAndBookFair.cases,
+    ...libraryProgramsAndBookFair.cases, ...bookClubAndHolidayEvents.cases,
   ]) {
     const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(other), other);

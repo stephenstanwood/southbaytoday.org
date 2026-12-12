@@ -4561,6 +4561,14 @@ const EDITS = {
         "Come join our meditation program to help relax your body and mind, and improve your overall health and well-being.",
         "Join a meditation session to relax your body and mind. The program aims to improve your overall health and well-being.",
       ],
+      [
+        "Generously sponsored by the Friends of the Joyce Ellington Branch Library.",
+        "The Friends of the Joyce Ellington Branch Library sponsor this program.",
+      ],
+      [
+        "This event is part of our Winter Holidays and Christmas celebrations at the library. #sjplsantavisit",
+        "This event is part of the library's Winter Holidays and Christmas celebrations.",
+      ],
       SJPL_GRADE_RANGE_EDIT,
     ],
     blurb: [
@@ -5215,6 +5223,15 @@ const EDITS = {
         "Children can enjoy bilingual storytime while adults attend a workshop led by Next Door Solutions.",
       ],
       SJPL_GRADE_RANGE_EDIT,
+      [
+        "Play in outdoor snow on the patio and pose for photos with Santa Claus at 11 a.m.",
+        "Play in the snow on the library patio and pose for photos with Santa Claus at 11 a.m.",
+      ],
+      [
+        "Bring your Christmas wishes and tell them to Santa, who stops by the library to hear from visiting children before " +
+          "heading back to his workshop.",
+        "Tell Santa your Christmas wishes at the library before he heads back to his workshop.",
+      ],
     ],
   },
   "Linden Tree Books": {
@@ -6936,6 +6953,20 @@ const EDITS = {
         "Children of all ages and their families can dance and count down to the new year together. Thanks to the Friends of the " +
           "Cupertino Library for sponsoring this and other library programs.",
       ],
+      [
+        "Children in grades 1 and 2 can join this special session to discuss \"Sarah Ponakey, Storycatcher and Maskwa's Tipi Tales\" " +
+          "by Sita MacMillan. Changemakers Book Club celebrates early chapter books with culturally diverse voices and stories! " +
+          "Readers can discuss the book and make a cultural craft inspired by its main character or theme. This book club is for " +
+          "children currently in first or second grade.",
+        "Children currently in grades 1 and 2 can join Changemakers Book Club for a special discussion of \"Sarah Ponakey, " +
+          "Storycatcher and Maskwa's Tipi Tales\" by Sita MacMillan. They can also make a cultural craft inspired by the book's main " +
+          "character or theme. The club features early chapter books with culturally diverse voices and stories.",
+      ],
+      [
+        /Generously sponsored by the Friends of Cupertino Library[.!]/g,
+        "The Friends of Cupertino Library sponsor this program.",
+      ],
+      ["Pay cash, check, Zelle, card, or Venmo.", "You can pay with cash, a check, a card, Zelle, or Venmo."],
     ],
     blurb: [
       [", with no registration or sign-up required.", ". No registration is required."],
@@ -8011,6 +8042,23 @@ const EDITS = {
           "and talk craft.",
         "Hear from poets and writers of fiction and nonfiction. Browse the book tables and talk with local authors about writing.",
       ],
+      [
+        "Hear California Writers Club members talk through writing, editing, marketing, and publishing, drawing on their own " +
+          "experience on Thursday evenings.",
+        "On Thursday evening, California Writers Club members share what they've learned about writing, editing, marketing, and " +
+          "publishing.",
+      ],
+      [
+        "Play games, make holiday cards, and learn about American winter traditions with other adult English learners while " +
+          "holiday music plays.",
+        "Practice English with other adults as you play games, make holiday cards, listen to holiday music, and learn about " +
+          "American winter traditions.",
+      ],
+      [
+        "Hear author presentations from fiction and nonfiction writers and poets, then browse books on display and talk craft with " +
+          "writers at their tables.",
+        "Hear from poets and writers of fiction and nonfiction. Browse their books and talk with the authors about writing.",
+      ],
     ],
   },
   "Campbell Recreation": {
@@ -8644,6 +8692,22 @@ const EDITS = {
       [
         "View Belle Yang's ink and color works weaving personal history and cultural inheritance into narrative art.",
         "See how Belle Yang uses ink and color to tell stories about her life and cultural heritage.",
+      ],
+      [
+        "Meet San Jose professionals and special guests at a holiday happy hour hosted by four local business and civic groups; " +
+          "free with an Eventbrite RSVP.",
+        "Meet San Jose professionals and special guests at a holiday happy hour hosted by four local business and civic groups. " +
+          "Admission is free with an Eventbrite RSVP.",
+      ],
+      [
+        "Watch four acoustic guitarists, Roxane Elfasci, Minnie Marks, Luca Stricagnoli, and Jim Kimo West, share the stage at " +
+          "International Guitar Night.",
+        "Hear acoustic guitarists Roxane Elfasci, Minnie Marks, Luca Stricagnoli, and Jim Kimo West perform at International " +
+          "Guitar Night.",
+      ],
+      [
+        "Watch Stanford women's basketball take on Miami in a Thursday evening home game on the Maples Pavilion court.",
+        "Watch Stanford host Miami in women's basketball on Thursday evening at Maples Pavilion.",
       ],
     ],
     description: [
@@ -9516,6 +9580,14 @@ const EDITS = {
       [
         "See Hermanos de Leche perform on the San Jose Improv stage, in a show presented in Spanish.",
         "See Hermanos de Leche perform in Spanish at San Jose Improv.",
+      ],
+      [
+        /^Catch House of Funk on Friday night at a (\d+)-and-over show; bring valid ID, since entry requires proof of age\.$/g,
+        "Catch House of Funk on Friday night. Guests must be $1 or older and show valid ID at the door.",
+      ],
+      [
+        /^Dance at a (\d+)-and-over night built around video game culture; bring valid ID, since guests who can't show it won't be admitted\.$/g,
+        "Dance at a rave inspired by video games. Guests must be $1 or older and show valid ID at the door.",
       ],
     ],
   },
