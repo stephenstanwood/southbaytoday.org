@@ -84,6 +84,24 @@ Palo Alto reads the city's public event directory for regular and special
 meetings. It checks the city's robots policy before fetching event details.
 The directory can confirm a date when its detail page is excluded.
 
+The December 11, 2026 directory returned an explicit empty result even
+without filters. During that failure the generator checks permitted Clerk
+detail pages for previously confirmed dates. The [December 14 listing](https://www.paloalto.gov/Events-Directory/City-Clerk/2026/121426-City-Council-Meeting)
+confirmed 4:30 p.m. The January 11 detail path was excluded by the city's
+robots policy. An individual page can update its own time or explicitly
+withdraw a meeting. The calendar remains in error until coverage returns.
+
+The [Santa Clara council calendar](https://santaclara.legistar.com/DepartmentDetail.aspx?GUID=32E11AAE-9E2A-411B-97B2-D576D68DEF1B&ID=35649&Mode=MainBody)
+listed December 15 at 7 p.m. in Council Chambers. The adjournment in the
+[December 8 agenda](https://santaclara.legistar.com/View.ashx?M=A&ID=1349166&GUID=0258CC88-29F6-40A6-8071-74B6327FEF1D&G=51628CB4-1CB3-4C6E-87AA-7605356B8A63)
+also names December 15 as the next regular meeting, as seen in the
+[archived text](https://cities-index.com/santa_clara/2026-12-08-city-council-and-authorities-concurrent/agenda.html).
+That observation applies only to the December 11 evening rollover from
+the 3 p.m. slot. It cannot supersede cancellations or a newer observation.
+Both cities retain an explicit error for partial coverage. The recovery
+gate replays the Pacific cutoff using the artifact timestamp and checks
+the prior public slot against the published baseline.
+
 ## Los Gatos meeting source
 
 Los Gatos's MuniCode transport fails, and its calendar/feed access is restricted.

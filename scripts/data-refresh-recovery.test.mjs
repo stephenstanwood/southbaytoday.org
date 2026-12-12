@@ -111,6 +111,28 @@ test('publication rejects losing or silently changing a confirmed date during pr
   assert.equal(validateMeetings(failed, { now, previous }).meetings, 0);
 });
 
+test('partial calendar coverage preserves the exact prior public start as the digest floor', () => {
+  const now = Date.parse('2026-12-12T04:10:00Z');
+  const previous = data(now), current = data(now);
+  const city = 'santa-clara';
+  const url = 'https://santaclara.legistar.com/Calendar.aspx';
+  const slot = (date, startTime) => confirmMeeting({ date, startTime, closedSession: false,
+    bodyName: 'City Council and Authorities Concurrent', url }, { provider: 'City calendar', sourceUrl: url });
+  const prior = previous.meetings[city] = slot('2026-12-11', '15:00');
+  const health = current.sourceHealth[city] = {
+    provider: 'Legistar', status: 'error', detail: 'HTTP 403', partialCoverage: true, lastStarted: prior,
+  };
+  current.meetings[city] = slot('2026-12-15', '19:00');
+  assert.deepEqual(validateMeetings(current, { now, previous }).unresolved, [[city, health]]);
+  health.status = 'ok';
+  assert.throws(() => validateMeetings(current, { now, previous }), /partial coverage/);
+  health.status = 'error';
+  health.lastStarted = { ...prior, startTime: '12:00' };
+  assert.throws(() => validateMeetings(current, { now, previous }), /source failure changed/);
+  delete health.lastStarted;
+  assert.throws(() => validateMeetings(current, { now, previous }), /source failure changed/);
+});
+
 test('recovery clears only after the fresh artifact matches committed and pushed main', t => {
   const temporaryRoot = temporary(t), root = path.join(temporaryRoot, 'repo');
   const remote = path.join(temporaryRoot, 'remote.git'), stateDir = path.join(temporaryRoot, 'state');

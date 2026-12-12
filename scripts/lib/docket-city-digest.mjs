@@ -93,10 +93,10 @@ function readAgenda(html, row, sourceUrl) {
 
 /** Recover a full agenda from an independent archive of published city records. */
 export async function recoverDocketCityDigest({
-  config, today, clock, publishedDate, calendar, stoaArchive = [],
+  config, today, clock, publishedDate, calendar, lastStarted, stoaArchive = [],
 }) {
   const { city, stoaCity, legistarApi, legistarBodies = ["City Council"] } = config;
-  const startedCouncil = startedCouncilMeetings(calendar, legistarBodies, today, clock);
+  const startedCouncil = startedCouncilMeetings(calendar, legistarBodies, today, clock, lastStarted);
   const floor = [publishedDate, ...startedCouncil.map(slot => slot.date)].filter(Boolean).sort().at(-1);
   const request = await publicAccess();
   const index = await (await request(`${ORIGIN}/api/v1/jurisdictions/ca/${city}/meetings?limit=60`, "application/json")).json();
@@ -137,7 +137,19 @@ export async function recoverDocketCityDigest({
       const calendarMatch = startedCouncil.some(slot => slot.date === date && slot.bodyName === body
         && (String(slot.legistarEventId) === String(id) || (!slot.legistarEventId && slot.startTime
           && slot.startTime === normalizeMeetingTime(candidate.time))));
-      if (!stoaMatch && !calendarMatch) throw Error(`Official city records do not corroborate Docket City event ${id} on ${date}`);
+      if (!stoaMatch && !calendarMatch) {
+        // Upcoming rows roll off after the meeting. The Clerk's calendar
+        // still records past occurrences, exceptions and cancellations.
+        let clerkMatch = false;
+        if (city === "sunnyvale" && legistarApi === "sunnyvaleca" && body === "City Council") {
+          const { fetchSunnyvaleCouncilCalendar } = await import("./sunnyvale-meetings.mjs");
+          const schedule = await fetchSunnyvaleCouncilCalendar(date);
+          const slots = startedCouncilMeetings(schedule.meeting, ["City Council", "City Council Meeting"], today, clock);
+          clerkMatch = slots.length === 1 && slots[0].date === date && Boolean(slots[0].startTime)
+            && slots[0].startTime === normalizeMeetingTime(candidate.time);
+        }
+        if (!clerkMatch) throw Error(`Official city records do not corroborate Docket City event ${id} on ${date}`);
+      }
       const keywords = [...new Set(substantiveAgendaTitles(agenda.rows.map(item => item.heading)))];
       if (keywords.length < 2) throw Error(`Docket City agenda has too little public business on ${date}`);
       return {

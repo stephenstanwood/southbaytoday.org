@@ -55,6 +55,34 @@ newer confirmed council meeting that has started. The runtime reads the
 checked-in capture and keeps the official record and archive links with the
 digest.
 
+## December 11, 2026
+
+Los Gatos returned no Town Council search results. Its untyped response
+included the [amended December 8 packet](https://mccmeetings.blob.core.usgovcloudapi.net/losgatos-pubu/MEET-Packet-2e9e7bfefb53479ba182a6df306eb0d3.pdf)
+as record 12 under City Council, with a resolution title. The title filter
+discarded it in favor of December 1. Use the reviewed packet only when the
+record, date and both business items match.
+
+The [Sunnyvale clerk's calendar](https://calendar.google.com/calendar/ical/cityclerksunnyvale%40gmail.com/public/basic.ics)
+moved the December 15 occurrence to December 8 at 6:45 p.m. Pacific.
+The upcoming file had already rolled forward to January. The archive
+fallback now checks the clerk's historical occurrence against the
+[published agenda](https://www.docketcity.com/ca/sunnyvale/meeting/526096)
+when the current calendar and Stoa cannot corroborate the meeting. A
+different public start, a cancellation or a later started sitting prevents
+that match. The normal agenda, body, date and conflict checks still apply.
+
+Santa Clara's December 8 agenda cannot establish what happened on December
+11. The outage path keeps the latest elapsed public slot separately in
+`sourceHealth[city].lastStarted` so dropping it from upcoming dates cannot
+lower the date required of an archived agenda. Keep the last good digest
+and increment its carry count when the newer agenda is unavailable.
+
+For a scoped repair on the locked Mini checkout, run
+`node --env-file=.env.local scripts/generate-digests.mjs --cities=los-gatos,sunnyvale,santa-clara`.
+The generator preserves unselected records and audits all eleven cities.
+Omit the option for the normal scheduled run.
+
 ## Mini runtime
 
 As verified October 28, 2026, native Claude `CCDScheduledTasks` runs the enabled

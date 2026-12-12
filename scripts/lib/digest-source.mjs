@@ -9,8 +9,8 @@ export function agendaTextForMeeting(meeting) {
   return meeting.fullAgendaText?.trim() || meeting.excerpt || "";
 }
 
-export function startedCouncilMeetings(calendar, bodyNames, today, clock) {
-  return storedMeetings(calendar).filter(slot => isConfirmedMeeting(slot)
+export function startedCouncilMeetings(calendar, bodyNames, today, clock, lastStarted) {
+  return [...storedMeetings(calendar), lastStarted].filter(slot => isConfirmedMeeting(slot)
     && slot.closedSession === false && bodyNames.includes(slot.bodyName)
     && (slot.date < today || (slot.date === today && slot.startTime && slot.startTime <= clock)));
 }
@@ -25,13 +25,13 @@ export function archivedLegistarEventUrl(value, client, eventId) {
 // This path receives only an agenda checked against independent public records
 // and committed with the generator. It can recover that exact sitting offline.
 export function recoverCapturedLegistarAgenda(agenda, {
-  config, today, clock, publishedDate, calendar, stoaArchive,
+  config, today, clock, publishedDate, calendar, lastStarted, stoaArchive,
 }) {
   if (!agenda) return null;
   const { id, date, body, status, startTime, items } = agenda;
   const bodyNames = config.legistarBodies ?? ["City Council"];
   const sourceUrl = archivedLegistarEventUrl(agenda.sourceUrl, config.legistarApi, id);
-  const started = startedCouncilMeetings(calendar, bodyNames, today, clock);
+  const started = startedCouncilMeetings(calendar, bodyNames, today, clock, lastStarted);
   if (!sourceUrl || status !== "Final" || !bodyNames.includes(body)
       || date > today || (date === today && (!clock || startTime > clock))
       || (publishedDate && date < publishedDate) || started.some(slot => slot.date > date)) return null;

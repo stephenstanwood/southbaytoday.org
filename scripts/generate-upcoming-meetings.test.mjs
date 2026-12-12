@@ -15,6 +15,7 @@ import { fetchLosGatosMeeting, LOS_GATOS_MEETINGS_PAGE, losGatosScheduleDates, l
 import { SUNNYVALE_CALENDAR_FEED, sunnyvaleCalendarSchedule } from './lib/sunnyvale-meetings.mjs';
 import {
   fetchCampbellCalendar, fetchCampbellCouncilSchedule, fetchCupertinoSchedule, fetchLegistarCalendar, fetchPaloAltoMeeting,
+  fetchPaloAltoSchedule, santaClaraDecemberSchedule,
 } from './lib/upcoming-council-calendars.mjs';
 
 const schedule = `TOWN COUNCIL
@@ -396,6 +397,36 @@ test('an incomplete schedule retains only current dates without an observed repl
     { meeting: null, health: { provider: 'Legistar', status: 'no-meeting' } });
 });
 
+test('an outage keeps the latest started sitting for digest verification and rolls forward on Pacific time', () => {
+  const today = '2026-12-11';
+  const url = 'https://santaclara.legistar.com/Calendar.aspx';
+  const previous = confirmMeeting({ date: today, startTime: '15:00', closedSession: false,
+    bodyName: 'City Council and Authorities Concurrent', url }, { provider: 'Legistar', sourceUrl: url });
+  const failure = { meeting: null, detail: 'Legistar: HTTP 403' };
+  const resolve = (schedule, generatedAt) => cityMeetingOutcome('Legistar', schedule, previous, today, { generatedAt });
+  assert.equal(santaClaraDecemberSchedule(failure, previous, today, '14:59'), failure);
+  assert.deepEqual(resolve(failure, '2026-12-11T22:59:00Z').meeting, previous);
+  assert.equal(resolve(failure, '2026-12-11T23:00:00Z').meeting, null);
+  const fromAgenda = santaClaraDecemberSchedule(failure, previous, today, '20:10');
+  const { meeting, health } = resolve(fromAgenda, '2026-12-12T04:10:00Z');
+  assert.equal(meeting.date, '2026-12-15');
+  assert.equal(meeting.startTime, '19:00');
+  assert.equal(health.status, 'error');
+  assert.deepEqual(health.lastStarted, previous);
+  assert.equal(health.retainedDates, undefined);
+  const rerun = cityMeetingOutcome('Legistar', failure, meeting, '2026-12-12', {
+    generatedAt: '2026-12-13T04:00:00Z', lastStarted: health.lastStarted,
+  });
+  assert.deepEqual(rerun.health.retainedDates, ['2026-12-15']);
+  assert.deepEqual(rerun.health.lastStarted, previous);
+  for (const update of [{ ...failure, meeting }, { ...failure, cancellations: [{ date: meeting.date }] }]) {
+    assert.equal(santaClaraDecemberSchedule(update, previous, today, '20:10'), update);
+  }
+  assert.equal(santaClaraDecemberSchedule(failure, previous, '2026-12-12', '20:10'), failure);
+  const cancelled = resolve({ ...failure, cancellations: [{ date: today }] }, '2026-12-12T04:10:00Z');
+  assert.equal(cancelled.health.lastStarted, undefined);
+});
+
 test('Campbell falls back to the dated city calendar and skips closed and cancelled sessions', async t => {
   const event = (id, title, time) => `<li class="calendar-list-event">
     <h3><a href="/m/calendar/event/detail/${id}">${title}</a></h3>
@@ -507,6 +538,37 @@ test('Palo Alto selects the first public special or regular event and checks rob
   assert.equal(january.startTime, null);
   assert.match(january.confirmation.sourceUrl, /Events-Directory\?/);
   assert.equal(totalDetails, 3);
+});
+
+test('Palo Alto empty directory rechecks permitted details, preserves excluded dates and reports incomplete coverage', async t => {
+  const today = '2026-12-11';
+  const slot = date => {
+    const url = 'https://www.paloalto.gov/Events-Directory/City-Clerk/' + date.slice(0, 4) + '/City-Council-Meeting';
+    return confirmMeeting({ date, url, bodyName: 'City Council Meeting', startTime: '16:30', closedSession: false },
+      { provider: 'palo-alto-city-calendar', sourceUrl: url });
+  };
+  const previous = { ...slot('2026-12-14'), following: slot('2027-01-11') };
+  const calls = [];
+  let title = 'City Council Meeting';
+  t.mock.method(globalThis, 'fetch', async url => {
+    calls.push(url);
+    if (url.endsWith('/robots.txt')) return new Response('User-agent: *\nDisallow: /Events-Directory/City-Clerk/2027/*\n');
+    if (url.includes('Events-Directory?')) return new Response('<p class="no-item-text">No results found. Please try searching again.</p>');
+    return new Response(`<h1>${title}</h1><li data-start-year="2026" data-start-month="12" data-start-day="14"
+      data-start-hour="17" data-start-mins="15"></li>`);
+  });
+  const read = async () => cityMeetingOutcome('Palo Alto', await fetchPaloAltoSchedule(today, previous), previous, today);
+  const { meeting, health } = await read();
+  assert.equal(meeting.startTime, '17:15');
+  assert.deepEqual(meeting.following, previous.following);
+  assert.deepEqual(health.retainedDates, ['2027-01-11']);
+  assert.equal(health.status, 'error');
+  assert.match(health.detail, /returned no results/);
+  title = 'Canceled City Council Meeting';
+  const cancelled = await read();
+  assert.deepEqual(cancelled.meeting, previous.following);
+  assert.equal(cancelled.health.cancellations[0].date, '2026-12-14');
+  assert.ok(!calls.includes(previous.following.url));
 });
 
 test('Saratoga reads the first public session from the dated English agenda', async t => {

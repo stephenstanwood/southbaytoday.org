@@ -23,6 +23,7 @@ import { join, dirname, resolve } from "path";
 import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "url";
 import { writeFileAtomic } from "./lib/io.mjs";
+import { ptClockString } from "./social/lib/pt-clock.mjs";
 import {
   confirmMeeting,
   escribeMeetingUrl,
@@ -56,7 +57,7 @@ import {
   fetchCupertinoSchedule,
   fetchLegistarCalendar,
   fetchMilpitasCouncilSchedule,
-  fetchPaloAltoMeeting,
+  fetchPaloAltoSchedule,
   fetchSaratogaCouncilSchedule,
   hasCupertinoPublicBlock,
   inCouncilWindow,
@@ -64,6 +65,7 @@ import {
   isRegularCouncilMeeting,
   nextAndFollowing,
   retainPublishedMeetings,
+  santaClaraDecemberSchedule,
 } from "./lib/upcoming-council-calendars.mjs";
 
 export { isSubstantiveItem } from "./lib/upcoming-council-agendas.mjs";
@@ -712,13 +714,15 @@ export function publishableMeetings(candidates, today) {
   ]));
 }
 
-export function cityMeetingOutcome(provider, { meeting, detail, cancellations = [] }, previous, today) {
+export function cityMeetingOutcome(provider, { meeting, detail, cancellations = [], partialCoverage }, previous, today, context) {
   if (!detail) return { meeting, health: { provider, status: meeting ? "ok" : "no-meeting" } };
-  const recovered = retainPublishedMeetings(previous, storedMeetings(meeting), cancellations, today);
+  const recovered = retainPublishedMeetings(previous, storedMeetings(meeting), cancellations, today, context);
   return { meeting: recovered.meeting, health: {
     provider,
-    status: recovered.meeting && !recovered.retainedDates.length ? "ok" : "error",
+    status: recovered.meeting && !partialCoverage && !recovered.retainedDates.length ? "ok" : "error",
     detail,
+    ...(partialCoverage && recovered.meeting ? { partialCoverage: true } : {}),
+    ...(recovered.lastStarted ? { lastStarted: recovered.lastStarted } : {}),
     ...(recovered.retainedDates.length ? { retainedDates: recovered.retainedDates } : {}),
     ...(cancellations.length ? { cancellations } : {}),
   } };
@@ -727,7 +731,9 @@ export function cityMeetingOutcome(provider, { meeting, detail, cancellations = 
 async function main() {
   console.log("Fetching upcoming council meetings...\n");
 
-  const today = ptDateISO();
+  const now = new Date();
+  const today = ptDateISO(now);
+  const generatedAt = now.toISOString();
   const previous = await readFile(OUT_PATH, "utf8").then(JSON.parse).catch(error => {
     if (error.code !== "ENOENT") throw error;
     return null;
@@ -743,7 +749,13 @@ async function main() {
     } catch (err) {
       schedule = { meeting: null, detail: err.message };
     }
-    const { meeting, health } = cityMeetingOutcome(provider, schedule, previous?.meetings?.[city], today);
+    const prior = previous?.meetings?.[city];
+    if (city === "santa-clara") {
+      schedule = santaClaraDecemberSchedule(schedule, prior, today, normalizeMeetingTime(ptClockString(now)));
+    }
+    const { meeting, health } = cityMeetingOutcome(provider, schedule, prior, today, {
+      generatedAt, lastStarted: previous?.sourceHealth?.[city]?.lastStarted,
+    });
     sourceHealth[city] = health;
     if (meeting) {
       candidates[city] = meeting;
@@ -765,9 +777,10 @@ async function main() {
 
   // PrimeGov disallows automated collection. Confirm the public slot on the
   // city's own website and use a separately acquired agenda only if supplied.
-  await runMeetingSource("palo-alto", "City of Palo Alto public calendar", async () => {
-    const meeting = await fetchPaloAltoMeeting(today);
-    if (!meeting) return null;
+  await runSource("palo-alto", "City of Palo Alto public calendar", async () => {
+    const previousMeeting = previous?.meetings?.["palo-alto"];
+    const schedule = await fetchPaloAltoSchedule(today, previousMeeting);
+    if (!schedule.meeting) return schedule;
     let agendaHtml;
     if (process.env.SBT_PALO_ALTO_AGENDA_FILE) {
       try {
@@ -776,7 +789,7 @@ async function main() {
         console.warn(`Palo Alto captured agenda unavailable: ${error.message}`);
       }
     }
-    return withPaloAltoPreviews(meeting, { agendaHtml, previousMeeting: previous?.meetings?.["palo-alto"] });
+    return { ...schedule, meeting: await withPaloAltoPreviews(schedule.meeting, { agendaHtml, previousMeeting }) };
   });
 
   for (const { city, baseUrl, calendarId, scheduleUrl } of CIVICENGAGE_CITIES) {
@@ -817,7 +830,7 @@ async function main() {
   if (rejected > 0) console.warn(`⚠️  publication gate rejected ${rejected} unconfirmed meeting(s)`);
 
   const output = {
-    generatedAt: new Date().toISOString(),
+    generatedAt,
     meetings,
     // Per-city fetch outcome. A city absent from `meetings` is ambiguous on its
     // own — summer recess and a dead scraper look identical. This records which
