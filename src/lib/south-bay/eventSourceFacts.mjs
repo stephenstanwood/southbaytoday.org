@@ -221,7 +221,37 @@ const ALVISO_STEM_SIGNUP = "In-person registration opens at the information desk
 const BALD_AND_BEAUTIFUL_TICKETS = "https://www.ticketmaster.com/the-bald-and-the-beautiful-live-san-jose-california-03-20-2027/event/1C0064F195F0B0D1";
 const HERMANOS_DE_LECHE_VENUE_PAGE = "https://improv.com/sanjose/event/hermanos+de+leche+%28en%2Bespa%C3%B1ol%29/15104613/";
 
+const SARATOGA_BOOK_CLUB_SCHEDULE = /The meetings for 2027 are scheduled for February 11,\s+April 8,\s+June 10,\s+Aug 12,\s+Oct 14 and\s+Dec 9\.\s*/i;
+
 const CORRECTIONS = [
+  // The campus feed's start agrees with Athletics. Only its invitation still
+  // gives the old tipoff. https://santaclarabroncos.com/sports/mens-basketball/schedule
+  {
+    date: "2027-01-07",
+    matches: event => event.time === "8:00 PM"
+      && event.url === "https://events.scu.edu/bronco-athletics/event/525204-santa-clara-university-mens-basketball-vs-san",
+    copyReplacements: [[/\bJanuary 7, at 7:00 PM(?= at the Leavey Center\b)/i, "January 7, at 8:00 PM"]],
+  },
+  // The library lists this January occurrence separately, but its English
+  // and Chinese schedules both start in February. Keep the calendar date
+  // and flag the discrepancy only while the source still carries that list.
+  // https://sccl.bibliocommons.com/v2/events/6b0cbac6bc2a23003351f6ac
+  {
+    date: "2027-01-14",
+    matches: event => event.id === "sccl-6b0cbac6bc2a23003351f6ac"
+      && SARATOGA_BOOK_CLUB_SCHEDULE.test(event.description || "")
+      && !/\bJan(?:uary)?\.?\s+14\b/i.test(event.description),
+    facts: {
+      attendanceStatus: "needs-confirmation",
+      blurb: "Check the date with Saratoga Library before joining this Mandarin book discussion.",
+    },
+    appendAttendanceNote: "The library calendar lists January 14, but the club's 2027 meeting schedule starts February 11.",
+    copyReplacements: [
+      [/The Chinese Book Club of Saratoga Library will meet on the second Thursday every other month for the rest of the year unless noted otherwise\.\s*/i, ""],
+      [SARATOGA_BOOK_CLUB_SCHEDULE, ""],
+      [/The February book selection will be announced at the Dec 10, 2026 book club meeting\.\s*/i, ""],
+    ],
+  },
   // The facilitators' December 14 listing confirms the room and free entry.
   {
     date: "2026-12-14",

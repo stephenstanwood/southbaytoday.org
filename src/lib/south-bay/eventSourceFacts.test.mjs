@@ -19,6 +19,50 @@ import { isEventPublishable, showtimeEvidenceMatchesUrl } from "./eventOccurrenc
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, registrationLabel, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("Santa Clara's January 7 game uses the verified tipoff in the campus description", () => {
+  const game = {
+    url: "https://events.scu.edu/bronco-athletics/event/525204-santa-clara-university-mens-basketball-vs-san",
+    date: "2027-01-07", time: "8:00 PM", endTime: "10:00 PM",
+    description: "The Broncos take on San Francisco on Thursday, January 7, at 7:00 PM at the Leavey Center!",
+  };
+  const fixed = applyVerifiedEventFacts(game);
+  assert.deepEqual(fixed, { ...game, description: game.description.replace("7:00 PM", "8:00 PM") });
+  assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+  for (const other of [
+    { ...game, url: game.url.replace("525204", "525205") },
+    { ...game, date: "2027-01-08" },
+    { ...game, time: "7:00 PM" },
+    { ...game, description: "Doors open at 7:00 PM at the Leavey Center." },
+  ]) assert.deepEqual(applyVerifiedEventFacts(other), other);
+});
+
+test("Saratoga's January 14 book club needs confirmation only while the series omits January", async () => {
+  const club = {
+    id: "sccl-6b0cbac6bc2a23003351f6ac", title: "Chinese Book Club", venue: "Saratoga Library",
+    date: "2027-01-14", time: "10:15 AM", endTime: "11:45 AM",
+    description: "The Chinese Book Club of Saratoga Library will meet on the second Thursday every other month for the rest of the year unless noted otherwise. The meetings for 2027 are scheduled for February 11, April 8, June 10, Aug 12, Oct 14 and Dec 9. The discussion is primarily in Mandarin. The February book selection will be announced at the Dec 10, 2026 book club meeting. Accessibility information follows.",
+  };
+  for (const row of [club, { ...club, blurb: "Join a discussion every other month.", attendanceNote: "Room changed." }]) {
+    const fixed = applyVerifiedEventFacts(row);
+    assert.equal(requiresAttendanceConfirmation(fixed), true);
+    assert.match(fixed.attendanceNote, /January 14.*February 11/);
+    if (row.attendanceNote) assert.ok(fixed.attendanceNote.includes(row.attendanceNote));
+    assert.match(fixed.blurb, /Check the date.*Mandarin/);
+    assert.equal(fixed.description, "The discussion is primarily in Mandarin. Accessibility information follows.");
+    for (const field of ["id", "date", "time", "endTime"]) assert.equal(fixed[field], row[field]);
+    assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+    const refreshed = { ...row };
+    await resolveEventBlurbs([refreshed], { enabled: false });
+    assert.deepEqual(polishReviewedEventCopy(refreshed), fixed);
+  }
+  for (const other of [
+    { ...club, id: "sccl-other" },
+    { ...club, date: "2027-02-11" },
+    { ...club, description: club.description.replace("February 11", "January 14, February 11") },
+    { ...club, description: "The library confirms the meeting on January 14." },
+  ]) assert.deepEqual(applyVerifiedEventFacts(other), other);
+});
+
 test("the December 31 noon celebration explains the library's conflicting signup instructions", () => {
   const event = {
     date: "2026-12-31",
