@@ -352,6 +352,8 @@ const EDITS = {
   },
   "San Jose Public Library": {
     title: [
+      [/^Game on at the Library$/g, "Game On at the Library"],
+      [/^Grab and Go STEM Kit: Hovercraft$/g, "Grab-and-Go STEM Kit: Hovercraft"],
       [/^Adaptive Activities - Let's Play Bingo$/g, "Adaptive Activities: Let's Play Bingo"],
       [/^STEAM Sunday: 3D Printed Model Building$/g, "STEAM Sunday: 3D-Printed Model Building"],
       [/^One-on-One Computer Help with our Tech Mentor$/g, "One-on-One Computer Help with Our Tech Mentor"],
@@ -3089,6 +3091,10 @@ const EDITS = {
         "Un docente con experiencia en la enseñanza de inglés imparte clases gratuitas de nivel intermedio bajo en la Biblioteca Rose Garden.",
       ],
       ["Enjoy classic anime from the past, new series from today, and make new friends!", "Watch classic anime and newer series while making new friends!"],
+      [
+        "Watch classic anime and newer series while making new friends! Participants are welcome to drop in anytime during our program. We hope to see you there! Free. No registration required.",
+        "Drop in anytime during the program to watch classic and newer anime series and meet other fans. It's free, and no registration is required.",
+      ],
       ["a new STEAM adventure, from robots to engineering to science to making.", "a new hands-on STEAM activity in robotics, engineering, or science."],
       ["Thanksgiving themed button making activity", "Thanksgiving-themed button-making activity"],
       ["ALL materials will be provided.", "All materials will be provided."],
@@ -4275,6 +4281,17 @@ const EDITS = {
           "your goals and help you stay focused.",
       ],
       [/Recommended ages (\d+)\+ Free\.(?= No registration required\.)/g, "Recommended for ages $1 and up. Free."],
+      [
+        "Topics range widely according to the interests of those who attend. All skill levels are welcome; however, this program is best suited for those with a basic ability to converse in English.",
+        "Topics vary with participants' interests. All skill levels are welcome, but the group is best suited to people who can hold a basic conversation in English.",
+      ],
+      [
+        "Join us for an intensive hour where we discuss and analyze short works of literature, including short stories, poetry, and essays. " +
+          "Because participants are expected to write in response to our selected readings, you will need to contact the librarian before each scheduled discussion for all materials. " +
+          "Beverages and refreshments will be served at each meeting.",
+        "Spend an hour discussing and analyzing short stories, poetry, and essays. Contact the librarian before each discussion to get the materials. " +
+          "Participants are expected to write a response to the readings. Drinks and other refreshments will be served at each meeting.",
+      ],
     ],
     blurb: [
       [
@@ -5058,7 +5075,15 @@ const EDITS = {
     ],
   },
   "Heritage Theatre": {
+    title: [
+      [/^Whose Live Anyway\? presented by Martin Media$/g, "Whose Live Anyway? Presented by Martin Media"],
+    ],
     description: [
+      [/^Second Show Added! (?=The current cast members of the Emmy-nominated TV show Whose Line Is It Anyway\?)/g, "A second show has been added. "],
+      [
+        "The current cast members of the Emmy-nominated TV show Whose Line Is It Anyway? are proud to present their new improv tour: Whose Live Anyway?",
+        'The new improv tour "Whose Live Anyway?" features the current cast of the Emmy-nominated TV show "Whose Line Is It Anyway?"',
+      ],
       ["'Trying To Get The Feeling Again'.", "'Trying To Get The Feeling Again.'"],
       [/^Featuring Assistant Principal Cello of the Seattle Symphony Nathan Chan$/g, "Featuring Nathan Chan, Assistant Principal Cello of the Seattle Symphony."],
       ["in De Ridder, Louisiana and raised in", "in De Ridder, Louisiana, and raised in"],
@@ -5099,6 +5124,14 @@ const EDITS = {
   },
   "Gamble Garden": {
     description: [
+      [
+        "Learn this exciting Japanese technique (Itajime) of folding and dyeing paper inspired by the cheerful springtime colors of the garden.",
+        "Draw inspiration from the garden's spring colors as you learn Itajime, a Japanese technique for folding and dyeing paper.",
+      ],
+      [
+        /Step back in time to explore the life of Elizabeth Gamble and her (historic house and gardens|gardens)\./g,
+        "Explore Elizabeth Gamble's $1 as you learn about her life.",
+      ],
       ["One of Gamble Garden's most beloved traditions, our Holiday Luncheons are", "Among Gamble Garden's most beloved traditions, our Holiday Luncheons are"],
       ["Among Gamble Garden's most beloved traditions, our Holiday Luncheons are the perfect setting to celebrate the holidays.", "Holiday luncheons are a favorite tradition at Gamble Garden."],
       ["Ring in the Holiday Season with a Wreath-Making Workshop at Gamble Garden!", "Ring in the holiday season with a wreath-making workshop at Gamble Garden."],
@@ -5107,6 +5140,26 @@ const EDITS = {
       ["Walk the historic house and gardens with a guide sharing the life of Elizabeth Gamble.", "Tour the historic house and gardens and learn about Elizabeth Gamble's life from your guide."],
       ["Taste a Wednesday midday holiday luncheon among Gamble Garden's grounds in Palo Alto.", "Enjoy a Wednesday midday holiday luncheon on Gamble Garden's grounds in Palo Alto."],
       ["a Saturday midday holiday luncheon among the garden grounds.", "a Saturday midday holiday luncheon on the garden grounds."],
+      [
+        "Join fellow guests at Gamble Garden in Palo Alto for a Saturday midday holiday luncheon on the garden grounds.",
+        "On Saturday, join fellow guests for a midday holiday lunch on the grounds of Gamble Garden in Palo Alto.",
+      ],
+      [
+        "Learn to identify common garden weeds and how to manage them before they take over.",
+        "Learn how to identify common garden weeds and manage them before they take over.",
+      ],
+      [
+        /Walk through Gamble Garden in Palo Alto and hear how Elizabeth Gamble lived in her historic house, starting at (\d{1,2}:\d{2} [AP]M)\./g,
+        "The tour of Gamble Garden in Palo Alto starts at $1. Learn about Elizabeth Gamble's life in her historic home.",
+      ],
+      [
+        "Make your own wearable flower piece in a hands-on floral design class.",
+        "In this hands-on floral design class, make an arrangement you can wear.",
+      ],
+      [
+        "Tour Gamble Garden on Sunday morning and learn about the life of Elizabeth Gamble and her gardens.",
+        "Learn about Elizabeth Gamble's life on a Sunday morning tour of her gardens.",
+      ],
       [
         /^Shop holiday gifts from 30-plus vendors spread through the Gamble House and garden, strung with twinkling lights\.$/g,
         "Shop for holiday gifts from 30-plus vendors in the Gamble House and garden, under a canopy of twinkling lights.",
@@ -5121,6 +5174,10 @@ const EDITS = {
     ],
     blurb: [
       ["her at Books Inc Palo Alto.", "her at Books Inc. Palo Alto."],
+      [
+        "Hear author Gregg Hurwitz speak about Last Man Standing at Books Inc. in Palo Alto, in the evening.",
+        "Join author Gregg Hurwitz for an evening talk about Last Man Standing at Books Inc. in Palo Alto.",
+      ],
       [
         "Meet author Barbara Bond MD at Books Inc. Mountain View for an evening event featuring her book The Wrong One Died.",
         "Meet Barbara Bond, MD, at Books Inc. Mountain View for an evening featuring her book The Wrong One Died.",
@@ -5170,6 +5227,7 @@ const EDITS = {
   },
   "Santa Clara County Library": {
     title: [
+      [/^Mixed Media Earrings Craft$/g, "Mixed-Media Earrings Craft"],
       SCCLD_WHY_WE_SLEEP_TITLE_EDIT,
       [/^Baby Storytime \((\d+)[-–](\d+) [Mm]onths\) \+ Stay and Play$/g, "Baby Storytime ($1–$2 Months) + Stay and Play"],
       [/^Toddler Storytime: Stories and Songs for (\d+)[-–](\d+)-Month-Olds$/g, "Toddler Storytime: Stories and Songs (Ages $1–$2 Months)"],
@@ -5832,6 +5890,18 @@ const EDITS = {
       ["Komi Can't Communicate Available as a: Book and e Book (Libby)", "Komi Can't Communicate. Available as a book and e-book (Libby)."],
       ["bring your own items to mend, project to work on, or practice basic stitches with our fabric scraps!", "bring your own items to mend or a project to work on, or practice basic stitches with our fabric scraps!"],
       [
+        "Bring it to the Mend with Friends mending club and let's fix it together! If you are curious about sewing, we can also introduce beginners to some basic hand-sewing stitches.",
+        "Bring it to Mend with Friends and we'll help you fix it. Beginners can learn basic hand stitches.",
+      ],
+      [
+        "; bring your own items to mend or a project to work on, or practice basic stitches with our fabric scraps!",
+        ". Bring an item to mend or a sewing project of your own. You can also practice on our fabric scraps.",
+      ],
+      [
+        "Limited mending supplies for hand sewing and casual instruction are available, but bringing your own favorite tools, extra buttons, fabric scraps, or experience to share is always appreciated.",
+        "We offer informal instruction and have limited hand-sewing supplies. You're welcome to bring your favorite tools, extra buttons, or fabric scraps and share what you know.",
+      ],
+      [
         "Children are welcome to accompany their caregiver and learn alongside them.",
         "Children are welcome to attend and learn with their caregivers.",
       ],
@@ -6381,6 +6451,18 @@ const EDITS = {
       ],
       ["Bring a torn stuffed animal, missing button, or worn patch and mend it together with fellow sewers.", "Bring a damaged stuffed animal or clothing that needs a button or patch, and mend it with others."],
       [
+        "Bring a damaged stuffed animal or clothing that needs a button or patch, and mend it with others.",
+        "Bring a damaged stuffed animal or an item of clothing to mend together. You can replace buttons or patch holes.",
+      ],
+      [
+        "Watch Home Alone, the holiday comedy about eight-year-old Kevin McCallister left behind when his family flies to Paris.",
+        "Watch Home Alone, the holiday comedy about eight-year-old Kevin McCallister, who gets left behind when his family flies to Paris.",
+      ],
+      [
+        "See wildlife photographer Joan Sparks present her images of owls, hawks, falcons, vultures, and eagles in a talk on raptors.",
+        "In her talk on raptors, wildlife photographer Joan Sparks shares photos of owls, hawks, falcons, vultures, and eagles.",
+      ],
+      [
         "Read aloud to a patient, furry listener and build reading confidence, in a program for kids who have finished grades K-5.",
         "Kids who have finished grades K-5 can build reading confidence by reading aloud to a patient, furry listener.",
       ],
@@ -6454,6 +6536,7 @@ const EDITS = {
   },
   "Palo Alto City Library": {
     title: [
+      [/^Button Making Pop-up for Teens!$/g, "Button-Making Pop-Up for Teens!"],
       [/^TLAB presents: (STEM Sense Workshop \[Ages \d+[-–]\d+\]|The Brave Fuzzy Author Talk)$/g, "TLAB Presents: $1"],
       [/^(TLAB Presents: STEM Sense Workshop) \[Ages (\d+)-(\d+)\]$/g, "$1 [Ages $2–$3]"],
       [/^Performance: Nathan's Fearless Five returns!$/g, "Performance: Nathan's Fearless Five Returns!"],
@@ -6470,6 +6553,10 @@ const EDITS = {
     ],
     attendanceNote: [
       PALO_ALTO_DROP_IN_TECH_PREP,
+      [
+        "Space is limited! Check the Vintage Media Lab page to see if appointments are still available for the month.",
+        "Appointments are limited. Check the Vintage Media Lab page for availability in the month you want to visit.",
+      ],
       [
         "description says signup is optional and sends an email reminder",
         "description says signup is optional and that registrants receive an email reminder",
@@ -6822,6 +6909,10 @@ const EDITS = {
         "Registration is optional. Sign up to get a reminder email the day before.",
       ],
       [
+        "(You don't have to register but doing so means you'll receive a reminder email the day before.)",
+        "Registration is optional. Sign up to get a reminder email the day before.",
+      ],
+      [
         "Thursdays from 10:30-11 AM. Storytime may be held",
         "Thursdays from 10:30 to 11 AM. Storytime may be held",
       ],
@@ -7104,6 +7195,10 @@ const EDITS = {
       [/^Ages (\d+)\+; select the afternoon teen\/adult workshop when registering\.$/g, "Ages $1+. When registering, choose the afternoon workshop for teens and adults."],
     ],
     blurb: [
+      [
+        "Help document plants and animals across Coyote Valley at this community BioBlitz at Laguna Seca Open Space Preserve.",
+        "Join the community BioBlitz at Laguna Seca Open Space Preserve to help document Coyote Valley's plants and animals.",
+      ],
       [
         "Discuss Stephanie Krzywonos's Antarctica memoir 'The Blue Hours' with the Los Gatos Library Nature Book Club, with library copies available.",
         "The Los Gatos Library Nature Book Club will discuss 'The Blue Hours,' Stephanie Krzywonos's memoir of Antarctica. The library has copies.",
@@ -8586,6 +8681,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Join an open gaming night on the Stanford campus on Tuesday evening.",
+        "Join other players for open gaming at Stanford on Tuesday evening.",
+      ],
+      [
         "Join online for a talk from the Alliance for Civics in the Academy on Greek and Roman classics and their place in civic life.",
         "In this online talk, the Alliance for Civics in the Academy explores the role of Greek and Roman classics in civic life.",
       ],
@@ -9181,6 +9280,12 @@ export function polishReviewedEventCopy(event) {
   // This series' invitation to register can remain in the source after the session fills.
   if (next.source === "Santa Clara County Library" && next.title === "Tween Dungeons and Dragons"
       && next.registration === "full") {
+    if (typeof next.attendanceNote === "string") {
+      next.attendanceNote = next.attendanceNote.replace(
+        /^We're sorry, this event is full\. Contact Librarian Charlie Roos to be added to a waitlist for future sessions: ([\w.+-]+@[\w.-]+\.\w+)\.(?=\s|$)/,
+        "This event is full. To join a waitlist for future sessions, email librarian Charlie Roos at $1.",
+      );
+    }
     if (typeof next.description === "string") {
       next.description = next.description.replace(
         /^Please see contact information to receive information on registration and future Tween Dungeons and Dragons sessions\./,

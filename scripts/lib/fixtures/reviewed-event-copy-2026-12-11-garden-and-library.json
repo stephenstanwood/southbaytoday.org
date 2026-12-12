@@ -1,0 +1,738 @@
+{
+  "baseRevision": "f9ab1217bd55937f5277e167dafebf4a71a7bab7",
+  "priorPhraseEdits": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Watch classic anime and newer series while making new friends! Participants are welcome to drop in anytime during our program. We hope to see you there! Free. No registration required.",
+      "after": "Drop in anytime during the program to watch classic and newer anime series and meet other fans. It's free, and no registration is required."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "before": "Bring it to the Mend with Friends mending club and let's fix it together! If you are curious about sewing, we can also introduce beginners to some basic hand-sewing stitches. No registration is required; bring your own items to mend or a project to work on, or practice basic stitches with our fabric scraps! Limited mending supplies for hand sewing and casual instruction are available, but bringing your own favorite tools, extra buttons, fabric scraps, or experience to share is always appreciated.",
+      "after": "Bring it to Mend with Friends and we'll help you fix it. Beginners can learn basic hand stitches. No registration is required. Bring an item to mend or a sewing project of your own. You can also practice on our fabric scraps. We offer informal instruction and have limited hand-sewing supplies. You're welcome to bring your favorite tools, extra buttons, or fabric scraps and share what you know."
+    }
+  ],
+  "cases": [
+    {
+      "source": "Heritage Theatre",
+      "field": "title",
+      "events": [
+        {
+          "id": "heritage-62afc145b16139da",
+          "title": "Whose Live Anyway? presented by Martin Media",
+          "venue": "Heritage Theatre",
+          "url": "https://www.heritagetheatre.org/events/whose-live-anyway-presented-by-martin-media-2",
+          "date": "2027-02-11",
+          "time": "7:30 PM",
+          "endTime": "9:30 PM"
+        },
+        {
+          "id": "heritage-395b04c1077ac094",
+          "title": "Whose Live Anyway? presented by Martin Media",
+          "venue": "Heritage Theatre",
+          "url": "https://www.heritagetheatre.org/events/whose-live-anyway-presented-by-martin-media",
+          "date": "2027-02-06",
+          "time": "7:30 PM",
+          "endTime": "9:30 PM"
+        }
+      ],
+      "refreshed": "Whose Live Anyway? presented by Martin Media",
+      "reviewed": "Whose Live Anyway? Presented by Martin Media"
+    },
+    {
+      "source": "Heritage Theatre",
+      "field": "description",
+      "events": [
+        {
+          "id": "heritage-62afc145b16139da",
+          "title": "Whose Live Anyway? presented by Martin Media",
+          "venue": "Heritage Theatre",
+          "url": "https://www.heritagetheatre.org/events/whose-live-anyway-presented-by-martin-media-2",
+          "date": "2027-02-11",
+          "time": "7:30 PM",
+          "endTime": "9:30 PM"
+        }
+      ],
+      "refreshed": "Second Show Added! The current cast members of the Emmy-nominated TV show Whose Line Is It Anyway? are proud to present their new improv tour: Whose Live Anyway?",
+      "reviewed": "A second show has been added. The new improv tour \"Whose Live Anyway?\" features the current cast of the Emmy-nominated TV show \"Whose Line Is It Anyway?\""
+    },
+    {
+      "source": "Heritage Theatre",
+      "field": "description",
+      "events": [
+        {
+          "id": "heritage-395b04c1077ac094",
+          "title": "Whose Live Anyway? presented by Martin Media",
+          "venue": "Heritage Theatre",
+          "url": "https://www.heritagetheatre.org/events/whose-live-anyway-presented-by-martin-media",
+          "date": "2027-02-06",
+          "time": "7:30 PM",
+          "endTime": "9:30 PM"
+        }
+      ],
+      "refreshed": "The current cast members of the Emmy-nominated TV show Whose Line Is It Anyway? are proud to present their new improv tour: Whose Live Anyway?",
+      "reviewed": "The new improv tour \"Whose Live Anyway?\" features the current cast of the Emmy-nominated TV show \"Whose Line Is It Anyway?\""
+    },
+    {
+      "source": "Gamble Garden",
+      "field": "description",
+      "events": [
+        {
+          "id": "gamblegarden-15a271217a0636e4",
+          "title": "Itajime Workshop",
+          "venue": "Gamble Garden",
+          "url": "https://www.gamblegarden.org/event/itajime/",
+          "date": "2027-02-24",
+          "time": "10:30 AM",
+          "endTime": "12:00 PM"
+        }
+      ],
+      "refreshed": "Learn this exciting Japanese technique (Itajime) of folding and dyeing paper inspired by the cheerful springtime colors of the garden.",
+      "reviewed": "Draw inspiration from the garden's spring colors as you learn Itajime, a Japanese technique for folding and dyeing paper."
+    },
+    {
+      "source": "Gamble Garden",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "gamblegarden-9cfbf216f7b04ece",
+          "title": "Holiday Luncheon (Saturday)",
+          "venue": "Gamble Garden",
+          "url": "https://www.gamblegarden.org/event/holiday-luncheon-saturday/",
+          "date": "2026-12-12",
+          "time": "12:00 PM",
+          "endTime": "2:00 PM",
+          "registration": "closed"
+        }
+      ],
+      "refreshed": "Join fellow guests at Gamble Garden in Palo Alto for a Saturday midday holiday luncheon on the garden grounds.",
+      "reviewed": "On Saturday, join fellow guests for a midday holiday lunch on the grounds of Gamble Garden in Palo Alto."
+    },
+    {
+      "source": "Gamble Garden",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "gamblegarden-89435f05e98dff56",
+          "title": "Weeds 101",
+          "venue": "Gamble Garden",
+          "url": "https://www.gamblegarden.org/event/weeds101/",
+          "date": "2027-02-06",
+          "time": "10:00 AM",
+          "endTime": "11:30 AM"
+        }
+      ],
+      "refreshed": "Learn to identify common garden weeds and how to manage them before they take over.",
+      "reviewed": "Learn how to identify common garden weeds and manage them before they take over."
+    },
+    {
+      "source": "Gamble Garden",
+      "field": "description",
+      "events": [
+        {
+          "id": "gamblegarden-c25ddc08682ef562",
+          "title": "Guided Tour",
+          "venue": "Gamble Garden, Main House Front Steps",
+          "url": "https://www.gamblegarden.org/event/decembertour/",
+          "date": "2026-12-15",
+          "time": "1:30 PM",
+          "endTime": "3:00 PM",
+          "registration": "required"
+        },
+        {
+          "id": "gamblegarden-77bed1daee3f26c7",
+          "title": "January Tour of Gamble House and Garden",
+          "venue": "Gamble Garden",
+          "url": "https://www.gamblegarden.org/event/januarytour-2/",
+          "date": "2027-01-19",
+          "time": "1:30 PM",
+          "endTime": "3:00 PM"
+        },
+        {
+          "id": "gamblegarden-3f5658479b4eb1be",
+          "title": "February Tour of Gamble House and Garden",
+          "venue": "Gamble Garden",
+          "url": "https://www.gamblegarden.org/event/februarytour-2/",
+          "date": "2027-02-16",
+          "time": "1:30 PM",
+          "endTime": "3:00 PM"
+        }
+      ],
+      "refreshed": "Step back in time to explore the life of Elizabeth Gamble and her historic house and gardens.",
+      "reviewed": "Explore Elizabeth Gamble's historic house and gardens as you learn about her life."
+    },
+    {
+      "source": "Gamble Garden",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "gamblegarden-3f5658479b4eb1be",
+          "title": "February Tour of Gamble House and Garden",
+          "venue": "Gamble Garden",
+          "url": "https://www.gamblegarden.org/event/februarytour-2/",
+          "date": "2027-02-16",
+          "time": "1:30 PM",
+          "endTime": "3:00 PM"
+        }
+      ],
+      "refreshed": "Walk through Gamble Garden in Palo Alto and hear how Elizabeth Gamble lived in her historic house, starting at 1:30 PM.",
+      "reviewed": "The tour of Gamble Garden in Palo Alto starts at 1:30 PM. Learn about Elizabeth Gamble's life in her historic home."
+    },
+    {
+      "source": "Gamble Garden",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "gamblegarden-e26707659417f14e",
+          "title": "Wearable Flowers Workshop",
+          "venue": "Gamble Garden",
+          "url": "https://www.gamblegarden.org/event/wearable-flowers-workshop/",
+          "date": "2027-03-06",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        }
+      ],
+      "refreshed": "Make your own wearable flower piece in a hands-on floral design class.",
+      "reviewed": "In this hands-on floral design class, make an arrangement you can wear."
+    },
+    {
+      "source": "Gamble Garden",
+      "field": "description",
+      "events": [
+        {
+          "id": "gamblegarden-bd23af0245309aa9",
+          "title": "Tour of Gamble Garden",
+          "venue": "Gamble Garden",
+          "url": "https://www.gamblegarden.org/event/tour-of-gamble-garden/",
+          "date": "2026-12-20",
+          "time": "11:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "gamblegarden-34f8e07e57c77a4c",
+          "title": "Tour of Gamble Garden",
+          "venue": "Gamble Garden",
+          "url": "https://www.gamblegarden.org/event/tour-of-gamble-garden-2/",
+          "date": "2027-01-03",
+          "time": "11:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "gamblegarden-928d496e08921c34",
+          "title": "Tour of Gamble Garden",
+          "venue": "Gamble Garden",
+          "url": "https://www.gamblegarden.org/event/free-tour/",
+          "date": "2027-01-17",
+          "time": "11:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "gamblegarden-3cf50981162e6efe",
+          "title": "Tour of Gamble Garden",
+          "venue": "Gamble Garden",
+          "url": "https://www.gamblegarden.org/event/free-tour-2/",
+          "date": "2027-02-07",
+          "time": "11:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "gamblegarden-63df099cf417e0e5",
+          "title": "Tour of Gamble Garden",
+          "venue": "Gamble Garden",
+          "url": "https://www.gamblegarden.org/event/free-tour-3/",
+          "date": "2027-02-21",
+          "time": "11:00 AM",
+          "endTime": "12:00 PM"
+        }
+      ],
+      "refreshed": "Step back in time to explore the life of Elizabeth Gamble and her gardens.",
+      "reviewed": "Explore Elizabeth Gamble's gardens as you learn about her life."
+    },
+    {
+      "source": "Gamble Garden",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "gamblegarden-bd23af0245309aa9",
+          "title": "Tour of Gamble Garden",
+          "venue": "Gamble Garden",
+          "url": "https://www.gamblegarden.org/event/tour-of-gamble-garden/",
+          "date": "2026-12-20",
+          "time": "11:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "gamblegarden-34f8e07e57c77a4c",
+          "title": "Tour of Gamble Garden",
+          "venue": "Gamble Garden",
+          "url": "https://www.gamblegarden.org/event/tour-of-gamble-garden-2/",
+          "date": "2027-01-03",
+          "time": "11:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "gamblegarden-928d496e08921c34",
+          "title": "Tour of Gamble Garden",
+          "venue": "Gamble Garden",
+          "url": "https://www.gamblegarden.org/event/free-tour/",
+          "date": "2027-01-17",
+          "time": "11:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "gamblegarden-3cf50981162e6efe",
+          "title": "Tour of Gamble Garden",
+          "venue": "Gamble Garden",
+          "url": "https://www.gamblegarden.org/event/free-tour-2/",
+          "date": "2027-02-07",
+          "time": "11:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "gamblegarden-63df099cf417e0e5",
+          "title": "Tour of Gamble Garden",
+          "venue": "Gamble Garden",
+          "url": "https://www.gamblegarden.org/event/free-tour-3/",
+          "date": "2027-02-21",
+          "time": "11:00 AM",
+          "endTime": "12:00 PM"
+        }
+      ],
+      "refreshed": "Tour Gamble Garden on Sunday morning and learn about the life of Elizabeth Gamble and her gardens.",
+      "reviewed": "Learn about Elizabeth Gamble's life on a Sunday morning tour of her gardens."
+    },
+    {
+      "source": "Books Inc",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "3a1b806fcab9",
+          "title": "Gregg Hurwitz: Last Man Standing",
+          "venue": "Books Inc. Palo Alto",
+          "url": "https://www.booksinc.com/pages/events",
+          "date": "2027-02-18",
+          "time": "7:00 PM",
+          "endTime": null
+        }
+      ],
+      "refreshed": "Hear author Gregg Hurwitz speak about Last Man Standing at Books Inc. in Palo Alto, in the evening.",
+      "reviewed": "Join author Gregg Hurwitz for an evening talk about Last Man Standing at Books Inc. in Palo Alto."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sccl-6934d94204caba2f00d3a3dd",
+          "title": "Mend with Friends",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/6934d94204caba2f00d3a3dd",
+          "date": "2026-12-12",
+          "time": "11:00 AM",
+          "endTime": "12:30 PM"
+        },
+        {
+          "id": "sccl-6934d94204caba2f00d3a3de",
+          "title": "Mend with Friends",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/6934d94204caba2f00d3a3de",
+          "date": "2027-01-09",
+          "time": "11:00 AM",
+          "endTime": "12:30 PM"
+        }
+      ],
+      "refreshed": "Do you have a stuffed animal with the stuffing leaking out, a shirt with a missing button, a hole you want to patch, or a stain you want to cover up? Bring it to the Mend with Friends mending club and let's fix it together! If you are curious about sewing, we can also introduce beginners to some basic hand-sewing stitches. No registration is required; bring your own items to mend or a project to work on, or practice basic stitches with our fabric scraps! Limited mending supplies for hand sewing and casual instruction are available, but bringing your own favorite tools, extra buttons, fabric scraps, or experience to share is always appreciated. Children are welcome to attend and learn with their caregivers. We meet every month on the second Saturday! For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "Do you have a stuffed animal with the stuffing leaking out, a shirt with a missing button, a hole you want to patch, or a stain you want to cover up? Bring it to Mend with Friends and we'll help you fix it. Beginners can learn basic hand stitches. No registration is required. Bring an item to mend or a sewing project of your own. You can also practice on our fabric scraps. We offer informal instruction and have limited hand-sewing supplies. You're welcome to bring your favorite tools, extra buttons, or fabric scraps and share what you know. Children are welcome to attend and learn with their caregivers. We meet every month on the second Saturday! For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sccl-6934d94204caba2f00d3a3dd",
+          "title": "Mend with Friends",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/6934d94204caba2f00d3a3dd",
+          "date": "2026-12-12",
+          "time": "11:00 AM",
+          "endTime": "12:30 PM"
+        },
+        {
+          "id": "sccl-6934d94204caba2f00d3a3de",
+          "title": "Mend with Friends",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/6934d94204caba2f00d3a3de",
+          "date": "2027-01-09",
+          "time": "11:00 AM",
+          "endTime": "12:30 PM"
+        }
+      ],
+      "refreshed": "Bring a damaged stuffed animal or clothing that needs a button or patch, and mend it with others.",
+      "reviewed": "Bring a damaged stuffed animal or an item of clothing to mend together. You can replace buttons or patch holes."
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "attendanceNote",
+      "events": [
+        {
+          "id": "paloalto-6af377f415292a005cfb87b9",
+          "title": "Vintage Media Lab",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6af377f415292a005cfb87b9",
+          "date": "2026-12-14",
+          "time": "6:30 PM",
+          "endTime": "8:30 PM",
+          "registration": "full"
+        },
+        {
+          "id": "paloalto-6ae8f9cf0b801373af91e1c2",
+          "title": "Vintage Media Lab",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6ae8f9cf0b801373af91e1c2",
+          "date": "2026-12-16",
+          "time": "1:00 PM",
+          "endTime": "3:00 PM",
+          "registration": "full"
+        },
+        {
+          "id": "paloalto-6ae912f3ede3fd91a82de378",
+          "title": "Vintage Media Lab",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6ae912f3ede3fd91a82de378",
+          "date": "2026-12-16",
+          "time": "6:30 PM",
+          "endTime": "8:30 PM",
+          "registration": "full"
+        },
+        {
+          "id": "paloalto-6b04a22b6d7b4d002c685ff3",
+          "title": "Vintage Media Lab",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6b04a22b6d7b4d002c685ff3",
+          "date": "2026-12-16",
+          "time": "3:00 PM",
+          "endTime": "5:00 PM",
+          "registration": "appointment-only"
+        },
+        {
+          "id": "paloalto-6a270e7b703c3363002d255d",
+          "title": "Vintage Media Lab",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6a270e7b703c3363002d255d",
+          "date": "2026-12-17",
+          "time": "12:00 PM",
+          "endTime": "2:00 PM",
+          "registration": "appointment-only"
+        },
+        {
+          "id": "paloalto-6a270e7b703c3363002d255e",
+          "title": "Vintage Media Lab",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6a270e7b703c3363002d255e",
+          "date": "2026-12-17",
+          "time": "2:00 PM",
+          "endTime": "4:00 PM",
+          "registration": "appointment-only"
+        },
+        {
+          "id": "paloalto-6af377f415292a005cfb87bc",
+          "title": "Vintage Media Lab",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6af377f415292a005cfb87bc",
+          "date": "2026-12-21",
+          "time": "6:30 PM",
+          "endTime": "8:30 PM",
+          "registration": "appointment-only"
+        },
+        {
+          "id": "paloalto-6a270e7b703c3363002d255f",
+          "title": "Vintage Media Lab",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6a270e7b703c3363002d255f",
+          "date": "2026-12-22",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM",
+          "registration": "appointment-only"
+        },
+        {
+          "id": "paloalto-6a270e7b703c3363002d2560",
+          "title": "Vintage Media Lab",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6a270e7b703c3363002d2560",
+          "date": "2026-12-29",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM",
+          "registration": "appointment-only"
+        },
+        {
+          "id": "paloalto-6b1736a112cb5700450ced19",
+          "title": "Vintage Media Lab",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6b1736a112cb5700450ced19",
+          "date": "2027-01-06",
+          "time": "1:00 PM",
+          "endTime": "3:00 PM",
+          "registration": "appointment-only"
+        },
+        {
+          "id": "paloalto-6b1736a112cb5700450ced1a",
+          "title": "Vintage Media Lab",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6b1736a112cb5700450ced1a",
+          "date": "2027-01-13",
+          "time": "1:00 PM",
+          "endTime": "3:00 PM",
+          "registration": "appointment-only"
+        },
+        {
+          "id": "paloalto-6b1736a112cb5700450ced1b",
+          "title": "Vintage Media Lab",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6b1736a112cb5700450ced1b",
+          "date": "2027-01-20",
+          "time": "1:00 PM",
+          "endTime": "3:00 PM",
+          "registration": "appointment-only"
+        },
+        {
+          "id": "paloalto-6b1736a112cb5700450ced1c",
+          "title": "Vintage Media Lab",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6b1736a112cb5700450ced1c",
+          "date": "2027-01-27",
+          "time": "1:00 PM",
+          "endTime": "3:00 PM",
+          "registration": "appointment-only"
+        }
+      ],
+      "refreshed": "Space is limited! Check the Vintage Media Lab page to see if appointments are still available for the month.",
+      "reviewed": "Appointments are limited. Check the Vintage Media Lab page for availability in the month you want to visit."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sccl-6b0644fe3e2a5f0050f1a4f0",
+          "title": "Cinema Sunday: Home Alone",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/events/6b0644fe3e2a5f0050f1a4f0",
+          "date": "2026-12-27",
+          "time": "2:00 PM",
+          "endTime": "4:00 PM"
+        }
+      ],
+      "refreshed": "Watch Home Alone, the holiday comedy about eight-year-old Kevin McCallister left behind when his family flies to Paris.",
+      "reviewed": "Watch Home Alone, the holiday comedy about eight-year-old Kevin McCallister, who gets left behind when his family flies to Paris."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-69fa1fd0e13d3b4603b35c7f",
+          "title": "English Language Learner (ELL) Conversation Club",
+          "venue": "West Valley Library",
+          "url": "https://sjpl.bibliocommons.com/events/69fa1fd0e13d3b4603b35c7f",
+          "date": "2026-12-16",
+          "time": "1:00 PM",
+          "endTime": "2:00 PM"
+        }
+      ],
+      "refreshed": "Adult learners can practice speaking English and build confidence in a welcoming, respectful group. A volunteer facilitator guides the conversations. Topics range widely according to the interests of those who attend. All skill levels are welcome; however, this program is best suited for those with a basic ability to converse in English. The conversation club meets every Wednesday from 1 to 2 p.m. Free. No registration is required.",
+      "reviewed": "Adult learners can practice speaking English and build confidence in a welcoming, respectful group. A volunteer facilitator guides the conversations. Topics vary with participants' interests. All skill levels are welcome, but the group is best suited to people who can hold a basic conversation in English. The conversation club meets every Wednesday from 1 to 2 p.m. Free. No registration is required."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-69fa21cde13d3b4603b35cd3",
+          "title": "The Literary Circle",
+          "venue": "East SJ Carnegie Library",
+          "url": "https://sjpl.bibliocommons.com/events/69fa21cde13d3b4603b35cd3",
+          "date": "2026-12-12",
+          "time": "12:00 PM",
+          "endTime": "1:30 PM",
+          "registration": "required"
+        }
+      ],
+      "refreshed": "Join us for an intensive hour where we discuss and analyze short works of literature, including short stories, poetry, and essays. Because participants are expected to write in response to our selected readings, you will need to contact the librarian before each scheduled discussion for all materials. Beverages and refreshments will be served at each meeting.",
+      "reviewed": "Spend an hour discussing and analyzing short stories, poetry, and essays. Contact the librarian before each discussion to get the materials. Participants are expected to write a response to the readings. Drinks and other refreshments will be served at each meeting."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sccl-6b17366f6aa6bd003a335d81",
+          "title": "Warlords of the Air: Raptors",
+          "venue": "Los Altos Library",
+          "url": "https://sccl.bibliocommons.com/events/6b17366f6aa6bd003a335d81",
+          "date": "2027-01-11",
+          "time": "7:00 PM",
+          "endTime": "8:30 PM"
+        }
+      ],
+      "refreshed": "See wildlife photographer Joan Sparks present her images of owls, hawks, falcons, vultures, and eagles in a talk on raptors.",
+      "reviewed": "In her talk on raptors, wildlife photographer Joan Sparks shares photos of owls, hawks, falcons, vultures, and eagles."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "title",
+      "events": [
+        {
+          "id": "sjpl-6aa4453c65abe8002a78720f",
+          "title": "Game on at the Library",
+          "venue": "Joyce Ellington Library",
+          "url": "https://sjpl.bibliocommons.com/events/6aa4453c65abe8002a78720f",
+          "date": "2026-12-13",
+          "time": "1:00 PM",
+          "endTime": "2:00 PM"
+        }
+      ],
+      "refreshed": "Game on at the Library",
+      "reviewed": "Game On at the Library"
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6aecc7e4f4d1423e2ce5c79f",
+          "title": "Nameless Anime Club",
+          "venue": "Edenvale Library",
+          "url": "https://sjpl.bibliocommons.com/events/6aecc7e4f4d1423e2ce5c79f",
+          "date": "2026-12-13",
+          "time": "12:00 PM",
+          "endTime": "4:00 PM"
+        }
+      ],
+      "refreshed": "Do you enjoy anime and manga? Join Edenvale Branch Library's Nameless Anime Club! Watch classic anime and newer series while making new friends! Participants are welcome to drop in anytime during our program. We hope to see you there! Free. No registration required.",
+      "reviewed": "Do you enjoy anime and manga? Join Edenvale Branch Library's Nameless Anime Club! Drop in anytime during the program to watch classic and newer anime series and meet other fans. It's free, and no registration is required."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "title",
+      "events": [
+        {
+          "id": "sccl-6b1c5b4e16790829eb8b8439",
+          "title": "Mixed Media Earrings Craft",
+          "venue": "Los Altos Library",
+          "url": "https://sccl.bibliocommons.com/events/6b1c5b4e16790829eb8b8439",
+          "date": "2027-01-13",
+          "time": "6:30 PM",
+          "endTime": "8:30 PM"
+        }
+      ],
+      "refreshed": "Mixed Media Earrings Craft",
+      "reviewed": "Mixed-Media Earrings Craft"
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "title",
+      "events": [
+        {
+          "id": "paloalto-6aee37c330b4d5b2f42c0da6",
+          "title": "Button Making Pop-up for Teens!",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6aee37c330b4d5b2f42c0da6",
+          "date": "2027-01-20",
+          "time": "3:30 PM",
+          "endTime": "4:30 PM"
+        },
+        {
+          "id": "paloalto-6aee382330b4d5b2f42c0e04",
+          "title": "Button Making Pop-up for Teens!",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6aee382330b4d5b2f42c0e04",
+          "date": "2027-02-10",
+          "time": "3:30 PM",
+          "endTime": "4:30 PM"
+        },
+        {
+          "id": "paloalto-6aee382330b4d5b2f42c0e05",
+          "title": "Button Making Pop-up for Teens!",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6aee382330b4d5b2f42c0e05",
+          "date": "2027-03-17",
+          "time": "3:30 PM",
+          "endTime": "4:30 PM"
+        }
+      ],
+      "refreshed": "Button Making Pop-up for Teens!",
+      "reviewed": "Button-Making Pop-Up for Teens!"
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "title",
+      "events": [
+        {
+          "id": "sjpl-6b109c14a2cc91003a51dbe1",
+          "title": "Grab and Go STEM Kit: Hovercraft",
+          "venue": "Edenvale Library",
+          "url": "https://sjpl.bibliocommons.com/events/6b109c14a2cc91003a51dbe1",
+          "date": "2026-12-11",
+          "time": null,
+          "endTime": null
+        }
+      ],
+      "refreshed": "Grab and Go STEM Kit: Hovercraft",
+      "reviewed": "Grab-and-Go STEM Kit: Hovercraft"
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "paloalto-6a4d39c49bc7ad432012454b",
+          "title": "Rinconada Book Fair",
+          "venue": "Art Center Auditorium",
+          "url": "https://paloalto.bibliocommons.com/events/6a4d39c49bc7ad432012454b",
+          "date": "2027-04-10",
+          "time": "12:00 PM",
+          "endTime": "4:00 PM"
+        }
+      ],
+      "refreshed": "Join us for an afternoon of author presentations—from nonfiction and fiction writers to poets. Participants will have table space to display and sell their books, as well as the opportunity to connect with practicing and aspiring writers to discuss their craft. Whether you're a reader, writer, or simply a lover of books, this event offers the perfect opportunity to discover new voices, gain insights into writing and publishing, and celebrate local literary talent. (You don't have to register but doing so means you'll receive a reminder email the day before.) Publishers' presentations start at noon. A panel discussion with five authors starts at 1 p.m. Presentations begin at 1:35 p.m. The break runs from 2 to 3 p.m. A panel discussion with five authors starts at 3 p.m., followed by presentations at 3:30 p.m. The auditorium will be open until 4:45 p.m. The registration form will be posted here in January. Register to receive email updates.",
+      "reviewed": "Join us for an afternoon of author presentations—from nonfiction and fiction writers to poets. Participants will have table space to display and sell their books, as well as the opportunity to connect with practicing and aspiring writers to discuss their craft. Whether you're a reader, writer, or simply a lover of books, this event offers the perfect opportunity to discover new voices, gain insights into writing and publishing, and celebrate local literary talent. Registration is optional. Sign up to get a reminder email the day before. Publishers' presentations start at noon. A panel discussion with five authors starts at 1 p.m. Presentations begin at 1:35 p.m. The break runs from 2 to 3 p.m. A panel discussion with five authors starts at 3 p.m., followed by presentations at 3:30 p.m. The auditorium will be open until 4:45 p.m. The registration form will be posted here in January. Register to receive email updates."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "inbound-bde41d3d4538ca91",
+          "title": "Laguna Seca BioBlitz",
+          "venue": "Laguna Seca Open Space Preserve",
+          "url": "https://www.eventbrite.com/e/laguna-seca-bioblitz-tickets-2003830495955",
+          "date": "2026-12-13",
+          "time": "9:00 AM",
+          "endTime": "11:30 AM",
+          "registration": "required"
+        }
+      ],
+      "refreshed": "Help document plants and animals across Coyote Valley at this community BioBlitz at Laguna Seca Open Space Preserve.",
+      "reviewed": "Join the community BioBlitz at Laguna Seca Open Space Preserve to help document Coyote Valley's plants and animals."
+    },
+    {
+      "source": "Stanford Events",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "stanford-54692434472843-2026-12-15",
+          "title": "Game Nights @ Green: Open Gaming",
+          "venue": "Hohbach Hall",
+          "url": "https://events.stanford.edu/event/game-nights-green-open-gaming",
+          "date": "2026-12-15",
+          "time": "5:00 PM",
+          "endTime": "8:00 PM"
+        }
+      ],
+      "refreshed": "Join an open gaming night on the Stanford campus on Tuesday evening.",
+      "reviewed": "Join other players for open gaming at Stanford on Tuesday evening."
+    }
+  ]
+}

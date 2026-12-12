@@ -447,6 +447,8 @@ const libraryAndCampusWorkshops = JSON.parse(readFileSync(new URL("./fixtures/re
 audits.push(libraryAndCampusWorkshops);
 const bookPickupAndWorkshops = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-11-book-pickup-and-workshops.json", import.meta.url)));
 audits.push(bookPickupAndWorkshops);
+const gardenAndLibrary = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-11-garden-and-library.json", import.meta.url)));
+audits.push(gardenAndLibrary);
 const cardinalAndLightsFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-04-cardinal-and-fantasy-of-lights.json", import.meta.url)));
 
 test("Palo Alto's conflicting signup notices survive fresh and retained listings exactly once", () => {
@@ -952,9 +954,34 @@ test("Campbell's full Dungeons and Dragons session directs readers to future ses
     ...refreshed,
     description: "The library has posted new registration details for future sessions.",
     blurb: "The group plays Dungeons and Dragons at Campbell Library.",
+    attendanceNote: "The library has closed the waitlist.",
   };
   for (const untouched of [reopened, otherPublisher, newerCopy]) {
     assert.deepEqual(polishReviewedEventCopy(untouched), untouched);
+  }
+  const newContact = text => text.replace("charlie.roos@lib.sccgov.org", "games@example.org") + " Include your preferred day.";
+  assert.deepEqual(polishReviewedEventCopy({ ...refreshed, attendanceNote: newContact(event.attendanceNote) }),
+    { ...reviewed, attendanceNote: newContact(copy.attendanceNote) });
+});
+
+test("garden and library edits preserve new tour times and appointment instructions", () => {
+  const tour = gardenAndLibrary.cases.find(row => row.refreshed.includes("starting at 1:30 PM"));
+  const reschedule = text => text.replace("1:30 PM", "11:45 AM");
+  const event = { ...tour.events[0], time: "11:45 AM", source: tour.source, blurb: reschedule(tour.refreshed) };
+  assert.deepEqual(polishReviewedEventCopy(event), { ...event, blurb: reschedule(tour.reviewed) });
+  const lab = gardenAndLibrary.cases.find(row => row.field === "attendanceNote");
+  const suffix = " Call the library if you need help booking.";
+  const appointment = { ...lab.events[0], source: lab.source, attendanceNote: lab.refreshed + suffix };
+  assert.deepEqual(polishReviewedEventCopy(appointment), { ...appointment, attendanceNote: lab.reviewed + suffix });
+});
+
+test("December 11 copy survives a second normalization pass and stays with its publisher", () => {
+  const normalize = { title: cleanTitle, description: polishDescription, attendanceNote: polishAttendanceNote, blurb: text => text };
+  for (const row of gardenAndLibrary.cases) {
+    const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
+    assert.deepEqual(polishReviewedEventCopy(other), other);
+    const retained = { ...row.events[0], source: row.source, [row.field]: normalize[row.field](row.reviewed) };
+    assert.equal(polishReviewedEventCopy(retained)[row.field], row.reviewed);
   }
 });
 
@@ -1262,7 +1289,7 @@ test("November 13 refresh repairs retain revised attendance facts and publisher 
     .replaceAll("2nd grade", "3rd grade").replaceAll("15 participants", "20 participants")
     .replaceAll("7+ days", "10+ days").replaceAll("(408) 540-3945", "(650) 555-0123")
     .replaceAll("ask@lib.sccgov.org", "updated@example.org")
-    .replaceAll("No registration is required;", "Registration is now required;")
+    .replaceAll("No registration is required", "Registration is now required")
     .replaceAll("Murray Low", "New Director");
   const suffix = " Register at https://example.org/new-event; tickets cost $25.";
   for (const row of november13AfternoonFixture.cases) {
