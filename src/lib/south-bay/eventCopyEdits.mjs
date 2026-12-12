@@ -22,9 +22,13 @@ const SCCLD_WHY_WE_SLEEP_TITLE_EDIT = [
 // Use the author and publisher spellings in both new copy and cached blurbs.
 // https://www.writingandsnacks.com/happy-town/
 // https://www.penguinrandomhouse.com/books/691514/mexikid-by-pedro-martin/
+// https://www.sitamacmillan.com/authourlife
 const SCCLD_BOOK_CREDIT_EDITS = [
   ["Happy Town by Greg Van Eekhout", "Happy Town by Greg van Eekhout"],
   [/\bMexi ?[Kk]id by Pedro Mart[ií]n\b/g, "Mexikid by Pedro Martín"],
+  // The library splits Storycatcher. Prose normalization also splits MacMillan.
+  [/\bSarah Ponakey, Story Catcher(?= and Maskwa['’]s Tipi Tales\b)/g, "Sarah Ponakey, Storycatcher"],
+  [/\bSita Mac Millan\b/g, "Sita MacMillan"],
 ];
 const SCCLD_BOOK_DISCUSSION_EDITS = [
   ["our monthly book club meeting, as we discuss", "our monthly book club meeting to discuss"],
@@ -6679,9 +6683,9 @@ const EDITS = {
       ],
       [
         "Calling all the children in Grades 1 and 2! Join us for a special book club session with the book, Sarah " +
-          "Ponakey, Story Catcher and Maskwa's Tipi Tales by Sita Mac Millan.",
-        "Children in grades 1 and 2 can join this special session to discuss \"Sarah Ponakey, Story Catcher and " +
-          "Maskwa's Tipi Tales\" by Sita Mac Millan.",
+          "Ponakey, Storycatcher and Maskwa's Tipi Tales by Sita MacMillan.",
+        "Children in grades 1 and 2 can join this special session to discuss \"Sarah Ponakey, Storycatcher and " +
+          "Maskwa's Tipi Tales\" by Sita MacMillan.",
       ],
       [
         "Register in-person at the Children's Reference Desk beginning December 1st.",
@@ -7174,10 +7178,10 @@ const EDITS = {
       [/\bLego\b/g, "LEGO"],
       [/\bfourth to sixth graders\b/g, "fourth- to sixth-graders"],
       [
-        "Join a first and second grade book club discussing Sarah Ponakey, Story Catcher and Maskwa's Tipi Tales by " +
-          "Sita Mac Millan.",
-        "Kids in first and second grade can discuss \"Sarah Ponakey, Story Catcher and Maskwa's Tipi Tales\" by Sita " +
-          "Mac Millan.",
+        "Join a first and second grade book club discussing Sarah Ponakey, Storycatcher and Maskwa's Tipi Tales by " +
+          "Sita MacMillan.",
+        "Kids in first and second grade can discuss \"Sarah Ponakey, Storycatcher and Maskwa's Tipi Tales\" by Sita " +
+          "MacMillan.",
       ],
       [
         "See a slideshow of native plant habitats and wildlife, captured in photographs by local chapter members, at the Santa " +

@@ -2762,6 +2762,28 @@ test("book pickup copy follows the library's current instructions", () => {
   assert.deepEqual(polishReviewedEventCopy(newDesk), { ...newDesk, description: withReviewedNotice(newDesk.description) });
 });
 
+test("Cupertino book club keeps the author's spelling in fresh, cached and retained copy", () => {
+  const source = "Santa Clara County Library";
+  const title = "Sarah Ponakey, Storycatcher and Maskwa's Tipi Tales";
+  const listing = title.replace("Storycatcher", "Story Catcher");
+  const event = {
+    source,
+    description: polishDescription('Discuss "' + listing + '" by Sita MacMillan. Register in person.'),
+    blurb: "Read " + listing + " by Sita Mac Millan.",
+  };
+  const expected = {
+    source,
+    description: 'Discuss "' + title + '" by Sita MacMillan. Register in person.',
+    blurb: "Read " + title + " by Sita MacMillan.",
+  };
+  assert.deepEqual(polishReviewedEventCopy(event), expected);
+  assert.deepEqual(polishReviewedEventCopy({ ...expected, description: polishDescription(expected.description) }), expected);
+  const other = { ...event, source: "Another publisher" };
+  assert.deepEqual(polishReviewedEventCopy(other), other);
+  const later = { source, description: "Discuss a different Story Catcher book. Register online." };
+  assert.deepEqual(polishReviewedEventCopy(later), later);
+});
+
 test("Los Altos book credits survive source casing and cached blurbs without replacing later selections", () => {
   const source = "Santa Clara County Library";
   for (const credit of ["MexiKid by Pedro Martin", "Mexi Kid by Pedro Martin", "Mexikid by Pedro Martín"]) {
