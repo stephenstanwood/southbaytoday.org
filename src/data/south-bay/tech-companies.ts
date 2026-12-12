@@ -3663,9 +3663,15 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     city: "Santa Clara",
     category: "software",
     round: "Series B",
-    amount: "$70M",
+    // Both company announcements dateline Santa Clara, also the address in
+    // https://www.articul8.ai/terms. Count the January announcement once.
+    // $70M was the target. The June close disclosed only the valuation.
+    // https://www.globenewswire.com/news-release/2026/01/07/3214657/0/en/genai-company-articul8-ai-raises-series-b-led-by-adara-ventures-surpasses-500m-valuation-in-under-two-years.html
+    // https://www.globenewswire.com/news-release/2026/06/16/3312501/0/en/articul8-ai-secures-strategic-investment-from-global-industrial-software-leader-to-complete-series-b.html
+    // https://newsroom.intel.com/corporate/generative-ai-news-2024
+    amount: "Undisclosed",
     date: "2026-01-07",
-    tagline: "Enterprise generative AI platform spun out of Intel in 2023. Helps large regulated-industry companies deploy private, on-premises AI without sending data to public clouds. Reached a $500M valuation in this round, led by Adara Ventures — former Intel CEO Pat Gelsinger is among the backers.",
+    tagline: "Intel and DigitalBridge launched Articul8 in January 2024. Its software lets companies in regulated industries run AI on their own servers. Adara Ventures led the Series B. Articul8 announced the first investment in January 2026 and the final close in June at a $500M pre-money valuation.",
     color: "#0f172a",
     url: "https://articul8.ai",
   },

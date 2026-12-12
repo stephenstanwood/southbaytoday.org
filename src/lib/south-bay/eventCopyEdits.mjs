@@ -19,6 +19,13 @@ const SCCLD_WHY_WE_SLEEP_TITLE_EDIT = [
   /\bWhy we sleep: unlocking the power of sleep and dreams\b/gi,
   "Why We Sleep: Unlocking the Power of Sleep and Dreams",
 ];
+// Use the author and publisher spellings in both new copy and cached blurbs.
+// https://www.writingandsnacks.com/happy-town/
+// https://www.penguinrandomhouse.com/books/691514/mexikid-by-pedro-martin/
+const SCCLD_BOOK_CREDIT_EDITS = [
+  ["Happy Town by Greg Van Eekhout", "Happy Town by Greg van Eekhout"],
+  [/\bMexi ?[Kk]id by Pedro Mart[ií]n\b/g, "Mexikid by Pedro Martín"],
+];
 const SCCLD_BOOK_DISCUSSION_EDITS = [
   ["our monthly book club meeting, as we discuss", "our monthly book club meeting to discuss"],
   ["Space is limited, and regular/ongoing attendees do not need to register.", "Space is limited. Regular attendees do not need to register."],
@@ -5198,6 +5205,7 @@ const EDITS = {
         "This twenty- to twenty-five-minute storytime is for toddlers who are ready to get up and move.",
       ],
       [/Welcome to the Page Turners Book Club for children in grades (\d+)-(\d+)!/g, "The Page Turners Book Club is for children in grades $1–$2."],
+      ...SCCLD_BOOK_CREDIT_EDITS,
       [
         /We will meet on (Wednesday, \w+ \d+, \d{4}, from \d+ to \d+ p\.m\.) at the Los Altos Library in the Orchard Room\./g,
         "We'll meet on $1 in the Orchard Room at Los Altos Library.",
@@ -6136,9 +6144,10 @@ const EDITS = {
         "Build with LEGOs and talk books with fellow fourth- to sixth-graders at a club reading Spy Ring by Sarah Beth Durst.",
         "Students in fourth through sixth grade can discuss Spy Ring by Sarah Beth Durst and build with LEGO bricks.",
       ],
+      ...SCCLD_BOOK_CREDIT_EDITS,
       [
-        "Meet other fourth and fifth graders in the Orchard Room to talk about Happy Town by Greg Van Eekhout at this book club.",
-        "Fourth and fifth graders can discuss Happy Town by Greg Van Eekhout in the Orchard Room.",
+        "Meet other fourth and fifth graders in the Orchard Room to talk about Happy Town by Greg van Eekhout at this book club.",
+        "Fourth and fifth graders can discuss Happy Town by Greg van Eekhout in the Orchard Room.",
       ],
       [
         /Meet other students in grades (\d+)-(\d+) at the Los Altos Library's To Be Read Book Club to talk about books\./g,

@@ -2336,6 +2336,20 @@ test("raw Playwright source spacing and casing are repaired on the first pass", 
   }
 });
 
+test("Los Altos book credits survive source casing and cached blurbs without replacing later selections", () => {
+  const source = "Santa Clara County Library";
+  for (const credit of ["MexiKid by Pedro Martin", "Mexi Kid by Pedro Martin", "Mexikid by Pedro Martín"]) {
+    const event = { source, description: `We are reading ${credit} on January 12.`, blurb: `Discuss ${credit}.` };
+    assert.deepEqual(polishReviewedEventCopy(event), {
+      source, description: "We are reading Mexikid by Pedro Martín on January 12.", blurb: "Discuss Mexikid by Pedro Martín.",
+    });
+    const other = { ...event, source: "Another publisher" };
+    assert.deepEqual(polishReviewedEventCopy(other), other);
+  }
+  const later = { source, description: "We are reading Mexikid Dreams by Pedro Martín." };
+  assert.deepEqual(polishReviewedEventCopy(later), later);
+});
+
 test("the Books & Bricks listing preserves the library's book pickup instructions on refresh", () => {
   const raw = [
     "We will meet on Monday December 14th at 3:30pm in the Program Room.",
