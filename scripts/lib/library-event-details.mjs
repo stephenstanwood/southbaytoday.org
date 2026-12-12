@@ -124,14 +124,20 @@ export function libraryEventDetails(event, entities = {}) {
   const signupSentences = text(instructions).split(/(?<=[.!?])\s+/);
   const walkUpCaveats = signupSentences
     .filter((sentence) => /\b(?:drop[-\s]?ins?|walk[-\s]?ins?)\b[^.!?]*\b(?:availability|space|capacity)\b/i.test(sentence));
-  // Keep phone and email booking directions from the signup panel. Edenvale
-  // publishes them for its tech mentor appointments with no provider set.
+  // Read only public signup instructions. The separate instructionsToAttend
+  // field can contain meeting credentials or directions for a previous series.
+  const zoomInvite = /^(?:please )?email [^\s@]+@[^\s@]+ to receive the Zoom invite\.?$/i;
   const externalSignup = signupSentences
-    .filter((sentence) =>
-      /^(?:please\s+)?(?:call|email)\b.*\bto\s+(?:book|make|schedule)\s+(?:an?|your)\s+appointment\b/i.test(sentence)
-      || (definition.registrationInfo?.provider === "EXTERNAL"
-        && /^to register,?\s+(?:please\s+)?(?:call|email)\b/i.test(sentence)),
-    )
+    .filter((sentence, index) => {
+      // Edenvale publishes appointment directions without a signup provider.
+      if (/^(?:please\s+)?(?:call|email)\b.*\bto\s+(?:book|make|schedule)\s+(?:an?|your)\s+appointment\b/i.test(sentence)) return true;
+      if (definition.registrationInfo?.provider !== "EXTERNAL") return false;
+      return /^to register,?\s+(?:please\s+)?(?:call|email)\b/i.test(sentence)
+        || /^a placement test is required\.?$/i.test(sentence)
+        || zoomInvite.test(sentence)
+        || (zoomInvite.test(signupSentences[index - 1] || "")
+          && /^registration is accepted on an ongoing basis as Zoom limits allow\.?$/i.test(sentence));
+    })
     .map((sentence) => /[.!?]$/.test(sentence) ? sentence : `${sentence}.`);
   // Book club signup can be in the description alone. Keep the pickup
   // instruction visible even when there is no online registration form.

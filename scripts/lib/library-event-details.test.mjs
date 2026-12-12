@@ -15,6 +15,22 @@ test("library categories follow the program across branches and copy revisions",
   assert.equal(inferCategory("Nameless Anime Club", "Drop in to watch anime.", "", "Edenvale Library"), "arts");
 });
 
+test("academic classes stay in Education even when the audience is children", async () => {
+  const { inferCategory } = await import("../generate-events.mjs");
+  const kids = ["Kids, ages 5-10"];
+  for (const [title, venue] of [
+    ["Math Buddies", "West Valley Library"],
+    ["Math Club", "Vineland Library"],
+    ["Math Olympiad Club", "Online"],
+    ["Tutoring Kidz ", "Joyce Ellington Library"],
+    ["Vietnamese Class for Kids", "Tully Library"],
+  ]) {
+    assert.equal(inferCategory(title, "Children can practice with a volunteer.", "", venue, kids), "education", title);
+  }
+  assert.equal(inferCategory("Family Math Night", "Games for children.", "", "Vineland Library", kids), "family");
+  assert.equal(inferCategory("Math Club", "A play for children.", "", "Local Playhouse", kids), "family");
+});
+
 test("Calabazas STEAM Club is educational even when one session names an art project", async () => {
   const { inferCategory } = await import("../generate-events.mjs");
   const description = "Hands-on robotics, engineering, and science. December 2 - The Art of Pixels; December 9 - Robot Petting Zoo.";
@@ -505,6 +521,25 @@ test("King Library's off-site signup directions survive as an attendance note", 
   assert.equal(libraryEventDetails({
     definition: { ...definition, registrationInfo: { ...registrationInfo, provider: "BIBLIO_EVENTS" } },
   }).attendanceNote, undefined);
+});
+
+test("external library signup keeps required placement tests and public Zoom invitation instructions", () => {
+  const note = (instructions, provider = "EXTERNAL") => libraryEventDetails({ definition: {
+    description: "Practice with a volunteer.",
+    registrationInfo: { provider, instructions, instructionsToAttend: "Private meeting directions." },
+  } }).attendanceNote;
+  assert.equal(note("<p>A placement test is required.</p>"), "A placement test is required.");
+  assert.equal(note("A placement test is not required."), undefined);
+  assert.equal(note("A placement test is required for another class."), undefined);
+  const invite = "Please email teacher@example.org to receive the Zoom invite.";
+  const limit = "Registration is accepted on an ongoing basis as Zoom limits allow.";
+  const instructions = "<p>Please email teacher@example.org&nbsp;to receive the Zoom invite. "
+    + "Registration is accepted on an ongoing basis as Zoom limits&nbsp;allow.<br><br></p>";
+  assert.equal(note(instructions), invite + " " + limit);
+  assert.equal(note(invite.replace("teacher", "tutor")), invite.replace("teacher", "tutor"));
+  assert.equal(note(limit), undefined);
+  assert.equal(note(instructions, null), undefined);
+  assert.equal(note("Please email teacher@example.org for school resources."), undefined);
 });
 
 test("book club signup and pickup survive as an attendance note without an online registration gate", async (t) => {

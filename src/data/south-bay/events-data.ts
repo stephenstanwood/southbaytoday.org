@@ -435,12 +435,12 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     category: "family",
     recurrence: "weekly",
     days: ["tuesday"],
-    // The library's series calendar lists Tuesdays at 10:45–11:15 AM.
-    // https://sccl.bibliocommons.com/v2/events?series=6a9323933b6c71003e5c456d
-    time: "10:45am",
+    // Start times vary by series. Keep them on the dated listings.
+    // Dec 15 at 10:45 AM https://sccl.bibliocommons.com/v2/events/6a9323931c197d11325bbad4
+    // Jan 5 at 10:30 AM https://sccl.bibliocommons.com/v2/events/6ae64f869dbc2b002c926a9a
     cost: "free",
     kidFriendly: true,
-    description: "A 30-minute storytime with music, stories, and movement for families with young children.",
+    description: "A 30-minute storytime with music, stories, and movement for families with young children. Check the library calendar for the start time.",
     url: "https://sccl.bibliocommons.com/v2/events?locations=CA",
     emoji: "🎵",
     startDate: "2026-05-26",

@@ -3825,6 +3825,10 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
   if (venueLower === "calabazas library" && /^calabazas adult activities:\s*games$/.test(titleLower.trim())) return "community";
   // Library tutoring belongs with educational programs across branches.
   if (/\blibrary\b/.test(venueLower) && /^homework help\b/.test(titleLower.trim())) return "education";
+  // SJPL lists these under Academic Support & Homework Help or Learn a Language.
+  // Math Olympiad Club meets online. The children's audience stays on the listing.
+  if ((/\blibrary\b/.test(venueLower) || venueLower === "online")
+      && /^(?:math (?:buddies|club|olympiad club)|tutoring kidz|vietnamese class for kids)$/.test(titleLower.trim())) return "education";
   // SJPL and Palo Alto list these workshops under Coding or STEAM. Keep
   // their subject independent of age tags and the week's art materials.
   if (/\blibrary\b/.test(venueLower)) {
