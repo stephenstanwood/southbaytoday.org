@@ -440,6 +440,8 @@ const libraryAndVolunteerFixture = JSON.parse(readFileSync(new URL("./fixtures/r
 audits.push(libraryAndVolunteerFixture);
 const storytimeAndSignupFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-11-storytime-and-library-signup.json", import.meta.url)));
 audits.push(storytimeAndSignupFixture);
+const eveningRefreshDec11 = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-11-evening-refresh.json", import.meta.url)));
+audits.push(eveningRefreshDec11);
 const cardinalAndLightsFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-04-cardinal-and-fantasy-of-lights.json", import.meta.url)));
 
 test("Palo Alto's conflicting signup notices survive fresh and retained listings exactly once", () => {
@@ -526,6 +528,17 @@ test("Saratoga concert blurbs use McAfee only when the listing confirms that ven
   }
 });
 
+test("Evergreen's volunteer copy follows the current rate, age limit and any additional conditions", () => {
+  const row = eveningRefreshDec11.cases.find(r => r.field === "description" && r.refreshed.includes("as a Branch Buddy"));
+  const revise = text => text.replace("$20", "$12.50").replace("15", "16") + " Bring your library card.";
+  const event = { ...row.events[0], source: row.source, description: revise(row.refreshed.replace("school or work", "school/work")) };
+  const reviewed = { ...event, description: revise(row.reviewed) };
+  assert.deepEqual(polishReviewedEventCopy(event), reviewed);
+  assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
+  const other = { ...event, source: "Another publisher" };
+  assert.deepEqual(polishReviewedEventCopy(other), other);
+});
+
 test("interview coaching keeps the verified signup and document deadlines distinct", () => {
   const { events, sourceText, reviewed, source } = interviewCoachingFixture.cases[0];
   const event = { ...events[0], date: "2026-12-05", registrationClosesBy: "2026-12-03T08:00:00.000Z", source };
@@ -536,7 +549,9 @@ test("interview coaching keeps the verified signup and document deadlines distin
     assert.deepEqual(polishReviewedEventCopy(corrected), corrected);
   }
   const rescheduled = polishReviewedEventCopy({ ...event, registrationClosesBy: "2026-12-04T01:00:00.000Z", description: reviewed });
-  assert.equal(rescheduled.description, reviewed);
+  assert.equal(rescheduled.description, latestReviewedCopy(interviewCoachingFixture.cases[0]));
+  assert.match(rescheduled.description, /Registration is required and closes the Thursday before the program\./);
+  assert.match(rescheduled.description, /by 5 PM on the Thursday/);
 });
 
 test("December 12 Ukrainian English Storytime copy omits the disputed end time", () => {

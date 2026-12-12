@@ -329,6 +329,7 @@ const EDITS = {
   },
   "San Jose Public Library": {
     title: [
+      [/^Adaptive Activities - Let's Play Bingo$/g, "Adaptive Activities: Let's Play Bingo"],
       [/^STEAM Sunday: 3D Printed Model Building$/g, "STEAM Sunday: 3D-Printed Model Building"],
       [/^One-on-One Computer Help with our Tech Mentor$/g, "One-on-One Computer Help with Our Tech Mentor"],
       [/^1 on 1 Tech Assistance(?= |$)/g, "1-on-1 Tech Assistance"],
@@ -449,6 +450,10 @@ const EDITS = {
       ["Supplies are provided by the nonprofit group, there is no cost to attend.", "Supplies are provided by the nonprofit group; there is no cost to attend."],
       ["One ticket per participant, helpers/spectators do not", "One ticket per participant; helpers/spectators do not"],
       ["BY APPOINTMENT ONLY One appointment per week per person.", "By appointment only. One appointment per week per person."],
+      [
+        "BY APPOINTMENT ONLY Please call the branch or email staff to schedule an appointment.",
+        "By appointment only. Call the branch or email staff to book a time.",
+      ],
       [/^BY APPOINTMENT ONLY$/g, "By appointment only."],
       ["15 minutes. (A little longer session may", "15 minutes. (A slightly longer session may"],
       ...SJPL_READING_SESSION_EDITS,
@@ -984,6 +989,14 @@ const EDITS = {
           "Each session lasts one hour, with 15-30 minutes for the interview and 30-45 minutes for feedback. Choose one of these time slots:",
       ],
       [
+        /Each session lasts one hour, with (\d+)-(\d+) minutes for the interview and (\d+)-(\d+) minutes for feedback\./g,
+        "Each session lasts one hour, with $1–$2 minutes for the interview and $3–$4 minutes for feedback.",
+      ],
+      [
+        /Choose one of these time slots: (\d+:\d+) - (\d+:\d+) am or (\d+:\d+) am - (\d+:\d+) pm\./g,
+        "Choose either $1–$2 AM or $3 AM–$4 PM.",
+      ],
+      [
         "You applied for a job and received a call back for an interview. Congratulations! Do you want help preparing for the interview?",
         "Got a callback for a job interview?",
       ],
@@ -1294,6 +1307,7 @@ const EDITS = {
         "The storytime librarian will be on the Children's Room floor with special toys",
         "The storytime librarian will be in the Children's Room with special toys",
       ],
+      [/(The storytime librarian will be in the Children's Room with special toys until \d+:\d+) pm\./g, "$1 PM."],
       ["Participants must be ages 10 and up.", "Participants must be at least 10 years old."],
       SJPL_FIRST_COME_MATERIALS_EDIT,
       [
@@ -1375,7 +1389,7 @@ const EDITS = {
         "The program is designed for children ages $1 to $2 and their parents or caregivers. Children of all ages are welcome.",
       ],
       [
-        /Storytime: (\d{1,2}:\d{2})[-–](\d{1,2}:\d{2} [AP]M); Stay & Play: (\d{1,2}:\d{2} [AP]M)[-–](\d{1,2}:\d{2} [AP]M)\./g,
+        /Storytime: (\d{1,2}:\d{2})[-–](\d{1,2}:\d{2} [AP]M); Stay & Play: (\d{1,2}:\d{2}(?: [AP]M)?)[-–](\d{1,2}:\d{2} [AP]M)\./g,
         "Storytime runs from $1 to $2. Stay & Play runs from $3 to $4.",
       ],
       ["This experience aims to set your child's curiosity of light aglow and presents 3 unique activities.", "The workshop includes 3 activities that encourage curiosity about light."],
@@ -2820,6 +2834,14 @@ const EDITS = {
       ],
       ["gaining service hours for school/work", "gaining service hours for school or work"],
       [
+        /^Every now and then, libraries need a little extra love from the communities they serve\. Register to volunteer away your library fines at a rate of (\$\d+(?:\.\d{2})?) per hour by helping us tidy and clean the Evergreen library as a Branch Buddy\. This is a perfect opportunity for anyone interested in volunteering away their library fines or gaining service hours for school or work\. You do not need to have fines to participate\./g,
+        "Register to help clean Evergreen Library as a Branch Buddy. You can work off library fines at $1 per hour or earn service hours for school or work. You can volunteer even if you have no fines.",
+      ],
+      [
+        /Details and Requirements: Must be able to commit to the full session; Anyone under the age of (\d+) must volunteer with a parent\/guardian; No experience or special skills are necessary; Training and supplies will be provided\./g,
+        "Volunteers must commit to the full session. Anyone under $1 must volunteer with a parent or guardian. No experience or special skills are needed. Training and supplies are provided.",
+      ],
+      [
         /^Come volunteer away your library fines at a rate of (\$\d+(?:\.\d{2})?) per hour by helping us tidy and clean the library as a Branch Buddy! This is a perfect opportunity for anyone interested in volunteering away their library fines or gaining service hours for school or work\. You do not need to have fines to participate!/g,
         "Work off library fines at $1 per hour by helping clean and tidy the library as a Branch Buddy. You can also earn service hours for school or work. You can volunteer even if you have no fines.",
       ],
@@ -3097,6 +3119,11 @@ const EDITS = {
         "Learn to code with Swift Playground. Participants will be introduced to the app",
       ],
       ["get help with their homework/school enrichment", "get help with homework or school enrichment"],
+      [
+        /Need help with your homework or a subject in school\? Students in kindergarten through (\d+th) grade can come to Joyce Ellington Branch Library on Wednesdays from (\d+) to (\d+) pm to get free assistance\. Students can get help with homework or school enrichment or use our Study Room as a space to work on school projects independently\. Free\. No registration required\./g,
+        "Students in kindergarten through $1 grade can get free help with homework and enrichment activities at Joyce Ellington Branch Library on Wednesdays from $2 to $3 PM. " +
+          "They can also work independently on school projects in the study room. No registration is required.",
+      ],
       [/\b(November \d{1,2}) - Coffee Filter Turkey craft\.?(?=$| Free\.)/g, "On $1, make a coffee filter turkey."],
       ["Ofrecemos asistencia gratuita en: Creación de un currículum", "Ofrecemos asistencia gratuita con las siguientes tareas. Creación de un currículum"],
       ["Búsqueda de Oportunidades de Empleo -", "Búsqueda de oportunidades de empleo -"],
@@ -4190,6 +4217,22 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Get one-on-one help from a tech mentor with computer basics, sending email, or setting up a Zoom meeting, by appointment only.",
+        "A tech mentor can help you with computer basics, email, or Zoom. One-on-one sessions are by appointment only.",
+      ],
+      [
+        /Help tidy and clean the Evergreen library as a Branch Buddy, earning credit toward your fines at (\$\d+(?:\.\d{2})?) per hour\./g,
+        "Help clean Evergreen Library as a Branch Buddy and earn $1 per hour toward your fines.",
+      ],
+      [
+        "Play bingo with teens and adults with developmental and intellectual disabilities, with caregivers welcome, and meet new friends along the way.",
+        "Teens and adults with developmental and intellectual disabilities can play bingo and make friends. Caregivers are welcome.",
+      ],
+      [
+        "Book a free 20-minute phone consultation with an attorney through the online calendar; registration is required and sessions are in English.",
+        "Attorneys offer free 20-minute phone consultations in English. Registration through the online calendar is required.",
+      ],
+      [
         "Play bingo, make friends, and socialize at a free session for teens and adults with developmental and intellectual disabilities; caregivers can join.",
         "Teens and adults with developmental and intellectual disabilities can make friends and play bingo for free. Caregivers are welcome.",
       ],
@@ -5069,6 +5112,7 @@ const EDITS = {
       [/^Baby Lapsit for Ages 0 - 18 Months$/g, "Baby Lapsit for Ages 0–18 Months"],
       [/^Back to Bach presents the Berenstain Bears Meet Santa Bear$/g, "Back to Bach Presents The Berenstain Bears Meet Santa Bear"],
       [/^Paint by Stickers for Ages 5 - 12$/g, "Paint by Stickers for Ages 5–12"],
+      [/^Preschool Storytime for Ages (\d+)-(\d+)$/g, "Preschool Storytime for Ages $1–$2"],
     ],
     attendanceNote: [
       SCCLD_BABY_SIGN_AGE_EDIT,
@@ -5742,6 +5786,28 @@ const EDITS = {
       ["We will meet on Monday November", "We will meet on Monday, November"],
       ["As a parent or caregiver, it is mandatory to stay", "As a parent or caregiver, you must stay"],
       ["The early literacy focus is on longer picture books and flannel board stories and other storytelling activities and fingerplays.", "The early literacy focus is on longer picture books, flannel board stories, other storytelling activities, and fingerplays."],
+      [
+        "This thirty-minute story time is geared for preschoolers ages 3, 4, and 5. " +
+          "The early literacy focus is on longer picture books, flannel board stories, other storytelling activities, and fingerplays.",
+        "This thirty-minute storytime helps preschoolers ages 3, 4, and 5 build early literacy skills through longer picture books, flannel board stories, fingerplays, and other storytelling activities.",
+      ],
+      [
+        /Let's play with stickers! Drop in between (\d+:\d+) pm and (\d+:\d+) pm to create a picture using stickers\./g,
+        "Drop in between $1 PM and $2 PM to make a picture with stickers.",
+      ],
+      [
+        /Join us for Noon Year's Eve, where we'll count down to the new year - at noon, instead of midnight\. We'll kick off our celebration at (\d+:\d+) am, with fun kid-friendly crafts \(designed for kids ages (\d+)-(\d+)\) and plenty of dance music\. Then, just before noon, we'll start our countdown to (\d+), and finish with a celebratory balloon drop\./g,
+        "Noon Year's Eve starts at $1 AM with dance music and crafts for children ages $2–$3. Just before noon, we'll count down to $4 and finish with a balloon drop.",
+      ],
+      [
+        /This family program is designed for those with kids ages (\d+)-(\d+)\. This program is free, with limited capacity\./g,
+        "This free program is designed for families with children ages $1–$2. Space is limited.",
+      ],
+      [
+        /A monthly discussion of the best in mystery fiction\. Please join us on the first Wednesday of each month at (\d+:\d+) am\./g,
+        "Discuss mystery novels on the first Wednesday of each month at $1 AM.",
+      ],
+      ["A Beautiful Blue Death, by Charles Finch.", "A Beautiful Blue Death by Charles Finch."],
       ["In November the Cupertino Library Adult Book Discussion Group", "In November, the Cupertino Library Adult Book Discussion Group"],
       ["Nobel Prize winning author, Abdulrazak Gurnah.", "Nobel Prize-winning author Abdulrazak Gurnah."],
       ["the East African Island of Zanzibar.", "the East African island of Zanzibar."],
@@ -5998,6 +6064,18 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Hear picture books, flannel board stories, and fingerplays with your preschooler at this early literacy storytime.",
+        "Enjoy picture books and flannel board stories with your preschooler and join in the fingerplays.",
+      ],
+      [
+        "Count down to the new year at noon with your kids, a midday celebration that ends well before bedtime.",
+        "Count down to the new year with your kids at noon, well before bedtime.",
+      ],
+      [
+        "Join a monthly discussion of mystery fiction, with A Beautiful Blue Death by Charles Finch as this month's book.",
+        "Discuss Charles Finch's A Beautiful Blue Death at this month's mystery book club meeting.",
+      ],
+      [
         "Bring your baby to hear stories, songs, and fingerplays, then stay for playtime after.",
         "Bring your baby for stories, songs, and fingerplays, then stay for playtime.",
       ],
@@ -6239,6 +6317,7 @@ const EDITS = {
       ],
       // The verified signup warning can move to the attendance note before this pass.
       ["Room capacity is limited so please arrive on time.", "Space is limited, so please arrive on time."],
+      ["We'll ring in the new year with crafts, dancing and music,", "We'll ring in the new year with crafts, dancing, and music,"],
       ["From New York, Oberlin, Stanford and points in between,", "From New York, Oberlin, Stanford, and points in between,"],
       [
         "Here are the dates for 2027: January 2; March 6; May 1; July 3; September 4; November 6.",
@@ -6622,6 +6701,14 @@ const EDITS = {
     blurb: [
       PALO_ALTO_FREDERICK_FIFE_AUTHOR_EDIT,
       [
+        "Hear Nathan's Fearless Five, a patron favorite group dressed in black, play a special 90-minute concert in the Embarcadero Room.",
+        "Nathan's Fearless Five, a library favorite, returns dressed in black for a 90-minute concert in the Embarcadero Room.",
+      ],
+      [
+        "Count down to noon with your little ones and watch a ball and bubble drop, no midnight bedtime required.",
+        "Count down to noon with your little ones and watch the ball and bubble drop without staying up until midnight.",
+      ],
+      [
         "Stretch through chair exercises with local yoga teacher Patricia Becker, aimed at loosening joints and building flexibility, cognition, and strength.",
         "Join local yoga teacher Patricia Becker for chair exercises designed to loosen joints, improve flexibility and cognition, and build strength.",
       ],
@@ -6827,6 +6914,14 @@ const EDITS = {
       [/^Ages (\d+)\+; select the afternoon teen\/adult workshop when registering\.$/g, "Ages $1+. When registering, choose the afternoon workshop for teens and adults."],
     ],
     blurb: [
+      [
+        "Join an AIA year-end giving event benefiting Loaves and Fishes, with Mayor Matt Mahan as chief guest and an RSVP link provided.",
+        "Use the RSVP link to join Mayor Matt Mahan, the guest of honor at AIA's year-end benefit for Loaves and Fishes.",
+      ],
+      [
+        "Watch Stanford women's basketball host Arizona State, with holiday photo ops, in-game contests, and a toy drive at the gates for a new, unwrapped toy.",
+        "Stanford hosts Arizona State in women's basketball. Take holiday photos, enter in-game contests, and bring a new, unwrapped toy to the gates for the toy drive.",
+      ],
       [
         "Make holiday gift bows from old books, with supplies available first-come, first-served.",
         "Turn old books into holiday gift bows. Participants get supplies in order of arrival.",
@@ -7162,6 +7257,28 @@ const EDITS = {
     ],
     description: [
       [
+        "AIA year-end giving event with Mayor Matt Mahan as chief guest, benefiting Loaves and Fishes. An RSVP link is provided.",
+        "AIA's year-end event benefits Loaves and Fishes. Mayor Matt Mahan is the guest of honor. Use the link to RSVP.",
+      ],
+      [
+        "4th annual holiday market from San José Made with 250+ makers, artists, designers and bakers, plus a Mini Cat Town Kitten Lounge. " +
+          "Free admission, all ages. Runs Dec 12-13, 11 AM-6 PM each day.",
+        "San José Made's 4th annual holiday market features 250+ makers, artists, designers, and bakers, plus the Mini Cat Town Kitten Lounge. " +
+          "Market admission is free for all ages. The market runs Dec. 12–13 from 11 AM to 6 PM each day.",
+      ],
+      [
+        "Stanford hosts Sacramento State, Washington and Arizona State for Senior Day.",
+        "Stanford hosts Sacramento State, Washington, and Arizona State for Senior Day.",
+      ],
+      [
+        "The Glenn Miller Orchestra performs its timeless hits along with holiday favorites. Ticketed.",
+        "The Glenn Miller Orchestra plays its classic hits and holiday favorites. Tickets are required.",
+      ],
+      [
+        "A 55-minute introduction to ballet designed especially for young children. Ticketed.",
+        "This 55-minute performance introduces young children to ballet. Tickets are required.",
+      ],
+      [
         "A sing-along of Handel's Messiah with a full orchestra, where the audience is the chorus and anyone can sing the solos. " +
           "Covers all of Part 1 plus selections from Parts 2 and 3, including the Hallelujah Chorus.",
         "Sing Handel's Messiah with a full orchestra. The audience sings the choruses, and anyone can sing a solo. " +
@@ -7291,6 +7408,7 @@ const EDITS = {
         /Tickets go on sale to the general public ([A-Z][a-z]+ \d{1,2}, \d{4}) at /g,
         "Tickets go on sale to the general public on $1, at ",
       ],
+      [/(Tickets go on sale to the general public on [A-Z][a-z]+ \d{1,2}, \d{4}, at \d+) pm PST\./g, "$1 PM PST."],
       ["photos with Santa, kids activities, a new holiday train ride", "photos with Santa, activities for kids, a new holiday train ride"],
       [
         "The tree is lit at 6:50 p.m., and the 2026 Honorary Tree Lighter, Andy Ratermann, is recognized by the Mayor.",
@@ -8577,6 +8695,10 @@ const EDITS = {
       [
         "Join Santa Clara Women's Basketball as the Broncos take on Portland on Saturday, January 2, at 1:00 PM at the Leavey Center!",
         "Santa Clara's women's basketball team hosts Portland at the Leavey Center on Saturday, January 2, at 1:00 PM.",
+      ],
+      [
+        "Join Santa Clara Men's Basketball as the Broncos take on San Francisco on Thursday, January 7, at 8:00 PM at the Leavey Center!",
+        "Santa Clara's men's basketball team hosts San Francisco at the Leavey Center on Thursday, January 7, at 8:00 PM.",
       ],
       [
         /^I ?Sing's December Concert [-–—] Night Three\.?$/gi,

@@ -1,0 +1,555 @@
+{
+  "baseRevision": "22c0bfcf0dc5ab0f610a95ea238bb22d558cdb41",
+  "priorPhraseEdits": [
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "before": "This thirty-minute story time is geared for preschoolers ages 3, 4, and 5. The early literacy focus is on longer picture books, flannel board stories, other storytelling activities, and fingerplays.",
+      "after": "This thirty-minute storytime helps preschoolers ages 3, 4, and 5 build early literacy skills through longer picture books, flannel board stories, fingerplays, and other storytelling activities."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "before": "A monthly discussion of the best in mystery fiction. Please join us on the first Wednesday of each month at 10:15 am.",
+      "after": "Discuss mystery novels on the first Wednesday of each month at 10:15 AM."
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "before": "We'll ring in the new year with crafts, dancing and music,",
+      "after": "We'll ring in the new year with crafts, dancing, and music,"
+    }
+  ],
+  "cases": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-69cd48c08089f23c6765fcc4",
+          "title": "Job Interview Coaching for Adults & Teens",
+          "venue": "East SJ Carnegie Library",
+          "url": "https://sjpl.bibliocommons.com/events/69cd48c08089f23c6765fcc4",
+          "date": "2026-12-12",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        }
+      ],
+      "refreshed": "Got a callback for a job interview? Meet one-on-one with Daniel, an experienced job interview coach who will review your resume and conduct a mock interview. Be ready to share a current resume and the job description. If you can, dress as you would for the interview. Registration is required and closes the Thursday before the program. The confirmation email includes a link to choose a time for Saturday. Each session lasts one hour, with 15-30 minutes for the interview and 30-45 minutes for feedback. Choose one of these time slots: 10:00 - 11:00 am or 11:00 am - 12:00 pm. A 5-minute buffer allows for setup and helps keep appointments from overlapping. Resumes and job position descriptions are reviewed in advance. Please email documents to Jeff.Tibayan@sjlibrary.org by 5 PM on the Thursday before your Saturday session. This gives Daniel enough time to prepare job interview materials. Registration Information: Please register using a valid email address. Double-check that your email address is correct before confirming your registration.",
+      "reviewed": "Got a callback for a job interview? Meet one-on-one with Daniel, an experienced job interview coach who will review your resume and conduct a mock interview. Be ready to share a current resume and the job description. If you can, dress as you would for the interview. Registration is required and closes the Thursday before the program. The confirmation email includes a link to choose a time for Saturday. Each session lasts one hour, with 15–30 minutes for the interview and 30–45 minutes for feedback. Choose either 10:00–11:00 AM or 11:00 AM–12:00 PM. A 5-minute buffer allows for setup and helps keep appointments from overlapping. Resumes and job position descriptions are reviewed in advance. Please email documents to Jeff.Tibayan@sjlibrary.org by 5 PM on the Thursday before your Saturday session. This gives Daniel enough time to prepare job interview materials. Registration Information: Please register using a valid email address. Double-check that your email address is correct before confirming your registration."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sjpl-6aecbae0938566ae4f579829",
+          "title": "1-on-1 Tech Help",
+          "venue": "Bascom Library",
+          "url": "https://sjpl.bibliocommons.com/events/6aecbae0938566ae4f579829",
+          "date": "2026-12-14",
+          "time": "3:00 PM",
+          "endTime": "5:00 PM"
+        },
+        {
+          "id": "sjpl-6aecbae0938566ae4f57982a",
+          "title": "1-on-1 Tech Help",
+          "venue": "Bascom Library",
+          "url": "https://sjpl.bibliocommons.com/events/6aecbae0938566ae4f57982a",
+          "date": "2026-12-16",
+          "time": "3:00 PM",
+          "endTime": "5:00 PM"
+        }
+      ],
+      "refreshed": "Get one-on-one help from a tech mentor with computer basics, sending email, or setting up a Zoom meeting, by appointment only.",
+      "reviewed": "A tech mentor can help you with computer basics, email, or Zoom. One-on-one sessions are by appointment only."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "attendanceNote",
+      "events": [
+        {
+          "id": "sjpl-6aecbae0938566ae4f579829",
+          "title": "1-on-1 Tech Help",
+          "venue": "Bascom Library",
+          "url": "https://sjpl.bibliocommons.com/events/6aecbae0938566ae4f579829",
+          "date": "2026-12-14",
+          "time": "3:00 PM",
+          "endTime": "5:00 PM"
+        },
+        {
+          "id": "sjpl-6aecbae0938566ae4f57982a",
+          "title": "1-on-1 Tech Help",
+          "venue": "Bascom Library",
+          "url": "https://sjpl.bibliocommons.com/events/6aecbae0938566ae4f57982a",
+          "date": "2026-12-16",
+          "time": "3:00 PM",
+          "endTime": "5:00 PM"
+        }
+      ],
+      "refreshed": "BY APPOINTMENT ONLY Please call the branch or email staff to schedule an appointment.",
+      "reviewed": "By appointment only. Call the branch or email staff to book a time."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6a2311ff3233d28b1b2d124d",
+          "title": "Family Storytime and Stay & Play",
+          "venue": "Seven Trees Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a2311ff3233d28b1b2d124d",
+          "date": "2026-12-14",
+          "time": "5:30 PM",
+          "endTime": "6:30 PM"
+        }
+      ],
+      "refreshed": "Children of all ages and their families can build early literacy skills through stories, songs, rhymes, fingerplays, and movement. After storytime, families are invited to Stay & Play. The storytime librarian will be in the Children's Room with special toys until 6:30 pm. Meet new friends, play with toys, chat, get book recommendations, and maybe even create something! Storytime: 5:30-6:00 PM; Stay & Play: 6:00-6:30 PM. Free, with limited capacity. This program is developed to align with the Early Education Quality Standards.",
+      "reviewed": "Children of all ages and their families can build early literacy skills through stories, songs, rhymes, fingerplays, and movement. After storytime, families are invited to Stay & Play. The storytime librarian will be in the Children's Room with special toys until 6:30 PM. Meet new friends, play with toys, chat, get book recommendations, and maybe even create something! Storytime runs from 5:30 to 6:00 PM. Stay & Play runs from 6:00 to 6:30 PM. Free, with limited capacity. This program is developed to align with the Early Education Quality Standards."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6aa33c4888820d0031702abb",
+          "title": "Volunteer Away Your Fines as a Branch Buddy",
+          "venue": "Evergreen Library",
+          "url": "https://sjpl.bibliocommons.com/events/6aa33c4888820d0031702abb",
+          "date": "2026-12-16",
+          "time": "5:00 PM",
+          "endTime": "6:00 PM"
+        }
+      ],
+      "refreshed": "Every now and then, libraries need a little extra love from the communities they serve. Register to volunteer away your library fines at a rate of $20 per hour by helping us tidy and clean the Evergreen library as a Branch Buddy. This is a perfect opportunity for anyone interested in volunteering away their library fines or gaining service hours for school or work. You do not need to have fines to participate. Details and Requirements: Must be able to commit to the full session; Anyone under the age of 15 must volunteer with a parent/guardian; No experience or special skills are necessary; Training and supplies will be provided.",
+      "reviewed": "Register to help clean Evergreen Library as a Branch Buddy. You can work off library fines at $20 per hour or earn service hours for school or work. You can volunteer even if you have no fines. Volunteers must commit to the full session. Anyone under 15 must volunteer with a parent or guardian. No experience or special skills are needed. Training and supplies are provided."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sjpl-6aa33c4888820d0031702abb",
+          "title": "Volunteer Away Your Fines as a Branch Buddy",
+          "venue": "Evergreen Library",
+          "url": "https://sjpl.bibliocommons.com/events/6aa33c4888820d0031702abb",
+          "date": "2026-12-16",
+          "time": "5:00 PM",
+          "endTime": "6:00 PM"
+        }
+      ],
+      "refreshed": "Help tidy and clean the Evergreen library as a Branch Buddy, earning credit toward your fines at $20 per hour.",
+      "reviewed": "Help clean Evergreen Library as a Branch Buddy and earn $20 per hour toward your fines."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sccl-6b1219a212cb5700450a60ce",
+          "title": "Paint by Stickers for Ages 5–12",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/events/6b1219a212cb5700450a60ce",
+          "date": "2026-12-29",
+          "time": "2:00 PM",
+          "endTime": "3:00 PM"
+        }
+      ],
+      "refreshed": "Let's play with stickers! Drop in between 2:00 pm and 3:00 pm to create a picture using stickers. This program is for children ages 5 to 12. All materials will be provided while supplies last. If the program is at full capacity, participants will be added to a waitlist until a spot opens up. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "Drop in between 2:00 PM and 3:00 PM to make a picture with stickers. This program is for children ages 5 to 12. All materials will be provided while supplies last. If the program is at full capacity, participants will be added to a waitlist until a spot opens up. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sccl-6ae64f3d9d27a0004554c2e9",
+          "title": "Noon Year's Eve!",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/events/6ae64f3d9d27a0004554c2e9",
+          "date": "2026-12-31",
+          "time": "11:30 AM",
+          "endTime": "12:30 PM"
+        }
+      ],
+      "refreshed": "Celebrate New Year's Eve with your kiddo without staying up past bedtime! Join us for Noon Year's Eve, where we'll count down to the new year - at noon, instead of midnight. We'll kick off our celebration at 11:30 am, with fun kid-friendly crafts (designed for kids ages 2-8) and plenty of dance music. Then, just before noon, we'll start our countdown to 2027, and finish with a celebratory balloon drop. This family program is designed for those with kids ages 2-8. This program is free, with limited capacity. Vehicle parking may be limited. A small number of strollers may be parked outside the Children's Room; no strollers in the Community Room, please. We will be playing family-friendly dance music throughout this program. Additionally, balloons may pop at our balloon drop. Let the librarian know if you would like to borrow a pair of ear defenders for your child. This event may be visually busy, with kids at different activity stations, using bright colors and craft supplies. Crafts at this event may include the use of glue, tape, paint, and other supplies that may be wet or sticky. Children are always free to skip these activities if they prefer. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "Celebrate New Year's Eve with your kiddo without staying up past bedtime! Noon Year's Eve starts at 11:30 AM with dance music and crafts for children ages 2–8. Just before noon, we'll count down to 2027 and finish with a balloon drop. This free program is designed for families with children ages 2–8. Space is limited. Vehicle parking may be limited. A small number of strollers may be parked outside the Children's Room; no strollers in the Community Room, please. We will be playing family-friendly dance music throughout this program. Additionally, balloons may pop at our balloon drop. Let the librarian know if you would like to borrow a pair of ear defenders for your child. This event may be visually busy, with kids at different activity stations, using bright colors and craft supplies. Crafts at this event may include the use of glue, tape, paint, and other supplies that may be wet or sticky. Children are always free to skip these activities if they prefer. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sccl-6ae64f3d9d27a0004554c2e9",
+          "title": "Noon Year's Eve!",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/events/6ae64f3d9d27a0004554c2e9",
+          "date": "2026-12-31",
+          "time": "11:30 AM",
+          "endTime": "12:30 PM"
+        }
+      ],
+      "refreshed": "Count down to the new year at noon with your kids, a midday celebration that ends well before bedtime.",
+      "reviewed": "Count down to the new year with your kids at noon, well before bedtime."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "title",
+      "events": [
+        {
+          "id": "sccl-6b05d52b614b8b0045f9f202",
+          "title": "Preschool Storytime for Ages 3-5",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/6b05d52b614b8b0045f9f202",
+          "date": "2027-01-14",
+          "time": "6:30 PM",
+          "endTime": "7:30 PM"
+        }
+      ],
+      "refreshed": "Preschool Storytime for Ages 3-5",
+      "reviewed": "Preschool Storytime for Ages 3–5"
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sccl-6b05d52b614b8b0045f9f202",
+          "title": "Preschool Storytime for Ages 3-5",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/6b05d52b614b8b0045f9f202",
+          "date": "2027-01-14",
+          "time": "6:30 PM",
+          "endTime": "7:30 PM"
+        }
+      ],
+      "refreshed": "This thirty-minute story time is geared for preschoolers ages 3, 4, and 5. The early literacy focus is on longer picture books, flannel board stories, other storytelling activities, and fingerplays. Children's librarians also share kindergarten readiness resources with caregivers. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "This thirty-minute storytime helps preschoolers ages 3, 4, and 5 build early literacy skills through longer picture books, flannel board stories, fingerplays, and other storytelling activities. Children's librarians also share kindergarten readiness resources with caregivers. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sccl-6b05d52b614b8b0045f9f202",
+          "title": "Preschool Storytime for Ages 3-5",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/6b05d52b614b8b0045f9f202",
+          "date": "2027-01-14",
+          "time": "6:30 PM",
+          "endTime": "7:30 PM"
+        }
+      ],
+      "refreshed": "Hear picture books, flannel board stories, and fingerplays with your preschooler at this early literacy storytime.",
+      "reviewed": "Enjoy picture books and flannel board stories with your preschooler and join in the fingerplays."
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "paloalto-6ad7a697295d793e2d1803ec",
+          "title": "Performance: Nathan's Fearless Five Returns!",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6ad7a697295d793e2d1803ec",
+          "date": "2026-12-19",
+          "time": "2:00 PM",
+          "endTime": "3:30 PM"
+        }
+      ],
+      "refreshed": "Hear Nathan's Fearless Five, a patron favorite group dressed in black, play a special 90-minute concert in the Embarcadero Room.",
+      "reviewed": "Nathan's Fearless Five, a library favorite, returns dressed in black for a 90-minute concert in the Embarcadero Room."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6a99d552aafa610029615ffd",
+          "title": "Homework Club",
+          "venue": "Joyce Ellington Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a99d552aafa610029615ffd",
+          "date": "2026-12-16",
+          "time": "2:00 PM",
+          "endTime": "4:00 PM"
+        }
+      ],
+      "refreshed": "Need help with your homework or a subject in school? Students in kindergarten through 6th grade can come to Joyce Ellington Branch Library on Wednesdays from 2 to 4 pm to get free assistance. Students can get help with homework or school enrichment or use our Study Room as a space to work on school projects independently. Free. No registration required.",
+      "reviewed": "Students in kindergarten through 6th grade can get free help with homework and enrichment activities at Joyce Ellington Branch Library on Wednesdays from 2 to 4 PM. They can also work independently on school projects in the study room. No registration is required."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "title",
+      "events": [
+        {
+          "id": "sjpl-6abc1962035faf0033d92bd8",
+          "title": "Adaptive Activities - Let's Play Bingo",
+          "venue": "Educational Park Library",
+          "url": "https://sjpl.bibliocommons.com/events/6abc1962035faf0033d92bd8",
+          "date": "2026-12-15",
+          "time": "10:30 AM",
+          "endTime": "11:30 AM"
+        }
+      ],
+      "refreshed": "Adaptive Activities - Let's Play Bingo",
+      "reviewed": "Adaptive Activities: Let's Play Bingo"
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sjpl-6abc1962035faf0033d92bd8",
+          "title": "Adaptive Activities - Let's Play Bingo",
+          "venue": "Educational Park Library",
+          "url": "https://sjpl.bibliocommons.com/events/6abc1962035faf0033d92bd8",
+          "date": "2026-12-15",
+          "time": "10:30 AM",
+          "endTime": "11:30 AM"
+        }
+      ],
+      "refreshed": "Play bingo with teens and adults with developmental and intellectual disabilities, with caregivers welcome, and meet new friends along the way.",
+      "reviewed": "Teens and adults with developmental and intellectual disabilities can play bingo and make friends. Caregivers are welcome."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sccl-627322567d4ae18b7977b447",
+          "title": "The Whodunit? Mystery Book Club",
+          "venue": "Los Altos Library",
+          "url": "https://sccl.bibliocommons.com/events/627322567d4ae18b7977b447",
+          "date": "2027-01-06",
+          "time": "10:15 AM",
+          "endTime": "11:30 AM"
+        }
+      ],
+      "refreshed": "A monthly discussion of the best in mystery fiction. Please join us on the first Wednesday of each month at 10:15 am. This month's book is A Beautiful Blue Death, by Charles Finch.",
+      "reviewed": "Discuss mystery novels on the first Wednesday of each month at 10:15 AM. This month's book is A Beautiful Blue Death by Charles Finch."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sccl-627322567d4ae18b7977b447",
+          "title": "The Whodunit? Mystery Book Club",
+          "venue": "Los Altos Library",
+          "url": "https://sccl.bibliocommons.com/events/627322567d4ae18b7977b447",
+          "date": "2027-01-06",
+          "time": "10:15 AM",
+          "endTime": "11:30 AM"
+        }
+      ],
+      "refreshed": "Join a monthly discussion of mystery fiction, with A Beautiful Blue Death by Charles Finch as this month's book.",
+      "reviewed": "Discuss Charles Finch's A Beautiful Blue Death at this month's mystery book club meeting."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "events": [
+        {
+          "id": "inbound-99ba47f60fdb4c2a",
+          "title": "Giving Back to the Community Together",
+          "venue": "San Jose City Hall",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSdK2kdssjoZdm-F_i3ViJ5Xg62MGRg_LDAUOovSb_lklxPv1A/viewform?usp=sharing&ouid=100730361988559547788",
+          "date": "2026-12-15",
+          "time": "12:00 PM",
+          "endTime": null
+        }
+      ],
+      "refreshed": "AIA year-end giving event with Mayor Matt Mahan as chief guest, benefiting Loaves and Fishes. An RSVP link is provided.",
+      "reviewed": "AIA's year-end event benefits Loaves and Fishes. Mayor Matt Mahan is the guest of honor. Use the link to RSVP."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "inbound-99ba47f60fdb4c2a",
+          "title": "Giving Back to the Community Together",
+          "venue": "San Jose City Hall",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSdK2kdssjoZdm-F_i3ViJ5Xg62MGRg_LDAUOovSb_lklxPv1A/viewform?usp=sharing&ouid=100730361988559547788",
+          "date": "2026-12-15",
+          "time": "12:00 PM",
+          "endTime": null
+        }
+      ],
+      "refreshed": "Join an AIA year-end giving event benefiting Loaves and Fishes, with Mayor Matt Mahan as chief guest and an RSVP link provided.",
+      "reviewed": "Use the RSVP link to join Mayor Matt Mahan, the guest of honor at AIA's year-end benefit for Loaves and Fishes."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sjpl-6a1ddc8e4407827f8aa1e135",
+          "title": "Lawyers in the Library: Free Legal Advice by Phone",
+          "venue": "Online",
+          "url": "https://sjpl.bibliocommons.com/events/6a1ddc8e4407827f8aa1e135",
+          "date": "2026-12-16",
+          "time": "4:00 PM",
+          "endTime": "6:00 PM"
+        }
+      ],
+      "refreshed": "Book a free 20-minute phone consultation with an attorney through the online calendar; registration is required and sessions are in English.",
+      "reviewed": "Attorneys offer free 20-minute phone consultations in English. Registration through the online calendar is required."
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "paloalto-6a750a3788e9bf28003613ac",
+          "title": "Noon Year's Eve Celebration!",
+          "venue": "Mitchell Park Community Center (Adobe Room)",
+          "url": "https://paloalto.bibliocommons.com/events/6a750a3788e9bf28003613ac",
+          "date": "2026-12-31",
+          "time": "11:30 AM",
+          "endTime": "12:30 PM"
+        }
+      ],
+      "refreshed": "Not planning to stay up until midnight on New Year's Eve with your little ones? Then join us for a \"Noon\" Year's Eve celebration! We will count down to noon on Thursday, December 31, complete with a \"ball and bubble\" drop. We'll ring in the new year with crafts, dancing and music, so bring your party hats and noisemakers! Come dressed in party attire if you'd like! Space is limited, so please arrive on time. This event will take place in the Adobe Room of the Mitchell Park Community Center.",
+      "reviewed": "Not planning to stay up until midnight on New Year's Eve with your little ones? Then join us for a \"Noon\" Year's Eve celebration! We will count down to noon on Thursday, December 31, complete with a \"ball and bubble\" drop. We'll ring in the new year with crafts, dancing, and music, so bring your party hats and noisemakers! Come dressed in party attire if you'd like! Space is limited, so please arrive on time. This event will take place in the Adobe Room of the Mitchell Park Community Center."
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "paloalto-6a750a3788e9bf28003613ac",
+          "title": "Noon Year's Eve Celebration!",
+          "venue": "Mitchell Park Community Center (Adobe Room)",
+          "url": "https://paloalto.bibliocommons.com/events/6a750a3788e9bf28003613ac",
+          "date": "2026-12-31",
+          "time": "11:30 AM",
+          "endTime": "12:30 PM"
+        }
+      ],
+      "refreshed": "Count down to noon with your little ones and watch a ball and bubble drop, no midnight bedtime required.",
+      "reviewed": "Count down to noon with your little ones and watch the ball and bubble drop without staying up until midnight."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "events": [
+        {
+          "id": "inbound-001db0d3d05afe7e",
+          "title": "San Jose Winter Wonder Market",
+          "venue": "South Hall",
+          "url": "https://www.sanjosemade.com/pages/winter-wonder-market-2026",
+          "date": "2026-12-12",
+          "time": "11:00 AM",
+          "endTime": "6:00 PM"
+        }
+      ],
+      "refreshed": "4th annual holiday market from San José Made with 250+ makers, artists, designers and bakers, plus a Mini Cat Town Kitten Lounge. Free admission, all ages. Runs Dec 12-13, 11 AM-6 PM each day.",
+      "reviewed": "San José Made's 4th annual holiday market features 250+ makers, artists, designers, and bakers, plus the Mini Cat Town Kitten Lounge. Market admission is free for all ages. The market runs Dec. 12–13 from 11 AM to 6 PM each day.",
+      "sourceText": "4th annual holiday market from San José Made with 250+ makers, artists, designers and bakers, plus a Mini Cat Town Kitten Lounge. Free admission, all ages. Runs Dec 12-13, 11am-6pm each day."
+    },
+    {
+      "source": "Santa Clara University",
+      "field": "description",
+      "events": [
+        {
+          "id": "scu-6f26eb5a8b737bcd",
+          "title": "Santa Clara University Men's Basketball vs San Francisco",
+          "venue": "Leavey Event Center",
+          "url": "https://events.scu.edu/bronco-athletics/event/525204-santa-clara-university-mens-basketball-vs-san",
+          "date": "2027-01-07",
+          "time": "8:00 PM",
+          "endTime": "10:00 PM"
+        }
+      ],
+      "refreshed": "Join Santa Clara Men's Basketball as the Broncos take on San Francisco on Thursday, January 7, at 8:00 PM at the Leavey Center!",
+      "reviewed": "Santa Clara's men's basketball team hosts San Francisco at the Leavey Center on Thursday, January 7, at 8:00 PM."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "inbound-7445bf369390a15c",
+          "title": "Stanford Women's Basketball Holiday Celebration vs. Arizona State",
+          "venue": "Maples Pavilion",
+          "url": "https://tickets.gostanford.com/events/womens-basketball-vs-arizona-state-jmu0c4",
+          "date": "2026-12-17",
+          "time": "7:00 PM",
+          "endTime": null
+        }
+      ],
+      "refreshed": "Watch Stanford women's basketball host Arizona State, with holiday photo ops, in-game contests, and a toy drive at the gates for a new, unwrapped toy.",
+      "reviewed": "Stanford hosts Arizona State in women's basketball. Take holiday photos, enter in-game contests, and bring a new, unwrapped toy to the gates for the toy drive."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "events": [
+        {
+          "id": "inbound-5b9a8e7d3415c5de",
+          "title": "Mrs. Doubtfire at Broadway San Jose",
+          "venue": "San Jose Center for the Performing Arts",
+          "url": "https://broadwaysanjose.com/shows/mrs-doubtfire/",
+          "date": "2027-02-16",
+          "time": "7:30 PM",
+          "endTime": null
+        }
+      ],
+      "refreshed": "From February 16 to 21, 2027, Broadway San Jose presents Mrs. Doubtfire, a touring musical comedy based on the film. Tickets go on sale to the general public on December 4, 2026, at 12 pm PST.",
+      "reviewed": "From February 16 to 21, 2027, Broadway San Jose presents Mrs. Doubtfire, a touring musical comedy based on the film. Tickets go on sale to the general public on December 4, 2026, at 12 PM PST.",
+      "sourceText": "Broadway San Jose presents the touring musical comedy Mrs. Doubtfire, based on the film, February 16-21, 2027. Tickets go on sale to the general public December 4, 2026 at 12 pm PST."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "events": [
+        {
+          "id": "inbound-f1d3754bc3a58a63",
+          "title": "Stanford Women's Gymnastics Quad Meet and Senior Day",
+          "venue": "Maples Pavilion",
+          "url": "https://tickets.gostanford.com/events/womens-gymnastics-quad-meet-arizona-state-sacram-maub6a",
+          "date": "2027-03-14",
+          "time": "2:00 PM",
+          "endTime": null
+        }
+      ],
+      "refreshed": "Stanford hosts Sacramento State, Washington and Arizona State for Senior Day. T-shirts are available while supplies last.",
+      "reviewed": "Stanford hosts Sacramento State, Washington, and Arizona State for Senior Day. T-shirts are available while supplies last."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "events": [
+        {
+          "id": "inbound-ba90f096e6e739f5",
+          "title": "In the Christmas Mood with the Glenn Miller Orchestra",
+          "venue": "San Jose Civic",
+          "url": "https://tickets.tsjticketing.org/shop/tickets/series/glennmillerorchestra",
+          "date": "2026-12-11",
+          "time": "7:00 PM",
+          "endTime": null
+        }
+      ],
+      "refreshed": "The Glenn Miller Orchestra performs its timeless hits along with holiday favorites. Ticketed.",
+      "reviewed": "The Glenn Miller Orchestra plays its classic hits and holiday favorites. Tickets are required."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "events": [
+        {
+          "id": "inbound-b396f1a82e3764ed",
+          "title": "Once Upon a Nutcracker",
+          "venue": "Center for the Performing Arts",
+          "url": "https://www.eventbrite.com/e/once-upon-a-nutcracker-family-friendly-ballet-for-all-ages-tickets-1999617455638?aff=odeimcmailchimp",
+          "date": "2026-12-11",
+          "time": "1:00 PM",
+          "endTime": null
+        }
+      ],
+      "refreshed": "A 55-minute introduction to ballet designed especially for young children. Ticketed.",
+      "reviewed": "This 55-minute performance introduces young children to ballet. Tickets are required."
+    }
+  ]
+}
