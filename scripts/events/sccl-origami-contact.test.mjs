@@ -9,7 +9,12 @@ import { resolveEventBlurbs } from "../../src/lib/south-bay/eventBlurbs.mjs";
 const fixture = JSON.parse(readFileSync(new URL("../lib/fixtures/sccl-origami-contact-2026-11-19.json", import.meta.url)));
 const expectedDescription = fixture.publishedBefore.description.replace("(408) 540-3947 7", "(408) 540-3947");
 
-test("the captured SCCLD source survives repeated imports with only its verified phone repaired", async t => {
+const publishedDescription = expectedDescription.replace(
+  "For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event.",
+  "To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event.",
+);
+
+test("repeated SCCLD imports repair only the verified phone before editing the accessibility notice", async t => {
   t.mock.timers.enable({ apis: ["Date"], now: new Date(fixture.retrievedAt) });
   const original = structuredClone(fixture);
   t.mock.method(globalThis, "fetch", async url => {
@@ -38,10 +43,11 @@ test("the captured SCCLD source survives repeated imports with only its verified
       ...normalized,
       description: normalized.description.replace("(408) 540-3947 7", "(408) 540-3947"),
     }, "every other field and all surrounding prose remain unchanged");
-    const rows = [corrected];
+    const rows = [{ ...corrected }];
     await resolveEventBlurbs(rows, { enabled: false });
+    assert.equal(rows[0].description, corrected.description);
     const published = polishReviewedEventCopy(rows[0]);
-    assert.equal(published.description, expectedDescription);
+    assert.deepEqual(published, { ...rows[0], description: publishedDescription });
     assert.deepEqual(applyVerifiedEventFacts(published), published);
   }
   assert.deepEqual(fixture, original, "captured publisher evidence remains immutable");

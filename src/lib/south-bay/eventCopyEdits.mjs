@@ -4373,6 +4373,22 @@ const EDITS = {
         "Spend an hour discussing and analyzing short stories, poetry, and essays. Contact the librarian before each discussion to get the materials. " +
           "Participants are expected to write a response to the readings. Drinks and other refreshments will be served at each meeting.",
       ],
+      [
+        "Baby Lapsit invites newborns, infants, babies, and their caregivers to learn together by strengthening their relationship with each other through stories, songs, bounces, tickles, rhymes, books, and play.",
+        "Babies and their caregivers can learn and bond through stories, songs, bounces, tickles, rhymes, books, and play.",
+      ],
+      [
+        /After [Ss]torytime concludes, we invite you to Stay & Play[.!]/g,
+        "After storytime, families are invited to Stay & Play.",
+      ],
+      [
+        /The [Ss]torytime librarian will join in the fun with special toys, giving babies and parents time to connect\./g,
+        "The librarian will join babies and parents for playtime with special toys.",
+      ],
+      [
+        "Each week of STEM Saturday brings a new set of tasks to challenge us. Sessions are not related, so participants should register for each session they wish to attend.",
+        "Each STEM Saturday session has its own activities. Register separately for each session you want to attend.",
+      ],
     ],
     blurb: [
       [
@@ -4915,6 +4931,23 @@ const EDITS = {
         "Learn to play Taiwanese Mahjong, from setting up and identifying tiles to making sets and winning a game. No registration " +
           "needed.",
       ],
+      [
+        "Learn chess basics, practice strategies, solve puzzles and play friendly matches at the kids' chess club, with all skill levels welcome.",
+        "Kids of all skill levels can learn chess basics, practice strategies, solve puzzles, and play friendly matches.",
+      ],
+      ["LEGO and Duplo bricks", "LEGO and DUPLO bricks"],
+      [
+        "Meet Santa and Councilmember Tordillos, hear a festive storytime, pose for photos, and pick up goody bags, with holiday crafts in the Community Room.",
+        "Meet Santa and Councilmember Tordillos at the holiday celebration. Enjoy storytime, photos with Santa, goody bags for kids, and crafts in the Community Room.",
+      ],
+      [
+        "Get help in Spanish with your resume and with searching for job opportunities at the Biblioteca Latinoamericana.",
+        "Get help in Spanish with your résumé and job search at the Biblioteca Latinoamericana.",
+      ],
+      [
+        "Make a Christmas-themed button by picking or creating your own design, free and with no registration required.",
+        "Choose or create a design for a Christmas button. The activity is free and requires no registration.",
+      ],
     ],
   },
   "Linden Tree Books": {
@@ -5012,6 +5045,10 @@ const EDITS = {
       [
         /Trains leave at (\d{1,2}:\d{2} and \d{1,2}:\d{2} [AP]M) from in front of the Boardwalk's Merry-Go-Round, and each ticket includes /g,
         "Board in front of the Boardwalk's Merry-Go-Round for departures at $1. Each ticket includes ",
+      ],
+      [
+        "The cars are unheated and trains run rain or shine, so bring a jacket.",
+        "Bring a jacket. The cars are unheated, and trains run rain or shine.",
       ],
     ],
     blurb: [
@@ -6434,6 +6471,11 @@ const EDITS = {
         /If you can attend(?: this meeting, please|,) register online and pick up your copy of the book at the Children's Reference Desk at either Los Altos or Woodland Library\. Please read the book before our meeting\./g,
         "If you plan to attend, register online. Pick up your copy from the Children's Reference Desk at Los Altos Library or Woodland Library. Please read the book before we meet.",
       ],
+      // A second prose pass strips standalone "register online" sentences.
+      [
+        "If you plan to attend, register online. Pick up your copy from the Children's Reference Desk",
+        "If you plan to attend, sign up online. Pick up your copy from the Children's Reference Desk",
+      ],
       [
         "Please read the book before we meet. We'll discuss the book and do a related activity at the meeting.",
         "Please read the book before we meet. We'll discuss it and do a related activity.",
@@ -6452,6 +6494,18 @@ const EDITS = {
         "Los Altos Library invites kids and their families to count down to the new year at noon.",
       ],
       ["Join us for a hilarious show with lots of puppets, magic, and FUN for the whole family!", "The whole family can enjoy a comedy show with puppets and magic."],
+      [
+        /For accessibility accommodations \(e\.g\., ASL\), please fill out the online form at sccld\.org\/accessibility (?:(\d+)\+|at least (\d+)) days prior to the event\./g,
+        (_match, plusDays, minimumDays) => `To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least ${plusDays ?? minimumDays} days before the event.`,
+      ],
+      [
+        /Read it and meet us on ((?:Monday, )?[A-Z][a-z]+ \d{1,2})(?:st|nd|rd|th) at (\d{1,2}(?::\d{2})? [AP]M) in the Auditorium of Milpitas Library\./g,
+        (_match, date, time) => `Read the book before we meet on ${date}${date.includes(",") ? "," : ""} at ${time} in the Milpitas Library auditorium.`,
+      ],
+      [
+        /Please sign up in person beginning (Tuesday, [A-Z][a-z]+ \d{1,2})(?:st|nd|rd|th) at the Cupertino Library Children's Reference Desk\./g,
+        "In-person signup opens $1, at the Cupertino Library Children's Reference Desk.",
+      ],
     ],
     blurb: [
       [", with no registration or sign-up required.", ". No registration is required."],
@@ -7154,6 +7208,11 @@ const EDITS = {
         "Building with LEGO bricks introduces young children to engineering and art, both part of STEAM. As they play, children " +
           "practice solving problems and working together while developing confidence and creativity.",
       ],
+      ["the next generation of future scientists and innovators", "the next generation of scientists and innovators"],
+      [
+        /(?:Make sure to follow|Follow) us on YouTube for more stories, songs and rhymes, including a playlist of all of our favorite songs to sing!/g,
+        "Follow us on YouTube for more stories, songs, and rhymes, including a playlist of our favorite songs.",
+      ],
     ],
     blurb: [
       [
@@ -7773,6 +7832,22 @@ const EDITS = {
         "Stanford hosts Arizona State in women's basketball. Enjoy holiday photos, contests, and a toy drive. Early arrivals get " +
           "free sweaters while supplies last.",
       ],
+      [
+        "Make ornaments from book pages in a free Pacific Art League workshop at the Huddle at Google Visitor Experience.",
+        "Turn book pages into ornaments at Pacific Art League's free workshop in The Huddle at Google Visitor Experience.",
+      ],
+      [
+        "Learn how bones, joints, the brain, spinal cord and nerves work together from teen presenters, with a short lecture and hands-on activities.",
+        "In a short talk, teens explain how bones, joints, the brain, the spinal cord, and nerves work together. Hands-on activities follow.",
+      ],
+      [
+        /See (\d+ to \d+) projection-based interactive artworks on neurons and networks by SJSU ART (\d+) students, with music by Column, at no cost\./g,
+        "See $1 interactive works of projection art by SJSU ART $2 students. The free show explores neurons and networks with music by Column.",
+      ],
+      [
+        "Learn iPhone and Android emergency features like SOS calls, emergency contacts and Medical ID from a high school volunteer, with your own device for practice.",
+        "A high school volunteer explains SOS calls, emergency contacts, and Medical ID on iPhone and Android phones. Bring your phone if you'd like to practice.",
+      ],
     ],
     description: [
       [
@@ -8265,6 +8340,18 @@ const EDITS = {
         "Fans can get up to two free kids' tickets with the purchase of a paid adult ticket.",
         "Fans can get up to two free kids' tickets with each paid adult ticket.",
       ],
+      [
+        "Make ornaments from book pages in this free Pacific Art League workshop at the Huddle at Google Visitor Experience.",
+        "Pacific Art League hosts a free workshop in The Huddle at Google Visitor Experience. Learn to make ornaments from book pages.",
+      ],
+      [
+        /Teen presenters lead a hands-on anatomy session for kids on how bones, joints, the brain, spinal cord, and nerves work together, with a short lecture followed by activities\. For children in (\d+(?:st|nd|rd|th)) grade and up\./g,
+        "Teens give a short talk on how bones, joints, the brain, the spinal cord, and nerves work together. Hands-on activities follow. The program is for children in $1 grade and up.",
+      ],
+      [
+        /Free after-hours showcase of (\d+–\d+) projection-based interactive artworks by San José State University ART (\d+) students, themed around neurons and networks, with music by Column\./g,
+        "This free after-hours showcase features $1 interactive works of projection art by San José State University ART $2 students. The works explore neurons and networks. Column provides the music.",
+      ],
     ],
   },
   "SJSU Events": {
@@ -8276,6 +8363,7 @@ const EDITS = {
       ["Msidt Open House", "MSIDT Open House"],
       ["Mlis Open House", "MLIS Open House"],
       [/\bUnlv\b/g, "UNLV"],
+      [/^Stack Infrastructure Hiring Event$/g, "STACK Infrastructure Hiring Event"],
     ],
     venue: [
       ["560/Reading Room, 5th Floor, SJSU Special Collections & Archives", "SJSU Special Collections & Archives, Reading Room 560 (5th Floor)"],
@@ -8409,6 +8497,7 @@ const EDITS = {
         "Drop in to explore and create at the AI Center for Civic and Social Good in King Library.",
       ],
       ["Hear Noelle Henderson perform her senior clarinet recital", "Hear Noelle Henderson give her senior clarinet recital"],
+      ["Meet Stack Infrastructure recruiters", "Meet STACK Infrastructure recruiters"],
     ],
   },
   "Ticketmaster": {
