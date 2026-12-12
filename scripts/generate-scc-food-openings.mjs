@@ -173,6 +173,7 @@ const VENUE_ADDRESS_PATTERNS = /\bAIRPORT\s+BL(?:VD)?\b|\bSJC\b|\bTERM(INAL)?\s+
 // doesn't match the brand (e.g. "SWEET GREENS" plural → "sweetgreen" actual chain).
 const NAME_OVERRIDES = {
   "SR0881648": "sweetgreen",
+  "SR0884058": "Hikalogy Cake & Desserts", // https://eservices.sccgov.org/FacilityInspection/Home/ShowDetail/PR0304167
   "SR0881910": "CoCo Ichibanya Curry House",
   "SR0884144": "Qamaria Yemeni Coffee", // SCC record truncates name to "...Coffee Ti"
   "SR0884719": "FujiSan Sushi @ Tawa1702",
@@ -551,6 +552,7 @@ export function cleanName(raw) {
     .replace(/\bLlc\b/g, "LLC")
     .replace(/\bInc\b/g, "Inc.")
     .replace(/\bBbq\b/g, "BBQ")
+    .replace(/\(Name Tbd\)/g, "(Name TBD)")
     .replace(/\bDba\b/g, "dba")
     // Fix apostrophe title-case: "Ralph'S" → "Ralph's"
     .replace(/'(\w)/g, (_, c) => `'${c.toLowerCase()}`)

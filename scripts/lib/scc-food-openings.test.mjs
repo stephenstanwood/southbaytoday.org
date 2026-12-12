@@ -119,6 +119,7 @@ test("county business names retain meaningful trailing numbers", () => {
 test("numeric business names still lose explicit permit and entity suffixes", () => {
   assert.equal(cleanName("E-DUMPLING 101 - RESTAURANT T.I."), "Dumpling 101");
   assert.equal(cleanName("RTI DUMPLING 101 LLC"), "Dumpling 101");
+  assert.equal(cleanName("RTI NEW RESTAURANT (NAME TBD)"), "New Restaurant (Name TBD)");
   assert.equal(cleanName("DUMPLING 101 PC03"), "Dumpling 101");
 });
 

@@ -47,6 +47,19 @@ export function calabazasMandarinArtCopy(event) {
 
 const PANAMA_DECEPTION_REMINDER = /\s*\bRegistration is not required, but (?:registering )?means you will receive a reminder email the day before\.?/i;
 const PAGETURNERS_OPTIONAL_SIGNUP = /\s*\bYou don['’]t have to register, but you will receive a reminder email if you do\.?/i;
+const CONCERT_REMINDER = /\s*\b(?:No need to register, but registering means you will receive a reminder email the day before|Registration is optional\. Sign up to get a reminder email the day before)\.?/i;
+const CHAIR_YOGA_REMINDER = /\s*\b(?:Registration isn['’]t needed but means you will receive an email reminder|Registration is optional\. If you register, you['’]ll receive an email reminder)\.?/i;
+const RINCONADA_OLD_REMINDER_NOTE = /Registration is not required[.;] optional signup provides (?:a reminder email the day before|an email reminder)\./i;
+const RINCONADA_SIGNUP_NOTE = "The signup panel says registration is required. The event description says signup is optional and sends an email reminder. Confirm registration with Rinconada Library.";
+const CONCERT_DURATION_NOTE = "The library lists 2–3:30 PM, while its description calls this a two-hour concert. Confirm the finish with Rinconada Library.";
+
+// Older copies of Nathan's performance still disagree with the header.
+// Keep the published clocks. See docs/qa/2026-11-05-2207z-fact-check.md.
+function concertDurationConflict(event) {
+  return event.date === "2026-12-19" && event.time === "2:00 PM" && event.endTime === "3:30 PM"
+    && /\btwo[-\s]hour concert\b/i.test(event.description || "");
+}
+
 const LINE_DANCING_OPTIONAL_SIGNUP = /\s*\bRegistration is not required\.\s*If you register, (?:you will get an email reminder for the program including a link to the class playlist to practice|you['’]ll get a reminder email with a link to the class playlist for practice)\./i;
 const NOON_YEARS_EVE_OPTIONAL_SIGNUP = /\s*(?:\*\s*)?\b(?:Registration is not required, but recommended if you['’]d like to get an email reminder|Registration is optional\. Sign up if you['’]d like an email reminder)\./i;
 const TURKEY_TROT_RACE_INFO = "https://www.svturkeytrot.com/general-race-info/";
@@ -6712,22 +6725,6 @@ const CORRECTIONS = [
       attendanceNote: "SCU addresses this library orientation to commuter and transfer students. Confirm public eligibility with the organizer before attending.",
     },
   },
-  // A live library edit moved the header to 2–3:30 PM but retained a
-  // two-hour claim in the body. Preserve the published clocks and optional
-  // signup, disclose the conflict, and never invent a 4 PM finish. Stop
-  // qualifying a fresh occurrence when either side of the conflict changes.
-  // Evidence: docs/qa/2026-11-05-2207z-fact-check.md.
-  {
-    date: "2026-12-19",
-    matches: (event) => /^https:\/\/paloalto\.bibliocommons\.com\/(?:v2\/)?events\/6ad7a697295d793e2d1803ec\/?$/.test(event.url || "")
-      && event.time === "2:00 PM" && event.endTime === "3:30 PM"
-      && /\btwo[-\s]hour concert\b/i.test(event.description || ""),
-    facts: {
-      registration: REGISTRATION_NONE, registrationClosesBy: null, attendanceStatus: "needs-confirmation",
-      attendanceNote: "The library lists 2–3:30 PM, while its description calls this a two-hour concert. Confirm the finish with Rinconada Library. Registration is not required; optional signup provides a reminder email the day before.",
-      blurb: "Hear Nathan's Fearless Five perform in Rinconada Library's Embarcadero Room.",
-    },
-  },
   // The published reminder URLs must resolve to the verified programs too.
   // Scope these date corrections to the exact reviewed 2026 source rows;
   // never infer another program from a reused title or future calendar year.
@@ -9287,14 +9284,6 @@ const CORRECTIONS = [
       address: "21918 E Cliff Dr, Santa Cruz, CA 95062", endTime: "4:30 PM",
     },
   },
-  {
-    date: "2027-01-02", url: "https://paloalto.bibliocommons.com/events/6ab8557e607483003829d148",
-    aliasUrls: ["https://paloalto.bibliocommons.com/v2/events/6ab8557e607483003829d148"],
-    facts: {
-      registration: REGISTRATION_NONE, registrationClosesBy: null,
-      attendanceNote: "Registration is not required. Optional signup provides an email reminder.",
-    },
-  },
   // The library's event description calls this a drop-in. The conflicting
   // signup panel can advance from required to full or closed.
   {
@@ -9311,21 +9300,36 @@ const CORRECTIONS = [
     copyReplacements: [[/\s*\bNo registration is required\s*[—–-]\s*just drop in and play[.!]?/gi, ""]],
     appendAttendanceNote: "The signup panel and description disagree about registration. Confirm with Calabazas Library before attending.",
   },
-  // The March 6 signup panel labels registration required while the event
-  // description says signup only provides an optional reminder. The feed can
-  // omit the registration state when it detects that reminder language.
-  {
-    date: "2027-03-06",
-    matches: (event) => /^https:\/\/paloalto\.bibliocommons\.com\/(?:v2\/)?events\/6ab8557e607483003829d149\/?$/.test(event.url || "")
-      && /\bregistration isn['’]t needed but means you will receive an email reminder\b/i.test(event.description || ""),
-    facts: (event) => ({
-      attendanceStatus: "needs-confirmation",
-      ...(event.registration === REGISTRATION_REQUIRED
-        ? { registration: null, registrationClosesBy: null } : {}),
-    }),
-    copyReplacements: [[/\s*\bRegistration isn['’]t needed but means you will receive an email reminder\.?/gi, ""]],
-    appendAttendanceNote: "The signup panel says registration is required. The event description says signup is optional and sends an email reminder. Confirm registration with Rinconada Library.",
-  },
+  // The signup panels require registration, but the concert and chair yoga
+  // descriptions offer reminders only. Handle raw and already edited copies
+  // as well as sparse retained rows. Keep any later full or closed status.
+  ...[
+    ["2026-12-19", "6ad7a697295d793e2d1803ec", CONCERT_REMINDER],
+    ["2027-01-02", "6ab8557e607483003829d148", CHAIR_YOGA_REMINDER],
+    ["2027-03-06", "6ab8557e607483003829d149", CHAIR_YOGA_REMINDER],
+  ].map(([date, id, reminder]) => ({
+    date,
+    matches: event => event.url?.replace("/v2/events/", "/events/").replace(/\/$/, "") === "https://paloalto.bibliocommons.com/events/" + id
+      && (!event.description || reminder.test(event.description) || concertDurationConflict(event)),
+    facts: event => {
+      const facts = { attendanceStatus: "needs-confirmation" };
+      const notes = [(event.attendanceNote || "").replace(RINCONADA_OLD_REMINDER_NOTE, "").trim()];
+      if (!event.description || reminder.test(event.description)) {
+        if ([REGISTRATION_NONE, REGISTRATION_REQUIRED].includes(event.registration)) {
+          facts.registration = null;
+          facts.registrationClosesBy = null;
+        }
+        if (!notes[0].includes(RINCONADA_SIGNUP_NOTE)) notes.push(RINCONADA_SIGNUP_NOTE);
+      }
+      if (concertDurationConflict(event)) {
+        facts.blurb = "Hear Nathan's Fearless Five perform in Rinconada Library's Embarcadero Room.";
+        if (!notes[0].includes(CONCERT_DURATION_NOTE)) notes.push(CONCERT_DURATION_NOTE);
+      }
+      facts.attendanceNote = notes.filter(Boolean).join(" ");
+      return facts;
+    },
+    copyReplacements: [[reminder, ""]],
+  })),
   // The two dated line dancing pages say signup is required in the panel
   // and optional in the class description. The feed can omit registration
   // when it sees reminder language. Keep later full and closed states.
@@ -9384,7 +9388,6 @@ const CORRECTIONS = [
   ...[
     ["2026-10-24", "sjpl", "6ab19c4ba5dbde002aa64a61", "Registration is recommended."],
     ["2026-11-15", "paloalto", "697a5067834cbb3dea29ea08", "Registration is not required. Optional signup provides a reminder email the day before."],
-    ["2026-12-19", "paloalto", "6ad7a697295d793e2d1803ec", "Registration is not required. Optional signup provides a reminder email the day before."],
   ].map(([date, library, sourceId, attendanceNote]) => ({
     date, url: `https://${library}.bibliocommons.com/events/${sourceId}`,
     aliasUrls: [`https://${library}.bibliocommons.com/v2/events/${sourceId}`],

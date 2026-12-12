@@ -3772,7 +3772,7 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
   // Library Friends groups use these titles for public sales of books and media.
   // BiblioCommons may prefix the source title before display cleanup.
   // https://www.sjpl.org/friends/
-  if (/^(?:external event:\s*)?(?:friends of\b.*|foundation and friends|fopal)\s+book sale$/.test(titleLower.trim())) return "market";
+  if (/^(?:external event:\s*)?(?:friends of\b.*|foundation and friends|fopal|persian)\s+book\s*sale$/.test(titleLower.trim())) return "market";
   // Bookstores host author talks and book launches — even when the description
   // mentions sports (e.g. a runner discussing a memoir), it's an arts/literary
   // event, not a sports event. Check before the sports/education rules below.
@@ -3780,6 +3780,9 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
   const isComedyVenue = /\b(improv|comedy\s+club|rooster\s+t)\b/.test(venueLower);
   const isBookstoreVenue = /\b(books?|bookshop|bookstore)\b/.test(venueLower);
   if (isBookstoreVenue) return "arts";
+  // Rinconada lists Pageturners under Book Clubs. Its raw reading list
+  // doesn't say "book group" until the reviewed copy is applied.
+  if (venueLower === "rinconada library" && /^pageturners:/.test(titleLower)) return "arts";
   // Library board game sessions and Family Bingo are open play for families.
   if (/\blibrary\b/.test(venueLower) && /^(?:board game zone|family bingo)$/.test(titleLower.trim())) return "family";
   // Hillview's Game Zone is drop-in recreation for preteens and teens.
@@ -3915,7 +3918,9 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
   // because of a "theater"/"theatre" / "performance" substring match in the
   // venue or description.
   if (/\bconcert\b/.test(titleLower) || /\bchoir\b/.test(titleLower) || /\bsymphony\b/.test(titleLower) || /\borchestra\b/.test(titleLower) || /\bphilharmonic\b/.test(titleLower)
-      || /\b(?:band|ensemble)\s+presents?\b/.test(titleLower)) return "music";
+      || /\b(?:band|ensemble)\s+presents?\b/.test(titleLower)
+      || /\bmessiah sing$/.test(titleLower.trim())
+      || (/^performance:/.test(titleLower) && /\bconcert\b/i.test(cleanDesc))) return "music";
   // A library's room directions or referral to other programs can mention
   // children even when the listed audience is teens and adults.
   const familyText = audienceLabelsInviteKids(sourceAudiences) === false

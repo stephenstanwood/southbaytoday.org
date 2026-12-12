@@ -154,6 +154,9 @@ test("library Friends book sales appear under Markets", async () => {
   const description = "Buy used books, children's games, and music CDs.";
   for (const [title, venue] of [
     ["Friends of the Tully Branch Book Sale", "Tully Library"],
+    ["Persian Book Sale", "West Valley Library"],
+    ["Friends of The Alum Rock Library Booksale", "Alum Rock Library"],
+    ["Friends of the Alum Rock Library Book Sale", "Alum Rock Library"],
     ["Friends of the Campbell Library Used Book Sale", "Campbell Library"],
     ["FOPAL Book Sale", "Cubberley Community Center"],
     ["External Event: FOPAL Book Sale", "Cubberley Community Center"],
@@ -162,6 +165,22 @@ test("library Friends book sales appear under Markets", async () => {
     assert.equal(inferCategory(title, description, "", venue), "market");
   }
   assert.equal(inferCategory("Workshop: How to Run a Book Sale", "Learn new skills.", "", "Tully Library"), "education");
+});
+
+test("book discussions and concerts keep their activity category before copy editing", async () => {
+  const { inferCategory } = await import("../generate-events.mjs");
+  assert.equal(inferCategory(
+    "Pageturners: Etna by Paul Yoon", "Pageturners read widely, from nonfiction to fiction.",
+    "", "Rinconada Library",
+  ), "arts");
+  assert.equal(inferCategory(
+    "Performance: Nathan's Fearless Five returns!", "A special 90-minute concert in the Embarcadero Room.",
+    "", "Rinconada Library",
+  ), "music");
+  assert.equal(inferCategory(
+    "Schola Cantorum's 60th Annual Messiah Sing", "A sing-along of Handel's Messiah with a full orchestra.",
+    "", "Mountain View Center for the Performing Arts",
+  ), "music");
 });
 
 test("Berryessa Library's parachute engineering workshop belongs in Education", async () => {

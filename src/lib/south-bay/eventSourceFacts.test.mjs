@@ -7422,6 +7422,42 @@ test("the dated Mahjong listings retain game and signup details without health c
   }
 });
 
+test("Rinconada concert and January yoga retain both sides of the signup conflict through refresh", async () => {
+  for (const [date, id, reminder, edited, oldNote] of [
+    ["2026-12-19", "6ad7a697295d793e2d1803ec",
+      "No need to register, but registering means you will receive a reminder email the day before.",
+      "Registration is optional. Sign up to get a reminder email the day before.",
+      "Registration is not required. Optional signup provides a reminder email the day before."],
+    ["2027-01-02", "6ab8557e607483003829d148",
+      "Registration isn't needed but means you will receive an email reminder.",
+      "Registration is optional. If you register, you'll receive an email reminder.",
+      "Registration is not required. Optional signup provides an email reminder."],
+  ]) {
+    const raw = { date, url: "https://paloalto.bibliocommons.com/events/" + id, description: "Join us. " + reminder };
+    const retained = { ...raw, url: raw.url.replace("/events/", "/v2/events/"), description: "Join us. " + edited,
+      registration: "none", attendanceNote: oldNote + " Doors open early." };
+    const rows = [{ ...raw }, retained, { ...raw, registration: "full" }, { ...raw, registration: "closed" }];
+    await resolveEventBlurbs(rows, { enabled: false });
+    assert.deepEqual(rows.map(row => row.registration), [undefined, null, "full", "closed"]);
+    assert.match(rows[1].attendanceNote, /^Doors open early\./);
+    for (const row of rows) {
+      assert.equal(row.description, "Join us.");
+      assert.ok(requiresAttendanceConfirmation(row));
+      assert.match(row.attendanceNote, /registration is required.*signup is optional.*Confirm registration with Rinconada Library/);
+      assert.doesNotMatch(row.attendanceNote, /not required|two-hour/);
+      assert.deepEqual(applyVerifiedEventFacts(row), row);
+    }
+    const sparse = applyVerifiedEventFacts({ ...raw, description: "", registration: "required" });
+    assert.equal(sparse.registration, null);
+    assert.ok(requiresAttendanceConfirmation(sparse));
+    for (const other of [
+      { ...raw, date: "2027-05-01" },
+      { ...raw, url: raw.url + "a" },
+      { ...raw, description: "Registration is required.", registration: "required" },
+    ]) assert.deepEqual(applyVerifiedEventFacts(other), other);
+  }
+});
+
 test("March 6 Rinconada Chair Yoga qualifies conflicting signup instructions", () => {
   const raw = {
     id: "paloalto-6ab8557e607483003829d149",
@@ -7453,7 +7489,7 @@ test("dated festival, off-site workshop and admission repairs survive sparse blu
     { date: "2026-10-31", url: "https://www.aztecadancers.com/dia-de-muertos", time: "10:00 PM", expected: { time: "2:00 PM", endTime: "10:00 PM", cost: "free", kidFriendly: true } },
     { date: "2026-11-01", url: "https://www.aztecadancers.com/dia-de-muertos", time: "10:00 PM", expected: { time: "10:00 AM", endTime: "6:00 PM" } },
     { date: "2026-10-25", url: "https://events.scu.edu/live/events/511268-encore-markey-center-on-the-road-with-fr-bill", city: "santa-clara", expected: { city: "santa-cruz", venue: "Villa Maria Del Mar", address: "21918 E Cliff Dr, Santa Cruz, CA 95062", endTime: "4:30 PM" } },
-    { date: "2027-01-02", url: "https://paloalto.bibliocommons.com/events/6ab8557e607483003829d148", registration: "required", registrationClosesBy: "2026-11-06T19:00:00Z", expected: { registration: "none", registrationClosesBy: null } },
+    { date: "2027-01-02", url: "https://paloalto.bibliocommons.com/events/6ab8557e607483003829d148", registration: "required", registrationClosesBy: "2026-11-06T19:00:00Z", expected: { registration: null, registrationClosesBy: null, attendanceStatus: "needs-confirmation" } },
     { date: "2026-12-06", url: "https://www.keplers.org/upcoming-events-internal/holiday-party-2026", venue: "Kepler's", cost: "paid", expected: { venue: "Kepler's Books", cost: null } },
     { date: "2026-12-31", url: "https://paloalto.bibliocommons.com/events/6a750a3788e9bf28003613ac", category: "arts", expected: { category: "family" } },
   ];
@@ -7499,7 +7535,6 @@ test("verified optional library signups stay ungated in retained snapshots witho
   for (const [date, library, sourceId] of [
     ["2026-10-24", "sjpl", "6ab19c4ba5dbde002aa64a61"],
     ["2026-11-15", "paloalto", "697a5067834cbb3dea29ea08"],
-    ["2026-12-19", "paloalto", "6ad7a697295d793e2d1803ec"],
   ]) {
     const raw = {
       date, url: `https://${library}.bibliocommons.com/events/${sourceId}`,

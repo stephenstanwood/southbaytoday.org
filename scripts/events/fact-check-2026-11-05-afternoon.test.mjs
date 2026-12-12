@@ -23,22 +23,21 @@ test("the concert's changed header does not justify a two-hour blurb or a guesse
   assert.equal(fixed.endTime, "3:30 PM");
   assert.doesNotMatch(fixed.blurb, /two-hour/);
   assert.match(fixed.attendanceNote, /2–3:30 PM.*two-hour/);
-  assert.equal(fixed.registration, "none");
+  assert.match(fixed.attendanceNote, /panel says registration is required.*signup is optional/);
+  assert.equal(fixed.registration, null);
   assert.equal(fixed.registrationClosesBy, null);
   assert.equal(requiresAttendanceConfirmation(fixed), true);
   const events = [structuredClone(nathan.publishedBefore)];
   await resolveEventBlurbs(events, { enabled: false });
   assert.equal(events[0].blurb, fixed.blurb);
   assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
-  for (const resolved of [
-    { ...nathan.publishedBefore, endTime: "4:00 PM" },
-    { ...nathan.publishedBefore, description: "Hear the band perform. No registration required." },
-  ]) {
-    const actual = applyVerifiedEventFacts(resolved);
-    assert.equal(actual.attendanceStatus, undefined, "a fresh resolved source does not inherit the old conflict");
-    assert.equal(actual.blurb, resolved.blurb);
-    assert.equal(actual.endTime, resolved.endTime);
-  }
+  const laterFinish = applyVerifiedEventFacts({ ...nathan.publishedBefore, endTime: "4:00 PM" });
+  assert.doesNotMatch(laterFinish.attendanceNote, /two-hour/);
+  assert.match(laterFinish.attendanceNote, /Confirm registration/);
+  assert.equal(laterFinish.blurb, nathan.publishedBefore.blurb);
+  assert.equal(laterFinish.endTime, "4:00 PM");
+  const resolved = { ...nathan.publishedBefore, description: "Hear the band perform. No registration required." };
+  assert.deepEqual(applyVerifiedEventFacts(resolved), resolved);
   const unrelated = { ...nathan.publishedBefore, url: "https://paloalto.bibliocommons.com/events/another-performance" };
   assert.deepEqual(applyVerifiedEventFacts(unrelated), unrelated);
   assert.deepEqual(nathan, before);
