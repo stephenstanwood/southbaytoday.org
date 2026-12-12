@@ -4510,6 +4510,53 @@ const EDITS = {
         /Instruction on the week's concept will occur during the first (\d+)[-–](\d+) minutes, so please arrive on time\./g,
         "Please arrive on time. The group spends the first $1–$2 minutes learning about the week's topic.",
       ],
+      [
+        "Storytime is designed to accommodate a mix of ages and invites the entire family to participate in early literacy activities " +
+          "such as stories, songs, rhymes, fingerplays, and movement activities. Storytime is a fun and interactive experience for the " +
+          "whole family that promotes the joys of reading and learning for all ages.",
+        "Read, sing, rhyme, and move together. Stories and fingerplays help children of different ages build early literacy skills.",
+      ],
+      [
+        "This bridge program is designed for adults who are passionate about bridge and are looking to enhance their game with regular " +
+          "practice and social interaction. The atmosphere is relaxed and welcoming, making it an ideal setting to engage with fellow " +
+          "bridge enthusiasts and to refine your strategies.",
+        "Adults can meet other bridge players, practice regularly, and refine their strategies in a relaxed setting.",
+      ],
+      [
+        "Families will have the opportunity to experiment with AI tools, practice asking better questions, and discover how AI can " +
+          "support creativity, learning, and problem-solving.",
+        "Families can try AI tools, practice asking better questions, and explore how AI can help them learn, create, and solve problems.",
+      ],
+      [
+        "Parent or caregiver attendance is required. An adult must attend with the student and use their own ChatGPT account or create a " +
+          "free account during the workshop. Assistance with account creation will be available if needed.",
+        "A parent or caregiver must attend with the student. The adult must use their own ChatGPT account or create a free one during the " +
+          "workshop. Help is available to set up an account.",
+      ],
+      [
+        "Need tech assistance? Drop by for personalized support at our Tech Drop-Ins. Whether it's software updates, data transfers, or " +
+          "general computer queries, our experts are here to help. Explore affordable internet options, navigate ACP transitions, and " +
+          "discover a wealth of technology resources. Let's tackle your tech challenges together.",
+        "Tech Drop-Ins offer personalized help with software updates, data transfers, and general computer questions. You can also explore " +
+          "affordable internet options, get help with ACP transitions, and find other technology resources.",
+      ],
+      [
+        "Join us for a bilingual storytime for children while adults have the opportunity to participate in a workshop presented by Next " +
+          "Door Solutions. The workshop will explore the foundations of healthy relationships, including communication, mutual respect, " +
+          "personal boundaries, and building positive connections.",
+        "While children enjoy bilingual storytime, adults can join a workshop on healthy relationships led by Next Door Solutions. Learn " +
+          "how to communicate, show mutual respect, set personal boundaries, and build positive connections.",
+      ],
+      [
+        "Learning to read is hard, and practicing reading out loud can be a challenge. Kids can come practice reading out loud to dogs. " +
+          "Reading to dogs can help reduce the stress of practicing reading. Children are encouraged to come to the library early to pick " +
+          "their book before the program begins.",
+        "Reading aloud to a dog can help children feel more at ease as they practice. Come to the library early to choose a book.",
+      ],
+      [
+        "Come join our meditation program to help relax your body and mind, and improve your overall health and well-being.",
+        "Join a meditation session to relax your body and mind. The program aims to improve your overall health and well-being.",
+      ],
       SJPL_GRADE_RANGE_EDIT,
     ],
     blurb: [
@@ -5150,6 +5197,18 @@ const EDITS = {
       [
         "Sit down with a volunteer reader for one-on-one or small group story time that encourages kids' imagination and love of books.",
         "A volunteer reads to children one-on-one or in small groups to spark their imaginations and encourage a love of books.",
+      ],
+      [
+        "Bring your child to Storytime with AAC, a library program for children who use or could benefit from communication besides speech.",
+        "Storytime with AAC welcomes children who communicate in ways other than speech or could benefit from doing so.",
+      ],
+      [
+        "Play bridge with fellow adults who want regular practice and social interaction at Cambrian Library.",
+        "Meet other adults at Cambrian Library for regular bridge practice.",
+      ],
+      [
+        "Bring the kids to a bilingual storytime while adults join a workshop presented by Next Door Solutions.",
+        "Children can enjoy bilingual storytime while adults attend a workshop led by Next Door Solutions.",
       ],
       SJPL_GRADE_RANGE_EDIT,
     ],
@@ -6811,6 +6870,68 @@ const EDITS = {
         /Bay Area Games Day is a full day of convention-style open gaming that has been happening at the library since (\d{4})\./g,
         "Bay Area Games Day has taken place at the library since $1. The event features a full day of convention-style open gaming.",
       ],
+      [
+        "New to the children's area at Milpitas Library? Have questions about how to find the right books for your child? Learn the " +
+          "differences between the children's collections and how to use the catalog and readers' advisory tools to identify and locate " +
+          "books for your children. This program is for parents and caregivers of children from birth through eighth grade. By the end of " +
+          "the program, attendees will be able to tell the collections apart and choose the best ones for their children, use print and " +
+          "digital readers' advisory tools to find materials, and narrow catalog searches with filters.",
+        "Learn to find books for your child at Milpitas Library. This program is for parents and caregivers of children from birth " +
+          "through eighth grade. Compare the children's collections to see which ones suit your child. Find book recommendations with print " +
+          "and digital readers' advisory tools. Learn how to narrow your catalog searches with filters.",
+      ],
+      [
+        "If you have specific questions you'd like answered during the program, please email Luke at ",
+        "If you have a question for the session, email Luke at ",
+      ],
+      [
+        "After storytime, caregivers are welcome to stay and play. There will be toys for babies to explore. Please feel free to bring a " +
+          "blanket to sit on.",
+        "Babies and caregivers can stay to play with toys after storytime. You can bring a blanket to sit on.",
+      ],
+      [
+        "Gather your friends and family to team up and test your random trivia knowledge. There will be prizes!",
+        "Compete for trivia prizes with friends and family.",
+      ],
+      [
+        /Teams can have (\d+)[-–](\d+) people\. Please note the total number of participants on your team when you register\./g,
+        "Teams can have $1–$2 people. When you register, give the total number of people on your team.",
+      ],
+      [
+        /Calling all children ages (\d+)[-–](\d+)! Children can practice and learn about fine motor skills at three stations\. Limited to (\d+) children\. No registration required\. Please arrive on time\. For children ages \1[-–]\2 and their parents and caregivers\./g,
+        "Children ages $1–$2 can practice fine motor skills at three stations. Space is limited to $3 children. No registration is " +
+          "required. Please arrive on time. Parents and caregivers of children ages $1–$2 are welcome.",
+      ],
+      [
+        "Changemaker readers will be able to discuss the book and make a cultural craft that represents the main character or theme of " +
+          "the book.",
+        "Readers can discuss the book and make a cultural craft inspired by its main character or theme.",
+      ],
+      [
+        "Space is limited. Vehicle parking may be limited. A small number of strollers may be parked outside the Children's Room; no " +
+          "strollers in the Community Room, please.",
+        "Space is limited. Parking may also be limited. There is room for a few strollers outside the Children's Room. Please keep " +
+          "strollers out of the Community Room.",
+      ],
+      [
+        "We will be playing family-friendly dance music throughout this program. Additionally, balloons may pop at our balloon drop. Let " +
+          "the librarian know if you would like to borrow a pair of ear defenders for your child.",
+        "Family-friendly dance music plays throughout the event. Balloons may pop during the drop. Ask the librarian if you'd like to " +
+          "borrow ear defenders for your child.",
+      ],
+      [
+        "This event may be visually busy, with kids at different activity stations, using bright colors and craft supplies. Crafts at " +
+          "this event may include the use of glue, tape, paint, and other supplies that may be wet or sticky. Children are always free to " +
+          "skip these activities if they prefer.",
+        "Bright colors and activity at several craft stations may make the room look busy. Glue, tape, paint, and other craft supplies " +
+          "may feel wet or sticky. Children can skip any of these activities.",
+      ],
+      [
+        "Children of all ages and their families: join us as we count down to the new year with a fun dance party! Thank you to the " +
+          "Friends of the Cupertino Library for sponsoring this and other great programs at the Cupertino Library.",
+        "Children of all ages and their families can dance and count down to the new year together. Thanks to the Friends of the " +
+          "Cupertino Library for sponsoring this and other library programs.",
+      ],
     ],
     blurb: [
       [", with no registration or sign-up required.", ". No registration is required."],
@@ -7147,6 +7268,18 @@ const EDITS = {
       [
         /Make a winter craft with other kids ages (\d+) and up, sponsored by the Friends of Cupertino Library\./g,
         "Kids ages $1 and up can make a winter craft at this event sponsored by the Friends of Cupertino Library.",
+      ],
+      [
+        "Sing songs, do fingerplays, and share rhymes with your baby at this caregiver storytime.",
+        "Share songs, fingerplays, and rhymes with your baby at storytime.",
+      ],
+      [
+        "Team up with two to six family members or friends to answer random trivia questions and compete for prizes.",
+        "Teams of two to six friends or family members answer trivia questions and compete for prizes.",
+      ],
+      [
+        "Dance your way to a noon countdown with the kids at a family dance party open to children of all ages.",
+        "Bring children of all ages to the family dance party and count down to noon together.",
       ],
     ],
   },
@@ -7671,6 +7804,33 @@ const EDITS = {
         "The registration form will be posted here in ",
         "The library will post the registration form on its event page in ",
       ],
+      [
+        "Through demos, interactive learning, and hands-on challenges, students will practice asking questions, making predictions, " +
+          "testing ideas, and discovering how scientific concepts connect to the world around them.",
+        "Through demonstrations and hands-on challenges, students ask questions, make predictions, and test ideas. They'll see how " +
+          "science applies to everyday life.",
+      ],
+      [
+        "We believe that STEM is about understanding why things work and applying that understanding for deeper exploration. Our " +
+          "workshops encourage students to think creatively, experiment freely, and learn through hands-on exploration. Learn more about us " +
+          "here: ",
+        "The workshops encourage students to experiment, think creatively, and figure out why things work. Learn more at ",
+      ],
+      [
+        "Are you an adult learning English? Join us for a casual gathering with fellow English learners where you can play games, make " +
+          "holiday cards, learn about American winter traditions, and enjoy holiday music!",
+        "Practice English with other adults at a casual holiday gathering. Play games, make holiday cards, learn about American winter " +
+          "traditions, and enjoy holiday music.",
+      ],
+      [
+        "Join us for an afternoon of author presentations—from nonfiction and fiction writers to poets. Participants will have table " +
+          "space to display and sell their books, as well as the opportunity to connect with practicing and aspiring writers to discuss " +
+          "their craft. Whether you're a reader, writer, or simply a lover of books, this event offers the perfect opportunity to discover " +
+          "new voices, gain insights into writing and publishing, and celebrate local literary talent.",
+        "Hear from poets and writers of fiction and nonfiction at this afternoon book fair. Discover local authors and learn about " +
+          "writing and publishing. Participants can display and sell their books at tables and discuss their craft with fellow writers and " +
+          "aspiring authors.",
+      ],
     ],
     blurb: [
       [
@@ -7819,6 +7979,33 @@ const EDITS = {
       [
         "Watch a live astronomy show in the Treetop Room, using planetarium software to see the night sky as it appears over Palo Alto.",
         "Watch a live astronomy presentation in the Treetop Room. Planetarium software recreates the night sky over Palo Alto.",
+      ],
+      [
+        "Bring your sewing project and use the library's machines and space, or learn the basics as a beginner.",
+        "Bring a project to work on in the library's sewing studio, or learn to use a sewing machine.",
+      ],
+      [
+        "Sing, listen, and move along with Señorita Juliana at a Valentine's-themed storytime with stories, songs, and rhymes in Spanish " +
+          "and English.",
+        "Celebrate Valentine's Day with Señorita Juliana at storytime. Sing, move, and enjoy stories and rhymes in Spanish and English.",
+      ],
+      [
+        "Hear California Writers Club members share advice on writing, editing, marketing and publishing at this Thursday evening session.",
+        "On Thursday evening, California Writers Club members share advice on writing, editing, marketing, and publishing.",
+      ],
+      [
+        "Sing, rhyme, and hear stories with Librarian Juliana at a half-hour Saturday family storytime with a Women's History Month theme.",
+        "Celebrate Women's History Month with Librarian Juliana at Saturday's half-hour family storytime. Sing, share rhymes, and listen " +
+          "to stories.",
+      ],
+      [
+        "Learn line dancing steps to international music in a family-friendly class where beginners are welcome and no partner is needed.",
+        "Try line dancing to international music in a family-friendly class. Beginners are welcome, and you don't need a partner.",
+      ],
+      [
+        "Hear author presentations from fiction and nonfiction writers and poets, then browse tables where participants sell their books " +
+          "and talk craft.",
+        "Hear from poets and writers of fiction and nonfiction. Browse the book tables and talk with local authors about writing.",
       ],
     ],
   },

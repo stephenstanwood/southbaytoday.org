@@ -6,6 +6,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import test from "node:test";
 import { cleanTitle, isPublicEvent, polishAttendanceNote, polishDescription } from "../generate-events.mjs";
 import { isTitleOnlyDescription, polishReviewedEventCopy } from "../../src/lib/south-bay/eventCopyEdits.mjs";
+import { registrationFromInstructions, walkUpSupportedByEventText } from "../../src/lib/south-bay/eventFilters.mjs";
 import { eventBlurbCacheKey } from "../../src/lib/south-bay/eventBlurbs.mjs";
 import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFacts.mjs";
 import { correctSccLibraryAccessibilityContact, libraryEventDetails } from "./library-event-details.mjs";
@@ -466,6 +467,8 @@ const readingAndTechHelp = JSON.parse(readFileSync(new URL("./fixtures/reviewed-
 audits.push(readingAndTechHelp);
 const readingAndWorkshops = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-12-reading-and-workshops.json", import.meta.url)));
 audits.push(readingAndWorkshops);
+const libraryProgramsAndBookFair = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-12-library-programs-and-book-fair.json", import.meta.url)));
+audits.push(libraryProgramsAndBookFair);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -616,7 +619,7 @@ test("Faux Paws storytime copy keeps revised times and supply conditions", () =>
   const source = {
     ...row.events[0], source: row.source, description: polishDescription(laterTimes(row.refreshed)),
   };
-  assert.deepEqual(polishReviewedEventCopy(source), { ...source, description: laterTimes(row.reviewed) });
+  assert.deepEqual(polishReviewedEventCopy(source), { ...source, description: laterTimes(latestReviewedCopy(row)) });
   const otherPublisher = { ...source, source: "Different publisher" };
   assert.deepEqual(polishReviewedEventCopy(otherPublisher), otherPublisher);
 });
@@ -1292,12 +1295,39 @@ test("revised library pickup and registration instructions supersede the old eve
   }
 });
 
+test("reviewed library descriptions preserve registration and walk-in signals", () => {
+  for (const row of libraryProgramsAndBookFair.cases.filter(r => r.field === "description")) {
+    for (const occurrence of row.events) {
+      const event = { ...occurrence, source: row.source, description: row.refreshed };
+      const reviewed = polishReviewedEventCopy(event);
+      assert.equal(walkUpSupportedByEventText(reviewed), walkUpSupportedByEventText(event), event.title);
+      assert.equal(registrationFromInstructions(reviewed.description), registrationFromInstructions(event.description), event.title);
+    }
+  }
+});
+
+test("library activities keep revised team sizes, age ranges and capacity limits", () => {
+  for (const [title, revise] of [
+    ["Family Trivia Day", text => text.replace(/2[-–]6 people/, "3–8 people")],
+    ["Mini Makers", text => text.replaceAll(/ages 2[-–]5/g, "ages 3–6").replace("30 children", "24 children")],
+  ]) {
+    const row = libraryProgramsAndBookFair.cases.find(r => r.field === "description" && r.events[0].title === title);
+    const updated = revise(row.refreshed) + " Bring a library card.";
+    assert.notEqual(updated, row.refreshed + " Bring a library card.");
+    const event = { ...row.events[0], source: row.source, description: polishDescription(updated) };
+    const expected = revise(latestReviewedCopy(row)) + " Bring a library card.";
+    assert.deepEqual(polishReviewedEventCopy(event), { ...event, description: expected });
+    assert.deepEqual(numbers(expected), numbers(updated));
+  }
+});
+
 test("December 11 and 12 copy survives a second normalization pass and stays with its publisher", () => {
   const normalize = { title: cleanTitle, description: polishDescription, attendanceNote: polishAttendanceNote, blurb: text => text };
   for (const row of [
     ...gardenAndLibrary.cases, ...concertsAndTickets.cases, ...trailsAndRegistration.cases,
     ...accessibilityAndStorytime.cases, ...workshopsAndMeetings.cases, ...readingListsAndClasses.cases,
     ...clubsAndClasses.cases, ...readingAndTechHelp.cases, ...readingAndWorkshops.cases,
+    ...libraryProgramsAndBookFair.cases,
   ]) {
     const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(other), other);
@@ -3107,7 +3137,7 @@ test("the STEM workshop preserves updated age limits and the organizer's current
   const revise = text => text.replace("8-11", "10-13").replace("8–11", "10–13")
     .replace("https://stem-sense.wixsite.com/stem-sense", "https://example.org/workshop");
   const event = { source: row.source, description: revise(row.refreshed), registration: "full" };
-  assert.deepEqual(polishReviewedEventCopy(event), { ...event, description: revise(row.reviewed) });
+  assert.deepEqual(polishReviewedEventCopy(event), { ...event, description: revise(latestReviewedCopy(row)) });
   const other = { ...event, source: "Different publisher" };
   assert.deepEqual(polishReviewedEventCopy(other), other);
 });
