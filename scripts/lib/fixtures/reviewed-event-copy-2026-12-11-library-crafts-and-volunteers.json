@@ -1,0 +1,682 @@
+{
+  "baseRevision": "246d3d592b20440f62bb40318a371e01bef254aa",
+  "priorPhraseEdits": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Registering for an appointment is optional. If you register for an appointment, it can start at any time between 3 p.m. and 4:30 p.m.",
+      "after": "Appointments are optional and can start anytime between 3 p.m. and 4:30 p.m."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "When there is space, walk-ins starting between 3 p.m. and 4:30 p.m. are also welcome.",
+      "after": "Walk-ins are welcome between 3 p.m. and 4:30 p.m. as space allows."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Popcorn will be provided, and we will have coloring pages available for those who prefer a quiet activity during the movie.",
+      "after": "The library will provide popcorn. Coloring pages will be available for anyone who wants a quiet activity during the movie."
+    }
+  ],
+  "cases": [
+    {
+      "source": "Books Inc",
+      "field": "title",
+      "events": [
+        {
+          "id": "3e5483248b2e",
+          "title": "Barbara Bond MD: The Wrong One Died",
+          "venue": "Books Inc. Mountain View",
+          "url": "https://www.booksinc.com/pages/events",
+          "date": "2027-01-28"
+        }
+      ],
+      "refreshed": "Barbara Bond MD: The Wrong One Died",
+      "reviewed": "Barbara Bond, MD: The Wrong One Died"
+    },
+    {
+      "source": "Books Inc",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "3e5483248b2e",
+          "title": "Barbara Bond MD: The Wrong One Died",
+          "venue": "Books Inc. Mountain View",
+          "url": "https://www.booksinc.com/pages/events",
+          "date": "2027-01-28"
+        }
+      ],
+      "refreshed": "Meet author Barbara Bond MD at Books Inc. Mountain View for an evening event featuring her book The Wrong One Died.",
+      "reviewed": "Meet Barbara Bond, MD, at Books Inc. Mountain View for an evening featuring her book The Wrong One Died."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "title",
+      "events": [
+        {
+          "id": "sjpl-6af623969bd80b004519050a",
+          "title": "Holiday Wrapping at Evergreen with TeensReach",
+          "venue": "Evergreen Library",
+          "url": "https://sjpl.bibliocommons.com/events/6af623969bd80b004519050a",
+          "date": "2026-12-15"
+        }
+      ],
+      "refreshed": "Holiday Wrapping at Evergreen with TeensReach",
+      "reviewed": "Holiday Wrapping at Evergreen with Teens Reach"
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "title",
+      "events": [
+        {
+          "id": "sjpl-6b0f102514ad16002cb78e04",
+          "title": "Family Movie Club: Polar Express",
+          "venue": "Joyce Ellington Library",
+          "url": "https://sjpl.bibliocommons.com/events/6b0f102514ad16002cb78e04",
+          "date": "2026-12-16"
+        }
+      ],
+      "refreshed": "Family Movie Club: Polar Express",
+      "reviewed": "Family Movie Club: The Polar Express"
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "title",
+      "events": [
+        {
+          "id": "paloalto-6aebd2e3fb96d55bb888da9e",
+          "title": "Rinconada Library's Holiday Movie Night: Polar Express",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6aebd2e3fb96d55bb888da9e",
+          "date": "2026-12-17"
+        }
+      ],
+      "refreshed": "Rinconada Library's Holiday Movie Night: Polar Express",
+      "reviewed": "Rinconada Library's Holiday Movie Night: The Polar Express"
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "title",
+      "events": [
+        {
+          "id": "sjpl-6b1316137716d90049f24f15",
+          "title": "Everyone Can Create: Beginning Stop Motion Animation",
+          "venue": "Joyce Ellington Library",
+          "url": "https://sjpl.bibliocommons.com/events/6b1316137716d90049f24f15",
+          "date": "2026-12-13"
+        },
+        {
+          "id": "sjpl-68dc41093e4d0100648938b1",
+          "title": "Everyone Can Create: Beginning Stop Motion Animation",
+          "venue": "Cambrian Library",
+          "url": "https://sjpl.bibliocommons.com/events/68dc41093e4d0100648938b1",
+          "date": "2026-12-15"
+        }
+      ],
+      "refreshed": "Everyone Can Create: Beginning Stop Motion Animation",
+      "reviewed": "Everyone Can Create: Beginning Stop-Motion Animation"
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "title",
+      "events": [
+        {
+          "id": "sccl-6af3996f899b61003312ce50",
+          "title": "Baby Lapsit for Ages 0 - 18 Months",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/events/6af3996f899b61003312ce50",
+          "date": "2026-12-17"
+        }
+      ],
+      "refreshed": "Baby Lapsit for Ages 0 - 18 Months",
+      "reviewed": "Baby Lapsit for Ages 0–18 Months"
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "title",
+      "events": [
+        {
+          "id": "sccl-6af11f59035faf0033e25148",
+          "title": "Back to Bach presents the Berenstain Bears Meet Santa Bear",
+          "venue": "Saratoga Library",
+          "url": "https://sccl.bibliocommons.com/events/6af11f59035faf0033e25148",
+          "date": "2026-12-20"
+        }
+      ],
+      "refreshed": "Back to Bach presents the Berenstain Bears Meet Santa Bear",
+      "reviewed": "Back to Bach Presents The Berenstain Bears Meet Santa Bear"
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "title",
+      "events": [
+        {
+          "id": "sccl-6b1219a212cb5700450a60ce",
+          "title": "Paint by Stickers for Ages 5 - 12",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/events/6b1219a212cb5700450a60ce",
+          "date": "2026-12-29"
+        }
+      ],
+      "refreshed": "Paint by Stickers for Ages 5 - 12",
+      "reviewed": "Paint by Stickers for Ages 5–12"
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "title",
+      "events": [
+        {
+          "id": "paloalto-6a3ac3e8c7d3cd580062527f",
+          "title": "Family concert: Dave Rocha Jazz Trio 'Adventures in Jazz' for children",
+          "venue": "Art Center Auditorium",
+          "url": "https://paloalto.bibliocommons.com/events/6a3ac3e8c7d3cd580062527f",
+          "date": "2027-03-06"
+        }
+      ],
+      "refreshed": "Family concert: Dave Rocha Jazz Trio 'Adventures in Jazz' for children",
+      "reviewed": "Family Concert: The Dave Rocha Jazz Trio Performs 'Adventures in Jazz' for Children"
+    },
+    {
+      "source": "City Newsletter",
+      "field": "title",
+      "events": [
+        {
+          "id": "inbound-038e4a9e8092cace",
+          "title": "Kids Crafts at Central Park Library",
+          "venue": "Central Park Library - Edinger Room",
+          "url": "https://www.santaclaraca.gov/Home/Components/Calendar/Event/115423/",
+          "date": "2026-12-15"
+        }
+      ],
+      "refreshed": "Kids Crafts at Central Park Library",
+      "reviewed": "Kids' Crafts at Central Park Library"
+    },
+    {
+      "source": "City Newsletter",
+      "field": "title",
+      "events": [
+        {
+          "id": "inbound-51d505f4b7c38ded",
+          "title": "Stanford Women's Gymnastics Kids Night Out vs. Michigan",
+          "venue": "Maples Pavilion",
+          "url": "https://tickets.gostanford.com/events/womens-gymnastics-vs-michigan-10p4ke",
+          "date": "2027-01-08"
+        }
+      ],
+      "refreshed": "Stanford Women's Gymnastics Kids Night Out vs. Michigan",
+      "reviewed": "Stanford Women's Gymnastics Kids' Night Out vs. Michigan"
+    },
+    {
+      "source": "City Newsletter",
+      "field": "title",
+      "events": [
+        {
+          "id": "inbound-a5d6f18e9e4f1f68",
+          "title": "All Ages Storytime: Baby Beluga",
+          "venue": "Brandenburg Theatre",
+          "url": "https://www.cdm.org/recurring-event/all-ages-storytime/",
+          "date": "2026-12-15"
+        }
+      ],
+      "refreshed": "All Ages Storytime: Baby Beluga",
+      "reviewed": "All-Ages Storytime: Baby Beluga"
+    },
+    {
+      "source": "Stanford Events",
+      "field": "title",
+      "events": [
+        {
+          "id": "stanford-54567357981772-2026-12-16",
+          "title": "L.A.S.E.R.: A conversation about poet Fernando Pessoa",
+          "venue": "Online",
+          "url": "https://events.stanford.edu/event/laser-a-conversation-about-poet-fernando-pessoa-2339",
+          "date": "2026-12-16"
+        }
+      ],
+      "refreshed": "L.A.S.E.R.: A conversation about poet Fernando Pessoa",
+      "reviewed": "L.A.S.E.R.: A Conversation About Poet Fernando Pessoa"
+    },
+    {
+      "source": "Stanford Events",
+      "field": "title",
+      "events": [
+        {
+          "id": "stanford-54611993798354-2026-12-16",
+          "title": "Mental Health Technology + Innovation Hubinar: Q&A with Psychiatry Grand Rounds speaker, Kimberly Van Orden, PhD",
+          "venue": "Online",
+          "url": "https://events.stanford.edu/event/vanorden",
+          "date": "2026-12-16"
+        }
+      ],
+      "refreshed": "Mental Health Technology + Innovation Hubinar: Q&A with Psychiatry Grand Rounds speaker, Kimberly Van Orden, PhD",
+      "reviewed": "Mental Health Technology + Innovation Hubinar: Q&A with Psychiatry Grand Rounds Speaker Kimberly Van Orden, PhD"
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-68f2e0b2831f063d00527966",
+          "title": "Evergreen Teens Reach Meeting",
+          "venue": "Evergreen Library",
+          "url": "https://sjpl.bibliocommons.com/events/68f2e0b2831f063d00527966",
+          "date": "2026-12-15"
+        }
+      ],
+      "refreshed": "Teens Reach is the San José Public Library's youth council for ages 13–17. Members build leadership skills by developing and taking part in library activities and serving as library advisors and advocates. Plans for the in-person meeting include teen volunteer opportunities, library programs for teens, games and activities, snacks, and occasional guest speakers. Bring a friend and learn more about what to expect with volunteering this year. If you are new to volunteering with the San Jose Public Library, please visit the Teens Reach: Community Service webpage for more information. Please make sure to create your online volunteer account (click \"Sign Me Up\" under Evergreen Branch Library) and attend an Evergreen Teens Reach meeting.",
+      "reviewed": "Teens Reach is the San José Public Library's youth council for ages 13–17. Members build leadership skills by developing and taking part in library activities and serving as library advisors and advocates. Plans for the in-person meeting include teen volunteer opportunities, library programs for teens, games and activities, snacks, and occasional guest speakers. Bring a friend to learn what to expect as a volunteer this year. If you're new to volunteering with the San José Public Library, visit the Teens Reach: Community Service page. Click \"Sign Me Up\" under Evergreen Branch Library to create your online volunteer account, then attend an Evergreen Teens Reach meeting."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sjpl-6b0f128d14ad16002cb78e81",
+          "title": "Teen Voiceover Challenge: North Pole Employee Orientation",
+          "venue": "King Library",
+          "url": "https://sjpl.bibliocommons.com/events/6b0f128d14ad16002cb78e81",
+          "date": "2026-12-15"
+        }
+      ],
+      "refreshed": "Try your voice on animation, commercial, and announcement reads, getting a character type and short script to perform into a microphone.",
+      "reviewed": "Try voice acting for animation, commercials, or announcements. You'll get a character to play and a short script to record."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sjpl-69caccbe66c3387a9d054713",
+          "title": "Creative Writing Workshop",
+          "venue": "Pearl Avenue Library",
+          "url": "https://sjpl.bibliocommons.com/events/69caccbe66c3387a9d054713",
+          "date": "2026-12-15"
+        }
+      ],
+      "refreshed": "Bring a young writer ages 7-11 (grades 2-5) to a creative writing workshop series at the branch library.",
+      "reviewed": "Young writers ages 7–11 (grades 2–5) can join a creative writing workshop series at the branch library."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6ae3b643de685359098c7d7d",
+          "title": "Explore AI Together! (Grades 4-7)",
+          "venue": "King Library",
+          "url": "https://sjpl.bibliocommons.com/events/6ae3b643de685359098c7d7d",
+          "date": "2026-12-15"
+        }
+      ],
+      "refreshed": "Curious about artificial intelligence? Join us for a fun, hands-on workshop where students in grades 4-7 and their parents/caregivers explore how AI works through interactive activities, discussion, and creative challenges. Participants will learn what AI is, what it does well, where it falls short, and why it's important to use a \"check before you trust\" mindset. Families will have the opportunity to experiment with AI tools, practice asking better questions, and discover how AI can support creativity, learning, and problem-solving. This workshop emphasizes that AI is a helpful tool, but human curiosity, judgment, and critical thinking are still essential. Parent or caregiver attendance is required. An adult must attend with the student and use their own ChatGPT account or create a free account during the workshop. Assistance with account creation will be available if needed. Free. Registration required. About the Presenter: Stephanie Chang is a Bay Area parent of two, former technology executive, and author of Buttons and Beeps Can't Give You Hugs, a children's book about why technology can never replace human connection. She's passionate about helping kids and families become thoughtful, confident users of AI.",
+      "reviewed": "Curious about artificial intelligence? Students in grades 4–7 and their parents or caregivers explore how AI works through hands-on activities, discussion, and creative challenges. Participants will learn what AI is, what it does well, where it falls short, and why it's important to check its answers before trusting them. Families will have the opportunity to experiment with AI tools, practice asking better questions, and discover how AI can support creativity, learning, and problem-solving. This workshop emphasizes that AI is a helpful tool, but human curiosity, judgment, and critical thinking are still essential. Parent or caregiver attendance is required. An adult must attend with the student and use their own ChatGPT account or create a free account during the workshop. Assistance with account creation will be available if needed. Free. Registration required. About the Presenter: Stephanie Chang is a Bay Area parent of two, former technology executive, and author of Buttons and Beeps Can't Give You Hugs, a children's book about why technology can never replace human connection. She's passionate about helping kids and families become thoughtful, confident users of AI."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sjpl-6ae3b643de685359098c7d7d",
+          "title": "Explore AI Together! (Grades 4-7)",
+          "venue": "King Library",
+          "url": "https://sjpl.bibliocommons.com/events/6ae3b643de685359098c7d7d",
+          "date": "2026-12-15"
+        }
+      ],
+      "refreshed": "Try hands-on activities, discussion and creative challenges that show how AI works, together with your grade 4-7 student and their parent or caregiver.",
+      "reviewed": "Students in grades 4–7 and their parents or caregivers explore how AI works through hands-on activities, discussion, and creative challenges."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6b0f102514ad16002cb78e04",
+          "title": "Family Movie Club: Polar Express",
+          "venue": "Joyce Ellington Library",
+          "url": "https://sjpl.bibliocommons.com/events/6b0f102514ad16002cb78e04",
+          "date": "2026-12-16"
+        }
+      ],
+      "refreshed": "Please join us for Family Movie Club at the Joyce Ellington Branch Library as we watch The Polar Express, a movie about a young boy who embarks on a magical Christmas Eve train ride to the North Pole, where he discovers the wonder of believing in Santa Claus. Families are invited to relax and enjoy this fun movie together in a welcoming community setting. Popcorn will be provided, and we will have coloring pages available for those who prefer a quiet activity during the movie. Free. No registration required. The program is sponsored by the Friends of the Joyce Ellington Library. This event is part of our Winter Holidays and Christmas celebrations at the library.",
+      "reviewed": "In The Polar Express, a young boy takes a magical Christmas Eve train ride to the North Pole. Along the way, he discovers the joy of believing in Santa Claus. Join Family Movie Club at the Joyce Ellington Branch Library for the screening. The library will provide popcorn. Coloring pages will be available for anyone who wants a quiet activity during the movie. Free. No registration required. The program is sponsored by the Friends of the Joyce Ellington Library. This event is part of our Winter Holidays and Christmas celebrations at the library."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-69d98487e2a2952aed0e05d1",
+          "title": "Vineland's Evening Book Club",
+          "venue": "Vineland Library",
+          "url": "https://sjpl.bibliocommons.com/events/69d98487e2a2952aed0e05d1",
+          "date": "2026-12-16"
+        }
+      ],
+      "refreshed": "Grab a book and meet some new friends! Our monthly evening book club meets on the third Wednesday of every month to discuss a fiction book. Newcomers welcome! Our upcoming selections are: October: The Tenant by Freida McFadden; November: The Library Book by Susan Orlean; December: These Summer Storms by Sarah MacLean; January: The Correspondent by Virginia Evans; February: Pride and Prejudice by Jane Austen; March (silicon Valley Reads): The Borrowed Life of Frederick Fife by Anna Johnston. Be sure to let us know if you have any suggestions for future book selections! We vote on future book choices every few months. Free. No registration required.",
+      "reviewed": "Grab a book and meet some new friends! Our evening book club meets on the third Wednesday of each month to discuss a work of fiction. Newcomers are welcome! October: The Tenant by Freida McFadden; November: The Library Book by Susan Orlean; December: These Summer Storms by Sarah MacLean; January: The Correspondent by Virginia Evans; February: Pride and Prejudice by Jane Austen; March (Silicon Valley Reads): The Borrowed Life of Frederick Fife by Anna Johnston. Be sure to let us know if you have any suggestions for future book selections! We vote on future book choices every few months. Free. No registration required."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-690aa07406078d360076359a",
+          "title": "TeenHQ Custom Keychains",
+          "venue": "King Library",
+          "url": "https://sjpl.bibliocommons.com/events/690aa07406078d360076359a",
+          "date": "2026-12-16"
+        }
+      ],
+      "refreshed": "Middle and high school students welcome to join us for creating custom keychains or charms. Create your own personalized acrylic or wooden keychain by drawing it out on paper, then scanning it with our Glowforge and getting it engraved and cut (print) out while you watch. Alternatively, pick a black & white image to engrave into your keychain or add custom text. Supplies limited to 1 single-sided keychain per participant. Please Note: You can bring a prepared design in advance. Be sure that your design is black on white paper and there isn't shading. On average, a maximum of 8 teens can create a custom keychain or charm during this program. This program tends to take the entire hour and a half time period as it can take anywhere between 5 and 15 minutes to cut each keychain, based on complexity. Please be prepared to stay the entire length of the program to wait for your keychain. This program is free. No pre-registration required. This program is specifically for Middle and High Schoolers. Adult caregivers and younger siblings will be asked to sit in the Teen Reading Room while they wait.",
+      "reviewed": "Make a custom keychain or charm. Draw your design on paper, then scan it with the Glowforge. Watch as it engraves and cuts your design in acrylic or wood. You can also choose a black-and-white image or add custom text. Supplies are limited to 1 single-sided keychain per participant. If you bring a design, draw it in black on white paper without shading. Typically, up to 8 teens can make a keychain or charm during the program. Each keychain takes 5 to 15 minutes to cut, depending on the design. Plan to stay for the full hour and a half to get yours. The program is free and open only to middle and high school students. No advance registration is required. Adult caregivers and younger siblings will be asked to wait in the Teen Reading Room."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-690e9c6d9b8793410094b8a1",
+          "title": "Baby Lap-Sit Story Time",
+          "venue": "Santa Teresa Library",
+          "url": "https://sjpl.bibliocommons.com/events/690e9c6d9b8793410094b8a1",
+          "date": "2026-12-16"
+        }
+      ],
+      "refreshed": "This program is geared for pre-walking children and their parents or caregivers. Baby Lap-Sit Storytime invites newborns, infants, and their caregivers to learn together by strengthening their relationship with each other through stories, songs, bounces, tickles, rhymes, books, and play. The program includes 20-25 minutes of stories and songs, followed by 40 minutes of open play with age-appropriate toys. All attendees will be required to observe the library's Safety Guidelines. This program is developed to align with the Early Education Quality Standards.",
+      "reviewed": "Parents and caregivers can bring babies who aren't walking yet to Baby Lap-Sit Storytime. Bond with your baby through stories, songs, bounces, tickles, rhymes, books, and play. The program includes 20-25 minutes of stories and songs, followed by 40 minutes of open play with age-appropriate toys. All attendees will be required to observe the library's Safety Guidelines. This program is developed to align with the Early Education Quality Standards."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sjpl-6a7b58a64cb69d003e201980",
+          "title": "One-on-One Tech Help (English or Tiếng Việt)",
+          "venue": "Santa Teresa Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a7b58a64cb69d003e201980",
+          "date": "2026-12-16"
+        }
+      ],
+      "refreshed": "Get one-on-one help with computer basics, like setting up an email account, from an experienced volunteer at Santa Teresa Library, in English or Tiếng Việt.",
+      "reviewed": "Get one-on-one help with computer basics such as setting up email. A Santa Teresa Library volunteer can help in English or Tiếng Việt."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-69aa040645f57dfccb18b411",
+          "title": "Tech Mentor: One-on-One Computer Help",
+          "venue": "East SJ Carnegie Library",
+          "url": "https://sjpl.bibliocommons.com/events/69aa040645f57dfccb18b411",
+          "date": "2026-12-16"
+        }
+      ],
+      "refreshed": "Confused by your computer? Get personalized tech assistance. Help is available for basic tasks such as printing, using email, connecting to Wi-Fi, creating documents, and accessing library resources. Registering for an appointment is optional. If you register for an appointment, it can start at any time between 3 p.m. and 4:30 p.m. Please contact Sarah Kishler at sarah.kishler@sjlibrary.org or 408-808-3075 to let us know what time you would like to come in. When there is space, walk-ins starting between 3 p.m. and 4:30 p.m. are also welcome.",
+      "reviewed": "Confused by your computer? Get personalized tech assistance. Help is available for basic tasks such as printing, using email, connecting to Wi-Fi, creating documents, and accessing library resources. Appointments are optional and can start anytime between 3 p.m. and 4:30 p.m. Please contact Sarah Kishler at sarah.kishler@sjlibrary.org or 408-808-3075 to let us know what time you would like to come in. Walk-ins are welcome between 3 p.m. and 4:30 p.m. as space allows."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6a2b3d5ac7d3cd58005fc0f9",
+          "title": "Reading Buddy in English & Spanish",
+          "venue": "Willow Glen Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a2b3d5ac7d3cd58005fc0f9",
+          "date": "2026-12-16"
+        }
+      ],
+      "refreshed": "Help your child build confidence and strengthen their English or Spanish reading skills in a fun and supportive environment! Children in kindergarten through 3rd grade are invited to read aloud in English or Spanish to trained teen volunteers who will offer encouragement and help with pronunciation when needed. Whether your child is a fluent English or Spanish reader or is still building their confidence, Reading Buddy in English and Spanish provides a welcoming space to practice reading skills, celebrate bilingual literacy, and foster a lifelong love of reading—especially for students enrolled in dual-language immersion programs. Recommended for children in grades K–3 and their caregivers. Caregivers must remain in the Children's Area during the program.",
+      "reviewed": "Help your child build confidence and strengthen their English or Spanish reading skills in a fun and supportive environment! Children in kindergarten through 3rd grade are invited to read aloud in English or Spanish to trained teen volunteers who will offer encouragement and help with pronunciation when needed. Fluent readers and children still building confidence can practice reading in either language. The program encourages bilingual literacy and a love of reading, especially for students in dual-language immersion programs. Recommended for children in grades K–3 and their caregivers. Caregivers must remain in the Children's Area during the program."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sccl-6b1073226aa6bd003a32016e",
+          "title": "California Native Plant Society: The Year in Pictures 2026",
+          "venue": "Los Altos Library",
+          "url": "https://sccl.bibliocommons.com/events/6b1073226aa6bd003a32016e",
+          "date": "2027-01-14"
+        }
+      ],
+      "refreshed": "The Santa Clara Valley Cnps Chapter has an annual tradition: a winter celebration of the beauty and diversity of native plant habitats and their denizens, as captured in photographs by you. This year, we will meet in person on Thursday, January 14 to view photos of notable plant and nature excursions during the previous year. All are welcome. Join us early for our social hour, 6:00-6:55 pm, to mingle with like-minded nature enthusiasts. The main program starts at 6:55 pm.",
+      "reviewed": "Each winter, the Santa Clara Valley chapter of the California Native Plant Society (CNPS) showcases your photographs of native plant habitats and wildlife. This year, we will meet in person on Thursday, January 14, to see photos from last year's nature outings. All are welcome. Meet other nature enthusiasts from 6:00 to 6:55 PM during the social hour. The main program starts at 6:55 PM."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sccl-6b1073226aa6bd003a32016e",
+          "title": "California Native Plant Society: The Year in Pictures 2026",
+          "venue": "Los Altos Library",
+          "url": "https://sccl.bibliocommons.com/events/6b1073226aa6bd003a32016e",
+          "date": "2027-01-14"
+        }
+      ],
+      "refreshed": "See a slideshow of native plant habitats and wildlife, captured in photographs by local chapter members, at the Santa Clara Valley chapter's annual winter celebration.",
+      "reviewed": "At the Santa Clara Valley chapter's annual winter celebration, see a slideshow of members' photos of native plant habitats and wildlife."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6a0df29643b41b3d0067dd40",
+          "title": "Reading to Children",
+          "venue": "West Valley Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a0df29643b41b3d0067dd40",
+          "date": "2026-12-15"
+        }
+      ],
+      "refreshed": "Our library volunteer Ms. Jenny will be available in the children's picture book area to read picture books to children. Children will have fun listening to stories while they develop a love for books and reading. Pre-registration is not required, and children may drop in to hear a story any time during the program. This program is best suited for preschoolers and children in grades K-3.",
+      "reviewed": "Library volunteer Ms. Jenny will read aloud to children in the picture book area. Children will have fun listening to stories while they develop a love for books and reading. Pre-registration is not required, and children may drop in to hear a story any time during the program. This program is best suited for preschoolers and children in grades K-3."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-68dc41093e4d0100648938b1",
+          "title": "Everyone Can Create: Beginning Stop Motion Animation",
+          "venue": "Cambrian Library",
+          "url": "https://sjpl.bibliocommons.com/events/68dc41093e4d0100648938b1",
+          "date": "2026-12-15"
+        }
+      ],
+      "refreshed": "Children ages 8-14 are invited to this fun, in-person introduction to stop motion animation. Participants will use the Stop Motion Studio app to make simple stop motion animations using paper. Participants will have an opportunity to showcase their work at the end of the session. iPad devices will be provided to all participants. Free. Registration required.",
+      "reviewed": "Children ages 8–14 can learn stop-motion animation in person. They'll use paper and the Stop Motion Studio app to make a simple animation and can share it at the end of the session. Each participant will have an iPad to use. Free. Registration required."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sjpl-68dc41093e4d0100648938b1",
+          "title": "Everyone Can Create: Beginning Stop Motion Animation",
+          "venue": "Cambrian Library",
+          "url": "https://sjpl.bibliocommons.com/events/68dc41093e4d0100648938b1",
+          "date": "2026-12-15"
+        }
+      ],
+      "refreshed": "Build simple paper stop motion animations with the Stop Motion Studio app and show your work at the end.",
+      "reviewed": "Use paper and the Stop Motion Studio app to make a simple stop-motion animation, then show your work."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6b11b3317241dc0947e61df7",
+          "title": "Vision Board 2027",
+          "venue": "Hillview Library",
+          "url": "https://sjpl.bibliocommons.com/events/6b11b3317241dc0947e61df7",
+          "date": "2026-12-16"
+        }
+      ],
+      "refreshed": "Come join us to learn how to create a digital collage of images, quotes and affirmations for the new year! We will be using the Keynote app to design our vision boards, learn how to highlight our goals and celebrate your inspiration to stay focused in the next year! Recommended ages 10+ Free. No registration required.",
+      "reviewed": "Use the Keynote app to make a digital vision board for the new year. Choose images, quotes, and affirmations that reflect your goals and help you stay focused. Recommended for ages 10 and up. Free. No registration required."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sjpl-699ca8673cc3e0c9ecbb179a",
+          "title": "Mahjong Club",
+          "venue": "Tully Library",
+          "url": "https://sjpl.bibliocommons.com/events/699ca8673cc3e0c9ecbb179a",
+          "date": "2026-12-15"
+        }
+      ],
+      "refreshed": "Learn Taiwanese Mahjong by playing, from setting up tiles and understanding them to making sets and winning, with no registration needed.",
+      "reviewed": "Learn to play Taiwanese Mahjong, from setting up and identifying tiles to making sets and winning a game. No registration needed."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sccl-6b1c5b4e16790829eb8b8439",
+          "title": "Mixed Media Earrings Craft",
+          "venue": "Los Altos Library",
+          "url": "https://sccl.bibliocommons.com/events/6b1c5b4e16790829eb8b8439",
+          "date": "2027-01-13"
+        }
+      ],
+      "refreshed": "Make your own pair of mixed media earrings with local sustainable artist Gigi Farmer, with all materials provided for adults and teens.",
+      "reviewed": "Adults and teens can make mixed-media earrings with local artist Gigi Farmer, who works sustainably. All materials are provided."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "events": [
+        {
+          "id": "inbound-05a79300bab26d7a",
+          "title": "Let's Work! Quarry Park Volunteer Workday",
+          "venue": "Quarry Park",
+          "url": "https://saratoga.volunteerlocal.com/volunteer/?id=53322",
+          "date": "2026-12-16"
+        },
+        {
+          "id": "inbound-29e681a16fb626ca",
+          "title": "Let's Work! Quarry Park Volunteer Workday",
+          "venue": "Quarry Park",
+          "url": "https://saratoga.volunteerlocal.com/volunteer/?id=53322",
+          "date": "2026-12-19"
+        }
+      ],
+      "refreshed": "Volunteers help remove non-native invasive plants from Quarry Park. Volunteers must be 15 or older to participate independently, and ages 10–14 must be accompanied by an adult. Registration closes three days before the workday or when full.",
+      "reviewed": "Help remove invasive non-native plants from Quarry Park. Volunteers ages 15 and older can work independently. An adult must accompany volunteers ages 10–14. Registration closes three days before the workday or when all spots are filled."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "events": [
+        {
+          "id": "inbound-fbb70afcaef23bb4",
+          "title": "Cantos y Cuentos: Bilingual Spanish Storytime",
+          "venue": "Central Park Library - Edinger Room",
+          "url": "https://www.santaclaraca.gov/Home/Components/Calendar/Event/114392/",
+          "date": "2026-12-16"
+        }
+      ],
+      "refreshed": "Bilingual storytime in English and Spanish with stories, songs, rhymes, fingerplays and movement for children. Grownups can pick up tips for early literacy, and families are invited to stay afterward to play with blocks and toys.",
+      "reviewed": "Children can sing, move, and enjoy stories, rhymes, and fingerplays in English and Spanish. Grown-ups can pick up early literacy tips. Families can stay afterward to play with blocks and toys."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "events": [
+        {
+          "id": "inbound-038e4a9e8092cace",
+          "title": "Kids Crafts at Central Park Library",
+          "venue": "Central Park Library - Edinger Room",
+          "url": "https://www.santaclaraca.gov/Home/Components/Calendar/Event/115423/",
+          "date": "2026-12-15"
+        }
+      ],
+      "refreshed": "Free drop-in crafts for children and their families, where kids make something to take home. Supplies are limited. Hosted with the Santa Clara County Homesteaders 4-H Youth Development Program.",
+      "reviewed": "Children and their families can drop in to make a free craft to take home. The Santa Clara County Homesteaders 4-H Youth Development Program co-hosts the event. Supplies are limited."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "inbound-038e4a9e8092cace",
+          "title": "Kids Crafts at Central Park Library",
+          "venue": "Central Park Library - Edinger Room",
+          "url": "https://www.santaclaraca.gov/Home/Components/Calendar/Event/115423/",
+          "date": "2026-12-15"
+        }
+      ],
+      "refreshed": "Drop in to make a free craft to take home, led with the Santa Clara County Homesteaders 4-H program while supplies last.",
+      "reviewed": "Make a free take-home craft with the Santa Clara County Homesteaders 4-H program. Drop in while supplies last."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "events": [
+        {
+          "id": "inbound-7445bf369390a15c",
+          "title": "Stanford Women's Basketball Holiday Celebration vs. Arizona State",
+          "venue": "Maples Pavilion",
+          "url": "https://tickets.gostanford.com/events/womens-basketball-vs-arizona-state-jmu0c4",
+          "date": "2026-12-17"
+        }
+      ],
+      "refreshed": "Stanford women's basketball hosts Arizona State with pregame holiday photo ops, in-game contests and a Toy Drive (bring a new, unwrapped toy to the gates). The first fans through the doors get a free holiday sweater while supplies last.",
+      "reviewed": "Stanford's women's basketball team hosts Arizona State. Take holiday photos before the game and enter contests during play. For the toy drive, bring a new, unwrapped toy to the gates. The first fans through the doors get a free holiday sweater while supplies last."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "inbound-7445bf369390a15c",
+          "title": "Stanford Women's Basketball Holiday Celebration vs. Arizona State",
+          "venue": "Maples Pavilion",
+          "url": "https://tickets.gostanford.com/events/womens-basketball-vs-arizona-state-jmu0c4",
+          "date": "2026-12-17"
+        }
+      ],
+      "refreshed": "Watch Stanford women's basketball host Arizona State, with holiday photo ops, in-game contests, a toy drive and free sweaters for the first fans in.",
+      "reviewed": "Stanford hosts Arizona State in women's basketball. Enjoy holiday photos, contests, and a toy drive. Early arrivals get free sweaters while supplies last."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "events": [
+        {
+          "id": "inbound-79f13da53a110364",
+          "title": "Cardinal Kids Day: Stanford Women's Basketball vs. NC State",
+          "url": "https://tickets.gostanford.com/events/6aa88823650115edc110877b/6ae0ee2b4cc8da8adb6c0e11",
+          "date": "2027-01-10"
+        }
+      ],
+      "refreshed": "Stanford women's basketball plays NC State on Cardinal Kids Day. Fans can get up to two free kids' tickets with the purchase of a paid adult ticket.",
+      "reviewed": "Stanford women's basketball plays NC State on Cardinal Kids Day. Fans can get up to two free kids' tickets with each paid adult ticket."
+    },
+    {
+      "source": "SJSU Events",
+      "field": "attendanceNote",
+      "events": [
+        {
+          "id": "sjsu-84c475a066c7de1a",
+          "title": "Stack Infrastructure Hiring Event",
+          "url": "https://events.sjsu.edu/event/stack-infrastructure-hiring-event",
+          "date": "2027-01-27"
+        }
+      ],
+      "refreshed": "Book a 30-minute interview on January 27 or 28. Slots run from 9 AM to 6 PM both days. Bring a résumé and photo ID. Check the organizer’s signup page for the location.",
+      "reviewed": "Book a 30-minute interview on January 27 or 28. Slots run from 9 AM to 6 PM both days. Bring a résumé and photo ID. Check the organizer's signup page for the location."
+    }
+  ]
+}

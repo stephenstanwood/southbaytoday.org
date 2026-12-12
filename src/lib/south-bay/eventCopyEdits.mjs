@@ -384,6 +384,9 @@ const EDITS = {
       [/^Cambrian Pokemon Club$/g, "Cambrian Pokémon Club"],
       [/^Bingo for adults and seniors$/g, "Bingo for Adults and Seniors"],
       [/^Friends of the Alum Rock Library Booksale$/g, "Friends of the Alum Rock Library Book Sale"],
+      [/^Holiday Wrapping at Evergreen with TeensReach$/g, "Holiday Wrapping at Evergreen with Teens Reach"],
+      [/^Family Movie Club: Polar Express$/g, "Family Movie Club: The Polar Express"],
+      [/^Everyone Can Create: Beginning Stop Motion Animation$/g, "Everyone Can Create: Beginning Stop-Motion Animation"],
     ],
     attendanceNote: [
       ...SJPL_TECH_APPOINTMENT_EDITS,
@@ -4027,6 +4030,123 @@ const EDITS = {
           "only.",
         "Calabazas Branch Library will stay open late for high school students only.",
       ],
+      [
+        "Bring a friend and learn more about what to expect with volunteering this year.",
+        "Bring a friend to learn what to expect as a volunteer this year.",
+      ],
+      [
+        "If you are new to volunteering with the San Jose Public Library, please visit the Teens Reach: Community Service webpage " +
+          "for more information. Please make sure to create your online volunteer account (click \"Sign Me Up\" under Evergreen Branch " +
+          "Library) and attend an Evergreen Teens Reach meeting.",
+        "If you're new to volunteering with the San José Public Library, visit the Teens Reach: Community Service page. Click " +
+          "\"Sign Me Up\" under Evergreen Branch Library to create your online volunteer account, then attend an Evergreen Teens Reach " +
+          "meeting.",
+      ],
+      [
+        "Join us for a fun, hands-on workshop where students in grades 4-7 and their parents/caregivers explore how AI works " +
+          "through interactive activities, discussion, and creative challenges.",
+        "Students in grades 4–7 and their parents or caregivers explore how AI works through hands-on activities, discussion, and " +
+          "creative challenges.",
+      ],
+      [
+        "Participants will learn what AI is, what it does well, where it falls short, and why it's important to use a \"check " +
+          "before you trust\" mindset.",
+        "Participants will learn what AI is, what it does well, where it falls short, and why it's important to check its answers " +
+          "before trusting them.",
+      ],
+      [
+        "Please join us for Family Movie Club at the Joyce Ellington Branch Library as we watch The Polar Express, a movie about a " +
+          "young boy who embarks on a magical Christmas Eve train ride to the North Pole, where he discovers the wonder of believing " +
+          "in Santa Claus. Families are invited to relax and enjoy this fun movie together in a welcoming community setting.",
+        "In The Polar Express, a young boy takes a magical Christmas Eve train ride to the North Pole. Along the way, he discovers " +
+          "the joy of believing in Santa Claus. Join Family Movie Club at the Joyce Ellington Branch Library for the screening.",
+      ],
+      [
+        "Popcorn will be provided, and we will have coloring pages available for those who prefer a quiet activity during the " +
+          "movie.",
+        "The library will provide popcorn. Coloring pages will be available for anyone who wants a quiet activity during the " +
+          "movie.",
+      ],
+      [
+        "Our monthly evening book club meets on the third Wednesday of every month to discuss a fiction book. Newcomers welcome! " +
+          "Our upcoming selections are: October:",
+        "Our evening book club meets on the third Wednesday of each month to discuss a work of fiction. Newcomers are welcome! " +
+          "October:",
+      ],
+      ["March (silicon Valley Reads)", "March (Silicon Valley Reads)"],
+      ["Middle and high school students welcome to join us for creating custom keychains or charms.", "Make a custom keychain or charm."],
+      [
+        "Create your own personalized acrylic or wooden keychain by drawing it out on paper, then scanning it with our Glowforge " +
+          "and getting it engraved and cut (print) out while you watch. Alternatively, pick a black & white image to engrave into " +
+          "your keychain or add custom text.",
+        "Draw your design on paper, then scan it with the Glowforge. Watch as it engraves and cuts your design in acrylic or wood. " +
+          "You can also choose a black-and-white image or add custom text.",
+      ],
+      [
+        "Supplies limited to 1 single-sided keychain per participant. Please Note: You can bring a prepared design in advance. Be " +
+          "sure that your design is black on white paper and there isn't shading.",
+        "Supplies are limited to 1 single-sided keychain per participant. If you bring a design, draw it in black on white paper " +
+          "without shading.",
+      ],
+      [
+        "On average, a maximum of 8 teens can create a custom keychain or charm during this program.",
+        "Typically, up to 8 teens can make a keychain or charm during the program.",
+      ],
+      [
+        "This program tends to take the entire hour and a half time period as it can take anywhere between 5 and 15 minutes to cut " +
+          "each keychain, based on complexity. Please be prepared to stay the entire length of the program to wait for your " +
+          "keychain.",
+        "Each keychain takes 5 to 15 minutes to cut, depending on the design. Plan to stay for the full hour and a half to get " +
+          "yours.",
+      ],
+      [
+        "This program is free. No pre-registration required. This program is specifically for Middle and High Schoolers. Adult " +
+          "caregivers and younger siblings will be asked to sit in the Teen Reading Room while they wait.",
+        "The program is free and open only to middle and high school students. No advance registration is required. Adult " +
+          "caregivers and younger siblings will be asked to wait in the Teen Reading Room.",
+      ],
+      [
+        "This program is geared for pre-walking children and their parents or caregivers. Baby Lap-Sit Storytime invites newborns, " +
+          "infants, and their caregivers to learn together by strengthening their relationship with each other through stories, " +
+          "songs, bounces, tickles, rhymes, books, and play.",
+        "Parents and caregivers can bring babies who aren't walking yet to Baby Lap-Sit Storytime. Bond with your baby through " +
+          "stories, songs, bounces, tickles, rhymes, books, and play.",
+      ],
+      [
+        "Registering for an appointment is optional. If you register for an appointment, it can start at any time between 3 p.m. " +
+          "and 4:30 p.m.",
+        "Appointments are optional and can start anytime between 3 p.m. and 4:30 p.m.",
+      ],
+      [
+        "When there is space, walk-ins starting between 3 p.m. and 4:30 p.m. are also welcome.",
+        "Walk-ins are welcome between 3 p.m. and 4:30 p.m. as space allows.",
+      ],
+      [
+        "Whether your child is a fluent English or Spanish reader or is still building their confidence, Reading Buddy in English " +
+          "and Spanish provides a welcoming space to practice reading skills, celebrate bilingual literacy, and foster a lifelong " +
+          "love of reading—especially for students enrolled in dual-language immersion programs.",
+        "Fluent readers and children still building confidence can practice reading in either language. The program encourages " +
+          "bilingual literacy and a love of reading, especially for students in dual-language immersion programs.",
+      ],
+      [
+        "Our library volunteer Ms. Jenny will be available in the children's picture book area to read picture books to children.",
+        "Library volunteer Ms. Jenny will read aloud to children in the picture book area.",
+      ],
+      [
+        "Children ages 8-14 are invited to this fun, in-person introduction to stop motion animation. Participants will use the " +
+          "Stop Motion Studio app to make simple stop motion animations using paper. Participants will have an opportunity to " +
+          "showcase their work at the end of the session. iPad devices will be provided to all participants.",
+        "Children ages 8–14 can learn stop-motion animation in person. They'll use paper and the Stop Motion Studio app to make a " +
+          "simple animation and can share it at the end of the session. Each participant will have an iPad to use.",
+      ],
+      [
+        "Come join us to learn how to create a digital collage of images, quotes and affirmations for the new year! We will be " +
+          "using the Keynote app to design our vision boards, learn how to highlight our goals and celebrate your inspiration to " +
+          "stay focused in the next year!",
+        "Use the Keynote app to make a digital vision board for the new year. Choose images, quotes, and affirmations that reflect " +
+          "your goals and help you stay focused.",
+      ],
+      [/Recommended ages (\d+)\+ Free\.(?= No registration required\.)/g, "Recommended for ages $1 and up. Free."],
     ],
     blurb: [
       [
@@ -4492,6 +4612,38 @@ const EDITS = {
         "Craft your own hot chocolate recipe in this monthly teen food-crafting session that mixes making and eating.",
         "Create your own hot chocolate blend at this monthly food-crafting program for teens.",
       ],
+      [
+        "Try your voice on animation, commercial, and announcement reads, getting a character type and short script to perform " +
+          "into a microphone.",
+        "Try voice acting for animation, commercials, or announcements. You'll get a character to play and a short script to " +
+          "record.",
+      ],
+      [
+        "Bring a young writer ages 7-11 (grades 2-5) to a creative writing workshop series at the branch library.",
+        "Young writers ages 7–11 (grades 2–5) can join a creative writing workshop series at the branch library.",
+      ],
+      [
+        "Try hands-on activities, discussion and creative challenges that show how AI works, together with your grade 4-7 student " +
+          "and their parent or caregiver.",
+        "Students in grades 4–7 and their parents or caregivers explore how AI works through hands-on activities, discussion, and " +
+          "creative challenges.",
+      ],
+      [
+        "Get one-on-one help with computer basics, like setting up an email account, from an experienced volunteer at Santa Teresa " +
+          "Library, in English or Tiếng Việt.",
+        "Get one-on-one help with computer basics such as setting up email. A Santa Teresa Library volunteer can help in English " +
+          "or Tiếng Việt.",
+      ],
+      [
+        "Build simple paper stop motion animations with the Stop Motion Studio app and show your work at the end.",
+        "Use paper and the Stop Motion Studio app to make a simple stop-motion animation, then show your work.",
+      ],
+      [
+        "Learn Taiwanese Mahjong by playing, from setting up tiles and understanding them to making sets and winning, with no " +
+          "registration needed.",
+        "Learn to play Taiwanese Mahjong, from setting up and identifying tiles to making sets and winning a game. No registration " +
+          "needed.",
+      ],
     ],
   },
   "Linden Tree Books": {
@@ -4787,9 +4939,14 @@ const EDITS = {
   "Books Inc": {
     title: [
       [/^Clara Ward: Post Valentines Day Book Celebration$/g, "Clara Ward: Post-Valentine's Day Book Celebration"],
+      [/^Barbara Bond MD: The Wrong One Died$/g, "Barbara Bond, MD: The Wrong One Died"],
     ],
     blurb: [
       ["her at Books Inc Palo Alto.", "her at Books Inc. Palo Alto."],
+      [
+        "Meet author Barbara Bond MD at Books Inc. Mountain View for an evening event featuring her book The Wrong One Died.",
+        "Meet Barbara Bond, MD, at Books Inc. Mountain View for an evening featuring her book The Wrong One Died.",
+      ],
     ],
   },
   "Shoreline Amphitheatre": {
@@ -4848,6 +5005,9 @@ const EDITS = {
       ["Intermediate Mass Black Holes", "Intermediate-Mass Black Holes"],
       ["Children's Literature for Adults Bookclub", "Children's Literature for Adults Book Club"],
       [/^cnps talk #(\d+) The birds, the bees and a magic trait:/gi, "CNPS Talk #$1: The birds, the bees, and a magic trait:"],
+      [/^Baby Lapsit for Ages 0 - 18 Months$/g, "Baby Lapsit for Ages 0–18 Months"],
+      [/^Back to Bach presents the Berenstain Bears Meet Santa Bear$/g, "Back to Bach Presents The Berenstain Bears Meet Santa Bear"],
+      [/^Paint by Stickers for Ages 5 - 12$/g, "Paint by Stickers for Ages 5–12"],
     ],
     attendanceNote: [
       SCCLD_BABY_SIGN_AGE_EDIT,
@@ -5746,6 +5906,21 @@ const EDITS = {
         "In addition to its many scientific discoveries, it recruited and trained science teachers to participate in SOFIA flights.",
         "The SOFIA team also recruited and trained science teachers to join the flights.",
       ],
+      [
+        "The Santa Clara Valley Cnps Chapter has an annual tradition: a winter celebration of the beauty and diversity of native " +
+          "plant habitats and their denizens, as captured in photographs by you.",
+        "Each winter, the Santa Clara Valley chapter of the California Native Plant Society (CNPS) showcases your photographs of " +
+          "native plant habitats and wildlife.",
+      ],
+      [
+        "on Thursday, January 14 to view photos of notable plant and nature excursions during the previous year.",
+        "on Thursday, January 14, to see photos from last year's nature outings.",
+      ],
+      [
+        "Join us early for our social hour, 6:00-6:55 pm, to mingle with like-minded nature enthusiasts. The main program starts " +
+          "at 6:55 pm.",
+        "Meet other nature enthusiasts from 6:00 to 6:55 PM during the social hour. The main program starts at 6:55 PM.",
+      ],
     ],
     blurb: [
       [
@@ -5926,6 +6101,18 @@ const EDITS = {
         "Kids in first and second grade can discuss \"Sarah Ponakey, Story Catcher and Maskwa's Tipi Tales\" by Sita " +
           "Mac Millan.",
       ],
+      [
+        "See a slideshow of native plant habitats and wildlife, captured in photographs by local chapter members, at the Santa " +
+          "Clara Valley chapter's annual winter celebration.",
+        "At the Santa Clara Valley chapter's annual winter celebration, see a slideshow of members' photos of native plant " +
+          "habitats and wildlife.",
+      ],
+      [
+        "Make your own pair of mixed media earrings with local sustainable artist Gigi Farmer, with all materials provided for " +
+          "adults and teens.",
+        "Adults and teens can make mixed-media earrings with local artist Gigi Farmer, who works sustainably. All materials are " +
+          "provided.",
+      ],
     ],
   },
   "Children's Discovery Museum": {
@@ -5948,6 +6135,11 @@ const EDITS = {
       PALO_ALTO_DRIVE_YOUR_PLOW_EDIT,
       [/^Documentary: UNAFF presents the Panama Deception$/gi, "Documentary: UNAFF presents The Panama Deception"],
       [/^Documentary Screening-Zora Neale Hurston: Claiming Space$/g, "Documentary Screening – Zora Neale Hurston: Claiming a Space"],
+      [/^Rinconada Library's Holiday Movie Night: Polar Express$/g, "Rinconada Library's Holiday Movie Night: The Polar Express"],
+      [
+        /^Family concert: Dave Rocha Jazz Trio 'Adventures in Jazz' for children$/g,
+        "Family Concert: The Dave Rocha Jazz Trio Performs 'Adventures in Jazz' for Children",
+      ],
     ],
     attendanceNote: [
       PALO_ALTO_DROP_IN_TECH_PREP,
@@ -6498,6 +6690,9 @@ const EDITS = {
       [/^Should I Start a Business\? presented by SCORE Silicon Valley$/g, "Should I Start a Business? Presented by SCORE Silicon Valley"],
       [/^(The Story of Christ's Birth:) [Ss]hort [Ff]ilm by the Chosen$/g, "$1 Short Film by The Chosen"],
       [/^Parents Night Out \(Ages 3-5\)$/g, "Parents' Night Out (Ages 3-5)"],
+      [/^Kids Crafts at Central Park Library$/g, "Kids' Crafts at Central Park Library"],
+      [/^Stanford Women's Gymnastics Kids Night Out vs\. Michigan$/g, "Stanford Women's Gymnastics Kids' Night Out vs. Michigan"],
+      [/^All Ages Storytime: Baby Beluga$/g, "All-Ages Storytime: Baby Beluga"],
     ],
     blurb: [
       [/^Walk downtown galleries, shop local retailers for holiday gifts, /g, "Visit downtown galleries, shop for holiday gifts at local retailers, "],
@@ -6817,6 +7012,16 @@ const EDITS = {
       [
         "Hear Chris Davis's Mannheim Steamroller perform its Christmas classics live in the group's distinctive sound.",
         "Hear Mannheim Steamroller perform its Christmas classics at San Jose Civic.",
+      ],
+      [
+        "Drop in to make a free craft to take home, led with the Santa Clara County Homesteaders 4-H program while supplies last.",
+        "Make a free take-home craft with the Santa Clara County Homesteaders 4-H program. Drop in while supplies last.",
+      ],
+      [
+        "Watch Stanford women's basketball host Arizona State, with holiday photo ops, in-game contests, a toy drive and free " +
+          "sweaters for the first fans in.",
+        "Stanford hosts Arizona State in women's basketball. Enjoy holiday photos, contests, and a toy drive. Early arrivals get " +
+          "free sweaters while supplies last.",
       ],
     ],
     description: [
@@ -7223,6 +7428,39 @@ const EDITS = {
       [
         "Chip Davis's Mannheim Steamroller performs its Christmas classics in the group's distinctive sound.",
         "Chip Davis's Mannheim Steamroller performs its Christmas classics.",
+      ],
+      ["Volunteers help remove non-native invasive plants from Quarry Park.", "Help remove invasive non-native plants from Quarry Park."],
+      [
+        /Volunteers must be (\d+) or older to participate independently, and ages (\d+[-–]\d+) must be accompanied by an adult\./g,
+        "Volunteers ages $1 and older can work independently. An adult must accompany volunteers ages $2.",
+      ],
+      [
+        "Registration closes three days before the workday or when full.",
+        "Registration closes three days before the workday or when all spots are filled.",
+      ],
+      [
+        "Bilingual storytime in English and Spanish with stories, songs, rhymes, fingerplays and movement for children.",
+        "Children can sing, move, and enjoy stories, rhymes, and fingerplays in English and Spanish.",
+      ],
+      [
+        "Grownups can pick up tips for early literacy, and families are invited to stay afterward to play with blocks and toys.",
+        "Grown-ups can pick up early literacy tips. Families can stay afterward to play with blocks and toys.",
+      ],
+      [
+        "Free drop-in crafts for children and their families, where kids make something to take home. Supplies are limited. Hosted " +
+          "with the Santa Clara County Homesteaders 4-H Youth Development Program.",
+        "Children and their families can drop in to make a free craft to take home. The Santa Clara County Homesteaders 4-H Youth " +
+          "Development Program co-hosts the event. Supplies are limited.",
+      ],
+      [
+        "Stanford women's basketball hosts Arizona State with pregame holiday photo ops, in-game contests and a Toy Drive (bring a " +
+          "new, unwrapped toy to the gates).",
+        "Stanford's women's basketball team hosts Arizona State. Take holiday photos before the game and enter contests during " +
+          "play. For the toy drive, bring a new, unwrapped toy to the gates.",
+      ],
+      [
+        "Fans can get up to two free kids' tickets with the purchase of a paid adult ticket.",
+        "Fans can get up to two free kids' tickets with each paid adult ticket.",
       ],
     ],
   },
@@ -7655,6 +7893,11 @@ const EDITS = {
       // https://library.stanford.edu/news/its-all-details
       ["Electric Contrasts: the Art of the Detail", "Electric Contrasts: The Art of the Detail"],
       [/^Annual Sing\/Play Along Messiah$/g, "Annual Sing-Along / Play-Along Messiah"],
+      [/^L\.A\.S\.E\.R\.: A conversation about poet Fernando Pessoa$/g, "L.A.S.E.R.: A Conversation About Poet Fernando Pessoa"],
+      [
+        /^Mental Health Technology \+ Innovation Hubinar: Q&A with Psychiatry Grand Rounds speaker, Kimberly Van Orden, PhD$/g,
+        "Mental Health Technology + Innovation Hubinar: Q&A with Psychiatry Grand Rounds Speaker Kimberly Van Orden, PhD",
+      ],
     ],
     venue: [
       ["Nvidia Auditorium", "NVIDIA Auditorium"],

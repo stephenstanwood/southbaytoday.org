@@ -434,7 +434,38 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-11-library-tech-and-activities.json", import.meta.url))));
 const titlesAndProgramsFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-11-titles-and-programs.json", import.meta.url)));
 audits.push(titlesAndProgramsFixture);
+const craftsAndVolunteersFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-11-library-crafts-and-volunteers.json", import.meta.url)));
+audits.push(craftsAndVolunteersFixture);
 const cardinalAndLightsFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-04-cardinal-and-fantasy-of-lights.json", import.meta.url)));
+
+test("the verified hiring notice uses a straight apostrophe on new and retained listings", () => {
+  const row = craftsAndVolunteersFixture.cases.find(entry => entry.field === "attendanceNote");
+  const listing = { ...row.events[0], source: row.source };
+  for (const attendanceNote of [undefined, row.refreshed, row.reviewed]) {
+    const verified = applyVerifiedEventFacts({ ...listing, attendanceNote });
+    assert.equal(verified.attendanceNote, row.reviewed);
+    assert.deepEqual(polishReviewedEventCopy(verified), verified);
+  }
+});
+
+test("library and park copy follows updated age limits and keeps new contact details", () => {
+  for (const [source, original, reviewed] of [
+    ["City Newsletter",
+      "Volunteers must be 16 or older to participate independently, and ages 12–15 must be accompanied by an adult.",
+      "Volunteers ages 16 and older can work independently. An adult must accompany volunteers ages 12–15."],
+    ["San Jose Public Library",
+      "Recommended ages 12+ Free. No registration required.",
+      "Recommended for ages 12 and up. Free. No registration required."],
+  ]) {
+    const suffix = " For details, email info@example.org or visit https://example.org/program.";
+    const event = { source, description: polishDescription(original + suffix) };
+    const result = polishReviewedEventCopy(event);
+    assert.deepEqual(result, { ...event, description: reviewed + suffix });
+    assert.deepEqual(polishReviewedEventCopy(result), result);
+    const other = { ...event, source: "Another publisher" };
+    assert.deepEqual(polishReviewedEventCopy(other), other);
+  }
+});
 
 test("Saratoga concert blurbs use McAfee only when the listing confirms that venue", () => {
   const concertCases = [

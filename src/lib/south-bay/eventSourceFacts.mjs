@@ -3837,7 +3837,7 @@ const CORRECTIONS = [
         ? { venue: null, attendanceStatus: "needs-confirmation" } : {}),
       registration: event.registration ?? REGISTRATION_REQUIRED,
     }),
-    appendAttendanceNote: "Book a 30-minute interview on January 27 or 28. Slots run from 9 AM to 6 PM both days. Bring a résumé and photo ID. Check the organizer’s signup page for the location.",
+    appendAttendanceNote: "Book a 30-minute interview on January 27 or 28. Slots run from 9 AM to 6 PM both days. Bring a résumé and photo ID. Check the organizer's signup page for the location.",
   },
   // The Tax Institute's agenda and fees page confirm January 29, 2027.
   // The campus calendar's description says 2026 and leaves admission blank.
