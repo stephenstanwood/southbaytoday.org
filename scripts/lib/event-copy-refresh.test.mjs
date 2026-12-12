@@ -479,6 +479,8 @@ const stageBooksAndMass = JSON.parse(readFileSync(new URL("./fixtures/reviewed-e
 audits.push(stageBooksAndMass);
 const libraryWorkshopsAndSocial = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-12-library-workshops-and-social.json", import.meta.url)));
 audits.push(libraryWorkshopsAndSocial);
+const libraryAdmissionAndActivities = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-12-library-admission-and-activities.json", import.meta.url)));
+audits.push(libraryAdmissionAndActivities);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -1309,6 +1311,7 @@ test("reviewed event descriptions preserve registration and walk-in signals", ()
   for (const row of [
     ...libraryProgramsAndBookFair.cases, ...cupertinoAndClasses.cases,
     ...stageBooksAndMass.cases, ...libraryWorkshopsAndSocial.cases,
+    ...libraryAdmissionAndActivities.cases,
   ].filter(r => r.field === "description")) {
     for (const occurrence of row.events) {
       const event = { ...occurrence, source: row.source, description: row.refreshed };
@@ -1474,6 +1477,29 @@ test("library copy keeps revised ages, dates, credentials and room numbers", () 
   }
 });
 
+test("library activity copy follows revised ages, ticket limits and signup instructions", () => {
+  for (const [title, field, before, after] of [
+    ["Indoor Family Storytime", "description", "50 participants", "35 participants"],
+    ["Teen Craft & Connect", "description", "12–18", "13–17"],
+    ["Math Olympiad Club", "description", /8[-–]11/, "9–12"],
+    ["Math Olympiad Club", "blurb", /8[-–]11/, "9–12"],
+    ["Everyone Can Code", "description", /8[-–]15/, "9–16"],
+  ]) {
+    const row = libraryAdmissionAndActivities.cases.find(c => c.field === field
+      && c.events[0].title.startsWith(title) && c.refreshed.match(before));
+    const revise = text => text.replace(before, after) + " See the updated calendar.";
+    const event = { ...row.events[0], source: row.source, [field]: revise(row.refreshed) };
+    assert.deepEqual(polishReviewedEventCopy(event), { ...event, [field]: revise(latestReviewedCopy(row)) });
+  }
+  const row = libraryAdmissionAndActivities.cases.find(c => c.events[0].title === "Teen Craft & Connect");
+  const description = row.refreshed.replace("No registration—just show up and be ready to have fun!", "Registration is required.");
+  const event = { ...row.events[0], source: row.source, description, registration: "required" };
+  const reviewed = polishReviewedEventCopy(event);
+  assert.match(reviewed.description, /Registration is required\.$/);
+  assert.doesNotMatch(reviewed.description, /drop in|no registration/i);
+  assert.equal(reviewed.registration, event.registration);
+});
+
 test("December 11 and 12 copy survives a second normalization pass and stays with its publisher", () => {
   const normalize = { title: cleanTitle, description: polishDescription, attendanceNote: polishAttendanceNote, blurb: text => text };
   for (const row of [
@@ -1482,6 +1508,7 @@ test("December 11 and 12 copy survives a second normalization pass and stays wit
     ...clubsAndClasses.cases, ...readingAndTechHelp.cases, ...readingAndWorkshops.cases,
     ...libraryProgramsAndBookFair.cases, ...bookClubAndHolidayEvents.cases, ...storytimeAndSignups.cases,
     ...cupertinoAndClasses.cases, ...stageBooksAndMass.cases, ...libraryWorkshopsAndSocial.cases,
+    ...libraryAdmissionAndActivities.cases,
   ]) {
     const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(other), other);
@@ -1644,7 +1671,7 @@ test("Willow Glen storytime copy preserves the pickup conflict and capacity", ()
   const verified = applyVerifiedEventFacts({ ...published, ...details, description });
   const polished = polishReviewedEventCopy(verified);
   assert.equal(polished.description, [
-    "Storytime is free, and space is limited. Seating for Storytime is available on a first-come, first-served basis.",
+    "Storytime is free, and space is limited. Seating is first come, first served.",
     "The library publishes conflicting ticket pickup instructions (60 or 30 minutes before storytime). Confirm pickup timing with Willow Glen Library.",
     "If the first session reaches 50 participants, the library will hold a second session.",
   ].join(" "));
@@ -1850,7 +1877,7 @@ test("November 13 evening copy repairs preserve new source facts and publisher s
     const next = polishReviewedEventCopy(original);
     // This variant has a new ticket time. Only carry forward the independent storytime phrases.
     let expected = revision?.reviewed ?? row.reviewed;
-    for (const edit of accessibilityAndStorytime.priorPhraseEdits) {
+    for (const edit of [...accessibilityAndStorytime.priorPhraseEdits, ...libraryAdmissionAndActivities.priorPhraseEdits]) {
       if (edit.source === row.source && edit.field === row.field) expected = expected.replaceAll(edit.before, edit.after);
     }
     assert.deepEqual(next, { ...original, [row.field]: revise(expected) + suffix });

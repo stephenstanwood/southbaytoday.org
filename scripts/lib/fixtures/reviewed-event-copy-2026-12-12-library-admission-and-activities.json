@@ -1,0 +1,810 @@
+{
+  "baseRevision": "7e8ae415b3820fd5363c1e1959df91defa7b47bf",
+  "priorPhraseEdits": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Free, with limited capacity.",
+      "after": "Admission is free, but space is limited."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "before": "Free, with limited capacity.",
+      "after": "Admission is free, but space is limited."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "This program is developed to align with the Early Education Quality Standards.",
+      "after": "This program was developed to align with the Early Education Quality Standards."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "San José Public Library Storytimes are developed to align with the Early Education Quality Standards.",
+      "after": "San José Public Library storytimes are designed to align with the Early Education Quality Standards."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Seating for Storytime is available on a first-come, first-served basis.",
+      "after": "Seating is first come, first served."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "The librarian will also be there to answer any questions, recommend books, and talk to families!",
+      "after": "Families can ask the librarian questions, get book recommendations, or stay to chat."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Please note that this will be an indoor program.",
+      "after": "The program takes place indoors."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Free. Capacity is limited to 50 participants. Tickets are required to enter.",
+      "after": "Admission is free, but tickets are required. Space is limited to 50 participants."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "No registration or appointment required. Just drop by and ask for assistance.",
+      "after": "No registration or appointment is required. Just drop by and ask for help."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Free. Recommended for ages 8-15.",
+      "after": "This free program is recommended for ages 8–15."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Best for youth ages 5-12. Supplies are limited; registration required.",
+      "after": "The program is best suited to children ages 5–12. Supplies are limited. Registration is required."
+    }
+  ],
+  "cases": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Do you need help using a computer? Want to set up an email account? Stop by the Edenvale Branch Library for one-on-one computer help with our Tech Mentor! The tech mentor can help you with tasks such as setting up an email account, sending email, and searching the web. Free. No registration or appointment required. Just drop by and ask for assistance. கணினியைப் பயன்படுத்துவதில் உங்களுக்கு உதவி தேவையா? மின்னஞ்சல் கணக்கை உருவாக்க வேண்டுமா? ஈடன்வேல் கிளை நூலகத்திற்கு (Edenvale Branch Library) வாருங்கள்; எங்கள் தொழில்நுட்ப வழிகாட்டி (Tech Mentor) உங்களுக்குத் தேவையான தனிப்பட்ட கணினி உதவியை வழங்குவார்! மின்னஞ்சல் கணக்கை உருவாக்குவது, மின்னஞ்சல் அனுப்புவது, இணையத்தில் தேடுவது போன்ற உங்கள் தொழில்நுட்பச் சிக்கல்களைத் தீர்க்க எங்கள் தொழில்நுட்ப வழிகாட்டி உங்களுக்கு முழுமையாக உதவுவார். இது முற்றிலும் இலவசம். முன்பதிவோ அல்லது சந்திப்பு நேரத்தை ஒதுக்குவதோ தேவையில்லை. நேரடியாக வந்து உதவியைக் கேட்டுப் பெறலாம்.",
+      "reviewed": "Do you need help using a computer? Want to set up an email account? Stop by the Edenvale Branch Library for one-on-one computer help with our Tech Mentor! The tech mentor can help you with tasks such as setting up an email account, sending email, and searching the web. Free. No registration or appointment is required. Just drop by and ask for help. கணினியைப் பயன்படுத்துவதில் உங்களுக்கு உதவி தேவையா? மின்னஞ்சல் கணக்கை உருவாக்க வேண்டுமா? ஈடன்வேல் கிளை நூலகத்திற்கு (Edenvale Branch Library) வாருங்கள்; எங்கள் தொழில்நுட்ப வழிகாட்டி (Tech Mentor) உங்களுக்குத் தேவையான தனிப்பட்ட கணினி உதவியை வழங்குவார்! மின்னஞ்சல் கணக்கை உருவாக்குவது, மின்னஞ்சல் அனுப்புவது, இணையத்தில் தேடுவது போன்ற உங்கள் தொழில்நுட்பச் சிக்கல்களைத் தீர்க்க எங்கள் தொழில்நுட்ப வழிகாட்டி உங்களுக்கு முழுமையாக உதவுவார். இது முற்றிலும் இலவசம். முன்பதிவோ அல்லது சந்திப்பு நேரத்தை ஒதுக்குவதோ தேவையில்லை. நேரடியாக வந்து உதவியைக் கேட்டுப் பெறலாம்.",
+      "events": [
+        {
+          "id": "sjpl-6b076acbdf15b4003a4452a4",
+          "title": "One-on-One Tech Mentor / கணினி உதவி",
+          "venue": "Edenvale Library",
+          "url": "https://sjpl.bibliocommons.com/events/6b076acbdf15b4003a4452a4",
+          "date": "2026-12-12",
+          "time": "1:00 PM",
+          "endTime": "3:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "This program is best for children ages 0–8 and their caregivers. All families are welcome. Read, sing, rhyme, and move together. Stories and fingerplays help children of different ages build early literacy skills. After storytime, families are invited to Stay & Play. The storytime librarian will be in the Children's Room with special toys until 5 PM. Meet new friends, play with toys, chat, get book recommendations, and maybe even create something! Storytime runs from 4:00 to 4:30 PM. Stay & Play runs from 4:30 to 5:00 PM. Please note that this will be an indoor program. Free, with limited capacity. This program is developed to align with the Early Education Quality Standards.",
+      "reviewed": "This program is best for children ages 0–8 and their caregivers. All families are welcome. Read, sing, rhyme, and move together. Stories and fingerplays help children of different ages build early literacy skills. After storytime, families are invited to Stay & Play. The storytime librarian will be in the Children's Room with special toys until 5 PM. Meet new friends, play with toys, chat, get book recommendations, and maybe even create something! Storytime runs from 4:00 to 4:30 PM. Stay & Play runs from 4:30 to 5:00 PM. The program takes place indoors. Admission is free, but space is limited. This program was developed to align with the Early Education Quality Standards.",
+      "events": [
+        {
+          "id": "sjpl-69fb8818703c33630025dedc",
+          "title": "Indoor Family Storytime + Stay & Play",
+          "venue": "King Library",
+          "url": "https://sjpl.bibliocommons.com/events/69fb8818703c33630025dedc",
+          "date": "2026-12-13",
+          "time": "4:00 PM",
+          "endTime": "5:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Children of all ages and their families or caregivers can build early literacy skills through stories, songs, rhymes, fingerplays, and movement. After storytime, families are invited to Stay & Play. Age-appropriate toys are available for 30 minutes after storytime. The librarian will also be there to answer any questions, recommend books, and talk to families! Free, with limited capacity. This program is developed to align with the Early Education Quality Standards.",
+      "reviewed": "Children of all ages and their families or caregivers can build early literacy skills through stories, songs, rhymes, fingerplays, and movement. After storytime, families are invited to Stay & Play. Age-appropriate toys are available for 30 minutes after storytime. Families can ask the librarian questions, get book recommendations, or stay to chat. Admission is free, but space is limited. This program was developed to align with the Early Education Quality Standards.",
+      "events": [
+        {
+          "id": "sjpl-6a722151e30fe4845966cabe",
+          "title": "Family Storytime + Stay & Play",
+          "venue": "Evergreen Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a722151e30fe4845966cabe",
+          "date": "2026-12-13",
+          "time": "3:15 PM",
+          "endTime": "4:15 PM"
+        },
+        {
+          "id": "sjpl-68cdb1eb62a8786065c374df",
+          "title": "Family Storytime + Stay & Play",
+          "venue": "Village Square Library",
+          "url": "https://sjpl.bibliocommons.com/events/68cdb1eb62a8786065c374df",
+          "date": "2026-12-15",
+          "time": "11:00 AM",
+          "endTime": "12:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "The worlds of science and art collide at STEAM Sundays. We'll provide the supplies; you bring your curious and creative energy! For December, we'll be celebrating the winter holiday season as we construct models that have been 3D printed. We'll learn a bit about how 3D printers work and chat about engineering before participants decorate and assemble a preprinted model. Participants will leave with a customized winter-themed model. At STEAM Sundays, participants learn about science, technology, engineering, and math through a brief talk, hands-on experiments, and an art project. After learning about a topic, participants will experiment and take notes during a craft project. Everyone will go home with a finished project and a better understanding of each chosen topic. Best for youth ages 5-12. Supplies are limited; registration required. This program will be presented in English. This demonstration excludes printing personal files and teaching participants how to create files. STEAM Sunday: Construcción de modelos impresos en 3D. ¡Los mundos de la ciencia y el arte se juntan los domingos STEAM! Nosotros traemos los materiales; ¡tú solo ven con muchas ganas de explorar y crear! Este diciembre, celebraremos la temporada de fiestas de invierno construyendo modelos impresos en 3D. Aprenderemos un poco sobre cómo funcionan las impresoras 3D y conversaremos sobre ingeniería antes de que los participantes decoren y armen un modelo previamente impreso. Al finalizar, cada participante podrá llevarse a casa un modelo personalizado con temática invernal. A través de una breve lección, experimentos y creaciones prácticas, los domingos STEAM permiten a los participantes aprender sobre ciencia, tecnología, ingeniería y matemáticas mientras trabajan en un proyecto de arte. Después de aprender sobre un tema, los participantes harán experimentos y tomarán notas mientras trabajan en una manualidad. Todos irán a casa con un proyecto terminado y con un mejor entendimiento de cada tema elegido. Para niños y niñas de 5 a 12 años. Los materiales son limitados. Se requiere inscripción previa. Por favor, ten en cuenta que este programa es una demostración exploratoria. No imprimiremos archivos personales ni enseñaremos a crear archivos.",
+      "reviewed": "The worlds of science and art collide at STEAM Sundays. We'll provide the supplies; you bring your curious and creative energy! For December, we'll be celebrating the winter holiday season as we construct models that have been 3D printed. We'll learn a bit about how 3D printers work and chat about engineering before participants decorate and assemble a preprinted model. Participants will leave with a customized winter-themed model. At STEAM Sundays, participants learn about science, technology, engineering, and math through a brief talk, hands-on experiments, and an art project. After learning about a topic, participants will experiment and take notes during a craft project. Everyone will go home with a finished project and a better understanding of each chosen topic. The program is best suited to children ages 5–12. Supplies are limited. Registration is required. The demonstration will be in English. The presenters won't print personal files or teach you how to create files. STEAM Sunday: Construcción de modelos impresos en 3D. ¡Los mundos de la ciencia y el arte se juntan los domingos STEAM! Nosotros traemos los materiales; ¡tú solo ven con muchas ganas de explorar y crear! Este diciembre, celebraremos la temporada de fiestas de invierno construyendo modelos impresos en 3D. Aprenderemos un poco sobre cómo funcionan las impresoras 3D y conversaremos sobre ingeniería antes de que los participantes decoren y armen un modelo previamente impreso. Al finalizar, cada participante podrá llevarse a casa un modelo personalizado con temática invernal. A través de una breve lección, experimentos y creaciones prácticas, los domingos STEAM permiten a los participantes aprender sobre ciencia, tecnología, ingeniería y matemáticas mientras trabajan en un proyecto de arte. Después de aprender sobre un tema, los participantes harán experimentos y tomarán notas mientras trabajan en una manualidad. Todos irán a casa con un proyecto terminado y con un mejor entendimiento de cada tema elegido. Para niños y niñas de 5 a 12 años. Los materiales son limitados. Se requiere inscripción previa. Por favor, ten en cuenta que este programa es una demostración exploratoria. No imprimiremos archivos personales ni enseñaremos a crear archivos.",
+      "events": [
+        {
+          "id": "sjpl-6aff99220f200f185985f96a",
+          "title": "STEAM Sunday: 3D-Printed Model Building",
+          "venue": "Biblioteca Latinoamericana Branch Library",
+          "url": "https://sjpl.bibliocommons.com/events/6aff99220f200f185985f96a",
+          "date": "2026-12-13",
+          "time": "2:00 PM",
+          "endTime": "3:30 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Celebrate Christmas at the library with stories, songs, rhymes, fingerplays, and movement that build early literacy skills. Children of all ages are welcome with their parents or caregivers. This program is developed to align with the Early Education Quality Standards. Free. No registration required. This event is part of our Winter Holidays and Christmas celebrations at the library.",
+      "reviewed": "Celebrate Christmas at the library with stories, songs, rhymes, fingerplays, and movement that build early literacy skills. Children of all ages are welcome with their parents or caregivers. This program was developed to align with the Early Education Quality Standards. Free. No registration required. This event is part of our Winter Holidays and Christmas celebrations at the library.",
+      "events": [
+        {
+          "id": "sjpl-6b04c82192dc1500457ce7d0",
+          "title": "Celebrating Christmas Storytime",
+          "venue": "Hillview Library",
+          "url": "https://sjpl.bibliocommons.com/events/6b04c82192dc1500457ce7d0",
+          "date": "2026-12-13",
+          "time": "12:30 PM",
+          "endTime": "1:30 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Children of all ages and their families can build early literacy skills through stories, songs, rhymes, fingerplays, and movement. After storytime, families are invited to Stay & Play. The storytime librarian will be in the Children's Room with special toys until 6:30 PM. Meet new friends, play with toys, chat, get book recommendations, and maybe even create something! Storytime runs from 5:30 to 6:00 PM. Stay & Play runs from 6:00 to 6:30 PM. Free, with limited capacity. This program is developed to align with the Early Education Quality Standards.",
+      "reviewed": "Children of all ages and their families can build early literacy skills through stories, songs, rhymes, fingerplays, and movement. After storytime, families are invited to Stay & Play. The storytime librarian will be in the Children's Room with special toys until 6:30 PM. Meet new friends, play with toys, chat, get book recommendations, and maybe even create something! Storytime runs from 5:30 to 6:00 PM. Stay & Play runs from 6:00 to 6:30 PM. Admission is free, but space is limited. This program was developed to align with the Early Education Quality Standards.",
+      "events": [
+        {
+          "id": "sjpl-6a2311ff3233d28b1b2d124d",
+          "title": "Family Storytime and Stay & Play",
+          "venue": "Seven Trees Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a2311ff3233d28b1b2d124d",
+          "date": "2026-12-14",
+          "time": "5:30 PM",
+          "endTime": "6:30 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Snuggle up for a cozy evening at San José Public Library's 1,000 Books Before Kindergarten Pajama Storytime! Families with children ages 0–5 are invited to wear their favorite pajamas, bring a stuffed animal, and enjoy a warm storytime filled with gentle songs, soothing stories, and quiet activities. It's the perfect way to wind down and celebrate reading—one peaceful page at a time! Free. No registration is required. This program is developed to align with the Early Education Quality Standards.",
+      "reviewed": "Snuggle up for a cozy evening at San José Public Library's 1,000 Books Before Kindergarten Pajama Storytime! Families with children ages 0–5 are invited to wear their favorite pajamas, bring a stuffed animal, and enjoy a warm storytime filled with gentle songs, soothing stories, and quiet activities. It's the perfect way to wind down and celebrate reading—one peaceful page at a time! Free. No registration is required. This program was developed to align with the Early Education Quality Standards.",
+      "events": [
+        {
+          "id": "sjpl-6a97348f36204e08fbb8dc4d",
+          "title": "1K Books Pajama Storytime",
+          "venue": "Seven Trees Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a97348f36204e08fbb8dc4d",
+          "date": "2026-12-14",
+          "time": "5:30 PM",
+          "endTime": "6:30 PM"
+        },
+        {
+          "id": "sjpl-6a97348f36204e08fbb8dc4e",
+          "title": "1K Books Pajama Storytime",
+          "venue": "Seven Trees Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a97348f36204e08fbb8dc4e",
+          "date": "2026-12-16",
+          "time": "5:30 PM",
+          "endTime": "6:30 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Come join us every Tuesday for Infant & Toddler Storytime! Babies and their caregivers can learn and bond through stories, songs, bounces, tickles, rhymes, books, and play. After storytime, families are invited to Stay & Play. The librarian will join babies and parents for playtime with special toys. This program is developed to align with the Early Education Quality Standards. Free. Attendance limits follow SJPL guidelines.",
+      "reviewed": "Come join us every Tuesday for Infant & Toddler Storytime! Babies and their caregivers can learn and bond through stories, songs, bounces, tickles, rhymes, books, and play. After storytime, families are invited to Stay & Play. The librarian will join babies and parents for playtime with special toys. This program was developed to align with the Early Education Quality Standards. Free. Attendance limits follow SJPL guidelines.",
+      "events": [
+        {
+          "id": "sjpl-677c54effea9b97171fe8f9c",
+          "title": "Infant & Toddler Storytime",
+          "venue": "Seven Trees Library",
+          "url": "https://sjpl.bibliocommons.com/events/677c54effea9b97171fe8f9c",
+          "date": "2026-12-15",
+          "time": "11:00 AM",
+          "endTime": "12:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Come join us every Tuesday for Baby Lapsit Storytime. Babies and their caregivers can learn and bond through stories, songs, bounces, tickles, rhymes, books, and play. After storytime, families are invited to Stay & Play. The librarian will join babies and parents for playtime with special toys. Lapsit Storytime: 11 to 11:30 a.m. Stay & Play: 11:30 a.m. to noon. Please note that this will be an indoor program. Seating is first come, first served. The library hands out a limited number of tickets at the information desk 30 minutes before storytime. This program is developed to align with the Early Education Quality Standards.",
+      "reviewed": "Come join us every Tuesday for Baby Lapsit Storytime. Babies and their caregivers can learn and bond through stories, songs, bounces, tickles, rhymes, books, and play. After storytime, families are invited to Stay & Play. The librarian will join babies and parents for playtime with special toys. Lapsit Storytime: 11 to 11:30 a.m. Stay & Play: 11:30 a.m. to noon. The program takes place indoors. Seating is first come, first served. The library hands out a limited number of tickets at the information desk 30 minutes before storytime. This program was developed to align with the Early Education Quality Standards.",
+      "events": [
+        {
+          "id": "sjpl-67ae6d3ab77ff728002c069f",
+          "title": "Baby Lapsit Storytime",
+          "venue": "Rose Garden Library",
+          "url": "https://sjpl.bibliocommons.com/events/67ae6d3ab77ff728002c069f",
+          "date": "2026-12-15",
+          "time": "11:00 AM",
+          "endTime": "12:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Children of all ages and their families or caregivers can build early literacy skills through stories, songs, rhymes, fingerplays, and movement. After storytime, families can Stay & Play with a variety of toys in the Children's Area. Free, with limited capacity. Please note that this will be an indoor program. Seating for Storytime is available on a first-come, first-served basis. San José Public Library storytimes align with the city's Education and Digital Literacy Initiative.",
+      "reviewed": "Children of all ages and their families or caregivers can build early literacy skills through stories, songs, rhymes, fingerplays, and movement. After storytime, families can Stay & Play with a variety of toys in the Children's Area. Admission is free, but space is limited. The program takes place indoors. Seating is first come, first served. San José Public Library storytimes align with the city's Education and Digital Literacy Initiative.",
+      "events": [
+        {
+          "id": "sjpl-691cdde30176055300007a4b",
+          "title": "Family Storytime + Stay & Play",
+          "venue": "Alviso Library",
+          "url": "https://sjpl.bibliocommons.com/events/691cdde30176055300007a4b",
+          "date": "2026-12-15",
+          "time": "11:00 AM",
+          "endTime": "12:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Children of all ages and their families can build early literacy skills through stories, songs, rhymes, fingerplays, and movement. After storytime, families are invited to Stay & Play. Age-appropriate toys are available for 30 minutes after storytime. Families can ask the librarian questions, get book recommendations, or stay to chat. Free, with limited capacity. San José Public Library storytimes align with the city's Education and Digital Literacy Initiative.",
+      "reviewed": "Children of all ages and their families can build early literacy skills through stories, songs, rhymes, fingerplays, and movement. After storytime, families are invited to Stay & Play. Age-appropriate toys are available for 30 minutes after storytime. Families can ask the librarian questions, get book recommendations, or stay to chat. Admission is free, but space is limited. San José Public Library storytimes align with the city's Education and Digital Literacy Initiative.",
+      "events": [
+        {
+          "id": "sjpl-693330536724c63d00e572c8",
+          "title": "Indoor Family Storytime with Stay and Play",
+          "venue": "East SJ Carnegie Library",
+          "url": "https://sjpl.bibliocommons.com/events/693330536724c63d00e572c8",
+          "date": "2026-12-15",
+          "time": "11:00 AM",
+          "endTime": "12:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "At Music and Movement storytime, families with children of different ages can build early literacy skills through songs, rhymes, fingerplays, and movement. This program is best suited for children ages 2 to 5, accompanied by their families or caregivers. We'll move and groove to our action songs using shakers, tapping sticks, scarves, and more, and listen to fun and educational stories. We will also meet our favorite Teddy Bear. Free, with limited capacity. Seating is first come, first served. The library hands out a limited number of tickets at the information desk 30 minutes before storytime. The program is held in the Community Room on the 1st and 3rd Tuesdays of the month. This program is developed to align with the Early Education Quality Standards.",
+      "reviewed": "At Music and Movement storytime, families with children of different ages can build early literacy skills through songs, rhymes, fingerplays, and movement. This program is best suited for children ages 2 to 5, accompanied by their families or caregivers. We'll move and groove to our action songs using shakers, tapping sticks, scarves, and more, and listen to fun and educational stories. We will also meet our favorite Teddy Bear. Admission is free, but space is limited. Seating is first come, first served. The library hands out a limited number of tickets at the information desk 30 minutes before storytime. The program is held in the Community Room on the 1st and 3rd Tuesdays of the month. This program was developed to align with the Early Education Quality Standards.",
+      "events": [
+        {
+          "id": "sjpl-6a569a0564ed854800a56fb4",
+          "title": "Music and Movement with Stay & Play",
+          "venue": "Berryessa Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a569a0564ed854800a56fb4",
+          "date": "2026-12-15",
+          "time": "11:00 AM",
+          "endTime": "12:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Children of all ages and their families or caregivers can build early literacy skills through stories, songs, rhymes, fingerplays, and movement. Storytime is free, and space is limited. Seating for Storytime is available on a first-come, first-served basis. The library publishes conflicting ticket pickup instructions (60 or 30 minutes before storytime). Confirm pickup timing with Willow Glen Library. If the first session reaches 50 participants, the library will hold a second session. This program is developed to align with the Early Education Quality Standards.",
+      "reviewed": "Children of all ages and their families or caregivers can build early literacy skills through stories, songs, rhymes, fingerplays, and movement. Storytime is free, and space is limited. Seating is first come, first served. The library publishes conflicting ticket pickup instructions (60 or 30 minutes before storytime). Confirm pickup timing with Willow Glen Library. If the first session reaches 50 participants, the library will hold a second session. This program was developed to align with the Early Education Quality Standards.",
+      "events": [
+        {
+          "id": "sjpl-691fb8c1dff9d93e00d10dcb",
+          "title": "Family Storytime",
+          "venue": "Willow Glen Library",
+          "url": "https://sjpl.bibliocommons.com/events/691fb8c1dff9d93e00d10dcb",
+          "date": "2026-12-15",
+          "time": "11:00 AM",
+          "endTime": "11:30 AM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Children of all ages and their families or caregivers can build early literacy skills through stories, songs, rhymes, fingerplays, and movement. Free, with limited capacity. This program is developed to align with the Early Education Quality Standards.",
+      "reviewed": "Children of all ages and their families or caregivers can build early literacy skills through stories, songs, rhymes, fingerplays, and movement. Admission is free, but space is limited. This program was developed to align with the Early Education Quality Standards.",
+      "events": [
+        {
+          "id": "sjpl-694451baea69de6e0010492f",
+          "title": "Family Storytime and Stay & Play",
+          "venue": "Alum Rock Library",
+          "url": "https://sjpl.bibliocommons.com/events/694451baea69de6e0010492f",
+          "date": "2026-12-15",
+          "time": "11:00 AM",
+          "endTime": "12:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "refreshed": "Please join us for our evening storytime! There will be songs, silliness, and (of course) stories. Pajamas are welcome. Free, with limited capacity. Vehicle parking may be limited. Space to park strollers outside the Children's Room is limited. Please leave strollers outside during storytime. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "Please join us for our evening storytime! There will be songs, silliness, and (of course) stories. Pajamas are welcome. Admission is free, but space is limited. Vehicle parking may be limited. Space to park strollers outside the Children's Room is limited. Please leave strollers outside during storytime. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "events": [
+        {
+          "id": "sccl-6a877a3857c264087ad29023",
+          "title": "Goodnight, Little Storytime",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/events/6a877a3857c264087ad29023",
+          "date": "2026-12-15",
+          "time": "6:30 PM",
+          "endTime": "7:00 PM"
+        },
+        {
+          "id": "sccl-6b0f6da07716d90049f18f54",
+          "title": "Goodnight, Little Storytime",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/events/6b0f6da07716d90049f18f54",
+          "date": "2027-01-05",
+          "time": "6:30 PM",
+          "endTime": "7:00 PM"
+        },
+        {
+          "id": "sccl-6b0f6da07716d90049f18f55",
+          "title": "Goodnight, Little Storytime",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/events/6b0f6da07716d90049f18f55",
+          "date": "2027-01-12",
+          "time": "6:30 PM",
+          "endTime": "7:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "refreshed": "Join us for music, stories, and joyful play at this storytime perfect for families with young children. Music and movement help our littlest learners develop their communication skills, their imagination, and their connection with the loving grown-ups in their lives. Let's sing! Free, with limited capacity. Vehicle parking may be limited. Space to park strollers outside the Children's Room is limited. Please leave strollers outside during storytime. Singing, instruments, and recorded music will make the room noisy. To borrow ear defenders for your child, ask the librarian before storytime begins. The room is usually busy, with many families moving around. Some sessions include activities with soft scarves, weighted beanbags, and other textured items. Children can skip any of these activities. Need a social story? Email charlie.roos@lib.sccgov.org to request a digital social story to help your child feel prepared for storytime. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "Join us for music, stories, and joyful play at this storytime perfect for families with young children. Music and movement help our littlest learners develop their communication skills, their imagination, and their connection with the loving grown-ups in their lives. Let's sing! Admission is free, but space is limited. Vehicle parking may be limited. Space to park strollers outside the Children's Room is limited. Please leave strollers outside during storytime. Singing, instruments, and recorded music will make the room noisy. To borrow ear defenders for your child, ask the librarian before storytime begins. The room is usually busy, with many families moving around. Some sessions include activities with soft scarves, weighted beanbags, and other textured items. Children can skip any of these activities. Need a social story? Email charlie.roos@lib.sccgov.org to request a digital social story to help your child feel prepared for storytime. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "events": [
+        {
+          "id": "sccl-6a9323931c197d11325bbad4",
+          "title": "Music & Movement Storytime",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/events/6a9323931c197d11325bbad4",
+          "date": "2026-12-15",
+          "time": "10:45 AM",
+          "endTime": "11:15 AM"
+        },
+        {
+          "id": "sccl-6ae64f869dbc2b002c926a9a",
+          "title": "Music & Movement Storytime",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/events/6ae64f869dbc2b002c926a9a",
+          "date": "2027-01-05",
+          "time": "10:30 AM",
+          "endTime": "11:00 AM"
+        },
+        {
+          "id": "sccl-6ae64f869dbc2b002c926a9b",
+          "title": "Music & Movement Storytime",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/events/6ae64f869dbc2b002c926a9b",
+          "date": "2027-01-12",
+          "time": "10:30 AM",
+          "endTime": "11:00 AM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Parents and caregivers can bring babies who aren't walking yet to Baby Lap-Sit Storytime. Bond with your baby through stories, songs, bounces, tickles, rhymes, books, and play. The program includes 20-25 minutes of stories and songs, followed by 40 minutes of open play with age-appropriate toys. All attendees will be required to observe the library's Safety Guidelines. This program is developed to align with the Early Education Quality Standards.",
+      "reviewed": "Parents and caregivers can bring babies who aren't walking yet to Baby Lap-Sit Storytime. Bond with your baby through stories, songs, bounces, tickles, rhymes, books, and play. The program includes 20-25 minutes of stories and songs, followed by 40 minutes of open play with age-appropriate toys. All attendees will be required to observe the library's Safety Guidelines. This program was developed to align with the Early Education Quality Standards.",
+      "events": [
+        {
+          "id": "sjpl-690e9c6d9b8793410094b8a1",
+          "title": "Baby Lap-Sit Story Time",
+          "venue": "Santa Teresa Library",
+          "url": "https://sjpl.bibliocommons.com/events/690e9c6d9b8793410094b8a1",
+          "date": "2026-12-16",
+          "time": "11:00 AM",
+          "endTime": "12:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Infant and Toddler Storytime invites children and their caregivers to wiggle, rhyme, and sing with diverse books, songs, and fingerplays that encourage language, play, and exploration. The program is designed for children ages 0 to 3 and their parents or caregivers. Children of all ages are welcome. After storytime, families are invited to Stay & Play. The storytime librarian will be in the Children's Room with special toys until 12 PM. Meet new friends, play with toys, chat, get book recommendations, and maybe even create something! Storytime runs from 11:00 to 11:30 AM. Stay & Play runs from 11:30 AM to 12:00 PM. This program is developed to align with the Early Education Quality Standards.",
+      "reviewed": "Infant and Toddler Storytime invites children and their caregivers to wiggle, rhyme, and sing with diverse books, songs, and fingerplays that encourage language, play, and exploration. The program is designed for children ages 0 to 3 and their parents or caregivers. Children of all ages are welcome. After storytime, families are invited to Stay & Play. The storytime librarian will be in the Children's Room with special toys until 12 PM. Meet new friends, play with toys, chat, get book recommendations, and maybe even create something! Storytime runs from 11:00 to 11:30 AM. Stay & Play runs from 11:30 AM to 12:00 PM. This program was developed to align with the Early Education Quality Standards.",
+      "events": [
+        {
+          "id": "sjpl-6a45a6af0e851028002e9841",
+          "title": "Infant & Toddler Storytime",
+          "venue": "King Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a45a6af0e851028002e9841",
+          "date": "2026-12-16",
+          "time": "11:00 AM",
+          "endTime": "12:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Learn to control a Sphero Bolt robot with an app. Each participant will have an iPad to use. Guide your spherical robot through a series of obstacles across the library. Practice aiming the robot, making it roll, controlling its LEDs, changing direction, and detecting collisions. Then try simple coding activities to give the robot instructions. Activities are available for different skill levels. Free. Recommended for ages 8-15. Supplies are limited.",
+      "reviewed": "Learn to control a Sphero Bolt robot with an app. Each participant will have an iPad to use. Guide your spherical robot through a series of obstacles across the library. Practice aiming the robot, making it roll, controlling its LEDs, changing direction, and detecting collisions. Then try simple coding activities to give the robot instructions. Activities are available for different skill levels. This free program is recommended for ages 8–15. Supplies are limited.",
+      "events": [
+        {
+          "id": "sjpl-6af74ec922b92c0041a99a62",
+          "title": "Everyone Can Code: Sphero Robot Basics with the Edu App",
+          "venue": "Vineland Library",
+          "url": "https://sjpl.bibliocommons.com/events/6af74ec922b92c0041a99a62",
+          "date": "2026-12-16",
+          "time": "3:30 PM",
+          "endTime": "4:45 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Join us every Wednesday for Music and Movement in the King Library Children's Room. Families with children of different ages can build early literacy and motor skills with songs and movement, sometimes using scarves, shaky eggs, and rhythm sticks. This high-energy storytime starts with a story, followed by movement to a monthly playlist. This program is best for children ages 2-8 with their caregivers, but all children with caregivers are welcome. Admission is free. Space is limited. The program finishes by 6:10 PM. This program is developed to align with the Early Education Quality Standards.",
+      "reviewed": "Join us every Wednesday for Music and Movement in the King Library Children's Room. Families with children of different ages can build early literacy and motor skills with songs and movement, sometimes using scarves, shaky eggs, and rhythm sticks. This high-energy storytime starts with a story, followed by movement to a monthly playlist. This program is best for children ages 2-8 with their caregivers, but all children with caregivers are welcome. Admission is free. Space is limited. The program finishes by 6:10 PM. This program was developed to align with the Early Education Quality Standards.",
+      "events": [
+        {
+          "id": "sjpl-69fbb1fd43b41b3d0064a3f6",
+          "title": "Indoor Music and Movement",
+          "venue": "King Library",
+          "url": "https://sjpl.bibliocommons.com/events/69fbb1fd43b41b3d0064a3f6",
+          "date": "2026-12-16",
+          "time": "5:30 PM",
+          "endTime": "6:10 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Storytime is a fun and interactive experience for a mix of ages. The whole family can take part in early literacy activities such as stories, songs, rhymes, fingerplays, and movement activities. Children of all ages and their parents or caregivers can enjoy reading and learning together. Stay after storytime for our Stay and Play session, where kids can enjoy hands-on activities, toys, and social playtime together. Free, with limited capacity. Seating is first come, first served. The library hands out a limited number of tickets at the information desk 30 minutes before storytime. This program is developed to align with the Early Education Quality Standards.",
+      "reviewed": "Storytime is a fun and interactive experience for a mix of ages. The whole family can take part in early literacy activities such as stories, songs, rhymes, fingerplays, and movement activities. Children of all ages and their parents or caregivers can enjoy reading and learning together. Stay after storytime for our Stay and Play session, where kids can enjoy hands-on activities, toys, and social playtime together. Admission is free, but space is limited. Seating is first come, first served. The library hands out a limited number of tickets at the information desk 30 minutes before storytime. This program was developed to align with the Early Education Quality Standards.",
+      "events": [
+        {
+          "id": "sjpl-6a8e20a869166f088b94e127",
+          "title": "Family Storytime",
+          "venue": "Joyce Ellington Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a8e20a869166f088b94e127",
+          "date": "2026-12-16",
+          "time": "11:00 AM",
+          "endTime": "11:30 AM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Children of all ages and their families or caregivers can build early literacy skills through stories, songs, rhymes, fingerplays, and movement. Free, with limited capacity. Seating in the 1st-floor Community Room is first come, first served. Storytime A starts at 11 a.m. and Storytime B starts at 11:45 a.m. Both sessions have the same content. The library recommends Storytime B for families who prefer a quieter session. This program is developed to align with the Early Education Quality Standards.",
+      "reviewed": "Children of all ages and their families or caregivers can build early literacy skills through stories, songs, rhymes, fingerplays, and movement. Admission is free, but space is limited. Seating in the 1st-floor Community Room is first come, first served. Storytime A starts at 11 a.m. and Storytime B starts at 11:45 a.m. Both sessions have the same content. The library recommends Storytime B for families who prefer a quieter session. This program was developed to align with the Early Education Quality Standards.",
+      "events": [
+        {
+          "id": "sjpl-6920f245dff9d93e00d13097",
+          "title": "Family Storytime",
+          "venue": "Rose Garden Library",
+          "url": "https://sjpl.bibliocommons.com/events/6920f245dff9d93e00d13097",
+          "date": "2026-12-16",
+          "time": "11:00 AM",
+          "endTime": "12:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Baby and Toddler Storytime invites children and their caregivers to wiggle, rhyme, and sing with diverse books, songs, and fingerplays that encourage language, play, and exploration. The program is designed for children ages 0 to 3 and their parents or caregivers. Children of all ages are welcome. Free, with limited capacity. Seating is first come, first served. The library hands out a limited number of tickets at the information desk 30 minutes before storytime. Each child must be present to receive a ticket. This program has been generously sponsored by the Friends of the Vineland Branch Library. San José Public Library storytimes align with the city's Education and Digital Literacy Initiative.",
+      "reviewed": "Baby and Toddler Storytime invites children and their caregivers to wiggle, rhyme, and sing with diverse books, songs, and fingerplays that encourage language, play, and exploration. The program is designed for children ages 0 to 3 and their parents or caregivers. Children of all ages are welcome. Admission is free, but space is limited. Seating is first come, first served. The library hands out a limited number of tickets at the information desk 30 minutes before storytime. Each child must be present to receive a ticket. This program has been generously sponsored by the Friends of the Vineland Branch Library. San José Public Library storytimes align with the city's Education and Digital Literacy Initiative.",
+      "events": [
+        {
+          "id": "sjpl-69261158d923da4200b24883",
+          "title": "Infant & Toddler Storytime",
+          "venue": "Vineland Library",
+          "url": "https://sjpl.bibliocommons.com/events/69261158d923da4200b24883",
+          "date": "2026-12-16",
+          "time": "10:30 AM",
+          "endTime": "11:00 AM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Families can enjoy stories, songs, rhymes, fingerplays, and movement that build early literacy skills for children of different ages. Free, with limited capacity. Seating is first come, first served. The library hands out a limited number of tickets at the information desk 30 minutes before storytime. San José Public Library Storytimes are developed to align with the Early Education Quality Standards.",
+      "reviewed": "Families can enjoy stories, songs, rhymes, fingerplays, and movement that build early literacy skills for children of different ages. Admission is free, but space is limited. Seating is first come, first served. The library hands out a limited number of tickets at the information desk 30 minutes before storytime. San José Public Library storytimes are designed to align with the Early Education Quality Standards.",
+      "events": [
+        {
+          "id": "sjpl-692737d0d923da4200b26d69",
+          "title": "Family Storytime",
+          "venue": "West Valley Library",
+          "url": "https://sjpl.bibliocommons.com/events/692737d0d923da4200b26d69",
+          "date": "2026-12-16",
+          "time": "11:00 AM",
+          "endTime": "11:30 AM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Children of all ages and their families or caregivers can build early literacy skills through stories, songs, rhymes, fingerplays, and movement. Stay & Play follows storytime, giving children and their caregivers time to socialize and explore. Free. No registration required. This program is developed to align with the Early Education Quality Standards.",
+      "reviewed": "Children of all ages and their families or caregivers can build early literacy skills through stories, songs, rhymes, fingerplays, and movement. Stay & Play follows storytime, giving children and their caregivers time to socialize and explore. Free. No registration required. This program was developed to align with the Early Education Quality Standards.",
+      "events": [
+        {
+          "id": "sjpl-693dfdf71e64afd01e4ef6b9",
+          "title": "Family Storytime",
+          "venue": "Tully Library",
+          "url": "https://sjpl.bibliocommons.com/events/693dfdf71e64afd01e4ef6b9",
+          "date": "2026-12-16",
+          "time": "11:00 AM",
+          "endTime": "12:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Children of all ages and their families or caregivers can build early literacy skills through stories, songs, rhymes, fingerplays, and movement. Free. Capacity is limited to 50 participants. Tickets are required to enter. Seating is first come, first served. Try to arrive early to get your tickets. This program is developed to align with the Early Education Quality Standards.",
+      "reviewed": "Children of all ages and their families or caregivers can build early literacy skills through stories, songs, rhymes, fingerplays, and movement. Admission is free, but tickets are required. Space is limited to 50 participants. Seating is first come, first served. Try to arrive early to get your tickets. This program was developed to align with the Early Education Quality Standards.",
+      "events": [
+        {
+          "id": "sjpl-695477f8cba30d92b60b3b81",
+          "title": "Indoor Family Storytime",
+          "venue": "Pearl Avenue Library",
+          "url": "https://sjpl.bibliocommons.com/events/695477f8cba30d92b60b3b81",
+          "date": "2026-12-16",
+          "time": "11:00 AM",
+          "endTime": "11:30 AM"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "refreshed": "Join us for stories, songs, and more at this storytime designed especially for toddlers! Free, with limited capacity. Vehicle parking may be limited. Space to park strollers outside the Children's Room is limited. Please leave strollers outside during storytime. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "Join us for stories, songs, and more at this storytime designed especially for toddlers! Admission is free, but space is limited. Vehicle parking may be limited. Space to park strollers outside the Children's Room is limited. Please leave strollers outside during storytime. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "events": [
+        {
+          "id": "sccl-6aecd99af9d28050ccb16874",
+          "title": "Toddler Storytime",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/events/6aecd99af9d28050ccb16874",
+          "date": "2026-12-16",
+          "time": "10:30 AM",
+          "endTime": "11:00 AM"
+        },
+        {
+          "id": "sccl-6aee404c9b955d531f7da03d",
+          "title": "Toddler Storytime",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/events/6aee404c9b955d531f7da03d",
+          "date": "2027-01-06",
+          "time": "10:30 AM",
+          "endTime": "11:00 AM"
+        },
+        {
+          "id": "sccl-6aee404c9b955d531f7da03e",
+          "title": "Toddler Storytime",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/events/6aee404c9b955d531f7da03e",
+          "date": "2027-01-13",
+          "time": "10:30 AM",
+          "endTime": "11:00 AM"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "refreshed": "Repair Cafe is returning to Milpitas Library! Volunteers will help repair your broken items and show you how to fix them yourself. They can help with small electrical appliances such as coffeemakers and lamps, as well as small non-electrical items such as mechanical tools and jewelry clasps. They can also sew on loose buttons, mend ripped seams, and patch holes in clothing. First-come, first-served, one item at a time. This is a popular program; please be prepared to wait, as some repairs can take time. This program is made possible by the Friends of the Milpitas Library.",
+      "reviewed": "Repair Cafe is returning to Milpitas Library! Volunteers will help repair your broken items and show you how to fix them yourself. They can help with small electrical appliances such as coffeemakers and lamps, as well as small non-electrical items such as mechanical tools and jewelry clasps. They can also sew on loose buttons, mend ripped seams, and patch holes in clothing. Volunteers handle one item at a time on a first-come, first-served basis. Some repairs take time, so be prepared to wait. This program is made possible by the Friends of the Milpitas Library.",
+      "events": [
+        {
+          "id": "sccl-6b134c5b14ad16002cb88ff2",
+          "title": "Repair Cafe",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/6b134c5b14ad16002cb88ff2",
+          "date": "2027-01-16",
+          "time": "11:00 AM",
+          "endTime": "3:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Family Storytime is designed to accommodate a mix of ages and invites the entire family to participate in early literacy activities such as stories, songs, rhymes, fingerplays, and movement. Storytime is a fun and interactive experience for the whole family that promotes the joys of reading and learning for all ages. Free, with limited capacity. Seating for Storytime is available on a first-come, first-served basis. This program is developed to align with the Early Education Quality Standards.",
+      "reviewed": "Families with children of different ages can build early literacy skills through stories, songs, rhymes, fingerplays, and movement. Admission is free, but space is limited. Seating is first come, first served. This program was developed to align with the Early Education Quality Standards.",
+      "events": [
+        {
+          "id": "sjpl-6aad7791f9ed2e003851b372",
+          "title": "Family Storytime",
+          "venue": "Edenvale Library",
+          "url": "https://sjpl.bibliocommons.com/events/6aad7791f9ed2e003851b372",
+          "date": "2026-12-16",
+          "time": "11:30 AM",
+          "endTime": "12:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Join us for stories, songs, rhymes, and movement activities for the whole family at Family Storytime.",
+      "reviewed": "Bring the family for stories, songs, rhymes, and movement activities.",
+      "events": [
+        {
+          "id": "sjpl-6aad7791f9ed2e003851b372",
+          "title": "Family Storytime",
+          "venue": "Edenvale Library",
+          "url": "https://sjpl.bibliocommons.com/events/6aad7791f9ed2e003851b372",
+          "date": "2026-12-16",
+          "time": "11:30 AM",
+          "endTime": "12:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Children of all ages, along with their families or caregivers, can build early literacy skills through songs, rhymes, fingerplays, and movement. Free. This program is developed to align with the Early Education Quality Standards.",
+      "reviewed": "Children of all ages, along with their families or caregivers, can build early literacy skills through songs, rhymes, fingerplays, and movement. Free. This program was developed to align with the Early Education Quality Standards.",
+      "events": [
+        {
+          "id": "sjpl-6aa1bad556fe62004a2f2bbf",
+          "title": "Music and Movement",
+          "venue": "Mt. Pleasant Library",
+          "url": "https://sjpl.bibliocommons.com/events/6aa1bad556fe62004a2f2bbf",
+          "date": "2026-12-14",
+          "time": "11:00 AM",
+          "endTime": "12:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Looking to make new friends and have fun at the same time? Teen Craft & Connect (ages 12–18) is a welcoming weekly program created to help teens hang out, get creative, and build real connections in a friendly, relaxed setting. Free supplies provided while they last. No registration—just show up and be ready to have fun!",
+      "reviewed": "Teens ages 12–18 can make crafts and meet new friends each week at Teen Craft & Connect. Supplies are free while they last. No registration is required. Just drop in.",
+      "events": [
+        {
+          "id": "sjpl-6a945bfc29a7dd0d6747c754",
+          "title": "Teen Craft & Connect",
+          "venue": "Calabazas Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a945bfc29a7dd0d6747c754",
+          "date": "2026-12-16",
+          "time": "5:45 PM",
+          "endTime": "6:45 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Need help printing or using Word and Excel? Want to set up an email account? Have questions about tech security or accessing SJPL's online resources? Volunteer tech mentors can help with basic tasks and more advanced troubleshooting. Free. No registration or appointment required. Just drop by and ask for assistance.",
+      "reviewed": "Need help printing or using Word and Excel? Want to set up an email account? Have questions about tech security or accessing SJPL's online resources? Volunteer tech mentors can help with basic tasks and more advanced troubleshooting. Free. No registration or appointment is required. Just drop by and ask for help.",
+      "events": [
+        {
+          "id": "sjpl-6a74e38b0d65ac360044e7c6",
+          "title": "Tech Mentor",
+          "venue": "King Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a74e38b0d65ac360044e7c6",
+          "date": "2026-12-12",
+          "time": "4:00 PM",
+          "endTime": "6:00 PM"
+        },
+        {
+          "id": "sjpl-6a74e38888e9bf2800360431",
+          "title": "Tech Mentor",
+          "venue": "King Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a74e38888e9bf2800360431",
+          "date": "2026-12-13",
+          "time": "3:00 PM",
+          "endTime": "6:00 PM"
+        },
+        {
+          "id": "sjpl-6a74e38a0d65ac360044e7b1",
+          "title": "Tech Mentor",
+          "venue": "King Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a74e38a0d65ac360044e7b1",
+          "date": "2026-12-13",
+          "time": "1:00 PM",
+          "endTime": "3:00 PM"
+        },
+        {
+          "id": "sjpl-6a74e3860d65ac360044e79b",
+          "title": "Tech Mentor",
+          "venue": "King Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a74e3860d65ac360044e79b",
+          "date": "2026-12-16",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "sjpl-6a751b2de30fe48459679016",
+          "title": "Tech Mentor",
+          "venue": "King Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a751b2de30fe48459679016",
+          "date": "2026-12-16",
+          "time": "4:00 PM",
+          "endTime": "6:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Confused by your computer? Get personalized tech assistance. Help is available for basic tasks such as printing, using email, connecting to Wi-Fi, creating documents, and accessing library resources such as e-books. We can also provide basic instructions for using devices such as laptops, smartphones, and e-readers. Free. No registration or appointment required. Just drop by and ask for assistance.",
+      "reviewed": "Confused by your computer? Get personalized tech assistance. Help is available for basic tasks such as printing, using email, connecting to Wi-Fi, creating documents, and accessing library resources such as e-books. We can also provide basic instructions for using devices such as laptops, smartphones, and e-readers. Free. No registration or appointment is required. Just drop by and ask for help.",
+      "events": [
+        {
+          "id": "sjpl-69e68861defec6489cbf1910",
+          "title": "Tech Mentor: One-on-One Computer Help",
+          "venue": "Joyce Ellington Library",
+          "url": "https://sjpl.bibliocommons.com/events/69e68861defec6489cbf1910",
+          "date": "2026-12-14",
+          "time": "1:00 PM",
+          "endTime": "5:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Get one-on-one computer help at your own pace. Sessions are free and offered in person in English or Chinese. No registration or appointment required. Just drop by and ask for assistance.",
+      "reviewed": "Get one-on-one computer help at your own pace. Sessions are free and offered in person in English or Chinese. No registration or appointment is required. Just drop by and ask for help.",
+      "events": [
+        {
+          "id": "sjpl-6a07b6ef278f7c2f008d79e1",
+          "title": "One-on-One Tech Mentor",
+          "venue": "Edenvale Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a07b6ef278f7c2f008d79e1",
+          "date": "2026-12-15",
+          "time": "3:30 PM",
+          "endTime": "5:30 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Prepare for the prestigious MOEMS Math Olympiad competition or get better at mathematics! All sessions will be held online using Zoom. Children ages 8-11 will learn how to solve difficult math problems as preparation for the MOEMS math competition in middle school. With guidance, participants will practice breaking down real competition math problems and solving them step by step. Parents and caregivers, please join your children as needed to help them use Zoom.",
+      "reviewed": "Children ages 8–11 can sharpen their math skills and prepare for the middle school MOEMS competition. All sessions take place on Zoom. With guidance, participants will practice breaking down real competition math problems and solving them step by step. Parents and caregivers, please join your children as needed to help them use Zoom.",
+      "events": [
+        {
+          "id": "sjpl-6a50273c0d65ac36003ea7a3",
+          "title": "Math Olympiad Club",
+          "venue": "Online",
+          "url": "https://sjpl.bibliocommons.com/events/6a50273c0d65ac36003ea7a3",
+          "date": "2026-12-16",
+          "time": "4:30 PM",
+          "endTime": "5:30 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Join a Zoom session where kids ages 8-11 work through difficult math problems to prepare for the MOEMS competition.",
+      "reviewed": "Kids ages 8–11 can practice solving math problems on Zoom to prepare for the MOEMS competition.",
+      "events": [
+        {
+          "id": "sjpl-6a50273c0d65ac36003ea7a3",
+          "title": "Math Olympiad Club",
+          "venue": "Online",
+          "url": "https://sjpl.bibliocommons.com/events/6a50273c0d65ac36003ea7a3",
+          "date": "2026-12-16",
+          "time": "4:30 PM",
+          "endTime": "5:30 PM"
+        }
+      ]
+    }
+  ]
+}

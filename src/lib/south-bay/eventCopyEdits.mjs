@@ -37,6 +37,7 @@ const SCCLD_BOOK_DISCUSSION_EDITS = [
   ["to join the monthly email reminders, and to obtain permission to pick up a copy of the books.", "to receive monthly reminders and get permission to pick up copies of the books."],
 ];
 
+const LIBRARY_CAPACITY_EDIT = ["Free, with limited capacity.", "Admission is free, but space is limited."];
 const SJPL_GRADE_RANGE_EDIT = [/\bgrades K-(\d{1,2})\b/g, "grades K–$1"];
 const SJPL_STORYTIME_CAREGIVER_EDIT = [
   "A parent/caregiver must accompany the child for all the sessions. Due to limited seating, we request that only 1 caregiver per child attend.",
@@ -4677,6 +4678,59 @@ const EDITS = {
         "Through guided instruction and practice using real competition math problems, participants will learn how to break down problems and solve them step-by-step.",
         "With guidance, participants will practice breaking down real competition math problems and solving them step by step.",
       ],
+      [
+        /Prepare for the prestigious MOEMS Math Olympiad competition or get better at mathematics! All sessions will be held online using Zoom\. Children ages (\d+)[-–](\d+) will learn how to solve difficult math problems as preparation for the MOEMS math competition in middle school\./g,
+        "Children ages $1–$2 can sharpen their math skills and prepare for the middle school MOEMS competition. All sessions take place on Zoom.",
+      ],
+      [
+        /Looking to make new friends and have fun at the same time\? Teen Craft & Connect \(ages (\d+)[-–](\d+)\) is a welcoming weekly program created to help teens hang out, get creative, and build real connections in a friendly, relaxed setting\./g,
+        "Teens ages $1–$2 can make crafts and meet new friends each week at Teen Craft & Connect.",
+      ],
+      ["Free supplies provided while they last.", "Supplies are free while they last."],
+      ["No registration—just show up and be ready to have fun!", "No registration is required. Just drop in."],
+      [
+        "No registration or appointment required. Just drop by and ask for assistance.",
+        "No registration or appointment is required. Just drop by and ask for help.",
+      ],
+      [
+        /Best for youth ages (\d+)[-–](\d+)\. Supplies are limited; registration required\./g,
+        "The program is best suited to children ages $1–$2. Supplies are limited. Registration is required.",
+      ],
+      [
+        "This program will be presented in English. This demonstration excludes printing personal files and teaching participants how to create files.",
+        "The demonstration will be in English. The presenters won't print personal files or teach you how to create files.",
+      ],
+      [/Free\. Recommended for ages (\d+)[-–](\d+)\./g, "This free program is recommended for ages $1–$2."],
+      [
+        "Family Storytime is designed to accommodate a mix of ages and invites the entire family to participate in early literacy " +
+          "activities such as stories, songs, rhymes, fingerplays, and movement. Storytime is a fun and interactive experience for " +
+          "the whole family that promotes the joys of reading and learning for all ages.",
+        "Families with children of different ages can build early literacy skills through stories, songs, rhymes, fingerplays, and movement.",
+      ],
+      [
+        "The librarian will also be there to answer any questions, recommend books, and talk to families!",
+        "Families can ask the librarian questions, get book recommendations, or stay to chat.",
+      ],
+      ["Please note that this will be an indoor program.", "The program takes place indoors."],
+      [
+        /Free\. Capacity is limited to (\d+) participants\. Tickets are required to enter\./g,
+        "Admission is free, but tickets are required. Space is limited to $1 participants.",
+      ],
+      // Run after the longer ticket and room instructions that include these phrases.
+      LIBRARY_CAPACITY_EDIT,
+      ["Seating for Storytime is available on a first-come, first-served basis.", "Seating is first come, first served."],
+      [
+        /Seating( in the \d+(?:st|nd|rd|th)-floor Community Room)? is first-come, first-served\./g,
+        "Seating$1 is first come, first served.",
+      ],
+      [
+        "This program is developed to align with the Early Education Quality Standards.",
+        "This program was developed to align with the Early Education Quality Standards.",
+      ],
+      [
+        "San José Public Library Storytimes are developed to align with the Early Education Quality Standards.",
+        "San José Public Library storytimes are designed to align with the Early Education Quality Standards.",
+      ],
     ],
     blurb: [
       [
@@ -5377,6 +5431,14 @@ const EDITS = {
       [
         "Make a polar bear craft at a free drop-in table where all supplies are provided while they last, no registration needed.",
         "Drop in to make a polar bear craft. Supplies are free while they last. No registration is needed.",
+      ],
+      [
+        "Join us for stories, songs, rhymes, and movement activities for the whole family at Family Storytime.",
+        "Bring the family for stories, songs, rhymes, and movement activities.",
+      ],
+      [
+        /Join a Zoom session where kids ages (\d+)[-–](\d+) work through difficult math problems to prepare for the MOEMS competition\./g,
+        "Kids ages $1–$2 can practice solving math problems on Zoom to prepare for the MOEMS competition.",
       ],
     ],
   },
@@ -7220,6 +7282,11 @@ const EDITS = {
       [
         "and have fun making art together! Program is designed for adults and teens. All materials will be provided.",
         "and have fun making art together! This workshop is for adults and teens. All materials will be provided.",
+      ],
+      LIBRARY_CAPACITY_EDIT,
+      [
+        "First-come, first-served, one item at a time. This is a popular program; please be prepared to wait, as some repairs can take time.",
+        "Volunteers handle one item at a time on a first-come, first-served basis. Some repairs take time, so be prepared to wait.",
       ],
     ],
     blurb: [
