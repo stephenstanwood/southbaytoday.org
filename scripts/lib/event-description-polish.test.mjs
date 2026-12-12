@@ -873,6 +873,12 @@ test("a Teen Movie listing is a film screening", () => {
     "Learn camera techniques and make a short video.", "", "Educational Park Library"), "education");
 });
 
+test("Family Movie Club screenings belong in arts across title cleanup", () => {
+  for (const title of ["Family Movie Club: Polar Express", "Family Movie Club: The Polar Express"]) {
+    assert.equal(inferCategory(title, "Watch the movie together in a welcoming community setting.", "", "Joyce Ellington Library"), "arts");
+  }
+});
+
 test("classifies one-on-one technology help as education", () => {
   assert.equal(
     inferCategory(

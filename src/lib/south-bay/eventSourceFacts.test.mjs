@@ -19,6 +19,52 @@ import { isEventPublishable, showtimeEvidenceMatchesUrl } from "./eventOccurrenc
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, registrationLabel, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("Stanford Kids Day tickets retain the paid adult and grade limits on refresh", async () => {
+  const game = {
+    date: "2027-01-10", time: "11:00 AM", city: "palo-alto", source: "City Newsletter",
+    url: "https://tickets.gostanford.com/events/6aa88823650115edc110877b/6ae0ee2b4cc8da8adb6c0e11",
+    title: "Cardinal Kids Day: Stanford Women's Basketball vs. NC State",
+    description: "Fans can get up to two free kids' tickets with the purchase of a paid adult ticket.",
+    blurb: "Watch Stanford women's basketball take on NC State, with up to two free kids' tickets for each paid adult ticket.",
+  };
+  const cached = { ...game, description: "Fans can get up to two free kids' tickets with each paid adult ticket." };
+  await resolveEventBlurbs([cached], { enabled: false });
+  for (const result of [polishReviewedEventCopy(applyVerifiedEventFacts(game)), cached]) {
+    assert.equal(result.venue, "Maples Pavilion");
+    assert.match(result.address, /655 Campus Drive/);
+    assert.equal(result.cost, "paid");
+    for (const copy of [result.costNote, result.description, result.blurb]) {
+      assert.match(copy, /eighth grade or younger/i);
+      assert.match(copy, /paid adult ticket/i);
+      assert.match(copy, /up to two free/i);
+    }
+    assert.deepEqual(applyVerifiedEventFacts(result), result);
+  }
+  for (const change of [{ date: "2027-01-11" }, { url: "https://example.org" }, { venue: "New arena" }]) {
+    const unrelated = { ...game, ...change };
+    assert.deepEqual(applyVerifiedEventFacts(unrelated), unrelated);
+  }
+  assert.equal(applyVerifiedEventFacts({ ...game, registration: "full" }).registration, "full");
+});
+
+test("Stanford's conflicting holiday giveaway descriptions do not promise a specific garment", () => {
+  const game = {
+    date: "2026-12-17", source: "City Newsletter",
+    url: "https://tickets.gostanford.com/events/womens-basketball-vs-arizona-state-jmu0c4",
+    description: "Bring a new toy. The first fans through the doors get a free holiday sweater while supplies last.",
+    blurb: "Watch Stanford women's basketball host Arizona State, with holiday photo ops, in-game contests, a toy drive and free sweaters for the first fans in.",
+  };
+  for (const listing of [game, polishReviewedEventCopy(game)]) {
+    const fixed = polishReviewedEventCopy(applyVerifiedEventFacts(listing));
+    assert.doesNotMatch(fixed.description + fixed.blurb, /sweater|shirt/i);
+    assert.match(fixed.description, /toy.*while supplies last/i);
+    assert.match(fixed.blurb, /toy drive/i);
+    assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+  }
+  const unrelated = { ...game, date: "2026-12-18" };
+  assert.deepEqual(applyVerifiedEventFacts(unrelated), unrelated);
+});
+
 test("Santa Clara's January 7 game uses the verified tipoff in the campus description", () => {
   const game = {
     url: "https://events.scu.edu/bronco-athletics/event/525204-santa-clara-university-mens-basketball-vs-san",
@@ -467,6 +513,14 @@ test("dated San José library listings preserve the conflict between the signup 
       description: "Recommended for ages 6 to 12. Registration is recommended but not required. The library suggests reading Origami Zoo.",
       registrationClosesBy: "2026-12-15T23:14:00.000Z",
       correctedDescription: "Recommended for ages 6 to 12. The library suggests reading Origami Zoo.",
+    },
+    {
+      date: "2026-12-15",
+      url: "https://sjpl.bibliocommons.com/events/6abc1962035faf0033d92bd8",
+      venue: "Educational Park Library",
+      description: "This month we'll be playing bingo. Free. Registration encouraged, but not required.",
+      registrationClosesBy: "2026-12-14T18:30:00.000Z",
+      correctedDescription: "This month we'll be playing bingo. Free.",
     },
   ];
 
@@ -921,6 +975,12 @@ test("Saratoga's December Quarry Park workdays carry the volunteer signup and au
     assert.equal(fixed.audienceAge, "all");
     assert.equal(fixed.kidFriendly, false);
     assert.equal(applyVerifiedEventFacts({ ...event, registration: "full" }).registration, "full");
+    const workday = { ...event, title: "Let's Work! Quarry Park Volunteer Workday" };
+    assert.deepEqual(applyVerifiedEventFacts(workday), { ...fixed, title: workday.title });
+    const closed = { ...workday, registration: "closed" };
+    assert.equal(applyVerifiedEventFacts(closed).registration, "closed");
+    const unrelated = { ...workday, date: "2026-12-17" };
+    assert.deepEqual(applyVerifiedEventFacts(unrelated), unrelated);
   }
 });
 

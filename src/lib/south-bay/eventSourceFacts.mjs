@@ -57,7 +57,7 @@ const SAMARA_JOY_PROGRAM = "https://sanjosejazz.org/events/an-evening-with-samar
 const SUNNYVALE_SANTA_TICKETS = "https://anc.apm.activecommunities.com/sunnyvaleactivities/activity/search/detail/2146?onlineSiteId=0&locale=en-US&from_original_cui=true";
 const SUNNYVALE_SANTA_PRICE = "$15 per person before fees. Children 2 and under are free and do not need a ticket.";
 const STANFORD_PACIFIC_TICKETS = "https://tickets.gostanford.com/events/6aa42f3d18db9fde45dc7752/6aecd0d65c621b96be40ac4b";
-const STANFORD_PACIFIC_ADMISSION = "Each paid adult ticket includes up to two free tickets for children in eighth grade or younger.";
+const STANFORD_KIDS_DAY_ADMISSION = "Each paid adult ticket includes up to two free tickets for children in eighth grade or younger.";
 const VASONA_LIGHTS_TICKETS = "https://santaclaracountyparks.ticketspice.com/fantasy-of-lights-2026-walk-thru";
 const VASONA_LIGHTS_ADMISSION = "$25 for ages 13 and up, $10 for ages 4–12, and free for ages 3 and under.";
 const VASONA_LIGHTS_ARRIVAL = "Park at Netflix, 121 Albright Way, for the free shuttle. The last shuttle to Vasona leaves at 8:15 PM. Use the Blossom Hill Road entrance if arriving on foot.";
@@ -692,13 +692,14 @@ const CORRECTIONS = [
       venue: "Sunnyvale Community Center, Community Room",
     },
   },
-  // The December 4 city newsletter gives the two workdays and requires signup.
+  // Saratoga's December 4 and 11 newsletters give the same dates and signup
+  // terms under two titles. https://www.saratoga.ca.us/278/Volunteer
   {
     dateFrom: "2026-12-16", dateThrough: "2026-12-19",
     matches: (event) => event.source === "City Newsletter" && event.city === "saratoga"
       && ["2026-12-16", "2026-12-19"].includes(event.date)
       && event.url === "https://saratoga.volunteerlocal.com/volunteer/?id=53322"
-      && /^Let's Work! Quarry Park Volunteer Clean-Up$/i.test(event.title || ""),
+      && /^Let's Work! Quarry Park Volunteer (?:Clean-Up|Workday)$/i.test(event.title || ""),
     facts: { registration: REGISTRATION_REQUIRED, audienceAge: "all", kidFriendly: false },
   },
   // Stanford's public listing confirms free admission in the event description.
@@ -2921,6 +2922,9 @@ const CORRECTIONS = [
     facts: { venue: "Santa Clara County Government Center" },
   },
   // Stanford's ticket page gives the Maples Pavilion entrance and admission.
+  // Stanford's December 11 newsletter and the public promotions page disagree
+  // on the garment. Both confirm the early-arrival giveaway and toy drive.
+  // https://gostanford.com/promotions/womens-basketball-promotions
   {
     date: "2026-12-17",
     url: "https://tickets.gostanford.com/events/womens-basketball-vs-arizona-state-jmu0c4",
@@ -2928,6 +2932,11 @@ const CORRECTIONS = [
       address: "655 Campus Drive, Stanford, CA 94305",
       cost: "paid", registration: REGISTRATION_REQUIRED,
     },
+    copyReplacements: [
+      ["The first fans through the doors get a free holiday sweater while supplies last.", "Early arrivals can pick up a holiday gift while supplies last."],
+      ["Early arrivals get free sweaters while supplies last.", "Early arrivals can pick up a holiday gift while supplies last."],
+      ["a toy drive and free sweaters for the first fans in.", "a toy drive and a holiday giveaway while supplies last."],
+    ],
   },
   // Heritage Theatre's box office confirms paid admission where the venue
   // calendar has no offer. https://heritagetheatre.showare.com/eventperformances.asp?evt=74
@@ -3406,6 +3415,7 @@ const CORRECTIONS = [
     ["2026-12-13", "6a88a8afb2047800299484a6", "Alum Rock Library"],
     ["2026-12-15", "6a83703f69166f088b92df1d", "Bascom Library"],
     ["2026-12-15", "6a83713669166f088b92df7f", "Bascom Library"],
+    ["2026-12-15", "6abc1962035faf0033d92bd8", "Educational Park Library"],
   ].map(([date, id, venue]) => ({
     date,
     matches: event => event.registration === REGISTRATION_REQUIRED
@@ -4479,10 +4489,12 @@ const CORRECTIONS = [
   // https://sjpl.bibliocommons.com/v2/events/69aa040645f57dfccb18b40d
   // https://sjpl.bibliocommons.com/v2/events/69aa040645f57dfccb18b40e
   // https://sjpl.bibliocommons.com/v2/events/69aa040645f57dfccb18b410
+  // https://sjpl.bibliocommons.com/v2/events/69aa040645f57dfccb18b411
   ...[
     ["2026-11-18", "69aa040645f57dfccb18b40d"],
     ["2026-11-25", "69aa040645f57dfccb18b40e"],
     ["2026-12-09", "69aa040645f57dfccb18b410"],
+    ["2026-12-16", "69aa040645f57dfccb18b411"],
   ].map(([date, eventId]) => ({
     date,
     matches: event => !event.virtual && event.source === "San Jose Public Library"
@@ -4490,8 +4502,10 @@ const CORRECTIONS = [
       && ["Tech Mentor: One on One Computer Help", "Tech Mentor: One-on-One Computer Help"].includes(event.title)
       && event.city === "san-jose" && event.venue === "East SJ Carnegie Library"
       && event.time === "3:00 PM" && event.endTime === "5:00 PM"
-      && /\bRegistering for an appointment is optional\./i.test(event.description || "")
-      && /\bWhen there is space, walk-ins starting between 3 p\.m\. (?:to|and)\s*4:30 p\.m\. are also welcome\./i.test(event.description || "")
+      && (/\bRegistering for an appointment is optional\./i.test(event.description || "")
+        && /\bWhen there is space, walk-ins starting between 3 p\.m\. (?:to|and)\s*4:30 p\.m\. are also welcome\./i.test(event.description || "")
+        || /\bAppointments are optional and can start anytime between 3 p\.m\. and 4:30 p\.m\./i.test(event.description || "")
+        && /\bWalk-ins are welcome between 3 p\.m\. and 4:30 p\.m\. as space allows\./i.test(event.description || ""))
       && ![REGISTRATION_FULL, REGISTRATION_CLOSED, REGISTRATION_APPOINTMENT].includes(event.registration)
       && !/\bregistration\s+(?:is\s+)?(?:required|mandatory|(?:now\s+)?closed)\b|\b(?:this|the)\s+(?:event|program|session)\s+is\s+(?:now\s+)?(?:closed|full)\b|\bno\s+(?:walk|drop)[-\s]?ins\b|\bmust\s+(?:register|reserve|book)\b/i.test(`${event.description || ""} ${event.attendanceNote || ""}`),
     facts: { registration: REGISTRATION_NONE, registrationClosesBy: null },
@@ -6318,10 +6332,26 @@ const CORRECTIONS = [
       url: STANFORD_PACIFIC_TICKETS,
       time: "1:00 PM", endTime: null, category: "sports",
       cost: "paid",
-      costNote: STANFORD_PACIFIC_ADMISSION,
+      costNote: STANFORD_KIDS_DAY_ADMISSION,
       kidFriendly: true, audienceAge: "all",
     },
-    appendAttendanceNote: STANFORD_PACIFIC_ADMISSION,
+    appendAttendanceNote: STANFORD_KIDS_DAY_ADMISSION,
+  },
+  // The box office confirms the venue, paid adult ticket and grade limit.
+  // https://gostanford.com/promotions/womens-basketball-promotions
+  {
+    date: "2027-01-10",
+    matches: event => event.source === "City Newsletter" && event.city === "palo-alto"
+      && event.url === "https://tickets.gostanford.com/events/6aa88823650115edc110877b/6ae0ee2b4cc8da8adb6c0e11"
+      && (!event.venue || event.venue === "Maples Pavilion") && !event.virtual,
+    facts: {
+      venue: "Maples Pavilion", address: "655 Campus Drive, Stanford, CA 94305",
+      cost: "paid", costNote: STANFORD_KIDS_DAY_ADMISSION,
+      blurb: "Watch Stanford play NC State in women's basketball. " + STANFORD_KIDS_DAY_ADMISSION,
+    },
+    copyReplacements: [
+      [/Fans can get up to two free kids['’] tickets with (?:the purchase of a|each) paid adult ticket\./g, STANFORD_KIDS_DAY_ADMISSION],
+    ],
   },
   // The county lists the walk-in entrance at Vasona and event parking at
   // Netflix. Keep each date's provider availability intact.

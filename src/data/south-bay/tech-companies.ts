@@ -530,7 +530,9 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
     tagline: "Cloud networking switches powering hyperscale data centers. Fast-growing alternative to Cisco.",
     color: "#FF6600",
     url: "https://www.arista.com",
-    employeesNote: "5K employees globally",
+    // FY 2025 Form 10-K, Human Capital Management. The count covers full-time staff.
+    // https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/anet-20251231.htm
+    employeesNote: "~5,115 full-time employees worldwide (Dec 2025)",
   },
   {
     id: "fortinet",
@@ -1134,7 +1136,7 @@ export interface RecentlyFunded {
   id: string;
   name: string;
   // Headquarters city in Santa Clara County. An explicit company HQ statement
-  // takes precedence over a legal-notice or correspondence address.
+  // takes precedence over a local office, conference dateline or mailing address.
   city: string;
   category: TechCategory | "medtech" | "eda";
   round: string;
@@ -1151,6 +1153,11 @@ export interface RecentlyFunded {
 }
 
 export const RECENTLY_FUNDED: RecentlyFunded[] = [
+  // Exclude XCENA's $135M Series B. Its August 25 release identifies
+  // Seongnam, South Korea as headquarters and Sunnyvale as its US office.
+  // The Santa Clara dateline in July was for the FMS conference.
+  // https://www.businesswire.com/news/home/20260825275952/en/
+  // https://www.morningstar.com/news/business-wire/20260731455701/xcena-unveils-mx1-production-lineup-to-accelerate-push-into-hyperscale-ai-infrastructure
   // Note: Signos ($20M Series B, May 2026) was dropped — HQ is Burlingame
   // (San Mateo County / mid-Peninsula), not the South Bay. Was mislabeled
   // "Palo Alto." If coverage ever extends north of Redwood City, re-add.
@@ -3091,19 +3098,6 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     url: "https://odyssey.systems/our-series-b",
   },
   {
-    id: "xcena",
-    name: "XCENA",
-    city: "Santa Clara",
-    category: "chip",
-    round: "Series B",
-    amount: "$135M",
-    date: "2026-05-29",
-    tagline:
-      "Memory-centric computing for AI infrastructure — its MX1 computational memory keeps data next to compute to clear the memory bottlenecks that throttle large AI workloads. Led by CEO Jin Kim, the Series B was co-led by Atinum Investment and IMM Investment, bringing total funding to $185M at a $570M valuation.",
-    color: "#1d4ed8",
-    url: "https://xcena.com",
-  },
-  {
     id: "coram-ai",
     name: "Coram AI",
     city: "Sunnyvale",
@@ -3868,7 +3862,8 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     round: "Series A",
     amount: "$100M",
     date: "2026-04-29",
-    tagline: "Builds FURY, a foundation model that coordinates autonomous unmanned systems across air, land, and sea for defense customers. Reported as the largest U.S. defense-tech Series A to date.",
+    // https://www.prnewswire.com/news-releases/scout-ai-raises-100m-series-a-to-build-the-ai-brain-for-unmanned-warfare-302756871.html
+    tagline: "Builds FURY, a foundation model that coordinates autonomous unmanned systems across air, land, and sea for defense customers. In April, Scout AI described the round as the largest U.S. defense-tech Series A at the time.",
     color: "#1e3a5f",
     url: "https://scoutco.ai",
   },

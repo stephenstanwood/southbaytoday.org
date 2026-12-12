@@ -3759,7 +3759,7 @@ function inferCity(location, address) {
   return null;
 }
 
-const FILM_SCREENING_TITLE = /^(?:teen\s+)?movie\s*:\s*\S|\b(movie|film)\s+(?:event|day|night|screening)\b|\b(?:test|documentary)\s+screening\b|\bscreening\s+of\b/i;
+const FILM_SCREENING_TITLE = /^(?:(?:teen\s+)?movie|family movie club)\s*:\s*\S|\b(movie|film)\s+(?:event|day|night|screening)\b|\b(?:test|documentary)\s+screening\b|\bscreening\s+of\b/i;
 const STARTUP_PITCH_EVENT = /\b(pitch\s+jam|incubator\s+pitch|startup\s+pitch|pitch\s+competition|pitch\s+night|pitch\s+circuit)\b/i;
 
 function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {

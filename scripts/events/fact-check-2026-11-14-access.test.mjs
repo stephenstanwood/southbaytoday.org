@@ -15,6 +15,7 @@ test("the real library adapter preserves optional appointments and conditional w
   const laterOccurrences = [
     ["2026-11-25", "69aa040645f57dfccb18b40e"],
     ["2026-12-09", "69aa040645f57dfccb18b410"],
+    ["2026-12-16", "69aa040645f57dfccb18b411"],
   ].map(([date, id]) => ({
     ...fixture.source,
     id,
@@ -30,7 +31,7 @@ test("the real library adapter preserves optional appointments and conditional w
     locations: fixture.locations,
   } }));
   const events = await fetchBiblioEvents("sjpl", "San Jose Public Library", () => "san-jose");
-  assert.deepEqual(events.map(event => event.date).sort(), [mentor.date, "2026-11-25", "2026-12-09"]);
+  assert.deepEqual(events.map(event => event.date).sort(), [mentor.date, "2026-11-25", "2026-12-09", "2026-12-16"]);
   for (const ingested of events) {
     assert.equal(requiresAdvanceRegistration(ingested), true);
     const event = applyVerifiedEventFacts({ ...ingested, title: cleanTitle(ingested.title) });
@@ -40,6 +41,28 @@ test("the real library adapter preserves optional appointments and conditional w
     assert.match(event.attendanceNote, /4:30 PM if space is available/);
     assert.equal(event.time, "3:00 PM");
     assert.equal(event.endTime, "5:00 PM");
+  }
+});
+
+test("December 16 computer help keeps conditional walk-ins after copy edits", () => {
+  const current = {
+    ...mentor, date: "2026-12-16", id: "sjpl-69aa040645f57dfccb18b411",
+    url: "https://sjpl.bibliocommons.com/v2/events/69aa040645f57dfccb18b411",
+    registrationClosesBy: "2026-12-16T23:00:00.000Z",
+    description: "Appointments are optional and can start anytime between 3 p.m. and 4:30 p.m. Walk-ins are welcome between 3 p.m. and 4:30 p.m. as space allows.",
+  };
+  const fixed = applyVerifiedEventFacts(current);
+  assert.equal(requiresAdvanceRegistration(fixed), false);
+  assert.equal(fixed.registrationClosesBy, null);
+  assert.match(fixed.attendanceNote, /4:30 PM if space is available/);
+  assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+  for (const change of [
+    { date: "2026-12-23" }, { registration: "closed" }, { registration: "full" },
+    { description: "Appointments are optional only on other dates. No walk-ins." },
+    { attendanceNote: "Registration is now closed." },
+  ]) {
+    const revised = { ...current, ...change };
+    assert.deepEqual(applyVerifiedEventFacts(revised), revised);
   }
 });
 

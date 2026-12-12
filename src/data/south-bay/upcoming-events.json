@@ -9760,7 +9760,7 @@
       "venue": "Joyce Ellington Library",
       "address": "491 E. Empire St San Jose",
       "city": "san-jose",
-      "category": "community",
+      "category": "arts",
       "cost": "free",
       "description": "In The Polar Express, a young boy takes a magical Christmas Eve train ride to the North Pole. Along the way, he discovers the joy of believing in Santa Claus. Join Family Movie Club at the Joyce Ellington Branch Library for the screening. The library will provide popcorn. Coloring pages will be available for anyone who wants a quiet activity during the movie. Free. No registration required. The program is sponsored by the Friends of the Joyce Ellington Library. This event is part of our Winter Holidays and Christmas celebrations at the library.",
       "sourceAudiences": [
@@ -9942,8 +9942,8 @@
       "venue": "East SJ Carnegie Library",
       "address": "1102 E Santa Clara St San Jose",
       "city": "san-jose",
-      "registration": "required",
-      "registrationClosesBy": "2026-12-16T23:00:00.000Z",
+      "registration": "none",
+      "registrationClosesBy": null,
       "category": "education",
       "cost": "free",
       "description": "Confused by your computer? Get personalized tech assistance. Help is available for basic tasks such as printing, using email, connecting to Wi-Fi, creating documents, and accessing library resources. Appointments are optional and can start anytime between 3 p.m. and 4:30 p.m. Please contact Sarah Kishler at sarah.kishler@sjlibrary.org or 408-808-3075 to let us know what time you would like to come in. Walk-ins are welcome between 3 p.m. and 4:30 p.m. as space allows.",
@@ -9957,7 +9957,8 @@
       "audienceAge": "adult",
       "blurb": "Get personalized help with printing, email, Wi-Fi, documents, or library resources on your computer.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/event-images/tech-mentor-one-on-one-computer-help-east-sj-carnegie-library-san-jose-1776953614251-280.webp",
-      "firstSeenAt": "2026-12-12T00:06:53.436Z"
+      "firstSeenAt": "2026-12-12T00:06:53.436Z",
+      "attendanceNote": "Appointments are optional. Walk-ins may start between 3 and 4:30 PM if space is available."
     },
     {
       "id": "sjpl-6a2b3d5ac7d3cd58005fc0f9",
@@ -19110,11 +19111,11 @@
       "venue": "Educational Park Library",
       "address": "1772 Educational Park Dr. San Jose",
       "city": "san-jose",
-      "registration": "required",
-      "registrationClosesBy": "2026-12-14T18:30:00.000Z",
+      "registration": "none",
+      "registrationClosesBy": null,
       "category": "community",
       "cost": "free",
-      "description": "Join us for socializing, finding new friends, networking, crafting, and much more! Adaptive Activities are geared towards teens and adults with developmental and intellectual disabilities. Caregivers are welcome to join. This month we'll be playing bingo. Free. Registration encouraged, but not required.",
+      "description": "Join us for socializing, finding new friends, networking, crafting, and much more! Adaptive Activities are geared towards teens and adults with developmental and intellectual disabilities. Caregivers are welcome to join. This month we'll be playing bingo. Free.",
       "sourceAudiences": [
         "Adults, ages 18+",
         "Teens, ages 12-18"
@@ -19125,7 +19126,9 @@
       "audienceAge": "all",
       "blurb": "Play bingo, make friends, and socialize at a free session for teens and adults with developmental and intellectual disabilities; caregivers can join.",
       "image": "https://images.unsplash.com/photo-1772452591742-711023a30e09?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw3fHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
-      "firstSeenAt": "2026-12-11T03:22:17.198Z"
+      "firstSeenAt": "2026-12-11T03:22:17.198Z",
+      "attendanceStatus": "needs-confirmation",
+      "attendanceNote": "The signup panel says registration is required. The event description says it is optional. Confirm registration with Educational Park Library."
     },
     {
       "id": "sjpl-6aa1ac02129d8e0031f0ddff",
@@ -24866,9 +24869,10 @@
       "url": "https://saratoga.volunteerlocal.com/volunteer/?id=53322",
       "source": "City Newsletter",
       "kidFriendly": false,
-      "audienceAge": "kids",
+      "audienceAge": "all",
       "photoRef": "places/ChIJJ16aRBhLjoAR5sPQlXt4EIw/photos/AV-0GLcrexD4A7ha27G8YUn6d_BJxbhufN-0F5ivupCUkO7_6DEcD2_erkAkKkXIyeF1xt8tWPHrf3HbGDorOep9vDia_f-OgEuS6nkGXi75MfM8K-YM13k7bkFIzCM5ElSM7ziMoUL-49aIdk94n75kdl3NCUraQKp04TtxVjJRILSBNLr1u7FEYWfhZtcWniKutMNJXXq2RzrCpCDJ6UtAjeHLRO8zAyAoQV2s7_FJiwYC6x1_Jaytk4PRFUtPuBJvs-5IL8kb2HcFzeBawBoYwm2PzrhV2DJEeabdbI4uvAB8szgGml7p7iubpiNwyH5YJgSEck636GC9Qhn1ZsvRbh9BqT81GvHfgB9Y7jtD1HFQuYc1KR0F5I3QlYlavQMGYbHaOS7Kqekb74wI9gfrfxpp06w",
-      "firstSeenAt": "2026-12-12T00:06:53.436Z"
+      "firstSeenAt": "2026-12-12T00:06:53.436Z",
+      "registration": "required"
     },
     {
       "id": "inbound-29e681a16fb626ca",
@@ -24886,9 +24890,10 @@
       "url": "https://saratoga.volunteerlocal.com/volunteer/?id=53322",
       "source": "City Newsletter",
       "kidFriendly": false,
-      "audienceAge": "kids",
+      "audienceAge": "all",
       "photoRef": "places/ChIJJ16aRBhLjoAR5sPQlXt4EIw/photos/AV-0GLcrexD4A7ha27G8YUn6d_BJxbhufN-0F5ivupCUkO7_6DEcD2_erkAkKkXIyeF1xt8tWPHrf3HbGDorOep9vDia_f-OgEuS6nkGXi75MfM8K-YM13k7bkFIzCM5ElSM7ziMoUL-49aIdk94n75kdl3NCUraQKp04TtxVjJRILSBNLr1u7FEYWfhZtcWniKutMNJXXq2RzrCpCDJ6UtAjeHLRO8zAyAoQV2s7_FJiwYC6x1_Jaytk4PRFUtPuBJvs-5IL8kb2HcFzeBawBoYwm2PzrhV2DJEeabdbI4uvAB8szgGml7p7iubpiNwyH5YJgSEck636GC9Qhn1ZsvRbh9BqT81GvHfgB9Y7jtD1HFQuYc1KR0F5I3QlYlavQMGYbHaOS7Kqekb74wI9gfrfxpp06w",
-      "firstSeenAt": "2026-12-12T00:06:53.436Z"
+      "firstSeenAt": "2026-12-12T00:06:53.436Z",
+      "registration": "required"
     },
     {
       "id": "inbound-248fd937aefe8701",
@@ -26674,13 +26679,13 @@
       "city": "palo-alto",
       "category": "sports",
       "cost": "paid",
-      "description": "Stanford's women's basketball team hosts Arizona State. Take holiday photos before the game and enter contests during play. For the toy drive, bring a new, unwrapped toy to the gates. The first fans through the doors get a free holiday sweater while supplies last.",
+      "description": "Stanford's women's basketball team hosts Arizona State. Take holiday photos before the game and enter contests during play. For the toy drive, bring a new, unwrapped toy to the gates. Early arrivals can pick up a holiday gift while supplies last.",
       "url": "https://tickets.gostanford.com/events/womens-basketball-vs-arizona-state-jmu0c4",
       "source": "City Newsletter",
       "kidFriendly": false,
       "registration": "required",
       "audienceAge": "all",
-      "blurb": "Stanford hosts Arizona State in women's basketball. Enjoy holiday photos, contests, and a toy drive. Early arrivals get free sweaters while supplies last.",
+      "blurb": "Stanford hosts Arizona State in women's basketball. Enjoy holiday photos, contests, and a toy drive. Early arrivals can pick up a holiday gift while supplies last.",
       "image": "https://render.vivenu.com/image?url=https%3A%2F%2Fs3.eu-central-1.amazonaws.com%2Fyt-s3%2Feab75ad1-dcb5-47f7-a144-ad5d152bff5d.jpg&forceWebP=true&objectFit=cover&width=1920&height=1080&upscale=false",
       "firstSeenAt": "2026-12-12T00:06:53.436Z"
     },
@@ -31858,19 +31863,20 @@
       "displayDate": "Sun, Jan 10",
       "time": "11:00 AM",
       "endTime": null,
-      "venue": null,
-      "address": "",
+      "venue": "Maples Pavilion",
+      "address": "655 Campus Drive, Stanford, CA 94305",
       "city": "palo-alto",
       "category": "sports",
-      "cost": null,
-      "description": "Stanford women's basketball plays NC State on Cardinal Kids Day. Fans can get up to two free kids' tickets with each paid adult ticket.",
+      "cost": "paid",
+      "description": "Stanford women's basketball plays NC State on Cardinal Kids Day. Each paid adult ticket includes up to two free tickets for children in eighth grade or younger.",
       "url": "https://tickets.gostanford.com/events/6aa88823650115edc110877b/6ae0ee2b4cc8da8adb6c0e11",
       "source": "City Newsletter",
       "kidFriendly": true,
       "audienceAge": "all",
-      "blurb": "Watch Stanford women's basketball take on NC State, with up to two free kids' tickets for each paid adult ticket.",
+      "blurb": "Watch Stanford play NC State in women's basketball. Each paid adult ticket includes up to two free tickets for children in eighth grade or younger.",
       "image": "https://render.vivenu.com/image?url=https%3A%2F%2Fs3.eu-central-1.amazonaws.com%2Fyt-s3%2Ffcc236d1-65c6-4d07-9e14-6f4aeee45a6e.jpg&forceWebP=true&objectFit=cover&width=1920&height=1080&upscale=false",
-      "firstSeenAt": "2026-12-12T00:06:53.436Z"
+      "firstSeenAt": "2026-12-12T00:06:53.436Z",
+      "costNote": "Each paid adult ticket includes up to two free tickets for children in eighth grade or younger."
     },
     {
       "id": "sanjosetheaters-6e218d0fe18c2baf",
