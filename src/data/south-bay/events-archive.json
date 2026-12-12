@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-12T00:06:53.559Z",
-  "eventCount": 4955,
+  "updatedAt": "2026-12-12T03:21:45.697Z",
+  "eventCount": 4967,
   "events": [
     {
       "id": "377c0f64450d",
@@ -117234,6 +117234,62 @@
       "firstSeenAt": "2026-11-29T21:34:16.819Z"
     },
     {
+      "id": "sanjosetheaters-4cadd73a66f83788",
+      "title": "In the Christmas Mood with the Glenn Miller Orchestra",
+      "date": "2026-12-11",
+      "displayDate": "Fri, Dec 11",
+      "time": "7:00 PM",
+      "endTime": null,
+      "venue": "San Jose Civic",
+      "address": "135 West San Carlos Street, San Jose, CA 95113",
+      "city": "san-jose",
+      "category": "music",
+      "cost": "paid",
+      "description": "Glenn Miller Orchestra brings the Christmas mood!",
+      "url": "https://www.sanjose.org/theaters/events/christmas-mood-glenn-miller-orchestra",
+      "source": "San Jose Theaters",
+      "image": "https://www.sanjose.org/sites/default/files/styles/listing_detail_image/public/2026-GMO-Christmas_SanJose_1080x1080_clean_0010124F-B455-253E-034B85150619B3F5_00106e63-dda5-5a35-15f7a64da98ade1f.jpg.webp?itok=Nk-Y79Rb",
+      "occurrenceEvidence": {
+        "kind": "first-party-occurrence-page",
+        "sourceUrl": "https://www.sanjose.org/theaters/events/christmas-mood-glenn-miller-orchestra",
+        "date": "2026-12-11",
+        "time": "7:00 PM",
+        "checkedAt": "2026-12-12T00:02:28.687Z"
+      },
+      "kidFriendly": false,
+      "audienceAge": "all",
+      "blurb": "Hear the Glenn Miller Orchestra play a full Christmas-themed set at San Jose Civic.",
+      "firstSeenAt": "2026-09-23T03:22:11.158Z"
+    },
+    {
+      "id": "sanjosetheaters-78c97ce521f08c9a",
+      "title": "Once Upon a Nutcracker",
+      "date": "2026-12-11",
+      "displayDate": "Fri, Dec 11",
+      "time": "1:00 PM",
+      "endTime": null,
+      "venue": "Center for the Performing Arts",
+      "address": "255 South Almaden Boulevard, San Jose, CA 95113",
+      "city": "san-jose",
+      "category": "arts",
+      "cost": "paid",
+      "description": "This holiday performance introduces young audiences to The Nutcracker.",
+      "url": "https://www.sanjose.org/events/once-upon-nutcracker",
+      "source": "San Jose Theaters",
+      "image": "https://www.sanjose.org/sites/default/files/styles/listing_detail_image/public/Once-Upon-a-Nutcracker_1080x1080_C4E94BD8-A6B9-655E-9301E5CADE53BAE6_c4ea1c76-c520-7ffb-4baca3b591e69142.png.webp?itok=YobClUZA",
+      "occurrenceEvidence": {
+        "kind": "first-party-occurrence-page",
+        "sourceUrl": "https://www.sanjose.org/events/once-upon-nutcracker",
+        "date": "2026-12-11",
+        "time": "1:00 PM",
+        "checkedAt": "2026-12-12T00:02:28.687Z"
+      },
+      "kidFriendly": true,
+      "audienceAge": "kids",
+      "blurb": "Watch a shortened staging of The Nutcracker for children.",
+      "firstSeenAt": "2026-10-22T10:15:07.101Z"
+    },
+    {
       "id": "sccl-65baeaeff664ce330023eafb",
       "title": "Qi Gong Meditation & Exercise Class",
       "date": "2026-12-11",
@@ -117413,6 +117469,33 @@
       "firstSeenAt": "2026-11-20T01:21:52.433Z"
     },
     {
+      "id": "sccl-6b00e89832ce6d08d54c761a",
+      "title": "Create CU: Jumbo Bookmarks and Open Studio",
+      "date": "2026-12-11",
+      "displayDate": "Fri, Dec 11",
+      "time": "7:00 PM",
+      "endTime": "8:30 PM",
+      "venue": "Cupertino Library",
+      "address": "10800 Torre Avenue, Cupertino, CA 95014",
+      "city": "cupertino",
+      "registration": "full",
+      "registrationClosesBy": "2026-12-12T03:00:00.000Z",
+      "category": "arts",
+      "cost": "free",
+      "description": "Friday, December 11, at 7 PM in Room 201. Join us for more creative exploration with art materials. Bring your curiosity along with your unfinished artwork, sketchbook, or journal. Or try the evening's prompt and make a 3 x 9 mixed-media jumbo bookmark with acrylic paint, collage, pens, markers, and more. Supplies will be provided, but you can bring your own art journal or favorite supplies. Online registration opens November 28, 2026, at 10 AM. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "sourceAudiences": [
+        "Adults",
+        "Older Adults"
+      ],
+      "url": "https://sccl.bibliocommons.com/events/6b00e89832ce6d08d54c761a",
+      "source": "Santa Clara County Library",
+      "kidFriendly": false,
+      "audienceAge": "adult",
+      "blurb": "Make jumbo bookmarks, or bring your unfinished artwork, sketchbook, or journal to work on during open studio in Room 201.",
+      "photoRef": "places/ChIJw0A7R6i1j4ARPMVjDPvu6mM/photos/AV-0GLe_tE9jeAnNxH6hHpPkjUMczgjnUOvArqL0p4qwZT92H90GY_MCBYTvy1hf1OFuVz86590oGZ30YSmkGDeFnZwZTifo0RvRmqLL6b2-t1A5VUkQhxehxcnkQDfuFkdLS86LYgfm_GGN0iY3J9JETytZ1xTK1OjHiVZmmIsqPIRRgT4ySgiZgp0ch846c408-JGrqyXMgV31nVsNdFGNEX1ih0m6z0riz_-NhVeK0ZpO1HVnrkySLzwByjrctwH4vf42bydDnRNxEZip3tJrRMbmolA0_yCQK31rJAj4ceVImVyiDC6-2pDXg0rk8u8tPxTZPKaTEKssiXXwRbal7N2hrGDSa5KUmKfUV9TCmTssoF8zZcvzz30NKBFUVGbwohjDAAevfWvq5g6vKZu-ojU3pO42",
+      "firstSeenAt": "2026-11-21T03:03:12.584Z"
+    },
+    {
       "id": "sjpl-68c3468915946f2800d2899b",
       "title": "Drop-in Teens Reach Volunteering",
       "date": "2026-12-11",
@@ -117563,6 +117646,30 @@
       "firstSeenAt": "2026-12-08T20:59:22.209Z"
     },
     {
+      "id": "sjpl-698fb6994a9fd98b7f7df316",
+      "title": "Almaden Teens Reach Meeting",
+      "date": "2026-12-11",
+      "displayDate": "Fri, Dec 11",
+      "time": "4:30 PM",
+      "endTime": "5:30 PM",
+      "venue": "Almaden Library",
+      "address": "6445 Camden Ave. San Jose",
+      "city": "san-jose",
+      "category": "community",
+      "cost": "free",
+      "description": "Join our teen service group and earn community service credit by helping with book displays, presenting children's programs, running book sales, and more. Learn about teen volunteer opportunities at our meetings on the second Friday of each month. Teens Reach is the San José Public Library's youth council. Members build leadership skills by developing and taking part in library activities and serving as library advisors and advocates. If you're new to volunteering with the San José Public Library, see the Teens Reach: Community Service page. If you wish to apply, click \"Sign up at Almaden\".",
+      "sourceAudiences": [
+        "Teens, ages 12-18"
+      ],
+      "url": "https://sjpl.bibliocommons.com/events/698fb6994a9fd98b7f7df316",
+      "source": "San Jose Public Library",
+      "kidFriendly": true,
+      "audienceAge": "kids",
+      "blurb": "Meet with the teen service group to plan book displays, book sales, and children's programs for credit.",
+      "image": "https://images.unsplash.com/photo-1671202201112-a98948cc879d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
+      "firstSeenAt": "2026-12-08T20:59:22.209Z"
+    },
+    {
       "id": "sjpl-69d7da15ad384e40edb9de4b",
       "title": "Jewelry Making: STEM Craft",
       "date": "2026-12-11",
@@ -117587,6 +117694,30 @@
       "audienceAge": "kids",
       "blurb": "Design and string a bracelet with beads and charms in this STEM craft session.",
       "image": "https://images.unsplash.com/photo-1704806940833-9777a8f52c28?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxwYWludCUyMGJydXNoZXMlMjB3YXRlcmNvbG9yJTIwcGFsZXR0ZXxlbnwxfDJ8fHwxNzk2MzE4MjQ0fDA&ixlib=rb-4.1.0&q=80&w=400",
+      "firstSeenAt": "2026-12-08T20:59:22.209Z"
+    },
+    {
+      "id": "sjpl-6a0632ff177319280019ccfc",
+      "title": "English Language Learner (ELL) Conversation Club",
+      "date": "2026-12-11",
+      "displayDate": "Fri, Dec 11",
+      "time": "4:30 PM",
+      "endTime": "5:30 PM",
+      "venue": "Berryessa Library",
+      "address": "3355 Noble Avenue San Jose",
+      "city": "san-jose",
+      "category": "education",
+      "cost": "free",
+      "description": "Berryessa Branch Library presents an in-person adult English Language Learner (ELL) Conversation Club. Are you looking for a place to practice your English conversation skills in a fun, welcoming and safe environment? Our English Language Learners (ELL) Conversation Club offers a respectful environment for adult learners of English to practice speaking English in everyday situations. Learners of all levels are welcome! Free. No registration required.",
+      "sourceAudiences": [
+        "Adults, ages 18+"
+      ],
+      "url": "https://sjpl.bibliocommons.com/events/6a0632ff177319280019ccfc",
+      "source": "San Jose Public Library",
+      "kidFriendly": false,
+      "audienceAge": "adult",
+      "blurb": "Practice your English conversation skills with other learners in a welcoming club setting.",
+      "image": "https://images.unsplash.com/photo-1671202201112-a98948cc879d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
       "firstSeenAt": "2026-12-08T20:59:22.209Z"
     },
     {
@@ -117716,6 +117847,32 @@
       "blurb": "Practice basic English sentence writing and grammar with a tutor in a relaxed small-group setting for adults.",
       "image": "https://images.unsplash.com/photo-1772452591742-711023a30e09?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw3fHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
       "firstSeenAt": "2026-12-08T03:22:15.977Z"
+    },
+    {
+      "id": "sjpl-6a5e922a4523092f00316843",
+      "title": "Vietnamese Storytime & Craft",
+      "date": "2026-12-11",
+      "displayDate": "Fri, Dec 11",
+      "time": "4:30 PM",
+      "endTime": "5:30 PM",
+      "venue": "Evergreen Library",
+      "address": "2635 Aborn Rd San Jose",
+      "city": "san-jose",
+      "category": "family",
+      "cost": "free",
+      "description": "Thân mời các bé cùng cha mẹ hoặc người chăm sóc bé đến tham dự Giờ Kể Chuyện và làm thủ công bằng tiếng Việt tại Thư Viện Evergreen! Chúng ta sẽ cùng nhau nghe kể chuyện, hát ca và tham gia các hoạt động vui nhộn giúp bé phát triển kỹ năng ngôn ngữ và niềm yêu thích đọc sách từ sớm. Sau phần kể chuyện, các bé sẽ được hướng dẫn làm một món thủ công đơn giản và sáng tạo để mang về nhà! Chương trình phù hợp với trẻ em ở mọi độ tuổi và là dịp tuyệt vời để cả gia đình cùng học hỏi, vui chơi và kết nối. Không cần đăng ký trước. Hãy rủ bạn bè cùng tham gia nhé! Join us for a fun and engaging Vietnamese Storytime and Craft at Evergreen Library! Children and their parents or caregivers will enjoy stories, songs, and playful activities in Vietnamese that help build early language and literacy skills. Following the Storytime, kids will learn to make a simple and creative craft to take home! This program is perfect for children of all ages. It's a wonderful opportunity for families to learn, play, and grow together. No registration is required. Bring your friends to join us!",
+      "sourceAudiences": [
+        "Kids, ages 5-10",
+        "Young Children, ages 0-5"
+      ],
+      "attendanceNote": "All participants need a storytime ticket. The library hands out a limited number at the information desk 30 minutes before the program.",
+      "url": "https://sjpl.bibliocommons.com/events/6a5e922a4523092f00316843",
+      "source": "San Jose Public Library",
+      "kidFriendly": true,
+      "audienceAge": "kids",
+      "blurb": "Bring kids to hear Vietnamese stories, sing songs, and make a craft at Evergreen Library.",
+      "image": "https://images.unsplash.com/photo-1709385283561-2f1cb9259df4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw0fHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
+      "firstSeenAt": "2026-12-08T20:59:22.209Z"
     },
     {
       "id": "sjpl-6a6cdf02cca66c2f00a7571b",
@@ -117867,6 +118024,31 @@
       "firstSeenAt": "2026-12-08T20:59:22.209Z"
     },
     {
+      "id": "sjpl-6aa970bd101eb7003f303fd1",
+      "title": "Leyendo en español para niños - Reading to Children in Spanish",
+      "date": "2026-12-11",
+      "displayDate": "Fri, Dec 11",
+      "time": "5:00 PM",
+      "endTime": "5:30 PM",
+      "venue": "Berryessa Library",
+      "address": "3355 Noble Avenue San Jose",
+      "city": "san-jose",
+      "category": "family",
+      "cost": "free",
+      "description": "Nuestra voluntaria maravillosa leerá cuentos en inglés y español para niños y sus familias. La participación en este programa es una manera excelente para que los niños desarrollen su imaginación y despierten el amor por los libros. Our wonderful volunteer will read stories in both English and Spanish to children and their families. Participating in the Reading to Children program is a great way for children to develop their imagination and spark a love for books, reading and learning.",
+      "sourceAudiences": [
+        "Kids, ages 5-10",
+        "Young Children, ages 0-5"
+      ],
+      "url": "https://sjpl.bibliocommons.com/events/6aa970bd101eb7003f303fd1",
+      "source": "San Jose Public Library",
+      "kidFriendly": true,
+      "audienceAge": "kids",
+      "blurb": "Bring the kids to hear a volunteer read stories aloud in both English and Spanish.",
+      "image": "https://images.unsplash.com/photo-1671202201112-a98948cc879d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
+      "firstSeenAt": "2026-12-08T20:59:22.209Z"
+    },
+    {
       "id": "sjpl-6ab40681101eb7003f325d89",
       "title": "Asistencia para la búsqueda de trabajo",
       "date": "2026-12-11",
@@ -117997,6 +118179,30 @@
       "firstSeenAt": "2026-12-08T20:59:22.209Z"
     },
     {
+      "id": "sjpl-6aea1cf2377296003a50b560",
+      "title": "Explore Human Anatomy with AnatoKidz",
+      "date": "2026-12-11",
+      "displayDate": "Fri, Dec 11",
+      "time": "4:30 PM",
+      "endTime": "5:30 PM",
+      "venue": "Alviso Library",
+      "address": "5050 North First St. San Jose",
+      "city": "san-jose",
+      "category": "family",
+      "cost": "free",
+      "description": "Explore how the human body works through interactive lessons and activities! Learn about the brain, heart, lungs, bones, and more while building curiosity, confidence, and critical thinking skills. This free, two-part series is recommended for children ages 5 to 10. Attend one or both sessions. No registration required.",
+      "sourceAudiences": [
+        "Kids, ages 5-10"
+      ],
+      "url": "https://sjpl.bibliocommons.com/events/6aea1cf2377296003a50b560",
+      "source": "San Jose Public Library",
+      "kidFriendly": true,
+      "audienceAge": "kids",
+      "blurb": "Learn how the brain, heart, lungs, and bones work through interactive lessons and activities in a free series for kids ages 5 to 10.",
+      "image": "https://images.unsplash.com/photo-1772452591742-711023a30e09?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw3fHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
+      "firstSeenAt": "2026-12-08T03:22:15.977Z"
+    },
+    {
       "id": "sjpl-6aee27daf4d1423e2ce5e6f7",
       "title": "Housing Resource Navigator Drop-in Hours",
       "date": "2026-12-11",
@@ -118047,6 +118253,33 @@
       "blurb": "Get personalized help with technology tasks in Spanish, so you can learn to handle them yourself instead of waiting on family.",
       "photoRef": "places/ChIJFwHhuUozjoARtQNA_O_Jdz4/photos/AV-0GLeicuf1ho7aqSftnGERZOdulHMezTxkt-kpefUNF1z1T37wLFXbERL5AdVz8B0ALYQfqp-6xUPddHtFj6uOEtRpBeSUzSlX5aWwJ2LNw5qSTkAuei1pQohr_zeVqZ3UGvRxjevRycN-4be5K1KC3HnueNzer2olf08-MoBSdZX3b_PLSCuG4dyjPOu8OuGkLFXlEey62-QQ00yvkLUQssjn2ILScFnlXh-pfGepVjRL1OOi99sViYjlvmzwf4gbf-ZttBA_OjU3cOhWsH1dNM-oK-R72VxV7Z4W31pnDIbHyC4aMywZNnhhGY3dPHWJ8Y9jDleXkdQQEOfuSi73clE7_eHcee3EeOw4gpaFm6_wbcjubNJT3BDoDRXJUsBC7DkyJSuGUxC5Q7prIcod4yiHkVU",
       "firstSeenAt": "2026-12-08T20:59:22.209Z"
+    },
+    {
+      "id": "sjpl-6b049338682b471c94d11457",
+      "title": "AI Made Simple for Adults and Seniors",
+      "date": "2026-12-11",
+      "displayDate": "Fri, Dec 11",
+      "time": "4:30 PM",
+      "endTime": "5:30 PM",
+      "venue": "Bascom Library",
+      "address": "1000 S. Bascom Ave San Jose",
+      "city": "san-jose",
+      "registration": "required",
+      "registrationClosesBy": "2026-12-12T00:15:00.000Z",
+      "category": "education",
+      "cost": "free",
+      "description": "Local high school students from Next Vision AI lead this free, interactive AI workshop for older adults. The Mercury News recently featured their community AI education work. No prior experience is required. The workshop covers common AI tools and explains how to recognize AI-generated content, identify scams and understand AI hallucinations. Through a guided ChatGPT demonstration and hands-on practice, participants will explore everyday uses such as planning trips, finding recipes and organizing schedules. They will also learn how to protect personal information and check AI-generated responses for accuracy. Questions are welcome throughout the workshop. A laptop, smartphone, or iPad is recommended for hands-on practice. The library will provide iPads for anyone without a device. If you'd like to follow along, consider creating a free ChatGPT account beforehand.",
+      "sourceAudiences": [
+        "Adults",
+        "Seniors"
+      ],
+      "url": "https://sjpl.bibliocommons.com/events/6b049338682b471c94d11457",
+      "source": "San Jose Public Library",
+      "kidFriendly": false,
+      "audienceAge": "adult",
+      "blurb": "Learn the basics of AI in a hands-on workshop led by local high school students from Next Vision AI, with no prior experience needed.",
+      "image": "https://images.unsplash.com/photo-1671202201112-a98948cc879d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
+      "firstSeenAt": "2026-12-08T21:39:32.080Z"
     },
     {
       "id": "sjpl-6b04a0806d7b4d002c685ef7",
@@ -118317,6 +118550,76 @@
       "blurb": "Tour Stanford Memorial Church with a docent and look closely at its stained glass windows, mosaics, and stone carvings.",
       "image": "https://localist-images.azureedge.net/photos/54356623311395/huge/e838e77a36567efe4339772676f5d57a9710302a.jpg",
       "firstSeenAt": "2026-12-09T02:07:26.348Z"
+    },
+    {
+      "id": "stanford-54563665090991-2026-12-11",
+      "title": "Winter Holiday Concert with Stanford Medicine Chorus & Orchestra",
+      "date": "2026-12-11",
+      "displayDate": "Fri, Dec 11",
+      "time": "6:30 PM",
+      "endTime": null,
+      "ongoing": false,
+      "venue": "Bing Concert Hall",
+      "address": "327 Lasuen St, Stanford, CA 94305",
+      "city": "palo-alto",
+      "category": "music",
+      "cost": "paid",
+      "description": "",
+      "url": "https://events.stanford.edu/event/winter-holiday-concert-with-stanford-medicine-chorus-orchestra",
+      "source": "Stanford Events",
+      "kidFriendly": false,
+      "audienceAge": "all",
+      "blurb": "Hear the Stanford Medicine Chorus and Orchestra perform a winter holiday concert at Bing Concert Hall on the Stanford campus.",
+      "image": "https://localist-images.azureedge.net/photos/54563687815949/huge/1657b4ff935ba719069a5303a2f271bc3dc2f18e.jpg",
+      "firstSeenAt": "2026-12-09T18:39:33.435Z"
+    },
+    {
+      "id": "tm-rZ7HnEZ1A4veaK",
+      "title": "The Slackers, Monkey, The Hellas, DJ Docwood",
+      "date": "2026-12-11",
+      "displayDate": "Fri, Dec 11",
+      "time": "7:00 PM",
+      "endTime": null,
+      "venue": "The Ritz",
+      "address": "400 S 1st St",
+      "city": "san-jose",
+      "category": "music",
+      "cost": "paid",
+      "costNote": "From $37.83",
+      "description": "",
+      "url": "https://www.ticketweb.com/event/the-slackers-monkey-the-hellas-the-ritz-tickets/15042253",
+      "source": "Ticketmaster",
+      "kidFriendly": false,
+      "audienceAge": "all",
+      "blurb": "See four acts share the bill: The Slackers, Monkey, The Hellas, and DJ Docwood.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/event-images/the-slackers-monkey-the-hellas-dj-docwood-the-ritz-san-jose-1796782040416-280.webp",
+      "firstSeenAt": "2026-10-18T09:34:58.553Z"
+    },
+    {
+      "id": "tm-rZ7HnEZ1Afx7bN",
+      "title": "Zoltan Kaszas: Worldwide(ish) Tour",
+      "date": "2026-12-11",
+      "displayDate": "Fri, Dec 11",
+      "time": "7:15 PM",
+      "endTime": null,
+      "venue": "San Jose Improv",
+      "address": "62 S Second St",
+      "city": "san-jose",
+      "category": "arts",
+      "cost": "paid",
+      "costNote": "From $31.14",
+      "attendanceNote": "Ages 21+. Valid ID required. Two-item minimum purchase per person.",
+      "sourceAudiences": [
+        "Adults, ages 21+"
+      ],
+      "description": "",
+      "url": "https://www.ticketweb.com/event/zoltan-kaszas-worldwideish-tour-san-jose-improv-tickets/14884623",
+      "source": "Ticketmaster",
+      "kidFriendly": false,
+      "audienceAge": "adult",
+      "blurb": "Catch Zoltan Kaszas's Worldwide(ish) Tour stand-up show at San Jose Improv.",
+      "image": "https://images.unsplash.com/photo-1545129139-1beb780cf337?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw2fHx0aGVhdHJlJTIwc3RhZ2UlMjByZWQlMjBjdXJ0YWluc3xlbnwxfHx8fDE3OTYzMTgyNzd8MA&ixlib=rb-4.1.0&q=80&w=400",
+      "firstSeenAt": "2026-10-18T09:34:58.553Z"
     }
   ]
 }
