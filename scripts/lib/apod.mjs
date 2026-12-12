@@ -81,6 +81,17 @@ export function parseApodArchive(html, { startDate, endDate } = {}) {
 // have to match exactly, and the article supplies the displayed title.
 const titleKey = value => value.normalize("NFC").replace(/[‘’]/g, "'").replace(/[“”]/g, '"');
 
+// For this publication NASA's archive matches the document title, while
+// the visible heading and canonical slug both contain the missing "with".
+// Require both exact pairs. Never strip words from other titles.
+function matchesRomanPublication(html, entry, heading) {
+  if (entry.date !== "2026-12-10" || entry.title !== "Toward the Galactic Center Roman"
+    || heading !== "Toward the Galactic Center with Roman"
+    || entry.sourceUrl !== "https://science.nasa.gov/image-article/apod-2026-december-10-toward-the-galactic-center-with-roman/") return false;
+  const documentTitle = html.match(/<head\b[^>]*>[\s\S]*?<title>([^<]+)<\/title>/i)?.[1];
+  return documentTitle === `APOD: 2026 December 10 - ${entry.title} - NASA Science`;
+}
+
 export function parseApodArticle(html, entry) {
   articleUrl(entry.sourceUrl);
   const canonical = [...html.matchAll(/<link\b[^>]*>/gi)].find(tag => attr(tag[0], "rel") === "canonical");
@@ -92,8 +103,11 @@ export function parseApodArticle(html, entry) {
   const metadata = new Map([...hero.matchAll(/<tr\b[^>]*>[\s\S]*?<th\b[^>]*>([\s\S]*?)<\/th>\s*<td\b[^>]*>([\s\S]*?)<\/td>[\s\S]*?<\/tr>/gi)]
     .map(row => [text(row[1]).replace(/:$/, ""), text(row[2])]));
   const dateParts = metadata.get("Date")?.match(/^(\w+)\s+(\d{1,2}),\s+(\d{4})$/);
-  if (!dateParts || isoDate(dateParts[3], dateParts[1], dateParts[2]) !== entry.date || titleKey(title) !== titleKey(entry.title)) {
-    throw Error(`NASA APOD article date/title mismatch: ${entry.date}`);
+  if (!dateParts || isoDate(dateParts[3], dateParts[1], dateParts[2]) !== entry.date) {
+    throw Error(`NASA APOD article date/title mismatch: ${entry.date} (date: ${metadata.get("Date") || "missing"})`);
+  }
+  if (titleKey(title) !== titleKey(entry.title) && !matchesRomanPublication(html, entry, title)) {
+    throw Error(`NASA APOD article date/title mismatch: ${entry.date} (heading: "${title}", archive: "${entry.title}")`);
   }
   const media = moduleByClass(hero, "media-detail-hero__media");
   if (/<(?:iframe|video)\b/i.test(media)) return null; // Never use a video thumbnail.
