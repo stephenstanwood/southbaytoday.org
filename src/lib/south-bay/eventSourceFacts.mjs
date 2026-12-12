@@ -46,6 +46,7 @@ export function calabazasMandarinArtCopy(event) {
 }
 
 const PANAMA_DECEPTION_REMINDER = /\s*\bRegistration is not required, but (?:registering )?means you will receive a reminder email the day before\.?/i;
+const YALDA_REMINDER = /\s*\bWhile registration isn['’]t required and doesn['’]t guarantee a spot, it is recommended if you['’]d like a reminder about the event\./i;
 const PAGETURNERS_OPTIONAL_SIGNUP = /\s*\bYou don['’]t have to register, but you will receive a reminder email if you do\.?/i;
 const CONCERT_REMINDER = /\s*\b(?:No need to register, but registering means you will receive a reminder email the day before|Registration is optional\. Sign up to get a reminder email the day before)\.?/i;
 const CHAIR_YOGA_REMINDER = /\s*\b(?:Registration isn['’]t needed but means you will receive an email reminder|Registration is optional\. If you register, you['’]ll receive an email reminder)\.?/i;
@@ -258,6 +259,38 @@ function scuHomeGameFacts(event, url) {
 const SCU_USF_TICKETS = "https://scubroncos.scu.edu/events/santa-clara-mens-basketball-vs-san-francisco-xntoyc";
 
 const CORRECTIONS = [
+  // The library's signup panel and description disagree. Keep the notice
+  // specific to the conflicting wording on this occurrence.
+  {
+    date: "2026-12-19",
+    matches: event => /^https:\/\/paloalto\.bibliocommons\.com\/(?:v2\/)?events\/6abc44f5295b3b0033ca0dd7\/?$/.test(event.url || "")
+      && [undefined, null, REGISTRATION_NONE, REGISTRATION_REQUIRED].includes(event.registration)
+      && YALDA_REMINDER.test(event.description || ""),
+    facts: { registration: null, registrationClosesBy: null, attendanceStatus: "needs-confirmation" },
+    copyReplacements: [[YALDA_REMINDER, ""]],
+    appendAttendanceNote: "The signup panel requires registration. The description says signup is optional and provides a reminder without reserving a seat. Confirm with the Children's Library before attending.",
+  },
+  // Palo Alto repeats the season's reading list on each club date. Stewart
+  // grew up in Plymouth and studied in Edinburgh. Use the publisher's page
+  // count for the 2021 translation of The Waiting (ISBN 9781770464575).
+  // https://paloalto.bibliocommons.com/v2/events/6a0e2fe5490f176f7dd5e0d4
+  // https://www.humag.co/article/2885/lizzy-stewart
+  // https://drawnandquarterly.com/books/waiting/
+  {
+    dateFrom: "2027-01-14", dateThrough: "2027-05-13",
+    matches: event => event.source === "Palo Alto City Library" && event.venue === "Mitchell Park Library"
+      && /^Graphic Novel Book Club(?:$|:)/.test(event.title || ""),
+    copyReplacements: [
+      [
+        /(Lizzy Stewart \(2021(?:\) 168 pages|, 168 pages\))\. Fiction\. Coming-of-age story of young women\.) The author, originally from Scotland, lives in London, England\./,
+        "$1 Stewart grew up in Plymouth, England, and lives in London.",
+      ],
+      [
+        /The Waiting by Keum Suk Gendry-Kim \(2021(?:\) 247 pages|, 247 pages\))\./,
+        "The Waiting by Keum Suk Gendry-Kim (2021, 248 pages).",
+      ],
+    ],
+  },
   // Sunnyvale activity 7959 lists the Laurel Room and a 50+ minimum.
   // The city's fee panel includes estimates that the bulletin omits.
   {

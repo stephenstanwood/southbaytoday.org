@@ -189,6 +189,56 @@ test("Saratoga's January 14 book club needs confirmation only while the series o
   ]) assert.deepEqual(applyVerifiedEventFacts(other), other);
 });
 
+test("Yalda Night flags the conflicting reminder without dropping the bilingual description or later booking states", () => {
+  const event = {
+    date: "2026-12-19", url: "https://paloalto.bibliocommons.com/events/6abc44f5295b3b0033ca0dd7",
+    registration: "required", registrationClosesBy: "2026-12-19T23:30:00.000Z",
+    description: "Join us. While registration isn't required and doesn't guarantee a spot, it is recommended if you'd like a reminder about the event. شب یلدا",
+    attendanceNote: "Materials available while supplies last.",
+  };
+  for (const row of [event, {
+    ...event, url: event.url.replace("/events/", "/v2/events/"), description: event.description.replaceAll("'", "’"),
+  }]) {
+    const fixed = applyVerifiedEventFacts(row);
+    assert.equal(fixed.description, "Join us. شب یلدا");
+    assert.equal(fixed.registration, null);
+    assert.equal(fixed.registrationClosesBy, null);
+    assert.equal(requiresAttendanceConfirmation(fixed), true);
+    assert.equal(registrationLabel(fixed), "");
+    assert.match(fixed.attendanceNote, /^Materials available.*requires registration.*optional.*without reserving a seat.*Children's Library/);
+    assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+  }
+  for (const update of [
+    { registration: "full" }, { registration: "closed" }, { registration: REGISTRATION_APPOINTMENT },
+    { description: "Registration is required." }, { date: "2026-12-20" }, { url: event.url + "1" },
+  ]) {
+    const other = { ...event, ...update };
+    assert.deepEqual(applyVerifiedEventFacts(other), other);
+  }
+});
+
+test("Palo Alto's graphic novel list keeps the author and publisher corrections through refresh", () => {
+  const fixture = new URL("../../../scripts/lib/fixtures/reviewed-event-copy-2026-12-12-workshops-and-meetings.json", import.meta.url);
+  const list = JSON.parse(readFileSync(fixture)).cases.find(row => row.refreshed.includes("Lizzy Stewart"));
+  for (const occurrence of list.events) {
+    const event = { ...occurrence, source: list.source, description: list.refreshed };
+    const fixed = polishReviewedEventCopy(applyVerifiedEventFacts(event));
+    const expected = list.reviewed
+      .replace("The author, originally from Scotland, lives in London, England.", "Stewart grew up in Plymouth, England, and lives in London.")
+      .replace("The Waiting by Keum Suk Gendry-Kim (2021, 247 pages)", "The Waiting by Keum Suk Gendry-Kim (2021, 248 pages)");
+    assert.deepEqual(fixed, { ...event, description: expected });
+    assert.deepEqual(applyVerifiedEventFacts({ ...event, description: list.reviewed }), fixed);
+    assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+    for (const update of [
+      { source: "Another publisher" }, { title: "Another book club" }, { date: "2027-09-09" },
+      { description: list.refreshed.replace("Lizzy Stewart", "Another author").replace("247 pages", "256 pages") },
+    ]) {
+      const other = { ...event, ...update };
+      assert.deepEqual(applyVerifiedEventFacts(other), other);
+    }
+  }
+});
+
 test("the December 31 noon celebration explains the library's conflicting signup instructions", () => {
   const event = {
     date: "2026-12-31",
