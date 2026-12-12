@@ -445,6 +445,8 @@ audits.push(eveningRefreshDec11);
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-11-orcaslicer.json", import.meta.url))));
 const libraryAndCampusWorkshops = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-11-library-and-campus-workshops.json", import.meta.url)));
 audits.push(libraryAndCampusWorkshops);
+const bookPickupAndWorkshops = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-11-book-pickup-and-workshops.json", import.meta.url)));
+audits.push(bookPickupAndWorkshops);
 const cardinalAndLightsFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-04-cardinal-and-fantasy-of-lights.json", import.meta.url)));
 
 test("Palo Alto's conflicting signup notices survive fresh and retained listings exactly once", () => {
@@ -2334,6 +2336,35 @@ test("raw Playwright source spacing and casing are repaired on the first pass", 
   for (const { event, reviewed } of fixture.rawSources) {
     assert.equal(polishReviewedEventCopy({ ...event, description: polishDescription(event.description) }).description, reviewed, event.id);
   }
+});
+
+test("library edits keep revised quantities, prices, ages and signup instructions", () => {
+  for (const [phrase, revise] of [
+    ["individual soaps", text => text.replace(/3 (individual )?soaps/, "4 $1soaps")],
+    ["Christmas book offered", text => text.replace("$3", "$5").replace("$10", "$16")],
+    ["Railway Rollick", text => text.replace("6-10", "7-12").replace("6–10", "7–12")],
+    ["can join a quest", text => text.replace("9-12", "8-11").replace("9–12", "8–11")],
+  ]) {
+    const { events, source, field, refreshed, reviewed } = bookPickupAndWorkshops.cases.find(row => row.refreshed.includes(phrase));
+    const event = { ...events[0], source, [field]: revise(refreshed) };
+    assert.notEqual(event[field], refreshed);
+    assert.deepEqual(polishReviewedEventCopy(event), { ...event, [field]: revise(reviewed) });
+    const other = { ...event, source: "Another publisher" };
+    assert.deepEqual(polishReviewedEventCopy(other), other);
+  }
+  const quest = bookPickupAndWorkshops.cases.find(row => row.events[0].title === "Tween Dungeons and Dragons");
+  const reopened = { ...quest.events[0], source: quest.source, registration: "required", blurb: quest.refreshed };
+  assert.deepEqual(polishReviewedEventCopy(reopened), reopened);
+});
+
+test("book pickup copy follows the library's current instructions", () => {
+  const { source, refreshed, reviewed } = bookPickupAndWorkshops.cases.find(row => row.refreshed.includes("Mexikid"));
+  const update = text => text.replace("Mexikid by Pedro Martín", "Stargirl by Jerry Spinelli")
+    .replace("December 22", "January 19") + " Contact the desk at books@example.org.";
+  const event = { source, description: update(refreshed) };
+  assert.deepEqual(polishReviewedEventCopy(event), { ...event, description: update(reviewed) });
+  const newDesk = { source, description: refreshed.replace("Children's Reference Desk", "Circulation Desk") };
+  assert.deepEqual(polishReviewedEventCopy(newDesk), newDesk);
 });
 
 test("Los Altos book credits survive source casing and cached blurbs without replacing later selections", () => {

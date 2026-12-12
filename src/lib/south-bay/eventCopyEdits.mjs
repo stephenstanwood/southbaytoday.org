@@ -169,6 +169,16 @@ const SCCLD_ONLINE_REGISTRATION_EDIT = [
   "Space is limited. Online registration is required.",
 ];
 
+// The same invitation appears in both fields even after the workshop fills.
+// Keep the organizer's request without implying that seats are available.
+const SCCLD_LIMITED_SPACE_EDIT = [
+  "Space is limited, so please register if you'd like to attend this program!",
+  "Space is limited, so the library asks participants to register.",
+];
+
+const SCCLD_RAILWAY_YOGA_BLURB =
+  "Kids ages $1–$2 can stretch, breathe, and move in a yoga session inspired by the Railway Rollick Play Space. Registration is online.";
+
 const SCCLD_NO_REGISTRATION_SPACE_EDITS = [
   [
     "No registration required, space available on a first-come, first-served basis.",
@@ -4267,6 +4277,22 @@ const EDITS = {
       [/Recommended ages (\d+)\+ Free\.(?= No registration required\.)/g, "Recommended for ages $1 and up. Free."],
     ],
     blurb: [
+      [
+        "Flow through a slow-paced, mindful yoga practice with certified instructor Jessica Sunday afternoon.",
+        "On Sunday afternoon, certified instructor Jessica leads a slow, mindful yoga practice.",
+      ],
+      [
+        "Learn how a simple electrical circuit works by identifying conductors and seeing how a switch controls the flow, building toward a flashlight.",
+        "Explore how a flashlight works by identifying conductors and learning how a switch opens and closes a circuit.",
+      ],
+      [
+        "Fold paper into a sailboat, penguin, frog, or samurai helmet, then decorate it with markers, with staff or a volunteer on hand to help.",
+        "Fold a paper sailboat, penguin, frog, or samurai helmet, then decorate it with markers. A staff member or volunteer can help.",
+      ],
+      [
+        /Browse tables of slightly used books for all ages, with a free Christmas book offered with purchase and prices of (\$\d+) for one or (\$\d+) for four\./g,
+        "Browse gently used books for all ages. Pay $1 for one or $2 for four. Get a free Christmas book with your purchase.",
+      ],
       ["plan the scenes, characters and settings for a stop-motion Christmas movie", "plan the scenes, characters, and settings for a stop-motion Christmas movie"],
       [
         "Get one-on-one help from a tech mentor with computer basics, sending email, or setting up a Zoom meeting, by appointment only.",
@@ -5194,6 +5220,7 @@ const EDITS = {
       ["Students in Kindergarten to 8th grade", "Students in kindergarten through 8th grade"],
       SCCLD_LEGO_CLUB_BUILD_EDIT,
       SCCLD_ONLINE_REGISTRATION_EDIT,
+      SCCLD_LIMITED_SPACE_EDIT,
     ],
     description: [
       [
@@ -5430,7 +5457,8 @@ const EDITS = {
           "Patterns from past workshops and a limited number of circular knitting needles and crochet hooks will be available to borrow. Drop in. No registration is required.",
       ],
       [
-        "This program is first-come, first-served, while supplies last. No registration required.",
+        // Prose normalization also hyphenates the previously reviewed sentence.
+        /(?:This program is first-come, first-served, while supplies last\. No registration required|Participation is first-come, first-served while supplies last\. No registration is required)\./g,
         "Participation is first come, first served while supplies last. No registration is required.",
       ],
       [
@@ -6138,8 +6166,48 @@ const EDITS = {
           "at 6:55 pm.",
         "Meet other nature enthusiasts from 6:00 to 6:55 PM during the social hour. The main program starts at 6:55 PM.",
       ],
+      // Run after the Orchard Room and book discussion edits above, which
+      // can supply the opening and closing phrases on a fresh import.
+      [
+        /If you can attend(?: this meeting, please|,) register online and pick up your copy of the book at the Children's Reference Desk at either Los Altos or Woodland Library\. Please read the book before our meeting\./g,
+        "If you plan to attend, register online. Pick up your copy from the Children's Reference Desk at Los Altos Library or Woodland Library. Please read the book before we meet.",
+      ],
+      [
+        "Please read the book before we meet. We'll discuss the book and do a related activity at the meeting.",
+        "Please read the book before we meet. We'll discuss it and do a related activity.",
+      ],
+      [
+        "Please read the book before we meet. At the meeting, we will discuss the book and do a fun activity.",
+        "Please read the book before we meet. We'll discuss it and do an activity.",
+      ],
+      [
+        /In this class, local maker and textile artist Bea Byrne will guide you through designing and mixing your own personalized (soaps|candles)\. Choose the colors and scents that best suit you personally, mixing and matching to create unique combinations\. Each student will leave class with (\d+) individual \1, as well as the know-how to make more at home!/g,
+        "Local maker and textile artist Bea Byrne will show you how to make $1. Mix and match colors and scents. You'll take home $2 $1 and learn how to make more.",
+      ],
+      SCCLD_LIMITED_SPACE_EDIT,
+      [
+        "Join Los Altos Library for a New Year's celebration just for kids! Children and their families are invited to join Los Altos Library as we count down to the New Year at Noon!",
+        "Los Altos Library invites kids and their families to count down to the new year at noon.",
+      ],
+      ["Join us for a hilarious show with lots of puppets, magic, and FUN for the whole family!", "The whole family can enjoy a comedy show with puppets and magic."],
     ],
     blurb: [
+      [
+        /Make felted snowmen at a monthly craft session for ages (\d+) and up, held on a second Saturday this season\./g,
+        "Make felted snowmen at the monthly craft session for ages $1 and up. This session falls on the second Saturday of the month.",
+      ],
+      [
+        "Make your own soaps with local maker and textile artist Bea Byrne, choosing colors and scents and mixing your own combinations.",
+        "Mix colors and scents to make your own soaps with local maker and textile artist Bea Byrne.",
+      ],
+      [
+        "Watch Marc Griffiths' award-winning ventriloquism show, with puppets and magic, at the Milpitas Library with the whole family.",
+        "Bring the family to Milpitas Library for Marc Griffiths' award-winning ventriloquism show featuring puppets and magic.",
+      ],
+      [
+        "Follow along with Falun Dafa exercise and meditation in the auditorium on Friday afternoons, offered by the Classical Arts Foundation.",
+        "The Classical Arts Foundation offers Falun Dafa exercises and meditation in the auditorium on Friday afternoons.",
+      ],
       [
         "Build with LEGOs and talk books with fellow fourth- to sixth-graders at a club reading Spy Ring by Sarah Beth Durst.",
         "Students in fourth through sixth grade can discuss Spy Ring by Sarah Beth Durst and build with LEGO bricks.",
@@ -6248,8 +6316,12 @@ const EDITS = {
         "Bring your knitting or crochet project to swap ideas and get help from fellow knitters and crocheters.",
       ],
       [
-        "Stretch, breathe, and move in a kids' yoga session inspired by the Railway Rollick Play Space, for ages 6-10 with online registration.",
-        "Kids ages 6-10 can stretch, breathe, and move in a yoga session inspired by the Railway Rollick Play Space. Register online.",
+        /Stretch, breathe, and move in a kids' yoga session inspired by the Railway Rollick Play Space, for ages (\d+)[-–](\d+) with online registration\./g,
+        SCCLD_RAILWAY_YOGA_BLURB,
+      ],
+      [
+        /Kids ages (\d+)[-–](\d+) can stretch, breathe, and move in a yoga session inspired by the Railway Rollick Play Space\. Register online\./g,
+        SCCLD_RAILWAY_YOGA_BLURB,
       ],
       [
         "Meet fellow cubers, pick up new solving techniques, and hang out with the Milpitas High School Rubik's Cube Club, for ages 12 and up.",
@@ -6801,6 +6873,14 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Sew a festive holiday placemat in this workshop for advanced beginner to advanced sewists.",
+        "Learn to sew a holiday placemat. This workshop is for advanced beginners and those with more sewing experience.",
+      ],
+      [
+        "Book a slot at Mitchell Park Library to digitize your old photographs, home movies, records, and cassettes.",
+        "Mitchell Park Library offers appointments to digitize old photographs, home movies, records, and cassettes.",
+      ],
+      [
         /Build balloon-powered cars, investigate the physics that makes them go, and use what you learn to improve your designs in this workshop for ages (\d+)-(\d+)\./g,
         "Kids ages $1–$2 can build balloon-powered cars and use what they learn about physics to improve their designs.",
       ],
@@ -7024,6 +7104,10 @@ const EDITS = {
       [/^Ages (\d+)\+; select the afternoon teen\/adult workshop when registering\.$/g, "Ages $1+. When registering, choose the afternoon workshop for teens and adults."],
     ],
     blurb: [
+      [
+        "Discuss Stephanie Krzywonos's Antarctica memoir 'The Blue Hours' with the Los Gatos Library Nature Book Club, with library copies available.",
+        "The Los Gatos Library Nature Book Club will discuss 'The Blue Hours,' Stephanie Krzywonos's memoir of Antarctica. The library has copies.",
+      ],
       [
         /Drop off kids ages (\d+)-(\d+) for themed activities, games, a movie, and pizza dinner while you enjoy a night out\./g,
         "Drop off kids ages $1–$2 for themed activities, games, a movie, and a pizza dinner while you enjoy a night out.",
@@ -8044,6 +8128,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "See Nasser Al-Rayess perform at San Jose Improv, in a show that is recorded and starts promptly at the advertised time.",
+        "Nasser Al-Rayess performs at San Jose Improv. The show will be recorded and will start promptly at the advertised time.",
+      ],
       [
         "Hear two tribute bands, Juicebox paying tribute to The Strokes and Public Pervert paying tribute to Interpol, at The Ritz.",
         "Hear Juicebox cover The Strokes and Public Pervert cover Interpol at The Ritz.",
@@ -9106,6 +9194,9 @@ export function polishReviewedEventCopy(event) {
       next.blurb = next.blurb.replace(
         /^Play Dungeons and Dragons with other kids ages (\d+-\d+) in the library's Winter Session, with registration handled through the listed contact\.$/,
         "The library's winter Dungeons and Dragons session is for kids ages $1.",
+      ).replace(
+        /^Kids ages (\d+)[-–](\d+) can join a quest in the Winter Session of Tween Dungeons and Dragons, with registration handled through the library\.$/,
+        "The library's winter Dungeons and Dragons session is for kids ages $1–$2.",
       );
     }
   }

@@ -1,0 +1,499 @@
+{
+  "baseRevision": "38242797e009c490aafec41c1f6e09b4c156a245",
+  "priorPhraseEdits": [
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "before": "If you can attend, register online and pick up your copy of the book at the Children's Reference Desk at either Los Altos or Woodland Library. Please read the book before our meeting. At the meeting, we will discuss the book and do a fun activity.",
+      "after": "If you plan to attend, register online. Pick up your copy from the Children's Reference Desk at Los Altos Library or Woodland Library. Please read the book before we meet. We'll discuss it and do an activity."
+    }
+  ],
+  "cases": [
+    {
+      "source": "Santa Clara County Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sccl-6ad2b65c901b02002cc3081d",
+          "title": "Adult & Teen Crafternoon: Felted Snowmen",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/6ad2b65c901b02002cc3081d",
+          "date": "2026-12-12",
+          "time": "3:00 PM",
+          "endTime": "4:30 PM"
+        }
+      ],
+      "refreshed": "Make felted snowmen at a monthly craft session for ages 13 and up, held on a second Saturday this season.",
+      "reviewed": "Make felted snowmen at the monthly craft session for ages 13 and up. This session falls on the second Saturday of the month."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sjpl-6aa33da0a29f1b002adc1936",
+          "title": "Gentle Yoga for Adults",
+          "venue": "Berryessa Library",
+          "url": "https://sjpl.bibliocommons.com/events/6aa33da0a29f1b002adc1936",
+          "date": "2026-12-13",
+          "time": "2:00 PM",
+          "endTime": "3:00 PM"
+        }
+      ],
+      "refreshed": "Flow through a slow-paced, mindful yoga practice with certified instructor Jessica Sunday afternoon.",
+      "reviewed": "On Sunday afternoon, certified instructor Jessica leads a slow, mindful yoga practice."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sjpl-6b0cc404d1d542002cca2b68",
+          "title": "Engineering Explorers: Flashlights",
+          "venue": "Berryessa Library",
+          "url": "https://sjpl.bibliocommons.com/events/6b0cc404d1d542002cca2b68",
+          "date": "2026-12-13",
+          "time": "3:30 PM",
+          "endTime": "4:30 PM",
+          "registration": "full"
+        }
+      ],
+      "refreshed": "Learn how a simple electrical circuit works by identifying conductors and seeing how a switch controls the flow, building toward a flashlight.",
+      "reviewed": "Explore how a flashlight works by identifying conductors and learning how a switch opens and closes a circuit."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sccl-6afe38ea32ce6d08d54bde52",
+          "title": "Make Your Own Seasonal Soaps",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/events/6afe38ea32ce6d08d54bde52",
+          "date": "2026-12-14",
+          "time": "6:30 PM",
+          "endTime": "7:30 PM",
+          "registration": "full"
+        },
+        {
+          "id": "sccl-6afe39fa32ce6d08d54bde6e",
+          "title": "Make Your Own Seasonal Soaps",
+          "venue": "Cupertino Library",
+          "url": "https://sccl.bibliocommons.com/events/6afe39fa32ce6d08d54bde6e",
+          "date": "2026-12-14",
+          "time": "4:00 PM",
+          "endTime": "5:00 PM",
+          "registration": "full"
+        }
+      ],
+      "refreshed": "In this class, local maker and textile artist Bea Byrne will guide you through designing and mixing your own personalized soaps. Choose the colors and scents that best suit you personally, mixing and matching to create unique combinations. Each student will leave class with 3 individual soaps, as well as the know-how to make more at home! Space is limited, so please register if you'd like to attend this program! For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "Local maker and textile artist Bea Byrne will show you how to make soaps. Mix and match colors and scents. You'll take home 3 soaps and learn how to make more. Space is limited, so the library asks participants to register. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "attendanceNote",
+      "events": [
+        {
+          "id": "sccl-6afe38ea32ce6d08d54bde52",
+          "title": "Make Your Own Seasonal Soaps",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/events/6afe38ea32ce6d08d54bde52",
+          "date": "2026-12-14",
+          "time": "6:30 PM",
+          "endTime": "7:30 PM",
+          "registration": "full"
+        },
+        {
+          "id": "sccl-6afe39fa32ce6d08d54bde6e",
+          "title": "Make Your Own Seasonal Soaps",
+          "venue": "Cupertino Library",
+          "url": "https://sccl.bibliocommons.com/events/6afe39fa32ce6d08d54bde6e",
+          "date": "2026-12-14",
+          "time": "4:00 PM",
+          "endTime": "5:00 PM",
+          "registration": "full"
+        }
+      ],
+      "refreshed": "Space is limited, so please register if you'd like to attend this program!",
+      "reviewed": "Space is limited, so the library asks participants to register."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sccl-6afe39fa32ce6d08d54bde6e",
+          "title": "Make Your Own Seasonal Soaps",
+          "venue": "Cupertino Library",
+          "url": "https://sccl.bibliocommons.com/events/6afe39fa32ce6d08d54bde6e",
+          "date": "2026-12-14",
+          "time": "4:00 PM",
+          "endTime": "5:00 PM",
+          "registration": "full"
+        }
+      ],
+      "refreshed": "Make your own soaps with local maker and textile artist Bea Byrne, choosing colors and scents and mixing your own combinations.",
+      "reviewed": "Mix colors and scents to make your own soaps with local maker and textile artist Bea Byrne."
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "paloalto-6af377f415292a005cfb87b9",
+          "title": "Vintage Media Lab",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6af377f415292a005cfb87b9",
+          "date": "2026-12-14",
+          "time": "6:30 PM",
+          "endTime": "8:30 PM",
+          "registration": "full"
+        },
+        {
+          "id": "paloalto-6ae8f9cf0b801373af91e1c2",
+          "title": "Vintage Media Lab",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6ae8f9cf0b801373af91e1c2",
+          "date": "2026-12-16",
+          "time": "1:00 PM",
+          "endTime": "3:00 PM",
+          "registration": "full"
+        },
+        {
+          "id": "paloalto-6ae912f3ede3fd91a82de378",
+          "title": "Vintage Media Lab",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6ae912f3ede3fd91a82de378",
+          "date": "2026-12-16",
+          "time": "6:30 PM",
+          "endTime": "8:30 PM",
+          "registration": "full"
+        },
+        {
+          "id": "paloalto-6b04a22b6d7b4d002c685ff3",
+          "title": "Vintage Media Lab",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6b04a22b6d7b4d002c685ff3",
+          "date": "2026-12-16",
+          "time": "3:00 PM",
+          "endTime": "5:00 PM",
+          "registration": "appointment-only"
+        },
+        {
+          "id": "paloalto-6af377f415292a005cfb87bc",
+          "title": "Vintage Media Lab",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6af377f415292a005cfb87bc",
+          "date": "2026-12-21",
+          "time": "6:30 PM",
+          "endTime": "8:30 PM",
+          "registration": "appointment-only"
+        },
+        {
+          "id": "paloalto-6b1736a112cb5700450ced19",
+          "title": "Vintage Media Lab",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6b1736a112cb5700450ced19",
+          "date": "2027-01-06",
+          "time": "1:00 PM",
+          "endTime": "3:00 PM",
+          "registration": "appointment-only"
+        },
+        {
+          "id": "paloalto-6b1736a112cb5700450ced1a",
+          "title": "Vintage Media Lab",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6b1736a112cb5700450ced1a",
+          "date": "2027-01-13",
+          "time": "1:00 PM",
+          "endTime": "3:00 PM",
+          "registration": "appointment-only"
+        },
+        {
+          "id": "paloalto-6b1736a112cb5700450ced1b",
+          "title": "Vintage Media Lab",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6b1736a112cb5700450ced1b",
+          "date": "2027-01-20",
+          "time": "1:00 PM",
+          "endTime": "3:00 PM",
+          "registration": "appointment-only"
+        },
+        {
+          "id": "paloalto-6b1736a112cb5700450ced1c",
+          "title": "Vintage Media Lab",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6b1736a112cb5700450ced1c",
+          "date": "2027-01-27",
+          "time": "1:00 PM",
+          "endTime": "3:00 PM",
+          "registration": "appointment-only"
+        }
+      ],
+      "refreshed": "Book a slot at Mitchell Park Library to digitize your old photographs, home movies, records, and cassettes.",
+      "reviewed": "Mitchell Park Library offers appointments to digitize old photographs, home movies, records, and cassettes."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sccl-6aca9c34fee2d21deb227119",
+          "title": "Tween Dungeons and Dragons",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/events/6aca9c34fee2d21deb227119",
+          "date": "2026-12-16",
+          "time": "3:30 PM",
+          "endTime": "5:00 PM",
+          "registration": "full"
+        }
+      ],
+      "refreshed": "Kids ages 9-12 can join a quest in the Winter Session of Tween Dungeons and Dragons, with registration handled through the library.",
+      "reviewed": "The library's winter Dungeons and Dragons session is for kids ages 9–12."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sccl-6b037221c58b38184c08c016",
+          "title": "Page Turners Book Club for Grades 4–5",
+          "venue": "Los Altos Library",
+          "url": "https://sccl.bibliocommons.com/events/6b037221c58b38184c08c016",
+          "date": "2026-12-16",
+          "time": "4:00 PM",
+          "endTime": "5:00 PM",
+          "registration": "required"
+        }
+      ],
+      "refreshed": "The Page Turners Book Club is for children in grades 4–5. This month we are reading Happy Town by Greg van Eekhout. We'll meet on Wednesday, December 16, 2026, from 4 to 5 p.m. in the Orchard Room at Los Altos Library. If you can attend this meeting, please register online and pick up your copy of the book at the Children's Reference Desk at either Los Altos or Woodland Library. Please read the book before our meeting. We'll discuss the book and do a related activity at the meeting. Many thanks to the Friends of the Los Altos Library for making this program possible. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "The Page Turners Book Club is for children in grades 4–5. This month we are reading Happy Town by Greg van Eekhout. We'll meet on Wednesday, December 16, 2026, from 4 to 5 p.m. in the Orchard Room at Los Altos Library. If you plan to attend, register online. Pick up your copy from the Children's Reference Desk at Los Altos Library or Woodland Library. Please read the book before we meet. We'll discuss it and do a related activity. Many thanks to the Friends of the Los Altos Library for making this program possible. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sccl-6afe37a632ce6d08d54bde25",
+          "title": "Make Your Own Seasonal Candles",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/6afe37a632ce6d08d54bde25",
+          "date": "2026-12-19",
+          "time": "2:00 PM",
+          "endTime": "3:00 PM"
+        }
+      ],
+      "refreshed": "In this class, local maker and textile artist Bea Byrne will guide you through designing and mixing your own personalized candles. Choose the colors and scents that best suit you personally, mixing and matching to create unique combinations. Each student will leave class with 3 individual candles, as well as the know-how to make more at home! Participation is first come, first served while supplies last. No registration is required. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "Local maker and textile artist Bea Byrne will show you how to make candles. Mix and match colors and scents. You'll take home 3 candles and learn how to make more. Participation is first come, first served while supplies last. No registration is required. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sccl-6afce68ae2267c00335d223d",
+          "title": "Mindful Movement: Yoga for Kids",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/6afce68ae2267c00335d223d",
+          "date": "2026-12-19",
+          "time": "3:00 PM",
+          "endTime": "4:00 PM",
+          "registration": "full"
+        }
+      ],
+      "refreshed": "Kids ages 6-10 can stretch, breathe, and move in a yoga session inspired by the Railway Rollick Play Space. Register online.",
+      "reviewed": "Kids ages 6–10 can stretch, breathe, and move in a yoga session inspired by the Railway Rollick Play Space. Registration is online."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sccl-6b05f6d88d474500d0980ef7",
+          "title": "To Be Read Book Club for Grades 6–8",
+          "venue": "Los Altos Library",
+          "url": "https://sccl.bibliocommons.com/events/6b05f6d88d474500d0980ef7",
+          "date": "2026-12-22",
+          "time": "4:00 PM",
+          "endTime": "5:00 PM",
+          "registration": "required"
+        }
+      ],
+      "refreshed": "The To Be Read Book Club is for students in 6th, 7th, or 8th grade this school year. We are reading Mexikid by Pedro Martín for our meeting on Tuesday, December 22, from 4 to 5 p.m. in the Orchard Room at Los Altos Library. If you can attend, register online and pick up your copy of the book at the Children's Reference Desk at either Los Altos or Woodland Library. Please read the book before our meeting. At the meeting, we will discuss the book and do a fun activity. Snacks will be provided. Many thanks to the Friends of the Los Altos Library for making this program possible. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "The To Be Read Book Club is for students in 6th, 7th, or 8th grade this school year. We are reading Mexikid by Pedro Martín for our meeting on Tuesday, December 22, from 4 to 5 p.m. in the Orchard Room at Los Altos Library. If you plan to attend, register online. Pick up your copy from the Children's Reference Desk at Los Altos Library or Woodland Library. Please read the book before we meet. We'll discuss it and do an activity. Snacks will be provided. Many thanks to the Friends of the Los Altos Library for making this program possible. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sccl-6b0dcd7a7716d90049f13745",
+          "title": "Noon Year's Eve!",
+          "venue": "Los Altos Library",
+          "url": "https://sccl.bibliocommons.com/events/6b0dcd7a7716d90049f13745",
+          "date": "2026-12-31",
+          "time": "11:00 AM",
+          "endTime": "12:00 PM"
+        }
+      ],
+      "refreshed": "Can't stay up until midnight? Join Los Altos Library for a New Year's celebration just for kids! Children and their families are invited to join Los Altos Library as we count down to the New Year at Noon! Celebrate 2027 with fun activities and a balloon drop. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "Can't stay up until midnight? Los Altos Library invites kids and their families to count down to the new year at noon. Celebrate 2027 with fun activities and a balloon drop. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sccl-6a9c66ad2dac6e0037246195",
+          "title": "Marc Griffiths Presents Winter Ventriloquist",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/6a9c66ad2dac6e0037246195",
+          "date": "2026-12-23",
+          "time": "7:00 PM",
+          "endTime": "8:00 PM"
+        }
+      ],
+      "refreshed": "Prepare to be wowed by Marc Griffiths' award-winning ventriloquism! Join us for a hilarious show with lots of puppets, magic, and FUN for the whole family! Tickets are not required, but space is limited. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "Prepare to be wowed by Marc Griffiths' award-winning ventriloquism! The whole family can enjoy a comedy show with puppets and magic. Tickets are not required, but space is limited. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sccl-6a9c66ad2dac6e0037246195",
+          "title": "Marc Griffiths Presents Winter Ventriloquist",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/6a9c66ad2dac6e0037246195",
+          "date": "2026-12-23",
+          "time": "7:00 PM",
+          "endTime": "8:00 PM"
+        }
+      ],
+      "refreshed": "Watch Marc Griffiths' award-winning ventriloquism show, with puppets and magic, at the Milpitas Library with the whole family.",
+      "reviewed": "Bring the family to Milpitas Library for Marc Griffiths' award-winning ventriloquism show featuring puppets and magic."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sccl-65baeaeff664ce330023eafc",
+          "title": "Qi Gong Meditation & Exercise Class",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/65baeaeff664ce330023eafc",
+          "date": "2026-12-18",
+          "time": "1:00 PM",
+          "endTime": "3:00 PM"
+        },
+        {
+          "id": "sccl-65baeaeff664ce330023eaff",
+          "title": "Qi Gong Meditation & Exercise Class",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/65baeaeff664ce330023eaff",
+          "date": "2027-01-08",
+          "time": "1:00 PM",
+          "endTime": "3:00 PM"
+        }
+      ],
+      "refreshed": "Follow along with Falun Dafa exercise and meditation in the auditorium on Friday afternoons, offered by the Classical Arts Foundation.",
+      "reviewed": "The Classical Arts Foundation offers Falun Dafa exercises and meditation in the auditorium on Friday afternoons."
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "paloalto-691e6de99be7c6685c28fa8d",
+          "title": "Community Threads: Holiday Placemat",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/691e6de99be7c6685c28fa8d",
+          "date": "2026-12-12",
+          "time": "3:00 PM",
+          "endTime": "5:00 PM",
+          "registration": "closed"
+        }
+      ],
+      "refreshed": "Sew a festive holiday placemat in this workshop for advanced beginner to advanced sewists.",
+      "reviewed": "Learn to sew a holiday placemat. This workshop is for advanced beginners and those with more sewing experience."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sjpl-6a83713669166f088b92df7f",
+          "title": "Origami for Kids",
+          "venue": "Bascom Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a83713669166f088b92df7f",
+          "date": "2026-12-15",
+          "time": "3:15 PM",
+          "endTime": "4:15 PM",
+          "registration": "none"
+        }
+      ],
+      "refreshed": "Fold paper into a sailboat, penguin, frog, or samurai helmet, then decorate it with markers, with staff or a volunteer on hand to help.",
+      "reviewed": "Fold a paper sailboat, penguin, frog, or samurai helmet, then decorate it with markers. A staff member or volunteer can help."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sjpl-6b0773d8df15b4003a4454b5",
+          "title": "Friends of the Alum Rock Library Book Sale",
+          "venue": "Alum Rock Library",
+          "url": "https://sjpl.bibliocommons.com/events/6b0773d8df15b4003a4454b5",
+          "date": "2026-12-12",
+          "time": "10:00 AM",
+          "endTime": "3:00 PM"
+        }
+      ],
+      "refreshed": "Browse tables of slightly used books for all ages, with a free Christmas book offered with purchase and prices of $3 for one or $10 for four.",
+      "reviewed": "Browse gently used books for all ages. Pay $3 for one or $10 for four. Get a free Christmas book with your purchase."
+    },
+    {
+      "source": "Ticketmaster",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "tm-rZ7HnEZ1A4ZA7S",
+          "title": "Nasser Al-Rayess",
+          "venue": "San Jose Improv",
+          "url": "https://www.ticketweb.com/event/special-taping-nasser-al-rayess-san-jose-improv-tickets/15005133",
+          "date": "2026-12-13",
+          "time": "3:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "tm-rZ7HnEZ1A4ZAAd",
+          "title": "Nasser Al-Rayess",
+          "venue": "San Jose Improv",
+          "url": "https://www.ticketweb.com/event/special-taping-nasser-al-rayess-san-jose-improv-tickets/15005143",
+          "date": "2026-12-13",
+          "time": "7:00 PM",
+          "endTime": null
+        }
+      ],
+      "refreshed": "See Nasser Al-Rayess perform at San Jose Improv, in a show that is recorded and starts promptly at the advertised time.",
+      "reviewed": "Nasser Al-Rayess performs at San Jose Improv. The show will be recorded and will start promptly at the advertised time."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "inbound-55533fe66ed587f1",
+          "title": "Nature Book Club: The Blue Hours",
+          "venue": "Los Gatos Library",
+          "url": "https://www.losgatosca.gov/2338/Book-Clubs",
+          "date": "2027-02-07",
+          "time": "11:00 AM",
+          "endTime": null
+        }
+      ],
+      "refreshed": "Discuss Stephanie Krzywonos's Antarctica memoir 'The Blue Hours' with the Los Gatos Library Nature Book Club, with library copies available.",
+      "reviewed": "The Los Gatos Library Nature Book Club will discuss 'The Blue Hours,' Stephanie Krzywonos's memoir of Antarctica. The library has copies."
+    }
+  ]
+}
