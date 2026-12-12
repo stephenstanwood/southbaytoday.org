@@ -152,7 +152,9 @@ test("copy-normalized painting titles still recover verified price and age condi
       assert.equal(actual.cost, "paid");
       assert.equal(actual.costNote, "$30 per person; materials included");
       assert.match(actual.attendanceNote, /^Later organizer notice\./);
-      assert.match(actual.attendanceNote, /Ages 13\+; select the afternoon teen\/adult workshop/);
+      assert.equal(actual.attendanceNote, "Later organizer notice. Ages 13+. When registering, choose the afternoon workshop for teens and adults.");
+      const retained = { ...actual, attendanceNote: "Ages 13+; select the afternoon teen/adult workshop when registering. Later organizer notice." };
+      assert.deepEqual(applyVerifiedEventFacts(retained), actual);
       assert.equal(actual.registration, registration);
       for (const key of ["id", "date", "time", "endTime", "venue", "url"]) assert.equal(actual[key], before[key], key);
       assert.deepEqual(applyVerifiedEventFacts(actual), actual);

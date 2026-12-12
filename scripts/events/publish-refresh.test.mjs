@@ -280,7 +280,9 @@ const MEDITATION_IDS = [
   ...["0", "1", "2", "3", "4", "6", "7", "8", "9", "a", "b", "c"].map((suffix) => "paloalto-6ac95b00a85a2c00337e759" + suffix),
 ];
 const MEDITATION_INTRO = "Come and improve your mental and physical health in mindfulness meditation sessions led by Phuong Pham. ";
-const MEDITATION_OUTRO = " Participants are encouraged to bring their own yoga mats and/or meditation cushions. Chairs are available for those who do not bring them. Phuong is a Buddhist nun experienced in leading mindfulness meditation. See the library's event page to learn more about Phuong and find her videos on the library's YouTube channel.";
+const MEDITATION_BIO = " Phuong is a Buddhist nun experienced in leading mindfulness meditation. See the library's event page to learn more about Phuong and find her videos on the library's YouTube channel.";
+const MEDITATION_OUTRO = " Participants are encouraged to bring their own yoga mats and/or meditation cushions. Chairs are available for those who do not bring them." + MEDITATION_BIO;
+const MEDITATION_REVIEWED_OUTRO = " Consider bringing a yoga mat, a meditation cushion, or both. If you bring neither, you can use a chair." + MEDITATION_BIO;
 const MEDITATION_TIMING = "Each session includes 30 minutes of sitting meditation and 15 minutes of releasing meditation, followed by 15 minutes of group sharing and Q&A. ";
 const MAHJONG_CACHED = "Learn Hong Kong style Mahjong, from what the tiles mean to how to build sets and win, whether beginner or seasoned.";
 const MAHJONG_REVIEWED = "Learn what the tiles mean and how to build sets and win at Hong Kong-style Mahjong. Beginners and experienced players are welcome.";
@@ -297,7 +299,7 @@ function libraryEvents(description, blurb) {
 }
 
 const reviewedLibraryEvents = libraryEvents(
-  MEDITATION_INTRO + MEDITATION_TIMING + "People of all experience levels can attend without registering." + MEDITATION_OUTRO,
+  MEDITATION_INTRO + MEDITATION_TIMING + "People of all experience levels can attend without registering." + MEDITATION_REVIEWED_OUTRO,
   MAHJONG_REVIEWED,
 );
 const regressedLibraryEvents = libraryEvents(

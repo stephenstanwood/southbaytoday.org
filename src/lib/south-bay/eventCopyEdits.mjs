@@ -25,6 +25,14 @@ const SCCLD_BOOK_DISCUSSION_EDITS = [
   ["to join the monthly email reminders, and to obtain permission to pick up a copy of the books.", "to receive monthly reminders and get permission to pick up copies of the books."],
 ];
 
+const SJPL_STORYTIME_CAREGIVER_EDIT = [
+  "A parent/caregiver must accompany the child for all the sessions. Due to limited seating, we request that only 1 caregiver per child attend.",
+  "A parent or caregiver must accompany each child at every session. Because seating is limited, the library asks that only 1 caregiver attend per child.",
+];
+const SJPL_TUTORING_AVAILABILITY_EDIT = [
+  "Pre-registration not required. However, tutoring sessions are available on a first-come, first-served basis, and the availability of sessions may be limited depending on the number of volunteers and/or participating children.",
+  "No advance registration is required. Tutoring is first come, first served. The number of sessions may depend on how many volunteers and children attend.",
+];
 const SJPL_READING_SESSION_EDITS = [
   [
     "Pre-registration not required. However, reading sessions are available on a first-come, first-served basis and the duration of reading sessions may be limited depending on the number of participating students.",
@@ -321,6 +329,7 @@ const EDITS = {
   },
   "San Jose Public Library": {
     title: [
+      [/^One-on-One Computer Help with our Tech Mentor$/g, "One-on-One Computer Help with Our Tech Mentor"],
       [/^1 on 1 Tech Assistance(?= |$)/g, "1-on-1 Tech Assistance"],
       [
         /^Everyone Can Code: Sphero Bolt Robot with Sphero Edu app$/g,
@@ -350,8 +359,8 @@ const EDITS = {
       [/^Pok[eé]mon TCG \(Trading Card Game\)$/gi, "Pokémon TCG (Trading Card Game)"],
       // The library's full bilingual title ends in “Anh-Việt và Thủ công”.
       [
-        /^Music and Movement in Vietnamese and English and Craft \/ Múa Hát Song Ngữ Anh$/g,
-        "Music and Movement in Vietnamese and English and Craft / Múa Hát Song Ngữ Anh-Việt và Thủ công",
+        /^Music and Movement in Vietnamese and English(?: and Craft|, Plus a Craft) \/ Múa Hát Song Ngữ Anh(?:-Việt và Thủ công)?$/g,
+        "Music and Movement in Vietnamese and English, Plus a Craft / Múa Hát Song Ngữ Anh-Việt và Thủ công",
       ],
       ["Storytime and Parol lantern making", "Storytime and Parol Lantern Making"],
       [/^Storytime with Aac$/g, "Storytime with AAC"],
@@ -390,6 +399,8 @@ const EDITS = {
     ],
     attendanceNote: [
       ...SJPL_TECH_APPOINTMENT_EDITS,
+      SJPL_STORYTIME_CAREGIVER_EDIT,
+      SJPL_TUTORING_AVAILABILITY_EDIT,
       ["Space is limited to the first five volunteers.", "Only the first five volunteers can take part."],
       [
         /\b(?:The event is|This event will be) limited to the first five participants(?: only)?\./g,
@@ -2155,13 +2166,13 @@ const EDITS = {
         "This program is designed for children with disabilities who use, or would benefit from, means of communication other than their voice. " +
           "They use AAC devices, iPads, pictures, pointing, or exchanging pictures to communicate. " +
           "It is designed for emergent communicators five years old and up (emergent communicators are new/existing AAC users who typically communicate with single words). " +
-          "Open to children of all abilities! A parent/caregiver must accompany the child for all the sessions. Due to limited seating, we request that only 1 caregiver per child attend.",
+          "Open to children of all abilities!",
         "This storytime is designed for children with disabilities who use or would benefit from ways to communicate beyond speech. " +
           "Children may communicate using AAC devices, iPads, or pictures, or by pointing or exchanging pictures. " +
           "It's designed for emergent communicators ages five and up. Emergent communicators are new or existing AAC users who typically communicate with single words. " +
-          "Children of all abilities are welcome. A parent or caregiver must accompany each child at every session. " +
-          "Because seating is limited, the library asks that only 1 caregiver attend per child.",
+          "Children of all abilities are welcome.",
       ],
+      SJPL_STORYTIME_CAREGIVER_EDIT,
       [
         "Join us to practice, build, and strengthen your English-speaking skills. This is a fun, welcoming and respectful environment for adult English learners. " +
           "Club meetings are held weekly and led online by a trained facilitator. Our dedicated and experienced volunteer, Patricia, leads the program and will help you build confidence in your English-speaking abilities. " +
@@ -2412,6 +2423,13 @@ const EDITS = {
         "Chương trình này dành cho trẻ em ở mọi lứa tuổi và phụ huynh hoặc người chăm sóc.",
       ],
       ["Caregivers are welcomed to join.", "Caregivers are welcome to join."],
+      [
+        "Join us for socializing, finding new friends, networking, crafting, and much more! " +
+          "Adaptive Activities are geared towards teens and adults with developmental and intellectual disabilities. " +
+          "Caregivers are welcome to join. This month we'll be playing bingo. Free.",
+        "Play bingo for free this month. The Adaptive Activities program brings teens and adults with developmental and intellectual disabilities together " +
+          "for crafting, networking, and a chance to make friends. Caregivers are welcome.",
+      ],
       ["takes the forms of seminars, workshops and roundtable discussions.", "takes the form of seminars, workshops and roundtable discussions."],
       ["English in-person at the Biblioteca Latinoamericana!", "English in person at the Biblioteca Latinoamericana!"],
       [
@@ -3211,10 +3229,7 @@ const EDITS = {
         "Volunteers may help participants complete math homework assignments or math worksheets provided by Math Buddies volunteers.",
         "Volunteers can help students with math homework or work through worksheets from the program.",
       ],
-      [
-        "Pre-registration not required. However, tutoring sessions are available on a first-come, first-served basis, and the availability of sessions may be limited depending on the number of volunteers and/or participating children.",
-        "No advance registration is required. Tutoring is first come, first served. The number of sessions may depend on how many volunteers and children attend.",
-      ],
+      SJPL_TUTORING_AVAILABILITY_EDIT,
       ["Tutoring is first-come, first-served.", "Tutoring is first come, first served."],
       ["Do you have the voice for animations, commercials, announcements, podcasts?", "Do you have the voice for animations, commercials, announcements, or podcasts?"],
       [
@@ -4150,6 +4165,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Play bingo, make friends, and socialize at a free session for teens and adults with developmental and intellectual disabilities; caregivers can join.",
+        "Teens and adults with developmental and intellectual disabilities can make friends and play bingo for free. Caregivers are welcome.",
+      ],
+      [
         "Search the library for Buddy the elf on the bookshelf, and find him for a chance to win a prize.",
         "Find Buddy the elf at Hillview Branch Library and fill out a raffle ticket for a chance to win a prize.",
       ],
@@ -4911,7 +4930,20 @@ const EDITS = {
     ],
   },
   "Midpen Open Space": {
+    title: [
+      [/^Habitat Restoration: French broom$/g, "Habitat Restoration: French Broom"],
+      [/^It's The Little Things$/g, "It's the Little Things"],
+    ],
+    attendanceNote: [
+      [
+        "All minors under the age of 18 must provide parent/guardian approval (signed Volunteer Agreement and Release of Liability form) " +
+          "prior to the project day and be accompanied by a parent/adult for the duration of the volunteer project. Minor children may not be dropped off at a project.",
+        "Volunteers under 18 need approval from a parent or guardian. They must submit the signed Volunteer Agreement and Release of Liability form before the project day. " +
+          "A parent or another adult must stay with each minor throughout the project. No drop-offs.",
+      ],
+    ],
     description: [
+      ["Join Midpen staff for a fun workday of removing invasive French broom from", "Help Midpen staff remove invasive French broom from"],
       ["for a leisurely paced hike at a limited-access area.", "for a leisurely hike in a limited-access area."],
       [
         /^Why "wildcard"\? Because you and other participants will help choose the route together depending on the weather, trail conditions, and how you feel\. Here's one possibility: Will the creek have water\?$/g,
@@ -4956,6 +4988,7 @@ const EDITS = {
   },
   "SAP Center": {
     description: [
+      [/^Sharks Mystery Dumplings Giveaway$/g, "The Sharks will hold a Mystery Dumplings giveaway."],
       [
         /^Sharks x Love Island Tote Bag Giveaway Start the Party Before Puck Drop /g,
         "Sharks x Love Island tote bag giveaway. ",
@@ -4992,6 +5025,8 @@ const EDITS = {
   "Santa Clara County Library": {
     title: [
       SCCLD_WHY_WE_SLEEP_TITLE_EDIT,
+      [/^Non-[Ff]iction Book Discussion\b/g, "Nonfiction Book Discussion"],
+      [/^Baby Storytime \((\d+) months & younger\)$/g, "Baby Storytime ($1 Months & Younger)"],
       [
         "Finders Keepers: a Tale of Archaeological Plunder and Obsession",
         "Finders Keepers: A Tale of Archaeological Plunder and Obsession",
@@ -5037,6 +5072,14 @@ const EDITS = {
       SCCLD_ONLINE_REGISTRATION_EDIT,
     ],
     description: [
+      [
+        "Do you love to knit and/or crochet? Join us on Friday afternoons for our knit and crochet circle.",
+        "Join the knitting and crochet circle on Friday afternoons.",
+      ],
+      [
+        /The Non-fiction Book Discussion group meets on the second Sunday of each month at (\d+) am\. All meetings are held in Room (\d+[A-Z]?)\. Sponsored by The Friends of the Cupertino Library\./g,
+        "The Nonfiction Book Discussion group meets on the second Sunday of each month at $1 AM in Room $2. The meetings are sponsored by The Friends of the Cupertino Library.",
+      ],
       ["Our Introduction to Session meets", "The introductory session meets"],
       ["for 12 weeks, and is perfect for players", "for 12 weeks and is perfect for players"],
       ["The library has ear defenders available on player request.", "Players can ask the library for ear defenders."],
@@ -6131,6 +6174,8 @@ const EDITS = {
   },
   "Palo Alto City Library": {
     title: [
+      [/^Performance: Nathan's Fearless Five returns!$/g, "Performance: Nathan's Fearless Five Returns!"],
+      [/^Family Craft: Pom Pom Photo Frames$/g, "Family Craft: Pom-Pom Photo Frames"],
       PALO_ALTO_FREDERICK_FIFE_AUTHOR_EDIT,
       PALO_ALTO_DRIVE_YOUR_PLOW_EDIT,
       [/^Documentary: UNAFF presents the Panama Deception$/gi, "Documentary: UNAFF presents The Panama Deception"],
@@ -6305,6 +6350,10 @@ const EDITS = {
         "Borrow the books from Palo Alto City Library or through Link+. Search the library catalog for more information.",
       ],
       ["Welcome to all experience levels. This will be a seated meditation session", "All experience levels are welcome. This is a seated meditation session"],
+      [
+        "Participants are encouraged to bring their own yoga mats and/or meditation cushions. Chairs are available for those who do not bring them.",
+        "Consider bringing a yoga mat, a meditation cushion, or both. If you bring neither, you can use a chair.",
+      ],
       [
         "You can learn more about Phuong here and can watch her meditation videos on the library's YouTube channel here.",
         "See the library's event page to learn more about Phuong and find her videos on the library's YouTube channel.",
@@ -6614,7 +6663,18 @@ const EDITS = {
     ],
   },
   "City of Cupertino": {
+    title: [
+      [/^Big Bunny 5K and Kids Fun Run$/g, "Big Bunny 5K and Kids' Fun Run"],
+    ],
     description: [
+      [
+        /Join the Cupertino Senior Center for the Live Well Age Well Health Expo designed for individuals ages (\d+) and better\./g,
+        "The Cupertino Senior Center invites people ages $1 and up to the Live Well Age Well Health Expo.",
+      ],
+      [
+        /The Cupertino (Cherry Blossom|Holi) Festival is a City-sponsored event managed by an external organization\. For (?:festival )?details, visit the event organizer's webpage\./g,
+        "The city sponsors the Cupertino $1 Festival, and an outside organization runs it. Visit the organizer's website for details.",
+      ],
       [
         "The Cupertino Spelling Bee is an annual contest for Cupertino students in grades 2-5, and is organized by the Cupertino Parks and Recreation Department and the Cupertino Youth Activity Board. Please note: The Cupertino Spelling Bee is not affiliated with the National Scripps Spelling Bee and we cannot sponsor or send winners to the National Spelling Bee.",
         "The Cupertino Parks and Recreation Department and the Cupertino Youth Activity Board organize this annual contest for Cupertino students in grades 2-5. The Cupertino Spelling Bee is not affiliated with the National Scripps Spelling Bee. Organizers cannot sponsor or send winners to the National Spelling Bee.",
@@ -6669,6 +6729,18 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Walk through Memorial Park for the City-sponsored Cupertino Cherry Blossom Festival, run by an outside organization; the organizer's webpage lists what's on.",
+        "Visit Memorial Park for the city-sponsored Cupertino Cherry Blossom Festival. Check the organizer's website for the program.",
+      ],
+      [
+        "Head to Memorial Park for the City-sponsored Cupertino Holi Festival, managed by an outside organization, and check its webpage for the lineup.",
+        "Celebrate Holi at Memorial Park. Check the organizer's website for the lineup at this city-sponsored festival.",
+      ],
+      [
+        /Browse health booths and resources, and sit in on educational sessions at the Cupertino Senior Center's expo for people ages (\d+) and better\./g,
+        "Explore health resources and attend educational sessions at the Cupertino Senior Center's expo for people ages $1 and up.",
+      ],
       ["for deaf and hard of hearing families.", "for deaf and hard-of-hearing families."],
       ["and join holiday crafts with your family.", "and make holiday crafts with your family."],
       ["Cupertino’s hackathon", "Cupertino's hackathon"],
@@ -6677,6 +6749,12 @@ const EDITS = {
   },
   "City Newsletter": {
     title: [
+      [/^Digital Literacy Course with Tech Exchange \((\d+)-part series\)$/g, "Digital Literacy Course with Tech Exchange ($1-Part Series)"],
+      [/^Kid's Career Fair: Academic Pathways Initiative$/g, "Kids' Career Fair: Academic Pathways Initiative"],
+      [/^Bookpage Ornament Workshop$/g, "Book Page Ornament Workshop"],
+      [/^Ukrainian English Storytime$/g, "Ukrainian and English Storytime"],
+      [/^Don Ross & Julie Malía: Same Sky album concert$/g, "Don Ross & Julie Malía: Same Sky Album Concert"],
+      [/^Saint Michael Trio: What's The Big Deal About Beethoven\?$/g, "Saint Michael Trio: What's the Big Deal About Beethoven?"],
       [
         /^Lghs Band & Color Guard at Lgs Rec Holiday Parade$/g,
         "LGHS Band & Color Guard at LGS Rec Holiday Parade",
@@ -6693,6 +6771,9 @@ const EDITS = {
       [/^Kids Crafts at Central Park Library$/g, "Kids' Crafts at Central Park Library"],
       [/^Stanford Women's Gymnastics Kids Night Out vs\. Michigan$/g, "Stanford Women's Gymnastics Kids' Night Out vs. Michigan"],
       [/^All Ages Storytime: Baby Beluga$/g, "All-Ages Storytime: Baby Beluga"],
+    ],
+    attendanceNote: [
+      [/^Ages (\d+)\+; select the afternoon teen\/adult workshop when registering\.$/g, "Ages $1+. When registering, choose the afternoon workshop for teens and adults."],
     ],
     blurb: [
       [/^Walk downtown galleries, shop local retailers for holiday gifts, /g, "Visit downtown galleries, shop for holiday gifts at local retailers, "],
@@ -7666,6 +7747,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Hear two tribute bands, Juicebox paying tribute to The Strokes and Public Pervert paying tribute to Interpol, at The Ritz.",
+        "Hear Juicebox cover The Strokes and Public Pervert cover Interpol at The Ritz.",
+      ],
+      [
         "Dance to a 2000s throwback party at The Ritz, an 18-and-over night with valid ID required at the door.",
         "Dance to music from the 2000s at The Ritz. Guests must be 18 or older and show valid ID at the door.",
       ],
@@ -8215,6 +8300,7 @@ const EDITS = {
   },
   "San Jose Theaters": {
     title: [
+      [/^Vir Das: I say we Run!$/g, "Vir Das: I Say We Run!"],
       [/^Jess Lee Radiant (\d{4}) North America Tour-\s+San Jose$/g, "Jess Lee Radiant $1 North America Tour — San Jose"],
       COME_FROM_AWAY_NAME_EDIT,
       // The act's own spelling: https://valerieamyband.com/home

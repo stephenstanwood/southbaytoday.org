@@ -436,7 +436,20 @@ const titlesAndProgramsFixture = JSON.parse(readFileSync(new URL("./fixtures/rev
 audits.push(titlesAndProgramsFixture);
 const craftsAndVolunteersFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-11-library-crafts-and-volunteers.json", import.meta.url)));
 audits.push(craftsAndVolunteersFixture);
+const libraryAndVolunteerFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-11-library-and-volunteer-notices.json", import.meta.url)));
+audits.push(libraryAndVolunteerFixture);
 const cardinalAndLightsFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-04-cardinal-and-fantasy-of-lights.json", import.meta.url)));
+
+test("Midpen copy keeps the current age, deadline, gate and any revised approval terms", () => {
+  const row = libraryAndVolunteerFixture.cases.find(entry => entry.field === "attendanceNote" && entry.refreshed.includes("gate BC01"));
+  const update = text => text.replace("Ages 14", "Ages 16").replace("Dec 18, 2026", "Jan 8, 2027").replace("BC01", "BC02");
+  const event = { ...row.events[0], source: row.source, attendanceNote: update(row.refreshed) };
+  assert.deepEqual(polishReviewedEventCopy(event), { ...event, attendanceNote: update(row.reviewed) });
+  for (const other of [
+    { ...event, source: "Another publisher" },
+    { ...event, attendanceNote: event.attendanceNote.replace("parent/adult", "parent or legal guardian") },
+  ]) assert.deepEqual(polishReviewedEventCopy(other), other);
+});
 
 test("the verified hiring notice uses a straight apostrophe on new and retained listings", () => {
   const row = craftsAndVolunteersFixture.cases.find(entry => entry.field === "attendanceNote");
@@ -511,12 +524,13 @@ test("December 12 Ukrainian English Storytime copy omits the disputed end time",
   };
   const reviewed = {
     ...event,
+    title: "Ukrainian and English Storytime",
     description: "At this storytime, children hear stories, songs and rhymes in Ukrainian and English. Stay-and-play time follows.",
   };
   assert.deepEqual(polishReviewedEventCopy(event), reviewed);
   assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
   const differentDate = { ...event, date: "2026-12-19" };
-  assert.deepEqual(polishReviewedEventCopy(differentDate), differentDate);
+  assert.deepEqual(polishReviewedEventCopy(differentDate), { ...differentDate, title: reviewed.title });
 
   const correctedSource = {
     ...reviewed, endTime: "11:30 AM",
@@ -974,9 +988,13 @@ test("Evergreen bilingual storytime keeps its reviewed copy after the refresh re
       };
       const verified = applyVerifiedEventFacts(event);
       assert.equal(verified.description, listing.refreshed.replace("Free. No registration is required.", "Free, no registration is required."));
-      const reviewed = { ...verified, description: listing.reviewed };
+      const reviewed = {
+        ...verified, description: listing.reviewed,
+        title: "Music and Movement in Vietnamese and English, Plus a Craft / Múa Hát Song Ngữ Anh-Việt và Thủ công",
+      };
       assert.deepEqual(polishReviewedEventCopy(verified), reviewed);
       assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
+      assert.deepEqual(applyVerifiedEventFacts({ ...event, title: reviewed.title }), { ...verified, title: reviewed.title });
     }
   }
 });
@@ -2790,6 +2808,7 @@ test("reviewed calendar descriptions survive refresh", () => {
     {
       source: "San Jose Public Library",
       title: "One-on-One Computer Help with our Tech Mentor",
+      reviewedTitle: "One-on-One Computer Help with Our Tech Mentor",
       description: "Stop by the West Valley Branch Library for one-on-one computer help with our experienced, friendly Tech Mentor! Our Tech Mentor volunteer can help you with basic computer issues like: Learning the basics of Microsoft Word and Excel; Setting up an email account; Using social networking services like Facebook; Submitting an online job application: Downloading an e-book from the library's web site; And much more! No appointment necessary. Patrons will be helped on a first-come, first-served basis. Appointment times may be limited depending on patron demand.",
       reviewed: "Stop by the West Valley Branch Library for one-on-one computer help with our experienced, friendly Tech Mentor! Our Tech Mentor volunteer can help you learn the basics of Microsoft Word and Excel, set up an email account, and use social networks like Facebook. You can also get help submitting an online job application or downloading an e-book from the library's website, among other tasks. No appointment necessary. Patrons will be helped on a first-come, first-served basis. Appointment times may be limited depending on patron demand.",
     },
@@ -2812,9 +2831,9 @@ test("reviewed calendar descriptions survive refresh", () => {
       reviewed: "The Quakes lead the best-of-three series 1-0 and can clinch it with a win. The match in Houston kicks off at 11:30 a.m. Pacific time.",
     },
   ];
-  for (const { source, title, description, reviewed } of samples) {
+  for (const { source, title, reviewedTitle = title, description, reviewed } of samples) {
     const event = { source, title, description: polishDescription(description), time: "11:30 AM" };
-    const expected = { ...event, description: reviewed };
+    const expected = { ...event, title: reviewedTitle, description: reviewed };
     assert.deepEqual(polishReviewedEventCopy(event), expected);
     assert.deepEqual(polishReviewedEventCopy(expected), expected);
     const otherPublisher = { ...event, source: "Different publisher" };

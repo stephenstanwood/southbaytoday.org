@@ -1,0 +1,944 @@
+{
+  "baseRevision": "f93b543643ca6a2212b8182f320842419cf120e7",
+  "priorPhraseEdits": [
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "before": "Participants are encouraged to bring their own yoga mats and/or meditation cushions. Chairs are available for those who do not bring them.",
+      "after": "Consider bringing a yoga mat, a meditation cushion, or both. If you bring neither, you can use a chair."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "before": "Do you love to knit and/or crochet? Join us on Friday afternoons for our knit and crochet circle.",
+      "after": "Join the knitting and crochet circle on Friday afternoons."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "before": "The Non-fiction Book Discussion group meets on the second Sunday of each month at 11 am. All meetings are held in Room 201B. Sponsored by The Friends of the Cupertino Library.",
+      "after": "The Nonfiction Book Discussion group meets on the second Sunday of each month at 11 AM in Room 201B. The meetings are sponsored by The Friends of the Cupertino Library."
+    }
+  ],
+  "cases": [
+    {
+      "source": "SAP Center",
+      "field": "description",
+      "events": [
+        {
+          "id": "2c93bc222f21",
+          "title": "Sharks vs Flyers — New Year's Day",
+          "venue": "SAP Center",
+          "url": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
+          "date": "2027-01-01",
+          "time": "1:00 PM",
+          "endTime": null
+        }
+      ],
+      "refreshed": "Sharks Mystery Dumplings Giveaway",
+      "reviewed": "The Sharks will hold a Mystery Dumplings giveaway."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "attendanceNote",
+      "events": [
+        {
+          "id": "sjpl-696ab8512c65973d0018455b",
+          "title": "Storytime with AAC",
+          "venue": "Almaden Library",
+          "url": "https://sjpl.bibliocommons.com/events/696ab8512c65973d0018455b",
+          "date": "2026-12-12",
+          "time": "10:30 AM",
+          "endTime": "11:30 AM"
+        }
+      ],
+      "refreshed": "A parent/caregiver must accompany the child for all the sessions. Due to limited seating, we request that only 1 caregiver per child attend.",
+      "reviewed": "A parent or caregiver must accompany each child at every session. Because seating is limited, the library asks that only 1 caregiver attend per child."
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "paloalto-68faeb383cbc052f00816109",
+          "title": "Mindfulness Meditation",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/68faeb383cbc052f00816109",
+          "date": "2026-12-12",
+          "time": "1:00 PM",
+          "endTime": "2:00 PM"
+        },
+        {
+          "id": "paloalto-6ac95b00a85a2c00337e7590",
+          "title": "Mindfulness Meditation",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6ac95b00a85a2c00337e7590",
+          "date": "2026-12-19",
+          "time": "1:00 PM",
+          "endTime": "2:00 PM"
+        },
+        {
+          "id": "paloalto-6ac95b00a85a2c00337e7591",
+          "title": "Mindfulness Meditation",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6ac95b00a85a2c00337e7591",
+          "date": "2027-01-09",
+          "time": "1:00 PM",
+          "endTime": "2:00 PM"
+        },
+        {
+          "id": "paloalto-6ac95b00a85a2c00337e7592",
+          "title": "Mindfulness Meditation",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6ac95b00a85a2c00337e7592",
+          "date": "2027-01-16",
+          "time": "1:00 PM",
+          "endTime": "2:00 PM"
+        },
+        {
+          "id": "paloalto-6ac95b00a85a2c00337e7593",
+          "title": "Mindfulness Meditation",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6ac95b00a85a2c00337e7593",
+          "date": "2027-01-23",
+          "time": "1:00 PM",
+          "endTime": "2:00 PM"
+        },
+        {
+          "id": "paloalto-6ac95b00a85a2c00337e7594",
+          "title": "Mindfulness Meditation",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6ac95b00a85a2c00337e7594",
+          "date": "2027-01-30",
+          "time": "1:00 PM",
+          "endTime": "2:00 PM"
+        },
+        {
+          "id": "paloalto-6ac95b00a85a2c00337e7596",
+          "title": "Mindfulness Meditation",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6ac95b00a85a2c00337e7596",
+          "date": "2027-02-13",
+          "time": "1:00 PM",
+          "endTime": "2:00 PM"
+        },
+        {
+          "id": "paloalto-6ac95b00a85a2c00337e7597",
+          "title": "Mindfulness Meditation",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6ac95b00a85a2c00337e7597",
+          "date": "2027-02-20",
+          "time": "1:00 PM",
+          "endTime": "2:00 PM"
+        },
+        {
+          "id": "paloalto-6ac95b00a85a2c00337e7598",
+          "title": "Mindfulness Meditation",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6ac95b00a85a2c00337e7598",
+          "date": "2027-02-27",
+          "time": "1:00 PM",
+          "endTime": "2:00 PM"
+        },
+        {
+          "id": "paloalto-6ac95b00a85a2c00337e759b",
+          "title": "Mindfulness Meditation",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6ac95b00a85a2c00337e759b",
+          "date": "2027-03-20",
+          "time": "1:00 PM",
+          "endTime": "2:00 PM"
+        },
+        {
+          "id": "paloalto-6ac95b00a85a2c00337e759c",
+          "title": "Mindfulness Meditation",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6ac95b00a85a2c00337e759c",
+          "date": "2027-03-27",
+          "time": "1:00 PM",
+          "endTime": "2:00 PM"
+        },
+        {
+          "id": "paloalto-6ac95b00a85a2c00337e759d",
+          "title": "Mindfulness Meditation",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6ac95b00a85a2c00337e759d",
+          "date": "2027-04-03",
+          "time": "1:00 PM",
+          "endTime": "2:00 PM"
+        },
+        {
+          "id": "paloalto-6ac95b00a85a2c00337e759e",
+          "title": "Mindfulness Meditation",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6ac95b00a85a2c00337e759e",
+          "date": "2027-04-10",
+          "time": "1:00 PM",
+          "endTime": "2:00 PM"
+        }
+      ],
+      "refreshed": "Come and improve your mental and physical health in mindfulness meditation sessions led by Phuong Pham. Each session includes 30 minutes of sitting meditation and 15 minutes of releasing meditation, followed by 15 minutes of group sharing and Q&A. People of all experience levels can attend without registering. Participants are encouraged to bring their own yoga mats and/or meditation cushions. Chairs are available for those who do not bring them. Phuong is a Buddhist nun experienced in leading mindfulness meditation. See the library's event page to learn more about Phuong and find her videos on the library's YouTube channel.",
+      "reviewed": "Come and improve your mental and physical health in mindfulness meditation sessions led by Phuong Pham. Each session includes 30 minutes of sitting meditation and 15 minutes of releasing meditation, followed by 15 minutes of group sharing and Q&A. People of all experience levels can attend without registering. Consider bringing a yoga mat, a meditation cushion, or both. If you bring neither, you can use a chair. Phuong is a Buddhist nun experienced in leading mindfulness meditation. See the library's event page to learn more about Phuong and find her videos on the library's YouTube channel."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "title",
+      "events": [
+        {
+          "id": "sjpl-6a5280cf64ed854800a516ff",
+          "title": "One-on-One Computer Help with our Tech Mentor",
+          "venue": "West Valley Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a5280cf64ed854800a516ff",
+          "date": "2026-12-13",
+          "time": "3:00 PM",
+          "endTime": "4:00 PM"
+        }
+      ],
+      "refreshed": "One-on-One Computer Help with our Tech Mentor",
+      "reviewed": "One-on-One Computer Help with Our Tech Mentor"
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "title",
+      "events": [
+        {
+          "id": "sccl-6aed52ce5ea4c386b3ecc7dc",
+          "title": "Non-Fiction Book Discussion – Finders Keepers: A Tale of Archaeological Plunder and Obsession",
+          "venue": "Cupertino Library",
+          "url": "https://sccl.bibliocommons.com/events/6aed52ce5ea4c386b3ecc7dc",
+          "date": "2026-12-13",
+          "time": "11:00 AM",
+          "endTime": "12:15 PM"
+        }
+      ],
+      "refreshed": "Non-Fiction Book Discussion – Finders Keepers: A Tale of Archaeological Plunder and Obsession",
+      "reviewed": "Nonfiction Book Discussion – Finders Keepers: A Tale of Archaeological Plunder and Obsession"
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sccl-6aed52ce5ea4c386b3ecc7dc",
+          "title": "Non-Fiction Book Discussion – Finders Keepers: A Tale of Archaeological Plunder and Obsession",
+          "venue": "Cupertino Library",
+          "url": "https://sccl.bibliocommons.com/events/6aed52ce5ea4c386b3ecc7dc",
+          "date": "2026-12-13",
+          "time": "11:00 AM",
+          "endTime": "12:15 PM"
+        }
+      ],
+      "refreshed": "In December, the Cupertino Library's nonfiction book group will discuss Craig Childs' 2010 book Finders Keepers: A Tale of Archaeological Plunder and Obsession. Journalist Craig Childs documents his efforts to find and preserve precious and ancient artifacts from the American Southwest that could help answer questions about the people who made and used them. From archaeological digs in the deserts of Arizona and New Mexico to high-end art galleries and museums in New York and Boston, Childs had to protect the artifacts and himself from ruthless art smugglers, risking his life and freedom multiple times. Childs' book also asks who owns the past and its archaeological finds. An archaeologist may be praised for excavating an ancient site and sharing their finds with a famous museum. Someone who takes a precious relic from a museum because they believe it is sacred and belongs where it was found is called a thief. Which one is in the wrong? The Non-fiction Book Discussion group meets on the second Sunday of each month at 11 am. All meetings are held in Room 201B. Sponsored by The Friends of the Cupertino Library. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "In December, the Cupertino Library's nonfiction book group will discuss Craig Childs' 2010 book Finders Keepers: A Tale of Archaeological Plunder and Obsession. Journalist Craig Childs documents his efforts to find and preserve precious and ancient artifacts from the American Southwest that could help answer questions about the people who made and used them. From archaeological digs in the deserts of Arizona and New Mexico to high-end art galleries and museums in New York and Boston, Childs had to protect the artifacts and himself from ruthless art smugglers, risking his life and freedom multiple times. Childs' book also asks who owns the past and its archaeological finds. An archaeologist may be praised for excavating an ancient site and sharing their finds with a famous museum. Someone who takes a precious relic from a museum because they believe it is sacred and belongs where it was found is called a thief. Which one is in the wrong? The Nonfiction Book Discussion group meets on the second Sunday of each month at 11 AM in Room 201B. The meetings are sponsored by The Friends of the Cupertino Library. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "title",
+      "events": [
+        {
+          "id": "sjpl-6a5e909bf4e5db3d00c30f11",
+          "title": "Music and Movement in Vietnamese and English and Craft / Múa Hát Song Ngữ Anh-Việt và Thủ công",
+          "venue": "Evergreen Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a5e909bf4e5db3d00c30f11",
+          "date": "2026-12-14",
+          "time": "4:30 PM",
+          "endTime": "5:30 PM"
+        },
+        {
+          "id": "sjpl-6a6270e288e9bf280032dae5",
+          "title": "Music and Movement in Vietnamese and English and Craft / Múa Hát Song Ngữ Anh-Việt và Thủ công",
+          "venue": "Evergreen Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a6270e288e9bf280032dae5",
+          "date": "2026-12-15",
+          "time": "4:30 PM",
+          "endTime": "5:30 PM"
+        }
+      ],
+      "refreshed": "Music and Movement in Vietnamese and English and Craft / Múa Hát Song Ngữ Anh-Việt và Thủ công",
+      "reviewed": "Music and Movement in Vietnamese and English, Plus a Craft / Múa Hát Song Ngữ Anh-Việt và Thủ công"
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "attendanceNote",
+      "events": [
+        {
+          "id": "sjpl-6ac02397de300e004517d0ef",
+          "title": "Math Buddies",
+          "venue": "West Valley Library",
+          "url": "https://sjpl.bibliocommons.com/events/6ac02397de300e004517d0ef",
+          "date": "2026-12-15",
+          "time": "4:00 PM",
+          "endTime": "5:00 PM"
+        }
+      ],
+      "refreshed": "Free. Pre-registration not required. However, tutoring sessions are available on a first-come, first-served basis, and the availability of sessions may be limited depending on the number of volunteers and/or participating children.",
+      "reviewed": "Free. No advance registration is required. Tutoring is first come, first served. The number of sessions may depend on how many volunteers and children attend."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sccl-69320e7e8d33cc4900c514bd",
+          "title": "Knit & Crochet Circle",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/69320e7e8d33cc4900c514bd",
+          "date": "2026-12-18",
+          "time": "2:00 PM",
+          "endTime": "4:00 PM"
+        },
+        {
+          "id": "sccl-69320e7e8d33cc4900c514be",
+          "title": "Knit & Crochet Circle",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/69320e7e8d33cc4900c514be",
+          "date": "2027-01-08",
+          "time": "2:00 PM",
+          "endTime": "4:00 PM"
+        }
+      ],
+      "refreshed": "Do you love to knit and/or crochet? Join us on Friday afternoons for our knit and crochet circle. Meet other yarn lovers while working on your latest project, get help when you're stuck, and share ideas. The circle is an informal group with limited instruction. Bring your own materials. No registration is required. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "Join the knitting and crochet circle on Friday afternoons. Meet other yarn lovers while working on your latest project, get help when you're stuck, and share ideas. The circle is an informal group with limited instruction. Bring your own materials. No registration is required. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "title",
+      "events": [
+        {
+          "id": "sccl-6b19d87a12cb5700450d8f39",
+          "title": "Non-fiction Book Discussion: Why We Sleep: Unlocking the Power of Sleep and Dreams",
+          "venue": "Cupertino Library",
+          "url": "https://sccl.bibliocommons.com/events/6b19d87a12cb5700450d8f39",
+          "date": "2027-01-10",
+          "time": "11:00 AM",
+          "endTime": "12:30 PM"
+        }
+      ],
+      "refreshed": "Non-fiction Book Discussion: Why We Sleep: Unlocking the Power of Sleep and Dreams",
+      "reviewed": "Nonfiction Book Discussion: Why We Sleep: Unlocking the Power of Sleep and Dreams"
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "paloalto-6ac95b00a85a2c00337e7599",
+          "title": "Mindfulness Meditation",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6ac95b00a85a2c00337e7599",
+          "date": "2027-03-06",
+          "time": "1:00 PM",
+          "endTime": "2:00 PM"
+        }
+      ],
+      "refreshed": "The March 6 session meets in the Ventura Technology Room (Reboot Room) on the 2nd floor of Mitchell Park Library. Come and improve your mental and physical health in mindfulness meditation sessions led by Phuong Pham. Each session includes 30 minutes of sitting meditation and 15 minutes of releasing meditation, followed by 15 minutes of group sharing and Q&A. People of all experience levels can attend without registering. Participants are encouraged to bring their own yoga mats and/or meditation cushions. Chairs are available for those who do not bring them. Phuong is a Buddhist nun experienced in leading mindfulness meditation. See the library's event page to learn more about Phuong and find her videos on the library's YouTube channel.",
+      "reviewed": "The March 6 session meets in the Ventura Technology Room (Reboot Room) on the 2nd floor of Mitchell Park Library. Come and improve your mental and physical health in mindfulness meditation sessions led by Phuong Pham. Each session includes 30 minutes of sitting meditation and 15 minutes of releasing meditation, followed by 15 minutes of group sharing and Q&A. People of all experience levels can attend without registering. Consider bringing a yoga mat, a meditation cushion, or both. If you bring neither, you can use a chair. Phuong is a Buddhist nun experienced in leading mindfulness meditation. See the library's event page to learn more about Phuong and find her videos on the library's YouTube channel."
+    },
+    {
+      "source": "City of Cupertino",
+      "field": "title",
+      "events": [
+        {
+          "id": "e073d5d916d4",
+          "title": "Big Bunny 5K and Kids Fun Run",
+          "venue": "Cupertino Civic Center",
+          "url": "https://www.cupertino.gov/Parks-Recreation/Events/Big-Bunny-5K/Big-Bunny-5K-Event",
+          "date": "2027-03-06",
+          "time": "8:30 AM",
+          "endTime": "11:00 AM"
+        }
+      ],
+      "refreshed": "Big Bunny 5K and Kids Fun Run",
+      "reviewed": "Big Bunny 5K and Kids' Fun Run"
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "paloalto-6ac95b00a85a2c00337e759a",
+          "title": "Mindfulness Meditation",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6ac95b00a85a2c00337e759a",
+          "date": "2027-03-13",
+          "time": "1:00 PM",
+          "endTime": "2:00 PM"
+        }
+      ],
+      "refreshed": "The March 13 session meets in the Ventura Technology Room (Reboot Room) on the 2nd floor of Mitchell Park Library. Come and improve your mental and physical health in mindfulness meditation sessions led by Phuong Pham. Each session includes 30 minutes of sitting meditation and 15 minutes of releasing meditation, followed by 15 minutes of group sharing and Q&A. People of all experience levels can attend without registering. Participants are encouraged to bring their own yoga mats and/or meditation cushions. Chairs are available for those who do not bring them. Phuong is a Buddhist nun experienced in leading mindfulness meditation. See the library's event page to learn more about Phuong and find her videos on the library's YouTube channel.",
+      "reviewed": "The March 13 session meets in the Ventura Technology Room (Reboot Room) on the 2nd floor of Mitchell Park Library. Come and improve your mental and physical health in mindfulness meditation sessions led by Phuong Pham. Each session includes 30 minutes of sitting meditation and 15 minutes of releasing meditation, followed by 15 minutes of group sharing and Q&A. People of all experience levels can attend without registering. Consider bringing a yoga mat, a meditation cushion, or both. If you bring neither, you can use a chair. Phuong is a Buddhist nun experienced in leading mindfulness meditation. See the library's event page to learn more about Phuong and find her videos on the library's YouTube channel."
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "title",
+      "events": [
+        {
+          "id": "paloalto-6ad7a697295d793e2d1803ec",
+          "title": "Performance: Nathan's Fearless Five returns!",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6ad7a697295d793e2d1803ec",
+          "date": "2026-12-19",
+          "time": "2:00 PM",
+          "endTime": "3:30 PM"
+        }
+      ],
+      "refreshed": "Performance: Nathan's Fearless Five returns!",
+      "reviewed": "Performance: Nathan's Fearless Five Returns!"
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "title",
+      "events": [
+        {
+          "id": "sccl-68aa476f4afabc39de5163aa",
+          "title": "Baby Storytime (12 months & younger)",
+          "venue": "Saratoga Library",
+          "url": "https://sccl.bibliocommons.com/events/68aa476f4afabc39de5163aa",
+          "date": "2026-12-16",
+          "time": "11:00 AM",
+          "endTime": "11:15 AM"
+        },
+        {
+          "id": "sccl-68aa476f4afabc39de5163ab",
+          "title": "Baby Storytime (12 months & younger)",
+          "venue": "Saratoga Library",
+          "url": "https://sccl.bibliocommons.com/events/68aa476f4afabc39de5163ab",
+          "date": "2026-12-23",
+          "time": "11:00 AM",
+          "endTime": "11:15 AM"
+        },
+        {
+          "id": "sccl-68aa476f4afabc39de5163ac",
+          "title": "Baby Storytime (12 months & younger)",
+          "venue": "Saratoga Library",
+          "url": "https://sccl.bibliocommons.com/events/68aa476f4afabc39de5163ac",
+          "date": "2026-12-30",
+          "time": "11:00 AM",
+          "endTime": "11:15 AM"
+        }
+      ],
+      "refreshed": "Baby Storytime (12 months & younger)",
+      "reviewed": "Baby Storytime (12 Months & Younger)"
+    },
+    {
+      "source": "City of Cupertino",
+      "field": "description",
+      "events": [
+        {
+          "id": "88283c62128e",
+          "title": "Live Well Age Well Health Expo",
+          "venue": "Cupertino Senior Center",
+          "url": "https://www.cupertino.gov/Parks-Recreation/Events/Live-Well-Age-Well-Health-Expo/Live-Well-Age-Well-Health-Expo-Event",
+          "date": "2027-05-14",
+          "time": "10:30 AM",
+          "endTime": "1:30 PM"
+        }
+      ],
+      "refreshed": "Embrace a vibrant life at 50 and beyond! Join the Cupertino Senior Center for the Live Well Age Well Health Expo designed for individuals ages 50 and better. Explore booths, resources, and educational sessions tailored to support a healthy lifestyle as you age. Then get moving with exciting activity demonstrations, perfect for discovering new exercises that will help you stay active!",
+      "reviewed": "Embrace a vibrant life at 50 and beyond! The Cupertino Senior Center invites people ages 50 and up to the Live Well Age Well Health Expo. Explore booths, resources, and educational sessions tailored to support a healthy lifestyle as you age. Then get moving with exciting activity demonstrations, perfect for discovering new exercises that will help you stay active!"
+    },
+    {
+      "source": "City of Cupertino",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "88283c62128e",
+          "title": "Live Well Age Well Health Expo",
+          "venue": "Cupertino Senior Center",
+          "url": "https://www.cupertino.gov/Parks-Recreation/Events/Live-Well-Age-Well-Health-Expo/Live-Well-Age-Well-Health-Expo-Event",
+          "date": "2027-05-14",
+          "time": "10:30 AM",
+          "endTime": "1:30 PM"
+        }
+      ],
+      "refreshed": "Browse health booths and resources, and sit in on educational sessions at the Cupertino Senior Center's expo for people ages 50 and better.",
+      "reviewed": "Explore health resources and attend educational sessions at the Cupertino Senior Center's expo for people ages 50 and up."
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "title",
+      "events": [
+        {
+          "id": "paloalto-6a7d12d9be1482002986fdd2",
+          "title": "Family Craft: Pom Pom Photo Frames",
+          "venue": "Children's Library",
+          "url": "https://paloalto.bibliocommons.com/events/6a7d12d9be1482002986fdd2",
+          "date": "2026-12-22",
+          "time": "11:00 AM",
+          "endTime": "12:00 PM"
+        }
+      ],
+      "refreshed": "Family Craft: Pom Pom Photo Frames",
+      "reviewed": "Family Craft: Pom-Pom Photo Frames"
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6abc1962035faf0033d92bd8",
+          "title": "Adaptive Activities - Let's Play Bingo",
+          "venue": "Educational Park Library",
+          "url": "https://sjpl.bibliocommons.com/events/6abc1962035faf0033d92bd8",
+          "date": "2026-12-15",
+          "time": "10:30 AM",
+          "endTime": "11:30 AM"
+        }
+      ],
+      "refreshed": "Join us for socializing, finding new friends, networking, crafting, and much more! Adaptive Activities are geared towards teens and adults with developmental and intellectual disabilities. Caregivers are welcome to join. This month we'll be playing bingo. Free.",
+      "reviewed": "Play bingo for free this month. The Adaptive Activities program brings teens and adults with developmental and intellectual disabilities together for crafting, networking, and a chance to make friends. Caregivers are welcome."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sjpl-6abc1962035faf0033d92bd8",
+          "title": "Adaptive Activities - Let's Play Bingo",
+          "venue": "Educational Park Library",
+          "url": "https://sjpl.bibliocommons.com/events/6abc1962035faf0033d92bd8",
+          "date": "2026-12-15",
+          "time": "10:30 AM",
+          "endTime": "11:30 AM"
+        }
+      ],
+      "refreshed": "Play bingo, make friends, and socialize at a free session for teens and adults with developmental and intellectual disabilities; caregivers can join.",
+      "reviewed": "Teens and adults with developmental and intellectual disabilities can make friends and play bingo for free. Caregivers are welcome."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "title",
+      "events": [
+        {
+          "id": "inbound-fb88d9eca559abe9",
+          "title": "Digital Literacy Course with Tech Exchange (4-part series)",
+          "venue": "Central Park Library",
+          "url": "https://www.techexchange.org/interestform",
+          "date": "2026-12-14",
+          "time": "4:00 PM",
+          "endTime": "6:00 PM"
+        }
+      ],
+      "refreshed": "Digital Literacy Course with Tech Exchange (4-part series)",
+      "reviewed": "Digital Literacy Course with Tech Exchange (4-Part Series)"
+    },
+    {
+      "source": "City Newsletter",
+      "field": "title",
+      "events": [
+        {
+          "id": "inbound-60b94f961af412fd",
+          "title": "Kid's Career Fair: Academic Pathways Initiative",
+          "venue": "Children's Discovery Museum of San Jose",
+          "url": "https://www.cdm.org/event/career-pathways/",
+          "date": "2026-12-13",
+          "time": "2:00 PM",
+          "endTime": "4:00 PM"
+        }
+      ],
+      "refreshed": "Kid's Career Fair: Academic Pathways Initiative",
+      "reviewed": "Kids' Career Fair: Academic Pathways Initiative"
+    },
+    {
+      "source": "Midpen Open Space",
+      "field": "attendanceNote",
+      "events": [
+        {
+          "id": "midpen-7cba16ab4b428350",
+          "title": "Picchetti Ranch Preserve - Trail Maintenance: Bear Meadow Trail",
+          "venue": "Picchetti Ranch Preserve",
+          "url": "https://www.openspace.org/events/volunteer-projects/picchetti-ranch-preserve-trail-maintenance-bear-meadow-trail",
+          "date": "2027-01-07",
+          "time": "9:30 AM",
+          "endTime": "2:00 PM"
+        }
+      ],
+      "refreshed": "Ages 14 and older. All minors under the age of 18 must provide parent/guardian approval (signed Volunteer Agreement and Release of Liability form) prior to the project day and be accompanied by a parent/adult for the duration of the volunteer project. Minor children may not be dropped off at a project. Register by Jan 7, 2027.",
+      "reviewed": "Ages 14 and older. Volunteers under 18 need approval from a parent or guardian. They must submit the signed Volunteer Agreement and Release of Liability form before the project day. A parent or another adult must stay with each minor throughout the project. No drop-offs. Register by Jan 7, 2027."
+    },
+    {
+      "source": "Midpen Open Space",
+      "field": "attendanceNote",
+      "events": [
+        {
+          "id": "midpen-41e843db256763d9",
+          "title": "Bear Creek Redwoods Preserve - Trail Maintenance: Lower Pete Siemens Trail & Cookie Exchange",
+          "venue": "Bear Creek Redwoods Preserve",
+          "url": "https://www.openspace.org/events/volunteer-projects/bear-creek-redwoods-preserve-trail-maintenance-lower-pete-siemens-trail",
+          "date": "2026-12-19",
+          "time": "9:30 AM",
+          "endTime": "2:00 PM"
+        }
+      ],
+      "refreshed": "Ages 14 and older. All minors under the age of 18 must provide parent/guardian approval (signed Volunteer Agreement and Release of Liability form) prior to the project day and be accompanied by a parent/adult for the duration of the volunteer project. Minor children may not be dropped off at a project. Register by Dec 18, 2026. Meet at gate BC01, not the main lot.",
+      "reviewed": "Ages 14 and older. Volunteers under 18 need approval from a parent or guardian. They must submit the signed Volunteer Agreement and Release of Liability form before the project day. A parent or another adult must stay with each minor throughout the project. No drop-offs. Register by Dec 18, 2026. Meet at gate BC01, not the main lot."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "attendanceNote",
+      "events": [
+        {
+          "id": "inbound-cbe7bf12fd0834c1",
+          "title": "Painting the Year of the Ram: Ink Painting on Canvas (Teens / Adults)",
+          "venue": "Linn Studio behind the Triton Museum of Art",
+          "url": "https://www.eventbrite.com/e/painting-the-year-of-the-ram-ink-painting-on-canvas-teensadults-tickets-2004454467270?aff=erellivmlt",
+          "date": "2027-01-30",
+          "time": "1:00 PM",
+          "endTime": "3:00 PM"
+        }
+      ],
+      "refreshed": "Ages 13+; select the afternoon teen/adult workshop when registering.",
+      "reviewed": "Ages 13+. When registering, choose the afternoon workshop for teens and adults."
+    },
+    {
+      "source": "Midpen Open Space",
+      "field": "attendanceNote",
+      "events": [
+        {
+          "id": "midpen-0eaebbb08c553a71",
+          "title": "Sierra Azul Preserve - Trail Maintenance: Mt. Umunhum Trail (Pt. 7)",
+          "venue": "Sierra Azul Preserve",
+          "url": "https://www.openspace.org/events/volunteer-projects/sierra-azul-preserve-trail-maintenance-mt-umunhum-trail-pt-7",
+          "date": "2026-12-17",
+          "time": "9:30 AM",
+          "endTime": "2:00 PM"
+        }
+      ],
+      "refreshed": "Ages 14 and older. All minors under the age of 18 must provide parent/guardian approval (signed Volunteer Agreement and Release of Liability form) prior to the project day and be accompanied by a parent/adult for the duration of the volunteer project. Minor children may not be dropped off at a project. Register by Dec 16, 2026.",
+      "reviewed": "Ages 14 and older. Volunteers under 18 need approval from a parent or guardian. They must submit the signed Volunteer Agreement and Release of Liability form before the project day. A parent or another adult must stay with each minor throughout the project. No drop-offs. Register by Dec 16, 2026."
+    },
+    {
+      "source": "City of Cupertino",
+      "field": "description",
+      "events": [
+        {
+          "id": "08dbedd45d59",
+          "title": "Cupertino Cherry Blossom Festival",
+          "venue": "Memorial Park",
+          "url": "https://www.cupertino.gov/Parks-Recreation/Events/Festivals/Cupertino-Cherry-Blossom-Festival",
+          "date": "2027-04-24",
+          "time": "10:00 AM",
+          "endTime": "5:30 PM"
+        },
+        {
+          "id": "6b3df9b266c4",
+          "title": "Cupertino Cherry Blossom Festival",
+          "venue": "Memorial Park",
+          "url": "https://www.cupertino.gov/Parks-Recreation/Events/Festivals/Cupertino-Cherry-Blossom-Festival",
+          "date": "2027-04-25",
+          "time": "10:00 AM",
+          "endTime": "5:30 PM"
+        }
+      ],
+      "refreshed": "The Cupertino Cherry Blossom Festival is a City-sponsored event managed by an external organization. For details, visit the event organizer's webpage.",
+      "reviewed": "The city sponsors the Cupertino Cherry Blossom Festival, and an outside organization runs it. Visit the organizer's website for details."
+    },
+    {
+      "source": "City of Cupertino",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "08dbedd45d59",
+          "title": "Cupertino Cherry Blossom Festival",
+          "venue": "Memorial Park",
+          "url": "https://www.cupertino.gov/Parks-Recreation/Events/Festivals/Cupertino-Cherry-Blossom-Festival",
+          "date": "2027-04-24",
+          "time": "10:00 AM",
+          "endTime": "5:30 PM"
+        },
+        {
+          "id": "6b3df9b266c4",
+          "title": "Cupertino Cherry Blossom Festival",
+          "venue": "Memorial Park",
+          "url": "https://www.cupertino.gov/Parks-Recreation/Events/Festivals/Cupertino-Cherry-Blossom-Festival",
+          "date": "2027-04-25",
+          "time": "10:00 AM",
+          "endTime": "5:30 PM"
+        }
+      ],
+      "refreshed": "Walk through Memorial Park for the City-sponsored Cupertino Cherry Blossom Festival, run by an outside organization; the organizer's webpage lists what's on.",
+      "reviewed": "Visit Memorial Park for the city-sponsored Cupertino Cherry Blossom Festival. Check the organizer's website for the program."
+    },
+    {
+      "source": "City of Cupertino",
+      "field": "description",
+      "events": [
+        {
+          "id": "477e2322b857",
+          "title": "Cupertino Holi Festival",
+          "venue": "Memorial Park",
+          "url": "https://www.cupertino.gov/Parks-Recreation/Events/Festivals/Cupertino-Holi-Festival",
+          "date": "2027-03-21",
+          "time": "10:00 AM",
+          "endTime": "4:00 PM"
+        }
+      ],
+      "refreshed": "The Cupertino Holi Festival is a City-sponsored event managed by an external organization. For festival details, visit the event organizer's webpage.",
+      "reviewed": "The city sponsors the Cupertino Holi Festival, and an outside organization runs it. Visit the organizer's website for details."
+    },
+    {
+      "source": "City of Cupertino",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "477e2322b857",
+          "title": "Cupertino Holi Festival",
+          "venue": "Memorial Park",
+          "url": "https://www.cupertino.gov/Parks-Recreation/Events/Festivals/Cupertino-Holi-Festival",
+          "date": "2027-03-21",
+          "time": "10:00 AM",
+          "endTime": "4:00 PM"
+        }
+      ],
+      "refreshed": "Head to Memorial Park for the City-sponsored Cupertino Holi Festival, managed by an outside organization, and check its webpage for the lineup.",
+      "reviewed": "Celebrate Holi at Memorial Park. Check the organizer's website for the lineup at this city-sponsored festival."
+    },
+    {
+      "source": "Midpen Open Space",
+      "field": "attendanceNote",
+      "events": [
+        {
+          "id": "midpen-42bc545b3e566488",
+          "title": "Habitat Restoration: French Broom Removal",
+          "venue": "Sierra Azul Preserve",
+          "url": "https://www.openspace.org/events/volunteer-projects/habitat-restoration-french-broom-removal-164",
+          "date": "2026-12-12",
+          "time": "9:30 AM",
+          "endTime": "1:30 PM"
+        }
+      ],
+      "refreshed": "Ages 14 and older. All minors under the age of 18 must provide parent/guardian approval (signed Volunteer Agreement and Release of Liability form) prior to the project day and be accompanied by a parent/adult for the duration of the volunteer project. Minor children may not be dropped off at a project. Register by Dec 12, 2026.",
+      "reviewed": "Ages 14 and older. Volunteers under 18 need approval from a parent or guardian. They must submit the signed Volunteer Agreement and Release of Liability form before the project day. A parent or another adult must stay with each minor throughout the project. No drop-offs. Register by Dec 12, 2026."
+    },
+    {
+      "source": "Midpen Open Space",
+      "field": "title",
+      "events": [
+        {
+          "id": "midpen-3b0cfb6996a1c07a",
+          "title": "Habitat Restoration: French broom",
+          "venue": "Sierra Azul Preserve",
+          "url": "https://www.openspace.org/events/volunteer-projects/habitat-restoration-french-broom-27",
+          "date": "2027-01-16",
+          "time": "9:30 AM",
+          "endTime": "1:30 PM"
+        }
+      ],
+      "refreshed": "Habitat Restoration: French broom",
+      "reviewed": "Habitat Restoration: French Broom"
+    },
+    {
+      "source": "Midpen Open Space",
+      "field": "attendanceNote",
+      "events": [
+        {
+          "id": "midpen-3b0cfb6996a1c07a",
+          "title": "Habitat Restoration: French broom",
+          "venue": "Sierra Azul Preserve",
+          "url": "https://www.openspace.org/events/volunteer-projects/habitat-restoration-french-broom-27",
+          "date": "2027-01-16",
+          "time": "9:30 AM",
+          "endTime": "1:30 PM"
+        },
+        {
+          "id": "midpen-31c9ddaaf34edc00",
+          "title": "Fremont Older Preserve - Trail Maintenance: Seven Springs Loop Trail (Winter '27)",
+          "venue": "Fremont Older Preserve",
+          "url": "https://www.openspace.org/events/volunteer-projects/fremont-older-preserve-trail-maintenance-seven-springs-loop-trail-winter",
+          "date": "2027-01-16",
+          "time": "9:30 AM",
+          "endTime": "2:00 PM"
+        }
+      ],
+      "refreshed": "Ages 14 and older. All minors under the age of 18 must provide parent/guardian approval (signed Volunteer Agreement and Release of Liability form) prior to the project day and be accompanied by a parent/adult for the duration of the volunteer project. Minor children may not be dropped off at a project. Register by Jan 16, 2027.",
+      "reviewed": "Ages 14 and older. Volunteers under 18 need approval from a parent or guardian. They must submit the signed Volunteer Agreement and Release of Liability form before the project day. A parent or another adult must stay with each minor throughout the project. No drop-offs. Register by Jan 16, 2027."
+    },
+    {
+      "source": "Midpen Open Space",
+      "field": "title",
+      "events": [
+        {
+          "id": "midpen-f3841502fd9cc366",
+          "title": "It's The Little Things",
+          "venue": "Monte Bello Preserve",
+          "url": "https://www.openspace.org/events/guided-activities/its-little-things-0",
+          "date": "2027-02-07",
+          "time": "10:00 AM",
+          "endTime": "1:30 PM"
+        }
+      ],
+      "refreshed": "It's The Little Things",
+      "reviewed": "It's the Little Things"
+    },
+    {
+      "source": "City Newsletter",
+      "field": "title",
+      "events": [
+        {
+          "id": "inbound-232642a627d12c61",
+          "title": "Bookpage Ornament Workshop",
+          "venue": "The Huddle at Google Visitor Experience",
+          "url": "https://rsvp.withgoogle.com/events/diy-book-page-ornament-with-pacific-art-league-2026",
+          "date": "2026-12-12",
+          "time": "12:00 PM",
+          "endTime": "2:00 PM"
+        }
+      ],
+      "refreshed": "Bookpage Ornament Workshop",
+      "reviewed": "Book Page Ornament Workshop"
+    },
+    {
+      "source": "Midpen Open Space",
+      "field": "attendanceNote",
+      "events": [
+        {
+          "id": "midpen-c6a93a056e3f8364",
+          "title": "Rancho San Antonio Preserve - Trail Maintenance: Wildcat Loop Trail (West Leg)",
+          "venue": "Rancho San Antonio Preserve",
+          "url": "https://www.openspace.org/events/volunteer-projects/rancho-san-antonio-preserve-trail-maintenance-wildcat-loop-trail-west-leg",
+          "date": "2027-01-21",
+          "time": "9:30 AM",
+          "endTime": "2:00 PM"
+        }
+      ],
+      "refreshed": "Ages 14 and older. All minors under the age of 18 must provide parent/guardian approval (signed Volunteer Agreement and Release of Liability form) prior to the project day and be accompanied by a parent/adult for the duration of the volunteer project. Minor children may not be dropped off at a project. Register by Jan 21, 2027.",
+      "reviewed": "Ages 14 and older. Volunteers under 18 need approval from a parent or guardian. They must submit the signed Volunteer Agreement and Release of Liability form before the project day. A parent or another adult must stay with each minor throughout the project. No drop-offs. Register by Jan 21, 2027."
+    },
+    {
+      "source": "Midpen Open Space",
+      "field": "attendanceNote",
+      "events": [
+        {
+          "id": "midpen-daa05bec120a5a3c",
+          "title": "Monte Bello Preserve - Trail Maintenance: Bella Vista Trail",
+          "venue": "Monte Bello Preserve",
+          "url": "https://www.openspace.org/events/volunteer-projects/monte-bello-preserve-trail-maintenance-bella-vista-trail",
+          "date": "2027-01-02",
+          "time": "9:30 AM",
+          "endTime": "2:00 PM"
+        }
+      ],
+      "refreshed": "Ages 14 and older. All minors under the age of 18 must provide parent/guardian approval (signed Volunteer Agreement and Release of Liability form) prior to the project day and be accompanied by a parent/adult for the duration of the volunteer project. Minor children may not be dropped off at a project. Register by Jan 2, 2027.",
+      "reviewed": "Ages 14 and older. Volunteers under 18 need approval from a parent or guardian. They must submit the signed Volunteer Agreement and Release of Liability form before the project day. A parent or another adult must stay with each minor throughout the project. No drop-offs. Register by Jan 2, 2027."
+    },
+    {
+      "source": "Midpen Open Space",
+      "field": "description",
+      "events": [
+        {
+          "id": "midpen-0fac5c525aab2730",
+          "title": "Habitat Restoration: French Broom Removal",
+          "venue": "Monte Bello Preserve",
+          "url": "https://www.openspace.org/events/volunteer-projects/habitat-restoration-french-broom-removal-165",
+          "date": "2026-12-17",
+          "time": "9:30 AM",
+          "endTime": "1:30 PM"
+        }
+      ],
+      "refreshed": "Join Midpen staff for a fun workday of removing invasive French broom from Monte Bello Open Space Preserve.",
+      "reviewed": "Help Midpen staff remove invasive French broom from Monte Bello Open Space Preserve."
+    },
+    {
+      "source": "Midpen Open Space",
+      "field": "attendanceNote",
+      "events": [
+        {
+          "id": "midpen-0fac5c525aab2730",
+          "title": "Habitat Restoration: French Broom Removal",
+          "venue": "Monte Bello Preserve",
+          "url": "https://www.openspace.org/events/volunteer-projects/habitat-restoration-french-broom-removal-165",
+          "date": "2026-12-17",
+          "time": "9:30 AM",
+          "endTime": "1:30 PM"
+        }
+      ],
+      "refreshed": "Ages 14 and older. All minors under the age of 18 must provide parent/guardian approval (signed Volunteer Agreement and Release of Liability form) prior to the project day and be accompanied by a parent/adult for the duration of the volunteer project. Minor children may not be dropped off at a project. Register by Dec 17, 2026.",
+      "reviewed": "Ages 14 and older. Volunteers under 18 need approval from a parent or guardian. They must submit the signed Volunteer Agreement and Release of Liability form before the project day. A parent or another adult must stay with each minor throughout the project. No drop-offs. Register by Dec 17, 2026."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "title",
+      "events": [
+        {
+          "id": "inbound-45e8bcf1085d73db",
+          "title": "Ukrainian English Storytime",
+          "venue": "Mission Branch Library",
+          "url": "https://www.santaclaraca.gov/Home/Components/Calendar/Event/114648/",
+          "date": "2026-12-12",
+          "time": "10:30 AM",
+          "endTime": null
+        }
+      ],
+      "refreshed": "Ukrainian English Storytime",
+      "reviewed": "Ukrainian and English Storytime"
+    },
+    {
+      "source": "San Jose Theaters",
+      "field": "title",
+      "events": [
+        {
+          "id": "sanjosetheaters-80012abdd34364a3",
+          "title": "Vir Das: I say we Run!",
+          "venue": "Center for the Performing Arts",
+          "url": "https://www.sanjose.org/theaters/events/vir-das-i-say-we-run",
+          "date": "2027-03-06",
+          "time": "7:00 PM",
+          "endTime": null
+        }
+      ],
+      "refreshed": "Vir Das: I say we Run!",
+      "reviewed": "Vir Das: I Say We Run!"
+    },
+    {
+      "source": "City Newsletter",
+      "field": "title",
+      "events": [
+        {
+          "id": "inbound-2dc67e24ee371e12",
+          "title": "Don Ross & Julie Malía: Same Sky album concert",
+          "venue": "The Studio",
+          "url": "https://live.stanford.edu/events/26-27season/studio/don-ross-and-julie-malia/",
+          "date": "2027-01-16",
+          "time": "7:00 PM",
+          "endTime": null
+        }
+      ],
+      "refreshed": "Don Ross & Julie Malía: Same Sky album concert",
+      "reviewed": "Don Ross & Julie Malía: Same Sky Album Concert"
+    },
+    {
+      "source": "City Newsletter",
+      "field": "title",
+      "events": [
+        {
+          "id": "inbound-20ab15b59bf74057",
+          "title": "Saint Michael Trio: What's The Big Deal About Beethoven?",
+          "venue": "Historic Villa at Montalvo Arts Center",
+          "url": "https://my.montalvoarts.org/3291/3292?promo=",
+          "date": "2027-03-21",
+          "time": "3:00 PM",
+          "endTime": null
+        }
+      ],
+      "refreshed": "Saint Michael Trio: What's The Big Deal About Beethoven?",
+      "reviewed": "Saint Michael Trio: What's the Big Deal About Beethoven?"
+    },
+    {
+      "source": "Ticketmaster",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "tm-rZ7HnEZ1Afok_7",
+          "title": "Juicebox - The Strokes Tribute Band, Public Pervert - Interpol Tribute Band",
+          "venue": "The Ritz",
+          "url": "https://www.ticketweb.com/event/juicebox-the-strokes-the-ritz-tickets/14446644",
+          "date": "2027-01-23",
+          "time": "7:00 PM",
+          "endTime": null
+        }
+      ],
+      "refreshed": "Hear two tribute bands, Juicebox paying tribute to The Strokes and Public Pervert paying tribute to Interpol, at The Ritz.",
+      "reviewed": "Hear Juicebox cover The Strokes and Public Pervert cover Interpol at The Ritz."
+    }
+  ]
+}

@@ -5695,7 +5695,9 @@ const CORRECTIONS = [
       && /^Painting the Year of the Ram: Ink Painting on Canvas \(Teens\s*\/\s*Adults\)$/.test(event.title || "")
       && event.venue === "Linn Studio behind the Triton Museum of Art",
     facts: { cost: "paid", costNote: "$30 per person; materials included" },
-    appendAttendanceNote: "Ages 13+; select the afternoon teen/adult workshop when registering.",
+    appendAttendanceNote: "Ages 13+. When registering, choose the afternoon workshop for teens and adults.",
+    // Retained listings may already carry the earlier wording alongside a newer signup notice.
+    copyReplacements: [[/Ages 13\+; select the afternoon teen\/adult workshop when registering\. (?=.*Ages 13\+\. When registering, choose the afternoon workshop)/g, ""]],
   },
   {
     date: "2026-12-10",
@@ -11808,7 +11810,7 @@ export function applyVerifiedEventFacts(event, { preserveTicketSlotTime = false,
   // https://sjpl.bibliocommons.com/v2/events/6a5e909bf4e5db3d00c30f10
   // https://sjpl.bibliocommons.com/v2/events/6a6270e288e9bf280032dae4
   if (sjplId && event.date && event.venue === "Evergreen Library"
-      && /^Music and Movement in Vietnamese and English and Craft(?:\s*\/.*)?$/i.test(event.title || "")) {
+      && /^Music and Movement in Vietnamese and English(?: and Craft|, Plus a Craft)(?:\s*\/.*)?$/i.test(event.title || "")) {
     const day = new Date(`${event.date}T12:00:00Z`);
     const isFourthTuesday = day.getUTCDay() === 2 && day.getUTCDate() >= 22 && day.getUTCDate() <= 28;
     if (Number.isFinite(day.getTime()) && !isFourthTuesday) {
