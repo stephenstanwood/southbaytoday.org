@@ -35,16 +35,22 @@ export function validateMeetings(data, { previous, now = Date.now(), maxAgeMs = 
       throw Error(`${city}: invalid failure metadata`);
     }
     const failed = typeof health.detail === 'string' && health.detail.trim();
-    if ((health.status === 'error' || retainedDates.length || cancellations.length) && !failed) {
+    if ((health.status === 'error' || retainedDates.length || cancellations.length || health.lastStarted || health.partialCoverage) && !failed) {
       throw Error(`${city}: failure needs its actual reason`);
     }
-    const hasMeeting = health.status === 'ok' || (health.status === 'error' && retainedDates.length > 0);
+    if (health.partialCoverage && (health.status !== 'error' || health.partialCoverage !== true || !meeting)) {
+      throw Error(`${city}: partial coverage requires a source error`);
+    }
+    const hasMeeting = health.status === 'ok' || (health.status === 'error' && (retainedDates.length > 0 || health.partialCoverage === true));
     if (hasMeeting !== Boolean(meeting) || (failed && health.status === 'no-meeting')
       || (retainedDates.length > 0 && health.status !== 'error')) throw Error(`${city}: meeting/source outcome mismatch`);
     if (failed) {
       const observed = storedMeetings(meeting).filter(row => !retainedDates.includes(row.date));
-      const expected = retainPublishedMeetings(previous?.meetings?.[city], observed, cancellations, today);
+      const expected = retainPublishedMeetings(previous?.meetings?.[city], observed, cancellations, today, {
+        generatedAt: data.generatedAt, lastStarted: previous?.sourceHealth?.[city]?.lastStarted,
+      });
       if (!isDeepStrictEqual(retainedDates, expected.retainedDates)
+        || !isDeepStrictEqual(health.lastStarted, expected.lastStarted)
         || !isDeepStrictEqual(meeting ?? null, expected.meeting)
         || observed.some(row => isCancelledCalendarSlot(row, cancellations))) {
         throw Error(`${city}: source failure changed or dropped a confirmed published meeting without a verified update`);

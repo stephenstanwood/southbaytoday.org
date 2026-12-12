@@ -14,7 +14,7 @@ const scripts = dirname(fileURLToPath(import.meta.url));
 const cities = ["campbell", "saratoga", "los-altos", "los-gatos", "san-jose", "mountain-view", "sunnyvale", "cupertino", "santa-clara", "milpitas", "palo-alto"];
 const CAMPBELL_NOV_17_ID = "2d32a975-87ba-41aa-9897-6233cdfc7e72";
 const MOUNTAIN_VIEW_COUNCIL_URL = "https://mountainview.legistar.com/MeetingDetail.aspx?LEGID=3369";
-function run({ publishedDate = "2026-10-15", unavailable = false, runs = 1, campbellRecord = null, losGatosRecord = null,
+function run({ publishedDate = "2026-10-15", unavailable = false, runs = 1, campbellRecord = null, losGatosRecord = null, args = [],
   campbellPdEoc = false, santaClaraDate = null, santaClaraCouncilDate = null, sunnyvaleCalendar = null, mountainView = false, now,
   docketCity = null, sanJoseDigest = null,
   keyTopics = ['Review of winter storm preparedness activities', 'Proposed stream corridor protection changes'],
@@ -122,6 +122,7 @@ function run({ publishedDate = "2026-10-15", unavailable = false, runs = 1, camp
           }
           const losGatos = ${JSON.stringify(losGatosRecord)};
           if (url.searchParams.get('city') === 'Los Gatos' && losGatos) {
+            if (Array.isArray(losGatos)) return Response.json({records: url.searchParams.has('type') ? [] : losGatos});
             return Response.json({records: [losGatos]});
           }
           const santaClaraDate = ${JSON.stringify(santaClaraDate)};
@@ -228,7 +229,7 @@ function run({ publishedDate = "2026-10-15", unavailable = false, runs = 1, camp
     const requestCounts = [];
     for (let attempt = 0; attempt < runs; attempt++) {
     rmSync(capture, { force: true });
-    log = execFileSync(process.execPath, ["--import", join(root, "source-mocks.mjs"), join(root, "scripts/generate-digests.mjs")], {
+    log = execFileSync(process.execPath, ["--import", join(root, "source-mocks.mjs"), join(root, "scripts/generate-digests.mjs"), ...args], {
       cwd: root, encoding: "utf8", timeout: 30_000,
       env: { ...process.env, ANTHROPIC_API_KEY: "offline-fixture", SBT_STOA_COUNCIL_ARCHIVE: archive,
         SBT_NOTIFICATION_TEST_DIR: join(root, "notifications"), SBT_GENERATION_CACHE_DIR: join(root, "cache") },
@@ -394,6 +395,33 @@ test("the archive respects the published date and a newer started official counc
   assert.equal((await recoverDocketCityDigest(options)).date, "2026-12-01");
   await assert.rejects(recoverDocketCityDigest({ ...options, publishedDate: "2026-12-02" }), /at or after 2026-12-02/);
   await assert.rejects(recoverDocketCityDigest({ ...options, clock: "20:00" }), /at or after 2026-12-08/);
+  await assert.rejects(recoverDocketCityDigest({
+    ...options, today: "2026-12-09", calendar: null, lastStarted: sunnyvaleConfirmation,
+  }), /at or after 2026-12-08/);
+});
+
+test("a rolled-off Sunnyvale agenda requires the Clerk's exact public start and no later sitting", async t => {
+  const { pages } = docketFixture();
+  const feed = "https://calendar.google.com/calendar/ical/cityclerksunnyvale%40gmail.com/public/basic.ics";
+  const event = (date, status = "CONFIRMED") => [
+    "BEGIN:VEVENT", "UID:" + date, "DTSTART:" + date, "SUMMARY:City Council Meeting", "STATUS:" + status, "END:VEVENT",
+  ];
+  let events = event("20261202T013000Z"); // Dec 1, 5:30 PM Pacific
+  t.mock.method(globalThis, "fetch", async url => {
+    if (url === feed) return new Response(["BEGIN:VCALENDAR", "VERSION:2.0",
+      "X-WR-CALNAME:Sunnyvale Public Meetings Calendar", "X-WR-TIMEZONE:America/Los_Angeles",
+      ...events, "END:VCALENDAR"].join("\r\n"));
+    return typeof pages[url] === "string" ? new Response(pages[url]) : Response.json(pages[url]);
+  });
+  const options = {
+    config: { city: "sunnyvale", stoaCity: "Sunnyvale", legistarApi: "sunnyvaleca" },
+    today: "2026-12-11", clock: "20:10", publishedDate: "2026-12-01",
+  };
+  assert.equal((await recoverDocketCityDigest(options)).sourceUrl, officialSunnyvale);
+  for (events of [event("20261202T013000Z", "CANCELLED"), event("20261202T020000Z"),
+    [...event("20261202T013000Z"), ...event("20261209T024500Z")]]) {
+    await assert.rejects(recoverDocketCityDigest(options), /do not corroborate/);
+  }
 });
 
 test("a same-day archived agenda needs an exact started public slot or the Stoa record as well", async t => {
@@ -447,6 +475,25 @@ test("the Los Gatos digest cites the exact agenda for its verified regular meeti
 
   const unrelated = run({ losGatosRecord: { ...record, id: 7413 } }).digests["los-gatos"];
   assert.equal(unrelated.sourceUrl, "https://losgatos-ca.municodemeetings.com/");
+});
+
+test("Los Gatos resolves the special meeting in untyped search only with a matching reviewed packet", () => {
+  const special = {
+    id: 12, city: "Los Gatos", date: "2026-12-08", meetingType: "City Council", source: "ingest",
+    title: "Adopt a Resolution Accepting the Certification of the November 3, 2026, Los Gatos",
+    excerpt: "Adopt a Resolution Accepting the Certification of the November 3, 2026, Los Gatos. Recognize Outgoing Mayor Rob Moore and Elect a Mayor and Vice Mayor",
+  };
+  const regular = { ...special, date: "2026-12-01", id: 7475, title: "Approve minutes of the Town Council" };
+  const options = { now: "2026-12-12T04:10:00Z", args: ["--cities=los-gatos"] };
+  const { digests, previous, requestCounts } = run({ ...options, losGatosRecord: [special, regular] });
+  assert.equal(digests["los-gatos"].meetingDateIso, special.date);
+  assert.equal(digests["los-gatos"].body, "Town Council");
+  assert.match(digests["los-gatos"].sourceUrl, /MEET-Packet-2e9e7b/);
+  assert.match(digests["los-gatos"].summary, /elect a mayor and vice mayor/);
+  assert.deepEqual(requestCounts, [0]);
+  for (const city of cities.filter(city => city !== "los-gatos")) assert.deepEqual(digests[city], previous[city]);
+  const changed = { ...special, excerpt: special.excerpt.replace("a Mayor", "a Clerk") };
+  assert.equal(run({ ...options, losGatosRecord: [changed, regular] }).digests["los-gatos"].meetingDateIso, regular.date);
 });
 
 test("the Los Gatos December 1 digest keeps the verified public agenda and its main items on refresh", () => {

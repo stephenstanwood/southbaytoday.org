@@ -97,6 +97,31 @@ test("landing pages, date/title/canonical mismatches and missing featured media 
   assert.throws(() => parseApodArticle(noImage, entries[0]), /image URL/);
 });
 
+test("December 10 requires the archive's exact document title and the canonical Roman heading", () => {
+  const entry = {
+    date: "2026-12-10", title: "Toward the Galactic Center Roman",
+    sourceUrl: "https://science.nasa.gov/image-article/apod-2026-december-10-toward-the-galactic-center-with-roman/",
+  };
+  const title = "Toward the Galactic Center with Roman";
+  const documentTitle = `<title>APOD: 2026 December 10 - ${entry.title} - NASA Science</title>`;
+  const html = `<head>${documentTitle}<link rel="canonical" href="${entry.sourceUrl}" /></head>
+    <main><div class="hds-media-detail-hero">Astronomy Picture of the Day
+    <div class="media-detail-hero__media"><img src="https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/STScI-01M91239P2E7R443PXVB8R7Y3H.jpg"></div>
+    <h1>${title}</h1><p class="media-detail-hero__description">Explanation: ${"A sample description of the Roman image. ".repeat(3)}</p>
+    <table><tr><th>Date</th><td>December 10, 2026</td></tr><tr><th>Credit</th><td>Image: NASA, STScI, Caltech/IPAC</td></tr></table></div></main>`;
+  const item = parseApodArticle(html, entry);
+  assert.equal(item.title, title);
+  assert.equal(item.sourceUrl, entry.sourceUrl);
+  assert.equal(item.copyright, "Image: NASA, STScI, Caltech/IPAC");
+  for (const invalid of [html.replace(documentTitle, ""), html.replace(entry.title, title),
+    html.replace(title, "Toward the Galactic Center with Webb"), html.replace("December 10, 2026", "December 9, 2026")]) {
+    assert.throws(() => parseApodArticle(invalid, entry), /date\/title/);
+  }
+  const other = entry.sourceUrl.replace("with-roman", "roman");
+  assert.throws(() => parseApodArticle(html.replace(entry.sourceUrl, other), { ...entry, sourceUrl: other }), /date\/title/);
+  assert.throws(() => parseApodArticle(html, { ...entry, title: "Toward the Galactic Center" }), /date\/title/);
+});
+
 test("NASA's November 11 APOD uses a Hubble galaxy asset in both sizes", () => {
   const item = parseApodArticle(fixture("hubble-galaxy.html"), hubbleEntry);
   assert.equal(item.date, hubbleEntry.date);

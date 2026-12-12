@@ -9,7 +9,7 @@
  * Much faster than re-scraping Legistar/CivicEngage — Stoa already has the data.
  *
  * Usage:
- *   node --env-file=.env.local scripts/generate-digests.mjs
+ *   node --env-file=.env.local scripts/generate-digests.mjs [--cities=los-gatos,sunnyvale]
  */
 
 import { readFileSync } from "fs";
@@ -118,6 +118,20 @@ const CITIES = [
     // date because the Town publishes separate same-day agendas.
     verifiedAgendas: [
       {
+        recordId: 12,
+        date: "2026-12-08",
+        sourceUrl: "https://mccmeetings.blob.core.usgovcloudapi.net/losgatos-pubu/MEET-Packet-2e9e7bfefb53479ba182a6df306eb0d3.pdf",
+        // The search record has two clipped headings. The amended packet
+        // supplies the recommendations for items 1 and 2 and the vote totals.
+        requiredText: ["Accepting the Certification of the November 3, 2026", "Elect a Mayor and Vice Mayor"],
+        summary: "The amended agenda for the Los Gatos Town Council's December 8 special meeting called for the council to accept the November 3 election results, recognize outgoing officials, and elect a mayor and vice mayor.",
+        keyTopics: [
+          "A proposed resolution would accept the county's certification and declare Rob Moore, Jeff Suzuki, and Rob Stump elected to four-year council terms.",
+          "As part of the reorganization, the council was scheduled to recognize Mayor Rob Moore and outgoing councilmembers Rob Rennie and Mary Badame.",
+          "The agenda listed elections for mayor and vice mayor, followed by their ceremonial oaths of office.",
+        ],
+      },
+      {
         recordId: 7475,
         date: "2026-12-01",
         sourceUrl: "https://mccmeetings.blob.core.usgovcloudapi.net/losgatos-pubu/MEET-Agenda-5e4b4238c05f46f6b7f9b2dfcd776cf3.pdf",
@@ -162,7 +176,19 @@ const CITIES = [
   { city: "mountain-view", stoaCity: "Mountain View", cityName: "Mountain View", schedule: "2nd and 4th Tuesday",   agendaUrl: "https://mountainview.legistar.com/Calendar.aspx", legistar: "mountainview", legistarApi: "mountainview",
     // The upstream feed tags routine advisory committee agendas as City Council.
     preferRecentCouncilAgenda: true, capturedAgenda: mountainViewDec8Agenda },
-  { city: "sunnyvale",     stoaCity: "Sunnyvale",     cityName: "Sunnyvale",     schedule: "Tuesdays",                agendaUrl: "https://sunnyvaleca.legistar.com/Calendar.aspx",  legistar: "sunnyvaleca",  legistarApi: "sunnyvaleca" },
+  { city: "sunnyvale",     stoaCity: "Sunnyvale",     cityName: "Sunnyvale",     schedule: "Tuesdays",                agendaUrl: "https://sunnyvaleca.legistar.com/Calendar.aspx",  legistar: "sunnyvaleca",  legistarApi: "sunnyvaleca",
+    verifiedAgendas: [{
+      recordId: "docket-city-sunnyvaleca-4531", date: "2026-12-08",
+      requiredText: ["Study Session 6:45 PM", "Regular Meeting - 7 PM", "Selection of Vice Mayor", "771 W. Fremont Ave.",
+        "$19,000,000", "1171 Sonora Court and 220 Humboldt Court", "Vargas & Lakewood", "$2,000,000", "$2,400,000", "$20.05"],
+      summary: "Sunnyvale's December 8 agenda listed a 6:45 PM study session on selecting the next vice mayor and a 7 PM regular session. The council was scheduled to consider appeals of the Planning Commission's approval of a place of assembly on West Fremont Avenue. Other items included funding for two affordable housing sites and a grant for safer routes to two elementary schools.",
+      keyTopics: [
+        "Two appeals challenged the Planning Commission's approval of a place of assembly at 771 W. Fremont Ave. The proposal included a use permit, a height variance for the steeple, and a parcel map.",
+        "The council was asked to award up to $19 million in conditional funding for affordable housing at 1171 Sonora Court and 220 Humboldt Court.",
+        "The consent calendar included a $2 million federal grant for safer walking and biking routes to Vargas and Lakewood elementary schools, along with a $2.4 million budget modification.",
+        "A proposed pay resolution included an update to reflect the city's $20.05 hourly minimum wage beginning January 1, 2027.",
+      ],
+    }] },
   { city: "cupertino",     stoaCity: "Cupertino",     cityName: "Cupertino",     schedule: "1st and 3rd Tuesday",   agendaUrl: "https://cupertino.legistar.com/Calendar.aspx",    legistar: "cupertino",    legistarApi: "cupertino" },
   { city: "santa-clara",   stoaCity: "Santa Clara",   cityName: "Santa Clara",   schedule: "2nd and 4th Tuesday",   agendaUrl: "https://santaclara.legistar.com/Calendar.aspx",   legistar: "santaclara",   legistarApi: "santaclara",
     legistarBodies: ["City Council and Authorities Concurrent"],
@@ -201,7 +227,14 @@ const STOA_STALENESS_DAYS = 21;
 
 // ── Fetch Stoa data ──
 
-async function fetchStoaMeetingsForCity(stoaCity, councilBody = "City Council") {
+function verifiedAgendaFor(config, record) {
+  return config.verifiedAgendas?.find(({ recordId, date, requiredText }) =>
+    recordId === record.id && date === record.date
+    && (!requiredText || requiredText.every(text => agendaTextForMeeting(record).includes(text))));
+}
+
+async function fetchStoaMeetingsForCity(config) {
+  const { stoaCity, councilBody = "City Council" } = config;
   // Try typed query first, then fall back to untyped (some cities lack type tags).
   // Los Gatos uses "Town Council"; everyone else "City Council".
   const typedParam = `&type=${councilBody.replace(/\s+/g, "+")}`;
@@ -218,7 +251,10 @@ async function fetchStoaMeetingsForCity(stoaCity, councilBody = "City Council") 
     if (!typeParam && records.length > 0) {
       const council = records.filter((r) => {
         const title = (r.title || "").toLowerCase();
-        return title.includes("city council") || title.includes("town council") ||
+        // Los Gatos special meetings may be indexed as City Council with
+        // just a resolution title. Require the reviewed packet match.
+        return (config.city === "los-gatos" && r.city === stoaCity && verifiedAgendaFor(config, r)) ||
+               title.includes("city council") || title.includes("town council") ||
                title.includes("council meeting") ||
                title.includes("please scroll") || title.includes("live translation");
       });
@@ -229,11 +265,11 @@ async function fetchStoaMeetingsForCity(stoaCity, councilBody = "City Council") 
   return [];
 }
 
-async function fetchStoaMeetings() {
+async function fetchStoaMeetings(cities) {
   console.log("Fetching from stoa.works/api/council-meetings (per-city)...");
   const allRecords = [];
-  for (const config of CITIES) {
-    const records = await fetchStoaMeetingsForCity(config.stoaCity, config.councilBody);
+  for (const config of cities) {
+    const records = await fetchStoaMeetingsForCity(config);
     allRecords.push(...records);
   }
   console.log(`  Got ${allRecords.length} records total\n`);
@@ -432,8 +468,15 @@ function loadJson(path) {
 
 async function main() {
   const previousDigests = loadJson(OUT_PATH);
-  const upcomingMeetings = loadJson(UPCOMING_MEETINGS_PATH)?.meetings ?? {};
-  const records = await fetchStoaMeetings();
+  const { meetings: upcomingMeetings = {}, sourceHealth: calendarHealth = {} } = loadJson(UPCOMING_MEETINGS_PATH) ?? {};
+  const args = process.argv.slice(2);
+  const targets = args[0]?.match(/^--cities=([a-z,-]+)$/)?.[1].split(",");
+  const cities = targets ? CITIES.filter(({ city }) => targets.includes(city)) : CITIES;
+  if (args.length && (args.length !== 1 || !targets || targets.length !== cities.length
+      || CITIES.some(({ city }) => !targets.includes(city) && !previousDigests[city]))) {
+    throw Error("A scoped recovery requires known unique --cities=... and all other published digests");
+  }
+  const records = await fetchStoaMeetings(cities);
   let stoaArchive;
 
   // Group by city name (keep most recent City Council meeting per city)
@@ -548,7 +591,7 @@ async function main() {
   const stoaStaleCutoff = new Date(Date.now() - STOA_STALENESS_DAYS * 86_400_000)
     .toISOString().split("T")[0];
 
-  for (const config of CITIES) {
+  for (const config of cities) {
     let meeting = byCity[config.stoaCity];
     let directLegistarEventId;
     let sourceHealth;
@@ -589,6 +632,7 @@ async function main() {
         || join(homedir(), "Projects", "stoa.works", "src", "data", "council-meetings.json"));
       const options = {
         config, today, clock: currentClock, publishedDate: publishedIso, calendar,
+        lastStarted: calendarHealth[config.city]?.lastStarted,
         stoaArchive: Array.isArray(stoaArchive) ? stoaArchive : [],
       };
       const captured = recoverCapturedLegistarAgenda(config.capturedAgenda, options);
@@ -773,7 +817,9 @@ async function main() {
         }
       }
 
-      const parsed = await summarize(config, meeting, bodyLabel);
+      const verifiedAgenda = verifiedAgendaFor(config, meeting);
+      const parsed = verifiedAgenda?.summary && verifiedAgenda.keyTopics
+        ? verifiedAgenda : await summarize(config, meeting, bodyLabel);
       if (hasUnsupportedMeetingAction(parsed, meeting)) {
         throw new Error("Completed discussion or public-comment claim is not supported by the meeting source");
       }
@@ -786,10 +832,6 @@ async function main() {
       });
       const heading = bodyLabel.toLowerCase().startsWith(`${config.cityName.toLowerCase()} `)
         ? bodyLabel : `${config.cityName} ${bodyLabel}`;
-      const verifiedAgenda = config.verifiedAgendas?.find(({ recordId, date }) =>
-        recordId === meeting.id && date === meeting.date
-      );
-
       digests[config.city] = {
         city: config.city,
         cityName: config.cityName,
@@ -839,7 +881,7 @@ async function main() {
   }
 
   // Include carried-forward cards and cached summaries in the copy pass.
-  for (const { city, verifiedAgendaSummary } of CITIES) {
+  for (const { city, verifiedAgendaSummary } of cities) {
     const digest = digests[city];
     if (!digest) continue;
     if (verifiedAgendaSummary && digest.meetingDateIso === verifiedAgendaSummary.date && digest.body === verifiedAgendaSummary.body) {
@@ -853,10 +895,11 @@ async function main() {
       digest.keyTopics = digest.keyTopics.map((topic) => polishCivicTopic(topic, options));
     }
   }
-  writeFileAtomic(OUT_PATH, JSON.stringify(digests, null, 2) + "\n");
-  console.log(`\nDone — ${Object.keys(digests).length} digests written to ${OUT_PATH}`);
+  const output = targets ? { ...previousDigests, ...digests } : digests;
+  writeFileAtomic(OUT_PATH, JSON.stringify(output, null, 2) + "\n");
+  console.log(`\nDone — ${Object.keys(digests).length} digests processed in ${OUT_PATH}`);
 
-  await reportFreshness(digests, today, confirmedCouncilDates);
+  await reportFreshness(output, today, confirmedCouncilDates);
 }
 
 // The carry-forward above is deliberately soft, which is why nobody noticed it

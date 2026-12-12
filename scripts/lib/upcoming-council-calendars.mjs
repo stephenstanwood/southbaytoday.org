@@ -3,6 +3,7 @@ import {
   resolvePublicStart, storedMeetings, withFollowingMeeting,
 } from "./civic-meetings.mjs";
 import { stripHtml } from "./event-html.mjs";
+import { ptClockString } from "../social/lib/pt-clock.mjs";
 
 const UA = "SouthBaySignal/1.0 (stanwood.dev; public civic data aggregator)";
 const DAY_MS = 86_400_000;
@@ -81,14 +82,40 @@ export function isCancelledCalendarSlot(meeting, cancellations) {
 
 // An incomplete refresh can update a date or cancel a known slot explicitly.
 // For the other dates it may only reuse exact, still-current published rows.
-export function retainPublishedMeetings(previous, observed, cancellations, today) {
-  const retained = storedMeetings(previous).filter(row => isConfirmedMeeting(row)
-    && inCouncilWindow(row.date, today) && !isCancelledCalendarSlot(row, cancellations)
-    && !observed.some(meeting => meeting.date === row.date || sameLegistarEvent(meeting, row) || sameCivicClerkEvent(meeting, row)));
+export function retainPublishedMeetings(previous, observed, cancellations, today, { generatedAt, lastStarted } = {}) {
+  const clock = generatedAt && normalizeMeetingTime(ptClockString(new Date(generatedAt)));
+  const unreplaced = row => isConfirmedMeeting(row) && !isCancelledCalendarSlot(row, cancellations)
+    && !observed.some(meeting => meeting.date === row.date || sameLegistarEvent(meeting, row) || sameCivicClerkEvent(meeting, row));
+  const started = row => row.date < today || (row.date === today && clock && row.startTime && row.startTime <= clock);
+  const previousRows = storedMeetings(previous);
+  const retained = previousRows.filter(row => unreplaced(row) && inCouncilWindow(row.date, today) && !started(row));
+  // Removing an expired slot from the public list must not let the digest
+  // fall back to an older agenda during the very same provider outage.
+  const latest = [...previousRows, lastStarted].filter(row => unreplaced(row)
+    && row.closedSession === false && started(row)).sort(compareCouncilMeetings).at(-1);
   const slots = nextAndFollowing([...observed, ...retained]);
   return {
     meeting: slots ? withFollowingMeeting(slots.next, slots.following) : null,
     retainedDates: slots ? [slots.next, slots.following].filter(row => retained.includes(row)).map(row => row.date) : [],
+    ...(latest ? { lastStarted: latest } : {}),
+  };
+}
+
+// The adjournment on page 4 of the Dec 8 agenda names the Dec 15 meeting.
+// The Council's December calendar supplies the time. This one dated
+// observation cannot establish continuing coverage or override a later edit.
+export function santaClaraDecemberSchedule(schedule, previous, today, clock) {
+  if (!schedule.detail || schedule.meeting || schedule.cancellations?.length
+      || today !== "2026-12-11" || !clock || clock < "15:00" || !isConfirmedMeeting(previous)
+      || previous.date !== today || previous.startTime !== "15:00" || previous.following
+      || previous.bodyName !== "City Council and Authorities Concurrent") return schedule;
+  const url = "https://santaclara.legistar.com/DepartmentDetail.aspx?GUID=32E11AAE-9E2A-411B-97B2-D576D68DEF1B&ID=35649&Mode=MainBody";
+  return {
+    ...schedule, partialCoverage: true,
+    meeting: calendarMeeting({
+      date: "2026-12-15", startTime: "19:00", bodyName: previous.bodyName,
+      location: "City Hall Council Chambers", url,
+    }, "City of Santa Clara December council calendar", url),
   };
 }
 
@@ -427,7 +454,7 @@ function paloAltoListRows(html, url) {
 
 function paloAltoMeetingTime(html, date) {
   const title = stripHtml(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]);
-  if (CANCELLED.test(title) || CLOSED_TITLE.test(title)) return { ineligible: true };
+  if (CANCELLED.test(title) || CLOSED_TITLE.test(title)) return { ineligible: true, withdrawn: true };
   const datedTags = Array.from(html.matchAll(/<li\b[^>]*\bdata-start-year=(?:"[^"]+"|'[^']+')[^>]*>/gi), match => match[0]);
   if (!COUNCIL_TITLE.test(title) || !datedTags.length) throw Error("Missing dated Palo Alto council meeting details");
   const starts = new Set();
@@ -442,7 +469,35 @@ function paloAltoMeetingTime(html, date) {
   return { startTime: starts.size === 1 ? [...starts][0] : null };
 }
 
-export async function fetchPaloAltoMeeting(today) {
+// An empty directory can be an outage. Recheck only permitted, previously
+// published Clerk pages. One detail page cannot establish a complete calendar.
+async function recheckPaloAltoDetails(previous, today, allowed) {
+  const meetings = [], cancellations = [];
+  const errors = ["Palo Alto event directory returned no results"];
+  for (const row of storedMeetings(previous)) {
+    const url = URL.parse(row.url);
+    if (!isConfirmedMeeting(row) || !inCouncilWindow(row.date, today)
+        || url?.origin !== PALO_ALTO || !url.pathname.startsWith("/Events-Directory/City-Clerk/")
+        || !allowed(url.href)) continue;
+    try {
+      const detail = paloAltoMeetingTime(await getText(url.href), row.date);
+      if (detail.withdrawn) {
+        cancellations.push({ date: row.date, scheduledTime: row.startTime });
+      } else if (detail.ineligible) {
+        errors.push(`Clerk page no longer confirms ${row.date}`);
+      } else if (detail.startTime) {
+        meetings.push(calendarMeeting({ ...row, startTime: detail.startTime }, "palo-alto-city-calendar", url.href));
+      }
+    } catch (error) {
+      errors.push(error.message);
+    }
+  }
+  const slots = nextAndFollowing(meetings);
+  return { meeting: slots ? withFollowingMeeting(slots.next, slots.following) : null,
+    detail: errors.join(" | "), partialCoverage: true, cancellations };
+}
+
+export async function fetchPaloAltoSchedule(today, previous) {
   const allowed = publicCalendarAccess(await getText(PALO_ALTO + "/robots.txt"), "Palo Alto");
   const candidates = [];
   // Read the public slots on the first two dates: the next meeting and the one after it.
@@ -452,6 +507,10 @@ export async function fetchPaloAltoMeeting(today) {
     const url = paloAltoIndex(today, page);
     if (!allowed(url)) throw Error("Palo Alto event directory is excluded by robots.txt");
     const html = await getText(url);
+    if (page === 1 && (/<p\b[^>]*class="no-item-text"[^>]*>\s*No results found\./i.test(html)
+        || /\b0\s+Result\(s\) Found\b/i.test(html))) {
+      return recheckPaloAltoDetails(previous, today, allowed);
+    }
     const rows = paloAltoListRows(html, url);
     const pagination = html.match(/\bPage (\d+) of (\d+)\b/);
     if (pagination && Number(pagination[1]) !== page) throw Error("Palo Alto event pagination changed");
@@ -475,5 +534,11 @@ export async function fetchPaloAltoMeeting(today) {
     }
   }
   const slots = nextAndFollowing(candidates);
-  return slots ? withFollowingMeeting(slots.next, slots.following) : null;
+  return { meeting: slots ? withFollowingMeeting(slots.next, slots.following) : null };
+}
+
+export async function fetchPaloAltoMeeting(today) {
+  const schedule = await fetchPaloAltoSchedule(today);
+  if (schedule.detail) throw Error(schedule.detail);
+  return schedule.meeting;
 }

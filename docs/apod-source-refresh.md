@@ -12,6 +12,13 @@ the archive's label and link on those rows so offline validation can compare
 them with the published entry. A permalink dated later than the archive label
 is rejected.
 
+For [December 10, 2026](https://science.nasa.gov/image-article/apod-2026-december-10-toward-the-galactic-center-with-roman/),
+the archive and the article's HTML title both omit “with” before “Roman”.
+The heading and canonical slug both include it. The parser checks those exact
+pairs on that dated page and publishes the full heading. It still rejects a
+different date, URL, heading or document title. Other publications continue
+to require the normal archive and heading match.
+
 On October 21, 2026 the legacy `api.nasa.gov/planetary/apod` endpoint returned
 HTTP 200 with 15 different dates, all titled `NASA Science`, all pointing at
 NASA's logo, and all carrying today's explanation. The old daily URLs redirect
