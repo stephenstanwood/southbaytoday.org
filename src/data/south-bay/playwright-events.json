@@ -1,15 +1,15 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-12T16:22:17.609Z",
+    "generatedAt": "2026-12-12T17:07:40.321Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
-    "eventCount": 186,
+    "eventCount": 187,
     "sourceCount": 17,
     "sources": [
       "San Jose Jazz (3)",
       "Linden Tree Books (1)",
       "History San Jose (2)",
-      "Montalvo Arts Center (4)",
+      "Montalvo Arts Center (5)",
       "City Lights Theater (5)",
       "ICA San José (3)",
       "Children's Discovery Museum (9)",
@@ -107,8 +107,8 @@
         "id": "montalvo-arts-center",
         "label": "Montalvo Arts Center",
         "status": "ok",
-        "count": 4,
-        "liveCount": 4,
+        "count": 6,
+        "liveCount": 6,
         "error": null,
         "sources": [
           "Montalvo Arts Center"
@@ -489,6 +489,23 @@
       "cost": "paid",
       "description": "",
       "url": "https://montalvoarts.org/experience/carriage-house-concerts/kings-return/",
+      "source": "Montalvo Arts Center",
+      "kidFriendly": false
+    },
+    {
+      "id": "b3e59e597183",
+      "title": "Daniel Lanois",
+      "date": "2027-02-04",
+      "displayDate": "Thu, Feb 4",
+      "time": null,
+      "endTime": null,
+      "venue": "Montalvo Arts Center",
+      "address": "15400 Montalvo Rd, Saratoga, CA 95071",
+      "city": "saratoga",
+      "category": "arts",
+      "cost": "paid",
+      "description": "",
+      "url": "https://montalvoarts.org/experience/carriage-house-concerts/daniel-lanois/",
       "source": "Montalvo Arts Center",
       "kidFriendly": false
     },
@@ -1068,7 +1085,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-12T16:21:08.964Z"
+        "checkedAt": "2026-12-12T17:06:33.597Z"
       }
     },
     {
@@ -1091,7 +1108,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-12",
-        "checkedAt": "2026-12-12T16:21:08.968Z"
+        "checkedAt": "2026-12-12T17:06:33.599Z"
       }
     },
     {
@@ -1114,7 +1131,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-13",
-        "checkedAt": "2026-12-12T16:21:08.968Z"
+        "checkedAt": "2026-12-12T17:06:33.600Z"
       }
     },
     {
@@ -1137,7 +1154,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-14",
-        "checkedAt": "2026-12-12T16:21:08.970Z"
+        "checkedAt": "2026-12-12T17:06:33.601Z"
       }
     },
     {
@@ -1160,7 +1177,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-15",
-        "checkedAt": "2026-12-12T16:21:08.971Z"
+        "checkedAt": "2026-12-12T17:06:33.601Z"
       }
     },
     {
@@ -1183,7 +1200,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-15",
-        "checkedAt": "2026-12-12T16:21:08.971Z"
+        "checkedAt": "2026-12-12T17:06:33.601Z"
       }
     },
     {
@@ -2917,7 +2934,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-28",
         "date": "2026-12-14",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-12T16:21:36.684Z"
+        "checkedAt": "2026-12-12T17:06:59.355Z"
       }
     },
     {
@@ -2941,7 +2958,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/wang-leehom",
         "date": "2026-12-19",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-12T16:21:36.684Z"
+        "checkedAt": "2026-12-12T17:06:59.356Z"
       }
     },
     {
@@ -2965,7 +2982,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-29",
         "date": "2026-12-26",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-12T16:21:36.684Z"
+        "checkedAt": "2026-12-12T17:06:59.356Z"
       }
     },
     {
@@ -2989,7 +3006,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
         "date": "2026-12-27",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-12T16:21:36.684Z"
+        "checkedAt": "2026-12-12T17:06:59.356Z"
       }
     },
     {
@@ -3013,7 +3030,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-12T16:21:36.685Z"
+        "checkedAt": "2026-12-12T17:06:59.356Z"
       }
     },
     {
@@ -3037,7 +3054,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-12T16:21:36.685Z"
+        "checkedAt": "2026-12-12T17:06:59.356Z"
       }
     },
     {
@@ -3061,7 +3078,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-12T16:21:36.687Z"
+        "checkedAt": "2026-12-12T17:06:59.357Z"
       }
     },
     {
@@ -3085,7 +3102,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-32",
         "date": "2027-01-04",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-12T16:21:36.688Z"
+        "checkedAt": "2026-12-12T17:06:59.357Z"
       }
     },
     {
@@ -3109,7 +3126,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-33",
         "date": "2027-01-06",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-12T16:21:36.688Z"
+        "checkedAt": "2026-12-12T17:06:59.357Z"
       }
     },
     {
@@ -3133,7 +3150,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-34",
         "date": "2027-01-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-12T16:21:36.688Z"
+        "checkedAt": "2026-12-12T17:06:59.357Z"
       }
     },
     {
@@ -3157,7 +3174,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-35",
         "date": "2027-01-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-12T16:21:36.688Z"
+        "checkedAt": "2026-12-12T17:06:59.357Z"
       }
     },
     {
@@ -3181,7 +3198,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-4",
         "date": "2027-01-13",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-12T16:21:36.688Z"
+        "checkedAt": "2026-12-12T17:06:59.357Z"
       }
     },
     {
