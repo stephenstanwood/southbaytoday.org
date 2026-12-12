@@ -10590,8 +10590,10 @@ async function fetchSanJoseTheatersEvents({ previousEvents = readJsonFile(OUT_PA
           minimumAge ? `Admission is limited to ages ${minimumAge} and up.` : null,
           ticketLinkPending ? "The venue says a ticket link is coming soon." : null,
         ].filter(Boolean).join(" ");
+        // "The Simon & Garfunkel Story" is a biography. Only storytime
+        // or an independent family signal should put it in the Kids filter.
         const kidFriendly = minimumAge < 13 && (/\bKids\s*&\s*Family\b/i.test(categories)
-          || /\b(kid|child|family|story|youth|teen|toddler|baby|preschool|infant|lap[-\s]?sit|ages?\s*\d|grades?\s+[K0-9]|cmt|bluey|disney)\b/i.test(title));
+          || /\b(kid|child|family|story[ -]?time|youth|teen|toddler|baby|preschool|infant|lap[-\s]?sit|ages?\s*\d|grades?\s+[K0-9]|cmt|bluey|disney)\b/i.test(title));
         for (const { date, time } of performances) {
           if (date < today || date > horizon) continue;
           events.push({
@@ -11510,7 +11512,10 @@ function fetchInboundEvents({ events: suppliedEvents, today = todayPT() } = {}) 
       // "Babies", "Grades K-6". Mirrors the canonical regex in
       // playwright-scrapers.mjs; description check stays narrow to avoid
       // false positives from "family-friendly food trucks", etc.
-      const looksKidFriendly = /\b(kid|child|family|story|youth|teen|toddler|baby|preschool|infant|lap[-\s]?sit|ages?\s*\d|grades?\s+[K0-9]|easter\s?egg|egg\s?hunt)/i.test(titleLower)
+      // A mixed teen/adult workshop can exclude children. Ignore that
+      // audience suffix alone, preserving teen-only and family programs.
+      const audienceTitle = titleLower.replace(/\(\s*teens?\s*(?:&|and|\/)\s*adults?\s*\)\s*$/, "");
+      const looksKidFriendly = /\b(kid|child|family|story|youth|teen|toddler|baby|preschool|infant|lap[-\s]?sit|ages?\s*\d|grades?\s+[K0-9]|easter\s?egg|egg\s?hunt)/i.test(audienceTitle)
         || /\b(kid|family|children|story\s?time)\b/i.test(descLower)
         // Family newsletters sometimes name the audience only in the body.
         // A mention of kids in unrelated adult programming is insufficient.

@@ -25,6 +25,8 @@ test("Winter Wonder Market covers both days and distinguishes the paid lounge fr
   assert.equal(sun.startDate, sat.date);
   assert.equal(sat.endDate, sun.date);
   assert.deepEqual([sun.time, sun.endTime, sun.category, sun.cost], ["11:00 AM", "6:00 PM", "market", "free"]);
+  assert.equal(sat.kidFriendly, true);
+  assert.equal(sun.kidFriendly, true);
   assert.match(sun.attendanceNote, /\$15 per person for 15 minutes/);
   assert.deepEqual(applyVerifiedEventFacts(sun), sun);
   assert.deepEqual(get("2026-12-14"), []);
@@ -61,11 +63,13 @@ test("a verified workshop survives both newsletter date filters until its correc
 
 test("Santa Run registration and starting lines stay specific to the December 13 race", () => {
   const race = {
-    title: "Silicon Valley Santa Run", date: "2026-12-13", time: "3:00 PM", category: "community",
+    title: "Silicon Valley Santa Run", date: "2026-12-13", time: "3:00 PM", category: "community", kidFriendly: false,
     url: "https://www.santarunsv.com/Race/CA/SanJose/SantaRunSiliconValley",
   };
   const fixed = applyVerifiedEventFacts(race);
   assert.deepEqual([fixed.category, fixed.cost, fixed.registration], ["community", "paid", "required"]);
+  assert.equal(fixed.kidFriendly, true);
+  assert.equal(classifyAudienceAge(fixed), "all");
   assert.match(fixed.address, /Santa Clara Street and Almaden Avenue/);
   assert.match(fixed.attendanceNote, /5K starts at 3 PM.*4:30 PM.*125 S. Market/);
   const other = { ...race, title: "Virtual Santa Run" };
@@ -463,6 +467,19 @@ test("newsletter college-admissions Zoom presentations retain their online-only 
   assert.equal(VIRTUAL_TITLE_SIGNALS.some((pattern) => pattern.test(raw.title)), true);
   assert.equal(fetchInboundEvents({ today: "2026-10-14", events: [raw] })[0].virtual, true);
   assert.equal(normalizeInboundEventPresentation({ ...raw, title: "Staying Safe Online", description: "Learn online safety in person at the library." }).virtual, undefined);
+});
+
+test("a mixed teen and adult workshop suffix alone does not earn a Kids badge", () => {
+  const workshop = {
+    cityKey: "palo-alto", location: "Pacific Art League", startsAt: "2026-12-17T16:00:00-08:00",
+    description: "Make a charm bracelet. For ages 13 and up.",
+  };
+  const titles = ["Charm Bracelet Workshop (Teens & Adults)", "Ink Painting (Teens/Adults)",
+    "Ink Painting (Teens / Adults)", "Writing (Teens and Adults)", "Teen Workshop", "Kids and Family Workshop"];
+  const events = fetchInboundEvents({ today: "2026-12-12",
+    events: titles.map((title, i) => ({ ...workshop, id: "workshop-" + i, title })),
+  });
+  assert.deepEqual(events.map(e => e.kidFriendly), [false, false, false, false, true, true]);
 });
 
 test("family programs named only in newsletter descriptions also pass the Kids filter", () => {

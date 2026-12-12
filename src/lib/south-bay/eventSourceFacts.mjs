@@ -70,6 +70,7 @@ const SUNNYVALE_EASYTECH_BULLETIN = "https://content.govdelivery.com/accounts/CA
 const NUMU_FESTIVE_NIGHT_ADMISSION = "$5 general admission. Free for NUMU members, Los Gatos residents, and guests under 18.";
 const SAMARA_JOY_PROGRAM = "https://sanjosejazz.org/events/an-evening-with-samara-joy/";
 const SUNNYVALE_SANTA_TICKETS = "https://anc.apm.activecommunities.com/sunnyvaleactivities/activity/search/detail/2146?onlineSiteId=0&locale=en-US&from_original_cui=true";
+const SUNNYVALE_BAKING_FEES = "Sunnyvale estimates $5.15 for residents and $6.18 for nonresidents, including processing fees. The final price appears at checkout.";
 const SUNNYVALE_SANTA_PRICE = "$15 per person before fees. Children 2 and under are free and do not need a ticket.";
 const STANFORD_PACIFIC_TICKETS = "https://tickets.gostanford.com/events/6aa42f3d18db9fde45dc7752/6aecd0d65c621b96be40ac4b";
 const STANFORD_KIDS_DAY_ADMISSION = "Each paid adult ticket includes up to two free tickets for children in eighth grade or younger.";
@@ -244,7 +245,62 @@ function heritageAdmission(event) {
   return event.cost == null && !event.costNote ? { cost: "paid" } : {};
 }
 
+// The university calendar sometimes omits price and address. Keep any
+// explicit offer or entrance and link to the dated Athletics ticket page.
+function scuHomeGameFacts(event, url) {
+  return {
+    url,
+    ...(!event.address ? { address: "500 El Camino Real, Santa Clara" } : {}),
+    ...(!event.cost && !event.costNote ? { cost: "paid" } : {}),
+  };
+}
+
+const SCU_USF_TICKETS = "https://scubroncos.scu.edu/events/santa-clara-mens-basketball-vs-san-francisco-xntoyc";
+
 const CORRECTIONS = [
+  // Sunnyvale activity 7959 lists the Laurel Room and a 50+ minimum.
+  // The city's fee panel includes estimates that the bulletin omits.
+  {
+    date: "2027-01-21",
+    matches: event => /^https:\/\/anc\.apm\.activecommunities\.com\/sunnyvaleactivities\/activity\/search\/detail\/2802(?:[?#]|$)/.test(event.url || "")
+      && event.title === "Baking Demonstration: Brown Butter Chocolate Chip Cookies",
+    facts: event => ({
+      audienceAge: "adult", kidFriendly: false,
+      ...(!event.cost && !event.costNote ? {
+        cost: "low", costNote: SUNNYVALE_BAKING_FEES,
+      } : {}),
+      ...(event.address === "Sunnyvale Senior Center, Laurel Room" ? {
+        venue: "Sunnyvale Senior Center, Laurel Room", address: "550 E. Remington Drive, Sunnyvale, CA 94087",
+      } : {}),
+    }),
+    copyReplacements: [[/For ages 50 and up; \$5 residents, \$6 nonresidents\./g, "For ages 50 and up. " + SUNNYVALE_BAKING_FEES]],
+  },
+  {
+    date: "2027-02-06",
+    url: "https://www.zeffy.com/en-US/ticketing/cwcc-29th-annual-crab-and-pasta-fundraiser",
+    facts: event => ({
+      ...(!event.cost && !event.costNote ? { cost: "paid", costNote: "$85 per person" } : {}),
+      ...(event.address === "Orchard City Banquet Hall, Campbell" ? { address: "1 W. Campbell Ave., Campbell, CA 95008" } : {}),
+    }),
+  },
+  // Keep the intended audience separate from any admission restrictions.
+  {
+    date: "2027-05-14",
+    url: "https://www.cupertino.gov/Parks-Recreation/Events/Live-Well-Age-Well-Health-Expo/Live-Well-Age-Well-Health-Expo-Event",
+    facts: { audienceAge: "adult", kidFriendly: false },
+  },
+  {
+    date: "2026-12-12",
+    matches: event => event.url === "https://www.santaclaraca.gov/Home/Components/Calendar/Event/116043/"
+      && /for children (?:in )?2nd grade and up/i.test(event.description || ""),
+    facts: { audienceAge: "kids", kidFriendly: true },
+  },
+  {
+    date: "2026-12-25",
+    matches: event => event.url === "https://events.scu.edu/center-for-spirituality-and-faith/event/454709-christmas-day-10-am-mass"
+      && /perfect for families/i.test(event.description || ""),
+    facts: { kidFriendly: true },
+  },
   // The December 13 session is for planning. Filming starts December 20.
   // https://sjpl.bibliocommons.com/v2/events/6b1316137716d90049f24f15
   {
@@ -261,7 +317,9 @@ const CORRECTIONS = [
   {
     date: "2027-01-07",
     matches: event => event.time === "8:00 PM"
-      && event.url === "https://events.scu.edu/bronco-athletics/event/525204-santa-clara-university-mens-basketball-vs-san",
+      && (event.url === "https://events.scu.edu/bronco-athletics/event/525204-santa-clara-university-mens-basketball-vs-san"
+        || event.url === SCU_USF_TICKETS),
+    facts: event => scuHomeGameFacts(event, SCU_USF_TICKETS),
     copyReplacements: [[/\bJanuary 7, at 7:00 PM(?= at the Leavey Center\b)/i, "January 7, at 8:00 PM"]],
   },
   // The library lists this January occurrence separately, but its English
@@ -692,7 +750,7 @@ const CORRECTIONS = [
       && /^San Jos[eé] Winter Wonder Market$/i.test(event.title || ""),
     facts: {
       ongoing: true, startDate: "2026-12-12", endDate: "2026-12-13",
-      time: "11:00 AM", endTime: "6:00 PM", cost: "free",
+      time: "11:00 AM", endTime: "6:00 PM", cost: "free", kidFriendly: true,
       address: "435 S. Market Street, San José, CA 95110",
     },
     appendAttendanceNote: "Market admission is free. The optional Mini Cat Town kitten lounge costs $15 per person for 15 minutes.",
@@ -703,7 +761,7 @@ const CORRECTIONS = [
     matches: event => event.title === "Silicon Valley Santa Run"
       && event.url === "https://www.santarunsv.com/Race/CA/SanJose/SantaRunSiliconValley",
     facts: {
-      cost: "paid", registration: REGISTRATION_REQUIRED,
+      cost: "paid", registration: REGISTRATION_REQUIRED, kidFriendly: true,
       address: "W. Santa Clara Street and Almaden Avenue, San José, CA 95113",
     },
     appendAttendanceNote: "The 5K starts at 3 PM. The Kids Reindeer Dash for ages 2–7 starts at 4:30 PM at the finish line, 125 S. Market Street.",
@@ -734,6 +792,7 @@ const CORRECTIONS = [
     // https://www.library.sunnyvale.ca.gov/about-us/locations-hours
     facts: event => ({
       url: SUNNYVALE_EASYTECH_BULLETIN,
+      audienceAge: "adult",
       address: event.address && event.address !== event.venue
         ? event.address : "665 W. Olive Ave., Sunnyvale, CA 94086",
       cost: "free",
@@ -2233,11 +2292,7 @@ const CORRECTIONS = [
       date,
       url,
       aliasUrls: [`https://events.scu.edu/bronco-athletics/event/${calendarPath}`],
-      facts: event => ({
-        url,
-        ...(!event.address ? { address: "500 El Camino Real, Santa Clara" } : {}),
-        ...(!event.cost && !event.costNote ? { cost: "paid" } : {}),
-      }),
+      facts: event => scuHomeGameFacts(event, url),
     };
   }),
   // The Chorale's concert and box-office pages confirm both performances

@@ -601,6 +601,27 @@ test("upcoming shows publish in the event shape the refresh expects", async () =
   assert.equal(new Set(events.map((e) => e.id)).size, events.length);
 });
 
+test("a biographical show title is not a storytime or a Kids and Family listing", async () => {
+  const start = dayPT(5);
+  const venue = "Center for the Performing Arts";
+  const shows = [
+    ["The Simon & Garfunkel Story", "simon-garfunkel-story", "Broadway San Jose, Stage &amp; Theater: Musicals"],
+    ["Storytime Onstage", "storytime", "Stage &amp; Theater"],
+    ["A Winter Story", "winter-story", "Kids &amp; Family"],
+  ];
+  const routes = {
+    [SAN_JOSE_THEATERS_LISTINGS_URL]: JSON.stringify(shows.map(([title, slug, categories]) =>
+      listing({ title, slug, start, venue, categories }))),
+  };
+  for (const [title, slug] of shows) {
+    routes["https://www.sanjose.org/theaters/events/" + slug] = detailPage({
+      focus: longDate(start), time: "04:00 PM", venue, street: "255 South Almaden Boulevard", copy: "<p>" + title + "</p>",
+    });
+  }
+  const { events } = await runWith(routes);
+  assert.deepEqual(shows.map(([title]) => events.find(e => e.title === title)?.kidFriendly), [false, true, true]);
+});
+
 test("theater listings retain explicit admission ages beyond the short description", async () => {
   const night = dayPT(5);
   const venue = "Center for the Performing Arts";

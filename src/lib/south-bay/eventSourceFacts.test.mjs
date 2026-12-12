@@ -85,6 +85,61 @@ test("Stanford's conflicting holiday giveaway descriptions do not promise a spec
   assert.deepEqual(applyVerifiedEventFacts(unrelated), unrelated);
 });
 
+test("Sunnyvale's baking class uses estimated fees, its room and its 50+ audience", () => {
+  const raw = {
+    date: "2027-01-21", title: "Baking Demonstration: Brown Butter Chocolate Chip Cookies",
+    url: "https://anc.apm.activecommunities.com/sunnyvaleactivities/activity/search/detail/2802?onlineSiteId=0&locale=en-US&from_original_cui=true",
+    address: "Sunnyvale Senior Center, Laurel Room", venue: "Sunnyvale Senior Center", cost: null,
+    description: "Chef Michele demonstrates baking. For ages 50 and up; $5 residents, $6 nonresidents.",
+    registration: "full", attendanceNote: "Registration full.",
+  };
+  const fixed = applyVerifiedEventFacts(raw);
+  assert.equal(fixed.audienceAge, "adult");
+  assert.equal(fixed.kidFriendly, false);
+  assert.equal(fixed.cost, "low");
+  assert.match(fixed.costNote, /estimates \$5\.15.*\$6\.18.*processing fees.*checkout/);
+  assert.ok(fixed.description.includes(fixed.costNote));
+  assert.doesNotMatch(fixed.description, /\$5 residents/);
+  assert.equal(fixed.venue, raw.address);
+  assert.match(fixed.address, /550 E\. Remington/);
+  assert.equal(fixed.registration, raw.registration);
+  assert.equal(fixed.attendanceNote, raw.attendanceNote);
+  assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+  const changed = { ...fixed, cost: "free", costNote: "Sponsored.", description: "Updated class details." };
+  assert.deepEqual(applyVerifiedEventFacts(changed), changed);
+  for (const other of [{ date: "2027-01-22" }, { url: raw.url.replace("2802", "28021") }, { title: "Another class" }]) {
+    assert.deepEqual(applyVerifiedEventFacts({ ...raw, ...other }), { ...raw, ...other });
+  }
+});
+
+test("the club's February benefit fills only missing ticket and venue details", () => {
+  const raw = {
+    date: "2027-02-06", url: "https://www.zeffy.com/en-US/ticketing/cwcc-29th-annual-crab-and-pasta-fundraiser",
+    cost: null, address: "Orchard City Banquet Hall, Campbell",
+  };
+  const fixed = applyVerifiedEventFacts(raw);
+  assert.deepEqual(fixed, { ...raw, cost: "paid", costNote: "$85 per person", address: "1 W. Campbell Ave., Campbell, CA 95008" });
+  for (const other of [fixed, { ...fixed, costNote: "$90", address: "New entrance" }, { ...raw, date: "2028-02-06" }]) {
+    assert.deepEqual(applyVerifiedEventFacts(other), other);
+  }
+});
+
+test("the city's senior expo, kids' anatomy session and Christmas Mass keep their audiences", () => {
+  const expo = {
+    date: "2027-05-14", url: "https://www.cupertino.gov/Parks-Recreation/Events/Live-Well-Age-Well-Health-Expo/Live-Well-Age-Well-Health-Expo-Event",
+  };
+  assert.equal(applyVerifiedEventFacts(expo).audienceAge, "adult");
+  const anatomy = { date: "2026-12-12", url: "https://www.santaclaraca.gov/Home/Components/Calendar/Event/116043/" };
+  for (const description of ["For children 2nd grade and up.", "The program is for children in 2nd grade and up."]) {
+    assert.equal(applyVerifiedEventFacts({ ...anatomy, description }).audienceAge, "kids");
+  }
+  const mass = {
+    date: "2026-12-25", url: "https://events.scu.edu/center-for-spirituality-and-faith/event/454709-christmas-day-10-am-mass",
+  };
+  assert.equal(applyVerifiedEventFacts({ ...mass, description: "Perfect for families and individuals alike." }).kidFriendly, true);
+  for (const other of [anatomy, mass, { ...expo, date: "2027-05-15" }]) assert.deepEqual(applyVerifiedEventFacts(other), other);
+});
+
 test("Santa Clara's January 7 game uses the verified tipoff in the campus description", () => {
   const game = {
     url: "https://events.scu.edu/bronco-athletics/event/525204-santa-clara-university-mens-basketball-vs-san",
@@ -92,13 +147,18 @@ test("Santa Clara's January 7 game uses the verified tipoff in the campus descri
     description: "The Broncos take on San Francisco on Thursday, January 7, at 7:00 PM at the Leavey Center!",
   };
   const fixed = applyVerifiedEventFacts(game);
-  assert.deepEqual(fixed, { ...game, description: game.description.replace("7:00 PM", "8:00 PM") });
+  assert.deepEqual(fixed, {
+    ...game, description: game.description.replace("7:00 PM", "8:00 PM"),
+    url: "https://scubroncos.scu.edu/events/santa-clara-mens-basketball-vs-san-francisco-xntoyc",
+    address: "500 El Camino Real, Santa Clara", cost: "paid",
+  });
+  const updated = { ...game, cost: "low", costNote: "$10", address: "New entrance", description: "Doors open at 7:00 PM at the Leavey Center." };
+  assert.deepEqual(applyVerifiedEventFacts(updated), { ...updated, url: fixed.url });
   assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
   for (const other of [
     { ...game, url: game.url.replace("525204", "525205") },
     { ...game, date: "2027-01-08" },
     { ...game, time: "7:00 PM" },
-    { ...game, description: "Doors open at 7:00 PM at the Leavey Center." },
   ]) assert.deepEqual(applyVerifiedEventFacts(other), other);
 });
 
@@ -964,6 +1024,7 @@ test("the EasyTech bulletin fills in free admission and the library street addre
   };
   const verified = applyVerifiedEventFacts(event);
   assert.equal(verified.address, "665 W. Olive Ave., Sunnyvale, CA 94086");
+  assert.equal(verified.audienceAge, "adult");
   assert.equal(verified.venue, event.venue);
   assert.equal(verified.cost, "free");
   assert.equal(verified.registration, "none");
