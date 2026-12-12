@@ -538,6 +538,8 @@ const EDITS = {
       [/^Holiday Wrapping at Evergreen with TeensReach$/g, "Holiday Wrapping at Evergreen with Teens Reach"],
       [/^Family Movie Club: Polar Express$/g, "Family Movie Club: The Polar Express"],
       [/^Everyone Can Create: Beginning Stop Motion Animation$/g, "Everyone Can Create: Beginning Stop-Motion Animation"],
+      [/^Everyone Can Code: Sphero Robots Basics with Edu App$/gi, "Everyone Can Code: Sphero Robot Basics with the Edu App"],
+      [/^Wacky Wednesdays: Polar Bear craft$/gi, "Wacky Wednesdays: Polar Bear Craft"],
     ],
     attendanceNote: [
       SJPL_FRONT_DESK_TICKET_EDIT,
@@ -3710,8 +3712,8 @@ const EDITS = {
         "Learn how to highlight your accomplishments and transferable skills on your resume and decide what belongs in your cover letter.",
       ],
       [
-        "Baby/Toddler Storytime invites children and their caregivers",
-        "Baby / Toddler Storytime invites children and their caregivers",
+        /Baby *\/ *Toddler Storytime invites children and their caregivers/g,
+        "Baby and Toddler Storytime invites children and their caregivers",
       ],
       [
         "This program runs concurrently with our Baby & Toddler Storytime and offers young ones a quieter/low-energy alternative.",
@@ -4588,6 +4590,93 @@ const EDITS = {
           "education and hands-on activities. Games, crafts, experiments, storytelling, role-play, and group projects help " +
           "students think critically, solve problems, use their creativity, and communicate clearly.",
       ],
+      [
+        "Learn the basics of Sphero Bolt robots via app on iPads provided to each participant.",
+        "Learn to control a Sphero Bolt robot with an app. Each participant will have an iPad to use.",
+      ],
+      [
+        "We will cover instructions to roll, aim, control the LEDs, change heading, and detect collisions among other fun activities. " +
+          "Once you have command over the basics, you can also challenge yourself with Sphero instructions through simple coding activities. " +
+          "There are modules/activities of varying levels to accommodate various skill levels.",
+        "Practice aiming the robot, making it roll, controlling its LEDs, changing direction, and detecting collisions. " +
+          "Then try simple coding activities to give the robot instructions. Activities are available for different skill levels.",
+      ],
+      [
+        "Caregivers get a chance to connect. Don't miss out on this chance to celebrate the joys of play while connecting with other families in the community. " +
+          "It's a wonderful way to learn through play and create lasting memories together!",
+        "Caregivers can get to know other families while the children play.",
+      ],
+      [
+        / on Monday-Friday (?=between \d{1,2}:\d{2} [AP]M and \d{1,2}:\d{2} [AP]M to set up a free one-on-one counseling appointment\.)/g,
+        " Monday through Friday ",
+      ],
+      [
+        "Space available. Medicare Without Stress — Free, Unbiased Help. Confused about Medicare? You don't have to figure it out alone.",
+        "Appointments are available.",
+      ],
+      [
+        "Get Help With: Medicare Enrollment. Original Medicare (Part A & B). Medicare Advantage Plans (Part C). " +
+          "Prescription Drug Coverage (Part D). Supplemental Insurance (Medigap). Limited Income Programs for Medicare. " +
+          "Medicare and Medi-Cal Options. Tips for Avoiding Medicare Fraud.",
+        "Counselors can explain Medicare enrollment, Original Medicare (Parts A and B), Medicare Advantage plans (Part C), " +
+          "prescription drug coverage (Part D), and supplemental insurance (Medigap). They can also discuss Medicare programs " +
+          "for people with limited incomes, Medicare and Medi-Cal options, and how to avoid Medicare fraud.",
+      ],
+      [
+        "Bring a book that you have read that fits into our monthly theme. Come for recommendations, reviews and rapport.",
+        "Bring a book you've read that fits the month's theme. Share reviews and recommendations with other readers.",
+      ],
+      [/(All are welcome!) Upcoming Book Themes: (?=January \d+: New Year, New You!)/g, "$1 "],
+      ["New Year, New You!: Kick off", "New Year, New You! Kick off"],
+      ["Romance: Fall in love with a classic romance novel", "Romance. Fall in love with a classic romance novel"],
+      [
+        "Clean out your bookshelf and read a book you have been meaning to read but haven't yet or rediscover a book you may have forgotten about.",
+        "Clear out your bookshelf and pick up a book you've been meaning to read, or rediscover one you'd forgotten about.",
+      ],
+      ["Read a manga, graphic novel or comic book.", "Read a manga, graphic novel, or comic book."],
+      [
+        'Transition to the "spooky season" with sci-fi reads including apocalyptic, cyberpunk, dystopian, time travel, and more.',
+        "Ease into spooky season with apocalyptic fiction, cyberpunk, a dystopian novel, or a time travel story.",
+      ],
+      ["Horror/Gothic literature.", "Horror and Gothic Literature."],
+      ["a contemporary, supernatural or gothic tale.", "a contemporary, supernatural, or Gothic tale."],
+      [
+        "Non-fiction November. Dive into nonfiction and select a true story, memoir or educational text.",
+        "Nonfiction November. Choose a true story, memoir, or educational text.",
+      ],
+      [
+        "Earn community service credit by helping with library programs and promotion and representing teens' perspectives.",
+        "Earn community service credit by helping run and promote library programs and sharing teens' perspectives.",
+      ],
+      [
+        "Learn about teen volunteer opportunities and more by attending our monthly meetings - every Third Wednesday of each month - and have your say!",
+        "Join us on the third Wednesday of each month to learn about volunteer opportunities and have your say.",
+      ],
+      [
+        "San José Public Library Storytimes are in alignment with the City's Education and Digital Literacy Initiative.",
+        "San José Public Library storytimes align with the city's Education and Digital Literacy Initiative.",
+      ],
+      ["Please bring you camera or phone", "Please bring your camera or phone"],
+      [
+        "Santa will try to accommodate as many pictures with children as possible.",
+        "Santa will try to pose for photos with as many children as possible.",
+      ],
+      [
+        "Free. In-person. No registration required. Suitable for intermediate English learners. " +
+          "We invite you to practice your English speaking and listening skills through our weekly conversation club! " +
+          "Each session is conducted in person by a library volunteer. A prompt will be given at the time of instruction, " +
+          "allowing for unscripted conversation beyond the textbook.",
+        "Intermediate English learners can practice speaking and listening at this free weekly conversation club. " +
+          "A library volunteer leads each in-person session and gives the group a prompt to start the conversation. No registration required.",
+      ],
+      [
+        /All supplies will be provided\. December (\d+) - Polar Bear craft\. Free\. No registration required\. While supplies last\./g,
+        "The December $1 project is a polar bear craft. The program is free. No registration required. Materials are available while supplies last.",
+      ],
+      [
+        "Through guided instruction and practice using real competition math problems, participants will learn how to break down problems and solve them step-by-step.",
+        "With guidance, participants will practice breaking down real competition math problems and solving them step by step.",
+      ],
     ],
     blurb: [
       [
@@ -5260,6 +5349,34 @@ const EDITS = {
           "Room.",
         "Write a letter to Santa on special stationery and color your own stamp. Drop your letter in the Santa mailbox in the " +
           "Children's Room.",
+      ],
+      [
+        "Learn Sphero Bolt robot basics by steering a spherical robot through obstacles around the library, using an iPad provided to each participant.",
+        "Use the iPad provided to steer a Sphero Bolt robot through obstacles around the library.",
+      ],
+      [
+        "Bring your child to a weekly playdate where kids practice sharing, taking turns, and imitating play while caregivers connect.",
+        "At this weekly playdate, kids practice sharing, taking turns, and copying each other's actions while caregivers get to know one another.",
+      ],
+      [
+        "Join Wednesday afternoon STEAM Club at Calabazas Library for hands-on projects mixing robots, engineering, science, and making.",
+        "Try hands-on robotics, engineering, and science projects at Calabazas Library's Wednesday afternoon STEAM Club.",
+      ],
+      [
+        "Wiggle, rhyme, and sing along with babies and toddlers through picture books, songs, and fingerplays that build language and play.",
+        "Wiggle, rhyme, and sing with babies and toddlers. Picture books, songs, and fingerplays encourage play and build language skills.",
+      ],
+      [
+        "Volunteer your time helping tidy the library while working off your overdue fines.",
+        "Work off your fines by volunteering to tidy up the library.",
+      ],
+      [
+        "Practice English speaking and listening with a library volunteer through a guided weekly conversation prompt.",
+        "Practice speaking and listening in English during a weekly conversation led by a library volunteer.",
+      ],
+      [
+        "Make a polar bear craft at a free drop-in table where all supplies are provided while they last, no registration needed.",
+        "Drop in to make a polar bear craft. Supplies are free while they last. No registration is needed.",
       ],
     ],
   },
@@ -7079,6 +7196,31 @@ const EDITS = {
         "Hosted by volunteers from the Los Altos Chapter, Daughters of the American Revolution.",
         "Volunteers from the Los Altos Chapter of the Daughters of the American Revolution host the sessions.",
       ],
+      [
+        /Offered by Bob Min, Cpfa, Cepa Certified Plan Fiduciary Advisor Certified Exit Planning Advisor Lpl Registered Representative Ca Insurance License (\d+)\./gi,
+        "The instructor is Bob Min, a Certified Plan Fiduciary Advisor (CPFA), Certified Exit Planning Advisor (CEPA), " +
+          "and LPL registered representative (CA insurance license $1).",
+      ],
+      [
+        "Volunteers will not only help repair your broken items, but will also teach you how to fix things yourself.",
+        "Volunteers will help repair your broken items and show you how to fix them yourself.",
+      ],
+      [
+        "For this session, the following repairs will be offered: Small electrical appliances such as coffeemakers, lamps, etc. " +
+          "Small non-electrical items: mechanical tools, jewelry clasps, etc. Clothes mending: loose buttons, ripped seams, and patching holes.",
+        "They can help with small electrical appliances such as coffeemakers and lamps, as well as small non-electrical items such as " +
+          "mechanical tools and jewelry clasps. They can also sew on loose buttons, mend ripped seams, and patch holes in clothing.",
+      ],
+      [/This program is made possible by the Friends of the Milpitas Library$/g, "$&."],
+      [
+        /Children are invited to a special yoga experience at Campbell Library inspired (?:by )?the Dreamy Downtown Play Space! Through mindful movement, stretching, and breathing, children will be able to explore the joy of wellness\. For children ages (\d+)[-–](\d+)\./g,
+        "Children ages $1–$2 can practice mindful movement, stretching, and breathing at Campbell Library. " +
+          "The Dreamy Downtown Play Space inspired this yoga session.",
+      ],
+      [
+        "and have fun making art together! Program is designed for adults and teens. All materials will be provided.",
+        "and have fun making art together! This workshop is for adults and teens. All materials will be provided.",
+      ],
     ],
     blurb: [
       [", with no registration or sign-up required.", ". No registration is required."],
@@ -7446,6 +7588,22 @@ const EDITS = {
       [
         "Sing along to stories, fingerplays, and rhymes with your little ones at Saratoga Library's storytime.",
         "Share stories, fingerplays, and rhymes with your little ones at Saratoga Library's storytime.",
+      ],
+      [
+        /Learn ten things to review in your finances as the new year begins, in a talk held in Room (\d+)\./g,
+        "Review ten areas of your finances for the new year. The class meets in Room $1.",
+      ],
+      [
+        "Bring a broken item and work with volunteers who repair small electrical appliances like coffeemakers and lamps while showing you how to fix things yourself.",
+        "Bring a broken item to the Repair Cafe. Volunteers can show you how to fix small appliances such as coffeemakers and lamps.",
+      ],
+      [
+        /Stretch, breathe, and move through a kids' yoga session inspired by the Dreamy Downtown Play Space, designed for ages (\d+) to (\d+)\./g,
+        "Kids ages $1 to $2 can stretch, breathe, and move in a yoga session inspired by the Dreamy Downtown Play Space.",
+      ],
+      [
+        /Learn a new board game or bring a favorite to a full day of convention-style open gaming running since (\d{4})\./g,
+        "Learn a new board game or bring a favorite for a full day of open gaming. Bay Area Games Day dates back to $1.",
       ],
     ],
   },
@@ -8379,6 +8537,10 @@ const EDITS = {
       [
         "Meet a sign-language-fluent Santa with an on-site interpreter for deaf and hard-of-hearing families.",
         "Meet Santa, who is fluent in sign language. An interpreter will be on site for deaf and hard-of-hearing families.",
+      ],
+      [
+        "Spend a Valentine's Day family night out with your loved ones at a community center social built around the holiday.",
+        "Celebrate Valentine's Day with a family night out at the community center.",
       ],
     ],
   },
