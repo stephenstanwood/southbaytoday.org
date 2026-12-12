@@ -4948,6 +4948,42 @@ const EDITS = {
         "Make a Christmas-themed button by picking or creating your own design, free and with no registration required.",
         "Choose or create a design for a Christmas button. The activity is free and requires no registration.",
       ],
+      [
+        "Learn JavaScript coding by programming a Sphero Bolt robot on iPads, making it roll, aim, change heading and detect collisions.",
+        "Use JavaScript on an iPad to aim a Sphero Bolt robot and program it to roll, change direction, and detect collisions.",
+      ],
+      [
+        "Hear Christmas stories read aloud at a holiday storytime for children, with festive fun built in.",
+        "Children can listen to Christmas stories read aloud at this holiday storytime.",
+      ],
+      [
+        "Join a monthly evening book club that meets the third Wednesday to discuss a fiction title, with newcomers welcome.",
+        "The evening book club meets on the third Wednesday of each month to discuss fiction. Newcomers are welcome.",
+      ],
+      [
+        "Watch Fratello Marionettes perform their winter show \"The North Pole Review,\" a holiday-themed marionette production staged on a Sunday afternoon.",
+        "Watch Fratello Marionettes perform their holiday puppet show \"The North Pole Review\" on Sunday afternoon.",
+      ],
+      [
+        "Build basic English reading, writing, speaking, and listening skills in a free Overfelt Adult Education class, with a placement test and registration required.",
+        "Practice basic English skills in a free Overfelt Adult Education class on reading, writing, speaking, and listening. Registration and a placement test are required.",
+      ],
+      [
+        /Build towers, spaceships and forts from LEGO bricks, with children under (\d+) accompanied by a parent\./g,
+        "Build towers, spaceships, and forts with LEGO bricks. A parent must accompany children under $1.",
+      ],
+      [
+        "Play board games from a large selection of new and classic titles at Seven Trees Library, with no registration required.",
+        "Choose from new and classic board games at Seven Trees Library. No registration is required.",
+      ],
+      [
+        /Build your own models from LEGO and DUPLO pieces on Saturday morning, with children under (\d+) accompanied by a parent\./g,
+        "Build your own models with LEGO and DUPLO pieces on Saturday morning. A parent must accompany children under $1.",
+      ],
+      [
+        "Practice basic English speaking and listening skills in a beginner class for students, with no registration required.",
+        "Practice speaking and listening in this beginner English class. No registration is required.",
+      ],
     ],
   },
   "Linden Tree Books": {
@@ -6506,6 +6542,17 @@ const EDITS = {
         /Please sign up in person beginning (Tuesday, [A-Z][a-z]+ \d{1,2})(?:st|nd|rd|th) at the Cupertino Library Children's Reference Desk\./g,
         "In-person signup opens $1, at the Cupertino Library Children's Reference Desk.",
       ],
+      [
+        "A magic show by magician Mike Della Penna, inspired by the most magical season of the year! Come warm yourself with a little " +
+          "fun and a whole lot of wonder. Saratoga Library welcomes all ages to this winter magic show.",
+        "Magician Mike Della Penna performs a winter show at Saratoga Library. All ages are welcome.",
+      ],
+      [
+        /A free workshop presented by the Santa Clara County Office of Education and The Reading Program of the Santa Clara County Library District\. This workshop will provide practical and fun tips for parents and caregivers to support their child's early learning skills\. No registration needed\. For parents and caregivers with children (\d+) to (\d+) years old\./g,
+        "Parents and caregivers of children ages $1 to $2 can learn practical ways to support early learning at home. The Santa Clara " +
+          "County Office of Education and The Reading Program of the Santa Clara County Library District offer this free workshop. No " +
+          "registration is required.",
+      ],
     ],
     blurb: [
       [", with no registration or sign-up required.", ". No registration is required."],
@@ -6768,6 +6815,18 @@ const EDITS = {
       [
         /Make your own festive book or gift bag with markers, stencils, and other designs, in a session for teens ages (\d+)-(\d+)\./g,
         "Teens ages $1–$2 can use markers and stencils to decorate a book bag or gift bag with festive designs.",
+      ],
+      [
+        "Watch magician Mike Della Penna perform a winter-themed magic show at Saratoga Library, with a program open to all ages.",
+        "Saratoga Library welcomes all ages to Mike Della Penna's winter magic show.",
+      ],
+      [
+        "Make a surprise art project alongside kids, teens, and adults at this all-ages crafting afternoon, with supplies provided.",
+        "All ages can try a surprise art project at this afternoon craft session. Supplies are provided.",
+      ],
+      [
+        "Pick up practical tips for supporting your child's early learning skills at a free workshop for parents and caregivers, with no registration needed.",
+        "Parents and caregivers can pick up tips for helping children learn at home. The workshop is free, and no registration is required.",
       ],
     ],
   },
@@ -7227,6 +7286,55 @@ const EDITS = {
         "Illegal: A Graphic Novel by Eoin Colfer (Author), Andrew Donkin (Author), Giovanni Rigano (Illustrator)",
         "Illegal: A Graphic Novel by Eoin Colfer and Andrew Donkin, illustrated by Giovanni Rigano",
       ],
+      [
+        "All craft materials will be provided. Children ages three and up, along with their adult caregivers, are invited to participate. Materials will be available while supplies last.",
+        "Children ages three and up can take part with their adult caregivers. All craft materials will be provided while supplies last.",
+      ],
+      // The library flattens the club's reading list into one paragraph. Keep the edition and page count with each title.
+      [
+        /(Ginseng Roots: A Memoir by Craig Thompson \(\d{4}, \d+ pages)\)\. Nonfiction\. USA\./g,
+        "$1, nonfiction, USA).",
+      ],
+      [
+        /(translated by Andrea Rosenberg \(\d{4}, \d+ pages)\)\. Historical nonfiction\. Spain\. Translation\./g,
+        "$1, historical nonfiction, Spain).",
+      ],
+      [
+        "Fiction. Coming-of-age story of young women. Stewart grew up",
+        "This novel follows young women as they come of age. Stewart grew up",
+      ],
+      [
+        "pages). Nonfiction. Julia Wertz lives in Sonoma County.",
+        "pages, nonfiction). Julia Wertz lives in Sonoma County.",
+      ],
+      [
+        "Queer romance graphic novel set in France. Fiction. James Albon is from Scotland.",
+        "This graphic novel tells a queer love story set in France. James Albon is from Scotland.",
+      ],
+      [
+        "Fiction, based on real events. It explores the current plight of undocumented immigrants.",
+        "Based on real events, this novel explores the challenges undocumented immigrants face today.",
+      ],
+      [
+        /pages\)\. Historical nonfiction\. The book explores the infamous Salem witch trials and the long shadows they cast more than (\d+) years later\. USA\./g,
+        "pages, historical nonfiction, USA). The book explores the Salem witch trials and their impact more than $1 years later.",
+      ],
+      [
+        "Fiction, based on real events. The story follows a Korean family separated by the war. Translation.",
+        "This translated novel is based on real events and follows a Korean family separated by the war.",
+      ],
+      [
+        "pages). Nonfiction. A two-wheeled journey across the landscape of America and through the heart and mind of an artist. USA.",
+        "pages, nonfiction, USA). A bike trip across America takes readers into the heart and mind of an artist.",
+      ],
+      [
+        "Meetings are held in person in the Midtown Room at Mitchell Park Library and facilitated by Danièle Archambault. Danièle " +
+          "Archambault, Ph.D. (Linguistics), is a researcher, author, and educator who is interested in comics as a way to document a " +
+          "society's cultural and linguistic landscape.",
+        "The club meets in person in the Midtown Room at Mitchell Park Library. Danièle Archambault, Ph.D. (Linguistics), " +
+          "leads the discussions. She is a researcher, author, and educator interested in how comics document a society's culture and " +
+          "language.",
+      ],
     ],
     blurb: [
       [
@@ -7335,6 +7443,18 @@ const EDITS = {
       [
         "Bring your technology questions or ongoing device problems to Rinconada Library for drop-in help on Tuesday mornings.",
         "Bring your technology questions to Rinconada Library for drop-in help on Tuesday mornings.",
+      ],
+      [
+        "Hear author Anahita Tamaddon read her book Yalda Night and make a Yalda-inspired paper craft.",
+        "Author Anahita Tamaddon reads her book \"Yalda Night.\" Children can make a paper craft inspired by the celebration.",
+      ],
+      [
+        /Join a monthly discussion of a group-chosen graphic novel at Mitchell Park Library, open to readers age (\d+) and up\./g,
+        "Readers ages $1 and up can meet monthly at Mitchell Park Library to discuss a graphic novel the group chooses.",
+      ],
+      [
+        /Sit for a guided (\d+)-minute meditation led by Sara, open to every experience level\./g,
+        "Sara guides a $1-minute seated meditation. All experience levels are welcome.",
       ],
     ],
   },
@@ -7934,6 +8054,14 @@ const EDITS = {
         "Run through downtown streets dressed as Santa Claus, with street closures in effect along the course.",
         "Dress as Santa Claus and run through downtown. Streets along the course will be closed.",
       ],
+      [
+        "Join a community gathering on civil liberties and the Constitution built around the theme \"The Time to Speak Up is Now,\" held Saturday afternoon in the church fellowship hall.",
+        "Join a gathering on civil liberties and the Constitution in the church fellowship hall Saturday afternoon. The theme is \"The Time to Speak Up is Now.\"",
+      ],
+      [
+        "Watch Stanford host North Carolina in a gymnastics meet themed \"Stanford Sticks Together,\" with faculty and staff appreciation.",
+        "Watch Stanford host North Carolina in gymnastics. The \"Stanford Sticks Together\" meet honors faculty and staff.",
+      ],
     ],
     description: [
       [
@@ -8475,6 +8603,14 @@ const EDITS = {
         "Linda presents \"Felicia's Journey\" by William Trevor for discussion at the Monday Morning Book Club.",
       ],
       ["Run through downtown streets dressed as Santa Claus.", "Dress as Santa Claus and run through downtown streets."],
+      [
+        "Annual community event on civil liberties and the Constitution, with the theme \"The Time to Speak Up is Now.\"",
+        "The theme of this annual community event on civil liberties and the Constitution is \"The Time to Speak Up is Now.\"",
+      ],
+      [
+        "Home gymnastics meet against North Carolina, themed 'Stanford Sticks Together' as a Campus Day and faculty and staff appreciation event.",
+        "Stanford hosts North Carolina for a Campus Day gymnastics meet honoring faculty and staff. The theme is \"Stanford Sticks Together.\"",
+      ],
     ],
   },
   "SJSU Events": {

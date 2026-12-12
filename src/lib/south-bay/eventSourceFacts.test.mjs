@@ -220,14 +220,19 @@ test("Yalda Night flags the conflicting reminder without dropping the bilingual 
 test("Palo Alto's graphic novel list keeps the author and publisher corrections through refresh", () => {
   const fixture = new URL("../../../scripts/lib/fixtures/reviewed-event-copy-2026-12-12-workshops-and-meetings.json", import.meta.url);
   const list = JSON.parse(readFileSync(fixture)).cases.find(row => row.refreshed.includes("Lizzy Stewart"));
+  const copy = new URL("../../../scripts/lib/fixtures/reviewed-event-copy-2026-12-12-reading-lists-and-classes.json", import.meta.url);
+  const revised = JSON.parse(readFileSync(copy)).cases.find(row => row.refreshed.includes("Lizzy Stewart"));
   for (const occurrence of list.events) {
     const event = { ...occurrence, source: list.source, description: list.refreshed };
     const fixed = polishReviewedEventCopy(applyVerifiedEventFacts(event));
     const expected = list.reviewed
       .replace("The author, originally from Scotland, lives in London, England.", "Stewart grew up in Plymouth, England, and lives in London.")
       .replace("The Waiting by Keum Suk Gendry-Kim (2021, 247 pages)", "The Waiting by Keum Suk Gendry-Kim (2021, 248 pages)");
-    assert.deepEqual(fixed, { ...event, description: expected });
-    assert.deepEqual(applyVerifiedEventFacts({ ...event, description: list.reviewed }), fixed);
+    assert.equal(revised.refreshed, expected);
+    const retained = applyVerifiedEventFacts({ ...event, description: list.reviewed });
+    assert.deepEqual(retained, { ...event, description: expected });
+    assert.deepEqual(fixed, { ...event, description: revised.reviewed });
+    assert.deepEqual(polishReviewedEventCopy(retained), fixed);
     assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
     for (const update of [
       { source: "Another publisher" }, { title: "Another book club" }, { date: "2027-09-09" },
