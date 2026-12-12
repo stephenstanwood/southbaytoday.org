@@ -71,10 +71,7 @@
     ],
     "schedule": "1st and 3rd Tuesday",
     "sourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/losgatos-pubu/MEET-Packet-2e9e7bfefb53479ba182a6df306eb0d3.pdf",
-    "generatedAt": "2026-12-09T13:12:06.566Z",
-    "carriedForward": true,
-    "carryForwardReason": "source-regressed",
-    "carriedForwardRuns": 3
+    "generatedAt": "2026-12-12T04:49:46.559Z"
   },
   "san-jose": {
     "city": "san-jose",
@@ -141,16 +138,14 @@
       "A proposed pay resolution included an update to reflect the city's $20.05 hourly minimum wage beginning January 1, 2027."
     ],
     "schedule": "Tuesdays",
-    "sourceUrl": "https://sunnyvaleca.legistar.com/MeetingDetail.aspx?GUID=9507AAA5-6B88-4072-BD09-80FEB14B73F0&ID=1351633&Options=&Search=",
-    "generatedAt": "2026-12-09T13:12:06.566Z",
+    "sourceUrl": "https://sunnyvaleca.legistar.com/MeetingDetail.aspx?LEGID=4531&GID=270&G=FA76FAAA-7A74-41EA-9143-F2DB1947F9A5",
+    "generatedAt": "2026-12-12T04:49:48.405Z",
+    "agendaArchiveUrl": "https://www.docketcity.com/ca/sunnyvale/meeting/526096",
     "sourceHealth": {
       "provider": "Legistar",
       "status": "error",
       "detail": "HTTP 403"
-    },
-    "carriedForward": true,
-    "carryForwardReason": "source-regressed",
-    "carriedForwardRuns": 3
+    }
   },
   "cupertino": {
     "city": "cupertino",
@@ -203,7 +198,7 @@
     },
     "carriedForward": true,
     "carryForwardReason": "source-regressed",
-    "carriedForwardRuns": 3
+    "carriedForwardRuns": 4
   },
   "milpitas": {
     "city": "milpitas",

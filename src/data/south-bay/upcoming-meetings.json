@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T04:11:48.340Z",
+  "generatedAt": "2026-12-12T04:49:03.506Z",
   "meetings": {
     "san-jose": {
       "date": "2026-12-15",
@@ -82,19 +82,19 @@
       }
     },
     "santa-clara": {
-      "date": "2026-12-11",
-      "startTime": "15:00",
-      "displayDate": "Fri, Dec 11",
+      "date": "2026-12-15",
+      "startTime": "19:00",
       "bodyName": "City Council and Authorities Concurrent",
-      "closedSession": false,
       "location": "City Hall Council Chambers",
-      "url": "https://santaclara.legistar.com/Calendar.aspx",
+      "url": "https://santaclara.legistar.com/DepartmentDetail.aspx?GUID=32E11AAE-9E2A-411B-97B2-D576D68DEF1B&ID=35649&Mode=MainBody",
+      "closedSession": false,
       "agendaItems": [],
+      "displayDate": "Tue, Dec 15",
       "confirmation": {
         "status": "confirmed",
-        "provider": "City of Santa Clara legislative public meetings calendar",
-        "observedDate": "2026-12-11",
-        "sourceUrl": "https://santaclara.legistar.com/Calendar.aspx"
+        "provider": "City of Santa Clara December council calendar",
+        "observedDate": "2026-12-15",
+        "sourceUrl": "https://santaclara.legistar.com/DepartmentDetail.aspx?GUID=32E11AAE-9E2A-411B-97B2-D576D68DEF1B&ID=35649&Mode=MainBody"
       }
     },
     "palo-alto": {
@@ -359,16 +359,30 @@
       "provider": "Legistar",
       "status": "error",
       "detail": "Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403: https://santaclara.legistar.com/Calendar.aspx",
-      "retainedDates": [
-        "2026-12-11"
-      ]
+      "partialCoverage": true,
+      "lastStarted": {
+        "date": "2026-12-11",
+        "startTime": "15:00",
+        "displayDate": "Fri, Dec 11",
+        "bodyName": "City Council and Authorities Concurrent",
+        "closedSession": false,
+        "location": "City Hall Council Chambers",
+        "url": "https://santaclara.legistar.com/Calendar.aspx",
+        "agendaItems": [],
+        "confirmation": {
+          "status": "confirmed",
+          "provider": "City of Santa Clara legislative public meetings calendar",
+          "observedDate": "2026-12-11",
+          "sourceUrl": "https://santaclara.legistar.com/Calendar.aspx"
+        }
+      }
     },
     "palo-alto": {
       "provider": "City of Palo Alto public calendar",
       "status": "error",
-      "detail": "Missing Palo Alto event directory results",
+      "detail": "Palo Alto event directory returned no results",
+      "partialCoverage": true,
       "retainedDates": [
-        "2026-12-14",
         "2027-01-11"
       ]
     },
