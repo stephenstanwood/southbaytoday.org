@@ -1229,8 +1229,8 @@ const CORRECTIONS = [
     },
     appendAttendanceNote: "Admission is for ages 2 and up. The performance runs 1 hour and 40 minutes, including intermission.",
   },
-  // The Huddle's live December calendar gives Saturday, December 12, noon to
-  // 2 PM, and links to RSVP. PAL's November newsletter and event page say Friday.
+  // The Huddle and Pacific Art League now agree on Saturday, December 12,
+  // noon to 2 PM. Only the older newsletter copies still say Friday.
   // https://visit.withgoogle.com/events/?location=the-huddle
   // https://www.pacificartleague.org/community-events/bookpage-ornament
   {
@@ -1251,11 +1251,11 @@ const CORRECTIONS = [
         sourceUrl: "https://visit.withgoogle.com/events/?location=the-huddle",
         date: "2026-12-12",
         time: "12:00 PM",
-        checkedAt: "2026-12-02T08:12:02.000Z",
+        checkedAt: "2026-12-12T09:13:54.726Z",
       },
     },
     copyReplacements: [[/\bGoogle Visitor Center\b/g, "Huddle at Google Visitor Experience"]],
-    appendAttendanceNote: "Google's venue calendar lists Saturday, December 12 and links to RSVP. Pacific Art League's calendar still lists Friday, December 11.",
+    appendAttendanceNote: "Google Visitor Experience and Pacific Art League both list Saturday, December 12. Google provides an RSVP link.",
   },
   // Sunnyvale's bulletin gives the center and start. Its booking page says
   // tickets must be purchased in advance and lists timed arrival windows.
@@ -2639,6 +2639,14 @@ const CORRECTIONS = [
       description: "A cappella quartet Kings Return performs arrangements that draw on jazz, gospel, R&B, and pop.",
       blurb: "Hear Kings Return sing a cappella at the Carriage House Theatre.",
     },
+    {
+      date: "2027-02-04", title: "Daniel Lanois",
+      url: "https://my.montalvoarts.org/3119/3162",
+      programUrl: "https://montalvoarts.org/experience/carriage-house-concerts/daniel-lanois/",
+      startTime: "7:30 PM",
+      description: "Songwriter and producer Daniel Lanois performs at Montalvo's Carriage House Theatre.",
+      blurb: "Hear Daniel Lanois perform live in a Thursday evening concert at Montalvo's Saratoga arts campus.",
+    },
   ].map(({ date, title, url, programUrl, aliasUrls = [], startTime, description, blurb }) => ({
     date, url,
     aliasUrls: [`${url}?promo=`, programUrl, `${programUrl}?promo=`, ...aliasUrls],
@@ -3944,6 +3952,8 @@ const CORRECTIONS = [
     ["2027-01-23", "mens-basketball-san-jose-state-vs-nevada-7249"],
     // https://sjsuspartans.com/boxscore/9093
     ["2027-01-27", "womens-basketball-san-jose-state-vs-wyoming-5420"],
+    // https://sjsuspartans.com/boxscore/8953
+    ["2027-02-02", "mens-basketball-san-jose-state-vs-new-mexico-2108"],
   ].map(([date, slug]) => ({
     date,
     matches: event => event.source === "SJSU Events" && event.city === "san-jose" && !event.virtual
@@ -3983,6 +3993,11 @@ const CORRECTIONS = [
         ? { venue: null, attendanceStatus: "needs-confirmation" } : {}),
       registration: event.registration ?? REGISTRATION_REQUIRED,
     }),
+    // The campus listing describes the jobs after the employer's marketing introduction.
+    copyReplacements: [[
+      /^STACK Infrastructure \(STACK\) provides digital infrastructure to scale the world['’]s most innovative companies\.$/i,
+      "STACK Infrastructure is recruiting for jobs in critical infrastructure and data center operations.",
+    ]],
     appendAttendanceNote: "Book a 30-minute interview on January 27 or 28. Slots run from 9 AM to 6 PM both days. Bring a résumé and photo ID. Check the organizer's signup page for the location.",
   },
   // The Tax Institute's agenda and fees page confirm January 29, 2027.

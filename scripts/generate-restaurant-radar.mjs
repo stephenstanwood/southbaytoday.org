@@ -105,9 +105,8 @@ function formatAddress(raw) {
 // otherwise be published as a restaurant name. Real examples that shipped to the
 // Food tab: "Occupancy Certificate", "Permit To Final For 23-126633", "Code -",
 // "Permit To Allow Completion -Kushinari". These describe the paperwork, not the
-// business. Reject them so the item falls through to the Google Places lookup
-// (which resolves the real tenant from the address) or drops at render time.
-// Missing > wrong.
+// business. Leave unnamed buildouts out of the display unless a verified
+// override identifies the tenant.
 const PERMIT_PROCESS_PATTERNS = [
   /^permit\b/i,                       // "Permit To Final For …", "Permit To Allow Completion -…"
   /^code\b/i,                         // "Code - Demo Covered Patio" → "Code -"
@@ -167,6 +166,8 @@ function extractName(raw) {
   // leaves a dangling "New" that the next replace clears.
   // "Landlord Work" is the shell built for a coming tenant, so the tenant's
   // name is what's left: "Haidilao Landlord Work #A259" → "Haidilao".
+  // San José puts the work scope after the name in sign and canopy permits.
+  s = s.replace(/\s+(?:LED\s+)?channel\s+letters?\s+signs?$|\s+metal\s+canop(?:y|ies)$/i, "").trim();
   s = s.replace(/\s+(Interior|Restaurant|Tenant|Improvement|Ti|Demo|Sign|Illuminated|Construction|Tbd|Landlord)\b.*$/i, "").trim();
   // Strip dangling permit words left after previous stripping (e.g. "Pollo Loco New" ← from "New Sign")
   s = s.replace(/\s+(New|Old|Existing|Remodel)\s*$/i, "").trim();
@@ -179,8 +180,7 @@ function extractName(raw) {
   // Anchored ^…$ — only fires when the WHOLE extracted name is the generic word, so a
   // real "Halal Guys" or "Pizza My Heart" is untouched. The cuisine adjectives matter
   // because "Indian (Bepm100%) Restaurant Ti" strips down to a bare "Indian", which
-  // shipped to the Food tab as a restaurant name. Missing > wrong: returning null sends
-  // it to the Google Places lookup that resolves the real tenant from the address.
+  // shipped to the Food tab as a restaurant name. Keep generic permits unnamed.
   const generic =
     /^(demo|demolition|n\/a|restaurant|kitchen|bar|cafe|bakery|food|deli|grill|market|coffee|boba|pizza|sushi|seafood|bbq|indian|chinese|mexican|thai|italian|japanese|korean|vietnamese|mediterranean|greek|american|asian|halal)$/i;
   if (generic.test(s)) return null;
@@ -344,7 +344,10 @@ export async function generateRestaurantRadar({ fetchImpl = fetch, sleep, output
   // Enrich SJ items missing names using Google Places (best-effort)
   const topSjItems = items.slice(0, 15);
   if (placesApiKey) {
-    const unnamed = topSjItems.filter((it) => !it.name);
+    // An address search can return a former tenant or a nearby business.
+    // San José permit 2026-149399-CI at 4126 Monterey Rd says only "Restaurant TI".
+    // Places returned La Costa, while county plan SR0883554 names Be Hai Que Nha.
+    const unnamed = topSjItems.filter((it) => !it.name && it.signal !== "opening");
     if (unnamed.length > 0) {
       console.log(`\n  🔍 Looking up ${unnamed.length} unnamed SJ permit locations via Google Places…`);
       for (const item of unnamed) {

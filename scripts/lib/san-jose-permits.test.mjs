@@ -76,6 +76,30 @@ test("both real generators use the download and retire Permit View publication",
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
+test("an address search cannot name the tenant of a generic restaurant buildout", async (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "sbt-restaurant-permit-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const outputPath = join(dir, "radar.json");
+  const record = ["4126 MONTEREY RD, SAN JOSE CA", "2026-149399-CI", "Commercial/Industrial",
+    "(BEPM 100%) RESTAURANT TI", "Tenant Improvement", "Restaurant", "11/30/2026 12:00:00 AM",
+    "0", "200000", ""];
+  const requests = [];
+  await generateRestaurantRadar({
+    now: new Date("2026-12-12T04:18:06Z"), sleep: noSleep, outputPath, placesApiKey: "test",
+    fetchImpl: async (url) => {
+      requests.push(url);
+      return url === SAN_JOSE_PERMITS_CSV_URL
+        ? new Response(csv([record]))
+        : Response.json({ candidates: [{ name: "Other tenant" }] });
+    },
+  });
+  assert.deepEqual(requests, [SAN_JOSE_PERMITS_CSV_URL]);
+  const [permit] = JSON.parse(readFileSync(outputPath)).items;
+  assert.equal(permit.id, "2026-149399-CI");
+  assert.equal(permit.name, null);
+  assert.equal(permit.valuation, 200000);
+});
+
 test("labels garage conversions by the city's ADU subtype without changing housing counts", async () => {
   const dir = mkdtempSync(join(tmpdir(), "sbt-permit-adu-test-"));
   const garage = ["400 EXAMPLE ST, SAN JOSE CA", "example-adu", "Single Family",

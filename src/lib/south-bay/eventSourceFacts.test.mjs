@@ -405,10 +405,11 @@ test("Cupertino's December 17 neighborhood meeting is categorized as community",
   assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
 });
 
-test("SJSU calendar corrections retain verified January venue and admission details", () => {
+test("SJSU calendar corrections retain verified venue and admission details", () => {
   for (const [date, slug, time] of [
     ["2027-01-23", "mens-basketball-san-jose-state-vs-nevada-7249", "2:00 PM"],
     ["2027-01-27", "womens-basketball-san-jose-state-vs-wyoming-5420", "7:00 PM"],
+    ["2027-02-02", "mens-basketball-san-jose-state-vs-new-mexico-2108", "7:00 PM"],
   ]) {
     const listing = {
       source: "SJSU Events",
@@ -448,6 +449,7 @@ test("STACK interview signup shows both organizer dates and requires a confirmed
     source: "SJSU Events",
     date: "2027-01-27",
     url: "https://events.sjsu.edu/event/stack-infrastructure-hiring-event",
+    description: "Stack Infrastructure (STACK) provides digital infrastructure to scale the world's most innovative companies.",
     venue: "TBD",
     address: "",
   };
@@ -456,6 +458,8 @@ test("STACK interview signup shows both organizer dates and requires a confirmed
   assert.equal(requiresAttendanceConfirmation(event), true);
   assert.equal(requiresAdvanceRegistration(event), true);
   assert.match(event.attendanceNote, /30-minute interview on January 27 or 28/);
+  assert.match(event.description, /critical infrastructure and data center operations/);
+  assert.doesNotMatch(event.description, /most innovative/);
   assert.deepEqual(applyVerifiedEventFacts(event), event);
 
   const sourceUpdate = { ...listing, venue: "New Venue", address: "1 Example Way", registration: "full" };
@@ -1625,7 +1629,8 @@ test("the Huddle's dated calendar corrects the ornament workshop on refresh and 
   assert.equal(corrected.occurrenceEvidence?.date, corrected.date);
   assert.equal(corrected.occurrenceEvidence?.time, corrected.time);
   assert.match(corrected.description, /Huddle at Google Visitor Experience/);
-  assert.match(corrected.attendanceNote, /December 12.*RSVP.*December 11/);
+  assert.match(corrected.attendanceNote, /December 12.*RSVP/);
+  assert.doesNotMatch(corrected.attendanceNote, /Friday|December 11/);
   assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
 
   const roundupCopy = {
@@ -4548,6 +4553,7 @@ test("dated Montalvo concerts agree across the newsletter and box office", () =>
     ["2026-12-10", "Irish Christmas in America", "3113/3157", "irish-christmas-2"],
     ["2027-01-21", "Five for Fighting with String Quartet", "3114/3159", "five-for-fighting"],
     ["2027-01-29", "Kings Return", "2693/2710", "kings-return"],
+    ["2027-02-04", "Daniel Lanois", "3119/3162", "daniel-lanois"],
   ]) {
     const newsletter = {
       date, title, time: "7:30 PM", city: "saratoga", category: "arts", venue: "Carriage House",

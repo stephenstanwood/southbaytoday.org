@@ -278,6 +278,21 @@ function endsAtLooksLikeAClosingTime(startsAt, endsAt) {
   return span > 0 && span <= MAX_INBOUND_SPAN_MS;
 }
 
+// A newsletter can supply yesterday's date for a corrected occurrence or
+// only day one of a verified run. Keep the original timestamps for identity.
+// An extracted endsAt can be a course deadline, so it cannot extend a listing.
+export function isCurrentInboundEvent(event, today) {
+  if (event?.status === "rejected") return false;
+  const date = String(event?.startsAt || "").slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
+  if (date >= today) return true;
+  const verified = applyVerifiedEventFacts({
+    source: "City Newsletter", city: event.cityKey, date,
+    title: event.title, venue: event.location, url: event.sourceUrl,
+  });
+  return verified.date >= today || (verified.ongoing === true && verified.endDate >= today);
+}
+
 export function normalizeInboundEventPresentation(event) {
   const source = {
     date: String(event?.startsAt || "").slice(0, 10),

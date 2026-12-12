@@ -13,6 +13,12 @@ test("extractName pulls real business names out of permit foldernames", () => {
   assert.equal(extractName("Jc'S Bbq (Bepm 100%) Interior Ti"), "JC's BBQ");
 });
 
+test("sign and canopy work stay out of restaurant names", () => {
+  assert.equal(extractName("KOKO (E 100%) LED CHANNEL LETTER SIGN"), "Koko");
+  assert.equal(extractName("CHICK-FIL-A (BE 100%) METAL CANOPIES"), "Chick-fil-A");
+  assert.equal(extractName("Metal Cafe (BEPM 100%) TI"), "Metal Cafe");
+});
+
 test("extractName reads the coming tenant out of landlord shell work", () => {
   // Live San Jose FOLDERNAME, issued 2026-10-27 at 2855 Stevens Creek Blvd.
   assert.equal(extractName("(Bep100%) Haidilao Landlord Work #A259"), "Haidilao");

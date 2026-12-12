@@ -13,7 +13,9 @@ test("Winter Wonder Market covers both days and distinguishes the paid lounge fr
     location: "South Hall, Downtown San Jose", description: "Shop for gifts from local artists.",
     sourceUrl: "https://www.sanjosemade.com/pages/winter-wonder-market-2026",
   };
-  const get = (today) => fetchInboundEvents({ today, events: [market] }).map(e => applyVerifiedEventFacts(e));
+  const get = (today) => fetchInboundEvents({
+    today, events: [market].filter(e => isCurrentInboundEvent(e, today)),
+  }).map(e => applyVerifiedEventFacts(e));
   const [sat] = get("2026-12-11");
   const [sun] = get("2026-12-13");
   assert.equal(sat.id, sun.id);
@@ -29,6 +31,32 @@ test("Winter Wonder Market covers both days and distinguishes the paid lounge fr
   assert.equal(inferCategory("Live Music at Winter Wonder Market", "", "", "South Hall"), "music");
   const separate = { title: "Kitten Lounge", date: sat.date, url: market.sourceUrl, cost: "paid" };
   assert.deepEqual(applyVerifiedEventFacts(separate), separate);
+});
+
+test("a verified workshop survives both newsletter date filters until its corrected day ends", () => {
+  const raw = {
+    id: "ornaments", cityKey: "mountain-view", title: "Bookpage Ornament Workshop",
+    startsAt: "2026-12-11T12:00:00-08:00", endsAt: "2026-12-11T14:00:00-08:00",
+    location: "Google Visitor Center", sourceUrl: "https://go.levitate.ai/community-events?t=example",
+  };
+  const get = today => fetchInboundEvents({
+    today, events: [raw].filter(event => isCurrentInboundEvent(event, today)),
+  }).map(event => applyVerifiedEventFacts(event));
+  const [before] = get("2026-12-11");
+  const [today] = get("2026-12-12");
+  assert.equal(today.id, before.id);
+  assert.deepEqual(today, before);
+  assert.equal(today.occurrenceEvidence.date, "2026-12-12");
+  assert.equal(today.date, "2026-12-12");
+  assert.equal(today.venue, "The Huddle at Google Visitor Experience");
+  assert.equal(today.time, "12:00 PM");
+  assert.equal(isCurrentInboundEvent(raw, "2026-12-13"), false);
+  assert.deepEqual(fetchInboundEvents({ today: "2026-12-13", events: [raw] }), []);
+  assert.equal(isCurrentInboundEvent({ ...raw, status: "rejected" }, "2026-12-12"), false);
+  assert.equal(isCurrentInboundEvent({ ...raw, cityKey: "palo-alto" }, "2026-12-12"), false);
+  assert.equal(isCurrentInboundEvent({
+    ...raw, title: "Other event", endsAt: "2027-01-11T14:00:00-08:00",
+  }, "2026-12-12"), false);
 });
 
 test("Santa Run registration and starting lines stay specific to the December 13 race", () => {
@@ -258,6 +286,7 @@ test("Stanford's soccer ticket pages supply real starts and Cagan Stadium before
 
 import {
   inboundClock,
+  isCurrentInboundEvent,
   JEREMY_FREY_EXHIBITION_URL,
   PAPAHUGS_OCCURRENCE_URL,
   SJ_GIANTS_JAPANESE_HERITAGE_2026_07_26_URL,

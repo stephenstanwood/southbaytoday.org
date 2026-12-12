@@ -23,7 +23,7 @@ import {
   VIRTUAL_ADDRESS_SIGNALS,
 } from "./social/lib/content-rules.mjs";
 import { unwrapMany, isTrackerUrl } from "../src/lib/south-bay/unwrapTrackerUrl.mjs";
-import { publicInboundEventLinks } from "./lib/inbound-event-normalize.mjs";
+import { isCurrentInboundEvent, publicInboundEventLinks } from "./lib/inbound-event-normalize.mjs";
 import { inboundReadProblems } from "./lib/inbound-shard-health.mjs";
 import { applyVerifiedEventFacts } from "../src/lib/south-bay/eventSourceFacts.mjs";
 
@@ -159,13 +159,9 @@ const unique = events.filter((e) => {
 events.length = 0;
 events.push(...unique);
 
-// Only keep events that are still in the future and approved (or new — we trust the extractor)
+// Apply verified date changes before the snapshot drops yesterday's rows.
 const today = todayPT();
-const fresh = events.filter((e) => {
-  if (e.status === "rejected") return false;
-  const date = (e.startsAt || "").slice(0, 10);
-  return date >= today;
-});
+const fresh = events.filter((event) => isCurrentInboundEvent(event, today));
 
 // Systematic normalization so the inbound file matches the upcoming-events
 // hygiene guarantees. Title-case acronyms + auto-flag virtual events — the

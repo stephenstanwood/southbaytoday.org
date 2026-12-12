@@ -11466,7 +11466,6 @@ function fetchInboundEvents({ events: suppliedEvents, today = todayPT() } = {}) 
       const ongoing = presentation.ongoing && presentation.endDate >= today;
       const eventStart = ongoing && presentation.startDate ? presentation.startDate : sourceDate;
       const dateKey = ongoing && eventStart < today ? today : eventStart;
-      if (dateKey < today) { skipPast++; continue; }
       // The extractor occasionally omits cityKey even for senders it normally
       // identifies correctly. Recover only from exact official sender addresses;
       // unknown publishers still fail closed instead of guessing from prose.
@@ -11574,7 +11573,7 @@ function fetchInboundEvents({ events: suppliedEvents, today = todayPT() } = {}) 
       venueName = presentation.venue || cleanVenue(venueName) || null;
       const image = inboundImageForEvent(e);
 
-      out.push({
+      const listing = {
         id: h("inbound", e.id, sourceDate, e.title),
         title: e.title,
         date: dateKey,
@@ -11593,7 +11592,12 @@ function fetchInboundEvents({ events: suppliedEvents, today = todayPT() } = {}) 
         ...(presentation.virtual === true ? { virtual: true } : {}),
         ...(image ? { image } : {}),
         kidFriendly,
-      });
+      };
+      // Some date corrections require the resolved city and source. Check
+      // those before expiring the row, keeping its original newsletter ID.
+      const occurrence = dateKey < today ? applyVerifiedEventFacts(listing) : listing;
+      if (occurrence.date < today) { skipPast++; continue; }
+      out.push(occurrence);
     }
     console.log(`  ✅ Inbound events: ${out.length} events (skipped ${skipBlocked} blocked, ${skipCity} out-of-area, ${skipPast} past)`);
     return out;
