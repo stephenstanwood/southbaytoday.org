@@ -3,8 +3,43 @@ import test from "node:test";
 import { capUpcomingEventSources, fetchInboundEvents, inferCategory } from "../generate-events.mjs";
 import { fuzzyDedupEvents } from "../../src/lib/south-bay/eventFuzzyDedup.mjs";
 import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFacts.mjs";
+import { polishReviewedEventCopy } from "../../src/lib/south-bay/eventCopyEdits.mjs";
 import { VIRTUAL_TITLE_SIGNALS } from "../social/lib/content-rules.mjs";
 import { classifyAudienceAge } from "../../src/lib/south-bay/audienceAge.mjs";
+
+test("December newsletter listings retain verified admission through import and copy review", () => {
+  const [craft, mixer] = fetchInboundEvents({ today: "2026-12-12", events: [
+    {
+      id: "craft", cityKey: "santa-clara", title: "Kids Crafts at Central Park Library",
+      startsAt: "2026-12-15T16:00:00-08:00", location: "Central Park Library - Edinger Room, 2635 Homestead Road",
+      sourceUrl: "https://www.santaclaraca.gov/Home/Components/Calendar/Event/115423/",
+      description: "Free drop-in crafts for children and their families, where kids make something to take home.",
+    },
+    {
+      id: "mixer", cityKey: "san-jose", title: "Downtown Happy Hour",
+      startsAt: "2026-12-17T17:00:00-08:00", location: "MINIBOSS, Downtown San Jose",
+      sourceUrl: "https://www.eventbrite.com/e/downtown-san-jose-happy-hour-december-2026-tickets-2005928222311?aff=erelpanelorg",
+      description: "A holiday happy hour to meet San Jose professionals and special guests, hosted by the San Jose Downtown Association, Rotary Club of San Jose, Visit San Jose and the San Jose Silicon Valley Chamber of Commerce. Free; RSVP via Eventbrite.",
+    },
+  ] });
+  const review = event => polishReviewedEventCopy(applyVerifiedEventFacts(event));
+  for (const row of [craft, mixer]) {
+    const corrected = review(row);
+    assert.equal(corrected.cost, "free");
+    assert.equal(corrected.id, row.id);
+    assert.deepEqual(review(corrected), corrected);
+    assert.equal(review({ ...row, cost: "paid" }).cost, "paid");
+    assert.equal(review({ ...row, description: "Free gifts with paid admission." }).cost, null);
+    assert.equal(review({ ...row, date: "2027-01-15" }).cost, null);
+  }
+  const corrected = review(mixer);
+  assert.equal(corrected.address, "52 East Santa Clara Street, San Jose, CA 95113");
+  assert.match(corrected.attendanceNote, /under 21.*parent or legal guardian/);
+  assert.match(corrected.description, /Team San Jose, and/);
+  assert.deepEqual(review(polishReviewedEventCopy(mixer)), corrected);
+  assert.equal(review({ ...mixer, address: "Updated location" }).address, "Updated location");
+  assert.equal(review({ ...mixer, attendanceNote: "21+ only." }).attendanceNote, "21+ only.");
+});
 
 test("Winter Wonder Market covers both days and distinguishes the paid lounge from free entry", () => {
   const market = {

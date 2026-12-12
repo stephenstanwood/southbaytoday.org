@@ -8870,10 +8870,9 @@ const EDITS = {
         "Stanford hosts North Carolina for a Campus Day gymnastics meet honoring faculty and staff. The theme is \"Stanford Sticks Together.\"",
       ],
       [
-        "A holiday happy hour to meet San Jose professionals and special guests, hosted by the San Jose Downtown Association, Rotary Club " +
-          "of San Jose, Visit San Jose and the San Jose Silicon Valley Chamber of Commerce. Free; RSVP via Eventbrite.",
+        /A holiday happy hour to meet San Jose professionals and special guests, hosted by the San Jose Downtown Association, Rotary Club of San Jose, (Visit|Team) San Jose and the San Jose Silicon Valley Chamber of Commerce\. Free; RSVP via Eventbrite\./g,
         "Meet San Jose professionals and special guests at a holiday happy hour. The San Jose Downtown Association, Rotary Club of San " +
-          "Jose, Visit San Jose, and the San Jose Silicon Valley Chamber of Commerce host the event. Admission is free. RSVP via Eventbrite.",
+          "Jose, $1 San Jose, and the San Jose Silicon Valley Chamber of Commerce host the event. Admission is free. RSVP via Eventbrite.",
       ],
     ],
   },

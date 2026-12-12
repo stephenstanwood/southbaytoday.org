@@ -259,6 +259,35 @@ function scuHomeGameFacts(event, url) {
 const SCU_USF_TICKETS = "https://scubroncos.scu.edu/events/santa-clara-mens-basketball-vs-san-francisco-xntoyc";
 
 const CORRECTIONS = [
+  // The Dec 11 city newsletter calls this a free drop-in program. Don't
+  // infer free admission from giveaways in other newsletter listings.
+  {
+    date: "2026-12-15",
+    matches: event => event.source === "City Newsletter" && event.city === "santa-clara"
+      && event.url === "https://www.santaclaraca.gov/Home/Components/Calendar/Event/115423/"
+      && !event.cost && !event.costNote
+      && /^(?:Free drop-in crafts for children and their families|Children and their families can drop in to make a free craft)\b/i.test(event.description || ""),
+    facts: { cost: "free" },
+  },
+  // The Downtown Association's ticket page names Team San Jose, lists
+  // $0 admission and gives the under-21 rule for this gathering.
+  // https://www.eventbrite.com/e/downtown-san-jose-happy-hour-december-2026-tickets-2005928222311
+  {
+    date: "2026-12-17",
+    matches: event => event.source === "City Newsletter" && event.venue === "MINIBOSS" && !event.virtual
+      && !/\b(?:21\+|21 (?:and|or) (?:over|older)\b|adults only\b|no minors\b)/i.test(sourceText(event))
+      && /^https:\/\/www\.eventbrite\.com\/e\/downtown-san-jose-happy-hour-december-2026-tickets-2005928222311(?:[/?#]|$)/.test(event.url || ""),
+    facts: event => ({
+      ...(!event.cost && !event.costNote && /(?:^|\. )(?:Free;|Admission is free\.) RSVP via Eventbrite\.$/.test(event.description || "")
+        ? { cost: "free" } : {}),
+      ...(event.address === "MINIBOSS, Downtown San Jose" ? { address: "52 East Santa Clara Street, San Jose, CA 95113" } : {}),
+    }),
+    copyReplacements: [[
+      "Rotary Club of San Jose, Visit San Jose",
+      "Rotary Club of San Jose, Team San Jose",
+    ]],
+    appendAttendanceNote: "Guests under 21 must come with a parent or legal guardian.",
+  },
   // The library's signup panel and description disagree. Keep the notice
   // specific to the conflicting wording on this occurrence.
   {
@@ -2382,7 +2411,9 @@ const CORRECTIONS = [
       endTime: "3:00 PM",
       cost: "paid", costNote: "$39 general, $59 premium, $10 young audience", registration: REGISTRATION_REQUIRED,
     },
-    appendAttendanceNote: "Single-concert ticket sales open November 23.",
+    // https://pwchorus.org/concert/winter2026/ lists the talk for both performances.
+    appendAttendanceNote: "The pre-concert talk starts 30 minutes before the performance.",
+    copyReplacements: [["Single-concert ticket sales open November 23. ", ""]],
   },
   {
     // This edition is an open gathering for reading, crafts, and conversation.

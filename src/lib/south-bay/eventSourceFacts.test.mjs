@@ -5278,10 +5278,12 @@ test("the December 12 Peninsula Women's Chorus concert keeps the published finis
     cost: "paid",
     costNote: "$39 general, $59 premium, $10 young audience",
     registration: "required",
-    attendanceNote: "Single-concert ticket sales open November 23.",
+    attendanceNote: "The pre-concert talk starts 30 minutes before the performance.",
   };
   assert.deepEqual(applyVerifiedEventFacts(concert), fixed);
   assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+  const retained = { ...fixed, attendanceNote: "Doors open early. Single-concert ticket sales open November 23." };
+  assert.equal(applyVerifiedEventFacts(retained).attendanceNote, "Doors open early. " + fixed.attendanceNote);
   assert.equal(applyVerifiedEventFacts({ ...concert, registration: "full" }).registration, "full");
   const otherPerformance = { ...concert, date: "2026-12-11", url: fixed.url };
   assert.deepEqual(applyVerifiedEventFacts(otherPerformance), otherPerformance);
