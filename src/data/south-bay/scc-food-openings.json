@@ -8,7 +8,7 @@
     "updatedAt": "2026-12-11T14:56:24.000Z",
     "ageDays": 0,
     "newestRawInspection": "2026-12-10",
-    "newestEligibleInspection": "2026-12-10",
+    "newestEligibleInspection": "2026-12-08",
     "eligibleStatus": "recent"
   },
   "opened": [
@@ -32,18 +32,6 @@
     }
   ],
   "inspections": [
-    {
-      "id": "inspection-SR0876225",
-      "name": "Reco Gas & Mini Mart",
-      "address": "1645 Tully Rd",
-      "cityId": "san-jose",
-      "cityName": "SAN JOSE",
-      "inspectionDate": "2026-12-10",
-      "sourceId": "SR0876225",
-      "status": "inspection-complete",
-      "blurb": null,
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0876225-450.webp"
-    },
     {
       "id": "inspection-SR0884144",
       "name": "Qamaria Yemeni Coffee",
@@ -201,18 +189,6 @@
       "sourceId": "SR0884723",
       "blurb": "Food business planned on El Camino Real in Santa Clara.",
       "photoRef": "places/ChIJkQw9OzfJj4AR2J4FzujomJE/photos/AWCwydhzbvaezUOtxH014W9RUKtwniRxrFpLY5o_q5U61QT_hJNhNmqehQnBgZb8-xd9XMP0G67qKMxVlppjmKjx_t4O6jpWxKxPgyjjaXLfWaW4wzZrOPSYpoG9n8a1s5eDCRI1KGkJ_4lU4z53v_nV0zDxuksv-3cWD8eIo6uwJS81waCQ-tfFFTzzkrdhnjjOSHYergzrXht01etWV2H4S_mx0f8bMhmeMjneTXnKztyxgizkDRiHa5bAsbFVnJSDkCGpzF6cpTXwoafec2EK5rf99H0XfnmebcotWyYK9VIJY8dj_E1fEoUV3cXpiWXxofg-1BBX2jkZQaQqsxd-3voZf8Z2sTBI9U0xrKtzLGsq-B4nMtRoQcHeL4FpWL_wFSybZzb48WzVb6njy2Lhth5vw2NfGTB_vRU7w3vP7SoO-81azriDqCTTlYD6NU8h"
-    },
-    {
-      "id": "soon-SR0886984",
-      "name": "Three Sisters Bar - Pavilion Satelite Mobile Bar",
-      "address": "170 W Saint John St. #141",
-      "cityId": "san-jose",
-      "cityName": "SAN JOSE",
-      "date": "2026-12-10",
-      "status": "coming-soon",
-      "sourceId": "SR0886984",
-      "blurb": "Mobile bar business planned on West Saint John Street in San Jose.",
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886984-450.webp"
     },
     {
       "id": "soon-SR0887045",

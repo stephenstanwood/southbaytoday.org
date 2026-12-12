@@ -562,7 +562,7 @@ test("canonical food data ships business names, not permit jargon", () => {
 
   // A pumps-and-snacks counter is not a restaurant opening, brand word or not.
   const fuelMarts = names.filter((name) => (
-    /\bfast\s*fill\b|\bgas\s*(?:&|and)\s*wash\b|\bfuel\s+(?:mart|stop|center)\b/i.test(name)
+    /\bfast\s*fill\b|\bgas\s*(?:&|and)\s*(?:wash|mini[ -]?mart)\b|\bfuel\s+(?:mart|stop|center)\b/i.test(name)
   ));
   assert.deepEqual(fuelMarts, []);
 
@@ -631,6 +631,29 @@ test("an existing restaurant's kitchen upgrade is not a coming opening", () => {
   };
   assert.equal(shouldSkip(record), true);
   assert.equal(shouldSkip({ ...record, business_name: "ZINGSTERS" }), false);
+});
+
+test("gas station mini marts stay out without excluding independent markets", () => {
+  const record = {
+    business_name: "E- RECO GAS & MINI MART",
+    site_location: "1645 TULLY RD., SAN JOSE CA 95122",
+    city: "SAN JOSE",
+    record_id: "SR0876225",
+  };
+  assert.equal(shouldSkip(record), true);
+  assert.equal(shouldSkip({ ...record, business_name: "GAS AND MINI-MART" }), true);
+  assert.equal(shouldSkip({ ...record, business_name: "TULLY MINI MART" }), false);
+});
+
+test("only the existing Three Sisters bar's satellite filing is excluded", () => {
+  const record = {
+    business_name: "THREE SISTERS BAR - PAVILION SATELITE MOBILE BAR",
+    site_location: "170 W SAINT JOHN ST #141, SAN JOSE, CA 95110",
+    city: "SAN JOSE",
+    record_id: "SR0886984",
+  };
+  assert.equal(shouldSkip(record), true);
+  assert.equal(shouldSkip({ ...record, record_id: "different-record" }), false);
 });
 
 test("corporate cafeterias stay out while real public venues survive", () => {

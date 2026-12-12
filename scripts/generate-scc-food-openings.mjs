@@ -149,7 +149,9 @@ const GAS_STATION_PATTERNS = /\b(SHELL|CHEVRON|ARCO|MOBIL|EXXON|VALERO|BP|CIRCLE
 // from the operator of Sunnyvale Fast Fill #1 & Gulf at 1697 S Wolfe — a pumps
 // -and-snacks counter, the exact thing GAS_STATION_PATTERNS exists to drop,
 // just without a brand word for it to match on.
-const FUEL_MART_PATTERNS = /\bFAST\s*FILL\b|\bGAS\s*(?:&|AND)\s*WASH\b|\bFUEL\s+(?:MART|STOP|CENTER)\b|\bTRUCK\s+STOP\b/i;
+// Reco Gas & Mini Mart (SR0876225) is a store with no food preparation.
+// https://stgencep.sccgov.org/sccdineout/INSPECTIONREPORT_DARL1PVAK.pdf
+const FUEL_MART_PATTERNS = /\bFAST\s*FILL\b|\bGAS\s*(?:&|AND)\s*(?:WASH|MINI[ -]?MART)\b|\bFUEL\s+(?:MART|STOP|CENTER)\b|\bTRUCK\s+STOP\b/i;
 
 // Large-venue concessions — stands inside a stadium, arena, convention center,
 // or amphitheatre file health permits but aren't neighborhood restaurants: you
@@ -288,6 +290,12 @@ const SOURCE_ID_SKIP = new Set([
   // https://eservices.sccgov.org/facilityinspection/Home/ShowDetail/PR0301391
   // https://data.sccgov.org/resource/skd7-7ix3.json?record_id=SR0885800
   "SR0885800",
+  // The pavilion mobile bar is a satellite of Three Sisters, already open
+  // at San Pedro Square Market. Exclude only this permit.
+  // https://data.sccgov.org/resource/skd7-7ix3.json?record_id=SR0886984
+  // https://www.sanjose.org/listings/three-sisters-bar
+  // https://www.threesistersbar.com/
+  "SR0886984",
   // Hearth BBQ was already operating at this address before the December
   // permit approval. The county's routine inspection was June 18, 2026.
   // https://eservices.sccgov.org/FacilityInspection/Home/ShowDetail/PR0431208
