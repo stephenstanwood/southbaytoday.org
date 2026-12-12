@@ -3855,15 +3855,22 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#4f46e5",
     url: "https://www.simile.com",
   },
+  // Lightwheel identifies Santa Clara as its headquarters in the MANUS release.
+  // https://lightwheel.ai/media/lightwheel-manus-partnership
+  // The March 11 announcement gives a single combined amount for both tranches.
+  // https://www.bjnews.com.cn/detail/1773220226129690.html
+  // https://autonews.gasgoo.com/articles/other/seeds-former-nvidia-simulation-head-launches-startup-raises-1-billion-yuan-2031722297579122688
+  // CNY 1 billion at the March 11 rate of 6.8655 yuan per dollar rounds to $146M.
+  // https://www.federalreserve.gov/releases/h10/20260316/
   {
     id: "lightwheel-ai",
     name: "Lightwheel",
     city: "Santa Clara",
     category: "robotics",
-    round: "Series A",
-    amount: "$138M",
-    date: "2026-03-01",
-    tagline: "Synthetic data platform for training and evaluating robotic AI — generates high-fidelity simulated environments so robots learn real-world tasks without requiring millions of expensive physical experiments. $1B valuation on Series A; building the data infrastructure layer that humanoid robot companies depend on.",
+    round: "Series A++ and A+++",
+    amount: "~$146M",
+    date: "2026-03-11",
+    tagline: "Lightwheel makes simulation tools and synthetic data for training and testing robots. It announced a combined 1 billion yuan in Series A++ and A+++ financing and said its valuation had passed $1 billion.",
     color: "#7c3aed",
     url: "https://lightwheel.ai",
   },

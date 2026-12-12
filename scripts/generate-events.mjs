@@ -11512,7 +11512,11 @@ function fetchInboundEvents({ events: suppliedEvents, today = todayPT() } = {}) 
       // playwright-scrapers.mjs; description check stays narrow to avoid
       // false positives from "family-friendly food trucks", etc.
       const looksKidFriendly = /\b(kid|child|family|story|youth|teen|toddler|baby|preschool|infant|lap[-\s]?sit|ages?\s*\d|grades?\s+[K0-9]|easter\s?egg|egg\s?hunt)/i.test(titleLower)
-        || /\b(kid|family|children|story\s?time)\b/i.test(descLower);
+        || /\b(kid|family|children|story\s?time)\b/i.test(descLower)
+        // Family newsletters sometimes name the audience only in the body.
+        // A mention of kids in unrelated adult programming is insufficient.
+        || (category === "family" && (/\b(?:party|activities|program|event) for kids\b/i.test(descLower)
+          || (/\blibrary\b/i.test(e.location ?? "") && /\bpuppet show\b/i.test(descLower))));
       // A newsletter's explicit "Ages 55+" title is an adult eligibility gate.
       const kidFriendly = presentation.kidFriendly ?? (looksKidFriendly && !titleHasAdultMinimum(e.title));
 

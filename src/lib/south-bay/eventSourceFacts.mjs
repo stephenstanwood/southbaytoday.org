@@ -238,6 +238,12 @@ const HERMANOS_DE_LECHE_VENUE_PAGE = "https://improv.com/sanjose/event/hermanos+
 
 const SARATOGA_BOOK_CLUB_SCHEDULE = /The meetings for 2027 are scheduled for February 11,\s+April 8,\s+June 10,\s+Aug 12,\s+Oct 14 and\s+Dec 9\.\s*/i;
 
+// A dated box-office listing can establish paid admission even when the
+// Heritage Theatre calendar omits offers. Keep any later explicit price.
+function heritageAdmission(event) {
+  return event.cost == null && !event.costNote ? { cost: "paid" } : {};
+}
+
 const CORRECTIONS = [
   // The December 13 session is for planning. Filming starts December 20.
   // https://sjpl.bibliocommons.com/v2/events/6b1316137716d90049f24f15
@@ -2996,16 +3002,58 @@ const CORRECTIONS = [
       ["a toy drive and free sweaters for the first fans in.", "a toy drive and a holiday giveaway while supplies last."],
     ],
   },
-  // Heritage Theatre's box office confirms paid admission where the venue
-  // calendar has no offer. https://heritagetheatre.showare.com/eventperformances.asp?evt=74
+  // https://heritagetheatre.showare.com/eventperformances.asp?evt=74
+  {
+    date: "2026-12-06",
+    url: "https://www.heritagetheatre.org/events/december-dreamscape-a-video-game-and-film-concert",
+    facts: heritageAdmission,
+  },
+  // The box office recommends 18+ but does not impose an age minimum.
+  // https://heritagetheatre.showare.com/eventperformances.asp?evt=75
+  {
+    date: "2027-01-30",
+    url: "https://www.heritagetheatre.org/events/martin-media-presents-rob-schneider",
+    aliasUrls: ["https://www.heritagetheatre.org/events/rob-schneider-presented-by-martin-media"],
+    facts: heritageAdmission,
+    appendAttendanceNote: "The box office recommends this show for ages 18 and up.",
+  },
+  // Both performances link to the same ticket page, including the language advisory.
+  // https://heritagetheatre.showare.com/eventperformances.asp?evt=63
   ...[
-    ["2026-12-06", "https://www.heritagetheatre.org/events/december-dreamscape-a-video-game-and-film-concert"],
-    ["2027-01-30", "https://www.heritagetheatre.org/events/rob-schneider-presented-by-martin-media"],
-    ["2027-02-06", "https://www.heritagetheatre.org/events/whose-live-anyway-presented-by-martin-media"],
-  ].map(([date, url]) => ({
-    date, url,
-    facts: event => event.cost == null ? { cost: "paid" } : {},
+    ["2027-02-06", "whose-live-anyway-presented-by-martin-media"],
+    ["2027-02-11", "whose-live-anyway-presented-by-martin-media-2"],
+  ].map(([date, path]) => ({
+    date,
+    url: `https://www.heritagetheatre.org/events/${path}`,
+    facts: heritageAdmission,
+    appendAttendanceNote: "All ages are welcome. The box office advises that the show includes PG-13 language.",
   })),
+  // https://heritagetheatre.showare.com/eventperformances.asp?evt=68
+  {
+    date: "2027-03-20",
+    url: "https://www.heritagetheatre.org/events/the-grand-lavari-show",
+    facts: heritageAdmission,
+  },
+  // The soloists play the concertos, not the other works on the program.
+  // https://peninsulasymphony.org/season-78
+  {
+    date: "2027-01-09",
+    url: "https://www.heritagetheatre.org/events/peninsula-symphony-orchestra-transformations",
+    facts: heritageAdmission,
+    copyReplacements: [[
+      "Hear the Peninsula Symphony Orchestra play music from Kiki's Delivery Service, with soloist Julia Schilz, the 2025 International Klein Competition winner.",
+      "Julia Schilz plays Bruch's Violin Concerto No. 1 with Peninsula Symphony. The program also includes music from Kiki's Delivery Service.",
+    ]],
+  },
+  {
+    date: "2027-03-13",
+    url: "https://www.heritagetheatre.org/events/peninsula-symphony-orchestra-the-planets",
+    facts: heritageAdmission,
+    copyReplacements: [[
+      "Hear Peninsula Symphony Orchestra perform Holst's The Planets with Seattle Symphony cellist Nathan Chan as featured guest.",
+      "Nathan Chan plays Elgar's Cello Concerto with Peninsula Symphony. The orchestra also performs Holst's The Planets.",
+    ]],
+  },
   // The flyer on the university's event page gives the 5–7 PM window.
   {
     date: "2026-12-07",
@@ -7903,6 +7951,9 @@ const CORRECTIONS = [
   // The theater's season program confirms the four Campbell-presented shows
   // as concerts. The other two listings are tribute concerts on its calendar.
   // https://www.heritagetheatre.org/2027-spring-season-of-shows
+  // The linked box office confirms ticket charges for each date below.
+  // https://heritagetheatre.showare.com/eventperformances.asp?evt=71
+  // Show IDs in date order: 71, 55, 72, 57, 69, 73.
   ...[
     ["2027-02-07", "campbell-heritage-theatre-presents-kalani-pea-and-taimane"],
     ["2027-02-19", "journey-usa-the-hits-of-journey"],
@@ -7913,7 +7964,7 @@ const CORRECTIONS = [
   ].map(([date, path]) => ({
     date,
     url: `https://www.heritagetheatre.org/events/${path}`,
-    facts: { category: "music" },
+    facts: event => ({ category: "music", ...heritageAdmission(event) }),
   })),
   // The city's December 13 event copy says the study space is for teens,
   // admission is free, and asks for an RSVP to plan food.

@@ -6084,6 +6084,49 @@ test("December Dreamscape keeps paid admission when the venue calendar omits its
   assert.deepEqual(applyVerifiedEventFacts(otherDate), otherDate);
 });
 
+test("Heritage Theatre ticket rules retain explicit offers and distinguish advice from age limits", () => {
+  for (const [date, path, advisory] of [
+    ["2027-01-30", "martin-media-presents-rob-schneider", /recommends.*18 and up/],
+    ["2027-01-30", "rob-schneider-presented-by-martin-media", /recommends.*18 and up/],
+    ["2027-02-06", "whose-live-anyway-presented-by-martin-media", /All ages.*PG-13/],
+    ["2027-02-11", "whose-live-anyway-presented-by-martin-media-2", /All ages.*PG-13/],
+    ["2027-02-19", "journey-usa-the-hits-of-journey"],
+    ["2027-03-20", "the-grand-lavari-show"],
+  ]) {
+    const raw = { date, url: `https://www.heritagetheatre.org/events/${path}`, cost: null,
+      audienceAge: "all", attendanceNote: "Doors open at 7." };
+    const event = applyVerifiedEventFacts(raw);
+    assert.equal(event.cost, "paid");
+    assert.equal(event.audienceAge, "all");
+    assert.ok(event.attendanceNote.startsWith(raw.attendanceNote));
+    if (advisory) assert.match(event.attendanceNote, advisory);
+    if (path.startsWith("journey-")) assert.equal(event.category, "music");
+    assert.deepEqual(applyVerifiedEventFacts(event), event);
+    assert.equal(applyVerifiedEventFacts({ ...raw, cost: "free" }).cost, "free");
+    assert.equal(applyVerifiedEventFacts({ ...raw, costNote: "Check with the box office." }).cost, null);
+    const other = { ...raw, date: "2027-06-07" };
+    assert.deepEqual(applyVerifiedEventFacts(other), other);
+  }
+});
+
+test("Peninsula Symphony credits the concerto soloists in retained Heritage Theatre blurbs", () => {
+  for (const [date, path, blurb, credit] of [
+    ["2027-01-09", "transformations",
+      "Hear the Peninsula Symphony Orchestra play music from Kiki's Delivery Service, with soloist Julia Schilz, the 2025 International Klein Competition winner.",
+      /Julia Schilz plays Bruch's Violin Concerto No\. 1/],
+    ["2027-03-13", "the-planets",
+      "Hear Peninsula Symphony Orchestra perform Holst's The Planets with Seattle Symphony cellist Nathan Chan as featured guest.",
+      /Nathan Chan plays Elgar's Cello Concerto/],
+  ]) {
+    const raw = { date, url: `https://www.heritagetheatre.org/events/peninsula-symphony-orchestra-${path}`, blurb };
+    const event = applyVerifiedEventFacts(raw);
+    assert.equal(event.cost, "paid");
+    assert.match(event.blurb, credit);
+    assert.deepEqual(applyVerifiedEventFacts(event), event);
+    assert.equal(applyVerifiedEventFacts({ ...raw, blurb: "Updated program." }).blurb, "Updated program.");
+  }
+});
+
 test("the dated financial-literacy listing drops unsupported economic records across raw and refreshed copy", async () => {
   const { polishDescription } = await import("../../../scripts/generate-events.mjs");
   const prefix = "Young adults today in the US are facing social pressures that can compromise their financial well-being. ";

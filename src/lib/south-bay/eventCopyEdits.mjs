@@ -5086,7 +5086,8 @@ const EDITS = {
       ],
       ["'Trying To Get The Feeling Again'.", "'Trying To Get The Feeling Again.'"],
       [/^Featuring Assistant Principal Cello of the Seattle Symphony Nathan Chan$/g, "Featuring Nathan Chan, Assistant Principal Cello of the Seattle Symphony."],
-      ["in De Ridder, Louisiana and raised in", "in De Ridder, Louisiana, and raised in"],
+      // Chris Cagle's birthplace uses the city's own spelling. https://www.cityofderidder.org/
+      [/in De ?Ridder, Louisiana,? and raised in/g, "in DeRidder, Louisiana, and raised in"],
       ["never experienced a Winter quite like this!", "never experienced a winter quite like this!"],
       // Organizer's spelling: heritagetheatre.org/events/december-dreamscape-a-video-game-and-film-concert
       [/\bGg Orchestra\b/g, "GG Orchestra"],

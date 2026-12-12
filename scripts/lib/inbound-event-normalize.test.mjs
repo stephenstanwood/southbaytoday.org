@@ -436,6 +436,30 @@ test("newsletter college-admissions Zoom presentations retain their online-only 
   assert.equal(normalizeInboundEventPresentation({ ...raw, title: "Staying Safe Online", description: "Learn online safety in person at the library." }).virtual, undefined);
 });
 
+test("family programs named only in newsletter descriptions also pass the Kids filter", () => {
+  const raw = {
+    id: "noon-party", title: "Noon Year's Eve Celebration at Happy Hollow", cityKey: "san-jose",
+    location: "Happy Hollow Park & Zoo, San José", startsAt: "2026-12-31T11:00:00-08:00",
+    description: "A New Year's party for kids with games, crafts and a countdown to noon.",
+  };
+  const puppet = {
+    id: "puppet", title: "Puppet Art Theater: Jack and the Beanstalk", cityKey: "santa-clara",
+    location: "Central Park Library, Santa Clara", startsAt: "2026-12-21T14:00:00-08:00",
+    description: "Puppet Art Theater group performs a puppet show of Jack and the Beanstalk.",
+  };
+  const [party, show, workshop, adults] = fetchInboundEvents({ today: "2026-12-11", events: [
+    raw, puppet,
+    { ...raw, id: "workshop", title: "Workshop for Adults", description: "Learn how to plan a party for kids." },
+    { ...puppet, id: "adults", title: "Puppet Art Theater (Ages 18+)" },
+  ] });
+  for (const event of [party, show]) {
+    assert.equal(event.category, "family");
+    assert.equal(event.kidFriendly, true);
+  }
+  assert.equal(workshop.kidFriendly, false);
+  assert.equal(adults.kidFriendly, false);
+});
+
 test("newsletter Halloween festivals and housing help do not become sports or outdoor events", () => {
   assert.equal(inferCategory("Monster Bash Halloween Festival", "Family-friendly Halloween festival with carnival games and inflatable slides.", "", "Rengstorff Park"), "family");
   for (const description of [
