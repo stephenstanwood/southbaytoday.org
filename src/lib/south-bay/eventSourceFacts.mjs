@@ -1935,6 +1935,29 @@ const CORRECTIONS = [
       },
     },
   },
+  // Stanford ended Cardinal Friday on November 30. The newsletter's deep
+  // links still serve promotional prices. Use the regular ticket listings
+  // for these games and strip the expired sentence from retained copy too.
+  // https://tickets.gostanford.com/p/cardinal-friday
+  // https://tickets.gostanford.com/p/womens-basketball
+  ...[
+    ["2027-01-07", "womens-basketball-vs-miami-7qwydr", "6af78fcf65f5de9f80866047"],
+    ["2027-01-08", "womens-gymnastics-vs-michigan-10p4ke", "6ac93dd93b036650d708f43b"],
+    ["2027-02-07", "womens-basketball-vs-florida-state-nkvu7h", "6af793624005ef01bb695f41"],
+  ].map(([date, slug, promotion]) => {
+    const url = "https://tickets.gostanford.com/events/" + slug;
+    return {
+      date,
+      matches: event => event.source === "City Newsletter" && event.venue === "Maples Pavilion"
+        && (event.url === url || event.url === url + "/" + promotion),
+      facts: event => ({
+        url,
+        ...(slug.startsWith("womens-basketball-") && event.cost == null && !event.costNote
+          ? { cost: "low", costNote: "From $10" } : {}),
+      }),
+      copyReplacements: [[/\s*\bCardinal Friday tickets are (?:40|50)% off\./gi, ""]],
+    };
+  }),
   // Stanford's official single-game listings confirm paid entry and Maples
   // Pavilion's address. The newsletter clock caveat predates those listings.
   // https://tickets.gostanford.com/p/mens-basketball
@@ -1958,13 +1981,16 @@ const CORRECTIONS = [
       date,
       matches: event => event.source === "City Newsletter" && event.venue === "Maples Pavilion"
         && (event.time == null || event.time === time)
-        && (event.url === url || (
+        && (event.url === url || (slug === "virginia-iytikb" && event.url === url + "/6af4d9bbd8932c30f6c50836") || (
           slug === "florida-state-hi4lxi"
           && event.url === "https://gostanford.com/promotions/mens-basketball-promotions"
           && /^(?:Nerdball (?:Day|Night): )?Stanford Men['’]s Basketball vs\. Florida State$/i.test(event.title || "")
         )),
       facts: { url, time, cost: "paid", address: "655 Campus Drive, Stanford, CA 94305", ...promotion },
-      copyReplacements: [[/\s*\bStart time not listed in the newsletter\./gi, ""]],
+      copyReplacements: [
+        [/\s*\bStart time not listed in the newsletter\./gi, ""],
+        [/\s*\bCardinal Friday tickets are 25% off\./gi, ""],
+      ],
     };
   }),
   // The team's watch party page embeds the dated RSVP form. It confirms
@@ -6265,11 +6291,12 @@ const CORRECTIONS = [
   // https://gostanford.com/sports/softball/schedule
   {
     date: "2027-02-11",
-    url: "https://tickets.gostanford.com/events/softball-demarini-invitational-day-1-4eh8bz/6afe2335840266cfd4f847cb",
+    url: "https://tickets.gostanford.com/events/softball-demarini-invitational-day-1-4eh8bz",
+    aliasUrls: ["https://tickets.gostanford.com/events/softball-demarini-invitational-day-1-4eh8bz/6afe2335840266cfd4f847cb"],
     matches: event => event.title === "Stanford Softball DeMarini Invitational Tournament"
       && event.url === "https://tickets.gostanford.com/p/cardinal-friday",
     facts: {
-      url: "https://tickets.gostanford.com/events/softball-demarini-invitational-day-1-4eh8bz/6afe2335840266cfd4f847cb",
+      url: "https://tickets.gostanford.com/events/softball-demarini-invitational-day-1-4eh8bz",
       time: "2:30 PM", venue: "Stanford Softball Stadium",
       description: "Stanford opens the DeMarini Invitational against Minnesota at 2:30 PM, then plays Cal Poly at 5 PM.",
     },
@@ -6379,6 +6406,7 @@ const CORRECTIONS = [
     date: "2027-01-23",
     matches: event => /^https:\/\/www\.eventbrite\.com\/e\/fred-korematsu-day-of-civil-liberties-the-constitution-tickets-2003742722422\/?(?:[?#].*)?$/.test(event.url || ""),
     facts: { category: "community", cost: "free" },
+    appendAttendanceNote: "The organizer asks visitors to RSVP for free admission to the Japanese American Museum of San Jose.",
   },
   // Retained November and December rows can lack the Chinese schedule that
   // fresh BiblioCommons records carry. Both dated listings give the same

@@ -36,6 +36,17 @@ export const PLACE_EDITORIAL_OVERRIDES = Object.freeze({
     hoursVaryWithDaylight: true,
     source: "https://www.openspaceauthority.org/preserve/sierra-vista",
   }),
+  // Sunnyvale closes the gates half an hour after sunset.
+  "ChIJj2eM_1-2j4AR172LuG72T9Y": Object.freeze({
+    canonicalUrl: "https://www.sunnyvale.ca.gov/recreation-and-community/parks-and-trails/baylands-park",
+    hoursVaryWithDaylight: true,
+    source: "https://www.sunnyvale.ca.gov/recreation-and-community/parks-and-trails/baylands-park",
+  }),
+  // Palo Alto's Magical Bridge playground is open from sunrise to sunset.
+  ChIJs6f2tG66j4AR9lsgNj8XiSc: Object.freeze({
+    hoursVaryWithDaylight: true,
+    source: "https://www.paloalto.gov/Departments/Community-Services/Activities-Programs/Inclusive-Recreation",
+  }),
   "ChIJzxby-tczjoARqapOY6c8orU": Object.freeze({
     canonicalName: "Emerald Hills Golfland",
     canonicalUrl: "https://www.golfland.com/sanjose/",

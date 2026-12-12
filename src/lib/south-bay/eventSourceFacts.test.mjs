@@ -19,6 +19,51 @@ import { isEventPublishable, showtimeEvidenceMatchesUrl } from "./eventOccurrenc
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, registrationLabel, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("Stanford's November sale cannot return on a newsletter refresh or through cached copy", async () => {
+  for (const [date, time, slug, promotion, percent] of [
+    ["2027-01-06", "6:00 PM", "mens-basketball-vs-virginia-iytikb", "6af4d9bbd8932c30f6c50836", 25],
+    ["2027-01-07", "7:00 PM", "womens-basketball-vs-miami-7qwydr", "6af78fcf65f5de9f80866047", 50],
+    ["2027-01-08", "7:00 PM", "womens-gymnastics-vs-michigan-10p4ke", "6ac93dd93b036650d708f43b", 40],
+    ["2027-02-07", "1:00 PM", "womens-basketball-vs-florida-state-nkvu7h", "6af793624005ef01bb695f41", 50],
+  ]) {
+    const regular = "https://tickets.gostanford.com/events/" + slug;
+    const copy = "Stanford hosts. Cardinal Friday tickets are " + percent + "% off.";
+    const event = {
+      source: "City Newsletter", venue: "Maples Pavilion", city: "palo-alto", date, time,
+      url: regular + "/" + promotion, description: copy, blurb: copy, attendanceNote: copy + " Doors open early.",
+    };
+    const fixed = applyVerifiedEventFacts(event);
+    assert.equal(fixed.url, regular);
+    assert.equal(fixed.attendanceNote, "Stanford hosts. Doors open early.");
+    assert.doesNotMatch(fixed.description + fixed.blurb, /Cardinal Friday|% off/);
+    assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+    const cached = { ...event, url: regular };
+    await resolveEventBlurbs([cached], { enabled: false });
+    assert.doesNotMatch(cached.description + cached.blurb, /Cardinal Friday|% off/);
+    if (percent === 50) {
+      assert.equal(fixed.cost, "low");
+      assert.equal(fixed.costNote, "From $10");
+      const updated = { ...fixed, cost: "paid", costNote: "Only premium seats remain." };
+      assert.deepEqual(applyVerifiedEventFacts(updated), updated);
+    }
+    for (const other of [{ ...event, date: "2027-02-12" }, { ...event, url: regular + "/new-offer" }]) {
+      assert.deepEqual(applyVerifiedEventFacts(other), other);
+    }
+  }
+});
+
+test("Stanford softball uses the regular opening-day page for both the newsletter and retained offer", () => {
+  const url = "https://tickets.gostanford.com/events/softball-demarini-invitational-day-1-4eh8bz";
+  for (const link of ["https://tickets.gostanford.com/p/cardinal-friday", url + "/6afe2335840266cfd4f847cb"]) {
+    const event = { date: "2027-02-11", title: "Stanford Softball DeMarini Invitational Tournament", url: link };
+    const fixed = applyVerifiedEventFacts(event);
+    assert.equal(fixed.url, url);
+    assert.equal(fixed.time, "2:30 PM");
+    assert.equal(fixed.cost, undefined);
+    assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+  }
+});
+
 test("Stanford's quad meet links to the Sunday ticket listing when the flyer has the wrong weekday", () => {
   const meet = {
     date: "2027-03-14", displayDate: "Sun, Mar 14", time: "2:00 PM", source: "City Newsletter",

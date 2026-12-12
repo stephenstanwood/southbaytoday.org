@@ -73,6 +73,9 @@ test("the dated Korematsu gathering remains community programming with its verif
   assert.equal(event.time, "1:00 PM");
   assert.equal(event.endTime, "3:00 PM");
   assert.match(event.description, /museum of san jose offers free admission that day/i);
+  assert.match(event.attendanceNote, /RSVP for free admission to the Japanese American Museum of San Jose/);
+  assert.equal(event.registration, source.registration);
+  assert.deepEqual(applyVerifiedEventFacts(event), event);
   assert.equal(applyVerifiedEventFacts({ ...source, url: source.url.split("?")[0] }).cost, "free");
 });
 

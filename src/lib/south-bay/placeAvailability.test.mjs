@@ -28,6 +28,18 @@ test("the Campbell trailhead's sunset closure replaces fixed opening hours", () 
   assert.equal(place.url, "https://parks.santaclaracounty.gov/locations/los-gatos-creek-county-park");
 });
 
+test("Baylands and Palo Alto's Magical Bridge use daylight hours even after a fixed-hours import", () => {
+  for (const [id, hours] of [
+    ["ChIJj2eM_1-2j4AR172LuG72T9Y", { sat: "06:00-20:00" }],
+    ["ChIJs6f2tG66j4AR9lsgNj8XiSc", { sun: "00:00-23:59" }],
+  ]) {
+    const place = applyPlaceEditorialOverride({ id, hours });
+    assert.equal(place.hours, null);
+    assert.equal(isPlaceTemporarilyUnavailable(place), false);
+    assert.deepEqual(applyPlaceEditorialOverride(place), place);
+  }
+});
+
 test("MiMi's Kitchen keeps its live Blossom Hill ordering URL", () => {
   assert.deepEqual(
     applyPlaceEditorialOverride({

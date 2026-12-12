@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T22:52:18.771Z",
+  "generatedAt": "2026-12-12T12:19:17.116Z",
   "source": "generate-open-now-candidates",
   "filter": {
     "minRating": 4.5,
@@ -3813,22 +3813,6 @@
         "photoRef": "places/ChIJg361JgC7j4AR-AuKqQifXzE/photos/AV-0GLdwAU54I0snJ7S2898Czsdc4xFQ_7huwv-t2-c2JiLqo6tY33rUaqM1Og_iNgbWFaIXetuYrXHhFarE7Uae8Y-NhJO8PPGFg6POkRakwe0KpTW4pZJBby1HTyfK7Gl05HlwFA5J-YC9L5LzkfuTOpHxPNolYs5d2YgjobbojJ0VZjOHQSQhj0bJQ_Xm8jaQkChMQ8AdijCCng9NJei67HHKJbLok30sAxy4WQabJdgWF_JSCXh9SyLpAMTbs3JR9wAU4_SMfTXKHeVXesJl26eunrSQ6NqrZ-J6Z8qBgq79KHr3rYSlW5keIYjDJhoz7dcSWNsGYuNicnhbU54f6y477bBUTa5zjqzhbQXI6B9-VP2L0hBMtnDS3F0zfANb2huATHvUz4BFBQ_EnEEp4ktULmr3PhV78T6xftp4mz1D4Q"
       },
       {
-        "id": "ChIJs6f2tG66j4AR9lsgNj8XiSc",
-        "name": "Magical Bridge Playground",
-        "address": "3700 Middlefield Rd, Palo Alto, CA 94306, USA",
-        "displayType": "Playground",
-        "category": "outdoor",
-        "rating": 4.8,
-        "ratingCount": 1971,
-        "priceLevel": null,
-        "hours": {
-          "sun": "00:00-23:59"
-        },
-        "mapsUrl": "https://maps.google.com/?cid=2848833799547018230&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-        "url": "http://www.magicalbridge.org/",
-        "photoRef": "places/ChIJs6f2tG66j4AR9lsgNj8XiSc/photos/AV-0GLfDI0wQcvciipSwz0vZR9dK7AGB5E1a85YMfeGbWMAXEaAUG8xISs9NbcpjymtCPAUs3S5j31cSCaK9Y92vyhkiKQVEd88j4aZoviVaHzaf1kf2weu6829Hom4o_pX2Pnh7-24KbYhpjFOitdOmrosRugpR-Hu7EjbM8tKEWvoik0VFwQmQDcRzYD2ytWWwdkOVu6j3Jb2guDarY245VcMMH2UuDvMzdgT2-DpzKH5afIFMd0bCiENXbIxRxiP2CdmHyP36wqBdSz8YyIBFfctJds_wTvmoJ2qPbAlIy5f_1XJr_8cKKuby3rvUFkeiS3Jx3hWbrhdlue9oAdV0eISXfu0VTcuMEABU019YIWbPe8KJamI-tOHcwNrym-vK5oARx9riDaq8oU3ASK1nccBmfljNgjg"
-      },
-      {
         "id": "ChIJK9DZHjq7j4ARsEWkOv6RofM",
         "name": "Bell's Books",
         "address": "536 Emerson St, Palo Alto, CA 94301, USA",
@@ -4422,6 +4406,28 @@
         "mapsUrl": "https://maps.google.com/?cid=5257492396817226882&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
         "url": "https://www.cityofpaloalto.org/Departments/Community-Services/Open-Space-Parks/Neighborhood-Parks/Rinconada-Park",
         "photoRef": "places/ChIJL1Si4Bq7j4ARgpybwXpd9kg/photos/AV-0GLeTNTQagdxGc85LwmNGtWNz9YVp3I8FPRNh2bpmsip4c8oiXsYS3XjBgYppDeMKqAtd27ZHOhV9f8JZv7JntiTD2KAMW6SjftSw6JkSUjSu14tmthUl8G52LzxYAL-URxGzUtIdmrrimaPc441x5CaBsU9H2kLF_fdofEf1NQijmFafioaqtFmybpDMOVuFXNwAgkr1r7PpwYvaTKRc3l8vP0OkrPfKfgwJ6KoPr2sIRguXbXkipy_WuWHQm0MtoDep0Z84bAYqBkBlIvt0sL-7gfF6WiwI5YFMAGSV60G42MNMyPken7BqPEO1kvlCz6Kyi34HtyXcrZhEurvNRFo1c3SH9sfiKwkQiDa170QdQRKGkG_ZsmdoLnlxDhaSlBj5dAXNUOBGQM1GoUym_NZ4uQ"
+      },
+      {
+        "id": "ChIJgfDze5W7j4ARwXfuLNFJ6jM",
+        "name": "Meyhouse & Meyhouse Jazz Club",
+        "address": "640 Emerson St, Palo Alto, CA 94301, USA",
+        "displayType": "Turkish restaurant",
+        "category": "food",
+        "rating": 4.6,
+        "ratingCount": 497,
+        "priceLevel": null,
+        "hours": {
+          "sun": "11:45-14:00, 17:00-21:30",
+          "mon": "11:45-14:00, 17:00-21:30",
+          "tue": "11:45-14:00, 17:00-21:30",
+          "wed": "11:45-14:00, 17:00-21:30",
+          "thu": "11:45-14:00, 17:00-21:30",
+          "fri": "11:45-14:00, 17:00-22:00",
+          "sat": "11:45-14:00, 17:00-22:00"
+        },
+        "mapsUrl": "https://maps.google.com/?cid=3740883603235436481&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+        "url": "https://www.meyhouserestaurant.com/",
+        "photoRef": "places/ChIJgfDze5W7j4ARwXfuLNFJ6jM/photos/AV-0GLdLosCE1iY20Dbu6C_m-oeD1l0UnjBhJRBVKVaNp_Ly_UGb6VnGYYht4nOWDyQWNzg-pQr6K47q5b2GR2nrlBua2Kmy_-25eaxxcvkgQUskG1EEanVJ9RIwHYW0AF83Dot6N_la5KPbf5XC8RvXBXbEiJHsxaX1dz7H74HD8jS8htl5JBo2IMaoy2qqreBFKtxT9Ho7Cdj9E8HNQzALOFhVN_JCZvyV-W2zl9g_LAVVWpW58rafitsbkT5p64PO8upXGo6qc5FnO2qTEkC4Z4ylBu-ZWL-2OVXZJiD2i77UAAJ6cd75cs_uA77py-OPGrEXqia2JGs3LfnvhGWuEiHvCw0mVTdDd24bGjXMPCimWh0tUz2m2RPG1rekZqxURBUzHGvSdHojZTPw6NtkRStpdoi4zA4"
       }
     ],
     "san-jose": [
