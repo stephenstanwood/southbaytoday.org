@@ -443,6 +443,8 @@ audits.push(storytimeAndSignupFixture);
 const eveningRefreshDec11 = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-11-evening-refresh.json", import.meta.url)));
 audits.push(eveningRefreshDec11);
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-11-orcaslicer.json", import.meta.url))));
+const libraryAndCampusWorkshops = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-11-library-and-campus-workshops.json", import.meta.url)));
+audits.push(libraryAndCampusWorkshops);
 const cardinalAndLightsFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-04-cardinal-and-fantasy-of-lights.json", import.meta.url)));
 
 test("Palo Alto's conflicting signup notices survive fresh and retained listings exactly once", () => {
@@ -2690,6 +2692,30 @@ test("Reading Partners blurbs preserve application and grade guidance across lib
   }
 });
 
+test("the STEM workshop preserves updated age limits and the organizer's current link", () => {
+  const row = libraryAndCampusWorkshops.cases.find(r => r.field === "description" && r.refreshed.includes("balloon-powered cars"));
+  const revise = text => text.replace("8-11", "10-13").replace("8–11", "10–13")
+    .replace("https://stem-sense.wixsite.com/stem-sense", "https://example.org/workshop");
+  const event = { source: row.source, description: revise(row.refreshed), registration: "full" };
+  assert.deepEqual(polishReviewedEventCopy(event), { ...event, description: revise(row.reviewed) });
+  const other = { ...event, source: "Different publisher" };
+  assert.deepEqual(polishReviewedEventCopy(other), other);
+});
+
+test("library ticket details stay in sync when capacity or pickup time changes", () => {
+  const row = libraryAndCampusWorkshops.cases.find(({ field }) => field === "attendanceNote");
+  const revise = text => text.replace("15 participants", "24 participants").replace("one hour", "45 minutes") + " Bring a library card.";
+  const updated = revise(row.refreshed);
+  const event = { source: row.source, description: updated, attendanceNote: updated, registration: "required" };
+  const expected = { ...event, description: revise(row.reviewed), attendanceNote: revise(row.reviewed) };
+  assert.deepEqual(polishReviewedEventCopy(event), expected);
+  assert.deepEqual(polishReviewedEventCopy(expected), expected);
+  const moved = { ...event, attendanceNote: updated.replace("Front Desk", "Teen Room") };
+  assert.equal(polishReviewedEventCopy(moved).attendanceNote, moved.attendanceNote);
+  const other = { ...event, source: "Different publisher" };
+  assert.deepEqual(polishReviewedEventCopy(other), other);
+});
+
 test("the Tinkercad preview reflects the library's later pickup instructions", () => {
   const event = {
     source: "San Jose Public Library",
@@ -2701,7 +2727,13 @@ test("the Tinkercad preview reflects the library's later pickup instructions", (
       + "Reminder: Laptops are available for only 8 participants. Participants are welcome to bring their own laptops.",
     blurb: "Design a project in Tinkercad and watch it print on the library's 3D printer.",
   };
-  const reviewed = { ...event, blurb: "Design a project in Tinkercad and pick up your 3D print later." };
+  const reviewed = {
+    ...event,
+    description: "Learn the basics of 3D design in Tinkercad. The library will print your project for you to pick up later. "
+      + "Recommended for ages 8+. Parents must supervise children under 8. "
+      + "The library has laptops for only 8 participants. You can bring your own laptop.",
+    blurb: "Design a project in Tinkercad and pick up your 3D print later.",
+  };
   assert.deepEqual(polishReviewedEventCopy(event), reviewed);
   assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
   const livePrinting = { ...event, description: "Participants can watch the 3D printer make their projects during the workshop." };

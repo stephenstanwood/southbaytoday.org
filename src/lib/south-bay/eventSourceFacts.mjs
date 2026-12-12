@@ -246,7 +246,7 @@ const CORRECTIONS = [
     matches: event => /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/6b1316137716d90049f24f15\/?$/.test(event.url || "")
       && /December 13\s*[-–—]\s*Creating the Christmas Story/i.test(event.description || ""),
     facts: {
-      blurb: "Kids will plan the scenes, characters and settings for a stop-motion Christmas movie.",
+      blurb: "Kids will plan the scenes, characters, and settings for a stop-motion Christmas movie.",
     },
     copyReplacements: [[/ Participants will have an opportunity to showcase their work at the end of the session\./g, ""]],
   },

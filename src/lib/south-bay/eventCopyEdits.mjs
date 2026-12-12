@@ -53,6 +53,12 @@ const SJPL_READING_SESSION_EDITS = [
   ["provided there are no other participants).", "provided there are no other participants.)"],
 ];
 
+const SJPL_TINKERCAD_PICKUP = "Learn the basics of 3D design in Tinkercad. The library will print your project for you to pick up later.";
+const SJPL_FRONT_DESK_TICKET_EDIT = [
+  /Space is limited to (\d+) participants, and tickets will be available at the Front Desk (one hour|\d+ minutes) before the event begins to secure a spot\./g,
+  "Space is limited to $1 participants. Tickets are available at the front desk starting $2 before the event begins.",
+];
+
 const SJPL_STORYTIME_TICKET_COPY = "Seating is first come, first served. The library hands out a limited number of tickets at the information desk 30 minutes before storytime.";
 const SJPL_STORYTIME_TICKET_EDIT = [
   /Seating for [Ss]torytime is available on a first-come, first-served basis\. A limited number of tickets will be distributed at the Information Desk 30 minutes prior to the start of Storytime\./g,
@@ -390,6 +396,11 @@ const EDITS = {
       // The library's occurrence page spells the partner's name ICAN.
       ["Vietnamese Storytime with Ican", "Vietnamese Storytime with ICAN"],
       ["(ELL) for Low-Intermediate/Inglés Para Intermedio Bajo (ELL)", "(ELL) for Low-Intermediate / Inglés de nivel intermedio bajo (ELL)"],
+      [
+        /^English Language Learner \(ELL\) for Low-Intermediate \/ Inglés de nivel intermedio bajo \(ELL\)$/g,
+        "Low-Intermediate English (ELL) / Inglés de nivel intermedio bajo (ELL)",
+      ],
+      [/^Explore AI Together! \(Grades (\d+)-(\d+)\)$/g, "Explore AI Together! (Grades $1–$2)"],
       ["One-On-One Tech Help (English or Tiếng Việt)", "One-on-One Tech Help (English or Tiếng Việt)"],
       ["Wacky Wednesdays: Coffee Filter Turkey craft", "Wacky Wednesdays: Coffee Filter Turkey Craft"],
       [/^Cambrian Pokemon Club$/g, "Cambrian Pokémon Club"],
@@ -400,6 +411,7 @@ const EDITS = {
       [/^Everyone Can Create: Beginning Stop Motion Animation$/g, "Everyone Can Create: Beginning Stop-Motion Animation"],
     ],
     attendanceNote: [
+      SJPL_FRONT_DESK_TICKET_EDIT,
       ...SJPL_TECH_APPOINTMENT_EDITS,
       SJPL_STORYTIME_CAREGIVER_EDIT,
       SJPL_TUTORING_AVAILABILITY_EDIT,
@@ -672,9 +684,11 @@ const EDITS = {
         "Viruses cause many common illnesses, including the COVID-19 global pandemic six years ago.",
         "Viruses cause many common illnesses. One caused the global COVID-19 pandemic six years ago.",
       ],
+      SJPL_FRONT_DESK_TICKET_EDIT,
       [
-        "Space is limited to 15 participants, and tickets will be available at the Front Desk one hour before the event begins to secure a spot.",
-        "Space is limited to 15 participants. Tickets are available at the front desk starting one hour before the event begins.",
+        "Join us for Saturday STEM! Kids will explore a fun STEM activity focused on the theme of the day. " +
+          "This week kids will explore how energy transfers, air pressure, and projectile motion work by designing and testing their own confetti cannons!",
+        "At Saturday STEM, kids will design and test confetti cannons to explore energy transfer, air pressure, and projectile motion.",
       ],
       [
         /^Do you have (?:a )?pile of clothing you've been meaning to repair, but don't know where to start\?/g,
@@ -1516,6 +1530,23 @@ const EDITS = {
       ["Registration is Required.", "Registration is required."],
       ["Acepta pagos faciles, seguros y modernos para tu negocio. Configura tus metodos de pago; Conoce las opciones mas populares; Elige la mejor solucion para tu negocio; Tips de seguridad y buenas practicas.", "Acepta pagos fáciles, seguros y modernos para tu negocio. Configura tus métodos de pago, conoce las opciones más populares y elige la mejor solución para tu negocio. Tips de seguridad y buenas prácticas."],
       ["days before program date.", "days before the program date."],
+      [
+        "Want to try to create something and print it into reality? Come join the Alum Rock 3D Printing Club! " +
+          "We meet once a month to use Tinkercad and our imaginations to design and print objects using our 3D printer.",
+        "The Alum Rock 3D Printing Club meets monthly. Use Tinkercad to design an object and print it on the library's 3D printer.",
+      ],
+      [
+        "Staff will be on hand to demonstrate Tinkercad and OrcaSlicer and help with designing and slicing objects.",
+        "Staff will demonstrate Tinkercad and OrcaSlicer and help you design and slice your model.",
+      ],
+      [
+        /Spaces are limited, so registration is recommended as soon as possible\. Registration will open (seven|\d+) days before the program date\./g,
+        "Registration opens $1 days before the program. The library recommends signing up early because space is limited.",
+      ],
+      [
+        "If you are waitlisted, we may introduce additional sessions depending on demand. Waitlisted patrons will be emailed. Please keep an eye on your email for openings.",
+        "The library may add sessions depending on demand. If you're on the waitlist, the library will email you about openings.",
+      ],
       [/(\b\d+ minutes) Movie trailer:/g, "$1. Movie trailer:"],
       [/(Movie trailer: https?:\/\/\S*[^\s.!?]) (?=Free\.)/g, "$1. "],
       ["Do you want to demonstrate your skills, or just want to learn the basics?", "Do you want to demonstrate your skills or just learn the basics?"],
@@ -1780,8 +1811,17 @@ const EDITS = {
       [/(Recommended for ages \d+-\d+) Free\. Registration Required\./g, "$1. Free. Registration required."],
       ["join us for an family Rock Painting workshop", "join us for a family rock painting workshop"],
       ["Learn the basic design in Tinkercad", "Learn the basics of design in Tinkercad"],
+      [
+        "Learn the basics of design in Tinkercad and see your creation come to life with our 3D printer! " +
+          "Participants will have the opportunity to create a project that will be printed out for pickup later.",
+        SJPL_TINKERCAD_PICKUP,
+      ],
       [/Recommended ages for (\d+)\+ and older\./g, "Recommended for ages $1+."],
       [/Reminder: Limited Laptops FOR (\d+) Participants\./g, "Reminder: Laptops are available for only $1 participants."],
+      [
+        /Reminder: Laptops are available for only (\d+) participants\. Participants are welcome to bring their own laptops\./g,
+        "The library has laptops for only $1 participants. You can bring your own laptop.",
+      ],
       [/Parents must supervise children under (\d+) and younger\./g, "Parents must supervise children under $1."],
       ["funding Almaden library books", "funding Almaden Library books"],
       [/\bLegos\b/g, "LEGOs"],
@@ -2921,6 +2961,10 @@ const EDITS = {
       ["o un guardian.", "o un guardián."],
       ["the free Stop Motion app in advance.", "the free Stop Motion Studio app in advance."],
       ["simple stop motion animations using small toys and paper", "simple stop-motion animations using small toys and paper"],
+      [
+        "Learn how to use the Stop Motion Studio app to make simple stop-motion animations using small toys and paper. iPad devices will be provided to all participants.",
+        "Learn to make simple stop-motion animations with small toys, paper, and the Stop Motion Studio app. Each participant will have an iPad to use.",
+      ],
       ["The theme of all five classes in November is Thanksgiving/Fall:", "The theme of all five classes in November is Thanksgiving and fall."],
       ["Thanksgiving/Autumn props and characters", "Thanksgiving and autumn props and characters"],
       [/(November \d{1,2}(?: and \d{1,2})?) - (?=Introduction to Stop-Motion Animation|Creating the Thanksgiving Story|Filming the Movie|Finishing the Movie)/g, "$1: "],
@@ -4216,6 +4260,7 @@ const EDITS = {
       [/Recommended ages (\d+)\+ Free\.(?= No registration required\.)/g, "Recommended for ages $1 and up. Free."],
     ],
     blurb: [
+      ["plan the scenes, characters and settings for a stop-motion Christmas movie", "plan the scenes, characters, and settings for a stop-motion Christmas movie"],
       [
         "Get one-on-one help from a tech mentor with computer basics, sending email, or setting up a Zoom meeting, by appointment only.",
         "A tech mentor can help you with computer basics, email, or Zoom. One-on-one sessions are by appointment only.",
@@ -5093,7 +5138,9 @@ const EDITS = {
   "Santa Clara County Library": {
     title: [
       SCCLD_WHY_WE_SLEEP_TITLE_EDIT,
-      [/^Baby Storytime \((\d+[-–]\d+) months\) \+ Stay and Play$/g, "Baby Storytime ($1 Months) + Stay and Play"],
+      [/^Baby Storytime \((\d+)[-–](\d+) [Mm]onths\) \+ Stay and Play$/g, "Baby Storytime ($1–$2 Months) + Stay and Play"],
+      [/^Toddler Storytime: Stories and Songs for (\d+)[-–](\d+)-Month-Olds$/g, "Toddler Storytime: Stories and Songs (Ages $1–$2 Months)"],
+      [/(Book Club for Grades \d+)-(\d+)$/g, "$1–$2"],
       [/^Non-[Ff]iction Book Discussion\b/g, "Nonfiction Book Discussion"],
       [/^Baby Storytime \((\d+) months & younger\)$/g, "Baby Storytime ($1 Months & Younger)"],
       [
@@ -5142,6 +5189,28 @@ const EDITS = {
       SCCLD_ONLINE_REGISTRATION_EDIT,
     ],
     description: [
+      [
+        /Join us on Thursday mornings for Toddler Storytime: Stories and Songs for (\d+)[-–](\d+)-month-olds\. This story time features lots of movement, singing, and action\. Early literacy focus is on very short picture books, with simple flannel board stories, fingerplays, and lots of repetition\./g,
+        "On Thursday mornings, toddlers ages $1–$2 months can sing, move, and listen to stories. Very short picture books, simple flannel board stories, fingerplays, and repetition help build early literacy skills.",
+      ],
+      [
+        "This twenty- to twenty-five-minute storytime is geared for very young toddlers who can no longer sit in laps!",
+        "This twenty- to twenty-five-minute storytime is for toddlers who are ready to get up and move.",
+      ],
+      [/Welcome to the Page Turners Book Club for children in grades (\d+)-(\d+)!/g, "The Page Turners Book Club is for children in grades $1–$2."],
+      [
+        /We will meet on (Wednesday, \w+ \d+, \d{4}, from \d+ to \d+ p\.m\.) at the Los Altos Library in the Orchard Room\./g,
+        "We'll meet on $1 in the Orchard Room at Los Altos Library.",
+      ],
+      [
+        /Join our book club! The To Be Read Book Club is for anyone in (\d+th), (\d+th) or (\d+th) grade this school year\./g,
+        "The To Be Read Book Club is for students in $1, $2, or $3 grade this school year.",
+      ],
+      [/(on Tuesday, December \d+)(?:st|nd|rd|th)(?=, from \d+ to \d+ p\.m\. in the Orchard Room at Los Altos Library\.)/g, "$1"],
+      [
+        /Please note: Freedom Readers book club is for children currently in grades (\d+)-(\d+)\./g,
+        "Children must currently be in grades $1–$2 to join the Freedom Readers Book Club.",
+      ],
       [
         "This storytime series is suitable for children ages 0 to 1 and will feature stories, songs, fingerplays, and more, all to encourage the development of crucial early literacy skills. " +
           "Parents and babies will listen together, learn together, and play together.",
@@ -6064,6 +6133,23 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Build with LEGOs and talk books with fellow fourth- to sixth-graders at a club reading Spy Ring by Sarah Beth Durst.",
+        "Students in fourth through sixth grade can discuss Spy Ring by Sarah Beth Durst and build with LEGO bricks.",
+      ],
+      [
+        "Meet other fourth and fifth graders in the Orchard Room to talk about Happy Town by Greg Van Eekhout at this book club.",
+        "Fourth and fifth graders can discuss Happy Town by Greg Van Eekhout in the Orchard Room.",
+      ],
+      [
+        /Meet other students in grades (\d+)-(\d+) at the Los Altos Library's To Be Read Book Club to talk about books\./g,
+        "Los Altos Library's To Be Read Book Club welcomes students in grades $1–$2.",
+      ],
+      ["with fellow 5th to 8th graders, then make a craft at the book club.", "with other students in grades 5–8, then make a craft."],
+      [
+        /Sing, move, and hear short picture books with your (\d+)-(\d+)-month-old at this Thursday morning storytime\./g,
+        "Sing, move, and share short picture books with your toddler at Thursday morning storytime for ages $1–$2 months.",
+      ],
+      [
         "Hear picture books, flannel board stories, and fingerplays with your preschooler at this early literacy storytime.",
         "Enjoy picture books and flannel board stories with your preschooler and join in the fingerplays.",
       ],
@@ -6288,6 +6374,7 @@ const EDITS = {
   "Palo Alto City Library": {
     title: [
       [/^TLAB presents: (STEM Sense Workshop \[Ages \d+[-–]\d+\]|The Brave Fuzzy Author Talk)$/g, "TLAB Presents: $1"],
+      [/^(TLAB Presents: STEM Sense Workshop) \[Ages (\d+)-(\d+)\]$/g, "$1 [Ages $2–$3]"],
       [/^Performance: Nathan's Fearless Five returns!$/g, "Performance: Nathan's Fearless Five Returns!"],
       [/^Family Craft: Pom Pom Photo Frames$/g, "Family Craft: Pom-Pom Photo Frames"],
       PALO_ALTO_FREDERICK_FIFE_AUTHOR_EDIT,
@@ -6437,6 +6524,11 @@ const EDITS = {
         "All materials are provided, and participants get a kit to take home and continue exploring. This program is open only to children ages $1.",
       ],
       ["Ages 8–11 recommended Materials provided!", "Recommended for ages 8–11."],
+      [
+        "The mission is top secret, but we'll tell you this: it's all about balloon cars! Participants will build and experiment with balloon-powered cars, investigate the physics behind how they work, and apply that knowledge to improve their designs!",
+        "Build and test balloon-powered cars, then use what you learn about physics to improve your design.",
+      ],
+      [/(This program is open only to children ages \d+)-(\d+)\./g, "$1–$2."],
       [
         "Join us in celebrating one of the most important American, female and Black authors in history with a screening of the PBS documentary Zora Neale Hurston: Claiming Space. While best know for her classic novel Their Eyes Were Watching God, this documentary delves deep into Hurston's work as an anthropologist and it's influence on her writing.",
         "Join us for a screening of the PBS documentary Zora Neale Hurston: Claiming a Space, about a major Black American writer. Hurston is best known for her novel Their Eyes Were Watching God. The film explores her work as an anthropologist and how it influenced her writing.",
@@ -6699,6 +6791,15 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        /Build balloon-powered cars, investigate the physics that makes them go, and use what you learn to improve your designs in this workshop for ages (\d+)-(\d+)\./g,
+        "Kids ages $1–$2 can build balloon-powered cars and use what they learn about physics to improve their designs.",
+      ],
+      ["Make colorful diffusion art with ink, water and coffee filters", "Make colorful diffusion art with ink, water, and coffee filters"],
+      [
+        "Build a robot hand that moves while kids work through a hands-on engineering and robotics project at the library's Saturday STEAM Lab.",
+        "Kids can explore engineering and robotics by building a moving robot hand at the library's Saturday STEAM Lab.",
+      ],
       PALO_ALTO_FREDERICK_FIFE_AUTHOR_EDIT,
       [
         "Hear Nathan's Fearless Five, a patron favorite group dressed in black, play a special 90-minute concert in the Embarcadero Room.",
@@ -6905,7 +7006,7 @@ const EDITS = {
       [/^Celebrate Diwali by Painting Diya$/g, "Celebrate Diwali by Painting Diyas"],
       [/^Should I Start a Business\? presented by SCORE Silicon Valley$/g, "Should I Start a Business? Presented by SCORE Silicon Valley"],
       [/^(The Story of Christ's Birth:) [Ss]hort [Ff]ilm by the Chosen$/g, "$1 Short Film by The Chosen"],
-      [/^Parents Night Out \(Ages 3-5\)$/g, "Parents' Night Out (Ages 3-5)"],
+      [/^Parents'? Night Out \(Ages (\d+)-(\d+)\)$/g, "Parents' Night Out (Ages $1–$2)"],
       [/^Kids Crafts at Central Park Library$/g, "Kids' Crafts at Central Park Library"],
       [/^Stanford Women's Gymnastics Kids Night Out vs\. Michigan$/g, "Stanford Women's Gymnastics Kids' Night Out vs. Michigan"],
       [/^All Ages Storytime: Baby Beluga$/g, "All-Ages Storytime: Baby Beluga"],
@@ -6914,6 +7015,14 @@ const EDITS = {
       [/^Ages (\d+)\+; select the afternoon teen\/adult workshop when registering\.$/g, "Ages $1+. When registering, choose the afternoon workshop for teens and adults."],
     ],
     blurb: [
+      [
+        /Drop off kids ages (\d+)-(\d+) for themed activities, games, a movie, and pizza dinner while you enjoy a night out\./g,
+        "Drop off kids ages $1–$2 for themed activities, games, a movie, and a pizza dinner while you enjoy a night out.",
+      ],
+      [
+        "Watch Stanford host Sacramento State, Washington and Arizona State in a four-team gymnastics meet that honors the seniors, with free t-shirts while supplies last.",
+        "Stanford hosts Sacramento State, Washington, and Arizona State in a four-team gymnastics meet honoring the seniors. Free T-shirts are available while supplies last.",
+      ],
       [
         "Join an AIA year-end giving event benefiting Loaves and Fishes, with Mayor Matt Mahan as chief guest and an RSVP link provided.",
         "Use the RSVP link to join Mayor Matt Mahan, the guest of honor at AIA's year-end benefit for Loaves and Fishes.",
@@ -8097,6 +8206,10 @@ const EDITS = {
   },
   "Stanford Events": {
     title: [
+      [
+        /^The Alliance for Civics in the Academy discussing (Unsettled Foundations: Greek and Roman Classics in Civic Life)$/g,
+        'The Alliance for Civics in the Academy Discusses "$1"',
+      ],
       [/^Abc Coffee Convo(?=:|$)/g, "ABC Coffee Convo"],
       ["A View from the Wto with ", "A View from the WTO with "],
       [
@@ -8375,6 +8488,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Join online for a talk from the Alliance for Civics in the Academy on Greek and Roman classics and their place in civic life.",
+        "In this online talk, the Alliance for Civics in the Academy explores the role of Greek and Roman classics in civic life.",
+      ],
       [
         "Hear a talk on China's strained local government finances and ideas for rebuilding their fiscal foundation, held at midday at Stanford.",
         "This midday talk at Stanford looks at ways to rebuild the fiscal foundation of China's financially strained local governments.",
@@ -8655,6 +8772,7 @@ const EDITS = {
   },
   "Santa Clara University": {
     title: [
+      [/^Idea Lab Build Your Product and Your Team$/g, "Idea Lab: Build Your Product and Your Team"],
       ["New! Ma in Social Impact Leadership Informational Session", "New! MA in Social Impact Leadership Informational Session"],
       ["Women's Basketball vs Gcu", "Women's Basketball vs GCU"],
       ["Mass of Remembrance: Uca Salvadoran Martyrs", "Mass of Remembrance: UCA Salvadoran Martyrs"],
@@ -8760,6 +8878,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Work hands-on in a winter workshop that helps you turn an idea into a product you can build and shape the team behind it.",
+        "Learn how to develop a product and build a team at this hands-on winter workshop.",
+      ],
       [
         "mental health accompaniment, in a Saturday morning session",
         "mental health accompaniment in a Saturday morning session",
@@ -9026,7 +9148,7 @@ export function polishReviewedEventCopy(event) {
   }
   if (next.source === "San Jose Public Library" && next.title === "Drop In for Tinkercad 3D Printing"
       && typeof next.description === "string"
-      && next.description.includes("will be printed out for pickup later.")
+      && (next.description.includes("will be printed out for pickup later.") || next.description.includes(SJPL_TINKERCAD_PICKUP))
       && next.blurb === "Design a project in Tinkercad and watch it print on the library's 3D printer.") {
     next.blurb = "Design a project in Tinkercad and pick up your 3D print later.";
   }
