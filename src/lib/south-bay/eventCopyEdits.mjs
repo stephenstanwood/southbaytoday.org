@@ -10394,10 +10394,13 @@ const EDITS = {
         "Seven-time Emmy Award-winning writer Mark Saltzman illuminates the beautiful coming-of-age story revealing the truth behind the fairy tale between Alice Liddell—the real-life inspiration of Lewis Carroll's classic tale—and Prince Leopold, Queen Victoria's youngest son.",
         "In this coming-of-age story, seven-time Emmy Award-winning writer Mark Saltzman explores the relationship between Alice Liddell, who inspired Lewis Carroll's classic tale, and Prince Leopold, Queen Victoria's youngest son.",
       ],
+      // Both the season listing and the original producer credit Karen Zacarías.
+      // https://theatreworks.org/Mainstage/ and https://www.guthrietheater.org/about/our-history/
+      [/\bKaren Zacarias\b/g, "Karen Zacarías"],
       [
-        "A Wild West classic. Honoring the original while cracking it wide open, Karen Zacarias' storytelling is a living, " +
+        "A Wild West classic. Honoring the original while cracking it wide open, Karen Zacarías' storytelling is a living, " +
           "breathing world of the American frontier as told by voices too often left out of the legend.",
-        "Karen Zacarias retells a Wild West classic through the voices of people often left out of stories about the American " +
+        "Karen Zacarías retells a Wild West classic through the voices of people often left out of stories about the American " +
           "frontier.",
       ],
     ],

@@ -15,6 +15,7 @@ import { join } from "node:path";
 import { ARTIFACTS, DATA_DIR, REPO_ROOT, generatorMeta } from "./lib/paths.mjs";
 import { loadEnvLocal } from "./lib/env.mjs";
 import { writeFileAtomic } from "./lib/io.mjs";
+import { placeCounts } from "./lib/place-counts.mjs";
 import { autotagPlace } from "./lib/infer-place-tags.mjs";
 import { applyPlaceEditorialOverride } from "../src/lib/south-bay/placeAvailability.mjs";
 
@@ -623,7 +624,6 @@ async function main() {
 
   console.log("📎 Merging curated POIs from poi-data.ts...");
   const curatedPOIs = loadCuratedPOIs();
-  let curatedCount = 0;
 
   for (const poi of curatedPOIs) {
     // Try to match to an existing Google place by name + city
@@ -648,7 +648,6 @@ async function main() {
         // canonical. Otherwise keep whatever Google returned.
         if (poi.hours) place.hours = poi.hours;
         matched = true;
-        curatedCount++;
         break;
       }
     }
@@ -682,7 +681,6 @@ async function main() {
         costNote: poi.costNote || null,
         emoji: poi.emoji || null,
       });
-      curatedCount++;
     }
   }
 
@@ -711,28 +709,14 @@ async function main() {
     return (b.rating || 0) - (a.rating || 0);
   });
 
-  // City distribution stats
-  const cityStats = {};
-  const catStats = {};
-  for (const p of allPlaces) {
-    cityStats[p.city] = (cityStats[p.city] || 0) + 1;
-    catStats[p.category] = (catStats[p.category] || 0) + 1;
-  }
-
+  const counts = placeCounts(allPlaces);
   const output = {
     _meta: generatorMeta("generate-places", {
       sourceCount: allPlaces.length,
       sources: ["Google Places API (New) Text Search", "poi-data.ts (curated)"],
       warnings: warnings.length ? warnings : undefined,
     }),
-    stats: {
-      total: allPlaces.length,
-      curated: curatedCount,
-      googleOnly: allPlaces.length - curatedCount,
-      byCity: cityStats,
-      byCategory: catStats,
-      apiRequests: requestCount,
-    },
+    stats: { ...counts, apiRequests: requestCount },
     places: allPlaces,
   };
 
@@ -755,14 +739,14 @@ async function main() {
 
   console.log("✅ Done!");
   console.log(`   Total places: ${allPlaces.length}`);
-  console.log(`   Curated:      ${curatedCount} (${curatedPOIs.length} POIs, ${curatedCount} merged)`);
+  console.log(`   Curated:      ${counts.curated} (from ${curatedPOIs.length} POIs)`);
   console.log(`   API requests:  ${requestCount}`);
   console.log(`\n   By city:`);
-  for (const [city, count] of Object.entries(cityStats).sort((a, b) => b[1] - a[1])) {
+  for (const [city, count] of Object.entries(counts.byCity).sort((a, b) => b[1] - a[1])) {
     console.log(`     ${city.padEnd(16)} ${count}`);
   }
   console.log(`\n   By category:`);
-  for (const [cat, count] of Object.entries(catStats).sort((a, b) => b[1] - a[1])) {
+  for (const [cat, count] of Object.entries(counts.byCategory).sort((a, b) => b[1] - a[1])) {
     console.log(`     ${cat.padEnd(16)} ${count}`);
   }
   console.log(`\n   Written to: ${outPath}`);

@@ -3,7 +3,8 @@
 // validate-places.mjs
 //
 // CI/regen-time gate for src/data/south-bay/places.json. Runs the same checks
-// as audit-places.mjs but exits NON-ZERO if any hard finding is detected.
+// as audit-places.mjs and checks the published counts against the directory.
+// Any hard finding or stale count exits nonzero.
 //
 // Usage:
 //   node scripts/validate-places.mjs                 # validate committed file
@@ -17,6 +18,8 @@
 
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { isDeepStrictEqual } from "node:util";
+import { placeCounts } from "./lib/place-counts.mjs";
 import {
   SLUG_TO_CITY_TOKENS,
   NON_CA_STATES,
@@ -90,7 +93,14 @@ function main() {
     }
   }
 
+  const counts = placeCounts(data.places || []);
+  const stale = Object.keys(counts).filter(key => !isDeepStrictEqual(data.stats?.[key], counts[key]));
+  if (stale.length) {
+    console.error(`[validate-places] Counts disagree with the directory: ${stale.join(", ")}`);
+    process.exitCode = 1;
+  }
   if (violations.length === 0) {
+    if (stale.length) return;
     console.log(`[validate-places] ok — ${data.places?.length ?? 0} places passed`);
     process.exit(0);
   }
