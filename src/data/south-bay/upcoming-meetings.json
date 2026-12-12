@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T04:11:47.998Z",
+  "generatedAt": "2026-12-12T04:11:48.340Z",
   "meetings": {
     "san-jose": {
       "date": "2026-12-15",
@@ -66,35 +66,19 @@
       }
     },
     "cupertino": {
-      "date": "2026-12-10",
-      "startTime": "19:00",
+      "date": "2026-12-15",
+      "startTime": "18:45",
       "bodyName": "City Council",
       "location": "Cupertino Community Hall",
       "url": "https://www.cupertino.gov/Your-City/Divisions/Communications/City-Channel/Televised-Meeting-Schedule",
       "closedSession": false,
       "agendaItems": [],
-      "displayDate": "Thu, Dec 10",
+      "displayDate": "Tue, Dec 15",
       "confirmation": {
         "status": "confirmed",
         "provider": "cupertino-televised-schedule",
-        "observedDate": "2026-12-10",
+        "observedDate": "2026-12-15",
         "sourceUrl": "https://www.cupertino.gov/Your-City/Divisions/Communications/City-Channel/Televised-Meeting-Schedule"
-      },
-      "following": {
-        "date": "2026-12-15",
-        "startTime": "18:45",
-        "bodyName": "City Council",
-        "location": "Cupertino Community Hall",
-        "url": "https://www.cupertino.gov/Your-City/Divisions/Communications/City-Channel/Televised-Meeting-Schedule",
-        "closedSession": false,
-        "agendaItems": [],
-        "displayDate": "Tue, Dec 15",
-        "confirmation": {
-          "status": "confirmed",
-          "provider": "cupertino-televised-schedule",
-          "observedDate": "2026-12-15",
-          "sourceUrl": "https://www.cupertino.gov/Your-City/Divisions/Communications/City-Channel/Televised-Meeting-Schedule"
-        }
       }
     },
     "santa-clara": {
@@ -221,18 +205,40 @@
     },
     "milpitas": {
       "date": "2026-12-15",
-      "startTime": "19:00",
-      "bodyName": "City Council Regular Meeting",
-      "location": null,
-      "url": "https://www.milpitas.gov/881/Meeting-Schedule",
-      "closedSession": false,
-      "agendaItems": [],
       "displayDate": "Tue, Dec 15",
+      "startTime": "19:00",
+      "bodyName": "City Council Meeting",
+      "location": "455 E Calaveras Blvd",
+      "closedSession": false,
+      "url": "https://milpitasca.portal.civicclerk.com/event/2946/files",
+      "civicClerkEventId": 2946,
+      "agendaItems": [
+        {
+          "title": "Receive City Council Calendar of Meetings",
+          "sequence": 1
+        },
+        {
+          "title": "Receive the Preview List of Anticipated Items for the Next Regular City Council Meeting",
+          "sequence": 2
+        },
+        {
+          "title": "Receive and Review the List of Agenda Items Requested by City Councilmembers",
+          "sequence": 3
+        },
+        {
+          "title": "Consider Recommendations from Mayor Montano for Appointments to City Commissions",
+          "sequence": 4
+        },
+        {
+          "title": "Adopt a Resolution Reviewing and Accepting the Annual Development Impact Fee Report for the Calaveras Boulevard Widening Traffic Impact Fee, the Transit Area Specific Plan (TASP) Impact Fee, and the Storm Drainage Improvement Fee for the Fiscal Year Ended June 30, 2026",
+          "sequence": 5
+        }
+      ],
       "confirmation": {
         "status": "confirmed",
-        "provider": "City of Milpitas adopted meeting schedule",
+        "provider": "civicclerk",
         "observedDate": "2026-12-15",
-        "sourceUrl": "https://www.milpitas.gov/881/Meeting-Schedule"
+        "sourceUrl": "https://milpitasca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-11T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
       },
       "following": {
         "date": "2027-01-12",
@@ -265,7 +271,7 @@
         "status": "confirmed",
         "provider": "civicclerk",
         "observedDate": "2027-01-12",
-        "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-10T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
+        "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-11T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
       },
       "following": {
         "date": "2027-01-26",
@@ -281,7 +287,7 @@
           "status": "confirmed",
           "provider": "civicclerk",
           "observedDate": "2027-01-26",
-          "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-10T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
+          "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-11T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
         }
       }
     },
@@ -359,7 +365,12 @@
     },
     "palo-alto": {
       "provider": "City of Palo Alto public calendar",
-      "status": "ok"
+      "status": "error",
+      "detail": "Missing Palo Alto event directory results",
+      "retainedDates": [
+        "2026-12-14",
+        "2027-01-11"
+      ]
     },
     "saratoga": {
       "provider": "CivicEngage",

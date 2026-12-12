@@ -74,7 +74,7 @@
     "generatedAt": "2026-12-09T13:12:06.566Z",
     "carriedForward": true,
     "carryForwardReason": "source-regressed",
-    "carriedForwardRuns": 2
+    "carriedForwardRuns": 3
   },
   "san-jose": {
     "city": "san-jose",
@@ -150,7 +150,7 @@
     },
     "carriedForward": true,
     "carryForwardReason": "source-regressed",
-    "carriedForwardRuns": 2
+    "carriedForwardRuns": 3
   },
   "cupertino": {
     "city": "cupertino",
@@ -175,7 +175,10 @@
       "provider": "Legistar",
       "status": "error",
       "detail": "HTTP 403"
-    }
+    },
+    "carriedForward": true,
+    "carryForwardReason": "source-regressed",
+    "carriedForwardRuns": 1
   },
   "santa-clara": {
     "city": "santa-clara",
@@ -200,7 +203,7 @@
     },
     "carriedForward": true,
     "carryForwardReason": "source-regressed",
-    "carriedForwardRuns": 2
+    "carriedForwardRuns": 3
   },
   "milpitas": {
     "city": "milpitas",

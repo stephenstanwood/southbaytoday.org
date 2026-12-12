@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-12T03:21:45.820Z",
+  "updatedAt": "2026-12-12T04:16:24.087Z",
   "retainDays": 90,
-  "count": 8941,
+  "count": 8943,
   "entries": [
     {
       "slug": "2026-09-12-a-gentleman-s-guide-to-love-and-murder",
@@ -183787,6 +183787,28 @@
       }
     },
     {
+      "slug": "2026-12-11-annual-sing-along-play-along-messiah",
+      "retiredAt": "2026-12-12T04:16:24.087Z",
+      "event": {
+        "id": "stanford-54003485129117-2026-12-11",
+        "title": "Annual Sing-Along / Play-Along Messiah",
+        "date": "2026-12-11",
+        "time": "7:30 PM",
+        "endTime": "9:00 PM",
+        "venue": "Memorial Church",
+        "address": "450 Jane Stanford Way, Building. 500, Stanford, CA 94305",
+        "city": "palo-alto",
+        "url": "https://events.stanford.edu/event/messiah-fall26",
+        "image": "https://localist-images.azureedge.net/photos/54003485098393/huge/23c46937c6f0f52d3464615e8770126faa2452f1.jpg",
+        "blurb": "Sing or play along with Handel's Messiah, led by conductor Stephen M. Sano, in this annual campus and community tradition.",
+        "description": "This annual \"sing and play it yourself\" celebration of Handel's masterwork, conducted by Stephen M. Sano, is a favorite of campus and community!",
+        "cost": "paid",
+        "kidFriendly": false,
+        "category": "music",
+        "source": "Stanford Events"
+      }
+    },
+    {
       "slug": "2026-12-11-annual-sing-play-along-messiah",
       "retiredAt": "2026-12-11T23:44:14.329Z",
       "event": {
@@ -184836,6 +184858,27 @@
         "kidFriendly": false,
         "category": "sports",
         "source": "Ticketmaster"
+      }
+    },
+    {
+      "slug": "2026-12-11-santa-clara-chorale-concert",
+      "retiredAt": "2026-12-12T04:16:24.087Z",
+      "event": {
+        "id": "scu-3a78cca08dedc170",
+        "title": "Santa Clara Chorale Concert",
+        "date": "2026-12-11",
+        "time": "7:30 PM",
+        "venue": "Mission Santa Clara de Asís",
+        "city": "santa-clara",
+        "url": "https://www.scc.org/december-peace-on-earth.html",
+        "image": "https://images.unsplash.com/photo-1507838153414-b4b713384a76?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxzaGVldCUyMG11c2ljfGVufDF8fHx8MTc5NjMxODI3N3ww&ixlib=rb-4.1.0&q=80&w=400",
+        "blurb": "Hear the Santa Clara Chorale perform its December concert inside Mission Santa Clara de Asís on Friday evening.",
+        "description": "The Santa Clara Chorale gives the first performance of its December concert.",
+        "cost": "paid",
+        "costNote": "Adult tickets from $30",
+        "kidFriendly": false,
+        "category": "music",
+        "source": "Santa Clara University"
       }
     },
     {

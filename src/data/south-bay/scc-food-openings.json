@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-11T04:18:21.853Z",
+  "generatedAt": "2026-12-12T04:18:06.323Z",
   "lookbackDays": 45,
   "sourceUrl": "https://data.sccgov.org/resource/skd7-7ix3",
   "sourceHealth": {
     "status": "current",
-    "checkedAt": "2026-12-11T04:18:21.852Z",
-    "updatedAt": "2026-12-10T14:54:54.000Z",
+    "checkedAt": "2026-12-12T04:18:06.323Z",
+    "updatedAt": "2026-12-11T14:56:24.000Z",
     "ageDays": 0,
-    "newestRawInspection": "2026-12-08",
-    "newestEligibleInspection": "2026-12-08",
+    "newestRawInspection": "2026-12-10",
+    "newestEligibleInspection": "2026-12-10",
     "eligibleStatus": "recent"
   },
   "opened": [
@@ -33,6 +33,18 @@
   ],
   "inspections": [
     {
+      "id": "inspection-SR0876225",
+      "name": "Reco Gas & Mini Mart",
+      "address": "1645 Tully Rd",
+      "cityId": "san-jose",
+      "cityName": "SAN JOSE",
+      "inspectionDate": "2026-12-10",
+      "sourceId": "SR0876225",
+      "status": "inspection-complete",
+      "blurb": null,
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0876225-450.webp"
+    },
+    {
       "id": "inspection-SR0884144",
       "name": "Qamaria Yemeni Coffee",
       "address": "2880 Stevens Creek Blvd, Ste. 110",
@@ -41,7 +53,7 @@
       "inspectionDate": "2026-12-08",
       "sourceId": "SR0884144",
       "status": "inspection-complete",
-      "blurb": "Yemeni coffee business on Stevens Creek Blvd in San Jose.",
+      "blurb": "Coffee business on Stevens Creek Blvd in San Jose.",
       "photoRef": "places/ChIJLeDhUwDrj4ARMwWfL_6MK6k/photos/Ab43m-v6OoJuvH88sAyZ2NuZ3En93sb71bPJ2IYO-_NEqLwSShtV3wYBz5R0drgg_LB7EzuvSh3tz71z1KWG-RkWr29Neuw_9k5FRa42Lh8NKs_uq8Rrcn24BnkQnSxBbP9WsCfZtqHomD_F1J7Dfc8X-AKkNeGl8aomJyqA8_zGx3mQqYOMlETFsWsTV0N4nI7n12cRCUNrK5vjqUGqfblz_5nBEMhcLtLacbQPyjzz6DHDYAZ8ZmbLWMEmU1Qx39egqi-cld0J8tTdJ0bNuGBWhoZl78ghYjBR786RSfjS614RivhNVv7i54JyVSWAQWT0RbqFbxH0BWNmLiSxufINPLd8RF0Wg0M9xfPB6dmb9Pn5lirTJNmZpatusRytqm2G8rCUw585-cQqGVQmBbsJb6i-N0BQ-iJbbwg_hZYVJY75rq8NrXICrIN4ZxuIiQ"
     },
     {
@@ -65,7 +77,8 @@
       "inspectionDate": "2026-12-03",
       "sourceId": "SR0877709",
       "status": "inspection-complete",
-      "blurb": "Mexican restaurant on First Street in Los Altos."
+      "blurb": "Mexican kitchen on 1st Street in Los Altos.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0877709-450.webp"
     },
     {
       "id": "inspection-SR0884182",
@@ -88,7 +101,7 @@
       "inspectionDate": "2026-12-03",
       "sourceId": "SR0886603",
       "status": "inspection-complete",
-      "blurb": "Brunch café with specialty coffee on Hollenbeck Avenue.",
+      "blurb": "Food business on Hollenbeck Ave in Sunnyvale.",
       "photoRef": "places/ChIJKY1-piS1j4ARPdSfU4jvwoE/photos/Af18TIrvDXeCW_TrnuJv20BSemIDGAz5iO5GG5BS4UZh8CkrMFUsOSSJmGbiyBCaJNji1khqXJbTntzB-olvEbxm24Kv_cipxrT_uspKbbxsfA7yria4ooaGpkBL0D-Yd1nu_Z_d30mIVsWh4bNtWr4x2IdRkrRWIzEvhZlcuNVE1LKd6I9_koVUsxVpfZZcT-GHkG_JSHiReIxLSrPbG1EKoNlXwFMQF85KeBZLm8VS4j56G1QkVJyaAdEZXOYqbL81AWEqzH0wYESGcGdis7Dc4WglMWxtsigbM2qkM3nsk7sItkVB__4CtJfko-gKcqsqkOC-17rKfwJAoi52y_1Bp8tZfkQA34cQYwapGBWjlRSisnn4BXj2nY9LeOrxEHbc0FnLaxm67J0iMV0i4mzkfd4WatnVRTnDzWiuovVcD-UZ"
     },
     {
@@ -100,7 +113,7 @@
       "inspectionDate": "2026-11-24",
       "sourceId": "SR0884003",
       "status": "inspection-complete",
-      "blurb": "Wing business on San Antonio Rd in Mountain View.",
+      "blurb": "Wing-focused food business on San Antonio Rd in Mountain View.",
       "photoRef": "places/ChIJ7bP7KF2xj4ARMaNXyffXJ6Q/photos/Ab43m-tqPihPd3Z8Y7-W0ML4EBHcoiJfMC6wmWKqVwqmV4MmvZTvjQmoifwaFM18u-6N9CVECvV6gCes9ck-RS5c7DjVV8O3m1Bwg3z5eWmju1NOVWZGWzDH_AEv60FA8EQ_S2VEn_11XMxsk3XQOXqol272TtdXZholUZyOJyf1h11usrvNhlM4rXwpeMATR3pDmZoti1NbV95FMiQwsuFK6_cyAVjmKhlV53EwZ1kq4Q7HQ9hxVFm1LyX0OR1AubxEJ7XUkdCf87ZRG15nrGPLVC1x1rOrgnx6_NY7fyY1EgG40A"
     },
     {
@@ -166,16 +179,64 @@
   ],
   "comingSoon": [
     {
-      "id": "soon-SR0883898",
-      "name": "L&L Hawaiian Barbecue",
-      "address": "1546 Camden Ave",
-      "cityId": "campbell",
-      "cityName": "CAMPBELL",
-      "date": "2026-12-09",
+      "id": "soon-SR0885766",
+      "name": "Amudhum Cafe",
+      "address": "4130 N 1st St",
+      "cityId": "san-jose",
+      "cityName": "SAN JOSE",
+      "date": "2026-12-10",
       "status": "coming-soon",
-      "sourceId": "SR0883898",
-      "blurb": "L&L is moving its Campbell location from West Campbell Avenue to Camden Avenue.",
-      "photoRef": "places/ChIJT2l7t0g1joARaAs1J7HDhYM/photos/Af18TIpzR0fRlzBOWKmzisEeB5rBXS7akK1w-ck3SQ-JcMkMI9reCci5oTVrWeRZ5ZfqLezFKM4wdAfxJEzTxTZgP3NfsFHxeyexiYI27991BedAwsUdKX8rH7n2HA_VTH1jguNa6vFyYX48pzgXAkpv-qNqx46XHNrpw_ZX0USME0Ri1lyLOTu-NOU5sxvA0eNv5cW6b67MbymTQwSei983bRcqRB4xrIBTMgByvLqpt9czngZbcJgRKXneM3sBWpvuocW3eF1MVP_DwkkD1sYTy_RsjwUHwbR0_gFlpdy5lQJriFKAkA5Fars3a4may0bu9It86xYaSClZCFBdVz6BXMhditYlmNqTBYUXqdmnMTdg-E60CK8f6apOdftp3LPhQrbKU59pSJGEy5hLTgAckgVm_Ndl"
+      "sourceId": "SR0885766",
+      "blurb": "Cafe planned on North 1st Street in San Jose.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885766-450.webp"
+    },
+    {
+      "id": "soon-SR0884723",
+      "name": "Chahalo Santa Clara",
+      "address": "3385 El Camino Real",
+      "cityId": "santa-clara",
+      "cityName": "SANTA CLARA",
+      "date": "2026-12-10",
+      "status": "coming-soon",
+      "sourceId": "SR0884723",
+      "blurb": "Food business planned on El Camino Real in Santa Clara.",
+      "photoRef": "places/ChIJkQw9OzfJj4AR2J4FzujomJE/photos/AWCwydhzbvaezUOtxH014W9RUKtwniRxrFpLY5o_q5U61QT_hJNhNmqehQnBgZb8-xd9XMP0G67qKMxVlppjmKjx_t4O6jpWxKxPgyjjaXLfWaW4wzZrOPSYpoG9n8a1s5eDCRI1KGkJ_4lU4z53v_nV0zDxuksv-3cWD8eIo6uwJS81waCQ-tfFFTzzkrdhnjjOSHYergzrXht01etWV2H4S_mx0f8bMhmeMjneTXnKztyxgizkDRiHa5bAsbFVnJSDkCGpzF6cpTXwoafec2EK5rf99H0XfnmebcotWyYK9VIJY8dj_E1fEoUV3cXpiWXxofg-1BBX2jkZQaQqsxd-3voZf8Z2sTBI9U0xrKtzLGsq-B4nMtRoQcHeL4FpWL_wFSybZzb48WzVb6njy2Lhth5vw2NfGTB_vRU7w3vP7SoO-81azriDqCTTlYD6NU8h"
+    },
+    {
+      "id": "soon-SR0886984",
+      "name": "Three Sisters Bar - Pavilion Satelite Mobile Bar",
+      "address": "170 W Saint John St. #141",
+      "cityId": "san-jose",
+      "cityName": "SAN JOSE",
+      "date": "2026-12-10",
+      "status": "coming-soon",
+      "sourceId": "SR0886984",
+      "blurb": "Mobile bar business planned on West Saint John Street in San Jose.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886984-450.webp"
+    },
+    {
+      "id": "soon-SR0887045",
+      "name": "Mala Town",
+      "address": "1350 Grant Rd., Unit 6&7",
+      "cityId": "mountain-view",
+      "cityName": "MOUNTAIN VIEW",
+      "date": "2026-12-10",
+      "status": "coming-soon",
+      "sourceId": "SR0887045",
+      "blurb": "Food business planned on Grant Road in Mountain View.",
+      "photoRef": "places/ChIJR5Xsl3K3j4ARVA1qc4UbctE/photos/Af18TIpZPVlvW6jfQdvFvcNf3rtJWBriMXqGl86bFqvIsRH1YhIWNtO4rHS2MluHdOqoMUNDgiEzp7T8U-G5U09Y0dEIBnTCrM6oHxkO2RyNiy3rvMa2iKpinwCrHrWiFOWUt5nC3sPPMFgQXCb-UTH6E3-vMjvIDT9rbdGWrDdZgD_ibZ1UjVZqUFiVYxN7AvpktVhLxyo_c3UMC5HsjqF66pQxQWv-UxxNF5ZYnlgI4cMyyaAFe3FG31XuUZ8fwnNHTGmU7wz8ksmEzJqIfnaryVXNkXcyMigymjPgbG3BDSox7s8S_IYYQ72WNsBuHEdxJIgC0Mi5X0_ubVPG4mjyjfp7olvEmQuu_3DzFsdWHJrTzqyO1Y2Kz5j2-TLWUL03erFCf0ziZYD0fqDMimbtA2pyJ-P3WMaeRrw1tzuSoipR"
+    },
+    {
+      "id": "soon-SR0886833",
+      "name": "Tacos Genesis",
+      "address": "2868 Story Rd",
+      "cityId": "san-jose",
+      "cityName": "SAN JOSE",
+      "date": "2026-12-10",
+      "status": "coming-soon",
+      "sourceId": "SR0886833",
+      "blurb": "Taco business planned on Story Road in San Jose.",
+      "photoRef": "places/ChIJHQgRTinNj4AR1xMBGiUR5IQ/photos/Af18TIq4c80XBngnzJK94Y5XJfRx0BN8uYz8tEMPj05HHc81x2Hf0oeNTmxO5rzwe4g_wspRTw3XGqAPkqiZOU1ETjpLsopWajVt-nKnc4Y36_J8g6Hcx1s2xn4s96o5M2ePz2gOkhvoz2nU1ttgsK-Vo0Qql9HUSNAUiVD-aeWpWE62fkpBBPQE4km6SysaTkrr_Cc1iB68Xom37S0KSKOF_AwEx-n88ELAC4DTuZUBZjW7O7tgOnzalZF1ZcnucIgdHPwJXIFuVgghwceAIpcqfvUwMm5vOJTNbi7mj7vvaRN-plABzennEFcx5_1CVOB49IQcSV-c-N1mx8czrQDSyxn2z6SaYhPhY1SitFLtBaU7CrItCdlbdn0OCRmp_MWLQSs3FQ-pQOCPP5cEU-DM2DjQRDCDf5Gm7meRmtSMdltB"
     },
     {
       "id": "soon-SR0886600",
@@ -202,6 +263,18 @@
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886427-450.webp"
     },
     {
+      "id": "soon-SR0883898",
+      "name": "L&L Hawaiian Barbecue",
+      "address": "1546 Camden Ave",
+      "cityId": "campbell",
+      "cityName": "CAMPBELL",
+      "date": "2026-12-09",
+      "status": "coming-soon",
+      "sourceId": "SR0883898",
+      "blurb": "L&L is moving its Campbell location from West Campbell Avenue to Camden Avenue.",
+      "photoRef": "places/ChIJT2l7t0g1joARaAs1J7HDhYM/photos/Af18TIpzR0fRlzBOWKmzisEeB5rBXS7akK1w-ck3SQ-JcMkMI9reCci5oTVrWeRZ5ZfqLezFKM4wdAfxJEzTxTZgP3NfsFHxeyexiYI27991BedAwsUdKX8rH7n2HA_VTH1jguNa6vFyYX48pzgXAkpv-qNqx46XHNrpw_ZX0USME0Ri1lyLOTu-NOU5sxvA0eNv5cW6b67MbymTQwSei983bRcqRB4xrIBTMgByvLqpt9czngZbcJgRKXneM3sBWpvuocW3eF1MVP_DwkkD1sYTy_RsjwUHwbR0_gFlpdy5lQJriFKAkA5Fars3a4may0bu9It86xYaSClZCFBdVz6BXMhditYlmNqTBYUXqdmnMTdg-E60CK8f6apOdftp3LPhQrbKU59pSJGEy5hLTgAckgVm_Ndl"
+    },
+    {
       "id": "soon-SR0886676",
       "name": "juice co. LG",
       "address": "216 N Santa Cruz Ave",
@@ -222,7 +295,7 @@
       "date": "2026-12-02",
       "status": "coming-soon",
       "sourceId": "SR0886784",
-      "blurb": "Rice ball shop planned on Hostetter Road in San Jose.",
+      "blurb": "Rice ball business planned on Hostetter Road in San Jose.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886784-450.webp"
     },
     {
@@ -246,56 +319,8 @@
       "date": "2026-11-30",
       "status": "coming-soon",
       "sourceId": "SR0886430",
-      "blurb": "Coffee shop planned on East Capitol Expressway in San Jose.",
+      "blurb": "Coffee business planned on East Capitol Expressway in San Jose.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886430-450.webp"
-    },
-    {
-      "id": "soon-SR0886880",
-      "name": "Fourfold Campbell",
-      "address": "90 N San Tomas Aquino Rd",
-      "cityId": "campbell",
-      "cityName": "CAMPBELL",
-      "date": "2026-11-24",
-      "status": "coming-soon",
-      "sourceId": "SR0886880",
-      "blurb": "Food business planned on North San Tomas Aquino Road in Campbell.",
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886880-450.webp"
-    },
-    {
-      "id": "soon-SR0883952",
-      "name": "Chama Nativa Brazilian Steakhouse",
-      "address": "852 Blossom Hill Rd",
-      "cityId": "san-jose",
-      "cityName": "SAN JOSE",
-      "date": "2026-11-23",
-      "status": "coming-soon",
-      "sourceId": "SR0883952",
-      "blurb": "County records show plans for a Brazilian steakhouse on Blossom Hill Road in San José.",
-      "photoRef": "places/ChIJuaO0_zDjkYARczk6t5eB3GE/photos/AU_ZVEEzNvg1kr2OefX7uI3V-970gBT7UcxbE7XuJRU-rMsnao1Vol21eGLIkwmlfzoFbGMWfV9rtTVx378lyaYQtCGfzcN0t96ZMJTvKBzK7ymBseThyrrOSZLvNO8ukWOg-Dz6yEDbL6-CEGoeFkZXuhrH0HFbRnyuxMUh7DBhqtOATR1kc5ht4cOyTTgbrkHuoOxUPXM2fGk22bTaG9Q7QFy8FJsVI4yoI5hBnse43GMXjXX71XfHverKQvF24geqkSTxCyVX7MYCqPJ3_pzuHLqUt_VeM6nEURNn5HWT02Fyuw"
-    },
-    {
-      "id": "soon-SR0885483",
-      "name": "IHOP Restaurant",
-      "address": "1720 Story Rd",
-      "cityId": "san-jose",
-      "cityName": "SAN JOSE",
-      "date": "2026-11-20",
-      "status": "coming-soon",
-      "sourceId": "SR0885483",
-      "blurb": "Restaurant planned on Story Road in San Jose.",
-      "photoRef": "places/ChIJjS5n_YLMj4ARlfgRtxtoW00/photos/Aa-ngMa78EEqHFqaBjb7ycFcjqFX8IckXZ9V9jbA5SpWw_dgUOXutpHQ6tG2p7YKRN870vKI4hrtxdIoBeHmAa1JLHWBQsQbSHfgK5uy24s67-f2OY7lBAYGCG_yuNNNdUFPDdggWybXvC2Y7Kh6f9Y5QaZpYIDJsXAzOJf7Crl351zi14FsPzylsPLhlvOgwEb8G9kjQA0R6DiUgHWm_sCTeXNTevouzB2UzIRDIvvrvlGouXQXMKDJ-VnZAzi64jvvhU1jWc0eTD5kyE8S6TXu0yjxEV7FIXvB2WzZyXQ63tyel3Ivy1dxHnjMNquk-O3Ojeh-VdPaeJiBWbpTFLGOLv8m2ekS0KLXgeMZGcj-MYEmXoXtP1s4-t_eUqs_RGVV5h4SxNm97xkadYlYuHUVFOUB39A"
-    },
-    {
-      "id": "soon-SR0886645",
-      "name": "California Momo Kitchen",
-      "address": "398 W El Camino Real",
-      "cityId": "sunnyvale",
-      "cityName": "SUNNYVALE",
-      "date": "2026-11-20",
-      "status": "coming-soon",
-      "sourceId": "SR0886645",
-      "blurb": "Momo kitchen planned on West El Camino Real in Sunnyvale.",
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886645-450.webp"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T04:18:21.948Z",
+  "generatedAt": "2026-12-12T04:18:06.398Z",
   "cities": [
     "San Jose"
   ],
@@ -19,6 +19,19 @@
       "date": "2026-12-04"
     },
     {
+      "id": "2026-144642-CI",
+      "city": "san-jose",
+      "address": "1321 Blossom Hill Rd",
+      "name": "Tacos El Compa",
+      "description": "(Bepm100%) Srp Tacos El Compa",
+      "workType": "Tenant Improvement",
+      "subtype": "Restaurant",
+      "signal": "opening",
+      "label": "New Buildout",
+      "valuation": 200000,
+      "date": "2026-12-09"
+    },
+    {
       "id": "2026-149399-CI",
       "city": "san-jose",
       "address": "4126 Monterey Rd",
@@ -30,6 +43,19 @@
       "label": "New Buildout",
       "valuation": 200000,
       "date": "2026-11-30"
+    },
+    {
+      "id": "2026-149631-CI",
+      "city": "san-jose",
+      "address": "2200 Eastridge Lp",
+      "name": "Baobae Express",
+      "description": "Srp (Bemp100%) Baobae Express Ti #2010",
+      "workType": "Tenant Improvement",
+      "subtype": "Restaurant",
+      "signal": "opening",
+      "label": "New Buildout",
+      "valuation": 130000,
+      "date": "2026-12-09"
     },
     {
       "id": "2026-148468-CI",
