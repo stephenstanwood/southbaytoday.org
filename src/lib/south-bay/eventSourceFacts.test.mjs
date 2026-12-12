@@ -7017,7 +7017,10 @@ test("Cupertino's Signing Santa keeps separate adult and child booking fees", as
   assert.equal(events[0].registration, "required");
   assert.match(events[0].attendanceNote, /register adults and children separately/i);
   assert.match(events[0].attendanceNote, /every attending child and adult/i);
-  for (const field of ["id", "title", "date", "time", "endTime", "venue", "url", "description", "blurb"]) {
+  assert.equal(events[0].description, "Meet a Santa who understands sign language.");
+  const updated = { ...raw, description: "Registration closes December 10." };
+  assert.equal(applyVerifiedEventFacts(updated).description, updated.description);
+  for (const field of ["id", "title", "date", "time", "endTime", "venue", "url", "blurb"]) {
     assert.equal(events[0][field], raw[field]);
   }
   assert.deepEqual(applyVerifiedEventFacts(events[0]), events[0]);
@@ -7028,6 +7031,56 @@ test("Cupertino's Signing Santa keeps separate adult and child booking fees", as
     { ...raw, date: "2027-12-12" },
     { ...raw, url: "https://www.cupertino.gov/Parks-Recreation/Events/another-event" },
   ]) assert.equal(applyVerifiedEventFacts(other), other);
+});
+
+test("Cupertino winter events keep signup rules through calendar refresh and copy editing", () => {
+  for (const [date, slug, cost, prices, requirement] of [
+    ["2027-01-23", "Cupertino-Spelling-Bee", "low", ["$5.23", "$6.53", "$20.90"],
+      /Spectators must register in advance.*No signup at the door.*live in Cupertino/],
+    ["2027-02-13", "Sweetheart-Social", "paid", ["$5.23", "$7.32", "$15.68", "$19.86"],
+      /Adults and children must register separately and attend together.*under 2.*registered child/],
+  ]) {
+    const url = "https://www.cupertino.gov/Parks-Recreation/Events/" + slug;
+    const source = { date, url: url + "/" + slug + "-Event", source: "City of Cupertino", cost: null };
+    const refresh = event => polishReviewedEventCopy(applyVerifiedEventFacts(event));
+    for (const prompt of ["Register Registration will open with winter activity registration.",
+      "Registration will open with winter activity registration.", "Sign up when winter activity registration opens."]) {
+      const raw = { ...source, description: "Join us. " + prompt, attendanceNote: "Bring your confirmation." };
+      const fixed = refresh(raw);
+      assert.equal(fixed.description, "Join us.");
+      assert.equal(fixed.registration, "required");
+      assert.equal(fixed.cost, cost);
+      assert.match(fixed.attendanceNote, /^Bring your confirmation\./);
+      assert.match(fixed.attendanceNote, requirement);
+      assert.deepEqual(fixed.attendanceNote.match(/\$[\d.]+\d/g), prices);
+      assert.deepEqual(refresh(fixed), fixed);
+      assert.deepEqual(refresh({ ...raw, url }), { ...fixed, url });
+      for (const registration of ["closed", "full", "appointment-only"]) {
+        assert.equal(refresh({ ...raw, registration }).registration, registration);
+      }
+      for (const other of [{ ...raw, date: "2028-01-23" }, { ...raw, url: url + "/unrelated" }]) {
+        assert.deepEqual(applyVerifiedEventFacts(other), other);
+      }
+    }
+    const revised = { ...source, description: "Registration closes on Friday.", cost: "paid", costNote: "$25" };
+    const updated = refresh(revised);
+    assert.equal(updated.description, revised.description);
+    assert.equal(updated.cost, revised.cost);
+    assert.equal(updated.costNote, revised.costNote);
+    assert.doesNotMatch(updated.attendanceNote, /\$/);
+  }
+});
+
+test("the spelling bee uses the national competition's name on fresh and retained listings", () => {
+  const event = {
+    date: "2027-01-23", source: "City of Cupertino",
+    url: "https://www.cupertino.gov/Parks-Recreation/Events/Cupertino-Spelling-Bee/Cupertino-Spelling-Bee-Event",
+  };
+  const original = "The Cupertino Spelling Bee is an annual contest for Cupertino students in grades 2-5, and is organized by the Cupertino Parks and Recreation Department and the Cupertino Youth Activity Board. Please note: The Cupertino Spelling Bee is not affiliated with the National Scripps Spelling Bee and we cannot sponsor or send winners to the National Spelling Bee.";
+  const fresh = polishReviewedEventCopy(applyVerifiedEventFacts({ ...event, description: original }));
+  assert.match(fresh.description, /organize this annual contest.*Scripps National Spelling Bee/);
+  const retained = { ...fresh, description: fresh.description.replace("Scripps National", "National Scripps") };
+  assert.deepEqual(applyVerifiedEventFacts(retained), fresh);
 });
 
 test("Midpen's sold-out hike only changes the December 13 occurrence", () => {

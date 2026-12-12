@@ -260,6 +260,22 @@ function scuHomeGameFacts(event, url) {
   };
 }
 
+// Winter enrollment began November 10 for residents and November 17 for others.
+// The calendar still carries the old prompt, sometimes preceded by a button label.
+// https://www.cupertino.gov/Parks-Recreation/Activities/Recreation-Schedule
+const CUPERTINO_WINTER_SIGNUP = [
+  /\s*\b(?:(?:Register\s+)?Registration will open with winter activity registration|Sign up when winter activity registration opens)\./gi,
+  "",
+];
+
+// Registration shows estimates including processing fees. Keep later source
+// prices and avoid presenting an individual rate as a guaranteed offer.
+function cupertinoWinterAdmission(event, cost, fees) {
+  const facts = { registration: REGISTRATION_REQUIRED };
+  if (event.cost || event.costNote || /\$\d/.test(event.attendanceNote || "")) return facts;
+  return { ...facts, cost, attendanceNote: [event.attendanceNote, fees].filter(Boolean).join(" ") };
+}
+
 const SCU_USF_TICKETS = "https://scubroncos.scu.edu/events/santa-clara-mens-basketball-vs-san-francisco-xntoyc";
 
 const CORRECTIONS = [
@@ -9180,12 +9196,45 @@ const CORRECTIONS = [
     date: "2026-12-12",
     url: "https://www.cupertino.gov/Parks-Recreation/Events/Signing-Santa/Signing-Santa-Event",
     aliasUrls: ["https://www.cupertino.gov/Parks-Recreation/Events/Signing-Santa"],
+    copyReplacements: [[/\s*\b(?:Register\s+)?Registration opens in late July\./i, ""]],
     facts: {
       cost: "low",
       costNote: "Adults $5.23 resident / $7.32 nonresident. Children $10.45 resident / $13.59 nonresident.",
       registration: REGISTRATION_REQUIRED,
       attendanceNote: "Every attending child and adult must register in advance. Register adults and children separately.",
     },
+  },
+  // The city requires advance spectator registration. The two grade groups
+  // book separately, so a full division does not mean the whole event is full.
+  // https://www.cupertino.gov/Parks-Recreation/Events/Cupertino-Spelling-Bee
+  // https://anc.apm.activecommunities.com/cupertino/activity/search/detail/29823
+  // https://anc.apm.activecommunities.com/cupertino/activity/search/detail/29821
+  // https://anc.apm.activecommunities.com/cupertino/activity/search/detail/29822
+  {
+    date: "2027-01-23",
+    url: "https://www.cupertino.gov/Parks-Recreation/Events/Cupertino-Spelling-Bee/Cupertino-Spelling-Bee-Event",
+    aliasUrls: ["https://www.cupertino.gov/Parks-Recreation/Events/Cupertino-Spelling-Bee"],
+    facts: event => cupertinoWinterAdmission(event, "low",
+      "Estimated spectator fees are $5.23 for residents and $6.53 for nonresidents. Competitors pay an estimated $20.90."),
+    appendAttendanceNote: "Spectators must register in advance online or at Quinlan Community Center. No signup at the door. Competitors must live in Cupertino.",
+    copyReplacements: [
+      CUPERTINO_WINTER_SIGNUP,
+      [/\bNational Scripps Spelling Bee\b/g, "Scripps National Spelling Bee"],
+    ],
+  },
+  // Both registration pages require an adult and child together. Keep the
+  // estimated fees in the visible note, since the adult rate alone cannot
+  // buy admission and a numeric costNote would advertise it as the floor.
+  // https://anc.apm.activecommunities.com/cupertino/activity/search/detail/30178
+  // https://anc.apm.activecommunities.com/cupertino/activity/search/detail/30177
+  {
+    date: "2027-02-13",
+    url: "https://www.cupertino.gov/Parks-Recreation/Events/Sweetheart-Social/Sweetheart-Social-Event",
+    aliasUrls: ["https://www.cupertino.gov/Parks-Recreation/Events/Sweetheart-Social"],
+    facts: event => cupertinoWinterAdmission(event, "paid",
+      "Estimated fees for ages 13+ are $5.23 for residents and $7.32 for nonresidents. For ages 2–12, the estimates are $15.68 and $19.86, respectively."),
+    appendAttendanceNote: "Adults and children must register separately and attend together. Children under 2 can join a registered child without signing up.",
+    copyReplacements: [CUPERTINO_WINTER_SIGNUP],
   },
   // The city's race page publishes separate starts, fees, and audiences.
   // The age cap in the calendar description applies only to the kids' run.

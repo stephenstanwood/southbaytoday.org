@@ -8214,8 +8214,8 @@ const EDITS = {
         "The city sponsors the Cupertino $1 Festival, and an outside organization runs it. Visit the organizer's website for details.",
       ],
       [
-        "The Cupertino Spelling Bee is an annual contest for Cupertino students in grades 2-5, and is organized by the Cupertino Parks and Recreation Department and the Cupertino Youth Activity Board. Please note: The Cupertino Spelling Bee is not affiliated with the National Scripps Spelling Bee and we cannot sponsor or send winners to the National Spelling Bee.",
-        "The Cupertino Parks and Recreation Department and the Cupertino Youth Activity Board organize this annual contest for Cupertino students in grades 2-5. The Cupertino Spelling Bee is not affiliated with the National Scripps Spelling Bee. Organizers cannot sponsor or send winners to the National Spelling Bee.",
+        /The Cupertino Spelling Bee is an annual contest for Cupertino students in grades 2-5, and is organized by the Cupertino Parks and Recreation Department and the Cupertino Youth Activity Board\. Please note: The Cupertino Spelling Bee is not affiliated with the (National Scripps|Scripps National) Spelling Bee and we cannot sponsor or send winners to the National Spelling Bee\./g,
+        "The Cupertino Parks and Recreation Department and the Cupertino Youth Activity Board organize this annual contest for Cupertino students in grades 2-5. The Cupertino Spelling Bee is not affiliated with the $1 Spelling Bee. Organizers cannot sponsor or send winners to the National Spelling Bee.",
       ],
       [
         /All attendees must register and children must be accompanied by an adult\. (\$\d+) Resident \| (\$\d+) Non-resident\.?$/g,
