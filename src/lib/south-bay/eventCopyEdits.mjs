@@ -4574,6 +4574,16 @@ const EDITS = {
         "Write Santa's address on your envelope, add a stamp, and drop it in the Santa mailbox.",
         "Address the envelope to Santa, add a stamp, and drop your letter in the Santa mailbox.",
       ],
+      [
+        "This interactive enrichment program for students in grades 2 to 5 combines the principles of classical education with " +
+          "hands-on activities that bring mathematics, language arts, history, science, and literature to life. Through games, " +
+          "crafts, experiments, storytelling, role-play, and collaborative projects, participants will strengthen critical " +
+          "thinking, problem-solving, creativity, and communication skills while exploring new ideas in a supportive and " +
+          "engaging environment.",
+        "Students in grades 2 to 5 explore math, language arts, history, science, and literature through a mix of classical " +
+          "education and hands-on activities. Games, crafts, experiments, storytelling, role-play, and group projects help " +
+          "students think critically, solve problems, use their creativity, and communicate clearly.",
+      ],
     ],
     blurb: [
       [
@@ -7036,6 +7046,21 @@ const EDITS = {
         "Join us for fun stories, fingerplays, action rhymes and songs!",
         "Join us for stories, fingerplays, action rhymes, and songs!",
       ],
+      [
+        "Come to the Los Altos Library to work on your current family history research project in the company of other " +
+          "genealogy hobbyists.",
+        "Research your family history alongside other genealogy enthusiasts at Los Altos Library.",
+      ],
+      [
+        "While this is not an instructional session, you can get peer support for questions as well as access to the library's " +
+          "genealogy collection, including Ancestry and other databases.",
+        "The session has no formal instruction. You can ask other researchers questions and use the library's genealogy " +
+          "collection, including Ancestry and other databases.",
+      ],
+      [
+        "Hosted by volunteers from the Los Altos Chapter, Daughters of the American Revolution.",
+        "Volunteers from the Los Altos Chapter of the Daughters of the American Revolution host the sessions.",
+      ],
     ],
     blurb: [
       [", with no registration or sign-up required.", ". No registration is required."],
@@ -7963,6 +7988,23 @@ const EDITS = {
         "The Dave Rocha Jazz Trio returns for a children's concert. Many young listeners will hear jazz for the first time at " +
           "\"Adventures in Jazz.\" The trio has performed for more than 15,000 students across the greater San Francisco Bay Area.",
       ],
+      [
+        "In this weekly class, participants will learn the basic principles and the philosophy behind Tai Chi, gaining " +
+          "flexibility and a better sense of balance through slow, gentle movement.",
+        "In this weekly class, you'll learn the basic principles and philosophy of Tai Chi. You'll practice slow, gentle " +
+          "movements to improve your flexibility and balance.",
+      ],
+      [
+        "This class is free and open to beginners as well as those who have previous Tai Chi experience. People of all ages " +
+          "are welcome. You must sign in upon arrival.",
+        "This free class welcomes beginners and experienced Tai Chi students of all ages. You must sign in when you arrive.",
+      ],
+      [
+        "This class will take place in the Mitchell Park Bowl. (In the event of rain, the class will move to the Midtown Room " +
+          "inside the Mitchell Park Library.)",
+        "The class meets at the Mitchell Park Bowl. If it rains, the class moves to the Midtown Room inside Mitchell Park " +
+          "Library.",
+      ],
     ],
     blurb: [
       [
@@ -8274,6 +8316,18 @@ const EDITS = {
         "Celebrate Valentine's Day with your family at the Sweetheart Social. The evening includes Valentine crafts, games and " +
           "other activities, a sweet treat, and a keepsake photo.",
       ],
+      [
+        /grades (\d+)[-–](\d+)\. The Cupertino Spelling Bee is not affiliated with the Scripps National Spelling Bee\. Organizers cannot sponsor or send winners to the National Spelling Bee\./g,
+        "grades $1–$2. The local contest is not affiliated with the Scripps National Spelling Bee. Organizers cannot sponsor " +
+          "winners or send them to the national competition.",
+      ],
+      [
+        "Deaf and hard-of-hearing children, along with their families, are invited to spend time with a Santa who understands " +
+          "sign language! Santa communicates only in sign language, but an interpreter will be on-site to help translate for " +
+          "friends and family.",
+        "Deaf and hard-of-hearing children and their families can meet Santa, who communicates only in sign language. An " +
+          "interpreter will be on site to help friends and family.",
+      ],
     ],
     blurb: [
       [
@@ -8303,6 +8357,10 @@ const EDITS = {
       [
         "Spend a Valentine's Day family night out at the Sweetheart Social at Quinlan Community Center.",
         "Bring the family to Quinlan Community Center for the Sweetheart Social, an evening celebrating Valentine's Day.",
+      ],
+      [
+        "Meet a sign-language-fluent Santa with an on-site interpreter for deaf and hard-of-hearing families.",
+        "Meet Santa, who is fluent in sign language. An interpreter will be on site for deaf and hard-of-hearing families.",
       ],
     ],
   },
@@ -10336,6 +10394,12 @@ const EDITS = {
         "Seven-time Emmy Award-winning writer Mark Saltzman illuminates the beautiful coming-of-age story revealing the truth behind the fairy tale between Alice Liddell—the real-life inspiration of Lewis Carroll's classic tale—and Prince Leopold, Queen Victoria's youngest son.",
         "In this coming-of-age story, seven-time Emmy Award-winning writer Mark Saltzman explores the relationship between Alice Liddell, who inspired Lewis Carroll's classic tale, and Prince Leopold, Queen Victoria's youngest son.",
       ],
+      [
+        "A Wild West classic. Honoring the original while cracking it wide open, Karen Zacarias' storytelling is a living, " +
+          "breathing world of the American frontier as told by voices too often left out of the legend.",
+        "Karen Zacarias retells a Wild West classic through the voices of people often left out of stories about the American " +
+          "frontier.",
+      ],
     ],
   },
   "South Bay Musical Theatre": {
@@ -10509,6 +10573,14 @@ const EDITS = {
       ["Kb Brookins", "KB Brookins"],
       ["Meet Executive MBA programs and alumni", "Meet Executive MBA program representatives and alumni"],
       ["Meet other Silicon Valley professionals at this Thursday evening networking session hosted by Santa Clara University, and look for your next connection or opportunity.", "Meet other Silicon Valley professionals at Santa Clara University's Thursday evening networking session."],
+    ],
+  },
+  "Museum of American Heritage": {
+    description: [
+      [
+        "Explore outer space built from tens of thousands of LEGO bricks by the Bay Area LEGO Users Group.",
+        "See how the Bay Area LEGO Users Group recreated outer space with tens of thousands of LEGO bricks.",
+      ],
     ],
   },
   "Computer History Museum": {

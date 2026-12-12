@@ -72,6 +72,9 @@ export function polishCivicModifiers(text, { cityId } = {}) {
 }
 
 export function polishCivicCopy(text, { cityId } = {}) {
+  if (cityId === "santa-clara" && typeof text === "string") {
+    text = text.replaceAll("Levi’s Stadium", "Levi's Stadium");
+  }
   return typeof text === "string"
     ? polishCivicModifiers(text, { cityId }).replace(FULL_DATE_IN_PROSE, "$1,").replace(SQUARE_FOOT_MODIFIER, "$1-square-foot ")
       .replace(/\b(a (?:new )?)Mayor and Vice Mayor\b/g, "$1mayor and vice mayor")
@@ -445,6 +448,8 @@ export function polishCivicTopic(text, options) {
       "at 400 Saratoga Avenue. The project also involves reconfiguring the existing")
       .replace(/a not-to-exceed (\$[\d,.]+ million) authorization for IT purchases\b/,
         "authorization for up to $1 in IT purchases")
+      .replace("Levi's Stadium, the 49ers training facility and two parking lots",
+        "Levi's Stadium, the 49ers' training facility, and two parking lots")
       .replace("not-to-exceed cap across three Levi's Stadium inspection and materials-testing agreements",
         "cap across three Levi's Stadium inspection and materials-testing agreements")
       .replace(

@@ -916,6 +916,17 @@ test("the Palo Alto items keep proposal and zoning details clear", () => {
   assert.equal(polishCivicTopic(after, options), after);
 });
 
+test("Santa Clara's stadium lease summary and topic keep their punctuation across refreshes", () => {
+  const options = { cityId: "santa-clara" };
+  const summary = "The agenda listed lease terms for Levi’s Stadium and nearby properties.";
+  const topic = "The council and board were to review lease prices and payment terms for Levi’s Stadium, the 49ers training facility and two parking lots.";
+  const reviewed = "The council and board were to review lease prices and payment terms for Levi's Stadium, the 49ers' training facility, and two parking lots.";
+  assert.equal(polishCivicCopy(summary, options), "The agenda listed lease terms for Levi's Stadium and nearby properties.");
+  assert.equal(polishCivicTopic(topic, options), reviewed);
+  assert.equal(polishCivicTopic(reviewed, options), reviewed);
+  assert.equal(polishCivicTopic(topic, { cityId: "another-city" }), topic);
+});
+
 test("Santa Clara's digest keeps its reviewed project and spending cap wording", () => {
   const options = { cityId: "santa-clara" };
   const examples = [
