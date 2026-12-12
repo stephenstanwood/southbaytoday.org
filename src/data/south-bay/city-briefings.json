@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-11T04:17:43.387Z",
-  "weekLabel": "Dec 10 – Dec 17",
-  "weekStart": "2026-12-10",
-  "weekEnd": "2026-12-17",
+  "generatedAt": "2026-12-12T04:17:23.970Z",
+  "weekLabel": "Dec 11 – Dec 18",
+  "weekStart": "2026-12-11",
+  "weekEnd": "2026-12-18",
   "cities": {
     "campbell": {
       "cityId": "campbell",
       "cityName": "Campbell",
-      "summary": "Campbell's City Council meets Tuesday for second readings of Ordinance 26-2361 (East Campbell Avenue Plan Lines Map) and Ordinance 26-2360 (zoning map amendment at 480 Chapman Drive), while Heritage Theatre hosts the Academy of Classical Ballet's Winter Wonderland Saturday at 7:00 PM.",
+      "summary": "The Campbell City Council's Tuesday, Dec 15 regular session agenda includes second readings of Ordinance 26-2361 on the East Campbell Avenue Plan Lines Map and Ordinance 26-2360 on a zoning map amendment for 480 Chapman Drive.",
       "highlights": [
         {
           "type": "event",
@@ -34,47 +34,39 @@
           "url": "https://pub-campbell.escribemeetings.com/Meeting.aspx?Id=1f04de64-a608-4344-bf2e-f677614b88cf&Agenda=Agenda&lang=English"
         }
       ],
-      "weekLabel": "Dec 10 – Dec 17",
-      "generatedAt": "2026-12-11T04:17:28.364Z"
+      "weekLabel": "Dec 11 – Dec 18",
+      "generatedAt": "2026-12-12T04:17:09.028Z"
     },
     "cupertino": {
       "cityId": "cupertino",
       "cityName": "Cupertino",
-      "summary": "Signing Santa at Quinlan Community Center Saturday at 10 AM requires preregistration for every child and adult, registered separately, while Winter Storytime at Cupertino Library runs Saturday at 10:30 AM.",
+      "summary": "Saturday, Dec 12 brings Signing Santa at Quinlan Community Center at 10:00 AM (preregistration required for every child and adult) and the Environmental Education Center Open House at McClellan Ranch Preserve at 11:00 AM.",
       "highlights": [
         {
           "type": "event",
-          "title": "Knit-Alongs",
-          "when": "Fri, Dec 11 · 2:30 PM",
-          "venue": "Cupertino Library",
-          "category": "education",
-          "url": "https://sccl.bibliocommons.com/events/69309193caa2e62f001e8bc9"
+          "title": "Signing Santa",
+          "when": "Sat, Dec 12 · 10:00 AM",
+          "venue": "Quinlan Community Center",
+          "category": "family",
+          "url": "https://www.cupertino.gov/Parks-Recreation/Events/Signing-Santa/Signing-Santa-Event"
         },
         {
           "type": "event",
-          "title": "Art Therapy for Tweens",
-          "when": "Fri, Dec 11 · 4:00 PM",
+          "title": "Winter Storytime",
+          "when": "Sat, Dec 12 · 10:30 AM",
           "venue": "Cupertino Library",
           "category": "family",
-          "url": "https://sccl.bibliocommons.com/events/6af8f58a8b254c003ad9700d"
+          "url": "https://sccl.bibliocommons.com/events/6afe8547e4f7a1002c08ec05"
         }
       ],
-      "weekLabel": "Dec 10 – Dec 17",
-      "generatedAt": "2026-12-11T04:17:29.545Z"
+      "weekLabel": "Dec 11 – Dec 18",
+      "generatedAt": "2026-12-12T04:17:10.676Z"
     },
     "los-gatos": {
       "cityId": "los-gatos",
       "cityName": "Los Gatos",
-      "summary": "Fantasy of Lights Walk-Thru lights up Vasona Lake County Park Saturday at 4:00 PM, with tickets required for everyone (free for ages 3 and under) and last entry at 8:30 PM.",
+      "summary": "Fantasy of Lights Walk-Thru at Vasona Lake County Park runs Saturday at 4:00 PM with a free shuttle from Netflix on Albright Way, and everyone needs a ticket, so buy ahead.",
       "highlights": [
-        {
-          "type": "event",
-          "title": "Festive Night at the Museum",
-          "when": "Fri, Dec 11 · 4:00 PM",
-          "venue": "New Museum Los Gatos (NUMU)",
-          "category": "arts",
-          "url": "https://www.numulosgatos.org/events/festive2026"
-        },
         {
           "type": "event",
           "title": "Fantasy of Lights Walk-Thru",
@@ -82,6 +74,14 @@
           "venue": "Vasona Lake County Park",
           "category": "family",
           "url": "https://santaclaracountyparks.ticketspice.com/fantasy-of-lights-2026-walk-thru"
+        },
+        {
+          "type": "event",
+          "title": "Habitat Restoration: French Broom Removal",
+          "when": "Sat, Dec 12 · 9:30 AM",
+          "venue": "Sierra Azul Preserve",
+          "category": "outdoor",
+          "url": "https://www.openspace.org/events/volunteer-projects/habitat-restoration-french-broom-removal-164"
         },
         {
           "type": "cityhall",
@@ -92,22 +92,14 @@
           "url": "https://mccmeetings.blob.core.usgovcloudapi.net/losgatos-pubu/MEET-Packet-2e9e7bfefb53479ba182a6df306eb0d3.pdf"
         }
       ],
-      "weekLabel": "Dec 10 – Dec 17",
-      "generatedAt": "2026-12-11T04:17:30.739Z"
+      "weekLabel": "Dec 11 – Dec 18",
+      "generatedAt": "2026-12-12T04:17:11.785Z"
     },
     "mountain-view": {
       "cityId": "mountain-view",
       "cityName": "Mountain View",
-      "summary": "Santa's Workshop, for ages 6–11, runs Saturday at 9:00 AM in Redwood Hall at the Community Center (register through the city's activity page), and the Farmers Market is on Sunday at 9:00 AM at Hope St. Lots.",
+      "summary": "Saturday, December 12 brings Peninsula Youth Theatre's The Night Before Christmas at 11:30 AM at the Center for the Performing Arts and Santa's Workshop at 9:00 AM for ages 6–11, with registration required.",
       "highlights": [
-        {
-          "type": "event",
-          "title": "Parents Night Out (Ages 3-5)",
-          "when": "Fri, Dec 11 · 4:30 PM",
-          "venue": "Mountain View Community Center, Chestnut Room",
-          "category": "family",
-          "url": "https://anc.apm.activecommunities.com/mountainviewrecreation/activity/search/detail/19424?onlineSiteId=0&from_original_cui=true"
-        },
         {
           "type": "event",
           "title": "The Night Before Christmas (Peninsula Youth Theatre)",
@@ -115,24 +107,24 @@
           "venue": "Mountain View Center for the Performing Arts",
           "category": "arts",
           "url": "https://tickets.mvcpa.com/eventperformances.asp?evt=769"
+        },
+        {
+          "type": "event",
+          "title": "Book Page Ornament Workshop",
+          "when": "Sat, Dec 12 · 12:00 PM",
+          "venue": "The Huddle at Google Visitor Experience",
+          "category": "arts",
+          "url": "https://rsvp.withgoogle.com/events/diy-book-page-ornament-with-pacific-art-league-2026"
         }
       ],
-      "weekLabel": "Dec 10 – Dec 17",
-      "generatedAt": "2026-12-11T04:17:32.366Z"
+      "weekLabel": "Dec 11 – Dec 18",
+      "generatedAt": "2026-12-12T04:17:13.501Z"
     },
     "saratoga": {
       "cityId": "saratoga",
       "cityName": "Saratoga",
-      "summary": "The City Council's Wednesday, December 16 agenda includes the AB1600 Development Impact Fee Annual Report, while Montalvo Arts Center hosts the Fezziwig's Yuletide: A Christmas Carol Benefit Saturday at 5:00 PM.",
+      "summary": "The Saratoga City Council agenda for Wednesday, Dec 16 lists the AB1600 Development Impact Fee Annual Report, while Montalvo Arts Center hosts Fezziwig's Yuletide: A Christmas Carol Benefit Saturday at 5:00 PM.",
       "highlights": [
-        {
-          "type": "event",
-          "title": "SHS Orchestra Winter Concert",
-          "when": "Fri, Dec 11 · 7:00 PM",
-          "venue": "McAfee Performing Arts and Lecture Center",
-          "category": "music",
-          "url": "https://www.saratogamusicboosters.org/events.html"
-        },
         {
           "type": "event",
           "title": "Family Storytime",
@@ -140,6 +132,14 @@
           "venue": "Saratoga Library",
           "category": "family",
           "url": "https://sccl.bibliocommons.com/events/677d78bede0d01f3611a7be2"
+        },
+        {
+          "type": "event",
+          "title": "Teen Study Hall",
+          "when": "Sat, Dec 12 · 12:00 PM",
+          "venue": "Saratoga Library",
+          "category": "community",
+          "url": "https://sccl.bibliocommons.com/events/6aff5146e4f7a1002c090a65"
         },
         {
           "type": "council",
@@ -150,13 +150,13 @@
           "url": "https://www.saratoga.ca.us/AgendaCenter/ViewFile/Agenda/_12162026-1502"
         }
       ],
-      "weekLabel": "Dec 10 – Dec 17",
-      "generatedAt": "2026-12-11T04:17:33.810Z"
+      "weekLabel": "Dec 11 – Dec 18",
+      "generatedAt": "2026-12-12T04:17:14.717Z"
     },
     "sunnyvale": {
       "cityId": "sunnyvale",
       "cityName": "Sunnyvale",
-      "summary": "Saturday, December 12 starts with the Sunnyvale Farmers Market at 9:00 AM on Murphy Avenue and the Friends of the Library Holiday Book Sale at 10:00 AM at Sunnyvale Main Library.",
+      "summary": "Saturday, December 12 starts with the Sunnyvale Farmers Market at Murphy Avenue and West Washington Avenue at 9:00 AM, then the Friends of the Library Holiday Book Sale at Sunnyvale Main Library at 10:00 AM.",
       "highlights": [
         {
           "type": "event",
@@ -175,22 +175,14 @@
           "url": "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/43243c7"
         }
       ],
-      "weekLabel": "Dec 10 – Dec 17",
-      "generatedAt": "2026-12-11T04:17:34.964Z"
+      "weekLabel": "Dec 11 – Dec 18",
+      "generatedAt": "2026-12-12T04:17:16.149Z"
     },
     "san-jose": {
       "cityId": "san-jose",
       "cityName": "San José",
-      "summary": "Once Upon a Nutcracker plays at the Center for the Performing Arts on Friday, December 11, at 1:00 PM, one of several holiday-season options in San José that week.",
+      "summary": "The San José calendar lists “STEM Saturday: Pearl Avenue Chess Club” on Sat, Dec 12 (reserve ahead).",
       "highlights": [
-        {
-          "type": "event",
-          "title": "Once Upon a Nutcracker",
-          "when": "Fri, Dec 11 · 1:00 PM",
-          "venue": "Center for the Performing Arts",
-          "category": "arts",
-          "url": "https://www.sanjose.org/events/once-upon-nutcracker"
-        },
         {
           "type": "event",
           "title": "Frosty's Christmas Bar - San Jose, CA",
@@ -198,118 +190,126 @@
           "venue": "The Continental Bar - Lounge and Patio",
           "category": "community",
           "url": "https://www.universe.com/events/frostys-christmas-bar-san-jose-ca-tickets-PDBG10?ref=ticketmaster"
+        },
+        {
+          "type": "event",
+          "title": "Zoltan Kaszas: Worldwide(ish) Tour",
+          "when": "Fri, Dec 11 · 9:30 PM",
+          "venue": "San Jose Improv",
+          "category": "arts",
+          "url": "https://www.ticketweb.com/event/zoltan-kaszas-worldwideish-tour-san-jose-improv-tickets/14884643"
         }
       ],
-      "weekLabel": "Dec 10 – Dec 17",
-      "generatedAt": "2026-12-11T04:17:37.383Z"
+      "weekLabel": "Dec 11 – Dec 18",
+      "generatedAt": "2026-12-12T04:17:18.260Z"
     },
     "santa-clara": {
       "cityId": "santa-clara",
       "cityName": "Santa Clara",
-      "summary": "The Santa Clara Chorale Concert at Mission Santa Clara de Asís is Friday at 7:30 PM and the Peninsula Women's Chorus Concert follows Saturday at 1:00 PM; reserve ahead for both.",
+      "summary": "Saturday, December 12 brings the Peninsula Women's Chorus Concert at 1:00 PM and SJSU Choirs: Home for the Holidays at 7:30 PM, both at Mission Santa Clara de Asís, after the 9:00 AM Farmers Market.",
       "highlights": [
         {
           "type": "event",
-          "title": "ESL for Beginners",
-          "when": "Fri, Dec 11 · 10:30 AM",
-          "venue": "Mission Branch Library",
-          "category": "education",
-          "url": "https://www.santaclaraca.gov/Home/Components/Calendar/Event/115059/"
+          "title": "Peninsula Women's Chorus Concert",
+          "when": "Sat, Dec 12 · 1:00 PM",
+          "venue": "Mission Santa Clara de Asís",
+          "category": "music",
+          "url": "https://pwchorus.ticketspice.com/pwc-2026-2027-season"
         },
         {
           "type": "event",
-          "title": "Should I Start a Business? Presented by SCORE Silicon Valley",
-          "when": "Fri, Dec 11 · 11:30 AM",
-          "venue": "Central Park Library - Board Room",
-          "category": "community",
-          "url": "https://www.score.org/ca/silicon-valley/business-education/should-i-start-a-business-12-11-26/"
+          "title": "Ukrainian and English Storytime",
+          "when": "Sat, Dec 12 · 10:30 AM",
+          "venue": "Mission Branch Library",
+          "category": "family",
+          "url": "https://www.santaclaraca.gov/Home/Components/Calendar/Event/114648/"
         }
       ],
-      "weekLabel": "Dec 10 – Dec 17",
-      "generatedAt": "2026-12-11T04:17:38.773Z"
+      "weekLabel": "Dec 11 – Dec 18",
+      "generatedAt": "2026-12-12T04:17:19.492Z"
     },
     "los-altos": {
       "cityId": "los-altos",
       "cityName": "Los Altos",
-      "summary": "Joseph and the Amazing Technicolor Dreamcoat plays Bus Barn Theater Friday at 8:00 PM and Saturday at 3:00 PM, while Miss Molly Bubbles comes to Los Altos Library Saturday at 11:00 AM.",
+      "summary": "Saturday brings Joseph and the Amazing Technicolor Dreamcoat at Bus Barn Theater at 3 PM, plus Miss Molly Bubbles at Los Altos Library at 11 AM, with free tickets handed out 30 minutes before.",
       "highlights": [
         {
           "type": "event",
-          "title": "Cozy Creators",
-          "when": "Fri, Dec 11 · 4:00 PM",
+          "title": "Miss Molly Bubbles",
+          "when": "Sat, Dec 12 · 11:00 AM",
           "venue": "Los Altos Library",
-          "category": "family",
-          "url": "https://sccl.bibliocommons.com/events/6af3c4f104009d003387b3fe"
+          "category": "arts",
+          "url": "https://sccl.bibliocommons.com/events/6af3c74e8b254c003ad88bea"
         },
         {
           "type": "event",
           "title": "Joseph and the Amazing Technicolor Dreamcoat",
-          "when": "Fri, Dec 11 · 8:00 PM",
+          "when": "Sat, Dec 12 · 3:00 PM",
           "venue": "Bus Barn Theater",
           "category": "arts",
           "url": "https://losaltosstage.org/joseph/"
         }
       ],
-      "weekLabel": "Dec 10 – Dec 17",
-      "generatedAt": "2026-12-11T04:17:40.660Z"
+      "weekLabel": "Dec 11 – Dec 18",
+      "generatedAt": "2026-12-12T04:17:20.787Z"
     },
     "palo-alto": {
       "cityId": "palo-alto",
       "cityName": "Palo Alto",
-      "summary": "Palo Alto's Architectural Review Board listed a preliminary review of the Keys School campus expansion at 3981 El Camino Real on December 3, and the Cantor Arts Center hosts Gallery Conversations | JANE! Friday at 2:00 PM.",
+      "summary": "Saturday, Dec 12 brings a Rose Pruning Workshop at Gamble Garden at 10:00 AM (reserve ahead) and a first-come, first-served Public Tour of the Cantor Arts Center at 1:00 PM.",
       "highlights": [
         {
           "type": "event",
-          "title": "Family Storytime",
-          "when": "Fri, Dec 11 · 10:30 AM",
-          "venue": "Downtown Library",
-          "category": "family",
-          "url": "https://paloalto.bibliocommons.com/events/6946005fea69de6e001069cf"
+          "title": "Mindfulness Meditation",
+          "when": "Sat, Dec 12 · 1:00 PM",
+          "venue": "Mitchell Park Library",
+          "category": "community",
+          "url": "https://paloalto.bibliocommons.com/events/68faeb383cbc052f00816109"
         },
         {
           "type": "event",
-          "title": "Stanford Memorial Church Docent Tour",
-          "when": "Fri, Dec 11 · 11:00 AM",
-          "venue": "Memorial Church",
-          "category": "community",
-          "url": "https://events.stanford.edu/event/stanford-memorial-church-docent-tour-4159"
-        },
-        {
-          "type": "cityhall",
-          "title": "Board agenda listed early review of Keys School expansion and parking garage",
-          "when": "Thu, Dec 3",
-          "venue": null,
-          "category": "government",
-          "url": "https://cityofpaloalto.primegov.com/Portal/Meeting?compiledMeetingDocumentFileId=22117"
+          "title": "Youth Workshop: Cute Kawaii Winter Wonderland",
+          "when": "Sat, Dec 12 · 1:00 PM",
+          "venue": "Pacific Art League",
+          "category": "arts",
+          "url": "https://www.pacificartleague.org/class?eventtemplate=1550-12-12-cute-kawaii-winter-wonderland-workshop-ages-712"
         }
       ],
-      "weekLabel": "Dec 10 – Dec 17",
-      "generatedAt": "2026-12-11T04:17:41.907Z"
+      "weekLabel": "Dec 11 – Dec 18",
+      "generatedAt": "2026-12-12T04:17:22.281Z"
     },
     "milpitas": {
       "cityId": "milpitas",
       "cityName": "Milpitas",
-      "summary": "Milpitas Library fills Friday with Lil' Athletes for ages 18 months to 4 years at 10:30 AM and a Qi Gong Meditation & Exercise Class at 1:00 PM, then Saturday brings Tiny Toots Concert: Farmer Arann at 11:00 AM.",
+      "summary": "Milpitas Library has Farmer Arann's Tiny Toots Concert at 11:00 AM Saturday and Adult & Teen Crafternoon: Felted Snowmen at 3:00 PM Saturday, before Tuesday's City Council Meeting agenda.",
       "highlights": [
         {
           "type": "event",
-          "title": "Qi Gong Meditation & Exercise Class",
-          "when": "Fri, Dec 11 · 1:00 PM",
+          "title": "Tiny Toots Concert: Farmer Arann",
+          "when": "Sat, Dec 12 · 11:00 AM",
           "venue": "Milpitas Library",
-          "category": "community",
-          "url": "https://sccl.bibliocommons.com/events/65baeaeff664ce330023eafb"
+          "category": "music",
+          "url": "https://sccl.bibliocommons.com/events/6a68e7d14523092f00332633"
         },
         {
           "type": "event",
-          "title": "Lil' Athletes for Ages 18 Months - 4 Years",
-          "when": "Fri, Dec 11 · 10:30 AM",
+          "title": "Mend with Friends",
+          "when": "Sat, Dec 12 · 11:00 AM",
           "venue": "Milpitas Library",
           "category": "family",
-          "url": "https://sccl.bibliocommons.com/events/6a7e720bbe14820029874423"
+          "url": "https://sccl.bibliocommons.com/events/6934d94204caba2f00d3a3dd"
+        },
+        {
+          "type": "council",
+          "title": "Receive City Council Calendar of Meetings",
+          "when": "Tue, Dec 15",
+          "venue": null,
+          "category": "government",
+          "url": "https://milpitasca.portal.civicclerk.com/event/2946/files"
         }
       ],
-      "weekLabel": "Dec 10 – Dec 17",
-      "generatedAt": "2026-12-11T04:17:43.083Z"
+      "weekLabel": "Dec 11 – Dec 18",
+      "generatedAt": "2026-12-12T04:17:23.668Z"
     }
   }
 }

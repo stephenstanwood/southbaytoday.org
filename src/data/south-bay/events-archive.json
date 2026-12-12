@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-12T03:21:45.697Z",
-  "eventCount": 4967,
+  "updatedAt": "2026-12-12T04:16:24.038Z",
+  "eventCount": 4970,
   "events": [
     {
       "id": "377c0f64450d",
@@ -117107,6 +117107,33 @@
       "firstSeenAt": "2026-10-20T20:24:56.192Z"
     },
     {
+      "id": "montalvo-e7b099033d901d69",
+      "title": "David Benoit Christmas Tribute to Charlie Brown",
+      "date": "2026-12-11",
+      "displayDate": "Fri, Dec 11",
+      "time": "7:30 PM",
+      "endTime": null,
+      "venue": "Carriage House Theatre",
+      "address": "15400 Montalvo Rd, Saratoga, CA 95070",
+      "city": "saratoga",
+      "category": "music",
+      "cost": "paid",
+      "description": "",
+      "url": "https://my.montalvoarts.org/3112/3156",
+      "source": "Montalvo Arts Center",
+      "kidFriendly": false,
+      "occurrenceEvidence": {
+        "kind": "first-party-occurrence-page",
+        "sourceUrl": "https://my.montalvoarts.org/3112/3156",
+        "date": "2026-12-11",
+        "checkedAt": "2026-12-12T03:16:57.180Z"
+      },
+      "audienceAge": "all",
+      "blurb": "Hear David Benoit perform his Christmas tribute to Charlie Brown in a Friday evening concert.",
+      "image": "https://images.unsplash.com/photo-1507838153414-b4b713384a76?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxzaGVldCUyMG11c2ljfGVufDF8fHx8MTc5NjMxODI3N3ww&ixlib=rb-4.1.0&q=80&w=400",
+      "firstSeenAt": "2026-12-03T03:23:50.683Z"
+    },
+    {
       "id": "paloalto-6946005fea69de6e001069cf",
       "title": "Family Storytime",
       "date": "2026-12-11",
@@ -117494,6 +117521,29 @@
       "blurb": "Make jumbo bookmarks, or bring your unfinished artwork, sketchbook, or journal to work on during open studio in Room 201.",
       "photoRef": "places/ChIJw0A7R6i1j4ARPMVjDPvu6mM/photos/AV-0GLe_tE9jeAnNxH6hHpPkjUMczgjnUOvArqL0p4qwZT92H90GY_MCBYTvy1hf1OFuVz86590oGZ30YSmkGDeFnZwZTifo0RvRmqLL6b2-t1A5VUkQhxehxcnkQDfuFkdLS86LYgfm_GGN0iY3J9JETytZ1xTK1OjHiVZmmIsqPIRRgT4ySgiZgp0ch846c408-JGrqyXMgV31nVsNdFGNEX1ih0m6z0riz_-NhVeK0ZpO1HVnrkySLzwByjrctwH4vf42bydDnRNxEZip3tJrRMbmolA0_yCQK31rJAj4ceVImVyiDC6-2pDXg0rk8u8tPxTZPKaTEKssiXXwRbal7N2hrGDSa5KUmKfUV9TCmTssoF8zZcvzz30NKBFUVGbwohjDAAevfWvq5g6vKZu-ojU3pO42",
       "firstSeenAt": "2026-11-21T03:03:12.584Z"
+    },
+    {
+      "id": "scu-3a78cca08dedc170",
+      "title": "Santa Clara Chorale Concert",
+      "date": "2026-12-11",
+      "displayDate": "Fri, Dec 11",
+      "time": "7:30 PM",
+      "endTime": null,
+      "venue": "Mission Santa Clara de Asís",
+      "address": "",
+      "city": "santa-clara",
+      "category": "music",
+      "cost": "paid",
+      "description": "The Santa Clara Chorale gives the first performance of its December concert.",
+      "url": "https://www.scc.org/december-peace-on-earth.html",
+      "source": "Santa Clara University",
+      "kidFriendly": false,
+      "costNote": "Adult tickets from $30",
+      "registration": "required",
+      "audienceAge": "all",
+      "blurb": "Hear the Santa Clara Chorale perform its December concert inside Mission Santa Clara de Asís on Friday evening.",
+      "image": "https://images.unsplash.com/photo-1507838153414-b4b713384a76?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxzaGVldCUyMG11c2ljfGVufDF8fHx8MTc5NjMxODI3N3ww&ixlib=rb-4.1.0&q=80&w=400",
+      "firstSeenAt": "2026-11-20T22:40:22.058Z"
     },
     {
       "id": "sjpl-68c3468915946f2800d2899b",
@@ -118528,6 +118578,28 @@
       "blurb": "Join a Museum Engagement Guide for casual conversation inside the JANE! exhibition at Cantor Arts Center.",
       "image": "https://localist-images.azureedge.net/photos/53818823543672/huge/08fb138cdc2527c77f963e09fac6886eb26e58b3.jpg",
       "firstSeenAt": "2026-12-09T04:16:49.690Z"
+    },
+    {
+      "id": "stanford-54003485129117-2026-12-11",
+      "title": "Annual Sing-Along / Play-Along Messiah",
+      "date": "2026-12-11",
+      "displayDate": "Fri, Dec 11",
+      "time": "7:30 PM",
+      "endTime": "9:00 PM",
+      "ongoing": false,
+      "venue": "Memorial Church",
+      "address": "450 Jane Stanford Way, Building. 500, Stanford, CA 94305",
+      "city": "palo-alto",
+      "category": "music",
+      "cost": "paid",
+      "description": "This annual \"sing and play it yourself\" celebration of Handel's masterwork, conducted by Stephen M. Sano, is a favorite of campus and community!",
+      "url": "https://events.stanford.edu/event/messiah-fall26",
+      "source": "Stanford Events",
+      "kidFriendly": false,
+      "audienceAge": "all",
+      "blurb": "Sing or play along with Handel's Messiah, led by conductor Stephen M. Sano, in this annual campus and community tradition.",
+      "image": "https://localist-images.azureedge.net/photos/54003485098393/huge/23c46937c6f0f52d3464615e8770126faa2452f1.jpg",
+      "firstSeenAt": "2026-12-09T22:47:26.868Z"
     },
     {
       "id": "stanford-54356095805619-2026-12-11",
