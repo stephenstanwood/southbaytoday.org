@@ -38,7 +38,7 @@ const SCCLD_BOOK_DISCUSSION_EDITS = [
 ];
 
 const LIBRARY_CAPACITY_EDIT = ["Free, with limited capacity.", "Admission is free, but space is limited."];
-const SJPL_GRADE_RANGE_EDIT = [/\bgrades K-(\d{1,2})\b/g, "grades K–$1"];
+const LIBRARY_GRADE_RANGE_EDIT = [/\bgrades K-(\d{1,2})\b/g, "grades K–$1"];
 const SJPL_STORYTIME_CAREGIVER_EDIT = [
   "A parent/caregiver must accompany the child for all the sessions. Due to limited seating, we request that only 1 caregiver per child attend.",
   "A parent or caregiver must accompany each child at every session. Because seating is limited, the library asks that only 1 caregiver attend per child.",
@@ -4576,7 +4576,7 @@ const EDITS = {
         "This event is part of our Winter Holidays and Christmas celebrations at the library. #sjplsantavisit",
         "This event is part of the library's Winter Holidays and Christmas celebrations.",
       ],
-      SJPL_GRADE_RANGE_EDIT,
+      LIBRARY_GRADE_RANGE_EDIT,
       [
         "Write Santa's address on your envelope, add a stamp, and drop it in the Santa mailbox.",
         "Address the envelope to Santa, add a stamp, and drop your letter in the Santa mailbox.",
@@ -4730,6 +4730,73 @@ const EDITS = {
       [
         "San José Public Library Storytimes are developed to align with the Early Education Quality Standards.",
         "San José Public Library storytimes are designed to align with the Early Education Quality Standards.",
+      ],
+      [
+        /Children ages (\d+)[-–](\d+) are invited to register for this educational STEM program where they will explore viruses through interactive presentations, hands-on virus modeling, and a Patient Zero game demonstrating the spread of viruses\./g,
+        "Children ages $1–$2 can register for this STEM program. They'll explore viruses through interactive presentations and hands-on modeling. " +
+          "A game called Patient Zero shows how viruses spread.",
+      ],
+      [
+        "Boost your English conversation skills with our volunteer instructor, Ms. Veena, in a welcoming and respectful setting tailored for adult learners. " +
+          "Improve your speaking and listening abilities, broaden your vocabulary, participate in discussions on current events, and more—all at no cost.",
+        "Adults can practice English conversation for free with Ms. Veena, a volunteer instructor. " +
+          "Discuss current events, build your vocabulary, and practice speaking and listening.",
+      ],
+      [
+        "Berryessa Branch Library presents an in-person adult English Language Learner (ELL) Conversation Club. " +
+          "Are you looking for a place to practice your English conversation skills in a fun, welcoming and safe environment? " +
+          "Our English Language Learners (ELL) Conversation Club offers a respectful environment for adult learners of English " +
+          "to practice speaking English in everyday situations. Learners of all levels are welcome!",
+        "Adults can practice everyday English in person at Berryessa Branch Library's English Language Learner (ELL) Conversation Club. " +
+          "The club welcomes learners of all skill levels.",
+      ],
+      [
+        "This program is held in person at Educational Park Branch Library. Are you looking for a place to practice your English conversation skills " +
+          "in a fun, welcoming and safe environment? Look no further! Our English Language Learners (ELL) Conversation Club gives adults a " +
+          "respectful setting to practice everyday English conversation.",
+        "The English Language Learners (ELL) Conversation Club meets in person at Educational Park Branch Library. " +
+          "Adults can practice everyday English in a welcoming, respectful setting.",
+      ],
+      [
+        "Our English Language Learners (ELL) Conversation Club creates a welcoming and respectful environment for adult learners of English " +
+          "to practice their English conversation skills with a trained facilitator. This program is meant for intermediate or advanced-level learners, not for beginners.",
+        "The English Language Learners (ELL) Conversation Club is for adults at the intermediate and advanced levels. " +
+          "A trained facilitator helps participants practice speaking English.",
+      ],
+      [
+        "Join us for winter playdates at the library! These events offer a fantastic opportunity for little ones and their caregivers to come together for fun-filled moments. " +
+          "Don't miss out on this chance to celebrate the joys of winter while connecting with other families in the community. " +
+          "It's a wonderful way to learn through play and create lasting memories together!",
+        "Young children and their caregivers can meet other families and learn through play at the library's winter playdates.",
+      ],
+      [
+        /To join Teens Reach, you must be (\d+)[-–](\d+) years of age, have a strong interest in the library, enjoy working with people of all ages and cultures, and be willing to learn new skills\./g,
+        "To join Teens Reach, you must be $1–$2 years old and have a strong interest in the library. " +
+          "You must also enjoy working with people of all ages and cultures and be willing to learn new skills.",
+      ],
+      [
+        "As a bonus, Teens Reach members can earn community service hours through participation in meetings and activities.",
+        "Members can earn community service hours by taking part in meetings and activities.",
+      ],
+      [/(\d+)-(\d+) minutes of stories and songs\b/g, "$1–$2 minutes of stories and songs"],
+      [
+        /This program is best for children ages (\d+)[-–](\d+) with their caregivers, but all children with caregivers are welcome\./g,
+        "The program is best suited to children ages $1–$2. Children of any age are welcome with a caregiver.",
+      ],
+      [/Superhero Obstacle Course \(ages (\d+)-(\d+)\)/g, "Superhero Obstacle Course (ages $1–$2)"],
+      [
+        "Join us for a fun and exciting tutoring program led by two high school students, Addison and Sarah! " +
+          "Their goal is to make learning an enjoyable and rewarding experience for every student. Through engaging games, creative activities, " +
+          "and interactive lessons, they help students strengthen their English and math skills while building confidence and discovering the joy of learning.",
+        "High school students Addison and Sarah use games, creative activities, and interactive lessons to help children build confidence in English and math.",
+      ],
+      [
+        /Come learn, play, and succeed! Perfect for children ages (\d+)[-–](\d+)! Free\. No registration required\./g,
+        "This free program is best suited to children ages $1–$2. No registration is required.",
+      ],
+      [
+        /This club is intended for ages (\d+)-(\d+), but all families are welcome\./g,
+        "This club is intended for ages $1–$2, but all families are welcome.",
       ],
     ],
     blurb: [
@@ -5383,7 +5450,7 @@ const EDITS = {
         "Bring the kids to a bilingual storytime while adults join a workshop presented by Next Door Solutions.",
         "Children can enjoy bilingual storytime while adults attend a workshop led by Next Door Solutions.",
       ],
-      SJPL_GRADE_RANGE_EDIT,
+      LIBRARY_GRADE_RANGE_EDIT,
       [
         "Play in outdoor snow on the patio and pose for photos with Santa Claus at 11 a.m.",
         "Play in the snow on the library patio and pose for photos with Santa Claus at 11 a.m.",
@@ -5440,6 +5507,7 @@ const EDITS = {
         /Join a Zoom session where kids ages (\d+)[-–](\d+) work through difficult math problems to prepare for the MOEMS competition\./g,
         "Kids ages $1–$2 can practice solving math problems on Zoom to prepare for the MOEMS competition.",
       ],
+      [/leadership skills with other teens ages (\d+)-(\d+)\./g, "leadership skills with other teens ages $1–$2."],
     ],
   },
   "Linden Tree Books": {
@@ -5578,6 +5646,14 @@ const EDITS = {
       [
         /Bring your family and friends to take part this Christmas season\. Dates: ([A-Z][a-z]+ \d{1,2}) [–-] ([A-Z][a-z]+ \d{1,2})\. Location: Next to Maggiano's at Santana Row,/g,
         "Bring your family and friends this Christmas season. The machines are available from $1 through $2 next to Maggiano's at Santana Row,",
+      ],
+      [
+        /Join us for the kickoff on (\w+day, [A-Z][a-z]+ \d{1,2}) in Park Valencia, next to Maggiano's\./g,
+        "The kickoff takes place on $1, in Park Valencia, next to Maggiano's.",
+      ],
+      [
+        /A pre-launch event begins at (\d{1,2}:\d{2} [AP]M), followed by a ribbon cutting at (\d{1,2}:\d{2} [AP]M), co-emceed by Steve Young and Jerry Rice\./g,
+        "The pre-launch event begins at $1. Steve Young and Jerry Rice will emcee the ribbon cutting at $2.",
       ],
       ["100 | OCT Cars and Croissants", "100|OCT Cars and Croissants"],
       [
@@ -5875,6 +5951,10 @@ const EDITS = {
       ["One of Gamble Garden's most beloved traditions, our Holiday Luncheons are", "Among Gamble Garden's most beloved traditions, our Holiday Luncheons are"],
       ["Among Gamble Garden's most beloved traditions, our Holiday Luncheons are the perfect setting to celebrate the holidays.", "Holiday luncheons are a favorite tradition at Gamble Garden."],
       ["Ring in the Holiday Season with a Wreath-Making Workshop at Gamble Garden!", "Ring in the holiday season with a wreath-making workshop at Gamble Garden."],
+      [
+        /Purchase your tickets to Gamble Garden's popular annual Spring Tour on ([A-Z][a-z]+ \d{1,2})[-–](\d{1,2}, \d{4})\./g,
+        "Buy tickets for Gamble Garden's annual Spring Tour, which runs $1–$2.",
+      ],
     ],
     blurb: [
       ["Walk the historic house and gardens with a guide sharing the life of Elizabeth Gamble.", "Tour the historic house and gardens and learn about Elizabeth Gamble's life from your guide."],
@@ -7288,6 +7368,34 @@ const EDITS = {
         "First-come, first-served, one item at a time. This is a popular program; please be prepared to wait, as some repairs can take time.",
         "Volunteers handle one item at a time on a first-come, first-served basis. Some repairs take time, so be prepared to wait.",
       ],
+      [
+        "ESL Conversation Club continues at Cupertino Library this year. Please join us for this fun sharing experience. " +
+          "Improve your English listening and speaking skills and learn about other cultures in a supportive environment.",
+        "At Cupertino Library's ESL Conversation Club, you can practice speaking and listening in English and learn about other cultures.",
+      ],
+      [/Babies who aren't walking yet \(ages (\d+)-(\d+)\)/g, "Babies who aren't walking yet (ages $1–$2)"],
+      [
+        "Come practice your reading skills and read aloud to a friendly dog or cat — your very own furry audience!",
+        "Practice reading aloud to a friendly dog or cat.",
+      ],
+      [
+        /Join our quest for valor! Kids ages (\d+)[-–](\d+) are invited to register for our (\d{4}) (Intermediate|Introduction to) Dungeons and Dragons for Tweens\./g,
+        "Kids ages $1–$2 can register for the $3 $4 Dungeons and Dragons for Tweens series.",
+      ],
+      [
+        // Only combine dates in pairs when each pair names the same month.
+        /The group meets every other week from (\d{1,2}:\d{2}) to (\d{1,2}:\d{2}) for six meetings\. We meet on the following dates: ([A-Z][a-z]+) (\d{1,2}); \3 (\d{1,2}); ([A-Z][a-z]+) (\d{1,2}); \6 (\d{1,2}); ([A-Z][a-z]+) (\d{1,2}); \9 (\d{1,2})\./g,
+        "The group meets every other week from $1 to $2. The six meeting dates are $3 $4 and $5, $6 $7 and $8, and $9 $10 and $11.",
+      ],
+      [
+        "Players are encouraged to register only if they are able to attend all meetings (with exceptions for illnesses and other unexpected events).",
+        "The library asks players to register only if they expect to attend every meeting. It makes exceptions for illness and other unexpected events.",
+      ],
+      [
+        /Boost your child's academic confidence! Students in grades K[-–](\d+) can receive free homework assistance at Saratoga Library\. Sessions are led by enthusiastic college volunteer tutors who can help clarify concepts and reinforce learning\./g,
+        "Students in grades K–$1 can get free homework help at Saratoga Library. College volunteers explain concepts and help students practice what they've learned.",
+      ],
+      LIBRARY_GRADE_RANGE_EDIT,
     ],
     blurb: [
       [", with no registration or sign-up required.", ". No registration is required."],
@@ -7672,6 +7780,14 @@ const EDITS = {
         /Learn a new board game or bring a favorite to a full day of convention-style open gaming running since (\d{4})\./g,
         "Learn a new board game or bring a favorite for a full day of open gaming. Bay Area Games Day dates back to $1.",
       ],
+      [/Kids ages (\d+)-(\d+) who already know D&D/g, "Kids ages $1–$2 who already know D&D"],
+      [/series for kids ages (\d+)-(\d+)\./g, "series for kids ages $1–$2."],
+      [/other teens ages (\d+)-(\d+), then take breaks/g, "other teens ages $1–$2, then take breaks"],
+      [
+        /Bring K[-–](\d+) kids by Saratoga Library at (\d{1,2}(?::\d{2})? [AP]M) for free homework help from college volunteer tutors\./g,
+        "Students in grades K–$1 can visit Saratoga Library at $2 for free homework help from college volunteers.",
+      ],
+      [/\bgrades K-(\d{1,2})(?= can (?:build|drop in)\b| at Milpitas Library\b)/g, "grades K–$1"],
     ],
   },
   "Children's Discovery Museum": {
@@ -10994,8 +11110,8 @@ export function polishReviewedEventCopy(event) {
         "Teens can volunteer, make crafts, play games, spend time with their peers, and learn new skills.",
       )
       .replace(
-        /(To join Teens Reach, you must be (\d+[-–]\d+) years of age,.*?)The meeting is for ages \2 and takes place in (Group Study Room \d+)\./,
-        "$1The meeting takes place in $3.",
+        /(To join Teens Reach, you must be (\d+)[-–](\d+) years (?:of age,|old and).*?)The meeting is for ages \2[-–]\3 and takes place in (Group Study Room \d+)\./,
+        "$1The meeting takes place in $4.",
       );
   }
   // The library keeps this boilerplate in its description after registration fills or closes.
@@ -11110,8 +11226,11 @@ export function polishReviewedEventCopy(event) {
         /^Please see contact information to receive information on registration and future Tween Dungeons and Dragons sessions\./,
         "See the event's contact information for details on future Tween Dungeons and Dragons sessions.",
       ).replace(
-        /Join our quest for valor! Kids ages (\d+-\d+) are invited to register for our Winter Session of Tween Dungeons and Dragons\. Our Winter Session is designed for players already familiar with the basics of the game\./,
+        /Join our quest for valor! Kids ages (\d+[-–]\d+) are invited to register for our Winter Session of Tween Dungeons and Dragons\. Our Winter Session is designed for players already familiar with the basics of the game\./,
         "The winter session is for kids ages $1 who already know the basics of the game.",
+      ).replace(
+        /The winter session is for kids ages (\d+)-(\d+) who already know the basics of the game\./,
+        "The winter session is for kids ages $1–$2 who already know the basics of the game.",
       ).replace(
         /Don't know how to play\? Connect with us for our next Introduction to Dungeons and Dragons for Tweens Session starting in early (\d{4})\./,
         "New to the game? Ask the library about Introduction to Dungeons and Dragons for Tweens, which starts in early $1.",
