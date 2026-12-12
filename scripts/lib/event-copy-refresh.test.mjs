@@ -1561,6 +1561,18 @@ test("SCU room spacing preserves changed venue details and publisher scope", () 
   assert.deepEqual(polishReviewedEventCopy(otherPublisher), otherPublisher);
 });
 
+test("SCU's Idea Lab keeps the room number with the Forbes Family Conference Room", () => {
+  const original = {
+    source: "Santa Clara University", venue: "Lucas Hall, Forbes Family Conference Room,126",
+    date: "2027-01-09", time: "10:00 AM", endTime: "3:00 PM",
+  };
+  const corrected = polishReviewedEventCopy(original);
+  assert.deepEqual(corrected, { ...original, venue: "Lucas Hall, Forbes Family Conference Room 126" });
+  assert.deepEqual(polishReviewedEventCopy(corrected), corrected);
+  const moved = { ...original, venue: "Lucas Hall, Conference Room 125" };
+  assert.deepEqual(polishReviewedEventCopy(moved), moved);
+});
+
 test("SCU venue and blurb use the mission's published spelling", () => {
   const event = {
     source: "Santa Clara University", title: "Student Candlelight Mass",

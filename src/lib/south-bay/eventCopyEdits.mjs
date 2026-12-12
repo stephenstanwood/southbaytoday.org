@@ -8665,6 +8665,8 @@ const EDITS = {
       [/^Benson Memorial Center- (?=\S)/g, "Benson Memorial Center - "],
       [/^St\.(?=Clare Room\b)/g, "St. "],
       [/^Lucas Hall Santa Clara University$/g, "Lucas Hall, Santa Clara University"],
+      // https://www.scu.edu/business/about/lucashall/rooms/available-spaces/
+      [/^Lucas Hall, Forbes Family Conference Room,\s*126$/g, "Lucas Hall, Forbes Family Conference Room 126"],
       SCU_MISSION_NAME_EDIT,
     ],
     description: [
