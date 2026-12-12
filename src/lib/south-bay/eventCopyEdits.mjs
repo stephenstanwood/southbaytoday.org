@@ -33,10 +33,13 @@ const SCCLD_BOOK_DISCUSSION_EDITS = [
   ["to join the monthly email reminders, and to obtain permission to pick up a copy of the books.", "to receive monthly reminders and get permission to pick up copies of the books."],
 ];
 
+const SJPL_GRADE_RANGE_EDIT = [/\bgrades K-(\d{1,2})\b/g, "grades K–$1"];
 const SJPL_STORYTIME_CAREGIVER_EDIT = [
   "A parent/caregiver must accompany the child for all the sessions. Due to limited seating, we request that only 1 caregiver per child attend.",
   "A parent or caregiver must accompany each child at every session. Because seating is limited, the library asks that only 1 caregiver attend per child.",
 ];
+// Retained copy goes through the generic hyphenation pass before these publisher edits.
+const SJPL_SESSION_ORDER_EDIT = [/\b(Tutoring is|Sessions are) first-come, first-served\./g, "$1 first come, first served."];
 const SJPL_TUTORING_AVAILABILITY_EDIT = [
   "Pre-registration not required. However, tutoring sessions are available on a first-come, first-served basis, and the availability of sessions may be limited depending on the number of volunteers and/or participating children.",
   "No advance registration is required. Tutoring is first come, first served. The number of sessions may depend on how many volunteers and children attend.",
@@ -288,9 +291,12 @@ const SCU_MISSION_NAME_EDIT = [/\bMission Santa Clara de Asis\b/g, "Mission Sant
 // https://southbaymt.com/shows/ticket-sales/come-from-away/
 const COME_FROM_AWAY_NAME_EDIT = [/\bCome from Away\b/g, "Come From Away"];
 
-const PALO_ALTO_DROP_IN_TECH_PREP = [
-  "Help is given on a first-come, first-served basis. Please bring any devices you use, make sure they are charged, and have your necessary passwords. We look forward to helping you.",
-  "Help is first come, first served. Bring your charged devices and have any passwords you'll need.",
+const PALO_ALTO_DROP_IN_TECH_PREP_EDITS = [
+  [
+    "Help is given on a first-come, first-served basis. Please bring any devices you use, make sure they are charged, and have your necessary passwords. We look forward to helping you.",
+    "Help is first come, first served. Bring your charged devices and have any passwords you'll need.",
+  ],
+  ["Help is first-come, first-served. Bring your charged devices", "Help is first come, first served. Bring your charged devices"],
 ];
 
 // A retained listing can still have the old note when verification appends
@@ -510,6 +516,7 @@ const EDITS = {
       ...SJPL_TECH_APPOINTMENT_EDITS,
       SJPL_STORYTIME_CAREGIVER_EDIT,
       SJPL_TUTORING_AVAILABILITY_EDIT,
+      SJPL_SESSION_ORDER_EDIT,
       ["Space is limited to the first five volunteers.", "Only the first five volunteers can take part."],
       [
         /\b(?:The event is|This event will be) limited to the first five participants(?: only)?\./g,
@@ -3427,7 +3434,7 @@ const EDITS = {
         "Volunteers can help students with math homework or work through worksheets from the program.",
       ],
       SJPL_TUTORING_AVAILABILITY_EDIT,
-      ["Tutoring is first-come, first-served.", "Tutoring is first come, first served."],
+      SJPL_SESSION_ORDER_EDIT,
       ["Do you have the voice for animations, commercials, announcements, podcasts?", "Do you have the voice for animations, commercials, announcements, or podcasts?"],
       [
         "We supply you the character type and short script; you supply our mic with your talent. " +
@@ -4399,6 +4406,67 @@ const EDITS = {
         /Learn basic reading, writing, speaking, and listening skills for free! This class meets in person at Hillview Branch Library and is led by a certified English instructor in collaboration with Overfelt Adult Education Center at no cost\. Starts: ([A-Z][a-z]+ \d{1,2}, \d{4}); Meets: ((?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)days); Instructor: Annalisa Hernandez\. Free\./g,
         "Practice basic English reading, writing, speaking, and listening skills in a free class at Hillview Branch Library. Classes meet in person on $2 beginning $1. Certified English instructor Annalisa Hernandez teaches the class in partnership with Overfelt Adult Education Center.",
       ],
+      [
+        "Readers provide soothing company to dogs, cats, and critters as they await adoption. As a bonus, new readers gain confidence and " +
+          "improve their reading skills.",
+        "Reading aloud comforts dogs, cats, and other animals waiting for adoption. It also helps new readers build confidence and improve " +
+          "their skills.",
+      ],
+      [
+        "Participating in the Reading to Children program is a great way for children to develop their imagination and spark a love for " +
+          "books, reading and learning.",
+        "Reading to Children helps young listeners use their imaginations and develop a love of books, reading, and learning.",
+      ],
+      [
+        "Resumes and job position descriptions are reviewed in advance.",
+        "Resumes and job descriptions are reviewed in advance.",
+      ],
+      [
+        /Maximum class size is (\d+)\. Although the class is scheduled from (\d{1,2}(?::\d{2})? to \d{1,2}(?::\d{2})? [AP]M), students who finish their projects early are welcome to leave early\./g,
+        "The class is limited to $1 students and runs from $2. Students who finish their projects early may leave.",
+      ],
+      [
+        /Si quedan espacios disponibles, los alumnos de grado (\d+) a (\d+) pueden venir el sábado e inscribirse antes de las (\d{1,2}:\d{2})\./g,
+        "Si quedan espacios disponibles, los alumnos de $1.º a $2.º grado pueden venir el sábado e inscribirse antes de las $3.",
+      ],
+      [
+        /Aunque la clase está programada de (\d{1,2}(?::\d{2})? a \d{1,2}(?::\d{2})? [ap]\.m\.), los alumnos que terminan sus proyectos antes podrán retirarse si lo desean\./g,
+        "La clase está programada de $1, pero los alumnos que terminen sus proyectos antes podrán retirarse.",
+      ],
+      [
+        /Buổi học ngày (\d+ tháng \d+) là buổi học được lặp lại của buổi học ngày (\d+ tháng \d+)\. Buổi học ngày \1, ưu tiên sẽ được dành cho những học sinh chưa tham gia buổi học ngày \2\./g,
+        "Buổi học ngày $1 có cùng nội dung với buổi học ngày $2. Buổi học ngày $1 ưu tiên học sinh chưa tham gia buổi học ngày $2.",
+      ],
+      [
+        /nếu vẫn còn chỗ trống, học sinh lớp (\d+)-(\d+) có thể đến trực tiếp vào thứ Bảy nếu đến trước (\d+ giờ chiều) để điểm danh\. Lớp học tối đa là (\d+) học sinh\./g,
+        "nếu vẫn còn chỗ trống, học sinh từ lớp $1 đến lớp $2 có thể đến trực tiếp vào thứ Bảy và điểm danh trước $3. Lớp học có tối đa $4 học sinh.",
+      ],
+      [
+        "Get general high school or college advice on choosing classes, joining clubs, making study plans or setting career goals, " +
+          "networking with teachers or professors, preparing for summer opportunities, and writing resumes or applying for jobs.",
+        "Ask about choosing high school or college classes, joining clubs, making study plans, or setting career goals. You can also get " +
+          "advice on networking with teachers or professors, preparing for summer opportunities, writing resumes, or applying for jobs.",
+      ],
+      [
+        /Reading Buddies provides students in grades K-(\d+) with an opportunity to improve their reading skills by working one-on-one with (a volunteer from Cambrian Branch Library's Teens Reach|a reading coach)\. Reading Buddies creates a positive reading experience for beginning and developing readers and helps children build confidence as readers\./g,
+        "Students in grades K–$1 can practice reading one-on-one with $2. Reading Buddies helps beginning and developing readers build confidence.",
+      ],
+      [
+        /Our One-on-One Reading Tutor for Kids provides students in grades K-(\d+) with an opportunity to improve their reading skills by working one-on-one with a reading coach\. Our reading coach creates a positive reading experience for beginning and developing readers and helps children build confidence as readers\./g,
+        "In One-on-One Reading Tutor for Kids, students in grades K–$1 practice reading with a coach. The coach helps beginning and " +
+          "developing readers build confidence.",
+      ],
+      [
+        "Math Buddies creates a positive learning experience for students who may be struggling with math or lack confidence as math students.",
+        "Math Buddies helps students who find math challenging or want to build confidence.",
+      ],
+      [
+        "They can also help you learn the basics of Microsoft Word, Excel, or web tools such as Google Docs, use the library's " +
+          "pay-for-print and photocopy machines, or download apps on your phone or tablet.",
+        "You can also learn the basics of Microsoft Word, Excel, or web tools such as Google Docs. Ask for help using the library's " +
+          "pay-for-print and photocopy machines or downloading apps to your phone or tablet.",
+      ],
+      SJPL_GRADE_RANGE_EDIT,
     ],
     blurb: [
       [
@@ -4998,6 +5066,16 @@ const EDITS = {
         /Learn basic Vietnamese speaking, reading, writing, spelling, and grammar in a class for kids ages (\d+) to (\d+), with in-person registration at the library\./g,
         "Kids ages $1 to $2 can practice speaking, reading, and writing in Vietnamese and learn basic spelling and grammar. Register in person at the library.",
       ],
+      [
+        "Read aloud to dogs, cats, and small critters waiting for adoption, offering them calm company during a one-hour session open to " +
+          "readers of all kinds.",
+        "Spend an hour reading aloud to dogs, cats, and small animals waiting for adoption. All readers are welcome.",
+      ],
+      [
+        "Get free one-on-one tutoring from a volunteer and personal advice on basic college readiness at Seven Trees Library.",
+        "A volunteer at Seven Trees Library offers free one-on-one tutoring and personal advice on preparing for college.",
+      ],
+      SJPL_GRADE_RANGE_EDIT,
     ],
   },
   "Linden Tree Books": {
@@ -5390,6 +5468,22 @@ const EDITS = {
       ["with docent naturalists at a limited-access area of Sierra Azul Preserve.", "with docent naturalists in a limited-access area of Sierra Azul Preserve."],
       [/Walk a winter ramble of about (\d+(?:\.\d+)?) miles through Rancho San Antonio Preserve\./g, "Take a winter walk of about $1 miles through Rancho San Antonio Preserve."],
       ["Walk the trails at Monte Bello Preserve on this outdoor outing.", "Walk the trails at Monte Bello Preserve."],
+      [
+        "Join Midpen staff on a fence maintenance workday near the horse stables in the north area of Bear Creek Redwoods Preserve.",
+        "Join Midpen staff to maintain fences near the horse stables in the northern part of Bear Creek Redwoods Preserve.",
+      ],
+      [
+        "Work with Midpen staff on trail maintenance along a section of the Seven Springs Loop Trail at Fremont Older Preserve.",
+        "Help Midpen staff maintain a section of the Seven Springs Loop Trail at Fremont Older Preserve.",
+      ],
+      [
+        "Join Midpen staff on a trail maintenance workday along the Wildcat Loop Trail's west leg at Rancho San Antonio.",
+        "Help Midpen staff maintain the west leg of the Wildcat Loop Trail at Rancho San Antonio.",
+      ],
+      [
+        "Join Midpen staff for a trail maintenance workday on the Bella Vista Trail at Monte Bello Preserve.",
+        "Join Midpen staff to maintain the Bella Vista Trail at Monte Bello Preserve.",
+      ],
     ],
   },
   "Gamble Garden": {
@@ -6611,6 +6705,10 @@ const EDITS = {
         /A study space for ages (\d+)-(\d+) to get ready for finals\. Come ready to study, then take a breather with short DIY crafts, coloring pages, snacks, and more to help you destress and recharge!/g,
         "Teens ages $1–$2 can study for finals and take breaks with quick crafts, coloring pages, and snacks.",
       ],
+      [
+        /Bay Area Games Day is a full day of convention-style open gaming that has been happening at the library since (\d{4})\./g,
+        "Bay Area Games Day has taken place at the library since $1. The event features a full day of convention-style open gaming.",
+      ],
     ],
     blurb: [
       [", with no registration or sign-up required.", ". No registration is required."],
@@ -6914,6 +7012,24 @@ const EDITS = {
         "Play board games all day at a convention-style open gaming event, whether you learn a new game or bring a favorite.",
         "Learn a new board game or bring a favorite for a full day of convention-style open play.",
       ],
+      [
+        "Join the Milpitas Library book club to talk through Octavia Butler's Parable of the Talents with fellow science fiction and fantasy readers.",
+        "Discuss Octavia Butler's \"Parable of the Talents\" with the Science Fiction and Fantasy Book Club at Milpitas Library.",
+      ],
+      [
+        "Join fellow readers at Cupertino Library to talk through Charles Portis's novel True Grit, which follows Mattie Ross as she hunts " +
+          "her father's murderer.",
+        "Discuss Charles Portis's \"True Grit\" at Cupertino Library. The novel follows Mattie Ross as she hunts for her father's murderer.",
+      ],
+      [
+        "Join fellow adult readers to talk through Matthew Walker's Why We Sleep: Unlocking the Power of Sleep and Dreams in a nonfiction " +
+          "book discussion.",
+        "Join other adults for a nonfiction discussion of Matthew Walker's \"Why We Sleep: Unlocking the Power of Sleep and Dreams.\"",
+      ],
+      [
+        "Talk through Sarah J. Maas's A Court of Splintered Harmony with fellow readers and share your theories for the next book.",
+        "Discuss Sarah J. Maas's \"A Court of Splintered Harmony\" and share your theories about the next book.",
+      ],
     ],
   },
   "Children's Discovery Museum": {
@@ -6948,7 +7064,7 @@ const EDITS = {
       ],
     ],
     attendanceNote: [
-      PALO_ALTO_DROP_IN_TECH_PREP,
+      ...PALO_ALTO_DROP_IN_TECH_PREP_EDITS,
       [
         "Space is limited! Check the Vintage Media Lab page to see if appointments are still available for the month.",
         "Appointments are limited. Check the Vintage Media Lab page for availability in the month you want to visit.",
@@ -6995,7 +7111,7 @@ const EDITS = {
         /^\* The (March \d{1,2}) Mindfulness Meditation [Pp]rogram will be in the Ventura Technology Room \(Reboot Room\) on the 2nd Floor of the Mitchell Park Library\. \* /g,
         "The $1 session meets in the Ventura Technology Room (Reboot Room) on the 2nd floor of Mitchell Park Library. ",
       ],
-      PALO_ALTO_DROP_IN_TECH_PREP,
+      ...PALO_ALTO_DROP_IN_TECH_PREP_EDITS,
       [
         "On Being and Becoming: an Existentialist Approach to Life",
         "On Being and Becoming: An Existentialist Approach to Life",
@@ -7421,6 +7537,18 @@ const EDITS = {
           "leads the discussions. She is a researcher, author, and educator interested in how comics document a society's culture and " +
           "language.",
       ],
+      [
+        /Stuck with a technology question\? Need help with an ongoing issue or learning something new\? Stop by the Rinconada branch library for our drop-in tech help ((?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day mornings)\./g,
+        "Drop in at Rinconada Library on $1 to get help with a tech issue or learn something new.",
+      ],
+      [
+        "Staff can show you how to use Libby or Hoopla, access library databases and services, download and stream content, navigate the " +
+          "City of Palo Alto Library website, and download and use the new PACL app. They can also help with Wi-Fi, printing, setting up an " +
+          "email account, basic computer skills, and installing and using common apps.",
+        "Staff can show you how to use Libby or Hoopla, access library databases and services, and download and stream content. Learn how " +
+          "to navigate the City of Palo Alto Library website and download and use the new PACL app. You can also get help with Wi-Fi, " +
+          "printing, email setup, basic computer skills, and installing and using common apps.",
+      ],
     ],
     blurb: [
       [
@@ -7565,6 +7693,10 @@ const EDITS = {
       [
         /Share your take on a graphic novel the group chose, in a monthly discussion for readers age (\d+) and up\./g,
         PALO_ALTO_GRAPHIC_NOVEL_BLURB,
+      ],
+      [
+        "Watch a live astronomy show in the Treetop Room, using planetarium software to see the night sky as it appears over Palo Alto.",
+        "Watch a live astronomy presentation in the Treetop Room. Planetarium software recreates the night sky over Palo Alto.",
       ],
     ],
   },
@@ -8184,6 +8316,10 @@ const EDITS = {
         "Talk about death and dying in a lightly moderated adults-only discussion over tea and snacks, with no registration needed.",
         "Join a lightly moderated discussion about death and dying over tea and snacks. The group is for adults only. No registration is required.",
       ],
+      [
+        "Meet San Jose professionals and special guests at a holiday happy hour hosted by downtown business groups, free with an Eventbrite RSVP.",
+        "Meet San Jose professionals and special guests at a free holiday happy hour hosted by downtown business groups. RSVP via Eventbrite.",
+      ],
     ],
     description: [
       [
@@ -8732,6 +8868,12 @@ const EDITS = {
       [
         "Home gymnastics meet against North Carolina, themed 'Stanford Sticks Together' as a Campus Day and faculty and staff appreciation event.",
         "Stanford hosts North Carolina for a Campus Day gymnastics meet honoring faculty and staff. The theme is \"Stanford Sticks Together.\"",
+      ],
+      [
+        "A holiday happy hour to meet San Jose professionals and special guests, hosted by the San Jose Downtown Association, Rotary Club " +
+          "of San Jose, Visit San Jose and the San Jose Silicon Valley Chamber of Commerce. Free; RSVP via Eventbrite.",
+        "Meet San Jose professionals and special guests at a holiday happy hour. The San Jose Downtown Association, Rotary Club of San " +
+          "Jose, Visit San Jose, and the San Jose Silicon Valley Chamber of Commerce host the event. Admission is free. RSVP via Eventbrite.",
       ],
     ],
   },
@@ -10056,7 +10198,11 @@ export function polishReviewedEventCopy(event) {
         .replace("Advance registration closes at 12 PM the day before class.", "Advance registration closed at noon the day before class.")
         .replace("Inscríbase con antelación para reservar un lugar. ", "")
         .replace("La inscripción cierra a las 12 p.m. el día antes de la clase.", "La inscripción cerró al mediodía del día anterior a la clase.")
-        .replace("Vui lòng ghi danh trước để giữ chỗ. ", "");
+        .replace("Vui lòng ghi danh trước để giữ chỗ. ", "")
+        .replace(
+          /(?:Thời hạn ghi danh kết thúc vào|Thời hạn ghi danh kết thúc vào) (\d+ giờ trưa) ngày trước khi lớp học bắt đầu\./,
+          "Thời hạn ghi danh đã kết thúc lúc $1 ngày trước buổi học.",
+        );
     }
   }
   // The library keeps the series signup instructions in the description

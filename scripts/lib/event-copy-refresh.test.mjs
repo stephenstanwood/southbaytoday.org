@@ -462,6 +462,8 @@ const readingListsAndClasses = JSON.parse(readFileSync(new URL("./fixtures/revie
 audits.push(readingListsAndClasses);
 const clubsAndClasses = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-12-clubs-and-classes.json", import.meta.url)));
 audits.push(clubsAndClasses);
+const readingAndTechHelp = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-12-reading-and-tech-help.json", import.meta.url)));
+audits.push(readingAndTechHelp);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -1171,7 +1173,7 @@ test("closed San José coaching signup is distinct from the document deadline", 
   assert.match(result.description, /deadline to email documents to Jeff\.Tibayan@sjlibrary\.org is 5 PM/);
   assert.doesNotMatch(result.description, /please register|please email/i);
   assert.deepEqual(polishReviewedEventCopy(result), result);
-  assert.equal(polishReviewedEventCopy({ ...event, registration: "required" }).description, row.reviewed);
+  assert.equal(polishReviewedEventCopy({ ...event, registration: "required" }).description, latestReviewedCopy(row));
 });
 
 test("the closed robotics signup keeps the conditional walk-in terms in all three languages", () => {
@@ -1183,10 +1185,13 @@ test("the closed robotics signup keeps the conditional walk-in terms in all thre
   assert.doesNotMatch(result.description, /Register in advance|Inscríbase con antelación|Vui lòng ghi danh trước/);
   assert.match(result.description, /closed at noon.*walk in.*before 3 PM/);
   assert.match(result.description, /Si quedan espacios disponibles.*antes de las 15:00/);
+  assert.match(result.description, /Thời hạn ghi danh đã kết thúc lúc 12 giờ trưa/);
   assert.match(result.description, /nếu vẫn còn chỗ trống.*trước 3 giờ chiều/);
   assert.equal(result.attendanceNote, event.attendanceNote);
   assert.deepEqual(polishReviewedEventCopy(result), result);
-  assert.match(polishReviewedEventCopy({ ...event, registration: "required" }).description, /Register in advance/);
+  const open = polishReviewedEventCopy({ ...event, registration: "required" });
+  assert.match(open.description, /Register in advance/);
+  assert.doesNotMatch(open.description, /ghi danh đã kết thúc/);
 });
 
 test("a full Midpen project keeps the gate and deadline without an invitation to register", () => {
@@ -1212,12 +1217,47 @@ test("Campbell academy copy keeps the verified schedule, price and eligibility o
   }
 });
 
+test("library copy follows revised grade ranges, class sizes, times and meeting days", () => {
+  for (const [phrase, before, after, expected] of [
+    ["Reading Buddies provides students", "grades K-3", "grades K-4", "grades K–4"],
+    ["Stuck with a technology question", "Tuesday mornings", "Friday mornings", "Friday mornings"],
+    ["Maximum class size", "Maximum class size is 15", "Maximum class size is 20", "limited to 20 students"],
+    ["Maximum class size", "3 to 4:30 PM", "4 to 5:30 PM", "runs from 4 to 5:30 PM"],
+    ["Si quedan espacios", "grado 4 a 8", "grado 5 a 9", "de 5.º a 9.º grado"],
+    ["nếu vẫn còn chỗ trống", "lớp 4-8", "lớp 5-9", "từ lớp 5 đến lớp 9"],
+  ]) {
+    const row = readingAndTechHelp.cases.find(r => r.refreshed.includes(phrase));
+    const description = row.refreshed.replace(before, after) + " Contact the library for details.";
+    assert.ok(description.includes(after));
+    const event = { ...row.events[0], source: row.source, description };
+    const next = polishReviewedEventCopy(event);
+    assert.ok(next.description.includes(expected), expected);
+    assert.match(next.description, /Contact the library for details\.$/);
+    assert.deepEqual(numbers(next.description), numbers(description));
+    assert.deepEqual(next, { ...event, description: next.description });
+    assert.deepEqual(polishReviewedEventCopy(next), next);
+  }
+});
+
+test("library session instructions keep their punctuation in descriptions and attendance notes", () => {
+  for (const [source, copy] of [
+    ["San Jose Public Library", "Sessions are first come, first served."],
+    ["San Jose Public Library", "Tutoring is first come, first served."],
+    ["Palo Alto City Library", "Help is first come, first served. Bring your charged devices and have any passwords you'll need."],
+  ]) {
+    const event = { source, description: polishDescription(copy), attendanceNote: polishAttendanceNote(copy) };
+    assert.deepEqual(polishReviewedEventCopy(event), { source, description: copy, attendanceNote: copy });
+    const other = { ...event, source: "Another publisher" };
+    assert.deepEqual(polishReviewedEventCopy(other), other);
+  }
+});
+
 test("December 11 and 12 copy survives a second normalization pass and stays with its publisher", () => {
   const normalize = { title: cleanTitle, description: polishDescription, attendanceNote: polishAttendanceNote, blurb: text => text };
   for (const row of [
     ...gardenAndLibrary.cases, ...concertsAndTickets.cases, ...trailsAndRegistration.cases,
     ...accessibilityAndStorytime.cases, ...workshopsAndMeetings.cases, ...readingListsAndClasses.cases,
-    ...clubsAndClasses.cases,
+    ...clubsAndClasses.cases, ...readingAndTechHelp.cases,
   ]) {
     const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(other), other);
@@ -1244,12 +1284,13 @@ const reviewedCases = audits.flatMap((audit, auditIndex) => audit.cases.map(row 
       }
     }
   }
-  return { ...row, reviewed };
+  return { ...row, capturedReview: row.reviewed, reviewed };
 }));
 const latestReviewedCopy = row => reviewedCases.find(candidate => candidate.source === row.source
   && candidate.field === row.field && candidate.refreshed === row.refreshed).reviewed;
+// Companion fields in an older fixture may already contain its first reviewed version.
 const latestReviewedField = (field, text, source) => reviewedCases.find(candidate => candidate.field === field
-  && candidate.source === source && candidate.refreshed === text)?.reviewed ?? text;
+  && candidate.source === source && (candidate.refreshed === text || candidate.capturedReview === text))?.reviewed ?? text;
 const numbers = (text) => text.match(/\d+/g);
 const identifiers = (text) => (text.match(/https?:\/\/[^\s]+|\b[\w.%+-]+@[\w.-]+\.[a-z]{2,}/gi) || [])
   .map(value => value.replace(/[.,;!?]+$/, ""));
@@ -1880,7 +1921,7 @@ test("afternoon copy repairs preserve revised facts, contacts, and publisher sco
       registration: "required", cost: "paid", costNote: "$25",
     };
     const next = polishReviewedEventCopy(original);
-    assert.deepEqual(next, { ...original, [row.field]: row.reviewed + suffix });
+    assert.deepEqual(next, { ...original, [row.field]: latestReviewedCopy(row) + suffix });
     assert.deepEqual(numbers(next[row.field]), numbers(original[row.field]));
     assert.deepEqual(identifiers(next[row.field]), identifiers(original[row.field]));
     assert.deepEqual(polishReviewedEventCopy(next), next);
@@ -2314,6 +2355,7 @@ test("evening punctuation repairs preserve revised facts, contacts and publisher
     if (row.field !== "description") continue;
     const suffix = " Registration required. Ages 12+; $25. Contact updated@example.org.";
     const revised = text => text.replaceAll("3-6", "4-7")
+      .replaceAll("từ lớp 3 đến lớp 6", "từ lớp 4 đến lớp 7")
       .replaceAll("7–14", "8–15").replaceAll("$20", "$30")
       .replaceAll("408-808-3075", "408-555-0199")
       .replaceAll("sarah.kishler@sjlibrary.org", "updated@example.org");
