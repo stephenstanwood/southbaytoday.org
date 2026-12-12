@@ -1,0 +1,798 @@
+{
+  "baseRevision": "9a36442e71a50a77a2a181168b5dc75672f85ef0",
+  "priorPhraseEdits": [
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "before": "All supplies will be provided. Registration is not necessary. Seating will be determined on a first-come, first-served basis. No seat-saving will be allowed.",
+      "after": "All supplies are provided. No registration is needed. Seating is first come, first served. You can't save seats."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "before": "No registration or sign-up required.",
+      "after": "No registration is required."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "before": "Space is limited and online registration is required. Registration will open one week prior to each meeting.",
+      "after": "Space is limited, and online registration is required. Registration opens one week before each meeting."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "attendanceNote",
+      "before": "Space is limited and online registration is required. Registration will open one week prior to each meeting.",
+      "after": "Space is limited, and online registration is required. Registration opens one week before each meeting."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "at our special winter holiday event, which is from 3:00 PM – 5:30 PM.",
+      "after": "at our special winter holiday event, which runs from 3:00 PM to 5:30 PM."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "before": "Whether you're an experienced baker or just looking for a fun activity with friends, this program is a great way to express your creativity, enjoy some holiday cheer, and enjoy a holiday treat.",
+      "after": "Enjoy a holiday treat with friends, whether you're an experienced baker or just here to decorate."
+    }
+  ],
+  "cases": [
+    {
+      "source": "Heritage Theatre",
+      "field": "description",
+      "events": [
+        {
+          "id": "heritage-4dbdfcf1526ec616",
+          "title": "Fleetwood Mask: A Tribute to Fleetwood Mac",
+          "venue": "Heritage Theatre",
+          "url": "https://www.heritagetheatre.org/events/fleetwood-mask-a-tribute-to-fleetwood-mac",
+          "date": "2027-03-06",
+          "time": "7:00 PM",
+          "endTime": "9:00 PM"
+        }
+      ],
+      "refreshed": "The legendary Fleetwood Mask, a Tribute to Fleetwood Mac, will perform one night only on March 6, 2027, taking you back to the early days and later years of Fleetwood Mac!",
+      "reviewed": "Fleetwood Mask performs for one night only on March 6, 2027. The tribute spans Fleetwood Mac's early and later years."
+    },
+    {
+      "source": "Heritage Theatre",
+      "field": "description",
+      "events": [
+        {
+          "id": "heritage-1e9b8b39407d8f09",
+          "title": "Journey USA - The Hits of Journey",
+          "venue": "Heritage Theatre",
+          "url": "https://www.heritagetheatre.org/events/journey-usa-the-hits-of-journey",
+          "date": "2027-02-19",
+          "time": "8:00 PM",
+          "endTime": "9:40 PM"
+        }
+      ],
+      "refreshed": "With a vocalist who sang for Steve Perry during his solo career and former members of Great White and The Babys, Journey USA delivers the hits of Journey like no other!",
+      "reviewed": "Journey USA performs Journey's hits. The lineup includes former members of Great White and The Babys, along with a vocalist who sang for Steve Perry during Perry's solo career."
+    },
+    {
+      "source": "Heritage Theatre",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "heritage-62afc145b16139da",
+          "title": "Whose Live Anyway? Presented by Martin Media",
+          "venue": "Heritage Theatre",
+          "url": "https://www.heritagetheatre.org/events/whose-live-anyway-presented-by-martin-media-2",
+          "date": "2027-02-11",
+          "time": "7:30 PM",
+          "endTime": "9:30 PM"
+        }
+      ],
+      "refreshed": "Watch current cast members of the Emmy-nominated TV show Whose Line Is It Anyway? perform their live improv tour at Heritage Theatre.",
+      "reviewed": "See current cast members of the Emmy-nominated TV show \"Whose Line Is It Anyway?\" perform live improv at Heritage Theatre."
+    },
+    {
+      "source": "Heritage Theatre",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "heritage-395b04c1077ac094",
+          "title": "Whose Live Anyway? Presented by Martin Media",
+          "venue": "Heritage Theatre",
+          "url": "https://www.heritagetheatre.org/events/whose-live-anyway-presented-by-martin-media",
+          "date": "2027-02-06",
+          "time": "7:30 PM",
+          "endTime": "9:30 PM"
+        }
+      ],
+      "refreshed": "Watch current cast members of the Emmy-nominated TV show Whose Line Is It Anyway? perform live improv on their Whose Live Anyway? tour.",
+      "reviewed": "See current cast members of the Emmy-nominated TV show \"Whose Line Is It Anyway?\" perform live improv on their \"Whose Live Anyway?\" tour."
+    },
+    {
+      "source": "Heritage Theatre",
+      "field": "description",
+      "events": [
+        {
+          "id": "heritage-7c10bce9723c9c6b",
+          "title": "Peninsula Symphony Orchestra: Transformations",
+          "venue": "Heritage Theatre",
+          "url": "https://www.heritagetheatre.org/events/peninsula-symphony-orchestra-transformations",
+          "date": "2027-01-09",
+          "time": "7:30 PM",
+          "endTime": "10:30 PM"
+        }
+      ],
+      "refreshed": "Featuring music from Studio Ghibli's Kiki's Delivery Service and a performance by 2025 International Klein Competition Winner Julia Schilz.",
+      "reviewed": "The concert features Julia Schilz, winner of the 2025 International Klein Competition. The program also includes music from Studio Ghibli's \"Kiki's Delivery Service.\""
+    },
+    {
+      "source": "Heritage Theatre",
+      "field": "description",
+      "events": [
+        {
+          "id": "heritage-18e7acb2912d313b",
+          "title": "Peninsula Symphony Orchestra: The Planets",
+          "venue": "Heritage Theatre",
+          "url": "https://www.heritagetheatre.org/events/peninsula-symphony-orchestra-the-planets",
+          "date": "2027-03-13",
+          "time": "7:30 PM",
+          "endTime": "10:30 PM"
+        }
+      ],
+      "refreshed": "Featuring Nathan Chan, Assistant Principal Cello of the Seattle Symphony.",
+      "reviewed": "The concert features Nathan Chan, assistant principal cellist of the Seattle Symphony."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "attendanceNote",
+      "events": [
+        {
+          "id": "sjpl-6958022976261f280061ffba",
+          "title": "Music and Movement",
+          "venue": "Educational Park Library",
+          "url": "https://sjpl.bibliocommons.com/events/6958022976261f280061ffba",
+          "date": "2026-12-12",
+          "time": "10:30 AM",
+          "endTime": "11:45 AM"
+        }
+      ],
+      "refreshed": "Free, 50-person maximum. Story Time tickets required. Another event, Music and Movement B, will start at 11:15 for those that weren't able to make it inside for this event. Seating is first come, first served. The library hands out a limited number of tickets at the information desk 30 minutes before storytime.",
+      "reviewed": "This session is free and limited to 50 people. Storytime tickets are required. If you can't get a spot, Music and Movement B starts at 11:15. Seating is first come, first served. The library hands out a limited number of tickets at the information desk 30 minutes before storytime."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6a3da4746db61d2800980383",
+          "title": "In a Pickle for a Gift Idea? Make a Handmade Gift",
+          "venue": "Santa Teresa Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a3da4746db61d2800980383",
+          "date": "2026-12-12",
+          "time": "2:00 PM",
+          "endTime": "3:30 PM"
+        }
+      ],
+      "refreshed": "Learn how to make your own pickles and create a handmade gift. Master Food Preserver Twila Guthrie will discuss brining and pickling techniques, followed by a \"Build Your Own Pickle Bar\" using a variety of vegetables, fruits, spices, and herbs. This free event is for ages 10 years and older. No registration needed, but space is limited. The first 15 households to receive a ticket will be able to bring home one jar of their own handmade pickles to use at home. Tickets will be available at the Information Desk beginning one hour before the event.",
+      "reviewed": "Learn how to make your own pickles and create a handmade gift. Master Food Preserver Twila Guthrie will discuss brining and pickling techniques, followed by a \"Build Your Own Pickle Bar\" using a variety of vegetables, fruits, spices, and herbs. This free event is for ages 10 and up. No registration is needed, but space is limited. The first 15 households to get a ticket can each take home one jar of pickles they make. Tickets are available at the information desk starting one hour before the event."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "attendanceNote",
+      "events": [
+        {
+          "id": "sjpl-6a3da4746db61d2800980383",
+          "title": "In a Pickle for a Gift Idea? Make a Handmade Gift",
+          "venue": "Santa Teresa Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a3da4746db61d2800980383",
+          "date": "2026-12-12",
+          "time": "2:00 PM",
+          "endTime": "3:30 PM"
+        }
+      ],
+      "refreshed": "No registration needed, but space is limited. The first 15 households to receive a ticket will be able to bring home one jar of their own handmade pickles to use at home. Tickets will be available at the Information Desk beginning one hour before the event.",
+      "reviewed": "No registration is needed, but space is limited. The first 15 households to get a ticket can each take home one jar of pickles they make. Tickets are available at the information desk starting one hour before the event."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "attendanceNote",
+      "events": [
+        {
+          "id": "sjpl-6af74bbc8b254c003ad91a9f",
+          "title": "TeenHQ Book Bedazzling",
+          "venue": "King Library",
+          "url": "https://sjpl.bibliocommons.com/events/6af74bbc8b254c003ad91a9f",
+          "date": "2026-12-12",
+          "time": "2:00 PM",
+          "endTime": "4:00 PM"
+        }
+      ],
+      "refreshed": "This program is first-come, first-served, up to 15 teens. Please arrive as close to the start of the program as possible since bedazzling can be an involved and time consuming process.",
+      "reviewed": "The program is open to the first 15 teens who arrive. Please arrive as close to the start as possible, since bedazzling takes time."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sccl-6af3c74e8b254c003ad88bea",
+          "title": "Miss Molly Bubbles",
+          "venue": "Los Altos Library",
+          "url": "https://sccl.bibliocommons.com/events/6af3c74e8b254c003ad88bea",
+          "date": "2026-12-12",
+          "time": "11:00 AM",
+          "endTime": "12:00 PM"
+        }
+      ],
+      "refreshed": "Get ready for a bubbly good time! Join us for a mesmerizing bubble show with Miss Molly Bubbles, where the ordinary becomes extraordinary. Witness incredible feats of bubble artistry, from giant bubbles to intricate formations. This captivating performance will fill your eyes with wonder and laughter, creating a magical experience for all ages. Due to limited space, we will start handing out free tickets 30 minutes before this event. Groups will be limited to one adult. Many thanks to the Friends of the Los Altos Library for making this program possible. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "Get ready for a bubbly good time! Join us for a mesmerizing bubble show with Miss Molly Bubbles, where the ordinary becomes extraordinary. Witness incredible feats of bubble artistry, from giant bubbles to intricate formations. The show is for all ages. Due to limited space, we will start handing out free tickets 30 minutes before this event. Groups will be limited to one adult. Many thanks to the Friends of the Los Altos Library for making this program possible. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sccl-6aefbc5a198b996a80aa7578",
+          "title": "Teen Holiday Cookie Decorating Workshop",
+          "venue": "Cupertino Library",
+          "url": "https://sccl.bibliocommons.com/events/6aefbc5a198b996a80aa7578",
+          "date": "2026-12-12",
+          "time": "3:00 PM",
+          "endTime": "4:00 PM",
+          "registration": "full"
+        }
+      ],
+      "refreshed": "Teens, are you looking for a fun way to celebrate the holiday season? Join us at Cupertino Library for a Holiday Cookie Decorating Program designed just for teens ages 12–18! Get creative as you decorate delicious cookies with colorful icing, sprinkles, and festive toppings. Whether you're an experienced baker or just looking for a fun activity with friends, this program is a great way to express your creativity, enjoy some holiday cheer, and enjoy a holiday treat. All supplies will be provided while they last. Space is limited. Online registration is required. Sponsored by The Friends of the Cupertino Library. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "Teens, are you looking for a fun way to celebrate the holiday season? Join us at Cupertino Library for a Holiday Cookie Decorating Program designed just for teens ages 12–18! Get creative as you decorate delicious cookies with colorful icing, sprinkles, and festive toppings. Enjoy a holiday treat with friends, whether you're an experienced baker or just here to decorate. All supplies will be provided while they last. Space is limited. Online registration is required. Sponsored by The Friends of the Cupertino Library. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6a5280cf64ed854800a516ff",
+          "title": "One-on-One Computer Help with Our Tech Mentor",
+          "venue": "West Valley Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a5280cf64ed854800a516ff",
+          "date": "2026-12-13",
+          "time": "3:00 PM",
+          "endTime": "4:00 PM"
+        }
+      ],
+      "refreshed": "Stop by the West Valley Branch Library for one-on-one computer help with our experienced, friendly Tech Mentor! Our Tech Mentor volunteer can help you learn the basics of Microsoft Word and Excel, set up an email account, and use social networks like Facebook. You can also get help submitting an online job application or downloading an e-book from the library's website, among other tasks. No appointment necessary. Patrons will be helped on a first-come, first-served basis. Appointment times may be limited depending on patron demand.",
+      "reviewed": "Stop by the West Valley Branch Library for one-on-one computer help with our experienced, friendly Tech Mentor! Our Tech Mentor volunteer can help you learn the basics of Microsoft Word and Excel, set up an email account, and use social networks like Facebook. You can also get help submitting an online job application or downloading an e-book from the library's website, among other tasks. No appointment is needed. Help is available on a first-come, first-served basis. Appointment times may be limited when demand is high."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "attendanceNote",
+      "events": [
+        {
+          "id": "sjpl-6a5280cf64ed854800a516ff",
+          "title": "One-on-One Computer Help with Our Tech Mentor",
+          "venue": "West Valley Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a5280cf64ed854800a516ff",
+          "date": "2026-12-13",
+          "time": "3:00 PM",
+          "endTime": "4:00 PM"
+        }
+      ],
+      "refreshed": "No appointment necessary. Patrons will be helped on a first-come, first-served basis. Appointment times may be limited depending on patron demand.",
+      "reviewed": "No appointment is needed. Help is available on a first-come, first-served basis. Appointment times may be limited when demand is high."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6a569a0564ed854800a56fb4",
+          "title": "Music and Movement with Stay & Play",
+          "venue": "Berryessa Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a569a0564ed854800a56fb4",
+          "date": "2026-12-15",
+          "time": "11:00 AM",
+          "endTime": "12:00 PM"
+        }
+      ],
+      "refreshed": "Join us for Music and Movement storytime. Music and Movement is designed to accommodate a mix of ages and invites the entire family to participate in early literacy activities through songs, rhymes, finger plays, and movement activities. It is a fun, interactive experience for the whole family that promotes the joy of learning for all ages. This program is best suited for children ages 2 to 5, accompanied by their families or caregivers. We'll move and groove to our action songs using shakers, tapping sticks, scarves, and more, and listen to fun and educational stories. We will also meet our favorite Teddy Bear. Free, with limited capacity. Seating for Storytime is available on a first-come, first-served basis. A limited number of tickets will be distributed at the Information Desk 30 minutes before storytime starts. The program is held in the Community Room on the 1st and 3rd Tuesdays of the month. This program is developed to align with the Early Education Quality Standards.",
+      "reviewed": "At Music and Movement storytime, families with children of different ages can build early literacy skills through songs, rhymes, fingerplays, and movement. This program is best suited for children ages 2 to 5, accompanied by their families or caregivers. We'll move and groove to our action songs using shakers, tapping sticks, scarves, and more, and listen to fun and educational stories. We will also meet our favorite Teddy Bear. Free, with limited capacity. Seating is first come, first served. The library hands out a limited number of tickets at the information desk 30 minutes before storytime. The program is held in the Community Room on the 1st and 3rd Tuesdays of the month. This program is developed to align with the Early Education Quality Standards."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "attendanceNote",
+      "events": [
+        {
+          "id": "sjpl-6a569a0564ed854800a56fb4",
+          "title": "Music and Movement with Stay & Play",
+          "venue": "Berryessa Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a569a0564ed854800a56fb4",
+          "date": "2026-12-15",
+          "time": "11:00 AM",
+          "endTime": "12:00 PM"
+        }
+      ],
+      "refreshed": "Seating for Storytime is available on a first-come, first-served basis. A limited number of tickets will be distributed at the Information Desk 30 minutes before storytime starts. A limited number of tickets will be distributed at the Information Desk 30 minutes prior to the start of Storytime.",
+      "reviewed": "Seating is first come, first served. The library hands out a limited number of tickets at the information desk 30 minutes before storytime.",
+      "tokenRepair": [
+        " A limited number of tickets will be distributed at the Information Desk 30 minutes prior to the start of Storytime.",
+        ""
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sccl-6930e240caa2e62f001e9c32",
+          "title": "ESL Conversation Club",
+          "venue": "Cupertino Library",
+          "url": "https://sccl.bibliocommons.com/events/6930e240caa2e62f001e9c32",
+          "date": "2026-12-15",
+          "time": "10:30 AM",
+          "endTime": "12:00 PM",
+          "registration": "required"
+        },
+        {
+          "id": "sccl-6afe032104009d0033897994",
+          "title": "ESL Conversation Club",
+          "venue": "Cupertino Library",
+          "url": "https://sccl.bibliocommons.com/events/6afe032104009d0033897994",
+          "date": "2027-01-05",
+          "time": "10:30 AM",
+          "endTime": "12:00 PM",
+          "registration": "required"
+        },
+        {
+          "id": "sccl-6afe037d8b254c003ada4b15",
+          "title": "ESL Conversation Club",
+          "venue": "Cupertino Library",
+          "url": "https://sccl.bibliocommons.com/events/6afe037d8b254c003ada4b15",
+          "date": "2027-01-12",
+          "time": "10:30 AM",
+          "endTime": "12:00 PM",
+          "registration": "required"
+        }
+      ],
+      "refreshed": "ESL Conversation Club continues at Cupertino Library this year. Please join us for this fun sharing experience. Improve your English listening and speaking skills and learn about other cultures in a supportive environment. This program is for adults aged 18 and older who speak basic English. The club meets weekly in Room 201A on the second floor. Space is limited and online registration is required. Registration will open one week prior to each meeting. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "ESL Conversation Club continues at Cupertino Library this year. Please join us for this fun sharing experience. Improve your English listening and speaking skills and learn about other cultures in a supportive environment. This program is for adults aged 18 and older who speak basic English. The club meets weekly in Room 201A on the second floor. Space is limited, and online registration is required. Registration opens one week before each meeting. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "attendanceNote",
+      "events": [
+        {
+          "id": "sccl-6930e240caa2e62f001e9c32",
+          "title": "ESL Conversation Club",
+          "venue": "Cupertino Library",
+          "url": "https://sccl.bibliocommons.com/events/6930e240caa2e62f001e9c32",
+          "date": "2026-12-15",
+          "time": "10:30 AM",
+          "endTime": "12:00 PM",
+          "registration": "required"
+        },
+        {
+          "id": "sccl-6afe032104009d0033897994",
+          "title": "ESL Conversation Club",
+          "venue": "Cupertino Library",
+          "url": "https://sccl.bibliocommons.com/events/6afe032104009d0033897994",
+          "date": "2027-01-05",
+          "time": "10:30 AM",
+          "endTime": "12:00 PM",
+          "registration": "required"
+        },
+        {
+          "id": "sccl-6afe037d8b254c003ada4b15",
+          "title": "ESL Conversation Club",
+          "venue": "Cupertino Library",
+          "url": "https://sccl.bibliocommons.com/events/6afe037d8b254c003ada4b15",
+          "date": "2027-01-12",
+          "time": "10:30 AM",
+          "endTime": "12:00 PM",
+          "registration": "required"
+        }
+      ],
+      "refreshed": "The club meets weekly in Room 201A on the second floor. Space is limited and online registration is required. Registration will open one week prior to each meeting.",
+      "reviewed": "The club meets weekly in Room 201A on the second floor. Space is limited, and online registration is required. Registration opens one week before each meeting."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sccl-6aca9c34fee2d21deb227119",
+          "title": "Tween Dungeons and Dragons",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/events/6aca9c34fee2d21deb227119",
+          "date": "2026-12-16",
+          "time": "3:30 PM",
+          "endTime": "5:00 PM",
+          "registration": "full"
+        }
+      ],
+      "refreshed": "See the event's contact information for details on future Tween Dungeons and Dragons sessions. The winter session is for kids ages 9-12 who already know the basics of the game. Don't know how to play? Connect with us for our next Introduction to Dungeons and Dragons for Tweens Session starting in early 2027. Our Winter Session meets every other week from 3:30-5:00, for four meetings total. We meet on the following dates: Nov. 4; Nov. 18; Dec. 2; Dec. 16.",
+      "reviewed": "See the event's contact information for details on future Tween Dungeons and Dragons sessions. The winter session is for kids ages 9-12 who already know the basics of the game. New to the game? Ask the library about Introduction to Dungeons and Dragons for Tweens, which starts in early 2027. The winter group meets every other week from 3:30 to 5:00. The four meeting dates are Nov. 4, Nov. 18, Dec. 2, and Dec. 16."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "attendanceNote",
+      "events": [
+        {
+          "id": "sccl-6972946ac967cb4120838576",
+          "title": "Drop-in Tech Help",
+          "venue": "Saratoga Library",
+          "url": "https://sccl.bibliocommons.com/events/6972946ac967cb4120838576",
+          "date": "2026-12-17",
+          "time": "10:00 AM",
+          "endTime": "1:00 PM"
+        },
+        {
+          "id": "sccl-6972946ac967cb4120838579",
+          "title": "Drop-in Tech Help",
+          "venue": "Saratoga Library",
+          "url": "https://sccl.bibliocommons.com/events/6972946ac967cb4120838579",
+          "date": "2027-01-07",
+          "time": "10:00 AM",
+          "endTime": "1:00 PM"
+        },
+        {
+          "id": "sccl-6972946ac967cb412083857a",
+          "title": "Drop-in Tech Help",
+          "venue": "Saratoga Library",
+          "url": "https://sccl.bibliocommons.com/events/6972946ac967cb412083857a",
+          "date": "2027-01-14",
+          "time": "10:00 AM",
+          "endTime": "1:00 PM"
+        }
+      ],
+      "refreshed": "Do you need assistance using your laptop, tablet, or cell phone? Have a question about technology? We can help you with one-on-one instruction. Please be aware that space and time are limited, and help is given on a first-come, first-served basis.",
+      "reviewed": "Do you need assistance using your laptop, tablet, or cell phone? Have a question about technology? We offer one-on-one help on a first-come, first-served basis. Space and time are limited."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sccl-69309193caa2e62f001e8bca",
+          "title": "Knit-Alongs",
+          "venue": "Cupertino Library",
+          "url": "https://sccl.bibliocommons.com/events/69309193caa2e62f001e8bca",
+          "date": "2026-12-18",
+          "time": "2:30 PM",
+          "endTime": "4:00 PM"
+        }
+      ],
+      "refreshed": "The group meets from 2:30 PM to 4:00 PM in Community Room 201A. On the first Friday of each month, it meets in Room 201B. Cupertino Library's Knit-Alongs continue in 2026! All adult knitters and crocheters are welcome. No registration or sign-up required. We're always happy to meet someone new, so please feel free to join us. Meet new friends, start a new project, or finish an old one. Please note: This is mostly a social group for knitters and crocheters aged 18 and older. It is not intended to be a class for regular knitting and crochet instruction. Some knitting and crochet supplies are available. Please bring your own knitting needles, crochet hooks, and yarn if you can. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "The group meets from 2:30 PM to 4:00 PM in Community Room 201A. On the first Friday of each month, it meets in Room 201B. Cupertino Library's Knit-Alongs continue in 2026! All adult knitters and crocheters are welcome. No registration is required. We're always happy to meet someone new, so please feel free to join us. Meet new friends, start a new project, or finish an old one. Please note: This is mostly a social group for knitters and crocheters aged 18 and older. It is not intended to be a class for regular knitting and crochet instruction. Some knitting and crochet supplies are available. Please bring your own knitting needles, crochet hooks, and yarn if you can. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sccl-69309193caa2e62f001e8bca",
+          "title": "Knit-Alongs",
+          "venue": "Cupertino Library",
+          "url": "https://sccl.bibliocommons.com/events/69309193caa2e62f001e8bca",
+          "date": "2026-12-18",
+          "time": "2:30 PM",
+          "endTime": "4:00 PM"
+        }
+      ],
+      "refreshed": "Knit or crochet with other adults at Cupertino Library on Friday afternoons, with no registration or sign-up required.",
+      "reviewed": "Knit or crochet with other adults at Cupertino Library on Friday afternoons. No registration is required."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "attendanceNote",
+      "events": [
+        {
+          "id": "sccl-6afe37a632ce6d08d54bde25",
+          "title": "Make Your Own Seasonal Candles",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/6afe37a632ce6d08d54bde25",
+          "date": "2026-12-19",
+          "time": "2:00 PM",
+          "endTime": "3:00 PM"
+        }
+      ],
+      "refreshed": "This program is first-come, first-served, while supplies last. No registration required.",
+      "reviewed": "Participation is first come, first served while supplies last. No registration is required."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sccl-6afe024704009d0033897865",
+          "title": "Teen Holiday Tote Bag Decorating",
+          "venue": "Cupertino Library",
+          "url": "https://sccl.bibliocommons.com/events/6afe024704009d0033897865",
+          "date": "2026-12-19",
+          "time": "3:00 PM",
+          "endTime": "5:00 PM"
+        }
+      ],
+      "refreshed": "Get into the holiday spirit and create a one-of-a-kind gift bag at Cupertino Library! Teens ages 12–18 are invited to decorate their own festive book or gift bag using markers, stencils, and other creative designs. Whether you're making a personalized bag for a holiday gift or designing something special for yourself, this hands-on program is a fun way to express your creativity and celebrate the season. All supplies will be provided while they last. Admission is first-come, first-served. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "Get into the holiday spirit and create a one-of-a-kind gift bag at Cupertino Library! Teens ages 12–18 can use markers and stencils to decorate a book or gift bag with their own designs. Whether you're making a personalized bag for a holiday gift or designing something special for yourself, this hands-on program is a fun way to express your creativity and celebrate the season. All supplies will be provided while they last. Admission is first come, first served. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "attendanceNote",
+      "events": [
+        {
+          "id": "sccl-6afe024704009d0033897865",
+          "title": "Teen Holiday Tote Bag Decorating",
+          "venue": "Cupertino Library",
+          "url": "https://sccl.bibliocommons.com/events/6afe024704009d0033897865",
+          "date": "2026-12-19",
+          "time": "3:00 PM",
+          "endTime": "5:00 PM"
+        }
+      ],
+      "refreshed": "Admission is first-come, first-served.",
+      "reviewed": "Admission is first come, first served."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sccl-6b19ac31c3c08a00336ac969",
+          "title": "Lunar New Year Teacup Art",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/6b19ac31c3c08a00336ac969",
+          "date": "2027-01-02",
+          "time": "3:00 PM",
+          "endTime": "4:30 PM"
+        }
+      ],
+      "refreshed": "Please join us for this teacup art class celebrating Lunar New Year! Participants will learn simple Chinese painting techniques to create adorable lucky goats and plum blossoms, and then bring their artwork to life on a traditional Gongfu teacup. We'll also explore the auspicious meanings behind these Lunar New Year symbols. Each participant will take home their own hand-painted teacup! This program is first-come, first-served, while supplies last. No registration required! Due to the popularity of this class, attendance is limited to one session per person across all library locations. This program is part of Santa Clara County Library District's celebration of Lunar New Year.",
+      "reviewed": "Please join us for this teacup art class celebrating Lunar New Year! Participants will learn simple Chinese painting techniques to create adorable lucky goats and plum blossoms, and then bring their artwork to life on a traditional Gongfu teacup. We'll also explore the auspicious meanings behind these Lunar New Year symbols. Each participant will take home their own hand-painted teacup! Participation is first come, first served while supplies last. No registration is required. Due to the popularity of this class, attendance is limited to one session per person across all library locations. This program is part of Santa Clara County Library District's celebration of Lunar New Year."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "attendanceNote",
+      "events": [
+        {
+          "id": "sccl-6b19ac31c3c08a00336ac969",
+          "title": "Lunar New Year Teacup Art",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/6b19ac31c3c08a00336ac969",
+          "date": "2027-01-02",
+          "time": "3:00 PM",
+          "endTime": "4:30 PM"
+        }
+      ],
+      "refreshed": "This program is first-come, first-served, while supplies last. No registration required! Due to the popularity of this class, attendance is limited to one session per person across all library locations.",
+      "reviewed": "Participation is first come, first served while supplies last. No registration is required. Due to the popularity of this class, attendance is limited to one session per person across all library locations."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sccl-6afded7de4f7a1002c08c06f",
+          "title": "Knit-Alongs",
+          "venue": "Cupertino Library",
+          "url": "https://sccl.bibliocommons.com/events/6afded7de4f7a1002c08c06f",
+          "date": "2027-01-08",
+          "time": "2:30 PM",
+          "endTime": "4:00 PM"
+        }
+      ],
+      "refreshed": "The group meets from 2:30 PM to 4:00 PM in Community Room 201A. On the first Friday of each month, it meets in Room 201B. Cupertino Library's Knit-Alongs continue in 2027! All adult knitters and crocheters are welcome. No registration or sign-up required. We're always happy to meet someone new, so please feel free to join us. Meet new friends, start a new project, or finish an old one. Please note: This is mostly a social group for knitters and crocheters aged 18 and older. It is not intended to be a class for regular knitting and crochet instruction. Some knitting and crochet supplies are available. Please bring your own knitting needles, crochet hooks, and yarn if you can. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "The group meets from 2:30 PM to 4:00 PM in Community Room 201A. On the first Friday of each month, it meets in Room 201B. Cupertino Library's Knit-Alongs continue in 2027! All adult knitters and crocheters are welcome. No registration is required. We're always happy to meet someone new, so please feel free to join us. Meet new friends, start a new project, or finish an old one. Please note: This is mostly a social group for knitters and crocheters aged 18 and older. It is not intended to be a class for regular knitting and crochet instruction. Some knitting and crochet supplies are available. Please bring your own knitting needles, crochet hooks, and yarn if you can. For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "attendanceNote",
+      "events": [
+        {
+          "id": "sccl-6afe8038ec8cc5003a250b08",
+          "title": "Woodland Adult Book Discussion",
+          "venue": "Woodland Library",
+          "url": "https://sccl.bibliocommons.com/events/6afe8038ec8cc5003a250b08",
+          "date": "2027-01-12",
+          "time": "2:00 PM",
+          "endTime": "3:00 PM",
+          "registration": "full"
+        }
+      ],
+      "refreshed": "Join us for our monthly book club meeting to discuss both fiction and non-fiction contemporary titles. Space is limited. Regular attendees do not need to register. Email Laura.Pasternack@lib.sccgov.org to receive monthly reminders and get permission to pick up copies of the books. Note: We are full at this time, but you can email to be on a waiting list.",
+      "reviewed": "This monthly book club discusses contemporary fiction and nonfiction. Space is limited. Regular attendees do not need to register. Email Laura.Pasternack@lib.sccgov.org to receive monthly reminders and get permission to pick up copies of the books. Note: We are full at this time, but you can email to be on a waiting list."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "attendanceNote",
+      "events": [
+        {
+          "id": "sjpl-6aa1ac02129d8e0031f0ddff",
+          "title": "Calabazas Adult Activities: Crafts",
+          "venue": "Calabazas Library",
+          "url": "https://sjpl.bibliocommons.com/events/6aa1ac02129d8e0031f0ddff",
+          "date": "2026-12-15",
+          "time": "4:30 PM",
+          "endTime": "5:30 PM"
+        }
+      ],
+      "refreshed": "Due to limited capacity, tickets will be available at the desk 30 minutes prior to the start of the program.",
+      "reviewed": "Space is limited. Tickets are available at the desk starting 30 minutes before the program."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sccl-69ce9549491b809c6f24a98f",
+          "title": "Watercolor Workshop for Adults",
+          "venue": "Los Altos Library",
+          "url": "https://sccl.bibliocommons.com/events/69ce9549491b809c6f24a98f",
+          "date": "2026-12-21",
+          "time": "7:00 PM",
+          "endTime": "8:30 PM"
+        }
+      ],
+      "refreshed": "Join us for a watercolor workshop for adults. All supplies will be provided. Registration is not necessary. Seating will be determined on a first-come, first-served basis. No seat-saving will be allowed.",
+      "reviewed": "Join us for a watercolor workshop for adults. All supplies are provided. No registration is needed. Seating is first come, first served. You can't save seats."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "attendanceNote",
+      "events": [
+        {
+          "id": "sccl-69ce9549491b809c6f24a98f",
+          "title": "Watercolor Workshop for Adults",
+          "venue": "Los Altos Library",
+          "url": "https://sccl.bibliocommons.com/events/69ce9549491b809c6f24a98f",
+          "date": "2026-12-21",
+          "time": "7:00 PM",
+          "endTime": "8:30 PM"
+        }
+      ],
+      "refreshed": "Join us for a watercolor workshop for adults. All supplies will be provided. Registration is not necessary. Seating will be determined on a first-come, first-served basis. No seat-saving will be allowed.",
+      "reviewed": "Join us for a watercolor workshop for adults. All supplies are provided. No registration is needed. Seating is first come, first served. You can't save seats."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6b18ba4e2c76170041d226c0",
+          "title": "Elf on the Bookshelf",
+          "venue": "Hillview Library",
+          "url": "https://sjpl.bibliocommons.com/events/6b18ba4e2c76170041d226c0",
+          "date": "2026-12-13",
+          "time": null,
+          "endTime": null
+        }
+      ],
+      "refreshed": "Buddy the elf is back at Hillview Branch Library. Look for him any time December 13–18, 2026. Each time you find Buddy, tell a staff member at the information desk and fill out a raffle ticket. Come back the next day to look for him in a new spot and enter again. Winners will be announced and contacted on December 19, 2026, at our special winter holiday event, which is from 3:00 PM – 5:30 PM. A special guest in a red suit will appear at the event.",
+      "reviewed": "Buddy the elf is back at Hillview Branch Library. Look for him any time December 13–18, 2026. Each time you find Buddy, tell a staff member at the information desk and fill out a raffle ticket. Come back the next day to look for him in a new spot and enter again. Winners will be announced and contacted on December 19, 2026, at our special winter holiday event, which runs from 3:00 PM to 5:30 PM. A special guest in a red suit will appear at the event."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "attendanceNote",
+      "events": [
+        {
+          "id": "sjpl-6b18ba4e2c76170041d226c0",
+          "title": "Elf on the Bookshelf",
+          "venue": "Hillview Library",
+          "url": "https://sjpl.bibliocommons.com/events/6b18ba4e2c76170041d226c0",
+          "date": "2026-12-13",
+          "time": null,
+          "endTime": null
+        }
+      ],
+      "refreshed": "Tell Staff & Fill Out a Raffle Ticket: Each time you find the Elf, let the staff member at the Information Desk know and complete a ticket entry for a chance to win a wonderful prize!",
+      "reviewed": "Each time you find the elf, tell a staff member at the information desk and fill out a raffle ticket for a chance to win a prize."
+    },
+    {
+      "source": "Guadalupe River Park Conservancy",
+      "field": "attendanceNote",
+      "events": [
+        {
+          "id": "f8758cdf6dd1",
+          "title": "Volunteer in the Heritage Rose Garden!",
+          "venue": "Rose Garden Shed",
+          "url": "https://grpg.org/calendar/events/",
+          "date": "2026-12-12",
+          "time": "8:30 AM",
+          "endTime": "11:30 AM",
+          "registration": "required"
+        },
+        {
+          "id": "656403932f8d",
+          "title": "Volunteer in the Heritage Rose Garden!",
+          "venue": "Rose Garden Shed",
+          "url": "https://grpg.org/calendar/events/",
+          "date": "2026-12-19",
+          "time": "8:30 AM",
+          "endTime": "11:30 AM",
+          "registration": "required"
+        },
+        {
+          "id": "11fa775a4430",
+          "title": "Volunteer in the Heritage Rose Garden!",
+          "venue": "Rose Garden Shed",
+          "url": "https://grpg.org/calendar/events/",
+          "date": "2026-12-26",
+          "time": "8:30 AM",
+          "endTime": "11:30 AM",
+          "registration": "required"
+        }
+      ],
+      "refreshed": "Advance registration is required through Guadalupe River Park Conservancy. Meet at Rose Garden Shed; see the organizer's registration form for the meeting map. Chaperones are required for those age 15 and younger.",
+      "reviewed": "Advance registration is required through Guadalupe River Park Conservancy. Meet at the Rose Garden Shed. The organizer's registration form has a map of the meeting point. Chaperones are required for those age 15 and younger."
+    },
+    {
+      "source": "Guadalupe River Park Conservancy",
+      "field": "attendanceNote",
+      "events": [
+        {
+          "id": "bf969c366e46",
+          "title": "Volunteer in the Historic Orchard with UC Master Gardeners!",
+          "venue": "Historic Orchard",
+          "url": "https://grpg.org/calendar/events/",
+          "date": "2026-12-16",
+          "time": "9:30 AM",
+          "endTime": "11:30 AM",
+          "registration": "required"
+        },
+        {
+          "id": "06bb045c90b2",
+          "title": "Volunteer in the Historic Orchard with UC Master Gardeners!",
+          "venue": "Historic Orchard",
+          "url": "https://grpg.org/calendar/events/",
+          "date": "2026-12-23",
+          "time": "9:30 AM",
+          "endTime": "11:30 AM",
+          "registration": "required"
+        },
+        {
+          "id": "78de9156d0e9",
+          "title": "Volunteer in the Historic Orchard with UC Master Gardeners!",
+          "venue": "Historic Orchard",
+          "url": "https://grpg.org/calendar/events/",
+          "date": "2026-12-30",
+          "time": "9:30 AM",
+          "endTime": "11:30 AM",
+          "registration": "required"
+        }
+      ],
+      "refreshed": "Advance registration is required through Guadalupe River Park Conservancy. Meet at Historic Orchard; see the organizer's registration form for the meeting map. Chaperones are required for those age 15 and younger.",
+      "reviewed": "Advance registration is required through Guadalupe River Park Conservancy. Meet at the Historic Orchard. The organizer's registration form has a map of the meeting point. Chaperones are required for those age 15 and younger."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "events": [
+        {
+          "id": "inbound-389ea758740ef055",
+          "title": "Noon Year's Eve Celebration at Happy Hollow",
+          "venue": "Happy Hollow Park & Zoo",
+          "url": "https://www.sanjoseca.gov/news-stories/city-calendar",
+          "date": "2026-12-31",
+          "time": "11:00 AM",
+          "endTime": null
+        }
+      ],
+      "refreshed": "A New Year's party for kids with games, crafts, special entertainment, and a countdown to noon with an eco-friendly confetti cannon blast.",
+      "reviewed": "This New Year's party for kids features games, crafts, and special entertainment. The countdown to noon ends with a blast from an eco-friendly confetti cannon."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "inbound-389ea758740ef055",
+          "title": "Noon Year's Eve Celebration at Happy Hollow",
+          "venue": "Happy Hollow Park & Zoo",
+          "url": "https://www.sanjoseca.gov/news-stories/city-calendar",
+          "date": "2026-12-31",
+          "time": "11:00 AM",
+          "endTime": null
+        }
+      ],
+      "refreshed": "Join kids' games and crafts, catch the special entertainment, and cheer the countdown to noon with an eco-friendly confetti cannon blast.",
+      "reviewed": "Kids can play games, make crafts, and enjoy special entertainment. Count down to noon with a blast from an eco-friendly confetti cannon."
+    }
+  ]
+}

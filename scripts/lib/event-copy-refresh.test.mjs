@@ -449,6 +449,8 @@ const bookPickupAndWorkshops = JSON.parse(readFileSync(new URL("./fixtures/revie
 audits.push(bookPickupAndWorkshops);
 const gardenAndLibrary = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-11-garden-and-library.json", import.meta.url)));
 audits.push(gardenAndLibrary);
+const concertsAndTickets = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-11-concerts-and-library-tickets.json", import.meta.url)));
+audits.push(concertsAndTickets);
 const cardinalAndLightsFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-04-cardinal-and-fantasy-of-lights.json", import.meta.url)));
 
 test("Palo Alto's conflicting signup notices survive fresh and retained listings exactly once", () => {
@@ -975,9 +977,37 @@ test("garden and library edits preserve new tour times and appointment instructi
   assert.deepEqual(polishReviewedEventCopy(appointment), { ...appointment, attendanceNote: lab.reviewed + suffix });
 });
 
+test("storytime removes the repeated pickup instruction only when the two times agree", () => {
+  const row = concertsAndTickets.cases.find(entry => entry.tokenRepair);
+  const event = { ...row.events[0], source: row.source };
+  const suffix = " Each child needs a ticket.";
+  for (const minutes of ["30", "45"]) {
+    const note = row.refreshed.replaceAll("30 minutes", minutes + " minutes") + suffix;
+    const same = polishReviewedEventCopy({ ...event, attendanceNote: note }).attendanceNote;
+    assert.deepEqual(same.match(/\d+ minutes/g), [minutes + " minutes"]);
+    assert.ok(same.endsWith(suffix));
+    const conflict = note.replace(minutes + " minutes", "60 minutes");
+    const distinct = polishReviewedEventCopy({ ...event, attendanceNote: conflict }).attendanceNote;
+    assert.deepEqual(distinct.match(/\d+ minutes/g), ["60 minutes", minutes + " minutes"]);
+    assert.ok(distinct.endsWith(suffix));
+  }
+});
+
+test("ticket and concert copy follows the current capacity, second session and performance date", () => {
+  for (const [phrase, modify] of [
+    ["50-person maximum", text => text.replace("50", "65").replace("11:15", "11:45")],
+    ["one night only", text => text.replace("March 6, 2027", "April 17, 2028")],
+    ["first 15 households", text => text.replace("15 households", "12 households")],
+  ]) {
+    const row = concertsAndTickets.cases.find(entry => entry.refreshed.includes(phrase));
+    const event = { ...row.events[0], source: row.source, [row.field]: modify(row.refreshed) };
+    assert.deepEqual(polishReviewedEventCopy(event), { ...event, [row.field]: modify(row.reviewed) });
+  }
+});
+
 test("December 11 copy survives a second normalization pass and stays with its publisher", () => {
   const normalize = { title: cleanTitle, description: polishDescription, attendanceNote: polishAttendanceNote, blurb: text => text };
-  for (const row of gardenAndLibrary.cases) {
+  for (const row of [...gardenAndLibrary.cases, ...concertsAndTickets.cases]) {
     const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(other), other);
     const retained = { ...row.events[0], source: row.source, [row.field]: normalize[row.field](row.reviewed) };
@@ -2336,6 +2366,9 @@ for (const row of reviewedCases) {
       if (row.field !== "description" && typeof original.description === "string") {
         original.description = latestReviewedField("description", original.description, row.source);
       }
+      if (row.field !== "attendanceNote" && typeof occurrence.attendanceNote === "string") {
+        original.attendanceNote = latestReviewedField("attendanceNote", occurrence.attendanceNote, row.source);
+      }
       const untouched = structuredClone(original);
       // Compare factual tokens after decoding a duplicated date or glued email.
       const factText = row.tokenRepair ? sourceText.replace(...row.tokenRepair) : sourceText;
@@ -2970,7 +3003,7 @@ test("reviewed calendar descriptions survive refresh", () => {
       title: "One-on-One Computer Help with our Tech Mentor",
       reviewedTitle: "One-on-One Computer Help with Our Tech Mentor",
       description: "Stop by the West Valley Branch Library for one-on-one computer help with our experienced, friendly Tech Mentor! Our Tech Mentor volunteer can help you with basic computer issues like: Learning the basics of Microsoft Word and Excel; Setting up an email account; Using social networking services like Facebook; Submitting an online job application: Downloading an e-book from the library's web site; And much more! No appointment necessary. Patrons will be helped on a first-come, first-served basis. Appointment times may be limited depending on patron demand.",
-      reviewed: "Stop by the West Valley Branch Library for one-on-one computer help with our experienced, friendly Tech Mentor! Our Tech Mentor volunteer can help you learn the basics of Microsoft Word and Excel, set up an email account, and use social networks like Facebook. You can also get help submitting an online job application or downloading an e-book from the library's website, among other tasks. No appointment necessary. Patrons will be helped on a first-come, first-served basis. Appointment times may be limited depending on patron demand.",
+      reviewed: "Stop by the West Valley Branch Library for one-on-one computer help with our experienced, friendly Tech Mentor! Our Tech Mentor volunteer can help you learn the basics of Microsoft Word and Excel, set up an email account, and use social networks like Facebook. You can also get help submitting an online job application or downloading an e-book from the library's website, among other tasks. No appointment is needed. Help is available on a first-come, first-served basis. Appointment times may be limited when demand is high.",
     },
     {
       source: "Palo Alto City Library",

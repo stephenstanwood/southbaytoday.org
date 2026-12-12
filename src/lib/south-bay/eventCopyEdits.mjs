@@ -28,6 +28,7 @@ const SCCLD_BOOK_CREDIT_EDITS = [
 ];
 const SCCLD_BOOK_DISCUSSION_EDITS = [
   ["our monthly book club meeting, as we discuss", "our monthly book club meeting to discuss"],
+  [/^Join us for our monthly book club meeting to discuss both fiction and non-fiction contemporary titles\./g, "This monthly book club discusses contemporary fiction and nonfiction."],
   ["Space is limited, and regular/ongoing attendees do not need to register.", "Space is limited. Regular attendees do not need to register."],
   ["to join the monthly email reminders, and to obtain permission to pick up a copy of the books.", "to receive monthly reminders and get permission to pick up copies of the books."],
 ];
@@ -67,9 +68,42 @@ const SJPL_FRONT_DESK_TICKET_EDIT = [
 ];
 
 const SJPL_STORYTIME_TICKET_COPY = "Seating is first come, first served. The library hands out a limited number of tickets at the information desk 30 minutes before storytime.";
-const SJPL_STORYTIME_TICKET_EDIT = [
-  /Seating for [Ss]torytime is available on a first-come, first-served basis\. A limited number of tickets will be distributed at the Information Desk 30 minutes prior to the start of Storytime\./g,
-  SJPL_STORYTIME_TICKET_COPY,
+const SJPL_STORYTIME_TICKET_EDITS = [
+  // The signup panel can repeat the description. Keep both if the pickup times differ.
+  [
+    /(A limited number of tickets will be distributed at the Information Desk (\d+) minutes before storytime starts\.) A limited number of tickets will be distributed at the Information Desk \2 minutes prior to the start of Storytime\./g,
+    "$1",
+  ],
+  [
+    /Seating for [Ss]torytime is available on a first-come, first-served basis\. A limited number of tickets will be distributed at the Information Desk 30 minutes (?:prior to the start of Storytime|before storytime starts)\./g,
+    SJPL_STORYTIME_TICKET_COPY,
+  ],
+  // The general prose pass rehyphenates this sentence on retained listings.
+  [SJPL_STORYTIME_TICKET_COPY.replace("first come, first served", "first-come, first-served"), SJPL_STORYTIME_TICKET_COPY],
+];
+const SJPL_MUSIC_SESSION_EDITS = [
+  ["Story Time tickets required.", "Storytime tickets are required."],
+  ["for those that weren't able to make it inside for this event.", "for those who couldn't get into this session."],
+  [
+    /Free, (\d+)-person maximum\. Storytime tickets are required\. Another event, Music and Movement B, will start at (\d{1,2}:\d{2}) for those who couldn't get into this session\./g,
+    "This session is free and limited to $1 people. Storytime tickets are required. If you can't get a spot, Music and Movement B starts at $2.",
+  ],
+];
+const SJPL_BEDAZZLING_EDIT = [
+  /This program is first-come, first-served, up to (\d+) teens\. Please arrive as close to the start of the program as possible since bedazzling can be an involved and time consuming process\./g,
+  "The program is open to the first $1 teens who arrive. Please arrive as close to the start as possible, since bedazzling takes time.",
+];
+const SJPL_DESK_PICKUP_EDIT = [
+  /Due to limited capacity, tickets will be available at the desk (\d+) minutes prior to the start of the program\./g,
+  "Space is limited. Tickets are available at the desk starting $1 minutes before the program.",
+];
+const SJPL_PICKLING_EDIT = [
+  /No registration needed, but space is limited\. The first (\d+) households to receive a ticket will be able to bring home one jar of their own handmade pickles to use at home\. Tickets will be available at the Information Desk beginning one hour before the event\./g,
+  "No registration is needed, but space is limited. The first $1 households to get a ticket can each take home one jar of pickles they make. Tickets are available at the information desk starting one hour before the event.",
+];
+const SJPL_DROP_IN_HELP_EDIT = [
+  "No appointment necessary. Patrons will be helped on a first-come, first-served basis. Appointment times may be limited depending on patron demand.",
+  "No appointment is needed. Help is available on a first-come, first-served basis. Appointment times may be limited when demand is high.",
 ];
 const SJPL_STORYTIME_SECOND_SESSION_EDIT = [
   "Seating for Storytime is available on a first-come, first-served basis. A limited number of tickets will be distributed at the Information Desk before Storytime. A second Storytime will be held if many families miss the first one.",
@@ -190,6 +224,27 @@ const SCCLD_NO_REGISTRATION_SPACE_EDITS = [
 const SCCLD_CUPERTINO_ESL_MEETING_EDIT = [
   /We will be holding ongoing weekly meetings in (Room [A-Z0-9-]+ on the [a-z0-9-]+ floor)\./g,
   "The club meets weekly in $1.",
+];
+const SCCLD_WEEKLY_SIGNUP_EDIT = [
+  "Space is limited and online registration is required. Registration will open one week prior to each meeting.",
+  "Space is limited, and online registration is required. Registration opens one week before each meeting.",
+];
+const SCCLD_TECH_HELP_EDIT = [
+  "We can help you with one-on-one instruction. Please be aware that space and time are limited, and help is given on a first-come, first-served basis.",
+  "We offer one-on-one help on a first-come, first-served basis. Space and time are limited.",
+];
+const SCCLD_WORKSHOP_EDITS = [
+  // Prose normalization can also rehyphenate previously reviewed sentences.
+  [
+    /(?:This program is first-come, first-served, while supplies last\. No registration required[.!]|Participation is first-come, first-served while supplies last\. No registration is required\.)/g,
+    "Participation is first come, first served while supplies last. No registration is required.",
+  ],
+  ["Admission is first-come, first-served.", "Admission is first come, first served."],
+  [
+    "All supplies will be provided. Registration is not necessary. Seating will be determined on a first-come, first-served basis. No seat-saving will be allowed.",
+    "All supplies are provided. No registration is needed. Seating is first come, first served. You can't save seats.",
+  ],
+  ["Seating is first-come, first-served. You can't save seats.", "Seating is first come, first served. You can't save seats."],
 ];
 
 const SCCLD_LOS_ALTOS_STORYTIME_TICKET_EDIT = [
@@ -312,6 +367,12 @@ const EDITS = {
   "Guadalupe River Park Conservancy": {
     title: [
       ["Grpc x YogaSix", "GRPC x YogaSix"],
+    ],
+    attendanceNote: [
+      [
+        /Meet at (Historic Orchard|Rose Garden Shed); see the organizer's registration form for the meeting map\./g,
+        "Meet at the $1. The organizer's registration form has a map of the meeting point.",
+      ],
     ],
     description: [
       ["Our first program launches August 6, 2026 2026 Dates are as follows:", "Our first program launches August 6, 2026. The 2026 dates are as follows:"],
@@ -445,7 +506,17 @@ const EDITS = {
       ],
       SJPL_CHILD_TICKET_EDIT,
       SJPL_COMMUNITY_ROOM_SEATING_EDIT,
-      SJPL_STORYTIME_TICKET_EDIT,
+      ...SJPL_STORYTIME_TICKET_EDITS,
+      ...SJPL_MUSIC_SESSION_EDITS,
+      SJPL_BEDAZZLING_EDIT,
+      SJPL_DESK_PICKUP_EDIT,
+      SJPL_PICKLING_EDIT,
+      SJPL_DROP_IN_HELP_EDIT,
+      [
+        "Tell Staff & Fill Out a Raffle Ticket: Each time you find the Elf, let the staff member at the Information Desk know " +
+          "and complete a ticket entry for a chance to win a wonderful prize!",
+        "Each time you find the elf, tell a staff member at the information desk and fill out a raffle ticket for a chance to win a prize.",
+      ],
       SJPL_STORYTIME_SECOND_SESSION_EDIT,
       SJPL_STORYTIME_OVERFLOW_EDIT,
       SJPL_STORYTIME_OVERFLOW_SEATING_EDIT,
@@ -510,10 +581,10 @@ const EDITS = {
         "Santa is coming to the library to hear children's Christmas wishes. " +
           "He'll listen to as many children as he can before returning to his workshop.",
       ],
-      [
-        "Due to limited capacity, tickets will be available at the desk 30 minutes prior to the start of the program.",
-        "Space is limited. Tickets are available at the desk starting 30 minutes before the program.",
-      ],
+      SJPL_DESK_PICKUP_EDIT,
+      SJPL_PICKLING_EDIT,
+      SJPL_DROP_IN_HELP_EDIT,
+      [/This free event is for ages (\d+) years and older\./g, "This free event is for ages $1 and up."],
       [
         "Get ready to celebrate Christmas by attending our Christmas storytime at the library. " +
           "Children can immerse themselves in Christmas stories and festive fun. " +
@@ -539,6 +610,10 @@ const EDITS = {
           "and complete a ticket entry for a chance to win a wonderful prize! Repeat: Come back the next day, find him in a different spot, and increase your chances of winning.",
         "Each time you find Buddy, tell a staff member at the information desk and fill out a raffle ticket. " +
           "Come back the next day to look for him in a new spot and enter again.",
+      ],
+      [
+        /at our special winter holiday event, which is from (\d{1,2}:\d{2} [AP]M) [–-] (\d{1,2}:\d{2} [AP]M)\./g,
+        "at our special winter holiday event, which runs from $1 to $2.",
       ],
       [
         "You won't want to miss this event. Not only could you win a prize, but a jolly guy in a red suit will make a special appearance!",
@@ -1465,16 +1540,7 @@ const EDITS = {
       ["Lawrence Kelly is a Afro-latino", "Lawrence Kelly is an Afro-Latino"],
       ["a speaker on the Lgbt speaker's bureau", "a speaker with the LGBT speakers bureau"],
       ["Poetry Center San José 's", "Poetry Center San José's"],
-      ["Story Time tickets required.", "Storytime tickets are required."],
-      ["for those that weren't able to make it inside for this event.", "for those who couldn't get into this session."],
-      [
-        "Free, 50-person maximum. " +
-          "Storytime tickets are required. " +
-          "Another event, Music and Movement B, will start at 11:15 for those who couldn't get into this session.",
-        "This session is free and limited to 50 people. " +
-          "Storytime tickets are required. " +
-          "If you can't get a spot, Music and Movement B starts at 11:15.",
-      ],
+      ...SJPL_MUSIC_SESSION_EDITS,
       ["meets weekly at the library in the library's Community Room", "meets weekly in the library's Community Room"],
       ["high beginners to advanced level English language learners", "English learners at levels from high beginner to advanced"],
       ["Creación de Resume y Carta de Presentación", "Creación de un currículum y una carta de presentación"],
@@ -2187,6 +2253,11 @@ const EDITS = {
         `$1 ${SJPL_DESK_TICKET_COPY}`,
       ],
       [
+        "Join us for Music and Movement storytime. Music and Movement is designed to accommodate a mix of ages and invites the entire family to participate in early literacy activities through songs, rhymes, finger plays, and movement activities. " +
+          "It is a fun, interactive experience for the whole family that promotes the joy of learning for all ages.",
+        "At Music and Movement storytime, families with children of different ages can build early literacy skills through songs, rhymes, fingerplays, and movement.",
+      ],
+      [
         /^Music and Movement is designed to accommodate a mix of ages and invites the entire family to participate in early literacy activities through songs, rhymes, finger plays, and movement activities\. Music and Movement is a fun and interactive experience for the whole family that promotes the joys of learning for all ages\. This program is geared for children of all ages and their parents\/caregivers!/g,
         "Children of all ages, along with their families or caregivers, can build early literacy skills through songs, rhymes, fingerplays, and movement.",
       ],
@@ -2230,10 +2301,7 @@ const EDITS = {
         "Bring a favorite book, choose one from the library's collection of books for middle and high school students, or do both. " +
           "The library provides books and bedazzling supplies. Each teen may take home one book and bedazzle one book.",
       ],
-      [
-        /This program is first-come, first-served, up to (\d+) teens\. Please arrive as close to the start of the program as possible since bedazzling can be an involved and time consuming process\./g,
-        "The program is open to the first $1 teens who arrive. Please arrive as close to the start as possible, since bedazzling takes time.",
-      ],
+      SJPL_BEDAZZLING_EDIT,
       [
         "This program is for current Middle (6th-8th) and High School (9th-12th) grade students only. This birthday-themed program is in recognition of TeenHQ's 10th Anniversary!",
         "Students must currently be in middle school (6th–8th grade) or high school (9th–12th grade). This birthday-themed program celebrates TeenHQ's 10th anniversary.",
@@ -2851,7 +2919,7 @@ const EDITS = {
       ...SJPL_READING_SESSION_EDITS,
       SJPL_CHILD_TICKET_EDIT,
       SJPL_COMMUNITY_ROOM_SEATING_EDIT,
-      SJPL_STORYTIME_TICKET_EDIT,
+      ...SJPL_STORYTIME_TICKET_EDITS,
       [/This intensive, (\d+-day series)/g, "This intensive $1"],
       ["Priority given to registrants followed by walk-ins.", "Registered participants have priority, followed by walk-ins."],
       [
@@ -5079,13 +5147,28 @@ const EDITS = {
       [/^Whose Live Anyway\? presented by Martin Media$/g, "Whose Live Anyway? Presented by Martin Media"],
     ],
     description: [
+      [
+        /The legendary Fleetwood Mask, a Tribute to Fleetwood Mac, will perform one night only on ([A-Z][a-z]+ \d{1,2}, \d{4}), taking you back to the early days and later years of Fleetwood Mac!/g,
+        "Fleetwood Mask performs for one night only on $1. The tribute spans Fleetwood Mac's early and later years.",
+      ],
+      [
+        "With a vocalist who sang for Steve Perry during his solo career and former members of Great White and The Babys, Journey USA delivers the hits of Journey like no other!",
+        "Journey USA performs Journey's hits. The lineup includes former members of Great White and The Babys, along with a vocalist who sang for Steve Perry during Perry's solo career.",
+      ],
+      [
+        /Featuring music from Studio Ghibli's Kiki's Delivery Service and a performance by (\d{4}) International Klein Competition [Ww]inner Julia Schilz\./g,
+        'The concert features Julia Schilz, winner of the $1 International Klein Competition. The program also includes music from Studio Ghibli\'s "Kiki\'s Delivery Service."',
+      ],
       [/^Second Show Added! (?=The current cast members of the Emmy-nominated TV show Whose Line Is It Anyway\?)/g, "A second show has been added. "],
       [
         "The current cast members of the Emmy-nominated TV show Whose Line Is It Anyway? are proud to present their new improv tour: Whose Live Anyway?",
         'The new improv tour "Whose Live Anyway?" features the current cast of the Emmy-nominated TV show "Whose Line Is It Anyway?"',
       ],
       ["'Trying To Get The Feeling Again'.", "'Trying To Get The Feeling Again.'"],
-      [/^Featuring Assistant Principal Cello of the Seattle Symphony Nathan Chan$/g, "Featuring Nathan Chan, Assistant Principal Cello of the Seattle Symphony."],
+      [
+        /^Featuring (?:Assistant Principal Cello of the Seattle Symphony Nathan Chan|Nathan Chan, Assistant Principal Cello of the Seattle Symphony)\.?$/g,
+        "The concert features Nathan Chan, assistant principal cellist of the Seattle Symphony.",
+      ],
       // Chris Cagle's birthplace uses the city's own spelling. https://www.cityofderidder.org/
       [/in De ?Ridder, Louisiana,? and raised in/g, "in DeRidder, Louisiana, and raised in"],
       ["never experienced a Winter quite like this!", "never experienced a winter quite like this!"],
@@ -5093,6 +5176,14 @@ const EDITS = {
       [/\bGg Orchestra\b/g, "GG Orchestra"],
     ],
     blurb: [
+      [
+        "Watch current cast members of the Emmy-nominated TV show Whose Line Is It Anyway? perform their live improv tour at Heritage Theatre.",
+        'See current cast members of the Emmy-nominated TV show "Whose Line Is It Anyway?" perform live improv at Heritage Theatre.',
+      ],
+      [
+        "Watch current cast members of the Emmy-nominated TV show Whose Line Is It Anyway? perform live improv on their Whose Live Anyway? tour.",
+        'See current cast members of the Emmy-nominated TV show "Whose Line Is It Anyway?" perform live improv on their "Whose Live Anyway?" tour.',
+      ],
       ["cast members from Whose Line Is It Anyway improvise scenes built", "cast members from \"Whose Line Is It Anyway?\" improvise scenes built"],
       [/\bGg Orchestra\b/g, "GG Orchestra"],
       [
@@ -5257,6 +5348,9 @@ const EDITS = {
       SCCLD_BABY_SIGN_AGE_EDIT,
       SCCLD_SENSORY_PLAY_AUDIENCE_EDIT,
       SCCLD_CUPERTINO_ESL_MEETING_EDIT,
+      SCCLD_WEEKLY_SIGNUP_EDIT,
+      SCCLD_TECH_HELP_EDIT,
+      ...SCCLD_WORKSHOP_EDITS,
       ...SCCLD_OPEN_MIC_EDITS,
       ...SCCLD_BOOK_DISCUSSION_EDITS,
       SCCLD_LOS_ALTOS_STORYTIME_TICKET_EDIT,
@@ -5282,6 +5376,22 @@ const EDITS = {
       SCCLD_LIMITED_SPACE_EDIT,
     ],
     description: [
+      SCCLD_WEEKLY_SIGNUP_EDIT,
+      SCCLD_TECH_HELP_EDIT,
+      ...SCCLD_WORKSHOP_EDITS,
+      [
+        "This captivating performance will fill your eyes with wonder and laughter, creating a magical experience for all ages.",
+        "The show is for all ages.",
+      ],
+      [
+        "Whether you're an experienced baker or just looking for a fun activity with friends, this program is a great way to express your creativity, enjoy some holiday cheer, and enjoy a holiday treat.",
+        "Enjoy a holiday treat with friends, whether you're an experienced baker or just here to decorate.",
+      ],
+      [
+        /Teens ages (\d+[-–]\d+) are invited to decorate their own festive book or gift bag using markers, stencils, and other creative designs\./g,
+        "Teens ages $1 can use markers and stencils to decorate a book or gift bag with their own designs.",
+      ],
+      ["No registration or sign-up required.", "No registration is required."],
       [
         /Join us on Thursday mornings for Toddler Storytime: Stories and Songs for (\d+)[-–](\d+)-month-olds\. This story time features lots of movement, singing, and action\. Early literacy focus is on very short picture books, with simple flannel board stories, fingerplays, and lots of repetition\./g,
         "On Thursday mornings, toddlers ages $1–$2 months can sing, move, and listen to stories. Very short picture books, simple flannel board stories, fingerplays, and repetition help build early literacy skills.",
@@ -5514,11 +5624,6 @@ const EDITS = {
           "Patterns from past workshops and a limited number of circular knitting needles and crochet hooks will be available to borrow. Drop-in, no registration required.",
         "Unless you hear otherwise, we'll meet in the Orchard Room near the back of the children's area. " +
           "Patterns from past workshops and a limited number of circular knitting needles and crochet hooks will be available to borrow. Drop in. No registration is required.",
-      ],
-      [
-        // Prose normalization also hyphenates the previously reviewed sentence.
-        /(?:This program is first-come, first-served, while supplies last\. No registration required|Participation is first-come, first-served while supplies last\. No registration is required)\./g,
-        "Participation is first come, first served while supplies last. No registration is required.",
       ],
       [
         "No registration required. Space is limited. First-come, first-served.",
@@ -5848,14 +5953,9 @@ const EDITS = {
         "The group meets from $1 PM to $2 PM in $3. On the first Friday of each month, it meets in $4.",
       ],
       ...SCCLD_BOOK_DISCUSSION_EDITS,
-      [/^Join us for our monthly book club meeting to discuss both fiction and non-fiction contemporary titles\./g, "This monthly book club discusses contemporary fiction and nonfiction."],
       [
         "A Sheriff's Deputy will read books and share safety tips. Please arrive on time and seating is limited.",
         "A sheriff's deputy will read books and share safety tips. Please arrive on time. Seating is limited.",
-      ],
-      [
-        "We can help you with one-on-one instruction. Please be aware that space and time are limited, and help is given on a first-come, first-served basis.",
-        "We offer one-on-one help on a first-come, first-served basis. Space and time are limited.",
       ],
       ["Local Maker and textile artist", "Local maker and textile artist"],
       ["Step-by-step by guidance", "Step-by-step guidance"],
@@ -6263,6 +6363,7 @@ const EDITS = {
       ["Join us for a hilarious show with lots of puppets, magic, and FUN for the whole family!", "The whole family can enjoy a comedy show with puppets and magic."],
     ],
     blurb: [
+      [", with no registration or sign-up required.", ". No registration is required."],
       [
         /Make felted snowmen at a monthly craft session for ages (\d+) and up, held on a second Saturday this season\./g,
         "Make felted snowmen at the monthly craft session for ages $1 and up. This session falls on the second Saturday of the month.",
@@ -7197,6 +7298,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Join kids' games and crafts, catch the special entertainment, and cheer the countdown to noon with an eco-friendly confetti cannon blast.",
+        "Kids can play games, make crafts, and enjoy special entertainment. Count down to noon with a blast from an eco-friendly confetti cannon.",
+      ],
+      [
         "Help document plants and animals across Coyote Valley at this community BioBlitz at Laguna Seca Open Space Preserve.",
         "Join the community BioBlitz at Laguna Seca Open Space Preserve to help document Coyote Valley's plants and animals.",
       ],
@@ -7554,6 +7659,10 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "A New Year's party for kids with games, crafts, special entertainment, and a countdown to noon with an eco-friendly confetti cannon blast.",
+        "This New Year's party for kids features games, crafts, and special entertainment. The countdown to noon ends with a blast from an eco-friendly confetti cannon.",
+      ],
       [
         "AIA year-end giving event with Mayor Matt Mahan as chief guest, benefiting Loaves and Fishes. An RSVP link is provided.",
         "AIA's year-end event benefits Loaves and Fishes. Mayor Matt Mahan is the guest of honor. Use the link to RSVP.",
@@ -9294,6 +9403,12 @@ export function polishReviewedEventCopy(event) {
       ).replace(
         /Join our quest for valor! Kids ages (\d+-\d+) are invited to register for our Winter Session of Tween Dungeons and Dragons\. Our Winter Session is designed for players already familiar with the basics of the game\./,
         "The winter session is for kids ages $1 who already know the basics of the game.",
+      ).replace(
+        /Don't know how to play\? Connect with us for our next Introduction to Dungeons and Dragons for Tweens Session starting in early (\d{4})\./,
+        "New to the game? Ask the library about Introduction to Dungeons and Dragons for Tweens, which starts in early $1.",
+      ).replace(
+        /Our Winter Session meets every other week from (\d{1,2}:\d{2})[-–](\d{1,2}:\d{2}), for four meetings total\. We meet on the following dates: ([A-Z][a-z]+\.? \d{1,2}); ([A-Z][a-z]+\.? \d{1,2}); ([A-Z][a-z]+\.? \d{1,2}); ([A-Z][a-z]+\.? \d{1,2})\./,
+        "The winter group meets every other week from $1 to $2. The four meeting dates are $3, $4, $5, and $6.",
       );
     }
     if (typeof next.blurb === "string") {
