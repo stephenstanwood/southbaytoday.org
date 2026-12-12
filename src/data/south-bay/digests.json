@@ -179,26 +179,22 @@
     "city": "santa-clara",
     "cityName": "Santa Clara",
     "body": "City Council and Authorities Concurrent",
-    "meetingDate": "December 8, 2026",
-    "meetingDateIso": "2026-12-08",
-    "title": "Santa Clara City Council and Authorities Concurrent — December 8, 2026",
-    "summary": "Santa Clara's December 8 agenda listed a 7 PM City Council meeting in the Council Chambers and online. The council was scheduled to consider certifying the November election results and filling a vacancy on the City Hall Community Advisory Committee. The agenda also listed recognition of outgoing officials and oaths for the incoming mayor and two councilmembers.",
+    "meetingDate": "December 11, 2026",
+    "meetingDateIso": "2026-12-11",
+    "title": "Santa Clara City Council and Authorities Concurrent — December 11, 2026",
+    "summary": "The Santa Clara City Council and Stadium Authority Board scheduled a special meeting for 3 p.m. on December 11 to consider lease terms for Levi’s Stadium and nearby properties. The agenda called for public comment before a closed session with their real estate negotiators.",
     "keyTopics": [
-      "The consent calendar called for the council to accept Kimberley Williams's resignation from the District 2 seat on the City Hall Community Advisory Committee and appoint Diego Jimenez in her place.",
-      "A proposed resolution would certify the November 3 results, including the election of Kimberley Williams in District 2, Eric Crutchlow in District 3, and Karen Hardy as mayor. The resolution also listed the passage of Measure C, the public works charter amendment.",
-      "The agenda listed recognition of outgoing councilmembers Raj Chahal and Karen Hardy and outgoing Mayor Lisa Gillmor, followed by ceremonial oaths for the incoming officeholders."
+      "The council and board were to review lease prices and payment terms for Levi’s Stadium, the 49ers training facility and two parking lots. The agenda named Forty Niners Stadium LLC and possible affiliates as negotiating parties."
     ],
     "schedule": null,
-    "sourceUrl": "https://santaclara.granicus.com/player/clip/2632",
-    "generatedAt": "2026-12-09T12:17:45.714Z",
+    "sourceUrl": "https://santaclara.legistar.com/MeetingDetail.aspx?LEGID=5226&GID=693&G=51628CB4-1CB3-4C6E-87AA-7605356B8A63",
+    "generatedAt": "2026-12-12T18:36:55.213Z",
+    "agendaArchiveUrl": "https://www.docketcity.com/ca/santa-clara/meeting/531314",
     "sourceHealth": {
       "provider": "Legistar",
       "status": "error",
       "detail": "HTTP 403"
-    },
-    "carriedForward": true,
-    "carryForwardReason": "source-regressed",
-    "carriedForwardRuns": 4
+    }
   },
   "milpitas": {
     "city": "milpitas",
