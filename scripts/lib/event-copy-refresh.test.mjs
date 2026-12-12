@@ -471,6 +471,8 @@ const libraryProgramsAndBookFair = JSON.parse(readFileSync(new URL("./fixtures/r
 audits.push(libraryProgramsAndBookFair);
 const bookClubAndHolidayEvents = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-12-book-club-and-holiday-events.json", import.meta.url)));
 audits.push(bookClubAndHolidayEvents);
+const storytimeAndSignups = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-12-storytime-and-signups.json", import.meta.url)));
+audits.push(storytimeAndSignups);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -1350,13 +1352,28 @@ test("concert blurbs follow revised age limits and leave different ID policies a
   }
 });
 
+test("library copy keeps updated workshop limits, closing times, and stroller directions", () => {
+  const descriptions = storytimeAndSignups.cases.filter(row => row.field === "description");
+  for (const [title, before, after] of [
+    ["Medicare Mysteries Solved!", "10 people", "12 people"],
+    ["Sunday CrafterNoon", "3:30 PM", "4:15 PM"],
+    ["Family Storytime", /in the Children's [Rr]oom/, "outside the meeting room"],
+  ]) {
+    const row = descriptions.find(r => r.events[0].title === title);
+    const event = { ...row.events[0], source: row.source, description: row.refreshed.replace(before, after) };
+    assert.notEqual(event.description, row.refreshed);
+    const expected = latestReviewedCopy(row).replace(before, after);
+    assert.deepEqual(polishReviewedEventCopy(event), { ...event, description: expected });
+  }
+});
+
 test("December 11 and 12 copy survives a second normalization pass and stays with its publisher", () => {
   const normalize = { title: cleanTitle, description: polishDescription, attendanceNote: polishAttendanceNote, blurb: text => text };
   for (const row of [
     ...gardenAndLibrary.cases, ...concertsAndTickets.cases, ...trailsAndRegistration.cases,
     ...accessibilityAndStorytime.cases, ...workshopsAndMeetings.cases, ...readingListsAndClasses.cases,
     ...clubsAndClasses.cases, ...readingAndTechHelp.cases, ...readingAndWorkshops.cases,
-    ...libraryProgramsAndBookFair.cases, ...bookClubAndHolidayEvents.cases,
+    ...libraryProgramsAndBookFair.cases, ...bookClubAndHolidayEvents.cases, ...storytimeAndSignups.cases,
   ]) {
     const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(other), other);

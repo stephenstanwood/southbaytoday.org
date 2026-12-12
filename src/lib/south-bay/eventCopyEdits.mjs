@@ -4570,6 +4570,10 @@ const EDITS = {
         "This event is part of the library's Winter Holidays and Christmas celebrations.",
       ],
       SJPL_GRADE_RANGE_EDIT,
+      [
+        "Write Santa's address on your envelope, add a stamp, and drop it in the Santa mailbox.",
+        "Address the envelope to Santa, add a stamp, and drop your letter in the Santa mailbox.",
+      ],
     ],
     blurb: [
       [
@@ -5231,6 +5235,17 @@ const EDITS = {
         "Bring your Christmas wishes and tell them to Santa, who stops by the library to hear from visiting children before " +
           "heading back to his workshop.",
         "Tell Santa your Christmas wishes at the library before he heads back to his workshop.",
+      ],
+      [
+        "Learn brining and pickling techniques from Master Food Preserver Twila Guthrie, then assemble your own pickles at a " +
+          "build-your-own pickle bar.",
+        "Master Food Preserver Twila Guthrie explains brining and pickling. Then try the build-your-own pickle bar.",
+      ],
+      [
+        "Write a letter to Santa on special stationery, color your own stamp, and drop it in the Santa mailbox in the Children's " +
+          "Room.",
+        "Write a letter to Santa on special stationery and color your own stamp. Drop your letter in the Santa mailbox in the " +
+          "Children's Room.",
       ],
     ],
   },
@@ -6967,6 +6982,60 @@ const EDITS = {
         "The Friends of Cupertino Library sponsor this program.",
       ],
       ["Pay cash, check, Zelle, card, or Venmo.", "You can pay with cash, a check, a card, Zelle, or Venmo."],
+      [
+        "No registration is required; walk in while supplies last. The program space is for adults and teens (ages 13+) only. " +
+          "Please browse children's events if you are interested in events for younger ages.",
+        "No registration is required. Drop in while supplies last. The program space is reserved for adults and teens ages 13 and " +
+          "up. See the library's event listings for activities for younger children.",
+      ],
+      [
+        "Are you interested in volunteering for Homework Help? Please visit our volunteer page to find out how to be a Homework " +
+          "Help volunteer.",
+        "Visit the library's volunteer page to learn how to get involved with Homework Help.",
+      ],
+      [
+        "Registration opens the 3rd Monday of the month. Children must register for this program in person at the Children's " +
+          "Reference Desk and may register for one reading session each month.",
+        "Registration opens on the 3rd Monday of the month. Children must sign up in person at the Children's Reference Desk. " +
+          "Each child may register for one reading session per month.",
+      ],
+      [
+        "Thank you to Furry Friends P.A.T.S. (Pet Assisted Therapy Services) - www.furryfriends.org - for co-sponsoring this " +
+          "program.",
+        "Furry Friends P.A.T.S. (Pet Assisted Therapy Services) co-sponsors this program. Learn more at www.furryfriends.org.",
+      ],
+      [
+        "This storytime will be noisy with singing, instruments, and pre-recorded music. Let the librarian know before storytime " +
+          "begins if you would like to borrow a pair of ear defenders for your child.",
+        "Singing, instruments, and recorded music will make the room noisy. To borrow ear defenders for your child, ask the " +
+          "librarian before storytime begins.",
+      ],
+      [
+        "This storytime is usually very busy with lots of families moving around. This storytime sometimes includes the use of " +
+          "soft scarves, weighted beanbags, and other textured items. Children are always free to skip these activities if they " +
+          "prefer.",
+        "The room is usually busy, with many families moving around. Some sessions include activities with soft scarves, weighted " +
+          "beanbags, and other textured items. Children can skip any of these activities.",
+      ],
+      [
+        "Join us for stories, songs, a flannel board story, fingerplay, and a craft project with a children's librarian in " +
+          "Mandarin and English. For children and their caretakers.",
+        "A children's librarian leads storytime in Mandarin and English for children and their caregivers. Hear stories, " +
+          "including one told on a flannel board. Sing songs, try fingerplay, and make a craft.",
+      ],
+      [
+        /The room closes at (\d{1,2}:\d{2} [AP]M), so please give yourself enough time to finish your craft\. \(And of course you're welcome to complete it at home\.\)/g,
+        "The room closes at $1. If you need more time, you can finish your craft at home.",
+      ],
+      [
+        "Please park strollers in the rear of the room, furthest from the entrance doors.",
+        "Please park strollers at the back of the room, farthest from the entrance doors.",
+      ],
+      ["Please park strollers in the Children's room.", "Please park strollers in the Children's Room."],
+      [
+        "Join us for fun stories, fingerplays, action rhymes and songs!",
+        "Join us for stories, fingerplays, action rhymes, and songs!",
+      ],
     ],
     blurb: [
       [", with no registration or sign-up required.", ". No registration is required."],
@@ -7315,6 +7384,25 @@ const EDITS = {
       [
         "Dance your way to a noon countdown with the kids at a family dance party open to children of all ages.",
         "Bring children of all ages to the family dance party and count down to noon together.",
+      ],
+      [
+        "Sing songs, hear stories, follow a flannel board tale, and make a craft with a children's librarian in Mandarin and " +
+          "English.",
+        "Join a children's librarian for storytime in Mandarin and English. Sing songs, follow a flannel board story, and make a " +
+          "craft.",
+      ],
+      [
+        "Join a group discussion of Samantha Harvey's Orbital, with copies available by signing up at the adult reference desk.",
+        "Discuss Samantha Harvey's \"Orbital\" with the group. Sign up at the adult reference desk to get a copy.",
+      ],
+      [
+        "Join a book club discussion of A Psalm for the Wild-Built by Becky Chambers, with sign-up and copies available through " +
+          "the library.",
+        "Discuss Becky Chambers's \"A Psalm for the Wild-Built\" with the book club. Sign up and get a copy through the library.",
+      ],
+      [
+        "Sing along to stories, fingerplays, and rhymes with your little ones at Saratoga Library's storytime.",
+        "Share stories, fingerplays, and rhymes with your little ones at Saratoga Library's storytime.",
       ],
     ],
   },
@@ -7866,6 +7954,15 @@ const EDITS = {
           "writing and publishing. Participants can display and sell their books at tables and discuss their craft with fellow writers and " +
           "aspiring authors.",
       ],
+      [/(^|[.!?] )Attendee limit is (\d+) people per session\./g, "$1Each session is limited to $2 people."],
+      [
+        "Dave Rocha Jazz Trio returns for a children's concert! Adventures in Jazz is a musical program that is fun, " +
+          "entertaining, and educational. Performed by talented and experienced jazz musicians, our show opens wide the doors of " +
+          "jazz music to young minds. For many, this will be their very first exposure to jazz music. We have performed for more " +
+          "than 15,000 students throughout the greater San Francisco Bay Area. Please join us for this enchanting concert.",
+        "The Dave Rocha Jazz Trio returns for a children's concert. Many young listeners will hear jazz for the first time at " +
+          "\"Adventures in Jazz.\" The trio has performed for more than 15,000 students across the greater San Francisco Bay Area.",
+      ],
     ],
     blurb: [
       [
@@ -8059,6 +8156,11 @@ const EDITS = {
           "writers at their tables.",
         "Hear from poets and writers of fiction and nonfiction. Browse their books and talk with the authors about writing.",
       ],
+      [
+        "Meet the authors behind The Brave Fuzzy and learn how creative writing and science can blend together in an interactive " +
+          "talk.",
+        "Meet the authors of \"The Brave Fuzzy\" at an interactive talk about how science and creative writing come together.",
+      ],
     ],
   },
   "Campbell Recreation": {
@@ -8163,6 +8265,15 @@ const EDITS = {
         "Enjoy the moment the tree is illuminated with hundreds of twinkling lights, live music from a local choir, and festive holiday cheer.",
         "Watch the tree light up with hundreds of twinkling lights and hear live music from a local choir.",
       ],
+      ["Registration will open with winter activity registration.", "Sign up when winter activity registration opens."],
+      [
+        "Celebrate Valentine's Day with a memorable family night out at our Sweetheart Social! This event is the perfect way to " +
+          "make Valentine's Day feel extra special for you and your loved ones. Enjoy an evening filled with hands-on Valentine " +
+          "crafts, fun games and activities, a sweet treat, and a keepsake photo! Create sweet, lasting memories, and treat your " +
+          "family to a night of love and laughter.",
+        "Celebrate Valentine's Day with your family at the Sweetheart Social. The evening includes Valentine crafts, games and " +
+          "other activities, a sweet treat, and a keepsake photo.",
+      ],
     ],
     blurb: [
       [
@@ -8184,6 +8295,14 @@ const EDITS = {
       [
         /Run, walk, or hop a (\d+(?:\.\d+)?)-mile course through Cupertino streets, starting and finishing at the Civic Center, with a kids' fun run too\./g,
         "Run, walk, or hop through Cupertino on a $1-mile course that starts and ends at the Civic Center. Kids can also join a fun run.",
+      ],
+      [
+        "Learn about environmental issues and solutions at Cupertino's annual festival, with interactive activities for all ages.",
+        "Explore environmental issues and solutions through hands-on activities for all ages at Cupertino's annual festival.",
+      ],
+      [
+        "Spend a Valentine's Day family night out at the Sweetheart Social at Quinlan Community Center.",
+        "Bring the family to Quinlan Community Center for the Sweetheart Social, an evening celebrating Valentine's Day.",
       ],
     ],
   },
