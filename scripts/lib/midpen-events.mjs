@@ -175,6 +175,21 @@ export function midpenVolunteerRegistration(detail, previousEvent) {
   return detail?.registration || (previousEvent?.registration === "full" ? "full" : "required");
 }
 
+/** Guided hikes keep their reservation instructions online after the deadline. */
+export function closeExpiredMidpenRegistration(event, nowMs) {
+  if (event.source !== "Midpen Open Space" || event.registration !== "required"
+      || !event.registrationClosesBy) return event;
+  const deadline = Date.parse(event.registrationClosesBy);
+  if (!Number.isFinite(deadline) || deadline > nowMs) return event;
+  return {
+    ...event,
+    registration: "closed",
+    ...(event.attendanceNote && {
+      attendanceNote: event.attendanceNote.replace(/\bReservations close /, "Reservations closed "),
+    }),
+  };
+}
+
 export function midpenVolunteerUrl(event) {
   try {
     const url = new URL(event?.url || "");

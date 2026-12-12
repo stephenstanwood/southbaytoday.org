@@ -9,6 +9,7 @@ import { isEventPublishable } from "../../src/lib/south-bay/eventOccurrence.mjs"
 
 import {
   MIDPEN_PRESERVE_CITY,
+  closeExpiredMidpenRegistration,
   midpenClockTime,
   midpenDetailConfirmsEvent,
   midpenIsoDate,
@@ -199,6 +200,27 @@ test("guided activity detail preserves a required reservation", () => {
   const html = DETAIL.replace("</body>", "<p>Reservations are required and open two weeks before the activity.</p></body>");
   assert.equal(parseMidpenDetail(html).registration, "required");
   assert.equal(parseMidpenDetail(DETAIL).registration, null);
+});
+
+test("Midpen's guided reservations close at the published Pacific cutoff, including on retained listings", () => {
+  // https://www.openspace.org/events/guided-activities/wonders-cherry-springs-23
+  const detail = parseMidpenDetail(`
+    <div class="event-page__event-date--start">Saturday, December 12, 2026</div>
+    <p>Reservations are required and will be accepted on or after November 28 at
+    12:00 p.m. (Noon) and close December 11 at 2:00 p.m.</p>`);
+  const event = { ...detail, source: "Midpen Open Space" };
+  const cutoff = Date.parse("2026-12-11T14:00:00-08:00");
+  assert.equal(closeExpiredMidpenRegistration(event, cutoff - 1), event);
+  const closed = closeExpiredMidpenRegistration(event, cutoff);
+  assert.equal(closed.registration, "closed");
+  assert.equal(closed.attendanceNote, "Reservations closed December 11 at 2 PM PT.");
+  assert.equal(closed.registrationClosesBy, "2026-12-11T22:00:00.000Z");
+  assert.equal(closeExpiredMidpenRegistration(closed, cutoff + 1), closed);
+  for (const change of [{ registration: "full" }, { registrationClosesBy: null },
+    { registrationClosesBy: "TBA" }, { source: "Another organizer" }]) {
+    const other = { ...event, ...change };
+    assert.equal(closeExpiredMidpenRegistration(other, cutoff), other);
+  }
 });
 
 test("guided registration uses the published closing clock and keeps it on a recheck", () => {

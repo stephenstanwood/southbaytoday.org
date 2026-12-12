@@ -239,6 +239,17 @@ const HERMANOS_DE_LECHE_VENUE_PAGE = "https://improv.com/sanjose/event/hermanos+
 const SARATOGA_BOOK_CLUB_SCHEDULE = /The meetings for 2027 are scheduled for February 11,\s+April 8,\s+June 10,\s+Aug 12,\s+Oct 14 and\s+Dec 9\.\s*/i;
 
 const CORRECTIONS = [
+  // The December 13 session is for planning. Filming starts December 20.
+  // https://sjpl.bibliocommons.com/v2/events/6b1316137716d90049f24f15
+  {
+    date: "2026-12-13",
+    matches: event => /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/6b1316137716d90049f24f15\/?$/.test(event.url || "")
+      && /December 13\s*[-–—]\s*Creating the Christmas Story/i.test(event.description || ""),
+    facts: {
+      blurb: "Kids will plan the scenes, characters and settings for a stop-motion Christmas movie.",
+    },
+    copyReplacements: [[/ Participants will have an opportunity to showcase their work at the end of the session\./g, ""]],
+  },
   // The campus feed's start agrees with Athletics. Only its invitation still
   // gives the old tipoff. https://santaclarabroncos.com/sports/mens-basketball/schedule
   {
@@ -6937,9 +6948,13 @@ const CORRECTIONS = [
   // event page and in its booking data. The feed still calls the session full
   // and the bilingual description says no signup is required.
   // https://sjpl.bibliocommons.com/v2/events/6946ebdd2c65973d00139ebd
-  {
-    date: "2026-12-05",
-    matches: event => /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/6946ebdd2c65973d00139ebd\/?$/.test(event.url || "")
+  // https://sjpl.bibliocommons.com/v2/events/6946ebdd2c65973d00139ebe
+  ...[
+    ["2026-12-05", "6946ebdd2c65973d00139ebd"],
+    ["2026-12-12", "6946ebdd2c65973d00139ebe"],
+  ].map(([date, id]) => ({
+    date,
+    matches: event => /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/([a-f0-9]+)\/?$/.exec(event.url || "")?.[1] === id
       && [REGISTRATION_FULL, REGISTRATION_CLOSED].includes(event.registration)
       && /\bno registration (?:is )?required\b/i.test(event.description || ""),
     facts: {
@@ -6952,7 +6967,7 @@ const CORRECTIONS = [
       [/\s*\bNo es necesario registrarse\./gi, ""],
     ],
     appendAttendanceNote: "Online registration is closed. The library's description says no signup is needed. Confirm availability with Rose Garden Library before going.",
-  },
+  })),
   // The organizer separates Sunday's 11am–2pm bag sale from its 2–4pm
   // bulk sale. The newsletter merged their hours; protect this occurrence
   // before intake normalization and cached blurb refresh, without creating

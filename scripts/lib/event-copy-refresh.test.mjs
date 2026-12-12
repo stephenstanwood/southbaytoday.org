@@ -442,6 +442,7 @@ const storytimeAndSignupFixture = JSON.parse(readFileSync(new URL("./fixtures/re
 audits.push(storytimeAndSignupFixture);
 const eveningRefreshDec11 = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-11-evening-refresh.json", import.meta.url)));
 audits.push(eveningRefreshDec11);
+audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-11-orcaslicer.json", import.meta.url))));
 const cardinalAndLightsFixture = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-04-cardinal-and-fantasy-of-lights.json", import.meta.url)));
 
 test("Palo Alto's conflicting signup notices survive fresh and retained listings exactly once", () => {

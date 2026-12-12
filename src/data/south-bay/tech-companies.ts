@@ -1156,6 +1156,8 @@ export interface RecentlyFunded {
   // takes precedence over a local office, conference dateline or mailing address.
   city: string;
   category: TechCategory | "medtech" | "eda";
+  // Each entry counts toward the year's round count. A launch that reports
+  // only funding to date belongs in the company profile or a later round.
   round: string;
   // Amount raised in the named round. Prefix a published ceiling with "Up to"
   // to show it on the card and exclude it from the annual total raised.
@@ -1798,7 +1800,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   // names no city, so the HQ comes from the company's own privacy policy,
   // which gives a San José, CA 95110 address — the same San José the April
   // Micron card already carries. It sits on its own id beside the April card,
-  // the Ayar Labs / Lyte two-card precedent.
+  // following the Ayar Labs two-card precedent.
   //   * Crunchbase's Sep 19-25 top ten, flagged in the three notes above, is
   //     all out of coverage: Island (Dallas), Cyera, Precision Neuroscience,
   //     Rightway (New York), Snorkel AI (Crunchbase says San Francisco;
@@ -2471,15 +2473,12 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#0F766E",
     url: "https://ftvcapital.com/2026/tabapay-closes-155-million-strategic-growth-financing-led-by-ftv-capital-and-announces-planned-acquisition-of-transact-bank/",
   },
-  // Lyte's own Sep 2 release supersedes older Mountain View labels: its current
-  // boilerplate says the company is headquartered in Sunnyvale. The January
-  // $107M financing below remains a separate round; together the two entries
-  // match the company's stated $272M total raised since 2021.
-  // Source: https://lyte.ai/news/series-c
+  // Lyte's Jan 5 launch reported $107M in aggregate funding. Its Sep 2
+  // release confirms Sunnyvale HQ, a prior Series B and $272M raised since
+  // 2021. Only the $165M Series C is a separately announced 2026 round.
+  // https://lyte.ai/newslyteemergesfromstealth
+  // https://lyte.ai/news/series-c
   {
-    // Suffixed id: the January seed below already holds the bare "lyte", and two
-    // entries sharing one id is the collision the etched / etched-aug-2026 and
-    // chipagents / chipagents-series-a2 pairs exist to avoid.
     id: "lyte-series-c",
     name: "Lyte",
     city: "Sunnyvale",
@@ -3398,18 +3397,6 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     tagline: "Physics-based AI foundation model for semiconductor design and simulation — 1,000x faster than traditional FEA solvers, without meshing or hallucinations. Stanford PhD-founded, Eclipse + Xora-backed. Already deployed at three leading chip manufacturers.",
     color: "#6d28d9",
     url: "https://getvinci.ai",
-  },
-  {
-    id: "lyte",
-    name: "Lyte",
-    city: "Sunnyvale",
-    category: "hardware",
-    round: "Seed",
-    amount: "$107M",
-    date: "2026-01-05",
-    tagline: "The visual brain for robots. Ex-Apple Face ID engineers building 4D perception systems for humanoid robots. Emerged from stealth January 2026 — CES 2026 Best of Innovation winner.",
-    color: "#8B5CF6",
-    url: "https://lyte.ai",
   },
   {
     id: "sunday-robotics",

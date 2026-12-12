@@ -2167,6 +2167,45 @@ test("December 5 library listings keep the confirmed booking state and qualify w
   assert.equal(reviewedNewCutoff.registrationClosesBy, newCutoff.registrationClosesBy);
 });
 
+test("Rose Garden's December 12 English lesson flags the closed signup and conflicting walk-in copy", async () => {
+  const lesson = {
+    date: "2026-12-12", url: "https://sjpl.bibliocommons.com/events/6946ebdd2c65973d00139ebe",
+    venue: "Rose Garden Library", registration: "full",
+    description: "Free. No registration required. Gratis. No es necesario registrarse.",
+    blurb: "Practice English, free with no registration required.",
+  };
+  const events = [lesson, { ...lesson, registration: "closed", url: lesson.url.replace("/events/", "/v2/events/") }];
+  const otherDate = { ...lesson, date: "2026-12-05" };
+  const reopened = { ...lesson, registration: "required" };
+  await resolveEventBlurbs(events, { enabled: false });
+  for (const reviewed of events) {
+    assert.equal(reviewed.registration, "closed");
+    assert.equal(requiresAttendanceConfirmation(reviewed), true);
+    assert.equal(reviewed.description, "Free. Gratis.");
+    assert.doesNotMatch(reviewed.blurb, /registration/i);
+    assert.match(reviewed.attendanceNote, /Online registration is closed.*Confirm availability with Rose Garden Library/);
+    assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+  }
+  assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
+  assert.equal(applyVerifiedEventFacts(reopened), reopened);
+});
+
+test("Joyce Ellington's December 13 animation class previews story planning only", () => {
+  const event = {
+    date: "2026-12-13", url: "https://sjpl.bibliocommons.com/events/6b1316137716d90049f24f15",
+    description: "Learn stop motion. Participants will have an opportunity to showcase their work at the end of the session. December 13 – Creating the Christmas Story. December 20 – Filming the Movie.",
+    blurb: "Make simple stop-motion animations, then show your work.",
+  };
+  const reviewed = applyVerifiedEventFacts(event);
+  assert.match(reviewed.blurb, /plan the scenes/);
+  assert.doesNotMatch(reviewed.description, /showcase/);
+  assert.match(reviewed.description, /December 20 – Filming the Movie/);
+  assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+  for (const other of [{ ...event, date: "2026-12-20" }, { ...event, description: "December 13 – Filming the Movie." }]) {
+    assert.equal(applyVerifiedEventFacts(other), other);
+  }
+});
+
 test("Cambrian's December 3 storytime qualifies the conflicting ticket pickup times", () => {
   const opens = "A limited number of tickets will be distributed at the Information Desk when the Library opens.";
   const early = "A limited number of tickets will be distributed at the Information Desk 30 minutes prior to the start of Storytime.";

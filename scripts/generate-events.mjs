@@ -109,6 +109,7 @@ import { loadEnvLocal } from "./lib/env.mjs";
 import { fetchJson, fetchText, fetchWithRetry, UA } from "./lib/http.mjs";
 import { officialSnapshotEvents, readOfficialEventSnapshot } from "./lib/official-event-snapshot.mjs";
 import {
+  closeExpiredMidpenRegistration,
   midpenPreserveCity,
   midpenTrailhead,
   recheckMidpenEvent,
@@ -3094,6 +3095,9 @@ function polishDescription(text) {
   // Palo Alto library's youth group is NeuroSphere in its own event copy;
   // preserve that proper name after the generic camel-case splitter.
   t = t.replace(/\bNeuro Sphere\b/g, "NeuroSphere");
+  // The name of the 3D printing software survives the camel-case split.
+  // https://github.com/OrcaSlicer/OrcaSlicer
+  t = t.replace(/\bOrca Slicer\b/g, "OrcaSlicer");
   // Preserve verified names from the community/library feeds after splitting.
   // Primary spellings: fabmo.org, defrankcenter.org, calmatters.org/about,
   // chompshop.com/collections/chompsaws/products/chompsaw, and Palo Alto's
@@ -3810,10 +3814,14 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
   if (venueLower === "calabazas library" && /^calabazas adult activities:\s*games$/.test(titleLower.trim())) return "community";
   // Library tutoring belongs with educational programs across branches.
   if (/\blibrary\b/.test(venueLower) && /^homework help\b/.test(titleLower.trim())) return "education";
-  // Library science and technology workshops teach through hands-on projects.
-  // Hillview lists its stop-motion animation workshop under STEAM.
-  if (/\blibrary\b/.test(venueLower)
-    && /^(?:engineering explorers|stea?m club|everyone can code|computer science education week|fun with micro\s*:\s*bit and microblocks|make a holiday stop[- ]motion animation)(?:\s*:|$)/.test(titleLower.trim())) return "education";
+  // SJPL and Palo Alto list these workshops under Coding or STEAM. Keep
+  // their subject independent of age tags and the week's art materials.
+  if (/\blibrary\b/.test(venueLower)) {
+    const program = titleLower.trim();
+    if (/^(?:engineering explorers|stea?m club|everyone can code|computer science education week|fun with micro\s*:\s*bit and microblocks|make a holiday stop[- ]motion animation)(?:\s*:|$)/.test(program)) return "education";
+    if (/^(?:saturday stem|steam lab saturday)\s*:|^tlab presents:\s*stem sense workshop\b/.test(program)) return "education";
+    if (/^(?:everyone can create:\s*beginning stop[- ]motion animation|alum rock 3d printing club|drop[- ]in for tinkercad 3d printing)$/.test(program)) return "education";
+  }
   // SJPL lists Teens Reach meetings as volunteer opportunities. Descriptions
   // mention children's programs and training that the volunteers help provide.
   // https://www.sjpl.org/teens/teensreach/
@@ -12669,15 +12677,18 @@ async function main() {
 
   const ongoingCount = collapsedEvents.filter((e) => e.ongoing).length;
 
+  // Apply the same cutoff to fresh, recovered and retained hikes after
+  // the source checks have resolved any sold-out notices.
+  const generatedAt = new Date();
   const output = {
-    generatedAt: new Date().toISOString(),
+    generatedAt: generatedAt.toISOString(),
     eventCount: collapsedEvents.length,
     sources: sourceNames,
     sourceHealth,
     // Unconditional: the watchdog treats a missing array as a page-worthy
     // defect, so this key must never depend on how the run was invoked.
     inputSnapshots: inputHealth.snapshots,
-    events: collapsedEvents,
+    events: collapsedEvents.map(event => closeExpiredMidpenRegistration(event, generatedAt.getTime())),
   };
 
   const regression = eventRegressionProblem({

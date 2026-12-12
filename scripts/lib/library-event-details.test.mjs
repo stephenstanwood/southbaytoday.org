@@ -21,6 +21,29 @@ test("SJPL's Everyone Can Code workshops stay in Education for both age groups",
     "Kids in grades 4–8 will learn JavaScript.", "", "King Library", ["Pre-Teens, ages 10-12"]), "education");
 });
 
+test("library coding and science workshops stay in Education before and after copy edits", async () => {
+  const { inferCategory, polishDescription } = await import("../generate-events.mjs");
+  for (const [venue, title] of [
+    ["Alum Rock", "Alum Rock 3D Printing Club"],
+    ["Mt. Pleasant", "Drop In for TinkerCad 3D Printing"],
+    ["Joyce Ellington", "Everyone Can Create: Beginning Stop Motion Animation"],
+    ["Cambrian", "Everyone Can Create: Beginning Stop-Motion Animation"],
+    ["Willow Glen", "Saturday STEM: Confetti Cannons!"],
+    ["Mitchell Park", "TLAB presents: STEM Sense Workshop [Ages 8-11]"],
+    ["Mitchell Park", "STEAM Lab Saturday: Diffusion Art!"],
+    ["Mitchell Park", "STEAM Lab Saturday: Robot Hand!"],
+    ["Mitchell Park", "STEAM Lab Saturday: Build-a-Bridge!"],
+    ["Mitchell Park", "STEAM Lab Saturday: Let's Make Snow!"],
+  ]) {
+    assert.equal(inferCategory(title, "Kids explore a hands-on project.", "", venue + " Library", ["Kids (6-11)"]), "education", title);
+  }
+  assert.equal(inferCategory("Family Bingo", "", "", "Mitchell Park Library"), "family");
+  assert.equal(inferCategory("Art Club", "Learn to paint.", "", "Alum Rock Library"), "arts");
+  const description = "Staff will demonstrate Tinkercad and OrcaSlicer.";
+  assert.equal(polishDescription(description), description);
+  assert.equal(polishDescription(description.replace("OrcaSlicer", "Orca Slicer")), description);
+});
+
 test("West Valley’s MicroBlocks coding workshop is educational for the listed ages", async () => {
   const { inferCategory } = await import("../generate-events.mjs");
   assert.equal(inferCategory(
