@@ -3833,6 +3833,9 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
   // their subject independent of age tags and the week's art materials.
   if (/\blibrary\b/.test(venueLower)) {
     const program = titleLower.trim();
+    // SJPL tags these as STEAM, Artificial Intelligence and Academic Support.
+    // Leave family storytimes and Reading Buddies in their existing categories.
+    if (/^(?:the science of viruses for kids|one-on-one reading coach for kids|explore ai together! \(grades \d+[-–]\d+\))$/.test(program)) return "education";
     if (/^(?:engineering explorers|stea?m club|everyone can code|computer science education week|fun with micro\s*:\s*bit and microblocks|make a holiday stop[- ]motion animation)(?:\s*:|$)/.test(program)) return "education";
     if (/^(?:saturday stem|steam lab saturday)\s*:|^tlab presents:\s*stem sense workshop\b/.test(program)) return "education";
     if (/^(?:everyone can create:\s*beginning stop[- ]motion animation|alum rock 3d printing club|drop[- ]in for tinkercad 3d printing)$/.test(program)) return "education";

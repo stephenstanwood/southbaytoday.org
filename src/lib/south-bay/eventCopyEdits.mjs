@@ -4731,9 +4731,10 @@ const EDITS = {
         "San José Public Library Storytimes are developed to align with the Early Education Quality Standards.",
         "San José Public Library storytimes are designed to align with the Early Education Quality Standards.",
       ],
+      // The separate pre-registration requirement applies even after signup closes.
       [
-        /Children ages (\d+)[-–](\d+) are invited to register for this educational STEM program where they will explore viruses through interactive presentations, hands-on virus modeling, and a Patient Zero game demonstrating the spread of viruses\./g,
-        "Children ages $1–$2 can register for this STEM program. They'll explore viruses through interactive presentations and hands-on modeling. " +
+        /Children ages (\d+)[-–](\d+) are invited to register for this educational STEM program where they will explore viruses through interactive presentations, hands-on virus modeling, and a Patient Zero game demonstrating the spread of viruses\.(?= Free\. Pre-registration is required\.)/g,
+        "In this STEM program, children ages $1–$2 explore viruses through interactive presentations and hands-on modeling. " +
           "A game called Patient Zero shows how viruses spread.",
       ],
       [
@@ -11112,6 +11113,20 @@ export function polishReviewedEventCopy(event) {
       .replace(
         /(To join Teens Reach, you must be (\d+)[-–](\d+) years (?:of age,|old and).*?)The meeting is for ages \2[-–]\3 and takes place in (Group Study Room \d+)\./,
         "$1The meeting takes place in $4.",
+      );
+  }
+  // The source introduction can still invite signups after the booking window ends.
+  // Keep the separate registration requirement and the instructions for attendees.
+  if (next.source === "San Jose Public Library" && next.venue === "West Valley Library"
+      && ["full", "closed"].includes(next.registration) && typeof next.description === "string") {
+    next.description = next.description
+      .replace(
+        "Adults and seniors who would like a better understanding of artificial intelligence are invited to register for this free, interactive workshop at the West Valley Branch Library.",
+        "This free, interactive workshop at the West Valley Branch Library introduces adults and seniors to artificial intelligence.",
+      )
+      .replace(
+        /Children ages (\d+[-–]\d+) can register for this STEM program\. They'll explore viruses through/,
+        "In this STEM program, children ages $1 explore viruses through",
       );
   }
   // The library keeps this boilerplate in its description after registration fills or closes.

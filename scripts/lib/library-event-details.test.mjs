@@ -31,6 +31,21 @@ test("academic classes stay in Education even when the audience is children", as
   assert.equal(inferCategory("Math Club", "A play for children.", "", "Local Playhouse", kids), "family");
 });
 
+test("library workshops and reading instruction keep their subject when aimed at children", async () => {
+  const { inferCategory } = await import("../generate-events.mjs");
+  const kids = ["Pre-Teens, ages 10-12"];
+  for (const [title, venue] of [
+    ["The Science of Viruses for Kids", "West Valley Library"],
+    ["One-On-One Reading Coach for Kids", "Cambrian Library"],
+    ["Explore AI Together! (Grades 4-7)", "King Library"],
+    ["Explore AI Together! (Grades 4–7)", "King Library"],
+  ]) {
+    assert.equal(inferCategory(title, "Children attend with a caregiver.", "", venue, kids), "education", title);
+  }
+  assert.equal(inferCategory("Reading Buddies", "Children can read to a dog.", "", "Cupertino Library", kids), "family");
+  assert.equal(inferCategory("Explore AI Together! Family Game Night", "Games for kids.", "", "King Library", kids), "family");
+});
+
 test("Calabazas STEAM Club is educational even when one session names an art project", async () => {
   const { inferCategory } = await import("../generate-events.mjs");
   const description = "Hands-on robotics, engineering, and science. December 2 - The Art of Pixels; December 9 - Robot Petting Zoo.";

@@ -1528,6 +1528,42 @@ test("calendar edits follow revised dates, times, grades and ages without changi
   assert.equal(revised.registration, "required");
 });
 
+test("West Valley workshop copy keeps eligibility and advance signup rules after registration ends", () => {
+  for (const [title, audience, requirement] of [
+    ["The Science of Viruses for Kids", /children ages 9–13/i, "Pre-registration is required."],
+    ["AI Made Simple for Adults and Seniors", /adults and seniors/i, "Registration is required."],
+  ]) {
+    const row = reviewedCases.find(c => c.field === "description" && c.events[0].title === title
+      && c.events[0].venue === "West Valley Library");
+    const description = row.refreshed.replace("8-12", "9-13") + " Bring a library card.";
+    const event = { ...row.events[0], source: row.source, description: polishDescription(description) };
+    const open = polishReviewedEventCopy({ ...event, registration: "required" });
+    assert.ok(open.description.includes(requirement));
+    assert.equal(open.registration, "required");
+    for (const registration of ["closed", "full"]) {
+      const input = { ...event, registration };
+      const reviewed = polishReviewedEventCopy(input);
+      assert.doesNotMatch(reviewed.description, /can register|invited to register/i);
+      assert.match(reviewed.description, audience);
+      assert.ok(reviewed.description.includes(requirement));
+      assert.match(reviewed.description, /Bring a library card\.$/);
+      assert.deepEqual({ ...reviewed, description: input.description }, input);
+      assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
+    }
+  }
+});
+
+test("West Valley can retain a previously edited science listing after signup closes", () => {
+  const event = {
+    source: "San Jose Public Library", venue: "West Valley Library", registration: "closed",
+    description: "Children ages 8–12 can register for this STEM program. They'll explore viruses through interactive presentations and hands-on modeling. Free. Pre-registration is required.",
+  };
+  assert.equal(polishReviewedEventCopy(event).description,
+    "In this STEM program, children ages 8–12 explore viruses through interactive presentations and hands-on modeling. Free. Pre-registration is required.");
+  const revised = { ...event, registration: "required", description: "Children ages 8–12 can register for this STEM program by phone." };
+  assert.deepEqual(polishReviewedEventCopy(revised), revised);
+});
+
 test("Bascom drops repeated membership ages only when the meeting has the same age range", () => {
   const row = libraryRangesAndTourDates.cases.find(c => c.events[0].title === "Bascom Teens Reach Meeting");
   const room = "The meeting takes place in Group Study Room 2.";
