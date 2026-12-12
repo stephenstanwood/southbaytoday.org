@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-12T09:16:42.637Z",
+  "updatedAt": "2026-12-12T20:33:58.379Z",
   "retainDays": 90,
-  "count": 8960,
+  "count": 9007,
   "entries": [
     {
       "slug": "2026-09-13-a-gentleman-s-guide-to-love-and-murder",
@@ -185532,6 +185532,28 @@
       }
     },
     {
+      "slug": "2026-12-12-1-on-1-tech-assistance",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "sjpl-68df10f9023ff328007ce8e1",
+        "title": "1-on-1 Tech Assistance",
+        "date": "2026-12-12",
+        "time": "10:00 AM",
+        "endTime": "11:00 AM",
+        "venue": "Willow Glen Library",
+        "address": "1157 Minnesota Ave San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/68df10f9023ff328007ce8e1",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/360c8dba1f811b4e3efbc6bc8dd56fc7/Volunteer%20Tech%20Mentors%20-%20Joy%20and%20Christie%202.jpg",
+        "blurb": "Get one-on-one help brushing up on your computer skills at Willow Glen Library.",
+        "description": "Tech tutors can help you create a Word document, Excel spreadsheet, or PowerPoint presentation. They can also help you submit an online job application or a government document, or learn to use a new online tool. Wednesday sessions meet at 4:00 PM in the Internet Cafe. Thursday sessions meet at 11 AM in the Group Study Room, with help in English or Mandarin Chinese. Saturday sessions meet at 10 AM in the Group Study Room. Advance registration is encouraged. Drop-ins are also considered.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "education",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
       "slug": "2026-12-12-1-on-1-tech-assistance-in-person",
       "retiredAt": "2026-12-11T19:59:52.489Z",
       "event": {
@@ -185598,26 +185620,48 @@
       }
     },
     {
-      "slug": "2026-12-12-academy-of-classical-ballet-ca-a-winter-wonderland",
-      "retiredAt": "2026-12-09T18:39:33.753Z",
+      "slug": "2026-12-12-academy-of-classical-ballet-ca-presents-a-winter-wonderland",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
       "event": {
-        "id": "heritage-948f8758c81efca0",
-        "title": "Academy of Classical Ballet - CA: A Winter Wonderland",
+        "id": "campbell-9f67ba8f10970536",
+        "title": "Academy of Classical Ballet - CA presents a Winter Wonderland",
         "date": "2026-12-12",
         "time": "7:00 PM",
         "endTime": "9:00 PM",
         "venue": "Heritage Theatre",
-        "address": "1 W Campbell Ave, Campbell, CA 95008",
+        "address": "1 W. Campbell Ave., Campbell, CA 95008",
         "city": "campbell",
-        "url": "https://www.heritagetheatre.org/events/academy-of-classical-ballet-ca-a-winter-wonderland-2026-12-12-19-00",
-        "image": "https://static.wixstatic.com/media/c82d5f_2d48d14dd6d24d9f8b92730b59c83ff8~mv2.jpg/v1/fill/w_1275,h_1650,al_c,q_90/c82d5f_2d48d14dd6d24d9f8b92730b59c83ff8~mv2.jpg",
-        "blurb": "Watch the Academy of Classical Ballet perform A Winter Wonderland at the Heritage Theatre.",
+        "url": "https://www.campbellca.gov/Calendar.aspx?EID=4022",
+        "photoRef": "places/ChIJKX2XuyY1joAR7pkIzoFk-AM/photos/AV-0GLcVkoXQZ_bNGDRNS1bMbI7Ie9vQ91OxeA7Ag1PqT-fvxU9w_LRc0rJUyyKT1c-Gsj-YwSbi55q4ObZc_AU5Ag7bNfMBvBOoGCWGgii6Nd_kjrW9A116UJkcVgrhQsARF2SljtroEgX3Wa40884NsoZAZahFSLYXQccRFXjk99Sr0zdRytsQEHjA1i3P_uUy7KgQw9OFEvlv6d3yqDP20McAoSA2Wo-m81B43qd-LYwSLA5Ock7cVRlv6lhi_YGHeerNA5uqdpFQ8lsKe2LbUaEKZIXNMqaeH-CHlwRORcNf307BwpUhEFkDY4bo7M7_bh7kW40K3z6PSi5vTHvt095DHddvhnpeY6AcpIi7GkMaOgBC2r0fUtKX6-wDveQgGhuCSmSrZXSVKLujq3JBmlOFut4F_NA",
+        "blurb": "Watch the Academy of Classical Ballet - CA stage its Winter Wonderland performance at Heritage Theatre in Campbell.",
         "description": "You have never experienced a winter quite like this!",
         "cost": "paid",
         "costNote": "$45 listed by the academy",
         "kidFriendly": true,
         "category": "arts",
-        "source": "Heritage Theatre"
+        "source": "City of Campbell"
+      }
+    },
+    {
+      "slug": "2026-12-12-beginning-english-class",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "sjpl-6aa99f8a4ea230006f342e05",
+        "title": "Beginning English Class",
+        "date": "2026-12-12",
+        "time": "10:00 AM",
+        "endTime": "11:30 AM",
+        "venue": "Tully Library",
+        "address": "880 Tully Rd San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6aa99f8a4ea230006f342e05",
+        "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/event-images/beginning-english-class-tully-library-san-jose-1785160213521-280.webp",
+        "blurb": "Practice speaking and listening in this beginner English class. No registration is required.",
+        "description": "This beginner English class is for students who want to improve their basic speaking and listening skills. No registration required.",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "education",
+        "source": "San Jose Public Library"
       }
     },
     {
@@ -185665,6 +185709,94 @@
       }
     },
     {
+      "slug": "2026-12-12-college-readiness",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "sjpl-6b04a094682b471c94d11909",
+        "title": "College Readiness",
+        "date": "2026-12-12",
+        "time": "12:00 PM",
+        "endTime": "2:00 PM",
+        "venue": "Seven Trees Library",
+        "address": "3590 Cas Dr. San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6b04a094682b471c94d11909",
+        "image": "https://images.unsplash.com/photo-1772452591742-711023a30e09?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw3fHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
+        "blurb": "A volunteer at Seven Trees Library offers free one-on-one tutoring and personal advice on preparing for college.",
+        "description": "Get help preparing for college. Our knowledgeable volunteer will provide free, one-on-one tutoring at the library. These in-person sessions can help you build your knowledge, clarify your goals, and improve your letter-writing and test-taking skills as you prepare your college application. Topics may also include ACT and SAT test prep. Ask about choosing high school or college classes, joining clubs, making study plans, or setting career goals. You can also get advice on networking with teachers or professors, preparing for summer opportunities, writing resumes, or applying for jobs. Get he…",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "education",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-12-community-yoga-and-heartfulness-meditation",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "sjpl-69f53d6c24bd39b0b5e92c39",
+        "title": "Community Yoga and Heartfulness Meditation",
+        "date": "2026-12-12",
+        "time": "10:30 AM",
+        "endTime": "12:00 PM",
+        "venue": "Cambrian Library",
+        "address": "1780 Hillsdale Ave San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/69f53d6c24bd39b0b5e92c39",
+        "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/event-images/community-yoga-and-heartfulness-meditation-cambrian-library-san-jose-1776942991366.png",
+        "blurb": "Practice yoga and Heartfulness meditation with certified instructors at Cambrian Library's weekly Saturday session.",
+        "description": "The library's partner, the Heartfulness Institute, presents yoga and meditation each Saturday. Certified instructors teach yoga, and a Heartfulness-certified instructor leads meditation. Yoga may be either chair or regular yoga. The program lasts 75 minutes and is designed for adults and seniors. It includes 5 minutes for introductions, 35 minutes of yoga and pranayama (such as hatha or arkaya yoga), 5 minutes to change positions, and 25 minutes of hands-on Heartfulness relaxation and meditation. New participants must complete the Exercise Waiver before their first day in the program. Waive…",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "community",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-12-crochet-club",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "sjpl-6b0f1372f73c4c0284f3f0ad",
+        "title": "Crochet Club",
+        "date": "2026-12-12",
+        "time": "12:00 PM",
+        "endTime": "1:00 PM",
+        "venue": "Evergreen Library",
+        "address": "2635 Aborn Rd San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6b0f1372f73c4c0284f3f0ad",
+        "image": "https://images.unsplash.com/photo-1630191631464-24a005b8cfda?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw0fHxrbml0dGluZyUyMHlhcm4lMjB3b29sJTIwbmVlZGxlc3xlbnwxfDJ8fHwxNzk2MzE4MjQ0fDA&ixlib=rb-4.1.0&q=80&w=400",
+        "blurb": "Stitch alongside other crocheters, working on your own project, starting something new, or learning the basics with a volunteer's help.",
+        "description": "Whether you're picking up a hook for the first time or you're a seasoned pro, come stitch with us. Work on your own project, start something new, or learn the basics with help from our knowledgeable volunteer. It's a relaxed, creative space to build skills and connect with fellow crochet lovers of all ages. Hooks, yarn, and other basic supplies are available while they last. Ages 8 and up. All skill levels welcome.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "education",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-12-crochet-together",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "sjpl-6a405cd36db61d2800988011",
+        "title": "Crochet Together",
+        "date": "2026-12-12",
+        "time": "10:00 AM",
+        "endTime": "12:00 PM",
+        "venue": "Mt. Pleasant Library",
+        "address": "3411 Rocky Mountain Dr San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6a405cd36db61d2800988011",
+        "image": "https://images.unsplash.com/photo-1630191631464-24a005b8cfda?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw0fHxrbml0dGluZyUyMHlhcm4lMjB3b29sJTIwbmVlZGxlc3xlbnwxfDJ8fHwxNzk2MzE4MjQ0fDA&ixlib=rb-4.1.0&q=80&w=400",
+        "blurb": "Learn to crochet with volunteer instructors, bringing your own materials if you have them.",
+        "description": "Learn to crochet with volunteers at the Mt. Pleasant Neighborhood Library. Participants are welcome to bring their own materials. The program is recommended for children ages 10 and up. Children age 10 or younger must be accompanied by their parents.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "family",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
       "slug": "2026-12-12-discover-the-holidays-at-the-purple-museum",
       "retiredAt": "2026-11-26T18:14:21.926Z",
       "event": {
@@ -185683,6 +185815,50 @@
       }
     },
     {
+      "slug": "2026-12-12-drop-in-for-tinkercad-3d-printing",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "sjpl-6b05c9da441702002cebb7e4",
+        "title": "Drop In for Tinkercad 3D Printing",
+        "date": "2026-12-12",
+        "time": "10:00 AM",
+        "endTime": "11:30 AM",
+        "venue": "Mt. Pleasant Library",
+        "address": "3411 Rocky Mountain Dr San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6b05c9da441702002cebb7e4",
+        "image": "https://images.unsplash.com/photo-1772452591742-711023a30e09?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw3fHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
+        "blurb": "Design a project in Tinkercad and pick up your 3D print later.",
+        "description": "Learn the basics of 3D design in Tinkercad. The library will print your project for you to pick up later. Recommended for ages 8+. Parents must supervise children under 8. The library has laptops for only 8 participants. You can bring your own laptop.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "education",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-12-english-language-learner-ell-conversation-club-hillview",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "sjpl-6ad13411fee2d21deb238d89",
+        "title": "English Language Learner (ELL) Conversation Club - Hillview",
+        "date": "2026-12-12",
+        "time": "11:00 AM",
+        "endTime": "12:00 PM",
+        "venue": "Online",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6ad13411fee2d21deb238d89",
+        "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/event-images/english-language-learner-ell-conversation-club-hillview-online-san-jose-1796782046047-280.webp",
+        "blurb": "A trained facilitator leads this weekly online conversation club for adults who want to practice speaking English.",
+        "description": "Adults can practice speaking English and build confidence in a welcoming, respectful setting. Patricia, a trained and experienced volunteer, leads meetings online each week. Use the Register button and provide your email address to receive the Zoom link before the program begins.",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "education",
+        "source": "San Jose Public Library",
+        "virtual": true
+      }
+    },
+    {
       "slug": "2026-12-12-english-language-learner-ell-for-low-intermediate-ingles-de-nivel-intermedio-baj",
       "retiredAt": "2026-12-12T04:43:23.105Z",
       "event": {
@@ -185698,6 +185874,28 @@
         "image": "https://images.unsplash.com/photo-1671202201112-a98948cc879d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
         "blurb": "Practice low-intermediate English in a free lesson at Rose Garden Library.",
         "description": "Take free, low-intermediate English lessons from an experienced English language teacher at the Rose Garden Branch Library. Un docente con experiencia en la enseñanza de inglés imparte clases gratuitas de nivel intermedio bajo en la Biblioteca Rose Garden.",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "education",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-12-esl-conversation-club-beginning-tieng-viet",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "sjpl-6a751bec3f18b57d5233febb",
+        "title": "ESL Conversation Club: Beginning (Tiếng Việt)",
+        "date": "2026-12-12",
+        "time": "10:30 AM",
+        "endTime": "12:00 PM",
+        "venue": "Seven Trees Library",
+        "address": "3590 Cas Dr. San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6a751bec3f18b57d5233febb",
+        "image": "https://images.unsplash.com/photo-1772452591742-711023a30e09?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw3fHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
+        "blurb": "Practice basic English conversation at Seven Trees Library with staff who speak Vietnamese.",
+        "description": "Xây dựng kỹ năng giao tiếp với những người học trình độ mới bắt đầu khác trong một môi trường chào đón và tôn trọng. Khóa học này sẽ sử dụng Confidence and Connections và Mango Languages. Sử dụng tài nguyên điện tử này miễn phí với thẻ thư viện. Mỗi buổi học được hướng dẫn bởi nhân viên thư viện có thể nói được tiếng Việt. Miễn phí. Phải đăng ký và làm bài kiểm tra xếp lớp. Build conversation skills with other beginner-level adult learners in a welcoming and respectful environment. This course will use Confidence and Connections and Mango Languages. Use this e-resource for free with a libra…",
         "cost": "free",
         "kidFriendly": false,
         "category": "education",
@@ -185727,6 +185925,50 @@
       }
     },
     {
+      "slug": "2026-12-12-family-storytime",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "sccl-677d78bede0d01f3611a7be2",
+        "title": "Family Storytime",
+        "date": "2026-12-12",
+        "time": "11:00 AM",
+        "endTime": "11:30 AM",
+        "venue": "Saratoga Library",
+        "address": "13650 Saratoga Avenue, Saratoga, CA 95070",
+        "city": "saratoga",
+        "url": "https://sccl.bibliocommons.com/events/677d78bede0d01f3611a7be2",
+        "photoRef": "places/ChIJ9cJggsdKjoARoiQXrLqm_dM/photos/AV-0GLddFK5ZmQyk0zhWxQrSXLPpS8xcm9IJN7Mgx-KPZvJv-Z7ZbSO_z3UsgbkoIsqv1_DzGnRKy61g9HsGszdtrIYwXdbeCvJj5MO-N6bEhiZuBUsNRxGXh1-1a7dj-WMiM6ifL4g7t8tMRWGfE_cLX5AOIpg8JGMSJgDf6U-jWZc9QR4ccSKPpAyAYSLD6COElMzPL5fHq-EFQQJMkh60b8Ig1DJB1oqB2VidOIQ9V8_lcfR_kqYlAJhmie-mCk1_Tz3mQKJECyptI6DFeqe6jR4PH7r6k0k1u8AW6W9ogKa9ZZNJ_o6N5-tdY9AMTi3BuNmZtsugLpzozK93tAUzzu4oNn3XKX3diQP_qoO_eAAChmSEwJ3Dho0VWy_pIr7IvaAt1-MYo5QT4Kbuylm6E4RZqjCISuvg4AYcbH2hy7mGWg",
+        "blurb": "Gather for stories, fingerplays, action rhymes, and songs at this family storytime.",
+        "description": "Join us for stories, fingerplays, action rhymes, and songs! Please park strollers in the Children's Room. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "family",
+        "source": "Santa Clara County Library"
+      }
+    },
+    {
+      "slug": "2026-12-12-family-storytime-2",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "sjpl-69224c2d017605530000d4e9",
+        "title": "Family Storytime",
+        "date": "2026-12-12",
+        "time": "11:00 AM",
+        "endTime": "11:30 AM",
+        "venue": "West Valley Library",
+        "address": "1243 San Tomas Aquino Rd. San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/69224c2d017605530000d4e9",
+        "image": "https://images.unsplash.com/photo-1772452591742-711023a30e09?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw3fHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
+        "blurb": "Gather the whole family for stories, songs, rhymes, and movement activities at Family Storytime.",
+        "description": "Families can enjoy stories, songs, rhymes, fingerplays, and movement that build early literacy skills for children of different ages. Free, with limited capacity. Seating is first come, first served. The library hands out a limited number of tickets at the information desk 30 minutes before storytime. San José Public Library Storytimes are developed to align with the Early Education Quality Standards.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "family",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
       "slug": "2026-12-12-family-storytime-and-stay-and-play",
       "retiredAt": "2026-12-11T03:22:17.558Z",
       "event": {
@@ -185745,6 +185987,72 @@
         "cost": "free",
         "kidFriendly": true,
         "category": "family",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-12-fiber-arts-circle",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "sjpl-69ebee76b1165a41a6617b82",
+        "title": "Fiber Arts Circle",
+        "date": "2026-12-12",
+        "time": "11:00 AM",
+        "endTime": "1:00 PM",
+        "venue": "Almaden Library",
+        "address": "6445 Camden Ave. San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/69ebee76b1165a41a6617b82",
+        "image": "https://images.unsplash.com/photo-1649490891490-b102dc639820?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw1fHxrbml0dGluZyUyMHlhcm4lMjB3b29sJTIwbmVlZGxlc3xlbnwxfDJ8fHwxNzk2MzE4MjQ0fDA&ixlib=rb-4.1.0&q=80&w=400",
+        "blurb": "Bring your crochet or knitting project and swap tips with fellow crafters in the library's living room.",
+        "description": "Do you enjoy crocheting or knitting? Want to see what others are working on, refine your skills, or connect with other crafters? Bring your project to the weekly gathering for crochet, knitting, embroidery, tatting, and conversation. The group meets in the Almaden Library living room (behind the Tech Center where the newspapers and magazines are kept). All hand needlecrafts are welcome. This program is generously sponsored by the Friends of the Almaden Branch Library.",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "arts",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-12-fopal-book-sale",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "paloalto-67919b1fb4127941006178b9",
+        "title": "FOPAL Book Sale",
+        "date": "2026-12-12",
+        "time": "9:30 AM",
+        "endTime": "4:00 PM",
+        "venue": "Cubberley Community Center",
+        "address": "4000 Middlefield Road Palo Alto",
+        "city": "palo-alto",
+        "url": "https://paloalto.bibliocommons.com/events/67919b1fb4127941006178b9",
+        "image": "https://paloalto.bibliocommons.com/events/uploads/images/full/b962e6794c18512cc4df61760225787c/fopal_sale.png",
+        "blurb": "Browse the Friends of the Palo Alto Library book sale for books, CDs, DVDs and puzzles, with proceeds benefiting local libraries.",
+        "description": "At the Friends of the Palo Alto Library book sale, browse three rooms of new and gently used items, including books, CDs, DVDs, and puzzles. Everything is sorted and reasonably priced. Proceeds benefit the Palo Alto libraries. For the safety and comfort of all participants, masks are suggested and room occupancy will be lower than usual. Please visit fopal.org for more information. On Saturday, the Bargain Room is open from 9:30 AM to 4 PM, the Children's Room from 10 AM to 4 PM, and the Main Room from 11 AM to 4 PM. On Sunday, all rooms are open from 1 PM to 4 PM.",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "market",
+        "source": "Palo Alto City Library"
+      }
+    },
+    {
+      "slug": "2026-12-12-friends-of-the-alum-rock-library-book-sale",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "sjpl-6b0773d8df15b4003a4454b5",
+        "title": "Friends of the Alum Rock Library Book Sale",
+        "date": "2026-12-12",
+        "time": "10:00 AM",
+        "endTime": "3:00 PM",
+        "venue": "Alum Rock Library",
+        "address": "3090 Alum Rock Ave San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6b0773d8df15b4003a4454b5",
+        "image": "https://images.unsplash.com/photo-1709385283561-2f1cb9259df4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw0fHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
+        "blurb": "Browse gently used books for all ages. Pay $3 for one or $10 for four. Get a free Christmas book with your purchase.",
+        "description": "Browse a selection of gently used books for all ages and interests. Books cost $3 for 1 or $10 for 4. Christmas books are free with a purchase. Proceeds support library programs and supplies. The Friends of the Alum Rock Branch Library host this event.",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "market",
         "source": "San Jose Public Library"
       }
     },
@@ -185771,6 +186079,50 @@
       }
     },
     {
+      "slug": "2026-12-12-friends-of-the-berryessa-branch-library-book-sale",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "sjpl-6b0e2c38815fe002b5c5f477",
+        "title": "Friends of the Berryessa Branch Library Book Sale",
+        "date": "2026-12-12",
+        "time": "10:00 AM",
+        "endTime": "3:00 PM",
+        "venue": "Berryessa Library",
+        "address": "3355 Noble Avenue San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6b0e2c38815fe002b5c5f477",
+        "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/event-images/friends-of-the-berryessa-branch-library-book-sale-berryessa-library-san-jose-1788920372436-280.webp",
+        "blurb": "Browse a large selection of gently used books for all ages and support the local library.",
+        "description": "The Friends of the Berryessa Branch Library host this event. Browse a large selection of gently used books for all ages and interests. Proceeds support library programs and supplies.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "market",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-12-friends-of-the-campbell-library-used-book-sale",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "sccl-6a4ec0f3cca66c2f00a22487",
+        "title": "Friends of the Campbell Library Used Book Sale",
+        "date": "2026-12-12",
+        "time": "10:00 AM",
+        "endTime": "1:00 PM",
+        "venue": "Campbell Library",
+        "address": "77 Harrison Ave., Campbell, CA 95008",
+        "city": "campbell",
+        "url": "https://sccl.bibliocommons.com/events/6a4ec0f3cca66c2f00a22487",
+        "photoRef": "places/ChIJyRG-iN40joAR9cs0lcE1os4/photos/AV-0GLd6nhiPjUqP7b1OAg2z9u0GkvxOYihYLJmR7aItTx0xZIBbvU3Uf9xXVh_gXtpB0i9YyVm28I6E6lUKBbglLFr0ZLv6pmwf64YHBnEaDhzR0UxUkP0ijFE_zX5BJ8B0apP6u1rcQqFWwmsy7L5Ewa6IaEr1eHzTdsJDA_yMmzMGkLG8Dyz4nH96gARqAvYeY5s0wnmwpjLZqTNIzt2188F3_HIgbuc5kARLp_E1XsXIfT9K2MBjhFAE4uqBMB1G1XLHtTnAUu68ESXZUSyIWhVZvR6bsSGxl0Do8z1Vj8syfXP4_Pgfu-dxXkfpmFX1SDmcyL0Ei-ssOwMJcwNi--wDazTAmsjXXLIXehyZcf4ScTQJmfx2B-ZXdS8bqGANN0Wg8UrDKkMAsn0NiXVl7ucZTpu91nU6to1xATqhQkY0jg",
+        "blurb": "Browse used puzzles, books, DVDs, and CDs at the Friends of the Campbell Library book sale.",
+        "description": "Join us for the Friends of the Campbell Library used book sale! Items for sale include puzzles, games, hardback fiction books, children's books, romances, thrillers, audiobooks, DVDs, CDs, and a variety of how-to books. You can pay with cash, a check, a card, Zelle, or Venmo. Remember to bring a bag for your purchases! Sign up for book sale updates on the Friends of the Campbell Library website.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "market",
+        "source": "Santa Clara County Library"
+      }
+    },
+    {
       "slug": "2026-12-12-girls-who-code",
       "retiredAt": "2026-10-24T15:49:42.796Z",
       "event": {
@@ -185793,6 +186145,28 @@
       }
     },
     {
+      "slug": "2026-12-12-hillview-overfelt-adult-education-esl-class",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "sjpl-6a500905cca66c2f00a25b96",
+        "title": "Hillview - Overfelt Adult Education ESL Class",
+        "date": "2026-12-12",
+        "time": "10:30 AM",
+        "endTime": "1:30 PM",
+        "venue": "Hillview Library",
+        "address": "1600 Hopkins Dr San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6a500905cca66c2f00a25b96",
+        "image": "https://images.unsplash.com/photo-1709385283561-2f1cb9259df4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw0fHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
+        "blurb": "Build basic English reading, writing, speaking, and listening skills in a free in-person class led by a certified English instructor.",
+        "description": "Practice basic English reading, writing, speaking, and listening skills in a free class at Hillview Branch Library. Classes meet in person on Saturdays beginning August 15, 2026. Certified English instructor Annalisa Hernandez teaches the class in partnership with Overfelt Adult Education Center. Aprende lectura, escritura, expresión oral y comprensión auditiva de manera gratuita. Esta clase se reúne en persona en la Biblioteca Hillview Branch y está dirigida por una instructora certificada de inglés en colaboración con el Centro de Educación para Adultos Overfelt, sin costo alguno. Inicio:…",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "education",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
       "slug": "2026-12-12-history-park-children-s-heritage-holiday",
       "retiredAt": "2026-10-21T00:34:56.810Z",
       "event": {
@@ -185811,6 +186185,50 @@
         "kidFriendly": true,
         "category": "family",
         "source": "History San Jose"
+      }
+    },
+    {
+      "slug": "2026-12-12-holiday-book-and-media-sale-with-friends-of-the-vineland-branch-library",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "sjpl-6ae9277aebad22004549d8e3",
+        "title": "Holiday Book & Media Sale with Friends of the Vineland Branch Library",
+        "date": "2026-12-12",
+        "time": "10:00 AM",
+        "endTime": "3:00 PM",
+        "venue": "Vineland Library",
+        "address": "1450 Blossom Hill Rd San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6ae9277aebad22004549d8e3",
+        "image": "https://images.unsplash.com/photo-1709385283561-2f1cb9259df4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw0fHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
+        "blurb": "Browse holiday-themed items, children's books, cookbooks, movies, CDs, puzzles, and fiction and nonfiction at the Friends of the Vineland Branch Library sale.",
+        "description": "Browse holiday-themed items, children's books, cookbooks, movies, music CDs, puzzles, and fiction and nonfiction books for all ages. Many items are in like-new condition and make great gifts. Hosted by the Friends of the Vineland Branch Library. All proceeds benefit Vineland Library programs and activities. Cash or check only.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "market",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-12-job-interview-coaching-for-adults-and-teens",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "sjpl-69cd48c08089f23c6765fcc4",
+        "title": "Job Interview Coaching for Adults & Teens",
+        "date": "2026-12-12",
+        "time": "10:00 AM",
+        "endTime": "12:00 PM",
+        "venue": "East SJ Carnegie Library",
+        "address": "1102 E Santa Clara St San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/69cd48c08089f23c6765fcc4",
+        "image": "https://images.unsplash.com/photo-1671202201112-a98948cc879d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
+        "blurb": "Meet one-on-one with a coach for resume feedback and a mock job interview.",
+        "description": "Got a callback for a job interview? Meet one-on-one with Daniel, an experienced job interview coach who will review your resume and conduct a mock interview. Be ready to share a current resume and the job description. If you can, dress as you would for the interview. Registration closed the Thursday before the program. The confirmation email includes a link to choose a time for Saturday. Each session lasts one hour, with 15–30 minutes for the interview and 30–45 minutes for feedback. Choose either 10:00–11:00 AM or 11:00 AM–12:00 PM. A 5-minute buffer allows for setup and helps keep appoint…",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "community",
+        "source": "San Jose Public Library"
       }
     },
     {
@@ -185870,6 +186288,50 @@
       }
     },
     {
+      "slug": "2026-12-12-lego-club",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "sjpl-6920f1ccd6833e76917eb702",
+        "title": "LEGO Club",
+        "date": "2026-12-12",
+        "time": "11:00 AM",
+        "endTime": "12:00 PM",
+        "venue": "Rose Garden Library",
+        "address": "1580 Naglee Ave. San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6920f1ccd6833e76917eb702",
+        "image": "https://images.unsplash.com/photo-1709385283561-2f1cb9259df4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw0fHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
+        "blurb": "Drop in with the family and build towers, spaceships, and whatever else you imagine with LEGO and DUPLO bricks.",
+        "description": "Get ready to build, create, and let your imagination soar at LEGO Club! With LEGO and DUPLO bricks, families can drop in and bring their wildest ideas to life. Whether you're constructing towers, spaceships, or entire worlds, the possibilities are endless. Make lasting memories every Saturday and leave feeling like everything is awesome! Note: Recommended for children 5 and older. Small LEGO pieces can be choking hazards for younger children. No registration required.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "family",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-12-lego-fun",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "sjpl-6b0f12d26aa6bd003a31aded",
+        "title": "LEGO Fun",
+        "date": "2026-12-12",
+        "time": "10:00 AM",
+        "endTime": "11:00 AM",
+        "venue": "Evergreen Library",
+        "address": "2635 Aborn Rd San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6b0f12d26aa6bd003a31aded",
+        "image": "https://images.unsplash.com/photo-1709385283561-2f1cb9259df4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw0fHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
+        "blurb": "Build your own models with LEGO and DUPLO pieces on Saturday morning. A parent must accompany children under 5.",
+        "description": "Join us at Evergreen Library on Saturdays for LEGO fun. Bring your creativity and imagination to build unique models using our LEGO and DUPLO pieces. Children under 5 must be accompanied by their parents as small LEGO pieces can be choking hazards. For children and families. No registration required.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "family",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
       "slug": "2026-12-12-let-s-work-saratoga-quarry-park-clean-up",
       "retiredAt": "2026-10-24T04:44:15.441Z",
       "event": {
@@ -185890,6 +186352,358 @@
       }
     },
     {
+      "slug": "2026-12-12-locked-in-teen-finals-study-space",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "paloalto-6b0c73c6d1d542002cca12ba",
+        "title": "Locked in: Teen Finals Study Space!",
+        "date": "2026-12-12",
+        "time": "12:00 PM",
+        "endTime": "5:45 PM",
+        "venue": "Rinconada Library",
+        "address": "1213 Newell Rd. Palo Alto",
+        "city": "palo-alto",
+        "url": "https://paloalto.bibliocommons.com/events/6b0c73c6d1d542002cca12ba",
+        "photoRef": "places/ChIJ44hkHAW7j4ARgHyd2BdSyN8/photos/AV-0GLevhurAuSYfChCTdPJKFeTGsYYw8wehcU3qYcTSBXmLMj0U3cDfAekC4c1mUh7U2Uk7YJ0Fo-87RcOoqX6dt77tWEtzDgbBbpB39-AJUkuEIWcPf29iSHcLGp3rtMJBqVF5Lr_5zMt9eEn5TguoCeeLNgQ0KNtxLSfb3YXXWSbJv_7Llb-LBmmjRhrhhathBO9-v734TGZUWmovslnrSQm19TsdNVWk96lom60NeMyXvXbbngpmLcWL93qRRHEFco-5Zme7319gwuPwyAWFftMkL69fj0ITWBCdHlm-GnHO4iFTYlK23-zpyAEo23_YAr45zFI2XnRJPvv0HIfdI_Qxg4VH00ZZxOuSfcde1JuYh2qyG--jnXSmHO2imjgYx_8LefwG2mn6PY8iv3PHanhXfEI",
+        "blurb": "Teens can share a table to study for finals. Snacks are available.",
+        "description": "Teens, do you need a place to focus, recharge and get ready for finals? Join us in Rinconada Library's Embarcadero Room for extra study space and snacks. Monday, December 7: 3:30–5:45 PM. Tuesday, December 8: unavailable. Wednesday, December 9: 4:00 PM (confirm the end time with Rinconada Library). Thursday, December 10: unavailable. Friday, December 11: 3:30–5:45 PM. Saturday, December 12: 12–5:45 PM. Sunday, December 13: 1:00–5:45 PM. This study space is open to teens only. Wishing all of our teens the best of luck during finals season!",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "community",
+        "source": "Palo Alto City Library"
+      }
+    },
+    {
+      "slug": "2026-12-12-low-intermediate-english-ell-ingles-de-nivel-intermedio-bajo-ell",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "sjpl-6946ebdd2c65973d00139ebe",
+        "title": "Low-Intermediate English (ELL) / Inglés de nivel intermedio bajo (ELL)",
+        "date": "2026-12-12",
+        "time": "10:00 AM",
+        "endTime": "11:30 AM",
+        "venue": "Rose Garden Library",
+        "address": "1580 Naglee Ave. San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6946ebdd2c65973d00139ebe",
+        "image": "https://images.unsplash.com/photo-1671202201112-a98948cc879d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
+        "blurb": "Practice low-intermediate English in a free lesson at Rose Garden Library.",
+        "description": "Take free, low-intermediate English lessons from an experienced English language teacher at the Rose Garden Branch Library. Un docente con experiencia en la enseñanza de inglés imparte clases gratuitas de nivel intermedio bajo en la Biblioteca Rose Garden.",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "education",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-12-meditation-for-adults",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "sjpl-6aa4901565abe8002a788e79",
+        "title": "Meditation for Adults",
+        "date": "2026-12-12",
+        "time": "10:30 AM",
+        "endTime": "12:00 PM",
+        "venue": "Tully Library",
+        "address": "880 Tully Rd San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6aa4901565abe8002a788e79",
+        "image": "https://images.unsplash.com/photo-1671202201112-a98948cc879d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
+        "blurb": "Join a guided meditation session to relax your body and mind and boost well-being.",
+        "description": "Join a meditation session to relax your body and mind. The program aims to improve your overall health and well-being.",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "community",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-12-meditation-with-sara",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "paloalto-689fbe369fd3e1d82154c4da",
+        "title": "Meditation with Sara",
+        "date": "2026-12-12",
+        "time": "10:15 AM",
+        "endTime": "10:45 AM",
+        "venue": "Rinconada Library",
+        "address": "1213 Newell Rd. Palo Alto",
+        "city": "palo-alto",
+        "url": "https://paloalto.bibliocommons.com/events/689fbe369fd3e1d82154c4da",
+        "photoRef": "places/ChIJ44hkHAW7j4ARgHyd2BdSyN8/photos/AV-0GLevhurAuSYfChCTdPJKFeTGsYYw8wehcU3qYcTSBXmLMj0U3cDfAekC4c1mUh7U2Uk7YJ0Fo-87RcOoqX6dt77tWEtzDgbBbpB39-AJUkuEIWcPf29iSHcLGp3rtMJBqVF5Lr_5zMt9eEn5TguoCeeLNgQ0KNtxLSfb3YXXWSbJv_7Llb-LBmmjRhrhhathBO9-v734TGZUWmovslnrSQm19TsdNVWk96lom60NeMyXvXbbngpmLcWL93qRRHEFco-5Zme7319gwuPwyAWFftMkL69fj0ITWBCdHlm-GnHO4iFTYlK23-zpyAEo23_YAr45zFI2XnRJPvv0HIfdI_Qxg4VH00ZZxOuSfcde1JuYh2qyG--jnXSmHO2imjgYx_8LefwG2mn6PY8iv3PHanhXfEI",
+        "blurb": "Sara guides a 30-minute seated meditation. All experience levels are welcome.",
+        "description": "Join us for a guided meditation experience with Sara. All experience levels are welcome. This is a seated meditation session that lasts about 30 minutes.",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "community",
+        "source": "Palo Alto City Library"
+      }
+    },
+    {
+      "slug": "2026-12-12-mend-with-friends",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "sccl-6934d94204caba2f00d3a3dd",
+        "title": "Mend with Friends",
+        "date": "2026-12-12",
+        "time": "11:00 AM",
+        "endTime": "12:30 PM",
+        "venue": "Milpitas Library",
+        "address": "160 North Main Street, Milpitas, CA 95035",
+        "city": "milpitas",
+        "url": "https://sccl.bibliocommons.com/events/6934d94204caba2f00d3a3dd",
+        "photoRef": "places/ChIJndQ-LdTIj4ARBgBr-nlY0eY/photos/AV-0GLeQs71XYKZ2OuJx46ukxEOeW_-HFDuq3lGyR87N7Wx73Sa6wuhn7LU1QGcyGdUw2fe3w41mQJv1MKWyWq5Z5_g8c27t-OLJF4IPQFF4E5pDASgrgNwbUEWE-hXFypSbYJKpO_bsXg18w-Y_cLMGRqlFPo1avbpUaYBAKUPGK4Xyi65fFvEXXrDLgDJoxAwKSz87vPOoz2kQZrADPD0mnY-Gh8Oi_PbsBEH9w3E0ycSvhOXmRGrzSffgl80JWLh1RVBC6jd3AHlDDbktBnwoPZyFZ765vSIO7pRSHNJ42PunB-75Kk_SlVmt7E4qTEy1SzMtznv_L2IP_D8-uOfAY2E7wxhWK95CVincZZ9Jay6Fw6MdId_tZAPf9ZK0Wj3tKOOPQ7B2ytzDJCMmdsG8gXl4L1pX",
+        "blurb": "Bring a damaged stuffed animal or an item of clothing to mend together. You can replace buttons or patch holes.",
+        "description": "Do you have a stuffed animal with the stuffing leaking out, a shirt with a missing button, a hole you want to patch, or a stain you want to cover up? Bring it to Mend with Friends and we'll help you fix it. Beginners can learn basic hand stitches. No registration is required. Bring an item to mend or a sewing project of your own. You can also practice on our fabric scraps. We offer informal instruction and have limited hand-sewing supplies. You're welcome to bring your favorite tools, extra buttons, or fabric scraps and share what you know. Children are welcome to attend and learn with thei…",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "family",
+        "source": "Santa Clara County Library"
+      }
+    },
+    {
+      "slug": "2026-12-12-messy-play-presents-winter-slime",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "sjpl-6ad65fa9035faf0033ddae88",
+        "title": "Messy Play Presents: Winter Slime!",
+        "date": "2026-12-12",
+        "time": "12:00 PM",
+        "endTime": "1:00 PM",
+        "venue": "Mt. Pleasant Library",
+        "address": "3411 Rocky Mountain Dr San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6ad65fa9035faf0033ddae88",
+        "image": "https://images.unsplash.com/photo-1772452591742-711023a30e09?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw3fHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
+        "blurb": "Make your own slime at a winter-themed messy play session for hands-on learning.",
+        "description": "Make winter slime with Messy Play at the Mt. Pleasant Neighborhood Library. Choose a color, mix the ingredients, and take your slime home. Recommended for ages 3 to 10.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "education",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-12-miss-molly-bubbles",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "sccl-6af3c74e8b254c003ad88bea",
+        "title": "Miss Molly Bubbles",
+        "date": "2026-12-12",
+        "time": "11:00 AM",
+        "endTime": "12:00 PM",
+        "venue": "Los Altos Library",
+        "address": "13 S. San Antonio Road, Los Altos, CA 94022",
+        "city": "los-altos",
+        "url": "https://sccl.bibliocommons.com/events/6af3c74e8b254c003ad88bea",
+        "photoRef": "places/ChIJIz10w-6wj4ARxi32a6iumfw/photos/AV-0GLedlohQ0U2KiuoOEuaw2cUQLZfGqDO02vxler9pjeQwhyBIv7imURP9y47FqL9wlRVHt5rLQitC13IWgKLN0x60Xd8qOcFGwaXddeb4oJDN98y5kPb5lrOkoa4_h5TYRKPf6SL5Iu4X8ltmq11ze89XQPU61GI0U_LJQo_lyVR4w5cd-TJzsY50REsGHYlCkPZt7fIKclcsKbugxaJKGf60v6K44buigMJ89cTmk-e-OpVToNP4Wmnfbol_I9jQ7ZioKM055G0WyucTuUonmTkpo_1O14G8G42qStUC3LWyCD-uGnjG5QVyoP87LfIzqAsZLY2XwQYw53lRt89nuox7rvAeQwSL36VLTWhykzApm0etJShjW1XwojaBF-xlgw2b1U_7-EgIZ6Qx496gJ28NK-sj4Hg",
+        "blurb": "Watch Miss Molly Bubbles make giant bubbles and intricate bubble formations in a family-friendly show at the library.",
+        "description": "Miss Molly Bubbles creates giant bubbles and intricate bubble formations in this show for all ages. Space is limited. The library starts handing out free tickets 30 minutes before the event. Each group may include only one adult. Many thanks to the Friends of the Los Altos Library for making this program possible. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "arts",
+        "source": "Santa Clara County Library"
+      }
+    },
+    {
+      "slug": "2026-12-12-music-and-movement",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "sjpl-6958022976261f280061ffba",
+        "title": "Music and Movement",
+        "date": "2026-12-12",
+        "time": "10:30 AM",
+        "endTime": "11:45 AM",
+        "venue": "Educational Park Library",
+        "address": "1772 Educational Park Dr. San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6958022976261f280061ffba",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/2bb8f7f7e6d6a93c0a738ff6e65e3006/Screenshot2024-12-27151424.png",
+        "blurb": "Enjoy songs, rhymes, fingerplays, and movement with the whole family in this early literacy session. All ages are welcome.",
+        "description": "Children of all ages, along with their families or caregivers, can build early literacy skills through songs, rhymes, fingerplays, and movement. This session is free and limited to 50 people. Storytime tickets are required. If you can't get a spot, Music and Movement B starts at 11:15. Seating is first come, first served. The library hands out a limited number of tickets at the information desk 30 minutes before storytime. This program is developed to align with the Early Education Quality Standards.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "family",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-12-one-on-one-tech-help",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "sjpl-69546cad726b4a92b251211f",
+        "title": "One-on-One Tech Help",
+        "date": "2026-12-12",
+        "time": "10:30 AM",
+        "endTime": "11:30 AM",
+        "venue": "Vineland Library",
+        "address": "1450 Blossom Hill Rd San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/69546cad726b4a92b251211f",
+        "image": "https://images.unsplash.com/photo-1720556405438-d67f0f9ecd44?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxsYXB0b3AlMjBjb21wdXRlciUyMGtleWJvYXJkfGVufDF8Mnx8fDE3OTYzMTgyNTN8MA&ixlib=rb-4.1.0&q=80&w=400",
+        "blurb": "Get one-on-one computer and email help from an experienced volunteer at the Vineland Branch Library.",
+        "description": "Do you need help using a computer? Want to set up an email account? Stop by the Vineland Branch Library for a 30-minute session with our experienced volunteer! They can help you set up an email account, compose and send emails, use attachments, search the web, and do basic data entry. You can also learn the basics of Microsoft Word, Excel, and web-based tools such as Google Docs. Ask for help using the library's pay-for-print and photocopy machines, navigating social networks such as Facebook, or downloading apps to your phone or tablet. Bring your own laptop, phone, or tablet, or use one o…",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "education",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-12-persian-book-sale",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "sjpl-6ae236cb035faf0033dfb037",
+        "title": "Persian Book Sale",
+        "date": "2026-12-12",
+        "time": "10:00 AM",
+        "endTime": "2:00 PM",
+        "venue": "West Valley Library",
+        "address": "1243 San Tomas Aquino Rd. San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6ae236cb035faf0033dfb037",
+        "image": "https://images.unsplash.com/photo-1671202201112-a98948cc879d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
+        "blurb": "Browse a large collection of Persian books and media, with sales supporting library programs, books, and supplies.",
+        "description": "Browse a large selection of Persian books and media, including donations and items the library has withdrawn from its collection. The Friends of the West Valley Branch Library host the sale. Proceeds support library programs, books, and supplies. Admission is free for everyone. ما شما را به حراج کتاب های فارسی دعوت می کنیم.",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "market",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-12-public-tour-auguste-rodin",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "stanford-53694822395653-2026-12-12",
+        "title": "Public Tour | Auguste Rodin",
+        "date": "2026-12-12",
+        "time": "11:30 AM",
+        "endTime": "12:30 PM",
+        "venue": "Cantor Arts Center",
+        "address": "328 Lomita Drive, Stanford, CA 94305",
+        "city": "palo-alto",
+        "url": "https://events.stanford.edu/event/copy-of-cancelled-public-tour-auguste-rodin-565",
+        "image": "https://localist-images.azureedge.net/photos/53694822371075/huge/146cc36912ce76aecfd3fd0027f8bebcba97bfcc.jpg",
+        "blurb": "See Rodin's work in the galleries and sculpture garden on a guided tour of Cantor Arts Center.",
+        "description": "Join us for a tour of our indoor and outdoor Rodin sculptures!",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "arts",
+        "source": "Stanford Events"
+      }
+    },
+    {
+      "slug": "2026-12-12-puppets-and-stories-with-ms-andrea",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "sjpl-69fa35cac7d3cd5800572603",
+        "title": "Puppets and Stories with Ms. Andrea",
+        "date": "2026-12-12",
+        "time": "11:00 AM",
+        "endTime": "11:30 AM",
+        "venue": "Almaden Library",
+        "address": "6445 Camden Ave. San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/69fa35cac7d3cd5800572603",
+        "image": "https://images.unsplash.com/photo-1709385283561-2f1cb9259df4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw0fHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
+        "blurb": "Watch library volunteer Ms. Andrea act out a different picture book each month with puppets in the children's picture book area.",
+        "description": "Our library volunteer, Ms. Andrea, makes stories come to life with puppets. Please join her in the children's picture book area to watch a different story every month. Children will have fun listening to stories while they develop a love for books and reading. Pre-registration is not required. This program is best suited for preschoolers and children in grades K–3.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "family",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-12-reading-buddies-with-christian-in-spanish-or-english",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "sjpl-6a8e202257c264087ad3cba8",
+        "title": "Reading Buddies with Christian in Spanish or English",
+        "date": "2026-12-12",
+        "time": "12:00 PM",
+        "endTime": "1:30 PM",
+        "venue": "King Library",
+        "address": "150 E San Fernando St San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6a8e202257c264087ad3cba8",
+        "image": "https://images.unsplash.com/photo-1671202201112-a98948cc879d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
+        "blurb": "Read aloud with Christian, a reading buddy who listens and helps kids in grades K to 5 build confidence.",
+        "description": "On Saturdays, children in grades K–5 can practice reading with Christian. The reading buddy listens and asks questions about the books to help children understand what they read and build confidence. Christian works one-on-one with children and is trained to support beginning and developing readers. Reading Buddies are available on a first-come, first-served basis.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "family",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-12-reading-buddies-with-kristina",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "sjpl-6a8e202b4cb69d003e2361cc",
+        "title": "Reading Buddies with Kristina",
+        "date": "2026-12-12",
+        "time": "12:00 PM",
+        "endTime": "1:30 PM",
+        "venue": "King Library",
+        "address": "150 E San Fernando St San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6a8e202b4cb69d003e2361cc",
+        "image": "https://images.unsplash.com/photo-1671202201112-a98948cc879d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
+        "blurb": "Bring a child in grades K–5 to read aloud with Kristina and build reading confidence one on one.",
+        "description": "On Saturdays, children in grades K–5 can practice reading with Kristina. The reading buddy listens and asks questions about the books to help children understand what they read and build confidence. Kristina works one-on-one with children and is trained to support beginning and developing readers. Reading Buddies are available on a first-come, first-served basis.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "family",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-12-reading-to-children-2",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "sjpl-6ae13f7efee2d21deb263689",
+        "title": "Reading to Children",
+        "date": "2026-12-12",
+        "time": "3:00 PM",
+        "endTime": "4:00 PM",
+        "venue": "Alviso Library",
+        "address": "5050 North First St. San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6ae13f7efee2d21deb263689",
+        "image": "https://images.unsplash.com/photo-1671202201112-a98948cc879d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
+        "blurb": "Kids can drop in at Alviso Library to hear a story or practice reading aloud with a volunteer, one-on-one or in a small group.",
+        "description": "The program aims to spark children's imaginations and encourage a love of books and learning. Children can listen to stories or practice reading aloud with our volunteer. Sessions are one-on-one or in small groups. Pre-registration is not required, and children may drop in to hear a story any time during the program. This program is best suited for preschoolers and children in grades K to 3 and will be held in the Children's area. Free.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "family",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-12-reading-to-furry-friends",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "sjpl-690e9c8c886bb73600b9c823",
+        "title": "Reading to Furry Friends",
+        "date": "2026-12-12",
+        "time": "10:30 AM",
+        "endTime": "11:30 AM",
+        "venue": "Santa Teresa Library",
+        "address": "290 International Circle San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/690e9c8c886bb73600b9c823",
+        "image": "https://images.unsplash.com/photo-1709385283561-2f1cb9259df4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw0fHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
+        "blurb": "Practice your reading skills aloud to a gentle, trained therapy dog.",
+        "description": "Children can practice reading aloud to gentle, trained assistance dogs. Free. No registration required.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "family",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
       "slug": "2026-12-12-santa-claus-is-coming-to-town",
       "retiredAt": "2026-12-07T23:18:40.966Z",
       "event": {
@@ -185906,6 +186720,29 @@
         "kidFriendly": true,
         "category": "community",
         "source": "City Newsletter"
+      }
+    },
+    {
+      "slug": "2026-12-12-signing-santa",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "a2b447b7251a",
+        "title": "Signing Santa",
+        "date": "2026-12-12",
+        "time": "10:00 AM",
+        "endTime": "12:00 PM",
+        "venue": "Quinlan Community Center",
+        "address": "Quinlan Community Center, 10185 North Stelling Road, 95014",
+        "city": "cupertino",
+        "url": "https://www.cupertino.gov/Parks-Recreation/Events/Signing-Santa/Signing-Santa-Event",
+        "photoRef": "places/ChIJY64uQEy0j4ARPwLhW1VLJRI/photos/AV-0GLeEYW82INryIKbReKX8MqKdMh5Sagh_4j416jkf4pLFQW7OCMQCn5bBOzWYMVIW8sZzw0xNd12gMlnBub5hZrAiXLTN26NL-wryaxtiRcHRs6uVQ75jLKS9YID_Kculq7N3OJpXQBFQwHiEirPocpTRz7Vz6jbD_3APZ24qb1R_dttPfgvo_4utzTpqHP5PPRruVM5EUSqbg2_9J7gM95mkEXDF5SkojaDFjdYEfzTMZPPnPeEStZnhiD1h9ztRnxL8LLMTHMzUekhiaTInfdzKGxx1fI-sHoHUdAWZ60yCMR7BBFNhsgx0vRsaZa6M5sJvytdGuhsrh-9Ln5yQ-Z9n3Duwg4v0Bol_41VQpkXjk26xceEEAJlwlVpytF7kZgEfUuOtZm7uapVlvwVWiRnnVthzXUo",
+        "blurb": "Meet Santa, who is fluent in sign language. An interpreter will be on site for deaf and hard-of-hearing families.",
+        "description": "Deaf and hard-of-hearing children and their families can meet Santa, who communicates only in sign language. An interpreter will be on site to help friends and family.",
+        "cost": "low",
+        "costNote": "Adults $5.23 resident / $7.32 nonresident. Children $10.45 resident / $13.59 nonresident.",
+        "kidFriendly": true,
+        "category": "family",
+        "source": "City of Cupertino"
       }
     },
     {
@@ -185930,6 +186767,116 @@
       }
     },
     {
+      "slug": "2026-12-12-storytime-with-aac",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "sjpl-696ab8512c65973d0018455b",
+        "title": "Storytime with AAC",
+        "date": "2026-12-12",
+        "time": "10:30 AM",
+        "endTime": "11:30 AM",
+        "venue": "Almaden Library",
+        "address": "6445 Camden Ave. San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/696ab8512c65973d0018455b",
+        "image": "https://images.unsplash.com/photo-1772452591742-711023a30e09?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw3fHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
+        "blurb": "Storytime with AAC welcomes children who communicate in ways other than speech or could benefit from doing so.",
+        "description": "Enhance your child's communication with \"Storytime with AAC\"! This storytime is designed for children with disabilities who use or would benefit from ways to communicate beyond speech. Children may communicate using AAC devices, iPads, or pictures, or by pointing or exchanging pictures. It's designed for emergent communicators ages five and up. Emergent communicators are new or existing AAC users who typically communicate with single words. Children of all abilities are welcome. A parent or caregiver must accompany each child at every session. Because seating is limited, the library asks th…",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "family",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-12-tech-mentor-2",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "sjpl-6a74e38dc7e02e3d006e61d9",
+        "title": "Tech Mentor",
+        "date": "2026-12-12",
+        "time": "10:00 AM",
+        "endTime": "12:00 PM",
+        "venue": "King Library",
+        "address": "150 E San Fernando St San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6a74e38dc7e02e3d006e61d9",
+        "image": "https://images.unsplash.com/photo-1696330743697-7f40d6839fdc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw1fHxsYXB0b3AlMjBjb21wdXRlciUyMGtleWJvYXJkfGVufDF8Mnx8fDE3OTYzMTgyNTN8MA&ixlib=rb-4.1.0&q=80&w=400",
+        "blurb": "Bring your questions about printing, Word, Excel, email setup, or tech security to volunteer tech mentors.",
+        "description": "Need help printing or using Word and Excel? Want to set up an email account? Have questions about tech security or accessing SJPL's online resources? Volunteer tech mentors can help with basic tasks and more advanced troubleshooting. Free. No registration or appointment required. Just drop by and ask for assistance.",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "education",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-12-teen-study-hall",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "sccl-6aff5146e4f7a1002c090a65",
+        "title": "Teen Study Hall",
+        "date": "2026-12-12",
+        "time": "12:00 PM",
+        "endTime": "6:00 PM",
+        "venue": "Saratoga Library",
+        "address": "13650 Saratoga Avenue, Saratoga, CA 95070",
+        "city": "saratoga",
+        "url": "https://sccl.bibliocommons.com/events/6aff5146e4f7a1002c090a65",
+        "photoRef": "places/ChIJ9cJggsdKjoARoiQXrLqm_dM/photos/AV-0GLddFK5ZmQyk0zhWxQrSXLPpS8xcm9IJN7Mgx-KPZvJv-Z7ZbSO_z3UsgbkoIsqv1_DzGnRKy61g9HsGszdtrIYwXdbeCvJj5MO-N6bEhiZuBUsNRxGXh1-1a7dj-WMiM6ifL4g7t8tMRWGfE_cLX5AOIpg8JGMSJgDf6U-jWZc9QR4ccSKPpAyAYSLD6COElMzPL5fHq-EFQQJMkh60b8Ig1DJB1oqB2VidOIQ9V8_lcfR_kqYlAJhmie-mCk1_Tz3mQKJECyptI6DFeqe6jR4PH7r6k0k1u8AW6W9ogKa9ZZNJ_o6N5-tdY9AMTi3BuNmZtsugLpzozK93tAUzzu4oNn3XKX3diQP_qoO_eAAChmSEwJ3Dho0VWy_pIr7IvaAt1-MYo5QT4Kbuylm6E4RZqjCISuvg4AYcbH2hy7mGWg",
+        "blurb": "Study for finals with friends in the reserved Community Room, open during regular library hours.",
+        "description": "Are you a teen studying for finals? We have the Community Room reserved for you and your friends to study in a friendly atmosphere. The room is open during regular library hours.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "community",
+        "source": "Santa Clara County Library"
+      }
+    },
+    {
+      "slug": "2026-12-12-the-literary-circle",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "sjpl-69fa21cde13d3b4603b35cd3",
+        "title": "The Literary Circle",
+        "date": "2026-12-12",
+        "time": "12:00 PM",
+        "endTime": "1:30 PM",
+        "venue": "East SJ Carnegie Library",
+        "address": "1102 E Santa Clara St San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/69fa21cde13d3b4603b35cd3",
+        "image": "https://images.unsplash.com/photo-1671202201112-a98948cc879d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
+        "blurb": "Read and analyze short stories, poetry, and essays in an hour-long group discussion.",
+        "description": "Spend an hour discussing and analyzing short stories, poetry, and essays. Contact the librarian before each discussion to get the materials. Participants are expected to write a response to the readings. Drinks and other refreshments will be served at each meeting.",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "education",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-12-tiny-toots-concert-farmer-arann",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "sccl-6a68e7d14523092f00332633",
+        "title": "Tiny Toots Concert: Farmer Arann",
+        "date": "2026-12-12",
+        "time": "11:00 AM",
+        "endTime": "11:45 AM",
+        "venue": "Milpitas Library",
+        "address": "160 North Main Street, Milpitas, CA 95035",
+        "city": "milpitas",
+        "url": "https://sccl.bibliocommons.com/events/6a68e7d14523092f00332633",
+        "photoRef": "places/ChIJndQ-LdTIj4ARBgBr-nlY0eY/photos/AV-0GLeQs71XYKZ2OuJx46ukxEOeW_-HFDuq3lGyR87N7Wx73Sa6wuhn7LU1QGcyGdUw2fe3w41mQJv1MKWyWq5Z5_g8c27t-OLJF4IPQFF4E5pDASgrgNwbUEWE-hXFypSbYJKpO_bsXg18w-Y_cLMGRqlFPo1avbpUaYBAKUPGK4Xyi65fFvEXXrDLgDJoxAwKSz87vPOoz2kQZrADPD0mnY-Gh8Oi_PbsBEH9w3E0ycSvhOXmRGrzSffgl80JWLh1RVBC6jd3AHlDDbktBnwoPZyFZ765vSIO7pRSHNJ42PunB-75Kk_SlVmt7E4qTEy1SzMtznv_L2IP_D8-uOfAY2E7wxhWK95CVincZZ9Jay6Fw6MdId_tZAPf9ZK0Wj3tKOOPQ7B2ytzDJCMmdsG8gXl4L1pX",
+        "blurb": "Dance and wiggle along as Farmer Arann performs original songs with his instruments and big voice at a concert for all ages.",
+        "description": "Join us for live music and absolute silliness! Farmer Arann will be here with his instruments, big voice, unique songs, and super fun personality! Be sure to wear your dancin' and wigglin' shoes so that you are ready to get on up and boogie! Great for all ages. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "music",
+        "source": "Santa Clara County Library"
+      }
+    },
+    {
       "slug": "2026-12-12-ukrainian-english-storytime",
       "retiredAt": "2026-12-12T01:47:36.260Z",
       "event": {
@@ -185947,6 +186894,94 @@
         "kidFriendly": true,
         "category": "family",
         "source": "City Newsletter"
+      }
+    },
+    {
+      "slug": "2026-12-12-volunteer-away-your-fines-as-a-branch-buddy-2",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "sjpl-69b49a5db6c4ac1fedc59feb",
+        "title": "Volunteer Away Your Fines as a Branch Buddy",
+        "date": "2026-12-12",
+        "time": "1:00 PM",
+        "endTime": "2:00 PM",
+        "venue": "West Valley Library",
+        "address": "1243 San Tomas Aquino Rd. San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/69b49a5db6c4ac1fedc59feb",
+        "image": "https://images.unsplash.com/photo-1709385283561-2f1cb9259df4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw0fHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
+        "blurb": "Volunteer at West Valley Library to help keep it clean and welcoming, working off library fines at $20 per hour.",
+        "description": "Every now and then, libraries need a little extra love from the communities they serve. You can volunteer away your library fines at a rate of $20 per hour while helping the library maintain a clean and welcoming environment. This session requires advance registration. Volunteers must commit to the full 60-minute session. Anyone under 15 must volunteer with a parent or guardian. No experience or special skills are needed. The library provides supplies.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "community",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-12-wee-explore-the-north-pole",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "sjpl-6ae0f60c9d27a0004553b6e8",
+        "title": "Wee Explore the North Pole",
+        "date": "2026-12-12",
+        "time": "10:30 AM",
+        "endTime": "12:30 PM",
+        "venue": "Educational Park Library",
+        "address": "1772 Educational Park Dr. San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6ae0f60c9d27a0004553b6e8",
+        "image": "https://images.unsplash.com/photo-1709385283561-2f1cb9259df4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw0fHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
+        "blurb": "Play in the snow on the library patio and pose for photos with Santa Claus at 11 a.m.",
+        "description": "Play in the snow on the library patio, take a photo with Santa Claus at 11 a.m., and enjoy winter crafts and face painting by Hey Balloon Lady. There's a separate photo station for young children who aren't ready to meet Santa, plus resource tables. The library recommends the event for ages 0 to 5. Family members of all ages are welcome. Free. No registration required. This event is part of the library's Winter Holidays and Christmas celebrations.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "family",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-12-winter-storytime",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "sccl-6afe8547e4f7a1002c08ec05",
+        "title": "Winter Storytime",
+        "date": "2026-12-12",
+        "time": "10:30 AM",
+        "endTime": "11:00 AM",
+        "venue": "Cupertino Library",
+        "address": "10800 Torre Avenue, Cupertino, CA 95014",
+        "city": "cupertino",
+        "url": "https://sccl.bibliocommons.com/events/6afe8547e4f7a1002c08ec05",
+        "photoRef": "places/ChIJw0A7R6i1j4ARPMVjDPvu6mM/photos/AV-0GLe_tE9jeAnNxH6hHpPkjUMczgjnUOvArqL0p4qwZT92H90GY_MCBYTvy1hf1OFuVz86590oGZ30YSmkGDeFnZwZTifo0RvRmqLL6b2-t1A5VUkQhxehxcnkQDfuFkdLS86LYgfm_GGN0iY3J9JETytZ1xTK1OjHiVZmmIsqPIRRgT4ySgiZgp0ch846c408-JGrqyXMgV31nVsNdFGNEX1ih0m6z0riz_-NhVeK0ZpO1HVnrkySLzwByjrctwH4vf42bydDnRNxEZip3tJrRMbmolA0_yCQK31rJAj4ceVImVyiDC6-2pDXg0rk8u8tPxTZPKaTEKssiXXwRbal7N2hrGDSa5KUmKfUV9TCmTssoF8zZcvzz30NKBFUVGbwohjDAAevfWvq5g6vKZu-ojU3pO42",
+        "blurb": "Sing, dance, and listen to festive winter stories and rhymes with a guest appearance by Santa at Cupertino Library.",
+        "description": "Join us for Family Winter Storytime with festive winter stories, songs, rhymes, and dances featuring a holly jolly guest, Santa! Storytime is limited to the first 100 families, with a maximum of 2 adults per family group. Please bring a yoga mat or blanket to sit on. The Friends of Cupertino Library sponsor this program. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "family",
+        "source": "Santa Clara County Library"
+      }
+    },
+    {
+      "slug": "2026-12-12-winter-storytime-spectacular",
+      "retiredAt": "2026-12-12T20:33:58.379Z",
+      "event": {
+        "id": "paloalto-698e125a2a787a47a5e73bee",
+        "title": "Winter Storytime Spectacular!",
+        "date": "2026-12-12",
+        "time": "10:30 AM",
+        "endTime": "11:00 AM",
+        "venue": "Mitchell Park Library",
+        "address": "3700 Middlefield Rd Palo Alto",
+        "city": "palo-alto",
+        "url": "https://paloalto.bibliocommons.com/events/698e125a2a787a47a5e73bee",
+        "photoRef": "places/ChIJ87Nodmm6j4ARiEJRRlTJ9fQ/photos/AV-0GLf9iEmp3VbKrNzfO2E8ILglUFSirugHhpuZAr7dDdvN94arZxooT35PT5gx3Mb88qxD7S_UcSt4_-xHlku02zUNgztwQRtqQmzE5GdkoG7nUMDsw0nhwsznlFaQkLVMu83EX07KTtwu6w_8-GQo3B__lIlGAs_d16zn2sNoofK_GqVs_A8Zc-zJx0SP-7Z2a9_Rqwp53jvGoXq4WiaNwMbLC6iIeSDdk9JL30pBS79uaaZELOg3HOeI_r9MXlpHXgyssqhc7P30ds1acTMZOop5Z_NZpAjILHtorkJyUMGZe-8RRgtVgokkDS7sb4eDlCttaAcm90_Q5DJCQ0hA5qbCHJ4ZGX-RdM8RMalnonsXN4DKJvO7dmCMSJf_7lzb6u6_FGi6bktM3uFs6qDIf3sWfqQ",
+        "blurb": "Hear winter-themed stories and songs, then take home a craft kit while supplies last.",
+        "description": "Join our Storytime librarians for a Winter Storytime Spectacular! Bring home a take-and-make craft kit while supplies last. Follow us on YouTube for more stories, songs, and rhymes, including a playlist of our favorite songs.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "family",
+        "source": "Palo Alto City Library"
       }
     },
     {
