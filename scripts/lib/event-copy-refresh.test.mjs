@@ -459,6 +459,8 @@ const workshopsAndMeetings = JSON.parse(readFileSync(new URL("./fixtures/reviewe
 audits.push(workshopsAndMeetings);
 const readingListsAndClasses = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-12-reading-lists-and-classes.json", import.meta.url)));
 audits.push(readingListsAndClasses);
+const clubsAndClasses = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-12-clubs-and-classes.json", import.meta.url)));
+audits.push(clubsAndClasses);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -1120,11 +1122,46 @@ test("reading lists and classes keep later page counts, age limits, durations an
   assert.deepEqual(polishReviewedEventCopy(updated), updated);
 });
 
+test("club and class copy keeps revised ages, schedules, ticket windows and registration terms", () => {
+  for (const [field, phrase, before, after] of [
+    ["description", "free tickets", "30 minutes", "45 minutes"],
+    ["description", "Hillview Branch", "Saturdays", "Wednesdays"],
+    ["description", "Room 201A", "18 and older", "21 and older"],
+    ["description", "Campbell Book Club", "7 PM", "6:30 PM"],
+    ["blurb", "group-chosen", "16 and up", "18 and up"],
+    ["blurb", "group-picked", "16 and up", "17 and up"],
+    ["blurb", "brown butter", "50 and up", "55 and up"],
+  ]) {
+    const row = clubsAndClasses.cases.find(r => r.field === field && r.refreshed.includes(phrase));
+    const revise = text => text.replace(before, after) + " Check with the organizer for details.";
+    const event = { ...row.events[0], source: row.source, [field]: revise(row.refreshed) };
+    assert.ok(event[field].includes(after));
+    assert.ok(row.reviewed.includes(before));
+    assert.deepEqual(polishReviewedEventCopy(event), { ...event, [field]: revise(row.reviewed) });
+  }
+
+  const row = clubsAndClasses.cases.find(r => r.field === "blurb" && r.refreshed.includes("walk-ins welcome as space allows"));
+  const event = { ...row.events[0], source: row.source, blurb: row.refreshed.replace("no registration required", "advance registration required") };
+  assert.deepEqual(polishReviewedEventCopy(event), event);
+});
+
+test("Campbell academy copy keeps the verified schedule, price and eligibility on fresh and retained listings", () => {
+  const { event, refreshed, reviewed } = clubsAndClasses.verifiedCase;
+  const expected = { ...event, ...reviewed };
+  for (const input of [event, { ...event, ...refreshed }, expected]) {
+    assert.deepEqual(polishReviewedEventCopy(applyVerifiedEventFacts(input)), expected);
+  }
+  for (const field of ["description", "blurb"]) {
+    assert.deepEqual(numbers(reviewed[field]), numbers(refreshed[field]));
+  }
+});
+
 test("December 11 and 12 copy survives a second normalization pass and stays with its publisher", () => {
   const normalize = { title: cleanTitle, description: polishDescription, attendanceNote: polishAttendanceNote, blurb: text => text };
   for (const row of [
     ...gardenAndLibrary.cases, ...concertsAndTickets.cases, ...trailsAndRegistration.cases,
     ...accessibilityAndStorytime.cases, ...workshopsAndMeetings.cases, ...readingListsAndClasses.cases,
+    ...clubsAndClasses.cases,
   ]) {
     const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(other), other);
@@ -1946,7 +1983,7 @@ test("November 7 grammar repairs preserve revised counts, schedules, contacts an
 
 test("evening library copy repairs preserve new schedules, grade ranges and publisher scope", () => {
   const revise = text => text.replaceAll("2nd and 4th Tuesdays", "1st and 3rd Thursdays")
-    .replaceAll("K-6", "K-8").replaceAll("ages 5-12", "ages 6-14");
+    .replaceAll("K-6", "K-8").replaceAll("K–6", "K–8").replaceAll("ages 5-12", "ages 6-14");
   const suffix = " Registration required; ages 12+; $25. Contact updated@example.org. See https://example.org/new.";
   for (const row of november6EveningFixture.cases) {
     const original = {

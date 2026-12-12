@@ -275,6 +275,8 @@ const PALO_ALTO_DRIVE_YOUR_PLOW_EDIT = [
   "Drive Your Plow Over the Bones of the Dead by Olga Tokarczuk",
 ];
 
+const PALO_ALTO_GRAPHIC_NOVEL_BLURB = "Readers ages $1 and up meet monthly to discuss a graphic novel the group chooses.";
+
 // Palo Alto City Library credits the host as Matthew TW Huang.
 // https://paloalto.bibliocommons.com/events/6a397278c7d3cd5800621210
 const PALO_ALTO_PHOTOGRAPHY_NAME_EDIT = [/\bMatthew Tw Huang\b/g, "Matthew TW Huang"];
@@ -4389,6 +4391,14 @@ const EDITS = {
         "Each week of STEM Saturday brings a new set of tasks to challenge us. Sessions are not related, so participants should register for each session they wish to attend.",
         "Each STEM Saturday session has its own activities. Register separately for each session you want to attend.",
       ],
+      [
+        /Learn to play and have fun with chess! In this program, kids will learn the basics of chess, practice clever strategies, solve fun puzzles, and challenge new friends to friendly matches\. All skill levels are welcome—from beginners to experienced young players! Recommended for children ages (\d+)-(\d+)\. Free\. Space limited\. Registration required\./g,
+        "Kids of all skill levels can learn chess basics, practice strategies, solve puzzles, and play friendly matches. The library recommends the club for children ages $1–$2. The club is free, but space is limited and registration is required.",
+      ],
+      [
+        /Learn basic reading, writing, speaking, and listening skills for free! This class meets in person at Hillview Branch Library and is led by a certified English instructor in collaboration with Overfelt Adult Education Center at no cost\. Starts: ([A-Z][a-z]+ \d{1,2}, \d{4}); Meets: ((?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)days); Instructor: Annalisa Hernandez\. Free\./g,
+        "Practice basic English reading, writing, speaking, and listening skills in a free class at Hillview Branch Library. Classes meet in person on $2 beginning $1. Certified English instructor Annalisa Hernandez teaches the class in partnership with Overfelt Adult Education Center.",
+      ],
     ],
     blurb: [
       [
@@ -4983,6 +4993,10 @@ const EDITS = {
       [
         "Practice basic English speaking and listening skills in a beginner class for students, with no registration required.",
         "Practice speaking and listening in this beginner English class. No registration is required.",
+      ],
+      [
+        /Learn basic Vietnamese speaking, reading, writing, spelling, and grammar in a class for kids ages (\d+) to (\d+), with in-person registration at the library\./g,
+        "Kids ages $1 to $2 can practice speaking, reading, and writing in Vietnamese and learn basic spelling and grammar. Register in person at the library.",
       ],
     ],
   },
@@ -6553,6 +6567,50 @@ const EDITS = {
           "County Office of Education and The Reading Program of the Santa Clara County Library District offer this free workshop. No " +
           "registration is required.",
       ],
+      [
+        "Get ready for a bubbly good time! Join us for a mesmerizing bubble show with Miss Molly Bubbles, where the ordinary becomes extraordinary. Witness incredible feats of bubble artistry, from giant bubbles to intricate formations. The show is for all ages.",
+        "Miss Molly Bubbles creates giant bubbles and intricate bubble formations in this show for all ages.",
+      ],
+      [
+        /Due to limited space, we will start handing out free tickets (\d+) minutes before this event\. Groups will be limited to one adult\./g,
+        "Space is limited. The library starts handing out free tickets $1 minutes before the event. Each group may include only one adult.",
+      ],
+      [
+        /Are you a student in grades (K|\d+)-(\d+) who needs help with homework\? Tutors are available to help with homework on Wednesday and Thursday from/g,
+        "Tutors help students in grades $1–$2 with homework on Wednesday and Thursday from",
+      ],
+      [
+        "Please note: As a parent or caregiver, you must stay in the Children's Room while your child participates in the program.",
+        "Parents and caregivers must stay in the Children's Room while their children participate.",
+      ],
+      [
+        "Join us for our monthly Teatime Book Chatter at Saratoga Library. We meet on the third Thursday of each month. This month, we will be discussing Theo of Golden by Allen Levi. Please visit the Adult Reference Desk at Saratoga Library to register and pick up a copy of the book.",
+        "Teatime Book Chatter meets at Saratoga Library on the third Thursday of each month. The group will discuss \"Theo of Golden\" by Allen Levi. Register and pick up a copy at the library's Adult Reference Desk.",
+      ],
+      [
+        /All adult knitters and crocheters are welcome\. No registration is required\. We're always happy to meet someone new, so please feel free to join us\. Meet new friends, start a new project, or finish an old one\. Please note: This is mostly a social group for knitters and crocheters aged (\d+) and older\. It is not intended to be a class for regular knitting and crochet instruction\./g,
+        "Knitters and crocheters ages $1 and older can meet other crafters, start a project, or finish one. The group focuses on socializing. It isn't set up for regular lessons. No registration is required.",
+      ],
+      [
+        /Children are invited to a special yoga experience at Milpitas Library inspired by the Railway Rollick Play Space! Through mindful movement, stretching, and breathing, children will be able to explore the joy of wellness\. For children ages (\d+)-(\d+)\./g,
+        "Children ages $1–$2 can practice mindful movement, stretching, and breathing at Milpitas Library. The Railway Rollick Play Space inspired this yoga session.",
+      ],
+      [
+        "Join us for our monthly Mystery Book Club at Saratoga Library. We meet on the first Monday of each month. This month, we will be discussing Hot Wings and Homicide by Carmela Dutra. The author will be visiting our book club to discuss the Food Truck Mysteries series, the writing process, and all the fun that goes into creating a cozy mystery. Drop by the Adult Reference Desk at Saratoga Library to sign up for the meeting and pick up a copy of the book.",
+        "Saratoga Library's Mystery Book Club meets on the first Monday of each month. The club will discuss \"Hot Wings and Homicide\" by Carmela Dutra. Dutra will join the group to talk about her Food Truck Mysteries series and how she writes cozy mysteries. Sign up and pick up a copy at the library's Adult Reference Desk.",
+      ],
+      [
+        /Join us for our monthly Campbell Book Club at Campbell Library\. We meet on the first Monday of each month at (\d+(?::\d+)? [AP]M)\. For the month of January, we will be discussing A Far-Flung Life by M\.L\. Stedman\. Be ready for a fun and lively discussion! Place a copy of A Far-Flung Life by M\.L\. Stedman on hold or stop by the Campbell Library adult reference desk to pick up a copy of the book\./g,
+        "Campbell Book Club meets at Campbell Library on the first Monday of each month at $1. In January, the group will discuss \"A Far-Flung Life\" by M.L. Stedman. Place the book on hold or pick up a copy at the library's adult reference desk.",
+      ],
+      [
+        "Readers will be able to track their reading through a log and have fun along the way!",
+        "Children can keep a reading log to track their progress.",
+      ],
+      [
+        /A study space for ages (\d+)-(\d+) to get ready for finals\. Come ready to study, then take a breather with short DIY crafts, coloring pages, snacks, and more to help you destress and recharge!/g,
+        "Teens ages $1–$2 can study for finals and take breaks with quick crafts, coloring pages, and snacks.",
+      ],
     ],
     blurb: [
       [", with no registration or sign-up required.", ". No registration is required."],
@@ -6827,6 +6885,34 @@ const EDITS = {
       [
         "Pick up practical tips for supporting your child's early learning skills at a free workshop for parents and caregivers, with no registration needed.",
         "Parents and caregivers can pick up tips for helping children learn at home. The workshop is free, and no registration is required.",
+      ],
+      [
+        /Students in grades (K|\d+)-(\d+) can get homework help from tutors, with walk-ins welcome as space allows and no registration required\./g,
+        "Students in grades $1–$2 can get homework help from tutors without registering. Walk-ins are welcome as space allows.",
+      ],
+      [
+        /Bring your (\d+)-to-(\d+)-year-old to practice fine motor skills at three activity stations\. No registration required\./g,
+        "Children ages $1–$2 can practice fine motor skills at three activity stations. No registration is required.",
+      ],
+      [
+        "Join the monthly mystery book club to talk through Hot Wings and Homicide by Carmela Dutra with fellow readers.",
+        "Discuss Carmela Dutra's \"Hot Wings and Homicide\" at the monthly mystery book club.",
+      ],
+      [
+        "Talk through A Far-Flung Life by M.L. Stedman with fellow readers at the monthly Campbell Book Club meeting.",
+        "Discuss \"A Far-Flung Life\" by M.L. Stedman at the monthly Campbell Book Club meeting.",
+      ],
+      [
+        /Bounce along with nursery rhymes, body rhymes, songs, and short picture books in a Tuesday session for non-walking babies up to (\d+) months and their caregivers\./g,
+        "Babies up to $1 months old who aren't walking yet can join their caregivers on Tuesday for bounces, nursery rhymes, body rhymes, songs, and short picture books.",
+      ],
+      [
+        "Study for finals in a dedicated space for high schoolers, with drinks and snacks available while supplies last.",
+        "High school students can study for finals in a space reserved for them. Drinks and snacks are available while supplies last.",
+      ],
+      [
+        "Play board games all day at a convention-style open gaming event, whether you learn a new game or bring a favorite.",
+        "Learn a new board game or bring a favorite for a full day of convention-style open play.",
       ],
     ],
   },
@@ -7456,6 +7542,30 @@ const EDITS = {
         /Sit for a guided (\d+)-minute meditation led by Sara, open to every experience level\./g,
         "Sara guides a $1-minute seated meditation. All experience levels are welcome.",
       ],
+      [
+        "Settle in at a table with other teens to study for finals, with snacks on hand during the session.",
+        "Teens can share a table to study for finals. Snacks are available.",
+      ],
+      [
+        "Hear children's author Anahita Tamaddon read her book Yalda Night! aloud at a Yalda celebration for families.",
+        "At this family celebration, children's author Anahita Tamaddon reads her book \"Yalda Night!\"",
+      ],
+      [
+        /Join a monthly discussion of a group-chosen graphic novel with fellow readers age (\d+) and up\./g,
+        PALO_ALTO_GRAPHIC_NOVEL_BLURB,
+      ],
+      [
+        /Talk through a group-selected graphic novel with other readers age (\d+) and up at this monthly book club\./g,
+        PALO_ALTO_GRAPHIC_NOVEL_BLURB,
+      ],
+      [
+        /Discuss a group-picked graphic novel for Women's History Month with fellow readers age (\d+) and up\./g,
+        "Readers ages $1 and up can discuss the graphic novel the group chose for Women's History Month.",
+      ],
+      [
+        /Share your take on a graphic novel the group chose, in a monthly discussion for readers age (\d+) and up\./g,
+        PALO_ALTO_GRAPHIC_NOVEL_BLURB,
+      ],
     ],
   },
   "Campbell Recreation": {
@@ -7578,6 +7688,10 @@ const EDITS = {
       ["and join holiday crafts with your family.", "and make holiday crafts with your family."],
       ["Cupertino’s hackathon", "Cupertino's hackathon"],
       ["with a kids fun run too.", "with a kids' fun run too."],
+      [
+        /Run, walk, or hop a (\d+(?:\.\d+)?)-mile course through Cupertino streets, starting and finishing at the Civic Center, with a kids' fun run too\./g,
+        "Run, walk, or hop through Cupertino on a $1-mile course that starts and ends at the Civic Center. Kids can also join a fun run.",
+      ],
     ],
   },
   "City Newsletter": {
@@ -8061,6 +8175,14 @@ const EDITS = {
       [
         "Watch Stanford host North Carolina in a gymnastics meet themed \"Stanford Sticks Together,\" with faculty and staff appreciation.",
         "Watch Stanford host North Carolina in gymnastics. The \"Stanford Sticks Together\" meet honors faculty and staff.",
+      ],
+      [
+        /Watch Chef Michele make classic brown butter chocolate chip cookies step by step, in a demonstration for ages (\d+) and up\./g,
+        "Watch Chef Michele make classic brown butter chocolate chip cookies step by step. The demonstration is for people ages $1 and up.",
+      ],
+      [
+        "Talk about death and dying in a lightly moderated adults-only discussion over tea and snacks, with no registration needed.",
+        "Join a lightly moderated discussion about death and dying over tea and snacks. The group is for adults only. No registration is required.",
       ],
     ],
     description: [
@@ -8757,6 +8879,14 @@ const EDITS = {
       ],
       ["Hear Noelle Henderson perform her senior clarinet recital", "Hear Noelle Henderson give her senior clarinet recital"],
       ["Meet Stack Infrastructure recruiters", "Meet STACK Infrastructure recruiters"],
+      [
+        "Watch San Jose State host Lincoln in men's college basketball, with the game tipping off in the late afternoon.",
+        "San Jose State hosts Lincoln in men's college basketball. Tipoff is in the late afternoon.",
+      ],
+      [
+        "Watch San Jose State take on New Mexico in Mountain West men's basketball from the stands.",
+        "Watch San Jose State face New Mexico in a Mountain West men's basketball game.",
+      ],
     ],
   },
   "Ticketmaster": {
@@ -8913,6 +9043,10 @@ const EDITS = {
         "Dance at The Ritz's Kawaii Rave, a 21-and-up event that requires valid ID at the door.",
       ],
       ["when The Emo Night Tour stops through on Thursday night.", "when The Emo Night Tour comes to town Thursday night."],
+      [
+        "See Hermanos de Leche perform on the San Jose Improv stage, in a show presented in Spanish.",
+        "See Hermanos de Leche perform in Spanish at San Jose Improv.",
+      ],
     ],
   },
   "Mountain Winery": {
@@ -9376,6 +9510,10 @@ const EDITS = {
         "Play Timescape: Charles Dickens' Dilemma, a game-night session at Hohbach Hall on the Stanford campus.",
         "Play Timescape: Charles Dickens' Dilemma at a Stanford game night in Hohbach Hall.",
       ],
+      [
+        "Hear University Organist Robert Huw Morgan play festive seasonal organ works on Sunday afternoon at Stanford, with free admission and donations accepted.",
+        "Hear University Organist Robert Huw Morgan play holiday music at Stanford on Sunday afternoon. Admission is free. Donations are welcome.",
+      ],
     ],
   },
   "NHL": {
@@ -9500,6 +9638,10 @@ const EDITS = {
       [
         "Hear Symphony San Jose perform Ode to Joy at the California Theatre, a concert celebrating the orchestra's 25th Anniversary Season.",
         "Symphony San Jose celebrates its 25th anniversary season with Ode to Joy at the California Theatre.",
+      ],
+      [
+        /Hear Symphony San Jose play at the California Theatre, with the theater's organ featured, during the orchestra's (\d+th) anniversary season\./g,
+        "Symphony San Jose celebrates its $1 anniversary season with a concert featuring the organ at the California Theatre.",
       ],
     ],
   },

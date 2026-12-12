@@ -6522,9 +6522,9 @@ const CORRECTIONS = [
     facts: {
       endTime: "9:00 PM", registration: REGISTRATION_REQUIRED,
       audienceAge: "adult", sourceAudiences: ["Adults, ages 18+"], kidFriendly: false,
-      description: description ?? `Five-session disaster-preparedness academy for adults ages 18+ at ${venue}. ${schedule} Registration is required; all five sessions are needed to graduate.`,
+      description: description ?? `Adults 18 and older can take this five-session disaster preparedness course at ${venue}. ${schedule} Registration is required. Participants must attend all five sessions to graduate.`,
       attendanceNote: `Ages 18+. Open to people who live or work in County Fire's service area. Registration required. Attend all five sessions to graduate. ${schedule} Residents get registration priority.`,
-      blurb: blurb ?? `Start County Fire's five-session CERT academy at ${venue}; ages 18+ and advance registration required.`,
+      blurb: blurb ?? `Adults 18 and older must register in advance for County Fire's five-session CERT academy at ${venue}.`,
     },
   })),
   // Both exact November 15 ticket instances say sold out and offer a waitlist.
