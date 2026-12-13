@@ -56,6 +56,40 @@ test("library audience labels survive sparse or misleading descriptions", () => 
   assert.equal(classifyAudienceAge({ title: "A library program", sourceAudiences: ["Unknown label"] }), "all");
 });
 
+test("county library programs for young children keep their age group under the family tag", () => {
+  const family = "Kids: Family Events";
+  const program = (title, description, ...labels) => classifyAudienceAge({
+    title, description, source: "Santa Clara County Library", sourceAudiences: [family, ...labels],
+  });
+  // Check both the library's descriptions at ingestion and the reviewed display text.
+  for (const [title, label, descriptions] of [
+    ["Toddler Storytime", "Kids: Toddlers", ["Stories for early walkers, 1s, and 2s."]],
+    ["Preschool Storytime", "Kids: Preschoolers", ["For children 3-5 and their caregivers."]],
+    ["Baby Sign and Sing", "Kids: Babies", [
+      "This program is for infants and prewalking babies only, ages 0-12 months.",
+      "This program is for infants and prewalking babies ages 0–12 months only.",
+    ]],
+    ["Merry Pixie Pages", "Kids: Preschoolers", [
+      "Perfect for children 0-5 and their families.",
+      "Children ages 0 to 5 and their families can enjoy stories.",
+    ]],
+    ["Noon Year's Eve!", "Kids: Toddlers", [
+      "This family program is designed for those with kids ages 2-8.",
+      "This free program is designed for families with children ages 2–8.",
+    ]],
+  ]) {
+    for (const description of descriptions) {
+      assert.equal(program(title, description, label), "kids", title);
+      assert.equal(program(title, description, label, "Adults"), "all", title);
+      assert.equal(program(title, description, label, "All Ages"), "all", title);
+    }
+  }
+  assert.equal(program("Toddler Storytime", "All ages are welcome.", "Kids: Toddlers"), "all");
+  assert.equal(program("Winter Holiday Movie: Home Alone", "Families are invited."), "all");
+  assert.equal(program("Winter Magic", "Crafts for kids ages 2-8. All ages welcome.", "Kids: Toddlers"), "all");
+  assert.equal(program("Family Day", "Free tickets for children ages 0–5 and their families.", "Kids: Babies"), "all");
+});
+
 test("21+ trailing-context variants all classify as adult", () => {
   // These all need to fire — they're what real Ticketmaster blurbs look like.
   // The pre-fix regex required a word char after "+", which made all of

@@ -140,6 +140,25 @@ export function audienceLabelsInviteKids(sourceAudiences) {
     && !labels.some((label) => ADULT_AUDIENCE_LABEL.test(label));
 }
 
+// The county library also tags child-and-caregiver activities as family events.
+// Require both a specific children's label and a program aimed at that age.
+// A family movie, ticket discount or craft station alone is not an age limit.
+const CHILD_RANGE = String.raw`\b(?:children|kids) (?:ages? )?${KIDS_AGE}\s*(?:[-–]|to)\s*${KIDS_AGE}\b`;
+const CHILDREN_WITH_CAREGIVERS = new RegExp("(?:^|\\b(?:perfect|suitable|designed|storytime is) for )" + CHILD_RANGE + " and their (?:families|caregivers)\\b", "i");
+const PROGRAM_FOR_FAMILIES = new RegExp("program is designed for (?:families|those) with " + CHILD_RANGE, "i");
+
+function countyChildProgram(event, labels) {
+  if (event.source !== "Santa Clara County Library" || !labels.includes("Kids: Family Events")
+      || !labels.every(label => label.startsWith("Kids: "))
+      || !labels.some(label => /^Kids: (?:Babies|Toddlers|Preschoolers)$/.test(label))) return false;
+  const description = event.description || "";
+  if (/\b(?:all ages (?:are )?welcome|open to (?:all ages|everyone))\b/i.test(description)) return false;
+  return /^(?:Toddler|Preschool) Story ?time$/i.test(event.title)
+    || /\bpre[- ]?walking babies (?:ages? \d+[-–]\d+ months )?only\b/i.test(description)
+    || CHILDREN_WITH_CAREGIVERS.test(description)
+    || PROGRAM_FOR_FAMILIES.test(description);
+}
+
 export function classifyAudienceAge(event) {
   // Structured library audience labels are the program's intended audience.
   // Prose may discuss families or childcare without inviting those audiences.
@@ -148,6 +167,7 @@ export function classifyAudienceAge(event) {
     || KIDS_SIGNALS.some((pattern) => pattern.test(label)));
   const sourceAdults = labels.some((label) => /\b(?:adults?|seniors?)\b/i.test(label));
   const sourceAll = labels.some((label) => /\b(?:all ages|everyone|famil(?:y|ies))\b/i.test(label));
+  if (countyChildProgram(event, labels)) return "kids";
   if (sourceAll || (sourceKids && sourceAdults)) return "all";
   if (sourceKids) return "kids";
   if (sourceAdults) return "adult";
