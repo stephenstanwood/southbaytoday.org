@@ -195,6 +195,10 @@ const SJPL_EASY_TECH_VOICE_ASSISTANT_COPY = "On November 28, learn to turn on an
 // Description normalization can split the already-correct spelling into "VE Xcode".
 const SJPL_VEXCODE_EDIT = [/\b(?:VEX\s*code|VE Xcode)\b/gi, "VEXcode"];
 const SJPL_MOEMS_EDIT = [/\bMoems(?= (?:Math Olympiad|math competition|competition)\b)/gi, "MOEMS"];
+const SJPL_EDENVALE_CAPACITY_EDIT = [
+  /This event will be happening at the Edenvale Branch Library and will be limited to the first ([\w-]+) participants only\./g,
+  "The session at Edenvale Branch Library is limited to the first $1 participants.",
+];
 const SJPL_BRANCH_BUDDY_TASKS = [
   "Book cover cleaning – Use disinfecting wipes to reinvigorate dingy books.",
   "Bookshelves – Dust shelves and organize library materials.",
@@ -552,6 +556,7 @@ const EDITS = {
       [/^Wacky Wednesdays: Polar Bear craft$/gi, "Wacky Wednesdays: Polar Bear Craft"],
     ],
     attendanceNote: [
+      SJPL_EDENVALE_CAPACITY_EDIT,
       SJPL_FRONT_DESK_TICKET_EDIT,
       ...appendedNoteEdits(
         "Appointments are optional. Walk-ins may start between 3 and 4:30 PM if space is available.",
@@ -639,6 +644,7 @@ const EDITS = {
       ],
     ],
     description: [
+      SJPL_EDENVALE_CAPACITY_EDIT,
       [
         "Santa will be making a special appearance at the library to hear from all the children visiting. " +
           "Have your Christmas wishes ready to share with him. " +
@@ -4932,6 +4938,111 @@ const EDITS = {
           "background.",
         "The presentation is designed for people with little or no technical background.",
       ],
+      [
+        "Storytime is a fun and interactive experience for a mix of ages. The whole family can take part in early literacy " +
+          "activities such as stories, songs, rhymes, fingerplays, and movement activities. Children of all ages and their " +
+          "parents or caregivers can enjoy reading and learning together.",
+        "Children of all ages and their families or caregivers can build early literacy skills through stories, songs, " +
+          "rhymes, fingerplays, and movement.",
+      ],
+      [
+        "Stay after storytime for our Stay and Play session, where kids can enjoy hands-on activities, toys, and social " +
+          "playtime together.",
+        "After storytime, children can play together with toys and try hands-on activities at Stay and Play.",
+      ],
+      [
+        /^Join your community to help beautify your Edenvale Branch Library\. Take part in this opportunity to Volunteer Away Your Fines at a rate of (\$\d+(?:\.\d{2})?) per hour\. This is a perfect opportunity for anyone who is interested in volunteering away their library fines or gaining service hours for school or work, or who just wants to volunteer\./g,
+        "Help spruce up the library. You can work off library fines at $1 per hour, earn service hours for school or work, " +
+          "or simply volunteer.",
+      ],
+      [
+        /Details and Requirements: Must arrive by (\d{1,2}:\d{2} [ap]\.m\.) to sign in at the Information Desk; Must sign a waiver form provided \(parents must sign for those under the age of (\d+)\); Must be able to commit to the full session \((\d{1,2}:\d{2} [ap]\.m\.) to (\d{1,2}:\d{2} [ap]\.m\.)\); anyone under the age of (\d+) must volunteer alongside a parent\/guardian; No experience or special skills necessary; Training and supplies will be provided\./g,
+        "Arrive by $1 to sign in at the information desk. Sign the provided waiver. A parent must sign for anyone under $2. " +
+          "Volunteers must stay for the full session, from $3 to $4 Anyone under $5 must volunteer with a parent or guardian. " +
+          "No experience or special skills are needed. Training and supplies are provided.",
+      ],
+      [
+        "Join local artist Kristina Eng for a cheerful watercolor workshop creating a handmade winter greeting card.",
+        "Paint a winter greeting card with local artist Kristina Eng.",
+      ],
+      [
+        /Each participant will create one folded (\d+)×(\d+)" watercolor card from (\d+)×(\d+)" watercolor paper, perfect for sharing warm wishes with friends or family\./g,
+        "You'll make one folded $1-by-$2-inch card from a $3-by-$4-inch sheet of watercolor paper.",
+      ],
+      [
+        "They can also help you submit an online job application or a government document, or learn to use a new online " +
+          "tool.",
+        "They can also show you how to submit a job application or government document online. You can ask for help learning " +
+          "a new online tool, too.",
+      ],
+      [
+        "Advance registration is encouraged. Drop-ins are also considered.",
+        "The library encourages advance registration when spots are available. Drop-ins are also considered.",
+      ],
+      [
+        "Bilingual family storytime is geared for a mix of ages and invites the entire family to participate in early " +
+          "literacy activities such as stories, rhymes, fingerplays, and movement activities.",
+        "Families can build early literacy skills together through bilingual stories, rhymes, fingerplays, and movement. " +
+          "Children of different ages are welcome.",
+      ],
+      [
+        /After storytime, families are invited to Stay & Play\. Age-appropriate toys are available for (\d+) minutes after storytime\./g,
+        "Stay & Play follows storytime, with age-appropriate toys available for $1 minutes.",
+      ],
+      [
+        /Storytime: (\d{1,2}:\d{2}) - (\d{1,2}:\d{2}) am; Stay & Play: \2 - (12:\d{2}) pm\./g,
+        "Storytime runs from $1 to $2 a.m. Stay & Play runs from $2 a.m. to $3 p.m.",
+      ],
+      [
+        "Learn how these practices can support the emotional well-being of cancer patients and caregivers while gaining " +
+          "valuable cancer awareness information.",
+        "The session covers cancer awareness and how these practices can support the emotional well-being of people with " +
+          "cancer and their caregivers.",
+      ],
+      [
+        "Santa's elves need help to silence jingle bells! Join us for Mission Jingle Bells where each participant will " +
+          "receive a clear plastic fillable ornament and a single jingle bell. Participants will get to choose from a variety " +
+          "of materials to see what will help muffle the jingle bell's sound.",
+        "Help Santa's elves silence jingle bells! In Mission Jingle Bells, each participant gets a clear, fillable plastic " +
+          "ornament and one bell. Try different materials to see which ones muffle the sound.",
+      ],
+      [
+        /Recommended for children ages (\d+)-(\d+)\. Parents and caregivers are welcome to accompany their child\./g,
+        "The program is recommended for children ages $1–$2. Parents and caregivers are welcome to accompany their child.",
+      ],
+      [
+        "This program is held in person at Alviso Branch Library. English Language Learners (ELL) Conversation Clubs create " +
+          "a welcoming and respectful environment for adult learners of English to practice their English conversation skills. " +
+          "Clubs meet bi-weekly with a trained facilitator courtesy of Alviso Branch Library.",
+        "Adults learning English can practice speaking together in person at Alviso Branch Library. The club meets biweekly " +
+          "in a welcoming, respectful setting with a trained facilitator provided by the library.",
+      ],
+      [
+        "Join us for socializing, finding new friends, networking, making jokes, learning to play Dungeons & Dragons, and " +
+          "having fun with art! Insiders programs are geared towards teens and adults with developmental and intellectual " +
+          "disabilities.",
+        "Meet new friends, network, share jokes, learn to play Dungeons & Dragons, and make art. Insiders programs are " +
+          "designed for teens and adults with developmental and intellectual disabilities.",
+      ],
+      [
+        /Intended for ages (\d+)-(\d+), but all families are welcome\. This week we'll be making flying reindeer! Let's see whose will fly the farthest!/g,
+        "The club is designed for ages $1–$2, but all families are welcome. This week, build flying reindeer and see which " +
+          "one flies the farthest.",
+      ],
+      [
+        /Join us for a fun afternoon of stories and a craft for children ages (\d+)[-–](\d+) years in the picture book area\./g,
+        "Children ages $1–$2 can enjoy stories and a craft in the picture book area.",
+      ],
+      [
+        /This monthly program will take place on the (\d+(?:st|nd|rd|th) [A-Z][a-z]+day) of the month, focusing on a special subject: September: Back-to-School; October: Halloween; November: Thanksgiving; and December: Santa \/ holidays\./g,
+        "The program meets on the $1 of each month. Themes include going back to school in September, Halloween in October, " +
+          "Thanksgiving in November, and Santa and the holidays in December.",
+      ],
+      [
+        /Our Nintendo Switch console is available for teens to play after school\. Controllers and games may be checked out at the Information Desk for in-library use only\. For teens (\d+)[-–](\d+)\./g,
+        "Teens ages $1–$2 can play Nintendo Switch after school. Check out controllers and games at the information desk for " +
+          "use only in the library.",
+      ],
     ],
     blurb: [
       [
@@ -5657,6 +5768,40 @@ const EDITS = {
       [
         "Pose for pictures with Santa using your own camera or phone, and take home treats for the kids.",
         "Bring your camera or phone for photos with Santa. Kids can take home treats.",
+      ],
+      [
+        "Join a family storytime with stories, songs, rhymes, fingerplays, and movement activities, planned for a mix of " +
+          "ages.",
+        "Families with children of different ages can enjoy stories, songs, rhymes, fingerplays, and movement together.",
+      ],
+      [
+        "Join us for stories, songs, and rhymes with the family, then stay after for open play.",
+        "Bring the family for stories, songs, and rhymes, then stay for open play.",
+      ],
+      [
+        "Join the whole family for bilingual stories, rhymes, fingerplays, and movement activities, then stay for play time " +
+          "afterward at Hillview Library on Thursday morning.",
+        "Join other families at Hillview Library on Thursday morning for bilingual stories, rhymes, fingerplays, and " +
+          "movement. Stay afterward to play.",
+      ],
+      [
+        "Sit down with a HICAP counselor for a free one-on-one session on your Medicare and Medi-Cal questions, booked ahead " +
+          "by phone.",
+        "Call ahead to book a free one-on-one session with a HICAP counselor about Medicare and Medi-Cal.",
+      ],
+      [
+        "Learn simple breathing exercises, mindfulness, and meditation techniques for easing stress and anxiety, in a " +
+          "session tied to cancer awareness.",
+        "In this cancer awareness session, learn breathing, mindfulness, and meditation techniques to help ease stress and " +
+          "anxiety.",
+      ],
+      [
+        "Pair up one-on-one with a volunteer reading buddy to build confidence and skills as a young reader.",
+        "Young readers can practice one-on-one with a volunteer to build reading skills and confidence.",
+      ],
+      [
+        /Build flying reindeer in a drop-in STEM club for ages (\d+) to (\d+), then see whose flies the farthest\./g,
+        "Kids ages $1 to $2 can build flying reindeer at this drop-in STEM club and see which one flies the farthest.",
       ],
     ],
   },
@@ -7572,6 +7717,21 @@ const EDITS = {
         /Join the Freedom Readers Book Club if you're in grades (\d+) to (\d+)! This month's book is/g,
         "This month's Freedom Readers Book Club pick for grades $1–$2 is",
       ],
+      [
+        /Children are invited to a special yoga experience at Saratoga Library inspired the Redwood Romp Play Space! Through mindful movement, stretching, and breathing, children will be able to explore the joy of wellness\. For children ages (\d+)[-–](\d+)\./g,
+        "Saratoga Library's yoga class is inspired by the Redwood Romp Play Space. Children ages $1–$2 can practice mindful " +
+          "movement, stretching, and breathing.",
+      ],
+      [
+        /^([A-Z][a-z]+day, [A-Z][a-z]+ \d{1,2}, \d{4}), (Room [\dA-Z-]+) Follow the story of Odysseus/g,
+        "The workshop takes place on $1, in $2. Follow the story of Odysseus",
+      ],
+      [
+        "Feel the anger and compassion of the Greek Gods and narrowly escape danger waiting in the depths of the sea and in " +
+          "the paradise of unexplored islands.",
+        "Along the way, he faces both the anger and the compassion of the Greek gods. He narrowly escapes danger in the " +
+          "depths of the sea and on unexplored islands.",
+      ],
     ],
     blurb: [
       [", with no registration or sign-up required.", ". No registration is required."],
@@ -7964,6 +8124,16 @@ const EDITS = {
         "Students in grades K–$1 can visit Saratoga Library at $2 for free homework help from college volunteers.",
       ],
       [/\bgrades K-(\d{1,2})(?= can (?:build|drop in)\b| at Milpitas Library\b)/g, "grades K–$1"],
+      [
+        /Bring your (\d+)-to-(\d+)-year-old for kids' yoga with stretching, breathing, and mindful movement inspired by the Redwood Romp Play Space\./g,
+        "Kids ages $1–$2 can try yoga stretches, breathing exercises, and mindful movement inspired by the Redwood Romp Play " +
+          "Space.",
+      ],
+      [
+        "Hear Joss Lee trace Odysseus's ten-year voyage home from the Trojan War and connect it to the hero's journey, in a " +
+          "teen workshop.",
+        "In this teen workshop, Joss Lee connects Odysseus's ten-year voyage home from the Trojan War to the hero's journey.",
+      ],
     ],
   },
   "Children's Discovery Museum": {
@@ -8546,6 +8716,25 @@ const EDITS = {
         "Get help navigating the City of Palo Alto Library website or downloading and using the new PACL app. You can also ask about " +
           "Wi-Fi, printing, and email setup. Staff can walk you through computer basics, including how to install and use common apps.",
       ],
+      [
+        "It's the year of the goat! In this workshop, folks will make a felt goat for Lunar New Year. We will only be hand " +
+          "sewing in this workshop.",
+        "Celebrate the Year of the Goat by making a felt goat for Lunar New Year. You'll do all the sewing by hand.",
+      ],
+      [
+        "In this hand sewing workshop, folks will learn how to make a flower pin that can be worn as a brooch or pinned to a " +
+          "bag/backpack.",
+        "Learn to sew a flower pin by hand. Wear it as a brooch or pin it to a bag or backpack.",
+      ],
+      [
+        "Open to teens and adults only. The workshop is suitable for the advanced beginner, intermediate, or advanced " +
+          "sewist. Knowledge of hand sewing and the sewing machine is required. You should know how to thread the machine, " +
+          "fill the bobbin, and use the backstitch, and you should understand the various other parts and functions of the " +
+          "sewing machine.",
+        "Only teens and adults may attend. The workshop is suitable for advanced beginners and those with more sewing " +
+          "experience. You must know how to sew by hand and use a sewing machine. You should be familiar with the machine's " +
+          "parts and functions and know how to thread it, fill the bobbin, and backstitch.",
+      ],
     ],
     blurb: [
       [
@@ -8748,6 +8937,10 @@ const EDITS = {
         /Practice English grammar, pronunciation, and idioms in an in-person (\d+)-week class at Mitchell Park Library on Friday afternoons\./g,
         "Practice English grammar, pronunciation, and idioms in this $1-week class. It meets in person at Mitchell Park Library on Friday " +
           "afternoons.",
+      ],
+      [
+        "Hand sew a flower pin you can wear as a brooch or clip to a backpack, in a workshop for teens and adults.",
+        "Teens and adults can hand-sew a flower pin to wear as a brooch or attach to a backpack.",
       ],
     ],
   },
@@ -11323,6 +11516,10 @@ export function polishReviewedEventCopy(event) {
       /\s*Tai Chi improves strength, flexibility, aerobic conditioning, and balance\. It['’]s been proven to improve cardiovascular fitness, lower blood pressure, prevent falls, and help people who have arthritis\./i,
       "",
     ).trim();
+    if (next.description.includes("Join us at Tully Library every Thursday for an hour of Tai Chi exercises.")
+        && next.blurb === "Move through an hour of Tai Chi exercises built to boost balance, flexibility, and cardiovascular fitness.") {
+      next.blurb = "Join other seniors for an hour of tai chi at Tully Library.";
+    }
   }
   // The library keeps this boilerplate in its description after registration fills or closes.
   const signupNote = `${SJPL_ONLINE_SIGNUP_COPY} Space is limited.`;

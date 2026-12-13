@@ -485,6 +485,8 @@ const libraryRangesAndTourDates = JSON.parse(readFileSync(new URL("./fixtures/re
 audits.push(libraryRangesAndTourDates);
 const techHelpAndReading = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-12-tech-help-and-reading.json", import.meta.url)));
 audits.push(techHelpAndReading);
+const workshopsAndVolunteering = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-12-library-workshops-and-volunteering.json", import.meta.url)));
+audits.push(workshopsAndVolunteering);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -1330,6 +1332,7 @@ test("reviewed event descriptions preserve registration and walk-in signals", ()
     ...libraryProgramsAndBookFair.cases, ...cupertinoAndClasses.cases,
     ...stageBooksAndMass.cases, ...libraryWorkshopsAndSocial.cases,
     ...libraryAdmissionAndActivities.cases, ...libraryRangesAndTourDates.cases, ...techHelpAndReading.cases,
+    ...workshopsAndVolunteering.cases,
   ].filter(r => r.field === "description")) {
     for (const occurrence of row.events) {
       const event = { ...occurrence, source: row.source, description: row.refreshed };
@@ -1562,6 +1565,37 @@ test("library copy keeps revised grades, game hours, room deadlines and course l
   }
 });
 
+test("library workshops and volunteering keep new times, ages, rates, rooms and contact details", () => {
+  for (const [title, revise] of [
+    ["Volunteer Away Your Fines", text => text.replace("$20", "$25").replace("first five", "first six")
+      .replace("4:45 p.m.", "3:40 p.m.").replace("5:00 p.m.", "4:00 p.m.").replace("6:00 p.m.", "5:30 p.m.")
+      .replace("18", "17").replace("15", "14").replace("808-3036", "555-0123")],
+    ["Bilingual Family Storytime", text => text.replaceAll("11:30", "11:40").replace("30 minutes", "20 minutes")],
+    ["Mindful Movement", text => text.replace(/6[-–]10/, "7–11")],
+    ["Teen Story Workshop", text => text.replace("January 16", "January 23").replace("Room 201", "Room 305B")],
+    ["Winter Greetings", text => text.replace("3×5", "4×6").replace("3-by-5", "4-by-6")],
+    ["Afterschool Stories", text => text.replace("3rd Wednesday", "2nd Friday")],
+  ]) {
+    const row = workshopsAndVolunteering.cases.find(c => c.field === "description" && c.events[0].title.startsWith(title));
+    const suffix = " Check the calendar for updates.";
+    const event = { ...row.events[0], source: row.source, description: revise(row.refreshed) + suffix };
+    assert.notEqual(event.description, row.refreshed + suffix);
+    const expected = { ...event, description: revise(latestReviewedCopy(row)) + suffix };
+    assert.deepEqual(polishReviewedEventCopy(event), expected);
+    assert.deepEqual(polishReviewedEventCopy(expected), expected);
+  }
+});
+
+test("Tully's cached tai chi preview follows the matching session only", () => {
+  const row = workshopsAndVolunteering.cases.find(c => c.events[0].title === "Tai Chi for Seniors");
+  const event = { ...row.events[0], source: row.source, blurb: row.refreshed };
+  for (const changed of [
+    { ...event, description: "This week's class lasts 45 minutes." },
+    { ...event, blurb: "Practice tai chi in the library's community room." },
+    { ...event, venue: "Another Library" },
+  ]) assert.deepEqual(polishReviewedEventCopy(changed), changed);
+});
+
 test("the line dancing introduction preserves the instructor's current experience guidance", () => {
   const row = techHelpAndReading.cases.find(c => c.field === "description" && c.events[0].title.startsWith("Line Dancing"));
   const note = " Some line dancing experience is preferred but not required.";
@@ -1627,6 +1661,7 @@ test("December 11 and 12 copy survives a second normalization pass and stays wit
     ...libraryProgramsAndBookFair.cases, ...bookClubAndHolidayEvents.cases, ...storytimeAndSignups.cases,
     ...cupertinoAndClasses.cases, ...stageBooksAndMass.cases, ...libraryWorkshopsAndSocial.cases,
     ...libraryAdmissionAndActivities.cases, ...libraryRangesAndTourDates.cases, ...techHelpAndReading.cases,
+    ...workshopsAndVolunteering.cases,
   ]) {
     const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(other), other);
