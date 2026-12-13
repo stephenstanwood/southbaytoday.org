@@ -7,7 +7,8 @@ import {
   findNextCouncilMeeting, isSubstantiveItem,
   publishableMeetings, withPaloAltoPreviews,
 } from './generate-upcoming-meetings.mjs';
-import { confirmMeeting, ptDateISO } from './lib/civic-meetings.mjs';
+import { confirmMeeting, ptDateISO, recentLegistarDenial } from './lib/civic-meetings.mjs';
+import { checkRetainedCouncilDates } from './lib/docket-city-digest.mjs';
 import { nextCouncilMeeting } from '../src/lib/south-bay/nextCouncilMeeting.mjs';
 import { agendaPreview, extractLegistarPublicTitles, extractPdfAgendaTitles, withPrimeGovPreview } from './lib/upcoming-council-agendas.mjs';
 import { fetchLosGatosMeeting, LOS_GATOS_MEETINGS_PAGE, losGatosScheduleDates, losGatosScheduleUrl,
@@ -352,6 +353,81 @@ test('an empty, invalid or denied Sunnyvale subscription preserves the existing 
   const expired = sunnyvaleCalendarSchedule(sunnyvaleIcal, '2027-04-15');
   assert.equal(expired.meeting, null);
   assert.match(expired.detail, /did not confirm a future public council meeting/);
+});
+
+test('a scoped rerun reuses only a recent paired denial and still checks the municipal calendar', async t => {
+  const observedAt = '2026-12-13T05:36:09Z';
+  const now = new Date('2026-12-13T11:30:00Z');
+  const detail = 'Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403: https://mountainview.legistar.com/Calendar.aspx';
+  const denial = recentLegistarDenial({ detail: detail + ' | old archive finding' }, observedAt, now);
+  assert.deepEqual(denial, { observedAt, detail });
+  for (const value of [detail.replace('403', '503'), 'Legistar Web API: HTTP 403', undefined]) {
+    assert.equal(recentLegistarDenial({ detail: value }, observedAt, now), null);
+  }
+  assert.equal(recentLegistarDenial({ detail }, '2026-12-13T12:00:00Z', now), null);
+  const requests = [];
+  t.mock.method(globalThis, 'fetch', async url => { requests.push(url); throw Error('unexpected request'); });
+  const config = LEGISTAR_CITIES.find(c => c.city === 'mountain-view');
+  const schedule = await fetchLegistarCitySchedule(config, '2026-12-13', denial);
+  const { health } = cityMeetingOutcome('Legistar', schedule, null, '2026-12-13');
+  assert.equal(health.status, 'error');
+  assert.equal(health.legistarDeniedAt, observedAt);
+  assert.equal(recentLegistarDenial(health, now.toISOString(), new Date('2026-12-13T17:36:09Z')), null);
+  const cancellations = [{ date: '2026-12-15', scheduledTime: '18:30' }];
+  const city = { ...config, fetchMunicipalSchedule: async () => ({ cancellations }) };
+  assert.deepEqual((await fetchLegistarCitySchedule(city, '2026-12-13', denial)).cancellations, cancellations);
+  assert.deepEqual(requests, []);
+});
+
+test('Mountain View test meetings cannot become upcoming meetings through the feed or calendar', async t => {
+  const config = LEGISTAR_CITIES.find(c => c.city === 'mountain-view');
+  const html = '<table id="x_gridUpcomingMeetings_ctl00"><tr id="x_gridUpcomingMeetings_ctl00__0">' +
+    '<td>City Council</td><td>12/11/2026</td><td></td><td>3:00 PM</td>' +
+    '<td>Chambers<br><em>TEST MEETING</em></td><td>Meeting details</td><td>Final</td></tr></table>';
+  t.mock.method(globalThis, 'fetch', async url => url.includes('Calendar.aspx') ? new Response(html) :
+    Response.json([{ EventId: 3672, EventDate: '2026-12-11', EventTime: '3:00 PM',
+      EventBodyName: 'City Council', EventComment: 'TEST MEETING', EventAgendaStatusName: 'Final' }]));
+  const schedule = await fetchLegistarCitySchedule(config, '2026-12-10');
+  assert.equal(schedule.meeting, null);
+  assert.deepEqual(schedule.cancellations, []);
+  assert.equal(schedule.detail, '');
+});
+
+test('the archive flags changes without replacing Santa Clara’s confirmed public time or treating a closed block as public', async t => {
+  const config = LEGISTAR_CITIES.find(c => c.city === 'santa-clara');
+  const date = '2026-12-15', today = '2026-12-13';
+  const source = 'https://santaclara.legistar.com/MeetingDetail.aspx?LEGID=4896';
+  const slot = confirmMeeting({ date, bodyName: config.body, startTime: '19:00', closedSession: false, url: source },
+    { provider: 'City calendar', sourceUrl: source });
+  const original = structuredClone(slot);
+  const row = { ext_id: '4896', body_name: config.body, date, time: '5:30 PM', status: 'Final', source_url: source, item_count: 2 };
+  let rows = [row], comment = '', time = '7:00 PM';
+  t.mock.method(globalThis, 'fetch', async url => {
+    if (url.endsWith('/robots.txt')) return new Response('User-agent: *\nAllow: /\n');
+    if (url.includes('/api/')) return Response.json({ results: rows });
+    if (url.endsWith('/meetings')) return new Response(`<a href="/ca/santa-clara/meeting/531312">
+      <span class="row-title">${config.body}</span><span class="row-meta">Dec 15, 2026</span></a>`);
+    return new Response(`<h1 class="doc">${config.body}</h1><div class="docmeta"><span>December 15, 2026</span>
+      <span>5:30 PM</span><span>Final</span><span>${comment}</span></div><a href="${source}">Official record ↗</a>
+      <h2 class="sec">Agenda — 2 items</h2><ol class="agenda">
+      <li id="item-1"><span class="num">1</span><span class="t">Closed Session - 5:30 PM | Regular Meeting - ${time}</span></li>
+      <li id="item-2"><span class="num">2</span><span class="t">Meeting disclosures</span></li></ol>`);
+  });
+  const check = () => checkRetainedCouncilDates(config, [slot], today);
+  assert.match(await check(), /agenda lists 19:00 PT/);
+  time = '7:30 PM';
+  assert.match(await check(), /public time differs \(19:30 PT\)/);
+  comment = 'CANCELLED';
+  assert.match(await check(), /check cancellation/);
+  for (const changes of [{ status: 'Postponed' }, { location: 'Meeting Cancelled' }, { time: 'Canceled' }]) {
+    rows = [{ ...row, ...changes }];
+    assert.match(await check(), /possible cancellation/);
+  }
+  rows = [{ ...row, date: '2026-12-14' }];
+  assert.match(await check(), /no matching council listing.*additional council listing/);
+  rows = [row, { ...row, ext_id: '5226' }];
+  assert.match(await check(), /ambiguous/);
+  assert.deepEqual(slot, original);
 });
 
 test('an explicit Legistar cancellation still clears a published date during a calendar failure', async t => {
