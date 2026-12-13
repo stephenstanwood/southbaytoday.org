@@ -1386,6 +1386,20 @@ test("Ticketmaster dance-music classifications keep club nights in Music", () =>
   assert.equal(mapTicketmasterEvent({ ...show, name: "Ballet Dance Performance", classifications: [arts] }).category, "arts");
 });
 
+test("Ticketmaster music dance parties stay in Music even outside Dance/Electronic", () => {
+  // Discovery rZ7HnEZ1A4v_4S, January 8 at The Ritz.
+  const party = ticketmasterEvent({
+    name: "Love In The Club: 2000's Hip Hop & R&B Dance Party",
+    classifications: [{ segment: { name: "Music" }, genre: { name: "Hip-Hop/Rap" } }],
+  });
+  assert.equal(mapTicketmasterEvent(party).category, "music");
+  const performance = ticketmasterEvent({
+    name: "Dance Party",
+    classifications: [{ segment: { name: "Arts & Theatre" }, genre: { name: "Dance" } }],
+  });
+  assert.equal(mapTicketmasterEvent(performance).category, "arts");
+});
+
 test("TicketWeb's explicit sold-out title reaches the existing attendance gate", () => {
   for (const name of [
     "SOLD OUT Tauren Wells: Air1 Worship Now Tour - San Jose, CA",

@@ -2555,6 +2555,10 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#1d4ed8",
     url: "https://www.gatik.ai",
   },
+  // Celera's announcement confirms its Santa Clara headquarters and the sole investor.
+  // https://www.prnewswire.com/news-releases/celera-semiconductor-announces-the-closing-of-a-30m-series-b-financing-round-302858003.html
+  // Automated analog layout tools already existed before this round.
+  // https://community.cadence.com/cadence_blogs_8/b/cic/posts/apr-automated-place-and-route-for-virtuoso-studio
   {
     id: "celera-semiconductor-series-b",
     name: "Celera Semiconductor",
@@ -2564,7 +2568,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     amount: "$30M",
     date: "2026-08-25",
     tagline:
-      "Digital chip design got automated decades ago; analog never did, and it is still largely drawn by hand by a shrinking population of specialists. Celera's answer is Nesto, a patented library of digital twins of analog functions that lets software do the work — the company says it can deliver full-custom or standard analog parts in a fraction of the time a traditional semiconductor company takes. Maverick Silicon, already Celera's largest investor, funded the entire $30M Series B on its own. The money accelerates the AI design-automation roadmap and customer projects, and expands the SiliconGate product-development and design-automation team in Portugal that Celera acquired, alongside new analog and AI design hires in California under CEO Patrick Brockett.",
+      "Celera uses Nesto, its patented library of digital models of analog circuit functions, to automate chip design. The company says this helps it deliver custom and standard analog chips faster. Maverick Silicon, already Celera's largest investor, funded the entire $30M Series B. Celera said the money would support its design software and customer projects. CEO Patrick Brockett said Celera was also expanding SiliconGate's team in Portugal after acquiring the company.",
     color: "#7c3aed",
     url: "https://www.celerasemi.com",
   },

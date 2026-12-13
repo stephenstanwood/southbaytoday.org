@@ -7197,10 +7197,11 @@ function mapTicketmasterEvent(e) {
   const [classification] = classifications;
   const genre = classification?.genre?.name || "";
   const segment = classification?.segment?.name || "";
-  // A music listing can carry Dance/Electronic as a secondary classification.
-  // Use that source genre for club nights before the performing-arts keywords.
-  const isDanceMusic = classifications.some(item =>
-    item?.segment?.name === "Music" && item.genre?.name === "Dance/Electronic");
+  // Dance parties also run under Hip-Hop/Rap and other music genres.
+  // Check the seller's segment before "dance" triggers the arts rule.
+  const isDanceMusic = (segment === "Music" && /\bdance\s+party\b/i.test(e.name || ""))
+    || classifications.some(item =>
+      item?.segment?.name === "Music" && item.genre?.name === "Dance/Electronic");
   // Keep music tours in Music even when the venue name contains "Theatre".
   const isMusicTour = segment === "Music" && /\bworld\s+tour\b/i.test(e.name || "");
 
