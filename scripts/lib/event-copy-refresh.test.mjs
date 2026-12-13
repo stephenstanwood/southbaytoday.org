@@ -498,6 +498,8 @@ audits.push(presenterClaims);
 const readingGroupsAndAdmission = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-12-reading-groups-and-admission.json", import.meta.url)));
 audits.push(readingGroupsAndAdmission);
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-12-trust.json", import.meta.url))));
+const studySpacesAndCityPrograms = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-12-study-spaces-and-city-programs.json", import.meta.url)));
+audits.push(studySpacesAndCityPrograms);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -1400,7 +1402,7 @@ test("reviewed event descriptions preserve registration and walk-in signals", ()
     ...libraryAdmissionAndActivities.cases, ...libraryRangesAndTourDates.cases, ...techHelpAndReading.cases,
     ...workshopsAndVolunteering.cases, ...libraryAttendanceAndWorkshops.cases,
     ...performancesWorkshopsAndHours.cases, ...ticketsStorytimesAndExhibits.cases, ...presenterClaims.cases,
-    ...readingGroupsAndAdmission.cases,
+    ...readingGroupsAndAdmission.cases, ...studySpacesAndCityPrograms.cases,
   ].filter(r => r.field === "description")) {
     for (const occurrence of row.events) {
       const event = { ...occurrence, source: row.source, description: row.refreshed };
@@ -1821,6 +1823,28 @@ test("admission and reading group edits preserve revised ages, deadlines and ass
   assert.deepEqual(polishReviewedEventCopy(newPolicy), newPolicy);
 });
 
+test("study space and city edits retain updated hours, eligibility, and contacts", () => {
+  for (const [title, before, after] of [
+    ["Locked in: Teen Finals Study Space!", "3:30–5:45 PM", "2:30–5:15 PM"],
+    ["Environmental Education Center Open House", "11 a.m. to 3 p.m.", "10:30 a.m. to 2 p.m."],
+    ["Baer Blacksmith Shop Demonstrations", "11 a.m. to 3 p.m.", "noon to 4 p.m."],
+    ["Preschool Open House", "mariahg@cupertino.gov", "preschool@example.org"],
+    ["The Mighty Organ – Symphony San Jose", "25th", "26th"],
+  ]) {
+    const row = studySpacesAndCityPrograms.cases.find(r => r.field === "description" && r.events[0].title === title);
+    const revise = text => text.replace(before, after) + " Check in at the front desk.";
+    const event = { ...row.events[0], source: row.source, description: revise(row.refreshed) };
+    assert.ok(event.description.includes(after));
+    const expected = { ...event, description: revise(row.reviewed) };
+    assert.deepEqual(polishReviewedEventCopy(event), expected);
+    assert.deepEqual(polishReviewedEventCopy(expected), expected);
+  }
+  for (const row of studySpacesAndCityPrograms.cases.filter(r => r.refreshed.includes("open to teens only"))) {
+    const event = { source: row.source, description: row.refreshed.replace("open to teens only", "open to all students") };
+    assert.deepEqual(polishReviewedEventCopy(event), event);
+  }
+});
+
 test("December 11 and 12 copy survives a second normalization pass and stays with its publisher", () => {
   const normalize = { title: cleanTitle, description: polishDescription, attendanceNote: polishAttendanceNote, blurb: text => text };
   for (const row of [
@@ -1832,7 +1856,7 @@ test("December 11 and 12 copy survives a second normalization pass and stays wit
     ...libraryAdmissionAndActivities.cases, ...libraryRangesAndTourDates.cases, ...techHelpAndReading.cases,
     ...workshopsAndVolunteering.cases, ...libraryAttendanceAndWorkshops.cases,
     ...performancesWorkshopsAndHours.cases, ...ticketsStorytimesAndExhibits.cases,
-    ...readingGroupsAndAdmission.cases,
+    ...readingGroupsAndAdmission.cases, ...studySpacesAndCityPrograms.cases,
   ]) {
     const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(other), other);

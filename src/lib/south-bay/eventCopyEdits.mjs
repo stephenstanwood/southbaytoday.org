@@ -7991,6 +7991,22 @@ const EDITS = {
         "Practice speaking English and make new friends in a relaxed, supportive group. No registration is required. You don't have to " +
           "attend every week.",
       ],
+      [
+        "Are you a teen studying for finals? We have the Community Room reserved for you and your friends to study in a friendly " +
+          "atmosphere. The room is open during regular library hours.",
+        "The library has reserved the Community Room for teens studying for finals. Teens can study there with friends during " +
+          "regular library hours.",
+      ],
+      [
+        "This month, the club will discuss 'What Can We Know: A Novel' by Ian McEwan.",
+        "This month, the club will discuss \"What Can We Know: A Novel\" by Ian McEwan.",
+      ],
+      [
+        "The Los Altos Library Now Read This book club meets on the last Monday of the month to discuss both fiction and " +
+          "non-fiction books that will help us make sense of today's world.",
+        "Los Altos Library's Now Read This book club meets on the last Monday of each month to discuss fiction and nonfiction that " +
+          "help readers make sense of today's world.",
+      ],
     ],
     blurb: [
       [", with no registration or sign-up required.", ". No registration is required."],
@@ -9082,6 +9098,11 @@ const EDITS = {
         "The class is for intermediate and advanced learners ages $1 and older. It's designed for people who can converse in " +
           "English and want to improve their pronunciation and comprehension.",
       ],
+      // Lead with the age limit only when it still follows the posted schedule.
+      [
+        /^Teens, do you need a place to focus, recharge and get ready for finals\? Join us in (Rinconada Library's Embarcadero Room|Mitchell Park Library's Midtown Room \(first floor\)) for extra study space and snacks\. (.+?) This study space is open to teens only\. Wishing all of our teens the best of luck during finals season!/g,
+        "The finals study space in $1 is open to teens only. Snacks are available. $2",
+      ],
     ],
     blurb: [
       [
@@ -9425,6 +9446,74 @@ const EDITS = {
         "Please wear appropriate walking shoes and a warm jacket and bring a flashlight or headlamp.",
         "Wear walking shoes and a warm jacket. Bring a flashlight or headlamp.",
       ],
+      [
+        "Teens, need a productive place to study? The Youth Activity Board is opening the Quinlan Community Center's banquet hall " +
+          "for a special teen study space.",
+        "The Youth Activity Board is opening the Quinlan Community Center's banquet hall so teens can study for exams.",
+      ],
+      [
+        "Enjoy free Panda Express, snacks, and coffee while you settle in and prepare for exams. When you're ready for a break, " +
+          "unwind with recreational games and calming activities. Cupertino Café is free, but please RSVP so we know how much food to " +
+          "order.",
+        "Enjoy free Panda Express, snacks, and coffee. Take a study break with games and relaxing activities. Cupertino Café is " +
+          "free. Please RSVP so organizers know how much food to order.",
+      ],
+      [
+        "Cupertino's annual Earth and Arbor Day Festival is an interactive event that invites community members of all ages to " +
+          "learn about environmental issues and solutions in a family-friendly atmosphere. Explore booths, hands-on activities, live " +
+          "entertainment, and food trucks. Connect with local organizations working to protect our environment at this free community " +
+          "event.",
+        "People of all ages can explore environmental issues and solutions at Cupertino's free annual Earth and Arbor Day Festival. " +
+          "Visit booths, try hands-on activities, and meet local organizations working to protect the environment. The festival also " +
+          "features live entertainment and food trucks.",
+      ],
+      [
+        "For additional information on the City's Earth and Arbor Day festival, see the Earth and Arbor Day Festival webpage.",
+        "See the festival website for details.",
+      ],
+      [
+        "This event is focused on helping teens explore City of Cupertino summer job opportunities and volunteer programs that " +
+          "build real-world skills and look great on college and job applications. Learn about opportunities like REV, YAB, LIT, and " +
+          "Techie Teens, and meet the staff who coordinate and recruit for these programs.",
+        "Teens can explore summer jobs and volunteer programs with the City of Cupertino. Meet the staff who coordinate and recruit " +
+          "for programs such as REV, YAB, LIT, and Techie Teens. These programs help teens build skills they can highlight on college " +
+          "and job applications.",
+      ],
+      [
+        "In addition, the fair will include mental health and wellness resources through IDC Wellness, so teens can also learn what " +
+          "support is available to them.",
+        "Teens can also find mental health and wellness resources from IDC Wellness.",
+      ],
+      [
+        "Discover what makes Cupertino Preschool a welcoming, nurturing place for your child to learn and grow! Bring your little " +
+          "ones and explore our classrooms and outdoor play areas, meet our caring teachers and administrators, and get all your " +
+          "questions answered about our program, curriculum, and enrollment process. Kids can experience our play-based environment " +
+          "while parents learn how we support early learning, social development, and a smooth transition into kindergarten. Can't " +
+          "make the Open House?",
+        "Bring your children to explore Cupertino Preschool's classrooms and outdoor play areas. Meet teachers and administrators " +
+          "and ask about the program, curriculum, and enrollment. While children try play-based activities, parents can learn how the " +
+          "preschool supports early learning, social development, and the transition to kindergarten. Can't make the open house?",
+      ],
+      [
+        /Drop by the Environmental Education Center \(EEC\) at McClellan Ranch Preserve (every Saturday from \d{1,2}(?::\d{2})? [ap]\.m\. to \d{1,2}(?::\d{2})? [ap]\.m\.) for family fun and discovery\./g,
+        "Visit the Environmental Education Center (EEC) at McClellan Ranch Preserve $1",
+      ],
+      [
+        "Meet the City's animal ambassadors, explore local wildlife, engage with preserve staff and park rangers, and enjoy " +
+          "hands-on activities that bring nature to life.",
+        "Families can meet the city's animal ambassadors, learn about local wildlife, talk with preserve staff and park rangers, " +
+          "and try hands-on activities.",
+      ],
+      [
+        /Community members are invited to visit the Baer Blacksmith Shop from ((?:noon|\d{1,2}(?::\d{2})? [ap]\.m\.) to \d{1,2}(?::\d{2})? [ap]\.m\.) and learn about early Cupertino history and the craft of blacksmithing\./g,
+        "From $1, visit the Baer Blacksmith Shop to learn about Cupertino's early history and the craft of blacksmithing.",
+      ],
+      [
+        "The AAPI Multicultural Festival is a City-sponsored event organized by the Asian American Parents Association (AAPA) and " +
+          "the Cupertino Library Foundation. For details, visit the event organizer's webpage.",
+        "The Asian American Parents Association (AAPA) and the Cupertino Library Foundation organize the city-sponsored AAPI " +
+          "Multicultural Festival. Visit the organizer's website for details.",
+      ],
     ],
     blurb: [
       [
@@ -9462,6 +9551,26 @@ const EDITS = {
       [
         "Spend a Valentine's Day family night out with your loved ones at a community center social built around the holiday.",
         "Celebrate Valentine's Day with a family night out at the community center.",
+      ],
+      [
+        "Study for exams in the Quinlan Community Center banquet hall, set up as a teen study space with free Panda Express, " +
+          "snacks, and coffee.",
+        "Teens can study for exams in the Quinlan Community Center's banquet hall. Free Panda Express, snacks, and coffee are " +
+          "available.",
+      ],
+      [
+        "Meet animal ambassadors and try nature-focused hands-on activities alongside park rangers.",
+        "Meet animal ambassadors and try hands-on nature activities with park rangers.",
+      ],
+      [
+        "See a working forge in action and learn blacksmithing basics from an experienced smith at McClellan Ranch.",
+        "At McClellan Ranch, watch an experienced smith work at the forge and learn the basics of blacksmithing.",
+      ],
+      [
+        "Attend the city-sponsored AAPI Multicultural Festival at Community Hall, organized by the Asian American Parents " +
+          "Association and the Cupertino Library Foundation.",
+        "Join the city-sponsored AAPI Multicultural Festival at Community Hall. The Asian American Parents Association and the " +
+          "Cupertino Library Foundation organize the festival.",
       ],
     ],
   },
@@ -10575,6 +10684,10 @@ const EDITS = {
         "Leading piano duo Lucas and Arthur Jussen perform two-piano and four-hand rarities",
         "Pianists Lucas and Arthur Jussen perform rarely heard two-piano and four-hand works",
       ],
+      [
+        "influence on contemporary artists. Free and open to all, with an RSVP link provided.",
+        "influence on contemporary artists. The discussion is free and open to everyone. An RSVP link is available.",
+      ],
     ],
   },
   "SJSU Events": {
@@ -11561,6 +11674,24 @@ const EDITS = {
         "Celebrate Symphony San Jose's 25th Anniversary Season by taking in the Concerto for Orchestra at the California Theatre!",
         "Hear \"Concerto for Orchestra\" at the California Theatre as part of Symphony San Jose's 25th anniversary season.",
       ],
+      [
+        /Celebrate Symphony San Jose's (\d+(?:st|nd|rd|th)) Anniversary Season and a big milestone for the California Theatre!/g,
+        "Celebrate Symphony San Jose's $1 anniversary season and a milestone for the California Theatre.",
+      ],
+      [
+        /Celebrate Symphony San Jose's (\d+(?:st|nd|rd|th)) Anniversary Season with a classic!/g,
+        "Celebrate Symphony San Jose's $1 anniversary season with a classic.",
+      ],
+      [
+        "All New Every Year! Shen Yun's grand production immerses you in stories and legends reaching back to the most distant " +
+          "past.",
+        "Shen Yun presents a new production each year, bringing ancient stories and legends to the stage.",
+      ],
+      [
+        "Fonseca brings his \"Antes Que El Tiempo Se Vaya\" tour to San Jose! Be ready to dance to his greatest hits. Don't miss this " +
+          "spectacular performance.",
+        "Fonseca brings his \"Antes Que El Tiempo Se Vaya\" tour to San Jose. Dance to his greatest hits.",
+      ],
     ],
     blurb: [
       [
@@ -11622,6 +11753,10 @@ const EDITS = {
         "Hear Mando-pop singer Jess Lee perform ballads with soaring high notes at San Jose Civic on her North America tour.",
         "Mando-pop singer Jess Lee brings her ballads and soaring high notes to San Jose Civic on her North America tour.",
       ],
+      [
+        "Hear Fonseca perform his greatest hits from the Antes Que El Tiempo Se Vaya tour and dance along at San Jose Civic.",
+        "Dance to Fonseca's greatest hits when his \"Antes Que El Tiempo Se Vaya\" tour stops at San Jose Civic.",
+      ],
     ],
   },
   "City Lights Theater": {
@@ -11629,6 +11764,20 @@ const EDITS = {
       [
         "See a staged production of Dream Hou$e performed live by City Lights Theater Company at a Sunday matinee.",
         "See City Lights Theater Company perform Dream Hou$e at a Sunday matinee.",
+      ],
+    ],
+  },
+  "MACLA": {
+    description: [
+      [
+        "A group exhibition of textile works by five California artists exploring history, migration and activism.",
+        "Five California artists explore history, migration, and activism through textile art in this group exhibition.",
+      ],
+    ],
+    blurb: [
+      [
+        "See textile works by five California artists that draw on history, migration, and activism in this group exhibition.",
+        "Explore history, migration, and activism through textile works by five California artists in this group exhibition.",
       ],
     ],
   },

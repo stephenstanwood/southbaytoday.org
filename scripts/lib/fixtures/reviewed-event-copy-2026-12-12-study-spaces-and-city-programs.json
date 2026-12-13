@@ -1,0 +1,629 @@
+{
+  "baseRevision": "7828a4b61ae39d841e5ca199ff68bfc3cdd8d083",
+  "priorPhraseEdits": [
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "before": "Teens, do you need a place to focus, recharge and get ready for finals? Join us in Rinconada Library's Embarcadero Room for extra study space and snacks. ",
+      "after": "The finals study space in Rinconada Library's Embarcadero Room is open to teens only. Snacks are available. "
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "before": "Teens, do you need a place to focus, recharge and get ready for finals? Join us in Mitchell Park Library's Midtown Room (first floor) for extra study space and snacks. ",
+      "after": "The finals study space in Mitchell Park Library's Midtown Room (first floor) is open to teens only. Snacks are available. "
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "before": " This study space is open to teens only. Wishing all of our teens the best of luck during finals season!",
+      "after": ""
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "before": "This month, the club will discuss 'What Can We Know: A Novel' by Ian McEwan. The Los Altos Library Now Read This book club meets on the last Monday of the month to discuss both fiction and non-fiction books that will help us make sense of today's world.",
+      "after": "This month, the club will discuss \"What Can We Know: A Novel\" by Ian McEwan. Los Altos Library's Now Read This book club meets on the last Monday of each month to discuss fiction and nonfiction that help readers make sense of today's world."
+    }
+  ],
+  "cases": [
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "refreshed": "Teens, do you need a place to focus, recharge and get ready for finals? Join us in Rinconada Library's Embarcadero Room for extra study space and snacks. Monday, December 7: 3:30–5:45 PM. Tuesday, December 8: unavailable. Wednesday, December 9: 4:00 PM (confirm the end time with Rinconada Library). Thursday, December 10: unavailable. Friday, December 11: 3:30–5:45 PM. Saturday, December 12: 12–5:45 PM. Sunday, December 13: 1:00–5:45 PM. This study space is open to teens only. Wishing all of our teens the best of luck during finals season!",
+      "reviewed": "The finals study space in Rinconada Library's Embarcadero Room is open to teens only. Snacks are available. Monday, December 7: 3:30–5:45 PM. Tuesday, December 8: unavailable. Wednesday, December 9: 4:00 PM (confirm the end time with Rinconada Library). Thursday, December 10: unavailable. Friday, December 11: 3:30–5:45 PM. Saturday, December 12: 12–5:45 PM. Sunday, December 13: 1:00–5:45 PM.",
+      "events": [
+        {
+          "id": "paloalto-6b0c74156c2ff6003a1166d2",
+          "title": "Locked in: Teen Finals Study Space!",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6b0c74156c2ff6003a1166d2",
+          "date": "2026-12-13",
+          "time": "1:00 PM",
+          "endTime": "5:45 PM"
+        }
+      ]
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "refreshed": "Teens, do you need a place to focus, recharge and get ready for finals? Join us in Mitchell Park Library's Midtown Room (first floor) for extra study space and snacks. Monday, December 7: 4:00–8:45 PM. Tuesday, December 8: 4:30–8:45 PM. Wednesday, December 9: Confirm the start time with Mitchell Park Library. Thursday, December 10: 4:00–8:45 PM. Friday, December 11: 2:30–5:45 PM. Saturday, December 12: unavailable. Sunday, December 13: unavailable. Monday, December 14: 4:00–8:45 PM. Tuesday, December 15: 5:00–8:45 PM. Wednesday, December 16: 4:00–8:45 PM. Thursday, December 17: 4:00–8:45 PM. This study space is open to teens only. Wishing all of our teens the best of luck during finals season!",
+      "reviewed": "The finals study space in Mitchell Park Library's Midtown Room (first floor) is open to teens only. Snacks are available. Monday, December 7: 4:00–8:45 PM. Tuesday, December 8: 4:30–8:45 PM. Wednesday, December 9: Confirm the start time with Mitchell Park Library. Thursday, December 10: 4:00–8:45 PM. Friday, December 11: 2:30–5:45 PM. Saturday, December 12: unavailable. Sunday, December 13: unavailable. Monday, December 14: 4:00–8:45 PM. Tuesday, December 15: 5:00–8:45 PM. Wednesday, December 16: 4:00–8:45 PM. Thursday, December 17: 4:00–8:45 PM.",
+      "events": [
+        {
+          "id": "paloalto-6afcaa4c22b92c0041aa7692",
+          "title": "Locked in: Teen Finals Study Space!",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6afcaa4c22b92c0041aa7692",
+          "date": "2026-12-14",
+          "time": "4:00 PM",
+          "endTime": "8:45 PM"
+        },
+        {
+          "id": "paloalto-6afcaa4c22b92c0041aa7693",
+          "title": "Locked in: Teen Finals Study Space!",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6afcaa4c22b92c0041aa7693",
+          "date": "2026-12-15",
+          "time": "5:00 PM",
+          "endTime": "8:45 PM"
+        },
+        {
+          "id": "paloalto-6afcaa4c22b92c0041aa7694",
+          "title": "Locked in: Teen Finals Study Space!",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6afcaa4c22b92c0041aa7694",
+          "date": "2026-12-16",
+          "time": "4:00 PM",
+          "endTime": "8:45 PM"
+        },
+        {
+          "id": "paloalto-6afcaa4c22b92c0041aa7695",
+          "title": "Locked in: Teen Finals Study Space!",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6afcaa4c22b92c0041aa7695",
+          "date": "2026-12-17",
+          "time": "4:00 PM",
+          "endTime": "8:45 PM"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "refreshed": "Are you a teen studying for finals? We have the Community Room reserved for you and your friends to study in a friendly atmosphere. The room is open during regular library hours.",
+      "reviewed": "The library has reserved the Community Room for teens studying for finals. Teens can study there with friends during regular library hours.",
+      "events": [
+        {
+          "id": "sccl-6aff517904009d003389b85e",
+          "title": "Teen Study Hall",
+          "venue": "Saratoga Library",
+          "url": "https://sccl.bibliocommons.com/events/6aff517904009d003389b85e",
+          "date": "2026-12-13",
+          "time": "10:00 AM",
+          "endTime": "6:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "City of Cupertino",
+      "field": "description",
+      "refreshed": "Teens, need a productive place to study? The Youth Activity Board is opening the Quinlan Community Center's banquet hall for a special teen study space. Enjoy free Panda Express, snacks, and coffee while you settle in and prepare for exams. When you're ready for a break, unwind with recreational games and calming activities. Cupertino Café is free, but please RSVP so we know how much food to order.",
+      "reviewed": "The Youth Activity Board is opening the Quinlan Community Center's banquet hall so teens can study for exams. Enjoy free Panda Express, snacks, and coffee. Take a study break with games and relaxing activities. Cupertino Café is free. Please RSVP so organizers know how much food to order.",
+      "events": [
+        {
+          "id": "f014c58e7fc3",
+          "title": "Cupertino Café",
+          "venue": "Quinlan Community Center",
+          "url": "https://www.cupertino.gov/Parks-Recreation/Events/Cupertino-Caf%C3%A9",
+          "date": "2026-12-13",
+          "time": "3:00 PM",
+          "endTime": "8:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "City of Cupertino",
+      "field": "blurb",
+      "refreshed": "Study for exams in the Quinlan Community Center banquet hall, set up as a teen study space with free Panda Express, snacks, and coffee.",
+      "reviewed": "Teens can study for exams in the Quinlan Community Center's banquet hall. Free Panda Express, snacks, and coffee are available.",
+      "events": [
+        {
+          "id": "f014c58e7fc3",
+          "title": "Cupertino Café",
+          "venue": "Quinlan Community Center",
+          "url": "https://www.cupertino.gov/Parks-Recreation/Events/Cupertino-Caf%C3%A9",
+          "date": "2026-12-13",
+          "time": "3:00 PM",
+          "endTime": "8:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "refreshed": "This month, the club will discuss 'What Can We Know: A Novel' by Ian McEwan. The Los Altos Library Now Read This book club meets on the last Monday of the month to discuss both fiction and non-fiction books that will help us make sense of today's world.",
+      "reviewed": "This month, the club will discuss \"What Can We Know: A Novel\" by Ian McEwan. Los Altos Library's Now Read This book club meets on the last Monday of each month to discuss fiction and nonfiction that help readers make sense of today's world.",
+      "events": [
+        {
+          "id": "sccl-674fa1cbda3a5e3d00c911ca",
+          "title": "Now Read This Book Club",
+          "venue": "Los Altos Library",
+          "url": "https://sccl.bibliocommons.com/events/674fa1cbda3a5e3d00c911ca",
+          "date": "2026-12-28",
+          "time": "12:00 PM",
+          "endTime": "1:30 PM"
+        }
+      ]
+    },
+    {
+      "source": "City of Cupertino",
+      "field": "description",
+      "refreshed": "Cupertino's annual Earth and Arbor Day Festival is an interactive event that invites community members of all ages to learn about environmental issues and solutions in a family-friendly atmosphere. Explore booths, hands-on activities, live entertainment, and food trucks. Connect with local organizations working to protect our environment at this free community event. For additional information on the City's Earth and Arbor Day festival, see the Earth and Arbor Day Festival webpage.",
+      "reviewed": "People of all ages can explore environmental issues and solutions at Cupertino's free annual Earth and Arbor Day Festival. Visit booths, try hands-on activities, and meet local organizations working to protect the environment. The festival also features live entertainment and food trucks. See the festival website for details.",
+      "events": [
+        {
+          "id": "950d040aa6ff",
+          "title": "Earth and Arbor Day Festival",
+          "venue": "Cupertino Civic Center",
+          "url": "https://www.cupertino.gov/Parks-Recreation/Events/Earth-and-Arbor-Day-Festival/Earth-and-Arbor-Day-Festival-Event",
+          "date": "2027-04-03",
+          "time": "10:00 AM",
+          "endTime": "2:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "City of Cupertino",
+      "field": "description",
+      "refreshed": "This event is focused on helping teens explore City of Cupertino summer job opportunities and volunteer programs that build real-world skills and look great on college and job applications. Learn about opportunities like REV, YAB, LIT, and Techie Teens, and meet the staff who coordinate and recruit for these programs. In addition, the fair will include mental health and wellness resources through IDC Wellness, so teens can also learn what support is available to them.",
+      "reviewed": "Teens can explore summer jobs and volunteer programs with the City of Cupertino. Meet the staff who coordinate and recruit for programs such as REV, YAB, LIT, and Techie Teens. These programs help teens build skills they can highlight on college and job applications. Teens can also find mental health and wellness resources from IDC Wellness.",
+      "events": [
+        {
+          "id": "49ef6617220b",
+          "title": "Teen Resource Fair",
+          "venue": "Main Street Cupertino",
+          "url": "https://www.cupertino.gov/Parks-Recreation/Events/Teen-Resource-Fair/Teen-Resource-Fair-Event",
+          "date": "2027-03-20",
+          "time": "12:00 PM",
+          "endTime": "3:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "City of Cupertino",
+      "field": "description",
+      "refreshed": "Discover what makes Cupertino Preschool a welcoming, nurturing place for your child to learn and grow! Bring your little ones and explore our classrooms and outdoor play areas, meet our caring teachers and administrators, and get all your questions answered about our program, curriculum, and enrollment process. Kids can experience our play-based environment while parents learn how we support early learning, social development, and a smooth transition into kindergarten. Can't make the Open House? Schedule a tour with Mariah Greene at mariahg@cupertino.gov.",
+      "reviewed": "Bring your children to explore Cupertino Preschool's classrooms and outdoor play areas. Meet teachers and administrators and ask about the program, curriculum, and enrollment. While children try play-based activities, parents can learn how the preschool supports early learning, social development, and the transition to kindergarten. Can't make the open house? Schedule a tour with Mariah Greene at mariahg@cupertino.gov.",
+      "events": [
+        {
+          "id": "d396077dd52e",
+          "title": "Preschool Open House",
+          "venue": "Quinlan Community Center",
+          "url": "https://www.cupertino.gov/Parks-Recreation/Events/Preschool-Open-House/Preschool-Open-House-Event",
+          "date": "2027-01-30",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "City of Cupertino",
+      "field": "description",
+      "refreshed": "Drop by the Environmental Education Center (EEC) at McClellan Ranch Preserve every Saturday from 11 a.m. to 3 p.m. for family fun and discovery. Meet the City's animal ambassadors, explore local wildlife, engage with preserve staff and park rangers, and enjoy hands-on activities that bring nature to life.",
+      "reviewed": "Visit the Environmental Education Center (EEC) at McClellan Ranch Preserve every Saturday from 11 a.m. to 3 p.m. Families can meet the city's animal ambassadors, learn about local wildlife, talk with preserve staff and park rangers, and try hands-on activities.",
+      "events": [
+        {
+          "id": "a83ee95ec3a8",
+          "title": "Environmental Education Center Open House",
+          "venue": "McClellan Ranch Preserve",
+          "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Environmental-Education-Center-Open-House",
+          "date": "2026-12-12",
+          "time": "11:00 AM",
+          "endTime": "3:00 PM"
+        },
+        {
+          "id": "a788e5affb37",
+          "title": "Environmental Education Center Open House",
+          "venue": "McClellan Ranch Preserve",
+          "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Environmental-Education-Center-Open-House",
+          "date": "2026-12-19",
+          "time": "11:00 AM",
+          "endTime": "3:00 PM"
+        },
+        {
+          "id": "b5d979b924ba",
+          "title": "Environmental Education Center Open House",
+          "venue": "McClellan Ranch Preserve",
+          "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Environmental-Education-Center-Open-House",
+          "date": "2027-01-09",
+          "time": "11:00 AM",
+          "endTime": "3:00 PM"
+        },
+        {
+          "id": "ecb3a06cf136",
+          "title": "Environmental Education Center Open House",
+          "venue": "McClellan Ranch Preserve",
+          "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Environmental-Education-Center-Open-House",
+          "date": "2027-01-16",
+          "time": "11:00 AM",
+          "endTime": "3:00 PM"
+        },
+        {
+          "id": "69d2fdf3a50a",
+          "title": "Environmental Education Center Open House",
+          "venue": "McClellan Ranch Preserve",
+          "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Environmental-Education-Center-Open-House",
+          "date": "2027-01-23",
+          "time": "11:00 AM",
+          "endTime": "3:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "City of Cupertino",
+      "field": "blurb",
+      "refreshed": "Meet animal ambassadors and try nature-focused hands-on activities alongside park rangers.",
+      "reviewed": "Meet animal ambassadors and try hands-on nature activities with park rangers.",
+      "events": [
+        {
+          "id": "a83ee95ec3a8",
+          "title": "Environmental Education Center Open House",
+          "venue": "McClellan Ranch Preserve",
+          "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Environmental-Education-Center-Open-House",
+          "date": "2026-12-12",
+          "time": "11:00 AM",
+          "endTime": "3:00 PM"
+        },
+        {
+          "id": "a788e5affb37",
+          "title": "Environmental Education Center Open House",
+          "venue": "McClellan Ranch Preserve",
+          "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Environmental-Education-Center-Open-House",
+          "date": "2026-12-19",
+          "time": "11:00 AM",
+          "endTime": "3:00 PM"
+        },
+        {
+          "id": "b5d979b924ba",
+          "title": "Environmental Education Center Open House",
+          "venue": "McClellan Ranch Preserve",
+          "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Environmental-Education-Center-Open-House",
+          "date": "2027-01-09",
+          "time": "11:00 AM",
+          "endTime": "3:00 PM"
+        },
+        {
+          "id": "ecb3a06cf136",
+          "title": "Environmental Education Center Open House",
+          "venue": "McClellan Ranch Preserve",
+          "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Environmental-Education-Center-Open-House",
+          "date": "2027-01-16",
+          "time": "11:00 AM",
+          "endTime": "3:00 PM"
+        },
+        {
+          "id": "69d2fdf3a50a",
+          "title": "Environmental Education Center Open House",
+          "venue": "McClellan Ranch Preserve",
+          "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Environmental-Education-Center-Open-House",
+          "date": "2027-01-23",
+          "time": "11:00 AM",
+          "endTime": "3:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "City of Cupertino",
+      "field": "description",
+      "refreshed": "Community members are invited to visit the Baer Blacksmith Shop from 11 a.m. to 3 p.m. and learn about early Cupertino history and the craft of blacksmithing. An experienced blacksmith will fire up the forge for demonstrations.",
+      "reviewed": "From 11 a.m. to 3 p.m., visit the Baer Blacksmith Shop to learn about Cupertino's early history and the craft of blacksmithing. An experienced blacksmith will fire up the forge for demonstrations.",
+      "events": [
+        {
+          "id": "67eed7ae1ff2",
+          "title": "Baer Blacksmith Shop Demonstrations",
+          "venue": "McClellan Ranch Preserve",
+          "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Baer-Blacksmith-Shop-Demonstrations",
+          "date": "2026-12-26",
+          "time": "11:00 AM",
+          "endTime": "3:00 PM"
+        },
+        {
+          "id": "a25be007b4ce",
+          "title": "Baer Blacksmith Shop Demonstrations",
+          "venue": "McClellan Ranch Preserve",
+          "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Baer-Blacksmith-Shop-Demonstrations",
+          "date": "2027-01-30",
+          "time": "11:00 AM",
+          "endTime": "3:00 PM"
+        },
+        {
+          "id": "a8bca96b2e24",
+          "title": "Baer Blacksmith Shop Demonstrations",
+          "venue": "McClellan Ranch Preserve",
+          "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Baer-Blacksmith-Shop-Demonstrations",
+          "date": "2027-02-27",
+          "time": "11:00 AM",
+          "endTime": "3:00 PM"
+        },
+        {
+          "id": "9c2236ed9df6",
+          "title": "Baer Blacksmith Shop Demonstrations",
+          "venue": "McClellan Ranch Preserve",
+          "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Baer-Blacksmith-Shop-Demonstrations",
+          "date": "2027-03-27",
+          "time": "11:00 AM",
+          "endTime": "3:00 PM"
+        },
+        {
+          "id": "77b14e8d4ab1",
+          "title": "Baer Blacksmith Shop Demonstrations",
+          "venue": "McClellan Ranch Preserve",
+          "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Baer-Blacksmith-Shop-Demonstrations",
+          "date": "2027-04-17",
+          "time": "11:00 AM",
+          "endTime": "3:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "City of Cupertino",
+      "field": "blurb",
+      "refreshed": "See a working forge in action and learn blacksmithing basics from an experienced smith at McClellan Ranch.",
+      "reviewed": "At McClellan Ranch, watch an experienced smith work at the forge and learn the basics of blacksmithing.",
+      "events": [
+        {
+          "id": "67eed7ae1ff2",
+          "title": "Baer Blacksmith Shop Demonstrations",
+          "venue": "McClellan Ranch Preserve",
+          "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Baer-Blacksmith-Shop-Demonstrations",
+          "date": "2026-12-26",
+          "time": "11:00 AM",
+          "endTime": "3:00 PM"
+        },
+        {
+          "id": "a25be007b4ce",
+          "title": "Baer Blacksmith Shop Demonstrations",
+          "venue": "McClellan Ranch Preserve",
+          "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Baer-Blacksmith-Shop-Demonstrations",
+          "date": "2027-01-30",
+          "time": "11:00 AM",
+          "endTime": "3:00 PM"
+        },
+        {
+          "id": "a8bca96b2e24",
+          "title": "Baer Blacksmith Shop Demonstrations",
+          "venue": "McClellan Ranch Preserve",
+          "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Baer-Blacksmith-Shop-Demonstrations",
+          "date": "2027-02-27",
+          "time": "11:00 AM",
+          "endTime": "3:00 PM"
+        },
+        {
+          "id": "9c2236ed9df6",
+          "title": "Baer Blacksmith Shop Demonstrations",
+          "venue": "McClellan Ranch Preserve",
+          "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Baer-Blacksmith-Shop-Demonstrations",
+          "date": "2027-03-27",
+          "time": "11:00 AM",
+          "endTime": "3:00 PM"
+        },
+        {
+          "id": "77b14e8d4ab1",
+          "title": "Baer Blacksmith Shop Demonstrations",
+          "venue": "McClellan Ranch Preserve",
+          "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Baer-Blacksmith-Shop-Demonstrations",
+          "date": "2027-04-17",
+          "time": "11:00 AM",
+          "endTime": "3:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "City of Cupertino",
+      "field": "description",
+      "refreshed": "The AAPI Multicultural Festival is a City-sponsored event organized by the Asian American Parents Association (AAPA) and the Cupertino Library Foundation. For details, visit the event organizer's webpage.",
+      "reviewed": "The Asian American Parents Association (AAPA) and the Cupertino Library Foundation organize the city-sponsored AAPI Multicultural Festival. Visit the organizer's website for details.",
+      "events": [
+        {
+          "id": "f5e06eb918ff",
+          "title": "AAPI Multicultural Festival",
+          "venue": "Community Hall",
+          "url": "https://www.cupertino.gov/Parks-Recreation/Events/Festivals/AAPI-Multicultural-Festival",
+          "date": "2027-05-22",
+          "time": "12:00 PM",
+          "endTime": "5:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "City of Cupertino",
+      "field": "blurb",
+      "refreshed": "Attend the city-sponsored AAPI Multicultural Festival at Community Hall, organized by the Asian American Parents Association and the Cupertino Library Foundation.",
+      "reviewed": "Join the city-sponsored AAPI Multicultural Festival at Community Hall. The Asian American Parents Association and the Cupertino Library Foundation organize the festival.",
+      "events": [
+        {
+          "id": "f5e06eb918ff",
+          "title": "AAPI Multicultural Festival",
+          "venue": "Community Hall",
+          "url": "https://www.cupertino.gov/Parks-Recreation/Events/Festivals/AAPI-Multicultural-Festival",
+          "date": "2027-05-22",
+          "time": "12:00 PM",
+          "endTime": "5:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "MACLA",
+      "field": "description",
+      "refreshed": "A group exhibition of textile works by five California artists exploring history, migration and activism.",
+      "reviewed": "Five California artists explore history, migration, and activism through textile art in this group exhibition.",
+      "events": [
+        {
+          "id": "macla-e94e9887498e7f80",
+          "title": "Threads of Identity",
+          "venue": "MACLA Gallery",
+          "url": "https://maclaarte.org/events/threadsofidentity2026/",
+          "date": "2026-12-12",
+          "time": null,
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "MACLA",
+      "field": "blurb",
+      "refreshed": "See textile works by five California artists that draw on history, migration, and activism in this group exhibition.",
+      "reviewed": "Explore history, migration, and activism through textile works by five California artists in this group exhibition.",
+      "events": [
+        {
+          "id": "macla-e94e9887498e7f80",
+          "title": "Threads of Identity",
+          "venue": "MACLA Gallery",
+          "url": "https://maclaarte.org/events/threadsofidentity2026/",
+          "date": "2026-12-12",
+          "time": null,
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "refreshed": "Corita Art Center director Nellie Scott, artist Terri Friedman, and guest curator Christine Koppes discuss Corita Kent's life, work, and influence on contemporary artists. Free and open to all, with an RSVP link provided.",
+      "reviewed": "Corita Art Center director Nellie Scott, artist Terri Friedman, and guest curator Christine Koppes discuss Corita Kent's life, work, and influence on contemporary artists. The discussion is free and open to everyone. An RSVP link is available.",
+      "events": [
+        {
+          "id": "inbound-8052479fa7b28432",
+          "title": "Corita's Legacy: A Panel Discussion",
+          "venue": "Palo Alto Art Center",
+          "url": "https://paacf.org/event/coritas-legacy-a-panel-discussion/",
+          "date": "2026-12-12",
+          "time": "2:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "San Jose Theaters",
+      "field": "description",
+      "refreshed": "Celebrate Symphony San Jose's 25th Anniversary Season and a big milestone for the California Theatre!",
+      "reviewed": "Celebrate Symphony San Jose's 25th anniversary season and a milestone for the California Theatre.",
+      "events": [
+        {
+          "id": "sanjosetheaters-b0cacaa8555ce569",
+          "title": "The Mighty Organ – Symphony San Jose",
+          "venue": "California Theatre",
+          "url": "https://www.sanjose.org/theaters/events/mighty-organ-symphony-san-jose",
+          "date": "2027-05-08",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-8ae6de60bc494baa",
+          "title": "The Mighty Organ – Symphony San Jose",
+          "venue": "California Theatre",
+          "url": "https://www.sanjose.org/theaters/events/mighty-organ-symphony-san-jose",
+          "date": "2027-05-09",
+          "time": "2:30 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "San Jose Theaters",
+      "field": "description",
+      "refreshed": "Celebrate Symphony San Jose's 25th Anniversary Season with a classic!",
+      "reviewed": "Celebrate Symphony San Jose's 25th anniversary season with a classic.",
+      "events": [
+        {
+          "id": "sanjosetheaters-29dbcc779474f419",
+          "title": "The Sleeping Beauty – New Ballet & Symphony San Jose",
+          "venue": "California Theatre",
+          "url": "https://www.sanjose.org/theaters/events/sleeping-beauty-new-ballet-symphony-san-jose",
+          "date": "2027-05-22",
+          "time": "2:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-253a81be2c8b111c",
+          "title": "The Sleeping Beauty – New Ballet & Symphony San Jose",
+          "venue": "California Theatre",
+          "url": "https://www.sanjose.org/theaters/events/sleeping-beauty-new-ballet-symphony-san-jose",
+          "date": "2027-05-23",
+          "time": "2:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "San Jose Theaters",
+      "field": "description",
+      "refreshed": "All New Every Year! Shen Yun's grand production immerses you in stories and legends reaching back to the most distant past.",
+      "reviewed": "Shen Yun presents a new production each year, bringing ancient stories and legends to the stage.",
+      "events": [
+        {
+          "id": "sanjosetheaters-98522ba9523dbae8",
+          "title": "Shen Yun",
+          "venue": "Center for the Performing Arts",
+          "url": "https://www.sanjose.org/theaters/events/shen-yun",
+          "date": "2026-12-26",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-8f948682e5328381",
+          "title": "Shen Yun",
+          "venue": "Center for the Performing Arts",
+          "url": "https://www.sanjose.org/theaters/events/shen-yun",
+          "date": "2026-12-27",
+          "time": "2:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-8c44da14ff1907c8",
+          "title": "Shen Yun",
+          "venue": "Center for the Performing Arts",
+          "url": "https://www.sanjose.org/theaters/events/shen-yun",
+          "date": "2026-12-28",
+          "time": "2:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "San Jose Theaters",
+      "field": "description",
+      "refreshed": "Fonseca brings his \"Antes Que El Tiempo Se Vaya\" tour to San Jose! Be ready to dance to his greatest hits. Don't miss this spectacular performance.",
+      "reviewed": "Fonseca brings his \"Antes Que El Tiempo Se Vaya\" tour to San Jose. Dance to his greatest hits.",
+      "events": [
+        {
+          "id": "sanjosetheaters-a75f971e0a7f7350",
+          "title": "Fonseca: Antes Que El Tiempo Se Vaya Tour",
+          "venue": "San Jose Civic",
+          "url": "https://www.sanjose.org/theaters/events/fonseca-antes-que-el-tiempo-se-vaya-tour",
+          "date": "2027-04-21",
+          "time": "8:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "San Jose Theaters",
+      "field": "blurb",
+      "refreshed": "Hear Fonseca perform his greatest hits from the Antes Que El Tiempo Se Vaya tour and dance along at San Jose Civic.",
+      "reviewed": "Dance to Fonseca's greatest hits when his \"Antes Que El Tiempo Se Vaya\" tour stops at San Jose Civic.",
+      "events": [
+        {
+          "id": "sanjosetheaters-a75f971e0a7f7350",
+          "title": "Fonseca: Antes Que El Tiempo Se Vaya Tour",
+          "venue": "San Jose Civic",
+          "url": "https://www.sanjose.org/theaters/events/fonseca-antes-que-el-tiempo-se-vaya-tour",
+          "date": "2027-04-21",
+          "time": "8:00 PM",
+          "endTime": null
+        }
+      ]
+    }
+  ]
+}
