@@ -5528,7 +5528,9 @@ const CORRECTIONS = [
     // SCU's calendar links its registration form as the online event location.
     date: "2026-12-18",
     url: "https://events.scu.edu/school-of-education-and-counseling/event/521799-new-ma-in-social-impact-leadership-informational-sess",
+    aliasUrls: ["https://slate.scu.edu/register/?id=199100ed-053c-4778-bade-bfb6f771e217"],
     facts: {
+      category: "education",
       url: "https://slate.scu.edu/register/?id=199100ed-053c-4778-bade-bfb6f771e217",
       registration: REGISTRATION_REQUIRED,
     },
@@ -5802,7 +5804,7 @@ const CORRECTIONS = [
     matches: event => event.url === "https://www.eventbrite.com/e/hands-only-cpr-and-aed-class-15-campbell-90-min-2027-tickets-2004667229648"
       && event.title === "Hands-Only CPR and AED Class"
       && event.venue === "Santa Clara County Fire Department Administrative Headquarters",
-    facts: { endTime: "7:30 PM", registration: REGISTRATION_REQUIRED },
+    facts: { category: "education", endTime: "7:30 PM", registration: REGISTRATION_REQUIRED },
     appendAttendanceNote: "Ages 13+. Minors need a parent or guardian's signed liability release. Open to people who live or work in County Fire's service area. This class does not provide a two-year CPR/AED certification.",
   },
   {
@@ -6645,7 +6647,7 @@ const CORRECTIONS = [
     matches: event => /^https:\/\/(?:www\.)?eventbrite\.com\/e\/(?:[^/?#]+-tickets-)?(\d+)\/?(?:[?#].*)?$/
       .exec(event.url || "")?.[1] === ticketId,
     facts: {
-      endTime: "9:00 PM", registration: REGISTRATION_REQUIRED,
+      category: "education", endTime: "9:00 PM", registration: REGISTRATION_REQUIRED,
       audienceAge: "adult", sourceAudiences: ["Adults, ages 18+"], kidFriendly: false,
       description: description ?? `Adults 18 and older can take this five-session disaster preparedness course at ${venue}. ${schedule} Registration is required. Participants must attend all five sessions to graduate.`,
       attendanceNote: `Ages 18+. Open to people who live or work in County Fire's service area. Registration required. Attend all five sessions to graduate. ${schedule} Residents get registration priority.`,
@@ -11010,7 +11012,7 @@ const CORRECTIONS = [
   ...["2026-10-15", "2026-11-19", "2026-12-17"].map((date) => ({
     date, url: "https://events.stanford.edu/event/drupallers-drop-in-web-help-q1-fy2027",
     facts: {
-      venue: "Online", address: "", virtual: true, cost: "free",
+      category: "education", venue: "Online", address: "", virtual: true, cost: "free",
       description: "Free online drop-in help with Drupal, Stanford Sites, and other website questions. A personal or Stanford Zoom login is required.",
       blurb: "Join an online drop-in session for help with Drupal, Stanford Sites, and other website questions.",
     },

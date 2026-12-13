@@ -10247,7 +10247,7 @@ test("SCU's sparse job-search row remains online despite empty platform mode met
 
 test("public virtual Drupallers sessions retain online attendance across sparse refreshes", async () => {
   const raw = {
-    title: "Drupallers Drop-in Web Help", date: "2026-10-15",
+    title: "Drupallers Drop-in Web Help", date: "2026-10-15", category: "community",
     url: "https://events.stanford.edu/event/drupallers-drop-in-web-help-q1-fy2027",
     venue: "Stanford University", address: "", virtual: true,
     blurb: "Drop in at Stanford University for help with Drupal.",
@@ -10257,6 +10257,7 @@ test("public virtual Drupallers sessions retain online attendance across sparse 
   assert.equal(corrected.address, "");
   assert.equal(corrected.virtual, true);
   assert.equal(corrected.cost, "free");
+  assert.equal(corrected.category, "education");
   assert.match(corrected.description, /personal or Stanford Zoom login/);
   assert.match(corrected.blurb, /online/);
   assert.doesNotMatch(corrected.blurb, /at Stanford/);
@@ -11111,13 +11112,27 @@ test("the official Stanford basketball ticket page supplies admission and addres
   assert.equal(corrected.address, "655 Campus Drive, Stanford, CA 94305");
 });
 
+test("the County Fire CPR course is educational without reclassifying other department listings", () => {
+  const event = {
+    date: "2027-02-24", category: "community", title: "Hands-Only CPR and AED Class",
+    url: "https://www.eventbrite.com/e/hands-only-cpr-and-aed-class-15-campbell-90-min-2027-tickets-2004667229648",
+    venue: "Santa Clara County Fire Department Administrative Headquarters",
+  };
+  const corrected = applyVerifiedEventFacts(event);
+  assert.equal(corrected.category, "education");
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+  assert.equal(applyVerifiedEventFacts({ ...event, title: "Open House" }).category, "community");
+});
+
 test("SCU's online program information session links its official signup form", () => {
   const event = {
-    date: "2026-12-18", virtual: true,
+    date: "2026-12-18", virtual: true, category: "community",
     url: "https://events.scu.edu/school-of-education-and-counseling/event/521799-new-ma-in-social-impact-leadership-informational-sess",
   };
   const corrected = applyVerifiedEventFacts(event);
   assert.equal(corrected.registration, "required");
+  assert.equal(corrected.category, "education");
+  assert.equal(applyVerifiedEventFacts({ ...corrected, category: "community" }).category, "education");
   assert.equal(corrected.url, "https://slate.scu.edu/register/?id=199100ed-053c-4778-bade-bfb6f771e217");
   assert.equal(corrected.virtual, true);
   assert.equal(applyVerifiedEventFacts({ ...event, registration: "closed" }).registration, "closed");

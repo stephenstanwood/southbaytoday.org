@@ -30,6 +30,7 @@ test("sparse organizer cards retain academy eligibility and session commitments 
   await resolveEventBlurbs(events, { enabled: false });
   assert.equal(events.length, 2, "do not invent individual session occurrences");
   for (const event of events) {
+    assert.equal(event.category, "education");
     assert.equal(event.time, "6:00 PM");
     assert.equal(event.endTime, "9:00 PM", "finish is the first class, not the academy's final day");
     assert.equal(classifyAudienceAge(event), "adult");
@@ -51,6 +52,7 @@ test("carried copy cannot restore the Monday-only claim or reopen a closed acade
   for (const { published } of occurrences) {
     const event = { ...published, blurb: "Attend this all-ages course on Monday evenings." };
     await resolveEventBlurbs([event], { enabled: false });
+    assert.equal(event.category, "education");
     assert.equal(event.audienceAge, "adult");
     assert.match(event.blurb, /ages 18\+|adults 18 and older/i);
     assert.deepEqual(applyVerifiedEventFacts(event), event);

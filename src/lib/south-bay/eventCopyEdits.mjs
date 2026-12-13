@@ -9495,7 +9495,9 @@ const EDITS = {
           "preschool supports early learning, social development, and the transition to kindergarten. Can't make the open house?",
       ],
       [
-        /Drop by the Environmental Education Center \(EEC\) at McClellan Ranch Preserve (every Saturday from \d{1,2}(?::\d{2})? [ap]\.m\. to \d{1,2}(?::\d{2})? [ap]\.m\.) for family fun and discovery\./g,
+        // Cupertino lists Dec. 19 and then Jan. 9. Keep the hours on each dated listing.
+        // https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Environmental-Education-Center-Open-House
+        /(?:Drop by|Visit) the Environmental Education Center \(EEC\) at McClellan Ranch Preserve every Saturday (from \d{1,2}(?::\d{2})? [ap]\.m\. to \d{1,2}(?::\d{2})? [ap]\.m\.)(?: for family fun and discovery\.)?/g,
         "Visit the Environmental Education Center (EEC) at McClellan Ranch Preserve $1",
       ],
       [

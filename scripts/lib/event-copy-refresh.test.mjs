@@ -1823,6 +1823,13 @@ test("admission and reading group edits preserve revised ages, deadlines and ass
   assert.deepEqual(polishReviewedEventCopy(newPolicy), newPolicy);
 });
 
+test("carried Cupertino open house copy keeps the listed hours without promising every Saturday", () => {
+  const row = studySpacesAndCityPrograms.cases.find(r => r.field === "description" && r.events[0].title === "Environmental Education Center Open House");
+  const carried = { ...row.events[0], source: row.source, description: row.reviewed.replace("Preserve from", "Preserve every Saturday from") };
+  assert.doesNotMatch(row.reviewed, /every Saturday/);
+  assert.deepEqual(polishReviewedEventCopy(carried), { ...carried, description: row.reviewed });
+});
+
 test("study space and city edits retain updated hours, eligibility, and contacts", () => {
   for (const [title, before, after] of [
     ["Locked in: Teen Finals Study Space!", "3:30–5:45 PM", "2:30–5:15 PM"],
