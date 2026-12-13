@@ -3249,7 +3249,7 @@ const EDITS = {
         "The presenter speaks English and Mandarin Chinese. English learners who speak other languages are welcome, too.",
       ],
       ["such as laptops, smartphones, e-readers, etc.", "such as laptops, smartphones, and e-readers."],
-      ["Duplo bricks are also available for our younger friends.", "DUPLO bricks are also available for younger children."],
+      [/Duplo bricks are also available for (?:our younger friends|younger children)\./g, "DUPLO bricks are also available for younger children."],
       [
         "Your own body makes the artwork in this classic Thanksgiving craft! Transform your hand into a turkey, then decorate to make a card where you can share the things you're grateful for.",
         "Use your hand to make a turkey in this classic Thanksgiving craft. Decorate your card and share what you're grateful for.",
@@ -5090,6 +5090,18 @@ const EDITS = {
         "You'll make one folded $1-by-$2-inch card from a $3-by-$4-inch sheet of watercolor paper.",
       ],
       [
+        "Explore simple shapes, bright colors, and easy watercolor techniques to paint winter-inspired motifs such as " +
+          "snowy landscapes, evergreen branches, snowflakes, and cozy seasonal details.",
+        "Use simple shapes, bright colors, and basic watercolor techniques to paint snowy landscapes, evergreen branches, " +
+          "snowflakes, and other winter details.",
+      ],
+      [
+        "Enjoy a relaxing, creative experience in a welcoming, beginner-friendly environment. All supplies provided. " +
+          "No experience necessary! Free. No registration required. This program is generously sponsored by The Friends of the Rose Garden Branch Library.",
+        "Beginners are welcome at this free workshop. All supplies are provided. No registration required. " +
+          "The Friends of the Rose Garden Branch Library sponsor the workshop.",
+      ],
+      [
         "They can also help you submit an online job application or a government document, or learn to use a new online " +
           "tool.",
         "They can also show you how to submit a job application or government document online. You can ask for help learning " +
@@ -5210,6 +5222,17 @@ const EDITS = {
       [
         "Explore your creativity and utilize your engineering skills to build towers, spaceships, forts, and more with LEGO bricks.",
         "Put your engineering skills to work building towers, spaceships, forts, and more with LEGO bricks.",
+      ],
+      [
+        "Build and explore with tons of LEGO bricks. DUPLO bricks are also available for younger children. " +
+          "Want to push yourself and try something a little more difficult? Ask the librarian for a LEGO Challenge.",
+        "Build with LEGO bricks. For a tougher project, ask the librarian for a LEGO Challenge. " +
+          "DUPLO bricks are also available for younger children.",
+      ],
+      [
+        /^All are welcome—from beginners to experienced enthusiasts\. Bring your own project or start a new one as we refine our skills and discuss all things crochet\. A volunteer is available to provide instructions and offer advice to beginners\. Tools and supplies are provided\. The minimum age is (\d+|[a-z]+) years old\./g,
+        "Anyone age $1 or older can join the crochet club. All skill levels are welcome. Bring a project or start a new one. " +
+          "Practice your skills and talk about crochet with the group. A volunteer can help beginners. Tools and supplies are provided.",
       ],
       [
         "Explore STEM principles of force, direction, and angles through the sport of hockey by creating a model of a hockey stick " +
@@ -5434,6 +5457,14 @@ const EDITS = {
       [
         "Build with piles of LEGO bricks, with Duplo for younger kids, and ask the librarian for a Lego Challenge if you want something harder.",
         "Build with LEGO bricks and ask the librarian for a LEGO Challenge if you want a harder build. DUPLO bricks are available for younger kids.",
+      ],
+      [
+        "Build with LEGO bricks and ask the librarian for a LEGO Challenge if you want a harder build. DUPLO bricks are available for younger kids.",
+        "Create your own LEGO design or ask the librarian for a LEGO Challenge. Younger kids can use DUPLO bricks.",
+      ],
+      [
+        "Paint a handmade winter greeting card in a watercolor workshop led by local artist Kristina Eng.",
+        "Paint a winter greeting card in watercolor with local artist Kristina Eng.",
       ],
       ["one-on-one or small group storytime", "one-on-one or small-group storytime"],
       [
@@ -6708,6 +6739,12 @@ const EDITS = {
       SCCLD_WEEKLY_SIGNUP_EDIT,
       SCCLD_TECH_HELP_EDIT,
       ...SCCLD_WORKSHOP_EDITS,
+      [
+        "Drop in for an afternoon of coloring for the whole family! Coloring pages with various themes, designs, and levels " +
+          "of complexity can be enjoyed by patrons of all ages.",
+        "Drop in for an afternoon of family coloring. All ages are welcome. Pages come in a variety of themes, with designs ranging from simple to intricate.",
+      ],
+      ["Come in to color! All coloring supplies will be provided.", "All coloring supplies are provided."],
       [
         "This captivating performance will fill your eyes with wonder and laughter, creating a magical experience for all ages.",
         "The show is for all ages.",
@@ -8166,6 +8203,14 @@ const EDITS = {
     blurb: [
       [", with no registration or sign-up required.", ". No registration is required."],
       [
+        "Color with the whole family at a drop-in session offering coloring pages in a range of themes, designs and difficulty levels.",
+        "Families can drop in and choose coloring pages with different themes and designs, from simple to intricate.",
+      ],
+      [
+        "Play board games with friends and family at a Sunday afternoon session with games for adults, teens, and children.",
+        "Bring friends and family on Sunday afternoon to play board games for children, teens, and adults.",
+      ],
+      [
         /Make felted snowmen at a monthly craft session for ages (\d+) and up, held on a second Saturday this season\./g,
         "Make felted snowmen at the monthly craft session for ages $1 and up. This session falls on the second Saturday of the month.",
       ],
@@ -8658,6 +8703,19 @@ const EDITS = {
     description: [
       [/\b(December \d{1,2}: \d{1,2}:\d{2})-\s+(\d{1,2}:\d{2}) pm\./gi, "$1–$2 PM."],
       ["Participants will have tablespace to", "Participants will have table space to"],
+      [
+        /^Sculpt your dough into your very own snow person, then dress them up with a variety of accessories! Children ages (\d+[-–]\d+) are invited to make a unique snow person using dough, felt, pipe cleaners, ribbons, and more\./g,
+        "Children ages $1 can sculpt a snow person from dough and dress it up with felt, pipe cleaners, ribbons, and more.",
+      ],
+      [
+        /^Create and decorate a pom-pom photo frame! Children ages (\d+[-–]\d+) are invited to make a unique design using popsicle sticks, glue, sequins, buttons, and pom-poms\./g,
+        "Children ages $1 can make and decorate a photo frame with popsicle sticks, glue, sequins, buttons, and pom-poms.",
+      ],
+      [
+        "All materials will be provided. Family Craft events are designed for children and their adult companions to enjoy " +
+          "together. Crafts will be available while supplies last, so please arrive on time.",
+        "Adults and children can make the craft together. All materials are provided while supplies last, so please arrive on time.",
+      ],
       [
         " * Registration is not required, but recommended if you'd like to get an email reminder. " +
           "Room capacity is limited so please arrive on time.",
@@ -11241,6 +11299,10 @@ const EDITS = {
       [
         "See the San Jose Sharks face the Chicago Blackhawks in NHL hockey at SAP Center.",
         "See the San Jose Sharks face the Chicago Blackhawks in an NHL game at SAP Center.",
+      ],
+      [
+        /^Watch the Sharks (?:face|take on) the (Canadiens|Blue Jackets) in an NHL game, with puck drop at (\d{1,2}(?::\d{2})? PM) on a ([A-Z][a-z]+day) night\.$/g,
+        "The Sharks face the $1 in an NHL game on $3 at $2.",
       ],
       [
         "See Lili Michelle perform at San Jose Improv on a Thursday night, with the show starting at 8:00.",
