@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { fetchMexicanHeritagePlazaEvents } from "../generate-events.mjs";
+import { eventSourceDefinitions, fetchMexicanHeritagePlazaEvents } from "../generate-events.mjs";
+import { buildSourceHealth } from "./event-source-health.mjs";
 import { fetchMhpItems, parseMhpCalendar, parseMhpDetail, MHP_CALENDAR_URL } from "./mexican-heritage-plaza-events.mjs";
 
 // The October 23 calendar preview repeated Avenida de Altares; the dated
@@ -13,6 +14,25 @@ const calendar = `<div class="eventlist--upcoming">
     <time class="event-date" datetime="2026-12-12">December 12</time>
     <div class="eventlist-excerpt">October 31: Avenida de Altares, with altars.</div>
   </article></div>`;
+// December 13 Mini response, reduced to the empty upcoming slot, the final
+// Fiesta card and a multi-day card. Squarespace omitted the upcoming div.
+const pastOnly = `<!-- Upcoming Events -->
+
+  <!-- Past Events -->
+  <div class="eventlist eventlist--past">
+    <hr class="eventlist-past-upcoming-divider">
+    <article class="eventlist-event eventlist-event--past eventlist-event--hasimg eventlist-hasimg">
+      <div class="eventlist-column-info">
+        <h1 class="eventlist-title"><a href="/allevents/avenida26-8yrsy" class="eventlist-title-link">Fiesta Navideña</a></h1>
+        <time class="event-date" datetime="2026-12-12">Saturday, December 12, 2026</time>
+      </div>
+    </article>
+    <article class="eventlist-event eventlist-event--past eventlist-event--hasimg eventlist-hasimg eventlist-event--multiday">
+      <a href="/allevents/theramayana" class="eventlist-title-link">The Ramayana</a>
+      <time class="event-date" datetime="2026-06-04">Thu, Jun 4, 2026</time>
+      <time class="event-date" datetime="2026-06-07">Sun, Jun 7, 2026</time>
+    </article>
+  </div>`;
 const fiestaCopy = "<p>See an 18-foot tree and holiday decorations at the Mexican Heritage Plaza.</p>"
   + "<p>This free community event invites families to celebrate the season.</p>";
 const detail = `<script type="application/ld+json">${JSON.stringify({
@@ -61,9 +81,60 @@ test("MHP requires a dated public occurrence and matching detail metadata", () =
   assert.throws(() => parseMhpDetail(detail, { ...listing, title: "Other event" }), /title mismatch/);
 });
 
+test("MHP reports a verified past-only calendar as empty without requesting past details", async () => {
+  const source = eventSourceDefinitions().find(({ fn }) => fn === fetchMexicanHeritagePlazaEvents);
+  const requests = [];
+  const fetchImpl = async (requested) => {
+    requests.push(requested);
+    return new Response(pastOnly);
+  };
+  const result = await Promise.allSettled([source.fn({ now: new Date("2026-12-13T08:00:00Z"), fetchImpl })]);
+  assert.deepEqual(requests, [MHP_CALENDAR_URL]);
+  assert.deepEqual(result, [{ status: "fulfilled", value: [] }]);
+  const [health] = buildSourceHealth([source], result);
+  assert.equal(health.status, "empty");
+  assert.equal(health.error, null);
+  const mixed = pastOnly.replace("<!-- Upcoming Events -->", `<!-- Upcoming Events -->${calendar}`);
+  assert.deepEqual(parseMhpCalendar(mixed, "2026-12-12"), [listing]);
+});
+
+test("MHP requires a complete, unambiguous calendar before returning zero events", () => {
+  const invalid = [
+    '<div class="eventlist--past"></div>',
+    '<div class="eventlist--upcoming"><p>Temporarily unavailable</p></div>',
+    calendar.replace("eventlist-event--upcoming", "eventlist-event--changed"),
+    calendar.replace("</article>", ""),
+    calendar + calendar,
+    pastOnly.replace("<!-- Upcoming Events -->", ""),
+    pastOnly.replace("<!-- Past Events -->", "<p>Unable to load</p><!-- Past Events -->"),
+    pastOnly.replace("eventlist-event--past", "eventlist-event--upcoming"),
+    pastOnly.replace("eventlist-event--past", "eventlist-event--unknown"),
+    pastOnly.replace("</article>", ""),
+    pastOnly.slice(0, pastOnly.lastIndexOf("</div>")),
+    pastOnly.replace("event-date", "event-date-label"),
+    pastOnly.replace("eventlist-title-link", "eventlist-title-link-disabled"),
+    pastOnly.replace('datetime="2026-12-12"', ""),
+    pastOnly.replace("2026-12-12", "2026-02-30"),
+    pastOnly.replace("2026-12-12", "2026-12-13"),
+    pastOnly.replace("2026-06-07", "2026-12-14"),
+    pastOnly.replace("2026-06-07", "2026-06-03"),
+    pastOnly.replace(/<time [^>]*datetime="2026-06-07".*?<\/time>/, ""),
+    pastOnly.replace("/allevents/theramayana", "https://elsewhere.test/allevents/other"),
+    pastOnly.replace("Fiesta Navideña", ""),
+    pastOnly + '<article class="eventlist-event--upcoming"></article>',
+    `<script>${pastOnly}</script>`,
+  ];
+  for (const html of invalid) assert.throws(() => parseMhpCalendar(html, "2026-12-13"), /MHP|invalid ISO calendar date/, html);
+});
+
 test("MHP fetch and parser failures remain failures rather than successful empty feeds", async () => {
   await assert.rejects(fetchMhpItems({ fetchImpl: async () => new Response("Denied", { status: 403 }) }), /HTTP 403/);
   await assert.rejects(fetchMhpItems({ fetchImpl: async () => new Response("<p>Challenge</p>") }), /not recognized/);
+  const source = eventSourceDefinitions().find(({ fn }) => fn === fetchMexicanHeritagePlazaEvents);
+  const result = await Promise.allSettled([source.fn({ fetchImpl: async () => new Response("<p>Challenge</p>") })]);
+  const [health] = buildSourceHealth([source], result);
+  assert.equal(health.status, "error");
+  assert.match(health.error, /not recognized/);
 });
 
 test("Mercadito's dated headings identify a community grocery distribution", async (t) => {

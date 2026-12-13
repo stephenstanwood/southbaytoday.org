@@ -9558,7 +9558,7 @@ async function fetchSquarespaceEvents(pageUrl, source, defaultCity, defaultVenue
   try {
     let items;
     if (pageUrl === MHP_CALENDAR_URL) {
-      items = await fetchMhpItems({ now, headers: { "User-Agent": UA } });
+      items = await fetchMhpItems({ now, headers: { "User-Agent": UA }, fetchImpl });
     } else if (PUBLIC_SQUARESPACE_CALENDARS.has(pageUrl)) {
       // These sites' robots policies exclude ?format=json; their ordinary
       // public calendars link dated HTML pages with exact Event schemas.
@@ -9630,7 +9630,7 @@ async function fetchSquarespaceEvents(pageUrl, source, defaultCity, defaultVenue
     return events;
   } catch (err) {
     console.log(`  ⚠️  ${source}: ${err.message}`);
-    if (STRICT_EVENT_REFRESH || pageUrl === MOAH_CALENDAR_URL) throw err;
+    if (STRICT_EVENT_REFRESH || pageUrl === MOAH_CALENDAR_URL || pageUrl === MHP_CALENDAR_URL) throw err;
     return [];
   }
 }

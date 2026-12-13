@@ -260,7 +260,12 @@ alone would miss that ordering regression.
   detail page's program text and admission terms: the October 2026 calendar
   preview for Fiesta Navideña incorrectly repeated Avenida de Altares. An
   image-only detail keeps empty copy; never substitute another event's preview.
-  Missing dates, mismatched details and HTTP/parser failures remain failures.
+  When Squarespace omits the upcoming list, require a blank slot between the
+  upcoming and past markers and a complete list of past cards with valid
+  public links, titles and dates strictly before today in Pacific time. Check
+  both dates for a multi-day event. Only upcoming listings need detail fetches.
+  Missing dates, mismatched details and HTTP/parser failures remain failures
+  in both scheduled and manual runs.
 - MOAH, Kepler's and East West also exclude `?format=json`. Their registered
   adapters use `scripts/lib/squarespace-public-events.mjs` to read ordinary
   public calendars and dated HTML detail pages, with sequential paced requests.

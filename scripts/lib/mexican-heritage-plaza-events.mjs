@@ -1,27 +1,78 @@
 import { stripHtml } from "./event-html.mjs";
-import { isoDate } from "./dates.mjs";
+import { isoDate, isoDateParts } from "./dates.mjs";
 
 export const MHP_CALENDAR_URL = "https://mhplaza.org/allevents";
 
 function elements(html, tag, className) {
-  return [...html.matchAll(new RegExp(`<${tag}\\b(?=[^>]*\\bclass=["'][^"']*\\b${className}\\b[^"']*["'])[^>]*>([\\s\\S]*?)<\\/${tag}>`, "gi"))];
+  const token = `\\sclass=["'](?:[^"']*\\s)?${className}(?=\\s|["'])`;
+  return [...html.matchAll(new RegExp(`<${tag}\\b(?=[^>]*${token})[^>]*>([\\s\\S]*?)<\\/${tag}>`, "gi"))];
+}
+
+function hasClass(tag, name) {
+  return tag.match(/\sclass=["']([^"']*)["']/i)?.[1].split(/\s+/).includes(name);
+}
+
+function parseOccurrence(tag, body, pastOnly, today) {
+  const links = elements(body, "a", "eventlist-title-link");
+  const href = links[0]?.[0].match(/\shref=["']([^"']+)["']/i)?.[1];
+  const title = stripHtml(links[0]?.[1] ?? "");
+  const dates = elements(body, "time", "event-date").map(([time]) =>
+    time.match(/\sdatetime=["'](\d{4}-\d{2}-\d{2})["']/i)?.[1]);
+  if (links.length !== 1 || !href || !title || !dates.length || dates.includes(undefined)) {
+    throw new Error("MHP occurrence missing title, URL or date");
+  }
+  const url = new URL(href, MHP_CALENDAR_URL);
+  if (url.origin !== new URL(MHP_CALENDAR_URL).origin || !/^\/allevents\/[^/]/.test(url.pathname)
+    || url.search || url.hash || url.username || url.password) {
+    throw new Error("MHP occurrence is not a public detail page");
+  }
+  // A multi-day card has two dates. Both must have elapsed in a past-only list.
+  const missingEnd = hasClass(tag, "eventlist-event--multiday") && dates.length !== 2;
+  if (pastOnly && (missingEnd || dates.length > 2 || dates.at(-1) < dates[0])) {
+    throw new Error("MHP past calendar has an invalid date range");
+  }
+  for (const date of dates) {
+    isoDateParts(date);
+    if (pastOnly && date >= today) throw new Error("MHP past calendar includes a current or future date");
+  }
+  return { title, date: dates[0], url: url.href };
 }
 
 export function parseMhpCalendar(html, today) {
-  const articles = elements(html, "article", "eventlist-event--upcoming");
-  if (!/\beventlist--upcoming\b/.test(html)) throw new Error("MHP calendar markup not recognized");
-  return articles.map(([, body]) => {
-    const link = elements(body, "a", "eventlist-title-link")[0];
-    const dateTag = elements(body, "time", "event-date")[0];
-    const href = link?.[0].match(/\bhref=["']([^"']+)["']/i)?.[1];
-    const date = dateTag?.[0].match(/\bdatetime=["'](\d{4}-\d{2}-\d{2})["']/i)?.[1];
-    if (!href || !date || !stripHtml(link[1])) throw new Error("MHP occurrence missing title, URL or date");
-    const url = new URL(href, MHP_CALENDAR_URL);
-    if (url.origin !== new URL(MHP_CALENDAR_URL).origin || !url.pathname.startsWith("/allevents/") || url.search) {
-      throw new Error("MHP occurrence is not a public detail page");
+  isoDateParts(today);
+  const markup = html.replace(/<(script|style|template)\b[^>]*>[\s\S]*?<\/\1>/gi, "<$1/>");
+  const lists = [...markup.matchAll(/<div\b[^>]*>/gi)].filter(([tag]) =>
+    hasClass(tag, "eventlist--upcoming") || hasClass(tag, "eventlist--past"));
+  const list = lists[0];
+  if (!list || lists.slice(1).some(([tag]) => hasClass(tag, "eventlist--upcoming"))) {
+    throw new Error("MHP calendar markup not recognized");
+  }
+  // On Dec 13 Squarespace left the upcoming slot blank and omitted its div.
+  // A past list alone cannot distinguish this from a missing or changed feed.
+  const pastOnly = hasClass(list[0], "eventlist--past");
+  if (pastOnly) {
+    const blankSlot = /<!--\s*Upcoming Events\s*-->\s*<!--\s*Past Events\s*-->\s*$/i;
+    if (lists.length !== 1 || !blankSlot.test(markup.slice(0, list.index)) || /\beventlist(?:-event)?--upcoming\b/i.test(markup)) {
+      throw new Error("MHP calendar markup not recognized");
     }
-    return { title: stripHtml(link[1]), date, url: url.href };
-  }).filter((item) => item.date >= today);
+  }
+
+  // Consume the whole selected list so a truncated or unrecognized card
+  // cannot quietly disappear alongside valid ones.
+  let rest = markup.slice(list.index + list[0].length).trimStart();
+  if (pastOnly) rest = rest.replace(/^<hr\s+class=["']eventlist-past-upcoming-divider["']\s*\/?>\s*/i, "");
+  const items = [];
+  const cardClass = pastOnly ? "eventlist-event--past" : "eventlist-event--upcoming";
+  while (!/^<\/div>/i.test(rest)) {
+    const card = rest.match(/^(<article\b[^>]*>)([\s\S]*?)<\/article>/i);
+    if (!card || !hasClass(card[1], cardClass) || /<article\b/i.test(card[2])) {
+      throw new Error("MHP calendar markup not recognized");
+    }
+    items.push(parseOccurrence(card[1], card[2], pastOnly, today));
+    rest = rest.slice(card[0].length).trimStart();
+  }
+  if (!items.length) throw new Error("MHP calendar markup not recognized");
+  return items.filter((item) => item.date >= today);
 }
 
 export function parseMhpDetail(html, listing) {
