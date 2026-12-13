@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T04:49:03.506Z",
+  "generatedAt": "2026-12-13T05:36:09.070Z",
   "meetings": {
     "san-jose": {
       "date": "2026-12-15",
@@ -125,7 +125,7 @@
           "status": "confirmed",
           "provider": "palo-alto-city-calendar",
           "observedDate": "2027-01-11",
-          "sourceUrl": "https://www.paloalto.gov/Events-Directory?dlv_OC%20CL%20Public%20Events%20Listing=(dd_OC%20Composite%20Date=Dec%2010%202026)(dd_OC%20Event%20Categories=City%20Council%20Meetings)"
+          "sourceUrl": "https://www.paloalto.gov/Events-Directory?dlv_OC%20CL%20Public%20Events%20Listing=(dd_OC%20Composite%20Date=Dec%2012%202026)(dd_OC%20Event%20Categories=City%20Council%20Meetings)"
         }
       }
     },
@@ -238,7 +238,7 @@
         "status": "confirmed",
         "provider": "civicclerk",
         "observedDate": "2026-12-15",
-        "sourceUrl": "https://milpitasca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-11T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
+        "sourceUrl": "https://milpitasca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-12T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
       },
       "following": {
         "date": "2027-01-12",
@@ -271,7 +271,7 @@
         "status": "confirmed",
         "provider": "civicclerk",
         "observedDate": "2027-01-12",
-        "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-11T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
+        "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-12T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
       },
       "following": {
         "date": "2027-01-26",
@@ -287,7 +287,7 @@
           "status": "confirmed",
           "provider": "civicclerk",
           "observedDate": "2027-01-26",
-          "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-11T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
+          "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-12T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
         }
       }
     },
@@ -359,7 +359,6 @@
       "provider": "Legistar",
       "status": "error",
       "detail": "Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403: https://santaclara.legistar.com/Calendar.aspx",
-      "partialCoverage": true,
       "lastStarted": {
         "date": "2026-12-11",
         "startTime": "15:00",
@@ -375,16 +374,14 @@
           "observedDate": "2026-12-11",
           "sourceUrl": "https://santaclara.legistar.com/Calendar.aspx"
         }
-      }
+      },
+      "retainedDates": [
+        "2026-12-15"
+      ]
     },
     "palo-alto": {
       "provider": "City of Palo Alto public calendar",
-      "status": "error",
-      "detail": "Palo Alto event directory returned no results",
-      "partialCoverage": true,
-      "retainedDates": [
-        "2027-01-11"
-      ]
+      "status": "ok"
     },
     "saratoga": {
       "provider": "CivicEngage",

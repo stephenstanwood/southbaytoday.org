@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-12T04:18:06.323Z",
+  "generatedAt": "2026-12-13T05:42:34.220Z",
   "lookbackDays": 45,
   "sourceUrl": "https://data.sccgov.org/resource/skd7-7ix3",
   "sourceHealth": {
     "status": "current",
-    "checkedAt": "2026-12-12T04:18:06.323Z",
-    "updatedAt": "2026-12-11T14:56:24.000Z",
+    "checkedAt": "2026-12-13T05:42:34.220Z",
+    "updatedAt": "2026-12-12T14:41:49.000Z",
     "ageDays": 0,
     "newestRawInspection": "2026-12-10",
     "newestEligibleInspection": "2026-12-08",
@@ -41,7 +41,7 @@
       "inspectionDate": "2026-12-08",
       "sourceId": "SR0884144",
       "status": "inspection-complete",
-      "blurb": "Coffee business on Stevens Creek Blvd in San Jose.",
+      "blurb": "Yemeni coffee business on Stevens Creek Blvd in San Jose.",
       "photoRef": "places/ChIJLeDhUwDrj4ARMwWfL_6MK6k/photos/Ab43m-v6OoJuvH88sAyZ2NuZ3En93sb71bPJ2IYO-_NEqLwSShtV3wYBz5R0drgg_LB7EzuvSh3tz71z1KWG-RkWr29Neuw_9k5FRa42Lh8NKs_uq8Rrcn24BnkQnSxBbP9WsCfZtqHomD_F1J7Dfc8X-AKkNeGl8aomJyqA8_zGx3mQqYOMlETFsWsTV0N4nI7n12cRCUNrK5vjqUGqfblz_5nBEMhcLtLacbQPyjzz6DHDYAZ8ZmbLWMEmU1Qx39egqi-cld0J8tTdJ0bNuGBWhoZl78ghYjBR786RSfjS614RivhNVv7i54JyVSWAQWT0RbqFbxH0BWNmLiSxufINPLd8RF0Wg0M9xfPB6dmb9Pn5lirTJNmZpatusRytqm2G8rCUw585-cQqGVQmBbsJb6i-N0BQ-iJbbwg_hZYVJY75rq8NrXICrIN4ZxuIiQ"
     },
     {
@@ -113,7 +113,7 @@
       "inspectionDate": "2026-11-20",
       "sourceId": "SR0884418",
       "status": "inspection-complete",
-      "blurb": "Bundt cake shop at Rivermark Plaza in Santa Clara.",
+      "blurb": "Bundt cake business at Rivermark Plaza in Santa Clara.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0884418-450.webp"
     },
     {
@@ -163,6 +163,18 @@
       "status": "inspection-complete",
       "blurb": "Cake and dessert business on Homestead Rd in Santa Clara.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0884058-450.webp"
+    },
+    {
+      "id": "inspection-SR0885856",
+      "name": "A New Sunrise Cafe",
+      "address": "463 Blossom Hill Rd",
+      "cityId": "san-jose",
+      "cityName": "SAN JOSE",
+      "inspectionDate": "2026-11-10",
+      "sourceId": "SR0885856",
+      "status": "inspection-complete",
+      "blurb": "Cafe on Blossom Hill Rd in San Jose.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885856-450.webp"
     }
   ],
   "comingSoon": [
@@ -297,6 +309,18 @@
       "sourceId": "SR0886430",
       "blurb": "Coffee business planned on East Capitol Expressway in San Jose.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886430-450.webp"
+    },
+    {
+      "id": "soon-SR0886880",
+      "name": "Fourfold Campbell",
+      "address": "90 N San Tomas Aquino Rd",
+      "cityId": "campbell",
+      "cityName": "CAMPBELL",
+      "date": "2026-11-24",
+      "status": "coming-soon",
+      "sourceId": "SR0886880",
+      "blurb": "Food business planned on North San Tomas Aquino Road in Campbell.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886880-450.webp"
     }
   ]
 }
