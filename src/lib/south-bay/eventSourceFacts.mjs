@@ -5850,7 +5850,7 @@ const CORRECTIONS = [
   },
   ...[
     ["2026-12-28", "Lasers: Kpop Demon Hunters", "019c0209-5293-5bea-4c9c-8ad87164827b", "arts",
-      "A laser show at The Tech Interactive featuring music from K-Pop Demon Hunters.",
+      "This laser show at The Tech Interactive features music from K-Pop Demon Hunters.",
       "Watch laser effects set to music from K-Pop Demon Hunters at The Tech Interactive."],
     ["2026-11-14", "Girl Scout Program: Tech Detective (Juniors and Cadettes)", "019b8b3f-014a-0e52-3d08-bd957bbd685d", "education",
       "Girl Scout Juniors and Cadettes explore forensic drawing, codes and fingerprinting. Juniors also explore DNA and extract real DNA.",
@@ -9389,7 +9389,7 @@ const CORRECTIONS = [
     url: "https://www.cupertino.gov/Parks-Recreation/Events/Hack-Cupertino/Hack-Cupertino",
     facts: (event) => ({
       audienceAge: "kids",
-      description: "An overnight Cupertino hackathon for ages 13–18. Participants who are 18 must be in high school. Work on the challenge alone or in a team of up to four.",
+      description: "Cupertino's overnight hackathon is for ages 13–18. Participants who are 18 must be in high school. Work on the challenge alone or in a team of up to four.",
       blurb: "Build software overnight at Quinlan Community Center in Cupertino's hackathon for ages 13–18.",
       ...(event.time === "6:30 PM" ? {
         attendanceStatus: "needs-confirmation",

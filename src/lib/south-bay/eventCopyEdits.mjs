@@ -202,6 +202,10 @@ const SJPL_ALMADEN_TECH_COPY = "Get help using Libby from OverDrive to read eboo
   "to reserve free or reduced-price tickets to local museums and attractions. " +
   "Other topics include navigating the SJPL website, checking out a 7-day pass to Great Courses through Libby, " +
   "using the library's pay-to-print system, and working through a Digital Skills Building Pathways lesson.";
+const SJPL_ALMADEN_SHORT_LIST_COPY = SJPL_ALMADEN_TECH_COPY.replace(
+  "reading the New York Times and the San Jose Mercury News online, or accessing and searching Consumer Reports.",
+  "or reading either the New York Times or the San Jose Mercury News online.",
+);
 const SJPL_FIRST_COME_MATERIALS_EDIT = [
   "This event is first-come, first-served. Materials are limited to",
   "Space is available on a first-come, first-served basis. Materials are limited to",
@@ -382,6 +386,10 @@ const EDITS = {
       ["Lasers: Kpop Demon Hunters", "Lasers: K-Pop Demon Hunters"],
     ],
     description: [
+      [
+        /^A laser show at The Tech Interactive featuring music from K-Pop Demon Hunters\./g,
+        "This laser show at The Tech Interactive features music from K-Pop Demon Hunters.",
+      ],
       [
         "Then they explore properties of density and use them to blow up a balloon without breath and make their own lava lamp.",
         "Then they explore density. They inflate a balloon without blowing into it and make their own lava lamp.",
@@ -2608,11 +2616,15 @@ const EDITS = {
       [
         SJPL_ALMADEN_TECH_INTRO + " an appointment for assistance with: " +
           SJPL_ALMADEN_TECH_LIST_VARIANT.replace("Accessing and searching Consumer Reports; ", "") + " Appointments are required.",
-        "The Almaden Branch offers one-on-one tech help by appointment. " +
-          SJPL_ALMADEN_TECH_COPY.replace(
-            "reading the New York Times and the San Jose Mercury News online, or accessing and searching Consumer Reports.",
-            "or reading either the New York Times or the San Jose Mercury News online.",
-          ),
+        "The Almaden Branch offers one-on-one tech help by appointment. " + SJPL_ALMADEN_SHORT_LIST_COPY,
+      ],
+      [
+        SJPL_ALMADEN_SHORT_LIST_COPY,
+        "Learn to read ebooks and listen to audiobooks with Libby from OverDrive. You can also find ebooks from Enki or " +
+          "read the New York Times or the San Jose Mercury News online. Get help connecting to Wi-Fi or a hotspot, navigating " +
+          "the SJPL website, or using the library's pay-to-print system. Explore language lessons with Mango. Ask how to check " +
+          "out a 7-day pass to Great Courses through Libby or reserve free or reduced-price tickets to local museums and " +
+          "attractions with Discover & Go. You can also work through a Digital Skills Building Pathways lesson.",
       ],
       [
         SJPL_ALMADEN_TECH_INTRO + " a 30-minute appointment for assistance with: Learning to use Libby (formerly OverDrive) to read ebooks and listen to e-audiobooks; " +
@@ -4330,6 +4342,15 @@ const EDITS = {
         "By the end, students should be able to explain why electricity needs a complete path, identify aluminum foil as " +
         "a conductor, and explain what a battery and an LED do. They'll also learn how a switch opens and closes a " +
         "circuit and use the engineering process to improve an existing design.",
+      ],
+      [
+        "Students will explore the basic components of a simple electrical circuit by identifying conductors and explaining " +
+          "how a switch controls a circuit. By the end, students should be able to explain why electricity needs a complete path, " +
+          "identify aluminum foil as a conductor, and explain what a battery and an LED do. They'll also learn how a switch opens " +
+          "and closes a circuit and use the engineering process to improve an existing design.",
+        "Students will explore the parts of a simple electrical circuit and learn how a switch opens and closes it. " +
+          "They'll use the engineering process to improve an existing design. By the end, they should be able to identify " +
+          "conductors such as aluminum foil, explain why electricity needs a complete path, and describe what a battery and an LED do.",
       ],
       [
         "Join us for Fratello Marionettes' winter extravaganza, \"The North Pole Review\" as we get into the holiday spirit.",
@@ -8892,6 +8913,10 @@ const EDITS = {
         "At the $1 book sale, browse three rooms of $2, including books, CDs, DVDs, and puzzles.",
       ],
       [
+        "For the safety and comfort of all participants, masks are suggested and room occupancy will be lower than usual.",
+        "Organizers recommend masks for everyone's safety and comfort. Each room will have fewer people than usual.",
+      ],
+      [
         /Saturday Hours: Bargain Room: ([\d:]+ [AP]M) [–-] ([\d:]+ [AP]M); Children's Room: ([\d:]+ [AP]M) [–-] ([\d:]+ [AP]M); Main Room: ([\d:]+ [AP]M) [–-] ([\d:]+ [AP]M)\./g,
         "On Saturday, the Bargain Room is open from $1 to $2, the Children's Room from $3 to $4, and the Main Room from $5 to $6.",
       ],
@@ -9603,6 +9628,16 @@ const EDITS = {
     ],
   },
   "Campbell Recreation": {
+    description: [
+      [
+        /^The (\d+(?:st|nd|rd|th)) annual run and walk follows the Los Gatos Creek Trail\./g,
+        "The $1 annual event takes runners and walkers along the Los Gatos Creek Trail.",
+      ],
+      [
+        /(The Kids' Dash starts at [\d:]+ [AP]M, the \d+K at [\d:]+ [AP]M) and (the \d+K at [\d:]+ [AP]M\.)/g,
+        "$1, and $2",
+      ],
+    ],
     blurb: [
       [
         /Drop off kids ages (\d+)-(\d+) for an evening of crafts, games and a pizza dinner with fruit and dessert\./g,
@@ -9675,6 +9710,10 @@ const EDITS = {
       ["Explore booths, hands-on activities, live entertainment, food trucks, and connect with", "Explore booths, hands-on activities, live entertainment, and food trucks. Connect with"],
       // Use the city's plain-text event heading in the description.
       [/^<hack> Cupertino\b/g, "Hack Cupertino"],
+      [
+        /^An overnight Cupertino hackathon for ages (\d+[-–]\d+)\./g,
+        "Cupertino's overnight hackathon is for ages $1.",
+      ],
       [
         /During our opening ceremony, we will present a problem (?:in|on) which teams or individuals will work together to create an app, software, or website which will address the topic\./g,
         "At the opening ceremony, organizers will present a challenge. Participants can work alone or in teams to build an app, other software, or a website that addresses it.",
@@ -10418,6 +10457,18 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        /^A community event to document plants and animals in Coyote Valley\./g,
+        "Help document Coyote Valley's plants and animals at this community event.",
+      ],
+      [
+        /^Late Christmas Eve worship service at the Presbyterian Church of Los Gatos\. An earlier service is held at /g,
+        "This is the later Christmas Eve worship service at the Presbyterian Church of Los Gatos. The earlier service starts at ",
+      ],
+      [
+        /^Christmas Eve worship service at the Presbyterian Church of Los Gatos\. A second service is held at /g,
+        "This is the earlier Christmas Eve worship service at the Presbyterian Church of Los Gatos. The later service starts at ",
+      ],
       [
         "A New Year's party for kids with games, crafts, special entertainment, and a countdown to noon with an eco-friendly confetti cannon blast.",
         "This New Year's party for kids features games, crafts, and special entertainment. The countdown to noon ends with a blast from an eco-friendly confetti cannon.",
@@ -11243,6 +11294,10 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        /^A new musical comedy about the things we do to stay together\./g,
+        "This new musical comedy explores what people do to stay together.",
+      ],
       [
         "Earlybirds Club is a dance party designed for women and gender-expansive folks that starts at ",
         "Earlybirds Club is a dance party designed for women and gender-expansive folks. It starts at ",
