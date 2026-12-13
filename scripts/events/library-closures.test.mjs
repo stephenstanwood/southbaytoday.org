@@ -55,3 +55,40 @@ test("Mitchell Park and Rinconada close at 5 PM on both eves", () => {
     }
   }
 });
+
+const countyPrograms = [
+  // The two dates in each series have separate, active calendar records.
+  ["2026-12-24", "6abbf8bb7c8c150075766cfc", "Los Altos", "Toddler Storytime", "10:30 AM", "11:00 AM"],
+  ["2026-12-31", "6abbf8bb7c8c150075766cfd", "Los Altos", "Toddler Storytime", "10:30 AM", "11:00 AM"],
+  ["2026-12-24", "6aa04ff74995480655edf449", "Los Altos", "Preschool Storytime", "3:30 PM", "4:00 PM"],
+  ["2026-12-31", "6aa04ff74995480655edf44a", "Los Altos", "Preschool Storytime", "3:30 PM", "4:00 PM"],
+  ["2026-12-24", "6a037111c7d3cd580058b599", "Saratoga", "Family Storytime", "11:00 AM", "11:30 AM"],
+  ["2026-12-31", "6a037111c7d3cd580058b59a", "Saratoga", "Family Storytime", "11:00 AM", "11:30 AM"],
+  ["2026-12-24", "6aff9cab22b92c0041ab1a92", "Cupertino", "Winter Holiday Movie: Home Alone", "2:00 PM", "3:45 PM"],
+].map(([date, id, branch, title, time, endTime]) => ({
+  source: "Santa Clara County Library", venue: branch + " Library", date, title, time, endTime,
+  url: "https://sccl.bibliocommons.com/events/" + id,
+}));
+
+test("county libraries keep the seven confirmed programs before both 5 PM holiday closings", () => {
+  assert.deepEqual(filterClosedLibraryEvents(countyPrograms), { kept: countyPrograms, dropped: [] });
+});
+
+test("county early closings follow branch hours even for holiday programs", () => {
+  for (const date of ["2026-12-24", "2026-12-31"]) {
+    const event = { ...countyPrograms[0], date, venue: "Campbell Library", time: "4:00 PM", endTime: "5:00 PM" };
+    assert.equal(shouldDropLibraryEventOnClosure(event), false);
+    const holiday = { ...event, title: date === "2026-12-24" ? "Christmas Stories" : "New Year's Eve" };
+    assert.equal(shouldDropLibraryEventOnClosure({ ...holiday, time: "5:00 PM", endTime: null }), true);
+    assert.equal(shouldDropLibraryEventOnClosure({ ...holiday, endTime: "5:01 PM" }), true);
+    assert.equal(shouldDropLibraryEventOnClosure({ ...event, time: null, endTime: null }), true);
+    assert.equal(shouldDropLibraryEventOnClosure({ ...event, source: "San Jose Public Library" }), true);
+    assert.equal(shouldDropLibraryEventOnClosure({ ...event, venue: "Santa Clara City Library" }), true);
+    assert.equal(shouldDropLibraryEventOnClosure({ ...event, virtual: true, time: "6:00 PM", endTime: null }), false);
+  }
+  for (const [date, title] of [["2026-12-25", "Christmas Stories"], ["2027-01-01", "New Year's Day"]]) {
+    assert.equal(shouldDropLibraryEventOnClosure({ ...countyPrograms[0], date, title }), true);
+  }
+  const regular = { ...countyPrograms[0], date: "2026-12-17", time: "5:30 PM", endTime: "6:00 PM" };
+  assert.equal(shouldDropLibraryEventOnClosure(regular), false);
+});

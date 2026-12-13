@@ -120,6 +120,7 @@ test("library subject tags distinguish crafts, writing, support and storytime fr
     ["Teen Craft & Connect", ["Crafts & Hobbies"], "community"],
     [" Calabazas Adult Activities: Crafts", ["Crafts & Hobbies", "Health & Wellness"], "community"],
     ["Teen Voiceover Challenge: North Pole Employee Orientation", ["Crafts & Hobbies"], "community"],
+    ["Winter Holiday Movie: Home Alone", ["Entertainment & Recreation"], "community"],
     ["Writers Helping Writers", ["Writing & Poetry"], "community"],
     ["Button Making Pop-up for Teens!", ["Arts & Crafts"], "community"],
   ]) assert.equal(category(title, types, inferred), "arts", title);
@@ -131,6 +132,8 @@ test("library subject tags distinguish crafts, writing, support and storytime fr
     assert.equal(category(title, ["Academic Support & Homework Help"], "community"), "education");
     assert.equal(category(title, ["Other"], "community"), "community");
   }
+  assert.equal(category("Winter Holiday Movie Workshop", ["Entertainment & Recreation"], "education"), "education");
+  assert.equal(category("Winter Holiday Movie: Home Alone", ["Entertainment & Recreation", "STEAM"], "education"), "education");
   assert.equal(category("Teen Rubik's Cube Club", ["Entertainment & Recreation"], "education"), "community");
   assert.equal(category("Knit & Crochet Club", ["Crafts & Hobbies"], "education"), "community");
   assert.equal(category("Knit & Crochet Club", ["Crafts & Hobbies", "STEAM"], "education"), "education");

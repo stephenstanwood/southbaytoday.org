@@ -34,12 +34,38 @@ function isLibraryEvent(event) {
   return /\bLibrary\b/i.test(venue);
 }
 
+function isHolidayEve(date) {
+  return date === "2026-12-24" || date === "2026-12-31";
+}
+
+// An event may finish at closing time. If the start is unknown and the
+// end does not rule it out, defer to the regional holiday filter.
+function conflictsWithFivePmClose({ time, endTime }) {
+  const closing = 17 * 60;
+  const start = parseMinutes(time);
+  const end = parseMinutes(endTime);
+  if (end !== null && end > closing) return true;
+  return start === null ? null : start >= closing;
+}
+
+// Santa Clara County Library District posts 5 PM closings on both eves.
+// Only apply district hours to its own branches in our coverage area.
+// https://sccld.org/closed/
+function countyLibraryClosure(event) {
+  const { date, venue, virtual } = event;
+  if (!isHolidayEve(date) && date !== "2026-12-25" && date !== "2027-01-01") return null;
+  if (virtual) return false;
+  if (!/^(?:Campbell|Cupertino|Los Altos|Milpitas|Saratoga|Woodland) Library$/i.test(venue)) return null;
+  return isHolidayEve(date) ? conflictsWithFivePmClose(event) : true;
+}
+
 // The winter break covers only three branches. Mitchell Park and Rinconada
 // have shorter hours on both eves. All five list March 28 as closed all day.
 // https://library.cityofpaloalto.org/blogs/post/special-holiday-hours/
 // https://library.cityofpaloalto.org/locations/D/
 // https://library.cityofpaloalto.org/locations/R/
-function paloAltoClosure({ date, venue, virtual, time, endTime }) {
+function paloAltoClosure(event) {
+  const { date, venue, virtual } = event;
   const winterBreak = date >= "2026-12-24" && date <= "2027-01-01";
   if (!winterBreak && date !== "2027-03-28") return null;
 
@@ -47,13 +73,7 @@ function paloAltoClosure({ date, venue, virtual, time, endTime }) {
   if (virtual) return false;
   if (/^(?:Downtown|College Terrace|Children['’]s) Library$/i.test(venue)) return true;
   if (!/^(?:Mitchell Park|Rinconada) Library$/i.test(venue)) return false;
-  if (date === "2026-12-24" || date === "2026-12-31") {
-    const closing = 17 * 60;
-    const start = parseMinutes(time);
-    const end = parseMinutes(endTime);
-    if (end !== null && end > closing) return true;
-    return start === null ? null : start >= closing;
-  }
+  if (isHolidayEve(date)) return conflictsWithFivePmClose(event);
   return date === "2026-12-25" || date === "2027-01-01" || date === "2027-03-28";
 }
 
@@ -61,6 +81,10 @@ export function shouldDropLibraryEventOnClosure(event) {
   if (!event || !event.date) return false;
   if (event.source === "Palo Alto City Library") {
     const closed = paloAltoClosure(event);
+    if (closed !== null) return closed;
+  }
+  if (event.source === "Santa Clara County Library") {
+    const closed = countyLibraryClosure(event);
     if (closed !== null) return closed;
   }
   const themes = LIBRARY_CLOSURE_DATES[event.date];
