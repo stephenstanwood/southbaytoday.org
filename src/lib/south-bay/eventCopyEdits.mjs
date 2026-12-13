@@ -150,6 +150,8 @@ const SJPL_STORYTIME_OVERFLOW_SEATING_EDIT = [
   /Seating for Storytime is available on a first-come, first-served basis\.(?= The library will hold a second storytime at )/g,
   "Seating is first come, first served.",
 ];
+const SJPL_OPENING_TICKETS = "The library starts handing out a limited number of tickets at the information desk when the branch opens.";
+const SJPL_PICKUP_QUESTION = "The library lists two pickup times. Confirm whether the information desk starts handing out tickets when the branch opens or ";
 const SJPL_COLLEGE_CAPACITY_EDIT = [
   "Space is limited to keep interactions more personalized for each individual.",
   "Space is limited so the volunteer can give each student individual attention.",
@@ -283,15 +285,27 @@ const SCCLD_WEEKLY_SIGNUP_EDIT = [
   "Space is limited and online registration is required. Registration will open one week prior to each meeting.",
   "Space is limited, and online registration is required. Registration opens one week before each meeting.",
 ];
-const SCCLD_TECH_HELP_EDIT = [
-  "We can help you with one-on-one instruction. Please be aware that space and time are limited, and help is given on a first-come, first-served basis.",
-  "We offer one-on-one help on a first-come, first-served basis. Space and time are limited.",
+const SCCLD_TECH_HELP_EDITS = [
+  [
+    "We can help you with one-on-one instruction. Please be aware that space and time are limited, and help is given on a first-come, first-served basis.",
+    "We offer one-on-one help on a first-come, first-served basis. Space and time are limited.",
+  ],
+  [
+    "Do you need assistance using your laptop, tablet, or cell phone? Have a question about technology? " +
+      "We offer one-on-one help on a first-come, first-served basis.",
+    "Bring your tech questions or get help using your laptop, tablet, or cell phone. " +
+      "One-on-one help is available on a first-come, first-served basis.",
+  ],
 ];
 const SCCLD_REPAIR_ORDER_EDIT = [
   "First-come, first-served, one item at a time. This is a popular program; please be prepared to wait, as some repairs can take time.",
   "Volunteers handle one item at a time on a first-come, first-served basis. Some repairs take time, so be prepared to wait.",
 ];
 const SCCLD_WORKSHOP_EDITS = [
+  [
+    "Due to the popularity of this class, attendance is limited to one session per person across all library locations.",
+    "Each person may attend only one session of this popular class, regardless of branch.",
+  ],
   // Prose normalization can also rehyphenate previously reviewed sentences.
   [
     /(?:This program is first-come, first-served, while supplies last\. No registration required[.!]|Participation is first-come, first-served while supplies last\. No registration is required\.)/g,
@@ -693,6 +707,12 @@ const EDITS = {
       SJPL_STORYTIME_OVERFLOW_SEATING_EDIT,
       SJPL_CAPACITY_COUNT_EDIT,
       ...SJPL_STORYTIME_ADMISSION_EDITS,
+      // The signup panel and description can give different pickup instructions.
+      // Keep both together only while both are present in the same note.
+      [
+        /A limited number of tickets will be distributed at the Information Desk when the Library opens\. (The library will hold a second storytime at \d{1,2}:\d{2} [ap]\.m\. if needed\. Once the \d{1,2}:\d{2} [ap]\.m\. session fills, a limited number of tickets for the second session will be available on a first-come, first-served basis\.) A limited number of tickets will be distributed at the Information Desk (\d+) minutes prior to the start of Storytime\./g,
+        "Tickets are limited. $1 " + SJPL_PICKUP_QUESTION + "$2 minutes before storytime.",
+      ],
       [
         /Please email (\S+@\S+) to receive the Zoom invite\. Registration is accepted on an ongoing basis as Zoom limits allow\./g,
         "Email $1 for a Zoom invitation. Registration stays open as long as space is available on Zoom.",
@@ -1439,7 +1459,7 @@ const EDITS = {
       ],
       [
         "Seating for Storytime is available on a first-come, first-served basis. A limited number of tickets will be distributed at the Information Desk when the Library opens.",
-        "Seating is first come, first served. The library starts handing out a limited number of tickets at the information desk when the branch opens.",
+        "Seating is first come, first served. " + SJPL_OPENING_TICKETS,
       ],
       SJPL_STORYTIME_OVERFLOW_EDIT,
       SJPL_STORYTIME_OVERFLOW_SEATING_EDIT,
@@ -4378,6 +4398,10 @@ const EDITS = {
         "Winners will be announced and contacted",
       ],
       [
+        /Winners will be announced and contacted on ([A-Z][a-z]+ \d{1,2}, \d{4}), at our special winter holiday event, which runs from (\d{1,2}:\d{2} [AP]M) to (\d{1,2}:\d{2} [AP]M)\./g,
+        "The library will announce and contact the winners on $1, during its winter holiday event from $2 to $3.",
+      ],
+      [
         "Learning Goals: By the end, students should be able to: Explain that a circuit needs a complete path for " +
         "electricity to flow. Identify aluminum foil as a conductor. Explain the basic purpose of a battery and LED. " +
         "Understand how a switch opens and closes a circuit. Use the engineering process to improve an existing design.",
@@ -5334,6 +5358,32 @@ const EDITS = {
       [
         "Create your own custom wooden ornament. Join us every Monday for arts and crafts at the library. Each week will feature a different activity that focuses on building creativity, social-emotional skills, and school readiness skills through art.",
         "Make a wooden ornament of your own. The library offers a different arts and crafts project every Monday. The activities encourage creativity, build social and emotional skills, and help children get ready for school.",
+      ],
+      [
+        "This event is part of our Winter Holidays and Christmas celebrations at the library.",
+        "This event is part of the library's Winter Holidays and Christmas celebrations.",
+      ],
+      [
+        "This program was generously sponsored by the Santa Visits Alviso Foundation.",
+        "The Santa Visits Alviso Foundation sponsored this program.",
+      ],
+      [
+        /Due to limited capacity, please arrive on time\. If you are more than (\d+) minutes late, your spot may be given to someone on the waitlist\. Thank you for your understanding\./g,
+        "Space is limited, so please arrive on time. If you're more than $1 minutes late, someone on the waitlist may take your spot.",
+      ],
+      [
+        /After storytime, families are invited to Stay & Play\. The storytime librarian will be in the Children's Room with special toys until (\d{1,2}(?::\d{2})? [AP]M)\. Meet new friends, play with toys, chat, get book recommendations, and maybe even create something!/g,
+        "After storytime, families can join the librarian for Stay & Play in the Children's Room until $1. " +
+          "Play with special toys, chat with other families, get book recommendations, or try making something together.",
+      ],
+      [
+        /The Wee Build play set will be brought out at (\d{1,2}:\d{2} [AP]M) as part of the (\d{1,2}:\d{2} [AP]M) Family Storytime \+ Stay & Play\./g,
+        "Children can use the Wee Build play set at $1 during Family Storytime + Stay & Play, which starts at $2.",
+      ],
+      [
+        /Snuggle up for a cozy evening at San José Public Library's 1,000 Books Before Kindergarten Pajama Storytime! Families with children ages (\d+[-–]\d+) are invited to wear their favorite pajamas, bring a stuffed animal, and enjoy a warm storytime filled with gentle songs, soothing stories, and quiet activities\. It's the perfect way to wind down and celebrate reading—one peaceful page at a time!/g,
+        "Wind down with gentle songs, stories, and quiet activities at San José Public Library's 1,000 Books Before Kindergarten Pajama Storytime. " +
+          "Families with children ages $1 can wear pajamas and bring a stuffed animal.",
       ],
       [
         "Start your English learning journey in a friendly and inclusive classroom! Build an everyday English vocabulary and " +
@@ -6930,7 +6980,7 @@ const EDITS = {
       SCCLD_SENSORY_PLAY_AUDIENCE_EDIT,
       SCCLD_CUPERTINO_ESL_MEETING_EDIT,
       SCCLD_WEEKLY_SIGNUP_EDIT,
-      SCCLD_TECH_HELP_EDIT,
+      ...SCCLD_TECH_HELP_EDITS,
       ...SCCLD_WORKSHOP_EDITS,
       ...SCCLD_OPEN_MIC_EDITS,
       ...SCCLD_BOOK_DISCUSSION_EDITS,
@@ -6967,8 +7017,16 @@ const EDITS = {
     ],
     description: [
       SCCLD_WEEKLY_SIGNUP_EDIT,
-      SCCLD_TECH_HELP_EDIT,
+      ...SCCLD_TECH_HELP_EDITS,
       ...SCCLD_WORKSHOP_EDITS,
+      [
+        "Please join us for this teacup art class celebrating Lunar New Year! Participants will learn simple Chinese painting " +
+          "techniques to create adorable lucky goats and plum blossoms, and then bring their artwork to life on a traditional " +
+          "Gongfu teacup. We'll also explore the auspicious meanings behind these Lunar New Year symbols. " +
+          "Each participant will take home their own hand-painted teacup!",
+        "Learn simple Chinese painting techniques, then paint lucky goats and plum blossoms on a traditional Gongfu teacup. " +
+          "Explore how these symbols represent good fortune at Lunar New Year and take home your hand-painted teacup.",
+      ],
       [
         "Drop in for an afternoon of coloring for the whole family! Coloring pages with various themes, designs, and levels " +
           "of complexity can be enjoyed by patrons of all ages.",
@@ -9445,9 +9503,14 @@ const EDITS = {
       ["Charles Rangel (D-NY.),", "Charles Rangel (D-NY),"],
       ["Danièle Archambault, Ph. D. (Linguistics)", "Danièle Archambault, Ph.D. (Linguistics)"],
       ["Appointments are limited to a single two-hour appointment per week per person.", "Each person can book one two-hour appointment per week."],
+      ["Preserve your old photographs, home movies, records and cassettes!", "Digitize old photographs, home movies, records, and cassettes."],
       [
         /How to Access: Check the Vintage Media Lab page\. If appointments are still available for the month, click the (Book@(?:Mitchell Park|Rinconada)) button near the top of the page\. Otherwise, check back on the first Monday of the month for another chance to sign up\. Each appointment includes a skilled volunteer or staff person to assist you\./g,
         "To book, check the Vintage Media Lab page. If appointments are available for the month, select $1 near the top of the page. Otherwise, check back on the first Monday of the month. A skilled volunteer or staff member will be there to help during each appointment.",
+      ],
+      [
+        /To book, check the Vintage Media Lab page\. If appointments are available for the month, select (Book@(?:Mitchell Park|Rinconada)) near the top of the page\./g,
+        'Check the Vintage Media Lab page for the month you want to visit. If appointments are available, select the "$1" button near the top of the page.',
       ],
       [
         "Because space and time in the Vintage Media Lab are limited, we appreciate your cooperation in regard to equipment, storage and cleanliness.",
@@ -13047,6 +13110,17 @@ export function polishReviewedEventCopy(event) {
     if (next.url === "https://paloalto.bibliocommons.com/events/69d5921cad384e40edb98a35"
         && next.blurb === "Join a reading and discussion group about big ideas, including why many people tie success to constant hustle and going it alone.") {
       next.blurb = "The December 20 discussion of Epicurus is full. The library offers a waitlist.";
+    }
+  }
+  // The detail page hides a note already present in the description. Replace
+  // the opening-only paragraph only when the entire session schedule matches.
+  if (next.source === "San Jose Public Library" && next.description?.includes(SJPL_OPENING_TICKETS)
+      && next.attendanceNote?.includes(SJPL_PICKUP_QUESTION)) {
+    const [schedule, leadTime] = next.attendanceNote.split(SJPL_PICKUP_QUESTION);
+    if (schedule.startsWith("Seating is first come, first served. Tickets are limited. The library will hold a second storytime ")
+        && /^\d+ minutes before storytime\.$/.test(leadTime)) {
+      const openingOnly = schedule.trimEnd().replace("Tickets are limited.", SJPL_OPENING_TICKETS);
+      next.description = next.description.replace(openingOnly, next.attendanceNote);
     }
   }
   // The verified attendance note points readers to the Register button.
