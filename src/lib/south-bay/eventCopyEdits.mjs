@@ -3761,6 +3761,14 @@ const EDITS = {
       ["Do you enjoy working with yarn, knitting or crochet?", "Do you enjoy knitting, crocheting, or other yarn crafts?"],
       ["All hand needle crafts welcome.", "All hand needlecrafts are welcome."],
       [
+        "Do you enjoy knitting, crocheting, or other yarn crafts? Want to see what others are working on, refine your skills, " +
+          "or talk about all things yarn, knitting and crochet? All hand needlecrafts are welcome. No training or supplies are provided, " +
+          "but if you need advice, there are many experienced knitters who are happy to lend a hand. Grab your project and join us weekly " +
+          "in the Willow Glen Library Community Room.",
+        "Bring your knitting, crochet, or other hand needlework to the weekly gathering in the Willow Glen Library Community Room. " +
+          "Share projects and tips with other crafters. Experienced knitters can offer advice, but no training or supplies are provided.",
+      ],
+      [
         /^Chinese Orchestra This is an open rehearsal featuring the Chinese erhu \(the erhu is a traditional two-stringed bowed musical instrument often referred to as the "Chinese violin"\)\. The public is invited to observe the preparation process for an upcoming performance and participate in a Q&A session\./g,
         "The open rehearsal features the erhu, a traditional Chinese two-stringed bowed instrument often called the Chinese violin. The public can watch the group prepare for an upcoming performance and take part in a Q&A.",
       ],
@@ -5124,6 +5132,14 @@ const EDITS = {
       [
         /Storytime: (\d{1,2}:\d{2}) - (\d{1,2}:\d{2}) am; Stay & Play: \2 - (12:\d{2}) pm\./g,
         "Storytime runs from $1 to $2 a.m. Stay & Play runs from $2 a.m. to $3 p.m.",
+      ],
+      [
+        /Después de que concluya la hora del cuento, ¡las familias están invitadas a quedarse y jugar! Por (\d+) minutos después de la hora del cuento, habrá juguetes especiales y apropiados para la edad disponibles para mantener la diversión\.(?= Hora de cuentos:)/g,
+        "Después del cuento, las familias pueden quedarse a jugar durante $1 minutos con juguetes adecuados para cada edad.",
+      ],
+      [
+        /Hora de cuentos: (\d{1,2}:\d{2}) - (\d{1,2}:\d{2}) am; Stay & Play: \2 - (12:\d{2}) pm\./g,
+        "La hora del cuento es de $1 a $2 a.m. Stay & Play es de $2 a.m. a $3 p.m.",
       ],
       [
         "Learn how these practices can support the emotional well-being of cancer patients and caregivers while gaining " +
@@ -6758,6 +6774,15 @@ const EDITS = {
         "Teens ages $1 can use markers and stencils to decorate a book bag or gift bag with their own designs.",
       ],
       ["use markers and stencils to decorate a book or gift bag", "use markers and stencils to decorate a book bag or gift bag"],
+      [
+        /Get into the holiday spirit and create a one-of-a-kind gift bag at Cupertino Library! Teens ages (\d+[-–]\d+) can use markers and stencils to decorate a book bag or gift bag with their own designs\./g,
+        "At Cupertino Library, teens ages $1 can use markers and stencils to decorate a book bag or gift bag.",
+      ],
+      [
+        "Whether you're making a personalized bag for a holiday gift or designing something special for yourself, this hands-on " +
+          "program is a fun way to express your creativity and celebrate the season. All supplies will be provided while they last.",
+        "Make one for yourself or as a holiday gift. All supplies are provided while they last.",
+      ],
       [
         "Come share poetry. Come hear poetry. You do not have to be a poet to attend! Presented by Poetry Los Altos.",
         "Share a poem or listen to others read at this open mic presented by Poetry Los Altos. You don't have to be a poet to attend.",
@@ -9117,6 +9142,38 @@ const EDITS = {
         /(?:Make sure to follow|Follow) us on YouTube for more stories, songs and rhymes, including a playlist of all of our favorite songs to sing!/g,
         "Follow us on YouTube for more stories, songs, and rhymes, including a playlist of our favorite songs.",
       ],
+      [
+        /Join Librarian Juliana on Saturdays from (\d{1,2}:\d{2} to \d{1,2}(?::\d{2})? [AP]M) at Mitchell Park Library for Family Storytime! Come sing, rhyme, and read stories with us!/g,
+        "Join librarian Juliana for Family Storytime at Mitchell Park Library on Saturdays from $1. Sing, share rhymes, and read stories together.",
+      ],
+      [
+        /Join Señorita Juliana for Bilingual Family Storytime at the College Terrace Library! Enjoy stories, songs, rhymes, and movement activities in Spanish and English\. Thursdays from (\d{1,2}:\d{2} to \d{1,2}(?::\d{2})? [AP]M)\./g,
+        "Join Señorita Juliana for Bilingual Family Storytime at College Terrace Library on Thursdays from $1. " +
+          "Enjoy stories, songs, rhymes, and movement activities in Spanish and English.",
+      ],
+      [
+        /(Sing, share rhymes, and read stories together\.|Storytime may be held indoors or outdoors depending on the weather\.) Follow us on YouTube for more stories, songs, and rhymes, including a playlist of our (favorites|favorite songs)[!.]/g,
+        "$1 The library's YouTube channel offers more stories, songs, and rhymes, including a playlist of $2.",
+      ],
+      [
+        /¡Participa con la Señorita Juliana en la Hora de Cuentos Bilingüe en la Biblioteca College Terrace! Disfruta de cuentos, canciones, rimas y actividades con movimiento en español e inglés\. Los jueves de (\d{1,2}:\d{2} a \d{1,2}(?::\d{2})?) AM\./g,
+        "La señorita Juliana dirige la Hora de Cuentos Bilingüe en la Biblioteca College Terrace los jueves de $1 a.m. " +
+          "Disfruta de cuentos, canciones, rimas y actividades de movimiento en español e inglés.",
+      ],
+      [
+        "¡Síguenos en YouTube para ver más cuentos, canciones y rimas, incluyendo una lista de reproducción con nuestros favoritos!",
+        "La biblioteca ofrece más cuentos, canciones y rimas en su canal de YouTube, donde también comparte una lista de reproducción " +
+          "con sus favoritos.",
+      ],
+      [
+        "Join us at the library for Year of Letters, a heartwarming program where people come together to create and send greeting cards! " +
+          "Whether you want to brighten someone's day, share a special message, or simply enjoy the art of card making, this is the " +
+          "perfect space to express yourself. Come craft beautiful, handmade cards, meet fellow card makers, and celebrate the timeless " +
+          "joy of thoughtful communication. No experience needed. We'll have all the supplies on hand; just bring your creativity and " +
+          "a warm heart! Drop by and be part of a year filled with kindness, connection, and handwritten love. Let's make every letter count!",
+        "Drop by the library for Year of Letters. Meet other card makers and create a greeting card to send with a handwritten message. " +
+          "No experience is needed. The library provides all the supplies.",
+      ],
       [/(\d{4})-(\d{4}) titles: (?=[A-Z][a-z]+ \d{1,2} - )/g, "$1–$2 titles: "],
       [/\((\d{4})\) (\d+) pages\./g, "($1, $2 pages)."],
       [
@@ -9587,6 +9644,14 @@ const EDITS = {
       ),
     ],
     description: [
+      [
+        /Lace up and join the fun at the Big Bunny 5K! Run, walk, or hop your way through a (\d+(?:\.\d+)?)-mile course winding through the streets of Cupertino, starting and finishing at the Cupertino Civic Center\./g,
+        "The Big Bunny 5K starts and ends at the Cupertino Civic Center. Run, walk, or hop along the $1-mile route through Cupertino.",
+      ],
+      [
+        /Whether you're racing for a personal best or enjoying a morning out with friends and family, this community fun run is the perfect way to kick off the day\. For our youngest participants \(ages (\d+) and under\), we offer a special kid-friendly course on Library Field—short, sweet, and designed for maximum fun\. Everyone who participates is a winner!/g,
+        "Children ages $1 and under can take a short course on Library Field.",
+      ],
       [
         /Join the Cupertino Senior Center for the Live Well Age Well Health Expo designed for individuals ages (\d+) and better\./g,
         "The Cupertino Senior Center invites people ages $1 and up to the Live Well Age Well Health Expo.",
