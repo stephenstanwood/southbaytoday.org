@@ -5304,6 +5304,20 @@ const CORRECTIONS = [
     facts: { time: null, endTime: null, blurb: null, attendanceStatus: "needs-confirmation" },
     appendAttendanceNote: "Demonstration time is unconfirmed. Check the activity schedule with Children's Discovery Museum before going.",
   },
+  // Both newsletter descriptions invite kids to drive the robot. The museum
+  // lists 10 AM to noon. The December 10 extraction used 2 PM, the start
+  // of a separate career fair. Leave untimed excerpts to the guard above.
+  // https://www.cdm.org/event/team-quixilver-robotics/
+  // https://www.cdm.org/calendar/
+  {
+    date: "2026-12-13",
+    matches: event => event.title === "Robotics Demonstration with Team Quixilver"
+      && event.url === "https://www.cdm.org/event/team-quixilver-robotics/",
+    facts: event => ({
+      kidFriendly: true,
+      ...(event.time === "10:00 AM" && event.endTime === "2:00 PM" ? { endTime: "12:00 PM" } : {}),
+    }),
+  },
   // The same TicketWeb occurrence reappeared through a sparse newsletter
   // after the Ticketmaster adapter aged it out. Preserve its exact retained
   // age/entry terms without carrying forward a price or booking state.

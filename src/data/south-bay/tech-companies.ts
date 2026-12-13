@@ -2503,6 +2503,13 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#7c3aed",
     url: "https://www.visko.ai/",
   },
+  // Guickly’s Form D/A lists San José as its principal place of business.
+  // The seed announcement has a San Francisco dateline and quotes the founder
+  // on cloud spending. McKinsey’s 39% measures companywide EBIT impact.
+  // https://www.sec.gov/Archives/edgar/data/2099642/000209964226000002/xslFormDX01/primary_doc.xml
+  // https://www.guickly.com/company/newsroom/seed-funding-announcement
+  // https://www.guickly.com/company/about-us
+  // https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai-2025
   {
     id: "guickly",
     name: "Guickly",
@@ -2512,7 +2519,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     amount: "$4.2M",
     date: "2026-09-01",
     tagline:
-      "Companies now spend about as much on AI as they do on cloud infrastructure, but cloud arrived with a decade of tooling for tracking who spent what and why, and AI did not. Guickly launched out of San José to sell that missing layer: a measurement system that maps every AI tool, user, and department automatically rather than by survey, surfaces the shadow AI nobody expensed, sets per-employee and per-tool budgets, and flags the waste — unused licenses, overpriced models, three tools doing one job. The pitch leans on a McKinsey finding the company cites, that only 39% of organizations can connect AI spending to a measurable business outcome. For security-conscious buyers, the differentiator is that prompts and source code stay on premises instead of being shipped to a vendor for analysis. Founder Prashant Jalan spent more than eight years as an applied AI lead at Google, where he helped build the Maps speed-limit feature and wrote a profiler for squeezing performance out of TPUs — the same instinct, turned on a company's AI bill instead of a chip. Engineering Capital led the $4.2M seed, with Converge VC, Neon Fund, and angel investors joining.",
+      "San José’s Guickly helps companies track which AI tools employees use and how much they cost. It flags unused licenses and lets companies set budgets by employee or tool. Guickly says prompts and source code stay on the customer’s premises. Founder Prashant Jalan says companies spend as much on AI as on cloud infrastructure. In the 2025 McKinsey survey Guickly cited, 39% of respondents said AI affected their organization’s earnings before interest and taxes. Jalan spent eight years at Google, where he helped build the speed limit feature in Google Maps and developed a tool to measure the performance of Google’s AI chips. Engineering Capital led the $4.2M seed round, with Converge VC, Neon Fund and angel investors participating.",
     color: "#2563eb",
     url: "https://guickly.com",
   },

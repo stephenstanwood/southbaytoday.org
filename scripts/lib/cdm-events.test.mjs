@@ -214,6 +214,31 @@ test("the December robotics demo cannot borrow museum opening time from the news
   assert.equal(isEventTimeBackfillCandidate(unconfirmed), false);
 });
 
+test("both timed Quixilver newsletters keep the Kids filter and the museum's noon finish", () => {
+  const demo = {
+    title: "Robotics Demonstration with Team Quixilver", cityKey: "san-jose",
+    location: "Children's Discovery Museum of San Jose, 180 Woz Way, San Jose, CA 95110",
+    startsAt: "2026-12-13T10:00:00-08:00", sourceUrl: "https://www.cdm.org/event/team-quixilver-robotics/",
+  };
+  const rows = fetchInboundEvents({ today: "2026-12-13", events: [
+    { ...demo, id: "dec3", endsAt: "2026-12-13T12:00:00-08:00",
+      description: "High school robotics team Quixilver demonstrates a competition robot. Young visitors can take the controls and drive the robot." },
+    { ...demo, id: "dec10", endsAt: "2026-12-13T14:00:00-08:00",
+      description: "Meet FTC Robotics Team Quixilver 8404. Kids can drive the robot themselves." },
+  ] });
+  assert.equal(rows.length, 2);
+  for (const row of rows) {
+    const event = applyVerifiedEventFacts(row);
+    assert.deepEqual([event.category, event.kidFriendly, event.time, event.endTime],
+      ["family", true, "10:00 AM", "12:00 PM"]);
+    assert.deepEqual(applyVerifiedEventFacts(event), event);
+  }
+  for (const change of [{ date: "2026-12-14" }, { url: "https://www.cdm.org/calendar/" }, { time: "1:00 PM" }]) {
+    const other = { ...rows[1], ...change };
+    assert.equal(applyVerifiedEventFacts(other).endTime, "2:00 PM");
+  }
+});
+
 test("the dated Quixilver calendar listing links to the museum's event page", async () => {
   const [row] = await scrapeChildrensDiscoveryMuseum(calendarPage([{
     title: "Team Quixilver Robotics",
