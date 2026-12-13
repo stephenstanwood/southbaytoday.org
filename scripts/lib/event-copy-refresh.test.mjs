@@ -493,6 +493,8 @@ const performancesWorkshopsAndHours = JSON.parse(readFileSync(new URL("./fixture
 audits.push(performancesWorkshopsAndHours);
 const ticketsStorytimesAndExhibits = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-12-tickets-storytimes-and-exhibits.json", import.meta.url)));
 audits.push(ticketsStorytimesAndExhibits);
+const presenterClaims = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-12-presenter-claims.json", import.meta.url)));
+audits.push(presenterClaims);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -1394,7 +1396,7 @@ test("reviewed event descriptions preserve registration and walk-in signals", ()
     ...stageBooksAndMass.cases, ...libraryWorkshopsAndSocial.cases,
     ...libraryAdmissionAndActivities.cases, ...libraryRangesAndTourDates.cases, ...techHelpAndReading.cases,
     ...workshopsAndVolunteering.cases, ...libraryAttendanceAndWorkshops.cases,
-    ...performancesWorkshopsAndHours.cases, ...ticketsStorytimesAndExhibits.cases,
+    ...performancesWorkshopsAndHours.cases, ...ticketsStorytimesAndExhibits.cases, ...presenterClaims.cases,
   ].filter(r => r.field === "description")) {
     for (const occurrence of row.events) {
       const event = { ...occurrence, source: row.source, description: row.refreshed };
@@ -3831,6 +3833,27 @@ test("Berryessa Pokémon copy distinguishes the cards provided from library memb
 
   const otherPublisher = { ...event, source: "Different publisher" };
   assert.deepEqual(polishReviewedEventCopy(otherPublisher), otherPublisher);
+});
+
+test("cached invitations follow the current booking status at Pearl Avenue and Rinconada", () => {
+  const writing = {
+    source: "San Jose Public Library", url: "https://sjpl.bibliocommons.com/events/69caccbe66c3387a9d054713",
+    blurb: "Bring a young writer ages 7-11 (grades 2-5) to a creative writing workshop series at the branch library.",
+  };
+  const reading = {
+    source: "Palo Alto City Library", url: "https://paloalto.bibliocommons.com/events/69d5921cad384e40edb98a35",
+    blurb: "Join a reading and discussion group about big ideas, including why many people tie success to constant hustle and going it alone.",
+  };
+  for (const event of [writing, reading]) {
+    const full = polishReviewedEventCopy({ ...event, registration: "full" });
+    assert.match(full.blurb, /is full/);
+    assert.equal(full.blurb.includes("waitlist"), event === reading);
+    assert.deepEqual(polishReviewedEventCopy(full), full);
+    const open = polishReviewedEventCopy({ ...event, registration: "required" });
+    assert.doesNotMatch(open.blurb, /is full|waitlist/);
+    assert.match(open.blurb, /join/i);
+    assert.equal(polishReviewedEventCopy({ ...event, url: "https://example.org/", registration: "full" }).blurb, open.blurb);
+  }
 });
 
 test("reviewed calendar descriptions survive refresh", () => {

@@ -5846,6 +5846,16 @@ const CORRECTIONS = [
         || (ticketId && event.url === `https://tickets.thetech.org/events/${ticketId}`)),
     facts: { category, description, blurb },
   })),
+  // The ticket calendar splits this chemistry and art workshop into sessions.
+  // The generic title classifier has no signal for a science workshop here.
+  // https://www.thetech.org/explore/upcoming-events/
+  {
+    dateFrom: "2026-12-19", dateThrough: "2026-12-26",
+    matches: event => event.source === "The Tech Interactive"
+      && event.title === "DIY Snow Globes (Winter Wonderlab)" && event.category === "community"
+      && event.url === "https://tickets.thetech.org/events/01a1bdd1-4d1f-1c8c-9ed0-69944820e7c4",
+    facts: { category: "education" },
+  },
   // The museum classifies Polar Play Days as a family program. Some special
   // activities cost extra or require a reservation.
   // https://www.thetech.org/polar
@@ -11987,6 +11997,58 @@ function stanfordWinterSchedule(event, date) {
   };
 }
 
+// The campus calendars show exhibit runs even when the building is closed
+// to visitors. The Map Center also has a shorter, separate drop-in schedule.
+function winterLibrarySchedule(event, date) {
+  if (date < "2026-12-12" || date > "2027-01-06" || !event.endDate
+      || date < event.startDate || date > event.endDate) return null;
+  const closedUntil = (reopening, displayDate, note) => ({
+    hours: {}, note,
+    nextVisit: reopening <= event.endDate ? { date: reopening, displayDate } : null,
+  });
+
+  if (event.source === "Stanford Events") {
+    // https://events.stanford.edu/event/emergent-properties
+    if (event.url === "https://events.stanford.edu/event/emergent-properties") {
+      const note = "Drop-in hours are 1–4 PM on December 16, 1–5 PM on December 17 and 9:30 AM–5 PM on December 18. Visits resume January 6.";
+      if (date < "2026-12-16") return closedUntil("2026-12-16", "Wed, Dec 16", note);
+      if (date <= "2026-12-18") {
+        return { hours: { wed: "1:00 PM-4:00 PM", thu: "1:00 PM-5:00 PM", fri: "9:30 AM-5:00 PM" }, note };
+      }
+      const resumption = "Drop-in visits resume January 6 from 1 to 5 PM.";
+      if (date < "2027-01-06") return closedUntil("2027-01-06", "Wed, Jan 6", resumption);
+      return { hours: { wed: "1:00 PM-5:00 PM" }, note: resumption };
+    }
+    // https://library.stanford.edu/news/stanford-university-libraries-intersession-and-winter-closure-hours-0
+    if (date <= "2027-01-04" && (
+      event.url === "https://events.stanford.edu/event/a-vision-of-paris-the-roxane-debuisson-collection-at-stanford"
+      || event.url === "https://events.stanford.edu/event/text-machines-scarlet-thread-of-the-digital-order-1883-2026"
+    )) {
+      const note = "Green Library has no visitor registration or public access December 21 through January 3. Regular hours resume January 4.";
+      return date >= "2026-12-21" && date < "2027-01-04"
+        ? closedUntil("2027-01-04", "Mon, Jan 4", note) : { note };
+    }
+  }
+
+  // https://www.sjpl.org/holidays/ and https://library.sjsu.edu/library-hours/library-hours
+  if (event.source === "SJSU Events" && (
+    event.url === "https://events.sjsu.edu/event/renewal"
+    || event.url === "https://events.sjsu.edu/event/this-room-holds-the-world"
+  )) {
+    if (date <= "2026-12-26") {
+      const note = event.endDate < "2027-01-01" ? "King Library is closed December 24 and 25."
+        : "King Library is closed December 24–25 and January 1.";
+      return date >= "2026-12-24" && date < "2026-12-26"
+        ? closedUntil("2026-12-26", "Sat, Dec 26", note) : { note };
+    }
+    if (event.endDate >= "2027-01-01" && date <= "2027-01-02") {
+      const note = "King Library is closed January 1.";
+      return date === "2027-01-01" ? closedUntil("2027-01-02", "Sat, Jan 2", note) : { note };
+    }
+  }
+  return null;
+}
+
 export function isVerifiedExhibitReopening(event, today) {
   if (!event?.ongoing || !event.date || event.date <= today) return false;
   return thanksgivingExhibitClosure({ ...event, date: today })?.nextVisit?.date === event.date
@@ -12037,7 +12099,7 @@ const VERIFIED_EXHIBIT_SCHEDULES = new Map([
 
 export function verifiedExhibitSchedule(event, date = event?.date) {
   if (!event?.ongoing || event.time || event.virtual || !date) return null;
-  const winter = stanfordWinterSchedule(event, date);
+  const winter = winterLibrarySchedule(event, date) ?? stanfordWinterSchedule(event, date);
   if (winter) return winter;
   const url = event.url?.replace("sjpl.bibliocommons.com/v2/events/", "sjpl.bibliocommons.com/events/");
   const schedule = VERIFIED_EXHIBIT_SCHEDULES.get(url);

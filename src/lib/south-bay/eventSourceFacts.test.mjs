@@ -3953,6 +3953,36 @@ test("ongoing Stanford exhibits use the first verified visiting date after Thank
   }
 });
 
+test("Rumsey drop-ins follow the listed sessions, including the short December 16 visit", () => {
+  const exhibit = {
+    source: "Stanford Events", url: "https://events.stanford.edu/event/emergent-properties",
+    startDate: "2026-09-09", endDate: "2027-03-05", ongoing: true, time: null,
+  };
+  for (const [day, key, hours] of [
+    ["2026-12-16", "wed", "1:00 PM-4:00 PM"], ["2026-12-17", "thu", "1:00 PM-5:00 PM"],
+    ["2026-12-18", "fri", "9:30 AM-5:00 PM"], ["2027-01-06", "wed", "1:00 PM-5:00 PM"],
+  ]) {
+    assert.equal(verifiedExhibitSchedule(exhibit, day).hours[key], hours);
+    assert.equal(applyVerifiedEventFacts({ ...exhibit, date: day }).date, day);
+  }
+  assert.equal(verifiedExhibitSchedule(exhibit, "2027-01-07"), null);
+  assert.equal(verifiedExhibitSchedule({ ...exhibit, endDate: "2026-12-13" }, "2026-12-12").nextVisit, null);
+  for (const other of [{ time: "2:00 PM" }, { virtual: true }, { ongoing: false }, { source: "Other" }]) {
+    assert.equal(verifiedExhibitSchedule({ ...exhibit, ...other }, "2026-12-12"), null);
+  }
+});
+
+test("King Library notices cover only the holidays within each exhibit's run", () => {
+  const exhibit = { source: "SJSU Events", date: "2026-12-12", ongoing: true, time: null };
+  const renewal = applyVerifiedEventFacts({ ...exhibit, url: "https://events.sjsu.edu/event/renewal" });
+  assert.match(renewal.attendanceNote, /December 24 and 25/);
+  assert.doesNotMatch(renewal.attendanceNote, /January/);
+  assert.equal(verifiedExhibitSchedule(renewal, "2027-01-01"), null);
+  const prints = applyVerifiedEventFacts({ ...exhibit, url: "https://events.sjsu.edu/event/this-room-holds-the-world" });
+  assert.match(prints.attendanceNote, /December 24–25 and January 1/);
+  assert.equal(verifiedExhibitSchedule(prints, "2026-12-31").hours, undefined);
+});
+
 test("Stanford museum exhibits respect weekly and holiday closures without moving timed tours", () => {
   for (const [venue, slug, saturday] of [
     ["Cantor Arts Center", "in-focus-asian-american-art-from-the-collection", "10:00 AM-5:00 PM"],
@@ -7882,6 +7912,22 @@ test("December 16 Almaden tech help keeps the contact and drops conflicting limi
     assert.match(fixed.attendanceNote, /808-3040.*Confirm session length/);
     assert.equal(fixed.registration, "appointment-only");
     assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+  }
+});
+
+test("snow globe sessions keep the museum's booking facts in the education filter", () => {
+  const workshop = {
+    source: "The Tech Interactive", title: "DIY Snow Globes (Winter Wonderlab)", category: "community",
+    url: "https://tickets.thetech.org/events/01a1bdd1-4d1f-1c8c-9ed0-69944820e7c4",
+    date: "2026-12-19", registration: "full", cost: "paid", kidFriendly: true,
+  };
+  for (const date of ["2026-12-19", "2026-12-20", "2026-12-22", "2026-12-26"]) {
+    const event = { ...workshop, date };
+    assert.deepEqual(applyVerifiedEventFacts(event), { ...event, category: "education" });
+  }
+  for (const change of [{ date: "2026-12-27" }, { url: "https://www.thetech.org/" }, { category: "family" }]) {
+    const other = { ...workshop, ...change };
+    assert.deepEqual(applyVerifiedEventFacts(other), other);
   }
 });
 

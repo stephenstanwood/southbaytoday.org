@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { parseBooksIncEvents } from "../lib/booksinc-events.mjs";
 import { deduplicateEventSlots, deduplicateEventTitles, deduplicateEventUrls } from "../lib/event-url-dedup.mjs";
 import { capUpcomingEventSources, cleanTitle, deduplicateSameDaySports, fetchPlaywrightEvents, isEventTimeBackfillCandidate, stripRedundantVenueSuffix } from "../generate-events.mjs";
-import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFacts.mjs";
+import { applyVerifiedEventFacts, verifiedExhibitSchedule } from "../../src/lib/south-bay/eventSourceFacts.mjs";
 import { resolveRetired, retireSlugs } from "../../src/lib/south-bay/eventSlugLedger.mjs";
 import { missingVerifiedDecemberEvents } from "../lib/verified-december-events-2026.mjs";
 
@@ -321,6 +321,36 @@ test("the two Stanford library exhibits keep their old links and survive the sou
     for (const [from, to] of redirects) assert.equal(to, from.replace(today, "2026-12-14"));
     const unrelated = current.map(e => ({ ...e, date: "2026-12-15" }));
     assert.ok(retireSlugs({}, previous, unrelated, today).entries.every(e => !e.rolled));
+  }
+});
+
+test("campus library exhibits retain their links and source slots through the winter break", () => {
+  for (const [campus, slug, days, next, label] of [
+    ["stanford", "emergent-properties", ["2026-12-12", "2026-12-15"], "2026-12-16", "Wed, Dec 16"],
+    ["stanford", "emergent-properties", ["2026-12-19", "2027-01-04", "2027-01-05"], "2027-01-06", "Wed, Jan 6"],
+    ["stanford", "a-vision-of-paris-the-roxane-debuisson-collection-at-stanford", ["2026-12-21", "2027-01-03"], "2027-01-04", "Mon, Jan 4"],
+    ["stanford", "text-machines-scarlet-thread-of-the-digital-order-1883-2026", ["2026-12-21", "2027-01-03"], "2027-01-04", "Mon, Jan 4"],
+    ["sjsu", "renewal", ["2026-12-24", "2026-12-25"], "2026-12-26", "Sat, Dec 26"],
+    ["sjsu", "this-room-holds-the-world", ["2026-12-24", "2026-12-25"], "2026-12-26", "Sat, Dec 26"],
+    ["sjsu", "this-room-holds-the-world", ["2027-01-01"], "2027-01-02", "Sat, Jan 2"],
+  ]) {
+    const source = campus === "stanford" ? "Stanford Events" : "SJSU Events";
+    for (const date of days) {
+      const previous = {
+        id: slug, title: slug, source, date, url: `https://events.${campus}.edu/event/${slug}`,
+        endDate: slug === "renewal" ? "2026-12-31" : "2027-01-15", ongoing: true, time: null,
+      };
+      const current = applyVerifiedEventFacts(previous);
+      assert.deepEqual([current.date, current.displayDate, current.time], [next, label, null]);
+      assert.deepEqual(verifiedExhibitSchedule(current, date).hours, {});
+      assert.deepEqual(applyVerifiedEventFacts(current), current);
+      const earlier = Array.from({ length: 30 }, (_, i) => ({ source, date, time: "1:00 PM", id: "earlier-" + i }));
+      const other = { ...current, url: "https://example.org/other" };
+      assert.deepEqual(capUpcomingEventSources([...earlier, other, current], date), [...earlier, current]);
+      const ledger = retireSlugs({}, [previous], [current], date);
+      const { redirects } = resolveRetired(ledger, [current], [], date);
+      assert.equal(redirects.get(date + "-" + slug), next + "-" + slug);
+    }
   }
 });
 

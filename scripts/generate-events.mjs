@@ -11740,9 +11740,8 @@ export function capUpcomingEventSources(events, today = todayPT()) {
     if (count <= (caps[source] ?? 200)) return true;
     // Keep explicitly verified occurrences when a busy source reaches its cap.
     if (event.date >= today && isVerifiedDecemberOccurrence(event)) return true;
-    // Stanford's ongoing exhibits ordinarily sort with today's listings.
-    // Keep a verified next visiting date when a closure moves it past the cap.
-    return source === "Stanford Events" && isVerifiedExhibitReopening(event, today);
+    // A campus closure can push an ongoing exhibit past the usual source cap.
+    return (source === "Stanford Events" || source === "SJSU Events") && isVerifiedExhibitReopening(event, today);
   });
 }
 

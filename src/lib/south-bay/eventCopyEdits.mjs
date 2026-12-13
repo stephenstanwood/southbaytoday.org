@@ -5975,6 +5975,10 @@ const EDITS = {
   "Kepler's Books": {
     description: [
       [
+        "In Deep Unlearning, Timnit Gebru, one of the most prominent voices in the world speaking truth to power, chronicles",
+        "In Deep Unlearning, Timnit Gebru chronicles",
+      ],
+      [
         /Join leadership and organizational development expert Linda Keegan and The E[Qq] School founder, Genny Rumancik, to explore why\./g,
         "Join Linda Keegan, an expert in leadership and organizational development, and Genny Rumancik, founder of The EQ School, to explore why.",
       ],
@@ -6222,6 +6226,14 @@ const EDITS = {
       [/^Whose Live Anyway\? presented by Martin Media$/g, "Whose Live Anyway? Presented by Martin Media"],
     ],
     description: [
+      [
+        "With a career that stretches back more than six decades, The Spinners stand among the most successful and beloved vocal groups in R&B history.",
+        "The Spinners are an R&B vocal group whose career spans more than six decades.",
+      ],
+      [
+        "The Ultimate Doors has long been celebrated as one of the most authentic and powerful Doors tribute bands in the country.",
+        "The Ultimate Doors is a Doors tribute band.",
+      ],
       [
         /The legendary Fleetwood Mask, a Tribute to Fleetwood Mac, will perform one night only on ([A-Z][a-z]+ \d{1,2}, \d{4}), taking you back to the early days and later years of Fleetwood Mac!/g,
         "Fleetwood Mask performs for one night only on $1. The tribute spans Fleetwood Mac's early and later years.",
@@ -11347,6 +11359,22 @@ const EDITS = {
       ["HA*ASH,", "Ha*Ash,"],
       ["NO ME Hablen De Amor", "No Me Hablen De Amor"],
       ["Valerie: A Tribute to Amy Winehouse, pays", "Valerie: A Tribute to Amy Winehouse pays"],
+      [
+        "Dive into the heartfelt melodies as Valerie: A Tribute to Amy Winehouse pays sincere homage to one of the most influential and distinctive voices of the 21st century.",
+        "Valerie pays tribute to Amy Winehouse with music from the early 21st century.",
+      ],
+      [
+        "Jubin Nautiyal, one of India's most celebrated playback singers and live performers, brings his soulful voice and unforgettable music to the Bay Area for the first time.",
+        "Indian playback singer Jubin Nautiyal performs at San Jose Civic.",
+      ],
+      [
+        /Jess Lee is one of Mando-pop['’]s most powerful and recognizable voices, known for her soaring high notes, emotional delivery, and unforgettable live performances\./g,
+        "Mando-pop singer Jess Lee brings her Radiant tour to San Jose Civic.",
+      ],
+      [
+        "Vir Das is an Emmy-winning comedian, actor, and one of the most global voices in stand-up today.",
+        "Vir Das is an Emmy-winning comedian and actor.",
+      ],
       ["Love, Music & Emotions Love is more", "Love, Music & Emotions. Love is more"],
       ["awe-inspiring locations like never seen before in", "awe-inspiring locations in"],
       ["NorCal Academy of Performing Arts Presents Disney's Frozen:", "NorCal Academy of Performing Arts presents Disney's Frozen:"],
@@ -11803,6 +11831,18 @@ export function polishReviewedEventCopy(event) {
       } else {
         next[field] = next[field].replaceAll(before, after);
       }
+    }
+  }
+  // These blurbs can come from the cache after the last seat fills. Keep
+  // the booking status out of the cache so a cancellation can reopen a seat.
+  if (next.registration === "full") {
+    if (next.url === "https://sjpl.bibliocommons.com/events/69caccbe66c3387a9d054713"
+        && next.blurb === "Young writers ages 7–11 (grades 2–5) can join a creative writing workshop series at the branch library.") {
+      next.blurb = "The creative writing workshop for grades 2–5 (ages 7–11) is full.";
+    }
+    if (next.url === "https://paloalto.bibliocommons.com/events/69d5921cad384e40edb98a35"
+        && next.blurb === "Join a reading and discussion group about big ideas, including why many people tie success to constant hustle and going it alone.") {
+      next.blurb = "The December 20 discussion of Epicurus is full. The library offers a waitlist.";
     }
   }
   // The verified attendance note points readers to the Register button.
