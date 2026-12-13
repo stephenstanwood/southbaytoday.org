@@ -491,6 +491,8 @@ const libraryAttendanceAndWorkshops = JSON.parse(readFileSync(new URL("./fixture
 audits.push(libraryAttendanceAndWorkshops);
 const performancesWorkshopsAndHours = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-12-performances-workshops-and-hours.json", import.meta.url)));
 audits.push(performancesWorkshopsAndHours);
+const ticketsStorytimesAndExhibits = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-12-tickets-storytimes-and-exhibits.json", import.meta.url)));
+audits.push(ticketsStorytimesAndExhibits);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -1392,7 +1394,7 @@ test("reviewed event descriptions preserve registration and walk-in signals", ()
     ...stageBooksAndMass.cases, ...libraryWorkshopsAndSocial.cases,
     ...libraryAdmissionAndActivities.cases, ...libraryRangesAndTourDates.cases, ...techHelpAndReading.cases,
     ...workshopsAndVolunteering.cases, ...libraryAttendanceAndWorkshops.cases,
-    ...performancesWorkshopsAndHours.cases,
+    ...performancesWorkshopsAndHours.cases, ...ticketsStorytimesAndExhibits.cases,
   ].filter(r => r.field === "description")) {
     for (const occurrence of row.events) {
       const event = { ...occurrence, source: row.source, description: row.refreshed };
@@ -1774,6 +1776,24 @@ test("Bascom drops repeated membership ages only when the meeting has the same a
   }
 });
 
+test("reviewed listings retain revised contact details, age limits, hours and ticket instructions", () => {
+  const descriptions = ticketsStorytimesAndExhibits.cases.filter(row => row.field === "description");
+  for (const [title, revise] of [
+    ["Tech Mentor: One-on-One Computer Help", text => text.replace("sarah.kishler@sjlibrary.org", "tech@example.org").replace("408-808-3075", "408-555-0100")],
+    ["Merry Pixie Pages", text => text.replace("0 to 5", "1 to 6")],
+    ["Earlybirds Club", text => text.replace("6 PM", "6:30 PM").replace("10 PM", "11 PM")],
+  ]) {
+    const row = descriptions.find(r => r.events[0].title === title);
+    const suffix = " Check in at the front desk.";
+    const event = { ...row.events[0], source: row.source, description: revise(row.refreshed) + suffix };
+    assert.notEqual(revise(row.refreshed), row.refreshed);
+    assert.deepEqual(polishReviewedEventCopy(event), { ...event, description: revise(row.reviewed) + suffix });
+  }
+  const pickup = descriptions.find(r => r.events[0].title === "Taylor Tomlinson: Tries Out New Ideas");
+  const changed = { ...pickup.events[0], source: pickup.source, description: pickup.refreshed.replace("box office", "will call window") };
+  assert.deepEqual(polishReviewedEventCopy(changed), changed);
+});
+
 test("December 11 and 12 copy survives a second normalization pass and stays with its publisher", () => {
   const normalize = { title: cleanTitle, description: polishDescription, attendanceNote: polishAttendanceNote, blurb: text => text };
   for (const row of [
@@ -1784,7 +1804,7 @@ test("December 11 and 12 copy survives a second normalization pass and stays wit
     ...cupertinoAndClasses.cases, ...stageBooksAndMass.cases, ...libraryWorkshopsAndSocial.cases,
     ...libraryAdmissionAndActivities.cases, ...libraryRangesAndTourDates.cases, ...techHelpAndReading.cases,
     ...workshopsAndVolunteering.cases, ...libraryAttendanceAndWorkshops.cases,
-    ...performancesWorkshopsAndHours.cases,
+    ...performancesWorkshopsAndHours.cases, ...ticketsStorytimesAndExhibits.cases,
   ]) {
     const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(other), other);
@@ -3825,7 +3845,7 @@ test("reviewed calendar descriptions survive refresh", () => {
       source: "Ticketmaster",
       title: "Earlybirds Club",
       description: "Ladies, leave your man at home! Earlybirds Club is a dance party designed for women and gender-expansive folks that starts at 6 PM and ends at 10 PM because we have shit to do in the morning!",
-      reviewed: "Ladies, leave your man at home! Earlybirds Club is a dance party designed for women and gender-expansive folks. It starts at 6 PM and ends at 10 PM because we have shit to do in the morning!",
+      reviewed: "Earlybirds Club is a dance party for women and gender-expansive people. It runs from 6 PM to 10 PM, leaving time for an early start the next day.",
     },
     {
       source: "San Jose Public Library",

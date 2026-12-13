@@ -424,6 +424,14 @@ const EDITS = {
         'Return to Panem for the 50th Hunger Games! In "The Hunger Games: Sunrise on the Reaping," young Haymitch Abernathy faces a deadly fight for survival as the Capitol doubles the number of tributes. Experience the action, suspense, and rebellion on the largest dome screen in the Bay Area in our IMAX Dome Theater, featuring stunning visuals and powerful sound.',
         "Young Haymitch Abernathy fights to survive the 50th Hunger Games in Panem as the Capitol doubles the number of tributes. See the film at The Tech Interactive's IMAX Dome Theater, home to the Bay Area's largest dome screen.",
       ],
+      [
+        "Don't just dream of a winter wonderland. Create your own. Bring a little snow to San Jose with this hands-on holiday " +
+          "workshop! Combine chemistry and creativity to design your very own winter wonderland in a jar. Build a miniature snowy scene, " +
+          "add your own frosty finishing touches, and discover the science behind the swirling snow. Best of all, you'll take home a " +
+          "one-of-a-kind snow globe to enjoy all season long!",
+        "Make a snow globe to take home at this holiday workshop in San Jose. Combine chemistry and art as you build a miniature " +
+          "winter scene in a jar, add your own finishing touches, and learn what makes the snow swirl.",
+      ],
     ],
     blurb: [
       [
@@ -457,6 +465,10 @@ const EDITS = {
       [
         "Watch The Hunger Games: Sunrise on the Reaping, following young Haymitch Abernathy in the 50th Hunger Games.",
         'Follow young Haymitch Abernathy through the 50th Hunger Games in "The Hunger Games: Sunrise on the Reaping."',
+      ],
+      [
+        "Make your own snow globe at a hands-on holiday workshop that mixes chemistry and creativity to build a winter scene in a jar.",
+        "Build a winter scene in a jar and learn what makes the snow swirl inside your handmade snow globe.",
       ],
     ],
   },
@@ -5115,6 +5127,40 @@ const EDITS = {
         "Teens ages $1–$2 can play Nintendo Switch after school. Check out controllers and games at the information desk for " +
           "use only in the library.",
       ],
+      [
+        "Attendees will be required to sign an Exercise Program Waiver and Release of Liability form.",
+        "All attendees must sign an Exercise Program Waiver and Release of Liability form.",
+      ],
+      [
+        "All attendees will be required to observe the library's Safety Guidelines.",
+        "Everyone must follow the library's Safety Guidelines.",
+      ],
+      [
+        /Please contact Sarah Kishler at ([\w.+-]+@[\w.-]+) or (\d{3}-\d{3}-\d{4}) to let us know what time you would like to come in\./g,
+        "To request a time, email Sarah Kishler at $1 or call $2.",
+      ],
+      [/LEGO Duplo [Bb]locks/g, "LEGO DUPLO blocks"],
+      [
+        "To manage space, adults are asked to stay outside of the class.",
+        "Because space is limited, the library asks adults to wait outside the classroom.",
+      ],
+      [
+        "Are you an expert at video, board, and card games? Do you want to demonstrate your skills or just learn the basics? Or maybe " +
+          "you'd like to sink the 8 ball in a game of pool? Join us in the Teen Room at the Hillview Branch Library if you want to play " +
+          "video, board, and card games, play some pool, or just hang out!",
+        "In the Teen Room at Hillview Branch Library, you can learn the basics of video, board, and card games or show off your " +
+          "skills. Try to sink the 8-ball in a game of pool or just hang out.",
+      ],
+      [
+        "Join us at the Calabazas Library on the third Tuesday of every month for our Crafts Club! If you enjoy crafting or would like " +
+          "to explore your creative side, we would be happy to have you join us.",
+        "The Crafts Club meets at Calabazas Library on the third Tuesday of each month. Beginners and experienced crafters are welcome.",
+      ],
+      [
+        "Learn the basics of English in an inclusive and welcoming environment! Practice using basic vocabulary and grammar, reading " +
+          "simple texts, and writing basic sentences.",
+        "Practice English in a welcoming class for beginners. Work on vocabulary and grammar, read simple texts, and write sentences.",
+      ],
     ],
     blurb: [
       [
@@ -5898,6 +5944,17 @@ const EDITS = {
       ["Alexandra Ott, a fast paced adventure novel filled with puzzle solving, a hint of", "Alexandra Ott, a fast-paced adventure novel filled with puzzle-solving, a hint of"],
       ["Materials (paper, pens, etc) will be provided", "Materials (paper, pens, etc.) will be provided"],
       ["workshops led by a talented, published illustrators.", "workshops led by talented, published illustrators."],
+      [
+        "Join us for a special storytime as author Sahar Shams shares her festive debut picture book, What Does Santa Want for Christmas?",
+        "At storytime, author Sahar Shams shares her festive debut picture book, \"What Does Santa Want for Christmas?\"",
+      ],
+      [
+        "Every year, children all around the world ask themselves what they'd like to receive from Santa. But one little boy has a " +
+          "different question: What would Santa wish for? Determined, Dorim sets out on a quest to craft the perfect present—but he'll " +
+          "need some help from his friends.",
+        "While other children think about what they'd like from Santa, Dorim wonders what Santa would like. He sets out to make the " +
+          "perfect present with a little help from his friends.",
+      ],
     ],
     blurb: [
       [
@@ -6265,6 +6322,7 @@ const EDITS = {
         /^Why "wildcard"\? Because you and other participants will help choose the route together depending on the weather, trail conditions, and how you feel\. Here's one possibility: Will the creek have water\?$/g,
         "Hikers will choose the route together based on the weather, trail conditions, and how the group feels.",
       ],
+      [/^Approximately (\d+(?:\.\d+)?) miles\.$/g, "The route covers about $1 miles."],
     ],
     blurb: [
       [
@@ -7832,6 +7890,51 @@ const EDITS = {
         "Along the way, he faces both the anger and the compassion of the Greek gods. He narrowly escapes danger in the " +
           "depths of the sea and on unexplored islands.",
       ],
+      [
+        /Hi friends! Join us for our fun Merry Pixie Pages, a special storytime filled with stories, songs, and fingerplays that spark giggles, wiggles, and wonder! This storytime is for children ages (\d+) to (\d+) and their families\./g,
+        "Children ages $1 to $2 and their families can enjoy stories, songs, and fingerplays at Merry Pixie Pages.",
+      ],
+      [
+        "This fun and engaging storytime supports early literacy through music, movement, and interactive play. Every rhyme, song, and " +
+          "story helps build the skills kids need to become confident readers. Come to Merry Pixie Pages, where the love of reading " +
+          "begins! No sign-up, just show up!",
+        "Rhymes, music, movement, and play help children build early reading skills. No registration is required.",
+      ],
+      [
+        "All materials will be provided while supplies last. If the program is at full capacity, participants will be added to a " +
+          "waitlist until a spot opens up.",
+        "The library provides all materials while supplies last. If the program fills up, staff will add you to a waitlist until a " +
+          "spot opens.",
+      ],
+      [
+        /Join us on Tuesday mornings for Baby Bouncers Lapsit \(for non-walking babies up to (\d+) months old\)\./g,
+        "Babies up to $1 months old who aren't walking yet can join their caregivers at Baby Bouncers Lapsit on Tuesday mornings.",
+      ],
+      [
+        "This is a program for babies and caregivers with an early literacy focus on traditional nursery rhymes, lap bounces, body " +
+          "rhymes, songs, and very short and simple picture books.",
+        "Traditional nursery rhymes, lap bounces, body rhymes, songs, and short picture books help babies build early literacy skills.",
+      ],
+      [
+        "Caregivers are welcome to attend our Stay and Play session after the program.",
+        "Caregivers can join Stay and Play afterward.",
+      ],
+      [
+        "This thirty-minute story time features lots of movement, singing, and action.",
+        "Families sing and move together during this half-hour storytime.",
+      ],
+      [
+        "Stressed about finals? Come study at the library! The library will offer drinks and snacks during the last days of finals, " +
+          "while supplies last. The study space is for high schoolers only.",
+        "This study space is for high school students only. During the final days of exams, the library offers drinks and snacks while " +
+          "supplies last.",
+      ],
+      [
+        "Practice speaking English in an informal and supportive group; make new friends too! No registration is required, and you do " +
+          "not need to attend every week.",
+        "Practice speaking English and make new friends in a relaxed, supportive group. No registration is required. You don't have to " +
+          "attend every week.",
+      ],
     ],
     blurb: [
       [", with no registration or sign-up required.", ". No registration is required."],
@@ -8242,6 +8345,20 @@ const EDITS = {
         "Hear Joss Lee trace Odysseus's ten-year voyage home from the Trojan War and connect it to the hero's journey, in a " +
           "teen workshop.",
         "In this teen workshop, Joss Lee connects Odysseus's ten-year voyage home from the Trojan War to the hero's journey.",
+      ],
+      [
+        /Sing along, wiggle, and listen to stories and fingerplays at a storytime for children ages (\d+) to (\d+) and their families\./g,
+        "Children ages $1 to $2 and their families can sing, wiggle, listen to stories, and join in fingerplays.",
+      ],
+      [
+        /Make a picture out of stickers at this drop-in session for kids ages (\d+) to (\d+), between (\d+) and (\d+) PM\./g,
+        "Kids ages $1 to $2 can drop in between $3 and $4 PM to make a picture with stickers.",
+      ],
+      [
+        "Sing, move, and listen to picture books, flannel board stories, and fingerplays in a thirty-minute Saturday storytime built " +
+          "for families.",
+        "Families can sing, move, and try fingerplays at a half-hour Saturday storytime featuring picture books and flannel board " +
+          "stories.",
       ],
     ],
   },
@@ -9179,6 +9296,17 @@ const EDITS = {
           "friends and family.",
         "Deaf and hard-of-hearing children and their families can meet Santa, who communicates only in sign language. An " +
           "interpreter will be on site to help friends and family.",
+      ],
+      [
+        "Enjoy a fun-filled Night Hike and Flashlight Tour of McClellan Ranch Preserve and Blackberry Farm! We will explore the woods " +
+          "and nature at night, learn about nocturnal animals' special adaptations, and test our heightened senses in the dark with " +
+          "games and activities.",
+        "Take a flashlight hike through the woods at McClellan Ranch Preserve and Blackberry Farm. Learn how nocturnal animals adapt " +
+          "to the dark and test your senses with games and activities along the way.",
+      ],
+      [
+        "Please wear appropriate walking shoes and a warm jacket and bring a flashlight or headlamp.",
+        "Wear walking shoes and a warm jacket. Bring a flashlight or headlamp.",
       ],
     ],
     blurb: [
@@ -10300,6 +10428,12 @@ const EDITS = {
         "Exhibition of work by Taiwanese author and illustrator Belle Yang, featuring a distinctive visual language that weaves ink, color, and narrative from personal history, cultural inheritance, and everyday life.",
         "This exhibition features work by Taiwanese author and illustrator Belle Yang. She uses ink and color to tell stories drawn from her personal history, cultural heritage, and everyday life.",
       ],
+      ["Chopin's cello sonata. Ticketed.", "Chopin's cello sonata. Tickets are required."],
+      [
+        "Touring acoustic guitar festival featuring Roxane Elfasci, Minnie Marks, Luca Stricagnoli and Jim Kimo West. Ticketed.",
+        "This touring acoustic guitar festival features Roxane Elfasci, Minnie Marks, Luca Stricagnoli, and Jim Kimo West. Tickets are " +
+          "required.",
+      ],
     ],
   },
   "SJSU Events": {
@@ -10511,6 +10645,16 @@ const EDITS = {
         "The performance will be recorded, so it will start promptly at the advertised time. You may appear in photos, videos, or " +
           "other recordings.",
       ],
+      [
+        /Ladies, leave your man at home! Earlybirds Club is a dance party designed for women and gender-expansive folks\. It starts at (\d{1,2}(?::\d{2})? [AP]M) and ends at (\d{1,2}(?::\d{2})? [AP]M) because we have shit to do in the morning!/g,
+        "Earlybirds Club is a dance party for women and gender-expansive people. It runs from $1 to $2, leaving time for an early " +
+          "start the next day.",
+      ],
+      [
+        "Urgent: A ticket delivery hold is in effect for this event. Please bring a valid ID to the box office on the night of the " +
+          "event to collect your tickets.",
+        "Ticket delivery is on hold. To pick up your tickets, bring a valid ID to the box office on the night of the show.",
+      ],
     ],
     blurb: [
       [
@@ -10621,6 +10765,10 @@ const EDITS = {
       [
         /^Dance at a (\d+)-and-over night built around video game culture; bring valid ID, since guests who can't show it won't be admitted\.$/g,
         "Dance at a rave inspired by video games. Guests must be $1 or older and show valid ID at the door.",
+      ],
+      [
+        "Watch Taylor Tomlinson try out new comedy ideas at San Jose Improv, and bring valid ID if you have a ticket hold.",
+        "Taylor Tomlinson tries out new material at San Jose Improv. Bring a valid ID to pick up tickets on hold.",
       ],
     ],
   },
@@ -10983,6 +11131,24 @@ const EDITS = {
           "talented guest artists.",
         "Guest artists perform new works by Stanford undergraduate composers at this reading concert.",
       ],
+      [
+        "Rev. Jim Black, a chaplain affiliate, will preach at this ecumenical Christian service. Rev. Jim Black serves as an advisor " +
+          "to the Fellowship of Christian Athletes in Action at Stanford.",
+        "The Rev. Jim Black, a chaplain affiliate, will preach at this ecumenical Christian service. He advises the Fellowship of " +
+          "Christian Athletes in Action at Stanford.",
+      ],
+      [
+        "Electric Contrasts: The Art of the Detail brings together photobooks and magazines to show how the revolution of photography " +
+          "in the late 19th and early 20th centuries changed the history of art.",
+        "\"Electric Contrasts: The Art of the Detail\" uses photobooks and magazines to show how photography reshaped art history in the " +
+          "late 19th and early 20th centuries.",
+      ],
+      [
+        "In surfacing, Patty Chang engages the ocean as a physical, geopolitical, and symbolic space, inviting you to consider the " +
+          "work of collection and recollection.",
+        "In \"surfacing,\" Patty Chang explores the ocean as a physical, geopolitical, and symbolic space. She invites viewers to " +
+          "reflect on what it means to collect and to remember.",
+      ],
     ],
     blurb: [
       [
@@ -11092,6 +11258,16 @@ const EDITS = {
         "Hear University Organist Robert Huw Morgan play festive seasonal organ works on Sunday afternoon at Stanford, with free admission and donations accepted.",
         "Hear University Organist Robert Huw Morgan play holiday music at Stanford on Sunday afternoon. Admission is free. Donations are welcome.",
       ],
+      [
+        "Browse photobooks and magazines tracing how early photography reshaped art history at the McMurtry Building.",
+        "At the McMurtry Building, browse photobooks and magazines that trace how early photography reshaped art history.",
+      ],
+      [
+        "See Patty Chang's surfacing, an exhibit treating the ocean as a physical, geopolitical and symbolic space tied to collection " +
+          "and recollection.",
+        "Patty Chang's exhibit \"surfacing\" explores the ocean as a physical, geopolitical, and symbolic space through the themes of " +
+          "collecting and remembering.",
+      ],
     ],
   },
   "NHL": {
@@ -11188,6 +11364,26 @@ const EDITS = {
         /Roy Orbison Returns is a (\d+)-minute live performance of Roy Orbison's most popular songs with humor, personal and professional history\./g,
         "The $1-minute show combines live performances of Roy Orbison's most popular songs with humor and stories about his life and career.",
       ],
+      [
+        "Celebrate Symphony San Jose's 25th Anniversary Season by using the force and attending \"Star Wars: A New Hope\" at the San " +
+          "Jose Center for the Performing Arts!",
+        "See \"Star Wars: A New Hope\" at the San Jose Center for the Performing Arts as part of Symphony San Jose's 25th anniversary " +
+          "season.",
+      ],
+      [
+        "Celebrate the holidays and Symphony San Jose's 25th Anniversary Season by seeing a production of The San Jose Nutcracker at " +
+          "the California Theatre!",
+        "The California Theatre hosts \"The San Jose Nutcracker\" as part of Symphony San Jose's 25th anniversary season.",
+      ],
+      [
+        "Celebrate Symphony San Jose's 25th Anniversary Season and the holidays by seeing the symphony's Holiday Spectacular at the " +
+          "California Theatre!",
+        "Symphony San Jose brings its Holiday Spectacular to the California Theatre as part of its 25th anniversary season.",
+      ],
+      [
+        "Celebrate Symphony San Jose's 25th Anniversary Season by taking in the Concerto for Orchestra at the California Theatre!",
+        "Hear \"Concerto for Orchestra\" at the California Theatre as part of Symphony San Jose's 25th anniversary season.",
+      ],
     ],
     blurb: [
       [
@@ -11234,6 +11430,16 @@ const EDITS = {
       [
         /Hear Symphony San Jose play at the California Theatre, with the theater's organ featured, during the orchestra's (\d+th) anniversary season\./g,
         "Symphony San Jose celebrates its $1 anniversary season with a concert featuring the organ at the California Theatre.",
+      ],
+      [
+        "Hear Symphony San Jose perform Concerto for Orchestra at the California Theatre for its 25th anniversary season.",
+        "For its 25th anniversary season, Symphony San Jose performs \"Concerto for Orchestra\" at the California Theatre.",
+      ],
+      [
+        "Watch New Ballet dance The Sleeping Beauty with Symphony San Jose at the California Theatre, part of the symphony's 25th " +
+          "Anniversary Season.",
+        "New Ballet dances \"The Sleeping Beauty\" at the California Theatre with Symphony San Jose as part of the orchestra's 25th " +
+          "anniversary season.",
       ],
     ],
   },
