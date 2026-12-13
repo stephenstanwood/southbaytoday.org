@@ -11315,6 +11315,15 @@ export function polishReviewedEventCopy(event) {
         "In this STEM program, children ages $1 explore viruses through",
       );
   }
+  // Keep Tully's schedule and admission terms without promising medical results.
+  // https://sjpl.bibliocommons.com/events/69b49bc4b6c4ac1fedc5a085
+  if (next.source === "San Jose Public Library" && next.venue === "Tully Library"
+      && next.title === "Tai Chi for Seniors" && typeof next.description === "string") {
+    next.description = next.description.replace(
+      /\s*Tai Chi improves strength, flexibility, aerobic conditioning, and balance\. It['’]s been proven to improve cardiovascular fitness, lower blood pressure, prevent falls, and help people who have arthritis\./i,
+      "",
+    ).trim();
+  }
   // The library keeps this boilerplate in its description after registration fills or closes.
   const signupNote = `${SJPL_ONLINE_SIGNUP_COPY} Space is limited.`;
   if (next.source === "San Jose Public Library" && ["full", "closed"].includes(next.registration)

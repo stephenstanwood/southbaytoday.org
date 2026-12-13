@@ -174,6 +174,34 @@ test("an explicit ticket holder ID requirement survives alongside event copy", (
   assert.equal(mapTicketmasterEvent({ ...source, info, pleaseNote: `${ageOnly} ${conflictingAge}` }).attendanceNote, "Ages 18+.");
 });
 
+test("a TicketWeb zero range can appear on a paid show still marked on sale", () => {
+  const raw = {
+    id: "rZ7HnEZ1Afa7O7",
+    name: "Suicide Silence, Emmure, AngelMaker, Synestia",
+    url: "https://www.ticketweb.com/event/suicide-silence-emmure-angelmaker-synestia-the-ritz-tickets/14244804",
+    dates: { start: { localDate: "2026-12-12", localTime: "18:00:00" }, status: { code: "onsale" } },
+    priceRanges: [{ type: "standard", currency: "USD", min: 0, max: 0 }],
+    _embedded: { venues: [{ name: "The Ritz", city: { name: "San Jose" } }] },
+  };
+  const mapped = mapTicketmasterEvent(raw);
+  assert.equal(mapped.cost, null);
+  assert.equal(mapped.registration, undefined);
+  for (const cost of [null, "free"]) {
+    const fixed = applyVerifiedEventFacts({ ...mapped, cost });
+    assert.deepEqual(fixed, { ...mapped, cost: "paid" });
+    assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+  }
+  assert.equal(applyVerifiedEventFacts({ ...mapped, date: "2026-12-13" }).cost, null);
+  assert.equal(applyVerifiedEventFacts({ ...mapped, url: raw.url + "1" }).cost, null);
+  assert.equal(mapTicketmasterEvent({ ...raw, info: "Free admission." }).cost, "free");
+  assert.equal(mapTicketmasterEvent({ ...raw, info: "Free admission for children." }).cost, null);
+  assert.equal(mapTicketmasterEvent({ ...raw, info: "No free admission." }).cost, null);
+  assert.equal(mapTicketmasterEvent({ ...raw, info: "Buy a ticket at the door." }).cost, "paid");
+  assert.equal(mapTicketmasterEvent({ ...raw, info: "No need to buy a ticket." }).cost, null);
+  assert.equal(mapTicketmasterEvent({ ...raw, info: "Ticket prices are $0." }).cost, null);
+  assert.equal(mapTicketmasterEvent({ ...raw, info: "Ticket prices are $35." }).cost, "paid");
+});
+
 test("the Ritz's booth and room rentals do not establish an admission price", () => {
   const ritz = {
     ...source,

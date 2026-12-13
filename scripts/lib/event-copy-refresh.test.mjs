@@ -1219,6 +1219,16 @@ test("the closed robotics signup keeps the conditional walk-in terms in all thre
   assert.doesNotMatch(open.description, /ghi danh đã kết thúc/);
 });
 
+test("Tully's Tai Chi listing keeps attendance details without the medical guarantees", () => {
+  const event = {
+    source: "San Jose Public Library", venue: "Tully Library", title: "Tai Chi for Seniors",
+    description: "Join us at Tully Library every Thursday for an hour of Tai Chi exercises. Tai Chi improves strength, flexibility, aerobic conditioning, and balance. It's been proven to improve cardiovascular fitness, lower blood pressure, prevent falls, and help people who have arthritis. Free. No registration required.",
+  };
+  const fixed = polishReviewedEventCopy(event);
+  assert.equal(fixed.description, "Join us at Tully Library every Thursday for an hour of Tai Chi exercises. Free. No registration required.");
+  assert.deepEqual(polishReviewedEventCopy(fixed), fixed);
+});
+
 test("a full Midpen project keeps the gate and deadline without an invitation to register", () => {
   const row = libraryAndVolunteerFixture.cases.find(r => r.field === "attendanceNote" && r.refreshed.includes("gate BC01"));
   const event = { ...row.events[0], source: row.source, registration: "full", attendanceNote: row.refreshed };

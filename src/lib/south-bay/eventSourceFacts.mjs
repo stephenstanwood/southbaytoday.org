@@ -101,6 +101,7 @@ const ALMADEN_TECH_HELP_COPY = [
 // https://sjpl.bibliocommons.com/v2/events/69f10f4bfb87a3c2e2ac6ff3
 // https://sjpl.bibliocommons.com/v2/events/69f10f4bfb87a3c2e2ac6ff4
 // https://sjpl.bibliocommons.com/v2/events/69f10f4bfb87a3c2e2ac6ff8
+// https://sjpl.bibliocommons.com/v2/events/69f10f4bfb87a3c2e2ac6ff9
 const ALMADEN_CONFLICTING_BOOKING_COPY = [
   [
     "The Almaden Branch offers 30-minute tech help appointments.",
@@ -1591,15 +1592,18 @@ const CORRECTIONS = [
   },
   // The organizer names Boronda Lake dock. Palo Alto's December 9 notice
   // confirms the T-dock closure, so the meeting point needs confirmation.
+  // https://www.environmentalvolunteers.org/our-programs/public-programs/family-nature-walks/
   // https://www.paloalto.gov/News-Articles/Community-Services/Open-Space-Preserve-Alerts-Notifications-and-Closures
   // https://www.paloalto.gov/Departments/Community-Services/Parks-Open-Space-Golf-Division/Neighborhood-Parks/Foothills-Nature-Preserve
-  {
-    date: "2026-12-12",
+  ...["2026-12-12", "2027-01-09"].map(date => ({
+    date,
     url: "https://www.eventbrite.com/e/family-nature-walks-at-foothills-nature-preserve-20262027-tickets-1988640037886",
     facts: { registration: REGISTRATION_REQUIRED, attendanceStatus: "needs-confirmation" },
     copyReplacements: [[/Register to reserve a spot and meet at the Boronda Lake dock\. The walk is free\. Preserve entry costs \$6 per standard passenger vehicle\.\s*/i, ""]],
-    appendAttendanceNote: "Palo Alto has closed the Boronda Lake T-dock. Confirm the meeting point with Environmental Volunteers when you register. The walk is free. Preserve entry costs $6 per standard passenger vehicle.",
-  },
+    appendAttendanceNote: date === "2027-01-09"
+      ? "Register to reserve a spot. Each group needs an adult, and all participants need a signed waiver. Palo Alto reported the Boronda Lake T-dock closed on December 9. Confirm the meeting point with Environmental Volunteers. The walk is free. Preserve entry costs $6 per standard passenger vehicle."
+      : "Palo Alto has closed the Boronda Lake T-dock. Confirm the meeting point with Environmental Volunteers when you register. The walk is free. Preserve entry costs $6 per standard passenger vehicle.",
+  })),
   // The organizer's dated Baylands listing gives an end time that the
   // Eventbrite summary feed does not carry.
   // https://www.environmentalvolunteers.org/event/baylands-explorations-dec-19th/
@@ -3321,6 +3325,13 @@ const CORRECTIONS = [
     facts: {},
     copyReplacements: [[/\s*\(And is one of the few sequels to rate 100% on Rotten Tomatoes!\)/i, ""]],
   },
+  // TicketWeb lists paid general admission. Its advance price does not
+  // establish the door price or remaining availability.
+  {
+    date: "2026-12-12",
+    url: "https://www.ticketweb.com/event/suicide-silence-emmure-angelmaker-synestia-the-ritz-tickets/14244804",
+    facts: event => event.cost == null || event.cost === "free" ? { cost: "paid" } : {},
+  },
   // Casino Youth is a supporting band on this all-ages bill.
   {
     date: "2026-12-06",
@@ -4313,6 +4324,7 @@ const CORRECTIONS = [
     ["2026-12-08", "69f10f4bfb87a3c2e2ac6ff5"],
     ["2026-12-09", "69f10f4bfb87a3c2e2ac6ff6"],
     ["2026-12-15", "69f10f4bfb87a3c2e2ac6ff8"],
+    ["2026-12-16", "69f10f4bfb87a3c2e2ac6ff9"],
   ].map(([date, id]) => ({
     date,
     url: `https://sjpl.bibliocommons.com/events/${id}`,
@@ -4323,6 +4335,8 @@ const CORRECTIONS = [
       ...(date >= "2026-12-08" ? [
         [/\bAccessing and searching Consumer Reports;\s*/i, ""],
         [/ online or search Consumer Reports\./i, " online."],
+        [/, reading the New York Times and the San Jose Mercury News online, or accessing and searching Consumer Reports\./i,
+          ", or reading either the New York Times or the San Jose Mercury News online."],
       ] : []),
     ],
     appendAttendanceNote: "Confirm session length and how often you can book with Almaden Library.",
@@ -11443,9 +11457,11 @@ const CORRECTIONS = [
   // booking panel requires a reservation, is full, or has closed.
   // https://sjpl.bibliocommons.com/v2/events/68df10f9023ff328007ce8dd
   // https://sjpl.bibliocommons.com/v2/events/68df10f9023ff328007ce8e1
+  // https://sjpl.bibliocommons.com/v2/events/68df10f9023ff328007ce8e3
   ...[
     ["2026-12-03", "68df10f9023ff328007ce8dd"],
     ["2026-12-12", "68df10f9023ff328007ce8e1"],
+    ["2026-12-17", "68df10f9023ff328007ce8e3"],
   ].flatMap(([date, sourceId]) => {
     const matchesOccurrence = event =>
       /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/([0-9a-f]{24})\/?$/.exec(event.url || "")?.[1] === sourceId

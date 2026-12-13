@@ -13,6 +13,10 @@ test("library categories follow the program across branches and copy revisions",
   }
   assert.equal(inferCategory("Warlords of the Air: Raptors", "Join wildlife photographer Joan Sparks.", "", "Los Altos Library"), "education");
   assert.equal(inferCategory("Nameless Anime Club", "Drop in to watch anime.", "", "Edenvale Library"), "arts");
+  for (const title of ["INSIDERS: Activities at the Village Square Branch", "Insiders: Activities"]) {
+    assert.equal(inferCategory(title, "Join us for socializing, games, and having fun with art!", "", "Village Square Library"), "community");
+  }
+  assert.equal(inferCategory("Insiders: Activities", "Art exhibition", "", "Village Square Library"), "arts");
 });
 
 test("library social circles and book discussions keep their subjects before and after title cleanup", async () => {
@@ -547,6 +551,17 @@ test("availability notices and Spanish appointments retain the organizer's atten
   }
   const closure = "Registration is now closed. Please check back in January for our Spring Classes.";
   assert.equal(libraryEventDetails({ definition: { description: `<p>${closure}</p>` } }).attendanceNote, closure);
+});
+
+test("Edenvale volunteer signup preserves the confirmed phone number alongside check-in", () => {
+  const getNote = (phone, provider) => libraryEventDetails({ definition: {
+    description: "<p>Must arrive by 4:45 p.m. to sign in.</p><p>For more information, please call 408-808-3036.</p>",
+    registrationInfo: { provider, instructions: "<p>To register, please call " + phone + "</p>" },
+  } }).attendanceNote;
+  const arrival = "Must arrive by 4:45 p.m. to sign in.";
+  assert.equal(getNote("408-808-3036"), arrival + " To register, please call 408-808-3036.");
+  assert.equal(getNote("408-808-3036", "BIBLIO_EVENTS"), arrival);
+  assert.equal(getNote("408-555-0123", null), arrival);
 });
 
 test("King Library's off-site signup directions survive as an attendance note", () => {

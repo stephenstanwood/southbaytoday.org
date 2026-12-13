@@ -131,6 +131,11 @@ export function libraryEventDetails(event, entities = {}) {
     .filter((sentence, index) => {
       // Edenvale publishes appointment directions without a signup provider.
       if (/^(?:please\s+)?(?:call|email)\b.*\bto\s+(?:book|make|schedule)\s+(?:an?|your)\s+appointment\b/i.test(sentence)) return true;
+      // Edenvale's volunteer session also has no provider. Keep the public
+      // registration number only when the event description confirms it.
+      // https://sjpl.bibliocommons.com/events/69c48c77b2f5bfe57aba4568
+      const phone = sentence.match(/^to register,? (?:please )?call (\d{3}-\d{3}-\d{4})\.?$/i)?.[1];
+      if (!definition.registrationInfo?.provider && phone && text(html).includes(phone)) return true;
       if (definition.registrationInfo?.provider !== "EXTERNAL") return false;
       return /^to register,?\s+(?:please\s+)?(?:call|email)\b/i.test(sentence)
         || /^a placement test is required\.?$/i.test(sentence)

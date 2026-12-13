@@ -101,6 +101,13 @@ test("Midpen capacity can fill and reopen without affecting walk-ups or other so
     fetchImpl: async () => ({ ok: true, text: async () => spots }), log: silent,
   });
   assert.equal(reopened.events[0].registration, "required");
+  const closed = await recheckRegistrationGatedEvents([project, walkup], {
+    fetchImpl: async () => ({ ok: true, text: async () => '<a class="action action-danger">Closed</a>' + spots }),
+    log: silent,
+  });
+  assert.deepEqual(closed.events, [walkup]);
+  assert.equal(closed.dropped[0].event, project);
+  assert.match(closed.dropped[0].reason, /registration closed/);
   for (const response of [
     { ok: true, text: async () => "If there are 0 spots available, click WAITLIST." },
     { ok: false, status: 403 },

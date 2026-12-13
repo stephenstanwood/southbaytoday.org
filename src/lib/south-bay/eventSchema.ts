@@ -39,6 +39,8 @@ export interface SchemaEventRecord {
   photoRef?: string | null;
   blurb?: string | null;
   description?: string | null;
+  // Use "free" only for confirmed free admission, "low" or "paid" for a
+  // charge, and null for unknown prices such as TicketWeb's $0–$0 placeholder.
   cost?: string | null;
   // Numeric floors require source ticket-price evidence; a schedule or
   // "paid" admission alone cannot establish a minimum (e.g. "From $30").

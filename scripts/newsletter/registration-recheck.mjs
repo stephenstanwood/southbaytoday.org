@@ -142,7 +142,10 @@ export async function recheckRegistrationGatedEvents(events, opts = {}) {
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const registration = parseMidpenVolunteerAvailability(await res.text());
-      if (registration && registration !== event.registration) {
+      if (registration === REGISTRATION_CLOSED) {
+        dropped.push({ event, reason: "registration closed at the source (live check)" });
+        replacements.set(event, null);
+      } else if (registration && registration !== event.registration) {
         replacements.set(event, { ...event, registration });
       }
     } catch (err) {

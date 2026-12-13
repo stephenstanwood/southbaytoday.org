@@ -93,6 +93,23 @@ test("volunteer capacity uses the live count, never the conditional waitlist ins
   assert.equal(midpenVolunteerRegistration({ registration: "required" }, { registration: "full" }), "required");
 });
 
+test("a closed volunteer action takes precedence over unused spots and the posted deadline", () => {
+  const action = '<div class="panel-actions inline-block"><div class="actions"><a class="action action-danger"> Closed </a></div></div>';
+  const requirements = '<tr class="requirement"><td class="text">14 and older</td></tr>'
+    + '<tr class="requirement"><td class="text">Register by Dec 12, 2026</td></tr>';
+  const html = requirements + SPOTS.replace("3 open spots", "4 open spots");
+  const detail = parseMidpenDetail(action + html);
+  assert.equal(detail.registration, "closed");
+  assert.equal(detail.attendanceNote, "Ages 14 and older.");
+  assert.equal(midpenVolunteerRegistration(detail, { registration: "full" }), "closed");
+  assert.equal(midpenVolunteerRegistration({}, detail), "closed");
+  assert.equal(midpenVolunteerRegistration(parseMidpenDetail(html), detail), "required");
+  assert.match(parseMidpenDetail(html).attendanceNote, /Register by Dec 12/);
+  for (const unrelated of ["<p>Closed</p>", "<script>" + action + "</script>", "<!--" + action + "-->"]) {
+    assert.equal(parseMidpenVolunteerAvailability(unrelated + html), "required");
+  }
+});
+
 test("Midpen recheck recognizes only first-party volunteer occurrence URLs", () => {
   const url = "https://www.openspace.org/events/volunteer-projects/habitat-restoration-thistle-removal-25";
   assert.equal(midpenVolunteerUrl({ url }), url);

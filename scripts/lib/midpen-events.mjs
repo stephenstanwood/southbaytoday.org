@@ -163,7 +163,12 @@ export function parseMidpenListPage(html) {
 
 /** The portal's current capacity, independent of its generic waitlist prose. */
 export function parseMidpenVolunteerAvailability(html) {
-  const text = midpenText(String(html || "").replace(/<(script|style)[\s\S]*?<\/\1>/gi, " "));
+  const markup = String(html || "").replace(/<(script|style)[\s\S]*?<\/\1>|<!--[\s\S]*?-->/gi, " ");
+  // The signup action can close with unused capacity. Sierra Azul's
+  // Dec 12 workday still showed four open spots after registration closed.
+  // https://volunteer.openspace.org/need/detail/?need_id=1338027
+  if (/<a\b[^>]*\bclass=["'][^"']*\baction-danger\b[^"']*["'][^>]*>\s*Closed\s*<\/a>/i.test(markup)) return "closed";
+  const text = midpenText(markup);
   // The descriptive boilerplate says "If there are 0 spots available" on
   // every project. Only the actual capacity section is an availability signal.
   const spots = text.match(/Volunteer Spots Remaining\s+(\d+)\s+open spots\b/i);
@@ -172,7 +177,8 @@ export function parseMidpenVolunteerAvailability(html) {
 }
 
 export function midpenVolunteerRegistration(detail, previousEvent) {
-  return detail?.registration || (previousEvent?.registration === "full" ? "full" : "required");
+  const prior = previousEvent?.registration;
+  return detail?.registration || (prior === "full" || prior === "closed" ? prior : "required");
 }
 
 /** Guided hikes keep their reservation instructions online after the deadline. */
@@ -273,10 +279,11 @@ export function parseMidpenDetail(html) {
   const minorTerms = body.match(/(?:^|\n)(All minors under the age of 18[^\n]+)/)?.[1];
   const gate = /not the main lot/i.test(volunteerMeet?.[1] || "")
     ? volunteerMeet?.[2].match(/\bgate\s+([A-Z0-9]+)\b/i)?.[1] : null;
+  const volunteerRegistration = parseMidpenVolunteerAvailability(html);
   const attendanceNotes = [
     ageRequirement ? `Ages ${ageRequirement}.` : null,
     minorTerms,
-    deadline ? `${deadline}.` : null,
+    deadline && volunteerRegistration !== "closed" ? `${deadline}.` : null,
     guidedDeadline?.attendanceNote,
     RANCHO_LOT_SIX_DIRECTIONS.test(meetingPlace || "") ? "Meet by the restroom in Lot 6." : null,
     gate ? `Meet at gate ${gate}, not the main lot.` : null,
@@ -333,7 +340,7 @@ export function parseMidpenDetail(html) {
     registrationClosesBy: guidedDeadline?.registrationClosesBy ?? null,
     startTime: rangeMatch ? midpenClockTime(rangeMatch[1]) : null,
     endTime: rangeMatch ? midpenClockTime(rangeMatch[2]) : null,
-    registration: parseMidpenVolunteerAvailability(html)
+    registration: volunteerRegistration
       ?? (/\breservations? (?:are|is) required\b/i.test(body) ? "required" : null),
   };
 }

@@ -2251,7 +2251,13 @@ test("the December library listings show conflicting signup terms without a requ
     time: "10:00 AM",
     registrationClosesBy: "2026-12-11T18:00:00.000Z",
   };
-  for (const event of [coloring, techHelp, saturdayTechHelp]) {
+  const december17TechHelp = {
+    ...techHelp,
+    date: "2026-12-17",
+    url: "https://sjpl.bibliocommons.com/events/68df10f9023ff328007ce8e3",
+    registrationClosesBy: "2026-12-16T19:00:00.000Z",
+  };
+  for (const event of [coloring, techHelp, saturdayTechHelp, december17TechHelp]) {
     const reviewed = applyVerifiedEventFacts(event);
     assert.equal(reviewed.time, event.time);
     assert.equal(requiresAdvanceRegistration(reviewed), false);
@@ -2264,7 +2270,7 @@ test("the December library listings show conflicting signup terms without a requ
   const reviewedColoring = applyVerifiedEventFacts(coloring);
   assert.match(reviewedColoring.attendanceNote, /10 AM.*10:30 AM.*Confirm the start time and signup/);
   assert.equal(reviewedColoring.description, "Coloring sheets and pencils are provided every first Thursday of the month in Group Study Room B.");
-  for (const event of [techHelp, saturdayTechHelp]) {
+  for (const event of [techHelp, saturdayTechHelp, december17TechHelp]) {
     assert.match(applyVerifiedEventFacts(event).attendanceNote, /requires registration.*may consider drop-ins.*Willow Glen Library/);
 
     const closed = { ...event, registration: "closed" };
@@ -7797,6 +7803,25 @@ test("December 15 Almaden tech help reconciles the booking panel and both versio
   assert.equal(cleaned.attendanceNote, later.attendanceNote);
   const elsewhere = { ...later, venue: "Another Library" };
   assert.deepEqual(applyVerifiedEventFacts(elsewhere), elsewhere);
+});
+
+test("December 16 Almaden tech help keeps the contact and drops conflicting limits and the unavailable database", () => {
+  const event = {
+    date: "2026-12-16", url: "https://sjpl.bibliocommons.com/events/69f10f4bfb87a3c2e2ac6ff9",
+    registration: "appointment-only", source: "San Jose Public Library", venue: "Almaden Library",
+    attendanceNote: "Appointments are required. Each person can book one appointment per week. Call (408) 808-3040.",
+  };
+  for (const description of [
+    "At the Almaden Branch you can make a 30-minute appointment to assist you with: reading online; Accessing and searching Consumer Reports; Learning a new language with Mango.",
+    "The Almaden Branch offers 30-minute tech help appointments. Get help with ebooks, reading the New York Times and the San Jose Mercury News online, or accessing and searching Consumer Reports.",
+  ]) {
+    const fixed = polishReviewedEventCopy(applyVerifiedEventFacts({ ...event, description }));
+    assert.doesNotMatch(fixed.description + fixed.attendanceNote, /Consumer Reports|30-minute|per week/i);
+    assert.match(fixed.description, /Mango|Mercury News/);
+    assert.match(fixed.attendanceNote, /808-3040.*Confirm session length/);
+    assert.equal(fixed.registration, "appointment-only");
+    assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+  }
 });
 
 test("Pearl Avenue writing workshop drops the unsourced draft request and respects the booking state", () => {

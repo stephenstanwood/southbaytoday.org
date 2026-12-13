@@ -3820,6 +3820,11 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
   // Hillview's Game Zone is drop-in recreation for preteens and teens.
   // https://sjpl.bibliocommons.com/v2/events/6a67cb469943bdf31ea202fe
   if (venueLower === "hillview library" && titleLower.trim() === "game zone") return "community";
+  // Village Square files this social gathering under Health & Wellness.
+  // Art is one of several activities. https://sjpl.bibliocommons.com/events/68d6c3c797cf5a912eb0d221
+  if (venueLower === "village square library"
+      && /^insiders: activities(?: at the village square branch)?$/.test(titleLower.trim())
+      && /\bsocializing\b/i.test(cleanDesc)) return "community";
   // Library LEGO clubs can list a grade range without saying "kids" in the copy.
   if (/\blibrary\b/.test(venueLower) && /^lego club$/.test(titleLower.trim())
       && audienceLabelsInviteKids(sourceAudiences)) return "family";
@@ -7127,17 +7132,16 @@ function mapTicketmasterEvent(e) {
     : null;
   // Ticketmaster's TicketWeb passthrough reports San Jose Improv events as
   // $0 even when the venue's canonical event page lists a paid ticket price.
-  // Do not surface those shows as free; keep the ordinary $0 behavior for
-  // every other Ticketmaster event.
   const isTicketWebImprov = isTicketWeb && /\bimprov\b/i.test(venueName);
-  // Sold-out TicketWeb offers can become $0–$0 placeholders. They do not
-  // establish free admission: use explicit event-copy evidence, or unknown.
-  // Tauren Wells, November 12: docs/qa/2026-10-27-2307-fact-check.md.
-  const soldOutZeroOffer = soldOut && isTicketWeb
-    && minPrice === 0 && priceRange?.max === 0;
-  const sourceSaysFree = /\bfree\s+(?:admission|entry|event)\b|\badmission\s+is\s+free\b/i.test(e.info || "");
-  const sourceSaysPaid = /\bticket prices?\s+(?:are|is)\b|\b(?:purchasing|purchase|buy)\s+(?:a|your|the)\s+ticket\b/i.test(e.info || "");
-  const cost = soldOutZeroOffer
+  // TicketWeb can report $0–$0 even while a paid show is still on sale
+  // (The Ritz, Dec 12, Discovery rZ7HnEZ1Afa7O7). A placeholder alone
+  // establishes neither a ticket price nor a sellout.
+  const ticketWebZeroOffer = isTicketWeb && minPrice === 0 && priceRange?.max === 0;
+  const sourceSaysFree = /(?:^|[.!?]\s+)(?:free\s+(?:admission|entry|event)|admission\s+is\s+free)(?:[.!?]|$)/i.test(rawInfo);
+  // A mention of buying tickets can also say "no need to buy a ticket".
+  const sourceSaysPaid = /(?:^|[.!?]\s+)ticket prices?\s+(?:are|is)\s+(?:subject to change\b|\$[1-9])/i.test(rawInfo)
+    || /(?:^|[.!?]\s+)(?:please )?(?:purchase|buy) (?:a|your|the) ticket(?: at the door| online| for admission)?(?:[.!?]|$)/i.test(rawInfo);
+  const cost = ticketWebZeroOffer && (soldOut || !isTicketWebImprov)
     ? sourceSaysFree ? "free" : sourceSaysPaid ? "paid" : null
     : minPrice === 0 && !isTicketWebImprov
     ? "free"

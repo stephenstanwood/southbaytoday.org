@@ -245,6 +245,17 @@ test("a series walk takes its date and clock from the organizer list, never the 
       + "The walk is free. Preserve entry costs $6 per standard passenger vehicle.",
   );
   assert.equal(applyVerifiedEventFacts(verified).attendanceNote, verified.attendanceNote);
+
+  const january = { ...published, date: "2027-01-09" };
+  const nextWalk = applyVerifiedEventFacts(january);
+  assert.equal(nextWalk.registration, "required");
+  assert.equal(nextWalk.attendanceStatus, "needs-confirmation");
+  assert.equal(nextWalk.endTime, null);
+  assert.match(nextWalk.attendanceNote, /under 14.*adult.*waiver.*T-dock.*Confirm the meeting point.*\$6/);
+  assert.deepEqual(applyVerifiedEventFacts(nextWalk), nextWalk);
+  assert.equal(applyVerifiedEventFacts({ ...january, registration: "full" }).registration, "full");
+  const other = { ...january, date: "2027-02-13" };
+  assert.deepEqual(applyVerifiedEventFacts(other), other);
 });
 
 test("an unavailable event page keeps the organizer's facts without inventing the rest", async () => {
