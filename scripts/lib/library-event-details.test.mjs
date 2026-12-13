@@ -78,6 +78,42 @@ test("library workshops and reading instruction keep their subject when aimed at
   assert.equal(inferCategory("Explore AI Together! Family Game Night", "Games for kids.", "", "King Library", kids), "family");
 });
 
+test("library science activities stay in Education when the project involves art or toys", async () => {
+  const { inferCategory } = await import("../generate-events.mjs");
+  for (const [venue, title, description] of [
+    ["Bascom", "STEM Wednesdays: Mission Jingle Bells", "Children ages 5–10 experiment with sound."],
+    ["Biblioteca Latinoamericana Branch", "STEAM Sunday: 3D Printed Model Building", "Learn about engineering through art."],
+    ["Biblioteca Latinoamericana Branch", "STEAM Sunday: 3D-Printed Model Building", "Decorate a model."],
+    ["Rose Garden", "Rose STEM Arts & Crafts: Gingerbread Construction", "Test a structure against simulated windstorms."],
+  ]) {
+    assert.equal(inferCategory(title, description, "", venue + " Library", ["Kids, ages 5-10"]), "education", title);
+  }
+  assert.equal(inferCategory("Rose STEM Arts & Crafts: Handprint Turkey Cards", "Make a card.", "", "Rose Garden Library"), "arts");
+});
+
+test("library craft and literature listings keep the organizer's arts category", async () => {
+  const { inferCategory } = await import("../generate-events.mjs");
+  for (const [venue, title] of [
+    ["Mitchell Park", "Open Sewing Studio"],
+    ["Mitchell Park", "Community Threads: Lunar New Year Felt Goat"],
+    ["Mitchell Park", "Community Threads: Earth Day Flower Pin"],
+    ["Cupertino", "Teen Holiday Tote Bag Decorating"],
+    ["Cupertino", "Teen Story Workshop with Joss Lee: Storms, Sirens & Cyclopes – The Odyssey & the Hero's Journey"],
+    ["Los Altos", "Poetry Open Mic"],
+  ]) {
+    assert.equal(inferCategory(title, "A workshop for teens.", "", venue + " Library"), "arts", title);
+  }
+  assert.equal(inferCategory("Photography Meetup", "A photography workshop.", "", "Mitchell Park Library"), "education");
+});
+
+test("one-on-one HICAP counseling stays a community service across branches", async () => {
+  const { inferCategory } = await import("../generate-events.mjs");
+  for (const venue of ["Evergreen Library", "Bascom Library"]) {
+    assert.equal(inferCategory("Health Insurance Counseling & Advocacy Program (HICAP)",
+      "A one-on-one counseling appointment about Medicare enrollment. Book online.", "", venue), "community");
+  }
+});
+
 test("Calabazas STEAM Club is educational even when one session names an art project", async () => {
   const { inferCategory } = await import("../generate-events.mjs");
   const description = "Hands-on robotics, engineering, and science. December 2 - The Art of Pixels; December 9 - Robot Petting Zoo.";

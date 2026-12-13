@@ -12174,6 +12174,16 @@ export function applyVerifiedEventFacts(event, { preserveTicketSlotTime = false,
     };
   }
   const sjplId = /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/([a-f0-9]+)\/?(?:[?#].*)?$/.exec(event?.url || "")?.[1];
+  // The Dec 17 library post gives a different number. Use the program
+  // operator's appointment line for Bascom, preserving revised contacts.
+  // https://mysourcewise.com/programs-services/medicare-options/appointments/
+  // https://sjpl.bibliocommons.com/events/6aecc7aff4d1423e2ce5c79a
+  if (sjplId === "6aecc7aff4d1423e2ce5c79a" && event.date === "2026-12-17"
+      && event.venue === "Bascom Library" && event.title?.includes("HICAP")
+      && /\bone-on-one (?:counseling )?appointment\b/i.test(event.description || "")) {
+    const description = event.description.replace(/\b(call )\(408\) 350-3239\b/i, "$1(408) 350-3288");
+    if (description !== event.description) event = { ...event, description };
+  }
   // Milpitas tags the club for teens and adults but also expressly
   // welcomes children attending with caregivers. Check raw and reviewed copy.
   // https://sccl.bibliocommons.com/events/6934d94204caba2f00d3a3dd

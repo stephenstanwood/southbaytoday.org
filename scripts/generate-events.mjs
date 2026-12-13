@@ -3793,6 +3793,25 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
   if (venueLower === "rinconada library" && /^pageturners:/.test(titleLower)) return "arts";
   // Saratoga lists Teatime Book Chatter under Author Visits & Book Clubs.
   if (venueLower === "saratoga library" && titleLower.trim() === "teatime book chatter") return "arts";
+  // Palo Alto files both sewing programs under Arts & Crafts, including
+  // open studio sessions that mention learning to use the machines.
+  // https://paloalto.bibliocommons.com/events/6acefb46a85a2c00337f6201
+  // https://paloalto.bibliocommons.com/events/6aceffd4ebad220045453a87
+  if (venueLower === "mitchell park library"
+      && /^(?:open sewing studio$|community threads:\s)/.test(titleLower.trim())) return "arts";
+  // County library categories are Arts & Culture or Crafts, Maker, & DIY.
+  // https://sccl.bibliocommons.com/events/6afe024704009d0033897865
+  // https://sccl.bibliocommons.com/events/6b19d2b2bc2a230033561810
+  // https://sccl.bibliocommons.com/events/693068e2293fe2540028e203
+  if (venueLower === "cupertino library"
+      && /^(?:teen holiday tote bag decorating$|teen story workshop with joss lee:)/.test(titleLower.trim())) return "arts";
+  if (venueLower === "los altos library" && titleLower.trim() === "poetry open mic") return "arts";
+  // SJPL lists these counseling appointments under Community Resources.
+  // The "Book online" link in Evergreen's description can trigger Education.
+  // https://sjpl.bibliocommons.com/events/6a6d2d5688e9bf280034b7a4
+  if (/\blibrary\b/.test(venueLower)
+      && /^health insurance counseling (?:&|and) advocacy program \(hicap\)$/.test(titleLower.trim())
+      && /\bone-on-one\b/i.test(cleanDesc)) return "community";
   // These social meetups mention a class or training to explain what they
   // don't offer. The county feed includes the branch in its raw titles.
   if (/\blibrary\b/.test(venueLower)
@@ -3849,7 +3868,11 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
     // Leave family storytimes and Reading Buddies in their existing categories.
     if (/^(?:the science of viruses for kids|one-on-one reading coach for kids|explore ai together! \(grades \d+[-–]\d+\))$/.test(program)) return "education";
     if (/^(?:engineering explorers|stea?m club|everyone can code|computer science education week|fun with micro\s*:\s*bit and microblocks|make a holiday stop[- ]motion animation)(?:\s*:|$)/.test(program)) return "education";
-    if (/^(?:saturday stem|steam lab saturday)\s*:|^tlab presents:\s*stem sense workshop\b/.test(program)) return "education";
+    if (/^(?:saturday stem|steam lab saturday|stem wednesdays|steam sunday)\s*:|^tlab presents:\s*stem sense workshop\b/.test(program)) return "education";
+    // This session tests structures under simulated earthquakes and wind.
+    // Other Rose STEM Arts & Crafts sessions can be ordinary art projects.
+    // https://sjpl.bibliocommons.com/events/6b172b9bbc2a2300335586da
+    if (program === "rose stem arts & crafts: gingerbread construction") return "education";
     if (/^(?:everyone can create:\s*beginning stop[- ]motion animation|alum rock 3d printing club|drop[- ]in for tinkercad 3d printing)$/.test(program)) return "education";
   }
   // SJPL lists Teens Reach meetings as volunteer opportunities. Descriptions

@@ -19,6 +19,29 @@ import { isEventPublishable, showtimeEvidenceMatchesUrl } from "./eventOccurrenc
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, registrationLabel, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("Bascom's December 17 HICAP listing uses Sourcewise's appointment line", () => {
+  const event = {
+    source: "San Jose Public Library", venue: "Bascom Library", date: "2026-12-17",
+    title: "Health Insurance Counseling & Advocacy Program (HICAP)",
+    url: "https://sjpl.bibliocommons.com/events/6aecc7aff4d1423e2ce5c79a",
+    registration: REGISTRATION_APPOINTMENT,
+    description: "Free. Registration Required. Please call (408) 350-3239 Monday-Friday between 8 AM and 5 PM to set up a free one-on-one counseling appointment.",
+  };
+  for (const listing of [event, polishReviewedEventCopy(event)]) {
+    const verified = applyVerifiedEventFacts(listing);
+    assert.deepEqual(verified, { ...listing, description: listing.description.replace("350-3239", "350-3288") });
+    assert.deepEqual(applyVerifiedEventFacts(verified), verified);
+    assert.match(polishReviewedEventCopy(verified).description, /350-3288 Monday through Friday between 8 AM and 5 PM/);
+  }
+  for (const change of [
+    { date: "2027-01-21" }, { venue: "Evergreen Library" }, { url: event.url + "1" },
+    { description: "Please call (408) 555-0123 to book." }, { description: "Call (408) 350-3239 for general questions." },
+  ]) {
+    const revised = { ...event, ...change };
+    assert.deepEqual(applyVerifiedEventFacts(revised), revised);
+  }
+});
+
 test("Stanford's November sale cannot return on a newsletter refresh or through cached copy", async () => {
   for (const [date, time, slug, promotion, percent] of [
     ["2027-01-06", "6:00 PM", "mens-basketball-vs-virginia-iytikb", "6af4d9bbd8932c30f6c50836", 25],

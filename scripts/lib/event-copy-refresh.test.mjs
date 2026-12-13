@@ -1192,6 +1192,25 @@ test("a full Tully class keeps its ages and signup method without sending famili
   assert.equal(polishReviewedEventCopy({ ...event, registration: "required" }).blurb, row.reviewed);
 });
 
+test("full phone consultations keep call instructions without inviting new bookings", () => {
+  const row = reviewedCases.find(r => r.field === "description" && r.events[0].title.startsWith("Lawyers in the Library:"));
+  const event = { ...row.events[0], source: row.source, description: row.refreshed };
+  const open = polishReviewedEventCopy({ ...event, registration: "required" });
+  assert.match(open.description, /Use the online calendar to book an appointment/);
+  for (const registration of ["full", "closed"]) {
+    for (const listing of [event, open]) {
+      const reviewed = polishReviewedEventCopy({ ...listing, registration });
+      assert.equal(reviewed.registration, registration);
+      assert.doesNotMatch(reviewed.description, /to book an appointment|Make an appointment|Provide a valid email/);
+      assert.match(reviewed.description, /Registration is required.*Keep your phone nearby for the full 4–6 PM window/);
+      assert.match(reviewed.description, /sjpl\.org\/law/);
+      assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
+    }
+  }
+  const revised = { ...event, registration: "full", description: "Use the online calendar to book an appointment for the next session." };
+  assert.deepEqual(polishReviewedEventCopy(revised), revised);
+});
+
 test("closed San José coaching signup is distinct from the document deadline", () => {
   const row = eveningRefreshDec11.cases.find(r => r.events[0].id === "sjpl-69cd48c08089f23c6765fcc4");
   const event = { ...row.events[0], source: row.source, description: row.reviewed, registration: "closed" };

@@ -11555,6 +11555,15 @@ export function polishReviewedEventCopy(event) {
       );
     }
   }
+  // SJPL keeps the booking invitation after all phone appointments fill.
+  // https://sjpl.bibliocommons.com/events/6a1ddc8e4407827f8aa1e135
+  if (next.source === "San Jose Public Library" && next.title === "Lawyers in the Library: Free Legal Advice by Phone"
+      && ["full", "closed"].includes(next.registration) && typeof next.description === "string") {
+    next.description = next.description.replace(
+      "Use the online calendar to book an appointment. Provide a valid email address, phone number, and detailed question.",
+      "The online booking form asks for a valid email address, phone number, and detailed question.",
+    );
+  }
   // The Thursday registration cutoff and the deadline to send documents
   // are separate. Keep the document instructions for booked participants.
   // https://sjpl.bibliocommons.com/v2/events/69cd48c08089f23c6765fcc4
