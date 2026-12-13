@@ -12308,7 +12308,7 @@ export function applyVerifiedEventFacts(event, { preserveTicketSlotTime = false,
     event = {
       ...event,
       url,
-      description: "Storytime in the Wonder Cabinet Forest for children ages 4 and under.",
+      description: "Children ages 4 and under can enjoy storytime in the Wonder Cabinet Forest.",
       blurb: "Bring children ages 4 and under to storytime in the Wonder Cabinet Forest.",
     };
   }

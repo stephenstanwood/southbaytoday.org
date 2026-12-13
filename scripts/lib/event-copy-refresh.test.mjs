@@ -502,6 +502,8 @@ const studySpacesAndCityPrograms = JSON.parse(readFileSync(new URL("./fixtures/r
 audits.push(studySpacesAndCityPrograms);
 const gamesAndPrograms = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-13-games-and-programs.json", import.meta.url)));
 audits.push(gamesAndPrograms);
+const marketsAndStorytime = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-13-markets-and-storytime.json", import.meta.url)));
+audits.push(marketsAndStorytime);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -1313,6 +1315,23 @@ test("a full Midpen project keeps the gate and deadline without an invitation to
   }
 });
 
+test("market and storytime edits keep revised locations, hours and age limits", () => {
+  for (const [title, revise] of [
+    ["Mountain View Farmers Market", text => text.replace("Hope St. Lots (Lots 4 & 8)", "Lot 6")],
+    ["Family Storytime", text => text.replace("10:30", "9:15").replace("10:55", "9:45")],
+    ["Toddler Storytime", text => text.replace("4 and under", "3 and under")],
+    ["The Nutcracker: San Francisco Ballet Day Trip", text => text.replace("50", "55")],
+    ["On Golden Pond", text => text.replace("11", "18")],
+  ]) {
+    const row = marketsAndStorytime.cases.find(r => r.events[0].title === title);
+    const event = { source: row.source, [row.field]: revise(row.refreshed) };
+    assert.notEqual(event[row.field], row.refreshed);
+    assert.deepEqual(polishReviewedEventCopy(event), { ...event, [row.field]: revise(row.reviewed) });
+  }
+  const noon = { source: "San Jose Public Library", description: "Storytime: 11:45 AM - 12:15 PM." };
+  assert.deepEqual(polishReviewedEventCopy(noon), noon);
+});
+
 test("home game descriptions follow the current opponent without replacing a revised venue or extra details", () => {
   for (const [source, home, opponent, arena] of [
     ["G League", "Santa Cruz Warriors", "South Bay Lakers", "Kaiser Permanente Arena"],
@@ -1424,6 +1443,7 @@ test("reviewed event descriptions preserve registration and walk-in signals", ()
     ...workshopsAndVolunteering.cases, ...libraryAttendanceAndWorkshops.cases,
     ...performancesWorkshopsAndHours.cases, ...ticketsStorytimesAndExhibits.cases, ...presenterClaims.cases,
     ...readingGroupsAndAdmission.cases, ...studySpacesAndCityPrograms.cases, ...gamesAndPrograms.cases,
+    ...marketsAndStorytime.cases,
   ].filter(r => r.field === "description")) {
     for (const occurrence of row.events) {
       const event = { ...occurrence, source: row.source, description: row.refreshed };
@@ -1885,6 +1905,7 @@ test("December 11–13 copy survives a second normalization pass and stays with 
     ...workshopsAndVolunteering.cases, ...libraryAttendanceAndWorkshops.cases,
     ...performancesWorkshopsAndHours.cases, ...ticketsStorytimesAndExhibits.cases,
     ...readingGroupsAndAdmission.cases, ...studySpacesAndCityPrograms.cases, ...gamesAndPrograms.cases,
+    ...marketsAndStorytime.cases,
   ]) {
     const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(other), other);

@@ -1,0 +1,312 @@
+{
+  "baseRevision": "e9d24a14b2da589502b871a39fffdeda34a90597",
+  "cases": [
+    {
+      "source": "Children's Discovery Museum",
+      "field": "description",
+      "refreshed": "Storytime in the Wonder Cabinet Forest for children ages 4 and under.",
+      "reviewed": "Children ages 4 and under can enjoy storytime in the Wonder Cabinet Forest.",
+      "events": [
+        {
+          "id": "944eafd9a9c2",
+          "title": "Toddler Storytime",
+          "venue": "Children's Discovery Museum",
+          "url": "https://www.cdm.org/recurring-event/toddler-storytime/",
+          "date": "2026-12-13",
+          "time": "11:30 AM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Children of all ages and their families or caregivers can build early literacy skills through stories, songs, rhymes, fingerplays, and movement. Storytime: 10:30 AM - 10:55 AM. Admission is free, but space is limited. Seating is first come, first served. The library hands out a limited number of tickets at the information desk 30 minutes before storytime. In case of inclement weather or facility issues, storytime will be held in the Children's area. This program was developed to align with the Early Education Quality Standards.",
+      "reviewed": "Children of all ages and their families or caregivers can build early literacy skills through stories, songs, rhymes, fingerplays, and movement. Storytime runs from 10:30 to 10:55 AM. Admission is free, but space is limited. Seating is first come, first served. The library hands out a limited number of tickets at the information desk 30 minutes before storytime. If bad weather or facility problems arise, storytime will take place in the children's area. This program was developed to align with the Early Education Quality Standards.",
+      "events": [
+        {
+          "id": "sjpl-6a33121d1e67cd9cb33aa522",
+          "title": "Family Storytime",
+          "venue": "Bascom Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a33121d1e67cd9cb33aa522",
+          "date": "2026-12-17",
+          "time": "10:30 AM",
+          "endTime": "11:00 AM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Join the whole family for stories, songs, rhymes, fingerplays, and movement activities at Bascom Library on Thursday mornings, with a mix of ages welcome.",
+      "reviewed": "Bring the whole family to Bascom Library on Thursday mornings for stories, songs, rhymes, fingerplays, and movement. Children of all ages are welcome.",
+      "events": [
+        {
+          "id": "sjpl-6a33121d1e67cd9cb33aa522",
+          "title": "Family Storytime",
+          "venue": "Bascom Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a33121d1e67cd9cb33aa522",
+          "date": "2026-12-17",
+          "time": "10:30 AM",
+          "endTime": "11:00 AM"
+        }
+      ]
+    },
+    {
+      "source": "South Bay Signal",
+      "field": "description",
+      "refreshed": "Weekly open-air farmers market featuring local produce, artisan goods, and prepared foods. This date only, the market runs at Hope St. Lots (Lots 4 & 8) instead of its usual location.",
+      "reviewed": "This weekly open-air farmers market features local produce, artisan goods, and prepared foods. On this date only, the market is at Hope St. Lots (Lots 4 & 8) instead of its usual location.",
+      "events": [
+        {
+          "id": "farmersmarket-4d60c01d586e90c0",
+          "title": "Mountain View Farmers Market",
+          "venue": "Hope St. Lots (Lots 4 & 8)",
+          "url": "https://www.cafarmersmkts.com/mountain-view-farmers-market/",
+          "date": "2026-12-13",
+          "time": "9:00 AM",
+          "endTime": "1:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "South Bay Signal",
+      "field": "description",
+      "refreshed": "Weekly open-air farmers market featuring local produce, artisan goods, and prepared foods.",
+      "reviewed": "This weekly open-air farmers market features local produce, artisan goods, and prepared foods.",
+      "events": [
+        {
+          "id": "farmersmarket-b34f387f838d884a",
+          "title": "Los Gatos Farmers Market",
+          "venue": "Town Plaza Park",
+          "url": "https://www.cafarmersmkts.com/losgatos-farmers-market/",
+          "date": "2026-12-13",
+          "time": "9:00 AM",
+          "endTime": "1:00 PM"
+        },
+        {
+          "id": "farmersmarket-446d3a41af33d668",
+          "title": "Campbell Farmers Market",
+          "venue": "Downtown Campbell",
+          "url": "https://uvfm.org/campbell-sundays",
+          "date": "2026-12-13",
+          "time": "9:00 AM",
+          "endTime": "1:00 PM"
+        },
+        {
+          "id": "farmersmarket-7f7a79512740b289",
+          "title": "California Ave Farmers Market",
+          "venue": "California Avenue Farmers' Market",
+          "url": "https://uvfm.org/palo-alto-sundays",
+          "date": "2026-12-13",
+          "time": "9:00 AM",
+          "endTime": "1:00 PM"
+        },
+        {
+          "id": "farmersmarket-98066089a368db2c",
+          "title": "Mountain View Farmers Market",
+          "venue": "Caltrain Station",
+          "url": "https://www.cafarmersmkts.com/mountain-view-farmers-market/",
+          "date": "2026-12-20",
+          "time": "9:00 AM",
+          "endTime": "1:00 PM"
+        },
+        {
+          "id": "farmersmarket-d779b619c5f0bc70",
+          "title": "Saratoga Farmers Market",
+          "venue": "West Valley College, Lot 3",
+          "url": "https://www.cafarmersmkts.com/saratoga-farmers-market",
+          "date": "2027-03-13",
+          "time": "9:00 AM",
+          "endTime": "1:00 PM"
+        },
+        {
+          "id": "farmersmarket-bc6fa43682a7ca72",
+          "title": "Sunnyvale Farmers Market",
+          "venue": "Murphy Avenue at West Washington Avenue",
+          "url": "https://uvfm.org/sunnyvale-saturday",
+          "date": "2027-03-13",
+          "time": "9:00 AM",
+          "endTime": "1:00 PM"
+        },
+        {
+          "id": "farmersmarket-e0c14714983f7b74",
+          "title": "Santa Clara Farmers Market",
+          "venue": "Jackson Street & Homestead Road",
+          "url": "https://uvfm.org/santa-clara-saturdays",
+          "date": "2027-03-13",
+          "time": "9:00 AM",
+          "endTime": "1:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "SJSU Events",
+      "field": "blurb",
+      "refreshed": "Hear soprano Morgan Balfour and pianist Melinda Lee Masur perform Beethoven lieder, including the Gellert Lieder, with a lecture by Nicholas Chong of Rutgers University.",
+      "reviewed": "Soprano Morgan Balfour and pianist Melinda Lee Masur perform songs by Beethoven, including his Gellert Lieder. Nicholas Chong of Rutgers University gives a lecture.",
+      "events": [
+        {
+          "id": "sjsu-32e12f1cb10c75c3",
+          "title": "Noontime Concerts at the Beethoven Center Series",
+          "venue": "Beethoven Center",
+          "url": "https://events.sjsu.edu/event/noontime-concerts-at-the-beethoven-center-series-february-4",
+          "date": "2027-02-04",
+          "time": "12:00 PM",
+          "endTime": "1:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "refreshed": "Ride along with the Senior Center group, ages 50 and up, to see San Francisco Ballet perform The Nutcracker; lunch is not included.",
+      "reviewed": "If you're 50 or older, join the Senior Center group to see San Francisco Ballet perform \"The Nutcracker.\" Lunch is not included.",
+      "events": [
+        {
+          "id": "inbound-d1d760709f2010a5",
+          "title": "The Nutcracker: San Francisco Ballet Day Trip",
+          "venue": "War Memorial Opera House",
+          "url": "https://anc.apm.activecommunities.com/sunnyvaleactivities/activity/search/detail/3059?onlineSiteId=0&locale=en-US&from_original_cui=true",
+          "date": "2026-12-17",
+          "time": "12:30 PM",
+          "endTime": "6:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "Stanford Events",
+      "field": "blurb",
+      "refreshed": "Join a Museum Engagement Guide for casual conversation inside the JANE! exhibition at Cantor Arts Center.",
+      "reviewed": "Join a Museum Engagement Guide for a casual conversation in the \"JANE!\" exhibition at Cantor Arts Center.",
+      "events": [
+        {
+          "id": "stanford-53818764048938-2026-12-13",
+          "title": "Gallery Conversations | JANE!",
+          "venue": "Cantor Arts Center",
+          "url": "https://events.stanford.edu/event/copy-of-gallery-conversations-jane202627",
+          "date": "2026-12-13",
+          "time": "2:00 PM",
+          "endTime": "3:00 PM"
+        },
+        {
+          "id": "stanford-53818764048938-2026-12-18",
+          "title": "Gallery Conversations | JANE!",
+          "venue": "Cantor Arts Center",
+          "url": "https://events.stanford.edu/event/copy-of-gallery-conversations-jane202627",
+          "date": "2026-12-18",
+          "time": "2:00 PM",
+          "endTime": "3:00 PM"
+        },
+        {
+          "id": "stanford-53818764048938-2026-12-19",
+          "title": "Gallery Conversations | JANE!",
+          "venue": "Cantor Arts Center",
+          "url": "https://events.stanford.edu/event/copy-of-gallery-conversations-jane202627",
+          "date": "2026-12-19",
+          "time": "2:00 PM",
+          "endTime": "3:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "SJSU Events",
+      "field": "blurb",
+      "refreshed": "Attend a scholar series session featuring Dr. Nicholas Chong, part of the lineup of talks and programs at the Beethoven Center.",
+      "reviewed": "Join Dr. Nicholas Chong for a discussion in the Beethoven Center's Scholar Series.",
+      "events": [
+        {
+          "id": "sjsu-0bc56cda914d1891",
+          "title": "Beethoven Center Scholar Series: Dr. Nicholas Chong",
+          "venue": "Beethoven Center",
+          "url": "https://events.sjsu.edu/event/beethoven-center-scholar-series-dr-nicholas-chong",
+          "date": "2027-02-03",
+          "time": "5:00 PM",
+          "endTime": "7:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "SJSU Events",
+      "field": "blurb",
+      "refreshed": "Watch San Jose State women's basketball take on Nevada in an afternoon college game.",
+      "reviewed": "Watch San Jose State's women's basketball team take on Nevada in an afternoon game.",
+      "events": [
+        {
+          "id": "sjsu-10fe94157844c642",
+          "title": "Women's Basketball - San Jose State vs. Nevada",
+          "venue": "Provident Credit Union Event Center",
+          "url": "https://events.sjsu.edu/event/womens-basketball-san-jose-state-vs-nevada-9619",
+          "date": "2027-02-06",
+          "time": "2:00 PM",
+          "endTime": "4:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "SJSU Events",
+      "field": "blurb",
+      "refreshed": "Catch San Jose State men's basketball face UC Davis in an evening college game.",
+      "reviewed": "Watch San Jose State's men's basketball team face UC Davis in an evening game.",
+      "events": [
+        {
+          "id": "sjsu-6bedf71b219c1a6d",
+          "title": "Men's Basketball - San Jose State vs. UC Davis",
+          "venue": "Provident Credit Union Event Center",
+          "url": "https://events.sjsu.edu/event/mens-basketball-san-jose-state-vs-uc-davis",
+          "date": "2027-02-09",
+          "time": "7:30 PM",
+          "endTime": "9:30 PM"
+        }
+      ]
+    },
+    {
+      "source": "Palo Alto Players",
+      "field": "description",
+      "refreshed": "Runs Fri, Jun 11 – Sun, Jun 27.",
+      "reviewed": "The show runs from Friday, June 11, through Sunday, June 27.",
+      "events": [
+        {
+          "id": "paplayers-de85590c1b23e8e5",
+          "title": "On Golden Pond",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://paplayers.org/show/on-golden-pond/",
+          "date": "2027-06-11",
+          "time": "7:30 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "Palo Alto Players",
+      "field": "blurb",
+      "refreshed": "See a stage production of On Golden Pond at Lucie Stern Theatre on a Friday evening.",
+      "reviewed": "See \"On Golden Pond\" at Lucie Stern Theatre on Friday evening.",
+      "events": [
+        {
+          "id": "paplayers-de85590c1b23e8e5",
+          "title": "On Golden Pond",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://paplayers.org/show/on-golden-pond/",
+          "date": "2027-06-11",
+          "time": "7:30 PM",
+          "endTime": null
+        }
+      ]
+    }
+  ],
+  "priorPhraseEdits": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Storytime: 10:30 AM - 10:55 AM.",
+      "after": "Storytime runs from 10:30 to 10:55 AM."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "In case of inclement weather or facility issues, storytime will be held in the Children's area.",
+      "after": "If bad weather or facility problems arise, storytime will take place in the children's area."
+    }
+  ]
+}

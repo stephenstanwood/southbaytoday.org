@@ -2158,6 +2158,14 @@ const EDITS = {
       // The publisher leaves the main room name unfinished. Keep its complete
       // weather fallback without guessing the missing location.
       ["Storytime will be held in the Community (in case of inclement weather or facility issues, storytime will be held in the Children's area).", "In case of inclement weather or facility issues, storytime will be held in the Children's area."],
+      [
+        /(^|[.!?] )Storytime: (\d{1,2}:\d{2}) ([AP]M) - (\d{1,2}:\d{2}) \3\./g,
+        "$1Storytime runs from $2 to $4 $3.",
+      ],
+      [
+        "In case of inclement weather or facility issues, storytime will be held in the Children's area.",
+        "If bad weather or facility problems arise, storytime will take place in the children's area.",
+      ],
       [/\b(Schedule: Thursdays, \d{1,2}:\d{2} [AP]M - \d{1,2}:\d{2} [AP]M) (?=September:)/g, "$1. "],
       [/\b((?:September|October|November): [\d, ]+) (?=(?:October|November|December):)/g, "$1; "],
       [/\bNovember: (\d+),(\d+)/g, "November: $1, $2"],
@@ -5204,6 +5212,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Join the whole family for stories, songs, rhymes, fingerplays, and movement activities at Bascom Library on Thursday mornings, with a mix of ages welcome.",
+        "Bring the whole family to Bascom Library on Thursday mornings for stories, songs, rhymes, fingerplays, and movement. Children of all ages are welcome.",
+      ],
       [
         "Design an object in Tinkercad and print it on a 3D printer at this monthly Monday club meeting.",
         "At the club's monthly meeting on Monday, design an object in Tinkercad and print it on a 3D printer.",
@@ -8461,6 +8473,10 @@ const EDITS = {
   "Children's Discovery Museum": {
     description: [
       [
+        /^Storytime in the Wonder Cabinet Forest for children ages (\d+) and under\.$/g,
+        "Children ages $1 and under can enjoy storytime in the Wonder Cabinet Forest.",
+      ],
+      [
         /^Welcome spring, new beginnings, and the renewal of nature with this ancient holiday observed by more than (\d+(?:\.\d+)?) million people worldwide\./g,
         "Nowruz is an ancient holiday that marks the arrival of spring, new beginnings, and the renewal of nature. More than $1 million people worldwide observe it.",
       ],
@@ -9634,6 +9650,10 @@ const EDITS = {
       [/^Ages (\d+)\+; select the afternoon teen\/adult workshop when registering\.$/g, "Ages $1+. When registering, choose the afternoon workshop for teens and adults."],
     ],
     blurb: [
+      [
+        /^Ride along with the Senior Center group, ages (\d+) and up, to see San Francisco Ballet perform The Nutcracker; lunch is not included\.$/g,
+        "If you're $1 or older, join the Senior Center group to see San Francisco Ballet perform \"The Nutcracker.\" Lunch is not included.",
+      ],
       [
         /Help clear invasive, non-native plants from the park on a volunteer workday; teens (\d+) and older can join solo, while ages (\d+) to (\d+) need an adult\./g,
         "Help clear invasive, non-native plants from the park. Volunteers $1 and older can work independently. An adult must accompany volunteers ages $2 to $3.",
@@ -10832,6 +10852,22 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Hear soprano Morgan Balfour and pianist Melinda Lee Masur perform Beethoven lieder, including the Gellert Lieder, with a lecture by Nicholas Chong of Rutgers University.",
+        "Soprano Morgan Balfour and pianist Melinda Lee Masur perform songs by Beethoven, including his Gellert Lieder. Nicholas Chong of Rutgers University gives a lecture.",
+      ],
+      [
+        "Attend a scholar series session featuring Dr. Nicholas Chong, part of the lineup of talks and programs at the Beethoven Center.",
+        "Join Dr. Nicholas Chong for a discussion in the Beethoven Center's Scholar Series.",
+      ],
+      [
+        "Watch San Jose State women's basketball take on Nevada in an afternoon college game.",
+        "Watch San Jose State's women's basketball team take on Nevada in an afternoon game.",
+      ],
+      [
+        "Catch San Jose State men's basketball face UC Davis in an evening college game.",
+        "Watch San Jose State's men's basketball team face UC Davis in an evening game.",
+      ],
+      [
         /^Meet representatives from Stack Infrastructure, a digital infrastructure company, at a hiring event for people looking at job openings\.$/g,
         "Meet representatives from Stack Infrastructure, a digital infrastructure company, and learn about job openings.",
       ],
@@ -11135,6 +11171,13 @@ const EDITS = {
     ],
   },
   "South Bay Signal": {
+    description: [
+      [
+        /^Weekly open-air farmers market featuring local produce, artisan goods, and prepared foods\./g,
+        "This weekly open-air farmers market features local produce, artisan goods, and prepared foods.",
+      ],
+      ["This date only, the market runs at ", "On this date only, the market is at "],
+    ],
     blurb: [
       [
         "Browse local produce, artisan goods, and prepared foods at an open-air Sunday morning market, then eat something while you walk the stalls.",
@@ -11501,6 +11544,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Join a Museum Engagement Guide for casual conversation inside the JANE! exhibition at Cantor Arts Center.",
+        'Join a Museum Engagement Guide for a casual conversation in the "JANE!" exhibition at Cantor Arts Center.',
+      ],
       [
         "Join an open gaming night on the Stanford campus on Tuesday evening.",
         "Join other players for open gaming at Stanford on Tuesday evening.",
@@ -11882,12 +11929,22 @@ const EDITS = {
   "Palo Alto Players": {
     description: [
       [
+        /^Runs Fri, Jun (\d{1,2}) – Sun, Jun (\d{1,2})\.$/g,
+        "The show runs from Friday, June $1, through Sunday, June $2.",
+      ],
+      [
         "Runs Fri, Jan 15 – Sun, Jan 31.",
         "The show runs from Friday, January 15, through Sunday, January 31.",
       ],
       [
         "Runs Fri, Apr 23 – Sun, May 9.",
         "The show runs from Friday, April 23, through Sunday, May 9.",
+      ],
+    ],
+    blurb: [
+      [
+        "See a stage production of On Golden Pond at Lucie Stern Theatre on a Friday evening.",
+        'See "On Golden Pond" at Lucie Stern Theatre on Friday evening.',
       ],
     ],
   },
