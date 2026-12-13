@@ -64,6 +64,10 @@ test("reviewed newsletters keep the Nutcracker age, price and registration condi
     sourceUrl: "https://anc.apm.activecommunities.com/sunnyvaleactivities/activity/search/detail/3059?onlineSiteId=0&locale=en-US&from_original_cui=true",
   }] });
   const corrected = applyVerifiedEventFacts({ ...event, audienceAge: "all" });
+  assert.equal(corrected.city, "sunnyvale");
+  assert.equal(corrected.venue, "War Memorial Opera House");
+  assert.equal(corrected.address, "301 Van Ness Avenue, San Francisco, CA");
+  assert.match(corrected.attendanceNote, /trip hours/i);
   assert.equal(corrected.cost, "paid");
   assert.equal(corrected.audienceAge, "adult");
   assert.equal(corrected.registration, "required");

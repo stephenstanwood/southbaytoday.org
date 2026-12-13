@@ -112,6 +112,14 @@ test("library subject tags distinguish crafts, writing, support and storytime fr
     ["Community Resources & Support Groups"], "arts"), "community");
   assert.equal(category("Rescue Readers - Reading with the San José Animal Care Center", ["Storytime"], "education"), "family");
   assert.equal(category("Rescue Readers", ["Academic Support & Homework Help"], "education"), "education");
+  for (const title of ["Library Late Nite Study Hall", "Fall Finals Study Hall"]) {
+    assert.equal(category(title, ["Academic Support & Homework Help"], "community"), "education");
+    assert.equal(category(title, ["Other"], "community"), "community");
+  }
+  assert.equal(category("Teen Rubik's Cube Club", ["Entertainment & Recreation"], "education"), "community");
+  assert.equal(category("Knit & Crochet Club", ["Crafts & Hobbies"], "education"), "community");
+  assert.equal(category("Knit & Crochet Club", ["Crafts & Hobbies", "STEAM"], "education"), "education");
+  assert.equal(category("Teen Rubik's Cube Club", ["STEAM"], "education"), "education");
   assert.equal(category("Learn English: Holiday Fun!", ["Arts & Crafts", "ESL/Learn English"], "education"), "education");
   assert.equal(category("Teen Voiceover Challenge: Coding", ["Crafts & Hobbies", "STEAM"], "education"), "education");
   assert.equal(category("Knit-Alongs", ["Crafts, Maker, & DIY"], "community"), "community");

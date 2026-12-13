@@ -97,6 +97,11 @@ export function libraryEventCategory(event, entities, inferred) {
   if (only === "Storytime" && /^Rescue Readers\b/i.test(title)) return "family";
 
   if (inferred !== "community" && inferred !== "education") return inferred;
+  // Calabazas and Almaden offer study space under academic support. The
+  // Milpitas and Vineland clubs mention learning while describing meetups.
+  if (only === "Academic Support & Homework Help" && /\bstudy hall$/i.test(title)) return "education";
+  if (only === "Entertainment & Recreation" && /^Teen Rubik['’]s Cube Club$/i.test(title)) return "community";
+  if (only === "Crafts & Hobbies" && /^Knit & Crochet Club$/i.test(title)) return "community";
   if (only === "Arts & Crafts" || only === "Writing & Poetry") return "arts";
   if (types.includes("Crafts, Maker, & DIY") && types.every(t => t === "Crafts, Maker, & DIY" || t === "Arts & Culture")
       && /^(?:Crafter Dark:|Watercolor Workshop\b)/i.test(title)) return "arts";

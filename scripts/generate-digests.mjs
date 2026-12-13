@@ -192,6 +192,23 @@ const CITIES = [
   { city: "cupertino",     stoaCity: "Cupertino",     cityName: "Cupertino",     schedule: "1st and 3rd Tuesday",   agendaUrl: "https://cupertino.legistar.com/Calendar.aspx",    legistar: "cupertino",    legistarApi: "cupertino" },
   { city: "santa-clara",   stoaCity: "Santa Clara",   cityName: "Santa Clara",   schedule: "2nd and 4th Tuesday",   agendaUrl: "https://santaclara.legistar.com/Calendar.aspx",   legistar: "santaclara",   legistarApi: "santaclara",
     legistarBodies: ["City Council and Authorities Concurrent"],
+    // Final agenda, items 4–11. The 3 p.m. heading includes a public opening,
+    // and the city attorney's reporting obligation is conditional.
+    // https://www.docketcity.com/ca/santa-clara/meeting/531314
+    verifiedAgendas: [{
+      recordId: "docket-city-santaclara-5226", date: "2026-12-11",
+      requiredText: ["December 11, 2026, at 3:00 pm", "Call to Order in the Council Chambers", "Public Comment",
+        "Conference with Real Property Negotiators", "49ers Training Facility", "104-43-052 Parking Lot", "104-43-051 Parking Lot",
+        "Levi’s Stadium", "Jovan D. Grogan", "Glen R. Googins", "Forty Niners Stadium LLC, and/or affiliate entities",
+        "Lease of Real Property (price, terms of payment and related provisions)", "Convene to Closed Session (Sparacino Conference Room)",
+        "IF ANY REQUIRED, TO BE PRESENTED BY THE CITY ATTORNEY IN PERSON IN COUNCIL CHAMBERS AND AT THE REGULAR MEETING ON DECEMBER 15, 2026"],
+      summary: "The Santa Clara City Council and Stadium Authority Board scheduled a special meeting for 3 p.m. on December 11 to consider lease terms for Levi's Stadium and nearby properties. The agenda listed public comment in Council Chambers before a closed session in the Sparacino Conference Room.",
+      keyTopics: [
+        "The proposed lease covered Levi's Stadium, the 49ers' training facility, and two parking lots. The agenda listed the price, payment terms, and related provisions for discussion.",
+        "The agenda named City Manager Jovan D. Grogan and City Attorney Glen R. Googins or their designees as negotiators for the city and Stadium Authority. The other parties were Forty Niners Stadium LLC or its affiliates, or both.",
+        "The agenda called for the city attorney to present any required report on closed-session actions in Council Chambers at the December 15 regular meeting.",
+      ],
+    }],
     // The ingested excerpt starts at the Zoom notice and skips the venue
     // above it on the agenda: https://santaclara.legistar.com/View.ashx?M=AADA&ID=1462004&GUID=FBD5E81A-9346-48DB-A993-408148C523D4
     verifiedAgendaSummary: {

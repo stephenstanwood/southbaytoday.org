@@ -7684,9 +7684,14 @@ const CORRECTIONS = [
   },
   {
     date: "2026-12-17", url: "https://anc.apm.activecommunities.com/sunnyvaleactivities/activity/search/detail/3059?onlineSiteId=0&locale=en-US&from_original_cui=true",
+    // The city gives the trip window. The ballet identifies the destination.
+    // https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/42e022e
+    // https://www.sfballet.org/press-releases/san-francisco-ballet-announces-principal-casting-and-role-debuts-for-nutcracker-december-4-27/
+    // https://www.sfballet.org/venue/plan-your-visit/
     facts: {
+      venue: "War Memorial Opera House", address: "301 Van Ness Avenue, San Francisco, CA",
       cost: "paid", audienceAge: "adult", registration: REGISTRATION_REQUIRED,
-      attendanceNote: "For ages 50 and older. $111 for residents or $139 for nonresidents; lunch is not included. Register online, at the Senior Center, or by calling 408-730-7360.",
+      attendanceNote: "Trip hours are 12:30 to 6 p.m. The opera house is the destination. Confirm the departure point with the Sunnyvale Senior Center. For ages 50 and older. $111 for residents or $139 for nonresidents. Lunch is not included. Register online, at the Senior Center, or by calling 408-730-7360.",
     },
   },
   // The marketing page and its linked ticket occurrence agree on 7:30 PM;

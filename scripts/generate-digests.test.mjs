@@ -549,6 +549,47 @@ test("Campbell recovers the November 17 council agenda from the PD EOC meeting t
   assert.doesNotMatch(prompt.messages[0].content, /Unattributed transcript preview/);
 });
 
+test("Santa Clara's stadium agenda puts public comment first and makes reporting conditional", () => {
+  const date = "2026-12-11";
+  const body = "City Council and Authorities Concurrent";
+  const official = "https://santaclara.legistar.com/MeetingDetail.aspx?LEGID=5226";
+  const path = "/ca/santa-clara/meeting/531314";
+  const items = [
+    "Special Meeting of the City Council of the City of Santa Clara and the Board of the Stadium Authority on December 11, 2026, at 3:00 pm",
+    "Call to Order in the Council Chambers", "Public Comment",
+    "Conference with Real Property Negotiators: 49ers Training Facility, 104-43-052 Parking Lot, 104-43-051 Parking Lot, " +
+      "Levi’s Stadium, Jovan D. Grogan, Glen R. Googins, Forty Niners Stadium LLC, and/or affiliate entities. " +
+      "Lease of Real Property (price, terms of payment and related provisions)",
+    "Convene to Closed Session (Sparacino Conference Room)",
+    "REPORTS OF ACTION TAKEN IN CLOSED SESSION, IF ANY REQUIRED, TO BE PRESENTED BY THE CITY ATTORNEY IN PERSON IN COUNCIL CHAMBERS AND AT THE REGULAR MEETING ON DECEMBER 15, 2026.",
+  ];
+  const pages = {
+    [docketOrigin + "/robots.txt"]: "User-agent: *\nAllow: /\n",
+    [docketOrigin + "/api/v1/jurisdictions/ca/santa-clara/meetings?limit=60"]: { results: [{
+      ext_id: "5226", body_name: body, date, time: "3:00 PM", status: "Final",
+      source_url: official, item_count: items.length,
+    }] },
+    [docketOrigin + "/ca/santa-clara/meetings"]: `<a href="${path}"><span class="row-title">${body}</span><span class="row-meta">Dec 11, 2026</span></a>`,
+    [docketOrigin + path]: `<h1 class="doc">${body}</h1><div class="docmeta"><span>December 11, 2026</span><span>3:00 PM</span><span>Final</span></div>` +
+      `<a href="${official}">Official record</a><h2 class="sec">Agenda — ${items.length} items</h2><ol class="agenda">` +
+      items.map((title, i) => `<li id="item-${i}"><span class="num">${i + 1}</span><span class="t">${title}</span></li>`).join("") + "</ol>",
+  };
+  const options = {
+    args: ["--cities=santa-clara"], now: "2026-12-13T05:41:00Z",
+    docketCity: { pages, stoaArchive: [{ city: "Santa Clara", date, legistarBodyName: body, legistarEventId: 5226, fullAgendaText: items.join(" ") }] },
+  };
+  const { digests, prompts } = run(options);
+  const card = digests["santa-clara"];
+  assert.equal(card.sourceUrl, official);
+  assert.equal(card.agendaArchiveUrl, docketOrigin + path);
+  assert.match(card.summary, /public comment in Council Chambers before a closed session/);
+  assert.match(card.keyTopics.join(" "), /any required report.*December 15/i);
+  assert.equal(prompts.length, 0);
+  // A revised agenda with different reporting instructions must be reviewed afresh.
+  pages[docketOrigin + path] = pages[docketOrigin + path].replace("DECEMBER 15", "DECEMBER 22");
+  assert.equal(run(options).prompts.length, 1);
+});
+
 test("Santa Clara regeneration preserves the November 23 venue and remote option from the verified agenda", () => {
   const { digests, log } = run({
     santaClaraDate: "2026-11-23",
