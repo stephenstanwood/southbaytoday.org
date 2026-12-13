@@ -24,6 +24,11 @@ export async function fetchRegistrationWindow(
   { libraryId, eventId },
   { fetchImpl = fetch, timeoutMs = 10_000, log = console.warn } = {},
 ) {
+  // SJPL refused all window checks (HTTP 403 across three refreshes on
+  // Dec 12–13). Neither the calendar nor the newsletter should contact
+  // that host. The public gateway is separate. An injected reader can
+  // still replay a captured window without making a live request.
+  if (libraryId === "sjpl" && fetchImpl === globalThis.fetch) return null;
   try {
     const response = await fetchImpl(
       `https://${libraryId}.bibliocommons.com/events/events/${eventId}/registration_windows?client_scope=events`,

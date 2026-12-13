@@ -16,7 +16,7 @@ const CAMPBELL_NOV_17_ID = "2d32a975-87ba-41aa-9897-6233cdfc7e72";
 const MOUNTAIN_VIEW_COUNCIL_URL = "https://mountainview.legistar.com/MeetingDetail.aspx?LEGID=3369";
 function run({ publishedDate = "2026-10-15", unavailable = false, runs = 1, campbellRecord = null, losGatosRecord = null, args = [],
   campbellPdEoc = false, santaClaraDate = null, santaClaraCouncilDate = null, sunnyvaleCalendar = null, mountainView = false, now,
-  docketCity = null, sanJoseDigest = null,
+  docketCity = null, sanJoseDigest = null, calendarData, cupertinoDigest,
   keyTopics = ['Review of winter storm preparedness activities', 'Proposed stream corridor protection changes'],
   summary = "The agenda listed winter storm preparedness and proposed changes to stream corridor protection." } = {}) {
   const root = mkdtempSync(join(tmpdir(), "sbt-digest-source-"));
@@ -46,6 +46,8 @@ function run({ publishedDate = "2026-10-15", unavailable = false, runs = 1, camp
       }));
     }
     if (sanJoseDigest) Object.assign(previous["san-jose"], sanJoseDigest);
+    if (cupertinoDigest) Object.assign(previous.cupertino, cupertinoDigest);
+    if (calendarData) writeFileSync(join(root, "src/data/south-bay/upcoming-meetings.json"), JSON.stringify(calendarData));
     const archive = join(root, "stoa-council-archive.json");
     if (docketCity) {
       previous.sunnyvale.meetingDateIso = "2026-12-01";
@@ -87,9 +89,11 @@ function run({ publishedDate = "2026-10-15", unavailable = false, runs = 1, camp
           EventInSiteURL: 'https://sunnyvaleca.legistar.com/MeetingDetail.aspx?LEGID=4529' },
       ];
       const archive = ${JSON.stringify(docketCity?.pages ?? null)};
+      const denied = ${JSON.stringify(calendarData?.sourceHealth ?? {})};
       globalThis.fetch = async (input, init) => {
         const url = new URL(String(input));
         if (archive && url.hostname === 'webapi.legistar.com') {
+          if (denied.cupertino && url.pathname.startsWith('/v1/cupertino/')) process.exit(73);
           return new Response('Legistar access denied', { status: 403 });
         }
         if (archive && Object.hasOwn(archive, url.href)) {
@@ -424,6 +428,94 @@ test("a rolled-off Sunnyvale agenda requires the Clerk's exact public start and 
   }
 });
 
+test("Cupertino rechecks the elapsed broadcast and the full special agenda before resetting the carry count", () => {
+  const schedule = "https://www.cupertino.gov/Your-City/Divisions/Communications/City-Channel/Televised-Meeting-Schedule";
+  const date = "2026-12-10", source = "https://cupertino.legistar.com/MeetingDetail.aspx?LEGID=5313";
+  const path = "/ca/cupertino/meeting/527924";
+  const items = [
+    "December 10, 2026, commencing at 7:00 p.m. in 10350 Torre Avenue, Community Hall",
+    "Certification of the Canvass of Returns for the November 3, 2026, General Municipal Election for City Council and Measure L",
+    "Recognize outgoing Councilmember Sheila Mohan and outgoing Councilmember Liang Chao",
+    "Recognize outgoing Mayor Kitty Moore",
+    "Oath of Office of Recently Elected Councilmembers",
+    "Councilmembers elect Mayor and Councilmembers elect Vice Mayor, Mayor and Vice Mayor Oath of Office",
+  ];
+  const entry = "City Council Oath of Office Ceremony<br>Thursday, December 10, 2026 - 7 p.m. (Live)";
+  const tv = (text) => `<h2>Live Televised Meeting/Event Schedule</h2><p>${text}</p>
+    <p>City Council Meeting<br>Tuesday, December 15, 2026 - 6:45 p.m. (Live)</p></div>`;
+  const pages = {
+    ["https://www.cupertino.gov/robots.txt"]: "User-agent: *\nDisallow: /private\n",
+    [schedule]: tv(entry),
+    [docketOrigin + "/robots.txt"]: "User-agent: *\nAllow: /\n",
+    [docketOrigin + "/api/v1/jurisdictions/ca/cupertino/meetings?limit=60"]: { results: [{
+      ext_id: "5313", body_name: "City Council", date, time: "7:00 PM", status: "Final",
+      source_url: source, item_count: items.length,
+    }] },
+    [docketOrigin + "/ca/cupertino/meetings"]: `<a href="${path}"><span class="row-title">City Council</span><span class="row-meta">Dec 10, 2026</span></a>`,
+    [docketOrigin + path]: `<h1 class="doc">City Council</h1><div class="docmeta"><span>December 10, 2026</span><span>7:00 PM</span><span>Final</span></div>` +
+      `<a href="${source}">Official record ↗</a><h2 class="sec">Agenda — ${items.length} items</h2><ol class="agenda">` +
+      items.map((title, i) => `<li id="item-${i}"><span class="num">${i + 1}</span><span class="t">${title}</span></li>`).join("") + "</ol>",
+  };
+  const options = {
+    args: ["--cities=cupertino"], now: "2026-12-13T11:00:00Z", docketCity: { pages, stoaArchive: [] },
+    cupertinoDigest: { meetingDateIso: date, carriedForward: true, carriedForwardRuns: 2 },
+    calendarData: { generatedAt: "2026-12-13T05:36:09Z", sourceHealth: {
+      cupertino: { detail: "Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403: https://cupertino.legistar.com/Calendar.aspx" },
+    } },
+  };
+  const { digests, requestCounts } = run(options);
+  const card = digests.cupertino;
+  assert.equal(card.sourceUrl, source);
+  assert.equal(card.meetingDateIso, date);
+  assert.equal(card.agendaArchiveUrl, docketOrigin + path);
+  assert.equal(card.sourceHealth.detail, "HTTP 403");
+  assert.equal(card.carriedForwardRuns, undefined);
+  assert.match(card.summary, /was scheduled for 7 p.m./);
+  assert.match(card.summary, /a swearing-in ceremony, and the selection of a mayor and vice mayor/);
+  assert.match(card.keyTopics.join(" "), /Measure L/);
+  assert.match(card.keyTopics[1], /outgoing councilmembers Sheila Mohan and Liang Chao, along with outgoing Mayor Kitty Moore/);
+  assert.match(card.keyTopics[3], /elect a mayor and vice mayor\. Both were to take the oath of office\./);
+  assert.deepEqual(requestCounts, [0]);
+  const row = pages[docketOrigin + "/api/v1/jurisdictions/ca/cupertino/meetings?limit=60"].results[0];
+  row.status = "Final-revised";
+  assert.equal(run(options).digests.cupertino.carriedForwardRuns, 3);
+  pages[docketOrigin + path] = pages[docketOrigin + path].replace(">Final<", ">Final-revised<");
+  assert.equal(run(options).digests.cupertino.sourceUrl, source);
+  const conflicting = { ...sunnyvaleConfirmation, date, startTime: "18:00",
+    confirmation: { status: "confirmed", observedDate: date, provider: "cupertino-televised-schedule", sourceUrl: schedule } };
+  assert.equal(run({ ...options, calendarData: { ...options.calendarData, meetings: { cupertino: conflicting } } })
+    .digests.cupertino.carriedForwardRuns, 3);
+  for (const text of ["", entry.replace("Live", "Canceled"), entry.replace("7 p.m.", "8 p.m."),
+    entry + "<br>" + entry.replace("7 p.m.", "4 p.m."), entry + "<br>" + entry.replace("10,", "11,")]) {
+    pages[schedule] = tv(text);
+    const { digests, previous } = run(options);
+    assert.equal(digests.cupertino.carriedForwardRuns, 3);
+    assert.equal(digests.cupertino.summary, previous.cupertino.summary);
+  }
+});
+
+test("a Final Mountain View test meeting is excluded even when an event ID and two titles match", async t => {
+  const { pages, row, stoaArchive } = docketFixture();
+  const path = "/ca/mountain-view/meeting/531367";
+  const source = "https://mountainview.legistar.com/MeetingDetail.aspx?LEGID=3672";
+  const date = "2026-12-11";
+  const index = docketOrigin + "/api/v1/jurisdictions/ca/mountain-view/meetings?limit=60";
+  pages[index] = { results: [{ ...row, date, ext_id: "3672", source_url: source }] };
+  pages[docketOrigin + "/ca/mountain-view/meetings"] = pages[docketListing]
+    .replace("/ca/sunnyvale/meeting/515403", path).replace("Dec 1,", "Dec 11,");
+  const html = pages[docketAgenda].replace(officialSunnyvale, source).replace("December 1,", "December 11,");
+  pages[docketOrigin + path] = html.replace("</div>", "<span>·</span><span>TEST MEETING</span></div>");
+  t.mock.method(globalThis, "fetch", async url => typeof pages[url] === "string" ? new Response(pages[url]) : Response.json(pages[url]));
+  const options = {
+    config: { city: "mountain-view", legistarApi: "mountainview", stoaCity: "Mountain View" },
+    today: "2026-12-13", clock: "02:00", publishedDate: "2026-12-08",
+    stoaArchive: [{ ...stoaArchive[0], city: "Mountain View", date, legistarEventId: 3672 }],
+  };
+  await assert.rejects(recoverDocketCityDigest(options), /did not provide the indexed council agenda/);
+  pages[docketOrigin + path] = html;
+  assert.equal((await recoverDocketCityDigest(options)).date, date);
+});
+
 test("a same-day archived agenda needs an exact started public slot or the Stoa record as well", async t => {
   const { pages, row } = docketFixture();
   row.date = "2026-12-08";
@@ -440,6 +532,14 @@ test("a same-day archived agenda needs an exact started public slot or the Stoa 
   };
   await assert.rejects(recoverDocketCityDigest({ ...options, clock: "18:44" }), /no eligible council agenda/);
   assert.equal((await recoverDocketCityDigest(options)).date, "2026-12-08");
+  // A closed opening in the index cannot substitute for the public block
+  // printed in the running order on the agenda itself.
+  row.time = "5:30 PM";
+  pages[docketAgenda] = pages[docketAgenda].replace("6:45 PM", "5:30 PM")
+    .replace(museum, "Closed Session - 5:30 PM | Regular Meeting - 6:45 PM");
+  assert.equal((await recoverDocketCityDigest(options)).date, "2026-12-08");
+  await assert.rejects(recoverDocketCityDigest({ ...options, clock: "18:44",
+    calendar: { ...sunnyvaleConfirmation, startTime: "17:30" } }), /did not provide/);
   await assert.rejects(recoverDocketCityDigest({ ...options, stoaArchive: [{
     city: "Sunnyvale", date: "2026-12-08", legistarEventId: 4530, legistarBodyName: "Audit Committee",
   }] }), /different date or body/);

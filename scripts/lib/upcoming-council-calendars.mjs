@@ -211,7 +211,7 @@ export async function fetchLegistarCalendar({ site, body, departmentCalendar }, 
 
 // The city posts its public broadcasts independently of Legistar. This
 // schedule is useful for positive dates and explicit cancellations only.
-export async function fetchCupertinoSchedule(today) {
+async function cupertinoCouncilRows() {
   const allowed = publicCalendarAccess(await getText(CUPERTINO + "/robots.txt"), "Cupertino");
   if (!allowed(CUPERTINO_SCHEDULE)) throw Error("Cupertino televised schedule is excluded by robots.txt");
   const html = await getText(CUPERTINO_SCHEDULE);
@@ -234,7 +234,23 @@ export async function fetchCupertinoSchedule(today) {
     });
   }
   if (!rows.length) throw Error("Cupertino televised schedule has no dated council entries");
+  return rows;
+}
+
+export async function fetchCupertinoSchedule(today) {
+  const rows = await cupertinoCouncilRows();
   return confirmedCalendar(rows, today, "cupertino-televised-schedule", CUPERTINO_SCHEDULE);
+}
+
+// The broadcast list includes elapsed dates. Check every row before
+// grouping by day so a cancellation or a second session cannot be hidden.
+export async function cupertinoConfirmsAgenda(date, startTime, today, clock) {
+  const rows = await cupertinoCouncilRows();
+  const sameDay = rows.filter(row => row.date === date);
+  const started = row => row.date < today || (row.date === today && row.startTime <= clock);
+  return sameDay.length === 1 && !sameDay[0].cancelled && started(sameDay[0])
+    && sameDay[0].startTime === startTime
+    && !rows.some(row => row.date > date && !row.cancelled && started(row));
 }
 
 function shortDate(date) {
