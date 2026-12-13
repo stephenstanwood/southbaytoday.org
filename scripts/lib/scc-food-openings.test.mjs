@@ -593,6 +593,12 @@ test("minor remodels and single-fixture adds are not openings", () => {
 test("operating restaurants' plan approvals are excluded by county record ID", () => {
   const records = [
     {
+      business_name: "RTI - MALA TOWN",
+      site_location: "1350 GRANT RD., UNIT 6&7, MOUNTAIN VIEW, CA 94040",
+      city: "MOUNTAIN VIEW",
+      record_id: "SR0887045",
+    },
+    {
       business_name: "RTI HEARTH BBQ",
       site_location: "1151 S DE ANZA BL., SAN JOSE, CA 95129",
       city: "SAN JOSE",
@@ -605,9 +611,11 @@ test("operating restaurants' plan approvals are excluded by county record ID", (
       record_id: "SR0884822",
     },
   ];
+  const feed = JSON.parse(readFileSync(new URL("../../src/data/south-bay/scc-food-openings.json", import.meta.url)));
   for (const record of records) {
-    assert.equal(shouldSkip(record), true);
+    assert.equal(shouldSkip(record), true, record.record_id);
     assert.equal(shouldSkip({ ...record, record_id: "different-record" }), false);
+    assert.ok(!feed.comingSoon.some((row) => row.sourceId === record.record_id), record.record_id);
   }
 });
 

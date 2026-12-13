@@ -273,6 +273,11 @@ const BLURB_OVERRIDES = {
 
 // Source IDs to explicitly skip — non-public venues, existing restaurants with equipment-only permits, etc.
 const SOURCE_ID_SKIP = new Set([
+  // Mala Town at 1350 Grant Road, unit 6, passed a routine county inspection
+  // on December 1, 2026, before the plan approval for units 6 and 7.
+  // https://eservices.sccgov.org/FacilityInspection/Home/ShowDetail/PR0302116
+  // https://data.sccgov.org/resource/skd7-7ix3.json?record_id=SR0887045
+  "SR0887045",
   // Matcha Town passed a routine county inspection at this same suite on
   // November 3, before the December 9 tenant-improvement plan approval.
   // https://eservices.sccgov.org/FacilityInspection/Home/ShowDetail/PR0350114
