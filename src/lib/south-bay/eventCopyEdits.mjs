@@ -11555,6 +11555,27 @@ export function polishReviewedEventCopy(event) {
         "$1The meeting takes place in $4.",
       );
   }
+  // Only remove the old invitation once the specific session fills or closes.
+  // Keep waitlist instructions, pickup conditions and any new booking terms.
+  if (["full", "closed"].includes(next.registration)) {
+    if (next.source === "San Jose Public Library" && next.title === "Alum Rock 3D Printing Club"
+        && typeof next.description === "string") {
+      next.description = next.description.replace(
+        /Registration opens (?:seven|\d+) days before the program\. The library recommends signing up early because space is limited\./,
+        "Space is limited.",
+      );
+    }
+    if (next.source === "Santa Clara County Library" && next.title === "Make Your Own Seasonal Soaps") {
+      for (const field of ["description", "attendanceNote"]) {
+        if (typeof next[field] === "string") next[field] = next[field].replace(SCCLD_LIMITED_SPACE_EDIT[1], "Space is limited.");
+      }
+    }
+  }
+  // https://www.sanjose.org/theaters/events/love-actually-concert
+  if (next.source === "San Jose Theaters" && next.title === "Love Actually in Concert"
+      && /^Relive the magic of one of the world['’]s most beloved festive films in a spectacular live-to-film concert experience\.$/.test(next.description)) {
+    next.description = "A live orchestra performs the score as Love Actually plays on screen.";
+  }
   // The source introduction can still invite signups after the booking window ends.
   // Keep the separate registration requirement and the instructions for attendees.
   if (next.source === "San Jose Public Library" && next.venue === "West Valley Library"

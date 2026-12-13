@@ -69,6 +69,7 @@ import {
   biblioEventOccurrence,
   correctSccLibraryAccessibilityContact,
   fetchRegistrationWindow,
+  libraryEventCategory,
   libraryEventDetails,
 } from "./lib/library-event-details.mjs";
 import { stripHtml } from "./lib/event-html.mjs";
@@ -6852,7 +6853,8 @@ async function fetchBiblioEvents(libraryId, libraryName, cityMapper) {
           ...(registrationClosesBy ? { registrationClosesBy } : {}),
           // Pass the rendered venue so isIndoorVenue can detect "library" — short
           // branch names like "Cambrian" (no "Library" suffix) used to slip past it.
-          category: inferCategory(title, stripHtml(desc), ev.type || "", displayVenue, details.sourceAudiences),
+          category: libraryEventCategory(ev, entities,
+            inferCategory(title, stripHtml(desc), ev.type || "", displayVenue, details.sourceAudiences)),
           cost: "free",
           ...details,
           url: ev.registrationUrl || `https://${libraryId}.bibliocommons.com/events/${ev.id}`,
@@ -6979,7 +6981,8 @@ async function fetchScclEvents() {
           ...(isVirtual ? { virtual: true } : {}),
           ...(registration !== REGISTRATION_NONE ? { registration } : {}),
           ...(registrationClosesBy ? { registrationClosesBy } : {}),
-          category: inferCategory(title, stripHtml(desc), ev.type || "", branchVenue, details.sourceAudiences),
+          category: libraryEventCategory(ev, entities,
+            inferCategory(title, stripHtml(desc), ev.type || "", branchVenue, details.sourceAudiences)),
           cost: "free",
           ...details,
           url: ev.registrationUrl || `https://${libraryId}.bibliocommons.com/events/${ev.id}`,

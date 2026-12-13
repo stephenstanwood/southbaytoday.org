@@ -81,6 +81,31 @@ export function biblioEventOccurrence(event, now = new Date()) {
 
 const text = (html) => stripHtml(String(html || "").replace(/<!--[^]*?-->/g, ""));
 
+// BiblioCommons stores subjects as page-local references. Use the library's
+// labels to resolve ambiguous copy, without publishing internal type IDs or
+// overriding a class that combines a craft with STEM or language instruction.
+export function libraryEventCategory(event, entities, inferred) {
+  const definition = event.definition || event;
+  const types = (definition.typeIds || []).map(id => entities.eventTypes?.[id]?.name);
+  if (!types.length || types.some(type => !type)) return inferred;
+
+  const only = types.length === 1 ? types[0] : null;
+  const title = (event.title || definition.title || "").trim();
+  // Mt. Pleasant's social program includes art alongside games and crafts.
+  if (only === "Community Resources & Support Groups" && /^Adaptive Activities\b/i.test(title)) return "community";
+  // Children read to animals at the shelter during this SJPL storytime.
+  if (only === "Storytime" && /^Rescue Readers\b/i.test(title)) return "family";
+
+  if (inferred !== "community" && inferred !== "education") return inferred;
+  if (only === "Arts & Crafts" || only === "Writing & Poetry") return "arts";
+  if (types.includes("Crafts, Maker, & DIY") && types.every(t => t === "Crafts, Maker, & DIY" || t === "Arts & Culture")
+      && /^(?:Crafter Dark:|Watercolor Workshop\b)/i.test(title)) return "arts";
+  // SJPL also uses Crafts & Hobbies for chess, bingo and social clubs.
+  if (types.includes("Crafts & Hobbies") && types.every(t => t === "Crafts & Hobbies" || t === "Winter Holidays")
+      && /^(?:Christmas Button Making|Coloring for Adults|Teen Voiceover Challenge:)/i.test(title)) return "arts";
+  return inferred;
+}
+
 export function libraryEventDetails(event, entities = {}) {
   const definition = event.definition || event;
   const labels = [

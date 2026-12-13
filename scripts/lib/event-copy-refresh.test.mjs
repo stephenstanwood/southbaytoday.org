@@ -1194,6 +1194,42 @@ test("a full Tully class keeps its ages and signup method without sending famili
   assert.equal(polishReviewedEventCopy({ ...event, registration: "required" }).blurb, row.reviewed);
 });
 
+test("closed craft sessions lose only the stale signup prompt on fresh and retained copy", () => {
+  const rows = [...libraryAndCampusWorkshops.cases, ...bookPickupAndWorkshops.cases].filter(row =>
+    ["Alum Rock 3D Printing Club", "Make Your Own Seasonal Soaps"].includes(row.events[0].title)
+    && ["description", "attendanceNote"].includes(row.field));
+  assert.equal(rows.length, 3);
+  for (const { events, field, source, refreshed, reviewed } of rows) {
+    for (const occurrence of events) {
+      const original = { ...occurrence, source, [field]: refreshed, registration: "required" };
+      const open = polishReviewedEventCopy(original);
+      assert.match(open[field], /signing up early|asks participants to register/);
+      for (const registration of ["full", "closed"]) {
+        for (const input of [original, open, { ...original, [field]: reviewed }]) {
+          const result = polishReviewedEventCopy({ ...input, registration });
+          assert.equal(result.registration, registration);
+          assert.doesNotMatch(result[field], /registration opens|signing up early|asks participants to register/i);
+          assert.match(result[field], /Space is limited\./);
+          if (occurrence.venue === "Alum Rock Library") assert.match(result.description, /pickup.*waitlist/);
+          assert.deepEqual(polishReviewedEventCopy(result), result);
+        }
+      }
+      const updated = { ...original, registration: "full", [field]: "Register for the next meeting in person." };
+      assert.deepEqual(polishReviewedEventCopy(updated), updated);
+    }
+  }
+});
+
+test("the San Jose Theaters concert replaces an unsupported popularity claim only on the reviewed show", () => {
+  const show = { source: "San Jose Theaters", title: "Love Actually in Concert",
+    description: "Relive the magic of one of the world's most beloved festive films in a spectacular live-to-film concert experience." };
+  const reviewed = polishReviewedEventCopy(show);
+  assert.equal(reviewed.description, "A live orchestra performs the score as Love Actually plays on screen.");
+  assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
+  const other = { ...show, title: "Another film" };
+  assert.deepEqual(polishReviewedEventCopy(other), other);
+});
+
 test("full phone consultations keep call instructions without inviting new bookings", () => {
   const row = reviewedCases.find(r => r.field === "description" && r.events[0].title.startsWith("Lawyers in the Library:"));
   const event = { ...row.events[0], source: row.source, description: row.refreshed };
@@ -1726,6 +1762,12 @@ const reviewedCases = audits.flatMap((audit, auditIndex) => audit.cases.map(row 
         reviewed = phrase.after + reviewed.slice(phrase.before.length);
       }
     }
+  }
+  // Both Dec 14 workshops were full in the captured source. Keep the
+  // separate, later accessibility edits when replaying the previous copy.
+  if (row.source === "Santa Clara County Library" && row.events.every(event =>
+    event.title === "Make Your Own Seasonal Soaps" && event.registration === "full")) {
+    reviewed = reviewed.replace("Space is limited, so the library asks participants to register.", "Space is limited.");
   }
   return { ...row, capturedReview: row.reviewed, reviewed };
 }));

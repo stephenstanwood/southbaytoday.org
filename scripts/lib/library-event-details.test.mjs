@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { biblioEventOccurrence, correctSccLibraryAccessibilityContact, libraryEventDetails } from "./library-event-details.mjs";
+import { biblioEventOccurrence, correctSccLibraryAccessibilityContact, libraryEventCategory, libraryEventDetails } from "./library-event-details.mjs";
 
 const ongoingFixture = JSON.parse(readFileSync(new URL("./fixtures/biblio-ongoing-halloween-2026.json", import.meta.url)));
 const midnightWindowFixture = JSON.parse(readFileSync(new URL("./fixtures/sccl-teen-burton-2026-10-23.json", import.meta.url)));
@@ -89,6 +89,35 @@ test("library science activities stay in Education when the project involves art
     assert.equal(inferCategory(title, description, "", venue + " Library", ["Kids, ages 5-10"]), "education", title);
   }
   assert.equal(inferCategory("Rose STEM Arts & Crafts: Handprint Turkey Cards", "Make a card.", "", "Rose Garden Library"), "arts");
+});
+
+test("library subject tags distinguish crafts, writing, support and storytime from incidental words", () => {
+  const category = (title, types, inferred) => {
+    const eventTypes = Object.fromEntries(types.map((name, i) => [i, { name }]));
+    const definition = { title, typeIds: Object.keys(eventTypes) };
+    return libraryEventCategory({ definition }, { eventTypes }, inferred);
+  };
+  for (const [title, types, inferred] of [
+    ["Watercolor Workshop for Adults", ["Arts & Culture", "Crafts, Maker, & DIY"], "education"],
+    ["Crafter Dark: DIY eco friendly wrapping paper", ["Crafts, Maker, & DIY"], "community"],
+    ["Christmas Button Making", ["Crafts & Hobbies", "Winter Holidays"], "community"],
+    ["Coloring for Adults", ["Crafts & Hobbies"], "community"],
+    ["Teen Voiceover Challenge: North Pole Employee Orientation", ["Crafts & Hobbies"], "community"],
+    ["Writers Helping Writers", ["Writing & Poetry"], "community"],
+    ["Button Making Pop-up for Teens!", ["Arts & Crafts"], "community"],
+  ]) assert.equal(category(title, types, inferred), "arts", title);
+  assert.equal(category("Adaptive Activities Programming at Mount Pleasant Neighborhood Library",
+    ["Community Resources & Support Groups"], "arts"), "community");
+  assert.equal(category("Rescue Readers - Reading with the San José Animal Care Center", ["Storytime"], "education"), "family");
+  assert.equal(category("Rescue Readers", ["Academic Support & Homework Help"], "education"), "education");
+  assert.equal(category("Learn English: Holiday Fun!", ["Arts & Crafts", "ESL/Learn English"], "education"), "education");
+  assert.equal(category("Teen Voiceover Challenge: Coding", ["Crafts & Hobbies", "STEAM"], "education"), "education");
+  assert.equal(category("Knit-Alongs", ["Crafts, Maker, & DIY"], "community"), "community");
+  assert.equal(category("Chess for Beginners", ["Crafts & Hobbies"], "education"), "education");
+  assert.equal(category("Family Craft", ["Arts & Crafts"], "family"), "family");
+  assert.equal(category("Coloring for Adults", [], "community"), "community");
+  assert.equal(libraryEventCategory({ definition: { typeIds: ["art", "missing"] } },
+    { eventTypes: { art: { name: "Arts & Crafts" } } }, "education"), "education");
 });
 
 test("library craft and literature listings keep the organizer's arts category", async () => {
