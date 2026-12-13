@@ -529,19 +529,18 @@ test("library refresh checks whether a closed series still has an active waitlis
       },
     },
   };
-  let windowStatus = "ACTIVE";
   t.mock.method(globalThis, "fetch", async (url) => {
     const request = new URL(url);
-    if (request.hostname === "gateway.bibliocommons.com") {
-      return Response.json({ entities: { events: request.searchParams.get("page") === "1"
-        ? { [event.id]: event } : {} } });
-    }
-    assert.equal(request.href, `https://sjpl.bibliocommons.com/events/events/${event.id}/registration_windows?client_scope=events`);
-    return Response.json({ event: { status: windowStatus } });
+    assert.equal(request.hostname, "gateway.bibliocommons.com");
+    return Response.json({ entities: { events: request.searchParams.get("page") === "1"
+      ? { [event.id]: event } : {} } });
   });
   for (const status of ["ACTIVE", "ENDED"]) {
-    windowStatus = status;
-    const [row] = await fetchBiblioEvents("sjpl", "San Jose Public Library", () => "san-jose");
+    const fetchImpl = async url => {
+      assert.equal(url, `https://sjpl.bibliocommons.com/events/events/${event.id}/registration_windows?client_scope=events`);
+      return Response.json({ event: { status } });
+    };
+    const [row] = await fetchBiblioEvents("sjpl", "San Jose Public Library", () => "san-jose", { fetchImpl });
     assert.equal(row.registration, status === "ACTIVE" ? "full" : "closed");
   }
 });

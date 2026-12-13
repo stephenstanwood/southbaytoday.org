@@ -6720,7 +6720,8 @@ function isBiblioEventCancelled(ev) {
 // to `closed` right here, so the feed the 3:50 AM newsletter reads never
 // carries "required" for a window that ended before the evening refresh —
 // the Sept 1 2026 ukulele defect, where a closed 3-part series ran with a
-// "Reserve ahead" tag.
+// "Reserve ahead" tag. An early SJPL cutoff with an unverified waitlist
+// is an exception: the feed rule only describes regular signup.
 export async function deriveBiblioRegistration(ev, start, end, now, libraryId, options) {
   let registration = registrationFromBiblioCommons(ev);
   let closesBy = requiresAdvanceRegistration(registration)
@@ -6742,6 +6743,14 @@ export async function deriveBiblioRegistration(ev, start, end, now, libraryId, o
     } else if (window?.status === "ENDED") {
       registration = REGISTRATION_CLOSED;
       closesBy = window.closesBy ?? closesBy;
+    } else if (libraryId === "sjpl" && hasEarlyBiblioCutoff && closesBy <= now) {
+      // The ordinary signup rule doesn't establish when the waitlist ends.
+      // Keep the feed facts, but don't recommend attendance or infer closure.
+      return {
+        registration,
+        registrationClosesBy: closesBy.toISOString(),
+        attendanceStatus: "needs-confirmation",
+      };
     }
   }
   if (registration !== REGISTRATION_CLOSED && closesBy && closesBy <= now) {
@@ -6778,7 +6787,7 @@ function resolveBiblioLocationFields({ libraryId, libraryName, title, event, ent
   return resolved;
 }
 
-async function fetchBiblioEvents(libraryId, libraryName, cityMapper) {
+async function fetchBiblioEvents(libraryId, libraryName, cityMapper, windowOptions) {
   console.log(`  ⏳ ${libraryName} (paginating all branches)...`);
   const results = [];
   const seenIds = new Set();
@@ -6830,7 +6839,15 @@ async function fetchBiblioEvents(libraryId, libraryName, cityMapper) {
         // (where "Online" isn't at the start). Trust the authoritative flag.
         const isVirtual = ev.definition?.isVirtual === true;
 
-        const { registration, registrationClosesBy } = await deriveBiblioRegistration(ev, start, end, now, libraryId);
+        const { registration, registrationClosesBy, attendanceStatus } =
+          await deriveBiblioRegistration(ev, start, end, now, libraryId, windowOptions);
+        if (attendanceStatus) {
+          details.attendanceStatus = attendanceStatus;
+          details.attendanceNote = [
+            details.attendanceNote,
+            "Check the library’s event page to see whether you can still register or join the waitlist.",
+          ].filter(Boolean).join(" ");
+        }
 
         const place = resolveBiblioLocationFields({
           libraryId,
@@ -6882,6 +6899,7 @@ async function fetchBiblioEvents(libraryId, libraryName, cityMapper) {
 }
 
 async function fetchSjplEvents() {
+  console.log("  SJPL registration: using the public feed only. Waitlist deadlines are unverified.");
   return fetchBiblioEvents("sjpl", "San Jose Public Library", () => "san-jose");
 }
 
