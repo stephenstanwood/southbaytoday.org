@@ -518,6 +518,8 @@ const libraryAndCommunityEvents = JSON.parse(readFileSync(new URL("./fixtures/re
 audits.push(libraryAndCommunityEvents);
 const libraryAndTenantHelp = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-13-library-and-tenant-help.json", import.meta.url)));
 audits.push(libraryAndTenantHelp);
+const libraryActivitiesAndHike = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-13-library-activities-and-hike.json", import.meta.url)));
+audits.push(libraryActivitiesAndHike);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -1378,6 +1380,51 @@ test("verified descriptions for the laser show and hackathon agree with the revi
   }
 });
 
+test("retained names keep their spacing, punctuation and capitalization after normalization", () => {
+  for (const [source, field, reviewed] of [
+    ["Santana Row", "description", "Performers include SheNova x Tingna K-pop Dance Group."],
+    ["Santana Row", "description", "Visit Santana Row for the 100|OCT car show."],
+    ["Santa Clara University", "description", "iSing gives the third performance of its December concert."],
+    ["Santa Clara County Library", "title", "Back to Bach Presents The Berenstain Bears Meet Santa Bear"],
+    ["City of Cupertino", "description", "Play a 9-hole round of FootGolf, a version of golf in which you kick a soccer ball toward the hole."],
+    ["SJSU Events", "description", "STACK Infrastructure is recruiting for jobs in critical infrastructure and data center operations."],
+    ["Ticketmaster", "description", "Korean rock band ONEWE returns to the United States on its 2027 'O! New E!volution VI' world tour."],
+  ]) {
+    const normalized = field === "title" ? cleanTitle(reviewed) : polishDescription(reviewed);
+    const event = { source, [field]: normalized };
+    assert.deepEqual(polishReviewedEventCopy(event), { source, [field]: reviewed });
+    const other = { ...event, source: "Another publisher" };
+    assert.deepEqual(polishReviewedEventCopy(other), other);
+  }
+});
+
+test("retained tour and parking notes survive verification once, with later instructions intact", () => {
+  for (const [source, url, note] of [
+    ["Stanford Events", "https://events.stanford.edu/event/public-tour-a-closer-look", "Tours are first come, first served."],
+    ["Tech CU Arena", "https://www.techcuarena.com/events/detail/holly-jolly-holiday-ice-premier-featuring-alyssa-liu",
+      "Arena parking is first come, first served. If the lot fills, use the SJSU South Campus Parking Garage across the street."],
+  ]) {
+    const original = { source, url, date: "2026-12-13", attendanceNote: note + " Check in at 1 PM." };
+    const retained = { ...original, attendanceNote: polishAttendanceNote(original.attendanceNote) };
+    const verified = applyVerifiedEventFacts(retained);
+    assert.deepEqual(polishReviewedEventCopy(verified), { ...verified, attendanceNote: original.attendanceNote });
+  }
+});
+
+test("library descriptions keep revised rooms, books, and registration requirements", () => {
+  for (const [before, after] of [
+    ["201B", "209A"], ["The Storm by Cynthia Rylant", "Stargirl by Jerry Spinelli"],
+    ["No registration required. See you there!", "Registration required."],
+  ]) {
+    const row = libraryActivitiesAndHike.cases.find(r => r.refreshed.includes(before));
+    const event = { ...row.events[0], source: row.source, description: row.refreshed.replace(before, after) };
+    const reviewed = polishReviewedEventCopy(event);
+    assert.ok(reviewed.description.includes(after));
+    assert.ok(!reviewed.description.includes(before));
+    assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
+  }
+});
+
 test("library date, time and hyphen repairs run before the screening and craft edits", () => {
   const movie = screeningConcertAndBasketball.cases.find(row => row.field === "description" && row.refreshed.includes("Home Alone"));
   const craft = craftsAndGames.cases.find(row => row.refreshed.includes("pom-pom photo frame"));
@@ -1632,7 +1679,7 @@ test("reviewed event descriptions preserve registration and walk-in signals", ()
     ...readingGroupsAndAdmission.cases, ...studySpacesAndCityPrograms.cases, ...gamesAndPrograms.cases,
     ...marketsAndStorytime.cases, ...libraryBooksAndGames.cases, ...campbellLibrary.cases,
     ...screeningConcertAndBasketball.cases, ...craftsAndGames.cases, ...storytimesCraftsAndFunRun.cases,
-    ...libraryAndCommunityEvents.cases, ...libraryAndTenantHelp.cases,
+    ...libraryAndCommunityEvents.cases, ...libraryAndTenantHelp.cases, ...libraryActivitiesAndHike.cases,
   ].filter(r => r.field === "description")) {
     for (const occurrence of row.events) {
       const event = { ...occurrence, source: row.source, description: row.refreshed };
@@ -2096,7 +2143,7 @@ test("December 11–13 copy survives a second normalization pass and stays with 
     ...readingGroupsAndAdmission.cases, ...studySpacesAndCityPrograms.cases, ...gamesAndPrograms.cases,
     ...marketsAndStorytime.cases, ...libraryBooksAndGames.cases, ...campbellLibrary.cases,
     ...screeningConcertAndBasketball.cases, ...craftsAndGames.cases, ...storytimesCraftsAndFunRun.cases,
-    ...libraryAndCommunityEvents.cases, ...libraryAndTenantHelp.cases,
+    ...libraryAndCommunityEvents.cases, ...libraryAndTenantHelp.cases, ...libraryActivitiesAndHike.cases,
   ]) {
     const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(other), other);

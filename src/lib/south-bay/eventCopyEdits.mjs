@@ -5324,6 +5324,11 @@ const EDITS = {
         "This session is free and limited to $1 people. Storytime tickets are required. If you can't get a spot, Infant and " +
           "Toddler Storytime B starts at $2.",
       ],
+      [
+        "Roll up, down, and all around our obstacle course with Sphero robots! You write the code that lets these rolling " +
+          "robots navigate through twists, turns, jumps, drops, and more!",
+        "Write code to guide Sphero robots through an obstacle course with twists, turns, jumps, and drops.",
+      ],
     ],
     blurb: [
       [
@@ -6309,7 +6314,7 @@ const EDITS = {
         /A pre-launch event begins at (\d{1,2}:\d{2} [AP]M), followed by a ribbon cutting at (\d{1,2}:\d{2} [AP]M), co-emceed by Steve Young and Jerry Rice\./g,
         "The pre-launch event begins at $1. Steve Young and Jerry Rice will emcee the ribbon cutting at $2.",
       ],
-      ["100 | OCT Cars and Croissants", "100|OCT Cars and Croissants"],
+      [/100 \| OCT(?= Cars and Croissants| car show)/g, "100|OCT"],
       [
         "December 13, 2026. Join us on Sunday, December 13th from 9 AM-12 PM for the 100|OCT Cars and Croissants on The Row!",
         "On Sunday, December 13, 2026, from 9 AM to noon, visit Santana Row for the 100|OCT car show.",
@@ -6329,7 +6334,7 @@ const EDITS = {
       ],
       [/Spirit of The Row (?:Entertainment Line-Up|entertainment lineup):/g, "Performance lineup:"],
       // Use the performer spelling on Santana Row's event page.
-      ["She Nova x Tingna kpop Dance Group", "SheNova x Tingna K-pop Dance Group"],
+      [/She Nova x Tingna (?:kpop|K-pop) Dance Group/g, "SheNova x Tingna K-pop Dance Group"],
       // The organizations publish their names at https://www.sjdt.org/ and https://www.aodaifestival.net/.
       ["San Jose Dance Theater", "San Jose Dance Theatre"],
       [/\bAo ?Dai Festival\b/g, "Áo Dài Festival"],
@@ -6561,6 +6566,7 @@ const EDITS = {
         "Hikers will choose the route together based on the weather, trail conditions, and how the group feels.",
       ],
       [/^Approximately (\d+(?:\.\d+)?) miles\.$/g, "The route covers about $1 miles."],
+      ["The weather is cooling and the rainy season is here.", "The weather is cooling, and the rainy season is here."],
     ],
     blurb: [
       [
@@ -6709,6 +6715,14 @@ const EDITS = {
       ["Catch Dan + Shay", "Watch Dan + Shay"],
     ],
   },
+  "Tech CU Arena": {
+    attendanceNote: [
+      ...appendedNoteEdits(
+        "Arena parking is first-come, first-served. If the lot fills, use the SJSU South Campus Parking Garage across the street.",
+        "Arena parking is first come, first served. If the lot fills, use the SJSU South Campus Parking Garage across the street.",
+      ),
+    ],
+  },
   "SAP Center": {
     description: [
       [/^Sharks Mystery Dumplings Giveaway$/g, "The Sharks will hold a Mystery Dumplings giveaway."],
@@ -6768,7 +6782,7 @@ const EDITS = {
       ["Children's Literature for Adults Bookclub", "Children's Literature for Adults Book Club"],
       [/^cnps talk #(\d+) The birds, the bees and a magic trait:/gi, "CNPS Talk #$1: The birds, the bees, and a magic trait:"],
       [/^Baby Lapsit for Ages 0 - 18 Months$/g, "Baby Lapsit for Ages 0–18 Months"],
-      [/^Back to Bach presents the Berenstain Bears Meet Santa Bear$/g, "Back to Bach Presents The Berenstain Bears Meet Santa Bear"],
+      [/^Back to Bach [Pp]resents the Berenstain Bears Meet Santa Bear$/g, "Back to Bach Presents The Berenstain Bears Meet Santa Bear"],
       [/^Paint by Stickers for Ages 5 - 12$/g, "Paint by Stickers for Ages 5–12"],
       [/^Preschool Storytime for Ages (\d+)-(\d+)$/g, "Preschool Storytime for Ages $1–$2"],
     ],
@@ -6854,8 +6868,8 @@ const EDITS = {
         "On Thursday mornings, toddlers ages $1–$2 months can sing, move, and listen to stories. Very short picture books, simple flannel board stories, fingerplays, and repetition help build early literacy skills.",
       ],
       [
-        "This twenty- to twenty-five-minute storytime is geared for very young toddlers who can no longer sit in laps!",
-        "This twenty- to twenty-five-minute storytime is for toddlers who are ready to get up and move.",
+        /This twenty- to twenty-five-minute storytime is (?:geared for very young toddlers who can no longer sit in laps!|for toddlers who are ready to get up and move\.)/g,
+        "The session lasts twenty to twenty-five minutes. It's designed for toddlers who are ready to get up and move.",
       ],
       [/Welcome to the Page Turners Book Club for children in grades (\d+)-(\d+)!/g, "The Page Turners Book Club is for children in grades $1–$2."],
       ...SCCLD_BOOK_CREDIT_EDITS,
@@ -7161,6 +7175,13 @@ const EDITS = {
         "This month, we're focusing on eco-friendly options for wrapping paper.",
       ],
       [
+        "This event happens on the third Wednesday of every month. This month, we're focusing on eco-friendly options for " +
+          "wrapping paper. This craft uses paper, paint, and pens. As this craft involves paint, come ready to get a little " +
+          "messy. All supplies and tools are provided by the library.",
+        "The workshop takes place on the third Wednesday of each month. This month, use paper, paint, and pens to make " +
+          "eco-friendly wrapping paper. Come ready to get a little messy. The library provides all tools and supplies.",
+      ],
+      [
         "Monday, Tuesday, Wednesday and Thursday from 4 p.m. - 5:30 p.m.",
         "Monday, Tuesday, Wednesday and Thursday from 4 p.m. to 5:30 p.m.",
       ],
@@ -7212,6 +7233,16 @@ const EDITS = {
       [
         'A Texas ranger joins forces with them since he\'s also seeking Chaney for a previous murder and he\'s intent on bringing him back to Texas to earn the "dead or alive" reward.',
         'A Texas Ranger joins them. He also wants to bring Chaney back to Texas for an earlier murder and collect the "dead or alive" reward.',
+      ],
+      [
+        "He agrees to help out of a desperate need for money. A Texas Ranger joins them. He also wants to bring Chaney " +
+          'back to Texas for an earlier murder and collect the "dead or alive" reward.',
+        "Cogburn agrees because he desperately needs the money. A Texas Ranger joins the search to bring Chaney back to " +
+          'Texas for an earlier murder and collect the "dead or alive" reward.',
+      ],
+      [
+        /All meetings are held in Room (\d+[A-Z]?)\. All meetings are sponsored by The Friends of the Cupertino Library\./g,
+        "All meetings take place in Room $1 and are sponsored by The Friends of the Cupertino Library.",
       ],
       [
         "At the meeting, we will discuss the book and participate in an activity related to the book.",
@@ -7458,6 +7489,12 @@ const EDITS = {
         "Bring it to Mend with Friends and we'll help you fix it. Beginners can learn basic hand stitches.",
       ],
       [
+        "Do you have a stuffed animal with the stuffing leaking out, a shirt with a missing button, a hole you want to patch, " +
+          "or a stain you want to cover up? Bring it to Mend with Friends and we'll help you fix it.",
+        "At Mend with Friends, you can get help repairing a stuffed animal, replacing a missing shirt button, patching a " +
+          "hole, or covering a stain.",
+      ],
+      [
         "; bring your own items to mend or a project to work on, or practice basic stitches with our fabric scraps!",
         ". Bring an item to mend or a sewing project of your own. You can also practice on our fabric scraps.",
       ],
@@ -7616,8 +7653,12 @@ const EDITS = {
       ["at Woodland Library for check out.", "at Woodland Library to check out."],
       [
         SCCLD_BOOK_BUGS_DECEMBER_COPY,
-        `${SCCLD_BOOK_BUGS_DECEMBER_INTRO.replace("Then The Book Bugs Club", "Then the Book Bugs Club")} ${SCCLD_BOOK_BUGS_DECEMBER_ATTENDANCE}`,
+        `${SCCLD_BOOK_BUGS_DECEMBER_INTRO} ${SCCLD_BOOK_BUGS_DECEMBER_ATTENDANCE}`,
       ],
+      ...[SCCLD_BOOK_BUGS_DECEMBER_INTRO, SCCLD_BOOK_BUGS_DECEMBER_INTRO.replace("Then The", "Then the")].map(intro => [
+        intro,
+        'In December, second and third graders in the Book Bugs Club will discuss "The Storm" by Cynthia Rylant and do a craft or activity.',
+      ]),
       // End-of-field anchors add sentence punctuation without altering an
       // address, extending a link, or cutting off later source instructions.
       [/email us at (ask@lib\.sccgov\.org|ask@sccl\.org)$/g, "email us at $1."],
@@ -8289,6 +8330,16 @@ const EDITS = {
       [
         /This (\d+)-minute storytime features movement, singing, and action! The early literacy focus is on sharing stories and songs in English and Mandarin Chinese\./g,
         "During this $1-minute storytime, families sing, move, and share stories in English and Mandarin Chinese to build early literacy skills.",
+      ],
+      [
+        "Family Storytime welcomes all ages to our program room for stories, songs, rhymes, and dances that build early " +
+          "literacy skills. Parents and children will listen together, learn together, and sing together.",
+        "At Family Storytime, parents and children listen, sing, and dance together in the program room. Stories, songs, " +
+          "and rhymes help children build early literacy skills. All ages are welcome.",
+      ],
+      [
+        "Bring your baby and a baby carrier and learn a dance to popular tunes.",
+        "Bring your baby and a carrier. You'll learn a dance set to popular music.",
       ],
     ],
     blurb: [
@@ -9464,6 +9515,12 @@ const EDITS = {
         /^Teens, do you need a place to focus, recharge and get ready for finals\? Join us in (Rinconada Library's Embarcadero Room|Mitchell Park Library's Midtown Room \(first floor\)) for extra study space and snacks\. (.+?) This study space is open to teens only\. Wishing all of our teens the best of luck during finals season!/g,
         "The finals study space in $1 is open to teens only. Snacks are available. $2",
       ],
+      [
+        "Drop by after school for button making in the Teen Zone! Use old manga and comics to make a unique design or " +
+          "create your own from scratch. No registration required. See you there!",
+        "Make buttons after school in the Teen Zone. Use art from old manga and comics or create your own design from " +
+          "scratch. No registration required.",
+      ],
     ],
     blurb: [
       [
@@ -9780,6 +9837,7 @@ const EDITS = {
         "Enjoy a family-friendly evening of 9-hole Foot Golf, a fun twist on traditional golf where you kick a soccer ball toward the hole.",
         "Play a 9-hole round of FootGolf, a version of golf in which you kick a soccer ball toward the hole.",
       ],
+      ["round of Foot Golf, a version of golf", "round of FootGolf, a version of golf"],
       [
         "Your registration includes soccer ball rental, green fees, snacks, and prizes for top overall scores.",
         "Registration includes a soccer ball rental, green fees, and snacks. Prizes are awarded for the top overall scores.",
@@ -11168,6 +11226,7 @@ const EDITS = {
       ["560/Reading Room, 5th Floor, SJSU Special Collections & Archives", "SJSU Special Collections & Archives, Reading Room 560 (5th Floor)"],
     ],
     description: [
+      ["Stack Infrastructure is recruiting", "STACK Infrastructure is recruiting"],
       [
         /^(The 4th Annual SJSU Blockchain Tax Conference will take place on Friday, January 29, \d{4}) at /g,
         "$1, at ",
@@ -11358,6 +11417,7 @@ const EDITS = {
         /^Korean rock band ONEWE are returning to the United States for their (\d{4}) ONEWE World Tour 'O! NEW E!\s*volution VI' IN USA!/gi,
         "Korean rock band ONEWE returns to the United States on its $1 'O! New E!volution VI' world tour.",
       ],
+      ["'O! New E! Volution VI' world tour", "'O! New E!volution VI' world tour"],
       [
         "San Jose Open Mic: When is the Open Mic? Second Wednesday of the month with a few exceptions. Please check our website to confirm.",
         "San Jose Improv usually holds its open mic on the second Wednesday of the month. Check the venue's website to confirm the date.",
@@ -11705,6 +11765,7 @@ const EDITS = {
       ["Nvidia Auditorium", "NVIDIA Auditorium"],
     ],
     attendanceNote: [
+      ...appendedNoteEdits("Tours are first-come, first-served.", "Tours are first come, first served."),
       ["This event is free, open to everyone, and by registration only.", "This free event is open to everyone. Registration is required."],
       [
         CANTOR_HOURS,
@@ -12496,6 +12557,7 @@ const EDITS = {
         /^I ?Sing's December Concert [-–—] Night Three\.?$/gi,
         "iSing gives the third performance of its December concert.",
       ],
+      ["I Sing gives the third performance", "iSing gives the third performance"],
       [
         "Join the SCU community in partnership with Unidas Somos Mas Fuertes to celebrate the annual Posadas Celebration on Friday, December 4th from 6 PM - 9 PM at the Locatelli Center.",
         "The Santa Clara University community and Unidas Somos Mas Fuertes will celebrate the annual Posadas at the Locatelli Center on Friday, December 4, from 6 to 9 PM.",
