@@ -5,7 +5,7 @@ import { parseBooksIncEvents } from "../lib/booksinc-events.mjs";
 import { deduplicateEventSlots, deduplicateEventTitles, deduplicateEventUrls } from "../lib/event-url-dedup.mjs";
 import { capUpcomingEventSources, cleanTitle, deduplicateSameDaySports, fetchPlaywrightEvents, isEventTimeBackfillCandidate, stripRedundantVenueSuffix } from "../generate-events.mjs";
 import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFacts.mjs";
-import { resolveRetired } from "../../src/lib/south-bay/eventSlugLedger.mjs";
+import { resolveRetired, retireSlugs } from "../../src/lib/south-bay/eventSlugLedger.mjs";
 import { missingVerifiedDecemberEvents } from "../lib/verified-december-events-2026.mjs";
 
 const fixture = JSON.parse(readFileSync(new URL("../lib/fixtures/booksinc-calendar-2026-11-17.json", import.meta.url)));
@@ -293,6 +293,35 @@ test("Stanford's source cap keeps an exhibit moved to its verified reopening dat
   const entries = [...earlier, other, exhibit];
   assert.deepEqual(capUpcomingEventSources(entries, today), [...earlier, exhibit]);
   assert.deepEqual(capUpcomingEventSources(entries, "2026-11-25"), earlier);
+});
+
+test("the two Stanford library exhibits keep their old links and survive the source cap over December 12–13", () => {
+  for (const today of ["2026-12-12", "2026-12-13"]) {
+    const earlier = Array.from({ length: 30 }, (_, i) => ({
+      source: "Stanford Events", date: today, time: "2:00 PM", id: "stanford-" + i,
+    }));
+    const previous = [
+      ["Branner Library", "branner-library-book-map-exhibit-water"],
+      ["Electric Contrasts", "electric-contrasts-the-art-of-the-detail-7315"],
+    ].map(([title, slug]) => ({
+      id: slug, title, source: "Stanford Events", url: "https://events.stanford.edu/event/" + slug,
+      date: today, endDate: "2026-12-18", ongoing: true, time: null,
+    }));
+    const current = previous.map(event => applyVerifiedEventFacts(event));
+    for (const event of current) {
+      assert.equal(event.date, "2026-12-14");
+      assert.equal(event.displayDate, "Mon, Dec 14");
+      assert.deepEqual(applyVerifiedEventFacts(event), event);
+    }
+    assert.deepEqual(capUpcomingEventSources([...earlier, ...current], today), [...earlier, ...current]);
+    const ledger = retireSlugs({}, previous, current, today);
+    const { redirects, orphans } = resolveRetired(ledger, current, [], today);
+    assert.equal(orphans.length, 0);
+    assert.equal(redirects.size, 2);
+    for (const [from, to] of redirects) assert.equal(to, from.replace(today, "2026-12-14"));
+    const unrelated = current.map(e => ({ ...e, date: "2026-12-15" }));
+    assert.ok(retireSlugs({}, previous, unrelated, today).entries.every(e => !e.rolled));
+  }
 });
 
 test("duplicate ticket listings with different links count as one venue slot", () => {

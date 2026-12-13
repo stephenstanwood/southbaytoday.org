@@ -2745,7 +2745,8 @@ async function main() {
 
 export function normalizePlaywrightEvent(e) {
   const cdmExhibit = e.source === "Children's Discovery Museum" && e.ongoing;
-  if (cdmExhibit || e.source === "San Jose Museum of Art" || e.source === "Peninsula Open Space Trust") {
+  if (cdmExhibit || e.source === "San Jose Museum of Art" || e.source === "Peninsula Open Space Trust"
+      || e.source === "Linden Tree Books") {
     e = applyVerifiedEventFacts(e);
   }
   const identityDate = (cdmExhibit && e.startDate) || e.date;

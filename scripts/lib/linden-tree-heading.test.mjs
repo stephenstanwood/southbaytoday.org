@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { normalizePlaywrightEvent } from "../playwright-scrapers.mjs";
+import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFacts.mjs";
 
 import {
   parseLindenTreeHeadingLines,
@@ -7,6 +9,22 @@ import {
   lindenTreeIsTicketed,
   lindenTreeEventFacts,
 } from "./linden-tree-heading.mjs";
+
+test("Linden Tree picture-book storytimes use Family on fresh and retained calendar rows", () => {
+  const raw = {
+    source: "Linden Tree Books", title: "Storytime with Sahar Shams", category: "arts",
+    date: "2026-12-13", time: "10:30 AM", venue: "Linden Tree Books", city: "los-altos",
+    url: "https://www.lindentreebooks.com/events-calendar/",
+  };
+  for (const event of [normalizePlaywrightEvent(raw), applyVerifiedEventFacts(raw)]) {
+    assert.equal(event.category, "family");
+    assert.equal(event.kidFriendly, true);
+    assert.equal(event.time, raw.time);
+    assert.deepEqual(applyVerifiedEventFacts(event), event);
+  }
+  assert.equal(normalizePlaywrightEvent({ ...raw, title: "Author Talk" }).category, "arts");
+  assert.equal(applyVerifiedEventFacts({ ...raw, source: "Another bookstore" }).category, "arts");
+});
 
 test("Linden Tree's book-club body retains email RSVP and its advertised age without inventing free admission", () => {
   const facts = lindenTreeEventFacts("Middle Grade Book Club: The Wish Ring Cipher\nSunday, November 29 at 4pm",

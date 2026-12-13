@@ -102,6 +102,8 @@ test("library subject tags distinguish crafts, writing, support and storytime fr
     ["Crafter Dark: DIY eco friendly wrapping paper", ["Crafts, Maker, & DIY"], "community"],
     ["Christmas Button Making", ["Crafts & Hobbies", "Winter Holidays"], "community"],
     ["Coloring for Adults", ["Crafts & Hobbies"], "community"],
+    ["Teen Craft & Connect", ["Crafts & Hobbies"], "community"],
+    [" Calabazas Adult Activities: Crafts", ["Crafts & Hobbies", "Health & Wellness"], "community"],
     ["Teen Voiceover Challenge: North Pole Employee Orientation", ["Crafts & Hobbies"], "community"],
     ["Writers Helping Writers", ["Writing & Poetry"], "community"],
     ["Button Making Pop-up for Teens!", ["Arts & Crafts"], "community"],
@@ -113,6 +115,8 @@ test("library subject tags distinguish crafts, writing, support and storytime fr
   assert.equal(category("Learn English: Holiday Fun!", ["Arts & Crafts", "ESL/Learn English"], "education"), "education");
   assert.equal(category("Teen Voiceover Challenge: Coding", ["Crafts & Hobbies", "STEAM"], "education"), "education");
   assert.equal(category("Knit-Alongs", ["Crafts, Maker, & DIY"], "community"), "community");
+  assert.equal(category("Teen Craft & Connect", ["Crafts & Hobbies", "STEAM"], "education"), "education");
+  assert.equal(category("Calabazas Adult Activities: Crafts", ["Health & Wellness"], "community"), "community");
   assert.equal(category("Chess for Beginners", ["Crafts & Hobbies"], "education"), "education");
   assert.equal(category("Family Craft", ["Arts & Crafts"], "family"), "family");
   assert.equal(category("Coloring for Adults", [], "community"), "community");

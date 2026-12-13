@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-13T00:40:37.083Z",
+  "updatedAt": "2026-12-13T04:17:28.594Z",
   "retainDays": 90,
-  "count": 9043,
+  "count": 9045,
   "entries": [
     {
       "slug": "2026-09-13-a-gentleman-s-guide-to-love-and-murder",
@@ -185731,6 +185731,25 @@
       }
     },
     {
+      "slug": "2026-12-12-branner-library-book-and-map-exhibit-water-in-the-west",
+      "retiredAt": "2026-12-13T04:17:28.594Z",
+      "rolled": true,
+      "event": {
+        "id": "stanford-53993437264584",
+        "title": "Branner Library Book & Map Exhibit - Water in the West",
+        "date": "2026-12-12",
+        "venue": "Mitchell Earth Sciences",
+        "address": "397 Panama Mall, Stanford, CA 94305",
+        "city": "palo-alto",
+        "url": "https://events.stanford.edu/event/branner-library-book-map-exhibit-water",
+        "image": "https://localist-images.azureedge.net/photos/53993508503863/huge/3e08e99def3fbd1aff649846c087c260c42e9ce0.jpg",
+        "blurb": "Browse Branner Library's book and map exhibit on water history in the American West.",
+        "kidFriendly": false,
+        "category": "arts",
+        "source": "Stanford Events"
+      }
+    },
+    {
       "slug": "2026-12-12-calabazas-library-book-club",
       "retiredAt": "2026-12-11T03:22:17.558Z",
       "event": {
@@ -185900,6 +185919,26 @@
         "kidFriendly": true,
         "category": "education",
         "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-12-electric-contrasts-the-art-of-the-detail",
+      "retiredAt": "2026-12-13T04:17:28.594Z",
+      "rolled": true,
+      "event": {
+        "id": "stanford-53490384005179",
+        "title": "Electric Contrasts: The Art of the Detail",
+        "date": "2026-12-12",
+        "venue": "McMurtry Building",
+        "address": "355 Roth Way, Stanford, CA 94305",
+        "city": "palo-alto",
+        "url": "https://events.stanford.edu/event/electric-contrasts-the-art-of-the-detail-7315",
+        "image": "https://localist-images.azureedge.net/photos/54002417518144/huge/15b9d62b00409f58a84bb41ef6b783485662e077.jpg",
+        "blurb": "Browse photobooks and magazines tracing how early photography reshaped art history at the McMurtry Building.",
+        "description": "Electric Contrasts: The Art of the Detail brings together photobooks and magazines to show how the revolution of photography in the late 19th and early 20th centuries changed the history of art.",
+        "kidFriendly": false,
+        "category": "arts",
+        "source": "Stanford Events"
       }
     },
     {

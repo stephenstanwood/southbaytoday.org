@@ -419,6 +419,7 @@ test("Sunnyvale newsletter events keep verified links, addresses and access deta
     registration: "required",
   };
   const reviewedWorkshop = applyVerifiedEventFacts(workshop);
+  assert.equal(reviewedWorkshop.category, "arts");
   assert.equal(reviewedWorkshop.registration, "none");
   assert.equal(reviewedWorkshop.venue, "Sunnyvale Main Library, Program Room");
   assert.equal(reviewedWorkshop.audienceAge, "adult");
@@ -3949,6 +3950,43 @@ test("ongoing Stanford exhibits use the first verified visiting date after Thank
       assert.equal(fixed.date, other.date);
       assert.doesNotMatch(fixed.attendanceNote || "", /Visits resume/);
     }
+  }
+});
+
+test("Stanford museum exhibits respect weekly and holiday closures without moving timed tours", () => {
+  for (const [venue, slug, saturday] of [
+    ["Cantor Arts Center", "in-focus-asian-american-art-from-the-collection", "10:00 AM-5:00 PM"],
+    ["Anderson Collection", "patty-chang-surfacing", "11:00 AM-5:00 PM"],
+  ]) {
+    const event = {
+      source: "Stanford Events", url: "https://events.stanford.edu/event/" + slug,
+      date: "2026-12-12", endDate: "2027-02-08", ongoing: true, time: null, venue,
+      attendanceNote: "Check in at the desk.",
+    };
+    const published = applyVerifiedEventFacts(event);
+    assert.equal(published.date, event.date);
+    assert.match(published.attendanceNote, /^Check in at the desk\..*December 24–25 and December 31–January 1/);
+    assert.deepEqual(applyVerifiedEventFacts(published), published);
+    assert.equal(verifiedExhibitSchedule(published).hours.sat, saturday);
+    for (const [dates, next, label] of [
+      [["2026-12-15", "2026-12-16"], "2026-12-17", "Thu, Dec 17"],
+      [["2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25"], "2026-12-26", "Sat, Dec 26"],
+      [["2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01"], "2027-01-02", "Sat, Jan 2"],
+    ]) {
+      for (const date of dates) {
+        const corrected = applyVerifiedEventFacts({ ...event, date });
+        assert.equal(corrected.date, next);
+        assert.equal(corrected.displayDate, label);
+        assert.deepEqual(verifiedExhibitSchedule(corrected, date).hours, {});
+        assert.equal(verifiedExhibitSchedule(corrected, next).hours.sat, saturday);
+        assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+      }
+    }
+    for (const other of [
+      { time: "2:00 PM" }, { virtual: true }, { ongoing: false }, { source: "Another calendar" },
+      { venue: "Other gallery" }, { date: "2027-12-24" }, { startDate: "2026-12-27" },
+    ]) assert.equal(verifiedExhibitSchedule({ ...event, date: "2026-12-24", ...other }), null);
+    assert.equal(verifiedExhibitSchedule({ ...event, date: "2026-12-24", endDate: "2026-12-25" }).nextVisit, null);
   }
 });
 

@@ -27,7 +27,7 @@
 
 import { buildEventSlugs, slugifyTitle } from "./eventSlug.ts";
 import { eventPagePool, isDatedEvent } from "./eventPagePool.ts";
-import { applyVerifiedEventFacts } from "./eventSourceFacts.mjs";
+import { applyVerifiedEventFacts, isVerifiedExhibitReopening } from "./eventSourceFacts.mjs";
 import { hasUnconfirmedStartTime, hasUnconfirmedOccurrenceDate, isEventExplicitlyInactive, isEventPublishable, isNonEventOffer, nonEventOfferNotice } from "./eventOccurrence.mjs";
 import { publicEventLinks } from "./unwrapTrackerUrl.mjs";
 
@@ -119,7 +119,12 @@ export function retireSlugs(ledger, previousEvents, currentEvents, todayPt, now 
   const previousOptions = { includeUnpublishable: true };
   for (const [slug, e] of futureSlugs(previousEvents, todayPt, previousOptions)) {
     if (bySlug.has(slug)) continue;
-    bySlug.set(slug, { slug, retiredAt: now, event: snapshotEvent(e) });
+    // A closure can roll a clockless exhibit forward before its old date
+    // passes. Only follow the same run to a verified next visiting day.
+    const rolled = e.ongoing && !e.time && e.id && !current.has(slug)
+      && currentEvents?.some(next => next.id === e.id && next.url === e.url
+        && isVerifiedExhibitReopening(next, e.date));
+    bySlug.set(slug, { slug, retiredAt: now, ...(rolled ? { rolled: true } : {}), event: snapshotEvent(e) });
   }
   // A passed slug normally ages into the archive with its record. When the
   // record itself moved on to a later date, nothing archives the old night.

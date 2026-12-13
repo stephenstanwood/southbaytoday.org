@@ -479,6 +479,7 @@ const CORRECTIONS = [
     url: "https://sunnyvale.libcal.com/event/17087180",
     facts: {
       venue: "Sunnyvale Main Library, Program Room",
+      category: "arts",
       address: "665 W. Olive Ave., Sunnyvale, CA 94086",
       audienceAge: "adult",
       registration: REGISTRATION_NONE,
@@ -11944,9 +11945,52 @@ function thanksgivingExhibitClosure(event) {
   return null;
 }
 
+// Stanford's feed assigns the refresh day to ongoing exhibits, even on
+// closed days. Only advance to a confirmed visit within the same run.
+// https://museum.stanford.edu/visit
+// https://anderson.stanford.edu/visit/
+const STANFORD_MUSEUM_HOURS = new Map([
+  ["Cantor Arts Center", {
+    mon: "11:00 AM-6:00 PM", thu: "11:00 AM-8:00 PM", fri: "11:00 AM-6:00 PM",
+    sat: "10:00 AM-5:00 PM", sun: "10:00 AM-5:00 PM",
+  }],
+  ["Anderson Collection", Object.fromEntries(["mon", "thu", "fri", "sat", "sun"].map(day => [day, "11:00 AM-5:00 PM"]))],
+]);
+
+// Both museums normally close Tuesdays and Wednesdays. The holiday closures
+// extend the last two breaks through Friday.
+const STANFORD_MUSEUM_BREAKS = [
+  { from: "2026-12-15", date: "2026-12-17", displayDate: "Thu, Dec 17" },
+  { from: "2026-12-22", date: "2026-12-26", displayDate: "Sat, Dec 26" },
+  { from: "2026-12-29", date: "2027-01-02", displayDate: "Sat, Jan 2" },
+];
+
+function stanfordWinterSchedule(event, date) {
+  if (event.source !== "Stanford Events" || !event.url?.startsWith("https://events.stanford.edu/event/")
+      || date < "2026-12-12" || date > "2027-01-02" || !event.endDate
+      || date < event.startDate || date > event.endDate) return null;
+
+  // Both event pages list December 14 as the next visit in their final week.
+  // Keep the libraries' own visitor instructions and do not invent a clock.
+  if (date < "2026-12-14" && event.endDate === "2026-12-18" && (
+    event.url === "https://events.stanford.edu/event/branner-library-book-map-exhibit-water"
+    || event.url === "https://events.stanford.edu/event/electric-contrasts-the-art-of-the-detail-7315"
+  )) return { hours: {}, nextVisit: { date: "2026-12-14", displayDate: "Mon, Dec 14" } };
+
+  const hours = STANFORD_MUSEUM_HOURS.get(event.venue);
+  if (!hours) return null;
+  const next = STANFORD_MUSEUM_BREAKS.find(b => date >= b.from && date < b.date);
+  return {
+    hours: next ? {} : hours,
+    nextVisit: next && next.date <= event.endDate ? { date: next.date, displayDate: next.displayDate } : null,
+    note: date < "2027-01-02" ? "The museum is closed December 24–25 and December 31–January 1." : null,
+  };
+}
+
 export function isVerifiedExhibitReopening(event, today) {
   if (!event?.ongoing || !event.date || event.date <= today) return false;
-  return thanksgivingExhibitClosure({ ...event, date: today })?.nextVisit?.date === event.date;
+  return thanksgivingExhibitClosure({ ...event, date: today })?.nextVisit?.date === event.date
+    || verifiedExhibitSchedule(event, today)?.nextVisit?.date === event.date;
 }
 
 const STANFORD_ART_GALLERY_HOURS = "1:00 PM-5:00 PM";
@@ -11993,12 +12037,21 @@ const VERIFIED_EXHIBIT_SCHEDULES = new Map([
 
 export function verifiedExhibitSchedule(event, date = event?.date) {
   if (!event?.ongoing || event.time || event.virtual || !date) return null;
+  const winter = stanfordWinterSchedule(event, date);
+  if (winter) return winter;
   const url = event.url?.replace("sjpl.bibliocommons.com/v2/events/", "sjpl.bibliocommons.com/events/");
   const schedule = VERIFIED_EXHIBIT_SCHEDULES.get(url);
   return schedule && date >= schedule.from && date <= schedule.through ? schedule : null;
 }
 
 export function applyVerifiedEventFacts(event, { preserveTicketSlotTime = false, forDayPlan = false } = {}) {
+  // The bookstore scraper defaults every author appearance to Arts, including
+  // children's picture-book storytimes. Also handle saved browser listings.
+  // https://www.lindentreebooks.com/events-calendar/
+  if (event?.source === "Linden Tree Books" && event.category === "arts"
+      && /^Story\s?time with\b/i.test(event.title || "")) {
+    event = { ...event, category: "family", kidFriendly: true };
+  }
   // Match a retained warning before the dated corrections check whether to append it.
   if (event?.source === "Palo Alto City Library" && event.attendanceNote?.includes(PREVIOUS_PALO_ALTO_REMINDER_COPY)) {
     event = { ...event, attendanceNote: event.attendanceNote.replace(PREVIOUS_PALO_ALTO_REMINDER_COPY, PALO_ALTO_REMINDER_COPY) };
@@ -12390,7 +12443,8 @@ export function applyVerifiedEventFacts(event, { preserveTicketSlotTime = false,
       || (facts?.registration === REGISTRATION_FULL && event.registration === REGISTRATION_CLOSED)) {
     corrected.registration = event.registration;
   }
-  if (closure?.nextVisit) Object.assign(corrected, closure.nextVisit);
+  const nextVisit = closure?.nextVisit ?? exhibitSchedule?.nextVisit;
+  if (nextVisit) Object.assign(corrected, nextVisit);
   if (closure?.previousNote && corrected.attendanceNote) {
     corrected.attendanceNote = corrected.attendanceNote.replace(closure.previousNote, () => closure.note);
   }

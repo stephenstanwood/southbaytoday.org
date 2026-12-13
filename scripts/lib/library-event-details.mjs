@@ -101,6 +101,8 @@ export function libraryEventCategory(event, entities, inferred) {
   if (types.includes("Crafts, Maker, & DIY") && types.every(t => t === "Crafts, Maker, & DIY" || t === "Arts & Culture")
       && /^(?:Crafter Dark:|Watercolor Workshop\b)/i.test(title)) return "arts";
   // SJPL also uses Crafts & Hobbies for chess, bingo and social clubs.
+  if (types.includes("Crafts & Hobbies") && types.every(t => t === "Crafts & Hobbies" || t === "Health & Wellness")
+      && /^(?:Teen Craft & Connect|Calabazas Adult Activities: Crafts)$/i.test(title)) return "arts";
   if (types.includes("Crafts & Hobbies") && types.every(t => t === "Crafts & Hobbies" || t === "Winter Holidays")
       && /^(?:Christmas Button Making|Coloring for Adults|Teen Voiceover Challenge:)/i.test(title)) return "arts";
   return inferred;
