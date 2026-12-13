@@ -1,0 +1,451 @@
+{
+  "baseRevision": "f19f1d48e9e38d5c8b3ecfb9bb23169ac66785eb",
+  "priorPhraseEdits": [
+    {
+      "source": "San Jose Public Library",
+      "field": "attendanceNote",
+      "before": "Free, with limited capacity.",
+      "after": "Admission is free, but space is limited."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Do you have questions about Medicare or Medi-Cal? Sourcewise's HICAP counselors offer one-on-one counseling for those looking to make an informed decision about their Medicare and Medi-Cal options. HICAP counselors answer questions about",
+      "after": "Sourcewise's HICAP counselors explain your Medicare and Medi-Cal options in a one-on-one session. They answer questions about"
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "prescription drug coverage (Part D), supplemental insurance (Medigap), Medicare programs for people with limited incomes, Medicare and Medi-Cal options, and how to avoid Medicare fraud.",
+      "after": "prescription drug coverage (Part D), and supplemental insurance (Medigap). They can also discuss Medicare programs for people with limited incomes, Medicare and Medi-Cal options, and how to avoid Medicare fraud."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "before": "Come share poetry. Come hear poetry. You do not have to be a poet to attend! Presented by Poetry Los Altos.",
+      "after": "Share a poem or listen to others read at this open mic presented by Poetry Los Altos. You don't have to be a poet to attend."
+    }
+  ],
+  "cases": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "The worlds of science and art collide at STEAM Sundays. We'll provide the supplies; you bring your curious and creative energy! For December, we'll be celebrating the winter holiday season as we construct models that have been 3D printed. We'll learn a bit about how 3D printers work and chat about engineering before participants decorate and assemble a preprinted model. Participants will leave with a customized winter-themed model. At STEAM Sundays, participants learn about science, technology, engineering, and math through a brief talk, hands-on experiments, and an art project. After learning about a topic, participants will experiment and take notes during a craft project. Everyone will go home with a finished project and a better understanding of each chosen topic. The program is best suited to children ages 5–12. Supplies are limited. Registration is required. The demonstration will be in English. The presenters won't print personal files or teach you how to create files. STEAM Sunday: Construcción de modelos impresos en 3D. ¡Los mundos de la ciencia y el arte se juntan los domingos STEAM! Nosotros traemos los materiales; ¡tú solo ven con muchas ganas de explorar y crear! Este diciembre, celebraremos la temporada de fiestas de invierno construyendo modelos impresos en 3D. Aprenderemos un poco sobre cómo funcionan las impresoras 3D y conversaremos sobre ingeniería antes de que los participantes decoren y armen un modelo previamente impreso. Al finalizar, cada participante podrá llevarse a casa un modelo personalizado con temática invernal. A través de una breve lección, experimentos y creaciones prácticas, los domingos STEAM permiten a los participantes aprender sobre ciencia, tecnología, ingeniería y matemáticas mientras trabajan en un proyecto de arte. Después de aprender sobre un tema, los participantes harán experimentos y tomarán notas mientras trabajan en una manualidad. Todos irán a casa con un proyecto terminado y con un mejor entendimiento de cada tema elegido. Para niños y niñas de 5 a 12 años. Los materiales son limitados. Se requiere inscripción previa. Por favor, ten en cuenta que este programa es una demostración exploratoria. No imprimiremos archivos personales ni enseñaremos a crear archivos.",
+      "reviewed": "The worlds of science and art collide at STEAM Sundays. We'll provide the supplies; you bring your curious and creative energy! This December, we'll build 3D-printed models to celebrate the winter holidays. We'll learn how 3D printers work and talk about engineering before decorating and assembling our models. Participants will leave with a customized winter-themed model. At STEAM Sundays, participants learn about science, technology, engineering, and math through a brief talk, hands-on experiments, and an art project. After learning about a topic, participants will experiment and take notes during a craft project. Everyone will go home with a finished project and a better understanding of each chosen topic. The program is best suited to children ages 5–12. Supplies are limited. Registration is required. The demonstration will be in English. The presenters won't print personal files or teach you how to create files. STEAM Sunday: Construcción de modelos impresos en 3D. ¡Los mundos de la ciencia y el arte se juntan los domingos STEAM! Nosotros traemos los materiales; ¡tú solo ven con muchas ganas de explorar y crear! Este diciembre, celebraremos la temporada de fiestas de invierno construyendo modelos impresos en 3D. Aprenderemos un poco sobre cómo funcionan las impresoras 3D y conversaremos sobre ingeniería antes de que los participantes decoren y armen un modelo previamente impreso. Al finalizar, cada participante podrá llevarse a casa un modelo personalizado con temática invernal. A través de una breve lección, experimentos y creaciones prácticas, los domingos STEAM permiten a los participantes aprender sobre ciencia, tecnología, ingeniería y matemáticas mientras trabajan en un proyecto de arte. Después de aprender sobre un tema, los participantes harán experimentos y tomarán notas mientras trabajan en una manualidad. Todos irán a casa con un proyecto terminado y con un mejor entendimiento de cada tema elegido. Para niños y niñas de 5 a 12 años. Los materiales son limitados. Se requiere inscripción previa. Por favor, ten en cuenta que este programa es una demostración exploratoria. No imprimiremos archivos personales ni enseñaremos a crear archivos.",
+      "events": [
+        {
+          "id": "sjpl-6aff99220f200f185985f96a",
+          "title": "STEAM Sunday: 3D-Printed Model Building",
+          "venue": "Biblioteca Latinoamericana Branch Library",
+          "url": "https://sjpl.bibliocommons.com/events/6aff99220f200f185985f96a",
+          "date": "2026-12-13",
+          "time": "2:00 PM",
+          "endTime": "3:30 PM",
+          "registration": "full"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Build holiday-season models from 3D-printed pieces at a hands-on session blending science and art.",
+      "reviewed": "Explore science and art as you decorate and assemble a 3D-printed model for the holidays.",
+      "events": [
+        {
+          "id": "sjpl-6aff99220f200f185985f96a",
+          "title": "STEAM Sunday: 3D-Printed Model Building",
+          "venue": "Biblioteca Latinoamericana Branch Library",
+          "url": "https://sjpl.bibliocommons.com/events/6aff99220f200f185985f96a",
+          "date": "2026-12-13",
+          "time": "2:00 PM",
+          "endTime": "3:30 PM",
+          "registration": "full"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "attendanceNote",
+      "refreshed": "Please note that this will be an indoor program. Seating is first come, first served. The library hands out a limited number of tickets at the information desk 30 minutes before storytime.",
+      "reviewed": "The program takes place indoors. Seating is first come, first served. The library hands out a limited number of tickets at the information desk 30 minutes before storytime.",
+      "events": [
+        {
+          "id": "sjpl-67ae6d3ab77ff728002c069f",
+          "title": "Baby Lapsit Storytime",
+          "venue": "Rose Garden Library",
+          "url": "https://sjpl.bibliocommons.com/events/67ae6d3ab77ff728002c069f",
+          "date": "2026-12-15",
+          "time": "11:00 AM",
+          "endTime": "12:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "attendanceNote",
+      "refreshed": "Seating for Storytime is available on a first-come, first-served basis.",
+      "reviewed": "Seating is first come, first served.",
+      "events": [
+        {
+          "id": "sjpl-691cdde30176055300007a4b",
+          "title": "Family Storytime + Stay & Play",
+          "venue": "Alviso Library",
+          "url": "https://sjpl.bibliocommons.com/events/691cdde30176055300007a4b",
+          "date": "2026-12-15",
+          "time": "11:00 AM",
+          "endTime": "12:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "attendanceNote",
+      "refreshed": "Seating for Storytime is available on a first-come, first-served basis. The library's description says ticket pickup starts 60 minutes before storytime. Its signup instructions say 30 minutes. Confirm pickup timing with Willow Glen Library.",
+      "reviewed": "Seating is first come, first served. The library's description says ticket pickup starts 60 minutes before storytime. Its signup instructions say 30 minutes. Confirm pickup timing with Willow Glen Library.",
+      "events": [
+        {
+          "id": "sjpl-691fb8c1dff9d93e00d10dcb",
+          "title": "Family Storytime",
+          "venue": "Willow Glen Library",
+          "url": "https://sjpl.bibliocommons.com/events/691fb8c1dff9d93e00d10dcb",
+          "date": "2026-12-15",
+          "time": "11:00 AM",
+          "endTime": "11:30 AM",
+          "attendanceStatus": "needs-confirmation"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Appointment required. Please call (408) 350-3288 Monday through Friday between 8:00 AM and 5:00 PM to set up a free one-on-one counseling appointment. Appointments are available. HICAP (Health Insurance Counseling and Advocacy Program) provides free, unbiased, and confidential counseling to help you understand your Medicare and Medi-Cal options. Our counselors do not sell insurance or recommend plans—we're here to help you make informed decisions. HICAP offers free one-on-one appointments at Evergreen Branch Library. Counselors can explain Medicare enrollment, Original Medicare (Parts A and B), Medicare Advantage plans (Part C), prescription drug coverage (Part D), and supplemental insurance (Medigap). They can also discuss Medicare programs for people with limited incomes, Medicare and Medi-Cal options, and how to avoid Medicare fraud. Call (408) 350-3288 to schedule an appointment.",
+      "reviewed": "Appointment required. Please call (408) 350-3288 Monday through Friday between 8:00 AM and 5:00 PM to book a time. Free one-on-one appointments are available at Evergreen Branch Library. HICAP (Health Insurance Counseling and Advocacy Program) offers unbiased, confidential help with Medicare and Medi-Cal decisions. Its counselors do not sell insurance or recommend plans. Counselors can explain Medicare enrollment, Original Medicare (Parts A and B), Medicare Advantage plans (Part C), prescription drug coverage (Part D), and supplemental insurance (Medigap). They can also discuss Medicare programs for people with limited incomes, Medicare and Medi-Cal options, and how to avoid Medicare fraud. Call (408) 350-3288 to schedule an appointment.",
+      "events": [
+        {
+          "id": "sjpl-6a6d2d5688e9bf280034b7a4",
+          "title": "Health Insurance Counseling & Advocacy Program (HICAP)",
+          "venue": "Evergreen Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a6d2d5688e9bf280034b7a4",
+          "date": "2026-12-16",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM",
+          "registration": "appointment-only"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "attendanceNote",
+      "refreshed": "Free, with limited capacity. Seating is first come, first served. The library hands out a limited number of tickets at the information desk 30 minutes before storytime. Each child must be present to receive a ticket.",
+      "reviewed": "Admission is free, but space is limited. Seating is first come, first served. The library hands out a limited number of tickets at the information desk 30 minutes before storytime. Each child must be present to receive a ticket.",
+      "events": [
+        {
+          "id": "sjpl-69261158d923da4200b24883",
+          "title": "Infant & Toddler Storytime",
+          "venue": "Vineland Library",
+          "url": "https://sjpl.bibliocommons.com/events/69261158d923da4200b24883",
+          "date": "2026-12-16",
+          "time": "10:30 AM",
+          "endTime": "11:00 AM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "attendanceNote",
+      "refreshed": "Free, with limited capacity. Seating is first come, first served. The library hands out a limited number of tickets at the information desk 30 minutes before storytime.",
+      "reviewed": "Admission is free, but space is limited. Seating is first come, first served. The library hands out a limited number of tickets at the information desk 30 minutes before storytime.",
+      "events": [
+        {
+          "id": "sjpl-692737d0d923da4200b26d69",
+          "title": "Family Storytime",
+          "venue": "West Valley Library",
+          "url": "https://sjpl.bibliocommons.com/events/692737d0d923da4200b26d69",
+          "date": "2026-12-16",
+          "time": "11:00 AM",
+          "endTime": "11:30 AM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "attendanceNote",
+      "refreshed": "Free, with limited capacity of 50 participants. Tickets are required to enter. Seating for Storytime is available on a first-come, first-served basis. Try to arrive early to get your tickets. The description says ticket pickup starts when the library opens. The signup instructions say 30 minutes before storytime. Confirm the pickup time with Pearl Avenue Library.",
+      "reviewed": "Admission is free, but tickets are required. Space is limited to 50 participants. Seating is first come, first served. Try to arrive early to get your tickets. The description says ticket pickup starts when the library opens. The signup instructions say 30 minutes before storytime. Confirm the pickup time with Pearl Avenue Library.",
+      "events": [
+        {
+          "id": "sjpl-695477f8cba30d92b60b3b81",
+          "title": "Indoor Family Storytime",
+          "venue": "Pearl Avenue Library",
+          "url": "https://sjpl.bibliocommons.com/events/695477f8cba30d92b60b3b81",
+          "date": "2026-12-16",
+          "time": "11:00 AM",
+          "endTime": "11:30 AM",
+          "attendanceStatus": "needs-confirmation"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "attendanceNote",
+      "refreshed": "Free, with limited capacity. Seating is first come, first served. The library hands out a limited number of tickets at the information desk 30 minutes before storytime. Everyone needs a ticket and must be present to get one.",
+      "reviewed": "Admission is free, but space is limited. Seating is first come, first served. The library hands out a limited number of tickets at the information desk 30 minutes before storytime. Everyone needs a ticket and must be present to get one.",
+      "events": [
+        {
+          "id": "sjpl-6a945bedbe148200298b2d81",
+          "title": "Family Storytime",
+          "venue": "Calabazas Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a945bedbe148200298b2d81",
+          "date": "2026-12-16",
+          "time": "10:30 AM",
+          "endTime": "11:00 AM"
+        },
+        {
+          "id": "sjpl-6a945bedbe148200298b2d82",
+          "title": "Family Storytime",
+          "venue": "Calabazas Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a945bedbe148200298b2d82",
+          "date": "2026-12-16",
+          "time": "11:15 AM",
+          "endTime": "11:45 AM"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "attendanceNote",
+      "refreshed": "No registration required. Space is limited. First-come, first-served.",
+      "reviewed": "No registration is required. Space is limited, with spots available on a first-come, first-served basis.",
+      "events": [
+        {
+          "id": "sccl-6a55401ddee4ff5300c938aa",
+          "title": "LEGO Club",
+          "venue": "Saratoga Library",
+          "url": "https://sccl.bibliocommons.com/events/6a55401ddee4ff5300c938aa",
+          "date": "2026-12-16",
+          "time": "4:00 PM",
+          "endTime": "5:00 PM"
+        },
+        {
+          "id": "sccl-6aebb7a6fb96d55bb888d365",
+          "title": "LEGO Club",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/events/6aebb7a6fb96d55bb888d365",
+          "date": "2026-12-17",
+          "time": "4:00 PM",
+          "endTime": "5:30 PM"
+        },
+        {
+          "id": "sccl-6aebb7a6fb96d55bb888d366",
+          "title": "LEGO Club",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/events/6aebb7a6fb96d55bb888d366",
+          "date": "2027-01-07",
+          "time": "4:00 PM",
+          "endTime": "5:30 PM"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "attendanceNote",
+      "refreshed": "Come play chess and make new friends in a fun and relaxed environment! This program is for children in grades K-8. Registration is not required, but space is limited.",
+      "reviewed": "Come play chess and make new friends in a fun and relaxed environment! This program is for children in grades K–8. Registration is not required, but space is limited.",
+      "events": [
+        {
+          "id": "sccl-69fa6349caf93436005a035e",
+          "title": "Milpitas Children's Chess Club",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/69fa6349caf93436005a035e",
+          "date": "2026-12-16",
+          "time": "6:30 PM",
+          "endTime": "7:30 PM"
+        },
+        {
+          "id": "sccl-69fa6349caf93436005a035f",
+          "title": "Milpitas Children's Chess Club",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/69fa6349caf93436005a035f",
+          "date": "2026-12-23",
+          "time": "6:30 PM",
+          "endTime": "7:30 PM"
+        },
+        {
+          "id": "sccl-69fa6349caf93436005a0360",
+          "title": "Milpitas Children's Chess Club",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/69fa6349caf93436005a0360",
+          "date": "2026-12-30",
+          "time": "6:30 PM",
+          "endTime": "7:30 PM"
+        },
+        {
+          "id": "sccl-6b05d5396d2424003a01ce6d",
+          "title": "Milpitas Children's Chess Club",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/6b05d5396d2424003a01ce6d",
+          "date": "2027-01-06",
+          "time": "6:30 PM",
+          "endTime": "7:30 PM"
+        },
+        {
+          "id": "sccl-6b05d5396d2424003a01ce6e",
+          "title": "Milpitas Children's Chess Club",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/6b05d5396d2424003a01ce6e",
+          "date": "2027-01-13",
+          "time": "6:30 PM",
+          "endTime": "7:30 PM"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "attendanceNote",
+      "refreshed": "Join us for Sign and Sing for Babies in our first-floor program room! This program is for infants and prewalking babies ages 0–12 months only. Adult caregivers will learn basic American Sign Language signs to communicate with their babies. Space is limited. Please arrive on time. Doors will close at capacity.",
+      "reviewed": "Join us for Sign and Sing for Babies in our first-floor program room! This program is for infants and prewalking babies ages 0–12 months only. Adult caregivers will learn basic signs in American Sign Language to communicate with their babies. Space is limited. Please arrive on time. Doors will close at capacity.",
+      "events": [
+        {
+          "id": "sccl-6a862ab593b500003ff6292a",
+          "title": "Baby Sign and Sing",
+          "venue": "Cupertino Library",
+          "url": "https://sccl.bibliocommons.com/events/6a862ab593b500003ff6292a",
+          "date": "2026-12-16",
+          "time": "11:00 AM",
+          "endTime": "11:30 AM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Counseling is free, and registration is required. To schedule a one-on-one appointment, call (408) 350-3288 Monday through Friday between 8 AM and 5 PM. Do you have questions about Medicare or Medi-Cal? Sourcewise's HICAP counselors offer one-on-one counseling for those looking to make an informed decision about their Medicare and Medi-Cal options. HICAP counselors answer questions about Original Medicare (Parts A and B), Medicare Advantage plans (Part C), prescription drug coverage (Part D), supplemental insurance (Medigap), Medicare programs for people with limited incomes, Medicare and Medi-Cal options, and how to avoid Medicare fraud. Appointments are available in other languages upon request. HICAP counselors do not sell insurance, endorse insurance companies, or have ties to insurers. HICAP's goal is to inform and educate the community so that individuals can make an informed decision about their healthcare options.",
+      "reviewed": "Counseling is free, and registration is required. To schedule a one-on-one appointment, call (408) 350-3288 Monday through Friday between 8 AM and 5 PM. Sourcewise's HICAP counselors explain your Medicare and Medi-Cal options in a one-on-one session. They answer questions about Original Medicare (Parts A and B), Medicare Advantage plans (Part C), prescription drug coverage (Part D), and supplemental insurance (Medigap). They can also discuss Medicare programs for people with limited incomes, Medicare and Medi-Cal options, and how to avoid Medicare fraud. Appointments are available in other languages upon request. HICAP counselors do not sell insurance, endorse insurance companies, or have ties to insurers. HICAP's goal is to inform and educate the community so that individuals can make an informed decision about their healthcare options.",
+      "events": [
+        {
+          "id": "sjpl-6aecc7aff4d1423e2ce5c79a",
+          "title": "Health Insurance Counseling & Advocacy Program (HICAP)",
+          "venue": "Bascom Library",
+          "url": "https://sjpl.bibliocommons.com/events/6aecc7aff4d1423e2ce5c79a",
+          "date": "2026-12-17",
+          "time": "1:00 PM",
+          "endTime": "4:00 PM",
+          "registration": "appointment-only"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "refreshed": "Get into the holiday spirit and create a one-of-a-kind gift bag at Cupertino Library! Teens ages 12–18 can use markers and stencils to decorate a book or gift bag with their own designs. Whether you're making a personalized bag for a holiday gift or designing something special for yourself, this hands-on program is a fun way to express your creativity and celebrate the season. All supplies will be provided while they last. Admission is first come, first served. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "Get into the holiday spirit and create a one-of-a-kind gift bag at Cupertino Library! Teens ages 12–18 can use markers and stencils to decorate a book bag or gift bag with their own designs. Whether you're making a personalized bag for a holiday gift or designing something special for yourself, this hands-on program is a fun way to express your creativity and celebrate the season. All supplies will be provided while they last. Admission is first come, first served. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "events": [
+        {
+          "id": "sccl-6afe024704009d0033897865",
+          "title": "Teen Holiday Tote Bag Decorating",
+          "venue": "Cupertino Library",
+          "url": "https://sccl.bibliocommons.com/events/6afe024704009d0033897865",
+          "date": "2026-12-19",
+          "time": "3:00 PM",
+          "endTime": "5:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "attendanceNote",
+      "refreshed": "First-come, first-served, one item at a time. This is a popular program; please be prepared to wait, as some repairs can take time.",
+      "reviewed": "Volunteers handle one item at a time on a first-come, first-served basis. Some repairs take time, so be prepared to wait.",
+      "events": [
+        {
+          "id": "sccl-6b134c5b14ad16002cb88ff2",
+          "title": "Repair Cafe",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/6b134c5b14ad16002cb88ff2",
+          "date": "2027-01-16",
+          "time": "11:00 AM",
+          "endTime": "3:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "attendanceNote",
+      "refreshed": "Use of machines will be on a first-come, first-served basis due to limited supply.",
+      "reviewed": "A limited number of machines are available on a first-come, first-served basis.",
+      "events": [
+        {
+          "id": "paloalto-6acefb46a85a2c00337f6201",
+          "title": "Open Sewing Studio",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6acefb46a85a2c00337f6201",
+          "date": "2027-01-16",
+          "time": "3:30 PM",
+          "endTime": "5:00 PM"
+        },
+        {
+          "id": "paloalto-6acefd9aa85a2c00337f62a0",
+          "title": "Open Sewing Studio",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6acefd9aa85a2c00337f62a0",
+          "date": "2027-03-20",
+          "time": "3:30 PM",
+          "endTime": "5:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Help Santa's elves silence jingle bells in a hands-on STEM challenge using a fillable clear ornament and a single bell.",
+      "reviewed": "In this STEM challenge, help Santa's elves test which materials muffle a jingle bell inside a clear, fillable ornament.",
+      "events": [
+        {
+          "id": "sjpl-6aff9a480ad4ed003a0479fb",
+          "title": "STEM Wednesdays: Mission Jingle Bells",
+          "venue": "Bascom Library",
+          "url": "https://sjpl.bibliocommons.com/events/6aff9a480ad4ed003a0479fb",
+          "date": "2026-12-16",
+          "time": "4:00 PM",
+          "endTime": "5:00 PM",
+          "registration": "required"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "refreshed": "Come share poetry. Come hear poetry. You do not have to be a poet to attend! Presented by Poetry Los Altos.",
+      "reviewed": "Share a poem or listen to others read at this open mic presented by Poetry Los Altos. You don't have to be a poet to attend.",
+      "events": [
+        {
+          "id": "sccl-693068e2293fe2540028e203",
+          "title": "Poetry Open Mic",
+          "venue": "Los Altos Library",
+          "url": "https://sccl.bibliocommons.com/events/693068e2293fe2540028e203",
+          "date": "2027-01-04",
+          "time": "7:00 PM",
+          "endTime": "8:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "attendanceNote",
+      "refreshed": "Please email jessica.chung@sjlibrary.org to receive the Zoom invite. Registration is accepted on an ongoing basis as Zoom limits allow.",
+      "reviewed": "Email jessica.chung@sjlibrary.org for a Zoom invitation. Registration stays open as long as space is available on Zoom.",
+      "events": [
+        {
+          "id": "sjpl-6a50273c0d65ac36003ea7a3",
+          "title": "Math Olympiad Club",
+          "venue": "Online",
+          "url": "https://sjpl.bibliocommons.com/events/6a50273c0d65ac36003ea7a3",
+          "date": "2026-12-16",
+          "time": "4:30 PM",
+          "endTime": "5:30 PM",
+          "registration": "required"
+        }
+      ]
+    }
+  ]
+}

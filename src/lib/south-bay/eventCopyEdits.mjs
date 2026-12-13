@@ -5,6 +5,7 @@
 // raw capitalization and cache hits cannot undo an approved grammar repair.
 const SCCLD_READERS_ADVISORY_EDIT = [/\breader's advisory aids\b/gi, "readers' advisory tools"];
 
+const SCCLD_BABY_SIGN_LANGUAGE_EDIT = ["learn basic American Sign Language signs to communicate", "learn basic signs in American Sign Language to communicate"];
 const SCCLD_BABY_SIGN_AGE_EDIT = [
   /This program is for infants and prewalking babies only, ages (\d+)[-–](\d+) months\./g,
   "This program is for infants and prewalking babies ages $1–$2 months only.",
@@ -84,6 +85,21 @@ const SJPL_FRONT_DESK_TICKET_EDIT = [
   "Space is limited to $1 participants. Tickets are available at the front desk starting $2 before the event begins.",
 ];
 
+const SJPL_CAPACITY_COUNT_EDIT = [/\bFree, with limited capacity of (\d+) participants\./g, "Free. Capacity is limited to $1 participants."];
+const SJPL_STORYTIME_ADMISSION_EDITS = [
+  ["Please note that this will be an indoor program.", "The program takes place indoors."],
+  [
+    /Free\. Capacity is limited to (\d+) participants\. Tickets are required to enter\./g,
+    "Admission is free, but tickets are required. Space is limited to $1 participants.",
+  ],
+  // Run after the longer ticket and room instructions that include these phrases.
+  LIBRARY_CAPACITY_EDIT,
+  ["Seating for Storytime is available on a first-come, first-served basis.", "Seating is first come, first served."],
+  [
+    /Seating( in the \d+(?:st|nd|rd|th)-floor Community Room)? is first-come, first-served\./g,
+    "Seating$1 is first come, first served.",
+  ],
+];
 const SJPL_STORYTIME_TICKET_COPY = "Seating is first come, first served. The library hands out a limited number of tickets at the information desk 30 minutes before storytime.";
 const SJPL_STORYTIME_TICKET_EDITS = [
   // The signup panel can repeat the description. Keep both if the pickup times differ.
@@ -234,6 +250,10 @@ const SCCLD_LIMITED_SPACE_EDIT = [
 const SCCLD_RAILWAY_YOGA_BLURB =
   "Kids ages $1–$2 can stretch, breathe, and move in a yoga session inspired by the Railway Rollick Play Space. Registration is online.";
 
+const SCCLD_DROP_IN_SPACE_EDIT = [
+  "No registration required. Space is limited. First-come, first-served.",
+  "No registration is required. Space is limited, with spots available on a first-come, first-served basis.",
+];
 const SCCLD_NO_REGISTRATION_SPACE_EDITS = [
   [
     "No registration required, space available on a first-come, first-served basis.",
@@ -253,6 +273,10 @@ const SCCLD_WEEKLY_SIGNUP_EDIT = [
 const SCCLD_TECH_HELP_EDIT = [
   "We can help you with one-on-one instruction. Please be aware that space and time are limited, and help is given on a first-come, first-served basis.",
   "We offer one-on-one help on a first-come, first-served basis. Space and time are limited.",
+];
+const SCCLD_REPAIR_ORDER_EDIT = [
+  "First-come, first-served, one item at a time. This is a popular program; please be prepared to wait, as some repairs can take time.",
+  "Volunteers handle one item at a time on a first-come, first-served basis. Some repairs take time, so be prepared to wait.",
 ];
 const SCCLD_WORKSHOP_EDITS = [
   // Prose normalization can also rehyphenate previously reviewed sentences.
@@ -313,6 +337,7 @@ const COME_FROM_AWAY_NAME_EDIT = [/\bCome from Away\b/g, "Come From Away"];
 const MUSICOMEDY_DESCRIPTION = "South Bay Musical Theatre presents a concert of comic songs at $1 " +
   "The show's creator and director, Brad Handshy, also created the company's \"Broadway By The Decade\" series.";
 
+const PALO_ALTO_MACHINE_AVAILABILITY = "Use of machines will be on a first-come, first-served basis due to limited supply.";
 const PALO_ALTO_DROP_IN_TECH_PREP_EDITS = [
   [
     "Help is given on a first-come, first-served basis. Please bring any devices you use, make sure they are charged, and have your necessary passwords. We look forward to helping you.",
@@ -591,6 +616,12 @@ const EDITS = {
       SJPL_STORYTIME_SECOND_SESSION_EDIT,
       SJPL_STORYTIME_OVERFLOW_EDIT,
       SJPL_STORYTIME_OVERFLOW_SEATING_EDIT,
+      SJPL_CAPACITY_COUNT_EDIT,
+      ...SJPL_STORYTIME_ADMISSION_EDITS,
+      [
+        /Please email (\S+@\S+) to receive the Zoom invite\. Registration is accepted on an ongoing basis as Zoom limits allow\./g,
+        "Email $1 for a Zoom invitation. Registration stays open as long as space is available on Zoom.",
+      ],
       SJPL_COLLEGE_CAPACITY_EDIT,
       [
         /^· All participants will need a storytime ticket\. Tickets are limited and available at the Information Desk (\d+) minutes before the program\./g,
@@ -3384,7 +3415,7 @@ const EDITS = {
         /Please note our equipment can only accommodate (\d+) players at a time\./g,
         "The equipment can accommodate up to $1 players at a time.",
       ],
-      [/\bFree, with limited capacity of (\d+) participants\./g, "Free. Capacity is limited to $1 participants."],
+      SJPL_CAPACITY_COUNT_EDIT,
       [
         "connect and find/lend support to other parents in the Rose Garden and Downtown San Jose area.",
         "connect with other parents in the Rose Garden and Downtown San Jose area and support one another.",
@@ -4195,6 +4226,12 @@ const EDITS = {
         "$1Después de aprender sobre un tema, los participantes harán experimentos y tomarán notas mientras trabajan en una manualidad.",
       ],
       [
+        "For December, we'll be celebrating the winter holiday season as we construct models that have been 3D printed. " +
+          "We'll learn a bit about how 3D printers work and chat about engineering before participants decorate and assemble a preprinted model.",
+        "This December, we'll build 3D-printed models to celebrate the winter holidays. " +
+          "We'll learn how 3D printers work and talk about engineering before decorating and assembling our models.",
+      ],
+      [
         "Calabazas Branch Library will be open for extra hours for high school students Only (valid school ID required!) " +
         "We'll have: Snacks; Therapy Dogs; Good vibes.",
         "Calabazas Branch Library will stay open longer for high school students only. A valid school ID is required. " +
@@ -4631,6 +4668,26 @@ const EDITS = {
         "Appointments are available.",
       ],
       [
+        "to set up a free one-on-one counseling appointment. Appointments are available. " +
+          "HICAP (Health Insurance Counseling and Advocacy Program) provides free, unbiased, and " +
+          "confidential counseling to help you understand your Medicare and Medi-Cal options. Our counselors do not sell " +
+          "insurance or recommend plans—we're here to help you make informed decisions. HICAP offers free one-on-one appointments at Evergreen Branch Library.",
+        "to book a time. Free one-on-one appointments are available at Evergreen Branch Library. " +
+          "HICAP (Health Insurance Counseling and Advocacy Program) offers unbiased, confidential help with Medicare " +
+          "and Medi-Cal decisions. Its counselors do not sell insurance or recommend plans.",
+      ],
+      [
+        "Do you have questions about Medicare or Medi-Cal? Sourcewise's HICAP counselors offer one-on-one counseling for " +
+          "those looking to make an informed decision about their Medicare and Medi-Cal options. HICAP counselors answer questions about",
+        "Sourcewise's HICAP counselors explain your Medicare and Medi-Cal options in a one-on-one session. They answer questions about",
+      ],
+      [
+        "prescription drug coverage (Part D), supplemental insurance (Medigap), Medicare programs for people with limited incomes, " +
+          "Medicare and Medi-Cal options, and how to avoid Medicare fraud.",
+        "prescription drug coverage (Part D), and supplemental insurance (Medigap). They can also discuss Medicare programs " +
+          "for people with limited incomes, Medicare and Medi-Cal options, and how to avoid Medicare fraud.",
+      ],
+      [
         "Get Help With: Medicare Enrollment. Original Medicare (Part A & B). Medicare Advantage Plans (Part C). " +
           "Prescription Drug Coverage (Part D). Supplemental Insurance (Medigap). Limited Income Programs for Medicare. " +
           "Medicare and Medi-Cal Options. Tips for Avoiding Medicare Fraud.",
@@ -4726,18 +4783,7 @@ const EDITS = {
         "The librarian will also be there to answer any questions, recommend books, and talk to families!",
         "Families can ask the librarian questions, get book recommendations, or stay to chat.",
       ],
-      ["Please note that this will be an indoor program.", "The program takes place indoors."],
-      [
-        /Free\. Capacity is limited to (\d+) participants\. Tickets are required to enter\./g,
-        "Admission is free, but tickets are required. Space is limited to $1 participants.",
-      ],
-      // Run after the longer ticket and room instructions that include these phrases.
-      LIBRARY_CAPACITY_EDIT,
-      ["Seating for Storytime is available on a first-come, first-served basis.", "Seating is first come, first served."],
-      [
-        /Seating( in the \d+(?:st|nd|rd|th)-floor Community Room)? is first-come, first-served\./g,
-        "Seating$1 is first come, first served.",
-      ],
+      ...SJPL_STORYTIME_ADMISSION_EDITS,
       [
         "This program is developed to align with the Early Education Quality Standards.",
         "This program was developed to align with the Early Education Quality Standards.",
@@ -5137,6 +5183,14 @@ const EDITS = {
       [
         "models from 3D printed pieces",
         "models from 3D-printed pieces",
+      ],
+      [
+        "Build holiday-season models from 3D-printed pieces at a hands-on session blending science and art.",
+        "Explore science and art as you decorate and assemble a 3D-printed model for the holidays.",
+      ],
+      [
+        "Help Santa's elves silence jingle bells in a hands-on STEM challenge using a fillable clear ornament and a single bell.",
+        "In this STEM challenge, help Santa's elves test which materials muffle a jingle bell inside a clear, fillable ornament.",
       ],
       [
         "a holiday-spirited puppet production.",
@@ -6411,6 +6465,10 @@ const EDITS = {
       SCCLD_LEGO_CLUB_BUILD_EDIT,
       SCCLD_ONLINE_REGISTRATION_EDIT,
       SCCLD_LIMITED_SPACE_EDIT,
+      SCCLD_DROP_IN_SPACE_EDIT,
+      SCCLD_REPAIR_ORDER_EDIT,
+      SCCLD_BABY_SIGN_LANGUAGE_EDIT,
+      LIBRARY_GRADE_RANGE_EDIT,
     ],
     description: [
       SCCLD_WEEKLY_SIGNUP_EDIT,
@@ -6426,7 +6484,12 @@ const EDITS = {
       ],
       [
         /Teens ages (\d+[-–]\d+) are invited to decorate their own festive book or gift bag using markers, stencils, and other creative designs\./g,
-        "Teens ages $1 can use markers and stencils to decorate a book or gift bag with their own designs.",
+        "Teens ages $1 can use markers and stencils to decorate a book bag or gift bag with their own designs.",
+      ],
+      ["use markers and stencils to decorate a book or gift bag", "use markers and stencils to decorate a book bag or gift bag"],
+      [
+        "Come share poetry. Come hear poetry. You do not have to be a poet to attend! Presented by Poetry Los Altos.",
+        "Share a poem or listen to others read at this open mic presented by Poetry Los Altos. You don't have to be a poet to attend.",
       ],
       ["No registration or sign-up required.", "No registration is required."],
       [
@@ -6662,10 +6725,7 @@ const EDITS = {
         "Unless you hear otherwise, we'll meet in the Orchard Room near the back of the children's area. " +
           "Patterns from past workshops and a limited number of circular knitting needles and crochet hooks will be available to borrow. Drop in. No registration is required.",
       ],
-      [
-        "No registration required. Space is limited. First-come, first-served.",
-        "No registration is required. Space is limited, with spots available on a first-come, first-served basis.",
-      ],
+      SCCLD_DROP_IN_SPACE_EDIT,
       [
         "The Adult & Teen Crafternoon is moving to the 2nd Saturday of the month just for November and December!",
         "For November and December only, Adult & Teen Crafternoon meets on the 2nd Saturday of the month.",
@@ -6771,7 +6831,7 @@ const EDITS = {
       SCCLD_READERS_ADVISORY_EDIT,
       ["If you have specific questions you would like answered during the program please email", "If you have specific questions you'd like answered during the program, please email"],
       ["Join the Children's Librarians for a fun, interactive", "Join the children's librarians for a fun, interactive"],
-      ["learn basic American Sign Language signs to communicate", "learn basic signs in American Sign Language to communicate"],
+      SCCLD_BABY_SIGN_LANGUAGE_EDIT,
       [
         "Mattie Ross knows that as a teenaged girl in the 1870's, she'll need help finding Tom Chaney, her late father's murderer. Especially since Chaney is a member of a notorious outlaw gang.",
         "As a teenager in the 1870s, Mattie Ross needs help finding her father's murderer, Tom Chaney, who belongs to a notorious outlaw gang.",
@@ -7655,10 +7715,7 @@ const EDITS = {
         "and have fun making art together! This workshop is for adults and teens. All materials will be provided.",
       ],
       LIBRARY_CAPACITY_EDIT,
-      [
-        "First-come, first-served, one item at a time. This is a popular program; please be prepared to wait, as some repairs can take time.",
-        "Volunteers handle one item at a time on a first-come, first-served basis. Some repairs take time, so be prepared to wait.",
-      ],
+      SCCLD_REPAIR_ORDER_EDIT,
       [
         "ESL Conversation Club continues at Cupertino Library this year. Please join us for this fun sharing experience. " +
           "Improve your English listening and speaking skills and learn about other cultures in a supportive environment.",
@@ -8170,6 +8227,10 @@ const EDITS = {
     attendanceNote: [
       ...PALO_ALTO_DROP_IN_TECH_PREP_EDITS,
       [
+        PALO_ALTO_MACHINE_AVAILABILITY,
+        "A limited number of machines are available on a first-come, first-served basis.",
+      ],
+      [
         "Space is limited! Check the Vintage Media Lab page to see if appointments are still available for the month.",
         "Appointments are limited. Check the Vintage Media Lab page for availability in the month you want to visit.",
       ],
@@ -8470,7 +8531,7 @@ const EDITS = {
       [/Duration: (60|90) minutes$/g, "Duration: $1 minutes."],
       ["Note: Teens and Adults only. Use of", "Note: Teens and adults only. Use of"],
       [
-        "Use of machines will be on a first-come, first-served basis due to limited supply.",
+        PALO_ALTO_MACHINE_AVAILABILITY,
         "Sewing machines are limited and available on a first-come, first-served basis.",
       ],
       ["and beyond. Keep on hand all", "and beyond. Keep them on hand all"],
