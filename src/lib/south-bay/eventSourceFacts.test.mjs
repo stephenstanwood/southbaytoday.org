@@ -400,6 +400,20 @@ test("the December 31 noon celebration explains the library's conflicting signup
   assert.deepEqual(applyVerifiedEventFacts(updated), { ...updated, category: "family" });
 });
 
+test("Cupertino's December exam study space keeps its teen audience and food RSVP", () => {
+  const event = {
+    date: "2026-12-13", category: "family",
+    url: "https://www.cupertino.gov/Parks-Recreation/Events/Cupertino-Caf%C3%A9",
+  };
+  const reviewed = applyVerifiedEventFacts(event);
+  assert.equal(reviewed.category, "education");
+  assert.deepEqual(reviewed.sourceAudiences, ["Teens"]);
+  assert.match(reviewed.attendanceNote, /RSVP/);
+  assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+  const otherDate = { ...event, date: "2027-01-03" };
+  assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
+});
+
 test("Sunnyvale newsletter events keep verified links, addresses and access details through refresh", () => {
   const cafe = { id: "inbound-1f3d8a25864e2564", date: "2026-12-14", url: "", cost: null };
   const reviewedCafe = applyVerifiedEventFacts(cafe);
@@ -407,6 +421,9 @@ test("Sunnyvale newsletter events keep verified links, addresses and access deta
   assert.equal(reviewedCafe.venue, "Sunnyvale Main Library, Program Room");
   assert.equal(reviewedCafe.address, "665 W. Olive Ave., Sunnyvale, CA 94086");
   assert.equal(reviewedCafe.cost, "free");
+  assert.equal(reviewedCafe.category, "community");
+  assert.equal(reviewedCafe.attendanceNote, "Doors close at 6:40 PM.");
+  assert.deepEqual(applyVerifiedEventFacts(reviewedCafe), reviewedCafe);
   const laterCafe = { ...cafe, date: "2027-01-11" };
   assert.equal(applyVerifiedEventFacts(laterCafe), laterCafe);
 

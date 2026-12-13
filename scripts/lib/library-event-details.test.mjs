@@ -91,6 +91,21 @@ test("library science activities stay in Education when the project involves art
   assert.equal(inferCategory("Rose STEM Arts & Crafts: Handprint Turkey Cards", "Make a card.", "", "Rose Garden Library"), "arts");
 });
 
+test("teen exam study rooms stay in Education across library subject labels", () => {
+  for (const [title, name, description] of [
+    ["Locked in: Teen Finals Study Space!", "Workshops", "Extra study space and snacks."],
+    ["Finals Countdown: Teen Study Hall", "Subject Varies: Other Great Events", "Short craft breaks."],
+    ["Teen Study Hall", "Jobs & Career", "<p>Are you studying for finals?</p>"],
+    ["Teen Study Space", "Subject Varies: Other Great Events", "For high school students during exams."],
+  ]) {
+    const entities = { eventTypes: { subject: { name } } };
+    const definition = { title, typeIds: ["subject"], description };
+    assert.equal(libraryEventCategory({ definition }, entities, "community"), "education", title);
+    assert.equal(libraryEventCategory({ definition, title: "Teen Game Night" }, entities, "community"), "community");
+    assert.equal(libraryEventCategory({ definition, title: "Teen Study Space", description: "Open house" }, entities, "community"), "community");
+  }
+});
+
 test("library subject tags distinguish crafts, writing, support and storytime from incidental words", () => {
   const category = (title, types, inferred) => {
     const eventTypes = Object.fromEntries(types.map((name, i) => [i, { name }]));

@@ -450,7 +450,8 @@ const CORRECTIONS = [
       [/The February book selection will be announced at the Dec 10, 2026 book club meeting\.\s*/i, ""],
     ],
   },
-  // The facilitators' December 14 listing confirms the room and free entry.
+  // The hosts describe a group discussion and close the doors ten minutes in.
+  // https://deathcafe.com/deathcafe/25940/
   {
     date: "2026-12-14",
     id: "inbound-1f3d8a25864e2564",
@@ -458,8 +459,10 @@ const CORRECTIONS = [
       url: event.url || "https://deathcafe.com/deathcafe/25940/",
       venue: "Sunnyvale Main Library, Program Room",
       address: "665 W. Olive Ave., Sunnyvale, CA 94086",
+      category: "community",
       cost: "free",
     }),
+    appendAttendanceNote: "Doors close at 6:40 PM.",
   },
   // The library's reading list gives the December title, time and age minimum.
   {
@@ -8228,7 +8231,7 @@ const CORRECTIONS = [
   {
     date: "2026-12-13",
     url: "https://www.cupertino.gov/Parks-Recreation/Events/Cupertino-Caf%C3%A9",
-    facts: { cost: "free", sourceAudiences: ["Teens"], audienceAge: "kids" },
+    facts: { category: "education", cost: "free", sourceAudiences: ["Teens"], audienceAge: "kids" },
     appendAttendanceNote: "The city asks teens to RSVP so it can plan food.",
   },
   {

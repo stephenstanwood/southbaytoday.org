@@ -497,6 +497,7 @@ const presenterClaims = JSON.parse(readFileSync(new URL("./fixtures/reviewed-eve
 audits.push(presenterClaims);
 const readingGroupsAndAdmission = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-12-reading-groups-and-admission.json", import.meta.url)));
 audits.push(readingGroupsAndAdmission);
+audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-12-trust.json", import.meta.url))));
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);

@@ -9561,8 +9561,8 @@ const EDITS = {
         "Spend 10 minutes reading aloud to a Canine Companions therapy dog. Kids in grades K–8 must register for one slot.",
       ],
       [
-        "Meet the TRUST team at their information table and learn about mental health and substance use crisis support that responds without law enforcement.",
-        "Meet the TRUST team at its information table and learn how it responds to mental health and substance use crises without involving law enforcement.",
+        /Meet the TRUST team at (?:their information table and learn about mental health and substance use crisis support that responds without law enforcement|its information table and learn how it responds to mental health and substance use crises without involving law enforcement)\./g,
+        "Meet the TRUST team at its information table and learn about mobile support for mental health and substance use crises.",
       ],
       [
         "Use free AI tools to research customers, draft a sales pitch, and build a seven-day demand test; bring a laptop and idea.",
@@ -10560,6 +10560,12 @@ const EDITS = {
           "health and substance use crisis support services and resources.",
         "At an information table in the library, the Trusted Response Urgent Support Team (TRUST) explains how it helps people " +
           "facing mental health or substance use crises.",
+      ],
+      // The provider describes case-by-case assessment and an initial response.
+      // https://momentumforhealth.org/trustprogram/
+      [
+        "TRUST responds to urgent situations without involving law enforcement.",
+        "Staff assess each call to decide whether to send a mobile team.",
       ],
       [
         /The Senior Center offers a day trip for people ages (\d+) and up to see San Francisco Ballet's The Nutcracker\./g,

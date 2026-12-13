@@ -97,6 +97,12 @@ export function libraryEventCategory(event, entities, inferred) {
   if (only === "Storytime" && /^Rescue Readers\b/i.test(title)) return "family";
 
   if (inferred !== "community" && inferred !== "education") return inferred;
+  // Finals study rooms appear under Workshops, Jobs & Career and even
+  // Subject Varies. Require both a study session and an exam reference.
+  // https://paloalto.bibliocommons.com/v2/events/6afcaa4c22b92c0041aa7692
+  // https://sccl.bibliocommons.com/v2/events/6aee65f55ea4c386b3ece162
+  if (/\bteen (?:finals )?study (?:space|hall)[!.]?$/i.test(title)
+      && /\b(?:finals|exams)\b/i.test(title + " " + text(event.description || definition.description))) return "education";
   // Calabazas and Almaden offer study space under academic support. The
   // Milpitas and Vineland clubs mention learning while describing meetups.
   if (only === "Academic Support & Homework Help" && /\bstudy hall$/i.test(title)) return "education";
