@@ -1168,6 +1168,8 @@ export interface RecentlyFunded {
   // Funding announcement date, not the coverage or correction date.
   // ISO YYYY-MM-DD; use YYYY-MM-01 when only the month is known.
   date: string;
+  // Attribute performance figures and keep their original scope. A companywide
+  // rate or fleet count cannot establish results for one customer or order type.
   tagline: string;
   color: string;
   url: string;
@@ -2415,6 +2417,10 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#0F766E",
     url: "https://www.delosdata.com/",
   },
+  // Maven confirms multiple shifts at one customer. Derbas gave the robot
+  // count across deployments and reported uptime for 16-hour workdays.
+  // https://www.globenewswire.com/news-release/2026/09/10/3359782/0/en/maven-robotics-raises-100m-series-a-for-the-world-s-first-general-purpose-robotics-system-for-industrial-work.html
+  // https://siliconangle.com/2026/09/10/maven-robotics-launches-with-100m-to-scale-its-industrial-robots/
   {
     id: "maven-robotics",
     name: "Maven Robotics",
@@ -2424,7 +2430,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     amount: "$100M",
     date: "2026-09-10",
     tagline:
-      "Most warehouse robots do one job on one kind of box. Maven Robotics, which came out of stealth in Santa Clara with a $100M Series A, is betting on a general-purpose machine instead: a wheeled base with two vacuum-gripper arms that moves at up to 10 mph, lifts up to 30 kilograms, and is pointed first at mixed-case palletizing and tote handling — the messy, mixed-size work that has resisted fixed automation. The company was founded in 2024 by CEO Hamza Derbas, who has spent two decades commercializing autonomous systems, and CFO Khalid Derbas, with a team drawn from Apple, Tesla, Rivian, Cruise, Zoox, Ford, and Archer Aviation. As many as eight robots already run multi-shift days at a Fortune 250 consumer-goods company, at 99% or better uptime over 16-hour working days. RoboStrategy led the round, with LocalGlobe, Vine Ventures, and XTX Ventures joining, on top of $18M raised earlier. The money builds 250 third-generation robots and starts design on a fourth; Maven expects its fleets to pass 100,000 hours of autonomous operation by the end of 2026 and a million by the end of 2027, then push from logistics into material handling and assembly.",
+      "Santa Clara’s Maven Robotics builds warehouse robots that stack mixed loads on pallets and move totes. Each robot travels at up to 10 mph and can lift up to 30 kilograms with two vacuum-gripper arms. CEO Hamza Derbas and CFO Khalid Derbas founded Maven in 2024. Hamza spent more than two decades developing autonomous systems. Their team includes veterans of Apple, Tesla, Rivian, Cruise, Zoox, Ford, and Archer Aviation. Maven says its robots work multiple shifts a day for a Fortune 250 consumer goods company. In September, Hamza Derbas reported up to eight robots deployed in total and at least 99% uptime over 16-hour workdays. RoboStrategy led the $100M Series A, with LocalGlobe, Vine Ventures, and XTX Ventures participating. Maven had raised about $18M earlier. It plans to build 250 third-generation robots and begin designing a fourth generation. Maven expects its fleets to pass 100,000 hours of autonomous operation by the end of 2026 and a million by the end of 2027.",
     color: "#1E40AF",
     url: "https://www.mavenrobotics.ai/",
   },
@@ -2549,6 +2555,11 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#4f46e5",
     url: "https://agentrys.ai",
   },
+  // Gatik reports on-time delivery across all operations. The order count
+  // covers only orders completed without a driver. Customers can change stops.
+  // https://archive.gatik.ai/news/coverage/gatik-raises-200-million-series-d-led-by-qia-and-kdt-as-demand-for-driverless-commercial-freight-accelerates/
+  // https://archive.gatik.ai/news/coverage/pepsico-and-gatik-announce-multi-year-agreement-to-deploy-autonomous-freight-in-north-america/
+  // https://techcrunch.com/2026/08/25/self-driving-truck-startup-gatik-raises-200m-following-pepsico-deal/
   {
     id: "gatik-series-d",
     name: "Gatik",
@@ -2558,7 +2569,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     amount: "$200M",
     date: "2026-08-25",
     tagline:
-      "Most self-driving companies chase the hardest version of the problem. Gatik picked the boring one on purpose: the short, repeated hauls between a retailer's distribution center and its stores, run over and over on the same roads until the route is effectively memorized. That focus has made it one of the few autonomous companies with a real book of business — more than $600M in contracted revenue, 85,000 fully driverless orders delivered at 99% on-time, and trucks running with nobody in the cab for Walmart, Kroger, Tyson Foods, Loblaw, and a PepsiCo deployment of 41 driverless trucks across Dallas, Phoenix, and Northwest Arkansas. The Qatar Investment Authority and Koch Disruptive Technologies co-led the $200M Series D, with Millennium Management, ARK Invest, and Intact Private Capital joining, taking the company to roughly $500M raised since it left stealth in 2019. Co-founder and CEO Gautam Narang plans to hire past the current 350-person team and grow the fleet from dozens of driverless trucks to thousands.",
+      "Santa Clara’s Gatik runs self-driving trucks between distribution centers and stores. Customers can add or remove stops as demand changes. In August, Gatik reported more than $600M in contracted revenue and 85,000 orders completed without a driver. It said 99% of deliveries across all its operations were on time. Customers include Walmart, Kroger, Tyson Foods and Loblaw. Gatik also operated 41 driverless trucks for PepsiCo in Dallas, Phoenix and Northwest Arkansas. Qatar Investment Authority and Koch Disruptive Technologies led the $200M Series D. Millennium Management, ARK Invest, and Intact Private Capital also participated. That brought Gatik’s total funding since it came out of stealth in 2019 to about $500M. Co-founder and CEO Gautam Narang said Gatik planned to expand its team of 350. The company aims to grow its fleet from dozens of driverless trucks to thousands.",
     color: "#1d4ed8",
     url: "https://www.gatik.ai",
   },

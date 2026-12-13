@@ -12090,8 +12090,12 @@ function stanfordWinterSchedule(event, date) {
   };
 }
 
-// The campus calendars show exhibit runs even when the building is closed
-// to visitors. The Map Center also has a shorter, separate drop-in schedule.
+/**
+ * Campus exhibit runs include closures. Record only verified drop-in days
+ * in hours. An empty map means no visits, while a note alone leaves hours
+ * unspecified. The Map Center has its own schedule within Green Library.
+ * @returns {{ hours?: Record<string, string>, note?: string, nextVisit?: { date: string, displayDate: string } | null } | null}
+ */
 function winterLibrarySchedule(event, date) {
   if (date < "2026-12-12" || date > "2027-01-06" || !event.endDate
       || date < event.startDate || date > event.endDate) return null;
