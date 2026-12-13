@@ -265,6 +265,14 @@ function scuHomeGameFacts(event, url) {
   };
 }
 
+// SCU's shared RSS links can shorten the department's slug. Match the
+// numeric occurrence ID and start time within the dated concert rule.
+function isSharedMissionConcert(event, id, time) {
+  return event.time === time && !event.virtual
+    && /^Mission Santa Clara de As[ií]s$/.test(event.venue || "")
+    && event.url?.startsWith(`https://events.scu.edu/live/events/${id}-`);
+}
+
 // Winter enrollment began November 10 for residents and November 17 for others.
 // The calendar still carries the old prompt, sometimes preceded by a button label.
 // https://www.cupertino.gov/Parks-Recreation/Activities/Recreation-Schedule
@@ -281,6 +289,7 @@ function cupertinoWinterAdmission(event, cost, fees) {
   return { ...facts, cost, attendanceNote: [event.attendanceNote, fees].filter(Boolean).join(" ") };
 }
 
+const SCU_MASS_URL = /^https:\/\/events\.scu\.edu\/(?:live\/events|center-for-spirituality-and-faith\/event)\/(\d+)-student-candlelight-mass$/;
 const SCU_USF_TICKETS = "https://scubroncos.scu.edu/events/santa-clara-mens-basketball-vs-san-francisco-xntoyc";
 
 const BRANNER_HOURS_NOTE = "See the exhibit Monday through Friday during Branner Library hours.";
@@ -781,6 +790,7 @@ const CORRECTIONS = [
     date: "2026-12-23",
     url: CHANTICLEER_MATINEE_URL,
     aliasUrls: ["https://events.scu.edu/center-for-spirituality-and-faith/event/517236-chanticleer-concert"],
+    matches: event => isSharedMissionConcert(event, "517236", "4:00 PM"),
     facts: {
       title: "A Chanticleer Christmas",
       url: CHANTICLEER_MATINEE_URL,
@@ -795,6 +805,7 @@ const CORRECTIONS = [
     date: "2026-12-23",
     url: CHANTICLEER_EVENING_URL,
     aliasUrls: ["https://events.scu.edu/center-for-spirituality-and-faith/event/517241-chanticleer-concert"],
+    matches: event => isSharedMissionConcert(event, "517241", "6:30 PM"),
     facts: {
       title: "A Chanticleer Christmas — Evening Performance",
       url: CHANTICLEER_EVENING_URL,
@@ -1181,6 +1192,7 @@ const CORRECTIONS = [
     date: "2026-12-20",
     url: "https://www.choralproject.org/wintersgifts",
     aliasUrls: ["https://events.scu.edu/center-for-spirituality-and-faith/event/517232-the-choral-project-concert"],
+    matches: event => isSharedMissionConcert(event, "517232", "7:30 PM"),
     facts: {
       title: "Winter's Gifts: LIGHT",
       url: "https://www.choralproject.org/wintersgifts",
@@ -2458,12 +2470,13 @@ const CORRECTIONS = [
   // and the $30 regular adult ticket omitted by the university calendar.
   // https://app.arts-people.com/?show=349982
   ...[
-    ["2026-12-11", "517215"],
-    ["2026-12-13", "517221"],
-  ].map(([date, eventId]) => ({
+    ["2026-12-11", "517215", "7:30 PM"],
+    ["2026-12-13", "517221", "4:00 PM"],
+  ].map(([date, eventId, time]) => ({
     date,
     url: "https://www.scc.org/december-peace-on-earth.html",
     aliasUrls: [`https://events.scu.edu/center-for-spirituality-and-faith/event/${eventId}-santa-clara-chorale-concert`],
+    matches: event => isSharedMissionConcert(event, eventId, time),
     facts: {
       url: "https://www.scc.org/december-peace-on-earth.html",
       cost: "paid", costNote: "Adult tickets from $30", registration: REGISTRATION_REQUIRED,
@@ -6329,6 +6342,7 @@ const CORRECTIONS = [
     date: "2026-12-18",
     url: "https://events.scu.edu/center-for-spirituality-and-faith/event/517369-isings-holiday-concert",
     aliasUrls: ["https://isingsv.com/whatson/2024/12/21/holidays-the-mission-5smhb-jxcm2"],
+    matches: event => isSharedMissionConcert(event, "517369", "7:00 PM"),
     facts: {
       url: "https://isingsv.com/whatson/2024/12/21/holidays-the-mission-5smhb-jxcm2",
       endTime: "8:30 PM", cost: "paid", address: "500 El Camino Real, Santa Clara, CA 95053",
@@ -6344,6 +6358,7 @@ const CORRECTIONS = [
     date: "2026-12-19",
     url: "https://events.scu.edu/center-for-spirituality-and-faith/event/517226-isings-holiday-concert",
     aliasUrls: ["https://isingsv.com/whatson/2024/12/21/holidays-the-mission-5smhb-7nfxn"],
+    matches: event => isSharedMissionConcert(event, "517226", "2:00 PM"),
     facts: {
       url: "https://isingsv.com/whatson/2024/12/21/holidays-the-mission-5smhb-7nfxn",
       endTime: "3:30 PM", cost: "paid", address: "500 El Camino Real, Santa Clara, CA 95053",
@@ -6356,10 +6371,11 @@ const CORRECTIONS = [
   // https://www.cityboxoffice.com/eventperformances.asp?evt=3364
   {
     date: "2026-12-19",
-    matches: event => event.time === "4:30 PM" && [
-      "https://events.scu.edu/center-for-spirituality-and-faith/event/517231-isings-holiday-concert",
-      "https://isingsv.com/whatson/2024/12/21/holidays-the-mission-na4hf",
-    ].includes(event.url),
+    matches: event => isSharedMissionConcert(event, "517231", "4:30 PM")
+      || (event.time === "4:30 PM" && [
+        "https://events.scu.edu/center-for-spirituality-and-faith/event/517231-isings-holiday-concert",
+        "https://isingsv.com/whatson/2024/12/21/holidays-the-mission-na4hf",
+      ].includes(event.url)),
     facts: {
       url: "https://isingsv.com/whatson/2024/12/21/holidays-the-mission-na4hf",
       endTime: "6:00 PM", cost: "paid", address: "500 El Camino Real, Santa Clara, CA 95053",
@@ -6489,18 +6505,18 @@ const CORRECTIONS = [
       && ![REGISTRATION_FULL, REGISTRATION_CLOSED, REGISTRATION_APPOINTMENT].includes(event.registration),
     facts: { registration: REGISTRATION_NONE, registrationClosesBy: null },
   },
-  // The series' first occurrence (454597) is September 23, not November 11.
-  // SCU's dated RSS item and Event schema identify the November 11, 8 PM
-  // occurrence as 454604. Preserve that link when RSS reuses the series URL.
-  // https://events.scu.edu/center-for-spirituality-and-faith/event/454604-student-candlelight-mass
-  // Evidence: docs/qa/2026-11-08-1907z-fact-check.md.
-  {
-    date: "2026-11-11",
+  // Shared RSS links sometimes open the first Mass on September 23 (454597).
+  // SCU's event pages confirm the following 8 PM occurrences by startDate.
+  ...[
+    ["2026-11-11", "454604"], // docs/qa/2026-11-08-1907z-fact-check.md
+    ["2027-01-06", "454612"],
+  ].map(([date, id]) => ({
+    date,
     matches: event => event.title === "Student Candlelight Mass"
-      && event.venue === "Mission Santa Clara de Asis" && event.time === "8:00 PM"
-      && /^https:\/\/events\.scu\.edu\/(?:live\/events|center-for-spirituality-and-faith\/event)\/(?:454597|454604)-student-candlelight-mass$/.test(event.url || ""),
-    facts: { url: "https://events.scu.edu/center-for-spirituality-and-faith/event/454604-student-candlelight-mass" },
-  },
+      && /^Mission Santa Clara de As[ií]s$/.test(event.venue || "") && event.time === "8:00 PM"
+      && ["454597", id].includes(SCU_MASS_URL.exec(event.url)?.[1]),
+    facts: { url: `https://events.scu.edu/center-for-spirituality-and-faith/event/${id}-student-candlelight-mass` },
+  })),
   // The dated Teen Center newsletter confirms the party; the city's program
   // page restricts membership to Mountain View/Los Altos students in grades
   // 6–12. Preserve the youth audience after generic text classification.

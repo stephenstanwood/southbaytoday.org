@@ -130,6 +130,46 @@ test("the Mass link repair requires the exact date, clock, title, venue and sour
   }
 });
 
+test("January's Mass uses the dated SCU page even when RSS points to September", () => {
+  const jan = { ...occurrence, date: "2027-01-06", displayDate: "Wed, Jan 6", venue: "Mission Santa Clara de Asís" };
+  const dated = { ...jan, url: "https://events.scu.edu/center-for-spirituality-and-faith/event/454612-student-candlelight-mass" };
+  assert.deepEqual(applyVerifiedEventFacts(jan), dated);
+  const raw = { ...jan, venue: "Mission Santa Clara de Asis" };
+  assert.deepEqual(applyVerifiedEventFacts(raw), { ...raw, url: dated.url });
+  assert.deepEqual(applyVerifiedEventFacts(dated), dated);
+  const mislabeled = { ...jan, url: occurrenceUrl };
+  assert.deepEqual(applyVerifiedEventFacts(mislabeled), mislabeled);
+});
+
+test("shared SCU concert links keep the dated organizer's tickets and performance hours", () => {
+  for (const [date, time, slug, target, endTime, note] of [
+    ["2026-12-13", "4:00 PM", "517221-santa-clara-chorale", "scc.org/december-peace-on-earth.html", null, "$30"],
+    ["2026-12-18", "7:00 PM", "517369-isings-holiday-concert", "5smhb-jxcm2", "8:30 PM", "Ages 6 and up"],
+    ["2026-12-19", "2:00 PM", "517226-ising-holiday-concert", "5smhb-7nfxn", "3:30 PM", "Ages 6 and up"],
+    ["2026-12-19", "4:30 PM", "517231-isings-holiday-concert", "mission-na4hf", "6:00 PM", "4:30 PM show"],
+    ["2026-12-20", "7:30 PM", "517232-the-choral-project-concert", "choralproject.org/wintersgifts", null, "$50 standard"],
+    ["2026-12-23", "4:00 PM", "517236-chanticleer-concert", "3cbht-r84kd", "6:00 PM"],
+    ["2026-12-23", "6:30 PM", "517241-chanticleer-concert", "3cbht-r84kd-der88", "8:30 PM"],
+  ]) {
+    const url = `https://events.scu.edu/live/events/${slug}`;
+    const event = { date, time, url, endTime: null, venue: "Mission Santa Clara de Asís", cost: "" };
+    const fixed = applyVerifiedEventFacts(event);
+    assert.ok(fixed.url.endsWith(target), slug);
+    assert.equal(fixed.cost, "paid");
+    assert.equal(fixed.endTime, endTime);
+    if (note) assert.ok((fixed.attendanceNote || fixed.costNote).includes(note));
+    assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+    assert.equal(applyVerifiedEventFacts({ ...event, registration: "closed" }).registration, "closed");
+    for (const change of [
+      { time: "5:00 PM" }, { date: "2027-01-01" }, { venue: "Another venue" }, { virtual: true },
+      { url: url.replace("events.scu.edu", "example.org") }, { url: url.replace(slug, slug.replace("-", "0-")) },
+    ]) {
+      const other = { ...event, ...change };
+      assert.deepEqual(applyVerifiedEventFacts(other), other);
+    }
+  }
+});
+
 test("the online SCU library workshop keeps the LibKey spelling and its dated Zoom signup", () => {
   const raw = {
     date: "2027-01-07",
