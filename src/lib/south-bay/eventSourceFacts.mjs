@@ -2845,7 +2845,7 @@ const CORRECTIONS = [
       programUrl: "https://montalvoarts.org/experience/carriage-house-concerts/legends/",
       startTime: "7:30 PM",
       description: "Keola Beamer and Henry Kapono perform separate sets and then play together, with Moanalani Beamer also on the program.",
-      blurb: "Hear Hawaiian musicians Keola Beamer and Henry Kapono at the Carriage House Theatre, with Moanalani Beamer.",
+      blurb: "Hawaiian musicians Keola Beamer and Henry Kapono perform at the Carriage House Theatre. Moanalani Beamer is also on the program.",
     },
     {
       date: "2027-01-29", title: "Kings Return",

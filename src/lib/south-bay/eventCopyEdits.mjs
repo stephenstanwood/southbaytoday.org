@@ -543,6 +543,10 @@ const EDITS = {
         /Address for parking: ([^;]+); Meeting location: (Historic Orchard|Rose Garden Shed) \(refer to the registration form for a map\); Time: (\d{1,2}:\d{2} [AP]M) - (\d{1,2}:\d{2} [AP]M); Recurring dates: Every (Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)(?:\.|(?=$| [A-Z]))/g,
         "Park at $1, and meet at the $2. See the registration form for a map. The group meets every $5 from $3 to $4.",
       ],
+      [
+        /in Guadalupe Gardens just north of the Spring St\. [Cc]ul-de-sac off Coleman Avenue across from Target\./g,
+        "in Guadalupe Gardens. The meeting point is just north of the Spring Street cul-de-sac off Coleman Avenue, across from Target.",
+      ],
     ],
     blurb: [
       ["on Wednday mornings", "on Wednesday mornings"],
@@ -5210,6 +5214,10 @@ const EDITS = {
         "Come and enjoy a special Christmas-themed button-making activity here at the Hillview Branch. Pick or create your design and turn it into a button. All materials will be provided. Free. No registration required. This event is part of our Winter Holidays and Christmas celebrations at the library.",
         "Choose or create a design and turn it into a Christmas button at the Hillview Branch. The library provides all materials. The activity is free, and no registration is required. It's part of the library's Winter Holidays and Christmas celebrations.",
       ],
+      [
+        "Create your own custom wooden ornament. Join us every Monday for arts and crafts at the library. Each week will feature a different activity that focuses on building creativity, social-emotional skills, and school readiness skills through art.",
+        "Make a wooden ornament of your own. The library offers a different arts and crafts project every Monday. The activities encourage creativity, build social and emotional skills, and help children get ready for school.",
+      ],
     ],
     blurb: [
       [
@@ -5987,6 +5995,30 @@ const EDITS = {
         /Build flying reindeer in a drop-in STEM club for ages (\d+) to (\d+), then see whose flies the farthest\./g,
         "Kids ages $1 to $2 can build flying reindeer at this drop-in STEM club and see which one flies the farthest.",
       ],
+      [
+        "Join the whole family for stories, songs, rhymes, fingerplays, and movement activities at a mixed-age storytime on Tuesday morning.",
+        "Tuesday morning's family storytime welcomes children of different ages for stories, songs, rhymes, fingerplays, and movement.",
+      ],
+      [
+        "Sing, move, and listen to stories with the whole family at Tully Library's storytime, which welcomes a mix of ages.",
+        "Families with children of different ages can sing, move, and listen to stories at Tully Library.",
+      ],
+      [
+        "Help beautify the Edenvale library and work off your fines",
+        "Help spruce up Edenvale Library and work off your fines",
+      ],
+      [
+        "Join the whole family for stories, songs, rhymes, and movement activities at Calabazas Library.",
+        "Bring the whole family to Calabazas Library for stories, songs, rhymes, and movement.",
+      ],
+      [
+        "Make your own custom wooden ornament at a weekly Monday library craft session that builds creativity and school readiness skills.",
+        "Make a wooden ornament at the library's Monday craft session. The weekly program encourages creativity and helps children get ready for school.",
+      ],
+      [
+        "Stretch through a gentle yoga class for all levels at Hillview Library; bring your own mat. No registration needed.",
+        "Join a gentle yoga class for all levels at Hillview Library. Bring your own mat. No registration is needed.",
+      ],
     ],
   },
   "Linden Tree Books": {
@@ -6095,6 +6127,10 @@ const EDITS = {
         "See World on a String, an evening performance at Montalvo's Saratoga campus.",
       ],
       ["Attend the Yuletide Tea at Montalvo Arts Center on a Sunday, an arts event in Saratoga starting at 11:30 AM.", "Montalvo Arts Center lists Yuletide Tea in Saratoga at 11:30 AM on Sunday."],
+      [
+        "Hear Hawaiian musicians Keola Beamer and Henry Kapono at the Carriage House Theatre, with Moanalani Beamer.",
+        "Hawaiian musicians Keola Beamer and Henry Kapono perform at the Carriage House Theatre. Moanalani Beamer is also on the program.",
+      ],
     ],
   },
   "San Jose Jazz": {
@@ -6539,6 +6575,18 @@ const EDITS = {
       [
         "Hear Mike Chen discuss his San José-set novel The Haunting of Santo Domingo Street with Yangsze Choo.",
         "Hear Mike Chen talk with Yangsze Choo about The Haunting of Santo Domingo Street, his novel set in San José.",
+      ],
+      [
+        "Meet Julia Vee, Ivy Fang, and Jo Wu at Books Inc. Mountain View for an evening event titled Martial Hero.",
+        'Join Julia Vee, Ivy Fang, and Jo Wu for "Martial Hero," an evening event at Books Inc. Mountain View.',
+      ],
+      [
+        /^Meet author ([\p{L} .'-]+) at Books Inc\. (Palo Alto|Mountain View|Pruneyard) for an evening event (?:centered on|featuring) (?:her|his) book (Carry My Strength|Death Wish|Last Man Standing|Ugly Dumpling)\.$/gu,
+        'Meet $1, author of "$3," during an evening event at Books Inc. $2.',
+      ],
+      [
+        "Meet author Nadia Hashimi at a bookstore event for her book City of Widows.",
+        'Meet Nadia Hashimi, author of "City of Widows," at the bookstore.',
       ],
     ],
   },
@@ -8043,6 +8091,34 @@ const EDITS = {
         "If you are caring for an aging parent, spouse, relative, friend, or loved one, this presentation is for you! Sourcewise will be visiting Milpitas Library to give a presentation on how to support adult caregivers.",
         "Do you care for an aging parent, spouse, relative, friend, or other loved one? At Milpitas Library, Sourcewise will explain how to support adult caregivers.",
       ],
+      [
+        "Join us for evening Family Storytime in our program room! This storytime series is suitable for all ages and will feature stories, songs, rhymes and dances, all to encourage the development of crucial early literacy skills. Parents and children will listen together, learn together, and sing together.",
+        "At evening Family Storytime in the program room, parents and children of all ages sing, dance, and share stories and rhymes. These activities help children build early literacy skills.",
+      ],
+      [
+        /Join the children's librarians for a (\d+)-minute interactive storytime with stories, music, and activities for early walkers and (\d+)- and (\d+)-year-olds\./g,
+        "The children's librarians lead $1 minutes of stories, music, and activities for early walkers and children ages $2 and $3.",
+      ],
+      [
+        /Join us for stories, music, movement and more at our preschool storytime in the Orchard Room on Thursday afternoons at (\d{1,2}:\d{2} p\.m\.) Preschool storytime is suitable for children ages (\d+)[–-](\d+) and their caregivers\./g,
+        "Join us in the Orchard Room on Thursdays at $1 for stories, music, and movement. Preschool storytime is designed for children ages $2–$3 and their caregivers.",
+      ],
+      [
+        /Join us for a fun-filled storytime featuring movement, singing, and action! These (\d+)-minute sessions focus on early literacy by sharing stories and songs in both English and Mandarin Chinese\./g,
+        "Families sing, move, and share stories in English and Mandarin Chinese during these $1-minute sessions. The activities help children build early literacy skills.",
+      ],
+      [
+        /(^|[.!?] )Sponsored by the Friends of Saratoga Libraries\./g,
+        "$1The Friends of Saratoga Libraries sponsor the event.",
+      ],
+      [
+        /Stories and songs for ages (\d+) to (\d+)\. This storytime features singing and movement for very young toddlers who are ready to get up and move\./g,
+        "Toddlers ages $1 to $2 who are ready to get up and move can enjoy stories and songs at this active storytime.",
+      ],
+      [
+        /This (\d+)-minute storytime features movement, singing, and action! The early literacy focus is on sharing stories and songs in English and Mandarin Chinese\./g,
+        "During this $1-minute storytime, families sing, move, and share stories in English and Mandarin Chinese to build early literacy skills.",
+      ],
     ],
     blurb: [
       [", with no registration or sign-up required.", ". No registration is required."],
@@ -8467,6 +8543,18 @@ const EDITS = {
           "for families.",
         "Families can sing, move, and try fingerplays at a half-hour Saturday storytime featuring picture books and flannel board " +
           "stories.",
+      ],
+      [
+        "Bring your toddler to Campbell Library for Wednesday morning stories and songs in a storytime made for little ones.",
+        "Bring your toddler to Campbell Library on Wednesday mornings for stories and songs.",
+      ],
+      [
+        "Learn basic American Sign Language signs to use with your baby",
+        "Learn basic signs in American Sign Language to use with your baby",
+      ],
+      [
+        "Take your early walker or toddler to hear stories and music and take part in activities in the Orchard Room.",
+        "Bring your early walker or toddler to the Orchard Room for stories, music, and activities.",
       ],
     ],
   },
@@ -10146,6 +10234,18 @@ const EDITS = {
         /Watch San Francisco Ballet perform The Nutcracker at the Opera House on a Senior Center day trip for ages (\d+) and up\./g,
         "On this Senior Center day trip for ages $1 and up, watch San Francisco Ballet perform \"The Nutcracker\" at the Opera House.",
       ],
+      [
+        "Watch Stanford host Cal in men's basketball for the first Montgomery Cup, honoring longtime coach Mike Montgomery, at Maples Pavilion.",
+        "Watch Stanford host Cal in men's basketball at Maples Pavilion. The teams play for the inaugural Montgomery Cup, which honors longtime coach Mike Montgomery.",
+      ],
+      [
+        "Watch Stanford men's basketball take on Virginia Tech at a football-themed game, with a football jersey giveaway.",
+        "Watch Stanford take on Virginia Tech in men's basketball. The football-themed game includes a football jersey giveaway.",
+      ],
+      [
+        "Watch Stanford Women's Basketball face North Carolina at Maples Pavilion.",
+        "Watch Stanford's women's basketball team face North Carolina at Maples Pavilion.",
+      ],
     ],
     description: [
       [
@@ -10769,6 +10869,14 @@ const EDITS = {
       [
         "Alumni-themed men's basketball game against NC State.",
         "The men's basketball team faces NC State in an alumni-themed game.",
+      ],
+      [
+        "Stanford hosts Cal in the regular season finale, the first game for the new Montgomery Cup rivalry trophy honoring longtime coach Mike Montgomery.",
+        "Stanford hosts Cal in the regular-season finale. The teams will play for the first Montgomery Cup, a new rivalry trophy honoring longtime coach Mike Montgomery.",
+      ],
+      [
+        "Football-themed men's basketball game against Virginia Tech with a football jersey giveaway.",
+        "The football-themed men's basketball game against Virginia Tech includes a football jersey giveaway.",
       ],
     ],
   },
@@ -11886,6 +11994,10 @@ const EDITS = {
         "Hear Fonseca perform his greatest hits from the Antes Que El Tiempo Se Vaya tour and dance along at San Jose Civic.",
         "Dance to Fonseca's greatest hits when his \"Antes Que El Tiempo Se Vaya\" tour stops at San Jose Civic.",
       ],
+      [
+        "Hear six-time Grammy-winning vocalist Samara Joy perform at the California Theatre, presented by San Jose Jazz.",
+        "San Jose Jazz presents six-time Grammy-winning vocalist Samara Joy in concert at the California Theatre.",
+      ],
     ],
   },
   "City Lights Theater": {
@@ -12024,6 +12136,10 @@ const EDITS = {
       [
         /^Watch South Pacific performed live on stage at Saratoga Civic Theater as part of the local arts calendar\.$/g,
         "See South Pacific on stage at Saratoga Civic Theater.",
+      ],
+      [
+        "Hear Bernstein's Candide performed in concert, with book by Hugh Wheeler and lyrics by Richard Wilbur.",
+        "Hear Bernstein's \"Candide\" in concert, with a book by Hugh Wheeler and lyrics by Richard Wilbur.",
       ],
     ],
   },
@@ -12201,6 +12317,10 @@ const EDITS = {
       [
         "Watch the Santa Clara Broncos women's basketball team host LMU, with a doggy bag holder giveaway at the game.",
         "Watch the Santa Clara Broncos host LMU in women's basketball. The game includes a doggy bag holder giveaway.",
+      ],
+      [
+        "Watch Santa Clara Women's Basketball host Montana State at Leavey Center on Pajama Day, with a Build-A-Bronco giveaway.",
+        "Watch Santa Clara's women's basketball team host Montana State at the Leavey Center on Pajama Day. The game includes a Build-A-Bronco giveaway.",
       ],
     ],
   },

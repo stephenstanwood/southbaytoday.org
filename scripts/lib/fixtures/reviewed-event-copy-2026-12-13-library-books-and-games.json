@@ -1,0 +1,739 @@
+{
+  "baseRevision": "ca6fd0fb29b5fe8d951d67c0f2537fb08cb6dff4",
+  "priorPhraseEdits": [
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "before": "Join the children's librarians for a 25-minute interactive storytime with stories, music, and activities for early walkers and 1- and 2-year-olds.",
+      "after": "The children's librarians lead 25 minutes of stories, music, and activities for early walkers and children ages 1 and 2."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "before": "Join us for stories, music, movement and more at our preschool storytime in the Orchard Room on Thursday afternoons at 3:30 p.m. Preschool storytime is suitable for children ages 3–5 and their caregivers.",
+      "after": "Join us in the Orchard Room on Thursdays at 3:30 p.m. for stories, music, and movement. Preschool storytime is designed for children ages 3–5 and their caregivers."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "before": "Join us for a fun-filled storytime featuring movement, singing, and action! These 30-minute sessions focus on early literacy by sharing stories and songs in both English and Mandarin Chinese.",
+      "after": "Families sing, move, and share stories in English and Mandarin Chinese during these 30-minute sessions. The activities help children build early literacy skills."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "before": "Sponsored by the Friends of Saratoga Libraries.",
+      "after": "The Friends of Saratoga Libraries sponsor the event."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "before": "Stories and songs for ages 1 to 2. This storytime features singing and movement for very young toddlers who are ready to get up and move.",
+      "after": "Toddlers ages 1 to 2 who are ready to get up and move can enjoy stories and songs at this active storytime."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "before": "This 30-minute storytime features movement, singing, and action! The early literacy focus is on sharing stories and songs in English and Mandarin Chinese.",
+      "after": "During this 30-minute storytime, families sing, move, and share stories in English and Mandarin Chinese to build early literacy skills."
+    }
+  ],
+  "cases": [
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "refreshed": "Join us for evening Family Storytime in our program room! This storytime series is suitable for all ages and will feature stories, songs, rhymes and dances, all to encourage the development of crucial early literacy skills. Parents and children will listen together, learn together, and sing together. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "At evening Family Storytime in the program room, parents and children of all ages sing, dance, and share stories and rhymes. These activities help children build early literacy skills. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "events": [
+        {
+          "id": "sccl-6a86278246e4c80031cbc104",
+          "title": "Bedtime Story Time",
+          "venue": "Cupertino Library",
+          "url": "https://sccl.bibliocommons.com/events/6a86278246e4c80031cbc104",
+          "date": "2026-12-16",
+          "time": "7:00 PM",
+          "endTime": "7:30 PM"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "refreshed": "Join the children's librarians for a 25-minute interactive storytime with stories, music, and activities for early walkers and 1- and 2-year-olds. Storytime takes place in the Orchard Room on Wednesday and Thursday mornings. Space is limited. The library begins handing out free tickets at 10 a.m. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "The children's librarians lead 25 minutes of stories, music, and activities for early walkers and children ages 1 and 2. Storytime takes place in the Orchard Room on Wednesday and Thursday mornings. Space is limited. The library begins handing out free tickets at 10 a.m. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "events": [
+        {
+          "id": "sccl-6a7e39424cb69d003e20ac66",
+          "title": "Toddler Storytime",
+          "venue": "Los Altos Library",
+          "url": "https://sccl.bibliocommons.com/events/6a7e39424cb69d003e20ac66",
+          "date": "2026-12-16",
+          "time": "10:30 AM",
+          "endTime": "11:00 AM"
+        },
+        {
+          "id": "sccl-6abbf8bb7c8c150075766cfb",
+          "title": "Toddler Storytime",
+          "venue": "Los Altos Library",
+          "url": "https://sccl.bibliocommons.com/events/6abbf8bb7c8c150075766cfb",
+          "date": "2026-12-17",
+          "time": "10:30 AM",
+          "endTime": "11:00 AM"
+        },
+        {
+          "id": "sccl-6a7e39424cb69d003e20ac67",
+          "title": "Toddler Storytime",
+          "venue": "Los Altos Library",
+          "url": "https://sccl.bibliocommons.com/events/6a7e39424cb69d003e20ac67",
+          "date": "2026-12-23",
+          "time": "10:30 AM",
+          "endTime": "11:00 AM"
+        },
+        {
+          "id": "sccl-6a7e39424cb69d003e20ac68",
+          "title": "Toddler Storytime",
+          "venue": "Los Altos Library",
+          "url": "https://sccl.bibliocommons.com/events/6a7e39424cb69d003e20ac68",
+          "date": "2026-12-30",
+          "time": "10:30 AM",
+          "endTime": "11:00 AM"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "refreshed": "Join us for stories, music, movement and more at our preschool storytime in the Orchard Room on Thursday afternoons at 3:30 p.m. Preschool storytime is suitable for children ages 3–5 and their caregivers. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "Join us in the Orchard Room on Thursdays at 3:30 p.m. for stories, music, and movement. Preschool storytime is designed for children ages 3–5 and their caregivers. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "events": [
+        {
+          "id": "sccl-6aa04ff74995480655edf448",
+          "title": "Preschool Storytime",
+          "venue": "Los Altos Library",
+          "url": "https://sccl.bibliocommons.com/events/6aa04ff74995480655edf448",
+          "date": "2026-12-17",
+          "time": "3:30 PM",
+          "endTime": "4:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "refreshed": "Join us for a fun-filled storytime featuring movement, singing, and action! These 30-minute sessions focus on early literacy by sharing stories and songs in both English and Mandarin Chinese. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "Families sing, move, and share stories in English and Mandarin Chinese during these 30-minute sessions. The activities help children build early literacy skills. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "events": [
+        {
+          "id": "sccl-6a56d18488e9bf280030f056",
+          "title": "Bilingual Mandarin Family Storytime",
+          "venue": "Los Altos Library",
+          "url": "https://sccl.bibliocommons.com/events/6a56d18488e9bf280030f056",
+          "date": "2026-12-15",
+          "time": "1:00 PM",
+          "endTime": "1:30 PM"
+        },
+        {
+          "id": "sccl-6a56d18488e9bf280030f057",
+          "title": "Bilingual Mandarin Family Storytime",
+          "venue": "Los Altos Library",
+          "url": "https://sccl.bibliocommons.com/events/6a56d18488e9bf280030f057",
+          "date": "2026-12-22",
+          "time": "1:00 PM",
+          "endTime": "1:30 PM"
+        },
+        {
+          "id": "sccl-6a56d18488e9bf280030f058",
+          "title": "Bilingual Mandarin Family Storytime",
+          "venue": "Los Altos Library",
+          "url": "https://sccl.bibliocommons.com/events/6a56d18488e9bf280030f058",
+          "date": "2026-12-29",
+          "time": "1:00 PM",
+          "endTime": "1:30 PM"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "refreshed": "Drop in at Saratoga Library anytime from 6 to 8 p.m. and choose from a variety of board games. Sponsored by the Friends of Saratoga Libraries. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "Drop in at Saratoga Library anytime from 6 to 8 p.m. and choose from a variety of board games. The Friends of Saratoga Libraries sponsor the event. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "events": [
+        {
+          "id": "sccl-6aaf11066059b704112b3745",
+          "title": "Board Game Night for Adults",
+          "venue": "Saratoga Library",
+          "url": "https://sccl.bibliocommons.com/events/6aaf11066059b704112b3745",
+          "date": "2026-12-14",
+          "time": "6:00 PM",
+          "endTime": "8:00 PM"
+        },
+        {
+          "id": "sccl-6aaf11066059b704112b3746",
+          "title": "Board Game Night for Adults",
+          "venue": "Saratoga Library",
+          "url": "https://sccl.bibliocommons.com/events/6aaf11066059b704112b3746",
+          "date": "2026-12-28",
+          "time": "6:00 PM",
+          "endTime": "8:00 PM"
+        },
+        {
+          "id": "sccl-6b0614593377ce00332d6cbc",
+          "title": "Board Game Night for Adults",
+          "venue": "Saratoga Library",
+          "url": "https://sccl.bibliocommons.com/events/6b0614593377ce00332d6cbc",
+          "date": "2027-01-11",
+          "time": "6:00 PM",
+          "endTime": "8:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "refreshed": "Stories and songs for ages 1 to 2. This storytime features singing and movement for very young toddlers who are ready to get up and move. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "Toddlers ages 1 to 2 who are ready to get up and move can enjoy stories and songs at this active storytime. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "events": [
+        {
+          "id": "sccl-6a08e112748daf857d58e35a",
+          "title": "Toddler Storytime",
+          "venue": "Cupertino Library",
+          "url": "https://sccl.bibliocommons.com/events/6a08e112748daf857d58e35a",
+          "date": "2026-12-15",
+          "time": "10:30 AM",
+          "endTime": "11:00 AM"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "refreshed": "This 30-minute storytime features movement, singing, and action! The early literacy focus is on sharing stories and songs in English and Mandarin Chinese. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "During this 30-minute storytime, families sing, move, and share stories in English and Mandarin Chinese to build early literacy skills. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "events": [
+        {
+          "id": "sccl-6b078a59c225ba002c107789",
+          "title": "Bilingual Family Storytime",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/6b078a59c225ba002c107789",
+          "date": "2027-01-05",
+          "time": "6:30 PM",
+          "endTime": "7:00 PM"
+        },
+        {
+          "id": "sccl-6b078a59c225ba002c10778a",
+          "title": "Bilingual Family Storytime",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/6b078a59c225ba002c10778a",
+          "date": "2027-01-12",
+          "time": "6:30 PM",
+          "endTime": "7:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "Guadalupe River Park Conservancy",
+      "field": "description",
+      "refreshed": "Our pilot program meets every other Saturday at 7:45 a.m. in Guadalupe Gardens just north of the Spring St. cul-de-sac off Coleman Avenue across from Target. Weather permitting, we clean the park until about 9:15 a.m. Unhoused neighbors receive stipends. The community resource fair follows and runs until about 10:30 a.m.",
+      "reviewed": "Our pilot program meets every other Saturday at 7:45 a.m. in Guadalupe Gardens. The meeting point is just north of the Spring Street cul-de-sac off Coleman Avenue, across from Target. Weather permitting, we clean the park until about 9:15 a.m. Unhoused neighbors receive stipends. The community resource fair follows and runs until about 10:30 a.m.",
+      "events": [
+        {
+          "id": "f71bb7cdf119",
+          "title": "Neighborhood Hands Bi-monthly Cleanup",
+          "venue": "Guadalupe Gardens",
+          "url": "https://grpg.org/calendar/events/",
+          "date": "2026-12-26",
+          "time": "7:45 AM",
+          "endTime": "10:30 AM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Create your own custom wooden ornament. Join us every Monday for arts and crafts at the library. Each week will feature a different activity that focuses on building creativity, social-emotional skills, and school readiness skills through art. All supplies will be provided. This event is part of our Winter Holidays and Christmas celebrations at the library.",
+      "reviewed": "Make a wooden ornament of your own. The library offers a different arts and crafts project every Monday. The activities encourage creativity, build social and emotional skills, and help children get ready for school. All supplies will be provided. This event is part of our Winter Holidays and Christmas celebrations at the library.",
+      "events": [
+        {
+          "id": "sjpl-6a3d7c4a86636e3d0050a03a",
+          "title": "Make It Mondays: Wooden Ornaments",
+          "venue": "Seven Trees Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a3d7c4a86636e3d0050a03a",
+          "date": "2026-12-14",
+          "time": "4:00 PM",
+          "endTime": "5:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "refreshed": "Stanford hosts Cal in the regular season finale, the first game for the new Montgomery Cup rivalry trophy honoring longtime coach Mike Montgomery. Tickets are sold through Stanford Athletics.",
+      "reviewed": "Stanford hosts Cal in the regular-season finale. The teams will play for the first Montgomery Cup, a new rivalry trophy honoring longtime coach Mike Montgomery. Tickets are sold through Stanford Athletics.",
+      "events": [
+        {
+          "id": "inbound-657a9e96b843cb04",
+          "title": "Inaugural Montgomery Cup: Stanford vs. Cal Men's Basketball",
+          "venue": "Maples Pavilion",
+          "url": "https://gostanford.com/news/2026/11/19/stanford-and-cal-establish-inaugural-montgomery-cup",
+          "date": "2027-03-06",
+          "time": "1:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "refreshed": "Football-themed men's basketball game against Virginia Tech with a football jersey giveaway.",
+      "reviewed": "The football-themed men's basketball game against Virginia Tech includes a football jersey giveaway.",
+      "events": [
+        {
+          "id": "inbound-236acc260e062786",
+          "title": "Football Fun at Maples: Stanford Men's Basketball vs. Virginia Tech",
+          "venue": "Maples Pavilion",
+          "url": "https://gostanford.com/promotions/mens-basketball-promotions",
+          "date": "2027-02-13",
+          "time": "1:30 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "Books Inc",
+      "field": "blurb",
+      "refreshed": "Meet Julia Vee, Ivy Fang, and Jo Wu at Books Inc. Mountain View for an evening event titled Martial Hero.",
+      "reviewed": "Join Julia Vee, Ivy Fang, and Jo Wu for \"Martial Hero,\" an evening event at Books Inc. Mountain View.",
+      "events": [
+        {
+          "id": "311f00285567",
+          "title": "Julia Vee, Ivy Fang, & Jo Wu: Martial Hero",
+          "venue": "Books Inc. Mountain View",
+          "url": "https://www.booksinc.com/pages/events",
+          "date": "2027-01-21",
+          "time": "7:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "Books Inc",
+      "field": "blurb",
+      "refreshed": "Meet author Debbie Raphael at Books Inc. Palo Alto for an evening event centered on her book Carry My Strength.",
+      "reviewed": "Meet Debbie Raphael, author of \"Carry My Strength,\" during an evening event at Books Inc. Palo Alto.",
+      "events": [
+        {
+          "id": "ff8a0d7e66fa",
+          "title": "Debbie Raphael: Carry My Strength",
+          "venue": "Books Inc. Palo Alto",
+          "url": "https://www.booksinc.com/pages/events",
+          "date": "2027-01-28",
+          "time": "7:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "Books Inc",
+      "field": "blurb",
+      "refreshed": "Meet author Nadia Hashimi at a bookstore event for her book City of Widows.",
+      "reviewed": "Meet Nadia Hashimi, author of \"City of Widows,\" at the bookstore.",
+      "events": [
+        {
+          "id": "7f2cbf2db275",
+          "title": "Nadia Hashimi: City of Widows",
+          "venue": "Books Inc. Palo Alto",
+          "url": "https://www.booksinc.com/pages/events",
+          "date": "2027-02-03",
+          "time": "7:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "Books Inc",
+      "field": "blurb",
+      "refreshed": "Meet author Lilly Lu at Books Inc. Mountain View for an evening event centered on her book Death Wish.",
+      "reviewed": "Meet Lilly Lu, author of \"Death Wish,\" during an evening event at Books Inc. Mountain View.",
+      "events": [
+        {
+          "id": "93da56297de1",
+          "title": "Lilly Lu: Death Wish",
+          "venue": "Books Inc. Mountain View",
+          "url": "https://www.booksinc.com/pages/events",
+          "date": "2027-02-06",
+          "time": "6:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "Books Inc",
+      "field": "blurb",
+      "refreshed": "Meet author Gregg Hurwitz at Books Inc. Pruneyard for an evening event centered on his book Last Man Standing.",
+      "reviewed": "Meet Gregg Hurwitz, author of \"Last Man Standing,\" during an evening event at Books Inc. Pruneyard.",
+      "events": [
+        {
+          "id": "18555adf912c",
+          "title": "Gregg Hurwitz: Last Man Standing",
+          "venue": "Books Inc. Pruneyard",
+          "url": "https://www.booksinc.com/pages/events",
+          "date": "2027-02-19",
+          "time": "7:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "Books Inc",
+      "field": "blurb",
+      "refreshed": "Meet author Elaine Hsieh Yu at Books Inc. Palo Alto for an evening event featuring her book Ugly Dumpling.",
+      "reviewed": "Meet Elaine Hsieh Yu, author of \"Ugly Dumpling,\" during an evening event at Books Inc. Palo Alto.",
+      "events": [
+        {
+          "id": "b2ba7d1bcfd8",
+          "title": "Elaine Hsieh Yu: Ugly Dumpling",
+          "venue": "Books Inc. Palo Alto",
+          "url": "https://www.booksinc.com/pages/events",
+          "date": "2027-03-16",
+          "time": "7:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Join the whole family for stories, songs, rhymes, fingerplays, and movement activities at a mixed-age storytime on Tuesday morning.",
+      "reviewed": "Tuesday morning's family storytime welcomes children of different ages for stories, songs, rhymes, fingerplays, and movement.",
+      "events": [
+        {
+          "id": "sjpl-691fb8c1dff9d93e00d10dcb",
+          "title": "Family Storytime",
+          "venue": "Willow Glen Library",
+          "url": "https://sjpl.bibliocommons.com/events/691fb8c1dff9d93e00d10dcb",
+          "date": "2026-12-15",
+          "time": "11:00 AM",
+          "endTime": "11:30 AM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Sing, move, and listen to stories with the whole family at Tully Library's storytime, which welcomes a mix of ages.",
+      "reviewed": "Families with children of different ages can sing, move, and listen to stories at Tully Library.",
+      "events": [
+        {
+          "id": "sjpl-693dfdf71e64afd01e4ef6b9",
+          "title": "Family Storytime",
+          "venue": "Tully Library",
+          "url": "https://sjpl.bibliocommons.com/events/693dfdf71e64afd01e4ef6b9",
+          "date": "2026-12-16",
+          "time": "11:00 AM",
+          "endTime": "12:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Help beautify the Edenvale library and work off your fines at $20 an hour.",
+      "reviewed": "Help spruce up Edenvale Library and work off your fines at $20 an hour.",
+      "events": [
+        {
+          "id": "sjpl-69c48c77b2f5bfe57aba4568",
+          "title": "Volunteer Away Your Fines",
+          "venue": "Edenvale Library",
+          "url": "https://sjpl.bibliocommons.com/events/69c48c77b2f5bfe57aba4568",
+          "date": "2026-12-16",
+          "time": "5:00 PM",
+          "endTime": "6:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Join the whole family for stories, songs, rhymes, and movement activities at Calabazas Library.",
+      "reviewed": "Bring the whole family to Calabazas Library for stories, songs, rhymes, and movement.",
+      "events": [
+        {
+          "id": "sjpl-6a945bedbe148200298b2d81",
+          "title": "Family Storytime",
+          "venue": "Calabazas Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a945bedbe148200298b2d81",
+          "date": "2026-12-16",
+          "time": "10:30 AM",
+          "endTime": "11:00 AM"
+        },
+        {
+          "id": "sjpl-6a945bedbe148200298b2d82",
+          "title": "Family Storytime",
+          "venue": "Calabazas Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a945bedbe148200298b2d82",
+          "date": "2026-12-16",
+          "time": "11:15 AM",
+          "endTime": "11:45 AM"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "blurb",
+      "refreshed": "Bring your toddler to Campbell Library for Wednesday morning stories and songs in a storytime made for little ones.",
+      "reviewed": "Bring your toddler to Campbell Library on Wednesday mornings for stories and songs.",
+      "events": [
+        {
+          "id": "sccl-6aecd99af9d28050ccb16874",
+          "title": "Toddler Storytime",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/events/6aecd99af9d28050ccb16874",
+          "date": "2026-12-16",
+          "time": "10:30 AM",
+          "endTime": "11:00 AM"
+        },
+        {
+          "id": "sccl-6aee404c9b955d531f7da03d",
+          "title": "Toddler Storytime",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/events/6aee404c9b955d531f7da03d",
+          "date": "2027-01-06",
+          "time": "10:30 AM",
+          "endTime": "11:00 AM"
+        },
+        {
+          "id": "sccl-6aee404c9b955d531f7da03e",
+          "title": "Toddler Storytime",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/events/6aee404c9b955d531f7da03e",
+          "date": "2027-01-13",
+          "time": "10:30 AM",
+          "endTime": "11:00 AM"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "blurb",
+      "refreshed": "Learn basic American Sign Language signs to use with your baby during songs and play.",
+      "reviewed": "Learn basic signs in American Sign Language to use with your baby during songs and play.",
+      "events": [
+        {
+          "id": "sccl-6a862ab593b500003ff6292a",
+          "title": "Baby Sign and Sing",
+          "venue": "Cupertino Library",
+          "url": "https://sccl.bibliocommons.com/events/6a862ab593b500003ff6292a",
+          "date": "2026-12-16",
+          "time": "11:00 AM",
+          "endTime": "11:30 AM"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "blurb",
+      "refreshed": "Take your early walker or toddler to hear stories and music and take part in activities in the Orchard Room.",
+      "reviewed": "Bring your early walker or toddler to the Orchard Room for stories, music, and activities.",
+      "events": [
+        {
+          "id": "sccl-6a7e39424cb69d003e20ac66",
+          "title": "Toddler Storytime",
+          "venue": "Los Altos Library",
+          "url": "https://sccl.bibliocommons.com/events/6a7e39424cb69d003e20ac66",
+          "date": "2026-12-16",
+          "time": "10:30 AM",
+          "endTime": "11:00 AM"
+        },
+        {
+          "id": "sccl-6abbf8bb7c8c150075766cfb",
+          "title": "Toddler Storytime",
+          "venue": "Los Altos Library",
+          "url": "https://sccl.bibliocommons.com/events/6abbf8bb7c8c150075766cfb",
+          "date": "2026-12-17",
+          "time": "10:30 AM",
+          "endTime": "11:00 AM"
+        },
+        {
+          "id": "sccl-6a7e39424cb69d003e20ac67",
+          "title": "Toddler Storytime",
+          "venue": "Los Altos Library",
+          "url": "https://sccl.bibliocommons.com/events/6a7e39424cb69d003e20ac67",
+          "date": "2026-12-23",
+          "time": "10:30 AM",
+          "endTime": "11:00 AM"
+        },
+        {
+          "id": "sccl-6a7e39424cb69d003e20ac68",
+          "title": "Toddler Storytime",
+          "venue": "Los Altos Library",
+          "url": "https://sccl.bibliocommons.com/events/6a7e39424cb69d003e20ac68",
+          "date": "2026-12-30",
+          "time": "10:30 AM",
+          "endTime": "11:00 AM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Make your own custom wooden ornament at a weekly Monday library craft session that builds creativity and school readiness skills.",
+      "reviewed": "Make a wooden ornament at the library's Monday craft session. The weekly program encourages creativity and helps children get ready for school.",
+      "events": [
+        {
+          "id": "sjpl-6a3d7c4a86636e3d0050a03a",
+          "title": "Make It Mondays: Wooden Ornaments",
+          "venue": "Seven Trees Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a3d7c4a86636e3d0050a03a",
+          "date": "2026-12-14",
+          "time": "4:00 PM",
+          "endTime": "5:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Stretch through a gentle yoga class for all levels at Hillview Library; bring your own mat. No registration needed.",
+      "reviewed": "Join a gentle yoga class for all levels at Hillview Library. Bring your own mat. No registration is needed.",
+      "events": [
+        {
+          "id": "sjpl-69e177a7fca21471b7ef70cd",
+          "title": "Gentle Yoga",
+          "venue": "Hillview Library",
+          "url": "https://sjpl.bibliocommons.com/events/69e177a7fca21471b7ef70cd",
+          "date": "2026-12-14",
+          "time": "5:00 PM",
+          "endTime": "6:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara University",
+      "field": "blurb",
+      "refreshed": "Watch Santa Clara Women's Basketball host Montana State at Leavey Center on Pajama Day, with a Build-A-Bronco giveaway.",
+      "reviewed": "Watch Santa Clara's women's basketball team host Montana State at the Leavey Center on Pajama Day. The game includes a Build-A-Bronco giveaway.",
+      "events": [
+        {
+          "id": "scu-ba19556e98263756",
+          "title": "Santa Clara University Women's Basketball vs Montana State - Pajama Day: Build-A-Bronco Giveaway",
+          "venue": "Leavey Event Center",
+          "url": "https://scubroncos.scu.edu/events/santa-clara-womens-basketball-vs-montana-state-xrymg5",
+          "date": "2026-12-21",
+          "time": "1:00 PM",
+          "endTime": "3:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "refreshed": "Watch Stanford host Cal in men's basketball for the first Montgomery Cup, honoring longtime coach Mike Montgomery, at Maples Pavilion.",
+      "reviewed": "Watch Stanford host Cal in men's basketball at Maples Pavilion. The teams play for the inaugural Montgomery Cup, which honors longtime coach Mike Montgomery.",
+      "events": [
+        {
+          "id": "inbound-657a9e96b843cb04",
+          "title": "Inaugural Montgomery Cup: Stanford vs. Cal Men's Basketball",
+          "venue": "Maples Pavilion",
+          "url": "https://gostanford.com/news/2026/11/19/stanford-and-cal-establish-inaugural-montgomery-cup",
+          "date": "2027-03-06",
+          "time": "1:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "San Jose Theaters",
+      "field": "blurb",
+      "refreshed": "Hear six-time Grammy-winning vocalist Samara Joy perform at the California Theatre, presented by San Jose Jazz.",
+      "reviewed": "San Jose Jazz presents six-time Grammy-winning vocalist Samara Joy in concert at the California Theatre.",
+      "events": [
+        {
+          "id": "sanjosetheaters-772d4cb1aae5f2fe",
+          "title": "An Evening with Samara Joy",
+          "venue": "California Theatre",
+          "url": "https://sanjosejazz.org/events/an-evening-with-samara-joy/",
+          "date": "2027-04-17",
+          "time": "7:30 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "Montalvo Arts Center",
+      "field": "blurb",
+      "refreshed": "Hear Hawaiian musicians Keola Beamer and Henry Kapono at the Carriage House Theatre, with Moanalani Beamer.",
+      "reviewed": "Hawaiian musicians Keola Beamer and Henry Kapono perform at the Carriage House Theatre. Moanalani Beamer is also on the program.",
+      "events": [
+        {
+          "id": "montalvo-284b05c577f17d1e",
+          "title": "Legends: Keola Beamer & Henry Kapono with Moanalani Beamer",
+          "venue": "Carriage House Theatre",
+          "url": "https://my.montalvoarts.org/3116/3161",
+          "date": "2027-01-28",
+          "time": "7:30 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "South Bay Musical Theatre",
+      "field": "blurb",
+      "refreshed": "Hear Bernstein's Candide performed in concert, with book by Hugh Wheeler and lyrics by Richard Wilbur.",
+      "reviewed": "Hear Bernstein's \"Candide\" in concert, with a book by Hugh Wheeler and lyrics by Richard Wilbur.",
+      "events": [
+        {
+          "id": "southbaymt-dcb38be1ed7902c5",
+          "title": "Candide: In Concert",
+          "venue": "Saratoga Civic Theater",
+          "url": "https://southbaymt.com/shows/ticket-sales/candide/",
+          "date": "2027-04-17",
+          "time": "8:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "southbaymt-440b0638efb74b9d",
+          "title": "Candide: In Concert",
+          "venue": "Saratoga Civic Theater",
+          "url": "https://southbaymt.com/shows/ticket-sales/candide/",
+          "date": "2027-04-18",
+          "time": "2:30 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "refreshed": "Watch Stanford men's basketball take on Virginia Tech at a football-themed game, with a football jersey giveaway.",
+      "reviewed": "Watch Stanford take on Virginia Tech in men's basketball. The football-themed game includes a football jersey giveaway.",
+      "events": [
+        {
+          "id": "inbound-236acc260e062786",
+          "title": "Football Fun at Maples: Stanford Men's Basketball vs. Virginia Tech",
+          "venue": "Maples Pavilion",
+          "url": "https://gostanford.com/promotions/mens-basketball-promotions",
+          "date": "2027-02-13",
+          "time": "1:30 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "refreshed": "Watch Stanford Women's Basketball face North Carolina at Maples Pavilion.",
+      "reviewed": "Watch Stanford's women's basketball team face North Carolina at Maples Pavilion.",
+      "events": [
+        {
+          "id": "inbound-fcb3a99a0d2db639",
+          "title": "Stanford Women's Basketball vs. North Carolina",
+          "venue": "Maples Pavilion",
+          "url": "https://gostanford.com/news/2026/10/6/conference-tv-calendar",
+          "date": "2027-01-24",
+          "time": "11:00 AM",
+          "endTime": null
+        }
+      ]
+    }
+  ]
+}

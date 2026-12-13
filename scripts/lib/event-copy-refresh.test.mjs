@@ -504,6 +504,8 @@ const gamesAndPrograms = JSON.parse(readFileSync(new URL("./fixtures/reviewed-ev
 audits.push(gamesAndPrograms);
 const marketsAndStorytime = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-13-markets-and-storytime.json", import.meta.url)));
 audits.push(marketsAndStorytime);
+const libraryBooksAndGames = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-13-library-books-and-games.json", import.meta.url)));
+audits.push(libraryBooksAndGames);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -1332,6 +1334,41 @@ test("market and storytime edits keep revised locations, hours and age limits", 
   assert.deepEqual(polishReviewedEventCopy(noon), noon);
 });
 
+test("library edits retain revised ages, session lengths, times, and volunteer credit", () => {
+  for (const [phrase, before, after] of [
+    ["interactive storytime with stories", "25", "20"],
+    ["preschool storytime in the Orchard Room", "3:30", "2:45"],
+    ["preschool storytime in the Orchard Room", "3–5", "4–6"],
+    ["These 30-minute sessions", "30", "45"],
+    ["This 30-minute storytime features movement", "30", "35"],
+    ["Stories and songs for ages", "1 to 2", "2 to 3"],
+    ["Help beautify the Edenvale library", "$20", "$15"],
+  ]) {
+    const row = libraryBooksAndGames.cases.find(r => r.refreshed.includes(phrase));
+    const revise = text => text.replace(before, after) + " Check in at the desk.";
+    const event = { source: row.source, [row.field]: revise(row.refreshed) };
+    assert.ok(event[row.field].includes(after));
+    const expected = { ...event, [row.field]: revise(row.reviewed) };
+    assert.deepEqual(polishReviewedEventCopy(event), expected);
+    assert.deepEqual(polishReviewedEventCopy(expected), expected);
+  }
+});
+
+test("bookstore previews keep new author and branch details and leave longer announcements intact", () => {
+  const row = libraryBooksAndGames.cases.find(r => r.refreshed.includes("Lilly Lu"));
+  const revise = text => text.replace("Lilly Lu", "Renée O'Connor").replace("Mountain View", "Palo Alto");
+  const event = { source: row.source, blurb: revise(row.refreshed) };
+  assert.deepEqual(polishReviewedEventCopy(event), { ...event, blurb: revise(row.reviewed) });
+  for (const blurb of [
+    event.blurb.replace("Death Wish.", "Death Wish and a Q&A."),
+    event.blurb.replace("evening", "afternoon"),
+    event.blurb.replace("Death Wish", "Another Book"),
+  ]) {
+    const update = { ...event, blurb };
+    assert.deepEqual(polishReviewedEventCopy(update), update);
+  }
+});
+
 test("home game descriptions follow the current opponent without replacing a revised venue or extra details", () => {
   for (const [source, home, opponent, arena] of [
     ["G League", "Santa Cruz Warriors", "South Bay Lakers", "Kaiser Permanente Arena"],
@@ -1443,7 +1480,7 @@ test("reviewed event descriptions preserve registration and walk-in signals", ()
     ...workshopsAndVolunteering.cases, ...libraryAttendanceAndWorkshops.cases,
     ...performancesWorkshopsAndHours.cases, ...ticketsStorytimesAndExhibits.cases, ...presenterClaims.cases,
     ...readingGroupsAndAdmission.cases, ...studySpacesAndCityPrograms.cases, ...gamesAndPrograms.cases,
-    ...marketsAndStorytime.cases,
+    ...marketsAndStorytime.cases, ...libraryBooksAndGames.cases,
   ].filter(r => r.field === "description")) {
     for (const occurrence of row.events) {
       const event = { ...occurrence, source: row.source, description: row.refreshed };
@@ -1905,7 +1942,7 @@ test("December 11–13 copy survives a second normalization pass and stays with 
     ...workshopsAndVolunteering.cases, ...libraryAttendanceAndWorkshops.cases,
     ...performancesWorkshopsAndHours.cases, ...ticketsStorytimesAndExhibits.cases,
     ...readingGroupsAndAdmission.cases, ...studySpacesAndCityPrograms.cases, ...gamesAndPrograms.cases,
-    ...marketsAndStorytime.cases,
+    ...marketsAndStorytime.cases, ...libraryBooksAndGames.cases,
   ]) {
     const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(other), other);
