@@ -4160,7 +4160,7 @@ const CORRECTIONS = [
   },
   // SJSU Athletics lists these home games at the Event Center and links
   // tickets. The campus calendar supplies the start times but omits the arena.
-  // https://sjsuspartans.com/sports/mens-basketball/schedule
+  // https://sjsuspartans.com/sports/mens-basketball/schedule/season/2026-27
   // https://sjsuspartans.com/sports/womens-basketball/schedule/season/2026-27
   // https://sjsuspartans.com/facilities/provident-credit-union-event-center
   // https://sjsuspartans.evenue.net/events/SGWB
@@ -4180,6 +4180,8 @@ const CORRECTIONS = [
     ["2027-01-27", "womens-basketball-san-jose-state-vs-wyoming-5420"],
     // https://sjsuspartans.com/boxscore/8953
     ["2027-02-02", "mens-basketball-san-jose-state-vs-new-mexico-2108"],
+    ["2027-02-06", "womens-basketball-san-jose-state-vs-nevada-9619"],
+    ["2027-02-09", "mens-basketball-san-jose-state-vs-uc-davis"],
   ].map(([date, slug]) => ({
     date,
     matches: event => event.source === "SJSU Events" && event.city === "san-jose" && !event.virtual
@@ -8725,6 +8727,30 @@ const CORRECTIONS = [
       blurb: "Hear Mozart and Beethoven on violin and fortepiano at this noon concert, followed by coffee and an open house.",
     }),
   },
+  // The campus feed drops the two different signup rules and clips the
+  // song cycle's opus number. Both dates are on the center's program.
+  // https://www.sjsu.edu/beethoven/events/upcoming-events.php
+  {
+    date: "2027-02-03",
+    url: "https://events.sjsu.edu/event/beethoven-center-scholar-series-dr-nicholas-chong",
+    facts: event => ({
+      ...(!event.cost && !event.costNote ? { cost: "free" } : {}),
+      registration: event.registration ?? REGISTRATION_REQUIRED,
+      description: event.description || "Musicologist Nicholas Chong discusses his Beethoven research with the center's director, Erica Buurman. A reception and open house follow.",
+    }),
+  },
+  {
+    date: "2027-02-04",
+    url: "https://events.sjsu.edu/event/noontime-concerts-at-the-beethoven-center-series-february-4",
+    facts: event => ({
+      ...(!event.cost && !event.costNote ? { cost: "free" } : {}),
+      registration: event.registration ?? REGISTRATION_NONE,
+    }),
+    copyReplacements: [[
+      /^Performers: Morgan Balfour \(soprano\) and Melinda Lee Masur \(piano\) With lecture by Nicholas Chong \(Rutgers University\) Program -- Lieder by Beethoven: Gellert Lieder, op\.$/,
+      "With Melinda Lee Masur on piano, soprano Morgan Balfour sings Beethoven's Gellert Lieder, Op. 48, and two other songs. Nicholas Chong gives a lecture.",
+    ]],
+  },
   // The open house starts at 1 PM. The free performance begins at 2 PM.
   // https://www.sjsu.edu/beethoven/events/upcoming-events.php
   {
@@ -12039,6 +12065,14 @@ function winterLibrarySchedule(event, date) {
       return date >= "2026-12-21" && date < "2027-01-04"
         ? closedUntil("2027-01-04", "Mon, Jan 4", note) : { note };
     }
+  }
+
+  // The campus calendar includes the final weekend, but Room 560 only
+  // accepts drop-ins Monday through Wednesday. Keep the appointment note.
+  // https://library.sjsu.edu/sjsu-special-collections/sjsu-special-collections-archives
+  if (event.source === "SJSU Events" && date < "2026-12-14"
+      && event.url === "https://events.sjsu.edu/event/something-sensational") {
+    return closedUntil("2026-12-14", "Mon, Dec 14");
   }
 
   // https://www.sjpl.org/holidays/ and https://library.sjsu.edu/library-hours/library-hours

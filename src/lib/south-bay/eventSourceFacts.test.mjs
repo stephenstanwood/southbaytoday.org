@@ -667,6 +667,8 @@ test("SJSU calendar corrections retain verified venue and admission details", ()
     ["2027-01-23", "mens-basketball-san-jose-state-vs-nevada-7249", "2:00 PM"],
     ["2027-01-27", "womens-basketball-san-jose-state-vs-wyoming-5420", "7:00 PM"],
     ["2027-02-02", "mens-basketball-san-jose-state-vs-new-mexico-2108", "7:00 PM"],
+    ["2027-02-06", "womens-basketball-san-jose-state-vs-nevada-9619", "2:00 PM"],
+    ["2027-02-09", "mens-basketball-san-jose-state-vs-uc-davis", "7:30 PM"],
   ]) {
     const listing = {
       source: "SJSU Events",
@@ -699,6 +701,33 @@ test("SJSU calendar corrections retain verified venue and admission details", ()
   assert.equal(concert.attendanceNote, "Tickets are pay what you can.");
   assert.deepEqual(applyVerifiedEventFacts(concert), concert);
   assert.deepEqual(applyVerifiedEventFacts({ ...takacs, date: "2027-01-24" }), { ...takacs, date: "2027-01-24" });
+});
+
+test("only the February 3 Beethoven Center talk needs advance registration", () => {
+  const talk = {
+    source: "SJSU Events", date: "2027-02-03", cost: null, description: "",
+    url: "https://events.sjsu.edu/event/beethoven-center-scholar-series-dr-nicholas-chong",
+  };
+  const concert = {
+    source: "SJSU Events", date: "2027-02-04", cost: null,
+    url: "https://events.sjsu.edu/event/noontime-concerts-at-the-beethoven-center-series-february-4",
+    description: "Performers: Morgan Balfour (soprano) and Melinda Lee Masur (piano) With lecture by Nicholas Chong (Rutgers University) Program -- Lieder by Beethoven: Gellert Lieder, op.",
+  };
+  for (const [listing, registration, program] of [
+    [talk, "required", /Nicholas Chong.*Erica Buurman/],
+    [concert, "none", /Gellert Lieder, Op\. 48/],
+  ]) {
+    const fixed = applyVerifiedEventFacts(listing);
+    assert.equal(fixed.cost, "free");
+    assert.equal(fixed.registration, registration);
+    assert.match(fixed.description, program);
+    assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+    assert.deepEqual(polishReviewedEventCopy(fixed), fixed);
+    const revised = { ...listing, cost: "paid", registration: "closed", description: "Updated program." };
+    assert.deepEqual(applyVerifiedEventFacts(revised), revised);
+    const other = { ...listing, date: "2027-02-05" };
+    assert.deepEqual(applyVerifiedEventFacts(other), other);
+  }
 });
 
 test("STACK interview signup shows both organizer dates and requires a confirmed venue", () => {

@@ -330,6 +330,7 @@ test("campus library exhibits retain their links and source slots through the wi
     ["stanford", "emergent-properties", ["2026-12-19", "2027-01-04", "2027-01-05"], "2027-01-06", "Wed, Jan 6"],
     ["stanford", "a-vision-of-paris-the-roxane-debuisson-collection-at-stanford", ["2026-12-21", "2027-01-03"], "2027-01-04", "Mon, Jan 4"],
     ["stanford", "text-machines-scarlet-thread-of-the-digital-order-1883-2026", ["2026-12-21", "2027-01-03"], "2027-01-04", "Mon, Jan 4"],
+    ["sjsu", "something-sensational", ["2026-12-12", "2026-12-13"], "2026-12-14", "Mon, Dec 14"],
     ["sjsu", "renewal", ["2026-12-24", "2026-12-25"], "2026-12-26", "Sat, Dec 26"],
     ["sjsu", "this-room-holds-the-world", ["2026-12-24", "2026-12-25"], "2026-12-26", "Sat, Dec 26"],
     ["sjsu", "this-room-holds-the-world", ["2027-01-01"], "2027-01-02", "Sat, Jan 2"],
