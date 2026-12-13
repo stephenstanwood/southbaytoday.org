@@ -4357,9 +4357,7 @@ const EDITS = {
         "Get into the holiday spirit with Fratello Marionettes' winter show \"The North Pole Review.\"",
       ],
       [
-        "This music-based production showcases our graceful ice skater Crystal Chandelier, the high-kicking antics of " +
-          "the Russian Trepak Dancers, and a trio of dazzling acrobatic penguins. Puppeteers perform in full view of the audience. " +
-          "Perfect for family events, corporate parties, or any festive gathering.",
+        /This music-based production showcases our graceful ice skater Crystal Chandelier, the high-kicking antics of the Russian Trepak Dancers, and a trio of dazzling acrobatic penguins\. Puppeteers perform in full view of the audience\.(?: Perfect for family events, corporate parties, or any festive gathering\.)?/g,
         "The music-based show features ice skater Crystal Chandelier, the high-kicking Russian Trepak Dancers, " +
           "and a trio of acrobatic penguins. The puppeteers perform in full view of the audience.",
       ],
@@ -5329,6 +5327,16 @@ const EDITS = {
           "robots navigate through twists, turns, jumps, drops, and more!",
         "Write code to guide Sphero robots through an obstacle course with twists, turns, jumps, and drops.",
       ],
+      [
+        "(A slightly longer session may be permitted, provided there are no other participants.)",
+        "If there are no other participants, the session may run a little longer.",
+      ],
+      [
+        "We'll move and groove to our action songs using shakers, tapping sticks, scarves, and more, and listen to fun " +
+          "and educational stories. We will also meet our favorite Teddy Bear.",
+        "Families use shakers, tapping sticks, scarves, and more as they move to action songs. They'll also listen to " +
+          "stories and meet the group's favorite Teddy Bear.",
+      ],
     ],
     blurb: [
       [
@@ -6209,6 +6217,44 @@ const EDITS = {
         "In \"Deep Unlearning,\" Timnit Gebru describes her experiences as a refugee and a Black woman in STEM. She shares her vision " +
           "for more equitable technology designed around people's needs.",
       ],
+      [
+        "Basil Baccouche joins us with his riveting true story of Norman Shumway, the Stanford doctor who pioneered the " +
+          "heart transplant—an operation that caused a media firestorm, saved countless lives, and forced us to change " +
+          "what it means to die.",
+        "Basil Baccouche tells the story of Norman Shumway, the Stanford doctor who pioneered the heart transplant. The " +
+          "operation sparked a media firestorm, saved countless lives, and changed how we define death.",
+      ],
+      [
+        "Calling dystopian fiction fans of all ages! We are delighted to welcome Neal Shusterman back to Kepler's to " +
+          "celebrate Rising Thunder, the long-awaited prequel to the New York Times bestselling Arc of a Scythe series.",
+        "Neal Shusterman returns to Kepler's to celebrate \"Rising Thunder,\" the long-awaited prequel to the New York " +
+          "Times bestselling \"Arc of a Scythe\" series. Dystopian fiction fans of all ages are welcome.",
+      ],
+      [
+        "Janet Lansbury, the go-to parenting expert behind the #1 podcast Unruffled and author of No Bad Kids, joins us " +
+          "with her essential guide to caring for, understanding, comforting, and bonding with infants and toddlers.",
+        "Janet Lansbury is the parenting expert behind the #1 podcast \"Unruffled\" and the author of \"No Bad Kids.\" She " +
+          "shares her guide to caring for, understanding, comforting, and bonding with infants and toddlers.",
+      ],
+      [
+        "Join us as communication expert Matt Abrahams helps us master the art of thinking on our feet and speaking " +
+          "with confidence.",
+        "Communication expert Matt Abrahams shows you how to think on your feet and speak with confidence.",
+      ],
+      [
+        "Celebrate Kepler's annual holiday party at the bookstore with festive drinks, sweets and gift wrapping.",
+        "Kepler's annual holiday party at the bookstore includes festive drinks, sweets, and gift wrapping.",
+      ],
+      [
+        "off purchases that day; shipping and memberships are excluded.",
+        "off purchases that day. The discount excludes shipping and memberships.",
+      ],
+      [
+        "Kepler's is overjoyed to welcome Pico Iyer back to discuss The Messenger in White, his life-affirming memoir " +
+          "on the challenges—and unexpected grace—of caregiving and facing mortality.",
+        "Pico Iyer returns to Kepler's to discuss \"The Messenger in White,\" his memoir about the challenges and " +
+          "unexpected grace of caregiving and facing mortality.",
+      ],
     ],
     blurb: [
       ["Meet Timnit Gebru in conversation with Haben Girma as she discusses her book Deep Unlearning and her path as a refugee in STEM.", "Hear Timnit Gebru talk with Haben Girma about Deep Unlearning and her path as a refugee in STEM."],
@@ -7006,6 +7052,16 @@ const EDITS = {
         "We will be reading seasonal books, and maybe even sing a couple of songs!",
         "We will read seasonal books and may sing a couple of songs.",
       ],
+      [
+        "Join us for fun stories, rhymes, fingerplays and songs in Mandarin!",
+        "Enjoy stories, rhymes, fingerplays, and songs in Mandarin.",
+      ],
+      [
+        "Join us for a very special storytime presented by Santa's Helpers! We will read seasonal books and may sing a " +
+          "couple of songs. This storytime is suitable for all ages! Catch one last storytime before the year ends!",
+        "Join Santa's Helpers for one last storytime before the year ends. They'll read seasonal books and may sing a " +
+          "couple of songs. All ages are welcome.",
+      ],
       ["as we countdown to a new year", "as we count down to the new year"],
       [
         "We will have a variety of board games and card games suitable for ages from 6 to adult.",
@@ -7352,6 +7408,11 @@ const EDITS = {
         "We'll meet on Monday, December 14, at 3:30 PM in the Program Room.$1 Please read the book before the meeting. We'll discuss it and build with LEGO bricks.",
       ],
       ["build up your self-confidence reading to a patient and furry listener.", "build confidence by reading to a patient, furry listener."],
+      [
+        "Buddy up with a furry friend and read aloud from your favorite book! Practice your reading skills and build " +
+          "confidence by reading to a patient, furry listener.",
+        "Children can build confidence by reading aloud from a favorite book to a patient, furry listener.",
+      ],
       ["in person at the Children's Reference Desk, and may register", "in person at the Children's Reference Desk and may register"],
       [
         "Come practice meditation for 20 minutes and ask questions for 10 minutes with instructor Manisha.",
@@ -7854,6 +7915,10 @@ const EDITS = {
       [
         "on Thursday, January 14 to view photos of notable plant and nature excursions during the previous year.",
         "on Thursday, January 14, to see photos from last year's nature outings.",
+      ],
+      [
+        /This year, we will meet in person on ([A-Z][a-z]+day, [A-Z][a-z]+ \d{1,2}), to see photos from last year's nature outings\./g,
+        "On $1, the group will meet in person to see photos from the previous year's nature outings.",
       ],
       [
         "Join us early for our social hour, 6:00-6:55 pm, to mingle with like-minded nature enthusiasts. The main program starts " +
@@ -8915,6 +8980,22 @@ const EDITS = {
         "Learn more about them at www.clorofil.org.",
         "Learn more about Clorofil at www.clorofil.org.",
       ],
+      [/\bProject Humane Kind(?= at the Palo Alto Children's Library| (?:teaches|promotes) compassion and respect for living beings)/g, "Project HumaneKind"],
+      [
+        "Join Project HumaneKind at the Palo Alto Children's Library as we meet Clorofil's Isabelle Cnudde and one of " +
+          "her feathered friends. Come discover their natural behaviors, their big personalities, and what makes them " +
+          "such cool animals.",
+        "Join Project HumaneKind at the Palo Alto Children's Library to meet Clorofil's Isabelle Cnudde and one of her " +
+          "chickens. Learn about chickens' natural behavior and distinct personalities.",
+      ],
+      [
+        "Project HumaneKind teaches compassion and respect for living beings. Through humane education, they combat " +
+          "cruelty and indifference and bring awareness to the intelligent, social, and emotional depths of our fellow " +
+          "animals. Visit them online at www.projecthumanekind.org.",
+        "Project HumaneKind promotes compassion and respect for living beings. The group works to prevent cruelty and " +
+          "indifference by teaching people about animals' intelligence, social lives, and emotions. Visit " +
+          "www.projecthumanekind.org.",
+      ],
       [
         "Each session is 30 minutes of sitting meditation and 15 minutes of releasing meditation followed by 15 minutes of group sharing and Q&A.",
         "Each session includes 30 minutes of sitting meditation and 15 minutes of releasing meditation, followed by 15 minutes of group sharing and Q&A.",
@@ -9154,6 +9235,15 @@ const EDITS = {
       [
         PALO_ALTO_MACHINE_AVAILABILITY,
         "Sewing machines are limited and available on a first-come, first-served basis.",
+      ],
+      [
+        "Do you have a sewing project but need the equipment and space? Want to learn how to use a sewing machine? Open " +
+          "Sewing Studio welcomes beginners and gives experienced sewists time and space to work on their projects. We " +
+          "will have sewing machines, table space, fabric scraps, and tools available for attendees. Bring your own " +
+          "projects and have fun! Note: Teens and adults only.",
+        "Open Sewing Studio is for teens and adults only. Beginners and experienced sewists can bring their own " +
+          "projects. You can also learn to use a sewing machine. The library provides sewing machines, table space, " +
+          "fabric scraps, and tools.",
       ],
       ["and beyond. Keep on hand all", "and beyond. Keep them on hand all"],
       ["کتاب‌های کودک، آناهیتا تمدن ، به ما بپیوندیددر این برنامه با", "کتاب‌های کودک، آناهیتا تمدن، به ما بپیوندید. در این برنامه با"],

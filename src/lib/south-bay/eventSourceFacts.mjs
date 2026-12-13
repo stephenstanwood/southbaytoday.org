@@ -9589,7 +9589,7 @@ const CORRECTIONS = [
     date: "2026-12-13", url: "https://www.keplers.org/upcoming-events-internal/holiday-party-2026",
     facts: {
       venue: "Kepler's Books", locality: "Menlo Park", cost: "free",
-      description: "Celebrate Kepler's annual holiday party at the bookstore with festive drinks, sweets and gift wrapping. Active members receive an additional 10% off purchases that day; shipping and memberships are excluded.",
+      description: "Kepler's annual holiday party at the bookstore includes festive drinks, sweets, and gift wrapping. Active members receive an additional 10% off purchases that day. The discount excludes shipping and memberships.",
       blurb: "Visit Kepler's Books for its annual holiday party, with festive drinks, sweets and gift wrapping.",
     },
   },

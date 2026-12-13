@@ -520,6 +520,8 @@ const libraryAndTenantHelp = JSON.parse(readFileSync(new URL("./fixtures/reviewe
 audits.push(libraryAndTenantHelp);
 const libraryActivitiesAndHike = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-13-library-activities-and-hike.json", import.meta.url)));
 audits.push(libraryActivitiesAndHike);
+const keplersAndLibraryPrograms = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-13-keplers-and-library-programs.json", import.meta.url)));
+audits.push(keplersAndLibraryPrograms);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -1411,6 +1413,29 @@ test("retained tour and parking notes survive verification once, with later inst
   }
 });
 
+test("the verified Kepler's holiday party keeps the reviewed discount and exclusions", () => {
+  const row = keplersAndLibraryPrograms.cases.find(r => r.events[0].title === "Kepler's Annual Holiday Party");
+  const verified = applyVerifiedEventFacts({ ...row.events[0], source: row.source, description: row.refreshed });
+  assert.equal(verified.description, row.reviewed);
+  assert.deepEqual(polishReviewedEventCopy(verified), verified);
+});
+
+test("bookstore and library copy keeps updated discounts, dates, age limits, and session lengths", () => {
+  for (const [before, after] of [
+    ["10% off", "15% off"],
+    ["Thursday, January 14", "Friday, January 15"],
+    ["Teens and adults only.", "Adults only."],
+    ["1.5 hours", "2 hours"],
+  ]) {
+    const row = keplersAndLibraryPrograms.cases.find(r => r.refreshed.includes(before));
+    const event = { ...row.events[0], source: row.source, description: row.refreshed.replace(before, after) };
+    const reviewed = polishReviewedEventCopy(event);
+    assert.ok(reviewed.description.includes(after));
+    assert.ok(!reviewed.description.includes(before));
+    assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
+  }
+});
+
 test("library descriptions keep revised rooms, books, and registration requirements", () => {
   for (const [before, after] of [
     ["201B", "209A"], ["The Storm by Cynthia Rylant", "Stargirl by Jerry Spinelli"],
@@ -1680,6 +1705,7 @@ test("reviewed event descriptions preserve registration and walk-in signals", ()
     ...marketsAndStorytime.cases, ...libraryBooksAndGames.cases, ...campbellLibrary.cases,
     ...screeningConcertAndBasketball.cases, ...craftsAndGames.cases, ...storytimesCraftsAndFunRun.cases,
     ...libraryAndCommunityEvents.cases, ...libraryAndTenantHelp.cases, ...libraryActivitiesAndHike.cases,
+    ...keplersAndLibraryPrograms.cases,
   ].filter(r => r.field === "description")) {
     for (const occurrence of row.events) {
       const event = { ...occurrence, source: row.source, description: row.refreshed };
@@ -2144,6 +2170,7 @@ test("December 11–13 copy survives a second normalization pass and stays with 
     ...marketsAndStorytime.cases, ...libraryBooksAndGames.cases, ...campbellLibrary.cases,
     ...screeningConcertAndBasketball.cases, ...craftsAndGames.cases, ...storytimesCraftsAndFunRun.cases,
     ...libraryAndCommunityEvents.cases, ...libraryAndTenantHelp.cases, ...libraryActivitiesAndHike.cases,
+    ...keplersAndLibraryPrograms.cases,
   ]) {
     const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(other), other);
@@ -3015,7 +3042,7 @@ test("afternoon copy repairs preserve revised source facts and publisher scope",
       endTime: "12:00 PM", registration: "required", cost: "paid", costNote: "$25",
     };
     const next = polishReviewedEventCopy(original);
-    assert.deepEqual(next, { ...original, [row.field]: revise(row.reviewed) + suffix });
+    assert.deepEqual(next, { ...original, [row.field]: latestReviewedField(row.field, revise(row.reviewed), row.source) + suffix });
     assert.deepEqual(numbers(next[row.field]), numbers(original[row.field]));
     assert.deepEqual(identifiers(next[row.field]), identifiers(original[row.field]));
     assert.deepEqual(polishReviewedEventCopy(next), next);
