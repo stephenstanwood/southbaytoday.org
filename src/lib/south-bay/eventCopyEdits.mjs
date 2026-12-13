@@ -219,6 +219,11 @@ const SJPL_EDENVALE_CAPACITY_EDIT = [
   /This event will be happening at the Edenvale Branch Library and will be limited to the first ([\w-]+) participants only\./g,
   "The session at Edenvale Branch Library is limited to the first $1 participants.",
 ];
+const SJPL_GRAHAM_CRACKER_STATION_EDIT = [
+  /Our graham cracker house station will be first-come, first-served; while supplies last\. Tickets will be available at the Information Desk (\d+) minutes before the program begins\./g,
+  "The graham cracker house station is open on a first-come, first-served basis while supplies last. " +
+    "Tickets are available at the information desk $1 minutes before the program begins.",
+];
 const SJPL_BRANCH_BUDDY_TASKS = [
   "Book cover cleaning – Use disinfecting wipes to reinvigorate dingy books.",
   "Bookshelves – Dust shelves and organize library materials.",
@@ -651,6 +656,7 @@ const EDITS = {
     attendanceNote: [
       ["Drop-ins subject to availability.", "Drop-ins are subject to availability."],
       SJPL_EDENVALE_CAPACITY_EDIT,
+      SJPL_GRAHAM_CRACKER_STATION_EDIT,
       SJPL_FRONT_DESK_TICKET_EDIT,
       ...appendedNoteEdits(
         "Appointments are optional. Walk-ins may start between 3 and 4:30 PM if space is available.",
@@ -745,6 +751,7 @@ const EDITS = {
     ],
     description: [
       SJPL_EDENVALE_CAPACITY_EDIT,
+      SJPL_GRAHAM_CRACKER_STATION_EDIT,
       [
         "Santa will be making a special appearance at the library to hear from all the children visiting. " +
           "Have your Christmas wishes ready to share with him. " +
@@ -1369,6 +1376,24 @@ const EDITS = {
       [
         "*A laptop, smartphone or iPad is recommended for the hands-on portion of the workshop but is not required. Participants who wish to follow along are encouraged to create a free ChatGPT account beforehand. *Participants may bring their own laptop, smartphone, or iPad. Library iPads will be provided for participants who do not have a device.",
         "A laptop, smartphone, or iPad is recommended for hands-on practice. The library will provide iPads for anyone without a device. If you'd like to follow along, consider creating a free ChatGPT account beforehand.",
+      ],
+      [
+        /Enjoy the Winter Holidays with us! We will have a graham cracker house station, crafts for the whole family and photos with Santa!(?= The graham cracker house station is open)/g,
+        "Celebrate the winter holidays with family crafts and photos with Santa.",
+      ],
+      [
+        /Please note Santa will be available for photos from (\d{1,2}:\d{2} [AP]M) to (\d{1,2}:\d{2} [AP]M) but he will try to accommodate as many children as possible\./g,
+        "Santa will pose for photos from $1 to $2. He'll try to see as many children as possible.",
+      ],
+      [
+        "Children will receive a winter goodie bag and a free book. Don't forget to bring your cameras and have your Holiday " +
+          "wishes ready to share with him. All while supplies last.",
+        "Bring your camera and have your holiday wishes ready to share with Santa. Children can take home a winter goodie bag " +
+          "and a free book while supplies last.",
+      ],
+      [
+        "Treats are generously sponsored by the Friends of the Edenvale Branch Library.",
+        "The Friends of the Edenvale Branch Library sponsor the treats.",
       ],
       [
         "Celebrate the Winter Holidays with fun activities, arts & crafts, games, prize drawings, and balloon art.",
@@ -2192,6 +2217,15 @@ const EDITS = {
         /More information coming(?:\.{3}|…) More Details: Free! Space is limited [-–] tickets will be available at the desk (\d+) minutes in advance of the program\. All individuals attending must be present to receive their ticket\./g,
         "Admission is free and space is limited. Tickets are available at the desk $1 minutes before the class. Everyone attending must be present to get a ticket.",
       ],
+      [
+        /Schedule: Thursdays, (\d{1,2}:\d{2} [AP]M) - (\d{1,2}:\d{2} [AP]M)\./g,
+        "Classes meet on Thursdays from $1 to $2.",
+      ],
+      [
+        /Admission is free and space is limited\.(?= Tickets are available at the desk \d+ minutes before the class\.)/g,
+        "Admission is free, but space is limited.",
+      ],
+      ["First-time participants will need to sign a waiver form.", "First-time participants must sign a waiver."],
       ["In this dual focused workshop a SJPL Works Business Librarian help you learn", "In this dual-focused workshop, an SJPL Works business librarian helps you learn"],
       ["Interviewing can be very high stress and nerve racking experience.", "Interviewing can be a very high-stress and nerve-racking experience."],
       [
@@ -3148,6 +3182,10 @@ const EDITS = {
         /Volunteers must commit to the full session \((\d{1,2}:\d{2} [AP]M) [-–] (\d{1,2}:\d{2} [AP]M)\)\./g,
         "Volunteers must commit to the full session, from $1 to $2.",
       ],
+      [
+        /Do you have library fines, need volunteer hours, or just want to help beautify your local library branch\? Join us at the Vineland Branch Library! Fines are forgiven at the rate of (\$\d+(?:\.\d{1,2})?)\/hr\./g,
+        "Help spruce up Vineland Branch Library and earn volunteer hours. The library credits $1 toward your fines for each hour you volunteer.",
+      ],
       ["gaining service hours for school/work", "gaining service hours for school or work"],
       [
         /^Every now and then, libraries need a little extra love from the communities they serve\. Register to volunteer away your library fines at a rate of (\$\d+(?:\.\d{2})?) per hour by helping us tidy and clean the Evergreen library as a Branch Buddy\. This is a perfect opportunity for anyone interested in volunteering away their library fines or gaining service hours for school or work\. You do not need to have fines to participate\./g,
@@ -3897,8 +3935,8 @@ const EDITS = {
         "Two group leaders guide discussions on weekly topics. A basic understanding of English is required. The group helps learners practice speaking and feel more comfortable using English.",
       ],
       [
-        "Parents & caregivers: bring your little ones ages 5 and younger to a playdate at the Library! Kids will discover new toys and activities while adults will have a chance to chat and get acquainted while sipping tea.",
-        "Parents and caregivers can bring kids ages 5 and younger to a library playdate. Kids can try new toys and activities while adults sip tea and get to know one another.",
+        /Parents & caregivers: bring your little ones ages (\d+) and younger to a playdate at the Library! Kids will discover new toys and activities while adults will have a chance to chat and get acquainted while sipping (tea|coffee)\./g,
+        "Parents and caregivers can bring kids ages $1 and younger to a library playdate. Kids can try new toys and activities while adults sip $2 and get to know one another.",
       ],
       [
         "Spanish Language Learners are welcome to join and practice conversational skills.",
@@ -4158,6 +4196,10 @@ const EDITS = {
       [
         "HICAP Counselors do not sell or endorse and are not affiliated with any insurance companies.",
         "HICAP counselors do not sell insurance, endorse insurance companies, or have ties to insurers.",
+      ],
+      [
+        "HICAP's goal is to inform and educate the community so that individuals can make an informed decision about their healthcare options.",
+        "HICAP aims to help people make informed choices about their health care.",
       ],
       [
         "In celebration of National STEM/STEAM Day celebrated on November 8, we welcome you to join us to explore " +
@@ -4537,8 +4579,8 @@ const EDITS = {
           "bilingual literacy and a love of reading, especially for students in dual-language immersion programs.",
       ],
       [
-        "Our library volunteer Ms. Jenny will be available in the children's picture book area to read picture books to children.",
-        "Library volunteer Ms. Jenny will read aloud to children in the picture book area.",
+        /Our library volunteer Ms\. (Jenny|Lincy) will be available in the children's picture book area to read picture books to children\./g,
+        "Library volunteer Ms. $1 will read aloud to children in the picture book area.",
       ],
       [
         "Children ages 8-14 are invited to this fun, in-person introduction to stop motion animation. Participants will use the " +
@@ -4600,6 +4642,17 @@ const EDITS = {
         "Participating in the Reading to Children program is a great way for children to develop their imagination and spark a love for " +
           "books, reading and learning.",
         "Reading to Children helps young listeners use their imaginations and develop a love of books, reading, and learning.",
+      ],
+      [
+        "Participating in the Reading to Children program is a great way for children to develop their imagination and spark a love for " +
+          "books, reading, and learning. Children will enjoy one-on-one or small-group interactions with our librarian. " +
+          "Kids are also welcome to practice reading aloud. Reading to Children will take place in the Children's Area.",
+        "Reading to Children helps young listeners use their imaginations and develop a love of books, reading, and learning. " +
+          "In the Children's Area, a librarian reads with children one-on-one or in small groups. Children can also practice reading aloud.",
+      ],
+      [
+        /Students can bring their favorite book or choose from the available selection at the (Cambrian|Joyce Ellington|West Valley) Branch Library\./g,
+        "Students can bring a favorite book or choose one at $1 Branch Library.",
       ],
       [
         "Resumes and job position descriptions are reviewed in advance.",
@@ -5321,6 +5374,34 @@ const EDITS = {
         /Free, (\d+)-person maximum\. Storytime tickets are required\. A second event, Infant and Toddler Storytime B, will start at (\d{1,2}:\d{2}) for those who couldn't get into this session\./g,
         "This session is free and limited to $1 people. Storytime tickets are required. If you can't get a spot, Infant and " +
           "Toddler Storytime B starts at $2.",
+      ],
+      [
+        /It is strongly recommended that everyone \(ages (\d+)\+\) wear a mask for indoor programming\./g,
+        "Masks are strongly recommended for everyone ages $1 and up during indoor programs.",
+      ],
+      [
+        /Join us for a monthly interactive robotics demonstration presented by First Tech Challenge \(FTC\) Team (\d+) from Bellarmine College Preparatory School\./g,
+        "First Tech Challenge (FTC) Team $1 from Bellarmine College Preparatory School gives a monthly robotics demonstration.",
+      ],
+      [
+        "Watch these high-tech devices perform a variety of tasks, or take a controller and try maneuvering one yourself! " +
+          "You'll learn about all aspects of robots, from the parts that affect their capabilities to the programs that direct their behavior.",
+        "Watch the robots perform different tasks or take a controller and try steering one yourself. " +
+          "Learn how the robots' parts and programming determine what they can do.",
+      ],
+      [
+        "Join us every Thursday afternoon for a new STEAM adventure for young scientists and their caregivers, " +
+          "from robots to engineering to science to making.",
+        "Young scientists and their caregivers explore robotics, engineering, and science through a new hands-on STEAM activity each Thursday afternoon.",
+      ],
+      [
+        /December (\d+) - Shapes; December (\d+) - Code & Go Robot Mice; December (\d+) - Gingerbread Architecture; December (\d+) & (\d+) - Canceled for Winter Break\./g,
+        "Try Shapes on December $1, Code & Go Robot Mice on December $2, and Gingerbread Architecture on December $3. " +
+          "There are no sessions on December $4 or $5 because of winter break.",
+      ],
+      [
+        /Appropriate for ages (\d+) to (\d+)\. To prevent overcrowding, this program is held three times, with identical sessions at (\d{1,2}:\d{2}, \d{1,2}:\d{2}, and \d{1,2}:\d{2} [ap]\.m\.)/g,
+        "The activities are suitable for ages $1 to $2. To prevent overcrowding, the library offers identical sessions at $3",
       ],
       [
         "Roll up, down, and all around our obstacle course with Sphero robots! You write the code that lets these rolling " +
@@ -6129,6 +6210,18 @@ const EDITS = {
       [
         "Sing, move, and listen to stories with the whole family at Tully Library's storytime, which welcomes a mix of ages.",
         "Families with children of different ages can sing, move, and listen to stories at Tully Library.",
+      ],
+      [
+        /Help beautify the branch by volunteering, and have your library fines forgiven at a rate of (\$\d+(?:\.\d{1,2})?) per hour\./g,
+        "Help spruce up the branch and work off library fines at $1 per hour.",
+      ],
+      [
+        "Build a graham cracker house, make family crafts, and get your photo taken with Santa, with house kits first-come, first-served while supplies last.",
+        "Make crafts with your family and take photos with Santa. Graham cracker house kits are available on a first-come, first-served basis while supplies last.",
+      ],
+      [
+        "Watch Bellarmine's FTC robotics team demo their robots and take a controller to try maneuvering one yourself.",
+        "Watch Bellarmine's FTC robotics team demonstrate its robots, then try steering one yourself.",
       ],
       [
         "Help beautify the Edenvale library and work off your fines",
@@ -8878,6 +8971,14 @@ const EDITS = {
           "stories.",
       ],
       [
+        /Make a 3D collage at a monthly art project for ages (\d+) and up, held on third Sundays\./g,
+        "Make a 3D collage at an art workshop for ages $1 and up. The group meets on the third Sunday of each month.",
+      ],
+      [
+        "Hear Todd and Sherry Bevis share special moments from thirty years of travel and celebrate the travel community that joined them along the way.",
+        "Hear Todd and Sherry Bevis share memories from thirty years of travel and celebrate their community of fellow travelers.",
+      ],
+      [
         "Bring your toddler to Campbell Library for Wednesday morning stories and songs in a storytime made for little ones.",
         "Bring your toddler to Campbell Library on Wednesday mornings for stories and songs.",
       ],
@@ -9885,6 +9986,10 @@ const EDITS = {
           "afternoons.",
       ],
       [
+        "Join tree and sustainability themed activities and pick up resources for taking action on environmental issues.",
+        "Explore trees and sustainability through festival activities and pick up resources to help protect the environment.",
+      ],
+      [
         "Hand sew a flower pin you can wear as a brooch or clip to a backpack, in a workshop for teens and adults.",
         "Teens and adults can hand-sew a flower pin to wear as a brooch or attach to a backpack.",
       ],
@@ -10218,6 +10323,10 @@ const EDITS = {
       [
         /Help clear invasive, non-native plants from the park on a volunteer workday; teens (\d+) and older can join solo, while ages (\d+) to (\d+) need an adult\./g,
         "Help clear invasive, non-native plants from the park. Volunteers $1 and older can work independently. An adult must accompany volunteers ages $2 to $3.",
+      ],
+      [
+        "Watch a high school robotics team demo its competition robot, hear how it was designed and programmed, then take the controls and drive it.",
+        "Watch a high school robotics team demonstrate its competition robot. Hear how it was designed and programmed, then take the controls and drive it.",
       ],
       [
         "Listen to winter storytime with pop-up books, then browse a winter-themed pop-up collection; blankets and stuffies are welcome.",

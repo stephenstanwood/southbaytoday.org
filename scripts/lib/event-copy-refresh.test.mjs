@@ -524,6 +524,8 @@ const keplersAndLibraryPrograms = JSON.parse(readFileSync(new URL("./fixtures/re
 audits.push(keplersAndLibraryPrograms);
 const libraryCraftsAndFestival = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-13-library-crafts-and-festival.json", import.meta.url)));
 audits.push(libraryCraftsAndFestival);
+const holidayAndLibraryPrograms = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-13-holiday-and-library-programs.json", import.meta.url)));
+audits.push(holidayAndLibraryPrograms);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -1451,6 +1453,25 @@ test("bookstore and library copy keeps updated discounts, dates, age limits, and
   }
 });
 
+test("library edits keep revised ticket times, hourly credits, age limits and winter schedules", () => {
+  const update = text => text.replaceAll("30 minutes", "45 minutes").replaceAll("4:15 PM", "4:25 PM")
+    .replaceAll("5:45 PM", "5:55 PM").replaceAll("$20", "$12.50").replaceAll("under 15", "under 16")
+    .replaceAll("ages 5 and younger", "ages 4 and younger").replaceAll("Team 23222", "Team 43210")
+    .replaceAll("December 17", "December 16").replaceAll("December 24", "December 23")
+    .replaceAll("5:30 p.m.", "5:45 p.m.").replaceAll("ages 13 and up", "ages 16 and up");
+  for (const row of holidayAndLibraryPrograms.cases) {
+    const revised = update(row.refreshed);
+    if (revised === row.refreshed) continue;
+    const event = { ...row.events[0], source: row.source, [row.field]: revised };
+    assert.deepEqual(polishReviewedEventCopy(event), { ...event, [row.field]: update(row.reviewed) });
+  }
+  const winter = holidayAndLibraryPrograms.cases.find(row => row.events[0].title === "Junior STEAM Club");
+  const changed = winter.refreshed.replace("Canceled for Winter Break", "Snowflake Science");
+  const { description } = polishReviewedEventCopy({ source: winter.source, description: changed });
+  assert.match(description, /December 24 & 31 - Snowflake Science/);
+  assert.doesNotMatch(description, /winter break|no sessions/i);
+});
+
 test("library copy follows the current session length, age limit, and exhibitor policy", () => {
   const descriptionFor = title => libraryCraftsAndFestival.cases.find(row => row.events[0].title === title);
   const storytime = descriptionFor("Bilingual Mandarin Family Storytime");
@@ -1737,7 +1758,7 @@ test("reviewed event descriptions preserve registration and walk-in signals", ()
     ...marketsAndStorytime.cases, ...libraryBooksAndGames.cases, ...campbellLibrary.cases,
     ...screeningConcertAndBasketball.cases, ...craftsAndGames.cases, ...storytimesCraftsAndFunRun.cases,
     ...libraryAndCommunityEvents.cases, ...libraryAndTenantHelp.cases, ...libraryActivitiesAndHike.cases,
-    ...keplersAndLibraryPrograms.cases, ...libraryCraftsAndFestival.cases,
+    ...keplersAndLibraryPrograms.cases, ...libraryCraftsAndFestival.cases, ...holidayAndLibraryPrograms.cases,
   ].filter(r => r.field === "description")) {
     for (const occurrence of row.events) {
       const event = { ...occurrence, source: row.source, description: row.refreshed };
@@ -2202,7 +2223,7 @@ test("December 11–13 copy survives a second normalization pass and stays with 
     ...marketsAndStorytime.cases, ...libraryBooksAndGames.cases, ...campbellLibrary.cases,
     ...screeningConcertAndBasketball.cases, ...craftsAndGames.cases, ...storytimesCraftsAndFunRun.cases,
     ...libraryAndCommunityEvents.cases, ...libraryAndTenantHelp.cases, ...libraryActivitiesAndHike.cases,
-    ...keplersAndLibraryPrograms.cases, ...libraryCraftsAndFestival.cases,
+    ...keplersAndLibraryPrograms.cases, ...libraryCraftsAndFestival.cases, ...holidayAndLibraryPrograms.cases,
   ]) {
     const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(other), other);
@@ -2990,9 +3011,12 @@ test("library demo and reading repairs preserve revised limits, contacts and pub
 });
 
 test("markup repairs preserve revised appointments, contacts, notices and publisher scope", () => {
+  // A changed notice must survive even when the old goal has a shorter reviewed version.
+  const goal = holidayAndLibraryPrograms.priorPhraseEdits.find(edit => edit.before.startsWith("HICAP's goal"));
+  const revisedGoal = goal.before.replace("HICAP's goal", "HICAP's updated goal");
   const revise = text => text.replaceAll("350-3239", "350-9876")
     .replaceAll("8 AM", "9 AM").replaceAll("5 PM", "4 PM").replaceAll("Room 201A", "Room 302B")
-    .replaceAll("HICAP's goal is to inform and educate", "HICAP's updated goal is to inform and educate");
+    .replaceAll(goal.before, revisedGoal).replaceAll(goal.after, revisedGoal);
   const suffix = " Registration required; ages 18+; contact updated@example.org. See https://example.org/new.";
   for (const row of november7MarkupFixture.cases) {
     const original = {
