@@ -2688,6 +2688,10 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#c026d3",
     url: "https://palona.ai",
   },
+  // Jane Street was both the first customer and the lead investor in August.
+  // The shipped systems also run non-transformer models, including Mamba.
+  // https://www.globenewswire.com/news-release/2026/08/18/3347095/0/en/etched-raises-700m-at-a-21b-valuation-and-completes-first-customer-delivery-to-jane-street.html
+  // https://www.etched.com/progress/from-zero-to-one
   {
     id: "etched-aug-2026",
     name: "Etched",
@@ -2697,7 +2701,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     amount: "$700M",
     date: "2026-08-18",
     tagline:
-      "Four weeks after closing a $300M Series C at $10.3B, Etched raised $700M more at $21B — and the thing that changed in between was a customer. Jane Street, the quantitative trading firm, tested Etched's first shipped cluster against its most demanding workloads, installed a rack in its own data center, and then led the round; Kleiner Perkins, Sequoia, Andreessen Horowitz, Tiger Global, Bain Capital Ventures, Blackstone, Neo, Stripes, Primary, and Positive Sum followed. Etched's bet since 2022 has been that transformers won, so the chip should only do transformers: the Sohu design drops everything a general-purpose GPU carries for other workloads, and the company added a dedicated prefill chip and a cluster-scale memory architecture alongside it. It manufactured its first homegrown silicon with TSMC in June against roughly $1B in booked orders, and runs production out of an 80,000-square-foot San José facility minutes from headquarters.",
+      "Etched raised another $700M at a $21B valuation less than a month after its $300M Series C. Jane Street, the trading firm that became Etched’s first customer, led the round after testing the hardware and installing a rack in its data center. Kleiner Perkins, Sequoia, Andreessen Horowitz, Tiger Global, Bain Capital Ventures, Blackstone, Neo, Stripes, Primary and Positive Sum also invested. Etched said it had signed more than $1B in customer contracts. Its systems run both transformer models and other designs such as Mamba.",
     color: "#7c3aed",
     url: "https://etched.com",
   },
@@ -3702,6 +3706,13 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#1e40af",
     url: "https://upscale.com/blogs/from-100m-seed-to-unicorn-in-months-upscale-ai-closes-oversubscribed-200m-series-a-to-build-the-first-pure-play-ai-networking-company",
   },
+  // Etched identifies San José as its headquarters. The July release locates
+  // the separate production and prototyping facility in Milpitas. Sequoia and
+  // Etched list three co-founders.
+  // https://www.globenewswire.com/news-release/2026/06/30/3319922/0/en/Etched-Emerges-From-Stealth-With-Working-Chip-800M-Raised-and-Over-1B-in-Customer-Contracts.html
+  // https://www.globenewswire.com/news-release/2026/07/23/3332366/0/en/etched-raises-300m-at-a-10-3-billion-valuation-to-scale-production-of-frontier-scale-inference-hardware.html
+  // https://sequoiacap.com/companies/etched
+  // https://www.etched.com/
   {
     id: "etched",
     name: "Etched",
@@ -3710,7 +3721,8 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     round: "Series C",
     amount: "$300M",
     date: "2026-07-23",
-    tagline: "AI inference chips purpose-built for transformer models — the 'Sohu' chip does only what transformers need, delivering dramatic efficiency gains over general-purpose GPUs. The $300M Series C, led by Sequoia with a16z, Jane Street, and SK Hynix joining, values Etched at $10.3B — roughly double its December mark in about seven months — against some $1B in inference-chip orders. Founded 2022 by two Harvard dropouts; recently opened an 80,000-sq-ft San José facility minutes from HQ to scale production. Going after Nvidia from San José.",
+    tagline:
+      "Gavin Uberti, Robert Wachen and Chris Zhu founded Etched in 2022 to build hardware for running AI models. Sequoia led the $300M Series C, with a16z, Jane Street, Diffusion and SK hynix participating. The round valued Etched at $10.3B, roughly double its December valuation. The San José company opened an 80,000-square-foot facility in Milpitas for production and prototyping.",
     color: "#7c3aed",
     url: "https://etched.com",
   },
