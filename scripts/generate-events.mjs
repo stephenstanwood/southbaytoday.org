@@ -3791,6 +3791,13 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
   // Rinconada lists Pageturners under Book Clubs. Its raw reading list
   // doesn't say "book group" until the reviewed copy is applied.
   if (venueLower === "rinconada library" && /^pageturners:/.test(titleLower)) return "arts";
+  // Saratoga lists Teatime Book Chatter under Author Visits & Book Clubs.
+  if (venueLower === "saratoga library" && titleLower.trim() === "teatime book chatter") return "arts";
+  // These social meetups mention a class or training to explain what they
+  // don't offer. The county feed includes the branch in its raw titles.
+  if (/\blibrary\b/.test(venueLower)
+      && /^(?:knit-alongs(?: at cupertino library)?|knit (?:&|and) crochet circle(?: at milpitas library)?|willow glen library knitters)$/.test(titleLower.trim())
+      && /\b(?:social group|focuses on socializing|limited instruction|no training or supplies)\b/i.test(cleanDesc)) return "community";
   // Palo Alto lists both branches under Computers & Technology and History
   // & Genealogy. The Mitchell Park location also mentions a volunteer.
   // https://paloalto.bibliocommons.com/events/6af377f415292a005cfb87b9
@@ -3807,7 +3814,7 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
   // Use the library's audience for family activities whose descriptions
   // sometimes say only "all ages". Ordinary trivia remains a community event.
   if (/\blibrary\b/.test(venueLower) && audienceLabelsInviteKids(sourceAudiences)
-      && /^(?:family trivia day|family coloring|wee explore the north pole)$|\b(?:winter magic show|winter ventriloquist)$/.test(titleLower.trim())) return "family";
+      && /^(?:family trivia day|family coloring|wee explore the north pole|elf on the bookshelf|cambrian pok[eé]mon club|winter reading bingo)$|\b(?:winter magic show|winter ventriloquist)$/.test(titleLower.trim())) return "family";
   // SJPL lists its English language learner conversation club under Adult Literacy & ESL.
   if (/\blibrary\b/.test(venueLower) && /^(?:ell\s*\/\s*)?ell conversation club$/.test(titleLower.trim())) return "education";
   // Hillview's Game Zone is drop-in recreation for preteens and teens.

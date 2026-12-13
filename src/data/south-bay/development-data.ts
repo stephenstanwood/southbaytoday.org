@@ -1,7 +1,7 @@
 // ---------------------------------------------------------------------------
 // South Bay Signal — Development Tracker
 // Curated major development projects across the South Bay
-// Data reflects publicly reported information as of June 2026
+// See each project's source note for the public record and timeline.
 // ---------------------------------------------------------------------------
 
 export type DevStatus =
@@ -27,6 +27,8 @@ export interface DevProject {
   city: string;        // display name
   cityId: string;      // matches City type
   category: DevCategory;
+  // For an area plan, "approved" means the city adopted the plan. Individual
+  // sites can be at different stages of permitting and construction.
   status: DevStatus;
   description: string;
   scale?: string;      // "7.3M sq ft", "4,000+ units", "$4.5B"
@@ -402,7 +404,7 @@ export const DEV_PULSE = [
   {
     value: DEV_PROJECTS.filter((p) => p.status === "approved").length.toString(),
     label: "Approved",
-    note: "Permitted, not yet built",
+    note: "Includes adopted area plans",
   },
   {
     value: DEV_PROJECTS.filter((p) => p.status === "completed").length.toString(),

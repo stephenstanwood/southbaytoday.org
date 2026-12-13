@@ -31,6 +31,14 @@ const SCCLD_BOOK_CREDIT_EDITS = [
   [/\bSita Mac Millan\b/g, "Sita MacMillan"],
 ];
 const SCCLD_BOOK_DISCUSSION_EDITS = [
+  [
+    "Register in-person at the Children's Reference Desk beginning December 1st.",
+    "Register in person at the Children's Reference Desk beginning December 1.",
+  ],
+  [
+    /Please sign up in person beginning (Tuesday, [A-Z][a-z]+ \d{1,2})(?:st|nd|rd|th) at the Cupertino Library Children's Reference Desk\./g,
+    "In-person signup opens $1, at the Cupertino Library Children's Reference Desk.",
+  ],
   ["our monthly book club meeting, as we discuss", "our monthly book club meeting to discuss"],
   [/^Join us for our monthly book club meeting to discuss both fiction and non-fiction contemporary titles\./g, "This monthly book club discusses contemporary fiction and nonfiction."],
   ["Space is limited, and regular/ongoing attendees do not need to register.", "Space is limited. Regular attendees do not need to register."],
@@ -6233,6 +6241,10 @@ const EDITS = {
       ...SCCLD_WORKSHOP_EDITS,
       ...SCCLD_OPEN_MIC_EDITS,
       ...SCCLD_BOOK_DISCUSSION_EDITS,
+      [
+        /^(?:Please visit|Drop by) the Adult Reference Desk at Saratoga Library to (?:register|sign up for the meeting) and pick up a copy of the book\.$/g,
+        "Sign up and pick up a copy at Saratoga Library's Adult Reference Desk.",
+      ],
       SCCLD_LOS_ALTOS_STORYTIME_TICKET_EDIT,
       ...SCCLD_NO_REGISTRATION_SPACE_EDITS,
       ["Registration is not required but space is limited.", "Registration is not required, but space is limited."],
@@ -7148,10 +7160,6 @@ const EDITS = {
         "Children in grades 1 and 2 can join this special session to discuss \"Sarah Ponakey, Storycatcher and " +
           "Maskwa's Tipi Tales\" by Sita MacMillan.",
       ],
-      [
-        "Register in-person at the Children's Reference Desk beginning December 1st.",
-        "Register in person at the Children's Reference Desk beginning December 1.",
-      ],
       // Apply the homework introduction after the source hours are normalized.
       [
         "Are you a student in grades K-6 who needs help with homework? Tutors offer homework help Monday through Thursday from 4 p.m. to 5:30 p.m.",
@@ -7271,10 +7279,6 @@ const EDITS = {
       [
         /Read it and meet us on ((?:Monday, )?[A-Z][a-z]+ \d{1,2})(?:st|nd|rd|th) at (\d{1,2}(?::\d{2})? [AP]M) in the Auditorium of Milpitas Library\./g,
         (_match, date, time) => `Read the book before we meet on ${date}${date.includes(",") ? "," : ""} at ${time} in the Milpitas Library auditorium.`,
-      ],
-      [
-        /Please sign up in person beginning (Tuesday, [A-Z][a-z]+ \d{1,2})(?:st|nd|rd|th) at the Cupertino Library Children's Reference Desk\./g,
-        "In-person signup opens $1, at the Cupertino Library Children's Reference Desk.",
       ],
       [
         "A magic show by magician Mike Della Penna, inspired by the most magical season of the year! Come warm yourself with a little " +

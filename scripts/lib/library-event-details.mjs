@@ -142,7 +142,9 @@ export function libraryEventDetails(event, entities = {}) {
   // Book club signup can be in the description alone. Keep the pickup
   // instruction visible even when there is no online registration form.
   const bookPickup = text(html).split(/(?<=[.!?])\s+/)
-    .filter((sentence) => /^sign up and pick up a copy\b/i.test(sentence));
+    .filter((sentence) => /^(?:sign up|register) and pick up a copy\b/i.test(sentence)
+      || /^(?:please visit|drop by) the adult reference desk\b.*\bto (?:register|sign up for the meeting) and pick up a copy\b/i.test(sentence)
+      || /^(?:please )?(?:sign up|register) in[- ]person\b.*\breference desk\b/i.test(sentence));
   const attendanceNote = uniqueSentences([
     ...attendanceParagraphs, ...arrivalInstructions, ...walkUpCaveats, ...externalSignup, ...bookPickup,
   ]);

@@ -15,6 +15,34 @@ test("library categories follow the program across branches and copy revisions",
   assert.equal(inferCategory("Nameless Anime Club", "Drop in to watch anime.", "", "Edenvale Library"), "arts");
 });
 
+test("library social circles and book discussions keep their subjects before and after title cleanup", async () => {
+  const { inferCategory } = await import("../generate-events.mjs");
+  for (const [title, venue, description] of [
+    ["Knit-Alongs at Cupertino Library", "Cupertino Library", "This social group is not intended to be a class."],
+    ["Knit-Alongs", "Cupertino Library", "The group focuses on socializing."],
+    ["Knit & Crochet Circle at Milpitas Library", "Milpitas Library", "Limited instruction is available but this is not a class."],
+    ["Knit & Crochet Circle", "Milpitas Library", "An informal group with limited instruction."],
+    ["Willow Glen Library Knitters", "Willow Glen Library", "Talk about yarn. No training or supplies are provided."],
+  ]) {
+    assert.equal(inferCategory(title, description, "", venue), "community", title);
+  }
+  assert.equal(inferCategory("Teatime Book Chatter", "Discuss this month's selection.", "", "Saratoga Library"), "arts");
+  assert.equal(inferCategory("Knit-Alongs", "A class for beginners.", "", "Cupertino Library"), "education");
+});
+
+test("the library's children's games stay in Family even when the copy mentions reading or learning", async () => {
+  const { inferCategory } = await import("../generate-events.mjs");
+  for (const [title, venue, label] of [
+    ["Elf on the Bookshelf", "Hillview Library", "Young Children, ages 0-5"],
+    ["Cambrian Pokemon Club", "Cambrian Library", "Kids, ages 5-10"],
+    ["Cambrian Pokémon Club", "Cambrian Library", "Pre-Teens, ages 10-12"],
+    ["Winter Reading Bingo", "Milpitas Library", "Kids: Grades K-8"],
+  ]) {
+    assert.equal(inferCategory(title, "Learn strategies and play.", "", venue, [label]), "family", title);
+  }
+  assert.equal(inferCategory("Winter Reading Bingo", "", "", "Milpitas Library", ["Adults"]), "education");
+});
+
 test("academic classes stay in Education even when the audience is children", async () => {
   const { inferCategory } = await import("../generate-events.mjs");
   const kids = ["Kids, ages 5-10"];
@@ -576,6 +604,31 @@ test("book club signup and pickup survive as an attendance note without an onlin
   assert.equal(row.attendanceNote, "Sign up and pick up a copy of Parable of the Talents by Octavia Butler.");
   assert.equal(row.registration, undefined);
   assert.equal(row.registrationClosesBy, undefined);
+});
+
+test("book clubs keep reference desk signup separate from optional pickup and online booking", async () => {
+  const { polishAttendanceNote } = await import("../generate-events.mjs");
+  const { polishReviewedEventCopy } = await import("../../src/lib/south-bay/eventCopyEdits.mjs");
+  const note = (description) => libraryEventDetails({ definition: { description } }).attendanceNote;
+  const saratoga = "Sign up and pick up a copy at Saratoga Library's Adult Reference Desk.";
+  for (const [signup, expected] of [
+    ["Please visit the Adult Reference Desk at Saratoga Library to register and pick up a copy of the book.", saratoga],
+    ["Drop by the Adult Reference Desk at Saratoga Library to sign up for the meeting and pick up a copy of the book.", saratoga],
+    ["Please sign up in person beginning Tuesday, December 1st at the Cupertino Library Children's Reference Desk.",
+      "In-person signup opens Tuesday, December 1, at the Cupertino Library Children's Reference Desk."],
+    ["Register in-person at the Children's Reference Desk beginning December 1st.",
+      "Register in person at the Children's Reference Desk beginning December 1."],
+  ]) {
+    const html = "<p>Join the book club!</p><p>" + signup.replace("Reference Desk", "<strong>Reference&nbsp;Desk</strong>") + "</p><p>Read the book first.</p>";
+    const attendanceNote = polishAttendanceNote(note(html));
+    assert.equal(attendanceNote, signup);
+    const row = polishReviewedEventCopy({ source: "Santa Clara County Library", attendanceNote });
+    assert.equal(row.attendanceNote, expected);
+    assert.equal(row.registration, undefined);
+  }
+  assert.equal(note("Visit the Adult Reference Desk to pick up a copy."), undefined);
+  assert.equal(note("Register online and pick up a copy at the Children's Reference Desk."), undefined);
+  assert.equal(note("Sign up in person for email reminders."), undefined);
 });
 
 test("game names and museum-pass lesson topics do not become library admission instructions", () => {
