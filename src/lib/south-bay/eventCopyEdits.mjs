@@ -7010,6 +7010,10 @@ const EDITS = {
         "mapped galactic magnetic fields, and analyzed interstellar chemistry in the Milky Way and star-forming regions.",
       ],
       ["This month's book is The Frozen River, by Ariel Lawhon.", "This month's book is The Frozen River by Ariel Lawhon."],
+      [
+        /^Families are invited to join us on ([A-Z][a-z]+, [A-Z][a-z]+ \d{1,2}, at \d{1,2}:\d{2} [AP]M) at room (\d+) of the Cupertino Library for a screening of a holiday favorite movie: Home Alone\. Movie run time is (\d+) minutes and is rated PG\./g,
+        'Cupertino Library will show "Home Alone" for families on $1 in Room $2. The movie is rated PG and runs $3 minutes.',
+      ],
       // Cast credit: https://www.paramount.com/movies/true-grit-2010
       [
         "Friday, December 18, 6:30 PM, Room 201 True Grit (2010) Directors: Ethan Coen & Joel Coen. Cast: Jeff Bridges, Matt Damon, Halee Steinfeld Screenplay written by Ethan and Joel Coen, adapted from the novel True Grit by Charles Portis.",
@@ -8361,6 +8365,10 @@ const EDITS = {
       [
         "Bring a damaged stuffed animal or clothing that needs a button or patch, and mend it with others.",
         "Bring a damaged stuffed animal or an item of clothing to mend together. You can replace buttons or patch holes.",
+      ],
+      [
+        /^Watch the PG-rated holiday comedy Home Alone, a (\d+)-minute screening in room (\d+) made for families\.$/g,
+        'Bring the family to a $1-minute screening of the PG-rated holiday comedy "Home Alone" in Room $2.',
       ],
       [
         "Watch Home Alone, the holiday comedy about eight-year-old Kevin McCallister left behind when his family flies to Paris.",
@@ -11011,6 +11019,10 @@ const EDITS = {
         "Watch San Jose State's women's basketball team take on Nevada in an afternoon game.",
       ],
       [
+        /^Watch San Jose State's men's basketball team host UC Davis in a ([A-Z][a-z]+day) night home game\.$/g,
+        "San Jose State hosts UC Davis in men's basketball on $1 night.",
+      ],
+      [
         "Catch San Jose State men's basketball face UC Davis in an evening college game.",
         "Watch San Jose State's men's basketball team face UC Davis in an evening game.",
       ],
@@ -11840,6 +11852,10 @@ const EDITS = {
     ],
     description: [
       [
+        /^On ([A-Z][a-z]+ \d{1,2}, \d{4}), Sami Beigi takes the stage at San Jose Civic for an unforgettable night of Persian pop music\./g,
+        "Sami Beigi performs Persian pop at San Jose Civic on $1.",
+      ],
+      [
         "a special one-act presentation of The San Jose Nutcracker ideal for families",
         "a special one-act presentation of The San Jose Nutcracker. It's ideal for families",
       ],
@@ -11970,6 +11986,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        /^Hear Persian pop singer Sami Beigi perform a full live set on the San Jose Civic stage ([A-Z][a-z]+day) night\.$/g,
+        "Hear Persian pop singer Sami Beigi perform a full set at San Jose Civic on $1 night.",
+      ],
       [
         "Watch Love Actually on the big screen while a live orchestra plays the score beneath it.",
         "Watch Love Actually on the big screen as a live orchestra plays the score.",

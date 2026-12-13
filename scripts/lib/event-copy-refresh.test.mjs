@@ -508,6 +508,8 @@ const libraryBooksAndGames = JSON.parse(readFileSync(new URL("./fixtures/reviewe
 audits.push(libraryBooksAndGames);
 const campbellLibrary = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-13-campbell-library.json", import.meta.url)));
 audits.push(campbellLibrary);
+const screeningConcertAndBasketball = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-13-screening-concert-and-basketball.json", import.meta.url)));
+audits.push(screeningConcertAndBasketball);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -1356,6 +1358,18 @@ test("library edits retain revised ages, session lengths, times, and volunteer c
   }
 });
 
+test("Cupertino screening edits keep the current schedule, room, running time and accessibility instructions", () => {
+  const revise = text => text.replace("Thursday, December 24", "Monday, December 28")
+    .replace("2:00 PM", "3:15 PM").replace("101", "204").replace("103", "105")
+    .replace("7 days", "10 days").replace("ask@lib.sccgov.org", "help@example.org");
+  for (const row of screeningConcertAndBasketball.cases.filter(r => r.source === "Santa Clara County Library")) {
+    const event = { ...row.events[0], source: row.source, [row.field]: revise(row.refreshed) };
+    assert.deepEqual(polishReviewedEventCopy(event), { ...event, [row.field]: revise(row.reviewed) });
+    const changed = { ...event, [row.field]: event[row.field].replace("Home Alone", "Paddington") };
+    assert.deepEqual(polishReviewedEventCopy(changed), changed);
+  }
+});
+
 test("Campbell storytime keeps new stroller directions and the current accessibility contact", () => {
   const row = campbellLibrary.cases.find(r => r.events[0].title === "Music & Movement Storytime");
   const changeContact = text => text.replace("charlie.roos@lib.sccgov.org", "library@example.org");
@@ -1506,6 +1520,7 @@ test("reviewed event descriptions preserve registration and walk-in signals", ()
     ...performancesWorkshopsAndHours.cases, ...ticketsStorytimesAndExhibits.cases, ...presenterClaims.cases,
     ...readingGroupsAndAdmission.cases, ...studySpacesAndCityPrograms.cases, ...gamesAndPrograms.cases,
     ...marketsAndStorytime.cases, ...libraryBooksAndGames.cases, ...campbellLibrary.cases,
+    ...screeningConcertAndBasketball.cases,
   ].filter(r => r.field === "description")) {
     for (const occurrence of row.events) {
       const event = { ...occurrence, source: row.source, description: row.refreshed };
@@ -1968,6 +1983,7 @@ test("December 11–13 copy survives a second normalization pass and stays with 
     ...performancesWorkshopsAndHours.cases, ...ticketsStorytimesAndExhibits.cases,
     ...readingGroupsAndAdmission.cases, ...studySpacesAndCityPrograms.cases, ...gamesAndPrograms.cases,
     ...marketsAndStorytime.cases, ...libraryBooksAndGames.cases, ...campbellLibrary.cases,
+    ...screeningConcertAndBasketball.cases,
   ]) {
     const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(other), other);

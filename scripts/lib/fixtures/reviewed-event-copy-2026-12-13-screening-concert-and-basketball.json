@@ -1,0 +1,90 @@
+{
+  "baseRevision": "0515d70c9508308990d7d55361921546662db31f",
+  "cases": [
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "refreshed": "Families are invited to join us on Thursday, December 24, at 2:00 PM at room 101 of the Cupertino Library for a screening of a holiday favorite movie: Home Alone. Movie run time is 103 minutes and is rated PG. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "Cupertino Library will show \"Home Alone\" for families on Thursday, December 24, at 2:00 PM in Room 101. The movie is rated PG and runs 103 minutes. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "events": [
+        {
+          "id": "sccl-6aff9cab22b92c0041ab1a92",
+          "title": "Winter Holiday Movie: Home Alone",
+          "venue": "Cupertino Library",
+          "url": "https://sccl.bibliocommons.com/events/6aff9cab22b92c0041ab1a92",
+          "date": "2026-12-24",
+          "time": "2:00 PM",
+          "endTime": "3:45 PM"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "blurb",
+      "refreshed": "Watch the PG-rated holiday comedy Home Alone, a 103-minute screening in room 101 made for families.",
+      "reviewed": "Bring the family to a 103-minute screening of the PG-rated holiday comedy \"Home Alone\" in Room 101.",
+      "events": [
+        {
+          "id": "sccl-6aff9cab22b92c0041ab1a92",
+          "title": "Winter Holiday Movie: Home Alone",
+          "venue": "Cupertino Library",
+          "url": "https://sccl.bibliocommons.com/events/6aff9cab22b92c0041ab1a92",
+          "date": "2026-12-24",
+          "time": "2:00 PM",
+          "endTime": "3:45 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Theaters",
+      "field": "description",
+      "refreshed": "On December 19, 2026, Sami Beigi takes the stage at San Jose Civic for an unforgettable night of Persian pop music.",
+      "reviewed": "Sami Beigi performs Persian pop at San Jose Civic on December 19, 2026.",
+      "events": [
+        {
+          "id": "sanjosetheaters-e31b161792e5fca8",
+          "title": "Sami Beigi Live in San Jose",
+          "venue": "San Jose Civic",
+          "url": "https://www.sanjose.org/theaters/events/sami-beigi-live-san-jose",
+          "date": "2026-12-19",
+          "time": "8:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "San Jose Theaters",
+      "field": "blurb",
+      "refreshed": "Hear Persian pop singer Sami Beigi perform a full live set on the San Jose Civic stage Saturday night.",
+      "reviewed": "Hear Persian pop singer Sami Beigi perform a full set at San Jose Civic on Saturday night.",
+      "events": [
+        {
+          "id": "sanjosetheaters-e31b161792e5fca8",
+          "title": "Sami Beigi Live in San Jose",
+          "venue": "San Jose Civic",
+          "url": "https://www.sanjose.org/theaters/events/sami-beigi-live-san-jose",
+          "date": "2026-12-19",
+          "time": "8:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "SJSU Events",
+      "field": "blurb",
+      "refreshed": "Watch San Jose State's men's basketball team host UC Davis in a Tuesday night home game.",
+      "reviewed": "San Jose State hosts UC Davis in men's basketball on Tuesday night.",
+      "events": [
+        {
+          "id": "sjsu-6bedf71b219c1a6d",
+          "title": "Men's Basketball - San Jose State vs. UC Davis",
+          "venue": "Provident Credit Union Event Center",
+          "url": "https://events.sjsu.edu/event/mens-basketball-san-jose-state-vs-uc-davis",
+          "date": "2027-02-09",
+          "time": "7:30 PM",
+          "endTime": "9:30 PM"
+        }
+      ]
+    }
+  ]
+}
