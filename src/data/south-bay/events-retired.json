@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-13T10:15:40.163Z",
+  "updatedAt": "2026-12-13T12:59:33.142Z",
   "retainDays": 90,
-  "count": 9067,
+  "count": 9068,
   "entries": [
     {
       "slug": "2026-09-14-a-gentleman-s-guide-to-love-and-murder",
@@ -189489,18 +189489,22 @@
       }
     },
     {
-      "slug": "2026-12-20-the-choral-project-concert",
-      "retiredAt": "2026-12-03T09:18:07.304Z",
+      "slug": "2026-12-20-winter-s-gifts-light",
+      "retiredAt": "2026-12-13T12:59:33.142Z",
       "event": {
         "id": "scu-b296756b6e8c0732",
-        "title": "The Choral Project Concert",
+        "title": "Winter's Gifts: LIGHT",
         "date": "2026-12-20",
         "time": "7:30 PM",
         "venue": "Mission Santa Clara de Asís",
+        "address": "500 El Camino Real, Santa Clara, CA 95053",
         "city": "santa-clara",
-        "url": "https://events.scu.edu/center-for-spirituality-and-faith/event/517232-the-choral-project-concert",
-        "image": "https://events.scu.edu/live/image/gid/20/width/1260/height/630/crop/1/10993_Mission_Santa_Clara.jpg",
-        "blurb": "Hear The Choral Project's December concert at Mission Santa Clara de Asís.",
+        "url": "https://www.choralproject.org/wintersgifts",
+        "image": "https://static1.squarespace.com/static/60358cfe058e1a789698bb6e/t/6a7c8dc12863cf53bc5ab43b/1786547649176/TCP+2026+Winter%27s+Gifts+%28WEBSITE%29.jpg?format=1500w",
+        "blurb": "Hear The Choral Project and San José Chamber Orchestra perform works by Mendelssohn, Vaughan Williams, Fauré, and others inside Mission Santa Clara de Asís.",
+        "description": "The Choral Project and San José Chamber Orchestra perform music by Mendelssohn, Vaughan Williams, Fauré, and others.",
+        "cost": "paid",
+        "costNote": "$50 standard, $45 ages 62+, $25 youth and students",
         "kidFriendly": false,
         "category": "music",
         "source": "Santa Clara University"
@@ -189676,19 +189680,44 @@
       }
     },
     {
-      "slug": "2026-12-23-chanticleer-concert",
-      "retiredAt": "2026-12-04T22:16:03.144Z",
+      "slug": "2026-12-23-a-chanticleer-christmas",
+      "retiredAt": "2026-12-13T12:59:33.142Z",
+      "event": {
+        "id": "scu-f40949000a6acf4c",
+        "title": "A Chanticleer Christmas",
+        "date": "2026-12-23",
+        "time": "4:00 PM",
+        "endTime": "6:00 PM",
+        "venue": "Mission Santa Clara de Asís",
+        "address": "500 El Camino Real, Santa Clara, CA",
+        "city": "santa-clara",
+        "url": "https://www.chanticleer.org/202627-concerts/2026/9/13/san-francisco-ksb3m-sstnd-yb6xe-b5nnr-zgl6d-99cy3-4ptxa-an42e-p9m93-3cbht-r84kd",
+        "image": "https://static1.squarespace.com/static/558474dee4b0e2e3d5604d39/69d588fbd5647b0ccc0718bc/69d59741301d4a1f5934fac2/1782889662375/2026-27+BA2+Image+%26+Title.jpg?format=1500w",
+        "blurb": "Hear Chanticleer sing its Christmas program at Mission Santa Clara de Asís.",
+        "description": "Chanticleer performs its Christmas program at Mission Santa Clara de Asís. Purchase tickets through the concert page.",
+        "cost": "paid",
+        "kidFriendly": false,
+        "category": "music",
+        "source": "Santa Clara University"
+      }
+    },
+    {
+      "slug": "2026-12-23-a-chanticleer-christmas-evening-performance",
+      "retiredAt": "2026-12-13T12:59:33.142Z",
       "event": {
         "id": "scu-6411ec7bc69a17ca",
-        "title": "Chanticleer Concert",
+        "title": "A Chanticleer Christmas — Evening Performance",
         "date": "2026-12-23",
         "time": "6:30 PM",
+        "endTime": "8:30 PM",
         "venue": "Mission Santa Clara de Asís",
+        "address": "500 El Camino Real, Santa Clara, CA",
         "city": "santa-clara",
-        "url": "https://events.scu.edu/center-for-spirituality-and-faith/event/517241-chanticleer-concert",
-        "image": "https://events.scu.edu/live/image/gid/20/width/1260/height/630/crop/1/10993_Mission_Santa_Clara.jpg",
-        "blurb": "Hear the vocal ensemble Chanticleer perform its December concert at Mission Santa Clara de Asís.",
-        "description": "Chanticleer's December Concert - Second Viewing",
+        "url": "https://www.chanticleer.org/202627-concerts/2026/9/13/san-francisco-ksb3m-sstnd-yb6xe-b5nnr-zgl6d-99cy3-4ptxa-an42e-p9m93-3cbht-r84kd-der88",
+        "image": "https://static1.squarespace.com/static/558474dee4b0e2e3d5604d39/69d588fbd5647b0ccc0718bc/69d5977e3631d91ee2ae4739/1782889700564/2026-27+BA2+Image+%26+Title.jpg?format=1500w",
+        "blurb": "Hear Chanticleer's evening Christmas concert at Mission Santa Clara de Asís.",
+        "description": "Chanticleer performs its Christmas program at Mission Santa Clara de Asís. Purchase tickets through the concert page.",
+        "cost": "paid",
         "kidFriendly": false,
         "category": "music",
         "source": "Santa Clara University"
