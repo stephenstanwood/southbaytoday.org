@@ -5916,6 +5916,11 @@ const EDITS = {
         "Call ahead to book a free one-on-one session with a HICAP counselor about Medicare and Medi-Cal.",
       ],
       [
+        "Sit down one-on-one with a counselor to get your Medicare and Medi-Cal questions answered, by appointment " +
+          "through the library's phone line.",
+        "Call to book a one-on-one appointment with a counselor who can answer your Medicare and Medi-Cal questions.",
+      ],
+      [
         "Learn simple breathing exercises, mindfulness, and meditation techniques for easing stress and anxiety, in a " +
           "session tied to cancer awareness.",
         "In this cancer awareness session, learn breathing, mindfulness, and meditation techniques to help ease stress and " +

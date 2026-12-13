@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-13T00:40:36.927Z",
-  "eventCount": 5050,
+  "updatedAt": "2026-12-13T04:47:13.724Z",
+  "eventCount": 5053,
   "events": [
     {
       "id": "12cc546fb9ec",
@@ -118802,6 +118802,28 @@
       "firstSeenAt": "2026-12-02T03:21:28.865Z"
     },
     {
+      "id": "mexicanheritageplaza-08f7428de44752b6",
+      "title": "Fiesta Navideña",
+      "date": "2026-12-12",
+      "displayDate": "Sat, Dec 12",
+      "time": "5:30 PM",
+      "endTime": "9:30 PM",
+      "venue": "School of Arts and Culture at MHP",
+      "address": "1700 Alum Rock Ave, San Jose, CA 95116",
+      "city": "san-jose",
+      "locality": "San Jose",
+      "category": "arts",
+      "cost": "free",
+      "description": "On Saturday, December 12, the Mexican Heritage Plaza (La Plaza) will come alive with glittering holiday décor and an 18-foot Christmas tree for its annual Fiesta Navideña.",
+      "url": "https://mhplaza.org/allevents/avenida26-8yrsy",
+      "source": "Mexican Heritage Plaza",
+      "kidFriendly": true,
+      "audienceAge": "all",
+      "blurb": "See the plaza dressed in holiday décor and an 18-foot Christmas tree at the annual Fiesta Navideña on Saturday evening.",
+      "image": "https://static1.squarespace.com/static/5c70f584797f74142d45f7cf/5c8bde1b419202e381dfb582/6adb851e67cf884ca58be16e/1792771783691/251213+Fiesta+Navidena-CASA7iii-Raw53.jpg?format=1500w",
+      "firstSeenAt": "2026-10-23T19:23:41.248Z"
+    },
+    {
       "id": "paloalto-67919b1fb4127941006178b9",
       "title": "FOPAL Book Sale",
       "date": "2026-12-12",
@@ -120797,6 +120819,54 @@
       "blurb": "Join a Museum Engagement Guide for casual conversation inside the JANE! exhibition at Cantor Arts Center.",
       "image": "https://localist-images.azureedge.net/photos/53818823543672/huge/08fb138cdc2527c77f963e09fac6886eb26e58b3.jpg",
       "firstSeenAt": "2026-12-09T22:47:26.868Z"
+    },
+    {
+      "id": "tm-rZ7HnEZ1Afa7O7",
+      "title": "Suicide Silence, Emmure, AngelMaker, Synestia",
+      "date": "2026-12-12",
+      "displayDate": "Sat, Dec 12",
+      "time": "6:00 PM",
+      "endTime": null,
+      "venue": "The Ritz",
+      "address": "400 S 1st St",
+      "city": "san-jose",
+      "category": "music",
+      "cost": "paid",
+      "description": "",
+      "url": "https://www.ticketweb.com/event/suicide-silence-emmure-angelmaker-synestia-the-ritz-tickets/14244804",
+      "source": "Ticketmaster",
+      "kidFriendly": false,
+      "audienceAge": "all",
+      "blurb": "Watch Suicide Silence, Emmure, AngelMaker, and Synestia tear through a heavy set at The Ritz.",
+      "image": "https://i.ticketweb.com/i/00/12/96/13/34_Edp.jpg?v=2",
+      "firstSeenAt": "2026-10-19T02:19:14.473Z"
+    },
+    {
+      "id": "tm-rZ7HnEZ1Afx7_K",
+      "title": "Zoltan Kaszas: Worldwide(ish) Tour",
+      "date": "2026-12-12",
+      "displayDate": "Sat, Dec 12",
+      "time": "7:00 PM",
+      "endTime": null,
+      "venue": "San Jose Improv",
+      "address": "62 S Second St",
+      "city": "san-jose",
+      "category": "arts",
+      "cost": "paid",
+      "costNote": null,
+      "attendanceNote": "Ages 21+. Valid ID required. Two-item minimum purchase per person. San Jose Improv listed this show as sold out with a waitlist on December 10.",
+      "sourceAudiences": [
+        "Adults, ages 21+"
+      ],
+      "description": "",
+      "url": "https://www.ticketweb.com/event/zoltan-kaszas-worldwideish-tour-san-jose-improv-tickets/14884653",
+      "source": "Ticketmaster",
+      "kidFriendly": false,
+      "registration": "full",
+      "audienceAge": "adult",
+      "blurb": "Catch Zoltan Kaszas's Worldwide(ish) Tour stand-up show at San Jose Improv.",
+      "image": "https://i.ticketweb.com/i/00/13/48/13/83_Edp.jpg?v=4",
+      "firstSeenAt": "2026-10-19T02:19:14.473Z"
     }
   ]
 }

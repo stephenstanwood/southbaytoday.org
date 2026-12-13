@@ -1,5 +1,5 @@
 {
-  "baseRevision": "ec5996139cce3a35eff9b6ab0817c17ac14505fb",
+  "baseRevision": "1294389333adb269dae6581bed67b3f0ee595261",
   "priorPhraseEdits": [
     {
       "source": "San Jose Public Library",
@@ -1089,6 +1089,24 @@
           "date": "2026-12-12",
           "time": null,
           "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Sit down one-on-one with a counselor to get your Medicare and Medi-Cal questions answered, by appointment through the library's phone line.",
+      "reviewed": "Call to book a one-on-one appointment with a counselor who can answer your Medicare and Medi-Cal questions.",
+      "events": [
+        {
+          "id": "sjpl-6aecc7aff4d1423e2ce5c79a",
+          "title": "Health Insurance Counseling & Advocacy Program (HICAP)",
+          "venue": "Bascom Library",
+          "url": "https://sjpl.bibliocommons.com/events/6aecc7aff4d1423e2ce5c79a",
+          "date": "2026-12-17",
+          "time": "1:00 PM",
+          "endTime": "4:00 PM",
+          "registration": "appointment-only"
         }
       ]
     }
