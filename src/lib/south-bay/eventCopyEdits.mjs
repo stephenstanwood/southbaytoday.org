@@ -479,6 +479,22 @@ const EDITS = {
     ],
   },
   "SC County Fire Dept": {
+    blurb: [
+      [
+        "Learn hands-only CPR and how to use an AED in a Santa Clara County Fire Department community safety class; registration is required.",
+        "Learn hands-only CPR and how to use an AED in this Santa Clara County Fire Department class. Registration is required.",
+      ],
+    ],
+    description: [
+      [
+        "Santa Clara County Fire Department community safety program. Registration required.",
+        "The Santa Clara County Fire Department offers this community safety program. Registration is required.",
+      ],
+      [
+        "Evening classes: January 25 and 27, February 1 and 3, 6–9 PM. Skills day: February 6, 8 AM–12:30 PM.",
+        "Evening classes are on January 25, January 27, February 1, and February 3. All four run from 6 to 9 PM. Skills day is February 6 from 8 AM to 12:30 PM.",
+      ],
+    ],
     title: [
       // The organizer's title clips "Hills"; its venue and address spell it out.
       [/^(Community Emergency Response Team \(CERT\) Academy - Spring \d{4} Los Altos) Hi$/g, "$1 Hills"],
@@ -5182,6 +5198,10 @@ const EDITS = {
           "and puck and playing tabletop hockey.",
         "Make a model stick and puck for a game of tabletop hockey. As you play, see how force, direction, and angles affect the puck's motion.",
       ],
+      [
+        "Come and enjoy a special Christmas-themed button-making activity here at the Hillview Branch. Pick or create your design and turn it into a button. All materials will be provided. Free. No registration required. This event is part of our Winter Holidays and Christmas celebrations at the library.",
+        "Choose or create a design and turn it into a Christmas button at the Hillview Branch. The library provides all materials. The activity is free, and no registration is required. It's part of the library's Winter Holidays and Christmas celebrations.",
+      ],
     ],
     blurb: [
       [
@@ -8007,6 +8027,10 @@ const EDITS = {
         "Los Altos Library's Now Read This book club meets on the last Monday of each month to discuss fiction and nonfiction that " +
           "help readers make sense of today's world.",
       ],
+      [
+        "If you are caring for an aging parent, spouse, relative, friend, or loved one, this presentation is for you! Sourcewise will be visiting Milpitas Library to give a presentation on how to support adult caregivers.",
+        "Do you care for an aging parent, spouse, relative, friend, or other loved one? At Milpitas Library, Sourcewise will explain how to support adult caregivers.",
+      ],
     ],
     blurb: [
       [", with no registration or sign-up required.", ". No registration is required."],
@@ -10690,6 +10714,42 @@ const EDITS = {
         "influence on contemporary artists. Free and open to all, with an RSVP link provided.",
         "influence on contemporary artists. The discussion is free and open to everyone. An RSVP link is available.",
       ],
+      [
+        "Grinch-themed teen evening with a screening of How the Grinch Stole Christmas, green-themed snacks, hot cocoa, holiday crafts, and silly challenges and competitions.",
+        "Teens can watch \"How the Grinch Stole Christmas,\" sip hot cocoa, and enjoy green-themed snacks. The evening also includes holiday crafts, silly challenges, and competitions.",
+      ],
+      [
+        "A lightly moderated, adults-only discussion of death and dying over tea and snacks. It is a discussion group, not grief counseling. Registration is not required.",
+        "Join a lightly moderated, adults-only discussion of death and dying over tea and snacks. The group does not offer grief counseling. No registration is required.",
+      ],
+      [
+        "Flex College Prep workshop on how AI is changing college admissions, including evolving policies and ethical use in applications. Teens and parents are welcome.",
+        "Flex College Prep's workshop explores how AI is changing college admissions. Teens and parents can learn about evolving policies and how to use AI ethically in applications.",
+      ],
+      [
+        "Fans attending the Stanford vs. San Jose State men's basketball game are invited to bring an unwrapped toy for a child age 12 or younger and drop it off at the doors for the holiday toy drive.",
+        "Fans can contribute to the holiday toy drive at the Stanford vs. San Jose State men's basketball game. At the doors, drop off an unwrapped toy for a child age 12 or younger.",
+      ],
+      [
+        "Season-opening home meet against Michigan with kids' concourse activities including face painting, hair glam and a photo booth.",
+        "The team opens the season at home against Michigan. Kids can enjoy face painting, hair glam, and a photo booth on the concourse.",
+      ],
+      [
+        "Home gymnastics meet against Cal with a pink tote bag giveaway and post-meet selfies.",
+        "The home gymnastics meet against Cal includes a pink tote bag giveaway. Stay for selfies after the meet.",
+      ],
+      [
+        "Men's basketball game against Miami with a Black History Month celebration.",
+        "The men's basketball game against Miami includes a Black History Month celebration.",
+      ],
+      [
+        "Home gymnastics meet against NC State with post-meet autographs.",
+        "Fans can get autographs after the home gymnastics meet against NC State.",
+      ],
+      [
+        "Alumni-themed men's basketball game against NC State.",
+        "The men's basketball team faces NC State in an alumni-themed game.",
+      ],
     ],
   },
   "SJSU Events": {
@@ -10919,6 +10979,10 @@ const EDITS = {
         "Flex Schedule: Some games are subject to flexible scheduling, so their dates and times may change.",
         "Some games have flexible schedules. Their dates and times may change.",
       ],
+      [
+        "The Emo Night Tour is coming to San Jose on December 31st!",
+        "The Emo Night Tour comes to San Jose on December 31.",
+      ],
     ],
     blurb: [
       [
@@ -11060,6 +11124,12 @@ const EDITS = {
     ],
   },
   "G League": {
+    description: [
+      [
+        /^Santa Cruz Warriors home game vs\. (?!Opponent\b|[Tt]he\b)([\p{L}\d][\p{L}\d .’'-]*) at Kaiser Permanente Arena\.$/gu,
+        "The Santa Cruz Warriors host the $1 at Kaiser Permanente Arena.",
+      ],
+    ],
     blurb: [
       ["at Kaiser Permanente Arena starting at 7pm.", "at Kaiser Permanente Arena starting at 7 p.m."],
     ],
@@ -11425,6 +11495,10 @@ const EDITS = {
         "In \"surfacing,\" Patty Chang explores the ocean as a physical, geopolitical, and symbolic space. She invites viewers to " +
           "reflect on what it means to collect and to remember.",
       ],
+      [
+        "Free online drop-in help with Drupal, Stanford Sites, and other website questions.",
+        "Drop in online for free help with Drupal or Stanford Sites. You can also ask other website questions.",
+      ],
     ],
     blurb: [
       [
@@ -11547,6 +11621,12 @@ const EDITS = {
     ],
   },
   "NHL": {
+    description: [
+      [
+        /^San Jose Sharks home game vs\. (?!Opponent\b|[Tt]he\b)([\p{L}\d][\p{L}\d .’'-]*) at SAP Center\.$/gu,
+        "The San Jose Sharks host the $1 at SAP Center.",
+      ],
+    ],
     blurb: [
       ["Catch the Sharks skate", "Watch the Sharks skate"],
       ["Catch the Sharks host", "Watch the Sharks host"],
@@ -11799,6 +11879,18 @@ const EDITS = {
       ],
     ],
   },
+  "Palo Alto Players": {
+    description: [
+      [
+        "Runs Fri, Jan 15 – Sun, Jan 31.",
+        "The show runs from Friday, January 15, through Sunday, January 31.",
+      ],
+      [
+        "Runs Fri, Apr 23 – Sun, May 9.",
+        "The show runs from Friday, April 23, through Sunday, May 9.",
+      ],
+    ],
+  },
   "TheatreWorks Silicon Valley": {
     description: [
       [
@@ -11998,6 +12090,14 @@ const EDITS = {
         /Wednesday Student Mass at (\d{1,2}(?::\d{2})? PM) at Mission Santa Clara\./g,
         "Student Mass at Mission Santa Clara begins at $1 on Wednesday.",
       ],
+      [
+        "Interested in leading complex organizations to build a more humane, just and sustainable world? Consider the MA in Social Impact Leadership program at SCU!",
+        "Interested in leading complex organizations to build a more humane, just, and sustainable world? Learn about Santa Clara University's MA in Social Impact Leadership.",
+      ],
+      [
+        "Join Santa Clara Women's Basketball as the Broncos take on LMU on Saturday, January 9, at 1:00 PM at the Leavey Center!",
+        "Santa Clara's women's basketball team hosts LMU at the Leavey Center on Saturday, January 9, at 1:00 PM.",
+      ],
     ],
     blurb: [
       [
@@ -12040,6 +12140,10 @@ const EDITS = {
       [
         "Attend a late-evening Christmas Eve Mass at the mission, one of the special holiday services held there.",
         "Attend a late Christmas Eve Mass at the mission.",
+      ],
+      [
+        "Watch the Santa Clara Broncos women's basketball team host LMU, with a doggy bag holder giveaway at the game.",
+        "Watch the Santa Clara Broncos host LMU in women's basketball. The game includes a doggy bag holder giveaway.",
       ],
     ],
   },

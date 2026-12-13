@@ -6633,6 +6633,7 @@ const CORRECTIONS = [
       ticketId: "2003375376681",
       venue: "Campbell Community Center's Orchard City Banquet Hall",
       schedule: "Evening classes: January 25 and 27, February 1 and 3, 6–9 PM. Skills day: February 6, 8 AM–12:30 PM.",
+      description: "Adults 18 and older can take this five-session disaster preparedness course at Campbell Community Center's Orchard City Banquet Hall. Evening classes are on January 25, January 27, February 1, and February 3. All four run from 6 to 9 PM. Skills day is February 6 from 8 AM to 12:30 PM. Registration is required. Participants must attend all five sessions to graduate.",
     },
     {
       date: "2027-04-05",
@@ -11013,7 +11014,7 @@ const CORRECTIONS = [
     date, url: "https://events.stanford.edu/event/drupallers-drop-in-web-help-q1-fy2027",
     facts: {
       category: "education", venue: "Online", address: "", virtual: true, cost: "free",
-      description: "Free online drop-in help with Drupal, Stanford Sites, and other website questions. A personal or Stanford Zoom login is required.",
+      description: "Drop in online for free help with Drupal or Stanford Sites. You can also ask other website questions. A personal or Stanford Zoom login is required.",
       blurb: "Join an online drop-in session for help with Drupal, Stanford Sites, and other website questions.",
     },
   })),
