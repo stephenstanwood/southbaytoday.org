@@ -12600,10 +12600,8 @@ async function main() {
     }
   }
 
-  // Library holiday-closure filter — BiblioCommons occasionally lists
-  // recurring programs (Storytime, Homework Help, Tech Help) on dates when
-  // the branch is closed for a federal holiday. Drop those, but keep
-  // explicitly themed events (e.g. "Celebrate Juneteenth! Storytime").
+  // BiblioCommons can repeat programs through holiday closures. Check
+  // the resolved venue so each branch follows its own published hours.
   {
     const { filterClosedLibraryEvents } = await import(
       "../src/lib/south-bay/libraryClosures.mjs"

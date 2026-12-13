@@ -1,16 +1,8 @@
-// Federal-holiday closure dates for South Bay library systems.
-//
-// SJPL, SCCL, Palo Alto, Mountain View, and Sunnyvale libraries all observe
-// the same federal holidays (Memorial Day, Independence Day, Labor Day,
-// Veterans Day, Thanksgiving + day after, Christmas Day, New Year's Day,
-// MLK Day, Presidents Day). When BiblioCommons exports a recurring program
-// like "Storytime" or "Homework Help", it occasionally lists an instance on
-// a closure date — the library never actually runs it, but a resident who
-// trusts the listing shows up at a locked branch.
-//
-// We drop the event only when its title/description has no holiday theme.
-// "Celebrate Juneteenth! Storytime and Craft" stays; "Family Storytime" on
-// the same date goes.
+import { parseMinutes } from "./timeHelpers.ts";
+
+// Recurring programs can remain in BiblioCommons after a library posts its
+// holiday hours. Use confirmed branch hours first. The regional fallback
+// keeps explicitly holiday-themed events that may be special programs.
 
 export const LIBRARY_CLOSURE_DATES = {
   "2026-05-25": ["memorial day"],
@@ -42,8 +34,35 @@ function isLibraryEvent(event) {
   return /\bLibrary\b/i.test(venue);
 }
 
+// The winter break covers only three branches. Mitchell Park and Rinconada
+// have shorter hours on both eves. All five list March 28 as closed all day.
+// https://library.cityofpaloalto.org/blogs/post/special-holiday-hours/
+// https://library.cityofpaloalto.org/locations/D/
+// https://library.cityofpaloalto.org/locations/R/
+function paloAltoClosure({ date, venue, virtual, time, endTime }) {
+  const winterBreak = date >= "2026-12-24" && date <= "2027-01-01";
+  if (!winterBreak && date !== "2027-03-28") return null;
+
+  // Library-sponsored programs can also meet online or at a different site.
+  if (virtual) return false;
+  if (/^(?:Downtown|College Terrace|Children['’]s) Library$/i.test(venue)) return true;
+  if (!/^(?:Mitchell Park|Rinconada) Library$/i.test(venue)) return false;
+  if (date === "2026-12-24" || date === "2026-12-31") {
+    const closing = 17 * 60;
+    const start = parseMinutes(time);
+    const end = parseMinutes(endTime);
+    if (end !== null && end > closing) return true;
+    return start === null ? null : start >= closing;
+  }
+  return date === "2026-12-25" || date === "2027-01-01" || date === "2027-03-28";
+}
+
 export function shouldDropLibraryEventOnClosure(event) {
   if (!event || !event.date) return false;
+  if (event.source === "Palo Alto City Library") {
+    const closed = paloAltoClosure(event);
+    if (closed !== null) return closed;
+  }
   const themes = LIBRARY_CLOSURE_DATES[event.date];
   if (!themes) return false;
   if (!isLibraryEvent(event)) return false;
