@@ -2977,6 +2977,50 @@ test("Quiz Club listings keep their individual schedules when the series has an 
   }
 });
 
+test("Bay Area Quiz Club uses the library's dated end time in fresh and retained descriptions", () => {
+  const cases = [
+    ["2027-01-10", "9", "5:45 PM"],
+    ["2027-02-21", "a", "6:00 PM"],
+    ["2027-03-14", "b", "5:45 PM"],
+    ["2027-04-11", "c", "5:45 PM"],
+    ["2027-05-09", "d", "5:45 PM"],
+  ];
+  for (const [date, suffix, endTime] of cases) {
+    const event = {
+      date, time: "2:00 PM", endTime, source: "Palo Alto City Library",
+      url: "https://paloalto.bibliocommons.com/events/69adb99845f57dfccb1945c" + suffix,
+    };
+    const until = endTime === "6:00 PM" ? "6 PM" : endTime;
+    for (const [original, expected] of [
+      ["Our quizzes take place from 2-6 PM on the second Sunday of every month, at Mitchell Park Library.",
+        "Our quizzes take place from 2 to " + until + " at Mitchell Park Library."],
+      ["Quizzes run from 2 to 6 PM at Mitchell Park Library in Palo Alto.",
+        "Quizzes run from 2 to " + until + " at Mitchell Park Library in Palo Alto."],
+    ]) {
+      const reviewed = polishReviewedEventCopy(applyVerifiedEventFacts({ ...event, description: original }));
+      assert.deepEqual(reviewed, { ...event, description: expected });
+      assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+    }
+    const updated = { ...event, description: "Quizzes run from 3 to 5 PM at Mitchell Park Library." };
+    assert.deepEqual(applyVerifiedEventFacts(updated), updated);
+  }
+});
+
+test("Rinconada's 2027 sustainability festival drops only the previous year's anniversaries", () => {
+  const event = {
+    date: "2027-04-18", title: "Earth and Arbor Day Festival", category: "arts",
+    url: "https://paloalto.bibliocommons.com/events/6b11f96d6aa6bd003a325b7f",
+    venue: "Rinconada Library", time: "1:00 PM", endTime: "4:00 PM",
+    description: "Join us for a day of fun celebrating the 40th anniversary of Palo Alto earning its Tree City USA designation and the 30th anniversary of our partner in urban forestry, Canopy. Visit the exhibits.",
+  };
+  const reviewed = { ...event, category: "community", description: "Visit the exhibits." };
+  assert.deepEqual(applyVerifiedEventFacts(event), reviewed);
+  assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+  for (const other of [{ ...event, date: "2026-04-19" }, { ...event, url: "https://www.cupertino.gov/" }]) {
+    assert.deepEqual(applyVerifiedEventFacts(other), other);
+  }
+});
+
 test("Santa Teresa Teens Reach keeps the dated December 11 meeting without the conflicting recurrence", () => {
   const intro = "This leadership and volunteer service group for teens ages 13-18 meets in person";
   const rest = " from 4-5 PM in the Community Room. Teens Reach is the youth council for the San José Public Library.";

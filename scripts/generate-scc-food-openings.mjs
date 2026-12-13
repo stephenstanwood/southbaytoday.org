@@ -68,6 +68,21 @@ const VERIFIED_OPENING_EVIDENCE = {
       cityName: "SUNNYVALE",
     },
   },
+  // The restaurant lists limited service from Dec 12 and a separate grand
+  // opening in February. Its order page confirms the Mountain View address.
+  // https://wingsogood.com/order
+  // https://www.mv-voice.com/mountain-view/2026/12/10/wing-so-good-opens-saturday-bringing-asian-inspired-chicken-wings-to-mountain-view/
+  SR0884003: {
+    date: "2026-12-12",
+    url: "https://wingsogood.com/",
+    source: "Wing So Good soft opening announcement",
+    venue: {
+      name: "Wing So Good",
+      address: "660 San Antonio Rd., Ste. A",
+      cityId: "mountain-view",
+      cityName: "MOUNTAIN VIEW",
+    },
+  },
 };
 
 // Cities we care about (South Bay). SCC data uses uppercase city names.
@@ -184,7 +199,7 @@ const NAME_OVERRIDES = {
   "SR0886676": "juice co. LG", // https://www.juicecolg.com/
   "SR0886085": "MIXT", // https://www.mixt.com/locations/
   "SR0886649": VERIFIED_OPENING_EVIDENCE.SR0886649.venue.name,
-  "SR0884003": "Wing So Good", // https://wingsogood.com/
+  "SR0884003": VERIFIED_OPENING_EVIDENCE.SR0884003.venue.name,
   "SR0882351": "Chef Zhao Kitchen", // https://chefzhaokitchen.com/
   "SR0883898": "L&L Hawaiian Barbecue", // https://www.hawaiianbarbecue.com/locations/campbell
   "SR0886603": "OCTÉ", // https://www.octeonline.com/ gives the name and Hollenbeck Avenue address.
@@ -210,6 +225,7 @@ const BLURB_OVERRIDES = {
   // https://data.sccgov.org/resource/skd7-7ix3.json?record_id=SR0884723
   "SR0884723": "ChaHalo plans a tea shop at 3385 El Camino Real in Santa Clara.",
   "SR0886649": "Vegan pickup and delivery only from Sunny's Food Hub.",
+  "SR0884003": "Soft opening with a limited menu of Asian-inspired chicken wings.",
   "SR0883898": "L&L is moving its Campbell location from West Campbell Avenue to Camden Avenue.",
   "SR0886600": "County records show a restaurant planned at 374 South First Street in San José.",
   // The county plan approval identifies the concept and address for this branch.

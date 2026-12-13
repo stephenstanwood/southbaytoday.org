@@ -1413,6 +1413,19 @@ test("retained tour and parking notes survive verification once, with later inst
   }
 });
 
+test("Kepler's Janet Lansbury listing drops an unqualified podcast ranking before publication", () => {
+  const row = keplersAndLibraryPrograms.cases.find(r => r.events[0].title === "Janet Lansbury with Ruth Whippman");
+  const event = { ...row.events[0], source: row.source, description: polishDescription(row.beforeFacts) };
+  const verified = applyVerifiedEventFacts(event);
+  assert.equal(verified.description, row.refreshed);
+  const reviewed = polishReviewedEventCopy(verified);
+  assert.equal(reviewed.description, row.reviewed);
+  const retained = { ...reviewed, description: row.reviewed.replace("the podcast", "the #1 podcast") };
+  assert.deepEqual(applyVerifiedEventFacts(retained), reviewed);
+  const updated = { ...event, description: "Hear the host of Unruffled discuss episode #1." };
+  assert.deepEqual(applyVerifiedEventFacts(updated), updated);
+});
+
 test("the verified Kepler's holiday party keeps the reviewed discount and exclusions", () => {
   const row = keplersAndLibraryPrograms.cases.find(r => r.events[0].title === "Kepler's Annual Holiday Party");
   const verified = applyVerifiedEventFacts({ ...row.events[0], source: row.source, description: row.refreshed });

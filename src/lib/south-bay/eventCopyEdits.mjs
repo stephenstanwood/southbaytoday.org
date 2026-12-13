@@ -6231,9 +6231,9 @@ const EDITS = {
           "Times bestselling \"Arc of a Scythe\" series. Dystopian fiction fans of all ages are welcome.",
       ],
       [
-        "Janet Lansbury, the go-to parenting expert behind the #1 podcast Unruffled and author of No Bad Kids, joins us " +
+        "Janet Lansbury, the go-to parenting expert behind the podcast Unruffled and author of No Bad Kids, joins us " +
           "with her essential guide to caring for, understanding, comforting, and bonding with infants and toddlers.",
-        "Janet Lansbury is the parenting expert behind the #1 podcast \"Unruffled\" and the author of \"No Bad Kids.\" She " +
+        "Janet Lansbury is the parenting expert behind the podcast \"Unruffled\" and the author of \"No Bad Kids.\" She " +
           "shares her guide to caring for, understanding, comforting, and bonding with infants and toddlers.",
       ],
       [

@@ -25,10 +25,19 @@ test("the Griffis South Bay apartment inspection does not become a food listing"
   }), true);
 });
 
-test("a first-party opening survives an omitted county record within the lookback", () => {
-  const current = collectVerifiedOpenings([], "2026-10-26");
-  assert.equal(current.length, 1);
-  const [opening] = current;
+test("first-party openings survive missing county records and expire by opening date", () => {
+  const matching = (records, from) => collectVerifiedOpenings(records, from)
+    .filter(row => row.sourceId === "SR0884003" || row.sourceId === "SR0886649");
+  const [wings, opening] = matching([], "2026-10-26");
+  assert.equal(wings.sourceId, "SR0884003");
+  assert.equal(wings.name, "Wing So Good");
+  assert.equal(wings.address, "660 San Antonio Rd., Ste. A");
+  assert.equal(wings.cityId, "mountain-view");
+  assert.equal(wings.date, "2026-12-12");
+  assert.equal(wings.inspectionDate, null);
+  assert.equal(wings.openingEvidence.url, "https://wingsogood.com/");
+  assert.match(wings.openingEvidence.source, /soft opening/);
+  assert.ok(isVerifiedOpeningRecord(wings));
   assert.equal(opening.sourceId, "SR0886649");
   assert.equal(opening.name, "Vegetarian House Vegan Go");
   assert.equal(opening.address, "1026 W Evelyn Ave");
@@ -37,8 +46,11 @@ test("a first-party opening survives an omitted county record within the lookbac
   assert.ok(isVerifiedOpeningRecord(opening));
 
   const countyOpening = { ...opening, inspectionDate: "2026-11-17" };
-  assert.deepEqual(collectVerifiedOpenings([countyOpening], "2026-11-20"), [countyOpening]);
-  assert.deepEqual(collectVerifiedOpenings([], "2026-11-21"), []);
+  const countyWings = { ...wings, inspectionDate: "2026-11-24" };
+  assert.deepEqual(matching([countyOpening, countyWings], "2026-11-20"), [countyWings, countyOpening]);
+  assert.deepEqual(matching([], "2026-11-21"), [wings]);
+  assert.deepEqual(matching([countyWings], "2026-12-12"), [countyWings]);
+  assert.deepEqual(matching([], "2026-12-13"), []);
 });
 
 test("county addresses retain food-court and lettered suites when removing city/state", () => {

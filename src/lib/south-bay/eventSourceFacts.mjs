@@ -2727,14 +2727,33 @@ const CORRECTIONS = [
     facts: (event) => ({ address: event.address || "77 Harrison Ave, Campbell, CA 95008" }),
     copyReplacements: [[/\bCinema Sundays take place on the fourth Sunday of every month\.\s*/i, ""]],
   },
-  // The library's Quiz Club pages repeat one schedule, yet their dated
-  // series includes February 21, the third Sunday. Keep the dated listings.
+  // The series text says second Sundays until 6. February 21 is a third
+  // Sunday, and January, March, April and May now end at 5:45. Use the
+  // dated hours for both the incoming description and retained copy.
+  // https://paloalto.bibliocommons.com/v2/events/69adb99845f57dfccb1945c9
   // https://paloalto.bibliocommons.com/v2/events/69adb99845f57dfccb1945ca
   {
     dateFrom: "2026-12-13",
     dateThrough: "2027-05-09",
     matches: event => /^https:\/\/paloalto\.bibliocommons\.com\/(?:v2\/)?events\/69adb99845f57dfccb1945c[89a-d]\/?$/.test(event.url || ""),
+    facts: ({ description, time, endTime }) => description && time === "2:00 PM" && endTime && endTime !== "6:00 PM"
+      ? { description: description.replace(/\bfrom 2(?:[-–]| to )6\s*PM(?= (?:on the second Sunday|at Mitchell Park Library))/i, "from 2 to " + endTime) }
+      : {},
     copyReplacements: [[/\s+on the second Sunday of every month,?(?=\s+at Mitchell Park Library\b)/i, ""]],
+  },
+  // Rinconada's 2027 listing reuses the city's April 2026 anniversaries.
+  // The exhibits are community booths about environmental programs.
+  // https://www.paloalto.gov/Events-Directory/City-Manager/Earth-and-Arbor-Day-Festival
+  // https://canopy.org/about-us/history/
+  {
+    date: "2027-04-18",
+    url: "https://paloalto.bibliocommons.com/events/6b11f96d6aa6bd003a325b7f",
+    aliasUrls: ["https://paloalto.bibliocommons.com/v2/events/6b11f96d6aa6bd003a325b7f"],
+    facts: { category: "community" },
+    copyReplacements: [[
+      /^Join us for a day of fun celebrating the 40th anniversary of Palo Alto earning its Tree City USA designation and the 30th anniversary of our partner in urban forestry, Canopy\.\s*/i,
+      "",
+    ]],
   },
   // The December 4 Knit-Alongs program lists Room 201A under Location and
   // Room 201B in its first-Friday instructions. Use the confirmed branch.
@@ -9576,6 +9595,13 @@ const CORRECTIONS = [
       description: "Free community STEM festival hosted by MSET Cuttlefish, with pumpkin smashing and composting, robot demonstrations, maker exhibits, science activities and school club booths. All ages welcome; no registration required.",
       blurb: "Watch pumpkins get smashed and composted, and explore robot demonstrations, science activities and maker booths at Saratoga High School.",
     },
+  },
+  // Lansbury describes a past ranking within a category. The bookstore's
+  // unqualified ranking has no chart or date. https://www.janetlansbury.com/about/
+  {
+    date: "2027-02-07",
+    url: "https://www.keplers.org/upcoming-events-internal/lansbury",
+    copyReplacements: [[/the #1 podcast (?=["“]?Unruffled\b)/i, "the podcast "]],
   },
   // The same party URL moved from December 6 to December 13. Keep this dated
   // correction separate from the old occurrence, and preserve its approved
