@@ -506,6 +506,8 @@ const marketsAndStorytime = JSON.parse(readFileSync(new URL("./fixtures/reviewed
 audits.push(marketsAndStorytime);
 const libraryBooksAndGames = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-13-library-books-and-games.json", import.meta.url)));
 audits.push(libraryBooksAndGames);
+const campbellLibrary = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-13-campbell-library.json", import.meta.url)));
+audits.push(campbellLibrary);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -1354,6 +1356,29 @@ test("library edits retain revised ages, session lengths, times, and volunteer c
   }
 });
 
+test("Campbell storytime keeps new stroller directions and the current accessibility contact", () => {
+  const row = campbellLibrary.cases.find(r => r.events[0].title === "Music & Movement Storytime");
+  const changeContact = text => text.replace("charlie.roos@lib.sccgov.org", "library@example.org");
+  const event = { ...row.events[0], source: row.source, description: changeContact(row.refreshed) };
+  assert.deepEqual(polishReviewedEventCopy(event), { ...event, description: changeContact(row.reviewed) });
+  const revised = "Vehicle parking may be limited. Please park strollers in the Children's Room.";
+  const updated = { ...event, description: revised };
+  assert.deepEqual(polishReviewedEventCopy(updated), updated);
+});
+
+test("Campbell game descriptions only drop a repeated schedule and keep revised times", () => {
+  const programs = campbellLibrary.cases.filter(row => row.events[0].title.includes("Dungeons and Dragons"));
+  assert.equal(programs.length, 2);
+  for (const row of programs) {
+    const changeHours = text => text.replace("3:30 to 5:00", "4:15 to 5:45");
+    const event = { ...row.events[0], source: row.source, description: changeHours(row.refreshed) };
+    assert.deepEqual(polishReviewedEventCopy(event), { ...event, description: changeHours(row.reviewed) });
+    const description = event.description.replace("The group meets every other week from", "Meetings run from");
+    const single = { ...event, description };
+    assert.deepEqual(polishReviewedEventCopy(single), single);
+  }
+});
+
 test("bookstore previews keep new author and branch details and leave longer announcements intact", () => {
   const row = libraryBooksAndGames.cases.find(r => r.refreshed.includes("Lilly Lu"));
   const revise = text => text.replace("Lilly Lu", "Renée O'Connor").replace("Mountain View", "Palo Alto");
@@ -1480,7 +1505,7 @@ test("reviewed event descriptions preserve registration and walk-in signals", ()
     ...workshopsAndVolunteering.cases, ...libraryAttendanceAndWorkshops.cases,
     ...performancesWorkshopsAndHours.cases, ...ticketsStorytimesAndExhibits.cases, ...presenterClaims.cases,
     ...readingGroupsAndAdmission.cases, ...studySpacesAndCityPrograms.cases, ...gamesAndPrograms.cases,
-    ...marketsAndStorytime.cases, ...libraryBooksAndGames.cases,
+    ...marketsAndStorytime.cases, ...libraryBooksAndGames.cases, ...campbellLibrary.cases,
   ].filter(r => r.field === "description")) {
     for (const occurrence of row.events) {
       const event = { ...occurrence, source: row.source, description: row.refreshed };
@@ -1684,7 +1709,7 @@ test("calendar edits follow revised dates, times, grades and ages without changi
     const revise = text => text.replaceAll(before, after)
       + " Contact the organizer at desk@example.org.";
     const event = { ...row.events[0], source: row.source, [field]: revise(row.refreshed) };
-    assert.deepEqual(polishReviewedEventCopy(event), { ...event, [field]: revise(row.reviewed) });
+    assert.deepEqual(polishReviewedEventCopy(event), { ...event, [field]: revise(latestReviewedCopy(row)) });
   }
   const tutoring = libraryRangesAndTourDates.cases.find(c => c.events[0].title === "Tutoring Kidz");
   const description = tutoring.refreshed.replace("Free. No registration required.", "Registration is required.");
@@ -1942,7 +1967,7 @@ test("December 11–13 copy survives a second normalization pass and stays with 
     ...workshopsAndVolunteering.cases, ...libraryAttendanceAndWorkshops.cases,
     ...performancesWorkshopsAndHours.cases, ...ticketsStorytimesAndExhibits.cases,
     ...readingGroupsAndAdmission.cases, ...studySpacesAndCityPrograms.cases, ...gamesAndPrograms.cases,
-    ...marketsAndStorytime.cases, ...libraryBooksAndGames.cases,
+    ...marketsAndStorytime.cases, ...libraryBooksAndGames.cases, ...campbellLibrary.cases,
   ]) {
     const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(other), other);

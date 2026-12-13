@@ -301,6 +301,12 @@ const SCCLD_LOS_ALTOS_STORYTIME_TICKET_EDIT = [
   "Space is limited. The library begins handing out free tickets at 10 a.m.",
 ];
 
+// Only remove the first mention of the meeting frequency when the schedule repeats it.
+const SCCLD_TWEEN_SCHEDULE =
+  "Use the listed contact details to register or ask about Dungeons and Dragons sessions for tweens. The group meets every other week from ";
+const SCCLD_TWEEN_SCHEDULE_COPY =
+  "Use the listed contact details to register or ask about the tween sessions. The group meets every other week from ";
+
 const SCCLD_OPEN_MIC_EDITS = [
   [
     "Here is your opportunity to share your musical talents in a safe, inviting community of players of all levels and ages 13+.",
@@ -7973,6 +7979,17 @@ const EDITS = {
         "The group meets every other week from $1 to $2. The six meeting dates are $3 $4 and $5, $6 $7 and $8, and $9 $10 and $11.",
       ],
       [
+        "The intermediate session meets every other week for 12 weeks and is for players who already have experience with D&D. " +
+          "We will be playing an ongoing campaign with level 3 characters. " + SCCLD_TWEEN_SCHEDULE,
+        "This 12-week program is for kids who have played D&D before. They use level 3 characters in an ongoing campaign. " +
+          SCCLD_TWEEN_SCHEDULE_COPY,
+      ],
+      [
+        "The introductory session meets every other week for 12 weeks and is perfect for players who don't yet know how to play. " +
+          "We will build characters together and learn the rules as we go! " + SCCLD_TWEEN_SCHEDULE,
+        "In this 12-week program, beginners create characters together and learn the rules as they play. " + SCCLD_TWEEN_SCHEDULE_COPY,
+      ],
+      [
         "Players are encouraged to register only if they are able to attend all meetings (with exceptions for illnesses and other unexpected events).",
         "The library asks players to register only if they expect to attend every meeting. It makes exceptions for illness and other unexpected events.",
       ],
@@ -8090,6 +8107,28 @@ const EDITS = {
       [
         "If you are caring for an aging parent, spouse, relative, friend, or loved one, this presentation is for you! Sourcewise will be visiting Milpitas Library to give a presentation on how to support adult caregivers.",
         "Do you care for an aging parent, spouse, relative, friend, or other loved one? At Milpitas Library, Sourcewise will explain how to support adult caregivers.",
+      ],
+      [
+        "Vehicle parking may be limited. Space to park strollers outside the Children's Room is limited. Please leave strollers outside during storytime.",
+        "Parking may be hard to find. During storytime, please leave strollers outside the Children's Room, where there's space for only a few.",
+      ],
+      [
+        "Please join us for our evening storytime! There will be songs, silliness, and (of course) stories. Pajamas are welcome.",
+        "Enjoy an evening of songs, stories, and silliness. Pajamas are welcome.",
+      ],
+      [
+        "Join us for music, stories, and joyful play at this storytime perfect for families with young children. Music and movement " +
+          "help our littlest learners develop their communication skills, their imagination, and their connection with the loving grown-ups in their lives. Let's sing!",
+        "Families with young children can sing, play, and listen to stories together. Music and movement help children communicate, " +
+          "use their imaginations, and bond with their caregivers.",
+      ],
+      [
+        /Need a social story\? Email ([\w.+-]+@[\w.-]+\.\w+) to request a digital social story to help your child feel prepared for storytime\./g,
+        "Email $1 for a digital social story to help your child know what to expect at storytime.",
+      ],
+      [
+        "Join us for stories, songs, and more at this storytime designed especially for toddlers!",
+        "Toddlers can listen to stories and sing along.",
       ],
       [
         "Join us for evening Family Storytime in our program room! This storytime series is suitable for all ages and will feature stories, songs, rhymes and dances, all to encourage the development of crucial early literacy skills. Parents and children will listen together, learn together, and sing together.",
