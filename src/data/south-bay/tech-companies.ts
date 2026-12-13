@@ -1161,7 +1161,9 @@ export interface RecentlyFunded {
   round: string;
   // Amount raised in the named round. Prefix a published ceiling with "Up to"
   // to show it on the card and exclude it from the annual total raised.
-  // Use "Undisclosed" for cumulative funding, offering targets, or interim sales.
+  // Use "Undisclosed" for cumulative funding, offering targets, interim sales,
+  // or deals that combine new capital with share resales without a breakdown.
+  // Give a separately announced extension its own ID and count only new money.
   amount: string;
   // Funding announcement date, not the coverage or correction date.
   // ISO YYYY-MM-DD; use YYYY-MM-01 when only the month is known.
@@ -1200,9 +1202,8 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   // Times — the Santa Barbara paper whose coverage anchored the old exclusion —
   // now writes that ChipAgents "is headquartered in Santa Clara but was founded
   // and still houses major operations in Goleta." Keep BOTH the A1 ($50M, Feb)
-  // and A2 ($60M, Jul) entries: those are separate raises of new money on the way
-  // to $134M cumulative, not one round restated like the Upscale AI case noted
-  // further down.
+  // and A2 ($60M, Jul) entries. Each brought in new capital toward the
+  // $134M cumulative total.
   // Note: Array Labs ($21M strategic round anchored by Mitsubishi Electric,
   // announced July 27–28 2026; mass-manufacturable space-based radar) is NOT
   // here despite AlleyWatch's weekly roundup filing it under "Palo Alto." The
@@ -1301,9 +1302,8 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   // TechCrunch and Bloomberg describe it only as a funding round.
   // Etched's Aug 18 raise is NEW money four weeks after the July 23 Series C —
   // two distinct rounds at two distinct valuations ($10.3B then $21B), so both
-  // entries stay (same call as the ChipAgents A1/A2 pair above, not the Upscale
-  // AI restatement case). Round is recorded as "Venture Round": Etched's own
-  // release assigned no letter, and only secondary coverage calls it a Series D.
+  // entries stay, as with ChipAgents A1/A2. The August entry uses "Venture
+  // Round" because only secondary coverage calls it a Series D.
   // ── Week of Aug 17–24 2026 ──────────────────────────────────────────────
   // Note: Rillet ($100M Series C at a $1B valuation led by ICONIQ, announced
   // Aug 19 2026) is NOT here despite AlleyWatch's weekly roundup filing it
@@ -1391,8 +1391,8 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   //     Out of coverage. Two further reasons not to add it on a later "Palo
   //     Alto" tag alone: the Aug 31 date sits inside the Aug 27 - Sep 2 window
   //     already swept above, and the $250M valuation appears in both the January
-  //     and the August announcements, so a second entry would risk restating one
-  //     raise the way the Upscale AI entry did.
+  //     and the August announcements, so a second entry risks counting
+  //     the same raise twice.
   // Note on the Sep 9 2026 sweep: no in-coverage round surfaced. The day's
   // funding roundup carried zero Santa Clara County companies (Cognition AI and
   // VideoGen are San Francisco; Algomatic Dynamics, QNu Labs, CloudNC, Limetax,
@@ -1608,11 +1608,9 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   //     2026 funding to $650 million" against the $500M closed in March, and
   //     SiliconANGLE calls it "$150M in additional Series E funding." Same
   //     call as ChipAgents A1/A2, Etched, and Cylake — two raises, two
-  //     entries — and the opposite of the Upscale AI restatement. The March
-  //     entry further down stays. Recorded as "Series E extension" because
-  //     that is what the primary source says; no valuation was disclosed for
-  //     the extension, so the card doesn't carry one. Shares the committed
-  //     ayar-labs logo via SHARED_LOGO_GROUPS rather than resolving twice.
+  //     entries. The company calls this a Series E extension and gives no
+  //     valuation for it. Both entries share the committed ayar-labs logo
+  //     via SHARED_LOGO_GROUPS.
   // Near-misses recorded so the next cycle doesn't re-verify them:
   //   * VC News Daily's Sep 17 list is otherwise out of coverage (Kastle,
   //     Noetive, BackOps, Ferry Health, Factory — San Francisco; MIND, Ravel,
@@ -2443,6 +2441,8 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#4338CA",
     url: "https://buildcheck.ai",
   },
+  // Cylake's release confirms the $245M is new money. Together with the
+  // $45M March seed listed below, it brings the total to $290M.
   {
     id: "cylake-sep-2026",
     name: "Cylake",
@@ -2456,20 +2456,19 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#282F4D",
     url: "https://cylake.com/resources/cylake-closes-245-million-funding-round/",
   },
-  // Cylake's March seed stays as its own entry below: the $245M is new money on
-  // top of it, not a restatement — the company's own release says the two
-  // together are the $290M total. Same call as the ChipAgents A1/A2 and Etched
-  // pairs above, not the Upscale AI case.
+  // TabaPay and its counsel confirm the $155M includes a secondary sale.
+  // Only the undisclosed primary portion went to the company.
+  // https://www.reedsmith.com/news/reed-smith-represents-tabapay-in-155-million-financing-led-by-ftv-capital/
   {
     id: "tabapay",
     name: "TabaPay",
     city: "Palo Alto",
     category: "fintech",
     round: "Growth",
-    amount: "$155M",
+    amount: "Undisclosed",
     date: "2026-09-02",
     tagline:
-      "Almost every fintech that moves money for you rents the pipes from someone else, and TabaPay is one of the companies renting them out. The Palo Alto firm runs instant payouts and pay-ins across card and bank rails through a single API, and at that unglamorous layer it has become the fifth-largest card-not-present processor in the country by transaction count, touching about a third of American households and on track to move more than $100 billion this year. The $155M from FTV Capital, a mix of primary capital and a secondary sale, funds an unusual next step: rather than keep leasing access, TabaPay intends to buy Transact Bank, an OCC-chartered, FDIC-insured bank in Denver, rename it TabaBank, and put both companies under a new holding company. TabaBank would complement its partner-bank network and support major rails including RTP, FedNow, ACH, wire transfers, and card sponsorship. Co-founder and CEO Rodney Robinson says the point is to bring payments and banking under one roof; FTV partner Robert Anderson joined TabaPay's board. The acquisition is subject to customary regulatory approval and is expected to close in the fourth quarter. It is also the company's second run at buying its way into new infrastructure — TabaPay walked away from a $9.7M deal for Synapse's assets in 2024 when closing conditions went unmet.",
+      "Palo Alto’s TabaPay processes instant payments and payouts through banks and card networks. FTV Capital led a $155M deal that included both new funding for TabaPay and the purchase of existing shares. The announcement did not say how much went to TabaPay. The company also announced plans to buy Denver’s Transact Bank and rename it TabaBank, subject to regulatory approval.",
     color: "#0F766E",
     url: "https://ftvcapital.com/2026/tabapay-closes-155-million-strategic-growth-financing-led-by-ftv-capital-and-announces-planned-acquisition-of-transact-bank/",
   },
@@ -3679,11 +3678,26 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#0f172a",
     url: "https://articul8.ai",
   },
-  // Upscale AI's Jan 2026 $200M Series A was deduped into the June 2026
-  // $190M Series A-1 extension entry above (id "upscale-ai", same company /
-  // Santa Clara / network). The newer entry carries the full arc — $500M
-  // total, $2B valuation. Keeping both double-counted the company in the
-  // funding grid/ticker and inflated the YTD "raised" headline by $200M.
+  // Upscale's January release is datelined Santa Clara. Its company page
+  // lists 3101 Jay Street there, which CB Insights identifies as its HQ.
+  // The company lists $200M in January and a further $190M in June
+  // (id "upscale-ai"). The $500M figure includes earlier seed funding.
+  // https://upscale.com/about-us
+  // https://www.cbinsights.com/company/upscale-ai
+  // https://upscale.com/blogs/upscale-ai-adds-190-million-in-extension-to-series-a-reaching-half-billion-dollars-in-total-funding
+  {
+    id: "upscale-ai-series-a",
+    name: "Upscale AI",
+    city: "Santa Clara",
+    category: "network",
+    round: "Series A",
+    amount: "$200M",
+    date: "2026-01-21",
+    tagline:
+      "Santa Clara’s Upscale AI builds networking hardware and software that let data centers connect AI chips from different vendors. Tiger Global, Premji Invest, and Xora Innovation led the $200M Series A. Upscale said it would use the funding to expand its engineering, sales and operations teams.",
+    color: "#1e40af",
+    url: "https://upscale.com/blogs/from-100m-seed-to-unicorn-in-months-upscale-ai-closes-oversubscribed-200m-series-a-to-build-the-first-pure-play-ai-networking-company",
+  },
   {
     id: "etched",
     name: "Etched",
@@ -3815,8 +3829,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   // further extension of the SAME Series B — the release is headlined "Point2
   // Completes $136M Series B Funding" and gives a cumulative total, not a
   // separate raise, so a second card would restate money the April card already
-  // counted (the Upscale AI mistake noted further down). One card, current
-  // total. HQ verified in coverage: the Business Wire release datelines "SAN
+  // counted. Keep one card with the current total. The release datelines "SAN
   // JOSE, Calif., August 10, 2026" and the About boilerplate says San José.
   // A WOWTALE write-up (Aug 12) claims "$80M extension, $140M cumulative";
   // that conflicts with the company's own release on both numbers — primary

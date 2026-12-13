@@ -218,6 +218,7 @@ export const TECH_LOGO_MANIFEST: Record<string, string> = {
   "tylsemi": "/logos/tylsemi.png",
   "unframe": "/logos/unframe.png",
   "upscale-ai": "/logos/upscale-ai.png",
+  "upscale-ai-series-a": "/logos/upscale-ai.png",
   "velaura-ai": "/logos/velaura-ai.png",
   "verifaix": "/logos/verifaix.png",
   "viabot": "/logos/viabot.png",
