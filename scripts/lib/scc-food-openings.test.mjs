@@ -116,6 +116,11 @@ test("county business names retain meaningful trailing numbers", () => {
   assert.equal(cleanName("PHO 54"), "Pho 54");
 });
 
+test("the county's all-caps ChaHalo filing retains the brand spelling and city", () => {
+  assert.equal(cleanName("E-CHAHALO SANTA CLARA"), "ChaHalo Santa Clara");
+  assert.equal(cleanName("CHAHALOS CAFE"), "Chahalos Cafe");
+});
+
 test("numeric business names still lose explicit permit and entity suffixes", () => {
   assert.equal(cleanName("E-DUMPLING 101 - RESTAURANT T.I."), "Dumpling 101");
   assert.equal(cleanName("RTI DUMPLING 101 LLC"), "Dumpling 101");
@@ -592,6 +597,12 @@ test("minor remodels and single-fixture adds are not openings", () => {
 
 test("operating restaurants' plan approvals are excluded by county record ID", () => {
   const records = [
+    {
+      business_name: "RTI - TACOS GENESIS",
+      site_location: "2868 STORY RD., SAN JOSE, CA 95127",
+      city: "SAN JOSE",
+      record_id: "SR0886833",
+    },
     {
       business_name: "RTI - MALA TOWN",
       site_location: "1350 GRANT RD., UNIT 6&7, MOUNTAIN VIEW, CA 94040",

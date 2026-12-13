@@ -205,6 +205,10 @@ const NAME_OVERRIDES = {
 };
 
 const BLURB_OVERRIDES = {
+  // ChaHalo confirms a Santa Clara shop in development. The county supplies the address.
+  // https://www.chahalo.com/index.php?catid=3
+  // https://data.sccgov.org/resource/skd7-7ix3.json?record_id=SR0884723
+  "SR0884723": "ChaHalo plans a tea shop at 3385 El Camino Real in Santa Clara.",
   "SR0886649": "Vegan pickup and delivery only from Sunny's Food Hub.",
   "SR0883898": "L&L is moving its Campbell location from West Campbell Avenue to Camden Avenue.",
   "SR0886600": "County records show a restaurant planned at 374 South First Street in San José.",
@@ -273,6 +277,11 @@ const BLURB_OVERRIDES = {
 
 // Source IDs to explicitly skip — non-public venues, existing restaurants with equipment-only permits, etc.
 const SOURCE_ID_SKIP = new Set([
+  // Tacos Genesis passed routine inspections at 2868 Story Road in 2025
+  // and on August 14, 2026, before the December 10 tenant improvement approval.
+  // https://eservices.sccgov.org/FacilityInspection/Home/ShowDetail/PR0301242
+  // https://data.sccgov.org/resource/skd7-7ix3.json?record_id=SR0886833
+  "SR0886833",
   // Mala Town at 1350 Grant Road, unit 6, passed a routine county inspection
   // on December 1, 2026, before the plan approval for units 6 and 7.
   // https://eservices.sccgov.org/FacilityInspection/Home/ShowDetail/PR0302116
@@ -432,6 +441,7 @@ const CITY_ID_MAP = {
 // entry anchored to a word boundary so a substring never rewrites a real name.
 const NAME_TYPO_FIXES = [
   [/\bBlossim\s+Hill\b/gi, "Blossom Hill"],
+  [/\bChahalo\b/g, "ChaHalo"],
   [/\bChick[-\s]?Fil[-\s]?A\b/gi, "Chick-fil-A"],
   // All-caps chain brands that title-casing flattens ("IHOP" → "Ihop").
   [/\bIhop\b/g, "IHOP"],

@@ -3386,6 +3386,10 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#DC2626",
     url: "https://axiado.com/axiado-corporation-raises-100m-in-series-c-funding-to-advance-platform-security-and-system-management-solutions-for-ai-data-centers/",
   },
+  // The Palo Alto announcement covers both rounds. The speedup is Vinci's
+  // reported maximum, and its FAQ describes how it checks simulation results.
+  // https://www.getvinci.ai/news/vinci-emerges-from-stealth-to-transform-semiconductor-design-and-simulation/
+  // https://www.getvinci.ai/faq/
   {
     id: "vinci",
     name: "Vinci",
@@ -3394,7 +3398,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     round: "Seed + Series A",
     amount: "$46M",
     date: "2025-12-02",
-    tagline: "Physics-based AI foundation model for semiconductor design and simulation — 1,000x faster than traditional FEA solvers, without meshing or hallucinations. Stanford PhD-founded, Eclipse + Xora-backed. Already deployed at three leading chip manufacturers.",
+    tagline: "Vinci says its AI can simulate chip designs up to 1,000 times faster than traditional finite element analysis tools and checks each result against the laws of physics. At launch, Vinci reported that three chipmakers used the software. Eclipse led the seed round and Xora Innovation led the Series A.",
     color: "#6d28d9",
     url: "https://getvinci.ai",
   },
