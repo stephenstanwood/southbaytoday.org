@@ -522,6 +522,8 @@ const libraryActivitiesAndHike = JSON.parse(readFileSync(new URL("./fixtures/rev
 audits.push(libraryActivitiesAndHike);
 const keplersAndLibraryPrograms = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-13-keplers-and-library-programs.json", import.meta.url)));
 audits.push(keplersAndLibraryPrograms);
+const libraryCraftsAndFestival = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-13-library-crafts-and-festival.json", import.meta.url)));
+audits.push(libraryCraftsAndFestival);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -1449,6 +1451,23 @@ test("bookstore and library copy keeps updated discounts, dates, age limits, and
   }
 });
 
+test("library copy follows the current session length, age limit, and exhibitor policy", () => {
+  const descriptionFor = title => libraryCraftsAndFestival.cases.find(row => row.events[0].title === title);
+  const storytime = descriptionFor("Bilingual Mandarin Family Storytime");
+  const timed = { source: storytime.source, description: storytime.refreshed.replace("These sessions", "These 25-minute sessions") };
+  assert.equal(polishReviewedEventCopy(timed).description,
+    storytime.reviewed.replace("Mandarin Chinese.", "Mandarin Chinese during these 25-minute sessions."));
+  const collage = descriptionFor("Art Afternoon for Adults and Teens: 3D Collage");
+  const older = { source: collage.source, description: collage.refreshed.replaceAll("13+", "16+") };
+  assert.equal(polishReviewedEventCopy(older).description, collage.reviewed.replaceAll("13 and up", "16 and up"));
+  const festival = descriptionFor("Earth and Arbor Day Festival");
+  const updated = festival.refreshed.replace("by invitation only", "selected by lottery").replace("early April", "late March");
+  const { description } = polishReviewedEventCopy({ source: festival.source, description: updated });
+  assert.match(description, /selected by lottery/);
+  assert.match(description, /late March/);
+  assert.doesNotMatch(description, /only invited organizations|early April/);
+});
+
 test("library descriptions keep revised rooms, books, and registration requirements", () => {
   for (const [before, after] of [
     ["201B", "209A"], ["The Storm by Cynthia Rylant", "Stargirl by Jerry Spinelli"],
@@ -1718,7 +1737,7 @@ test("reviewed event descriptions preserve registration and walk-in signals", ()
     ...marketsAndStorytime.cases, ...libraryBooksAndGames.cases, ...campbellLibrary.cases,
     ...screeningConcertAndBasketball.cases, ...craftsAndGames.cases, ...storytimesCraftsAndFunRun.cases,
     ...libraryAndCommunityEvents.cases, ...libraryAndTenantHelp.cases, ...libraryActivitiesAndHike.cases,
-    ...keplersAndLibraryPrograms.cases,
+    ...keplersAndLibraryPrograms.cases, ...libraryCraftsAndFestival.cases,
   ].filter(r => r.field === "description")) {
     for (const occurrence of row.events) {
       const event = { ...occurrence, source: row.source, description: row.refreshed };
@@ -2183,7 +2202,7 @@ test("December 11–13 copy survives a second normalization pass and stays with 
     ...marketsAndStorytime.cases, ...libraryBooksAndGames.cases, ...campbellLibrary.cases,
     ...screeningConcertAndBasketball.cases, ...craftsAndGames.cases, ...storytimesCraftsAndFunRun.cases,
     ...libraryAndCommunityEvents.cases, ...libraryAndTenantHelp.cases, ...libraryActivitiesAndHike.cases,
-    ...keplersAndLibraryPrograms.cases,
+    ...keplersAndLibraryPrograms.cases, ...libraryCraftsAndFestival.cases,
   ]) {
     const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(other), other);

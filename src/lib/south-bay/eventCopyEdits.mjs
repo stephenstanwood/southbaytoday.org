@@ -7147,6 +7147,12 @@ const EDITS = {
         "This craft is self-directed. Children must come with a responsible adult who will craft with them.",
       ],
       [
+        "Supplies are provided for you to explore a surprise art activity. This craft is self-directed. " +
+          "Children must come with a responsible adult who will craft with them.",
+        "The library provides materials for a self-guided art project. What you'll make is a surprise. " +
+          "A responsible adult must accompany children and take part in the activity.",
+      ],
+      [
         "We'll meet in the Orchard Room unless notified otherwise. It is located towards the back of the children's area. " +
           "Patterns from past workshops and a limited number of circular knitting needles and crochet hooks will be available to borrow. Drop-in, no registration required.",
         "Unless you hear otherwise, we'll meet in the Orchard Room near the back of the children's area. " +
@@ -7165,6 +7171,20 @@ const EDITS = {
       [
         "The Adult & Teen Crafternoon is moving to the 2nd Saturday of the month just for November and December!",
         "For November and December only, Adult & Teen Crafternoon meets on the 2nd Saturday of the month.",
+      ],
+      [
+        /The Adult & Teen Crafternoon is moving from Saturdays to Sundays in (\d{4}) - welcome to Art Afternoons!/g,
+        "In $1, Adult & Teen Crafternoon moves from Saturdays to Sundays and becomes Art Afternoons.",
+      ],
+      [
+        /Patrons ages (\d+)\+ are invited to take part in a different craft or art project each month on 3rd Sundays\./g,
+        "People ages $1 and up can try a different art or craft project on the 3rd Sunday of each month.",
+      ],
+      [
+        "For January, use a boggling assortment of supplies to create a 3-dimensional collage. Perfect for vision boards, " +
+          "process-art fans, and getting your creative energy flowing for the year!",
+        "In January, use a variety of materials to make a 3D collage. Create a vision board or experiment with the " +
+          "materials as you go.",
       ],
       ["December's craft is Felted Snowmen! Come learn the basics of needle felting", "We'll make felted snowmen in December. Learn the basics of needle felting"],
       [
@@ -8022,6 +8042,20 @@ const EDITS = {
         "Bay Area Games Day has taken place at the library since $1. The event features a full day of convention-style open gaming.",
       ],
       [
+        "Come learn how to play a new board game, or bring an old favorite!",
+        "Learn a new board game or bring an old favorite.",
+      ],
+      [
+        "We welcome newcomers to hobby gaming and families with kids.",
+        "New players and families with children are welcome.",
+      ],
+      [
+        "Todd and Sherry Bevis will share a little bit of special moments over the years and especially celebrate the " +
+          "travel community that you have all been to us. Don't miss it!",
+        "Todd and Sherry Bevis will share favorite travel memories and celebrate the community that has come together " +
+          "over the years.",
+      ],
+      [
         "New to the children's area at Milpitas Library? Have questions about how to find the right books for your child? Learn the " +
           "differences between the children's collections and how to use the catalog and readers' advisory tools to identify and locate " +
           "books for your children. This program is for parents and caregivers of children from birth through eighth grade. By the end of " +
@@ -8098,9 +8132,8 @@ const EDITS = {
       ],
       ["Pay cash, check, Zelle, card, or Venmo.", "You can pay with cash, a check, a card, Zelle, or Venmo."],
       [
-        "No registration is required; walk in while supplies last. The program space is for adults and teens (ages 13+) only. " +
-          "Please browse children's events if you are interested in events for younger ages.",
-        "No registration is required. Drop in while supplies last. The program space is reserved for adults and teens ages 13 and " +
+        /No registration is required; walk in while supplies last\. The program space is (?:strictly )?for adults and teens \(ages (\d+)\+\) only\. Please browse children's events if you are interested in events for younger ages\./g,
+        "No registration is required. Drop in while supplies last. The program space is reserved for adults and teens ages $1 and " +
           "up. See the library's event listings for activities for younger children.",
       ],
       [
@@ -8381,8 +8414,9 @@ const EDITS = {
         "Join us in the Orchard Room on Thursdays at $1 for stories, music, and movement. Preschool storytime is designed for children ages $2–$3 and their caregivers.",
       ],
       [
-        /Join us for a fun-filled storytime featuring movement, singing, and action! These (\d+)-minute sessions focus on early literacy by sharing stories and songs in both English and Mandarin Chinese\./g,
-        "Families sing, move, and share stories in English and Mandarin Chinese during these $1-minute sessions. The activities help children build early literacy skills.",
+        /Join us for a fun-filled storytime featuring movement, singing, and action! These (?:(\d+)-minute )?sessions focus on early literacy by sharing stories and songs in both English and Mandarin Chinese\./g,
+        (_match, minutes) => "Families sing, move, and share stories in English and Mandarin Chinese" +
+          (minutes ? ` during these ${minutes}-minute sessions` : "") + ". The activities help children build early literacy skills.",
       ],
       [
         /(^|[.!?] )Sponsored by the Friends of Saratoga Libraries\./g,
@@ -8995,6 +9029,42 @@ const EDITS = {
         "Project HumaneKind promotes compassion and respect for living beings. The group works to prevent cruelty and " +
           "indifference by teaching people about animals' intelligence, social lives, and emotions. Visit " +
           "www.projecthumanekind.org.",
+      ],
+      [
+        "Enjoy tree and sustainability themed activities while gaining resources to help you take action for our planet. " +
+          "More details to come.",
+        "Learn about trees and sustainability through festival activities. You'll also find resources to help protect " +
+          "the environment. More details will follow.",
+      ],
+      [
+        "Tables and Exhibits at the Earth and Arbor Day Festival In alignment with the City's policy for previous Earth " +
+          "Day Festivals, organizations featured at the Earth and Arbor Day Festival will be by invitation only.",
+        "As in past years, only invited organizations may exhibit at the Earth and Arbor Day Festival.",
+      ],
+      [
+        "Tables and exhibits will include the City's partners who collaborate on projects relating to our sustainability " +
+          "and climate action priorities.",
+        "Exhibitors will include city partners working on sustainability and climate action projects.",
+      ],
+      [
+        "If you are currently collaborating with the City of Palo Alto on our programs and projects relating to " +
+          "sustainability, climate action, or climate resilience and have questions about the Festival, please reach out " +
+          "to our Office of Sustainability.",
+        "If you work with the City of Palo Alto on sustainability, climate action, or climate resilience, contact the " +
+          "city's Office of Sustainability with festival questions.",
+      ],
+      [
+        "A map showing all Earth Day Festival tables will be published by early April.",
+        "A map of all festival tables will be published by early April.",
+      ],
+      [
+        "Join us on our mission to reduce emissions and contribute to a healthier community. Choose sustainable " +
+          "transportation: bike, walk, carpool, or take public transportation to this event!",
+        "To help reduce emissions, bike, walk, carpool, or take public transit to the festival.",
+      ],
+      [
+        "Bring a reusable water bottle. Water bottle filling stations will be available in the Library and Art Center.",
+        "Bring a reusable water bottle. You can refill it at stations in the Library and Art Center.",
       ],
       [
         "Each session is 30 minutes of sitting meditation and 15 minutes of releasing meditation followed by 15 minutes of group sharing and Q&A.",
