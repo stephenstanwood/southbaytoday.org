@@ -31,6 +31,7 @@ const SCCLD_BOOK_CREDIT_EDITS = [
   [/\bSarah Ponakey, Story Catcher(?= and Maskwa['’]s Tipi Tales\b)/g, "Sarah Ponakey, Storycatcher"],
   [/\bSita Mac Millan\b/g, "Sita MacMillan"],
 ];
+const SCCLD_CLUB_WAITLIST = "The club is full. Email the library to join the waitlist.";
 const SCCLD_BOOK_DISCUSSION_EDITS = [
   [
     "Register in-person at the Children's Reference Desk beginning December 1st.",
@@ -44,6 +45,10 @@ const SCCLD_BOOK_DISCUSSION_EDITS = [
   [/^Join us for our monthly book club meeting to discuss both fiction and non-fiction contemporary titles\./g, "This monthly book club discusses contemporary fiction and nonfiction."],
   ["Space is limited, and regular/ongoing attendees do not need to register.", "Space is limited. Regular attendees do not need to register."],
   ["to join the monthly email reminders, and to obtain permission to pick up a copy of the books.", "to receive monthly reminders and get permission to pick up copies of the books."],
+  [
+    /Space is limited\. Regular attendees do not need to register\. Email (\S+@\S+) to receive monthly reminders and get permission to pick up copies of the books\. Note: We are full at this time, but you can email to be on a waiting list\./g,
+    SCCLD_CLUB_WAITLIST + " Regular attendees do not need to register. Email $1 for monthly reminders and permission to pick up copies of the books.",
+  ],
 ];
 
 const LIBRARY_CAPACITY_EDIT = ["Free, with limited capacity.", "Admission is free, but space is limited."];
@@ -77,6 +82,10 @@ const SJPL_READING_SESSION_EDITS = [
     "No advance registration is required. Sessions last $1 minutes and are available on a first-come, first-served basis.",
   ],
   ["provided there are no other participants).", "provided there are no other participants.)"],
+  [
+    "(A slightly longer session may be permitted, provided there are no other participants.)",
+    "If there are no other participants, the session may run a little longer.",
+  ],
 ];
 
 const SJPL_TINKERCAD_PICKUP = "Learn the basics of 3D design in Tinkercad. The library will print your project for you to pick up later.";
@@ -268,6 +277,22 @@ const SCCLD_PORTRAIT_ARRIVAL_EDIT = [
 const SCCLD_DROP_IN_SPACE_EDIT = [
   "No registration required. Space is limited. First-come, first-served.",
   "No registration is required. Space is limited, with spots available on a first-come, first-served basis.",
+];
+// These excerpts also appear in the library's separate attendance notes.
+const SCCLD_CLUB_AND_STORYTIME_EDITS = [
+  [
+    /Come play chess and make new friends in a fun and relaxed environment! This program is for children in grades K–(\d+)\./g,
+    "Children in grades K–$1 can play chess and make new friends.",
+  ],
+  [
+    "Children will be asked to wait outside if capacity is reached. Parents are asked to wait outside the room until their child is done building.",
+    "If the room fills up, staff will ask children to wait outside. Parents, please wait outside the room until your child finishes building.",
+  ],
+  [
+    "Join us for Sign and Sing for Babies in our first-floor program room!",
+    "Sign and Sing for Babies meets in the first-floor program room.",
+  ],
+  ["Space is limited. Please arrive on time. Doors will close at capacity.", "Space is limited, so please arrive on time. Doors close when the room is full."],
 ];
 const SCCLD_NO_REGISTRATION_SPACE_EDITS = [
   [
@@ -756,6 +781,7 @@ const EDITS = {
       [/^BY APPOINTMENT ONLY$/g, "By appointment only."],
       ["15 minutes. (A little longer session may", "15 minutes. (A slightly longer session may"],
       ...SJPL_READING_SESSION_EDITS,
+      ["Register now—space is limited! Registration required.", "Space is limited. Registration is required."],
       ["Availability of Reading Buddies is on a first-come, first-served basis.", "Sessions are available on a first-come, first-served basis."],
       ["Drop ins permitted but priority is given", "Drop-ins are permitted, but priority is given"],
       [
@@ -4644,6 +4670,11 @@ const EDITS = {
         /The [Ss]torytime librarian will join in the fun with special toys, giving babies and parents time to connect\./g,
         "The librarian will join babies and parents for playtime with special toys.",
       ],
+      [/^Come join us every Tuesday for (Infant & Toddler Storytime|Baby Lapsit Storytime)[!.]/g, "The library hosts $1 every Tuesday."],
+      [
+        "After storytime, families are invited to Stay & Play. The librarian will join babies and parents for playtime with special toys.",
+        "After storytime, families can join the librarian for Stay & Play with special toys.",
+      ],
       [
         "Each week of STEM Saturday brings a new set of tasks to challenge us. Sessions are not related, so participants should register for each session they wish to attend.",
         "Each STEM Saturday session has its own activities. Register separately for each session you want to attend.",
@@ -5457,10 +5488,6 @@ const EDITS = {
         "Roll up, down, and all around our obstacle course with Sphero robots! You write the code that lets these rolling " +
           "robots navigate through twists, turns, jumps, drops, and more!",
         "Write code to guide Sphero robots through an obstacle course with twists, turns, jumps, and drops.",
-      ],
-      [
-        "(A slightly longer session may be permitted, provided there are no other participants.)",
-        "If there are no other participants, the session may run a little longer.",
       ],
       [
         "We'll move and groove to our action songs using shakers, tapping sticks, scarves, and more, and listen to fun " +
@@ -7014,6 +7041,7 @@ const EDITS = {
       SCCLD_REPAIR_ORDER_EDIT,
       SCCLD_BABY_SIGN_LANGUAGE_EDIT,
       LIBRARY_GRADE_RANGE_EDIT,
+      ...SCCLD_CLUB_AND_STORYTIME_EDITS,
     ],
     description: [
       SCCLD_WEEKLY_SIGNUP_EDIT,
@@ -7855,6 +7883,16 @@ const EDITS = {
         "Teens are welcome to drop in and watch the game. The game is currently full,",
         "Teens are welcome to drop in and watch. The game is currently full,",
       ],
+      [
+        "The club plays a long-running game of Dungeons and Dragons (5th edition), with occasional shorter one-shots.",
+        "The club plays an ongoing Dungeons and Dragons campaign (5th edition) and occasional single-session games.",
+      ],
+      [
+        "Teens are welcome to drop in and watch. The game is currently full, but spots for new players occasionally open up. " +
+          "Please check in at the adult reference desk upon arrival.",
+        "The game is full, but teens can drop in to watch. Spots sometimes open up for new players. " +
+          "Check in at the adult reference desk when you arrive.",
+      ],
       // Retain the provider and class logistics from the listing.
       [
         /\bArts Foundation\. Relieve Stress and anxiety; Increase energy and vitality; Improve physical health\. Friday afternoons, 1-3 PM In the Auditorium(?:\.|(?= |$))/g,
@@ -8201,6 +8239,10 @@ const EDITS = {
         "New players and families with children are welcome.",
       ],
       [
+        /(New players and families with children are welcome\.) (https:\/\/groups\.io\/g\/gamesday)$/g,
+        "$1 Visit $2 for details.",
+      ],
+      [
         "Todd and Sherry Bevis will share a little bit of special moments over the years and especially celebrate the " +
           "travel community that you have all been to us. Don't miss it!",
         "Todd and Sherry Bevis will share favorite travel memories and celebrate the community that has come together " +
@@ -8416,6 +8458,7 @@ const EDITS = {
         "Students in grades K–$1 can get free homework help at Saratoga Library. College volunteers explain concepts and help students practice what they've learned.",
       ],
       LIBRARY_GRADE_RANGE_EDIT,
+      ...SCCLD_CLUB_AND_STORYTIME_EDITS,
       [
         /Join us for a fun game night at the Saratoga Library! We will have a variety of board games to choose from\. Drop in anytime from (\d+(?::\d+)?) to (\d+(?::\d+)?) p\.m\. to play\./g,
         "Drop in at Saratoga Library anytime from $1 to $2 p.m. and choose from a variety of board games.",
@@ -9120,6 +9163,14 @@ const EDITS = {
       // The verified signup warning can move to the attendance note before this pass.
       ["Room capacity is limited so please arrive on time.", "Space is limited, so please arrive on time."],
       ["We'll ring in the new year with crafts, dancing and music,", "We'll ring in the new year with crafts, dancing, and music,"],
+      [
+        /Not planning to stay up until midnight on New Year's Eve with your little ones\? Then join us for a "Noon" Year's Eve celebration! We will count down to noon on ([A-Z][a-z]+, December \d+), complete with a "ball and bubble" drop\./g,
+        "Families can celebrate New Year's Eve without staying up until midnight. On $1, count down to noon with a \"ball and bubble\" drop.",
+      ],
+      [
+        "We'll ring in the new year with crafts, dancing, and music, so bring your party hats and noisemakers! Come dressed in party attire if you'd like!",
+        "Bring your party hats and noisemakers and enjoy crafts, dancing, and music. Party attire is optional.",
+      ],
       ["From New York, Oberlin, Stanford and points in between,", "From New York, Oberlin, Stanford, and points in between,"],
       [
         "Here are the dates for 2027: January 2; March 6; May 1; July 3; September 4; November 6.",
@@ -13412,7 +13463,8 @@ export function polishReviewedEventCopy(event) {
   }
   if (next.source === "Santa Clara County Library" && next.title === "Woodland Adult Book Discussion"
       && next.registration === "full" && typeof next.description === "string"
-      && next.description.includes("We are full at this time, but you can email to be on a waiting list.")
+      && (next.description.includes("We are full at this time, but you can email to be on a waiting list.")
+        || next.description.includes(SCCLD_CLUB_WAITLIST))
       && next.blurb === "Join the monthly book club discussion of a contemporary fiction or non-fiction title at Woodland Library.") {
     next.blurb = "Woodland Library's monthly book club for contemporary fiction and nonfiction is full. Email the library to join the waitlist.";
   }

@@ -1,0 +1,407 @@
+{
+  "baseRevision": "bf34b2bfe49c46180d48a8bae88083d7126c61ba",
+  "priorPhraseEdits": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Come join us every Tuesday for Baby Lapsit Storytime.",
+      "after": "The library hosts Baby Lapsit Storytime every Tuesday.",
+      "atStart": true
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "After storytime, families are invited to Stay & Play. The librarian will join babies and parents for playtime with special toys.",
+      "after": "After storytime, families can join the librarian for Stay & Play with special toys."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "before": "Come play chess and make new friends in a fun and relaxed environment! This program is for children in grades K–8.",
+      "after": "Children in grades K–8 can play chess and make new friends."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "before": "Join us for Sign and Sing for Babies in our first-floor program room!",
+      "after": "Sign and Sing for Babies meets in the first-floor program room."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "before": "The club plays a long-running game of Dungeons and Dragons (5th edition), with occasional shorter one-shots. Teens are welcome to drop in and watch. The game is currently full, but spots for new players occasionally open up. Please check in at the adult reference desk upon arrival.",
+      "after": "The club plays an ongoing Dungeons and Dragons campaign (5th edition) and occasional single-session games. The game is full, but teens can drop in to watch. Spots sometimes open up for new players. Check in at the adult reference desk when you arrive."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "before": "This monthly book club discusses contemporary fiction and nonfiction. Space is limited. Regular attendees do not need to register. Email Laura.Pasternack@lib.sccgov.org to receive monthly reminders and get permission to pick up copies of the books. Note: We are full at this time, but you can email to be on a waiting list.",
+      "after": "This monthly book club discusses contemporary fiction and nonfiction. The club is full. Email the library to join the waitlist. Regular attendees do not need to register. Email Laura.Pasternack@lib.sccgov.org for monthly reminders and permission to pick up copies of the books."
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "before": "Not planning to stay up until midnight on New Year's Eve with your little ones? Then join us for a \"Noon\" Year's Eve celebration! We will count down to noon on Thursday, December 31, complete with a \"ball and bubble\" drop. We'll ring in the new year with crafts, dancing, and music, so bring your party hats and noisemakers! Come dressed in party attire if you'd like!",
+      "after": "Families can celebrate New Year's Eve without staying up until midnight. On Thursday, December 31, count down to noon with a \"ball and bubble\" drop. Bring your party hats and noisemakers and enjoy crafts, dancing, and music. Party attire is optional."
+    }
+  ],
+  "cases": [
+    {
+      "source": "San Jose Public Library",
+      "field": "attendanceNote",
+      "refreshed": "Free. No advance registration is required. Sessions last 15 minutes and are available on a first-come, first-served basis. (A slightly longer session may be permitted, provided there are no other participants.)",
+      "reviewed": "Free. No advance registration is required. Sessions last 15 minutes and are available on a first-come, first-served basis. If there are no other participants, the session may run a little longer.",
+      "events": [
+        {
+          "id": "sjpl-692738437eb3e430002628a7",
+          "title": "One-on-One Reading Coach for Kids",
+          "venue": "Cambrian Library",
+          "url": "https://sjpl.bibliocommons.com/events/692738437eb3e430002628a7",
+          "date": "2026-12-14",
+          "time": "4:00 PM",
+          "endTime": "5:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Come join us every Tuesday for Infant & Toddler Storytime! Babies and their caregivers can learn and bond through stories, songs, bounces, tickles, rhymes, books, and play. After storytime, families are invited to Stay & Play. The librarian will join babies and parents for playtime with special toys. This program was developed to align with the Early Education Quality Standards. Free. Attendance limits follow SJPL guidelines.",
+      "reviewed": "The library hosts Infant & Toddler Storytime every Tuesday. Babies and their caregivers can learn and bond through stories, songs, bounces, tickles, rhymes, books, and play. After storytime, families can join the librarian for Stay & Play with special toys. This program was developed to align with the Early Education Quality Standards. Free. Attendance limits follow SJPL guidelines.",
+      "events": [
+        {
+          "id": "sjpl-677c54effea9b97171fe8f9c",
+          "title": "Infant & Toddler Storytime",
+          "venue": "Seven Trees Library",
+          "url": "https://sjpl.bibliocommons.com/events/677c54effea9b97171fe8f9c",
+          "date": "2026-12-15",
+          "time": "11:00 AM",
+          "endTime": "12:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Come join us every Tuesday for Baby Lapsit Storytime. Babies and their caregivers can learn and bond through stories, songs, bounces, tickles, rhymes, books, and play. After storytime, families are invited to Stay & Play. The librarian will join babies and parents for playtime with special toys. Lapsit Storytime: 11 to 11:30 a.m. Stay & Play: 11:30 a.m. to noon. The program takes place indoors. Seating is first come, first served. The library hands out a limited number of tickets at the information desk 30 minutes before storytime. This program was developed to align with the Early Education Quality Standards.",
+      "reviewed": "The library hosts Baby Lapsit Storytime every Tuesday. Babies and their caregivers can learn and bond through stories, songs, bounces, tickles, rhymes, books, and play. After storytime, families can join the librarian for Stay & Play with special toys. Lapsit Storytime: 11 to 11:30 a.m. Stay & Play: 11:30 a.m. to noon. The program takes place indoors. Seating is first come, first served. The library hands out a limited number of tickets at the information desk 30 minutes before storytime. This program was developed to align with the Early Education Quality Standards.",
+      "events": [
+        {
+          "id": "sjpl-67ae6d3ab77ff728002c069f",
+          "title": "Baby Lapsit Storytime",
+          "venue": "Rose Garden Library",
+          "url": "https://sjpl.bibliocommons.com/events/67ae6d3ab77ff728002c069f",
+          "date": "2026-12-15",
+          "time": "11:00 AM",
+          "endTime": "12:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "refreshed": "Come play chess and make new friends in a fun and relaxed environment! This program is for children in grades K–8. Registration is not required, but space is limited. This program is not a class. Attendees are expected to know the rules of chess and must be able to play independently. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "Children in grades K–8 can play chess and make new friends. Registration is not required, but space is limited. This program is not a class. Attendees are expected to know the rules of chess and must be able to play independently. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "events": [
+        {
+          "id": "sccl-69fa6349caf93436005a035e",
+          "title": "Milpitas Children's Chess Club",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/69fa6349caf93436005a035e",
+          "date": "2026-12-16",
+          "time": "6:30 PM",
+          "endTime": "7:30 PM"
+        },
+        {
+          "id": "sccl-69fa6349caf93436005a035f",
+          "title": "Milpitas Children's Chess Club",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/69fa6349caf93436005a035f",
+          "date": "2026-12-23",
+          "time": "6:30 PM",
+          "endTime": "7:30 PM"
+        },
+        {
+          "id": "sccl-69fa6349caf93436005a0360",
+          "title": "Milpitas Children's Chess Club",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/69fa6349caf93436005a0360",
+          "date": "2026-12-30",
+          "time": "6:30 PM",
+          "endTime": "7:30 PM"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "attendanceNote",
+      "refreshed": "Come play chess and make new friends in a fun and relaxed environment! This program is for children in grades K–8. Registration is not required, but space is limited.",
+      "reviewed": "Children in grades K–8 can play chess and make new friends. Registration is not required, but space is limited.",
+      "events": [
+        {
+          "id": "sccl-69fa6349caf93436005a035e",
+          "title": "Milpitas Children's Chess Club",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/69fa6349caf93436005a035e",
+          "date": "2026-12-16",
+          "time": "6:30 PM",
+          "endTime": "7:30 PM"
+        },
+        {
+          "id": "sccl-69fa6349caf93436005a035f",
+          "title": "Milpitas Children's Chess Club",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/69fa6349caf93436005a035f",
+          "date": "2026-12-23",
+          "time": "6:30 PM",
+          "endTime": "7:30 PM"
+        },
+        {
+          "id": "sccl-69fa6349caf93436005a0360",
+          "title": "Milpitas Children's Chess Club",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/69fa6349caf93436005a0360",
+          "date": "2026-12-30",
+          "time": "6:30 PM",
+          "endTime": "7:30 PM"
+        },
+        {
+          "id": "sccl-6b05d5396d2424003a01ce6d",
+          "title": "Milpitas Children's Chess Club",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/6b05d5396d2424003a01ce6d",
+          "date": "2027-01-06",
+          "time": "6:30 PM",
+          "endTime": "7:30 PM"
+        },
+        {
+          "id": "sccl-6b05d5396d2424003a01ce6e",
+          "title": "Milpitas Children's Chess Club",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/6b05d5396d2424003a01ce6e",
+          "date": "2027-01-13",
+          "time": "6:30 PM",
+          "endTime": "7:30 PM"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "refreshed": "Join us for Sign and Sing for Babies in our first-floor program room! This program is for infants and prewalking babies ages 0–12 months only. Adult caregivers will learn basic signs in American Sign Language to communicate with their babies. Space is limited. Please arrive on time. Doors will close at capacity. The Friends of Cupertino Library sponsor this program. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "Sign and Sing for Babies meets in the first-floor program room. This program is for infants and prewalking babies ages 0–12 months only. Adult caregivers will learn basic signs in American Sign Language to communicate with their babies. Space is limited, so please arrive on time. Doors close when the room is full. The Friends of Cupertino Library sponsor this program. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "events": [
+        {
+          "id": "sccl-6a862ab593b500003ff6292a",
+          "title": "Baby Sign and Sing",
+          "venue": "Cupertino Library",
+          "url": "https://sccl.bibliocommons.com/events/6a862ab593b500003ff6292a",
+          "date": "2026-12-16",
+          "time": "11:00 AM",
+          "endTime": "11:30 AM"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "attendanceNote",
+      "refreshed": "Join us for Sign and Sing for Babies in our first-floor program room! This program is for infants and prewalking babies ages 0–12 months only. Adult caregivers will learn basic signs in American Sign Language to communicate with their babies. Space is limited. Please arrive on time. Doors will close at capacity.",
+      "reviewed": "Sign and Sing for Babies meets in the first-floor program room. This program is for infants and prewalking babies ages 0–12 months only. Adult caregivers will learn basic signs in American Sign Language to communicate with their babies. Space is limited, so please arrive on time. Doors close when the room is full.",
+      "events": [
+        {
+          "id": "sccl-6a862ab593b500003ff6292a",
+          "title": "Baby Sign and Sing",
+          "venue": "Cupertino Library",
+          "url": "https://sccl.bibliocommons.com/events/6a862ab593b500003ff6292a",
+          "date": "2026-12-16",
+          "time": "11:00 AM",
+          "endTime": "11:30 AM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "attendanceNote",
+      "refreshed": "Register now—space is limited! Registration required.",
+      "reviewed": "Space is limited. Registration is required.",
+      "events": [
+        {
+          "id": "sjpl-6acaac1fe8cf1c005cb124a3",
+          "title": "ESL Class for Beginners (Level 0-1) / Clase de inglés para principiantes (Nivel 0-1)",
+          "venue": "Willow Glen Library",
+          "url": "https://sjpl.bibliocommons.com/events/6acaac1fe8cf1c005cb124a3",
+          "date": "2026-12-17",
+          "time": "10:30 AM",
+          "endTime": "11:30 AM",
+          "registration": "required"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "refreshed": "The club plays a long-running game of Dungeons and Dragons (5th edition), with occasional shorter one-shots. Teens are welcome to drop in and watch. The game is currently full, but spots for new players occasionally open up. Please check in at the adult reference desk upon arrival. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "The club plays an ongoing Dungeons and Dragons campaign (5th edition) and occasional single-session games. The game is full, but teens can drop in to watch. Spots sometimes open up for new players. Check in at the adult reference desk when you arrive. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "events": [
+        {
+          "id": "sccl-693b4639ddf5632800207373",
+          "title": "Teen Dungeons and Dragons Social Club",
+          "venue": "Los Altos Library",
+          "url": "https://sccl.bibliocommons.com/events/693b4639ddf5632800207373",
+          "date": "2026-12-17",
+          "time": "4:30 PM",
+          "endTime": "6:30 PM"
+        },
+        {
+          "id": "sccl-6b00cd8332ce6d08d54c6ffa",
+          "title": "Teen Dungeons and Dragons Social Club",
+          "venue": "Los Altos Library",
+          "url": "https://sccl.bibliocommons.com/events/6b00cd8332ce6d08d54c6ffa",
+          "date": "2027-01-07",
+          "time": "4:30 PM",
+          "endTime": "6:30 PM"
+        },
+        {
+          "id": "sccl-6b00cd8332ce6d08d54c6ffb",
+          "title": "Teen Dungeons and Dragons Social Club",
+          "venue": "Los Altos Library",
+          "url": "https://sccl.bibliocommons.com/events/6b00cd8332ce6d08d54c6ffb",
+          "date": "2027-01-14",
+          "time": "4:30 PM",
+          "endTime": "6:30 PM"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "refreshed": "Come play chess and make new friends in a fun and relaxed environment! This program is for children in grades K–8. Registration is not required, but space is limited. This program is not a class. Attendees are expected to know the rules of chess and must be able to play independently. Thanks to the Friends of Milpitas Library for making this program possible. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "Children in grades K–8 can play chess and make new friends. Registration is not required, but space is limited. This program is not a class. Attendees are expected to know the rules of chess and must be able to play independently. Thanks to the Friends of Milpitas Library for making this program possible. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "events": [
+        {
+          "id": "sccl-6b05d5396d2424003a01ce6d",
+          "title": "Milpitas Children's Chess Club",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/6b05d5396d2424003a01ce6d",
+          "date": "2027-01-06",
+          "time": "6:30 PM",
+          "endTime": "7:30 PM"
+        },
+        {
+          "id": "sccl-6b05d5396d2424003a01ce6e",
+          "title": "Milpitas Children's Chess Club",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/6b05d5396d2424003a01ce6e",
+          "date": "2027-01-13",
+          "time": "6:30 PM",
+          "endTime": "7:30 PM"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "refreshed": "Children can spend an hour using their creativity and engineering skills to build whatever they imagine with LEGO bricks. This is a drop-in program. No registration is required, but space is limited. Children will be asked to wait outside if capacity is reached. Parents are asked to wait outside the room until their child is done building. Thanks to the Friends of the Milpitas Library for making this program possible! To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "Children can spend an hour using their creativity and engineering skills to build whatever they imagine with LEGO bricks. This is a drop-in program. No registration is required, but space is limited. If the room fills up, staff will ask children to wait outside. Parents, please wait outside the room until your child finishes building. Thanks to the Friends of the Milpitas Library for making this program possible! To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "events": [
+        {
+          "id": "sccl-6b05d52f3377ce00332d53d5",
+          "title": "LEGO Club for Grades K-8",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/6b05d52f3377ce00332d53d5",
+          "date": "2027-01-11",
+          "time": "3:30 PM",
+          "endTime": "4:30 PM"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "attendanceNote",
+      "refreshed": "This is a drop-in program. No registration is required, but space is limited. Children will be asked to wait outside if capacity is reached. Parents are asked to wait outside the room until their child is done building.",
+      "reviewed": "This is a drop-in program. No registration is required, but space is limited. If the room fills up, staff will ask children to wait outside. Parents, please wait outside the room until your child finishes building.",
+      "events": [
+        {
+          "id": "sccl-6b05d52f3377ce00332d53d5",
+          "title": "LEGO Club for Grades K-8",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/6b05d52f3377ce00332d53d5",
+          "date": "2027-01-11",
+          "time": "3:30 PM",
+          "endTime": "4:30 PM"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "refreshed": "This monthly book club discusses contemporary fiction and nonfiction. Space is limited. Regular attendees do not need to register. Email Laura.Pasternack@lib.sccgov.org to receive monthly reminders and get permission to pick up copies of the books. Note: We are full at this time, but you can email to be on a waiting list. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "This monthly book club discusses contemporary fiction and nonfiction. The club is full. Email the library to join the waitlist. Regular attendees do not need to register. Email Laura.Pasternack@lib.sccgov.org for monthly reminders and permission to pick up copies of the books. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "events": [
+        {
+          "id": "sccl-6afe8038ec8cc5003a250b08",
+          "title": "Woodland Adult Book Discussion",
+          "venue": "Woodland Library",
+          "url": "https://sccl.bibliocommons.com/events/6afe8038ec8cc5003a250b08",
+          "date": "2027-01-12",
+          "time": "2:00 PM",
+          "endTime": "3:00 PM",
+          "registration": "full"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "attendanceNote",
+      "refreshed": "This monthly book club discusses contemporary fiction and nonfiction. Space is limited. Regular attendees do not need to register. Email Laura.Pasternack@lib.sccgov.org to receive monthly reminders and get permission to pick up copies of the books. Note: We are full at this time, but you can email to be on a waiting list.",
+      "reviewed": "This monthly book club discusses contemporary fiction and nonfiction. The club is full. Email the library to join the waitlist. Regular attendees do not need to register. Email Laura.Pasternack@lib.sccgov.org for monthly reminders and permission to pick up copies of the books.",
+      "events": [
+        {
+          "id": "sccl-6afe8038ec8cc5003a250b08",
+          "title": "Woodland Adult Book Discussion",
+          "venue": "Woodland Library",
+          "url": "https://sccl.bibliocommons.com/events/6afe8038ec8cc5003a250b08",
+          "date": "2027-01-12",
+          "time": "2:00 PM",
+          "endTime": "3:00 PM",
+          "registration": "full"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "refreshed": "Learn a new board game or bring an old favorite. Bay Area Games Day has taken place at the library since 1998. The event features a full day of convention-style open gaming. Most games are newer hobbyist titles. The lineup also includes classic strategy games such as Catan or Pandemic, plus family and party games. New players and families with children are welcome. https://groups.io/g/gamesday",
+      "reviewed": "Learn a new board game or bring an old favorite. Bay Area Games Day has taken place at the library since 1998. The event features a full day of convention-style open gaming. Most games are newer hobbyist titles. The lineup also includes classic strategy games such as Catan or Pandemic, plus family and party games. New players and families with children are welcome. Visit https://groups.io/g/gamesday for details.",
+      "events": [
+        {
+          "id": "sccl-6961562d8b29ea2800c880a9",
+          "title": "Bay Area Games Day",
+          "venue": "Los Altos Library",
+          "url": "https://sccl.bibliocommons.com/events/6961562d8b29ea2800c880a9",
+          "date": "2026-12-19",
+          "time": "10:00 AM",
+          "endTime": "8:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "refreshed": "Not planning to stay up until midnight on New Year's Eve with your little ones? Then join us for a \"Noon\" Year's Eve celebration! We will count down to noon on Thursday, December 31, complete with a \"ball and bubble\" drop. We'll ring in the new year with crafts, dancing, and music, so bring your party hats and noisemakers! Come dressed in party attire if you'd like! Space is limited, so please arrive on time. This event will take place in the Adobe Room of the Mitchell Park Community Center.",
+      "reviewed": "Families can celebrate New Year's Eve without staying up until midnight. On Thursday, December 31, count down to noon with a \"ball and bubble\" drop. Bring your party hats and noisemakers and enjoy crafts, dancing, and music. Party attire is optional. Space is limited, so please arrive on time. This event will take place in the Adobe Room of the Mitchell Park Community Center.",
+      "events": [
+        {
+          "id": "paloalto-6a750a3788e9bf28003613ac",
+          "title": "Noon Year's Eve Celebration!",
+          "venue": "Mitchell Park Community Center (Adobe Room)",
+          "url": "https://paloalto.bibliocommons.com/events/6a750a3788e9bf28003613ac",
+          "date": "2026-12-31",
+          "time": "11:30 AM",
+          "endTime": "12:30 PM",
+          "registration": null
+        }
+      ]
+    }
+  ]
+}
