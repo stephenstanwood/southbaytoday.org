@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T05:36:09.070Z",
+  "generatedAt": "2026-12-13T11:32:59.069Z",
   "meetings": {
     "san-jose": {
       "date": "2026-12-15",
@@ -125,7 +125,7 @@
           "status": "confirmed",
           "provider": "palo-alto-city-calendar",
           "observedDate": "2027-01-11",
-          "sourceUrl": "https://www.paloalto.gov/Events-Directory?dlv_OC%20CL%20Public%20Events%20Listing=(dd_OC%20Composite%20Date=Dec%2012%202026)(dd_OC%20Event%20Categories=City%20Council%20Meetings)"
+          "sourceUrl": "https://www.paloalto.gov/Events-Directory?dlv_OC%20CL%20Public%20Events%20Listing=(dd_OC%20Composite%20Date=Dec%2013%202026)(dd_OC%20Event%20Categories=City%20Council%20Meetings)"
         }
       }
     },
@@ -238,7 +238,7 @@
         "status": "confirmed",
         "provider": "civicclerk",
         "observedDate": "2026-12-15",
-        "sourceUrl": "https://milpitasca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-12T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
+        "sourceUrl": "https://milpitasca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-13T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
       },
       "following": {
         "date": "2027-01-12",
@@ -271,7 +271,7 @@
         "status": "confirmed",
         "provider": "civicclerk",
         "observedDate": "2027-01-12",
-        "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-12T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
+        "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-13T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
       },
       "following": {
         "date": "2027-01-26",
@@ -287,7 +287,7 @@
           "status": "confirmed",
           "provider": "civicclerk",
           "observedDate": "2027-01-26",
-          "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-12T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
+          "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-13T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
         }
       }
     },
@@ -312,7 +312,8 @@
     "san-jose": {
       "provider": "Legistar",
       "status": "error",
-      "detail": "Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403: https://sanjose.legistar.com/DepartmentDetail.aspx?G=920296E4-80BE-4CA2-A78F-32C5EFCF78AF&GUID=ACCCCFF5-F14A-4E1A-8540-9065F45A8A90&ID=21676",
+      "detail": "Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403: https://sanjose.legistar.com/DepartmentDetail.aspx?G=920296E4-80BE-4CA2-A78F-32C5EFCF78AF&GUID=ACCCCFF5-F14A-4E1A-8540-9065F45A8A90&ID=21676 | Docket City (archive only): 2026-12-15 agenda lists 13:30 PT (event 8128)",
+      "legistarDeniedAt": "2026-12-13T05:36:09.070Z",
       "retainedDates": [
         "2026-12-15"
       ]
@@ -320,7 +321,8 @@
     "mountain-view": {
       "provider": "Legistar",
       "status": "error",
-      "detail": "Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403: https://mountainview.legistar.com/Calendar.aspx",
+      "detail": "Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403: https://mountainview.legistar.com/Calendar.aspx | Docket City (archive only): 2026-12-15 agenda lists 18:30 PT (event 3371)",
+      "legistarDeniedAt": "2026-12-13T05:36:09.070Z",
       "retainedDates": [
         "2026-12-15"
       ]
@@ -329,6 +331,7 @@
       "provider": "Legistar / Sunnyvale public meetings calendar",
       "status": "ok",
       "detail": "Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403: https://sunnyvaleca.legistar.com/Calendar.aspx",
+      "legistarDeniedAt": "2026-12-13T05:36:09.070Z",
       "cancellations": [
         {
           "date": "2026-12-15",
@@ -348,6 +351,7 @@
       "provider": "Legistar / Cupertino televised schedule",
       "status": "ok",
       "detail": "Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403: https://cupertino.legistar.com/DepartmentDetail.aspx?GUID=759DE527-B7CF-4B4C-88AB-B83875AB732D&ID=22534",
+      "legistarDeniedAt": "2026-12-13T05:36:09.070Z",
       "cancellations": [
         {
           "date": "2027-01-05",
@@ -358,7 +362,8 @@
     "santa-clara": {
       "provider": "Legistar",
       "status": "error",
-      "detail": "Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403: https://santaclara.legistar.com/Calendar.aspx",
+      "detail": "Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403: https://santaclara.legistar.com/Calendar.aspx | Docket City (archive only): 2026-12-15 agenda lists 19:00 PT (event 4896)",
+      "legistarDeniedAt": "2026-12-13T05:36:09.070Z",
       "lastStarted": {
         "date": "2026-12-11",
         "startTime": "15:00",
