@@ -41,6 +41,7 @@ import {
   pdfTextLines,
   pickCivicClerkMeetings,
   ptDateISO,
+  recentLegistarDenial,
   resolvePublicStart,
   storedMeetings,
   withFollowingMeeting,
@@ -50,6 +51,7 @@ import {
   agendaPreview, extractLegistarPublicTitles, extractPdfAgendaTitles, withPrimeGovPreview,
 } from "./lib/upcoming-council-agendas.mjs";
 import { fetchLosGatosMeeting, LOS_GATOS_PROVIDER } from "./lib/los-gatos-meetings.mjs";
+import { checkRetainedCouncilDates } from "./lib/docket-city-digest.mjs";
 import {
   compareCouncilMeetings,
   fetchCampbellCalendar,
@@ -222,7 +224,7 @@ export async function fetchLegistarSchedule(client, site, body, today = ptDateIS
     const bodyName = legistarEventBodyName(event);
     const comment = event.EventComment;
     const description = event.EventDescription;
-    if (event.EventBodyName?.trim() !== body || !inCouncilWindow(date, today)) continue;
+    if (!bodyName || event.EventBodyName?.trim() !== body || !inCouncilWindow(date, today)) continue;
 
     const closed = isClosedSessionMeeting({ bodyName, comment, description });
     const mixedCupertinoSession = site === "cupertino" && hasCupertinoPublicBlock(`${comment ?? ""} ${description ?? ""}`);
@@ -298,8 +300,20 @@ export async function findLegistarCouncilMeeting(fetchPrimary, fetchCalendar, fe
   return { meeting: slots ? withFollowingMeeting(slots.next, slots.following) : null, detail, cancellations };
 }
 
-export async function fetchLegistarCitySchedule(config, today) {
+export async function fetchLegistarCitySchedule(config, today, denial) {
   const { client, site, body, fetchMunicipalSchedule } = config;
+  if (denial) {
+    let municipal;
+    try {
+      municipal = await fetchMunicipalSchedule?.(today);
+    } catch (error) {
+      municipal = { detail: error.message };
+    }
+    return {
+      ...municipal, legistarDeniedAt: denial.observedAt,
+      detail: denial.detail + (municipal?.detail ? " | city schedule: " + municipal.detail : ""),
+    };
+  }
   const schedule = await findLegistarCouncilMeeting(
     () => fetchLegistarSchedule(client, site, body, today),
     () => fetchLegistarCalendar(config, today, cleanLocation),
@@ -714,13 +728,14 @@ export function publishableMeetings(candidates, today) {
   ]));
 }
 
-export function cityMeetingOutcome(provider, { meeting, detail, cancellations = [], partialCoverage }, previous, today, context) {
+export function cityMeetingOutcome(provider, { meeting, detail, cancellations = [], partialCoverage, legistarDeniedAt }, previous, today, context) {
   if (!detail) return { meeting, health: { provider, status: meeting ? "ok" : "no-meeting" } };
   const recovered = retainPublishedMeetings(previous, storedMeetings(meeting), cancellations, today, context);
   return { meeting: recovered.meeting, health: {
     provider,
     status: recovered.meeting && !partialCoverage && !recovered.retainedDates.length ? "ok" : "error",
     detail,
+    ...(legistarDeniedAt ? { legistarDeniedAt } : {}),
     ...(partialCoverage && recovered.meeting ? { partialCoverage: true } : {}),
     ...(recovered.lastStarted ? { lastStarted: recovered.lastStarted } : {}),
     ...(recovered.retainedDates.length ? { retainedDates: recovered.retainedDates } : {}),
@@ -741,7 +756,7 @@ async function main() {
   const candidates = {};
   const sourceHealth = {};
 
-  async function runSource(city, provider, fetchSchedule) {
+  async function runSource(city, provider, fetchSchedule, legistar) {
     process.stdout.write(`  ⏳ ${city} (${provider})...`);
     let schedule;
     try {
@@ -756,6 +771,15 @@ async function main() {
     const { meeting, health } = cityMeetingOutcome(provider, schedule, prior, today, {
       generatedAt, lastStarted: previous?.sourceHealth?.[city]?.lastStarted,
     });
+    if (legistar && !legistar.fetchMunicipalSchedule && health.retainedDates?.length) {
+      const slots = storedMeetings(meeting).filter(slot => health.retainedDates.includes(slot.date));
+      try {
+        const report = await checkRetainedCouncilDates(legistar, slots, today);
+        health.detail += " | Docket City (archive only): " + report;
+      } catch (error) {
+        health.detail += " | Archive check failed: " + error.message;
+      }
+    }
     sourceHealth[city] = health;
     if (meeting) {
       candidates[city] = meeting;
@@ -772,7 +796,9 @@ async function main() {
   for (const config of LEGISTAR_CITIES) {
     const { city, municipalProvider } = config;
     const provider = municipalProvider ? "Legistar / " + municipalProvider : "Legistar";
-    await runSource(city, provider, () => fetchLegistarCitySchedule(config, today));
+    const denial = recentLegistarDenial(previous?.sourceHealth?.[city], previous?.generatedAt, now);
+    if (denial) console.log(`  ${city}: reusing Legistar denial observed ${denial.observedAt}`);
+    await runSource(city, provider, () => fetchLegistarCitySchedule(config, today, denial), config);
   }
 
   // PrimeGov disallows automated collection. Confirm the public slot on the

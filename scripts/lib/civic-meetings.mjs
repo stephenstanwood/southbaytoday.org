@@ -349,8 +349,26 @@ export function pickCivicClerkMeeting(events, today, options) {
 // ---------------------------------------------------------------------------
 const LEGISTAR_UA = "SouthBaySignal/1.0 (stanwood.dev; civic data aggregator)";
 
+// Mountain View event 3672 had a "Final" agenda and a dozen numbered
+// items. Exclude the explicit designation, not agenda text about a test.
+export function isTestMeetingLabel(value) {
+  return /^(?:City Council on \d{4}-\d{2}-\d{2} .*? - )?TEST MEETING\.?$/i.test(String(value ?? "").trim());
+}
+
+// A scoped repair and the digest pass can follow the evening fetch within
+// hours. Reuse that city's paired denial without extending its lifetime.
+export function recentLegistarDenial(health, generatedAt, now) {
+  const observedAt = health?.legistarDeniedAt ?? generatedAt;
+  const age = now - Date.parse(observedAt);
+  if (!(age >= 0 && age < 12 * 3600_000) || typeof health?.detail !== "string") return null;
+  const [api, calendar] = health.detail.split(" | ", 2);
+  if (api !== "Legistar Web API: HTTP 403" || !calendar?.startsWith("Legistar calendar: HTTP 403: https://")) return null;
+  return { observedAt, detail: [api, calendar].join(" | ") };
+}
+
 /** EventBodyName can be a filing category; an explicitly named Corporation meeting is a separate body. */
 export function legistarEventBodyName(event) {
+  if ([event?.EventComment, event?.EventDescription, event?.EventBodyName].some(isTestMeetingLabel)) return "";
   const body = String(event?.EventBodyName || "").trim();
   // Cupertino files its Public Facilities Corporation under "City Council".
   // Read only the explicit meeting designation, not incidental agenda prose

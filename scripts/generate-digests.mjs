@@ -43,9 +43,11 @@ import {
   fetchLegistarPastMeeting,
   fetchPrimeGovPastMeeting,
   isConfirmedMeeting,
+  isTestMeetingLabel,
   legistarMeetingUrl,
   normalizeMeetingTime,
   ptDateISO,
+  recentLegistarDenial,
   verifyLegistarBodyOnDate,
   verifyPrimeGovBodyOnDate,
 } from "./lib/civic-meetings.mjs";
@@ -189,7 +191,23 @@ const CITIES = [
         "A proposed pay resolution included an update to reflect the city's $20.05 hourly minimum wage beginning January 1, 2027.",
       ],
     }] },
-  { city: "cupertino",     stoaCity: "Cupertino",     cityName: "Cupertino",     schedule: "1st and 3rd Tuesday",   agendaUrl: "https://cupertino.legistar.com/Calendar.aspx",    legistar: "cupertino",    legistarApi: "cupertino" },
+  { city: "cupertino",     stoaCity: "Cupertino",     cityName: "Cupertino",     schedule: "1st and 3rd Tuesday",   agendaUrl: "https://cupertino.legistar.com/Calendar.aspx",    legistar: "cupertino",    legistarApi: "cupertino",
+    // https://www.docketcity.com/ca/cupertino/meeting/527924
+    verifiedAgendas: [{
+      recordId: "docket-city-cupertino-5313", date: "2026-12-10",
+      requiredText: ["December 10, 2026, commencing at 7:00 p.m.", "10350 Torre Avenue, Community Hall",
+        "Certification of the Canvass of Returns", "November 3, 2026, General Municipal Election for City Council and Measure L",
+        "outgoing Councilmember Sheila Mohan", "outgoing Councilmember Liang Chao", "outgoing Mayor Kitty Moore",
+        "Oath of Office of Recently Elected Councilmembers", "Councilmembers elect Mayor", "Councilmembers elect Vice Mayor",
+        "Mayor and Vice Mayor Oath of Office"],
+      summary: "Cupertino's December 10 special meeting agenda listed the November election results, a swearing-in ceremony and the selection of a mayor and vice mayor. The meeting was scheduled for 7 p.m. at Community Hall, 10350 Torre Avenue.",
+      keyTopics: [
+        "The council was asked to certify the November 3 election results for City Council and Measure L.",
+        "The agenda called for recognition of outgoing councilmembers Sheila Mohan and Liang Chao and outgoing Mayor Kitty Moore.",
+        "Newly elected councilmembers were scheduled to take the oath of office.",
+        "The council was scheduled to elect a mayor and vice mayor, with oaths of office for both.",
+      ],
+    }] },
   { city: "santa-clara",   stoaCity: "Santa Clara",   cityName: "Santa Clara",   schedule: "2nd and 4th Tuesday",   agendaUrl: "https://santaclara.legistar.com/Calendar.aspx",   legistar: "santaclara",   legistarApi: "santaclara",
     legistarBodies: ["City Council and Authorities Concurrent"],
     // Final agenda, items 4–11. The 3 p.m. heading includes a public opening,
@@ -485,7 +503,7 @@ function loadJson(path) {
 
 async function main() {
   const previousDigests = loadJson(OUT_PATH);
-  const { meetings: upcomingMeetings = {}, sourceHealth: calendarHealth = {} } = loadJson(UPCOMING_MEETINGS_PATH) ?? {};
+  const { generatedAt: calendarTime, meetings: upcomingMeetings = {}, sourceHealth: calendarHealth = {} } = loadJson(UPCOMING_MEETINGS_PATH) ?? {};
   const args = process.argv.slice(2);
   const targets = args[0]?.match(/^--cities=([a-z,-]+)$/)?.[1].split(",");
   const cities = targets ? CITIES.filter(({ city }) => targets.includes(city)) : CITIES;
@@ -546,7 +564,7 @@ async function main() {
   // Group by city — prefer most recent meeting with real content
   const byCity = {};
   for (const r of records) {
-    if (r.date > today) continue;
+    if (r.date > today || isTestMeetingLabel(r.title)) continue;
     // Accept "City Council" or "Town Council" — Los Gatos is the only Town in SCC.
     if (r.meetingType !== "City Council" && r.meetingType !== "Town Council") continue;
     // Stoa mislabels some commission/board meetings as "City Council" — skip any
@@ -655,7 +673,7 @@ async function main() {
       const captured = recoverCapturedLegistarAgenda(config.capturedAgenda, options);
       try {
         verifiedArchive = await recoverDocketCityDigest({
-          ...options, publishedDate: captured?.date ?? publishedIso,
+          ...options, captured, publishedDate: captured?.date ?? publishedIso,
         });
       } catch (error) {
         console.warn(`  ⚠️  ${config.cityName}: archive recovery failed: ${error.message}`);
@@ -674,7 +692,12 @@ async function main() {
       && councilBodies.includes(calendar.bodyName)
       && calendar.date > meeting.date
       && (calendar.date < today || (calendar.date === today && calendar.startTime && calendar.startTime <= currentClock));
-    const fallbackSource = pastMeetingFallback(config, markLegistarUnavailable);
+    const denial = config.legistarApi && recentLegistarDenial(calendarHealth[config.city], calendarTime, now);
+    if (denial) {
+      console.log("  " + config.cityName + ": reusing Legistar denial observed " + denial.observedAt);
+      markLegistarUnavailable("HTTP 403");
+    }
+    const fallbackSource = denial ? null : pastMeetingFallback(config, markLegistarUnavailable);
     if ((stoaStale || sourceRegressed || calendarHasNewerCouncil) && fallbackSource) {
       const stoaDateLabel = meeting ? meeting.date : "none";
       const reason = sourceRegressed ? "regressed" : calendarHasNewerCouncil ? "behind the city calendar" : "stale";
