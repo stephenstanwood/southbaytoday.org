@@ -471,7 +471,10 @@ test("Cupertino rechecks the elapsed broadcast and the full special agenda befor
   assert.equal(card.sourceHealth.detail, "HTTP 403");
   assert.equal(card.carriedForwardRuns, undefined);
   assert.match(card.summary, /was scheduled for 7 p.m./);
+  assert.match(card.summary, /a swearing-in ceremony, and the selection of a mayor and vice mayor/);
   assert.match(card.keyTopics.join(" "), /Measure L/);
+  assert.match(card.keyTopics[1], /outgoing councilmembers Sheila Mohan and Liang Chao, along with outgoing Mayor Kitty Moore/);
+  assert.match(card.keyTopics[3], /elect a mayor and vice mayor\. Both were to take the oath of office\./);
   assert.deepEqual(requestCounts, [0]);
   const row = pages[docketOrigin + "/api/v1/jurisdictions/ca/cupertino/meetings?limit=60"].results[0];
   row.status = "Final-revised";
