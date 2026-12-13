@@ -432,6 +432,12 @@ const EDITS = {
         "Make a snow globe to take home at this holiday workshop in San Jose. Combine chemistry and art as you build a miniature " +
           "winter scene in a jar, add your own finishing touches, and learn what makes the snow swirl.",
       ],
+      [
+        "Juniors will explore the role of DNA in forensics — what it is, what it does, and how it helps solve crimes. They then get " +
+          "to perform an experiment to extract real DNA, and finally use what they have learnt to identify someone from ancient DNA!",
+        "Juniors explore what DNA is, what it does, and how it helps solve crimes. They extract DNA in an experiment, then use what " +
+          "they've learned to identify someone from ancient DNA.",
+      ],
     ],
     blurb: [
       [
@@ -5161,6 +5167,21 @@ const EDITS = {
           "simple texts, and writing basic sentences.",
         "Practice English in a welcoming class for beginners. Work on vocabulary and grammar, read simple texts, and write sentences.",
       ],
+      [
+        "Join Las Madres Downtown/Rose Garden for a weekly Tuesday playgroup. Children can play in a safe environment in the Rose " +
+          "Garden Library Community Room, and parents can meet and support one another in the Rose Garden and downtown San José area.",
+        "Join Las Madres Downtown / Rose Garden for a playgroup on Tuesdays. Children can play in a safe setting in the Rose Garden " +
+          "Library Community Room. Parents can meet and support one another in the Rose Garden and downtown San José area.",
+      ],
+      [
+        "Explore your creativity and utilize your engineering skills to build towers, spaceships, forts, and more with LEGO bricks.",
+        "Put your engineering skills to work building towers, spaceships, forts, and more with LEGO bricks.",
+      ],
+      [
+        "Explore STEM principles of force, direction, and angles through the sport of hockey by creating a model of a hockey stick " +
+          "and puck and playing tabletop hockey.",
+        "Make a model stick and puck for a game of tabletop hockey. As you play, see how force, direction, and angles affect the puck's motion.",
+      ],
     ],
     blurb: [
       [
@@ -5999,6 +6020,12 @@ const EDITS = {
         "a luminous, emotionally resonant story set along the shimmering Santa Cruz coast. It follows a marine researcher grappling with whether ecosystems—and people—can truly be saved.",
       ],
       ["bestselling author and beloved community member, Abraham Verghese.", "bestselling author and beloved community member Abraham Verghese."],
+      [
+        "In Deep Unlearning, Timnit Gebru chronicles her journey as a refugee and Black woman in STEM—delivering an inspiring " +
+          "vision for better, human-centered, and equitable technology.",
+        "In \"Deep Unlearning,\" Timnit Gebru describes her experiences as a refugee and a Black woman in STEM. She shares her vision " +
+          "for more equitable technology designed around people's needs.",
+      ],
     ],
     blurb: [
       ["Meet Timnit Gebru in conversation with Haben Girma as she discusses her book Deep Unlearning and her path as a refugee in STEM.", "Hear Timnit Gebru talk with Haben Girma about Deep Unlearning and her path as a refugee in STEM."],
@@ -6009,6 +6036,10 @@ const EDITS = {
       [
         "Hear Basil Baccouche tell the story of Stanford heart transplant pioneer Norman Shumway, in conversation with Alvin E. Roth.",
         "In conversation with Alvin E. Roth, Basil Baccouche tells the story of Stanford heart transplant pioneer Norman Shumway.",
+      ],
+      [
+        "Hear Timnit Gebru talk with Haben Girma about Deep Unlearning and her path as a refugee in STEM.",
+        "In conversation with Haben Girma, Timnit Gebru discusses \"Deep Unlearning\" and her experiences as a refugee in STEM.",
       ],
     ],
   },
@@ -6276,6 +6307,14 @@ const EDITS = {
       [
         "Watch the Academy of Classical Ballet bring a winter-themed production to life on the Heritage Theatre stage.",
         "Watch the Academy of Classical Ballet perform A Winter Wonderland at the Heritage Theatre.",
+      ],
+      [
+        "Watch the Spinners, an R&B vocal group with a career spanning more than six decades, perform at Heritage Theatre.",
+        "The Spinners perform at Heritage Theatre. The R&B group's career spans more than six decades.",
+      ],
+      [
+        "Catch the Ultimate Doors, a Doors tribute band, performing at Heritage Theatre on Saturday night.",
+        "Hear the Ultimate Doors pay tribute to the Doors at Heritage Theatre on Saturday night.",
       ],
     ],
   },
@@ -8982,6 +9021,67 @@ const EDITS = {
           "experience. You must know how to sew by hand and use a sewing machine. You should be familiar with the machine's " +
           "parts and functions and know how to thread it, fill the bobbin, and backstitch.",
       ],
+      [
+        "Philosophy for Life: A friendly reading and discussion group at the library, exploring big ideas about how we live and what we value.",
+        "This library reading group discusses how we live and what we value.",
+      ],
+      [
+        "Open to adults, young adults and seniors. No background in philosophy required—just curiosity and a willingness to talk and listen.",
+        "Adults, young adults, and seniors are welcome. No background in philosophy is required. Bring your curiosity and a " +
+          "willingness to talk and listen.",
+      ],
+      [
+        "We'll meet every first and third Sunday at the Rinconada Library",
+        "We meet on the first and third Sundays of each month at Rinconada Library",
+      ],
+      [
+        "A detailed list of readings for each meeting can be found on the library calendar under the date of the corresponding meeting.",
+        "Find the reading list on the library calendar under the meeting date.",
+      ],
+      [
+        /Also, if you need to cancel your registration, please do so by (\d{1,2}:\d{2} [AP]M) the ([A-Z][a-z]+day) before the meeting so people on the waitlist can be registered\./g,
+        "If you can't attend, please cancel your registration by $1 on the $2 before the meeting so someone on the waitlist can " +
+          "take your place.",
+      ],
+      [
+        "Moderated by Natalia & Lottie, PACL staff.",
+        "PACL staff members Natalia and Lottie moderate the discussion.",
+      ],
+      [
+        /Literature: Living for Pleasure\. An Epicurean Guide to Life by Emily A\. Austin\. Chs\. (\d+) \(pp\. (\d+)-(\d+)\) and (\d+) \(pp\. (\d+)-(\d+)\)\. Some Questions to Discuss: In your opinion,/g,
+        "The reading is from Emily A. Austin's \"Living for Pleasure: An Epicurean Guide to Life,\" chapters $1 (pp. $2–$3) and $4 " +
+          "(pp. $5–$6). In your opinion,",
+      ],
+      [
+        "which of Epicurus's ideas, if any, have not lost their currency and would be beneficial to our society? What needs to be " +
+          "done to implement them? What challenges may their implementation face?",
+        "which of Epicurus's ideas, if any, are still relevant and could benefit society? How could we put them into practice? What " +
+          "challenges might we face?",
+      ],
+      [
+        "Originally from Montreal, Quebec, she now lives in Palo Alto, where she is an artist in residence at the Cubberley Artist " +
+          "Studio Program, a program of the City of Palo Alto.",
+        "Originally from Montreal, Quebec, she now lives in Palo Alto. She is an artist in residence with the city's Cubberley " +
+          "Artist Studio Program.",
+      ],
+      [
+        "Ms. Archambault is a regular guest speaker on documenting culture and dialects through comics at various educational and " +
+          "cultural institutions.",
+        "Archambault regularly speaks at educational and cultural institutions about how comics document culture and dialects.",
+      ],
+      [
+        "Local authors such as Mike Trigg, Susie Hara, and Olga Zilberbourg, along with visiting author Andrey Kurkov (Diary of an " +
+          "Invasion), have attended our discussions and talked to us about their books and their writing. Join us the second Thursday " +
+          "of the month in the Embarcadero Room.",
+        "Local authors Mike Trigg, Susie Hara, and Olga Zilberbourg have joined the group to discuss their books and writing. So " +
+          "has visiting author Andrey Kurkov, who wrote \"Diary of an Invasion.\" The group meets on the second Thursday of each month " +
+          "in the Embarcadero Room.",
+      ],
+      [
+        /The class is for intermediate and advanced English learners ages (\d+) and older who can have a conversation in English and want to improve their pronunciation and understanding\./g,
+        "The class is for intermediate and advanced learners ages $1 and older. It's designed for people who can converse in " +
+          "English and want to improve their pronunciation and comprehension.",
+      ],
     ],
     blurb: [
       [
@@ -9887,6 +9987,10 @@ const EDITS = {
         "Watch Stanford women's basketball take on Miami in a Thursday evening home game on the Maples Pavilion court.",
         "Watch Stanford host Miami in women's basketball on Thursday evening at Maples Pavilion.",
       ],
+      [
+        /Watch San Francisco Ballet perform The Nutcracker at the Opera House on a Senior Center day trip for ages (\d+) and up\./g,
+        "On this Senior Center day trip for ages $1 and up, watch San Francisco Ballet perform \"The Nutcracker\" at the Opera House.",
+      ],
     ],
     description: [
       [
@@ -10451,6 +10555,20 @@ const EDITS = {
         "This touring acoustic guitar festival features Roxane Elfasci, Minnie Marks, Luca Stricagnoli, and Jim Kimo West. Tickets are " +
           "required.",
       ],
+      [
+        "The TRUST team (Trusted Response Urgent Support Team) staffs an information table at the library to explain its mental " +
+          "health and substance use crisis support services and resources.",
+        "At an information table in the library, the Trusted Response Urgent Support Team (TRUST) explains how it helps people " +
+          "facing mental health or substance use crises.",
+      ],
+      [
+        /The Senior Center offers a day trip for people ages (\d+) and up to see San Francisco Ballet's The Nutcracker\./g,
+        "People ages $1 and up can join the Senior Center's day trip to see San Francisco Ballet perform \"The Nutcracker.\"",
+      ],
+      [
+        "Leading piano duo Lucas and Arthur Jussen perform two-piano and four-hand rarities",
+        "Pianists Lucas and Arthur Jussen perform rarely heard two-piano and four-hand works",
+      ],
     ],
   },
   "SJSU Events": {
@@ -10672,6 +10790,14 @@ const EDITS = {
           "event to collect your tickets.",
         "Ticket delivery is on hold. To pick up your tickets, bring a valid ID to the box office on the night of the show.",
       ],
+      [
+        /^You must be (\d+) or older and show valid ID that proves your age to get in\./g,
+        "You must be $1 or older to enter. Show valid ID as proof of age.",
+      ],
+      [
+        "Flex Schedule: Some games are subject to flexible scheduling, so their dates and times may change.",
+        "Some games have flexible schedules. Their dates and times may change.",
+      ],
     ],
     blurb: [
       [
@@ -10786,6 +10912,18 @@ const EDITS = {
       [
         "Watch Taylor Tomlinson try out new comedy ideas at San Jose Improv, and bring valid ID if you have a ticket hold.",
         "Taylor Tomlinson tries out new material at San Jose Improv. Bring a valid ID to pick up tickets on hold.",
+      ],
+      [
+        "Dance to 2000s hip hop and R&B at The Ritz in an 18-and-over party with valid ID required.",
+        "Dance to 2000s hip-hop and R&B at The Ritz. Guests must be 18 or older and show valid ID.",
+      ],
+      [
+        "Dance at the Dumb Nathan Fielder Rave, an 18-and-over night at The Ritz where valid ID is required for entry.",
+        "The Ritz hosts the Dumb Nathan Fielder Rave. Guests must be 18 or older and show valid ID.",
+      ],
+      [
+        "Catch a Wednesday night stand-up set from comedian Hannibal Thompson on the San Jose Improv stage.",
+        "Hannibal Thompson performs stand-up at San Jose Improv on Wednesday night.",
       ],
     ],
   },
@@ -11473,6 +11611,10 @@ const EDITS = {
           "Anniversary Season.",
         "New Ballet dances \"The Sleeping Beauty\" at the California Theatre with Symphony San Jose as part of the orchestra's 25th " +
           "anniversary season.",
+      ],
+      [
+        "Hear Mando-pop singer Jess Lee perform ballads with soaring high notes at San Jose Civic on her North America tour.",
+        "Mando-pop singer Jess Lee brings her ballads and soaring high notes to San Jose Civic on her North America tour.",
       ],
     ],
   },

@@ -495,6 +495,8 @@ const ticketsStorytimesAndExhibits = JSON.parse(readFileSync(new URL("./fixtures
 audits.push(ticketsStorytimesAndExhibits);
 const presenterClaims = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-12-presenter-claims.json", import.meta.url)));
 audits.push(presenterClaims);
+const readingGroupsAndAdmission = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-12-reading-groups-and-admission.json", import.meta.url)));
+audits.push(readingGroupsAndAdmission);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -965,12 +967,12 @@ test("Palo Alto English classes replace signup instructions after registration c
   const event = {
     ...series.events[0], source: series.source, description: polishDescription(series.sourceText),
   };
-  assert.equal(polishReviewedEventCopy({ ...event, registration: "required" }).description, series.reviewed);
+  assert.equal(polishReviewedEventCopy({ ...event, registration: "required" }).description, latestReviewedCopy(series));
   const closed = { ...event, registration: "closed" };
   const reviewed = polishReviewedEventCopy(closed);
   assert.deepEqual(reviewed, {
     ...closed,
-    description: series.reviewed.replace(
+    description: latestReviewedCopy(series).replace(
       "Register once for the full 7-week series and double-check your email address. Registration closes in the 3rd week.",
       "Registration for this series is closed.",
     ),
@@ -1149,7 +1151,7 @@ test("reading lists and classes keep later page counts, age limits, durations an
     const revise = text => text.replace(before, after) + " Contact the library for details.";
     const event = { ...row.events[0], source: row.source, [field]: revise(row.refreshed) };
     assert.ok(event[field].includes(after));
-    assert.deepEqual(polishReviewedEventCopy(event), { ...event, [field]: revise(row.reviewed) });
+    assert.deepEqual(polishReviewedEventCopy(event), { ...event, [field]: revise(latestReviewedCopy(row)) });
   }
 
   const course = readingListsAndClasses.cases.find(row => row.refreshed.includes("Overfelt Adult Education"));
@@ -1397,6 +1399,7 @@ test("reviewed event descriptions preserve registration and walk-in signals", ()
     ...libraryAdmissionAndActivities.cases, ...libraryRangesAndTourDates.cases, ...techHelpAndReading.cases,
     ...workshopsAndVolunteering.cases, ...libraryAttendanceAndWorkshops.cases,
     ...performancesWorkshopsAndHours.cases, ...ticketsStorytimesAndExhibits.cases, ...presenterClaims.cases,
+    ...readingGroupsAndAdmission.cases,
   ].filter(r => r.field === "description")) {
     for (const occurrence of row.events) {
       const event = { ...occurrence, source: row.source, description: row.refreshed };
@@ -1796,6 +1799,27 @@ test("reviewed listings retain revised contact details, age limits, hours and ti
   assert.deepEqual(polishReviewedEventCopy(changed), changed);
 });
 
+test("admission and reading group edits preserve revised ages, deadlines and assigned pages", () => {
+  for (const [title, revise] of [
+    ["House of Funk", text => text.replace("21 or older", "19 or older")],
+    ["Philosophy for Life", text => text.replace("6:00 PM", "4:30 PM").replace("Thursday", "Tuesday")
+      .replace("241-251", "243-250").replace("241–251", "243–250")],
+    ["Learn English: Beyond the Basics", text => text.replace("18 and older", "21 and older")],
+    ["The Nutcracker: San Francisco Ballet Day Trip", text => text.replace("50 and up", "55 and up")
+      .replace("$111", "$115")],
+  ]) {
+    const row = readingGroupsAndAdmission.cases.find(r => r.field === "description" && r.events[0].title === title);
+    const suffix = " Check in at the front desk.";
+    const event = { ...row.events[0], source: row.source, description: revise(row.refreshed) + suffix };
+    assert.notEqual(revise(row.refreshed), row.refreshed);
+    const expected = { ...event, description: revise(row.reviewed) + suffix };
+    assert.deepEqual(polishReviewedEventCopy(event), expected);
+    assert.deepEqual(polishReviewedEventCopy(expected), expected);
+  }
+  const newPolicy = { source: "Ticketmaster", description: "You must be 18 or older and show a valid passport to get in." };
+  assert.deepEqual(polishReviewedEventCopy(newPolicy), newPolicy);
+});
+
 test("December 11 and 12 copy survives a second normalization pass and stays with its publisher", () => {
   const normalize = { title: cleanTitle, description: polishDescription, attendanceNote: polishAttendanceNote, blurb: text => text };
   for (const row of [
@@ -1807,6 +1831,7 @@ test("December 11 and 12 copy survives a second normalization pass and stays wit
     ...libraryAdmissionAndActivities.cases, ...libraryRangesAndTourDates.cases, ...techHelpAndReading.cases,
     ...workshopsAndVolunteering.cases, ...libraryAttendanceAndWorkshops.cases,
     ...performancesWorkshopsAndHours.cases, ...ticketsStorytimesAndExhibits.cases,
+    ...readingGroupsAndAdmission.cases,
   ]) {
     const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(other), other);
@@ -2186,7 +2211,10 @@ test("November 13 evening copy repairs preserve new source facts and publisher s
     const next = polishReviewedEventCopy(original);
     // This variant has a new ticket time. Only carry forward the independent storytime phrases.
     let expected = revision?.reviewed ?? row.reviewed;
-    for (const edit of [...accessibilityAndStorytime.priorPhraseEdits, ...libraryAdmissionAndActivities.priorPhraseEdits]) {
+    for (const edit of [
+      ...accessibilityAndStorytime.priorPhraseEdits, ...libraryAdmissionAndActivities.priorPhraseEdits,
+      ...readingGroupsAndAdmission.priorPhraseEdits,
+    ]) {
       if (edit.source === row.source && edit.field === row.field) expected = expected.replaceAll(edit.before, edit.after);
     }
     assert.deepEqual(next, { ...original, [row.field]: revise(expected) + suffix });
@@ -3158,10 +3186,11 @@ for (const { source, field, events, sourceText, refreshed, reviewed } of [
       const normalized = field === "description" ? polishDescription(text) : text;
       const event = applyVerifiedEventFacts({ ...occurrence, source, [field]: normalized });
       assert.equal(event[field], refreshed);
-      assert.deepEqual(numbers(reviewed), numbers(refreshed));
-      assert.deepEqual(identifiers(reviewed), identifiers(refreshed));
+      const finalCopy = latestReviewedField(field, reviewed, source);
+      assert.deepEqual(numbers(finalCopy), numbers(refreshed));
+      assert.deepEqual(identifiers(finalCopy), identifiers(refreshed));
 
-      const expected = { ...event, [field]: reviewed };
+      const expected = { ...event, [field]: finalCopy };
       assert.deepEqual(polishReviewedEventCopy(event), expected);
       assert.deepEqual(polishReviewedEventCopy(applyVerifiedEventFacts(expected)), expected);
     });

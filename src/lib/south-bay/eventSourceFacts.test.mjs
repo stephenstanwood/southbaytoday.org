@@ -341,6 +341,9 @@ test("Palo Alto's graphic novel list keeps the author and publisher corrections 
   const list = JSON.parse(readFileSync(fixture)).cases.find(row => row.refreshed.includes("Lizzy Stewart"));
   const copy = new URL("../../../scripts/lib/fixtures/reviewed-event-copy-2026-12-12-reading-lists-and-classes.json", import.meta.url);
   const revised = JSON.parse(readFileSync(copy)).cases.find(row => row.refreshed.includes("Lizzy Stewart"));
+  const latest = new URL("../../../scripts/lib/fixtures/reviewed-event-copy-2026-12-12-reading-groups-and-admission.json", import.meta.url);
+  const reviewedList = JSON.parse(readFileSync(latest)).cases.find(row => row.refreshed === revised.reviewed);
+  assert.ok(reviewedList, "the speaker bio edit starts with the fact-checked reading list");
   for (const occurrence of list.events) {
     const event = { ...occurrence, source: list.source, description: list.refreshed };
     const fixed = polishReviewedEventCopy(applyVerifiedEventFacts(event));
@@ -350,7 +353,9 @@ test("Palo Alto's graphic novel list keeps the author and publisher corrections 
     assert.equal(revised.refreshed, expected);
     const retained = applyVerifiedEventFacts({ ...event, description: list.reviewed });
     assert.deepEqual(retained, { ...event, description: expected });
-    assert.deepEqual(fixed, { ...event, description: revised.reviewed });
+    assert.deepEqual(fixed, { ...event, description: reviewedList.reviewed });
+    assert.ok(fixed.description.includes("Stewart grew up in Plymouth, England, and lives in London."));
+    assert.ok(fixed.description.includes("The Waiting by Keum Suk Gendry-Kim (2021, 248 pages)"));
     assert.deepEqual(polishReviewedEventCopy(retained), fixed);
     assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
     for (const update of [
