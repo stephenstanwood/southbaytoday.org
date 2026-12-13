@@ -1,0 +1,992 @@
+{
+  "baseRevision": "46cd3ed91ec34c95fbce3c9a4a9899447ea1a023",
+  "priorPhraseEdits": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Staff will demonstrate Tinkercad and OrcaSlicer and help you design and slice your model.",
+      "after": "Staff will demonstrate Tinkercad and OrcaSlicer. They'll help you design and slice your model."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Depending on attendance, your print may not be ready for pickup on the day of the meeting. All objects will be printed in PLA filament.",
+      "after": "Your print may not be ready for pickup that day, depending on how many people attend. All prints use PLA filament."
+    }
+  ],
+  "cases": [
+    {
+      "source": "Gamble Garden",
+      "field": "attendanceNote",
+      "refreshed": "Register for one of three timed entry slots: 10:00, 10:30, or 11:00 AM. When you arrive, stop by one of our two Welcome Tables to check in and get started on the morning's tours and activities.",
+      "reviewed": "Register for one of three timed entry slots: 10:00, 10:30, or 11:00 AM. Check in at either welcome table when you arrive for the morning's tours and activities.",
+      "events": [
+        {
+          "id": "gamblegarden-ede0692f3f57ca2b",
+          "title": "Second Saturday (January)",
+          "venue": "Gamble Garden",
+          "url": "https://www.gamblegarden.org/event/january-saturday/",
+          "date": "2027-01-09",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM",
+          "registration": "required"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "The Alum Rock 3D Printing Club meets monthly. Use Tinkercad to design an object and print it on the library's 3D printer. Staff will demonstrate Tinkercad and OrcaSlicer and help you design and slice your model. Space is limited. Depending on attendance, your print may not be ready for pickup on the day of the meeting. All objects will be printed in PLA filament. The library may add sessions depending on demand. If you're on the waitlist, the library will email you about openings.",
+      "reviewed": "The Alum Rock 3D Printing Club meets monthly. Use Tinkercad to design an object and print it on the library's 3D printer. Staff will demonstrate Tinkercad and OrcaSlicer. They'll help you design and slice your model. Space is limited. Your print may not be ready for pickup that day, depending on how many people attend. All prints use PLA filament. The library may add sessions depending on demand. If you're on the waitlist, the library will email you about openings.",
+      "events": [
+        {
+          "id": "sjpl-6a7a28c8003cbf2bcbba0907",
+          "title": "Alum Rock 3D Printing Club",
+          "venue": "Alum Rock Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a7a28c8003cbf2bcbba0907",
+          "date": "2026-12-14",
+          "time": "5:00 PM",
+          "endTime": "6:00 PM",
+          "registration": "full"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "blurb",
+      "refreshed": "Make your own soaps with local maker and textile artist Bea Byrne, choosing the colors and scents you want to combine.",
+      "reviewed": "Mix colors and scents to make your own soaps with local maker and textile artist Bea Byrne.",
+      "events": [
+        {
+          "id": "sccl-6afe38ea32ce6d08d54bde52",
+          "title": "Make Your Own Seasonal Soaps",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/events/6afe38ea32ce6d08d54bde52",
+          "date": "2026-12-14",
+          "time": "6:30 PM",
+          "endTime": "7:30 PM",
+          "registration": "full"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "attendanceNote",
+      "refreshed": "Drop-ins subject to availability.",
+      "reviewed": "Drop-ins are subject to availability.",
+      "events": [
+        {
+          "id": "sjpl-6a7b58a64cb69d003e201980",
+          "title": "One-on-One Tech Help (English or Tiếng Việt)",
+          "venue": "Santa Teresa Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a7b58a64cb69d003e201980",
+          "date": "2026-12-16",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "title",
+      "refreshed": "Breathe, Relax & Renew: Mindfulness, Meditation & Cancer Awareness // Respira, Relájate y Renueva: Atención Plena, Meditación y Concientización sobre el Cáncer",
+      "reviewed": "Breathe, Relax & Renew: Mindfulness, Meditation & Cancer Awareness / Respira, Relájate y Renueva: Atención Plena, Meditación y Concientización sobre el Cáncer",
+      "events": [
+        {
+          "id": "sjpl-6af623b44653e9002c37c04e",
+          "title": "Breathe, Relax & Renew: Mindfulness, Meditation & Cancer Awareness // Respira, Relájate y Renueva: Atención Plena, Meditación y Concientización sobre el Cáncer",
+          "venue": "Educational Park Library",
+          "url": "https://sjpl.bibliocommons.com/events/6af623b44653e9002c37c04e",
+          "date": "2026-12-17",
+          "time": "4:30 PM",
+          "endTime": "5:30 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Discover simple breathing exercises, mindfulness, and meditation techniques to help reduce stress, manage anxiety, and promote relaxation. The session covers cancer awareness and how these practices can support the emotional well-being of people with cancer and their caregivers. Free and open to the community. Patients, caregivers, and individuals of all ability levels are welcome. No prior experience is necessary, and no registration is required. -- Descubre ejercicios sencillos de respiración, técnicas de atención plena y meditación que te ayudarán a reducir el estrés, manejar la ansiedad y promover la relajación. Aprende cómo estas prácticas pueden contribuir al bienestar emocional de los pacientes con cáncer y sus cuidadores, mientras obtienes información valiosa sobre la concientización y prevención del cáncer. Gratis y abierto a toda la comunidad. Los pacientes, cuidadores y personas de todos los niveles de habilidad son bienvenidos. No se requiere experiencia previa ni inscripción.",
+      "reviewed": "Discover simple breathing exercises, mindfulness, and meditation techniques to help reduce stress, manage anxiety, and promote relaxation. The session covers cancer awareness and how these practices can support the emotional well-being of people with cancer and their caregivers. Free and open to the community. Patients, caregivers, and individuals of all ability levels are welcome. No prior experience is necessary, and no registration is required. Descubre ejercicios sencillos de respiración, técnicas de atención plena y meditación que te ayudarán a reducir el estrés, manejar la ansiedad y promover la relajación. Aprende cómo estas prácticas pueden contribuir al bienestar emocional de los pacientes con cáncer y sus cuidadores, mientras obtienes información valiosa sobre la concientización y prevención del cáncer. Gratis y abierto a toda la comunidad. Los pacientes, cuidadores y personas de todos los niveles de habilidad son bienvenidos. No se requiere experiencia previa ni inscripción.",
+      "events": [
+        {
+          "id": "sjpl-6af623b44653e9002c37c04e",
+          "title": "Breathe, Relax & Renew: Mindfulness, Meditation & Cancer Awareness // Respira, Relájate y Renueva: Atención Plena, Meditación y Concientización sobre el Cáncer",
+          "venue": "Educational Park Library",
+          "url": "https://sjpl.bibliocommons.com/events/6af623b44653e9002c37c04e",
+          "date": "2026-12-17",
+          "time": "4:30 PM",
+          "endTime": "5:30 PM"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "blurb",
+      "refreshed": "Make your own candles with local maker Bea Byrne, choosing colors and scents to mix into a personalized combination.",
+      "reviewed": "Mix colors and scents to make your own candles with local maker Bea Byrne.",
+      "events": [
+        {
+          "id": "sccl-6afe37a632ce6d08d54bde25",
+          "title": "Make Your Own Seasonal Candles",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/6afe37a632ce6d08d54bde25",
+          "date": "2026-12-19",
+          "time": "2:00 PM",
+          "endTime": "3:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "refreshed": "Looking for a unique way to celebrate the holiday season? Join us for a special program featuring the incredible talent of caricaturist David Mejia! Discover the fascinating world of caricature artwork, learn about David's creative process, and watch him bring personalities to life with his specialized illustrations. The best part? You can step up to the easel and have your own face drawn live on paper! Take home a personalized portrait to give as a holiday gift or display on your mantel. Spaces are limited and available on a first-come, first-served basis, so make sure to arrive on time! To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "Watch caricaturist David Mejia at work and learn how he captures each person's personality on paper. You can also pose for a caricature. Take home a personalized portrait to give as a holiday gift or display on your mantel. Please arrive on time. The library offers a limited number of spots on a first-come, first-served basis. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "events": [
+        {
+          "id": "sccl-6aeb6aa79dbc2b002c935539",
+          "title": "Caricature Holiday Portraits",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/events/6aeb6aa79dbc2b002c935539",
+          "date": "2026-12-21",
+          "time": "6:00 PM",
+          "endTime": "8:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "blurb",
+      "refreshed": "Sit for a holiday caricature portrait drawn by caricaturist David Mejia at Campbell Library.",
+      "reviewed": "Pose for a holiday caricature by David Mejia at Campbell Library.",
+      "events": [
+        {
+          "id": "sccl-6aeb6aa79dbc2b002c935539",
+          "title": "Caricature Holiday Portraits",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/events/6aeb6aa79dbc2b002c935539",
+          "date": "2026-12-21",
+          "time": "6:00 PM",
+          "endTime": "8:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "attendanceNote",
+      "refreshed": "Spaces are limited and available on a first-come, first-served basis, so make sure to arrive on time!",
+      "reviewed": "Please arrive on time. The library offers a limited number of spots on a first-come, first-served basis.",
+      "events": [
+        {
+          "id": "sccl-6aeb6aa79dbc2b002c935539",
+          "title": "Caricature Holiday Portraits",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/events/6aeb6aa79dbc2b002c935539",
+          "date": "2026-12-21",
+          "time": "6:00 PM",
+          "endTime": "8:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "TheatreWorks Silicon Valley",
+      "field": "description",
+      "refreshed": "In this coming-of-age story, seven-time Emmy Award-winning writer Mark Saltzman explores the relationship between Alice Liddell, who inspired Lewis Carroll's classic tale, and Prince Leopold, Queen Victoria's youngest son. Brimming with wit and emotional spark, this a cappella musical weaves between Victorian reality and Wonderland whimsy, revealing a tender connection shaped by duty, distance, and the ache of what might have been. Perfect for the holiday season, Alice, Formerly of Wonderland glows with warmth, longing, and just enough wonder to feel like a gift.",
+      "reviewed": "Seven-time Emmy Award winner Mark Saltzman wrote this coming-of-age story about Alice Liddell and Prince Leopold. Liddell inspired Lewis Carroll's classic tale, and Leopold was Queen Victoria's youngest son. Brimming with wit and emotional spark, this a cappella musical weaves between Victorian reality and Wonderland whimsy, revealing a tender connection shaped by duty, distance, and the ache of what might have been. Perfect for the holiday season, Alice, Formerly of Wonderland glows with warmth, longing, and just enough wonder to feel like a gift.",
+      "events": [
+        {
+          "id": "bfe3eb1b20d8",
+          "title": "Alice, Formerly of Wonderland",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7461/7537",
+          "date": "2026-12-12",
+          "time": "2:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "f2b76ac44b23",
+          "title": "Alice, Formerly of Wonderland",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7461/7539",
+          "date": "2026-12-13",
+          "time": "1:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "335612d19a7c",
+          "title": "Alice, Formerly of Wonderland",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7461/7540",
+          "date": "2026-12-15",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "b32bed732482",
+          "title": "Alice, Formerly of Wonderland",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7461/7541",
+          "date": "2026-12-16",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "9c66093b8033",
+          "title": "Alice, Formerly of Wonderland",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7461/7542",
+          "date": "2026-12-17",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "b131bf1f830a",
+          "title": "Alice, Formerly of Wonderland",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7461/7543",
+          "date": "2026-12-18",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "2aac4f42e0dd",
+          "title": "Alice, Formerly of Wonderland",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7461/7544",
+          "date": "2026-12-19",
+          "time": "2:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "df8ab6718f27",
+          "title": "Alice, Formerly of Wonderland",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7461/7546",
+          "date": "2026-12-20",
+          "time": "1:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "dca8a13a677b",
+          "title": "Alice, Formerly of Wonderland",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7461/7548",
+          "date": "2026-12-22",
+          "time": "2:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "0ec7253615f2",
+          "title": "Alice, Formerly of Wonderland",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7461/7550",
+          "date": "2026-12-23",
+          "time": "2:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "6d065cce12d0",
+          "title": "Alice, Formerly of Wonderland",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7461/7552",
+          "date": "2026-12-26",
+          "time": "2:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "f0a50224e453",
+          "title": "Alice, Formerly of Wonderland",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7461/7554",
+          "date": "2026-12-27",
+          "time": "1:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "TheatreWorks Silicon Valley",
+      "field": "description",
+      "refreshed": "Karen Zacarías retells a Wild West classic through the voices of people often left out of stories about the American frontier. The play unfolds on Wyoming's vast prairies, where families fighting for their land are pushed to the breaking point by forces determined to drive them out. Featuring Bay Area theatre veteran Aldo Billingslea as the fabled cowboy, Shane reminds us that true heroism isn't always about the fastest draw—it's about doing the right thing when it counts.",
+      "reviewed": "Karen Zacarías retells a Wild West classic through the voices of people often left out of stories about the American frontier. The play unfolds on Wyoming's vast prairies, where families fighting for their land are pushed to the breaking point by forces determined to drive them out. Bay Area theater veteran Aldo Billingslea plays the cowboy in Shane, a story about the courage it takes to do the right thing.",
+      "events": [
+        {
+          "id": "2459bad3ca68",
+          "title": "Shane",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7463/7562",
+          "date": "2027-03-03",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "f12e898f65ab",
+          "title": "Shane",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7463/7563",
+          "date": "2027-03-04",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "933decd9e207",
+          "title": "Shane",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7463/7564",
+          "date": "2027-03-05",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "d6b51ed40e89",
+          "title": "Shane",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7463/7565",
+          "date": "2027-03-06",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "c88014baa72e",
+          "title": "Shane",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7463/7566",
+          "date": "2027-03-07",
+          "time": "1:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "948d0557160a",
+          "title": "Shane",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7463/7568",
+          "date": "2027-03-09",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "53281214bb65",
+          "title": "Shane",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7463/7569",
+          "date": "2027-03-10",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "beb8272e3e6d",
+          "title": "Shane",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7463/7570",
+          "date": "2027-03-11",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "4a95a0e4be02",
+          "title": "Shane",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7463/7571",
+          "date": "2027-03-12",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "1517bf05b5b0",
+          "title": "Shane",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7463/7572",
+          "date": "2027-03-13",
+          "time": "2:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "b82faa0c4fcc",
+          "title": "Shane",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7463/7574",
+          "date": "2027-03-14",
+          "time": "1:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "a44e14c98bab",
+          "title": "Shane",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7463/7575",
+          "date": "2027-03-16",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "1a539de6b064",
+          "title": "Shane",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7463/7576",
+          "date": "2027-03-17",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "622eecd035c1",
+          "title": "Shane",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7463/7577",
+          "date": "2027-03-18",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "952375a47c77",
+          "title": "Shane",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7463/7578",
+          "date": "2027-03-19",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "e53082e6610a",
+          "title": "Shane",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7463/7580",
+          "date": "2027-03-20",
+          "time": "2:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "87ef53247f21",
+          "title": "Shane",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7463/7581",
+          "date": "2027-03-21",
+          "time": "1:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "c5f9e76b17d4",
+          "title": "Shane",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7463/7584",
+          "date": "2027-03-24",
+          "time": "2:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "b30366581ca2",
+          "title": "Shane",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7463/7586",
+          "date": "2027-03-25",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "f5e128c2446d",
+          "title": "Shane",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7463/7587",
+          "date": "2027-03-26",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "7460bdaae58d",
+          "title": "Shane",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7463/7588",
+          "date": "2027-03-27",
+          "time": "2:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "84dc8ce7c6e6",
+          "title": "Shane",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7463/7590",
+          "date": "2027-03-28",
+          "time": "1:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "TheatreWorks Silicon Valley",
+      "field": "description",
+      "refreshed": "Feel the earth move under your feet! Soulful and irresistible, this feel-good musical tells the true story of the woman behind the soundtrack of our lives. From teenage songwriter to chart-topping legend, Carole King finds her voice in a world that wasn't always ready to hear it. Set in the vibrant music scene of the 1950s and 1960s, the show explores how love, resilience, and friendship shaped King's life and career. Featuring a thrilling lineup of iconic hits including \"You've Got a Friend,\" \"It's Too Late,\" and \"You Make Me Feel Like a Natural Woman,\" Beautiful makes you laugh, tear up, and leave the theatre humming all the way home.",
+      "reviewed": "Feel the earth move under your feet! Soulful and irresistible, this feel-good musical tells the true story of the woman behind the soundtrack of our lives. From teenage songwriter to chart-topping legend, Carole King finds her voice in a world that wasn't always ready to hear it. Set in the vibrant music scene of the 1950s and 1960s, the show explores how love, resilience, and friendship shaped King's life and career. The musical features hits including \"You've Got a Friend,\" \"It's Too Late,\" and \"You Make Me Feel Like a Natural Woman.\"",
+      "events": [
+        {
+          "id": "4d8cf0f27d7c",
+          "title": "Beautiful: The Carole King Musical",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://my.theatreworks.org/7464/7591",
+          "date": "2027-03-31",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "e9fb6dc96650",
+          "title": "Beautiful: The Carole King Musical",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://my.theatreworks.org/7464/7592",
+          "date": "2027-04-01",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "f52707ef0227",
+          "title": "Beautiful: The Carole King Musical",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://my.theatreworks.org/7464/7593",
+          "date": "2027-04-02",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "efe50977ab1a",
+          "title": "Beautiful: The Carole King Musical",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://my.theatreworks.org/7464/7594",
+          "date": "2027-04-03",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "a4da9a2edcf8",
+          "title": "Beautiful: The Carole King Musical",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://my.theatreworks.org/7464/7595",
+          "date": "2027-04-04",
+          "time": "1:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "7c6f09b12d22",
+          "title": "Beautiful: The Carole King Musical",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://my.theatreworks.org/7464/7597",
+          "date": "2027-04-06",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "70b76b41fa80",
+          "title": "Beautiful: The Carole King Musical",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://my.theatreworks.org/7464/7598",
+          "date": "2027-04-07",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "834b0bdee940",
+          "title": "Beautiful: The Carole King Musical",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://my.theatreworks.org/7464/7599",
+          "date": "2027-04-08",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "a911014e5490",
+          "title": "Beautiful: The Carole King Musical",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://my.theatreworks.org/7464/7600",
+          "date": "2027-04-09",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "f0cb63a06ed6",
+          "title": "Beautiful: The Carole King Musical",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://my.theatreworks.org/7464/7601",
+          "date": "2027-04-10",
+          "time": "2:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "ab6c0bad55e4",
+          "title": "Beautiful: The Carole King Musical",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://my.theatreworks.org/7464/7603",
+          "date": "2027-04-11",
+          "time": "1:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "f5bfc268ebd2",
+          "title": "Beautiful: The Carole King Musical",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://my.theatreworks.org/7464/7605",
+          "date": "2027-04-13",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "38495f0a7f12",
+          "title": "Beautiful: The Carole King Musical",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://my.theatreworks.org/7464/7606",
+          "date": "2027-04-14",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "f800df51ebec",
+          "title": "Beautiful: The Carole King Musical",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://my.theatreworks.org/7464/7607",
+          "date": "2027-04-15",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "e3393a87712d",
+          "title": "Beautiful: The Carole King Musical",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://my.theatreworks.org/7464/7608",
+          "date": "2027-04-16",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "ec7266f45ca8",
+          "title": "Beautiful: The Carole King Musical",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://my.theatreworks.org/7464/7609",
+          "date": "2027-04-17",
+          "time": "2:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "0246c60a5e62",
+          "title": "Beautiful: The Carole King Musical",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://my.theatreworks.org/7464/7611",
+          "date": "2027-04-18",
+          "time": "1:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "502c5d18db9c",
+          "title": "Beautiful: The Carole King Musical",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://my.theatreworks.org/7464/7613",
+          "date": "2027-04-21",
+          "time": "2:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "891c22e28876",
+          "title": "Beautiful: The Carole King Musical",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://my.theatreworks.org/7464/7615",
+          "date": "2027-04-22",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "7e70630fe024",
+          "title": "Beautiful: The Carole King Musical",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://my.theatreworks.org/7464/7616",
+          "date": "2027-04-23",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "0073edcd8c2c",
+          "title": "Beautiful: The Carole King Musical",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://my.theatreworks.org/7464/7617",
+          "date": "2027-04-24",
+          "time": "2:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "cd16933dd6fa",
+          "title": "Beautiful: The Carole King Musical",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://my.theatreworks.org/7464/7619",
+          "date": "2027-04-25",
+          "time": "1:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "TheatreWorks Silicon Valley",
+      "field": "blurb",
+      "refreshed": "Watch the true story of Carole King's rise from teenage songwriter to chart-topping icon unfold in song at Mountain View Center for the Performing Arts.",
+      "reviewed": "Follow Carole King's rise from teenage songwriter to chart-topping star in this musical at Mountain View Center for the Performing Arts.",
+      "events": [
+        {
+          "id": "4d8cf0f27d7c",
+          "title": "Beautiful: The Carole King Musical",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://my.theatreworks.org/7464/7591",
+          "date": "2027-03-31",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "e9fb6dc96650",
+          "title": "Beautiful: The Carole King Musical",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://my.theatreworks.org/7464/7592",
+          "date": "2027-04-01",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "f52707ef0227",
+          "title": "Beautiful: The Carole King Musical",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://my.theatreworks.org/7464/7593",
+          "date": "2027-04-02",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "efe50977ab1a",
+          "title": "Beautiful: The Carole King Musical",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://my.theatreworks.org/7464/7594",
+          "date": "2027-04-03",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "a4da9a2edcf8",
+          "title": "Beautiful: The Carole King Musical",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://my.theatreworks.org/7464/7595",
+          "date": "2027-04-04",
+          "time": "1:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "7c6f09b12d22",
+          "title": "Beautiful: The Carole King Musical",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://my.theatreworks.org/7464/7597",
+          "date": "2027-04-06",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "70b76b41fa80",
+          "title": "Beautiful: The Carole King Musical",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://my.theatreworks.org/7464/7598",
+          "date": "2027-04-07",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "834b0bdee940",
+          "title": "Beautiful: The Carole King Musical",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://my.theatreworks.org/7464/7599",
+          "date": "2027-04-08",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "a911014e5490",
+          "title": "Beautiful: The Carole King Musical",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://my.theatreworks.org/7464/7600",
+          "date": "2027-04-09",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "f0cb63a06ed6",
+          "title": "Beautiful: The Carole King Musical",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://my.theatreworks.org/7464/7601",
+          "date": "2027-04-10",
+          "time": "2:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "ab6c0bad55e4",
+          "title": "Beautiful: The Carole King Musical",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://my.theatreworks.org/7464/7603",
+          "date": "2027-04-11",
+          "time": "1:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "f5bfc268ebd2",
+          "title": "Beautiful: The Carole King Musical",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://my.theatreworks.org/7464/7605",
+          "date": "2027-04-13",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "38495f0a7f12",
+          "title": "Beautiful: The Carole King Musical",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://my.theatreworks.org/7464/7606",
+          "date": "2027-04-14",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "f800df51ebec",
+          "title": "Beautiful: The Carole King Musical",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://my.theatreworks.org/7464/7607",
+          "date": "2027-04-15",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "e3393a87712d",
+          "title": "Beautiful: The Carole King Musical",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://my.theatreworks.org/7464/7608",
+          "date": "2027-04-16",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "ec7266f45ca8",
+          "title": "Beautiful: The Carole King Musical",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://my.theatreworks.org/7464/7609",
+          "date": "2027-04-17",
+          "time": "2:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "0246c60a5e62",
+          "title": "Beautiful: The Carole King Musical",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://my.theatreworks.org/7464/7611",
+          "date": "2027-04-18",
+          "time": "1:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "502c5d18db9c",
+          "title": "Beautiful: The Carole King Musical",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://my.theatreworks.org/7464/7613",
+          "date": "2027-04-21",
+          "time": "2:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "891c22e28876",
+          "title": "Beautiful: The Carole King Musical",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://my.theatreworks.org/7464/7615",
+          "date": "2027-04-22",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "7e70630fe024",
+          "title": "Beautiful: The Carole King Musical",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://my.theatreworks.org/7464/7616",
+          "date": "2027-04-23",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "0073edcd8c2c",
+          "title": "Beautiful: The Carole King Musical",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://my.theatreworks.org/7464/7617",
+          "date": "2027-04-24",
+          "time": "2:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "cd16933dd6fa",
+          "title": "Beautiful: The Carole King Musical",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://my.theatreworks.org/7464/7619",
+          "date": "2027-04-25",
+          "time": "1:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "San Jose Theaters",
+      "field": "blurb",
+      "refreshed": "Watch Love Actually on the big screen while a live orchestra plays the score beneath it.",
+      "reviewed": "Watch Love Actually on the big screen as a live orchestra plays the score.",
+      "events": [
+        {
+          "id": "sanjosetheaters-d53d87ebdbbc8cb5",
+          "title": "Love Actually in Concert",
+          "venue": "Center for the Performing Arts",
+          "url": "https://www.sanjose.org/theaters/events/love-actually-concert",
+          "date": "2026-12-19",
+          "time": "7:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "Stanford Events",
+      "field": "attendanceNote",
+      "refreshed": "Museum hours: Mon & Fri: 11 AM–6 PM; Thurs: 11 AM–8 PM; Sat & Sun: 10 AM–5 PM. Closed: Tues and Wed.",
+      "reviewed": "The museum is open from 11 AM to 6 PM on Mondays and Fridays, 11 AM to 8 PM on Thursdays, and 10 AM to 5 PM on weekends. It's closed on Tuesdays and Wednesdays.",
+      "events": [
+        {
+          "id": "stanford-52880326677126",
+          "title": "JANE! An intimate exploration of Gilded Age excess and the enigmatic life and death of Jane Stanford",
+          "venue": "Cantor Arts Center",
+          "url": "https://events.stanford.edu/event/jane-an-intimate-exploration-of-gilded-age-excess-and-the-enigmatic-life-and-death-of-jane-stanford",
+          "date": "2026-12-12",
+          "time": null,
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "Stanford Events",
+      "field": "attendanceNote",
+      "refreshed": "Museum hours: Mon & Fri: 11 AM–6 PM; Thurs: 11 AM–8 PM; Sat & Sun: 10 AM–5 PM. Closed: Tues and Wed. The exhibit runs through February 22, 2027.",
+      "reviewed": "The museum is open from 11 AM to 6 PM on Mondays and Fridays, 11 AM to 8 PM on Thursdays, and 10 AM to 5 PM on weekends. It's closed on Tuesdays and Wednesdays. The exhibit runs through February 22, 2027.",
+      "events": [
+        {
+          "id": "stanford-53552587390086",
+          "title": "In Focus: Asian American Art from the Collection",
+          "venue": "Cantor Arts Center",
+          "url": "https://events.stanford.edu/event/in-focus-asian-american-art-from-the-collection",
+          "date": "2026-12-12",
+          "time": null,
+          "endTime": null
+        }
+      ]
+    }
+  ],
+  "brannerExhibit": {
+    "event": {
+      "id": "stanford-53993437264584",
+      "title": "Branner Library Book & Map Exhibit - Water in the West",
+      "venue": "Mitchell Earth Sciences",
+      "url": "https://events.stanford.edu/event/branner-library-book-map-exhibit-water",
+      "date": "2026-12-12",
+      "time": null,
+      "endTime": null,
+      "source": "Stanford Events",
+      "ongoing": true,
+      "attendanceNote": "Visitors must present a valid, physical government-issued photo ID and sign in at the front desk. View Monday through Friday during Branner Library hours. The exhibit runs through December 18."
+    },
+    "reviewed": "Visitors must present a valid, physical government-issued photo ID and sign in at the front desk. See the exhibit Monday through Friday during Branner Library hours. The exhibit runs through December 18."
+  }
+}

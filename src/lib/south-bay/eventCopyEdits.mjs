@@ -250,6 +250,10 @@ const SCCLD_LIMITED_SPACE_EDIT = [
 const SCCLD_RAILWAY_YOGA_BLURB =
   "Kids ages $1–$2 can stretch, breathe, and move in a yoga session inspired by the Railway Rollick Play Space. Registration is online.";
 
+const SCCLD_PORTRAIT_ARRIVAL_EDIT = [
+  "Spaces are limited and available on a first-come, first-served basis, so make sure to arrive on time!",
+  "Please arrive on time. The library offers a limited number of spots on a first-come, first-served basis.",
+];
 const SCCLD_DROP_IN_SPACE_EDIT = [
   "No registration required. Space is limited. First-come, first-served.",
   "No registration is required. Space is limited, with spots available on a first-come, first-served basis.",
@@ -325,6 +329,17 @@ const PALO_ALTO_GRAPHIC_NOVEL_BLURB = "Readers ages $1 and up meet monthly to di
 // Palo Alto City Library credits the host as Matthew TW Huang.
 // https://paloalto.bibliocommons.com/events/6a397278c7d3cd5800621210
 const PALO_ALTO_PHOTOGRAPHY_NAME_EDIT = [/\bMatthew Tw Huang\b/g, "Matthew TW Huang"];
+
+// Both the source and the earlier punctuated listing use the same weekday pairs.
+const CANTOR_HOURS_RANGE = /(\d{1,2}(?::\d{2})? [AP]M)–(\d{1,2}(?::\d{2})? [AP]M)/.source;
+const CANTOR_HOURS = new RegExp(
+  `Museum hours: Mon & Fri: ${CANTOR_HOURS_RANGE};? Thurs: ${CANTOR_HOURS_RANGE};? ` +
+    `Sat & Sun: ${CANTOR_HOURS_RANGE}\\.? (?:CLOSED|Closed): Tues and Wed\\.`,
+  "g",
+);
+
+const ALICE_STORY_INTRO = "Seven-time Emmy Award winner Mark Saltzman wrote this coming-of-age story about Alice Liddell and Prince Leopold. " +
+  "Liddell inspired Lewis Carroll's classic tale, and Leopold was Queen Victoria's youngest son.";
 
 // https://www.scu.edu/missionchurch/
 const SCU_MISSION_NAME_EDIT = [/\bMission Santa Clara de Asis\b/g, "Mission Santa Clara de Asís"];
@@ -501,6 +516,7 @@ const EDITS = {
   },
   "San Jose Public Library": {
     title: [
+      ["Cancer Awareness // Respira, Relájate y Renueva", "Cancer Awareness / Respira, Relájate y Renueva"],
       [/^Game on at the Library$/g, "Game On at the Library"],
       [/^Grab and Go STEM Kit: Hovercraft$/g, "Grab-and-Go STEM Kit: Hovercraft"],
       [/^Adaptive Activities - Let's Play Bingo$/g, "Adaptive Activities: Let's Play Bingo"],
@@ -581,6 +597,7 @@ const EDITS = {
       [/^Wacky Wednesdays: Polar Bear craft$/gi, "Wacky Wednesdays: Polar Bear Craft"],
     ],
     attendanceNote: [
+      ["Drop-ins subject to availability.", "Drop-ins are subject to availability."],
       SJPL_EDENVALE_CAPACITY_EDIT,
       SJPL_FRONT_DESK_TICKET_EDIT,
       ...appendedNoteEdits(
@@ -1724,8 +1741,13 @@ const EDITS = {
         "The Alum Rock 3D Printing Club meets monthly. Use Tinkercad to design an object and print it on the library's 3D printer.",
       ],
       [
-        "Staff will be on hand to demonstrate Tinkercad and OrcaSlicer and help with designing and slicing objects.",
-        "Staff will demonstrate Tinkercad and OrcaSlicer and help you design and slice your model.",
+        /Staff will (?:be on hand to )?demonstrate Tinkercad and OrcaSlicer and help (?:with designing and slicing objects|you design and slice your model)\./g,
+        "Staff will demonstrate Tinkercad and OrcaSlicer. They'll help you design and slice your model.",
+      ],
+      [
+        "Depending on attendance, your print may not be ready for pickup on the day of the meeting. All objects will be " +
+          "printed in PLA filament.",
+        "Your print may not be ready for pickup that day, depending on how many people attend. All prints use PLA filament.",
       ],
       [
         /Spaces are limited, so registration is recommended as soon as possible\. Registration will open (seven|\d+) days before the program date\./g,
@@ -5046,6 +5068,10 @@ const EDITS = {
           "cancer and their caregivers.",
       ],
       [
+        "no registration is required. -- Descubre ejercicios sencillos de respiración",
+        "no registration is required. Descubre ejercicios sencillos de respiración",
+      ],
+      [
         "Santa's elves need help to silence jingle bells! Join us for Mission Jingle Bells where each participant will " +
           "receive a clear plastic fillable ornament and a single jingle bell. Participants will get to choose from a variety " +
           "of materials to see what will help muffle the jingle bell's sound.",
@@ -6288,6 +6314,13 @@ const EDITS = {
     ],
   },
   "Gamble Garden": {
+    attendanceNote: [
+      [
+        "When you arrive, stop by one of our two Welcome Tables to check in and get started on the morning's tours and " +
+          "activities.",
+        "Check in at either welcome table when you arrive for the morning's tours and activities.",
+      ],
+    ],
     description: [
       [
         "Learn this exciting Japanese technique (Itajime) of folding and dyeing paper inspired by the cheerful springtime colors of the garden.",
@@ -6466,6 +6499,7 @@ const EDITS = {
       SCCLD_ONLINE_REGISTRATION_EDIT,
       SCCLD_LIMITED_SPACE_EDIT,
       SCCLD_DROP_IN_SPACE_EDIT,
+      SCCLD_PORTRAIT_ARRIVAL_EDIT,
       SCCLD_REPAIR_ORDER_EDIT,
       SCCLD_BABY_SIGN_LANGUAGE_EDIT,
       LIBRARY_GRADE_RANGE_EDIT,
@@ -6726,6 +6760,15 @@ const EDITS = {
           "Patterns from past workshops and a limited number of circular knitting needles and crochet hooks will be available to borrow. Drop in. No registration is required.",
       ],
       SCCLD_DROP_IN_SPACE_EDIT,
+      SCCLD_PORTRAIT_ARRIVAL_EDIT,
+      [
+        "Looking for a unique way to celebrate the holiday season? Join us for a special program featuring the incredible " +
+          "talent of caricaturist David Mejia! Discover the fascinating world of caricature artwork, learn about David's " +
+          "creative process, and watch him bring personalities to life with his specialized illustrations. The best part? " +
+          "You can step up to the easel and have your own face drawn live on paper!",
+        "Watch caricaturist David Mejia at work and learn how he captures each person's personality on paper. You can also " +
+          "pose for a caricature.",
+      ],
       [
         "The Adult & Teen Crafternoon is moving to the 2nd Saturday of the month just for November and December!",
         "For November and December only, Adult & Teen Crafternoon meets on the 2nd Saturday of the month.",
@@ -7797,8 +7840,17 @@ const EDITS = {
         "Make felted snowmen at the monthly craft session for ages $1 and up. This session falls on the second Saturday of the month.",
       ],
       [
-        "Make your own soaps with local maker and textile artist Bea Byrne, choosing colors and scents and mixing your own combinations.",
+        /Make your own soaps with local maker and textile artist Bea Byrne, choosing (?:colors and scents and mixing your own combinations|the colors and scents you want to combine)\./g,
         "Mix colors and scents to make your own soaps with local maker and textile artist Bea Byrne.",
+      ],
+      [
+        "Make your own candles with local maker Bea Byrne, choosing colors and scents to mix into a personalized " +
+          "combination.",
+        "Mix colors and scents to make your own candles with local maker Bea Byrne.",
+      ],
+      [
+        "Sit for a holiday caricature portrait drawn by caricaturist David Mejia at Campbell Library.",
+        "Pose for a holiday caricature by David Mejia at Campbell Library.",
       ],
       [
         "Watch Marc Griffiths' award-winning ventriloquism show, with puppets and magic, at the Milpitas Library with the whole family.",
@@ -10724,7 +10776,10 @@ const EDITS = {
     ],
     attendanceNote: [
       ["This event is free, open to everyone, and by registration only.", "This free event is open to everyone. Registration is required."],
-      ["Museum hours: Mon & Fri: 11 AM–6 PM Thurs: 11 AM–8 PM Sat & Sun: 10 AM–5 PM CLOSED: Tues and Wed.", "Museum hours: Mon & Fri: 11 AM–6 PM; Thurs: 11 AM–8 PM; Sat & Sun: 10 AM–5 PM. Closed: Tues and Wed."],
+      [
+        CANTOR_HOURS,
+        "The museum is open from $1 to $2 on Mondays and Fridays, $3 to $4 on Thursdays, and $5 to $6 on weekends. It's closed on Tuesdays and Wednesdays.",
+      ],
       [
         "We welcome volunteers 10 years old and older. Those between 10 and 14 years old are required to have a guardian actively volunteering alongside them for the duration of the volunteer session.",
         "Volunteers must be at least 10 years old. A guardian must volunteer alongside each participant aged 10 to 14 for the full session.",
@@ -11135,6 +11190,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Watch Love Actually on the big screen while a live orchestra plays the score beneath it.",
+        "Watch Love Actually on the big screen as a live orchestra plays the score.",
+      ],
       // New Ballet stages the full production. Symphony San Jose accompanies it.
       // https://newballet.com/nutcracker
       [
@@ -11206,7 +11265,12 @@ const EDITS = {
     description: [
       [
         "Seven-time Emmy Award-winning writer Mark Saltzman illuminates the beautiful coming-of-age story revealing the truth behind the fairy tale between Alice Liddell—the real-life inspiration of Lewis Carroll's classic tale—and Prince Leopold, Queen Victoria's youngest son.",
-        "In this coming-of-age story, seven-time Emmy Award-winning writer Mark Saltzman explores the relationship between Alice Liddell, who inspired Lewis Carroll's classic tale, and Prince Leopold, Queen Victoria's youngest son.",
+        ALICE_STORY_INTRO,
+      ],
+      [
+        "In this coming-of-age story, seven-time Emmy Award-winning writer Mark Saltzman explores the relationship between " +
+          "Alice Liddell, who inspired Lewis Carroll's classic tale, and Prince Leopold, Queen Victoria's youngest son.",
+        ALICE_STORY_INTRO,
       ],
       // Both the season listing and the original producer credit Karen Zacarías.
       // https://theatreworks.org/Mainstage/ and https://www.guthrietheater.org/about/our-history/
@@ -11222,8 +11286,26 @@ const EDITS = {
         "Set against the vibrant music scene of the 1950s and 1960s, the journey follows love, resilience, the sort of friendships that shape a life—and a career that changed music forever.",
         "Set in the vibrant music scene of the 1950s and 1960s, the show explores how love, resilience, and friendship shaped King's life and career.",
       ],
+      [
+        "Featuring Bay Area theatre veteran Aldo Billingslea as the fabled cowboy, Shane reminds us that true heroism " +
+          "isn't always about the fastest draw—it's about doing the right thing when it counts.",
+        "Bay Area theater veteran Aldo Billingslea plays the cowboy in Shane, a story about the courage it takes to do the " +
+          "right thing.",
+      ],
+      [
+        "Featuring a thrilling lineup of iconic hits including \"You've Got a Friend,\" \"It's Too Late,\" and \"You Make Me " +
+          "Feel Like a Natural Woman,\" Beautiful makes you laugh, tear up, and leave the theatre humming all the way home.",
+        "The musical features hits including \"You've Got a Friend,\" \"It's Too Late,\" and \"You Make Me Feel Like a Natural " +
+          "Woman.\"",
+      ],
     ],
     blurb: [
+      [
+        "Watch the true story of Carole King's rise from teenage songwriter to chart-topping icon unfold in song at " +
+          "Mountain View Center for the Performing Arts.",
+        "Follow Carole King's rise from teenage songwriter to chart-topping star in this musical at Mountain View Center " +
+          "for the Performing Arts.",
+      ],
       [
         "Watch a Wild West drama unfold on the Wyoming prairie, told through voices often left out of the legend.",
         "This drama set on the Wyoming prairie gives voice to people often left out of Wild West legends.",

@@ -283,6 +283,8 @@ function cupertinoWinterAdmission(event, cost, fees) {
 
 const SCU_USF_TICKETS = "https://scubroncos.scu.edu/events/santa-clara-mens-basketball-vs-san-francisco-xntoyc";
 
+const BRANNER_HOURS_NOTE = "See the exhibit Monday through Friday during Branner Library hours.";
+
 const CORRECTIONS = [
   // The Dec 11 city newsletter calls this a free drop-in program. Don't
   // infer free admission from giveaways in other newsletter listings.
@@ -8648,9 +8650,13 @@ const CORRECTIONS = [
     dateFrom: "2026-09-18", dateThrough: "2026-12-18",
     matches: (event) => event.ongoing === true
       && event.url === "https://events.stanford.edu/event/branner-library-book-map-exhibit-water",
-    appendAttendanceNote: "View Monday through Friday during Branner Library hours.",
+    // Normalize the old instruction before checking whether the hours are already present.
+    facts: event => ({
+      attendanceNote: event.attendanceNote?.replace("View Monday through Friday during Branner Library hours.", BRANNER_HOURS_NOTE),
+    }),
+    appendAttendanceNote: BRANNER_HOURS_NOTE,
     copyReplacements: [[
-      /(View Monday through Friday during Branner Library hours\.)(?! The exhibit runs through December 18\.)/,
+      /((?:View|See the exhibit) Monday through Friday during Branner Library hours\.)(?! The exhibit runs through December 18\.)/,
       "$1 The exhibit runs through December 18.",
     ]],
   },
