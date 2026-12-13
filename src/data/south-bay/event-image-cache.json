@@ -51131,6 +51131,34 @@
     "https://www.ticketweb.com/event/hannibal-thompson-san-jose-improv-tickets/14297994": {
       "image": "https://i.ticketweb.com/i/00/13/01/41/04_Edp.jpg?v=3",
       "fetchedAt": "2026-12-13T05:41:14.917Z"
+    },
+    "https://sjpl.bibliocommons.com/events/6a33121d1e67cd9cb33aa522": {
+      "image": null,
+      "fetchedAt": "2026-12-13T08:53:15.806Z"
+    },
+    "https://events.sjsu.edu/event/mens-basketball-san-jose-state-vs-uc-davis": {
+      "image": null,
+      "rejected": "https://localist-images.azureedge.net/platform/logo/scaled/31149777678971/605f28de17e0ea10468f7bc6a7460f27f87f0c2b.png",
+      "rejectReason": "filename pattern",
+      "fetchedAt": "2026-12-13T08:53:16.194Z"
+    },
+    "https://events.sjsu.edu/event/noontime-concerts-at-the-beethoven-center-series-february-4": {
+      "image": null,
+      "rejected": "https://localist-images.azureedge.net/platform/logo/scaled/31149777678971/605f28de17e0ea10468f7bc6a7460f27f87f0c2b.png",
+      "rejectReason": "filename pattern",
+      "fetchedAt": "2026-12-13T08:53:16.510Z"
+    },
+    "https://events.sjsu.edu/event/beethoven-center-scholar-series-dr-nicholas-chong": {
+      "image": null,
+      "rejected": "https://localist-images.azureedge.net/platform/logo/scaled/31149777678971/605f28de17e0ea10468f7bc6a7460f27f87f0c2b.png",
+      "rejectReason": "filename pattern",
+      "fetchedAt": "2026-12-13T08:53:16.817Z"
+    },
+    "https://events.sjsu.edu/event/womens-basketball-san-jose-state-vs-nevada-9619": {
+      "image": null,
+      "rejected": "https://localist-images.azureedge.net/platform/logo/scaled/31149777678971/605f28de17e0ea10468f7bc6a7460f27f87f0c2b.png",
+      "rejectReason": "filename pattern",
+      "fetchedAt": "2026-12-13T08:53:17.757Z"
     }
   },
   "byFingerprint": {
@@ -55278,7 +55306,12 @@
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/event-images/baking-demonstration-brown-butter-chocolate-chip-cookies-sunnyvale-senior-center-laurel-room-sunnyvale-1797078023606-280.webp",
       "tier": "recraft",
       "generatedAt": "2026-12-12T12:20:24.252Z"
+    },
+    "beethoven-center-scholar-series-dr-nicholas-chong|beethoven-center|san-jose": {
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/event-images/beethoven-center-scholar-series-dr-nicholas-chong-beethoven-center-san-jose-1797152002372-280.webp",
+      "tier": "recraft",
+      "generatedAt": "2026-12-13T08:53:22.989Z"
     }
   },
-  "generatedAt": "2026-12-13T05:41:14.935Z"
+  "generatedAt": "2026-12-13T08:53:22.992Z"
 }

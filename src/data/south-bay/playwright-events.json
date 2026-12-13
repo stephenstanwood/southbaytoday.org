@@ -1,28 +1,27 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-13T04:42:27.510Z",
+    "generatedAt": "2026-12-13T08:49:03.723Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
-    "eventCount": 184,
-    "sourceCount": 17,
+    "eventCount": 179,
+    "sourceCount": 16,
     "sources": [
-      "San Jose Jazz (3)",
+      "San Jose Jazz (2)",
       "Linden Tree Books (1)",
       "History San Jose (2)",
       "Montalvo Arts Center (5)",
       "City Lights Theater (5)",
       "ICA San José (3)",
       "Children's Discovery Museum (9)",
-      "Guadalupe River Park Conservancy (11)",
+      "Guadalupe River Park Conservancy (9)",
       "Santana Row (4)",
       "City of Cupertino (35)",
       "Opera San José (7)",
-      "TheatreWorks Silicon Valley (56)",
+      "TheatreWorks Silicon Valley (55)",
       "Levi's Stadium (1)",
       "SAP Center (12)",
       "The Tech Interactive (13)",
-      "Books Inc (16)",
-      "Peninsula Open Space Trust (1)"
+      "Books Inc (16)"
     ],
     "sourceHealth": [
       {
@@ -65,8 +64,8 @@
         "id": "san-jose-jazz",
         "label": "San Jose Jazz",
         "status": "ok",
-        "count": 3,
-        "liveCount": 3,
+        "count": 2,
+        "liveCount": 2,
         "error": null,
         "sources": [
           "San Jose Jazz"
@@ -178,8 +177,8 @@
         "id": "guadalupe-river-park",
         "label": "Guadalupe River Park",
         "status": "ok",
-        "count": 11,
-        "liveCount": 11,
+        "count": 9,
+        "liveCount": 9,
         "error": null,
         "sources": [
           "Guadalupe River Park Conservancy"
@@ -222,8 +221,8 @@
         "id": "theatreworks-silicon-valley",
         "label": "TheatreWorks Silicon Valley",
         "status": "ok",
-        "count": 56,
-        "liveCount": 56,
+        "count": 55,
+        "liveCount": 55,
         "error": null,
         "sources": [
           "TheatreWorks Silicon Valley"
@@ -264,8 +263,8 @@
         "id": "the-tech-upcoming",
         "label": "The Tech Upcoming",
         "status": "error",
-        "count": 14,
-        "liveCount": 14,
+        "count": 13,
+        "liveCount": 13,
         "error": "IMAX Daily Schedule has incomplete date coverage for Dune: Part Three",
         "sources": [
           "The Tech Interactive"
@@ -304,36 +303,14 @@
         "id": "post-peninsula-open-space-trust",
         "label": "POST (Peninsula Open Space Trust)",
         "status": "error",
-        "count": 1,
+        "count": 0,
         "liveCount": 0,
         "error": "POST access hold: calendar access returned HTTP 403 at https://openspacetrust.org/events/ (observed 2026-11-06T17:38:14.302Z); collection not attempted; see docs/event-source-refresh.md",
-        "sources": [
-          "Peninsula Open Space Trust"
-        ],
-        "retainedCount": 1,
-        "carriedForward": true,
-        "carryForwardReason": "scraper errored; retained previous run's events"
+        "sources": []
       }
     ]
   },
   "events": [
-    {
-      "id": "f5c984b7082b",
-      "title": "Illumination: A Celebration of Youth Creativity",
-      "date": "2026-12-12",
-      "displayDate": "Sat, Dec 12",
-      "time": "5pm",
-      "endTime": null,
-      "venue": "SJZ Break Room",
-      "address": "",
-      "city": "san-jose",
-      "category": "music",
-      "cost": null,
-      "description": "Bay Area Creative presents Illumination: A Celebration of Youth Creativity, a free evening showcasing the visual art, dance, and poetry of students from San José’s Franklin-McKinley School District. The event features live student performances and a Best of Show art competition with prizes for the top three artists.",
-      "url": "https://sanjosejazz.org/events/illumination-a-celebration-of-youth-creativity/",
-      "source": "San Jose Jazz",
-      "kidFriendly": false
-    },
     {
       "id": "b52485684d92",
       "title": "SPIRIT OF THE ROW: HSAS Full Ensemble & Vocal Ensemble",
@@ -595,10 +572,10 @@
       "kidFriendly": false
     },
     {
-      "id": "5311973f7cb9",
+      "id": "d12b1cd188bc",
       "title": "Queer American Memorials at the ICA",
-      "date": "2026-12-12",
-      "displayDate": "Sat, Dec 12",
+      "date": "2026-12-13",
+      "displayDate": "Sun, Dec 13",
       "time": null,
       "endTime": null,
       "ongoing": true,
@@ -615,10 +592,10 @@
       "kidFriendly": false
     },
     {
-      "id": "a1964b01294d",
+      "id": "ffde8ab29708",
       "title": "Greg Ito: To Give and Take",
-      "date": "2026-12-12",
-      "displayDate": "Sat, Dec 12",
+      "date": "2026-12-13",
+      "displayDate": "Sun, Dec 13",
       "time": null,
       "endTime": null,
       "ongoing": true,
@@ -657,8 +634,8 @@
     {
       "id": "3b8344153fb5",
       "title": "Iceless Skating Rink",
-      "date": "2026-12-12",
-      "displayDate": "Sat, Dec 12",
+      "date": "2026-12-13",
+      "displayDate": "Sun, Dec 13",
       "time": null,
       "endTime": null,
       "ongoing": true,
@@ -693,10 +670,10 @@
       "kidFriendly": true
     },
     {
-      "id": "c24920dd1809",
+      "id": "944eafd9a9c2",
       "title": "Toddler Storytime",
-      "date": "2026-12-12",
-      "displayDate": "Sat, Dec 12",
+      "date": "2026-12-13",
+      "displayDate": "Sun, Dec 13",
       "time": "11:30 am",
       "endTime": null,
       "venue": "Children's Discovery Museum",
@@ -810,52 +787,6 @@
       "url": "https://www.cdm.org/event/nowruz/",
       "source": "Children's Discovery Museum",
       "kidFriendly": true
-    },
-    {
-      "id": "08171d9f36fa",
-      "title": "Neighborhood Hands Bi-monthly Cleanup",
-      "date": "2026-12-12",
-      "displayDate": "Sat, Dec 12",
-      "time": "7:45 AM",
-      "endTime": "10:30 AM",
-      "venue": "Guadalupe Gardens",
-      "address": "37.341241, -121.905470",
-      "city": "san-jose",
-      "category": "outdoor",
-      "cost": null,
-      "description": "Our pilot program meets every other Saturday at 7:45 A.M. in Guadalupe Gardens just north of the Spring St. cul de sac off Coleman Avenue across from Target. (Google Maps directions here; see red pin on map below.) If the weather is good, we clean the park until approximately 9:15 A.M., unhoused neighbors receive stipends, then everyone enjoys a vibrant and growing community resource fair until ~10:30 A.M.",
-      "url": "https://grpg.org/calendar/events/",
-      "source": "Guadalupe River Park Conservancy",
-      "kidFriendly": false,
-      "occurrenceEvidence": {
-        "kind": "first-party-occurrence-page",
-        "sourceUrl": "https://grpg.org/calendar/events/",
-        "date": "2026-12-12"
-      }
-    },
-    {
-      "id": "f8758cdf6dd1",
-      "title": "Volunteer in the Heritage Rose Garden!",
-      "date": "2026-12-12",
-      "displayDate": "Sat, Dec 12",
-      "time": "8:30 AM",
-      "endTime": "11:30 AM",
-      "venue": "Rose Garden Shed",
-      "address": "",
-      "city": "san-jose",
-      "registration": "required",
-      "category": "outdoor",
-      "cost": null,
-      "description": "Help us revitalize the largest public rose collection in the Western Hemisphere! Tasks include weeding, deadheading/pruning, and seasonal planting. We suggest bringing: - A full water bottle - Thick work gloves Chaperones are required for those age 15 and younger. School groups or corporate teams must contact the Volunteer Coordinator at volunteer@grpg.org to schedule events. Register HERE Please note this event may cancel in the case of inclement weather. Restrooms are available at the Rotary PlayGarden starting at 10AM. We highly recommend using the restrooms prior to volunteering. Address for Parking: 438 Coleman Ave. Jose, CA 95110 Meeting Location: Rose Garden Shed (Refer to registration form for map) Time: 8:30 AM - 11:30 AM Recurring Dates: Every Saturday",
-      "attendanceNote": "Advance registration is required through Guadalupe River Park Conservancy. Meet at Rose Garden Shed; see the organizer's registration form for the meeting map. Chaperones are required for those age 15 and younger.",
-      "url": "https://grpg.org/calendar/events/",
-      "source": "Guadalupe River Park Conservancy",
-      "kidFriendly": false,
-      "occurrenceEvidence": {
-        "kind": "first-party-occurrence-page",
-        "sourceUrl": "https://grpg.org/calendar/events/",
-        "date": "2026-12-12"
-      }
     },
     {
       "id": "e738d577b256",
@@ -1085,7 +1016,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-13",
-        "checkedAt": "2026-12-13T04:41:20.220Z"
+        "checkedAt": "2026-12-13T08:47:55.963Z"
       }
     },
     {
@@ -1108,7 +1039,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-14",
-        "checkedAt": "2026-12-13T04:41:20.222Z"
+        "checkedAt": "2026-12-13T08:47:55.966Z"
       }
     },
     {
@@ -1131,7 +1062,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-15",
-        "checkedAt": "2026-12-13T04:41:20.223Z"
+        "checkedAt": "2026-12-13T08:47:55.968Z"
       }
     },
     {
@@ -1154,7 +1085,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-15",
-        "checkedAt": "2026-12-13T04:41:20.223Z"
+        "checkedAt": "2026-12-13T08:47:55.968Z"
       }
     },
     {
@@ -1268,23 +1199,6 @@
       "kidFriendly": true
     },
     {
-      "id": "a83ee95ec3a8",
-      "title": "Environmental Education Center Open House",
-      "date": "2026-12-12",
-      "displayDate": "Sat, Dec 12",
-      "time": "11:00 AM",
-      "endTime": "03:00 PM",
-      "venue": "McClellan Ranch Preserve",
-      "address": "McClellan Ranch Preserve, 22221 McClellan Road, 95014, View Map",
-      "city": "cupertino",
-      "category": "family",
-      "cost": "free",
-      "description": "Drop by the Environmental Education Center (EEC) at McClellan Ranch Preserve every Saturday from 11 a.m. to 3 p.m. for family fun and discovery. Meet the City's animal ambassadors, explore local wildlife, engage with preserve staff and park rangers, and enjoy hands-on activities that bring nature to life.",
-      "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Environmental-Education-Center-Open-House",
-      "source": "City of Cupertino",
-      "kidFriendly": true
-    },
-    {
       "id": "a788e5affb37",
       "title": "Environmental Education Center Open House",
       "date": "2026-12-19",
@@ -1340,6 +1254,23 @@
       "title": "Environmental Education Center Open House",
       "date": "2027-01-23",
       "displayDate": "Sat, Jan 23",
+      "time": "11:00 AM",
+      "endTime": "03:00 PM",
+      "venue": "McClellan Ranch Preserve",
+      "address": "McClellan Ranch Preserve, 22221 McClellan Road, 95014, View Map",
+      "city": "cupertino",
+      "category": "family",
+      "cost": "free",
+      "description": "Drop by the Environmental Education Center (EEC) at McClellan Ranch Preserve every Saturday from 11 a.m. to 3 p.m. for family fun and discovery. Meet the City's animal ambassadors, explore local wildlife, engage with preserve staff and park rangers, and enjoy hands-on activities that bring nature to life.",
+      "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Environmental-Education-Center-Open-House",
+      "source": "City of Cupertino",
+      "kidFriendly": true
+    },
+    {
+      "id": "ad2fa9c3f2ae",
+      "title": "Environmental Education Center Open House",
+      "date": "2027-01-30",
+      "displayDate": "Sat, Jan 30",
       "time": "11:00 AM",
       "endTime": "03:00 PM",
       "venue": "McClellan Ranch Preserve",
@@ -1772,7 +1703,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1789,7 +1720,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-6",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1806,7 +1737,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-2",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1823,7 +1754,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-7",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1877,23 +1808,6 @@
       "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-4",
       "source": "Opera San José",
-      "kidFriendly": false
-    },
-    {
-      "id": "bfe3eb1b20d8",
-      "title": "Alice, Formerly of Wonderland",
-      "date": "2026-12-12",
-      "displayDate": "Sat, Dec 12",
-      "time": "2:00 PM",
-      "endTime": null,
-      "venue": "Lucie Stern Theatre",
-      "address": "1305 Middlefield Rd, Palo Alto, CA 94301",
-      "city": "palo-alto",
-      "category": "arts",
-      "cost": "paid",
-      "description": "Seven-time Emmy Award-winning writer Mark Saltzman illuminates the beautiful coming of age story revealing the truth behind the fairytale between Alice Liddell—the real-life inspiration of Lewis Carroll’s classic tale—and Prince Leopold, Queen Victoria’s youngest son. Brimming with wit and emotional spark, this acapella musical weaves between Victorian reality and Wonderland whimsy, revealing a tender connection shaped by duty, distance, and the ache of what might have been. Perfect for the holiday season, Alice, Formerly of Wonderland glows with warmth, longing, and just enough wonder to feel like a gift.",
-      "url": "https://my.theatreworks.org/7461/7537",
-      "source": "TheatreWorks Silicon Valley",
       "kidFriendly": false
     },
     {
@@ -2869,7 +2783,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-28",
         "date": "2026-12-14",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-13T04:41:46.567Z"
+        "checkedAt": "2026-12-13T08:48:23.218Z"
       }
     },
     {
@@ -2893,7 +2807,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/wang-leehom",
         "date": "2026-12-19",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-13T04:41:46.567Z"
+        "checkedAt": "2026-12-13T08:48:23.219Z"
       }
     },
     {
@@ -2917,7 +2831,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-29",
         "date": "2026-12-26",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-13T04:41:46.567Z"
+        "checkedAt": "2026-12-13T08:48:23.219Z"
       }
     },
     {
@@ -2941,7 +2855,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
         "date": "2026-12-27",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-13T04:41:46.567Z"
+        "checkedAt": "2026-12-13T08:48:23.219Z"
       }
     },
     {
@@ -2965,7 +2879,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-13T04:41:46.567Z"
+        "checkedAt": "2026-12-13T08:48:23.219Z"
       }
     },
     {
@@ -2989,7 +2903,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-13T04:41:46.567Z"
+        "checkedAt": "2026-12-13T08:48:23.220Z"
       }
     },
     {
@@ -3013,7 +2927,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-13T04:41:46.569Z"
+        "checkedAt": "2026-12-13T08:48:23.222Z"
       }
     },
     {
@@ -3037,7 +2951,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-32",
         "date": "2027-01-04",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-13T04:41:46.570Z"
+        "checkedAt": "2026-12-13T08:48:23.222Z"
       }
     },
     {
@@ -3061,7 +2975,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-33",
         "date": "2027-01-06",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-13T04:41:46.570Z"
+        "checkedAt": "2026-12-13T08:48:23.222Z"
       }
     },
     {
@@ -3085,7 +2999,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-34",
         "date": "2027-01-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-13T04:41:46.570Z"
+        "checkedAt": "2026-12-13T08:48:23.222Z"
       }
     },
     {
@@ -3109,7 +3023,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-35",
         "date": "2027-01-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-13T04:41:46.570Z"
+        "checkedAt": "2026-12-13T08:48:23.222Z"
       }
     },
     {
@@ -3133,7 +3047,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-4",
         "date": "2027-01-13",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-13T04:41:46.570Z"
+        "checkedAt": "2026-12-13T08:48:23.223Z"
       }
     },
     {
@@ -3402,10 +3316,10 @@
       }
     },
     {
-      "id": "6c1cd6d130ac",
+      "id": "3df97d87e852",
       "title": "Polar Play Days",
-      "date": "2026-12-12",
-      "displayDate": "Sat, Dec 12",
+      "date": "2026-12-19",
+      "displayDate": "Sat, Dec 19",
       "time": "10:00AM",
       "endTime": null,
       "venue": "The Tech Interactive",
@@ -3420,15 +3334,15 @@
       "occurrenceEvidence": {
         "kind": "first-party-occurrence-page",
         "sourceUrl": "https://www.thetech.org/explore/upcoming-events/",
-        "date": "2026-12-12",
+        "date": "2026-12-19",
         "time": "10:00 AM"
       }
     },
     {
-      "id": "2cbed4b986b4",
+      "id": "83b590f86099",
       "title": "Polar Play Days",
-      "date": "2026-12-13",
-      "displayDate": "Sun, Dec 13",
+      "date": "2026-12-20",
+      "displayDate": "Sun, Dec 20",
       "time": "11:00AM",
       "endTime": null,
       "venue": "The Tech Interactive",
@@ -3443,7 +3357,7 @@
       "occurrenceEvidence": {
         "kind": "first-party-occurrence-page",
         "sourceUrl": "https://www.thetech.org/explore/upcoming-events/",
-        "date": "2026-12-13",
+        "date": "2026-12-20",
         "time": "11:00 AM"
       }
     },
@@ -3717,23 +3631,6 @@
       "description": "",
       "url": "https://www.booksinc.com/pages/events",
       "source": "Books Inc",
-      "kidFriendly": false
-    },
-    {
-      "id": "d0efe24ec54e",
-      "title": "Hike at Calero County Park",
-      "date": "2026-12-12",
-      "displayDate": "Sat, Dec 12",
-      "time": "9:30 AM",
-      "endTime": null,
-      "venue": "Calero County Park",
-      "address": "",
-      "city": "san-jose",
-      "category": "outdoor",
-      "cost": "free",
-      "description": "",
-      "url": "https://openspacetrust.org/event/hike-at-calero-county-park-9/",
-      "source": "Peninsula Open Space Trust",
       "kidFriendly": false
     }
   ]
