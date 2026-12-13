@@ -5284,6 +5284,46 @@ const EDITS = {
         "Create your own custom wooden ornament. Join us every Monday for arts and crafts at the library. Each week will feature a different activity that focuses on building creativity, social-emotional skills, and school readiness skills through art.",
         "Make a wooden ornament of your own. The library offers a different arts and crafts project every Monday. The activities encourage creativity, build social and emotional skills, and help children get ready for school.",
       ],
+      [
+        "Start your English learning journey in a friendly and inclusive classroom! Build an everyday English vocabulary and " +
+          "learn basic grammar. Practice reading simple texts and writing basic sentences to gain confidence using English in " +
+          "daily life.",
+        "Learn everyday English words and basic grammar in a friendly, inclusive classroom. Practice reading simple texts and " +
+          "writing short sentences to build confidence using English.",
+      ],
+      [
+        /^Preschool-age children and their parents or caregivers are invited to the West Valley Branch Library for Reading to Children in Japanese\. Every ([A-Z][a-z]+day at \d{1,2}:\d{2} [AP]M), children will enjoy early literacy activities such as stories, songs, rhymes, fingerplays, and movement activities, all in Japanese\. This program is brought to the library by Poponta Children's Cultural Society\./g,
+        "Preschoolers and their parents or caregivers can join Poponta Children's Cultural Society at West Valley Branch " +
+          "Library every $1. Stories, songs, rhymes, fingerplays, and movement activities in Japanese help children build early " +
+          "literacy skills.",
+      ],
+      [
+        /A limited number of tickets will be distributed at the Information Desk (\d+) minutes prior to the start of the program\. San José Public Library Early Education programs are in alignment with the City's Education and Digital Literacy Initiative\./g,
+        "The library hands out a limited number of tickets at the information desk $1 minutes before the program. San José " +
+          "Public Library's Early Education programs align with the city's Education and Digital Literacy Initiative.",
+      ],
+      [
+        "Do you want to build your English-language skills and your confidence? The English Language Learner (ELL) Beginning " +
+          "English program is a welcoming and respectful environment for adult learners to begin their English language " +
+          "journey. Participants can build their speaking, listening, reading, and writing skills. Suggested for beginner " +
+          "English language learners. The ELL Beginning English program meets weekly in the library's Community Room with a " +
+          "trained facilitator.",
+        "Adults who are new to English can practice speaking, listening, reading, and writing in the English Language Learner " +
+          "(ELL) Beginning English program. A trained facilitator leads the group each week in the library's Community Room.",
+      ],
+      [
+        "Family storytime is designed to accommodate a mix of ages and invites the entire family to participate in early " +
+          "literacy activities such as stories, songs, rhymes, fingerplays, and movement activities. Storytime is a fun and " +
+          "interactive experience for the whole family that promotes the joys of reading and learning for all ages. This " +
+          "program is geared for children and their caregivers.",
+        "Children of different ages and their caregivers share stories, songs, rhymes, fingerplays, and movement activities " +
+          "that build early literacy skills. The whole family is welcome.",
+      ],
+      [
+        /Free, (\d+)-person maximum\. Storytime tickets are required\. A second event, Infant and Toddler Storytime B, will start at (\d{1,2}:\d{2}) for those who couldn't get into this session\./g,
+        "This session is free and limited to $1 people. Storytime tickets are required. If you can't get a spot, Infant and " +
+          "Toddler Storytime B starts at $2.",
+      ],
     ],
     blurb: [
       [
@@ -7093,10 +7133,6 @@ const EDITS = {
         "mapped galactic magnetic fields, and analyzed interstellar chemistry in the Milky Way and star-forming regions.",
       ],
       ["This month's book is The Frozen River, by Ariel Lawhon.", "This month's book is The Frozen River by Ariel Lawhon."],
-      [
-        /^Families are invited to join us on ([A-Z][a-z]+, [A-Z][a-z]+ \d{1,2}, at \d{1,2}:\d{2} [AP]M) at room (\d+) of the Cupertino Library for a screening of a holiday favorite movie: Home Alone\. Movie run time is (\d+) minutes and is rated PG\./g,
-        'Cupertino Library will show "Home Alone" for families on $1 in Room $2. The movie is rated PG and runs $3 minutes.',
-      ],
       // Cast credit: https://www.paramount.com/movies/true-grit-2010
       [
         "Friday, December 18, 6:30 PM, Room 201 True Grit (2010) Directors: Ethan Coen & Joel Coen. Cast: Jeff Bridges, Matt Damon, Halee Steinfeld Screenplay written by Ethan and Joel Coen, adapted from the novel True Grit by Charles Portis.",
@@ -7641,6 +7677,11 @@ const EDITS = {
         /(\b(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day, (?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2})(?= at \d)/g,
         "$1,",
       ],
+      // Match after the date comma and clock punctuation have been normalized.
+      [
+        /^Families are invited to join us on ([A-Z][a-z]+, [A-Z][a-z]+ \d{1,2}, at \d{1,2}:\d{2} [AP]M) at room (\d+) of the Cupertino Library for a screening of a holiday favorite movie: Home Alone\. Movie run time is (\d+) minutes and is rated PG\./g,
+        'Cupertino Library will show "Home Alone" for families on $1 in Room $2. The movie is rated PG and runs $3 minutes.',
+      ],
       ["You may sign up in groups of four, or as individuals.", "You may sign up in groups of four or individually."],
       [
         "Bring your unfinished artwork, sketchbook or journal and your curiosity.",
@@ -8162,6 +8203,10 @@ const EDITS = {
       [
         "This thirty-minute story time features lots of movement, singing, and action.",
         "Families sing and move together during this half-hour storytime.",
+      ],
+      [
+        "Join us on Saturday mornings for Family Storytime. Families sing and move together during this half-hour storytime.",
+        "Families sing and move together at this half-hour storytime on Saturday mornings.",
       ],
       [
         "Stressed about finals? Come study at the library! The library will offer drinks and snacks during the last days of finals, " +
@@ -8754,10 +8799,6 @@ const EDITS = {
         "Children ages $1 can sculpt a snow person from dough and dress it up with felt, pipe cleaners, ribbons, and more.",
       ],
       [
-        /^Create and decorate a pom-pom photo frame! Children ages (\d+[-–]\d+) are invited to make a unique design using popsicle sticks, glue, sequins, buttons, and pom-poms\./g,
-        "Children ages $1 can make and decorate a photo frame with popsicle sticks, glue, sequins, buttons, and pom-poms.",
-      ],
-      [
         "All materials will be provided. Family Craft events are designed for children and their adult companions to enjoy " +
           "together. Crafts will be available while supplies last, so please arrive on time.",
         "Adults and children can make the craft together. All materials are provided while supplies last, so please arrive on time.",
@@ -8951,6 +8992,11 @@ const EDITS = {
       ],
       ["Registration isn't needed but means you will receive an email reminder.", "Registration is optional. If you register, you'll receive an email reminder."],
       [/\bpom (poms?)\b/g, "pom-$1"],
+      // Match both freshly hyphenated source copy and retained listings.
+      [
+        /^Create and decorate a pom-pom photo frame! Children ages (\d+[-–]\d+) are invited to make a unique design using popsicle sticks, glue, sequins, buttons, and pom-poms\./g,
+        "Children ages $1 can make and decorate a photo frame with popsicle sticks, glue, sequins, buttons, and pom-poms.",
+      ],
       [
         /English as a Second Language \(ESL\) \/ Learn English: Beyond the Basics is an in-person (\d+)-week class with lessons on English grammar, pronunciation, and idioms\./g,
         "The $1-week, in-person English as a Second Language (ESL) class covers grammar, pronunciation, and idioms.",
@@ -10768,6 +10814,12 @@ const EDITS = {
       [
         "The City's Rent Stabilization Division offers Mountain View tenants housing resources, 1-on-1 support to reduce evictions, and referrals to community partner services.",
         "The city's Rent Stabilization Division offers Mountain View tenants housing resources, one-on-one support to reduce evictions, and referrals to services from community partners.",
+      ],
+      [
+        "The City's Rent Stabilization Division offers Mountain View tenants housing resources, support services to reduce " +
+          "evictions, 1-on-1 support, and referrals to community partners.",
+        "Mountain View tenants can get individual help from the city's Rent Stabilization Division. The division offers " +
+          "housing resources, eviction prevention services, and referrals to community partners.",
       ],
       [
         "SJMA's After Hours evening program, titled Maximalist. Free.",
