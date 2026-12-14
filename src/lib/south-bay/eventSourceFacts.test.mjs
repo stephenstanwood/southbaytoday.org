@@ -19,6 +19,30 @@ import { isEventPublishable, showtimeEvidenceMatchesUrl } from "./eventOccurrenc
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, registrationLabel, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("Cupertino's Dilli Haat notice does not establish stalls or activities for 2027", async () => {
+  const event = {
+    source: "City of Cupertino", date: "2027-06-12", venue: "Memorial Park",
+    title: "Dilli Haat Festival", time: "10:00 AM", endTime: "6:00 PM",
+    url: "https://www.cupertino.gov/Parks-Recreation/Events/Festivals/Dilli-Haat-Festival",
+    description: "The Dilli Haat Festival is a City-sponsored event managed by an external organization. For details, visit the event organizer's webpage.",
+  };
+  const cached = "Browse the festival's market-style stalls and outdoor community programming at this City-sponsored Saturday event, run by an outside organizer.";
+  const reviewed = polishReviewedEventCopy({ ...event, blurb: cached });
+  const expected = { ...reviewed, blurb: "Visit Memorial Park for the Dilli Haat Festival. Check the organizer's website for details." };
+  for (const input of [event, { ...event, blurb: cached }, reviewed, expected]) {
+    const listing = { ...input };
+    await resolveEventBlurbs([listing], { enabled: false });
+    assert.deepEqual(polishReviewedEventCopy(listing), expected);
+  }
+  for (const change of [
+    { date: "2027-06-13" }, { source: "Another publisher" }, { url: "https://example.org/" },
+    { venue: "Another park" }, { description: "The organizer has published the program." },
+  ]) {
+    const revised = { ...event, ...change };
+    assert.deepEqual(applyVerifiedEventFacts(revised), revised);
+  }
+});
+
 test("Bascom's December 17 HICAP listing uses Sourcewise's appointment line", () => {
   const event = {
     source: "San Jose Public Library", venue: "Bascom Library", date: "2026-12-17",

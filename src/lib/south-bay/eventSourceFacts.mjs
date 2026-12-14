@@ -9408,6 +9408,16 @@ const CORRECTIONS = [
       attendanceNote: "The 5K starts at 8:30 AM on Torre Avenue in front of Cupertino City Hall and costs $47–$60. The kids' run starts at 9:30 AM on Library Field for ages 7 and under and costs $30–$35. Same-day registration is available from 7 to 8:15 AM at Cupertino Community Hall if spots remain.",
     },
   },
+  // The city confirms the festival and location, but leaves the program to
+  // the organizer. Stop using this fallback once the city adds details.
+  {
+    date: "2027-06-12",
+    matches: event => event.source === "City of Cupertino" && event.venue === "Memorial Park"
+      && event.url === "https://www.cupertino.gov/Parks-Recreation/Events/Festivals/Dilli-Haat-Festival"
+      && (event.description === "The Dilli Haat Festival is a City-sponsored event managed by an external organization. For details, visit the event organizer's webpage."
+        || event.description === "The city sponsors the Dilli Haat Festival, and an outside organization runs it. Visit the organizer's website for details."),
+    facts: { blurb: "Visit Memorial Park for the Dilli Haat Festival. Check the organizer's website for details." },
+  },
   // The dated calendar tags this as Sports and welcomes families. The
   // program page gives February 2027 as the opening of player registration.
   // https://www.cupertino.gov/Parks-Recreation/Events/FootGolf-Tournament
