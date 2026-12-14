@@ -530,6 +530,8 @@ const libraryBookingAndStorytimes = JSON.parse(readFileSync(new URL("./fixtures/
 audits.push(libraryBookingAndStorytimes);
 const libraryClubsAndAttendance = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-13-library-clubs-and-attendance.json", import.meta.url)));
 audits.push(libraryClubsAndAttendance);
+const storytimeStudyAndShows = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-13-storytime-study-and-shows.json", import.meta.url)));
+audits.push(storytimeStudyAndShows);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -1457,6 +1459,19 @@ test("bookstore and library copy keeps updated discounts, dates, age limits, and
   }
 });
 
+test("library copy follows revised breaks, attendance limits and club ages", () => {
+  for (const [title, revise] of [
+    ["Homework Help for Grades K-6", text => text.replace("November 11", "November 10").replace("January 4", "January 6")],
+    ["Baby Storytime (0–12 Months) + Stay and Play", text => text.replace("30 babies", "24 babies").replace("2 adults", "3 adults")],
+    ["Knitting / Crocheting / Tatting / Bobbin Lace Club", text => text.replace("7 or older", "9 or older").replace("7 and up", "9 and up")],
+  ]) {
+    const row = storytimeStudyAndShows.cases.find(r => r.events[0].title === title);
+    const event = { ...row.events[0], source: row.source, description: revise(row.refreshed) };
+    assert.notEqual(event.description, row.refreshed);
+    assert.deepEqual(polishReviewedEventCopy(event), { ...event, description: revise(row.reviewed) });
+  }
+});
+
 test("library clubs keep updated grade limits, session times, dates and contacts", () => {
   const revise = text => text.replaceAll("K–8", "K–6").replaceAll("15 minutes", "20 minutes")
     .replaceAll("Thursday, December 31", "Wednesday, December 30")
@@ -1827,7 +1842,7 @@ test("reviewed event descriptions preserve registration and walk-in signals", ()
     ...screeningConcertAndBasketball.cases, ...craftsAndGames.cases, ...storytimesCraftsAndFunRun.cases,
     ...libraryAndCommunityEvents.cases, ...libraryAndTenantHelp.cases, ...libraryActivitiesAndHike.cases,
     ...keplersAndLibraryPrograms.cases, ...libraryCraftsAndFestival.cases, ...holidayAndLibraryPrograms.cases,
-    ...libraryBookingAndStorytimes.cases, ...libraryClubsAndAttendance.cases,
+    ...libraryBookingAndStorytimes.cases, ...libraryClubsAndAttendance.cases, ...storytimeStudyAndShows.cases,
   ].filter(r => r.field === "description")) {
     for (const occurrence of row.events) {
       const event = { ...occurrence, source: row.source, description: row.refreshed };
@@ -2293,7 +2308,7 @@ test("December 11–13 copy survives a second normalization pass and stays with 
     ...screeningConcertAndBasketball.cases, ...craftsAndGames.cases, ...storytimesCraftsAndFunRun.cases,
     ...libraryAndCommunityEvents.cases, ...libraryAndTenantHelp.cases, ...libraryActivitiesAndHike.cases,
     ...keplersAndLibraryPrograms.cases, ...libraryCraftsAndFestival.cases, ...holidayAndLibraryPrograms.cases,
-    ...libraryBookingAndStorytimes.cases, ...libraryClubsAndAttendance.cases,
+    ...libraryBookingAndStorytimes.cases, ...libraryClubsAndAttendance.cases, ...storytimeStudyAndShows.cases,
   ]) {
     const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(other), other);
@@ -2781,10 +2796,11 @@ test("Tech description repairs preserve revised source facts, later instructions
       url: "https://example.org/updated",
     };
     const next = polishReviewedEventCopy(original);
-    // The laser show has a later edit. The film's new ordinal must still bypass the 50th Games rewrite.
-    const revision = readingAndWorkshops.cases.find(candidate => candidate.source === row.source
-      && candidate.field === row.field && candidate.refreshed === row.reviewed);
-    assert.deepEqual(next, { ...original, description: revise(revision?.reviewed ?? row.reviewed) + suffix });
+    // Only the laser show still matches its later edits. The new dimension
+    // and film ordinal must bypass the original 3-D and 50th Games wording.
+    const revised = revise(row.reviewed);
+    const expected = revised === row.reviewed ? latestReviewedCopy(row) : revised;
+    assert.deepEqual(next, { ...original, description: expected + suffix });
     assert.deepEqual(numbers(next.description), numbers(original.description));
     assert.deepEqual(identifiers(next.description), identifiers(original.description));
     const otherPublisher = { ...original, source: "Different publisher" };

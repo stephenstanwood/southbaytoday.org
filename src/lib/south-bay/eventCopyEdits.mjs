@@ -253,6 +253,16 @@ const SCCLD_BOOK_BUGS_DECEMBER_INTRO = "Are you a second or third grader? Do you
 const SCCLD_BOOK_BUGS_DECEMBER_COPY = `${SCCLD_BOOK_BUGS_DECEMBER_INTRO} Please pick up a copy of the book at the Children's Desk at Los Altos Library or at Woodland Library to check out. Please read the book at home before our meeting. Space is limited. This event will take place in the Los Altos Library Orchard Room.`;
 const SCCLD_BOOK_BUGS_DECEMBER_ATTENDANCE = "Check out a copy at the Los Altos Library Children's Desk or at Woodland Library. Please read the book at home before the meeting. Space is limited. We'll meet in the Los Altos Library Orchard Room.";
 
+// The flattened Homework Help calendar lists four single days and two breaks.
+// Only split that layout, taking every date from the new listing.
+const SCCLD_MONTH_DAY = String.raw`[A-Z][a-z]+ \d{1,2}`;
+const SCCLD_HOMEWORK_BREAKS = new RegExp(
+  "Homework Help will not be held on the following dates: " +
+    `(${SCCLD_MONTH_DAY}); `.repeat(4) +
+    `(${SCCLD_MONTH_DAY} to ${SCCLD_MONTH_DAY}); (${SCCLD_MONTH_DAY} to ${SCCLD_MONTH_DAY})\\.`,
+  "g",
+);
+
 const SCCLD_LEGO_CLUB_BUILD_EDIT = ["are welcome to play and create with LEGOs", "can build with LEGO bricks"];
 
 const SCCLD_ONLINE_REGISTRATION_EDIT = [
@@ -406,7 +416,10 @@ const COME_FROM_AWAY_NAME_EDIT = [/\bCome from Away\b/g, "Come From Away"];
 const MUSICOMEDY_DESCRIPTION = "South Bay Musical Theatre presents a concert of comic songs at $1 " +
   "The show's creator and director, Brad Handshy, also created the company's \"Broadway By The Decade\" series.";
 
-const PALO_ALTO_MACHINE_AVAILABILITY = "Use of machines will be on a first-come, first-served basis due to limited supply.";
+const PALO_ALTO_MACHINE_AVAILABILITY_EDIT = [
+  /(?:Use of machines will be on a first-come, first-served basis due to limited supply|Sewing machines are limited and available on a first-come, first-served basis)\./g,
+  "A limited number of machines are available on a first-come, first-served basis.",
+];
 const PALO_ALTO_DROP_IN_TECH_PREP_EDITS = [
   [
     "Help is given on a first-come, first-served basis. Please bring any devices you use, make sure they are charged, and have your necessary passwords. We look forward to helping you.",
@@ -495,6 +508,32 @@ const EDITS = {
           "to perform an experiment to extract real DNA, and finally use what they have learnt to identify someone from ancient DNA!",
         "Juniors explore what DNA is, what it does, and how it helps solve crimes. They extract DNA in an experiment, then use what " +
           "they've learned to identify someone from ancient DNA.",
+      ],
+      [
+        "Science is all around us! Brownies begin by making pepper dance using the amazing properties of electricity. Next, " +
+          "they become kitchen chemists and use pantry items to make art with delicious treats.",
+        "Brownies use electricity to make pepper dance. In a kitchen chemistry activity, they make art with treats from the " +
+          "pantry.",
+      ],
+      [
+        "Are you ready to design your own entertainment company? Juniors begin by animating their own artwork, then learn " +
+          "about video game design. They'll then build prototypes of roller coasters to learn the science behind the screams. " +
+          "Finally, Juniors make their own 3-D images and glasses and experiment with sound.",
+        "Juniors animate their artwork and learn about video game design. Next, they build roller coaster prototypes to see " +
+          "how the rides work. They also make 3-D images and glasses and experiment with sound.",
+      ],
+      [
+        "Discover the thrills, science, and creativity of roller coaster design in our newest badge program. Daisies design " +
+          "and build a simple roller coaster cart, then build and test a model roller coaster.",
+        "Daisies explore the science of roller coasters by designing and building a simple cart. Then they build and test a " +
+          "model roller coaster.",
+      ],
+      [
+        "We've gathered a selection of our favorite holiday tunes and brought them to life with gorgeous laser choreography. " +
+          "Colorful animations and abstract patterns dance overhead in time with the music. It might be cold outside, but it's " +
+          "nice and toasty under the dome. Gather up your loved ones and share the one-of-a-kind experience that is Laser " +
+          "Holiday Magic.",
+        "Under the dome, colorful laser animations and abstract patterns move in time with holiday music.",
       ],
     ],
     blurb: [
@@ -5495,6 +5534,28 @@ const EDITS = {
         "Families use shakers, tapping sticks, scarves, and more as they move to action songs. They'll also listen to " +
           "stories and meet the group's favorite Teddy Bear.",
       ],
+      [
+        "Do you enjoy knitting, crocheting, or tatting? Do you want to learn how, see what others are working on, refine your " +
+          "skills, or talk about all kinds of needlework? Join us in the East San Jose Carnegie Branch Community Room every " +
+          "week.",
+        "Learn or practice knitting, crocheting, or tatting. See what others are making and trade tips on all kinds of " +
+          "needlework. The group meets weekly in the East San Jose Carnegie Branch Community Room.",
+      ],
+      [
+        /Everyone (\d+) and up is invited to participate, and younger children are welcome to accompany their families\./g,
+        "Anyone age $1 or older can participate. Younger children may accompany their families.",
+      ],
+      [
+        "Beginning your path to citizenship? Join us for a class series on the naturalization process, U.S. history and " +
+          "government, and English skills for the citizenship interview.",
+        "Learn about naturalization, study U.S. history and government, and practice English for the citizenship interview.",
+      ],
+      [
+        "Calabazas Branch Library will stay open late for high school students only. A valid school ID is required. We'll have " +
+          "snacks, therapy dogs, and good vibes.",
+        "Calabazas Branch Library will stay open late for high school students only. A valid school ID is required. Students " +
+          "can take a study break with snacks and therapy dogs.",
+      ],
     ],
     blurb: [
       [
@@ -6425,6 +6486,12 @@ const EDITS = {
         "Pico Iyer returns to Kepler's to discuss \"The Messenger in White,\" his memoir about the challenges and " +
           "unexpected grace of caregiving and facing mortality.",
       ],
+      [
+        "A turbulent upbringing and lousy early jobs armed Heather Cairns with just what she needed as Google's fourth " +
+          "employee: a skill for reeling in geniuses whose brilliance was matched only by their immaturity.",
+        "Heather Cairns, Google's fourth employee, discusses how a turbulent upbringing and difficult early jobs prepared her " +
+          "to recruit brilliant but immature people.",
+      ],
     ],
     blurb: [
       ["Meet Timnit Gebru in conversation with Haben Girma as she discusses her book Deep Unlearning and her path as a refugee in STEM.", "Hear Timnit Gebru talk with Haben Girma about Deep Unlearning and her path as a refugee in STEM."],
@@ -6439,6 +6506,12 @@ const EDITS = {
       [
         "Hear Timnit Gebru talk with Haben Girma about Deep Unlearning and her path as a refugee in STEM.",
         "In conversation with Haben Girma, Timnit Gebru discusses \"Deep Unlearning\" and her experiences as a refugee in STEM.",
+      ],
+      [
+        "Hear Heather Cairns, Google's fourth employee, talk with Charlie Ayers about her rough early jobs and her knack for " +
+          "recruiting brilliant, immature geniuses.",
+        "Heather Cairns talks with Charlie Ayers about her early jobs and her experience recruiting talent as Google's fourth " +
+          "employee.",
       ],
     ],
   },
@@ -6854,6 +6927,12 @@ const EDITS = {
       [
         /Purchase your tickets to Gamble Garden's popular annual Spring Tour on ([A-Z][a-z]+ \d{1,2})[-–](\d{1,2}, \d{4})\./g,
         "Buy tickets for Gamble Garden's annual Spring Tour, which runs $1–$2.",
+      ],
+      [
+        "Join watercolor artist Jean Choe for a cozy and festive workshop at Gamble Garden, where we'll slow down and paint a " +
+          "lush holiday bouquet featuring poinsettias, evergreen sprigs, and pinecones.",
+        "At Gamble Garden, watercolor artist Jean Choe shows you how to paint a holiday bouquet of poinsettias, evergreen " +
+          "sprigs, and pinecones.",
       ],
     ],
     blurb: [
@@ -8634,6 +8713,18 @@ const EDITS = {
         "Bring your baby and a baby carrier and learn a dance to popular tunes.",
         "Bring your baby and a carrier. You'll learn a dance set to popular music.",
       ],
+      [
+        SCCLD_HOMEWORK_BREAKS,
+        "There is no Homework Help on $1, $2, $3, or $4. The program also takes breaks from $5 and from $6.",
+      ],
+      [
+        "Join us for Storytime for Babies in our first-floor program room!",
+        "Storytime for Babies meets in the first-floor program room.",
+      ],
+      [
+        /This storytime is for pre-walkers and is limited to the first (\d+) babies, with a maximum of (\d+) adults per family group\./g,
+        "Storytime is limited to the first $1 babies who aren't walking yet. Each family may bring up to $2 adults.",
+      ],
     ],
     blurb: [
       [", with no registration or sign-up required.", ". No registration is required."],
@@ -9130,10 +9221,7 @@ const EDITS = {
     ],
     attendanceNote: [
       ...PALO_ALTO_DROP_IN_TECH_PREP_EDITS,
-      [
-        PALO_ALTO_MACHINE_AVAILABILITY,
-        "A limited number of machines are available on a first-come, first-served basis.",
-      ],
+      PALO_ALTO_MACHINE_AVAILABILITY_EDIT,
       [
         "Space is limited! Check the Vintage Media Lab page to see if appointments are still available for the month.",
         "Appointments are limited. Check the Vintage Media Lab page for availability in the month you want to visit.",
@@ -9512,10 +9600,7 @@ const EDITS = {
       ["The timing will be repeated about three times.", "The group will repeat the sequence about three times."],
       [/Duration: (60|90) minutes$/g, "Duration: $1 minutes."],
       ["Note: Teens and Adults only. Use of", "Note: Teens and adults only. Use of"],
-      [
-        PALO_ALTO_MACHINE_AVAILABILITY,
-        "Sewing machines are limited and available on a first-come, first-served basis.",
-      ],
+      PALO_ALTO_MACHINE_AVAILABILITY_EDIT,
       [
         "Do you have a sewing project but need the equipment and space? Want to learn how to use a sewing machine? Open " +
           "Sewing Studio welcomes beginners and gives experienced sewists time and space to work on their projects. We " +
@@ -12662,6 +12747,12 @@ const EDITS = {
           "spectacular performance.",
         "Fonseca brings his \"Antes Que El Tiempo Se Vaya\" tour to San Jose. Dance to his greatest hits.",
       ],
+      [
+        "After performing his smash-hit show Horizons to nearly half a million people across the world, Professor Brian Cox is " +
+          "back with his new world tour Emergence.",
+        "Professor Brian Cox returns with a new world tour, \"Emergence.\" Nearly half a million people worldwide saw his show " +
+          "\"Horizons.\"",
+      ],
     ],
     blurb: [
       [
@@ -12734,6 +12825,10 @@ const EDITS = {
       [
         "Hear six-time Grammy-winning vocalist Samara Joy perform at the California Theatre, presented by San Jose Jazz.",
         "San Jose Jazz presents six-time Grammy-winning vocalist Samara Joy in concert at the California Theatre.",
+      ],
+      [
+        "Hear Professor Brian Cox present his new world tour show Emergence at San Jose Civic.",
+        "See Professor Brian Cox present \"Emergence\" at San Jose Civic as part of his world tour.",
       ],
     ],
   },
@@ -12862,6 +12957,11 @@ const EDITS = {
       [
         /At (\d{1,2}:\d{2} [ap]\.m\.), South Bay Musical Theatre presents a concert of comic songs created and directed by Brad Handshy\. He also created the company's "Broadway By The Decade" series\./g,
         MUSICOMEDY_DESCRIPTION,
+      ],
+      [
+        "Music by Leonard Bernstein. Book adapted from Voltaire by Hugh Wheeler. Lyrics by Richard Wilbur.",
+        "Leonard Bernstein composed the music, and Richard Wilbur wrote the lyrics. Hugh Wheeler based the script on " +
+          "Voltaire's work.",
       ],
     ],
     blurb: [
