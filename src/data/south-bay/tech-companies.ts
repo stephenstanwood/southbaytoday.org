@@ -623,26 +623,24 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
     // IPO S-1: https://www.sec.gov/Archives/edgar/data/2021728/000162828026025762/cerebras-sx1april2026.htm
     employeesNote: "708 full-time employees globally (Dec 2025)",
   },
-  // Groq moved to San José and is no longer a chip company — both facts were
-  // stale here for months. HQ: the company's SEC Form D filed 2026-07-24 lists
-  // 2700 Zanker Road, Suite 150, San José 95134 as Groq LLC's business and
-  // mailing address, and EDGAR carries the same address on the entity record.
-  // That beats the older 400 Castro St, Mountain View address the directories
-  // and Wikipedia still repeat. Groq's own 2026 press releases dateline "San
-  // Francisco, CA" — that is where the announcements are issued, not an HQ
-  // claim, and the boilerplate on both names no city at all, so the filing wins.
-  // Business: the December 2025 NVIDIA licensing agreement took the LPU chip
-  // line and the founding leadership; what is left is an inference cloud.
+  // Groq LLC's July 24 Form D lists its principal office in San José.
+  // https://www.sec.gov/Archives/edgar/data/1686725/000168672526000003/xslFormDX01/primary_doc.xml
+  // NVIDIA disclosed $13B at closing plus $4B payable within a year for the
+  // nonexclusive license. The agreement did not transfer equity or products.
+  // https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+  // https://groq.com/newsroom/groq-and-nvidia-enter-non-exclusive-inference-technology-licensing-agreement-to-accelerate-ai-inference-at-global-scale
+  // Sachin Gupta identified himself as CEO in his December 2 letter.
+  // https://groq.com/blog/letter-from-the-ceo-building-the-new-groq-as-the-fast-ai-cloud
   {
     id: "groq",
     name: "Groq",
     city: "San José",
     category: "cloud",
     stage: "growth",
-    tagline: "Built the LPU inference chip, then licensed the technology to NVIDIA in a non-exclusive December 2025 deal reported at roughly $20B — one that took founder Jonathan Ross, president Sunny Madra, and much of the staff to NVIDIA with it. Groq stayed independent and rebuilt around the cloud instead of the silicon, running inference for more than six million developers under CEO Adam Winter.",
+    tagline: "Groq runs AI models for developers on its cloud platform. In December 2025, NVIDIA agreed to pay $17B for a nonexclusive license to Groq's language processing unit technology. Founder Jonathan Ross and president Sunny Madra joined NVIDIA. Groq remained independent and is now led by CEO Sachin Gupta.",
     color: "#00D4AA",
     url: "https://groq.com",
-    employeesNote: "13 data centers across North America, Europe, the Middle East, and Asia-Pacific",
+    employeesNote: "13 data centers across North America, Europe, the Middle East, and Asia-Pacific (Aug 2026)",
   },
   {
     id: "tenstorrent",
@@ -2761,6 +2759,11 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#0e7490",
     url: "https://infinig.io",
   },
+  // The August announcement separates the Series A from June's financing.
+  // It reports six million developers and 13 data centers. The June release
+  // gives a capacity target, and the December CEO letter above reports actual capacity.
+  // https://groq.com/newsroom/groq-closes-usd350-million-series-a-building-the-world-s-leading-ai-inference-cloud
+  // https://groq.com/newsroom/groq-raises-usd650m-to-scale-its-ai-inference-cloud-business
   {
     id: "groq-series-a",
     name: "Groq",
@@ -2770,7 +2773,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     amount: "$350M",
     date: "2026-08-17",
     tagline:
-      "Groq spent a decade building the LPU, an inference chip fast enough to make its token counts a benchmark, and then in December 2025 licensed that technology to NVIDIA in a non-exclusive deal reported at roughly $20B — an arrangement that also sent founder Jonathan Ross, president Sunny Madra, and much of the team to NVIDIA while Groq itself stayed independent. What it kept was the cloud: GroqCloud now runs inference out of 13 data centers across North America, Europe, the Middle East, and Asia-Pacific for more than six million developers, and the company says it is pushing total capacity from 54 megawatts past 200 in 2027. Disruptive, the Dallas firm whose CEO Alex Davis is also Groq's executive chairman, led the $350M at a $3.5B valuation — about half the $6.9B Groq carried in September 2025 — with NVIDIA expected to participate. It follows a $650M round in June, and Adam Winter, who joined in 2024 to run the international business, is CEO.",
+      "Disruptive led Groq’s $350M Series A at a $3.5B valuation. Groq said NVIDIA planned to participate. The round followed $650M in June, bringing the summer total to $1B. In August, Groq reported six million developers using its cloud platform across 13 data centers. In December, it reported about 54 megawatts of operating capacity. The company aims to approach 200 megawatts by the end of 2027.",
     color: "#00D4AA",
     url: "https://groq.com",
   },
