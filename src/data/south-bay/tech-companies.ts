@@ -2921,6 +2921,8 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#7c3aed",
     url: "https://chipagents.ai",
   },
+  // The July 2026 release reports the GitHub count without dating Liao’s departure from NVIDIA.
+  // https://www.prnewswire.com/news-releases/fish-audio-raises-52m-in-seed-funding-after-turning-passion-project-into-one-of-voice-ais-fastest-growing-companies-302836233.html
   {
     id: "fish-audio",
     name: "Fish Audio",
@@ -2930,7 +2932,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     amount: "$52M",
     date: "2026-07-28",
     tagline:
-      "Text-to-speech that doesn't sound like a robot reading a script: Fish Audio's models handle 83+ languages with emotion control down to the individual word, and can clone a voice from a five-second clip in about fifteen seconds. It sells real-time speech, voice cloning, and voice agents to creators, developers, and enterprises, and keeps releasing open models alongside the paid API. The company hit $21M in annual recurring revenue and 8 million users in its first year — it started as chief scientist Shijia Liao's bedroom project, an open-source repo called Fish Speech that collected more than 31,000 GitHub stars before he left an NVIDIA video-research job for it; Rissa Cao is co-founder and CEO. Coreline Ventures and Capital Today co-led the $52M seed, with 359 Capital, Play Time, HF0, 645 Ventures, Parable, Carya Venture Partners, and Alphalist Partners joining. Next up: voice-native language models, speech-to-speech, an enterprise sales team, and deeper integrations with partners like LiveKit and Retell.",
+      "Fish Audio makes speech software that supports more than 83 languages and lets users adjust emotion word by word. The company says its models can clone a voice from a five-second clip in about 15 seconds. It offers open models and a paid API. Co-founder and chief scientist Shijia Liao, a former NVIDIA video researcher, started the open-source Fish Speech project. In July 2026, Fish Audio reported that the project had more than 31,000 GitHub stars and the company had reached $21M in annual recurring revenue and more than 8 million users in its first year. Rissa Cao is co-founder and CEO. Coreline Ventures and Capital Today co-led the $52M seed, with 359 Capital, Play Time, HF0, 645 Ventures, Parable, Carya Venture Partners, and Alphalist Partners joining. Fish Audio said it would use the funding to develop speech models, build an enterprise sales team and expand its integrations with LiveKit and Retell.",
     color: "#2563eb",
     url: "https://fish.audio",
   },
@@ -3003,16 +3005,20 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#7c3aed",
     url: "https://sambanova.ai/press/sambanova-completes-first-close-of-1b-financing-at-11b-valuation",
   },
+  // Bespoke announced the two rounds together on July 6. The $40M includes
+  // the $8.25M seed round led by 8VC. Count the total once.
+  // https://bespokelabs.ai/blog/bespoke-labs-raises-40m-to-build-environments-that-enable-reliable-agents
+  // https://bespokelabs.ai/contact
   {
     id: "bespoke-labs",
     name: "Bespoke Labs",
     city: "Mountain View",
     category: "ai",
-    round: "Series A",
+    round: "Seed + Series A",
     amount: "$40M",
     date: "2026-07-06",
     tagline:
-      "A research lab building the training grounds for reliable AI agents: it constructs simulated business environments — mock codebases, microservices, and communication logs — where long-horizon autonomous agents can safely learn, test, and improve before enterprises put them into production. Founded in 2024 by Mahesh Sathiamoorthy and Alex Dimakis. The $40M pairs a Wing VC–led Series A with a prior 8VC-led seed, with Mayfield, The House Fund, Google's Jeff Dean, and dbt Labs CEO Tristan Handy joining alongside angel investors from Anthropic, OpenAI, and Meta.",
+      "Mahesh Sathiamoorthy and Alex Dimakis founded Bespoke Labs in 2024. Developers use its simulated workplaces to train and test AI agents on tasks involving code, software services and messages. The company announced $40M across two rounds. 8VC led the $8.25M seed round, which included Jeff Dean. Wing VC led the Series A, with Mayfield, The House Fund, Tristan Handy and angel investors from Anthropic, OpenAI and Meta participating.",
     color: "#2563eb",
     url: "https://www.bespokelabs.ai",
   },
@@ -3302,6 +3308,10 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#0369a1",
     url: "https://nexthop.ai",
   },
+  // Frore distinguishes its AirJet chip from its LiquidJet cold plate.
+  // The $1.64B figure is the valuation at the Series D close.
+  // https://www.froresystems.com/media-room/frore-systems-becomes-1-64b-unicorn-as-the-thermal-stack-emerges-as-foundational-infrastructure-for-the-ai-era
+  // https://www.frore.com/about-us/leadership
   {
     id: "frore-systems",
     name: "Frore Systems",
@@ -3310,7 +3320,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     round: "Series D",
     amount: "$143M",
     date: "2026-03-16",
-    tagline: "Solid-state active cooling chips (AirJet, LiquidJet) that keep AI hardware at full performance without traditional fans. Crossed the $1.64 billion unicorn threshold — thermal infrastructure is now foundational AI infrastructure.",
+    tagline: "Frore Systems makes AirJet, a solid-state chip that moves air to cool compact devices, and LiquidJet, a liquid-cooled plate for data center processors. Its $143M Series D valued the San José company at $1.64B.",
     color: "#15803d",
     url: "https://froresystems.com",
   },
