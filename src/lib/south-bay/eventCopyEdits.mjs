@@ -595,6 +595,10 @@ const EDITS = {
         "Watch laser animations and abstract patterns move across the dome, choreographed to a selection of holiday tunes.",
         "Watch laser animations and abstract patterns move across the dome in time with holiday music.",
       ],
+      [
+        "Polar Play Days returns to The Tech Interactive with hands-on, winter-themed STEM activities.",
+        "The Tech Interactive brings back Polar Play Days with hands-on, winter-themed STEM activities.",
+      ],
     ],
   },
   "SC County Fire Dept": {
@@ -665,6 +669,22 @@ const EDITS = {
       [
         /in Guadalupe Gardens just north of the Spring St\. [Cc]ul-de-sac off Coleman Avenue across from Target\./g,
         "in Guadalupe Gardens. The meeting point is just north of the Spring Street cul-de-sac off Coleman Avenue, across from Target.",
+      ],
+      [
+        /The Historic Orchard is a (\d+(?:\.\d+)?)-acre site planted in (\d{4}) and located in Guadalupe Gardens just south of Taylor Street, adjacent to the Heritage Rose Garden and River Park trails\./g,
+        "The $1-acre Historic Orchard was planted in $2. It's in Guadalupe Gardens just south of Taylor Street, next to the " +
+          "Heritage Rose Garden and River Park trails.",
+      ],
+      [
+        "almost everyone who lived here was engaged in the business of fruit production: growing, picking, packing, canning, " +
+          "selling, or otherwise supporting the industry. Today, with very few orchards remaining, this is a place where " +
+          "adults and children can come to experience a piece of local history.",
+        "almost everyone who lived here worked in or supported the fruit industry. Jobs included growing, picking, packing, " +
+          "canning, and selling fruit. Today, few orchards remain. Adults and children can explore that history here.",
+      ],
+      [
+        "School groups or corporate teams must contact the Volunteer Coordinator at",
+        "School groups and corporate teams must contact the volunteer coordinator at",
       ],
     ],
     blurb: [
@@ -5750,6 +5770,44 @@ const EDITS = {
       ["ELL Advanced English: Conversation Club is for", '"ELL Advanced English: Conversation Club" is for'],
       ["ELL Writing Club helps learners improve", '"ELL Writing Club" helps learners improve'],
       ["In ELL Reading & Speaking, learners", 'In "ELL Reading & Speaking," learners'],
+      [
+        /\bLapsit Storytime: (\d{1,2}(?::\d{2})? to \d{1,2}:\d{2} a\.m\.) Stay & Play: (\d{1,2}:\d{2} a\.m\. to noon\.)/g,
+        "Lapsit Storytime runs from $1 Stay & Play runs from $2",
+      ],
+      [
+        "Por ejemplo, puede ayudarte a configurar y usar el correo electrónico, descargar y usar aplicaciones, hacer " +
+          "videollamadas con Zoom, FaceTime o Google Meet, navegar por internet, hacer búsquedas sencillas",
+        "Por ejemplo, puede enseñarte a configurar y usar el correo electrónico, a descargar y usar aplicaciones y a hacer " +
+          "videollamadas con Zoom, FaceTime o Google Meet. También puede ayudarte a navegar por internet, hacer búsquedas " +
+          "sencillas",
+      ],
+      [
+        "Volunteers can help students with math homework or guide them through the worksheets they provide.",
+        "Volunteers can help students with math homework. They can also provide worksheets and work through them with students.",
+      ],
+      [
+        "About the Presenter: Stephanie Chang is a Bay Area parent of two, former technology executive, and author of",
+        "Workshop presenter Stephanie Chang is a Bay Area parent of two and a former technology executive. She wrote",
+      ],
+      [
+        /Storytime A starts at (\d{1,2}(?::\d{2})? a\.m\.) and Storytime B starts at (\d{1,2}(?::\d{2})? a\.m\.)/g,
+        "Storytime A starts at $1 and Storytime B at $2",
+      ],
+      [
+        "A volunteer Tech Mentor can help one-on-one with computers and library e-resources. Examples include setting up an " +
+          "email account, sending email, searching the web, and printing.",
+        "A volunteer tech mentor offers one-on-one help with computers and the library's online resources. Learn to set up " +
+          "an email account, send email, search the web, or print.",
+      ],
+      [
+        "Learn the basics or refresh your knowledge of the game. You'll learn how to start the game, what the tiles mean, " +
+          "and how to create sets. You'll also learn the rules, including how to play and win.",
+        "Learn or review the rules. Find out what the tiles mean and how to start a game, form sets, and win.",
+      ],
+      [
+        /Lawyers in the Library connects you with an attorney for a free (\d+)-minute consultation\. Consultations are in English\./g,
+        "The Lawyers in the Library program connects you with an attorney for a free $1-minute consultation in English.",
+      ],
     ],
     blurb: [
       [
@@ -6680,6 +6738,10 @@ const EDITS = {
         "Learn to use the Keynote app to make a digital collage of images, quotes, and affirmations for the new year.",
       ],
       ["Build towers, spaceships and forts", "Build towers, spaceships, and forts"],
+      [
+        "Get one-on-one help from a volunteer Tech Mentor with computer questions, library e-resources, or setting up an email account.",
+        "Ask a volunteer tech mentor for one-on-one help using a computer, accessing the library's online resources, or setting up email.",
+      ],
     ],
   },
   "Linden Tree Books": {
@@ -6797,6 +6859,13 @@ const EDITS = {
       ],
       ["discusses A World of Difference, his", 'discusses "A World of Difference," his'],
       ["Fowler returns with Otter Music, a", 'Fowler returns with "Otter Music," a'],
+      [
+        "Paulina Borsook joins Nerd Reich author and podcaster Gil Durán, a longtime champion of her work, for a " +
+          "conversation moderated by Angie Coiro at Kepler's. Take a step back with these two battle-worn Silicon Valley " +
+          "veterans.",
+        "Angie Coiro moderates a conversation at Kepler's between Silicon Valley veterans Paulina Borsook and Gil Durán. " +
+          "Durán, the \"Nerd Reich\" author and podcaster, has long championed Borsook's work.",
+      ],
     ],
     blurb: [
       [
@@ -12298,6 +12367,15 @@ const EDITS = {
       ["Puppet Art Theater performs Jack and the Beanstalk.", 'Puppet Art Theater performs "Jack and the Beanstalk."'],
       ["their collaborative album Same Sky.", 'their collaborative album "Same Sky."'],
       ["Storytime features Raffi's Baby Beluga.", "Storytime features Raffi's \"Baby Beluga.\""],
+      [
+        "performs holiday gospel favorites, joined by the Southbay Workshop Choir.",
+        "performs holiday gospel favorites with the Southbay Workshop Choir.",
+      ],
+      [
+        "Cuban violinist Rolando Morejón Reyes leads an ensemble with ties to the Buena Vista Social Club and other Cuban " +
+          "music legends in a concert of vibrant Cuban rhythms.",
+        "Cuban violinist Rolando Morejón Reyes leads a concert of Cuban music. His ensemble has ties to the Buena Vista Social Club and other Cuban music legends.",
+      ],
     ],
   },
   "SJSU Events": {
@@ -12841,6 +12919,7 @@ const EDITS = {
         /Explore local open space with Environmental Volunteers educators\. For ages (\d+) and up\./g,
         "People ages $1 and up can explore local open space with educators from Environmental Volunteers.",
       ],
+      ["Play board games at the Eco Center, a restored historic building", "Play board games at the EcoCenter, a restored historic building"],
     ],
     blurb: [
       [
@@ -13489,6 +13568,11 @@ const EDITS = {
       ["The Thorn tells the epic story", '"The Thorn" tells the epic story'],
       ["The Simon & Garfunkel Story is touring", '"The Simon & Garfunkel Story" is touring'],
       ["his new album, Road to Joy, arriving", 'his new album, "Road to Joy," arriving'],
+      ["Sunami brings Holiday in the Bay to San Jose Civic", 'Sunami brings "Holiday in the Bay" to San Jose Civic'],
+      [
+        /Samara Joy at the California Theatre as part of celebrations marking the (\d+(?:st|nd|rd|th)) anniversary of the theater and the (\d+(?:st|nd|rd|th)) anniversary of San José\./g,
+        "Samara Joy at the California Theatre. The concert marks the $1 anniversary of the theater and the $2 anniversary of San José.",
+      ],
     ],
     blurb: [
       [
@@ -13671,6 +13755,15 @@ const EDITS = {
       ],
       ["Hear a live symphony concert at the California Theatre with My Very First Symphony.", 'Hear "My Very First Symphony" live at the California Theatre.'],
       [/(its|the orchestra's) (\d+(?:st|nd|rd|th)) Anniversary Season\b/g, "$1 $2 anniversary season"],
+      [
+        "Watch the Chinese boy band WayV perform live at San Jose Civic on their Born This Way tour.",
+        'See the Chinese boy band WayV at San Jose Civic on its "Born This Way" tour.',
+      ],
+      ["Catch Sunami live at San Jose Civic for Holiday in the Bay.", 'See Sunami live at San Jose Civic for "Holiday in the Bay."'],
+      [
+        "See pianist Richard Clayderman perform in his Forever Love 2027 show at San Jose Civic on a Saturday night.",
+        'Pianist Richard Clayderman brings his "Forever Love 2027" show to San Jose Civic on Saturday night.',
+      ],
     ],
   },
   "City Lights Theater": {
