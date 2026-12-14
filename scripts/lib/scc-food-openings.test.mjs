@@ -13,8 +13,9 @@ import {
   placeMatchesFoodItem,
 } from "./scc-food-openings.mjs";
 import {
-  cleanAddress, cleanName, collectVerifiedOpenings, permitLocation, shouldSkip,
+  cleanAddress, cleanName, collectVerifiedOpenings, comingSoonBlurbOptions, permitLocation, resolveBlurb, shouldSkip,
 } from "../generate-scc-food-openings.mjs";
+import { generateFoodBlurbMap } from "./scc-food-generation.mjs";
 
 test("the Griffis South Bay apartment inspection does not become a food listing", () => {
   assert.equal(shouldSkip({
@@ -70,6 +71,70 @@ test("Valley Fair filings keep the tenant and suite when the county truncates CA
     "2855 Stevens Creek Blvd, Ste. 1746");
   assert.equal(cleanAddress("123 MAIN ST., UNIT C, SAN JOSE, C 95112"), "123 Main St., Unit C");
   assert.equal(cleanAddress("123 MAIN ST., UNIT C 95112"), "123 Main St., Unit C 95112");
+});
+
+test("Valley Fair retries only missing plans and keeps the first valid and null rows", async () => {
+  const hotPot = { id: "soon-SR0885916", name: "Haidilao Hot Pot", status: "coming-soon",
+    cityName: "SANTA CLARA", address: "2855 Stevens Creek Blvd, Ste. 1269" };
+  const juice = { ...hotPot, id: "soon-SR0886391", name: "Joe & The Juice - Valley Fair",
+    address: "2855 Stevens Creek Blvd, Ste. 1746" };
+  const others = Array.from({ length: 10 }, (_, i) => ({ ...hotPot, name: "Cafe", id: `soon-other-${i}` }));
+  const first = [
+    { id: hotPot.id, blurb: "Hot pot restaurant planned at Valley Fair on Stevens Creek Boulevard in Santa Clara." },
+    { id: juice.id, blurb: "Juice business planned at Valley Fair on Stevens Creek Boulevard in Santa Clara." },
+    ...others.map(({ id }, i) => ({ id, blurb: i ? "Cafe planned in Santa Clara." : null })),
+  ];
+  const concise = [{ id: juice.id, blurb: "Juice shop planned at Valley Fair." },
+    { id: hotPot.id, blurb: "Hot pot planned on Stevens Creek Boulevard." }];
+  for (const second of [concise, first.map((row, i) => i < 2 ? row : { ...row, blurb: "Changed." })]) {
+    const requests = [], diagnostics = [];
+    const map = await generateFoodBlurbMap({
+      ...comingSoonBlurbOptions, items: [hotPot, juice, ...others],
+      createMessage: async request => {
+        requests.push(request.messages[0].content);
+        const blurbs = requests.length === 1 ? first : second;
+        return { stop_reason: "end_turn", content: [{ type: "text", text: JSON.stringify({ blurbs }) }] };
+      },
+      onDiagnostic: d => diagnostics.push(d),
+    });
+    assert.equal(requests.length, 2);
+    assert.match(requests[0], /Stevens Creek/);
+    assert.match(requests[1], /5 to 8 words/);
+    assert.match(requests[1], /max 12 words/);
+    assert.doesNotMatch(requests[1], /Stevens Creek|soon-other/);
+    assert.deepEqual([...requests[1].matchAll(/- ID: (\S+)/g)].map(m => m[1]), [hotPot.id, juice.id]);
+    assert.deepEqual(diagnostics[0].rejected, [hotPot.id, juice.id]);
+    assert.deepEqual(diagnostics.map(d => d.accepted), [10, 12]);
+    assert.equal(diagnostics[1].error, null);
+    for (const row of first.slice(2)) assert.equal(map[row.id], row.blurb);
+    if (second === concise) {
+      for (const row of concise) assert.equal(map[row.id], row.blurb);
+      assert.equal(diagnostics[1].recovered, undefined);
+    } else {
+      assert.deepEqual(diagnostics[1].recovered, [hotPot.id, juice.id]);
+      assert.deepEqual(JSON.parse(diagnostics[1].response.content[0].text).blurbs, second);
+      assert.equal(resolveBlurb(hotPot, map), "Hot pot planned in Santa Clara.");
+      assert.equal(resolveBlurb(juice, map), "Juice bar planned in Santa Clara.");
+    }
+  }
+  assert.equal(comingSoonBlurbOptions.lengthFallback({ ...hotPot, name: "Flora" }), null);
+  assert.equal(comingSoonBlurbOptions.lengthFallback({ ...hotPot, cityName: "" }), null);
+  assert.equal(resolveBlurb(hotPot, { [hotPot.id]: "Hot pot restaurant planned in Santa Clara." }), null);
+  assert.equal(resolveBlurb(juice, { [juice.id]: "Juice bar planned in San Jose." }), null);
+});
+
+test("inspection-only records still reject unsupported types and opening claims", () => {
+  for (const [sourceId, name, cityName, unsupported] of [
+    ["SR0885031", "Royce Chocolate Valley Fair", "SAN JOSE", "Japanese chocolate shop."],
+    ["SR0884182", "Joe & The Juice", "SUNNYVALE", "Juice and sandwich shop."],
+    ["SR0882351", "Chef Zhao Kitchen", "PALO ALTO", "Chinese restaurant."],
+  ]) {
+    const item = { sourceId, id: `inspection-${sourceId}`, name, cityName, status: "inspection-complete" };
+    assert.equal(comingSoonBlurbOptions.lengthFallback(item), null);
+    assert.equal(resolveBlurb(item, { [item.id]: unsupported }), null);
+    assert.equal(resolveBlurb(item, { [item.id]: "Food business opening soon." }), null);
+    assert.equal(resolveBlurb(item, { [item.id]: "Food business." }), "Food business.");
+  }
 });
 
 test("Fourfold's bad county locality is corrected for the confirmed Campbell address", () => {

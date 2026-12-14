@@ -921,8 +921,11 @@ const CUISINE_INFERENCE_RULE = `Use only the supplied business name, address and
  * Generate one-line blurbs for a list of recently opened restaurants using Claude Sonnet.
  * Returns a map of item id → blurb string.
  */
-function blurbList(items) {
-  return items.map((i) => `- ID: ${i.id} | ${i.name} at ${i.address ?? "unknown address"} — CITY: ${i.cityName}`).join("\n");
+function blurbList(items, { includeAddress = true } = {}) {
+  return items.map((i) => {
+    const location = includeAddress ? ` at ${i.address ?? "unknown address"}` : "";
+    return `- ID: ${i.id} | ${i.name}${location} — CITY: ${i.cityName}`;
+  }).join("\n");
 }
 
 // Title-case a SCC-record city name ("SAN JOSE" -> "San Jose") for the
@@ -952,16 +955,42 @@ function blurbCityMismatch(blurb, cityName) {
   return null;
 }
 
+// Manual overrides are hand-verified — trust them outright. AI-generated
+// blurbs get a post-gen city-mismatch check (D55): a plaza named after a
+// different city (El Paseo de Saratoga, in San Jose) can fool the model
+// into writing "opening in Saratoga" for a San Jose address. Drop rather
+// than ship a wrong city — falls back to null, same as a failed generation.
+export function resolveBlurb(item, aiBlurbMap) {
+  const inspection = item.status === "inspection-complete";
+  const override = !inspection && item.sourceId && BLURB_OVERRIDES[item.sourceId];
+  if (override) return override;
+  const aiBlurb = aiBlurbMap[item.id] ?? null;
+  if (aiBlurb && !hasSourceBackedFoodType(aiBlurb, item.name)) {
+    console.warn(`[blurb-source-type] Dropped unsupported business-type detail for ${item.id}`);
+    return null;
+  }
+  const mismatch = blurbCityMismatch(aiBlurb, item.cityName);
+  if (mismatch) {
+    console.warn(`[blurb-city-mismatch] "${item.name}" (${item.cityName}) blurb names "${mismatch}": ${JSON.stringify(aiBlurb)}`);
+    return null;
+  }
+  if (inspection && aiBlurb && !isNeutralInspectionBlurb(aiBlurb)) {
+    console.warn(`[inspection-blurb-claim] Dropped opening/operating claim for ${item.id}`);
+    return null;
+  }
+  return aiBlurb;
+}
+
 /**
  * Shared bounded Sonnet call. IDs bind structured responses to exact records,
  * including different branches with the same business name.
  */
-async function generateBlurbMap(items, prompt, label) {
+async function generateBlurbMap(items, { prompt, label, lengthFallback }) {
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey || items.length === 0) return {};
   const client = new Anthropic({ apiKey, maxRetries: 0, timeout: 60_000 });
   const map = await generateFoodBlurbMap({
-    items, prompt, label, createMessage: (request) => client.messages.create(request),
+    items, prompt, label, lengthFallback, createMessage: (request) => client.messages.create(request),
   });
   if (Object.keys(map).length < items.length) {
     console.warn(`${label} failed to cover ${items.length - Object.keys(map).length} records; optional blurbs remain null. See [food-blurbs] diagnostics.`);
@@ -987,33 +1016,43 @@ Restaurants:
 ${blurbList(items)}
 
 Respond with a JSON object containing "blurbs": an array of objects with the exact "id" and a "blurb" string or null for every record. No markdown, no explanation.`;
-  return generateBlurbMap(items, prompt, "Blurb generation");
+  return generateBlurbMap(items, { prompt, label: "Blurb generation" });
 }
 
-/**
- * Generate anticipation-style blurbs for coming-soon restaurants using Claude Sonnet.
- * Returns a map of item id → blurb string.
- */
-async function generateComingSoonBlurbs(items) {
-  const prompt = `You are a local journalist writing one-line descriptions for a South Bay residents' news site.
+function comingSoonPrompt(items, { retry }) {
+  const guidance = retry
+    ? "Rewrite only the records listed below. Aim for 5 to 8 words. Count each word, including each part of the city name. Omit the street and shopping center. Use only the explicit type and CITY, as in \"Cafe planned in Mountain View.\""
+    : "Choose one location detail. Do not combine a shopping center, street and city.";
+  return `You are a local journalist writing one-line descriptions for a South Bay residents' news site.
 
-For each "coming soon" restaurant below, write one concise factual sentence (max 12 words) describing what kind of food or experience it will offer. Use a business type explicit in its name or the supplied location. No exclamation points, no hype. Don't start with the restaurant name.
+For each "coming soon" record below, write one concise factual sentence (max 12 words). Use only a business type explicit in the name. Do not add "restaurant" unless the name says it. No exclamation points, no hype. Don't start with the restaurant name.
 
-The "CITY:" field after each address is the authoritative city — always trust it over the street address. Shopping centers are sometimes named after a different city than the one they're actually in (e.g. "El Paseo de Saratoga" is a plaza in San Jose, not Saratoga) — you may mention the plaza's name, but never claim the restaurant is "in" or "at" a city other than the one given in CITY:.
+${guidance}
+
+CITY is authoritative. Never use another city, even if a shopping center name suggests one.
 
 ${CUISINE_INFERENCE_RULE}
 
-Examples of good blurbs:
-- "BBQ business planned on Curtner Avenue in San Jose."
-- "Cafe planned on San Antonio Road in Mountain View."
-- "Food business planned on Los Gatos Boulevard."
-
-Restaurants:
-${blurbList(items)}
+Permit records:
+${blurbList(items, { includeAddress: !retry })}
 
 Respond with a JSON object containing "blurbs": an array of objects with the exact "id" and a "blurb" string or null for every record. No markdown, no explanation.`;
-  return generateBlurbMap(items, prompt, "Coming-soon blurb generation");
 }
+
+// After two overlong answers, write a fresh line from the permit alone.
+// Keep unknown concepts and all other permit states out of this fallback.
+function shortPlan(item) {
+  if (item.status !== "coming-soon" || !Object.hasOwn(CITY_ID_MAP, item.cityName)) return null;
+  const type = item.name?.match(/\b(hot pot|juice|cafe|bakery|creamery|coffee|bbq|restaurant)\b/i)?.[0].toLowerCase();
+  if (!type) return null;
+  const subject = { juice: "Juice bar", coffee: "Coffee shop", bbq: "BBQ" }[type]
+    ?? type[0].toUpperCase() + type.slice(1);
+  return `${subject} planned in ${titleCaseCity(item.cityName)}.`;
+}
+
+export const comingSoonBlurbOptions = {
+  label: "Coming-soon blurb generation", prompt: comingSoonPrompt, lengthFallback: shortPlan,
+};
 
 /** Generate neutral descriptions for permits whose only dated fact is inspection. */
 async function generateInspectionBlurbs(items) {
@@ -1027,7 +1066,7 @@ Businesses:
 ${blurbList(items)}
 
 Respond with a JSON object containing "blurbs": an array of objects with the exact "id" and a "blurb" string or null for every record. No markdown, no explanation.`;
-  return generateBlurbMap(items, prompt, "Inspection blurb generation");
+  return generateBlurbMap(items, { prompt, label: "Inspection blurb generation" });
 }
 
 // ── Google Places photoRef enrichment ────────────────────────────────────
@@ -1349,31 +1388,6 @@ async function main() {
   const comingSoonFinal = comingSoonDeduped.filter((item) =>
     !finalizedAddresses.has(addressKey(item)) && !openedSourceIds.has(item.sourceId));
 
-  // Manual overrides are hand-verified — trust them outright. AI-generated
-  // blurbs get a post-gen city-mismatch check (D55): a plaza named after a
-  // different city (El Paseo de Saratoga, in San Jose) can fool the model
-  // into writing "opening in Saratoga" for a San Jose address. Drop rather
-  // than ship a wrong city — falls back to null, same as a failed generation.
-  function resolveBlurb(item, aiBlurbMap, { inspection = false } = {}) {
-    const override = !inspection && item.sourceId && BLURB_OVERRIDES[item.sourceId];
-    if (override) return override;
-    const aiBlurb = aiBlurbMap[item.id] ?? null;
-    if (aiBlurb && !hasSourceBackedFoodType(aiBlurb, item.name)) {
-      console.warn(`[blurb-source-type] Dropped unsupported business-type detail for ${item.id}`);
-      return null;
-    }
-    const mismatch = blurbCityMismatch(aiBlurb, item.cityName);
-    if (mismatch) {
-      console.warn(`[blurb-city-mismatch] "${item.name}" (${item.cityName}) blurb names "${mismatch}": ${JSON.stringify(aiBlurb)}`);
-      return null;
-    }
-    if (inspection && aiBlurb && !isNeutralInspectionBlurb(aiBlurb)) {
-      console.warn(`[inspection-blurb-claim] Dropped opening/operating claim for ${item.id}`);
-      return null;
-    }
-    return aiBlurb;
-  }
-
   // Generate blurbs for top opened restaurants
   const topOpened = openedDeduped.slice(0, 12);
   console.log("Generating blurbs for opened restaurants…");
@@ -1389,15 +1403,15 @@ async function main() {
   const inspectionBlurbs = await generateInspectionBlurbs(topInspections);
   const inspectionsWithBlurbs = topInspections.map((i) => ({
     ...i,
-    blurb: resolveBlurb(i, inspectionBlurbs, { inspection: true }),
+    blurb: resolveBlurb(i, inspectionBlurbs),
   }));
 
   // Generate anticipation blurbs for top coming-soon restaurants
   const topComingSoon = comingSoonFinal.slice(0, 12);
   console.log("Generating blurbs for coming-soon restaurants…");
-  const comingSoonBlurbs = await generateComingSoonBlurbs(topComingSoon);
+  const comingSoonBlurbs = await generateBlurbMap(topComingSoon, comingSoonBlurbOptions);
 
-  const comingSoonWithBlurbs = comingSoonFinal.slice(0, 12).map((i) => ({
+  const comingSoonWithBlurbs = topComingSoon.map((i) => ({
     ...i,
     blurb: resolveBlurb(i, comingSoonBlurbs),
   }));
