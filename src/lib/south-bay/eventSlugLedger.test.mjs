@@ -46,6 +46,40 @@ test("retired Symphony San Jose links follow only their own New Hope performance
   assert.deepEqual(orphans.map(row => row.slug), [sat + "-symphony-san-jose-2"]);
 });
 
+test("shortened San Jose theater titles retain the matching performance, regardless of billing or slug order", () => {
+  const performances = ["1:00 PM", "6:30 PM"].map((time, i) => ev({
+    id: "stage-" + i, title: "Mrs. Doubtfire", date: "2027-02-21", time,
+    venue: "Center for the Performing Arts", source: "San Jose Theaters",
+    url: "https://www.sanjose.org/theaters/events/mrs-doubtfire",
+  }));
+  // The original ticket seller listed Sunday's evening performance first.
+  const old = performances.map(({ date, time }, i) => ev({
+    id: "tm-" + (1 - i), title: "Mrs. Doubtfire (Touring)", date, time,
+    venue: "San Jose Center for the Performing Arts", source: "Ticketmaster",
+  }));
+  const live = liveSlugs(performances, [], TODAY);
+  const base = "2027-02-21-mrs-doubtfire";
+  const ledger = retireSlugs({}, old, performances, TODAY);
+  const { redirects } = resolveRetired(ledger, performances, [], TODAY);
+  assert.equal(redirects.get(base + "-touring"), base + "-2");
+  assert.equal(redirects.get(base + "-touring-2"), base);
+  assert.equal(findSuccessor({ ...old[0], source: "City Newsletter", title: "Mrs. Doubtfire at Broadway San Jose" }, live), base);
+  assert.equal(findSuccessor(old[1], liveSlugs([performances[0]], [], TODAY)), null);
+  assert.equal(findSuccessor({ ...old[1], venue: "California Theatre" }, live), null);
+  assert.equal(findSuccessor({ ...old[1], city: "campbell" }, live), null);
+  assert.equal(findSuccessor({ ...old[1], time: undefined }, live), null);
+});
+
+test("the Symphony San Jose presenter suffix can disappear without retiring the performance", () => {
+  for (const [title, billing] of [["The Sleeping Beauty", "New Ballet & Symphony San Jose"], ["Ode to Joy", "Symphony San Jose"]]) {
+    const show = ev({ id: "current", title, source: "San Jose Theaters", venue: "California Theatre", time: "2:00 PM" });
+    const prior = { ...show, id: "prior", title: title + " – " + billing, url: "https://www.sanjose.org/theaters/events/prior" };
+    assert.equal(findSuccessor(prior, new Map([["live", show]])), "live");
+    assert.equal(findSuccessor(prior, new Map([["later", { ...show, time: "7:00 PM" }]])), null);
+    assert.equal(findSuccessor(prior, new Map([["one", show], ["two", { ...show, id: "other" }]])), null);
+  }
+});
+
 test("the phantom December 10 tea URL redirects to the organizer's December 5 occurrence", () => {
   const old = ev({
     id: "historysj-f6db24f857516c7b", title: "History Park Heritage Holiday Tea",

@@ -201,6 +201,19 @@ const PERFORMANCE_SUCCESSORS = new Map([
   ["sanjosetheaters-8fcf9af98356f12a", "sanjosetheaters-7a74f9be20656387"], // Apr 11, 2:30
 ]);
 
+// Visit San Jose sometimes drops the presenter when replacing a production
+// page. Ticket sellers and newsletters also append billing to the show name.
+// Only strip these suffixes for the sources that use them.
+const THEATER_BILLING = new Map([
+  ["San Jose Theaters", / – (?:New Ballet & )?Symphony San Jose$/],
+  ["Ticketmaster", / \(Touring\)$/],
+  ["City Newsletter", / at Broadway San Jose$/],
+]);
+
+function theaterName(venue) {
+  return venue === "San Jose Center for the Performing Arts" ? "Center for the Performing Arts" : venue;
+}
+
 /**
  * Find the live slug a retired listing should redirect to, if any.
  * @param {object} retired  snapshot from the ledger
@@ -219,6 +232,19 @@ export function findSuccessor(retired, live, { rolled = false } = {}) {
   const performanceId = PERFORMANCE_SUCCESSORS.get(retired.id);
   if (performanceId) {
     return sameDay.find(([, e]) => e.id === performanceId && e.time === retired.time)?.[0] ?? null;
+  }
+  const billing = THEATER_BILLING.get(retired.source);
+  if (retired.city === "san-jose" && billing?.test(retired.title)) {
+    const title = retired.title.replace(billing, "");
+    const shows = sameDay.filter(([, e]) => e.source === "San Jose Theaters"
+      && e.city === retired.city && e.title === title);
+    // A matinee and evening show can share the same URL. When the production
+    // survives, never fall through to a different curtain time or venue.
+    if (shows.length) {
+      const matches = shows.filter(([, e]) => retired.time && e.time === retired.time
+        && retired.venue && theaterName(e.venue) === theaterName(retired.venue));
+      return matches.length === 1 ? matches[0][0] : null;
+    }
   }
   const retiredUrl = normalizeUrl(retired.url);
   if (retiredUrl) {

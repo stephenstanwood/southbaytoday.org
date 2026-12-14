@@ -10673,7 +10673,7 @@ async function fetchSanJoseTheatersEvents({ previousEvents = readJsonFile(OUT_PA
             address: SAN_JOSE_THEATER_ADDRESSES[venue],
             city: "san-jose",
             category: theaterCategoryFromSource({
-              title, categories, fallback: inferCategory(title, description, "", venue),
+              title, categories, description: copy, fallback: inferCategory(title, description, "", venue),
             }),
             cost: ticketLinkPending ? null : "paid",
             ...(attendanceNote ? { attendanceNote } : {}),

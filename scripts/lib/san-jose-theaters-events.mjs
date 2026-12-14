@@ -324,7 +324,7 @@ export function isPresenterOwnedRun(item) {
 }
 
 /** Specific booking labels outrank prose; generic stage/season tags do not. */
-export function theaterCategoryFromSource({ title, categories, fallback }) {
+export function theaterCategoryFromSource({ title, categories, description = "", fallback }) {
   const tags = new Set(stripHtml(categories || "").toLowerCase().split(",").map((tag) => tag.trim()));
   if (tags.has("educational") || tags.has("lecture")) return "education";
   if (tags.has("comedy") || tags.has("dance")) return "arts";
@@ -333,10 +333,14 @@ export function theaterCategoryFromSource({ title, categories, fallback }) {
   if (tags.has("stage & theater: musicals") && !/\bconcert\b/i.test(title)) {
     return tags.has("kids & family") ? "family" : "arts";
   }
-  // Ballet can carry Music or name its accompanying orchestra. A concert
-  // explicitly billed "in concert" keeps its musical classification.
+  // Visit San Jose shortened "The Sleeping Beauty" and dropped New Ballet
+  // from the title. Check the full program for a staged ballet by that name
+  // before using Music. Concerts can also mention the ballet they draw from.
+  const stagedBallet = tags.has("stage & theater")
+    && description.toLowerCase().includes(`${title.toLowerCase()} ballet`)
+    && /\b(?:on stage|choreography|dancers)\b/i.test(description);
   if (/\bballet\b/i.test(title)
-    || (/\bnutcracker\b/i.test(title) && !/\bin concert\b/i.test(title))) return "arts";
+    || ((stagedBallet || /\bnutcracker\b/i.test(title)) && !/\bin concert\b/i.test(title))) return "arts";
   if ([...tags].some((tag) => tag === "music" || tag.startsWith("music:"))) return "music";
   // An audience label alone does not turn a symphony concert into a family
   // category; it does resolve otherwise unclassified children's bookings.
