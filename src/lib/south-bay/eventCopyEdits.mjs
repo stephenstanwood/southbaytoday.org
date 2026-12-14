@@ -10607,8 +10607,8 @@ const EDITS = {
         "The Cupertino Senior Center invites people ages $1 and up to the Live Well Age Well Health Expo.",
       ],
       [
-        /The Cupertino (Cherry Blossom|Holi) Festival is a City-sponsored event managed by an external organization\. For (?:festival )?details, visit the event organizer's webpage\./g,
-        "The city sponsors the Cupertino $1 Festival, and an outside organization runs it. Visit the organizer's website for details.",
+        /The (Cupertino (?:Cherry Blossom|Holi)|Dilli Haat) Festival is a City-sponsored event managed by an external organization\. For (?:festival )?details, visit the event organizer's webpage\./g,
+        "The city sponsors the $1 Festival, and an outside organization runs it. Visit the organizer's website for details.",
       ],
       [
         /The Cupertino Spelling Bee is an annual contest for Cupertino students in grades 2-5, and is organized by the Cupertino Parks and Recreation Department and the Cupertino Youth Activity Board\. Please note: The Cupertino Spelling Bee is not affiliated with the (National Scripps|Scripps National) Spelling Bee and we cannot sponsor or send winners to the National Spelling Bee\./g,
@@ -10782,6 +10782,10 @@ const EDITS = {
       [
         "Head to Memorial Park for the City-sponsored Cupertino Holi Festival, managed by an outside organization, and check its webpage for the lineup.",
         "Celebrate Holi at Memorial Park. Check the organizer's website for the lineup at this city-sponsored festival.",
+      ],
+      [
+        /Browse the festival's market-style stalls and outdoor community programming at this City-sponsored ([A-Z][a-z]+day) event, run by an outside organizer\./g,
+        "Browse the market stalls and enjoy outdoor community programs on $1. An outside group runs this city-sponsored festival.",
       ],
       [
         /Browse health booths and resources, and sit in on educational sessions at the Cupertino Senior Center's expo for people ages (\d+) and better\./g,
@@ -12269,6 +12273,14 @@ const EDITS = {
         "Watch San Jose State take on New Mexico in Mountain West men's basketball from the stands.",
         "Watch San Jose State face New Mexico in a Mountain West men's basketball game.",
       ],
+      [
+        "Join online to learn how the SHRM test prep course helps you study for the SHRM-CP and SHRM-SCP HR certification exams.",
+        "In this online session, learn how the course prepares you for two HR certification exams, the SHRM-CP and the SHRM-SCP.",
+      ],
+      [
+        "Meet fellow early-stage startup founders and others curious about the startup world at the SpartUp Incubator Founder Fiesta.",
+        "At the SpartUp Incubator Founder Fiesta, meet early-stage founders and others interested in startups.",
+      ],
     ],
   },
   "Ticketmaster": {
@@ -12440,6 +12452,10 @@ const EDITS = {
       [
         /^Watch the Sharks (?:face|take on) the (Canadiens|Blue Jackets) in an NHL game, with puck drop at (\d{1,2}(?::\d{2})? PM) on a ([A-Z][a-z]+day) night\.$/g,
         "The Sharks face the $1 in an NHL game on $3 at $2.",
+      ],
+      [
+        /^Watch the Sharks take on the Colorado Avalanche in an NHL game on ([A-Z][a-z]+day) night, with the puck dropping at ((?:[5-9]|1[01]):[0-5]\d)\.$/g,
+        "The Sharks face the Colorado Avalanche in an NHL game on $1 at $2 PM.",
       ],
       [
         "See Lili Michelle perform at San Jose Improv on a Thursday night, with the show starting at 8:00.",
@@ -13330,8 +13346,16 @@ const EDITS = {
   "ICA San José": {
     blurb: [
       [
-        "See the Queer American Memorials exhibition on view at ICA San José.",
-        "See the Queer American Memorials exhibition at ICA San José.",
+        /See the Queer American Memorials exhibition (?:on view )?at ICA San José\./g,
+        'See the "Queer American Memorials" exhibition at ICA San José.',
+      ],
+      [
+        "See Nimah Gobir's exhibition Familiar at ICA San José.",
+        "See Nimah Gobir's exhibition \"Familiar\" at ICA San José.",
+      ],
+      [
+        "Explore Greg Ito's paintings, sculptures and video installation about family, sacrifice and inheritance at ICA San José.",
+        "At ICA San José, explore Greg Ito's paintings, sculptures, and video installation about family, sacrifice, and inheritance.",
       ],
     ],
   },
@@ -13340,6 +13364,18 @@ const EDITS = {
       [
         "Catch a Thursday night performance of the stage production Floyd Collins in the Bus Barn's theater.",
         "See Floyd Collins on stage at Bus Barn Theater on Thursday night.",
+      ],
+      [
+        /production of (Floyd Collins|Inherit the Wind) at Bus Barn Theater/g,
+        'production of "$1" at Bus Barn Theater',
+      ],
+      [
+        "See the stage production of Mr. Burns performed live in Los Altos.",
+        'See "Mr. Burns" live on stage in Los Altos.',
+      ],
+      [
+        "See The Hobbit performed live by a local theater cast.",
+        'See a local cast perform "The Hobbit" live.',
       ],
     ],
   },
@@ -13450,6 +13486,10 @@ const EDITS = {
       [
         /^Watch South Pacific performed live on stage at Saratoga Civic Theater as part of the local arts calendar\.$/g,
         "See South Pacific on stage at Saratoga Civic Theater.",
+      ],
+      [
+        "See South Pacific on stage at Saratoga Civic Theater.",
+        'See "South Pacific" on stage at Saratoga Civic Theater.',
       ],
       [
         "Hear Bernstein's Candide performed in concert, with book by Hugh Wheeler and lyrics by Richard Wilbur.",

@@ -9158,13 +9158,13 @@ const CORRECTIONS = [
   {
     dateFrom: "2026-09-18", dateThrough: "2027-02-21",
     url: "https://www.icasanjose.org/current-exhibitions/gregito-togiveandtake/",
-    facts: { blurb: "Explore Greg Ito's paintings, sculptures and video installation about family, sacrifice and inheritance at ICA San José." },
+    facts: { blurb: "At ICA San José, explore Greg Ito's paintings, sculptures, and video installation about family, sacrifice, and inheritance." },
   },
   {
     dateFrom: "2027-01-15", dateThrough: "2027-08-22",
     url: "https://www.icasanjose.org/upcoming-exhibitions/nimahgobirfamiliar/",
     // This exhibition follows the gallery's opening hours.
-    facts: { blurb: "See Nimah Gobir's exhibition Familiar at ICA San José." },
+    facts: { blurb: "See Nimah Gobir's exhibition \"Familiar\" at ICA San José." },
   },
   // First-party ticket pages distinguish the free community showcase from
   // the paid student performance. Sparse calendar/booking responses must not
