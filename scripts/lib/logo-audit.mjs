@@ -54,11 +54,10 @@ export const SHARED_LOGO_GROUPS = [
   ["reliable-robotics", "reliable-robotics-series-d-extension"],
   ["upscale-ai", "upscale-ai-series-a"],
   ["point2-technology", "point2-technology-apr-2026"],
-  // Same company on two surfaces: the "Smaller, But Notable" spotlight card and
-  // its Recently Funded round card. Converged once the spotlight entry started
-  // resolving off sambanova.ai instead of Wikipedia — same brand, so this is the
-  // pair agreeing, not a resolver falling through to shared site chrome.
-  ["sambanova", "sambanova-series-f"],
+  ["genspark", "genspark-jan-2026", "genspark-mar-2026"],
+  ["mind-robotics", "mind-robotics-series-a"],
+  // SambaNova's profile and both rounds use the company's mark.
+  ["sambanova", "sambanova-series-e", "sambanova-series-f"],
   // Groq's profile and its June and August rounds share the same mark.
   ["groq", "groq-growth-jun-2026", "groq-series-a"],
 ];

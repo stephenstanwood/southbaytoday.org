@@ -1170,8 +1170,9 @@ export interface RecentlyFunded {
   // to show it on the card and exclude it from the annual total raised.
   // Use "Undisclosed" for cumulative funding, offering targets, interim sales,
   // or deals that combine new capital with share resales without a breakdown.
-  // Give each separately announced extension its own ID and count only
-  // the new money. A series total can include financings from earlier years.
+  // Keep earlier rounds when a company raises again. Give each distinct
+  // financing its own ID. For an extension, count only the increase over
+  // the previous series total, even if it was announced in an earlier year.
   amount: string;
   // Funding announcement date, not the coverage or correction date.
   // ISO YYYY-MM-DD; use YYYY-MM-01 when only the month is known.
@@ -3021,6 +3022,21 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#1d4ed8",
     url: "https://www.spectrocloud.com/news/spectro-cloud-raises-100-million-series-d-to-accelerate-production-ai-adoption",
   },
+  // The February release identifies San José as headquarters. The July
+  // Series F release separately confirms the earlier $350M+ Series E.
+  {
+    id: "sambanova-series-e",
+    name: "SambaNova Systems",
+    city: "San José",
+    category: "chip",
+    round: "Series E",
+    amount: "$350M+",
+    date: "2026-02-24",
+    tagline:
+      "Vista Equity Partners and Cambium Capital led SambaNova’s Series E, with Intel Capital participating. The San José chipmaker raised more than $350M to expand manufacturing and cloud capacity for its SN50 chip.",
+    color: "#E85D04",
+    url: "https://sambanova.ai/press/sambanova-unveils-fastest-chip-for-agentic-ai-collaborates-with-intel-and-raises-350m",
+  },
   {
     id: "sambanova-series-f",
     name: "SambaNova Systems",
@@ -3594,6 +3610,38 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#0369a1",
     url: "https://imperativecare.com",
   },
+  // Genspark's January and March releases both identify its Palo Alto base.
+  // They report Series B totals of $300M and $385M, and lifetime totals of
+  // $460M and $545M. The November 2025 close of $275M belongs to last year.
+  // https://www.prnewswire.com/news-releases/lanchi-ventures-backed-genspark-raises-275m-series-b-launches-ai-workspace-to-put-busywork-on-autopilot-302622111.html
+  // https://www.businesswire.com/news/home/20260128322682/en/
+  // https://www.businesswire.com/news/home/20260312641003/en/
+  {
+    id: "genspark-jan-2026",
+    name: "Genspark",
+    city: "Palo Alto",
+    category: "ai",
+    round: "Series B extension",
+    amount: "$25M",
+    date: "2026-01-28",
+    tagline: "Palo Alto’s Genspark added $25M to its Series B, bringing the round to $300M. It also introduced voice controls for its AI workspace, which can turn spoken instructions into documents and presentations.",
+    color: "#7c3aed",
+    url: "https://www.genspark.ai/blog/genspark-ai-workspace-2",
+  },
+  {
+    id: "genspark-mar-2026",
+    name: "Genspark",
+    city: "Palo Alto",
+    category: "ai",
+    round: "Series B extension",
+    amount: "$85M",
+    date: "2026-03-12",
+    tagline: "Genspark’s March extension brought its Series B to $385M, up $85M from January. The company plans to use the money to expand Genspark Claw, which handles tasks across several apps on a cloud computer.",
+    color: "#7c3aed",
+    url: "https://www.genspark.ai/blog/genspark-ai-workspace-3",
+  },
+  // June added $100M to the March total. UpHonest and Mirae had already invested.
+  // https://www.businesswire.com/news/home/20260617758937/en/
   {
     id: "genspark",
     name: "Genspark",
@@ -3602,7 +3650,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     round: "Series B ext.",
     amount: "$100M",
     date: "2026-06-17",
-    tagline: "AI-agent startup whose Genspark Super Agent autonomously runs multi-step knowledge work — research, slide decks, documents, and web tasks. This Series B extension brought total Series B funding to $485M and total funding to $645M at a $2.6B valuation, with Sozo Ventures, UpHonest Capital, and Mirae Asset joining. Founded by ex-Baidu exec Eric Jing, former CEO of Baidu's Xiaodu.",
+    tagline: "AI-agent startup whose Genspark Super Agent autonomously runs multi-step knowledge work — research, slide decks, documents, and web tasks. This Series B extension brought total Series B funding to $485M and total funding to $645M at a $2.6B valuation, with Sozo Ventures, UpHonest Capital, and Mirae Asset participating. Founded by ex-Baidu exec Eric Jing, former CEO of Baidu's Xiaodu.",
     color: "#7c3aed",
     url: "https://genspark.ai",
   },
@@ -3678,15 +3726,33 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#1d4ed8",
     url: "https://www.alcatraz.ai",
   },
+  // Both announcements give Palo Alto as headquarters. Rivian's Q2 filing
+  // confirms the March Series A closed and the May shares were Series A-1.
+  // https://www.businesswire.com/news/home/20260311414783/en/
+  // https://www.businesswire.com/news/home/20260513731983/en/
+  // https://www.sec.gov/Archives/edgar/data/1874178/000187417826000054/rivn-20260630.htm
+  {
+    id: "mind-robotics-series-a",
+    name: "Mind Robotics",
+    city: "Palo Alto",
+    category: "robotics",
+    round: "Series A",
+    amount: "$500M",
+    date: "2026-03-11",
+    tagline: "Accel and Andreessen Horowitz led a $500M Series A for Mind Robotics. The Palo Alto company builds robots and trains AI models to handle factory tasks that require dexterity.",
+    color: "#7c3aed",
+    url: "https://www.mindrobotics.com",
+  },
+  // https://finance.yahoo.com/news/rivian-spinout-mind-robotics-valued-154827510.html
   {
     id: "mind-robotics",
     name: "Mind Robotics",
     city: "Palo Alto",
     category: "robotics",
-    round: "Series B",
+    round: "Series A-1",
     amount: "$400M",
     date: "2026-05-13",
-    tagline: "Rivian CEO RJ Scaringe's industrial-robotics spinoff — foundation models, purpose-built robots, and deployment infrastructure for dexterous manufacturing tasks. A $400M Series B led by Kleiner Perkins pushed total funding past $1B in six months at a $3.4B valuation.",
+    tagline: "Kleiner Perkins led a $400M Series A-1 for Mind Robotics, the industrial robotics company that Rivian CEO RJ Scaringe founded. The May financing brought total funding past $1B. Reuters reported a $3.4B valuation.",
     color: "#7c3aed",
     url: "https://www.mindrobotics.com",
   },
