@@ -459,6 +459,7 @@ const EDITS = {
         /^A laser show at The Tech Interactive featuring music from K-Pop Demon Hunters\./g,
         "This laser show at The Tech Interactive features music from K-Pop Demon Hunters.",
       ],
+      ["music from K-Pop Demon Hunters.", 'music from "K-Pop Demon Hunters."'],
       [
         "Then they explore properties of density and use them to blow up a balloon without breath and make their own lava lamp.",
         "Then they explore density. They inflate a balloon without blowing into it and make their own lava lamp.",
@@ -553,6 +554,7 @@ const EDITS = {
       ],
     ],
     blurb: [
+      ["music from K-Pop Demon Hunters at", 'music from "K-Pop Demon Hunters" at'],
       [
         "Make pepper dance with electricity, then use pantry items as a kitchen chemist in this Brownies Home Scientist program.",
         "In the Home Scientist program, Brownies make pepper dance with electricity and try kitchen chemistry with pantry staples.",
@@ -5476,6 +5478,19 @@ const EDITS = {
         "After storytime, families can join the librarian for Stay & Play in the Children's Room until $1. " +
           "Play with special toys, chat with other families, get book recommendations, or try making something together.",
       ],
+      // Keep both notices when the librarian's hours and the play session differ.
+      [
+        new RegExp(
+          String.raw`After storytime, families can join the librarian for Stay & Play in the Children's Room until (\d{1,2}(?::\d{2})? [AP]M)\. ` +
+          String.raw`(Play with special toys, chat with other families, get book recommendations, or try making something together\.) ` +
+          String.raw`(Storytime runs from \d{1,2}:\d{2} to \d{1,2}:\d{2} [AP]M\.) ` +
+          String.raw`Stay & Play runs from (\d{1,2}:\d{2}(?: [AP]M)?) to (\d{1,2}:\d{2} [AP]M)\.`,
+          "g",
+        ),
+        (original, until, activities, storytime, start, end) => until.replace(":00 ", " ") === end.replace(":00 ", " ")
+          ? storytime + " Join the librarian for Stay & Play in the Children's Room from " + start + " to " + end + ". " + activities
+          : original,
+      ],
       [
         /The Wee Build play set will be brought out at (\d{1,2}:\d{2} [AP]M) as part of the (\d{1,2}:\d{2} [AP]M) Family Storytime \+ Stay & Play\./g,
         "Children can use the Wee Build play set at $1 during Family Storytime + Stay & Play, which starts at $2.",
@@ -5719,6 +5734,22 @@ const EDITS = {
         "The English Language Learner (ELL) Grammar and Vocabulary Club gives adults a welcoming place to practice grammar, " +
           "expand their vocabulary, and build confidence in English.",
       ],
+      [
+        /The Art of Pixels is on (December \d+), Robot Petting Zoo is on (December \d+), and Gingerbread Architecture is on (December \d+)\./g,
+        'Try "The Art of Pixels" on $1, "Robot Petting Zoo" on $2, and "Gingerbread Architecture" on $3.',
+      ],
+      [
+        /Try Shapes on (December \d+), Code & Go Robot Mice on (December \d+), and Gingerbread Architecture on (December \d+)\./g,
+        'Try "Shapes" on $1, "Code & Go Robot Mice" on $2, and "Gingerbread Architecture" on $3.',
+      ],
+      ["In Mission Jingle Bells, each participant", 'In "Mission Jingle Bells," each participant'],
+      ["under the Read to Children sign", 'under the "Read to Children" sign'],
+      ["together for crafting, networking, and a chance to make friends.", "together to work on crafts, network, and make friends."],
+      ["ELL Beginning English: The Basics is for beginners with limited English skills", '"ELL Beginning English: The Basics" is for learners with limited English skills'],
+      ["ELL Intermediate English: Grammar and Vocabulary Club is for", '"ELL Intermediate English: Grammar and Vocabulary Club" is for'],
+      ["ELL Advanced English: Conversation Club is for", '"ELL Advanced English: Conversation Club" is for'],
+      ["ELL Writing Club helps learners improve", '"ELL Writing Club" helps learners improve'],
+      ["In ELL Reading & Speaking, learners", 'In "ELL Reading & Speaking," learners'],
     ],
     blurb: [
       [
@@ -8897,6 +8928,7 @@ const EDITS = {
         /Hi friends! Join us for our fun (Merry Pixie Pages|Shiver, Shake, & Stories), a special storytime filled with stories, songs, and fingerplays that spark giggles, wiggles, and wonder! This storytime is for children ages (\d+) to (\d+) and their families\./g,
         "Children ages $2 to $3 and their families can enjoy stories, songs, and fingerplays at $1.",
       ],
+      ["fingerplays at Shiver, Shake, & Stories.", 'fingerplays at "Shiver, Shake, & Stories."'],
       [
         /This fun and engaging storytime supports early literacy through music, movement, and interactive play\. Every rhyme, song, and story helps build the skills kids need to become confident readers\. Come to (?:Merry Pixie Pages|Shiver, Shake, & Stories), where the love of reading begins! No sign-up, just show up!/g,
         "Rhymes, music, movement, and play help children build early reading skills. No registration is required.",
@@ -9606,6 +9638,7 @@ const EDITS = {
     description: [
       [/\b(December \d{1,2}: \d{1,2}:\d{2})-\s+(\d{1,2}:\d{2}) pm\./gi, "$1–$2 PM."],
       ["Participants will have tablespace to", "Participants will have table space to"],
+      ["a reading of her book, Yalda Night!", 'a reading of her book "Yalda Night!"'],
       [
         /^Sculpt your dough into your very own snow person, then dress them up with a variety of accessories! Children ages (\d+[-–]\d+) are invited to make a unique snow person using dough, felt, pipe cleaners, ribbons, and more\./g,
         "Children ages $1 can sculpt a snow person from dough and dress it up with felt, pipe cleaners, ribbons, and more.",
@@ -13326,6 +13359,14 @@ const EDITS = {
         "K-pop revue with live vocals, choreography, bold costumes, and cinematic visuals",
       ],
       ["Forever K-Pop: A Celebration Concert is a high-energy K-pop revue", '"Forever K-Pop: A Celebration Concert" is a high-energy K-pop revue'],
+      [
+        "AWR Music Productions and Square Enix are proud to present NieR: Orchestra Concert 12026 [YoRHa]!",
+        'AWR Music Productions and Square Enix present "NieR: Orchestra Concert 12026 [YoRHa]."',
+      ],
+      [
+        "Derek Hough Dance for the Holidays is a joyous celebration of the most festive time of the year!",
+        "Derek Hough celebrates the holidays with a dance show.",
+      ],
       [
         "Two major stars of norteño music come together to bring their music, talent, and career to every corner of the United States.",
         "Two major norteño acts come together to bring their music and talent to audiences across the United States.",
