@@ -5888,8 +5888,8 @@ const EDITS = {
         "Almaden Library opens its Program Room for quiet study after school during finals.",
       ],
       [
-        "Study at extended library hours for high school students with a valid school ID, with snacks and therapy dogs on hand.",
-        "High school students can stay late at the library to study. Bring a valid school ID. Snacks and therapy dogs will be there.",
+        /^(?:Study at extended library hours for high school students with a valid school ID, with snacks and therapy dogs on hand|High school students can stay late at the library to study\. Bring a valid school ID\. Snacks and therapy dogs will be there)\.$/g,
+        "High school students can study late at the library, grab a snack, and visit with therapy dogs. Bring a valid school ID.",
       ],
       [
         "Get a clearer picture of artificial intelligence in a free, interactive workshop designed for adults and seniors, with registration requested.",
@@ -6760,6 +6760,10 @@ const EDITS = {
         /^Make a craft and meet other teens ages (\d+) to (\d+) at a weekly hangout with free supplies while they last\.$/g,
         "Make crafts and meet other teens at this weekly hangout for ages $1 to $2. Supplies are free while they last.",
       ],
+      [
+        "Practice speaking English on wide-ranging topics with a volunteer facilitator in a welcoming adult conversation group.",
+        "Practice speaking English with other adults in a welcoming group. A volunteer leads discussions on a range of topics.",
+      ],
     ],
   },
   "Linden Tree Books": {
@@ -6918,6 +6922,10 @@ const EDITS = {
       [
         "celebrates Rising Thunder, the prequel to his Arc of a Scythe series.",
         'celebrates "Rising Thunder," the prequel to his "Arc of a Scythe" series.',
+      ],
+      [
+        "Hear communication expert Matt Abrahams talk through how to think on your feet and speak with confidence when put on the spot.",
+        "Communication expert Matt Abrahams explains how to think on your feet and speak confidently when you're put on the spot.",
       ],
     ],
   },
@@ -9549,7 +9557,11 @@ const EDITS = {
       [
         "Join fellow adult readers to talk through Matthew Walker's Why We Sleep: Unlocking the Power of Sleep and Dreams in a nonfiction " +
           "book discussion.",
-        "Join other adults for a nonfiction discussion of Matthew Walker's \"Why We Sleep: Unlocking the Power of Sleep and Dreams.\"",
+        "Join other adults to discuss Matthew Walker's nonfiction book \"Why We Sleep: Unlocking the Power of Sleep and Dreams.\"",
+      ],
+      [
+        /^Join other adults for a nonfiction discussion of Matthew Walker's (?="Why We Sleep:)/g,
+        "Join other adults to discuss Matthew Walker's nonfiction book ",
       ],
       [
         "Talk through Sarah J. Maas's A Court of Splintered Harmony with fellow readers and share your theories for the next book.",
@@ -11133,6 +11145,10 @@ const EDITS = {
         /Kick a soccer ball toward the hole in a (\d+)-hole FootGolf tournament, with check-in at 4:30 and a 5 p\.m\. shotgun start\./g,
         "Kick a soccer ball toward the hole in this $1-hole FootGolf tournament. Check in at 4:30 p.m. for a 5 p.m. shotgun start.",
       ],
+      [
+        "Walk McClellan Ranch Preserve after dark with a ranger, learning how nocturnal animals adapt to nighttime.",
+        "Join a ranger for a night hike through McClellan Ranch Preserve and learn how animals adapt to the dark.",
+      ],
     ],
   },
   "City Newsletter": {
@@ -11276,8 +11292,8 @@ const EDITS = {
         "Watch Frank Capra's 1946 holiday classic. Film studies professor Christina Wright introduces the screening and leads a discussion afterward.",
       ],
       [
-        "Watch Stanford women's lacrosse host Stony Brook, with the team coming off its first NCAA Quarterfinals trip.",
-        "Watch Stanford women's lacrosse host Stony Brook. The team is coming off its first appearance in the NCAA quarterfinals.",
+        /^Watch Stanford women's lacrosse host Stony Brook(?:, with the team coming off its first NCAA Quarterfinals trip|\. The team is coming off its first appearance in the NCAA quarterfinals)\.$/g,
+        "After reaching the NCAA quarterfinals for the first time, Stanford's women's lacrosse team hosts Stony Brook.",
       ],
       [
         /^Learn beginner car basics, including (?:handling|how to handle) a flat tire, an overheating engine, a flashing check engine light,? and a dead key fob\.$/g,
@@ -11743,6 +11759,14 @@ const EDITS = {
       [
         "play Beethoven's Archduke Trio and explain why his musical legacy still looms so large.",
         "play Beethoven's \"Archduke Trio\" and explain why his music still matters.",
+      ],
+      [
+        "Watch Stanford men's basketball face Miami at Maples Pavilion during a game that includes a Black History Month celebration.",
+        "Watch Stanford face Miami in men's basketball at Maples Pavilion. The game includes a Black History Month celebration.",
+      ],
+      [
+        "Watch Stanford men's basketball play NC State at an alumni-themed game at Maples Pavilion.",
+        "Stanford faces NC State in an alumni-themed men's basketball game at Maples Pavilion.",
       ],
     ],
     description: [
@@ -12437,6 +12461,10 @@ const EDITS = {
         "Cuban violinist Rolando Morejón Reyes leads an ensemble with ties to the Buena Vista Social Club and other Cuban " +
           "music legends in a concert of vibrant Cuban rhythms.",
         "Cuban violinist Rolando Morejón Reyes leads a concert of Cuban music. His ensemble has ties to the Buena Vista Social Club and other Cuban music legends.",
+      ],
+      [
+        "Stanford hosts North Carolina in an ACC home matchup, airing on ",
+        "Stanford hosts North Carolina in an ACC game on ",
       ],
     ],
   },
@@ -13457,6 +13485,10 @@ const EDITS = {
       [
         "Hear Annie Liang present a model of how researchers decide how much to rely on AI and how many ideas to produce.",
         "Annie Liang presents a model in which researchers decide how much to rely on AI and how many ideas to produce.",
+      ],
+      [
+        "Join online for a Q&A with Psychiatry Grand Rounds speaker Kimberly Van Orden, PhD, hosted by the Mental Health Technology + Innovation Hub.",
+        "The Mental Health Technology + Innovation Hub hosts an online Q&A with Psychiatry Grand Rounds speaker Kimberly Van Orden, PhD.",
       ],
     ],
   },
