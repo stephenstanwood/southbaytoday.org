@@ -571,6 +571,8 @@ const campusLibraryAndHikes = JSON.parse(readFileSync(new URL("./fixtures/review
 audits.push(campusLibraryAndHikes);
 const concertsAndLibraryWorkshops = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-14-concerts-and-library-workshops.json", import.meta.url)));
 audits.push(concertsAndLibraryWorkshops);
+const techHelpTrailsAndShows = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-14-tech-help-trails-and-shows.json", import.meta.url)));
+audits.push(techHelpTrailsAndShows);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -2195,7 +2197,7 @@ test("reviewed event descriptions preserve registration and walk-in signals", ()
     ...matchupsAndReading.cases, ...concertsAndLibraryClubs.cases, ...readingListsAndPerformances.cases,
     ...storytimesAndPrograms.cases, ...volunteersClassesAndConcerts.cases, ...storytimePanelAndSymphony.cases,
     ...campusAndCommunity.cases, ...libraryCraftsAndMeditation.cases, ...campusLibraryAndHikes.cases,
-    ...concertsAndLibraryWorkshops.cases,
+    ...concertsAndLibraryWorkshops.cases, ...techHelpTrailsAndShows.cases,
   ].filter(r => r.field === "description")) {
     for (const occurrence of row.events) {
       const event = { ...occurrence, source: row.source, description: row.refreshed };
@@ -2668,13 +2670,45 @@ test("December 11–14 copy survives a second normalization pass and stays with 
     ...matchupsAndReading.cases, ...concertsAndLibraryClubs.cases, ...readingListsAndPerformances.cases,
     ...storytimesAndPrograms.cases, ...volunteersClassesAndConcerts.cases, ...storytimePanelAndSymphony.cases,
     ...campusAndCommunity.cases, ...libraryCraftsAndMeditation.cases, ...campusLibraryAndHikes.cases,
-    ...concertsAndLibraryWorkshops.cases,
+    ...concertsAndLibraryWorkshops.cases, ...techHelpTrailsAndShows.cases,
   ]) {
     const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(other), other);
     const reviewed = latestReviewedCopy(row);
     const retained = { ...row.events[0], source: row.source, [row.field]: normalize[row.field](reviewed) };
     assert.equal(polishReviewedEventCopy(retained)[row.field], reviewed);
+  }
+});
+
+test("tech help, hikes and concerts keep updated contacts, guides and performance days", () => {
+  for (const [before, after] of [
+    ["jin.luong@sjlibrary.org", "help@example.org"],
+    ["30-minute", "45-minute"],
+    ["Nick Yatsko", "Alex Lee"],
+    ["Saturday evening", "Friday evening"],
+    ["Thursday evening", "Tuesday evening"],
+  ]) {
+    const rows = techHelpTrailsAndShows.cases.filter(row => row.refreshed.includes(before));
+    assert.ok(rows.length, before);
+    for (const { source, field, refreshed, reviewed } of rows) {
+      const input = { source, [field]: refreshed.replace(before, after) };
+      assert.deepEqual(polishReviewedEventCopy(input), { ...input, [field]: reviewed.replace(before, after) });
+    }
+  }
+});
+
+test("changed service lists, guide initials and concert lineups keep the new wording", () => {
+  for (const [before, after] of [
+    ["Consumer Reports", "a new database"],
+    ["Nick Yatsko", "Nick A. Yatsko"],
+    ["Haunt Me", "Another band"],
+  ]) {
+    const rows = techHelpTrailsAndShows.cases.filter(row => row.refreshed.includes(before));
+    assert.ok(rows.length, before);
+    for (const { source, field, refreshed } of rows) {
+      const input = { source, [field]: refreshed.replace(before, after) };
+      assert.deepEqual(polishReviewedEventCopy(input), input);
+    }
   }
 });
 
@@ -2823,9 +2857,11 @@ test("Evergreen bilingual storytime keeps its reviewed copy after the refresh re
 });
 
 test("Almaden's source facts and copy survive description normalization", () => {
-  const { beforeFacts, refreshed, reviewed, events } = november17AfternoonFixture.cases.find(
+  const row = november17AfternoonFixture.cases.find(
     row => row.beforeFacts && row.events[0].id === "sjpl-69f10f4bfb87a3c2e2ac6fec",
   );
+  const { beforeFacts, refreshed, events } = row;
+  const reviewed = latestReviewedCopy(row);
   for (const event of events) {
     const description = polishDescription(beforeFacts);
     const verified = applyVerifiedEventFacts({ ...event, description });
@@ -2851,7 +2887,7 @@ test("Almaden appointment copy states the requirement once and keeps the confirm
   const expected = {
     ...event,
     title: latestReviewedField("title", event.title, event.source),
-    description: listing.reviewed
+    description: latestReviewedCopy(listing)
       .replace("offers 30-minute tech help appointments", "offers one-on-one tech help by appointment")
       .replace(" Appointments are required. Each person can book one appointment per week.", ""),
   };

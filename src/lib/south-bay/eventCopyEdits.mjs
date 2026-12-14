@@ -194,6 +194,8 @@ const SJPL_TECH_MENTOR_LIST = "Our Tech Mentor assistance includes, but is not l
 const SJPL_TECH_MENTOR_EXAMPLES = "A Tech Mentor can help with basic smartphone, tablet, and computer tasks. " +
   "Examples include setting up and using email, downloading and using apps, making video calls with Zoom, FaceTime, or Google Meet, " +
   "browsing the web, running simple searches, ";
+const SJPL_TECH_MENTOR_BASICS = "A tech mentor can help you use a smartphone, tablet, or computer. " +
+  "Learn to set up and use email, download and use apps, and make video calls with Zoom, FaceTime, or Google Meet. ";
 const SJPL_ALMADEN_TECH_INTRO = "Do you have questions or need assistance with technology? At the Almaden Branch, you can make";
 const SJPL_ALMADEN_TECH_LIST = "Learning to use Libby from OverDrive to read ebooks and listen to e-audiobooks; " +
   "Finding e-books from Enki; Accessing the New York Times and/or the San Jose Mercury News online; " +
@@ -217,6 +219,10 @@ const SJPL_ALMADEN_SHORT_LIST_COPY = SJPL_ALMADEN_TECH_COPY.replace(
   "reading the New York Times and the San Jose Mercury News online, or accessing and searching Consumer Reports.",
   "or reading either the New York Times or the San Jose Mercury News online.",
 );
+const SJPL_ALMADEN_LIBBY = "Learn to read ebooks and listen to audiobooks with Libby from OverDrive. ";
+const SJPL_ALMADEN_TOOLS = "Get help connecting to Wi-Fi or a hotspot, navigating the SJPL website, or using the library's pay-to-print system. " +
+  "Explore language lessons with Mango. Ask how to check out a 7-day pass to Great Courses through Libby or reserve free or " +
+  "reduced-price tickets to local museums and attractions with Discover & Go. You can also work through a Digital Skills Building Pathways lesson.";
 const SJPL_FIRST_COME_MATERIALS_EDIT = [
   "This event is first-come, first-served. Materials are limited to",
   "Space is available on a first-come, first-served basis. Materials are limited to",
@@ -2783,11 +2789,13 @@ const EDITS = {
       ],
       [
         SJPL_ALMADEN_SHORT_LIST_COPY,
-        "Learn to read ebooks and listen to audiobooks with Libby from OverDrive. You can also find ebooks from Enki or " +
-          "read the New York Times or the San Jose Mercury News online. Get help connecting to Wi-Fi or a hotspot, navigating " +
-          "the SJPL website, or using the library's pay-to-print system. Explore language lessons with Mango. Ask how to check " +
-          "out a 7-day pass to Great Courses through Libby or reserve free or reduced-price tickets to local museums and " +
-          "attractions with Discover & Go. You can also work through a Digital Skills Building Pathways lesson.",
+        SJPL_ALMADEN_LIBBY + "You can also find ebooks from Enki or read the New York Times or the San Jose Mercury News online. " +
+          SJPL_ALMADEN_TOOLS,
+      ],
+      [
+        SJPL_ALMADEN_TECH_COPY,
+        SJPL_ALMADEN_LIBBY + "Find ebooks from Enki, read the New York Times and the San Jose Mercury News online, or search Consumer Reports. " +
+          SJPL_ALMADEN_TOOLS,
       ],
       [
         SJPL_ALMADEN_TECH_INTRO + " a 30-minute appointment for assistance with: Learning to use Libby (formerly OverDrive) to read ebooks and listen to e-audiobooks; " +
@@ -5245,12 +5253,12 @@ const EDITS = {
           "FaceTime, and Google Meet. You can also learn to browse the web, run simple searches, and use SJPL's website and digital resources.",
       ],
       [
-        "A Tech Mentor can help with basic smartphone, tablet, and computer tasks. Examples include setting up and using email, downloading " +
-          "and using apps, making video calls with Zoom, FaceTime, or Google Meet, browsing the web, running simple searches, navigating the " +
-          "SJPL website and digital resources, and using the 311 app.",
-        "A tech mentor can help you use a smartphone, tablet, or computer. Learn to set up and use email, download and use apps, and make " +
-          "video calls with Zoom, FaceTime, or Google Meet. You can also browse the web, run simple searches, explore SJPL's website and " +
-          "digital resources, or learn to use the 311 app.",
+        SJPL_TECH_MENTOR_EXAMPLES + "navigating the SJPL website and digital resources, and using the 311 app.",
+        SJPL_TECH_MENTOR_BASICS + "You can also browse the web, run simple searches, explore SJPL's website and digital resources, or learn to use the 311 app.",
+      ],
+      [
+        SJPL_TECH_MENTOR_EXAMPLES + "and navigating the SJPL website and digital resources.",
+        SJPL_TECH_MENTOR_BASICS + "You can also learn to browse the web, run simple searches, and use SJPL's website and digital resources.",
       ],
       [
         "Please note: Tech Mentor support is limited to basic technology questions.",
@@ -7321,6 +7329,10 @@ const EDITS = {
       ],
       [/^Approximately (\d+(?:\.\d+)?) miles\.$/g, "The route covers about $1 miles."],
       ["The weather is cooling and the rainy season is here.", "The weather is cooling, and the rainy season is here."],
+      [
+        /^Look for the rare winter-flowering western leatherwood, a shrub found only in the Bay Area, with (Docent Naturalists [^.]+)\.$/g,
+        "Join $1 to look for western leatherwood. This rare shrub blooms in winter and is found only in the Bay Area.",
+      ],
     ],
     blurb: [
       [
@@ -7370,6 +7382,14 @@ const EDITS = {
       [
         "Disconnect from your phone and spend time outdoors among plants, animals, water, and fresh air.",
         "Put your phone away, get some fresh air, and notice the plants, animals, and water around you.",
+      ],
+      [
+        /^Search for the rare winter-flowering western leatherwood shrub with (Docent Naturalists [^.]+)\.$/g,
+        "Join $1 in search of western leatherwood, a rare shrub that blooms in winter.",
+      ],
+      [
+        "Hike at a moderate pace with docent naturalists up to Madrone Knoll at the top of this forested preserve.",
+        "Join docent naturalists for a moderately paced hike to Madrone Knoll at the top of this forested preserve.",
       ],
     ],
   },
@@ -12995,6 +13015,18 @@ const EDITS = {
       ],
       JURASSIC_QUEST_ACTIVITIES_EDIT,
       ["Dopethrone, Conjurer, Armed for Apocalypse and Demonsmoke", "Dopethrone, Conjurer, Armed for Apocalypse, and Demonsmoke"],
+      [
+        /See a four-band bill at The Ritz with (Dopethrone, Conjurer, Armed for Apocalypse, and Demonsmoke) on ([A-Z][a-z]+day evening)\./g,
+        "$1 play The Ritz on $2.",
+      ],
+      [
+        /See (Haunt Me, Midi Memory, and Stare Away) perform in a ([A-Z][a-z]+day evening) live music lineup at The Ritz\./g,
+        "Hear $1 play live at The Ritz on $2.",
+      ],
+      [
+        "Watch a Dolly Parton-themed holiday drag brunch show at San Jose Improv, full of country glamour and festive fun.",
+        "Celebrate the holidays with country glamour at San Jose Improv's Dolly Parton-themed drag brunch show.",
+      ],
       [/the touring stage (musical|production of) The Bodyguard at/g, 'the touring stage $1 "The Bodyguard" at'],
       ["See Mrs. Doubtfire, a touring musical comedy", 'See "Mrs. Doubtfire," a touring musical comedy'],
       [
