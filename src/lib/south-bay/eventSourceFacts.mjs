@@ -297,7 +297,22 @@ const BRANNER_HOURS_NOTE = "See the exhibit Monday through Friday during Branner
 
 const NEUROSPHERE_GRADES = /\bThis program is open for 2nd[-–]([78])th graders only\./i;
 
+const SAVVY_BIKE_RIBBON_CUTTING = "https://business.campbellchamber.net/events/details/savvy-bike-ribbon-cutting-16574";
+
 const CORRECTIONS = [
+  // The Chamber lists the full gathering from 1 to 2:30 PM. The ribbon
+  // cutting itself is at 1:30 PM. The newsletter omits the closing time and fee.
+  {
+    date: "2027-01-06",
+    matches: event => event.source === "City Newsletter" && event.city === "campbell"
+      && event.title === "Savvy Bike Ribbon Cutting" && event.venue === "Savvy Bike"
+      && event.time === "1:00 PM" && !event.virtual && (!event.url || event.url === SAVVY_BIKE_RIBBON_CUTTING),
+    facts: event => ({
+      url: SAVVY_BIKE_RIBBON_CUTTING,
+      ...(!event.endTime ? { endTime: "2:30 PM" } : {}),
+      ...(!event.cost && !event.costNote ? { cost: "free" } : {}),
+    }),
+  },
   // The promoter markets both shows under San Jose but gives the Santa
   // Clara campus address, age minimum and online-only ticket terms.
   // https://www.scu.edu/missionchurch/visit-the-mission/

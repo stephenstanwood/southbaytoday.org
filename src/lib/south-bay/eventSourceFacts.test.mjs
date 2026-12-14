@@ -19,6 +19,26 @@ import { isEventPublishable, showtimeEvidenceMatchesUrl } from "./eventOccurrenc
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, registrationLabel, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("the January 6 Savvy Bike notice picks up the Chamber's link, closing time and free admission", () => {
+  const raw = {
+    source: "City Newsletter", city: "campbell", venue: "Savvy Bike", title: "Savvy Bike Ribbon Cutting",
+    date: "2027-01-06", time: "1:00 PM", endTime: null, cost: null, url: "",
+  };
+  const checked = applyVerifiedEventFacts(raw);
+  assert.deepEqual(checked, {
+    ...raw, endTime: "2:30 PM", cost: "free",
+    url: "https://business.campbellchamber.net/events/details/savvy-bike-ribbon-cutting-16574",
+  });
+  assert.deepEqual(applyVerifiedEventFacts(checked), checked);
+  const revised = { ...raw, endTime: "3:00 PM", cost: "paid", registration: "closed" };
+  assert.deepEqual(applyVerifiedEventFacts(revised), { ...revised, url: checked.url });
+  for (const change of [{ date: "2027-01-07" }, { time: "1:30 PM" }, { venue: "Campbell Park" },
+    { title: "Savvy Bike Ride" }, { url: "https://example.org/updated" }, { virtual: true }]) {
+    const other = { ...raw, ...change };
+    assert.deepEqual(applyVerifiedEventFacts(other), other);
+  }
+});
+
 test("the two January Mission concerts use the campus location and Fever admission terms", () => {
   for (const [slug, time] of [
     ["535475-candlelight-concert-tribute-to-taylor-swift", "5:30 PM"],
