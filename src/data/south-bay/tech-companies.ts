@@ -1860,6 +1860,62 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   // Systems (Herndon, VA), and Sante (New York); a broader search only
   // resurfaced Clockwork.io, GMI Cloud, Menos AI, PaleBlueDot AI, and Armadin,
   // all already entered.
+  // Note on the Dec 8-14 2026 sweep: Inco AI and Astrocade's Series B-1 are
+  // the in-coverage announced rounds. Near-misses so the next cycle doesn't
+  // re-verify them:
+  //   * ZutaCore grew its Series C to $125M on Dec 9 (Fundz files it under
+  //     San Jose), but its own June Series C release datelines "Foster City,
+  //     CA" (San Mateo County) and the boilerplate names no HQ; PitchBook also
+  //     says Foster City. Out of coverage.
+  //     https://blog.zutacore.com/press-releases/zutacore-100m-series-c-funding-ai-data-center-cooling
+  //   * Nuvacore (Santa Clara dateline, Nov 30) said it is still finalizing a
+  //     Series A of more than $200M led by Coatue, with Arm expected to join.
+  //     Not carded until the company announces the close; card it then.
+  //     https://thenextweb.com/news/nuvacore-200m-series-a-2-2bn-valuation-coatue-arm-cpu
+  //   * SignalRank (Palo Alto, $28.8M in AlleyWatch's Dec 7 report) is an
+  //     algorithmic investment firm and no announcement backs the figure.
+  //   * Fundz's Dec 14-20 list (Amca, Antares, NetBox Labs, Odin Dynamics,
+  //     Delightful AI, Straddle, Reliever) has no Santa Clara County HQ, and
+  //     Tacit Labs, Stag, Lucidean, Overland AI, Brain Co., Vivace (San
+  //     Mateo), Ceres, and Formal are all outside.
+  // Inco AI: TechCrunch's Dec 8 story calls it "Palo Alto-based"; the
+  // company's own launch post gives no city. CEO Lucas Liebenwein; cofounder
+  // Zhijian Liu. Token volume is a company figure.
+  // https://techcrunch.com/2026/12/08/inco-ai-wants-to-speed-up-ai-inference-using-you-guessed-it-ai-agents/
+  {
+    id: "inco-ai-seed",
+    name: "Inco AI",
+    city: "Palo Alto",
+    category: "ai",
+    round: "Seed",
+    amount: "$45M",
+    date: "2026-12-08",
+    tagline:
+      "Palo Alto’s Inco AI raised a $45M seed led by B Capital, E14, and Tectonic. It runs other companies’ AI models on its own servers and uses AI agents to find and fix slowdowns, from the chips up through the model. The six-month-old company, founded by CEO Lucas Liebenwein and Zhijian Liu, says it serves about 4 trillion tokens a day; the money buys more GPUs and inference chips and grows its research team.",
+    color: "#4338ca",
+    url: "https://inco.ai/blog/introducing-inco-ai/",
+  },
+  // The Dec 9 announcement gives $60M in new funding and $125M overall.
+  // Use the company's total. TechCrunch reported $128M.
+  // Only the new $60M belongs in this entry.
+  // Astrocade names Los Altos as HQ in its July 2025 release. Its current
+  // job postings list Palo Alto without identifying a new headquarters.
+  // https://www.globenewswire.com/news-release/2025/07/30/3124369/0/en/astrocade-rolls-out-ai-agent-powered-game-creation-experience-opening-the-door-for-everyone-to-create-and-remix-games-in-minutes.html
+  // https://www.astrocade.com/careers
+  // https://techcrunch.com/?p=3196296
+  {
+    id: "astrocade-series-b1",
+    name: "Astrocade",
+    city: "Los Altos",
+    category: "ai",
+    round: "Series B-1",
+    amount: "$60M",
+    date: "2026-12-09",
+    tagline:
+      "Astrocade announced a $60M Series B-1 co-led by Sequoia Capital and Peak XV, bringing its reported total funding to $125M. Its app turns typed prompts into playable games. Astrocade says monthly players grew from about 5 million in May to more than 15 million in October.",
+    color: "#7c3aed",
+    url: "https://www.astrocade.com/blog/astrocade-125-million-funding",
+  },
   // Note on the Nov 26-30 2026 sweep (Thanksgiving week): no in-coverage round
   // surfaced. Fundz's Nov 24-Dec 1 lists and VCA Online's deal news show
   // Avicena (already entered) as the only Santa Clara County HQ. Near-misses so
@@ -4151,17 +4207,20 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#0369a1",
     url: "https://parallel.ai",
   },
+  // Astrocade reported one combined amount on May 5. Keep both stage
+  // names and count the $56M once. Lead with Series B as the company
+  // does so the directory groups it with that stage. December is separate.
   {
     id: "astrocade",
     name: "Astrocade",
     city: "Los Altos",
     category: "ai",
-    round: "Series B",
+    round: "Series B + Series A",
     amount: "$56M",
     date: "2026-05-05",
-    tagline: "Turns plain-language prompts into playable interactive games with no coding, and is building a creator economy around user-generated titles. The Sequoia-led round funds the platform plus a $10M creator fund.",
+    tagline: "Astrocade lets people create games from written prompts without coding. It announced $56M across two rounds. Sea led the Series A and Sequoia Capital led the Series B.",
     color: "#7c3aed",
-    url: "https://www.astrocade.com",
+    url: "https://www.astrocade.com/blog/astrocade-raises-56m-funding",
   },
   {
     id: "tessera-labs",
