@@ -4085,7 +4085,7 @@ const CORRECTIONS = [
     facts: {
       endTime: "8:00 PM",
       url: "https://www.eventbrite.com/e/mike-chen-and-yangsze-choo-at-books-inc-palo-alto-tickets-2003221495418",
-      description: "Mike Chen discusses The Haunting of Santo Domingo Street with Yangsze Choo at the book launch. A reading and an audience Q&A follow.",
+      description: "Mike Chen discusses \"The Haunting of Santo Domingo Street\" with Yangsze Choo at the book launch. A reading and an audience Q&A follow.",
       blurb: "Hear Mike Chen talk with Yangsze Choo about \"The Haunting of Santo Domingo Street,\" his novel set in San José.",
     },
   },
@@ -5194,8 +5194,8 @@ const CORRECTIONS = [
     facts: {
       url: "https://www.cdm.org/event/noon-years-eve/",
       time: "12:00 PM", endTime: null, cost: "paid", kidFriendly: true,
-      description: "Ball drops take place at noon, 1 PM and 2 PM.",
-      blurb: "Ring in the new year at the Children's Discovery Museum with ball drops at noon, 1 PM and 2 PM.",
+      description: "Ball drops take place at noon, 1 PM, and 2 PM.",
+      blurb: "Ring in the new year at the Children's Discovery Museum with ball drops at noon, 1 PM, and 2 PM.",
     },
     appendAttendanceNote: "Doors open at 9:30 AM. Buy museum admission through the event page.",
   },

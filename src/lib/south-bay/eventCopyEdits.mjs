@@ -5703,6 +5703,8 @@ const EDITS = {
         "Practice speaking and listening, expand your vocabulary, and discuss current events.",
       ],
       ["The LEGO Group does not sponsor, authorize or endorse", "The LEGO Group does not sponsor, authorize, or endorse"],
+      ["author of Buttons and Beeps Can't Give You Hugs, a children's book", "author of \"Buttons and Beeps Can't Give You Hugs,\" a children's book"],
+      ["In The Polar Express, a young boy", 'In "The Polar Express," a young boy'],
     ],
     blurb: [
       [
@@ -6744,6 +6746,8 @@ const EDITS = {
         "Heather Cairns, Google's fourth employee, discusses how a turbulent upbringing and difficult early jobs prepared her " +
           "to recruit brilliant but immature people.",
       ],
+      ["discusses A World of Difference, his", 'discusses "A World of Difference," his'],
+      ["Fowler returns with Otter Music, a", 'Fowler returns with "Otter Music," a'],
     ],
     blurb: [
       [
@@ -7242,6 +7246,7 @@ const EDITS = {
         "Mike Chen launches The Haunting of Santo Domingo Street in conversation with Yangsze Choo, followed by a reading and audience Q&A.",
         "Mike Chen discusses The Haunting of Santo Domingo Street with Yangsze Choo at the book launch. A reading and an audience Q&A follow.",
       ],
+      ["discusses The Haunting of Santo Domingo Street with", 'discusses "The Haunting of Santo Domingo Street" with'],
     ],
     blurb: [
       ["her at Books Inc Palo Alto.", "her at Books Inc. Palo Alto."],
@@ -7299,6 +7304,9 @@ const EDITS = {
     ],
   },
   "SAP Center": {
+    title: [
+      [/^(Sharks|San Jose Sea Lions) vs (?=\S)/g, "$1 vs. "],
+    ],
     description: [
       [/^Sharks Mystery Dumplings Giveaway$/g, "The Sharks will hold a Mystery Dumplings giveaway."],
       [
@@ -9032,6 +9040,16 @@ const EDITS = {
         "During storytime, please leave strollers outside the Children's Room, where there's space for only a few.",
         "Please park strollers outside the Children's Room during storytime. Only a few fit in that space.",
       ],
+      // After the book and author spelling fixes, leave credits and quoted excerpts intact.
+      [/\bcopy of (Parable of the Talents|A Psalm for the Wild-Built) by /g, 'copy of "$1" by '],
+      [/\breading (Spy Ring|Happy Town|Mexikid) by /g, 'reading "$1" by '],
+      ["the novel True Grit by ", 'the novel "True Grit" by '],
+      ["discuss Orbital by ", 'discuss "Orbital" by '],
+      ["book is A Beautiful Blue Death by ", 'book is "A Beautiful Blue Death" by '],
+      ["about Why We Sleep: Unlocking the Power of Sleep and Dreams by ", 'about "Why We Sleep: Unlocking the Power of Sleep and Dreams" by '],
+      ["directed True Grit (", 'directed "True Grit" ('],
+      ["novel True Grit.", 'novel "True Grit."'],
+      [/\b(new book,|copies of) A Court of Splintered Harmony\./g, '$1 "A Court of Splintered Harmony."'],
     ],
     blurb: [
       [", with no registration or sign-up required.", ". No registration is required."],
@@ -9517,6 +9535,7 @@ const EDITS = {
   },
   "Children's Discovery Museum": {
     description: [
+      ["Ball drops take place at noon, 1 PM and 2 PM.", "Ball drops take place at noon, 1 PM, and 2 PM."],
       [
         /^Storytime in the Wonder Cabinet Forest for children ages (\d+) and under\.$/g,
         "Children ages $1 and under can enjoy storytime in the Wonder Cabinet Forest.",
@@ -9527,6 +9546,7 @@ const EDITS = {
       ],
     ],
     blurb: [
+      ["ball drops at noon, 1 PM and 2 PM.", "ball drops at noon, 1 PM, and 2 PM."],
       [
         /^Celebrate the Persian new year with a family-friendly program marking spring's arrival, a holiday observed by more than (\d+(?:\.\d+)?) million people worldwide\.$/g,
         "Celebrate the Persian New Year and the arrival of spring in a family-friendly program. More than $1 million people worldwide observe the holiday.",
@@ -10328,6 +10348,10 @@ const EDITS = {
         "Members also read biographies like Fei-Fei Li's The Worlds I See: Curiosity, Exploration, and Discovery at the Dawn of AI and graphic novels like Thi Bui's The Best We Could Do.",
         "Members also read biographies like Fei-Fei Li's \"The Worlds I See: Curiosity, Exploration, and Discovery at the Dawn of AI.\" Their graphic novel picks include Thi Bui's \"The Best We Could Do.\"",
       ],
+      ["authors behind The Brave Fuzzy.", 'authors behind "The Brave Fuzzy."'],
+      ["PBS documentary Zora Neale Hurston: Claiming a Space, about", 'PBS documentary "Zora Neale Hurston: Claiming a Space," about'],
+      ["her novel Their Eyes Were Watching God.", 'her novel "Their Eyes Were Watching God."'],
+      ["movie night featuring The Polar Express!", 'movie night featuring "The Polar Express"!'],
     ],
     blurb: [
       [
@@ -13668,7 +13692,8 @@ const EDITS = {
     title: [
       [/^Idea Lab Build Your Product and Your Team$/g, "Idea Lab: Build Your Product and Your Team"],
       ["New! Ma in Social Impact Leadership Informational Session", "New! MA in Social Impact Leadership Informational Session"],
-      ["Women's Basketball vs Gcu", "Women's Basketball vs GCU"],
+      [/(Women's Basketball vs\.?) Gcu\b/g, "$1 GCU"],
+      [/^(Santa Clara University (?:Men|Women)'s Basketball) vs (?=\S)/g, "$1 vs. "],
       ["Mass of Remembrance: Uca Salvadoran Martyrs", "Mass of Remembrance: UCA Salvadoran Martyrs"],
       ["Brown Bag in the Humanities featuring:", "Brown Bag in the Humanities featuring"],
       ['"Why Don\'t They Just Come Here the Right Way?" a Day of', '"Why Don\'t They Just Come Here the Right Way?" A Day of'],

@@ -8,6 +8,7 @@ import { cleanTitle, isPublicEvent, polishAttendanceNote, polishDescription } fr
 import { isTitleOnlyDescription, polishReviewedEventCopy } from "../../src/lib/south-bay/eventCopyEdits.mjs";
 import { registrationFromInstructions, walkUpSupportedByEventText } from "../../src/lib/south-bay/eventFilters.mjs";
 import { eventBlurbCacheKey } from "../../src/lib/south-bay/eventBlurbs.mjs";
+import { eventSlugBase } from "../../src/lib/south-bay/eventSlug.ts";
 import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFacts.mjs";
 import { correctSccLibraryAccessibilityContact, libraryEventDetails } from "./library-event-details.mjs";
 
@@ -550,6 +551,8 @@ const booksShowsAndTutoring = JSON.parse(readFileSync(new URL("./fixtures/review
 audits.push(booksShowsAndTutoring);
 const libraryInstructionsAndStageTitles = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-14-library-instructions-and-stage-titles.json", import.meta.url)));
 audits.push(libraryInstructionsAndStageTitles);
+const matchupsAndReading = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-14-matchups-and-reading.json", import.meta.url)));
+audits.push(matchupsAndReading);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -1618,6 +1621,34 @@ test("library directions and performance titles follow new source copy", () => {
   assert.deepEqual(polishReviewedEventCopy(event), { ...event, blurb: updated(row.reviewed) });
 });
 
+test("matchup and reading edits preserve event URLs and survive verified copy updates", () => {
+  for (const { source, field, refreshed, reviewed, events } of matchupsAndReading.cases) {
+    for (const occurrence of events) {
+      const event = { ...occurrence, source, [field]: refreshed };
+      const next = polishReviewedEventCopy(event);
+      assert.equal(next[field], reviewed);
+      assert.equal(applyVerifiedEventFacts(next)[field], reviewed);
+      if (field === "title" && event.date) {
+        assert.ok(eventSlugBase(event));
+        assert.equal(eventSlugBase(next), eventSlugBase(event));
+      }
+    }
+  }
+});
+
+test("matchup punctuation follows new opponents and leaves other titles alone", () => {
+  for (const [source, team] of [
+    ["SAP Center", "Sharks"],
+    ["SAP Center", "San Jose Sea Lions"],
+    ["Santa Clara University", "Santa Clara University Women's Basketball"],
+  ]) {
+    const event = { source, title: team + " vs New Opponent — Family Day" };
+    assert.deepEqual(polishReviewedEventCopy(event), { ...event, title: team + " vs. New Opponent — Family Day" });
+    const other = { source, title: "Panel Discussion: Research vs Practice" };
+    assert.deepEqual(polishReviewedEventCopy(other), other);
+  }
+});
+
 test("green screen workshops keep the app name in fresh and previously split copy", () => {
   const row = libraryProgramsAndServices.cases.find(r => r.refreshed.includes("free i Movie app"));
   for (const text of [row.refreshed, row.refreshed.replace("i Movie", "iMovie")]) {
@@ -2035,6 +2066,7 @@ test("reviewed event descriptions preserve registration and walk-in signals", ()
     ...libraryProgramsAndServices.cases, ...libraryAndShowDetails.cases, ...tutoringAndPerformances.cases,
     ...libraryAndConcertPreviews.cases, ...communityAndStage.cases, ...bookTitlesAndPreviews.cases,
     ...festivalAndPerformances.cases, ...booksShowsAndTutoring.cases, ...libraryInstructionsAndStageTitles.cases,
+    ...matchupsAndReading.cases,
   ].filter(r => r.field === "description")) {
     for (const occurrence of row.events) {
       const event = { ...occurrence, source: row.source, description: row.refreshed };
@@ -2504,6 +2536,7 @@ test("December 11–14 copy survives a second normalization pass and stays with 
     ...libraryProgramsAndServices.cases, ...libraryAndShowDetails.cases, ...tutoringAndPerformances.cases,
     ...libraryAndConcertPreviews.cases, ...communityAndStage.cases, ...bookTitlesAndPreviews.cases,
     ...festivalAndPerformances.cases, ...booksShowsAndTutoring.cases, ...libraryInstructionsAndStageTitles.cases,
+    ...matchupsAndReading.cases,
   ]) {
     const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(other), other);
@@ -3839,7 +3872,7 @@ test("Kepler's Fowler listing keeps the setting attached to the story after refr
     "a luminous, emotionally resonant story of a marine researcher grappling with whether ecosystems—and people—can " +
     "truly be saved, set along the shimmering Santa Cruz coast.";
   const expectedDescription =
-    "New York Times bestselling author and Man Booker Prize finalist Karen Joy Fowler returns with Otter Music, " +
+    "New York Times bestselling author and Man Booker Prize finalist Karen Joy Fowler returns with \"Otter Music,\" " +
     "a luminous, emotionally resonant story set along the shimmering Santa Cruz coast. It follows a marine researcher " +
     "grappling with whether ecosystems—and people—can truly be saved.";
   const event = { source: "Kepler's Books", cost: "paid", description: polishDescription(sourceDescription) };
@@ -3964,12 +3997,13 @@ test("book pickup copy follows the library's current instructions", () => {
   const row = bookPickupAndWorkshops.cases.find(candidate => candidate.refreshed.includes("Mexikid"));
   const { source, refreshed } = row;
   const reviewed = latestReviewedCopy(row);
-  const update = text => text.replace("Mexikid by Pedro Martín", "Stargirl by Jerry Spinelli")
+  const update = text => text.replace(/"?Mexikid"? by Pedro Martín/, "Stargirl by Jerry Spinelli")
     .replace("December 22", "January 19") + " Contact the desk at books@example.org.";
   const event = { source, description: update(refreshed) };
   assert.deepEqual(polishReviewedEventCopy(event), { ...event, description: update(reviewed) });
   const newDesk = { source, description: refreshed.replace("Children's Reference Desk", "Circulation Desk") };
-  assert.deepEqual(polishReviewedEventCopy(newDesk), { ...newDesk, description: withReviewedNotice(newDesk.description) });
+  const expected = withReviewedNotice(newDesk.description).replace("reading Mexikid by", 'reading "Mexikid" by');
+  assert.deepEqual(polishReviewedEventCopy(newDesk), { ...newDesk, description: expected });
 });
 
 test("Cupertino book club keeps the author's spelling in fresh, cached and retained copy", () => {
@@ -3999,7 +4033,7 @@ test("Los Altos book credits survive source casing and cached blurbs without rep
   for (const credit of ["MexiKid by Pedro Martin", "Mexi Kid by Pedro Martin", "Mexikid by Pedro Martín"]) {
     const event = { source, description: `We are reading ${credit} on January 12.`, blurb: `Discuss ${credit}.` };
     assert.deepEqual(polishReviewedEventCopy(event), {
-      source, description: "We are reading Mexikid by Pedro Martín on January 12.", blurb: "Discuss Mexikid by Pedro Martín.",
+      source, description: 'We are reading "Mexikid" by Pedro Martín on January 12.', blurb: "Discuss Mexikid by Pedro Martín.",
     });
     const other = { ...event, source: "Another publisher" };
     assert.deepEqual(polishReviewedEventCopy(other), other);
