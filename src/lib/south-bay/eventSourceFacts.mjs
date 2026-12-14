@@ -6358,7 +6358,7 @@ const CORRECTIONS = [
     appendAttendanceNote: "Included with museum admission. Free for currently enrolled San José State students with valid ID.",
   },
   // The venue's own ticket pages identify the newsletter performances.
-  // Their durations are 45 minutes, two hours, two and a half hours and two hours, respectively.
+  // Derive missing end times from the ticket pages unless the organizer gives one.
   ...[
     {
       date: "2026-12-12", title: "The Night Before Christmas (Peninsula Youth Theatre)",
@@ -6366,7 +6366,11 @@ const CORRECTIONS = [
     },
     {
       date: "2026-12-18", title: "Oakland Interfaith Gospel Choir's 18th Annual South Bay Holiday Gospel Concert",
+      // The box office describes a 90-minute performance. The choir lists
+      // the event through 9:30 PM and names the guest ensemble.
+      // https://www.oigc.org/cal/18th-annual-south-bay-concert
       time: "7:30 PM", endTime: "9:30 PM", ticketId: 798,
+      copyReplacements: [[/\bSouthbay Workshop Choir\b/g, "South Bay Holiday Workshop Choir"]],
     },
     {
       date: "2026-12-19", title: "The Snow Queen (Bayer Ballet)",
@@ -6377,7 +6381,7 @@ const CORRECTIONS = [
       time: "7:30 PM", endTime: "9:30 PM", ticketId: 801,
       shortUrl: /^https?:\/\/tickets\.mvcpa\.com\/SC60\/?$/,
     },
-  ].map(({ date, title, time, endTime, ticketId, shortUrl }) => {
+  ].map(({ date, title, time, endTime, ticketId, shortUrl, copyReplacements }) => {
     const url = "https://tickets.mvcpa.com/eventperformances.asp?evt=" + ticketId;
     return {
       date,
@@ -6386,6 +6390,7 @@ const CORRECTIONS = [
         && event.title === title && event.time === time
         && (!event.url || event.url === url || shortUrl?.test(event.url)),
       facts: event => ({ url, cost: "paid", endTime: event.endTime ?? endTime }),
+      copyReplacements,
     };
   }),
   // The choir's dated event and ticket link provide admission and end time.
@@ -8364,8 +8369,8 @@ const CORRECTIONS = [
       && !/\blive\b/i.test(event.description || ""),
     copyReplacements: [[/\blive music\b/gi, "music"]],
   },
-  // San Jose Jazz confirms the date, showtime and free admission. The city
-  // lists the park address at https://www.sanjoseca.gov/Home/Components/News/News/7047/4699.
+  // San Jose Jazz confirms the date, showtime and free admission. Use the
+  // festival's visitor address from https://christmasinthepark.com/visitor-info/directions-parking/
   // Council renamed the park on October 27 (item 26-1117). The holiday event
   // organizer uses the new name at https://christmasinthepark.com/faqs/.
   {
@@ -8374,7 +8379,7 @@ const CORRECTIONS = [
     facts: {
       title: "HSAS Big Band / U19s at Christmas in the Park",
       category: "music",
-      venue: "Plaza de San José", address: "1 Paseo de San Antonio, San Jose, CA 95113",
+      venue: "Plaza de San José", address: "194 S. Market St, San Jose, CA 95113",
       cost: "free",
       description: "The San Jose Jazz High School All Stars Big Band and SJZ U19s perform holiday music at Christmas in the Park.",
       blurb: "Hear the HSAS Big Band and SJZ U19s play holiday music at Plaza de San José. Admission is free.",

@@ -19,6 +19,30 @@ import { isEventPublishable, showtimeEvidenceMatchesUrl } from "./eventOccurrenc
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, registrationLabel, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("the December 18 gospel concert uses the choir's guest name and scheduled end", () => {
+  const raw = {
+    source: "City Newsletter", city: "mountain-view", venue: "Mountain View Center for the Performing Arts",
+    date: "2026-12-18", time: "7:30 PM", endTime: null, url: null,
+    title: "Oakland Interfaith Gospel Choir's 18th Annual South Bay Holiday Gospel Concert",
+    description: "The choir performs holiday gospel favorites, joined by the Southbay Workshop Choir.",
+    blurb: "Hear holiday gospel favorites with the Southbay Workshop Choir.",
+  };
+  const expected = {
+    ...raw, endTime: "9:30 PM", cost: "paid", url: "https://tickets.mvcpa.com/eventperformances.asp?evt=798",
+    description: "The choir performs holiday gospel favorites with the South Bay Holiday Workshop Choir.",
+    blurb: "Hear holiday gospel favorites with the South Bay Holiday Workshop Choir.",
+  };
+  for (const input of [raw, polishReviewedEventCopy(raw), expected]) {
+    assert.deepEqual(polishReviewedEventCopy(applyVerifiedEventFacts(input)), expected);
+  }
+  const revised = { ...expected, endTime: "9:00 PM", description: "The guest choir has changed." };
+  assert.deepEqual(applyVerifiedEventFacts(revised), revised);
+  for (const other of [{ ...raw, date: "2026-12-19" }, { ...raw, time: "4:00 PM" },
+    { ...raw, url: "https://tickets.mvcpa.com/eventperformances.asp?evt=801" }]) {
+    assert.deepEqual(applyVerifiedEventFacts(other), other);
+  }
+});
+
 test("Cupertino's Dilli Haat notice does not establish stalls or activities for 2027", async () => {
   const event = {
     source: "City of Cupertino", date: "2027-06-12", venue: "Memorial Park",

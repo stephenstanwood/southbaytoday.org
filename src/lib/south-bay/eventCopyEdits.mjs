@@ -12368,8 +12368,8 @@ const EDITS = {
       ["their collaborative album Same Sky.", 'their collaborative album "Same Sky."'],
       ["Storytime features Raffi's Baby Beluga.", "Storytime features Raffi's \"Baby Beluga.\""],
       [
-        "performs holiday gospel favorites, joined by the Southbay Workshop Choir.",
-        "performs holiday gospel favorites with the Southbay Workshop Choir.",
+        /performs holiday gospel favorites, joined by the (Southbay|South Bay Holiday) Workshop Choir\./g,
+        "performs holiday gospel favorites with the $1 Workshop Choir.",
       ],
       [
         "Cuban violinist Rolando Morejón Reyes leads an ensemble with ties to the Buena Vista Social Club and other Cuban " +

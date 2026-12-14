@@ -732,7 +732,8 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     title: "Christmas in the Park — San Jose",
     city: "san-jose",
     venue: "Plaza de San José",
-    address: "1 Paseo de San Antonio, San Jose, CA 95113",
+    // The festival gives its visitor address at https://christmasinthepark.com/visitor-info/directions-parking/
+    address: "194 S. Market St, San Jose, CA 95113",
     category: "community",
     recurrence: "seasonal",
     months: [11, 12, 1],

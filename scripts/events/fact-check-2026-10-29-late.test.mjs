@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { SOUTH_BAY_EVENTS } from "../../src/data/south-bay/events-data.ts";
 import { cleanTitle, fetchPlaywrightEvents } from "../generate-events.mjs";
 import { scrapeSJJazz } from "../playwright-scrapers.mjs";
 import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFacts.mjs";
@@ -19,7 +20,10 @@ test("the sparse Christmas in the Park snapshot retains the organizer's actual b
   const actual = events[0];
   assert.equal(actual.title, "HSAS Big Band / U19s at Christmas in the Park");
   assert.equal(actual.venue, "Plaza de San José");
-  assert.equal(actual.address, "1 Paseo de San Antonio, San Jose, CA 95113");
+  assert.equal(actual.address, "194 S. Market St, San Jose, CA 95113");
+  const festival = SOUTH_BAY_EVENTS.find(event => event.id === "christmas-park-sj");
+  assert.equal(festival.venue, actual.venue);
+  assert.equal(festival.address, actual.address);
   assert.equal(actual.cost, "free");
   assert.equal(actual.time, "6:00 PM", "showtime is distinct from the 5 PM doors");
   assert.equal(actual.endTime, null, "the organizer gives no closing time");
