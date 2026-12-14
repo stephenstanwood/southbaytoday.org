@@ -296,6 +296,26 @@ const SCU_USF_TICKETS = "https://scubroncos.scu.edu/events/santa-clara-mens-bask
 const BRANNER_HOURS_NOTE = "See the exhibit Monday through Friday during Branner Library hours.";
 
 const CORRECTIONS = [
+  // The county library lists a free 7–8:30 PM panel. De Anza opens the
+  // exhibit before the panel and hosts the book signing afterward.
+  // https://sccl.bibliocommons.com/v2/events/6b133e0314ad16002cb88b6a
+  // https://www.deanza.edu/euphrat/current.html
+  {
+    date: "2027-01-28",
+    matches: event => event.source === "City Newsletter" && event.city === "cupertino"
+      && event.time === "7:00 PM" && !event.virtual
+      && event.url === "https://sccl.bibliocommons.com/v2/events/6b133e0314ad16002cb88b6a",
+    facts: event => ({
+      ...(!event.cost && !event.costNote ? { cost: "free" } : {}),
+      ...(!event.endTime ? { endTime: "8:30 PM" } : {}),
+      ...(!event.registration && !event.attendanceStatus && !event.attendanceNote
+        ? { attendanceNote: "The library asks guests to register because seating is limited." } : {}),
+    }),
+    copyReplacements: [[
+      /, then get books signed and see the Euphrat Museum's "Threads of Resilience" exhibit beforehand\.$/,
+      '. See "Threads of Resilience" at the Euphrat Museum of Art before the panel and stay for book signings afterward.',
+    ]],
+  },
   // The Dec 11 city newsletter calls this a free drop-in program. Don't
   // infer free admission from giveaways in other newsletter listings.
   {

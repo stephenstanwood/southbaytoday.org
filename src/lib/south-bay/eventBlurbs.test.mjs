@@ -652,6 +652,28 @@ test("the corrected Giants copy passes", () => {
   );
 });
 
+test("the two Sharks home dates against Colorado cannot share a numbered matchup", async () => {
+  // The clubs met in Colorado in November and play twice in San Jose in March.
+  // https://www.nhl.com/avalanche/news/game-preview-11-28-26
+  const blurb = "Catch the Sharks' second matchup with the Avalanche at SAP Center.";
+  const games = ["2027-03-05", "2027-03-29"].map(date => ({
+    title: "Sharks vs. Avalanche", venue: "SAP Center", date, category: "sports",
+    description: "San Jose Sharks home game vs. Avalanche at SAP Center.", blurb,
+  }));
+  assert.equal(blurbSequencePositionConflict(blurb, games), "second matchup");
+  assert.equal(blurbSequencePositionConflict("Watch their 2nd home game.", games), "2nd home game");
+  assert.equal(blurbSequencePositionConflict("See their third match.", games), "third match");
+  assert.equal(blurbSequencePositionConflict(blurb, games[0]), null);
+  assert.equal(blurbSequencePositionConflict("Try a second grade board game.", games), null);
+  const key = eventBlurbCacheKey(games[0]);
+  const cache = { byKey: { [key]: { blurb } } };
+  assert.equal(sweepSequencePositionClaims(cache, games), 1);
+  assert.equal(cache.byKey[key], undefined);
+  const stats = await resolveEventBlurbs(games, { enabled: false });
+  assert.equal(stats.preexisting, 0);
+  for (const game of games) assert.notEqual(game.blurb, blurb);
+});
+
 test("the shapes the same invention takes are all caught", () => {
   const claims = {
     "Watch the Giants play their final game of the series at Excite Ballpark.": "final game",

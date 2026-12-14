@@ -19,6 +19,26 @@ import { isEventPublishable, showtimeEvidenceMatchesUrl } from "./eventOccurrenc
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, registrationLabel, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("the January 28 Silicon Valley Reads kickoff puts the exhibit before the panel and signing after it", () => {
+  const raw = {
+    source: "City Newsletter", city: "cupertino", venue: "Visual & Performing Arts Center",
+    title: "Silicon Valley Reads 2027 Kickoff", date: "2027-01-28", time: "7:00 PM",
+    endTime: null, cost: null, url: "https://sccl.bibliocommons.com/v2/events/6b133e0314ad16002cb88b6a",
+    blurb: "Hear authors Manoush Zomorodi, Anna Johnston, and Silvia Vasquez-Lavado discuss health, wellness, and longevity, then get books signed and see the Euphrat Museum's \"Threads of Resilience\" exhibit beforehand.",
+  };
+  const checked = applyVerifiedEventFacts(raw);
+  assert.equal(checked.cost, "free");
+  assert.equal(checked.endTime, "8:30 PM");
+  assert.match(checked.attendanceNote, /register/i);
+  assert.match(checked.blurb, /Threads of Resilience.*before.*panel.*sign.*afterward/);
+  assert.deepEqual(applyVerifiedEventFacts(checked), checked);
+  for (const change of [{ date: "2027-01-29" }, { time: "6:30 PM" }, { url: "https://example.org/" },
+    { cost: "paid", endTime: "9:00 PM", registration: "closed", attendanceNote: "Registration closed.", blurb: "Updated program." }]) {
+    const revised = { ...raw, ...change };
+    assert.deepEqual(applyVerifiedEventFacts(revised), revised);
+  }
+});
+
 test("the December 18 gospel concert uses the choir's guest name and scheduled end", () => {
   const raw = {
     source: "City Newsletter", city: "mountain-view", venue: "Mountain View Center for the Performing Arts",

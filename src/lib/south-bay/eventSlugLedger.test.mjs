@@ -17,6 +17,56 @@ const ev = (over) => ({
   ...over,
 });
 
+test("Sharks links follow the same home game when the calendar switches sources", () => {
+  const game = ev({
+    id: "league", date: "2027-03-05", time: "7:00 PM", title: "Sharks vs. Avalanche",
+    category: "sports", source: "NHL", venue: "SAP Center", url: "https://www.nhl.com/sharks/schedule",
+  });
+  const ticket = ev({
+    id: "seller", date: game.date, time: game.time, title: "San Jose Sharks vs. Colorado Avalanche",
+    category: "sports", source: "Ticketmaster", venue: "SAP Center at San Jose",
+  });
+  const venue = ev({
+    ...game, id: "arena", source: "SAP Center", date: "2027-01-01", time: "1:00 PM",
+    title: "Sharks vs. Flyers — New Year's Day", url: "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
+  });
+  const ledger = retireSlugs({}, [ticket], [game], "2026-12-14");
+  const { redirects } = resolveRetired(ledger, [game], [], "2026-12-14");
+  assert.equal(redirects.get("2027-03-05-san-jose-sharks-vs-colorado-avalanche"), "2027-03-05-sharks-vs-avalanche");
+  assert.equal(findSuccessor(game, new Map([["seller", ticket]])), "seller");
+  for (const [record, title] of [[ticket, "San Jose Sharks vs. Philadelphia Flyers"], [game, "Sharks vs. Flyers"]]) {
+    const prior = { ...record, title, date: venue.date, time: venue.time };
+    assert.equal(findSuccessor(prior, new Map([["arena", venue]])), "arena");
+  }
+  const archived = { ...venue, title: "Sharks vs Kings — Healthcare Heroes", date: "2026-12-11", time: "7:00 PM" };
+  const prior = { ...game, title: "Sharks vs. Kings", date: archived.date };
+  assert.equal(findSuccessor(prior, new Map([["december", archived]])), "december");
+  for (const change of [
+    { date: "2027-03-29" }, { time: "6:00 PM" }, { time: null }, { title: "Sharks vs. Ducks" },
+    { venue: "Tech CU Arena" }, { category: "music" }, { city: "campbell" }, { source: "Another seller" },
+  ]) {
+    assert.equal(findSuccessor(ticket, new Map([["other", { ...game, ...change }]])), null);
+  }
+  assert.equal(findSuccessor(ticket, new Map([["one", game], ["two", { ...game, id: "other" }]])), null);
+  // A shared schedule URL by itself cannot establish the opponent.
+  assert.equal(findSuccessor(game, new Map([["other", { ...game, id: "other", title: "Sharks vs. Ducks" }]])), null);
+});
+
+test("the arena's October promotions identify only their verified Sharks opponents", () => {
+  for (const [date, time, title, team] of [
+    ["2026-10-01", "7:00 PM", "Home Opener", "Panthers"],
+    ["2026-10-03", "7:00 PM", "Opening Weekend", "Kings"],
+    ["2026-10-10", "1:00 PM", "Sharks x PWHL San Jose", "Oilers"],
+  ]) {
+    const arena = ev({ id: "arena", date, time, title, source: "SAP Center", venue: "SAP Center", category: "sports" });
+    const league = ev({ ...arena, id: "league", title: "Sharks vs. " + team, source: "NHL" });
+    assert.equal(findSuccessor(league, new Map([["game", arena]])), "game");
+    assert.equal(findSuccessor({ ...league, title: "Sharks vs. Ducks" }, new Map([["game", arena]])), null);
+    const later = "2027-10-01";
+    assert.equal(findSuccessor({ ...league, date: later }, new Map([["game", { ...arena, date: later }]])), null);
+  }
+});
+
 test("retired Symphony San Jose links follow only their own New Hope performance", () => {
   const slots = [
     ["2027-04-10", "2:30 PM", "c6b8f26e01b25b34", "c63176bf39888596"],

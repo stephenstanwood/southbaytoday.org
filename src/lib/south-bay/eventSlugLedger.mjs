@@ -214,6 +214,32 @@ function theaterName(venue) {
   return venue === "San Jose Center for the Performing Arts" ? "Center for the Performing Arts" : venue;
 }
 
+// The arena used only the promotion as the title for these three games.
+// Its URL for the Oilers game even says "kings". Keep the published slugs.
+// https://www.nhl.com/sharks/news/sharks-announce-2026-27-regular-season-schedule
+const SHARKS_PROMOTIONS = new Map([
+  ["2026-10-01/Home Opener", "Panthers"],
+  ["2026-10-03/Opening Weekend", "Kings"],
+  ["2026-10-10/Sharks x PWHL San Jose", "Oilers"],
+]);
+
+// Ticketmaster gives the visiting team's full name. The league uses its
+// nickname, and the arena can append a promotion after an em dash.
+function sharksOpponent(event) {
+  if (event.city !== "san-jose" || event.category !== "sports") return null;
+  if (event.source === "Ticketmaster" && event.venue === "SAP Center at San Jose") {
+    return /^San Jose Sharks vs\. (.+)$/.exec(event.title)?.[1];
+  }
+  if ((event.source === "NHL" || event.source === "SAP Center") && event.venue === "SAP Center") {
+    if (event.source === "SAP Center") {
+      const promotion = SHARKS_PROMOTIONS.get(event.date + "/" + event.title);
+      if (promotion) return promotion;
+    }
+    return /^Sharks vs\.? (.+?)(?: — .+)?$/.exec(event.title)?.[1];
+  }
+  return null;
+}
+
 /**
  * Find the live slug a retired listing should redirect to, if any.
  * @param {object} retired  snapshot from the ledger
@@ -232,6 +258,20 @@ export function findSuccessor(retired, live, { rolled = false } = {}) {
   const performanceId = PERFORMANCE_SUCCESSORS.get(retired.id);
   if (performanceId) {
     return sameDay.find(([, e]) => e.id === performanceId && e.time === retired.time)?.[0] ?? null;
+  }
+  const opponent = sharksOpponent(retired);
+  if (opponent) {
+    // Don't fall through to a shared season schedule when the game is gone.
+    const matches = sameDay.filter(([, e]) => {
+      if (!retired.time || e.time !== retired.time) return false;
+      const other = sharksOpponent(e);
+      if (!other) return false;
+      if (opponent === other) return true;
+      if (retired.source === "Ticketmaster" && e.source !== "Ticketmaster") return opponent.endsWith(" " + other);
+      if (e.source === "Ticketmaster" && retired.source !== "Ticketmaster") return other.endsWith(" " + opponent);
+      return false;
+    });
+    return matches.length === 1 ? matches[0][0] : null;
   }
   const billing = THEATER_BILLING.get(retired.source);
   if (retired.city === "san-jose" && billing?.test(retired.title)) {

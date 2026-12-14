@@ -406,6 +406,11 @@ const SEQUENCE_PATTERNS = [
       "gi",
     ),
   },
+  // "second matchup", "3rd home game". Only allow sports modifiers here
+  // so a "second grade board game" isn't treated as a numbered fixture.
+  {
+    re: /\b(?:second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|\d{1,2}(?:st|nd|rd|th))\s+(?:(?:home|away|road|regular-season|playoff|head-to-head)\s+){0,2}(?:game|matchup|match|contest|meet|bout)\b/gi,
+  },
   // "final performance", "opening night" — only a position claim when the
   // blurb also names the run the date supposedly opens or closes.
   {
@@ -1112,6 +1117,7 @@ export async function resolveEventBlurbs(events, opts = {}) {
     // newly generated sentence. Otherwise a prompt fix never heals old text.
     const group = occurrencesByKey.get(cacheKey(e)) || [e];
     const currentConflict = eventCopyFactConflict(e.blurb, e) || blurbTimeOfDayConflict(e.blurb, group)
+      || blurbSequencePositionConflict(e.blurb, group)
       || eventBlurbStyleConflict(e.blurb, e);
     if (currentConflict && !dryRun) delete e.blurb;
     const cached = cache.byKey[cacheKey(e)];
