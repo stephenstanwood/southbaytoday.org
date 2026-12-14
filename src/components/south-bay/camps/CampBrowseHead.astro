@@ -26,7 +26,7 @@ const { posted, price, ages, aid } = campListStats(programs);
 </header>
 <ul class="camps-page-stats" aria-label="Directory summary">
   <li><strong>{posted}</strong> with {LATEST_SEASON} dates</li>
-  {price && <li><strong>{price}</strong> published tuition</li>}
+  {price && <li><strong>{price}</strong> {LATEST_SEASON} tuition</li>}
   {ages && <li><strong>{ages}</strong></li>}
   <li><strong>{aid}</strong> with financial aid</li>
 </ul>

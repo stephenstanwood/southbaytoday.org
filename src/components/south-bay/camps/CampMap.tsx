@@ -66,7 +66,7 @@ function StreetPins({
   }, [pins, focus]);
   return (
     <>
-      {failed && <p role="status">Use the address selector below to browse locations.</p>}
+      {failed && <p role="status">The map didn’t load. Choose an address below to see its camps.</p>}
       <div className="camps-map-canvas" ref={container} aria-label="Map of matching camp locations" />
     </>
   );
@@ -112,18 +112,21 @@ export default function CampMap({ rows }: { rows: CampRow[] }) {
   if (failed)
     return (
       <p role="status">
-        Camp locations couldn’t load. <button onClick={() => setAttempt((n) => n + 1)}>Retry map</button>
+        Camp addresses couldn’t load. <button onClick={() => setAttempt((n) => n + 1)}>Try again</button>
       </p>
     );
   if (!locations) return <p role="status">Loading locations…</p>;
-  if (!sites.size) return <p>No address in these results.</p>;
+  if (!sites.size) return <p>None of these camps lists a street address.</p>;
   const address = sites.has(picked) ? picked : "";
   return (
     <div className="camps-map">
       {pins.length > 0 && <StreetPins pins={pins} focus={address} onPick={setPicked} />}
       <p>
-        {pins.length} of {sites.size} addresses have a street match. Pins are approximate. Pick a pin or
-        look up any address below.
+        {pins.length === sites.size
+          ? "Pick a pin or choose an address below to see its camps."
+          : pins.length
+            ? `${pins.length} of ${sites.size} addresses are on the map. Pick a pin or choose any address below to see its camps.`
+            : "Choose an address below to see its camps."}
       </p>
       <label className="camps-field">
         Camp location

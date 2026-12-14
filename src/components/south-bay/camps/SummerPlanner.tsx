@@ -178,7 +178,7 @@ export function SummerPlanner({
         {model.shared
           ? "You’re viewing a shared plan. Add these picks to this device or copy a link to share your changes."
           : model.storageFailed
-            ? "Device storage is unavailable. Copy a plan link to keep these picks."
+            ? "This browser can’t save your plan. Copy a plan link to keep these picks."
             : "Save camps, then choose sessions for each child. Your plan stays on this device."}
       </p>
       <div className="camps-plan-controls">
@@ -233,7 +233,7 @@ export function SummerPlanner({
                   {row ? (
                     <a href={`/camps/${id}`}>{row.name}</a>
                   ) : (
-                    <span>{id} (listing unavailable)</span>
+                    <span>A camp you saved is no longer listed</span>
                   )}
                   {row && (
                     <small>
@@ -246,7 +246,7 @@ export function SummerPlanner({
                   <label className="camps-field">
                     <span className="camps-sr">Choose a session for {row?.name}</span>
                     <select value="" onChange={(e) => assign(id, e.target.value)}>
-                      <option value="">Add session for child {child}</option>
+                      <option value="">Add a session for Child {child}</option>
                       {sessions.map(([s, e]) => (
                         <option key={s + e} value={s + "/" + e}>
                           {formatRange(s, e)}
@@ -255,7 +255,7 @@ export function SummerPlanner({
                     </select>
                   </label>
                 ) : (
-                  <small>No posted summer {index.latestSeason} session</small>
+                  <small>No {index.latestSeason} summer sessions posted yet</small>
                 )}
                 <button className="camps-clear" onClick={() => toggle(id)}>
                   Remove
@@ -316,8 +316,10 @@ export function SummerPlanner({
           : min === max
             ? formatCents(min)
             : `${formatCents(min)}–${formatCents(max)}`}
-        {missing > 0 && ` · ${missing} unpriced session${missing === 1 ? "" : "s"}`}. Each child’s
-        selected sessions count once. Fees and optional care are extra.
+        {missing > 0 &&
+          missing < costs.length &&
+          ` · ${missing} session${missing === 1 ? "" : "s"} without a price`}
+        . Fees and optional care are extra.
       </p>
     </section>
   );

@@ -204,7 +204,7 @@ function CityCampsPointer({ camps, cityName }: {
       <span className="city-camps-copy">
         <strong>{camps.count} {camps.summer ? "summer" : "school-break"} camp program{camps.count === 1 ? "" : "s"} in {cityName}</strong>
         <span>
-          {camps.posted > 0 ? `${camps.posted} with ${camps.season} dates` : `${camps.season} dates pending`}
+          {camps.posted > 0 ? `${camps.posted} with ${camps.season} dates` : `No ${camps.season} dates posted yet`}
           {camps.topics.length > 0 ? ` · ${camps.topics.join(", ")}` : ""}
         </span>
       </span>

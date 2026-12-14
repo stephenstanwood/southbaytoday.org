@@ -28,7 +28,7 @@ export function campRegistration(p: Program) {
   const registration = sourceFor(p, "registration")?.url;
   const direct = [registration, p.url].find((url) => url && directRegistration(url));
   const portal = sourceFormat(p.url) ? BROCHURE_PORTALS[p.operatorSlug] : undefined;
-  if (direct) return { href: direct, label: "Registration" };
+  if (direct) return { href: direct, label: "Registration page" };
   if (portal) return { href: portal, label: "City registration portal" };
   return null;
 }

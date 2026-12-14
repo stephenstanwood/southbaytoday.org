@@ -50,7 +50,7 @@ export const SORTS = {
   soonest: "Soonest first",
   price: "Lowest weekly cost",
   name: "A to Z",
-  opening: "Opening soon",
+  opening: "Registration date",
 };
 export const CARE = { fullDay: "Full day", halfDay: "Half day", extendedCare: "Extended care" };
 export type Filters = {

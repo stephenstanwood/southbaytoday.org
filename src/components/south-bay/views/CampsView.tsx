@@ -351,6 +351,11 @@ function CampCard({
   const registration = latest || upcoming ? formatRegistration(row.opens, row.deadline, todayIso, row.deadlineTime) : null;
   const topic = artTopic(row.name, row.topics);
   const dates = row.sessions?.length ? formatSessions(row.sessions, row.season) : row.dateSummary;
+  const ages = row.ages ? formatAges(row.ages, row.grades) : "Ages not stated";
+  // A variant that only repeats the age line ("Ages 5–8") would print it twice.
+  const where = [row.venue, row.variant]
+    .filter((s, i, a) => s && s !== ages && a.indexOf(s) === i)
+    .join(" · ");
 
   return (
     <article className="camps-card" data-color={(topic && TOPIC_COLOR[topic]) || "violet"}>
@@ -363,7 +368,7 @@ function CampCard({
         <p className="camps-card-kicker">
           {!latest && (
             <span className="camps-archive">
-              {row.season} {upcoming ? "dates" : "archive"}
+              {row.season} {upcoming ? "dates" : "details"}
             </span>
           )}
           {row.topics.map((t) => TOPIC_LABELS[t] ?? t).join(" · ")}
@@ -380,15 +385,11 @@ function CampCard({
           {index.cities.find((c) => c.slug === row.city)?.name}
         </p>
 
-        {(row.variant || row.venue) && (
-          <p className="camps-card-where">
-            {[row.venue, row.variant].filter((s, i, a) => s && a.indexOf(s) === i).join(" · ")}
-          </p>
-        )}
+        {where && <p className="camps-card-where">{where}</p>}
         <ul className="camps-card-facts">
-          <li>{row.ages ? formatAges(row.ages, row.grades) : "Ages not stated"}</li>
+          <li>{ages}</li>
           <li className={dates ? undefined : "is-missing"}>
-            {dates ?? `${row.season} dates not posted yet`}
+            {dates ?? (latest ? `${row.season} dates not posted yet` : "No dates posted")}
           </li>
           {price && <li className="camps-card-price">{price}</li>}
           {weekly && row.weeklyCents != null && row.price?.[2] !== "week" && row.weeklyCents > 0 && (
@@ -512,9 +513,12 @@ function StillToCheck({ index }: { index: CampIndex }) {
   return (
     <section className="camps-section camps-check" aria-labelledby="camps-check-title">
       <h2 id="camps-check-title" className="camps-h3">
-        Still on our list for {index.latestSeason}
+        More camps to check
       </h2>
-      <p>Last summer's camps we haven't gathered yet. Their own pages have the latest.</p>
+      <p>
+        These camps ran last summer and aren’t in the directory yet. Check their own pages for{" "}
+        {index.latestSeason} dates.
+      </p>
       <ul>
         {index.stillToCheck.map((c) => (
           <li key={c.url + c.name}>
@@ -550,9 +554,10 @@ function Method({ index }: { index: CampIndex }) {
   return (
     <footer className="camps-method">
       <p>
-        Every listing links to the camp page it came from and the day we checked it
-        {index.checkedThrough ? ` (latest: ${fullDate(index.checkedThrough)})` : ""}. An archive label
-        shows the year a camp published those details.{" "}
+        Every camp page here shows where each detail came from and the day we checked it
+        {index.checkedThrough ? ` (most recently ${fullDate(index.checkedThrough)})` : ""}. Listings
+        marked “{index.latestSeason - 1} details” still show last year’s dates and prices, so check the
+        camp’s own page for {index.latestSeason}.{" "}
         <button
           type="button"
           className="camps-method-link"
@@ -743,7 +748,7 @@ export default function CampsView({ buildDayPt, seed }: { buildDayPt?: string; s
     ["posted", "Dates posted"],
     ["aid", "Financial aid"],
     ["overnight", "Overnight"],
-    ["opening", "Opening soon"],
+    ["opening", "Sign-up opens soon"],
   ] as const)
     if (filters[key]) active.push([label, { [key]: false }]);
   const openPlan = () => {
@@ -903,7 +908,7 @@ export default function CampsView({ buildDayPt, seed }: { buildDayPt?: string; s
               aria-pressed={filters.opening}
               onClick={() => change({ opening: !filters.opening })}
             >
-              Opening soon
+              Sign-up opens soon
             </button>
           )}
         </div>
@@ -929,7 +934,7 @@ export default function CampsView({ buildDayPt, seed }: { buildDayPt?: string; s
                   key={w.start}
                   aria-pressed={filters.week.includes(w.start)}
                   disabled={!weekCounts[i] && !filters.week.includes(w.start)}
-                  aria-label={`${w.label}: ${weekCounts[i]} programs`}
+                  aria-label={`${w.label}: ${weekCounts[i]} ${weekCounts[i] === 1 ? "program" : "programs"}`}
                   onClick={() => change({ week: toggleItem(filters.week, w.start) })}
                 >
                   <span className="camps-week-bar" aria-hidden="true">
@@ -957,14 +962,14 @@ export default function CampsView({ buildDayPt, seed }: { buildDayPt?: string; s
         )}
         {filters.age && filters.age !== "unknown" && (
           <p className="camps-filter-note">
-            Grade-based listings use typical school ages. Choose “Ages not stated” to browse camps
-            without a published range.
+            Camps that list grades instead of ages match the usual ages for those grades. To see camps
+            that don’t list ages, choose “Ages not stated.”
           </p>
         )}
         {((filters.budget && filters.budget !== "free") || filters.sort === "price") && (
           <p className="camps-filter-note">
-            Weekly comparisons use the lowest published tuition with a comparable weekly rate. Session
-            prices are shown on each card.
+            Weekly prices use each camp’s lowest posted tuition. For a longer session, the card shows one
+            week’s share (≈). Camps priced only by the day have no weekly price.
           </p>
         )}
         <div className="camps-view-switch">
@@ -999,7 +1004,10 @@ export default function CampsView({ buildDayPt, seed }: { buildDayPt?: string; s
             <p>Remove a filter or choose another week.</p>
             {leads.length > 0 && (
               <div className="camps-search-leads">
-                <p>These providers publish their own updates while we verify their listings.</p>
+                <p>
+                  These camps match your search but aren’t in the directory yet. Check their own pages
+                  for details.
+                </p>
                 {leads.map((lead) => (
                   <a
                     key={lead.url + lead.name}

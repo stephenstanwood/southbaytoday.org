@@ -47,6 +47,8 @@ export function campRates(p: Program, today: string) {
   const regularWeek = dayLengths.some((length) => /^(?:[5-7] days|1 week)$/.test(length));
   const sections: Record<string, DisplayRate[]> = {
     "Short weeks": [],
+    // A single-day camp’s price is its day rate, not a discount or a fee.
+    "Day and drop-in rates": [],
     "Extended care rates": [],
     "Discounts, fees and other rates": [],
     "More tuition rates": [],
@@ -60,6 +62,7 @@ export function campRates(p: Program, today: string) {
     const text = normalizedDate(label);
     if (rate.kind === "care" || CARE.test(label)) sections["Extended care rates"].push(item);
     else if (regularWeek && shortDates.some((date) => text.includes(date))) sections["Short weeks"].push(item);
+    else if (rate.kind === "drop-in") sections["Day and drop-in rates"].push(item);
     else if (rate.kind && (!EARLY.test(label) || rate.kind !== "discount")) sections["Discounts, fees and other rates"].push(item);
     else tuition.push(item);
   });

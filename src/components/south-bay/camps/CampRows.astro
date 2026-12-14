@@ -3,7 +3,7 @@
 // as a small disc, links to its /camps/<id> page, and has ages, dates and price
 // on the line below.
 import { LATEST_SEASON, addressLines, programLine, type Program } from "../../../lib/south-bay/campFinder";
-import { TOPIC_ART, TOPIC_COLOR, TOPIC_LABELS, artTopic } from "../../../lib/south-bay/campFormat";
+import { TOPIC_ART, TOPIC_COLOR, TOPIC_LABELS, artTopic, formatAges } from "../../../lib/south-bay/campFormat";
 import { CAMP_TERM_LABELS } from "../../../lib/south-bay/campPages";
 import { normalizeName } from "../../../lib/south-bay/normalizeName";
 import { todayPT } from "../../../lib/south-bay/useTodayPT";
@@ -29,7 +29,9 @@ const today = todayPT();
       ...p.topics.map((t) => TOPIC_LABELS[t] ?? t), ...addressLines(p),
     ].filter(Boolean).join(" ").normalize("NFD").replace(/\p{M}/gu, "")) : undefined;
     const term = p.term && p.term !== "summer" ? CAMP_TERM_LABELS[p.term] : null;
-    const variant = [p.variant, p.venue].find((value) => value && !p.name.toLowerCase().includes(value.toLowerCase()));
+    // A variant that only repeats the age line ("Ages 8–14") gives way to the venue.
+    const ageLine = formatAges(p.ages ? [p.ages.min, p.ages.max] : null, p.ages?.unit === "grades");
+    const variant = [p.variant, p.venue].find((value) => value && value !== ageLine && !p.name.toLowerCase().includes(value.toLowerCase()));
     return (
       <li
         data-color={(topic && TOPIC_COLOR[topic]) || "violet"}
@@ -47,7 +49,7 @@ const today = todayPT();
           {variant && <p class="camps-row-variant">{variant}</p>}
           <p>{[
             // An older season with a session still ahead (December's winter break) is current.
-            p.season !== LATEST_SEASON ? `${p.season} ${p.sessions.some((s) => s.end >= today) ? "dates" : "archive"}` : null,
+            p.season !== LATEST_SEASON ? `${p.season} ${p.sessions.some((s) => s.end >= today) ? "dates" : "details"}` : null,
             term,
             showOperator ? p.operator : null,
             showCity ? p.city : null,
