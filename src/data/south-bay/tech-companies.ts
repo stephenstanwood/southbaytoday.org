@@ -482,6 +482,8 @@ export const CHART_DATA = RANKED_TECH_EMPLOYERS
 export interface SccTechSpotlight {
   id: string;
   name: string;
+  // Cite the current headquarters or identify the local office in the
+  // profile. Older funding announcements can predate a move.
   city: string;
   category: TechCategory | "medtech" | "eda";
   stage: "public" | "startup" | "growth";
@@ -892,13 +894,18 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
     url: "https://lambda.com",
     employeesNote: "",
   },
+  // The June 2025 release used Mountain View. The July 2026 release names
+  // Sunnyvale as headquarters and gives the customer count for automakers.
+  // The $600M covered both the Series F and the tender offer.
+  // https://www.appliedintuition.com/press-releases/applied-intuition-launches-dana
+  // https://www.appliedintuition.com/press-releases/series-f
   {
     id: "applied-intuition",
     name: "Applied Intuition",
-    city: "Mountain View",
+    city: "Sunnyvale",
     category: "software",
     stage: "growth",
-    tagline: "Simulation and testing software for autonomous vehicles. Used by Ford, GM, Mercedes, Toyota, and most major AV/ADAS programs to validate self-driving systems before they hit the road. Valued at $15B after a $600M Series F in June 2025.",
+    tagline: "Applied Intuition makes simulation and testing software for autonomous vehicles. The company says it works with 18 of the top 20 automakers worldwide. Its June 2025 Series F and tender offer totaled $600M at a $15B valuation.",
     color: "#0052cc",
     url: "https://appliedintuition.com",
     // https://www.appliedintuition.com/careers counts engineers only.
@@ -1163,7 +1170,8 @@ export interface RecentlyFunded {
   // to show it on the card and exclude it from the annual total raised.
   // Use "Undisclosed" for cumulative funding, offering targets, interim sales,
   // or deals that combine new capital with share resales without a breakdown.
-  // Give a separately announced extension its own ID and count only new money.
+  // Give each separately announced extension its own ID and count only
+  // the new money. A series total can include financings from earlier years.
   amount: string;
   // Funding announcement date, not the coverage or correction date.
   // ISO YYYY-MM-DD; use YYYY-MM-01 when only the month is known.
@@ -3905,29 +3913,39 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#7c3aed",
     url: "https://neocognition.ai",
   },
-  // Note: this entry was the April 21 2026 "$76M Series B ext." card, updated in
-  // place on 2026-08-12 rather than duplicated. The August 10 announcement is a
-  // further extension of the SAME Series B — the release is headlined "Point2
-  // Completes $136M Series B Funding" and gives a cumulative total, not a
-  // separate raise, so a second card would restate money the April card already
-  // counted. Keep one card with the current total. The release datelines "SAN
-  // JOSE, Calif., August 10, 2026" and the About boilerplate says San José.
-  // A WOWTALE write-up (Aug 12) claims "$80M extension, $140M cumulative";
-  // that conflicts with the company's own release on both numbers — primary
-  // source wins, so $136M total stands. The release does not break out how much
-  // of the $136M is new money in this tranche, so don't invent a delta figure.
+  // Both 2026 announcements are datelined San Jose. Point2's 2024 release
+  // confirms its headquarters. It raised $22M in 2022 and $22.6M in 2024.
+  // https://point2tech.com/point2-technology-announces-22m-investment-to-deliver-the-next-generation-of-data-center-and-5g-connectivity-solutions/
+  // https://point2tech.com/point2-tech-secures-23-million-series-b-boost-from-bosch-ventures-and-molex-to-revolutionize-multi-terabit-interconnect-for-ai-and-automotive/
+  // CB Insights lists $31.4M in April and $60M in August. These reconcile
+  // with Point2's $76M and $136M cumulative totals. Axios confirms August.
+  // https://www.cbinsights.com/investor/umc-capital
+  // https://www.axios.com/pro/all-deals/2026/08/10/pro-rata-premium-first-look-point2-bowman-jazz
+  {
+    id: "point2-technology-apr-2026",
+    name: "Point2 Technology",
+    city: "San José",
+    category: "chip",
+    round: "Series B extension",
+    amount: "$31.4M",
+    date: "2026-04-21",
+    tagline:
+      "San José’s Point2 makes chips that send data between AI processors using radio signals carried through plastic waveguides. Maverick Silicon led the April extension, joined by NVIDIA’s NVentures and UMC Capital. CB Insights puts the new investment at $31.4M. That brought Point2’s Series B funding to $76M in April.",
+    color: "#0284c7",
+    url: "https://point2tech.com/point2-secures-investment-from-maverick-silicon-with-participation-from-nventures-and-umc/",
+  },
   {
     id: "point2-technology",
     name: "Point2 Technology",
     city: "San José",
     category: "chip",
-    round: "Series B",
-    amount: "$136M",
+    round: "Series B extension",
+    amount: "$60M",
     date: "2026-08-10",
     tagline:
-      "Inside an AI rack, the copper cables tying accelerators together are running out of room — push the data rate up and the reach collapses, so racks get denser and hotter to keep the wires short. Point2's e-Tube platform sends that traffic as radio through a plastic waveguide instead of as electrical signal down copper, which its chips drive at roughly ten times the reach at a third of the power with near-zero added latency. It closed out a $136M Series B on August 10, adding a further extension led by Korea's LB Investment with Arm coming in as a new strategic investor and Maverick Silicon following on, alongside an existing roster that includes NVIDIA's NVentures, UMC Capital, Molex, and Bosch Ventures. The money goes to engineering, systems, operations, and go-to-market as the company commercializes three form factors — Active RF Cables plus near-packaged and co-packaged e-Tube — for the next generation of rack-scale compute.",
+      "LB Investment led Point2’s $60M August extension, bringing the Series B total to $136M. Arm joined as a new investor and Maverick Silicon invested again. Point2 plans to use the money to bring its e-Tube data center connections to market. The company says its cables reach ten times as far as copper cables and use about a third as much power as optical cables.",
     color: "#0284c7",
-    url: "https://point2tech.com",
+    url: "https://point2tech.com/point2-completes-136m-series-b-funding-with-arm-lb-investment-and-maverick-silicon/",
   },
   {
     id: "creao-ai",

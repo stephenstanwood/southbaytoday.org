@@ -162,6 +162,7 @@ export const TECH_LOGO_MANIFEST: Record<string, string> = {
   "paypal": "/logos/paypal.png",
   "piston": "/logos/piston.png",
   "point2-technology": "/logos/point2-technology.png",
+  "point2-technology-apr-2026": "/logos/point2-technology.png",
   "pomo": "/logos/pomo.png",
   "primemas": "/logos/primemas.png",
   "proception": "/logos/proception.ico",

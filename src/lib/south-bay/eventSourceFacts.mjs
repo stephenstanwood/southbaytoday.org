@@ -2110,6 +2110,16 @@ const CORRECTIONS = [
       copyReplacements: [
         [/\s*\bStart time not listed in the newsletter\./gi, ""],
         [/\s*\bCardinal Friday tickets are 25% off\./gi, ""],
+        // Stanford Athletics' December 9 and 11 notices specify new toys.
+        // The earlier newsletter and cached preview only said unwrapped.
+        ...(slug === "san-jose-state-4od63v" ? [
+          ["Fans attending the Stanford vs. San Jose State men's basketball game are invited to bring an unwrapped toy (newborn to 12 years old) and drop it off at the doors for the holiday toy drive.",
+            "Fans can contribute to the holiday toy drive at the Stanford vs. San Jose State men's basketball game. At the doors, drop off a new, unwrapped toy for a child age 12 or younger."],
+          ["basketball and drop an unwrapped toy for ages newborn to 12 at the doors.",
+            "basketball. At the doors, you can drop off a new, unwrapped toy for a child age 12 or younger."],
+          ["an unwrapped toy (newborn to 12 years old)", "a new, unwrapped toy for a child age 12 or younger"],
+          ["an unwrapped toy for a child age 12 or younger", "a new, unwrapped toy for a child age 12 or younger"],
+        ] : []),
       ],
     };
   }),

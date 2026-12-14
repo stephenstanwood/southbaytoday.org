@@ -53,6 +53,7 @@ export const SHARED_LOGO_GROUPS = [
   ["vinci", "vinci-series-b"],
   ["reliable-robotics", "reliable-robotics-series-d-extension"],
   ["upscale-ai", "upscale-ai-series-a"],
+  ["point2-technology", "point2-technology-apr-2026"],
   // Same company on two surfaces: the "Smaller, But Notable" spotlight card and
   // its Recently Funded round card. Converged once the spotlight entry started
   // resolving off sambanova.ai instead of Wikipedia — same brand, so this is the

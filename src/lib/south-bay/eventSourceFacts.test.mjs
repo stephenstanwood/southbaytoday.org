@@ -153,6 +153,31 @@ test("Stanford's conflicting holiday giveaway descriptions do not promise a spec
   assert.deepEqual(applyVerifiedEventFacts(unrelated), unrelated);
 });
 
+test("Stanford's December 18 toy drive requests new, unwrapped toys in both the listing and preview", async () => {
+  const game = {
+    date: "2026-12-18", time: "7:00 PM", venue: "Maples Pavilion", source: "City Newsletter",
+    url: "https://tickets.gostanford.com/events/mens-basketball-vs-san-jose-state-4od63v",
+    title: "Holiday Toy Drive: Stanford vs. San Jose State",
+    description: "Fans attending the Stanford vs. San Jose State men's basketball game are invited to bring an unwrapped toy (newborn to 12 years old) and drop it off at the doors for the holiday toy drive.",
+    blurb: "Watch Stanford take on San Jose State in men's basketball and drop an unwrapped toy for ages newborn to 12 at the doors.",
+  };
+  const earlier = polishReviewedEventCopy(game);
+  for (const listing of [{ ...game }, { ...earlier }]) {
+    await resolveEventBlurbs([listing], { enabled: false });
+    const published = polishReviewedEventCopy(listing);
+    for (const field of ["description", "blurb"]) {
+      assert.equal(published[field], earlier[field].replace("an unwrapped toy", "a new, unwrapped toy"));
+    }
+    assert.deepEqual(applyVerifiedEventFacts(published), published);
+  }
+  for (const change of [{ date: "2026-12-19" }, { url: "https://example.org" }, { source: "Another publisher" }]) {
+    const other = { ...game, ...change };
+    assert.deepEqual(applyVerifiedEventFacts(other), other);
+  }
+  const revised = earlier.blurb.replace("age 12", "age 10");
+  assert.equal(applyVerifiedEventFacts({ ...earlier, blurb: revised }).blurb, revised);
+});
+
 test("Sunnyvale's baking class uses estimated fees, its room and its 50+ audience", () => {
   const raw = {
     date: "2027-01-21", title: "Baking Demonstration: Brown Butter Chocolate Chip Cookies",
