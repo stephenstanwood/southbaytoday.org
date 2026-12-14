@@ -6729,6 +6729,16 @@ export async function deriveBiblioRegistration(ev, start, end, now, libraryId, o
     ? resolveRegistrationClosesBy(ev, start, end)
     : null;
 
+  // Educational Park's signup panel closes at the start of bingo, a day
+  // after the feed cutoff. Preserve explicit closures and let the verified
+  // attendance rule flag the conflicting walk-in instructions.
+  // https://sjpl.bibliocommons.com/v2/events/6abc1962035faf0033d92bd8
+  if (libraryId === "sjpl" && ev.id === "6abc1962035faf0033d92bd8"
+      && registration === REGISTRATION_REQUIRED && start.toISOString() === "2026-12-15T18:30:00.000Z"
+      && closesBy?.toISOString() === "2026-12-14T18:30:00.000Z") {
+    closesBy = start;
+  }
+
   const info = ev.definition?.registrationInfo;
   const hasEarlyBiblioCutoff = (registration === REGISTRATION_REQUIRED || registration === REGISTRATION_FULL)
     && info?.provider === "BIBLIO_EVENTS" && info.waitlistEnabled === true
@@ -10642,7 +10652,10 @@ async function fetchSanJoseTheatersEvents({ previousEvents = readJsonFile(OUT_PA
           continue;
         }
 
-        const description = truncate(stripBareUrls(copy));
+        // A leading ticket notice can leave the excerpt with no program
+        // details after truncation. Keep the notice in attendanceNote below.
+        const programCopy = copy.replace(/^(?:Please note:\s*)?A ticket(?:ing)? link is coming soon[!.]\s+(?=\S)/i, "");
+        const description = truncate(stripBareUrls(programCopy));
         const categories = stripHtml(item.categories || "");
         // The venue lists admission restrictions after the short description.
         const minimumAge = Number(copy.match(/\bstrictly for audiences aged (\d{1,2}) and (?:above|older|up)\b/i)?.[1] ?? 0);

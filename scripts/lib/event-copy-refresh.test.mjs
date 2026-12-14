@@ -1502,7 +1502,11 @@ test("bookstore and library copy keeps updated discounts, dates, age limits, and
 
 test("NeuroSphere's reviewed preview survives the library grade conflict correction", () => {
   const row = tutoringAndPerformances.cases.find(item => item.events[0].title.startsWith("NeuroSphere:"));
-  const event = { ...row.events[0], source: row.source, blurb: row.refreshed };
+  const event = {
+    ...row.events[0], source: row.source, blurb: row.refreshed,
+    title: "Neurosphere: Neuroscience and More! Grades 3-8",
+    description: "Learn about the brain. This program is open for 2nd-7th graders only.",
+  };
   const verified = applyVerifiedEventFacts(event);
   assert.equal(verified.blurb, row.reviewed);
   assert.match(verified.attendanceNote, /grades 3–8.*grades 2–7 only/);

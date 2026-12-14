@@ -784,6 +784,16 @@ test("announced theater performances omit unverified offers until the booking li
   assert.equal(pending.time, "8:00 PM");
   assert.equal(pending.occurrenceEvidence.sourceUrl, url);
 
+  const { events: [noticeFirst] } = await runWith({ ...routes, [url]: detailPage({
+    ...details, bookable: false,
+    copy: "<p><strong>Please Note:</strong> A ticketing link is coming soon!</p>" +
+      "<p>Jess Lee brings her tour to San Jose Civic.</p>" + "<p>Additional program details.</p>".repeat(8),
+  }) });
+  assert.match(noticeFirst.description, /^Jess Lee brings her tour/);
+  assert.equal(noticeFirst.attendanceNote, pending.attendanceNote);
+  assert.equal(noticeFirst.cost, null);
+  assert.equal(noticeFirst.id, pending.id);
+
   const { events: [bookable] } = await runWith({ ...routes, [url]: detailPage(details) });
   assert.equal(bookable.id, pending.id);
   assert.equal(bookable.cost, "paid");

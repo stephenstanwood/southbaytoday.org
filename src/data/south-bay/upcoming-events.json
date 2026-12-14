@@ -4284,18 +4284,20 @@
       "time": "7:45 PM",
       "endTime": null,
       "venue": "Mission Santa Clara de Asís",
-      "address": "",
+      "address": "500 El Camino Real, Santa Clara, CA 95053",
       "city": "santa-clara",
       "category": "music",
-      "cost": "",
-      "description": "Candlelight: Tribute to Queen brings the music of Queen to Mission Santa Clara de Asís in San José, played live by a string quartet under the glow of hundreds of candles. Get your tickets now.",
+      "cost": "paid",
+      "description": "Candlelight: Tribute to Queen brings the music of Queen to Mission Santa Clara de Asís in Santa Clara, played live by a string quartet under the glow of hundreds of candles. Get your tickets now.",
       "url": "https://events.scu.edu/center-for-spirituality-and-faith/event/535476-candlelight-concert-tribute-to-queen",
       "source": "Santa Clara University",
       "kidFriendly": false,
       "audienceAge": "all",
       "blurb": "Hear a string quartet play Queen's music by the glow of hundreds of candles inside the historic mission.",
       "image": "https://events.scu.edu/live/image/gid/20/width/1260/height/630/crop/1/10993_Mission_Santa_Clara.jpg",
-      "firstSeenAt": "2026-12-14T21:44:50.096Z"
+      "firstSeenAt": "2026-12-14T21:44:50.096Z",
+      "registration": "required",
+      "attendanceNote": "Buy tickets through Fever before you arrive. Ages 8 and up. An adult must accompany anyone under 16."
     },
     {
       "id": "sanjosetheaters-35d5183ac2536012",
@@ -5258,10 +5260,10 @@
       "time": "5:30 PM",
       "endTime": null,
       "venue": "Mission Santa Clara de Asís",
-      "address": "",
+      "address": "500 El Camino Real, Santa Clara, CA 95053",
       "city": "santa-clara",
       "category": "music",
-      "cost": "",
+      "cost": "paid",
       "description": "Candlelight concerts bring live music to an extraordinary setting, lit by hundreds of candles.",
       "url": "https://events.scu.edu/center-for-spirituality-and-faith/event/535475-candlelight-concert-tribute-to-taylor-swift",
       "source": "Santa Clara University",
@@ -5269,7 +5271,9 @@
       "audienceAge": "all",
       "blurb": "Hear live music in a candlelit setting, with the songs of Taylor Swift as the program.",
       "image": "https://events.scu.edu/live/image/gid/20/width/1260/height/630/crop/1/10993_Mission_Santa_Clara.jpg",
-      "firstSeenAt": "2026-12-14T21:44:50.096Z"
+      "firstSeenAt": "2026-12-14T21:44:50.096Z",
+      "registration": "required",
+      "attendanceNote": "Buy tickets through Fever before you arrive. Ages 8 and up. An adult must accompany anyone under 16."
     },
     {
       "id": "gamblegarden-953121f68fa7578c",
@@ -10545,7 +10549,7 @@
       "registration": "required",
       "category": "education",
       "cost": "free",
-      "description": "Come join the teen-led group NeuroSphere! NeuroSphere is a community for curious 2nd-8th graders about medicine! Learn the basics of how the brain works, test your brainpower with hands-on activities, and hear about career opportunities. There will be snacks; feel free to bring a friend! We're a group of high school students driven by a passion for neuroscience and the wonders of the brain. Our mission is to inspire curiosity and spark a love for science in younger students by creating engaging, hands-on learning experiences. Through NeuroSphere, we hope to share our knowledge, connect with the community, and encourage the next generation of scientists and innovators! Questions? Email neurosphereyouth@gmail.com This program is open for 2nd-8th graders only.",
+      "description": "Come join the teen-led group NeuroSphere! Learn the basics of how the brain works, test your brainpower with hands-on activities, and hear about career opportunities. There will be snacks; feel free to bring a friend! We're a group of high school students driven by a passion for neuroscience and the wonders of the brain. Our mission is to inspire curiosity and spark a love for science in younger students by creating engaging, hands-on learning experiences. Through NeuroSphere, we hope to share our knowledge, connect with the community, and encourage the next generation of scientists and innovators! Questions? Email neurosphereyouth@gmail.com.",
       "sourceAudiences": [
         "Teens (14-18)",
         "Tweens (11-13)"
@@ -10554,7 +10558,7 @@
       "source": "Palo Alto City Library",
       "kidFriendly": true,
       "blurb": "Learn how the brain works and test your brainpower with hands-on activities led by teens from NeuroSphere.",
-      "attendanceNote": "The library's title lists grades 3–8, but its description says grades 2–7 only. Confirm eligibility with Mitchell Park Library.",
+      "attendanceNote": "The library's title lists grades 3–8, but its description says grades 2–8 only. Confirm eligibility with Mitchell Park Library.",
       "audienceAge": "kids",
       "photoRef": "places/ChIJ87Nodmm6j4ARiEJRRlTJ9fQ/photos/AV-0GLf9iEmp3VbKrNzfO2E8ILglUFSirugHhpuZAr7dDdvN94arZxooT35PT5gx3Mb88qxD7S_UcSt4_-xHlku02zUNgztwQRtqQmzE5GdkoG7nUMDsw0nhwsznlFaQkLVMu83EX07KTtwu6w_8-GQo3B__lIlGAs_d16zn2sNoofK_GqVs_A8Zc-zJx0SP-7Z2a9_Rqwp53jvGoXq4WiaNwMbLC6iIeSDdk9JL30pBS79uaaZELOg3HOeI_r9MXlpHXgyssqhc7P30ds1acTMZOop5Z_NZpAjILHtorkJyUMGZe-8RRgtVgokkDS7sb4eDlCttaAcm90_Q5DJCQ0hA5qbCHJ4ZGX-RdM8RMalnonsXN4DKJvO7dmCMSJf_7lzb6u6_FGi6bktM3uFs6qDIf3sWfqQ",
       "firstSeenAt": "2026-10-17T02:21:15.896Z"
@@ -12108,7 +12112,7 @@
     },
     {
       "id": "paloalto-6b203be4c3c08a00336bfe8a",
-      "title": "Neurosphere: Neuroscience and More! Grades 3-8",
+      "title": "NeuroSphere: Neuroscience and More!",
       "date": "2027-01-10",
       "displayDate": "Sun, Jan 10",
       "time": "11:00 AM",
@@ -12119,7 +12123,7 @@
       "registration": "required",
       "category": "education",
       "cost": "free",
-      "description": "Come join the teen-led group NeuroSphere! NeuroSphere is a community for curious 2nd-8th graders about medicine! Learn the basics of how the brain works, test your brainpower with hands-on activities, and hear about career opportunities. There will be snacks; feel free to bring a friend! We're a group of high school students driven by a passion for neuroscience and the wonders of the brain. Our mission is to inspire curiosity and spark a love for science in younger students by creating engaging, hands-on learning experiences. Through NeuroSphere, we hope to share our knowledge, connect with the community, and encourage the next generation of scientists and innovators! Questions? Email neurosphereyouth@gmail.com This program is open for 2nd-8th graders only.",
+      "description": "Come join the teen-led group NeuroSphere! Learn the basics of how the brain works, test your brainpower with hands-on activities, and hear about career opportunities. There will be snacks; feel free to bring a friend! We're a group of high school students driven by a passion for neuroscience and the wonders of the brain. Our mission is to inspire curiosity and spark a love for science in younger students by creating engaging, hands-on learning experiences. Through NeuroSphere, we hope to share our knowledge, connect with the community, and encourage the next generation of scientists and innovators! Questions? Email neurosphereyouth@gmail.com.",
       "sourceAudiences": [
         "Teens (14-18)",
         "Tweens (11-13)"
@@ -12128,9 +12132,10 @@
       "source": "Palo Alto City Library",
       "kidFriendly": true,
       "audienceAge": "kids",
-      "blurb": "Learn the basics of brain function with teen-led NeuroSphere, plus hands-on activities that test your brainpower and an intro to future careers in medicine.",
+      "blurb": "Learn how the brain works and test your brainpower with hands-on activities led by teens from NeuroSphere.",
       "photoRef": "places/ChIJ87Nodmm6j4ARiEJRRlTJ9fQ/photos/AV-0GLf9iEmp3VbKrNzfO2E8ILglUFSirugHhpuZAr7dDdvN94arZxooT35PT5gx3Mb88qxD7S_UcSt4_-xHlku02zUNgztwQRtqQmzE5GdkoG7nUMDsw0nhwsznlFaQkLVMu83EX07KTtwu6w_8-GQo3B__lIlGAs_d16zn2sNoofK_GqVs_A8Zc-zJx0SP-7Z2a9_Rqwp53jvGoXq4WiaNwMbLC6iIeSDdk9JL30pBS79uaaZELOg3HOeI_r9MXlpHXgyssqhc7P30ds1acTMZOop5Z_NZpAjILHtorkJyUMGZe-8RRgtVgokkDS7sb4eDlCttaAcm90_Q5DJCQ0hA5qbCHJ4ZGX-RdM8RMalnonsXN4DKJvO7dmCMSJf_7lzb6u6_FGi6bktM3uFs6qDIf3sWfqQ",
-      "firstSeenAt": "2026-12-14T21:44:50.096Z"
+      "firstSeenAt": "2026-12-14T21:44:50.096Z",
+      "attendanceNote": "The library's title lists grades 3–8, but its description says grades 2–8 only. Confirm eligibility with Mitchell Park Library."
     },
     {
       "id": "sccl-693755986724c63d00e5f0bf",
@@ -13559,7 +13564,7 @@
     },
     {
       "id": "paloalto-6b203be4c3c08a00336bfe8b",
-      "title": "Neurosphere: Neuroscience and More! Grades 3-8",
+      "title": "NeuroSphere: Neuroscience and More!",
       "date": "2027-02-07",
       "displayDate": "Sun, Feb 7",
       "time": "11:00 AM",
@@ -13570,7 +13575,7 @@
       "registration": "required",
       "category": "education",
       "cost": "free",
-      "description": "Come join the teen-led group NeuroSphere! NeuroSphere is a community for curious 2nd-8th graders about medicine! Learn the basics of how the brain works, test your brainpower with hands-on activities, and hear about career opportunities. There will be snacks; feel free to bring a friend! We're a group of high school students driven by a passion for neuroscience and the wonders of the brain. Our mission is to inspire curiosity and spark a love for science in younger students by creating engaging, hands-on learning experiences. Through NeuroSphere, we hope to share our knowledge, connect with the community, and encourage the next generation of scientists and innovators! Questions? Email neurosphereyouth@gmail.com This program is open for 2nd-8th graders only.",
+      "description": "Come join the teen-led group NeuroSphere! Learn the basics of how the brain works, test your brainpower with hands-on activities, and hear about career opportunities. There will be snacks; feel free to bring a friend! We're a group of high school students driven by a passion for neuroscience and the wonders of the brain. Our mission is to inspire curiosity and spark a love for science in younger students by creating engaging, hands-on learning experiences. Through NeuroSphere, we hope to share our knowledge, connect with the community, and encourage the next generation of scientists and innovators! Questions? Email neurosphereyouth@gmail.com.",
       "sourceAudiences": [
         "Teens (14-18)",
         "Tweens (11-13)"
@@ -13579,9 +13584,10 @@
       "source": "Palo Alto City Library",
       "kidFriendly": true,
       "audienceAge": "kids",
-      "blurb": "Learn the basics of brain function with teen-led NeuroSphere, plus hands-on activities that test your brainpower and an intro to future careers in medicine.",
+      "blurb": "Learn how the brain works and test your brainpower with hands-on activities led by teens from NeuroSphere.",
       "photoRef": "places/ChIJ87Nodmm6j4ARiEJRRlTJ9fQ/photos/AV-0GLf9iEmp3VbKrNzfO2E8ILglUFSirugHhpuZAr7dDdvN94arZxooT35PT5gx3Mb88qxD7S_UcSt4_-xHlku02zUNgztwQRtqQmzE5GdkoG7nUMDsw0nhwsznlFaQkLVMu83EX07KTtwu6w_8-GQo3B__lIlGAs_d16zn2sNoofK_GqVs_A8Zc-zJx0SP-7Z2a9_Rqwp53jvGoXq4WiaNwMbLC6iIeSDdk9JL30pBS79uaaZELOg3HOeI_r9MXlpHXgyssqhc7P30ds1acTMZOop5Z_NZpAjILHtorkJyUMGZe-8RRgtVgokkDS7sb4eDlCttaAcm90_Q5DJCQ0hA5qbCHJ4ZGX-RdM8RMalnonsXN4DKJvO7dmCMSJf_7lzb6u6_FGi6bktM3uFs6qDIf3sWfqQ",
-      "firstSeenAt": "2026-12-14T21:44:50.096Z"
+      "firstSeenAt": "2026-12-14T21:44:50.096Z",
+      "attendanceNote": "The library's title lists grades 3–8, but its description says grades 2–8 only. Confirm eligibility with Mitchell Park Library."
     },
     {
       "id": "paloalto-6abc28e90f56a0002cd4d675",
@@ -14242,7 +14248,7 @@
     },
     {
       "id": "paloalto-6b203be4c3c08a00336bfe8c",
-      "title": "Neurosphere: Neuroscience and More! Grades 3-8",
+      "title": "NeuroSphere: Neuroscience and More!",
       "date": "2027-03-07",
       "displayDate": "Sun, Mar 7",
       "time": "11:00 AM",
@@ -14253,7 +14259,7 @@
       "registration": "required",
       "category": "education",
       "cost": "free",
-      "description": "Come join the teen-led group NeuroSphere! NeuroSphere is a community for curious 2nd-8th graders about medicine! Learn the basics of how the brain works, test your brainpower with hands-on activities, and hear about career opportunities. There will be snacks; feel free to bring a friend! We're a group of high school students driven by a passion for neuroscience and the wonders of the brain. Our mission is to inspire curiosity and spark a love for science in younger students by creating engaging, hands-on learning experiences. Through NeuroSphere, we hope to share our knowledge, connect with the community, and encourage the next generation of scientists and innovators! Questions? Email neurosphereyouth@gmail.com This program is open for 2nd-8th graders only.",
+      "description": "Come join the teen-led group NeuroSphere! Learn the basics of how the brain works, test your brainpower with hands-on activities, and hear about career opportunities. There will be snacks; feel free to bring a friend! We're a group of high school students driven by a passion for neuroscience and the wonders of the brain. Our mission is to inspire curiosity and spark a love for science in younger students by creating engaging, hands-on learning experiences. Through NeuroSphere, we hope to share our knowledge, connect with the community, and encourage the next generation of scientists and innovators! Questions? Email neurosphereyouth@gmail.com.",
       "sourceAudiences": [
         "Teens (14-18)",
         "Tweens (11-13)"
@@ -14262,9 +14268,10 @@
       "source": "Palo Alto City Library",
       "kidFriendly": true,
       "audienceAge": "kids",
-      "blurb": "Learn the basics of brain function with teen-led NeuroSphere, plus hands-on activities that test your brainpower and an intro to future careers in medicine.",
+      "blurb": "Learn how the brain works and test your brainpower with hands-on activities led by teens from NeuroSphere.",
       "photoRef": "places/ChIJ87Nodmm6j4ARiEJRRlTJ9fQ/photos/AV-0GLf9iEmp3VbKrNzfO2E8ILglUFSirugHhpuZAr7dDdvN94arZxooT35PT5gx3Mb88qxD7S_UcSt4_-xHlku02zUNgztwQRtqQmzE5GdkoG7nUMDsw0nhwsznlFaQkLVMu83EX07KTtwu6w_8-GQo3B__lIlGAs_d16zn2sNoofK_GqVs_A8Zc-zJx0SP-7Z2a9_Rqwp53jvGoXq4WiaNwMbLC6iIeSDdk9JL30pBS79uaaZELOg3HOeI_r9MXlpHXgyssqhc7P30ds1acTMZOop5Z_NZpAjILHtorkJyUMGZe-8RRgtVgokkDS7sb4eDlCttaAcm90_Q5DJCQ0hA5qbCHJ4ZGX-RdM8RMalnonsXN4DKJvO7dmCMSJf_7lzb6u6_FGi6bktM3uFs6qDIf3sWfqQ",
-      "firstSeenAt": "2026-12-14T21:44:50.096Z"
+      "firstSeenAt": "2026-12-14T21:44:50.096Z",
+      "attendanceNote": "The library's title lists grades 3–8, but its description says grades 2–8 only. Confirm eligibility with Mitchell Park Library."
     },
     {
       "id": "paloalto-6abc28e90f56a0002cd4d679",
@@ -14926,7 +14933,7 @@
     },
     {
       "id": "paloalto-6b203be4c3c08a00336bfe8d",
-      "title": "Neurosphere: Neuroscience and More! Grades 3-8",
+      "title": "NeuroSphere: Neuroscience and More!",
       "date": "2027-04-11",
       "displayDate": "Sun, Apr 11",
       "time": "11:00 AM",
@@ -14937,7 +14944,7 @@
       "registration": "required",
       "category": "education",
       "cost": "free",
-      "description": "Come join the teen-led group NeuroSphere! NeuroSphere is a community for curious 2nd-8th graders about medicine! Learn the basics of how the brain works, test your brainpower with hands-on activities, and hear about career opportunities. There will be snacks; feel free to bring a friend! We're a group of high school students driven by a passion for neuroscience and the wonders of the brain. Our mission is to inspire curiosity and spark a love for science in younger students by creating engaging, hands-on learning experiences. Through NeuroSphere, we hope to share our knowledge, connect with the community, and encourage the next generation of scientists and innovators! Questions? Email neurosphereyouth@gmail.com This program is open for 2nd-8th graders only.",
+      "description": "Come join the teen-led group NeuroSphere! Learn the basics of how the brain works, test your brainpower with hands-on activities, and hear about career opportunities. There will be snacks; feel free to bring a friend! We're a group of high school students driven by a passion for neuroscience and the wonders of the brain. Our mission is to inspire curiosity and spark a love for science in younger students by creating engaging, hands-on learning experiences. Through NeuroSphere, we hope to share our knowledge, connect with the community, and encourage the next generation of scientists and innovators! Questions? Email neurosphereyouth@gmail.com.",
       "sourceAudiences": [
         "Teens (14-18)",
         "Tweens (11-13)"
@@ -14946,9 +14953,10 @@
       "source": "Palo Alto City Library",
       "kidFriendly": true,
       "audienceAge": "kids",
-      "blurb": "Learn the basics of brain function with teen-led NeuroSphere, plus hands-on activities that test your brainpower and an intro to future careers in medicine.",
+      "blurb": "Learn how the brain works and test your brainpower with hands-on activities led by teens from NeuroSphere.",
       "photoRef": "places/ChIJ87Nodmm6j4ARiEJRRlTJ9fQ/photos/AV-0GLf9iEmp3VbKrNzfO2E8ILglUFSirugHhpuZAr7dDdvN94arZxooT35PT5gx3Mb88qxD7S_UcSt4_-xHlku02zUNgztwQRtqQmzE5GdkoG7nUMDsw0nhwsznlFaQkLVMu83EX07KTtwu6w_8-GQo3B__lIlGAs_d16zn2sNoofK_GqVs_A8Zc-zJx0SP-7Z2a9_Rqwp53jvGoXq4WiaNwMbLC6iIeSDdk9JL30pBS79uaaZELOg3HOeI_r9MXlpHXgyssqhc7P30ds1acTMZOop5Z_NZpAjILHtorkJyUMGZe-8RRgtVgokkDS7sb4eDlCttaAcm90_Q5DJCQ0hA5qbCHJ4ZGX-RdM8RMalnonsXN4DKJvO7dmCMSJf_7lzb6u6_FGi6bktM3uFs6qDIf3sWfqQ",
-      "firstSeenAt": "2026-12-14T21:44:50.096Z"
+      "firstSeenAt": "2026-12-14T21:44:50.096Z",
+      "attendanceNote": "The library's title lists grades 3–8, but its description says grades 2–8 only. Confirm eligibility with Mitchell Park Library."
     },
     {
       "id": "paloalto-6abc28e90f56a0002cd4d67e",
@@ -18601,11 +18609,11 @@
       "venue": "Educational Park Library",
       "address": "1772 Educational Park Dr. San Jose",
       "city": "san-jose",
-      "registration": "closed",
-      "registrationClosesBy": "2026-12-14T18:30:00.000Z",
+      "registration": "none",
+      "registrationClosesBy": null,
       "category": "community",
       "cost": "free",
-      "description": "Play bingo for free this month. The Adaptive Activities program brings teens and adults with developmental and intellectual disabilities together to work on crafts, network, and make friends. Caregivers are welcome. Registration encouraged, but not required.",
+      "description": "Play bingo for free this month. The Adaptive Activities program brings teens and adults with developmental and intellectual disabilities together to work on crafts, network, and make friends. Caregivers are welcome.",
       "sourceAudiences": [
         "Adults, ages 18+",
         "Teens, ages 12-18"
@@ -18616,7 +18624,9 @@
       "audienceAge": "all",
       "blurb": "Teens and adults with developmental and intellectual disabilities can make friends and play bingo for free. Caregivers are welcome.",
       "image": "https://images.unsplash.com/photo-1709385283561-2f1cb9259df4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw0fHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
-      "firstSeenAt": "2026-12-11T03:22:17.198Z"
+      "firstSeenAt": "2026-12-11T03:22:17.198Z",
+      "attendanceStatus": "needs-confirmation",
+      "attendanceNote": "The signup panel says registration is required. The event description says it is optional. Confirm registration with Educational Park Library."
     },
     {
       "id": "sjpl-6aa1ac02129d8e0031f0ddff",
@@ -19786,11 +19796,11 @@
       "venue": "Bascom Library",
       "address": "1000 S. Bascom Ave San Jose",
       "city": "san-jose",
-      "registration": "required",
-      "registrationClosesBy": "2026-12-17T23:59:00.000Z",
+      "registration": "none",
+      "registrationClosesBy": null,
       "category": "family",
       "cost": "free",
-      "description": "Learn to play chess or join a game. This is an informal and welcoming program. The club is open to children up to age 12 and their families. It meets in the children's area. Registration is encouraged but not required.",
+      "description": "Learn to play chess or join a game. This is an informal and welcoming program. The club is open to children up to age 12 and their families. It meets in the children's area.",
       "sourceAudiences": [
         "Kids, ages 5-10",
         "Pre-Teens, ages 10-12"
@@ -19801,7 +19811,9 @@
       "audienceAge": "kids",
       "blurb": "Learn chess or play a casual game with other kids and families at Bascom Library.",
       "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/739534044dc23ea9fa5c3d1a67623131/pexels-pixabay-139392.jpg",
-      "firstSeenAt": "2026-12-14T01:19:40.376Z"
+      "firstSeenAt": "2026-12-14T01:19:40.376Z",
+      "attendanceStatus": "needs-confirmation",
+      "attendanceNote": "The signup panel says registration is required. The event description says it is optional. Confirm registration with Bascom Library."
     },
     {
       "id": "sjpl-6a5fd804cca66c2f00a509f8",
@@ -34689,7 +34701,7 @@
       "category": "music",
       "cost": null,
       "attendanceNote": "The venue says a ticket link is coming soon.",
-      "description": "Please Note: A ticketing link is coming soon!",
+      "description": "Mandopop singer Jiang Yuheng brings his Looking Back Again tour to San José with the Cloud9 Waves Music band.",
       "url": "https://www.sanjose.org/theaters/events/jiang-yuheng",
       "source": "San Jose Theaters",
       "image": "https://www.sanjose.org/sites/default/files/styles/listing_detail_image/public/2026-12/SJ1.jpg.webp?itok=PYW4zqjA",
@@ -34702,7 +34714,7 @@
       },
       "kidFriendly": false,
       "audienceAge": "all",
-      "blurb": "See pianist Jiang Yuheng perform in a Saturday evening concert at the Center for the Performing Arts.",
+      "blurb": "Hear Mandopop singer Jiang Yuheng on his Looking Back Again tour.",
       "firstSeenAt": "2026-12-14T21:44:50.096Z"
     },
     {
