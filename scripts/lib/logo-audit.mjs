@@ -42,6 +42,7 @@ export const SHARED_LOGO_GROUPS = [
   ["palm-computing", "palmpilot-launch"],
   ["netscape", "netscape-ipo"],
   ["glean", "glean-series-f"],
+  ["cerebras", "cerebras-series-h"],
   ["etched", "etched-aug-2026"],
   // Same company on two Recently Funded cards — an early round and a later
   // one — so the pair shares the brand mark rather than resolving twice.

@@ -619,7 +619,10 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
     city: "Sunnyvale",
     category: "chip",
     stage: "public",
-    tagline: "Wafer-scale AI processors built on a single chip roughly the size of a dinner plate. Went public on the Nasdaq (CBRS) May 14, 2026, raising about $5.5B and surging roughly 68% on debut.",
+    // The May 15 closing included 4.5M additional shares at $185 each.
+    // https://www.sec.gov/Archives/edgar/data/2021728/000162828026035605/closing8-k.htm
+    // https://apnews.com/article/8420bff41dc5aa6e8a3eadfe4d3bb291
+    tagline: "Wafer-scale AI processors built on a single chip roughly the size of a dinner plate. Cerebras shares (CBRS) closed about 68% above the offer price on their May 14, 2026 Nasdaq debut. The IPO raised $6.4B before fees, including the extra shares the underwriters bought.",
     color: "#FF4D00",
     url: "https://cerebras.ai",
     // IPO S-1: https://www.sec.gov/Archives/edgar/data/2021728/000162828026025762/cerebras-sx1april2026.htm
@@ -3578,6 +3581,23 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     tagline: "MatX is developing a processor for large language models. Jane Street and Situational Awareness co-led the round.",
     color: "#7C3AED",
     url: "https://matx.com/research/series_b",
+  },
+  // The February 3 release is datelined Sunnyvale. The prospectus confirms
+  // the headquarters there and records one Series H across multiple closings.
+  // Count only that private round. The May IPO and the OpenAI loan are separate.
+  // https://www.sec.gov/Archives/edgar/data/2021728/000162828026035214/cerebras-424b4.htm
+  // https://investors.cerebras.ai/news-releases/news-release-details/cerebras-systems-announces-strong-first-quarter-2026-results
+  {
+    id: "cerebras-series-h",
+    name: "Cerebras Systems",
+    city: "Sunnyvale",
+    category: "chip",
+    round: "Series H",
+    amount: "$1B",
+    date: "2026-02-03",
+    tagline: "Tiger Global led a $1B Series H for Sunnyvale AI chipmaker Cerebras. The round valued the company at about $23B after the investment, three months before its Nasdaq debut.",
+    color: "#FF4D00",
+    url: "https://www.cerebras.ai/press-release/cerebras-systems-raises-usd1-billion-series-h",
   },
   {
     id: "ayar-labs",

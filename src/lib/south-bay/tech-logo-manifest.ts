@@ -39,6 +39,7 @@ export const TECH_LOGO_MANIFEST: Record<string, string> = {
   "canyon-code": "/logos/canyon-code.png",
   "celera-semiconductor-series-b": "/logos/celera-semiconductor-series-b.png",
   "cerebras": "/logos/cerebras.png",
+  "cerebras-series-h": "/logos/cerebras.png",
   "chargepoint": "/logos/chargepoint.png",
   "chipagents": "/logos/chipagents.png",
   "chipagents-series-a2": "/logos/chipagents-series-a2.png",
