@@ -1,0 +1,466 @@
+{
+  "baseRevision": "81376fd21fa1da59ace3cff63191a20445de3bdf",
+  "priorPhraseEdits": [
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "before": "Malcolm Harris's Palo Alto: A History of California, Capitalism, and the World.",
+      "after": "Malcolm Harris's \"Palo Alto: A History of California, Capitalism, and the World.\""
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "before": "Its fiction picks include Percival Everett's James.",
+      "after": "Its fiction picks include Percival Everett's \"James.\""
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "before": "Members also read biographies like Fei-Fei Li's The Worlds I See: Curiosity, Exploration, and Discovery at the Dawn of AI and graphic novels like Thi Bui's The Best We Could Do.",
+      "after": "Members also read biographies like Fei-Fei Li's \"The Worlds I See: Curiosity, Exploration, and Discovery at the Dawn of AI.\" Their graphic novel picks include Thi Bui's \"The Best We Could Do.\""
+    },
+    {
+      "source": "TheatreWorks Silicon Valley",
+      "field": "description",
+      "before": "Perfect for the holiday season, Alice, Formerly of Wonderland glows",
+      "after": "Perfect for the holiday season, \"Alice, Formerly of Wonderland\" glows"
+    }
+  ],
+  "cases": [
+    {
+      "source": "The Tech Interactive",
+      "field": "description",
+      "refreshed": "Make a snow globe to take home at this holiday workshop in San Jose. Combine chemistry and art as you build a miniature winter scene in a jar, add your own finishing touches, and learn what makes the snow swirl. Workshop tickets cost $10 for members and $15 for nonmembers. Each attendee needs a workshop ticket and separate museum admission.",
+      "reviewed": "At this holiday workshop in San Jose, make a snow globe to take home. Combine chemistry and art as you build a miniature winter scene in a jar, add your own finishing touches, and learn what makes the snow swirl. Workshop tickets cost $10 for members and $15 for nonmembers. Each attendee needs a workshop ticket and separate museum admission.",
+      "events": [
+        {
+          "id": "3743cdb4166a",
+          "title": "DIY Snow Globes (Winter Wonderlab)",
+          "venue": "The Tech Interactive",
+          "url": "https://tickets.thetech.org/events/01a1bdd1-4d1f-1c8c-9ed0-69944820e7c4",
+          "date": "2026-12-19",
+          "time": "2:00 PM",
+          "endTime": "3:00 PM"
+        },
+        {
+          "id": "9a1fa19c80a8",
+          "title": "DIY Snow Globes (Winter Wonderlab)",
+          "venue": "The Tech Interactive",
+          "url": "https://tickets.thetech.org/events/01a1bdd1-4d1f-1c8c-9ed0-69944820e7c4",
+          "date": "2026-12-20",
+          "time": "3:00 PM",
+          "endTime": "4:00 PM"
+        },
+        {
+          "id": "bdd2293d6a0a",
+          "title": "DIY Snow Globes (Winter Wonderlab)",
+          "venue": "The Tech Interactive",
+          "url": "https://tickets.thetech.org/events/01a1bdd1-4d1f-1c8c-9ed0-69944820e7c4",
+          "date": "2026-12-22",
+          "time": "2:00 PM",
+          "endTime": "3:00 PM"
+        },
+        {
+          "id": "678a96cd471e",
+          "title": "DIY Snow Globes (Winter Wonderlab)",
+          "venue": "The Tech Interactive",
+          "url": "https://tickets.thetech.org/events/01a1bdd1-4d1f-1c8c-9ed0-69944820e7c4",
+          "date": "2026-12-26",
+          "time": "2:00 PM",
+          "endTime": "3:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "The Tech Interactive",
+      "field": "blurb",
+      "refreshed": "Watch laser animations and abstract patterns move across the dome, choreographed to a selection of holiday tunes.",
+      "reviewed": "Watch laser animations and abstract patterns move across the dome in time with holiday music.",
+      "events": [
+        {
+          "id": "38f9ee77cb10",
+          "title": "Lasers: Holiday Magic",
+          "venue": "The Tech Interactive",
+          "url": "https://tickets.thetech.org/events/01a1a3be-32b9-0fc7-7ea5-14eec1399131",
+          "date": "2026-12-22",
+          "time": "4:45 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "Kepler's Books",
+      "field": "blurb",
+      "refreshed": "Hear leadership expert Linda Keegan and The EQ School founder Genny Rumancik explain why emotional intelligence makes a great leader.",
+      "reviewed": "Hear leadership expert Linda Keegan and Genny Rumancik, founder of The EQ School, discuss how emotional intelligence helps people lead.",
+      "events": [
+        {
+          "id": "keplersbooks-63f39103760c11e3",
+          "title": "Linda Keegan and Genny Rumancik",
+          "venue": "Kepler's Books",
+          "url": "https://www.keplers.org/upcoming-events-internal/keegan-rumancik",
+          "date": "2027-02-09",
+          "time": "5:30 PM",
+          "endTime": "7:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "blurb",
+      "refreshed": "Join Palo Alto City Library's Nowruz celebration in the El Palo Alto Room to welcome spring and the Persian new year.",
+      "reviewed": "Join Palo Alto City Library's Nowruz celebration in the El Palo Alto Room to welcome spring and the Persian New Year.",
+      "events": [
+        {
+          "id": "paloalto-6ad5440ee06996003a846369",
+          "title": "Nowruz New Year Celebration",
+          "venue": "Mitchell Park Community Center (El Palo Alto Room)",
+          "url": "https://paloalto.bibliocommons.com/events/6ad5440ee06996003a846369",
+          "date": "2027-03-13",
+          "time": "2:00 PM",
+          "endTime": "4:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara University",
+      "field": "blurb",
+      "refreshed": "Attend Christmas Day Mass at the historic mission, a morning service open to families and individuals alike.",
+      "reviewed": "Families and individuals are welcome at the historic mission for Mass on Christmas morning.",
+      "events": [
+        {
+          "id": "scu-74f145baf5b8fbf6",
+          "title": "Christmas Day 10 AM Mass",
+          "venue": "Mission Santa Clara de Asís",
+          "url": "https://events.scu.edu/center-for-spirituality-and-faith/event/454709-christmas-day-10-am-mass",
+          "date": "2026-12-25",
+          "time": "10:00 AM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Learn everyday English vocabulary, basic grammar, simple reading and sentence writing in a beginner ESL class at Willow Glen Library.",
+      "reviewed": "Learn everyday English words and basic grammar in Willow Glen Library's beginner ESL class. Practice reading simple texts and writing sentences.",
+      "events": [
+        {
+          "id": "sjpl-6acaac1fe8cf1c005cb124a3",
+          "title": "ESL Class for Beginners (Level 0-1) / Clase de inglés para principiantes (Nivel 0-1)",
+          "venue": "Willow Glen Library",
+          "url": "https://sjpl.bibliocommons.com/events/6acaac1fe8cf1c005cb124a3",
+          "date": "2026-12-17",
+          "time": "10:30 AM",
+          "endTime": "11:30 AM"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "sourceText": "Join us at Saratoga Library as we welcome Back to Bach present the live musical storytime of The Berenstain Bears Meet Santa Bear. Back to Bach is a group of student leaders who hope to inspire music and arts education to children. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "refreshed": "Back to Bach presents a live musical storytime of \"The Berenstain Bears Meet Santa Bear\" at Saratoga Library. The group is made up of student leaders who aim to inspire children to learn about music and the arts. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "Back to Bach presents \"The Berenstain Bears Meet Santa Bear\" during a live musical storytime at Saratoga Library. The group is made up of student leaders who aim to inspire children to learn about music and the arts. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "events": [
+        {
+          "id": "sccl-6af11f59035faf0033e25148",
+          "title": "Back to Bach Presents The Berenstain Bears Meet Santa Bear",
+          "venue": "Saratoga Library",
+          "url": "https://sccl.bibliocommons.com/events/6af11f59035faf0033e25148",
+          "date": "2026-12-20",
+          "time": "11:00 AM",
+          "endTime": "11:30 AM"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "blurb",
+      "refreshed": "Watch student leaders from Back to Bach perform a live musical storytime of The Berenstain Bears Meet Santa Bear for kids.",
+      "reviewed": "Back to Bach student leaders share \"The Berenstain Bears Meet Santa Bear\" with kids at a live musical storytime.",
+      "events": [
+        {
+          "id": "sccl-6af11f59035faf0033e25148",
+          "title": "Back to Bach Presents The Berenstain Bears Meet Santa Bear",
+          "venue": "Saratoga Library",
+          "url": "https://sccl.bibliocommons.com/events/6af11f59035faf0033e25148",
+          "date": "2026-12-20",
+          "time": "11:00 AM",
+          "endTime": "11:30 AM"
+        }
+      ]
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "refreshed": "The Pageturners book group reads nonfiction such as Malcolm Harris's Palo Alto: A History of California, Capitalism, and the World. Its fiction picks include Percival Everett's James. Members also read biographies like Fei-Fei Li's The Worlds I See: Curiosity, Exploration, and Discovery at the Dawn of AI and graphic novels like Thi Bui's The Best We Could Do. Local authors Mike Trigg, Susie Hara, and Olga Zilberbourg have joined the group to discuss their books and writing. So has visiting author Andrey Kurkov, who wrote \"Diary of an Invasion.\" The group meets on the second Thursday of each month in the Embarcadero Room. The group's reading list goes back to January 2023. Here's the 2027 list so far: January - The Borrowed Life of Frederick Fife by Anna Johnston, a Silicon Valley Reads selection; February - Double Play on the Red Line by Rajesh C. Oza, a local author; March - Drive Your Plow Over the Bones of the Dead by Olga Tokarczuk; April - Etna by Paul Yoon; May - Everything Is Tuberculosis by John Green; June - Last Man in Tower by Aravind Adiga; July - Love and Longing in Bombay by Vikram Chandra; August - White Teeth by Zadie Smith; September - Still Life by Louise Penny; October - This Vast Enterprise: A New History of Lewis and Clark by Craig Fehrman; November - There There by Tommy Orange; December - I Am Not a Robot: My Year Using AI to Do (Almost) Everything by Joanna Stern.",
+      "reviewed": "The Pageturners book group reads nonfiction such as Malcolm Harris's \"Palo Alto: A History of California, Capitalism, and the World.\" Its fiction picks include Percival Everett's \"James.\" Members also read biographies like Fei-Fei Li's \"The Worlds I See: Curiosity, Exploration, and Discovery at the Dawn of AI.\" Their graphic novel picks include Thi Bui's \"The Best We Could Do.\" Local authors Mike Trigg, Susie Hara, and Olga Zilberbourg have joined the group to discuss their books and writing. So has visiting author Andrey Kurkov, who wrote \"Diary of an Invasion.\" The group meets on the second Thursday of each month in the Embarcadero Room. The group's reading list goes back to January 2023. Here's the 2027 list so far: January - The Borrowed Life of Frederick Fife by Anna Johnston, a Silicon Valley Reads selection; February - Double Play on the Red Line by Rajesh C. Oza, a local author; March - Drive Your Plow Over the Bones of the Dead by Olga Tokarczuk; April - Etna by Paul Yoon; May - Everything Is Tuberculosis by John Green; June - Last Man in Tower by Aravind Adiga; July - Love and Longing in Bombay by Vikram Chandra; August - White Teeth by Zadie Smith; September - Still Life by Louise Penny; October - This Vast Enterprise: A New History of Lewis and Clark by Craig Fehrman; November - There There by Tommy Orange; December - I Am Not a Robot: My Year Using AI to Do (Almost) Everything by Joanna Stern.",
+      "events": [
+        {
+          "id": "paloalto-6759fea0da3a5e3d00ca4d1c",
+          "title": "Pageturners: The Borrowed Life of Frederick Fife by Anna Johnston",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6759fea0da3a5e3d00ca4d1c",
+          "date": "2027-01-14",
+          "time": "6:30 PM",
+          "endTime": "7:45 PM"
+        },
+        {
+          "id": "paloalto-6759fea0da3a5e3d00ca4d1d",
+          "title": "Pageturners: Double Play on the Red Line by Raj Oza",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6759fea0da3a5e3d00ca4d1d",
+          "date": "2027-02-11",
+          "time": "6:30 PM",
+          "endTime": "7:45 PM"
+        },
+        {
+          "id": "paloalto-6759fea0da3a5e3d00ca4d1e",
+          "title": "Pageturners: Drive Your Plow Over the Bones of the Dead by Olga Tokarczuk",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6759fea0da3a5e3d00ca4d1e",
+          "date": "2027-03-11",
+          "time": "6:30 PM",
+          "endTime": "7:45 PM"
+        },
+        {
+          "id": "paloalto-6759fea0da3a5e3d00ca4d1f",
+          "title": "Pageturners: Etna by Paul Yoon",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6759fea0da3a5e3d00ca4d1f",
+          "date": "2027-04-08",
+          "time": "6:30 PM",
+          "endTime": "7:45 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Build your English conversation skills with other adult learners in a welcoming and respectful environment. Practice your speaking and listening skills, expand your vocabulary, discuss current events, and much more! Free. No registration required. Desarrolla tus habilidades de conversación en inglés con otros adultos en un ambiente acogedor y respetuoso. ¡Practica tus habilidades, amplía tu vocabulario, platica sobre eventos actuales y mucho más! Gratis. No es necesario registrarse.",
+      "reviewed": "Build your English conversation skills with other adult learners in a welcoming and respectful environment. Practice speaking and listening, expand your vocabulary, and discuss current events. Free. No registration required. Desarrolla tus habilidades de conversación en inglés con otros adultos en un ambiente acogedor y respetuoso. ¡Practica tus habilidades, amplía tu vocabulario, platica sobre eventos actuales y mucho más! Gratis. No es necesario registrarse.",
+      "events": [
+        {
+          "id": "sjpl-69ea847eb6c4ac1fedce5917",
+          "title": "English Language Learner (ELL) Conversation Club",
+          "venue": "Bascom Library",
+          "url": "https://sjpl.bibliocommons.com/events/69ea847eb6c4ac1fedce5917",
+          "date": "2026-12-15",
+          "time": "1:00 PM",
+          "endTime": "2:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Learn to build a digital collage of images, quotes and affirmations for the new year using the Keynote app.",
+      "reviewed": "Learn to use the Keynote app to make a digital collage of images, quotes, and affirmations for the new year.",
+      "events": [
+        {
+          "id": "sjpl-6b11b3317241dc0947e61df7",
+          "title": "Vision Board 2027",
+          "venue": "Hillview Library",
+          "url": "https://sjpl.bibliocommons.com/events/6b11b3317241dc0947e61df7",
+          "date": "2026-12-16",
+          "time": "4:00 PM",
+          "endTime": "5:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "TheatreWorks Silicon Valley",
+      "field": "description",
+      "refreshed": "Seven-time Emmy Award winner Mark Saltzman wrote this coming-of-age story about Alice Liddell and Prince Leopold. Liddell inspired Lewis Carroll's classic tale, and Leopold was Queen Victoria's youngest son. Brimming with wit and emotional spark, this a cappella musical weaves between Victorian reality and Wonderland whimsy, revealing a tender connection shaped by duty, distance, and the ache of what might have been. Perfect for the holiday season, Alice, Formerly of Wonderland glows with warmth, longing, and just enough wonder to feel like a gift.",
+      "reviewed": "Seven-time Emmy Award winner Mark Saltzman wrote this coming-of-age story about Alice Liddell and Prince Leopold. Liddell inspired Lewis Carroll's classic tale, and Leopold was Queen Victoria's youngest son. Brimming with wit and emotional spark, this a cappella musical weaves between Victorian reality and Wonderland whimsy, revealing a tender connection shaped by duty, distance, and the ache of what might have been. Perfect for the holiday season, \"Alice, Formerly of Wonderland\" glows with warmth, longing, and just enough wonder to feel like a gift.",
+      "events": [
+        {
+          "id": "f2b76ac44b23",
+          "title": "Alice, Formerly of Wonderland",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7461/7539",
+          "date": "2026-12-13",
+          "time": "1:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "335612d19a7c",
+          "title": "Alice, Formerly of Wonderland",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7461/7540",
+          "date": "2026-12-15",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "b32bed732482",
+          "title": "Alice, Formerly of Wonderland",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7461/7541",
+          "date": "2026-12-16",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "9c66093b8033",
+          "title": "Alice, Formerly of Wonderland",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7461/7542",
+          "date": "2026-12-17",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "b131bf1f830a",
+          "title": "Alice, Formerly of Wonderland",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7461/7543",
+          "date": "2026-12-18",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "2aac4f42e0dd",
+          "title": "Alice, Formerly of Wonderland",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7461/7544",
+          "date": "2026-12-19",
+          "time": "2:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "df8ab6718f27",
+          "title": "Alice, Formerly of Wonderland",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7461/7546",
+          "date": "2026-12-20",
+          "time": "1:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "dca8a13a677b",
+          "title": "Alice, Formerly of Wonderland",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7461/7548",
+          "date": "2026-12-22",
+          "time": "2:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "0ec7253615f2",
+          "title": "Alice, Formerly of Wonderland",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7461/7550",
+          "date": "2026-12-23",
+          "time": "2:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "6d065cce12d0",
+          "title": "Alice, Formerly of Wonderland",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7461/7552",
+          "date": "2026-12-26",
+          "time": "2:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "f0a50224e453",
+          "title": "Alice, Formerly of Wonderland",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7461/7554",
+          "date": "2026-12-27",
+          "time": "1:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "refreshed": "Supervisor Abe-Koga, the City of Monte Sereno, and Santa Clara County Fire Department share home fire safety tips. An RSVP form is available.",
+      "reviewed": "Supervisor Abe-Koga, the City of Monte Sereno, and the Santa Clara County Fire Department share home fire safety tips. An RSVP form is available.",
+      "events": [
+        {
+          "id": "inbound-8658ba67427eee74",
+          "title": "Home Fire Safety Education Town Hall",
+          "venue": "St. Luke's Episcopal Church",
+          "url": "https://www.montesereno.org/civicalerts.aspx?AID=715",
+          "date": "2026-12-16",
+          "time": "2:00 PM",
+          "endTime": "3:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "refreshed": "Hear home fire safety tips from Supervisor Abe-Koga, the City of Monte Sereno, and Santa Clara County Fire Department.",
+      "reviewed": "Hear home fire safety tips from Supervisor Abe-Koga, the City of Monte Sereno, and the Santa Clara County Fire Department.",
+      "events": [
+        {
+          "id": "inbound-8658ba67427eee74",
+          "title": "Home Fire Safety Education Town Hall",
+          "venue": "St. Luke's Episcopal Church",
+          "url": "https://www.montesereno.org/civicalerts.aspx?AID=715",
+          "date": "2026-12-16",
+          "time": "2:00 PM",
+          "endTime": "3:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara University",
+      "field": "blurb",
+      "refreshed": "Hear local, statewide, and international dance artists talk about leadership in dance during a panel discussion.",
+      "reviewed": "Hear a panel of dance artists from the area, across the state, and abroad discuss leadership in dance.",
+      "events": [
+        {
+          "id": "scu-e61591304d5a3f6d",
+          "title": "The Sinatra Series - Creating Momentum through Dance Leadership",
+          "venue": "Fess Parker Studio Theatre",
+          "url": "https://events.scu.edu/arts-and-sciences/event/510201-the-sinatra-series-creating-momentum-through-dance-le",
+          "date": "2027-01-08",
+          "time": "7:00 PM",
+          "endTime": "9:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "sourceText": "Watch Stanford take on San Jose State in men's basketball and drop an unwrapped toy for ages newborn to 12 at the doors.",
+      "refreshed": "Watch Stanford take on San Jose State in men's basketball. You can drop off an unwrapped toy for a child age 12 or younger at the doors.",
+      "reviewed": "Watch Stanford take on San Jose State in men's basketball. At the doors, you can drop off an unwrapped toy for a child age 12 or younger.",
+      "events": [
+        {
+          "id": "inbound-8f2a32b9aa5600a1",
+          "title": "Holiday Toy Drive: Stanford vs. San Jose State",
+          "venue": "Maples Pavilion",
+          "url": "https://tickets.gostanford.com/events/mens-basketball-vs-san-jose-state-4od63v",
+          "date": "2026-12-18",
+          "time": "7:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "San Jose Theaters",
+      "field": "blurb",
+      "refreshed": "Hear The Legend of Korra in Concert, the follow-up to Avatar: The Last Airbender in Concert, performed live at the Center for the Performing Arts.",
+      "reviewed": "See \"The Legend of Korra in Concert\" live at the Center for the Performing Arts. The show is the follow-up to \"Avatar: The Last Airbender in Concert.\"",
+      "events": [
+        {
+          "id": "sanjosetheaters-744c6c9503fe4c25",
+          "title": "The Legend of Korra in Concert",
+          "venue": "Center for the Performing Arts",
+          "url": "https://www.sanjose.org/theaters/events/legend-korra-concert",
+          "date": "2027-01-23",
+          "time": "7:00 PM",
+          "endTime": null
+        }
+      ]
+    }
+  ]
+}

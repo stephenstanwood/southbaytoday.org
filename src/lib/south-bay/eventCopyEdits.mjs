@@ -535,6 +535,10 @@ const EDITS = {
           "Holiday Magic.",
         "Under the dome, colorful laser animations and abstract patterns move in time with holiday music.",
       ],
+      [
+        "Make a snow globe to take home at this holiday workshop in San Jose.",
+        "At this holiday workshop in San Jose, make a snow globe to take home.",
+      ],
     ],
     blurb: [
       [
@@ -572,6 +576,10 @@ const EDITS = {
       [
         "Make your own snow globe at a hands-on holiday workshop that mixes chemistry and creativity to build a winter scene in a jar.",
         "Build a winter scene in a jar and learn what makes the snow swirl inside your handmade snow globe.",
+      ],
+      [
+        "Watch laser animations and abstract patterns move across the dome, choreographed to a selection of holiday tunes.",
+        "Watch laser animations and abstract patterns move across the dome in time with holiday music.",
       ],
     ],
   },
@@ -5678,6 +5686,10 @@ const EDITS = {
         "You can also get help submitting online job applications or government documents, or learning to use a new online tool.",
         "The tutor can also show you how to use a new online tool or help you submit job applications or government documents online.",
       ],
+      [
+        "Practice your speaking and listening skills, expand your vocabulary, discuss current events, and much more!",
+        "Practice speaking and listening, expand your vocabulary, and discuss current events.",
+      ],
     ],
     blurb: [
       [
@@ -6595,6 +6607,14 @@ const EDITS = {
         /Listen to volunteer (Ms\. [\p{L}'-]+) read picture books to kids in ([\p{L} '-]+ Library's children's area)\./gu,
         "Volunteer $1 reads picture books aloud to kids in $2.",
       ],
+      [
+        "Learn everyday English vocabulary, basic grammar, simple reading and sentence writing in a beginner ESL class at Willow Glen Library.",
+        "Learn everyday English words and basic grammar in Willow Glen Library's beginner ESL class. Practice reading simple texts and writing sentences.",
+      ],
+      [
+        "Learn to build a digital collage of images, quotes and affirmations for the new year using the Keynote app.",
+        "Learn to use the Keynote app to make a digital collage of images, quotes, and affirmations for the new year.",
+      ],
     ],
   },
   "Linden Tree Books": {
@@ -6734,6 +6754,10 @@ const EDITS = {
           "recruiting brilliant, immature geniuses.",
         "Heather Cairns talks with Charlie Ayers about her early jobs and her experience recruiting talent as Google's fourth " +
           "employee.",
+      ],
+      [
+        "Hear leadership expert Linda Keegan and The EQ School founder Genny Rumancik explain why emotional intelligence makes a great leader.",
+        "Hear leadership expert Linda Keegan and Genny Rumancik, founder of The EQ School, discuss how emotional intelligence helps people lead.",
       ],
     ],
   },
@@ -8965,6 +8989,10 @@ const EDITS = {
         /Learn (\d+) origami projects with step-by-step demonstrations\./g,
         "Follow step-by-step demonstrations to fold $1 origami designs.",
       ],
+      [
+        "Back to Bach presents a live musical storytime of \"The Berenstain Bears Meet Santa Bear\" at Saratoga Library.",
+        "Back to Bach presents \"The Berenstain Bears Meet Santa Bear\" during a live musical storytime at Saratoga Library.",
+      ],
     ],
     blurb: [
       [", with no registration or sign-up required.", ". No registration is required."],
@@ -9433,6 +9461,10 @@ const EDITS = {
       [
         /Bring K[-–](\d+) homework for help from volunteer tutors\. Walk-ins are welcome as space allows, and basic school supplies are provided\./g,
         "Volunteer tutors help students in grades K–$1 with homework. Walk-ins are welcome as space allows. Basic school supplies are provided.",
+      ],
+      [
+        "Watch student leaders from Back to Bach perform a live musical storytime of The Berenstain Bears Meet Santa Bear for kids.",
+        "Back to Bach student leaders share \"The Berenstain Bears Meet Santa Bear\" with kids at a live musical storytime.",
       ],
     ],
   },
@@ -10237,6 +10269,18 @@ const EDITS = {
         /Join us for a guided meditation experience with ([\p{L}'-]+)\. All experience levels are welcome\. This is a seated meditation session that lasts about (\d+) minutes\./gu,
         "$1 leads a seated meditation that lasts about $2 minutes. All experience levels are welcome.",
       ],
+      [
+        "Malcolm Harris's Palo Alto: A History of California, Capitalism, and the World.",
+        "Malcolm Harris's \"Palo Alto: A History of California, Capitalism, and the World.\"",
+      ],
+      [
+        "Its fiction picks include Percival Everett's James.",
+        "Its fiction picks include Percival Everett's \"James.\"",
+      ],
+      [
+        "Members also read biographies like Fei-Fei Li's The Worlds I See: Curiosity, Exploration, and Discovery at the Dawn of AI and graphic novels like Thi Bui's The Best We Could Do.",
+        "Members also read biographies like Fei-Fei Li's \"The Worlds I See: Curiosity, Exploration, and Discovery at the Dawn of AI.\" Their graphic novel picks include Thi Bui's \"The Best We Could Do.\"",
+      ],
     ],
     blurb: [
       [
@@ -10483,6 +10527,10 @@ const EDITS = {
       [
         "Decorate a pom-pom photo frame with your child using popsicle sticks and sequins at the Children's Library.",
         "At the Children's Library, you and your child can use popsicle sticks and sequins to decorate a pom-pom photo frame.",
+      ],
+      [
+        "the Persian new year.",
+        "the Persian New Year.",
       ],
     ],
   },
@@ -11372,6 +11420,14 @@ const EDITS = {
         "Hear cellist Sheku Kanneh-Mason and pianist Benjamin Grosvenor play a duo recital at Bing Concert Hall, part of Stanford Live's America 250 series.",
         "Cellist Sheku Kanneh-Mason and pianist Benjamin Grosvenor give a recital at Bing Concert Hall as part of Stanford Live's America 250 series.",
       ],
+      [
+        "the City of Monte Sereno, and Santa Clara County Fire Department",
+        "the City of Monte Sereno, and the Santa Clara County Fire Department",
+      ],
+      [
+        /You can drop off an unwrapped toy for a child age (\d+) or younger at the doors\./g,
+        "At the doors, you can drop off an unwrapped toy for a child age $1 or younger.",
+      ],
     ],
     description: [
       [
@@ -12033,6 +12089,10 @@ const EDITS = {
       [
         /The View Teen Center screens "(Home Alone|The Grinch)" and offers popcorn at this holiday movie afternoon\./g,
         'The View Teen Center screens the holiday movie "$1" in the afternoon and offers popcorn.',
+      ],
+      [
+        "the City of Monte Sereno, and Santa Clara County Fire Department",
+        "the City of Monte Sereno, and the Santa Clara County Fire Department",
       ],
     ],
   },
@@ -13239,6 +13299,10 @@ const EDITS = {
         "Catch the NorCal Academy of Performing Arts production of Disney's Frozen: The Broadway Musical at Montgomery Theater with the family.",
         "Bring the family to Montgomery Theater to see NorCal Academy of Performing Arts present Disney's \"Frozen: The Broadway Musical.\"",
       ],
+      [
+        "Hear The Legend of Korra in Concert, the follow-up to Avatar: The Last Airbender in Concert, performed live at the Center for the Performing Arts.",
+        "See \"The Legend of Korra in Concert\" live at the Center for the Performing Arts. The show is the follow-up to \"Avatar: The Last Airbender in Concert.\"",
+      ],
     ],
   },
   "City Lights Theater": {
@@ -13337,6 +13401,10 @@ const EDITS = {
           "Feel Like a Natural Woman,\" Beautiful makes you laugh, tear up, and leave the theatre humming all the way home.",
         "The musical features hits including \"You've Got a Friend,\" \"It's Too Late,\" and \"You Make Me Feel Like a Natural " +
           "Woman.\"",
+      ],
+      [
+        "Perfect for the holiday season, Alice, Formerly of Wonderland glows",
+        "Perfect for the holiday season, \"Alice, Formerly of Wonderland\" glows",
       ],
     ],
     blurb: [
@@ -13577,6 +13645,14 @@ const EDITS = {
       [
         "Join online to learn how LibKey connects you to the articles you need faster, with fewer dead-end searches.",
         "In this online session, learn how LibKey helps you find articles faster with fewer dead ends.",
+      ],
+      [
+        "Attend Christmas Day Mass at the historic mission, a morning service open to families and individuals alike.",
+        "Families and individuals are welcome at the historic mission for Mass on Christmas morning.",
+      ],
+      [
+        "Hear local, statewide, and international dance artists talk about leadership in dance during a panel discussion.",
+        "Hear a panel of dance artists from the area, across the state, and abroad discuss leadership in dance.",
       ],
     ],
   },
