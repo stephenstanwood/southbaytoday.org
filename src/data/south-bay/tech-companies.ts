@@ -33,16 +33,22 @@ export const CATEGORY_LABELS: Record<TechCategory, string> = {
   ai: "AI",
 };
 
-export interface TechCompany {
+// Pass the number of local jobs to localJobs. Rank and sum the source counts
+// before rounding to hundreds for display. Mixed precision once ranked
+// 11,419 jobs (11K) below 11,100 (11.1K).
+function localJobs(sccEmployees: number) {
+  return { sccEmployees, sccEmployeesK: Math.round(sccEmployees / 100) / 10 };
+}
+
+type LocalJobsEstimate = ReturnType<typeof localJobs>;
+
+export interface TechCompany extends Partial<LocalJobsEstimate> {
   id: string;
   name: string;
   chartName: string; // shorter name for chart axis
   ticker?: string;
   city: string;
   category: TechCategory;
-  // Dated local employment estimate in thousands. Cite the source and identify
-  // its period and geographic coverage. Omit this field without a local estimate.
-  sccEmployeesK?: number;
   // Show the geographic scope next to the figure when the source counts a
   // single city or when the scope needs to be distinguished from the HQ city.
   jobsEstimateScope?: string;
@@ -54,8 +60,10 @@ export interface TechCompany {
   careersUrl?: string;
 }
 
-export type TechCompanyWithJobsEstimate = TechCompany & { sccEmployeesK: number };
+export type TechCompanyWithJobsEstimate = TechCompany & LocalJobsEstimate;
 
+// Cite the period and geography of each source passed to localJobs.
+// Omit the estimate when only global headcount is available.
 // Local layoff figures refer to positions in California EDD WARN notices.
 // Cite the effective dates so readers can distinguish past and scheduled cuts.
 // https://edd.ca.gov/en/jobs_and_training/layoff_services_warn/
@@ -67,12 +75,12 @@ export const TECH_COMPANIES: TechCompany[] = [
     ticker: "GOOGL",
     city: "Mountain View",
     category: "cloud",
-    // Use the rounded sum of the two city estimates. Mountain View's
+    // Combine the two city estimates. Mountain View's
     // FY 2024–25 financial report, Schedule 15, p. 193, lists 23,100. Sunnyvale's
     // December 2025 employer list gives 14,498.
     // https://www.mountainview.gov/home/showpublisheddocument/12666/639056544370000000
     // https://www.sunnyvale.ca.gov/business-and-development/economic-development/community-and-business-profiles
-    sccEmployeesK: 38,
+    ...localJobs(23_100 + 14_498),
     workforceNote: "Mountain View estimated 23,100 Google jobs in FY 2024–25. Sunnyvale listed 14,498 in December 2025. WARN notices cover 127 Sunnyvale positions effective November 2025 and March–April 2026.",
     highlights: [
       "Gemini AI driving search, Cloud, and device integration across all products",
@@ -94,7 +102,7 @@ export const TECH_COMPANIES: TechCompany[] = [
     // 2025 county estimate. The County's 25,000 figure refers to FY 2022–23.
     // https://www.caltrain.com/media/36986/download
     // https://files.santaclaracounty.gov/exjcpb1271/2025-05/fy-25-26-recommended_budget.pdf
-    sccEmployeesK: 10.9,
+    ...localJobs(10_936),
     jobsEstimateScope: "Santa Clara County",
     workforceNote: "Caltrain's financing disclosure estimates 10,936 Apple jobs in Santa Clara County in 2025. WARN notices cover 147 Cupertino and Sunnyvale positions effective Oct. 19, 2026.",
     highlights: [
@@ -117,7 +125,7 @@ export const TECH_COMPANIES: TechCompany[] = [
     // Use the published city figure as a conservative county estimate.
     // Santa Clara's draft FY 2025–26 financial report, Table 18, p. 230:
     // https://santaclara.legistar.com/View.ashx?GUID=0924F60F-11FB-4B12-93D6-75409FC8FC52&ID=16166429&M=F
-    sccEmployeesK: 7,
+    ...localJobs(7_001),
     jobsEstimateScope: "Santa Clara only",
     workforceNote: "Santa Clara's draft FY 2025–26 financial report lists 7,001 Intel employees in the city. WARN notices cover 212 Santa Clara positions from August through November 2026, including 57 effective Nov. 15.",
     highlights: [
@@ -151,7 +159,7 @@ export const TECH_COMPANIES: TechCompany[] = [
     // https://www.sanjoseca.gov/home/showpublisheddocument/127017/639003723781700000
     // https://www.milpitas.gov/ArchiveCenter/ViewFile/Item/1490
     // https://edd.ca.gov/siteassets/files/jobs_and_training/warn/warn-report-for-7-1-25-to-6-30-26.pdf
-    sccEmployeesK: 11.1,
+    ...localJobs(7_500 + 3_600),
     workforceNote: "San José listed 7,500 Cisco jobs for FY 2025. Milpitas carried forward 3,600 in its FY 2025 report. WARN notices cover 547 positions in those cities effective October 2025 and July 2026.",
     highlights: [
       "Splunk acquisition ($28B) transforms Cisco into a major security + observability platform",
@@ -172,7 +180,7 @@ export const TECH_COMPANIES: TechCompany[] = [
     // Base the local estimate on the Meta Platforms line of Sunnyvale's December
     // 2025 employer list. The list also reports a separate Facebook entry.
     // https://www.sunnyvale.ca.gov/business-and-development/economic-development/community-and-business-profiles
-    sccEmployeesK: 3,
+    ...localJobs(3_062),
     jobsEstimateScope: "Sunnyvale only",
     workforceNote: "Sunnyvale listed 3,062 jobs under Meta Platforms in December 2025. WARN notices cover 439 Sunnyvale positions effective March–July 2026.",
     highlights: [
@@ -193,7 +201,7 @@ export const TECH_COMPANIES: TechCompany[] = [
     category: "chip",
     // Santa Clara draft FY 2025–26 financial report, Table 18, p. 230.
     // https://santaclara.legistar.com/View.ashx?GUID=0924F60F-11FB-4B12-93D6-75409FC8FC52&ID=16166429&M=F
-    sccEmployeesK: 2.5,
+    ...localJobs(2_500),
     jobsEstimateScope: "Santa Clara only",
     workforceNote: "Santa Clara’s draft FY 2025–26 financial report estimates 2,500 NVIDIA jobs in the city.",
     highlights: [
@@ -217,7 +225,7 @@ export const TECH_COMPANIES: TechCompany[] = [
     // San José's FY 2025 airport financial report, Schedule J, lists 2,604
     // Adobe employees in the city, or 2.6K to the nearest hundred.
     // https://www.flysanjose.com/sites/default/files/financial/Airport%20ACFR%20FY25%2011.12.25_0.pdf
-    sccEmployeesK: 2.6,
+    ...localJobs(2_604),
     jobsEstimateScope: "San José only",
     // Adobe's 8-K gives the effective date of the CEO appointment.
     // https://www.sec.gov/Archives/edgar/data/796343/000079634326000144/adbe-20260902.htm
@@ -242,7 +250,7 @@ export const TECH_COMPANIES: TechCompany[] = [
     category: "fintech",
     // San José FY 2025 airport financial report, Schedule J, lists 2,748.
     // https://www.sanjoseca.gov/home/showpublisheddocument/127017/639003723781700000
-    sccEmployeesK: 2.7,
+    ...localJobs(2_748),
     jobsEstimateScope: "San José only",
     workforceNote: "San José listed 2,748 PayPal employees for FY 2025. A WARN notice covers 251 positions at the San José headquarters effective Oct. 30, 2026.",
     highlights: [
@@ -261,12 +269,12 @@ export const TECH_COMPANIES: TechCompany[] = [
     ticker: "AMD",
     city: "Santa Clara",
     category: "chip",
-    // Rounded from city figures of different years: Santa Clara's draft FY 2025–26
+    // City figures are from different years: Santa Clara's draft FY 2025–26
     // financial report (Table 18, p. 230) counts 3,000, and San José's capital
     // budget (p. 38) cites its April 2024 estimate of 1,777 for AMD (formerly Xilinx).
     // https://santaclara.legistar.com/View.ashx?GUID=0924F60F-11FB-4B12-93D6-75409FC8FC52&ID=16166429&M=F
     // https://www.sanjoseca.gov/home/showpublisheddocument/120890/638812607480530000
-    sccEmployeesK: 5,
+    ...localJobs(3_000 + 1_777),
     workforceNote: "Santa Clara's draft FY 2025–26 report lists 3,000 AMD employees. San José separately estimated about 1,800 in 2024. MI350 GPUs and multi-year OpenAI and Meta deals drive data center growth.",
     highlights: [
       "MI355X AI GPU competes head-to-head with NVIDIA's Blackwell B200; the MI400 series ramps in 2026",
@@ -306,7 +314,7 @@ export const TECH_COMPANIES: TechCompany[] = [
     // 2,500 employees. Sunnyvale's December 2025 employer list gives 716.
     // https://www.mountainview.gov/home/showpublisheddocument/12666/639056544370000000
     // https://www.sunnyvale.ca.gov/business-and-development/economic-development/community-and-business-profiles
-    sccEmployeesK: 3,
+    ...localJobs(2_500 + 716),
     workforceNote: "Mountain View estimated 2,500 LinkedIn jobs in FY 2024–25. Sunnyvale listed 716 in December 2025. WARN notices cover 477 local positions effective July 13, 2026.",
     highlights: [
       "May 2026 WARN notices cover 606 California positions effective July 13, including 411 at the Mountain View and Sunnyvale offices and 66 Mountain View home-office roles.",
@@ -325,7 +333,7 @@ export const TECH_COMPANIES: TechCompany[] = [
     category: "network",
     // Sunnyvale’s December 2025 employer list gives 587 under Juniper Networks.
     // https://www.sunnyvale.ca.gov/business-and-development/economic-development/community-and-business-profiles
-    sccEmployeesK: 0.6,
+    ...localJobs(587),
     jobsEstimateScope: "Sunnyvale only",
     workforceNote: "Sunnyvale listed 587 jobs under Juniper Networks in December 2025, after Hewlett Packard Enterprise acquired the company in July.",
     highlights: [
@@ -347,7 +355,7 @@ export const TECH_COMPANIES: TechCompany[] = [
     // San José FY 2025 airport financial report, Schedule J, lists 2,221.
     // https://www.sanjoseca.gov/home/showpublisheddocument/127017/639003723781700000
     // https://edd.ca.gov/siteassets/files/jobs_and_training/warn/warn-report-for-7-1-25-to-6-30-26.pdf
-    sccEmployeesK: 2.2,
+    ...localJobs(2_221),
     jobsEstimateScope: "San José only",
     workforceNote: "San José listed 2,221 Western Digital employees for FY 2025. WARN notices cover 134 Great Oaks Parkway positions effective January 2026.",
     highlights: [
@@ -368,7 +376,7 @@ export const TECH_COMPANIES: TechCompany[] = [
     category: "ecommerce",
     // San José FY 2025 airport financial report, Schedule J, lists 2,364.
     // https://www.sanjoseca.gov/home/showpublisheddocument/127017/639003723781700000
-    sccEmployeesK: 2.4,
+    ...localJobs(2_364),
     jobsEstimateScope: "San José only",
     workforceNote: "San José listed 2,364 eBay employees for FY 2025. WARN notices cover 243 San José headquarters positions in February 2026 and 229 more in October.",
     highlights: [
@@ -429,7 +437,7 @@ export const TECH_COMPANIES: TechCompany[] = [
     // 8,500 employees. Sunnyvale's December 2025 employer list gives 2,919.
     // https://santaclara.legistar.com/View.ashx?GUID=0924F60F-11FB-4B12-93D6-75409FC8FC52&ID=16166429&M=F
     // https://www.sunnyvale.ca.gov/business-and-development/economic-development/community-and-business-profiles
-    sccEmployeesK: 11,
+    ...localJobs(8_500 + 2_919),
     workforceNote: "Santa Clara's draft FY 2025–26 report lists 8,500 Applied Materials employees. Sunnyvale listed 2,919 in December 2025. October 2025 WARN filings cover 363 county positions effective Dec. 23, 2025.",
     highlights: [
       "Deposition, etch, and inspection equipment used to produce advanced logic and HBM memory",
@@ -449,7 +457,7 @@ export const TECH_COMPANIES: TechCompany[] = [
     category: "hardware",
     // Caltrain's financing disclosure, Appendix B, p. B-9: 2025 county estimate.
     // https://www.caltrain.com/media/36986/download
-    sccEmployeesK: 3.1,
+    ...localJobs(3_073),
     workforceNote: "Caltrain's financing disclosure estimates 3,073 Supermicro jobs in Santa Clara County in 2025.",
     highlights: [
       "Supplier of NVIDIA GPU server systems used for AI training and inference",
@@ -463,8 +471,9 @@ export const TECH_COMPANIES: TechCompany[] = [
 ];
 
 export const RANKED_TECH_EMPLOYERS = TECH_COMPANIES
-  .filter((company): company is TechCompanyWithJobsEstimate => company.sccEmployeesK !== undefined)
-  .sort((a, b) => b.sccEmployeesK - a.sccEmployeesK);
+  .filter((company): company is TechCompanyWithJobsEstimate =>
+    company.sccEmployees !== undefined && company.sccEmployeesK !== undefined)
+  .sort((a, b) => b.sccEmployees - a.sccEmployees);
 
 // Top employers sorted for chart (top 10 by SCC employment)
 export const CHART_DATA = RANKED_TECH_EMPLOYERS
@@ -813,7 +822,9 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
     city: "Mountain View",
     category: "robotics",
     stage: "startup",
-    tagline: "Building Memo, a household robot that does dishes, laundry, and tidying. Raised $165M in a March 2026 Series B at a $1.15B valuation and plans a late-2026 beta.",
+    // Sunday's Dec. 3 report distinguishes the laundry trial from research demos.
+    // https://www.sunday.ai/blog/beta
+    tagline: "Sunday reported on December 3, 2026, that its home robot, Memo, had folded and sorted laundry in 20 homes. The company raised $165M in March at a $1.15B valuation.",
     color: "#F59E0B",
     url: "https://www.sunday.ai",
     // Sunday's March announcement counts engineers and researchers.
@@ -3538,7 +3549,10 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     round: "Series B",
     amount: "$165M",
     date: "2026-03-12",
-    tagline: "Building Memo, a household robot that does dishes, laundry, and tidying. $1.15B valuation (Coatue-led). Beta launches late 2026 with 3,000+ on waitlist — humanoid robots for the home, made in Mountain View.",
+    // Sunday identifies Mountain View as its base in the March announcement.
+    // https://www.globenewswire.com/news-release/2026/03/12/3254877/0/en/sunday-raises-165m-to-launch-first-autonomous-robots-by-thanksgiving.html
+    // https://www.sunday.ai/blog/series-b
+    tagline: "Coatue led Sunday’s $165M Series B at a $1.15B valuation. The Mountain View company raised the money to test its robot, Memo, in family homes.",
     color: "#F59E0B",
     url: "https://www.sunday.ai",
   },
@@ -4244,19 +4258,19 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
 
 // Employment stats for the header. The view calculates funding stats from the
 // rounds available through the current Pacific calendar day.
-const trackedJobsK = RANKED_TECH_EMPLOYERS.reduce((total, company) => total + company.sccEmployeesK, 0);
-const leadingEmployers = CHART_DATA.slice(0, 2);
+const trackedJobs = RANKED_TECH_EMPLOYERS.reduce((total, company) => total + company.sccEmployees, 0);
+const leadingEmployers = RANKED_TECH_EMPLOYERS.slice(0, 2);
 
 export const TECH_PULSE = [
   {
-    value: `~${Math.round(trackedJobsK)}K`,
+    value: `~${Math.round(trackedJobs / 1_000)}K`,
     label: "Jobs covered by estimates",
     note: "Known worksites in Santa Clara County",
   },
   {
     value: leadingEmployers.map(({ name }) => name).join(" & "),
     label: "Largest employers tracked",
-    note: `About ${leadingEmployers.map(({ headcount }) => `${headcount.toLocaleString("en-US")}K`).join(" and ")} local jobs, respectively`,
+    note: `About ${leadingEmployers.map(({ sccEmployeesK }) => `${sccEmployeesK.toLocaleString("en-US")}K`).join(" and ")} local jobs, respectively`,
   },
 ];
 
