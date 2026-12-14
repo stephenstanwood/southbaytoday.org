@@ -5951,6 +5951,10 @@ const EDITS = {
         "Learn what the tiles mean and how to build sets and win at Hong Kong-style Mahjong. Beginners and experienced players are welcome.",
       ],
       [
+        "Play Hong Kong-style Mahjong, learning the tiles, rules, and how to build sets, whether you're a beginner or seasoned player.",
+        "Learn the rules of Hong Kong-style Mahjong and how to build sets of tiles. Beginners and experienced players are welcome.",
+      ],
+      [
         "Write a letter to Santa and learn how to put your Christmas wishes on paper, in a program for 2nd graders and up.",
         "Kids in 2nd grade and up can learn how to write a letter to Santa and put their Christmas wishes on paper.",
       ],
@@ -6512,7 +6516,11 @@ const EDITS = {
         "Kids ages $1 and up learn how chroma key works and add backgrounds and special effects to their videos and photos.",
       ],
       [
-        /Write a letter to Santa and learn how to put your holiday wishes on paper, in a program for kids (\d+) and up\./g,
+        /Make videos and photos with new backgrounds and special effects using green screens and chroma key technology, in a program for kids ages (\d+) and up\./g,
+        "Kids ages $1 and up use green screens and chroma key to add backgrounds and special effects to videos and photos.",
+      ],
+      [
+        /Write a letter to Santa and learn how to put your holiday wishes (?:on paper|into words), in a program for (?:kids|children) (\d+) and up\./g,
         "Kids ages $1 and up can put their holiday wishes in a letter to Santa.",
       ],
       [
@@ -12261,6 +12269,10 @@ const EDITS = {
         "The Emo Night Tour is coming to San Jose on December 31st!",
         "The Emo Night Tour comes to San Jose on December 31.",
       ],
+      [
+        /^✨ VIP Experience ✨ Get up close with Grieves and take home something special: 1 General Admission Ticket Meet & Greet \+ Photo Exclusive signed merch item\.?$/g,
+        "The VIP package includes 1 general admission ticket, a meet-and-greet with Grieves, a photo, and an exclusive piece of signed merchandise.",
+      ],
     ],
     blurb: [
       [
@@ -12391,6 +12403,14 @@ const EDITS = {
       [
         "Catch a Wednesday night stand-up set from comedian Hannibal Thompson on the San Jose Improv stage.",
         "Hannibal Thompson performs stand-up at San Jose Improv on Wednesday night.",
+      ],
+      [
+        "See Grieves, Horrorshow and Street Sweepers share a bill, with a VIP option that adds a meet and greet, photo and signed merch.",
+        "See Grieves, Horrorshow, and Street Sweepers perform. The VIP package adds a meet-and-greet, a photo, and signed merchandise.",
+      ],
+      [
+        "See Ricardo Arjona perform live in the arena on his Lo Que El Seco No Dijo Parte II show.",
+        'Ricardo Arjona brings his show "Lo Que El Seco No Dijo Parte II" to the arena.',
       ],
     ],
   },
