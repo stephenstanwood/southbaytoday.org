@@ -731,6 +731,7 @@ const EDITS = {
       [/^Everyone Can Code: Sphero Robots Basics with Edu App$/gi, "Everyone Can Code: Sphero Robot Basics with the Edu App"],
       [/^Wacky Wednesdays: Polar Bear craft$/gi, "Wacky Wednesdays: Polar Bear Craft"],
       [/^Third Thursdays with Poetry Center San Jose$/g, "Third Thursdays with Poetry Center San José"],
+      [/^Adaptive Activities Programming at Mount Pleasant Neighborhood Library$/g, "Adaptive Activities at Mount Pleasant Neighborhood Library"],
     ],
     attendanceNote: [
       ["Drop-ins subject to availability.", "Drop-ins are subject to availability."],
@@ -5585,9 +5586,8 @@ const EDITS = {
         "After storytime, babies and parents can join the librarian for Stay & Play with special toys.",
       ],
       [
-        "Infant and Toddler Storytime invites children and their caregivers to wiggle, rhyme, and sing with diverse books, songs, " +
-          "and fingerplays that encourage language, play, and exploration.",
-        "At Infant and Toddler Storytime, children and caregivers wiggle, rhyme, and sing together. A mix of books, songs, " +
+        /\b(Infant|Baby) and Toddler Storytime invites children and their caregivers to wiggle, rhyme, and sing with diverse books, songs, and fingerplays that encourage language, play, and exploration\./g,
+        "At $1 and Toddler Storytime, children and caregivers wiggle, rhyme, and sing together. A mix of books, songs, " +
           "and fingerplays encourages children to explore language through play.",
       ],
       [
@@ -5620,6 +5620,27 @@ const EDITS = {
       [
         /This beginner course will introduce Sanskrit to children\. Students will begin by learning the alphabet\. For ages (\d+)[-–](\d+)\./g,
         "Children ages $1–$2 start this introductory Sanskrit course by learning the alphabet.",
+      ],
+      // Only drop Evergreen's closing reminder if it repeats the booking number above.
+      [
+        /^(Appointment required\. Please call (\(\d{3}\) \d{3}-\d{4}) Monday through Friday between [^.]+ to book a time\. Free one-on-one appointments are available at Evergreen Branch Library\. HICAP\b.*\.) Call \2 to schedule an appointment\.$/g,
+        "$1",
+      ],
+      [
+        /ELL Writing Club helps learners from high beginner through advanced develop and practice their English writing skills \(approximately levels (\d+[-–]\d+)\)\./g,
+        "ELL Writing Club helps learners improve their writing in English (high beginner through advanced, approximately levels $1).",
+      ],
+      [
+        /ELL Reading & Speaking gives learners from high beginner through advanced a chance to read aloud and practice pronunciation \(approximately levels (\d+[-–]\d+)\)\./g,
+        "In ELL Reading & Speaking, learners read aloud and practice pronunciation (high beginner through advanced, approximately levels $1).",
+      ],
+      [
+        "Adaptive Activities programs are geared towards teens and adults with developmental and intellectual disabilities.",
+        "The Adaptive Activities program is designed for teens and adults with developmental and intellectual disabilities.",
+      ],
+      [
+        "Join us on Wednesdays for arts or crafts at the library. Each week features an art or craft project with a different theme.",
+        "Try an art or craft project at the library each Wednesday. The theme changes every week.",
       ],
     ],
     blurb: [
@@ -6461,6 +6482,22 @@ const EDITS = {
       [
         /Learn the Sanskrit alphabet in a beginner course for ages (\d+) to (\d+), free with no registration required\./g,
         "This free Sanskrit course for ages $1 to $2 starts with the alphabet. No registration is required.",
+      ],
+      [
+        "Watch The Polar Express, the story of a boy's Christmas Eve train ride to the North Pole, with other families at the library.",
+        "Join other families at the library to watch \"The Polar Express,\" the story of a boy's Christmas Eve train ride to the North Pole.",
+      ],
+      [
+        "Meet with a peer navigator on a first-come, first-served basis to find shelter, sign up for services and take steps toward stable housing.",
+        "A peer navigator can help you find shelter, sign up for services, and take steps toward stable housing. Help is first come, first served.",
+      ],
+      [
+        "Learn about the naturalization process, U.S. history and government, and English skills for the citizenship interview in a weekly class series.",
+        "In this weekly class, learn about naturalization, study U.S. history and government, and practice English for the citizenship interview.",
+      ],
+      [
+        "The Program Room has extra space for quiet study after school, with light refreshments.",
+        "The Program Room offers extra space for quiet study after school. Light refreshments are available.",
       ],
     ],
   },
@@ -8820,6 +8857,14 @@ const EDITS = {
           "at this interactive storytime. Children explore how feelings come and go like waves. They practice breathing, moving, " +
           "and noticing how their bodies feel to help manage strong emotions. They can also color a bookmark or their favorite ocean character.",
       ],
+      [
+        /(speak with a staff member at your local library, call \(\d{3}\) \d{3}-\d{4}) or email us at\b/g,
+        "$1, or email us at",
+      ],
+      [
+        /Learn (\d+) origami projects with step-by-step demonstrations\./g,
+        "Follow step-by-step demonstrations to fold $1 origami designs.",
+      ],
     ],
     blurb: [
       [", with no registration or sign-up required.", ". No registration is required."],
@@ -10084,6 +10129,10 @@ const EDITS = {
         "Make buttons after school in the Teen Zone. Use art from old manga and comics or create your own design from " +
           "scratch. No registration required.",
       ],
+      [
+        /Join us for a guided meditation experience with ([\p{L}'-]+)\. All experience levels are welcome\. This is a seated meditation session that lasts about (\d+) minutes\./gu,
+        "$1 leads a seated meditation that lasts about $2 minutes. All experience levels are welcome.",
+      ],
     ],
     blurb: [
       [
@@ -10294,6 +10343,30 @@ const EDITS = {
       [
         "Hand sew a flower pin you can wear as a brooch or clip to a backpack, in a workshop for teens and adults.",
         "Teens and adults can hand-sew a flower pin to wear as a brooch or attach to a backpack.",
+      ],
+      [
+        "Settle in at the library's extra study space to focus and recharge before finals, with snacks on hand.",
+        "Use the library's extra study space to prepare for finals. Snacks are available.",
+      ],
+      [
+        "Settle into a mindfulness meditation session led by Phuong Pham, held in the Ventura Technology Room (Reboot Room) on the second floor.",
+        "Phuong Pham leads a mindfulness meditation session in the Ventura Technology Room (Reboot Room) on the second floor.",
+      ],
+      [
+        "Watch The Polar Express on the big screen at Rinconada Library, with pajamas encouraged and the whole family welcome.",
+        "Bring the whole family to watch \"The Polar Express\" on the big screen at Rinconada Library. Pajamas are encouraged.",
+      ],
+      [
+        "Join a Ramadan celebration at Mitchell Park Library on Saturday afternoon, with more details still to be announced.",
+        "Celebrate Ramadan at Mitchell Park Library on Saturday afternoon. More details will follow.",
+      ],
+      [
+        "Browse the Friends of the Palo Alto Library book sale for books, CDs, DVDs and puzzles, with proceeds benefiting local libraries.",
+        "Shop for books, CDs, DVDs, and puzzles at the Friends of the Palo Alto Library book sale. Proceeds benefit local libraries.",
+      ],
+      [
+        "Mark your calendar for Palo Alto City Library's Lunar New Year Celebration at Mitchell Park Community Center, with more details still to come.",
+        "Palo Alto City Library will celebrate Lunar New Year at Mitchell Park Community Center. More details will follow.",
       ],
     ],
   },
@@ -10582,6 +10655,10 @@ const EDITS = {
         "Join the city-sponsored AAPI Multicultural Festival at Community Hall. The Asian American Parents Association and the " +
           "Cupertino Library Foundation organize the festival.",
       ],
+      [
+        /Kick a soccer ball toward the hole in a (\d+)-hole FootGolf tournament, with check-in at 4:30 and a 5 p\.m\. shotgun start\./g,
+        "Kick a soccer ball toward the hole in this $1-hole FootGolf tournament. Check in at 4:30 p.m. for a 5 p.m. shotgun start.",
+      ],
     ],
   },
   "City Newsletter": {
@@ -10608,6 +10685,7 @@ const EDITS = {
       [/^Kids Crafts at Central Park Library$/g, "Kids' Crafts at Central Park Library"],
       [/^Stanford Women's Gymnastics Kids Night Out vs\. Michigan$/g, "Stanford Women's Gymnastics Kids' Night Out vs. Michigan"],
       [/^All Ages Storytime: Baby Beluga$/g, "All-Ages Storytime: Baby Beluga"],
+      [/^TRUST Team Tabling$/g, "TRUST Information Table"],
     ],
     attendanceNote: [
       ["The session is full and the city has a waitlist.", "The session is full, and the city has a waitlist."],
@@ -11129,6 +11207,30 @@ const EDITS = {
       [
         "Watch Stanford Women's Basketball face North Carolina at Maples Pavilion.",
         "Watch Stanford's women's basketball team face North Carolina at Maples Pavilion.",
+      ],
+      [
+        "Meet the TRUST team at its information table and learn about mobile support for mental health and substance use crises.",
+        "Meet TRUST staff at the information table and learn about mobile support for mental health and substance use crises.",
+      ],
+      [
+        "Get one-on-one help with tenant questions, learn about eviction-prevention services, and pick up referrals to community partners, in person or online.",
+        "Get one-on-one help with tenant questions in person or online. Learn about eviction prevention services and ask for referrals to community partners.",
+      ],
+      [
+        "Drop in at Lakewood Branch Library for strategy games, card games, and family favorites. Space is first come, first served.",
+        "Drop in at Lakewood Branch Library for strategy games, card games, and family favorites. Spots are available on a first-come, first-served basis.",
+      ],
+      [
+        "Watch Puppet Art Theater perform Jack and the Beanstalk, with first-come, first-served seating.",
+        "Watch Puppet Art Theater perform \"Jack and the Beanstalk.\" Seating is first come, first served.",
+      ],
+      [
+        /Watch guitarists Jack West and James Nash perform at The Studio, with ticketed shows listed at (\d{1,2}(?::\d{2})? [AP]M) and (\d{1,2}(?::\d{2})? [AP]M)\./g,
+        "See guitarists Jack West and James Nash at The Studio. Ticketed shows are listed for $1 and $2.",
+      ],
+      [
+        "Watch \"The Grinch\" and have popcorn during The View Teen Center's holiday movie afternoon.",
+        "Watch \"The Grinch\" and enjoy popcorn at The View Teen Center's afternoon holiday screening.",
       ],
     ],
     description: [
@@ -11780,6 +11882,14 @@ const EDITS = {
         "Football-themed men's basketball game against Virginia Tech with a football jersey giveaway.",
         "The football-themed men's basketball game against Virginia Tech includes a football jersey giveaway.",
       ],
+      [
+        "why he still looms so large. Limited tickets.",
+        "why he still looms so large. Tickets are limited.",
+      ],
+      [
+        /The View Teen Center screens "(Home Alone|The Grinch)" and offers popcorn at this holiday movie afternoon\./g,
+        'The View Teen Center screens the holiday movie "$1" in the afternoon and offers popcorn.',
+      ],
     ],
   },
   "SJSU Events": {
@@ -11968,6 +12078,10 @@ const EDITS = {
       ["Uw- Milwaukee Panthers", "UW-Milwaukee Panthers"],
       ["vs. Unlv Rebels Football", "vs. UNLV Rebels Football"],
       [/^The Answer is Murder 2: Trivia Night Meets Murder Mystery$/g, "The Answer Is Murder 2: Trivia Night Meets Murder Mystery"],
+      [
+        /^(\d{4}) ONEWE 6th Live Concert 'O! New E!volution VI' in USA Live in San Jose, CA!$/g,
+        "ONEWE's $1 U.S. Tour — 6th Live Concert 'O! New E!volution VI' in San Jose, CA",
+      ],
     ],
     attendanceNote: [
       [
@@ -12247,6 +12361,10 @@ const EDITS = {
         "Join expert EV docents for an exploration of the science and nature of the Palo Alto Baylands.",
         "Explore the science and nature of the Palo Alto Baylands with expert docents from Environmental Volunteers.",
       ],
+      [
+        /Explore local open space with Environmental Volunteers educators\. For ages (\d+) and up\./g,
+        "People ages $1 and up can explore local open space with educators from Environmental Volunteers.",
+      ],
     ],
     blurb: [
       [
@@ -12330,6 +12448,10 @@ const EDITS = {
       [
         /^Mental Health Technology \+ Innovation Hubinar: Q&A with Psychiatry Grand Rounds speaker, Kimberly Van Orden, PhD$/g,
         "Mental Health Technology + Innovation Hubinar: Q&A with Psychiatry Grand Rounds Speaker Kimberly Van Orden, PhD",
+      ],
+      [
+        /^Biology Seminar Series - Andrew Ward "Structure first approaches to vaccine design and antibody discovery"$/g,
+        "Biology Seminar Series — Andrew Ward on Structure-First Approaches to Vaccine Design and Antibody Discovery",
       ],
     ],
     venue: [

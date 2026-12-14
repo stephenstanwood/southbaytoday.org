@@ -1,0 +1,819 @@
+{
+  "baseRevision": "b10dc9d2464f8e4a9a61221f5e0141ca97e385f6",
+  "priorPhraseEdits": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Baby and Toddler Storytime invites children and their caregivers to wiggle, rhyme, and sing with diverse books, songs, and fingerplays that encourage language, play, and exploration.",
+      "after": "At Baby and Toddler Storytime, children and caregivers wiggle, rhyme, and sing together. A mix of books, songs, and fingerplays encourages children to explore language through play."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "ELL Writing Club helps learners from high beginner through advanced develop and practice their English writing skills (approximately levels 2–4).",
+      "after": "ELL Writing Club helps learners improve their writing in English (high beginner through advanced, approximately levels 2–4)."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "ELL Reading & Speaking gives learners from high beginner through advanced a chance to read aloud and practice pronunciation (approximately levels 2–4).",
+      "after": "In ELL Reading & Speaking, learners read aloud and practice pronunciation (high beginner through advanced, approximately levels 2–4)."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "before": "speak with a staff member at your local library, call (408) 866-1991 or email us at",
+      "after": "speak with a staff member at your local library, call (408) 866-1991, or email us at"
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "before": "Learn 3 origami projects with step-by-step demonstrations.",
+      "after": "Follow step-by-step demonstrations to fold 3 origami designs."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Join us on Wednesdays for arts or crafts at the library. Each week features an art or craft project with a different theme.",
+      "after": "Try an art or craft project at the library each Wednesday. The theme changes every week."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "before": "speak with a staff member at your local library, call (408) 540-3945 or email us at",
+      "after": "speak with a staff member at your local library, call (408) 540-3945, or email us at"
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "before": "The View Teen Center screens \"Home Alone\" and offers popcorn at this holiday movie afternoon.",
+      "after": "The View Teen Center screens the holiday movie \"Home Alone\" in the afternoon and offers popcorn."
+    }
+  ],
+  "cases": [
+    {
+      "source": "San Jose Public Library",
+      "field": "title",
+      "refreshed": "Adaptive Activities Programming at Mount Pleasant Neighborhood Library",
+      "reviewed": "Adaptive Activities at Mount Pleasant Neighborhood Library",
+      "events": [
+        {
+          "id": "sjpl-6955a914c967cb41207f6711",
+          "title": "Adaptive Activities Programming at Mount Pleasant Neighborhood Library",
+          "venue": "Mt. Pleasant Library",
+          "url": "https://sjpl.bibliocommons.com/events/6955a914c967cb41207f6711",
+          "date": "2026-12-16",
+          "time": "9:30 AM",
+          "endTime": "10:30 AM"
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "title",
+      "refreshed": "TRUST Team Tabling",
+      "reviewed": "TRUST Information Table",
+      "events": [
+        {
+          "id": "inbound-d8bd527a89c3ba91",
+          "title": "TRUST Team Tabling",
+          "venue": "Mission Branch Library",
+          "url": "https://momentumforhealth.org/trust-field-response-program",
+          "date": "2026-12-14",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "Ticketmaster",
+      "field": "title",
+      "refreshed": "2027 ONEWE 6th Live Concert 'O! New E!volution VI' in USA Live in San Jose, CA!",
+      "reviewed": "ONEWE's 2027 U.S. Tour — 6th Live Concert 'O! New E!volution VI' in San Jose, CA",
+      "events": [
+        {
+          "id": "tm-rZ7HnEZ1A4efaN",
+          "title": "2027 ONEWE 6th Live Concert 'O! New E!volution VI' in USA Live in San Jose, CA!",
+          "venue": "Hammer Theatre Center",
+          "url": "https://www.ticketweb.com/event/2027-onewe-6th-live-concert-hammer-theater-center-tickets/15094263",
+          "date": "2027-02-02",
+          "time": "7:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "Stanford Events",
+      "field": "title",
+      "refreshed": "Biology Seminar Series - Andrew Ward \"Structure first approaches to vaccine design and antibody discovery\"",
+      "reviewed": "Biology Seminar Series — Andrew Ward on Structure-First Approaches to Vaccine Design and Antibody Discovery",
+      "events": [
+        {
+          "id": "stanford-54065946629855-2026-12-14",
+          "title": "Biology Seminar Series - Andrew Ward \"Structure first approaches to vaccine design and antibody discovery\"",
+          "venue": "Clark Center",
+          "url": "https://events.stanford.edu/event/biology-seminar-series-andrew-ward-structure-first-approaches-to-vaccine-design-and-antibody-discovery",
+          "date": "2026-12-14",
+          "time": "4:00 PM",
+          "endTime": "5:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Appointment required. Please call (408) 350-3288 Monday through Friday between 8:00 AM and 5:00 PM to book a time. Free one-on-one appointments are available at Evergreen Branch Library. HICAP (Health Insurance Counseling and Advocacy Program) offers unbiased, confidential help with Medicare and Medi-Cal decisions. Its counselors do not sell insurance or recommend plans. Counselors can explain Medicare enrollment, Original Medicare (Parts A and B), Medicare Advantage plans (Part C), prescription drug coverage (Part D), and supplemental insurance (Medigap). They can also discuss Medicare programs for people with limited incomes, Medicare and Medi-Cal options, and how to avoid Medicare fraud. Call (408) 350-3288 to schedule an appointment.",
+      "reviewed": "Appointment required. Please call (408) 350-3288 Monday through Friday between 8:00 AM and 5:00 PM to book a time. Free one-on-one appointments are available at Evergreen Branch Library. HICAP (Health Insurance Counseling and Advocacy Program) offers unbiased, confidential help with Medicare and Medi-Cal decisions. Its counselors do not sell insurance or recommend plans. Counselors can explain Medicare enrollment, Original Medicare (Parts A and B), Medicare Advantage plans (Part C), prescription drug coverage (Part D), and supplemental insurance (Medigap). They can also discuss Medicare programs for people with limited incomes, Medicare and Medi-Cal options, and how to avoid Medicare fraud.",
+      "events": [
+        {
+          "id": "sjpl-6a6d2d5688e9bf280034b7a4",
+          "title": "Health Insurance Counseling & Advocacy Program (HICAP)",
+          "venue": "Evergreen Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a6d2d5688e9bf280034b7a4",
+          "date": "2026-12-16",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        }
+      ],
+      "tokenRepair": [
+        " Call (408) 350-3288 to schedule an appointment.",
+        ""
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Baby and Toddler Storytime invites children and their caregivers to wiggle, rhyme, and sing with diverse books, songs, and fingerplays that encourage language, play, and exploration. The program is designed for children ages 0 to 3 and their parents or caregivers. Children of all ages are welcome. Admission is free, but space is limited. Seating is first come, first served. The library hands out a limited number of tickets at the information desk 30 minutes before storytime. Each child must be present to receive a ticket. This program has been generously sponsored by the Friends of the Vineland Branch Library. San José Public Library storytimes align with the city's Education and Digital Literacy Initiative.",
+      "reviewed": "At Baby and Toddler Storytime, children and caregivers wiggle, rhyme, and sing together. A mix of books, songs, and fingerplays encourages children to explore language through play. The program is designed for children ages 0 to 3 and their parents or caregivers. Children of all ages are welcome. Admission is free, but space is limited. Seating is first come, first served. The library hands out a limited number of tickets at the information desk 30 minutes before storytime. Each child must be present to receive a ticket. This program has been generously sponsored by the Friends of the Vineland Branch Library. San José Public Library storytimes align with the city's Education and Digital Literacy Initiative.",
+      "events": [
+        {
+          "id": "sjpl-69261158d923da4200b24883",
+          "title": "Infant & Toddler Storytime",
+          "venue": "Vineland Library",
+          "url": "https://sjpl.bibliocommons.com/events/69261158d923da4200b24883",
+          "date": "2026-12-16",
+          "time": "10:30 AM",
+          "endTime": "11:00 AM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Adults who are new to English can practice speaking, listening, reading, and writing in the English Language Learner (ELL) Beginning English program. A trained facilitator leads the group each week in the library's Community Room. Free. No registration required. Vineland's English Learning series includes these programs. ELL Beginning English: The Basics is for beginners with limited English skills (approximately levels 0–2). ELL Intermediate English: Grammar and Vocabulary Club is for intermediate learners who know some English and want to develop more advanced skills (approximately levels 2–3). ELL Advanced English: Conversation Club is for advanced learners who want to practice speaking and listening and learn about American culture and idioms (approximately levels 3–4). ELL Writing Club helps learners from high beginner through advanced develop and practice their English writing skills (approximately levels 2–4). ELL Reading & Speaking gives learners from high beginner through advanced a chance to read aloud and practice pronunciation (approximately levels 2–4).",
+      "reviewed": "Adults who are new to English can practice speaking, listening, reading, and writing in the English Language Learner (ELL) Beginning English program. A trained facilitator leads the group each week in the library's Community Room. Free. No registration required. Vineland's English Learning series includes these programs. ELL Beginning English: The Basics is for beginners with limited English skills (approximately levels 0–2). ELL Intermediate English: Grammar and Vocabulary Club is for intermediate learners who know some English and want to develop more advanced skills (approximately levels 2–3). ELL Advanced English: Conversation Club is for advanced learners who want to practice speaking and listening and learn about American culture and idioms (approximately levels 3–4). ELL Writing Club helps learners improve their writing in English (high beginner through advanced, approximately levels 2–4). In ELL Reading & Speaking, learners read aloud and practice pronunciation (high beginner through advanced, approximately levels 2–4).",
+      "events": [
+        {
+          "id": "sjpl-694450967f0b8a3e004db32f",
+          "title": "ELL Beginning English: The Basics",
+          "venue": "Vineland Library",
+          "url": "https://sjpl.bibliocommons.com/events/694450967f0b8a3e004db32f",
+          "date": "2026-12-17",
+          "time": "10:30 AM",
+          "endTime": "11:30 AM"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "refreshed": "Kids ages 5 and up can build with LEGO bricks. Kids younger than 5 can build with larger DUPLO bricks. Parents, grandparents, and caregivers of children under ten must stay in the room with them. Come and use your imagination and skills to build. No registration is required. Space is limited, with spots available on a first-come, first-served basis. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 866-1991 or email us at ask@lib.sccgov.org.",
+      "reviewed": "Kids ages 5 and up can build with LEGO bricks. Kids younger than 5 can build with larger DUPLO bricks. Parents, grandparents, and caregivers of children under ten must stay in the room with them. Come and use your imagination and skills to build. No registration is required. Space is limited, with spots available on a first-come, first-served basis. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 866-1991, or email us at ask@lib.sccgov.org.",
+      "events": [
+        {
+          "id": "sccl-6aebb7a6fb96d55bb888d365",
+          "title": "LEGO Club",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/events/6aebb7a6fb96d55bb888d365",
+          "date": "2026-12-17",
+          "time": "4:00 PM",
+          "endTime": "5:30 PM"
+        },
+        {
+          "id": "sccl-6aebb7a6fb96d55bb888d366",
+          "title": "LEGO Club",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/events/6aebb7a6fb96d55bb888d366",
+          "date": "2027-01-07",
+          "time": "4:00 PM",
+          "endTime": "5:30 PM"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "refreshed": "Learn 3 origami projects with step-by-step demonstrations. Origami paper is provided. No registration is required. This program is for children currently in kindergarten through 8th grade. Parents and caregivers are welcome to join and help their children. The Friends of Cupertino Library sponsor this program. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "Follow step-by-step demonstrations to fold 3 origami designs. Origami paper is provided. No registration is required. This program is for children currently in kindergarten through 8th grade. Parents and caregivers are welcome to join and help their children. The Friends of Cupertino Library sponsor this program. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "events": [
+        {
+          "id": "sccl-6afe84d904009d003389999a",
+          "title": "Winter Origami for School-Age Kids",
+          "venue": "Cupertino Library",
+          "url": "https://sccl.bibliocommons.com/events/6afe84d904009d003389999a",
+          "date": "2026-12-17",
+          "time": "4:00 PM",
+          "endTime": "4:45 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Meet new people and enjoy art, crafts, and games. Adaptive Activities programs are geared towards teens and adults with developmental and intellectual disabilities. Caregivers are welcome to join. Space and seating are limited. If you're bringing a group of more than 10, contact the library before coming.",
+      "reviewed": "Meet new people and enjoy art, crafts, and games. The Adaptive Activities program is designed for teens and adults with developmental and intellectual disabilities. Caregivers are welcome to join. Space and seating are limited. If you're bringing a group of more than 10, contact the library before coming.",
+      "events": [
+        {
+          "id": "sjpl-6955a914c967cb41207f6711",
+          "title": "Adaptive Activities Programming at Mount Pleasant Neighborhood Library",
+          "venue": "Mt. Pleasant Library",
+          "url": "https://sjpl.bibliocommons.com/events/6955a914c967cb41207f6711",
+          "date": "2026-12-16",
+          "time": "9:30 AM",
+          "endTime": "10:30 AM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Join us on Wednesdays for arts or crafts at the library. Each week features an art or craft project with a different theme. The December 16 project is a polar bear craft. The program is free. No registration required. Materials are available while supplies last.",
+      "reviewed": "Try an art or craft project at the library each Wednesday. The theme changes every week. The December 16 project is a polar bear craft. The program is free. No registration required. Materials are available while supplies last.",
+      "events": [
+        {
+          "id": "sjpl-68af786309c63c2f007beba9",
+          "title": "Wacky Wednesdays: Polar Bear Craft",
+          "venue": "King Library",
+          "url": "https://sjpl.bibliocommons.com/events/68af786309c63c2f007beba9",
+          "date": "2026-12-16",
+          "time": "4:00 PM",
+          "endTime": "5:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "refreshed": "Join us for a guided meditation experience with Sara. All experience levels are welcome. This is a seated meditation session that lasts about 30 minutes.",
+      "reviewed": "Sara leads a seated meditation that lasts about 30 minutes. All experience levels are welcome.",
+      "events": [
+        {
+          "id": "paloalto-689fbe369fd3e1d82154c4db",
+          "title": "Meditation with Sara",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/689fbe369fd3e1d82154c4db",
+          "date": "2026-12-19",
+          "time": "10:15 AM",
+          "endTime": "10:45 AM"
+        },
+        {
+          "id": "paloalto-6aee3300ad402765915669ee",
+          "title": "Meditation with Sara",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6aee3300ad402765915669ee",
+          "date": "2027-01-02",
+          "time": "10:15 AM",
+          "endTime": "10:45 AM"
+        },
+        {
+          "id": "paloalto-6aee3300ad402765915669f0",
+          "title": "Meditation with Sara",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6aee3300ad402765915669f0",
+          "date": "2027-01-16",
+          "time": "10:15 AM",
+          "endTime": "10:45 AM"
+        },
+        {
+          "id": "paloalto-6aee3300ad402765915669f1",
+          "title": "Meditation with Sara",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6aee3300ad402765915669f1",
+          "date": "2027-01-23",
+          "time": "10:15 AM",
+          "endTime": "10:45 AM"
+        },
+        {
+          "id": "paloalto-6aee3300ad402765915669f2",
+          "title": "Meditation with Sara",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6aee3300ad402765915669f2",
+          "date": "2027-01-30",
+          "time": "10:15 AM",
+          "endTime": "10:45 AM"
+        },
+        {
+          "id": "paloalto-6aee3300ad402765915669f3",
+          "title": "Meditation with Sara",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6aee3300ad402765915669f3",
+          "date": "2027-02-06",
+          "time": "10:15 AM",
+          "endTime": "10:45 AM"
+        },
+        {
+          "id": "paloalto-6aee3300ad402765915669f4",
+          "title": "Meditation with Sara",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6aee3300ad402765915669f4",
+          "date": "2027-02-13",
+          "time": "10:15 AM",
+          "endTime": "10:45 AM"
+        },
+        {
+          "id": "paloalto-6aee3300ad402765915669f5",
+          "title": "Meditation with Sara",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6aee3300ad402765915669f5",
+          "date": "2027-02-20",
+          "time": "10:15 AM",
+          "endTime": "10:45 AM"
+        },
+        {
+          "id": "paloalto-6aee3300ad402765915669f6",
+          "title": "Meditation with Sara",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6aee3300ad402765915669f6",
+          "date": "2027-02-27",
+          "time": "10:15 AM",
+          "endTime": "10:45 AM"
+        },
+        {
+          "id": "paloalto-6aee3300ad402765915669f7",
+          "title": "Meditation with Sara",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6aee3300ad402765915669f7",
+          "date": "2027-03-06",
+          "time": "10:15 AM",
+          "endTime": "10:45 AM"
+        },
+        {
+          "id": "paloalto-6aee3300ad402765915669f8",
+          "title": "Meditation with Sara",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6aee3300ad402765915669f8",
+          "date": "2027-03-13",
+          "time": "10:15 AM",
+          "endTime": "10:45 AM"
+        },
+        {
+          "id": "paloalto-6aee3300ad402765915669f9",
+          "title": "Meditation with Sara",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6aee3300ad402765915669f9",
+          "date": "2027-03-20",
+          "time": "10:15 AM",
+          "endTime": "10:45 AM"
+        },
+        {
+          "id": "paloalto-6aee3300ad402765915669fa",
+          "title": "Meditation with Sara",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6aee3300ad402765915669fa",
+          "date": "2027-03-27",
+          "time": "10:15 AM",
+          "endTime": "10:45 AM"
+        },
+        {
+          "id": "paloalto-6aee3300ad402765915669fb",
+          "title": "Meditation with Sara",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6aee3300ad402765915669fb",
+          "date": "2027-04-03",
+          "time": "10:15 AM",
+          "endTime": "10:45 AM"
+        },
+        {
+          "id": "paloalto-6aee3300ad402765915669fc",
+          "title": "Meditation with Sara",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6aee3300ad402765915669fc",
+          "date": "2027-04-10",
+          "time": "10:15 AM",
+          "endTime": "10:45 AM"
+        },
+        {
+          "id": "paloalto-6aee3300ad402765915669fd",
+          "title": "Meditation with Sara",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6aee3300ad402765915669fd",
+          "date": "2027-04-17",
+          "time": "10:15 AM",
+          "endTime": "10:45 AM"
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "refreshed": "The Saint Michael Trio uses Beethoven's Archduke Trio to explore his musical legacy and why he still looms so large. Limited tickets.",
+      "reviewed": "The Saint Michael Trio uses Beethoven's Archduke Trio to explore his musical legacy and why he still looms so large. Tickets are limited.",
+      "events": [
+        {
+          "id": "inbound-3d9921d2f9c4b731",
+          "title": "Saint Michael Trio: What's the Big Deal About Beethoven?",
+          "venue": "Historic Villa at Montalvo Arts Center",
+          "url": "https://my.montalvoarts.org/3291/3292?promo=",
+          "date": "2027-03-21",
+          "time": "3:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "Environmental Volunteers",
+      "field": "description",
+      "refreshed": "Explore local open space with Environmental Volunteers educators. For ages 6 and up.",
+      "reviewed": "People ages 6 and up can explore local open space with educators from Environmental Volunteers.",
+      "events": [
+        {
+          "id": "envvolunteers-5b8f63aff5b56164",
+          "title": "Family Nature Walks",
+          "venue": "Foothills Nature Preserve",
+          "url": "https://www.eventbrite.com/e/family-nature-walks-at-foothills-nature-preserve-20262027-tickets-1988640037886",
+          "date": "2027-01-09",
+          "time": "11:00 AM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "refreshed": "The View Teen Center screens \"The Grinch\" and offers popcorn at this holiday movie afternoon.",
+      "reviewed": "The View Teen Center screens the holiday movie \"The Grinch\" in the afternoon and offers popcorn.",
+      "events": [
+        {
+          "id": "inbound-b2081034c50867a9",
+          "title": "Movie Theater Day: The Grinch",
+          "venue": "The View Teen Center",
+          "url": "https://www.mountainview.gov/our-city/departments/community-services/recreation/youth-teens/the-view-teen-center/programs-and-events",
+          "date": "2026-12-19",
+          "time": "3:30 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "blurb",
+      "refreshed": "Settle in at the library's extra study space to focus and recharge before finals, with snacks on hand.",
+      "reviewed": "Use the library's extra study space to prepare for finals. Snacks are available.",
+      "events": [
+        {
+          "id": "paloalto-6afcaa4c22b92c0041aa7692",
+          "title": "Locked in: Teen Finals Study Space!",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6afcaa4c22b92c0041aa7692",
+          "date": "2026-12-14",
+          "time": "4:00 PM",
+          "endTime": "8:45 PM"
+        },
+        {
+          "id": "paloalto-6afcaa4c22b92c0041aa7693",
+          "title": "Locked in: Teen Finals Study Space!",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6afcaa4c22b92c0041aa7693",
+          "date": "2026-12-15",
+          "time": "5:00 PM",
+          "endTime": "8:45 PM"
+        },
+        {
+          "id": "paloalto-6afcaa4c22b92c0041aa7694",
+          "title": "Locked in: Teen Finals Study Space!",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6afcaa4c22b92c0041aa7694",
+          "date": "2026-12-16",
+          "time": "4:00 PM",
+          "endTime": "8:45 PM"
+        },
+        {
+          "id": "paloalto-6afcaa4c22b92c0041aa7695",
+          "title": "Locked in: Teen Finals Study Space!",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6afcaa4c22b92c0041aa7695",
+          "date": "2026-12-17",
+          "time": "4:00 PM",
+          "endTime": "8:45 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Watch The Polar Express, the story of a boy's Christmas Eve train ride to the North Pole, with other families at the library.",
+      "reviewed": "Join other families at the library to watch \"The Polar Express,\" the story of a boy's Christmas Eve train ride to the North Pole.",
+      "events": [
+        {
+          "id": "sjpl-6b0f102514ad16002cb78e04",
+          "title": "Family Movie Club: The Polar Express",
+          "venue": "Joyce Ellington Library",
+          "url": "https://sjpl.bibliocommons.com/events/6b0f102514ad16002cb78e04",
+          "date": "2026-12-16",
+          "time": "4:00 PM",
+          "endTime": "5:30 PM"
+        }
+      ]
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "blurb",
+      "refreshed": "Settle into a mindfulness meditation session led by Phuong Pham, held in the Ventura Technology Room (Reboot Room) on the second floor.",
+      "reviewed": "Phuong Pham leads a mindfulness meditation session in the Ventura Technology Room (Reboot Room) on the second floor.",
+      "events": [
+        {
+          "id": "paloalto-6ac95b00a85a2c00337e7599",
+          "title": "Mindfulness Meditation",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6ac95b00a85a2c00337e7599",
+          "date": "2027-03-06",
+          "time": "1:00 PM",
+          "endTime": "2:00 PM"
+        },
+        {
+          "id": "paloalto-6ac95b00a85a2c00337e759a",
+          "title": "Mindfulness Meditation",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6ac95b00a85a2c00337e759a",
+          "date": "2027-03-13",
+          "time": "1:00 PM",
+          "endTime": "2:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Meet with a peer navigator on a first-come, first-served basis to find shelter, sign up for services and take steps toward stable housing.",
+      "reviewed": "A peer navigator can help you find shelter, sign up for services, and take steps toward stable housing. Help is first come, first served.",
+      "events": [
+        {
+          "id": "sjpl-6aee27daf4d1423e2ce5e6f8",
+          "title": "Housing Resource Navigator Drop-in Hours",
+          "venue": "King Library",
+          "url": "https://sjpl.bibliocommons.com/events/6aee27daf4d1423e2ce5e6f8",
+          "date": "2026-12-15",
+          "time": "9:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "sjpl-6aee27daf4d1423e2ce5e6f9",
+          "title": "Housing Resource Navigator Drop-in Hours",
+          "venue": "King Library",
+          "url": "https://sjpl.bibliocommons.com/events/6aee27daf4d1423e2ce5e6f9",
+          "date": "2026-12-16",
+          "time": "9:00 AM",
+          "endTime": "12:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Learn about the naturalization process, U.S. history and government, and English skills for the citizenship interview in a weekly class series.",
+      "reviewed": "In this weekly class, learn about naturalization, study U.S. history and government, and practice English for the citizenship interview.",
+      "events": [
+        {
+          "id": "sjpl-6ac4089ede300e0045186d87",
+          "title": "Weekly Citizenship Class",
+          "venue": "Alum Rock Library",
+          "url": "https://sjpl.bibliocommons.com/events/6ac4089ede300e0045186d87",
+          "date": "2026-12-16",
+          "time": "5:30 PM",
+          "endTime": "6:30 PM"
+        }
+      ]
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "blurb",
+      "refreshed": "Watch The Polar Express on the big screen at Rinconada Library, with pajamas encouraged and the whole family welcome.",
+      "reviewed": "Bring the whole family to watch \"The Polar Express\" on the big screen at Rinconada Library. Pajamas are encouraged.",
+      "events": [
+        {
+          "id": "paloalto-6aebd2e3fb96d55bb888da9e",
+          "title": "Rinconada Library's Holiday Movie Night: The Polar Express",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6aebd2e3fb96d55bb888da9e",
+          "date": "2026-12-17",
+          "time": "5:30 PM",
+          "endTime": "7:30 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "The Program Room has extra space for quiet study after school, with light refreshments.",
+      "reviewed": "The Program Room offers extra space for quiet study after school. Light refreshments are available.",
+      "events": [
+        {
+          "id": "sjpl-6b06060b3377ce00332d69b5",
+          "title": "Fall Finals Study Hall",
+          "venue": "Almaden Library",
+          "url": "https://sjpl.bibliocommons.com/events/6b06060b3377ce00332d69b5",
+          "date": "2026-12-14",
+          "time": "2:00 PM",
+          "endTime": "5:30 PM"
+        }
+      ]
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "blurb",
+      "refreshed": "Join a Ramadan celebration at Mitchell Park Library on Saturday afternoon, with more details still to be announced.",
+      "reviewed": "Celebrate Ramadan at Mitchell Park Library on Saturday afternoon. More details will follow.",
+      "events": [
+        {
+          "id": "paloalto-6ad54b34de300e00451b490b",
+          "title": "Ramadan Celebration",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6ad54b34de300e00451b490b",
+          "date": "2027-02-20",
+          "time": "3:00 PM",
+          "endTime": "4:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "blurb",
+      "refreshed": "Browse the Friends of the Palo Alto Library book sale for books, CDs, DVDs and puzzles, with proceeds benefiting local libraries.",
+      "reviewed": "Shop for books, CDs, DVDs, and puzzles at the Friends of the Palo Alto Library book sale. Proceeds benefit local libraries.",
+      "events": [
+        {
+          "id": "paloalto-67919b1fb4127941006178ba",
+          "title": "FOPAL Book Sale",
+          "venue": "Cubberley Community Center",
+          "url": "https://paloalto.bibliocommons.com/events/67919b1fb4127941006178ba",
+          "date": "2027-01-09",
+          "time": "9:30 AM",
+          "endTime": "4:00 PM"
+        },
+        {
+          "id": "paloalto-69667a0394297d3600a4e8a5",
+          "title": "FOPAL Book Sale",
+          "venue": "Cubberley Community Center",
+          "url": "https://paloalto.bibliocommons.com/events/69667a0394297d3600a4e8a5",
+          "date": "2027-01-10",
+          "time": "1:00 PM",
+          "endTime": "4:00 PM"
+        },
+        {
+          "id": "paloalto-67919b1fb4127941006178bb",
+          "title": "FOPAL Book Sale",
+          "venue": "Cubberley Community Center",
+          "url": "https://paloalto.bibliocommons.com/events/67919b1fb4127941006178bb",
+          "date": "2027-02-13",
+          "time": "9:30 AM",
+          "endTime": "4:00 PM"
+        },
+        {
+          "id": "paloalto-69667a0394297d3600a4e8a7",
+          "title": "FOPAL Book Sale",
+          "venue": "Cubberley Community Center",
+          "url": "https://paloalto.bibliocommons.com/events/69667a0394297d3600a4e8a7",
+          "date": "2027-02-14",
+          "time": "1:00 PM",
+          "endTime": "4:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "City of Cupertino",
+      "field": "blurb",
+      "refreshed": "Kick a soccer ball toward the hole in a 9-hole FootGolf tournament, with check-in at 4:30 and a 5 p.m. shotgun start.",
+      "reviewed": "Kick a soccer ball toward the hole in this 9-hole FootGolf tournament. Check in at 4:30 p.m. for a 5 p.m. shotgun start.",
+      "events": [
+        {
+          "id": "41ea2a79f380",
+          "title": "FootGolf Tournament",
+          "venue": "Blackberry Farm Golf Course",
+          "url": "https://www.cupertino.gov/Parks-Recreation/Events/FootGolf-Tournament/FootGolf-Tournament-Event",
+          "date": "2027-05-01",
+          "time": "4:30 PM",
+          "endTime": "7:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "refreshed": "Meet the TRUST team at its information table and learn about mobile support for mental health and substance use crises.",
+      "reviewed": "Meet TRUST staff at the information table and learn about mobile support for mental health and substance use crises.",
+      "events": [
+        {
+          "id": "inbound-d8bd527a89c3ba91",
+          "title": "TRUST Team Tabling",
+          "venue": "Mission Branch Library",
+          "url": "https://momentumforhealth.org/trust-field-response-program",
+          "date": "2026-12-14",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "refreshed": "Get one-on-one help with tenant questions, learn about eviction-prevention services, and pick up referrals to community partners, in person or online.",
+      "reviewed": "Get one-on-one help with tenant questions in person or online. Learn about eviction prevention services and ask for referrals to community partners.",
+      "events": [
+        {
+          "id": "inbound-33ddcbe87716f64c",
+          "title": "Housing Help Center for Tenants",
+          "venue": "Rent Stabilization Division Community Room",
+          "url": "https://www.mountainview.gov/our-city/departments/housing/rent-stabilization/housing-and-eviction-prevention/housing-and-eviction-help-center#!/",
+          "date": "2026-12-17",
+          "time": "6:00 PM",
+          "endTime": "8:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "refreshed": "Drop in at Lakewood Branch Library for strategy games, card games, and family favorites. Space is first come, first served.",
+      "reviewed": "Drop in at Lakewood Branch Library for strategy games, card games, and family favorites. Spots are available on a first-come, first-served basis.",
+      "events": [
+        {
+          "id": "inbound-a27c44d97a5b2515",
+          "title": "Board Games",
+          "venue": "Lakewood Branch Library, Program Room",
+          "url": "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/43243c7",
+          "date": "2026-12-19",
+          "time": "1:00 PM",
+          "endTime": "4:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "blurb",
+      "refreshed": "Mark your calendar for Palo Alto City Library's Lunar New Year Celebration at Mitchell Park Community Center, with more details still to come.",
+      "reviewed": "Palo Alto City Library will celebrate Lunar New Year at Mitchell Park Community Center. More details will follow.",
+      "events": [
+        {
+          "id": "paloalto-6b077370b2246f003336505f",
+          "title": "Lunar New Year Celebration!",
+          "venue": "Mitchell Park Community Center",
+          "url": "https://paloalto.bibliocommons.com/events/6b077370b2246f003336505f",
+          "date": "2027-01-30",
+          "time": "2:00 PM",
+          "endTime": "4:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "refreshed": "Watch Puppet Art Theater perform Jack and the Beanstalk, with first-come, first-served seating.",
+      "reviewed": "Watch Puppet Art Theater perform \"Jack and the Beanstalk.\" Seating is first come, first served.",
+      "events": [
+        {
+          "id": "inbound-e74cbd9a251a9baf",
+          "title": "Puppet Art Theater: Jack and the Beanstalk",
+          "venue": "Central Park Library",
+          "url": "https://www.sclibrary.org/Home/Components/Calendar/Event/115173/67?curm=12&cury=2026",
+          "date": "2026-12-21",
+          "time": "2:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "refreshed": "Watch guitarists Jack West and James Nash perform at The Studio, with ticketed shows listed at 7 PM and 9 PM.",
+      "reviewed": "See guitarists Jack West and James Nash at The Studio. Ticketed shows are listed for 7 PM and 9 PM.",
+      "events": [
+        {
+          "id": "inbound-46189d1f46f2ac9d",
+          "title": "Jack West: Guitars on Life",
+          "venue": "The Studio",
+          "url": "https://live.stanford.edu/events/26-27season/studio/jack-west-guitars-on-life/",
+          "date": "2027-04-03",
+          "time": "7:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "refreshed": "Watch \"The Grinch\" and have popcorn during The View Teen Center's holiday movie afternoon.",
+      "reviewed": "Watch \"The Grinch\" and enjoy popcorn at The View Teen Center's afternoon holiday screening.",
+      "events": [
+        {
+          "id": "inbound-b2081034c50867a9",
+          "title": "Movie Theater Day: The Grinch",
+          "venue": "The View Teen Center",
+          "url": "https://www.mountainview.gov/our-city/departments/community-services/recreation/youth-teens/the-view-teen-center/programs-and-events",
+          "date": "2026-12-19",
+          "time": "3:30 PM",
+          "endTime": null
+        }
+      ]
+    }
+  ]
+}

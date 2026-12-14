@@ -534,6 +534,8 @@ const storytimeStudyAndShows = JSON.parse(readFileSync(new URL("./fixtures/revie
 audits.push(storytimeStudyAndShows);
 const libraryProgramsAndServices = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-13-library-programs-and-services.json", import.meta.url)));
 audits.push(libraryProgramsAndServices);
+const libraryAndShowDetails = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-13-library-and-show-details.json", import.meta.url)));
+audits.push(libraryAndShowDetails);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -1461,6 +1463,22 @@ test("bookstore and library copy keeps updated discounts, dates, age limits, and
   }
 });
 
+test("library and show copy follows revised contacts, levels, session lengths and showtimes", () => {
+  for (const [field, title, update] of [
+    ["description", "LEGO Club", text => text.replace("866-1991", "555-0119").replace("ask@lib.sccgov.org", "help@example.org")],
+    ["description", "ELL Beginning English: The Basics", text => text.replaceAll("levels 2–4", "levels 3–5")],
+    ["description", "Meditation with Sara", text => text.replace("Sara", "Ari").replace("30 minutes", "45 minutes")],
+    ["description", "Winter Origami for School-Age Kids", text => text.replace("3 origami", "4 origami")],
+    ["description", "Family Nature Walks", text => text.replace("ages 6", "ages 8")],
+    ["blurb", "Jack West: Guitars on Life", text => text.replace("7 PM", "6:30 PM").replace("9 PM", "8:30 PM")],
+  ]) {
+    const row = libraryAndShowDetails.cases.find(item => item.field === field && item.events[0].title === title);
+    const input = { ...row.events[0], source: row.source, [field]: update(row.refreshed) };
+    assert.notEqual(input[field], row.refreshed);
+    assert.deepEqual(polishReviewedEventCopy(input), { ...input, [field]: update(row.reviewed) });
+  }
+});
+
 test("green screen workshops keep the app name in fresh and previously split copy", () => {
   const row = libraryProgramsAndServices.cases.find(r => r.refreshed.includes("free i Movie app"));
   for (const text of [row.refreshed, row.refreshed.replace("i Movie", "iMovie")]) {
@@ -1875,7 +1893,7 @@ test("reviewed event descriptions preserve registration and walk-in signals", ()
     ...libraryAndCommunityEvents.cases, ...libraryAndTenantHelp.cases, ...libraryActivitiesAndHike.cases,
     ...keplersAndLibraryPrograms.cases, ...libraryCraftsAndFestival.cases, ...holidayAndLibraryPrograms.cases,
     ...libraryBookingAndStorytimes.cases, ...libraryClubsAndAttendance.cases, ...storytimeStudyAndShows.cases,
-    ...libraryProgramsAndServices.cases,
+    ...libraryProgramsAndServices.cases, ...libraryAndShowDetails.cases,
   ].filter(r => r.field === "description")) {
     for (const occurrence of row.events) {
       const event = { ...occurrence, source: row.source, description: row.refreshed };
@@ -2342,7 +2360,7 @@ test("December 11–13 copy survives a second normalization pass and stays with 
     ...libraryAndCommunityEvents.cases, ...libraryAndTenantHelp.cases, ...libraryActivitiesAndHike.cases,
     ...keplersAndLibraryPrograms.cases, ...libraryCraftsAndFestival.cases, ...holidayAndLibraryPrograms.cases,
     ...libraryBookingAndStorytimes.cases, ...libraryClubsAndAttendance.cases, ...storytimeStudyAndShows.cases,
-    ...libraryProgramsAndServices.cases,
+    ...libraryProgramsAndServices.cases, ...libraryAndShowDetails.cases,
   ]) {
     const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(other), other);
@@ -2356,10 +2374,15 @@ const reviewedCases = audits.flatMap((audit, auditIndex) => audit.cases.map(row 
   // Use later captured copy for the same publisher and field. Some copy
   // changes also apply to earlier occurrences with different surrounding text.
   let reviewed = row.reviewed;
+  let tokenRepair = row.tokenRepair;
   for (const later of audits.slice(auditIndex + 1)) {
     const revision = later.cases.find(candidate => candidate.source === row.source
       && candidate.field === row.field && candidate.refreshed === reviewed);
-    if (revision) reviewed = revision.reviewed;
+    if (revision) {
+      reviewed = revision.reviewed;
+      // A later review can remove a repeated phone number in an earlier capture.
+      tokenRepair ??= revision.tokenRepair;
+    }
     for (const phrase of later.priorPhraseEdits ?? []) {
       if (phrase.source !== row.source || phrase.field !== row.field) continue;
       if (!phrase.atStart) {
@@ -2375,7 +2398,7 @@ const reviewedCases = audits.flatMap((audit, auditIndex) => audit.cases.map(row 
     event.title === "Make Your Own Seasonal Soaps" && event.registration === "full")) {
     reviewed = reviewed.replace("Space is limited, so the library asks participants to register.", "Space is limited.");
   }
-  return { ...row, capturedReview: row.reviewed, reviewed };
+  return { ...row, capturedReview: row.reviewed, reviewed, tokenRepair };
 }));
 const latestReviewedCopy = row => reviewedCases.find(candidate => candidate.source === row.source
   && candidate.field === row.field && candidate.refreshed === row.refreshed).reviewed;
@@ -2631,8 +2654,15 @@ test("HICAP source refresh preserves reviewed hours grammar and revised appointm
   const updated = { ...event, description: revise(description), date: "2027-01-20", time: "1:00 PM", endTime: "3:00 PM", registration: "required" };
   const repaired = polishReviewedEventCopy(updated);
   assert.deepEqual(repaired, { ...updated, description: revise(latestReviewedCopy(row)) });
-  assert.deepEqual(numbers(repaired.description), numbers(updated.description));
+  const reminder = " Call (650) 555-0123 to schedule an appointment.";
+  assert.ok(updated.description.endsWith(reminder));
+  assert.deepEqual(numbers(repaired.description), numbers(updated.description.slice(0, -reminder.length)));
   assert.deepEqual(polishReviewedEventCopy(repaired), repaired);
+  const secondNumber = " Call (650) 555-0198 to schedule an appointment.";
+  const distinct = { ...updated, description: updated.description.replace(reminder, secondNumber) };
+  assert.deepEqual(polishReviewedEventCopy(distinct), { ...repaired, description: repaired.description + secondNumber });
+  const newInstructions = { ...repaired, description: repaired.description + " Call (650) 555-0123 to reschedule." };
+  assert.deepEqual(polishReviewedEventCopy(newInstructions), newInstructions);
   const otherPublisher = { ...event, source: "Different publisher" };
   assert.deepEqual(polishReviewedEventCopy(otherPublisher), otherPublisher);
   const unrelated = { ...event, description: "The event runs between 8:00 AM - 5:00 PM." };
