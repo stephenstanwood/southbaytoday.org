@@ -12384,11 +12384,6 @@ const EDITS = {
           "music legends in a concert of vibrant Cuban rhythms.",
         "Cuban violinist Rolando Morejón Reyes leads a concert of Cuban music. His ensemble has ties to the Buena Vista Social Club and other Cuban music legends.",
       ],
-      [
-        /^Author panel on health, wellness, and longevity with ([^.!?]+), moderated by ([^.!?]+)\. Books will be for sale and signed after the event, and the Euphrat Museum's "([^"]+)" exhibit is open beforehand\./g,
-        '$2 moderates a panel on health, wellness, and longevity with authors $1. See "$3" at the Euphrat Museum before the panel. ' +
-          "Afterward, you can buy books and have them signed.",
-      ],
     ],
   },
   "SJSU Events": {
@@ -14273,6 +14268,18 @@ export function polishReviewedEventCopy(event) {
         next[field] = next[field].replaceAll(before, after);
       }
     }
+  }
+  // The library invites guests to buy books before the panel. Only the
+  // signing is announced for afterward. Match both the feed and retained copy.
+  if (next.source === "City Newsletter" && typeof next.description === "string"
+      && next.url === "https://sccl.bibliocommons.com/v2/events/6b133e0314ad16002cb88b6a") {
+    const timing = "at the Euphrat Museum of Art and buy books before the panel. The authors will sign books afterward.";
+    next.description = next.description
+      .replace(
+        /^Author panel on health, wellness, and longevity with ([^.!?]+), moderated by ([^.!?]+)\. Books will be for sale and signed after the event, and the Euphrat Museum's "([^"]+)" exhibit is open beforehand\./,
+        '$2 moderates a panel on health, wellness, and longevity with authors $1. See "$3" ' + timing,
+      )
+      .replace("at the Euphrat Museum before the panel. Afterward, you can buy books and have them signed.", timing);
   }
   // These blurbs can come from the cache after the last seat fills. Keep
   // the booking status out of the cache so a cancellation can reopen a seat.

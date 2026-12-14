@@ -1661,12 +1661,21 @@ test("a new Pageturners selection stays with its author and does not bring back 
 
 test("the author panel keeps revised names, exhibit details and changes to the signing schedule", () => {
   const row = storytimePanelAndSymphony.cases.find(r => r.source === "City Newsletter");
+  const retained = row.reviewed.replace(
+    "at the Euphrat Museum of Art and buy books before the panel. The authors will sign books afterward.",
+    "at the Euphrat Museum before the panel. Afterward, you can buy books and have them signed.",
+  );
+  const oldListing = { ...row.events[0], source: row.source, description: retained };
+  assert.notEqual(retained, row.reviewed);
+  assert.equal(polishReviewedEventCopy(oldListing).description, row.reviewed);
   const revise = text => text.replace("Sal Pizarro", "A new moderator").replace("Anna Johnston", "another author")
     .replace("Threads of Resilience", "A New Exhibit") + " Doors open at 6 PM.";
   const event = { ...row.events[0], source: row.source, description: revise(row.refreshed) };
   assert.deepEqual(polishReviewedEventCopy(event), { ...event, description: revise(row.reviewed) });
   const rescheduled = { ...event, description: event.description.replace("signed after", "signed before") };
   assert.deepEqual(polishReviewedEventCopy(rescheduled), rescheduled);
+  const unrelated = { ...event, url: "https://example.org/different-panel" };
+  assert.deepEqual(polishReviewedEventCopy(unrelated), unrelated);
 });
 
 test("volunteer, library and concert copy follows updated dates, times, contacts and durations", () => {

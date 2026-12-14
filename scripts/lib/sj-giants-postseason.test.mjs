@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { fetchSJGiantsSchedule } from "../generate-events.mjs";
+import { fetchSJGiantsSchedule, isEventTimeBackfillCandidate } from "../generate-events.mjs";
 
 // The adapter asked StatsAPI for `gameType=R` only, so the San Jose Giants
 // postseason never reached the calendar. On 2026-09-01 that cost the site the
@@ -16,7 +16,7 @@ import { fetchSJGiantsSchedule } from "../generate-events.mjs";
 //
 //   1. The undecided side is the placeholder franchise "To Be Determined"
 //      (team id 41), which matches no California League market — so the
-//      Copa-promo guard that keeps "Ontario Tower Buzzers" out would also
+//      opponent check that rejects unrecognized team names would also
 //      throw away a real home playoff date.
 //   2. A slot the league hasn't timed yet carries a filler timestamp flagged
 //      by `status.startTimeTBD` — the Sep 8 road game reads 10:33 UTC, i.e.
@@ -165,7 +165,48 @@ test("a resolved postseason opponent is named", async () => {
   assert.match(events[0].description, /Opponent: Fresno Grizzlies\./);
 });
 
-test("road playoff games and out-of-league promo identities still drop", async () => {
+test("the six Ontario Tower Buzzers home dates survive the 2027 schedule refresh", async () => {
+  // San Jose's orange home dates and the league's team 476 schedule, Dec 14.
+  // https://img.mlbstatic.com/milb-images/image/upload/milb/w38wsaunqfxqiimvxb4t.pdf
+  const series = [
+    ["2027-06-22", 866652, "2027-06-23T01:30:00Z", "6:30 PM"],
+    ["2027-06-23", 866654, "2027-06-23T20:00:00Z", "1:00 PM"],
+    ["2027-06-24", 866641, "2027-06-25T01:30:00Z", "6:30 PM"],
+    ["2027-06-25", 866636, "2027-06-26T02:00:00Z", "7:00 PM"],
+    ["2027-06-26", 866638, "2027-06-27T00:00:00Z", "5:00 PM"],
+    ["2027-06-27", 866633, "2027-06-28T00:00:00Z", "5:00 PM"],
+  ];
+  const dates = series.map(([date, gamePk, gameDate]) => ({
+    date, games: [{
+      gamePk, gameDate, gameType: "R", status: { startTimeTBD: false },
+      teams: { away: apiTeam(6482, "Ontario Tower Buzzers"), home: SJ() },
+    }],
+  }));
+  const { events } = await runWith(schedule(dates), { today: "2027-01-01" });
+  assert.deepEqual(events.map(e => [e.date, e.time]), series.map(([date, , , time]) => [date, time]));
+  for (const e of events) {
+    assert.equal(e.title, "San Jose Giants vs. Ontario Tower Buzzers");
+    assert.equal(e.endTime, null);
+    assert.equal(e.cost, "paid");
+    assert.equal(e.costNote, null);
+  }
+});
+
+test("a Giants home date with no confirmed first pitch stays untimed through backfill", async () => {
+  for (const gameDate of [null, "2027-06-22", "invalid", "2027-06-21T20:00:00Z"]) {
+    const { events } = await runWith(schedule([{ date: "2027-06-22", games: [{
+      gamePk: 866652, gameType: "R", gameDate,
+      teams: { away: apiTeam(6482, "Ontario Tower Buzzers"), home: SJ() },
+    }] }]), { today: "2027-01-01" });
+    assert.equal(events.length, 1);
+    assert.equal(events[0].displayDate, "Tue, Jun 22");
+    assert.equal(events[0].time, null);
+    assert.equal(events[0].endTime, null);
+    assert.equal(isEventTimeBackfillCandidate(events[0]), false);
+  }
+});
+
+test("road playoff games, mismatched club IDs and unconfirmed regular opponents still drop", async () => {
   const { events } = await runWith(
     schedule([
       {
@@ -184,8 +225,7 @@ test("road playoff games and out-of-league promo identities still drop", async (
         ],
       },
       {
-        // A Copa de la Diversión promo identity is not a California League
-        // market — the original guard exists for this and must still hold.
+        // Ontario is real, but the supplied team ID belongs to no such club.
         date: "2026-09-09",
         games: [
           {
@@ -249,7 +289,7 @@ test("a Final home game is not published on a same-day refresh", async () => {
   assert.deepEqual(events, []);
 });
 
-test("a regular-season home game is unchanged", async () => {
+test("a regular-season game keeps the announced first pitch without an estimated finish", async () => {
   const { events } = await runWith(
     schedule([
       {
@@ -262,7 +302,7 @@ test("a regular-season home game is unchanged", async () => {
             seriesDescription: "Regular Season",
             status: { startTimeTBD: false },
             venue: { id: 2815, name: "Excite Ballpark" },
-            teams: { away: apiTeam(478, "Visalia Rawhide"), home: SJ() },
+            teams: { away: apiTeam(516, "Visalia Rawhide"), home: SJ() },
           },
         ],
       },
@@ -271,7 +311,9 @@ test("a regular-season home game is unchanged", async () => {
 
   assert.equal(events.length, 1);
   assert.equal(events[0].title, "San Jose Giants vs. Visalia Rawhide");
-  assert.equal(events[0].costNote, "From $14");
+  assert.equal(events[0].time, "7:00 PM");
+  assert.equal(events[0].endTime, null);
+  assert.equal(events[0].costNote, null);
   assert.equal(
     events[0].description,
     "San Jose Giants home game vs. Visalia Rawhide at Excite Ballpark.",

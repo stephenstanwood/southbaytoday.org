@@ -1,15 +1,43 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
-import { eventSourceDefinitions, inferCategory } from '../generate-events.mjs';
+import { eventSourceDefinitions, fetchSharksSchedule, inferCategory, isEventTimeBackfillCandidate } from '../generate-events.mjs';
 import { buildSourceHealth, eventsForSourceResult, retainFailedOptionalSources } from '../lib/event-source-health.mjs';
 import { applyVerifiedEventFacts } from '../../src/lib/south-bay/eventSourceFacts.mjs';
 import { deduplicateEventSlots } from '../lib/event-url-dedup.mjs';
 import { requiresAttendanceConfirmation } from '../../src/lib/south-bay/eventFilters.mjs';
+import { getEventsForCity } from '../../src/data/south-bay/events-data.ts';
 
 const capture = JSON.parse(readFileSync(new URL('../lib/fixtures/league-schedule-retention-2026-11-05.json', import.meta.url)));
 const today = '2026-11-05';
 const adapter = () => eventSourceDefinitions().find(source => source.id === 'fetchSantaCruzWarriorsSchedule');
+
+test('regular season filters respect the 2027 schedules and school discounts stay off general admission', () => {
+  const teams = month => getEventsForCity('san-jose', 'sports', month).map(event => event.id);
+  assert.ok(teams(4).includes('sharks-home-games'));
+  assert.ok(!teams(5).includes('sharks-home-games'));
+  assert.ok(teams(5).includes('earthquakes-home-games'));
+  assert.ok(!teams(6).includes('earthquakes-home-games'));
+  assert.ok(teams(2).includes('bay-fc-games'));
+  assert.ok(!teams(11).includes('bay-fc-games'));
+  const giants = getEventsForCity('san-jose', 'sports', 6).find(event => event.id === 'sj-giants-milb');
+  assert.equal(giants.cost, 'paid');
+});
+
+test('a Sharks home date does not inherit a default start or a clock from the season calendar', async t => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-14T19:00:00Z') });
+  const games = [null, 'invalid', '2026-12-26', '2026-12-27T03:00:00Z'].map((startTimeUTC, id) => ({
+    id, gameType: 2, gameDate: '2026-12-26', startTimeUTC,
+    homeTeam: { abbrev: 'SJS' }, awayTeam: { commonName: { default: 'Golden Knights' } },
+  }));
+  t.mock.method(globalThis, 'fetch', async () => Response.json({ games }));
+  const events = await fetchSharksSchedule();
+  assert.deepEqual(events.map(e => e.time), [null, null, null, '7:00 PM']);
+  for (const e of events) {
+    assert.equal(e.displayDate, 'Sat, Dec 26');
+    assert.equal(isEventTimeBackfillCandidate(e), false);
+  }
+});
 
 test('a gymnastics matchup stays in Sports on a family promotion night', () => {
   for (const promo of ["Kids Night Out", "Kids' Night Out"]) {

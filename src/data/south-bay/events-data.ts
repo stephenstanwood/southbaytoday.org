@@ -49,8 +49,8 @@ export interface SBEvent {
   // establish standing hours for the whole recurring series.
   time?: string;
   // 1=Jan, 12=Dec; omit when no seasonal restriction is published. Use the
-  // operator's current published season rather than carrying forward an
-  // older schedule.
+  // operator's current published season. For sports, exclude unconfirmed
+  // playoff dates and revisit the months when the league changes its calendar.
   months?: number[];
   // Inclusive Pacific ISO date ranges from an organizer's dated season.
   seasonDates?: Array<{ startDate: string; endDate: string }>;
@@ -897,7 +897,9 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     address: "525 W Santa Clara St, San Jose",
     category: "sports",
     recurrence: "seasonal",
-    months: [10, 11, 12, 1, 2, 3, 4, 5, 6],
+    // The 2026–27 regular season ends April 10.
+    // https://www.nhl.com/sharks/news/sharks-announce-2026-27-regular-season-schedule
+    months: [10, 11, 12, 1, 2, 3, 4],
     cost: "paid",
     kidFriendly: true,
     description:
@@ -914,7 +916,10 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     address: "1123 Coleman Ave, San Jose",
     category: "sports",
     recurrence: "seasonal",
-    months: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    // The 2027 Sprint Season has seven home matches, Feb 27–May 8.
+    // Use the next season's home dates once the club publishes them.
+    // https://www.sjearthquakes.com/news/san-jose-earthquakes-announce-2027-major-league-soccer-sprint-season-schedule-presented-by-habbas-law
+    months: [2, 3, 4, 5],
     cost: "paid",
     kidFriendly: true,
     description:
@@ -931,10 +936,12 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     category: "sports",
     recurrence: "seasonal",
     months: [4, 5, 6, 7, 8, 9],
-    cost: "low",
+    // Discounted school field trips do not establish general admission.
+    // https://www.milb.com/san-jose/community/education-day
+    cost: "paid",
     kidFriendly: true,
     description:
-      "The SF Giants' Minor League Baseball affiliate offers an affordable, fun way to see tomorrow's MLB stars up close.",
+      "The San Jose Giants, the San Francisco Giants' Single-A affiliate, play at Excite Ballpark.",
     url: "https://www.milb.com/san-jose",
     emoji: "⚾",
     featured: true,
@@ -948,7 +955,10 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     address: "1123 Coleman Ave, San Jose",
     category: "sports",
     recurrence: "seasonal",
-    months: [3, 4, 5, 6, 7, 8, 9, 10, 11],
+    // The 2027 league calendar starts in February and resumes in late July
+    // after the World Cup break. Check individual dates on the club schedule.
+    // https://www.nwslsoccer.com/news/nwsl-announces-2027-schedule-footprint
+    months: [2, 3, 4, 5, 7, 8, 9, 10],
     cost: "paid",
     // https://bayfc.com/faq/ — the published $20 rate requires a group.
     costNote: "Group tickets from $20 per seat (10+ people)",

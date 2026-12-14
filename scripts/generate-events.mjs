@@ -7681,6 +7681,14 @@ async function fetchSantaCruzWarriorsSchedule() {
   }
 }
 
+// Both leagues give a local game date separately. A missing, date-only or
+// conflicting timestamp does not establish a start on that Pacific day.
+function leagueStartTime(timestamp, date) {
+  if (typeof timestamp !== "string" || !/T\d\d:\d\d(?::\d\d(?:\.\d+)?)?(?:Z|[+-]\d\d:\d\d)$/i.test(timestamp)) return null;
+  const start = parseDate(timestamp);
+  return start && isoDate(start) === date ? displayTime(start) : null;
+}
+
 async function fetchSharksSchedule() {
   console.log("  ⏳ Sharks (NHL API)...");
   try {
@@ -7698,13 +7706,12 @@ async function fetchSharksSchedule() {
         const isHome = g.homeTeam?.abbrev === "SJS";
         if (!isHome) return null; // away games excluded
         const opponent = g.awayTeam?.commonName?.default || g.awayTeam?.abbrev || "Opponent";
-        const timeUtc = g.startTimeUTC ? new Date(g.startTimeUTC) : null;
         return {
           id: h("sharks", String(g.id)),
           title: `Sharks vs. ${opponent}`,
           date: dateStr,
-          displayDate: displayDate(new Date(dateStr + "T12:00:00")),
-          time: timeUtc ? displayTime(timeUtc) : "7:00 PM",
+          displayDate: displayDate(parseDatePT(dateStr)),
+          time: leagueStartTime(g.startTimeUTC, dateStr),
           // The schedule has no published finish; overtime also varies by game.
           endTime: null,
           venue: "SAP Center",
@@ -7758,7 +7765,7 @@ async function fetchEarthquakesSchedule() {
         date: dateStr,
         displayDate: displayDate(start),
         time: displayTime(start),
-        endTime: displayTime(new Date(start.getTime() + 2 * 60 * 60 * 1000)),
+        endTime: null,
         venue: "PayPal Park",
         address: "1123 Coleman Ave, San Jose",
         city: "san-jose",
@@ -7784,6 +7791,20 @@ async function fetchEarthquakesSchedule() {
 
 // Last day of the window the schedule request covers each year (see below).
 const SJ_GIANTS_SEASON_END_MMDD = "10-05";
+
+// Visiting clubs on the Giants' 2027 schedule. Ontario replaced Modesto in
+// 2026. Checking the old city list silently discarded the June 22–27 series.
+// https://img.mlbstatic.com/milb-images/image/upload/milb/w38wsaunqfxqiimvxb4t.pdf
+// https://www.milb.com/san-jose/news/series-preview-ontario-tower-buzzers-san-jose-giants
+const CAL_LEAGUE_VISITORS = new Map([
+  ["Fresno Grizzlies", 259],
+  ["Inland Empire 66ers", 401],
+  ["Lake Elsinore Storm", 103],
+  ["Ontario Tower Buzzers", 6482],
+  ["Rancho Cucamonga Quakes", 526],
+  ["Stockton Ports", 524],
+  ["Visalia Rawhide", 516],
+]);
 
 async function fetchSJGiantsSchedule({ today = todayPT() } = {}) {
   console.log("  ⏳ SJ Giants (MiLB Stats API)...");
@@ -7825,26 +7846,8 @@ async function fetchSJGiantsSchedule({ today = todayPT() } = {}) {
         const detailedState = game.status?.detailedState || "";
         if (abstractState === "Final" || codedState === "F") continue;
         if (/\bcancel/i.test(detailedState) || /\bpostpon/i.test(detailedState)) continue;
-        // Use locationName + teamName for the canonical opponent name. The
-        // top-level `name` field can return Copa de la Diversión promotional
-        // identities ("Ontario Tower Buzzers") for theme-night games, which
-        // mismatches the description and confuses readers. For some Copa games
-        // the API returns the promo name in locationName/teamName too — guard
-        // against that by skipping any opponent whose city isn't a real
-        // California League market.
-        const CAL_LEAGUE_LOCATIONS = new Set([
-          "fresno", "inland empire", "lake elsinore", "modesto",
-          "rancho cucamonga", "san jose", "stockton", "visalia",
-        ]);
-        //
-        // The schedule endpoint now returns a bare `{id, name, link}` team
-        // object — `locationName` and `teamName` are gone (confirmed
-        // 2026-08-24). Keying the guard on `locationName` alone therefore
-        // rejected *every* home game: six real Visalia Rawhide dates silently
-        // vanished from the calendar. Fall back to the full name and match the
-        // market as a prefix, which still throws out a Copa promo identity
-        // ("Ontario Tower Buzzers" starts with no California League market).
-        const awayName = (game.teams?.away?.team?.name || "").trim();
+        const away = game.teams?.away?.team;
+        const awayName = (away?.name || "").trim();
         const isPostseason = game.gameType !== "R";
         // Until the bracket resolves, StatsAPI fills the other side with the
         // placeholder franchise "To Be Determined" (id 41). That name matches no
@@ -7857,24 +7860,18 @@ async function fetchSJGiantsSchedule({ today = todayPT() } = {}) {
         if (opponentIsUndecided) {
           if (!isPostseason) continue;
         } else {
-          const awayLoc =
-            game.teams?.away?.team?.locationName ||
-            [...CAL_LEAGUE_LOCATIONS].find((loc) =>
-              awayName.toLowerCase().startsWith(loc),
-            );
-          if (!awayLoc || !CAL_LEAGUE_LOCATIONS.has(awayLoc.toLowerCase())) {
-            continue;
-          }
-          const awayMascot = game.teams?.away?.team?.teamName;
-          awayTeam = awayMascot
-            ? `${awayLoc} ${awayMascot}`
-            : awayName || awayLoc;
+          // Prefer the canonical fields on theme nights. The normal schedule
+          // returns only id, name and link. Check the club in either shape.
+          awayTeam = away?.locationName && away.teamName
+            ? `${away.locationName} ${away.teamName}`
+            : awayName;
+          const clubId = CAL_LEAGUE_VISITORS.get(awayTeam);
+          if (!clubId || (away?.id != null && Number(away.id) !== clubId)) continue;
         }
         // "CAL Division Series" is how the API writes it; spell the league out
         // rather than making a reader decode the abbreviation.
         const seriesLabel = (game.seriesDescription || "").replace(/^CAL\b/, "California League").trim();
         const gameDate = dateRec.date;
-        const startUtc = game.gameDate ? new Date(game.gameDate) : null;
         // A postseason slot the league hasn't scheduled yet carries a filler
         // timestamp (the Sep 8 road game reads 3:33 a.m. PT) flagged by
         // startTimeTBD. Publishing that is a fabricated clock time — leave the
@@ -7887,19 +7884,16 @@ async function fetchSJGiantsSchedule({ today = todayPT() } = {}) {
             ? `San Jose Giants${opponentPhrase} — ${seriesLabel}`
             : `San Jose Giants vs. ${awayTeam}`,
           date: gameDate,
-          displayDate: displayDate(startUtc || new Date(gameDate + "T19:00:00")),
-          time: timeIsUndecided ? null : startUtc ? displayTime(startUtc) : "7:00pm",
-          endTime: timeIsUndecided || !startUtc
-            ? null
-            : displayTime(new Date(startUtc.getTime() + 3 * 60 * 60 * 1000)),
+          displayDate: displayDate(parseDatePT(gameDate)),
+          time: timeIsUndecided ? null : leagueStartTime(game.gameDate, gameDate),
+          endTime: null,
           venue: "Excite Ballpark",
           address: "588 E Alma Ave, San Jose",
           city: "san-jose",
           category: "sports",
           cost: "paid",
-          // The $14 floor is the regular-season gate price. Playoff pricing is
-          // set per series and isn't published here — don't quote a number.
-          costNote: isPostseason ? null : "From $14",
+          // The schedule supplies neither a gate price nor a final out time.
+          costNote: null,
           description: isPostseason
             ? `San Jose Giants home playoff game at Excite Ballpark${seriesLabel ? ` — ${seriesLabel}` : ""}.${awayTeam ? ` Opponent: ${awayTeam}.` : " The opponent is set when the bracket fills in."}`
             : `San Jose Giants home game vs. ${awayTeam} at Excite Ballpark.`,
@@ -7949,7 +7943,7 @@ async function fetchBayFCSchedule() {
         date: dateStr,
         displayDate: displayDate(start),
         time: displayTime(start),
-        endTime: displayTime(new Date(start.getTime() + 2 * 60 * 60 * 1000)),
+        endTime: null,
         venue: "PayPal Park",
         address: "1123 Coleman Ave, San Jose",
         city: "san-jose",
@@ -9883,6 +9877,10 @@ export function isEventTimeBackfillCandidate(event) {
     const url = new URL(event.url);
     if (!/^https?:$/.test(url.protocol)) return false;
     const path = url.pathname.replace(/\/+$/, "");
+    // A team homepage or season schedule can show another game's first pitch
+    // or puck drop. Exclude these before reading any cached page time.
+    if ((url.hostname === "www.milb.com" && path === "/san-jose")
+        || (url.hostname === "www.nhl.com" && path === "/sharks/schedule")) return false;
     // Stanford's ticket promotion pages list unrelated games with their own
     // clocks. Even a cached clock from one of these pages is not event evidence.
     if (url.hostname === "tickets.gostanford.com" && /^\/p\//i.test(path)) return false;
