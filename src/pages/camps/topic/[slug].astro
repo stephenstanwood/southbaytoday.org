@@ -54,7 +54,7 @@ const jsonLd = campListJsonLd(heading, path, groups.flatMap((group) => group.pro
 
     <CampBrowseHead heading={heading} summary={summary} programs={programs} topic={topic.slug} />
     <div class="camps-browse-links">
-      <a href={filterHref} class="sb-btn sb-btn--quiet">Open in Camp Finder <span aria-hidden="true">→</span></a>
+      <a href={filterHref} class="sb-btn sb-btn--quiet">{isSummer ? "Filter by week and price" : "Filter by price and interest"} <span aria-hidden="true">→</span></a>
       {breaksHref && <a href={breaksHref}>School-break camps <span aria-hidden="true">→</span></a>}
     </div>
     <CampBrowse groups={groups} groupType="city" showOperator />

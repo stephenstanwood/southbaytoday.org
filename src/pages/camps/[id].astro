@@ -65,7 +65,10 @@ const hourSources = hourFields.filter(({ labels }) =>
   .map(({ field }) => sourceFor(p, field))
   .filter((source, index, sources) => source && sources.findIndex((other) => other?.url === source.url) === index);
 const title = `${p.name}, ${p.city} ${summer ? "summer camp" : "school-break camp"} — South Bay Today`;
-const description = `${p.operator} in ${p.city}. ${programLine(p)}. See the camp’s own pages for registration details.`;
+// Last season's dates and prices read as this year's in a search result unless the year comes first.
+const description = latest || upcoming
+  ? `${p.operator} in ${p.city}. ${programLine(p)}. Each detail links to the camp’s own page.`
+  : `${p.operator} in ${p.city}. ${p.season} details: ${programLine(p)}. Check the camp’s page for ${LATEST_SEASON} dates and prices.`;
 const jsonLd = campProgramJsonLd(p, cityPath, description, direct?.href === p.url ? direct.href : undefined);
 ---
 
@@ -74,7 +77,7 @@ const jsonLd = campProgramJsonLd(p, cityPath, description, direct?.href === p.ur
 
   <article class="camps-page" data-camp-detail={p.id}>
     <nav class="camps-crumbs" aria-label="Breadcrumb">
-      <a href="/camps">Summer camps</a>
+      {summer ? <a href="/camps">Summer camps</a> : <a href="/camps?term=breaks">School-break camps</a>}
       <span aria-hidden="true">/</span>
       <a href={cityPath}>{p.city}</a>
     </nav>
@@ -136,7 +139,7 @@ const jsonLd = campProgramJsonLd(p, cityPath, description, direct?.href === p.ur
       <div>
         <dt>{latest ? "Dates" : `${p.season} dates`}</dt>
         <dd>
-          {p.sessions.length === 0 ? "Not posted yet" : (
+          {p.sessions.length === 0 ? (latest ? "Not posted yet" : "Not posted") : (
             <>
               <span>{p.sessions.length} {p.sessions.length === 1 ? "session" : "sessions"}{!yearInSessions && ` in ${p.season}`}</span>
               <ul class="camps-sessions">
@@ -174,7 +177,7 @@ const jsonLd = campProgramJsonLd(p, cityPath, description, direct?.href === p.ur
       ) : null}
       <div>
         <dt>{latest ? "Price" : `${p.season} price`}</dt>
-        <dd>{p.price?.rates.length ? <CampPricing program={p} today={today} /> : "Not posted yet"}</dd>
+        <dd>{p.price?.rates.length ? <CampPricing program={p} today={today} /> : latest ? "Not posted yet" : "Not posted"}</dd>
       </div>
       <div>
         <dt>Registration</dt>
@@ -188,7 +191,7 @@ const jsonLd = campProgramJsonLd(p, cityPath, description, direct?.href === p.ur
             <div class="camps-reminder" data-camp-reminder={registration?.opens}>
               <span>Add a registration reminder</span>
               <a href={reminder.google} target="_blank" rel="noopener">Google Calendar <span aria-hidden="true">↗</span></a>
-              <a href={reminder.ics} download={`${p.id}-registration.ics`}>Download .ics</a>
+              <a href={reminder.ics} download={`${p.id}-registration.ics`}>Apple Calendar or Outlook</a>
             </div>
           )}
         </dd>

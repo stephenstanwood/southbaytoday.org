@@ -130,7 +130,10 @@ export function priceDetail(program: Program): string[] {
 /** One line for a list row: "Ages 7–9 · Jul 12–16 · $619/week" */
 export function programLine(program: Program): string {
   const ages = formatAges(program.ages ? [program.ages.min, program.ages.max] : null, program.ages?.unit === "grades");
-  const dates = formatSessions(sessionTuples(program), program.season);
+  // "2026 dates not posted yet" would be wrong once that season has passed.
+  const dates = program.sessions.length || program.season === LATEST_SEASON
+    ? formatSessions(sessionTuples(program), program.season)
+    : "No dates posted";
   const price = priceSummary(program);
   return [ages, dates, price].filter(Boolean).join(" · ");
 }
