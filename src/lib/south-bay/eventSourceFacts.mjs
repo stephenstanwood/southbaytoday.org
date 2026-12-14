@@ -566,6 +566,15 @@ const CORRECTIONS = [
     }),
     appendAttendanceNote: "Attend in the Grand Rounds Room or register through Stanford's event page to join by Zoom.",
   },
+  // The Los Altos presenter explicitly includes teens. Preserve the library's
+  // adult tags and use the same mixed audience as its other teen/adult classes.
+  // https://sccl.bibliocommons.com/v2/events/6b173e196aa6bd003a335fc0
+  {
+    date: "2027-01-15",
+    matches: event => /^https:\/\/sccl\.bibliocommons\.com\/(?:v2\/)?events\/6b173e196aa6bd003a335fc0\/?$/.test(event.url || "")
+      && /\b(?:program is designed|this workshop is) for adults and teens\b/i.test(event.description || ""),
+    facts: { audienceAge: "all" },
+  },
   // The venue lists the February 9 show and links to its box office. The
   // partner link supplied by Ticketmaster does not reliably open.
   {
@@ -12981,12 +12990,24 @@ export function eventCopyFactConflict(text, event) {
   // SJPL's ICAN storytime lists literacy activities. In the Vietnamese
   // description, “song ngữ” means bilingual and provides no evidence of singing.
   // https://sjpl.bibliocommons.com/v2/events/6a85ecc5bf1aec09082bb801
-  if (event?.source === "San Jose Public Library" && /^Vietnamese Storytime with ICAN$/i.test(event.title || "")) {
+  // Los Altos lists music and movement without promising a singalong.
+  // https://sccl.bibliocommons.com/v2/events?series=69b0a6376583d22e3c0e9483
+  if ((event?.source === "San Jose Public Library" && /^Vietnamese Storytime with ICAN$/i.test(event.title || ""))
+      || (event?.source === "Santa Clara County Library" && event.venue === "Los Altos Library"
+        && event.title === "Preschool Storytime")) {
     const singing = /\b(?:sing(?:s|ing|alongs?)?|songs?(?!\s+ngữ))\b/gi;
     if (!singing.test(source) && !/\bhát\b/i.test(source)) {
       for (const claim of copy.matchAll(singing)) {
         if (claimAppliesToEvent(copy, claim.index, event)) return "unsupported storytime singing";
       }
+    }
+  }
+  // Cupertino teaches baby signs. Only mention playtime if the program includes it.
+  // https://sccl.bibliocommons.com/v2/events/6a862ab593b500003ff6292a
+  if (event?.source === "Santa Clara County Library" && event.venue === "Cupertino Library"
+      && event.title === "Baby Sign and Sing" && !/\bplay(?:time|ing)?\b/i.test(source)) {
+    for (const claim of copy.matchAll(/\bplay(?:time|ing)?\b/gi)) {
+      if (claimAppliesToEvent(copy, claim.index, event)) return "unsupported baby playtime";
     }
   }
   // "Art and storytime" establishes an art-viewing program, not making art.

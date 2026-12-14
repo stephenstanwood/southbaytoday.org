@@ -573,6 +573,52 @@ test("the Holiday Art Walk keeps its direct Pacific Art League link after refres
   assert.equal(applyVerifiedEventFacts(differentDate), differentDate);
 });
 
+test("Los Altos Kinusaiga admits teens alongside adults without a young children's badge", () => {
+  const event = {
+    date: "2027-01-15", source: "Santa Clara County Library", title: "Kinusaiga Workshop",
+    venue: "Los Altos Library", url: "https://sccl.bibliocommons.com/events/6b173e196aa6bd003a335fc0",
+    sourceAudiences: ["Adults", "Older Adults"], audienceAge: "adult", kidFriendly: false,
+    description: "Program is designed for adults and teens. All materials will be provided.",
+  };
+  for (const description of [event.description, "This workshop is for adults and teens."]) {
+    const row = { ...event, description };
+    const reviewed = applyVerifiedEventFacts(row);
+    assert.deepEqual(reviewed, { ...row, audienceAge: "all" });
+    assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+  }
+  for (const change of [{ date: "2027-01-22" }, { url: "https://example.org/" },
+    { description: "This workshop is for adults only." }]) {
+    const other = { ...event, ...change };
+    assert.deepEqual(applyVerifiedEventFacts(other), other);
+  }
+});
+
+test("county library previews keep activities within each program's description", () => {
+  const preschool = {
+    source: "Santa Clara County Library", venue: "Los Altos Library", title: "Preschool Storytime",
+    description: "Join us for stories, music, movement and more in the Orchard Room.",
+  };
+  const baby = {
+    source: "Santa Clara County Library", venue: "Cupertino Library", title: "Baby Sign and Sing",
+    description: "Caregivers learn basic American Sign Language signs to communicate with their babies.",
+  };
+  for (const [event, blurb, reason, updated] of [
+    [preschool, "Hear stories, sing songs, and move together with your preschooler in the Orchard Room.",
+      "unsupported storytime singing", "Stories and songs in the Orchard Room."],
+    [baby, "Learn basic American Sign Language signs to use with your baby during songs and play.",
+      "unsupported baby playtime", "Learn signs during playtime."],
+  ]) {
+    assert.equal(eventCopyFactConflict(blurb, event), reason);
+    const reviewed = polishReviewedEventCopy({ ...event, blurb });
+    assert.notEqual(reviewed.blurb, blurb);
+    assert.equal(eventCopyFactConflict(reviewed.blurb, event), null);
+    assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
+    assert.equal(eventCopyFactConflict(blurb, { ...event, description: updated }), null);
+    assert.equal(eventCopyFactConflict(blurb, { ...event, venue: "Another Library" }), null);
+  }
+  assert.equal(eventCopyFactConflict("Baby Sign and Sing is free. Stay for playtime at the park.", baby), null);
+});
+
 test("ICAN bilingual storytime keeps literacy activities without assuming a singalong", () => {
   const event = {
     source: "San Jose Public Library", title: "Vietnamese Storytime with ICAN",

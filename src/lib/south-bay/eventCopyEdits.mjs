@@ -9667,6 +9667,14 @@ const EDITS = {
         "Learn basic signs in American Sign Language to use with your baby",
       ],
       [
+        "Learn basic signs in American Sign Language to use with your baby during songs and play.",
+        "Learn basic signs in American Sign Language to communicate with your baby.",
+      ],
+      [
+        "Hear stories, sing songs, and move together with your preschooler in the Orchard Room.",
+        "Share stories, music, and movement with your preschooler in the Orchard Room.",
+      ],
+      [
         "Take your early walker or toddler to hear stories and music and take part in activities in the Orchard Room.",
         "Bring your early walker or toddler to the Orchard Room for stories, music, and activities.",
       ],
