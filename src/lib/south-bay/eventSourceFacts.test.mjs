@@ -573,6 +573,27 @@ test("the Holiday Art Walk keeps its direct Pacific Art League link after refres
   assert.equal(applyVerifiedEventFacts(differentDate), differentDate);
 });
 
+test("ICAN bilingual storytime keeps literacy activities without assuming a singalong", () => {
+  const event = {
+    source: "San Jose Public Library", title: "Vietnamese Storytime with ICAN",
+    description: "Early literacy activities in Vietnamese and English. Giờ kể chuyện song ngữ cùng ICAN.",
+  };
+  const reviewed = "Children and caregivers join ICAN for early literacy activities in Vietnamese and English.";
+  for (const blurb of [
+    "Sing along and enjoy early literacy stories in both Vietnamese and English with Ican.",
+    "Children build early literacy skills with ICAN through songs and stories in Vietnamese and English.",
+  ]) {
+    assert.equal(eventCopyFactConflict(blurb, event), "unsupported storytime singing");
+    assert.equal(polishReviewedEventCopy({ ...event, blurb }).blurb, reviewed);
+  }
+  assert.equal(eventCopyFactConflict(reviewed, event), null);
+  assert.equal(eventCopyFactConflict("Join a singalong at Vietnamese Storytime with ICAN.", event), "unsupported storytime singing");
+  assert.equal(eventCopyFactConflict("Vietnamese Storytime with ICAN is free. Sing at the choir concert.", event), null);
+  assert.equal(eventCopyFactConflict("Sing songs with ICAN.", { ...event, description: "Stories and songs." }), null);
+  assert.equal(eventCopyFactConflict("Sing along.", { ...event, description: "Bé cùng hát." }), null);
+  assert.equal(eventCopyFactConflict("Sing along.", { ...event, title: "Music and Movement" }), null);
+});
+
 test("the December 14 and 15 Stanford talks keep the published Zoom registration options", () => {
   const seminar = {
     date: "2026-12-14",
@@ -580,6 +601,9 @@ test("the December 14 and 15 Stanford talks keep the published Zoom registration
     attendanceNote: "Room 119.",
   };
   const reviewedSeminar = applyVerifiedEventFacts(seminar);
+  assert.equal(reviewedSeminar.cost, "free");
+  assert.equal(applyVerifiedEventFacts({ ...seminar, cost: "paid" }).cost, "paid");
+  assert.equal(applyVerifiedEventFacts({ ...seminar, date: "2026-12-15" }).cost, undefined);
   assert.equal(reviewedSeminar.onlineUrl, "https://stanford.zoom.us/webinar/register/WN_O5bHzkZERAix1uazFXPuJQ");
   assert.match(reviewedSeminar.attendanceNote, /^Room 119\..*in-person or Zoom/);
   assert.deepEqual(applyVerifiedEventFacts(reviewedSeminar), reviewedSeminar);

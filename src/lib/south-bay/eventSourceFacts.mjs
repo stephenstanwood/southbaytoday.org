@@ -550,6 +550,8 @@ const CORRECTIONS = [
     date: "2026-12-14",
     url: "https://events.stanford.edu/event/annie-liang-ai-and-the-production-of-ideas",
     facts: event => ({
+      // Stanford's public calendar explicitly labels this a free event.
+      cost: event.cost ?? "free",
       onlineUrl: event.onlineUrl || "https://stanford.zoom.us/webinar/register/WN_O5bHzkZERAix1uazFXPuJQ",
     }),
     appendAttendanceNote: "Use the organizer's event page to register for in-person or Zoom attendance.",
@@ -12976,6 +12978,17 @@ const ACTIVITY_TAIL = /\s+\b(?:for|at|on|in|with|from|starting|beginning)\b.*$/i
 export function eventCopyFactConflict(text, event) {
   const copy = String(text || "");
   const source = sourceText(event);
+  // SJPL's ICAN storytime lists literacy activities. In the Vietnamese
+  // description, “song ngữ” means bilingual and provides no evidence of singing.
+  // https://sjpl.bibliocommons.com/v2/events/6a85ecc5bf1aec09082bb801
+  if (event?.source === "San Jose Public Library" && /^Vietnamese Storytime with ICAN$/i.test(event.title || "")) {
+    const singing = /\b(?:sing(?:s|ing|alongs?)?|songs?(?!\s+ngữ))\b/gi;
+    if (!singing.test(source) && !/\bhát\b/i.test(source)) {
+      for (const claim of copy.matchAll(singing)) {
+        if (claimAppliesToEvent(copy, claim.index, event)) return "unsupported storytime singing";
+      }
+    }
+  }
   // "Art and storytime" establishes an art-viewing program, not making art.
   // Check newly generated variants as well as the known cached sentence.
   if (museumMinisWithoutArtMaking(event)) {

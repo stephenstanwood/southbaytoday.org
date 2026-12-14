@@ -6750,9 +6750,11 @@ const EDITS = {
         "Sing songs, hear stories, and join rhymes, fingerplays, and movement activities with your kids, with a mix of ages welcome.",
         "Families with children of all ages can sing, move, and share stories, rhymes, and fingerplays.",
       ],
+      // Both the cached preview and the earlier edit promised singing.
+      // https://sjpl.bibliocommons.com/v2/events/6a85ecc5bf1aec09082bb801
       [
-        /^Sing along and enjoy early literacy stories in both Vietnamese and English with ICAN\.$/g,
-        "Children build early literacy skills with ICAN through songs and stories in Vietnamese and English.",
+        /^(?:Sing along and enjoy early literacy stories in both Vietnamese and English with ICAN|Children build early literacy skills with ICAN through songs and stories in Vietnamese and English)\.$/g,
+        "Children and caregivers join ICAN for early literacy activities in Vietnamese and English.",
       ],
     ],
   },
