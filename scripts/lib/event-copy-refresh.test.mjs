@@ -569,6 +569,8 @@ const libraryCraftsAndMeditation = JSON.parse(readFileSync(new URL("./fixtures/r
 audits.push(libraryCraftsAndMeditation);
 const campusLibraryAndHikes = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-14-campus-library-and-hikes.json", import.meta.url)));
 audits.push(campusLibraryAndHikes);
+const concertsAndLibraryWorkshops = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-14-concerts-and-library-workshops.json", import.meta.url)));
+audits.push(concertsAndLibraryWorkshops);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -2193,6 +2195,7 @@ test("reviewed event descriptions preserve registration and walk-in signals", ()
     ...matchupsAndReading.cases, ...concertsAndLibraryClubs.cases, ...readingListsAndPerformances.cases,
     ...storytimesAndPrograms.cases, ...volunteersClassesAndConcerts.cases, ...storytimePanelAndSymphony.cases,
     ...campusAndCommunity.cases, ...libraryCraftsAndMeditation.cases, ...campusLibraryAndHikes.cases,
+    ...concertsAndLibraryWorkshops.cases,
   ].filter(r => r.field === "description")) {
     for (const occurrence of row.events) {
       const event = { ...occurrence, source: row.source, description: row.refreshed };
@@ -2665,6 +2668,7 @@ test("December 11–14 copy survives a second normalization pass and stays with 
     ...matchupsAndReading.cases, ...concertsAndLibraryClubs.cases, ...readingListsAndPerformances.cases,
     ...storytimesAndPrograms.cases, ...volunteersClassesAndConcerts.cases, ...storytimePanelAndSymphony.cases,
     ...campusAndCommunity.cases, ...libraryCraftsAndMeditation.cases, ...campusLibraryAndHikes.cases,
+    ...concertsAndLibraryWorkshops.cases,
   ]) {
     const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(other), other);
@@ -2672,6 +2676,26 @@ test("December 11–14 copy survives a second normalization pass and stays with 
     const retained = { ...row.events[0], source: row.source, [row.field]: normalize[row.field](reviewed) };
     assert.equal(polishReviewedEventCopy(retained)[row.field], reviewed);
   }
+});
+
+test("bingo and ribbon cutting copy follows updated seat counts, registration terms and hours", () => {
+  const descriptionFor = title => concertsAndLibraryWorkshops.cases.find(row =>
+    row.field === "description" && row.events[0].title === title);
+  const bingo = descriptionFor("Family Fun Night: Bingo & Prizes");
+  const opening = descriptionFor("Savvy Bike Ribbon Cutting");
+  for (const [row, update] of [
+    [bingo, text => text.replace("30 seats", "45 seats")],
+    [opening, text => text.replace("1 PM", "11:15 AM").replace("1:30 PM", "12 PM")],
+  ]) {
+    const description = update(row.refreshed);
+    assert.notEqual(description, row.refreshed);
+    const event = { source: row.source, description: polishDescription(description) };
+    assert.deepEqual(polishReviewedEventCopy(event), { ...event, description: update(row.reviewed) });
+  }
+  const required = { source: bingo.source, description: bingo.refreshed.replace("No registration required - Only 30 seats available.", "Registration required.") };
+  const revised = polishReviewedEventCopy(required);
+  assert.match(revised.description, /Free\. Registration required\. Sponsored by/);
+  assert.doesNotMatch(revised.description, /30 seats|No registration/);
 });
 
 test("Stanford copy keeps a new broadcast channel and leaves changed tournament results alone", () => {

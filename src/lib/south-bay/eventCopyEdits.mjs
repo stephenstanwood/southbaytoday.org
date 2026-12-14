@@ -5812,6 +5812,34 @@ const EDITS = {
         "After storytime, families can Stay & Play with a variety of toys in the Children's Area.",
         "Stay & Play follows storytime. Families can try out a variety of toys in the Children's Area.",
       ],
+      [
+        "Not Sure About Using ChatGPT? We encourage you to attend even if you're unsure whether you want to use ChatGPT or AI tools. " +
+          "The instructor has designed this workshop to be welcoming and valuable for everyone, regardless of prior experience or comfort level with AI.",
+        "Unsure about using ChatGPT or other AI tools? You're welcome to attend, whatever your experience or comfort level with AI.",
+      ],
+      [
+        "Get free one-on-one support with everyday tech questions. Offered in English or Tiếng Việt.",
+        "Get free one-on-one help with everyday tech questions in English or Tiếng Việt.",
+      ],
+      [
+        "Stop by and make a button with us! In this drop-in program, participants can choose from prepared designs, or draw their own, " +
+          "then learn how to work our button maker to create buttons to share and celebrate the season. " +
+          "This program is for all ages; younger children may need the assistance of friends and family.",
+        "Drop in to make a button! Choose a ready-made design or draw your own. Learn to use the button maker to create buttons to share " +
+          "and celebrate the season. All ages are welcome. Younger children may need help from friends and family.",
+      ],
+      ["Creación de botones ¡Ven a crear un botón!", "¡Ven a crear un botón!"],
+      [
+        "Este programa es para todas las edades; los niños más pequeños pueden necesitar la ayuda de amigos y familiares.",
+        "Este programa es para todas las edades. Los niños más pequeños pueden necesitar la ayuda de amigos y familiares.",
+      ],
+      [
+        "Join us at the Alviso Branch Library for Family Fun Night where we will host several rounds of Bingo for families to enjoy and " +
+          "have a chance to win some prizes! Snacks and refreshments will be provided. Recommended for Families.",
+        "Join us for Family Fun Night at Alviso Branch Library. Play several rounds of bingo with your family for a chance to win prizes. " +
+          "Snacks and refreshments will be provided.",
+      ],
+      [/No registration required - Only (\d+) seats available\./g, "No registration required. Only $1 seats are available."],
     ],
     blurb: [
       [
@@ -6763,6 +6791,14 @@ const EDITS = {
       [
         "Practice speaking English on wide-ranging topics with a volunteer facilitator in a welcoming adult conversation group.",
         "Practice speaking English with other adults in a welcoming group. A volunteer leads discussions on a range of topics.",
+      ],
+      [
+        "Join us for stories, songs, rhymes, and movement activities built for the whole family at Santa Teresa Library's storytime.",
+        "Bring the whole family to Santa Teresa Library for stories, songs, rhymes, and movement activities.",
+      ],
+      [
+        "Play several rounds of bingo with your family for a chance at prizes, with snacks and refreshments provided.",
+        "Play several rounds of bingo with your family for a chance to win prizes. Snacks and refreshments are provided.",
       ],
     ],
   },
@@ -9221,6 +9257,12 @@ const EDITS = {
         "Learn to turn colorful fabric scraps into a painting you can take home. " +
           "Leila Ghasempor, an artist and community educator who works sustainably, leads this Kinusaiga workshop. Bring a friend and learn together.",
       ],
+      [
+        "Join us for a fun, interactive workshop on using and choosing language when writing poetry. All levels of writing experience welcome. " +
+          "Bring writing materials. Led by poet Hilary King.",
+        "Poet Hilary King leads a hands-on workshop on choosing words for your poems. Writers of all experience levels are welcome. " +
+          "Bring writing materials.",
+      ],
     ],
     blurb: [
       [", with no registration or sign-up required.", ". No registration is required."],
@@ -9726,6 +9768,10 @@ const EDITS = {
       [
         /^Practice (\d+) minutes of meditation with instructor Manisha, then spend (\d+) minutes asking questions in this Monday (morning|evening) class\.$/g,
         "This Monday $3 class includes $1 minutes of meditation with instructor Manisha and $2 minutes for questions.",
+      ],
+      [
+        "Write poetry in a hands-on workshop led by poet Hilary King, focused on choosing and using language, with all experience levels welcome.",
+        "Explore word choice in poetry with poet Hilary King. This hands-on workshop welcomes writers of all experience levels.",
       ],
     ],
   },
@@ -11768,6 +11814,10 @@ const EDITS = {
         "Watch Stanford men's basketball play NC State at an alumni-themed game at Maples Pavilion.",
         "Stanford faces NC State in an alumni-themed men's basketball game at Maples Pavilion.",
       ],
+      [
+        "Watch the Campbell Chamber cut the ribbon for Savvy Bike, a skills and bike fitting shop, with doors open half an hour beforehand.",
+        "The Campbell Chamber cuts the ribbon at Savvy Bike, a shop focused on cycling skills and bike fitting. Doors open half an hour earlier.",
+      ],
     ],
     description: [
       ["Ravel's La valse and Stravinsky's The Rite of Spring.", "Ravel's \"La valse\" and Stravinsky's \"The Rite of Spring.\""],
@@ -12465,6 +12515,20 @@ const EDITS = {
       [
         "Stanford hosts North Carolina in an ACC home matchup, airing on ",
         "Stanford hosts North Carolina in an ACC game on ",
+      ],
+      [
+        "A monthly gathering for adults with disabilities featuring a short story and a hands-on activity. This month has a cozy winter theme " +
+          "with an interactive story, picture bingo, and a snowflake craft.",
+        "Adults with disabilities meet monthly for a short story and a hands-on activity. This month's gathering features an interactive " +
+          "winter story, picture bingo, and a snowflake craft.",
+      ],
+      [
+        "The Campbell Chamber welcomes Savvy Bike (skills and bike fitting) to the community with a ribbon cutting.",
+        "The Campbell Chamber is holding a ribbon cutting for Savvy Bike, which focuses on cycling skills and bike fitting.",
+      ],
+      [
+        /Doors open at (\d{1,2}(?::\d{2})? [AP]M) and the ribbon cutting is at (\d{1,2}(?::\d{2})? [AP]M)\./g,
+        "Doors open at $1, and the ribbon cutting is at $2.",
       ],
     ],
   },
@@ -13354,6 +13418,10 @@ const EDITS = {
         "We study a model of research with artificial intelligence (AI). Researchers choose how much to rely on AI and how many ideas to produce.",
         "In this study's model, researchers choose how much to rely on artificial intelligence (AI) and how many ideas to produce.",
       ],
+      [
+        "Join us at Stanford Memorial Church for an elegant Christmas Eve Ecumenical Christian service filled with candlelight and beautiful holiday music.",
+        "Join us at Stanford Memorial Church for an elegant ecumenical Christian service on Christmas Eve with candlelight and beautiful holiday music.",
+      ],
     ],
     blurb: [
       ["Browse the Text Machines exhibit", 'Browse the "Text Machines" exhibit'],
@@ -13489,6 +13557,10 @@ const EDITS = {
       [
         "Join online for a Q&A with Psychiatry Grand Rounds speaker Kimberly Van Orden, PhD, hosted by the Mental Health Technology + Innovation Hub.",
         "The Mental Health Technology + Innovation Hub hosts an online Q&A with Psychiatry Grand Rounds speaker Kimberly Van Orden, PhD.",
+      ],
+      [
+        "Attend an ecumenical Christian Christmas Eve service at Stanford Memorial Church, with candlelight and holiday music.",
+        "Celebrate Christmas Eve at Stanford Memorial Church with an ecumenical Christian service featuring candlelight and holiday music.",
       ],
     ],
   },
@@ -13890,6 +13962,10 @@ const EDITS = {
         "See pianist Richard Clayderman perform in his Forever Love 2027 show at San Jose Civic on a Saturday night.",
         'Pianist Richard Clayderman brings his "Forever Love 2027" show to San Jose Civic on Saturday night.',
       ],
+      [
+        "Catch comedian Max Amini live on stage, a stand-up performer who has sold out venues across five continents.",
+        "See stand-up comedian Max Amini live. He has sold out venues across five continents.",
+      ],
     ],
   },
   "City Lights Theater": {
@@ -14208,6 +14284,11 @@ const EDITS = {
         "Join Santa Clara Women's Basketball as the Broncos take on LMU on Saturday, January 9, at 1:00 PM at the Leavey Center!",
         "Santa Clara's women's basketball team hosts LMU at the Leavey Center on Saturday, January 9, at 1:00 PM.",
       ],
+      [
+        "Candlelight: Tribute to Queen brings the music of Queen to Mission Santa Clara de Asís in Santa Clara, played live by a string " +
+          "quartet under the glow of hundreds of candles.",
+        "At Mission Santa Clara de Asís in Santa Clara, a string quartet plays Queen's music by the light of hundreds of candles.",
+      ],
     ],
     blurb: [
       [
@@ -14274,6 +14355,10 @@ const EDITS = {
       [
         "Hear local, statewide, and international dance artists talk about leadership in dance during a panel discussion.",
         "Hear a panel of dance artists from the area, across the state, and abroad discuss leadership in dance.",
+      ],
+      [
+        "Hear live music in a candlelit setting, with the songs of Taylor Swift as the program.",
+        "Hear Taylor Swift's songs performed live by candlelight.",
       ],
     ],
   },
