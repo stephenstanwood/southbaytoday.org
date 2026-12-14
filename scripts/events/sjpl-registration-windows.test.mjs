@@ -3,6 +3,7 @@ import test from "node:test";
 import { deriveBiblioRegistration, eventSourceDefinitions } from "../generate-events.mjs";
 import { isBriefingEventAvailable } from "../lib/city-briefing-integrity.mjs";
 import { biblioEventOccurrence, fetchRegistrationWindowStatus } from "../lib/library-event-details.mjs";
+import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFacts.mjs";
 import {
   registrationLabel, requiresAttendanceConfirmation, resolveRegistrationClosesBy,
 } from "../../src/lib/south-bay/eventFilters.mjs";
@@ -100,6 +101,32 @@ test("the SJPL fallback respects explicit closures and ordinary deadlines withou
     assert.deepEqual(await deriveBiblioRegistration(event, start, end, time, "sjpl"), {
       registration: "closed", registrationClosesBy: cutoff,
     });
+  }
+});
+
+test("Educational Park bingo needs confirmation across the early feed cutoff", async () => {
+  const event = {
+    id: "6abc1962035faf0033d92bd8",
+    definition: {
+      registrationInfo: {
+        provider: "BIBLIO_EVENTS", cap: 50,
+        registrationEnd: { windowType: "RELATIVE", unit: "days", ordinal: 1, time: "T10:30" },
+      },
+    },
+  };
+  const start = new Date("2026-12-15T18:30:00Z");
+  const end = new Date("2026-12-15T19:30:00Z");
+  const now = new Date("2026-12-14T21:44:50Z");
+  const row = await deriveBiblioRegistration(event, start, end, now, "sjpl");
+  assert.equal(row.registrationClosesBy, start.toISOString());
+  const checked = applyVerifiedEventFacts({
+    ...row, date: "2026-12-15", url: "https://sjpl.bibliocommons.com/events/" + event.id,
+    description: "Free. Registration encouraged, but not required.",
+  });
+  assert.equal(requiresAttendanceConfirmation(checked), true);
+  assert.equal(isBriefingEventAvailable(checked, now), false);
+  for (const other of [{ ...event, id: "another" }, { ...event, registrationClosed: true }]) {
+    assert.equal((await deriveBiblioRegistration(other, start, end, now, "sjpl")).registration, "closed");
   }
 });
 

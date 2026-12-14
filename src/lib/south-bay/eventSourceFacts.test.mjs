@@ -19,6 +19,54 @@ import { isEventPublishable, showtimeEvidenceMatchesUrl } from "./eventOccurrenc
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, registrationLabel, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("the two January Mission concerts use the campus location and Fever admission terms", () => {
+  for (const [slug, time] of [
+    ["535475-candlelight-concert-tribute-to-taylor-swift", "5:30 PM"],
+    ["535476-candlelight-concert-tribute-to-queen", "7:45 PM"],
+  ]) {
+    const raw = {
+      date: "2027-01-09", source: "Santa Clara University", time, city: "santa-clara",
+      url: "https://events.scu.edu/center-for-spirituality-and-faith/event/" + slug,
+      venue: "Mission Santa Clara de Asís", cost: "", address: "",
+      description: "A quartet plays at Mission Santa Clara de Asís in San José.",
+    };
+    const checked = applyVerifiedEventFacts(raw);
+    assert.equal(checked.description, "A quartet plays at Mission Santa Clara de Asís in Santa Clara.");
+    assert.match(checked.address, /500 El Camino Real, Santa Clara/);
+    assert.equal(checked.cost, "paid");
+    assert.equal(requiresAdvanceRegistration(checked), true);
+    assert.match(checked.attendanceNote, /Fever.*8 and up.*adult.*under 16/);
+    assert.deepEqual(applyVerifiedEventFacts(checked), checked);
+    const updated = applyVerifiedEventFacts({ ...raw, registration: "full", attendanceNote: "Sold out." });
+    assert.equal(updated.registration, "full");
+    assert.match(updated.attendanceNote, /^Sold out\./);
+    for (const change of [{ date: "2027-01-10" }, { venue: "Recital Hall" }, { time: "8:30 PM" }]) {
+      const other = { ...raw, ...change };
+      assert.deepEqual(applyVerifiedEventFacts(other), other);
+    }
+  }
+});
+
+test("Jiang Yuheng's verified tour survives a ticket-only excerpt or a stale pianist preview", async () => {
+  const raw = {
+    date: "2027-01-16", title: "Jiang Yuheng", venue: "Center for the Performing Arts",
+    url: "https://www.sanjose.org/theaters/events/jiang-yuheng",
+    description: "Please Note: A ticketing link is coming soon!",
+    attendanceNote: "The venue says a ticket link is coming soon.", cost: null,
+  };
+  const rows = [{ ...raw }, { ...raw, blurb: "See pianist Jiang Yuheng perform in a Saturday evening concert." }];
+  await resolveEventBlurbs(rows, { enabled: false });
+  for (const checked of rows) {
+    assert.match(checked.description, /Cloud9 Waves Music/);
+    assert.match(checked.blurb, /singer Jiang Yuheng.*Looking Back Again/);
+    assert.equal(checked.attendanceNote, raw.attendanceNote);
+    assert.equal(checked.cost, null);
+    assert.deepEqual(applyVerifiedEventFacts(checked), checked);
+  }
+  const updated = { ...raw, description: "Tickets are now on sale.", blurb: "Jiang Yuheng performs in San José." };
+  assert.deepEqual(applyVerifiedEventFacts(updated), updated);
+});
+
 test("the January 28 Silicon Valley Reads kickoff puts the exhibit before the panel and signing after it", () => {
   const raw = {
     source: "City Newsletter", city: "cupertino", venue: "Visual & Performing Arts Center",
@@ -1026,6 +1074,14 @@ test("dated San José library listings preserve the conflict between the signup 
       correctedDescription: "Recommended for ages 6 to 12. The library suggests reading Origami Zoo.",
     },
     {
+      date: "2026-12-17",
+      url: "https://sjpl.bibliocommons.com/events/6a83721e4cb69d003e216ef7",
+      venue: "Bascom Library",
+      description: "Learn to play chess or join a game. Registration is encouraged but not required.",
+      registrationClosesBy: "2026-12-17T23:59:00.000Z",
+      correctedDescription: "Learn to play chess or join a game.",
+    },
+    {
       date: "2026-12-15",
       url: "https://sjpl.bibliocommons.com/events/6abc1962035faf0033d92bd8",
       venue: "Educational Park Library",
@@ -1049,7 +1105,7 @@ test("dated San José library listings preserve the conflict between the signup 
       { ...event, registration: "closed" },
       { ...event, registration: "none" },
       { ...event, description: "Registration is now required." },
-      { ...event, date: "2026-12-17" },
+      { ...event, date: "2026-12-18" },
     ]) {
       assert.deepEqual(applyVerifiedEventFacts(changed), changed);
     }
@@ -9704,6 +9760,35 @@ test("NeuroSphere does not choose between the library's conflicting grade ranges
         { ...raw, url: "https://paloalto.bibliocommons.com/events/another-workshop" },
       ]) assert.equal(applyVerifiedEventFacts(other), other);
     }
+  }
+});
+
+test("NeuroSphere follows the revised description and leaves resolved eligibility alone", () => {
+  for (const [date, sourceId] of [
+    ["2026-12-20", "6a384108c134422d50e9a7b3"],
+    ["2027-01-10", "6b203be4c3c08a00336bfe8a"],
+    ["2027-02-07", "6b203be4c3c08a00336bfe8b"],
+    ["2027-03-07", "6b203be4c3c08a00336bfe8c"],
+    ["2027-04-11", "6b203be4c3c08a00336bfe8d"],
+  ]) {
+    const raw = {
+      date, url: "https://paloalto.bibliocommons.com/events/" + sourceId,
+      title: "Neurosphere: Neuroscience and More! Grades 3-8", registration: "required",
+      description: "NeuroSphere is a community for curious 2nd-8th graders about medicine! Explore brain function. This program is open for 2nd-8th graders only.",
+      attendanceNote: "Bring a friend.",
+    };
+    const checked = applyVerifiedEventFacts(raw);
+    assert.equal(checked.title, "NeuroSphere: Neuroscience and More!");
+    assert.equal(checked.description, "Explore brain function.");
+    assert.match(checked.attendanceNote, /^Bring a friend\..*grades 3–8.*grades 2–8 only/);
+    assert.equal(checked.registration, "required");
+    assert.deepEqual(applyVerifiedEventFacts(checked), checked);
+    const stale = { ...checked, description: raw.description, attendanceNote: checked.attendanceNote.replace("2–8", "2–7") };
+    assert.deepEqual(applyVerifiedEventFacts(stale), checked);
+    for (const agreed of [
+      { ...raw, title: "NeuroSphere: Neuroscience and More! Grades 2-8" },
+      { ...raw, description: "This program is open for 3rd-8th graders only." },
+    ]) assert.deepEqual(applyVerifiedEventFacts(agreed), agreed);
   }
 });
 

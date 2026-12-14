@@ -295,7 +295,43 @@ const SCU_USF_TICKETS = "https://scubroncos.scu.edu/events/santa-clara-mens-bask
 
 const BRANNER_HOURS_NOTE = "See the exhibit Monday through Friday during Branner Library hours.";
 
+const NEUROSPHERE_GRADES = /\bThis program is open for 2nd[-–]([78])th graders only\./i;
+
 const CORRECTIONS = [
+  // The promoter markets both shows under San Jose but gives the Santa
+  // Clara campus address, age minimum and online-only ticket terms.
+  // https://www.scu.edu/missionchurch/visit-the-mission/
+  // https://feverup.com/m/856521 and https://feverup.com/m/856514
+  ...[
+    ["535475-candlelight-concert-tribute-to-taylor-swift", "5:30 PM"],
+    ["535476-candlelight-concert-tribute-to-queen", "7:45 PM"],
+  ].map(([slug, time]) => ({
+    date: "2027-01-09",
+    matches: event => event.source === "Santa Clara University" && !event.virtual
+      && event.time === time && /^Mission Santa Clara de As[ií]s$/.test(event.venue || "")
+      && event.url === "https://events.scu.edu/center-for-spirituality-and-faith/event/" + slug,
+    facts: event => ({
+      ...(!event.address ? { address: "500 El Camino Real, Santa Clara, CA 95053" } : {}),
+      ...(!event.cost && !event.costNote ? { cost: "paid" } : {}),
+      ...(!event.registration ? { registration: REGISTRATION_REQUIRED } : {}),
+    }),
+    appendAttendanceNote: "Buy tickets through Fever before you arrive. Ages 8 and up. An adult must accompany anyone under 16.",
+    copyReplacements: [[/Mission Santa Clara de As[ií]s in San Jos[eé]/gi, "Mission Santa Clara de Asís in Santa Clara"]],
+  })),
+  // The first excerpt stopped at a ticket notice. The venue describes the
+  // Mandopop singer's tour and backing band, with no piano performance.
+  // https://www.sanjose.org/theaters/events/jiang-yuheng
+  {
+    date: "2027-01-16",
+    matches: event => event.url === "https://www.sanjose.org/theaters/events/jiang-yuheng"
+      && event.title === "Jiang Yuheng" && event.venue === "Center for the Performing Arts",
+    facts: event => ({
+      ...(/^Please Note: A ticketing link is coming soon!$/i.test(event.description || "")
+        ? { description: "Mandopop singer Jiang Yuheng brings his Looking Back Again tour to San José with the Cloud9 Waves Music band." } : {}),
+      ...(!event.blurb || /\bpianist Jiang Yuheng\b/i.test(event.blurb)
+        ? { blurb: "Hear Mandopop singer Jiang Yuheng on his Looking Back Again tour." } : {}),
+    }),
+  },
   // The county library lists a free 7–8:30 PM panel. De Anza opens the
   // exhibit before the panel and hosts the book signing afterward.
   // https://sccl.bibliocommons.com/v2/events/6b133e0314ad16002cb88b6a
@@ -3835,6 +3871,7 @@ const CORRECTIONS = [
     ["2026-12-15", "6a83703f69166f088b92df1d", "Bascom Library"],
     ["2026-12-15", "6a83713669166f088b92df7f", "Bascom Library"],
     ["2026-12-15", "6abc1962035faf0033d92bd8", "Educational Park Library"],
+    ["2026-12-17", "6a83721e4cb69d003e216ef7", "Bascom Library"],
   ].map(([date, id, venue]) => ({
     date,
     matches: event => event.registration === REGISTRATION_REQUIRED
@@ -10576,25 +10613,37 @@ const CORRECTIONS = [
     title: /^Bike to the Bay Ride$/i, venue: /\bW(?:est)?\.?\s+Hedding\b/i,
     facts: { kidFriendly: true, url: "https://d3.santaclaracounty.gov/dayonthebay2026" },
   },
-  // All three library pages give grades 3–8 in the title but grades 2–7 only
-  // in the description. Neither range establishes eligibility. Omit both
-  // definitive limits and disclose the source conflict without choosing one.
-  // Preserve the group's own NeuroSphere styling; this runs after title cleanup.
-  // Evidence: docs/qa/2026-10-17-0107-fact-check.md (fresh occurrence HTML).
+  // The description changed from 2–7 to 2–8 in December. The title still
+  // says 3–8. Use the current text and stop intervening if they agree.
+  // https://paloalto.bibliocommons.com/v2/events/6a384108c134422d50e9a7b3
+  // https://paloalto.bibliocommons.com/v2/events?series=6b203be3d1d542002ccdc9c4
   ...[
     ["2026-10-18", "6a384108c134422d50e9a7b1"],
     ["2026-11-15", "6a384108c134422d50e9a7b2"],
     ["2026-12-20", "6a384108c134422d50e9a7b3"],
+    ["2027-01-10", "6b203be4c3c08a00336bfe8a"],
+    ["2027-02-07", "6b203be4c3c08a00336bfe8b"],
+    ["2027-03-07", "6b203be4c3c08a00336bfe8c"],
+    ["2027-04-11", "6b203be4c3c08a00336bfe8d"],
   ].map(([date, sourceId]) => ({
-    date, url: `https://paloalto.bibliocommons.com/events/${sourceId}`,
-    facts: {
-      title: "NeuroSphere: Neuroscience and More!",
-      blurb: "Learn how the brain works and test your brainpower with hands-on activities led by teens from NeuroSphere.",
-      attendanceNote: "The library's title lists grades 3–8, but its description says grades 2–7 only. Confirm eligibility with Mitchell Park Library.",
+    date,
+    matches: event => event.url === "https://paloalto.bibliocommons.com/events/" + sourceId
+      && (/^NeuroSphere: Neuroscience and More! Grades 3[-–]8$/i.test(event.title || "")
+        || (event.title === "NeuroSphere: Neuroscience and More!" && event.attendanceNote?.includes("title lists grades 3–8")))
+      && NEUROSPHERE_GRADES.test(event.description || ""),
+    facts: event => {
+      const upper = event.description.match(NEUROSPHERE_GRADES)[1];
+      const note = "The library's title lists grades 3–8, but its description says grades 2–" + upper + " only. Confirm eligibility with Mitchell Park Library.";
+      const otherNotes = event.attendanceNote?.replace(/The library's title lists grades 3–8, but its description says grades 2–[78] only\. Confirm eligibility with Mitchell Park Library\./, "").trim();
+      return {
+        title: "NeuroSphere: Neuroscience and More!",
+        blurb: "Learn how the brain works and test your brainpower with hands-on activities led by teens from NeuroSphere.",
+        attendanceNote: [otherNotes, note].filter(Boolean).join(" "),
+      };
     },
     copyReplacements: [
-      [/\bNeuroSphere is a community for (?:curious 2nd-7th graders about medicine|2nd-7th graders curious about medicine)!\s*/gi, ""],
-      [/\s*This program is open for 2nd-7th graders only\./gi, ""],
+      [/\bNeuroSphere is a community for (?:curious 2nd[-–][78]th graders about medicine|2nd[-–][78]th graders curious about medicine)!\s*/gi, ""],
+      [/\s*This program is open for 2nd[-–][78]th graders only\./gi, ""],
     ],
   })),
   // The library's shared reading list misspells Backman's surname and
