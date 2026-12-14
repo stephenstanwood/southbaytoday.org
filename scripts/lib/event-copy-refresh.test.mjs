@@ -561,6 +561,8 @@ const storytimesAndPrograms = JSON.parse(readFileSync(new URL("./fixtures/review
 audits.push(storytimesAndPrograms);
 const volunteersClassesAndConcerts = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-14-volunteers-classes-and-concerts.json", import.meta.url)));
 audits.push(volunteersClassesAndConcerts);
+const storytimePanelAndSymphony = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-14-storytime-panel-and-symphony.json", import.meta.url)));
+audits.push(storytimePanelAndSymphony);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -1657,6 +1659,16 @@ test("a new Pageturners selection stays with its author and does not bring back 
   assert.deepEqual(polishReviewedEventCopy(event), { ...event, description: expected });
 });
 
+test("the author panel keeps revised names, exhibit details and changes to the signing schedule", () => {
+  const row = storytimePanelAndSymphony.cases.find(r => r.source === "City Newsletter");
+  const revise = text => text.replace("Sal Pizarro", "A new moderator").replace("Anna Johnston", "another author")
+    .replace("Threads of Resilience", "A New Exhibit") + " Doors open at 6 PM.";
+  const event = { ...row.events[0], source: row.source, description: revise(row.refreshed) };
+  assert.deepEqual(polishReviewedEventCopy(event), { ...event, description: revise(row.reviewed) });
+  const rescheduled = { ...event, description: event.description.replace("signed after", "signed before") };
+  assert.deepEqual(polishReviewedEventCopy(rescheduled), rescheduled);
+});
+
 test("volunteer, library and concert copy follows updated dates, times, contacts and durations", () => {
   for (const [phrase, revise] of [
     ["The Historic Orchard is", text => text.replace("1994", "1995").replace("volunteer@grpg.org", "parks@example.org")],
@@ -2160,7 +2172,7 @@ test("reviewed event descriptions preserve registration and walk-in signals", ()
     ...libraryAndConcertPreviews.cases, ...communityAndStage.cases, ...bookTitlesAndPreviews.cases,
     ...festivalAndPerformances.cases, ...booksShowsAndTutoring.cases, ...libraryInstructionsAndStageTitles.cases,
     ...matchupsAndReading.cases, ...concertsAndLibraryClubs.cases, ...readingListsAndPerformances.cases,
-    ...storytimesAndPrograms.cases, ...volunteersClassesAndConcerts.cases,
+    ...storytimesAndPrograms.cases, ...volunteersClassesAndConcerts.cases, ...storytimePanelAndSymphony.cases,
   ].filter(r => r.field === "description")) {
     for (const occurrence of row.events) {
       const event = { ...occurrence, source: row.source, description: row.refreshed };
@@ -2631,7 +2643,7 @@ test("December 11–14 copy survives a second normalization pass and stays with 
     ...libraryAndConcertPreviews.cases, ...communityAndStage.cases, ...bookTitlesAndPreviews.cases,
     ...festivalAndPerformances.cases, ...booksShowsAndTutoring.cases, ...libraryInstructionsAndStageTitles.cases,
     ...matchupsAndReading.cases, ...concertsAndLibraryClubs.cases, ...readingListsAndPerformances.cases,
-    ...storytimesAndPrograms.cases, ...volunteersClassesAndConcerts.cases,
+    ...storytimesAndPrograms.cases, ...volunteersClassesAndConcerts.cases, ...storytimePanelAndSymphony.cases,
   ]) {
     const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(other), other);

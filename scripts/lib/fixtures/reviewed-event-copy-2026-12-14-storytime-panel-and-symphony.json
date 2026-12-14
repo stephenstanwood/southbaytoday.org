@@ -1,0 +1,125 @@
+{
+  "baseRevision": "4b1a099aec92e0a39509f0ec81869cb224141173",
+  "priorPhraseEdits": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "After storytime, families can Stay & Play with a variety of toys in the Children's Area.",
+      "after": "Stay & Play follows storytime. Families can try out a variety of toys in the Children's Area."
+    }
+  ],
+  "cases": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Children of all ages and their families or caregivers can build early literacy skills through stories, songs, rhymes, fingerplays, and movement. After storytime, families can Stay & Play with a variety of toys in the Children's Area. Free. No registration required.",
+      "reviewed": "Children of all ages and their families or caregivers can build early literacy skills through stories, songs, rhymes, fingerplays, and movement. Stay & Play follows storytime. Families can try out a variety of toys in the Children's Area. Free. No registration required.",
+      "events": [
+        {
+          "id": "sjpl-691cdde30176055300007a4b",
+          "title": "Family Storytime + Stay & Play",
+          "venue": "Alviso Library",
+          "url": "https://sjpl.bibliocommons.com/events/691cdde30176055300007a4b",
+          "date": "2026-12-15",
+          "time": "11:00 AM",
+          "endTime": "12:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Sing songs, hear stories, and join rhymes, fingerplays, and movement activities with your kids, with a mix of ages welcome.",
+      "reviewed": "Families with children of all ages can sing, move, and share stories, rhymes, and fingerplays.",
+      "events": [
+        {
+          "id": "sjpl-691cdde30176055300007a4b",
+          "title": "Family Storytime + Stay & Play",
+          "venue": "Alviso Library",
+          "url": "https://sjpl.bibliocommons.com/events/691cdde30176055300007a4b",
+          "date": "2026-12-15",
+          "time": "11:00 AM",
+          "endTime": "12:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "refreshed": "Author panel on health, wellness, and longevity with Manoush Zomorodi, Anna Johnston, and Silvia Vasquez-Lavado, moderated by Sal Pizarro. Books will be for sale and signed after the event, and the Euphrat Museum's \"Threads of Resilience\" exhibit is open beforehand.",
+      "reviewed": "Sal Pizarro moderates a panel on health, wellness, and longevity with authors Manoush Zomorodi, Anna Johnston, and Silvia Vasquez-Lavado. See \"Threads of Resilience\" at the Euphrat Museum before the panel. Afterward, you can buy books and have them signed.",
+      "events": [
+        {
+          "id": "inbound-b3848413c847aefe",
+          "title": "Silicon Valley Reads 2027 Kickoff",
+          "venue": "Visual & Performing Arts Center",
+          "url": "https://sccl.bibliocommons.com/v2/events/6b133e0314ad16002cb88b6a",
+          "date": "2027-01-28",
+          "time": "7:00 PM",
+          "endTime": "8:30 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Theaters",
+      "field": "blurb",
+      "refreshed": "As part of Symphony San Jose's 25th anniversary season, hear a live orchestra play the music from \"Star Wars: A New Hope.\"",
+      "reviewed": "A live orchestra plays the score for \"Star Wars: A New Hope\" during Symphony San Jose's 25th anniversary season.",
+      "events": [
+        {
+          "id": "sanjosetheaters-c63176bf39888596",
+          "title": "Star Wars: A New Hope [In Concert]",
+          "venue": "Center for the Performing Arts",
+          "url": "https://www.symphonysanjose.org/attend/2026-2027-season/concerts/star-wars-a-new-hope/",
+          "date": "2027-04-10",
+          "time": "2:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-abf7910e878af9ab",
+          "title": "Star Wars: A New Hope [In Concert]",
+          "venue": "Center for the Performing Arts",
+          "url": "https://www.symphonysanjose.org/attend/2026-2027-season/concerts/star-wars-a-new-hope/",
+          "date": "2027-04-10",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-7a74f9be20656387",
+          "title": "Star Wars: A New Hope [In Concert]",
+          "venue": "Center for the Performing Arts",
+          "url": "https://www.symphonysanjose.org/attend/2026-2027-season/concerts/star-wars-a-new-hope/",
+          "date": "2027-04-11",
+          "time": "2:30 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "San Jose Theaters",
+      "field": "blurb",
+      "refreshed": "Symphony San Jose marks a California Theatre milestone with \"The Mighty Organ\" during its 25th anniversary season.",
+      "reviewed": "Symphony San Jose celebrates its 25th anniversary season and a milestone for the California Theatre with \"The Mighty Organ.\"",
+      "events": [
+        {
+          "id": "sanjosetheaters-ba0dbbc398e49934",
+          "title": "The Mighty Organ",
+          "venue": "California Theatre",
+          "url": "https://www.sanjose.org/theaters/events/mighty-organ",
+          "date": "2027-05-08",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-df41787ecdc19d5c",
+          "title": "The Mighty Organ",
+          "venue": "California Theatre",
+          "url": "https://www.sanjose.org/theaters/events/mighty-organ",
+          "date": "2027-05-09",
+          "time": "2:30 PM",
+          "endTime": null
+        }
+      ]
+    }
+  ]
+}

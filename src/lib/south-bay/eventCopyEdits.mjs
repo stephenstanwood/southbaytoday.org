@@ -5808,6 +5808,10 @@ const EDITS = {
         /Lawyers in the Library connects you with an attorney for a free (\d+)-minute consultation\. Consultations are in English\./g,
         "The Lawyers in the Library program connects you with an attorney for a free $1-minute consultation in English.",
       ],
+      [
+        "After storytime, families can Stay & Play with a variety of toys in the Children's Area.",
+        "Stay & Play follows storytime. Families can try out a variety of toys in the Children's Area.",
+      ],
     ],
     blurb: [
       [
@@ -6741,6 +6745,10 @@ const EDITS = {
       [
         "Get one-on-one help from a volunteer Tech Mentor with computer questions, library e-resources, or setting up an email account.",
         "Ask a volunteer tech mentor for one-on-one help using a computer, accessing the library's online resources, or setting up email.",
+      ],
+      [
+        "Sing songs, hear stories, and join rhymes, fingerplays, and movement activities with your kids, with a mix of ages welcome.",
+        "Families with children of all ages can sing, move, and share stories, rhymes, and fingerplays.",
       ],
     ],
   },
@@ -12376,6 +12384,11 @@ const EDITS = {
           "music legends in a concert of vibrant Cuban rhythms.",
         "Cuban violinist Rolando Morejón Reyes leads a concert of Cuban music. His ensemble has ties to the Buena Vista Social Club and other Cuban music legends.",
       ],
+      [
+        /^Author panel on health, wellness, and longevity with ([^.!?]+), moderated by ([^.!?]+)\. Books will be for sale and signed after the event, and the Euphrat Museum's "([^"]+)" exhibit is open beforehand\./g,
+        '$2 moderates a panel on health, wellness, and longevity with authors $1. See "$3" at the Euphrat Museum before the panel. ' +
+          "Afterward, you can buy books and have them signed.",
+      ],
     ],
   },
   "SJSU Events": {
@@ -13727,6 +13740,10 @@ const EDITS = {
         'As part of Symphony San Jose\'s $1 anniversary season, hear a live orchestra play the music from "Star Wars: A New Hope."',
       ],
       [
+        /As part of Symphony San Jose's (\d+(?:st|nd|rd|th)) anniversary season, hear a live orchestra play the music from "Star Wars: A New Hope\."/g,
+        'A live orchestra plays the score for "Star Wars: A New Hope" during Symphony San Jose\'s $1 anniversary season.',
+      ],
+      [
         /Hear Symphony San Jose perform Pictures at an Exhibition in the historic California Theatre during its (\d+th) Anniversary Season\./g,
         'For its $1 anniversary season, Symphony San Jose performs "Pictures at an Exhibition" at the historic California Theatre.',
       ],
@@ -13743,6 +13760,10 @@ const EDITS = {
       [
         /Catch Symphony San Jose in The Mighty Organ, a (\d+th) Anniversary Season program tied to a California Theatre milestone\./g,
         'Symphony San Jose marks a California Theatre milestone with "The Mighty Organ" during its $1 anniversary season.',
+      ],
+      [
+        /Symphony San Jose marks a California Theatre milestone with "The Mighty Organ" during its (\d+(?:st|nd|rd|th)) anniversary season\./g,
+        'Symphony San Jose celebrates its $1 anniversary season and a milestone for the California Theatre with "The Mighty Organ."',
       ],
       [
         /Watch The Sleeping Beauty, a classic Symphony San Jose produces alongside New Ballet for its (\d+th) Anniversary Season\./g,
