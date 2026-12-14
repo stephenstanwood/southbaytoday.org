@@ -4061,15 +4061,18 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   // summer" line had expired. Hark Pro launched Oct 6 2026 (hark.com lists the
   // app; TechRepublic, The Rundown, Fast Company cover the launch and the 2027
   // hardware plan).
+  // Hark names San José as its headquarters at https://hark.com/careers.
+  // Its May 21 release datelines San José and reports more than $700M.
+  // https://www.intelcapital.com/hark-raises-700m-series-a-at-a-6b-valuation/
   {
     id: "hark",
     name: "Hark",
-    city: "Palo Alto",
+    city: "San José",
     category: "ai",
     round: "Series A",
-    amount: "$700M",
+    amount: "$700M+",
     date: "2026-05-21",
-    tagline: "Brett Adcock's (Figure AI, Archer Aviation) new lab building a universal personal AI interface paired with custom hardware. Its first product, the free Hark Pro assistant app, launched October 6 on web, iOS, and Android; Hark says devices will follow in 2027. The $700M Series A — led by Parkway Venture Capital with NVIDIA, AMD Ventures, Brookfield, Qualcomm Ventures, Intel Capital, and Salesforce Ventures all in — valued the then-secretive startup at $6B.",
+    tagline: "Brett Adcock's (Figure AI, Archer Aviation) new lab building a universal personal AI interface paired with custom hardware. Its first product, the free Hark Pro assistant app, launched October 6 on web, iOS, and Android. Hark says devices will follow in 2027. Parkway Venture Capital led the Series A, which raised more than $700M at a $6B post-money valuation. NVIDIA, AMD Ventures, Brookfield, Qualcomm Ventures, Intel Capital and Salesforce Ventures participated.",
     color: "#4338ca",
     url: "https://hark.com",
   },

@@ -11735,6 +11735,16 @@ export function deduplicateSameDaySports(events) {
   });
 }
 
+// Recheck retained newsletter rows at publication. Library waitlists and
+// other providers have their own rules for closing a registration window.
+export function registrationAtPublication(event, nowMs) {
+  if (event.source === "City Newsletter" && event.registration === REGISTRATION_REQUIRED
+      && Date.parse(event.registrationClosesBy) <= nowMs) {
+    return { ...event, registration: REGISTRATION_CLOSED };
+  }
+  return closeExpiredMidpenRegistration(event, nowMs);
+}
+
 export function capUpcomingEventSources(events, today = todayPT()) {
   // Count the same Ticketmaster copies the final feed will keep. Timed-entry
   // listings can share one date, title and booking URL across dozens of API
@@ -12790,7 +12800,7 @@ async function main() {
 
   const ongoingCount = collapsedEvents.filter((e) => e.ongoing).length;
 
-  // Apply the same cutoff to fresh, recovered and retained hikes after
+  // Apply the cutoffs to fresh, recovered and retained listings after
   // the source checks have resolved any sold-out notices.
   const generatedAt = new Date();
   const output = {
@@ -12801,7 +12811,7 @@ async function main() {
     // Unconditional: the watchdog treats a missing array as a page-worthy
     // defect, so this key must never depend on how the run was invoked.
     inputSnapshots: inputHealth.snapshots,
-    events: collapsedEvents.map(event => closeExpiredMidpenRegistration(event, generatedAt.getTime())),
+    events: collapsedEvents.map(event => registrationAtPublication(event, generatedAt.getTime())),
   };
 
   // Rolling archive of events that age out of the upcoming file. The static

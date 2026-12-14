@@ -937,16 +937,23 @@ const CORRECTIONS = [
       venue: "Sunnyvale Community Center, Community Room",
     },
   },
-  // Saratoga's December 4 and 11 newsletters give the same dates and signup
-  // terms under two titles. https://www.saratoga.ca.us/278/Volunteer
-  {
-    dateFrom: "2026-12-16", dateThrough: "2026-12-19",
-    matches: (event) => event.source === "City Newsletter" && event.city === "saratoga"
-      && ["2026-12-16", "2026-12-19"].includes(event.date)
-      && event.url === "https://saratoga.volunteerlocal.com/volunteer/?id=53322"
-      && /^Let's Work! Quarry Park Volunteer (?:Clean-Up|Workday)$/i.test(event.title || ""),
-    facts: { registration: REGISTRATION_REQUIRED, audienceAge: "all", kidFriendly: false },
-  },
+  // Saratoga Source (December 4 and 11) closes signup three days before
+  // each workday or when full. The last instant of the stated Pacific day
+  // is an upper bound only. The city also requires confirmation by email.
+  // https://saratoga.volunteerlocal.com/volunteer/?id=53322
+  ...[["2026-12-16", "13"], ["2026-12-19", "16"]].map(([date, lastDay]) => {
+    const registrationClosesBy = new Date("2026-12-" + lastDay + "T23:59:59.999-08:00").toISOString();
+    return {
+      date,
+      matches: event => event.source === "City Newsletter" && event.city === "saratoga"
+        && event.url === "https://saratoga.volunteerlocal.com/volunteer/?id=53322"
+        && /^Let's Work! Quarry Park Volunteer (?:Clean-Up|Workday)$/i.test(event.title || "")
+        && (!event.description || /\bRegistration closes three days before the workday or when (?:full|all spots are filled)\./i.test(event.description))
+        && (!event.registrationClosesBy || event.registrationClosesBy === registrationClosesBy),
+      facts: { registration: REGISTRATION_REQUIRED, registrationClosesBy, audienceAge: "all", kidFriendly: false },
+      appendAttendanceNote: "Attend only if you signed up by December " + lastDay + " and received a confirmation email from the city.",
+    };
+  }),
   // Stanford's public listing confirms free admission in the event description.
   {
     date: "2026-12-05",
