@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-14T22:16:46.789Z",
+  "updatedAt": "2026-12-14T22:32:51.061Z",
   "retainDays": 90,
-  "count": 9197,
+  "count": 9198,
   "entries": [
     {
       "slug": "2026-09-15-a-gentleman-s-guide-to-love-and-murder",
@@ -190164,6 +190164,28 @@
       }
     },
     {
+      "slug": "2026-12-14-fall-finals-study-hall",
+      "retiredAt": "2026-12-14T22:32:51.061Z",
+      "event": {
+        "id": "sjpl-6b06060b3377ce00332d69b5",
+        "title": "Fall Finals Study Hall",
+        "date": "2026-12-14",
+        "time": "2:00 PM",
+        "endTime": "5:30 PM",
+        "venue": "Almaden Library",
+        "address": "6445 Camden Ave. San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6b06060b3377ce00332d69b5",
+        "image": "https://images.unsplash.com/photo-1772452591742-711023a30e09?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw3fHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
+        "blurb": "The Program Room offers extra space for quiet study after school. Light refreshments are available.",
+        "description": "Need a place to study? Almaden Library will open its Program Room as additional quiet study space after school. Light refreshments will be provided.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "education",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
       "slug": "2026-12-14-family-storytime-and-community-resources",
       "retiredAt": "2026-12-14T21:44:50.454Z",
       "event": {
@@ -190974,25 +190996,25 @@
       }
     },
     {
-      "slug": "2026-12-18-after-hours-maximalist",
-      "retiredAt": "2026-12-14T01:19:40.614Z",
+      "slug": "2026-12-18-after-hours-maximalist-at-the-san-jose-museum-of-art",
+      "retiredAt": "2026-12-14T22:32:51.061Z",
       "event": {
-        "id": "inbound-1bf4ba013a1ba12e",
-        "title": "After Hours: Maximalist",
+        "id": "sjsu-6254cc4bf8d4d3ea",
+        "title": "After Hours: Maximalist at the San Jose Museum of Art",
         "date": "2026-12-18",
         "time": "6:00 PM",
         "endTime": "9:00 PM",
-        "venue": "San José Museum of Art",
-        "address": "San José Museum of Art, 110 South Market Street, San José, CA 95113",
+        "venue": "San Jose Museum of Art",
+        "address": "110 South Market Street San José, CA 95113",
         "city": "san-jose",
-        "url": "https://sjmusart.org/event/after-hours-maximalist",
-        "image": "https://images.unsplash.com/photo-1572947650440-e8a97ef053b2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw5fHxhcnQlMjBnYWxsZXJ5JTIwcGFpbnRpbmdzfGVufDF8fHx8MTc5NjMxODI3OXww&ixlib=rb-4.1.0&q=80&w=400",
-        "blurb": "See 12 to 14 interactive works of projection art by SJSU ART 103 students. The free show explores neurons and networks with music by Column.",
-        "description": "This free after-hours showcase features 12–14 interactive works of projection art by San José State University ART 103 students. The works explore neurons and networks. Column provides the music.",
+        "url": "https://events.sjsu.edu/event/after-hours-maximalist-at-the-san-jose-museum-of-art",
+        "photoRef": "places/ChIJVx91TrvMj4ARzWqeIcRwuXs/photos/AV-0GLfUU-9nJOQLloT3R5bhcCA5oDXz4qxiHHrv83umudoAkjGpAqLOmXGP-mpF_ohuQLoEVlGa1Q9otA0MrEV7HGaTawO7AnmP_vMlcOhhQ_1OUK9IXKgJ7OMp_tVeIfKfBcOg25Si55xrzZ90UgRnuVxoXGTVMl8P1MtJydySJSHbxOase9QZjHf2QFiOYBC-lBnFN6b_kwRtWCUkPK928YlXhpRE4gDxXHyv-J7Coj55m3wVSWCYn33D06JDfr0aRoxA5r6kV5_Ye_TPslC2_04TasT-FQM3cx5P3klUN8opU2Wq23daM_Qoif7iLWvMqeLsaeGh54hzcDQr5AJqciQGa_eDvzWloY4wrrZAqioYamu51FFDTVUwUNhBg5Jao_-Al8zkizhg5y_q2byu0pYZkGphRaI",
+        "blurb": "Join students and members of San José's arts community to try interactive works by emerging digital artists and creative technologists.",
+        "description": "Maximalist showcases experimental work in interactive media. The event brings together emerging digital artists, creative technologists, students, and members of San José's arts community.",
         "cost": "free",
         "kidFriendly": false,
         "category": "arts",
-        "source": "City Newsletter"
+        "source": "SJSU Events"
       }
     },
     {
