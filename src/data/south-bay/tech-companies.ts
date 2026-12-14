@@ -1158,6 +1158,8 @@ export interface RecentlyFunded {
   category: TechCategory | "medtech" | "eda";
   // Each entry counts toward the year's round count. A launch that reports
   // only funding to date belongs in the company profile or a later round.
+  // Use the stages the company confirms, including in later announcements.
+  // For one combined amount, use one entry labeled e.g. "Seed + Series A".
   round: string;
   // Amount raised in the named round. Prefix a published ceiling with "Up to"
   // to show it on the card and exclude it from the annual total raised.
@@ -1286,10 +1288,6 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   //     New York City — the GlobeNewswire release and every write-up agree.
   //   • Arrakis ($38M out of stealth, Jul 22 2026; industrial AI agents).
   //     London and Paris, expanding to New York and the Middle East.
-  // Note on River AI's round label: the Business Wire release says only "$1.1
-  // billion in funding" and names no series, so this is filed as a Venture
-  // Round rather than inventing a letter. Crunchbase's weekly roundup guessed
-  // "Seed/Series A"; the primary source doesn't say, so neither do we.
   // Note on Groq's city: the aggregators file the August round under "Mountain
   // View" and Wikipedia's infobox still says the same, but that address (400
   // Castro St) is stale. Groq LLC's SEC Form D filed 2026-07-24 gives 2700
@@ -2497,6 +2495,11 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#8B5CF6",
     url: "https://lyte.ai/news/series-c",
   },
+  // Visko compares Orbis with other live generators. Figure 1 of its linked
+  // technical report shows one hour of output. The proposed uses come from
+  // advisory board chair Michael I. Jordan.
+  // https://www.visko.ai/news/visko-closes-10-million-pre-seed-round-and-launches-orbis
+  // https://www.prnewswire.com/news-releases/ai-startup-visko-closes-10-million-pre-seed-round-and-launches-orbis-its-first-live-model-302865890.html
   {
     id: "visko",
     name: "Visko",
@@ -2506,7 +2509,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     amount: "$10M",
     date: "2026-09-01",
     tagline:
-      "Every AI video generator you have heard of makes clips: send a prompt, wait, get a finished file back. Visko's argument is that the interesting version never stops running. Orbis, the Sunnyvale company's first model and now open to the public, streams a generated world at 4K and 24 frames per second and holds it together for hours — and you can change the prompt mid-stream and watch the world update while the video keeps playing. The hard part it claims to have solved is drift. Founder and CEO Qing (Will) Yin says the longer a generated world runs, the more it falls apart; Orbis answers that by modeling the world as continuous neural stochastic differential equations, with perception, memory, and physics sharing one latent space, instead of predicting one discrete frame after another. Yin holds a Stanford PhD in computational mathematics and mechanics and spent three years as an Apple researcher; the 16-person team comes out of Apple, Google DeepMind, Meta, Amazon, and Tesla, advised by Berkeley's Michael I. Jordan, Columbia's Steve WaiChing Sun, and NYU's Mengye Ren. Llama Ventures led the $10M pre-seed, and the company is pointing the model at robotics and physical simulation as much as at gaming, live commerce, education, and real-time creative work.",
+      "Sunnyvale’s Visko raised $10M in a pre-seed round led by Llama Ventures and opened public access to Orbis, its first video model. Viewers can change the prompt while the video streams. Visko reports 4K output at 24 frames per second. Its technical report tracks picture quality during a one-hour test. Founder and CEO Qing (Will) Yin earned a Stanford PhD in computational mathematics and mechanics and spent three years as an Apple researcher. At launch, the 16-person team included veterans of Apple, Google DeepMind, Meta, Amazon and Tesla. Michael I. Jordan, who chairs Visko’s advisory board, cited robotics, simulation, gaming and education as possible uses.",
     color: "#7c3aed",
     url: "https://www.visko.ai/",
   },
@@ -2771,16 +2774,20 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#00D4AA",
     url: "https://groq.com",
   },
+  // River’s August 11 post names both stages. Count the combined $1.1B once.
+  // https://river.ai/series-seed-series-a-funding
+  // The company’s wire announcement identifies Palo Alto as headquarters.
+  // https://austin.newsnetmedia.com/story/387189/river-ai-raises-1-1b-led-by-general-catalyst-and-amp-pbc-to-build-open-ai-stack/
   {
     id: "river-ai",
     name: "River AI",
     city: "Palo Alto",
     category: "ai",
-    round: "Venture Round",
+    round: "Seed + Series A",
     amount: "$1.1B",
     date: "2026-08-11",
     tagline:
-      "Fine-tuning a frontier model on your own data usually means renting a GPU cluster and hiring someone who knows how to keep it fed — which is why most companies just call somebody else's API and accept the model they're given. River AI sells the other path: an API that runs LoRA fine-tuning and reinforcement learning against open-weight models, bills by the token, and deploys straight to production, with the company claiming full RL training runs finish in 15 to 20 minutes at two to four times lower cost than closed-source alternatives. The pitch is ownership — train it, tune it, keep it. CEO Igor Babuschkin co-founded xAI and worked on generative modeling and reinforcement learning at Google DeepMind and OpenAI before that, and the founding team pulls from xAI and Tesla. General Catalyst and AMP PBC led the $1.1B round, with strategic money from NVIDIA and AMD Ventures and participation from Y Combinator and Temasek. Roughly 20 people, headquartered in Palo Alto with a second office in Austin.",
+      "Palo Alto’s River AI raised $1.1B across its seed and Series A rounds. General Catalyst and AMP PBC led the financing. NVIDIA and AMD Ventures made strategic investments, and Y Combinator and Temasek also participated. River lets developers fine-tune open-weight AI models on their own data and run them through an API that charges by the token. The company says a complex reinforcement learning run can take 15 to 20 minutes. Co-founder and CEO Igor Babuschkin worked at Google DeepMind and OpenAI before co-founding xAI. River also has an office in Austin.",
     color: "#0369a1",
     url: "https://river.ai",
   },
@@ -3239,15 +3246,20 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#6366f1",
     url: "https://www.radixark.com",
   },
+  // The October announcement identifies April’s $160M as the original Series D.
+  // The separate extension above counts only the additional $90M in equity.
+  // https://www.vcaonline.com/news/2026102012/reliable-robotics-secures-115m-in-new-capital/
+  // https://www.vcaonline.com/news/2026042111/reliable-robotics-announces-160m-in-new-investment/
+  // https://dronexl.co/2026/04/21/reliable-robotics-160m-nimble-partners-faa-certification/
   {
     id: "reliable-robotics",
     name: "Reliable Robotics",
     city: "Mountain View",
     category: "robotics",
-    round: "Venture Round",
+    round: "Series D",
     amount: "$160M",
     date: "2026-04-21",
-    tagline: "Autonomous flight systems that retrofit existing aircraft — starting with the Cessna 208 Caravan — for remotely operated, uncrewed cargo and defense missions. The round was led by Nimble Partners with RTX Ventures, bringing total funding to $300M at a valuation near $1B as the company builds its FAA certification case.",
+    tagline: "Reliable Robotics develops automated flight systems for existing aircraft, starting with the Cessna 208 Caravan. Nimble Partners led the Mountain View company’s $160M Series D in April. RTX Ventures joined as a new investor. The financing brought the company’s total funding to about $300M at a valuation near $1B as it pursued FAA certification.",
     color: "#2563eb",
     url: "https://reliable.co",
   },
@@ -3671,6 +3683,11 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#2563eb",
     url: "https://www.palebluedot.ai",
   },
+  // The TM-Q has pedal assist. The DoorDash announcement covers separate
+  // autonomous vehicles in development.
+  // https://ridealso.com/products/quad
+  // https://ridealso.com/blogs/all/also-partners-with-doordash-to-accelerate-autonomous-delivery
+  // https://techcrunch.com/2026/03/31/rivian-spinoff-also-will-build-autonomous-delivery-vehicles-for-doordash/
   {
     id: "also-ev",
     name: "Also",
@@ -3679,7 +3696,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     round: "Series C",
     amount: "$200M",
     date: "2026-03-31",
-    tagline: "Rivian spinoff building small electric vehicles for last-mile mobility and autonomous delivery. Products include the TM-B e-bike and TM-Q autonomous delivery quad. Hit $1B valuation with DoorDash as a partner and investor — the future of South Bay food delivery may roll on Also wheels.",
+    tagline: "Palo Alto’s Also, a Rivian spinoff, makes the TM-B e-bike and the TM-Q, a four-wheeled delivery bike that riders pedal with electric assistance. DoorDash invested in Also’s $200M Series C and partnered with the company to develop autonomous delivery vehicles. Greenoaks led the round, which valued Also at $1B.",
     color: "#16a34a",
     url: "https://ridealso.com",
   },
