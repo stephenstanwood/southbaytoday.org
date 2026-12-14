@@ -2582,7 +2582,9 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     id: "lyte-series-c",
     name: "Lyte",
     city: "Sunnyvale",
-    category: "hardware",
+    // Match the startup directory. This round funds LyteVision's sensors
+    // and spatial software for robots, including production deployments.
+    category: "robotics",
     round: "Series C",
     amount: "$165M",
     date: "2026-09-02",
