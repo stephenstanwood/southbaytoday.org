@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-14T02:44:26.346Z",
+  "updatedAt": "2026-12-14T04:50:50.485Z",
   "retainDays": 90,
-  "count": 9131,
+  "count": 9133,
   "entries": [
     {
       "slug": "2026-09-14-a-gentleman-s-guide-to-love-and-murder",
@@ -188450,6 +188450,28 @@
       }
     },
     {
+      "slug": "2026-12-13-cupertino-cafe",
+      "retiredAt": "2026-12-14T04:50:50.485Z",
+      "event": {
+        "id": "f014c58e7fc3",
+        "title": "Cupertino Café",
+        "date": "2026-12-13",
+        "time": "3:00 PM",
+        "endTime": "8:00 PM",
+        "venue": "Quinlan Community Center",
+        "address": "Quinlan Community Center, 10185 N Stelling Road, 95014",
+        "city": "cupertino",
+        "url": "https://www.cupertino.gov/Parks-Recreation/Events/Cupertino-Caf%C3%A9",
+        "photoRef": "places/ChIJY64uQEy0j4ARPwLhW1VLJRI/photos/AV-0GLeEYW82INryIKbReKX8MqKdMh5Sagh_4j416jkf4pLFQW7OCMQCn5bBOzWYMVIW8sZzw0xNd12gMlnBub5hZrAiXLTN26NL-wryaxtiRcHRs6uVQ75jLKS9YID_Kculq7N3OJpXQBFQwHiEirPocpTRz7Vz6jbD_3APZ24qb1R_dttPfgvo_4utzTpqHP5PPRruVM5EUSqbg2_9J7gM95mkEXDF5SkojaDFjdYEfzTMZPPnPeEStZnhiD1h9ztRnxL8LLMTHMzUekhiaTInfdzKGxx1fI-sHoHUdAWZ60yCMR7BBFNhsgx0vRsaZa6M5sJvytdGuhsrh-9Ln5yQ-Z9n3Duwg4v0Bol_41VQpkXjk26xceEEAJlwlVpytF7kZgEfUuOtZm7uapVlvwVWiRnnVthzXUo",
+        "blurb": "Teens can study for exams in the Quinlan Community Center's banquet hall. Free Panda Express, snacks, and coffee are available.",
+        "description": "The Youth Activity Board is opening the Quinlan Community Center's banquet hall so teens can study for exams. Enjoy free Panda Express, snacks, and coffee. Take a study break with games and relaxing activities. Cupertino Café is free. Please RSVP so organizers know how much food to order.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "education",
+        "source": "City of Cupertino"
+      }
+    },
+    {
       "slug": "2026-12-13-digital-skills-computer-basics",
       "retiredAt": "2026-12-14T01:19:40.614Z",
       "event": {
@@ -189059,6 +189081,28 @@
         "kidFriendly": true,
         "category": "arts",
         "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-13-nasser-al-rayess",
+      "retiredAt": "2026-12-14T04:50:50.485Z",
+      "event": {
+        "id": "tm-rZ7HnEZ1A4ZAAd",
+        "title": "Nasser Al-Rayess",
+        "date": "2026-12-13",
+        "time": "7:00 PM",
+        "venue": "San Jose Improv",
+        "address": "62 S Second St",
+        "city": "san-jose",
+        "url": "https://www.ticketweb.com/event/special-taping-nasser-al-rayess-san-jose-improv-tickets/15005143",
+        "image": "https://i.ticketweb.com/i/00/13/60/87/93_Edp.jpg?v=5",
+        "blurb": "Nasser Al-Rayess performs at San Jose Improv. The show will be recorded and will start promptly at the advertised time.",
+        "description": "The performance will be recorded, so it will start promptly at the advertised time. You may appear in photos, videos, or other recordings.",
+        "cost": "paid",
+        "costNote": "From $49.22",
+        "kidFriendly": false,
+        "category": "arts",
+        "source": "Ticketmaster"
       }
     },
     {

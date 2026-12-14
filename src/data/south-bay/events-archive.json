@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-14T01:19:40.487Z",
-  "eventCount": 5145,
+  "updatedAt": "2026-12-14T04:50:50.340Z",
+  "eventCount": 5147,
   "events": [
     {
       "id": "4211d0d40fb2",
@@ -121903,6 +121903,31 @@
       "firstSeenAt": "2026-12-01T10:44:40.682Z"
     },
     {
+      "id": "f014c58e7fc3",
+      "title": "Cupertino Café",
+      "date": "2026-12-13",
+      "displayDate": "Sun, Dec 13",
+      "time": "3:00 PM",
+      "endTime": "8:00 PM",
+      "venue": "Quinlan Community Center",
+      "address": "Quinlan Community Center, 10185 N Stelling Road, 95014",
+      "city": "cupertino",
+      "category": "education",
+      "cost": "free",
+      "description": "The Youth Activity Board is opening the Quinlan Community Center's banquet hall so teens can study for exams. Enjoy free Panda Express, snacks, and coffee. Take a study break with games and relaxing activities. Cupertino Café is free. Please RSVP so organizers know how much food to order.",
+      "url": "https://www.cupertino.gov/Parks-Recreation/Events/Cupertino-Caf%C3%A9",
+      "source": "City of Cupertino",
+      "kidFriendly": true,
+      "sourceAudiences": [
+        "Teens"
+      ],
+      "audienceAge": "kids",
+      "attendanceNote": "The city asks teens to RSVP so it can plan food.",
+      "blurb": "Teens can study for exams in the Quinlan Community Center's banquet hall. Free Panda Express, snacks, and coffee are available.",
+      "photoRef": "places/ChIJY64uQEy0j4ARPwLhW1VLJRI/photos/AV-0GLeEYW82INryIKbReKX8MqKdMh5Sagh_4j416jkf4pLFQW7OCMQCn5bBOzWYMVIW8sZzw0xNd12gMlnBub5hZrAiXLTN26NL-wryaxtiRcHRs6uVQ75jLKS9YID_Kculq7N3OJpXQBFQwHiEirPocpTRz7Vz6jbD_3APZ24qb1R_dttPfgvo_4utzTpqHP5PPRruVM5EUSqbg2_9J7gM95mkEXDF5SkojaDFjdYEfzTMZPPnPeEStZnhiD1h9ztRnxL8LLMTHMzUekhiaTInfdzKGxx1fI-sHoHUdAWZ60yCMR7BBFNhsgx0vRsaZa6M5sJvytdGuhsrh-9Ln5yQ-Z9n3Duwg4v0Bol_41VQpkXjk26xceEEAJlwlVpytF7kZgEfUuOtZm7uapVlvwVWiRnnVthzXUo",
+      "firstSeenAt": "2026-11-24T20:40:51.116Z"
+    },
+    {
       "id": "keplersbooks-36681ecd94063f61",
       "title": "Kepler's Annual Holiday Party",
       "date": "2026-12-13",
@@ -123244,6 +123269,32 @@
       ],
       "description": "The performance will be recorded, so it will start promptly at the advertised time. You may appear in photos, videos, or other recordings.",
       "url": "https://www.ticketweb.com/event/special-taping-nasser-al-rayess-san-jose-improv-tickets/15005133",
+      "source": "Ticketmaster",
+      "kidFriendly": false,
+      "audienceAge": "adult",
+      "blurb": "Nasser Al-Rayess performs at San Jose Improv. The show will be recorded and will start promptly at the advertised time.",
+      "image": "https://i.ticketweb.com/i/00/13/60/87/93_Edp.jpg?v=5",
+      "firstSeenAt": "2026-10-19T02:19:14.473Z"
+    },
+    {
+      "id": "tm-rZ7HnEZ1A4ZAAd",
+      "title": "Nasser Al-Rayess",
+      "date": "2026-12-13",
+      "displayDate": "Sun, Dec 13",
+      "time": "7:00 PM",
+      "endTime": null,
+      "venue": "San Jose Improv",
+      "address": "62 S Second St",
+      "city": "san-jose",
+      "category": "arts",
+      "cost": "paid",
+      "costNote": "From $49.22",
+      "attendanceNote": "Ages 21+. Valid ID required. Two-item minimum purchase per person.",
+      "sourceAudiences": [
+        "Adults, ages 21+"
+      ],
+      "description": "The performance will be recorded, so it will start promptly at the advertised time. You may appear in photos, videos, or other recordings.",
+      "url": "https://www.ticketweb.com/event/special-taping-nasser-al-rayess-san-jose-improv-tickets/15005143",
       "source": "Ticketmaster",
       "kidFriendly": false,
       "audienceAge": "adult",

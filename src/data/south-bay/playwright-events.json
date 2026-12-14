@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-14T01:14:54.408Z",
+    "generatedAt": "2026-12-14T04:46:45.799Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
-    "eventCount": 176,
+    "eventCount": 175,
     "sourceCount": 16,
     "sources": [
       "San Jose Jazz (2)",
@@ -15,7 +15,7 @@
       "Children's Discovery Museum (7)",
       "Guadalupe River Park Conservancy (9)",
       "Santana Row (3)",
-      "City of Cupertino (35)",
+      "City of Cupertino (34)",
       "Opera San José (7)",
       "TheatreWorks Silicon Valley (55)",
       "Levi's Stadium (1)",
@@ -199,8 +199,8 @@
         "id": "city-of-cupertino",
         "label": "City of Cupertino",
         "status": "ok",
-        "count": 35,
-        "liveCount": 35,
+        "count": 34,
+        "liveCount": 34,
         "error": null,
         "sources": [
           "City of Cupertino"
@@ -982,7 +982,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-14",
-        "checkedAt": "2026-12-14T01:13:42.804Z"
+        "checkedAt": "2026-12-14T04:45:35.308Z"
       }
     },
     {
@@ -1005,7 +1005,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-15",
-        "checkedAt": "2026-12-14T01:13:42.805Z"
+        "checkedAt": "2026-12-14T04:45:35.309Z"
       }
     },
     {
@@ -1028,25 +1028,8 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-15",
-        "checkedAt": "2026-12-14T01:13:42.805Z"
+        "checkedAt": "2026-12-14T04:45:35.309Z"
       }
-    },
-    {
-      "id": "f014c58e7fc3",
-      "title": "Cupertino Café",
-      "date": "2026-12-13",
-      "displayDate": "Sun, Dec 13",
-      "time": "03:00 PM",
-      "endTime": "08:00 PM",
-      "venue": "Quinlan Community Center",
-      "address": "Quinlan Community Center, 10185 N Stelling Road, 95014, View Map",
-      "city": "cupertino",
-      "category": "family",
-      "cost": null,
-      "description": "Teens, need a productive place to study? The Youth Activity Board is opening the Quinlan Community Center’s banquet hall for a special teen study space. Enjoy free Panda Express, snacks, and coffee while you settle in and prepare for exams. When you’re ready for a break, unwind with recreational games and calming activities. Cupertino Café is free, but please RSVP so we know how much food to order. RSVP",
-      "url": "https://www.cupertino.gov/Parks-Recreation/Events/Cupertino-Caf%C3%A9",
-      "source": "City of Cupertino",
-      "kidFriendly": true
     },
     {
       "id": "77ccbef8c4ec",
@@ -2726,7 +2709,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-28",
         "date": "2026-12-14",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-14T01:14:10.430Z"
+        "checkedAt": "2026-12-14T04:46:05.432Z"
       }
     },
     {
@@ -2750,7 +2733,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/wang-leehom",
         "date": "2026-12-19",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-14T01:14:10.431Z"
+        "checkedAt": "2026-12-14T04:46:05.432Z"
       }
     },
     {
@@ -2774,7 +2757,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-29",
         "date": "2026-12-26",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-14T01:14:10.431Z"
+        "checkedAt": "2026-12-14T04:46:05.432Z"
       }
     },
     {
@@ -2798,7 +2781,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
         "date": "2026-12-27",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-14T01:14:10.431Z"
+        "checkedAt": "2026-12-14T04:46:05.432Z"
       }
     },
     {
@@ -2822,7 +2805,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-14T01:14:10.431Z"
+        "checkedAt": "2026-12-14T04:46:05.432Z"
       }
     },
     {
@@ -2846,7 +2829,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-14T01:14:10.431Z"
+        "checkedAt": "2026-12-14T04:46:05.433Z"
       }
     },
     {
@@ -2870,7 +2853,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-14T01:14:10.434Z"
+        "checkedAt": "2026-12-14T04:46:05.434Z"
       }
     },
     {
@@ -2894,7 +2877,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-32",
         "date": "2027-01-04",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-14T01:14:10.434Z"
+        "checkedAt": "2026-12-14T04:46:05.434Z"
       }
     },
     {
@@ -2918,7 +2901,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-33",
         "date": "2027-01-06",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-14T01:14:10.435Z"
+        "checkedAt": "2026-12-14T04:46:05.434Z"
       }
     },
     {
@@ -2942,7 +2925,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-34",
         "date": "2027-01-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-14T01:14:10.435Z"
+        "checkedAt": "2026-12-14T04:46:05.434Z"
       }
     },
     {
@@ -2966,7 +2949,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-35",
         "date": "2027-01-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-14T01:14:10.435Z"
+        "checkedAt": "2026-12-14T04:46:05.434Z"
       }
     },
     {
@@ -2990,7 +2973,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-4",
         "date": "2027-01-13",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-14T01:14:10.435Z"
+        "checkedAt": "2026-12-14T04:46:05.434Z"
       }
     },
     {
