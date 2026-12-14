@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T11:32:59.069Z",
+  "generatedAt": "2026-12-14T05:36:07.501Z",
   "meetings": {
     "san-jose": {
       "date": "2026-12-15",
@@ -313,7 +313,6 @@
       "provider": "Legistar",
       "status": "error",
       "detail": "Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403: https://sanjose.legistar.com/DepartmentDetail.aspx?G=920296E4-80BE-4CA2-A78F-32C5EFCF78AF&GUID=ACCCCFF5-F14A-4E1A-8540-9065F45A8A90&ID=21676 | Docket City (archive only): 2026-12-15 agenda lists 13:30 PT (event 8128)",
-      "legistarDeniedAt": "2026-12-13T05:36:09.070Z",
       "retainedDates": [
         "2026-12-15"
       ]
@@ -322,7 +321,6 @@
       "provider": "Legistar",
       "status": "error",
       "detail": "Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403: https://mountainview.legistar.com/Calendar.aspx | Docket City (archive only): 2026-12-15 agenda lists 18:30 PT (event 3371)",
-      "legistarDeniedAt": "2026-12-13T05:36:09.070Z",
       "retainedDates": [
         "2026-12-15"
       ]
@@ -331,7 +329,6 @@
       "provider": "Legistar / Sunnyvale public meetings calendar",
       "status": "ok",
       "detail": "Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403: https://sunnyvaleca.legistar.com/Calendar.aspx",
-      "legistarDeniedAt": "2026-12-13T05:36:09.070Z",
       "cancellations": [
         {
           "date": "2026-12-15",
@@ -351,7 +348,6 @@
       "provider": "Legistar / Cupertino televised schedule",
       "status": "ok",
       "detail": "Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403: https://cupertino.legistar.com/DepartmentDetail.aspx?GUID=759DE527-B7CF-4B4C-88AB-B83875AB732D&ID=22534",
-      "legistarDeniedAt": "2026-12-13T05:36:09.070Z",
       "cancellations": [
         {
           "date": "2027-01-05",
@@ -363,7 +359,6 @@
       "provider": "Legistar",
       "status": "error",
       "detail": "Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403: https://santaclara.legistar.com/Calendar.aspx | Docket City (archive only): 2026-12-15 agenda lists 19:00 PT (event 4896)",
-      "legistarDeniedAt": "2026-12-13T05:36:09.070Z",
       "lastStarted": {
         "date": "2026-12-11",
         "startTime": "15:00",

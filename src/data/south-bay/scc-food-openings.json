@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-13T05:42:34.220Z",
+  "generatedAt": "2026-12-14T05:42:16.708Z",
   "lookbackDays": 45,
   "sourceUrl": "https://data.sccgov.org/resource/skd7-7ix3",
   "sourceHealth": {
     "status": "current",
-    "checkedAt": "2026-12-13T05:42:34.220Z",
-    "updatedAt": "2026-12-12T14:41:49.000Z",
+    "checkedAt": "2026-12-14T05:42:16.708Z",
+    "updatedAt": "2026-12-13T14:50:13.000Z",
     "ageDays": 0,
-    "newestRawInspection": "2026-12-10",
-    "newestEligibleInspection": "2026-12-08",
+    "newestRawInspection": "2026-12-11",
+    "newestEligibleInspection": "2026-12-11",
     "eligibleStatus": "recent"
   },
   "opened": [
@@ -21,7 +21,7 @@
       "id": "opened-SR0884003",
       "status": "opened",
       "date": "2026-12-12",
-      "inspectionDate": "2026-11-24",
+      "inspectionDate": null,
       "openingEvidence": {
         "date": "2026-12-12",
         "url": "https://wingsogood.com/",
@@ -51,6 +51,30 @@
   ],
   "inspections": [
     {
+      "id": "inspection-SR0879034",
+      "name": "Libbie Events",
+      "address": "1020 The Alameda Ste. C",
+      "cityId": "san-jose",
+      "cityName": "SAN JOSE",
+      "inspectionDate": "2026-12-11",
+      "sourceId": "SR0879034",
+      "status": "inspection-complete",
+      "blurb": "Food business on The Alameda in San Jose.",
+      "photoRef": "places/ChIJhX9aGszLj4ARj4vQbr5-3WY/photos/Af18TIpOjoNBkLBS_zfo4pEn4OybNJXICcOVVYxP8ENuXQYs-XQkWtg9eQ10T5m5FdAQ60CIE7n0RWgdugUzl0NJ8zmg7WQrzwklke9lHVSumWrFGIaG-EBqKMI9Fi0TBmEwju7nIPkD9R2GDE9MeyewJvg-4mhm3AC6k8wG8HfU08Smr8v16zx5G3oV0uaZT3XLC3nUDU3XlGgEse0kMI9ekWaYfes6YU0zsckIYwag0wOxYj87OgEiuMJFJ9Cgt2Ne3kU5uu5-bGtfyJ0ngGL-I7y8UkG6fWV6Mwu2BzBwBOB8yXbBnRUtF-neyOPVlNVMTL9coo3uNimec67huL78msz5kF21VV6kSLVUyx4te5tQzGtlpLFZDzbORmS235AnZ2r-UNKDVdFU8jQFoFwEQn5N1SHU6u3SUN-QP2ip18XuWw"
+    },
+    {
+      "id": "inspection-SR0885031",
+      "name": "Royce Chocolate Valley Fair",
+      "address": "2855 Stevens Creek Blvd, Ste. #2666",
+      "cityId": "san-jose",
+      "cityName": "SAN JOSE",
+      "inspectionDate": "2026-12-11",
+      "sourceId": "SR0885031",
+      "status": "inspection-complete",
+      "blurb": null,
+      "photoRef": "places/ChIJ40emqR_Lj4ARNPuuFAVnAqc/photos/AaVGc3kt1XVlVjh5pZzcEcpA-kmN2V1KKSSGMa9ZweDYlABdpxxq0AysHdKGln2kNs1TxiANDKWnM8wXggJDj0VHlvyvqT0bLgS8fn2YYaMd0c_3MduQHA2iqGf83O93W4N9bZI-7uZS9hl6Db50FjgOtT0Oo2_3XzJcNMmFXmS8r8eKRxbacB-C5sKU2NinbHu5ZVeeLGZop4f1olXD20Lt4uJQQH9o3zvMYGxoj9mcgibROi-gmXf6ueg-TYYXo0TdhZO5SB_mn1Xn5rqCSI3IXVQoy4HpKxtJ5xoSdmL6-hDqHHPYMxz4k2xi5Dn6Ci8Wp4oGcTpmd_ZqWklK_eAYGSkpQLY_sR_Tb9keX-oocTHKYR5_gXkC2yS24AiM-f9QClobC4CQQRDSahi2_ndk1_5ANGRJuTlxgeSb2vZdxG5veQ"
+    },
+    {
       "id": "inspection-SR0884144",
       "name": "Qamaria Yemeni Coffee",
       "address": "2880 Stevens Creek Blvd, Ste. 110",
@@ -59,7 +83,7 @@
       "inspectionDate": "2026-12-08",
       "sourceId": "SR0884144",
       "status": "inspection-complete",
-      "blurb": "Yemeni coffee business on Stevens Creek Blvd in San Jose.",
+      "blurb": "Coffee business on Stevens Creek Blvd in San Jose.",
       "photoRef": "places/ChIJLeDhUwDrj4ARMwWfL_6MK6k/photos/Ab43m-v6OoJuvH88sAyZ2NuZ3En93sb71bPJ2IYO-_NEqLwSShtV3wYBz5R0drgg_LB7EzuvSh3tz71z1KWG-RkWr29Neuw_9k5FRa42Lh8NKs_uq8Rrcn24BnkQnSxBbP9WsCfZtqHomD_F1J7Dfc8X-AKkNeGl8aomJyqA8_zGx3mQqYOMlETFsWsTV0N4nI7n12cRCUNrK5vjqUGqfblz_5nBEMhcLtLacbQPyjzz6DHDYAZ8ZmbLWMEmU1Qx39egqi-cld0J8tTdJ0bNuGBWhoZl78ghYjBR786RSfjS614RivhNVv7i54JyVSWAQWT0RbqFbxH0BWNmLiSxufINPLd8RF0Wg0M9xfPB6dmb9Pn5lirTJNmZpatusRytqm2G8rCUw585-cQqGVQmBbsJb6i-N0BQ-iJbbwg_hZYVJY75rq8NrXICrIN4ZxuIiQ"
     },
     {
@@ -95,7 +119,7 @@
       "inspectionDate": "2026-12-03",
       "sourceId": "SR0884182",
       "status": "inspection-complete",
-      "blurb": "Juice business on S Murphy Ave in Sunnyvale.",
+      "blurb": null,
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0884182-450.webp"
     },
     {
@@ -119,7 +143,7 @@
       "inspectionDate": "2026-11-20",
       "sourceId": "SR0884418",
       "status": "inspection-complete",
-      "blurb": "Bundt cake business at Rivermark Plaza in Santa Clara.",
+      "blurb": "Bundt cake business on Rivermark Plaza in Santa Clara.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0884418-450.webp"
     },
     {
@@ -155,7 +179,7 @@
       "inspectionDate": "2026-11-12",
       "sourceId": "SR0882351",
       "status": "inspection-complete",
-      "blurb": "Kitchen business on W Bayshore Rd in Palo Alto.",
+      "blurb": null,
       "photoRef": "places/ChIJTamC_qi7j4ARMAC_ZB2hHMI/photos/AV-0GLf4IxYllB1Ih1qr0KKvDooNZFUWmjPO4BDf0A-HpfpPUKACX4feZcOTQVLq65KNEig48eU-yn5eS76XeaDfTpbnxGCGKEP3avh0TCXmi5JV3dKFaHciafBKMJtEza2x8Wp-Zrv7E5_tlQMXUdNCE43Kqy440GcykuPlw0-eQLcqh9ts8v0aFnKfVGSg7jIU-m6Eedc4MpP-haroSLuUDcmhBjmzTbAcoOmBhBs-7ftnedmYU-HOhyWSk68IribWi0A4v6au-ndNs_HJL2QhJwoXn8ivzV9VdxseJOQJxRDryFVdsagtlPSuDekTeiD4n2JijQzW8BvIC1Qfk-xTbQKqfzoy3QvrNiWTEHhEvku6q79d5g6WnNLrixZj0htbPhxwfJP_6pjZTxW-dBHvhUI2lBn_Unw"
     },
     {
@@ -169,32 +193,44 @@
       "status": "inspection-complete",
       "blurb": "Cake and dessert business on Homestead Rd in Santa Clara.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0884058-450.webp"
-    },
-    {
-      "id": "inspection-SR0885856",
-      "name": "A New Sunrise Cafe",
-      "address": "463 Blossom Hill Rd",
-      "cityId": "san-jose",
-      "cityName": "SAN JOSE",
-      "inspectionDate": "2026-11-10",
-      "sourceId": "SR0885856",
-      "status": "inspection-complete",
-      "blurb": "Cafe on Blossom Hill Rd in San Jose.",
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885856-450.webp"
     }
   ],
   "comingSoon": [
     {
-      "id": "soon-SR0885766",
-      "name": "Amudhum Cafe",
-      "address": "4130 N 1st St",
-      "cityId": "san-jose",
-      "cityName": "SAN JOSE",
-      "date": "2026-12-10",
+      "id": "soon-SR0885916",
+      "name": "Haidilao Hot Pot",
+      "address": "2855 Stevens Creek Blvd, Ste. 1269",
+      "cityId": "santa-clara",
+      "cityName": "SANTA CLARA",
+      "date": "2026-12-11",
       "status": "coming-soon",
-      "sourceId": "SR0885766",
-      "blurb": "Cafe planned on North 1st Street in San Jose.",
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885766-450.webp"
+      "sourceId": "SR0885916",
+      "blurb": null,
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885916-450.webp"
+    },
+    {
+      "id": "soon-SR0885112",
+      "name": "Cusa #440 Milpitas Concession",
+      "address": "1010 Great Mall Dr",
+      "cityId": "milpitas",
+      "cityName": "MILPITAS",
+      "date": "2026-12-11",
+      "status": "coming-soon",
+      "sourceId": "SR0885112",
+      "blurb": "Concession business planned on Great Mall Drive in Milpitas.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885112-450.webp"
+    },
+    {
+      "id": "soon-SR0886391",
+      "name": "Joe And The Juice - Valley Fair",
+      "address": "2855 Stevens Creek Blvd, Ste. 1746, Santa Clara, C 95050",
+      "cityId": "santa-clara",
+      "cityName": "SANTA CLARA",
+      "date": "2026-12-11",
+      "status": "coming-soon",
+      "sourceId": "SR0886391",
+      "blurb": null,
+      "photoRef": "places/ChIJ03gdUpbLj4ARR2ZdjV8gte4/photos/AV-0GLdjoYxVcLdjNajoqMdesX2bmrF8_4TzRhB2NMbKdEhVEYoAq435mTjy4jxbMcE2d_VcxQ2-kuYArSFgiA0E_eK6VZIe5lM32mKOoMJVJdZ0ovk4cbZud-bSAY4vBKhO9vuDAfGaOFYnZliddQAx38yPnWiLIbzNWtfDQBENE-DZAk_eeaV-vKurB4ja9gVvlu7WnKJQhggoxk_ruoO_TaOmypH--1FqHH2xqFLQL-OvKki1KMMJlT69qCwhIW9zw_3WauL7dbgm98MA3GOV2TX6QyHBLasyUXWdhD8vG4sJmR9sH-2WTEF6DCBr6AUXe-e4tfZKPtpcPtT7ecZSvBFEK3NZfhEQ73y4guZucYCHJ0Z0DZgY9HkHNOCyXQacHQpt6OW09OMLdd2lUebtmH0IipeybRgLpMdRWqbShoTz"
     },
     {
       "id": "soon-SR0884723",
@@ -209,16 +245,28 @@
       "photoRef": "places/ChIJkQw9OzfJj4AR2J4FzujomJE/photos/AWCwydhzbvaezUOtxH014W9RUKtwniRxrFpLY5o_q5U61QT_hJNhNmqehQnBgZb8-xd9XMP0G67qKMxVlppjmKjx_t4O6jpWxKxPgyjjaXLfWaW4wzZrOPSYpoG9n8a1s5eDCRI1KGkJ_4lU4z53v_nV0zDxuksv-3cWD8eIo6uwJS81waCQ-tfFFTzzkrdhnjjOSHYergzrXht01etWV2H4S_mx0f8bMhmeMjneTXnKztyxgizkDRiHa5bAsbFVnJSDkCGpzF6cpTXwoafec2EK5rf99H0XfnmebcotWyYK9VIJY8dj_E1fEoUV3cXpiWXxofg-1BBX2jkZQaQqsxd-3voZf8Z2sTBI9U0xrKtzLGsq-B4nMtRoQcHeL4FpWL_wFSybZzb48WzVb6njy2Lhth5vw2NfGTB_vRU7w3vP7SoO-81azriDqCTTlYD6NU8h"
     },
     {
-      "id": "soon-SR0886600",
-      "name": "New Restaurant (Name TBD)",
-      "address": "374 S 1st St",
+      "id": "soon-SR0885766",
+      "name": "Amudhum Cafe",
+      "address": "4130 N 1st St",
       "cityId": "san-jose",
       "cityName": "SAN JOSE",
+      "date": "2026-12-10",
+      "status": "coming-soon",
+      "sourceId": "SR0885766",
+      "blurb": "Cafe planned on North First Street in San Jose.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885766-450.webp"
+    },
+    {
+      "id": "soon-SR0883898",
+      "name": "L&L Hawaiian Barbecue",
+      "address": "1546 Camden Ave",
+      "cityId": "campbell",
+      "cityName": "CAMPBELL",
       "date": "2026-12-09",
       "status": "coming-soon",
-      "sourceId": "SR0886600",
-      "blurb": "County records show a restaurant planned at 374 South First Street in San José.",
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886600-450.webp"
+      "sourceId": "SR0883898",
+      "blurb": "L&L is moving its Campbell location from West Campbell Avenue to Camden Avenue.",
+      "photoRef": "places/ChIJT2l7t0g1joARaAs1J7HDhYM/photos/Af18TIpzR0fRlzBOWKmzisEeB5rBXS7akK1w-ck3SQ-JcMkMI9reCci5oTVrWeRZ5ZfqLezFKM4wdAfxJEzTxTZgP3NfsFHxeyexiYI27991BedAwsUdKX8rH7n2HA_VTH1jguNa6vFyYX48pzgXAkpv-qNqx46XHNrpw_ZX0USME0Ri1lyLOTu-NOU5sxvA0eNv5cW6b67MbymTQwSei983bRcqRB4xrIBTMgByvLqpt9czngZbcJgRKXneM3sBWpvuocW3eF1MVP_DwkkD1sYTy_RsjwUHwbR0_gFlpdy5lQJriFKAkA5Fars3a4may0bu9It86xYaSClZCFBdVz6BXMhditYlmNqTBYUXqdmnMTdg-E60CK8f6apOdftp3LPhQrbKU59pSJGEy5hLTgAckgVm_Ndl"
     },
     {
       "id": "soon-SR0886427",
@@ -233,16 +281,16 @@
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886427-450.webp"
     },
     {
-      "id": "soon-SR0883898",
-      "name": "L&L Hawaiian Barbecue",
-      "address": "1546 Camden Ave",
-      "cityId": "campbell",
-      "cityName": "CAMPBELL",
+      "id": "soon-SR0886600",
+      "name": "New Restaurant (Name TBD)",
+      "address": "374 S 1st St",
+      "cityId": "san-jose",
+      "cityName": "SAN JOSE",
       "date": "2026-12-09",
       "status": "coming-soon",
-      "sourceId": "SR0883898",
-      "blurb": "L&L is moving its Campbell location from West Campbell Avenue to Camden Avenue.",
-      "photoRef": "places/ChIJT2l7t0g1joARaAs1J7HDhYM/photos/Af18TIpzR0fRlzBOWKmzisEeB5rBXS7akK1w-ck3SQ-JcMkMI9reCci5oTVrWeRZ5ZfqLezFKM4wdAfxJEzTxTZgP3NfsFHxeyexiYI27991BedAwsUdKX8rH7n2HA_VTH1jguNa6vFyYX48pzgXAkpv-qNqx46XHNrpw_ZX0USME0Ri1lyLOTu-NOU5sxvA0eNv5cW6b67MbymTQwSei983bRcqRB4xrIBTMgByvLqpt9czngZbcJgRKXneM3sBWpvuocW3eF1MVP_DwkkD1sYTy_RsjwUHwbR0_gFlpdy5lQJriFKAkA5Fars3a4may0bu9It86xYaSClZCFBdVz6BXMhditYlmNqTBYUXqdmnMTdg-E60CK8f6apOdftp3LPhQrbKU59pSJGEy5hLTgAckgVm_Ndl"
+      "sourceId": "SR0886600",
+      "blurb": "County records show a restaurant planned at 374 South First Street in San José.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886600-450.webp"
     },
     {
       "id": "soon-SR0886676",
@@ -291,18 +339,6 @@
       "sourceId": "SR0886430",
       "blurb": "Coffee business planned on East Capitol Expressway in San Jose.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886430-450.webp"
-    },
-    {
-      "id": "soon-SR0886880",
-      "name": "Fourfold Campbell",
-      "address": "90 N San Tomas Aquino Rd",
-      "cityId": "campbell",
-      "cityName": "CAMPBELL",
-      "date": "2026-11-24",
-      "status": "coming-soon",
-      "sourceId": "SR0886880",
-      "blurb": "Food business planned on North San Tomas Aquino Road in Campbell.",
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886880-450.webp"
     }
   ]
 }
