@@ -2767,6 +2767,23 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#0e7490",
     url: "https://infinig.io",
   },
+  // The June and August releases both use San Francisco datelines without
+  // naming an HQ. Groq's July Form D lists San José as its principal office.
+  // https://www.sec.gov/Archives/edgar/data/1686725/000168672526000003/xslFormDX01/primary_doc.xml
+  // Groq reports $650M in June plus $350M in August. Count each round once.
+  {
+    id: "groq-growth-jun-2026",
+    name: "Groq",
+    city: "San José",
+    category: "cloud",
+    round: "Growth",
+    amount: "$650M",
+    date: "2026-06-22",
+    tagline:
+      "Disruptive and Infinitum led Groq’s June financing. The San José company said it would use the money to equip its data centers with new hardware, including NVIDIA’s LPX system, to run AI models for customers.",
+    color: "#00D4AA",
+    url: "https://groq.com/newsroom/groq-raises-usd650m-to-scale-its-ai-inference-cloud-business",
+  },
   // The August announcement separates the Series A from June's financing.
   // It reports six million developers and 13 data centers. The June release
   // gives a capacity target, and the December CEO letter above reports actual capacity.
