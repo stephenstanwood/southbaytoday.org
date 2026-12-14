@@ -634,6 +634,38 @@ test("Letters to Santa stops before the Seven Trees branch's two-day closure", (
   }
 });
 
+test("Mt. Pleasant letter drop-offs skip Sundays and end before the holiday closure", () => {
+  const event = {
+    id: "sjpl-6903916104e183f660372be0", source: "San Jose Public Library",
+    url: "https://sjpl.bibliocommons.com/events/6903916104e183f660372be0",
+    title: "Write a Letter to Santa", venue: "Mt. Pleasant Library",
+    date: "2026-12-13", displayDate: "Sun, Dec 13", ongoing: true, time: null,
+    startDate: "2026-12-12", endDate: "2026-12-25",
+  };
+  for (const [sunday, monday] of [["13", "14"], ["20", "21"]]) {
+    const original = { ...event, date: "2026-12-" + sunday, displayDate: "Sun, Dec " + sunday };
+    const next = applyVerifiedEventFacts(original);
+    assert.equal(next.date, "2026-12-" + monday);
+    assert.equal(next.displayDate, "Mon, Dec " + monday);
+    assert.equal(next.endDate, "2026-12-23");
+    assert.match(next.attendanceNote, /Sundays.*December 24 and 25/);
+    assert.deepEqual(applyVerifiedEventFacts(next), next);
+    const ledger = retireSlugs({}, [original], [next], original.date);
+    assert.equal(ledger.entries[0].rolled, true);
+  }
+  const last = applyVerifiedEventFacts({ ...event, date: "2026-12-23", displayDate: "Wed, Dec 23" });
+  assert.equal(last.date, last.endDate);
+  assert.equal(isEventPublishable(last), true);
+  for (const date of ["2026-12-24", "2026-12-25"]) {
+    assert.equal(isEventPublishable({ ...event, date }), false);
+    assert.equal(isEventPublishable({ ...last, date }), false);
+  }
+  for (const patch of [{ virtual: true }, { url: event.url + "0" }, { endDate: "2026-12-12" }]) {
+    const other = { ...event, ...patch };
+    assert.deepEqual(applyVerifiedEventFacts(other), other);
+  }
+});
+
 test("the February 9 Hermanos de Leche listing links to the venue's event page", () => {
   const event = {
     date: "2027-02-09",
@@ -8069,6 +8101,23 @@ test("December 2 and 3 Almaden tech help keep verified booking contacts and curr
     const otherDate = { ...event, date: "2026-12-04" };
     assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
   }
+});
+
+test("recurring SJPL Mahjong clubs omit the repeated health claim and keep the actual booking state", () => {
+  const event = {
+    title: "Mahjong Club", source: "San Jose Public Library", venue: "Seven Trees Library",
+    url: "https://sjpl.bibliocommons.com/events/6a3dafd3c52cdc3600eceb7a",
+    date: "2026-12-17", registration: "full",
+    description: "Play Mahjong. Playing Mahjong improves cognitive function, helps reduce stress, and creates a sense of community. Drop-ins are welcome if space is available.",
+  };
+  for (const row of [event, { ...event, url: event.url + "b", date: "2027-01-07", registration: "required" }]) {
+    const fixed = applyVerifiedEventFacts(row);
+    assert.equal(fixed.description, "Play Mahjong. Drop-ins are welcome if space is available.");
+    assert.equal(fixed.registration, row.registration);
+    assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+  }
+  const other = { ...event, title: "Evaluating Medical Claims" };
+  assert.deepEqual(applyVerifiedEventFacts(other), other);
 });
 
 test("the dated Mahjong listings retain game and signup details without health claims", () => {

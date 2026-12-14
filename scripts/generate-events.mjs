@@ -85,6 +85,7 @@ import { fileURLToPath } from "url";
 import { createHash, createSign } from "crypto";
 import {
   ARCHAEOLOGY_STUDENT_SHOWCASE,
+  isLibraryPoetryReading,
   COVERED_LOCATION,
   LOCAL_DEPARTURE_TRIP,
   OUT_OF_AREA_LOCATION,
@@ -3803,10 +3804,9 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
   // County library categories are Arts & Culture or Crafts, Maker, & DIY.
   // https://sccl.bibliocommons.com/events/6afe024704009d0033897865
   // https://sccl.bibliocommons.com/events/6b19d2b2bc2a230033561810
-  // https://sccl.bibliocommons.com/events/693068e2293fe2540028e203
   if (venueLower === "cupertino library"
       && /^(?:teen holiday tote bag decorating$|teen story workshop with joss lee:)/.test(titleLower.trim())) return "arts";
-  if (venueLower === "los altos library" && titleLower.trim() === "poetry open mic") return "arts";
+  if (isLibraryPoetryReading(title, venue)) return "arts";
   // SJPL lists these counseling appointments under Community Resources.
   // The "Book online" link in Evergreen's description can trigger Education.
   // https://sjpl.bibliocommons.com/events/6a6d2d5688e9bf280034b7a4

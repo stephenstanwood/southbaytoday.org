@@ -16,6 +16,7 @@ import { DEFAULT_EVENT_FILTERS, readEventFilters, writeEventFilters, type EventF
 import { readDayPlanKidsPreference } from "../../../lib/south-bay/dayPlanView";
 import {
   ARCHAEOLOGY_STUDENT_SHOWCASE,
+  isLibraryPoetryReading,
   isVirtualEvent,
   registrationLabel,
 } from "../../../lib/south-bay/eventFilters.mjs";
@@ -288,6 +289,7 @@ function isOngoingExhibitEvent(event: UpcomingEvent): boolean {
 
 function normalizedEventCategory(event: UpcomingEvent): string {
   if (ARCHAEOLOGY_STUDENT_SHOWCASE.test(event.title)) return "education";
+  if (isLibraryPoetryReading(event.title, event.venue)) return "arts";
   const text = eventTextBlob(event);
   if (isOngoingExhibitEvent(event)) return "arts";
   if (/\b(yoga|pilates|meditation|mindfulness|wellness|al-anon|worship|volunteer|volunteering)\b/.test(text)) return "community";

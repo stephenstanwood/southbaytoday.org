@@ -25,6 +25,15 @@
 // This campus showcase presents archaeology fieldwork.
 export const ARCHAEOLOGY_STUDENT_SHOWCASE = /^archaeology\s+student\s+showcase\b/i;
 
+// A poetry reading is an arts performance. Match the raw and edited titles
+// before the calendar's more general "reading" and "workshop" rules.
+// https://sjpl.bibliocommons.com/events/693c82bd8b29ea2800c3f735
+// https://sccl.bibliocommons.com/events/693068e2293fe2540028e203
+export function isLibraryPoetryReading(title, venue) {
+  return (venue === "Willow Glen Library" && /^Third Thursdays with Poetry Center San Jos[eé]$/i.test(title?.trim()))
+    || (/^Los Altos Library$/i.test(venue) && /^Poetry Open Mic$/i.test(title?.trim()));
+}
+
 // Virtual Riot is a performer's name. Standalone online-format cues still apply.
 export const VIRTUAL_TITLE_PREFIX = /^virtual(?!\s+riot\b)[:\s-]/i;
 export const VIRTUAL_WORD = /\bvirtual\b(?!\s+riot\b)/i;

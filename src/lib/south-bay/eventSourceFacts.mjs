@@ -27,6 +27,7 @@ const MAHJONG_HEALTH_COPY = [
   (_match, before, after) => before && after ? " " : "",
 ];
 const MAHJONG_DROP_IN_NOTE = "The library allows drop-ins if space is available.";
+const MT_PLEASANT_SANTA = /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/6903916104e183f660372be0\/?$/;
 
 const CALABAZAS_MANDARIN_ART_DESCRIPTION = "This second-Thursday family session offers art activities in Mandarin and English.";
 const CALABAZAS_MANDARIN_ART_BLURB = "Join a family art activity in Mandarin and English at Calabazas Library's second-Thursday session.";
@@ -11536,6 +11537,23 @@ const CORRECTIONS = [
     },
     appendAttendanceNote: "The library's booking panel requires registration. The description recommends it to reserve a spot. Check with Seven Trees Library before dropping in.",
   },
+  // Mt. Pleasant's date-only feed runs through Christmas. The text and
+  // calendar disagree on the first day, so omit that claim from the copy.
+  // https://sjpl.bibliocommons.com/events/6903916104e183f660372be0
+  // https://www.sjpl.org/locations/mt-pleasant/
+  {
+    dateFrom: "2026-12-12",
+    dateThrough: "2026-12-25",
+    matches: event => event.ongoing && !event.virtual && !event.time && event.endDate === "2026-12-25"
+      && MT_PLEASANT_SANTA.test(event.url),
+    facts: { endDate: "2026-12-23" },
+    copyReplacements: [
+      [/Children are invited to write a letter to Santa starting on December 1st at the Mt\.? Pleasant Library\. Paper, envelopes, and a mailbox will be available for children to write and mail letters\./i,
+        "Mt. Pleasant Library provides paper, envelopes, and a mailbox for sending letters."],
+      [/Starting December 1, (?=Mt\. Pleasant Library provides paper, envelopes, and a mailbox)/, ""],
+    ],
+    appendAttendanceNote: "Drop off letters during library hours through December 23. Mt. Pleasant Library is closed Sundays and December 24 and 25.",
+  },
   // The listing runs through Christmas, but the branch is closed both
   // December 24 and 25. Keep the last date when letters can be dropped off.
   // https://sjpl.bibliocommons.com/v2/events/6b1b0c92821b6e002c1188e5
@@ -12104,6 +12122,13 @@ function winterLibrarySchedule(event, date) {
     nextVisit: reopening <= event.endDate ? { date: reopening, displayDate } : null,
   });
 
+  // The source rolls this in-branch mailbox forward every day, even Sundays.
+  // https://www.sjpl.org/locations/mt-pleasant/
+  if (MT_PLEASANT_SANTA.test(event.url)) {
+    if (date === "2026-12-13") return closedUntil("2026-12-14", "Mon, Dec 14");
+    if (date === "2026-12-20") return closedUntil("2026-12-21", "Mon, Dec 21");
+  }
+
   if (event.source === "Stanford Events") {
     // https://events.stanford.edu/event/emergent-properties
     if (event.url === "https://events.stanford.edu/event/emergent-properties") {
@@ -12212,6 +12237,13 @@ export function verifiedExhibitSchedule(event, date = event?.date) {
 }
 
 export function applyVerifiedEventFacts(event, { preserveTicketSlotTime = false, forDayPlan = false } = {}) {
+  // New Mahjong Club sessions reuse the same unsupported health claim
+  // under new IDs. Keep the instruction and each session's booking terms.
+  // https://sjpl.bibliocommons.com/events/6a3dafd3c52cdc3600eceb7a
+  if (event?.source === "San Jose Public Library" && event.title === "Mahjong Club" && event.description) {
+    const description = event.description.replace(...MAHJONG_HEALTH_COPY);
+    if (description !== event.description) event = { ...event, description };
+  }
   // The bookstore scraper defaults every author appearance to Arts, including
   // children's picture-book storytimes. Also handle saved browser listings.
   // https://www.lindentreebooks.com/events-calendar/

@@ -159,6 +159,8 @@ test("library craft and literature listings keep the organizer's arts category",
     ["Cupertino", "Teen Holiday Tote Bag Decorating"],
     ["Cupertino", "Teen Story Workshop with Joss Lee: Storms, Sirens & Cyclopes – The Odyssey & the Hero's Journey"],
     ["Los Altos", "Poetry Open Mic"],
+    ["Willow Glen", "Third Thursdays with Poetry Center San Jose"],
+    ["Willow Glen", "Third Thursdays with Poetry Center San José"],
   ]) {
     assert.equal(inferCategory(title, "A workshop for teens.", "", venue + " Library"), "arts", title);
   }

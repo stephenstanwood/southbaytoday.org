@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-14T01:43:14.445Z",
+  "updatedAt": "2026-12-14T02:16:13.793Z",
   "retainDays": 90,
-  "count": 9126,
+  "count": 9127,
   "entries": [
     {
       "slug": "2026-09-14-a-gentleman-s-guide-to-love-and-murder",
@@ -189661,6 +189661,27 @@
         "cost": "free",
         "kidFriendly": true,
         "category": "education",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-13-write-a-letter-to-santa",
+      "retiredAt": "2026-12-14T02:16:13.793Z",
+      "rolled": true,
+      "event": {
+        "id": "sjpl-6903916104e183f660372be0",
+        "title": "Write a Letter to Santa",
+        "date": "2026-12-13",
+        "venue": "Mt. Pleasant Library",
+        "address": "3411 Rocky Mountain Dr San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6903916104e183f660372be0",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/ceff621ec25f030e3fc997ce01844ec6/dearsanta.jpg",
+        "blurb": "Kids ages 6 and up can put their holiday wishes in a letter to Santa.",
+        "description": "Children ages 6 and up can learn to write a letter to Santa and share their holiday wishes. Starting December 1, Mt. Pleasant Library provides paper, envelopes, and a mailbox for sending letters.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "family",
         "source": "San Jose Public Library"
       }
     },
