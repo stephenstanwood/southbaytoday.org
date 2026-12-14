@@ -2878,6 +2878,9 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#4f46e5",
     url: "https://www.discernsecurity.com",
   },
+  // Simile names both leads. Its announcement lists the other participants
+  // together without distinguishing new and returning investors.
+  // https://www.simile.com/blog/series-b
   {
     id: "simile-series-b",
     name: "Simile",
@@ -2887,10 +2890,13 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     amount: "$200M+",
     date: "2026-07-30",
     tagline:
-      "Five months after coming out of stealth with a $100M Series A, Simile raised more than $200M more at a $2B valuation. It builds foundation models that simulate how people actually behave, so a company can test a product change, a price, or a campaign against a synthetic population that acts like its real customers before booking a single focus group. Greenoaks led, with Definition joining as a new investor and Index Ventures, Bain Capital Ventures, Hanabi, A*, Factory, and CVS Health Ventures all returning. Co-founded by Stanford's Joon Sung Park with Michael Bernstein, Percy Liang, and Lainie Yallen; CVS Health, Wealthfront, Deloitte, and Gallup are named customers, and the company says Fortune 100 enterprises have run tens of millions of simulations through the platform. The money goes toward training the core behavior models, expanding simulation compute, and building out enterprise teams in healthcare, financial services, and media.",
+      "Greenoaks and Index Ventures co-led Simile’s Series B. The Palo Alto company raised more than $200M at a $2B post-money valuation, five months after announcing its $100M Series A. Hanabi, Bain Capital Ventures, A*, Factory, CVS Health Ventures, and Definition also participated. Joon Sung Park, Michael Bernstein, Percy Liang, and Lainie Yallen founded Simile to model human behavior. Companies use its simulations to test how customers might respond to a new product, price, or campaign. Simile names CVS Health, Wealthfront, Deloitte, and Gallup as customers and says it has run tens of millions of simulations for Fortune 100 companies.",
     color: "#4f46e5",
     url: "https://www.simile.com",
   },
+  // Eliyan values the company at $1B and describes optical links as
+  // complementing its existing electrical connections.
+  // https://eliyan.com/news/eliyan-achieves-unicorn-status-with-145-million-series-c/
   {
     id: "eliyan-series-c",
     name: "Eliyan",
@@ -2900,7 +2906,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     amount: "$145M",
     date: "2026-07-29",
     tagline:
-      "Six months after a $50M strategic round, Eliyan added $145M more and crossed a $1B valuation — a unicorn less than five years after it was founded. Its NuLink and NuGear technologies get licensed to chipmakers as the high-speed plumbing that lets AI chips talk to each other and to memory across die, package, and rack boundaries without the usual bandwidth and power penalty. This round funds the move past electrical links into electro-optical ones, where light instead of copper carries data between AI accelerators. Seligman Ventures led, with optical-networking strategics Cisco Investments and Lumentum coming in new; Seligman's Umesh Padval joins the board. Total raised is now roughly $295M. Founded in 2021 by Ramin Farjadrad, Patrick Soheili, and Syrus Ziai.",
+      "Seligman Ventures led Eliyan’s $145M Series C at a $1B valuation. Cisco Investments and Lumentum joined as new investors, and Eliyan named Seligman’s Umesh Padval to its board. The Santa Clara company designs connections that move data between processors and memory, between chips, and across server racks. The round funds work on optical links alongside its existing electrical technology. Ramin Farjadrad, Patrick Soheili, and Syrus Ziai founded Eliyan in 2021. The July round followed a $50M strategic investment in January and brought total funding to about $295M.",
     color: "#0369a1",
     url: "https://eliyan.com",
   },
@@ -3807,6 +3813,8 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#7c3aed",
     url: "https://www.ricursive.com",
   },
+  // NuLink is the physical interface. NuGear is the chiplet family.
+  // https://eliyan.com/press-release/eliyan-secures-50-million-in-strategic-investments/
   {
     id: "eliyan",
     name: "Eliyan",
@@ -3815,7 +3823,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     round: "Strategic",
     amount: "$50M",
     date: "2026-01-28",
-    tagline: "Chiplet interconnect pioneer whose NuLink™ and NuGear™ chiplet families let AI chips share memory and bandwidth across die boundaries — breaking the I/O bottleneck that constrains next-gen AI scale. Backed by AMD, Arm, Meta, Coherent, Samsung Catalyst Fund, and Intel Capital. Every major AI hardware player is betting on chiplets, and Eliyan builds the glue that holds them together.",
+    tagline: "Eliyan’s NuLink interfaces carry data between chips. Its NuGear chiplets connect processors to memory and other components. AMD, Arm, Coherent, Meta, Samsung Catalyst Fund, and Intel Capital participated in the $50M round.",
     color: "#0369a1",
     url: "https://eliyan.com",
   },
