@@ -4,9 +4,11 @@
 [APOD archive](https://science.nasa.gov/apod/archive/). It keeps up to 12 images
 from the last 15 calendar dates, newest first. Videos are skipped. Each output
 row retains its NASA article permalink and the article's credit text.
-The dated permalink may use either `/image-article/apod-YYYY-month-D-slug/`
-or `/image-article/apod/YYYY-month-D-slug/`; both retain their exact canonical
-URL. The archive label and the article's displayed date and title must agree.
+Under `/image-article/`, NASA uses `apod-YYYY-month-D-slug/`,
+`apod/YYYY-month-D-slug/` and, as seen on December 14, 2026,
+`apod/apod-YYYY-month-D-slug/`. The generator keeps the exact link and
+checks it against the article's canonical URL. The archive label and
+the article's displayed date and title must agree.
 NASA can reuse an older permalink for a republication. The generator retains
 the archive's label and link on those rows so offline validation can compare
 them with the published entry. A permalink dated later than the archive label

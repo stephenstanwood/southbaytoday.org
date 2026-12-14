@@ -2,8 +2,8 @@ import { decodeHTML } from "entities";
 
 export const APOD_ARCHIVE = "https://science.nasa.gov/apod/archive/";
 const ARCHIVE_LABEL = /^APOD:\s*(\d{4})\s+(\w+)\s+(\d{1,2})\s+[–—-]\s+(.+)$/;
-// NASA's archive uses both apod-YYYY-... and apod/YYYY-... permalinks.
-const ARTICLE_PATH = /^\/image-article\/apod[-/](\d{4})-([a-z]+)-(\d{1,2})-.+\/$/;
+// NASA also lists dated apod-… articles inside its /apod/ directory.
+const ARTICLE_PATH = /^\/image-article\/apod(?:-|\/|\/apod-)(\d{4})-([a-z]+)-(\d{1,2})-[^/]+\/$/;
 const MONTHS = "January February March April May June July August September October November December".split(" ");
 const text = html => decodeHTML(html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, "")
   .replace(/<br\b[^>]*>|<\/(?:p|div|li)>/gi, " ").replace(/<[^>]*>/g, ""))
