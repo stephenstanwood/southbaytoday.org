@@ -4086,7 +4086,7 @@ const CORRECTIONS = [
       endTime: "8:00 PM",
       url: "https://www.eventbrite.com/e/mike-chen-and-yangsze-choo-at-books-inc-palo-alto-tickets-2003221495418",
       description: "Mike Chen discusses The Haunting of Santo Domingo Street with Yangsze Choo at the book launch. A reading and an audience Q&A follow.",
-      blurb: "Hear Mike Chen talk with Yangsze Choo about The Haunting of Santo Domingo Street, his novel set in San José.",
+      blurb: "Hear Mike Chen talk with Yangsze Choo about \"The Haunting of Santo Domingo Street,\" his novel set in San José.",
     },
   },
   // Attendance is open to teens even when they cannot log volunteer hours.

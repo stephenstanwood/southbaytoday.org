@@ -6759,6 +6759,12 @@ const EDITS = {
         "Hear leadership expert Linda Keegan and The EQ School founder Genny Rumancik explain why emotional intelligence makes a great leader.",
         "Hear leadership expert Linda Keegan and Genny Rumancik, founder of The EQ School, discuss how emotional intelligence helps people lead.",
       ],
+      [/about (A World of Difference|The Messenger in White), his/g, 'about "$1," his'],
+      ["author of No Bad Kids,", 'author of "No Bad Kids,"'],
+      [
+        "celebrates Rising Thunder, the prequel to his Arc of a Scythe series.",
+        'celebrates "Rising Thunder," the prequel to his "Arc of a Scythe" series.',
+      ],
     ],
   },
   "Montalvo Arts Center": {
@@ -7249,6 +7255,20 @@ const EDITS = {
         "Meet author Nadia Hashimi at a bookstore event for her book City of Widows.",
         'Meet Nadia Hashimi, author of "City of Widows," at the bookstore.',
       ],
+      ["about The Haunting of Santo Domingo Street, his novel", 'about "The Haunting of Santo Domingo Street," his novel'],
+      ["her book The Wrong One Died.", 'her book "The Wrong One Died."'],
+      [
+        "Catch Ellie Palmer's 'Til Undeath Do Us Part at Books Inc. in Mountain View on a Friday evening.",
+        "Books Inc. in Mountain View features Ellie Palmer's \"'Til Undeath Do Us Part\" on Friday evening.",
+      ],
+      [
+        "to talk through This Is How You Lose the Time War with fellow readers.",
+        'to discuss "This Is How You Lose the Time War."',
+      ],
+      ["release party for A Court of Forgotten Melody at", 'release party for "A Court of Forgotten Melody" at'],
+      ["his book Murder on the Hatchie at", 'his book "Murder on the Hatchie" at'],
+      ["for a discussion of Married with Benefits.", 'to discuss "Married with Benefits."'],
+      ["talk about Last Man Standing at", 'talk about "Last Man Standing" at'],
     ],
   },
   "Shoreline Amphitheatre": {
@@ -8993,6 +9013,7 @@ const EDITS = {
         "Back to Bach presents a live musical storytime of \"The Berenstain Bears Meet Santa Bear\" at Saratoga Library.",
         "Back to Bach presents \"The Berenstain Bears Meet Santa Bear\" during a live musical storytime at Saratoga Library.",
       ],
+      ["Join us for Home Alone, the holiday classic", 'Join us for "Home Alone," the holiday classic'],
     ],
     blurb: [
       [", with no registration or sign-up required.", ". No registration is required."],
@@ -9466,6 +9487,14 @@ const EDITS = {
         "Watch student leaders from Back to Bach perform a live musical storytime of The Berenstain Bears Meet Santa Bear for kids.",
         "Back to Bach student leaders share \"The Berenstain Bears Meet Santa Bear\" with kids at a live musical storytime.",
       ],
+      [/\b(discuss|Talk about) (Spy Ring|Happy Town|The Storm) by /g, '$1 "$2" by '],
+      [
+        "Chat about Allen Levi's Theo of Golden with fellow readers at Saratoga Library's monthly Thursday afternoon book discussion.",
+        "Saratoga Library's monthly Thursday afternoon book discussion features Allen Levi's \"Theo of Golden.\"",
+      ],
+      ["Charles Finch's A Beautiful Blue Death at", "Charles Finch's \"A Beautiful Blue Death\" at"],
+      ["the 2010 Coen brothers film True Grit, starring", 'the Coen brothers\' 2010 film "True Grit," starring'],
+      ["Watch Home Alone, the holiday comedy", 'Watch "Home Alone," the holiday comedy'],
     ],
   },
   "Children's Discovery Museum": {
@@ -10532,6 +10561,18 @@ const EDITS = {
         "the Persian new year.",
         "the Persian New Year.",
       ],
+      [
+        /^Join the Pageturners book group to (?:talk through|discuss) ([\p{L} .'-]+?'s) (The Borrowed Life of Frederick Fife|Double Play on the Red Line|Drive Your Plow Over the Bones of the Dead|Etna) with fellow readers\./gu,
+        'Join the Pageturners book group to discuss $1 "$2."',
+      ],
+      [
+        "Watch the PBS documentary Zora Neale Hurston: Claiming a Space at a library screening.",
+        'The library will screen the PBS documentary "Zora Neale Hurston: Claiming a Space."',
+      ],
+      [
+        "Hear the Dave Rocha Jazz Trio play Adventures in Jazz, a children's concert that introduces young listeners to jazz music.",
+        "The Dave Rocha Jazz Trio introduces children to jazz in its concert \"Adventures in Jazz.\"",
+      ],
     ],
   },
   "Campbell Recreation": {
@@ -11432,6 +11473,7 @@ const EDITS = {
         /You can drop off an unwrapped toy for a child age (\d+) or younger at the doors\./g,
         "At the doors, you can drop off an unwrapped toy for a child age $1 or younger.",
       ],
+      ["Watch How the Grinch Stole Christmas, then", 'Watch "How the Grinch Stole Christmas," then'],
     ],
     description: [
       [
@@ -12528,6 +12570,10 @@ const EDITS = {
         "See Ricardo Arjona perform live in the arena on his Lo Que El Seco No Dijo Parte II show.",
         'Ricardo Arjona brings his show "Lo Que El Seco No Dijo Parte II" to the arena.',
       ],
+      [
+        "Watch Disney characters skate through the Jump In! ice show, a family outing for fans of all ages.",
+        'Watch Disney characters skate in "Jump In!" The ice show is for fans of all ages.',
+      ],
     ],
   },
   "Mountain Winery": {
@@ -13226,6 +13272,11 @@ const EDITS = {
         "Professor Brian Cox returns with a new world tour, \"Emergence.\" Nearly half a million people worldwide saw his show " +
           "\"Horizons.\"",
       ],
+      ["performs Pictures at an Exhibition as part of", 'performs "Pictures at an Exhibition" as part of'],
+      [
+        "After Alex in Wonderland and Alexperience, Alex returns to stages around the world with Allexcited, his third musical stand-up special.",
+        'After "Alex in Wonderland" and "Alexperience," Alex returns to stages around the world with "Allexcited," his third musical stand-up special.',
+      ],
     ],
     blurb: [
       [
@@ -13319,6 +13370,23 @@ const EDITS = {
         "Hear The Legend of Korra in Concert, the follow-up to Avatar: The Last Airbender in Concert, performed live at the Center for the Performing Arts.",
         "See \"The Legend of Korra in Concert\" live at the Center for the Performing Arts. The show is the follow-up to \"Avatar: The Last Airbender in Concert.\"",
       ],
+      ["Watch Love Actually on the big screen", 'Watch "Love Actually" on the big screen'],
+      [
+        "Watch Elmo and friends perform in Sesame Street Live: Elmo's Got the Moves! at San Jose Civic.",
+        "At San Jose Civic, watch Elmo and friends perform in \"Sesame Street Live: Elmo's Got the Moves!\"",
+      ],
+      [
+        "Hear Symphony San Jose perform a live score alongside a screening of Star Wars: A New Hope.",
+        'Symphony San Jose plays the score live during a screening of "Star Wars: A New Hope."',
+      ],
+      [
+        "See Symphony San Jose perform Pictures at an Exhibition at the historic California Theatre.",
+        'At the historic California Theatre, Symphony San Jose performs "Pictures at an Exhibition."',
+      ],
+      [
+        "Watch Alex in Allexcited, his third musical stand-up special, following Alex in Wonderland and Alexperience.",
+        'After "Alex in Wonderland" and "Alexperience," Alex presents his third musical stand-up special, "Allexcited."',
+      ],
     ],
   },
   "City Lights Theater": {
@@ -13327,6 +13395,12 @@ const EDITS = {
         "See a staged production of Dream Hou$e performed live by City Lights Theater Company at a Sunday matinee.",
         "See City Lights Theater Company perform Dream Hou$e at a Sunday matinee.",
       ],
+      [
+        "Watch City Lights Theater Company stage its production of Based on a Totally True Story.",
+        'City Lights Theater Company presents "Based on a Totally True Story."',
+      ],
+      ["the classic dark comedy Arsenic and Old Lace.", 'the classic dark comedy "Arsenic and Old Lace."'],
+      ["perform Dream Hou$e at", 'perform "Dream Hou$e" at'],
     ],
   },
   "MACLA": {
@@ -13877,8 +13951,9 @@ export function polishReviewedEventCopy(event) {
   }
   // https://www.sanjose.org/theaters/events/love-actually-concert
   if (next.source === "San Jose Theaters" && next.title === "Love Actually in Concert"
-      && /^Relive the magic of one of the world['’]s most beloved festive films in a spectacular live-to-film concert experience\.$/.test(next.description)) {
-    next.description = "A live orchestra performs the score as Love Actually plays on screen.";
+      && (/^Relive the magic of one of the world['’]s most beloved festive films in a spectacular live-to-film concert experience\.$/.test(next.description)
+        || next.description === "A live orchestra performs the score as Love Actually plays on screen.")) {
+    next.description = 'A live orchestra performs the score as "Love Actually" plays on screen.';
   }
   // The source introduction can still invite signups after the booking window ends.
   // Keep the separate registration requirement and the instructions for attendees.
@@ -14095,7 +14170,7 @@ export function polishReviewedEventCopy(event) {
       && typeof next.description === "string"
       && next.description.includes("Free reading help is available for students in grades 1–3. The program is recommended for students in grades 2 and 3.")
       && next.description.includes("applications are reviewed")) {
-    next.blurb = `Apply for free one-on-one reading tutoring at ${next.venue} for students in grades 1–3. The library recommends it for grades 2 and 3.`;
+    next.blurb = `Apply for free one-on-one reading help at ${next.venue}. The library offers the program for grades 1–3 and recommends it for grades 2 and 3.`;
   }
   if (next.source === "San Jose Public Library" && next.title === "Drop In for Tinkercad 3D Printing"
       && typeof next.description === "string"

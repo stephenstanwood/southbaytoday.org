@@ -546,6 +546,8 @@ const bookTitlesAndPreviews = JSON.parse(readFileSync(new URL("./fixtures/review
 audits.push(bookTitlesAndPreviews);
 const festivalAndPerformances = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-14-festival-and-performances.json", import.meta.url)));
 audits.push(festivalAndPerformances);
+const booksShowsAndTutoring = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-14-books-shows-and-tutoring.json", import.meta.url)));
+audits.push(booksShowsAndTutoring);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -1281,7 +1283,7 @@ test("the San Jose Theaters concert replaces an unsupported popularity claim onl
   const show = { source: "San Jose Theaters", title: "Love Actually in Concert",
     description: "Relive the magic of one of the world's most beloved festive films in a spectacular live-to-film concert experience." };
   const reviewed = polishReviewedEventCopy(show);
-  assert.equal(reviewed.description, "A live orchestra performs the score as Love Actually plays on screen.");
+  assert.equal(reviewed.description, 'A live orchestra performs the score as "Love Actually" plays on screen.');
   assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
   const other = { ...show, title: "Another film" };
   assert.deepEqual(polishReviewedEventCopy(other), other);
@@ -1575,6 +1577,23 @@ test("festival and hockey previews follow updated days and times without overrid
   const game = preview("Ticketmaster");
   const afternoon = { source: game.source, blurb: game.refreshed.replace("night", "afternoon") };
   assert.deepEqual(polishReviewedEventCopy(afternoon), afternoon);
+});
+
+test("book and show copy keeps changed selections, credits and extra instructions", () => {
+  for (const [title, before, after] of [
+    ["Pageturners: Etna by Paul Yoon", "Paul Yoon's Etna", "a new selection"],
+    ["Love Actually in Concert", "Love Actually", "another film"],
+    ["Disney on Ice presents Jump In!", "Jump In!", "Winter Wonders"],
+  ]) {
+    const row = booksShowsAndTutoring.cases.find(r => r.field === "blurb" && r.events[0].title === title);
+    const event = { source: row.source, title, blurb: row.refreshed.replace(before, after) };
+    assert.notEqual(event.blurb, row.refreshed);
+    assert.deepEqual(polishReviewedEventCopy(event), event);
+  }
+  const row = booksShowsAndTutoring.cases.find(r => r.refreshed.includes("Paul Yoon's Etna"));
+  const revise = text => text.replace("Paul Yoon", "P. Yoon") + " Register by Friday.";
+  const event = { source: row.source, blurb: revise(row.refreshed) };
+  assert.deepEqual(polishReviewedEventCopy(event), { ...event, blurb: revise(row.reviewed) });
 });
 
 test("green screen workshops keep the app name in fresh and previously split copy", () => {
@@ -1993,7 +2012,7 @@ test("reviewed event descriptions preserve registration and walk-in signals", ()
     ...libraryBookingAndStorytimes.cases, ...libraryClubsAndAttendance.cases, ...storytimeStudyAndShows.cases,
     ...libraryProgramsAndServices.cases, ...libraryAndShowDetails.cases, ...tutoringAndPerformances.cases,
     ...libraryAndConcertPreviews.cases, ...communityAndStage.cases, ...bookTitlesAndPreviews.cases,
-    ...festivalAndPerformances.cases,
+    ...festivalAndPerformances.cases, ...booksShowsAndTutoring.cases,
   ].filter(r => r.field === "description")) {
     for (const occurrence of row.events) {
       const event = { ...occurrence, source: row.source, description: row.refreshed };
@@ -2462,7 +2481,7 @@ test("December 11–14 copy survives a second normalization pass and stays with 
     ...libraryBookingAndStorytimes.cases, ...libraryClubsAndAttendance.cases, ...storytimeStudyAndShows.cases,
     ...libraryProgramsAndServices.cases, ...libraryAndShowDetails.cases, ...tutoringAndPerformances.cases,
     ...libraryAndConcertPreviews.cases, ...communityAndStage.cases, ...bookTitlesAndPreviews.cases,
-    ...festivalAndPerformances.cases,
+    ...festivalAndPerformances.cases, ...booksShowsAndTutoring.cases,
   ]) {
     const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(other), other);
@@ -4316,7 +4335,7 @@ test("Reading Partners blurbs preserve application and grade guidance across lib
       blurb,
     };
     const reviewed = polishReviewedEventCopy(event);
-    assert.equal(reviewed.blurb, `Apply for free one-on-one reading tutoring at ${venue} for students in grades 1–3. The library recommends it for grades 2 and 3.`);
+    assert.equal(reviewed.blurb, `Apply for free one-on-one reading help at ${venue}. The library offers the program for grades 1–3 and recommends it for grades 2 and 3.`);
     assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
     assert.equal(polishReviewedEventCopy({ ...event, registration: "closed" }).blurb, blurb);
     assert.equal(polishReviewedEventCopy({ ...event, description: gradeGuidance }).blurb, blurb);
