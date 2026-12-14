@@ -2171,9 +2171,26 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#2563eb",
     url: "https://www.palebluedot.ai",
   },
-  // Armadin's Oct 1 release carries a Palo Alto, Calif. dateline; its March
-  // launch coverage (SecurityWeek) also calls it Palo Alto-based. $445M is the
-  // cumulative total including March's $189.9M seed + Series A, not this round.
+  // Armadin's January Form D gives Palo Alto as its principal place of
+  // business. The March release has a San Francisco dateline and no HQ claim.
+  // The filing reports a first sale in December 2025. Use the March 10 public
+  // announcement for the combined seed and Series A, counting it once.
+  // https://www.sec.gov/Archives/edgar/data/2094470/000209447026000001/xslFormDX01/primary_doc.xml
+  // CEO Kevin Mandia identifies both leads at https://ballisticventures.com/armadin/
+  {
+    id: "armadin-seed-series-a",
+    name: "Armadin",
+    city: "Palo Alto",
+    category: "security",
+    round: "Seed + Series A",
+    amount: "$189.9M",
+    date: "2026-03-10",
+    tagline: "Palo Alto cybersecurity company Armadin announced $189.9M in combined seed and Series A funding at its March launch. Ballistic Ventures led the seed round and Accel led the Series A.",
+    color: "#4f46e5",
+    url: "https://www.armadin.com/blog-posts/armadin-secures-record-breaking-189-9m-in-seed-and-series-a-funding-to-combat-the-era-of-ai-driven-hyperattacks",
+  },
+  // The October 1 release is datelined Palo Alto. The $255.5M Series B is
+  // additional funding. The company's rounded $445M total includes March.
   // https://www.prnewswire.com/news-releases/armadin-raises-255-5-million-series-b-to-scale-effective-autonomous-security-302895278.html
   {
     id: "armadin",
@@ -2442,6 +2459,8 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   },
   {
     id: "buildcheck",
+    // The September wire release spells the CTO's surname Gureiev. Use the
+    // spelling on his own profile at https://buildcheck.ai/authors/alex-gureev
     name: "Buildcheck",
     city: "Palo Alto",
     category: "software",
@@ -2449,7 +2468,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     amount: "$12M",
     date: "2026-09-09",
     tagline:
-      "Construction drawings get reviewed by tired humans against hundreds of pages of other drawings, and the mistakes that slip through become change orders, RFIs, and city comments once crews are already on site. Buildcheck, a Palo Alto startup founded out of Stanford by Alexander Michalatos, Andrei Molchynsky, and CTO Alex Gureiev, sells a spell-checker for those drawings: computer-vision models that read the plans and run hundreds of automated checks for errors, omissions, and coordination conflicts between disciplines. It has reviewed more than 150,000 drawings and left more than 115,000 review comments so far, and says customers see a 10-35x return on the subscription. Telescope Partners led the $12M Series A, with WND Ventures — the venture arm of DPR Construction, itself a customer — and existing backers Uncork Capital, Salt VC, and Xfund joining; the round comes nine months after a $5.9M seed and takes total funding to $18M. Customers have grown more than fourfold in a year to over 110 paying construction organizations, including DPR, EllisDon, and Power Construction, on data centers, hospitals, and multifamily projects. The capital funds four new modules — Custom Checks that turn a firm's own QA/QC manual into review agents, Diffs that show what changed between revisions, and Code Reviews and Value Engineering, both in beta in the US and Canada.",
+      "Construction drawings get reviewed by tired humans against hundreds of pages of other drawings, and the mistakes that slip through become change orders, RFIs, and city comments once crews are already on site. Buildcheck, a Palo Alto startup founded out of Stanford by Alexander Michalatos, Andrei Molchynsky, and CTO Alex Gureev, sells a spell-checker for those drawings: computer-vision models that read the plans and run hundreds of automated checks for errors, omissions, and coordination conflicts between disciplines. It has reviewed more than 150,000 drawings and left more than 115,000 review comments so far, and says customers see a 10-35x return on the subscription. Telescope Partners led the $12M Series A, with WND Ventures — the venture arm of DPR Construction, itself a customer — and existing backers Uncork Capital, Salt VC, and Xfund joining; the round comes nine months after a $5.9M seed and takes total funding to $18M. Customers have grown more than fourfold in a year to over 110 paying construction organizations, including DPR, EllisDon, and Power Construction, on data centers, hospitals, and multifamily projects. The capital funds four new modules — Custom Checks that turn a firm's own QA/QC manual into review agents, Diffs that show what changed between revisions, and Code Reviews and Value Engineering, both in beta in the US and Canada.",
     color: "#4338CA",
     url: "https://buildcheck.ai",
   },

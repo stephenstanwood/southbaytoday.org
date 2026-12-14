@@ -46,6 +46,7 @@ export const SHARED_LOGO_GROUPS = [
   // Same company on two Recently Funded cards — an early round and a later
   // one — so the pair shares the brand mark rather than resolving twice.
   ["cylake", "cylake-sep-2026"],
+  ["armadin", "armadin-seed-series-a"],
   ["ayar-labs", "ayar-labs-series-e-extension"],
   ["lyte", "lyte-series-c"],
   ["sima-ai", "sima-ai-series-c"],
