@@ -548,6 +548,8 @@ const festivalAndPerformances = JSON.parse(readFileSync(new URL("./fixtures/revi
 audits.push(festivalAndPerformances);
 const booksShowsAndTutoring = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-14-books-shows-and-tutoring.json", import.meta.url)));
 audits.push(booksShowsAndTutoring);
+const libraryInstructionsAndStageTitles = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-14-library-instructions-and-stage-titles.json", import.meta.url)));
+audits.push(libraryInstructionsAndStageTitles);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -870,7 +872,7 @@ test("reviewed theater blurbs drop calendar boilerplate when restored from cache
     [
       "San Jose Theaters",
       "See Les Misérables on stage at San Jose's Montgomery Theater, a production listed in the family category.",
-      "See Les Misérables on stage at the Montgomery Theater in San José.",
+      'See "Les Misérables" onstage at the Montgomery Theater in San José.',
     ],
     [
       "South Bay Musical Theatre",
@@ -1596,6 +1598,26 @@ test("book and show copy keeps changed selections, credits and extra instruction
   assert.deepEqual(polishReviewedEventCopy(event), { ...event, blurb: revise(row.reviewed) });
 });
 
+test("library directions and performance titles follow new source copy", () => {
+  for (const [before, after] of [
+    ["outside the Children's Room", "by the front desk"],
+    ["Bring your charged devices and have any passwords you'll need.", "The library will provide a laptop."],
+    ["The Bodyguard", "a different musical"],
+    ["The San Jose Nutcracker", "another ballet"],
+  ]) {
+    const rows = libraryInstructionsAndStageTitles.cases.filter(r => r.refreshed.includes(before));
+    assert.ok(rows.length, before);
+    for (const row of rows) {
+      const event = { source: row.source, [row.field]: row.refreshed.replace(before, after) };
+      assert.deepEqual(polishReviewedEventCopy(event), event);
+    }
+  }
+  const row = libraryInstructionsAndStageTitles.cases.find(r => r.field === "blurb" && r.refreshed.includes("Patty Chang"));
+  const updated = text => text.replace("Marci Kwon", "another curator") + " Meet in the lobby at 2 PM.";
+  const event = { source: row.source, blurb: updated(row.refreshed) };
+  assert.deepEqual(polishReviewedEventCopy(event), { ...event, blurb: updated(row.reviewed) });
+});
+
 test("green screen workshops keep the app name in fresh and previously split copy", () => {
   const row = libraryProgramsAndServices.cases.find(r => r.refreshed.includes("free i Movie app"));
   for (const text of [row.refreshed, row.refreshed.replace("i Movie", "iMovie")]) {
@@ -1823,7 +1845,7 @@ test("craft listings follow current age limits, supply instructions and signup r
     const revise = text => text.replace("4–11", "5–12").replace("six", "eight").replace("under 5", "under 6")
       .replace("3-by-5-inch", "4-by-6-inch") + " Bring your library card.";
     const event = { ...row.events[0], source: row.source, description: revise(row.refreshed) };
-    assert.deepEqual(polishReviewedEventCopy(event), { ...event, description: revise(row.reviewed) });
+    assert.deepEqual(polishReviewedEventCopy(event), { ...event, description: revise(latestReviewedCopy(row)) });
   }
   const workshop = craftsAndGames.cases.find(r => r.refreshed.includes("No experience necessary!"));
   const revised = workshop.refreshed.replace("All supplies provided.", "Bring your own brushes.")
@@ -1860,7 +1882,7 @@ test("Campbell storytime keeps new stroller directions and the current accessibi
   const row = campbellLibrary.cases.find(r => r.events[0].title === "Music & Movement Storytime");
   const changeContact = text => text.replace("charlie.roos@lib.sccgov.org", "library@example.org");
   const event = { ...row.events[0], source: row.source, description: changeContact(row.refreshed) };
-  assert.deepEqual(polishReviewedEventCopy(event), { ...event, description: changeContact(row.reviewed) });
+  assert.deepEqual(polishReviewedEventCopy(event), { ...event, description: changeContact(latestReviewedCopy(row)) });
   const revised = "Vehicle parking may be limited. Please park strollers in the Children's Room.";
   const updated = { ...event, description: revised };
   assert.deepEqual(polishReviewedEventCopy(updated), updated);
@@ -1950,7 +1972,7 @@ test("library session instructions keep their punctuation in descriptions and at
   for (const [source, copy] of [
     ["San Jose Public Library", "Sessions are first come, first served."],
     ["San Jose Public Library", "Tutoring is first come, first served."],
-    ["Palo Alto City Library", "Help is first come, first served. Bring your charged devices and have any passwords you'll need."],
+    ["Palo Alto City Library", "Help is first come, first served. Bring your devices fully charged. Make sure you have any passwords you'll need."],
   ]) {
     const event = { source, description: polishDescription(copy), attendanceNote: polishAttendanceNote(copy) };
     assert.deepEqual(polishReviewedEventCopy(event), { source, description: copy, attendanceNote: copy });
@@ -2012,7 +2034,7 @@ test("reviewed event descriptions preserve registration and walk-in signals", ()
     ...libraryBookingAndStorytimes.cases, ...libraryClubsAndAttendance.cases, ...storytimeStudyAndShows.cases,
     ...libraryProgramsAndServices.cases, ...libraryAndShowDetails.cases, ...tutoringAndPerformances.cases,
     ...libraryAndConcertPreviews.cases, ...communityAndStage.cases, ...bookTitlesAndPreviews.cases,
-    ...festivalAndPerformances.cases, ...booksShowsAndTutoring.cases,
+    ...festivalAndPerformances.cases, ...booksShowsAndTutoring.cases, ...libraryInstructionsAndStageTitles.cases,
   ].filter(r => r.field === "description")) {
     for (const occurrence of row.events) {
       const event = { ...occurrence, source: row.source, description: row.refreshed };
@@ -2127,7 +2149,7 @@ test("the Books Inc calendar and retained launch copy agree on the speakers, eve
 
 test("full-length San Jose Nutcracker blurbs distinguish the ballet company and orchestra", () => {
   const source = "San Jose Theaters";
-  const expected = "See New Ballet perform The San Jose Nutcracker in full at the California Theatre, with live music by Symphony San Jose.";
+  const expected = 'See New Ballet perform "The San Jose Nutcracker" in full at the California Theatre, with live music by Symphony San Jose.';
   for (const blurb of [
     "Watch Symphony San Jose's full production of The San Jose Nutcracker at the California Theatre.",
     "Watch Symphony San Jose's production of The San Jose Nutcracker at the California Theatre during their 25th Anniversary Season.",
@@ -2481,7 +2503,7 @@ test("December 11–14 copy survives a second normalization pass and stays with 
     ...libraryBookingAndStorytimes.cases, ...libraryClubsAndAttendance.cases, ...storytimeStudyAndShows.cases,
     ...libraryProgramsAndServices.cases, ...libraryAndShowDetails.cases, ...tutoringAndPerformances.cases,
     ...libraryAndConcertPreviews.cases, ...communityAndStage.cases, ...bookTitlesAndPreviews.cases,
-    ...festivalAndPerformances.cases, ...booksShowsAndTutoring.cases,
+    ...festivalAndPerformances.cases, ...booksShowsAndTutoring.cases, ...libraryInstructionsAndStageTitles.cases,
   ]) {
     const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(other), other);
@@ -3088,7 +3110,7 @@ test("midday sentence repairs preserve revised fees, attendance details and publ
       cost: "paid", costNote: "$45", registration: "required",
     };
     const next = polishReviewedEventCopy(original);
-    assert.deepEqual(next, { ...original, description: row.reviewed.replace("$30", "$45") + suffix });
+    assert.deepEqual(next, { ...original, description: latestReviewedCopy(row).replace("$30", "$45") + suffix });
     assert.deepEqual(numbers(next.description), numbers(original.description));
     assert.deepEqual(identifiers(next.description), identifiers(original.description));
     assert.deepEqual(polishReviewedEventCopy(next), next);

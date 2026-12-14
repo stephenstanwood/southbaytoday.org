@@ -420,12 +420,24 @@ const PALO_ALTO_MACHINE_AVAILABILITY_EDIT = [
   /(?:Use of machines will be on a first-come, first-served basis due to limited supply|Sewing machines are limited and available on a first-come, first-served basis)\./g,
   "A limited number of machines are available on a first-come, first-served basis.",
 ];
+
+const PALO_ALTO_TECH_PREP = "Bring your devices fully charged. Make sure you have any passwords you'll need.";
 const PALO_ALTO_DROP_IN_TECH_PREP_EDITS = [
   [
     "Help is given on a first-come, first-served basis. Please bring any devices you use, make sure they are charged, and have your necessary passwords. We look forward to helping you.",
-    "Help is first come, first served. Bring your charged devices and have any passwords you'll need.",
+    "Help is first come, first served. " + PALO_ALTO_TECH_PREP,
   ],
-  ["Help is first-come, first-served. Bring your charged devices", "Help is first come, first served. Bring your charged devices"],
+  ["Bring your charged devices and have any passwords you'll need.", PALO_ALTO_TECH_PREP],
+  [/Help is first-come, first-served\.(?= Bring your (?:charged devices|devices fully charged\.))/g, "Help is first come, first served."],
+];
+
+const JURASSIC_QUEST_ACTIVITIES_EDIT = [
+  "See life-size dinosaurs, dig for fossils and build with bricks",
+  "See life-size dinosaurs, dig for fossils, and build with bricks",
+];
+const ANDERSEN_SNOW_QUEEN_EDIT = [
+  "Hans Christian Andersen's The Snow Queen.",
+  "Hans Christian Andersen's \"The Snow Queen.\"",
 ];
 
 // A retained listing can still have the old note when verification appends
@@ -5690,6 +5702,7 @@ const EDITS = {
         "Practice your speaking and listening skills, expand your vocabulary, discuss current events, and much more!",
         "Practice speaking and listening, expand your vocabulary, and discuss current events.",
       ],
+      ["The LEGO Group does not sponsor, authorize or endorse", "The LEGO Group does not sponsor, authorize, or endorse"],
     ],
     blurb: [
       [
@@ -6615,6 +6628,7 @@ const EDITS = {
         "Learn to build a digital collage of images, quotes and affirmations for the new year using the Keynote app.",
         "Learn to use the Keynote app to make a digital collage of images, quotes, and affirmations for the new year.",
       ],
+      ["Build towers, spaceships and forts", "Build towers, spaceships, and forts"],
     ],
   },
   "Linden Tree Books": {
@@ -9014,6 +9028,10 @@ const EDITS = {
         "Back to Bach presents \"The Berenstain Bears Meet Santa Bear\" during a live musical storytime at Saratoga Library.",
       ],
       ["Join us for Home Alone, the holiday classic", 'Join us for "Home Alone," the holiday classic'],
+      [
+        "During storytime, please leave strollers outside the Children's Room, where there's space for only a few.",
+        "Please park strollers outside the Children's Room during storytime. Only a few fit in that space.",
+      ],
     ],
     blurb: [
       [", with no registration or sign-up required.", ". No registration is required."],
@@ -10573,6 +10591,7 @@ const EDITS = {
         "Hear the Dave Rocha Jazz Trio play Adventures in Jazz, a children's concert that introduces young listeners to jazz music.",
         "The Dave Rocha Jazz Trio introduces children to jazz in its concert \"Adventures in Jazz.\"",
       ],
+      [/Sing, rhyme and (listen to|read) stories/g, "Sing, rhyme, and $1 stories"],
     ],
   },
   "Campbell Recreation": {
@@ -10608,6 +10627,10 @@ const EDITS = {
         "You have never experienced a Winter quite like this!",
         "You have never experienced a winter quite like this!",
       ],
+      ["World Ballet Company performs The Nutcracker at", 'World Ballet Company performs "The Nutcracker" at'],
+    ],
+    blurb: [
+      ["World Ballet Company perform The Nutcracker on", 'World Ballet Company perform "The Nutcracker" on'],
     ],
   },
   "SVLG": {
@@ -11474,6 +11497,14 @@ const EDITS = {
         "At the doors, you can drop off an unwrapped toy for a child age $1 or younger.",
       ],
       ["Watch How the Grinch Stole Christmas, then", 'Watch "How the Grinch Stole Christmas," then'],
+      ["Sing, move and hear stories", "Sing, move, and hear stories"],
+      [
+        "Tour Patty Chang: surfacing, an exhibition about the ocean, with co-curator ",
+        'Tour "Patty Chang: surfacing," an exhibition about the ocean, with co-curator ',
+      ],
+      ANDERSEN_SNOW_QUEEN_EDIT,
+      ["the touring musical comedy Mrs. Doubtfire, based", 'the touring musical comedy "Mrs. Doubtfire," based'],
+      ["a reading of Raffi's Baby Beluga, the story", "a reading of Raffi's \"Baby Beluga,\" the story"],
     ],
     description: [
       [
@@ -12140,6 +12171,16 @@ const EDITS = {
         "the City of Monte Sereno, and Santa Clara County Fire Department",
         "the City of Monte Sereno, and the Santa Clara County Fire Department",
       ],
+      [
+        "a special tour of Patty Chang: surfacing, an exhibition about the ocean.",
+        'a special tour of "Patty Chang: surfacing," an exhibition about the ocean.',
+      ],
+      ANDERSEN_SNOW_QUEEN_EDIT,
+      ["Broadway San Jose presents Mrs. Doubtfire, a touring", 'Broadway San Jose presents "Mrs. Doubtfire," a touring'],
+      ["Sing Handel's Messiah with a full orchestra.", "Sing Handel's \"Messiah\" with a full orchestra."],
+      ["Puppet Art Theater performs Jack and the Beanstalk.", 'Puppet Art Theater performs "Jack and the Beanstalk."'],
+      ["their collaborative album Same Sky.", 'their collaborative album "Same Sky."'],
+      ["Storytime features Raffi's Baby Beluga.", "Storytime features Raffi's \"Baby Beluga.\""],
     ],
   },
   "SJSU Events": {
@@ -12415,6 +12456,20 @@ const EDITS = {
         /^✨ VIP Experience ✨ Get up close with Grieves and take home something special: 1 General Admission Ticket Meet & Greet \+ Photo Exclusive signed merch item\.?$/g,
         "The VIP package includes 1 general admission ticket, a meet-and-greet with Grieves, a photo, and an exclusive piece of signed merchandise.",
       ],
+      JURASSIC_QUEST_ACTIVITIES_EDIT,
+      ["presents The Answer Is Murder 2, an interactive", 'presents "The Answer Is Murder 2," an interactive'],
+      [
+        "The award-winning international musical The Bodyguard returns.",
+        'The award-winning international musical "The Bodyguard" returns.',
+      ],
+      [
+        "Wild Kratts Live 2.0 is a theatrical stage show based on the hit animated television series Wild Kratts.",
+        '"Wild Kratts Live! 2.0" is a stage show based on the animated TV series "Wild Kratts."',
+      ],
+      [
+        "A Magical Cirque Christmas is a dazzling holiday variety show that captivates audiences of all ages.",
+        '"A Magical Cirque Christmas" is a holiday variety show for all ages.',
+      ],
     ],
     blurb: [
       [
@@ -12574,6 +12629,17 @@ const EDITS = {
         "Watch Disney characters skate through the Jump In! ice show, a family outing for fans of all ages.",
         'Watch Disney characters skate in "Jump In!" The ice show is for fans of all ages.',
       ],
+      JURASSIC_QUEST_ACTIVITIES_EDIT,
+      ["Dopethrone, Conjurer, Armed for Apocalypse and Demonsmoke", "Dopethrone, Conjurer, Armed for Apocalypse, and Demonsmoke"],
+      [/the touring stage (musical|production of) The Bodyguard at/g, 'the touring stage $1 "The Bodyguard" at'],
+      ["See Mrs. Doubtfire, a touring musical comedy", 'See "Mrs. Doubtfire," a touring musical comedy'],
+      [
+        "See the touring stage production of Mrs. Doubtfire in an afternoon performance at",
+        'See a matinee of the touring production of "Mrs. Doubtfire" at',
+      ],
+      ["Watch Wild Kratts Live 2.0, a stage show", 'Watch "Wild Kratts Live! 2.0," a stage show'],
+      ["to the stage in A Magical Cirque Christmas.", 'to the stage in "A Magical Cirque Christmas."'],
+      ["perform The Bald and the Beautiful live.", 'perform "The Bald and the Beautiful" live.'],
     ],
   },
   "Mountain Winery": {
@@ -13277,6 +13343,18 @@ const EDITS = {
         "After Alex in Wonderland and Alexperience, Alex returns to stages around the world with Allexcited, his third musical stand-up special.",
         'After "Alex in Wonderland" and "Alexperience," Alex returns to stages around the world with "Allexcited," his third musical stand-up special.',
       ],
+      [
+        "My Very First Nutcracker is a special one-act presentation of The San Jose Nutcracker.",
+        '"My Very First Nutcracker" is a one-act version of "The San Jose Nutcracker."',
+      ],
+      ["presents Disney's Frozen: The Broadway Musical.", "presents Disney's \"Frozen: The Broadway Musical.\""],
+      [
+        "From the creators of the global hit Avatar: The Last Airbender in Concert comes the next chapter – The Legend of Korra in Concert.",
+        'The creators of "Avatar: The Last Airbender in Concert" return with "The Legend of Korra in Concert."',
+      ],
+      ["The Thorn tells the epic story", '"The Thorn" tells the epic story'],
+      ["The Simon & Garfunkel Story is touring", '"The Simon & Garfunkel Story" is touring'],
+      ["his new album, Road to Joy, arriving", 'his new album, "Road to Joy," arriving'],
     ],
     blurb: [
       [
@@ -13387,6 +13465,18 @@ const EDITS = {
         "Watch Alex in Allexcited, his third musical stand-up special, following Alex in Wonderland and Alexperience.",
         'After "Alex in Wonderland" and "Alexperience," Alex presents his third musical stand-up special, "Allexcited."',
       ],
+      ["Grupo Yndio, Freddys and Terricolas", "Grupo Yndio, Freddys, and Terricolas"],
+      [
+        "a short, family-friendly version of The San Jose Nutcracker at",
+        'a short, family-friendly version of "The San Jose Nutcracker" at',
+      ],
+      ["New Ballet perform The San Jose Nutcracker in full", 'New Ballet perform "The San Jose Nutcracker" in full'],
+      ["anniversary season with Ode to Joy at", 'anniversary season with "Ode to Joy" at'],
+      ["this family staging of Alice in Wonderland Jr.", 'this family staging of "Alice in Wonderland Jr."'],
+      ["bring Shrek the Musical to the Montgomery Theater stage", 'bring "Shrek the Musical" to the Montgomery Theater stage'],
+      ["See Les Misérables on stage at the Montgomery Theater", 'See "Les Misérables" onstage at the Montgomery Theater'],
+      ["See Stewart Copeland's Police Deranged at", "See Stewart Copeland's \"Police Deranged\" at"],
+      ["his album Road to Joy.", 'his album "Road to Joy."'],
     ],
   },
   "City Lights Theater": {
@@ -13473,6 +13563,8 @@ const EDITS = {
         "See a stage production of On Golden Pond at Lucie Stern Theatre on a Friday evening.",
         'See "On Golden Pond" at Lucie Stern Theatre on Friday evening.',
       ],
+      ["See the board-game classic Clue staged live at", 'See the board-game classic "Clue" onstage at'],
+      ["See Disney's Mary Poppins staged at", "See Disney's \"Mary Poppins\" at"],
     ],
   },
   "TheatreWorks Silicon Valley": {
@@ -13516,6 +13608,7 @@ const EDITS = {
         "Perfect for the holiday season, Alice, Formerly of Wonderland glows",
         "Perfect for the holiday season, \"Alice, Formerly of Wonderland\" glows",
       ],
+      ["plays the cowboy in Shane, a story", 'plays the cowboy in "Shane," a story'],
     ],
     blurb: [
       [
@@ -13815,6 +13908,7 @@ const EDITS = {
         "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey.",
         "General Director Shawna Lucey leads a new production of John Adams's Doctor Atomic at the California Theatre.",
       ],
+      ["a new production of John Adams's Doctor Atomic at", "a new production of John Adams's \"Doctor Atomic\" at"],
     ],
     blurb: [
       [
@@ -13825,6 +13919,10 @@ const EDITS = {
       [
         "See John Adams's opera Doctor Atomic in a new production at the California Theatre, led by General Director Shawna Lucey.",
         "See John Adams's opera \"Doctor Atomic\" at the California Theatre. General Director Shawna Lucey leads this new production.",
+      ],
+      [
+        "Catch a performance of Carmen at the California Theatre in San Jose, part of the theater's arts lineup.",
+        'See "Carmen" at the California Theatre in San Jose.',
       ],
     ],
   },

@@ -1430,7 +1430,7 @@ const CORRECTIONS = [
         endTime: "9:00 PM",
         category: "arts", cost: "paid", costNote: "$76.50–$126.50 online, including fees",
         kidFriendly: true, audienceAge: "all",
-        description: "World Ballet Company performs The Nutcracker at Campbell's Heritage Theatre.",
+        description: "World Ballet Company performs \"The Nutcracker\" at Campbell's Heritage Theatre.",
         attendanceNote: event.attendanceNote?.includes(price)
           ? event.attendanceNote
           : [event.attendanceNote, price].filter(Boolean).join(" "),
@@ -2977,8 +2977,8 @@ const CORRECTIONS = [
       && /^https:\/\/www\.universe\.com\/events\/jurassic-quest-san-jose-ca-santa-clara-county-fairgrounds-tickets-XGBKF2\/?(?:[?#]|$)/.test(event.url || ""),
     facts: {
       category: "family", kidFriendly: true, endTime,
-      description: "See life-size dinosaurs, dig for fossils and build with bricks at the Santa Clara County Fairgrounds. Choose an entry time when buying tickets.",
-      blurb: "See life-size dinosaurs, dig for fossils and build with bricks at the Santa Clara County Fairgrounds.",
+      description: "See life-size dinosaurs, dig for fossils, and build with bricks at the Santa Clara County Fairgrounds. Choose an entry time when buying tickets.",
+      blurb: "See life-size dinosaurs, dig for fossils, and build with bricks at the Santa Clara County Fairgrounds.",
     },
     appendAttendanceNote: note,
   })),

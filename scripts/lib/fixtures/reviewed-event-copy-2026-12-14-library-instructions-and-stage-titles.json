@@ -1,0 +1,2214 @@
+{
+  "baseRevision": "4a49f62f2224459adbaba555dd34db09b08c3171",
+  "priorPhraseEdits": [
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "before": "During storytime, please leave strollers outside the Children's Room, where there's space for only a few.",
+      "after": "Please park strollers outside the Children's Room during storytime. Only a few fit in that space."
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "before": "Bring your charged devices and have any passwords you'll need.",
+      "after": "Bring your devices fully charged. Make sure you have any passwords you'll need."
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "attendanceNote",
+      "before": "Bring your charged devices and have any passwords you'll need.",
+      "after": "Bring your devices fully charged. Make sure you have any passwords you'll need."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "The LEGO Group does not sponsor, authorize or endorse",
+      "after": "The LEGO Group does not sponsor, authorize, or endorse"
+    }
+  ],
+  "cases": [
+    {
+      "source": "San Jose Theaters",
+      "field": "blurb",
+      "refreshed": "Hear Grupo Yndio, Freddys and Terricolas perform their hits in a Sunday evening show of nostalgic, romantic favorites at San Jose Civic.",
+      "reviewed": "Hear Grupo Yndio, Freddys, and Terricolas perform their hits in a Sunday evening show of nostalgic, romantic favorites at San Jose Civic.",
+      "events": [
+        {
+          "id": "sanjosetheaters-6d55c6fe266f4590",
+          "title": "Noche de Éxitos: Grupo Yndio, Freddys y Terricolas",
+          "venue": "San Jose Civic",
+          "url": "https://www.sanjose.org/theaters/events/noche-de-exitos-grupo-yndio-freddys-y-terricolas",
+          "date": "2027-01-24",
+          "time": "7:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "refreshed": "Enjoy an evening of songs, stories, and silliness. Pajamas are welcome. Admission is free, but space is limited. Parking may be hard to find. During storytime, please leave strollers outside the Children's Room, where there's space for only a few. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "Enjoy an evening of songs, stories, and silliness. Pajamas are welcome. Admission is free, but space is limited. Parking may be hard to find. Please park strollers outside the Children's Room during storytime. Only a few fit in that space. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "events": [
+        {
+          "id": "sccl-6a877a3857c264087ad29023",
+          "title": "Goodnight, Little Storytime",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/events/6a877a3857c264087ad29023",
+          "date": "2026-12-15",
+          "time": "6:30 PM",
+          "endTime": "7:00 PM"
+        },
+        {
+          "id": "sccl-6b0f6da07716d90049f18f54",
+          "title": "Goodnight, Little Storytime",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/events/6b0f6da07716d90049f18f54",
+          "date": "2027-01-05",
+          "time": "6:30 PM",
+          "endTime": "7:00 PM"
+        },
+        {
+          "id": "sccl-6b0f6da07716d90049f18f55",
+          "title": "Goodnight, Little Storytime",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/events/6b0f6da07716d90049f18f55",
+          "date": "2027-01-12",
+          "time": "6:30 PM",
+          "endTime": "7:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "refreshed": "Families with young children can sing, play, and listen to stories together. Music and movement help children communicate, use their imaginations, and bond with their caregivers. Admission is free, but space is limited. Parking may be hard to find. During storytime, please leave strollers outside the Children's Room, where there's space for only a few. Singing, instruments, and recorded music will make the room noisy. To borrow ear defenders for your child, ask the librarian before storytime begins. The room is usually busy, with many families moving around. Some sessions include activities with soft scarves, weighted beanbags, and other textured items. Children can skip any of these activities. Email charlie.roos@lib.sccgov.org for a digital social story to help your child know what to expect at storytime. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "Families with young children can sing, play, and listen to stories together. Music and movement help children communicate, use their imaginations, and bond with their caregivers. Admission is free, but space is limited. Parking may be hard to find. Please park strollers outside the Children's Room during storytime. Only a few fit in that space. Singing, instruments, and recorded music will make the room noisy. To borrow ear defenders for your child, ask the librarian before storytime begins. The room is usually busy, with many families moving around. Some sessions include activities with soft scarves, weighted beanbags, and other textured items. Children can skip any of these activities. Email charlie.roos@lib.sccgov.org for a digital social story to help your child know what to expect at storytime. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "events": [
+        {
+          "id": "sccl-6a9323931c197d11325bbad4",
+          "title": "Music & Movement Storytime",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/events/6a9323931c197d11325bbad4",
+          "date": "2026-12-15",
+          "time": "10:45 AM",
+          "endTime": "11:15 AM"
+        },
+        {
+          "id": "sccl-6ae64f869dbc2b002c926a9a",
+          "title": "Music & Movement Storytime",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/events/6ae64f869dbc2b002c926a9a",
+          "date": "2027-01-05",
+          "time": "10:30 AM",
+          "endTime": "11:00 AM"
+        },
+        {
+          "id": "sccl-6ae64f869dbc2b002c926a9b",
+          "title": "Music & Movement Storytime",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/events/6ae64f869dbc2b002c926a9b",
+          "date": "2027-01-12",
+          "time": "10:30 AM",
+          "endTime": "11:00 AM"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "refreshed": "Toddlers can listen to stories and sing along. Admission is free, but space is limited. Parking may be hard to find. During storytime, please leave strollers outside the Children's Room, where there's space for only a few. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "Toddlers can listen to stories and sing along. Admission is free, but space is limited. Parking may be hard to find. Please park strollers outside the Children's Room during storytime. Only a few fit in that space. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "events": [
+        {
+          "id": "sccl-6aecd99af9d28050ccb16874",
+          "title": "Toddler Storytime",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/events/6aecd99af9d28050ccb16874",
+          "date": "2026-12-16",
+          "time": "10:30 AM",
+          "endTime": "11:00 AM"
+        },
+        {
+          "id": "sccl-6aee404c9b955d531f7da03d",
+          "title": "Toddler Storytime",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/events/6aee404c9b955d531f7da03d",
+          "date": "2027-01-06",
+          "time": "10:30 AM",
+          "endTime": "11:00 AM"
+        },
+        {
+          "id": "sccl-6aee404c9b955d531f7da03e",
+          "title": "Toddler Storytime",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/events/6aee404c9b955d531f7da03e",
+          "date": "2027-01-13",
+          "time": "10:30 AM",
+          "endTime": "11:00 AM"
+        }
+      ]
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "refreshed": "Drop in at Rinconada Library on Tuesday mornings to get help with a tech issue or learn something new. Staff can show you how to use Libby or Hoopla, access library databases and services, and download and stream content. Get help navigating the City of Palo Alto Library website or downloading and using the new PACL app. You can also ask about Wi-Fi, printing, and email setup. Staff can walk you through computer basics, including how to install and use common apps. Drop-in help excludes repairs to damaged hardware or software. Help is first come, first served. Bring your charged devices and have any passwords you'll need.",
+      "reviewed": "Drop in at Rinconada Library on Tuesday mornings to get help with a tech issue or learn something new. Staff can show you how to use Libby or Hoopla, access library databases and services, and download and stream content. Get help navigating the City of Palo Alto Library website or downloading and using the new PACL app. You can also ask about Wi-Fi, printing, and email setup. Staff can walk you through computer basics, including how to install and use common apps. Drop-in help excludes repairs to damaged hardware or software. Help is first come, first served. Bring your devices fully charged. Make sure you have any passwords you'll need.",
+      "events": [
+        {
+          "id": "paloalto-6abc28e90f56a0002cd4d66e",
+          "title": "Drop-in Tech Help",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6abc28e90f56a0002cd4d66e",
+          "date": "2026-12-22",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "paloalto-6abc28e90f56a0002cd4d66f",
+          "title": "Drop-in Tech Help",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6abc28e90f56a0002cd4d66f",
+          "date": "2026-12-29",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "paloalto-6abc28e90f56a0002cd4d670",
+          "title": "Drop-in Tech Help",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6abc28e90f56a0002cd4d670",
+          "date": "2027-01-05",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "paloalto-6abc28e90f56a0002cd4d671",
+          "title": "Drop-in Tech Help",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6abc28e90f56a0002cd4d671",
+          "date": "2027-01-12",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "paloalto-6abc28e90f56a0002cd4d672",
+          "title": "Drop-in Tech Help",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6abc28e90f56a0002cd4d672",
+          "date": "2027-01-19",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "paloalto-6abc28e90f56a0002cd4d673",
+          "title": "Drop-in Tech Help",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6abc28e90f56a0002cd4d673",
+          "date": "2027-01-26",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "paloalto-6abc28e90f56a0002cd4d674",
+          "title": "Drop-in Tech Help",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6abc28e90f56a0002cd4d674",
+          "date": "2027-02-02",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "paloalto-6abc28e90f56a0002cd4d675",
+          "title": "Drop-in Tech Help",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6abc28e90f56a0002cd4d675",
+          "date": "2027-02-09",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "paloalto-6abc28e90f56a0002cd4d676",
+          "title": "Drop-in Tech Help",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6abc28e90f56a0002cd4d676",
+          "date": "2027-02-16",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "paloalto-6abc28e90f56a0002cd4d677",
+          "title": "Drop-in Tech Help",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6abc28e90f56a0002cd4d677",
+          "date": "2027-02-23",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "paloalto-6abc28e90f56a0002cd4d678",
+          "title": "Drop-in Tech Help",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6abc28e90f56a0002cd4d678",
+          "date": "2027-03-02",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "paloalto-6abc28e90f56a0002cd4d679",
+          "title": "Drop-in Tech Help",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6abc28e90f56a0002cd4d679",
+          "date": "2027-03-09",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "paloalto-6abc28e90f56a0002cd4d67a",
+          "title": "Drop-in Tech Help",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6abc28e90f56a0002cd4d67a",
+          "date": "2027-03-16",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "paloalto-6abc28e90f56a0002cd4d67b",
+          "title": "Drop-in Tech Help",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6abc28e90f56a0002cd4d67b",
+          "date": "2027-03-23",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "paloalto-6abc28e90f56a0002cd4d67c",
+          "title": "Drop-in Tech Help",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6abc28e90f56a0002cd4d67c",
+          "date": "2027-03-30",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "paloalto-6abc28e90f56a0002cd4d67d",
+          "title": "Drop-in Tech Help",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6abc28e90f56a0002cd4d67d",
+          "date": "2027-04-06",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "paloalto-6abc28e90f56a0002cd4d67e",
+          "title": "Drop-in Tech Help",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6abc28e90f56a0002cd4d67e",
+          "date": "2027-04-13",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "paloalto-6abc28e90f56a0002cd4d67f",
+          "title": "Drop-in Tech Help",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6abc28e90f56a0002cd4d67f",
+          "date": "2027-04-20",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "attendanceNote",
+      "refreshed": "Help is first come, first served. Bring your charged devices and have any passwords you'll need.",
+      "reviewed": "Help is first come, first served. Bring your devices fully charged. Make sure you have any passwords you'll need.",
+      "events": [
+        {
+          "id": "paloalto-6abc28e90f56a0002cd4d66e",
+          "title": "Drop-in Tech Help",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6abc28e90f56a0002cd4d66e",
+          "date": "2026-12-22",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "paloalto-6abc28e90f56a0002cd4d66f",
+          "title": "Drop-in Tech Help",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6abc28e90f56a0002cd4d66f",
+          "date": "2026-12-29",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "paloalto-6abc28e90f56a0002cd4d670",
+          "title": "Drop-in Tech Help",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6abc28e90f56a0002cd4d670",
+          "date": "2027-01-05",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "paloalto-6abc28e90f56a0002cd4d671",
+          "title": "Drop-in Tech Help",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6abc28e90f56a0002cd4d671",
+          "date": "2027-01-12",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "paloalto-6abc28e90f56a0002cd4d672",
+          "title": "Drop-in Tech Help",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6abc28e90f56a0002cd4d672",
+          "date": "2027-01-19",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "paloalto-6abc28e90f56a0002cd4d673",
+          "title": "Drop-in Tech Help",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6abc28e90f56a0002cd4d673",
+          "date": "2027-01-26",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "paloalto-6abc28e90f56a0002cd4d674",
+          "title": "Drop-in Tech Help",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6abc28e90f56a0002cd4d674",
+          "date": "2027-02-02",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "paloalto-6abc28e90f56a0002cd4d675",
+          "title": "Drop-in Tech Help",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6abc28e90f56a0002cd4d675",
+          "date": "2027-02-09",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "paloalto-6abc28e90f56a0002cd4d676",
+          "title": "Drop-in Tech Help",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6abc28e90f56a0002cd4d676",
+          "date": "2027-02-16",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "paloalto-6abc28e90f56a0002cd4d677",
+          "title": "Drop-in Tech Help",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6abc28e90f56a0002cd4d677",
+          "date": "2027-02-23",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "paloalto-6abc28e90f56a0002cd4d678",
+          "title": "Drop-in Tech Help",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6abc28e90f56a0002cd4d678",
+          "date": "2027-03-02",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "paloalto-6abc28e90f56a0002cd4d679",
+          "title": "Drop-in Tech Help",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6abc28e90f56a0002cd4d679",
+          "date": "2027-03-09",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "paloalto-6abc28e90f56a0002cd4d67a",
+          "title": "Drop-in Tech Help",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6abc28e90f56a0002cd4d67a",
+          "date": "2027-03-16",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "paloalto-6abc28e90f56a0002cd4d67b",
+          "title": "Drop-in Tech Help",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6abc28e90f56a0002cd4d67b",
+          "date": "2027-03-23",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "paloalto-6abc28e90f56a0002cd4d67c",
+          "title": "Drop-in Tech Help",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6abc28e90f56a0002cd4d67c",
+          "date": "2027-03-30",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "paloalto-6abc28e90f56a0002cd4d67d",
+          "title": "Drop-in Tech Help",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6abc28e90f56a0002cd4d67d",
+          "date": "2027-04-06",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "paloalto-6abc28e90f56a0002cd4d67e",
+          "title": "Drop-in Tech Help",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6abc28e90f56a0002cd4d67e",
+          "date": "2027-04-13",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "paloalto-6abc28e90f56a0002cd4d67f",
+          "title": "Drop-in Tech Help",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6abc28e90f56a0002cd4d67f",
+          "date": "2027-04-20",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Put your engineering skills to work building towers, spaceships, forts, and more with LEGO bricks. Children under 5 must be accompanied by their parents as small LEGO pieces can be choking hazards. No registration required. LEGO is a trademark of the LEGO Group. The LEGO Group does not sponsor, authorize or endorse this event or website.",
+      "reviewed": "Put your engineering skills to work building towers, spaceships, forts, and more with LEGO bricks. Children under 5 must be accompanied by their parents as small LEGO pieces can be choking hazards. No registration required. LEGO is a trademark of the LEGO Group. The LEGO Group does not sponsor, authorize, or endorse this event or website.",
+      "events": [
+        {
+          "id": "sjpl-6a8e20c04cb69d003e2363ec",
+          "title": "LEGO Club",
+          "venue": "Joyce Ellington Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a8e20c04cb69d003e2363ec",
+          "date": "2026-12-15",
+          "time": "4:30 PM",
+          "endTime": "5:30 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Build towers, spaceships and forts from LEGO bricks at a drop-in club with no registration required.",
+      "reviewed": "Build towers, spaceships, and forts from LEGO bricks at a drop-in club with no registration required.",
+      "events": [
+        {
+          "id": "sjpl-6a8e20c04cb69d003e2363ec",
+          "title": "LEGO Club",
+          "venue": "Joyce Ellington Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a8e20c04cb69d003e2363ec",
+          "date": "2026-12-15",
+          "time": "4:30 PM",
+          "endTime": "5:30 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Put your engineering skills to work building towers, spaceships, forts, and more with LEGO bricks. This event is recommended for children ages 5 and older. Small LEGO pieces can be choking hazards for younger children. LEGO is a trademark of the LEGO Group. The LEGO Group does not sponsor, authorize or endorse this event or website.",
+      "reviewed": "Put your engineering skills to work building towers, spaceships, forts, and more with LEGO bricks. This event is recommended for children ages 5 and older. Small LEGO pieces can be choking hazards for younger children. LEGO is a trademark of the LEGO Group. The LEGO Group does not sponsor, authorize, or endorse this event or website.",
+      "events": [
+        {
+          "id": "sjpl-6a36f828c7d3cd580061b599",
+          "title": "LEGO Club",
+          "venue": "Seven Trees Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a36f828c7d3cd580061b599",
+          "date": "2026-12-15",
+          "time": "4:30 PM",
+          "endTime": "5:30 PM"
+        }
+      ]
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "blurb",
+      "refreshed": "Sing, rhyme and listen to stories with Librarian Juliana at a Black History Month family storytime.",
+      "reviewed": "Sing, rhyme, and listen to stories with Librarian Juliana at a Black History Month family storytime.",
+      "events": [
+        {
+          "id": "paloalto-6a3313053e640a440019dd82",
+          "title": "Family Storytime: Celebrate Black History Month!",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6a3313053e640a440019dd82",
+          "date": "2027-02-06",
+          "time": "10:30 AM",
+          "endTime": "11:00 AM"
+        }
+      ]
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "blurb",
+      "refreshed": "Sing, rhyme and read stories with Librarian Juliana at a Saturday family storytime themed around SWANA heritage.",
+      "reviewed": "Sing, rhyme, and read stories with Librarian Juliana at a Saturday family storytime themed around SWANA heritage.",
+      "events": [
+        {
+          "id": "paloalto-6a3313053e640a440019dd8b",
+          "title": "Family Storytime: Celebrate SWANA Heritage Month!",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6a3313053e640a440019dd8b",
+          "date": "2027-04-10",
+          "time": "10:30 AM",
+          "endTime": "11:00 AM"
+        }
+      ]
+    },
+    {
+      "source": "TheatreWorks Silicon Valley",
+      "field": "description",
+      "refreshed": "Karen Zacarías retells a Wild West classic through the voices of people often left out of stories about the American frontier. The play unfolds on Wyoming's vast prairies, where families fighting for their land are pushed to the breaking point by forces determined to drive them out. Bay Area theater veteran Aldo Billingslea plays the cowboy in Shane, a story about the courage it takes to do the right thing.",
+      "reviewed": "Karen Zacarías retells a Wild West classic through the voices of people often left out of stories about the American frontier. The play unfolds on Wyoming's vast prairies, where families fighting for their land are pushed to the breaking point by forces determined to drive them out. Bay Area theater veteran Aldo Billingslea plays the cowboy in \"Shane,\" a story about the courage it takes to do the right thing.",
+      "events": [
+        {
+          "id": "2459bad3ca68",
+          "title": "Shane",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7463/7562",
+          "date": "2027-03-03",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "f12e898f65ab",
+          "title": "Shane",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7463/7563",
+          "date": "2027-03-04",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "933decd9e207",
+          "title": "Shane",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7463/7564",
+          "date": "2027-03-05",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "d6b51ed40e89",
+          "title": "Shane",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7463/7565",
+          "date": "2027-03-06",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "c88014baa72e",
+          "title": "Shane",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7463/7566",
+          "date": "2027-03-07",
+          "time": "1:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "948d0557160a",
+          "title": "Shane",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7463/7568",
+          "date": "2027-03-09",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "53281214bb65",
+          "title": "Shane",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7463/7569",
+          "date": "2027-03-10",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "beb8272e3e6d",
+          "title": "Shane",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7463/7570",
+          "date": "2027-03-11",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "4a95a0e4be02",
+          "title": "Shane",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7463/7571",
+          "date": "2027-03-12",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "1517bf05b5b0",
+          "title": "Shane",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7463/7572",
+          "date": "2027-03-13",
+          "time": "2:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "b82faa0c4fcc",
+          "title": "Shane",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7463/7574",
+          "date": "2027-03-14",
+          "time": "1:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "a44e14c98bab",
+          "title": "Shane",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7463/7575",
+          "date": "2027-03-16",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "1a539de6b064",
+          "title": "Shane",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7463/7576",
+          "date": "2027-03-17",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "622eecd035c1",
+          "title": "Shane",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7463/7577",
+          "date": "2027-03-18",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "952375a47c77",
+          "title": "Shane",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7463/7578",
+          "date": "2027-03-19",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "e53082e6610a",
+          "title": "Shane",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7463/7580",
+          "date": "2027-03-20",
+          "time": "2:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "87ef53247f21",
+          "title": "Shane",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7463/7581",
+          "date": "2027-03-21",
+          "time": "1:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "c5f9e76b17d4",
+          "title": "Shane",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7463/7584",
+          "date": "2027-03-24",
+          "time": "2:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "b30366581ca2",
+          "title": "Shane",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7463/7586",
+          "date": "2027-03-25",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "f5e128c2446d",
+          "title": "Shane",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7463/7587",
+          "date": "2027-03-26",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "7460bdaae58d",
+          "title": "Shane",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7463/7588",
+          "date": "2027-03-27",
+          "time": "2:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "84dc8ce7c6e6",
+          "title": "Shane",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://my.theatreworks.org/7463/7590",
+          "date": "2027-03-28",
+          "time": "1:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "refreshed": "Sing, move and hear stories in English and Spanish, then stay to play with blocks and toys while grownups pick up early literacy tips.",
+      "reviewed": "Sing, move, and hear stories in English and Spanish, then stay to play with blocks and toys while grownups pick up early literacy tips.",
+      "events": [
+        {
+          "id": "inbound-fbb70afcaef23bb4",
+          "title": "Cantos y Cuentos: Bilingual Spanish Storytime",
+          "venue": "Central Park Library - Edinger Room",
+          "url": "https://www.santaclaraca.gov/Home/Components/Calendar/Event/114392/",
+          "date": "2026-12-16",
+          "time": "10:30 AM",
+          "endTime": "11:30 AM"
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "refreshed": "Sing Handel's Messiah with a full orchestra. The audience sings the choruses, and anyone can sing a solo. The program includes all of Part 1 and selections from Parts 2 and 3, including the Hallelujah Chorus.",
+      "reviewed": "Sing Handel's \"Messiah\" with a full orchestra. The audience sings the choruses, and anyone can sing a solo. The program includes all of Part 1 and selections from Parts 2 and 3, including the Hallelujah Chorus.",
+      "events": [
+        {
+          "id": "inbound-6255fc04260442f2",
+          "title": "Schola Cantorum's 60th Annual Messiah Sing",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://tickets.mvcpa.com/eventperformances.asp?evt=801",
+          "date": "2026-12-21",
+          "time": "7:30 PM",
+          "endTime": "9:30 PM"
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "refreshed": "Bayer Ballet Academy presents a family ballet inspired by Hans Christian Andersen's The Snow Queen. Performances are December 19 and 20 at 1:00 p.m. and 6:00 p.m. each day.",
+      "reviewed": "Bayer Ballet Academy presents a family ballet inspired by Hans Christian Andersen's \"The Snow Queen.\" Performances are December 19 and 20 at 1:00 p.m. and 6:00 p.m. each day.",
+      "events": [
+        {
+          "id": "inbound-22e89558accb1209",
+          "title": "The Snow Queen (Bayer Ballet)",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://tickets.mvcpa.com/eventperformances.asp?evt=805",
+          "date": "2026-12-19",
+          "time": "1:00 PM",
+          "endTime": "3:30 PM"
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "refreshed": "Watch Bayer Ballet Academy perform a family ballet inspired by Hans Christian Andersen's The Snow Queen.",
+      "reviewed": "Watch Bayer Ballet Academy perform a family ballet inspired by Hans Christian Andersen's \"The Snow Queen.\"",
+      "events": [
+        {
+          "id": "inbound-22e89558accb1209",
+          "title": "The Snow Queen (Bayer Ballet)",
+          "venue": "Mountain View Center for the Performing Arts",
+          "url": "https://tickets.mvcpa.com/eventperformances.asp?evt=805",
+          "date": "2026-12-19",
+          "time": "1:00 PM",
+          "endTime": "3:30 PM"
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "refreshed": "Exhibition co-curator Marci Kwon, co-director of the Asian American Art Initiative, leads a special tour of Patty Chang: surfacing, an exhibition about the ocean.",
+      "reviewed": "Exhibition co-curator Marci Kwon, co-director of the Asian American Art Initiative, leads a special tour of \"Patty Chang: surfacing,\" an exhibition about the ocean.",
+      "events": [
+        {
+          "id": "inbound-6d76cfb9bf3932be",
+          "title": "Special Tour of Patty Chang: surfacing with Marci Kwon",
+          "venue": "Anderson Collection at Stanford University",
+          "url": "https://events.stanford.edu/event/curator-led-talk-surfacing-dec",
+          "date": "2026-12-14",
+          "time": "1:00 PM",
+          "endTime": "2:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "refreshed": "Tour Patty Chang: surfacing, an exhibition about the ocean, with co-curator Marci Kwon.",
+      "reviewed": "Tour \"Patty Chang: surfacing,\" an exhibition about the ocean, with co-curator Marci Kwon.",
+      "events": [
+        {
+          "id": "inbound-6d76cfb9bf3932be",
+          "title": "Special Tour of Patty Chang: surfacing with Marci Kwon",
+          "venue": "Anderson Collection at Stanford University",
+          "url": "https://events.stanford.edu/event/curator-led-talk-surfacing-dec",
+          "date": "2026-12-14",
+          "time": "1:00 PM",
+          "endTime": "2:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "Ticketmaster",
+      "field": "description",
+      "refreshed": "See life-size dinosaurs, dig for fossils and build with bricks at the Santa Clara County Fairgrounds. Choose an entry time when buying tickets.",
+      "reviewed": "See life-size dinosaurs, dig for fossils, and build with bricks at the Santa Clara County Fairgrounds. Choose an entry time when buying tickets.",
+      "events": [
+        {
+          "id": "tm-LvZ18QlfXjJY9siiUAmT9",
+          "title": "Jurassic Quest – San Jose, CA",
+          "venue": "Santa Clara County Fairgrounds",
+          "url": "https://www.universe.com/events/jurassic-quest-san-jose-ca-santa-clara-county-fairgrounds-tickets-XGBKF2?ref=ticketmaster",
+          "date": "2027-01-22",
+          "time": "1:00 PM",
+          "endTime": "6:00 PM"
+        },
+        {
+          "id": "tm-LvZ18QlfXjlcFFH10U40a",
+          "title": "Jurassic Quest – San Jose, CA",
+          "venue": "Santa Clara County Fairgrounds",
+          "url": "https://www.universe.com/events/jurassic-quest-san-jose-ca-santa-clara-county-fairgrounds-tickets-XGBKF2?ref=ticketmaster",
+          "date": "2027-01-23",
+          "time": "8:00 AM",
+          "endTime": "8:00 PM"
+        },
+        {
+          "id": "tm-LvZ18QlfXjlcFFH10U408",
+          "title": "Jurassic Quest – San Jose, CA",
+          "venue": "Santa Clara County Fairgrounds",
+          "url": "https://www.universe.com/events/jurassic-quest-san-jose-ca-santa-clara-county-fairgrounds-tickets-XGBKF2?ref=ticketmaster",
+          "date": "2027-01-24",
+          "time": "9:00 AM",
+          "endTime": "5:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "Ticketmaster",
+      "field": "blurb",
+      "refreshed": "See life-size dinosaurs, dig for fossils and build with bricks at the Santa Clara County Fairgrounds.",
+      "reviewed": "See life-size dinosaurs, dig for fossils, and build with bricks at the Santa Clara County Fairgrounds.",
+      "events": [
+        {
+          "id": "tm-LvZ18QlfXjJY9siiUAmT9",
+          "title": "Jurassic Quest – San Jose, CA",
+          "venue": "Santa Clara County Fairgrounds",
+          "url": "https://www.universe.com/events/jurassic-quest-san-jose-ca-santa-clara-county-fairgrounds-tickets-XGBKF2?ref=ticketmaster",
+          "date": "2027-01-22",
+          "time": "1:00 PM",
+          "endTime": "6:00 PM"
+        },
+        {
+          "id": "tm-LvZ18QlfXjlcFFH10U40a",
+          "title": "Jurassic Quest – San Jose, CA",
+          "venue": "Santa Clara County Fairgrounds",
+          "url": "https://www.universe.com/events/jurassic-quest-san-jose-ca-santa-clara-county-fairgrounds-tickets-XGBKF2?ref=ticketmaster",
+          "date": "2027-01-23",
+          "time": "8:00 AM",
+          "endTime": "8:00 PM"
+        },
+        {
+          "id": "tm-LvZ18QlfXjlcFFH10U408",
+          "title": "Jurassic Quest – San Jose, CA",
+          "venue": "Santa Clara County Fairgrounds",
+          "url": "https://www.universe.com/events/jurassic-quest-san-jose-ca-santa-clara-county-fairgrounds-tickets-XGBKF2?ref=ticketmaster",
+          "date": "2027-01-24",
+          "time": "9:00 AM",
+          "endTime": "5:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Theaters",
+      "field": "description",
+      "refreshed": "Luka Sulic, an internationally acclaimed cellist, composer, and former member of the global phenomenon 2CELLOS, announces the release of his new album, Road to Joy, arriving December 18, 2026.",
+      "reviewed": "Luka Sulic, an internationally acclaimed cellist, composer, and former member of the global phenomenon 2CELLOS, announces the release of his new album, \"Road to Joy,\" arriving December 18, 2026.",
+      "events": [
+        {
+          "id": "sanjosetheaters-90b3577a871e54c2",
+          "title": "Luka Sulic (formerly of 2CELLOS)",
+          "venue": "California Theatre",
+          "url": "https://www.sanjose.org/theaters/events/luka-sulic-2cellos",
+          "date": "2027-05-12",
+          "time": "8:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "San Jose Theaters",
+      "field": "blurb",
+      "refreshed": "Hear cellist and composer Luka Sulic, formerly of 2CELLOS, perform at the California Theatre as he promotes his album Road to Joy.",
+      "reviewed": "Hear cellist and composer Luka Sulic, formerly of 2CELLOS, perform at the California Theatre as he promotes his album \"Road to Joy.\"",
+      "events": [
+        {
+          "id": "sanjosetheaters-90b3577a871e54c2",
+          "title": "Luka Sulic (formerly of 2CELLOS)",
+          "venue": "California Theatre",
+          "url": "https://www.sanjose.org/theaters/events/luka-sulic-2cellos",
+          "date": "2027-05-12",
+          "time": "8:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "refreshed": "From February 16 to 21, 2027, Broadway San Jose presents Mrs. Doubtfire, a touring musical comedy based on the film. Tickets go on sale to the general public on December 4, 2026, at 12 PM PST.",
+      "reviewed": "From February 16 to 21, 2027, Broadway San Jose presents \"Mrs. Doubtfire,\" a touring musical comedy based on the film. Tickets go on sale to the general public on December 4, 2026, at 12 PM PST.",
+      "events": [
+        {
+          "id": "inbound-5b9a8e7d3415c5de",
+          "title": "Mrs. Doubtfire at Broadway San Jose",
+          "venue": "San Jose Center for the Performing Arts",
+          "url": "https://broadwaysanjose.com/shows/mrs-doubtfire/",
+          "date": "2027-02-16",
+          "time": "7:30 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "refreshed": "See the touring musical comedy Mrs. Doubtfire, based on the film, at the San Jose Center for the Performing Arts.",
+      "reviewed": "See the touring musical comedy \"Mrs. Doubtfire,\" based on the film, at the San Jose Center for the Performing Arts.",
+      "events": [
+        {
+          "id": "inbound-5b9a8e7d3415c5de",
+          "title": "Mrs. Doubtfire at Broadway San Jose",
+          "venue": "San Jose Center for the Performing Arts",
+          "url": "https://broadwaysanjose.com/shows/mrs-doubtfire/",
+          "date": "2027-02-16",
+          "time": "7:30 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "City of Campbell",
+      "field": "description",
+      "refreshed": "World Ballet Company performs The Nutcracker at Campbell's Heritage Theatre.",
+      "reviewed": "World Ballet Company performs \"The Nutcracker\" at Campbell's Heritage Theatre.",
+      "events": [
+        {
+          "id": "campbell-8eaf1b15a431ae8c",
+          "title": "World Ballet Company: The Nutcracker",
+          "venue": "Heritage Theatre",
+          "url": "https://www.campbellca.gov/Calendar.aspx?EID=3974",
+          "date": "2026-12-16",
+          "time": "7:00 PM",
+          "endTime": "9:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "City of Campbell",
+      "field": "blurb",
+      "refreshed": "Watch World Ballet Company perform The Nutcracker on the Heritage Theatre stage in Campbell.",
+      "reviewed": "Watch World Ballet Company perform \"The Nutcracker\" on the Heritage Theatre stage in Campbell.",
+      "events": [
+        {
+          "id": "campbell-8eaf1b15a431ae8c",
+          "title": "World Ballet Company: The Nutcracker",
+          "venue": "Heritage Theatre",
+          "url": "https://www.campbellca.gov/Calendar.aspx?EID=3974",
+          "date": "2026-12-16",
+          "time": "7:00 PM",
+          "endTime": "9:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "Ticketmaster",
+      "field": "description",
+      "refreshed": "Die Laughing Productions presents The Answer Is Murder 2, an interactive comedy whodunit packed with pop-culture trivia, unexpected twists, and plenty of laughs.",
+      "reviewed": "Die Laughing Productions presents \"The Answer Is Murder 2,\" an interactive comedy whodunit packed with pop-culture trivia, unexpected twists, and plenty of laughs.",
+      "events": [
+        {
+          "id": "tm-rZ7HnEZ1Afukb7",
+          "title": "The Answer Is Murder 2: Trivia Night Meets Murder Mystery",
+          "venue": "San Jose Improv",
+          "url": "https://www.ticketweb.com/event/the-answer-is-murder-2-san-jose-improv-tickets/14346604",
+          "date": "2027-02-21",
+          "time": "2:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "Opera San José",
+      "field": "description",
+      "refreshed": "General Director Shawna Lucey leads a new production of John Adams's Doctor Atomic at the California Theatre.",
+      "reviewed": "General Director Shawna Lucey leads a new production of John Adams's \"Doctor Atomic\" at the California Theatre.",
+      "events": [
+        {
+          "id": "c500f492f281",
+          "title": "Doctor Atomic",
+          "venue": "California Theatre",
+          "url": "https://www.operasj.org/event/doctor-atomic",
+          "date": "2027-02-14",
+          "time": "2:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "e42f9a4dc119",
+          "title": "Doctor Atomic",
+          "venue": "California Theatre",
+          "url": "https://www.operasj.org/event/doctor-atomic-2",
+          "date": "2027-02-19",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "fe8835b50cb2",
+          "title": "Doctor Atomic",
+          "venue": "California Theatre",
+          "url": "https://www.operasj.org/event/doctor-atomic-3",
+          "date": "2027-02-21",
+          "time": "2:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "604806f14dfd",
+          "title": "Doctor Atomic",
+          "venue": "California Theatre",
+          "url": "https://www.operasj.org/event/doctor-atomic-4",
+          "date": "2027-02-26",
+          "time": "7:30 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "San Jose Theaters",
+      "field": "description",
+      "refreshed": "My Very First Nutcracker is a special one-act presentation of The San Jose Nutcracker. It's ideal for families with toddlers, preschoolers, and young children.",
+      "reviewed": "\"My Very First Nutcracker\" is a one-act version of \"The San Jose Nutcracker.\" It's ideal for families with toddlers, preschoolers, and young children.",
+      "events": [
+        {
+          "id": "sanjosetheaters-d94dc81819a3f596",
+          "title": "My Very First Nutcracker – New Ballet & Symphony San Jose",
+          "venue": "California Theatre",
+          "url": "https://www.sanjose.org/theaters/events/my-very-first-nutcracker-new-ballet-symphony-san-jose",
+          "date": "2026-12-20",
+          "time": "11:00 AM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-e1664cd91f0102bd",
+          "title": "My Very First Nutcracker – New Ballet & Symphony San Jose",
+          "venue": "California Theatre",
+          "url": "https://www.sanjose.org/theaters/events/my-very-first-nutcracker-new-ballet-symphony-san-jose",
+          "date": "2026-12-22",
+          "time": "11:00 AM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-bda1016ff6895d30",
+          "title": "My Very First Nutcracker – New Ballet & Symphony San Jose",
+          "venue": "California Theatre",
+          "url": "https://www.sanjose.org/theaters/events/my-very-first-nutcracker-new-ballet-symphony-san-jose",
+          "date": "2026-12-23",
+          "time": "11:00 AM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-1919416af2d8500e",
+          "title": "My Very First Nutcracker – New Ballet & Symphony San Jose",
+          "venue": "California Theatre",
+          "url": "https://www.sanjose.org/theaters/events/my-very-first-nutcracker-new-ballet-symphony-san-jose",
+          "date": "2026-12-27",
+          "time": "11:00 AM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "San Jose Theaters",
+      "field": "blurb",
+      "refreshed": "Bring young kids to a short, family-friendly version of The San Jose Nutcracker at the California Theatre.",
+      "reviewed": "Bring young kids to a short, family-friendly version of \"The San Jose Nutcracker\" at the California Theatre.",
+      "events": [
+        {
+          "id": "sanjosetheaters-d94dc81819a3f596",
+          "title": "My Very First Nutcracker – New Ballet & Symphony San Jose",
+          "venue": "California Theatre",
+          "url": "https://www.sanjose.org/theaters/events/my-very-first-nutcracker-new-ballet-symphony-san-jose",
+          "date": "2026-12-20",
+          "time": "11:00 AM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-e1664cd91f0102bd",
+          "title": "My Very First Nutcracker – New Ballet & Symphony San Jose",
+          "venue": "California Theatre",
+          "url": "https://www.sanjose.org/theaters/events/my-very-first-nutcracker-new-ballet-symphony-san-jose",
+          "date": "2026-12-22",
+          "time": "11:00 AM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-bda1016ff6895d30",
+          "title": "My Very First Nutcracker – New Ballet & Symphony San Jose",
+          "venue": "California Theatre",
+          "url": "https://www.sanjose.org/theaters/events/my-very-first-nutcracker-new-ballet-symphony-san-jose",
+          "date": "2026-12-23",
+          "time": "11:00 AM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-1919416af2d8500e",
+          "title": "My Very First Nutcracker – New Ballet & Symphony San Jose",
+          "venue": "California Theatre",
+          "url": "https://www.sanjose.org/theaters/events/my-very-first-nutcracker-new-ballet-symphony-san-jose",
+          "date": "2026-12-27",
+          "time": "11:00 AM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "San Jose Theaters",
+      "field": "blurb",
+      "refreshed": "See New Ballet perform The San Jose Nutcracker in full at the California Theatre, with live music by Symphony San Jose.",
+      "reviewed": "See New Ballet perform \"The San Jose Nutcracker\" in full at the California Theatre, with live music by Symphony San Jose.",
+      "events": [
+        {
+          "id": "sanjosetheaters-6e218d0fe18c2baf",
+          "title": "The San Jose Nutcracker",
+          "venue": "California Theatre",
+          "url": "https://www.sanjose.org/theaters/events/san-jose-nutcracker",
+          "date": "2026-12-19",
+          "time": "2:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-06d667524daf4bf1",
+          "title": "The San Jose Nutcracker",
+          "venue": "California Theatre",
+          "url": "https://www.sanjose.org/theaters/events/san-jose-nutcracker",
+          "date": "2026-12-19",
+          "time": "7:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-2b4fc798579a3801",
+          "title": "The San Jose Nutcracker",
+          "venue": "California Theatre",
+          "url": "https://www.sanjose.org/theaters/events/san-jose-nutcracker",
+          "date": "2026-12-20",
+          "time": "2:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-1e1aa4d34b77647d",
+          "title": "The San Jose Nutcracker",
+          "venue": "California Theatre",
+          "url": "https://www.sanjose.org/theaters/events/san-jose-nutcracker",
+          "date": "2026-12-22",
+          "time": "2:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-141b022d3663c0c4",
+          "title": "The San Jose Nutcracker",
+          "venue": "California Theatre",
+          "url": "https://www.sanjose.org/theaters/events/san-jose-nutcracker",
+          "date": "2026-12-23",
+          "time": "2:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-f69828ca716e2c78",
+          "title": "The San Jose Nutcracker",
+          "venue": "California Theatre",
+          "url": "https://www.sanjose.org/theaters/events/san-jose-nutcracker",
+          "date": "2026-12-26",
+          "time": "2:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-c87fe4a921af5036",
+          "title": "The San Jose Nutcracker",
+          "venue": "California Theatre",
+          "url": "https://www.sanjose.org/theaters/events/san-jose-nutcracker",
+          "date": "2026-12-26",
+          "time": "7:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-eda012d6702a19e5",
+          "title": "The San Jose Nutcracker",
+          "venue": "California Theatre",
+          "url": "https://www.sanjose.org/theaters/events/san-jose-nutcracker",
+          "date": "2026-12-27",
+          "time": "2:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "refreshed": "Fingerstyle guitarists Don Ross and Julie Malía perform music from their collaborative album Same Sky. Tickets are available through Stanford Live.",
+      "reviewed": "Fingerstyle guitarists Don Ross and Julie Malía perform music from their collaborative album \"Same Sky.\" Tickets are available through Stanford Live.",
+      "events": [
+        {
+          "id": "inbound-2dc67e24ee371e12",
+          "title": "Don Ross & Julie Malía: Same Sky Album Concert",
+          "venue": "The Studio",
+          "url": "https://live.stanford.edu/events/26-27season/studio/don-ross-and-julie-malia/",
+          "date": "2027-01-16",
+          "time": "7:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "San Jose Theaters",
+      "field": "description",
+      "refreshed": "From the creators of the global hit Avatar: The Last Airbender in Concert comes the next chapter – The Legend of Korra in Concert.",
+      "reviewed": "The creators of \"Avatar: The Last Airbender in Concert\" return with \"The Legend of Korra in Concert.\"",
+      "events": [
+        {
+          "id": "sanjosetheaters-744c6c9503fe4c25",
+          "title": "The Legend of Korra in Concert",
+          "venue": "Center for the Performing Arts",
+          "url": "https://www.sanjose.org/theaters/events/legend-korra-concert",
+          "date": "2027-01-23",
+          "time": "7:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "refreshed": "Puppet Art Theater performs Jack and the Beanstalk. Seating is limited and available on a first-come, first-served basis.",
+      "reviewed": "Puppet Art Theater performs \"Jack and the Beanstalk.\" Seating is limited and available on a first-come, first-served basis.",
+      "events": [
+        {
+          "id": "inbound-e74cbd9a251a9baf",
+          "title": "Puppet Art Theater: Jack and the Beanstalk",
+          "venue": "Central Park Library",
+          "url": "https://www.sclibrary.org/Home/Components/Calendar/Event/115173/67?curm=12&cury=2026",
+          "date": "2026-12-21",
+          "time": "2:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "San Jose Theaters",
+      "field": "description",
+      "refreshed": "NorCal Academy of Performing Arts presents Disney's Frozen: The Broadway Musical. Don't let winter freeze your holiday spirit!",
+      "reviewed": "NorCal Academy of Performing Arts presents Disney's \"Frozen: The Broadway Musical.\" Don't let winter freeze your holiday spirit!",
+      "events": [
+        {
+          "id": "sanjosetheaters-75b2098cccc76d12",
+          "title": "Disney's Frozen",
+          "venue": "Montgomery Theater",
+          "url": "https://www.sanjose.org/theaters/events/disneys-frozen",
+          "date": "2026-12-17",
+          "time": "7:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-c13b854c010b5d28",
+          "title": "Disney's Frozen",
+          "venue": "Montgomery Theater",
+          "url": "https://www.sanjose.org/theaters/events/disneys-frozen",
+          "date": "2026-12-18",
+          "time": "7:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-14ac1b8b2c9a3b35",
+          "title": "Disney's Frozen",
+          "venue": "Montgomery Theater",
+          "url": "https://www.sanjose.org/theaters/events/disneys-frozen",
+          "date": "2026-12-19",
+          "time": "1:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-cd3694859c8f0cfe",
+          "title": "Disney's Frozen",
+          "venue": "Montgomery Theater",
+          "url": "https://www.sanjose.org/theaters/events/disneys-frozen",
+          "date": "2026-12-19",
+          "time": "7:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-8dcb40e8cdd5616f",
+          "title": "Disney's Frozen",
+          "venue": "Montgomery Theater",
+          "url": "https://www.sanjose.org/theaters/events/disneys-frozen",
+          "date": "2026-12-20",
+          "time": "1:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-a75f0cd47d2279eb",
+          "title": "Disney's Frozen",
+          "venue": "Montgomery Theater",
+          "url": "https://www.sanjose.org/theaters/events/disneys-frozen",
+          "date": "2026-12-20",
+          "time": "6:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "refreshed": "Storytime features Raffi's Baby Beluga. In the story, a playful baby whale splashes and sings with ocean friends.",
+      "reviewed": "Storytime features Raffi's \"Baby Beluga.\" In the story, a playful baby whale splashes and sings with ocean friends.",
+      "events": [
+        {
+          "id": "inbound-a5d6f18e9e4f1f68",
+          "title": "All-Ages Storytime: Baby Beluga",
+          "venue": "Brandenburg Theatre",
+          "url": "https://www.cdm.org/recurring-event/all-ages-storytime/",
+          "date": "2026-12-15",
+          "time": "11:30 AM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "refreshed": "Listen to a reading of Raffi's Baby Beluga, the story of a playful baby whale splashing and singing with ocean friends.",
+      "reviewed": "Listen to a reading of Raffi's \"Baby Beluga,\" the story of a playful baby whale splashing and singing with ocean friends.",
+      "events": [
+        {
+          "id": "inbound-a5d6f18e9e4f1f68",
+          "title": "All-Ages Storytime: Baby Beluga",
+          "venue": "Brandenburg Theatre",
+          "url": "https://www.cdm.org/recurring-event/all-ages-storytime/",
+          "date": "2026-12-15",
+          "time": "11:30 AM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "Ticketmaster",
+      "field": "description",
+      "refreshed": "Wild Kratts Live 2.0 is a theatrical stage show based on the hit animated television series Wild Kratts.",
+      "reviewed": "\"Wild Kratts Live! 2.0\" is a stage show based on the animated TV series \"Wild Kratts.\"",
+      "events": [
+        {
+          "id": "tm-G5vYZ_onRX7DO",
+          "title": "Wild Kratts Live! 2.0 - Activate Creature Power!",
+          "venue": "San Jose Center for the Performing Arts",
+          "url": "https://www.ticketmaster.com/wild-kratts-live-20-activate-creature-san-jose-california-01-24-2027/event/1C00651AAFF84EE0",
+          "date": "2027-01-24",
+          "time": "1:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "tm-G5vYZ_onY57TB",
+          "title": "Wild Kratts Live! 2.0 - Activate Creature Power!",
+          "venue": "San Jose Center for the Performing Arts",
+          "url": "https://www.ticketmaster.com/wild-kratts-live-20-activate-creature-san-jose-california-01-24-2027/event/1C00651AB02C4FFA",
+          "date": "2027-01-24",
+          "time": "5:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "Ticketmaster",
+      "field": "blurb",
+      "refreshed": "Watch Wild Kratts Live 2.0, a stage show based on the animated series, at the San Jose Center for the Performing Arts.",
+      "reviewed": "Watch \"Wild Kratts Live! 2.0,\" a stage show based on the animated series, at the San Jose Center for the Performing Arts.",
+      "events": [
+        {
+          "id": "tm-G5vYZ_onRX7DO",
+          "title": "Wild Kratts Live! 2.0 - Activate Creature Power!",
+          "venue": "San Jose Center for the Performing Arts",
+          "url": "https://www.ticketmaster.com/wild-kratts-live-20-activate-creature-san-jose-california-01-24-2027/event/1C00651AAFF84EE0",
+          "date": "2027-01-24",
+          "time": "1:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "tm-G5vYZ_onY57TB",
+          "title": "Wild Kratts Live! 2.0 - Activate Creature Power!",
+          "venue": "San Jose Center for the Performing Arts",
+          "url": "https://www.ticketmaster.com/wild-kratts-live-20-activate-creature-san-jose-california-01-24-2027/event/1C00651AB02C4FFA",
+          "date": "2027-01-24",
+          "time": "5:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "San Jose Theaters",
+      "field": "description",
+      "refreshed": "The Thorn tells the epic story of God's love for the world and the spiritual battle for all humanity.",
+      "reviewed": "\"The Thorn\" tells the epic story of God's love for the world and the spiritual battle for all humanity.",
+      "events": [
+        {
+          "id": "sanjosetheaters-fdbade5122f80d25",
+          "title": "The Thorn",
+          "venue": "Center for the Performing Arts",
+          "url": "https://www.sanjose.org/theaters/events/thorn",
+          "date": "2027-04-13",
+          "time": "7:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-d42466a143b73cac",
+          "title": "The Thorn",
+          "venue": "Center for the Performing Arts",
+          "url": "https://www.sanjose.org/theaters/events/thorn",
+          "date": "2027-04-14",
+          "time": "7:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "Ticketmaster",
+      "field": "description",
+      "refreshed": "A Magical Cirque Christmas is a dazzling holiday variety show that captivates audiences of all ages.",
+      "reviewed": "\"A Magical Cirque Christmas\" is a holiday variety show for all ages.",
+      "events": [
+        {
+          "id": "tm-G5vYZ_CUAgP-H",
+          "title": "A Magical Cirque Christmas (Touring)",
+          "venue": "San Jose Center for the Performing Arts",
+          "url": "https://www.ticketmaster.com/a-magical-cirque-christmas-touring-san-jose-california-12-16-2026/event/1C0064ED85D6587C",
+          "date": "2026-12-16",
+          "time": "7:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "tm-G5vYZ_CUAMAxA",
+          "title": "A Magical Cirque Christmas (Touring)",
+          "venue": "San Jose Center for the Performing Arts",
+          "url": "https://www.ticketmaster.com/a-magical-cirque-christmas-touring-san-jose-california-12-17-2026/event/1C0064ED85DC5885",
+          "date": "2026-12-17",
+          "time": "7:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "Ticketmaster",
+      "field": "blurb",
+      "refreshed": "Watch acrobats and performers bring holiday flair to the stage in A Magical Cirque Christmas.",
+      "reviewed": "Watch acrobats and performers bring holiday flair to the stage in \"A Magical Cirque Christmas.\"",
+      "events": [
+        {
+          "id": "tm-G5vYZ_CUAgP-H",
+          "title": "A Magical Cirque Christmas (Touring)",
+          "venue": "San Jose Center for the Performing Arts",
+          "url": "https://www.ticketmaster.com/a-magical-cirque-christmas-touring-san-jose-california-12-16-2026/event/1C0064ED85D6587C",
+          "date": "2026-12-16",
+          "time": "7:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "tm-G5vYZ_CUAMAxA",
+          "title": "A Magical Cirque Christmas (Touring)",
+          "venue": "San Jose Center for the Performing Arts",
+          "url": "https://www.ticketmaster.com/a-magical-cirque-christmas-touring-san-jose-california-12-17-2026/event/1C0064ED85DC5885",
+          "date": "2026-12-17",
+          "time": "7:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "Ticketmaster",
+      "field": "blurb",
+      "refreshed": "See Trixie Mattel and Katya Zamolodchikova perform The Bald and the Beautiful live.",
+      "reviewed": "See Trixie Mattel and Katya Zamolodchikova perform \"The Bald and the Beautiful\" live.",
+      "events": [
+        {
+          "id": "sanjosetheaters-d41036745b3bc769",
+          "title": "The Bald and the Beautiful Live: Very Bald, Very Beautiful",
+          "venue": "Center for the Performing Arts",
+          "url": "https://www.ticketmaster.com/the-bald-and-the-beautiful-live-san-jose-california-03-20-2027/event/1C0064F195F0B0D1",
+          "date": "2027-03-20",
+          "time": "7:30 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "Ticketmaster",
+      "field": "description",
+      "refreshed": "The award-winning international musical The Bodyguard returns.",
+      "reviewed": "The award-winning international musical \"The Bodyguard\" returns.",
+      "events": [
+        {
+          "id": "tm-G5vYZ_oTaIkNH",
+          "title": "The Bodyguard (Touring)",
+          "venue": "San Jose Center for the Performing Arts",
+          "url": "https://www.ticketmaster.com/the-bodyguard-touring-san-jose-california-02-02-2027/event/1C00651FC9A068FC",
+          "date": "2027-02-02",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "tm-G5vYZ_oTatJ0h",
+          "title": "The Bodyguard (Touring)",
+          "venue": "San Jose Center for the Performing Arts",
+          "url": "https://www.ticketmaster.com/the-bodyguard-touring-san-jose-california-02-03-2027/event/1C00651FC9A6691B",
+          "date": "2027-02-03",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "tm-G5vYZ_oTanJ0H",
+          "title": "The Bodyguard (Touring)",
+          "venue": "San Jose Center for the Performing Arts",
+          "url": "https://www.ticketmaster.com/the-bodyguard-touring-san-jose-california-02-04-2027/event/1C00651FC9AA693C",
+          "date": "2027-02-04",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "tm-G5vYZ_oTaikPp",
+          "title": "The Bodyguard (Touring)",
+          "venue": "San Jose Center for the Performing Arts",
+          "url": "https://www.ticketmaster.com/the-bodyguard-touring-san-jose-california-02-05-2027/event/1C00651FC9B06956",
+          "date": "2027-02-05",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "tm-G5vYZ_oTacpPM",
+          "title": "The Bodyguard (Touring)",
+          "venue": "San Jose Center for the Performing Arts",
+          "url": "https://www.ticketmaster.com/the-bodyguard-touring-san-jose-california-02-06-2027/event/1C00651FC9B56977",
+          "date": "2027-02-06",
+          "time": "2:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "tm-G5vYZ_oTamUJ9",
+          "title": "The Bodyguard (Touring)",
+          "venue": "San Jose Center for the Performing Arts",
+          "url": "https://www.ticketmaster.com/the-bodyguard-touring-san-jose-california-02-06-2027/event/1C00651FC9BB6997",
+          "date": "2027-02-06",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "tm-G5vYZ_oTaYkJz",
+          "title": "The Bodyguard (Touring)",
+          "venue": "San Jose Center for the Performing Arts",
+          "url": "https://www.ticketmaster.com/the-bodyguard-touring-san-jose-california-02-07-2027/event/1C00651FC9C069B8",
+          "date": "2027-02-07",
+          "time": "1:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "Ticketmaster",
+      "field": "blurb",
+      "refreshed": "See the touring stage musical The Bodyguard at the San Jose Center for the Performing Arts.",
+      "reviewed": "See the touring stage musical \"The Bodyguard\" at the San Jose Center for the Performing Arts.",
+      "events": [
+        {
+          "id": "tm-G5vYZ_oTaIkNH",
+          "title": "The Bodyguard (Touring)",
+          "venue": "San Jose Center for the Performing Arts",
+          "url": "https://www.ticketmaster.com/the-bodyguard-touring-san-jose-california-02-02-2027/event/1C00651FC9A068FC",
+          "date": "2027-02-02",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "tm-G5vYZ_oTatJ0h",
+          "title": "The Bodyguard (Touring)",
+          "venue": "San Jose Center for the Performing Arts",
+          "url": "https://www.ticketmaster.com/the-bodyguard-touring-san-jose-california-02-03-2027/event/1C00651FC9A6691B",
+          "date": "2027-02-03",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "tm-G5vYZ_oTanJ0H",
+          "title": "The Bodyguard (Touring)",
+          "venue": "San Jose Center for the Performing Arts",
+          "url": "https://www.ticketmaster.com/the-bodyguard-touring-san-jose-california-02-04-2027/event/1C00651FC9AA693C",
+          "date": "2027-02-04",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "tm-G5vYZ_oTaikPp",
+          "title": "The Bodyguard (Touring)",
+          "venue": "San Jose Center for the Performing Arts",
+          "url": "https://www.ticketmaster.com/the-bodyguard-touring-san-jose-california-02-05-2027/event/1C00651FC9B06956",
+          "date": "2027-02-05",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "tm-G5vYZ_oTacpPM",
+          "title": "The Bodyguard (Touring)",
+          "venue": "San Jose Center for the Performing Arts",
+          "url": "https://www.ticketmaster.com/the-bodyguard-touring-san-jose-california-02-06-2027/event/1C00651FC9B56977",
+          "date": "2027-02-06",
+          "time": "2:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "tm-G5vYZ_oTamUJ9",
+          "title": "The Bodyguard (Touring)",
+          "venue": "San Jose Center for the Performing Arts",
+          "url": "https://www.ticketmaster.com/the-bodyguard-touring-san-jose-california-02-06-2027/event/1C00651FC9BB6997",
+          "date": "2027-02-06",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "tm-G5vYZ_oTaYkJz",
+          "title": "The Bodyguard (Touring)",
+          "venue": "San Jose Center for the Performing Arts",
+          "url": "https://www.ticketmaster.com/the-bodyguard-touring-san-jose-california-02-07-2027/event/1C00651FC9C069B8",
+          "date": "2027-02-07",
+          "time": "1:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "San Jose Theaters",
+      "field": "blurb",
+      "refreshed": "Symphony San Jose celebrates its 25th anniversary season with Ode to Joy at the California Theatre.",
+      "reviewed": "Symphony San Jose celebrates its 25th anniversary season with \"Ode to Joy\" at the California Theatre.",
+      "events": [
+        {
+          "id": "sanjosetheaters-1f89e4ed00a61238",
+          "title": "Ode to Joy – Symphony San Jose",
+          "venue": "California Theatre",
+          "url": "https://www.sanjose.org/theaters/events/ode-joy-symphony-san-jose",
+          "date": "2027-06-05",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-92ad6620b3e3b4d9",
+          "title": "Ode to Joy – Symphony San Jose",
+          "venue": "California Theatre",
+          "url": "https://www.sanjose.org/theaters/events/ode-joy-symphony-san-jose",
+          "date": "2027-06-06",
+          "time": "2:30 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "San Jose Theaters",
+      "field": "description",
+      "refreshed": "The Simon & Garfunkel Story is touring North America again this year!",
+      "reviewed": "\"The Simon & Garfunkel Story\" is touring North America again this year!",
+      "events": [
+        {
+          "id": "sanjosetheaters-7cb840078758fc97",
+          "title": "The Simon & Garfunkel Story",
+          "venue": "Center for the Performing Arts",
+          "url": "https://www.sanjose.org/theaters/events/simon-garfunkel-story",
+          "date": "2027-02-24",
+          "time": "7:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "Ticketmaster",
+      "field": "blurb",
+      "refreshed": "See Mrs. Doubtfire, a touring musical comedy about what people do to stay together, at the San Jose Center for the Performing Arts.",
+      "reviewed": "See \"Mrs. Doubtfire,\" a touring musical comedy about what people do to stay together, at the San Jose Center for the Performing Arts.",
+      "events": [
+        {
+          "id": "tm-G5vYZ_KJfKi9r",
+          "title": "Mrs. Doubtfire (Touring)",
+          "venue": "San Jose Center for the Performing Arts",
+          "url": "https://www.ticketmaster.com/mrs-doubtfire-touring-san-jose-california-02-17-2027/event/1C006539944EC5DE",
+          "date": "2027-02-17",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "tm-G5vYZ_KJffH9U",
+          "title": "Mrs. Doubtfire (Touring)",
+          "venue": "San Jose Center for the Performing Arts",
+          "url": "https://www.ticketmaster.com/mrs-doubtfire-touring-san-jose-california-02-18-2027/event/1C0065399453C5F6",
+          "date": "2027-02-18",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "tm-G5vYZ_KJfpGb7",
+          "title": "Mrs. Doubtfire (Touring)",
+          "venue": "San Jose Center for the Performing Arts",
+          "url": "https://www.ticketmaster.com/mrs-doubtfire-touring-san-jose-california-02-19-2027/event/1C0065399458C604",
+          "date": "2027-02-19",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "tm-G5vYZ_KJf9jbp",
+          "title": "Mrs. Doubtfire (Touring)",
+          "venue": "San Jose Center for the Performing Arts",
+          "url": "https://www.ticketmaster.com/mrs-doubtfire-touring-san-jose-california-02-20-2027/event/1C006539945DC616",
+          "date": "2027-02-20",
+          "time": "2:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "tm-G5vYZ_KJfbHbi",
+          "title": "Mrs. Doubtfire (Touring)",
+          "venue": "San Jose Center for the Performing Arts",
+          "url": "https://www.ticketmaster.com/mrs-doubtfire-touring-san-jose-california-02-20-2027/event/1C0065399463C62C",
+          "date": "2027-02-20",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "tm-G5vYZ_KJfhi_2",
+          "title": "Mrs. Doubtfire (Touring)",
+          "venue": "San Jose Center for the Performing Arts",
+          "url": "https://www.ticketmaster.com/mrs-doubtfire-touring-san-jose-california-02-21-2027/event/1C006539946EC64F",
+          "date": "2027-02-21",
+          "time": "6:30 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "Palo Alto Players",
+      "field": "blurb",
+      "refreshed": "See the board-game classic Clue staged live at Lucie Stern Theatre.",
+      "reviewed": "See the board-game classic \"Clue\" onstage at Lucie Stern Theatre.",
+      "events": [
+        {
+          "id": "paplayers-dfe4e1acee5a494e",
+          "title": "Clue",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://paplayers.org/show/clue/",
+          "date": "2027-01-15",
+          "time": "7:30 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "Palo Alto Players",
+      "field": "blurb",
+      "refreshed": "See Disney's Mary Poppins staged at Lucie Stern Theatre in Palo Alto, with a 7:30 PM curtain on Friday.",
+      "reviewed": "See Disney's \"Mary Poppins\" at Lucie Stern Theatre in Palo Alto, with a 7:30 PM curtain on Friday.",
+      "events": [
+        {
+          "id": "paplayers-6d5a3ed772784c53",
+          "title": "Disney's Mary Poppins",
+          "venue": "Lucie Stern Theatre",
+          "url": "https://paplayers.org/show/disneys-mary-poppins/",
+          "date": "2027-04-23",
+          "time": "7:30 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "Ticketmaster",
+      "field": "blurb",
+      "refreshed": "See a four-band bill at The Ritz with Dopethrone, Conjurer, Armed for Apocalypse and Demonsmoke on Saturday evening.",
+      "reviewed": "See a four-band bill at The Ritz with Dopethrone, Conjurer, Armed for Apocalypse, and Demonsmoke on Saturday evening.",
+      "events": [
+        {
+          "id": "tm-rZ7HnEZ1AfuIjf",
+          "title": "Dopethrone, Conjurer, Armed for Apocalypse, Demonsmoke",
+          "venue": "The Ritz",
+          "url": "https://www.ticketweb.com/event/dopethrone-conjurer-armed-for-apocalypse-the-ritz-tickets/14368714",
+          "date": "2027-01-09",
+          "time": "7:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "Ticketmaster",
+      "field": "blurb",
+      "refreshed": "See the touring stage production of The Bodyguard at the San Jose Center for the Performing Arts on a Sunday evening.",
+      "reviewed": "See the touring stage production of \"The Bodyguard\" at the San Jose Center for the Performing Arts on a Sunday evening.",
+      "events": [
+        {
+          "id": "tm-G5vYZ_oTasJEC",
+          "title": "The Bodyguard (Touring)",
+          "venue": "San Jose Center for the Performing Arts",
+          "url": "https://www.ticketmaster.com/the-bodyguard-touring-san-jose-california-02-07-2027/event/1C00651FC9C669CE",
+          "date": "2027-02-07",
+          "time": "6:30 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "San Jose Theaters",
+      "field": "blurb",
+      "refreshed": "Watch kids tumble down the rabbit hole in this family staging of Alice in Wonderland Jr.",
+      "reviewed": "Watch kids tumble down the rabbit hole in this family staging of \"Alice in Wonderland Jr.\"",
+      "events": [
+        {
+          "id": "sanjosetheaters-ab2c2db80d9a2327",
+          "title": "Alice in Wonderland Jr.",
+          "venue": "Montgomery Theater",
+          "url": "https://www.sanjose.org/theaters/events/alice-wonderland-jr",
+          "date": "2027-02-10",
+          "time": "7:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-a1c6ac7debeaa8c5",
+          "title": "Alice in Wonderland Jr.",
+          "venue": "Montgomery Theater",
+          "url": "https://www.sanjose.org/theaters/events/alice-wonderland-jr",
+          "date": "2027-02-11",
+          "time": "7:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-8f5001bc59b420d9",
+          "title": "Alice in Wonderland Jr.",
+          "venue": "Montgomery Theater",
+          "url": "https://www.sanjose.org/theaters/events/alice-wonderland-jr",
+          "date": "2027-02-12",
+          "time": "7:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-0ab104c0c0e1307e",
+          "title": "Alice in Wonderland Jr.",
+          "venue": "Montgomery Theater",
+          "url": "https://www.sanjose.org/theaters/events/alice-wonderland-jr",
+          "date": "2027-02-13",
+          "time": "2:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-886fc6a56ee8d8b5",
+          "title": "Alice in Wonderland Jr.",
+          "venue": "Montgomery Theater",
+          "url": "https://www.sanjose.org/theaters/events/alice-wonderland-jr",
+          "date": "2027-02-13",
+          "time": "7:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-4f30c0ffc50284b9",
+          "title": "Alice in Wonderland Jr.",
+          "venue": "Montgomery Theater",
+          "url": "https://www.sanjose.org/theaters/events/alice-wonderland-jr",
+          "date": "2027-02-14",
+          "time": "11:00 AM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-660c00bd0fd6a737",
+          "title": "Alice in Wonderland Jr.",
+          "venue": "Montgomery Theater",
+          "url": "https://www.sanjose.org/theaters/events/alice-wonderland-jr",
+          "date": "2027-02-14",
+          "time": "3:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "San Jose Theaters",
+      "field": "blurb",
+      "refreshed": "Watch the ogre, donkey, and princess bring Shrek the Musical to the Montgomery Theater stage.",
+      "reviewed": "Watch the ogre, donkey, and princess bring \"Shrek the Musical\" to the Montgomery Theater stage.",
+      "events": [
+        {
+          "id": "sanjosetheaters-9caa300c683ba8e2",
+          "title": "Shrek the Musical",
+          "venue": "Montgomery Theater",
+          "url": "https://www.sanjose.org/theaters/events/shrek-musical",
+          "date": "2027-02-19",
+          "time": "7:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-86b1daf153e7cc4d",
+          "title": "Shrek the Musical",
+          "venue": "Montgomery Theater",
+          "url": "https://www.sanjose.org/theaters/events/shrek-musical",
+          "date": "2027-02-20",
+          "time": "7:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-2eeee0969385967d",
+          "title": "Shrek the Musical",
+          "venue": "Montgomery Theater",
+          "url": "https://www.sanjose.org/theaters/events/shrek-musical",
+          "date": "2027-02-21",
+          "time": "1:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-f8aa3b92c6bedab3",
+          "title": "Shrek the Musical",
+          "venue": "Montgomery Theater",
+          "url": "https://www.sanjose.org/theaters/events/shrek-musical",
+          "date": "2027-02-21",
+          "time": "6:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-63685d38d2129eb2",
+          "title": "Shrek the Musical",
+          "venue": "Montgomery Theater",
+          "url": "https://www.sanjose.org/theaters/events/shrek-musical",
+          "date": "2027-02-26",
+          "time": "7:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-f6cbb4578b36a948",
+          "title": "Shrek the Musical",
+          "venue": "Montgomery Theater",
+          "url": "https://www.sanjose.org/theaters/events/shrek-musical",
+          "date": "2027-02-27",
+          "time": "2:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-5b4abd6fe6823220",
+          "title": "Shrek the Musical",
+          "venue": "Montgomery Theater",
+          "url": "https://www.sanjose.org/theaters/events/shrek-musical",
+          "date": "2027-02-27",
+          "time": "7:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-909d4eb4b7d2a6d6",
+          "title": "Shrek the Musical",
+          "venue": "Montgomery Theater",
+          "url": "https://www.sanjose.org/theaters/events/shrek-musical",
+          "date": "2027-02-28",
+          "time": "1:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "Ticketmaster",
+      "field": "blurb",
+      "refreshed": "See the touring stage production of Mrs. Doubtfire in an afternoon performance at the San Jose Center for the Performing Arts.",
+      "reviewed": "See a matinee of the touring production of \"Mrs. Doubtfire\" at the San Jose Center for the Performing Arts.",
+      "events": [
+        {
+          "id": "tm-G5vYZ_KJfQjbH",
+          "title": "Mrs. Doubtfire (Touring)",
+          "venue": "San Jose Center for the Performing Arts",
+          "url": "https://www.ticketmaster.com/mrs-doubtfire-touring-san-jose-california-02-21-2027/event/1C0065399469C63C",
+          "date": "2027-02-21",
+          "time": "1:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "Opera San José",
+      "field": "blurb",
+      "refreshed": "Catch a performance of Carmen at the California Theatre in San Jose, part of the theater's arts lineup.",
+      "reviewed": "See \"Carmen\" at the California Theatre in San Jose.",
+      "events": [
+        {
+          "id": "operasj-0d5152b770a2586d",
+          "title": "Carmen",
+          "venue": "California Theatre",
+          "url": "https://secure.operasj.org/651/652",
+          "date": "2027-04-18",
+          "time": "2:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "operasj-5898eefbb72fe995",
+          "title": "Carmen",
+          "venue": "California Theatre",
+          "url": "https://secure.operasj.org/651/653",
+          "date": "2027-04-23",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "operasj-e82add4646d44592",
+          "title": "Carmen",
+          "venue": "California Theatre",
+          "url": "https://secure.operasj.org/651/654",
+          "date": "2027-04-25",
+          "time": "2:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "operasj-3a545210df7d7581",
+          "title": "Carmen",
+          "venue": "California Theatre",
+          "url": "https://secure.operasj.org/651/655",
+          "date": "2027-04-30",
+          "time": "7:30 PM",
+          "endTime": null
+        },
+        {
+          "id": "operasj-24f73181bfd4ac9a",
+          "title": "Carmen",
+          "venue": "California Theatre",
+          "url": "https://secure.operasj.org/651/656",
+          "date": "2027-05-02",
+          "time": "2:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "San Jose Theaters",
+      "field": "blurb",
+      "refreshed": "See Les Misérables on stage at the Montgomery Theater in San José.",
+      "reviewed": "See \"Les Misérables\" onstage at the Montgomery Theater in San José.",
+      "events": [
+        {
+          "id": "sanjosetheaters-6a6fa67f502501a5",
+          "title": "Les Misérables",
+          "venue": "Montgomery Theater",
+          "url": "https://www.sanjose.org/theaters/events/les-miserables",
+          "date": "2027-05-07",
+          "time": "7:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-dff519d78107f06c",
+          "title": "Les Misérables",
+          "venue": "Montgomery Theater",
+          "url": "https://www.sanjose.org/theaters/events/les-miserables",
+          "date": "2027-05-08",
+          "time": "7:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-30ddffde3be9a481",
+          "title": "Les Misérables",
+          "venue": "Montgomery Theater",
+          "url": "https://www.sanjose.org/theaters/events/les-miserables",
+          "date": "2027-05-09",
+          "time": "1:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-59eca26d5d3ac87f",
+          "title": "Les Misérables",
+          "venue": "Montgomery Theater",
+          "url": "https://www.sanjose.org/theaters/events/les-miserables",
+          "date": "2027-05-09",
+          "time": "6:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-8304c8408b2fc3c6",
+          "title": "Les Misérables",
+          "venue": "Montgomery Theater",
+          "url": "https://www.sanjose.org/theaters/events/les-miserables",
+          "date": "2027-05-14",
+          "time": "7:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-d6de9edc3820217a",
+          "title": "Les Misérables",
+          "venue": "Montgomery Theater",
+          "url": "https://www.sanjose.org/theaters/events/les-miserables",
+          "date": "2027-05-15",
+          "time": "2:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-3fdda6c8c0bb0459",
+          "title": "Les Misérables",
+          "venue": "Montgomery Theater",
+          "url": "https://www.sanjose.org/theaters/events/les-miserables",
+          "date": "2027-05-15",
+          "time": "7:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-4eb8151e2fccdcfc",
+          "title": "Les Misérables",
+          "venue": "Montgomery Theater",
+          "url": "https://www.sanjose.org/theaters/events/les-miserables",
+          "date": "2027-05-16",
+          "time": "1:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "San Jose Theaters",
+      "field": "blurb",
+      "refreshed": "See Stewart Copeland's Police Deranged at the Center for the Performing Arts on a Wednesday evening.",
+      "reviewed": "See Stewart Copeland's \"Police Deranged\" at the Center for the Performing Arts on a Wednesday evening.",
+      "events": [
+        {
+          "id": "sanjosetheaters-3b6cf01e976a1b7f",
+          "title": "Stewart Copeland Police Deranged",
+          "venue": "Center for the Performing Arts",
+          "url": "https://www.sanjose.org/theaters/events/stewart-copeland-police-deranged",
+          "date": "2027-06-02",
+          "time": "7:30 PM",
+          "endTime": null
+        }
+      ]
+    }
+  ]
+}
