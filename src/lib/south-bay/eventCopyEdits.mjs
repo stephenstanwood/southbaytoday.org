@@ -5979,6 +5979,10 @@ const EDITS = {
         "Kids can join a librarian one-on-one or in a small group at Joyce Ellington Library. They can also practice reading aloud.",
       ],
       [
+        "Kids can join a librarian one-on-one or in a small group at Joyce Ellington Library. They can also practice reading aloud.",
+        "Kids can read with a librarian one-on-one or in a small group at Joyce Ellington Library. They can also practice reading aloud.",
+      ],
+      [
         "Grab provided coloring sheets and pencils and unwind in the Bascom Library lobby on Monday afternoons.",
         "Color in the Bascom Library lobby on Monday afternoons. The library provides coloring sheets and pencils.",
       ],
@@ -6708,6 +6712,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Meet Karen Joy Fowler as she talks with Yangsze Choo about Otter Music, her novel of a marine researcher on the Santa Cruz coast.",
+        "Meet Karen Joy Fowler as she discusses her novel \"Otter Music\" with Yangsze Choo. The story follows a marine researcher on the Santa Cruz coast.",
+      ],
       ["Meet Timnit Gebru in conversation with Haben Girma as she discusses her book Deep Unlearning and her path as a refugee in STEM.", "Hear Timnit Gebru talk with Haben Girma about Deep Unlearning and her path as a refugee in STEM."],
       [
         "Hear Michael Mondavi and David Glancy talk through the stories and legacy behind great wine, with a glass or two along the way.",
@@ -10513,6 +10521,14 @@ const EDITS = {
       ],
     ],
   },
+  "SVLG": {
+    blurb: [
+      [
+        "Join Russell Hancock for a candid Thursday morning conversation in the SVLG Conference Room in San Jose, part of a series with Silicon Valley leaders and policymakers.",
+        "Join Russell Hancock Thursday morning in San Jose's SVLG Conference Room. The talk is part of a series of candid discussions with Silicon Valley leaders and policymakers.",
+      ],
+    ],
+  },
   "City of Cupertino": {
     title: [
       [/^Big Bunny 5K and Kids Fun Run$/g, "Big Bunny 5K and Kids' Fun Run"],
@@ -10708,6 +10724,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Weigh in on how the former Blue Pheasant Restaurant space could be used at this community discussion.",
+        "At this community meeting, share your ideas for the former Blue Pheasant Restaurant space.",
+      ],
+      [
         "Walk through Memorial Park for the City-sponsored Cupertino Cherry Blossom Festival, run by an outside organization; the organizer's webpage lists what's on.",
         "Visit Memorial Park for the city-sponsored Cupertino Cherry Blossom Festival. Check the organizer's website for the program.",
       ],
@@ -10804,6 +10824,10 @@ const EDITS = {
       [/^Ages (\d+)\+; select the afternoon teen\/adult workshop when registering\.$/g, "Ages $1+. When registering, choose the afternoon workshop for teens and adults."],
     ],
     blurb: [
+      [
+        "Sing along to Handel's Messiah with a full orchestra, joining the chorus for Part 1 and the Hallelujah Chorus.",
+        "Sing along to Handel's \"Messiah\" with a full orchestra. The program includes Part 1 and the Hallelujah Chorus.",
+      ],
       [
         /^Ride along with the Senior Center group, ages (\d+) and up, to see San Francisco Ballet perform The Nutcracker; lunch is not included\.$/g,
         "If you're $1 or older, join the Senior Center group to see San Francisco Ballet perform \"The Nutcracker.\" Lunch is not included.",
@@ -11350,6 +11374,10 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "Stanford hosts Northern Colorado in a nonconference game at Maples Pavilion, part of a four-game homestand.",
+        "Stanford hosts Northern Colorado at Maples Pavilion. The nonconference game is part of a four-game homestand.",
+      ],
       [
         /^A community event to document plants and animals in Coyote Valley\./g,
         "Help document Coyote Valley's plants and animals at this community event.",
@@ -12276,6 +12304,18 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Dance at The Ritz to the Shrek Rave, where VIP ticket holders get early entry and a reserved front section.",
+        "The Ritz hosts the Shrek Rave. VIP ticket holders get early entry and access to a reserved section at the front.",
+      ],
+      [
+        "See Yuridia perform live at SAP Center at San Jose on her Cartas Sobre La Mesa Tour.",
+        "Yuridia brings her Cartas Sobre La Mesa Tour to SAP Center at San Jose.",
+      ],
+      [
+        "See Pancho Barraza perform live at SAP Center at San Jose.",
+        "SAP Center at San Jose hosts Pancho Barraza in concert.",
+      ],
+      [
         "See Nasser Al-Rayess perform at San Jose Improv, in a show that is recorded and starts promptly at the advertised time.",
         "Nasser Al-Rayess performs at San Jose Improv. The show will be recorded and will start promptly at the advertised time.",
       ],
@@ -13113,6 +13153,14 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Hear Dave Koz and friends play holiday music at San Jose Civic's Christmas Tour stop.",
+        "Hear Dave Koz and friends play holiday music when their Christmas tour stops at San Jose Civic.",
+      ],
+      [
+        "Hear Chuyin perform live on the Rehabilitado Tour, an evening concert in the main hall of the Civic.",
+        "Chuyin brings the Rehabilitado Tour to San Jose Civic for an evening concert in the main hall.",
+      ],
+      [
         /^Hear Persian pop singer Sami Beigi perform a full live set on the San Jose Civic stage ([A-Z][a-z]+day) night\.$/g,
         "Hear Persian pop singer Sami Beigi perform a full set at San Jose Civic on $1 night.",
       ],
@@ -13579,6 +13627,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Watch the California Theatre bring John Adams' Doctor Atomic to the San Jose stage.",
+        "See John Adams's opera \"Doctor Atomic\" at the California Theatre in San Jose.",
+      ],
       ["Watch Opera San Jose's production of Fiddler on the Roof", "Watch Opera San José's production of Fiddler on the Roof"],
       [
         "See John Adams's opera Doctor Atomic in a new production at the California Theatre, led by General Director Shawna Lucey.",
