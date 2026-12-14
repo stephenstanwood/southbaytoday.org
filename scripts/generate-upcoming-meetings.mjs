@@ -64,9 +64,12 @@ import {
   hasCupertinoPublicBlock,
   inCouncilWindow,
   isCancelledCalendarSlot,
+  isCouncilWithdrawalNotice,
   isRegularCouncilMeeting,
+  legistarRecordKey,
   nextAndFollowing,
   retainPublishedMeetings,
+  sameLegistarEvent,
   santaClaraDecemberSchedule,
 } from "./lib/upcoming-council-calendars.mjs";
 
@@ -143,7 +146,20 @@ function cleanLocation(raw) {
   return s;
 }
 
-async function fetchAgendaItems(client, eventId) {
+// Santa Clara can post only the closed opening on both calendars. Read
+// the running order from this meeting's own agenda before removing the
+// unnumbered headings. Do not infer a public time from a different opening.
+function legistarAgenda(meeting, titles, previewTitles = titles) {
+  const order = meeting.bodyName === "City Council and Authorities Concurrent"
+    && titles.slice(0, 5).find(title => /^Closed Session\s*[-–—:]/i.test(String(title ?? "").trim()));
+  const agendaItems = agendaPreview(order ? previewTitles.filter(title => title !== order) : previewTitles);
+  if (!order || meeting.closedSessionStart) return { agendaItems };
+  const start = resolvePublicStart({ startTime: meeting.startTime, description: order });
+  return start.closedSessionStart ? { ...start, agendaItems } : { agendaItems };
+}
+
+async function fetchAgendaItems(client, meeting) {
+  const eventId = meeting.legistarEventId;
   const url = `https://webapi.legistar.com/v1/${client}/Events/${eventId}/EventItems`;
   try {
     const res = await fetch(url, {
@@ -156,7 +172,7 @@ async function fetchAgendaItems(client, eventId) {
       // has no substantive items", which is how staleness investigations
       // for this file kept coming up empty-handed. D30/D31.
       console.warn(`[upcoming-meetings] fetchAgendaItems: ${client}/${eventId} -> HTTP ${res.status} (${url})`);
-      return [];
+      return { agendaItems: [] };
     }
     const items = await res.json();
 
@@ -169,12 +185,12 @@ async function fetchAgendaItems(client, eventId) {
     const hasNumbering = items.some((i) => String(i.EventItemAgendaNumber ?? "").trim());
     const numbered = (item) => !hasNumbering || String(item.EventItemAgendaNumber ?? "").trim();
 
-    return agendaPreview(items.filter(numbered)
-      .sort((a, b) => a.EventItemAgendaSequence - b.EventItemAgendaSequence)
-      .map((item) => item.EventItemTitle));
+    items.sort((a, b) => a.EventItemAgendaSequence - b.EventItemAgendaSequence);
+    const title = item => item.EventItemTitle;
+    return legistarAgenda(meeting, items.map(title), items.filter(numbered).map(title));
   } catch (err) {
     console.warn(`[upcoming-meetings] fetchAgendaItems: ${client}/${eventId} -> ${err.message} (${url})`);
-    return [];
+    return { agendaItems: [] };
   }
 }
 
@@ -196,8 +212,8 @@ async function addPublicLegistarPreview(meeting) {
       signal: AbortSignal.timeout(15_000),
     });
     if (!response.ok) throw Error(`HTTP ${response.status}`);
-    const agendaItems = agendaPreview(extractLegistarPublicTitles(await response.text(), meeting.date));
-    return { ...meeting, agendaItems };
+    const titles = extractLegistarPublicTitles(await response.text(), meeting.date);
+    return { ...meeting, ...legistarAgenda(meeting, titles) };
   } catch (error) {
     console.warn(`Legistar public agenda unavailable for ${meeting.date}: ${error.message}`);
     return meeting;
@@ -234,8 +250,11 @@ export async function fetchLegistarSchedule(client, site, body, today = ptDateIS
     // running order in the note rather than the calendar's opening time.
     const scheduledTime = normalizeMeetingTime(event.EventTime);
     const publicStart = resolvePublicStart({ startTime: scheduledTime, comment, description });
-    if (isCancelledLegistarEvent(event) || /cancel(?:led|ed)|postponed/i.test(description ?? "")) {
-      cancellations.push({ date, scheduledTime, legistarEventId: event.EventId });
+    const recordUrl = legistarMeetingUrl(site, date, event.EventInSiteURL);
+    if (isCancelledLegistarEvent(event) || /cancel(?:led|ed)|postponed/i.test(description ?? "")
+        || isCouncilWithdrawalNotice(site, event.EventAgendaStatusName, event.EventTime, event.EventLocation, comment, description)) {
+      cancellations.push({ date, scheduledTime, legistarEventId: event.EventId,
+        ...(legistarRecordKey(recordUrl) ? { url: recordUrl } : {}) });
       continue;
     }
     const startTime = closed && !publicStart.closedSessionStart ? null : publicStart.startTime;
@@ -243,7 +262,7 @@ export async function fetchLegistarSchedule(client, site, body, today = ptDateIS
       date, bodyName, startTime, closedSession: false,
       ...(publicStart.closedSessionStart ? { closedSessionStart: publicStart.closedSessionStart } : {}),
       location: cleanLocation(event.EventLocation),
-      url: legistarMeetingUrl(site, date, event.EventInSiteURL),
+      url: recordUrl,
       legistarEventId: event.EventId,
     });
   }
@@ -255,7 +274,7 @@ export async function fetchLegistarSchedule(client, site, body, today = ptDateIS
     displayDate: new Date(`${meeting.date}T12:00:00Z`).toLocaleDateString("en-US", {
       weekday: "short", month: "short", day: "numeric", timeZone: "UTC",
     }),
-    agendaItems: await fetchAgendaItems(client, meeting.legistarEventId),
+    ...await fetchAgendaItems(client, meeting),
   }, { provider: "legistar", sourceUrl: url, observedDate: meeting.date });
   const next = await confirmed(slots.next);
   return { meeting: withFollowingMeeting(next, next && slots.following && await confirmed(slots.following)), cancellations };
@@ -291,7 +310,12 @@ export async function findLegistarCouncilMeeting(fetchPrimary, fetchCalendar, fe
   }).join(" | ");
   const cancellations = results.flatMap(result => result.value?.cancellations ?? []);
   const active = schedule => storedMeetings(schedule?.meeting).filter(row => !isCancelledCalendarSlot(row, cancellations));
-  const legistar = [...active(results[0].value), ...active(results[1].value)];
+  const records = [...active(results[0].value), ...active(results[1].value)];
+  // A second copy of Santa Clara's closed opening must not win the sort
+  // over the public time on the same record. Keep distinct sittings.
+  const legistar = records.filter(row => row.bodyName !== "City Council and Authorities Concurrent"
+    || !row.startTime || !records.some(other => other.date === row.date
+      && other.closedSessionStart === row.startTime && sameLegistarEvent(row, other)));
   const municipal = active(results[2]?.value).filter(row => !legistar.some(meeting => meeting.date === row.date && meeting.startTime));
   const slots = nextAndFollowing([
     ...legistar.filter(row => row.startTime || !municipal.some(meeting => meeting.date === row.date)),
@@ -743,6 +767,24 @@ export function cityMeetingOutcome(provider, { meeting, detail, cancellations = 
   } };
 }
 
+// Keep the archive strictly advisory. Even after the last slot rolls off,
+// the same bounded index check can flag a new date or a withdrawal.
+export async function withCouncilArchiveCheck(config, outcome, today) {
+  const { meeting, health } = outcome;
+  if (config.fetchMunicipalSchedule || health.status !== "error" || (meeting && !health.retainedDates?.length)) return outcome;
+  const published = storedMeetings(meeting);
+  const slots = published.filter(slot => health.retainedDates?.includes(slot.date));
+  const known = [...published, health.lastStarted, ...(health.cancellations ?? [])].filter(Boolean);
+  let note;
+  try {
+    const report = await checkRetainedCouncilDates(config, slots, today, known.map(row => row.date));
+    note = "Docket City (archive only): " + report;
+  } catch (error) {
+    note = "Archive check failed: " + error.message;
+  }
+  return { meeting, health: { ...health, detail: health.detail + " | " + note } };
+}
+
 async function main() {
   console.log("Fetching upcoming council meetings...\n");
 
@@ -768,18 +810,10 @@ async function main() {
     if (city === "santa-clara") {
       schedule = santaClaraDecemberSchedule(schedule, prior, today, normalizeMeetingTime(ptClockString(now)));
     }
-    const { meeting, health } = cityMeetingOutcome(provider, schedule, prior, today, {
+    const outcome = cityMeetingOutcome(provider, schedule, prior, today, {
       generatedAt, lastStarted: previous?.sourceHealth?.[city]?.lastStarted,
     });
-    if (legistar && !legistar.fetchMunicipalSchedule && health.retainedDates?.length) {
-      const slots = storedMeetings(meeting).filter(slot => health.retainedDates.includes(slot.date));
-      try {
-        const report = await checkRetainedCouncilDates(legistar, slots, today);
-        health.detail += " | Docket City (archive only): " + report;
-      } catch (error) {
-        health.detail += " | Archive check failed: " + error.message;
-      }
-    }
+    const { meeting, health } = legistar ? await withCouncilArchiveCheck(legistar, outcome, today) : outcome;
     sourceHealth[city] = health;
     if (meeting) {
       candidates[city] = meeting;

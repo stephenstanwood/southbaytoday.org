@@ -80,6 +80,36 @@ retained slot whose original details or confirmation changed. At completion
 the same check uses the preceding version of the published artifact. A
 successful empty calendar can still clear a city's schedule.
 
+### San José, Mountain View and Santa Clara
+
+When both Legistar requests return HTTP 403, the generator reuses that
+city's denial for 12 hours from the original observation. The December 13
+evening refresh encountered this for all three cities. As of December 14,
+the Mini also received HTTP 403 for the three municipal robots files.
+The three Granicus video hosts exclude the aggregator. Recovery still needs
+permitted access to a current city schedule that reports changes and
+cancellations. Keep the source error until the calendar can be verified.
+
+The [Docket City index](https://www.docketcity.com/api) can flag a later
+listing or a possible withdrawal even after the last retained date expires.
+Only retained dates get individual archive agenda checks. These observations
+go in the error detail and cannot add, move or remove a published meeting.
+The December 15 [Santa Clara agenda](https://www.docketcity.com/ca/santa-clara/meeting/531312)
+illustrates why the distinction between a posted opening and public start
+matters. The closed session opens at 5:30 p.m. and the regular meeting
+begins at 7 p.m. The calendar importer checks the running order in the
+city's own agenda for the same meeting before adjusting its time.
+
+For a move or withdrawal across dates, compare the city's exact meeting
+record. Keep the Web API event identifier separate from the public site's
+ID and GUID pair. A department link, a shared calendar URL or a similar
+title cannot establish that a different date replaces a confirmed one.
+Test with `npm run test:civic-refresh`, then verify each source outcome on
+the Mini and compare the published dates and links on `/city/<slug>`,
+`/gov/<slug>` and the coming week's listings on `/gov`.
+
+### Individual city checks
+
 Palo Alto reads the city's public event directory for regular and special
 meetings. It checks the city's robots policy before fetching event details.
 The directory can confirm a date when its detail page is excluded.

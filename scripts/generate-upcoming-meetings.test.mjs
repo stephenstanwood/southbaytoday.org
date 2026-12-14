@@ -5,7 +5,7 @@ import {
   LEGISTAR_CITIES, cityMeetingOutcome, fetchCivicClerkMeeting, fetchCivicEngageMeeting, fetchEscribeMeeting,
   fetchLegistarCitySchedule, fetchLegistarSchedule, fetchMilpitasCouncilMeeting, fetchNextMeeting, findLegistarCouncilMeeting,
   findNextCouncilMeeting, isSubstantiveItem,
-  publishableMeetings, withPaloAltoPreviews,
+  publishableMeetings, withCouncilArchiveCheck, withPaloAltoPreviews,
 } from './generate-upcoming-meetings.mjs';
 import { confirmMeeting, ptDateISO, recentLegistarDenial } from './lib/civic-meetings.mjs';
 import { checkRetainedCouncilDates } from './lib/docket-city-digest.mjs';
@@ -430,6 +430,52 @@ test('the archive flags changes without replacing Santa Clara’s confirmed publ
   assert.deepEqual(slot, original);
 });
 
+test('the archive flags later dates and withdrawals even after the last confirmed slot expires', async t => {
+  const config = LEGISTAR_CITIES.find(c => c.city === 'mountain-view');
+  const row = (id, date, status = 'Final') => ({
+    body_name: config.body, date, status, ext_id: String(id), item_count: 5,
+    source_url: `https://mountainview.legistar.com/MeetingDetail.aspx?LEGID=${id}`,
+  });
+  const slots = [{ date: '2026-12-15', bodyName: config.body, legistarEventId: 3371 }];
+  let rows = [
+    row(3371, '2026-12-17'), row(3372, '2027-01-12', 'Postponed'),
+    row(3373, '2027-05-01'), row(3374, '2026-12-04'), row(3375, '2026-12-32'),
+    { ...row(3376, '2026-12-21'), body_name: 'City Council Closed Session' },
+    { ...row(3377, '2026-12-22'), source_url: 'https://sanjose.legistar.com/MeetingDetail.aspx?LEGID=3377' },
+  ];
+  const requests = [];
+  t.mock.method(globalThis, 'fetch', async url => {
+    requests.push(url);
+    if (url.endsWith('/robots.txt')) return new Response('User-agent: *\nAllow: /\n');
+    return Response.json({ results: rows });
+  });
+  const report = await checkRetainedCouncilDates(config, slots, '2026-12-14');
+  assert.match(report, /2026-12-15 no matching council listing/);
+  assert.match(report, /2026-12-17.*3371/);
+  const failure = { detail: 'Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403' };
+  const outcome = cityMeetingOutcome('Legistar', failure, null, '2026-12-16');
+  const after = await withCouncilArchiveCheck(config, outcome, '2026-12-16');
+  assert.equal(after.meeting, null);
+  assert.equal(after.health.status, 'error');
+  assert.match(after.health.detail, /Legistar calendar: HTTP 403 \| Docket City \(archive only\):/);
+  assert.match(after.health.detail, /2026-12-17.*3371/);
+  assert.match(after.health.detail, /2027-01-12 possible cancellation or postponement/);
+  assert.doesNotMatch(after.health.detail, /337[3-7]/);
+  assert.equal(outcome.health.detail, failure.detail);
+  rows = [row(3371, '2026-12-15', 'Cancelled'), row(3378, '2026-12-15')];
+  const ambiguous = await checkRetainedCouncilDates(config, slots, '2026-12-14');
+  assert.match(ambiguous, /ambiguous council listing/);
+  assert.match(ambiguous, /possible cancellation or postponement.*3371/);
+  rows = [row(3379, '2026-12-11')];
+  assert.match(await checkRetainedCouncilDates(config, [], '2026-12-16'), /no additional council listing/);
+  const empty = cityMeetingOutcome('Legistar', { meeting: null }, null, '2026-12-16');
+  assert.equal(await withCouncilArchiveCheck(config, empty, '2026-12-16'), empty);
+  const sunnyvale = LEGISTAR_CITIES.find(c => c.city === 'sunnyvale');
+  assert.equal(await withCouncilArchiveCheck(sunnyvale, outcome, '2026-12-16'), outcome);
+  assert.equal(requests.length, 8);
+  assert.ok(requests.every(url => url.endsWith('/robots.txt') || url.endsWith('/mountain-view/meetings?limit=60')));
+});
+
 test('an explicit Legistar cancellation still clears a published date during a calendar failure', async t => {
   const today = '2026-12-07', date = '2026-12-08';
   const url = 'https://sanjose.legistar.com/MeetingDetail.aspx?LEGID=417';
@@ -447,6 +493,119 @@ test('an explicit Legistar cancellation still clears a published date during a c
   assert.deepEqual(outcome.health.cancellations, [{ date, scheduledTime: '13:30', legistarEventId: 417 }]);
   assert.equal(outcome.health.status, 'error');
   assert.equal(outcome.health.retainedDates, undefined);
+});
+
+test('a council cancellation or postponement notice cannot become a confirmed appointment', async t => {
+  const today = '2026-12-14', date = '2026-12-15';
+  let row;
+  const itemRequests = [];
+  t.mock.method(globalThis, 'fetch', async url => {
+    if (!url.endsWith('/EventItems')) return Response.json([row]);
+    itemRequests.push(url);
+    return Response.json([]);
+  });
+  for (const city of ['san-jose', 'mountain-view', 'santa-clara']) {
+    const { client, site, body } = LEGISTAR_CITIES.find(c => c.city === city);
+    const url = `https://${site}.legistar.com/MeetingDetail.aspx?LEGID=417`;
+    const previous = confirmMeeting({ date, startTime: '18:30', bodyName: body, url },
+      { provider: 'City calendar', sourceUrl: url });
+    const event = { EventDate: date, EventId: 417, EventBodyName: body, EventTime: '6:30 PM', EventInSiteURL: url };
+    const feed = () => fetchLegistarSchedule(client, site, body, today);
+    for (const notice of [{ EventAgendaStatusName: 'Notice of Cancellation' },
+      { EventAgendaStatusName: 'Postponement' }, { EventComment: 'Meeting Cancellation Notice' },
+      { EventDescription: 'NOTICE OF POSTPONEMENT' }]) {
+      row = { ...event, ...notice };
+      const schedule = await findLegistarCouncilMeeting(feed, async () => { throw Error('HTTP 403'); });
+      const result = cityMeetingOutcome('Legistar', schedule, previous, today);
+      assert.equal(result.meeting, null);
+      assert.equal(result.health.status, 'error');
+      assert.equal(result.health.cancellations[0].legistarEventId, 417);
+    }
+    assert.deepEqual(itemRequests, []);
+    row = { ...event, EventComment: 'Discussion of cancellation of a contract and postponement of a hearing' };
+    assert.equal((await feed()).meeting.date, date);
+    assert.equal(itemRequests.pop(), `https://webapi.legistar.com/v1/${client}/Events/417/EventItems`);
+  }
+});
+
+test('an exact San José public record follows a moved meeting even without an API event number', async t => {
+  const config = LEGISTAR_CITIES.find(c => c.city === 'san-jose');
+  const base = 'https://sanjose.legistar.com/MeetingDetail.aspx';
+  const guid = 'A02918C1-4B7D-4B88-9F21-582D80561D48';
+  const old = `${base}?GUID=${guid}&ID=1427106&Options=&Search=`;
+  const previous = confirmMeeting({ date: '2026-12-15', startTime: '13:30', bodyName: config.body, url: old },
+    { provider: 'City calendar', sourceUrl: old });
+  let href = `${base}?ID=1427106&GUID=${guid.toLowerCase()}`, note = '';
+  t.mock.method(globalThis, 'fetch', async url => {
+    if (url !== config.departmentCalendar) return new Response('', { status: 403 });
+    return new Response(`<td><a href="#2026-12-17" class="rsDateHeader">17</a>
+      <a id="m_hypMeetingDetail" href="${href}">City Council 2:00 PM</a><em>${note}</em></td>`);
+  });
+  const check = async () => cityMeetingOutcome('Legistar', await fetchLegistarCitySchedule(config, '2026-12-14'),
+    previous, '2026-12-14');
+  const changed = await check();
+  assert.equal(changed.meeting.date, '2026-12-17');
+  assert.equal(changed.meeting.startTime, '14:00');
+  assert.equal(changed.meeting.following, undefined);
+  assert.match(changed.health.detail, /Legistar Web API: HTTP 403/);
+  note = 'Notice of Postponement';
+  assert.equal((await check()).meeting, null);
+  for (const other of [`${base}?LEGID=1427106`, `${base}?ID=1427106`, old.replace('A02918', 'B02918'),
+    old.replace('sanjose', 'mountainview'), old + '&ID=1', config.departmentCalendar]) {
+    href = other;
+    assert.deepEqual((await check()).meeting, previous);
+  }
+});
+
+test('Santa Clara uses the public start in the same event’s agenda, even if both calendars list the closed opening', async t => {
+  const config = LEGISTAR_CITIES.find(c => c.city === 'santa-clara');
+  const url = 'https://santaclara.legistar.com/MeetingDetail.aspx?LEGID=4896&GID=693';
+  let order = 'Closed Session - 5:30 PM | Regular Meeting - 7:00 PM';
+  const business = 'Consider adoption of a replacement housing ordinance';
+  const requests = [];
+  t.mock.method(globalThis, 'fetch', async target => {
+    requests.push(target);
+    if (target.endsWith('/Calendar.aspx')) return new Response(`<table id="x_gridUpcomingMeetings_ctl00">
+      <tr id="x_gridUpcomingMeetings_ctl00__0"><td>${config.body}</td><td>12/15/2026</td><td></td>
+      <td>5:30 PM</td><td>City Hall</td><td><a href="${url}">Details</a></td><td>Final</td></tr></table>`);
+    if (target.endsWith('/EventItems')) return Response.json([
+      { EventItemAgendaSequence: 1, EventItemTitle: order },
+      { EventItemAgendaSequence: 2, EventItemTitle: business, EventItemAgendaNumber: '3.' },
+    ]);
+    return Response.json([{ EventDate: '2026-12-15', EventId: 4896, EventBodyName: config.body,
+      EventInSiteURL: url, EventTime: '5:30 PM', EventAgendaStatusName: 'Final' }]);
+  });
+  const read = async () => (await fetchLegistarCitySchedule(config, '2026-12-14')).meeting;
+  const first = await read();
+  assert.equal(first.startTime, '19:00');
+  assert.equal(first.closedSessionStart, '17:30');
+  assert.equal(first.agendaItems[0].title, business);
+  assert.equal(requests.length, 3);
+  order = 'Closed Session - 5:30 PM | Regular Meeting - 7:30 PM';
+  assert.equal((await read()).startTime, '19:30');
+  order = 'Closed Session - 4:30 PM | Regular Meeting - 7:30 PM';
+  assert.equal((await read()).startTime, '17:30');
+});
+
+test('a Santa Clara public agenda must match the date before it can change the public time', async t => {
+  const config = LEGISTAR_CITIES.find(c => c.city === 'santa-clara');
+  const url = 'https://santaclara.legistar.com/MeetingDetail.aspx?LEGID=4896';
+  let printed = '12/15/2026';
+  t.mock.method(globalThis, 'fetch', async target => {
+    if (target === url) return new Response(`<span id="x_lblDate">${printed}</span>
+      <tr id="x_gridMain_ctl00__1"><td></td><td></td><td></td><td></td><td></td>
+      <td>Closed Session - 5:30 PM | Regular Meeting - 7:00 PM</td></tr>`);
+    if (target.endsWith('/Calendar.aspx')) return new Response(`<table id="x_gridUpcomingMeetings_ctl00">
+      <tr id="x_gridUpcomingMeetings_ctl00__0"><td>${config.body}</td><td>12/15/2026</td><td></td>
+      <td>5:30 PM</td><td>City Hall</td><td><a href="${url}">Details</a></td><td>Final</td></tr></table>`);
+    return new Response('', { status: 403 });
+  });
+  const read = async () => (await fetchLegistarCitySchedule(config, '2026-12-14')).meeting;
+  const first = await read();
+  assert.equal(first.startTime, '19:00');
+  assert.deepEqual(first.agendaItems, []);
+  printed = '12/08/2026';
+  assert.equal((await read()).startTime, '17:30');
 });
 
 test('an incomplete schedule retains only current dates without an observed replacement', () => {

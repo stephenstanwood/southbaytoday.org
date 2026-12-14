@@ -4,6 +4,7 @@ import {
 } from "./civic-meetings.mjs";
 import { archivedLegistarEventUrl, startedCouncilMeetings } from "./digest-source.mjs";
 import { stripHtml } from "./event-html.mjs";
+import { inCouncilWindow } from "./upcoming-council-calendars.mjs";
 
 const ORIGIN = "https://www.docketcity.com";
 const UA = "SouthBaySignal/1.0 (stanwood.dev; public civic data aggregator)";
@@ -119,23 +120,27 @@ async function openArchive(city) {
 
 // The archive can flag a conflict while the official calendar is down.
 // It cannot publish, change or withdraw any independently confirmed slot.
-export async function checkRetainedCouncilDates({ city, client, body }, slots, today) {
+export async function checkRetainedCouncilDates({ city, client, body }, slots, today, knownDates = []) {
   const archive = await openArchive(city);
-  const rows = archive.rows.filter(row => row.body_name === body && ISO_DATE.test(row.date));
+  const rows = archive.rows.filter(row => row.body_name === body && inCouncilWindow(row.date, today));
+  const withdrawn = row => [row.status, row.time, row.location].some(value => CANCELLED.test(value));
+  const identified = row => /^[1-9]\d*$/.test(row.ext_id) && archivedLegistarEventUrl(row.source_url, client, row.ext_id);
+  const warning = row => `possible cancellation or postponement (event ${row.ext_id})`;
   const findings = [];
   for (const slot of slots) {
     const matches = rows.filter(row => row.date === slot.date);
     const describe = result => findings.push(`${slot.date} ${result}`);
     if (matches.length !== 1 || slot.bodyName !== body) {
       describe(matches.length ? "ambiguous council listing" : "no matching council listing");
+      for (const row of matches.filter(row => identified(row) && withdrawn(row))) describe(warning(row));
       continue;
     }
     const [row] = matches;
-    const source = archivedLegistarEventUrl(row.source_url, client, row.ext_id);
-    if (!source || !/^\d+$/.test(row.ext_id) || (slot.legistarEventId && String(slot.legistarEventId) !== row.ext_id)) {
+    const source = identified(row);
+    if (!source || (slot.legistarEventId && String(slot.legistarEventId) !== row.ext_id)) {
       describe("event identity mismatch");
-    } else if ([row.status, row.time, row.location].some(value => CANCELLED.test(value))) {
-      describe(`possible cancellation or postponement (event ${row.ext_id})`);
+    } else if (withdrawn(row)) {
+      describe(warning(row));
     } else if (!PUBLIC_STATUS.has(row.status) || !Number.isSafeInteger(row.item_count) || row.item_count < 2) {
       describe("no complete final agenda");
     } else {
@@ -153,11 +158,16 @@ export async function checkRetainedCouncilDates({ city, client, body }, slots, t
       else describe(`agenda lists ${agenda.startTime} PT (event ${row.ext_id})`);
     }
   }
-  const earlier = rows.find(row => row.date >= today && row.date < slots.at(-1).date
-    && !slots.some(slot => slot.date === row.date) && PUBLIC_STATUS.has(row.status)
-    && !CANCELLED.test(row.location));
-  if (earlier) findings.push(`check additional council listing on ${earlier.date}`);
-  return findings.join("; ");
+  // A meeting can move later, including beyond the last retained slot.
+  // All leads below come from the same index response. Do not fetch extra
+  // agendas or pass archive entries into the calendar reconciliation.
+  const seen = new Set([...knownDates, ...slots.map(slot => slot.date)]);
+  for (const row of rows) {
+    if (seen.has(row.date) || !identified(row)) continue;
+    if (withdrawn(row)) findings.push(`${row.date} ${warning(row)}`);
+    else if (PUBLIC_STATUS.has(row.status)) findings.push(`check additional council listing on ${row.date} (event ${row.ext_id})`);
+  }
+  return findings.join("; ") || "no additional council listing identified in the archive";
 }
 
 /** Recover a full agenda from an independent archive of published city records. */

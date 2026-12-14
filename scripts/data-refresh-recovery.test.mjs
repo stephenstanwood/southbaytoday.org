@@ -111,6 +111,27 @@ test('publication rejects losing or silently changing a confirmed date during pr
   assert.equal(validateMeetings(failed, { now, previous }).meetings, 0);
 });
 
+test('a move or withdrawal across dates needs the same council record during partial coverage', () => {
+  const now = Date.parse('2026-12-14T16:00:00Z');
+  const previous = data(now), current = data(now), city = 'san-jose';
+  const url = previous.meetings[city].url;
+  current.sourceHealth[city] = { provider: 'Legistar', status: 'ok', detail: 'Legistar calendar: HTTP 403' };
+  const moved = current.meetings[city] = confirmMeeting({
+    date: '2026-12-17', startTime: '14:00', bodyName: 'City Council', url: url + '&GID=317',
+  }, { provider: 'legistar', sourceUrl: url });
+  const check = () => validateMeetings(current, { now, previous });
+  assert.equal(check().meetings, 1);
+  moved.url = url.replace('LEGID', 'ID');
+  assert.throws(check, /changed or dropped/);
+  delete current.meetings[city];
+  current.sourceHealth[city].status = 'error';
+  const cancellation = { date: '2026-12-17', scheduledTime: '14:00', url };
+  current.sourceHealth[city].cancellations = [cancellation];
+  assert.equal(check().meetings, 0);
+  cancellation.url = url.replace('sanjose', 'mountainview');
+  assert.throws(check, /changed or dropped/);
+});
+
 test('partial calendar coverage preserves the exact prior public start as the digest floor', () => {
   const now = Date.parse('2026-12-12T04:10:00Z');
   const previous = data(now), current = data(now);
