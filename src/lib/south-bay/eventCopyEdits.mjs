@@ -4635,6 +4635,14 @@ const EDITS = {
           "October:",
       ],
       ["March (silicon Valley Reads)", "March (Silicon Valley Reads)"],
+      ...[
+        "The Tenant", "The Library Book", "These Summer Storms", "The Correspondent", "Pride and Prejudice",
+        "The Borrowed Life of Frederick Fife",
+      ].map(book => [": " + book + " by ", ': "' + book + '" by ']),
+      [
+        "Be sure to let us know if you have any suggestions for future book selections! We vote on future book choices every few months.",
+        "We welcome your suggestions and vote on what to read every few months.",
+      ],
       ["Middle and high school students welcome to join us for creating custom keychains or charms.", "Make a custom keychain or charm."],
       [
         "Create your own personalized acrylic or wooden keychain by drawing it out on paper, then scanning it with our Glowforge " +
@@ -7072,6 +7080,9 @@ const EDITS = {
         "Catch the Ultimate Doors, a Doors tribute band, performing at Heritage Theatre on Saturday night.",
         "Hear the Ultimate Doors pay tribute to the Doors at Heritage Theatre on Saturday night.",
       ],
+      ["music from Kiki's Delivery Service.", "music from \"Kiki's Delivery Service.\""],
+      ["performs Holst's The Planets.", "performs Holst's \"The Planets.\""],
+      ["Catch The Grand Lavari Show, a live stage performance on the Heritage Theatre bill.", 'See "The Grand Lavari Show" live at Heritage Theatre.'],
     ],
   },
   "Midpen Open Space": {
@@ -10362,12 +10373,23 @@ const EDITS = {
       ["PBS documentary Zora Neale Hurston: Claiming a Space, about", 'PBS documentary "Zora Neale Hurston: Claiming a Space," about'],
       ["her novel Their Eyes Were Watching God.", 'her novel "Their Eyes Were Watching God."'],
       ["movie night featuring The Polar Express!", 'movie night featuring "The Polar Express"!'],
-      // Pageturners lists each selection as "Month - Book by Author".
+      // Pageturners and the Graphic Novel Book Club both use a dash between the date and the book.
       ...[
         "The Borrowed Life of Frederick Fife", "Double Play on the Red Line", "Drive Your Plow Over the Bones of the Dead",
         "Etna", "Everything Is Tuberculosis", "Last Man in Tower", "Love and Longing in Bombay", "White Teeth", "Still Life",
         "This Vast Enterprise: A New History of Lewis and Clark", "There There", "I Am Not a Robot: My Year Using AI to Do (Almost) Everything",
+        "Ginseng Roots: A Memoir", "The Winter of the Cartoonist", "It's Not What You Thought It Would Be",
+        "Impossible People: A Completely Average Recovery Story", "Love Languages", "Illegal: A Graphic Novel",
+        "More Weight: A Salem Story", "The Waiting", "You and a Bike and a Road",
       ].map(book => [" - " + book + " by ", ' — "' + book + '" by ']),
+      ...[
+        "Living for Pleasure: An Epicurean Guide to Life", "A Guide to the Good Life: The Ancient Art of Stoic Joy",
+        "Choosing Freedom: A Kantian Guide to Life", "On Being and Becoming: An Existentialist Approach to Life",
+        "Blooming in the Ruins: How Mexican Philosophy Can Guide Us Toward the Good Life",
+      ].map(book => [book + " by ", '"' + book + '" by ']),
+      ["recordings of The Vision by Rob Reich", 'recordings of "The Vision" by Rob Reich'],
+      [", Comes Love (", ', "Comes Love" ('],
+      ["and House of the Rising Sun (", 'and "House of the Rising Sun" ('],
     ],
     blurb: [
       [
@@ -11553,8 +11575,14 @@ const EDITS = {
       ANDERSEN_SNOW_QUEEN_EDIT,
       ["the touring musical comedy Mrs. Doubtfire, based", 'the touring musical comedy "Mrs. Doubtfire," based'],
       ["a reading of Raffi's Baby Beluga, the story", "a reading of Raffi's \"Baby Beluga,\" the story"],
+      ["plus Ravel and Stravinsky adaptations.", "plus adaptations of works by Ravel and Stravinsky."],
+      [
+        "play Beethoven's Archduke Trio and explain why his musical legacy still looms so large.",
+        "play Beethoven's \"Archduke Trio\" and explain why his music still matters.",
+      ],
     ],
     description: [
+      ["Ravel's La valse and Stravinsky's The Rite of Spring.", "Ravel's \"La valse\" and Stravinsky's \"The Rite of Spring.\""],
       [
         "Stanford hosts Northern Colorado in a nonconference game at Maples Pavilion, part of a four-game homestand.",
         "Stanford hosts Northern Colorado at Maples Pavilion. The nonconference game is part of a four-game homestand.",
@@ -12216,6 +12244,10 @@ const EDITS = {
         "why he still looms so large. Tickets are limited.",
       ],
       [
+        "The Saint Michael Trio uses Beethoven's Archduke Trio to explore his musical legacy and why he still looms so large.",
+        "The Saint Michael Trio explores Beethoven's lasting influence through his \"Archduke Trio.\"",
+      ],
+      [
         /The View Teen Center screens "(Home Alone|The Grinch)" and offers popcorn at this holiday movie afternoon\./g,
         'The View Teen Center screens the holiday movie "$1" in the afternoon and offers popcorn.',
       ],
@@ -12251,6 +12283,7 @@ const EDITS = {
     ],
     description: [
       ["Stack Infrastructure is recruiting", "STACK Infrastructure is recruiting"],
+      ["sings Beethoven's Gellert Lieder, Op.", "sings Beethoven's \"Gellert Lieder,\" Op."],
       [
         /^(The 4th Annual SJSU Blockchain Tax Conference will take place on Friday, January 29, \d{4}) at /g,
         "$1, at ",
@@ -12315,6 +12348,7 @@ const EDITS = {
       ],
     ],
     blurb: [
+      ["sing Beethoven's Gellert Lieder, Op.", "sing Beethoven's \"Gellert Lieder,\" Op."],
       [
         "Hear soprano Morgan Balfour and pianist Melinda Lee Masur perform Beethoven lieder, including the Gellert Lieder, with a lecture by Nicholas Chong of Rutgers University.",
         "Soprano Morgan Balfour and pianist Melinda Lee Masur perform songs by Beethoven, including his Gellert Lieder. Nicholas Chong of Rutgers University gives a lecture.",
@@ -12524,6 +12558,7 @@ const EDITS = {
       ],
     ],
     blurb: [
+      ["Catch Nurse Blake's Unstable & Unrestrained show in person at", 'See Nurse Blake perform "Unstable & Unrestrained" at'],
       [
         "Dance at The Ritz to the Shrek Rave, where VIP ticket holders get early entry and a reserved front section.",
         "The Ritz hosts the Shrek Rave. VIP ticket holders get early entry and access to a reserved section at the front.",
@@ -13053,7 +13088,7 @@ const EDITS = {
       ],
       ['"Jane!" exhibition', '"JANE!" exhibition'],
       ["Curator of European Art, Patrick R. Crowley,", "Curator of European Art Patrick R. Crowley,"],
-      ["Jane! celebrates the aesthetic and affective excesses of Jane Stanford", "JANE! celebrates the aesthetic and affective excesses of Jane Stanford"],
+      [/(?:JANE!|Jane!|"Jane!")(?= celebrates the aesthetic and affective excesses of Jane Stanford)/g, '"JANE!"'],
       [
         "The East Asia Library at Stanford University will host a print exhibition by Kim Bong-Jun, a leading figure in Korean Minjung (People's) Art, from ",
         "The East Asia Library at Stanford University will exhibit prints by Kim Bong-Jun, a leading figure in the Korean Minjung (people's) art movement, from ",
@@ -13099,6 +13134,7 @@ const EDITS = {
       ],
     ],
     blurb: [
+      ["Browse the Text Machines exhibit", 'Browse the "Text Machines" exhibit'],
       [
         "Join a Museum Engagement Guide for casual conversation inside the JANE! exhibition at Cantor Arts Center.",
         'Join a Museum Engagement Guide for a casual conversation in the "JANE!" exhibition at Cantor Arts Center.',
@@ -13289,6 +13325,7 @@ const EDITS = {
         "K-Pop revue with live vocals, choreography, bold costuming and cinematic visuals",
         "K-pop revue with live vocals, choreography, bold costumes, and cinematic visuals",
       ],
+      ["Forever K-Pop: A Celebration Concert is a high-energy K-pop revue", '"Forever K-Pop: A Celebration Concert" is a high-energy K-pop revue'],
       [
         "Two major stars of norteño music come together to bring their music, talent, and career to every corner of the United States.",
         "Two major norteño acts come together to bring their music and talent to audiences across the United States.",

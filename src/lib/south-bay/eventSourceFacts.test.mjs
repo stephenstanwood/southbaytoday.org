@@ -393,6 +393,9 @@ test("Palo Alto's graphic novel list keeps the author and publisher corrections 
   const latest = new URL("../../../scripts/lib/fixtures/reviewed-event-copy-2026-12-12-reading-groups-and-admission.json", import.meta.url);
   const reviewedList = JSON.parse(readFileSync(latest)).cases.find(row => row.refreshed === revised.reviewed);
   assert.ok(reviewedList, "the speaker bio edit starts with the fact-checked reading list");
+  const titles = new URL("../../../scripts/lib/fixtures/reviewed-event-copy-2026-12-14-reading-lists-and-performances.json", import.meta.url);
+  const quotedList = JSON.parse(readFileSync(titles)).cases.find(row => row.refreshed === reviewedList.reviewed);
+  assert.ok(quotedList, "title punctuation keeps the reviewed reading list and speaker bio");
   for (const occurrence of list.events) {
     const event = { ...occurrence, source: list.source, description: list.refreshed };
     const fixed = polishReviewedEventCopy(applyVerifiedEventFacts(event));
@@ -402,9 +405,9 @@ test("Palo Alto's graphic novel list keeps the author and publisher corrections 
     assert.equal(revised.refreshed, expected);
     const retained = applyVerifiedEventFacts({ ...event, description: list.reviewed });
     assert.deepEqual(retained, { ...event, description: expected });
-    assert.deepEqual(fixed, { ...event, description: reviewedList.reviewed });
+    assert.deepEqual(fixed, { ...event, description: quotedList.reviewed });
     assert.ok(fixed.description.includes("Stewart grew up in Plymouth, England, and lives in London."));
-    assert.ok(fixed.description.includes("The Waiting by Keum Suk Gendry-Kim (2021, 248 pages)"));
+    assert.ok(fixed.description.includes('"The Waiting" by Keum Suk Gendry-Kim (2021, 248 pages)'));
     assert.deepEqual(polishReviewedEventCopy(retained), fixed);
     assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
     for (const update of [
@@ -803,7 +806,10 @@ test("only the February 3 Beethoven Center talk needs advance registration", () 
     assert.equal(fixed.registration, registration);
     assert.match(fixed.description, program);
     assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
-    assert.deepEqual(polishReviewedEventCopy(fixed), fixed);
+    const reviewed = polishReviewedEventCopy(fixed);
+    assert.deepEqual(reviewed, { ...fixed, description: fixed.description.replace("Gellert Lieder,", '"Gellert Lieder,"') });
+    assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+    assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
     const revised = { ...listing, cost: "paid", registration: "closed", description: "Updated program." };
     assert.deepEqual(applyVerifiedEventFacts(revised), revised);
     const other = { ...listing, date: "2027-02-05" };
