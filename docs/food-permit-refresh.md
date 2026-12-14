@@ -29,6 +29,14 @@ name; unsupported brand knowledge cannot become a published permit fact.
 These intentional nulls are content guards, not JSON-generation failures, and
 do not consume a generation retry.
 
+Coming-soon retries request only the IDs still missing, with the permit name
+and city and a target of five to eight words. The limit stays at 12. If both
+complete answers for an ID exceed it, the generator can write a new line from
+an explicit food type in the permit name and the county city. This path never
+uses the rejected prose. It cannot replace an intentional null, repair malformed
+rows or describe an inspection. The usual type and city checks still apply.
+The log marks these IDs with `from_permit` and retains both responses privately.
+
 The October 21 repair probe reproduced the previous 1,024-token request ending
 with `stop_reason: max_tokens`: 760 tokens went to thinking and its JSON text
 was unfinished. [Anthropic's structured output documentation](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)

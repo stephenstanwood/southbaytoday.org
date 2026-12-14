@@ -5,6 +5,7 @@ import { randomUUID } from "node:crypto";
 
 const DAY = 86_400_000;
 const MAX_ITEMS = 12;
+const MAX_BLURB_WORDS = 12;
 const TOKEN_BUDGETS = [3072, 4608];
 const BLURB_SCHEMA = {
   type: "object",
@@ -38,8 +39,17 @@ function recordBlurbDiagnostic(diagnostic) {
     + ` stop_reason=${diagnostic.stopReason ?? "unavailable"}`
     + ` output_tokens=${diagnostic.usage?.output_tokens ?? "unavailable"}`
     + ` accepted=${diagnostic.accepted}/${diagnostic.requested}`
+    + (diagnostic.recovered ? ` from_permit=${diagnostic.recovered.join(",")}` : "")
     + (diagnostic.error ? ` error=${diagnostic.error}` : "")
     + (file ? ` diagnostic=${file}` : ""));
+}
+
+function validText(value) {
+  return typeof value === "string" && value.length <= 200 && value.trim().length > 0;
+}
+
+function overWordLimit(value) {
+  return value.trim().split(/\s+/).length > MAX_BLURB_WORDS;
 }
 
 /**
@@ -48,24 +58,28 @@ function recordBlurbDiagnostic(diagnostic) {
  * unfinished JSON. Retain good rows across a retry; unknown/duplicate IDs and
  * invalid values cannot attach a blurb to the wrong business.
  */
-export async function generateFoodBlurbMap({ items, prompt, label, createMessage,
+export async function generateFoodBlurbMap({ items, prompt, label, createMessage, lengthFallback,
   onDiagnostic = recordBlurbDiagnostic }) {
   if (!items.length) return {};
-  const ids = new Set(items.map((item) => item.id));
-  if (items.length > MAX_ITEMS || ids.size !== items.length
+  const byId = new Map(items.map((item) => [item.id, item]));
+  if (items.length > MAX_ITEMS || byId.size !== items.length
     || items.some((item) => typeof item.id !== "string" || !item.id)) {
     throw new Error("Food blurbs require at most 12 unique source IDs");
   }
   const accepted = new Map();
+  const tooLong = new Set();
   for (const [index, maxTokens] of TOKEN_BUDGETS.entries()) {
     let response, error = null;
     const rejected = [];
+    const recovered = [];
     try {
+      const pending = items.filter(item => !accepted.has(item.id));
+      const content = typeof prompt === "function" ? prompt(pending, { retry: index > 0 }) : prompt;
       response = await createMessage({
         model: "claude-sonnet-5-5",
         max_tokens: maxTokens,
         output_config: { effort: "low", format: { type: "json_schema", schema: BLURB_SCHEMA } },
-        messages: [{ role: "user", content: prompt }],
+        messages: [{ role: "user", content }],
       });
       if (response.stop_reason !== "end_turn") {
         throw new Error(`Incomplete response (${response.stop_reason ?? "missing stop_reason"})`);
@@ -78,13 +92,25 @@ export async function generateFoodBlurbMap({ items, prompt, label, createMessage
       const counts = new Map();
       for (const row of parsed.blurbs) counts.set(row?.id, (counts.get(row?.id) ?? 0) + 1);
       for (const row of parsed.blurbs) {
-        const valid = row && Object.keys(row).length === 2 && ids.has(row.id) && counts.get(row.id) === 1
-          && (row.blurb === null || (typeof row.blurb === "string" && row.blurb.trim().length > 0
-            && row.blurb.length <= 200 && row.blurb.trim().split(/\s+/).length <= 12));
+        const valid = row && Object.keys(row).length === 2 && byId.has(row.id) && counts.get(row.id) === 1
+          && (row.blurb === null || validText(row.blurb));
         if (!valid) { rejected.push(row?.id ?? null); continue; }
-        if (!accepted.has(row.id)) accepted.set(row.id, typeof row.blurb === "string" ? row.blurb.trim() : null);
+        if (accepted.has(row.id)) continue;
+        let blurb = row.blurb;
+        if (blurb && overWordLimit(blurb)) {
+          // Two complete, unique rows failed on length. Never truncate a claim
+          // or feed rejected wording into the replacement.
+          blurb = tooLong.has(row.id) ? lengthFallback?.(byId.get(row.id)) : null;
+          if (!validText(blurb) || overWordLimit(blurb)) {
+            tooLong.add(row.id);
+            rejected.push(row.id);
+            continue;
+          }
+          recovered.push(row.id);
+        }
+        accepted.set(row.id, blurb?.trim() ?? null);
       }
-      if (accepted.size !== ids.size || rejected.length) error = "Missing or invalid blurb rows";
+      if (accepted.size !== byId.size || rejected.length) error = "Missing or invalid blurb rows";
     } catch (failure) {
       error = failure.message;
       // Authentication and refusals need an operator/source change, not a retry.
@@ -95,9 +121,10 @@ export async function generateFoodBlurbMap({ items, prompt, label, createMessage
       requested: items.length, accepted: accepted.size, rejected, error,
       stopReason: response?.stop_reason ?? null, usage: response?.usage ?? null,
       requestId: response?._request_id ?? response?.id ?? null,
-      ...(error && response ? { response } : {}),
+      ...(recovered.length ? { recovered } : {}),
+      ...((error || recovered.length) && response ? { response } : {}),
     });
-    if (!error || response?.stop_reason === "refusal" || rejected.includes("non-retryable-request")) break;
+    if (!error || accepted.size === byId.size || response?.stop_reason === "refusal" || rejected.includes("non-retryable-request")) break;
   }
   return Object.fromEntries(accepted);
 }

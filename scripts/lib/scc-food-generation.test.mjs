@@ -10,9 +10,9 @@ function response(blurbs = rows, extra = {}) {
   return { stop_reason: "end_turn", content: [{ type: "thinking", thinking: "private" },
     { type: "text", text: JSON.stringify({ blurbs }) }], usage: { output_tokens: 700 }, ...extra };
 }
-async function run(replies, input = items) {
+async function run(replies, input = items, options = {}) {
   const requests = [], diagnostics = [];
-  const map = await generateFoodBlurbMap({ items: input, prompt: "source facts", label: "Test blurbs",
+  const map = await generateFoodBlurbMap({ items: input, prompt: "source facts", label: "Test blurbs", ...options,
     createMessage: async (request) => {
       requests.push(request);
       const reply = replies[Math.min(requests.length - 1, replies.length - 1)];
@@ -86,6 +86,33 @@ test("intentional null descriptions satisfy coverage without a retry", async () 
   const { map, requests } = await run([response(rows.map((row) => ({ id: row.id, blurb: null })))]);
   assert.deepEqual(map, { "inspection-a": null, "inspection-b": null });
   assert.equal(requests.length, 1);
+});
+
+test("only two complete, unique overlength rows for the same ID allow a permit fallback", async () => {
+  const long = { id: items[0].id, blurb: "word ".repeat(13) };
+  const failed = response([long]);
+  const invalid = [
+    response([]), response([long, long]), response([{ ...long, extra: true }]),
+    response([{ ...long, id: "not-requested" }]), response([{ ...long, blurb: "a".repeat(201) }]),
+    response([long], { stop_reason: "max_tokens" }), new Error("timeout"),
+  ];
+  const unexpected = test.mock.fn(() => "Unwanted fallback.");
+  for (const other of invalid) {
+    for (const replies of [[failed, other], [other, failed]]) {
+      const { map } = await run(replies, [items[0]], { lengthFallback: unexpected });
+      assert.deepEqual(map, {});
+    }
+  }
+  for (const fallback of [null, "", " ", "a".repeat(201), long.blurb]) {
+    const { map } = await run([failed], [items[0]], { lengthFallback: () => fallback });
+    assert.deepEqual(map, {});
+  }
+  for (const blurb of [null, "word ".repeat(12).trim()]) {
+    const { map, requests } = await run([failed, response([{ ...long, blurb }])], [items[0]], { lengthFallback: unexpected });
+    assert.deepEqual(map, { [long.id]: blurb });
+    assert.equal(requests.length, 2);
+  }
+  assert.equal(unexpected.mock.callCount(), 0);
 });
 
 test("valid JSON with unsupported type detail uses null without a generation retry", async () => {
