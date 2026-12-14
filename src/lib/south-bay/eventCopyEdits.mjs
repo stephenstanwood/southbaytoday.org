@@ -730,6 +730,7 @@ const EDITS = {
       [/^Everyone Can Create: Beginning Stop Motion Animation$/g, "Everyone Can Create: Beginning Stop-Motion Animation"],
       [/^Everyone Can Code: Sphero Robots Basics with Edu App$/gi, "Everyone Can Code: Sphero Robot Basics with the Edu App"],
       [/^Wacky Wednesdays: Polar Bear craft$/gi, "Wacky Wednesdays: Polar Bear Craft"],
+      [/^Third Thursdays with Poetry Center San Jose$/g, "Third Thursdays with Poetry Center San José"],
     ],
     attendanceNote: [
       ["Drop-ins subject to availability.", "Drop-ins are subject to availability."],
@@ -1841,7 +1842,7 @@ const EDITS = {
       // NASA spells the mission InSight: https://www.jpl.nasa.gov/missions/insight/
       ["Mars Science Laboratory, In Sight, and Mars 2020", "Mars Science Laboratory, InSight, and Mars 2020"],
       ["with our volunteers Mike, Sally & Matt. Kids are also welcome to practice reading to our volunteer.", "with our volunteers Mike, Sally, and Matt. Kids are also welcome to practice reading to one of the volunteers."],
-      ["the i Movie app on the iPad and a full-sized Green screen", "the iMovie app on the iPad and a full-size green screen"],
+      [/the i ?Movie app on the iPad and a full-sized Green screen/g, "the iMovie app on the iPad and a full-size green screen"],
       ["Join Nirav Sheth long time meditator as he discusses", "Join Nirav Sheth, a longtime meditator, as he discusses"],
       ["Desarrolle habilidades útiles para la escuela, el trabajo y la vida diaria.", "Desarrolla habilidades útiles para la escuela, el trabajo y la vida diaria."],
       ["Their organization is dedicated to educating writers", "The organization is dedicated to educating writers"],
@@ -5556,6 +5557,70 @@ const EDITS = {
         "Calabazas Branch Library will stay open late for high school students only. A valid school ID is required. Students " +
           "can take a study break with snacks and therapy dogs.",
       ],
+      [
+        "Third Thursdays is a monthly poetry program in partnership with Poetry Center San José and hosted by local poet Mighty Mike McGee!",
+        "Local poet Mighty Mike McGee hosts Third Thursdays, a monthly poetry program presented in partnership with Poetry Center San José.",
+      ],
+      [
+        "This month - Poetry Center San Jose Presents: Featured Poet: TBD Open mic to follow.",
+        "This month's featured poet has yet to be announced. An open mic follows the reading.",
+      ],
+      [
+        /For those under (\d+) years of age who may be attending, we recommend that a parent\/legal guardian be with you during the program\./g,
+        "The organizers recommend that anyone under $1 attend with a parent or legal guardian.",
+      ],
+      [
+        /Program Dates: ([A-Z][a-z]+ \d{1,2}, \d{4}) – ([A-Z][a-z]+ \d{1,2}, \d{4})\.(?= Space is limited, and applications are reviewed)/g,
+        "The program runs from $1, to $2.",
+      ],
+      ["Apply Online — It's Free! Ayuda de lectura", "Apply online for free. Ayuda de lectura"],
+      [
+        "Baby Lapsit invites newborns, young infants, and their caregivers to learn together and strengthen their relationship " +
+          "with each other through stories, songs, bounces, tickles, rhymes, books, and play.",
+        "Newborns, young infants, and their caregivers can learn and bond through stories, songs, bounces, tickles, rhymes, books, and play.",
+      ],
+      [
+        "You're invited to Stay & Play after storytime. Special toys will be available, and the storytime librarian will join in, " +
+          "giving babies and parents time to connect.",
+        "After storytime, babies and parents can join the librarian for Stay & Play with special toys.",
+      ],
+      [
+        "Infant and Toddler Storytime invites children and their caregivers to wiggle, rhyme, and sing with diverse books, songs, " +
+          "and fingerplays that encourage language, play, and exploration.",
+        "At Infant and Toddler Storytime, children and caregivers wiggle, rhyme, and sing together. A mix of books, songs, " +
+          "and fingerplays encourages children to explore language through play.",
+      ],
+      [
+        /^Reading to Children Our wonderful volunteer, ([\p{L}'-]+), will read stories in Mandarin or English to children and their families\./gu,
+        "Volunteer $1 reads stories in Mandarin or English to children and their families.",
+      ],
+      [
+        /Use the magic of green screens and chroma key technology to add backgrounds, special effects, and more to your videos and photos! This is a program for kids ages (\d+) and up\./g,
+        "Kids ages $1 and up learn to use a green screen and chroma key to add backgrounds and special effects to videos and photos.",
+      ],
+      [
+        /Everything needed for this course will be provided, but you are more than welcome to bring your own personal iPad with the free i ?Movie app downloaded\./g,
+        "The library provides everything you need. You can also bring your own iPad with the free iMovie app installed.",
+      ],
+      [
+        "If you like making rugs, the Peninsula Rug Makers Guild invites you to join them at their monthly get-together. They meet " +
+          "in the Rose Garden Library Community Room and are happy to share their expertise. They welcome both beginner and experienced " +
+          "rug makers. Join our rug makers on the third Thursday of every month.",
+        "The Peninsula Rug Makers Guild meets on the third Thursday of each month in the Rose Garden Library Community Room. " +
+          "Members share techniques with beginners and experienced rug makers alike.",
+      ],
+      [
+        /What do you wish to receive this holiday\? Would you like to write a letter to Santa to let him know what you want\? Join us for a fun program of writing and sending a letter to Santa\. Children will learn how to write a letter and express their wishes\. For children (\d+)\+\./g,
+        "Children ages $1 and up can learn to write a letter to Santa and share their holiday wishes.",
+      ],
+      [
+        /Children are invited to write a letter to Santa starting on ([A-Z][a-z]+ \d{1,2})(?:st|nd|rd|th)? at the Mt\.? Pleasant Library\. Paper, envelopes, and a mailbox will be available for children to write and mail letters\./g,
+        "Starting $1, Mt. Pleasant Library provides paper, envelopes, and a mailbox for sending letters.",
+      ],
+      [
+        /This beginner course will introduce Sanskrit to children\. Students will begin by learning the alphabet\. For ages (\d+)[-–](\d+)\./g,
+        "Children ages $1–$2 start this introductory Sanskrit course by learning the alphabet.",
+      ],
     ],
     blurb: [
       [
@@ -6377,6 +6442,26 @@ const EDITS = {
         "Stretch through a gentle yoga class for all levels at Hillview Library; bring your own mat. No registration needed.",
         "Join a gentle yoga class for all levels at Hillview Library. Bring your own mat. No registration is needed.",
       ],
+      [
+        "Sing, move, and listen to stories with your kids in a storytime built for mixed ages, with songs, rhymes, and fingerplays.",
+        "Families with children of all ages can sing, move, and share stories, rhymes, and fingerplays.",
+      ],
+      [
+        "Start building your English skills and confidence in a Thursday morning beginning English class for adult learners.",
+        "Adults new to English can build their skills and confidence in this Thursday morning class.",
+      ],
+      [
+        /Learn how chroma key works and add new backgrounds and special effects to your own videos and photos, for kids (\d+) and up\./g,
+        "Kids ages $1 and up learn how chroma key works and add backgrounds and special effects to their videos and photos.",
+      ],
+      [
+        /Write a letter to Santa and learn how to put your holiday wishes on paper, in a program for kids (\d+) and up\./g,
+        "Kids ages $1 and up can put their holiday wishes in a letter to Santa.",
+      ],
+      [
+        /Learn the Sanskrit alphabet in a beginner course for ages (\d+) to (\d+), free with no registration required\./g,
+        "This free Sanskrit course for ages $1 to $2 starts with the alphabet. No registration is required.",
+      ],
     ],
   },
   "Linden Tree Books": {
@@ -7080,6 +7165,7 @@ const EDITS = {
       [/^Back to Bach [Pp]resents the Berenstain Bears Meet Santa Bear$/g, "Back to Bach Presents The Berenstain Bears Meet Santa Bear"],
       [/^Paint by Stickers for Ages 5 - 12$/g, "Paint by Stickers for Ages 5–12"],
       [/^Preschool Storytime for Ages (\d+)-(\d+)$/g, "Preschool Storytime for Ages $1–$2"],
+      [/^Ride the Waves of Emotions- An Interactive Storytime$/g, "Ride the Waves of Emotions — An Interactive Storytime"],
     ],
     attendanceNote: [
       SCCLD_BABY_SIGN_AGE_EDIT,
@@ -8584,13 +8670,11 @@ const EDITS = {
           "depths of the sea and on unexplored islands.",
       ],
       [
-        /Hi friends! Join us for our fun Merry Pixie Pages, a special storytime filled with stories, songs, and fingerplays that spark giggles, wiggles, and wonder! This storytime is for children ages (\d+) to (\d+) and their families\./g,
-        "Children ages $1 to $2 and their families can enjoy stories, songs, and fingerplays at Merry Pixie Pages.",
+        /Hi friends! Join us for our fun (Merry Pixie Pages|Shiver, Shake, & Stories), a special storytime filled with stories, songs, and fingerplays that spark giggles, wiggles, and wonder! This storytime is for children ages (\d+) to (\d+) and their families\./g,
+        "Children ages $2 to $3 and their families can enjoy stories, songs, and fingerplays at $1.",
       ],
       [
-        "This fun and engaging storytime supports early literacy through music, movement, and interactive play. Every rhyme, song, and " +
-          "story helps build the skills kids need to become confident readers. Come to Merry Pixie Pages, where the love of reading " +
-          "begins! No sign-up, just show up!",
+        /This fun and engaging storytime supports early literacy through music, movement, and interactive play\. Every rhyme, song, and story helps build the skills kids need to become confident readers\. Come to (?:Merry Pixie Pages|Shiver, Shake, & Stories), where the love of reading begins! No sign-up, just show up!/g,
         "Rhymes, music, movement, and play help children build early reading skills. No registration is required.",
       ],
       [
@@ -8724,6 +8808,17 @@ const EDITS = {
       [
         /This storytime is for pre-walkers and is limited to the first (\d+) babies, with a maximum of (\d+) adults per family group\./g,
         "Storytime is limited to the first $1 babies who aren't walking yet. Each family may bring up to $2 adults.",
+      ],
+      [
+        "Join local children's book author, educator, and movement specialist Roni Nahon for an interactive story time featuring " +
+          "her book, Gal and the Ocean's Waves. Through a magical ocean adventure, children will discover how emotions are like " +
+          "waves and how listening to their bodies can help them navigate their big feelings. Together, we will read, breathe, " +
+          "move, and explore playful tools for emotional awareness and self-regulation. A joyful experience that combines " +
+          "storytelling, mindful movement, imagination, and emotional learning. Children will also have the opportunity to color " +
+          "their own bookmark or their favorite ocean character.",
+        "Local children's author, educator, and movement specialist Roni Nahon shares her book \"Gal and the Ocean's Waves\" " +
+          "at this interactive storytime. Children explore how feelings come and go like waves. They practice breathing, moving, " +
+          "and noticing how their bodies feel to help manage strong emotions. They can also color a bookmark or their favorite ocean character.",
       ],
     ],
     blurb: [
@@ -9181,6 +9276,14 @@ const EDITS = {
       [
         "Take your early walker or toddler to hear stories and music and take part in activities in the Orchard Room.",
         "Bring your early walker or toddler to the Orchard Room for stories, music, and activities.",
+      ],
+      [
+        "Bring kids from babies to age five for stories, songs, and fingerplays meant to get everyone giggling and wiggling.",
+        "Families with children from birth through age five can enjoy stories, songs, and fingerplays.",
+      ],
+      [
+        "Join author and movement specialist Roni Nahon for an interactive storytime built around her book, Gal and the Ocean's Waves.",
+        "Author and movement specialist Roni Nahon shares her book \"Gal and the Ocean's Waves\" at this interactive storytime.",
       ],
     ],
   },
@@ -12587,6 +12690,10 @@ const EDITS = {
         "Patty Chang's exhibit \"surfacing\" explores the ocean as a physical, geopolitical, and symbolic space through the themes of " +
           "collecting and remembering.",
       ],
+      [
+        "Hear the Crystal Children's Choir, directed by Karl Chang, at a family-friendly Christmas Eve service for all ages in stanford's Memorial Church.",
+        "Hear the Crystal Children's Choir, directed by Karl Chang, at Stanford Memorial Church's Christmas Eve service for all ages.",
+      ],
     ],
   },
   "NHL": {
@@ -12988,6 +13095,7 @@ const EDITS = {
       ["Mass of Remembrance: Uca Salvadoran Martyrs", "Mass of Remembrance: UCA Salvadoran Martyrs"],
       ["Brown Bag in the Humanities featuring:", "Brown Bag in the Humanities featuring"],
       ['"Why Don\'t They Just Come Here the Right Way?" a Day of', '"Why Don\'t They Just Come Here the Right Way?" A Day of'],
+      [/^250 Year Anniversary of Mission Santa Clara Mass$/g, "Mass for Mission Santa Clara's 250th Anniversary"],
     ],
     venue: [
       [/^Benson Memorial Center- (?=\S)/g, "Benson Memorial Center - "],
@@ -13159,6 +13267,10 @@ const EDITS = {
       [
         "Watch Santa Clara Women's Basketball host Montana State at Leavey Center on Pajama Day, with a Build-A-Bronco giveaway.",
         "Watch Santa Clara's women's basketball team host Montana State at the Leavey Center on Pajama Day. The game includes a Build-A-Bronco giveaway.",
+      ],
+      [
+        "Attend a midday Mass marking the 250th anniversary of Mission Santa Clara, held at the mission church.",
+        "Celebrate Mission Santa Clara's 250th anniversary at a midday Mass in the mission church.",
       ],
     ],
   },

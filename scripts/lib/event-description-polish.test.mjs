@@ -1357,6 +1357,7 @@ test("preserves source names, initials, honorifics and Spanish ordinals on repea
     "WVCS offers fresh produce at the Park-It Market.",
     "Using iPads and FlipaClip, animate a scene inspired by DreamWorks.",
     "iPad devices will be provided to all participants.",
+    "iMovie is free. Bring your iPad with the iMovie app installed.",
     "Join Mr. and Mrs. Tweedy for a screening.",
     "Meet Dr. Chen and Prof. Wilson.",
     "Ayuda de lectura para estudiantes de 1.º a 3.º grado.",
