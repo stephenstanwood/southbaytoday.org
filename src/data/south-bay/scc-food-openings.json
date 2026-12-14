@@ -51,18 +51,6 @@
   ],
   "inspections": [
     {
-      "id": "inspection-SR0879034",
-      "name": "Libbie Events",
-      "address": "1020 The Alameda Ste. C",
-      "cityId": "san-jose",
-      "cityName": "SAN JOSE",
-      "inspectionDate": "2026-12-11",
-      "sourceId": "SR0879034",
-      "status": "inspection-complete",
-      "blurb": "Food business on The Alameda in San Jose.",
-      "photoRef": "places/ChIJhX9aGszLj4ARj4vQbr5-3WY/photos/Af18TIpOjoNBkLBS_zfo4pEn4OybNJXICcOVVYxP8ENuXQYs-XQkWtg9eQ10T5m5FdAQ60CIE7n0RWgdugUzl0NJ8zmg7WQrzwklke9lHVSumWrFGIaG-EBqKMI9Fi0TBmEwju7nIPkD9R2GDE9MeyewJvg-4mhm3AC6k8wG8HfU08Smr8v16zx5G3oV0uaZT3XLC3nUDU3XlGgEse0kMI9ekWaYfes6YU0zsckIYwag0wOxYj87OgEiuMJFJ9Cgt2Ne3kU5uu5-bGtfyJ0ngGL-I7y8UkG6fWV6Mwu2BzBwBOB8yXbBnRUtF-neyOPVlNVMTL9coo3uNimec67huL78msz5kF21VV6kSLVUyx4te5tQzGtlpLFZDzbORmS235AnZ2r-UNKDVdFU8jQFoFwEQn5N1SHU6u3SUN-QP2ip18XuWw"
-    },
-    {
       "id": "inspection-SR0885031",
       "name": "Royce Chocolate Valley Fair",
       "address": "2855 Stevens Creek Blvd, Ste. #2666",
@@ -209,28 +197,15 @@
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885916-450.webp"
     },
     {
-      "id": "soon-SR0885112",
-      "name": "Cusa #440 Milpitas Concession",
-      "address": "1010 Great Mall Dr",
-      "cityId": "milpitas",
-      "cityName": "MILPITAS",
-      "date": "2026-12-11",
-      "status": "coming-soon",
-      "sourceId": "SR0885112",
-      "blurb": "Concession business planned on Great Mall Drive in Milpitas.",
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885112-450.webp"
-    },
-    {
       "id": "soon-SR0886391",
-      "name": "Joe And The Juice - Valley Fair",
-      "address": "2855 Stevens Creek Blvd, Ste. 1746, Santa Clara, C 95050",
+      "name": "Joe & The Juice - Valley Fair",
+      "address": "2855 Stevens Creek Blvd, Ste. 1746",
       "cityId": "santa-clara",
       "cityName": "SANTA CLARA",
       "date": "2026-12-11",
       "status": "coming-soon",
       "sourceId": "SR0886391",
-      "blurb": null,
-      "photoRef": "places/ChIJ03gdUpbLj4ARR2ZdjV8gte4/photos/AV-0GLdjoYxVcLdjNajoqMdesX2bmrF8_4TzRhB2NMbKdEhVEYoAq435mTjy4jxbMcE2d_VcxQ2-kuYArSFgiA0E_eK6VZIe5lM32mKOoMJVJdZ0ovk4cbZud-bSAY4vBKhO9vuDAfGaOFYnZliddQAx38yPnWiLIbzNWtfDQBENE-DZAk_eeaV-vKurB4ja9gVvlu7WnKJQhggoxk_ruoO_TaOmypH--1FqHH2xqFLQL-OvKki1KMMJlT69qCwhIW9zw_3WauL7dbgm98MA3GOV2TX6QyHBLasyUXWdhD8vG4sJmR9sH-2WTEF6DCBr6AUXe-e4tfZKPtpcPtT7ecZSvBFEK3NZfhEQ73y4guZucYCHJ0Z0DZgY9HkHNOCyXQacHQpt6OW09OMLdd2lUebtmH0IipeybRgLpMdRWqbShoTz"
+      "blurb": null
     },
     {
       "id": "soon-SR0884723",

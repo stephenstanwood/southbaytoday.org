@@ -115,6 +115,8 @@ function nameTokens(value) {
   return String(value || "")
     .toLowerCase()
     .normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+    // JOEY and Joe & The Juice both include the mall in their names.
+    .replace(/\b(?:westfield\s+)?valley\s+fair\b/g, " ")
     .split(/[^a-z0-9]+/)
     .filter((word) => word.length > 2 && !GENERIC_NAME_WORDS.has(word));
 }
@@ -124,7 +126,7 @@ const STREET_DIRECTIONS = new Map([
 ]);
 
 function foodPhotoStreet(value) {
-  const [street] = normalizeSouthBayAddress(value).split(/,|\s+(?:#|ste\b|suite\b|unit\b|spc\b)/i, 1);
+  const [street] = normalizeSouthBayAddress(value).split(/,|\s+(?:#|ste\b|suite\b|unit\b|spc\b|space\b)/i, 1);
   const tokens = words(street);
   if (!/^\d+[a-z]?$/.test(tokens[0] ?? "") || tokens.length < 2) return null;
   return tokens.map((token) => (
@@ -132,7 +134,11 @@ function foodPhotoStreet(value) {
   )).join(" ");
 }
 
-/** A Places result must agree with the street if both sides have one. */
+function foodPhotoUnit(value) {
+  return String(value ?? "").match(/(?:\b(?:ste|suite|unit|spc|space)\b\.?\s*#?|(?:^|[\s,])#)\s*([a-z0-9-]+)\b/i)?.[1].toLowerCase();
+}
+
+/** A Places result must agree with the street and any explicit suite numbers. */
 export function placeMatchesFoodItem(item, place, { requireName = false } = {}) {
   if (!place) return false;
   const types = [place.primaryType, ...(place.types || [])].filter(Boolean);
@@ -141,11 +147,15 @@ export function placeMatchesFoodItem(item, place, { requireName = false } = {}) 
   const placeStreet = foodPhotoStreet(place.formattedAddress);
   const sameStreet = Boolean(itemStreet && itemStreet === placeStreet);
   if (itemStreet && placeStreet && !sameStreet) return false;
+  const itemUnit = foodPhotoUnit(item.address);
+  const placeUnit = foodPhotoUnit(place.formattedAddress);
+  if (itemUnit && placeUnit && itemUnit !== placeUnit) return false;
   const placeWords = new Set(nameTokens(place.displayName?.text ?? place.displayName));
   const sharedName = nameTokens(item.name).some((word) => placeWords.has(word));
   // A permit for a future opening can share an address with the current or
   // previous tenant. Local directory photos also need both name and address.
-  if (requireName || item.status === "coming-soon") return sameStreet && sharedName;
+  // A street alone also cannot identify a tenant in a multi-unit building.
+  if (requireName || item.status === "coming-soon" || itemUnit || placeUnit) return sameStreet && sharedName;
   return sameStreet || sharedName;
 }
 

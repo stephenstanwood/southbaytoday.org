@@ -175,7 +175,9 @@ const FUEL_MART_PATTERNS = /\bFAST\s*FILL\b|\bGAS\s*(?:&|AND)\s*(?:WASH|MINI[ -]
 // "Santa Clara Convention Center Refresh").
 // A numbered multiplex ("Mountain View Cinema 16", SR0886581, 2026-11-13) is a
 // movie theater's concession stand, not a place readers go to eat.
-const VENUE_CONCESSION_PATTERNS = /\bLEVI'?S?\s+STADIUM\b|\bCONVENTION\s+CENTER\b|\bSAP\s+CENTER\b|\bPAYPAL\s+PARK\b|\bAVAYA\s+STADIUM\b|\bSHORELINE\s+AMPHITHEATRE?\b|\bCINEMAS?\s+\d+\b|\bCINEMARK\b/i;
+// SR0885112 uses Cinemark's theater number 00440 at 1010 Great Mall Drive.
+// https://ir.cinemark.com/sec-filings/all-sec-filings/content/0000950123-10-023033/d71326exv10w6wc.htm
+const VENUE_CONCESSION_PATTERNS = /\bLEVI'?S?\s+STADIUM\b|\bCONVENTION\s+CENTER\b|\bSAP\s+CENTER\b|\bPAYPAL\s+PARK\b|\bAVAYA\s+STADIUM\b|\bSHORELINE\s+AMPHITHEATRE?\b|\bCINEMAS?\s+\d+\b|\bCINEMARK\b|^CUSA\s*#\s*\d+\b.*\bCONCESSIONS?\b/i;
 
 // Venue/transit addresses — some concessions carry a plain food name (e.g.
 // "Bad Egg / Pizza My Heart") so only the SITE ADDRESS reveals they're inside an
@@ -293,6 +295,9 @@ const BLURB_OVERRIDES = {
 
 // Source IDs to explicitly skip — non-public venues, existing restaurants with equipment-only permits, etc.
 const SOURCE_ID_SKIP = new Set([
+  // Libbie Events runs a catering service and private event space on The Alameda.
+  // https://www.libbieevents.com/about-us/
+  "SR0879034",
   // Tacos Genesis passed routine inspections at 2868 Story Road in 2025
   // and on August 14, 2026, before the December 10 tenant improvement approval.
   // https://eservices.sccgov.org/FacilityInspection/Home/ShowDetail/PR0301242
@@ -459,6 +464,7 @@ const NAME_TYPO_FIXES = [
   [/\bBlossim\s+Hill\b/gi, "Blossom Hill"],
   [/\bChahalo\b/g, "ChaHalo"],
   [/\bChick[-\s]?Fil[-\s]?A\b/gi, "Chick-fil-A"],
+  [/^Joe And The Juice\b/i, "Joe & The Juice"], // https://www.joejuice.com/
   // All-caps chain brands that title-casing flattens ("IHOP" → "Ihop").
   [/\bIhop\b/g, "IHOP"],
   [/\bKfc\b/g, "KFC"],
@@ -625,9 +631,10 @@ export function cleanAddress(raw) {
   // address: "99 E MIDDLEFIELD RD. MOUNTAIN VIEW CA 94043" and "82-96 E SANTA
   // CLARA ST., K101 SAN JOSE" both reached the food radar that way. Anchored to
   // the end of the string so a street named for a city ("1 San Jose Ave") is
-  // untouched.
+  // untouched. SR0886391 shortens CA to C. Only accept C before a ZIP code
+  // following a known city so a lettered unit stays part of the address.
   s = s.replace(
-    /[\s,]+(SAN\s+JOSE|SANTA\s+CLARA|SUNNYVALE|MOUNTAIN\s+VIEW|PALO\s+ALTO|LOS\s+ALTOS(?:\s+HILLS)?|LOS\s+GATOS|CUPERTINO|CAMPBELL|SARATOGA|MILPITAS|MORGAN\s+HILL|GILROY)(?:\s*,?\s*CA\b)?(?:\s*\d{5}(?:-\d{4})?)?\s*$/i,
+    /[\s,]+(SAN\s+JOSE|SANTA\s+CLARA|SUNNYVALE|MOUNTAIN\s+VIEW|PALO\s+ALTO|LOS\s+ALTOS(?:\s+HILLS)?|LOS\s+GATOS|CUPERTINO|CAMPBELL|SARATOGA|MILPITAS|MORGAN\s+HILL|GILROY)(?:\s*,?\s*(?:CA\b|C(?=\s+\d{5}\b)))?(?:\s*\d{5}(?:-\d{4})?)?\s*$/i,
     "",
   ).trim();
 

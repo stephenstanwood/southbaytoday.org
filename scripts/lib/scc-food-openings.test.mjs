@@ -64,6 +64,14 @@ test("county addresses retain food-court and lettered suites when removing city/
   assert.equal(cleanAddress("374 WS 1ST ST., SAN JOSE, CA 95113"), "374 S 1st St");
 });
 
+test("Valley Fair filings keep the tenant and suite when the county truncates CA", () => {
+  assert.equal(cleanName("JOE AND THE JUICE - VALLEY FAIR"), "Joe & The Juice - Valley Fair");
+  assert.equal(cleanAddress("2855 STEVENS CREEK BL., STE 1746, SANTA CLARA, C 95050"),
+    "2855 Stevens Creek Blvd, Ste. 1746");
+  assert.equal(cleanAddress("123 MAIN ST., UNIT C, SAN JOSE, C 95112"), "123 Main St., Unit C");
+  assert.equal(cleanAddress("123 MAIN ST., UNIT C 95112"), "123 Main St., Unit C 95112");
+});
+
 test("Fourfold's bad county locality is corrected for the confirmed Campbell address", () => {
   const countyRow = {
     record_id: "SR0886880",
@@ -234,14 +242,16 @@ test("a sole proprietor's own name and a multiplex concession never become a res
     { business_name: "JANE DOE, SOLE PROPRIETOR", city: "CAMPBELL" },
     { record_id: "SR0886581", business_name: "MOUNTAIN VIEW CINEMA 16", site_location: "1500 N SHORELINE BLVD, MOUNTAIN VIEW, CA 94043", city: "MOUNTAIN VIEW" },
     { business_name: "CINEMARK CENTURY 20 CONCESSIONS", city: "SAN JOSE" },
+    { record_id: "SR0885112", business_name: "E-CUSA #440 MILPITAS CONCESSION", site_location: "1010 GREAT MALL DR., MILPITAS, CA 65035", city: "MILPITAS" },
   ]) assert.equal(shouldSkip(record), true, record.business_name);
-  for (const business_name of ["CINEMA CAFE", "SOLE FOOD KITCHEN"]) {
+  for (const business_name of ["CINEMA CAFE", "SOLE FOOD KITCHEN", "CUSA CAFE"]) {
     assert.equal(shouldSkip({ business_name, city: "SAN JOSE" }), false, business_name);
   }
 });
 
 test("permits for operating food businesses and private facilities stay off the openings feed", () => {
   const records = [
+    { record_id: "SR0879034", business_name: "E-LIBBIE EVENTS INC", site_location: "1020 THE ALAMEDA STE C., SAN JOSE, CA 95126", city: "SAN JOSE" },
     { record_id: "SR0885671", business_name: "RTI BREAKFAST CLUB AT MIDTOWN", site_location: "1432 W SAN CARLOS STE 80", city: "SAN JOSE" },
     { record_id: "SR0885984", business_name: "RTI UME TEA", site_location: "2215 THE ALAMEDA", city: "SANTA CLARA" },
     { record_id: "SR0886043", business_name: "RTI - ALMADEN MARKET", site_location: "5965 ALMADEN EXPRESS WY", city: "SAN JOSE" },
@@ -328,6 +338,30 @@ test("food permit photos reject a different branch or an unrelated tenant", () =
     displayName: { text: "Grace Deli & Cafe" },
     formattedAddress: possibleMatch.address,
     types: ["cafe"],
+  }), false);
+});
+
+test("a mall name or conflicting suite cannot identify a tenant for a food photo", () => {
+  const permit = {
+    name: "Joe & The Juice - Valley Fair", cityId: "santa-clara",
+    address: "2855 Stevens Creek Blvd, Ste. 1746", status: "coming-soon",
+  };
+  const joey = {
+    name: "JOEY Valley Fair", address: "2855 Stevens Creek Blvd Suite 1840, Santa Clara, CA 95050, USA",
+    city: "santa-clara", types: ["restaurant"],
+  };
+  assert.equal(localPlaceMatchesFoodItem(permit, joey), false);
+  assert.equal(localPlaceMatchesFoodItem(permit, {
+    ...joey, name: "Venchi Chocolate & Gelato Valley Fair", address: "2855 Stevens Creek Blvd, Santa Clara, CA",
+  }), false);
+  const searchHit = { displayName: { text: "Joe & The Juice" }, types: ["juice_shop"] };
+  assert.equal(placeMatchesFoodItem(permit, { ...searchHit, formattedAddress: joey.address }), false);
+  assert.equal(placeMatchesFoodItem(permit, {
+    ...searchHit, formattedAddress: "2855 Stevens Creek Blvd Suite #1746, Santa Clara, CA",
+  }), true);
+  assert.equal(placeMatchesFoodItem({ ...permit, status: "inspection-complete" }, {
+    displayName: { text: "JOEY Valley Fair" }, formattedAddress: "2855 Stevens Creek Blvd, Santa Clara, CA",
+    types: ["restaurant"],
   }), false);
 });
 
