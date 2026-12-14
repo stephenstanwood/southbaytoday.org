@@ -62,8 +62,40 @@ async function getText(url) {
   return response.text();
 }
 
-function sameLegistarEvent(a, b) {
-  return Number.isSafeInteger(a.legistarEventId) && a.legistarEventId === b.legistarEventId;
+const COUNCIL_SITES = new Set(["sanjose", "mountainview", "santaclara"]);
+
+// A status or short meeting label is evidence. An agenda topic about
+// cancellation of an agreement or postponement of a hearing is not.
+export function isCouncilWithdrawalNotice(site, ...fields) {
+  const label = /^(?:notice of )?(?:(?:city council )?meeting )?(?:cancell?ation|postponement)(?: notice)?[.!]?$/i;
+  return COUNCIL_SITES.has(site) && fields.some(value => label.test(String(value ?? "").trim()));
+}
+
+// Calendar-only confirmations may have no API event number. Compare just
+// the city's own record identifiers, never a shared calendar or department
+// link. A public ID/GUID pair and an API LEGID are different namespaces.
+export function legistarRecordKey(href) {
+  const url = URL.parse(href ?? "");
+  if (!url || url.username || url.password || url.pathname !== "/MeetingDetail.aspx") return null;
+  const site = url.origin.match(/^https:\/\/([a-z]+)\.legistar\.com$/)?.[1];
+  if (!COUNCIL_SITES.has(site)) return null;
+  const params = url.searchParams;
+  const single = key => params.getAll(key).length === 1 ? params.get(key) : "";
+  if (params.has("LEGID")) {
+    const event = single("LEGID");
+    return !params.has("ID") && /^[1-9]\d*$/.test(event) ? site + ":event:" + event : null;
+  }
+  const id = single("ID"), guid = single("GUID").toLowerCase();
+  return /^[1-9]\d*$/.test(id) && /^[a-f\d]{8}-(?:[a-f\d]{4}-){3}[a-f\d]{12}$/.test(guid)
+    ? site + ":record:" + id + ":" + guid : null;
+}
+
+export function sameLegistarEvent(a, b) {
+  if (Number.isSafeInteger(a.legistarEventId) && Number.isSafeInteger(b.legistarEventId)) {
+    return a.legistarEventId === b.legistarEventId;
+  }
+  const key = legistarRecordKey(a.url);
+  return key !== null && key === legistarRecordKey(b.url);
 }
 
 function sameCivicClerkEvent(a, b) {
@@ -122,7 +154,7 @@ export function santaClaraDecemberSchedule(schedule, previous, today, clock) {
 export function confirmedCalendar(rows, today, provider, sourceUrl) {
   const upcoming = rows.filter(row => inCouncilWindow(row.date, today));
   const cancellations = upcoming.filter(row => row.cancelled && !row.closed)
-    .map(({ date, scheduledTime }) => ({ date, scheduledTime }));
+    .map(({ date, scheduledTime, url }) => ({ date, scheduledTime, ...(legistarRecordKey(url) ? { url } : {}) }));
   const slots = nextAndFollowing(upcoming.filter(row =>
     !row.cancelled && !row.closed && !isCancelledCalendarSlot(row, cancellations)));
   const meeting = slots && withFollowingMeeting(
@@ -201,7 +233,8 @@ export async function fetchLegistarCalendar({ site, body, departmentCalendar }, 
     return {
       ...row, ...publicStart, scheduledTime, closed,
       startTime: uncertain ? null : publicStart.startTime,
-      cancelled: CANCELLED.test([row.time, row.location, row.note, row.agenda].join(" ")),
+      cancelled: CANCELLED.test([row.time, row.location, row.note, row.agenda].join(" "))
+        || isCouncilWithdrawalNotice(site, row.time, row.location, row.note, row.agenda),
       location: cleanLocation(row.location),
       url: publicLegistarLink(href, url),
     };
