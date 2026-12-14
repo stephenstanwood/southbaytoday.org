@@ -1170,6 +1170,7 @@ export interface RecentlyFunded {
   date: string;
   // Attribute performance figures and keep their original scope. A companywide
   // rate or fleet count cannot establish results for one customer or order type.
+  // Only list backers as participants when the announcement ties them to this round.
   tagline: string;
   color: string;
   url: string;
@@ -2628,6 +2629,11 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   // Round note: the release says only "convertible note financing" and names no
   // series, so it is filed the way Imperative Care's March convertible was
   // rather than inventing a letter.
+  // The August release lists HBM, Earlybird and WexMed II as company backers
+  // without confirming investments in this round. Davian Sim made the remark
+  // about an inflection point. The country count covers regulatory approvals.
+  // https://www.shapemem.com/row/secures10million/
+  // https://www.shapemem.com/contact/
   {
     id: "shape-memory-medical-convertible",
     name: "Shape Memory Medical",
@@ -2637,7 +2643,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     amount: "$10M",
     date: "2026-08-23",
     tagline:
-      "Sealing off a blood vessel usually means packing it with metal coils that stay there for life. Shape Memory Medical builds the opposite: a low-density porous polymer that travels through a catheter squeezed down small, then self-expands when it meets blood, fills the irregular shape of the vessel, scaffolds an organized clot, and is eventually resorbed by the body. Because the material is radiolucent it does not blind the CT scans a patient gets for years afterward — a practical advantage metal cannot offer. The IMPEDE and IMPEDE-FX plugs are already cleared in the US, CE-marked, and approved in Japan, with more than 3,500 patients treated across 40-plus countries. The money is aimed squarely at the harder aortic work: IMPEDE-FX RapidFill, still investigational in the US, is the subject of AAA-SHAPE, a randomized multicenter pivotal trial that recently finished enrolling and now runs five years of follow-up testing whether actively managing the aneurysm sac beats standard endovascular repair alone. A second study, FLAGSHIP, is a first-in-human trial of a False Lumen Embolization System for aortic dissection. August Global Partners led the $10M convertible note and Taiwania Capital joined as the other new investor, with existing backers HBM Healthcare Investments, Earlybird Venture Capital, and WexMed II following on; CEO Ted Ruppel calls the completed enrollment an inflection point for the company.",
+      "San José’s Shape Memory Medical makes plugs that block blood flow in selected vessels. The polymer in the plugs expands on contact with blood and the body gradually absorbs it. In August, the company reported regulatory approvals in more than 40 countries and said doctors had used its technology in more than 3,500 patients worldwide. August Global Partners led the $10M convertible note financing, and Taiwania Capital also invested. The money supports two clinical studies. CEO Ted Ruppel said the company had finished enrolling patients in AAA-SHAPE. The five-year study compares standard endovascular repair of an abdominal aortic aneurysm with the same procedure plus the investigational IMPEDE-FX RapidFill device. The second study, FLAGSHIP, is the first human trial of the company’s device for aortic dissection.",
     color: "#0e7490",
     url: "https://www.shapemem.com",
   },
@@ -2654,6 +2660,9 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#1e40af",
     url: "https://www.muonspace.com",
   },
+  // MaxQ identifies Khuri-Yakub as Orchard’s co-founder and describes
+  // urethral preservation as a design goal of the investigational system.
+  // https://www.prnewswire.com/news-releases/maxq-medical-raises-31-5-million-series-a-backed-by-olympus-to-advance-its-prostate-care-platform-302855815.html
   {
     id: "maxq-medical",
     name: "MaxQ Medical",
@@ -2663,7 +2672,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     amount: "$31.5M",
     date: "2026-08-20",
     tagline:
-      "Prostate treatments tend to force a tradeoff: the gentle ones don't do enough, and the effective ones cost the patient in swelling, bleeding, or sexual function. MaxQ is building a single transurethral procedure that both sees and treats — automated ultrasound imaging plus tissue-selective therapy, outpatient, with the urethra left intact. The science is local and long-running: co-founder and Chief Scientific Officer Pierre Khuri-Yakub is a Stanford professor emeritus of electrical engineering and the inventor of the capacitive micromachined ultrasonic transducer, and MaxQ is the first spinout from Sunnyvale's Orchard Ultrasound Innovation, founded to commercialize that semiconductor-ultrasound work. Atlantic Blue Ventures, S3 Ventures, and Olympus Innovation Ventures co-led the $31.5M Series A with Hillside Capital returning. CEO Amir Tehrani will spend it on the team and the clinical program, starting with BPH and extending toward prostate cancer focal therapy.",
+      "Sunnyvale’s MaxQ Medical is developing a system that combines ultrasound imaging and targeted prostate treatment in one outpatient procedure. MaxQ designed it to preserve the urethra and reduce side effects. In August, the company said the system was still under clinical evaluation and unavailable for commercial use in the U.S. MaxQ is the first spinout of Orchard Ultrasound Innovation. Stanford professor emeritus Pierre Khuri-Yakub co-founded Orchard and serves as its chief scientific officer. Atlantic Blue Ventures, S3 Ventures and Olympus Innovation Ventures led MaxQ’s $31.5M Series A, with Hillside Capital returning. The money will fund hiring and clinical studies, starting with treatment for benign prostate enlargement. MaxQ plans to study targeted treatment for prostate cancer next.",
     color: "#0d9488",
     url: "https://www.maxqmedical.com",
   },
