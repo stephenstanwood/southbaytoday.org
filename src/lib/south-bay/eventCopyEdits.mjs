@@ -6750,6 +6750,10 @@ const EDITS = {
         "Sing songs, hear stories, and join rhymes, fingerplays, and movement activities with your kids, with a mix of ages welcome.",
         "Families with children of all ages can sing, move, and share stories, rhymes, and fingerplays.",
       ],
+      [
+        /^Sing along and enjoy early literacy stories in both Vietnamese and English with ICAN\.$/g,
+        "Children build early literacy skills with ICAN through songs and stories in Vietnamese and English.",
+      ],
     ],
   },
   "Linden Tree Books": {
@@ -7078,6 +7082,14 @@ const EDITS = {
         /^December 8, 2026\.? (Local arts and community groups perform at this live holiday show on the first 3 Tuesdays in December\b)(?=.*\bTuesday, December 8:)/g,
         "$1",
       ],
+      [
+        /^The Light the World Giving Machines arrive at Santana Row on\b/g,
+        "Light the World Giving Machines arrive at Santana Row on",
+      ],
+      [
+        "Use the vending machines to give gifts such as meals, clean water, or medical care.",
+        "Use the vending machines to help pay for meals, clean water, or medical care.",
+      ],
     ],
     blurb: [
       [
@@ -7101,6 +7113,10 @@ const EDITS = {
       ["Shop Black Friday deals at Santana Row, where the description promises exclusive savings for shoppers starting early in the morning.", "Shop Black Friday deals at Santana Row, including early in-store savings at Hoka."],
       ["Watch a live holiday show of local arts and community groups, stand in Snow Showers at Park Valencia, and get photos with Santa.", "Watch a live holiday show by local arts and community groups, then catch snow showers in Park Valencia and take photos with Santa."],
       ["100 | OCT Cars and Croissants", "100|OCT Cars and Croissants"],
+      [
+        "See the Light the World Giving Machines at Park Valencia in Santana Row as the holiday display gets underway.",
+        "Donate to charity through Light the World Giving Machines at the holiday kickoff in Santana Row's Park Valencia.",
+      ],
     ],
   },
   "Los Altos Village Association": {
@@ -7300,6 +7316,10 @@ const EDITS = {
       [
         "Join Midpen staff for a trail maintenance workday on the Bella Vista Trail at Monte Bello Preserve.",
         "Join Midpen staff to maintain the Bella Vista Trail at Monte Bello Preserve.",
+      ],
+      [
+        "Disconnect from your phone and spend time outdoors among plants, animals, water, and fresh air.",
+        "Put your phone away, get some fresh air, and notice the plants, animals, and water around you.",
       ],
     ],
   },
@@ -12465,6 +12485,14 @@ const EDITS = {
         "Are you ready to establish yourself as a globally recognized HR expert? Want to prepare to earn your SHRM-CP and SHRM-SCP?",
         "Learn about the prep course for the SHRM-CP and SHRM-SCP certification exams.",
       ],
+      [
+        "Bringing together emerging digital artists, creative technologists, students, and the San José arts community, Maximalist celebrates experimental approaches to interactive media.",
+        "Maximalist showcases experimental work in interactive media. The event brings together emerging digital artists, creative technologists, students, and members of San José's arts community.",
+      ],
+      [
+        "Are you an early-stage startup founder or just interested in the startup world?",
+        "This gathering is for early-stage founders and anyone curious about startups.",
+      ],
     ],
     blurb: [
       ["sing Beethoven's Gellert Lieder, Op.", "sing Beethoven's \"Gellert Lieder,\" Op."],
@@ -12568,6 +12596,10 @@ const EDITS = {
       [
         "Meet fellow early-stage startup founders and others curious about the startup world at the SpartUp Incubator Founder Fiesta.",
         "At the SpartUp Incubator Founder Fiesta, meet early-stage founders and others interested in startups.",
+      ],
+      [
+        "Try interactive media pieces by emerging digital artists and creative technologists, alongside students and the San José arts community.",
+        "Join students and members of San José's arts community to try interactive works by emerging digital artists and creative technologists.",
       ],
     ],
   },
@@ -12938,6 +12970,10 @@ const EDITS = {
         "Walk the Palo Alto Baylands with expert EV docents and learn the science and nature of the preserve, for ages 6 and up.",
         "Explore the science and nature of the Palo Alto Baylands on a walk with expert Environmental Volunteers docents. For ages 6 and up.",
       ],
+      [
+        "Explore the science and nature of the Palo Alto Baylands on a walk with expert Environmental Volunteers docents. For ages",
+        "Explore the science and nature of the Palo Alto Baylands with expert docents from Environmental Volunteers. This walk is for ages",
+      ],
     ],
   },
   "Stanford Events": {
@@ -13252,6 +13288,10 @@ const EDITS = {
         "Free online drop-in help with Drupal, Stanford Sites, and other website questions.",
         "Drop in online for free help with Drupal or Stanford Sites. You can also ask other website questions.",
       ],
+      [
+        "We study a model of research with artificial intelligence (AI). Researchers choose how much to rely on AI and how many ideas to produce.",
+        "In this study's model, researchers choose how much to rely on artificial intelligence (AI) and how many ideas to produce.",
+      ],
     ],
     blurb: [
       ["Browse the Text Machines exhibit", 'Browse the "Text Machines" exhibit'],
@@ -13379,6 +13419,10 @@ const EDITS = {
       [
         "Hear the Crystal Children's Choir, directed by Karl Chang, at a family-friendly Christmas Eve service for all ages in stanford's Memorial Church.",
         "Hear the Crystal Children's Choir, directed by Karl Chang, at Stanford Memorial Church's Christmas Eve service for all ages.",
+      ],
+      [
+        "Hear Annie Liang present a model of how researchers decide how much to rely on AI and how many ideas to produce.",
+        "Annie Liang presents a model in which researchers decide how much to rely on AI and how many ideas to produce.",
       ],
     ],
   },

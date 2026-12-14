@@ -563,6 +563,8 @@ const volunteersClassesAndConcerts = JSON.parse(readFileSync(new URL("./fixtures
 audits.push(volunteersClassesAndConcerts);
 const storytimePanelAndSymphony = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-14-storytime-panel-and-symphony.json", import.meta.url)));
 audits.push(storytimePanelAndSymphony);
+const campusAndCommunity = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-14-campus-and-community.json", import.meta.url)));
+audits.push(campusAndCommunity);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -2182,6 +2184,7 @@ test("reviewed event descriptions preserve registration and walk-in signals", ()
     ...festivalAndPerformances.cases, ...booksShowsAndTutoring.cases, ...libraryInstructionsAndStageTitles.cases,
     ...matchupsAndReading.cases, ...concertsAndLibraryClubs.cases, ...readingListsAndPerformances.cases,
     ...storytimesAndPrograms.cases, ...volunteersClassesAndConcerts.cases, ...storytimePanelAndSymphony.cases,
+    ...campusAndCommunity.cases,
   ].filter(r => r.field === "description")) {
     for (const occurrence of row.events) {
       const event = { ...occurrence, source: row.source, description: row.refreshed };
@@ -2653,6 +2656,7 @@ test("December 11–14 copy survives a second normalization pass and stays with 
     ...festivalAndPerformances.cases, ...booksShowsAndTutoring.cases, ...libraryInstructionsAndStageTitles.cases,
     ...matchupsAndReading.cases, ...concertsAndLibraryClubs.cases, ...readingListsAndPerformances.cases,
     ...storytimesAndPrograms.cases, ...volunteersClassesAndConcerts.cases, ...storytimePanelAndSymphony.cases,
+    ...campusAndCommunity.cases,
   ]) {
     const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(other), other);
