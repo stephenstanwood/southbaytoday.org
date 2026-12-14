@@ -5705,8 +5705,18 @@ const EDITS = {
       ["The LEGO Group does not sponsor, authorize or endorse", "The LEGO Group does not sponsor, authorize, or endorse"],
       ["author of Buttons and Beeps Can't Give You Hugs, a children's book", "author of \"Buttons and Beeps Can't Give You Hugs,\" a children's book"],
       ["In The Polar Express, a young boy", 'In "The Polar Express," a young boy'],
+      [
+        "Do you want to build your English-language skills and your confidence? The English Language Learner (ELL) Vocabulary and Grammar Club " +
+          "is a welcoming and respectful environment for adult learners to learn and practice their English. Practice English grammar and build your vocabulary.",
+        "The English Language Learner (ELL) Grammar and Vocabulary Club gives adults a welcoming place to practice grammar, " +
+          "expand their vocabulary, and build confidence in English.",
+      ],
     ],
     blurb: [
+      [
+        "Practice English grammar and vocabulary with other adult learners at the Vineland Library's intermediate ELL club.",
+        "Practice grammar and learn new words with other adults at Vineland Library's intermediate ELL club.",
+      ],
       [
         "Join the whole family for stories, songs, rhymes, fingerplays, and movement activities at Bascom Library on Thursday mornings, with a mix of ages welcome.",
         "Bring the whole family to Bascom Library on Thursday mornings for stories, songs, rhymes, fingerplays, and movement. Children of all ages are welcome.",
@@ -10352,6 +10362,12 @@ const EDITS = {
       ["PBS documentary Zora Neale Hurston: Claiming a Space, about", 'PBS documentary "Zora Neale Hurston: Claiming a Space," about'],
       ["her novel Their Eyes Were Watching God.", 'her novel "Their Eyes Were Watching God."'],
       ["movie night featuring The Polar Express!", 'movie night featuring "The Polar Express"!'],
+      // Pageturners lists each selection as "Month - Book by Author".
+      ...[
+        "The Borrowed Life of Frederick Fife", "Double Play on the Red Line", "Drive Your Plow Over the Bones of the Dead",
+        "Etna", "Everything Is Tuberculosis", "Last Man in Tower", "Love and Longing in Bombay", "White Teeth", "Still Life",
+        "This Vast Enterprise: A New History of Lewis and Clark", "There There", "I Am Not a Robot: My Year Using AI to Do (Almost) Everything",
+      ].map(book => [" - " + book + " by ", ' — "' + book + '" by ']),
     ],
     blurb: [
       [
@@ -10655,6 +10671,10 @@ const EDITS = {
     ],
     blurb: [
       ["World Ballet Company perform The Nutcracker on", 'World Ballet Company perform "The Nutcracker" on'],
+      [
+        "Watch World Ballet Company dancers perform The Nutcracker on stage in Campbell, a seasonal ballet for the whole family.",
+        'In Campbell, World Ballet Company dancers perform "The Nutcracker," a holiday ballet for the whole family.',
+      ],
     ],
   },
   "SVLG": {
@@ -11520,6 +11540,10 @@ const EDITS = {
         /You can drop off an unwrapped toy for a child age (\d+) or younger at the doors\./g,
         "At the doors, you can drop off an unwrapped toy for a child age $1 or younger.",
       ],
+      [
+        /Watch Stanford men's basketball take on San Jose State, and bring a new, unwrapped toy for a child (\d+) or younger to drop off at the doors\./g,
+        "Watch Stanford take on San Jose State in men's basketball. At the doors, you can drop off a new, unwrapped toy for a child age $1 or younger.",
+      ],
       ["Watch How the Grinch Stole Christmas, then", 'Watch "How the Grinch Stole Christmas," then'],
       ["Sing, move and hear stories", "Sing, move, and hear stories"],
       [
@@ -12154,6 +12178,10 @@ const EDITS = {
       [
         "Fans attending the Stanford vs. San Jose State men's basketball game are invited to bring an unwrapped toy for a child age 12 or younger and drop it off at the doors for the holiday toy drive.",
         "Fans can contribute to the holiday toy drive at the Stanford vs. San Jose State men's basketball game. At the doors, drop off an unwrapped toy for a child age 12 or younger.",
+      ],
+      [
+        /Attendees can drop off a new, unwrapped toy for a child age (\d+) or younger at the doors to support the holiday toy drive\./g,
+        "At the doors, you can support the holiday toy drive by donating a new, unwrapped toy for a child age $1 or younger.",
       ],
       [
         "Season-opening home meet against Michigan with kids' concourse activities including face painting, hair glam and a photo booth.",
@@ -13347,6 +13375,10 @@ const EDITS = {
         "Celebrate Symphony San Jose's $1 anniversary season with a classic.",
       ],
       [
+        /Celebrate Symphony San Jose's (\d+(?:st|nd|rd|th)) Anniversary Season with a classic, produced alongside New Ballet\./g,
+        "Symphony San Jose and New Ballet present this classic as part of the orchestra's $1 anniversary season.",
+      ],
+      [
         "All New Every Year! Shen Yun's grand production immerses you in stories and legends reaching back to the most distant " +
           "past.",
         "Shen Yun presents a new production each year, bringing ancient stories and legends to the stage.",
@@ -13501,6 +13533,66 @@ const EDITS = {
       ["See Les Misérables on stage at the Montgomery Theater", 'See "Les Misérables" onstage at the Montgomery Theater'],
       ["See Stewart Copeland's Police Deranged at", "See Stewart Copeland's \"Police Deranged\" at"],
       ["his album Road to Joy.", 'his album "Road to Joy."'],
+      [
+        /See the stage musical Mrs\. Doubtfire(?:, a touring theater production staged in| in a touring theater production at) San Jose's performing arts center\./g,
+        "See the touring musical \"Mrs. Doubtfire\" at San Jose's Center for the Performing Arts.",
+      ],
+      [
+        /Watch (?:the theater production of Mrs\. Doubtfire on stage in San Jose|Mrs\. Doubtfire performed live on stage, a theater outing in San Jose)\./g,
+        'See "Mrs. Doubtfire" live on stage in San Jose.',
+      ],
+      ["See Mrs. Doubtfire performed live as a stage musical in", 'See the musical "Mrs. Doubtfire" live in'],
+      ["Catch a live stage performance of Mrs. Doubtfire at", 'See "Mrs. Doubtfire" on stage at'],
+      ["See the musical Mrs. Doubtfire performed live at", 'See the musical "Mrs. Doubtfire" at'],
+      ["Watch the live stage production of Mrs. Doubtfire in", 'See the stage production of "Mrs. Doubtfire" in'],
+      ["a special one-act version of The San Jose Nutcracker made for", 'a one-act version of "The San Jose Nutcracker" for'],
+      [
+        "Bring little ones to a one-act presentation of The San Jose Nutcracker designed for toddlers, preschoolers, and young children.",
+        'This one-act version of "The San Jose Nutcracker" is designed for toddlers, preschoolers, and other young children.',
+      ],
+      [
+        "See a shortened one-act San Jose Nutcracker, a first ballet outing suited to toddlers, preschoolers, and other young kids.",
+        'This one-act version of "The San Jose Nutcracker" is a good first ballet for toddlers, preschoolers, and other young children.',
+      ],
+      ["a special one-act presentation of The San Jose Nutcracker for families.", 'a one-act version of "The San Jose Nutcracker" for families.'],
+      ["play the score live for Star Wars: A New Hope as part of", 'play the score for "Star Wars: A New Hope" live as part of'],
+      [
+        "Catch Symphony San Jose performing a live orchestral accompaniment to Star Wars: A New Hope in its",
+        'Hear Symphony San Jose accompany "Star Wars: A New Hope" live during its',
+      ],
+      [
+        /Hear a live orchestra play the music of Star Wars: A New Hope, part of Symphony San Jose's (\d+th) Anniversary Season\./g,
+        'As part of Symphony San Jose\'s $1 anniversary season, hear a live orchestra play the music from "Star Wars: A New Hope."',
+      ],
+      [
+        /Hear Symphony San Jose perform Pictures at an Exhibition in the historic California Theatre during its (\d+th) Anniversary Season\./g,
+        'For its $1 anniversary season, Symphony San Jose performs "Pictures at an Exhibition" at the historic California Theatre.',
+      ],
+      ["Symphony San Jose's Pictures at an Exhibition concert", "Symphony San Jose's \"Pictures at an Exhibition\" concert"],
+      ["Symphony San Jose perform Concerto for Orchestra as part of", 'Symphony San Jose perform "Concerto for Orchestra" as part of'],
+      [
+        "Catch a full orchestra concert of Concerto for Orchestra from Symphony San Jose, part of its",
+        "Symphony San Jose's full orchestra performs \"Concerto for Orchestra\" as part of its",
+      ],
+      [
+        /Hear The Mighty Organ concert from Symphony San Jose, marking its (\d+th) Anniversary Season and a milestone for the California Theatre\./g,
+        '"The Mighty Organ" marks Symphony San Jose\'s $1 anniversary season and a milestone for the California Theatre.',
+      ],
+      [
+        /Catch Symphony San Jose in The Mighty Organ, a (\d+th) Anniversary Season program tied to a California Theatre milestone\./g,
+        'Symphony San Jose marks a California Theatre milestone with "The Mighty Organ" during its $1 anniversary season.',
+      ],
+      [
+        /Watch The Sleeping Beauty, a classic Symphony San Jose produces alongside New Ballet for its (\d+th) Anniversary Season\./g,
+        'For its $1 anniversary season, Symphony San Jose teams up with New Ballet to present "The Sleeping Beauty."',
+      ],
+      ["team up for The Sleeping Beauty, with live orchestra and dancers.", 'present "The Sleeping Beauty" with a live orchestra and dancers.'],
+      [
+        /Catch Symphony San Jose's Ode to Joy, the season-ending concert of its (\d+th) Anniversary Season\./g,
+        'Symphony San Jose closes its $1 anniversary season with "Ode to Joy."',
+      ],
+      ["Hear a live symphony concert at the California Theatre with My Very First Symphony.", 'Hear "My Very First Symphony" live at the California Theatre.'],
+      [/(its|the orchestra's) (\d+(?:st|nd|rd|th)) Anniversary Season\b/g, "$1 $2 anniversary season"],
     ],
   },
   "City Lights Theater": {
