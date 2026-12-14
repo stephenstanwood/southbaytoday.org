@@ -3866,7 +3866,7 @@ test("ICA exhibits show regular gallery hours without changing run dates or time
   const verified = applyVerifiedEventFacts(exhibit);
   assert.deepEqual(verified, {
     ...exhibit,
-    blurb: "See Nimah Gobir's exhibition Familiar at ICA San José.",
+    blurb: "See Nimah Gobir's exhibition \"Familiar\" at ICA San José.",
     attendanceNote: "Regular gallery hours are Thursday through Sunday, noon to 5 PM.",
   });
   assert.deepEqual(applyVerifiedEventFacts(verified), verified);
@@ -6923,7 +6923,7 @@ test("three dated Triton events retain their previously verified booking gates a
 test("ICA exhibition blurbs describe the displayed work without inventing newness or inherited objects", async () => {
   const cases = [
     { url: "https://www.icasanjose.org/current-exhibitions/wearecaliforniaartists/", end: "2026-11-14", pattern: /sculptures by Wanxin Zhang.*Diane Ding/, bad: /new work/i },
-    { url: "https://www.icasanjose.org/current-exhibitions/gregito-togiveandtake/", end: "2027-02-21", pattern: /paintings, sculptures and video installation.*inheritance/, bad: /inherited objects/i },
+    { url: "https://www.icasanjose.org/current-exhibitions/gregito-togiveandtake/", end: "2027-02-21", pattern: /paintings, sculptures, and video installation about family, sacrifice, and inheritance/, bad: /inherited objects/i },
   ];
   for (const example of cases) {
     for (const date of ["2026-10-26", example.end]) {

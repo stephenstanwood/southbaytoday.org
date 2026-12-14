@@ -544,6 +544,8 @@ const communityAndStage = JSON.parse(readFileSync(new URL("./fixtures/reviewed-e
 audits.push(communityAndStage);
 const bookTitlesAndPreviews = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-14-book-titles-and-previews.json", import.meta.url)));
 audits.push(bookTitlesAndPreviews);
+const festivalAndPerformances = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-14-festival-and-performances.json", import.meta.url)));
+audits.push(festivalAndPerformances);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -871,12 +873,12 @@ test("reviewed theater blurbs drop calendar boilerplate when restored from cache
     [
       "South Bay Musical Theatre",
       "See a staging of South Pacific at Saratoga Civic Theater, a live theater production in the arts lineup.",
-      "See South Pacific on stage at Saratoga Civic Theater.",
+      'See "South Pacific" on stage at Saratoga Civic Theater.',
     ],
     [
       "South Bay Musical Theatre",
       "Watch South Pacific performed live on stage at Saratoga Civic Theater as part of the local arts calendar.",
-      "See South Pacific on stage at Saratoga Civic Theater.",
+      'See "South Pacific" on stage at Saratoga Civic Theater.',
     ],
   ];
   for (const [source, cachedBlurb, blurb] of cases) {
@@ -1561,6 +1563,20 @@ test("toy donations, workshop tickets and reading lists keep revised details", (
   }
 });
 
+test("festival and hockey previews follow updated days and times without overriding new details", () => {
+  const preview = source => festivalAndPerformances.cases.find(row => row.source === source && row.field === "blurb");
+  for (const [row, revise] of [
+    [preview("City of Cupertino"), text => text.replace("Saturday", "Sunday")],
+    [preview("Ticketmaster"), text => text.replace("Friday", "Thursday").replace("7:00", "8:30")],
+  ]) {
+    const event = { source: row.source, blurb: revise(row.refreshed) };
+    assert.deepEqual(polishReviewedEventCopy(event), { ...event, blurb: revise(row.reviewed) });
+  }
+  const game = preview("Ticketmaster");
+  const afternoon = { source: game.source, blurb: game.refreshed.replace("night", "afternoon") };
+  assert.deepEqual(polishReviewedEventCopy(afternoon), afternoon);
+});
+
 test("green screen workshops keep the app name in fresh and previously split copy", () => {
   const row = libraryProgramsAndServices.cases.find(r => r.refreshed.includes("free i Movie app"));
   for (const text of [row.refreshed, row.refreshed.replace("i Movie", "iMovie")]) {
@@ -1977,6 +1993,7 @@ test("reviewed event descriptions preserve registration and walk-in signals", ()
     ...libraryBookingAndStorytimes.cases, ...libraryClubsAndAttendance.cases, ...storytimeStudyAndShows.cases,
     ...libraryProgramsAndServices.cases, ...libraryAndShowDetails.cases, ...tutoringAndPerformances.cases,
     ...libraryAndConcertPreviews.cases, ...communityAndStage.cases, ...bookTitlesAndPreviews.cases,
+    ...festivalAndPerformances.cases,
   ].filter(r => r.field === "description")) {
     for (const occurrence of row.events) {
       const event = { ...occurrence, source: row.source, description: row.refreshed };
@@ -2445,6 +2462,7 @@ test("December 11–14 copy survives a second normalization pass and stays with 
     ...libraryBookingAndStorytimes.cases, ...libraryClubsAndAttendance.cases, ...storytimeStudyAndShows.cases,
     ...libraryProgramsAndServices.cases, ...libraryAndShowDetails.cases, ...tutoringAndPerformances.cases,
     ...libraryAndConcertPreviews.cases, ...communityAndStage.cases, ...bookTitlesAndPreviews.cases,
+    ...festivalAndPerformances.cases,
   ]) {
     const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(other), other);
