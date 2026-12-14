@@ -722,7 +722,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     cost: "free",
     kidFriendly: true,
     description:
-      "On select Sundays, San José temporarily closes miles of streets to cars for walking, biking, skating, and activities along the route.",
+      "On select Sundays, San José temporarily closes miles of streets to cars so people can walk, bike, skate, and take part in activities along the route.",
     url: "https://www.vivacallesj.org",
     emoji: "🚲",
     featured: true,

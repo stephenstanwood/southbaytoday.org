@@ -6756,6 +6756,10 @@ const EDITS = {
         /^(?:Sing along and enjoy early literacy stories in both Vietnamese and English with ICAN|Children build early literacy skills with ICAN through songs and stories in Vietnamese and English)\.$/g,
         "Children and caregivers join ICAN for early literacy activities in Vietnamese and English.",
       ],
+      [
+        /^Make a craft and meet other teens ages (\d+) to (\d+) at a weekly hangout with free supplies while they last\.$/g,
+        "Make crafts and meet other teens at this weekly hangout for ages $1 to $2. Supplies are free while they last.",
+      ],
     ],
   },
   "Linden Tree Books": {
@@ -9202,6 +9206,13 @@ const EDITS = {
       ["directed True Grit (", 'directed "True Grit" ('],
       ["novel True Grit.", 'novel "True Grit."'],
       [/\b(new book,|copies of) A Court of Splintered Harmony\./g, '$1 "A Court of Splintered Harmony."'],
+      [
+        "Join sustainable artist and community educator Leila Ghasempor for a Kinusaiga workshop using colorful fabric scraps. " +
+          "You'll create a beautiful fabric painting and take home your own finished Kinusaiga piece! " +
+          "Bring a friend, explore your creativity, learn a new skill, and have fun making art together!",
+        "Learn to turn colorful fabric scraps into a painting you can take home. " +
+          "Leila Ghasempor, an artist and community educator who works sustainably, leads this Kinusaiga workshop. Bring a friend and learn together.",
+      ],
     ],
     blurb: [
       [", with no registration or sign-up required.", ". No registration is required."],
@@ -9411,8 +9422,8 @@ const EDITS = {
       ],
       ["Bring a torn stuffed animal, missing button, or worn patch and mend it together with fellow sewers.", "Bring a damaged stuffed animal or clothing that needs a button or patch, and mend it with others."],
       [
-        "Bring a damaged stuffed animal or clothing that needs a button or patch, and mend it with others.",
-        "Bring a damaged stuffed animal or an item of clothing to mend together. You can replace buttons or patch holes.",
+        /Bring a damaged stuffed animal or (?:clothing that needs a button or patch, and mend it with others|an item of clothing to mend together\. You can replace buttons or patch holes)\./g,
+        "Bring a stuffed animal or a piece of clothing that needs mending. Get help replacing buttons or patching holes.",
       ],
       [
         /^Watch the PG-rated holiday comedy Home Alone, a (\d+)-minute screening in room (\d+) made for families\.$/g,
@@ -9683,6 +9694,19 @@ const EDITS = {
       ["Charles Finch's A Beautiful Blue Death at", "Charles Finch's \"A Beautiful Blue Death\" at"],
       ["the 2010 Coen brothers film True Grit, starring", 'the Coen brothers\' 2010 film "True Grit," starring'],
       ["Watch Home Alone, the holiday comedy", 'Watch "Home Alone," the holiday comedy'],
+      [
+        "Hear Sourcewise present ways to support adult caregivers, whether you look after a parent, spouse, relative, friend, or other loved one.",
+        "Sourcewise explains how to support adults who care for a parent, spouse, relative, friend, or other loved one.",
+      ],
+      ["a balloon drop, no late bedtime required.", "a balloon drop. No need to stay up late."],
+      [
+        "Make a fabric painting from colorful scraps in a Kinusaiga workshop led by sustainable artist Leila Ghasempor, and take your finished piece home.",
+        "In artist Leila Ghasempor's Kinusaiga workshop, you'll turn colorful fabric scraps into a painting to take home.",
+      ],
+      [
+        /^Practice (\d+) minutes of meditation with instructor Manisha, then spend (\d+) minutes asking questions in this Monday (morning|evening) class\.$/g,
+        "This Monday $3 class includes $1 minutes of meditation with instructor Manisha and $2 minutes for questions.",
+      ],
     ],
   },
   "Children's Discovery Museum": {

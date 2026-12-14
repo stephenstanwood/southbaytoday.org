@@ -565,6 +565,8 @@ const storytimePanelAndSymphony = JSON.parse(readFileSync(new URL("./fixtures/re
 audits.push(storytimePanelAndSymphony);
 const campusAndCommunity = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-14-campus-and-community.json", import.meta.url)));
 audits.push(campusAndCommunity);
+const libraryCraftsAndMeditation = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-14-library-crafts-and-meditation.json", import.meta.url)));
+audits.push(libraryCraftsAndMeditation);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -2184,7 +2186,7 @@ test("reviewed event descriptions preserve registration and walk-in signals", ()
     ...festivalAndPerformances.cases, ...booksShowsAndTutoring.cases, ...libraryInstructionsAndStageTitles.cases,
     ...matchupsAndReading.cases, ...concertsAndLibraryClubs.cases, ...readingListsAndPerformances.cases,
     ...storytimesAndPrograms.cases, ...volunteersClassesAndConcerts.cases, ...storytimePanelAndSymphony.cases,
-    ...campusAndCommunity.cases,
+    ...campusAndCommunity.cases, ...libraryCraftsAndMeditation.cases,
   ].filter(r => r.field === "description")) {
     for (const occurrence of row.events) {
       const event = { ...occurrence, source: row.source, description: row.refreshed };
@@ -2656,13 +2658,27 @@ test("December 11–14 copy survives a second normalization pass and stays with 
     ...festivalAndPerformances.cases, ...booksShowsAndTutoring.cases, ...libraryInstructionsAndStageTitles.cases,
     ...matchupsAndReading.cases, ...concertsAndLibraryClubs.cases, ...readingListsAndPerformances.cases,
     ...storytimesAndPrograms.cases, ...volunteersClassesAndConcerts.cases, ...storytimePanelAndSymphony.cases,
-    ...campusAndCommunity.cases,
+    ...campusAndCommunity.cases, ...libraryCraftsAndMeditation.cases,
   ]) {
     const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(other), other);
     const reviewed = latestReviewedCopy(row);
     const retained = { ...row.events[0], source: row.source, [row.field]: normalize[row.field](reviewed) };
     assert.equal(polishReviewedEventCopy(retained)[row.field], reviewed);
+  }
+});
+
+test("library previews keep revised meditation lengths and teen craft ages", () => {
+  for (const [prefix, revise] of [
+    ["Practice 20 minutes", text => text.replace("20 minutes", "25 minutes").replace("10 minutes", "15 minutes")],
+    ["Make a craft and meet", text => text.replace("12 to 18", "13 to 17")],
+  ]) {
+    const rows = libraryCraftsAndMeditation.cases.filter(row => row.refreshed.startsWith(prefix));
+    assert.ok(rows.length);
+    for (const { source, refreshed, reviewed } of rows) {
+      const event = { source, blurb: revise(refreshed) };
+      assert.deepEqual(polishReviewedEventCopy(event), { ...event, blurb: revise(reviewed) });
+    }
   }
 });
 
