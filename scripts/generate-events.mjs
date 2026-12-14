@@ -184,7 +184,6 @@ import {
 import {
   SAN_JOSE_THEATERS_LISTINGS_URL,
   SAN_JOSE_THEATER_ADDRESSES,
-  VALLEY_CHRISTIAN_CHRISTMAS,
   listingDateRange,
   listingOverlapsWindow,
   listingSkipReason,
@@ -194,7 +193,9 @@ import {
   resolveTheaterVenue,
   restoreWayvConcert,
   theaterCategoryFromSource,
+  theaterListingMatcher,
   theaterPerformances,
+  verifiedNewHopePerformance,
   applyValleyChristianChristmasProgram,
 } from "./lib/san-jose-theaters-events.mjs";
 
@@ -10608,12 +10609,10 @@ async function fetchSanJoseTheatersEvents({ previousEvents = readJsonFile(OUT_PA
             // exact occurrences whose clocks were verified on this detail page.
             const { start, end, dates } = listingDateRange(item);
             const listedDates = dates.length ? dates : start === end ? [start] : [];
+            const matchesListing = theaterListingMatcher(item);
             const retained = previousEvents.filter((event) => {
               const evidence = event.occurrenceEvidence;
-              const sameListing = event.url === url || (url === VALLEY_CHRISTIAN_CHRISTMAS.venueUrl
-                && event.url === VALLEY_CHRISTIAN_CHRISTMAS.programUrl);
-              return event.source === "San Jose Theaters" && sameListing
-                && event.venue === item.venue && listedDates.includes(event.date)
+              return event.source === "San Jose Theaters" && matchesListing(event) && listedDates.includes(event.date)
                 && event.date >= today && event.date <= horizon
                 && event.time && !isEventExplicitlyInactive(event)
                 && evidence?.kind === "first-party-occurrence-page" && evidence.sourceUrl === event.url
@@ -10631,13 +10630,13 @@ async function fetchSanJoseTheatersEvents({ previousEvents = readJsonFile(OUT_PA
         const title = stripHtml(item.title).replace(/\s+/g, " ").trim();
         if (!title || isBlockedEvent(title)) continue;
         const copy = stripHtml(detail.descriptionHtml).replace(/\s+/g, " ").trim();
-        const venue = resolveTheaterVenue({
+        const listedVenue = resolveTheaterVenue({
           whereVenue: detail.whereVenue,
           whereAddress: detail.whereAddress,
           listingVenue: item.venue,
           description: copy,
         });
-        const { performances, skip, verifiedSource } = venue
+        const { performances, skip, verifiedSource } = listedVenue
           ? theaterPerformances(item, detail)
           : { performances: [], skip: "venue is not one of the four theaters" };
         if (skip) {
@@ -10645,7 +10644,6 @@ async function fetchSanJoseTheatersEvents({ previousEvents = readJsonFile(OUT_PA
           continue;
         }
 
-        const eventUrl = verifiedSource?.url ?? url;
         const description = truncate(stripBareUrls(copy));
         const categories = stripHtml(item.categories || "");
         // The venue lists admission restrictions after the short description.
@@ -10661,8 +10659,11 @@ async function fetchSanJoseTheatersEvents({ previousEvents = readJsonFile(OUT_PA
           || /\b(kid|child|family|story[ -]?time|youth|teen|toddler|baby|preschool|infant|lap[-\s]?sit|ages?\s*\d|grades?\s+[K0-9]|cmt|bluey|disney)\b/i.test(title));
         for (const { date, time } of performances) {
           if (date < today || date > horizon) continue;
+          const program = verifiedNewHopePerformance(item, listedVenue, date, time);
+          const venue = program?.venue ?? listedVenue;
+          const eventUrl = program?.url ?? verifiedSource?.url ?? url;
           events.push({
-            id: h("sanjosetheaters", url, date, time),
+            id: h("sanjosetheaters", program?.listingUrl ?? url, date, time),
             title,
             date,
             displayDate: displayDate(parseDatePT(date)),
@@ -10688,7 +10689,7 @@ async function fetchSanJoseTheatersEvents({ previousEvents = readJsonFile(OUT_PA
               // One production page can list a matinee and an evening show.
               // Deduplication needs the sourced clock to keep both sessions.
               time,
-              checkedAt: verifiedSource?.checkedAt ?? checkedAt,
+              checkedAt: program?.checkedAt ?? verifiedSource?.checkedAt ?? checkedAt,
             },
             kidFriendly,
           });

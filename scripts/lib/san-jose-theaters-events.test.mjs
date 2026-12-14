@@ -196,6 +196,116 @@ async function runWith(routes, options) {
   }
 }
 
+const newHopeListing = listing({
+  title: "Star Wars: A New Hope [In Concert]",
+  slug: "star-wars-new-hope-concert",
+  start: "2027-04-10", end: "2027-04-11", dates: ["2027-04-10", "2027-04-11"],
+  venue: "California Theatre", categories: "Music, Stage &amp; Theater",
+});
+const oldNewHopeListing = {
+  ...newHopeListing,
+  title: newHopeListing.title + " – Symphony San Jose",
+  link: newHopeListing.link + "-symphony-san-jose",
+  venue: "Center for the Performing Arts",
+};
+const newHopeUrl = "https://www.sanjose.org" + newHopeListing.link;
+const newHopeProgram = "https://www.symphonysanjose.org/attend/2026-2027-season/concerts/star-wars-a-new-hope/";
+const newHopeCopy = "<p>Symphony San Jose performs at the San Jose Center for the Performing Arts.</p>"
+  + "<p>Saturday, April 10, 2027 at 2:30 p.m.<br>Saturday, April 10, 2027 at 7:30 p.m.<br>Sunday, April 11, 2027 at 2:30 p.m.</p>";
+const newHopePage = (copy = newHopeCopy) => detailPage({
+  focus: "Sat, Apr 10, 2027 to Sun, Apr 11, 2027", copy,
+  venue: "California Theatre", street: "345 South 1st Street",
+});
+
+test("Symphony San Jose's three New Hope performances override the conflicting Where block, including the old alias", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: new Date("2026-12-14T14:00:00Z") });
+  const expected = [
+    ["sanjosetheaters-c63176bf39888596", "2027-04-10", "2:30 PM"],
+    ["sanjosetheaters-abf7910e878af9ab", "2027-04-10", "7:30 PM"],
+    ["sanjosetheaters-7a74f9be20656387", "2027-04-11", "2:30 PM"],
+  ];
+  const oldUrl = "https://www.sanjose.org" + oldNewHopeListing.link;
+  const routes = { [newHopeUrl]: newHopePage(), [oldUrl]: newHopePage() };
+  for (const items of [[newHopeListing], [oldNewHopeListing], [oldNewHopeListing, newHopeListing]]) {
+    const { events } = await runWith({ ...routes, [SAN_JOSE_THEATERS_LISTINGS_URL]: JSON.stringify(items) });
+    assert.deepEqual(events.map(e => [e.id, e.date, e.time]), expected);
+    assert.equal(fuzzyDedupEvents(events).kept.length, 3);
+    for (const event of events) {
+      assert.equal(event.venue, "Center for the Performing Arts");
+      assert.equal(event.address, "255 South Almaden Boulevard, San Jose, CA 95113");
+      assert.equal(event.url, newHopeProgram);
+      assert.deepEqual(event.occurrenceEvidence, {
+        kind: "first-party-occurrence-page", sourceUrl: newHopeProgram,
+        date: event.date, time: event.time, checkedAt: "2026-12-14T13:48:00.000Z",
+      });
+    }
+  }
+
+  const other = { ...newHopeListing, link: "/theaters/events/other-show", title: "Another concert" };
+  const changed = await runWith({
+    [SAN_JOSE_THEATERS_LISTINGS_URL]: JSON.stringify([oldNewHopeListing, newHopeListing, other]),
+    ...routes,
+    [newHopeUrl]: newHopePage(newHopeCopy.replace("Saturday, April 10, 2027 at 7:30 p.m.<br>", "")),
+    ["https://www.sanjose.org" + other.link]: newHopePage("<p>April 10, 2027 at 7:30 p.m.</p>"),
+  });
+  assert.deepEqual(changed.events.filter(e => e.url === newHopeProgram).map(e => e.time), ["2:30 PM", "2:30 PM"]);
+  assert.equal(changed.events.length, 3);
+  assert.equal(changed.events.find(e => e.title === other.title).venue, "California Theatre");
+  const withdrawn = await runWith({
+    [SAN_JOSE_THEATERS_LISTINGS_URL]: JSON.stringify([oldNewHopeListing, newHopeListing, other]),
+    ...routes,
+    [newHopeUrl]: newHopePage("<p>SHOW CANCELLED.</p>" + newHopeCopy),
+    ["https://www.sanjose.org" + other.link]: newHopePage("<p>April 10, 2027 at 7:30 p.m.</p>"),
+  });
+  assert.deepEqual(withdrawn.events.map(e => e.title), [other.title]);
+});
+
+test("another time, venue or season cannot inherit the April concert evidence", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: new Date("2026-12-14T14:00:00Z") });
+  const routes = { [SAN_JOSE_THEATERS_LISTINGS_URL]: JSON.stringify([newHopeListing]) };
+  const { events } = await runWith({
+    ...routes, [newHopeUrl]: newHopePage("<p>Saturday, April 10, 2027 at 8:00 p.m.</p>"),
+  });
+  assert.equal(events.length, 1);
+  assert.equal(events[0].time, "8:00 PM");
+  assert.equal(events[0].occurrenceEvidence.sourceUrl, newHopeUrl);
+  const moved = await runWith({
+    ...routes, [newHopeUrl]: newHopePage().replaceAll("California Theatre", "San Jose Civic"),
+  });
+  assert.equal(moved.events.length, 3);
+  assert.ok(moved.events.every(e => e.venue === "San Jose Civic" && e.url === newHopeUrl));
+  const later = await runWith({
+    [SAN_JOSE_THEATERS_LISTINGS_URL]: JSON.stringify([newHopeListing]).replaceAll("04/", "05/").replaceAll("2027-04-", "2027-05-"),
+    [newHopeUrl]: newHopePage(newHopeCopy.replaceAll("April", "May")),
+  });
+  assert.equal(later.events.length, 3);
+  assert.ok(later.events.every(e => e.venue === "California Theatre" && e.url === newHopeUrl));
+});
+
+test("a theater detail timeout keeps only confirmed New Hope clocks still in the index", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: new Date("2026-12-14T14:00:00Z") });
+  const { events } = await runWith({
+    [SAN_JOSE_THEATERS_LISTINGS_URL]: JSON.stringify([newHopeListing]),
+    [newHopeUrl]: newHopePage(),
+  });
+  const others = Array.from({ length: 4 }, (_, i) => listing({
+    title: "Other concert " + i, slug: "other-" + i, start: "2027-04-09", venue: "San Jose Civic",
+  }));
+  const partial = { ...newHopeListing, field_event_description: newHopeCopy.replace("Saturday, April 10, 2027 at 7:30 p.m.<br>", "") };
+  const routes = {
+    [SAN_JOSE_THEATERS_LISTINGS_URL]: JSON.stringify([partial, ...others]),
+    [newHopeUrl]: new Error("request timeout"),
+  };
+  for (const item of others) {
+    routes["https://www.sanjose.org" + item.link] = detailPage({ focus: "April 9, 2027", time: "7:00 PM", venue: item.venue });
+  }
+  const stale = { ...events[0], venue: "California Theatre", url: newHopeUrl,
+    occurrenceEvidence: { ...events[0].occurrenceEvidence, sourceUrl: newHopeUrl } };
+  const unlisted = { ...stale, time: "8:00 PM", occurrenceEvidence: { ...stale.occurrenceEvidence, time: "8:00 PM" } };
+  const recovered = await runWith(routes, { previousEvents: [...events, stale, unlisted] });
+  assert.deepEqual(recovered.events.filter(e => e.title === newHopeListing.title), [events[0], events[2]]);
+});
+
 test("verified Christmas programs survive blurb resolution without changing the performances", async (t) => {
   t.mock.timers.enable({ apis: ["Date"], now: new Date("2026-11-23T23:00:00Z") });
   const item = listing({

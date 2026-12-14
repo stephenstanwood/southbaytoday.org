@@ -42,6 +42,34 @@ export const SAN_JOSE_THEATER_ADDRESSES = Object.freeze({
   "Montgomery Theater": "271 South Market Street, San Jose, CA 95113",
 });
 
+// Visit San Jose's former page now redirects to the shorter listing, whose
+// Where block says California Theatre. Symphony San Jose names the Center for
+// these three starts. Its venue page confirms the street in our address table:
+// https://www.symphonysanjose.org/explore/our-venues/center-for-the-performing-arts/
+const NEW_HOPE_LISTING = `${SAN_JOSE_THEATERS_ORIGIN}/theaters/events/star-wars-new-hope-concert`;
+const NEW_HOPE_PROGRAM = Object.freeze({
+  listingUrl: NEW_HOPE_LISTING,
+  url: "https://www.symphonysanjose.org/attend/2026-2027-season/concerts/star-wars-a-new-hope/",
+  venue: "Center for the Performing Arts",
+  checkedAt: "2026-12-14T13:48:00.000Z",
+});
+
+function isNewHopeListing(item) {
+  if (!/\bStar Wars:\s*A New Hope\b/i.test(item.title)) return false;
+  const { start, end } = listingDateRange(item);
+  return start >= "2027-04-10" && end <= "2027-04-11"
+    && [NEW_HOPE_LISTING, `${NEW_HOPE_LISTING}-symphony-san-jose`].includes(listingUrl(item));
+}
+
+// Only annotate clocks still present in the source. A reschedule or a move
+// to a third house cannot inherit the orchestra's earlier verification.
+export function verifiedNewHopePerformance(item, venue, date, time) {
+  if (!isNewHopeListing(item) || !["California Theatre", NEW_HOPE_PROGRAM.venue].includes(venue)) return null;
+  if (date === "2027-04-10" && ["2:30 PM", "7:30 PM"].includes(time)) return NEW_HOPE_PROGRAM;
+  if (date === "2027-04-11" && time === "2:30 PM") return NEW_HOPE_PROGRAM;
+  return null;
+}
+
 // The venue uses one description for the four-night run. The presenter
 // publishes a separate program and start time for each performance.
 export const VALLEY_CHRISTIAN_CHRISTMAS = Object.freeze({
@@ -49,6 +77,20 @@ export const VALLEY_CHRISTIAN_CHRISTMAS = Object.freeze({
   programUrl: "https://www.vcs.net/community/news-events/post-details/~board/conservatory/post/christmas-at-the-california-2026",
   checkedAt: "2026-11-23T21:18:26.000Z",
 });
+
+// A timeout can only retain a corrected show if the current index still
+// advertises that exact start. Both Saturday performances share one date.
+export function theaterListingMatcher(item) {
+  if (isNewHopeListing(item)) {
+    const starts = parsePerformanceLines(item.field_event_description, listingDateRange(item))
+      .filter(({ date, time }) => verifiedNewHopePerformance(item, item.venue, date, time));
+    return event => event.url === NEW_HOPE_PROGRAM.url && event.venue === NEW_HOPE_PROGRAM.venue
+      && starts.some(p => p.date === event.date && p.time === event.time);
+  }
+  const url = listingUrl(item);
+  return event => event.venue === item.venue && (event.url === url
+    || (url === VALLEY_CHRISTIAN_CHRISTMAS.venueUrl && event.url === VALLEY_CHRISTIAN_CHRISTMAS.programUrl));
+}
 
 const VALLEY_CHRISTIAN_CHRISTMAS_PERFORMANCES = [
   { date: "2026-12-07", time: "6:00 PM", program: "Joyfully Adore" },
@@ -237,6 +279,13 @@ export function parseTheaterListings(body) {
     throw new Error(
       `sanjose.org /event-listings returned ${data.length} listings but none at the four city theaters`,
     );
+  }
+  // Read this run once. A stale alias must not restore a removed showtime
+  // or defeat a cancellation posted at the redirect destination.
+  const aliases = listings.filter(isNewHopeListing);
+  if (aliases.length > 1) {
+    const current = aliases.find(item => listingUrl(item) === NEW_HOPE_LISTING) ?? aliases[0];
+    return listings.filter(item => !aliases.includes(item) || item === current);
   }
   return listings;
 }

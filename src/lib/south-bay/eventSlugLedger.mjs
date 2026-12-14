@@ -191,6 +191,16 @@ function findRolledSuccessor(retired, live) {
   return later[0]?.[0] ?? null;
 }
 
+// Visit San Jose replaced its April 2027 Star Wars page, changing each
+// URL-derived ID. The two Saturday shows have identical titles, venues and
+// source URLs. Keep each retired link on its verified performance, or show
+// the retirement notice if that performance leaves the calendar.
+const PERFORMANCE_SUCCESSORS = new Map([
+  ["sanjosetheaters-c6b8f26e01b25b34", "sanjosetheaters-c63176bf39888596"], // Apr 10, 2:30
+  ["sanjosetheaters-5b39166bdbececd1", "sanjosetheaters-abf7910e878af9ab"], // Apr 10, 7:30
+  ["sanjosetheaters-8fcf9af98356f12a", "sanjosetheaters-7a74f9be20656387"], // Apr 11, 2:30
+]);
+
 /**
  * Find the live slug a retired listing should redirect to, if any.
  * @param {object} retired  snapshot from the ledger
@@ -205,6 +215,10 @@ export function findSuccessor(retired, live, { rolled = false } = {}) {
   if (retired.id) {
     const byId = sameDay.find(([, e]) => e.id && String(e.id) === String(retired.id));
     if (byId) return byId[0];
+  }
+  const performanceId = PERFORMANCE_SUCCESSORS.get(retired.id);
+  if (performanceId) {
+    return sameDay.find(([, e]) => e.id === performanceId && e.time === retired.time)?.[0] ?? null;
   }
   const retiredUrl = normalizeUrl(retired.url);
   if (retiredUrl) {

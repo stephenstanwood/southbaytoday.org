@@ -17,6 +17,35 @@ const ev = (over) => ({
   ...over,
 });
 
+test("retired Symphony San Jose links follow only their own New Hope performance", () => {
+  const slots = [
+    ["2027-04-10", "2:30 PM", "c6b8f26e01b25b34", "c63176bf39888596"],
+    ["2027-04-10", "7:30 PM", "5b39166bdbececd1", "abf7910e878af9ab"],
+    ["2027-04-11", "2:30 PM", "8fcf9af98356f12a", "7a74f9be20656387"],
+  ];
+  const performances = (column, title, url) => slots.map(slot => {
+    const [date, time] = slot;
+    return ev({
+      id: "sanjosetheaters-" + slot[column], date, time, title, url,
+      source: "San Jose Theaters", venue: "Center for the Performing Arts", city: "san-jose",
+      occurrenceEvidence: { kind: "first-party-occurrence-page", sourceUrl: url, date, time },
+    });
+  });
+  const live = performances(3, "Star Wars: A New Hope [In Concert]",
+    "https://www.symphonysanjose.org/attend/2026-2027-season/concerts/star-wars-a-new-hope/");
+  const prior = performances(2, "Star Wars: A New Hope [In Concert] – Symphony San Jose",
+    "https://www.sanjose.org/theaters/events/star-wars-new-hope-concert-symphony-san-jose");
+  const ledger = retireSlugs({}, prior, live, "2026-12-14");
+  const { redirects } = resolveRetired(ledger, live, [], "2026-12-14");
+  const sat = "2027-04-10-star-wars-a-new-hope-in-concert";
+  const sun = "2027-04-11-star-wars-a-new-hope-in-concert";
+  assert.equal(redirects.get(sat + "-symphony-san-jose"), sat);
+  assert.equal(redirects.get(sat + "-symphony-san-jose-2"), sat + "-2");
+  assert.equal(redirects.get(sun + "-symphony-san-jose"), sun);
+  const { orphans } = resolveRetired(ledger, [live[0], live[2]], [], "2026-12-14");
+  assert.deepEqual(orphans.map(row => row.slug), [sat + "-symphony-san-jose-2"]);
+});
+
 test("the phantom December 10 tea URL redirects to the organizer's December 5 occurrence", () => {
   const old = ev({
     id: "historysj-f6db24f857516c7b", title: "History Park Heritage Holiday Tea",
