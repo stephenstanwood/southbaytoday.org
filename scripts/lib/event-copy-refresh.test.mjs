@@ -536,6 +536,8 @@ const libraryProgramsAndServices = JSON.parse(readFileSync(new URL("./fixtures/r
 audits.push(libraryProgramsAndServices);
 const libraryAndShowDetails = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-13-library-and-show-details.json", import.meta.url)));
 audits.push(libraryAndShowDetails);
+const tutoringAndPerformances = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-13-tutoring-and-performances.json", import.meta.url)));
+audits.push(tutoringAndPerformances);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -1463,6 +1465,32 @@ test("bookstore and library copy keeps updated discounts, dates, age limits, and
   }
 });
 
+test("NeuroSphere's reviewed preview survives the library grade conflict correction", () => {
+  const row = tutoringAndPerformances.cases.find(item => item.events[0].title.startsWith("NeuroSphere:"));
+  const event = { ...row.events[0], source: row.source, blurb: row.refreshed };
+  const verified = applyVerifiedEventFacts(event);
+  assert.equal(verified.blurb, row.reviewed);
+  assert.match(verified.attendanceNote, /grades 3–8.*grades 2–7 only/);
+  assert.deepEqual(polishReviewedEventCopy(verified), verified);
+  assert.deepEqual(applyVerifiedEventFacts(polishReviewedEventCopy(event)), verified);
+});
+
+test("tutoring and volunteer copy follows changes to grades, ages, readers and branches", () => {
+  for (const [field, title, update] of [
+    ["description", "Reading Buddies", text => text.replace("K–3", "K–4")],
+    ["blurb", "Reading Buddies with Grant", text => text.replace("Grant", "Jo").replace("King Library", "Alviso Library")],
+    ["blurb", "Homework Help for Grades K-5", text => text.replace("K–5", "K–6")],
+    ["description", "Willow Glen Teens Reach Meeting", text => text.replace("13 to 18", "14 to 17").replace("13 and 18", "14 and 17")],
+    ["blurb", "Willow Glen Teens Reach Meeting", text => text.replace("13 to 18", "14 to 17")],
+    ["blurb", "Reading to Children", text => text.replace("Ms. Jenny", "Ms. Ana").replace("West Valley Library", "Bascom Library")],
+  ]) {
+    const row = tutoringAndPerformances.cases.find(item => item.field === field && item.events[0].title === title);
+    const input = { ...row.events[0], source: row.source, [field]: update(row.refreshed) };
+    assert.notEqual(input[field], row.refreshed);
+    assert.deepEqual(polishReviewedEventCopy(input), { ...input, [field]: update(row.reviewed) });
+  }
+});
+
 test("library and show copy follows revised contacts, levels, session lengths and showtimes", () => {
   for (const [field, title, update] of [
     ["description", "LEGO Club", text => text.replace("866-1991", "555-0119").replace("ask@lib.sccgov.org", "help@example.org")],
@@ -1893,7 +1921,7 @@ test("reviewed event descriptions preserve registration and walk-in signals", ()
     ...libraryAndCommunityEvents.cases, ...libraryAndTenantHelp.cases, ...libraryActivitiesAndHike.cases,
     ...keplersAndLibraryPrograms.cases, ...libraryCraftsAndFestival.cases, ...holidayAndLibraryPrograms.cases,
     ...libraryBookingAndStorytimes.cases, ...libraryClubsAndAttendance.cases, ...storytimeStudyAndShows.cases,
-    ...libraryProgramsAndServices.cases, ...libraryAndShowDetails.cases,
+    ...libraryProgramsAndServices.cases, ...libraryAndShowDetails.cases, ...tutoringAndPerformances.cases,
   ].filter(r => r.field === "description")) {
     for (const occurrence of row.events) {
       const event = { ...occurrence, source: row.source, description: row.refreshed };
@@ -2360,7 +2388,7 @@ test("December 11–13 copy survives a second normalization pass and stays with 
     ...libraryAndCommunityEvents.cases, ...libraryAndTenantHelp.cases, ...libraryActivitiesAndHike.cases,
     ...keplersAndLibraryPrograms.cases, ...libraryCraftsAndFestival.cases, ...holidayAndLibraryPrograms.cases,
     ...libraryBookingAndStorytimes.cases, ...libraryClubsAndAttendance.cases, ...storytimeStudyAndShows.cases,
-    ...libraryProgramsAndServices.cases, ...libraryAndShowDetails.cases,
+    ...libraryProgramsAndServices.cases, ...libraryAndShowDetails.cases, ...tutoringAndPerformances.cases,
   ]) {
     const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(other), other);

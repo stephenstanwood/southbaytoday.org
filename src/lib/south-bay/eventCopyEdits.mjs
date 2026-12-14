@@ -5642,6 +5642,42 @@ const EDITS = {
         "Join us on Wednesdays for arts or crafts at the library. Each week features an art or craft project with a different theme.",
         "Try an art or craft project at the library each Wednesday. The theme changes every week.",
       ],
+      [
+        "The reading buddy listens and asks questions about the books to help children understand what they read and build confidence.",
+        "The reading buddy listens as children read and asks questions about their books to build comprehension and confidence.",
+      ],
+      [
+        "Reading Buddies helps beginning and developing readers",
+        "The Reading Buddies program helps beginning and developing readers",
+      ],
+      [
+        "The reading coach will listen as children read and help them improve their reading and comprehension.",
+        "The coach listens as children read aloud and helps them understand the text.",
+      ],
+      [
+        "Volunteers can help students with math homework or work through worksheets from the program. Math Buddies helps students who find math challenging or want to build confidence.",
+        "Volunteers can help students with math homework or guide them through the worksheets they provide. The Math Buddies program supports students who find math challenging or want to build confidence.",
+      ],
+      [
+        "Do you have the voice for animations, commercials, announcements, or podcasts? Let's find out. Join us for monthly voice-over challenges.",
+        "Want to try voice acting for animation, commercials, announcements, or podcasts? Join the monthly voice-over challenge.",
+      ],
+      [
+        "It has to be tough joining the elven workforce right before the Christmas rush, but the burnt-out Top Elf is tired of the company spiel and tells it like it is. Give life to the Top Elf as he explains the job to the newest members of Santa's team. The short script is quick, witty and fun, but the interpretation of the character and delivery of the lines are up to you.",
+        "Play the burnt-out Top Elf as he explains the job to the newest members of Santa's team just before the Christmas rush. He's tired of the company spiel, so he tells it like it is. The lines are quick and witty. How you deliver them is up to you.",
+      ],
+      [
+        "Las Madres offers playgroups for parents and children, organized by children's ages and by neighborhood clubs.",
+        "Las Madres organizes its parent-child playgroups by neighborhood club and the children's ages.",
+      ],
+      [
+        /Be part of a fun volunteering opportunity for teens between the ages of (\d+) and (\d+)\. Earn community service credit by helping run and promote library programs and sharing teens' perspectives\./g,
+        "Teens ages $1 to $2 can earn community service credit at the library. Volunteers help run and promote library programs and share teens' perspectives.",
+      ],
+      [
+        "You can also get help submitting online job applications or government documents, or learning to use a new online tool.",
+        "The tutor can also show you how to use a new online tool or help you submit job applications or government documents online.",
+      ],
     ],
     blurb: [
       [
@@ -6498,6 +6534,54 @@ const EDITS = {
       [
         "The Program Room has extra space for quiet study after school, with light refreshments.",
         "The Program Room offers extra space for quiet study after school. Light refreshments are available.",
+      ],
+      [
+        /Practice reading aloud with volunteer ([\p{L}'-]+) and build confidence one-on-one at ([\p{L} '-]+ Library)\./gu,
+        "Children can build confidence by reading aloud one-on-one with volunteer $1 at $2.",
+      ],
+      [
+        "Bring your baby to Tuesday storytime for stories, songs, bounces, tickles, rhymes, and play alongside other caregivers.",
+        "At Tuesday storytime, babies and caregivers share stories, songs, bounces, tickles, rhymes, and playtime.",
+      ],
+      [
+        "Join us for stories, songs, rhymes, and movement activities designed for the whole family at storytime.",
+        "The whole family can share stories, sing songs, say rhymes, and move together at storytime.",
+      ],
+      [
+        "Sing songs, say rhymes, and move along with the whole family during a Tuesday morning early literacy storytime at Berryessa Library.",
+        "At Berryessa Library's Tuesday morning storytime, families build early literacy skills through songs, rhymes, and movement.",
+      ],
+      [
+        "Get personalized help with technology tasks in Spanish, so you can learn to handle them yourself instead of waiting on family.",
+        "Get personalized help in Spanish as you learn to handle everyday tech tasks on your own.",
+      ],
+      [
+        "Bring your pre-walking baby for stories and rhymes.",
+        "Babies who aren't walking yet can join their caregivers for stories and rhymes.",
+      ],
+      [
+        "Wiggle, rhyme, and sing with your infant or toddler through books and fingerplays at this storytime.",
+        "Share books and fingerplays with your infant or toddler as you wiggle, rhyme, and sing together.",
+      ],
+      [
+        /Meet with other teens ages (\d+) to (\d+) to volunteer, earn community service credit, and help with library programs and promotion\./g,
+        "Volunteer with other teens ages $1 to $2. Earn community service credit by helping run and promote library programs.",
+      ],
+      [
+        "Practice speaking and listening to English in person with other intermediate-level learners at this adults-only conversation club.",
+        "Practice speaking and listening in English with other intermediate learners. This in-person conversation club is for adults only.",
+      ],
+      [
+        "Bring your pre-walking baby for songs and stories at this lapsit storytime.",
+        "Share songs and stories at this lapsit storytime for babies who aren't walking yet.",
+      ],
+      [
+        "Get one-on-one help brushing up on your computer skills at a Thursday evening session at Rose Garden Library.",
+        "Brush up on your computer skills with one-on-one help Thursday evening at Rose Garden Library.",
+      ],
+      [
+        /Listen to volunteer (Ms\. [\p{L}'-]+) read picture books to kids in ([\p{L} '-]+ Library's children's area)\./gu,
+        "Volunteer $1 reads picture books aloud to kids in $2.",
       ],
     ],
   },
@@ -9330,6 +9414,10 @@ const EDITS = {
         "Join author and movement specialist Roni Nahon for an interactive storytime built around her book, Gal and the Ocean's Waves.",
         "Author and movement specialist Roni Nahon shares her book \"Gal and the Ocean's Waves\" at this interactive storytime.",
       ],
+      [
+        /Bring K[-–](\d+) homework for help from volunteer tutors\. Walk-ins are welcome as space allows, and basic school supplies are provided\./g,
+        "Volunteer tutors help students in grades K–$1 with homework. Walk-ins are welcome as space allows. Basic school supplies are provided.",
+      ],
     ],
   },
   "Children's Discovery Museum": {
@@ -10368,6 +10456,18 @@ const EDITS = {
         "Mark your calendar for Palo Alto City Library's Lunar New Year Celebration at Mitchell Park Community Center, with more details still to come.",
         "Palo Alto City Library will celebrate Lunar New Year at Mitchell Park Community Center. More details will follow.",
       ],
+      [
+        "Join teen-led NeuroSphere to dig into brain function basics and test your brainpower with hands-on activities.",
+        "Learn how the brain works and test your brainpower with hands-on activities led by teens from NeuroSphere.",
+      ],
+      [
+        "Play trivia with the volunteer-run Bay Area Quiz Club, which keeps the quizzing friendly, inclusive, and competitive in equal measure.",
+        "The volunteer-run Bay Area Quiz Club welcomes everyone for a friendly trivia competition.",
+      ],
+      [
+        "Decorate a pom-pom photo frame with your child using popsicle sticks and sequins at the Children's Library.",
+        "At the Children's Library, you and your child can use popsicle sticks and sequins to decorate a pom-pom photo frame.",
+      ],
     ],
   },
   "Campbell Recreation": {
@@ -11231,6 +11331,14 @@ const EDITS = {
       [
         "Watch \"The Grinch\" and have popcorn during The View Teen Center's holiday movie afternoon.",
         "Watch \"The Grinch\" and enjoy popcorn at The View Teen Center's afternoon holiday screening.",
+      ],
+      [
+        "Hear fingerstyle guitarists Don Ross and Julie Malía perform music from their collaborative album Same Sky, with tickets sold through Stanford Live.",
+        "Fingerstyle guitarists Don Ross and Julie Malía play music from their joint album \"Same Sky.\" Tickets are available through Stanford Live.",
+      ],
+      [
+        "Hear cellist Sheku Kanneh-Mason and pianist Benjamin Grosvenor play a duo recital at Bing Concert Hall, part of Stanford Live's America 250 series.",
+        "Cellist Sheku Kanneh-Mason and pianist Benjamin Grosvenor give a recital at Bing Concert Hall as part of Stanford Live's America 250 series.",
       ],
     ],
     description: [
@@ -13059,6 +13167,10 @@ const EDITS = {
         "Hear Professor Brian Cox present his new world tour show Emergence at San Jose Civic.",
         "See Professor Brian Cox present \"Emergence\" at San Jose Civic as part of his world tour.",
       ],
+      [
+        "Catch the NorCal Academy of Performing Arts production of Disney's Frozen: The Broadway Musical at Montgomery Theater with the family.",
+        "Bring the family to Montgomery Theater to see NorCal Academy of Performing Arts present Disney's \"Frozen: The Broadway Musical.\"",
+      ],
     ],
   },
   "City Lights Theater": {
@@ -13394,6 +13506,10 @@ const EDITS = {
         "Attend a midday Mass marking the 250th anniversary of Mission Santa Clara, held at the mission church.",
         "Celebrate Mission Santa Clara's 250th anniversary at a midday Mass in the mission church.",
       ],
+      [
+        "Join online to learn how LibKey connects you to the articles you need faster, with fewer dead-end searches.",
+        "In this online session, learn how LibKey helps you find articles faster with fewer dead ends.",
+      ],
     ],
   },
   "Museum of American Heritage": {
@@ -13444,6 +13560,10 @@ const EDITS = {
     ],
     blurb: [
       ["Watch Opera San Jose's production of Fiddler on the Roof", "Watch Opera San José's production of Fiddler on the Roof"],
+      [
+        "See John Adams's opera Doctor Atomic in a new production at the California Theatre, led by General Director Shawna Lucey.",
+        "See John Adams's opera \"Doctor Atomic\" at the California Theatre. General Director Shawna Lucey leads this new production.",
+      ],
     ],
   },
 };

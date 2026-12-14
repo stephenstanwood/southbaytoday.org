@@ -10526,7 +10526,7 @@ const CORRECTIONS = [
     date, url: `https://paloalto.bibliocommons.com/events/${sourceId}`,
     facts: {
       title: "NeuroSphere: Neuroscience and More!",
-      blurb: "Join teen-led NeuroSphere to dig into brain function basics and test your brainpower with hands-on activities.",
+      blurb: "Learn how the brain works and test your brainpower with hands-on activities led by teens from NeuroSphere.",
       attendanceNote: "The library's title lists grades 3–8, but its description says grades 2–7 only. Confirm eligibility with Mitchell Park Library.",
     },
     copyReplacements: [
