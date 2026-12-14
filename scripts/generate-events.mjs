@@ -12804,20 +12804,6 @@ async function main() {
     events: collapsedEvents.map(event => closeExpiredMidpenRegistration(event, generatedAt.getTime())),
   };
 
-  const regression = eventRegressionProblem({
-    previous: prevRun,
-    nextSourceCount: sourceNames.length,
-    nextEventCount: collapsedEvents.length,
-  });
-  if (regression) {
-    await catSignal({
-      key: "events-source-regression",
-      title: "Event refresh blocked before overwrite",
-      body: regression,
-    });
-    throw new Error(regression);
-  }
-
   // Rolling archive of events that age out of the upcoming file. The static
   // /event/<slug> and /events/<date> pages build from upcoming ∪ archive so a
   // page keeps resolving (with a "passed" banner) instead of 404ing the
@@ -12828,18 +12814,42 @@ async function main() {
   // days; it deepens one day at a time from the 30 held before 2026-09-14.
   // Never let archive maintenance break the main pipeline.
   const ARCHIVE_DAYS = 90;
+  const archivePath = join(__dirname, "..", "src", "data", "south-bay", "events-archive.json");
+  let archiveUpdate;
   try {
-    const ARCHIVE_PATH = join(__dirname, "..", "src", "data", "south-bay", "events-archive.json");
-    let archive = { events: [] };
-    try { archive = JSON.parse(readFileSync(ARCHIVE_PATH, "utf8")); } catch { /* first run */ }
-    const { events: kept, agingCount } = maintainEventArchive({
-      archiveEvents: archive.events ?? [], previousEvents: prevRun?.events ?? [],
-      currentEvents: output.events, retainDays: ARCHIVE_DAYS,
+    archiveUpdate = maintainEventArchive({
+      archiveEvents: readJsonFile(archivePath)?.events ?? [], previousEvents: prevRun?.events ?? [],
+      currentEvents: output.events, retainDays: ARCHIVE_DAYS, now: generatedAt,
     });
-    writeFileAtomic(ARCHIVE_PATH, JSON.stringify({ updatedAt: new Date().toISOString(), eventCount: kept.length, events: kept }, null, 2) + "\n");
-    console.log(`🗄️  Archive: +${agingCount} aged-out, ${kept.length} kept (${ARCHIVE_DAYS}-day window)`);
   } catch (err) {
     console.warn(`⚠️  events-archive maintenance failed (non-fatal): ${err.message}`);
+  }
+
+  const regression = eventRegressionProblem({
+    previous: prevRun,
+    nextSourceCount: sourceNames.length,
+    nextEventCount: archiveUpdate?.currentEvents.length ?? output.eventCount,
+  });
+  if (regression) {
+    await catSignal({
+      key: "events-source-regression",
+      title: "Event refresh blocked before overwrite",
+      body: regression,
+    });
+    throw new Error(regression);
+  }
+
+  if (archiveUpdate) {
+    try {
+      const { events, agingCount, currentEvents } = archiveUpdate;
+      writeFileAtomic(archivePath, JSON.stringify({ updatedAt: generatedAt.toISOString(), eventCount: events.length, events }, null, 2) + "\n");
+      // Only remove duplicate listings once the ticket records are safely on disk.
+      output.events = currentEvents;
+      output.eventCount = currentEvents.length;
+      console.log(`🗄️  Archive: +${agingCount} aged-out, ${events.length} kept (${ARCHIVE_DAYS}-day window)`);
+    } catch (err) {
+      console.warn(`⚠️  events-archive write failed (non-fatal): ${err.message}`);
+    }
   }
 
   // Retired-slug ledger: any /event/<slug> the previous file published for a
@@ -12868,11 +12878,11 @@ async function main() {
     output.events,
   );
   if (removedHighlights) console.log(`Removed ${removedHighlights} unavailable event highlight(s) from city briefings`);
-  console.log(`\n✅ Done — ${collapsedEvents.length} events (${ongoingCount} ongoing) from ${sourceNames.length} sources → ${OUT_PATH}`);
+  console.log(`\n✅ Done — ${output.eventCount} events (${ongoingCount} ongoing) from ${sourceNames.length} sources → ${OUT_PATH}`);
 
   // Summary by city
   const byCity = {};
-  collapsedEvents.forEach((e) => { byCity[e.city] = (byCity[e.city] || 0) + 1; });
+  output.events.forEach((e) => { byCity[e.city] = (byCity[e.city] || 0) + 1; });
   console.log("\nBy city:", byCity);
 }
 

@@ -1,5 +1,23 @@
 import { publicEventLinks } from "../../src/lib/south-bay/unwrapTrackerUrl.mjs";
-import { normalizeClockTime } from "./clock-time.mjs";
+import { isEventPublishable } from "../../src/lib/south-bay/eventOccurrence.mjs";
+import { isClockTime, normalizeClockTime } from "./clock-time.mjs";
+
+// A newsletter can outlast the ticket feed by several hours. The archive
+// already serves the ticketed occurrence, including its admission terms.
+// Require the same show and clock so a later performance stays independent.
+function ticketKeys(event) {
+  if (!event.city || !event.venue || !event.title || event.ongoing || event.timedEntry
+      || !isClockTime(event.time) || String(event.time).includes(",")) return [];
+  const slot = [event.date, event.city, event.venue, normalizeClockTime(event.time)];
+  const title = event.venue === "San Jose Improv"
+    ? event.title.replace(/^Special Taping:\s+/i, "") : event.title;
+  const keys = [JSON.stringify([...slot, "title", title])];
+  // The same TicketWeb ID under "Open Mic" and "Open Mic Night" is stronger
+  // evidence than a partial title match or a shared venue calendar.
+  const id = /^https:\/\/(?:www\.)?ticketweb\.com\/event\/[^/?#]+\/(\d+)\/?(?:[?#]|$)/i.exec(event.url || "")?.[1];
+  if (id) keys.push(JSON.stringify([...slot, "ticketweb", id]));
+  return keys;
+}
 
 // Source feeds can drop a session as soon as it starts. Preserve that dated
 // record before same-title collision suffixes shift to later sessions.
@@ -27,5 +45,9 @@ export function maintainEventArchive({ archiveEvents = [], previousEvents = [], 
   const events = [...byId.values()].filter(e => typeof e?.date === "string"
     && e.date >= cutoffDay && (e.date < today || startedToday(e))).map(publicEventLinks);
   events.sort((a, b) => a.date.localeCompare(b.date) || String(a.id ?? "").localeCompare(String(b.id ?? "")));
-  return { events, agingCount: aging.length };
+  const tickets = new Set(events
+    .filter(e => e.source === "Ticketmaster" && e.url && isEventPublishable(e))
+    .flatMap(ticketKeys));
+  const keep = e => e.source !== "City Newsletter" || !ticketKeys(e).some(key => tickets.has(key));
+  return { events: events.filter(keep), agingCount: aging.filter(keep).length, currentEvents: currentEvents.filter(keep) };
 }
