@@ -53,16 +53,32 @@ test("NASA's mixed hyphen and slash permalinks keep their exact URLs and archive
   }
 });
 
-for (const separator of ["-", "/"]) {
-  test(`APOD ${separator} permalinks preserve canonical, origin, query/hash and date guards`, () => {
-    const entry = { ...entries[0], sourceUrl: entries[0].sourceUrl.replace("/apod-", `/apod${separator}`) };
+test("December 14 keeps NASA's nested APOD link exactly as listed", () => {
+  const sourceUrl = "https://science.nasa.gov/image-article/apod/apod-2026-december-14-wings-of-the-seagull-nebula/";
+  const listing = `<main><a href="${sourceUrl}" class="hds-content-item-heading">
+    <div class="hds-a11y-heading-22">APOD: 2026 December 14 &#8211; Wings of the Seagull Nebula</div>
+  </a></main>`;
+  assert.deepEqual(parseApodArchive(listing), [
+    { date: "2026-12-14", title: "Wings of the Seagull Nebula", sourceUrl },
+  ]);
+  assert.throws(() => parseApodArchive(listing.replace("december-14-", "december-15-")), /label\/permalink/);
+  assert.throws(() => parseApodArchive(listing.replace("nebula/", "nebula/other/")), /permalink/);
+  for (const prefix of ["apod/apod/", "apod/apod/apod-", "apod/other-", "apod-apod-"]) {
+    assert.throws(() => parseApodArchive(listing.replace("apod/apod-", prefix)), /permalink/);
+  }
+});
+
+for (const prefix of ["apod-", "apod/", "apod/apod-"]) {
+  test(`${prefix} permalinks preserve canonical, origin, query/hash and date guards`, () => {
+    const entry = { ...entries[0], sourceUrl: entries[0].sourceUrl.replace("/apod-", `/${prefix}`) };
     const html = rollover.replaceAll(entries[0].sourceUrl, entry.sourceUrl);
     const item = parseApodArticle(html, entry);
     assert.equal(item.sourceUrl, entry.sourceUrl);
     assert.deepEqual(validateApodItems([item]), [item]);
     assert.throws(() => validateApodItems([{ ...item, date: "2026-10-20" }]), /source\/date/);
     assert.throws(() => parseApodArticle(html.replace("October 21, 2026", "October 20, 2026"), entry), /date\/title/);
-    const otherShape = entry.sourceUrl.replace(`/apod${separator}`, `/apod${separator === "-" ? "/" : "-"}`);
+    assert.throws(() => parseApodArticle(html, { ...entry, title: "Another title" }), /date\/title/);
+    const otherShape = entry.sourceUrl.replace(`/${prefix}`, prefix === "apod-" ? "/apod/" : "/apod-");
     assert.throws(() => parseApodArticle(html.replaceAll(entry.sourceUrl, otherShape), entry), /canonical/);
     for (const invalid of [entry.sourceUrl + "?ref=archive", entry.sourceUrl + "#image",
       entry.sourceUrl.replace("https:", "http:"), entry.sourceUrl.replace("science.nasa.gov", "example.com")]) {
