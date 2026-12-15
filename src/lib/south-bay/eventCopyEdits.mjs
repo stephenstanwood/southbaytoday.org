@@ -6973,6 +6973,10 @@ const EDITS = {
         "Practice basic English skills in a free Overfelt Adult Education class on reading, writing, speaking, and listening. Registration and a placement test are required.",
       ],
       [
+        "Practice basic English skills in a free Overfelt Adult Education class on reading, writing, speaking, and listening.",
+        "Practice reading, writing, speaking, and listening in Overfelt Adult Education's free basic English class.",
+      ],
+      [
         /Build towers, spaceships and forts from LEGO bricks, with children under (\d+) accompanied by a parent\./g,
         "Build towers, spaceships, and forts with LEGO bricks. A parent must accompany children under $1.",
       ],
@@ -7245,6 +7249,10 @@ const EDITS = {
       [
         "Bring your baby to Tuesday storytime for stories, songs, bounces, tickles, rhymes, and play alongside other caregivers.",
         "At Tuesday storytime, babies and caregivers share stories, songs, bounces, tickles, rhymes, and playtime.",
+      ],
+      [
+        "Join us for stories, songs, rhymes, and movement activities designed for the whole family.",
+        "Share stories, sing songs, say rhymes, and move together as a family.",
       ],
       [
         "Join us for stories, songs, rhymes, and movement activities designed for the whole family at storytime.",
@@ -13500,6 +13508,10 @@ const EDITS = {
         "Comedian Max Amini got his start in Los Angeles in $1. Since then, he's won over millions of fans worldwide.",
       ],
       [
+        "Get ready for a glitter-filled holiday celebration at our Dolly Parton Hard Candy Christmas Drag Brunch, where country glamour, fabulous drag, and festive fun come together!",
+        "Expect glitter and country glamour at the Dolly Parton Hard Candy Christmas Drag Brunch.",
+      ],
+      [
         /^A new musical comedy about the things we do to stay together\./g,
         "This new musical comedy explores what people do to stay together.",
       ],
@@ -14132,6 +14144,10 @@ const EDITS = {
       ["music, activties and light bites", "music, activities and light bites"],
       ["and outdoor Rodin Sculptures!", "and outdoor Rodin sculptures!"],
       [
+        "Join us for a tour of our indoor and outdoor Rodin sculptures!",
+        "See Rodin's sculptures indoors and outdoors on this tour.",
+      ],
+      [
         /Join us for casual in-gallery conversations in our special exhibition, (?:JANE|Jane)!, facilitated by our Museum Engagement Guides\./g,
         'Museum Engagement Guides lead casual conversations in the "JANE!" exhibition.',
       ],
@@ -14186,8 +14202,14 @@ const EDITS = {
         "In this study's model, researchers choose how much to rely on artificial intelligence (AI) and how many ideas to produce.",
       ],
       [
-        "Join us at Stanford Memorial Church for an elegant Christmas Eve Ecumenical Christian service filled with candlelight and beautiful holiday music.",
-        "Join us at Stanford Memorial Church for an elegant ecumenical Christian service on Christmas Eve with candlelight and beautiful holiday music.",
+        "Join us at Stanford Memorial Church for a festive, family-friendly Christmas Eve service for all ages! " +
+          "The service will feature the Crystal Children's Choir, under the direction of Karl Chang.",
+        "Stanford Memorial Church welcomes all ages to its Christmas Eve family service. " +
+          "The Crystal Children's Choir will perform under Karl Chang's direction.",
+      ],
+      [
+        /Join us at Stanford Memorial Church for an elegant (?:Christmas Eve Ecumenical Christian service filled|ecumenical Christian service on Christmas Eve) with candlelight and beautiful holiday music\./g,
+        "Stanford Memorial Church's ecumenical Christian service on Christmas Eve features candlelight and holiday music.",
       ],
     ],
     blurb: [
@@ -15044,8 +15066,16 @@ const EDITS = {
         "The first night of iSing's December concert.",
       ],
       [
+        /Experience the warmth and joy of Christmas Day with our (\d{1,2}(?::\d{2})? [AP]M) Mass, perfect for families and individuals alike\./g,
+        "Christmas Day Mass begins at $1. Families and individuals are welcome.",
+      ],
+      [
         /Celebrate the magic of Christmas with our special evening Mass services at (\d{1,2}(?::\d{2})? PM)\./g,
-        "Celebrate Christmas with us at the $1 Mass.",
+        "Celebrate Christmas at the $1 Mass.",
+      ],
+      [
+        /Celebrate Christmas with us at the (\d{1,2}(?::\d{2})? PM) Mass\./g,
+        "Celebrate Christmas at the $1 Mass.",
       ],
       [
         /Wednesday Student Mass at (\d{1,2}(?::\d{2})? PM) at Mission Santa Clara\./g,

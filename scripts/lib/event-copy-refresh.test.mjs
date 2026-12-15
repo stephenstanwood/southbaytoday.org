@@ -609,6 +609,20 @@ audits.push(stadiumReadingAndMusic);
 const libraryAppointmentsAndCrafts = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-15-library-appointments-and-crafts.json", import.meta.url)));
 audits.push(libraryAppointmentsAndCrafts);
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-15-hillview-and-seven-trees.json", import.meta.url))));
+const libraryAndHolidayListings = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-15-library-and-holiday-listings.json", import.meta.url)));
+audits.push(libraryAndHolidayListings);
+
+test("holiday and library copy preserves revised times, signup instructions and other publishers' wording", () => {
+  for (const { source, field, refreshed, reviewed, events } of libraryAndHolidayListings.cases) {
+    const revise = text => text.replace("10 AM", "11:30 AM").replace("5 PM", "5:15 PM").replace("9 PM", "8:30 PM")
+      .replace("Registration and a placement test are required.", "Registration is closed.") + " Check the event page for updates.";
+    const event = { ...events[0], source, [field]: revise(refreshed) };
+    assert.deepEqual(polishReviewedEventCopy(event), { ...event, [field]: revise(reviewed) });
+    const other = { ...event, source: "Another publisher" };
+    assert.deepEqual(polishReviewedEventCopy(other), other);
+  }
+});
+
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
