@@ -3365,6 +3365,10 @@ const EDITS = {
       ],
       ["For those who already have experience using Cricut, they are welcome to register to use a machine independently to cut out their designs.", "If you already have Cricut experience, you can register to use a machine independently to cut out your designs."],
       ["Individuals or groups up to 3 people can register for the program.", "Individuals or groups of up to 3 people can register for the program."],
+      [
+        /Individuals or groups of up to (\d+) people can register for the program\. Registration required\. Call or stop by the Vineland Library to register in advance\./g,
+        "Advance registration is required for individuals and groups of up to $1 people. Call or visit Vineland Library to sign up.",
+      ],
       ["In this hands-on Green Roots Collective workshop series", "In this hands-on GreenRoots Collective workshop series"],
       ["Get ready to celebrate Thanksgiving by enjoying a Thanksgiving story and fun, Thanksgiving craft!", "Celebrate Thanksgiving with a story and a craft!"],
       [/\bGarage Band\b/g, "GarageBand"],
@@ -6099,6 +6103,16 @@ const EDITS = {
           "No need to bring anything except yourself and maybe a friend or two. Please be sure to register them as well!",
         "Biblioteca Latinoamericana offers DIY workshops throughout the year. All supplies are provided. " +
           "If you bring a friend or two, please register them as well.",
+      ],
+      [
+        /Si viene con uno o dos amigos, inscríbalos también\. Gratis\. Se requiere registro\. Llame al (\(\d{3}\) \d{3}-\d{4}) para inscribirse\. Entre por la puerta del lado del acceso vehicular y del estacionamiento\./g,
+        "El taller es gratuito y requiere inscripción. Llame al $1 para inscribirse. Si viene con uno o dos amigos, inscríbalos también. " +
+          "Entre por la puerta lateral junto al acceso vehicular y al estacionamiento.",
+      ],
+      [
+        /If you bring a friend or two, please register them as well\. Free\. Registration required\. Call (\(\d{3}\) \d{3}-\d{4})\. Use the door on the side of the building by the driveway and parking lot\./g,
+        "This workshop is free, but registration is required. Call $1 to sign up. If you bring a friend or two, please register them as well. " +
+          "Use the side entrance by the driveway and parking lot.",
       ],
     ],
     blurb: [

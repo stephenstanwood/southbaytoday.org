@@ -60,6 +60,7 @@ const PREVIOUS_PALO_ALTO_REMINDER_COPY = "description says signup is optional an
 const PALO_ALTO_REMINDER_COPY = "description says signup is optional and that registrants receive an email reminder";
 const RINCONADA_SIGNUP_NOTE = `The signup panel says registration is required. The event ${PALO_ALTO_REMINDER_COPY}. Confirm registration with Rinconada Library.`;
 const CONCERT_DURATION_NOTE = "The library lists 2–3:30 PM, while its description calls this a two-hour concert. Confirm the finish with Rinconada Library.";
+const JOYCE_ELLINGTON_LAPSIT_NOTE = "The calendar lists a 12:45 PM end time, but the description says storytime ends at 12:40 PM and Stay & Play runs until 1:15 PM. Confirm the end time with Joyce Ellington Library.";
 
 // Older copies of Nathan's performance still disagree with the header.
 // Keep the published clocks. See docs/qa/2026-11-05-2207z-fact-check.md.
@@ -11930,8 +11931,14 @@ const CORRECTIONS = [
     matches: event => /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/6ac02753de300e004517d2ac\/?$/.test(event.url || "")
       && event.time === "12:15 PM" && event.endTime === "12:45 PM"
       && /Lapsit Storytime(?::| runs from)? 12:15 to 12:40 p\.?m\.?[.;]? Stay & Play(?::| runs from)? 12:40 p\.?m\.? to 1:15 p\.?m\b/i.test(event.description || ""),
-    facts: { attendanceStatus: "needs-confirmation" },
-    appendAttendanceNote: "The library calendar lists a 12:45 PM end time. The program lists storytime until 12:40 PM and Stay & Play until 1:15 PM. Confirm the finish with Joyce Ellington Library.",
+    facts: ({ attendanceNote }) => ({
+      attendanceStatus: "needs-confirmation",
+      attendanceNote: attendanceNote?.replace(
+        "The library calendar lists a 12:45 PM end time. The program lists storytime until 12:40 PM and Stay & Play until 1:15 PM. Confirm the finish with Joyce Ellington Library.",
+        JOYCE_ELLINGTON_LAPSIT_NOTE,
+      ),
+    }),
+    appendAttendanceNote: JOYCE_ELLINGTON_LAPSIT_NOTE,
   },
   // The dated SCCLD event page supplies the signup opening and branch address.
   {

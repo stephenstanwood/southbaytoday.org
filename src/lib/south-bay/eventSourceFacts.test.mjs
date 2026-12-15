@@ -46,6 +46,9 @@ test("Joyce Ellington preserves the calendar and play schedule only while their 
     assert.equal(result.endTime, event.endTime);
     assert.equal(result.attendanceStatus, "needs-confirmation");
     assert.match(result.attendanceNote, /^Space is limited\..*12:45 PM.*12:40 PM.*1:15 PM/);
+    assert.match(result.attendanceNote, /Confirm the end time with Joyce Ellington Library\.$/);
+    const previous = "The library calendar lists a 12:45 PM end time. The program lists storytime until 12:40 PM and Stay & Play until 1:15 PM. Confirm the finish with Joyce Ellington Library.";
+    assert.deepEqual(applyVerifiedEventFacts({ ...event, description, attendanceNote: "Space is limited. " + previous }), result);
     assert.deepEqual(applyVerifiedEventFacts(result), result);
   }
   for (const change of [
