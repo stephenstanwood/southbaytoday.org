@@ -4317,6 +4317,15 @@ const EDITS = {
         "Call (408) 808-3060 or email Rebecca Quan at Rebecca.quan@sjlibrary.org.",
       ],
       [
+        "Note: Our support is focused on basic technology questions. Drop-ins are accepted. How to make an appointment: " +
+          "Priority will be given to patrons with appointments, so please book yours today! Call ",
+        "Drop-ins are accepted for basic tech help, but priority will be given to patrons with appointments. To book, call ",
+      ],
+      [
+        /Cách thức ghi danh: Xin ghi danh đặt hẹn trước \(thư viện sẽ ưu tiên cho người có lịch hẹn\): Gọi điện thoại: (\(\d{3}\) \d{3}-\d{4})\. Hoặc gửi email cho cô Rebecca Quan: /g,
+        "Thư viện ưu tiên người có lịch hẹn. Để đặt hẹn, quý vị có thể gọi $1 hoặc gửi email cho cô Rebecca Quan theo địa chỉ ",
+      ],
+      [
         "Are you or your loved ones struggling with using a smartphone, downloading apps, or making video calls to see the family?",
         "Do you or your loved ones need help using a smartphone, downloading apps, or making video calls with family?",
       ],
@@ -7804,6 +7813,7 @@ const EDITS = {
   },
   "Santa Clara County Library": {
     title: [
+      ["The True True Story of Raja the Gullible and his mother", "The True True Story of Raja the Gullible and His Mother"],
       [/^Mixed Media Earrings Craft$/g, "Mixed-Media Earrings Craft"],
       SCCLD_WHY_WE_SLEEP_TITLE_EDIT,
       [/^Baby Storytime \((\d+)[-–](\d+) [Mm]onths\) \+ Stay and Play$/g, "Baby Storytime ($1–$2 Months) + Stay and Play"],
@@ -7872,6 +7882,36 @@ const EDITS = {
       ...SCCLD_CLUB_AND_STORYTIME_EDITS,
     ],
     description: [
+      [
+        /will talk about the novel The True True Story of Raja the Gullible and his mother by Rabih Alameddine \((\d{4})\) Raja is a gay (\d+) year-old High School philosophy teacher who loves books, meditative walks and solitude\./g,
+        'will discuss Rabih Alameddine\'s $1 novel "The True True Story of Raja the Gullible and His Mother." ' +
+          "Raja is a $2-year-old gay man who teaches high school philosophy. He loves books, meditative walks, and solitude.",
+      ],
+      [
+        "But solitude is almost impossible to achieve while sharing a tiny apartment in Beirut with his curious mother. " +
+          "So when Raja is offered an all expenses paid writing residency in America, he jumps at the chance. " +
+          "He is not prepared for the way his apparent good fortune forces him to recall a lifetime full of painful memories.",
+        "Time alone is hard to come by in the tiny Beirut apartment he shares with his curious mother. " +
+          "When Raja is offered an all-expenses-paid writing residency in America, he jumps at the chance. " +
+          "He doesn't expect it to bring back a lifetime of painful memories.",
+      ],
+      [
+        /The Adult Book Group meets on the third Wednesday morning of each month at (\d+(?::\d+)?) am, and on the third Thursday evening of each month at (\d+(?::\d+)?) PM\. Both meetings are held in Room (\d+[A-Z]?) Adults of all ages are welcome\./g,
+        "The group meets each month at $1 a.m. on the third Wednesday and at $2 p.m. on the third Thursday. " +
+          "Both meetings take place in Room $3. Adults of all ages are welcome.",
+      ],
+      [
+        "Do you have fruit trees at home that need pruning? Do you plan to plant fruit trees in your yard this spring? " +
+          "Do you have questions about growing fruit trees in Santa Clara County?",
+        "Whether you already grow fruit trees or plan to plant some this spring, bring your questions about growing fruit in Santa Clara County.",
+      ],
+      [
+        "Come to a talk and pruning demonstration given by UC Master Gardener Don Bollinger where he will discuss how to prune and " +
+          "train your deciduous fruit trees so they grow strong and fruitful and can be harvested without the aid of a ladder.",
+        "In this talk and demonstration, UC Master Gardener Don Bollinger will show you how to prune and train deciduous fruit trees " +
+          "so they grow strong and bear fruit you can pick without a ladder.",
+      ],
+      ["Don Leads the Master Gardener Orchard Team", "Don leads the Master Gardener Orchard Team"],
       SCCLD_WEEKLY_SIGNUP_EDIT,
       ...SCCLD_TECH_HELP_EDITS,
       ...SCCLD_WORKSHOP_EDITS,
@@ -9527,6 +9567,14 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        /Talk through Rabih Alameddine's (\d{4}) novel about Raja, a (\d+)-year-old philosophy teacher who loves books and solitude, with fellow readers in the library's adult discussion group\./g,
+        "Join the library's adult book group to discuss Rabih Alameddine's $1 novel about Raja, a $2-year-old philosophy teacher who loves books and solitude.",
+      ],
+      [
+        "Hear UC Master Gardeners cover winter pruning for backyard fruit trees, watch a live demonstration, and bring your questions about growing fruit in Santa Clara County.",
+        "Learn how to prune backyard fruit trees in winter at this talk and demonstration. Bring your questions about growing fruit in Santa Clara County.",
+      ],
       [", with no registration or sign-up required.", ". No registration is required."],
       [
         "Hear local educators explain what to expect in Transitional Kindergarten and Kindergarten, then ask questions in a live Q&A.",
@@ -11528,6 +11576,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Drop off appliances, e-waste, mattresses, furniture and other bulky items at no cost if you're a Santa Clara resident with an appointment.",
+        "Santa Clara residents can drop off appliances, e-waste, mattresses, furniture, and other bulky items for free by appointment.",
+      ],
+      [
         "Sing along to Handel's Messiah with a full orchestra, joining the chorus for Part 1 and the Hallelujah Chorus.",
         "Sing along to Handel's \"Messiah\" with a full orchestra. The program includes Part 1 and the Hallelujah Chorus.",
       ],
@@ -12115,6 +12167,20 @@ const EDITS = {
       ].map(before => [before, "Savvy Bike focuses on cycling skills and bike fitting. Doors open half an hour before the Campbell Chamber cuts the ribbon."]),
     ],
     description: [
+      [
+        "Kids-focused Stanford game day with youth activities on the concourse, in-game kids' competitions, and postgame layups on the court. " +
+          "With the purchase of one adult ticket, fans can get up to two free youth tickets.",
+        "Kids can join activities on the concourse, compete during the Stanford game, and shoot layups on the court afterward. " +
+          "Fans who buy one adult ticket can get up to two free youth tickets.",
+      ],
+      [
+        "Santa Clara residents can dispose of appliances, e-waste, mattresses, furniture and other bulky items at no cost.",
+        "Santa Clara residents can drop off appliances, e-waste, mattresses, furniture, and other bulky items for free.",
+      ],
+      [
+        /Appointments are required \(call (\d{3}-\d{3}-\d{4}) between (Dec\. \d{1,2} and Jan\. \d{1,2})\)\. Proof of residency is required, residents must unload their own vehicles, and hazardous waste is not accepted\./g,
+        "Appointments are required. Call $1 between $2 to book one. Bring proof of residency and unload your own vehicle. Hazardous waste is not accepted.",
+      ],
       ["Ravel's La valse and Stravinsky's The Rite of Spring.", "Ravel's \"La valse\" and Stravinsky's \"The Rite of Spring.\""],
       [
         "Stanford hosts Northern Colorado in a nonconference game at Maples Pavilion, part of a four-game homestand.",
@@ -13896,6 +13962,10 @@ const EDITS = {
       [/^Luka Sulic (?:of 2Cellos|\(formerly of 2Cellos\))$/gi, "Luka Sulic (formerly of 2CELLOS)"],
     ],
     description: [
+      [
+        "Comedian Max Amini has captured the hearts of fans worldwide, selling out venues across five continents.",
+        "Comedian Max Amini has sold out venues on five continents.",
+      ],
       [
         /^On ([A-Z][a-z]+ \d{1,2}, \d{4}), Sami Beigi takes the stage at San Jose Civic for an unforgettable night of Persian pop music\./g,
         "Sami Beigi performs Persian pop at San Jose Civic on $1.",

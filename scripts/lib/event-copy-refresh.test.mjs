@@ -582,6 +582,8 @@ const libraryWorkshopsAndCupertino = JSON.parse(readFileSync(new URL("./fixtures
 audits.push(libraryWorkshopsAndCupertino);
 const libraryProgramsAndRibbonCutting = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-14-library-programs-and-ribbon-cutting.json", import.meta.url)));
 audits.push(libraryProgramsAndRibbonCutting);
+const december14Evening = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-14-library-programs-shows-and-city-events.json", import.meta.url)));
+audits.push(december14Evening);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -2207,7 +2209,7 @@ test("reviewed event descriptions preserve registration and walk-in signals", ()
     ...storytimesAndPrograms.cases, ...volunteersClassesAndConcerts.cases, ...storytimePanelAndSymphony.cases,
     ...campusAndCommunity.cases, ...libraryCraftsAndMeditation.cases, ...campusLibraryAndHikes.cases,
     ...concertsAndLibraryWorkshops.cases, ...techHelpTrailsAndShows.cases, ...almadenBooking.cases, ...libraryNotes.cases,
-    ...libraryWorkshopsAndCupertino.cases, ...libraryProgramsAndRibbonCutting.cases,
+    ...libraryWorkshopsAndCupertino.cases, ...libraryProgramsAndRibbonCutting.cases, ...december14Evening.cases,
   ].filter(r => r.field === "description")) {
     for (const occurrence of row.events) {
       const event = { ...occurrence, source: row.source, description: row.refreshed };
@@ -2681,7 +2683,7 @@ test("December 11–14 copy survives a second normalization pass and stays with 
     ...storytimesAndPrograms.cases, ...volunteersClassesAndConcerts.cases, ...storytimePanelAndSymphony.cases,
     ...campusAndCommunity.cases, ...libraryCraftsAndMeditation.cases, ...campusLibraryAndHikes.cases,
     ...concertsAndLibraryWorkshops.cases, ...techHelpTrailsAndShows.cases, ...almadenBooking.cases, ...libraryNotes.cases,
-    ...libraryWorkshopsAndCupertino.cases, ...libraryProgramsAndRibbonCutting.cases,
+    ...libraryWorkshopsAndCupertino.cases, ...libraryProgramsAndRibbonCutting.cases, ...december14Evening.cases,
   ]) {
     const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(other), other);
@@ -2917,6 +2919,22 @@ test("Almaden tech help reconciles the conflicting signup panel before it drops 
   assert.doesNotMatch(agreed.attendanceNote, /Confirm session length/);
   const revised = { ...future, description: row.refreshed, attendanceNote: retained, registration: "closed" };
   assert.deepEqual(applyVerifiedEventFacts(revised), revised);
+});
+
+test("evening refresh keeps new appointment contacts, booking dates and discussion details", () => {
+  for (const [phrase, revise] of [
+    ["Rebecca Quan", text => text.replaceAll("(408) 808-3060", "(408) 555-0100").replaceAll(/rebecca\.quan@sjlibrary\.org/gi, "help@example.org")],
+    ["Room 201B", text => text.replace("11 ", "10:30 ").replace("7 ", "6:30 ").replace("201B", "302A")],
+    ["Proof of residency", text => text.replace("408-727-5365", "408-555-0123").replace("Dec. 28", "Dec. 29").replace("Jan. 8", "Jan. 6")],
+  ]) {
+    const row = december14Evening.cases.find(r => r.refreshed.includes(phrase));
+    const title = latestReviewedField("title", row.events[0].title, row.source);
+    const event = { ...row.events[0], title, source: row.source, description: revise(row.refreshed) };
+    const reviewed = { ...event, description: revise(row.reviewed) };
+    assert.notEqual(reviewed.description, row.reviewed);
+    assert.deepEqual(polishReviewedEventCopy(event), reviewed);
+    assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
+  }
 });
 
 test("library and ribbon-cutting copy respects revised program and opening details", () => {
