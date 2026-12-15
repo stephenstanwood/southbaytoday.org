@@ -729,3 +729,27 @@ test("a blank or truncated selector response cannot publish an empty edition", a
   const complete = finishAroundTown(await select(), [], [], failures);
   assert.deepEqual(complete.items.map(row => row.sourceRecordId), ["12"]);
 });
+
+test("reviewed past agenda wording stays with the matching body, document and item", () => {
+  const appeals = { cityId: "los-gatos", date: "2026-12-02", meetingBody: "Town Council", sourceRecordId: "7473",
+    sourceUrl: "https://cities-index.com/los_gatos/2026-12-02-city-council/agenda.html",
+    headline: "Appeals of mosque's expanded-hours permit listed for Town Council",
+    summary: "The agenda listed appeals of expanded hours for the West Valley Muslim Association at 16769 Farley Road." };
+  const fixed = polishAroundTownItem(appeals);
+  assert.match(fixed.headline, /agenda listed appeals over longer hours/);
+  assert.match(fixed.summary, /Planning Commission.*West Valley Muslim Association/);
+  assert.match(fixed.sourceUrl, /MEET-Agenda-3d66051af9e243648e1074fe18637bb7.pdf$/);
+  assert.deepEqual(polishAroundTownItem(fixed), fixed);
+  const palo = { cityId: "palo-alto", date: "2026-11-30", meetingBody: "City Council", sourceRecordId: "7503",
+    sourceUrl: "https://cityofpaloalto.primegov.com/Portal/Meeting?compiledMeetingDocumentFileId=22165",
+    headline: "Agenda listed ban on immigration enforcement staging on city property",
+    summary: "The agenda listed a ban on staging for civil immigration enforcement." };
+  assert.match(polishAroundTownItem(palo).headline, /staging civil immigration enforcement/);
+  const housing = polishAroundTownItem({ ...palo, summary: "The proposal listed 72 dwelling units at 450 Lytton Avenue." });
+  assert.match(housing.headline, /72 proposed homes/);
+  assert.match(housing.summary, /\$5.5 million construction loan agreement/);
+  for (const changed of [{ sourceRecordId: "53" }, { date: "2026-12-02" }, { meetingBody: "Board" },
+      { sourceUrl: "https://example.org" }, { summary: "Another agenda item." }]) {
+    assert.equal(polishAroundTownItem({ ...palo, ...changed }).headline, palo.headline);
+  }
+});

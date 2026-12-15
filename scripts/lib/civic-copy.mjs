@@ -304,6 +304,32 @@ export function polishAroundTownItem(item) {
   let headline = polishCivicModifiers(item.headline, options);
   let summary = item.summary;
 
+  // Dec. 2 item 1 concerns hours under an existing permit. Use the name
+  // in the original, and distinguish the commission's decision from the appeals.
+  if (item.cityId === "los-gatos" && item.date === "2026-12-02" && item.meetingBody === "Town Council"
+      && item.sourceRecordId === "7473" && item.sourceUrl === "https://cities-index.com/los_gatos/2026-12-02-city-council/agenda.html"
+      && /West Valley Muslim Association/i.test(summary) && /16769 Farley Road/i.test(summary) && /appeals?/i.test(summary)) {
+    return {
+      ...item,
+      headline: "Dec. 2 agenda listed appeals over longer hours on Farley Road",
+      summary: "The Los Gatos Town Council agenda listed appeals of the Planning Commission’s decision to allow longer hours for the West Valley Muslim Association at 16769 Farley Road.",
+      sourceUrl: "https://mccmeetings.blob.core.usgovcloudapi.net/losgatos-pubu/MEET-Agenda-3d66051af9e243648e1074fe18637bb7.pdf",
+    };
+  }
+
+  if (item.cityId === "palo-alto" && item.date === "2026-11-30" && item.meetingBody === "City Council"
+      && item.sourceRecordId === "7503" && item.sourceUrl === "https://cityofpaloalto.primegov.com/Portal/Meeting?compiledMeetingDocumentFileId=22165") {
+    // Items 8 and 13. Preserve the civil-enforcement qualifier in the
+    // headline and distinguish a housing proposal from an approved project.
+    if (/civil immigration enforcement/i.test(summary) && /staging/i.test(summary)) {
+      headline = "Palo Alto agenda listed proposed ban on staging civil immigration enforcement";
+      summary = "A resolution on the November 30 City Council agenda would bar use of property the city owns or controls as staging areas, processing sites or bases of operations for civil immigration enforcement. It specifically named parking lots, vacant lots and garages.";
+    } else if (/450 Lytton Avenue/i.test(summary) && /72 (?:residential )?(?:dwelling units|homes|apartments)/i.test(summary)) {
+      headline = "Palo Alto agenda listed 72 proposed homes on a city parking lot";
+      summary = "The November 30 agenda listed a hearing on a six-story, 100% affordable housing proposal for Lot T at 450 Lytton Avenue. It also listed a $5.5 million construction loan agreement and an option to lease the land.";
+    }
+  }
+
   if (
     item.cityId === "palo-alto" &&
     item.date === "2026-12-03" &&
