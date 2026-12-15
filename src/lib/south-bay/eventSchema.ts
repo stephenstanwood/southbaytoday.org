@@ -37,6 +37,8 @@ export interface SchemaEventRecord {
   pageUrl?: string | null; // canonical South Bay Today leaf page
   image?: string | null;
   photoRef?: string | null;
+  // This preview can become the event's public description. Mention small
+  // groups or one-on-one help only when the organizer specifies that format.
   blurb?: string | null;
   description?: string | null;
   // Use "free" only for confirmed free admission, "low" or "paid" for a

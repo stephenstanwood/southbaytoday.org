@@ -733,6 +733,7 @@ Strict rules:
 - The card already shows the full title, venue, and city. Add a detail about the program or what visitors can do. Do not write a template such as "Visit [venue] for [title]" or "Watch [title] unfold at [venue]." When the title is the only source for the activity, describe that activity plainly and omit the venue.
 - Use Stanford or the Stanford campus for a Stanford venue. The feed's Palo Alto coverage area is a filter and does not name the campus.
 - If a description is given, rewrite its substance in planner voice — don't copy marketing prose.
+- Describe a session as small-group or one-on-one only when the organizer says so. A signup limit or the presence of a tutor does not establish the format.
 - An event marked "attendance: online only" has no physical destination. Describe joining online; its venue may otherwise name the organizing institution.
 - A description marked [NONE] means we have no description. Write only what the title, venue, and category state plainly, and stay general. Do not invent difficulty, distance, duration, terrain, skill level, age suitability, price, or what is provided.
 - A description saying only "Meetup event by [group]" is a group credit, not event details. Do not promote topics in the group name into this occurrence's agenda. Do not infer coffee, drinks, live drawing models, attendee jobs or company affiliations, or a spectator/performance format from a venue or activity name.

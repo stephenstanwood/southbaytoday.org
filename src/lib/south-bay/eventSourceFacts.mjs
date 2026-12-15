@@ -13103,6 +13103,20 @@ const ACTIVITY_TAIL = /\s+\b(?:for|at|on|in|with|from|starting|beginning)\b.*$/i
 export function eventCopyFactConflict(text, event) {
   const copy = String(text || "");
   const source = sourceText(event);
+  // Limited space, a tutor or help from a librarian doesn't establish group size.
+  // Campbell's signup cap is 30. The same previews recur under new event IDs.
+  // https://sccl.bibliocommons.com/events/6b108743492d0100ecea7b43
+  // https://sjpl.bibliocommons.com/events/6a56c6a717f387c203a5224b
+  // https://sjpl.bibliocommons.com/events/6b0e2861aaa9d702a9277c33
+  if ((event?.source === "San Jose Public Library" || event?.source === "Santa Clara County Library")
+      && /^(?:ESL (?:Conversation|Writing) Club|Library Tech Help)\b/i.test(event.title || "")) {
+    for (const format of [/\bsmall[-\s]+groups?\b/gi, /\b(?:one[-\s]on[-\s]one|1[-\s]on[-\s]1|1:1)\b/gi]) {
+      if (source.match(format)) continue;
+      for (const claim of copy.matchAll(format)) {
+        if (claimAppliesToEvent(copy, claim.index, event)) return "unsupported library session format";
+      }
+    }
+  }
   // SJPL's ICAN storytime lists literacy activities. In the Vietnamese
   // description, “song ngữ” means bilingual and provides no evidence of singing.
   // https://sjpl.bibliocommons.com/v2/events/6a85ecc5bf1aec09082bb801

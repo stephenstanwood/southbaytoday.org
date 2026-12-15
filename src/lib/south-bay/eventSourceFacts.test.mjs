@@ -19,6 +19,27 @@ import { isEventPublishable, showtimeEvidenceMatchesUrl } from "./eventOccurrenc
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, registrationLabel, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("library blurbs need evidence for small groups and one-on-one instruction", () => {
+  for (const [source, title, venue, description, blurb] of [
+    ["Santa Clara County Library", "ESL Conversation Club", "Campbell Library",
+      "Practice your English conversation skills at the library. Space is limited. Registration is required.",
+      "Practice English with other learners in a small-group library session."],
+    ["San Jose Public Library", "ESL Writing Club", "Tully Library",
+      "Practice basic writing skills in English with our tutor in a welcoming environment for adult learners.",
+      "Practice grammar with a tutor in a small group."],
+    ["San Jose Public Library", "Library Tech Help", "Alum Rock Library",
+      "Get help from a librarian or watch short videos about using everyday technology.",
+      "Get one-on-one help from a librarian."],
+  ]) {
+    const event = { source, title, venue, description, blurb };
+    assert.equal(eventCopyFactConflict(blurb, event), "unsupported library session format");
+    assert.equal(eventCopyFactConflict(description, event), null);
+    assert.equal(eventCopyFactConflict(blurb, { ...event, description: "Work one-on-one or in small groups." }), null);
+    assert.equal(eventCopyFactConflict(blurb, { ...event, source: "City Newsletter" }), null);
+    assert.equal(eventCopyFactConflict(title + " meets at the library. A different class offers one-on-one instruction.", event), null);
+  }
+});
+
 test("East SJ Carnegie's December 17 ocean craft keeps conditional walk-ins after the signup cutoff", () => {
   const raw = {
     title: "Make an Ocean in a Jar", date: "2026-12-17", venue: "East SJ Carnegie Library",
