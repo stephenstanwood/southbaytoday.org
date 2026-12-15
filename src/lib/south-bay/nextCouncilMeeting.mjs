@@ -22,3 +22,18 @@ export function nextCouncilMeeting(stored, todayIso) {
   }
   return null;
 }
+
+/**
+ * A source error can affect just one of the two slots. A newly verified
+ * date or a working municipal fallback needs no warning. After rollover
+ * distinguish an unavailable calendar from a confirmed empty one.
+ * @param {{status: string, retainedDates?: readonly string[]} | null | undefined} health
+ * @param {{date?: string | null} | null | undefined} meeting
+ */
+export function councilCalendarNotice(health, meeting) {
+  if (health?.status !== "error") return null;
+  if (!meeting) return "We couldn’t confirm the next meeting.";
+  return meeting.date && health.retainedDates?.includes(meeting.date)
+    ? "We couldn’t check for changes or cancellations."
+    : null;
+}

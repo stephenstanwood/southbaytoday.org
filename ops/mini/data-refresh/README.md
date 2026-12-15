@@ -90,6 +90,20 @@ The three Granicus video hosts exclude the aggregator. Recovery still needs
 permitted access to a current city schedule that reports changes and
 cancellations. Keep the source error until the calendar can be verified.
 
+On December 14 the last confirmed date in all three cities was December 15.
+The [Mountain View city bulletin](https://content.govdelivery.com/bulletins/gd/CAMOUNTAINVIEW-431b36b)
+and [San José District 10 newsletter](https://civiccause.com/official-newsletters/935716bd-b6b6-484f-8cfd-915fa9105165)
+mention January 12, 2027. Neither tracks intervening meetings or withdrawals.
+Leave those leads out of the published slots until the schedule is verified.
+Santa Clara event 4831 on December 17 is the Station Area Task Force, even
+though the search snapshot groups it under City Council.
+
+On an error, the government and city pages flag just the retained dates.
+Once the last date expires, the council panel links to the official calendar
+without claiming a recess. A working municipal fallback needs no warning.
+In a withdrawal label such as “Cancellation Notice - Final”, the final status
+applies to the notice. Check the replacement date separately.
+
 The [Docket City index](https://www.docketcity.com/api) can flag a later
 listing or a possible withdrawal even after the last retained date expires.
 Only retained dates get individual archive agenda checks. These observations

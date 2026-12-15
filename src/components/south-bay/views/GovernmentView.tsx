@@ -3,8 +3,8 @@ import CouncilDigestTurnstile from "../cards/CouncilDigestTurnstile";
 import MinutesSearchCard from "../cards/MinutesSearchCard";
 import type { City } from "../../../lib/south-bay/types";
 import { getCityName } from "../../../lib/south-bay/cities";
-import { COUNCIL_CITIES, formatCouncilTime, type DigestData, type UpcomingCouncilMeeting } from "../../../lib/south-bay/councilData";
-import { nextCouncilMeeting } from "../../../lib/south-bay/nextCouncilMeeting.mjs";
+import { COUNCIL_CITIES, formatCouncilTime, type CouncilSourceHealth, type DigestData, type UpcomingCouncilMeeting } from "../../../lib/south-bay/councilData";
+import { councilCalendarNotice, nextCouncilMeeting } from "../../../lib/south-bay/nextCouncilMeeting.mjs";
 import { calendarDaysAgo, useTodayPT } from "../../../lib/south-bay/useTodayPT";
 import digestsJson from "../../../data/south-bay/digests.json";
 import upcomingMeetingsJson from "../../../data/south-bay/upcoming-meetings.json";
@@ -16,6 +16,7 @@ interface Props {
 
 const staticDigests: Partial<Record<City, DigestData>> = digestsJson;
 const upcomingMeetings: Partial<Record<City, UpcomingCouncilMeeting>> = upcomingMeetingsJson.meetings;
+const sourceHealth: Partial<Record<City, CouncilSourceHealth>> = upcomingMeetingsJson.sourceHealth;
 const defaultCity = COUNCIL_CITIES[0];
 const weekday = new Intl.DateTimeFormat("en-US", { timeZone: "UTC", weekday: "short" });
 const monthDay = new Intl.DateTimeFormat("en-US", { timeZone: "UTC", month: "short", day: "numeric" });
@@ -42,6 +43,7 @@ function CouncilWeekAhead({ todayIso }: { todayIso: string }) {
           const pill = daysUntil === 0 ? "Today" : daysUntil === 1 ? "Tomorrow" : weekday.format(date);
           const items = (meeting.agendaItems ?? []).slice(0, 2);
           const time = meeting.closedSession ? "Closed session" : formatCouncilTime(meeting.startTime);
+          const notice = councilCalendarNotice(sourceHealth[city], meeting);
           return (
             <li key={city}>
               <a
@@ -60,6 +62,7 @@ function CouncilWeekAhead({ todayIso }: { todayIso: string }) {
                   <div className="gov-week-head" id={`gov-week-${city}`}>
                     <span className="gov-week-city">{getCityName(city)}</span>
                     <span className="gov-week-bodyname">{meeting.bodyName}</span>
+                    {notice && <span className="gov-week-notice">Check for changes</span>}
                   </div>
                   {items.length > 0 && (
                     <ul className="gov-week-items">
@@ -121,6 +124,7 @@ export default function GovernmentView({ buildDayPt }: Props) {
           onCityChange={selectCity}
           digests={staticDigests}
           upcomingMeetings={upcomingMeetings}
+          sourceHealth={sourceHealth}
           todayIso={todayIso}
         />
       </section>

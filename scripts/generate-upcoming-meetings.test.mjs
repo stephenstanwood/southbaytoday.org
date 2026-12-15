@@ -513,7 +513,9 @@ test('a council cancellation or postponement notice cannot become a confirmed ap
     const feed = () => fetchLegistarSchedule(client, site, body, today);
     for (const notice of [{ EventAgendaStatusName: 'Notice of Cancellation' },
       { EventAgendaStatusName: 'Postponement' }, { EventComment: 'Meeting Cancellation Notice' },
-      { EventDescription: 'NOTICE OF POSTPONEMENT' }]) {
+      { EventDescription: 'NOTICE OF POSTPONEMENT' },
+      { EventAgendaStatusName: 'Cancellation Notice - Final' },
+      { EventAgendaStatusName: 'Postponement Notice – Final' }]) {
       row = { ...event, ...notice };
       const schedule = await findLegistarCouncilMeeting(feed, async () => { throw Error('HTTP 403'); });
       const result = cityMeetingOutcome('Legistar', schedule, previous, today);
@@ -526,6 +528,29 @@ test('a council cancellation or postponement notice cannot become a confirmed ap
     assert.equal((await feed()).meeting.date, date);
     assert.equal(itemRequests.pop(), `https://webapi.legistar.com/v1/${client}/Events/417/EventItems`);
   }
+});
+
+test('a final postponement notice on the public calendar withdraws only the old slot during an API outage', async t => {
+  const city = LEGISTAR_CITIES.find(c => c.city === 'mountain-view');
+  const previous = confirmMeeting({
+    date: '2026-12-15', startTime: '18:30', bodyName: city.body, url: 'https://mountainview.legistar.com/Calendar.aspx',
+  }, { provider: 'City calendar', sourceUrl: 'https://mountainview.legistar.com/Calendar.aspx' });
+  const row = (index, date, agenda) => `<tr id="x_gridUpcomingMeetings_ctl00__${index}">
+    <td>City Council</td><td>${date}</td><td></td><td>6:30 PM</td>
+    <td>City Hall</td><td>Details</td><td>${agenda}</td></tr>`;
+  t.mock.method(globalThis, 'fetch', async url => url === previous.url
+    ? new Response(`<table id="x_gridUpcomingMeetings_ctl00">
+        ${row(0, '12/15/2026', 'Postponement Notice - Final')}
+        ${row(1, '12/17/2026', 'Final')}
+      </table>`)
+    : new Response('', { status: 403 }));
+  const today = '2026-12-14';
+  const schedule = await fetchLegistarCitySchedule(city, today);
+  const { meeting, health } = cityMeetingOutcome('Legistar', schedule, previous, today);
+  assert.equal(meeting.date, '2026-12-17');
+  assert.equal(meeting.following, undefined);
+  assert.deepEqual(health.cancellations, [{ date: '2026-12-15', scheduledTime: '18:30' }]);
+  assert.match(health.detail, /Legistar Web API: HTTP 403/);
 });
 
 test('an exact San José public record follows a moved meeting even without an API event number', async t => {

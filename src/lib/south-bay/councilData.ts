@@ -22,6 +22,11 @@ interface AgendaItem {
   sequence: number;
 }
 
+export interface CouncilSourceHealth {
+  status: string;
+  retainedDates?: readonly string[];
+}
+
 export interface UpcomingCouncilMeeting {
   date: string;
   displayDate: string;

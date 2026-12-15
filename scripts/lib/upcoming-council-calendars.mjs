@@ -68,7 +68,10 @@ const COUNCIL_SITES = new Set(["sanjose", "mountainview", "santaclara"]);
 // cancellation of an agreement or postponement of a hearing is not.
 export function isCouncilWithdrawalNotice(site, ...fields) {
   const label = /^(?:notice of )?(?:(?:city council )?meeting )?(?:cancell?ation|postponement)(?: notice)?[.!]?$/i;
-  return COUNCIL_SITES.has(site) && fields.some(value => label.test(String(value ?? "").trim()));
+  // In a label like "Cancellation Notice - Final", Final describes
+  // the notice, not the meeting. Keep matching the whole label.
+  return COUNCIL_SITES.has(site) && fields.some(value =>
+    label.test(String(value ?? "").trim().replace(/\s*[-–—]\s*final$/i, "")));
 }
 
 // Calendar-only confirmations may have no API event number. Compare just

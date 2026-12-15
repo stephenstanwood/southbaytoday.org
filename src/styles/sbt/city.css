@@ -709,6 +709,12 @@ a.city-event-link:focus-visible {
   text-wrap: balance;
 }
 
+.city-hall-notice {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
 .city-hall-agenda {
   display: flex;
   flex-direction: column;

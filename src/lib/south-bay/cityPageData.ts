@@ -30,6 +30,7 @@ import { addDaysIso } from "./timeHelpers";
 import type { SchemaEventRecord } from "./eventSchema";
 import upcomingEventsJson from "../../data/south-bay/upcoming-events.json";
 import { campsForCity, type CityCamps } from "./cityCamps";
+import type { CouncilSourceHealth } from "./councilData";
 
 // ── Types (what CityPage receives) ──
 
@@ -87,6 +88,7 @@ export type CityEvent = {
 
 export type CityPageData = {
   nextMeeting: CityMeeting | null;
+  councilHealth: CouncilSourceHealth | null;
   digest: CityDigest | null;
   /** The city's sourced summer camp programs (see campsForCity), or null. */
   camps: CityCamps;
@@ -188,8 +190,12 @@ export function selectOpenNowCandidates(
 // ── Entry points ──
 
 export function getCityPageData(cityId: string, _cityName: string): CityPageData {
+  // Only the affected dates travel with the city. Keep provider diagnostics
+  // and other cities' records out of the hydration props.
+  const health = (upcomingMeetingsJson.sourceHealth as Record<string, CouncilSourceHealth>)[cityId];
   return {
     nextMeeting: meetingFor(cityId),
+    councilHealth: health?.status === "error" ? { status: health.status, retainedDates: health.retainedDates ?? [] } : null,
     digest: digestFor(cityId),
     camps: campsForCity(cityId),
   };

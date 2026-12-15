@@ -1,8 +1,8 @@
 import { useRef, useState, type KeyboardEvent } from "react";
 import type { City } from "../../../lib/south-bay/types";
 import { getCityName } from "../../../lib/south-bay/cities";
-import { COUNCIL_AGENDA_URLS, COUNCIL_CITIES, formatCouncilTime, type DigestData, type UpcomingCouncilMeeting } from "../../../lib/south-bay/councilData";
-import { nextCouncilMeeting } from "../../../lib/south-bay/nextCouncilMeeting.mjs";
+import { COUNCIL_AGENDA_URLS, COUNCIL_CITIES, formatCouncilTime, type CouncilSourceHealth, type DigestData, type UpcomingCouncilMeeting } from "../../../lib/south-bay/councilData";
+import { councilCalendarNotice, nextCouncilMeeting } from "../../../lib/south-bay/nextCouncilMeeting.mjs";
 import { calendarDaysAgo } from "../../../lib/south-bay/useTodayPT";
 
 interface Props {
@@ -10,10 +10,11 @@ interface Props {
   onCityChange: (city: City) => void;
   digests: Partial<Record<City, DigestData>>;
   upcomingMeetings: Partial<Record<City, UpcomingCouncilMeeting>>;
+  sourceHealth: Partial<Record<City, CouncilSourceHealth>>;
   todayIso: string;
 }
 
-export default function CouncilDigestTurnstile({ city, onCityChange, digests, upcomingMeetings, todayIso }: Props) {
+export default function CouncilDigestTurnstile({ city, onCityChange, digests, upcomingMeetings, sourceHealth, todayIso }: Props) {
   const [focusedCity, setFocusedCity] = useState<City | null>(null);
   const tabs = useRef<Partial<Record<City, HTMLButtonElement | null>>>({});
 
@@ -79,6 +80,7 @@ export default function CouncilDigestTurnstile({ city, onCityChange, digests, up
                 city={candidate}
                 digest={digest}
                 nextMeeting={upcoming ?? undefined}
+                calendarNotice={councilCalendarNotice(sourceHealth[candidate], upcoming)}
                 stale={Boolean(digest?.meetingDateIso && calendarDaysAgo(digest.meetingDateIso, todayIso) > 21)}
               />
             )}
@@ -89,30 +91,36 @@ export default function CouncilDigestTurnstile({ city, onCityChange, digests, up
   );
 }
 
-function NextMeetingBox({ meeting }: { meeting: UpcomingCouncilMeeting }) {
-  const items = (meeting.agendaItems ?? []).slice(0, 4);
-  const time = formatCouncilTime(meeting.startTime);
+function NextMeetingBox({ city, meeting, notice }: { city: City; meeting?: UpcomingCouncilMeeting; notice: string | null }) {
+  if (!meeting && !notice) return null;
+  const items = (meeting?.agendaItems ?? []).slice(0, 4);
+  const time = formatCouncilTime(meeting?.startTime);
+  const url = meeting?.url ?? COUNCIL_AGENDA_URLS[city];
   return (
     <div className="cdt-next">
       <div className="cdt-next-label">
-        Next meeting · <time dateTime={meeting.date}>{meeting.displayDate}</time>{time ? ` · ${time} PT` : ""}
+        Next meeting{meeting && <> · <time dateTime={meeting.date}>{meeting.displayDate}</time>{time ? ` · ${time} PT` : ""}</>}
       </div>
+      {notice && <p className="cdt-next-notice">{notice}</p>}
       {items.length > 0 && (
         <ul className="cdt-next-items">
           {items.map((item) => <li key={item.sequence}>{item.title}</li>)}
         </ul>
       )}
-      <a href={meeting.url} target="_blank" rel="noopener noreferrer" className="cdt-next-link">
-        {items.length > 0 ? "Full agenda ↗" : "Meeting details ↗"}
-      </a>
+      {url && (
+        <a href={url} target="_blank" rel="noopener noreferrer" className="cdt-next-link">
+          {!meeting ? "Check the official calendar ↗" : items.length > 0 ? "Full agenda ↗" : "Meeting details ↗"}
+        </a>
+      )}
     </div>
   );
 }
 
-function DigestBody({ city, digest, nextMeeting, stale }: {
+function DigestBody({ city, digest, nextMeeting, calendarNotice, stale }: {
   city: City;
   digest: DigestData | undefined;
   nextMeeting: UpcomingCouncilMeeting | undefined;
+  calendarNotice: string | null;
   stale: boolean;
 }) {
   const source = digest?.sourceUrl || COUNCIL_AGENDA_URLS[city];
@@ -137,7 +145,7 @@ function DigestBody({ city, digest, nextMeeting, stale }: {
         </>
       ) : null}
 
-      {nextMeeting && <NextMeetingBox meeting={nextMeeting} />}
+      <NextMeetingBox city={city} meeting={nextMeeting} notice={calendarNotice} />
 
       <footer className="cdt-footer">
         {source && (

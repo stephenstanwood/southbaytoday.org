@@ -215,6 +215,12 @@
   text-wrap: pretty;
 }
 
+.gov-week-notice {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--sb-accent-ink);
+}
+
 .gov-week-items {
   display: flex;
   flex-direction: column;
@@ -796,6 +802,13 @@
   color: var(--sb-accent-ink);
 }
 
+.cdt-next-notice {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--sb-ink);
+}
+
 .cdt-next-items {
   display: flex;
   flex-direction: column;
@@ -816,6 +829,7 @@
 
 .cdt-next-link {
   display: inline-flex;
+  min-height: 40px;
   align-items: center;
   gap: 4px;
   font-size: 14px;
