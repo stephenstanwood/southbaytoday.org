@@ -6781,7 +6781,7 @@
       "city": "palo-alto",
       "category": "education",
       "cost": "free",
-      "description": "The finals study space in Rinconada Library's Embarcadero Room is open to teens only. Snacks are available. Monday, December 7: 3:30–5:45 PM. Tuesday, December 8: unavailable. Wednesday, December 9: 4:00–8:55 PM. Thursday, December 10: unavailable. Friday, December 11: 3:30–5:45 PM. Saturday, December 12: 12–5:45 PM. Sunday, December 13: 1:00–5:45 PM. Tuesday, December 15: 3:30–5:45 PM. Wednesday, December 16: 3:30–5:45 PM.",
+      "description": "The finals study space in Rinconada Library's Embarcadero Room is open to teens only. Snacks are available. Tuesday, December 15: 3:30–5:45 PM. Wednesday, December 16: 3:30–5:45 PM.",
       "sourceAudiences": [
         "Teens (14-18)"
       ],
@@ -7542,7 +7542,9 @@
       "audienceAge": "all",
       "blurb": "Work off your fines by volunteering to tidy up the library.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/event-images/volunteer-away-your-fines-seven-trees-library-san-jose-1786907346196-280.webp",
-      "firstSeenAt": "2026-12-12T20:33:58.044Z"
+      "firstSeenAt": "2026-12-12T20:33:58.044Z",
+      "registration": "required",
+      "attendanceNote": "Contact Seven Trees Library to register in advance. Bring your San José Public Library card and arrive 15 minutes early to sign in."
     },
     {
       "id": "sjpl-695477eacba30d92b60b3b4f",
@@ -8198,7 +8200,7 @@
       "city": "palo-alto",
       "category": "education",
       "cost": "free",
-      "description": "The finals study space in Rinconada Library's Embarcadero Room is open to teens only. Snacks are available. Monday, December 7: 3:30–5:45 PM. Tuesday, December 8: unavailable. Wednesday, December 9: 4:00–8:55 PM. Thursday, December 10: unavailable. Friday, December 11: 3:30–5:45 PM. Saturday, December 12: 12–5:45 PM. Sunday, December 13: 1:00–5:45 PM. Tuesday, December 15: 3:30–5:45 PM. Wednesday, December 16: 3:30–5:45 PM.",
+      "description": "The finals study space in Rinconada Library's Embarcadero Room is open to teens only. Snacks are available. Tuesday, December 15: 3:30–5:45 PM. Wednesday, December 16: 3:30–5:45 PM.",
       "sourceAudiences": [
         "Teens (14-18)"
       ],
@@ -18878,7 +18880,9 @@
       "audienceAge": "kids",
       "blurb": "Learn to aim a Sphero robot and make it roll, change direction, and detect collisions. Then try some beginner coding activities.",
       "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/b90a339d7f216809eaae5572444613de/sphero-bolt.jpg",
-      "firstSeenAt": "2026-12-15T21:17:57.662Z"
+      "firstSeenAt": "2026-12-15T21:17:57.662Z",
+      "registrationClosesBy": "2026-12-19T22:00:00.000Z",
+      "attendanceNote": "Registration closes at 2 PM on December 19."
     },
     {
       "id": "sjpl-6a5fb46a0d65ac360041411c",

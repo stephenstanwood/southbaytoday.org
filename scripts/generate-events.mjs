@@ -11779,9 +11779,27 @@ export function deduplicateSameDaySports(events) {
   });
 }
 
-// Recheck retained newsletter rows at publication. Library waitlists and
-// other providers have their own rules for closing a registration window.
+// Recheck retained rows at publication. Library waitlists and other
+// providers have their own rules for closing a registration window.
 export function registrationAtPublication(event, nowMs) {
+  // The public booking panel gives a 2 PM Pacific cutoff missing from the
+  // feed. Only fill that gap for the December 19 Joyce Ellington session.
+  // https://sjpl.bibliocommons.com/v2/events/6b219c51c3c08a00336c43fd
+  const mazeDeadline = "2026-12-19T22:00:00.000Z";
+  const mazeNote = "Registration closes at 2 PM on December 19.";
+  if (event.id === "sjpl-6b219c51c3c08a00336c43fd" && event.source === "San Jose Public Library"
+      && event.title === "Everyone Can Code: Sphero Robot Maze"
+      && event.date === "2026-12-19" && event.time === "3:00 PM" && event.venue === "Joyce Ellington Library"
+      && event.registration === REGISTRATION_REQUIRED && !event.attendanceStatus
+      && (!event.registrationClosesBy || event.registrationClosesBy === mazeDeadline)
+      && (!event.attendanceNote || event.attendanceNote === mazeNote)
+      && /\bRegistration required\.\s*$/i.test(event.description || "")
+      && !/\b(?:deadline|registration (?:closes|ends|has reopened))\b/i.test(event.description)) {
+    return {
+      ...event, registrationClosesBy: mazeDeadline, attendanceNote: mazeNote,
+      registration: nowMs >= Date.parse(mazeDeadline) ? REGISTRATION_CLOSED : REGISTRATION_REQUIRED,
+    };
+  }
   if (event.source === "City Newsletter" && event.registration === REGISTRATION_REQUIRED
       && Date.parse(event.registrationClosesBy) <= nowMs) {
     return { ...event, registration: REGISTRATION_CLOSED };

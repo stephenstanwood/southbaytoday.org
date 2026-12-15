@@ -3,7 +3,7 @@
 // a sparse aggregator record or its previously invented cached copy.
 // Evidence: docs/qa/2026-09-05-newsletter.md, 2026-09-06-newsletter.md, and
 // 2026-09-08-newsletter.md.
-import { declaredRegistrationAvailability, REGISTRATION_APPOINTMENT, REGISTRATION_CLOSED, REGISTRATION_FULL, REGISTRATION_NONE, REGISTRATION_REQUIRED, walkUpSupportedByEventText } from "./eventFilters.mjs";
+import { declaredRegistrationAvailability, REGISTRATION_APPOINTMENT, REGISTRATION_CLOSED, REGISTRATION_FULL, REGISTRATION_NONE, REGISTRATION_REQUIRED, requiresSevenTreesVolunteerSignup, walkUpSupportedByEventText } from "./eventFilters.mjs";
 
 const ART_MAKING_ACTIVITY = /\b(?:(?:make|making|create|creating)\s+(?:your\s+own\s+)?art|art[\s-]making|hands[\s-]on\s+art|(?:paint|draw)\s+(?:a|an|your|with)|(?:painting|drawing)\s+(?:activity|workshop|class))\b/i;
 const MITCHELL_PARK_STUDY_HOURS = /\bWednesday(?:\s+12\/9(?:\s*[-–]\s*|\s+from\s+)|,\s+December 9:\s*)4:00(?:\s*PM)?(?:\s*[-–]\s*|\s+to\s+)8:45\s*PM([.;])?/i;
@@ -327,6 +327,15 @@ function sjplAttendanceCorrection(event, id) {
   const description = event.description || "";
   const fromLibrary = event.source === "San Jose Public Library";
   if (fromLibrary && event.venue === "Seven Trees Library") {
+    if (event.date === "2026-12-16" && !event.attendanceStatus && !event.attendanceNote && !event.registrationClosesBy
+        && (event.registration == null || event.registration === REGISTRATION_REQUIRED)
+        && requiresSevenTreesVolunteerSignup(id, event.title, sourceText(event))
+        && !declaredRegistrationAvailability(description)) {
+      return {
+        facts: { registration: REGISTRATION_REQUIRED },
+        appendAttendanceNote: "Contact Seven Trees Library to register in advance. Bring your San José Public Library card and arrive 15 minutes early to sign in.",
+      };
+    }
     // https://sjpl.bibliocommons.com/v2/events/6b04d05e92dc1500457ce9d8
     if (event.title === "The GreenRoots Collective: Environmental Technology Workshops"
         && event.registration === REGISTRATION_REQUIRED
@@ -12273,6 +12282,15 @@ const FAMILY_GAME_ZONE_SEPTEMBER_ROOM = /\s*\b(?:The Friday, September 18 event 
 const FOPAL_UNVERIFIED_COUNT = /\b(?:over\s+)?70,?000\+?\s+(?=(?:new and gently used |used )?(?:books|items)\b)/gi;
 
 function staleEventCopyFor(event) {
+  // The two added sessions repeat last week's disputed December 9 end time.
+  // Remove only past schedule entries, keeping changes to this week's hours.
+  // https://paloalto.bibliocommons.com/v2/events/6b217a277e9cc049cc1bd8c9
+  // https://paloalto.bibliocommons.com/v2/events/6b217a567197864279d22bf4
+  if (event?.source === "Palo Alto City Library" && event.venue === "Rinconada Library"
+      && event.title === "Locked in: Teen Finals Study Space!" && /^2026-12-1[56]$/.test(event.date)
+      && RINCONADA_STUDY_END.test(event.description || "")) {
+    return /\b(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day, December (?:[789]|1[0-3]): (?:unavailable|not available|\d{1,2}(?::\d{2})?(?: PM)?\s*[-–]\s*\d{1,2}:\d{2}(?: PM)?)[.;]\s*/gi;
+  }
   // Both languages on the Dec 18 workshop list only August–October projects.
   // Keep signup and entrance instructions and any newly published activity.
   // https://sjpl.bibliocommons.com/v2/events/69443a592c65973d00134b9e

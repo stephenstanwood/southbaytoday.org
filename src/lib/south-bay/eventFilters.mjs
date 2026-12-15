@@ -282,6 +282,16 @@ export function needsBiblioWaitlistCheck(event) {
     && event.numberWaitlistRegistered > 0;
 }
 
+// The Seven Trees listing has no online form. The program requires advance
+// signup with the branch. Use the same rule at ingest and newsletter recheck.
+// https://www.sjpl.org/faq/vayf-faqs/
+// https://sjpl.bibliocommons.com/v2/events/694989a66f926136000c337c
+export function requiresSevenTreesVolunteerSignup(id, title, text) {
+  return id === "694989a66f926136000c337c" && title === "Volunteer Away Your Fines"
+    && !DROP_IN_PATTERNS.some(pattern => pattern.test(text))
+    && !/\b(?:optional|no need to register|registration (?:is )?(?:recommended|encouraged))\b/i.test(text);
+}
+
 /**
  * Normalize one raw BiblioCommons event into a registration state.
  *
@@ -347,6 +357,9 @@ export function registrationFromBiblioCommons(ev, windowStatus = null) {
     // treat silence as a drop-in — that is the overwhelming majority case.
     const text = stripInstructionMarkup(info.instructions);
     if (text && DROP_IN_PATTERNS.some((re) => re.test(text))) return REGISTRATION_NONE;
+    if (!text && !declaredInBody && requiresSevenTreesVolunteerSignup(ev.id, ev.title || ev.definition?.title, description)) {
+      return REGISTRATION_REQUIRED;
+    }
     return declaredInInstructions || declaredInBody || fromInstructions || REGISTRATION_NONE;
   }
 
