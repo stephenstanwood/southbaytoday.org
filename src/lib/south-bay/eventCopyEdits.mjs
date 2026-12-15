@@ -5779,6 +5779,20 @@ const EDITS = {
       ],
       ["Apply Online — It's Free! Ayuda de lectura", "Apply online for free. Ayuda de lectura"],
       [
+        "Ayuda de lectura gratis para estudiantes de 1.º a 3.º grado. Recomendado para estudiantes de 2.º y 3.º grado. " +
+          "¡Brinde a su hijo/a apoyo adicional para que se convierta en un lector más seguro y exitoso! " +
+          "Reading Partners ofrece tutoría de lectura individual y gratuita con voluntarios capacitados.",
+        "Reading Partners ofrece tutorías gratuitas de lectura a estudiantes de 1.º a 3.º grado. " +
+          "El programa se recomienda para quienes cursan 2.º o 3.º grado. " +
+          "Los voluntarios capacitados trabajan individualmente con cada estudiante para que lea mejor y con más confianza.",
+      ],
+      [
+        "El espacio es limitado y las solicitudes serán revisadas para determinar si el programa es adecuado para su hijo/a. " +
+          "Solicite en línea — ¡Es gratis!",
+        "El cupo es limitado. Se revisará cada solicitud para determinar si el programa es adecuado para su hijo o hija. " +
+          "Presente su solicitud en línea. Es gratis.",
+      ],
+      [
         "Baby Lapsit invites newborns, young infants, and their caregivers to learn together and strengthen their relationship " +
           "with each other through stories, songs, bounces, tickles, rhymes, books, and play.",
         "Newborns, young infants, and their caregivers can learn and bond through stories, songs, bounces, tickles, rhymes, books, and play.",
