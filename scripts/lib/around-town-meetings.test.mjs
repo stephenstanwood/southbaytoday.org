@@ -680,3 +680,47 @@ test("the digest's saved Legistar denial suppresses both highlights passes and a
   assert.equal(calls, 1);
   assert.equal(map.size, 0);
 });
+
+test("a blank or truncated selector response cannot publish an empty edition", async t => {
+  const { gatherMeetingItems, finishAroundTown } = await import("../generate-around-town.mjs");
+  const previous = process.env.ANTHROPIC_API_KEY;
+  process.env.ANTHROPIC_API_KEY = "test";
+  t.after(() => {
+    if (previous === undefined) delete process.env.ANTHROPIC_API_KEY;
+    else process.env.ANTHROPIC_API_KEY = previous;
+  });
+  const agenda = { city: "Los Gatos", id: 12, date: "2026-12-08", meetingType: "City Council",
+    source: "cities-index", sourceUrl: "https://cities-index.com/los_gatos/2026-12-08-city-council/agenda.html",
+    fullAgendaText: "Certification of the November 3, 2026 election. Elect a Mayor and Vice Mayor." };
+  const options = { today: "2026-12-14", calendar: {}, cityIds: ["los-gatos"],
+    request: async () => Response.json({ records: [agenda] }) };
+  let response;
+  const calls = [];
+  t.mock.method(globalThis, "fetch", async (url, req) => {
+    assert.equal(url, "https://api.anthropic.com/v1/messages");
+    calls.push(JSON.parse(req.body));
+    return Response.json(response);
+  });
+  const select = (extra = {}) => gatherMeetingItems("City+Council", { ...options, ...extra });
+  const text = value => ({ type: "text", text: value });
+  response = { stop_reason: "max_tokens", content: [text("[]")] };
+  const failures = [];
+  const items = await select({ onError: error => failures.push(error) });
+  assert.equal(calls.length, 1);
+  assert.deepEqual(calls[0].thinking, { type: "between_tools" });
+  assert.match(failures[0].message, /Los Gatos.*truncated/);
+  assert.throws(() => finishAroundTown(items, [], [], failures), /Incomplete civic selection/);
+  response = { stop_reason: "end_turn", content: [{ type: "thinking" }] };
+  await assert.rejects(select(), /no text block/);
+  response = { stop_reason: "end_turn", content: [text('[{"date":')] };
+  await assert.rejects(select(), /JSON/);
+  response = { stop_reason: "end_turn", content: [text('{"items":[]}')] };
+  await assert.rejects(select(), /Expected an array/);
+  response = { stop_reason: "end_turn", content: [text("```json\n[]\n```")] };
+  assert.deepEqual(finishAroundTown(await select(), [], []).items, []);
+  const item = { sourceRecordId: "12", headline: "Council reorganization", date: agenda.date,
+    summary: "The agenda listed elections for mayor and vice mayor." };
+  response = { stop_reason: "end_turn", content: [text(JSON.stringify([item]))] };
+  const complete = finishAroundTown(await select(), [], [], failures);
+  assert.deepEqual(complete.items.map(row => row.sourceRecordId), ["12"]);
+});
