@@ -7470,6 +7470,18 @@ const EDITS = {
         /Make festive hanging bells from paper cups, yarn, and ribbons; supplies are provided and no registration is needed, for ages (\d+) and up\./g,
         "Anyone age $1 or older can make hanging bells from paper cups, yarn, and ribbons. Supplies are provided. No registration is needed.",
       ],
+      [
+        "Learn how science and engineering help people understand and solve environmental challenges in these hands-on technology workshops.",
+        "In these hands-on workshops, students use science and engineering to explore solutions to environmental problems.",
+      ],
+      [
+        "Adults make their own jewelry using provided supplies and project ideas at Mt. Pleasant Library.",
+        "Adults can make jewelry at Mt. Pleasant Library. Supplies and project ideas are provided.",
+      ],
+      [
+        "Learn to roll, aim, change heading, and detect collisions with a Sphero robot, then try beginner coding activities.",
+        "Learn to aim a Sphero robot and make it roll, change direction, and detect collisions. Then try some beginner coding activities.",
+      ],
     ],
   },
   "Linden Tree Books": {
@@ -10976,6 +10988,7 @@ const EDITS = {
         "Register through the event listing. Silicon Valley Bicycle Coalition (SVBC) runs this free public class in collaboration with Valley Transportation Authority (VTA), with funding from VTA's 2016 Measure B.",
       ],
       // The finals study room's schedule arrives flattened into a paragraph.
+      [/\b((?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day), Dec\. (?=\d{1,2}: )/g, "$1, December "],
       [/\b((?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday) \d{1,2}\/\d{1,2})\s*-\s*(\d{1,2}:\d{2} [AP]M)\s*-\s*(\d{1,2}:\d{2} [AP]M)(?= [A-Z]|$)/g, "$1 from $2 to $3."],
       [/\b((?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday) \d{1,2}\/\d{1,2})\s*-\s*not available(?= [A-Z]|$)/g, "The room is unavailable on $1."],
       ["The Midtown Room will only be opened for teens.", "The Midtown Room will be open to teens only."],
@@ -11718,6 +11731,10 @@ const EDITS = {
       [
         "Settle in at the library's extra study space to focus and recharge before finals, with snacks on hand.",
         "Use the library's extra study space to prepare for finals. Snacks are available.",
+      ],
+      [
+        "Settle in at a library study space to focus and recharge before finals, with snacks on offer for teens.",
+        "Teens can study for finals at the library and take a break for snacks.",
       ],
       [
         "Settle into a mindfulness meditation session led by Phuong Pham, held in the Ventura Technology Room (Reboot Room) on the second floor.",
@@ -12776,6 +12793,10 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        /^Final event of the (\d{4}) Makers Market pilot series, with local makers and artists selling handmade items and holiday gifts on the Castro Street Pedestrian Mall\./g,
+        "The $1 Makers Market pilot series wraps up on the Castro Street Pedestrian Mall. Local makers and artists will sell handmade items and holiday gifts.",
+      ],
       [
         /Kids in grades K-(\d+) practice reading aloud to a quiet therapy pet\. Space is limited; reserve a time slot by calling (\d{3}-\d{3}-\d{4}) during open hours or sign up in person at the children's desk, with sign-ups opening (\d+ (?:days?|weeks?|months?)) ahead\./g,
         "Kids in grades K–$1 can practice reading aloud to a quiet therapy pet. Space is limited. " +
@@ -14818,6 +14839,10 @@ const EDITS = {
     ],
     blurb: [
       ["LA Jimenez 2027", "La Jiménez 2027"],
+      [
+        "See a concert devoted to the music of ABBA on the Montgomery Theater stage, with a Sunday afternoon start.",
+        "Montgomery Theater hosts a Sunday afternoon concert featuring the music of ABBA.",
+      ],
       [
         "Hear Taiwanese Mandopop singer Jiang Yuheng perform songs from his Looking Back Again tour in a concert hall setting.",
         "Hear Taiwanese Mandopop singer Jiang Yuheng in concert on his Looking Back Again tour.",

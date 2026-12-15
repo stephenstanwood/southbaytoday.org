@@ -629,6 +629,20 @@ const libraryCraftsAndHolidays = JSON.parse(readFileSync(new URL("./fixtures/rev
 audits.push(libraryCraftsAndHolidays);
 const libraryDatesAndShows = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-15-library-dates-and-shows.json", import.meta.url)));
 audits.push(libraryDatesAndShows);
+const studySchedulesAndMarket = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-15-study-schedules-and-market.json", import.meta.url)));
+audits.push(studySchedulesAndMarket);
+
+test("study schedules and market copy keep revised hours and publisher updates", () => {
+  for (const { source, field, refreshed, reviewed } of studySchedulesAndMarket.cases) {
+    const other = { source: "Another calendar", [field]: refreshed };
+    assert.deepEqual(polishReviewedEventCopy(other), other);
+    if (field !== "description") continue;
+    const update = text => text.replace("16: 3:30–5:45 PM", "16: unavailable")
+      .replace(/The city bulletin lists .+$/, "The market closes at 7 PM.");
+    const event = { source, description: update(refreshed) };
+    assert.deepEqual(polishReviewedEventCopy(event), { source, description: update(reviewed) });
+  }
+});
 
 test("Milpitas schedules follow revised ages, dates and breaks without reusing the old calendar", () => {
   for (const [title, revise] of [
