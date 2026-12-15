@@ -170,47 +170,35 @@ const MONTH_RE = "Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?
 const NAV_JUNK_RE = /^(skip\s+to|back\s+to\s+top|navigation|breadcrumb|close\s+menu|view\s+all|load\s+more|show\s+more|read\s+more|subscribe|donate|search|menu|events?\s+search|events?\s+search\s+and\s+views\s+navigation)$/i;
 const KID_RE = /\b(kid|child|family|story|youth|teen|toddler|baby|preschool|infant|lap[-\s]?sit|ages?\s*\d|grades?\s+[K0-9])/i;
 
-export function yearAwareDate(raw) {
-  if (!raw) return null;
-  const text = String(raw).replace(/\s+/g, " ").trim();
+const MONTH_DAY = `\\b(${MONTH_RE})\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b`;
+const DATED_MONTH_DAY = new RegExp(`${MONTH_DAY}(?:\\s*,\\s*|\\s+)(\\d{4})\\b`, "i");
+const BARE_MONTH_DAY = new RegExp(MONTH_DAY, "i");
+
+export function yearAwareDate(raw, { today = TODAY } = {}) {
+  const text = String(raw || "").replace(/\s+/g, " ").trim();
   if (!text) return null;
 
-  // OpenCities appends "| 11:00 AM - 03:00 PM", which Date cannot parse.
-  // Read the complete calendar date before the yearless fallback: dropping
-  // its explicit year used to turn past 2025/2026 slots into future events.
-  const dated = text.match(new RegExp(
-    `\\b(${MONTH_RE})\\s+(\\d{1,2})(?:st|nd|rd|th)?(?:\\s*,\\s*|\\s+)(\\d{4})\\b`, "i",
-  ));
-  if (dated) {
-    const month = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
-      .indexOf(dated[1].slice(0, 3).toLowerCase()) + 1;
-    const date = `${dated[3]}-${String(month).padStart(2, "0")}-${dated[2].padStart(2, "0")}`;
-    try {
-      isoDateParts(date);
-      return date;
-    } catch {
-      return null;
-    }
+  // Keep explicit years, including OpenCities dates followed by a time range.
+  // Never give a bare "Jan 03" to Date: V8 assigns it the year 2001.
+  const parts = text.match(/\b\d{4}\b/.test(text) ? DATED_MONTH_DAY : BARE_MONTH_DAY);
+  if (!parts) return tryParseDate(text);
+
+  const month = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+    .indexOf(parts[1].slice(0, 3).toLowerCase()) + 1;
+  let year = parts[3];
+  if (!year) {
+    // Mixed calendars can still show recent past events. Keep their existing
+    // three-month grace period, using Pacific calendar parts in any host TZ.
+    const current = isoDateParts(today);
+    year = month < current.month - 3 ? current.year + 1 : current.year;
   }
-
-  const withYear = tryParseDate(text);
-  if (withYear) return withYear;
-
-  const monthDay = text.match(new RegExp(`\\b(${MONTH_RE})\\s+\\d{1,2}\\b`, "i"));
-  if (!monthDay) return null;
-
-  const now = new Date();
-  const currentYear = now.getFullYear();
-  const currentMonth = now.getMonth();
-  const candidateText = `${monthDay[0]}, ${currentYear}`;
-  let parsed = tryParseDate(candidateText);
-  if (!parsed) return null;
-
-  const candidate = new Date(`${parsed}T12:00:00-07:00`);
-  if (candidate.getMonth() < currentMonth - 3) {
-    parsed = tryParseDate(`${monthDay[0]}, ${currentYear + 1}`);
+  const date = `${year}-${String(month).padStart(2, "0")}-${parts[2].padStart(2, "0")}`;
+  try {
+    isoDateParts(date);
+    return date;
+  } catch {
+    return null;
   }
-  return parsed;
 }
 
 function clockFromText(text) {
@@ -1608,7 +1596,7 @@ export async function scrapeMountainWinery(page, { today = TODAY } = {}) {
   const COMEDY_NAMES = /\b(Trevor Noah|Bill Burr|Jeff Dunham|John Mulaney|Dana Carvey|Chris Tucker|Jeff Foxworthy|David Spade|Sebastian Maniscalco|Tom Segura|Bert Kreischer|Nate Bargatze|Jerry Seinfeld|Ali Wong|Hasan Minhaj|Adam Sandler|Kevin Hart|Bo Burnham|Mike Birbiglia|Jim Gaffigan|Patton Oswalt|Iliza Shlesinger|Ronny Chieng|Pete Davidson)\b/i;
   return raw.map((r) => {
     const card = normalizeMountainWineryCard(r) || r;
-    const date = yearAwareDate(card.date);
+    const date = yearAwareDate(card.date, { today });
     if (!date || date < today || !isUsefulTitle(card.title)) return null;
     // Drop billing fragments where the headliner couldn't be parsed —
     // "with Wang Chung…", "Special Guest Cheap Trick" — these would render
@@ -2000,7 +1988,7 @@ export async function scrapeCupertinoOpenCities(page, { today = TODAY } = {}) {
   const seen = new Set();
   return raw.map((r) => {
     if (/observed holidays|working group meetings/i.test(r.title)) return null;
-    const date = yearAwareDate(r.slot);
+    const date = yearAwareDate(r.slot, { today });
     const { time, endTime } = clockRangeFromText(r.slot);
     if (!date || date < today || !time || !isUsefulTitle(r.title)) return null;
     const venue = normalizeVenueText((r.location || "").split(",")[0], "Cupertino");
@@ -2199,55 +2187,76 @@ async function scrapeGreatAmerica(page) {
   }).filter(Boolean);
 }
 
-async function scrapeLevisStadium(page) {
-  await page.goto("https://levisstadium.com/events/", { waitUntil: "domcontentloaded", timeout: 30_000 });
-  await page.waitForTimeout(2500);
-  const raw = await page.evaluate(() => {
-    const lines = (document.body?.innerText || "").split(/\n+/).map((l) => l.trim()).filter(Boolean);
-    const months = new Set(["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]);
-    const out = [];
-    for (let i = 0; i < lines.length - 1; i++) {
-      if (!months.has(lines[i].toUpperCase()) || !/^\d{1,2}$/.test(lines[i + 1])) continue;
-      const parts = [];
-      for (let j = i + 2; j < lines.length && parts.length < 5; j++) {
-        const line = lines[j];
-        if (/^BUY TICKETS?|^BUY TICKET PACKAGE|^Later events/i.test(line)) break;
-        if (!line || /^\s+$/.test(line)) continue;
-        parts.push(line);
-      }
-      if (!parts.length) continue;
-      out.push({ month: lines[i], day: lines[i + 1], parts });
+export async function scrapeLevisStadium(page, { today = TODAY } = {}) {
+  const navigation = { waitUntil: "domcontentloaded", timeout: 30_000 };
+  const index = await page.goto("https://levisstadium.com/events/", navigation);
+  if (index?.status() >= 400) throw new Error(`Levi's Stadium calendar returned HTTP ${index.status()}`);
+
+  // Only the archive cards are upcoming events. The sidebar links to old games.
+  const cards = await page.evaluate(() => {
+    const archive = document.querySelector(".eo-events-archive");
+    if (!archive) throw new Error("Levi's Stadium event archive missing");
+    const articles = archive.querySelectorAll("article.event-excerpt");
+    if (!articles.length && archive.querySelector('a[href*="/event/"]')) {
+      throw new Error("Unrecognized Levi's Stadium event cards");
     }
-    return out;
+    return [...articles].map(card => {
+      const link = card.querySelector("h2 a[href]");
+      return {
+        url: link?.href,
+        title: link?.textContent?.replace(/\s+/g, " ").trim(),
+        month: card.querySelector(".month")?.textContent?.trim(),
+        day: card.querySelector(".day")?.textContent?.trim(),
+      };
+    });
   });
-  const categoryPrefixes = /^(FIFA WORLD CUP)$/i;
-  return raw.map((r) => {
-    const date = yearAwareDate(`${r.month} ${r.day}, ${new Date().getFullYear()}`);
-    if (!date || date < TODAY) return null;
-    const cleanParts = r.parts.filter((p) => !new RegExp(`^${r.month}\\s+${r.day}$`, "i").test(p));
-    let title = cleanParts[0] || "";
-    if (categoryPrefixes.test(title) && cleanParts[1]) title = `${title}: ${cleanParts[1]}`;
-    if (/^FIFA WORLD CUP\s*\|\s*/i.test(title)) title = title.replace(/^FIFA WORLD CUP\s*\|\s*/i, "FIFA World Cup: ");
-    else if (title.includes("|")) {
-      const pieces = title.split("|").map((p) => p.trim()).filter(Boolean);
-      title = pieces.slice(0, 2).join(": ");
+
+  const events = [];
+  const seen = new Set();
+  for (const { url, title, month, day } of cards) {
+    if (!/^https:\/\/(?:www\.)?levisstadium\.com\/event\//.test(url) || !isUsefulTitle(title) || !month || !day) {
+      throw new Error("Incomplete Levi's Stadium event card");
     }
-    if (!isUsefulTitle(title)) return null;
-    return {
-      title,
+    if (seen.has(url)) continue;
+    seen.add(url);
+
+    // The card omits the year and the URL can name the prior NFL season.
+    // Require the event's own dated label, even for a nearby month like October.
+    await page.waitForTimeout(300);
+    const response = await page.goto(url, navigation);
+    if ([404, 410].includes(response?.status())) continue;
+    if (response?.status() >= 400) throw new Error(`HTTP ${response.status()} at ${url}`);
+    const label = await page.evaluate(() =>
+      document.querySelector(".single-event-content .date .text")?.textContent?.replace(/\s+/g, " ").trim());
+    const date = DATED_MONTH_DAY.test(label) && yearAwareDate(label);
+    if (!date || yearAwareDate(`${month} ${day}, ${date.slice(0, 4)}`) !== date) {
+      throw new Error(`Missing or mismatched Levi's Stadium event date at ${url}`);
+    }
+    if (date < today) continue;
+    const clock = clockFromText(label);
+    const time = isClockTime(clock) ? normalizeClockTime(clock) : null;
+    // These headliners have no concert keyword. "Stray Kids" is the band's
+    // name, not an indication that the show is for children.
+    const concert = /^(?:Noah Kahan|Stray Kids|U2)\b/i.test(title);
+    events.push({
+      title: title.replace(/\s*\|\s*/g, ": ").replace(/^FIFA WORLD CUP:/i, "FIFA World Cup:"),
       date,
-      time: null,
+      time,
       endTime: null,
       venue: "Levi's Stadium",
       address: "4900 Marie P DeBartolo Way, Santa Clara, CA 95054",
       city: "santa-clara",
-      url: "https://levisstadium.com/events/",
+      url,
       source: "Levi's Stadium",
-      category: inferCategory(title),
+      category: concert ? "music" : inferCategory(title),
       cost: "paid",
-      kidFriendly: /\b(kids?|family)\b/i.test(cleanParts.join(" ")),
-    };
-  }).filter(Boolean);
+      kidFriendly: !concert && /\b(kids?|family)\b/i.test(title),
+      ...(time ? { occurrenceEvidence: {
+        kind: "first-party-occurrence-page", sourceUrl: url, date, time,
+      } } : {}),
+    });
+  }
+  return events;
 }
 
 export async function scrapeSapCenter(page, { today = TODAY } = {}) {
@@ -2329,7 +2338,7 @@ export async function scrapeSapCenter(page, { today = TODAY } = {}) {
   const seen = new Set();
   return raw.map((r) => {
     const title = normalizeSapCenterTitle(r);
-    const date = yearAwareDate(r.dateText);
+    const date = yearAwareDate(r.dateText, { today });
     const time = clockFromText(r.time);
     if (!date || date < today || !time || !isUsefulTitle(title)) return null;
     const key = `${date}|${time}|${title}|${r.venue}`;
@@ -2431,7 +2440,7 @@ export async function scrapeTheTechUpcoming(page, {
     }).filter(Boolean);
   });
   const listings = raw.flatMap((r) => {
-    const date = yearAwareDate(r.date);
+    const date = yearAwareDate(r.date, { today });
     if (!date || !isUsefulTitle(r.title)) return [];
     const time = clockFromText(r.date);
     const [, rangeEnd] = r.date.split(/\s+[-–—]\s+/, 2);
