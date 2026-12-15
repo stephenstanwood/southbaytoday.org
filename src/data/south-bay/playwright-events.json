@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-15T16:28:36.257Z",
+    "generatedAt": "2026-12-15T21:13:00.002Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
     "eventCount": 175,
@@ -13,6 +13,7 @@
       "City Lights Theater (5)",
       "ICA San José (3)",
       "Children's Discovery Museum (7)",
+      "Guadalupe River Park Conservancy (8)",
       "Santana Row (2)",
       "City of Cupertino (34)",
       "Opera San José (7)",
@@ -20,8 +21,7 @@
       "Levi's Stadium (5)",
       "SAP Center (12)",
       "The Tech Interactive (12)",
-      "Books Inc (16)",
-      "Guadalupe River Park Conservancy (8)"
+      "Books Inc (16)"
     ],
     "sourceHealth": [
       {
@@ -176,16 +176,13 @@
       {
         "id": "guadalupe-river-park",
         "label": "Guadalupe River Park",
-        "status": "error",
+        "status": "ok",
         "count": 8,
-        "liveCount": 0,
-        "error": "page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://grpg.org/calendar/events/\", waiting until \"domcontentloaded\"\n",
+        "liveCount": 8,
+        "error": null,
         "sources": [
           "Guadalupe River Park Conservancy"
-        ],
-        "retainedCount": 8,
-        "carriedForward": true,
-        "carryForwardReason": "scraper errored; retained previous run's events"
+        ]
       },
       {
         "id": "santana-row",
@@ -658,12 +655,12 @@
       "kidFriendly": true
     },
     {
-      "id": "e0b296dc3ece",
-      "title": "All Ages Storytime",
-      "date": "2026-12-15",
-      "displayDate": "Tue, Dec 15",
-      "time": "11:30 am",
-      "endTime": null,
+      "id": "7dad812da529",
+      "title": "Orbital Escape Robotics",
+      "date": "2026-12-19",
+      "displayDate": "Sat, Dec 19",
+      "time": "10:00 am",
+      "endTime": "12:00 pm",
       "venue": "Children's Discovery Museum",
       "address": "180 Woz Way, San Jose, CA 95110",
       "city": "san-jose",
@@ -675,12 +672,12 @@
       "kidFriendly": true
     },
     {
-      "id": "7dad812da529",
-      "title": "Orbital Escape Robotics",
-      "date": "2026-12-19",
-      "displayDate": "Sat, Dec 19",
-      "time": "10:00 am",
-      "endTime": "12:00 pm",
+      "id": "e0b296dc3ece",
+      "title": "All Ages Storytime",
+      "date": "2026-12-15",
+      "displayDate": "Tue, Dec 15",
+      "time": "11:30 am",
+      "endTime": null,
       "venue": "Children's Discovery Museum",
       "address": "180 Woz Way, San Jose, CA 95110",
       "city": "san-jose",
@@ -760,6 +757,192 @@
       "kidFriendly": true
     },
     {
+      "id": "bf969c366e46",
+      "title": "Volunteer in the Historic Orchard with UC Master Gardeners!",
+      "date": "2026-12-16",
+      "displayDate": "Wed, Dec 16",
+      "time": "9:30 AM",
+      "endTime": "11:30 AM",
+      "venue": "Historic Orchard",
+      "address": "",
+      "city": "san-jose",
+      "registration": "required",
+      "category": "outdoor",
+      "cost": null,
+      "description": "The Historic Orchard is a 3.3-acre site planted in 1994 and located in Guadalupe Gardens just south of Taylor Street, adjacent to the Heritage Rose Garden and River Park trails. In the 1930s and ’40s almost everyone who lived here was engaged in the business of fruit production: growing, picking, packing, canning, selling, or otherwise supporting the industry. Today, with very few orchards remaining, this is a place where adults and children can come to experience a piece of local history. Fruit harvested from the Historic Orchard is donated to Second Harvest of Silicon Valley and local shelters. Help us maintain the River Park's Historic Orchard including: - tree planting and pruning- disease diagnosis and treatment- sun scald prevention painting- sheet mulching- experimenting with different types of irrigation or ground cover- grafting for improved pollination Chaperones are required for those age 15 and younger. School groups or corporate teams must contact the Volunteer Coordinator at volunteer@grpg.org to schedule events. Register HERE Please note this event may cancel in the case of inclement weather. Restrooms are available at the Rotary PlayGarden and will require staff assistance. Address for Parking: 438 Coleman Ave. Jose, CA 95110 Meeting Location: Historic Orchard (Refer to registration form for map) Time: 9:30 AM - 11:30 AM Recurring Dates: Every Wednesday",
+      "attendanceNote": "Advance registration is required through Guadalupe River Park Conservancy. Meet at Historic Orchard; see the organizer's registration form for the meeting map. Chaperones are required for those age 15 and younger.",
+      "url": "https://grpg.org/calendar/events/",
+      "source": "Guadalupe River Park Conservancy",
+      "kidFriendly": true,
+      "occurrenceEvidence": {
+        "kind": "first-party-occurrence-page",
+        "sourceUrl": "https://grpg.org/calendar/events/",
+        "date": "2026-12-16"
+      }
+    },
+    {
+      "id": "656403932f8d",
+      "title": "Volunteer in the Heritage Rose Garden!",
+      "date": "2026-12-19",
+      "displayDate": "Sat, Dec 19",
+      "time": "8:30 AM",
+      "endTime": "11:30 AM",
+      "venue": "Rose Garden Shed",
+      "address": "",
+      "city": "san-jose",
+      "registration": "required",
+      "category": "outdoor",
+      "cost": null,
+      "description": "Help us revitalize the largest public rose collection in the Western Hemisphere! Tasks include weeding, deadheading/pruning, and seasonal planting. We suggest bringing: - A full water bottle - Thick work gloves Chaperones are required for those age 15 and younger. School groups or corporate teams must contact the Volunteer Coordinator at volunteer@grpg.org to schedule events. Register HERE Please note this event may cancel in the case of inclement weather. Restrooms are available at the Rotary PlayGarden starting at 10AM. We highly recommend using the restrooms prior to volunteering. Address for Parking: 438 Coleman Ave. Jose, CA 95110 Meeting Location: Rose Garden Shed (Refer to registration form for map) Time: 8:30 AM - 11:30 AM Recurring Dates: Every Saturday",
+      "attendanceNote": "Advance registration is required through Guadalupe River Park Conservancy. Meet at Rose Garden Shed; see the organizer's registration form for the meeting map. Chaperones are required for those age 15 and younger.",
+      "url": "https://grpg.org/calendar/events/",
+      "source": "Guadalupe River Park Conservancy",
+      "kidFriendly": false,
+      "occurrenceEvidence": {
+        "kind": "first-party-occurrence-page",
+        "sourceUrl": "https://grpg.org/calendar/events/",
+        "date": "2026-12-19"
+      }
+    },
+    {
+      "id": "8ec3415743e6",
+      "title": "GRPC x YogaSix - Sunday Yoga in the River Park",
+      "date": "2026-12-20",
+      "displayDate": "Sun, Dec 20",
+      "time": "9:00 AM",
+      "endTime": "10:00 AM",
+      "venue": "Arena Green West - Barack Obama Blvd",
+      "address": "San Jose, CA 95113",
+      "city": "san-jose",
+      "category": "outdoor",
+      "cost": null,
+      "description": "",
+      "url": "https://grpg.org/calendar/events/",
+      "source": "Guadalupe River Park Conservancy",
+      "kidFriendly": false,
+      "occurrenceEvidence": {
+        "kind": "first-party-occurrence-page",
+        "sourceUrl": "https://grpg.org/calendar/events/",
+        "date": "2026-12-20"
+      }
+    },
+    {
+      "id": "06bb045c90b2",
+      "title": "Volunteer in the Historic Orchard with UC Master Gardeners!",
+      "date": "2026-12-23",
+      "displayDate": "Wed, Dec 23",
+      "time": "9:30 AM",
+      "endTime": "11:30 AM",
+      "venue": "Historic Orchard",
+      "address": "",
+      "city": "san-jose",
+      "registration": "required",
+      "category": "outdoor",
+      "cost": null,
+      "description": "The Historic Orchard is a 3.3-acre site planted in 1994 and located in Guadalupe Gardens just south of Taylor Street, adjacent to the Heritage Rose Garden and River Park trails. In the 1930s and ’40s almost everyone who lived here was engaged in the business of fruit production: growing, picking, packing, canning, selling, or otherwise supporting the industry. Today, with very few orchards remaining, this is a place where adults and children can come to experience a piece of local history. Fruit harvested from the Historic Orchard is donated to Second Harvest of Silicon Valley and local shelters. Help us maintain the River Park's Historic Orchard including: - tree planting and pruning- disease diagnosis and treatment- sun scald prevention painting- sheet mulching- experimenting with different types of irrigation or ground cover- grafting for improved pollination Chaperones are required for those age 15 and younger. School groups or corporate teams must contact the Volunteer Coordinator at volunteer@grpg.org to schedule events. Register HERE Please note this event may cancel in the case of inclement weather. Restrooms are available at the Rotary PlayGarden and will require staff assistance. Address for Parking: 438 Coleman Ave. Jose, CA 95110 Meeting Location: Historic Orchard (Refer to registration form for map) Time: 9:30 AM - 11:30 AM Recurring Dates: Every Wednesday",
+      "attendanceNote": "Advance registration is required through Guadalupe River Park Conservancy. Meet at Historic Orchard; see the organizer's registration form for the meeting map. Chaperones are required for those age 15 and younger.",
+      "url": "https://grpg.org/calendar/events/",
+      "source": "Guadalupe River Park Conservancy",
+      "kidFriendly": true,
+      "occurrenceEvidence": {
+        "kind": "first-party-occurrence-page",
+        "sourceUrl": "https://grpg.org/calendar/events/",
+        "date": "2026-12-23"
+      }
+    },
+    {
+      "id": "f71bb7cdf119",
+      "title": "Neighborhood Hands Bi-monthly Cleanup",
+      "date": "2026-12-26",
+      "displayDate": "Sat, Dec 26",
+      "time": "7:45 AM",
+      "endTime": "10:30 AM",
+      "venue": "Guadalupe Gardens",
+      "address": "37.341241, -121.905470",
+      "city": "san-jose",
+      "category": "outdoor",
+      "cost": null,
+      "description": "Our pilot program meets every other Saturday at 7:45 A.M. in Guadalupe Gardens just north of the Spring St. cul de sac off Coleman Avenue across from Target. (Google Maps directions here; see red pin on map below.) If the weather is good, we clean the park until approximately 9:15 A.M., unhoused neighbors receive stipends, then everyone enjoys a vibrant and growing community resource fair until ~10:30 A.M.",
+      "url": "https://grpg.org/calendar/events/",
+      "source": "Guadalupe River Park Conservancy",
+      "kidFriendly": false,
+      "occurrenceEvidence": {
+        "kind": "first-party-occurrence-page",
+        "sourceUrl": "https://grpg.org/calendar/events/",
+        "date": "2026-12-26"
+      }
+    },
+    {
+      "id": "11fa775a4430",
+      "title": "Volunteer in the Heritage Rose Garden!",
+      "date": "2026-12-26",
+      "displayDate": "Sat, Dec 26",
+      "time": "8:30 AM",
+      "endTime": "11:30 AM",
+      "venue": "Rose Garden Shed",
+      "address": "",
+      "city": "san-jose",
+      "registration": "required",
+      "category": "outdoor",
+      "cost": null,
+      "description": "Help us revitalize the largest public rose collection in the Western Hemisphere! Tasks include weeding, deadheading/pruning, and seasonal planting. We suggest bringing: - A full water bottle - Thick work gloves Chaperones are required for those age 15 and younger. School groups or corporate teams must contact the Volunteer Coordinator at volunteer@grpg.org to schedule events. Register HERE Please note this event may cancel in the case of inclement weather. Restrooms are available at the Rotary PlayGarden starting at 10AM. We highly recommend using the restrooms prior to volunteering. Address for Parking: 438 Coleman Ave. Jose, CA 95110 Meeting Location: Rose Garden Shed (Refer to registration form for map) Time: 8:30 AM - 11:30 AM Recurring Dates: Every Saturday",
+      "attendanceNote": "Advance registration is required through Guadalupe River Park Conservancy. Meet at Rose Garden Shed; see the organizer's registration form for the meeting map. Chaperones are required for those age 15 and younger.",
+      "url": "https://grpg.org/calendar/events/",
+      "source": "Guadalupe River Park Conservancy",
+      "kidFriendly": false,
+      "occurrenceEvidence": {
+        "kind": "first-party-occurrence-page",
+        "sourceUrl": "https://grpg.org/calendar/events/",
+        "date": "2026-12-26"
+      }
+    },
+    {
+      "id": "d5b01c234fe1",
+      "title": "GRPC x YogaSix - Sunday Yoga in the River Park",
+      "date": "2026-12-27",
+      "displayDate": "Sun, Dec 27",
+      "time": "9:00 AM",
+      "endTime": "10:00 AM",
+      "venue": "Arena Green West - Barack Obama Blvd",
+      "address": "San Jose, CA 95113",
+      "city": "san-jose",
+      "category": "outdoor",
+      "cost": null,
+      "description": "",
+      "url": "https://grpg.org/calendar/events/",
+      "source": "Guadalupe River Park Conservancy",
+      "kidFriendly": false,
+      "occurrenceEvidence": {
+        "kind": "first-party-occurrence-page",
+        "sourceUrl": "https://grpg.org/calendar/events/",
+        "date": "2026-12-27"
+      }
+    },
+    {
+      "id": "78de9156d0e9",
+      "title": "Volunteer in the Historic Orchard with UC Master Gardeners!",
+      "date": "2026-12-30",
+      "displayDate": "Wed, Dec 30",
+      "time": "9:30 AM",
+      "endTime": "11:30 AM",
+      "venue": "Historic Orchard",
+      "address": "",
+      "city": "san-jose",
+      "registration": "required",
+      "category": "outdoor",
+      "cost": null,
+      "description": "The Historic Orchard is a 3.3-acre site planted in 1994 and located in Guadalupe Gardens just south of Taylor Street, adjacent to the Heritage Rose Garden and River Park trails. In the 1930s and ’40s almost everyone who lived here was engaged in the business of fruit production: growing, picking, packing, canning, selling, or otherwise supporting the industry. Today, with very few orchards remaining, this is a place where adults and children can come to experience a piece of local history. Fruit harvested from the Historic Orchard is donated to Second Harvest of Silicon Valley and local shelters. Help us maintain the River Park's Historic Orchard including: - tree planting and pruning- disease diagnosis and treatment- sun scald prevention painting- sheet mulching- experimenting with different types of irrigation or ground cover- grafting for improved pollination Chaperones are required for those age 15 and younger. School groups or corporate teams must contact the Volunteer Coordinator at volunteer@grpg.org to schedule events. Register HERE Please note this event may cancel in the case of inclement weather. Restrooms are available at the Rotary PlayGarden and will require staff assistance. Address for Parking: 438 Coleman Ave. Jose, CA 95110 Meeting Location: Historic Orchard (Refer to registration form for map) Time: 9:30 AM - 11:30 AM Recurring Dates: Every Wednesday",
+      "attendanceNote": "Advance registration is required through Guadalupe River Park Conservancy. Meet at Historic Orchard; see the organizer's registration form for the meeting map. Chaperones are required for those age 15 and younger.",
+      "url": "https://grpg.org/calendar/events/",
+      "source": "Guadalupe River Park Conservancy",
+      "kidFriendly": true,
+      "occurrenceEvidence": {
+        "kind": "first-party-occurrence-page",
+        "sourceUrl": "https://grpg.org/calendar/events/",
+        "date": "2026-12-30"
+      }
+    },
+    {
       "id": "08501729ca98",
       "title": "Spirit of The Row",
       "date": "2026-12-15",
@@ -779,7 +962,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-15",
-        "checkedAt": "2026-12-15T16:27:20.011Z"
+        "checkedAt": "2026-12-15T21:11:44.070Z"
       }
     },
     {
@@ -802,7 +985,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-15",
-        "checkedAt": "2026-12-15T16:27:20.012Z"
+        "checkedAt": "2026-12-15T21:11:44.072Z"
       }
     },
     {
@@ -1437,7 +1620,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
       "url": "https://www.operasj.org/event/doctor-atomic-2",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1454,7 +1637,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
       "url": "https://www.operasj.org/event/doctor-atomic-7",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1471,7 +1654,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
       "url": "https://www.operasj.org/event/doctor-atomic-3",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1488,7 +1671,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
       "url": "https://www.operasj.org/event/doctor-atomic-8",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1505,7 +1688,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
       "url": "https://www.operasj.org/event/doctor-atomic-4",
       "source": "Opera San José",
       "kidFriendly": false
@@ -2540,7 +2723,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/wang-leehom",
         "date": "2026-12-19",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-15T16:27:48.571Z"
+        "checkedAt": "2026-12-15T21:12:15.707Z"
       }
     },
     {
@@ -2564,7 +2747,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-29",
         "date": "2026-12-26",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-15T16:27:48.572Z"
+        "checkedAt": "2026-12-15T21:12:15.708Z"
       }
     },
     {
@@ -2588,7 +2771,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
         "date": "2026-12-27",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-15T16:27:48.572Z"
+        "checkedAt": "2026-12-15T21:12:15.708Z"
       }
     },
     {
@@ -2612,7 +2795,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-15T16:27:48.572Z"
+        "checkedAt": "2026-12-15T21:12:15.708Z"
       }
     },
     {
@@ -2636,7 +2819,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-15T16:27:48.572Z"
+        "checkedAt": "2026-12-15T21:12:15.708Z"
       }
     },
     {
@@ -2660,7 +2843,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-15T16:27:48.572Z"
+        "checkedAt": "2026-12-15T21:12:15.711Z"
       }
     },
     {
@@ -2684,7 +2867,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-32",
         "date": "2027-01-04",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-15T16:27:48.572Z"
+        "checkedAt": "2026-12-15T21:12:15.711Z"
       }
     },
     {
@@ -2708,7 +2891,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-33",
         "date": "2027-01-06",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-15T16:27:48.572Z"
+        "checkedAt": "2026-12-15T21:12:15.711Z"
       }
     },
     {
@@ -2732,7 +2915,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-34",
         "date": "2027-01-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-15T16:27:48.572Z"
+        "checkedAt": "2026-12-15T21:12:15.711Z"
       }
     },
     {
@@ -2756,7 +2939,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-35",
         "date": "2027-01-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-15T16:27:48.572Z"
+        "checkedAt": "2026-12-15T21:12:15.711Z"
       }
     },
     {
@@ -2780,7 +2963,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-4",
         "date": "2027-01-13",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-15T16:27:48.572Z"
+        "checkedAt": "2026-12-15T21:12:15.711Z"
       }
     },
     {
@@ -2804,7 +2987,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-5",
         "date": "2027-01-16",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-15T16:27:48.573Z"
+        "checkedAt": "2026-12-15T21:12:15.711Z"
       }
     },
     {
@@ -3366,192 +3549,6 @@
       "url": "https://www.booksinc.com/pages/events",
       "source": "Books Inc",
       "kidFriendly": false
-    },
-    {
-      "id": "bf969c366e46",
-      "title": "Volunteer in the Historic Orchard with UC Master Gardeners!",
-      "date": "2026-12-16",
-      "displayDate": "Wed, Dec 16",
-      "time": "9:30 AM",
-      "endTime": "11:30 AM",
-      "venue": "Historic Orchard",
-      "address": "",
-      "city": "san-jose",
-      "registration": "required",
-      "category": "outdoor",
-      "cost": null,
-      "description": "The Historic Orchard is a 3.3-acre site planted in 1994 and located in Guadalupe Gardens just south of Taylor Street, adjacent to the Heritage Rose Garden and River Park trails. In the 1930s and ’40s almost everyone who lived here was engaged in the business of fruit production: growing, picking, packing, canning, selling, or otherwise supporting the industry. Today, with very few orchards remaining, this is a place where adults and children can come to experience a piece of local history. Fruit harvested from the Historic Orchard is donated to Second Harvest of Silicon Valley and local shelters. Help us maintain the River Park's Historic Orchard including: - tree planting and pruning- disease diagnosis and treatment- sun scald prevention painting- sheet mulching- experimenting with different types of irrigation or ground cover- grafting for improved pollination Chaperones are required for those age 15 and younger. School groups or corporate teams must contact the Volunteer Coordinator at volunteer@grpg.org to schedule events. Register HERE Please note this event may cancel in the case of inclement weather. Restrooms are available at the Rotary PlayGarden and will require staff assistance. Address for Parking: 438 Coleman Ave. Jose, CA 95110 Meeting Location: Historic Orchard (Refer to registration form for map) Time: 9:30 AM - 11:30 AM Recurring Dates: Every Wednesday",
-      "attendanceNote": "Advance registration is required through Guadalupe River Park Conservancy. Meet at Historic Orchard; see the organizer's registration form for the meeting map. Chaperones are required for those age 15 and younger.",
-      "url": "https://grpg.org/calendar/events/",
-      "source": "Guadalupe River Park Conservancy",
-      "kidFriendly": true,
-      "occurrenceEvidence": {
-        "kind": "first-party-occurrence-page",
-        "sourceUrl": "https://grpg.org/calendar/events/",
-        "date": "2026-12-16"
-      }
-    },
-    {
-      "id": "656403932f8d",
-      "title": "Volunteer in the Heritage Rose Garden!",
-      "date": "2026-12-19",
-      "displayDate": "Sat, Dec 19",
-      "time": "8:30 AM",
-      "endTime": "11:30 AM",
-      "venue": "Rose Garden Shed",
-      "address": "",
-      "city": "san-jose",
-      "registration": "required",
-      "category": "outdoor",
-      "cost": null,
-      "description": "Help us revitalize the largest public rose collection in the Western Hemisphere! Tasks include weeding, deadheading/pruning, and seasonal planting. We suggest bringing: - A full water bottle - Thick work gloves Chaperones are required for those age 15 and younger. School groups or corporate teams must contact the Volunteer Coordinator at volunteer@grpg.org to schedule events. Register HERE Please note this event may cancel in the case of inclement weather. Restrooms are available at the Rotary PlayGarden starting at 10AM. We highly recommend using the restrooms prior to volunteering. Address for Parking: 438 Coleman Ave. Jose, CA 95110 Meeting Location: Rose Garden Shed (Refer to registration form for map) Time: 8:30 AM - 11:30 AM Recurring Dates: Every Saturday",
-      "attendanceNote": "Advance registration is required through Guadalupe River Park Conservancy. Meet at Rose Garden Shed; see the organizer's registration form for the meeting map. Chaperones are required for those age 15 and younger.",
-      "url": "https://grpg.org/calendar/events/",
-      "source": "Guadalupe River Park Conservancy",
-      "kidFriendly": false,
-      "occurrenceEvidence": {
-        "kind": "first-party-occurrence-page",
-        "sourceUrl": "https://grpg.org/calendar/events/",
-        "date": "2026-12-19"
-      }
-    },
-    {
-      "id": "8ec3415743e6",
-      "title": "GRPC x YogaSix - Sunday Yoga in the River Park",
-      "date": "2026-12-20",
-      "displayDate": "Sun, Dec 20",
-      "time": "9:00 AM",
-      "endTime": "10:00 AM",
-      "venue": "Arena Green West - Barack Obama Blvd",
-      "address": "San Jose, CA 95113",
-      "city": "san-jose",
-      "category": "outdoor",
-      "cost": null,
-      "description": "",
-      "url": "https://grpg.org/calendar/events/",
-      "source": "Guadalupe River Park Conservancy",
-      "kidFriendly": false,
-      "occurrenceEvidence": {
-        "kind": "first-party-occurrence-page",
-        "sourceUrl": "https://grpg.org/calendar/events/",
-        "date": "2026-12-20"
-      }
-    },
-    {
-      "id": "06bb045c90b2",
-      "title": "Volunteer in the Historic Orchard with UC Master Gardeners!",
-      "date": "2026-12-23",
-      "displayDate": "Wed, Dec 23",
-      "time": "9:30 AM",
-      "endTime": "11:30 AM",
-      "venue": "Historic Orchard",
-      "address": "",
-      "city": "san-jose",
-      "registration": "required",
-      "category": "outdoor",
-      "cost": null,
-      "description": "The Historic Orchard is a 3.3-acre site planted in 1994 and located in Guadalupe Gardens just south of Taylor Street, adjacent to the Heritage Rose Garden and River Park trails. In the 1930s and ’40s almost everyone who lived here was engaged in the business of fruit production: growing, picking, packing, canning, selling, or otherwise supporting the industry. Today, with very few orchards remaining, this is a place where adults and children can come to experience a piece of local history. Fruit harvested from the Historic Orchard is donated to Second Harvest of Silicon Valley and local shelters. Help us maintain the River Park's Historic Orchard including: - tree planting and pruning- disease diagnosis and treatment- sun scald prevention painting- sheet mulching- experimenting with different types of irrigation or ground cover- grafting for improved pollination Chaperones are required for those age 15 and younger. School groups or corporate teams must contact the Volunteer Coordinator at volunteer@grpg.org to schedule events. Register HERE Please note this event may cancel in the case of inclement weather. Restrooms are available at the Rotary PlayGarden and will require staff assistance. Address for Parking: 438 Coleman Ave. Jose, CA 95110 Meeting Location: Historic Orchard (Refer to registration form for map) Time: 9:30 AM - 11:30 AM Recurring Dates: Every Wednesday",
-      "attendanceNote": "Advance registration is required through Guadalupe River Park Conservancy. Meet at Historic Orchard; see the organizer's registration form for the meeting map. Chaperones are required for those age 15 and younger.",
-      "url": "https://grpg.org/calendar/events/",
-      "source": "Guadalupe River Park Conservancy",
-      "kidFriendly": true,
-      "occurrenceEvidence": {
-        "kind": "first-party-occurrence-page",
-        "sourceUrl": "https://grpg.org/calendar/events/",
-        "date": "2026-12-23"
-      }
-    },
-    {
-      "id": "f71bb7cdf119",
-      "title": "Neighborhood Hands Bi-monthly Cleanup",
-      "date": "2026-12-26",
-      "displayDate": "Sat, Dec 26",
-      "time": "7:45 AM",
-      "endTime": "10:30 AM",
-      "venue": "Guadalupe Gardens",
-      "address": "37.341241, -121.905470",
-      "city": "san-jose",
-      "category": "outdoor",
-      "cost": null,
-      "description": "Our pilot program meets every other Saturday at 7:45 A.M. in Guadalupe Gardens just north of the Spring St. cul de sac off Coleman Avenue across from Target. (Google Maps directions here; see red pin on map below.) If the weather is good, we clean the park until approximately 9:15 A.M., unhoused neighbors receive stipends, then everyone enjoys a vibrant and growing community resource fair until ~10:30 A.M.",
-      "url": "https://grpg.org/calendar/events/",
-      "source": "Guadalupe River Park Conservancy",
-      "kidFriendly": false,
-      "occurrenceEvidence": {
-        "kind": "first-party-occurrence-page",
-        "sourceUrl": "https://grpg.org/calendar/events/",
-        "date": "2026-12-26"
-      }
-    },
-    {
-      "id": "11fa775a4430",
-      "title": "Volunteer in the Heritage Rose Garden!",
-      "date": "2026-12-26",
-      "displayDate": "Sat, Dec 26",
-      "time": "8:30 AM",
-      "endTime": "11:30 AM",
-      "venue": "Rose Garden Shed",
-      "address": "",
-      "city": "san-jose",
-      "registration": "required",
-      "category": "outdoor",
-      "cost": null,
-      "description": "Help us revitalize the largest public rose collection in the Western Hemisphere! Tasks include weeding, deadheading/pruning, and seasonal planting. We suggest bringing: - A full water bottle - Thick work gloves Chaperones are required for those age 15 and younger. School groups or corporate teams must contact the Volunteer Coordinator at volunteer@grpg.org to schedule events. Register HERE Please note this event may cancel in the case of inclement weather. Restrooms are available at the Rotary PlayGarden starting at 10AM. We highly recommend using the restrooms prior to volunteering. Address for Parking: 438 Coleman Ave. Jose, CA 95110 Meeting Location: Rose Garden Shed (Refer to registration form for map) Time: 8:30 AM - 11:30 AM Recurring Dates: Every Saturday",
-      "attendanceNote": "Advance registration is required through Guadalupe River Park Conservancy. Meet at Rose Garden Shed; see the organizer's registration form for the meeting map. Chaperones are required for those age 15 and younger.",
-      "url": "https://grpg.org/calendar/events/",
-      "source": "Guadalupe River Park Conservancy",
-      "kidFriendly": false,
-      "occurrenceEvidence": {
-        "kind": "first-party-occurrence-page",
-        "sourceUrl": "https://grpg.org/calendar/events/",
-        "date": "2026-12-26"
-      }
-    },
-    {
-      "id": "d5b01c234fe1",
-      "title": "GRPC x YogaSix - Sunday Yoga in the River Park",
-      "date": "2026-12-27",
-      "displayDate": "Sun, Dec 27",
-      "time": "9:00 AM",
-      "endTime": "10:00 AM",
-      "venue": "Arena Green West - Barack Obama Blvd",
-      "address": "San Jose, CA 95113",
-      "city": "san-jose",
-      "category": "outdoor",
-      "cost": null,
-      "description": "",
-      "url": "https://grpg.org/calendar/events/",
-      "source": "Guadalupe River Park Conservancy",
-      "kidFriendly": false,
-      "occurrenceEvidence": {
-        "kind": "first-party-occurrence-page",
-        "sourceUrl": "https://grpg.org/calendar/events/",
-        "date": "2026-12-27"
-      }
-    },
-    {
-      "id": "78de9156d0e9",
-      "title": "Volunteer in the Historic Orchard with UC Master Gardeners!",
-      "date": "2026-12-30",
-      "displayDate": "Wed, Dec 30",
-      "time": "9:30 AM",
-      "endTime": "11:30 AM",
-      "venue": "Historic Orchard",
-      "address": "",
-      "city": "san-jose",
-      "registration": "required",
-      "category": "outdoor",
-      "cost": null,
-      "description": "The Historic Orchard is a 3.3-acre site planted in 1994 and located in Guadalupe Gardens just south of Taylor Street, adjacent to the Heritage Rose Garden and River Park trails. In the 1930s and ’40s almost everyone who lived here was engaged in the business of fruit production: growing, picking, packing, canning, selling, or otherwise supporting the industry. Today, with very few orchards remaining, this is a place where adults and children can come to experience a piece of local history. Fruit harvested from the Historic Orchard is donated to Second Harvest of Silicon Valley and local shelters. Help us maintain the River Park's Historic Orchard including: - tree planting and pruning- disease diagnosis and treatment- sun scald prevention painting- sheet mulching- experimenting with different types of irrigation or ground cover- grafting for improved pollination Chaperones are required for those age 15 and younger. School groups or corporate teams must contact the Volunteer Coordinator at volunteer@grpg.org to schedule events. Register HERE Please note this event may cancel in the case of inclement weather. Restrooms are available at the Rotary PlayGarden and will require staff assistance. Address for Parking: 438 Coleman Ave. Jose, CA 95110 Meeting Location: Historic Orchard (Refer to registration form for map) Time: 9:30 AM - 11:30 AM Recurring Dates: Every Wednesday",
-      "attendanceNote": "Advance registration is required through Guadalupe River Park Conservancy. Meet at Historic Orchard; see the organizer's registration form for the meeting map. Chaperones are required for those age 15 and younger.",
-      "url": "https://grpg.org/calendar/events/",
-      "source": "Guadalupe River Park Conservancy",
-      "kidFriendly": true,
-      "occurrenceEvidence": {
-        "kind": "first-party-occurrence-page",
-        "sourceUrl": "https://grpg.org/calendar/events/",
-        "date": "2026-12-30"
-      }
     }
   ]
 }
