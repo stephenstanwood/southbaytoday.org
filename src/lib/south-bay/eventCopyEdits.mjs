@@ -59,7 +59,15 @@ const SJPL_STORYTIME_CAREGIVER_EDIT = [
   "A parent or caregiver must accompany each child at every session. Because seating is limited, the library asks that only 1 caregiver attend per child.",
 ];
 // Retained copy goes through the generic hyphenation pass before these publisher edits.
-const SJPL_SESSION_ORDER_EDIT = [/\b(Tutoring is|Sessions are) first-come, first-served\./g, "$1 first come, first served."];
+const SJPL_SESSION_ORDER_EDIT = [/\b(Tutoring is|Sessions are|Attendance is) first-come, first-served\./g, "$1 first come, first served."];
+const SJPL_KIT_PICKUP_EDIT = [
+  /Kits are limited to (\d+); first-come, first-served\. Inquire at the Information Desk(?:\.(?= |$)|$)/g,
+  "The library offers up to $1 kits on a first-come, first-served basis. Ask at the information desk.",
+];
+const SJPL_SUPPLY_ORDER_EDIT = [
+  /(?:While supplies last\. First-come, first-served\.|First-come, first-served while supplies last\.)/g,
+  "First come, first served while supplies last.",
+];
 const SJPL_TUTORING_AVAILABILITY_EDIT = [
   "Pre-registration not required. However, tutoring sessions are available on a first-come, first-served basis, and the availability of sessions may be limited depending on the number of volunteers and/or participating children.",
   "No advance registration is required. Tutoring is first come, first served. The number of sessions may depend on how many volunteers and children attend.",
@@ -282,9 +290,20 @@ const SJPL_KING_FINES_TASKS = "Volunteers will be responsible for: Bookshelves �
   "Other special projects as needed.";
 const SJPL_KING_FINES_TASK_COPY = SJPL_BRANCH_BUDDY_TASK_COPY + " Volunteers may also help with special projects as needed.";
 
-const SCCLD_BOOK_BUGS_DECEMBER_INTRO = "Are you a second or third grader? Do you like to read books and talk about them with other kids? Then The Book Bugs Club is for you! Our December book selection is The Storm by Cynthia Rylant. At our book club meeting, we will discuss the book and enjoy a fun craft or activity.";
-const SCCLD_BOOK_BUGS_DECEMBER_COPY = `${SCCLD_BOOK_BUGS_DECEMBER_INTRO} Please pick up a copy of the book at the Children's Desk at Los Altos Library or at Woodland Library to check out. Please read the book at home before our meeting. Space is limited. This event will take place in the Los Altos Library Orchard Room.`;
-const SCCLD_BOOK_BUGS_DECEMBER_ATTENDANCE = "Check out a copy at the Los Altos Library Children's Desk or at Woodland Library. Please read the book at home before the meeting. Space is limited. We'll meet in the Los Altos Library Orchard Room.";
+// Only drop the repeated introduction from the note when the full pickup
+// instructions and the reviewed selection match. Keep later changes intact.
+const SCCLD_BOOK_BUGS_PICKUP = "Please pick up a copy of the book at the Children's Desk at Los Altos Library or at Woodland Library to check out. " +
+  "Please read the book at home before our meeting. Space is limited. This event will take place in the Los Altos Library Orchard Room.";
+const SCCLD_BOOK_BUGS_ATTENDANCE = "Check out a copy at the Los Altos Library Children's Desk or at Woodland Library. " +
+  "Please read the book at home before the meeting. Space is limited. We'll meet in the Los Altos Library Orchard Room.";
+const SCCLD_BOOK_BUGS = [
+  ["December", "The Storm", "Cynthia Rylant"],
+  ["January", "Pee-Wee's Tale", "Johanna Hurwitz"],
+].map(([month, book, author]) => ({
+  intro: "Are you a second or third grader? Do you like to read books and talk about them with other kids? Then The Book Bugs Club is for you! " +
+    `Our ${month} book selection is ${book} by ${author}. At our book club meeting, we will discuss the book and enjoy a fun craft or activity.`,
+  reviewed: `In ${month}, second and third graders in the Book Bugs Club will discuss "${book}" by ${author} and do a craft or activity.`,
+}));
 
 // The flattened Homework Help calendar lists four single days and two breaks.
 // Only split that layout, taking every date from the new listing.
@@ -805,6 +824,7 @@ const EDITS = {
       [/^Everyone Can Create: Beginning Stop Motion Animation$/g, "Everyone Can Create: Beginning Stop-Motion Animation"],
       [/^Everyone Can Code: Sphero Robots Basics with Edu App$/gi, "Everyone Can Code: Sphero Robot Basics with the Edu App"],
       [/^Wacky Wednesdays: Polar Bear craft$/gi, "Wacky Wednesdays: Polar Bear Craft"],
+      [/^Friday Craftenoon: Winter Holidays Ornaments$/g, "Friday Crafternoon: Winter Holiday Ornaments"],
       [/^Third Thursdays with Poetry Center San Jose$/g, "Third Thursdays with Poetry Center San José"],
       [/^Adaptive Activities Programming at Mount Pleasant Neighborhood Library$/g, "Adaptive Activities at Mount Pleasant Neighborhood Library"],
     ],
@@ -821,6 +841,8 @@ const EDITS = {
       SJPL_STORYTIME_CAREGIVER_EDIT,
       SJPL_TUTORING_AVAILABILITY_EDIT,
       SJPL_SESSION_ORDER_EDIT,
+      SJPL_KIT_PICKUP_EDIT,
+      SJPL_SUPPLY_ORDER_EDIT,
       ["Space is limited to the first five volunteers.", "Only the first five volunteers can take part."],
       [
         /\b(?:The event is|This event will be) limited to the first five participants(?: only)?\./g,
@@ -1588,6 +1610,10 @@ const EDITS = {
       [
         "Join us to learn about the U.S. citizenship process, including: Outline the naturalization process; Review civics (2008 & 2025); Practice reading & writing; Analyze the interview questions; Provide references & resources; Mock interviews, depending on availability.",
         "Review the steps of U.S. naturalization and study the 2008 and 2025 civics materials. You'll also practice reading and writing, discuss interview questions, and get references and resources. Mock interviews are offered when available.",
+      ],
+      [
+        "We cannot help you fill out the application, but can direct you to the proper services.",
+        "We can't help you fill out the application, but we can point you to the right services.",
       ],
       SJPL_STORYTIME_SECOND_SESSION_EDIT,
       SJPL_COLLEGE_CAPACITY_EDIT,
@@ -3088,6 +3114,42 @@ const EDITS = {
       ],
       ["To join Teens Reach you must", "To join Teens Reach, you must"],
       [
+        "Join our monthly Teens Reach meeting where you can learn a craft, eat some snacks, chat about the library community, and learn how you can lend a hand. " +
+          "Feel free to bring a friend as well!",
+        "At our monthly Teens Reach meeting, you can try a craft, have a snack, chat about the library community, and learn how to volunteer. " +
+          "Feel free to bring a friend!",
+      ],
+      [
+        "We'll be bringing the holiday cheer to our December crafternoon as we decorate ornaments. Working with pre-made ornaments and a variety of craft supplies, " +
+          "participants can customize a couple holiday decorations to take home and celebrate the season.",
+        "In December, you'll use craft supplies to personalize a couple of premade ornaments to take home.",
+      ],
+      [
+        "What is Teens Reach? Teens Reach is the youth council for the San José Public Library, allowing young adults to build their leadership skills " +
+          "by developing and participating in library activities, as well as becoming library advisors and advocates.",
+        "Teens Reach is the San José Public Library's youth council. Members build leadership skills by developing and taking part in library activities " +
+          "and serving as library advisors and advocates.",
+      ],
+      [
+        "What happens at Teens Reach meetings? Our in-person meeting plans include: Chatting about teen volunteer opportunities; " +
+          "Discussing community youth engagement; Games & Activities/crafts; Snack eating; Guest Speakers; Elections for Advisory Board.",
+        "At in-person meetings, teens discuss volunteer opportunities and ways to get involved in the community. Meetings can also include games, " +
+          "crafts, snacks, guest speakers, and advisory board elections.",
+      ],
+      [
+        "New to volunteering at San Jose Public Library? Visit the Teens Reach: Community Service webpage for more information and be sure to create " +
+          'your online volunteer account (click "Sign Me Up" under Biblioteca Latinoamericana Branch).',
+        "New to volunteering at the San José Public Library? Visit the Teens Reach: Community Service page for more information. " +
+          'To create your online volunteer account, click "Sign Me Up" under Biblioteca Latinoamericana Branch.',
+      ],
+      [
+        "Teens Reach Crafternoon Se parte de nuestra reunión mensual de Teens Reach donde podrás aprender a hacer manualidades, comer antojitos, " +
+          "charlar sobre la comunidad bibliotecaria, y aprender cómo puedes echar una mano a alguien. ¡Si gustas puedes traer un amigo/a!",
+        "¡Ven al taller de manualidades de Teens Reach! En nuestra reunión mensual podrás hacer manualidades, disfrutar de unos antojitos, " +
+          "conversar sobre la comunidad de la biblioteca y descubrir cómo puedes ayudar. ¡Si quieres, puedes traer a un amigo o una amiga!",
+      ],
+      [/Este programa está dirigido específicamente a adolescentes de edades (\d+) a (\d+) años\./g, "Este programa está dirigido a adolescentes de $1 a $2 años."],
+      [
         "Teens are invited to join Bascom Library Teens Reach in person every 3rd Tuesday of the month!",
         "Teens can join Bascom Library's Teens Reach group in person on the 3rd Tuesday of each month.",
       ],
@@ -3682,6 +3744,10 @@ const EDITS = {
         "Práctica para el examen escrito de manejo - Prepárate con materiales y preguntas de práctica para aprobar tu examen.",
         "Prepárate para el examen escrito de manejo con materiales y preguntas de práctica.",
       ],
+      [
+        /Para registrarse, llame al (\(\d{3}\) \d{3}-\d{4}) o evie correo a (?=[\w.+-]+@)/g,
+        "Para registrarte, llama al $1 o envía un correo electrónico a ",
+      ],
       ["It can also help them reach academic success.", "It can also help them succeed in school."],
       [
         "Presented by Jessica, a Certified Yoga Instructor.",
@@ -3809,6 +3875,8 @@ const EDITS = {
       ],
       SJPL_TUTORING_AVAILABILITY_EDIT,
       SJPL_SESSION_ORDER_EDIT,
+      SJPL_KIT_PICKUP_EDIT,
+      SJPL_SUPPLY_ORDER_EDIT,
       ["Do you have the voice for animations, commercials, announcements, podcasts?", "Do you have the voice for animations, commercials, announcements, or podcasts?"],
       [
         "We supply you the character type and short script; you supply our mic with your talent. " +
@@ -4875,8 +4943,8 @@ const EDITS = {
           "advice on networking with teachers or professors, preparing for summer opportunities, writing resumes, or applying for jobs.",
       ],
       [
-        /Reading Buddies provides students in grades K-(\d+) with an opportunity to improve their reading skills by working one-on-one with (a volunteer from Cambrian Branch Library's Teens Reach|a reading coach)\. Reading Buddies creates a positive reading experience for beginning and developing readers and helps children build confidence as readers\./g,
-        "Students in grades K–$1 can practice reading one-on-one with $2. Reading Buddies helps beginning and developing readers build confidence.",
+        /Reading Buddies provides students in grades (TK|K)[-–](\d+) with an opportunity to improve their reading skills by working one-on-one with (a volunteer from Cambrian Branch Library's Teens Reach|a reading coach|a trained volunteer or staff member)\. Reading Buddies creates a positive reading experience for beginning and developing readers and helps children build confidence as readers\./g,
+        "Students in grades $1–$2 can practice reading one-on-one with $3. Reading Buddies helps beginning and developing readers build confidence.",
       ],
       [
         /Our One-on-One Reading Tutor for Kids provides students in grades K-(\d+) with an opportunity to improve their reading skills by working one-on-one with a reading coach\. Our reading coach creates a positive reading experience for beginning and developing readers and helps children build confidence as readers\./g,
@@ -5879,15 +5947,90 @@ const EDITS = {
         "Join us for Family Fun Night at Alviso Branch Library. Play several rounds of bingo with your family for a chance to win prizes. " +
           "Snacks and refreshments will be provided.",
       ],
+      [
+        "Enjoy holiday cheer with a special winter-themed performance by Unique Derique! Here's what's waiting for you at this festive celebration: " +
+          "Arts and Crafts: Make a keepsake and let your creativity shine this holiday season. Prize and Book Giveaways: Little gifts to brighten your season. " +
+          'Santa Visit: Say "hello" and take a photo with our very own Santa! A Winter-themed program by Unique Derique: ' +
+          "Watch as this professional clown juggles and performs hambone and physical comedy!",
+        "Professional clown Unique Derique brings juggling, hambone, and physical comedy to a winter-themed show. " +
+          "Make a holiday keepsake at the arts and crafts table, say hello to Santa, and take a photo with him. There will also be prizes and book giveaways.",
+      ],
+      [
+        "In this hands-on course, you'll learn the fundamentals of computers including how to use the keyboard and mouse, browse the Internet, use email, create documents, and more.",
+        "In this hands-on course, you'll learn to use a keyboard and mouse, browse the internet, use email, create documents, and more.",
+      ],
+      [
+        "En este curso práctico aprenderás los fundamentos de la computación, incluyendo el uso del teclado y el mouse, navegación por Internet, " +
+          "correo electrónico, creación de documentos y más.",
+        "En este curso práctico, aprenderás a usar el teclado y el mouse, navegar por Internet, usar el correo electrónico, crear documentos y más.",
+      ],
+      [
+        "Following the Storytime, kids will learn to make a simple and creative craft to take home!",
+        "After storytime, kids will learn to make a simple craft to take home.",
+      ],
+      [
+        "Join us for our special Winter Holidays craftenoon! Create large, beautiful paper snowflakes with various designs, then decorate them however you like! " +
+          "We will also make a cute paper ornament as well, easy yet sophisticated.",
+        "Make large paper snowflakes in a variety of designs for the holidays, then decorate them however you like. " +
+          "You'll also make a simple, elegant paper ornament.",
+      ],
+      ["All supplies are provided. While supplies last.", "All supplies are provided while they last."],
+      ["Open to teens and pre-teens.", "Open to teens and preteens."],
+      ["we will read Pigs in Heaven by Barbara Kingsolver.", 'we will read "Pigs in Heaven" by Barbara Kingsolver.'],
+      [
+        "Join us and our Teens Reach volunteers at the library and let us take care of the finishing touches on your holiday presents.",
+        "Bring your holiday gifts to the library for wrapping with Teens Reach volunteers.",
+      ],
+      [
+        "Explore STEM principles of force, direction, and angles through these kits that introduce these concepts through the sport of hockey. " +
+          "Create a model of a hockey stick and puck; then play some indoor tabletop hockey.",
+        "Explore force, direction, and angles with a hockey kit. Make a model hockey stick and puck, then play a game of tabletop hockey indoors.",
+      ],
       [/No registration required - Only (\d+) seats available\./g, "No registration required. Only $1 seats are available."],
     ],
     blurb: [
+      [
+        "Learn how AI works alongside your fourth to seventh grader through interactive activities, discussion, and creative challenges.",
+        "Students in fourth through seventh grade can explore AI with a parent or caregiver through hands-on activities, discussion, and creative challenges.",
+      ],
+      [
+        "Make a button by choosing a prepared design or drawing your own, then press it with the library's button maker.",
+        "Choose a ready-made design or draw your own, then try the library's button maker.",
+      ],
+      [
+        "Get free help with job searching in Spanish, including building a resume and cover letter that show off your experience.",
+        "Get free help in Spanish with your job search and learn to write a resume and cover letter that highlight your experience.",
+      ],
+      [
+        "Learn computer basics hands-on, including keyboard and mouse use, web browsing, email and creating documents, in this Friday afternoon beginner course.",
+        "Practice using a keyboard and mouse, browsing the web, using email, and creating documents in this Friday afternoon class for beginners.",
+      ],
+      [
+        "Work with a volunteer on the essential elements of a strong resume and practice preparing for job interviews.",
+        "Work with a volunteer to strengthen your resume and prepare for job interviews.",
+      ],
+      [
+        "Make an ocean in a jar while learning about ocean layers and ecosystems, and take it home.",
+        "Learn about ocean layers and ecosystems as you make an ocean in a jar to take home.",
+      ],
+      [
+        "Cut and decorate large paper snowflakes with varied designs, and make a paper ornament, in a craft session for teens and adults.",
+        "Teens and adults can cut and decorate large paper snowflakes and make a paper ornament.",
+      ],
+      [
+        /Build with LEGO at the weekly club, taking on an engineering challenge or making whatever you like, for kids (\d+) and older\./g,
+        "Kids ages $1 and up can take on an engineering challenge or build whatever they like at this weekly LEGO club.",
+      ],
+      [
+        "Join a monthly literary discussion of Pigs in Heaven by Barbara Kingsolver; no registration required.",
+        'Join a monthly discussion of "Pigs in Heaven" by Barbara Kingsolver. No registration is required.',
+      ],
       [
         "Bring your technology questions and get one-on-one help from library staff in a session designed for seniors.",
         "Library staff answer seniors' tech questions one-on-one.",
       ],
       [
-        "Bring your technology questions to Almaden Library for one-on-one tech help designed for seniors.",
+        /Bring your technology questions to (?:Almaden Library for one-on-one tech help designed for seniors|one-on-one help for seniors at Almaden Library and work through them with someone beside you)\./g,
         "Seniors can get one-on-one help with their tech questions at Almaden Library.",
       ],
       [
@@ -7657,7 +7800,7 @@ const EDITS = {
       ["This program is for children from grades K-8.", "This program is for children in grades K-8."],
       ["At our book club meeting we will discuss", "At our book club meeting, we will discuss"],
       ["at Woodland Library for check out.", "at Woodland Library to check out."],
-      [SCCLD_BOOK_BUGS_DECEMBER_COPY, SCCLD_BOOK_BUGS_DECEMBER_ATTENDANCE],
+      ...SCCLD_BOOK_BUGS.map(({ intro }) => [intro + " " + SCCLD_BOOK_BUGS_PICKUP, SCCLD_BOOK_BUGS_ATTENDANCE]),
       ["Join us at the Cupertino Library 3:30-4:30 PM!", "Join us at the Cupertino Library from 3:30 to 4:30 PM!"],
       ["Students in Kindergarten to 8th grade", "Students in kindergarten through 8th grade"],
       SCCLD_LEGO_CLUB_BUILD_EDIT,
@@ -8548,14 +8691,16 @@ const EDITS = {
       ["body rhymes, songs, very short and simple picture books.", "body rhymes, songs, and very short and simple picture books."],
       ["At our book club meeting we will discuss", "At our book club meeting, we will discuss"],
       ["at Woodland Library for check out.", "at Woodland Library to check out."],
-      [
-        SCCLD_BOOK_BUGS_DECEMBER_COPY,
-        `${SCCLD_BOOK_BUGS_DECEMBER_INTRO} ${SCCLD_BOOK_BUGS_DECEMBER_ATTENDANCE}`,
-      ],
-      ...[SCCLD_BOOK_BUGS_DECEMBER_INTRO, SCCLD_BOOK_BUGS_DECEMBER_INTRO.replace("Then The", "Then the")].map(intro => [
-        intro,
-        'In December, second and third graders in the Book Bugs Club will discuss "The Storm" by Cynthia Rylant and do a craft or activity.',
+      ...SCCLD_BOOK_BUGS.flatMap(({ intro, reviewed }) => [
+        [intro + " " + SCCLD_BOOK_BUGS_PICKUP, reviewed + " " + SCCLD_BOOK_BUGS_ATTENDANCE],
+        [intro, reviewed],
+        [intro.replace("Then The", "Then the"), reviewed],
       ]),
+      [
+        "Join us for an introduction to Kindergarten! Local educators will discuss what to expect in Transitional Kindergarten and Kindergarten classes. " +
+          "The talk will be followed by a live question and answers session.",
+        "Local educators will explain what to expect in transitional kindergarten and kindergarten. A live question-and-answer session will follow.",
+      ],
       // End-of-field anchors add sentence punctuation without altering an
       // address, extending a link, or cutting off later source instructions.
       [/email us at (ask@lib\.sccgov\.org|ask@sccl\.org)$/g, "email us at $1."],
@@ -9326,6 +9471,10 @@ const EDITS = {
     blurb: [
       [", with no registration or sign-up required.", ". No registration is required."],
       [
+        "Hear local educators explain what to expect in Transitional Kindergarten and Kindergarten, then ask questions in a live Q&A.",
+        "Hear local educators explain what to expect in transitional kindergarten and kindergarten, then join a live Q&A.",
+      ],
+      [
         "Color with the whole family at a drop-in session offering coloring pages in a range of themes, designs and difficulty levels.",
         "Families can drop in and choose coloring pages with different themes and designs, from simple to intricate.",
       ],
@@ -9807,7 +9956,7 @@ const EDITS = {
         "Watch student leaders from Back to Bach perform a live musical storytime of The Berenstain Bears Meet Santa Bear for kids.",
         "Back to Bach student leaders share \"The Berenstain Bears Meet Santa Bear\" with kids at a live musical storytime.",
       ],
-      [/\b(discuss|Talk about) (Spy Ring|Happy Town|The Storm) by /g, '$1 "$2" by '],
+      [/\b(discuss|[Tt]alk about) (Spy Ring|Happy Town|The Storm|Pee-Wee's Tale) by /g, '$1 "$2" by '],
       [
         "Chat about Allen Levi's Theo of Golden with fellow readers at Saratoga Library's monthly Thursday afternoon book discussion.",
         "Saratoga Library's monthly Thursday afternoon book discussion features Allen Levi's \"Theo of Golden.\"",
@@ -11006,6 +11155,25 @@ const EDITS = {
     ],
     description: [
       [
+        "to discuss uses at the location of the former Blue Pheasant Restaurant at the City-owned restaurant space at Blackberry Farm Golf Course.",
+        "to discuss possible uses for the city-owned space formerly occupied by the Blue Pheasant Restaurant at Blackberry Farm Golf Course.",
+      ],
+      [
+        /The lease for the Blue Pheasant Restaurant expired on ([A-Z][a-z]+ \d{1,2}, \d{4}), because the tenant decided not to continue beyond that date\./g,
+        "The restaurant's lease expired on $1, after the tenant decided to leave.",
+      ],
+      [
+        "The City is now preparing a Request for Proposals (RFP) to find a new food and beverage tenant for the space. " +
+          "Your feedback will be considered for the City's RFP for a new food and beverage tenant. Residents are welcome to attend and share their suggestions.",
+        "The city will consider residents' suggestions as it prepares a request for proposals (RFP) for a new food and beverage tenant. " +
+          "Residents are welcome to attend and share their ideas.",
+      ],
+      ["If you are unable to attend, or have questions, please email ", "If you can't attend or have questions, email "],
+      [
+        /To ensure your input is considered, please provide your responses by ([A-Z][a-z]+ \d{1,2}, \d{4})\./g,
+        "Please send your comments by $1, so the city can consider them.",
+      ],
+      [
         /Lace up and join the fun at the Big Bunny 5K! Run, walk, or hop your way through a (\d+(?:\.\d+)?)-mile course winding through the streets of Cupertino, starting and finishing at the Cupertino Civic Center\./g,
         "The Big Bunny 5K starts and ends at the Cupertino Civic Center. Run, walk, or hop along the $1-mile route through Cupertino.",
       ],
@@ -11182,6 +11350,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Attend a city neighborhood meeting to discuss possible uses for the former Blue Pheasant Restaurant space at Blackberry Farm Golf Course.",
+        "Share your ideas for the former Blue Pheasant Restaurant space at Blackberry Farm Golf Course during a neighborhood meeting.",
+      ],
       [
         "Weigh in on how the former Blue Pheasant Restaurant space could be used at this community discussion.",
         "At this community meeting, share your ideas for the former Blue Pheasant Restaurant space.",
