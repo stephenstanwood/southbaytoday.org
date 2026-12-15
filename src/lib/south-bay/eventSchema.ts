@@ -53,7 +53,9 @@ export interface SchemaEventRecord {
   registration?: "none" | "required" | "appointment-only" | "full" | "closed" | null;
   // Latest instant registration could still be open (UTC ISO), resolved at
   // ingest from the source's published deadline rule. Only present on gated
-  // events whose source publishes a window. See resolveRegistrationClosesBy.
+  // events whose source publishes a window. Omit the deadline for optional
+  // reservations when the organizer still allows walk-ins as space permits.
+  // See resolveRegistrationClosesBy.
   registrationClosesBy?: string | null;
   // Tentative/conflicting time or venue: keep the reader-facing confirmation
   // note, but emit no scheduled Event until the source confirms attendance.

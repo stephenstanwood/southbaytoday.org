@@ -19,6 +19,93 @@ import { isEventPublishable, showtimeEvidenceMatchesUrl } from "./eventOccurrenc
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, registrationLabel, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("East SJ Carnegie's December 17 ocean craft keeps conditional walk-ins after the signup cutoff", () => {
+  const raw = {
+    title: "Make an Ocean in a Jar", date: "2026-12-17", venue: "East SJ Carnegie Library",
+    source: "San Jose Public Library", url: "https://sjpl.bibliocommons.com/events/6b0f0d0f2c76170041d02b52",
+    registration: "required", registrationClosesBy: "2026-12-18T00:00:00.000Z",
+    description: "Registration is recommended, but walk-ins are welcome if there is space. Supplies are limited.",
+  };
+  for (const url of [raw.url, raw.url.replace("/events/", "/v2/events/")]) {
+    const fixed = applyVerifiedEventFacts({ ...raw, url });
+    assert.equal(requiresAdvanceRegistration(fixed), false);
+    assert.equal(fixed.registrationClosesBy, null);
+    assert.match(fixed.attendanceNote, /recommended.*walk-ins.*if there is space/);
+    assert.equal(fixed.description, raw.description);
+    assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+  }
+  for (const change of [
+    { date: "2026-12-18" }, { url: raw.url + "0" }, { venue: "Bascom Library" },
+    { registration: "full" }, { registration: "closed" }, { registration: "appointment-only" },
+    { attendanceNote: "No walk-ins." }, { attendanceNote: "Registration is now closed." },
+    { description: "Registration is recommended." }, { description: raw.description + " This program is full." },
+  ]) {
+    const updated = { ...raw, ...change };
+    assert.deepEqual(applyVerifiedEventFacts(updated), updated);
+  }
+});
+
+test("Biblioteca Latinoamericana's ornament meeting follows the stated teen ages over broad catalog tags", () => {
+  const raw = {
+    date: "2026-12-17", source: "San Jose Public Library", title: "Teens Reach Crafternoon: Ornament Decorating",
+    url: "https://sjpl.bibliocommons.com/v2/events/6b11b4cf7241dc0947e61e34",
+    sourceAudiences: ["Adults, ages 18+", "Pre-Teens, ages 10-12", "Teens, ages 12-18"], audienceAge: "all",
+    description: "With supplies, participants will will be able customize ornaments. This program is specifically for teens ages 13-18.",
+  };
+  const fixed = applyVerifiedEventFacts(raw);
+  assert.deepEqual(fixed.sourceAudiences, ["Teens, ages 13-18"]);
+  assert.equal(fixed.audienceAge, "kids");
+  assert.equal(fixed.kidFriendly, true);
+  assert.match(fixed.description, /participants can customize ornaments/);
+  assert.ok(fixed.description.includes(fixed.attendanceNote));
+  assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+  for (const description of ["This program is specifically for teens ages 14-17.", "All ages welcome."]) {
+    const updated = { ...raw, description };
+    assert.deepEqual(applyVerifiedEventFacts(updated), updated);
+  }
+});
+
+test("Seven Trees spells Teens Reach consistently and does not advertise unsupported drop-off", () => {
+  const raw = {
+    id: "sjpl-6b19a487c6bedf2beeee7eec", title: "Holiday Wrapping with Seven Trees' TeensReach",
+    date: "2026-12-18", venue: "Seven Trees Library", city: "san-jose", time: "4:00 PM",
+    source: "San Jose Public Library", url: "https://sjpl.bibliocommons.com/events/6b19a487c6bedf2beeee7eec",
+    description: "Join our Teens Reach volunteers at the library. While supplies last.",
+    blurb: "Drop off your presents and let Teens Reach volunteers add the finishing touches with holiday wrapping, while supplies last.",
+  };
+  const fixed = applyVerifiedEventFacts(raw);
+  assert.equal(fixed.title, "Holiday Wrapping with Seven Trees' Teens Reach");
+  assert.match(fixed.blurb, /^Bring your presents.*Teens Reach.*while supplies last/);
+  assert.equal(applyVerifiedEventFacts({ ...fixed, blurb: raw.blurb }).blurb, fixed.blurb);
+  const updated = { ...fixed, blurb: "Bring up to three gifts." };
+  assert.deepEqual(applyVerifiedEventFacts(updated), updated);
+  const today = "2026-12-14";
+  const ledger = retireSlugs({}, [raw], [fixed], today);
+  const { redirects } = resolveRetired(ledger, [fixed], [], today);
+  assert.equal(redirects.get("2026-12-18-holiday-wrapping-with-seven-trees-teensreach"),
+    "2026-12-18-holiday-wrapping-with-seven-trees-teens-reach");
+});
+
+test("Linden Tree's December ornament workshop has a per-child fee on the booking form", () => {
+  const raw = {
+    date: "2026-12-18", time: "10:30am", source: "Linden Tree Books", venue: "Linden Tree Books",
+    title: "Dried Flower Ornament Workshop, ages 8+", cost: null, description: "",
+    url: "https://www.lindentreebooks.com/events-calendar/",
+  };
+  for (const time of [raw.time, "10:30 AM"]) {
+    const fixed = applyVerifiedEventFacts({ ...raw, time });
+    assert.equal(fixed.cost, "paid");
+    assert.match(fixed.costNote, /^\$60 per child/);
+    assert.match(fixed.attendanceNote, /workshop form/);
+    assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+  }
+  for (const change of [{ time: "2:00 PM" }, { date: "2026-12-19" }, { cost: "free" },
+    { costNote: "$45" }, { registration: "full" }, { description: "Now free for everyone." }]) {
+    const updated = { ...raw, ...change };
+    assert.deepEqual(applyVerifiedEventFacts(updated), updated);
+  }
+});
+
 test("the January 6 Savvy Bike notice picks up the Chamber's link, closing time and free admission", () => {
   const raw = {
     source: "City Newsletter", city: "campbell", venue: "Savvy Bike", title: "Savvy Bike Ribbon Cutting",

@@ -3,7 +3,7 @@
 // a sparse aggregator record or its previously invented cached copy.
 // Evidence: docs/qa/2026-09-05-newsletter.md, 2026-09-06-newsletter.md, and
 // 2026-09-08-newsletter.md.
-import { REGISTRATION_APPOINTMENT, REGISTRATION_CLOSED, REGISTRATION_FULL, REGISTRATION_NONE, REGISTRATION_REQUIRED } from "./eventFilters.mjs";
+import { declaredRegistrationAvailability, REGISTRATION_APPOINTMENT, REGISTRATION_CLOSED, REGISTRATION_FULL, REGISTRATION_NONE, REGISTRATION_REQUIRED } from "./eventFilters.mjs";
 
 const ART_MAKING_ACTIVITY = /\b(?:(?:make|making|create|creating)\s+(?:your\s+own\s+)?art|art[\s-]making|hands[\s-]on\s+art|(?:paint|draw)\s+(?:a|an|your|with)|(?:painting|drawing)\s+(?:activity|workshop|class))\b/i;
 const MITCHELL_PARK_STUDY_HOURS = /\bWednesday(?:\s+12\/9(?:\s*[-–]\s*|\s+from\s+)|,\s+December 9:\s*)4:00(?:\s*PM)?(?:\s*[-–]\s*|\s+to\s+)8:45\s*PM([.;])?/i;
@@ -301,6 +301,50 @@ const NEUROSPHERE_GRADES = /\bThis program is open for 2nd[-–]([78])th graders
 const SAVVY_BIKE_RIBBON_CUTTING = "https://business.campbellchamber.net/events/details/savvy-bike-ribbon-cutting-16574";
 
 const CORRECTIONS = [
+  // The calendar omits the fee. The linked registration form prices this
+  // workshop per child, with supplies included. Leave later prices intact.
+  // https://www.lindentreebooks.com/service/ornament-workshop-for-kids/
+  // https://pci.jotform.com/form/263217075967062
+  {
+    date: "2026-12-18",
+    matches: event => event.source === "Linden Tree Books" && event.venue === "Linden Tree Books"
+      && event.url === "https://www.lindentreebooks.com/events-calendar/"
+      && event.title === "Dried Flower Ornament Workshop, ages 8+" && /^10:30\s*am$/i.test(event.time || "")
+      && !event.cost && !event.costNote && !event.description && !event.virtual
+      && !event.registration && !event.attendanceStatus && !event.attendanceNote,
+    facts: { cost: "paid", costNote: "$60 per child, including supplies." },
+    appendAttendanceNote: "Register through the bookstore's workshop form. The $60 fee per child covers supplies.",
+  },
+  // The event description specifies 13–18 in both languages. The general
+  // catalog tags also include adults and preteens, who are outside that range.
+  // https://sjpl.bibliocommons.com/v2/events/6b11b4cf7241dc0947e61e34
+  {
+    date: "2026-12-17",
+    matches: event => event.source === "San Jose Public Library"
+      && /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/6b11b4cf7241dc0947e61e34\/?$/.test(event.url || "")
+      && event.title === "Teens Reach Crafternoon: Ornament Decorating"
+      && /\bThis program is specifically for teens ages 13[-–]18\./i.test(event.description || "")
+      && !/\ball ages (?:are )?welcome\b/i.test(event.description || ""),
+    facts: { sourceAudiences: ["Teens, ages 13-18"], audienceAge: "kids", kidFriendly: true },
+    appendAttendanceNote: "This program is specifically for teens ages 13-18.",
+    copyReplacements: [["participants will will be able customize", "participants can customize"]],
+  },
+  // The program name is two words. The notice invites people to bring
+  // their gifts but does not offer an unattended drop-off service.
+  // https://www.sjpl.org/teens/teensreach/
+  // https://sjpl.bibliocommons.com/v2/events/6b19a487c6bedf2beeee7eec
+  {
+    date: "2026-12-18",
+    matches: event => event.source === "San Jose Public Library" && event.venue === "Seven Trees Library"
+      && /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/6b19a487c6bedf2beeee7eec\/?$/.test(event.url || "")
+      && /^Holiday Wrapping with Seven Trees['’] Teens ?Reach$/.test(event.title || "")
+      && /\bTeens Reach volunteers\b/i.test(event.description || ""),
+    facts: { title: "Holiday Wrapping with Seven Trees' Teens Reach" },
+    copyReplacements: [[
+      "Drop off your presents and let Teens Reach volunteers add the finishing touches with holiday wrapping, while supplies last.",
+      "Bring your presents to Seven Trees Library for gift wrapping by Teens Reach volunteers while supplies last.",
+    ]],
+  },
   // The Chamber lists the full gathering from 1 to 2:30 PM. The ribbon
   // cutting itself is at 1:30 PM. The newsletter omits the closing time and fee.
   {
@@ -5597,9 +5641,13 @@ const CORRECTIONS = [
     ].map(([date, id, title]) => [date, id, title, "Rose Garden Library",
       /\bappointments are (?:highly|strongly) encouraged\b/i,
       /\bdrop-ins (?:can be taken\b[^.!?]*\bif times|are welcome\b[^.!?]*\bwhen slots) are available\b/i]),
+    // https://sjpl.bibliocommons.com/v2/events/6b0f0d0f2c76170041d02b52
+    ["2026-12-17", "6b0f0d0f2c76170041d02b52", "Make an Ocean in a Jar", "East SJ Carnegie Library",
+      /\bregistration is recommended\b/i, /\bwalk-ins are welcome if there is space\b/i,
+      undefined, "Registration is recommended, but walk-ins are welcome if there is space."],
     ["2026-11-14", "6ab6f970129d8e0031f52185", "Holiday Bath Bombs", "East SJ Carnegie Library",
       /\bregistration is recommended\b/i, /\bwalk-ins are welcome\b/i],
-  ].map(([date, sourceId, title, venue, optional, walkIn, copyReplacements]) => ({
+  ].map(([date, sourceId, title, venue, optional, walkIn, copyReplacements, appendAttendanceNote]) => ({
     date,
     matches: event => [
       `https://sjpl.bibliocommons.com/events/${sourceId}`,
@@ -5607,13 +5655,14 @@ const CORRECTIONS = [
     ].includes(event.url)
       && event.title?.replace(/^1-on-1\b/, "1 on 1") === title && event.venue === venue
       && optional.test(event.description || "") && walkIn.test(event.description || "")
+      && !declaredRegistrationAvailability(event.description) && !declaredRegistrationAvailability(event.attendanceNote)
       && !/\b(?:registration|appointments?)\s+(?:(?:is|are)\s+)?(?:now\s+)?(?:required|mandatory)\b|\b(?:by\s+)?appointment\s+only\b|\bno\s+(?:walk|drop)[- ]ins\b/i
         .test([event.description, event.attendanceNote].join(" "))
       && ![REGISTRATION_FULL, REGISTRATION_CLOSED, REGISTRATION_APPOINTMENT].includes(event.registration),
     // The live page explicitly permits walk-ups. A form's closing instant
     // cannot later close that admission path; preserve full/closed notices.
     facts: { registration: REGISTRATION_NONE, registrationClosesBy: null },
-    copyReplacements,
+    copyReplacements, appendAttendanceNote,
   })),
   {
     date: "2026-11-12",

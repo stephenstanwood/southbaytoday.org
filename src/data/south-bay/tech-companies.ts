@@ -2748,6 +2748,11 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#0e7490",
     url: "https://www.shapemem.com",
   },
+  // Muon's August 20 announcement counts satellites deployed, not a live
+  // fleet. The seven launched in the first half are part of the eleven.
+  // https://www.muonspace.com/muon-space-closes-250-million-series-c-to-scale-space-infrastructure/
+  // https://www.muonspace.com/muon-space-deploys-first-three-operational-firesat-satellites-for-earth-fire-alliance/
+  // https://time.com/collections/best-inventions-2025/7318230/firesat/
   {
     id: "muon-space-series-c",
     name: "Muon Space",
@@ -2757,7 +2762,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     amount: "$250M",
     date: "2026-08-20",
     tagline:
-      "Building a satellite constellation has historically been a bespoke, years-long project per customer. Muon Space calls its answer the Mission Foundry: it designs and builds the spacecraft, instruments, software, and operations as one integrated stack out of production facilities in Silicon Valley, and delivers in months. Eleven satellites are on orbit across six launches, seven of them in the first half of 2026 alone. The best-known is FireSat, the global wildfire-monitoring constellation built with Earth Fire Alliance and Google.org that TIME named one of its Best Inventions of 2025; the company is also flying Vindlér 2.0 for SNC. Eclipse led the heavily oversubscribed $250M Series C, with Google, Salesforce Ventures, Galvanize, Wellington Management, I Squared Capital, and Woven Capital joining and most existing backers returning — a raise that pushes total equity past $386M under CEO Jonny Dyer.",
+      "Muon Space designs and builds satellites, instruments and software through its Mission Foundry. CEO Jonny Dyer says the company can deploy satellite systems in months. In August, Muon reported deploying 11 satellites across six launches, including seven satellites in the first half of 2026. Muon and Earth Fire Alliance developed FireSat with support from Google.org. TIME named the wildfire detection system one of its Best Inventions of 2025. Muon also works on Vindlér 2.0 for SNC. Eclipse Capital led the $250M Series C, bringing total equity funding above $386M. Google, Salesforce Ventures, Galvanize, Wellington Management, I Squared Capital, Woven Capital and several existing investors participated.",
     color: "#1e40af",
     url: "https://www.muonspace.com",
   },
