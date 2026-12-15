@@ -66,6 +66,11 @@ const SJPL_STORYTIME_CAREGIVER_EDIT = [
 ];
 // Retained copy goes through the generic hyphenation pass before these publisher edits.
 const SJPL_SESSION_ORDER_EDIT = [/\b(Tutoring is|Sessions are|Attendance is) first-come, first-served\./g, "$1 first come, first served."];
+// Use identical ticket instructions in both fields so the page can hide the duplicate note.
+const SJPL_SESSION_TICKET_EDIT = [
+  /Pre-registration not required, but space is limited\. Participants must pick up a ticket at the Information Desk, and participants must be present to pick up a ticket \(families may not pick up tickets for children who are not there\)\. Tickets will become available (\d+) minutes prior to the start of each session\./g,
+  "No advance registration is required, but space is limited. Everyone needs a ticket and must be present to pick it up at the information desk. Tickets are available $1 minutes before each session.",
+];
 const SJPL_KIT_PICKUP_EDIT = [
   /Kits are limited to (\d+); first-come, first-served\. Inquire at the Information Desk(?:\.(?= |$)|$)/g,
   "The library offers up to $1 kits on a first-come, first-served basis. Ask at the information desk.",
@@ -842,6 +847,7 @@ const EDITS = {
     ],
     attendanceNote: [
       ["Drop-ins subject to availability.", "Drop-ins are subject to availability."],
+      SJPL_SESSION_TICKET_EDIT,
       SJPL_EDENVALE_CAPACITY_EDIT,
       SJPL_GRAHAM_CRACKER_STATION_EDIT,
       SJPL_FRONT_DESK_TICKET_EDIT,
@@ -1514,9 +1520,10 @@ const EDITS = {
         "Children and teens under 18 can take home a free book while supplies last.",
       ],
       [
-        "Pre-registration not required, but space is limited. Participants must pick up a ticket at the Information Desk, and participants must be present to pick up a ticket (families may not pick up tickets for children who are not there). Tickets will become available 30 minutes prior to the start of each session.",
-        "No advance registration is required, but space is limited. Everyone needs a ticket and must be present to pick it up at the information desk. Tickets are available 30 minutes before each session.",
+        /This program is free and all materials will be provided\. Parents are welcome to attend with their children\. Recommended for children in grades (K[-–]\d+), but younger children may attend with parental assistance\./g,
+        "The program is free, and all materials are provided. Parents are welcome to attend. The library recommends the program for grades $1, but younger children can participate with a parent's help.",
       ],
+      SJPL_SESSION_TICKET_EDIT,
       [
         "Join this workshop to learn how to use and navigate Google Drive including create documents, spreadsheet, presentation and more.",
         "Get to know Google Drive and learn how to create documents, spreadsheets, and presentations.",
@@ -6294,6 +6301,93 @@ const EDITS = {
         "This workshop is free, but registration is required. Call $1 to sign up. If you bring a friend or two, please register them as well. " +
           "Use the side entrance by the driveway and parking lot.",
       ],
+      [
+        "Discover how science and engineering can be used to understand and solve real environmental challenges. In this " +
+          "hands-on GreenRoots Collective workshop series, students will explore sustainability through interactive experiments, " +
+          "engineering challenges, collaborative problem-solving, and community-focused projects. Sustainability is becoming an " +
+          "increasingly important part of the world students are growing up in. Understanding how the environment works, and how " +
+          "everyday decisions, technology, and engineering can help protect it, gives young learners the tools to think critically " +
+          "about real-world problems and envision better solutions for the future. Rather than simply learning environmental " +
+          "concepts, students will put them into practice. Each workshop introduces a scientific idea, gives students the " +
+          "opportunity to investigate it through a hands-on activity, and challenges them to apply what they learn to a practical " +
+          "solution. Students will also contribute to community projects that connect their learning to meaningful action beyond " +
+          "the classroom. Through the program, participants will strengthen scientific reasoning, engineering design, creativity, " +
+          "teamwork, and problem-solving skills while developing a deeper understanding of sustainability and how STEM can be used " +
+          "to create positive change. Ages: ",
+        "In this hands-on GreenRoots Collective workshop series, students use science and engineering to tackle environmental " +
+          "problems. In each workshop, students investigate a scientific idea and apply it to a practical problem. They work " +
+          "together on experiments, engineering challenges, and community projects to explore how everyday choices and " +
+          "technology affect sustainability. Ages: ",
+      ],
+      [
+        /affect sustainability\. Ages: (\d+)-(\d+)\. Registration recommended!/g,
+        "affect sustainability. For ages $1–$2. Registration recommended.",
+      ],
+      [
+        "Get ready for an exciting adventure for the whole family! Experience hands-on opportunities to understand how " +
+          "artificial intelligence (AI) works, including how it is trained, and examples of AI in daily life. Participating " +
+          "families will explore core AI concepts such as datasets, model bias, and digital safety. Enjoy a playful, " +
+          "inter-generational experience that promotes critical thinking and digital citizenship. Activities will include training " +
+          "a simple machine learning (ML) model, identifying algorithmic bias, and reflecting on AI in everyday tools.",
+        "Families will explore how artificial intelligence (AI) works and how people use it in everyday tools. Together, they'll " +
+          "train a simple machine learning (ML) model, look for algorithmic bias, and discuss datasets, digital safety, and " +
+          "responsible technology use.",
+      ],
+      [
+        "No prior programming experience needed. All materials will be provided. Free. Registration is required.",
+        "No programming experience is needed. The program is free, and all materials are provided. Registration is required.",
+      ],
+      [
+        "Celebrate the holidays with Hey Balloon Lady and a special visit from Santa! Get into the spirit and enjoy: Hot " +
+          "chocolate and treats; Craft projects for kids; A Santa photo booth; Festive music; A holiday balloon made by Hey " +
+          "Balloon Lady to take home. All families are welcome. Free. No registration is needed. In partnership with the Mount " +
+          "Pleasant Neighborhood Association.",
+        "Celebrate the holidays with Hey Balloon Lady and a visit from Santa. Enjoy hot chocolate, treats, and festive music. " +
+          "Kids can make crafts, visit the Santa photo booth, and take home a holiday balloon made by Hey Balloon Lady. All " +
+          "families are welcome. Admission is free. No registration is needed. The library is hosting the event with the Mount " +
+          "Pleasant Neighborhood Association.",
+      ],
+      [
+        "Come relax and create bracelets for yourself, friends, family, pets, anyone! Enjoy a calm, creative atmosphere where " +
+          "you can unwind while designing something unique. All materials will be provided, including a variety of beads, cords, " +
+          "and charms.",
+        "Make bracelets for yourself, friends, family members, pets, or anyone else you like. All materials are provided, " +
+          "including beads, cords, and charms.",
+      ],
+      [
+        "Ven a relajarte y crea pulseras para ti, tus amigos, tu familia, tus mascotas y cualquier persona!",
+        "¡Ven a relajarte y crea pulseras para ti, tus amigos, tu familia, tus mascotas o quien tú quieras!",
+      ],
+      [
+        "Graphic Novels Club is a casual reading program where kids get together to read graphic novels and talk about them. Who " +
+          "is your favorite character? What do you think will happen next? We'll start each session by showcasing a graphic novel, " +
+          "then everyone will have time to browse the collection and find a graphic novel they're interested in. Then we can all " +
+          "sit around, read graphic novels, and chat about them.",
+        "Kids start each session with a featured graphic novel, then browse the collection and pick one to read. They can talk " +
+          "about their favorite characters and guess what happens next.",
+      ],
+      [
+        /Make your own mini masterpieces at the library! Get to know other teens in your community and let your creative juices flow as you paint your own mini canvas\. This program is for teens ages (\d+)-(\d+)\. While supplies last\. One canvas per teen\./g,
+        "Meet other teens and paint a mini canvas. The program is for ages $1–$2, with one canvas per teen while supplies last.",
+      ],
+      [
+        "Participating in the Reading to Children program is a great way for children to develop their imagination and spark a " +
+          "love for books, reading, and learning. Children will enjoy one-on-one or small-group interactions with our reading " +
+          "volunteer. Kids are also welcome to practice reading aloud with our volunteer.",
+        "A volunteer reads to children one-on-one or in a small group. Children can also practice reading aloud with the volunteer.",
+      ],
+      [
+        "Please note: this is not a tutoring session. Reading to Children will take place in the Children's Area.",
+        "The session takes place in the Children's Area and does not include tutoring.",
+      ],
+      [
+        /This program is best suited for preschoolers and children in grades (K–\d+) and will be held in the Reading to Children corner of the Children's Area\. Free\./g,
+        "This free program is best suited for preschoolers and children in grades $1. It meets in the Reading to Children corner of the Children's Area.",
+      ],
+      [
+        /This week, we'll make festive hanging bells using paper cups, yarn, ribbons, and other accessories\. All supplies will be provided\. Free\. No registration required\. For ages (\d+) and up\. Explore more Friday Fun at Tully Community Branch events on our events calendar\./g,
+        "Anyone age $1 or older can make festive hanging bells with paper cups, yarn, and ribbons. The activity is free, and all supplies are provided. No registration required. Check the library calendar for more Friday Fun events at Tully Community Branch.",
+      ],
     ],
     blurb: [
       // Hillview identifies a tech mentor but doesn't specify volunteer or staff.
@@ -7364,6 +7458,18 @@ const EDITS = {
         "Play several rounds of bingo with your family for a chance at prizes, with snacks and refreshments provided.",
         "Play several rounds of bingo with your family for a chance to win prizes. Snacks and refreshments are provided.",
       ],
+      [
+        "Make friendship bracelets from a variety of beads, cords, and charms, for yourself, friends, family, or pets.",
+        "Use beads, cords, and charms to make friendship bracelets for yourself, friends, family, or pets.",
+      ],
+      [
+        "Meet a reading volunteer for one-on-one or small-group storytime and practice reading aloud yourself.",
+        "Children can listen to a story and practice reading aloud with a volunteer, one-on-one or in a small group.",
+      ],
+      [
+        /Make festive hanging bells from paper cups, yarn, and ribbons; supplies are provided and no registration is needed, for ages (\d+) and up\./g,
+        "Anyone age $1 or older can make hanging bells from paper cups, yarn, and ribbons. Supplies are provided. No registration is needed.",
+      ],
     ],
   },
   "Linden Tree Books": {
@@ -7501,6 +7607,7 @@ const EDITS = {
         "Angie Coiro moderates a conversation at Kepler's between Silicon Valley veterans Paulina Borsook and Gil Durán. " +
           "Durán, the \"Nerd Reich\" author and podcaster, has long championed Borsook's work.",
       ],
+      ["his debut novel, Storm from a Distant Country, which", "his debut novel, \"Storm from a Distant Country,\" which"],
     ],
     blurb: [
       [
@@ -7552,6 +7659,7 @@ const EDITS = {
         "Hear communication expert Matt Abrahams talk through how to think on your feet and speak with confidence when put on the spot.",
         "Communication expert Matt Abrahams explains how to think on your feet and speak confidently when you're put on the spot.",
       ],
+      ["his debut novel Storm from a Distant Country, which", "his debut novel, \"Storm from a Distant Country,\" which"],
     ],
   },
   "Montalvo Arts Center": {
@@ -9096,6 +9204,20 @@ const EDITS = {
       ["About Sourcewise Since 1973", "About Sourcewise: Since 1973"],
       ["Siblings are welcomed. September 15 October 20 November 17 December 8.", "Siblings are welcome. September 15; October 20; November 17; December 8."],
       [
+        "Join us every second Tuesday of the month at Milpitas for our Little Learners STEAM series. " +
+          "Each month we will nurture curiosity and discover new things through engaging and fun activities.",
+        "Milpitas Library's Little Learners STEAM series meets on the second Tuesday of each month. Children explore new ideas through hands-on activities.",
+      ],
+      [
+        /Parents must participate with their child aged (\d+)[-–](\d+)\. Siblings are welcomed\./g,
+        "Parents must take part with their children ages $1 to $2. Siblings are welcome.",
+      ],
+      // The library flattens five dates into one line. Leave a different schedule intact.
+      [
+        new RegExp("Siblings are welcome\\. " + `(${SCCLD_MONTH_DAY}) `.repeat(4) + `(${SCCLD_MONTH_DAY})\\.?$`, "g"),
+        "Siblings are welcome. Sessions are on $1, $2, $3, $4, and $5.",
+      ],
+      [
         "Join us at Milpitas for our Little Learners STEAM series. " +
           "Each month we will nurture curiosity and discover new things through engaging and fun activities. " +
           "Registration is required. Parents must participate with their child aged 3-5. " +
@@ -9871,6 +9993,10 @@ const EDITS = {
         "There is no Homework Help on $1, $2, $3, or $4. The program also takes breaks from $5 and from $6.",
       ],
       [
+        /Homework Help will not be held on the following dates: ([A-Z][a-z]+ \d{1,2}); ([A-Z][a-z]+ \d{1,2})[-–](\d{1,2}); ([A-Z][a-z]+ \d{1,2}); ([A-Z][a-z]+ \d{1,2})[-–](\d{1,2})\./g,
+        "There is no Homework Help on $1, $2–$3, $4, or $5–$6.",
+      ],
+      [
         "Join us for Storytime for Babies in our first-floor program room!",
         "Storytime for Babies meets in the first-floor program room.",
       ],
@@ -10189,6 +10315,14 @@ const EDITS = {
       ["in the Children's Room, with a friend or make new ones.", "in the Children's Room with a friend, or make new friends."],
       [/Get homework help from tutors in grades ((?:K|\d+)-\d+), with/g, "Students in grades $1 can get homework help from tutors, with"],
       [/\bLegos\b/g, "LEGOs"],
+      [
+        /Get help with homework from tutors on Monday through Thursday afternoons from (\d{1,2}) to (\d{1,2}:\d{2}); walk-ins are welcome as space allows\./g,
+        "Tutors offer homework help Monday through Thursday from $1 to $2 PM. Walk-ins are welcome as space allows.",
+      ],
+      [
+        /Join your (\d+) to (\d+) year old for hands-on STEAM activities on the second Tuesday of each month; registration is required\./g,
+        "Join your $1- to $2-year-old for hands-on STEAM activities on the second Tuesday of each month. Registration is required.",
+      ],
       ["get help from tutors, basic school supplies provided as space", "get help from tutors; basic school supplies are provided as space"],
       ["Walk in with your K-6 homework and get help from tutors; basic school supplies are provided as space allows.", "Students in grades K-6 can drop in for help from tutors as space allows. Basic school supplies are provided."],
       ["Make fake snow using simple science with Lynbrook High Wi STEM at Saratoga Library, with all ages welcome.", "Use simple science to make fake snow with Lynbrook High WiSTEM at Saratoga Library. All ages are welcome."],
@@ -10568,6 +10702,10 @@ const EDITS = {
       [
         "Here's our reading list since January 2023. Here's our reading list, so far, for 2027",
         "The group's reading list goes back to January 2023. Here's the 2027 list so far",
+      ],
+      [
+        /Here's our reading list since ([A-Z][a-z]+ \d{4}) and here's our reading list for (\d{4}): /g,
+        "The group's reading list dates back to $1. These are its $2 selections. ",
       ],
       [
         "Noon: Publishers' presentations 1 p.m. Panel discussion with five authors 1:35 p.m. Presentations " +
@@ -12611,6 +12749,31 @@ const EDITS = {
         "Watch the Campbell Chamber cut the ribbon for Savvy Bike, a skills and bike fitting shop, with doors open half an hour beforehand.",
         "The Campbell Chamber cuts the ribbon at Savvy Bike, a shop focused on cycling skills and bike fitting. Doors open half an hour earlier.",
       ].map(before => [before, "Savvy Bike focuses on cycling skills and bike fitting. Doors open half an hour before the Campbell Chamber cuts the ribbon."]),
+      [
+        "Learn ways to build habits, emotional skills, and confidence for TK or kindergarten, including encouraging " +
+          "independence, early reading, and math curiosity at home.",
+        "Help your child prepare for TK or kindergarten by encouraging independence, early reading, and curiosity about math at " +
+          "home.",
+      ],
+      [
+        "Hear the Evergreen Chinese Music Ensemble and California Youth Chinese Symphony play holiday music on traditional " +
+          "Chinese instruments, suitable for all ages.",
+        "Hear the Evergreen Chinese Music Ensemble and the California Youth Chinese Symphony play traditional Chinese " +
+          "instruments in a holiday concert for all ages.",
+      ],
+      [
+        "Watch a puppet retelling of Jack and the Beanstalk in a winter holiday edition made for families, with first-come " +
+          "seating.",
+        "See a holiday puppet show for families featuring \"Jack and the Beanstalk.\" Seating is first come, first served.",
+      ],
+      [
+        /perform as (?:one of the San Jose Jazz JAF grant-selected New Works Fest artists|a San Jose Jazz JAF grant-selected New Works Fest artist)\./g,
+        "perform at New Works Fest as one of San Jose Jazz's JAF grant recipients.",
+      ],
+      [
+        "play as a San Jose Jazz JAF grant-selected artist.",
+        "perform as one of San Jose Jazz's JAF grant recipients.",
+      ],
     ],
     description: [
       [
@@ -13344,6 +13507,29 @@ const EDITS = {
       [
         /Doors open at (\d{1,2}(?::\d{2})? [AP]M) and the ribbon cutting is at (\d{1,2}(?::\d{2})? [AP]M)\./g,
         "Doors open at $1, and the ribbon cutting is at $2.",
+      ],
+      [
+        "A workshop for parents and guardians on building the habits, emotional skills, and confidence children need for TK or " +
+          "kindergarten, including ways to encourage independence, early reading, and math curiosity at home.",
+        "Parents and guardians can learn how to help children build the habits, emotional skills, and confidence they need for " +
+          "TK or kindergarten. The workshop covers ways to encourage independence, early reading, and curiosity about math at " +
+          "home.",
+      ],
+      [
+        "Adults only; registration is not required, but you can register for an email reminder.",
+        "Adults only. Registration is not required. You can sign up for an email reminder.",
+      ],
+      [
+        "A holiday morning of music featuring the Evergreen Chinese Music Ensemble and the California Youth Chinese Symphony, " +
+          "performing on traditional Chinese instruments. Recommended for all ages.",
+        "The Evergreen Chinese Music Ensemble and the California Youth Chinese Symphony play holiday music on traditional " +
+          "Chinese instruments. This morning concert is recommended for all ages.",
+      ],
+      [
+        "Puppet Art Theater presents a winter holiday edition of Jack and the Beanstalk, a puppet show for families. Attendance " +
+          "is limited and first-come, first-served.",
+        "Puppet Art Theater presents \"Jack and the Beanstalk\" as a winter holiday puppet show for families. Space is limited. " +
+          "Admission is on a first-come, first-served basis.",
       ],
     ],
   },
@@ -14835,6 +15021,10 @@ const EDITS = {
       ],
       [
         "Catch comedian Max Amini live on stage, a stand-up performer who has sold out venues across five continents.",
+        "See stand-up comedian Max Amini live. He has sold out venues across five continents.",
+      ],
+      [
+        "Watch comedian Max Amini's stand-up set, from a performer who has sold out venues across five continents.",
         "See stand-up comedian Max Amini live. He has sold out venues across five continents.",
       ],
     ],

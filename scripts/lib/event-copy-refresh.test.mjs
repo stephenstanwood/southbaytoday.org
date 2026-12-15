@@ -627,6 +627,33 @@ const libraryCleanupAndExpo = JSON.parse(readFileSync(new URL("./fixtures/review
 audits.push(libraryCleanupAndExpo);
 const libraryCraftsAndHolidays = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-15-library-crafts-and-holidays.json", import.meta.url)));
 audits.push(libraryCraftsAndHolidays);
+const libraryDatesAndShows = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-15-library-dates-and-shows.json", import.meta.url)));
+audits.push(libraryDatesAndShows);
+
+test("Milpitas schedules follow revised ages, dates and breaks without reusing the old calendar", () => {
+  for (const [title, revise] of [
+    ["Little Learners", text => text.replace("3-5", "4-6").replace("3 to 5", "4 to 6").replace("January 12", "January 19").replace("May 11", "May 18")],
+    ["Homework Help", text => text.replace("January 18", "January 25").replace(/February 15[-–]19/, "February 16–18")],
+  ]) {
+    const { source, refreshed, reviewed } = libraryDatesAndShows.cases.find(row =>
+      row.field === "description" && row.events[0].title.startsWith(title));
+    const event = { source, description: revise(refreshed) };
+    assert.deepEqual(polishReviewedEventCopy(event), { source, description: revise(reviewed) });
+  }
+  const { source, refreshed } = libraryDatesAndShows.cases.find(row => row.refreshed.includes("Siblings are welcomed."));
+  const changed = { source, description: refreshed.replace("January 12 February 9 March 9 April 13 May 11", "Rescheduled. Check the library calendar.") };
+  assert.ok(polishReviewedEventCopy(changed).description.endsWith("Rescheduled. Check the library calendar."));
+});
+
+test("STEAM Club ticket pickup uses the same current instructions in the description and note", () => {
+  const { source, refreshed, reviewed } = libraryDatesAndShows.cases.find(row => row.field === "attendanceNote");
+  const note = refreshed.replace("30 minutes", "15 minutes");
+  const event = { source, description: "Free. " + note, attendanceNote: note };
+  const expected = reviewed.replace("30 minutes", "15 minutes");
+  assert.deepEqual(polishReviewedEventCopy(event), { source, description: "Free. " + expected, attendanceNote: expected });
+  const updated = { source, attendanceNote: note.replace("at the Information Desk", "at the entrance") };
+  assert.deepEqual(polishReviewedEventCopy(updated), updated);
+});
 
 test("LEGO clubs keep separate age limits, supervision rules and branch contacts", () => {
   for (const { source, refreshed, reviewed } of libraryCraftsAndHolidays.cases.filter(row => row.source === "Santa Clara County Library")) {
@@ -2409,7 +2436,7 @@ test("revised library pickup and registration instructions supersede the old eve
 
 test("reviewed event descriptions preserve registration and walk-in signals", () => {
   for (const row of [
-    ...libraryCleanupAndExpo.cases, ...libraryCraftsAndHolidays.cases,
+    ...libraryCleanupAndExpo.cases, ...libraryCraftsAndHolidays.cases, ...libraryDatesAndShows.cases,
     ...libraryProgramsAndBookFair.cases, ...cupertinoAndClasses.cases,
     ...stageBooksAndMass.cases, ...libraryWorkshopsAndSocial.cases,
     ...libraryAdmissionAndActivities.cases, ...libraryRangesAndTourDates.cases, ...techHelpAndReading.cases,
@@ -2883,7 +2910,7 @@ test("study space and city edits retain updated hours, eligibility, and contacts
 test("December 11–15 copy survives a second normalization pass and stays with its publisher", () => {
   const normalize = { title: cleanTitle, description: polishDescription, attendanceNote: polishAttendanceNote, blurb: text => text };
   for (const row of [
-    ...libraryCleanupAndExpo.cases, ...libraryCraftsAndHolidays.cases,
+    ...libraryCleanupAndExpo.cases, ...libraryCraftsAndHolidays.cases, ...libraryDatesAndShows.cases,
     ...gardenAndLibrary.cases, ...concertsAndTickets.cases, ...trailsAndRegistration.cases,
     ...accessibilityAndStorytime.cases, ...workshopsAndMeetings.cases, ...readingListsAndClasses.cases,
     ...clubsAndClasses.cases, ...readingAndTechHelp.cases, ...readingAndWorkshops.cases,
