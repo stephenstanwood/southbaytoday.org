@@ -13,27 +13,21 @@
 
 import { readFileSync, existsSync } from "fs";
 import { writeFileAtomic } from "./lib/io.mjs";
-import { join, dirname } from "path";
+import { join, dirname, resolve } from "path";
 import { fileURLToPath } from "url";
 import { createHash } from "crypto";
 import { loadEnvLocal } from "./lib/env.mjs";
-import { resolveAroundTownMeetingSources, recoverAroundTownMeetingAgendas, aroundTownSourceForItem, hasUnsupportedNonDisclosureClaim, hasUnsupportedMeetingAction, hasPastAgendaFutureFraming, hasUnsupportedRetailSpaceClaim } from "./lib/around-town-meetings.mjs";
+import { aroundTownMeetingCandidates, aroundTownMeetingUrl, resolveAroundTownMeetingSources, recoverAroundTownMeetingAgendas, aroundTownSourceForItem, hasUnsupportedNonDisclosureClaim, hasUnsupportedMeetingAction, hasPastAgendaFutureFraming, hasUnsupportedRetailSpaceClaim } from "./lib/around-town-meetings.mjs";
 import { agendaTextForMeeting } from "./lib/digest-source.mjs";
 import { isAroundTownPermitCandidate, permitValuationForPrompt, hasUnsupportedZeroPermitValuation } from "./lib/around-town-permits.mjs";
+import { recentLegistarDenial } from "./lib/civic-meetings.mjs";
 import { todayPT } from "./lib/dates.mjs";
 import { polishAroundTownItem } from "./lib/civic-copy.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT_PATH = join(__dirname, "..", "src", "data", "south-bay", "around-town.json");
+const CALENDAR_PATH = join(__dirname, "..", "src", "data", "south-bay", "upcoming-meetings.json");
 const PERMIT_PATH = join(__dirname, "..", "src", "data", "south-bay", "permit-pulse.json");
-
-loadEnvLocal();
-
-const ANTHROPIC_API_KEY = process.env.ANTHROPIC_API_KEY;
-if (!ANTHROPIC_API_KEY) {
-  console.error("ERROR: ANTHROPIC_API_KEY not set");
-  process.exit(1);
-}
 
 const CLAUDE_SONNET = "claude-sonnet-5-5";
 
@@ -50,7 +44,7 @@ const CITIES = [
   // the cities' own agenda portals (same URLs generate-digests.mjs uses).
   { stoaCity: "Saratoga",      cityId: "saratoga",      cityName: "Saratoga",      agendaUrl: "https://www.saratoga.ca.us/AgendaCenter/City-Council-13",              permitUrl: null },
   { stoaCity: "Los Altos",     cityId: "los-altos",     cityName: "Los Altos",     agendaUrl: "https://losaltosca.portal.civicclerk.com/",                            permitUrl: null },
-  { stoaCity: "Los Gatos",     cityId: "los-gatos",     cityName: "Los Gatos",     agendaUrl: "https://losgatos-ca.municodemeetings.com/",                            permitUrl: null },
+  { stoaCity: "Los Gatos",     cityId: "los-gatos",     cityName: "Los Gatos", councilBody: "Town Council", archivedCouncil: true, permitUrl: null },
   // legistarApi is the Web API client name, which is NOT always the public
   // subdomain (Sunnyvale's site is "sunnyvale", its API client "sunnyvaleca").
   // It drives the body check below; `legistar` only builds the source link.
@@ -67,11 +61,10 @@ const CITIES = [
   // Palo Alto left Legistar: paloalto.legistar.com answers "Invalid parameters!"
   // for the date-filtered Calendar.aspx links this file builds, so `legistar:
   // "paloalto"` here published a dead source link on every Palo Alto item.
-  // PrimeGov is the live system of record — same call generate-digests.mjs makes.
-  { stoaCity: "Palo Alto",     cityId: "palo-alto",     cityName: "Palo Alto",     agendaUrl: "https://www.paloalto.gov/City-Hall/City-Council/Council-Agendas-Minutes", primegov: "cityofpaloalto.primegov.com", permitUrl: "https://gis.cityofpaloalto.org/PermitView/" },
+  // PrimeGov excludes automated retrieval. Require an independently verified document.
+  { stoaCity: "Palo Alto",     cityId: "palo-alto",     cityName: "Palo Alto",     agendaUrl: "https://www.paloalto.gov/City-Hall/City-Council/Council-Agendas-Minutes", archivedCouncil: true, permitUrl: "https://gis.cityofpaloalto.org/PermitView/" },
 ];
 
-const CITY_BY_STOA = Object.fromEntries(CITIES.map((c) => [c.stoaCity, c]));
 
 // ── Helpers ──
 
@@ -80,7 +73,7 @@ async function claudeJson(prompt, maxTokens = 1024) {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "x-api-key": ANTHROPIC_API_KEY,
+      "x-api-key": process.env.ANTHROPIC_API_KEY,
       "anthropic-version": "2023-06-01",
     },
     body: JSON.stringify({
@@ -106,50 +99,28 @@ function makeId(cityId, date, headline) {
   return `${cityId}-${date}-${hash}`;
 }
 
-// ── Boilerplate detection (shared with generate-digests.mjs) ──
-
-const PLACEHOLDER_EXCERPTS = ["meeting agenda available", "search for specific items", "no items", "translation:"];
-const BOILERPLATE_PHRASES = [
-  "how to observe the meeting",
-  "cable channel",
-  "live translations in over",
-  "wordly.ai",
-  "americans with disabilities act",
-  "scroll to the end for information about",
-  "rules of conduct of the meeting",
-  "anyone wishing to address",
-  "this meeting is being conducted",
-  "this portion of the meeting is reserved",
-];
-
-function hasRealContent(r) {
-  const ex = (r.excerpt || "").toLowerCase().trim();
-  if (ex.length < 60) return false;
-  if (PLACEHOLDER_EXCERPTS.some((p) => ex.startsWith(p))) return false;
-  const boilerplateHits = BOILERPLATE_PHRASES.filter((p) => ex.includes(p)).length;
-  if (boilerplateHits >= 2) return false;
-  return true;
-}
-
 // ══════════════════════════════════════════════════════════════════════════════
 // SOURCE 1 + 2: Council + Planning Commission meetings from Stoa
 // ══════════════════════════════════════════════════════════════════════════════
 
-async function fetchStoaMeetings(meetingType) {
+async function fetchStoaMeetings(meetingType, cities, today, request) {
   const label = meetingType.replace("+", " ");
   console.log(`\n📋 Fetching ${label} meetings from Stoa...`);
   const allRecords = [];
-  for (const config of CITIES) {
-    const url = `https://www.stoa.works/api/council-meetings?city=${encodeURIComponent(config.stoaCity)}&type=${meetingType}&limit=10`;
+  for (const config of cities) {
+    const url = aroundTownMeetingUrl(config.stoaCity, label, today);
     try {
-      const res = await fetch(url, {
+      const res = await request(url, {
         headers: { "User-Agent": "SouthBaySignal/1.0 (stanwood.dev; internal data sharing)" },
         signal: AbortSignal.timeout(15_000),
       });
-      if (!res.ok) continue;
+      if (!res.ok) throw new Error(`Stoa HTTP ${res.status}`);
       const data = await res.json();
-      allRecords.push(...(data.records ?? []));
-    } catch {}
+      if (data.total > data.records.length) console.warn(`  ${config.cityName}: Stoa response truncated at ${data.records.length}/${data.total}`);
+      allRecords.push(...data.records.filter(r => r.city === config.stoaCity));
+    } catch (err) {
+      console.warn(`  ${config.cityName} (${label}): feed unavailable: ${err.message}`);
+    }
   }
   console.log(`  Got ${allRecords.length} ${label} records`);
   return allRecords;
@@ -342,31 +313,24 @@ function expandStreetAbbreviations(text) {
   });
 }
 
-async function gatherMeetingItems(meetingType) {
+export async function gatherMeetingItems(meetingType, {
+  cityIds, today = todayPT(), calendar = JSON.parse(readFileSync(CALENDAR_PATH, "utf8")),
+  now = Date.now(), request = fetch, select = findInterestingItems,
+} = {}) {
   const label = meetingType.replace("+", " ");
   const sourceTag = meetingType === "City+Council" ? "council" : "planning";
-  const records = await fetchStoaMeetings(meetingType);
-
-  // Pacific calendar date, not UTC: the 8pm PT run is already "tomorrow" in
-  // UTC, which let Sept 15 council agendas through on the Sept 14 evening run
-  // and got them written up in the past tense ("held a study session").
-  const today = todayPT();
-  const cutoff = new Date();
-  cutoff.setDate(cutoff.getDate() - 14);
-  const cutoffIso = cutoff.toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
-
-  const SKIP_TYPES = new Set(["closed session", "special meeting"]);
+  const active = CITIES.filter(config => {
+    if (cityIds && !cityIds.includes(config.cityId)) return false;
+    const denial = config.legistarApi && recentLegistarDenial(
+      calendar.sourceHealth?.[config.cityId], calendar.generatedAt, now);
+    if (denial) console.warn(`  ${config.cityName} (${label}): skipping verification during Legistar HTTP 403 cooldown from ${denial.observedAt}`);
+    return !denial;
+  });
+  const records = await fetchStoaMeetings(meetingType, active, today, request);
   const items = [];
 
-  for (const config of CITIES) {
-    const cityMeetings = records.filter((r) =>
-      r.city === config.stoaCity &&
-      r.date <= today &&
-      r.date >= cutoffIso &&
-      hasRealContent(r) &&
-      !SKIP_TYPES.has((r.title || "").toLowerCase())
-    ).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
-
+  for (const config of active) {
+    const cityMeetings = aroundTownMeetingCandidates(records, config.stoaCity, today);
     if (!cityMeetings.length) continue;
 
     console.log(`  ⏳ ${config.cityName} (${label}): evaluating ${cityMeetings.length} meetings...`);
@@ -378,10 +342,15 @@ async function gatherMeetingItems(meetingType) {
       const sourcedMeetings = await recoverAroundTownMeetingAgendas(config, cityMeetings);
       const bodies = await resolveAroundTownMeetingSources(config, sourcedMeetings, {
         fallbackBody: sourceTag === "planning" ? "City hearing" : undefined,
+        onUnavailable: reason => console.warn(`  ${config.cityName} (${label}): verification unavailable: ${reason}`),
       });
       const verifiedMeetings = sourcedMeetings.filter((m) => bodies.has(String(m.id)));
-      if (!verifiedMeetings.length) continue;
-      const found = await findInterestingItems(config, verifiedMeetings, label, bodies);
+      if (!verifiedMeetings.length) {
+        console.warn(`  ${config.cityName} (${label}): no meeting had a verified source`);
+        continue;
+      }
+      console.log(`  ${config.cityName} (${label}): verified records ${verifiedMeetings.map(m => m.id).join(", ")}`);
+      const found = await select(config, verifiedMeetings, label, bodies);
       for (const item of found) {
         const source = aroundTownSourceForItem(item, bodies);
         if (!source) {
@@ -586,13 +555,7 @@ Return [] if nothing is genuinely noteworthy.`, 512);
 // MAIN: gather, merge, deduplicate, output
 // ══════════════════════════════════════════════════════════════════════════════
 
-async function main() {
-  // Gather from all sources
-  const [councilItems, planningItems, permitItems] = await Promise.all([
-    gatherMeetingItems("City+Council"),
-    gatherMeetingItems("Planning+Commission"),
-    gatherPermitItems(),
-  ]);
+export function finishAroundTown(councilItems, planningItems, permitItems) {
   // Tracker edits are editorial changes, not dated civic actions. A corrected
   // status cannot be reported as if a city approved a project today.
   const allItems = [...councilItems, ...planningItems, ...permitItems];
@@ -642,11 +605,18 @@ async function main() {
 
   const topItems = deduped.slice(0, 8).map(polishAroundTownItem);
 
-  const output = {
-    items: topItems,
-    generatedAt: new Date().toISOString(),
-  };
+  return { items: topItems, generatedAt: new Date().toISOString() };
+}
 
+async function main() {
+  loadEnvLocal();
+  if (!process.env.ANTHROPIC_API_KEY) throw new Error("ANTHROPIC_API_KEY not set");
+  const output = finishAroundTown(...await Promise.all([
+    gatherMeetingItems("City+Council"),
+    gatherMeetingItems("Planning+Commission"),
+    gatherPermitItems(),
+  ]));
+  const topItems = output.items;
   writeFileAtomic(OUT_PATH, JSON.stringify(output, null, 2) + "\n");
   console.log(`\n✅ Done — ${topItems.length} items written to ${OUT_PATH}`);
   for (const item of topItems) {
@@ -654,7 +624,7 @@ async function main() {
   }
 }
 
-main().catch((err) => {
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main().catch((err) => {
   console.error("Fatal:", err);
   process.exit(1);
 });

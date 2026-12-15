@@ -5,7 +5,83 @@ import {
   verifyLegistarBodyOnDate,
   verifyPrimeGovBodyOnDate,
 } from "./civic-meetings.mjs";
+import { addIsoDays } from "./dates.mjs";
 import { agendaTextForMeeting, recoverUnattributedMeetingAgenda } from "./digest-source.mjs";
+
+// ── Boilerplate detection (shared with generate-digests.mjs) ──
+
+const PLACEHOLDER_EXCERPTS = ["meeting agenda available", "search for specific items", "no items", "translation:"];
+const BOILERPLATE_PHRASES = [
+  "how to observe the meeting",
+  "cable channel",
+  "live translations in over",
+  "wordly.ai",
+  "americans with disabilities act",
+  "scroll to the end for information about",
+  "rules of conduct of the meeting",
+  "anyone wishing to address",
+  "this meeting is being conducted",
+  "this portion of the meeting is reserved",
+];
+
+function hasRealContent(r) {
+  const ex = agendaTextForMeeting(r).toLowerCase().trim();
+  if (ex.length < 60) return false;
+  if (PLACEHOLDER_EXCERPTS.some((p) => ex.startsWith(p))) return false;
+  const boilerplateHits = BOILERPLATE_PHRASES.filter((p) => ex.includes(p)).length;
+  if (boilerplateHits >= 2) return false;
+  return true;
+}
+
+// Query the complete Pacific lookback (including its first day) up to
+// Stoa's response ceiling. Future sittings and placeholders used to consume
+// the ten-row response before the generator could check them.
+export function aroundTownMeetingUrl(city, type, today) {
+  const query = new URLSearchParams({ city, type, after: addIsoDays(today, -14), limit: "200" });
+  return `https://www.stoa.works/api/council-meetings?${query}`;
+}
+
+const SKIP_TYPES = new Set(["closed session", "special meeting"]);
+
+export function aroundTownMeetingCandidates(records, city, today) {
+  const start = addIsoDays(today, -14);
+  return records.filter(r => r.city === city && r.id != null &&
+    /^\d{4}-\d{2}-\d{2}$/.test(r.date) && r.date >= start && r.date <= today &&
+    !SKIP_TYPES.has((r.title || "").trim().toLowerCase()) && hasRealContent(r))
+    .sort((a, b) => b.date.localeCompare(a.date) || String(a.id).localeCompare(String(b.id)));
+}
+
+// Both portals can be unavailable to an aggregator. Stoa validates the
+// archive's municipal document, printed date and council before indexing.
+// A committee record with only an ingest label cannot inherit that link.
+function archivedSource(config, meeting) {
+  const { city, source, sourceUrl, date, meetingType } = meeting;
+  if (city !== config.stoaCity || !["City Council", "Planning Commission"].includes(meetingType)) return null;
+  const text = agendaTextForMeeting(meeting);
+  if (city === "Palo Alto" && date === "2026-12-03" && String(meeting.id) === "55"
+      && source === "ingest" && !sourceUrl && /3981 El Camino Real \[26PLN-00310\]/i.test(text)
+      && /Keys School Campus Expansion/i.test(text) && /3945 El Camino Real/i.test(text)
+      && /Architectural Review Board/i.test(text)) {
+    // Published agenda, item 3. The reviewed parcel table takes precedence
+    // over its heading in polishAroundTownItem.
+    return { body: "Architectural Review Board",
+      sourceUrl: "https://cityofpaloalto.primegov.com/Portal/Meeting?compiledMeetingDocumentFileId=22117" };
+  }
+  const slug = city === "Palo Alto" ? "palo_alto" : city === "Los Gatos" ? "los_gatos" : null;
+  if (!slug || meetingType !== "City Council" || source !== "cities-index" || !meeting.fullAgendaText?.trim()
+      || sourceUrl !== `https://cities-index.com/${slug}/${date}-city-council/agenda.html`) return null;
+  // Match reviewed originals to the verified archive on substance, too.
+  // The weekly import once moved a Palo Alto id to a different day.
+  if (city === "Los Gatos" && date === "2026-12-08" && String(meeting.id) === "12"
+      && /Certification of the November 3, 2026/i.test(text) && /Elect a Mayor and Vice Mayor/i.test(text)) {
+    return { body: "Town Council", sourceUrl: "https://mccmeetings.blob.core.usgovcloudapi.net/losgatos-pubu/MEET-Packet-2e9e7bfefb53479ba182a6df306eb0d3.pdf" };
+  }
+  if (city === "Palo Alto" && date === "2026-11-30"
+      && /3525 Park Boulevard[^\n]*\$2,200,000[^\n]*3543 Park Boulevard[^\n]*\$2,498,000/i.test(text)) {
+    return { body: "City Council", sourceUrl: "https://cityofpaloalto.primegov.com/Portal/Meeting?compiledMeetingDocumentFileId=22165" };
+  }
+  return { body: config.councilBody || "City Council", sourceUrl };
+}
 
 /** Verify unattributed council text before it reaches either AI or provenance. */
 export async function recoverAroundTownMeetingAgendas(config, meetings, {
@@ -47,26 +123,40 @@ export async function recoverAroundTownMeetingAgendas(config, meetings, {
 export async function resolveAroundTownMeetingSources(config, meetings, {
   verifyLegistar = verifyLegistarBodyOnDate,
   verifyPrimeGov = verifyPrimeGovBodyOnDate,
-  fallbackBody,
+  fallbackBody, limit = 6, onUnavailable,
 } = {}) {
   const sources = new Map();
+  let lastDate;
   for (const meeting of meetings) {
+    // Newest first. Count only confirmed records, finishing the boundary
+    // date so two different bodies on the same day are never split.
+    if (sources.size >= limit && meeting.date !== lastDate) break;
     if (meeting.id == null) continue;
     const fallbackUrl = meeting.sourceUrl
       ?? (config.legistar ? legistarMeetingUrl(config.legistar, meeting.date) : config.agendaUrl);
     const verifiedPlanningBody = config.planningAgenda && meeting.source === "civicengage-direct"
       && meeting.meetingType === "Planning Commission" ? meeting.meetingType : null;
     let source = { body: verifiedPlanningBody || fallbackBody || config.councilBody || meeting.meetingType || "City Council", sourceUrl: fallbackUrl };
-    if (config.legistarApi || config.primegov) {
+    if (config.archivedCouncil) {
+      source = archivedSource(config, meeting);
+      if (!source) continue;
+    } else if (config.legistarApi || config.primegov) {
       const text = `${meeting.title || ""} ${agendaTextForMeeting(meeting)}`;
       let actual;
+      let blocked = false;
       try {
         actual = config.legistarApi
-          ? await verifyLegistar(config.legistarApi, meeting.date, text)
+          ? await verifyLegistar(config.legistarApi, meeting.date, text, {
+            onUnavailable: reason => {
+              blocked = /^HTTP (?:403|429)\b/.test(reason);
+              onUnavailable?.(reason);
+            },
+          })
           : await verifyPrimeGov(config.primegov, meeting.date, text);
       } catch {
         continue;
       }
+      if (blocked) break;
       // A failed or ambiguous check cannot license an unchecked body label.
       if (!actual?.body && actual?.councilMet !== true) continue;
       source = {
@@ -75,6 +165,7 @@ export async function resolveAroundTownMeetingSources(config, meetings, {
       };
     }
     sources.set(String(meeting.id), { ...source, date: meeting.date });
+    lastDate = meeting.date;
   }
   return sources;
 }
