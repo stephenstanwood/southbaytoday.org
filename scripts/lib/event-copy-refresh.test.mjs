@@ -631,6 +631,18 @@ const libraryDatesAndShows = JSON.parse(readFileSync(new URL("./fixtures/reviewe
 audits.push(libraryDatesAndShows);
 const studySchedulesAndMarket = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-15-study-schedules-and-market.json", import.meta.url)));
 audits.push(studySchedulesAndMarket);
+const robotAuthorAndStage = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-15-robot-author-and-stage.json", import.meta.url)));
+audits.push(robotAuthorAndStage);
+
+test("Sphero instructions leave revised signup wording and deadlines intact", () => {
+  const workshop = robotAuthorAndStage.cases.find(row => row.source === "San Jose Public Library");
+  const revised = text => text.replace("Registration required.", "Registration closes at 1:30 PM.");
+  const event = {
+    ...workshop.events[0], source: workshop.source, description: revised(workshop.refreshed),
+    registrationClosesBy: "2026-12-19T21:30:00.000Z", attendanceNote: "Registration closes at 1:30 PM on December 19.",
+  };
+  assert.deepEqual(polishReviewedEventCopy(event), { ...event, description: revised(workshop.reviewed) });
+});
 
 test("study schedules and market copy keep revised hours and publisher updates", () => {
   for (const { source, field, refreshed, reviewed } of studySchedulesAndMarket.cases) {
@@ -2450,7 +2462,7 @@ test("revised library pickup and registration instructions supersede the old eve
 
 test("reviewed event descriptions preserve registration and walk-in signals", () => {
   for (const row of [
-    ...libraryCleanupAndExpo.cases, ...libraryCraftsAndHolidays.cases, ...libraryDatesAndShows.cases,
+    ...libraryCleanupAndExpo.cases, ...libraryCraftsAndHolidays.cases, ...libraryDatesAndShows.cases, ...robotAuthorAndStage.cases,
     ...libraryProgramsAndBookFair.cases, ...cupertinoAndClasses.cases,
     ...stageBooksAndMass.cases, ...libraryWorkshopsAndSocial.cases,
     ...libraryAdmissionAndActivities.cases, ...libraryRangesAndTourDates.cases, ...techHelpAndReading.cases,
@@ -2924,7 +2936,7 @@ test("study space and city edits retain updated hours, eligibility, and contacts
 test("December 11–15 copy survives a second normalization pass and stays with its publisher", () => {
   const normalize = { title: cleanTitle, description: polishDescription, attendanceNote: polishAttendanceNote, blurb: text => text };
   for (const row of [
-    ...libraryCleanupAndExpo.cases, ...libraryCraftsAndHolidays.cases, ...libraryDatesAndShows.cases,
+    ...libraryCleanupAndExpo.cases, ...libraryCraftsAndHolidays.cases, ...libraryDatesAndShows.cases, ...robotAuthorAndStage.cases,
     ...gardenAndLibrary.cases, ...concertsAndTickets.cases, ...trailsAndRegistration.cases,
     ...accessibilityAndStorytime.cases, ...workshopsAndMeetings.cases, ...readingListsAndClasses.cases,
     ...clubsAndClasses.cases, ...readingAndTechHelp.cases, ...readingAndWorkshops.cases,

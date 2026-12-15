@@ -1,0 +1,84 @@
+{
+  "baseRevision": "c7af24e048283c69a905a951fca14d94a8627c87",
+  "priorPhraseEdits": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Learn the basics of coding and robotics with an iPad and Sphero robots. Practice rolling, aiming, controlling the LEDs, changing direction, and detecting collisions. Then try simple, beginner-friendly coding activities.",
+      "after": "Use an iPad to aim a Sphero robot, make it roll, and change its direction. Learn how to control the robot's LEDs and detect collisions. Then try coding activities for beginners."
+    }
+  ],
+  "cases": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Learn the basics of coding and robotics with an iPad and Sphero robots. Practice rolling, aiming, controlling the LEDs, changing direction, and detecting collisions. Then try simple, beginner-friendly coding activities. Registration required.",
+      "reviewed": "Use an iPad to aim a Sphero robot, make it roll, and change its direction. Learn how to control the robot's LEDs and detect collisions. Then try coding activities for beginners. Registration required.",
+      "events": [
+        {
+          "id": "sjpl-6b219c51c3c08a00336c43fd",
+          "title": "Everyone Can Code: Sphero Robot Maze",
+          "venue": "Joyce Ellington Library",
+          "url": "https://sjpl.bibliocommons.com/events/6b219c51c3c08a00336c43fd",
+          "date": "2026-12-19",
+          "time": "3:00 PM",
+          "endTime": "4:30 PM",
+          "registration": "required",
+          "registrationClosesBy": "2026-12-19T22:00:00.000Z",
+          "attendanceNote": "Registration closes at 2 PM on December 19."
+        }
+      ]
+    },
+    {
+      "source": "Kepler's Books",
+      "field": "description",
+      "refreshed": "Stanford professor Yasser El-Sayed joins us to discuss his debut novel, \"Storm from a Distant Country,\" which explores the human yearning for love and for a place in the world to call home.",
+      "reviewed": "Stanford professor Yasser El-Sayed discusses \"Storm from a Distant Country,\" his debut novel about the longing for love and a place to call home.",
+      "events": [
+        {
+          "id": "keplersbooks-509269b9d0eb9caf",
+          "title": "Yasser El-Sayed with Chia-Chia Lin",
+          "venue": "Kepler's Books",
+          "url": "https://www.keplers.org/upcoming-events-internal/el-sayed",
+          "date": "2027-01-21",
+          "time": "6:00 PM",
+          "endTime": "7:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Theaters",
+      "field": "description",
+      "refreshed": "Kaifi Aur Main is a theatrical and musical tribute to Urdu poet and Hindi film lyricist Kaifi Azmi, told through the memories of his wife, actor Shaukat Kaifi.",
+      "reviewed": "\"Kaifi Aur Main\" is a theatrical and musical tribute to Urdu poet and Hindi film lyricist Kaifi Azmi, told through the memories of his wife, actor Shaukat Kaifi.",
+      "events": [
+        {
+          "id": "sanjosetheaters-59bd0f266746c123",
+          "title": "Kaifi Aur Main starring Padmabhushan Shabana Azmi",
+          "venue": "Center for the Performing Arts",
+          "url": "https://www.sanjose.org/theaters/events/kaifi-aur-main-starring-padmabhushan-shabana-azmi",
+          "date": "2027-03-26",
+          "time": "8:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "San Jose Theaters",
+      "field": "blurb",
+      "refreshed": "See Shabana Azmi in a theatrical and musical tribute to Urdu poet and film lyricist Kaifi Azmi, told through his wife Shaukat Kaifi's memories.",
+      "reviewed": "See Shabana Azmi in a musical stage tribute to Urdu poet and film lyricist Kaifi Azmi. The show draws on the memories of his wife, Shaukat Kaifi.",
+      "events": [
+        {
+          "id": "sanjosetheaters-59bd0f266746c123",
+          "title": "Kaifi Aur Main starring Padmabhushan Shabana Azmi",
+          "venue": "Center for the Performing Arts",
+          "url": "https://www.sanjose.org/theaters/events/kaifi-aur-main-starring-padmabhushan-shabana-azmi",
+          "date": "2027-03-26",
+          "time": "8:00 PM",
+          "endTime": null
+        }
+      ]
+    }
+  ]
+}

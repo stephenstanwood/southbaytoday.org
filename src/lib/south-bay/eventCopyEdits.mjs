@@ -278,6 +278,8 @@ const SJPL_EASY_TECH_VOICE_ASSISTANT_COPY = "On November 28, learn to turn on an
 // Description normalization can split the already-correct spelling into "VE Xcode".
 const SJPL_VEXCODE_EDIT = [/\b(?:VEX\s*code|VE Xcode)\b/gi, "VEXcode"];
 const SJPL_MOEMS_EDIT = [/\bMoems(?= (?:Math Olympiad|math competition|competition)\b)/gi, "MOEMS"];
+const SJPL_SPHERO_MAZE_COPY = "Use an iPad to aim a Sphero robot, make it roll, and change its direction. " +
+  "Learn how to control the robot's LEDs and detect collisions. Then try coding activities for beginners.";
 const SJPL_EDENVALE_CAPACITY_EDIT = [
   /This event will be happening at the Edenvale Branch Library and will be limited to the first ([\w-]+) participants only\./g,
   "The session at Edenvale Branch Library is limited to the first $1 participants.",
@@ -3124,8 +3126,12 @@ const EDITS = {
       [
         "Learn the basics of Sphero. Learn to roll, aim, control the LEDs, change heading, and detect collisions. Once you have the basics down, " +
           "you can practice coding through simple, beginner-friendly activities. Students will be introduced to coding and robotics using the iPad and Sphero robots.",
+        SJPL_SPHERO_MAZE_COPY,
+      ],
+      [
         "Learn the basics of coding and robotics with an iPad and Sphero robots. Practice rolling, aiming, controlling the LEDs, changing direction, " +
           "and detecting collisions. Then try simple, beginner-friendly coding activities.",
+        SJPL_SPHERO_MAZE_COPY,
       ],
       ["between 3 p.m. and 4:30 pm.", "between 3 p.m. and 4:30 p.m."],
       [/Until (\d{1,2}(?::\d{2})? [APap][Mm]) the Storytime librarian/g, "Until $1, the Storytime librarian"],
@@ -7620,6 +7626,10 @@ const EDITS = {
           "Durán, the \"Nerd Reich\" author and podcaster, has long championed Borsook's work.",
       ],
       ["his debut novel, Storm from a Distant Country, which", "his debut novel, \"Storm from a Distant Country,\" which"],
+      [
+        'Yasser El-Sayed joins us to discuss his debut novel, "Storm from a Distant Country," which explores the human yearning for love and for a place in the world to call home.',
+        'Yasser El-Sayed discusses "Storm from a Distant Country," his debut novel about the longing for love and a place to call home.',
+      ],
     ],
     blurb: [
       [
@@ -14830,6 +14840,7 @@ const EDITS = {
       ],
       ["The Thorn tells the epic story", '"The Thorn" tells the epic story'],
       ["The Simon & Garfunkel Story is touring", '"The Simon & Garfunkel Story" is touring'],
+      ["Kaifi Aur Main is a theatrical and musical tribute", '"Kaifi Aur Main" is a theatrical and musical tribute'],
       ["his new album, Road to Joy, arriving", 'his new album, "Road to Joy," arriving'],
       ["Sunami brings Holiday in the Bay to San Jose Civic", 'Sunami brings "Holiday in the Bay" to San Jose Civic'],
       [
@@ -14839,6 +14850,10 @@ const EDITS = {
     ],
     blurb: [
       ["LA Jimenez 2027", "La Jiménez 2027"],
+      [
+        "See Shabana Azmi in a theatrical and musical tribute to Urdu poet and film lyricist Kaifi Azmi, told through his wife Shaukat Kaifi's memories.",
+        "See Shabana Azmi in a musical stage tribute to Urdu poet and film lyricist Kaifi Azmi. The show draws on the memories of his wife, Shaukat Kaifi.",
+      ],
       [
         "See a concert devoted to the music of ABBA on the Montgomery Theater stage, with a Sunday afternoon start.",
         "Montgomery Theater hosts a Sunday afternoon concert featuring the music of ABBA.",
