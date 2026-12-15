@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { nextCouncilMeeting } from "./nextCouncilMeeting.mjs";
+import { councilCalendarNotice, nextCouncilMeeting } from "./nextCouncilMeeting.mjs";
 
 const following = {
   date: "2026-12-15", displayDate: "Tue, Dec 15", bodyName: "City Council",
@@ -27,4 +27,15 @@ test("a row without a following meeting reads as before", () => {
   assert.equal(nextCouncilMeeting(undefined, "2026-12-09"), null);
   assert.equal(nextCouncilMeeting(null, "2026-12-09"), null);
   assert.equal(nextCouncilMeeting({ ...next, following: null }, "2026-12-09"), null);
+});
+
+test("calendar notices follow just the retained slot and survive its expiry without asserting a recess", () => {
+  const failed = { status: "error", retainedDates: [following.date] };
+  assert.equal(councilCalendarNotice(failed, nextCouncilMeeting(stored, next.date)), null);
+  assert.match(councilCalendarNotice(failed, nextCouncilMeeting(stored, following.date)), /changes or cancellations/);
+  assert.match(councilCalendarNotice(failed, nextCouncilMeeting(stored, "2026-12-16")), /confirm the next meeting/);
+  assert.match(councilCalendarNotice({ status: "error" }, null), /confirm the next meeting/);
+  assert.equal(councilCalendarNotice({ status: "no-meeting" }, null), null);
+  assert.equal(councilCalendarNotice({ status: "ok", detail: "Legistar Web API: HTTP 403" }, next), null);
+  assert.equal(councilCalendarNotice(undefined, null), null);
 });

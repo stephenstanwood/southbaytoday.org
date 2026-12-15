@@ -7,8 +7,8 @@ import CalendarShell from "../../layouts/CalendarShell.astro";
 import digestsJson from "../../data/south-bay/digests.json";
 import meetingsJson from "../../data/south-bay/upcoming-meetings.json";
 import { CITY_MAP, getCityName } from "../../lib/south-bay/cities";
-import { COUNCIL_AGENDA_URLS, COUNCIL_CITIES, formatCouncilTime, type DigestData, type UpcomingCouncilMeeting } from "../../lib/south-bay/councilData";
-import { nextCouncilMeeting } from "../../lib/south-bay/nextCouncilMeeting.mjs";
+import { COUNCIL_AGENDA_URLS, COUNCIL_CITIES, formatCouncilTime, type CouncilSourceHealth, type DigestData, type UpcomingCouncilMeeting } from "../../lib/south-bay/councilData";
+import { councilCalendarNotice, nextCouncilMeeting } from "../../lib/south-bay/nextCouncilMeeting.mjs";
 import {
   CIVIC_EVENT_IMAGE_URL,
   civicMeetingToSchema,
@@ -38,6 +38,8 @@ const councilName = cityId === "los-gatos" ? "Town Council" : "City Council";
 const buildDayPt = new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
 const upcoming: Partial<Record<City, UpcomingCouncilMeeting>> = meetingsJson.meetings;
 const meeting = nextCouncilMeeting(upcoming[cityId], buildDayPt);
+const sourceHealth: Partial<Record<City, CouncilSourceHealth>> = meetingsJson.sourceHealth;
+const calendarNotice = councilCalendarNotice(sourceHealth[cityId], meeting);
 
 const meetingDayLabel = meeting?.date
   ? new Date(meeting.date).toLocaleDateString("en-US", {
@@ -122,6 +124,7 @@ const agendaPreview = (meeting?.agendaItems ?? []).slice(0, 8);
         <time class="gcity-next-date" datetime={meeting.date}>{meetingDayLabel}</time>
       </h2>
       {meetingTime && <p class="gcity-muted">{meetingTime} PT</p>}
+      {calendarNotice && <p class="gcity-muted">{calendarNotice}</p>}
       {agendaPreview.length > 0 && (
         <>
           <h3 class="gcity-subhead">On the agenda</h3>
@@ -144,7 +147,7 @@ const agendaPreview = (meeting?.agendaItems ?? []).slice(0, 8);
         <span class="gcity-kicker">Next meeting</span>
       </h2>
       <p class="gcity-muted">
-        No upcoming meeting confirmed yet.{" "}
+        {calendarNotice ?? "No upcoming meeting confirmed yet."}{" "}
         {agendaArchive && <a href={agendaArchive} target="_blank" rel="noopener noreferrer">Check the official meeting calendar ↗</a>}
       </p>
     </section>

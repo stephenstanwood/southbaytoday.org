@@ -6,6 +6,8 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { waitForRefreshLock, validateMeetings, completeRefresh, TASK } from './data-refresh-recovery.mjs';
 import { confirmMeeting, ptDateISO } from './lib/civic-meetings.mjs';
+import { cityMeetingOutcome } from './generate-upcoming-meetings.mjs';
+import { councilCalendarNotice, nextCouncilMeeting } from '../src/lib/south-bay/nextCouncilMeeting.mjs';
 
 function temporary(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'sbt-refresh-test-'));
@@ -152,6 +154,33 @@ test('partial calendar coverage preserves the exact prior public start as the di
   assert.throws(() => validateMeetings(current, { now, previous }), /source failure changed/);
   delete health.lastStarted;
   assert.throws(() => validateMeetings(current, { now, previous }), /source failure changed/);
+});
+
+test('the last retained meeting expires into a visible source failure, preserving its start for digests', () => {
+  const now = Date.parse('2026-12-16T04:00:00Z'); // Dec 15, 8 p.m. Pacific
+  const previous = data(now - 86_400_000), candidate = data(now);
+  candidate.meetings = {};
+  const detail = 'Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403';
+  for (const [city, startTime] of [['san-jose', '13:30'], ['mountain-view', '18:30'], ['santa-clara', '19:00']]) {
+    const url = 'https://' + city.replace('-', '') + '.legistar.com/Calendar.aspx';
+    const bodyName = city === 'santa-clara' ? 'City Council and Authorities Concurrent' : 'City Council';
+    const slot = confirmMeeting({ date: '2026-12-15', bodyName, startTime, closedSession: false, url },
+      { provider: 'legistar', sourceUrl: url });
+    previous.meetings[city] = slot;
+    previous.sourceHealth[city] = { provider: 'Legistar', status: 'error', detail, retainedDates: [slot.date] };
+    const { meeting, health } = cityMeetingOutcome('Legistar', { detail }, slot, slot.date, { generatedAt: candidate.generatedAt });
+    candidate.sourceHealth[city] = health;
+    assert.equal(meeting, null);
+    assert.equal(health.status, 'error');
+    assert.deepEqual(health.lastStarted, slot);
+    assert.equal(nextCouncilMeeting(slot, '2026-12-16'), null);
+    assert.ok(councilCalendarNotice(health, meeting));
+  }
+  const result = validateMeetings(candidate, { previous, now });
+  assert.equal(result.meetings, 0);
+  assert.equal(result.unresolved.length, 3);
+  delete candidate.sourceHealth['santa-clara'].lastStarted;
+  assert.throws(() => validateMeetings(candidate, { previous, now }), /santa-clara: source failure/);
 });
 
 test('recovery clears only after the fresh artifact matches committed and pushed main', t => {

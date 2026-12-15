@@ -8,7 +8,8 @@ import {
   addDaysIso, formatIsoDay, formatTimeRange, hasNotStarted, parseMinutes, weekdayOfIso, weekendIsosFrom,
 } from "../../../lib/south-bay/timeHelpers";
 import { calendarDaysAgo, todayPT } from "../../../lib/south-bay/useTodayPT";
-import { nextCouncilMeeting } from "../../../lib/south-bay/nextCouncilMeeting.mjs";
+import { councilCalendarNotice, nextCouncilMeeting } from "../../../lib/south-bay/nextCouncilMeeting.mjs";
+import { COUNCIL_AGENDA_URLS } from "../../../lib/south-bay/councilData";
 import { readPlanClock, useDayPlan, useDayPlanClock, type PlanClock, type ViewPlan } from "../../../lib/south-bay/dayPlanView";
 import type {
   AgendaItem, CityDigest, CityEvent, CityMeeting, CityPageData, OpenNowCandidate,
@@ -158,6 +159,7 @@ export default function CityPage({ cityId, cityName, data, events, eventsGenerat
         <CityHallPanel
           cityId={cityId}
           nextMeeting={nextMeeting}
+          calendarNotice={councilCalendarNotice(data.councilHealth, nextMeeting)}
           meetingIsToday={meetingIsToday}
           digest={digest}
           digestAge={digestAge}
@@ -475,12 +477,14 @@ function CityOpenNow({ cityId, cityName, todayIso }: { cityId: string; cityName:
 function CityHallPanel({
   cityId,
   nextMeeting,
+  calendarNotice,
   meetingIsToday,
   digest,
   digestAge,
 }: {
-  cityId: string;
+  cityId: City;
   nextMeeting: CityMeeting | null;
+  calendarNotice: string | null;
   meetingIsToday: boolean;
   digest: CityDigest | null;
   digestAge: number;
@@ -488,10 +492,12 @@ function CityHallPanel({
   const meetingItems = nextMeeting ? filterAgendaItems(nextMeeting.agendaItems) : [];
   const showDigest = digest && digestAge < 30;
 
-  if (!nextMeeting && !showDigest) return null;
+  const meetingUrl = nextMeeting?.url ?? (calendarNotice ? COUNCIL_AGENDA_URLS[cityId] : null);
+  const showMeeting = Boolean(nextMeeting || meetingUrl);
+  if (!showMeeting && !showDigest) return null;
 
   const highlightMeeting = meetingIsToday && nextMeeting;
-  const cardCount = (nextMeeting ? 1 : 0) + (showDigest ? 1 : 0);
+  const cardCount = (showMeeting ? 1 : 0) + (showDigest ? 1 : 0);
 
   return (
     <section className="city-section" aria-labelledby="city-hall-heading">
@@ -501,12 +507,13 @@ function CityHallPanel({
 
       <div className="city-hall-grid" data-count={cardCount}>
         {/* Next meeting card */}
-        {nextMeeting && (
+        {showMeeting && (
           <div className={highlightMeeting ? "city-hall-card city-hall-card--today" : "city-hall-card"}>
             <p className="city-hall-kicker">
-              {highlightMeeting ? "Today" : "Next meeting"}{nextMeeting.displayDate ? ` · ${nextMeeting.displayDate}` : ""}
+              {highlightMeeting ? "Today" : "Next meeting"}{nextMeeting?.displayDate ? ` · ${nextMeeting.displayDate}` : ""}
             </p>
-            <h3 className="city-hall-title">{nextMeeting.bodyName}</h3>
+            <h3 className="city-hall-title">{nextMeeting?.bodyName ?? (cityId === "los-gatos" ? "Town Council" : "City Council")}</h3>
+            {calendarNotice && <p className="city-hall-notice">{calendarNotice}</p>}
             {meetingItems.length > 0 && (
               <ul className="city-hall-agenda">
                 {meetingItems.slice(0, 3).map((it, i) => (
@@ -519,9 +526,9 @@ function CityHallPanel({
                 )}
               </ul>
             )}
-            {nextMeeting.url && (
-              <a href={nextMeeting.url} target="_blank" rel="noopener noreferrer" className="city-hall-link">
-                View agenda ↗
+            {meetingUrl && (
+              <a href={meetingUrl} target="_blank" rel="noopener noreferrer" className="city-hall-link">
+                {!nextMeeting ? "Check the official calendar ↗" : calendarNotice ? "Check meeting details ↗" : "View agenda ↗"}
               </a>
             )}
           </div>
