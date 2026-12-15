@@ -3,7 +3,7 @@
 // a sparse aggregator record or its previously invented cached copy.
 // Evidence: docs/qa/2026-09-05-newsletter.md, 2026-09-06-newsletter.md, and
 // 2026-09-08-newsletter.md.
-import { declaredRegistrationAvailability, REGISTRATION_APPOINTMENT, REGISTRATION_CLOSED, REGISTRATION_FULL, REGISTRATION_NONE, REGISTRATION_REQUIRED } from "./eventFilters.mjs";
+import { declaredRegistrationAvailability, REGISTRATION_APPOINTMENT, REGISTRATION_CLOSED, REGISTRATION_FULL, REGISTRATION_NONE, REGISTRATION_REQUIRED, walkUpSupportedByEventText } from "./eventFilters.mjs";
 
 const ART_MAKING_ACTIVITY = /\b(?:(?:make|making|create|creating)\s+(?:your\s+own\s+)?art|art[\s-]making|hands[\s-]on\s+art|(?:paint|draw)\s+(?:a|an|your|with)|(?:painting|drawing)\s+(?:activity|workshop|class))\b/i;
 const MITCHELL_PARK_STUDY_HOURS = /\bWednesday(?:\s+12\/9(?:\s*[-–]\s*|\s+from\s+)|,\s+December 9:\s*)4:00(?:\s*PM)?(?:\s*[-–]\s*|\s+to\s+)8:45\s*PM([.;])?/i;
@@ -12548,6 +12548,16 @@ export function verifiedExhibitSchedule(event, date = event?.date) {
 }
 
 export function applyVerifiedEventFacts(event, { preserveTicketSlotTime = false, forDayPlan = false } = {}) {
+  // Santa Clara's library bulletin gives booking instructions in prose. Use
+  // each session's own instructions. The December room conflict was one-off.
+  // https://www.santaclaraca.gov/Home/Components/Calendar/Event/116766/
+  if (event?.source === "City Newsletter" && event.city === "santa-clara" && !event.virtual
+      && !event.registration && /^Reading with Pets(?: at Central Park Library)?$/i.test(event.title || "")
+      && /^https:\/\/www\.santaclaraca\.gov\/Home\/Components\/Calendar\/Event\/\d+\/?$/.test(event.url || "")
+      && /\bspace is limited[.;] (?:to )?reserve a time slot(?: by calling|, call)\b/i.test(event.description || "")
+      && !walkUpSupportedByEventText(event) && !/\boptional\b/i.test(event.description)) {
+    event = { ...event, registration: declaredRegistrationAvailability(event.description) || REGISTRATION_REQUIRED };
+  }
   // New Mahjong Club sessions reuse the same unsupported health claim
   // under new IDs. Keep the instruction and each session's booking terms.
   // https://sjpl.bibliocommons.com/events/6a3dafd3c52cdc3600eceb7a

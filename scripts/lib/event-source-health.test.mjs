@@ -286,6 +286,35 @@ test("a calendar summary follows the exact session's registration, even without 
   check([event], closes, briefing.summary);
 });
 
+test("a weekly lead drops only the final timed signup that closed in that city", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "sbt-briefing-signup-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const path = join(dir, "briefing.json");
+  const event = {
+    city: "cupertino", title: "ESL Conversation Club", date: "2026-12-15", time: "10:30 AM",
+    url: "https://sccl.bibliocommons.com/events/6930e240caa2e62f001e9c32",
+    registration: "required", registrationClosesBy: "2026-12-15T16:00:00.000Z",
+  };
+  const cutoff = Date.parse(event.registrationClosesBy);
+  const lead = "Cupertino Library hosts an Adult Book Discussion of True Grit by Charles Portis Wednesday at 11:00 AM, plus Bedtime Story Time Wednesday at 7:00 PM";
+  const summary = lead + " and a registration-required ESL Conversation Club Tuesday at 10:30 AM.";
+  const briefing = { summary, generatedAt: "2026-12-15T04:17:06.508Z", highlights: [] };
+  const input = { weekStart: "2026-12-14", weekEnd: "2026-12-21", cities: { cupertino: briefing } };
+  const check = (events, now, expected) => {
+    writeFileSync(path, JSON.stringify(input));
+    assert.equal(refreshBriefingAvailability(path, events, now), 0);
+    assert.deepEqual(JSON.parse(readFileSync(path, "utf8")).cities.cupertino, { ...briefing, summary: expected });
+  };
+  check([event], cutoff - 1, summary);
+  check([event], cutoff, lead + ".");
+  check([{ ...event, registration: "closed", registrationClosesBy: null }], cutoff, lead + ".");
+  check([event, { ...event, url: "https://example.org/other-session" }], cutoff, summary);
+  for (const change of [
+    { city: "los-altos" }, { time: "11:00 AM" }, { date: "2026-12-16" }, { date: "2026-12-22" },
+    { title: "Conversation Club" }, { registration: "none" }, { attendanceStatus: "needs-confirmation" },
+  ]) check([{ ...event, ...change }], cutoff, summary);
+});
+
 test("city briefings stop recommending an event at its published signup cutoff", (t) => {
   const dir = mkdtempSync(join(tmpdir(), "sbt-briefing-deadline-"));
   t.after(() => rmSync(dir, { recursive: true, force: true }));

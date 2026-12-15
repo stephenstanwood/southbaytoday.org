@@ -54,7 +54,12 @@ export function briefingEventWhen(event) {
 export function briefingEventContext(event, dateLabel = event.displayDate || event.date) {
   const e = applyVerifiedEventFacts(event);
   const registration = registrationLabel(e);
-  return `- ${e.title}${e.venue ? ` at ${e.venue}` : ""}${dateLabel ? ` (${dateLabel})` : ""}${e.time ? ` @ ${e.time}` : ""} — ${e.category}${e.source ? `; source: ${e.source}` : ""}${e.source === "Meetup" && e.blurb ? `; outing details: ${e.blurb.slice(0, 180)}` : ""}${registration ? `; ${registration}` : ""}${e.attendanceNote ? `; attendance details: ${e.attendanceNote}` : ""}`;
+  // Some library feeds repeat the title before giving the actual format.
+  // A music category alone cannot tell a rehearsal from a concert.
+  const description = e.description || "";
+  const intro = description.startsWith(e.title + " ") ? description.slice(e.title.length + 1) : description;
+  const format = /^(?:this is an open rehearsal|the open rehearsal features)\b/i.test(intro) ? "; format: open rehearsal" : "";
+  return `- ${e.title}${e.venue ? ` at ${e.venue}` : ""}${dateLabel ? ` (${dateLabel})` : ""}${e.time ? ` @ ${e.time}` : ""} — ${e.category}${format}${e.source ? `; source: ${e.source}` : ""}${e.source === "Meetup" && e.blurb ? `; outing details: ${e.blurb.slice(0, 180)}` : ""}${registration ? `; ${registration}` : ""}${e.attendanceNote ? `; attendance details: ${e.attendanceNote}` : ""}`;
 }
 
 export function formatEventDate(iso) {
@@ -70,11 +75,28 @@ export function briefingCalendarSummary(cityName, event, label = registrationLab
   return `The ${cityName} calendar lists “${event.title}” on ${formatEventDate(event.date)}${qualifier}.`;
 }
 
-// Only update the generated one-event sentence. It has no time or link, so
-// two listings with the same title on the same day are ambiguous.
+// A multi-event lead can keep recommending a closed signup even after its
+// highlight disappears. Trim only a trailing, fully timed signup after another
+// timed listing. Never infer a closure from a missing or ambiguous occurrence.
+function trimClosedSignup(city, summary, weeklyEvents, now) {
+  const tail = /(?<=\b[AP]M),? and (?:an? )?registration-required (.+) (\w+day) at (\d{1,2}:\d{2} [AP]M)\.$/.exec(summary);
+  if (!tail) return summary;
+  const [, title, weekday, time] = tail;
+  const matches = weeklyEvents.filter(event => event.city === city && event.title === title && event.time === time
+    && new Date(event.date + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "long", timeZone: "UTC" }) === weekday);
+  if (matches.length !== 1) return summary;
+  const event = applyVerifiedEventFacts(matches[0]);
+  if (requiresAttendanceConfirmation(event)) return summary;
+  const closed = event.registration === REGISTRATION_CLOSED
+    || (event.registration === REGISTRATION_REQUIRED && Date.parse(event.registrationClosesBy) <= now);
+  return closed ? summary.slice(0, tail.index) + "." : summary;
+}
+
+// The generated one-event sentence has no time or link, so two listings
+// with the same title on the same day are ambiguous.
 function refreshCalendarSummary(city, briefing, weeklyEvents, now) {
   const label = briefing.summary?.match(/ \((reserve ahead|registration full|registration closed)\)\.$/)?.[1];
-  if (!label) return briefing.summary;
+  if (!label) return trimClosedSignup(city, briefing.summary, weeklyEvents, now);
   const matches = weeklyEvents.filter(event => event.city === city && briefing.summary.includes(event.title)
     && briefingCalendarSummary(briefing.cityName, event, label) === briefing.summary);
   if (matches.length !== 1) return briefing.summary;

@@ -3960,6 +3960,31 @@ test("Reading with Pets shows the required reservation and uses the verified lib
   assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
 });
 
+test("Reading with Pets keeps January's room and flags reservations before and after copy editing", () => {
+  const session = {
+    date: "2027-01-05", source: "City Newsletter", city: "santa-clara", title: "Reading with Pets",
+    url: "https://www.santaclaraca.gov/Home/Components/Calendar/Event/116766/",
+    venue: "Central Park Library - Redwood Room",
+    description: "Kids in grades K-5 practice reading aloud to a quiet therapy pet. Space is limited; reserve a time slot by calling 408-615-2916 during open hours or sign up in person at the children's desk, with sign-ups opening 1 month ahead.",
+  };
+  const edited = polishReviewedEventCopy(session);
+  assert.notEqual(edited.description, session.description);
+  for (const row of [session, edited]) {
+    const reviewed = applyVerifiedEventFacts(row);
+    assert.deepEqual(reviewed, { ...row, registration: "required" });
+    assert.equal(registrationLabel(reviewed), "Reserve ahead");
+    assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+    for (const change of [
+      { registration: "full" }, { registration: "closed" }, { registration: "appointment-only" },
+      { description: "No reservations required." }, { description: row.description + " Walk-ins welcome." },
+      { city: "san-jose" }, { title: "Other program" }, { virtual: true },
+    ]) {
+      const updated = { ...row, ...change };
+      assert.deepEqual(applyVerifiedEventFacts(updated), updated);
+    }
+  }
+});
+
 test("the dated Sunnyvale library bulletin supplies source links, rooms and admission", () => {
   const main = "Sunnyvale Public Library (Main)";
   const cases = [

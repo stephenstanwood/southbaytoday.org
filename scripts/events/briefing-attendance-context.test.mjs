@@ -33,6 +33,22 @@ test("briefing input retains the parade's verified noon start alongside the broa
   assert.deepEqual(event, before, "source verification must not mutate the input snapshot");
 });
 
+// https://sjpl.bibliocommons.com/events/6a7e0a15d4b10d0030064537
+test("the briefing distinguishes a public rehearsal from the performance it prepares for", () => {
+  const event = {
+    title: "Chinese Orchestra", venue: "Calabazas Library", city: "san-jose",
+    category: "music", date: "2026-12-15", time: "1:30 PM", source: "San Jose Public Library",
+  };
+  for (const description of [
+    "Chinese Orchestra This is an Open Rehearsal featuring the Chinese Erhu.",
+    "The open rehearsal features the erhu. The public can watch the group prepare for an upcoming performance.",
+  ]) {
+    assert.match(briefingEventContext({ ...event, description }), /format: open rehearsal/);
+  }
+  const concert = { ...event, description: "The concert follows an open rehearsal last week." };
+  assert.doesNotMatch(briefingEventContext(concert), /open rehearsal/);
+});
+
 test("a later source qualification survives in full instead of borrowing another event's schedule", () => {
   const note = "Doors open at 6 PM. " + "Tickets are checked at the entrance. ".repeat(6)
     + "The performance itself starts at 7 PM.";
