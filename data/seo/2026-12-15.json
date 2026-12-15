@@ -1,0 +1,3721 @@
+{
+  "site": "https://southbaytoday.org",
+  "generatedAt": "2026-12-15T09:16:12.010Z",
+  "crawl": {
+    "sitemapUrlCount": 4177,
+    "crawled": 250,
+    "surfaces": {
+      "/robots.txt": {
+        "status": 200,
+        "bytes": 353,
+        "body": "User-agent: *\nAllow: /\n\n# Search and user-requested retrieval. These explicit groups document the\n# site's intent; the wildcard above already permits them.\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ChatGPT-User\nAllow: /\n\nUser-agent: Claude-SearchBot\nAllow: /\n\nUser-agent: Claude-User\nAllow: /\n\nSitemap: https://southbaytoday.org/sitemap-index.xml\n"
+      },
+      "/llms.txt": {
+        "status": 200,
+        "bytes": 2887
+      },
+      "/rss.xml": {
+        "status": 200,
+        "bytes": 18354
+      }
+    },
+    "findings": [
+      {
+        "severity": "info",
+        "code": "jsonld-missing",
+        "message": "page has no structured data",
+        "url": "https://southbaytoday.org/plan/02951e4e"
+      },
+      {
+        "severity": "info",
+        "code": "jsonld-missing",
+        "message": "page has no structured data",
+        "url": "https://southbaytoday.org/plan/90a37905"
+      },
+      {
+        "severity": "info",
+        "code": "jsonld-missing",
+        "message": "page has no structured data",
+        "url": "https://southbaytoday.org/plan/cf636e58"
+      },
+      {
+        "severity": "info",
+        "code": "jsonld-missing",
+        "message": "page has no structured data",
+        "url": "https://southbaytoday.org/plan/236cf852"
+      },
+      {
+        "severity": "info",
+        "code": "jsonld-missing",
+        "message": "page has no structured data",
+        "url": "https://southbaytoday.org/plan/22650ff5"
+      },
+      {
+        "severity": "info",
+        "code": "jsonld-missing",
+        "message": "page has no structured data",
+        "url": "https://southbaytoday.org/plan/97e07d22"
+      },
+      {
+        "severity": "info",
+        "code": "jsonld-missing",
+        "message": "page has no structured data",
+        "url": "https://southbaytoday.org/plan/a09bb14e"
+      },
+      {
+        "severity": "info",
+        "code": "jsonld-missing",
+        "message": "page has no structured data",
+        "url": "https://southbaytoday.org/plan/dcf39f4a"
+      },
+      {
+        "severity": "info",
+        "code": "jsonld-missing",
+        "message": "page has no structured data",
+        "url": "https://southbaytoday.org/plan/9a700bc3"
+      },
+      {
+        "severity": "info",
+        "code": "jsonld-missing",
+        "message": "page has no structured data",
+        "url": "https://southbaytoday.org/plan/16bb31e5"
+      },
+      {
+        "severity": "info",
+        "code": "jsonld-missing",
+        "message": "page has no structured data",
+        "url": "https://southbaytoday.org/plan/6bac8ee0"
+      },
+      {
+        "severity": "info",
+        "code": "jsonld-missing",
+        "message": "page has no structured data",
+        "url": "https://southbaytoday.org/plan/6f463cdb"
+      },
+      {
+        "severity": "info",
+        "code": "jsonld-missing",
+        "message": "page has no structured data",
+        "url": "https://southbaytoday.org/plan/f5fd0c24"
+      },
+      {
+        "severity": "info",
+        "code": "jsonld-missing",
+        "message": "page has no structured data",
+        "url": "https://southbaytoday.org/plan/660896e2"
+      },
+      {
+        "severity": "info",
+        "code": "jsonld-missing",
+        "message": "page has no structured data",
+        "url": "https://southbaytoday.org/plan/bb2a3dac"
+      },
+      {
+        "severity": "info",
+        "code": "jsonld-missing",
+        "message": "page has no structured data",
+        "url": "https://southbaytoday.org/plan/31355d51"
+      },
+      {
+        "severity": "info",
+        "code": "jsonld-missing",
+        "message": "page has no structured data",
+        "url": "https://southbaytoday.org/plan/732e539e"
+      },
+      {
+        "severity": "info",
+        "code": "jsonld-missing",
+        "message": "page has no structured data",
+        "url": "https://southbaytoday.org/plan/0f274e49"
+      },
+      {
+        "severity": "info",
+        "code": "jsonld-missing",
+        "message": "page has no structured data",
+        "url": "https://southbaytoday.org/plan/a90dec2b"
+      },
+      {
+        "severity": "info",
+        "code": "description-length",
+        "message": "meta description is 167 chars",
+        "url": "https://southbaytoday.org/plan/3ff091df"
+      },
+      {
+        "severity": "info",
+        "code": "jsonld-missing",
+        "message": "page has no structured data",
+        "url": "https://southbaytoday.org/plan/3ff091df"
+      },
+      {
+        "severity": "info",
+        "code": "jsonld-missing",
+        "message": "page has no structured data",
+        "url": "https://southbaytoday.org/plan/9c36317b"
+      },
+      {
+        "severity": "info",
+        "code": "jsonld-missing",
+        "message": "page has no structured data",
+        "url": "https://southbaytoday.org/plan/ae30ae89"
+      },
+      {
+        "severity": "info",
+        "code": "jsonld-missing",
+        "message": "page has no structured data",
+        "url": "https://southbaytoday.org/plan/3c29aa59"
+      },
+      {
+        "severity": "info",
+        "code": "jsonld-missing",
+        "message": "page has no structured data",
+        "url": "https://southbaytoday.org/plan/e0c6a8f7"
+      },
+      {
+        "severity": "info",
+        "code": "jsonld-missing",
+        "message": "page has no structured data",
+        "url": "https://southbaytoday.org/plan/935416f6"
+      },
+      {
+        "severity": "info",
+        "code": "jsonld-missing",
+        "message": "page has no structured data",
+        "url": "https://southbaytoday.org/plan/b19cae21"
+      },
+      {
+        "severity": "info",
+        "code": "description-length",
+        "message": "meta description is 166 chars",
+        "url": "https://southbaytoday.org/plan/7700fa2f"
+      },
+      {
+        "severity": "info",
+        "code": "jsonld-missing",
+        "message": "page has no structured data",
+        "url": "https://southbaytoday.org/plan/7700fa2f"
+      },
+      {
+        "severity": "info",
+        "code": "jsonld-missing",
+        "message": "page has no structured data",
+        "url": "https://southbaytoday.org/plan/4c76bcac"
+      },
+      {
+        "severity": "info",
+        "code": "jsonld-missing",
+        "message": "page has no structured data",
+        "url": "https://southbaytoday.org/plan/e0a6d9d8"
+      },
+      {
+        "severity": "info",
+        "code": "jsonld-missing",
+        "message": "page has no structured data",
+        "url": "https://southbaytoday.org/plan/057820b9"
+      },
+      {
+        "severity": "info",
+        "code": "jsonld-missing",
+        "message": "page has no structured data",
+        "url": "https://southbaytoday.org/plan/60a65ddd"
+      },
+      {
+        "severity": "info",
+        "code": "jsonld-missing",
+        "message": "page has no structured data",
+        "url": "https://southbaytoday.org/plan/be7f9642"
+      },
+      {
+        "severity": "info",
+        "code": "jsonld-missing",
+        "message": "page has no structured data",
+        "url": "https://southbaytoday.org/plan/843480c0"
+      },
+      {
+        "severity": "info",
+        "code": "jsonld-missing",
+        "message": "page has no structured data",
+        "url": "https://southbaytoday.org/plan/f503c9ce"
+      },
+      {
+        "severity": "info",
+        "code": "jsonld-missing",
+        "message": "page has no structured data",
+        "url": "https://southbaytoday.org/plan/ed42f3a8"
+      },
+      {
+        "severity": "info",
+        "code": "jsonld-missing",
+        "message": "page has no structured data",
+        "url": "https://southbaytoday.org/plan/b8e6ad0a"
+      },
+      {
+        "severity": "info",
+        "code": "jsonld-missing",
+        "message": "page has no structured data",
+        "url": "https://southbaytoday.org/plan/b806d3a7"
+      },
+      {
+        "severity": "info",
+        "code": "description-length",
+        "message": "meta description is 170 chars",
+        "url": "https://southbaytoday.org/plan/ee7c55ad"
+      },
+      {
+        "severity": "info",
+        "code": "jsonld-missing",
+        "message": "page has no structured data",
+        "url": "https://southbaytoday.org/plan/ee7c55ad"
+      },
+      {
+        "severity": "info",
+        "code": "jsonld-missing",
+        "message": "page has no structured data",
+        "url": "https://southbaytoday.org/plan/509eb547"
+      },
+      {
+        "severity": "info",
+        "code": "jsonld-missing",
+        "message": "page has no structured data",
+        "url": "https://southbaytoday.org/plan/03d36d96"
+      },
+      {
+        "severity": "info",
+        "code": "jsonld-missing",
+        "message": "page has no structured data",
+        "url": "https://southbaytoday.org/plan/8688136d"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 79 chars",
+        "url": "https://southbaytoday.org/camps/2-day-masters-class-with-jose-hernandez-overfelt-high-school-san-jose-ca",
+        "title": "2 Day Masters Class with Jose Hernandez, San José summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 76 chars",
+        "url": "https://southbaytoday.org/camps/2-day-masters-class-with-tony-zuniga-overfelt-high-school-san-jose-ca",
+        "title": "2 Day Masters Class with Tony Zuniga, San José summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 74 chars",
+        "url": "https://southbaytoday.org/camps/2-day-or-3-day-post-camp-offering-addison-penzak-jewish-community-center-los-gatos-ca",
+        "title": "2-Day or 3-Day Post Camp Offering, Los Gatos summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 83 chars",
+        "url": "https://southbaytoday.org/camps/3d-design-and-3d-printing-for-robotics-evodyne-robotics-mountain-view-ca",
+        "title": "3D Design and 3D Printing for Robotics, Mountain View summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 71 chars",
+        "url": "https://southbaytoday.org/camps/3d-design-and-printing-workshop-campbell-ca",
+        "title": "3D Design and Printing Workshop, Campbell summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 72 chars",
+        "url": "https://southbaytoday.org/camps/3d-design-and-printing-workshop-cupertino-ca",
+        "title": "3D Design and Printing Workshop, Cupertino summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 76 chars",
+        "url": "https://southbaytoday.org/camps/3d-design-and-printing-workshop-mountain-view-ca",
+        "title": "3D Design and Printing Workshop, Mountain View summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 84 chars",
+        "url": "https://southbaytoday.org/camps/3d-printing-and-entrepreneurship-summer-camp-futurebytes-cupertino-san-jose-ca",
+        "title": "3D printing and Entrepreneurship Summer Camp, San José summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 85 chars",
+        "url": "https://southbaytoday.org/camps/3d-printing-and-entrepreneurship-summer-camp-futurebytes-los-altos-ca",
+        "title": "3D printing and Entrepreneurship Summer Camp, Los Altos summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 95 chars",
+        "url": "https://southbaytoday.org/camps/3d-printing-camp-characters-scenes-in-blender-santa-clara-university-santa-clara-ca",
+        "title": "3D Printing Camp: Characters &amp; Scenes in Blender, Santa Clara summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 71 chars",
+        "url": "https://southbaytoday.org/camps/3d-printing-design-vallco-parkway-cupertino-ca",
+        "title": "3D Printing &amp; Design, Cupertino school-break camp — South Bay Today"
+      },
+      {
+        "severity": "info",
+        "code": "description-length",
+        "message": "meta description is 179 chars",
+        "url": "https://southbaytoday.org/camps/3d-roblox-game-design-sal-cracolice-building-milpitas-ca"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 86 chars",
+        "url": "https://southbaytoday.org/camps/2026-holiday-afternoon-camp-12-21-12-24-joyful-melodies-music-school-cupertino-ca",
+        "title": "2026 Holiday Afternoon Camp 12/21-12/24, Cupertino school-break camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 86 chars",
+        "url": "https://southbaytoday.org/camps/2026-holiday-afternoon-camp-12-28-12-31-joyful-melodies-music-school-cupertino-ca",
+        "title": "2026 Holiday Afternoon Camp 12/28-12/31, Cupertino school-break camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 84 chars",
+        "url": "https://southbaytoday.org/camps/2026-holiday-morning-camp-12-21-12-24-joyful-melodies-music-school-cupertino-ca",
+        "title": "2026 Holiday Morning Camp 12/21-12/24, Cupertino school-break camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 84 chars",
+        "url": "https://southbaytoday.org/camps/2026-holiday-morning-camp-12-28-12-31-joyful-melodies-music-school-cupertino-ca",
+        "title": "2026 Holiday Morning Camp 12/28-12/31, Cupertino school-break camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 80 chars",
+        "url": "https://southbaytoday.org/camps/2026-holiday-music-whole-day-camp-joyful-melodies-music-school-cupertino-ca-dec-21",
+        "title": "2026 Holiday Music Whole Day Camp, Cupertino school-break camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 80 chars",
+        "url": "https://southbaytoday.org/camps/2026-holiday-music-whole-day-camp-joyful-melodies-music-school-cupertino-ca-dec-28",
+        "title": "2026 Holiday Music Whole Day Camp, Cupertino school-break camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 72 chars",
+        "url": "https://southbaytoday.org/camps/2026-winter-id-soccer-camp-spartan-soccer-complex-san-jose-ca-girls",
+        "title": "2026 Winter ID Soccer Camp, San José school-break camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 108 chars",
+        "url": "https://southbaytoday.org/camps/2027-january-advanced-camp-position-player-only-no-pitching-stanford-softball-stadium-stanford-ca",
+        "title": "2027 January Advanced Camp - Position Player Only, NO Pitching, Stanford school-break camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 79 chars",
+        "url": "https://southbaytoday.org/camps/2027-winter-music-afternoon-camp-joyful-melodies-music-school-cupertino-ca",
+        "title": "2027 Winter Music Afternoon Camp, Cupertino school-break camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 77 chars",
+        "url": "https://southbaytoday.org/camps/2027-winter-music-morning-camp-joyful-melodies-music-school-cupertino-ca",
+        "title": "2027 Winter Music Morning Camp, Cupertino school-break camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 79 chars",
+        "url": "https://southbaytoday.org/camps/2027-winter-music-whole-day-camp-joyful-melodies-music-school-cupertino-ca",
+        "title": "2027 Winter Music Whole Day Camp, Cupertino school-break camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 75 chars",
+        "url": "https://southbaytoday.org/camps/academic-stem-all-in-one-camp-ustar-cupertino-campus-san-jose-ca",
+        "title": "Academic &amp; STEM All-in-One Camp, San José summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 76 chars",
+        "url": "https://southbaytoday.org/camps/academic-stem-all-in-one-camp-ustar-los-altos-campus-los-altos-ca",
+        "title": "Academic &amp; STEM All-in-One Camp, Los Altos summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 79 chars",
+        "url": "https://southbaytoday.org/camps/academic-writing-fiction-writers-communication-academy-san-jose-ca-ages-7-8",
+        "title": "Academic Writing: Fiction Writers, San José school-break camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 79 chars",
+        "url": "https://southbaytoday.org/camps/academic-writing-fiction-writers-communication-academy-san-jose-ca-ages-8-11",
+        "title": "Academic Writing: Fiction Writers, San José school-break camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 79 chars",
+        "url": "https://southbaytoday.org/camps/academic-writing-fiction-writers-communication-academy-san-jose-ca-ages-11-14",
+        "title": "Academic Writing: Fiction Writers, San José school-break camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 89 chars",
+        "url": "https://southbaytoday.org/camps/academic-writing-public-speaking-combo-camp-community-center-milpitas-ca-ages-7-8",
+        "title": "Academic Writing &amp; Public Speaking COMBO Camp, Milpitas summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 89 chars",
+        "url": "https://southbaytoday.org/camps/academic-writing-public-speaking-combo-camp-community-center-milpitas-ca-ages-8-11",
+        "title": "Academic Writing &amp; Public Speaking COMBO Camp, Milpitas summer camp — South Bay Today"
+      },
+      {
+        "severity": "info",
+        "code": "description-length",
+        "message": "meta description is 166 chars",
+        "url": "https://southbaytoday.org/camps/academic-writing-public-speaking-combo-camp-community-center-milpitas-ca-ages-8-11"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 89 chars",
+        "url": "https://southbaytoday.org/camps/academic-writing-public-speaking-combo-camp-community-center-milpitas-ca-ages-11-14",
+        "title": "Academic Writing &amp; Public Speaking COMBO Camp, Milpitas summer camp — South Bay Today"
+      },
+      {
+        "severity": "info",
+        "code": "description-length",
+        "message": "meta description is 167 chars",
+        "url": "https://southbaytoday.org/camps/academic-writing-public-speaking-combo-camp-community-center-milpitas-ca-ages-11-14"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 77 chars",
+        "url": "https://southbaytoday.org/camps/academic-writing-short-stories-communication-academy-san-jose-ca-ages-7-8",
+        "title": "Academic Writing: Short Stories, San José school-break camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 77 chars",
+        "url": "https://southbaytoday.org/camps/academic-writing-short-stories-communication-academy-san-jose-ca-ages-8-11",
+        "title": "Academic Writing: Short Stories, San José school-break camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 77 chars",
+        "url": "https://southbaytoday.org/camps/academic-writing-short-stories-communication-academy-san-jose-ca-ages-11-14",
+        "title": "Academic Writing: Short Stories, San José school-break camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 83 chars",
+        "url": "https://southbaytoday.org/camps/academic-writing-student-publication-communication-academy-san-jose-ca-ages-8-11",
+        "title": "Academic Writing: Student Publication, San José school-break camp — South Bay Today"
+      },
+      {
+        "severity": "info",
+        "code": "description-length",
+        "message": "meta description is 166 chars",
+        "url": "https://southbaytoday.org/camps/acrylic-arts-camp-bay-area-gurukul-milpitas-ca"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 83 chars",
+        "url": "https://southbaytoday.org/camps/action-movie-pokemon-stop-motion-flix-community-center-milpitas-ca",
+        "title": "Action Movie &amp; Pokémon Stop Motion Flix, Milpitas summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 71 chars",
+        "url": "https://southbaytoday.org/camps/adobe-animation-art-camp-palo-alto-high-school-palo-alto-ca",
+        "title": "Adobe Animation &amp; Art Camp, Palo Alto summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 73 chars",
+        "url": "https://southbaytoday.org/camps/adobe-animation-art-camp-santa-clara-university-santa-clara-ca",
+        "title": "Adobe Animation &amp; Art Camp, Santa Clara summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 75 chars",
+        "url": "https://southbaytoday.org/camps/adulting-101-life-skills-for-teens-harker-upper-school-san-jose-ca",
+        "title": "Adulting 101: Life Skills for Teens, San José summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 80 chars",
+        "url": "https://southbaytoday.org/camps/advanced-beginner-pickleball-camp-sunnyvale-tennis-center-sunnyvale-ca-holiday-2026",
+        "title": "Advanced Beginner Pickleball Camp, Sunnyvale school-break camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 90 chars",
+        "url": "https://southbaytoday.org/camps/advanced-competitive-speech-and-debate-acsd-mountain-view-high-school-mountain-view-ca",
+        "title": "Advanced Competitive Speech and Debate (ACSD), Mountain View summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 117 chars",
+        "url": "https://southbaytoday.org/camps/advanced-robotics-and-ai-lab-3d-computer-vision-gpt-and-deep-learning-evodyne-robotics-mountain-view-ca",
+        "title": "Advanced Robotics and AI Lab - 3D Computer Vision, GPT and Deep Learning, Mountain View summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 86 chars",
+        "url": "https://southbaytoday.org/camps/advanced-summer-sat-reading-and-writing-class-improve-your-english-cupertino-ca",
+        "title": "Advanced Summer SAT Reading and Writing Class, Cupertino summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 74 chars",
+        "url": "https://southbaytoday.org/camps/adventures-in-learning-summer-camp-holy-spirit-school-san-jose-ca",
+        "title": "Adventures in Learning Summer Camp, San José summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 87 chars",
+        "url": "https://southbaytoday.org/camps/ages-5-to-9-pokemon-x-sanrio-winter-break-craft-camp-hongyun-art-cupertino-ca",
+        "title": "Pokemon X Sanrio Winter Break Craft Camp, Cupertino school-break camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 105 chars",
+        "url": "https://southbaytoday.org/camps/ages-10-15-digital-painting-with-ipad-and-procreate-winter-break-camp-hongyun-art-cupertino-ca",
+        "title": "Digital Painting with iPad and Procreate Winter Break Camp, Cupertino school-break camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 83 chars",
+        "url": "https://southbaytoday.org/camps/ages-10-15-fine-art-sketching-winter-break-camp-hongyun-art-cupertino-ca",
+        "title": "Fine Art Sketching Winter Break Camp, Cupertino school-break camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 93 chars",
+        "url": "https://southbaytoday.org/camps/ai-agents-prompting-no-code-app-development-santa-clara-university-santa-clara-ca",
+        "title": "AI Agents: Prompting &amp; No-Code App Development, Santa Clara summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 110 chars",
+        "url": "https://southbaytoday.org/camps/ai-and-authorship-a-writer-s-coach-for-creativity-and-ethical-use-harker-middle-school-san-jose-ca",
+        "title": "AI and Authorship: A Writer&#39;s Coach for Creativity and Ethical Use, San José summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 72 chars",
+        "url": "https://southbaytoday.org/camps/ai-companion-robot-creation-camp-ustar-cupertino-campus-san-jose-ca",
+        "title": "AI Companion Robot Creation Camp, San José summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 108 chars",
+        "url": "https://southbaytoday.org/camps/ai-startup-academy-ai-mil-design-your-startup-vc-pitch-argonaut-elementary-school-saratoga-ca",
+        "title": "AI Startup Academy - AI/MIL &amp; Design Your Startup VC Pitch, Saratoga school-break camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 112 chars",
+        "url": "https://southbaytoday.org/camps/ai-startup-academy-ai-mil-design-your-startup-vc-pitch-daves-avenue-elementary-school-monte-sereno-ca",
+        "title": "AI Startup Academy - AI/MIL &amp; Design Your Startup VC Pitch, Monte Sereno school-break camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 87 chars",
+        "url": "https://southbaytoday.org/camps/algebra-1-to-algebra-2-bridge-summer-boot-camp-7edu-impact-academy-cupertino-ca",
+        "title": "Algebra 1 to Algebra 2 Bridge Summer Boot Camp, Cupertino summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 89 chars",
+        "url": "https://southbaytoday.org/camps/algebra-2-to-precalculus-bridge-summer-boot-camp-7edu-impact-academy-cupertino-ca",
+        "title": "Algebra 2 to Precalculus Bridge Summer Boot Camp, Cupertino summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 102 chars",
+        "url": "https://southbaytoday.org/camps/all-day-junior-development-adv-tennis-activities-camp-sunnyvale-tennis-center-sunnyvale-ca",
+        "title": "All-Day Junior Development (Adv) Tennis &amp; Activities Camp, Sunnyvale summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 97 chars",
+        "url": "https://southbaytoday.org/camps/all-day-junior-development-tennis-activities-sunnyvale-tennis-center-sunnyvale-ca-holiday-2026",
+        "title": "All-Day Junior Development Tennis &amp; Activities, Sunnyvale school-break camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 79 chars",
+        "url": "https://southbaytoday.org/camps/all-day-tennis-activities-camp-santa-clara-tennis-center-santa-clara-ca",
+        "title": "All-Day Tennis &amp; Activities Camp, Santa Clara summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 78 chars",
+        "url": "https://southbaytoday.org/camps/all-day-tennis-badminton-table-tennis-cupertino-sports-center-cupertino-ca",
+        "title": "All-Day Tennis/Badminton/Table Tennis, Cupertino summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 84 chars",
+        "url": "https://southbaytoday.org/camps/all-day-tennis-badminton-table-tennis-cupertino-sports-center-cupertino-ca-holiday-break",
+        "title": "All-Day Tennis/Badminton/Table Tennis, Cupertino school-break camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 84 chars",
+        "url": "https://southbaytoday.org/camps/all-day-tennis-badminton-table-tennis-cupertino-sports-center-cupertino-ca-winter-break",
+        "title": "All-Day Tennis/Badminton/Table Tennis, Cupertino school-break camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 83 chars",
+        "url": "https://southbaytoday.org/camps/all-day-tennis-basketball-chess-pickleball-cupertino-sports-center-cupertino-ca",
+        "title": "All-Day Tennis/Basketball/Chess/Pickleball, Cupertino summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 107 chars",
+        "url": "https://southbaytoday.org/camps/all-day-youth-improvement-beg-int-tennis-activities-camp-sunnyvale-tennis-center-sunnyvale-ca",
+        "title": "All-Day Youth Improvement (Beg - Int) Tennis &amp; Activities Camp, Sunnyvale summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 96 chars",
+        "url": "https://southbaytoday.org/camps/all-day-youth-improvement-tennis-activities-sunnyvale-tennis-center-sunnyvale-ca-holiday-2026",
+        "title": "All-Day Youth Improvement Tennis &amp; Activities, Sunnyvale school-break camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 92 chars",
+        "url": "https://southbaytoday.org/camps/amusement-park-workshop-using-lego-materials-los-altos-community-center-los-altos-ca",
+        "title": "Amusement Park Workshop using LEGO® Materials, Los Altos school-break camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 71 chars",
+        "url": "https://southbaytoday.org/camps/ancient-civilization-makers-lab-enlighten-enrichment-school-san-jose-ca",
+        "title": "Ancient Civilization Makers Lab, San José summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 83 chars",
+        "url": "https://southbaytoday.org/camps/animation-art-portfolio-with-adobe-santa-clara-university-santa-clara-ca",
+        "title": "Animation &amp; Art Portfolio with Adobe, Santa Clara summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 76 chars",
+        "url": "https://southbaytoday.org/camps/ap-biology-preview-summer-boot-camp-7edu-impact-academy-cupertino-ca",
+        "title": "AP Biology Preview Summer Boot Camp, Cupertino summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 77 chars",
+        "url": "https://southbaytoday.org/camps/ap-calculus-preview-summer-boot-camp-7edu-impact-academy-cupertino-ca",
+        "title": "AP Calculus Preview Summer Boot Camp, Cupertino summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 78 chars",
+        "url": "https://southbaytoday.org/camps/ap-physics-1-preview-summer-boot-camp-7edu-impact-academy-cupertino-ca",
+        "title": "AP Physics 1 Preview Summer Boot Camp, Cupertino summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 77 chars",
+        "url": "https://southbaytoday.org/camps/aquatic-fitness-and-water-safety-camp-harker-upper-school-san-jose-ca",
+        "title": "Aquatic Fitness and Water Safety Camp, San José summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 95 chars",
+        "url": "https://southbaytoday.org/camps/arcade-camp-game-design-with-take-home-pocket-console-palo-alto-high-school-palo-alto-ca",
+        "title": "Arcade Camp: Game Design with Take-Home Pocket Console, Palo Alto summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 97 chars",
+        "url": "https://southbaytoday.org/camps/arcade-camp-game-design-with-take-home-pocket-console-santa-clara-university-santa-clara-ca",
+        "title": "Arcade Camp: Game Design with Take-Home Pocket Console, Santa Clara summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 86 chars",
+        "url": "https://southbaytoday.org/camps/arcade-remix-camp-with-scratch-coding-community-and-cultural-center-morgan-hill-ca",
+        "title": "Arcade Remix Camp with Scratch Coding, Morgan Hill school-break camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 73 chars",
+        "url": "https://southbaytoday.org/camps/arduino-autonomous-car-challenge-community-center-milpitas-ca",
+        "title": "Arduino: Autonomous Car Challenge, Milpitas summer camp — South Bay Today"
+      },
+      {
+        "severity": "info",
+        "code": "description-length",
+        "message": "meta description is 166 chars",
+        "url": "https://southbaytoday.org/camps/arduino-autonomous-car-challenge-community-center-milpitas-ca"
+      },
+      {
+        "severity": "info",
+        "code": "description-length",
+        "message": "meta description is 170 chars",
+        "url": "https://southbaytoday.org/camps/arduino-battle-bot-blitz-community-center-milpitas-ca"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 72 chars",
+        "url": "https://southbaytoday.org/camps/aroma-artistry-chess-and-sports-milpitas-ca",
+        "title": "Aroma Artistry, Chess and Sports, Milpitas summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 71 chars",
+        "url": "https://southbaytoday.org/camps/art-beat-creative-campers-camp-art-beat-campbell-ca",
+        "title": "Art Beat: Creative Campers Camp, Campbell summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 74 chars",
+        "url": "https://southbaytoday.org/camps/art-beat-deep-sea-adventures-camp-art-beat-campbell-ca",
+        "title": "Art Beat: Deep Sea Adventures Camp, Campbell summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 75 chars",
+        "url": "https://southbaytoday.org/camps/art-beat-potters-wheel-camps-art-beat-campbell-ca",
+        "title": "Art Beat: Potters Wheel Camps, Campbell school-break camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 85 chars",
+        "url": "https://southbaytoday.org/camps/art-beat-pottery-clay-play-paint-camp-art-beat-campbell-ca",
+        "title": "Art Beat: Pottery, Clay Play &amp; Paint Camp, Campbell summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 72 chars",
+        "url": "https://southbaytoday.org/camps/art-beat-storybook-fantasy-camp-art-beat-campbell-ca",
+        "title": "Art Beat: Storybook Fantasy Camp, Campbell summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 74 chars",
+        "url": "https://southbaytoday.org/camps/art-camp-all-things-superhero-childrens-pavilion-morgan-hill-ca",
+        "title": "Art Camp - All Things Superhero, Morgan Hill summer camp — South Bay Today"
+      },
+      {
+        "severity": "info",
+        "code": "description-length",
+        "message": "meta description is 180 chars",
+        "url": "https://southbaytoday.org/camps/art-camp-extravaganza-sal-cracolice-building-milpitas-ca"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 79 chars",
+        "url": "https://southbaytoday.org/camps/art-camp-music-and-fun-instruments-childrens-pavilion-morgan-hill-ca",
+        "title": "Art Camp - Music and Fun Instruments, Morgan Hill summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 75 chars",
+        "url": "https://southbaytoday.org/camps/art-camp-sketch-paint-union-church-of-cupertino-cupertino-ca-spring-2027",
+        "title": "Art Camp: Sketch &amp; Paint, Cupertino school-break camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 72 chars",
+        "url": "https://southbaytoday.org/camps/art-camp-the-great-outdoors-children-s-pavilion-morgan-hill-ca",
+        "title": "Art Camp - The Great Outdoors, Morgan Hill summer camp — South Bay Today"
+      },
+      {
+        "severity": "info",
+        "code": "description-length",
+        "message": "meta description is 166 chars",
+        "url": "https://southbaytoday.org/camps/art-craft-quest-sal-cracolice-building-milpitas-ca"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 98 chars",
+        "url": "https://southbaytoday.org/camps/art-self-expression-through-poetry-mixed-media-almaden-country-day-school-san-jose-ca",
+        "title": "Art &amp; Self Expression Through Poetry &amp; Mixed Media, San José summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 83 chars",
+        "url": "https://southbaytoday.org/camps/athletes-global-flag-football-training-camp-milpitas-sports-center-milpitas-ca-ages-7-9",
+        "title": "Athletes Global Flag Football Training Camp, Milpitas summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 83 chars",
+        "url": "https://southbaytoday.org/camps/athletes-global-flag-football-training-camp-milpitas-sports-center-milpitas-ca-ages-10-12",
+        "title": "Athletes Global Flag Football Training Camp, Milpitas summer camp — South Bay Today"
+      },
+      {
+        "severity": "info",
+        "code": "description-length",
+        "message": "meta description is 167 chars",
+        "url": "https://southbaytoday.org/camps/athletes-global-flag-football-training-camp-milpitas-sports-center-milpitas-ca-ages-10-12"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 72 chars",
+        "url": "https://southbaytoday.org/camps/athletes-global-youth-rugby-camp-milpitas-sports-center-milpitas-ca-ages-7-9",
+        "title": "Athletes Global Youth Rugby Camp, Milpitas summer camp — South Bay Today"
+      },
+      {
+        "severity": "info",
+        "code": "description-length",
+        "message": "meta description is 181 chars",
+        "url": "https://southbaytoday.org/camps/athletes-global-youth-rugby-camp-milpitas-sports-center-milpitas-ca-ages-7-9"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 72 chars",
+        "url": "https://southbaytoday.org/camps/athletes-global-youth-rugby-camp-milpitas-sports-center-milpitas-ca-ages-10-12",
+        "title": "Athletes Global Youth Rugby Camp, Milpitas summer camp — South Bay Today"
+      },
+      {
+        "severity": "info",
+        "code": "description-length",
+        "message": "meta description is 183 chars",
+        "url": "https://southbaytoday.org/camps/athletes-global-youth-rugby-camp-milpitas-sports-center-milpitas-ca-ages-10-12"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 75 chars",
+        "url": "https://southbaytoday.org/camps/atm-soccer-camp-in-san-jose-boys-fair-oaks-park-sunnyvale-ca",
+        "title": "ATM Soccer Camp in San Jose (Boys), Sunnyvale summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 76 chars",
+        "url": "https://southbaytoday.org/camps/atm-soccer-camp-in-san-jose-girls-fair-oaks-park-sunnyvale-ca",
+        "title": "ATM Soccer Camp in San Jose (Girls), Sunnyvale summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 71 chars",
+        "url": "https://southbaytoday.org/camps/avatar-academy-summer-art-camp-wine-and-design-los-altos-ca",
+        "title": "Avatar Academy Summer Art Camp, Los Altos summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 79 chars",
+        "url": "https://southbaytoday.org/camps/awesome-adventure-robotics-coding-enlighten-enrichment-school-san-jose-ca",
+        "title": "Awesome Adventure Robotics &amp; Coding, San José summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 80 chars",
+        "url": "https://southbaytoday.org/camps/back-to-school-writing-and-math-brush-up-learning-plus-tutoring-san-jose-ca",
+        "title": "Back-to-School Writing and Math Brush-Up, San José summer camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 75 chars",
+        "url": "https://southbaytoday.org/camps/badminton-table-tennis-cupertino-sports-center-cupertino-ca-holiday-break",
+        "title": "Badminton &amp; Table Tennis, Cupertino school-break camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 75 chars",
+        "url": "https://southbaytoday.org/camps/badminton-table-tennis-cupertino-sports-center-cupertino-ca-winter-break",
+        "title": "Badminton &amp; Table Tennis, Cupertino school-break camp — South Bay Today"
+      },
+      {
+        "severity": "warn",
+        "code": "title-duplicate",
+        "message": "2 pages share the title \"2026 Holiday Music Whole Day Camp, Cupertino school-break camp — South Bay Today\"",
+        "urls": [
+          "https://southbaytoday.org/camps/2026-holiday-music-whole-day-camp-joyful-melodies-music-school-cupertino-ca-dec-21",
+          "https://southbaytoday.org/camps/2026-holiday-music-whole-day-camp-joyful-melodies-music-school-cupertino-ca-dec-28"
+        ]
+      },
+      {
+        "severity": "warn",
+        "code": "title-duplicate",
+        "message": "2 pages share the title \"Academic Summer Camps, San José summer camp — South Bay Today\"",
+        "urls": [
+          "https://southbaytoday.org/camps/academic-summer-camps-learning-plus-tutoring-san-jose-ca-six-week",
+          "https://southbaytoday.org/camps/academic-summer-camps-learning-plus-tutoring-san-jose-ca-three-week"
+        ]
+      },
+      {
+        "severity": "warn",
+        "code": "title-duplicate",
+        "message": "3 pages share the title \"Academic Writing: Fiction Writers, San José school-break camp — South Bay Today\"",
+        "urls": [
+          "https://southbaytoday.org/camps/academic-writing-fiction-writers-communication-academy-san-jose-ca-ages-7-8",
+          "https://southbaytoday.org/camps/academic-writing-fiction-writers-communication-academy-san-jose-ca-ages-8-11",
+          "https://southbaytoday.org/camps/academic-writing-fiction-writers-communication-academy-san-jose-ca-ages-11-14"
+        ]
+      },
+      {
+        "severity": "warn",
+        "code": "title-duplicate",
+        "message": "3 pages share the title \"Academic Writing &amp; Public Speaking COMBO Camp, Milpitas summer camp — South Bay Today\"",
+        "urls": [
+          "https://southbaytoday.org/camps/academic-writing-public-speaking-combo-camp-community-center-milpitas-ca-ages-7-8",
+          "https://southbaytoday.org/camps/academic-writing-public-speaking-combo-camp-community-center-milpitas-ca-ages-8-11",
+          "https://southbaytoday.org/camps/academic-writing-public-speaking-combo-camp-community-center-milpitas-ca-ages-11-14"
+        ]
+      },
+      {
+        "severity": "warn",
+        "code": "title-duplicate",
+        "message": "3 pages share the title \"Academic Writing: Short Stories, San José school-break camp — South Bay Today\"",
+        "urls": [
+          "https://southbaytoday.org/camps/academic-writing-short-stories-communication-academy-san-jose-ca-ages-7-8",
+          "https://southbaytoday.org/camps/academic-writing-short-stories-communication-academy-san-jose-ca-ages-8-11",
+          "https://southbaytoday.org/camps/academic-writing-short-stories-communication-academy-san-jose-ca-ages-11-14"
+        ]
+      },
+      {
+        "severity": "warn",
+        "code": "title-duplicate",
+        "message": "3 pages share the title \"Advanced Training and Play, San José summer camp — South Bay Today\"",
+        "urls": [
+          "https://southbaytoday.org/camps/advanced-training-and-play-vision-volleyball-club-san-jose-ca-grades-7-8-power-league-required",
+          "https://southbaytoday.org/camps/advanced-training-and-play-vision-volleyball-club-san-jose-ca-grades-7-8-power-league-two-years",
+          "https://southbaytoday.org/camps/advanced-training-and-play-vision-volleyball-club-san-jose-ca-grades-9-12"
+        ]
+      },
+      {
+        "severity": "warn",
+        "code": "title-duplicate",
+        "message": "2 pages share the title \"Adventure Camp, Campbell summer camp — South Bay Today\"",
+        "urls": [
+          "https://southbaytoday.org/camps/adventure-camp-john-d-morgan-park-campbell-ca-ages-9-10",
+          "https://southbaytoday.org/camps/adventure-camp-john-d-morgan-park-campbell-ca-ages-10-11"
+        ]
+      },
+      {
+        "severity": "warn",
+        "code": "title-duplicate",
+        "message": "3 pages share the title \"Adventures in Writing Camp, Cupertino summer camp — South Bay Today\"",
+        "urls": [
+          "https://southbaytoday.org/camps/adventures-in-writing-camp-bethel-lutheran-school-cupertino-ca-grades-1-5",
+          "https://southbaytoday.org/camps/adventures-in-writing-camp-bethel-lutheran-school-cupertino-ca-grades-1-8",
+          "https://southbaytoday.org/camps/adventures-in-writing-camp-saint-joseph-of-cupertino-school-cupertino-ca"
+        ]
+      },
+      {
+        "severity": "warn",
+        "code": "title-duplicate",
+        "message": "2 pages share the title \"All-Day Tennis/Badminton/Table Tennis, Cupertino school-break camp — South Bay Today\"",
+        "urls": [
+          "https://southbaytoday.org/camps/all-day-tennis-badminton-table-tennis-cupertino-sports-center-cupertino-ca-holiday-break",
+          "https://southbaytoday.org/camps/all-day-tennis-badminton-table-tennis-cupertino-sports-center-cupertino-ca-winter-break"
+        ]
+      },
+      {
+        "severity": "warn",
+        "code": "title-duplicate",
+        "message": "2 pages share the title \"Altitude Summer Camp, Cupertino summer camp — South Bay Today\"",
+        "urls": [
+          "https://southbaytoday.org/camps/altitude-summer-camp-camp-via-west-cupertino-ca-day",
+          "https://southbaytoday.org/camps/altitude-summer-camp-camp-via-west-cupertino-ca-overnight"
+        ]
+      },
+      {
+        "severity": "warn",
+        "code": "title-duplicate",
+        "message": "2 pages share the title \"Art Camp Extravaganza, Milpitas summer camp — South Bay Today\"",
+        "urls": [
+          "https://southbaytoday.org/camps/art-camp-extravaganza-community-center-milpitas-ca",
+          "https://southbaytoday.org/camps/art-camp-extravaganza-sal-cracolice-building-milpitas-ca"
+        ]
+      },
+      {
+        "severity": "warn",
+        "code": "title-duplicate",
+        "message": "2 pages share the title \"Athletes Global Flag Football Training Camp, Milpitas summer camp — South Bay Today\"",
+        "urls": [
+          "https://southbaytoday.org/camps/athletes-global-flag-football-training-camp-milpitas-sports-center-milpitas-ca-ages-7-9",
+          "https://southbaytoday.org/camps/athletes-global-flag-football-training-camp-milpitas-sports-center-milpitas-ca-ages-10-12"
+        ]
+      },
+      {
+        "severity": "warn",
+        "code": "title-duplicate",
+        "message": "2 pages share the title \"Athletes Global Youth Rugby Camp, Milpitas summer camp — South Bay Today\"",
+        "urls": [
+          "https://southbaytoday.org/camps/athletes-global-youth-rugby-camp-milpitas-sports-center-milpitas-ca-ages-7-9",
+          "https://southbaytoday.org/camps/athletes-global-youth-rugby-camp-milpitas-sports-center-milpitas-ca-ages-10-12"
+        ]
+      },
+      {
+        "severity": "warn",
+        "code": "title-duplicate",
+        "message": "2 pages share the title \"Badminton &amp; Table Tennis, Cupertino school-break camp — South Bay Today\"",
+        "urls": [
+          "https://southbaytoday.org/camps/badminton-table-tennis-cupertino-sports-center-cupertino-ca-holiday-break",
+          "https://southbaytoday.org/camps/badminton-table-tennis-cupertino-sports-center-cupertino-ca-winter-break"
+        ]
+      },
+      {
+        "severity": "info",
+        "code": "description-duplicate",
+        "message": "2 pages share a meta description",
+        "urls": [
+          "https://southbaytoday.org/camps/2-day-masters-class-with-jose-hernandez-overfelt-high-school-san-jose-ca",
+          "https://southbaytoday.org/camps/2-day-masters-class-with-tony-zuniga-overfelt-high-school-san-jose-ca"
+        ]
+      },
+      {
+        "severity": "info",
+        "code": "description-duplicate",
+        "message": "2 pages share a meta description",
+        "urls": [
+          "https://southbaytoday.org/camps/2026-holiday-afternoon-camp-12-21-12-24-joyful-melodies-music-school-cupertino-ca",
+          "https://southbaytoday.org/camps/2026-holiday-morning-camp-12-21-12-24-joyful-melodies-music-school-cupertino-ca"
+        ]
+      },
+      {
+        "severity": "info",
+        "code": "description-duplicate",
+        "message": "2 pages share a meta description",
+        "urls": [
+          "https://southbaytoday.org/camps/2026-holiday-afternoon-camp-12-28-12-31-joyful-melodies-music-school-cupertino-ca",
+          "https://southbaytoday.org/camps/2026-holiday-morning-camp-12-28-12-31-joyful-melodies-music-school-cupertino-ca"
+        ]
+      },
+      {
+        "severity": "info",
+        "code": "description-duplicate",
+        "message": "2 pages share a meta description",
+        "urls": [
+          "https://southbaytoday.org/camps/2027-winter-music-afternoon-camp-joyful-melodies-music-school-cupertino-ca",
+          "https://southbaytoday.org/camps/2027-winter-music-morning-camp-joyful-melodies-music-school-cupertino-ca"
+        ]
+      },
+      {
+        "severity": "info",
+        "code": "description-duplicate",
+        "message": "2 pages share a meta description",
+        "urls": [
+          "https://southbaytoday.org/camps/ages-10-15-digital-painting-with-ipad-and-procreate-winter-break-camp-hongyun-art-cupertino-ca",
+          "https://southbaytoday.org/camps/ages-10-15-fine-art-sketching-winter-break-camp-hongyun-art-cupertino-ca"
+        ]
+      },
+      {
+        "severity": "info",
+        "code": "description-duplicate",
+        "message": "2 pages share a meta description",
+        "urls": [
+          "https://southbaytoday.org/camps/aime-advanced-booster-alphastar-academy-san-jose-ca-winter-2026",
+          "https://southbaytoday.org/camps/aime-basic-booster-alphastar-academy-san-jose-ca-winter-2026"
+        ]
+      },
+      {
+        "severity": "info",
+        "code": "description-duplicate",
+        "message": "5 pages share a meta description",
+        "urls": [
+          "https://southbaytoday.org/camps/algebra-1-to-algebra-2-bridge-summer-boot-camp-7edu-impact-academy-cupertino-ca",
+          "https://southbaytoday.org/camps/algebra-2-to-precalculus-bridge-summer-boot-camp-7edu-impact-academy-cupertino-ca",
+          "https://southbaytoday.org/camps/ap-biology-preview-summer-boot-camp-7edu-impact-academy-cupertino-ca",
+          "https://southbaytoday.org/camps/ap-calculus-preview-summer-boot-camp-7edu-impact-academy-cupertino-ca",
+          "https://southbaytoday.org/camps/ap-physics-1-preview-summer-boot-camp-7edu-impact-academy-cupertino-ca"
+        ]
+      },
+      {
+        "severity": "info",
+        "code": "description-duplicate",
+        "message": "2 pages share a meta description",
+        "urls": [
+          "https://southbaytoday.org/camps/all-day-junior-development-adv-tennis-activities-camp-sunnyvale-tennis-center-sunnyvale-ca",
+          "https://southbaytoday.org/camps/all-day-youth-improvement-beg-int-tennis-activities-camp-sunnyvale-tennis-center-sunnyvale-ca"
+        ]
+      },
+      {
+        "severity": "info",
+        "code": "description-duplicate",
+        "message": "2 pages share a meta description",
+        "urls": [
+          "https://southbaytoday.org/camps/all-day-junior-development-tennis-activities-sunnyvale-tennis-center-sunnyvale-ca-holiday-2026",
+          "https://southbaytoday.org/camps/all-day-youth-improvement-tennis-activities-sunnyvale-tennis-center-sunnyvale-ca-holiday-2026"
+        ]
+      },
+      {
+        "severity": "info",
+        "code": "description-duplicate",
+        "message": "2 pages share a meta description",
+        "urls": [
+          "https://southbaytoday.org/camps/all-day-tennis-badminton-table-tennis-cupertino-sports-center-cupertino-ca",
+          "https://southbaytoday.org/camps/all-day-tennis-basketball-chess-pickleball-cupertino-sports-center-cupertino-ca"
+        ]
+      },
+      {
+        "severity": "info",
+        "code": "description-duplicate",
+        "message": "2 pages share a meta description",
+        "urls": [
+          "https://southbaytoday.org/camps/animation-harker-middle-school-san-jose-ca",
+          "https://southbaytoday.org/camps/app-inventor-harker-middle-school-san-jose-ca"
+        ]
+      },
+      {
+        "severity": "info",
+        "code": "description-duplicate",
+        "message": "2 pages share a meta description",
+        "urls": [
+          "https://southbaytoday.org/camps/aquatic-fitness-and-water-safety-camp-harker-upper-school-san-jose-ca",
+          "https://southbaytoday.org/camps/badminton-camp-harker-middle-school-san-jose-ca"
+        ]
+      },
+      {
+        "severity": "info",
+        "code": "description-duplicate",
+        "message": "2 pages share a meta description",
+        "urls": [
+          "https://southbaytoday.org/camps/art-beat-fairy-gardens-camp-art-beat-campbell-ca",
+          "https://southbaytoday.org/camps/art-beat-kawaii-friends-camp-art-beat-campbell-ca"
+        ]
+      },
+      {
+        "severity": "info",
+        "code": "description-duplicate",
+        "message": "2 pages share a meta description",
+        "urls": [
+          "https://southbaytoday.org/camps/atm-soccer-camp-in-san-jose-boys-fair-oaks-park-sunnyvale-ca",
+          "https://southbaytoday.org/camps/atm-soccer-camp-in-san-jose-girls-fair-oaks-park-sunnyvale-ca"
+        ]
+      },
+      {
+        "severity": "warn",
+        "code": "page-missing-from-sitemap",
+        "message": "indexable page is linked but absent from the sitemap",
+        "url": "https://southbaytoday.org/newsletters/latest"
+      },
+      {
+        "severity": "warn",
+        "code": "page-missing-from-sitemap",
+        "message": "indexable page is linked but absent from the sitemap",
+        "url": "https://southbaytoday.org/events?weekend=1"
+      },
+      {
+        "severity": "warn",
+        "code": "page-missing-from-sitemap",
+        "message": "indexable page is linked but absent from the sitemap",
+        "url": "https://southbaytoday.org/camps?topic=stem"
+      },
+      {
+        "severity": "warn",
+        "code": "page-missing-from-sitemap",
+        "message": "indexable page is linked but absent from the sitemap",
+        "url": "https://southbaytoday.org/camps?topic=sports"
+      },
+      {
+        "severity": "warn",
+        "code": "page-missing-from-sitemap",
+        "message": "indexable page is linked but absent from the sitemap",
+        "url": "https://southbaytoday.org/camps?topic=arts"
+      },
+      {
+        "severity": "warn",
+        "code": "page-missing-from-sitemap",
+        "message": "indexable page is linked but absent from the sitemap",
+        "url": "https://southbaytoday.org/camps?topic=academic"
+      },
+      {
+        "severity": "warn",
+        "code": "page-missing-from-sitemap",
+        "message": "indexable page is linked but absent from the sitemap",
+        "url": "https://southbaytoday.org/camps?topic=general"
+      },
+      {
+        "severity": "warn",
+        "code": "page-missing-from-sitemap",
+        "message": "indexable page is linked but absent from the sitemap",
+        "url": "https://southbaytoday.org/camps?topic=music"
+      },
+      {
+        "severity": "warn",
+        "code": "page-missing-from-sitemap",
+        "message": "indexable page is linked but absent from the sitemap",
+        "url": "https://southbaytoday.org/camps?topic=nature"
+      },
+      {
+        "severity": "warn",
+        "code": "page-missing-from-sitemap",
+        "message": "indexable page is linked but absent from the sitemap",
+        "url": "https://southbaytoday.org/camps?topic=animals"
+      },
+      {
+        "severity": "warn",
+        "code": "page-missing-from-sitemap",
+        "message": "indexable page is linked but absent from the sitemap",
+        "url": "https://southbaytoday.org/camps?topic=language"
+      },
+      {
+        "severity": "warn",
+        "code": "page-missing-from-sitemap",
+        "message": "indexable page is linked but absent from the sitemap",
+        "url": "https://southbaytoday.org/camps?topic=adventure"
+      },
+      {
+        "severity": "warn",
+        "code": "page-missing-from-sitemap",
+        "message": "indexable page is linked but absent from the sitemap",
+        "url": "https://southbaytoday.org/camps?topic=swim"
+      },
+      {
+        "severity": "warn",
+        "code": "page-missing-from-sitemap",
+        "message": "indexable page is linked but absent from the sitemap",
+        "url": "https://southbaytoday.org/camps?topic=culinary"
+      },
+      {
+        "severity": "warn",
+        "code": "page-missing-from-sitemap",
+        "message": "indexable page is linked but absent from the sitemap",
+        "url": "https://southbaytoday.org/camps?topic=faith"
+      },
+      {
+        "severity": "warn",
+        "code": "page-missing-from-sitemap",
+        "message": "indexable page is linked but absent from the sitemap",
+        "url": "https://southbaytoday.org/camps?topic=special-needs"
+      },
+      {
+        "severity": "warn",
+        "code": "page-missing-from-sitemap",
+        "message": "indexable page is linked but absent from the sitemap",
+        "url": "https://southbaytoday.org/?city=san-jose"
+      },
+      {
+        "severity": "warn",
+        "code": "page-missing-from-sitemap",
+        "message": "indexable page is linked but absent from the sitemap",
+        "url": "https://southbaytoday.org/?city=mountain-view"
+      },
+      {
+        "severity": "warn",
+        "code": "page-missing-from-sitemap",
+        "message": "indexable page is linked but absent from the sitemap",
+        "url": "https://southbaytoday.org/?city=los-gatos"
+      },
+      {
+        "severity": "warn",
+        "code": "page-missing-from-sitemap",
+        "message": "indexable page is linked but absent from the sitemap",
+        "url": "https://southbaytoday.org/?city=sunnyvale"
+      },
+      {
+        "severity": "warn",
+        "code": "page-missing-from-sitemap",
+        "message": "indexable page is linked but absent from the sitemap",
+        "url": "https://southbaytoday.org/?city=campbell"
+      },
+      {
+        "severity": "warn",
+        "code": "page-missing-from-sitemap",
+        "message": "indexable page is linked but absent from the sitemap",
+        "url": "https://southbaytoday.org/?city=los-altos"
+      },
+      {
+        "severity": "warn",
+        "code": "page-missing-from-sitemap",
+        "message": "indexable page is linked but absent from the sitemap",
+        "url": "https://southbaytoday.org/?city=cupertino"
+      },
+      {
+        "severity": "warn",
+        "code": "page-missing-from-sitemap",
+        "message": "indexable page is linked but absent from the sitemap",
+        "url": "https://southbaytoday.org/?city=milpitas"
+      },
+      {
+        "severity": "warn",
+        "code": "page-missing-from-sitemap",
+        "message": "indexable page is linked but absent from the sitemap",
+        "url": "https://southbaytoday.org/?city=saratoga"
+      },
+      {
+        "severity": "warn",
+        "code": "page-missing-from-sitemap",
+        "message": "indexable page is linked but absent from the sitemap",
+        "url": "https://southbaytoday.org/?city=santa-clara"
+      },
+      {
+        "severity": "warn",
+        "code": "page-missing-from-sitemap",
+        "message": "indexable page is linked but absent from the sitemap",
+        "url": "https://southbaytoday.org/?city=palo-alto"
+      },
+      {
+        "severity": "warn",
+        "code": "page-missing-from-sitemap",
+        "message": "indexable page is linked but absent from the sitemap",
+        "url": "https://southbaytoday.org/camps?term=breaks"
+      },
+      {
+        "severity": "warn",
+        "code": "page-missing-from-sitemap",
+        "message": "indexable page is linked but absent from the sitemap",
+        "url": "https://southbaytoday.org/camps?term=breaks&amp;city=sunnyvale"
+      },
+      {
+        "severity": "warn",
+        "code": "page-missing-from-sitemap",
+        "message": "indexable page is linked but absent from the sitemap",
+        "url": "https://southbaytoday.org/camps?term=breaks&amp;city=campbell"
+      },
+      {
+        "severity": "warn",
+        "code": "page-missing-from-sitemap",
+        "message": "indexable page is linked but absent from the sitemap",
+        "url": "https://southbaytoday.org/camps?term=breaks&amp;city=cupertino"
+      },
+      {
+        "severity": "warn",
+        "code": "page-missing-from-sitemap",
+        "message": "indexable page is linked but absent from the sitemap",
+        "url": "https://southbaytoday.org/camps?term=breaks&amp;city=san-jose"
+      },
+      {
+        "severity": "warn",
+        "code": "page-missing-from-sitemap",
+        "message": "indexable page is linked but absent from the sitemap",
+        "url": "https://southbaytoday.org/camps?term=breaks&amp;city=stanford"
+      },
+      {
+        "severity": "warn",
+        "code": "page-missing-from-sitemap",
+        "message": "indexable page is linked but absent from the sitemap",
+        "url": "https://southbaytoday.org/camps?term=breaks&amp;city=los-altos"
+      },
+      {
+        "severity": "warn",
+        "code": "page-missing-from-sitemap",
+        "message": "indexable page is linked but absent from the sitemap",
+        "url": "https://southbaytoday.org/camps?term=breaks&amp;city=saratoga"
+      },
+      {
+        "severity": "warn",
+        "code": "page-missing-from-sitemap",
+        "message": "indexable page is linked but absent from the sitemap",
+        "url": "https://southbaytoday.org/camps?term=breaks&amp;city=monte-sereno"
+      },
+      {
+        "severity": "warn",
+        "code": "page-missing-from-sitemap",
+        "message": "indexable page is linked but absent from the sitemap",
+        "url": "https://southbaytoday.org/camps?term=breaks&amp;city=morgan-hill"
+      }
+    ]
+  },
+  "searchConsole": {
+    "available": false,
+    "reason": "Optional API helper unavailable. The signed-in account and property were verified in Mini Brave. See browserSearchConsole for the results.",
+    "findings": []
+  },
+  "status": "BLOCKED",
+  "execution": {
+    "datePacific": "2026-12-15",
+    "mode": "normal",
+    "host": "Mini",
+    "method": "Isolated worktree with shared-lock preparation and publication",
+    "apiHelperOptional": true,
+    "nativeBrowserSlices": 1,
+    "ownedBrowserTabsClosed": 1,
+    "browserLeasesReleased": 1,
+    "sourceWritesSettled": 1
+  },
+  "browserSearchConsole": {
+    "status": "VERIFIED",
+    "observationDate": "2026-12-15",
+    "browserHost": "Mini Brave",
+    "visibleAccount": "stanwoodventures@gmail.com",
+    "verifiedUrlPrefixProperty": "https://southbaytoday.org/",
+    "performance": {
+      "type": "Web",
+      "current": [
+        "2026-11-15",
+        "2026-12-12"
+      ],
+      "previous": [
+        "2026-10-18",
+        "2026-11-14"
+      ],
+      "clicks": 816,
+      "previousClicks": 874,
+      "clicksChangePercent": -6.6,
+      "impressionsApprox": 54400,
+      "previousImpressionsApprox": 26800,
+      "ctrPercent": 1.5,
+      "previousCtrPercent": 3.3,
+      "averagePosition": 11.2,
+      "previousAveragePosition": 7.6,
+      "topQueries": [
+        {
+          "query": "pruneyard tree lighting",
+          "clicks": 12,
+          "previousClicks": 0,
+          "clicksDifference": 12,
+          "impressions": 46,
+          "previousImpressions": 0,
+          "impressionsDifference": 46,
+          "position": 1.8,
+          "previousPosition": 0,
+          "positionDifference": 1.8
+        },
+        {
+          "query": "los altos festival of lights 2026",
+          "clicks": 6,
+          "previousClicks": 1,
+          "clicksDifference": 5,
+          "impressions": 1062,
+          "previousImpressions": 7,
+          "impressionsDifference": 1055,
+          "position": 7.4,
+          "previousPosition": 3.7,
+          "positionDifference": 3.6
+        },
+        {
+          "query": "wee explore the north pole",
+          "clicks": 6,
+          "previousClicks": 0,
+          "clicksDifference": 6,
+          "impressions": 10,
+          "previousImpressions": 0,
+          "impressionsDifference": 10,
+          "position": 1,
+          "previousPosition": 0,
+          "positionDifference": 1
+        },
+        {
+          "query": "south bay events today",
+          "clicks": 5,
+          "previousClicks": 5,
+          "clicksDifference": 0,
+          "impressions": 51,
+          "previousImpressions": 75,
+          "impressionsDifference": -24,
+          "position": 5.7,
+          "previousPosition": 7.9,
+          "positionDifference": -2.2
+        },
+        {
+          "query": "los altos light parade 2026",
+          "clicks": 4,
+          "previousClicks": 0,
+          "clicksDifference": 4,
+          "impressions": 354,
+          "previousImpressions": 0,
+          "impressionsDifference": 354,
+          "position": 6.5,
+          "previousPosition": 0,
+          "positionDifference": 6.5
+        },
+        {
+          "query": "saratoga candy cane village",
+          "clicks": 4,
+          "previousClicks": 0,
+          "clicksDifference": 4,
+          "impressions": 59,
+          "previousImpressions": 0,
+          "impressionsDifference": 59,
+          "position": 8.7,
+          "previousPosition": 0,
+          "positionDifference": 8.7
+        },
+        {
+          "query": "things to do in south bay today",
+          "clicks": 4,
+          "previousClicks": 2,
+          "clicksDifference": 2,
+          "impressions": 35,
+          "previousImpressions": 32,
+          "impressionsDifference": 3,
+          "position": 4,
+          "previousPosition": 5.9,
+          "positionDifference": -1.9
+        },
+        {
+          "query": "what to do in south bay today",
+          "clicks": 4,
+          "previousClicks": 3,
+          "clicksDifference": 1,
+          "impressions": 16,
+          "previousImpressions": 12,
+          "impressionsDifference": 4,
+          "position": 5.3,
+          "previousPosition": 5.3,
+          "positionDifference": 0
+        },
+        {
+          "query": "south bay area events today",
+          "clicks": 3,
+          "previousClicks": 1,
+          "clicksDifference": 2,
+          "impressions": 73,
+          "previousImpressions": 37,
+          "impressionsDifference": 36,
+          "position": 10.7,
+          "previousPosition": 8.3,
+          "positionDifference": 2.4
+        },
+        {
+          "query": "montalvo yuletide boutique",
+          "clicks": 3,
+          "previousClicks": 0,
+          "clicksDifference": 3,
+          "impressions": 55,
+          "previousImpressions": 4,
+          "impressionsDifference": 51,
+          "position": 5.1,
+          "previousPosition": 3.8,
+          "positionDifference": 1.3
+        }
+      ],
+      "topPages": [
+        {
+          "page": "https://southbaytoday.org/",
+          "clicks": 58,
+          "previousClicks": 71,
+          "clicksDifference": -13,
+          "impressions": 1203,
+          "previousImpressions": 1084,
+          "impressionsDifference": 119
+        },
+        {
+          "page": "https://southbaytoday.org/event/2026-11-29-50th-festival-of-lights-parade",
+          "clicks": 20,
+          "previousClicks": 1,
+          "clicksDifference": 19,
+          "impressions": 3181,
+          "previousImpressions": 37,
+          "impressionsDifference": 3144
+        },
+        {
+          "page": "https://southbaytoday.org/event/2026-12-03-pruneyard-tree-lighting",
+          "clicks": 20,
+          "previousClicks": 0,
+          "clicksDifference": 20,
+          "impressions": 165,
+          "previousImpressions": 0,
+          "impressionsDifference": 165
+        },
+        {
+          "page": "https://southbaytoday.org/event/2026-12-13-holly-jolly-holiday-ice-premier-featuring-alysa-liu",
+          "clicks": 17,
+          "previousClicks": 4,
+          "clicksDifference": 13,
+          "impressions": 472,
+          "previousImpressions": 76,
+          "impressionsDifference": 396
+        },
+        {
+          "page": "https://southbaytoday.org/event/2026-11-27-candy-cane-village",
+          "clicks": 10,
+          "previousClicks": 0,
+          "clicksDifference": 10,
+          "impressions": 152,
+          "previousImpressions": 53,
+          "impressionsDifference": 99
+        },
+        {
+          "page": "https://southbaytoday.org/event/2026-12-10-holiday-market",
+          "clicks": 9,
+          "previousClicks": 0,
+          "clicksDifference": 9,
+          "impressions": 310,
+          "previousImpressions": 51,
+          "impressionsDifference": 259
+        },
+        {
+          "page": "https://southbaytoday.org/event/2026-12-05-carol-of-lights",
+          "clicks": 8,
+          "previousClicks": 0,
+          "clicksDifference": 8,
+          "impressions": 730,
+          "previousImpressions": 0,
+          "impressionsDifference": 730
+        },
+        {
+          "page": "https://southbaytoday.org/event/2026-11-18-hunger-games-sunrise-on-the-reaping",
+          "clicks": 8,
+          "previousClicks": 1,
+          "clicksDifference": 7,
+          "impressions": 384,
+          "previousImpressions": 17,
+          "impressionsDifference": 367
+        },
+        {
+          "page": "https://southbaytoday.org/event/2026-12-06-cardinal-kids-day-stanford-men-s-basketball-vs-pacific",
+          "clicks": 8,
+          "previousClicks": 0,
+          "clicksDifference": 8,
+          "impressions": 167,
+          "previousImpressions": 3,
+          "impressionsDifference": 164
+        },
+        {
+          "page": "https://southbaytoday.org/event/2026-11-26-thanksgiving-on-the-row",
+          "clicks": 7,
+          "previousClicks": 8,
+          "clicksDifference": -1,
+          "impressions": 437,
+          "previousImpressions": 52,
+          "impressionsDifference": 385
+        }
+      ],
+      "queriesByImpressions": [
+        {
+          "query": "tech news near me",
+          "clicks": 0,
+          "previousClicks": 0,
+          "clicksDifference": 0,
+          "impressions": 1201,
+          "previousImpressions": 48,
+          "impressionsDifference": 1153,
+          "position": 6.9,
+          "previousPosition": 8.6,
+          "positionDifference": -1.7
+        },
+        {
+          "query": "los altos festival of lights 2026",
+          "clicks": 6,
+          "previousClicks": 1,
+          "clicksDifference": 5,
+          "impressions": 1062,
+          "previousImpressions": 7,
+          "impressionsDifference": 1055,
+          "position": 7.4,
+          "previousPosition": 3.7,
+          "positionDifference": 3.6
+        },
+        {
+          "query": "los altos parade 2026",
+          "clicks": 0,
+          "previousClicks": 0,
+          "clicksDifference": 0,
+          "impressions": 487,
+          "previousImpressions": 0,
+          "impressionsDifference": 487,
+          "position": 6.3,
+          "previousPosition": 0,
+          "positionDifference": 6.3
+        },
+        {
+          "query": "san jose volleyball camp",
+          "clicks": 0,
+          "previousClicks": 0,
+          "clicksDifference": 0,
+          "impressions": 434,
+          "previousImpressions": 0,
+          "impressionsDifference": 434,
+          "position": 63.5,
+          "previousPosition": 0,
+          "positionDifference": 63.5
+        },
+        {
+          "query": "los altos light parade 2026",
+          "clicks": 4,
+          "previousClicks": 0,
+          "clicksDifference": 4,
+          "impressions": 354,
+          "previousImpressions": 0,
+          "impressionsDifference": 354,
+          "position": 6.5,
+          "previousPosition": 0,
+          "positionDifference": 6.5
+        },
+        {
+          "query": "villa sport summer camp",
+          "clicks": 0,
+          "previousClicks": 0,
+          "clicksDifference": 0,
+          "impressions": 302,
+          "previousImpressions": 0,
+          "impressionsDifference": 302,
+          "position": 41.7,
+          "previousPosition": 0,
+          "positionDifference": 41.7
+        },
+        {
+          "query": "python summer camp",
+          "clicks": 0,
+          "previousClicks": 0,
+          "clicksDifference": 0,
+          "impressions": 275,
+          "previousImpressions": 0,
+          "impressionsDifference": 275,
+          "position": 19.8,
+          "previousPosition": 0,
+          "positionDifference": 19.8
+        },
+        {
+          "query": "los altos christmas parade 2026",
+          "clicks": 1,
+          "previousClicks": 0,
+          "clicksDifference": 1,
+          "impressions": 244,
+          "previousImpressions": 16,
+          "impressionsDifference": 228,
+          "position": 8.9,
+          "previousPosition": 5.6,
+          "positionDifference": 3.3
+        },
+        {
+          "query": "mountain view tree lighting 2026",
+          "clicks": 0,
+          "previousClicks": 0,
+          "clicksDifference": 0,
+          "impressions": 143,
+          "previousImpressions": 0,
+          "impressionsDifference": 143,
+          "position": 8.1,
+          "previousPosition": 0,
+          "positionDifference": 8.1
+        },
+        {
+          "query": "sami beigi san jose",
+          "clicks": 0,
+          "previousClicks": 1,
+          "clicksDifference": -1,
+          "impressions": 132,
+          "previousImpressions": 193,
+          "impressionsDifference": -61,
+          "position": 8.8,
+          "previousPosition": 5.2,
+          "positionDifference": 3.6
+        }
+      ],
+      "pagesByImpressions": [
+        {
+          "page": "https://southbaytoday.org/event/2026-11-29-50th-festival-of-lights-parade",
+          "clicks": 20,
+          "previousClicks": 1,
+          "clicksDifference": 19,
+          "impressions": 3181,
+          "previousImpressions": 37,
+          "impressionsDifference": 3144,
+          "position": 7.1,
+          "previousPosition": 4.8,
+          "positionDifference": 2.4
+        },
+        {
+          "page": "https://southbaytoday.org/tech",
+          "clicks": 0,
+          "previousClicks": 0,
+          "clicksDifference": 0,
+          "impressions": 1984,
+          "previousImpressions": 581,
+          "impressionsDifference": 1403,
+          "position": 18.9,
+          "previousPosition": 39.6,
+          "positionDifference": -20.6
+        },
+        {
+          "page": "https://southbaytoday.org/",
+          "clicks": 58,
+          "previousClicks": 71,
+          "clicksDifference": -13,
+          "impressions": 1203,
+          "previousImpressions": 1084,
+          "impressionsDifference": 119,
+          "position": 8.2,
+          "previousPosition": 7.3,
+          "positionDifference": 0.8
+        },
+        {
+          "page": "https://southbaytoday.org/event/2026-12-05-carol-of-lights",
+          "clicks": 8,
+          "previousClicks": 0,
+          "clicksDifference": 8,
+          "impressions": 730,
+          "previousImpressions": 0,
+          "impressionsDifference": 730,
+          "position": 7.4,
+          "previousPosition": 0,
+          "positionDifference": 7.4
+        },
+        {
+          "page": "https://southbaytoday.org/food",
+          "clicks": 2,
+          "previousClicks": 2,
+          "clicksDifference": 0,
+          "impressions": 663,
+          "previousImpressions": 175,
+          "impressionsDifference": 488,
+          "position": 38.5,
+          "previousPosition": 21,
+          "positionDifference": 17.5
+        },
+        {
+          "page": "https://southbaytoday.org/event/2026-12-13-san-francisco-49ers-vs-los-angeles-rams",
+          "clicks": 1,
+          "previousClicks": 0,
+          "clicksDifference": 1,
+          "impressions": 546,
+          "previousImpressions": 16,
+          "impressionsDifference": 530,
+          "position": 9.2,
+          "previousPosition": 8.1,
+          "positionDifference": 1.1
+        },
+        {
+          "page": "https://southbaytoday.org/event/2026-12-19-sami-beigi-live-in-san-jose",
+          "clicks": 6,
+          "previousClicks": 11,
+          "clicksDifference": -5,
+          "impressions": 541,
+          "previousImpressions": 609,
+          "impressionsDifference": -68,
+          "position": 7.6,
+          "previousPosition": 5.2,
+          "positionDifference": 2.4
+        },
+        {
+          "page": "https://southbaytoday.org/event/2026-12-13-cars-and-croissants-on-the-row",
+          "clicks": 5,
+          "previousClicks": 1,
+          "clicksDifference": 4,
+          "impressions": 531,
+          "previousImpressions": 32,
+          "impressionsDifference": 499,
+          "position": 7.1,
+          "previousPosition": 10.4,
+          "positionDifference": -3.3
+        },
+        {
+          "page": "https://southbaytoday.org/event/2026-12-13-holly-jolly-holiday-ice-premier-featuring-alysa-liu",
+          "clicks": 17,
+          "previousClicks": 4,
+          "clicksDifference": 13,
+          "impressions": 472,
+          "previousImpressions": 76,
+          "impressionsDifference": 396,
+          "position": 8,
+          "previousPosition": 8.4,
+          "positionDifference": -0.4
+        },
+        {
+          "page": "https://southbaytoday.org/event/2026-11-26-thanksgiving-on-the-row",
+          "clicks": 7,
+          "previousClicks": 8,
+          "clicksDifference": -1,
+          "impressions": 437,
+          "previousImpressions": 52,
+          "impressionsDifference": 385,
+          "position": 7,
+          "previousPosition": 4.7,
+          "positionDifference": 2.3
+        }
+      ],
+      "analysis": [
+        "Visibility doubled while clicks fell by 58. Holiday events led the click gains. The November parade and tree lighting are over. A repeat listing needs a newly confirmed date.",
+        "The query “tech news near me” drew 1,201 impressions at position 6.9 without a click. Separately /tech drew 1,984 impressions without a click. These are independent tables. The revised snippet describes employers, workforce updates and funding filters without promising a breaking news feed.",
+        "The upcoming Sami Beigi page drew 6 clicks from 541 impressions at position 7.6. The performance time, venue and date match the organizer and the day calendar links to the listing. No unsupported rewrite.",
+        "Python summer camp reached position 19.8 with 275 impressions. San Jose volleyball camp and Villa Sport summer camp also gained visibility but averaged below position 40. Families need to distinguish real dates, age bands and venues."
+      ]
+    },
+    "pageIndexing": {
+      "reportDate": "2026-12-10",
+      "comparedWith": "2026-11-26",
+      "indexed": 12597,
+      "notIndexed": 8519,
+      "indexedChangeSincePriorReport": 1984,
+      "notIndexedChangeSincePriorReport": 984,
+      "exclusionReasons": {
+        "404": 4566,
+        "noindex": 2043,
+        "alternateCanonical": 420,
+        "redirect": 120,
+        "robots": 1,
+        "crawledNotIndexed": 879,
+        "discoveredNotIndexed": 487,
+        "otherCanonical": 3
+      },
+      "changeByReason": {
+        "404": 295,
+        "noindex": 520,
+        "alternateCanonical": 338,
+        "redirect": 16,
+        "robots": 0,
+        "crawledNotIndexed": 140,
+        "discoveredNotIndexed": -327,
+        "otherCanonical": 2
+      },
+      "submitted": {
+        "404": 21,
+        "indexedApprox": 3710,
+        "excluded": 557,
+        "noindex": 26,
+        "discoveredNotIndexed": 487,
+        "crawledNotIndexed": 23
+      },
+      "priorSubmitted": {
+        "404": 11,
+        "indexedApprox": 3510,
+        "excluded": 886,
+        "noindex": 18,
+        "discoveredNotIndexed": 814,
+        "crawledNotIndexed": 43
+      },
+      "verifiedLive": [
+        {
+          "reason": "noindex",
+          "path": "/event/2027-01-05-sci-fi-and-fantasy-book-club",
+          "status": 200,
+          "sitemap": true,
+          "canonical": "https://southbaytoday.org/event/2027-01-05-sci-fi-and-fantasy-book-club",
+          "robots": null,
+          "xRobots": null
+        },
+        {
+          "reason": "noindex",
+          "path": "/event/2027-03-28-tai-chi-with-nelson-ng",
+          "status": 200,
+          "sitemap": false,
+          "canonical": "https://southbaytoday.org/event/2027-03-28-tai-chi-with-nelson-ng",
+          "robots": "noindex, nofollow",
+          "xRobots": null
+        },
+        {
+          "reason": "noindex",
+          "path": "/event/2026-12-10-family-storytime-stay-and-play",
+          "status": 200,
+          "sitemap": false,
+          "canonical": "https://southbaytoday.org/event/2026-12-10-family-storytime-stay-and-play",
+          "robots": null,
+          "xRobots": null
+        },
+        {
+          "reason": "noindex",
+          "path": "/event/2026-12-10-esl-classes-with-evergreen-valley-college-evc-502-listening-and-speaking",
+          "status": 200,
+          "sitemap": false,
+          "canonical": "https://southbaytoday.org/event/2026-12-10-esl-classes-with-evergreen-valley-college-evc-502-listening-and-speaking",
+          "robots": null,
+          "xRobots": null
+        },
+        {
+          "reason": "noindex",
+          "path": "/event/2026-12-10-volunteer-away-your-fines-as-a-branch-buddy",
+          "status": 200,
+          "sitemap": false,
+          "canonical": "https://southbaytoday.org/event/2026-12-10-volunteer-away-your-fines-as-a-branch-buddy",
+          "robots": null,
+          "xRobots": null
+        },
+        {
+          "reason": "noindex",
+          "path": "/event/2026-12-10-volunteer-away-your-fines",
+          "status": 200,
+          "sitemap": false,
+          "canonical": "https://southbaytoday.org/event/2026-12-10-volunteer-away-your-fines",
+          "robots": null,
+          "xRobots": null
+        },
+        {
+          "reason": "noindex",
+          "path": "/event/2026-12-10-mending-workshop",
+          "status": 200,
+          "sitemap": false,
+          "canonical": "https://southbaytoday.org/event/2026-12-10-mending-workshop",
+          "robots": null,
+          "xRobots": null
+        },
+        {
+          "reason": "noindex",
+          "path": "/event/2027-03-27-mindfulness-meditation",
+          "status": 200,
+          "sitemap": true,
+          "canonical": "https://southbaytoday.org/event/2027-03-27-mindfulness-meditation",
+          "robots": null,
+          "xRobots": null
+        },
+        {
+          "reason": "noindex",
+          "path": "/event/2027-03-27-family-storytime",
+          "status": 200,
+          "sitemap": true,
+          "canonical": "https://southbaytoday.org/event/2027-03-27-family-storytime",
+          "robots": null,
+          "xRobots": null
+        },
+        {
+          "reason": "noindex",
+          "path": "/event/2027-01-06-sharks-vs-stars",
+          "status": 200,
+          "sitemap": true,
+          "canonical": "https://southbaytoday.org/event/2027-01-06-sharks-vs-stars",
+          "robots": null,
+          "xRobots": null
+        },
+        {
+          "reason": "404",
+          "path": "/camps/c-coding-game-development-with-unity-santa-clara-university-santa-clara-ca",
+          "status": 200,
+          "sitemap": true,
+          "canonical": "https://southbaytoday.org/camps/c-coding-game-development-with-unity-santa-clara-university-santa-clara-ca",
+          "robots": null,
+          "xRobots": null
+        },
+        {
+          "reason": "404",
+          "path": "/camps/roblox-camp-story-game-design-santa-clara-university-santa-clara-ca",
+          "status": 200,
+          "sitemap": true,
+          "canonical": "https://southbaytoday.org/camps/roblox-camp-story-game-design-santa-clara-university-santa-clara-ca",
+          "robots": null,
+          "xRobots": null
+        },
+        {
+          "reason": "404",
+          "path": "/camps/minecraft-modding-world-design-santa-clara-university-santa-clara-ca",
+          "status": 200,
+          "sitemap": true,
+          "canonical": "https://southbaytoday.org/camps/minecraft-modding-world-design-santa-clara-university-santa-clara-ca",
+          "robots": null,
+          "xRobots": null
+        },
+        {
+          "reason": "404",
+          "path": "/camps/roblox-developer-worldbuilding-game-design-santa-clara-university-santa-clara-ca",
+          "status": 200,
+          "sitemap": true,
+          "canonical": "https://southbaytoday.org/camps/roblox-developer-worldbuilding-game-design-santa-clara-university-santa-clara-ca",
+          "robots": null,
+          "xRobots": null
+        },
+        {
+          "reason": "404",
+          "path": "/camps/operator/palo-alto-junior-museum-zoo",
+          "status": 200,
+          "sitemap": true,
+          "canonical": "https://southbaytoday.org/camps/operator/palo-alto-junior-museum-zoo",
+          "robots": null,
+          "xRobots": null
+        },
+        {
+          "reason": "404",
+          "path": "/event/2026-12-09-reflect-and-renew-a-pre-new-year-meditation-workshop",
+          "status": 200,
+          "sitemap": false,
+          "canonical": "https://southbaytoday.org/event/2026-12-09-reflect-and-renew-a-pre-new-year-meditation-workshop",
+          "robots": null,
+          "xRobots": null
+        },
+        {
+          "reason": "404",
+          "path": "/camps/battlebots-camp-junior-santa-clara-university-santa-clara-ca",
+          "status": 200,
+          "sitemap": true,
+          "canonical": "https://southbaytoday.org/camps/battlebots-camp-junior-santa-clara-university-santa-clara-ca",
+          "robots": null,
+          "xRobots": null
+        },
+        {
+          "reason": "404",
+          "path": "/camps/adobe-animation-art-camp-santa-clara-university-santa-clara-ca",
+          "status": 200,
+          "sitemap": true,
+          "canonical": "https://southbaytoday.org/camps/adobe-animation-art-camp-santa-clara-university-santa-clara-ca",
+          "robots": null,
+          "xRobots": null
+        },
+        {
+          "reason": "404",
+          "path": "/camps/ethical-hacking-linux-with-take-home-cyberdeck-santa-clara-university-santa-clara-ca",
+          "status": 200,
+          "sitemap": true,
+          "canonical": "https://southbaytoday.org/camps/ethical-hacking-linux-with-take-home-cyberdeck-santa-clara-university-santa-clara-ca",
+          "robots": null,
+          "xRobots": null
+        },
+        {
+          "reason": "404",
+          "path": "/event/2026-12-08-esl-classes-with-evergreen-valley-college-evc-esl-501-reading-and-writing-1",
+          "status": 200,
+          "sitemap": false,
+          "canonical": "https://southbaytoday.org/event/2026-12-08-esl-classes-with-evergreen-valley-college-evc-esl-501-reading-and-writing-1",
+          "robots": null,
+          "xRobots": null
+        }
+      ],
+      "finding": "All 20 examples returned 200. Eight camps once reported missing and four upcoming events once reported as noindex are listed and indexable now. Seven past events are outside the current sitemap. The retired March 28 tai chi page is deliberately excluded and marked noindex. No sitewide validation or redirect was justified."
+    },
+    "sitemaps": {
+      "index": "/sitemap-index.xml",
+      "status": "Success",
+      "lastRead": "2026-12-07",
+      "discovered": 4305,
+      "errorsShown": 0,
+      "warningsShown": 0,
+      "children": [
+        {
+          "path": "/sitemap-0.xml",
+          "lastRead": "2026-12-13",
+          "status": "Success",
+          "discovered": 4023
+        },
+        {
+          "path": "/sitemap-newsletters.xml",
+          "lastRead": "2026-12-14",
+          "status": "Success",
+          "discovered": 174
+        },
+        {
+          "path": "/sitemap-plans.xml",
+          "lastRead": "2026-12-05",
+          "status": "Success",
+          "discovered": 108
+        }
+      ],
+      "current": {
+        "children": [
+          {
+            "path": "/sitemap-newsletters.xml",
+            "status": 200,
+            "count": 174
+          },
+          {
+            "path": "/sitemap-plans.xml",
+            "status": 200,
+            "count": 108
+          },
+          {
+            "path": "/sitemap-0.xml",
+            "status": 200,
+            "count": 3895
+          }
+        ],
+        "urls": 4177,
+        "unique": 4177
+      },
+      "note": "Google reports its earlier reads. The current event calendar rolls forward."
+    },
+    "experience": {
+      "coreWebVitals": "Insufficient mobile and desktop data for the past 90 days.",
+      "https": {
+        "asOf": "2026-12-13",
+        "secure": 515,
+        "insecure": 0
+      },
+      "breadcrumbs": {
+        "valid": 577,
+        "invalid": 0
+      },
+      "events": {
+        "asOf": "2026-12-13",
+        "valid": 722,
+        "invalid": 0,
+        "optionalIssueTypes": 14,
+        "firstTenMissingFields": {
+          "performer": 722,
+          "organizer": 719,
+          "offers.validFrom": 611,
+          "offers.availability": 588,
+          "endDate": 141,
+          "offers": 111,
+          "offers.priceCurrency": 100,
+          "offers.price": 100,
+          "offers.highPrice": 27,
+          "offers.url": 17
+        },
+        "note": "Only supply fields the organizer confirms."
+      },
+      "security": "No issues detected",
+      "manualActions": "No issues detected"
+    },
+    "urlInspections": [
+      {
+        "path": "/event/2027-01-06-sharks-vs-stars",
+        "indexed": false,
+        "lastCrawl": "2026-11-23",
+        "priorReason": "noindex",
+        "liveTest": "2026-12-15 01:23 PT",
+        "result": "Google fetched the page successfully and allowed indexing. One valid breadcrumb and one valid Event with optional warnings."
+      },
+      {
+        "path": "/camps/operator/palo-alto-junior-museum-zoo",
+        "indexed": false,
+        "lastCrawl": "2026-12-02",
+        "priorReason": "404",
+        "liveTest": "2026-12-15 01:30 PT",
+        "result": "Google reported the page can be indexed with one valid breadcrumb."
+      },
+      {
+        "path": "/camps/2026-holiday-music-whole-day-camp-joyful-melodies-music-school-cupertino-ca-dec-21",
+        "indexed": true,
+        "validBreadcrumbs": 1
+      },
+      {
+        "path": "/camps/2026-holiday-music-whole-day-camp-joyful-melodies-music-school-cupertino-ca-dec-28",
+        "indexed": true,
+        "validBreadcrumbs": 1
+      },
+      {
+        "path": "/tech",
+        "indexed": true
+      }
+    ],
+    "actions": {
+      "sitemapSubmitted": false,
+      "validateFix": [],
+      "requestIndexing": [],
+      "reason": "Sitemap processing succeeded. The live tests passed before these changes. The fixes affected snippets and publisher markup, with both holiday weeks and Tech already indexed. No Google change was warranted."
+    }
+  },
+  "traffic": {
+    "generatedAt": "2026-12-15T09:16:05.683Z",
+    "completeThrough": "2026-12-14",
+    "windows": {
+      "last7": {
+        "since": "2026-12-08",
+        "until": "2026-12-14",
+        "days": 7
+      },
+      "prior7": {
+        "since": "2026-12-01",
+        "until": "2026-12-07",
+        "days": 7
+      },
+      "last30": {
+        "since": "2026-11-15",
+        "until": "2026-12-14",
+        "days": 30
+      },
+      "prior30": {
+        "since": "2026-10-16",
+        "until": "2026-11-14",
+        "days": 30
+      }
+    },
+    "traffic": {
+      "last7Days": {
+        "visitors": 8599,
+        "pageviews": 13124,
+        "previous": {
+          "visitors": 4348,
+          "pageviews": 5360
+        },
+        "changePercent": {
+          "visitors": 97.8,
+          "pageviews": 144.9
+        }
+      },
+      "last30Days": {
+        "visitors": 22609,
+        "pageviews": 30564,
+        "previous": {
+          "visitors": 13664,
+          "pageviews": 15559
+        },
+        "changePercent": {
+          "visitors": 65.5,
+          "pageviews": 96.4
+        }
+      }
+    },
+    "topPages": [
+      {
+        "requestPath": "/camps",
+        "visitors": 701,
+        "pageviews": 1519
+      },
+      {
+        "requestPath": "/events",
+        "visitors": 643,
+        "pageviews": 725
+      },
+      {
+        "requestPath": "/",
+        "visitors": 521,
+        "pageviews": 569
+      },
+      {
+        "requestPath": "/events/2026-11-14",
+        "visitors": 410,
+        "pageviews": 412
+      },
+      {
+        "requestPath": "/event/2026-11-18-knitting-crocheting-tatting-bobbin-lace-club",
+        "visitors": 405,
+        "pageviews": 407
+      },
+      {
+        "requestPath": "/event/2026-11-06-friday-crafternoons",
+        "visitors": 383,
+        "pageviews": 384
+      },
+      {
+        "requestPath": "/events/2026-11-16",
+        "visitors": 135,
+        "pageviews": 135
+      },
+      {
+        "requestPath": "/events/2026-11-06",
+        "visitors": 128,
+        "pageviews": 128
+      },
+      {
+        "requestPath": "/events/2026-11-18",
+        "visitors": 122,
+        "pageviews": 122
+      },
+      {
+        "requestPath": "/event/2026-11-18-reading-to-children",
+        "visitors": 116,
+        "pageviews": 117
+      },
+      {
+        "requestPath": "/events/2026-11-10",
+        "visitors": 112,
+        "pageviews": 112
+      },
+      {
+        "requestPath": "/events/2026-11-04",
+        "visitors": 108,
+        "pageviews": 108
+      }
+    ],
+    "topReferrers": [
+      {
+        "referrerHostname": "(direct / unknown)",
+        "visitors": 19954,
+        "pageviews": 25924
+      },
+      {
+        "referrerHostname": "google.com",
+        "visitors": 1186,
+        "pageviews": 1568
+      },
+      {
+        "referrerHostname": "duckduckgo.com",
+        "visitors": 144,
+        "pageviews": 157
+      },
+      {
+        "referrerHostname": "bing.com",
+        "visitors": 101,
+        "pageviews": 115
+      },
+      {
+        "referrerHostname": "search.yahoo.com",
+        "visitors": 39,
+        "pageviews": 44
+      },
+      {
+        "referrerHostname": "l.meta.ai",
+        "visitors": 29,
+        "pageviews": 51
+      },
+      {
+        "referrerHostname": "nextdoor.com",
+        "visitors": 22,
+        "pageviews": 25
+      },
+      {
+        "referrerHostname": "coyotemedia.org",
+        "visitors": 16,
+        "pageviews": 19
+      },
+      {
+        "referrerHostname": "chatgpt.com",
+        "visitors": 13,
+        "pageviews": 15
+      },
+      {
+        "referrerHostname": "ecosia.org",
+        "visitors": 10,
+        "pageviews": 12
+      },
+      {
+        "referrerHostname": "search.brave.com",
+        "visitors": 8,
+        "pageviews": 9
+      },
+      {
+        "referrerHostname": "com.google.android.gm",
+        "visitors": 7,
+        "pageviews": 8
+      }
+    ],
+    "aiReferrers": [
+      {
+        "referrerHostname": "chatgpt.com",
+        "visitors": 13,
+        "pageviews": 15
+      },
+      {
+        "referrerHostname": "gemini.google.com",
+        "visitors": 4,
+        "pageviews": 5
+      },
+      {
+        "referrerHostname": "perplexity.ai",
+        "visitors": 1,
+        "pageviews": 1
+      }
+    ],
+    "topCountries": [
+      {
+        "country": "SG",
+        "visitors": 9579,
+        "pageviews": 11988
+      },
+      {
+        "country": "US",
+        "visitors": 3331,
+        "pageviews": 7054
+      },
+      {
+        "country": "CN",
+        "visitors": 2350,
+        "pageviews": 2433
+      },
+      {
+        "country": "HK",
+        "visitors": 710,
+        "pageviews": 720
+      },
+      {
+        "country": "BD",
+        "visitors": 482,
+        "pageviews": 504
+      },
+      {
+        "country": "TR",
+        "visitors": 464,
+        "pageviews": 473
+      },
+      {
+        "country": "PK",
+        "visitors": 340,
+        "pageviews": 355
+      },
+      {
+        "country": "IQ",
+        "visitors": 286,
+        "pageviews": 328
+      }
+    ],
+    "notFoundPages": [
+      {
+        "requestPath": "/events/2026-09-01",
+        "visitors": 13,
+        "pageviews": 13
+      },
+      {
+        "requestPath": "/event/2026-11-17-knitting-crocheting-tatting-bobbin-lace-club",
+        "visitors": 9,
+        "pageviews": 9
+      },
+      {
+        "requestPath": "/camps/camper-cubs-murphy-park-sunnyvale-ca",
+        "visitors": 5,
+        "pageviews": 5
+      },
+      {
+        "requestPath": "/event/2026-11-27-knitting-crocheting-tatting-bobbin-lace-club",
+        "visitors": 5,
+        "pageviews": 5
+      },
+      {
+        "requestPath": "/event/2026-12-05-chess-club-for-kids",
+        "visitors": 5,
+        "pageviews": 5
+      },
+      {
+        "requestPath": "/events/2026-08-21",
+        "visitors": 5,
+        "pageviews": 5
+      },
+      {
+        "requestPath": "/camps/camp-explorer-washington-park-sunnyvale-ca",
+        "visitors": 4,
+        "pageviews": 4
+      },
+      {
+        "requestPath": "/event/2026-11-08-crochet-and-knitting-club",
+        "visitors": 4,
+        "pageviews": 4
+      },
+      {
+        "requestPath": "/event/2026-11-15-knitting-crocheting-tatting-bobbin-lace-club",
+        "visitors": 4,
+        "pageviews": 4
+      },
+      {
+        "requestPath": "/event/2026-11-16-reading-to-children",
+        "visitors": 4,
+        "pageviews": 4
+      },
+      {
+        "requestPath": "/event/2026-11-17-chess-club-for-kids",
+        "visitors": 4,
+        "pageviews": 4
+      },
+      {
+        "requestPath": "/event/2026-11-17-friday-crafternoons",
+        "visitors": 4,
+        "pageviews": 4
+      }
+    ],
+    "notFoundTraffic": {
+      "last7": {
+        "since": "2026-12-08",
+        "until": "2026-12-14",
+        "days": 7,
+        "visitors": 411,
+        "pageviews": 431
+      },
+      "prior7": {
+        "since": "2026-12-01",
+        "until": "2026-12-07",
+        "days": 7,
+        "visitors": 159,
+        "pageviews": 160
+      },
+      "last30": {
+        "since": "2026-11-15",
+        "until": "2026-12-14",
+        "days": 30,
+        "visitors": 803,
+        "pageviews": 835
+      },
+      "prior30": {
+        "since": "2026-10-16",
+        "until": "2026-11-14",
+        "days": 30,
+        "visitors": 900,
+        "pageviews": 914
+      }
+    },
+    "notes": [
+      "Direct or unknown referrers accounted for 19,954 visitors in 30 days. Singapore led with 9,579, followed by the US with 3,331 and China with 2,350. Web Analytics cannot establish a local audience increase or identify all automated traffic.",
+      "Camps led with 701 visitors and 1,519 views, ahead of Events and Home. The three identified AI referrers brought 18 visitors in total.",
+      "404 views rose from 160 to 431 in seven days (2.99% to 3.28% of views), while the 30-day figure fell from 914 to 835. All 12 leading missing paths returned 404 and were outside the sitemap. Ten concerned past dates or events and two were unavailable Sunnyvale camp pages with no verified replacement. No blanket redirect."
+    ]
+  },
+  "health": {
+    "generatedAt": "2026-12-15T09:16:05.877Z",
+    "total": 14,
+    "stale": 1,
+    "warnings": 3,
+    "missing": 0,
+    "notes": [
+      "Spring Break Picks is out of season.",
+      "Curated Photos has no generation timestamp.",
+      "Three city meeting sources rejected the scheduled fetch. See sources.meetings."
+    ]
+  },
+  "crawlerSurfaces": [
+    {
+      "bot": "Googlebot",
+      "path": "/robots.txt",
+      "status": 200,
+      "bytes": 353,
+      "ok": true
+    },
+    {
+      "bot": "Googlebot",
+      "path": "/llms.txt",
+      "status": 200,
+      "bytes": 2887,
+      "ok": true
+    },
+    {
+      "bot": "Googlebot",
+      "path": "/rss.xml",
+      "status": 200,
+      "bytes": 18619,
+      "ok": true
+    },
+    {
+      "bot": "Googlebot",
+      "path": "/sitemap-index.xml",
+      "status": 200,
+      "bytes": 340,
+      "ok": true
+    },
+    {
+      "bot": "bingbot",
+      "path": "/robots.txt",
+      "status": 200,
+      "bytes": 353,
+      "ok": true
+    },
+    {
+      "bot": "bingbot",
+      "path": "/llms.txt",
+      "status": 200,
+      "bytes": 2887,
+      "ok": true
+    },
+    {
+      "bot": "bingbot",
+      "path": "/rss.xml",
+      "status": 200,
+      "bytes": 18619,
+      "ok": true
+    },
+    {
+      "bot": "bingbot",
+      "path": "/sitemap-index.xml",
+      "status": 200,
+      "bytes": 340,
+      "ok": true
+    },
+    {
+      "bot": "OAI-SearchBot",
+      "path": "/robots.txt",
+      "status": 200,
+      "bytes": 353,
+      "ok": true
+    },
+    {
+      "bot": "OAI-SearchBot",
+      "path": "/llms.txt",
+      "status": 200,
+      "bytes": 2887,
+      "ok": true
+    },
+    {
+      "bot": "OAI-SearchBot",
+      "path": "/rss.xml",
+      "status": 200,
+      "bytes": 18619,
+      "ok": true
+    },
+    {
+      "bot": "OAI-SearchBot",
+      "path": "/sitemap-index.xml",
+      "status": 200,
+      "bytes": 340,
+      "ok": true
+    },
+    {
+      "bot": "ChatGPT-User",
+      "path": "/robots.txt",
+      "status": 200,
+      "bytes": 353,
+      "ok": true
+    },
+    {
+      "bot": "ChatGPT-User",
+      "path": "/llms.txt",
+      "status": 200,
+      "bytes": 2887,
+      "ok": true
+    },
+    {
+      "bot": "ChatGPT-User",
+      "path": "/rss.xml",
+      "status": 200,
+      "bytes": 18619,
+      "ok": true
+    },
+    {
+      "bot": "ChatGPT-User",
+      "path": "/sitemap-index.xml",
+      "status": 200,
+      "bytes": 340,
+      "ok": true
+    },
+    {
+      "bot": "Claude-SearchBot",
+      "path": "/robots.txt",
+      "status": 200,
+      "bytes": 353,
+      "ok": true
+    },
+    {
+      "bot": "Claude-SearchBot",
+      "path": "/llms.txt",
+      "status": 200,
+      "bytes": 2887,
+      "ok": true
+    },
+    {
+      "bot": "Claude-SearchBot",
+      "path": "/rss.xml",
+      "status": 200,
+      "bytes": 18619,
+      "ok": true
+    },
+    {
+      "bot": "Claude-SearchBot",
+      "path": "/sitemap-index.xml",
+      "status": 200,
+      "bytes": 340,
+      "ok": true
+    },
+    {
+      "bot": "Claude-User",
+      "path": "/robots.txt",
+      "status": 200,
+      "bytes": 353,
+      "ok": true
+    },
+    {
+      "bot": "Claude-User",
+      "path": "/llms.txt",
+      "status": 200,
+      "bytes": 2887,
+      "ok": true
+    },
+    {
+      "bot": "Claude-User",
+      "path": "/rss.xml",
+      "status": 200,
+      "bytes": 18619,
+      "ok": true
+    },
+    {
+      "bot": "Claude-User",
+      "path": "/sitemap-index.xml",
+      "status": 200,
+      "bytes": 340,
+      "ok": true
+    }
+  ],
+  "liveBaseline": {
+    "checkedAt": "2026-12-15T09:33:18.698Z",
+    "primaryPaths": 99,
+    "supplementaryPaths": 9,
+    "missing": [
+      "/events/2026-09-01",
+      "/event/2026-11-17-knitting-crocheting-tatting-bobbin-lace-club",
+      "/camps/camper-cubs-murphy-park-sunnyvale-ca",
+      "/event/2026-11-27-knitting-crocheting-tatting-bobbin-lace-club",
+      "/event/2026-12-05-chess-club-for-kids",
+      "/events/2026-08-21",
+      "/camps/camp-explorer-washington-park-sunnyvale-ca",
+      "/event/2026-11-08-crochet-and-knitting-club",
+      "/event/2026-11-15-knitting-crocheting-tatting-bobbin-lace-club",
+      "/event/2026-11-16-reading-to-children",
+      "/event/2026-11-17-chess-club-for-kids",
+      "/event/2026-11-17-friday-crafternoons"
+    ],
+    "latestNewsletter": "/newsletters/2026-12-14"
+  },
+  "sources": {
+    "events": {
+      "generatedAt": "2026-12-15T05:57:55.569Z",
+      "total": 1546,
+      "adapters": {
+        "ok": 34,
+        "empty": 10
+      },
+      "missingUrl": 0,
+      "week": {
+        "from": "2026-12-15",
+        "to": "2026-12-21",
+        "beforeReaderFilters": 434,
+        "byCity": {
+          "san-jose": 252,
+          "palo-alto": 57,
+          "los-altos": 24,
+          "cupertino": 19,
+          "milpitas": 16,
+          "saratoga": 16,
+          "santa-clara": 13,
+          "campbell": 12,
+          "mountain-view": 9,
+          "santa-cruz": 7,
+          "sunnyvale": 6,
+          "los-gatos": 3
+        },
+        "byDay": {
+          "2026-12-16": 107,
+          "2026-12-17": 97,
+          "2026-12-15": 80,
+          "2026-12-19": 54,
+          "2026-12-18": 50,
+          "2026-12-20": 32,
+          "2026-12-21": 14
+        },
+        "bySource": {
+          "San Jose Public Library": 194,
+          "Santa Clara County Library": 67,
+          "City Newsletter": 30,
+          "Palo Alto City Library": 24,
+          "Ticketmaster": 21,
+          "Stanford Events": 17,
+          "San Jose Theaters": 12,
+          "Santa Clara University": 7,
+          "Roaring Camp Railroads": 7,
+          "South Bay Signal": 7,
+          "TheatreWorks Silicon Valley": 6,
+          "Los Altos Stage Company": 6,
+          "The Tech Interactive": 4,
+          "Midpen Open Space": 4,
+          "SJSU Events": 4,
+          "Gamble Garden": 3,
+          "Guadalupe River Park Conservancy": 3,
+          "City of Cupertino": 3,
+          "Museum of American Heritage": 2,
+          "History San Jose": 2,
+          "South Bay Musical Theatre": 2,
+          "Children's Discovery Museum": 1,
+          "Linden Tree Books": 1,
+          "City Lights Theater": 1,
+          "Santana Row": 1,
+          "San Jose Jazz": 1,
+          "SAP Center": 1,
+          "Los Altos Village Association": 1,
+          "Environmental Volunteers": 1,
+          "City of Campbell": 1
+        }
+      },
+      "assessment": "Three library systems supply 285 of 434 listings. San José has 252 events against 6 in Sunnyvale and 3 in Los Gatos. Repeated public programs can be useful. Monitor timely non-library weekend listings in those two cities before changing rankings or imposing quotas."
+    },
+    "primaryChecks": [
+      {
+        "url": "https://www.joyfulmelodies.com/service-page/2026-holiday-music-whole-day-camp",
+        "finding": "Cupertino, Dec 21–24, ages 5–10, 9 am to 3:30 pm, $684."
+      },
+      {
+        "url": "https://www.joyfulmelodies.com/service-page/2026-holiday-music-whole-day-camp-1",
+        "finding": "Cupertino, Dec 28–31, ages 5–10, 9 am to 3:30 pm, $684."
+      },
+      {
+        "url": "https://www.sanjose.org/theaters/events/sami-beigi-live-san-jose",
+        "finding": "Dec 19, 8 pm at San Jose Civic."
+      },
+      {
+        "url": "https://www.sapcenter.com/events/detail/sharks-vs-kings-33",
+        "finding": "The organizer lists Stars at Sharks on Jan 6 at 7 pm despite the old wording in the address."
+      }
+    ],
+    "meetings": "The Legistar API and calendar returned 403 for San José, Mountain View and Santa Clara. Existing agenda evidence supports the listed Dec 15 times of 1:30, 6:30 and 7 pm Pacific respectively. Preserve the notices to check for changes. No access workaround or assumption that the feeds have recovered.",
+    "feeds": {
+      "nearEvents": 600,
+      "fullEvents": 1573,
+      "campIndex": 1975,
+      "campIndexCheckedThrough": "2026-12-14",
+      "rssItems": 7
+    }
+  },
+  "product": {
+    "home": "All four saved plans have reciprocal pairs. At review time the homepage showed the Dec 15 adult choices prepared the day before, including Mahjong Club and the Chinese Orchestra rehearsal. The activities and their nearby meals stayed together.",
+    "events": "The Dec 19 page links to the Sami Beigi listing among 54 scheduled entries. The day controls precede the results. Both this listing and Sharks vs. Stars have a source, matching calendar details, Event markup and breadcrumbs. The already-started notice is hidden until the scheduled time.",
+    "cities": "Verified the San José and Palo Alto pages and their local camp links. Their coverage is substantially denser than the smallest cities this week.",
+    "government": "The weekly council list gives the day, local time and agenda topics. The three blocked calendar sources remain a freshness risk.",
+    "food": "The Dec 14 list previews 18 of 26 entries and separates verified openings from inspections and pending buildouts.",
+    "camps": "Parents comparing two December weeks used to see the same camp name in search. Both titles now show the dates and city. School-break breadcrumbs return to the correct directory. Grade and site distinctions also help with volleyball and writing programs.",
+    "tech": "The funding directory has 164 dated rounds and starts with 8. The page description now explains the three real filters. No company coverage or top-level navigation changed.",
+    "newsletters": "Checked the Dec 14 and Dec 1 archive pages, previous issue, subscription and archive links. Only publisher metadata changed on the web. No email was sent or edited.",
+    "interactionEvidence": {
+      "mode": "Local React components in jsdom using public JSON from the Mini. No browser, external writes or visual claims.",
+      "at": "2026-12-15T09:51:13.338Z",
+      "events": {
+        "search": "?q=Sami+Beigi&category=music",
+        "result": "/event/2026-12-19-sami-beigi-live-in-san-jose",
+        "empty": "No matches for “zqx-no-local-match-9071”",
+        "reset": true
+      },
+      "camps": {
+        "loadError": "Retry available",
+        "search": "?q=Joyful+Melodies&term=breaks",
+        "holiday": [
+          "/camps/2026-holiday-music-whole-day-camp-joyful-melodies-music-school-cupertino-ca-dec-21",
+          "/camps/2026-holiday-music-whole-day-camp-joyful-melodies-music-school-cupertino-ca-dec-28"
+        ],
+        "reset": "377 programs"
+      },
+      "tech": {
+        "initial": "Showing 8 of 164 rounds",
+        "expanded": "Showing 164 rounds",
+        "city": "Campbell",
+        "filtered": "Showing 3 rounds",
+        "empty": "No rounds match these filters.",
+        "reset": "Showing 164 rounds"
+      },
+      "pass": true
+    },
+    "limit": "The local component tests exercised real controls with public feed data, including empty search, retry, reset and restored focus. A new native Brave session for live interaction checks could not start. Layout, client hydration and navigation in that second session remain unverified."
+  },
+  "changes": {
+    "camps": {
+      "date": "2026-12-15",
+      "output": ".vercel/output/static",
+      "oldTitles": {
+        "count": 1975,
+        "unique": 1786,
+        "duplicateGroups": 142,
+        "inGroups": 331,
+        "long": 727
+      },
+      "newTitles": {
+        "count": 1975,
+        "unique": 1975,
+        "duplicateGroups": 0,
+        "inGroups": 0,
+        "long": 64
+      },
+      "oldDescriptions": {
+        "count": 1975,
+        "unique": 1787,
+        "duplicateGroups": 137,
+        "inGroups": 325,
+        "long": 108
+      },
+      "newDescriptions": {
+        "count": 1975,
+        "unique": 1975,
+        "duplicateGroups": 0,
+        "inGroups": 0,
+        "long": 0
+      },
+      "changed": 1230,
+      "changedTitles": 957,
+      "changedDescriptions": 421,
+      "breaks": 377
+    },
+    "tech": {
+      "title": "Silicon Valley Tech Employers and Startup Funding — South Bay Today",
+      "description": "See which Santa Clara County startups raised money, filter funding rounds by city, category and stage, and check workforce updates from local tech employers."
+    },
+    "publisher": "Used the shared Organization and WebSite JSON-LD on saved plans and newsletter archive HTML. The initial crawl found 41 plans missing structured data.",
+    "audit": "Decode escaped characters in titles, metadata and links. Confirm query links have a listed same-path canonical and redirects actually resolve to a listed page. Of 37 apparent omissions, 36 were filter variants and the latest newsletter redirected to its listed Dec 14 issue.",
+    "preserved": "Camp facts, fees, dates, IDs, event names, curated layouts, editorial ranking, page addresses, redirects and indexing rules are unchanged."
+  },
+  "checks": {
+    "npmCi": "passed",
+    "npmCheck": {
+      "tests": 8662,
+      "groups": 116,
+      "failures": 0,
+      "skipped": 0
+    },
+    "focused": {
+      "tests": 68,
+      "failures": 0
+    },
+    "astroCheck": {
+      "errors": 0,
+      "warnings": 0,
+      "hints": 97
+    },
+    "build": "passed",
+    "gitDiffCheck": "passed",
+    "discoveryAudit": {
+      "passed": true,
+      "sitemapUrls": 3895,
+      "htmlPages": 3894,
+      "serverRendered": 3,
+      "eventLeaves": 1513,
+      "jsonLdBlocks": 7936,
+      "eventsAwaitingConfirmation": 32,
+      "note": "Event markup intentionally omitted for unconfirmed listings. Server routes were also checked live."
+    },
+    "techUrls": {
+      "before": {
+        "OK": 204,
+        "BLOCKED": 9
+      },
+      "after": {
+        "OK": 203,
+        "BLOCKED": 10
+      }
+    },
+    "dependencies": {
+      "productionAudit": {
+        "info": 0,
+        "low": 0,
+        "moderate": 7,
+        "high": 8,
+        "critical": 1,
+        "total": 16
+      },
+      "prior": {
+        "total": 12,
+        "moderate": 4,
+        "high": 7,
+        "critical": 1
+      },
+      "note": "The existing critical advisory is for cross-spawn in the build tooling tree. The additional flagged packages are css-select, css-what, svgo and tar. This audit does not demonstrate production exploitability. No dependency or lockfile edits."
+    },
+    "localPages": 30,
+    "livePages": 30,
+    "preDeploy": {
+      "sitemapUrls": 4177,
+      "sample": 250,
+      "bySeverity": {
+        "error": 0,
+        "warn": 146,
+        "info": 69
+      },
+      "byCode": {
+        "title-length": 95,
+        "jsonld-missing": 41,
+        "page-missing-from-sitemap": 37,
+        "description-length": 14,
+        "title-duplicate": 14,
+        "description-duplicate": 14
+      }
+    },
+    "postDeploy": {
+      "sitemapUrls": 4177,
+      "sample": 250,
+      "bySeverity": {
+        "error": 0,
+        "warn": 10,
+        "info": 0
+      },
+      "byCode": {
+        "title-length": 10
+      }
+    },
+    "note": "The two weekly samples are from the same rotation. Ten long titles remain in the second sample, preserving program names and enrollment distinctions. Full build verification covered all 1,975 camp pages."
+  },
+  "publication": {
+    "changesCommit": "8c06fa61335f250908c1dc700f4941b62d347544",
+    "publishedHead": "ad17d9394c90b556adcaf0e4fb3dd88f4ed3be7a",
+    "concurrentUpdate": "The first guarded publication stopped for a newer main. Merged abcb13a2a with eight library copy changes, repeated verification and published with the shared lock.",
+    "deployment": {
+      "id": "dpl_68twP28toTxHus7bgd84nfUa3HQw",
+      "name": "southbaytoday-org",
+      "readyState": "READY",
+      "state": "READY",
+      "target": "production",
+      "domain": true,
+      "sha": "ad17d9394c90b556adcaf0e4fb3dd88f4ed3be7a",
+      "branch": "main",
+      "ready": 1797328233517,
+      "created": 1797328152464
+    },
+    "ci": [
+      {
+        "conclusion": "success",
+        "details_url": "https://github.com/stephenstanwood/southbaytoday.org/actions/runs/49511746786/job/152428010438",
+        "name": "policy",
+        "status": "completed"
+      },
+      {
+        "conclusion": "success",
+        "details_url": "https://github.com/stephenstanwood/southbaytoday.org/actions/runs/49511746461/job/152428009754",
+        "name": "check",
+        "status": "completed"
+      }
+    ],
+    "productionVerifiedAt": "2026-12-15T09:51:17.490Z"
+  },
+  "watchItems": [
+    "Recheck the two Google exclusions after recrawl and compare Tech and camp clicks over a full window.",
+    "Follow the three city feed failures and the share of traffic reaching old 404s.",
+    "Keep distinct grade, session and site names even when a search title exceeds 70 characters."
+  ],
+  "liveProof": {
+    "observedAt": "2026-12-15T09:51:17.490Z",
+    "origin": "https://southbaytoday.org",
+    "sitemapSize": 4177,
+    "problems": [],
+    "pages": [
+      {
+        "path": "/tech",
+        "status": 200,
+        "canonical": "https://southbaytoday.org/tech",
+        "title": "Silicon Valley Tech Employers and Startup Funding — South Bay Today",
+        "types": [
+          "Organization",
+          "WebSite"
+        ],
+        "changed": true,
+        "sitemap": true
+      },
+      {
+        "path": "/plan/02951e4e",
+        "status": 200,
+        "canonical": "https://southbaytoday.org/plan/02951e4e",
+        "title": "Athena Grill & Catering — May 13, 2026 — South Bay Today",
+        "types": [
+          "Organization",
+          "WebSite"
+        ],
+        "changed": true,
+        "sitemap": true
+      },
+      {
+        "path": "/plan/3ff091df",
+        "status": 200,
+        "canonical": "https://southbaytoday.org/plan/3ff091df",
+        "title": "Second Hole Second Wave: 2026 MFA Thesis Exhibition — May 22, 2026",
+        "types": [
+          "Organization",
+          "WebSite"
+        ],
+        "changed": true,
+        "sitemap": true
+      },
+      {
+        "path": "/newsletters/2026-12-14",
+        "status": 200,
+        "canonical": "https://southbaytoday.org/newsletters/2026-12-14",
+        "title": "South Bay Today — Monday, December 14, 2026",
+        "types": [
+          "Organization",
+          "WebSite"
+        ],
+        "changed": true,
+        "sitemap": true
+      },
+      {
+        "path": "/newsletters/2026-12-01",
+        "status": 200,
+        "canonical": "https://southbaytoday.org/newsletters/2026-12-01",
+        "title": "South Bay Today — Tuesday, December 1, 2026",
+        "types": [
+          "Organization",
+          "WebSite"
+        ],
+        "changed": true,
+        "sitemap": true
+      },
+      {
+        "path": "/camps/2-day-masters-class-with-jose-hernandez-overfelt-high-school-san-jose-ca",
+        "status": 200,
+        "canonical": "https://southbaytoday.org/camps/2-day-masters-class-with-jose-hernandez-overfelt-high-school-san-jose-ca",
+        "title": "2 Day Masters Class with Jose Hernandez, San José summer camp",
+        "types": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList"
+        ],
+        "changed": true,
+        "sitemap": true
+      },
+      {
+        "path": "/camps/2-day-masters-class-with-tony-zuniga-overfelt-high-school-san-jose-ca",
+        "status": 200,
+        "canonical": "https://southbaytoday.org/camps/2-day-masters-class-with-tony-zuniga-overfelt-high-school-san-jose-ca",
+        "title": "2 Day Masters Class with Tony Zuniga, San José summer camp",
+        "types": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList"
+        ],
+        "changed": true,
+        "sitemap": true
+      },
+      {
+        "path": "/camps/2026-holiday-music-whole-day-camp-joyful-melodies-music-school-cupertino-ca-dec-21",
+        "status": 200,
+        "canonical": "https://southbaytoday.org/camps/2026-holiday-music-whole-day-camp-joyful-melodies-music-school-cupertino-ca-dec-21",
+        "title": "2026 Holiday Music Whole Day Camp · Dec 21–24 · Cupertino",
+        "types": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList"
+        ],
+        "changed": true,
+        "sitemap": true
+      },
+      {
+        "path": "/camps/2026-holiday-music-whole-day-camp-joyful-melodies-music-school-cupertino-ca-dec-28",
+        "status": 200,
+        "canonical": "https://southbaytoday.org/camps/2026-holiday-music-whole-day-camp-joyful-melodies-music-school-cupertino-ca-dec-28",
+        "title": "2026 Holiday Music Whole Day Camp · Dec 28–31 · Cupertino",
+        "types": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList"
+        ],
+        "changed": true,
+        "sitemap": true
+      },
+      {
+        "path": "/camps/academic-writing-fiction-writers-communication-academy-san-jose-ca-ages-11-14",
+        "status": 200,
+        "canonical": "https://southbaytoday.org/camps/academic-writing-fiction-writers-communication-academy-san-jose-ca-ages-11-14",
+        "title": "Academic Writing: Fiction Writers · Ages 11–14 · San José",
+        "types": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList"
+        ],
+        "changed": true,
+        "sitemap": true
+      },
+      {
+        "path": "/camps/academic-writing-fiction-writers-communication-academy-san-jose-ca-ages-7-8",
+        "status": 200,
+        "canonical": "https://southbaytoday.org/camps/academic-writing-fiction-writers-communication-academy-san-jose-ca-ages-7-8",
+        "title": "Academic Writing: Fiction Writers · Ages 7–8 · San José",
+        "types": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList"
+        ],
+        "changed": true,
+        "sitemap": true
+      },
+      {
+        "path": "/camps/academic-writing-fiction-writers-communication-academy-san-jose-ca-ages-8-11",
+        "status": 200,
+        "canonical": "https://southbaytoday.org/camps/academic-writing-fiction-writers-communication-academy-san-jose-ca-ages-8-11",
+        "title": "Academic Writing: Fiction Writers · Ages 8–11 · San José",
+        "types": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList"
+        ],
+        "changed": true,
+        "sitemap": true
+      },
+      {
+        "path": "/camps/advanced-training-and-play-vision-volleyball-club-san-jose-ca-grades-7-8-power-league-required",
+        "status": 200,
+        "canonical": "https://southbaytoday.org/camps/advanced-training-and-play-vision-volleyball-club-san-jose-ca-grades-7-8-power-league-required",
+        "title": "Advanced Training and Play · Grades 7–8 Power League Required · San José",
+        "types": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList"
+        ],
+        "changed": true,
+        "sitemap": true
+      },
+      {
+        "path": "/camps/advanced-training-and-play-vision-volleyball-club-san-jose-ca-grades-7-8-power-league-two-years",
+        "status": 200,
+        "canonical": "https://southbaytoday.org/camps/advanced-training-and-play-vision-volleyball-club-san-jose-ca-grades-7-8-power-league-two-years",
+        "title": "Advanced Training and Play · Grades 7–8 Power League Two Years · San José",
+        "types": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList"
+        ],
+        "changed": true,
+        "sitemap": true
+      },
+      {
+        "path": "/camps/advanced-training-and-play-vision-volleyball-club-san-jose-ca-grades-9-12",
+        "status": 200,
+        "canonical": "https://southbaytoday.org/camps/advanced-training-and-play-vision-volleyball-club-san-jose-ca-grades-9-12",
+        "title": "Advanced Training and Play · Grades 9–12 · San José — South Bay Today",
+        "types": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList"
+        ],
+        "changed": true,
+        "sitemap": true
+      },
+      {
+        "path": "/camps/c-coding-game-development-with-unity-santa-clara-university-santa-clara-ca",
+        "status": 200,
+        "canonical": "https://southbaytoday.org/camps/c-coding-game-development-with-unity-santa-clara-university-santa-clara-ca",
+        "title": "C# Coding & Game Development with Unity, Santa Clara summer camp",
+        "types": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "Event"
+        ],
+        "changed": true,
+        "sitemap": true
+      },
+      {
+        "path": "/camps/python-for-kids-beginner-sal-cracolice-building-milpitas-ca",
+        "status": 200,
+        "canonical": "https://southbaytoday.org/camps/python-for-kids-beginner-sal-cracolice-building-milpitas-ca",
+        "title": "Python for Kids: Beginner, Milpitas summer camp — South Bay Today",
+        "types": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList"
+        ],
+        "changed": true,
+        "sitemap": true
+      },
+      {
+        "path": "/camps/writers-workshops-stanford-university-stanford-ca-day",
+        "status": 200,
+        "canonical": "https://southbaytoday.org/camps/writers-workshops-stanford-university-stanford-ca-day",
+        "title": "Writer’s Workshops · Day camp · Stanford — South Bay Today",
+        "types": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "Event"
+        ],
+        "changed": true,
+        "sitemap": true
+      },
+      {
+        "path": "/camps/writers-workshops-stanford-university-stanford-ca-residential",
+        "status": 200,
+        "canonical": "https://southbaytoday.org/camps/writers-workshops-stanford-university-stanford-ca-residential",
+        "title": "Writer’s Workshops · Overnight · Stanford — South Bay Today",
+        "types": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "Event"
+        ],
+        "changed": true,
+        "sitemap": true
+      },
+      {
+        "path": "/",
+        "status": 200,
+        "canonical": "https://southbaytoday.org",
+        "title": "The South Bay Today",
+        "types": [
+          "Organization",
+          "WebSite"
+        ],
+        "changed": false,
+        "sitemap": true
+      },
+      {
+        "path": "/events",
+        "status": 200,
+        "canonical": "https://southbaytoday.org/events",
+        "title": "South Bay Events Today & This Weekend — South Bay Today",
+        "types": [
+          "Organization",
+          "WebSite",
+          "ItemList"
+        ],
+        "changed": false,
+        "sitemap": true
+      },
+      {
+        "path": "/camps",
+        "status": 200,
+        "canonical": "https://southbaytoday.org/camps",
+        "title": "Summer Camps 2027 in Santa Clara County — South Bay Today",
+        "types": [
+          "Organization",
+          "WebSite"
+        ],
+        "changed": false,
+        "sitemap": true
+      },
+      {
+        "path": "/food",
+        "status": 200,
+        "canonical": "https://southbaytoday.org/food",
+        "title": "South Bay Restaurants & Farmers Markets — South Bay Today",
+        "types": [
+          "Organization",
+          "WebSite"
+        ],
+        "changed": false,
+        "sitemap": true
+      },
+      {
+        "path": "/gov",
+        "status": 200,
+        "canonical": "https://southbaytoday.org/gov",
+        "title": "Local Government — South Bay Today",
+        "types": [
+          "Organization",
+          "WebSite"
+        ],
+        "changed": false,
+        "sitemap": true
+      },
+      {
+        "path": "/city/palo-alto",
+        "status": 200,
+        "canonical": "https://southbaytoday.org/city/palo-alto",
+        "title": "Palo Alto — South Bay Today",
+        "types": [
+          "Organization",
+          "WebSite",
+          "ItemList"
+        ],
+        "changed": false,
+        "sitemap": true
+      },
+      {
+        "path": "/newsletters",
+        "status": 200,
+        "canonical": "https://southbaytoday.org/newsletters",
+        "title": "Newsletter archive — South Bay Today",
+        "types": [
+          "Organization",
+          "WebSite"
+        ],
+        "changed": false,
+        "sitemap": true
+      },
+      {
+        "path": "/events/2026-12-19",
+        "status": 200,
+        "canonical": "https://southbaytoday.org/events/2026-12-19",
+        "title": "Events on Saturday, December 19, 2026 — South Bay Today",
+        "types": [
+          "Organization",
+          "WebSite",
+          "ItemList",
+          "BreadcrumbList"
+        ],
+        "changed": false,
+        "sitemap": true
+      },
+      {
+        "path": "/event/2026-12-19-sami-beigi-live-in-san-jose",
+        "status": 200,
+        "canonical": "https://southbaytoday.org/event/2026-12-19-sami-beigi-live-in-san-jose",
+        "title": "Sami Beigi Live in San Jose — Saturday, December 19 — South Bay Today",
+        "types": [
+          "Organization",
+          "WebSite",
+          "WebPage",
+          "Event",
+          "BreadcrumbList"
+        ],
+        "changed": false,
+        "sitemap": true
+      },
+      {
+        "path": "/event/2027-01-06-sharks-vs-stars",
+        "status": 200,
+        "canonical": "https://southbaytoday.org/event/2027-01-06-sharks-vs-stars",
+        "title": "Sharks vs. Stars — Wednesday, January 6 — South Bay Today",
+        "types": [
+          "Organization",
+          "WebSite",
+          "WebPage",
+          "Event",
+          "BreadcrumbList"
+        ],
+        "changed": false,
+        "sitemap": true
+      },
+      {
+        "path": "/camps/operator/palo-alto-junior-museum-zoo",
+        "status": 200,
+        "canonical": "https://southbaytoday.org/camps/operator/palo-alto-junior-museum-zoo",
+        "title": "Palo Alto Junior Museum & Zoo summer camps (2027) — South Bay Today",
+        "types": [
+          "Organization",
+          "WebSite",
+          "BreadcrumbList",
+          "ItemList"
+        ],
+        "changed": false,
+        "sitemap": true
+      }
+    ]
+  },
+  "indexNow": {
+    "at": "2026-12-15T09:52:04.378Z",
+    "endpoint": "https://api.indexnow.org/indexnow",
+    "urls": [
+      "https://southbaytoday.org/tech",
+      "https://southbaytoday.org/plan/02951e4e",
+      "https://southbaytoday.org/plan/3ff091df",
+      "https://southbaytoday.org/newsletters/2026-12-14",
+      "https://southbaytoday.org/newsletters/2026-12-01",
+      "https://southbaytoday.org/camps/2-day-masters-class-with-jose-hernandez-overfelt-high-school-san-jose-ca",
+      "https://southbaytoday.org/camps/2-day-masters-class-with-tony-zuniga-overfelt-high-school-san-jose-ca",
+      "https://southbaytoday.org/camps/2026-holiday-music-whole-day-camp-joyful-melodies-music-school-cupertino-ca-dec-21",
+      "https://southbaytoday.org/camps/2026-holiday-music-whole-day-camp-joyful-melodies-music-school-cupertino-ca-dec-28",
+      "https://southbaytoday.org/camps/academic-writing-fiction-writers-communication-academy-san-jose-ca-ages-11-14",
+      "https://southbaytoday.org/camps/academic-writing-fiction-writers-communication-academy-san-jose-ca-ages-7-8",
+      "https://southbaytoday.org/camps/academic-writing-fiction-writers-communication-academy-san-jose-ca-ages-8-11",
+      "https://southbaytoday.org/camps/advanced-training-and-play-vision-volleyball-club-san-jose-ca-grades-7-8-power-league-required",
+      "https://southbaytoday.org/camps/advanced-training-and-play-vision-volleyball-club-san-jose-ca-grades-7-8-power-league-two-years",
+      "https://southbaytoday.org/camps/advanced-training-and-play-vision-volleyball-club-san-jose-ca-grades-9-12",
+      "https://southbaytoday.org/camps/c-coding-game-development-with-unity-santa-clara-university-santa-clara-ca",
+      "https://southbaytoday.org/camps/python-for-kids-beginner-sal-cracolice-building-milpitas-ca",
+      "https://southbaytoday.org/camps/writers-workshops-stanford-university-stanford-ca-day",
+      "https://southbaytoday.org/camps/writers-workshops-stanford-university-stanford-ca-residential"
+    ],
+    "status": 200,
+    "accepted": true,
+    "note": "One accepted batch of 19 verified changes. Acceptance does not establish indexing."
+  },
+  "postDeployCrawl": {
+    "generatedAt": "2026-12-15T09:51:23.889Z",
+    "sitemapUrls": 4177,
+    "sample": 250,
+    "bySeverity": {
+      "error": 0,
+      "warn": 10,
+      "info": 0
+    },
+    "byCode": {
+      "title-length": 10
+    },
+    "findings": [
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 73 chars",
+        "url": "https://southbaytoday.org/camps/2027-january-advanced-camp-position-player-only-no-pitching-stanford-softball-stadium-stanford-ca",
+        "title": "2027 January Advanced Camp - Position Player Only, NO Pitching · Stanford"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 88 chars",
+        "url": "https://southbaytoday.org/camps/advanced-robotics-and-ai-lab-3d-computer-vision-gpt-and-deep-learning-evodyne-robotics-mountain-view-ca",
+        "title": "Advanced Robotics and AI Lab - 3D Computer Vision, GPT and Deep Learning · Mountain View"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 72 chars",
+        "url": "https://southbaytoday.org/camps/advanced-training-and-play-vision-volleyball-club-san-jose-ca-grades-7-8-power-league-required",
+        "title": "Advanced Training and Play · Grades 7–8 Power League Required · San José"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 73 chars",
+        "url": "https://southbaytoday.org/camps/advanced-training-and-play-vision-volleyball-club-san-jose-ca-grades-7-8-power-league-two-years",
+        "title": "Advanced Training and Play · Grades 7–8 Power League Two Years · San José"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 76 chars",
+        "url": "https://southbaytoday.org/camps/adventures-in-writing-camp-bethel-lutheran-school-cupertino-ca-grades-1-5",
+        "title": "Adventures in Writing Camp · Grades 1–5 · Bethel Lutheran School · Cupertino"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 76 chars",
+        "url": "https://southbaytoday.org/camps/adventures-in-writing-camp-bethel-lutheran-school-cupertino-ca-grades-1-8",
+        "title": "Adventures in Writing Camp · Grades 1–8 · Bethel Lutheran School · Cupertino"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 73 chars",
+        "url": "https://southbaytoday.org/camps/adventures-in-writing-camp-saint-joseph-of-cupertino-school-cupertino-ca",
+        "title": "Adventures in Writing Camp · Saint Joseph of Cupertino School · Cupertino"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 77 chars",
+        "url": "https://southbaytoday.org/camps/ai-and-authorship-a-writer-s-coach-for-creativity-and-ethical-use-harker-middle-school-san-jose-ca",
+        "title": "AI and Authorship: A Writer's Coach for Creativity and Ethical Use · San José"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 73 chars",
+        "url": "https://southbaytoday.org/camps/ai-startup-academy-ai-mil-design-your-startup-vc-pitch-daves-avenue-elementary-school-monte-sereno-ca",
+        "title": "AI Startup Academy - AI/MIL & Design Your Startup VC Pitch · Monte Sereno"
+      },
+      {
+        "severity": "warn",
+        "code": "title-length",
+        "message": "title is 74 chars",
+        "url": "https://southbaytoday.org/camps/all-day-youth-improvement-beg-int-tennis-activities-camp-sunnyvale-tennis-center-sunnyvale-ca",
+        "title": "All-Day Youth Improvement (Beg - Int) Tennis & Activities Camp · Sunnyvale"
+      }
+    ]
+  },
+  "unresolvedWork": [
+    "The required Google reports, five completed inspections and two live tests were saved. One additional inspection was interrupted and is excluded from those counts. No Google sign-in problem was observed.",
+    "After closing the task tab and releasing the lease, the Mini controller refused the next browser session with “app is not defined” and instructed the job to preserve the stop without restarting or changing hosts.",
+    "The remaining work is to verify a fresh Mini browser session, then check Events search and reset, the two Cupertino camp weeks, and Tech filters live. Preserve the completed publication and IndexNow receipt."
+  ],
+  "notifications": {
+    "queued": true,
+    "routed": "MILO",
+    "issue": "The Mini browser controller declined the follow-up session. The repair question is pending. No personal message was sent."
+  },
+  "recordedAt": "2026-12-15T09:55:41.107Z"
+}
