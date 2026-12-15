@@ -126,6 +126,8 @@ async function findInterestingItems(config, meetings, bodyType, bodies = new Map
     ? "These are land-use records. Their verified bodies may be a commission, committee, or Zoning Administrator; use each record's Body label. Focus on development projects, zoning, design review, and land use."
     : "";
 
+  // Longer recovered agendas can surface more proposals than fit in 1,024
+  // tokens. Limit the requested answer while leaving an empty array valid.
   const prompt = `You are reading recent ${config.cityName}, CA civic meeting agendas and minutes.
 ${bodyNote}
 
@@ -149,7 +151,7 @@ MATCH THE SOURCE'S FRAMING — DO NOT NARROW: if a council resolution restricts 
 
 For land use, retain “commercial space” unless the source identifies the proposed use. Existing uses on the site do not describe the proposed space.
 
-DO NOT ASSERT THE BODY UNLESS THE AGENDA SUPPORTS IT: each "Body" label belongs only to its source record. Where a city portal verifier is available, the label has been checked against that record's agenda; otherwise upstream labels may be wrong. Never transfer a body or agenda item between records, even on the same date. If the agenda reads as an advisory recommendation TO the council, do not upgrade it to a council action. Name the body supported by that record, or write it body-neutrally ("Palo Alto is weighing …", "city staff recommended …").
+DO NOT ASSERT THE BODY UNLESS THE AGENDA SUPPORTS IT: each "Body" label belongs only to its source record. Where a city portal verifier is available, the label has been checked against that record's agenda; otherwise upstream labels may be wrong. Never transfer a body or agenda item between records, even on the same date. If the agenda reads as an advisory recommendation TO the council, do not upgrade it to a council action. Name the body supported by that record or use the dated agenda as the subject.
 
 Keep separate items on the same agenda distinct. A committee's review of a future council agenda does not establish that a separate proposal is on that future agenda. Give a future hearing date only when the source explicitly connects it to the proposal.
 
@@ -173,12 +175,14 @@ ${content}
 
 NO FILLER ADJECTIVES: do not call a project "significant", "substantial", "major", "large-scale", "notable", or "important" without saying *why* the resident should care. Do not write "This represents …", "This reflects ongoing …", "This underscores …" — sentences that gesture at significance instead of stating it. If you can't name the concrete reason (jobs, units, location, price tag, who's affected), drop the second sentence. One useful sentence beats two with one of them puffed up.
 
-Return a JSON array (may be empty if nothing is interesting). Each item:
+Return only a JSON array of at most three items across all these meetings. Choose the strongest, most concrete items first. For a past agenda, make the agenda the subject of both the headline and summary. Say what it listed, with the date. Do not use present-tense headline shorthand ("Council hears", "Board to review") or unconfirmed outcomes. Use the source's exact description for an institution or its use.
+
+Each item:
 {
   "sourceRecordId": "ID of the one meeting record supporting this item; never combine records even when they share a date",
   "date": "YYYY-MM-DD",
   "headline": "short plain-English headline (max 12 words, no jargon). NEVER start a number with $; fiscal years like 2026-27 must be written as 'FY 2026-27', not '$2026-27'.",
-  "summary": "1-2 sentences. What happened, why it matters. Written for a resident. NEVER use relative time words (tonight, today, this week) — use date or day name. NEVER admit you don't know what happened ('though specifics weren't provided', 'details weren't clear', 'without more details') — if you would have to, return [] instead. NEVER pad with filler significance language (see NO FILLER ADJECTIVES above)."
+  "summary": "1-2 sentences, at most 45 words. Give the concrete facts the source establishes for a resident. NEVER use relative time words (tonight, today, this week) — use date or day name. NEVER admit you don't know what happened ('though specifics weren't provided', 'details weren't clear', 'without more details') — if you would have to, return [] instead. NEVER pad with filler significance language (see NO FILLER ADJECTIVES above)."
 }
 
 Return [] if nothing is genuinely interesting. Quality over quantity.`;
