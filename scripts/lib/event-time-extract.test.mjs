@@ -93,6 +93,15 @@ test("performance starts outrank parking, box office, and gates opening times", 
   assert.equal(extractTimeFromHtml(page("<p>Box office opens at 3 PM</p>")), null);
 });
 
+test("showtime after a doors time wins on San Jose Jazz pages", () => {
+  const listing = page("<p>Fri, Feb 19 <span>7pm Doors, 8pm showtime (Pacific)</span></p>");
+  assert.equal(extractTimeFromHtml(listing, "2027-02-19"), "8:00 PM");
+  assert.equal(extractTimeFromHtml(page("<p>Doors at 7 PM</p><p>Showtime: 8 PM</p>")), "8:00 PM");
+  const dated = page("<p>February 20, 2027 6:30 PM Doors, 7:30 PM Showtime</p>");
+  assert.equal(extractTimeFromHtml(dated, "2027-02-20"), "7:30 PM");
+  assert.equal(extractTimeFromHtml(dated, "2027-02-19"), null);
+});
+
 test("an hours block is skipped in favor of the event time further down", () => {
   const html = page(`
     <p>Gallery hours: 10 am-5 pm daily.</p>

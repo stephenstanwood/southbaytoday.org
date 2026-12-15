@@ -9853,6 +9853,9 @@ function extractTimeFromHtml(html, eventDate, sourceUrl) {
     .replace(/<style[\s\S]*?<\/style>/gi, " ")
     .replace(/<[^>]+>/g, " ")
     .replace(/\s+/g, " ")
+    // San Jose Jazz writes "7pm Doors, 8pm showtime". Keep the performance
+    // clock next to its date so the dated schedule check still applies.
+    .replace(/\b\d{1,2}(?::[0-5]\d)?\s*[ap]m\s+doors\s*,\s*(\d{1,2}(?::[0-5]\d)?\s*[ap]m)\s+showtime\b/gi, "$1 showtime")
     // Arrival logistics are not performance times. Remove the whole labelled
     // time so neither the label matcher nor the generic fallback can use it.
     .replace(/\b(?:parking(?:\s+(?:lot|garage))?|box\s+office)\s+(?:opens?|starts?|begins?)\s*(?:at|:)?\s*\d{1,2}(?::\d{2})?\s*(?:am|pm)\b/gi, " ");
@@ -9872,6 +9875,8 @@ function extractTimeFromHtml(html, eventDate, sourceUrl) {
   // Prefer an explicit show/start time over earlier doors or gates times.
   const startMatch = matchOutsideBusinessHours(text, /\b(?:starts?|begins?|show(?:time)?|curtain)\s*(?:at|:)?\s*(\d{1,2}(?::\d{2})?\s*(?:am|pm))/gi);
   if (startMatch) return formatHourClock(startMatch);
+  const showtime = matchOutsideBusinessHours(text, /\b(\d{1,2}(?::[0-5]\d)?\s*[ap]m)\s+showtime\b/gi);
+  if (showtime) return formatHourClock(showtime);
   // Time patterns prefixed by labels like "doors at", "opens", "@".
   // Two regexes — `@` doesn't sit at a word boundary so it needs its own pattern.
   const labelMatch = matchOutsideBusinessHours(text, /\b(?:doors|opens?)\s*(?:at|:)?\s*(\d{1,2}(?::\d{2})?\s*(?:am|pm))/gi);

@@ -66,6 +66,49 @@ test("both city-confirmed Makers Markets publish with their source clocks and a 
   }
 });
 
+test("the December finale shares the city market's name and location despite conflicting closing times", () => {
+  const event = {
+    title: "Makers Market Finale", date: "2026-12-18", category: "arts", time: "3:00 PM", endTime: null,
+    url: "https://econdev.mountainview.gov/downtown/makers-market-2026",
+    description: "Shop on Castro Street. The newsletter gives conflicting end times (6 PM or 8 PM), so the end time is left unspecified.",
+  };
+  const listing = applyVerifiedEventFacts(event);
+  assert.equal(listing.title, "Mountain View Makers Market");
+  assert.equal(listing.category, "market");
+  assert.equal(listing.venue, "Castro Street");
+  assert.equal(listing.endTime, null);
+  assert.doesNotMatch(listing.description, /left unspecified/);
+  assert.match(listing.description, /6 PM.*8 PM/);
+  assert.deepEqual(applyVerifiedEventFacts(listing), listing);
+  assert.equal(applyVerifiedEventFacts({ ...event, date: "2026-11-20" }).category, "arts");
+});
+
+test("Sunnyvale's kindergarten readiness workshop is for adults", () => {
+  const event = {
+    url: "https://sunnyvale.libcal.com/event/12716335", date: "2026-12-16",
+    title: "TK and Kindergarten Readiness Parent Workshop", category: "family", kidFriendly: true, audienceAge: "all",
+  };
+  const listing = applyVerifiedEventFacts(event);
+  assert.deepEqual([listing.category, listing.kidFriendly, listing.audienceAge], ["education", false, "adult"]);
+  assert.equal(applyVerifiedEventFacts({ ...event, date: "2026-12-17" }).kidFriendly, true);
+});
+
+test("New Works Fest shows start at 8 PM even with a cached 7 PM doors time", () => {
+  const event = {
+    date: "2027-02-19", url: "https://sanjosejazz.org/events/bennett-roth", time: "7:00 PM", venue: null,
+    attendanceNote: "Current ticket notice.", registration: "full",
+  };
+  for (const url of [event.url, event.url + "/"]) {
+    const listing = applyVerifiedEventFacts({ ...event, url });
+    assert.deepEqual([listing.time, listing.venue, listing.registration], ["8:00 PM", "SJZ Break Room", "full"]);
+    assert.match(listing.costNote, /\$20/);
+    assert.match(listing.attendanceNote, /Current ticket notice.*7 PM/);
+    assert.deepEqual(applyVerifiedEventFacts(listing), listing);
+  }
+  assert.equal(applyVerifiedEventFacts({ ...event, date: "2027-02-20" }).time, "7:00 PM");
+  assert.equal(applyVerifiedEventFacts({ ...event, time: "8:30 PM" }).time, "8:30 PM");
+});
+
 test("the Advent fair publishes the attendee bulletin through inbound normalization", () => {
   const raw = {
     id: "advent-fair", title: "Advent Craft Faire and Supper", cityKey: "los-gatos",

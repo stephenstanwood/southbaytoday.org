@@ -290,6 +290,9 @@ function isOngoingExhibitEvent(event: UpcomingEvent): boolean {
 function normalizedEventCategory(event: UpcomingEvent): string {
   if (ARCHAEOLOGY_STUDENT_SHOWCASE.test(event.title)) return "education";
   if (isLibraryPoetryReading(event.title, event.venue)) return "arts";
+  // The feed uses the organizer's program details. A volunteer tutor or
+  // several rounds of bingo shouldn't change a listing's filter.
+  if (Object.hasOwn(CATEGORY_ACCENT, event.category)) return event.category;
   const text = eventTextBlob(event);
   if (isOngoingExhibitEvent(event)) return "arts";
   if (/\b(yoga|pilates|meditation|mindfulness|wellness|al-anon|worship|volunteer|volunteering)\b/.test(text)) return "community";

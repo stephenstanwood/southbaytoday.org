@@ -12,6 +12,18 @@ import { eventSlugBase } from "../../src/lib/south-bay/eventSlug.ts";
 import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFacts.mjs";
 import { correctSccLibraryAccessibilityContact, libraryEventDetails } from "./library-event-details.mjs";
 
+test("the Civic's revised title keeps Natalia Jiménez's accents, year and permalink", () => {
+  const event = {
+    date: "2027-02-14", source: "San Jose Theaters", title: "Natalia Jimenez - LA Jimenez 2027",
+    blurb: "See Natalia Jiménez perform live at the San Jose Civic as part of her LA Jimenez 2027 show.",
+  };
+  const corrected = polishReviewedEventCopy(event);
+  assert.equal(corrected.title, "Natalia Jiménez — La Jiménez 2027");
+  assert.match(corrected.blurb, /La Jiménez 2027/);
+  assert.equal(eventSlugBase(corrected), eventSlugBase(event));
+  assert.deepEqual(polishReviewedEventCopy(corrected), corrected);
+});
+
 // Full before/after copy from the reviewed feed, not expectations constructed
 // from the repair table. The original audit and incremental evening/night reviews
 // retain complete source copy, attendance conditions, numbers and identifiers.

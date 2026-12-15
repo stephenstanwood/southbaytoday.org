@@ -19,6 +19,24 @@ import { isEventPublishable, showtimeEvidenceMatchesUrl } from "./eventOccurrenc
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, registrationLabel, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("Joyce Ellington's pre-opening screening time stays out of backfill until the library corrects it", async () => {
+  const { isEventTimeBackfillCandidate } = await import("../../../scripts/generate-events.mjs");
+  const event = {
+    date: "2026-12-19", url: "https://sjpl.bibliocommons.com/events/6ada5bb7de300e00451c288c",
+    category: "education", time: "8:00 AM", endTime: "4:30 PM",
+    description: "This movie runs for 105 minutes. Learn more about the move on Imbd. No registration required.",
+  };
+  const listing = applyVerifiedEventFacts(event);
+  assert.deepEqual([listing.time, listing.endTime, listing.category], [null, null, "arts"]);
+  assert.equal(isEventTimeBackfillCandidate(listing), false);
+  assert.match(listing.attendanceNote, /Confirm the screening time/);
+  assert.equal(listing.description, "This movie runs for 105 minutes. No registration required.");
+  assert.deepEqual(applyVerifiedEventFacts(listing), listing);
+  const corrected = applyVerifiedEventFacts({ ...event, time: "2:00 PM" });
+  assert.equal(corrected.time, "2:00 PM");
+  assert.equal(corrected.attendanceStatus, undefined);
+});
+
 test("Willow Glen's December 17 English class keeps its published signup closure in both languages", () => {
   const lesson = "Practica la lectura de textos sencillos y la escritura de oraciones básicas para usar el inglés con más confianza.";
   const reviewedLesson = "Lee textos sencillos y escribe oraciones básicas para ganar confianza al usar el inglés.";

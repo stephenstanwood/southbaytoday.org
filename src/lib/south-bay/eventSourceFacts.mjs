@@ -3753,12 +3753,14 @@ const CORRECTIONS = [
     matches: event => /^https:\/\/paloalto\.bibliocommons\.com\/(?:v2\/)?events\/6afe2cbf0ad4ed003a042e8d\/?$/.test(event.url || ""),
     facts: { title: "Winter Biking Class (VTA)" },
   },
-  // The public calendar and November 18 City Hall newsletter confirm 3–8 PM
-  // on both dates. The old 2 PM start was from the vendor FAQ.
+  // The December 15 bulletin calls the same market the finale and gives two
+  // closing times. Keep the city calendar's name and location across feeds.
+  // https://www.mountainview.gov/Home/Components/Calendar/Event/3903/1029
   // https://econdev.mountainview.gov/downtown/makers-market-2026
   ...["2026-11-20", "2026-12-18"].map(date => ({
     date,
-    matches: event => /^Mountain View Makers Market(?: \(December\))?$/i.test(event.title || "")
+    matches: event => (/^Mountain View Makers Market(?: \(December\))?$/i.test(event.title || "")
+        || (date === "2026-12-18" && event.title === "Makers Market Finale"))
       && event.url === "https://econdev.mountainview.gov/downtown/makers-market-2026",
     facts: {
       title: "Mountain View Makers Market",
@@ -3766,6 +3768,8 @@ const CORRECTIONS = [
       address: "300 block of Castro Street, Mountain View, CA",
       category: "market",
     },
+    copyReplacements: [[/The newsletter gives conflicting end times .*?so the end time is left unspecified\./i,
+      "The city bulletin lists both 6 PM and 8 PM as closing times. Check with the city before going late."]],
   })),
   // The church's public November 18 bulletin distinguishes the fair from the
   // volunteer form. Its calendar publishes the 7 PM finish for the fair.
@@ -8357,6 +8361,21 @@ const CORRECTIONS = [
       attendanceNote: "Free; advance RSVP is required. Doors open at 5:00 PM; the artist talk begins at 6:00 PM.",
     },
   },
+  // Each artist's New Works Fest page lists 7 PM doors, an 8 PM performance
+  // and a $20 ticket including fees. Old backfill entries stored the doors time.
+  ...[
+    ["2027-02-19", "bennett-roth"], ["2027-02-20", "ross-eustis"],
+    ["2027-02-26", "dan-white"], ["2027-02-27", "rhonda-sauce"],
+    ["2027-03-05", "michael-webster"], ["2027-03-06", "martin-perna"],
+  ].map(([date, slug]) => ({
+    date, url: `https://sanjosejazz.org/events/${slug}/`, aliasUrls: [`https://sanjosejazz.org/events/${slug}`],
+    facts: event => ({
+      ...(!event.time || event.time === "7:00 PM" ? { time: "8:00 PM" } : {}),
+      ...(!event.venue ? { venue: "SJZ Break Room", address: "310 S First St, San Jose, CA 95113" } : {}),
+      ...(event.cost == null ? { cost: "paid", costNote: "$20 including fees" } : {}),
+    }),
+    appendAttendanceNote: "Doors open at 7 PM.",
+  })),
   ...SJZ_BREAK_ROOM_2026_OCCURRENCES.map(([date, slug, cost]) => ({
     date, url: `https://sanjosejazz.org/events/${slug}/`,
     facts: { venue: "SJZ Break Room", category: "music", cost },
@@ -11969,6 +11988,29 @@ const CORRECTIONS = [
       blurb: "Columbia University researcher Alexander Nectow discusses heart–brain interactions and cardiovascular dysfunction.",
     },
     appendAttendanceNote: "Stanford's calendar lists this talk as open to everyone. The host describes the series as for Stanford research members, students, and affiliates. Confirm eligibility with the host before registering.",
+  },
+  // Sunnyvale Public Library's December 15 bulletin expressly limits the
+  // readiness workshop to adults, even though its subject is kindergarten.
+  {
+    date: "2026-12-16", url: "https://sunnyvale.libcal.com/event/12716335",
+    facts: { category: "education", kidFriendly: false, audienceAge: "adult" },
+    appendAttendanceNote: "Adults only.",
+  },
+  // The 105-minute film is listed from 8 AM to 4:30 PM. The branch opens
+  // at 10 AM on Saturdays. Leave a corrected source clock alone.
+  // https://www.sjpl.org/locations/joyce-ellington/
+  {
+    date: "2026-12-19",
+    url: "https://sjpl.bibliocommons.com/events/6ada5bb7de300e00451c288c",
+    aliasUrls: ["https://sjpl.bibliocommons.com/v2/events/6ada5bb7de300e00451c288c"],
+    facts: event => ({
+      category: "arts",
+      ...(event.time === "8:00 AM" ? {
+        time: null, endTime: null, attendanceStatus: "needs-confirmation",
+        attendanceNote: "The listed start precedes the branch's Saturday opening. Confirm the screening time with Joyce Ellington Library.",
+      } : {}),
+    }),
+    copyReplacements: [[/\s*Learn more about the move on IMBD\./i, ""]],
   },
   // Joyce Ellington's calendar ends five minutes into the separate play
   // session. Retain both source clocks while the discrepancy persists.

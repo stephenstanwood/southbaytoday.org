@@ -102,6 +102,15 @@ export function libraryEventCategory(event, entities, inferred) {
   if (only === "Community Resources & Support Groups" && /^Adaptive Activities\b/i.test(title)) return "community";
   // Children read to animals at the shelter during this SJPL storytime.
   if (only === "Storytime" && /^Rescue Readers\b/i.test(title)) return "family";
+  // The library subjects distinguish games from instruction for children
+  // and caregivers. Keep the audience labels independent of the activity.
+  // https://sjpl.bibliocommons.com/events/69cad03abf48d63c596d415e
+  if (only === "Games & Family Entertainment" && /^Family Fun Night: Bingo & Prizes$/i.test(title)) return "family";
+  // https://sjpl.bibliocommons.com/events/6aa44419f9ed2e00384fe246
+  if (only === "Learn a Language" && /^Sanskrit for Beginners$/i.test(title)) return "education";
+  // https://sccl.bibliocommons.com/events/6ae39b4a96ec3a003adde88d
+  if (types.includes("Self-Improvement & Parenting") && /^Growing Readers: Early Learning at Home$/i.test(title)
+      && /\bworkshop\b/i.test(text(event.description || definition.description))) return "education";
 
   if (inferred !== "community" && inferred !== "education") return inferred;
   // Finals study rooms appear under Workshops, Jobs & Career and even
@@ -124,6 +133,7 @@ export function libraryEventCategory(event, entities, inferred) {
   if (types.includes("Crafts & Hobbies") && types.every(t => t === "Crafts & Hobbies" || t === "Health & Wellness")
       && /^(?:Teen Craft & Connect|Calabazas Adult Activities: Crafts)$/i.test(title)) return "arts";
   if (types.includes("Crafts & Hobbies") && types.every(t => t === "Crafts & Hobbies" || t === "Winter Holidays")) {
+    if (/^(?:Friendship Bracelets|Mini Canvas Painting for Teens|Jewelry Making for Adults|Friday Fun: Winter Hanging Decorative Bells)$/i.test(title)) return "arts";
     if (/^(?:Christmas Button Making|Coloring for Adults|Teen Voiceover Challenge:)/i.test(title)) return "arts";
     // SJPL supplies the branch suffix and Berryessa's "Craftenoon" spelling before title cleanup.
     if (/^(?:Winter Crafts|Teens Reach Crafternoon: Ornament Decorating)$/i.test(title)

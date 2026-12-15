@@ -14445,7 +14445,8 @@ const EDITS = {
       // The act's own spelling: https://valerieamyband.com/home
       ["Valeire: A Tribute to Amy Winehouse", "Valerie: A Tribute to Amy Winehouse"],
       // The venue's announcement spells the artist and tour name with accents.
-      [/^Natalia Jimenez\. La Jimenez$/gi, "Natalia Jiménez — La Jiménez"],
+      // https://www.sanjose.org/theaters/events/natalia-jimenez-la-jimenez
+      [/^Natalia Jimenez(?:\.| -) La Jimenez( 2027)?$/gi, "Natalia Jiménez — La Jiménez$1"],
       // https://www.nederlanderconcerts.com/event/luka-sulic-1
       [/^Luka Sulic (?:of 2Cellos|\(formerly of 2Cellos\))$/gi, "Luka Sulic (formerly of 2CELLOS)"],
     ],
@@ -14630,6 +14631,7 @@ const EDITS = {
       ],
     ],
     blurb: [
+      ["LA Jimenez 2027", "La Jiménez 2027"],
       [
         "Hear Taiwanese Mandopop singer Jiang Yuheng perform songs from his Looking Back Again tour in a concert hall setting.",
         "Hear Taiwanese Mandopop singer Jiang Yuheng in concert on his Looking Back Again tour.",

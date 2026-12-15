@@ -91,6 +91,23 @@ test("library science activities stay in Education when the project involves art
   assert.equal(inferCategory("Rose STEM Arts & Crafts: Handprint Turkey Cards", "Make a card.", "", "Rose Garden Library"), "arts");
 });
 
+test("library subjects separate a family game from lessons for children and caregivers", () => {
+  const category = (title, types, description, inferred) => {
+    const eventTypes = Object.fromEntries(types.map((name, i) => [i, { name }]));
+    const definition = { title, typeIds: Object.keys(eventTypes), description };
+    return libraryEventCategory({ definition }, { eventTypes }, inferred);
+  };
+  const games = ["Games & Family Entertainment"];
+  assert.equal(category("Family Fun Night: BINGO & Prizes", games, "Play several rounds.", "community"), "family");
+  assert.equal(category("Adult Bingo", games, "Play several rounds.", "community"), "community");
+  assert.equal(category("Sanskrit for Beginners", ["Learn a Language"], "Ages 7–17.", "family"), "education");
+  assert.equal(category("Sanskrit for Beginners", ["Storytime"], "", "family"), "family");
+  const parenting = ["Self-Improvement & Parenting", "Subject Varies: Other Great Events"];
+  const title = "Growing Readers: Early Learning at Home";
+  assert.equal(category(title, parenting, "<p>A free workshop for caregivers.</p>", "family"), "education");
+  assert.equal(category(title, parenting, "A family storytime.", "family"), "family");
+});
+
 test("teen exam study rooms stay in Education across library subject labels", () => {
   for (const [title, name, description] of [
     ["Locked in: Teen Finals Study Space!", "Workshops", "Extra study space and snacks."],
@@ -116,6 +133,10 @@ test("library subject tags distinguish crafts, writing, support and storytime fr
     ["Watercolor Workshop for Adults", ["Arts & Culture", "Crafts, Maker, & DIY"], "education"],
     ["Crafter Dark: DIY eco friendly wrapping paper", ["Crafts, Maker, & DIY"], "community"],
     ["Christmas Button Making", ["Crafts & Hobbies", "Winter Holidays"], "community"],
+    ["Friendship Bracelets", ["Crafts & Hobbies"], "community"],
+    ["Mini Canvas Painting for Teens", ["Crafts & Hobbies"], "community"],
+    ["Jewelry Making for Adults", ["Crafts & Hobbies"], "community"],
+    ["Friday Fun: Winter Hanging Decorative Bells", ["Crafts & Hobbies", "Winter Holidays"], "community"],
     ["Winter Crafts", ["Crafts & Hobbies", "Winter Holidays"], "community"],
     ["Friday Crafternoons at Joyce Ellington Branch Library ", ["Crafts & Hobbies"], "community"],
     ["Friday Crafternoons", ["Crafts & Hobbies"], "community"],
@@ -149,6 +170,7 @@ test("library subject tags distinguish crafts, writing, support and storytime fr
   assert.equal(category("Knit-Alongs", ["Crafts, Maker, & DIY"], "community"), "community");
   assert.equal(category("Teen Craft & Connect", ["Crafts & Hobbies", "STEAM"], "education"), "education");
   assert.equal(category("Winter Crafts", ["Winter Holidays"], "community"), "community");
+  assert.equal(category("Friendship Bracelets", ["Crafts & Hobbies", "STEAM"], "education"), "education");
   assert.equal(category("Friday Crafternoons", ["Crafts & Hobbies", "STEAM"], "education"), "education");
   assert.equal(category("Teens Reach Meeting", ["Crafts & Hobbies"], "community"), "community");
   assert.equal(category("Cricut Open Lab", ["Crafts & Hobbies"], "education"), "education");

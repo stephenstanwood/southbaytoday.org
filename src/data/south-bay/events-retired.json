@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-15T21:17:58.003Z",
+  "updatedAt": "2026-12-15T21:27:47.498Z",
   "retainDays": 90,
-  "count": 9300,
+  "count": 9301,
   "entries": [
     {
       "slug": "2026-09-16-a-gentleman-s-guide-to-love-and-murder",
@@ -193050,23 +193050,21 @@
       }
     },
     {
-      "slug": "2026-12-18-mountain-view-makers-market",
-      "retiredAt": "2026-12-15T21:17:58.003Z",
+      "slug": "2026-12-18-makers-market-finale",
+      "retiredAt": "2026-12-15T21:27:47.498Z",
       "event": {
-        "id": "inbound-e62a7bce37909f07",
-        "title": "Mountain View Makers Market",
+        "id": "inbound-9547b3e80cab5dce",
+        "title": "Makers Market Finale",
         "date": "2026-12-18",
         "time": "3:00 PM",
-        "endTime": "8:00 PM",
-        "venue": "Castro Street",
-        "address": "300 block of Castro Street, Mountain View, CA",
+        "address": "200 & 300 Blocks of Castro Street, Downtown Mountain View",
         "city": "mountain-view",
         "url": "https://econdev.mountainview.gov/downtown/makers-market-2026",
-        "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/event-images/mountain-view-makers-market-castro-street-mountain-view-1796344972932-280.webp",
-        "blurb": "Shop for holiday gifts from more than 50 South Bay artisans and watch live craft demonstrations along Castro Street.",
-        "description": "This holiday gift market on downtown Castro Street features 50+ South Bay artisans, new items to browse, and live craft demonstrations.",
+        "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/event-images/makers-market-finale--mountain-view-1797369476988-280.webp",
+        "blurb": "Browse handmade items and holiday gifts from local makers and artists along the Castro Street Pedestrian Mall.",
+        "description": "Final event of the 2026 Makers Market pilot series, with local makers and artists selling handmade items and holiday gifts on the Castro Street Pedestrian Mall. The newsletter gives conflicting end times (6:00 p.m. in the article, 8:00 p.m. in the flyer and event list), so the end time is left unspecified.",
         "kidFriendly": false,
-        "category": "market",
+        "category": "arts",
         "source": "City Newsletter"
       }
     },
@@ -193342,6 +193340,28 @@
         "kidFriendly": false,
         "category": "music",
         "source": "San Jose Theaters"
+      }
+    },
+    {
+      "slug": "2026-12-19-saturday-showtime-edward-scissorhands",
+      "retiredAt": "2026-12-15T21:27:06.590Z",
+      "event": {
+        "id": "sjpl-6ada5bb7de300e00451c288c",
+        "title": "Saturday Showtime: Edward Scissorhands",
+        "date": "2026-12-19",
+        "time": "8:00 AM",
+        "endTime": "4:30 PM",
+        "venue": "Joyce Ellington Library",
+        "address": "491 E. Empire St San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6ada5bb7de300e00451c288c",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/7f37c26a6181db35afd1d952e0a0911d/sjplbe_edscissor.png",
+        "blurb": "Watch a free screening of Edward Scissorhands, the fairy tale of a gentle artificial man with scissors for hands in a pastel suburb.",
+        "description": "Join us for a free screening of Edward Scissorhands. In this modern fairy tale, Edward, a gentle artificial man with scissors for hands, descends from his gothic mansion to a pastel, surreal suburban paradise. Follow Edward on his journey, finding beauty and kindness amidst a conformist and judgmental community. This movie is rated PG-13 and runs for 105 minutes. Learn more about the move on Imbd. No registration required. This event is part of the library's Winter Holidays and Christmas celebrations.",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "education",
+        "source": "San Jose Public Library"
       }
     },
     {
