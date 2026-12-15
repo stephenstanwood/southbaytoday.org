@@ -103,6 +103,7 @@ const ALMADEN_TECH_HELP_COPY = [
 // https://sjpl.bibliocommons.com/v2/events/69f10f4bfb87a3c2e2ac6ff4
 // https://sjpl.bibliocommons.com/v2/events/69f10f4bfb87a3c2e2ac6ff8
 // https://sjpl.bibliocommons.com/v2/events/69f10f4bfb87a3c2e2ac6ff9
+// https://sjpl.bibliocommons.com/v2/events/69f10f4bfb87a3c2e2ac6ffa
 const ALMADEN_CONFLICTING_BOOKING_COPY = [
   [
     "The Almaden Branch offers 30-minute tech help appointments.",
@@ -4466,14 +4467,17 @@ const CORRECTIONS = [
     ["2026-12-09", "69f10f4bfb87a3c2e2ac6ff6"],
     ["2026-12-15", "69f10f4bfb87a3c2e2ac6ff8"],
     ["2026-12-16", "69f10f4bfb87a3c2e2ac6ff9"],
+    ["2026-12-17", "69f10f4bfb87a3c2e2ac6ffa"],
   ].map(([date, id]) => ({
     date,
     url: `https://sjpl.bibliocommons.com/events/${id}`,
     aliasUrls: [`https://sjpl.bibliocommons.com/v2/events/${id}`],
     copyReplacements: [
       ...ALMADEN_TECH_HELP_COPY, ...ALMADEN_CONFLICTING_BOOKING_COPY,
-      // The eResources FAQ confirms Consumer Reports is currently unavailable.
-      ...(date >= "2026-12-08" ? [
+      // Keep the earlier outage edits scoped to the reviewed listings.
+      // SJPL now lists Consumer Reports through Flipster, despite the older FAQ.
+      // https://www.sjpl.org/resource/consumer-reports/
+      ...(date >= "2026-12-08" && date <= "2026-12-16" ? [
         [/\bAccessing and searching Consumer Reports;\s*/i, ""],
         [/ online or search Consumer Reports\./i, " online."],
         [/, reading the New York Times and the San Jose Mercury News online, or accessing and searching Consumer Reports\./i,

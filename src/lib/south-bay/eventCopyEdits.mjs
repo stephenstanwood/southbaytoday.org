@@ -2814,6 +2814,10 @@ const EDITS = {
         /^(The Almaden Branch offers one-on-one tech help by appointment\.(?: .*?\.)?) (?:Appointments are required|By appointment only)\.(?= |$)/g,
         "$1",
       ],
+      // Apply the program's official spelling after matching the branch's service list.
+      // https://www.sjpl.org/digital-skills/
+      ["You can also work through a Digital Skills Building Pathways lesson.",
+        "You can also work through a Digital Skill Building Pathways lesson."],
       [
         "Bring your imagination to life with digital art. We will explore creative tools and techniques using the popular Sketchbook app. " +
           "We will learn to use Sketchbook, a beginner drawing app for the iPad. This is a fun class for students to bring their imagination " +

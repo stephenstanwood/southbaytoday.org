@@ -166,7 +166,8 @@ export function libraryEventDetails(event, entities = {}) {
   // An optional appointment must not hide the condition on walk-up access.
   // Select only that sentence, since unused booking directions can name a
   // different branch and the source may HTML-encode its paragraph breaks.
-  const signupSentences = text(instructions).split(/(?<=[.!?])\s+/);
+  const signupText = text(instructions);
+  const signupSentences = signupText.split(/(?<=[.!?])\s+/);
   const walkUpCaveats = signupSentences
     .filter((sentence) => /\b(?:drop[-\s]?ins?|walk[-\s]?ins?)\b[^.!?]*\b(?:availability|space|capacity)\b/i.test(sentence));
   // Read only public signup instructions. The separate instructionsToAttend
@@ -195,11 +196,27 @@ export function libraryEventDetails(event, entities = {}) {
     .filter((sentence) => /^(?:sign up|register) and pick up a copy\b/i.test(sentence)
       || /^(?:please visit|drop by) the adult reference desk\b.*\bto (?:register|sign up for the meeting) and pick up a copy\b/i.test(sentence)
       || /^(?:please )?(?:sign up|register) in[- ]person\b.*\breference desk\b/i.test(sentence));
-  const attendanceNote = uniqueSentences([
+  let attendanceNote = uniqueSentences([
     ...attendanceParagraphs, ...arrivalInstructions, ...walkUpCaveats, ...externalSignup, ...bookPickup,
   ]);
+  let description = stripHtml(String(html).replace(/<!--[^]*?-->/g, ""), { preserveLists: true });
+  // The public signup panel is lost after ingestion. Check both sides of
+  // Almaden's recurring conflict here so new dates with consistent rules pass through.
+  // https://sjpl.bibliocommons.com/v2/events/69f10f4bfb87a3c2e2ac6ffa
+  const duration = "At the Almaden Branch you can make a 30-minute appointment to assist you with:";
+  const weeklyLimit = "Limit to one appointment per week per person.";
+  if (/^Digital Skills: One-on-One Tech Help for Seniors$/i.test(event.title || definition.title || "")
+      && signupText.includes("15- or 30-minute session with our staff. Only one appointment per day, please.")
+      && description.includes(duration) && description.includes(weeklyLimit)) {
+    description = description.replace(duration, "At the Almaden Branch, you can make an appointment for assistance with:")
+      .replace(weeklyLimit, "").replace(/\s+/g, " ").trim();
+    attendanceNote = uniqueSentences([
+      attendanceNote.replace(weeklyLimit, ""),
+      "Confirm session length and how often you can book with Almaden Library.",
+    ]);
+  }
   return {
-    description: stripHtml(String(html).replace(/<!--[^]*?-->/g, ""), { preserveLists: true }),
+    description,
     ...(sourceAudiences.length ? { sourceAudiences } : {}),
     ...(attendanceNote ? { attendanceNote } : {}),
   };

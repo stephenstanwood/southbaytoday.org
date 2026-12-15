@@ -1975,7 +1975,7 @@ test("library and community events keep revised hours, age limits and signup det
     const revise = text => text.replace(before, after) + " Check in at the front desk.";
     const event = { ...row.events[0], source: row.source, description: revise(row.refreshed) };
     assert.ok(event.description.includes(after));
-    assert.deepEqual(polishReviewedEventCopy(event), { ...event, description: revise(row.reviewed) });
+    assert.deepEqual(polishReviewedEventCopy(event), { ...event, description: revise(latestReviewedCopy(row)) });
   }
   const sale = libraryAndCommunityEvents.cases.find(row => row.source === "Palo Alto City Library");
   const changed = { source: sale.source, description: sale.refreshed.replace("masks are suggested", "masks are required") };
@@ -2871,6 +2871,38 @@ test("Almaden's source facts and copy survive description normalization", () => 
     assert.deepEqual(polishReviewedEventCopy(verified), { ...verified, title, description: reviewed });
     assert.equal(verified.registration, event.registration);
   }
+});
+
+test("Almaden tech help reconciles the conflicting signup panel before it drops out of the feed", () => {
+  const row = techHelpTrailsAndShows.cases.find(row => row.events[0].id === "sjpl-69f10f4bfb87a3c2e2ac6ffa");
+  const listing = { ...row.events[0], source: row.source, registration: "appointment-only" };
+  const panel = "Please call or stop by the Almaden Branch Library to book a 15- or&nbsp;30-minute session with our staff. Only one appointment per day, please.";
+  const description = december5EveningFixture.cases[0].beforeFacts.replace(" Book an Appointment", "</p><p>Book an Appointment");
+  const details = instructions => libraryEventDetails({ definition: {
+    title: listing.title, description, registrationInfo: { instructions },
+  } });
+  const publish = event => polishReviewedEventCopy(applyVerifiedEventFacts(event));
+  const fresh = details(panel);
+  // New occurrence IDs must be covered only when both conflicting instructions recur.
+  const future = { ...listing, date: "2027-01-07", id: "sjpl-new", url: "https://sjpl.bibliocommons.com/events/new" };
+  const retained = "Appointments are required. Each person can book one appointment per week. For questions or to book, call (408) 808-3040 or email ab.sjpl@sjlibrary.org.";
+  for (const event of [
+    { ...future, description: polishDescription(fresh.description), attendanceNote: polishAttendanceNote(fresh.attendanceNote) },
+    { ...listing, description: row.refreshed, attendanceNote: retained },
+    { ...listing, url: listing.url.replace("/events/", "/v2/events/"), description: row.reviewed, attendanceNote: retained },
+  ]) {
+    const checked = publish(event);
+    assert.doesNotMatch(checked.description + checked.attendanceNote, /per (day|week)|\d+-minute|Boundless|Hoopla/i);
+    assert.match(checked.description, /Consumer Reports.*Digital Skill Building Pathways lesson/);
+    assert.match(checked.attendanceNote, /Appointments are required.*808-3040.*ab\.sjpl@sjlibrary\.org.*Confirm session length/);
+    assert.equal(checked.registration, "appointment-only");
+    assert.deepEqual(publish(checked), checked);
+  }
+  const agreed = details("Book a 30-minute session. Limit to one appointment per week per person.");
+  assert.match(agreed.description, /30-minute appointment.*one appointment per week/);
+  assert.doesNotMatch(agreed.attendanceNote, /Confirm session length/);
+  const revised = { ...future, description: row.refreshed, attendanceNote: retained, registration: "closed" };
+  assert.deepEqual(applyVerifiedEventFacts(revised), revised);
 });
 
 test("Almaden appointment copy states the requirement once and keeps the confirmed contacts", () => {
