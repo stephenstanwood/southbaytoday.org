@@ -5427,6 +5427,11 @@ const EDITS = {
           "can help with basic tasks and more advanced troubleshooting.",
       ],
       [
+        "They can help with basic tasks and more advanced troubleshooting. Free. No registration or appointment is required. " +
+          "Just drop by and ask for help.",
+        "Drop in for free help with basic tasks or more advanced troubleshooting. No registration or appointment is required.",
+      ],
+      [
         "Build up your knowledge and boost your confidence with technology! Learn the essentials for your work and personal life. Learn how " +
           "computers work, what common tech terms mean, and how to handle everyday tasks and work with files. Use your own device or borrow " +
           "one of ours during the program!",
@@ -6206,9 +6211,19 @@ const EDITS = {
         "Celebrate the winter holiday season with free crafts while supplies last. No registration required.",
       ],
       [
+        "Celebrate the winter holiday season with free crafts while supplies last. No registration required.",
+        "Make free winter crafts while supplies last. No registration is required.",
+      ],
+      [
         "The Friends of the Village Square Library will be hosting a book sale in the front lobby area. " +
           "All proceeds directly benefit Village Square Library's events and programs.",
         "The Friends of the Village Square Library will hold a book sale in the front lobby. " +
+          "All proceeds support Village Square Library's events and programs.",
+      ],
+      [
+        "The Friends of the Village Square Library will hold a book sale in the front lobby. " +
+          "All proceeds support Village Square Library's events and programs. Cash only.",
+        "The Friends of the Village Square Library will hold a cash-only book sale in the front lobby. " +
           "All proceeds support Village Square Library's events and programs.",
       ],
       [
@@ -6241,6 +6256,10 @@ const EDITS = {
       [
         "Make winter holiday crafts at the library on a Friday afternoon, with no registration required while supplies last.",
         "Make winter holiday crafts at the library on Friday afternoon while supplies last. No registration required.",
+      ],
+      [
+        "Make winter holiday crafts at the library on Friday afternoon while supplies last. No registration required.",
+        "Make winter holiday crafts at the library on Friday afternoon while supplies last. No registration is required.",
       ],
       [
         "Make hands-on projects alongside other adults at this Friday midday library craft program, where each month brings a different project.",
@@ -7324,6 +7343,7 @@ const EDITS = {
   },
   "Kepler's Books": {
     description: [
+      ["The Eq School", "The EQ School"],
       [
         "In Deep Unlearning, Timnit Gebru, one of the most prominent voices in the world speaking truth to power, chronicles",
         "In Deep Unlearning, Timnit Gebru chronicles",
@@ -7331,6 +7351,12 @@ const EDITS = {
       [
         /Join leadership and organizational development expert Linda Keegan and The E[Qq] School founder, Genny Rumancik, to explore why\./g,
         "Join Linda Keegan, an expert in leadership and organizational development, and Genny Rumancik, founder of The EQ School, to explore why.",
+      ],
+      [
+        "Technical expertise gets you to the top, but emotional intelligence makes you a great leader. " +
+          "Join Linda Keegan, an expert in leadership and organizational development, and Genny Rumancik, founder of The EQ School, to explore why.",
+        "Linda Keegan and Genny Rumancik discuss how technical expertise helps people advance and why effective leaders need emotional intelligence. " +
+          "Keegan specializes in leadership and organizational development. Rumancik founded The EQ School.",
       ],
       [
         "Yongey Mingyur Rinpoche, world-renowned meditation teacher and founder of the Tergar Mandala of organizations, " +
@@ -7402,6 +7428,12 @@ const EDITS = {
       ["discusses A World of Difference, his", 'discusses "A World of Difference," his'],
       ["Fowler returns with Otter Music, a", 'Fowler returns with "Otter Music," a'],
       [
+        'Fowler returns with "Otter Music," a luminous, emotionally resonant story set along the shimmering Santa Cruz coast. ' +
+          "It follows a marine researcher grappling with whether ecosystems—and people—can truly be saved.",
+        'Fowler returns with "Otter Music." Set on the Santa Cruz coast, the story follows a marine researcher ' +
+          "who wonders whether ecosystems and people can be saved.",
+      ],
+      [
         "Paulina Borsook joins Nerd Reich author and podcaster Gil Durán, a longtime champion of her work, for a " +
           "conversation moderated by Angie Coiro at Kepler's. Take a step back with these two battle-worn Silicon Valley " +
           "veterans.",
@@ -7424,6 +7456,14 @@ const EDITS = {
         "In conversation with Alvin E. Roth, Basil Baccouche tells the story of Stanford heart transplant pioneer Norman Shumway.",
       ],
       [
+        "In conversation with Alvin E. Roth, Basil Baccouche tells the story of Stanford heart transplant pioneer Norman Shumway.",
+        "Basil Baccouche talks with Alvin E. Roth about Norman Shumway, the Stanford doctor who pioneered the heart transplant.",
+      ],
+      [
+        "Hear Gil Durán and Paulina Borsook swap Silicon Valley stories in conversation with moderator Angie Coiro on Tuesday evening.",
+        "Gil Durán and Paulina Borsook swap Silicon Valley stories on Tuesday evening. Angie Coiro moderates.",
+      ],
+      [
         "Hear Timnit Gebru talk with Haben Girma about Deep Unlearning and her path as a refugee in STEM.",
         "In conversation with Haben Girma, Timnit Gebru discusses \"Deep Unlearning\" and her experiences as a refugee in STEM.",
       ],
@@ -7432,6 +7472,10 @@ const EDITS = {
           "recruiting brilliant, immature geniuses.",
         "Heather Cairns talks with Charlie Ayers about her early jobs and her experience recruiting talent as Google's fourth " +
           "employee.",
+      ],
+      [
+        "Heather Cairns talks with Charlie Ayers about her early jobs and her experience recruiting talent as Google's fourth employee.",
+        "Heather Cairns, Google's fourth employee, talks with Charlie Ayers about her early jobs and how she recruited for the company.",
       ],
       [
         "Hear leadership expert Linda Keegan and The EQ School founder Genny Rumancik explain why emotional intelligence makes a great leader.",
@@ -9780,6 +9824,10 @@ const EDITS = {
       ],
       // After the book and author spelling fixes, leave credits and quoted excerpts intact.
       [/\breading (Spy Ring|Happy Town|Mexikid|Book Scavenger) by /g, 'reading "$1" by '],
+      [
+        /The Page Turners Book Club is for children in grades (\d+–\d+)\. This month we are reading /g,
+        "The Page Turners Book Club for grades $1 will read ",
+      ],
       ["the novel True Grit by ", 'the novel "True Grit" by '],
       ["discuss Orbital by ", 'discuss "Orbital" by '],
       ["book is A Beautiful Blue Death by ", 'book is "A Beautiful Blue Death" by '],
@@ -11045,6 +11093,14 @@ const EDITS = {
           "flexibility and a better sense of balance through slow, gentle movement.",
         "In this weekly class, you'll learn the basic principles and philosophy of Tai Chi. You'll practice slow, gentle " +
           "movements to improve your flexibility and balance.",
+      ],
+      [
+        "Join us for Tai Chi sessions with Nelson Ng! In this weekly class, you'll learn the basic principles and philosophy of Tai Chi.",
+        "Nelson Ng teaches the basic principles and philosophy of Tai Chi in this weekly class.",
+      ],
+      [
+        /Nelson started learning Chen's Tai Chi in (\d{4}) from Master Gene Chen, who was a disciple of Grandmaster Feng Zhi Qiang\. Nelson has been teaching since (\d{4})\./g,
+        "In $1, Ng began studying Chen's Tai Chi with Master Gene Chen, a disciple of Grandmaster Feng Zhi Qiang. Ng has been teaching since $2.",
       ],
       [
         "This class is free and open to beginners as well as those who have previous Tai Chi experience. People of all ages " +

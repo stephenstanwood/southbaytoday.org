@@ -602,6 +602,8 @@ const librarySessions = JSON.parse(readFileSync(new URL("./fixtures/reviewed-eve
 audits.push(librarySessions);
 const classesAndPerformances = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-15-classes-and-performances.json", import.meta.url)));
 audits.push(classesAndPerformances);
+const libraryAndAuthorTalks = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-15-library-and-author-talks.json", import.meta.url)));
+audits.push(libraryAndAuthorTalks);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -1535,6 +1537,39 @@ test("bookstore and library copy keeps updated discounts, dates, age limits, and
   }
 });
 
+test("revised library signup and payment terms supersede the reviewed wording", () => {
+  for (const [before, after] of [
+    ["No registration or appointment is required.", "An appointment is required."],
+    ["No registration required.", "Register in advance."],
+    ["Cash only.", "Cash or card."],
+  ]) {
+    const rows = libraryAndAuthorTalks.cases.filter(row => row.refreshed.includes(before));
+    assert.ok(rows.length, before);
+    for (const { source, field, refreshed, events } of rows) {
+      const event = { ...events[0], source, [field]: refreshed.replace(before, after) };
+      assert.deepEqual(polishReviewedEventCopy(event), event);
+    }
+  }
+});
+
+test("updated book selections, class dates and speaker details survive the display edits", () => {
+  for (const [before, after] of [
+    ['"Book Scavenger" by Jennifer Chambliss Bertman', '"The Wild Robot" by Peter Brown'],
+    ["1989", "1990"],
+    ["2014", "2016"],
+    ["Tuesday evening", "Wednesday morning"],
+    ["Alvin E. Roth", "another guest"],
+    ["Genny Rumancik", "a guest speaker"],
+    ["Santa Cruz coast", "Monterey coast"],
+  ]) {
+    const row = libraryAndAuthorTalks.cases.find(row => row.refreshed.includes(before));
+    assert.ok(row, before);
+    const event = { ...row.events[0], source: row.source, [row.field]: row.refreshed.replace(before, after) };
+    const copy = polishReviewedEventCopy(event)[row.field];
+    assert.ok(copy.includes(after) && !copy.includes(before), copy);
+  }
+});
+
 test("new library terms in either language supersede the reviewed class details", () => {
   for (const [before, after] of [
     ["Free. Bilingual.", "Materials cost $5. Bilingual."],
@@ -2322,7 +2357,7 @@ test("reviewed event descriptions preserve registration and walk-in signals", ()
     ...concertsAndLibraryWorkshops.cases, ...techHelpTrailsAndShows.cases, ...almadenBooking.cases, ...libraryNotes.cases,
     ...libraryWorkshopsAndCupertino.cases, ...libraryProgramsAndRibbonCutting.cases, ...december14Evening.cases,
     ...lateLibrary.cases, ...workshopSignup.cases, ...readingPartnersSpanish.cases, ...vietnameseLibrary.cases,
-    ...libraryClasses.cases, ...classesAndPerformances.cases,
+    ...libraryClasses.cases, ...classesAndPerformances.cases, ...libraryAndAuthorTalks.cases,
   ].filter(r => r.field === "description")) {
     for (const occurrence of row.events) {
       const event = { ...occurrence, source: row.source, description: row.refreshed };
@@ -2798,7 +2833,7 @@ test("December 11–15 copy survives a second normalization pass and stays with 
     ...concertsAndLibraryWorkshops.cases, ...techHelpTrailsAndShows.cases, ...almadenBooking.cases, ...libraryNotes.cases,
     ...libraryWorkshopsAndCupertino.cases, ...libraryProgramsAndRibbonCutting.cases, ...december14Evening.cases,
     ...lateLibrary.cases, ...workshopSignup.cases, ...readingPartnersSpanish.cases, ...vietnameseLibrary.cases,
-    ...libraryAndSportsBlurbs.cases, ...libraryClasses.cases, ...classesAndPerformances.cases,
+    ...libraryAndSportsBlurbs.cases, ...libraryClasses.cases, ...classesAndPerformances.cases, ...libraryAndAuthorTalks.cases,
   ]) {
     const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(other), other);
@@ -4437,9 +4472,8 @@ test("Kepler's Fowler listing keeps the setting attached to the story after refr
     "a luminous, emotionally resonant story of a marine researcher grappling with whether ecosystems—and people—can " +
     "truly be saved, set along the shimmering Santa Cruz coast.";
   const expectedDescription =
-    "New York Times bestselling author and Man Booker Prize finalist Karen Joy Fowler returns with \"Otter Music,\" " +
-    "a luminous, emotionally resonant story set along the shimmering Santa Cruz coast. It follows a marine researcher " +
-    "grappling with whether ecosystems—and people—can truly be saved.";
+    "New York Times bestselling author and Man Booker Prize finalist Karen Joy Fowler returns with \"Otter Music.\" " +
+    "Set on the Santa Cruz coast, the story follows a marine researcher who wonders whether ecosystems and people can be saved.";
   const event = { source: "Kepler's Books", cost: "paid", description: polishDescription(sourceDescription) };
   const reviewed = polishReviewedEventCopy(event);
   assert.deepEqual(reviewed, { ...event, description: expectedDescription });
