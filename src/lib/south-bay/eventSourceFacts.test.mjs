@@ -19,6 +19,60 @@ import { isEventPublishable, showtimeEvidenceMatchesUrl } from "./eventOccurrenc
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, registrationLabel, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("library book sale previews need evidence of used or donated stock", () => {
+  const event = {
+    source: "San Jose Public Library", title: "Friends of the Village Square Library Lobby Book Sale",
+    venue: "Village Square Library", description: "Book sale in the front lobby. Cash only.",
+  };
+  for (const detail of ["used", "secondhand", "donated"]) {
+    const blurb = "Browse " + detail + " books in the library lobby.";
+    assert.equal(eventCopyFactConflict(blurb, { ...event, blurb }), "unsupported book sale inventory");
+    assert.equal(eventCopyFactConflict(blurb, { ...event, description: blurb }), null);
+    assert.equal(eventCopyFactConflict(blurb, { ...event, title: "Book Club" }), null);
+  }
+  assert.equal(eventCopyFactConflict("Shop the cash-only book sale in the front lobby.", event), null);
+  assert.equal(eventCopyFactConflict("Village Square Library hosts a book sale. A different store sells used books.", event), null);
+});
+
+test("Joyce Ellington preserves the calendar and play schedule only while their end times differ", () => {
+  const event = {
+    date: "2026-12-18", title: "Baby Lapsit Storytime", time: "12:15 PM", endTime: "12:45 PM",
+    url: "https://sjpl.bibliocommons.com/events/6ac02753de300e004517d2ac",
+    description: "Lapsit Storytime: 12:15 to 12:40 p.m. Stay & Play: 12:40 p.m. to 1:15 p.m.",
+    attendanceNote: "Space is limited.",
+  };
+  for (const description of [event.description, event.description.replaceAll(": ", " runs from ")]) {
+    const result = applyVerifiedEventFacts({ ...event, description });
+    assert.equal(result.endTime, event.endTime);
+    assert.equal(result.attendanceStatus, "needs-confirmation");
+    assert.match(result.attendanceNote, /^Space is limited\..*12:45 PM.*12:40 PM.*1:15 PM/);
+    assert.deepEqual(applyVerifiedEventFacts(result), result);
+  }
+  for (const change of [
+    { date: "2026-12-25" }, { endTime: "1:15 PM" }, { url: event.url + "0" },
+    { description: event.description.replace("1:15", "12:45") },
+  ]) {
+    const updated = { ...event, ...change };
+    assert.deepEqual(applyVerifiedEventFacts(updated), updated);
+  }
+});
+
+test("the December adult DIY listing drops only the two outdated project lists", () => {
+  const fixture = JSON.parse(readFileSync(new URL("../../../scripts/lib/fixtures/reviewed-event-copy-2026-12-14-late-library.json", import.meta.url)));
+  const row = fixture.cases.find(r => r.field === "description" && r.events[0].title.includes("Adult DIY"));
+  for (const description of [row.refreshed, row.reviewed]) {
+    const event = { ...row.events[0], source: row.source, description };
+    const fixed = applyVerifiedEventFacts(event);
+    assert.doesNotMatch(fixed.description, /\/26 - |confeti|Confetti/);
+    assert.match(fixed.description, /Gratis.*294-1237.*Sala Comunitaria.*Free.*294-1237.*Community Room/);
+    assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+    for (const change of [{ date: "2026-10-30" }, { description: "12/18/26 - Updated project. Free." }]) {
+      const updated = { ...event, ...change };
+      assert.deepEqual(applyVerifiedEventFacts(updated), updated);
+    }
+  }
+});
+
 test("library blurbs need evidence for small groups and one-on-one instruction", () => {
   for (const [source, title, venue, description, blurb] of [
     ["Santa Clara County Library", "ESL Conversation Club", "Campbell Library",

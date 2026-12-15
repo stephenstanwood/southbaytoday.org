@@ -11922,6 +11922,17 @@ const CORRECTIONS = [
     },
     appendAttendanceNote: "Stanford's calendar lists this talk as open to everyone. The host describes the series as for Stanford research members, students, and affiliates. Confirm eligibility with the host before registering.",
   },
+  // Joyce Ellington's calendar ends five minutes into the separate play
+  // session. Retain both source clocks while the discrepancy persists.
+  // https://sjpl.bibliocommons.com/v2/events/6ac02753de300e004517d2ac
+  {
+    date: "2026-12-18",
+    matches: event => /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/6ac02753de300e004517d2ac\/?$/.test(event.url || "")
+      && event.time === "12:15 PM" && event.endTime === "12:45 PM"
+      && /Lapsit Storytime(?::| runs from)? 12:15 to 12:40 p\.?m\.?[.;]? Stay & Play(?::| runs from)? 12:40 p\.?m\.? to 1:15 p\.?m\b/i.test(event.description || ""),
+    facts: { attendanceStatus: "needs-confirmation" },
+    appendAttendanceNote: "The library calendar lists a 12:45 PM end time. The program lists storytime until 12:40 PM and Stay & Play until 1:15 PM. Confirm the finish with Joyce Ellington Library.",
+  },
   // The dated SCCLD event page supplies the signup opening and branch address.
   {
     date: "2026-12-16",
@@ -12140,6 +12151,13 @@ const FAMILY_GAME_ZONE_SEPTEMBER_ROOM = /\s*\b(?:The Friday, September 18 event 
 const FOPAL_UNVERIFIED_COUNT = /\b(?:over\s+)?70,?000\+?\s+(?=(?:new and gently used |used )?(?:books|items)\b)/gi;
 
 function staleEventCopyFor(event) {
+  // Both languages on the Dec 18 workshop list only August–October projects.
+  // Keep signup and entrance instructions and any newly published activity.
+  // https://sjpl.bibliocommons.com/v2/events/69443a592c65973d00134b9e
+  if (event?.date === "2026-12-18" && event.venue === "Biblioteca Latinoamericana Branch Library"
+      && /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/69443a592c65973d00134b9e\/?$/.test(event.url || "")) {
+    return /\s*\b(?:28\/08\/26 - Decora velas con servilletas; 25\/09\/26 - Impresión Solar; 30\/10\/26 - Decora artículos de fiesta con confeti|08\/28\/26 - Decorative Candles with Napkins; 09\/25\/26 - Sun Printing; 10\/30\/26 - Confetti Party Ware)[.;]?/gi;
+  }
   // Calabazas reused October's craft list on the December 16 teen program.
   // https://sjpl.bibliocommons.com/v2/events/6a945bfc29a7dd0d6747c754
   if (event?.date === "2026-12-16" && event.venue === "Calabazas Library"
@@ -13130,6 +13148,17 @@ const ACTIVITY_TAIL = /\s+\b(?:for|at|on|in|with|from|starting|beginning)\b.*$/i
 export function eventCopyFactConflict(text, event) {
   const copy = String(text || "");
   const source = sourceText(event);
+  // A fundraiser alone establishes neither the condition nor the origin
+  // of the books. Village Square's cached previews have claimed both.
+  // https://sjpl.bibliocommons.com/v2/events/6a7a4253b44674e2601d0637
+  if (event?.source === "San Jose Public Library" && /\bbook sale\b/i.test(event.title || "")) {
+    for (const detail of [/\b(?:used|second[- ]?hand|pre[- ]?owned) books?\b/gi, /\bdonated books?\b/gi]) {
+      if (source.match(detail)) continue;
+      for (const claim of copy.matchAll(detail)) {
+        if (claimAppliesToEvent(copy, claim.index, event)) return "unsupported book sale inventory";
+      }
+    }
+  }
   // Limited space, a tutor or help from a librarian doesn't establish group size.
   // Campbell's signup cap is 30. The same previews recur under new event IDs.
   // https://sccl.bibliocommons.com/events/6b108743492d0100ecea7b43

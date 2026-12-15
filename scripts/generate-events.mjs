@@ -3188,6 +3188,10 @@ function polishDescription(text) {
   const kept = sentences.filter((s) => {
     const trimmed = s.trim();
     if (!trimmed) return false;
+    // A named branch and an offline signup method are actionable even after
+    // links are stripped. Vineland's Cricut lab gives both in this sentence.
+    // https://sjpl.bibliocommons.com/v2/events/6944505e8d33cc4900c6294b
+    if (/^(?:please )?call or (?:stop by|visit) (?:the )?[\p{L} '’.-]+ Library to register in advance[.!]?$/iu.test(trimmed)) return true;
     return !BOILERPLATE_SENTENCE_PATTERNS.some((re) => re.test(trimmed));
   });
 

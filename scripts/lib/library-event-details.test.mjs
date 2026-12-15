@@ -659,6 +659,18 @@ test("availability notices and Spanish appointments retain the organizer's atten
   assert.equal(libraryEventDetails({ definition: { description: `<p>${closure}</p>` } }).attendanceNote, closure);
 });
 
+test("description cleanup keeps offline branch signup directions and drops bare signup links", async () => {
+  const { polishDescription } = await import("../generate-events.mjs");
+  const directions = "Call or stop by the Vineland Library to register in advance.";
+  const { description } = libraryEventDetails({ definition: {
+    description: "<p>Registration required.&nbsp;" + directions + "<strong>&nbsp;</strong></p><p>Register here.</p>",
+  } });
+  const result = polishDescription(description);
+  assert.equal(result, "Registration required. " + directions);
+  assert.equal(polishDescription(result), result);
+  assert.equal(polishDescription("Space is limited. Register in advance."), "Space is limited.");
+});
+
 test("Edenvale volunteer signup preserves the confirmed phone number alongside check-in", () => {
   const getNote = (phone, provider) => libraryEventDetails({ definition: {
     description: "<p>Must arrive by 4:45 p.m. to sign in.</p><p>For more information, please call 408-808-3036.</p>",
