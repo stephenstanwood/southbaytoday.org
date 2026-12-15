@@ -2,7 +2,7 @@
  "schema": 1,
  "region": "santa-clara-county-ca",
  "regionName": "Santa Clara County",
- "dataCommit": "20545eab15c8",
+ "dataCommit": "1ad70131e113",
  "checkedThrough": "2026-12-14",
  "counts": {
   "programs": 1975,
@@ -3173,15 +3173,19 @@
      {
       "label": "Regular session price. July 6–9, 10 a.m.–1 p.m. or 2:30–5:30 p.m. · Full refund for cancellations received by May 13, 2027 at 11:59 p.m. PT",
       "cents": 45000
+     },
+     {
+      "label": "Early registration through December 30, 2026. July 6–9, 10 a.m.–1 p.m. or 2:30–5:30 p.m.",
+      "cents": 39900
      }
     ]
    },
    "summaryPrice": [
-    45000,
+    39900,
     45000,
     "week"
    ],
-   "weeklyCents": 45000,
+   "weeklyCents": 39900,
    "hours": [
     "10 a.m.–1 p.m.",
     "2:30–5:30 p.m."
@@ -3194,7 +3198,7 @@
    ],
    "url": "https://www.evodyneacademy.com/product-page/3d-design-and-3d-printing-for-robotics",
    "urlIndex": 22,
-   "checked": "2026-12-01",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      22,
@@ -3210,7 +3214,7 @@
     ],
     "address": [
      23,
-     "2026-11-25"
+     "2026-12-14"
     ],
     "ages": [
      23,
@@ -3226,11 +3230,11 @@
     ],
     "dates": [
      22,
-     "2026-11-29"
+     "2026-12-14"
     ],
     "price": [
      22,
-     "2026-12-01"
+     "2026-12-14"
     ],
     "registration": [
      22,
@@ -8001,7 +8005,7 @@
     "unit": "session",
     "rates": [
      {
-      "label": "June 28–July 2, 10 a.m.–1 p.m. or July 26–30, 2:30–5:30 p.m. · Full refund for cancellations received by May 13, 2027 at 11:59 p.m. PT",
+      "label": "June 28–July 2, 2:30–5:30 p.m. or July 26–30, 10 a.m.–1 p.m. · Full refund for cancellations received by May 13, 2027 at 11:59 p.m. PT",
       "cents": 76600
      }
     ]
@@ -8013,8 +8017,8 @@
    ],
    "weeklyCents": 76600,
    "hours": [
-    "10 a.m.–1 p.m.",
-    "2:30–5:30 p.m."
+    "2:30–5:30 p.m.",
+    "10 a.m.–1 p.m."
    ],
    "halfDay": true,
    "registration": null,
@@ -8024,7 +8028,7 @@
    ],
    "url": "https://www.evodyneacademy.com/product-page/advanced-robotics-ai-lab-3d-computer-vision-gpt-deep-learning",
    "urlIndex": 83,
-   "checked": "2026-12-09",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      83,
@@ -8040,7 +8044,7 @@
     ],
     "address": [
      23,
-     "2026-11-25"
+     "2026-12-14"
     ],
     "ages": [
      23,
@@ -8056,11 +8060,11 @@
     ],
     "dates": [
      83,
-     "2026-11-29"
+     "2026-12-14"
     ],
     "price": [
      83,
-     "2026-11-30"
+     "2026-12-14"
     ],
     "registration": [
      83,
@@ -10469,7 +10473,7 @@
    ],
    "url": "https://www.hongyunart.com/camps/apr-spring-break-camp-airdry-clay-foam-clay-spfr2-465wm",
    "urlIndex": 116,
-   "checked": "2026-12-03",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      116,
@@ -10485,15 +10489,15 @@
     ],
     "address": [
      116,
-     "2026-12-03"
+     "2026-12-14"
     ],
     "ages": [
      116,
-     "2026-12-03"
+     "2026-12-14"
     ],
     "season": [
      116,
-     "2026-12-03"
+     "2026-12-14"
     ],
     "term": [
      116,
@@ -10501,19 +10505,19 @@
     ],
     "dates": [
      116,
-     "2026-12-03"
+     "2026-12-14"
     ],
     "price": [
      116,
-     "2026-12-03"
+     "2026-12-14"
     ],
     "registration": [
      116,
-     "2026-12-03"
+     "2026-12-14"
     ],
     "financialAid": [
      116,
-     "2026-12-03"
+     "2026-12-14"
     ],
     "topics": [
      116,
@@ -10594,7 +10598,7 @@
    ],
    "url": "https://www.hongyunart.com/camps/apr-spring-break-camp-airdry-clay-foam-clay-spfr2-465wm-5a6sh",
    "urlIndex": 117,
-   "checked": "2026-12-03",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      117,
@@ -10610,15 +10614,15 @@
     ],
     "address": [
      117,
-     "2026-12-03"
+     "2026-12-14"
     ],
     "ages": [
      117,
-     "2026-12-03"
+     "2026-12-14"
     ],
     "season": [
      117,
-     "2026-12-03"
+     "2026-12-14"
     ],
     "term": [
      117,
@@ -10626,19 +10630,19 @@
     ],
     "dates": [
      117,
-     "2026-12-03"
+     "2026-12-14"
     ],
     "price": [
      117,
-     "2026-12-03"
+     "2026-12-14"
     ],
     "registration": [
      117,
-     "2026-12-03"
+     "2026-12-14"
     ],
     "financialAid": [
      117,
-     "2026-12-03"
+     "2026-12-14"
     ],
     "topics": [
      117,
@@ -10719,7 +10723,7 @@
    ],
    "url": "https://www.hongyunart.com/camps/apr-spring-break-camp-airdry-clay-foam-clay-spfr2",
    "urlIndex": 118,
-   "checked": "2026-12-03",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      118,
@@ -10735,15 +10739,15 @@
     ],
     "address": [
      118,
-     "2026-12-03"
+     "2026-12-14"
     ],
     "ages": [
      118,
-     "2026-12-03"
+     "2026-12-14"
     ],
     "season": [
      118,
-     "2026-12-03"
+     "2026-12-14"
     ],
     "term": [
      118,
@@ -10751,19 +10755,19 @@
     ],
     "dates": [
      118,
-     "2026-12-03"
+     "2026-12-14"
     ],
     "price": [
      118,
-     "2026-12-03"
+     "2026-12-14"
     ],
     "registration": [
      118,
-     "2026-12-03"
+     "2026-12-14"
     ],
     "financialAid": [
      118,
-     "2026-12-03"
+     "2026-12-14"
     ],
     "topics": [
      118,
@@ -13319,7 +13323,7 @@
    ],
    "url": "https://7edu.org/shop/algebra-1-to-algebra-2-bridge-2027-summer-boot-camp-161",
    "urlIndex": 147,
-   "checked": "2026-12-02",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      147,
@@ -13335,15 +13339,15 @@
     ],
     "address": [
      147,
-     "2026-11-29"
+     "2026-12-14"
     ],
     "ages": [
      147,
-     "2026-11-25"
+     "2026-12-14"
     ],
     "season": [
      147,
-     "2026-12-02"
+     "2026-12-14"
     ],
     "term": [
      147,
@@ -13351,19 +13355,19 @@
     ],
     "dates": [
      147,
-     "2026-12-02"
+     "2026-12-14"
     ],
     "price": [
      147,
-     "2026-12-02"
+     "2026-12-14"
     ],
     "registration": [
      147,
-     "2026-11-25"
+     "2026-12-14"
     ],
     "financialAid": [
      147,
-     "2026-11-25"
+     "2026-12-14"
     ],
     "topics": [
      147,
@@ -13539,7 +13543,7 @@
    ],
    "url": "https://7edu.org/shop/algebra-2-to-precalculus-bridge-2027-summer-boot-camp-162",
    "urlIndex": 149,
-   "checked": "2026-12-02",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      149,
@@ -13555,15 +13559,15 @@
     ],
     "address": [
      149,
-     "2026-11-29"
+     "2026-12-14"
     ],
     "ages": [
      149,
-     "2026-11-25"
+     "2026-12-14"
     ],
     "season": [
      149,
-     "2026-12-02"
+     "2026-12-14"
     ],
     "term": [
      149,
@@ -13571,19 +13575,19 @@
     ],
     "dates": [
      149,
-     "2026-12-02"
+     "2026-12-14"
     ],
     "price": [
      149,
-     "2026-12-02"
+     "2026-12-14"
     ],
     "registration": [
      149,
-     "2026-11-25"
+     "2026-12-14"
     ],
     "financialAid": [
      149,
-     "2026-11-25"
+     "2026-12-14"
     ],
     "topics": [
      149,
@@ -16979,11 +16983,11 @@
    ],
    "url": "https://www.starkidsafterschool.org/event-details/anibots-2",
    "urlIndex": 179,
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      179,
-     "2026-12-10"
+     "2026-12-14"
     ],
     "operator": [
      179,
@@ -16995,15 +16999,15 @@
     ],
     "address": [
      179,
-     "2026-12-13"
+     "2026-12-14"
     ],
     "ages": [
      179,
-     "2026-12-13"
+     "2026-12-14"
     ],
     "season": [
      179,
-     "2026-12-10"
+     "2026-12-14"
     ],
     "term": [
      179,
@@ -17011,11 +17015,11 @@
     ],
     "dates": [
      179,
-     "2026-12-13"
+     "2026-12-14"
     ],
     "price": [
      179,
-     "2026-12-13"
+     "2026-12-14"
     ],
     "registration": [
      179,
@@ -17023,7 +17027,7 @@
     ],
     "financialAid": [
      178,
-     "2026-11-29"
+     "2026-12-14"
     ],
     "topics": [
      179,
@@ -17031,7 +17035,7 @@
     ],
     "url": [
      179,
-     "2026-12-10"
+     "2026-12-14"
     ]
    }
   },
@@ -17331,7 +17335,7 @@
    ],
    "url": "https://7edu.org/shop/ap-biology-preview-2027-summer-boot-camp-165",
    "urlIndex": 181,
-   "checked": "2026-12-02",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      181,
@@ -17347,15 +17351,15 @@
     ],
     "address": [
      181,
-     "2026-11-29"
+     "2026-12-14"
     ],
     "ages": [
      181,
-     "2026-11-25"
+     "2026-12-14"
     ],
     "season": [
      181,
-     "2026-12-02"
+     "2026-12-14"
     ],
     "term": [
      181,
@@ -17363,19 +17367,19 @@
     ],
     "dates": [
      181,
-     "2026-12-02"
+     "2026-12-14"
     ],
     "price": [
      181,
-     "2026-12-02"
+     "2026-12-14"
     ],
     "registration": [
      181,
-     "2026-11-25"
+     "2026-12-14"
     ],
     "financialAid": [
      181,
-     "2026-11-25"
+     "2026-12-14"
     ],
     "topics": [
      181,
@@ -17438,7 +17442,7 @@
    ],
    "url": "https://7edu.org/shop/ap-calculus-preview-2027-summer-boot-camp-163",
    "urlIndex": 182,
-   "checked": "2026-12-02",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      182,
@@ -17454,15 +17458,15 @@
     ],
     "address": [
      182,
-     "2026-11-29"
+     "2026-12-14"
     ],
     "ages": [
      182,
-     "2026-11-25"
+     "2026-12-14"
     ],
     "season": [
      182,
-     "2026-12-02"
+     "2026-12-14"
     ],
     "term": [
      182,
@@ -17470,19 +17474,19 @@
     ],
     "dates": [
      182,
-     "2026-12-02"
+     "2026-12-14"
     ],
     "price": [
      182,
-     "2026-12-02"
+     "2026-12-14"
     ],
     "registration": [
      182,
-     "2026-11-25"
+     "2026-12-14"
     ],
     "financialAid": [
      182,
-     "2026-11-25"
+     "2026-12-14"
     ],
     "topics": [
      182,
@@ -17546,7 +17550,7 @@
    ],
    "url": "https://7edu.org/shop/ap-physics-1-preview-2027-summer-boot-camp-164",
    "urlIndex": 183,
-   "checked": "2026-12-02",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      183,
@@ -17562,15 +17566,15 @@
     ],
     "address": [
      183,
-     "2026-11-29"
+     "2026-12-14"
     ],
     "ages": [
      183,
-     "2026-11-25"
+     "2026-12-14"
     ],
     "season": [
      183,
-     "2026-12-02"
+     "2026-12-14"
     ],
     "term": [
      183,
@@ -17578,19 +17582,19 @@
     ],
     "dates": [
      183,
-     "2026-12-02"
+     "2026-12-14"
     ],
     "price": [
      183,
-     "2026-12-02"
+     "2026-12-14"
     ],
     "registration": [
      183,
-     "2026-11-25"
+     "2026-12-14"
     ],
     "financialAid": [
      183,
-     "2026-11-25"
+     "2026-12-14"
     ],
     "topics": [
      183,
@@ -30141,11 +30145,11 @@
    ],
    "url": "https://www.starkidsafterschool.org/event-details/battlebots-2",
    "urlIndex": 266,
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      266,
-     "2026-12-10"
+     "2026-12-14"
     ],
     "operator": [
      266,
@@ -30157,15 +30161,15 @@
     ],
     "address": [
      266,
-     "2026-12-13"
+     "2026-12-14"
     ],
     "ages": [
      266,
-     "2026-12-13"
+     "2026-12-14"
     ],
     "season": [
      266,
-     "2026-12-10"
+     "2026-12-14"
     ],
     "term": [
      266,
@@ -30173,11 +30177,11 @@
     ],
     "dates": [
      266,
-     "2026-12-13"
+     "2026-12-14"
     ],
     "price": [
      266,
-     "2026-12-13"
+     "2026-12-14"
     ],
     "registration": [
      266,
@@ -30185,7 +30189,7 @@
     ],
     "financialAid": [
      178,
-     "2026-11-29"
+     "2026-12-14"
     ],
     "topics": [
      266,
@@ -30193,7 +30197,7 @@
     ],
     "url": [
      266,
-     "2026-12-10"
+     "2026-12-14"
     ]
    }
   },
@@ -37280,7 +37284,7 @@
    ],
    "url": "https://www.evodyneacademy.com/product-page/build-an-advanced-mobile-manipulator-robot-part-3",
    "urlIndex": 311,
-   "checked": "2026-12-09",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      311,
@@ -37296,7 +37300,7 @@
     ],
     "address": [
      23,
-     "2026-11-25"
+     "2026-12-14"
     ],
     "ages": [
      23,
@@ -37312,11 +37316,11 @@
     ],
     "dates": [
      311,
-     "2026-11-29"
+     "2026-12-14"
     ],
     "price": [
      311,
-     "2026-11-30"
+     "2026-12-14"
     ],
     "registration": [
      311,
@@ -37397,7 +37401,7 @@
    ],
    "url": "https://www.evodyneacademy.com/product-page/build-a-robotic-arm-with-arduino-and-raspberry-pi-part2",
    "urlIndex": 312,
-   "checked": "2026-12-09",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      312,
@@ -37413,7 +37417,7 @@
     ],
     "address": [
      23,
-     "2026-11-25"
+     "2026-12-14"
     ],
     "ages": [
      23,
@@ -37429,11 +37433,11 @@
     ],
     "dates": [
      312,
-     "2026-11-29"
+     "2026-12-14"
     ],
     "price": [
      312,
-     "2026-11-30"
+     "2026-12-14"
     ],
     "registration": [
      312,
@@ -46268,11 +46272,11 @@
    ],
    "url": "https://www.starkidsafterschool.org/event-details/carbots-2-0",
    "urlIndex": 373,
-   "checked": "2026-12-10",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      373,
-     "2026-12-10"
+     "2026-12-14"
     ],
     "operator": [
      373,
@@ -46284,15 +46288,15 @@
     ],
     "address": [
      373,
-     "2026-12-10"
+     "2026-12-14"
     ],
     "ages": [
      373,
-     "2026-12-10"
+     "2026-12-14"
     ],
     "season": [
      373,
-     "2026-12-10"
+     "2026-12-14"
     ],
     "term": [
      373,
@@ -46300,11 +46304,11 @@
     ],
     "dates": [
      373,
-     "2026-12-10"
+     "2026-12-14"
     ],
     "price": [
      373,
-     "2026-12-10"
+     "2026-12-14"
     ],
     "registration": [
      373,
@@ -46312,7 +46316,7 @@
     ],
     "financialAid": [
      178,
-     "2026-12-02"
+     "2026-12-14"
     ],
     "topics": [
      373,
@@ -46320,7 +46324,7 @@
     ],
     "url": [
      373,
-     "2026-12-10"
+     "2026-12-14"
     ]
    }
   },
@@ -46391,11 +46395,11 @@
    ],
    "url": "https://www.starkidsafterschool.org/event-details/carbots-2",
    "urlIndex": 374,
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      374,
-     "2026-12-10"
+     "2026-12-14"
     ],
     "operator": [
      374,
@@ -46407,15 +46411,15 @@
     ],
     "address": [
      374,
-     "2026-12-13"
+     "2026-12-14"
     ],
     "ages": [
      374,
-     "2026-12-13"
+     "2026-12-14"
     ],
     "season": [
      374,
-     "2026-12-10"
+     "2026-12-14"
     ],
     "term": [
      374,
@@ -46423,11 +46427,11 @@
     ],
     "dates": [
      374,
-     "2026-12-13"
+     "2026-12-14"
     ],
     "price": [
      374,
-     "2026-12-13"
+     "2026-12-14"
     ],
     "registration": [
      374,
@@ -46435,7 +46439,7 @@
     ],
     "financialAid": [
      178,
-     "2026-11-29"
+     "2026-12-14"
     ],
     "topics": [
      374,
@@ -46443,7 +46447,7 @@
     ],
     "url": [
      374,
-     "2026-12-10"
+     "2026-12-14"
     ]
    }
   },
@@ -62990,7 +62994,7 @@
    ],
    "url": "https://siliconvalley.clubscikidz.com/summer-camps/digital-art-and-animation/",
    "urlIndex": 495,
-   "checked": "2026-12-09",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      496,
@@ -63006,11 +63010,11 @@
     ],
     "address": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "ages": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "season": [
      496,
@@ -63026,7 +63030,7 @@
     ],
     "price": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "registration": [
      496,
@@ -63560,7 +63564,7 @@
    ],
    "url": "https://7edu.org/shop/digital-sat-8-day-all-in-one-2027-summer-boot-camp-128",
    "urlIndex": 500,
-   "checked": "2026-12-09",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      500,
@@ -63580,11 +63584,11 @@
     ],
     "ages": [
      500,
-     "2026-11-25"
+     "2026-12-14"
     ],
     "season": [
      500,
-     "2026-12-02"
+     "2026-12-14"
     ],
     "term": [
      500,
@@ -63592,19 +63596,19 @@
     ],
     "dates": [
      500,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "price": [
      500,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "registration": [
      500,
-     "2026-11-25"
+     "2026-12-14"
     ],
     "financialAid": [
      500,
-     "2026-11-25"
+     "2026-12-14"
     ],
     "topics": [
      500,
@@ -67434,11 +67438,11 @@
    ],
    "url": "https://www.starkidsafterschool.org/event-details/ecobots-2-0",
    "urlIndex": 529,
-   "checked": "2026-12-10",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      529,
-     "2026-12-10"
+     "2026-12-14"
     ],
     "operator": [
      529,
@@ -67450,15 +67454,15 @@
     ],
     "address": [
      529,
-     "2026-12-10"
+     "2026-12-14"
     ],
     "ages": [
      529,
-     "2026-12-10"
+     "2026-12-14"
     ],
     "season": [
      529,
-     "2026-12-10"
+     "2026-12-14"
     ],
     "term": [
      529,
@@ -67466,11 +67470,11 @@
     ],
     "dates": [
      529,
-     "2026-12-10"
+     "2026-12-14"
     ],
     "price": [
      529,
-     "2026-12-10"
+     "2026-12-14"
     ],
     "registration": [
      529,
@@ -67478,7 +67482,7 @@
     ],
     "financialAid": [
      178,
-     "2026-12-02"
+     "2026-12-14"
     ],
     "topics": [
      529,
@@ -67486,7 +67490,7 @@
     ],
     "url": [
      529,
-     "2026-12-10"
+     "2026-12-14"
     ]
    }
   },
@@ -67557,11 +67561,11 @@
    ],
    "url": "https://www.starkidsafterschool.org/event-details/ecobots-2",
    "urlIndex": 530,
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      530,
-     "2026-12-10"
+     "2026-12-14"
     ],
     "operator": [
      530,
@@ -67573,15 +67577,15 @@
     ],
     "address": [
      530,
-     "2026-12-13"
+     "2026-12-14"
     ],
     "ages": [
      530,
-     "2026-12-13"
+     "2026-12-14"
     ],
     "season": [
      530,
-     "2026-12-10"
+     "2026-12-14"
     ],
     "term": [
      530,
@@ -67589,11 +67593,11 @@
     ],
     "dates": [
      530,
-     "2026-12-13"
+     "2026-12-14"
     ],
     "price": [
      530,
-     "2026-12-13"
+     "2026-12-14"
     ],
     "registration": [
      530,
@@ -67601,7 +67605,7 @@
     ],
     "financialAid": [
      178,
-     "2026-11-29"
+     "2026-12-14"
     ],
     "topics": [
      530,
@@ -67609,7 +67613,7 @@
     ],
     "url": [
      530,
-     "2026-12-10"
+     "2026-12-14"
     ]
    }
   },
@@ -69307,7 +69311,7 @@
    ],
    "url": "https://www.evodyneacademy.com/product-page/complete-elite-track-build-an-ai-robotic-arm-and-mobile-manipulator",
    "urlIndex": 535,
-   "checked": "2026-12-09",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      535,
@@ -69323,7 +69327,7 @@
     ],
     "address": [
      23,
-     "2026-11-28"
+     "2026-12-14"
     ],
     "ages": [
      23,
@@ -69339,11 +69343,11 @@
     ],
     "dates": [
      535,
-     "2026-11-29"
+     "2026-12-14"
     ],
     "price": [
      535,
-     "2026-12-01"
+     "2026-12-14"
     ],
     "registration": [
      535,
@@ -69436,7 +69440,7 @@
    ],
    "url": "https://www.evodyneacademy.com/product-page/complete-elite-track-build-an-ai-robotic-arm-and-mobile-manipulator",
    "urlIndex": 535,
-   "checked": "2026-12-09",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      535,
@@ -69452,7 +69456,7 @@
     ],
     "address": [
      23,
-     "2026-11-28"
+     "2026-12-14"
     ],
     "ages": [
      23,
@@ -69468,11 +69472,11 @@
     ],
     "dates": [
      535,
-     "2026-11-29"
+     "2026-12-14"
     ],
     "price": [
      535,
-     "2026-12-01"
+     "2026-12-14"
     ],
     "registration": [
      535,
@@ -69960,7 +69964,7 @@
    ],
    "url": "https://siliconvalley.clubscikidz.com/summer-camps/emergency-medicine/",
    "urlIndex": 536,
-   "checked": "2026-12-09",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      496,
@@ -69976,11 +69980,11 @@
     ],
     "address": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "ages": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "season": [
      496,
@@ -69996,7 +70000,7 @@
     ],
     "price": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "registration": [
      496,
@@ -70615,7 +70619,7 @@
    ],
    "url": "https://siliconvalley.clubscikidz.com/summer-camps/emergency-vet/",
    "urlIndex": 537,
-   "checked": "2026-12-09",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      496,
@@ -70631,11 +70635,11 @@
     ],
     "address": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "ages": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "season": [
      496,
@@ -70651,7 +70655,7 @@
     ],
     "price": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "registration": [
      496,
@@ -73912,7 +73916,7 @@
    ],
    "url": "https://www.evodyneacademy.com/product-page/evodog-build-an-advanced-quadruped-robot-part-2",
    "urlIndex": 549,
-   "checked": "2026-12-09",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      549,
@@ -73928,7 +73932,7 @@
     ],
     "address": [
      23,
-     "2026-11-25"
+     "2026-12-14"
     ],
     "ages": [
      23,
@@ -73944,11 +73948,11 @@
     ],
     "dates": [
      549,
-     "2026-11-29"
+     "2026-12-14"
     ],
     "price": [
      549,
-     "2026-11-30"
+     "2026-12-14"
     ],
     "registration": [
      549,
@@ -79583,7 +79587,7 @@
    ],
    "url": "https://siliconvalley.clubscikidz.com/summer-camps/forensic-detective/",
    "urlIndex": 577,
-   "checked": "2026-12-09",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      496,
@@ -79599,11 +79603,11 @@
     ],
     "address": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "ages": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "season": [
      496,
@@ -79619,7 +79623,7 @@
     ],
     "price": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "registration": [
      496,
@@ -86463,7 +86467,7 @@
    ],
    "url": "https://www.evodyneacademy.com/product-page/genesis-track-build-an-advanced-quadruped-robot-dog",
    "urlIndex": 621,
-   "checked": "2026-12-09",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      621,
@@ -86479,7 +86483,7 @@
     ],
     "address": [
      23,
-     "2026-11-28"
+     "2026-12-14"
     ],
     "ages": [
      23,
@@ -86495,11 +86499,11 @@
     ],
     "dates": [
      621,
-     "2026-11-29"
+     "2026-12-14"
     ],
     "price": [
      621,
-     "2026-12-01"
+     "2026-12-14"
     ],
     "registration": [
      621,
@@ -86592,7 +86596,7 @@
    ],
    "url": "https://www.evodyneacademy.com/product-page/genesis-track-build-an-advanced-quadruped-robot-dog",
    "urlIndex": 621,
-   "checked": "2026-12-09",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      621,
@@ -86608,7 +86612,7 @@
     ],
     "address": [
      23,
-     "2026-11-28"
+     "2026-12-14"
     ],
     "ages": [
      23,
@@ -86624,11 +86628,11 @@
     ],
     "dates": [
      621,
-     "2026-11-29"
+     "2026-12-14"
     ],
     "price": [
      621,
-     "2026-12-01"
+     "2026-12-14"
     ],
     "registration": [
      621,
@@ -89116,6 +89120,11 @@
       "label": "New or returning student, additional sibling enrolled same week",
       "cents": 44700,
       "kind": "discount"
+     },
+     {
+      "label": "Multi-week discount for current AP Studio Art or College Portfolio students, Dec 21–23 and Dec 28–30",
+      "cents": 41400,
+      "kind": "discount"
      }
     ]
    },
@@ -89131,7 +89140,7 @@
    ],
    "url": "https://www.hongyunart.com/camps/apr-spring-break-camp-airdry-clay-foam-clay-spfr2-8bl8e-9xbpe-msjk7",
    "urlIndex": 640,
-   "checked": "2026-12-03",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      640,
@@ -89147,15 +89156,15 @@
     ],
     "address": [
      640,
-     "2026-12-03"
+     "2026-12-14"
     ],
     "ages": [
      640,
-     "2026-12-03"
+     "2026-12-14"
     ],
     "season": [
      640,
-     "2026-12-03"
+     "2026-12-14"
     ],
     "term": [
      640,
@@ -89163,19 +89172,19 @@
     ],
     "dates": [
      640,
-     "2026-12-03"
+     "2026-12-14"
     ],
     "price": [
      640,
-     "2026-12-03"
+     "2026-12-14"
     ],
     "registration": [
      640,
-     "2026-12-03"
+     "2026-12-14"
     ],
     "financialAid": [
      640,
-     "2026-12-03"
+     "2026-12-14"
     ],
     "topics": [
      640,
@@ -101601,11 +101610,11 @@
    ],
    "url": "https://www.starkidsafterschool.org/event-details/cupertino-summer-intro-to-robotics-6-7-6-11-2027-grades-1-2-or-grades-3-6",
    "urlIndex": 718,
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      718,
-     "2026-12-10"
+     "2026-12-14"
     ],
     "operator": [
      718,
@@ -101617,15 +101626,15 @@
     ],
     "address": [
      718,
-     "2026-12-13"
+     "2026-12-14"
     ],
     "ages": [
      718,
-     "2026-12-13"
+     "2026-12-14"
     ],
     "season": [
      718,
-     "2026-12-10"
+     "2026-12-14"
     ],
     "term": [
      718,
@@ -101633,11 +101642,11 @@
     ],
     "dates": [
      718,
-     "2026-12-13"
+     "2026-12-14"
     ],
     "price": [
      718,
-     "2026-12-13"
+     "2026-12-14"
     ],
     "registration": [
      718,
@@ -101645,7 +101654,7 @@
     ],
     "financialAid": [
      178,
-     "2026-11-29"
+     "2026-12-14"
     ],
     "topics": [
      718,
@@ -101653,7 +101662,7 @@
     ],
     "url": [
      718,
-     "2026-12-10"
+     "2026-12-14"
     ]
    }
   },
@@ -108364,7 +108373,7 @@
    ],
    "url": "https://siliconvalley.clubscikidz.com/summer-camps/eco-explorers/",
    "urlIndex": 747,
-   "checked": "2026-12-09",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      496,
@@ -108380,11 +108389,11 @@
     ],
     "address": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "ages": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "season": [
      496,
@@ -108400,7 +108409,7 @@
     ],
     "price": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "registration": [
      496,
@@ -109505,7 +109514,7 @@
    ],
    "url": "https://siliconvalley.clubscikidz.com/summer-camps/junior-physician/",
    "urlIndex": 751,
-   "checked": "2026-12-09",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      496,
@@ -109521,11 +109530,11 @@
     ],
     "address": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "ages": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "season": [
      496,
@@ -109541,7 +109550,7 @@
     ],
     "price": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "registration": [
      751,
@@ -110041,7 +110050,7 @@
    ],
    "url": "https://siliconvalley.clubscikidz.com/summer-camps/junior-robot-engineer/",
    "urlIndex": 752,
-   "checked": "2026-12-09",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      496,
@@ -110057,11 +110066,11 @@
     ],
     "address": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "ages": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "season": [
      496,
@@ -110077,7 +110086,7 @@
     ],
     "price": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "registration": [
      752,
@@ -110821,7 +110830,7 @@
    ],
    "url": "https://siliconvalley.clubscikidz.com/summer-camps/junior-scientist/",
    "urlIndex": 753,
-   "checked": "2026-12-09",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      496,
@@ -110837,11 +110846,11 @@
     ],
     "address": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "ages": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "season": [
      496,
@@ -110857,7 +110866,7 @@
     ],
     "price": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "registration": [
      753,
@@ -111479,7 +111488,7 @@
    ],
    "url": "https://siliconvalley.clubscikidz.com/summer-camps/junior-space-exlorer/",
    "urlIndex": 754,
-   "checked": "2026-12-09",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      496,
@@ -111495,11 +111504,11 @@
     ],
     "address": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "ages": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "season": [
      496,
@@ -111515,7 +111524,7 @@
     ],
     "price": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "registration": [
      496,
@@ -112227,7 +112236,7 @@
    ],
    "url": "https://siliconvalley.clubscikidz.com/summer-camps/junior-veterinary-medicine/",
    "urlIndex": 757,
-   "checked": "2026-12-09",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      496,
@@ -112243,11 +112252,11 @@
     ],
     "address": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "ages": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "season": [
      496,
@@ -112263,7 +112272,7 @@
     ],
     "price": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "registration": [
      496,
@@ -114029,7 +114038,7 @@
    ],
    "url": "https://siliconvalley.clubscikidz.com/summer-camps/k-pop-stem-stars/",
    "urlIndex": 759,
-   "checked": "2026-12-09",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      496,
@@ -114045,11 +114054,11 @@
     ],
     "address": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "ages": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "season": [
      496,
@@ -114065,7 +114074,7 @@
     ],
     "price": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "registration": [
      496,
@@ -118053,7 +118062,7 @@
    ],
    "url": "https://siliconvalley.clubscikidz.com/summer-camps/lego-wedo-robotics/",
    "urlIndex": 798,
-   "checked": "2026-12-09",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      496,
@@ -118069,11 +118078,11 @@
     ],
     "address": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "ages": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "season": [
      496,
@@ -118089,7 +118098,7 @@
     ],
     "price": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "registration": [
      496,
@@ -126934,7 +126943,7 @@
    ],
    "url": "https://siliconvalley.clubscikidz.com/summer-camps/little-engineer/",
    "urlIndex": 817,
-   "checked": "2026-12-09",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      496,
@@ -126950,11 +126959,11 @@
     ],
     "address": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "ages": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "season": [
      496,
@@ -126970,7 +126979,7 @@
     ],
     "price": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "registration": [
      817,
@@ -127706,7 +127715,7 @@
    ],
    "url": "https://siliconvalley.clubscikidz.com/summer-camps/little-robot-engineer/",
    "urlIndex": 818,
-   "checked": "2026-12-09",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      496,
@@ -127722,11 +127731,11 @@
     ],
     "address": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "ages": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "season": [
      496,
@@ -127742,7 +127751,7 @@
     ],
     "price": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "registration": [
      496,
@@ -129005,7 +129014,7 @@
    ],
    "url": "https://siliconvalley.clubscikidz.com/summer-camps/little-space-explorer/",
    "urlIndex": 821,
-   "checked": "2026-12-09",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      496,
@@ -129021,11 +129030,11 @@
     ],
     "address": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "ages": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "season": [
      496,
@@ -129041,7 +129050,7 @@
     ],
     "price": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "registration": [
      496,
@@ -130958,7 +130967,7 @@
    ],
    "url": "https://siliconvalley.clubscikidz.com/summer-camps/little-zoologist/",
    "urlIndex": 822,
-   "checked": "2026-12-09",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      496,
@@ -130974,11 +130983,11 @@
     ],
     "address": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "ages": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "season": [
      496,
@@ -130994,7 +131003,7 @@
     ],
     "price": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "registration": [
      496,
@@ -134857,7 +134866,7 @@
    ],
    "url": "https://siliconvalley.clubscikidz.com/summer-camps/master-minecraft-coder/",
    "urlIndex": 834,
-   "checked": "2026-12-09",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      496,
@@ -134873,11 +134882,11 @@
     ],
     "address": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "ages": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "season": [
      496,
@@ -134893,7 +134902,7 @@
     ],
     "price": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "registration": [
      834,
@@ -139840,7 +139849,7 @@
    ],
    "url": "https://siliconvalley.clubscikidz.com/summer-camps/mini-medical-school/",
    "urlIndex": 856,
-   "checked": "2026-12-09",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      496,
@@ -139856,11 +139865,11 @@
     ],
     "address": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "ages": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "season": [
      496,
@@ -139876,7 +139885,7 @@
     ],
     "price": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "registration": [
      856,
@@ -167132,11 +167141,11 @@
    ],
    "url": "https://www.starkidsafterschool.org/event-details/robot-gaming-1-0-2",
    "urlIndex": 981,
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      981,
-     "2026-12-10"
+     "2026-12-14"
     ],
     "operator": [
      981,
@@ -167148,15 +167157,15 @@
     ],
     "address": [
      981,
-     "2026-12-13"
+     "2026-12-14"
     ],
     "ages": [
      981,
-     "2026-12-13"
+     "2026-12-14"
     ],
     "season": [
      981,
-     "2026-12-10"
+     "2026-12-14"
     ],
     "term": [
      981,
@@ -167164,11 +167173,11 @@
     ],
     "dates": [
      981,
-     "2026-12-13"
+     "2026-12-14"
     ],
     "price": [
      981,
-     "2026-12-13"
+     "2026-12-14"
     ],
     "registration": [
      981,
@@ -167176,7 +167185,7 @@
     ],
     "financialAid": [
      178,
-     "2026-11-29"
+     "2026-12-14"
     ],
     "topics": [
      981,
@@ -167184,7 +167193,7 @@
     ],
     "url": [
      981,
-     "2026-12-10"
+     "2026-12-14"
     ]
    }
   },
@@ -167255,11 +167264,11 @@
    ],
    "url": "https://www.starkidsafterschool.org/event-details/robot-gaming-2-0-2",
    "urlIndex": 982,
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      982,
-     "2026-12-10"
+     "2026-12-14"
     ],
     "operator": [
      982,
@@ -167271,15 +167280,15 @@
     ],
     "address": [
      982,
-     "2026-12-13"
+     "2026-12-14"
     ],
     "ages": [
      982,
-     "2026-12-13"
+     "2026-12-14"
     ],
     "season": [
      982,
-     "2026-12-10"
+     "2026-12-14"
     ],
     "term": [
      982,
@@ -167287,11 +167296,11 @@
     ],
     "dates": [
      982,
-     "2026-12-13"
+     "2026-12-14"
     ],
     "price": [
      982,
-     "2026-12-13"
+     "2026-12-14"
     ],
     "registration": [
      982,
@@ -167299,7 +167308,7 @@
     ],
     "financialAid": [
      178,
-     "2026-11-29"
+     "2026-12-14"
     ],
     "topics": [
      982,
@@ -167307,7 +167316,7 @@
     ],
     "url": [
      982,
-     "2026-12-10"
+     "2026-12-14"
     ]
    }
   },
@@ -168009,11 +168018,11 @@
    ],
    "url": "https://www.starkidsafterschool.org/event-details/robotics-extravaganza-2",
    "urlIndex": 984,
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      984,
-     "2026-12-10"
+     "2026-12-14"
     ],
     "operator": [
      984,
@@ -168025,15 +168034,15 @@
     ],
     "address": [
      984,
-     "2026-12-13"
+     "2026-12-14"
     ],
     "ages": [
      984,
-     "2026-12-13"
+     "2026-12-14"
     ],
     "season": [
      984,
-     "2026-12-10"
+     "2026-12-14"
     ],
     "term": [
      984,
@@ -168041,11 +168050,11 @@
     ],
     "dates": [
      984,
-     "2026-12-13"
+     "2026-12-14"
     ],
     "price": [
      984,
-     "2026-12-13"
+     "2026-12-14"
     ],
     "registration": [
      984,
@@ -168053,7 +168062,7 @@
     ],
     "financialAid": [
      178,
-     "2026-11-29"
+     "2026-12-14"
     ],
     "topics": [
      984,
@@ -168061,7 +168070,7 @@
     ],
     "url": [
      984,
-     "2026-12-10"
+     "2026-12-14"
     ]
    }
   },
@@ -169031,7 +169040,7 @@
    ],
    "url": "https://siliconvalley.clubscikidz.com/summer-camps/robotics-lego-vex-battlebots/",
    "urlIndex": 986,
-   "checked": "2026-12-09",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      496,
@@ -169047,11 +169056,11 @@
     ],
     "address": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "ages": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "season": [
      496,
@@ -169067,7 +169076,7 @@
     ],
     "price": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "registration": [
      496,
@@ -169555,7 +169564,7 @@
    ],
    "url": "https://siliconvalley.clubscikidz.com/summer-camps/robotics-lego-vex-plorers/",
    "urlIndex": 987,
-   "checked": "2026-12-09",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      496,
@@ -169571,11 +169580,11 @@
     ],
     "address": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "ages": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "season": [
      496,
@@ -169591,7 +169600,7 @@
     ],
     "price": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "registration": [
      496,
@@ -174907,7 +174916,7 @@
    ],
    "url": "https://siliconvalley.clubscikidz.com/summer-camps/sea-adventure/",
    "urlIndex": 1008,
-   "checked": "2026-12-09",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      496,
@@ -174923,11 +174932,11 @@
     ],
     "address": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "ages": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "season": [
      496,
@@ -174943,7 +174952,7 @@
     ],
     "price": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "registration": [
      496,
@@ -193549,11 +193558,11 @@
    ],
    "url": "https://schedule.play-well.org/class/details/county/Santa%20Clara/course_id/120062/type/camp",
    "urlIndex": 1062,
-   "checked": "2026-12-11",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      1062,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "operator": [
      1062,
@@ -193565,15 +193574,15 @@
     ],
     "address": [
      1062,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "ages": [
      1062,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "season": [
      1062,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "term": [
      1062,
@@ -193581,15 +193590,15 @@
     ],
     "dates": [
      1062,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "price": [
      1062,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "registration": [
      1062,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "financialAid": [
      1062,
@@ -193601,7 +193610,7 @@
     ],
     "url": [
      1062,
-     "2026-12-11"
+     "2026-12-14"
     ]
    }
   },
@@ -193644,11 +193653,11 @@
    ],
    "url": "https://schedule.play-well.org/class/details/county/Santa%20Clara/course_id/120067/type/camp",
    "urlIndex": 1063,
-   "checked": "2026-12-11",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      1063,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "operator": [
      1063,
@@ -193660,15 +193669,15 @@
     ],
     "address": [
      1063,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "ages": [
      1063,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "season": [
      1063,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "term": [
      1063,
@@ -193676,15 +193685,15 @@
     ],
     "dates": [
      1063,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "price": [
      1063,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "registration": [
      1063,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "financialAid": [
      1063,
@@ -193696,7 +193705,7 @@
     ],
     "url": [
      1063,
-     "2026-12-11"
+     "2026-12-14"
     ]
    }
   },
@@ -193739,11 +193748,11 @@
    ],
    "url": "https://schedule.play-well.org/class/details/county/Santa%20Clara/course_id/118862/type/camp",
    "urlIndex": 1064,
-   "checked": "2026-12-11",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      1064,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "operator": [
      1064,
@@ -193755,15 +193764,15 @@
     ],
     "address": [
      1064,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "ages": [
      1064,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "season": [
      1064,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "term": [
      1064,
@@ -193771,15 +193780,15 @@
     ],
     "dates": [
      1064,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "price": [
      1064,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "registration": [
      1064,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "financialAid": [
      1065,
@@ -193791,7 +193800,7 @@
     ],
     "url": [
      1064,
-     "2026-12-11"
+     "2026-12-14"
     ]
    }
   },
@@ -193834,11 +193843,11 @@
    ],
    "url": "https://schedule.play-well.org/class/details/county/Santa%20Clara/course_id/120063/type/camp",
    "urlIndex": 1066,
-   "checked": "2026-12-11",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      1066,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "operator": [
      1066,
@@ -193850,15 +193859,15 @@
     ],
     "address": [
      1066,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "ages": [
      1066,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "season": [
      1066,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "term": [
      1066,
@@ -193866,15 +193875,15 @@
     ],
     "dates": [
      1066,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "price": [
      1066,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "registration": [
      1066,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "financialAid": [
      1066,
@@ -193886,7 +193895,7 @@
     ],
     "url": [
      1066,
-     "2026-12-11"
+     "2026-12-14"
     ]
    }
   },
@@ -193929,11 +193938,11 @@
    ],
    "url": "https://schedule.play-well.org/class/details/county/Santa%20Clara/course_id/120068/type/camp",
    "urlIndex": 1067,
-   "checked": "2026-12-11",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      1067,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "operator": [
      1067,
@@ -193945,15 +193954,15 @@
     ],
     "address": [
      1067,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "ages": [
      1067,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "season": [
      1067,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "term": [
      1067,
@@ -193961,15 +193970,15 @@
     ],
     "dates": [
      1067,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "price": [
      1067,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "registration": [
      1067,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "financialAid": [
      1067,
@@ -193981,7 +193990,7 @@
     ],
     "url": [
      1067,
-     "2026-12-11"
+     "2026-12-14"
     ]
    }
   },
@@ -194024,11 +194033,11 @@
    ],
    "url": "https://schedule.play-well.org/class/details/county/Santa%20Clara/course_id/118360/type/camp",
    "urlIndex": 1068,
-   "checked": "2026-12-11",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      1068,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "operator": [
      1068,
@@ -194040,15 +194049,15 @@
     ],
     "address": [
      1068,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "ages": [
      1068,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "season": [
      1068,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "term": [
      1068,
@@ -194056,15 +194065,15 @@
     ],
     "dates": [
      1068,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "price": [
      1068,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "registration": [
      1068,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "financialAid": [
      1068,
@@ -194076,7 +194085,7 @@
     ],
     "url": [
      1068,
-     "2026-12-11"
+     "2026-12-14"
     ]
    }
   },
@@ -194119,11 +194128,11 @@
    ],
    "url": "https://schedule.play-well.org/class/details/county/Santa%20Clara/course_id/118213/type/camp",
    "urlIndex": 1069,
-   "checked": "2026-12-11",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      1069,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "operator": [
      1069,
@@ -194135,15 +194144,15 @@
     ],
     "address": [
      1069,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "ages": [
      1069,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "season": [
      1069,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "term": [
      1069,
@@ -194151,15 +194160,15 @@
     ],
     "dates": [
      1069,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "price": [
      1069,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "registration": [
      1069,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "financialAid": [
      1069,
@@ -194171,7 +194180,7 @@
     ],
     "url": [
      1069,
-     "2026-12-11"
+     "2026-12-14"
     ]
    }
   },
@@ -202122,7 +202131,7 @@
    ],
    "url": "https://www.capitoldebate.com/camping-detail/san-jose-state-university-ca",
    "urlIndex": 1153,
-   "checked": "2026-12-01",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      1153,
@@ -202142,7 +202151,7 @@
     ],
     "ages": [
      1153,
-     "2026-11-28"
+     "2026-12-14"
     ],
     "season": [
      1153,
@@ -202154,11 +202163,11 @@
     ],
     "dates": [
      1153,
-     "2026-11-28"
+     "2026-12-14"
     ],
     "price": [
      1153,
-     "2026-12-01"
+     "2026-12-14"
     ],
     "registration": [
      1153,
@@ -202246,7 +202255,7 @@
    ],
    "url": "https://www.capitoldebate.com/camping-detail/san-jose-state-university-ca",
    "urlIndex": 1153,
-   "checked": "2026-12-01",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      1153,
@@ -202266,7 +202275,7 @@
     ],
     "ages": [
      1153,
-     "2026-11-28"
+     "2026-12-14"
     ],
     "season": [
      1153,
@@ -202278,11 +202287,11 @@
     ],
     "dates": [
      1153,
-     "2026-11-28"
+     "2026-12-14"
     ],
     "price": [
      1153,
-     "2026-12-01"
+     "2026-12-14"
     ],
     "registration": [
      1153,
@@ -210611,11 +210620,11 @@
    ],
    "url": "https://www.starkidsafterschool.org/event-details/tba",
    "urlIndex": 1213,
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      1213,
-     "2026-12-10"
+     "2026-12-14"
     ],
     "operator": [
      1213,
@@ -210627,15 +210636,15 @@
     ],
     "address": [
      1213,
-     "2026-12-13"
+     "2026-12-14"
     ],
     "ages": [
      1213,
-     "2026-12-13"
+     "2026-12-14"
     ],
     "season": [
      1213,
-     "2026-12-10"
+     "2026-12-14"
     ],
     "term": [
      1213,
@@ -210643,11 +210652,11 @@
     ],
     "dates": [
      1213,
-     "2026-12-13"
+     "2026-12-14"
     ],
     "price": [
      1213,
-     "2026-12-13"
+     "2026-12-14"
     ],
     "registration": [
      1213,
@@ -210655,7 +210664,7 @@
     ],
     "financialAid": [
      178,
-     "2026-11-29"
+     "2026-12-14"
     ],
     "topics": [
      1213,
@@ -210663,7 +210672,7 @@
     ],
     "url": [
      1213,
-     "2026-12-10"
+     "2026-12-14"
     ]
    }
   },
@@ -230382,6 +230391,11 @@
       "label": "Optional extended care per session (2–5 p.m.)",
       "cents": 13500,
       "kind": "care"
+     },
+     {
+      "label": "Tuition with optional extended care, 9 a.m.–5 p.m. per three-day session",
+      "cents": 46500,
+      "kind": "care"
      }
     ]
    },
@@ -230401,7 +230415,7 @@
    ],
    "url": "https://www.osipovaballetacademy.com/oba-store/p/winter-camp",
    "urlIndex": 1318,
-   "checked": "2026-12-05",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      1017,
@@ -230417,15 +230431,15 @@
     ],
     "address": [
      1318,
-     "2026-12-05"
+     "2026-12-14"
     ],
     "ages": [
      1318,
-     "2026-12-05"
+     "2026-12-14"
     ],
     "season": [
      1318,
-     "2026-12-05"
+     "2026-12-14"
     ],
     "term": [
      1017,
@@ -230433,19 +230447,19 @@
     ],
     "dates": [
      1318,
-     "2026-12-05"
+     "2026-12-14"
     ],
     "price": [
      1017,
-     "2026-12-05"
+     "2026-12-14"
     ],
     "registration": [
      1017,
-     "2026-12-02"
+     "2026-12-14"
     ],
     "financialAid": [
      1017,
-     "2026-12-02"
+     "2026-12-14"
     ],
     "topics": [
      1017,
@@ -230870,7 +230884,7 @@
    ],
    "url": "https://www.osipovaballetacademy.com/winter-intensive",
    "urlIndex": 1321,
-   "checked": "2026-12-03",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      1321,
@@ -230886,15 +230900,15 @@
     ],
     "address": [
      1321,
-     "2026-12-03"
+     "2026-12-14"
     ],
     "ages": [
      1321,
-     "2026-12-03"
+     "2026-12-14"
     ],
     "season": [
      1321,
-     "2026-12-03"
+     "2026-12-14"
     ],
     "term": [
      1322,
@@ -230902,19 +230916,19 @@
     ],
     "dates": [
      1322,
-     "2026-12-03"
+     "2026-12-14"
     ],
     "price": [
      1322,
-     "2026-12-03"
+     "2026-12-14"
     ],
     "registration": [
      1321,
-     "2026-12-03"
+     "2026-12-14"
     ],
     "financialAid": [
      1321,
-     "2026-12-03"
+     "2026-12-14"
     ],
     "topics": [
      1321,
@@ -232580,11 +232594,11 @@
    ],
    "url": "https://schedule.play-well.org/class/details/county/Santa%20Clara/course_id/118215/type/camp",
    "urlIndex": 1325,
-   "checked": "2026-12-11",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      1325,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "operator": [
      1325,
@@ -232596,15 +232610,15 @@
     ],
     "address": [
      1325,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "ages": [
      1325,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "season": [
      1325,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "term": [
      1325,
@@ -232612,15 +232626,15 @@
     ],
     "dates": [
      1325,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "price": [
      1325,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "registration": [
      1325,
-     "2026-12-11"
+     "2026-12-14"
     ],
     "financialAid": [
      1325,
@@ -232632,7 +232646,7 @@
     ],
     "url": [
      1325,
-     "2026-12-11"
+     "2026-12-14"
     ]
    }
   },
@@ -239208,7 +239222,7 @@
    ],
    "url": "https://siliconvalley.clubscikidz.com/summer-camps/young-scientist/",
    "urlIndex": 1342,
-   "checked": "2026-12-09",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      496,
@@ -239224,11 +239238,11 @@
     ],
     "address": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "ages": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "season": [
      496,
@@ -239244,7 +239258,7 @@
     ],
     "price": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "registration": [
      496,
@@ -239863,7 +239877,7 @@
    ],
    "url": "https://siliconvalley.clubscikidz.com/summer-camps/young-space-exlorer/",
    "urlIndex": 1343,
-   "checked": "2026-12-09",
+   "checked": "2026-12-14",
    "src": {
     "name": [
      496,
@@ -239879,11 +239893,11 @@
     ],
     "address": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "ages": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "season": [
      496,
@@ -239899,7 +239913,7 @@
     ],
     "price": [
      496,
-     "2026-12-09"
+     "2026-12-14"
     ],
     "registration": [
      496,
