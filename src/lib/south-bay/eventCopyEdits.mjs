@@ -1621,6 +1621,14 @@ const EDITS = {
         "We cannot help you fill out the application, but can direct you to the proper services.",
         "We can't help you fill out the application, but we can point you to the right services.",
       ],
+      [
+        "Mock interviews are offered when available. We can't help you fill out the application, but we can point you to the right services.",
+        "Mock interviews may be available. The group can refer you to other services but can't help you fill out the application.",
+      ],
+      [
+        "Free. Register for reminders. Drop-ins welcome. The class is offered in English with Vietnamese assistance. For additional resources, please review our Citizenship and Immigration page.",
+        "The free class is taught in English, with help available in Vietnamese. Drop-ins are welcome. You can register for reminders. See the library's Citizenship and Immigration page for more resources.",
+      ],
       SJPL_STORYTIME_SECOND_SESSION_EDIT,
       SJPL_COLLEGE_CAPACITY_EDIT,
       ["Join us for a welcoming and respectful environment for adult learners to practice and gain confidence speaking English.", "Adult learners can practice speaking English and build confidence in a welcoming, respectful group."],
@@ -4151,6 +4159,10 @@ const EDITS = {
         "¿Quieres aprender a usar la tecnología por tu cuenta?",
       ],
       [
+        "Tenemos personas pacientes y serviciales disponibles para ayudarte a aprender cualquier tema relacionado con la tecnología. Nunca es tarde para aprender a usar la tecnología. ¡Solo llámanos!",
+        "Nunca es tarde para empezar. Llámanos y te ayudaremos a resolver tus dudas.",
+      ],
+      [
         "This workshop will include how to highlight your accomplishments and transferable skills in your resume, and what to include and what not to include in your cover letter.",
         "Learn how to highlight your accomplishments and transferable skills on your resume and decide what belongs in your cover letter.",
       ],
@@ -5693,6 +5705,23 @@ const EDITS = {
         "Learn everyday English words and basic grammar in a friendly, inclusive classroom. Practice reading simple texts and " +
           "writing short sentences to build confidence using English.",
       ],
+      // Match assessment instructions separately. The two classes share a title.
+      [
+        "Practice reading simple texts and writing short sentences to build confidence using English.",
+        "Read simple texts and write short sentences to build confidence in English.",
+      ],
+      [
+        "Practica la lectura de textos sencillos y la escritura de oraciones básicas para usar el inglés con más confianza. El cupo es limitado y se requiere inscripción previa.",
+        "Lee textos sencillos y escribe oraciones básicas para ganar confianza al usar el inglés. El cupo es limitado. Debes inscribirte antes de la clase.",
+      ],
+      [
+        /Previous assessment and registration are required\.(?= ¡Comienza tu camino para aprender inglés )/g,
+        "You must complete an assessment and register before class.",
+      ],
+      [
+        "Practica la lectura de textos sencillos y la escritura de oraciones básicas para usar el inglés con más confianza. El cupo es limitado. Se requieren una evaluación y una inscripción previas.",
+        "Lee textos sencillos y escribe oraciones básicas para ganar confianza al usar el inglés. El cupo es limitado. Debes completar una evaluación e inscribirte antes de la clase.",
+      ],
       [
         /^Preschool-age children and their parents or caregivers are invited to the West Valley Branch Library for Reading to Children in Japanese\. Every ([A-Z][a-z]+day at \d{1,2}:\d{2} [AP]M), children will enjoy early literacy activities such as stories, songs, rhymes, fingerplays, and movement activities, all in Japanese\. This program is brought to the library by Poponta Children's Cultural Society\./g,
         "Preschoolers and their parents or caregivers can join Poponta Children's Cultural Society at West Valley Branch " +
@@ -7098,6 +7127,10 @@ const EDITS = {
       [
         "Learn about the naturalization process, U.S. history and government, and English skills for the citizenship interview in a weekly class series.",
         "In this weekly class, learn about naturalization, study U.S. history and government, and practice English for the citizenship interview.",
+      ],
+      [
+        "Learn how the U.S. naturalization process works, review civics questions, and practice reading and writing alongside a study group.",
+        "Join the group to learn how U.S. naturalization works, review civics questions, and practice reading and writing.",
       ],
       [
         "The Program Room has extra space for quiet study after school, with light refreshments.",

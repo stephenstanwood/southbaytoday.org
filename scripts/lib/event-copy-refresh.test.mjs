@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import test from "node:test";
 import { cleanTitle, isPublicEvent, polishAttendanceNote, polishDescription } from "../generate-events.mjs";
 import { isTitleOnlyDescription, polishReviewedEventCopy } from "../../src/lib/south-bay/eventCopyEdits.mjs";
-import { registrationFromInstructions, walkUpSupportedByEventText } from "../../src/lib/south-bay/eventFilters.mjs";
+import { registrationFromBiblioCommons, registrationFromInstructions, walkUpSupportedByEventText } from "../../src/lib/south-bay/eventFilters.mjs";
 import { eventBlurbCacheKey } from "../../src/lib/south-bay/eventBlurbs.mjs";
 import { eventSlugBase } from "../../src/lib/south-bay/eventSlug.ts";
 import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFacts.mjs";
@@ -594,6 +594,8 @@ const vietnameseLibrary = JSON.parse(readFileSync(new URL("./fixtures/reviewed-e
 audits.push(vietnameseLibrary);
 const libraryAndSportsBlurbs = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-15-library-and-sports-blurbs.json", import.meta.url)));
 audits.push(libraryAndSportsBlurbs);
+const libraryClasses = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-15-library-classes.json", import.meta.url)));
+audits.push(libraryClasses);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -2221,6 +2223,7 @@ test("reviewed event descriptions preserve registration and walk-in signals", ()
     ...concertsAndLibraryWorkshops.cases, ...techHelpTrailsAndShows.cases, ...almadenBooking.cases, ...libraryNotes.cases,
     ...libraryWorkshopsAndCupertino.cases, ...libraryProgramsAndRibbonCutting.cases, ...december14Evening.cases,
     ...lateLibrary.cases, ...workshopSignup.cases, ...readingPartnersSpanish.cases, ...vietnameseLibrary.cases,
+    ...libraryClasses.cases,
   ].filter(r => r.field === "description")) {
     for (const occurrence of row.events) {
       const event = { ...occurrence, source: row.source, description: row.refreshed };
@@ -2696,13 +2699,39 @@ test("December 11–15 copy survives a second normalization pass and stays with 
     ...concertsAndLibraryWorkshops.cases, ...techHelpTrailsAndShows.cases, ...almadenBooking.cases, ...libraryNotes.cases,
     ...libraryWorkshopsAndCupertino.cases, ...libraryProgramsAndRibbonCutting.cases, ...december14Evening.cases,
     ...lateLibrary.cases, ...workshopSignup.cases, ...readingPartnersSpanish.cases, ...vietnameseLibrary.cases,
-    ...libraryAndSportsBlurbs.cases,
+    ...libraryAndSportsBlurbs.cases, ...libraryClasses.cases,
   ]) {
     const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(other), other);
     const reviewed = latestReviewedCopy(row);
     const retained = { ...row.events[0], source: row.source, [row.field]: normalize[row.field](reviewed) };
     assert.equal(polishReviewedEventCopy(retained)[row.field], reviewed);
+  }
+});
+
+test("the citizenship group still accepts drop-ins when reminder signup fills or closes", () => {
+  const row = libraryClasses.cases.find(r => r.field === "description" && r.events[0].title === "Citizenship Study Group");
+  const { description } = polishReviewedEventCopy({ source: row.source, description: row.refreshed });
+  const definition = { registrationInfo: { provider: "BIBLIO_EVENTS" } };
+  for (const state of [{}, { isFull: true }, { registrationClosed: true }]) {
+    assert.equal(registrationFromBiblioCommons({ definition, description, ...state }), "none");
+  }
+});
+
+test("library classes keep updated requirements, contacts and language assistance", () => {
+  for (const [venue, before, after] of [
+    ["Willow Glen Library", "Registration required.", "Registration is optional."],
+    ["Educational Park Library", "Previous assessment and registration are required.", "No assessment is required."],
+    ["Educational Park Library", "Se requieren una evaluación y una inscripción previas.", "No se requiere evaluación."],
+    ["Biblioteca Latinoamericana Branch Library", "(408) 294-1237", "(408) 555-0101"],
+    ["Tully Library", "with Vietnamese assistance", "with Spanish assistance"],
+  ]) {
+    const row = libraryClasses.cases.find(r => r.field === "description" && r.events[0].venue === venue);
+    const event = { ...row.events[0], source: row.source, description: row.refreshed.replace(before, after) };
+    assert.notEqual(event.description, row.refreshed);
+    const updated = polishReviewedEventCopy(event);
+    assert.ok(updated.description.includes(after));
+    assert.deepEqual(polishReviewedEventCopy(updated), updated);
   }
 });
 
