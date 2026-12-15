@@ -598,6 +598,8 @@ const libraryClasses = JSON.parse(readFileSync(new URL("./fixtures/reviewed-even
 audits.push(libraryClasses);
 const mitchellPark = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-15-mitchell-park.json", import.meta.url)));
 audits.push(mitchellPark);
+const librarySessions = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-15-library-sessions.json", import.meta.url)));
+audits.push(librarySessions);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -1528,6 +1530,50 @@ test("bookstore and library copy keeps updated discounts, dates, age limits, and
     assert.ok(reviewed.description.includes(after));
     assert.ok(!reviewed.description.includes(before));
     assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
+  }
+});
+
+test("library session edits keep updated print limits, contacts and meditation times", () => {
+  for (const row of librarySessions.cases) {
+    const revise = text => text.replace("1 hour and 45 minutes", "2 hours and 15 minutes")
+      .replace("cz.sjpl@sjlibrary.org", "contact@example.org").replace("8–14", "9–15")
+      .replace("20 minutes", "25 minutes").replace("10 minutes", "5 minutes");
+    const event = { ...row.events[0], source: row.source, description: revise(row.refreshed) };
+    const expected = { ...event, description: revise(row.reviewed) };
+    assert.notEqual(event.description, row.refreshed);
+    assert.deepEqual(polishReviewedEventCopy(event), expected);
+    assert.deepEqual(polishReviewedEventCopy(expected), expected);
+    const other = { ...event, source: "Another publisher" };
+    assert.deepEqual(polishReviewedEventCopy(other), other);
+  }
+});
+
+test("earlier Calabazas copy keeps both print limits and the warning about their conflict", () => {
+  const { published } = JSON.parse(readFileSync(new URL("./fixtures/fact-check-2026-11-07-afternoon.json", import.meta.url)));
+  const verified = applyVerifiedEventFacts(published);
+  const edited = polishReviewedEventCopy(verified);
+  assert.match(edited.description, /no more than 1 hour and 45 minutes to print/);
+  assert.match(edited.description, /print time of under 45 minutes/);
+  assert.match(edited.attendanceNote, /conflicting print-time limits/);
+  assert.equal(edited.attendanceNote, verified.attendanceNote);
+});
+
+test("the animation description reflects free admission after the December 15 signup closes", () => {
+  const row = librarySessions.cases.find(item => item.refreshed.includes("Stop Motion Studio"));
+  const original = craftsAndVolunteersFixture.cases.find(item => item.field === "description" && item.events[0].id === row.events[0].id);
+  const refreshed = applyVerifiedEventFacts({
+    ...row.events[0], source: row.source, description: polishDescription(original.refreshed),
+    registration: "full", attendanceStatus: "needs-confirmation",
+    attendanceNote: "Check the library's event page to see whether you can still register or join the waitlist.",
+  });
+  assert.deepEqual(polishReviewedEventCopy(refreshed), { ...row.events[0], source: row.source, description: row.reviewed });
+});
+
+test("stop-motion copy folds in the free admission line only when it stands alone at the end", () => {
+  const row = librarySessions.cases.find(item => item.refreshed.includes("Stop Motion Studio"));
+  for (const terms of ["Registration required.", "Free. Registration required.", "Free. Materials cost $5."]) {
+    const event = { source: row.source, description: row.refreshed.replace(/Free\.$/, terms) };
+    assert.deepEqual(polishReviewedEventCopy(event), event);
   }
 });
 

@@ -1781,7 +1781,7 @@ const EDITS = {
         /Designs must print in (\d+ hours?) (\d+ minutes?) - if you're not sure how long your design will take to print, email/g,
         "Designs must print in $1 and $2. If you're unsure how long your design will take to print, email",
       ],
-      [/Designs must print in (\d+ hours? and \d+ minutes?)\./g, "Designs must finish printing within $1."],
+      [/Designs must (?:print in|finish printing within) (\d+ hours? and \d+ minutes?)\./g, "Your design must take no more than $1 to print."],
       ["All ages welcome to participate.", "All ages are welcome."],
       [
         /Free\. In-person\. No registration required\. Practice your English speaking and listening skills through our weekly conversation club! Each session is conducted in[- ]person by a library volunteer\./g,
@@ -2208,8 +2208,8 @@ const EDITS = {
       ["the basics of using sewing machine!", "the basics of using a sewing machine!"],
       ["PLA - filament color at the discretion", "PLA - filament color is at the discretion"],
       [
-        "All designs are printed in a single color of PLA - filament color is at the discretion of the program lead.",
-        "All designs are printed in one PLA filament color chosen by the program lead.",
+        /All designs are printed in (?:a single color of PLA - filament color is at the discretion of|one PLA filament color chosen by) the program lead\./g,
+        "Each print uses a single color of PLA filament chosen by the program lead.",
       ],
       ["some adult only craft time.", "some adult-only craft time."],
       ["reading of Hello, Universe where patrons will", "reading of Hello, Universe. Patrons will"],
@@ -3006,6 +3006,10 @@ const EDITS = {
       ["For Children 0-10 while supplies last.", "For children 0-10 while supplies last."],
       ["This session is idea for beginners seeking", "This session is ideal for beginners seeking"],
       ["a free design from Thingiverse or similar site.", "a free design from Thingiverse or a similar site."],
+      [
+        "If you do not have a design, you may choose a free design from Thingiverse or a similar site.",
+        "If you don't have a design, you can choose a free one from Thingiverse or a similar site.",
+      ],
       ["Tiempo de Cuentos & Stay and Play Tiempo de Cuentos está", "Tiempo de Cuentos & Stay and Play: Tiempo de Cuentos está"],
       ["11:30 a.m. - 12:00 pm; Stay & Play:", "11:30 a.m. - 12:00 p.m.; Stay & Play:"],
       [/\bLapsit Storytime (?=\d{1,2} to \d{1,2}:\d{2} a\.m\.)/g, "Lapsit Storytime: "],
@@ -4908,6 +4912,12 @@ const EDITS = {
           "showcase their work at the end of the session. iPad devices will be provided to all participants.",
         "Children ages 8–14 can learn stop-motion animation in person. They'll use paper and the Stop Motion Studio app to make a " +
           "simple animation and can share it at the end of the session. Each participant will have an iPad to use.",
+      ],
+      // Only fold in the standalone price left after the library's registration notice is resolved.
+      [
+        /^Children ages (\d+–\d+) can learn stop-motion animation in person\. They'll use paper and the Stop Motion Studio app to make a simple animation and can share it at the end of the session\. Each participant will have an iPad to use\. Free\.$/g,
+        "In this free, in-person session, children ages $1 will make a simple stop-motion animation with paper and the " +
+          "Stop Motion Studio app. Each child will have an iPad to use and can share their work at the end.",
       ],
       [
         "Come join us to learn how to create a digital collage of images, quotes and affirmations for the new year! We will be " +
@@ -8658,8 +8668,12 @@ const EDITS = {
       ],
       ["in person at the Children's Reference Desk, and may register", "in person at the Children's Reference Desk and may register"],
       [
-        "Come practice meditation for 20 minutes and ask questions for 10 minutes with instructor Manisha.",
-        "Meditate with instructor Manisha for 20 minutes, then ask questions for 10 minutes.",
+        /Come practice meditation for (\d+) minutes and ask questions for (\d+) minutes with instructor Manisha\./g,
+        "Meditate with instructor Manisha for $1 minutes, then ask questions for $2 minutes.",
+      ],
+      [
+        /Join us for a series of mindfulness and meditation classes\. Meditate with instructor Manisha for (\d+) minutes, then ask questions for (\d+) minutes\./g,
+        "Each class in this mindfulness series includes $1 minutes of meditation with instructor Manisha, followed by $2 minutes for questions.",
       ],
       [
         "To learn more about the Community Resource Navigator program and explore services available at our other libraries, visit: Community Resource Navigators | Santa Clara County Library District",
