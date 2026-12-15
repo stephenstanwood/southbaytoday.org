@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-15T14:06:45.760Z",
+  "generatedAt": "2026-12-15T15:07:29.188Z",
   "sources": {
     "fetchLosAltosHistoryEvents": {
       "status": "ok",
       "sourceUrl": "https://www.losaltoshistory.org/events/?ical=1",
-      "observedAt": "2026-12-15T14:06:44.101Z",
+      "observedAt": "2026-12-15T15:07:27.386Z",
       "events": [
         {
           "id": "los-altos-98d01d111a11c51d",
@@ -32,7 +32,7 @@
     "fetchSjJazzEvents": {
       "status": "ok",
       "sourceUrl": "https://summerfest.sanjosejazz.org/lineup",
-      "observedAt": "2026-12-15T14:06:45.760Z",
+      "observedAt": "2026-12-15T15:07:29.188Z",
       "events": []
     }
   }
