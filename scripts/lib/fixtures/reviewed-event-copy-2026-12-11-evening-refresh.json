@@ -161,6 +161,7 @@
     {
       "source": "Santa Clara County Library",
       "field": "description",
+      "tokenRepair": ["This family program is designed for those with kids ages 2-8.", ""],
       "events": [
         {
           "id": "sccl-6ae64f3d9d27a0004554c2e9",

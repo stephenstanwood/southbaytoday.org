@@ -730,6 +730,11 @@ const EDITS = {
         "in Guadalupe Gardens. The meeting point is just north of the Spring Street cul-de-sac off Coleman Avenue, across from Target.",
       ],
       [
+        /^Our pilot program meets every other Saturday at (\d{1,2}:\d{2} [ap]\.m\.) in Guadalupe Gardens\./g,
+        "For this pilot cleanup program, meet every other Saturday at $1 in Guadalupe Gardens.",
+      ],
+      ["Weather permitting, we clean the park until about", "Weather permitting, the park cleanup runs until about"],
+      [
         /The Historic Orchard is a (\d+(?:\.\d+)?)-acre site planted in (\d{4}) and located in Guadalupe Gardens just south of Taylor Street, adjacent to the Heritage Rose Garden and River Park trails\./g,
         "The $1-acre Historic Orchard was planted in $2. It's in Guadalupe Gardens just south of Taylor Street, next to the " +
           "Heritage Rose Garden and River Park trails.",
@@ -5970,6 +5975,11 @@ const EDITS = {
         "Want to try voice acting for animation, commercials, announcements, or podcasts? Join the monthly voice-over challenge.",
       ],
       [
+        "We'll give you a character type and a short script to record. " +
+          "TeenHQ's recording studio wants to hear your best take on \"The North Pole Employee Orientation.\"",
+        "TeenHQ gives you a character to play and a short script. Record your take on \"The North Pole Employee Orientation\" in the studio.",
+      ],
+      [
         "It has to be tough joining the elven workforce right before the Christmas rush, but the burnt-out Top Elf is tired of the company spiel and tells it like it is. Give life to the Top Elf as he explains the job to the newest members of Santa's team. The short script is quick, witty and fun, but the interpretation of the character and delivery of the lines are up to you.",
         "Play the burnt-out Top Elf as he explains the job to the newest members of Santa's team just before the Christmas rush. He's tired of the company spiel, so he tells it like it is. The lines are quick and witty. How you deliver them is up to you.",
       ],
@@ -9029,6 +9039,11 @@ const EDITS = {
         /This family program is designed for those with kids ages (\d+)-(\d+)\. This program is free, with limited capacity\./g,
         "This free program is designed for families with children ages $1–$2. Space is limited.",
       ],
+      // Only combine the craft and family age ranges when both agree.
+      [
+        /^Celebrate New Year's Eve with your kiddo without staying up past bedtime! Noon Year's Eve starts at (\d+:\d+ AM) with dance music and crafts for children ages (\d+–\d+)\. Just before noon, we'll count down to (\d{4}) and finish with a balloon drop\. This free program is designed for families with children ages \2\./g,
+        "Noon Year's Eve starts at $1 with dance music and crafts for families with children ages $2. The countdown to $3 begins just before noon and ends with a balloon drop. The program is free.",
+      ],
       [
         /A monthly discussion of the best in mystery fiction\. Please join us on the first Wednesday of each month at (\d+:\d+) am\./g,
         "Discuss mystery novels on the first Wednesday of each month at $1 AM.",
@@ -10477,6 +10492,16 @@ const EDITS = {
       ["Participants will have tablespace to", "Participants will have table space to"],
       ["a reading of her book, Yalda Night!", 'a reading of her book "Yalda Night!"'],
       [
+        "Join us at the Children's Library for a special evening of astronomy with Astro Everywhere! " +
+          "We'll gather in the Treetop Room for a live astronomy show featuring planetarium software to explore the night sky as seen from Palo Alto.",
+        "Explore the night sky over Palo Alto with Astro Everywhere at the Children's Library. " +
+          "The live show in the Treetop Room uses planetarium software.",
+      ],
+      [
+        "We'll wrap up the evening with a cozy cup of hot cocoa! Thank you to the Friends of the Palo Alto Library (FOPAL) for their generous support.",
+        "The evening ends with hot cocoa. The Friends of the Palo Alto Library (FOPAL) support the program.",
+      ],
+      [
         /^Sculpt your dough into your very own snow person, then dress them up with a variety of accessories! Children ages (\d+[-–]\d+) are invited to make a unique snow person using dough, felt, pipe cleaners, ribbons, and more\./g,
         "Children ages $1 can sculpt a snow person from dough and dress it up with felt, pipe cleaners, ribbons, and more.",
       ],
@@ -11666,6 +11691,14 @@ const EDITS = {
       [
         /Join the Cupertino Senior Center for the Live Well Age Well Health Expo designed for individuals ages (\d+) and better\./g,
         "The Cupertino Senior Center invites people ages $1 and up to the Live Well Age Well Health Expo.",
+      ],
+      [
+        /^Embrace a vibrant life at (\d+) and beyond! The Cupertino Senior Center invites people ages \1 and up to the Live Well Age Well Health Expo\./g,
+        "The Cupertino Senior Center invites people ages $1 and up to the Live Well Age Well Health Expo.",
+      ],
+      [
+        "Explore booths, resources, and educational sessions tailored to support a healthy lifestyle as you age. Then get moving with exciting activity demonstrations, perfect for discovering new exercises that will help you stay active!",
+        "Visit booths, find resources on healthy aging, and attend educational sessions. Watch demonstrations to discover new exercises.",
       ],
       [
         /The (Cupertino (?:Cherry Blossom|Holi)|Dilli Haat) Festival is a City-sponsored event managed by an external organization\. For (?:festival )?details, visit the event organizer's webpage\./g,

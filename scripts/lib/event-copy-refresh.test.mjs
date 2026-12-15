@@ -611,6 +611,34 @@ audits.push(libraryAppointmentsAndCrafts);
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-15-hillview-and-seven-trees.json", import.meta.url))));
 const libraryAndHolidayListings = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-15-library-and-holiday-listings.json", import.meta.url)));
 audits.push(libraryAndHolidayListings);
+const libraryCleanupAndExpo = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-15-library-cleanup-and-expo.json", import.meta.url)));
+audits.push(libraryCleanupAndExpo);
+
+test("the library and expo keep distinct age guidance and combine only matching ages", () => {
+  for (const [source, ages, revisedAges] of [
+    ["Santa Clara County Library", "2–8", "3–9"],
+    ["City of Cupertino", "50", "55"],
+  ]) {
+    const { refreshed, reviewed } = libraryCleanupAndExpo.cases.find(row => row.source === source);
+    const changed = text => text.replaceAll(ages, revisedAges).replace("11:30 AM", "10:45 AM").replace("2027", "2028");
+    const event = { source, description: changed(refreshed) };
+    assert.deepEqual(polishReviewedEventCopy(event), { ...event, description: changed(reviewed) });
+    const differentAges = refreshed.replace(ages, revisedAges);
+    const result = polishReviewedEventCopy({ source, description: differentAges });
+    assert.deepEqual(numbers(result.description), numbers(differentAges));
+  }
+});
+
+test("library, cleanup and expo copy keeps updated timing and instructions from the same source", () => {
+  for (const { source, refreshed, reviewed } of libraryCleanupAndExpo.cases) {
+    const revise = text => text.replace("7:45 a.m.", "8:15 a.m.").replace("9:15 a.m.", "10:15 a.m.")
+      .replace("No registration required.", "Registration is required.") + " Check the event page for updates.";
+    const event = { source, description: revise(refreshed) };
+    assert.deepEqual(polishReviewedEventCopy(event), { source, description: revise(reviewed) });
+    const other = { ...event, source: "Another publisher" };
+    assert.deepEqual(polishReviewedEventCopy(other), other);
+  }
+});
 
 test("holiday and library copy preserves revised times, signup instructions and other publishers' wording", () => {
   for (const { source, field, refreshed, reviewed, events } of libraryAndHolidayListings.cases) {
@@ -2356,6 +2384,7 @@ test("revised library pickup and registration instructions supersede the old eve
 
 test("reviewed event descriptions preserve registration and walk-in signals", () => {
   for (const row of [
+    ...libraryCleanupAndExpo.cases,
     ...libraryProgramsAndBookFair.cases, ...cupertinoAndClasses.cases,
     ...stageBooksAndMass.cases, ...libraryWorkshopsAndSocial.cases,
     ...libraryAdmissionAndActivities.cases, ...libraryRangesAndTourDates.cases, ...techHelpAndReading.cases,
@@ -2829,6 +2858,7 @@ test("study space and city edits retain updated hours, eligibility, and contacts
 test("December 11–15 copy survives a second normalization pass and stays with its publisher", () => {
   const normalize = { title: cleanTitle, description: polishDescription, attendanceNote: polishAttendanceNote, blurb: text => text };
   for (const row of [
+    ...libraryCleanupAndExpo.cases,
     ...gardenAndLibrary.cases, ...concertsAndTickets.cases, ...trailsAndRegistration.cases,
     ...accessibilityAndStorytime.cases, ...workshopsAndMeetings.cases, ...readingListsAndClasses.cases,
     ...clubsAndClasses.cases, ...readingAndTechHelp.cases, ...readingAndWorkshops.cases,
