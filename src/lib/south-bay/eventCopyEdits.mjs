@@ -187,6 +187,7 @@ const SJPL_TECH_APPOINTMENT_EDITS = [
     /For questions or to schedule an appointment, call (\(\d{3}\) \d{3}-\d{4}) or send an email to ([\w.+-]+@[\w.-]+\.[A-Za-z]{2,}) to schedule an appointment\./g,
     "For questions or to book, call $1 or email $2.",
   ],
+  [/For questions or to book, call (?=\(\d{3}\) \d{3}-\d{4} or email )/g, "To book a session or ask a question, call "],
 ];
 const SJPL_TECH_MENTOR_LIST = "Our Tech Mentor assistance includes, but is not limited to, basic smartphone, tablet, and computer help; " +
   "setting up and using email; downloading and using apps; making video calls (Zoom, FaceTime, Google Meet, etc.); " +
@@ -2796,6 +2797,15 @@ const EDITS = {
         SJPL_ALMADEN_TECH_COPY,
         SJPL_ALMADEN_LIBBY + "Find ebooks from Enki, read the New York Times and the San Jose Mercury News online, or search Consumer Reports. " +
           SJPL_ALMADEN_TOOLS,
+      ],
+      // Both newly normalized lists and retained descriptions reach this point.
+      [
+        "You can also find ebooks from Enki or read the New York Times or the San Jose Mercury News online.",
+        "Find ebooks from Enki. You can also read the New York Times or the San Jose Mercury News online.",
+      ],
+      [
+        /(Ask how to check out a \d+-day pass to Great Courses through Libby) or reserve free or reduced-price tickets to local museums and attractions with Discover & Go\./g,
+        "$1. Learn how to reserve free or reduced-price tickets to local museums and attractions with Discover & Go.",
       ],
       [
         SJPL_ALMADEN_TECH_INTRO + " a 30-minute appointment for assistance with: Learning to use Libby (formerly OverDrive) to read ebooks and listen to e-audiobooks; " +
@@ -5854,6 +5864,14 @@ const EDITS = {
       [/No registration required - Only (\d+) seats available\./g, "No registration required. Only $1 seats are available."],
     ],
     blurb: [
+      [
+        "Bring your technology questions and get one-on-one help from library staff in a session designed for seniors.",
+        "Library staff answer seniors' tech questions one-on-one.",
+      ],
+      [
+        "Bring your technology questions to Almaden Library for one-on-one tech help designed for seniors.",
+        "Seniors can get one-on-one help with their tech questions at Almaden Library.",
+      ],
       [
         "Practice English grammar and vocabulary with other adult learners at the Vineland Library's intermediate ELL club.",
         "Practice grammar and learn new words with other adults at Vineland Library's intermediate ELL club.",

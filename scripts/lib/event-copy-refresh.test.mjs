@@ -573,6 +573,8 @@ const concertsAndLibraryWorkshops = JSON.parse(readFileSync(new URL("./fixtures/
 audits.push(concertsAndLibraryWorkshops);
 const techHelpTrailsAndShows = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-14-tech-help-trails-and-shows.json", import.meta.url)));
 audits.push(techHelpTrailsAndShows);
+const almadenBooking = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-14-almaden-booking.json", import.meta.url)));
+audits.push(almadenBooking);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -852,7 +854,7 @@ test("library copy repairs preserve revised contacts and publisher scope", () =>
   const changeContacts = text => text.replace("(408) 808-3040", "(408) 808-3071")
     .replace("ab.sjpl@sjlibrary.org", "booking@sjlibrary.org");
   const event = { source: appointment.source, attendanceNote: changeContacts(appointment.refreshed) };
-  assert.deepEqual(polishReviewedEventCopy(event), { ...event, attendanceNote: changeContacts(appointment.reviewed) });
+  assert.deepEqual(polishReviewedEventCopy(event), { ...event, attendanceNote: changeContacts(latestReviewedCopy(appointment)) });
 });
 
 test("the two theater listings use their published Come From Away capitalization", () => {
@@ -2197,7 +2199,7 @@ test("reviewed event descriptions preserve registration and walk-in signals", ()
     ...matchupsAndReading.cases, ...concertsAndLibraryClubs.cases, ...readingListsAndPerformances.cases,
     ...storytimesAndPrograms.cases, ...volunteersClassesAndConcerts.cases, ...storytimePanelAndSymphony.cases,
     ...campusAndCommunity.cases, ...libraryCraftsAndMeditation.cases, ...campusLibraryAndHikes.cases,
-    ...concertsAndLibraryWorkshops.cases, ...techHelpTrailsAndShows.cases,
+    ...concertsAndLibraryWorkshops.cases, ...techHelpTrailsAndShows.cases, ...almadenBooking.cases,
   ].filter(r => r.field === "description")) {
     for (const occurrence of row.events) {
       const event = { ...occurrence, source: row.source, description: row.refreshed };
@@ -2670,7 +2672,7 @@ test("December 11–14 copy survives a second normalization pass and stays with 
     ...matchupsAndReading.cases, ...concertsAndLibraryClubs.cases, ...readingListsAndPerformances.cases,
     ...storytimesAndPrograms.cases, ...volunteersClassesAndConcerts.cases, ...storytimePanelAndSymphony.cases,
     ...campusAndCommunity.cases, ...libraryCraftsAndMeditation.cases, ...campusLibraryAndHikes.cases,
-    ...concertsAndLibraryWorkshops.cases, ...techHelpTrailsAndShows.cases,
+    ...concertsAndLibraryWorkshops.cases, ...techHelpTrailsAndShows.cases, ...almadenBooking.cases,
   ]) {
     const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(other), other);
@@ -2690,9 +2692,10 @@ test("tech help, hikes and concerts keep updated contacts, guides and performanc
   ]) {
     const rows = techHelpTrailsAndShows.cases.filter(row => row.refreshed.includes(before));
     assert.ok(rows.length, before);
-    for (const { source, field, refreshed, reviewed } of rows) {
+    for (const row of rows) {
+      const { source, field, refreshed } = row;
       const input = { source, [field]: refreshed.replace(before, after) };
-      assert.deepEqual(polishReviewedEventCopy(input), { ...input, [field]: reviewed.replace(before, after) });
+      assert.deepEqual(polishReviewedEventCopy(input), { ...input, [field]: latestReviewedCopy(row).replace(before, after) });
     }
   }
 });
@@ -2707,7 +2710,9 @@ test("changed service lists, guide initials and concert lineups keep the new wor
     assert.ok(rows.length, before);
     for (const { source, field, refreshed } of rows) {
       const input = { source, [field]: refreshed.replace(before, after) };
-      assert.deepEqual(polishReviewedEventCopy(input), input);
+      // The contact sentence is independent of the changed service list.
+      const expected = input[field].replace("For questions or to book, call ", "To book a session or ask a question, call ");
+      assert.deepEqual(polishReviewedEventCopy(input), { ...input, [field]: expected });
     }
   }
 });
@@ -2905,6 +2910,21 @@ test("Almaden tech help reconciles the conflicting signup panel before it drops 
   assert.deepEqual(applyVerifiedEventFacts(revised), revised);
 });
 
+test("Almaden booking edits preserve new contacts, pass lengths and additional instructions", () => {
+  const note = almadenBooking.cases.find(row => row.field === "attendanceNote");
+  const revise = text => text.replace("(408) 808-3040", "(408) 555-0142")
+    .replace("ab.sjpl@sjlibrary.org", "booking@example.org").replace("7-day", "14-day") + " Check in upstairs.";
+  const publish = input => polishReviewedEventCopy(applyVerifiedEventFacts(input));
+  for (const row of almadenBooking.cases.filter(row => row.field === "description")) {
+    for (const occurrence of row.events) {
+      const event = { ...occurrence, source: row.source, description: revise(row.refreshed), attendanceNote: revise(note.refreshed) };
+      const expected = { ...event, description: revise(row.reviewed), attendanceNote: revise(note.reviewed) };
+      assert.deepEqual(publish(event), expected);
+      assert.deepEqual(publish(expected), expected);
+    }
+  }
+});
+
 test("Almaden appointment copy states the requirement once and keeps the confirmed contacts", () => {
   const id = "sjpl-69f10f4bfb87a3c2e2ac6ff0";
   const listing = november24LibraryFixture.cases.find(row => row.field === "description" && row.events[0].id === id);
@@ -2919,6 +2939,7 @@ test("Almaden appointment copy states the requirement once and keeps the confirm
   const expected = {
     ...event,
     title: latestReviewedField("title", event.title, event.source),
+    attendanceNote: "Appointments are required. To book a session or ask a question, call (408) 808-3040 or email ab.sjpl@sjlibrary.org.",
     description: latestReviewedCopy(listing)
       .replace("offers 30-minute tech help appointments", "offers one-on-one tech help by appointment")
       .replace(" Appointments are required. Each person can book one appointment per week.", ""),
