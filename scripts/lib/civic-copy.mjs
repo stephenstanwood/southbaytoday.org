@@ -288,7 +288,9 @@ export function polishCivicCopy(text, { cityId } = {}) {
 
 export function polishAroundTownItem(item) {
   // The amended agenda confirms the body and the December 8 business.
-  if (item.cityId === "los-gatos" && item.date === "2026-12-08" && item.sourceRecordId === "12") {
+  if (item.cityId === "los-gatos" && item.date === "2026-12-08" && item.sourceRecordId === "12"
+      && (item.sourceUrl === "https://mccmeetings.blob.core.usgovcloudapi.net/losgatos-pubu/MEET-Packet-2e9e7bfefb53479ba182a6df306eb0d3.pdf"
+        || item.sourceUrl === "https://www.losgatosca.gov/m/newsflash/home/detail/3046")) {
     return {
       ...item,
       headline: "Dec. 8 agenda listed Los Gatos council reorganization",
@@ -306,6 +308,7 @@ export function polishAroundTownItem(item) {
     item.cityId === "palo-alto" &&
     item.date === "2026-12-03" &&
     item.sourceRecordId === "55" &&
+    item.sourceUrl === "https://cityofpaloalto.primegov.com/Portal/Meeting?compiledMeetingDocumentFileId=22117" &&
     item.meetingBody === "Architectural Review Board" &&
     /\bKeys School\b/i.test(headline + " " + summary)
   ) {
@@ -324,7 +327,8 @@ export function polishAroundTownItem(item) {
   if (
     item.cityId === "palo-alto" &&
     item.date === "2026-11-30" &&
-    item.sourceRecordId === "53" &&
+    ["53", "7503"].includes(item.sourceRecordId) &&
+    item.sourceUrl === "https://cityofpaloalto.primegov.com/Portal/Meeting?compiledMeetingDocumentFileId=22165" &&
     item.meetingBody === "City Council" &&
     /\b3525 Park Boulevard\b/i.test(summary) &&
     /\b3543 Park Boulevard\b/i.test(summary)

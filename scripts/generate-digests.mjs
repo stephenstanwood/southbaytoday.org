@@ -895,6 +895,8 @@ async function main() {
         // page instead makes the reader hunt for the meeting being summarized.
         sourceUrl:
           bodySourceUrl
+          // Prefer the reviewed municipal packet to its archive transcription.
+          ?? (meeting.source === "cities-index" ? verifiedAgenda?.sourceUrl : undefined)
           ?? meeting.sourceUrl
           ?? verifiedAgenda?.sourceUrl
           ?? (config.legistar ? legistarMeetingUrl(config.legistar, meeting.date) : config.agendaUrl),

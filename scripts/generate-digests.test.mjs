@@ -592,6 +592,11 @@ test("Los Gatos resolves the special meeting in untyped search only with a match
   assert.match(digests["los-gatos"].summary, /elect a mayor and vice mayor/);
   assert.deepEqual(requestCounts, [0]);
   for (const city of cities.filter(city => city !== "los-gatos")) assert.deepEqual(digests[city], previous[city]);
+  const archived = { ...special, source: "cities-index", fullAgendaText: special.excerpt,
+    sourceUrl: "https://cities-index.com/los_gatos/2026-12-08-city-council/agenda.html" };
+  const recovered = run({ ...options, losGatosRecord: [archived, regular] }).digests["los-gatos"];
+  assert.equal(recovered.sourceUrl, digests["los-gatos"].sourceUrl);
+  assert.equal(recovered.carriedForward, undefined);
   const changed = { ...special, excerpt: special.excerpt.replace("a Mayor", "a Clerk") };
   assert.equal(run({ ...options, losGatosRecord: [changed, regular] }).digests["los-gatos"].meetingDateIso, regular.date);
 });

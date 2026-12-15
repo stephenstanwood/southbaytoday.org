@@ -583,3 +583,100 @@ test("a parking ordinance continuance request does not establish a delayed rewri
   }), false);
   assert.equal(hasUnsupportedMeetingAction(item, { ...agenda, source: "youtube-transcript" }), false);
 });
+
+test("failing verification doesn't consume a place and the boundary includes both December 3 bodies", async () => {
+  const { aroundTownMeetingCandidates } = await import("./around-town-meetings.mjs");
+  const city = "Palo Alto";
+  const records = [11, 10, 9, 8, 7, 6, 3, 3, 2].map((day, id) => ({
+    id, city, date: `2026-12-${String(day).padStart(2, "0")}`,
+    excerpt: "Public hearing on the new site plan for the community recreation center.", title: String(id),
+  }));
+  for (const input of [records, [...records].reverse()]) {
+    const ordered = aroundTownMeetingCandidates(input, city, "2026-12-14");
+    const calls = [];
+    const verified = await resolveAroundTownMeetingSources(config, ordered, {
+      verifyPrimeGov: async (_host, _date, text) => {
+        calls.push(text[0]);
+        return text[0] === "0" ? null : { body: "Board " + text[0], sourceUrl: "https://example.org/" + text[0] };
+      },
+    });
+    assert.deepEqual([...verified.keys()], ["1", "2", "3", "4", "5", "6", "7"]);
+    assert.equal(verified.get("7").body, "Board 7");
+    assert.equal(calls.length, 8);
+  }
+});
+
+test("December 14 refresh reaches the right board and the eleventh record without using placeholders", async () => {
+  const { gatherMeetingItems, finishAroundTown } = await import("../generate-around-town.mjs");
+  const city = "Palo Alto";
+  const base = { city, meetingType: "City Council", source: "ingest", title: "Board business" };
+  const stub = "Meeting agenda available. Search for specific items.";
+  const unverified = [11, 10, 9, 8, 7, 3].map((day, i) => ({
+    ...base, id: i === 5 ? 7501 : 60 - i, date: `2026-12-${String(day).padStart(2, "0")}`,
+    excerpt: "Committee review of proposals for next year's work plan and calendar",
+  }));
+  const keys = { ...base, id: 55, date: "2026-12-03", excerpt:
+    "3981 El Camino Real [26PLN-00310]: Keys School Campus Expansion, merging with 3945 El Camino Real. Architectural Review Board" };
+  const park = { ...base, id: 7503, source: "cities-index", date: "2026-11-30", excerpt: stub,
+    sourceUrl: "https://cities-index.com/palo_alto/2026-11-30-city-council/agenda.html",
+    fullAgendaText: "Approval of purchase agreements for 3525 Park Boulevard for $2,200,000 and 3543 Park Boulevard for $2,498,000." };
+  const records = [...unverified, keys, { ...base, id: 53, date: "2026-12-02", excerpt: stub },
+    { ...base, id: 54, date: "2026-12-01", excerpt: stub }, { ...base, id: 52, date: park.date, excerpt: stub },
+    park, { ...park, id: 500, date: "2026-11-29" }, { ...park, id: 501, date: "2026-12-15" }];
+  const options = { cityIds: ["palo-alto"], today: "2026-12-14", calendar: {},
+    request: async url => {
+      const query = new URL(url).searchParams;
+      assert.equal(query.get("after"), "2026-11-30");
+      assert.equal(query.get("type"), "City Council");
+      return Response.json({ total: records.length, records: records.slice(0, Number(query.get("limit"))) });
+    } };
+  let received;
+  const items = await gatherMeetingItems("City+Council", { ...options, select: async (_city, rows) => {
+    received = rows.map(r => r.id);
+    return [
+      { sourceRecordId: "55", date: keys.date, headline: "Keys School expansion", summary: "The agenda listed RM-40." },
+      { sourceRecordId: "7503", date: park.date, headline: "Two purchase agreements", summary: "3525 Park Boulevard and 3543 Park Boulevard." },
+      { sourceRecordId: "53", date: park.date, headline: "Wrong date", summary: "Old id" },
+    ];
+  } });
+  assert.deepEqual(received, [55, 7503]);
+  const result = finishAroundTown(items, [], []).items;
+  assert.deepEqual(result.map(i => i.meetingBody), ["Architectural Review Board", "City Council"]);
+  assert.match(result[0].sourceUrl, /=22117$/);
+  assert.match(result[0].summary, /RM-30/);
+  assert.match(result[1].sourceUrl, /=22165$/);
+  assert.match(result[1].summary, /\$2,498,000/);
+  assert.deepEqual(await gatherMeetingItems("City+Council", { ...options, select: async () => [] }), []);
+});
+
+test("archive links require a matching city, date, document and full text", async () => {
+  const cfg = { stoaCity: "Los Gatos", councilBody: "Town Council", archivedCouncil: true };
+  const record = { id: 12, city: cfg.stoaCity, date: "2026-12-08", meetingType: "City Council", source: "cities-index",
+    sourceUrl: "https://cities-index.com/los_gatos/2026-12-08-city-council/agenda.html",
+    fullAgendaText: "Certification of the November 3, 2026 election. Elect a Mayor and Vice Mayor." };
+  const map = await resolveAroundTownMeetingSources(cfg, [record]);
+  assert.equal(map.get("12").body, "Town Council");
+  assert.match(map.get("12").sourceUrl, /MEET-Packet-2e9e7bfefb53479ba182a6df306eb0d3.pdf$/);
+  for (const change of [{ city: "Palo Alto" }, { date: "2026-12-01" }, { sourceUrl: "https://example.org/" },
+    { fullAgendaText: "" }, { meetingType: "Planning Commission" }, { source: "ingest" }]) {
+    assert.equal((await resolveAroundTownMeetingSources(cfg, [{ ...record, ...change }])).size, 0);
+  }
+});
+
+test("the digest's saved Legistar denial suppresses both highlights passes and a new 403 stops verification", async () => {
+  const { gatherMeetingItems } = await import("../generate-around-town.mjs");
+  const calendar = { generatedAt: "2026-12-15T04:11:10.660Z", sourceHealth: { sunnyvale: {
+    detail: "Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403: https://sunnyvaleca.legistar.com/Calendar.aspx",
+  } } };
+  let calls = 0;
+  for (const type of ["City+Council", "Planning+Commission"]) {
+    await gatherMeetingItems(type, { cityIds: ["sunnyvale"], now: Date.parse("2026-12-15T16:11:10.659Z"),
+      request: async () => { calls++; }, calendar });
+  }
+  assert.equal(calls, 0);
+  const map = await resolveAroundTownMeetingSources({ legistarApi: "sunnyvaleca" }, meetings, {
+    verifyLegistar: async (_host, _date, _text, { onUnavailable }) => { calls++; onUnavailable("HTTP 403"); return null; },
+  });
+  assert.equal(calls, 1);
+  assert.equal(map.size, 0);
+});
