@@ -584,6 +584,8 @@ const libraryProgramsAndRibbonCutting = JSON.parse(readFileSync(new URL("./fixtu
 audits.push(libraryProgramsAndRibbonCutting);
 const december14Evening = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-14-library-programs-shows-and-city-events.json", import.meta.url)));
 audits.push(december14Evening);
+const lateLibrary = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-14-late-library.json", import.meta.url)));
+audits.push(lateLibrary);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -2210,6 +2212,7 @@ test("reviewed event descriptions preserve registration and walk-in signals", ()
     ...campusAndCommunity.cases, ...libraryCraftsAndMeditation.cases, ...campusLibraryAndHikes.cases,
     ...concertsAndLibraryWorkshops.cases, ...techHelpTrailsAndShows.cases, ...almadenBooking.cases, ...libraryNotes.cases,
     ...libraryWorkshopsAndCupertino.cases, ...libraryProgramsAndRibbonCutting.cases, ...december14Evening.cases,
+    ...lateLibrary.cases,
   ].filter(r => r.field === "description")) {
     for (const occurrence of row.events) {
       const event = { ...occurrence, source: row.source, description: row.refreshed };
@@ -2684,6 +2687,7 @@ test("December 11–14 copy survives a second normalization pass and stays with 
     ...campusAndCommunity.cases, ...libraryCraftsAndMeditation.cases, ...campusLibraryAndHikes.cases,
     ...concertsAndLibraryWorkshops.cases, ...techHelpTrailsAndShows.cases, ...almadenBooking.cases, ...libraryNotes.cases,
     ...libraryWorkshopsAndCupertino.cases, ...libraryProgramsAndRibbonCutting.cases, ...december14Evening.cases,
+    ...lateLibrary.cases,
   ]) {
     const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(other), other);
@@ -2937,6 +2941,21 @@ test("Cupertino's discussion uses the publisher's book title without changing th
   };
   assert.deepEqual(polishReviewedEventCopy(retained), refreshed);
   assert.deepEqual(polishReviewedEventCopy(refreshed), refreshed);
+});
+
+test("library edits keep updated playtimes, craft dates, contacts, and open lab limits", () => {
+  for (const [phrase, revise] of [
+    ["Lapsit Storytime", text => text.replaceAll("12:40", "12:45").replace("1:15", "1:30")],
+    ["Biblioteca Latinoamericana", text => text.replaceAll("294-1237", "555-0100").replace("28/08/26", "21/08/26").replace("08/28/26", "08/21/26")],
+    ["Cricut Open Lab", text => text.replace("45", "60").replace("3 people", "4 people")],
+  ]) {
+    const row = lateLibrary.cases.find(r => r.field === "description" && r.refreshed.includes(phrase));
+    const event = { ...row.events[0], source: row.source, description: revise(row.refreshed) };
+    const expected = { ...event, description: revise(row.reviewed) };
+    assert.notEqual(expected.description, row.reviewed);
+    assert.deepEqual(polishReviewedEventCopy(event), expected);
+    assert.deepEqual(polishReviewedEventCopy(expected), expected);
+  }
 });
 
 test("evening refresh keeps new appointment contacts, booking dates and discussion details", () => {

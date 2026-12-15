@@ -3350,6 +3350,19 @@ const EDITS = {
       ["A lecture series presented by the Delphian Study Club - providing the opportunity for lifelong learning and friendship via lectures and events.", "The Delphian Study Club presents this lecture series to encourage lifelong learning and friendship."],
       ['"Meet the Instruments & Meet the Dynasties", will focus', '"Meet the Instruments & Meet the Dynasties," will focus'],
       ["Introductory class with series guest lecturer, Debora Rosengaus - Get ready, 'cause here we go!", "Introductory class with series guest lecturer Deborah Rosengaus;"],
+      [
+        /The Cricut Open Lab is a (\d+)-minute learning session on select Fridays with machines available to use\./g,
+        "The Cricut Open Lab runs for $1 minutes on select Fridays.",
+      ],
+      [
+        "First-time users can learn what the Cricut machine is and how it works. You can also watch these tutorial videos " +
+          "ahead of time to get a better idea of how to use the Cricut machine and Design Space.",
+        "Beginners can learn how a Cricut machine works. Before the session, you can watch video tutorials on using the machine and Design Space.",
+      ],
+      [
+        "We will have Cricut machines (Explore/Air and Maker), limited supplies, and several designs available for participants.",
+        "The library provides Cricut machines (Explore / Air and Maker), limited supplies, and several designs.",
+      ],
       ["For those who already have experience using Cricut, they are welcome to register to use a machine independently to cut out their designs.", "If you already have Cricut experience, you can register to use a machine independently to cut out your designs."],
       ["Individuals or groups up to 3 people can register for the program.", "Individuals or groups of up to 3 people can register for the program."],
       ["In this hands-on Green Roots Collective workshop series", "In this hands-on GreenRoots Collective workshop series"],
@@ -5894,7 +5907,21 @@ const EDITS = {
       ["ELL Writing Club helps learners improve", '"ELL Writing Club" helps learners improve'],
       ["In ELL Reading & Speaking, learners", 'In "ELL Reading & Speaking," learners'],
       [
-        /\bLapsit Storytime: (\d{1,2}(?::\d{2})? to \d{1,2}:\d{2} a\.m\.) Stay & Play: (\d{1,2}:\d{2} a\.m\. to noon\.)/g,
+        "Join us for Baby Lapsit! Baby Lapsit invites newborns, infants, babies, and their caregivers to learn together and " +
+          "strengthen their relationship with each other through stories, songs, bounces, tickles, rhymes, books, and play.",
+        "Babies and their caregivers can learn and bond through stories, songs, bounces, tickles, rhymes, books, and play. Newborns are welcome.",
+      ],
+      [
+        "After storytime, families are invited to Stay & Play. Special toys will be available, and the storytime librarian " +
+          "will join in, giving babies and parents time to connect.",
+        "After storytime, families can join the librarian for Stay & Play with special toys.",
+      ],
+      [
+        "This free program is for babies that are not yet walking confidently and their caregivers. No registration required, but capacity is limited.",
+        "This free program is for babies who aren't yet walking confidently and for their caregivers. No registration is required, but space is limited.",
+      ],
+      [
+        /\bLapsit Storytime: (\d{1,2}(?::\d{2})? to \d{1,2}:\d{2} [ap]\.m\.) Stay & Play: (\d{1,2}:\d{2} [ap]\.m\. to (?:noon\.|\d{1,2}:\d{2} [ap]\.m\.))/g,
         "Lapsit Storytime runs from $1 Stay & Play runs from $2",
       ],
       [
@@ -6048,8 +6075,45 @@ const EDITS = {
         "Explore force, direction, and angles with a hockey kit. Make a model hockey stick and puck, then play a game of tabletop hockey indoors.",
       ],
       [/No registration required - Only (\d+) seats available\./g, "No registration required. Only $1 seats are available."],
+      [
+        "Celebrate the winter holidays season with some fun crafts. Free. No registration required. While supplies last.",
+        "Celebrate the winter holiday season with free crafts while supplies last. No registration required.",
+      ],
+      [
+        "The Friends of the Village Square Library will be hosting a book sale in the front lobby area. " +
+          "All proceeds directly benefit Village Square Library's events and programs.",
+        "The Friends of the Village Square Library will hold a book sale in the front lobby. " +
+          "All proceeds support Village Square Library's events and programs.",
+      ],
+      [
+        "Únase a nosotros en la Biblioteca Latinoamericana para nuestro programa de hacerlo tú mismo. " +
+          "Realizaremos proyectos divertidos durante todo el año. Nuestros proyectos se enumeran por mes a continuación. " +
+          "Se proporcionarán todos los materiales. ¡No es necesario que traiga nada excepto usted mismo y tal vez un amigo o dos! " +
+          "¡Por favor asegúrese de registrarlos también!",
+        "La Biblioteca Latinoamericana ofrece talleres de manualidades durante todo el año. " +
+          "Se proporcionan todos los materiales. Si viene con uno o dos amigos, inscríbalos también.",
+      ],
+      [
+        "Join us at Biblioteca Latinoamericana for our DIY program. We'll be doing fun projects all year round. " +
+          "Our projects are listed by the month below. All supplies will be provided. " +
+          "No need to bring anything except yourself and maybe a friend or two. Please be sure to register them as well!",
+        "Biblioteca Latinoamericana offers DIY workshops throughout the year. All supplies are provided. " +
+          "If you bring a friend or two, please register them as well.",
+      ],
     ],
     blurb: [
+      [
+        "Make winter holiday crafts at the library on a Friday afternoon, with no registration required while supplies last.",
+        "Make winter holiday crafts at the library on Friday afternoon while supplies last. No registration required.",
+      ],
+      [
+        "Make hands-on projects alongside other adults at this Friday midday library craft program, where each month brings a different project.",
+        "Join other adults at the library for a midday craft on Friday. The project changes each month.",
+      ],
+      [
+        "Bring your baby to Baby Lapsit for stories, songs, bounces, tickles, rhymes and play alongside other caregivers.",
+        "Babies and caregivers share stories, songs, bounces, tickles, rhymes, and playtime at Baby Lapsit.",
+      ],
       [
         "Learn how to use technology to organize your daily schedule and personal finances in a digital skills session.",
         "Learn to use digital tools to plan your day and manage your personal finances.",
@@ -9551,7 +9615,7 @@ const EDITS = {
         "Please park strollers outside the Children's Room during storytime. Only a few fit in that space.",
       ],
       // After the book and author spelling fixes, leave credits and quoted excerpts intact.
-      [/\breading (Spy Ring|Happy Town|Mexikid) by /g, 'reading "$1" by '],
+      [/\breading (Spy Ring|Happy Town|Mexikid|Book Scavenger) by /g, 'reading "$1" by '],
       ["the novel True Grit by ", 'the novel "True Grit" by '],
       ["discuss Orbital by ", 'discuss "Orbital" by '],
       ["book is A Beautiful Blue Death by ", 'book is "A Beautiful Blue Death" by '],
@@ -10068,6 +10132,10 @@ const EDITS = {
       [
         "Watch student leaders from Back to Bach perform a live musical storytime of The Berenstain Bears Meet Santa Bear for kids.",
         "Back to Bach student leaders share \"The Berenstain Bears Meet Santa Bear\" with kids at a live musical storytime.",
+      ],
+      [
+        "Join other fourth and fifth graders to talk about Book Scavenger by Jennifer Chambliss Bertman in the Orchard Room.",
+        'Join other fourth and fifth graders in the Orchard Room to discuss "Book Scavenger" by Jennifer Chambliss Bertman.',
       ],
       [/\b(discuss|[Tt]alk about) (Spy Ring|Happy Town|The Storm|Pee-Wee's Tale) by /g, '$1 "$2" by '],
       [
