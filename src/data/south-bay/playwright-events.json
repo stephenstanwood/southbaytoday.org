@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-15T01:46:49.268Z",
+    "generatedAt": "2026-12-15T05:53:10.971Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
     "eventCount": 170,
@@ -353,8 +353,10 @@
       "address": "265 State St, Los Altos, CA 94022",
       "city": "los-altos",
       "category": "arts",
-      "cost": null,
+      "cost": "paid",
+      "costNote": "$60 per child, including supplies.",
       "description": "",
+      "attendanceNote": "Register through the bookstore's workshop form. The $60 fee per child covers supplies.",
       "url": "https://www.lindentreebooks.com/events-calendar/",
       "source": "Linden Tree Books",
       "kidFriendly": true,
@@ -940,7 +942,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-14",
-        "checkedAt": "2026-12-15T01:45:39.182Z"
+        "checkedAt": "2026-12-15T05:52:03.100Z"
       }
     },
     {
@@ -963,7 +965,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-15",
-        "checkedAt": "2026-12-15T01:45:39.185Z"
+        "checkedAt": "2026-12-15T05:52:03.101Z"
       }
     },
     {
@@ -986,7 +988,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-15",
-        "checkedAt": "2026-12-15T01:45:39.185Z"
+        "checkedAt": "2026-12-15T05:52:03.101Z"
       }
     },
     {
@@ -2627,14 +2629,7 @@
       "description": "",
       "url": "https://www.sapcenter.com/events/detail/sharks-vs-kings-28",
       "source": "SAP Center",
-      "kidFriendly": false,
-      "occurrenceEvidence": {
-        "kind": "first-party-occurrence-page",
-        "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-28",
-        "date": "2026-12-14",
-        "time": "7:00 PM",
-        "checkedAt": "2026-12-15T01:46:09.355Z"
-      }
+      "kidFriendly": false
     },
     {
       "id": "c81cbe0635e8",
@@ -2657,7 +2652,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/wang-leehom",
         "date": "2026-12-19",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-15T01:46:09.355Z"
+        "checkedAt": "2026-12-15T05:52:30.473Z"
       }
     },
     {
@@ -2681,7 +2676,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-29",
         "date": "2026-12-26",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-15T01:46:09.356Z"
+        "checkedAt": "2026-12-15T05:52:30.473Z"
       }
     },
     {
@@ -2705,7 +2700,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
         "date": "2026-12-27",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-15T01:46:09.356Z"
+        "checkedAt": "2026-12-15T05:52:30.473Z"
       }
     },
     {
@@ -2729,7 +2724,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-15T01:46:09.356Z"
+        "checkedAt": "2026-12-15T05:52:30.473Z"
       }
     },
     {
@@ -2753,7 +2748,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-15T01:46:09.356Z"
+        "checkedAt": "2026-12-15T05:52:30.473Z"
       }
     },
     {
@@ -2777,7 +2772,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-15T01:46:09.358Z"
+        "checkedAt": "2026-12-15T05:52:30.474Z"
       }
     },
     {
@@ -2801,7 +2796,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-32",
         "date": "2027-01-04",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-15T01:46:09.359Z"
+        "checkedAt": "2026-12-15T05:52:30.474Z"
       }
     },
     {
@@ -2825,7 +2820,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-33",
         "date": "2027-01-06",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-15T01:46:09.359Z"
+        "checkedAt": "2026-12-15T05:52:30.474Z"
       }
     },
     {
@@ -2849,7 +2844,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-34",
         "date": "2027-01-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-15T01:46:09.359Z"
+        "checkedAt": "2026-12-15T05:52:30.475Z"
       }
     },
     {
@@ -2873,7 +2868,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-35",
         "date": "2027-01-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-15T01:46:09.359Z"
+        "checkedAt": "2026-12-15T05:52:30.475Z"
       }
     },
     {
@@ -2897,7 +2892,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-4",
         "date": "2027-01-13",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-15T01:46:09.359Z"
+        "checkedAt": "2026-12-15T05:52:30.475Z"
       }
     },
     {
