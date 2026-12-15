@@ -2335,6 +2335,14 @@ const EDITS = {
         "Un mentor tecnológico puede ayudarte con tareas básicas en teléfonos inteligentes, tabletas y computadoras. Por ejemplo, puede ayudarte a configurar y usar el correo electrónico, descargar y usar aplicaciones, hacer videollamadas con Zoom, FaceTime o Google Meet, navegar por internet, hacer búsquedas sencillas, consultar el sitio web y los recursos digitales de SJPL y usar la aplicación 311.",
       ],
       ["Para hacer una cita, llame al (408) 808-3033 o envíe", "Para hacer una cita, llama al (408) 808-3033 o envía"],
+      [
+        /Appointments are recommended\. To make an appointment, (?:please )?call ((?:the branch at )?\(\d{3}\) \d{3}-\d{4} or email [^.!?]+ at \S+@\S+)\. Priority will be given to patrons with appointments\./g,
+        "The library recommends an appointment and gives priority to people who book one. Call $1.",
+      ],
+      [
+        /Se recomienda hacer una cita\. Para hacer una cita, llama al (\(\d{3}\) \d{3}-\d{4}) o envía un correo electrónico a ([^.!?]+?) a (\S+@\S+)\. Se dará prioridad a los usuarios con cita\./g,
+        "La biblioteca recomienda pedir cita y da prioridad a quienes la tienen. Llama al $1 o escribe a $2 ($3).",
+      ],
       ["perform many tricks, including: riding a bike", "perform many tricks, including riding a bike"],
       ["building with LEGO Bricks!", "building with LEGO bricks!"],
       ["This event is recommended for children 5 and older.", "This event is recommended for children ages 5 and older."],
@@ -6254,6 +6262,14 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Get one-on-one help with everyday tech questions from a volunteer at Hillview Library.",
+        "Meet one-on-one with a volunteer at Hillview Library for help with everyday tech questions.",
+      ],
+      [
+        "Bring your knitting, crocheting, or tatting project to work alongside other crafters and swap tips.",
+        "Bring a knitting, crochet, or tatting project and swap tips with other crafters as you work.",
+      ],
+      [
         "Make winter holiday crafts at the library on a Friday afternoon, with no registration required while supplies last.",
         "Make winter holiday crafts at the library on Friday afternoon while supplies last. No registration required.",
       ],
@@ -9863,6 +9879,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Hear stories, rhymes, fingerplays, and songs performed in Mandarin at this Saratoga Library storytime.",
+        "Saratoga Library's Mandarin storytime includes stories, rhymes, fingerplays, and songs.",
+      ],
       [
         /Talk through Rabih Alameddine's (\d{4}) novel about Raja, a (\d+)-year-old philosophy teacher who loves books and solitude, with fellow readers in the library's adult discussion group\./g,
         "Join the library's adult book group to discuss Rabih Alameddine's $1 novel about Raja, a $2-year-old philosophy teacher who loves books and solitude.",
@@ -15550,6 +15570,16 @@ export function polishReviewedEventCopy(event) {
       && (next.description.includes("will be printed out for pickup later.") || next.description.includes(SJPL_TINKERCAD_PICKUP))
       && next.blurb === "Design a project in Tinkercad and watch it print on the library's 3D printer.") {
     next.blurb = "Design a project in Tinkercad and pick up your 3D print later.";
+  }
+  // The chapter's regular meetings use a different room from the library stitch-in.
+  if (next.source === "Santa Clara County Library" && next.venue === "Milpitas Library"
+      && typeof next.description === "string") {
+    next.description = next.description.replace(
+      "The South Bay Needlepointers (SBN) are hosting a friendly needlework stitch-in. Stop by the conference room. " +
+        "Extra seats are always available. The South Bay Needlepointers (SBN) chapter of the American Needlepoint Guild was chartered",
+      "Join the South Bay Needlepointers (SBN) in the Milpitas Library conference room for a stitch-in. " +
+        "Extra seats are always available. This chapter of the American Needlepoint Guild was chartered",
+    );
   }
   if (next.source === "Santa Clara County Library" && next.title === "Woodland Adult Book Discussion"
       && next.registration === "full" && typeof next.description === "string"

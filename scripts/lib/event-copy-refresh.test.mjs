@@ -606,6 +606,8 @@ const libraryAndAuthorTalks = JSON.parse(readFileSync(new URL("./fixtures/review
 audits.push(libraryAndAuthorTalks);
 const stadiumReadingAndMusic = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-15-stadium-reading-and-music.json", import.meta.url)));
 audits.push(stadiumReadingAndMusic);
+const libraryAppointmentsAndCrafts = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-15-library-appointments-and-crafts.json", import.meta.url)));
+audits.push(libraryAppointmentsAndCrafts);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -5167,6 +5169,35 @@ test("reviewed library and market blurbs leave new wording and other publishers 
       assert.deepEqual(polishReviewedEventCopy(updated), updated);
     }
   }
+});
+
+test("Hillview tech help preserves updated contacts, appointment terms and drop-in guidance", () => {
+  const update = text => text.replaceAll("(408) 808-3033", "(408) 555-0112")
+    .replaceAll(/[\w.]+@sjlibrary\.org/g, "help@example.org");
+  for (const row of libraryAppointmentsAndCrafts.cases.filter(r => r.field === "description" && r.events[0].venue === "Hillview Library")) {
+    const event = { ...row.events[0], source: row.source, description: update(row.refreshed) };
+    const reviewed = polishReviewedEventCopy(event);
+    assert.deepEqual(reviewed, { ...event, description: update(row.reviewed) });
+    assert.equal(walkUpSupportedByEventText(reviewed), walkUpSupportedByEventText(event));
+    const changed = { ...event, description: event.description.replace("Appointments are recommended.", "Appointments are required.")
+      .replace("Se recomienda hacer una cita.", "Se requiere cita.") };
+    assert.deepEqual(polishReviewedEventCopy(changed), changed);
+    const other = { ...event, source: "Another publisher" };
+    assert.deepEqual(polishReviewedEventCopy(other), other);
+  }
+});
+
+test("the stitch-in names the library only when the venue and conference room agree", () => {
+  const row = libraryAppointmentsAndCrafts.cases.find(r => r.events[0].venue === "Milpitas Library");
+  const event = { ...row.events[0], source: row.source, description: row.refreshed };
+  const conflicting = event.description.replace("Stop by the conference room.", "Stop by the conference room from 10 AM to 2 PM.");
+  const verified = applyVerifiedEventFacts({ ...event, description: conflicting });
+  assert.deepEqual(polishReviewedEventCopy(verified), { ...event, description: row.reviewed });
+  for (const changed of [
+    { ...event, venue: "Community Center" },
+    { ...event, description: event.description.replace("conference room", "auditorium") },
+    { ...event, source: "Another publisher" },
+  ]) assert.deepEqual(polishReviewedEventCopy(changed), changed);
 });
 
 test("Reading with Pets keeps updated phone numbers, signup windows and reservation requirements", () => {
