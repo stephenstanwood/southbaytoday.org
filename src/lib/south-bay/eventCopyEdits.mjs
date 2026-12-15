@@ -33,6 +33,7 @@ const SCCLD_BOOK_CREDIT_EDITS = [
 ];
 const SCCLD_CLUB_WAITLIST = "The club is full. Email the library to join the waitlist.";
 const SCCLD_BOOK_DISCUSSION_EDITS = [
+  [/\bcopy of (Parable of the Talents|A Psalm for the Wild-Built) by /g, 'copy of "$1" by '],
   [
     "Register in-person at the Children's Reference Desk beginning December 1st.",
     "Register in person at the Children's Reference Desk beginning December 1.",
@@ -103,10 +104,19 @@ const SJPL_STORYTIME_ADMISSION_EDITS = [
   ],
   // Run after the longer ticket and room instructions that include these phrases.
   LIBRARY_CAPACITY_EDIT,
+  [
+    /Admission is free, (?:and capacity|but space) is limited\. Seating is available on a first-come, first-served basis\./g,
+    "Admission is free, but space is limited. Seating is first come, first served.",
+  ],
   ["Seating for Storytime is available on a first-come, first-served basis.", "Seating is first come, first served."],
   [
     /Seating( in the \d+(?:st|nd|rd|th)-floor Community Room)? is first-come, first-served\./g,
     "Seating$1 is first come, first served.",
+  ],
+  [
+    /A limited number of tickets will be distributed at the Information Desk (\d+) minutes prior to the start of the program\. San José Public Library Early Education programs are in alignment with the City's Education and Digital Literacy Initiative\./g,
+    "The library hands out a limited number of tickets at the information desk $1 minutes before the program. San José " +
+      "Public Library's Early Education programs align with the city's Education and Digital Literacy Initiative.",
   ],
 ];
 const SJPL_STORYTIME_TICKET_COPY = "Seating is first come, first served. The library hands out a limited number of tickets at the information desk 30 minutes before storytime.";
@@ -122,13 +132,22 @@ const SJPL_STORYTIME_TICKET_EDITS = [
   ],
   // The general prose pass rehyphenates this sentence on retained listings.
   [SJPL_STORYTIME_TICKET_COPY.replace("first come, first served", "first-come, first-served"), SJPL_STORYTIME_TICKET_COPY],
+  [
+    /Due to limited capacity, please get a ticket at the Information Desk up to (\d+) minutes prior to storytime\./g,
+    "Due to limited capacity, pick up a ticket at the information desk up to $1 minutes before storytime.",
+  ],
 ];
-const SJPL_MUSIC_SESSION_EDITS = [
+const SJPL_STORYTIME_SESSION_EDITS = [
   ["Story Time tickets required.", "Storytime tickets are required."],
   ["for those that weren't able to make it inside for this event.", "for those who couldn't get into this session."],
   [
     /Free, (\d+)-person maximum\. Storytime tickets are required\. Another event, Music and Movement B, will start at (\d{1,2}:\d{2}) for those who couldn't get into this session\./g,
     "This session is free and limited to $1 people. Storytime tickets are required. If you can't get a spot, Music and Movement B starts at $2.",
+  ],
+  [
+    /Free, (\d+)-person maximum\. Storytime tickets are required\. A second event, Infant and Toddler Storytime B, will start at (\d{1,2}:\d{2}) for those who couldn't get into this session\./g,
+    "This session is free and limited to $1 people. Storytime tickets are required. If you can't get a spot, Infant and " +
+      "Toddler Storytime B starts at $2.",
   ],
 ];
 const SJPL_BEDAZZLING_EDIT = [
@@ -188,7 +207,14 @@ const SJPL_TECH_APPOINTMENT_EDITS = [
     "For questions or to book, call $1 or email $2.",
   ],
   [/For questions or to book, call (?=\(\d{3}\) \d{3}-\d{4} or email )/g, "To book a session or ask a question, call "],
+  [
+    /Sessions are (\d+) minutes and appointments are highly encouraged, though drop-ins can be taken on a first-come, first-served basis if times are available\./g,
+    "Sessions last $1 minutes. Appointments are strongly encouraged. Drop-ins are welcome on a first-come, first-served basis when slots are available.",
+  ],
 ];
+const SJPL_TECH_HELP_SPANISH = "Una voluntaria de la biblioteca puede ayudarte a abrir una cuenta de correo electrónico y a conectarte a un punto de acceso o a una red Wi-Fi. " +
+  "También puede enseñarte a usar Chromebooks, otras computadoras y Zoom. " +
+  "Pídele ayuda para completar formularios en línea y solicitudes de empleo.";
 const SJPL_TECH_MENTOR_LIST = "Our Tech Mentor assistance includes, but is not limited to, basic smartphone, tablet, and computer help; " +
   "setting up and using email; downloading and using apps; making video calls (Zoom, FaceTime, Google Meet, etc.); " +
   "browsing the internet (search engine basics, making simple searches, etc.); navigating the SJPL website and digital resources";
@@ -807,7 +833,7 @@ const EDITS = {
       SJPL_CHILD_TICKET_EDIT,
       SJPL_COMMUNITY_ROOM_SEATING_EDIT,
       ...SJPL_STORYTIME_TICKET_EDITS,
-      ...SJPL_MUSIC_SESSION_EDITS,
+      ...SJPL_STORYTIME_SESSION_EDITS,
       SJPL_BEDAZZLING_EDIT,
       SJPL_DESK_PICKUP_EDIT,
       SJPL_PICKLING_EDIT,
@@ -1809,10 +1835,6 @@ const EDITS = {
       ["Best for children ages 0-8 with their caregivers; all families welcome!", "This program is best for children ages 0–8 and their caregivers. All families are welcome."],
       ["This program is geared for children of all ages and their parents/caregivers! After Storytime concludes, we invite you to Stay & Play!", "After storytime, families are invited to Stay & Play."],
       [
-        /Due to limited capacity, please get a ticket at the Information Desk up to (\d+) minutes prior to storytime\./g,
-        "Due to limited capacity, pick up a ticket at the information desk up to $1 minutes before storytime.",
-      ],
-      [
         /Lapsit Storytime - (\d{1,2}(?::\d{2})? to \d{1,2}(?::\d{2})? a\.m\.) Stay & Play - /g,
         "Lapsit Storytime runs from $1 Stay & Play runs from ",
       ],
@@ -1873,7 +1895,7 @@ const EDITS = {
       ["Lawrence Kelly is a Afro-latino", "Lawrence Kelly is an Afro-Latino"],
       ["a speaker on the Lgbt speaker's bureau", "a speaker with the LGBT speakers bureau"],
       ["Poetry Center San José 's", "Poetry Center San José's"],
-      ...SJPL_MUSIC_SESSION_EDITS,
+      ...SJPL_STORYTIME_SESSION_EDITS,
       ["meets weekly at the library in the library's Community Room", "meets weekly in the library's Community Room"],
       ["high beginners to advanced level English language learners", "English learners at levels from high beginner to advanced"],
       ["Creación de Resume y Carta de Presentación", "Creación de un currículum y una carta de presentación"],
@@ -4142,12 +4164,12 @@ const EDITS = {
         "To make an appointment, call the Rose Garden Branch Library at $1 or visit during library hours.",
       ],
       [
-        /Sessions are (\d+) minutes and appointments are highly encouraged, though drop-ins can be taken on a first-come, first-served basis if times are available\./g,
-        "Sessions last $1 minutes. Appointments are strongly encouraged. Drop-ins are welcome on a first-come, first-served basis when slots are available.",
+        "Una voluntaria de la biblioteca te brindará apoyo para: Abrir una cuenta de correo electrónico; Conectarte a un punto de acceso o a una red Wi-Fi; Usar Chromebooks o computadoras; Usar Zoom; Completar formularios en línea y solicitudes de empleo.",
+        SJPL_TECH_HELP_SPANISH,
       ],
       [
-        "Una voluntaria de la biblioteca te brindará apoyo para: Abrir una cuenta de correo electrónico; Conectarte a un punto de acceso o a una red Wi-Fi; Usar Chromebooks o computadoras; Usar Zoom; Completar formularios en línea y solicitudes de empleo.",
         "Una voluntaria de la biblioteca puede ayudarte a abrir una cuenta de correo electrónico, conectarte a un punto de acceso o a una red Wi-Fi, usar Chromebooks o computadoras, usar Zoom y completar formularios en línea y solicitudes de empleo.",
+        SJPL_TECH_HELP_SPANISH,
       ],
       ["For children 2nd grade and up.", "For children in 2nd grade and up."],
       [
@@ -5556,11 +5578,6 @@ const EDITS = {
           "literacy skills.",
       ],
       [
-        /A limited number of tickets will be distributed at the Information Desk (\d+) minutes prior to the start of the program\. San José Public Library Early Education programs are in alignment with the City's Education and Digital Literacy Initiative\./g,
-        "The library hands out a limited number of tickets at the information desk $1 minutes before the program. San José " +
-          "Public Library's Early Education programs align with the city's Education and Digital Literacy Initiative.",
-      ],
-      [
         "Do you want to build your English-language skills and your confidence? The English Language Learner (ELL) Beginning " +
           "English program is a welcoming and respectful environment for adult learners to begin their English language " +
           "journey. Participants can build their speaking, listening, reading, and writing skills. Suggested for beginner " +
@@ -5576,11 +5593,6 @@ const EDITS = {
           "program is geared for children and their caregivers.",
         "Children of different ages and their caregivers share stories, songs, rhymes, fingerplays, and movement activities " +
           "that build early literacy skills. The whole family is welcome.",
-      ],
-      [
-        /Free, (\d+)-person maximum\. Storytime tickets are required\. A second event, Infant and Toddler Storytime B, will start at (\d{1,2}:\d{2}) for those who couldn't get into this session\./g,
-        "This session is free and limited to $1 people. Storytime tickets are required. If you can't get a spot, Infant and " +
-          "Toddler Storytime B starts at $2.",
       ],
       [
         /It is strongly recommended that everyone \(ages (\d+)\+\) wear a mask for indoor programming\./g,
@@ -9289,7 +9301,6 @@ const EDITS = {
         "Please park strollers outside the Children's Room during storytime. Only a few fit in that space.",
       ],
       // After the book and author spelling fixes, leave credits and quoted excerpts intact.
-      [/\bcopy of (Parable of the Talents|A Psalm for the Wild-Built) by /g, 'copy of "$1" by '],
       [/\breading (Spy Ring|Happy Town|Mexikid) by /g, 'reading "$1" by '],
       ["the novel True Grit by ", 'the novel "True Grit" by '],
       ["discuss Orbital by ", 'discuss "Orbital" by '],

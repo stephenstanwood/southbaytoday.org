@@ -576,6 +576,8 @@ audits.push(techHelpTrailsAndShows);
 const almadenBooking = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-14-almaden-booking.json", import.meta.url)));
 audits.push(almadenBooking);
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-14-bellarmine.json", import.meta.url))));
+const libraryNotes = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-14-library-notes.json", import.meta.url)));
+audits.push(libraryNotes);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -2200,7 +2202,7 @@ test("reviewed event descriptions preserve registration and walk-in signals", ()
     ...matchupsAndReading.cases, ...concertsAndLibraryClubs.cases, ...readingListsAndPerformances.cases,
     ...storytimesAndPrograms.cases, ...volunteersClassesAndConcerts.cases, ...storytimePanelAndSymphony.cases,
     ...campusAndCommunity.cases, ...libraryCraftsAndMeditation.cases, ...campusLibraryAndHikes.cases,
-    ...concertsAndLibraryWorkshops.cases, ...techHelpTrailsAndShows.cases, ...almadenBooking.cases,
+    ...concertsAndLibraryWorkshops.cases, ...techHelpTrailsAndShows.cases, ...almadenBooking.cases, ...libraryNotes.cases,
   ].filter(r => r.field === "description")) {
     for (const occurrence of row.events) {
       const event = { ...occurrence, source: row.source, description: row.refreshed };
@@ -2673,7 +2675,7 @@ test("December 11–14 copy survives a second normalization pass and stays with 
     ...matchupsAndReading.cases, ...concertsAndLibraryClubs.cases, ...readingListsAndPerformances.cases,
     ...storytimesAndPrograms.cases, ...volunteersClassesAndConcerts.cases, ...storytimePanelAndSymphony.cases,
     ...campusAndCommunity.cases, ...libraryCraftsAndMeditation.cases, ...campusLibraryAndHikes.cases,
-    ...concertsAndLibraryWorkshops.cases, ...techHelpTrailsAndShows.cases, ...almadenBooking.cases,
+    ...concertsAndLibraryWorkshops.cases, ...techHelpTrailsAndShows.cases, ...almadenBooking.cases, ...libraryNotes.cases,
   ]) {
     const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(other), other);
@@ -2909,6 +2911,24 @@ test("Almaden tech help reconciles the conflicting signup panel before it drops 
   assert.doesNotMatch(agreed.attendanceNote, /Confirm session length/);
   const revised = { ...future, description: row.refreshed, attendanceNote: retained, registration: "closed" };
   assert.deepEqual(applyVerifiedEventFacts(revised), revised);
+});
+
+test("library notes match their descriptions without overwriting different times or instructions", () => {
+  for (const row of libraryNotes.cases.filter(row => row.field === "attendanceNote")) {
+    const listing = row.events[0];
+    const description = libraryNotes.cases.find(item => item.field === "description" && item.events[0].id === listing.id);
+    const event = { ...listing, source: row.source, description: description?.refreshed ?? listing.description, attendanceNote: row.refreshed };
+    const reviewed = polishReviewedEventCopy(event);
+    assert.ok(reviewed.description.includes(reviewed.attendanceNote), listing.id);
+
+    const update = text => text.replace("30 minutes", "20 minutes").replace("60 minutes", "45 minutes")
+      .replace("50", "40").replace("11:15", "11:45").replace("Octavia Butler", "Octavia E. Butler")
+      + " Check in upstairs.";
+    const changed = { ...event, attendanceNote: update(event.attendanceNote) };
+    const expected = { ...reviewed, attendanceNote: update(row.reviewed) };
+    assert.deepEqual(polishReviewedEventCopy(changed), expected);
+    assert.deepEqual(polishReviewedEventCopy(expected), expected);
+  }
 });
 
 test("Almaden booking edits preserve new contacts, pass lengths and additional instructions", () => {
