@@ -517,6 +517,24 @@ test("a mixed teen and adult workshop suffix alone does not earn a Kids badge", 
   assert.deepEqual(events.map(e => e.kidFriendly), [false, false, false, false, true, true]);
 });
 
+test("an explicit all-ages recommendation includes a library concert in Kids without changing its category", () => {
+  const concert = {
+    id: "holiday-music", title: "Holiday Music Concert at Central Park Library", cityKey: "santa-clara",
+    location: "Central Park Library - Redwood Room, 2635 Homestead Road, Santa Clara, CA 95051",
+    startsAt: "2026-12-19T11:00:00-08:00", sourceUrl: "https://www.santaclaraca.gov/Home/Components/Calendar/Event/115168/",
+    description: "Hear traditional Chinese instruments. Recommended for all ages.",
+  };
+  const [show, restricted, negative, adult] = fetchInboundEvents({ today: "2026-12-15", events: [
+    concert,
+    { ...concert, id: "restricted", title: "Concert (Ages 18+)" },
+    { ...concert, id: "negative", description: "This show is not recommended for all ages." },
+    { ...concert, id: "adult", description: "Adults of all ages are welcome." },
+  ] });
+  assert.equal(show.category, "music");
+  assert.equal(show.kidFriendly, true);
+  for (const other of [restricted, negative, adult]) assert.equal(other.kidFriendly, false);
+});
+
 test("family programs named only in newsletter descriptions also pass the Kids filter", () => {
   const raw = {
     id: "noon-party", title: "Noon Year's Eve Celebration at Happy Hollow", cityKey: "san-jose",

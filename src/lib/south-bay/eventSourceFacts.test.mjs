@@ -19,6 +19,68 @@ import { isEventPublishable, showtimeEvidenceMatchesUrl } from "./eventOccurrenc
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, registrationLabel, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("Seven Trees and Willow Glen distinguish registration forms from conflicting program instructions", () => {
+  const workshops = [
+    {
+      title: "The GreenRoots Collective: Environmental Technology Workshops", venue: "Seven Trees Library",
+      date: "2026-12-18", url: "https://sjpl.bibliocommons.com/events/6b04d05e92dc1500457ce9d8",
+      registrationClosesBy: "2026-12-19T00:15:00.000Z", description: "Ages: 6-12 Registration Recommended!",
+      reviewed: "For ages 6–12. Registration recommended.", note: /requires signup.*recommends.*Seven Trees Library/,
+    },
+    {
+      title: "1 on 1 Tech Assistance", venue: "Willow Glen Library",
+      date: "2026-12-19", url: "https://sjpl.bibliocommons.com/v2/events/68df10f9023ff328007ce8e4",
+      registrationClosesBy: "2026-12-18T18:00:00.000Z", description: "Participants are encouraged to pre-register, however drop-ins are also considered.",
+      reviewed: "The library encourages advance registration when spots are available. Drop-ins are also considered.",
+      note: /requires registration.*may consider drop-ins.*Willow Glen Library/,
+    },
+  ];
+  for (const { reviewed, note, ...session } of workshops) {
+    const raw = { ...session, source: "San Jose Public Library", registration: "required", attendanceNote: "Room B." };
+    const next = { ...raw, url: raw.url.replace(/[a-f0-9]{24}$/, "0123456789abcdef01234567"), date: "2027-01-08",
+      title: raw.title.replace("1 on 1", "1-on-1"), description: reviewed };
+    for (const event of [raw, next]) {
+      const result = applyVerifiedEventFacts(event);
+      assert.equal(registrationLabel(result), "");
+      assert.equal(result.registrationClosesBy, null);
+      assert.ok(requiresAttendanceConfirmation(result));
+      assert.match(result.attendanceNote, /^Room B\. /);
+      assert.match(result.attendanceNote, note);
+      assert.deepEqual(applyVerifiedEventFacts(result), result);
+      for (const registration of ["full", "closed"]) {
+        const booked = applyVerifiedEventFacts({ ...event, registration });
+        assert.equal(booked.registration, registration);
+        assert.equal(booked.registrationClosesBy, event.registrationClosesBy);
+        assert.deepEqual(applyVerifiedEventFacts(booked), booked);
+      }
+      for (const update of [
+        { description: "Registration is required." }, { registration: "none" }, { venue: "Another Library" },
+        { source: "Another calendar" }, { url: "https://example.org/events/0123456789abcdef01234567" },
+      ]) {
+        const revised = { ...event, ...update };
+        assert.equal(applyVerifiedEventFacts(revised), revised);
+      }
+    }
+  }
+});
+
+test("Seven Trees Mahjong cards keep the conditional drop-in policy beside the current signup state", () => {
+  const session = {
+    title: "Mahjong Club", source: "San Jose Public Library", venue: "Seven Trees Library",
+    date: "2026-12-17", url: "https://sjpl.bibliocommons.com/events/6a3dafd3c52cdc3600eceb7a",
+    registration: "full", attendanceNote: "Quiet Study Room.",
+  };
+  for (const description of ["Registration required. Drop-ins welcome depending on space.",
+    "Advance registration is required to reserve a spot. Drop-ins are welcome if space is available."]) {
+    const result = applyVerifiedEventFacts({ ...session, description });
+    assert.equal(registrationLabel(result), "Registration full");
+    assert.equal(result.attendanceNote, "Quiet Study Room. The library allows drop-ins if space is available.");
+    assert.deepEqual(applyVerifiedEventFacts(result), result);
+  }
+  const changed = { ...session, description: "Registration required. No drop-ins." };
+  assert.equal(applyVerifiedEventFacts(changed), changed);
+});
+
 test("Joyce Ellington's pre-opening screening time stays out of backfill until the library corrects it", async () => {
   const { isEventTimeBackfillCandidate } = await import("../../../scripts/generate-events.mjs");
   const event = {

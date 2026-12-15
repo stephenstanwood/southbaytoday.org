@@ -9858,8 +9858,8 @@
       "venue": "Seven Trees Library",
       "address": "3590 Cas Dr. San Jose",
       "city": "san-jose",
-      "registration": "required",
-      "registrationClosesBy": "2026-12-19T00:15:00.000Z",
+      "registration": null,
+      "registrationClosesBy": null,
       "category": "education",
       "cost": "free",
       "description": "In this hands-on GreenRoots Collective workshop series, students use science and engineering to tackle environmental problems. In each workshop, students investigate a scientific idea and apply it to a practical problem. They work together on experiments, engineering challenges, and community projects to explore how everyday choices and technology affect sustainability. For ages 6–12. Registration recommended.",
@@ -9873,7 +9873,9 @@
       "audienceAge": "kids",
       "blurb": "Learn how science and engineering help people understand and solve environmental challenges in these hands-on technology workshops.",
       "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/57ca5e3c6fd8625a50d4ed3581ef6b12/8768c8d3-c7b9-474f-9070-68a9af4f930d.jpg",
-      "firstSeenAt": "2026-12-15T21:17:57.662Z"
+      "firstSeenAt": "2026-12-15T21:17:57.662Z",
+      "attendanceStatus": "needs-confirmation",
+      "attendanceNote": "The booking form requires signup. The event description recommends it. Check with Seven Trees Library before dropping in."
     },
     {
       "id": "sjpl-6b04cf823d5323298876772e",
@@ -10094,8 +10096,8 @@
       "venue": "Willow Glen Library",
       "address": "1157 Minnesota Ave San Jose",
       "city": "san-jose",
-      "registration": "required",
-      "registrationClosesBy": "2026-12-18T18:00:00.000Z",
+      "registration": null,
+      "registrationClosesBy": null,
       "category": "education",
       "cost": "free",
       "description": "Tech tutors can help you create a Word document, Excel spreadsheet, or PowerPoint presentation. They can also show you how to submit a job application or government document online. You can ask for help learning a new online tool, too. Wednesday sessions meet at 4:00 PM in the Internet Cafe. Thursday sessions meet at 11 AM in the Group Study Room, with help in English or Mandarin Chinese. Saturday sessions meet at 10 AM in the Group Study Room. The library encourages advance registration when spots are available. Drop-ins are also considered.",
@@ -10110,7 +10112,9 @@
       "audienceAge": "all",
       "blurb": "Get one-on-one help brushing up on your computer skills at Willow Glen Library.",
       "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/370186798077cff74d51f753a02831bf/UntitledDesign(19).png",
-      "firstSeenAt": "2026-12-15T21:17:57.662Z"
+      "firstSeenAt": "2026-12-15T21:17:57.662Z",
+      "attendanceStatus": "needs-confirmation",
+      "attendanceNote": "The booking panel requires registration. The description says the library may consider drop-ins. Confirm walk-in availability with Willow Glen Library."
     },
     {
       "id": "sccl-6afe37a632ce6d08d54bde25",
@@ -17306,7 +17310,8 @@
       "audienceAge": "adult",
       "blurb": "Learn the rules of Hong Kong-style Mahjong and how to build sets of tiles. Beginners and experienced players are welcome.",
       "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/8dae18f675135b47dc6e707f37d91517/UntitledDesign(20).png",
-      "firstSeenAt": "2026-12-14T01:19:40.376Z"
+      "firstSeenAt": "2026-12-14T01:19:40.376Z",
+      "attendanceNote": "The library allows drop-ins if space is available."
     },
     {
       "id": "88283c62128e",
@@ -24718,7 +24723,7 @@
       "description": "The Evergreen Chinese Music Ensemble and the California Youth Chinese Symphony play holiday music on traditional Chinese instruments. This morning concert is recommended for all ages.",
       "url": "https://www.santaclaraca.gov/Home/Components/Calendar/Event/115168/",
       "source": "City Newsletter",
-      "kidFriendly": false,
+      "kidFriendly": true,
       "audienceAge": "all",
       "blurb": "Hear the Evergreen Chinese Music Ensemble and the California Youth Chinese Symphony play traditional Chinese instruments in a holiday concert for all ages.",
       "photoRef": "places/ChIJA5nt2n61j4AR_PaZL8-UEog/photos/AV-0GLc1P5tXu0bO8jcoVhlbYVKbXumGOS0QWh3gkV4SBRTsRwdlVsl8rLUg564sZ9o7L60LwJvmXjXkHaa_jTrO75Fn2XKLMkqLYt-Ik_VmCfYi_wq9OwyEyj88XK_BGenfH2HZ1y_H7kRsBPl9FIumj4AyTpLRjAJgu8cxh1ZScKls8S3aPqiC8MuDJUdru9T4ZPg3R_U9hZIYg-HO2_xPaYgP_d7u15Kp2fRhcuxzmQa4yQ3H6yfeTjkT8zDeZOrm7LbOSW0CvwU6DuqkNbOZCNjbSBrlbLcd0eFo2SLNv-TvQBMdBImo9iKf1Q6Yt1rewcLaf9uoXa7bHtKkJJKLPJcEvKkdOnImDSr_kiZ9Ogs7Tv6s28s0460r0xytvQSaS1PLHn9FexPkf79nNuULxy9F9c4",

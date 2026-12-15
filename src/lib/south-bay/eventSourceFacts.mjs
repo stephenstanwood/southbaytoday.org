@@ -26,6 +26,7 @@ const MAHJONG_HEALTH_COPY = [
   /(^|\s+)(?:Did you know\?\s+)?Playing Mahjong (?:helps improve|improves) cognitive function, helps reduce stress, and creates a sense of community\.(\s+|$)/gi,
   (_match, before, after) => before && after ? " " : "",
 ];
+const MAHJONG_DROP_INS = /(?:^|[.!?]\s+)drop-ins (?:are )?welcome (?:depending on space|if space is available)(?:[.!]|$)/i;
 const MAHJONG_DROP_IN_NOTE = "The library allows drop-ins if space is available.";
 const MT_PLEASANT_SANTA = /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/6903916104e183f660372be0\/?$/;
 
@@ -302,6 +303,66 @@ const BRANNER_HOURS_NOTE = "See the exhibit Monday through Friday during Branner
 const NEUROSPHERE_GRADES = /\bThis program is open for 2nd[-–]([78])th graders only\./i;
 
 const SAVVY_BIKE_RIBBON_CUTTING = "https://business.campbellchamber.net/events/details/savvy-bike-ribbon-cutting-16574";
+
+const SIGNUP_CONFLICT = { registration: null, registrationClosesBy: null, attendanceStatus: "needs-confirmation" };
+const SEVEN_TREES_SIGNUP_CONFLICT = {
+  facts: SIGNUP_CONFLICT,
+  appendAttendanceNote: "The booking form requires signup. The event description recommends it. Check with Seven Trees Library before dropping in.",
+};
+
+// Preserve the original dated matches even for records with only a URL and date.
+// https://sjpl.bibliocommons.com/v2/events/68df10f9023ff328007ce8dd
+// https://sjpl.bibliocommons.com/v2/events/68df10f9023ff328007ce8e1
+// https://sjpl.bibliocommons.com/v2/events/68df10f9023ff328007ce8e3
+const WILLOW_GLEN_TECH_DATES = {
+  "68df10f9023ff328007ce8dd": "2026-12-03",
+  "68df10f9023ff328007ce8e1": "2026-12-12",
+  "68df10f9023ff328007ce8e3": "2026-12-17",
+};
+
+// Each session gets a new ID. Require its own booking state and its own
+// instructions, which may differ even within a series. Dated corrections win.
+function sjplAttendanceCorrection(event, id) {
+  if (id?.length !== 24 || event.virtual) return;
+  const description = event.description || "";
+  const fromLibrary = event.source === "San Jose Public Library";
+  if (fromLibrary && event.venue === "Seven Trees Library") {
+    // https://sjpl.bibliocommons.com/v2/events/6b04d05e92dc1500457ce9d8
+    if (event.title === "The GreenRoots Collective: Environmental Technology Workshops"
+        && event.registration === REGISTRATION_REQUIRED
+        && /(?:^|[.!?]\s+|\bages:?\s+\d+[-–]\d+\s+)registration (?:is )?recommended[.!]?\s*$/i.test(description)) {
+      return SEVEN_TREES_SIGNUP_CONFLICT;
+    }
+    // The card shows the booking badge and note but omits the long description.
+    // https://sjpl.bibliocommons.com/v2/events/6a3dafd3c52cdc3600eceb7a
+    if (event.title === "Mahjong Club" && MAHJONG_DROP_INS.test(description)
+        && [REGISTRATION_REQUIRED, REGISTRATION_FULL, REGISTRATION_CLOSED].includes(event.registration)
+        && !MAHJONG_DROP_INS.test(event.attendanceNote || "")) {
+      return { appendAttendanceNote: MAHJONG_DROP_IN_NOTE };
+    }
+  }
+
+  // https://sjpl.bibliocommons.com/v2/events/68df10f9023ff328007ce8e4
+  // https://www.sjpl.org/locations/willow-glen/
+  const savedDate = WILLOW_GLEN_TECH_DATES[id];
+  const techHelp = savedDate ? event.date === savedDate
+    : fromLibrary && event.venue === "Willow Glen Library" && /^1[ -]on[ -]1 Tech Assistance$/i.test(event.title || "")
+      && /\b(?:encouraged to pre-register|encourages advance registration|advance registration is encouraged)\b/i.test(description);
+  if (!techHelp || !/\bdrop-ins(?: are)? also considered\b/i.test(description)) return;
+  if (event.registration === REGISTRATION_REQUIRED) {
+    return {
+      facts: SIGNUP_CONFLICT,
+      appendAttendanceNote: "The booking panel requires registration. The description says the library may consider drop-ins. Confirm walk-in availability with Willow Glen Library.",
+    };
+  }
+  if (event.registration === REGISTRATION_CLOSED || event.registration === REGISTRATION_FULL) {
+    const status = event.registration === REGISTRATION_CLOSED ? "has closed" : "is full";
+    return {
+      facts: { attendanceStatus: "needs-confirmation" },
+      appendAttendanceNote: "Online registration " + status + ". The library may still consider drop-ins. Call Willow Glen Library at 408-808-3045 to check availability.",
+    };
+  }
+}
 
 const CORRECTIONS = [
   // Both December 15 booking panels say registration closed December 14.
@@ -786,8 +847,7 @@ const CORRECTIONS = [
     matches: (event) => /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/(?:6b049c0495b0491ca0048619|6b04a094682b471c94d11909)\/?$/.test(event.url || "")
       && event.registration === REGISTRATION_REQUIRED
       && /\bregistration (?:is )?recommended\b/i.test(event.description || ""),
-    facts: { registration: null, registrationClosesBy: null, attendanceStatus: "needs-confirmation" },
-    appendAttendanceNote: "The booking form requires signup. The event description recommends it. Check with Seven Trees Library before dropping in.",
+    ...SEVEN_TREES_SIGNUP_CONFLICT,
   },
   // The December 12 calendar slot and all three descriptions' repeat-class
   // instructions agree. The Spanish and Vietnamese headings still say Dec 5.
@@ -11854,40 +11914,6 @@ const CORRECTIONS = [
     ],
     appendAttendanceNote: "The calendar lists a 10 AM start. The description says 10:30 AM and says signup is optional. The booking panel requires registration. Confirm the start time and signup with Cambrian Library.",
   },
-  // Willow Glen's description says it may consider drop-ins even when its
-  // booking panel requires a reservation, is full, or has closed.
-  // https://sjpl.bibliocommons.com/v2/events/68df10f9023ff328007ce8dd
-  // https://sjpl.bibliocommons.com/v2/events/68df10f9023ff328007ce8e1
-  // https://sjpl.bibliocommons.com/v2/events/68df10f9023ff328007ce8e3
-  ...[
-    ["2026-12-03", "68df10f9023ff328007ce8dd"],
-    ["2026-12-12", "68df10f9023ff328007ce8e1"],
-    ["2026-12-17", "68df10f9023ff328007ce8e3"],
-  ].flatMap(([date, sourceId]) => {
-    const matchesOccurrence = event =>
-      /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/([0-9a-f]{24})\/?$/.exec(event.url || "")?.[1] === sourceId
-      && /\bdrop-ins(?: are)? also considered\b/i.test(event.description || "");
-    return [
-      {
-        date,
-        matches: event => event.registration === REGISTRATION_REQUIRED && matchesOccurrence(event),
-        facts: { registration: null, registrationClosesBy: null, attendanceStatus: "needs-confirmation" },
-        appendAttendanceNote: "The booking panel requires registration. The description says the library may consider drop-ins. Confirm walk-in availability with Willow Glen Library.",
-      },
-      {
-        date,
-        matches: event => event.registration === REGISTRATION_CLOSED && matchesOccurrence(event),
-        facts: { attendanceStatus: "needs-confirmation" },
-        appendAttendanceNote: "Online registration has closed. The library may still consider drop-ins. Call Willow Glen Library at 408-808-3045 to check availability.",
-      },
-      {
-        date,
-        matches: event => event.registration === REGISTRATION_FULL && matchesOccurrence(event),
-        facts: { attendanceStatus: "needs-confirmation" },
-        appendAttendanceNote: "Online registration is full. The library may still consider drop-ins. Call Willow Glen Library at 408-808-3045 to check availability.",
-      },
-    ];
-  }),
   // Seven Trees allows space-available drop-ins while the booking panel
   // independently reports the current registration state.
   // https://sjpl.bibliocommons.com/v2/events/6a3dafd3c52cdc3600eceb79
@@ -11896,7 +11922,7 @@ const CORRECTIONS = [
     url: "https://sjpl.bibliocommons.com/events/6a3dafd3c52cdc3600eceb79",
     aliasUrls: ["https://sjpl.bibliocommons.com/v2/events/6a3dafd3c52cdc3600eceb79"],
     facts: ({ description, attendanceNote }) => {
-      if (!/\bdrop-ins (?:are )?welcome (?:depending on space|if space is available)\b/i.test(description || "")
+      if (!MAHJONG_DROP_INS.test(description || "")
           || attendanceNote?.includes(MAHJONG_DROP_IN_NOTE)) return {};
       return { attendanceNote: [attendanceNote, MAHJONG_DROP_IN_NOTE].filter(Boolean).join(" ") };
     },
@@ -12981,7 +13007,7 @@ export function applyVerifiedEventFacts(event, { preserveTicketSlotTime = false,
         || (c.title?.test(event.title || "") && c.venue?.test(event.venue || ""))
         || c.matches?.(event)
     );
-  });
+  }) ?? sjplAttendanceCorrection(event, sjplId);
   const staleCopy = staleEventCopyFor(event);
   const facts = typeof correction?.facts === "function" ? correction.facts(event) : correction?.facts;
   const corrected = { ...event, ...facts };

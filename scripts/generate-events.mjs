@@ -11624,6 +11624,10 @@ function fetchInboundEvents({ events: suppliedEvents, today = todayPT() } = {}) 
       const audienceTitle = titleLower.replace(/\(\s*teens?\s*(?:&|and|\/)\s*adults?\s*\)\s*$/, "");
       const looksKidFriendly = /\b(kid|child|family|story|youth|teen|toddler|baby|preschool|infant|lap[-\s]?sit|ages?\s*\d|grades?\s+[K0-9]|easter\s?egg|egg\s?hunt)/i.test(audienceTitle)
         || /\b(kid|family|children|story\s?time)\b/i.test(descLower)
+        // Santa Clara's library gives the concert audience in a separate
+        // sentence. "Adults of all ages" and negative recommendations differ.
+        || (/\blibrary\b/i.test(inboundLocation)
+          && /(?:^|[.!?]\s+)recommended for all ages[.!]?\s*$/.test(descLower))
         // Family newsletters sometimes name the audience only in the body.
         // A mention of kids in unrelated adult programming is insufficient.
         || (category === "family" && (/\b(?:party|activities|program|event) for kids\b/i.test(descLower)
