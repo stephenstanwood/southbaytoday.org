@@ -242,6 +242,8 @@ test("old agendas cannot describe their hearing or appointment as upcoming", () 
     "The Zoning Administrator is scheduled to consider a use permit.",
     "Council to discuss appointing new City Attorney",
     "Council weighs legal action against fire truck makers",
+    "Los Gatos council hears appeals over expanded hours on Farley Road",
+    "Los Gatos council to certify election and pick new mayor",
   ]) {
     assert.equal(hasPastAgendaFutureFraming({ date: "2026-09-30", headline: text }, meeting, "2026-10-04"), true);
   }
@@ -708,6 +710,9 @@ test("a blank or truncated selector response cannot publish an empty edition", a
   const items = await select({ onError: error => failures.push(error) });
   assert.equal(calls.length, 1);
   assert.deepEqual(calls[0].thinking, { type: "between_tools" });
+  assert.equal(calls[0].max_tokens, 1024);
+  assert.match(calls[0].messages[0].content, /at most three items across all these meetings/);
+  assert.match(calls[0].messages[0].content, /Return \[\] if nothing is genuinely interesting/);
   assert.match(failures[0].message, /Los Gatos.*truncated/);
   assert.throws(() => finishAroundTown(items, [], [], failures), /Incomplete civic selection/);
   response = { stop_reason: "end_turn", content: [{ type: "thinking" }] };
