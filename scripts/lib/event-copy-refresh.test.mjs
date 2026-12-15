@@ -596,6 +596,8 @@ const libraryAndSportsBlurbs = JSON.parse(readFileSync(new URL("./fixtures/revie
 audits.push(libraryAndSportsBlurbs);
 const libraryClasses = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-15-library-classes.json", import.meta.url)));
 audits.push(libraryClasses);
+const mitchellPark = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-15-mitchell-park.json", import.meta.url)));
+audits.push(mitchellPark);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -1527,6 +1529,29 @@ test("bookstore and library copy keeps updated discounts, dates, age limits, and
     assert.ok(!reviewed.description.includes(before));
     assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
   }
+});
+
+test("Mitchell Park edits preserve new contacts, presentation lengths and attendance instructions", () => {
+  for (const row of mitchellPark.cases) {
+    const update = text => text.replace(/\S+@gmail\.com/, "contact@example.org")
+      .replace("5- to 10-minute", "8- to 12-minute").replace("5 to 10 minutes", "8 to 12 minutes")
+      + " Check in at the front desk.";
+    const event = { ...row.events[0], source: row.source, description: update(row.refreshed) };
+    const expected = { ...event, description: update(row.reviewed) };
+    assert.deepEqual(polishReviewedEventCopy(event), expected);
+    assert.deepEqual(polishReviewedEventCopy(expected), expected);
+    const other = { ...event, source: "Another publisher" };
+    assert.deepEqual(polishReviewedEventCopy(other), other);
+  }
+});
+
+test("the photography meetup keeps the organizer's current time range and email on the first pass", () => {
+  const event = {
+    source: "Palo Alto City Library",
+    description: polishDescription("Ideas for 8-12 min topics, photo stories, or presentations can be emailed to photos@example.org. There will be time for a couple of ideas to be presented at each meeting."),
+  };
+  assert.equal(polishReviewedEventCopy(event).description,
+    "Do you have a topic, photo story, or presentation you can share in 8 to 12 minutes? Email your idea to photos@example.org. There's time to present a couple of ideas at each meeting.");
 });
 
 test("NeuroSphere's reviewed preview survives the library grade conflict correction", () => {

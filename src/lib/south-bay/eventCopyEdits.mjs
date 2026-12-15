@@ -451,6 +451,7 @@ const PALO_ALTO_GRAPHIC_NOVEL_BLURB = "Readers ages $1 and up meet monthly to di
 // Palo Alto City Library credits the host as Matthew TW Huang.
 // https://paloalto.bibliocommons.com/events/6a397278c7d3cd5800621210
 const PALO_ALTO_PHOTOGRAPHY_NAME_EDIT = [/\bMatthew Tw Huang\b/g, "Matthew TW Huang"];
+const PALO_ALTO_PHOTOGRAPHY_PITCH = "Do you have a topic, photo story, or presentation you can share in $1 to $2 minutes? Email your idea to ";
 
 // Both the source and the earlier punctuated listing use the same weekday pairs.
 const CANTOR_HOURS_RANGE = /(\d{1,2}(?::\d{2})? [AP]M)–(\d{1,2}(?::\d{2})? [AP]M)/.source;
@@ -10493,8 +10494,17 @@ const EDITS = {
         "Matthew TW Huang hosts this monthly meetup for intermediate and advanced photographers. Whether you shoot portraits, landscapes, or something else, you're welcome.",
       ],
       [
-        "Ideas for 5-10 min topics, photo stories, or presentations can be emailed to matthewtwhuang@gmail.com. There will be time for a couple of ideas to be presented at each meeting.",
-        "Email ideas for 5- to 10-minute topics, photo stories, or presentations to matthewtwhuang@gmail.com. There's time to present a couple of ideas at each meeting.",
+        "Each session will feature discussions on techniques, tips for improving your craft, and other aspects of photography.",
+        "Compare techniques and trade tips with other photographers.",
+      ],
+      [
+        /Ideas for (\d+)[-–](\d+) min topics, photo stories, or presentations can be emailed to ([\w.+-]+@[\w.-]+)\. There will be time for a couple of ideas to be presented at each meeting\./g,
+        PALO_ALTO_PHOTOGRAPHY_PITCH + "$3. There's time to present a couple of ideas at each meeting.",
+      ],
+      [/Email ideas for (\d+)- to (\d+)-minute topics, photo stories, or presentations to /g, PALO_ALTO_PHOTOGRAPHY_PITCH],
+      [
+        "The format will evolve based on your interests and feedback, creating a supportive and dynamic space for photographers to connect, learn, and grow.",
+        "Your interests and feedback will help shape future meetings.",
       ],
       [
         /Join Librarian Juliana on Saturdays from (\d{1,2}:\d{2})-(\d{1,2}(?::\d{2})? AM) at Mitchell Park Library/g,
@@ -10814,6 +10824,17 @@ const EDITS = {
       ],
       ["the next generation of future scientists and innovators", "the next generation of scientists and innovators"],
       [
+        "Come join the teen-led group NeuroSphere! Learn the basics of how the brain works, test your brainpower with hands-on activities, and hear about career opportunities.",
+        "Join NeuroSphere's teen leaders to learn how the brain works. Test your brainpower with hands-on activities and hear about career opportunities.",
+      ],
+      [
+        "There will be snacks; feel free to bring a friend! We're a group of high school students driven by a passion for neuroscience " +
+          "and the wonders of the brain. Our mission is to inspire curiosity and spark a love for science in younger students by creating " +
+          "engaging, hands-on learning experiences. Through NeuroSphere, we hope to share our knowledge, connect with the community, " +
+          "and encourage the next generation of scientists and innovators!",
+        "The high school students who run the group hope to spark younger students' interest in neuroscience. Snacks are provided. Feel free to bring a friend!",
+      ],
+      [
         /(?:Make sure to follow|Follow) us on YouTube for more stories, songs and rhymes, including a playlist of all of our favorite songs to sing!/g,
         "Follow us on YouTube for more stories, songs, and rhymes, including a playlist of our favorite songs.",
       ],
@@ -11091,6 +11112,14 @@ const EDITS = {
         "Members also read biographies like Fei-Fei Li's \"The Worlds I See: Curiosity, Exploration, and Discovery at the Dawn of AI.\" Their graphic novel picks include Thi Bui's \"The Best We Could Do.\"",
       ],
       ["authors behind The Brave Fuzzy.", 'authors behind "The Brave Fuzzy."'],
+      [
+        'Ever wondered how to blend creative writing with the wonders of science? Join us for an interactive afternoon with the authors behind "The Brave Fuzzy."',
+        'Meet the authors of "The Brave Fuzzy" for an interactive afternoon of science and creative writing.',
+      ],
+      [
+        "They'll also lead a hands-on workshop where you can try out your own ideas. Perfect for curious minds, aspiring writers, and science lovers alike.",
+        "They'll also lead a hands-on workshop where aspiring writers, science lovers, and other curious readers can try out their own ideas.",
+      ],
       ["PBS documentary Zora Neale Hurston: Claiming a Space, about", 'PBS documentary "Zora Neale Hurston: Claiming a Space," about'],
       ["her novel Their Eyes Were Watching God.", 'her novel "Their Eyes Were Watching God."'],
       ["movie night featuring The Polar Express!", 'movie night featuring "The Polar Express"!'],
