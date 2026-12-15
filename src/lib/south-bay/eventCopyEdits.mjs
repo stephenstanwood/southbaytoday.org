@@ -6161,6 +6161,18 @@ const EDITS = {
         "Join other adults at the library for a midday craft on Friday. The project changes each month.",
       ],
       [
+        "Make a hands-on craft project at an adult DIY program in Spanish, with all materials provided for the projects.",
+        "Make a craft at this Spanish-language workshop for adults. All materials are provided.",
+      ],
+      [
+        /Learn what a Cricut machine is and how it works in a (\d+)-minute session, with machines available to use\./g,
+        "Learn how a Cricut works or use one yourself in this $1-minute lab.",
+      ],
+      [
+        "Browse the book tables in the front lobby, bring cash since it's cash only, and support library events and programs with your purchase.",
+        "Shop the cash-only book sale in the front lobby. Your purchase supports library events and programs.",
+      ],
+      [
         "Bring your baby to Baby Lapsit for stories, songs, bounces, tickles, rhymes and play alongside other caregivers.",
         "Babies and caregivers share stories, songs, bounces, tickles, rhymes, and playtime at Baby Lapsit.",
       ],
@@ -7929,6 +7941,10 @@ const EDITS = {
         "Head to Breakaway Bay Party Zone before the Sharks game, which features a Sharks x Love Island tote bag giveaway.",
       ],
       ["Catch the Sharks face", "Watch the Sharks face"],
+      [
+        "Watch the San Jose Sea Lions take on Montréal Victoire in a Saturday afternoon sports matchup.",
+        "Watch the San Jose Sea Lions face the Montréal Victoire on Saturday afternoon.",
+      ],
     ],
   },
   "Santa Clara County Library": {
@@ -13174,6 +13190,10 @@ const EDITS = {
       [
         "Catch San Jose State face New Mexico in a Wednesday evening women's college basketball game.",
         "Watch San Jose State face New Mexico in women's college basketball on Wednesday evening.",
+      ],
+      [
+        "Watch San Jose State take on Air Force in a Saturday afternoon men's college basketball game.",
+        "San Jose State plays Air Force in men's college basketball on Saturday afternoon.",
       ],
       [
         "Watch San Jose State take on Grand Canyon in a men's college basketball game under the lights.",

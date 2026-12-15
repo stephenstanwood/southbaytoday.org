@@ -592,6 +592,8 @@ const readingPartnersSpanish = JSON.parse(readFileSync(new URL("./fixtures/revie
 audits.push(readingPartnersSpanish);
 const vietnameseLibrary = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-15-vietnamese-library.json", import.meta.url)));
 audits.push(vietnameseLibrary);
+const libraryAndSportsBlurbs = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-15-library-and-sports-blurbs.json", import.meta.url)));
+audits.push(libraryAndSportsBlurbs);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -2694,12 +2696,28 @@ test("December 11–15 copy survives a second normalization pass and stays with 
     ...concertsAndLibraryWorkshops.cases, ...techHelpTrailsAndShows.cases, ...almadenBooking.cases, ...libraryNotes.cases,
     ...libraryWorkshopsAndCupertino.cases, ...libraryProgramsAndRibbonCutting.cases, ...december14Evening.cases,
     ...lateLibrary.cases, ...workshopSignup.cases, ...readingPartnersSpanish.cases, ...vietnameseLibrary.cases,
+    ...libraryAndSportsBlurbs.cases,
   ]) {
     const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(other), other);
     const reviewed = latestReviewedCopy(row);
     const retained = { ...row.events[0], source: row.source, [row.field]: normalize[row.field](reviewed) };
     assert.equal(polishReviewedEventCopy(retained)[row.field], reviewed);
+  }
+});
+
+test("library and sports blurbs follow changes to session length, supplies, payment and game days", () => {
+  for (const row of libraryAndSportsBlurbs.cases) {
+    const event = { ...row.events[0], source: row.source };
+    if (event.title === "Cricut Open Lab") {
+      const longer = text => text.replace("45-minute", "60-minute");
+      assert.equal(polishReviewedEventCopy({ ...event, blurb: longer(row.refreshed) }).blurb, longer(row.reviewed));
+      continue;
+    }
+    const blurb = row.refreshed.replace("all materials", "some materials")
+      .replace("cash only", "cash or card").replace("Saturday", "Sunday");
+    assert.notEqual(blurb, row.refreshed);
+    assert.deepEqual(polishReviewedEventCopy({ ...event, blurb }), { ...event, blurb });
   }
 });
 

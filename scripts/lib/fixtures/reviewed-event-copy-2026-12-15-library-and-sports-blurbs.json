@@ -1,0 +1,76 @@
+{
+  "reviewedAt": "2026-12-15",
+  "baseRevision": "402d80683c4336f0727cc5965dd8d8860c49d6a7",
+  "cases": [
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Make a hands-on craft project at an adult DIY program in Spanish, with all materials provided for the projects.",
+      "reviewed": "Make a craft at this Spanish-language workshop for adults. All materials are provided.",
+      "events": [
+        {
+          "id": "sjpl-69443a592c65973d00134b9e",
+          "title": "Hazlo tú mismo (DIY) para adultos | Adult DIY",
+          "venue": "Biblioteca Latinoamericana Branch Library",
+          "url": "https://sjpl.bibliocommons.com/events/69443a592c65973d00134b9e"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Learn what a Cricut machine is and how it works in a 45-minute session, with machines available to use.",
+      "reviewed": "Learn how a Cricut works or use one yourself in this 45-minute lab.",
+      "events": [
+        {
+          "id": "sjpl-6944505e8d33cc4900c6294b",
+          "title": "Cricut Open Lab",
+          "venue": "Vineland Library",
+          "url": "https://sjpl.bibliocommons.com/events/6944505e8d33cc4900c6294b"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Browse the book tables in the front lobby, bring cash since it's cash only, and support library events and programs with your purchase.",
+      "reviewed": "Shop the cash-only book sale in the front lobby. Your purchase supports library events and programs.",
+      "events": [
+        {
+          "id": "sjpl-6a7a4253b44674e2601d0637",
+          "title": "Friends of the Village Square Library Lobby Book Sale",
+          "venue": "Village Square Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a7a4253b44674e2601d0637"
+        }
+      ]
+    },
+    {
+      "source": "SAP Center",
+      "field": "blurb",
+      "refreshed": "Watch the San Jose Sea Lions take on Montréal Victoire in a Saturday afternoon sports matchup.",
+      "reviewed": "Watch the San Jose Sea Lions face the Montréal Victoire on Saturday afternoon.",
+      "events": [
+        {
+          "id": "cc7cccec92a8",
+          "title": "San Jose Sea Lions vs. Montréal Victoire",
+          "venue": "SAP Center",
+          "url": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-5"
+        }
+      ]
+    },
+    {
+      "source": "SJSU Events",
+      "field": "blurb",
+      "refreshed": "Watch San Jose State take on Air Force in a Saturday afternoon men's college basketball game.",
+      "reviewed": "San Jose State plays Air Force in men's college basketball on Saturday afternoon.",
+      "events": [
+        {
+          "id": "sjsu-4893e39846876b8d",
+          "title": "Men's Basketball - San Jose State vs. Air Force",
+          "venue": "Provident Credit Union Event Center",
+          "url": "https://events.sjsu.edu/event/mens-basketball-san-jose-state-vs-air-force-3234"
+        }
+      ]
+    }
+  ]
+}
