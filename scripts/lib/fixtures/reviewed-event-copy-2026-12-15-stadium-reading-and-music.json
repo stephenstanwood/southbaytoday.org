@@ -1,0 +1,73 @@
+{
+  "baseRevision": "7d8fbe38c8cb892dceb86187528402ae7311af50",
+  "cases": [
+    {
+      "source": "Levi's Stadium",
+      "field": "blurb",
+      "refreshed": "Watch the Eagles and 49ers play an NFL game under the lights on Sunday evening in the stadium stands.",
+      "reviewed": "The Eagles take on the 49ers under the lights in Sunday evening's NFL game.",
+      "events": [
+        {
+          "id": "26e0e53d897e",
+          "title": "Philadelphia Eagles vs. San Francisco 49ers",
+          "venue": "Levi's Stadium",
+          "url": "https://levisstadium.com/event/eagles-vs-49ers-week-17-2026/",
+          "date": "2027-01-03",
+          "time": "5:20 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "refreshed": "Kids in grades K-5 practice reading aloud to a quiet therapy pet. Space is limited; reserve a time slot by calling 408-615-2916 during open hours or sign up in person at the children's desk, with sign-ups opening 1 month ahead.",
+      "reviewed": "Kids in grades K–5 can practice reading aloud to a quiet therapy pet. Space is limited. To reserve a time slot, call 408-615-2916 during library hours or sign up in person at the children's desk. Reservations open 1 month before the event.",
+      "events": [
+        {
+          "id": "inbound-ae2ea6aae4f34bbc",
+          "title": "Reading with Pets",
+          "venue": "Central Park Library - Redwood Room",
+          "url": "https://www.santaclaraca.gov/Home/Components/Calendar/Event/116766/",
+          "date": "2027-01-05",
+          "time": "5:30 PM",
+          "endTime": "6:30 PM"
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "refreshed": "Read aloud to a quiet therapy pet, a practice session for kids in grades K-5 with limited reservable time slots.",
+      "reviewed": "Kids in grades K–5 can read aloud to a quiet therapy pet. Space is limited, so reserve a time slot.",
+      "events": [
+        {
+          "id": "inbound-ae2ea6aae4f34bbc",
+          "title": "Reading with Pets",
+          "venue": "Central Park Library - Redwood Room",
+          "url": "https://www.santaclaraca.gov/Home/Components/Calendar/Event/116766/",
+          "date": "2027-01-05",
+          "time": "5:30 PM",
+          "endTime": "6:30 PM"
+        }
+      ]
+    },
+    {
+      "source": "Ticketmaster",
+      "field": "blurb",
+      "refreshed": "Hear four bands, Extermination Dismemberment, Organectomy, Vomit Forth and NecroticGoreBeast, play a Saturday evening live show at The Ritz.",
+      "reviewed": "Extermination Dismemberment, Organectomy, Vomit Forth, and NecroticGoreBeast play The Ritz on Saturday evening.",
+      "events": [
+        {
+          "id": "tm-rZ7HnEZ1A4e7AN",
+          "title": "Extermination Dismemberment, Organectomy, Vomit Forth, NecroticGoreBeast",
+          "venue": "The Ritz",
+          "url": "https://www.ticketweb.com/event/extermination-dismemberment-organectomy-vomit-forth-the-ritz-tickets/15084163",
+          "date": "2027-03-06",
+          "time": "6:30 PM",
+          "endTime": null
+        }
+      ]
+    }
+  ]
+}

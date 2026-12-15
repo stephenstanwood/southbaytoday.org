@@ -604,6 +604,8 @@ const classesAndPerformances = JSON.parse(readFileSync(new URL("./fixtures/revie
 audits.push(classesAndPerformances);
 const libraryAndAuthorTalks = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-15-library-and-author-talks.json", import.meta.url)));
 audits.push(libraryAndAuthorTalks);
+const stadiumReadingAndMusic = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-15-stadium-reading-and-music.json", import.meta.url)));
+audits.push(stadiumReadingAndMusic);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -5165,6 +5167,18 @@ test("reviewed library and market blurbs leave new wording and other publishers 
       assert.deepEqual(polishReviewedEventCopy(updated), updated);
     }
   }
+});
+
+test("Reading with Pets keeps updated phone numbers, signup windows and reservation requirements", () => {
+  const { source, refreshed, reviewed } = stadiumReadingAndMusic.cases.find(row => row.field === "description");
+  const update = text => text.replace("408-615-2916", "408-555-0112").replace("1 month", "2 weeks");
+  const event = { source, description: update(refreshed) };
+  const result = polishReviewedEventCopy(event);
+  assert.equal(result.description, update(reviewed));
+  assert.equal(registrationFromInstructions(result.description), "required");
+  assert.equal(walkUpSupportedByEventText(result), false);
+  const other = { ...event, source: "Different publisher" };
+  assert.deepEqual(polishReviewedEventCopy(other), other);
 });
 
 test("Reading with Pets blurbs say who reads and keep the verified reservation instructions", () => {

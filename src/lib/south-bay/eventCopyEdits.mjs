@@ -8048,6 +8048,12 @@ const EDITS = {
       [/\bVS\.(?=\s)/g, "vs."],
       ["Club AMÉRICA", "Club América"],
     ],
+    blurb: [
+      [
+        "Watch the Eagles and 49ers play an NFL game under the lights on Sunday evening in the stadium stands.",
+        "The Eagles take on the 49ers under the lights in Sunday evening's NFL game.",
+      ],
+    ],
   },
   "SAP Center": {
     title: [
@@ -11906,6 +11912,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        /Read aloud to a quiet therapy pet, a practice session for kids in grades K-(\d+) with limited reservable time slots\./g,
+        "Kids in grades K–$1 can read aloud to a quiet therapy pet. Space is limited, so reserve a time slot.",
+      ],
+      [
         "Drop off appliances, e-waste, mattresses, furniture and other bulky items at no cost if you're a Santa Clara resident with an appointment.",
         "Santa Clara residents can drop off appliances, e-waste, mattresses, furniture, and other bulky items for free by appointment.",
       ],
@@ -12497,6 +12507,12 @@ const EDITS = {
       ].map(before => [before, "Savvy Bike focuses on cycling skills and bike fitting. Doors open half an hour before the Campbell Chamber cuts the ribbon."]),
     ],
     description: [
+      [
+        /Kids in grades K-(\d+) practice reading aloud to a quiet therapy pet\. Space is limited; reserve a time slot by calling (\d{3}-\d{3}-\d{4}) during open hours or sign up in person at the children's desk, with sign-ups opening (\d+ (?:days?|weeks?|months?)) ahead\./g,
+        "Kids in grades K–$1 can practice reading aloud to a quiet therapy pet. Space is limited. " +
+          "To reserve a time slot, call $2 during library hours or sign up in person at the children's desk. " +
+          "Reservations open $3 before the event.",
+      ],
       [
         "Kids-focused Stanford game day with youth activities on the concourse, in-game kids' competitions, and postgame layups on the court.",
         "Kids can join activities on the concourse, compete during the Stanford game, and shoot layups on the court afterward.",
@@ -13540,6 +13556,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Hear four bands, Extermination Dismemberment, Organectomy, Vomit Forth and NecroticGoreBeast, play a Saturday evening live show at The Ritz.",
+        "Extermination Dismemberment, Organectomy, Vomit Forth, and NecroticGoreBeast play The Ritz on Saturday evening.",
+      ],
       [
         /See comedian Max Amini, who has performed stand-up since starting out in Los Angeles in (\d{4}), live on stage\./g,
         "See stand-up comedian Max Amini live. He began performing in Los Angeles in $1.",
