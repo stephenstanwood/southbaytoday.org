@@ -1193,6 +1193,8 @@ export interface RecentlyFunded {
   date: string;
   // Attribute performance figures and keep their original scope. A companywide
   // rate or fleet count cannot establish results for one customer or order type.
+  // For medical devices, distinguish intended benefits from measured patient
+  // outcomes. A shorter procedure time alone says nothing about survival.
   // Only list backers as participants when the announcement ties them to this round.
   tagline: string;
   color: string;
@@ -3714,6 +3716,10 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#059669",
     url: "https://rhoda.ai",
   },
+  // The March 17 announcement identifies Campbell and distinguishes the three
+  // systems already on sale from Telos. The company history gives the year.
+  // https://imperativecare.com/news/imperative-care-announces-100-million-financing/
+  // https://imperativecare.com/about/
   {
     id: "imperative-care",
     name: "Imperative Care",
@@ -3722,7 +3728,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     round: "Convertible",
     amount: "$100M",
     date: "2026-03-17",
-    tagline: "Medical devices for stroke and vascular disease treatment — the Zoom Stroke System, Symphony, and Prodigy thrombectomy portfolios save lives faster. Building Telos, a robotic platform for standardized endovascular procedures. Campbell-based, founded 2015.",
+    tagline: "Founded in 2015, Campbell-based Imperative Care makes the Zoom Stroke System, Symphony and Prodigy to remove blood clots. The company is developing Telos, a robotic system for procedures inside blood vessels.",
     color: "#0369a1",
     url: "https://imperativecare.com",
   },
