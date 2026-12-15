@@ -75,6 +75,12 @@ export function polishCivicCopy(text, { cityId } = {}) {
   if (cityId === "santa-clara" && typeof text === "string") {
     text = text.replaceAll("Levi’s Stadium", "Levi's Stadium");
   }
+  if (cityId === "palo-alto" && typeof text === "string" && /\b531 Stanford\b/.test(text) && /\bparcel\b/.test(text)) {
+    text = text.replace("with a private road, in an RM-30 (TOD) multifamily zone.",
+      "with a private road. The parcel is in an RM-30 (TOD) multifamily zone.")
+      .replace("with a private road, in a multifamily residential zone (RM-30 with transit-oriented development overlay). The agenda lists it as exempt from environmental review",
+        "with a private road. The parcel is in a multifamily residential zone (RM-30 with a transit-oriented development overlay). The agenda lists the proposed subdivision as exempt from environmental review");
+  }
   return typeof text === "string"
     ? polishCivicModifiers(text, { cityId }).replace(FULL_DATE_IN_PROSE, "$1,").replace(SQUARE_FOOT_MODIFIER, "$1-square-foot ")
       .replace(/\b(a (?:new )?)Mayor and Vice Mayor\b/g, "$1mayor and vice mayor")
@@ -312,7 +318,7 @@ export function polishAroundTownItem(item) {
     return {
       ...item,
       headline: "Dec. 2 agenda listed appeals over longer hours on Farley Road",
-      summary: "The Los Gatos Town Council agenda listed appeals of the Planning Commission’s decision to allow longer hours for the West Valley Muslim Association at 16769 Farley Road.",
+      summary: "The Los Gatos Town Council agenda listed appeals of the Planning Commission's decision to allow longer hours for the West Valley Muslim Association at 16769 Farley Road.",
       sourceUrl: "https://mccmeetings.blob.core.usgovcloudapi.net/losgatos-pubu/MEET-Agenda-3d66051af9e243648e1074fe18637bb7.pdf",
     };
   }
@@ -323,7 +329,7 @@ export function polishAroundTownItem(item) {
     // headline and distinguish a housing proposal from an approved project.
     if (/civil immigration enforcement/i.test(summary) && /staging/i.test(summary)) {
       headline = "Palo Alto agenda listed proposed ban on staging civil immigration enforcement";
-      summary = "A resolution on the November 30 City Council agenda would bar use of property the city owns or controls as staging areas, processing sites or bases of operations for civil immigration enforcement. It specifically named parking lots, vacant lots and garages.";
+      summary = "A resolution on the November 30 City Council agenda would bar the use of city-owned or city-controlled property as staging areas, processing sites, or bases of operations for civil immigration enforcement. It specifically named parking lots, vacant lots, and garages.";
     } else if (/450 Lytton Avenue/i.test(summary) && /72 (?:residential )?(?:dwelling units|homes|apartments)/i.test(summary)) {
       headline = "Palo Alto agenda listed 72 proposed homes on a city parking lot";
       summary = "The November 30 agenda listed a hearing on a six-story, 100% affordable housing proposal for Lot T at 450 Lytton Avenue. It also listed a $5.5 million construction loan agreement and an option to lease the land.";
@@ -387,6 +393,7 @@ export function polishCivicTopic(text, options) {
       .replace("Cal Water presentation on water conservation measures, and a proposed Transit Signal Priority Policy",
         "Cal Water presentation on water conservation measures and a proposed Transit Signal Priority Policy")
       .replace("(mixed-use) and the other is at ", "(mixed-use), and the other is at ")
+      .replace("Freyer & Laureta, Inc. for $", "Freyer & Laureta, Inc., for $")
       .replace("S & H Construction, Inc. for the Plaza del Sol Phase II ReBid Project",
         "S & H Construction, Inc., for the Plaza del Sol Phase II ReBid Project");
   }
@@ -442,8 +449,9 @@ export function polishCivicTopic(text, options) {
       );
   }
   if (options?.cityId === "saratoga" && typeof copy === "string") {
-    copy = copy.replace("continue with San Jose Animal Care and Services, or to give notice",
-      "continue with San Jose Animal Care and Services or give notice")
+    copy = copy.replace(/^Animal services contract: Council is asked to /, "Animal services contract: The Council is asked to ")
+      .replace("continue with San Jose Animal Care and Services, or to give notice",
+        "continue with San Jose Animal Care and Services or give notice")
       .replace(/and either sign with (the County of Santa Clara Consumer and Environmental Protection Agency \([^)]*\)) or another provider\./,
         "and sign either with $1 or with another provider.")
       .replace(/12991 Pierce Road, a ([\d.]+)-acre site, to be divided into ([^.]+)\./,

@@ -1382,12 +1382,25 @@ test("refreshed council topics keep the reviewed parallel wording and preserve a
       "The agenda listed a $3,268,600 contract with S & H Construction, Inc. for the Plaza del Sol Phase II ReBid Project.",
       "The agenda listed a $3,268,600 contract with S & H Construction, Inc., for the Plaza del Sol Phase II ReBid Project.",
     ],
+    [
+      "The City Manager would be authorized to sign an agreement with Freyer & Laureta, Inc. for $205,138.00 to design the FY2026/27 Structural Reach Replacement (Project WW01002).",
+      "The City Manager would be authorized to sign an agreement with Freyer & Laureta, Inc., for $205,138.00 to design the FY2026/27 Structural Reach Replacement (Project WW01002).",
+    ],
   ];
   for (const [before, after] of cases) {
     assert.equal(polishCivicTopic(before), after);
     assert.equal(polishCivicTopic(after), after);
     assert.deepEqual(after.match(/\d[\d,.]*\d/g), before.match(/\d[\d,.]*\d/g));
   }
+});
+
+test("the Palo Alto digest ties zoning to the parcel and attributes the proposed subdivision's exemption to the agenda", () => {
+  const before = "531 Stanford Avenue: a public hearing on a request to divide one 31,363-square-foot parcel into 20 separately owned lots with a private road, in a multifamily residential zone (RM-30 with transit-oriented development overlay). The agenda lists it as exempt from environmental review under Assembly Bill 130.";
+  const after = "531 Stanford Avenue: a public hearing on a request to divide one 31,363-square-foot parcel into 20 separately owned lots with a private road. The parcel is in a multifamily residential zone (RM-30 with a transit-oriented development overlay). The agenda lists the proposed subdivision as exempt from environmental review under Assembly Bill 130.";
+  const options = { cityId: "palo-alto" };
+  assert.equal(polishCivicTopic(before, options), after);
+  assert.equal(polishCivicTopic(after, options), after);
+  assert.equal(polishCivicTopic(before, { cityId: "another-city" }), before);
 });
 
 test("the Saratoga digest separates the animal control options", () => {
@@ -1400,6 +1413,11 @@ test("the Saratoga digest separates the animal control options", () => {
     "Consumer and Environmental Protection Agency ($253,405 for FY 2027-28) or another provider. A third was to give " +
     "notice of non-renewal and work with the county on a revised scope before signing.";
   const options = { cityId: "saratoga" };
+  const request = "Animal services contract: Council is asked to direct staff on whether to keep San Jose Animal Care and Services or issue a non-renewal notice by December 31, 2026.";
+  const reviewed = request.replace("Council is", "The Council is");
+  assert.equal(polishCivicTopic(request, options), reviewed);
+  assert.equal(polishCivicTopic(reviewed, options), reviewed);
+  assert.equal(polishCivicTopic(request, { cityId: "another-city" }), request);
   assert.equal(polishCivicTopic(before, options), after);
   assert.equal(polishCivicTopic(after, options), after);
   assert.equal(polishCivicTopic(before, { cityId: "another-city" }), before);

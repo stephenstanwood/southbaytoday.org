@@ -730,6 +730,22 @@ test("a blank or truncated selector response cannot publish an empty edition", a
   assert.deepEqual(complete.items.map(row => row.sourceRecordId), ["12"]);
 });
 
+test("the Palo Alto subdivision brief describes the parcel's zoning separately from the proposed road", () => {
+  const item = {
+    cityId: "palo-alto", date: "2026-12-07", sourceRecordId: "56", meetingBody: "City Council",
+    headline: "Dec. 7 agenda listed 20-lot subdivision at 531 Stanford",
+    summary: "The December 7 City Council agenda listed a public hearing on a tentative map to subdivide a 31,363-square-foot parcel at 531 Stanford into 20 fee-simple lots with a private road, in an RM-30 (TOD) multifamily zone.",
+  };
+  const expected = {
+    ...item,
+    summary: "The December 7 City Council agenda listed a public hearing on a tentative map to subdivide a 31,363-square-foot parcel at 531 Stanford into 20 fee-simple lots with a private road. The parcel is in an RM-30 (TOD) multifamily zone.",
+  };
+  assert.deepEqual(polishAroundTownItem(item), expected);
+  assert.deepEqual(polishAroundTownItem(expected), expected);
+  const other = { ...item, summary: item.summary.replace("531 Stanford", "a different address") };
+  assert.deepEqual(polishAroundTownItem(other), other);
+});
+
 test("reviewed past agenda wording stays with the matching body, document and item", () => {
   const appeals = { cityId: "los-gatos", date: "2026-12-02", meetingBody: "Town Council", sourceRecordId: "7473",
     sourceUrl: "https://cities-index.com/los_gatos/2026-12-02-city-council/agenda.html",
@@ -737,14 +753,17 @@ test("reviewed past agenda wording stays with the matching body, document and it
     summary: "The agenda listed appeals of expanded hours for the West Valley Muslim Association at 16769 Farley Road." };
   const fixed = polishAroundTownItem(appeals);
   assert.match(fixed.headline, /agenda listed appeals over longer hours/);
-  assert.match(fixed.summary, /Planning Commission.*West Valley Muslim Association/);
+  assert.match(fixed.summary, /Planning Commission's decision.*West Valley Muslim Association/);
   assert.match(fixed.sourceUrl, /MEET-Agenda-3d66051af9e243648e1074fe18637bb7.pdf$/);
   assert.deepEqual(polishAroundTownItem(fixed), fixed);
   const palo = { cityId: "palo-alto", date: "2026-11-30", meetingBody: "City Council", sourceRecordId: "7503",
     sourceUrl: "https://cityofpaloalto.primegov.com/Portal/Meeting?compiledMeetingDocumentFileId=22165",
     headline: "Agenda listed ban on immigration enforcement staging on city property",
     summary: "The agenda listed a ban on staging for civil immigration enforcement." };
-  assert.match(polishAroundTownItem(palo).headline, /staging civil immigration enforcement/);
+  const resolution = polishAroundTownItem(palo);
+  assert.match(resolution.headline, /staging civil immigration enforcement/);
+  assert.match(resolution.summary, /would bar the use of city-owned or city-controlled property as staging areas, processing sites, or bases of operations for civil immigration enforcement/);
+  assert.deepEqual(polishAroundTownItem(resolution), resolution);
   const housing = polishAroundTownItem({ ...palo, summary: "The proposal listed 72 dwelling units at 450 Lytton Avenue." });
   assert.match(housing.headline, /72 proposed homes/);
   assert.match(housing.summary, /\$5.5 million construction loan agreement/);
