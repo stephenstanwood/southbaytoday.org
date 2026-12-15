@@ -3004,6 +3004,10 @@ const EDITS = {
         "The class is free. A placement test and registration are required. Learn basic reading, writing, speaking, and listening skills. " +
           "A certified English instructor leads the class in person at Seven Trees Branch Library in collaboration with Overfelt Adult Education Center.",
       ],
+      [
+        /(at Seven Trees Branch Library in collaboration with Overfelt Adult Education Center\.) Call the library at (\(\d{3}\) \d{3}-\d{4})\./g,
+        "$1 For questions, call the library at $2.",
+      ],
       ["Young writers, 2nd Grade to 5th Grade (ages 7-11) are invited", "Young writers in 2nd through 5th grade (ages 7-11) are invited"],
       [/generously sponsored by the Pearl Avenue Friends of the Library$/g, "generously sponsored by the Pearl Avenue Friends of the Library."],
       [/send an email to ab\.sjpl@sjlibrary\.org$/g, "send an email to ab.sjpl@sjlibrary.org."],
@@ -6261,9 +6265,11 @@ const EDITS = {
       ],
     ],
     blurb: [
+      // Hillview identifies a tech mentor but doesn't specify volunteer or staff.
+      // https://sjpl.bibliocommons.com/events/6ad13d3afee2d21deb238fea
       [
-        "Get one-on-one help with everyday tech questions from a volunteer at Hillview Library.",
-        "Meet one-on-one with a volunteer at Hillview Library for help with everyday tech questions.",
+        /^(?:Get one-on-one help with everyday tech questions from a volunteer at Hillview Library|Meet one-on-one with a volunteer at Hillview Library for help with everyday tech questions)\.$/g,
+        "Meet one-on-one with a mentor at Hillview Library for help with everyday tech questions.",
       ],
       [
         "Bring your knitting, crocheting, or tatting project to work alongside other crafters and swap tips.",

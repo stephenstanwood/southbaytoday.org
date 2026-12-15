@@ -1,0 +1,48 @@
+{
+  "baseRevision": "e23e94e46ac45bfcda16169b7487268ff298272c",
+  "cases": [
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Meet one-on-one with a volunteer at Hillview Library for help with everyday tech questions.",
+      "reviewed": "Meet one-on-one with a mentor at Hillview Library for help with everyday tech questions.",
+      "events": [
+        {
+          "id": "sjpl-6ad13d3afee2d21deb238fea",
+          "title": "1-on-1 Tech Help / Asistencia Tecnológica",
+          "venue": "Hillview Library",
+          "url": "https://sjpl.bibliocommons.com/events/6ad13d3afee2d21deb238fea",
+          "date": "2026-12-15",
+          "time": "5:00 PM",
+          "endTime": "6:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "The class is free. A placement test and registration are required. Learn basic reading, writing, speaking, and listening skills. A certified English instructor leads the class in person at Seven Trees Branch Library in collaboration with Overfelt Adult Education Center. Call the library at (408) 808-3056.",
+      "reviewed": "The class is free. A placement test and registration are required. Learn basic reading, writing, speaking, and listening skills. A certified English instructor leads the class in person at Seven Trees Branch Library in collaboration with Overfelt Adult Education Center. For questions, call the library at (408) 808-3056.",
+      "events": [
+        {
+          "id": "sjpl-6a21e0423afbb4961bdc1baa",
+          "title": "Seven Trees Overfelt Adult Education ESL Class",
+          "venue": "Seven Trees Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a21e0423afbb4961bdc1baa",
+          "date": "2026-12-15",
+          "time": "12:30 PM",
+          "endTime": "3:30 PM"
+        },
+        {
+          "id": "sjpl-6a21e0423afbb4961bdc1bab",
+          "title": "Seven Trees Overfelt Adult Education ESL Class",
+          "venue": "Seven Trees Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a21e0423afbb4961bdc1bab",
+          "date": "2026-12-17",
+          "time": "12:30 PM",
+          "endTime": "3:30 PM"
+        }
+      ]
+    }
+  ]
+}

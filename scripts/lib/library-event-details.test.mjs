@@ -694,6 +694,22 @@ test("King Library's off-site signup directions survive as an attendance note", 
   }).attendanceNote, undefined);
 });
 
+test("Seven Trees directs ESL enrollment to the school and keeps the library number for questions", () => {
+  const note = (school, signup = school, provider = "EXTERNAL") => libraryEventDetails({ definition: {
+    description: `<p>Placement test and registration required.</p><ul><li>Call Overfelt Adult Education Center at ${school}</li><li>Call the library at (408) 808-3056</li></ul>`,
+    registrationInfo: {
+      provider,
+      instructions: `<p>To register:&nbsp;<a>select a testing date</a> and <a>create an account</a> or call the school at ${signup}.</p><p>Para inscribirse: seleccione una fecha de examen.</p>`,
+      instructionsToAttend: "Private instructions.",
+    },
+  } }).attendanceNote;
+  for (const phone of ["(408) 254-8100", "(408) 555-0123"]) {
+    assert.equal(note(phone), `To register, select a testing date and create an account, or call Overfelt Adult Education Center at ${phone}.`);
+  }
+  assert.equal(note("(408) 254-8100", "(408) 808-3056"), undefined);
+  assert.equal(note("(408) 254-8100", "(408) 254-8100", "BIBLIO_EVENTS"), undefined);
+});
+
 test("external library signup keeps required placement tests and public Zoom invitation instructions", () => {
   const note = (instructions, provider = "EXTERNAL") => libraryEventDetails({ definition: {
     description: "Practice with a volunteer.",

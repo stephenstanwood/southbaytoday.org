@@ -197,9 +197,18 @@ export function libraryEventDetails(event, entities = {}) {
           && /^registration is accepted on an ongoing basis as Zoom limits allow\.?$/i.test(sentence));
     })
     .map((sentence) => /[.!?]$/.test(sentence) ? sentence : `${sentence}.`);
+  // Seven Trees lists the branch for questions and the school for registration.
+  // Keep the public signup number only when the program identifies it as Overfelt's.
+  // https://sjpl.bibliocommons.com/events/6a21e0423afbb4961bdc1baa
+  const programText = text(html);
+  if (definition.registrationInfo?.provider === "EXTERNAL") {
+    const phone = signupText.match(/^To register:\s+select a testing date and create an account or call the school at (\(\d{3}\) \d{3}-\d{4})\.(?=\s|$)/i)?.[1];
+    if (phone && programText.includes(`Call Overfelt Adult Education Center at ${phone}`)) {
+      externalSignup.push(`To register, select a testing date and create an account, or call Overfelt Adult Education Center at ${phone}.`);
+    }
+  }
   // Book club signup can be in the description alone. Keep the pickup
   // instruction visible even when there is no online registration form.
-  const programText = text(html);
   const bookPickup = programText.split(/(?<=[.!?])\s+/)
     .filter((sentence) => /^(?:sign up|register) and pick up a copy\b/i.test(sentence)
       || /^(?:please visit|drop by) the adult reference desk\b.*\bto (?:register|sign up for the meeting) and pick up a copy\b/i.test(sentence)
