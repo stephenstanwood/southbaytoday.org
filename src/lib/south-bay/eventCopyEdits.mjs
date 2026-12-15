@@ -5302,6 +5302,12 @@ const EDITS = {
           "The club welcomes learners of all skill levels.",
       ],
       [
+        "Adults can practice everyday English in person at Berryessa Branch Library's English Language Learner (ELL) Conversation Club. " +
+          "The club welcomes learners of all skill levels. Free. No registration required.",
+        "Adults of all skill levels can practice everyday English in person at Berryessa Branch Library. " +
+          "The English Language Learner (ELL) Conversation Club is free. No registration is required.",
+      ],
+      [
         "This program is held in person at Educational Park Branch Library. Are you looking for a place to practice your English conversation skills " +
           "in a fun, welcoming and safe environment? Look no further! Our English Language Learners (ELL) Conversation Club gives adults a " +
           "respectful setting to practice everyday English conversation.",
@@ -6091,9 +6097,31 @@ const EDITS = {
           "correo electrónico, creación de documentos y más.",
         "En este curso práctico, aprenderás a usar el teclado y el mouse, navegar por Internet, usar el correo electrónico, crear documentos y más.",
       ],
+      // Keep the two languages together so a change in either course notice takes precedence.
+      [
+        "Learn to use a computer with confidence! In this hands-on course, you'll learn to use a keyboard and mouse, browse the internet, " +
+          "use email, create documents, and more. Develop useful skills for school, work, and everyday life. Ideal for beginners. " +
+          "No prior experience required! Free. Bilingual. ¡Aprende a usar la computadora con confianza! En este curso práctico, " +
+          "aprenderás a usar el teclado y el mouse, navegar por Internet, usar el correo electrónico, crear documentos y más. " +
+          "Desarrolla habilidades útiles para la escuela, el trabajo y la vida diaria. Ideal para principiantes. No necesitas experiencia previa. Gratis. Bilingüe.",
+        "This free bilingual course helps beginners build computer skills for school, work, and everyday life. " +
+          "You'll practice using a keyboard and mouse, browsing the internet, using email, and creating documents. No prior experience is needed. " +
+          "Este curso bilingüe y gratuito es para principiantes. Aprenderás a usar el teclado y el mouse, navegar por Internet, " +
+          "usar el correo electrónico y crear documentos. Estas habilidades te servirán en la escuela, en el trabajo y en la vida diaria. " +
+          "No necesitas experiencia previa.",
+      ],
       [
         "Following the Storytime, kids will learn to make a simple and creative craft to take home!",
         "After storytime, kids will learn to make a simple craft to take home.",
+      ],
+      [
+        "Join us for a fun and engaging Vietnamese Storytime and Craft at Evergreen Library! Children and their parents or caregivers " +
+          "will enjoy stories, songs, and playful activities in Vietnamese that help build early language and literacy skills. " +
+          "After storytime, kids will learn to make a simple craft to take home. This program is perfect for children of all ages. " +
+          "It's a wonderful opportunity for families to learn, play, and grow together. No registration is required. Bring your friends to join us!",
+        "Evergreen Library's Vietnamese Storytime and Craft welcomes children of all ages and their parents or caregivers. " +
+          "Stories, songs, and activities in Vietnamese help children develop early language and literacy skills. " +
+          "After storytime, children learn to make a simple craft to take home. No registration is required. Friends are welcome.",
       ],
       [
         "Join us for our special Winter Holidays craftenoon! Create large, beautiful paper snowflakes with various designs, then decorate them however you like! " +
@@ -6140,10 +6168,23 @@ const EDITS = {
         "Do you have a question about your computer, email, or phone?",
       ],
       [
+        "Do you have a question about your computer, email, or phone? Visit the Alum Rock Tech Center to get help from a librarian " +
+          "or watch short videos about using everyday technology. You're welcome to bring your own device. " +
+          "The librarian will do their best to help troubleshoot basic issues.",
+        "At the Alum Rock Tech Center, you can ask a librarian for help with basic computer, email, or phone problems. " +
+          "You're welcome to bring your own device. You can also watch short videos about everyday technology.",
+      ],
+      [
         "Practice basic writing skills in English with our tutor in a welcoming and respectful environment for adult learners. Sessions will " +
           "cover simple sentence structures and basic grammar, building up to writing a simple paragraph.",
         "Adult learners can practice writing in English with a tutor in a welcoming, respectful setting. You'll start with basic grammar and " +
           "simple sentences, then work up to writing a paragraph.",
+      ],
+      [
+        "Adult learners can practice writing in English with a tutor in a welcoming, respectful setting. You'll start with basic grammar and " +
+          "simple sentences, then work up to writing a paragraph. Free. No registration required.",
+        "Adults can practice writing in English with a tutor in a welcoming, respectful setting. You'll start with basic grammar and " +
+          "simple sentences, then work up to writing a paragraph. The sessions are free. No registration is required.",
       ],
       [
         "Join the Berryessa Book Club on the third Friday of each month for a fun, engaging literary discussion. In December, we will read " +
@@ -6838,6 +6879,10 @@ const EDITS = {
           "Library, in English or Tiếng Việt.",
         "Get one-on-one help with computer basics such as setting up email. A Santa Teresa Library volunteer can help in English " +
           "or Tiếng Việt.",
+      ],
+      [
+        "Make simple paper stop motion animations with the Stop Motion Studio app, then show off your finished work at the end of the session.",
+        "Use paper and the Stop Motion Studio app to make a simple stop-motion animation. You can share your work at the end of the session.",
       ],
       [
         "Build simple paper stop motion animations with the Stop Motion Studio app and show your work at the end.",
@@ -13277,6 +13322,10 @@ const EDITS = {
         "San Jose State plays Air Force in men's college basketball on Saturday afternoon.",
       ],
       [
+        "Watch San Jose State take on Air Force in a Mountain West-style men's college basketball game at the Event Center.",
+        "San Jose State faces Air Force in men's college basketball at the Event Center.",
+      ],
+      [
         "Watch San Jose State take on Grand Canyon in a men's college basketball game under the lights.",
         "Watch San Jose State take on Grand Canyon in a men's college basketball game.",
       ],
@@ -13341,6 +13390,10 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        /Step into the electric world of comedy sensation Max Amini! Since bursting onto the scene in Los Angeles in (\d{4}), he's captured the hearts of millions of fans worldwide\./g,
+        "Comedian Max Amini got his start in Los Angeles in $1. Since then, he's won over millions of fans worldwide.",
+      ],
       [
         /^A new musical comedy about the things we do to stay together\./g,
         "This new musical comedy explores what people do to stay together.",
@@ -13424,6 +13477,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        /See comedian Max Amini, who has performed stand-up since starting out in Los Angeles in (\d{4}), live on stage\./g,
+        "See stand-up comedian Max Amini live. He began performing in Los Angeles in $1.",
+      ],
       ["Catch Nurse Blake's Unstable & Unrestrained show in person at", 'See Nurse Blake perform "Unstable & Unrestrained" at'],
       [
         "Dance at The Ritz to the Shrek Rave, where VIP ticket holders get early entry and a reserved front section.",
@@ -14370,6 +14427,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Hear Taiwanese Mandopop singer Jiang Yuheng perform songs from his Looking Back Again tour in a concert hall setting.",
+        "Hear Taiwanese Mandopop singer Jiang Yuheng in concert on his Looking Back Again tour.",
+      ],
       [
         "Hear Dave Koz and friends play holiday music at San Jose Civic's Christmas Tour stop.",
         "Hear Dave Koz and friends play holiday music when their Christmas tour stops at San Jose Civic.",

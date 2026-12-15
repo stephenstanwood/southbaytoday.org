@@ -600,6 +600,8 @@ const mitchellPark = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-
 audits.push(mitchellPark);
 const librarySessions = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-15-library-sessions.json", import.meta.url)));
 audits.push(librarySessions);
+const classesAndPerformances = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-15-classes-and-performances.json", import.meta.url)));
+audits.push(classesAndPerformances);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -1533,6 +1535,32 @@ test("bookstore and library copy keeps updated discounts, dates, age limits, and
   }
 });
 
+test("new library terms in either language supersede the reviewed class details", () => {
+  for (const [before, after] of [
+    ["Free. Bilingual.", "Materials cost $5. Bilingual."],
+    ["Gratis. Bilingüe.", "El curso cuesta $5. Bilingüe."],
+    ["Free. No registration required.", "Free. Registration required."],
+    ["No registration is required. Bring your friends", "Register in advance. Bring your friends"],
+  ]) {
+    const rows = classesAndPerformances.cases.filter(row => row.refreshed.includes(before));
+    assert.ok(rows.length, before);
+    for (const row of rows) {
+      const event = { ...row.events[0], source: row.source, description: row.refreshed.replace(before, after) };
+      assert.deepEqual(polishReviewedEventCopy(event), event);
+    }
+  }
+});
+
+test("both Max Amini shows keep revised dates and ticket terms in descriptions and previews", () => {
+  const revise = text => text.replace("2002", "2003") + " Tickets cost $45.";
+  for (const row of classesAndPerformances.cases.filter(row => row.source === "Ticketmaster")) {
+    for (const occurrence of row.events) {
+      const event = { ...occurrence, source: row.source, [row.field]: revise(row.refreshed) };
+      assert.deepEqual(polishReviewedEventCopy(event), { ...event, [row.field]: revise(row.reviewed) });
+    }
+  }
+});
+
 test("library session edits keep updated print limits, contacts and meditation times", () => {
   for (const row of librarySessions.cases) {
     const revise = text => text.replace("1 hour and 45 minutes", "2 hours and 15 minutes")
@@ -2294,7 +2322,7 @@ test("reviewed event descriptions preserve registration and walk-in signals", ()
     ...concertsAndLibraryWorkshops.cases, ...techHelpTrailsAndShows.cases, ...almadenBooking.cases, ...libraryNotes.cases,
     ...libraryWorkshopsAndCupertino.cases, ...libraryProgramsAndRibbonCutting.cases, ...december14Evening.cases,
     ...lateLibrary.cases, ...workshopSignup.cases, ...readingPartnersSpanish.cases, ...vietnameseLibrary.cases,
-    ...libraryClasses.cases,
+    ...libraryClasses.cases, ...classesAndPerformances.cases,
   ].filter(r => r.field === "description")) {
     for (const occurrence of row.events) {
       const event = { ...occurrence, source: row.source, description: row.refreshed };
@@ -2770,7 +2798,7 @@ test("December 11–15 copy survives a second normalization pass and stays with 
     ...concertsAndLibraryWorkshops.cases, ...techHelpTrailsAndShows.cases, ...almadenBooking.cases, ...libraryNotes.cases,
     ...libraryWorkshopsAndCupertino.cases, ...libraryProgramsAndRibbonCutting.cases, ...december14Evening.cases,
     ...lateLibrary.cases, ...workshopSignup.cases, ...readingPartnersSpanish.cases, ...vietnameseLibrary.cases,
-    ...libraryAndSportsBlurbs.cases, ...libraryClasses.cases,
+    ...libraryAndSportsBlurbs.cases, ...libraryClasses.cases, ...classesAndPerformances.cases,
   ]) {
     const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(other), other);
