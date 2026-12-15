@@ -8042,6 +8042,13 @@ const EDITS = {
       ),
     ],
   },
+  "Levi's Stadium": {
+    title: [
+      [/\b49Ers\b/gi, "49ers"],
+      [/\bVS\.(?=\s)/g, "vs."],
+      ["Club AMÉRICA", "Club América"],
+    ],
+  },
   "SAP Center": {
     title: [
       [/^(Sharks|San Jose Sea Lions) vs (?=\S)/g, "$1 vs. "],

@@ -3,6 +3,9 @@ import test from "node:test";
 import {
   collectPlaywrightSourceResults, runScraper, scrapeLevisStadium, yearAwareDate,
 } from "../playwright-scrapers.mjs";
+import { cleanTitle } from "../generate-events.mjs";
+import { polishReviewedEventCopy } from "../../src/lib/south-bay/eventCopyEdits.mjs";
+import { eventSlugBase } from "../../src/lib/south-bay/eventSlug.ts";
 import { deduplicateEventSlots } from "../lib/event-url-dedup.mjs";
 
 const today = "2026-12-15";
@@ -91,4 +94,18 @@ test("mixed calendars parse yearless dates in Pacific calendar years and honor e
     ["January 3, 2026 | 5:20 PM", "2026-01-03"], ["2025-01-03", "2025-01-03"],
     ["2027-01-04T01:20:00Z", "2027-01-03"],
   ]) assert.equal(yearAwareDate(label, { today }), expected, label);
+});
+
+test("reviewed stadium matchup names survive title cleanup without changing the public URL", () => {
+  for (const [index, expected] of [
+    [0, "Philadelphia Eagles vs. San Francisco 49ers"],
+    [3, "San Jose Earthquakes vs. Club América"],
+  ]) {
+    const raw = listings[index];
+    const event = { source: stadium, title: cleanTitle(cleanTitle(raw.title)), date: yearAwareDate(raw.label), url: raw.url };
+    const reviewed = polishReviewedEventCopy(event);
+    assert.deepEqual(reviewed, { ...event, title: expected });
+    assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
+    assert.equal(eventSlugBase(reviewed), eventSlugBase(event));
+  }
 });
