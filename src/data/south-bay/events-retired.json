@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-15T10:04:38.740Z",
+  "updatedAt": "2026-12-15T10:14:07.614Z",
   "retainDays": 90,
-  "count": 9263,
+  "count": 9266,
   "entries": [
     {
       "slug": "2026-09-16-a-gentleman-s-guide-to-love-and-murder",
@@ -191650,6 +191650,26 @@
       }
     },
     {
+      "slug": "2026-12-15-greg-ito-to-give-and-take",
+      "retiredAt": "2026-12-15T10:14:07.614Z",
+      "rolled": true,
+      "event": {
+        "id": "df27f1729db6",
+        "title": "Greg Ito: To Give and Take",
+        "date": "2026-12-15",
+        "venue": "ICA San José",
+        "address": "560 S First St, San Jose, CA 95113",
+        "city": "san-jose",
+        "url": "https://www.icasanjose.org/current-exhibitions/gregito-togiveandtake/",
+        "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/event-images/greg-ito-to-give-and-take-ica-san-jos--san-jose-1785294598447-280.webp",
+        "blurb": "At ICA San José, explore Greg Ito's paintings, sculptures, and video installation about family, sacrifice, and inheritance.",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "arts",
+        "source": "ICA San José"
+      }
+    },
+    {
       "slug": "2026-12-15-holiday-wrapping-at-evergreen-with-teensreach",
       "retiredAt": "2026-12-12T00:44:37.947Z",
       "event": {
@@ -191716,6 +191736,26 @@
       }
     },
     {
+      "slug": "2026-12-15-queer-american-memorials-at-the-ica",
+      "retiredAt": "2026-12-15T10:14:07.614Z",
+      "rolled": true,
+      "event": {
+        "id": "64e272f036c3",
+        "title": "Queer American Memorials at the ICA",
+        "date": "2026-12-15",
+        "venue": "ICA San José",
+        "address": "560 S First St, San Jose, CA 95113",
+        "city": "san-jose",
+        "url": "https://www.icasanjose.org/current-exhibitions/queeramericanmemorials/",
+        "image": "https://images.unsplash.com/photo-1605429523419-d828acb941d9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwzfHxhcnQlMjBnYWxsZXJ5JTIwcGFpbnRpbmdzfGVufDF8fHx8MTc5NjMxODI3OXww&ixlib=rb-4.1.0&q=80&w=400",
+        "blurb": "See the \"Queer American Memorials\" exhibition at ICA San José.",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "arts",
+        "source": "ICA San José"
+      }
+    },
+    {
       "slug": "2026-12-15-spirit-of-the-row-hsas-full-ensemble-and-vocal-ensemble",
       "retiredAt": "2026-11-18T05:21:33.520Z",
       "event": {
@@ -191750,6 +191790,27 @@
         "kidFriendly": true,
         "category": "family",
         "source": "Los Gatos Library"
+      }
+    },
+    {
+      "slug": "2026-12-15-threads-of-identity",
+      "retiredAt": "2026-12-15T10:14:07.614Z",
+      "rolled": true,
+      "event": {
+        "id": "macla-e94e9887498e7f80",
+        "title": "Threads of Identity",
+        "date": "2026-12-15",
+        "venue": "MACLA Gallery",
+        "address": "510 S 1st St, San Jose, CA 95113",
+        "city": "san-jose",
+        "url": "https://maclaarte.org/events/threadsofidentity2026/",
+        "image": "https://maclaarte.org/wp-content/uploads/2026/12/Demetri-Broxton-Threads-of-Identity.png",
+        "blurb": "Explore history, migration, and activism through textile works by five California artists in this group exhibition.",
+        "description": "Five California artists explore history, migration, and activism through textile art in this group exhibition.",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "arts",
+        "source": "MACLA"
       }
     },
     {

@@ -4300,6 +4300,43 @@ test("ICA exhibits show regular gallery hours without changing run dates or time
   assert.equal(applyVerifiedEventFacts(workshop), workshop);
 });
 
+test("San José gallery visits roll to the next open weekday within the same run", () => {
+  for (const [source, url, nextDate, label] of [
+    ["ICA San José", "https://www.icasanjose.org/current-exhibitions/queeramericanmemorials/", "2026-12-17", "Thu, Dec 17"],
+    ["ICA San José", "https://www.icasanjose.org/current-exhibitions/gregito-togiveandtake/", "2026-12-17", "Thu, Dec 17"],
+    ["MACLA", "https://maclaarte.org/events/threadsofidentity2026/", "2026-12-16", "Wed, Dec 16"],
+  ]) {
+    const event = {
+      id: "exhibit", title: "Exhibition", source, url, date: "2026-12-15", displayDate: "Tue, Dec 15",
+      startDate: "2026-12-04", endDate: "2027-02-21", time: null, ongoing: true,
+    };
+    const visit = applyVerifiedEventFacts(event);
+    assert.equal(visit.date, nextDate);
+    assert.equal(visit.displayDate, label);
+    for (const field of ["startDate", "endDate", "time"]) assert.equal(visit[field], event[field]);
+    assert.deepEqual(applyVerifiedEventFacts(visit), visit);
+    assert.equal(verifiedExhibitSchedule(visit, "2026-12-03"), null);
+    assert.equal(verifiedExhibitSchedule(visit, "2027-02-22"), null);
+    assert.equal(verifiedExhibitSchedule(visit, event.date).hours.tue, undefined);
+    if (source === "ICA San José") {
+      for (const date of ["2026-12-23", "2026-12-30"]) {
+        assert.equal(verifiedExhibitSchedule(visit, date).nextVisit, undefined);
+      }
+    }
+    assert.equal(verifiedExhibitSchedule(visit).hours.thu, "12:00 PM-5:00 PM");
+    const ledger = retireSlugs({ entries: [] }, [event], [visit], event.date);
+    const { redirects } = resolveRetired(ledger, [visit], [], event.date);
+    assert.equal(redirects.get("2026-12-15-exhibition"), nextDate + "-exhibition");
+    for (const changed of [
+      { time: "6:00 PM" }, { virtual: true }, { ongoing: false }, { endDate: event.date },
+      { startDate: "2026-12-18" }, { date: "2026-12-20" },
+    ]) {
+      const other = { ...event, ...changed };
+      assert.equal(applyVerifiedEventFacts(other).date, other.date);
+    }
+  }
+});
+
 test("the San José holiday opening has one free ceremony and one public route", () => {
   const ceremony = {
     source: "City Newsletter", city: "san-jose", date: "2026-11-27", id: "opening",
@@ -11463,6 +11500,7 @@ test("dated SJSU home-game details fill sparse calendar rows", () => {
     ["2027-01-13", "8:00 PM", "mens-basketball-san-jose-state-vs-grand-canyon-7050", "Provident Credit Union Event Center", "paid"],
     ["2027-01-16", "2:00 PM", "womens-basketball-san-jose-state-vs-air-force-7809", "Provident Credit Union Event Center", "paid"],
     ["2027-01-20", "7:00 PM", "womens-basketball-san-jose-state-vs-new-mexico-713", "Provident Credit Union Event Center", "paid"],
+    ["2027-02-13", "1:00 PM", "mens-basketball-san-jose-state-vs-air-force-3234", "Provident Credit Union Event Center", "paid"],
   ];
   for (const [date, time, slug, venue, cost] of rows) {
     const raw = {

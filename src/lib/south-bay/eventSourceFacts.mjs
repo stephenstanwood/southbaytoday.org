@@ -4375,6 +4375,8 @@ const CORRECTIONS = [
     ["2027-02-02", "mens-basketball-san-jose-state-vs-new-mexico-2108"],
     ["2027-02-06", "womens-basketball-san-jose-state-vs-nevada-9619"],
     ["2027-02-09", "mens-basketball-san-jose-state-vs-uc-davis"],
+    // https://sjsuspartans.com/boxscore/8956
+    ["2027-02-13", "mens-basketball-san-jose-state-vs-air-force-3234"],
   ].map(([date, slug]) => ({
     date,
     matches: event => event.source === "SJSU Events" && event.city === "san-jose" && !event.virtual
@@ -12416,6 +12418,37 @@ export function isVerifiedExhibitReopening(event, today) {
     || verifiedExhibitSchedule(event, today)?.nextVisit?.date === event.date;
 }
 
+// https://www.icasanjose.org/visit/ and https://maclaarte.org/visit/
+const ICA_GALLERY = {
+  hours: Object.fromEntries(["thu", "fri", "sat", "sun"].map(day => [day, "12:00 PM-5:00 PM"])),
+  note: "Regular gallery hours are Thursday through Sunday, noon to 5 PM.",
+};
+const MACLA_THREADS_URL = "https://maclaarte.org/events/threadsofidentity2026/";
+
+// The source feeds roll an exhibition forward every day, even when the
+// gallery is closed. Move only the visit, keeping the published run intact.
+function galleryVisit(event, date, schedule) {
+  if (date < event.startDate || date > event.endDate) return null;
+  if (!event.startDate || !event.endDate) return schedule;
+  const day = new Date(`${date}T12:00:00Z`);
+  const weekdays = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+  if (!Number.isFinite(day.getTime()) || schedule.hours[weekdays[day.getUTCDay()]]) return schedule;
+
+  for (let offset = 1; offset < 7; offset++) {
+    day.setUTCDate(day.getUTCDate() + 1);
+    const next = day.toISOString().slice(0, 10);
+    // Regular hours alone do not confirm a Christmas or New Year's Eve visit.
+    if (next > event.endDate || next > schedule.through || next === "2026-12-24" || next === "2026-12-31") break;
+    if (schedule.hours[weekdays[day.getUTCDay()]]) {
+      const displayDate = day.toLocaleDateString("en-US", {
+        timeZone: "UTC", weekday: "short", month: "short", day: "numeric",
+      });
+      return { ...schedule, nextVisit: { date: next, displayDate } };
+    }
+  }
+  return schedule;
+}
+
 const STANFORD_ART_GALLERY_HOURS = "1:00 PM-5:00 PM";
 const ALMADEN_DAYTIME_HOURS = "10:00 AM-7:00 PM";
 const ALMADEN_SHORT_HOURS = "2:00 PM-6:00 PM";
@@ -12430,7 +12463,7 @@ const VERIFIED_EXHIBIT_SCHEDULES = new Map([
     note: "The Special Collections reading room is open to the public Monday through Wednesday, noon to 5 PM, and by appointment.",
   }],
   // https://maclaarte.org/events/threadsofidentity2026/
-  ["https://maclaarte.org/events/threadsofidentity2026/", {
+  [MACLA_THREADS_URL, {
     from: "2026-12-04",
     through: "2027-03-06",
     hours: Object.fromEntries(["wed", "thu", "fri", "sat", "sun"].map(day => [day, "12:00 PM-5:00 PM"])),
@@ -12463,8 +12496,10 @@ export function verifiedExhibitSchedule(event, date = event?.date) {
   const winter = winterLibrarySchedule(event, date) ?? stanfordWinterSchedule(event, date);
   if (winter) return winter;
   const url = event.url?.replace("sjpl.bibliocommons.com/v2/events/", "sjpl.bibliocommons.com/events/");
+  if (event.source === "ICA San José") return galleryVisit(event, date, ICA_GALLERY);
   const schedule = VERIFIED_EXHIBIT_SCHEDULES.get(url);
-  return schedule && date >= schedule.from && date <= schedule.through ? schedule : null;
+  if (!schedule || date < schedule.from || date > schedule.through) return null;
+  return url === MACLA_THREADS_URL ? galleryVisit(event, date, schedule) : schedule;
 }
 
 export function applyVerifiedEventFacts(event, { preserveTicketSlotTime = false, forDayPlan = false } = {}) {
@@ -12519,15 +12554,6 @@ export function applyVerifiedEventFacts(event, { preserveTicketSlotTime = false,
       && /^Downtown Palo Alto Farmers['’] Market$/i.test(event.title || "")
       && /\bGilman Street between Hamilton and Forest\b/i.test(event.address || "")) {
     event = { ...event, url: "https://www.pafarmersmarket.org/" };
-  }
-  // Ongoing ICA exhibition rows carry a date range. Use the museum's regular
-  // hours to keep the range from implying that the gallery opens every day.
-  // https://www.icasanjose.org/visit/
-  if (event?.source === "ICA San José" && event.ongoing && !event.time && !event.virtual) {
-    const hours = "Regular gallery hours are Thursday through Sunday, noon to 5 PM.";
-    if (!event.attendanceNote?.includes(hours)) {
-      event = { ...event, attendanceNote: [event.attendanceNote, hours].filter(Boolean).join(" ") };
-    }
   }
   // Stanford's campus guide gives Maples Pavilion's address. Two Athletics
   // newsletters were ingested with 641 Campus Drive instead.
