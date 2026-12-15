@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { LATEST_SEASON, type Program } from "./campFinder";
-import { campProgramJsonLd } from "./campPages";
+import { campProgramJsonLd, campSearchMetadata } from "./campPages";
 
 const camp: Program = {
   id: "sample-winter-camp",
@@ -31,6 +31,48 @@ function programSchema(overrides: Partial<Program>, registrationHref?: string) {
   const json = campProgramJsonLd({ ...camp, ...overrides }, "/camps/city/sunnyvale", "Camp details.", registrationHref);
   return JSON.parse(json)["@graph"][1];
 }
+
+test("each camp week gets its published date range, independent of feed order", () => {
+  const weeks = [2, 9].map((day) => ({
+    ...camp, id: `camp-${day}`, variant: `Jan ${day}`,
+    sessions: [{ ...camp.sessions[0], start: `2027-01-0${day}`, end: day === 2 ? "2027-01-03" : "2027-01-10" }],
+  }));
+  const metadata = campSearchMetadata(weeks, "2026-12-15");
+  assert.match(metadata.get("camp-2")!.title, /Winter Camp · Jan 2–3 · Sunnyvale/);
+  assert.match(metadata.get("camp-9")!.title, /Jan 9–10/);
+  assert.deepEqual(metadata, campSearchMetadata([...weeks].reverse(), "2026-12-15"));
+});
+
+test("a venue plus age group distinguishes parallel tracks at multiple campuses", () => {
+  const tracks = ["East", "West"].flatMap((venue) => ["Ages 5–7", "Ages 8–10"].map((variant) => ({
+    ...camp, id: venue + variant, venue, variant,
+  })));
+  const entries = [...campSearchMetadata(tracks, "2026-12-15").values()];
+  assert.equal(new Set(entries.map((m) => m.title)).size, tracks.length);
+  assert.equal(new Set(entries.map((m) => m.description)).size, tracks.length);
+  assert.match(entries[0].title, /Ages 5–7 · East/);
+});
+
+test("preserve full names and distinguish day and overnight offers without inventing dates", () => {
+  const name = "A program with a long official name that needs all of its words";
+  const base = { ...camp, name, sessions: [], season: LATEST_SEASON - 1 };
+  const programs: Program[] = [base, { ...base, id: "overnight", kind: "overnight" }];
+  const entries = [...campSearchMetadata(programs, "2026-12-15").values()];
+  assert.ok(entries[0].title.startsWith(name));
+  assert.match(entries[0].title, /Day camp · Sunnyvale$/);
+  assert.match(entries[1].title, /Overnight · Sunnyvale$/);
+  assert.ok(entries[0].description.includes(String(base.season)));
+  assert.match(entries[0].description, /No dates posted/);
+});
+
+test("the structured breadcrumb matches the visible summer or school-break link", () => {
+  for (const term of ["summer", "winter-break", "spring-break", "in-service"] as const) {
+    const ld = campProgramJsonLd({ ...camp, term }, "/camps/city/sunnyvale", "Camp details.");
+    const root = JSON.parse(ld)["@graph"][0].itemListElement[0];
+    assert.equal(root.name, term === "summer" ? "Summer camps" : "School-break camps");
+    assert.equal(root.item, "https://southbaytoday.org/camps" + (term === "summer" ? "" : "?term=breaks"));
+  }
+});
 
 test("a scheduled camp includes the reviewed organizer but preserves brochure pricing without a ticket URL", () => {
   const event = programSchema({ operator: "Lifetime Activities", operatorSlug: "lifetime-activities" });

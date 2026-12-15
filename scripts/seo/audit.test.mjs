@@ -1,7 +1,33 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { parsePage } from "./audit.mjs";
+import { hasSitemapTarget, parsePage } from "./audit.mjs";
+
+test("a filter link and search snippet use decoded HTML characters once", () => {
+  const page = parsePage(`<title>A &amp; B&#39;s</title>
+    <meta name="description" content="Children&#x27;s books &amp; music">
+    <a href="/camps?term=breaks&amp;city=campbell">Campbell</a>`, "https://southbaytoday.org/");
+  assert.equal(page.title, "A & B's");
+  assert.equal(page.description, "Children's books & music");
+  assert.deepEqual(page.links, ["https://southbaytoday.org/camps?term=breaks&city=campbell"]);
+});
+
+test("only a verified sitemap destination or same-path canonical covers a linked filter", () => {
+  const site = "https://southbaytoday.org";
+  const listed = new Set([site, site + "/camps", site + "/newsletters/2026-12-14"]);
+  const check = (path, href, status = 200) => hasSitemapTarget({
+    url: site + path, status, body: href ? `<link rel="canonical" href="${href}">` : "",
+  }, listed);
+  assert.equal(check("/newsletters/2026-12-14"), true);
+  assert.equal(check("/newsletters/latest"), false);
+  assert.equal(check("/?city=campbell", site), true);
+  assert.equal(check("/camps?term=breaks", "/camps"), true);
+  assert.equal(check("/camps?term=breaks"), false);
+  assert.equal(check("/camps?term=breaks", "/camps?term=breaks"), false);
+  assert.equal(check("/other?term=breaks", "/camps"), false);
+  assert.equal(check("/camps?term=breaks", "https://example.com/camps"), false);
+  assert.equal(check("/camps?term=breaks", "/camps", 404), false);
+});
 
 test("metadata extraction keeps greater-than signs inside quoted attributes", () => {
   const description =

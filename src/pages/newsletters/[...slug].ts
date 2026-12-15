@@ -2,6 +2,7 @@ export const prerender = false;
 
 import type { APIRoute } from "astro";
 import { rewriteNewsletterEventThumbnails } from "../../lib/south-bay/newsletterEventThumbnails.mjs";
+import { websiteSchema } from "../../lib/south-bay/websiteSchema";
 import {
   adjacentNewsletterDates, archivedNewsletterLead, archivedNewsletterUrl, formatNewsletterDate,
   listArchivedNewsletterIssues, newsletterDateFromSlug, NEWSLETTER_SITE_URL,
@@ -171,6 +172,9 @@ function archiveMetaHtml(date: string, body: string, navigation: string): string
   const existingHead = headMatch ? headMatch[1] : "";
   const has = (re: RegExp) => re.test(existingHead);
   const tags: string[] = [];
+  if (!has(/<script\b[^>]*type=["']application\/ld\+json["']/i)) {
+    tags.push(`<script type="application/ld+json">${websiteSchema}</script>`);
+  }
   if (!has(/<meta[^>]+name=["']description["']/i)) tags.push(`<meta name="description" content="${esc(description)}">`);
   if (!has(/<meta[^>]+property=["']og:title["']/i)) tags.push(`<meta property="og:title" content="${esc(title)}">`);
   if (!has(/<meta[^>]+property=["']og:description["']/i)) tags.push(`<meta property="og:description" content="${esc(description)}">`);

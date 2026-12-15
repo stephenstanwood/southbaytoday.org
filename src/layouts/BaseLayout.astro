@@ -4,6 +4,7 @@ import "../styles/sbt/tokens.css";
 import "../styles/sbt/chrome.css";
 import "../styles/sbt/newsletter.css";
 import Analytics from "@vercel/analytics/astro";
+import { siteUrl, websiteSchema } from "../lib/south-bay/websiteSchema";
 
 interface Props {
   title: string;
@@ -27,40 +28,9 @@ const {
   ogImage: ogImageProp,
 } = Astro.props;
 
-const siteUrl = "https://southbaytoday.org";
 const pagePath = Astro.url.pathname === "/" ? "" : Astro.url.pathname;
 const pageUrl = `${siteUrl}${pagePath}`;
 const ogImage = ogImageProp || `${siteUrl}/images/og-image.png`;
-
-const websiteSchema = JSON.stringify({
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": `${siteUrl}/#organization`,
-      name: "The South Bay Today",
-      alternateName: "South Bay Today",
-      url: siteUrl,
-      logo: `${siteUrl}/icon-512.png`,
-      email: "hello@southbaytoday.org",
-      parentOrganization: {
-        "@type": "Organization",
-        name: "Stoa Works LLC",
-      },
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${siteUrl}/#website`,
-      name: "The South Bay Today",
-      alternateName: "South Bay Today",
-      url: siteUrl,
-      publisher: { "@id": `${siteUrl}/#organization` },
-      inLanguage: "en-US",
-      description:
-        "Day plans, events, restaurants, and local government coverage across the South Bay: San José, Campbell, Los Gatos, Mountain View, Palo Alto, and more.",
-    },
-  ],
-});
 ---
 
 <html lang="en">

@@ -5,18 +5,19 @@ import CampRows from "../../components/south-bay/camps/CampRows.astro";
 import CampSource from "../../components/south-bay/camps/CampSource.astro";
 import CampFeedback from "../../components/south-bay/camps/CampFeedback.astro";
 import CampPricing from "../../components/south-bay/camps/CampPricing.astro";
-import { CAMPS, CITY_GROUPS, LATEST_SEASON, addressLines, cityHref, operatorHref, programLine, sourceFor, topicHref, type Program } from "../../lib/south-bay/campFinder";
+import { CAMPS, CITY_GROUPS, LATEST_SEASON, addressLines, cityHref, operatorHref, sourceFor, topicHref, type Program } from "../../lib/south-bay/campFinder";
 import { TOPIC_ART, TOPIC_COLOR, TOPIC_LABELS, artTopic, formatAges, formatCutoffTime, formatRange, fullDate, sessionLength } from "../../lib/south-bay/campFormat";
-import { CAMPS_OG_IMAGE, CAMPS_ORIGIN, CAMP_TERM_LABELS, campProgramJsonLd, isSummerCamp } from "../../lib/south-bay/campPages";
+import { CAMPS_OG_IMAGE, CAMPS_ORIGIN, CAMP_TERM_LABELS, campProgramJsonLd, campSearchMetadata, isSummerCamp } from "../../lib/south-bay/campPages";
 import { campRegistration, registrationReminder, similarCamps, sourceFormat } from "../../lib/south-bay/campDetail";
 import { todayPT } from "../../lib/south-bay/useTodayPT";
 import "../../styles/sbt/camps-pages.css";
 
 export function getStaticPaths() {
-  return CAMPS.programs.map((program) => ({ params: { id: program.id }, props: { program } }));
+  const metadata = campSearchMetadata(CAMPS.programs, todayPT());
+  return CAMPS.programs.map((program) => ({ params: { id: program.id }, props: { program, ...metadata.get(program.id)! } }));
 }
 
-const { program: p } = Astro.props as { program: Program };
+const { program: p, title, description } = Astro.props as { program: Program; title: string; description: string };
 const latest = p.season === LATEST_SEASON;
 const summer = isSummerCamp(p);
 const today = todayPT();
@@ -64,11 +65,6 @@ const hourSources = hourFields.filter(({ labels }) =>
   p.hours?.some((hour) => labels.some((label) => compactHours(label).includes(compactHours(hour)))))
   .map(({ field }) => sourceFor(p, field))
   .filter((source, index, sources) => source && sources.findIndex((other) => other?.url === source.url) === index);
-const title = `${p.name}, ${p.city} ${summer ? "summer camp" : "school-break camp"} — South Bay Today`;
-// Last season's dates and prices read as this year's in a search result unless the year comes first.
-const description = latest || upcoming
-  ? `${p.operator} in ${p.city}. ${programLine(p)}. Each detail links to the camp’s own page.`
-  : `${p.operator} in ${p.city}. ${p.season} details: ${programLine(p)}. Check the camp’s page for ${LATEST_SEASON} dates and prices.`;
 const jsonLd = campProgramJsonLd(p, cityPath, description, direct?.href === p.url ? direct.href : undefined);
 ---
 

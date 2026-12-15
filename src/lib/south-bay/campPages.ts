@@ -1,6 +1,6 @@
 import { CITIES } from "./cities";
-import { LATEST_SEASON, ageSpan, countPosted, priceRangeFor, type Program } from "./campFinder";
-import { TOPIC_LABELS, formatPriceRange, type PricePer } from "./campFormat";
+import { LATEST_SEASON, ageSpan, countPosted, priceRangeFor, programLine, sessionTuples, type Program } from "./campFinder";
+import { TOPIC_LABELS, formatPriceRange, formatSessions, type PricePer } from "./campFormat";
 
 export const CAMPS_ORIGIN = "https://southbaytoday.org";
 export const CAMPS_OG_IMAGE = CAMPS_ORIGIN + "/og/og-camps.jpg";
@@ -28,6 +28,70 @@ export const CAMP_TERM_LABELS = {
 };
 
 export const isSummerCamp = (p: Program) => !p.term || p.term === "summer";
+
+// Separate sessions can have identical names and cities. Use the same distinction
+// across siblings, without making the title depend on their order or URL slugs.
+function sessionLabel(p: Program) {
+  return p.sessions.length ? formatSessions(sessionTuples(p), p.season).replaceAll("\u00a0", " ") : "";
+}
+
+function campQualifier(group: Program[]) {
+  const choices = [
+    (p: Program) => p.variant,
+    (p: Program) => p.venue,
+    (p: Program) => p.kind === "overnight" ? "Overnight" : "Day camp",
+    (p: Program) => p.operator,
+    (p: Program) => [p.variant, p.venue].filter(Boolean).join(" · "),
+    sessionLabel,
+    (p: Program) => String(p.season),
+  ];
+  return choices.find((choice) => {
+    const labels = group.map(choice);
+    return labels.every(Boolean) && new Set(labels).size === group.length;
+  });
+}
+
+export function campSearchMetadata(programs: Program[], today: string) {
+  const metadata = new Map<string, { title: string; description: string }>();
+  const entries = [];
+  const groups = Map.groupBy(programs, (p) => JSON.stringify([p.name, p.city, isSummerCamp(p)]));
+  for (const group of groups.values()) {
+    const qualify = group.length > 1 ? campQualifier(group) : undefined;
+    for (const p of group) {
+      const label = qualify?.(p);
+      const dates = sessionLabel(p);
+      const detail = label && dates.startsWith(label + "–") ? dates : label;
+      const term = isSummerCamp(p) ? "summer camp" : "school-break camp";
+      const full = `${p.name}, ${p.city} ${term}`;
+      // Keep the full program name and the decision a parent needs to make.
+      // Drop the generic label and site suffix first on long search results.
+      const core = detail || full.length > 70 ? [p.name, detail, p.city].filter(Boolean).join(" · ") : full;
+      const branded = core + " — South Bay Today";
+      const title = branded.length <= 70 ? branded : core;
+      // Last season's dates and prices must not read like a new offer in search.
+      const current = p.season === LATEST_SEASON || p.sessions.some((s) => s.end >= today);
+      const facts = current ? programLine(p) : `${p.season} details: ${programLine(p)}`;
+      const note = current ? "Each detail links to the camp’s own page." : `Check the camp’s page for ${LATEST_SEASON} dates and prices.`;
+      const description = `${p.operator} in ${p.city}. ${facts}. ${note}`;
+      entries.push({ p, title, core, description, facts });
+    }
+  }
+  // Programs at the same school often share dates, fees and ages. Use their
+  // actual names instead of repeating the same generic source sentence.
+  for (const peers of Map.groupBy(entries, (entry) => entry.description).values()) {
+    const names = new Set(peers.map(({ p }) => p.name));
+    for (const { p, title, core, facts, description } of peers) {
+      if (peers.length === 1 && description.length <= 165) {
+        metadata.set(p.id, { title, description });
+        continue;
+      }
+      const label = names.size === peers.length ? `${p.name} in ${p.city}` : core;
+      const specific = `${label}. ${p.operator} · ${facts}.`;
+      metadata.set(p.id, { title, description: specific.length <= 165 ? specific : `${label}. ${facts}.` });
+    }
+  }
+  return metadata;
+}
 
 export function campCityGuide(slug: string) {
   return CITIES.some((city) => city.id === slug) ? "/city/" + slug : null;
@@ -80,10 +144,12 @@ export function campListStats(programs: Program[]) {
 
 type Crumb = { name: string; path: string };
 
-function breadcrumb(crumbs: Crumb[]) {
+function breadcrumb(crumbs: Crumb[], summer = true) {
+  const root = summer ? { name: "Summer camps", path: "/camps" }
+    : { name: "School-break camps", path: "/camps?term=breaks" };
   return {
     "@type": "BreadcrumbList",
-    itemListElement: [{ name: "Summer camps", path: "/camps" }, ...crumbs].map((crumb, i) => ({
+    itemListElement: [root, ...crumbs].map((crumb, i) => ({
       "@type": "ListItem",
       position: i + 1,
       name: crumb.name,
@@ -116,7 +182,7 @@ export function campListJsonLd(heading: string, path: string, programs: Program[
 
 export function campProgramJsonLd(p: Program, cityPath: string, description: string, registrationHref?: string) {
   const url = CAMPS_ORIGIN + "/camps/" + p.id;
-  const nodes: object[] = [breadcrumb([{ name: p.city, path: cityPath }, { name: p.name, path: "/camps/" + p.id }])];
+  const nodes: object[] = [breadcrumb([{ name: p.city, path: cityPath }, { name: p.name, path: "/camps/" + p.id }], isSummerCamp(p))];
   if (p.season !== LATEST_SEASON || p.sessions.length === 0) return campJsonLd(nodes);
 
   const address = p.address && !("multiple" in p.address) ? p.address : null;

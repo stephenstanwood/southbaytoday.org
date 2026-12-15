@@ -23,6 +23,7 @@ import { TABS } from "../../lib/south-bay/types";
 import { cleanDisplayCopy, cleanDisplayName } from "../../lib/south-bay/displayText.mjs";
 import { eventPhotoSources } from "../../lib/south-bay/eventStockPhotos.mjs";
 import { sharedPlanMetadata } from "../../lib/south-bay/sharedPlanMetadata";
+import { websiteSchema } from "../../lib/south-bay/websiteSchema";
 import { publishedPlans, readSharedPlan } from "../../lib/south-bay/sharedPlanStore.server";
 
 const CITY_LABELS: Record<string, string> = Object.fromEntries(CITIES.map((c) => [c.id, c.name]));
@@ -367,6 +368,7 @@ export const GET: APIRoute = async ({ params, url }) => {
 <meta name="description" content="${esc(description)}">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="${esc(canonical)}">
+<script type="application/ld+json">${websiteSchema}</script>
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:image" content="${esc(ogImage)}">

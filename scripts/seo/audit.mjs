@@ -101,6 +101,17 @@ async function mapPool(items, worker, limit = CONCURRENCY) {
 // HTML extraction
 // ---------------------------------------------------------------------------
 
+// Count the text readers see. An escaped ampersand also separates parameters
+// in links, so fetching the raw attribute can check a different filter.
+function htmlText(value) {
+  const entities = { amp: "&", quot: '"', apos: "'", lt: "<", gt: ">", nbsp: " " };
+  return value.replace(/&(amp|quot|apos|lt|gt|nbsp|#\d+|#x[0-9a-f]+);/gi, (raw, name) => {
+    if (!name.startsWith("#")) return entities[name.toLowerCase()];
+    const code = Number(name.slice(1).replace(/^x/i, "0x"));
+    return code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : raw;
+  });
+}
+
 function metaContent(html, key) {
   const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   // Attribute values may legitimately contain `>` (for example, an event
@@ -109,7 +120,8 @@ function metaContent(html, key) {
   for (const tag of html.match(/<meta\b(?:"[^"]*"|'[^']*'|[^'">])*>/gi) ?? []) {
     const name = /(?:name|property)=(["'])(.*?)\1/i.exec(tag)?.[2];
     if (!name || name.toLowerCase() !== escaped.toLowerCase()) continue;
-    return /content=(["'])([\s\S]*?)\1/i.exec(tag)?.[2]?.trim() ?? null;
+    const content = /content=(["'])([\s\S]*?)\1/i.exec(tag)?.[2]?.trim();
+    return content ? htmlText(content) : null;
   }
   return null;
 }
@@ -118,7 +130,8 @@ function linkHref(html, rel) {
   for (const tag of html.match(/<link\b(?:"[^"]*"|'[^']*'|[^'">])*>/gi) ?? []) {
     const relValue = /rel=(["'])(.*?)\1/i.exec(tag)?.[2];
     if (relValue?.toLowerCase() !== rel) continue;
-    return /href=(["'])(.*?)\1/i.exec(tag)?.[2] ?? null;
+    const href = /href=(["'])(.*?)\1/i.exec(tag)?.[2];
+    return href ? htmlText(href) : null;
   }
   return null;
 }
@@ -161,7 +174,7 @@ export function parsePage(html, url) {
     const href = /href=(["'])(.*?)\1/i.exec(anchor)?.[2];
     if (!href || /^(mailto:|tel:|javascript:|#)/i.test(href)) continue;
     try {
-      const resolved = new URL(href, url);
+      const resolved = new URL(htmlText(href), url);
       resolved.hash = "";
       links.add(resolved.toString());
     } catch {
@@ -170,7 +183,7 @@ export function parsePage(html, url) {
   }
 
   return {
-    title: /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1]?.trim() ?? null,
+    title: htmlText(/<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1]?.trim() ?? "") || null,
     description: metaContent(html, "description"),
     canonical: linkHref(html, "canonical"),
     robots: metaContent(html, "robots"),
@@ -187,6 +200,21 @@ export function parsePage(html, url) {
 // ---------------------------------------------------------------------------
 // sitemap
 // ---------------------------------------------------------------------------
+
+// Check the response, not just the link spelling. A rotating newsletter link
+// redirects to an issue, and interactive filters canonicalize to their parent.
+// A different path or an unlisted canonical still deserves investigation.
+export function hasSitemapTarget(response, inSitemap) {
+  if (response.status !== 200 || !response.url) return false;
+  if (inSitemap.has(response.url.replace(/\/$/, ""))) return true;
+  const target = new URL(response.url);
+  if (!target.search) return false;
+  const href = linkHref(response.body, "canonical");
+  if (!href || !URL.canParse(href, target)) return false;
+  const canonical = new URL(href, target);
+  return canonical.origin === target.origin && canonical.pathname === target.pathname
+    && inSitemap.has(canonical.href.replace(/\/$/, ""));
+}
 
 function extractTags(xml, tag) {
   return [...xml.matchAll(new RegExp(`<${tag}>([^<]+)</${tag}>`, "g"))].map((match) =>
@@ -494,6 +522,7 @@ export async function runAudit({ limit = config.crawlLimit ?? Infinity } = {}) {
     return {
       url,
       status: response.status,
+      listed: hasSitemapTarget(response, inSitemap),
       robots: response.body ? metaContent(response.body, "robots") : null,
     };
   });
@@ -504,7 +533,7 @@ export async function runAudit({ limit = config.crawlLimit ?? Infinity } = {}) {
           url: entry.url,
         }),
       );
-    } else if (entry.status === 200 && !/noindex/i.test(entry.robots ?? "")) {
+    } else if (entry.status === 200 && !entry.listed && !/noindex/i.test(entry.robots ?? "")) {
       findings.push(
         finding("warn", "page-missing-from-sitemap", "indexable page is linked but absent from the sitemap", {
           url: entry.url,
