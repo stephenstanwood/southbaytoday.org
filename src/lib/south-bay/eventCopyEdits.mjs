@@ -5978,6 +5978,52 @@ const EDITS = {
       ["Open to teens and pre-teens.", "Open to teens and preteens."],
       ["we will read Pigs in Heaven by Barbara Kingsolver.", 'we will read "Pigs in Heaven" by Barbara Kingsolver.'],
       [
+        "From your daily schedule to your personal finances, learn how to use technology to organize your life!",
+        "Learn to use technology to manage your daily schedule and personal finances.",
+      ],
+      [
+        "Nuestra voluntaria maravillosa leerá cuentos en inglés y español para niños y sus familias. La participación en este programa es una " +
+          "manera excelente para que los niños desarrollen su imaginación y despierten el amor por los libros. Our wonderful volunteer will " +
+          "read stories in both English and Spanish to children and their families.",
+        "Una voluntaria leerá cuentos en inglés y español a los niños y a sus familias. El programa ayuda a los niños a desarrollar la " +
+          "imaginación y el gusto por la lectura. A volunteer will read stories in English and Spanish to children and their families.",
+      ],
+      [
+        "A well-crafted resume is vital for standing out to potential employers. Our volunteer will help you learn the essential elements of " +
+          "a successful resume and prepare for interviews. Gain expert tips on highlighting your accomplishments, showcasing transferable " +
+          "skills, and mastering the STAR framework to ace your next interview.",
+        "A volunteer will show you how to highlight your accomplishments and transferable skills on your resume. You'll also learn to use the " +
+          "STAR framework to answer interview questions.",
+      ],
+      [
+        "Learn about the layers and ecosystems of the ocean as you create your very own Ocean in a Jar to take home. It will make a great, " +
+          "unique gift for the holidays!",
+        "Explore the ocean's layers and ecosystems by making an ocean in a jar. Take it home or give it as a holiday gift.",
+      ],
+      [
+        "Join us every Friday at the Willow Glen Branch Library for a fun activity for kids. Activities may include arts & crafts, special " +
+          "performances or workshops, and board or video games. The 2nd Friday of each month is for free play with LEGO bricks. This month " +
+          "we'll be creating polar bears! All supplies will be provided.",
+        "This month, kids can make polar bears at Willow Glen Branch Library. All supplies are provided. The library hosts a program for kids " +
+          "every Friday. Activities may include arts and crafts, special performances, workshops, board games, or video games. The 2nd Friday " +
+          "of each month is for free play with LEGO bricks.",
+      ],
+      [
+        "Do you have a question about your computer? About email? About your phone?",
+        "Do you have a question about your computer, email, or phone?",
+      ],
+      [
+        "Practice basic writing skills in English with our tutor in a welcoming and respectful environment for adult learners. Sessions will " +
+          "cover simple sentence structures and basic grammar, building up to writing a simple paragraph.",
+        "Adult learners can practice writing in English with a tutor in a welcoming, respectful setting. You'll start with basic grammar and " +
+          "simple sentences, then work up to writing a paragraph.",
+      ],
+      [
+        "Join the Berryessa Book Club on the third Friday of each month for a fun, engaging literary discussion. In December, we will read " +
+          "\"Pigs in Heaven\" by Barbara Kingsolver.",
+        "The Berryessa Book Club meets on the third Friday of each month. In December, the club will discuss \"Pigs in Heaven\" by Barbara Kingsolver.",
+      ],
+      [
         "Join us and our Teens Reach volunteers at the library and let us take care of the finishing touches on your holiday presents.",
         "Bring your holiday gifts to the library for wrapping with Teens Reach volunteers.",
       ],
@@ -5989,6 +6035,18 @@ const EDITS = {
       [/No registration required - Only (\d+) seats available\./g, "No registration required. Only $1 seats are available."],
     ],
     blurb: [
+      [
+        "Learn how to use technology to organize your daily schedule and personal finances in a digital skills session.",
+        "Learn to use digital tools to plan your day and manage your personal finances.",
+      ],
+      [
+        "Make a polar bear craft at the weekly Friday activity for kids at the Willow Glen branch.",
+        "Kids can make a polar bear at Willow Glen Library's weekly Friday program.",
+      ],
+      [
+        "Make a new craft each week with all supplies provided at Joyce Ellington Library's Friday Crafternoons.",
+        "Make a new craft every Friday at Joyce Ellington Library. All supplies are provided.",
+      ],
       [
         "Learn how AI works alongside your fourth to seventh grader through interactive activities, discussion, and creative challenges.",
         "Students in fourth through seventh grade can explore AI with a parent or caregiver through hands-on activities, discussion, and creative challenges.",
@@ -6021,10 +6079,10 @@ const EDITS = {
         /Build with LEGO at the weekly club, taking on an engineering challenge or making whatever you like, for kids (\d+) and older\./g,
         "Kids ages $1 and up can take on an engineering challenge or build whatever they like at this weekly LEGO club.",
       ],
-      [
+      ...[
         "Join a monthly literary discussion of Pigs in Heaven by Barbara Kingsolver; no registration required.",
-        'Join a monthly discussion of "Pigs in Heaven" by Barbara Kingsolver. No registration is required.',
-      ],
+        "Join a monthly discussion of \"Pigs in Heaven\" by Barbara Kingsolver. No registration is required.",
+      ].map(before => [before, "Join the monthly book club to discuss Barbara Kingsolver's \"Pigs in Heaven.\" No registration is required."]),
       [
         "Bring your technology questions and get one-on-one help from library staff in a session designed for seniors.",
         "Library staff answer seniors' tech questions one-on-one.",
@@ -10430,6 +10488,12 @@ const EDITS = {
           "sessions on October 15, January 21, March 18, and May 20. Each session is on the third Thursday of the month.",
       ],
       ["performance with musician and storyteller, Kirk Waller!", "performance with musician and storyteller Kirk Waller!"],
+      [
+        "Join us for a performance with musician and storyteller Kirk Waller! Kirk mesmerizes audiences of all ages with a dynamic blend of " +
+          "music, movement, and storytelling. Journey with him through captivating tales from long ago and far away, brought vividly to life " +
+          "through his energetic and engaging performance style.",
+        "Kirk Waller combines music, movement, and storytelling to bring tales from long ago and far away to life. The performance is for all ages.",
+      ],
       ["Come join teen-led group NeuroSphere!", "Come join the teen-led group NeuroSphere!"],
       [
         "This session will dive into the basics of brain function, fun activities to test your brainpower, and an introduction to future career opportunities.",
@@ -12045,10 +12109,10 @@ const EDITS = {
         "Watch Stanford men's basketball play NC State at an alumni-themed game at Maples Pavilion.",
         "Stanford faces NC State in an alumni-themed men's basketball game at Maples Pavilion.",
       ],
-      [
+      ...[
         "Watch the Campbell Chamber cut the ribbon for Savvy Bike, a skills and bike fitting shop, with doors open half an hour beforehand.",
         "The Campbell Chamber cuts the ribbon at Savvy Bike, a shop focused on cycling skills and bike fitting. Doors open half an hour earlier.",
-      ],
+      ].map(before => [before, "Savvy Bike focuses on cycling skills and bike fitting. Doors open half an hour before the Campbell Chamber cuts the ribbon."]),
     ],
     description: [
       ["Ravel's La valse and Stravinsky's The Rite of Spring.", "Ravel's \"La valse\" and Stravinsky's \"The Rite of Spring.\""],
