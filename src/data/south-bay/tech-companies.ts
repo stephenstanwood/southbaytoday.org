@@ -1193,6 +1193,7 @@ export interface RecentlyFunded {
   date: string;
   // Attribute performance figures and keep their original scope. A companywide
   // rate or fleet count cannot establish results for one customer or order type.
+  // For timed benchmarks, distinguish results by the deadline from later work.
   // For medical devices, distinguish intended benefits from measured patient
   // outcomes. A shorter procedure time alone says nothing about survival.
   // Only list backers as participants when the announcement ties them to this round.
@@ -3890,6 +3891,11 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#16a34a",
     url: "https://sycamore.so",
   },
+  // Axiom's proof release distinguishes the eight solutions ready by the
+  // deadline from the full set of twelve. This was the company's own test.
+  // https://axiommath.ai/research/from-seeing-why-to-checking-everything/
+  // https://axiommath.ai/fundraising/
+  // https://menlovc.com/perspective/ai-will-write-all-the-code-mathematics-will-prove-it-works/
   {
     id: "axiom-math-ai",
     name: "Axiom Math",
@@ -3899,7 +3905,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     amount: "$200M",
     date: "2026-03-12",
     tagline:
-      "AI that generates formally verified code and mathematical proofs in the Lean language — every output carries a machine-checkable guarantee of correctness instead of the plausible-but-unproven answers a typical model returns. Founded by Carina Hong, a Morgan Prize–winning mathematician who left a Stanford J.D./Ph.D. program; the company's prover scored a perfect 12/12 on the Putnam exam in late 2025. Menlo Ventures led the $200M Series A at a $1.6B post-money valuation, on top of a $64M seed (≈$264M raised to date).",
+      "Axiom Math’s AI writes mathematical proofs in Lean, a tool that checks each step. Axiom says its software solved eight of the 12 problems on the 2025 Putnam math exam by the deadline and the other four afterward. Founder Carina Hong won the Morgan Prize and left a Stanford J.D./Ph.D. program to start the company. Menlo Ventures led the $200M Series A at a $1.6B post-money valuation, following a $64M seed round.",
     color: "#6d28d9",
     url: "https://axiommath.ai",
   },
