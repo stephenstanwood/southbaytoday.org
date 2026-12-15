@@ -117,6 +117,31 @@ test("Stanford retains the bike sale through its late walk-in window", async t =
   assert.deepEqual(await source().fn(), []);
 });
 
+test("Stanford's family service appears in the kids filter without labeling every public service", async t => {
+  t.mock.timers.enable({ apis: ["Date"], now: new Date("2026-12-15T11:00:00-08:00") });
+  const family = {
+    id: 54567995742373, title: "Ecumenical Christmas Eve Family Service",
+    localist_url: "https://events.stanford.edu/event/ecumenical-christmas-eve-family-service",
+    location_name: "Memorial Church",
+    description_text: "Join us at Stanford Memorial Church for a festive, family-friendly Christmas Eve service for all ages!",
+    event_instances: [{ event_instance: { start: "2026-12-24T16:00:00-08:00" } }],
+  };
+  const candlelight = {
+    ...family, id: 54568069555064, title: "Ecumenical Christmas Eve Candlelight Service",
+    localist_url: "https://events.stanford.edu/event/ecumenical-christmas-eve-candlelight-service",
+    description_text: "All are welcome!",
+    event_instances: [{ event_instance: { start: "2026-12-24T20:00:00-08:00" } }],
+  };
+  const events = [
+    family, candlelight,
+    { ...family, id: 3, title: "Family History", description_text: "Public lecture for all ages." },
+    { ...family, id: 4, title: "Family Service Volunteers (18+)" },
+  ];
+  t.mock.method(globalThis, "fetch", async () => Response.json({ events: events.map(event => ({ event })) }));
+  const listings = await source().fn();
+  assert.deepEqual(listings.map(e => e.kidFriendly), [true, false, false, false]);
+});
+
 test("Stanford reads attendance requirements from the full source before shortening descriptions", async t => {
   t.mock.timers.enable({ apis: ["Date"], now: new Date("2026-11-19T14:00:00-08:00") });
   const occurrence = {

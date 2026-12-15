@@ -5084,7 +5084,11 @@ async function fetchStanfordEvents() {
         description: truncate(description),
         url: ev.localist_url || `https://events.stanford.edu/event/${ev.id}`,
         source: "Stanford Events",
-        kidFriendly: false,
+        // Stanford labels lectures as public too. Require an explicit invitation
+        // to families in the original copy before shortening the description.
+        kidFriendly: /\bfamily\b/i.test(ev.title || "")
+          && /\bfamily[- ]friendly\b[^.!?]{0,60}\bfor all ages\b/i.test(description)
+          && classifyAudienceAge({ title: ev.title, description }) !== "adult",
       };
     }).filter(Boolean);
     // Localist gives an open exhibit one row per day it is open, and every one
