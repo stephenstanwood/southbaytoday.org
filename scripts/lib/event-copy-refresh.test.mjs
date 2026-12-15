@@ -590,6 +590,8 @@ const workshopSignup = JSON.parse(readFileSync(new URL("./fixtures/reviewed-even
 audits.push(workshopSignup);
 const readingPartnersSpanish = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-15-reading-partners-spanish.json", import.meta.url)));
 audits.push(readingPartnersSpanish);
+const vietnameseLibrary = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-15-vietnamese-library.json", import.meta.url)));
+audits.push(vietnameseLibrary);
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);
@@ -2216,7 +2218,7 @@ test("reviewed event descriptions preserve registration and walk-in signals", ()
     ...campusAndCommunity.cases, ...libraryCraftsAndMeditation.cases, ...campusLibraryAndHikes.cases,
     ...concertsAndLibraryWorkshops.cases, ...techHelpTrailsAndShows.cases, ...almadenBooking.cases, ...libraryNotes.cases,
     ...libraryWorkshopsAndCupertino.cases, ...libraryProgramsAndRibbonCutting.cases, ...december14Evening.cases,
-    ...lateLibrary.cases, ...workshopSignup.cases, ...readingPartnersSpanish.cases,
+    ...lateLibrary.cases, ...workshopSignup.cases, ...readingPartnersSpanish.cases, ...vietnameseLibrary.cases,
   ].filter(r => r.field === "description")) {
     for (const occurrence of row.events) {
       const event = { ...occurrence, source: row.source, description: row.refreshed };
@@ -2691,7 +2693,7 @@ test("December 11–15 copy survives a second normalization pass and stays with 
     ...campusAndCommunity.cases, ...libraryCraftsAndMeditation.cases, ...campusLibraryAndHikes.cases,
     ...concertsAndLibraryWorkshops.cases, ...techHelpTrailsAndShows.cases, ...almadenBooking.cases, ...libraryNotes.cases,
     ...libraryWorkshopsAndCupertino.cases, ...libraryProgramsAndRibbonCutting.cases, ...december14Evening.cases,
-    ...lateLibrary.cases, ...workshopSignup.cases, ...readingPartnersSpanish.cases,
+    ...lateLibrary.cases, ...workshopSignup.cases, ...readingPartnersSpanish.cases, ...vietnameseLibrary.cases,
   ]) {
     const other = { ...row.events[0], source: "Another publisher", [row.field]: row.refreshed };
     assert.deepEqual(polishReviewedEventCopy(other), other);
@@ -2988,8 +2990,9 @@ test("evening refresh keeps new appointment contacts, booking dates and discussi
     const row = december14Evening.cases.find(r => r.refreshed.includes(phrase));
     const title = latestReviewedField("title", row.events[0].title, row.source);
     const event = { ...row.events[0], title, source: row.source, description: revise(row.refreshed) };
-    const reviewed = { ...event, description: revise(row.reviewed) };
-    assert.notEqual(reviewed.description, row.reviewed);
+    const latest = latestReviewedCopy(row);
+    const reviewed = { ...event, description: revise(latest) };
+    assert.notEqual(reviewed.description, latest);
     assert.deepEqual(polishReviewedEventCopy(event), reviewed);
     assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
   }
@@ -4800,6 +4803,28 @@ test("Reading Partners Spanish copy preserves revised eligibility, session lengt
     description: refreshed.replace("1.º a 3.º", "2.º a 4.º").replace("2.º y 3.º", "3.º y 4.º")
       .replace("Solicite en línea — ¡Es gratis!", "Presente su solicitud en persona."),
   };
+  assert.deepEqual(polishReviewedEventCopy(updated), updated);
+});
+
+test("Evergreen tech help keeps revised apps and drop-in instructions in Vietnamese", () => {
+  const row = vietnameseLibrary.cases.find(r => r.refreshed.includes("Google Meet"));
+  const start = row.refreshed.indexOf("Chúng tôi sẽ hướng dẫn tận tình");
+  assert.ok(start > 0);
+  const description = row.refreshed.slice(start).replace("Google Meet...", "Skype...")
+    .replace("Chào đón quý vị tới gặp nhân viên thư viện nếu có câu hỏi đơn giản.", "Vui lòng đặt hẹn trước.");
+  const event = { ...row.events[0], source: row.source, description };
+  assert.deepEqual(polishReviewedEventCopy(event), event);
+});
+
+test("Reading Partners Vietnamese copy keeps revised grades, session lengths and signup details", () => {
+  const [{ source, refreshed, reviewed, events }] = vietnameseLibrary.cases;
+  const revise = text => text.replace("45 phút", "50 phút").replace("28 tháng 5", "4 tháng 6")
+    .replace("Đăng ký trực tuyến", "Đăng ký trực tiếp tại thư viện");
+  const event = { ...events[0], source, description: revise(refreshed) };
+  assert.deepEqual(polishReviewedEventCopy(event), { ...event, description: revise(reviewed) });
+
+  const updated = { ...event, description: refreshed.replace("lớp 1–3", "lớp 2–4")
+    .replace("lớp 2 và lớp 3", "lớp 3 và lớp 4").replace("hai buổi", "ba buổi") };
   assert.deepEqual(polishReviewedEventCopy(updated), updated);
 });
 

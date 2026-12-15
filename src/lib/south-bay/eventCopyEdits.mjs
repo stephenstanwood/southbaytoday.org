@@ -4349,6 +4349,28 @@ const EDITS = {
         "Thư viện ưu tiên người có lịch hẹn. Để đặt hẹn, quý vị có thể gọi $1 hoặc gửi email cho cô Rebecca Quan theo địa chỉ ",
       ],
       [
+        "Có cô chú hay ông bà, cha mẹ mình đang gặp chút khó khăn khi dùng điện thoại thông minh, tải ứng dụng, " +
+          "hay muốn gọi video để gặp con cháu mà chưa biết cách không ạ? " +
+          "Quý vị hãy ghi danh cho người thân để họ tham gia chương trình Hỗ trợ Công nghệ 1-kèm-1 miễn phí.",
+        "Quý vị hoặc người thân có cần trợ giúp khi dùng điện thoại thông minh, tải ứng dụng hoặc gọi video cho con cháu không? " +
+          "Quý vị có thể đăng ký cho người thân tham gia chương trình hỗ trợ công nghệ 1 kèm 1 miễn phí.",
+      ],
+      [
+        "Chúng tôi sẽ hướng dẫn tận tình các kỹ năng sau: Sử dụng điện thoại, máy tính bảng và máy tính cơ bản; " +
+          "Cách tải và sử dụng các ứng dụng hữu ích; Cách gọi video (Zoom, Google Meet...) để kết nối với gia đình; " +
+          "Giải đáp các thắc mắc về AI mới; Cách tra cứu trang web của Thư Viện San Jose và sử dụng các tài nguyên số bổ ích.",
+        "Chúng tôi sẽ hướng dẫn quý vị cách sử dụng điện thoại, máy tính bảng và máy tính, cũng như cách tải và dùng các ứng dụng hữu ích. " +
+          "Quý vị có thể học cách gọi video cho gia đình qua các ứng dụng như Zoom và Google Meet. " +
+          "Chúng tôi cũng sẽ giải đáp thắc mắc về các công nghệ AI mới. " +
+          "Quý vị sẽ được hướng dẫn cách tìm thông tin trên trang web của Thư viện San Jose và sử dụng tài nguyên số của thư viện.",
+      ],
+      [
+        "Lưu ý: Chương trình tập trung hỗ trợ các câu hỏi và thao tác công nghệ cơ bản. " +
+          "Chào đón quý vị tới gặp nhân viên thư viện nếu có câu hỏi đơn giản.",
+        "Chương trình tập trung vào các thao tác và câu hỏi cơ bản về công nghệ. " +
+          "Nếu có câu hỏi đơn giản, quý vị có thể đến hỏi trực tiếp nhân viên thư viện.",
+      ],
+      [
         "Are you or your loved ones struggling with using a smartphone, downloading apps, or making video calls to see the family?",
         "Do you or your loved ones need help using a smartphone, downloading apps, or making video calls with family?",
       ],
@@ -15257,11 +15279,26 @@ export function polishReviewedEventCopy(event) {
   // San José Public Library uses the same application and grade guidance across Reading Partners branches.
   // See the Evergreen and Village Square listings: 6a7b5896a821f90037ed21c8 and 6a7b589eb204780029922cbe.
   if (next.source === "San Jose Public Library" && next.title === "Reading Partners One-on-One Reading Tutoring"
-      && next.venue && next.registration === "required"
-      && typeof next.description === "string"
-      && next.description.includes("Free reading help is available for students in grades 1–3. The program is recommended for students in grades 2 and 3.")
-      && next.description.includes("applications are reviewed")) {
-    next.blurb = `Apply for free one-on-one reading help at ${next.venue}. The library offers the program for grades 1–3 and recommends it for grades 2 and 3.`;
+      && typeof next.description === "string") {
+    next.description = next.description
+      .replace(
+        "Hỗ trợ đọc miễn phí cho học sinh lớp 1–3. Khuyến khích dành cho học sinh lớp 2 và lớp 3. " +
+          "Hãy giúp con quý vị nhận thêm sự hỗ trợ để trở thành một người đọc tự tin và thành công hơn! " +
+          "Reading Partners cung cấp hỗ trợ đọc một kèm một hoàn toàn miễn phí với các tình nguyện viên đã được đào tạo.",
+        "Reading Partners giúp học sinh từ lớp 1 đến lớp 3 luyện đọc miễn phí. " +
+          "Chương trình đặc biệt khuyến khích học sinh lớp 2 và lớp 3 tham gia. " +
+          "Các tình nguyện viên đã qua đào tạo kèm riêng từng em, giúp các em đọc tốt hơn và tự tin hơn.",
+      )
+      .replace(
+        /Học sinh tham gia hai buổi mỗi tuần, mỗi buổi (\d+) phút và nhận được sự hỗ trợ đọc cá nhân dựa trên nghiên cứu\./,
+        "Mỗi tuần, các em học hai buổi, mỗi buổi kéo dài $1 phút. " +
+          "Phương pháp luyện đọc dựa trên nghiên cứu và được điều chỉnh theo nhu cầu của từng em.",
+      );
+    if (next.venue && next.registration === "required"
+        && next.description.includes("Free reading help is available for students in grades 1–3. The program is recommended for students in grades 2 and 3.")
+        && next.description.includes("applications are reviewed")) {
+      next.blurb = `Apply for free one-on-one reading help at ${next.venue}. The library offers the program for grades 1–3 and recommends it for grades 2 and 3.`;
+    }
   }
   if (next.source === "San Jose Public Library" && next.title === "Drop In for Tinkercad 3D Printing"
       && typeof next.description === "string"
