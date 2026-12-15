@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { fuzzyDedupEvents } from "../../src/lib/south-bay/eventFuzzyDedup.mjs";
+import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFacts.mjs";
+import { buildEventSlugs } from "../../src/lib/south-bay/eventSlug.ts";
 import { resolveEventBlurbs } from "../../src/lib/south-bay/eventBlurbs.mjs";
 import {
   assertIcalCalendar,
@@ -626,6 +628,47 @@ test("single nights take the structured show time; runs take the presenter's lis
     categories: "Broadway San Jose, Stage &amp; Theater: Musicals",
   });
   assert.deepEqual(theaterPerformances(run, detail).skip, "presenter-owned run (dedicated source)");
+});
+
+test("San Jose Civic's two February 26 shows keep distinct starts, tickets and event links", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: new Date("2026-12-15T04:00:00Z") });
+  const item = listing({
+    title: "Max Amini Live in San Jose!", slug: "max-amini-live-san-jose",
+    start: "2027-02-26", venue: "San Jose Civic", categories: "Comedy, Stage &amp; Theater",
+  });
+  const url = "https://www.sanjose.org" + item.link;
+  const page = (time) => detailPage({
+    focus: "Fri, Feb 26, 2027", time, venue: item.venue, street: "135 West San Carlos Street",
+    copy: "<p>Max Amini brings his stand-up tour to San Jose for 2 shows.</p>",
+  });
+  const { events } = await runWith({
+    [SAN_JOSE_THEATERS_LISTINGS_URL]: JSON.stringify([item]),
+    [url]: page("6:00 PM, 9:00 PM"),
+  });
+  assert.deepEqual(events.map(e => [e.time, e.occurrenceEvidence.time, e.occurrenceEvidence.sourceUrl]), [
+    ["6:00 PM", "6:00 PM", url], ["9:00 PM", "9:00 PM", url],
+  ]);
+  assert.equal(fuzzyDedupEvents(events).kept.length, 2);
+  const reviewed = events.map(e => applyVerifiedEventFacts(e));
+  const pages = buildEventSlugs(fuzzyDedupEvents(reviewed).kept);
+  assert.equal(pages.size, 2);
+  assert.equal(pages.get("2027-02-26-max-amini-live-in-san-jose")?.time, "6:00 PM");
+  assert.equal(reviewed[0].url, url);
+  assert.match(reviewed[1].url, /\/event\/1C00658DBC35A5DF$/);
+  for (const event of reviewed) {
+    assert.equal(event.attendanceNote, "Ages 13 and up.");
+    assert.deepEqual(applyVerifiedEventFacts(event), event);
+  }
+  for (const other of [{ date: "2027-02-27" }, { venue: "California Theatre" }, { time: "8:00 PM" }]) {
+    assert.equal(applyVerifiedEventFacts({ ...events[1], ...other }).url, url);
+  }
+  for (const time of ["6 PM &amp; 9 PM", "6 PM and 9 PM"]) {
+    assert.deepEqual(parseTheaterEventPage(page(time)).whenTimes, ["6:00 PM", "9:00 PM"], time);
+  }
+  for (const time of ["6:00 PM", "6 PM – 9 PM", "6 PM, doors at 5 PM", "6 PM, ends at 9 PM", "6 PM, 6:00 PM"]) {
+    assert.deepEqual(theaterPerformances(item, parseTheaterEventPage(page(time))).performances,
+      [{ date: item.events_date, time: "6:00 PM" }], time);
+  }
 });
 
 test("upcoming shows publish in the event shape the refresh expects", async () => {

@@ -208,6 +208,7 @@ const MONTH_DAY_RE =
   /\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sept?(?:ember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b(?:,?\s*(\d{4})\b)?/gi;
 
 const CLOCK_RE = /\b(\d{1,2})(?::(\d{2}))?\s*([ap])\.?\s*m\b\.?|\bnoon\b/gi;
+const CLOCK_ONLY = new RegExp(`^(?:${CLOCK_RE.source})$`, "i");
 
 // "(doors 6:30pm)" / "Doors open at 7 PM" is not a curtain time.
 const DOORS_RE = /\(?\bdoors?\b(?:\s+open)?\s*(?:at|@|:)?\s*[\d:]+\s*[ap]\.?\s*m\.?\)?/gi;
@@ -372,6 +373,19 @@ function sectionBetween(html, startRe, endRe) {
   return end < 0 ? rest : rest.slice(0, end + 1);
 }
 
+// The first timed field can list multiple curtains ("6:00 PM, 9:00 PM").
+// A range, a note about closing time or a separate ticket field is not a list.
+function structuredShowtimes(when) {
+  for (const [, html] of when.matchAll(/ticket-info">([\s\S]*?)<\/div>/gi)) {
+    const value = text(html).replace(DOORS_RE, " ").trim();
+    const times = parseClockTimes(value);
+    if (!times.length) continue;
+    const parts = value.split(/\s*(?:,|&|\band\b)\s*/i);
+    return parts.every(part => CLOCK_ONLY.test(part)) ? times : times.slice(0, 1);
+  }
+  return [];
+}
+
 /** Read the parts of a sanjose.org event detail page the adapter needs. */
 export function parseTheaterEventPage(html) {
   const page = String(html || "");
@@ -380,8 +394,7 @@ export function parseTheaterEventPage(html) {
   }
   const when = sectionBetween(page, /<h3>\s*When\s*<\/h3>/i, /<h3>\s*Where\s*<\/h3>/i);
   const whenFocus = text(when.match(/section--focus">([\s\S]*?)<\/div>/i)?.[1]);
-  const whenTimes = [...when.matchAll(/ticket-info">([\s\S]*?)<\/div>/gi)]
-    .flatMap((m) => parseClockTimes(text(m[1]).replace(DOORS_RE, " ")));
+  const whenTimes = structuredShowtimes(when);
 
   const where = sectionBetween(page, /<h3>\s*Where\s*<\/h3>/i, /<h3>/i);
   const whereVenue = text(where.match(/section--focus">([\s\S]*?)<\/div>/i)?.[1]);
@@ -484,7 +497,7 @@ export function theaterPerformances(item, detail) {
   const fromCopy = parsePerformanceLines(detail.descriptionHtml, range);
   if (singleNight) {
     const times = detail.whenTimes.length
-      ? detail.whenTimes.slice(0, 1)
+      ? detail.whenTimes
       : fromCopy.filter((p) => p.date === range.start).map((p) => p.time);
     if (!times.length) return { performances: [], skip: "no published show time" };
     return { performances: times.map((time) => ({ date: range.start, time })), skip: null };

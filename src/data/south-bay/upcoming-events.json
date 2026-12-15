@@ -1,6 +1,6 @@
 {
   "generatedAt": "2026-12-15T01:51:17.577Z",
-  "eventCount": 1544,
+  "eventCount": 1545,
   "sources": [
     "Stanford Events",
     "SJSU Events",
@@ -5016,6 +5016,35 @@
       "audienceAge": "all",
       "blurb": "See stand-up comedian Max Amini live. He has sold out venues across five continents.",
       "firstSeenAt": "2026-12-08T20:59:22.209Z"
+    },
+    {
+      "id": "sanjosetheaters-194d0461d51ab54a",
+      "title": "Max Amini Live in San Jose! (Late Show)",
+      "date": "2027-02-26",
+      "displayDate": "Fri, Feb 26",
+      "time": "9:00 PM",
+      "endTime": null,
+      "venue": "San Jose Civic",
+      "address": "135 West San Carlos Street, San Jose, CA 95113",
+      "city": "san-jose",
+      "category": "arts",
+      "cost": "paid",
+      "description": "Comedian Max Amini has captured the hearts of fans worldwide, selling out venues across five continents.",
+      "url": "https://www.ticketmaster.com/max-amini-live-in-san-jose-san-jose-california-02-26-2027/event/1C00658DBC35A5DF",
+      "source": "San Jose Theaters",
+      "image": "https://www.sanjose.org/sites/default/files/styles/listing_detail_image/public/SanJose_1080x1080_1_647E05F9-0397-2D3B-79DD8DA4DFA07517_647e6820-faca-15cc-d82f6c1e5450ab8a.jpg.webp?itok=CpSyRHJq",
+      "occurrenceEvidence": {
+        "kind": "first-party-occurrence-page",
+        "sourceUrl": "https://www.sanjose.org/theaters/events/max-amini-live-san-jose",
+        "date": "2027-02-26",
+        "time": "9:00 PM",
+        "checkedAt": "2026-12-15T04:17:46.008Z"
+      },
+      "kidFriendly": false,
+      "blurb": "Max Amini brings his stand-up tour to San Jose Civic for a late show.",
+      "attendanceNote": "Ages 13 and up.",
+      "audienceAge": "all",
+      "firstSeenAt": "2026-12-15T04:17:46.375Z"
     },
     {
       "id": "sanjosetheaters-b90006bae0ce6af8",

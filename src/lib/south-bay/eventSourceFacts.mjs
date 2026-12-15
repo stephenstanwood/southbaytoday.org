@@ -75,6 +75,7 @@ const SUNNYVALE_DECEMBER_ACTIVITIES = "https://content.govdelivery.com/accounts/
 const SUNNYVALE_EASYTECH_BULLETIN = "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/434ddd6";
 const NUMU_FESTIVE_NIGHT_ADMISSION = "$5 general admission. Free for NUMU members, Los Gatos residents, and guests under 18.";
 const SAMARA_JOY_PROGRAM = "https://sanjosejazz.org/events/an-evening-with-samara-joy/";
+const MAX_AMINI_LATE_TICKETS = "https://www.ticketmaster.com/max-amini-live-in-san-jose-san-jose-california-02-26-2027/event/1C00658DBC35A5DF";
 const SUNNYVALE_SANTA_TICKETS = "https://anc.apm.activecommunities.com/sunnyvaleactivities/activity/search/detail/2146?onlineSiteId=0&locale=en-US&from_original_cui=true";
 const SUNNYVALE_BAKING_FEES = "Sunnyvale estimates $5.15 for residents and $6.18 for nonresidents, including processing fees. The final price appears at checkout.";
 const SUNNYVALE_SANTA_PRICE = "$15 per person before fees. Children 2 and under are free and do not need a ticket.";
@@ -4420,7 +4421,9 @@ const CORRECTIONS = [
     },
     copyReplacements: [[/\bFriday,? January 29,? 2026\b/gi, "Friday, January 29, 2027"]],
   },
-  // Visit San Jose omits the ticketing page's minimum age for this performance.
+  // Both ticket pages require ages 13+. Visit San Jose lists both starts
+  // but its ticket button opens the 6 PM performance. Label the late show
+  // separately so its own ticket link doesn't displace the existing 6 PM slug.
   // https://www.ticketmaster.com/max-amini-live-in-san-jose-san-jose-california-02-26-2027/event/1C00658492ED9857
   {
     date: "2027-02-26",
@@ -4428,7 +4431,17 @@ const CORRECTIONS = [
     aliasUrls: [
       "https://www.sanjose.org/theaters/events/max-amini-live-san-jose",
       "https://www.ticketmaster.com/max-amini-live-in-san-jose-san-jose-california-02-26-2027/event/1C00658492ED9857",
+      MAX_AMINI_LATE_TICKETS,
     ],
+    facts: event => event.time === "9:00 PM" && event.venue === "San Jose Civic"
+      && event.title === "Max Amini Live in San Jose!"
+      && (event.source === "San Jose Theaters" || event.url === MAX_AMINI_LATE_TICKETS)
+      ? {
+        title: "Max Amini Live in San Jose! (Late Show)",
+        url: MAX_AMINI_LATE_TICKETS,
+        blurb: "Max Amini brings his stand-up tour to San Jose Civic for a late show.",
+      }
+      : {},
     appendAttendanceNote: "Ages 13 and up.",
   },
   // The athletics schedule identifies both UNLV matches at Spartan Gym.
