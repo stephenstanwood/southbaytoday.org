@@ -4106,6 +4106,13 @@ const EDITS = {
       ["All hand needle crafts welcome.", "All hand needlecrafts are welcome."],
       [
         "Do you enjoy knitting, crocheting, or other yarn crafts? Want to see what others are working on, refine your skills, " +
+          "talk about all things yarn, or learn how to knit or crochet? Bring a project or supplies to start a new one and join us " +
+          "on Tuesdays in the Vineland Library Community Room. All hand needlecrafts are welcome!",
+        "The club meets on Tuesdays in the Vineland Library Community Room. Bring a project you're working on or supplies to start a new one. " +
+          "You can learn to knit or crochet, practice your skills, talk about yarn, and see what others are making. All hand needlecrafts are welcome.",
+      ],
+      [
+        "Do you enjoy knitting, crocheting, or other yarn crafts? Want to see what others are working on, refine your skills, " +
           "or talk about all things yarn, knitting and crochet? All hand needlecrafts are welcome. No training or supplies are provided, " +
           "but if you need advice, there are many experienced knitters who are happy to lend a hand. Grab your project and join us weekly " +
           "in the Willow Glen Library Community Room.",
@@ -4145,6 +4152,10 @@ const EDITS = {
         "Bring your own laptop, phone, or tablet, or use one of the library's computers.",
       ],
       [/Offered in English and Tiếng Việt\. No registration required$/g, "Offered in English and Tiếng Việt. No registration required."],
+      [
+        "Bring your own laptop, phone, or tablet, or use one of the library's computers. Offered in English and Tiếng Việt.",
+        "Use a library computer or bring your own laptop, phone, or tablet. Help is available in English and Tiếng Việt.",
+      ],
       [
         "Tips de seguridad y buenas prácticas. Suscripción al boletín electrónico: Obtenga",
         "También aprenderás buenas prácticas y recibirás consejos de seguridad. Suscripción al boletín electrónico: Obtén",
@@ -5539,6 +5550,12 @@ const EDITS = {
           "snowflakes, and other winter details.",
       ],
       [
+        "Paint a winter greeting card with local artist Kristina Eng. Use simple shapes, bright colors, and basic watercolor " +
+          "techniques to paint snowy landscapes, evergreen branches, snowflakes, and other winter details.",
+        "Use basic watercolor techniques to paint a winter greeting card with local artist Kristina Eng. Combine simple shapes " +
+          "and bright colors to create snowy landscapes, evergreen branches, snowflakes, and other winter details.",
+      ],
+      [
         "Enjoy a relaxing, creative experience in a welcoming, beginner-friendly environment. All supplies provided. " +
           "No experience necessary! Free. No registration required. This program is generously sponsored by The Friends of the Rose Garden Branch Library.",
         "Beginners are welcome at this free workshop. All supplies are provided. No registration required. " +
@@ -5673,6 +5690,10 @@ const EDITS = {
       [
         "Explore your creativity and utilize your engineering skills to build towers, spaceships, forts, and more with LEGO bricks.",
         "Put your engineering skills to work building towers, spaceships, forts, and more with LEGO bricks.",
+      ],
+      [
+        "Come join us at East SJ Carnegie Branch Library for our LEGO Club. Participate in a weekly engineering challenge or make whatever you want.",
+        "At East SJ Carnegie Branch Library's LEGO Club, try the weekly engineering challenge or build your own design.",
       ],
       [
         "Build and explore with tons of LEGO bricks. DUPLO bricks are also available for younger children. " +
@@ -8791,6 +8812,11 @@ const EDITS = {
         "This storytime features singing and movement for very young toddlers who are ready to get up and move.",
       ],
       ["can build with larger Duplo bricks.", "can build with larger DUPLO bricks."],
+      ["Larger Duplo bricks are available for children under", "Larger DUPLO bricks are available for children under"],
+      [
+        /Kids younger than (\d+) can build with larger DUPLO bricks\. Parents, grandparents, and caregivers of children under (ten|\d+) must stay in the room with them\.(?: Come and use your imagination and skills to build\.)?/g,
+        "Larger DUPLO bricks are available for children under $1. Parents, grandparents, and caregivers must stay in the room with children under $2.",
+      ],
       // The publisher spells the Stargirl author's name Spinelli.
       ["Stargirl by Jerry Spinellli", "Stargirl by Jerry Spinelli"],
       [
@@ -10492,6 +10518,14 @@ const EDITS = {
       ["Participants will have tablespace to", "Participants will have table space to"],
       ["a reading of her book, Yalda Night!", 'a reading of her book "Yalda Night!"'],
       [
+        "Join us for a special Yalda Night celebration with children's author Anahita Tamaddon and a reading of her book \"Yalda Night!\" " +
+          "Experience the beauty of this cherished Persian tradition through a Yalda-inspired story, music, and a fun paper craft featuring " +
+          "one of Yalda's beloved symbols. Yalda, the longest night of the year, is a joyful celebration of family, storytelling, and " +
+          "togetherness as we welcome the arrival of winter.",
+        "Join children's author Anahita Tamaddon for a reading of her book \"Yalda Night!\" Enjoy music and make a paper craft featuring " +
+          "a traditional Yalda symbol. In this Persian tradition, families gather on the longest night of the year to tell stories and welcome winter.",
+      ],
+      [
         "Join us at the Children's Library for a special evening of astronomy with Astro Everywhere! " +
           "We'll gather in the Treetop Room for a live astronomy show featuring planetarium software to explore the night sky as seen from Palo Alto.",
         "Explore the night sky over Palo Alto with Astro Everywhere at the Children's Library. " +
@@ -11310,6 +11344,11 @@ const EDITS = {
       ["PBS documentary Zora Neale Hurston: Claiming a Space, about", 'PBS documentary "Zora Neale Hurston: Claiming a Space," about'],
       ["her novel Their Eyes Were Watching God.", 'her novel "Their Eyes Were Watching God."'],
       ["movie night featuring The Polar Express!", 'movie night featuring "The Polar Express"!'],
+      [
+        'Join us at Rinconada Library for a holiday movie night featuring "The Polar Express"! Get cozy, bring the family, ' +
+          "and enjoy this holiday favorite on the big screen. Pajamas are encouraged!",
+        "Families can watch \"The Polar Express\" on the big screen at Rinconada Library's holiday movie night. Pajamas are encouraged.",
+      ],
       // Pageturners and the Graphic Novel Book Club both use a dash between the date and the book.
       ...[
         "The Borrowed Life of Frederick Fife", "Double Play on the Red Line", "Drive Your Plow Over the Bones of the Dead",
