@@ -168,12 +168,15 @@ alone would miss that ordering regression.
   live date counts, even after several fallbacks. A critical source with zero
   usable listings still blocks. Optional adapters that 429 are absorbed unless
   many fail at once, and the heartbeat uses the same tolerance.
-- Gamble Garden explicitly opts into the same carry-forward policy. Its
-  October 29 response body terminated after headers arrived, dropping 31
-  future listings. Keep errors visible to source policy in every caller,
-  retain the prior rows on transient failures, and disclose `carriedForward`
-  and `carryForwardReason`; permanent errors and successful empty calendars
-  do not trigger this fallback.
+- Gamble Garden and Kepler's Books opt into this transient fallback in both
+  scheduled and manual runs. An interrupted response cost Gamble Garden 31
+  future listings on October 29. A Squarespace HTTP 503 on December 15 retired
+  all 12 Kepler's URLs. The previous live count was 16, including four online
+  book clubs. Only still-upcoming rows published under `Kepler's Books` can
+  carry forward when the calendar or a detail page fails temporarily. Record
+  the error, zero live rows, `retainedCount`, `retainedFrom` and
+  `lastLiveDateCounts`. Permanent errors and successful responses, including
+  empty calendars, never trigger this fallback.
 - Los Altos Village Association and SVLG retain their previously published
   future occurrences when the live adapter fails, including an access refusal
   or an unrecognized calendar. No alternate endpoint, browser identity or
