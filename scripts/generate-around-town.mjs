@@ -17,6 +17,7 @@ import { join, dirname, resolve } from "path";
 import { fileURLToPath } from "url";
 import { createHash } from "crypto";
 import { loadEnvLocal } from "./lib/env.mjs";
+import { callClaude } from "./lib/claude.mjs";
 import { aroundTownMeetingCandidates, aroundTownMeetingUrl, resolveAroundTownMeetingSources, recoverAroundTownMeetingAgendas, aroundTownSourceForItem, hasUnsupportedNonDisclosureClaim, hasUnsupportedMeetingAction, hasPastAgendaFutureFraming, hasUnsupportedRetailSpaceClaim } from "./lib/around-town-meetings.mjs";
 import { agendaTextForMeeting } from "./lib/digest-source.mjs";
 import { isAroundTownPermitCandidate, permitValuationForPrompt, hasUnsupportedZeroPermitValuation } from "./lib/around-town-permits.mjs";
@@ -28,8 +29,6 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT_PATH = join(__dirname, "..", "src", "data", "south-bay", "around-town.json");
 const CALENDAR_PATH = join(__dirname, "..", "src", "data", "south-bay", "upcoming-meetings.json");
 const PERMIT_PATH = join(__dirname, "..", "src", "data", "south-bay", "permit-pulse.json");
-
-const CLAUDE_SONNET = "claude-sonnet-5-5";
 
 // ── City config ──
 
@@ -68,26 +67,14 @@ const CITIES = [
 
 // ── Helpers ──
 
+// Only an explicit empty array means the editor found nothing. Missing
+// text and incomplete JSON must surface as generation errors.
 async function claudeJson(prompt, maxTokens = 1024) {
-  const res = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "x-api-key": process.env.ANTHROPIC_API_KEY,
-      "anthropic-version": "2023-06-01",
-    },
-    body: JSON.stringify({
-      model: CLAUDE_SONNET,
-      max_tokens: maxTokens,
-      messages: [{ role: "user", content: prompt }],
-    }),
-  });
-  if (!res.ok) throw new Error(`Claude API error: ${res.status} ${await res.text()}`);
-  const msg = await res.json();
-  const text = msg.content?.find((c) => c.type === "text")?.text ?? "";
-  const jsonMatch = text.match(/\[[\s\S]*\]/);
-  if (!jsonMatch) return [];
-  return JSON.parse(jsonMatch[0]);
+  const text = await callClaude(prompt, { label: "around-town", maxTokens, attempts: 1 });
+  const json = text.trim().replace(/^`{3}(?:json)?\s*([\s\S]*?)\s*`{3}$/i, "$1");
+  const items = JSON.parse(json);
+  if (!Array.isArray(items)) throw new Error("Expected an array of civic highlights");
+  return items;
 }
 
 function makeId(cityId, date, headline) {
@@ -103,7 +90,7 @@ function makeId(cityId, date, headline) {
 // SOURCE 1 + 2: Council + Planning Commission meetings from Stoa
 // ══════════════════════════════════════════════════════════════════════════════
 
-async function fetchStoaMeetings(meetingType, cities, today, request) {
+async function fetchStoaMeetings(meetingType, cities, today, request, onError) {
   const label = meetingType.replace("+", " ");
   console.log(`\n📋 Fetching ${label} meetings from Stoa...`);
   const allRecords = [];
@@ -119,7 +106,7 @@ async function fetchStoaMeetings(meetingType, cities, today, request) {
       if (data.total > data.records.length) console.warn(`  ${config.cityName}: Stoa response truncated at ${data.records.length}/${data.total}`);
       allRecords.push(...data.records.filter(r => r.city === config.stoaCity));
     } catch (err) {
-      console.warn(`  ${config.cityName} (${label}): feed unavailable: ${err.message}`);
+      onError(new Error(`${config.cityName} (${label}): feed unavailable: ${err.message}`));
     }
   }
   console.log(`  Got ${allRecords.length} ${label} records`);
@@ -316,6 +303,7 @@ function expandStreetAbbreviations(text) {
 export async function gatherMeetingItems(meetingType, {
   cityIds, today = todayPT(), calendar = JSON.parse(readFileSync(CALENDAR_PATH, "utf8")),
   now = Date.now(), request = fetch, select = findInterestingItems,
+  onError = err => { throw err; },
 } = {}) {
   const label = meetingType.replace("+", " ");
   const sourceTag = meetingType === "City+Council" ? "council" : "planning";
@@ -326,7 +314,7 @@ export async function gatherMeetingItems(meetingType, {
     if (denial) console.warn(`  ${config.cityName} (${label}): skipping verification during Legistar HTTP 403 cooldown from ${denial.observedAt}`);
     return !denial;
   });
-  const records = await fetchStoaMeetings(meetingType, active, today, request);
+  const records = await fetchStoaMeetings(meetingType, active, today, request, onError);
   const items = [];
 
   for (const config of active) {
@@ -391,7 +379,7 @@ export async function gatherMeetingItems(meetingType, {
       }
       if (!found.length) console.log(`  — ${config.cityName}: nothing interesting`);
     } catch (err) {
-      console.error(`  ❌ ${config.cityName}: ${err.message}`);
+      onError(new Error(`${config.cityName} (${label}): ${err.message}`));
     }
 
     await new Promise((r) => setTimeout(r, 300));
@@ -404,7 +392,7 @@ export async function gatherMeetingItems(meetingType, {
 // SOURCE 3: Notable building permits from permit-pulse.json
 // ══════════════════════════════════════════════════════════════════════════════
 
-async function gatherPermitItems() {
+async function gatherPermitItems(onError) {
   console.log("\n🏗️  Scanning permits...");
   if (!existsSync(PERMIT_PATH)) {
     console.log("  ⏭️  permit-pulse.json not found, skipping");
@@ -542,7 +530,7 @@ Return [] if nothing is genuinely noteworthy.`, 512);
       }
       if (!found.length) console.log(`  — ${config.cityName}: no noteworthy permits`);
     } catch (err) {
-      console.error(`  ❌ ${config.cityName} permits: ${err.message}`);
+      onError(new Error(`${config.cityName} permits: ${err.message}`));
     }
 
     await new Promise((r) => setTimeout(r, 300));
@@ -555,7 +543,7 @@ Return [] if nothing is genuinely noteworthy.`, 512);
 // MAIN: gather, merge, deduplicate, output
 // ══════════════════════════════════════════════════════════════════════════════
 
-export function finishAroundTown(councilItems, planningItems, permitItems) {
+export function finishAroundTown(councilItems, planningItems, permitItems, failures = []) {
   // Tracker edits are editorial changes, not dated civic actions. A corrected
   // status cannot be reported as if a city approved a project today.
   const allItems = [...councilItems, ...planningItems, ...permitItems];
@@ -605,17 +593,26 @@ export function finishAroundTown(councilItems, planningItems, permitItems) {
 
   const topItems = deduped.slice(0, 8).map(polishAroundTownItem);
 
+  if (!topItems.length && failures.length) {
+    throw new AggregateError(failures, "Incomplete civic selection. Refusing to publish an empty list.");
+  }
   return { items: topItems, generatedAt: new Date().toISOString() };
 }
 
 async function main() {
   loadEnvLocal();
   if (!process.env.ANTHROPIC_API_KEY) throw new Error("ANTHROPIC_API_KEY not set");
-  const output = finishAroundTown(...await Promise.all([
-    gatherMeetingItems("City+Council"),
-    gatherMeetingItems("Planning+Commission"),
-    gatherPermitItems(),
-  ]));
+  const failures = [];
+  const onError = err => {
+    console.error(`  ❌ ${err.message}`);
+    failures.push(err);
+  };
+  const batches = await Promise.all([
+    gatherMeetingItems("City+Council", { onError }),
+    gatherMeetingItems("Planning+Commission", { onError }),
+    gatherPermitItems(onError),
+  ]);
+  const output = finishAroundTown(...batches, failures);
   const topItems = output.items;
   writeFileAtomic(OUT_PATH, JSON.stringify(output, null, 2) + "\n");
   console.log(`\n✅ Done — ${topItems.length} items written to ${OUT_PATH}`);
