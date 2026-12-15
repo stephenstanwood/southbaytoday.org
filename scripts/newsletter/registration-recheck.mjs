@@ -26,7 +26,7 @@
 // Midpen volunteer occurrence pages redirect to their public registration
 // portal; its actual remaining-spots section is checked as well.
 // Cost per pass: one gateway request per library, one windows request per gated
-// library event, and one request per Midpen project. The assembler checks
+// event outside SJPL, and one request per Midpen project. The assembler checks
 // today's pool before selection, then only featured listings after editing.
 //
 // FAIL OPEN. This runs minutes before the send; a network blip must never
@@ -176,7 +176,7 @@ export async function recheckRegistrationGatedEvents(events, opts = {}) {
       // resolved window. ENDED means even the waitlist is gone.
       const checkWaitlist = fresh === REGISTRATION_CLOSED && needsBiblioWaitlistCheck(record);
       const windowStatus = fresh !== REGISTRATION_CLOSED || checkWaitlist
-        ? await fetchRegistrationWindowStatus(ref, { fetchImpl, timeoutMs, log })
+        ? await fetchRegistrationWindowStatus(ref, opts)
         : null;
       if (windowStatus === "ENDED") {
         dropped.push({ event, reason: "registration window ended at the source (live check)" });
@@ -192,11 +192,13 @@ export async function recheckRegistrationGatedEvents(events, opts = {}) {
         replacements.set(event, null);
         return;
       }
-      // A session's open flag cannot establish that signup for the whole
-      // series reopened. Keep the verified closure if the window is unavailable.
+      // Seat counts cannot reopen a verified series or a workshop whose
+      // waitlist has closed. A confirmed active window can still supersede it.
       const info = record.definition?.registrationInfo;
       if (windowStatus === null && event.registration === REGISTRATION_CLOSED
-          && info?.provider === "BIBLIO_EVENTS" && info.scope === "ALL_REMAINING") return;
+          && info?.provider === "BIBLIO_EVENTS"
+          && (info.scope === "ALL_REMAINING"
+            || (info.waitlistEnabled === true && Date.parse(event.registrationClosesBy) <= Date.now()))) return;
       if (fresh !== event.registration) {
         replacements.set(event, { ...event, registration: fresh });
       }

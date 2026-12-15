@@ -19,26 +19,28 @@ export function correctSccLibraryAccessibilityContact(event) {
   return description === event.description ? event : { ...event, description };
 }
 
+function registrationWindowFromData(data) {
+  const status = String(data?.event?.status || "").toUpperCase();
+  if (!["ACTIVE", "UPCOMING", "ENDED"].includes(status)) return null;
+  return { status, closesBy: parseDatePT(data.event.window_end) };
+}
+
 // The same resolved window that the library uses for its event listing.
 export async function fetchRegistrationWindow(
   { libraryId, eventId },
-  { fetchImpl = fetch, timeoutMs = 10_000, log = console.warn } = {},
+  { fetchImpl = fetch, timeoutMs = 10_000, log = console.warn, sjplWindowSnapshots } = {},
 ) {
   // SJPL refused all window checks (HTTP 403 across three refreshes on
-  // Dec 12–13). Neither the calendar nor the newsletter should contact
-  // that host. The public gateway is separate. An injected reader can
-  // still replay a captured window without making a live request.
-  if (libraryId === "sjpl" && fetchImpl === globalThis.fetch) return null;
+  // Dec 12–13). Even a custom fetch can make live requests. Only replay
+  // captured data for SJPL. The public gateway is separate.
+  if (libraryId === "sjpl") return registrationWindowFromData(sjplWindowSnapshots?.[eventId]);
   try {
     const response = await fetchImpl(
       `https://${libraryId}.bibliocommons.com/events/events/${eventId}/registration_windows?client_scope=events`,
       { headers: { accept: "application/json" }, signal: AbortSignal.timeout(timeoutMs) },
     );
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const data = await response.json();
-    const status = String(data?.event?.status || "").toUpperCase();
-    if (!["ACTIVE", "UPCOMING", "ENDED"].includes(status)) return null;
-    return { status, closesBy: parseDatePT(data.event.window_end) };
+    return registrationWindowFromData(await response.json());
   } catch (error) {
     log(`registration re-check: ${libraryId}/${eventId} windows fetch failed (${error?.message || error}) — keeping feed state`);
     return null;

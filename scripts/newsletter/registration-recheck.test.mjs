@@ -98,12 +98,32 @@ test("an unresolved series window cannot reopen a verified library signup", asyn
   assert.deepEqual(result.events, [listing]);
   assert.deepEqual(result.dropped, []);
 
-  const active = stubFetch({ gateway, windows: { [id]: { event: { status: "ACTIVE" } } } });
-  const reopened = await recheckRegistrationGatedEvents([listing], { fetchImpl: active.impl, log: silent });
+  const replay = status => recheckRegistrationGatedEvents([listing], {
+    fetchImpl: unavailable.impl, log: silent, sjplWindowSnapshots: { [id]: { event: { status } } },
+  });
+  const reopened = await replay("ACTIVE");
   assert.equal(reopened.events[0].registration, "required");
-  const ended = stubFetch({ gateway, windows: { [id]: { event: { status: "ENDED" } } } });
-  const closed = await recheckRegistrationGatedEvents([listing], { fetchImpl: ended.impl, log: silent });
+  const closed = await replay("ENDED");
   assert.equal(closed.events.length, 0);
+  assert.ok(unavailable.calls.every(url => new URL(url).hostname === "gateway.bibliocommons.com"));
+});
+
+test("a full seat count cannot reopen a closed SJPL waitlist after its deadline", async t => {
+  t.mock.timers.enable({ apis: ["Date"], now: new Date("2026-12-15T13:07:00Z") });
+  const id = "6ad7b5ac377296003a4d47eb";
+  const listing = {
+    id: "sjpl-" + id, registration: "closed", registrationClosesBy: "2026-12-15T00:00:00.000Z",
+    attendanceNote: "One appointment per month per person. Registration closed on December 14.",
+  };
+  const record = {
+    id, isFull: true, registrationClosed: true, numberWaitlistRegistered: 1,
+    definition: { registrationInfo: { provider: "BIBLIO_EVENTS", cap: 1, scope: null, waitlistEnabled: true } },
+  };
+  const { impl, calls } = stubFetch({ gateway: { sjpl: gatewayBody([record]) } });
+  const result = await recheckRegistrationGatedEvents([listing], { fetchImpl: impl, log: silent });
+  assert.deepEqual(result.events, [listing]);
+  assert.deepEqual(result.dropped, []);
+  assert.deepEqual(calls.map(url => new URL(url).hostname), ["gateway.bibliocommons.com"]);
 });
 
 test("Midpen capacity can fill and reopen without affecting walk-ups or other sources", async () => {
@@ -151,17 +171,18 @@ test("biblioEventRef parses library-prefixed ids and rejects everything else", (
   assert.equal(biblioEventRef({}), null);
 });
 
-test("a listing whose live window has ENDED is dropped — the shipped defect", async () => {
+test("a listing whose captured window has ENDED is dropped — the shipped defect", async () => {
   // The record's own flags still say open (they did on Sept 1); only the
   // resolved window knows the truth.
   const { impl, calls } = stubFetch({
     gateway: { sjpl: gatewayBody([ukuleleGatewayRecord()]) },
-    windows: { "6a7a2993b44674e2601d024d": { event: { status: "ENDED", window_end: "2026-08-17T00:00:00" } } },
   });
   const walkUp = { id: "sjpl-aaaaaaaaaaaaaaaaaaaaaaaa", title: "Family Storytime", date: "2026-09-01" };
   const { events, dropped } = await recheckRegistrationGatedEvents(
     [walkUp, ukuleleListing()],
-    { fetchImpl: impl, log: silent },
+    { fetchImpl: impl, log: silent, sjplWindowSnapshots: {
+      "6a7a2993b44674e2601d024d": { event: { status: "ENDED", window_end: "2026-08-17T00:00:00" } },
+    } },
   );
   assert.deepEqual(events.map((e) => e.title), ["Family Storytime"]);
   assert.equal(dropped.length, 1);
@@ -173,10 +194,11 @@ test("a listing whose live window has ENDED is dropped — the shipped defect", 
 test("an ACTIVE window keeps the listing exactly as assembled", async () => {
   const { impl } = stubFetch({
     gateway: { sjpl: gatewayBody([ukuleleGatewayRecord()]) },
-    windows: { "6a7a2993b44674e2601d024d": { event: { status: "ACTIVE" } } },
   });
   const listing = ukuleleListing();
-  const { events, dropped } = await recheckRegistrationGatedEvents([listing], { fetchImpl: impl, log: silent });
+  const { events, dropped } = await recheckRegistrationGatedEvents([listing], {
+    fetchImpl: impl, log: silent, sjplWindowSnapshots: { "6a7a2993b44674e2601d024d": { event: { status: "ACTIVE" } } },
+  });
   assert.equal(events[0], listing); // same object — nothing changed
   assert.equal(dropped.length, 0);
 });
@@ -184,7 +206,6 @@ test("an ACTIVE window keeps the listing exactly as assembled", async () => {
 test("a listing that filled overnight is re-labelled, not dropped", async () => {
   const { impl } = stubFetch({
     gateway: { sjpl: gatewayBody([ukuleleGatewayRecord({ isFull: true })]) },
-    windows: { "6a7a2993b44674e2601d024d": { event: { status: "ACTIVE" } } },
   });
   const listing = ukuleleListing();
   const { events, dropped } = await recheckRegistrationGatedEvents([listing], { fetchImpl: impl, log: silent });
@@ -258,10 +279,12 @@ test("FAIL OPEN: fetch failures keep every listing as assembled", async () => {
   // Gateway fine, windows endpoint down: the fresh label applies, the drop
   // decision does not — a network blip must never empty the section.
   const half = stubFetch({
-    gateway: { sjpl: gatewayBody([ukuleleGatewayRecord()]) },
+    gateway: { sccl: gatewayBody([ukuleleGatewayRecord()]) },
     windows: { "6a7a2993b44674e2601d024d": new Error("timeout") },
   });
-  result = await recheckRegistrationGatedEvents([listing], { fetchImpl: half.impl, log: silent });
+  const countyListing = { ...listing, id: listing.id.replace("sjpl-", "sccl-") };
+  result = await recheckRegistrationGatedEvents([countyListing], { fetchImpl: half.impl, log: silent });
+  assert.ok(half.calls.some(url => url.includes("registration_windows")));
   assert.equal(result.events.length, 1);
   assert.equal(result.dropped.length, 0);
 
@@ -291,8 +314,6 @@ test("gateway lookups batch to one request per library", async () => {
       sccl: gatewayBody([scclC]),
     },
     windows: {
-      "6a7a2993b44674e2601d024d": { event: { status: "ACTIVE" } },
-      bbbbbbbbbbbbbbbbbbbbbbbb: { event: { status: "ACTIVE" } },
       cccccccccccccccccccccccc: { event: { status: "ACTIVE" } },
     },
   });
@@ -305,6 +326,8 @@ test("gateway lookups batch to one request per library", async () => {
   assert.equal(events.length, 3);
   const gatewayCalls = calls.filter((u) => u.includes("gateway.bibliocommons.com"));
   assert.equal(gatewayCalls.length, 2);
+  assert.deepEqual(calls.filter(url => url.includes("registration_windows")).map(url => new URL(url).hostname),
+    ["sccl.bibliocommons.com"]);
   assert.ok(gatewayCalls.some((u) => u.includes("/sjpl/") && u.includes("6a7a2993b44674e2601d024d,bbbbbbbbbbbbbbbbbbbbbbbb")));
 });
 

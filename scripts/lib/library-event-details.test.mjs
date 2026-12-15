@@ -258,9 +258,7 @@ test("Alviso’s workshop uses the live signup cutoff with seats open or full", 
   const end = new Date("2026-11-26T00:00:00Z");
   const now = new Date("2026-11-25T16:00:00Z");
   const options = status => ({
-    fetchImpl: async () => Response.json({
-      event: { status, window_end: "2026-11-25T10:00:00" },
-    }),
+    sjplWindowSnapshots: { [event.id]: { event: { status, window_end: "2026-11-25T10:00:00" } } },
   });
   assert.deepEqual(await deriveBiblioRegistration(event, start, end, now, "sjpl", options("ACTIVE")), {
     registration: "full", registrationClosesBy: start.toISOString(),
@@ -551,11 +549,8 @@ test("library refresh checks whether a closed series still has an active waitlis
       ? { [event.id]: event } : {} } });
   });
   for (const status of ["ACTIVE", "ENDED"]) {
-    const fetchImpl = async url => {
-      assert.equal(url, `https://sjpl.bibliocommons.com/events/events/${event.id}/registration_windows?client_scope=events`);
-      return Response.json({ event: { status } });
-    };
-    const [row] = await fetchBiblioEvents("sjpl", "San Jose Public Library", () => "san-jose", { fetchImpl });
+    const sjplWindowSnapshots = { [event.id]: { event: { status } } };
+    const [row] = await fetchBiblioEvents("sjpl", "San Jose Public Library", () => "san-jose", { sjplWindowSnapshots });
     assert.equal(row.registration, status === "ACTIVE" ? "full" : "closed");
   }
 });

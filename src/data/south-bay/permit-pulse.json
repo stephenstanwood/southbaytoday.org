@@ -1,17 +1,17 @@
 {
   "cities": {
     "san-jose": {
-      "generatedAt": "2026-12-15T04:12:17.414Z",
+      "generatedAt": "2026-12-15T13:10:46.215Z",
       "city": "San Jose",
       "source": "data.sanjoseca.gov",
       "sourceUrl": "https://data.sanjoseca.gov/dataset/last-30-days-building-permits",
       "windowDays": 7,
-      "dateRange": "Dec 7 – Dec 14",
+      "dateRange": "Dec 8 – Dec 15",
       "stats": {
-        "total": 453,
-        "notable": 32,
-        "newUnits": 15,
-        "totalValuation": 22639088
+        "total": 368,
+        "notable": 25,
+        "newUnits": 11,
+        "totalValuation": 20938215
       },
       "permits": [
         {
@@ -25,30 +25,6 @@
           "units": 1,
           "issueDate": "2026-12-10",
           "subtype": "Single-Family"
-        },
-        {
-          "id": "2025-143611-RS",
-          "address": "1386 San Tomas Aquino Rd",
-          "category": "residential-new",
-          "categoryLabel": "New Home",
-          "workType": "New Construction",
-          "description": "Lot 2 New SFR",
-          "valuation": 410179,
-          "units": 1,
-          "issueDate": "2026-12-07",
-          "subtype": "Single-Family"
-        },
-        {
-          "id": "2026-132488-RS",
-          "address": "449 Auzerais Av #2",
-          "category": "residential-new",
-          "categoryLabel": "Accessory Dwelling Unit",
-          "workType": "New Construction",
-          "description": "Detached ADU",
-          "valuation": 178117,
-          "units": 1,
-          "issueDate": "2026-12-07",
-          "subtype": "ADU   Accessory Dwelling Unit"
         },
         {
           "id": "2026-103320-RS",
@@ -111,18 +87,6 @@
           "subtype": "ADU   Accessory Dwelling Unit"
         },
         {
-          "id": "2026-128694-RS",
-          "address": "5407 Entrada Olmos #2",
-          "category": "residential-new",
-          "categoryLabel": "Accessory Dwelling Unit",
-          "workType": "New Construction",
-          "description": "Garage Conversion to JADU",
-          "valuation": 87784,
-          "units": 1,
-          "issueDate": "2026-12-07",
-          "subtype": "ADU   Accessory Dwelling Unit"
-        },
-        {
           "id": "2026-129605-RS",
           "address": "408 Harmony Ln #2",
           "category": "residential-new",
@@ -132,6 +96,42 @@
           "valuation": 87608,
           "units": 1,
           "issueDate": "2026-12-08",
+          "subtype": "ADU   Accessory Dwelling Unit"
+        },
+        {
+          "id": "2026-105322-RS",
+          "address": "2005 Simon Av #2",
+          "category": "residential-new",
+          "categoryLabel": "Accessory Dwelling Unit",
+          "workType": "New Construction",
+          "description": "Attached ADU",
+          "valuation": 86553,
+          "units": 1,
+          "issueDate": "2026-12-10",
+          "subtype": "ADU   Accessory Dwelling Unit"
+        },
+        {
+          "id": "2026-113662-RS",
+          "address": "1405 Flickinger Av #2",
+          "category": "residential-new",
+          "categoryLabel": "Accessory Dwelling Unit",
+          "workType": "New Construction",
+          "description": "Code Case Legalize Attach Garage Conversion to JADU",
+          "valuation": 69840,
+          "units": 1,
+          "issueDate": "2026-12-11",
+          "subtype": "ADU   Accessory Dwelling Unit"
+        },
+        {
+          "id": "2026-120494-RS",
+          "address": "1934 Kirkland Av #2",
+          "category": "residential-new",
+          "categoryLabel": "Accessory Dwelling Unit",
+          "workType": "New Construction",
+          "description": "Attached ADU",
+          "valuation": 60516,
+          "units": 1,
+          "issueDate": "2026-12-10",
           "subtype": "ADU   Accessory Dwelling Unit"
         }
       ]

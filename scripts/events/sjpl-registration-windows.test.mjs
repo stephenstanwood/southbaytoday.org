@@ -40,20 +40,51 @@ const cases = [
   [workshops[1], "required", "2026-12-16T20:00:00.000Z", "Reserve ahead"],
 ];
 
+test("the December 15 printing and animation pages resolve only their own waitlist warnings", () => {
+  const warning = "Check the library’s event page to see whether you can still register or join the waitlist.";
+  for (const [id, venue, registrationClosesBy, prefix] of [
+    ["6ad7b5ac377296003a4d47eb", "Calabazas Library", "2026-12-15T00:00:00.000Z", "One appointment per month per person. "],
+    ["68dc41093e4d0100648938b1", "Cambrian Library", "2026-12-14T08:00:00.000Z", ""],
+  ]) {
+    const row = {
+      source: "San Jose Public Library", venue, date: "2026-12-15", registrationClosesBy,
+      url: "https://sjpl.bibliocommons.com/events/" + id, registration: "full",
+      attendanceStatus: "needs-confirmation", attendanceNote: prefix + warning,
+      description: prefix ? "Guided 3D printing." : "Make an animation. Free. Registration required.",
+    };
+    const reviewed = applyVerifiedEventFacts(row);
+    assert.equal(registrationLabel(reviewed), "Registration closed");
+    assert.equal(requiresAttendanceConfirmation(reviewed), false);
+    assert.equal(isBriefingEventAvailable(reviewed, Date.parse("2026-12-15T13:07:00Z")), false);
+    assert.equal(reviewed.attendanceNote, prefix + "Registration closed on December 14.");
+    assert.equal(reviewed.description, prefix ? row.description : "Make an animation. Free.");
+    assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+    assert.deepEqual(applyVerifiedEventFacts({ ...row, attendanceNote: row.attendanceNote.replace("’", "'") }), reviewed);
+    for (const change of [
+      { date: "2026-12-16" }, { registrationClosesBy: "2026-12-16T00:00:00.000Z" },
+      { registration: "required" }, { description: "Registration has reopened." },
+      { attendanceNote: "Confirm the room with the library. " + warning },
+    ]) {
+      const updated = { ...row, ...change };
+      assert.deepEqual(applyVerifiedEventFacts(updated), updated);
+    }
+  }
+});
+
 for (const [event, registration, cutoff] of cases) {
   test(`${event.definition.title} keeps its feed state across an unconfirmed cutoff`, async () => {
     const before = structuredClone(event);
     const { start, end } = biblioEventOccurrence(event, new Date("2026-12-13T11:13:57Z"));
     assert.equal(resolveRegistrationClosesBy(event, start, end).toISOString(), cutoff);
-    const logs = [];
-    const options = { fetchImpl: async () => new Response(null, { status: 403 }), log: message => logs.push(message) };
+    const calls = [];
+    const options = { fetchImpl: async url => { calls.push(url); return new Response(null, { status: 403 }); } };
     for (const time of [Date.parse(cutoff) - 1, Date.parse(cutoff), start.getTime() - 1]) {
       const row = await deriveBiblioRegistration(event, start, end, new Date(time), "sjpl", options);
       assert.equal(row.registration, registration);
       assert.equal(row.registrationClosesBy, cutoff);
       assert.equal(requiresAttendanceConfirmation(row), time >= Date.parse(cutoff));
     }
-    assert.match(logs[0], /HTTP 403/);
+    assert.deepEqual(calls, []);
     assert.deepEqual(event, before);
   });
 }
@@ -139,8 +170,14 @@ test("a refused SJPL window is unknown, and other library hosts remain independe
   const sjpl = { libraryId: "sjpl", eventId: workshops[0].id };
   assert.equal(await fetchRegistrationWindowStatus(sjpl), null);
   assert.equal(await fetchRegistrationWindowStatus(sjpl, { fetchImpl: fetch }), null);
+  assert.equal(await fetchRegistrationWindowStatus(sjpl, { fetchImpl: (...args) => fetch(...args) }), null);
   assert.equal(await fetchRegistrationWindowStatus({
     libraryId: "sccl", eventId: "6ab49e3e65abe8002a7bb34f",
   }), "ENDED");
   assert.deepEqual(calls, ["sccl.bibliocommons.com"]);
+  const logs = [];
+  assert.equal(await fetchRegistrationWindowStatus({ libraryId: "sccl", eventId: "test" }, {
+    fetchImpl: async () => new Response(null, { status: 403 }), log: message => logs.push(message),
+  }), null);
+  assert.match(logs[0], /HTTP 403/);
 });
