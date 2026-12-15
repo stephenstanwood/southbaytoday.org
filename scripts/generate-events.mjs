@@ -7167,6 +7167,13 @@ function mapTicketmasterEvent(e) {
   const city = inferCity(venueName, `${venue?.city?.name || ""} ${venue?.address?.line1 || ""}`);
   if (!city) return null;
 
+  // Ticketmaster omits West on Civic tickets. Use the venue's address only
+  // for that incomplete street line, leaving other venues and moves alone.
+  // https://www.sanjose.org/theaters/events/max-amini-live-san-jose
+  const street = venue?.address?.line1 || "";
+  const address = city === "san-jose" && venueName === "San Jose Civic" && street === "135 San Carlos St."
+    ? SAN_JOSE_THEATER_ADDRESSES[venueName] : street;
+
   const priceRange = e.priceRanges?.[0];
   const isTicketWeb = /ticketweb\.com/i.test(e.url || "");
   const rawInfo = (e.info || "").trim();
@@ -7271,7 +7278,7 @@ function mapTicketmasterEvent(e) {
     time: timeStr ? displayTime(start) : null,
     endTime: null,
     venue: cleanVenue(venueName),
-    address: venue?.address?.line1 || "",
+    address,
     city,
     // Ice Shows is the seller's performance genre. Tech CU Arena's sponsor
     // name must not turn an ice show into a technology lesson.

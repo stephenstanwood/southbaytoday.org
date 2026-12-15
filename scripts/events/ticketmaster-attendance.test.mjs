@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { cleanTitle, fetchTicketmasterEvents, mapTicketmasterEvent } from "../generate-events.mjs";
+import { capUpcomingEventSources, cleanTitle, fetchTicketmasterEvents, mapTicketmasterEvent } from "../generate-events.mjs";
 import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFacts.mjs";
 import { resolveEventBlurbs } from "../../src/lib/south-bay/eventBlurbs.mjs";
 
@@ -15,6 +15,42 @@ const source = {
   info: "There is a ticket delivery delay in place until two days prior to the event. Tickets will not be emailed until then. Tickets are only available online until the delivery delay is lifted. DO NOT PURCHASE TICKETS FROM ANYONE OR ANY OTHER SITE OTHER THAN IMPROV.COM. EVENT INFO: There is a two-item minimum purchase requirement in the showroom for all guests.",
   pleaseNote: "This event is 21 and over. • ALL SALES ARE FINAL, unless the event is canceled. • Mandatory two-item minimum purchase per person in the showroom. • No photography during the show.",
 };
+
+test("both Max Amini shows retain the Civic's west-side address and their own verified ticket times", () => {
+  const venue = { name: "San Jose Civic", city: { name: "San Jose" }, address: { line1: "135 San Carlos St." } };
+  const rows = [
+    ["G5vYZ_b33D_-9", "18:00:00", "1C00658492ED9857"],
+    ["G5vYZ_bUHuQ9L", "21:00:00", "1C00658DBC35A5DF"],
+  ].map(([id, localTime, ticket]) => ({
+    id, name: "Max Amini Live in San Jose!",
+    dates: { start: { localDate: "2027-02-26", localTime } },
+    url: "https://www.ticketmaster.com/max-amini-live-in-san-jose-san-jose-california-02-26-2027/event/" + ticket,
+    _embedded: { venues: [venue] },
+  }));
+  const raw = rows.map(mapTicketmasterEvent);
+  const shows = raw.map(applyVerifiedEventFacts);
+  assert.deepEqual(shows.map(e => e.title), [rows[0].name, rows[1].name + " (Late Show)"]);
+  assert.deepEqual(shows.map(e => e.time), ["6:00 PM", "9:00 PM"]);
+  for (const [index, show] of shows.entries()) {
+    assert.equal(show.address, "135 West San Carlos Street, San Jose, CA 95113");
+    assert.equal(show.url, rows[index].url);
+    assert.equal(show.attendanceNote, "Ages 13 and up.");
+    assert.deepEqual(show.occurrenceEvidence, {
+      kind: "first-party-occurrence-page", sourceUrl: show.url, date: "2027-02-26", time: show.time,
+    });
+    assert.deepEqual(applyVerifiedEventFacts(show), show);
+    const swapped = { ...raw[index], url: rows[1 - index].url };
+    assert.equal(applyVerifiedEventFacts(swapped).occurrenceEvidence, undefined);
+  }
+  const earlier = Array.from({ length: 200 }, (_, i) => ({
+    source: "Ticketmaster", date: "2027-02-25", time: "7:00 PM", venue: "Other venue " + i,
+  }));
+  assert.deepEqual(capUpcomingEventSources([...earlier, ...shows]), [...earlier, ...shows]);
+  for (const other of [{ ...venue, name: "Another venue" }, { ...venue, address: { line1: "135 E San Carlos St." } }]) {
+    const moved = mapTicketmasterEvent({ ...rows[0], _embedded: { venues: [other] } });
+    assert.equal(moved.address, other.address.line1);
+  }
+});
 
 test("conditional NFC Championship tickets require confirmation for the game and museum", () => {
   const listings = [

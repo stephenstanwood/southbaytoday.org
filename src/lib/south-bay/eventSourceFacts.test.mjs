@@ -270,7 +270,9 @@ test("Jiang Yuheng's verified tour survives a ticket-only excerpt or a stale pia
     description: "Please Note: A ticketing link is coming soon!",
     attendanceNote: "The venue says a ticket link is coming soon.", cost: null,
   };
-  const rows = [{ ...raw }, { ...raw, blurb: "See pianist Jiang Yuheng perform in a Saturday evening concert." }];
+  const rows = [raw.url, raw.url + "-0"].flatMap(url => [
+    { ...raw, url }, { ...raw, url, blurb: "See pianist Jiang Yuheng perform in a Saturday evening concert." },
+  ]);
   await resolveEventBlurbs(rows, { enabled: false });
   for (const checked of rows) {
     assert.match(checked.description, /Cloud9 Waves Music/);
