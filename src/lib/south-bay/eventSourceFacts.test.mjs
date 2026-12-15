@@ -19,6 +19,37 @@ import { isEventPublishable, showtimeEvidenceMatchesUrl } from "./eventOccurrenc
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, registrationLabel, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("Willow Glen's December 17 English class keeps its published signup closure in both languages", () => {
+  const lesson = "Practica la lectura de textos sencillos y la escritura de oraciones básicas para usar el inglés con más confianza.";
+  const reviewedLesson = "Lee textos sencillos y escribe oraciones básicas para ganar confianza al usar el inglés.";
+  const event = {
+    source: "San Jose Public Library", venue: "Willow Glen Library", date: "2026-12-17",
+    url: "https://sjpl.bibliocommons.com/events/6acaac1fe8cf1c005cb124a3", registration: "required",
+    attendanceNote: "Register now—space is limited! Registration required.",
+    description: "Learn English. Registration required. " + lesson + " ¡Inscríbete ahora! ¡El cupo es limitado! Se requiere y registración previa.",
+  };
+  const publish = e => polishReviewedEventCopy(applyVerifiedEventFacts(e));
+  const result = publish(event);
+  assert.equal(registrationLabel(result), "Registration closed");
+  assert.ok(isRegistrationClosedForDay(result, event.date));
+  assert.equal(result.attendanceNote, "Registration closed on November 19.");
+  assert.equal(result.description, "Learn English. Registration closed on November 19. " + reviewedLesson + " La inscripción se cerró el 19 de noviembre.");
+  assert.deepEqual(publish(result), result);
+  assert.deepEqual(publish({
+    ...event, attendanceNote: "Space is limited. Registration is required.",
+    description: "Learn English. Registration required. " + reviewedLesson + " El cupo es limitado. Debes inscribirte antes de la clase.",
+  }), result);
+  for (const change of [
+    { date: "2026-12-24" },
+    { url: "https://sjpl.bibliocommons.com/events/6aea769c377296003a50de3f", venue: "Educational Park Library" },
+    { registrationClosesBy: "2026-12-17T18:30:00.000Z" },
+    { attendanceNote: "Registration has reopened." },
+  ]) {
+    const updated = { ...event, ...change };
+    assert.deepEqual(applyVerifiedEventFacts(updated), updated);
+  }
+});
+
 test("library book sale previews need evidence of used or donated stock", () => {
   const event = {
     source: "San Jose Public Library", title: "Friends of the Village Square Library Lobby Book Sale",

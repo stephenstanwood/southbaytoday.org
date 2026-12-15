@@ -192,6 +192,11 @@ export async function recheckRegistrationGatedEvents(events, opts = {}) {
         replacements.set(event, null);
         return;
       }
+      // A session's open flag cannot establish that signup for the whole
+      // series reopened. Keep the verified closure if the window is unavailable.
+      const info = record.definition?.registrationInfo;
+      if (windowStatus === null && event.registration === REGISTRATION_CLOSED
+          && info?.provider === "BIBLIO_EVENTS" && info.scope === "ALL_REMAINING") return;
       if (fresh !== event.registration) {
         replacements.set(event, { ...event, registration: fresh });
       }

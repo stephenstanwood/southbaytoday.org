@@ -303,6 +303,21 @@ const NEUROSPHERE_GRADES = /\bThis program is open for 2nd[-–]([78])th graders
 const SAVVY_BIKE_RIBBON_CUTTING = "https://business.campbellchamber.net/events/details/savvy-bike-ribbon-cutting-16574";
 
 const CORRECTIONS = [
+  // Willow Glen's booking panel says registration closed November 19.
+  // The series feed still invites signups and has no resolved deadline.
+  // https://sjpl.bibliocommons.com/v2/events/6acaac1fe8cf1c005cb124a3
+  {
+    date: "2026-12-17",
+    matches: event => /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/6acaac1fe8cf1c005cb124a3\/?$/.test(event.url || "")
+      && event.venue === "Willow Glen Library" && !event.registrationClosesBy
+      && [REGISTRATION_REQUIRED, REGISTRATION_CLOSED].includes(event.registration)
+      && !/\bregistration (?:has |is )?(?:now )?(?:reopened|open|optional)\b/i.test(sourceText(event)),
+    facts: { registration: REGISTRATION_CLOSED },
+    copyReplacements: [
+      [/(?:Register now—space is limited! |Space is limited\. )?Registration (?:is )?required\./g, "Registration closed on November 19."],
+      [/¡Inscríbete ahora! ¡El cupo es limitado! Se requiere (?:y )?registración previa\.|El cupo es limitado(?: y se requiere inscripción previa|\. Debes inscribirte antes de la clase)\./g, "La inscripción se cerró el 19 de noviembre."],
+    ],
+  },
   // The calendar omits the fee. The linked registration form prices this
   // workshop per child, with supplies included. Leave later prices intact.
   // https://www.lindentreebooks.com/service/ornament-workshop-for-kids/

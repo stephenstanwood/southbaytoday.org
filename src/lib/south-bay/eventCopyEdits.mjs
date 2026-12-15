@@ -5714,6 +5714,11 @@ const EDITS = {
         "Practica la lectura de textos sencillos y la escritura de oraciones básicas para usar el inglés con más confianza. El cupo es limitado y se requiere inscripción previa.",
         "Lee textos sencillos y escribe oraciones básicas para ganar confianza al usar el inglés. El cupo es limitado. Debes inscribirte antes de la clase.",
       ],
+      // A verified closure replaces the signup sentence before this pass.
+      [
+        /Practica la lectura de textos sencillos y la escritura de oraciones básicas para usar el inglés con más confianza\.(?= La inscripción se cerró el )/g,
+        "Lee textos sencillos y escribe oraciones básicas para ganar confianza al usar el inglés.",
+      ],
       [
         /Previous assessment and registration are required\.(?= ¡Comienza tu camino para aprender inglés )/g,
         "You must complete an assessment and register before class.",

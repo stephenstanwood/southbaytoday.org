@@ -83,6 +83,29 @@ function gatewayBody(records) {
 
 const silent = () => {};
 
+test("an unresolved series window cannot reopen a verified library signup", async () => {
+  const id = "6acaac1fe8cf1c005cb124a3";
+  const listing = {
+    id: `sjpl-${id}`, registration: "closed", attendanceNote: "Registration closed on November 19.",
+  };
+  const record = {
+    id, isFull: false, registrationClosed: false,
+    definition: { registrationInfo: { provider: "BIBLIO_EVENTS", scope: "ALL_REMAINING", waitlistEnabled: true } },
+  };
+  const gateway = { sjpl: gatewayBody([record]) };
+  const unavailable = stubFetch({ gateway });
+  const result = await recheckRegistrationGatedEvents([listing], { fetchImpl: unavailable.impl, log: silent });
+  assert.deepEqual(result.events, [listing]);
+  assert.deepEqual(result.dropped, []);
+
+  const active = stubFetch({ gateway, windows: { [id]: { event: { status: "ACTIVE" } } } });
+  const reopened = await recheckRegistrationGatedEvents([listing], { fetchImpl: active.impl, log: silent });
+  assert.equal(reopened.events[0].registration, "required");
+  const ended = stubFetch({ gateway, windows: { [id]: { event: { status: "ENDED" } } } });
+  const closed = await recheckRegistrationGatedEvents([listing], { fetchImpl: ended.impl, log: silent });
+  assert.equal(closed.events.length, 0);
+});
+
 test("Midpen capacity can fill and reopen without affecting walk-ups or other sources", async () => {
   const spots = readFileSync(new URL("../lib/fixtures/midpen-volunteer-spots.html", import.meta.url), "utf8");
   const project = {
