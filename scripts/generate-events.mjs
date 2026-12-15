@@ -4310,7 +4310,10 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
   const outdoorHaystack = `${title} ${cleanDesc} ${type}`.toLowerCase();
   const hasOutdoorWord = /\b(hik\w*|outdoor\w*|garden\w*|nature|trail\w*|parks?(?!\s+community\s+cent(?:er|re)\b))\b/.test(outdoorHaystack);
   if (!isIndoorVenue && hasOutdoorWord) return "outdoor";
-  if (t.includes("book") || t.includes("reading") || t.includes("lecture") || t.includes("workshop") || t.includes("class") || t.includes("learn") || t.includes("seminar") || t.includes("talk") || t.includes("discussion") || t.includes("curator") || t.includes("stem") || t.includes("science") || t.includes("coding") || t.includes("tech")) return "education";
+  // "Systems" in a venue name (Mission Trail Waste Systems) isn't STEM.
+  // Keep ecosystem lessons such as the library's Make an Ocean in a Jar.
+  if (/\b(?:stem|ecosystems?)\b/.test(t)) return "education";
+  if (t.includes("book") || t.includes("reading") || t.includes("lecture") || t.includes("workshop") || t.includes("class") || t.includes("learn") || t.includes("seminar") || t.includes("talk") || t.includes("discussion") || t.includes("curator") || t.includes("science") || t.includes("coding") || t.includes("tech")) return "education";
   if (t.includes("food") || t.includes("cooking") || t.includes("taste") || t.includes("chef") || t.includes("wine") || t.includes("beer") || t.includes("culinary") || /\b(pancake|breakfast|brunch|bake sale|food truck|barbecue|bbq|bake-off|chili cook-off)\b/.test(t)) return "food";
   return "community";
 }

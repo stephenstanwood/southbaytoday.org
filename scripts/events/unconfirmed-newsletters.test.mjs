@@ -1,9 +1,29 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { fetchInboundEvents } from "../generate-events.mjs";
+import { fetchInboundEvents, inferCategory } from "../generate-events.mjs";
 import { isEventEditoriallySuppressed } from "../../src/lib/south-bay/eventAvailability.mjs";
 import { isEventPublishable } from "../../src/lib/south-bay/eventOccurrence.mjs";
 import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFacts.mjs";
+
+test("Santa Clara's Free Disposal Day is a community service by appointment", () => {
+  const [event] = fetchInboundEvents({ today: "2026-12-14", events: [{
+    id: "inbound_mxo676vd_7l372z", title: "Free Disposal Day", cityKey: "santa-clara",
+    startsAt: "2027-01-09T06:00:00-08:00", endsAt: "2027-01-09T12:00:00-08:00",
+    location: "Mission Trail Waste Systems Transfer Station, Santa Clara",
+    description: "Santa Clara residents can dispose of bulky items at no cost. Appointments are required.",
+    sourceUrl: null,
+  }] });
+  assert.equal(event.category, "community");
+  const listing = applyVerifiedEventFacts(event);
+  assert.equal(listing.url, "https://content.govdelivery.com/accounts/CASANTACLARA/bulletins/434e7b2");
+  assert.equal(listing.cost, "free");
+  assert.equal(listing.registration, "appointment-only");
+  assert.deepEqual(applyVerifiedEventFacts(listing), listing);
+  assert.equal(applyVerifiedEventFacts({ ...event, date: "2027-02-06" }).url, event.url);
+  assert.equal(applyVerifiedEventFacts({ ...event, registration: "full" }).registration, "full");
+  assert.equal(inferCategory("STEM Night", "", "", "Community Center"), "education");
+  assert.equal(inferCategory("Make an Ocean in a Jar", "Explore ocean ecosystems.", "", "Library"), "education");
+});
 
 test("unconfirmed newsletter occurrences stay withheld beyond their review date", () => {
   const events = [

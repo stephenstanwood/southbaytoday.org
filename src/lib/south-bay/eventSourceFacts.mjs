@@ -413,6 +413,19 @@ const CORRECTIONS = [
       '. See "Threads of Resilience" at the Euphrat Museum of Art before the panel and stay for book signings afterward.',
     ]],
   },
+  // Santa Clara's December City Hall News gives the Dec 28–Jan 8 booking
+  // window in the text. The notice itself has no separate event link.
+  {
+    date: "2027-01-09",
+    matches: event => event.source === "City Newsletter" && event.city === "santa-clara"
+      && event.title === "Free Disposal Day" && event.venue === "Mission Trail Waste Systems Transfer Station"
+      && event.time === "6:00 AM" && event.endTime === "12:00 PM" && !event.virtual,
+    facts: event => ({
+      ...(!event.url ? { url: "https://content.govdelivery.com/accounts/CASANTACLARA/bulletins/434e7b2" } : {}),
+      ...(!event.cost && !event.costNote ? { cost: "free" } : {}),
+      ...(!event.registration && !event.attendanceStatus ? { registration: REGISTRATION_APPOINTMENT } : {}),
+    }),
+  },
   // The Dec 11 city newsletter calls this a free drop-in program. Don't
   // infer free admission from giveaways in other newsletter listings.
   {
