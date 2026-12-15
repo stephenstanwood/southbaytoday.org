@@ -20,6 +20,12 @@ const SCCLD_WHY_WE_SLEEP_TITLE_EDIT = [
   /\bWhy we sleep: unlocking the power of sleep and dreams\b/gi,
   "Why We Sleep: Unlocking the Power of Sleep and Dreams",
 ];
+// The final phrase is parenthetical in Grove Atlantic's title.
+// https://groveatlantic.com/book/the-true-true-story-of-raja-the-gullible-and-his-mother/
+const SCCLD_RAJA_TITLE_EDIT = [
+  /\bThe True True Story of Raja the Gullible and His Mother\b/gi,
+  "The True True Story of Raja the Gullible (and His Mother)",
+];
 // Use the author and publisher spellings in both new copy and cached blurbs.
 // https://www.writingandsnacks.com/happy-town/
 // https://www.penguinrandomhouse.com/books/691514/mexikid-by-pedro-martin/
@@ -7813,7 +7819,7 @@ const EDITS = {
   },
   "Santa Clara County Library": {
     title: [
-      ["The True True Story of Raja the Gullible and his mother", "The True True Story of Raja the Gullible and His Mother"],
+      SCCLD_RAJA_TITLE_EDIT,
       [/^Mixed Media Earrings Craft$/g, "Mixed-Media Earrings Craft"],
       SCCLD_WHY_WE_SLEEP_TITLE_EDIT,
       [/^Baby Storytime \((\d+)[-–](\d+) [Mm]onths\) \+ Stay and Play$/g, "Baby Storytime ($1–$2 Months) + Stay and Play"],
@@ -7883,10 +7889,11 @@ const EDITS = {
     ],
     description: [
       [
-        /will talk about the novel The True True Story of Raja the Gullible and his mother by Rabih Alameddine \((\d{4})\) Raja is a gay (\d+) year-old High School philosophy teacher who loves books, meditative walks and solitude\./g,
-        'will discuss Rabih Alameddine\'s $1 novel "The True True Story of Raja the Gullible and His Mother." ' +
-          "Raja is a $2-year-old gay man who teaches high school philosophy. He loves books, meditative walks, and solitude.",
+        /will talk about the novel (The True True Story of Raja the Gullible and his mother) by Rabih Alameddine \((\d{4})\) Raja is a gay (\d+) year-old High School philosophy teacher who loves books, meditative walks and solitude\./g,
+        'will discuss Rabih Alameddine\'s $2 novel "$1." ' +
+          "Raja is a $3-year-old gay man who teaches high school philosophy. He loves books, meditative walks, and solitude.",
       ],
+      SCCLD_RAJA_TITLE_EDIT,
       [
         "But solitude is almost impossible to achieve while sharing a tiny apartment in Beirut with his curious mother. " +
           "So when Raja is offered an all expenses paid writing residency in America, he jumps at the chance. " +
@@ -12168,10 +12175,12 @@ const EDITS = {
     ],
     description: [
       [
-        "Kids-focused Stanford game day with youth activities on the concourse, in-game kids' competitions, and postgame layups on the court. " +
-          "With the purchase of one adult ticket, fans can get up to two free youth tickets.",
-        "Kids can join activities on the concourse, compete during the Stanford game, and shoot layups on the court afterward. " +
-          "Fans who buy one adult ticket can get up to two free youth tickets.",
+        "Kids-focused Stanford game day with youth activities on the concourse, in-game kids' competitions, and postgame layups on the court.",
+        "Kids can join activities on the concourse, compete during the Stanford game, and shoot layups on the court afterward.",
+      ],
+      [
+        "With the purchase of one adult ticket, fans can get up to two free youth tickets.",
+        "Fans who buy one adult ticket can get up to two free youth tickets.",
       ],
       [
         "Santa Clara residents can dispose of appliances, e-waste, mattresses, furniture and other bulky items at no cost.",

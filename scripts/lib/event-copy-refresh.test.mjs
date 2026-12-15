@@ -2921,6 +2921,24 @@ test("Almaden tech help reconciles the conflicting signup panel before it drops 
   assert.deepEqual(applyVerifiedEventFacts(revised), revised);
 });
 
+test("Cupertino's discussion uses the publisher's book title without changing the event URL", () => {
+  const row = december14Evening.cases.find(r => r.field === "description" && r.refreshed.includes("Raja the Gullible"));
+  const event = { ...row.events[0], source: row.source, description: row.refreshed };
+  const book = "The True True Story of Raja the Gullible (and His Mother)";
+  const refreshed = polishReviewedEventCopy(event);
+  assert.equal(refreshed.title, "Adult Book Discussion: " + book);
+  assert.ok(refreshed.description.includes(book));
+  assert.equal(eventSlugBase(refreshed), eventSlugBase(event));
+  const previous = "The True True Story of Raja the Gullible and His Mother";
+  const retained = {
+    ...refreshed,
+    title: refreshed.title.replace(book, previous),
+    description: refreshed.description.replace(book, previous),
+  };
+  assert.deepEqual(polishReviewedEventCopy(retained), refreshed);
+  assert.deepEqual(polishReviewedEventCopy(refreshed), refreshed);
+});
+
 test("evening refresh keeps new appointment contacts, booking dates and discussion details", () => {
   for (const [phrase, revise] of [
     ["Rebecca Quan", text => text.replaceAll("(408) 808-3060", "(408) 555-0100").replaceAll(/rebecca\.quan@sjlibrary\.org/gi, "help@example.org")],

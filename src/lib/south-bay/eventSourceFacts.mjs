@@ -6969,6 +6969,7 @@ const CORRECTIONS = [
     },
     copyReplacements: [
       [/Fans can get up to two free kids['’] tickets with (?:the purchase of a|each) paid adult ticket\./g, STANFORD_KIDS_DAY_ADMISSION],
+      [/(?:With the purchase of one adult ticket, fans|Fans who buy one adult ticket) can get up to two free youth tickets\./g, STANFORD_KIDS_DAY_ADMISSION],
     ],
   },
   // The county lists the walk-in entrance at Vasona and event parking at

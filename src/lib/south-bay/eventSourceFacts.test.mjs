@@ -379,6 +379,22 @@ test("Stanford Kids Day tickets retain the paid adult and grade limits on refres
   assert.equal(applyVerifiedEventFacts({ ...game, registration: "full" }).registration, "full");
 });
 
+test("Stanford's second Kids Day newsletter keeps the grade limit alongside the activities", () => {
+  const game = {
+    date: "2027-01-10", city: "palo-alto", source: "City Newsletter", venue: "Maples Pavilion",
+    url: "https://tickets.gostanford.com/events/6aa88823650115edc110877b/6ae0ee2b4cc8da8adb6c0e11",
+    description: "Kids-focused Stanford game day with youth activities on the concourse, in-game kids' competitions, and postgame layups on the court. With the purchase of one adult ticket, fans can get up to two free youth tickets.",
+  };
+  const publish = event => polishReviewedEventCopy(applyVerifiedEventFacts(event));
+  for (const listing of [game, polishReviewedEventCopy(game)]) {
+    const reviewed = publish(listing);
+    assert.match(reviewed.description, /concourse.*compete.*layups.*paid adult ticket.*up to two free tickets.*eighth grade or younger/);
+    assert.deepEqual(publish(reviewed), reviewed);
+  }
+  const other = { ...game, date: "2027-01-11" };
+  assert.deepEqual(publish(other), polishReviewedEventCopy(other));
+});
+
 test("Stanford's conflicting holiday giveaway descriptions do not promise a specific garment", () => {
   const game = {
     date: "2026-12-17", source: "City Newsletter",
