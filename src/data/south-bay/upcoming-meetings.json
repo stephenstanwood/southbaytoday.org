@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T05:36:07.501Z",
+  "generatedAt": "2026-12-15T04:11:10.660Z",
   "meetings": {
     "san-jose": {
       "date": "2026-12-15",
@@ -125,7 +125,7 @@
           "status": "confirmed",
           "provider": "palo-alto-city-calendar",
           "observedDate": "2027-01-11",
-          "sourceUrl": "https://www.paloalto.gov/Events-Directory?dlv_OC%20CL%20Public%20Events%20Listing=(dd_OC%20Composite%20Date=Dec%2013%202026)(dd_OC%20Event%20Categories=City%20Council%20Meetings)"
+          "sourceUrl": "https://www.paloalto.gov/Events-Directory?dlv_OC%20CL%20Public%20Events%20Listing=(dd_OC%20Composite%20Date=Dec%2014%202026)(dd_OC%20Event%20Categories=City%20Council%20Meetings)"
         }
       }
     },
@@ -164,6 +164,22 @@
         "provider": "civicengage",
         "observedDate": "2026-12-16",
         "sourceUrl": "https://www.saratoga.ca.us/AgendaCenter/ViewFile/Agenda/_12162026-1502"
+      },
+      "following": {
+        "date": "2027-01-20",
+        "startTime": null,
+        "bodyName": "City Council",
+        "location": null,
+        "url": "https://www.saratoga.ca.us/Calendar.aspx?EID=2746",
+        "closedSession": false,
+        "agendaItems": [],
+        "displayDate": "Wed, Jan 20",
+        "confirmation": {
+          "status": "confirmed",
+          "provider": "civicengage-public-calendar",
+          "observedDate": "2027-01-20",
+          "sourceUrl": "https://www.saratoga.ca.us/241/City-Council"
+        }
       }
     },
     "campbell": {
@@ -238,7 +254,7 @@
         "status": "confirmed",
         "provider": "civicclerk",
         "observedDate": "2026-12-15",
-        "sourceUrl": "https://milpitasca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-13T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
+        "sourceUrl": "https://milpitasca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-14T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
       },
       "following": {
         "date": "2027-01-12",
@@ -271,7 +287,7 @@
         "status": "confirmed",
         "provider": "civicclerk",
         "observedDate": "2027-01-12",
-        "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-13T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
+        "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-14T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
       },
       "following": {
         "date": "2027-01-26",
@@ -287,7 +303,7 @@
           "status": "confirmed",
           "provider": "civicclerk",
           "observedDate": "2027-01-26",
-          "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-13T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
+          "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-14T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
         }
       }
     },
