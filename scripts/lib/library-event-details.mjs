@@ -121,8 +121,13 @@ export function libraryEventCategory(event, entities, inferred) {
   // SJPL also uses Crafts & Hobbies for chess, bingo and social clubs.
   if (types.includes("Crafts & Hobbies") && types.every(t => t === "Crafts & Hobbies" || t === "Health & Wellness")
       && /^(?:Teen Craft & Connect|Calabazas Adult Activities: Crafts)$/i.test(title)) return "arts";
-  if (types.includes("Crafts & Hobbies") && types.every(t => t === "Crafts & Hobbies" || t === "Winter Holidays")
-      && /^(?:Christmas Button Making|Coloring for Adults|Teen Voiceover Challenge:)/i.test(title)) return "arts";
+  if (types.includes("Crafts & Hobbies") && types.every(t => t === "Crafts & Hobbies" || t === "Winter Holidays")) {
+    if (/^(?:Christmas Button Making|Coloring for Adults|Teen Voiceover Challenge:)/i.test(title)) return "arts";
+    // SJPL supplies the branch suffix and Berryessa's "Craftenoon" spelling before title cleanup.
+    if (/^(?:Winter Crafts|Teens Reach Crafternoon: Ornament Decorating)$/i.test(title)
+        || /^Friday Crafternoons(?: at Joyce Ellington Branch Library)?$/i.test(title)
+        || /^Friday Crafter?noon: Winter Holidays? Ornaments$/i.test(title)) return "arts";
+  }
   return inferred;
 }
 
@@ -192,12 +197,17 @@ export function libraryEventDetails(event, entities = {}) {
     .map((sentence) => /[.!?]$/.test(sentence) ? sentence : `${sentence}.`);
   // Book club signup can be in the description alone. Keep the pickup
   // instruction visible even when there is no online registration form.
-  const bookPickup = text(html).split(/(?<=[.!?])\s+/)
+  const programText = text(html);
+  const bookPickup = programText.split(/(?<=[.!?])\s+/)
     .filter((sentence) => /^(?:sign up|register) and pick up a copy\b/i.test(sentence)
       || /^(?:please visit|drop by) the adult reference desk\b.*\bto (?:register|sign up for the meeting) and pick up a copy\b/i.test(sentence)
       || /^(?:please )?(?:sign up|register) in[- ]person\b.*\breference desk\b/i.test(sentence));
+  // Campbell repeats the first meeting requirement on every date of each
+  // tween campaign. Use the named meeting, without inferring a signup cutoff.
+  const requiredMeeting = programText.match(/\bPlayers must attend (?:our|the) ([A-Z][a-z]+ \d{1,2})(?:st|nd|rd|th)? meeting (?:in order )?to register(?=\.|, as this is when\b)/);
   let attendanceNote = uniqueSentences([
     ...attendanceParagraphs, ...arrivalInstructions, ...walkUpCaveats, ...externalSignup, ...bookPickup,
+    ...(requiredMeeting ? [`Players must attend the ${requiredMeeting[1]} meeting to register.`] : []),
   ]);
   let description = stripHtml(String(html).replace(/<!--[^]*?-->/g, ""), { preserveLists: true });
   // The public signup panel is lost after ingestion. Check both sides of

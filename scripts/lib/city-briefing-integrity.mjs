@@ -250,6 +250,22 @@ function mentionsEventTitle(copy, title) {
   return false;
 }
 
+/** A city newsletter can list a neighboring government's event by venue city. */
+export function hasUnsupportedNewsletterHost(text, cityName, events = []) {
+  const words = value => normalizeEventWords(String(value || "").normalize("NFD").replace(/\p{M}/gu, ""));
+  const city = words(cityName);
+  const copy = words(text);
+  if (!city || !copy.includes(city)) return false;
+  return events.some(event => {
+    if (event.source !== "City Newsletter") return false;
+    const title = words(event.title);
+    if (!title) return false;
+    // Both interpolated values contain only normalized words and spaces.
+    const claim = new RegExp(`\\b${city} (?:holds|hosts|organizes|presents) (?:an? |the )?${title}\\b`);
+    return claim.test(copy) && !claim.test(words(event.description)) && !claim.test(words(event.attendanceNote));
+  });
+}
+
 /** Catch explicit "A and B both at X" claims; an unknown venue is not evidence. */
 export function hasUnsupportedSharedEventVenue(text, events = []) {
   const venues = [...new Set(events.map((event) => normalizeEventWords(event?.venue)).filter(Boolean))]

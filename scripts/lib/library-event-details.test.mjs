@@ -116,6 +116,12 @@ test("library subject tags distinguish crafts, writing, support and storytime fr
     ["Watercolor Workshop for Adults", ["Arts & Culture", "Crafts, Maker, & DIY"], "education"],
     ["Crafter Dark: DIY eco friendly wrapping paper", ["Crafts, Maker, & DIY"], "community"],
     ["Christmas Button Making", ["Crafts & Hobbies", "Winter Holidays"], "community"],
+    ["Winter Crafts", ["Crafts & Hobbies", "Winter Holidays"], "community"],
+    ["Friday Crafternoons at Joyce Ellington Branch Library ", ["Crafts & Hobbies"], "community"],
+    ["Friday Crafternoons", ["Crafts & Hobbies"], "community"],
+    ["Friday Craftenoon: Winter Holidays Ornaments", ["Crafts & Hobbies"], "community"],
+    ["Friday Crafternoon: Winter Holiday Ornaments", ["Crafts & Hobbies"], "community"],
+    ["Teens Reach Crafternoon: Ornament Decorating", ["Crafts & Hobbies"], "education"],
     ["Coloring for Adults", ["Crafts & Hobbies"], "community"],
     ["Teen Craft & Connect", ["Crafts & Hobbies"], "community"],
     [" Calabazas Adult Activities: Crafts", ["Crafts & Hobbies", "Health & Wellness"], "community"],
@@ -142,6 +148,10 @@ test("library subject tags distinguish crafts, writing, support and storytime fr
   assert.equal(category("Teen Voiceover Challenge: Coding", ["Crafts & Hobbies", "STEAM"], "education"), "education");
   assert.equal(category("Knit-Alongs", ["Crafts, Maker, & DIY"], "community"), "community");
   assert.equal(category("Teen Craft & Connect", ["Crafts & Hobbies", "STEAM"], "education"), "education");
+  assert.equal(category("Winter Crafts", ["Winter Holidays"], "community"), "community");
+  assert.equal(category("Friday Crafternoons", ["Crafts & Hobbies", "STEAM"], "education"), "education");
+  assert.equal(category("Teens Reach Meeting", ["Crafts & Hobbies"], "community"), "community");
+  assert.equal(category("Cricut Open Lab", ["Crafts & Hobbies"], "education"), "education");
   assert.equal(category("Calabazas Adult Activities: Crafts", ["Health & Wellness"], "community"), "community");
   assert.equal(category("Chess for Beginners", ["Crafts & Hobbies"], "education"), "education");
   assert.equal(category("Family Craft", ["Arts & Crafts"], "family"), "family");
@@ -952,6 +962,23 @@ test("optional appointments retain the drop-in availability caveat through libra
   assert.equal(result.attendanceNote, "Drop-ins subject to availability.");
   assert.doesNotMatch(result.attendanceNote, /Vineland|408-808-3000|&lt;|<p>/);
   assert.deepEqual(event, original);
+});
+
+test("Campbell's tween campaigns keep the required first meeting on later event cards", () => {
+  for (const day of [6, 13]) {
+    const required = "Players must attend the January " + day + " meeting to register.";
+    const description = "<p>Players must attend our January " + day + "th meeting in order to register, "
+      + "as this is when we will be making our characters. Players are encouraged to attend all meetings.</p>";
+    for (const copy of [description, required]) {
+      const details = libraryEventDetails({ start: day === 6 ? "2027-01-20" : "2027-01-27", definition: { description: copy } });
+      assert.equal(details.attendanceNote, required);
+    }
+  }
+  for (const description of [
+    "Players are encouraged to attend the January 6 meeting to register.",
+    "Players must attend the January 6 meeting to register only if they missed orientation.",
+    "Players must attend the January 6 meeting to learn the rules.",
+  ]) assert.equal(libraryEventDetails({ description }).attendanceNote, undefined);
 });
 
 test("attendanceNote dedupes a ticket sentence repeated across paragraphs", () => {

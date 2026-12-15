@@ -22,6 +22,7 @@ import {
   hasProspectiveCityHallUpgrade,
   hasEventSelectionCount,
   hasUnsupportedEventMilestone,
+  hasUnsupportedNewsletterHost,
   hasUnsupportedSharedEventVenue,
   hasUnsupportedSharedEventTime,
   hasReversedEventSequence,
@@ -163,6 +164,7 @@ Write ONE sentence (20-30 words) summarizing what's most interesting or notewort
 
 Important rules:
 - Only reference facts that are explicitly present in the data below. Never invent or infer specifics like company names, dollar amounts, project types, ridership counts, square footage, or unit counts that aren't literally written in the data. If a number or proper noun isn't in the data, leave it out.
+- The city and venue tell readers where a newsletter event takes place. Name an organizer only when the listing explicitly identifies one.
 - Do not infer an event's format from its title or category. An arts listing may be an exhibition, and an education listing may be a workshop or a talk. Unless the supplied title explicitly names the format, call it an event or use its title.
 - An event's occurrence date is not its opening or closing date. Never say a play, exhibit, or concert series "opens", "closes", "ends", or "debuts" unless the supplied event title explicitly identifies an opening, closing, premiere, or final performance. Otherwise say it "plays", "runs", or "is on" that day.
 - Only mention a day of week (Monday, Tuesday, etc.) if it appears in the data below. Do not infer or guess weekdays from dates — the day labels are already provided in parentheses. Each event has its own day; never transfer a day or time from one event to another. When two events share a clause, give each its own day ("Coffee with the Mayor Friday and a town hall Saturday") — a single trailing day word ("Coffee with the Mayor and a town hall Saturday") wrongly puts both on that day.
@@ -217,6 +219,9 @@ Reply with ONLY the sentence, no quotes or preamble.`;
     }
     if (hasEventSelectionCount(text, events)) {
       found.push("it inferred an event total from a limited calendar selection");
+    }
+    if (hasUnsupportedNewsletterHost(text, city.name, events)) {
+      found.push("it named the city as organizer based on a newsletter listing alone. Give the event location instead");
     }
     if (hasUnsupportedSharedEventVenue(text, events)) {
       found.push("it assigned a shared venue to named events without venue evidence for each event");

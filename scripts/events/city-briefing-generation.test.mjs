@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { generateCityBriefings } from "../generate-city-briefings.mjs";
+import { hasUnsupportedNewsletterHost } from "../lib/city-briefing-integrity.mjs";
 
 const firstDraft = "San José has three events on its holiday calendar.";
 const secondDraft = "Polar Play Days runs twice at The Tech Interactive.";
@@ -62,6 +63,38 @@ for (const [day, instant] of [
     assert.deepEqual(JSON.parse(readFileSync(join(dataDir, "city-briefings.json"), "utf8")), output);
   });
 }
+
+test("a newsletter's event city identifies the location, even when a neighboring city runs the event", async (t) => {
+  // https://www.montesereno.org/civicalerts.aspx?AID=715
+  const now = new Date("2026-12-15T04:17:09Z");
+  const townHall = {
+    city: "los-gatos", title: "Home Fire Safety Education Town Hall", source: "City Newsletter",
+    venue: "St. Luke's Episcopal Church", date: "2026-12-16", time: "2:00 PM", category: "community",
+    description: "Supervisor Abe-Koga, the City of Monte Sereno, and the Santa Clara County Fire Department share home fire safety tips.",
+  };
+  const dataDir = prepareData(t, [townHall], now);
+  const prompts = [];
+  const corrected = "The Home Fire Safety Education Town Hall is at St. Luke's Episcopal Church in Los Gatos on Wednesday at 2 PM.";
+  const result = await generateCityBriefings({
+    dataDir, now,
+    draft: async (prompt) => {
+      prompts.push(prompt);
+      return prompts.length === 1 ? "Los Gatos holds a Home Fire Safety Education Town Hall on Wednesday." : corrected;
+    },
+  });
+  assert.equal(prompts.length, 2);
+  assert.match(prompts[1], /named the city as organizer/);
+  assert.equal(result.cities["los-gatos"].summary, corrected);
+});
+
+test("newsletter attribution checks respect host evidence and separate civic business", () => {
+  const event = { source: "City Newsletter", title: "Community Cleanup" };
+  const claim = "San José hosts the Community Cleanup on Saturday.";
+  assert.equal(hasUnsupportedNewsletterHost(claim, "San José", [event]), true);
+  assert.equal(hasUnsupportedNewsletterHost(claim, "San José", [{ ...event, description: "The City of San Jose hosts Community Cleanup." }]), false);
+  assert.equal(hasUnsupportedNewsletterHost("San José holds a public hearing, and Community Cleanup is Saturday.", "San José", [event]), false);
+  assert.equal(hasUnsupportedNewsletterHost(claim, "San José", [{ ...event, source: "City of San José" }]), false);
+});
 
 test("repeat occurrences of one listing share a briefing slot", async (t) => {
   const now = new Date("2026-12-04T05:48:33Z");
