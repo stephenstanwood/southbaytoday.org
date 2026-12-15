@@ -71,7 +71,10 @@
     ],
     "schedule": "1st and 3rd Tuesday",
     "sourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/losgatos-pubu/MEET-Packet-2e9e7bfefb53479ba182a6df306eb0d3.pdf",
-    "generatedAt": "2026-12-14T05:40:54.242Z"
+    "generatedAt": "2026-12-14T05:40:54.242Z",
+    "carriedForward": true,
+    "carryForwardReason": "source-regressed",
+    "carriedForwardRuns": 1
   },
   "san-jose": {
     "city": "san-jose",
@@ -139,7 +142,7 @@
     ],
     "schedule": "Tuesdays",
     "sourceUrl": "https://sunnyvaleca.legistar.com/MeetingDetail.aspx?LEGID=4531&GID=270&G=FA76FAAA-7A74-41EA-9143-F2DB1947F9A5",
-    "generatedAt": "2026-12-14T05:40:57.486Z",
+    "generatedAt": "2026-12-15T04:16:31.707Z",
     "agendaArchiveUrl": "https://www.docketcity.com/ca/sunnyvale/meeting/526096",
     "sourceHealth": {
       "provider": "Legistar",
@@ -163,7 +166,7 @@
     ],
     "schedule": "1st and 3rd Tuesday",
     "sourceUrl": "https://cupertino.legistar.com/MeetingDetail.aspx?LEGID=5313&GID=341&G=74359C04-A5F0-4CB2-A97A-0032996BB90E",
-    "generatedAt": "2026-12-14T05:40:58.394Z",
+    "generatedAt": "2026-12-15T04:16:32.339Z",
     "agendaArchiveUrl": "https://www.docketcity.com/ca/cupertino/meeting/527924",
     "sourceHealth": {
       "provider": "Legistar",
@@ -186,7 +189,7 @@
     ],
     "schedule": null,
     "sourceUrl": "https://santaclara.legistar.com/MeetingDetail.aspx?LEGID=5226&GID=693&G=51628CB4-1CB3-4C6E-87AA-7605356B8A63",
-    "generatedAt": "2026-12-14T05:40:59.000Z",
+    "generatedAt": "2026-12-15T04:16:32.964Z",
     "agendaArchiveUrl": "https://www.docketcity.com/ca/santa-clara/meeting/531314",
     "sourceHealth": {
       "provider": "Legistar",
