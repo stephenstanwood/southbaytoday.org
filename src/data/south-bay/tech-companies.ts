@@ -1171,8 +1171,9 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
 export interface RecentlyFunded {
   id: string;
   name: string;
-  // Headquarters city in Santa Clara County. An explicit company HQ statement
-  // takes precedence over a local office, conference dateline or mailing address.
+  // Use the current headquarters city in Santa Clara County for every round.
+  // An explicit company HQ statement takes precedence over a local office,
+  // conference dateline or mailing address. Recheck earlier rounds after a move.
   city: string;
   category: TechCategory | "medtech" | "eda";
   // Each entry counts toward the year's round count. A launch that reports
@@ -1203,6 +1204,12 @@ export interface RecentlyFunded {
 }
 
 export const RECENTLY_FUNDED: RecentlyFunded[] = [
+  // Exclude Queue’s $12.6M seed. Its June 30 announcement named Palo Alto,
+  // but its October 22 release places the company in Newark (Alameda County).
+  // Queue’s own job board identifies Newark as HQ, checked December 15, 2026.
+  // https://www.businesswire.com/news/home/20260630454561/en/
+  // https://www.businesswire.com/news/home/20261022494773/en/
+  // https://jobs.ashbyhq.com/queueinc
   // Exclude XCENA's $135M Series B. Its August 25 release identifies
   // Seongnam, South Korea as headquarters and Sunnyvale as its US office.
   // The Santa Clara dateline in July was for the FMS conference.
@@ -3180,19 +3187,6 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
       "A licensable GPU and AI architecture instead of a chip: its OxCore core packs three compute engines — a CUDA-compatible GPU, a tensor unit, and an on-die orchestrator — into one block that semiconductor and AI-system makers can drop into custom silicon without running a full chip program. Founded by Raja Koduri, the veteran GPU architect who led graphics at Intel, AMD, and Apple. The Series A was co-led by Fundomo and Samsung Catalyst Fund, with MediaTek, Intel Capital, Pegatron Venture Capital, Darwin Ventures, Morgan Creek Digital, and others joining, bringing OXMIQ to $60M total. Tenstorrent CEO Jim Keller joined the board.",
     color: "#7c3aed",
     url: "https://oxmiq.ai",
-  },
-  {
-    id: "queue",
-    name: "Queue",
-    city: "Palo Alto",
-    category: "medtech",
-    round: "Seed",
-    amount: "$12.6M",
-    date: "2026-06-30",
-    tagline:
-      "A fully autonomous robotic pharmacy: its machine fills and verifies prescriptions straight from sealed wholesale pill bottles — no on-site pharmacist required — to lower fulfillment costs and extend pharmacy access to retail, healthcare, and underserved settings. The system already handles the 250 most-prescribed U.S. medications. Emerging from stealth, the oversubscribed seed was led by AlleyCorp with House Capital, Ubiquity Ventures, Grep Ventures, and Banter Capital, following a $6M pre-seed led by Riot Ventures for $18.6M total. Founded by CEO Nick Desai (founder of home-care company Heal) and CTO Josh Liu (ex-Tesla, ex-Zipline).",
-    color: "#0d9488",
-    url: "https://queue.inc",
   },
   {
     id: "proception",
