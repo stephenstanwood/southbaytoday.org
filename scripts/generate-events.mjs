@@ -9528,6 +9528,8 @@ async function fetchMeetupEvents({ now = new Date() } = {}) {
 
 // ── Bookstores ──
 
+const KEPLERS_SOURCE = "Kepler's Books";
+
 const SQUARESPACE_FAMILY_INVITATIONS = [
   /\bfamil(?:y|ies)[-\s]+(?:friendly|fun|activities)\b/i,
   /\b(?:whole|entire)\s+family\b/i,
@@ -9560,7 +9562,7 @@ function squarespaceCost(title, copy, source) {
     || /\badmission\s+is\s+free\b/i.test(text)) return "free";
   // Kepler's offers help paying for tickets on the dated event page.
   // https://www.keplers.org/upcoming-events-internal/duran-borsook
-  if (source === "Kepler's Books" && /\battend this event but cannot afford a ticket\b/i.test(copy)) return "paid";
+  if (source === KEPLERS_SOURCE && /\battend this event but cannot afford a ticket\b/i.test(copy)) return "paid";
   // A ticket/RSVP link or complimentary refreshments does not establish a fee.
   return null;
 }
@@ -9643,7 +9645,9 @@ async function fetchSquarespaceEvents(pageUrl, source, defaultCity, defaultVenue
     return events;
   } catch (err) {
     console.log(`  ⚠️  ${source}: ${err.message}`);
-    if (STRICT_EVENT_REFRESH || pageUrl === MOAH_CALENDAR_URL || pageUrl === MHP_CALENDAR_URL) throw err;
+    // Manual refreshes publish too. An empty result would bypass Kepler's
+    // transient fallback and retire every listing on a single failed detail.
+    if (STRICT_EVENT_REFRESH || source === KEPLERS_SOURCE || pageUrl === MOAH_CALENDAR_URL || pageUrl === MHP_CALENDAR_URL) throw err;
     return [];
   }
 }
@@ -9658,13 +9662,14 @@ async function fetchEastWestBookshopEvents() {
   );
 }
 
-async function fetchKeplersEvents() {
+async function fetchKeplersEvents(options) {
   return fetchSquarespaceEvents(
     "https://www.keplers.org/upcoming-events-internal",
-    "Kepler's Books",
+    KEPLERS_SOURCE,
     "palo-alto",
     "Kepler's Books",
     "1010 El Camino Real, Menlo Park, CA 94025",
+    options,
   );
 }
 
@@ -11958,7 +11963,7 @@ export function eventSourceDefinitions() {
     // Meetup live ingestion retired 2026-10-28; no paid API requests.
     // Keep the adapter export only for historical normalization fixtures.
     source(fetchEastWestBookshopEvents),
-    source(fetchKeplersEvents),
+    source(fetchKeplersEvents, { label: KEPLERS_SOURCE, preserveOnTransientFailure: true }),
     // Hicklebee's — live ingestion retired; current access restrictions and
     // lack of an approved feed are recorded in docs/event-source-refresh.md.
     // fetchSjdaEvents — retired 2026-08-24. sjdowntown.com began answering 403
