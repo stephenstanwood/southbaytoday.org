@@ -5586,19 +5586,17 @@ const CORRECTIONS = [
         "Sessions last 30 minutes, and appointments are strongly recommended. Drop-ins are welcome on a first-come, first-served basis when slots are available.",
       ]],
     ],
-    // These December listings keep the same conditional walk-in policy.
-    // https://sjpl.bibliocommons.com/v2/events/6920f0bad6833e76917eb5ec
-    ["2026-12-03", "6920f0bad6833e76917eb5ec", "1 on 1 Tech Assistance / Asistencia tecnológica", "Rose Garden Library",
+    // The signup panel says registration is required. Only clear that flag when
+    // the branch both recommends appointments and allows conditional walk-ins.
+    // https://sjpl.bibliocommons.com/v2/events/6920f0bad6833e76917eb5ee
+    ...[
+      ["2026-12-03", "6920f0bad6833e76917eb5ec", "1 on 1 Tech Assistance / Asistencia tecnológica"],
+      ["2026-12-10", "6920f0bad6833e76917eb5ed", "1 on 1 Tech Assistance / Asistencia tecnológica"],
+      ["2026-12-12", "6920f111c313c23700e355ad", "1 on 1 Tech Assistance (In-Person)"],
+      ["2026-12-17", "6920f0bad6833e76917eb5ee", "1 on 1 Tech Assistance / Asistencia tecnológica"],
+    ].map(([date, id, title]) => [date, id, title, "Rose Garden Library",
       /\bappointments are (?:highly|strongly) encouraged\b/i,
-      /\bdrop-ins (?:can be taken\b[^.!?]*\bif times|are welcome\b[^.!?]*\bwhen slots) are available\b/i],
-    // https://sjpl.bibliocommons.com/v2/events/6920f0bad6833e76917eb5ed
-    ["2026-12-10", "6920f0bad6833e76917eb5ed", "1 on 1 Tech Assistance / Asistencia tecnológica", "Rose Garden Library",
-      /\bappointments are (?:highly|strongly) encouraged\b/i,
-      /\bdrop-ins (?:can be taken\b[^.!?]*\bif times|are welcome\b[^.!?]*\bwhen slots) are available\b/i],
-    // https://sjpl.bibliocommons.com/v2/events/6920f111c313c23700e355ad
-    ["2026-12-12", "6920f111c313c23700e355ad", "1 on 1 Tech Assistance (In-Person)", "Rose Garden Library",
-      /\bappointments are (?:highly|strongly) encouraged\b/i,
-      /\bdrop-ins (?:can be taken\b[^.!?]*\bif times|are welcome\b[^.!?]*\bwhen slots) are available\b/i],
+      /\bdrop-ins (?:can be taken\b[^.!?]*\bif times|are welcome\b[^.!?]*\bwhen slots) are available\b/i]),
     ["2026-11-14", "6ab6f970129d8e0031f52185", "Holiday Bath Bombs", "East SJ Carnegie Library",
       /\bregistration is recommended\b/i, /\bwalk-ins are welcome\b/i],
   ].map(([date, sourceId, title, venue, optional, walkIn, copyReplacements]) => ({
@@ -5609,7 +5607,8 @@ const CORRECTIONS = [
     ].includes(event.url)
       && event.title?.replace(/^1-on-1\b/, "1 on 1") === title && event.venue === venue
       && optional.test(event.description || "") && walkIn.test(event.description || "")
-      && !/\bregistration\s+(?:is\s+)?(?:required|mandatory)\b|\bno\s+(?:walk|drop)-ins\b/i.test(event.description || "")
+      && !/\b(?:registration|appointments?)\s+(?:(?:is|are)\s+)?(?:now\s+)?(?:required|mandatory)\b|\b(?:by\s+)?appointment\s+only\b|\bno\s+(?:walk|drop)[- ]ins\b/i
+        .test([event.description, event.attendanceNote].join(" "))
       && ![REGISTRATION_FULL, REGISTRATION_CLOSED, REGISTRATION_APPOINTMENT].includes(event.registration),
     // The live page explicitly permits walk-ups. A form's closing instant
     // cannot later close that admission path; preserve full/closed notices.

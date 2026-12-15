@@ -575,6 +575,7 @@ const techHelpTrailsAndShows = JSON.parse(readFileSync(new URL("./fixtures/revie
 audits.push(techHelpTrailsAndShows);
 const almadenBooking = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-14-almaden-booking.json", import.meta.url)));
 audits.push(almadenBooking);
+audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-14-bellarmine.json", import.meta.url))));
 // These older standalone cases include the district footer outside the versioned audit rows.
 const accommodationNotice = accessibilityAndStorytime.priorPhraseEdits.find(edit => edit.before.includes("7+ days prior"));
 const withReviewedNotice = text => text.replace(accommodationNotice.before, accommodationNotice.after);

@@ -6459,6 +6459,8 @@ test("December Rose Garden tech help allows walk-ins when slots are available", 
     ["2026-12-10", "1-on-1 Tech Assistance / Asistencia tecnológica", "events/6920f0bad6833e76917eb5ed"],
     ["2026-12-12", "1 on 1 Tech Assistance (In-Person)", "v2/events/6920f111c313c23700e355ad"],
     ["2026-12-12", "1-on-1 Tech Assistance (In-Person)", "events/6920f111c313c23700e355ad"],
+    ["2026-12-17", "1 on 1 Tech Assistance / Asistencia tecnológica", "v2/events/6920f0bad6833e76917eb5ee"],
+    ["2026-12-17", "1-on-1 Tech Assistance / Asistencia tecnológica", "events/6920f0bad6833e76917eb5ee"],
   ]) {
     const event = {
       date, title, source: "San Jose Public Library", venue: "Rose Garden Library",
@@ -6467,8 +6469,19 @@ test("December Rose Garden tech help allows walk-ins when slots are available", 
     };
     for (const description of descriptions) {
       const listing = { ...event, description };
-      assert.deepEqual(applyVerifiedEventFacts(listing), { ...listing, registration: "none", registrationClosesBy: null });
-      for (const registration of ["closed", "full"]) {
+      const corrected = { ...listing, registration: "none", registrationClosesBy: null };
+      assert.deepEqual(applyVerifiedEventFacts(listing), corrected);
+      assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+      for (const change of [
+        { date: "2026-12-24" },
+        { url: "https://sjpl.bibliocommons.com/events/another-session" },
+        { attendanceNote: "No drop-ins. Book an appointment." },
+        { description: description + " Appointments are now required." },
+      ]) {
+        const revised = { ...listing, ...change };
+        assert.deepEqual(applyVerifiedEventFacts(revised), revised);
+      }
+      for (const registration of ["closed", "full", "appointment-only"]) {
         const unavailable = { ...listing, registration };
         assert.deepEqual(applyVerifiedEventFacts(unavailable), unavailable);
       }

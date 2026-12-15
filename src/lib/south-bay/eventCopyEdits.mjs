@@ -5586,9 +5586,15 @@ const EDITS = {
         /It is strongly recommended that everyone \(ages (\d+)\+\) wear a mask for indoor programming\./g,
         "Masks are strongly recommended for everyone ages $1 and up during indoor programs.",
       ],
+      // Bellarmine names the competition and teams at https://www.bcp.org/student-life/robotics.
+      // Repair the name in both the incoming and previously published descriptions.
       [
-        /Join us for a monthly interactive robotics demonstration presented by First Tech Challenge \(FTC\) Team (\d+) from Bellarmine College Preparatory School\./g,
-        "First Tech Challenge (FTC) Team $1 from Bellarmine College Preparatory School gives a monthly robotics demonstration.",
+        /\b(?:First|FIRST) Tech Challenge \(FTC\) Team (\d+) from Bellarmine College Preparatory(?: School)?\b/g,
+        "FIRST Tech Challenge (FTC) Team $1 from Bellarmine College Preparatory",
+      ],
+      [
+        /Join us for a monthly interactive robotics demonstration presented by (FIRST Tech Challenge \(FTC\) Team \d+ from Bellarmine College Preparatory)\./g,
+        "$1 gives a monthly robotics demonstration.",
       ],
       [
         "Watch these high-tech devices perform a variety of tasks, or take a controller and try maneuvering one yourself! " +
