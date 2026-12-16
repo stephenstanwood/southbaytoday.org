@@ -8,6 +8,7 @@ export interface EventPageRecord {
   date?: string | null;
   time?: string | null;
   timedEntry?: boolean;
+  timeNotice?: string;
   ongoing?: boolean;
   venue?: string | null;
   city?: string | null;
@@ -19,9 +20,15 @@ export function eventOccurrenceKey(event: EventPageRecord): string {
     : JSON.stringify([event.date, event.title, event.time, event.venue, event.city]);
 }
 
+// A reviewed time conflict still has a date. Keep the library's slot on
+// disk for deduplication and archival, but never offer either clock to readers.
+export function publicTimeOverride(event: EventPageRecord) {
+  return event.timeNotice ? { timeNotice: event.timeNotice, time: null, endTime: null } : {};
+}
+
 /** Clockless exhibits get detail pages but sit outside the timed calendar. */
 export function isDatedEvent(event: EventPageRecord): boolean {
-  return Boolean(event.time || event.timedEntry === true);
+  return Boolean(event.time || event.timedEntry === true || event.timeNotice);
 }
 
 export function eventPagePool<T extends EventPageRecord>(

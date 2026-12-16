@@ -25,6 +25,7 @@ interface RawEvent {
   time?: string | null;
   endTime?: string | null;
   timedEntry?: boolean;
+  timeNotice?: string;
   ongoing?: boolean;
   venue?: string | null;
   address?: string | null;
@@ -165,7 +166,7 @@ const dayLabel = new Date(`${event.date}T12:00:00Z`).toLocaleDateString("en-US",
   year: "numeric",
 });
 
-const timeLabel = event.endTime && event.time ? `${event.time}–${event.endTime}` : event.time ?? "";
+const timeLabel = event.timeNotice || (event.endTime && event.time ? `${event.time}–${event.endTime}` : event.time ?? "");
 const metaPlace = (isVirtual ? ["Online", event.venue] : [event.venue, cityName]).filter(Boolean);
 
 // <title> uncapped ran long on most events — drop the year (redundant with the
@@ -255,6 +256,7 @@ const calendarUrl = buildGoogleCalendarUrl({
   time: event.time,
   endTime: event.endTime,
   timedEntry: event.timedEntry,
+  timeNotice: event.timeNotice,
   ongoing: event.ongoing,
   venue: event.venue,
   address: event.address,
@@ -387,6 +389,14 @@ const showDesc = longDesc && longDesc !== blurb && !blurb.startsWith(longDesc.sl
     )}
   </p>
 
+  {event.timeNotice && event.attendanceNote && (
+    <p class="cal-detail-copy" data-attendance-note={event.attendanceStatus}>
+      {event.attendanceNote} {event.url && (
+        <a class="evx-source" href={event.url} rel="noopener noreferrer">{event.source || "Official listing"} <span aria-hidden="true">↗</span></a>
+      )}
+    </p>
+  )}
+
   {imageUrl && (
     <figure class="evx-photo">
       <img
@@ -430,7 +440,7 @@ const showDesc = longDesc && longDesc !== blurb && !blurb.startsWith(longDesc.sl
       data-attendance-note={event.attendanceNote && longDesc.includes(event.attendanceNote) ? event.attendanceStatus : undefined}
     >{longDesc}</p>
   )}
-  {event.attendanceNote && !longDesc.includes(event.attendanceNote) && (
+  {!event.timeNotice && event.attendanceNote && !longDesc.includes(event.attendanceNote) && (
     <p class="cal-detail-copy cal-detail-copy--secondary" data-attendance-note={event.attendanceStatus}>{event.attendanceNote}</p>
   )}
 
@@ -581,6 +591,11 @@ const showDesc = longDesc && longDesc !== blurb && !blurb.startsWith(longDesc.sl
     padding-bottom: 22px;
     font-size: 16px;
     line-height: 1.5;
+  }
+  .evx-source {
+    color: var(--sb-accent-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
   .evx-meta-time {
     color: var(--sb-ink);

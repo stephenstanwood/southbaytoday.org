@@ -24,7 +24,7 @@ import openNowCandidatesJson from "../../data/south-bay/open-now-candidates.json
 import { isOpenNowVenue } from "./openNowVenue.mjs";
 import { isVirtualEvent } from "./eventFilters.mjs";
 import { isEventPublishable } from "./eventOccurrence.mjs";
-import { isDatedEvent } from "./eventPagePool";
+import { isDatedEvent, publicTimeOverride } from "./eventPagePool";
 import { eventPermalink } from "./eventPermalinks";
 import { addDaysIso } from "./timeHelpers";
 import type { SchemaEventRecord } from "./eventSchema";
@@ -76,6 +76,7 @@ export type CityEvent = {
   time: string | null;
   endTime: string | null;
   timedEntry: boolean;
+  timeNotice?: string;
   venue: string | null;
   category: string;
   cost: string | null;
@@ -214,6 +215,7 @@ type RawEvent = SchemaEventRecord & {
   kidFriendly?: boolean;
   ongoing?: boolean;
   timedEntry?: boolean;
+  timeNotice?: string;
 };
 
 /** The event list paints from a compact city slice in the static HTML. */
@@ -231,6 +233,7 @@ export function getCityEvents(cityId: string, cityName: string, buildDayPt: stri
     events.push({
       id: event.id, title: event.title, date: event.date,
       time: event.time ?? null, endTime: event.endTime ?? null, timedEntry: event.timedEntry === true,
+      ...publicTimeOverride(event),
       venue: event.venue ?? null, category: event.category ?? "", cost: event.cost ?? null,
       url: event.url ?? null, eventPageUrl, source: event.source ?? "",
       kidFriendly: event.kidFriendly === true, virtual: isVirtualEvent(event),

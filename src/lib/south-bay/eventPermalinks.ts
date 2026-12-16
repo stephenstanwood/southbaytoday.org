@@ -1,7 +1,7 @@
 // Server-only. Pass the resolved URL to client views with their existing event data.
 import upcomingData from "../../data/south-bay/upcoming-events.json";
 import archiveData from "../../data/south-bay/events-archive.json";
-import { eventOccurrenceKey, eventPagePool, type EventPageRecord } from "./eventPagePool";
+import { eventOccurrenceKey, eventPagePool, publicTimeOverride, type EventPageRecord } from "./eventPagePool";
 import { buildEventSlugs, type SluggableEvent } from "./eventSlug";
 import { displayEventBlurb, isStanfordVenue } from "./eventBlurbStyle.mjs";
 
@@ -18,6 +18,7 @@ const archived = (archiveData as { events?: SnapshotEvent[] }).events ?? [];
 function buildListingIndex(todayPt: string) {
   const events = eventPagePool(current, archived, todayPt).map((event) => ({
     ...event,
+    ...publicTimeOverride(event),
     locality: event.locality || (isStanfordVenue(event) ? "Stanford" : null),
     blurb: displayEventBlurb(event),
   }));

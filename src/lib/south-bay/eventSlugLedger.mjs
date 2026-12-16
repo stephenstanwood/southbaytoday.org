@@ -63,7 +63,7 @@ export function snapshotEvent(e) {
     if (value !== undefined && value !== null && value !== "") out[field] = value;
   }
   // Retaining an old URL must not retain a kickoff the source says is TBA.
-  if (isEventExplicitlyInactive(e) || hasUnconfirmedStartTime(e) || hasUnconfirmedOccurrenceDate(e) || isNonEventOffer(e)) {
+  if (e.timeNotice || isEventExplicitlyInactive(e) || hasUnconfirmedStartTime(e) || hasUnconfirmedOccurrenceDate(e) || isNonEventOffer(e)) {
     delete out.time;
     delete out.endTime;
   }

@@ -92,6 +92,7 @@ export interface UpcomingEvent {
   kidFriendly: boolean;
   ongoing?: boolean;
   timedEntry?: boolean;
+  timeNotice?: string;
   virtual?: boolean;
   registration?: "none" | "required" | "appointment-only" | "full" | "closed" | null;
   registrationClosesBy?: string | null;
@@ -423,7 +424,7 @@ function UpcomingEventCard({
   const photo = eventPhotoSources(event, venuePhoto, { thumbnail: true }).find(url => !failedPhotos.includes(url));
   const stockCredit = stockPhotoByUrl(photo);
   const regLabel = registrationLabel(event);
-  const timeLabel = event.time ? formatTimeRange(event.time, event.endTime, event.category === "sports") : null;
+  const timeLabel = event.timeNotice || formatTimeRange(event.time, event.endTime, event.category === "sports");
   const dateChip = showDate && event.displayDate ? event.displayDate : null;
   const hasWhen = Boolean(dateChip || timeLabel || recurring);
 
@@ -572,7 +573,11 @@ function UpcomingEventCard({
             <MakeItADayButton key={String(kids)} eventId={event.id} city={event.city} date={event.date} kids={kids} />
           )}
           <DirectionsButton event={event} />
-          <AddToCalendarButton event={event} />
+          {event.timeNotice && event.url ? (
+            <a className="sb-btn sb-btn--quiet sb-event-action" href={event.url} target="_blank" rel="noopener noreferrer">
+              Official listing <span aria-hidden="true">↗</span>
+            </a>
+          ) : <AddToCalendarButton event={event} />}
         </div>
       </div>
     </article>
@@ -629,6 +634,7 @@ function AddToCalendarButton({ event }: { event: UpcomingEvent }) {
     endTime: event.endTime,
     ongoing: event.ongoing,
     timedEntry: event.timedEntry,
+    timeNotice: event.timeNotice,
     venue: event.venue,
     address: event.address,
     city: event.city,
@@ -927,7 +933,7 @@ export default function EventsView({ buildDayPt, initialEvents, initialEventCoun
     () => (feed?.events ?? []).map(normalizeEventForDisplay),
     [feed],
   );
-  const upcomingEvents = useMemo(() => allEvents.filter((e) => Boolean(e.time || e.timedEntry)), [allEvents]);
+  const upcomingEvents = useMemo(() => allEvents.filter((e) => Boolean(e.time || e.timedEntry || e.timeNotice)), [allEvents]);
   const ongoingEvents = useMemo(
     () => allEvents.filter((e) => e.ongoing && !e.time && !e.timedEntry && isOngoingExhibitEvent(e)),
     [allEvents],

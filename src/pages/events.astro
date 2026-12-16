@@ -3,6 +3,7 @@ import SignalShell from "../layouts/SignalShell.astro";
 import type { UpcomingEvent } from "../components/south-bay/views/EventsView";
 import { CITIES } from "../lib/south-bay/cities";
 import { parseClockTime } from "../lib/south-bay/calendarLink";
+import { isDatedEvent } from "../lib/south-bay/eventPagePool";
 import { eventListJsonLd } from "../lib/south-bay/eventSchema";
 import { buildEventsPayload } from "../lib/south-bay/eventsFeed";
 import { ptMinutesNow } from "../lib/south-bay/timeHelpers";
@@ -13,7 +14,7 @@ const now = new Date();
 const todayPt = todayPT(now);
 const cityNames = new Map<string, string>(CITIES.map((c) => [c.id, c.name]));
 const todaysEvents = buildEventsPayload(0, todayPt).events
-  .filter((event) => event.date === todayPt && (event.time || event.timedEntry)) as unknown as UpcomingEvent[];
+  .filter((event) => event.date === todayPt && isDatedEvent(event)) as unknown as UpcomingEvent[];
 const nowMins = ptMinutesNow(now);
 const initialEvents = todaysEvents
   .map((event) => {

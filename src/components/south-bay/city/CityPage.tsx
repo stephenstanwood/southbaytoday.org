@@ -218,7 +218,7 @@ function CityCampsPointer({ camps, cityName }: {
 // ── Event Row ──
 
 function EventRow({ event }: { event: CityEvent }) {
-  const time = event.timedEntry ? "Timed entry" : formatTimeRange(event.time, event.endTime);
+  const time = event.timeNotice || (event.timedEntry ? "Timed entry" : formatTimeRange(event.time, event.endTime));
   const emoji = CAT_EMOJI[event.category] ?? "📅";
   // A bare venue on a city page reads as "here, in this city" — say Online
   // first when the event has no physical location.

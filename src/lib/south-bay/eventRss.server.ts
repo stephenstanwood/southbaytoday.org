@@ -65,7 +65,7 @@ export function eventRss(city?: CityConfig): Response {
         .map((e) => {
           const where = [e.venue, e.city ? cityNames.get(e.city) : null].filter(Boolean).join(", ");
           const link = `${SITE}/event/${e.slug}`;
-          return `<li>${esc(e.time || "Timed entry")} — <a href="${esc(link)}">${esc(e.title ?? "")}</a>${where ? ` (${esc(where)})` : ""}</li>`;
+          return `<li>${esc(e.timeNotice || e.time || "Timed entry")} — <a href="${esc(link)}">${esc(e.title ?? "")}</a>${where ? ` (${esc(where)})` : ""}</li>`;
         })
         .join("");
       const more = events.length > 12 ? `<p>…and ${events.length - 12} more on the full listing.</p>` : "";
