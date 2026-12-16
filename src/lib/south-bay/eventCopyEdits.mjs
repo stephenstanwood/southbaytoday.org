@@ -7752,6 +7752,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        /^Make a dried flower ornament in a hands-on workshop for kids ages (\d+) and up at the bookstore\.$/g,
+        "Kids ages $1 and up can make an ornament with dried flowers at the bookstore.",
+      ],
+      [
         "Hear author Claire Wrenn Bobrow read her new picture book, Party Pony!, about a pony who has grown tired of parties.",
         "Hear author Claire Wrenn Bobrow read her new picture book \"Party Pony!\" and find out why the pony has grown tired of parties.",
       ],
@@ -16385,6 +16389,11 @@ export function polishReviewedEventCopy(event) {
         && next.description.includes("applications are reviewed")) {
       next.blurb = `Apply for free one-on-one reading help at ${next.venue}. The library offers the program for grades 1–3 and recommends it for grades 2 and 3.`;
     }
+  }
+  if (next.source === "San Jose Public Library" && next.title === "AI Tech Night for Families"
+      && next.blurb === "Try hands-on activities that show how artificial intelligence works, including how it is trained and where it appears in daily life."
+      && next.description?.includes("Together, they'll train a simple machine learning (ML) model,")) {
+    next.blurb = "Families can train a simple machine learning model and see how everyday tools use AI.";
   }
   if (next.source === "San Jose Public Library" && next.title === "Drop In for Tinkercad 3D Printing"
       && typeof next.description === "string"

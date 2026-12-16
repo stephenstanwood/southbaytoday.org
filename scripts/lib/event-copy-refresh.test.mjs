@@ -12,6 +12,44 @@ import { eventSlugBase } from "../../src/lib/south-bay/eventSlug.ts";
 import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFacts.mjs";
 import { correctSccLibraryAccessibilityContact, libraryEventDetails } from "./library-event-details.mjs";
 
+test("the bookstore workshop preview leads with the age in the supplied copy", () => {
+  const event = {
+    source: "Linden Tree Books", title: "Dried Flower Ornament Workshop, ages 8+", registration: "required",
+    blurb: "Make a dried flower ornament in a hands-on workshop for kids ages 8 and up at the bookstore.",
+  };
+  const reviewed = { ...event, blurb: "Kids ages 8 and up can make an ornament with dried flowers at the bookstore." };
+  assert.deepEqual(polishReviewedEventCopy(event), reviewed);
+  assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
+  const older = { ...event, title: event.title.replace("8+", "10+"), blurb: event.blurb.replace("ages 8", "ages 10") };
+  assert.deepEqual(polishReviewedEventCopy(older), { ...older, blurb: reviewed.blurb.replace("ages 8", "ages 10") });
+  for (const change of [{ source: "Other" }, { blurb: "Make an ornament at the bookstore." }]) {
+    const updated = { ...event, ...change };
+    assert.deepEqual(polishReviewedEventCopy(updated), updated);
+  }
+});
+
+test("the family AI preview names the activity only while the library describes it", () => {
+  const event = {
+    source: "San Jose Public Library", title: "AI Tech Night for Families", registration: "required",
+    description: "Families will explore how artificial intelligence (AI) works and how people use it in everyday tools. " +
+      "Together, they'll train a simple machine learning (ML) model, look for algorithmic bias, and discuss datasets, " +
+      "digital safety, and responsible technology use. No programming experience is needed. The program is free, " +
+      "and all materials are provided. Registration closes at midnight between December 16 and 17.",
+    attendanceNote: "Registration closes at midnight between December 16 and 17.",
+    blurb: "Try hands-on activities that show how artificial intelligence works, including how it is trained and where it appears in daily life.",
+  };
+  const reviewed = { ...event, blurb: "Families can train a simple machine learning model and see how everyday tools use AI." };
+  assert.deepEqual(polishReviewedEventCopy(event), reviewed);
+  assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
+  for (const change of [
+    { source: "Other" }, { title: "AI for Teachers" }, { blurb: "Explore AI with your family." },
+    { description: "A librarian will demonstrate how to train a simple machine learning (ML) model." },
+  ]) {
+    const updated = { ...event, ...change };
+    assert.deepEqual(polishReviewedEventCopy(updated), updated);
+  }
+});
+
 test("cached San José reading previews keep the library's choice of volunteer or staff member", () => {
   for (const session of [
     {
