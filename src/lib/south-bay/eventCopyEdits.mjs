@@ -532,6 +532,12 @@ function appendedNoteEdits(original, reviewed) {
 
 const CUPERTINO_HIKE_SIGNUP = "Everyone must register. Children must be accompanied by an adult.";
 
+// Both the city and the theater publish this Campbell performance.
+const CAMPBELL_NUTCRACKER_PREVIEW = [
+  "Watch World Ballet Company dancers perform The Nutcracker on stage in Campbell, a seasonal ballet for the whole family.",
+  'In Campbell, World Ballet Company dancers perform "The Nutcracker," a holiday ballet for the whole family.',
+];
+
 const EDITS = {
   "The Tech Interactive": {
     title: [
@@ -781,6 +787,7 @@ const EDITS = {
   },
   "San Jose Public Library": {
     title: [
+      [/^Santa Clara County Bookclub Meetup$/g, "Santa Clara County Book Club Meetup"],
       ["Cancer Awareness // Respira, Relájate y Renueva", "Cancer Awareness / Respira, Relájate y Renueva"],
       [/^Game on at the Library$/g, "Game On at the Library"],
       [/^Citizenship Study Group \(In-person\)$/g, "Citizenship Study Group (In Person)"],
@@ -981,6 +988,59 @@ const EDITS = {
     description: [
       SJPL_EDENVALE_CAPACITY_EDIT,
       SJPL_GRAHAM_CRACKER_STATION_EDIT,
+      [
+        "Santa and Mrs. Claus are making a special appearance at the West Valley Branch Library and all are welcome to join in the festivities! " +
+          "Bring your cameras to capture the holiday magic and have your Christmas wishes ready to share with him.",
+        "Everyone is welcome to meet Santa and Mrs. Claus at West Valley Branch Library. Bring a camera for photos and share your Christmas wishes with Santa.",
+      ],
+      [
+        /Please note that Santa will need to return to his workshop at (\d{1,2}(?::\d{2})? p\.m\.) and will try to accommodate as many children as possible\. In addition to visiting with Santa, children will also be able to enjoy a fun winter craft\./g,
+        "Santa will try to see as many children as possible before he returns to his workshop at $1 Children can also make a winter craft.",
+      ],
+      [
+        /Generously sponsored by the Friends of the West Valley Branch Library\. #sjplsantavisit$/g,
+        "The Friends of the West Valley Branch Library sponsor the event.",
+      ],
+      [
+        /Join us for our monthly book club[.!] We meet to discuss a selected book, alternating between fiction and non-fiction\./g,
+        "Our monthly book club alternates between fiction and nonfiction.",
+      ],
+      ["Our members are educated, open-minded, and respect one another's diverse viewpoints.", "Our members are educated and open-minded, and they respect one another's viewpoints."],
+      ["For our full reading list, ratings, and more details, visit: ", "For our full reading list, ratings, and more details, visit "],
+      [
+        "Join us in getting creative at Alviso Branch Library this Saturday! Each session, create with a variety of materials while expressing yourself. " +
+          "All supplies provided. On this day, we will have a variety of Holiday/Christmas crafts for you to enjoy such as beaded trees, cutout snowflakes, ornament making, and more!",
+        "Join us at Alviso Branch Library this Saturday for holiday crafts, including Christmas projects. " +
+          "Make beaded trees, cut out snowflakes, or create ornaments. The library provides all the supplies.",
+      ],
+      [
+        "Join us at Vineland Branch Library for some adult-only craft time. Activities will change each month. " +
+          "This month's project is Kinusaiga (Japanese fabric collages). Simple templates will be provided or you can bring your own printout.",
+        "Vineland Branch Library offers a different craft each month for adults only. This month, make a Japanese fabric collage using the Kinusaiga technique. " +
+          "Use one of the simple templates provided or bring your own printout.",
+      ],
+      [/The foam squares will be (\d+)"x(\d+)"\./g, "Each foam square measures $1 by $2 inches."],
+      ["No registration but space/supplies are limited.", "No registration is required, but space and supplies are limited."],
+      [
+        "Join us for a volunteer-led hour of family friendly board games on the third Sunday of every month.",
+        "Volunteers lead an hour of family-friendly board games on the third Sunday of every month.",
+      ],
+      [
+        "The library will have games on hand, but participants are also welcome to bring their own games to play at the library. Please bring games that are appropriate for all ages. If you prefer jigsaw puzzles, they will be available too!",
+        "Play one of the library's games or bring a game suitable for all ages. Jigsaw puzzles are also available.",
+      ],
+      [
+        /^Volunteer away your library fines at a rate of (\$\d+(?:\.\d{2})?) per hour while helping the library maintain a clean and welcoming environment\./g,
+        SJPL_BRANCH_BUDDY_CREDIT,
+      ],
+      [
+        /Requirements: Must be able to commit to the (\d+)-minute session\. Anyone under the age of (\d+) must volunteer alongside a parent\/guardian\. No experience or special skills necessary\./g,
+        "Volunteers must commit to the full $1-minute session. Anyone under $2 must volunteer with a parent or guardian. No experience or special skills are required.",
+      ],
+      [
+        /Join us for a self-learning workshop where you'll use iPads to control and play with fun robots\. Kids will learn the basics of programming commands and how to make a robot complete simple tasks\. This program is intended for kids aged (\d+)[-–](\d+) \(elementary school\)\./g,
+        "In this self-guided workshop, elementary school students ages $1–$2 use iPads to control robots. They'll learn basic programming commands to make the robots perform simple tasks.",
+      ],
       [
         "Santa will be making a special appearance at the library to hear from all the children visiting. " +
           "Have your Christmas wishes ready to share with him. " +
@@ -6557,6 +6617,42 @@ const EDITS = {
       [/(học sinh lớp \d+)-(\d+)(?= sẽ học cách tạo ảnh ghép kỹ thuật số)/g, "$1–$2"],
     ],
     blurb: [
+      [
+        "Join a monthly book club discussion of a selected book, with picks alternating between fiction and non-fiction.",
+        "Discuss a different book each month. The club alternates between fiction and nonfiction.",
+      ],
+      [
+        /Make a Kinusaiga fabric collage on a (\d+)-inch foam square, using a simple template or your own printout, in an adults-only craft session\./g,
+        "Adults can make a Kinusaiga fabric collage on a $1-inch foam square. Use a simple template or bring your own printout.",
+      ],
+      [
+        "Play family-friendly board games from the library's collection or bring your own, at a volunteer-led session open to all ages.",
+        "Play board games from the library's collection or bring your own. Volunteers lead this session for all ages.",
+      ],
+      [
+        /Work off your library fines by volunteering for a (\d+)-minute shift helping keep the library tidy\./g,
+        "Earn credit toward your fines by helping clean the library for $1 minutes.",
+      ],
+      [
+        /Use iPads to control Dash robots and learn basic programming commands that make them complete simple tasks, in a workshop for ages (\d+)[-–](\d+)\./g,
+        "Kids ages $1–$2 can use iPads to program Dash robots to perform simple tasks.",
+      ],
+      [
+        "Move through an hour of Tai Chi exercises aimed at strength, flexibility, balance, and aerobic conditioning, in a class for seniors.",
+        "Join other seniors for an hour of tai chi exercises focused on strength, flexibility, balance, and aerobic conditioning.",
+      ],
+      [
+        "Learn basic yoga routines and meditation at the Almaden Library, working on flexibility and relaxation, with walk-ins welcome and no registration needed.",
+        "Practice yoga and meditation at Almaden Library to build flexibility and relax. Walk-ins are welcome, and no registration is needed.",
+      ],
+      [
+        "Move through a slow-paced Vinyasa yoga class led by Alicia, combining mindful movement, body awareness and relaxation.",
+        "Alicia leads a slow-paced Vinyasa yoga class that combines mindful movement, body awareness, and relaxation.",
+      ],
+      [
+        "Build a Marble Run, race friends' marbles through the course, and engineer structures with Picasso Tiles.",
+        "Build a Marble Run and race marbles with friends. You can also build structures with Picasso Tiles.",
+      ],
       // Hillview identifies a tech mentor but doesn't specify volunteer or staff.
       // https://sjpl.bibliocommons.com/events/6ad13d3afee2d21deb238fea
       [
@@ -7158,6 +7254,10 @@ const EDITS = {
       ["Pair up with a teen reading coach for one-on-one practice as a grades TK-5 reading buddy.", "Students in grades TK-5 can pair up with a teen reading coach for one-on-one reading practice."],
       ["at Hillview Library; bring your own mat, no registration needed.", "at Hillview Library; bring your own mat. No registration needed."],
       ["create art alongside other kids, no registration needed.", "create art alongside other kids; no registration needed."],
+      [
+        "Grab supplied tools and craft materials to create art alongside other kids; no registration needed.",
+        "Make art with other kids. The library provides tools and materials. No registration is needed.",
+      ],
       [/^Join stories, songs\b/g, "Join us for stories, songs"],
       [
         "Join us for stories, songs, rhymes, and movement activities with the whole family at Stay & Play storytime.",
@@ -7727,6 +7827,15 @@ const EDITS = {
   },
   "Linden Tree Books": {
     description: [
+      [
+        /A perfect holiday activity for kids with local flower farmer Beth Sevilla! Make (\d+[-–]\d+) ornaments to take home just in time for the holiday season\./g,
+        "Join local flower farmer Beth Sevilla to make $1 holiday ornaments to take home.",
+      ],
+      ["with strawflowers, holiday baubles and ribbon", "with strawflowers, holiday baubles, and ribbon"],
+      [
+        /Ages (\d+)\+, and we'll provide all the supplies\. Parents are welcome to drop off\./g,
+        "The workshop is for children ages $1 and up. All supplies are provided. Parents may drop off their children.",
+      ],
       ["Draw-OFF!", "draw-off!"],
       ["When people grab her wheelchair, to push her", "When people grab her wheelchair to push her"],
       ["(lots of laughter!) —gather around and enjoy", "(lots of laughter!) — gather around and enjoy"],
@@ -7767,6 +7876,10 @@ const EDITS = {
   },
   "Kepler's Books": {
     description: [
+      [
+        "But in Life Beyond Measure, bestselling author Pulitzer Prize-winning science journalist, Ed Yong, coaxes us from our own existence to explore the world as other creatures—on their own awe-inspiring terms.",
+        'In "Life Beyond Measure," bestselling author and Pulitzer Prize-winning science journalist Ed Yong invites us to see the world as other creatures do.',
+      ],
       ["The Eq School", "The EQ School"],
       [
         "In Deep Unlearning, Timnit Gebru, one of the most prominent voices in the world speaking truth to power, chronicles",
@@ -7871,6 +7984,8 @@ const EDITS = {
       ],
     ],
     blurb: [
+      ["talk with Angie Coiro about Life Beyond Measure and how", 'talk with Angie Coiro about "Life Beyond Measure" and how'],
+      ["discuss his debut novel Storm from a Distant Country, a story", 'discuss his debut novel, "Storm from a Distant Country," a story'],
       [
         "Meet Karen Joy Fowler as she talks with Yangsze Choo about Otter Music, her novel of a marine researcher on the Santa Cruz coast.",
         "Meet Karen Joy Fowler as she discusses her novel \"Otter Music\" with Yangsze Choo. The story follows a marine researcher on the Santa Cruz coast.",
@@ -8195,6 +8310,7 @@ const EDITS = {
       [/\bGg Orchestra\b/g, "GG Orchestra"],
     ],
     blurb: [
+      CAMPBELL_NUTCRACKER_PREVIEW,
       [
         "Watch current cast members of the Emmy-nominated TV show Whose Line Is It Anyway? perform their live improv tour at Heritage Theatre.",
         'See current cast members of the Emmy-nominated TV show "Whose Line Is It Anyway?" perform live improv at Heritage Theatre.',
@@ -10932,6 +11048,14 @@ const EDITS = {
     ],
     description: [
       [/\b(December \d{1,2}: \d{1,2}:\d{2})-\s+(\d{1,2}:\d{2}) pm\./gi, "$1–$2 PM."],
+      [
+        /While this storytime will be geared towards those older than (\d+) years, all ages are welcome!/g,
+        "Storytime is designed for children older than $1, but all ages are welcome.",
+      ],
+      [
+        "Meet at the library to hang out and share your love of Pokémon by playing Pokémon Trading Card games. Don't know how to play? No worries; we'll learn together. All skill levels welcome.",
+        "Meet other Pokémon fans and play the Pokémon Trading Card Game. All skill levels are welcome. New players can learn together.",
+      ],
       ["Participants will have tablespace to", "Participants will have table space to"],
       ["a reading of her book, Yalda Night!", 'a reading of her book "Yalda Night!"'],
       [
@@ -11801,6 +11925,14 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Sing, rhyme, and hear stories with Librarian Jennifer and Rocky Raccoon at Children's Library's storytime.",
+        "Sing, rhyme, and listen to stories with Librarian Jennifer and Rocky Raccoon at Children's Library.",
+      ],
+      [
+        /Play Pokémon Trading Card games with other fans ages (\d+)[-–](\d+), and learn the rules together if you're new\./g,
+        "Play the Pokémon Trading Card Game with other fans ages $1–$2. New players can learn the rules together.",
+      ],
+      [
         "Sew a festive holiday placemat in this workshop for advanced beginner to advanced sewists.",
         "Learn to sew a holiday placemat. This workshop is for advanced beginners and those with more sewing experience.",
       ],
@@ -12125,10 +12257,7 @@ const EDITS = {
     ],
     blurb: [
       ["World Ballet Company perform The Nutcracker on", 'World Ballet Company perform "The Nutcracker" on'],
-      [
-        "Watch World Ballet Company dancers perform The Nutcracker on stage in Campbell, a seasonal ballet for the whole family.",
-        'In Campbell, World Ballet Company dancers perform "The Nutcracker," a holiday ballet for the whole family.',
-      ],
+      CAMPBELL_NUTCRACKER_PREVIEW,
     ],
   },
   "SVLG": {
@@ -12478,6 +12607,10 @@ const EDITS = {
       [/^Ages (\d+)\+; select the afternoon teen\/adult workshop when registering\.$/g, "Ages $1+. When registering, choose the afternoon workshop for teens and adults."],
     ],
     blurb: [
+      [
+        "Learn how to gather and record family information and how to document and evaluate sources, in a free in-person beginner genealogy class.",
+        "In this free, in-person genealogy class for beginners, learn to gather and record family information and to document and evaluate sources.",
+      ],
       [
         /Read aloud to a quiet therapy pet, a practice session for kids in grades K-(\d+) with limited reservable time slots\./g,
         "Kids in grades K–$1 can read aloud to a quiet therapy pet. Space is limited, so reserve a time slot.",
@@ -13127,6 +13260,11 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "A free beginner class on the foundational principles of genealogy research, including how to gather and record information and how to document and evaluate sources. In-person only; registration is required, and genealogists of all experience levels are welcome.",
+        "This free class covers the basics of genealogy research. Learn how to gather and record information and how to document and evaluate sources. " +
+          "The class meets in person only. Registration is required. Genealogists of all experience levels are welcome.",
+      ],
       [
         /^Final event of the (\d{4}) Makers Market pilot series, with local makers and artists selling handmade items and holiday gifts on the Castro Street Pedestrian Mall\./g,
         "The $1 Makers Market pilot series wraps up on the Castro Street Pedestrian Mall. Local makers and artists will sell handmade items and holiday gifts.",
@@ -16070,7 +16208,8 @@ export function polishReviewedEventCopy(event) {
         .replace("Everyone attending needs a ticket and must be present to get one.",
           "Everyone attending, regardless of age, needs a ticket and must be present to get one.");
       if (next.description.includes(tickets)) next.attendanceNote = tickets;
-      if (next.title === "Family Storytime" && next.attendanceNote === LIBRARY_CAPACITY + " " + SJPL_STORYTIME_ENTRY) {
+      if (["Family Storytime", "Family Storytime & Stay and Play"].includes(next.title)
+          && next.attendanceNote === LIBRARY_CAPACITY + " " + SJPL_STORYTIME_ENTRY) {
         next.description = next.description.replace(LIBRARY_CAPACITY + " " + SJPL_DESK_TICKET_COPY, next.attendanceNote);
       }
     }

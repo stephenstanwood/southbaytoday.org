@@ -1,0 +1,752 @@
+{
+  "baseRevision": "66efd1bc9bf3b6e51d44b2b7536c69e0ef4b94f2",
+  "priorPhraseEdits": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Join us for our monthly book club! We meet to discuss a selected book, alternating between fiction and non-fiction.",
+      "after": "Our monthly book club alternates between fiction and nonfiction."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Our members are educated, open-minded, and respect one another's diverse viewpoints.",
+      "after": "Our members are educated and open-minded, and they respect one another's viewpoints."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "For our full reading list, ratings, and more details, visit: ",
+      "after": "For our full reading list, ratings, and more details, visit "
+    }
+  ],
+  "cases": [
+    {
+      "source": "Linden Tree Books",
+      "field": "description",
+      "refreshed": "A perfect holiday activity for kids with local flower farmer Beth Sevilla! Make 2–3 ornaments to take home just in time for the holiday season. Decorate a tiny wreath with strawflowers, holiday baubles and ribbon, then fill a clear ornament with dried flowers. Ages 8+, and we'll provide all the supplies. Parents are welcome to drop off.",
+      "reviewed": "Join local flower farmer Beth Sevilla to make 2–3 holiday ornaments to take home. Decorate a tiny wreath with strawflowers, holiday baubles, and ribbon, then fill a clear ornament with dried flowers. The workshop is for children ages 8 and up. All supplies are provided. Parents may drop off their children.",
+      "events": [
+        {
+          "id": "989cfd7f3e0a",
+          "title": "Dried Flower Ornament Workshop, ages 8+",
+          "venue": "Linden Tree Books",
+          "date": "2026-12-18",
+          "time": "10:30 AM",
+          "endTime": null,
+          "url": "https://www.lindentreebooks.com/service/ornament-workshop-for-kids/",
+          "registration": "required",
+          "attendanceNote": "Register through the bookstore's workshop form. The $60 fee per child covers supplies."
+        }
+      ]
+    },
+    {
+      "source": "Kepler's Books",
+      "field": "description",
+      "refreshed": "We tend to think of the human scale as life's default. But in Life Beyond Measure, bestselling author Pulitzer Prize-winning science journalist, Ed Yong, coaxes us from our own existence to explore the world as other creatures—on their own awe-inspiring terms. Join us to hear him discuss his dazzling new book.",
+      "reviewed": "We tend to think of the human scale as life's default. In \"Life Beyond Measure,\" bestselling author and Pulitzer Prize-winning science journalist Ed Yong invites us to see the world as other creatures do. Join us to hear him discuss his dazzling new book.",
+      "events": [
+        {
+          "id": "keplersbooks-badb3378a3595659",
+          "title": "This Is Now with Angie Coiro: Ed Yong",
+          "venue": "Kepler's Books",
+          "date": "2027-04-16",
+          "time": "6:00 PM",
+          "endTime": "7:00 PM",
+          "url": "https://www.keplers.org/upcoming-events-internal/ed-yong"
+        }
+      ]
+    },
+    {
+      "source": "Kepler's Books",
+      "field": "blurb",
+      "refreshed": "Hear Pulitzer Prize-winning science journalist Ed Yong talk with Angie Coiro about Life Beyond Measure and how other creatures experience the world.",
+      "reviewed": "Hear Pulitzer Prize-winning science journalist Ed Yong talk with Angie Coiro about \"Life Beyond Measure\" and how other creatures experience the world.",
+      "events": [
+        {
+          "id": "keplersbooks-badb3378a3595659",
+          "title": "This Is Now with Angie Coiro: Ed Yong",
+          "venue": "Kepler's Books",
+          "date": "2027-04-16",
+          "time": "6:00 PM",
+          "endTime": "7:00 PM",
+          "url": "https://www.keplers.org/upcoming-events-internal/ed-yong"
+        }
+      ]
+    },
+    {
+      "source": "Kepler's Books",
+      "field": "blurb",
+      "refreshed": "Hear Stanford professor Yasser El-Sayed discuss his debut novel Storm from a Distant Country, a story about yearning for connection and a place to call home.",
+      "reviewed": "Hear Stanford professor Yasser El-Sayed discuss his debut novel, \"Storm from a Distant Country,\" a story about yearning for connection and a place to call home.",
+      "events": [
+        {
+          "id": "keplersbooks-509269b9d0eb9caf",
+          "title": "Yasser El-Sayed with Chia-Chia Lin",
+          "venue": "Kepler's Books",
+          "date": "2027-01-21",
+          "time": "6:00 PM",
+          "endTime": "7:00 PM",
+          "url": "https://www.keplers.org/upcoming-events-internal/el-sayed"
+        }
+      ]
+    },
+    {
+      "source": "Heritage Theatre",
+      "field": "blurb",
+      "refreshed": "Watch World Ballet Company dancers perform The Nutcracker on stage in Campbell, a seasonal ballet for the whole family.",
+      "reviewed": "In Campbell, World Ballet Company dancers perform \"The Nutcracker,\" a holiday ballet for the whole family.",
+      "events": [
+        {
+          "id": "heritage-51e7fade9187c393",
+          "title": "World Ballet Company: The Nutcracker",
+          "venue": "Heritage Theatre",
+          "date": "2026-12-16",
+          "time": "7:00 PM",
+          "endTime": "9:00 PM",
+          "url": "https://www.heritagetheatre.org/events/world-ballet-company-the-nutcracker",
+          "attendanceNote": "Online tickets are $76.50–$126.50 including fees. Admission is for ages 2 and up. The performance runs 1 hour and 40 minutes, including intermission."
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Children of all ages and their families or caregivers can build early literacy skills through stories, songs, rhymes, fingerplays, and movement. After storytime, please stay and play with us! We'll have a selection of toys available to enjoy. Meet other families and have fun playing with new and old friends. Admission is free, but space is limited. Tickets are available at the desk 30 minutes before the program starts. Everyone attending needs a ticket and must be present to get one. This program was developed to align with the Early Education Quality Standards.",
+      "reviewed": "Children of all ages and their families or caregivers can build early literacy skills through stories, songs, rhymes, fingerplays, and movement. After storytime, please stay and play with us! We'll have a selection of toys available to enjoy. Meet other families and have fun playing with new and old friends. Admission is free, but space is limited. Seating is first come, first served. The library hands out a limited number of tickets at the information desk 30 minutes before storytime. Everyone needs a ticket and must be present to get one. This program was developed to align with the Early Education Quality Standards.",
+      "requiresText": {
+        "field": "attendanceNote",
+        "text": "Admission is free, but space is limited. Seating is first come, first served. The library hands out a limited number of tickets at the information desk 30 minutes before storytime. Everyone needs a ticket and must be present to get one."
+      },
+      "events": [
+        {
+          "id": "sjpl-6a945bd936204e08fbb85199",
+          "title": "Family Storytime & Stay and Play",
+          "venue": "Calabazas Library",
+          "date": "2026-12-19",
+          "time": "10:30 AM",
+          "endTime": "11:30 AM",
+          "url": "https://sjpl.bibliocommons.com/events/6a945bd936204e08fbb85199",
+          "attendanceNote": "Admission is free, but space is limited. Seating is first come, first served. The library hands out a limited number of tickets at the information desk 30 minutes before storytime. Everyone needs a ticket and must be present to get one."
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Santa and Mrs. Claus are making a special appearance at the West Valley Branch Library and all are welcome to join in the festivities! Bring your cameras to capture the holiday magic and have your Christmas wishes ready to share with him. Please note that Santa will need to return to his workshop at 4 p.m. and will try to accommodate as many children as possible. In addition to visiting with Santa, children will also be able to enjoy a fun winter craft. Free. No registration required. This event is part of the library's Winter Holidays and Christmas celebrations. Generously sponsored by the Friends of the West Valley Branch Library. #sjplsantavisit",
+      "reviewed": "Everyone is welcome to meet Santa and Mrs. Claus at West Valley Branch Library. Bring a camera for photos and share your Christmas wishes with Santa. Santa will try to see as many children as possible before he returns to his workshop at 4 p.m. Children can also make a winter craft. Free. No registration required. This event is part of the library's Winter Holidays and Christmas celebrations. The Friends of the West Valley Branch Library sponsor the event.",
+      "events": [
+        {
+          "id": "sjpl-6ae22b3696ec3a003add9b58",
+          "title": "Santa and Mrs. Claus Visit the Library",
+          "venue": "West Valley Library",
+          "date": "2026-12-19",
+          "time": "3:00 PM",
+          "endTime": "4:00 PM",
+          "url": "https://sjpl.bibliocommons.com/events/6ae22b3696ec3a003add9b58"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Learn basic yoga routines and meditation at the Almaden Library, working on flexibility and relaxation, with walk-ins welcome and no registration needed.",
+      "reviewed": "Practice yoga and meditation at Almaden Library to build flexibility and relax. Walk-ins are welcome, and no registration is needed.",
+      "events": [
+        {
+          "id": "sjpl-6b060daa3e2a5f0050f19724",
+          "title": "Community Yoga & Meditation",
+          "venue": "Almaden Library",
+          "date": "2026-12-19",
+          "time": "10:00 AM",
+          "endTime": "11:30 AM",
+          "url": "https://sjpl.bibliocommons.com/events/6b060daa3e2a5f0050f19724"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Move through a slow-paced Vinyasa yoga class led by Alicia, combining mindful movement, body awareness and relaxation.",
+      "reviewed": "Alicia leads a slow-paced Vinyasa yoga class that combines mindful movement, body awareness, and relaxation.",
+      "events": [
+        {
+          "id": "sjpl-6b0e2bb0213f6602f1f5bf72",
+          "title": "Vinyasa Flow Yoga",
+          "venue": "Berryessa Library",
+          "date": "2026-12-19",
+          "time": "4:30 PM",
+          "endTime": "5:30 PM",
+          "url": "https://sjpl.bibliocommons.com/events/6b0e2bb0213f6602f1f5bf72",
+          "attendanceNote": "Tickets and Participation: Free. No registration required. Space is limited to 10 attendees. Tickets will be available at the Information Desk 30 minutes before class begins, on a first-come, first-served basis."
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Build a Marble Run, race friends' marbles through the course, and engineer structures with Picasso Tiles.",
+      "reviewed": "Build a Marble Run and race marbles with friends. You can also build structures with Picasso Tiles.",
+      "events": [
+        {
+          "id": "sjpl-6b0f0b846aa6bd003a31aaf9",
+          "title": "STEM Fun: Builders Club",
+          "venue": "Vineland Library",
+          "date": "2026-12-20",
+          "time": "1:30 PM",
+          "endTime": "2:30 PM",
+          "url": "https://sjpl.bibliocommons.com/events/6b0f0b846aa6bd003a31aaf9"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "title",
+      "refreshed": "Santa Clara County Bookclub Meetup",
+      "reviewed": "Santa Clara County Book Club Meetup",
+      "events": [
+        {
+          "id": "sjpl-69a0a59281b67dfe32a91ca6",
+          "title": "Santa Clara County Bookclub Meetup",
+          "venue": "Tully Library",
+          "date": "2026-12-19",
+          "time": "10:15 AM",
+          "endTime": "12:00 PM",
+          "url": "https://sjpl.bibliocommons.com/events/69a0a59281b67dfe32a91ca6"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Join us for our monthly book club. We meet to discuss a selected book, alternating between fiction and non-fiction. We typically gather on the third Saturday of each month at 10:15 a.m. Our members are educated, open-minded, and respect one another's diverse viewpoints. Come with questions and thoughts to share! For our full reading list, ratings, and more details, visit: https://bit.ly/TullyBC. No registration needed.",
+      "reviewed": "Our monthly book club alternates between fiction and nonfiction. We typically gather on the third Saturday of each month at 10:15 a.m. Our members are educated and open-minded, and they respect one another's viewpoints. Come with questions and thoughts to share! For our full reading list, ratings, and more details, visit https://bit.ly/TullyBC. No registration needed.",
+      "events": [
+        {
+          "id": "sjpl-69a0a59281b67dfe32a91ca6",
+          "title": "Santa Clara County Bookclub Meetup",
+          "venue": "Tully Library",
+          "date": "2026-12-19",
+          "time": "10:15 AM",
+          "endTime": "12:00 PM",
+          "url": "https://sjpl.bibliocommons.com/events/69a0a59281b67dfe32a91ca6"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Join a monthly book club discussion of a selected book, with picks alternating between fiction and non-fiction.",
+      "reviewed": "Discuss a different book each month. The club alternates between fiction and nonfiction.",
+      "events": [
+        {
+          "id": "sjpl-69a0a59281b67dfe32a91ca6",
+          "title": "Santa Clara County Bookclub Meetup",
+          "venue": "Tully Library",
+          "date": "2026-12-19",
+          "time": "10:15 AM",
+          "endTime": "12:00 PM",
+          "url": "https://sjpl.bibliocommons.com/events/69a0a59281b67dfe32a91ca6"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Join us in getting creative at Alviso Branch Library this Saturday! Each session, create with a variety of materials while expressing yourself. All supplies provided. On this day, we will have a variety of Holiday/Christmas crafts for you to enjoy such as beaded trees, cutout snowflakes, ornament making, and more! Free. All ages are welcome, although younger participants may need help from a caregiver.",
+      "reviewed": "Join us at Alviso Branch Library this Saturday for holiday crafts, including Christmas projects. Make beaded trees, cut out snowflakes, or create ornaments. The library provides all the supplies. Free. All ages are welcome, although younger participants may need help from a caregiver.",
+      "events": [
+        {
+          "id": "sjpl-693c7e827ed7c62f00aa31b5",
+          "title": "Saturday Crafternoons: Holiday Crafts",
+          "venue": "Alviso Library",
+          "date": "2026-12-19",
+          "time": "3:00 PM",
+          "endTime": "4:30 PM",
+          "url": "https://sjpl.bibliocommons.com/events/693c7e827ed7c62f00aa31b5"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Join us at Vineland Branch Library for some adult-only craft time. Activities will change each month. This month's project is Kinusaiga (Japanese fabric collages). Simple templates will be provided or you can bring your own printout. The foam squares will be 6\"x6\". Free. No registration but space/supplies are limited. This program is generously sponsored by the Friends of the Vineland Branch Library.",
+      "reviewed": "Vineland Branch Library offers a different craft each month for adults only. This month, make a Japanese fabric collage using the Kinusaiga technique. Use one of the simple templates provided or bring your own printout. Each foam square measures 6 by 6 inches. Free. No registration is required, but space and supplies are limited. This program is generously sponsored by the Friends of the Vineland Branch Library.",
+      "events": [
+        {
+          "id": "sjpl-69b97e62c94c122f19be4a5a",
+          "title": "Adult Craftivities",
+          "venue": "Vineland Library",
+          "date": "2026-12-19",
+          "time": "10:30 AM",
+          "endTime": "12:00 PM",
+          "url": "https://sjpl.bibliocommons.com/events/69b97e62c94c122f19be4a5a"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Make a Kinusaiga fabric collage on a 6-inch foam square, using a simple template or your own printout, in an adults-only craft session.",
+      "reviewed": "Adults can make a Kinusaiga fabric collage on a 6-inch foam square. Use a simple template or bring your own printout.",
+      "events": [
+        {
+          "id": "sjpl-69b97e62c94c122f19be4a5a",
+          "title": "Adult Craftivities",
+          "venue": "Vineland Library",
+          "date": "2026-12-19",
+          "time": "10:30 AM",
+          "endTime": "12:00 PM",
+          "url": "https://sjpl.bibliocommons.com/events/69b97e62c94c122f19be4a5a"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Join us for a volunteer-led hour of family friendly board games on the third Sunday of every month. The library will have games on hand, but participants are also welcome to bring their own games to play at the library. Please bring games that are appropriate for all ages. If you prefer jigsaw puzzles, they will be available too! Light refreshments will be served. Free. No registration required.",
+      "reviewed": "Volunteers lead an hour of family-friendly board games on the third Sunday of every month. Play one of the library's games or bring a game suitable for all ages. Jigsaw puzzles are also available. Light refreshments will be served. Free. No registration required.",
+      "events": [
+        {
+          "id": "sjpl-69975d196583d22e3c0c80df",
+          "title": "Board Game and Puzzle Day",
+          "venue": "East SJ Carnegie Library",
+          "date": "2026-12-20",
+          "time": "1:00 PM",
+          "endTime": "2:00 PM",
+          "url": "https://sjpl.bibliocommons.com/events/69975d196583d22e3c0c80df"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Play family-friendly board games from the library's collection or bring your own, at a volunteer-led session open to all ages.",
+      "reviewed": "Play board games from the library's collection or bring your own. Volunteers lead this session for all ages.",
+      "events": [
+        {
+          "id": "sjpl-69975d196583d22e3c0c80df",
+          "title": "Board Game and Puzzle Day",
+          "venue": "East SJ Carnegie Library",
+          "date": "2026-12-20",
+          "time": "1:00 PM",
+          "endTime": "2:00 PM",
+          "url": "https://sjpl.bibliocommons.com/events/69975d196583d22e3c0c80df"
+        }
+      ]
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "refreshed": "Join Librarian Jennifer (and Rocky Raccoon) on Tuesdays at 10:30 AM for Family Storytime at Children's Library! Come sing, rhyme, and read stories with us! While this storytime will be geared towards those older than 2 years, all ages are welcome! Follow us on YouTube for more stories, songs, and rhymes, including a playlist of our favorite songs.",
+      "reviewed": "Join Librarian Jennifer (and Rocky Raccoon) on Tuesdays at 10:30 AM for Family Storytime at Children's Library! Come sing, rhyme, and read stories with us! Storytime is designed for children older than 2, but all ages are welcome. Follow us on YouTube for more stories, songs, and rhymes, including a playlist of our favorite songs.",
+      "events": [
+        {
+          "id": "paloalto-6b22e664d077fa5312412f83",
+          "title": "Family Storytime",
+          "venue": "Children's Library",
+          "date": "2027-01-12",
+          "time": "10:00 AM",
+          "endTime": "10:30 AM",
+          "url": "https://paloalto.bibliocommons.com/events/6b22e664d077fa5312412f83"
+        },
+        {
+          "id": "paloalto-6b22e664d077fa5312412f84",
+          "title": "Family Storytime",
+          "venue": "Children's Library",
+          "date": "2027-01-19",
+          "time": "10:00 AM",
+          "endTime": "10:30 AM",
+          "url": "https://paloalto.bibliocommons.com/events/6b22e664d077fa5312412f84"
+        },
+        {
+          "id": "paloalto-6b22e664d077fa5312412f85",
+          "title": "Family Storytime",
+          "venue": "Children's Library",
+          "date": "2027-01-26",
+          "time": "10:00 AM",
+          "endTime": "10:30 AM",
+          "url": "https://paloalto.bibliocommons.com/events/6b22e664d077fa5312412f85"
+        },
+        {
+          "id": "paloalto-6b22e664d077fa5312412f86",
+          "title": "Family Storytime",
+          "venue": "Children's Library",
+          "date": "2027-02-02",
+          "time": "10:00 AM",
+          "endTime": "10:30 AM",
+          "url": "https://paloalto.bibliocommons.com/events/6b22e664d077fa5312412f86"
+        },
+        {
+          "id": "paloalto-6b22e664d077fa5312412f87",
+          "title": "Family Storytime",
+          "venue": "Children's Library",
+          "date": "2027-02-09",
+          "time": "10:00 AM",
+          "endTime": "10:30 AM",
+          "url": "https://paloalto.bibliocommons.com/events/6b22e664d077fa5312412f87"
+        },
+        {
+          "id": "paloalto-6b22e664d077fa5312412f88",
+          "title": "Family Storytime",
+          "venue": "Children's Library",
+          "date": "2027-02-16",
+          "time": "10:00 AM",
+          "endTime": "10:30 AM",
+          "url": "https://paloalto.bibliocommons.com/events/6b22e664d077fa5312412f88"
+        },
+        {
+          "id": "paloalto-6b22e664d077fa5312412f89",
+          "title": "Family Storytime",
+          "venue": "Children's Library",
+          "date": "2027-02-23",
+          "time": "10:00 AM",
+          "endTime": "10:30 AM",
+          "url": "https://paloalto.bibliocommons.com/events/6b22e664d077fa5312412f89"
+        },
+        {
+          "id": "paloalto-6b22e664d077fa5312412f8a",
+          "title": "Family Storytime",
+          "venue": "Children's Library",
+          "date": "2027-03-02",
+          "time": "10:00 AM",
+          "endTime": "10:30 AM",
+          "url": "https://paloalto.bibliocommons.com/events/6b22e664d077fa5312412f8a"
+        },
+        {
+          "id": "paloalto-6b22e664d077fa5312412f8b",
+          "title": "Family Storytime",
+          "venue": "Children's Library",
+          "date": "2027-03-09",
+          "time": "10:00 AM",
+          "endTime": "10:30 AM",
+          "url": "https://paloalto.bibliocommons.com/events/6b22e664d077fa5312412f8b"
+        },
+        {
+          "id": "paloalto-6b22e664d077fa5312412f8c",
+          "title": "Family Storytime",
+          "venue": "Children's Library",
+          "date": "2027-03-16",
+          "time": "10:00 AM",
+          "endTime": "10:30 AM",
+          "url": "https://paloalto.bibliocommons.com/events/6b22e664d077fa5312412f8c"
+        },
+        {
+          "id": "paloalto-6b22e664d077fa5312412f8d",
+          "title": "Family Storytime",
+          "venue": "Children's Library",
+          "date": "2027-03-23",
+          "time": "10:00 AM",
+          "endTime": "10:30 AM",
+          "url": "https://paloalto.bibliocommons.com/events/6b22e664d077fa5312412f8d"
+        },
+        {
+          "id": "paloalto-6b22e664d077fa5312412f8e",
+          "title": "Family Storytime",
+          "venue": "Children's Library",
+          "date": "2027-03-30",
+          "time": "10:00 AM",
+          "endTime": "10:30 AM",
+          "url": "https://paloalto.bibliocommons.com/events/6b22e664d077fa5312412f8e"
+        }
+      ]
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "blurb",
+      "refreshed": "Sing, rhyme, and hear stories with Librarian Jennifer and Rocky Raccoon at Children's Library's storytime.",
+      "reviewed": "Sing, rhyme, and listen to stories with Librarian Jennifer and Rocky Raccoon at Children's Library.",
+      "events": [
+        {
+          "id": "paloalto-6b22e664d077fa5312412f83",
+          "title": "Family Storytime",
+          "venue": "Children's Library",
+          "date": "2027-01-12",
+          "time": "10:00 AM",
+          "endTime": "10:30 AM",
+          "url": "https://paloalto.bibliocommons.com/events/6b22e664d077fa5312412f83"
+        },
+        {
+          "id": "paloalto-6b22e664d077fa5312412f84",
+          "title": "Family Storytime",
+          "venue": "Children's Library",
+          "date": "2027-01-19",
+          "time": "10:00 AM",
+          "endTime": "10:30 AM",
+          "url": "https://paloalto.bibliocommons.com/events/6b22e664d077fa5312412f84"
+        },
+        {
+          "id": "paloalto-6b22e664d077fa5312412f85",
+          "title": "Family Storytime",
+          "venue": "Children's Library",
+          "date": "2027-01-26",
+          "time": "10:00 AM",
+          "endTime": "10:30 AM",
+          "url": "https://paloalto.bibliocommons.com/events/6b22e664d077fa5312412f85"
+        },
+        {
+          "id": "paloalto-6b22e664d077fa5312412f86",
+          "title": "Family Storytime",
+          "venue": "Children's Library",
+          "date": "2027-02-02",
+          "time": "10:00 AM",
+          "endTime": "10:30 AM",
+          "url": "https://paloalto.bibliocommons.com/events/6b22e664d077fa5312412f86"
+        },
+        {
+          "id": "paloalto-6b22e664d077fa5312412f87",
+          "title": "Family Storytime",
+          "venue": "Children's Library",
+          "date": "2027-02-09",
+          "time": "10:00 AM",
+          "endTime": "10:30 AM",
+          "url": "https://paloalto.bibliocommons.com/events/6b22e664d077fa5312412f87"
+        },
+        {
+          "id": "paloalto-6b22e664d077fa5312412f88",
+          "title": "Family Storytime",
+          "venue": "Children's Library",
+          "date": "2027-02-16",
+          "time": "10:00 AM",
+          "endTime": "10:30 AM",
+          "url": "https://paloalto.bibliocommons.com/events/6b22e664d077fa5312412f88"
+        },
+        {
+          "id": "paloalto-6b22e664d077fa5312412f89",
+          "title": "Family Storytime",
+          "venue": "Children's Library",
+          "date": "2027-02-23",
+          "time": "10:00 AM",
+          "endTime": "10:30 AM",
+          "url": "https://paloalto.bibliocommons.com/events/6b22e664d077fa5312412f89"
+        },
+        {
+          "id": "paloalto-6b22e664d077fa5312412f8a",
+          "title": "Family Storytime",
+          "venue": "Children's Library",
+          "date": "2027-03-02",
+          "time": "10:00 AM",
+          "endTime": "10:30 AM",
+          "url": "https://paloalto.bibliocommons.com/events/6b22e664d077fa5312412f8a"
+        },
+        {
+          "id": "paloalto-6b22e664d077fa5312412f8b",
+          "title": "Family Storytime",
+          "venue": "Children's Library",
+          "date": "2027-03-09",
+          "time": "10:00 AM",
+          "endTime": "10:30 AM",
+          "url": "https://paloalto.bibliocommons.com/events/6b22e664d077fa5312412f8b"
+        },
+        {
+          "id": "paloalto-6b22e664d077fa5312412f8c",
+          "title": "Family Storytime",
+          "venue": "Children's Library",
+          "date": "2027-03-16",
+          "time": "10:00 AM",
+          "endTime": "10:30 AM",
+          "url": "https://paloalto.bibliocommons.com/events/6b22e664d077fa5312412f8c"
+        },
+        {
+          "id": "paloalto-6b22e664d077fa5312412f8d",
+          "title": "Family Storytime",
+          "venue": "Children's Library",
+          "date": "2027-03-23",
+          "time": "10:00 AM",
+          "endTime": "10:30 AM",
+          "url": "https://paloalto.bibliocommons.com/events/6b22e664d077fa5312412f8d"
+        },
+        {
+          "id": "paloalto-6b22e664d077fa5312412f8e",
+          "title": "Family Storytime",
+          "venue": "Children's Library",
+          "date": "2027-03-30",
+          "time": "10:00 AM",
+          "endTime": "10:30 AM",
+          "url": "https://paloalto.bibliocommons.com/events/6b22e664d077fa5312412f8e"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Volunteer away your library fines at a rate of $20 per hour while helping the library maintain a clean and welcoming environment. Requirements: Must be able to commit to the 60-minute session. Anyone under the age of 13 must volunteer alongside a parent/guardian. No experience or special skills necessary. The library will provide supplies. Registration required.",
+      "reviewed": "Help keep the library clean and welcoming. The library credits $20 toward your fines for each hour you volunteer. Volunteers must commit to the full 60-minute session. Anyone under 13 must volunteer with a parent or guardian. No experience or special skills are required. The library will provide supplies. Registration required.",
+      "events": [
+        {
+          "id": "sjpl-69556c831e64afd01e51af5b",
+          "title": "Volunteer Away Your Fines",
+          "venue": "Alum Rock Library",
+          "date": "2026-12-19",
+          "time": "12:00 PM",
+          "endTime": "1:00 PM",
+          "url": "https://sjpl.bibliocommons.com/events/69556c831e64afd01e51af5b",
+          "registration": "required"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Work off your library fines by volunteering for a 60-minute shift helping keep the library tidy.",
+      "reviewed": "Earn credit toward your fines by helping clean the library for 60 minutes.",
+      "events": [
+        {
+          "id": "sjpl-69556c831e64afd01e51af5b",
+          "title": "Volunteer Away Your Fines",
+          "venue": "Alum Rock Library",
+          "date": "2026-12-19",
+          "time": "12:00 PM",
+          "endTime": "1:00 PM",
+          "url": "https://sjpl.bibliocommons.com/events/69556c831e64afd01e51af5b",
+          "registration": "required"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Join us for a self-learning workshop where you'll use iPads to control and play with fun robots. Kids will learn the basics of programming commands and how to make a robot complete simple tasks. This program is intended for kids aged 6-12 (elementary school). Fifteen tickets will be distributed 30 minutes before the event on a first-come, first-served basis.",
+      "reviewed": "In this self-guided workshop, elementary school students ages 6–12 use iPads to control robots. They'll learn basic programming commands to make the robots perform simple tasks. Fifteen tickets will be distributed 30 minutes before the event on a first-come, first-served basis.",
+      "events": [
+        {
+          "id": "sjpl-6b04d4513d53232988767801",
+          "title": "Play & Learn with Dash Bots",
+          "venue": "Berryessa Library",
+          "date": "2026-12-20",
+          "time": "3:00 PM",
+          "endTime": "4:00 PM",
+          "url": "https://sjpl.bibliocommons.com/events/6b04d4513d53232988767801",
+          "attendanceNote": "Fifteen tickets will be distributed 30 minutes before the event on a first-come, first-served basis."
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Use iPads to control Dash robots and learn basic programming commands that make them complete simple tasks, in a workshop for ages 6-12.",
+      "reviewed": "Kids ages 6–12 can use iPads to program Dash robots to perform simple tasks.",
+      "events": [
+        {
+          "id": "sjpl-6b04d4513d53232988767801",
+          "title": "Play & Learn with Dash Bots",
+          "venue": "Berryessa Library",
+          "date": "2026-12-20",
+          "time": "3:00 PM",
+          "endTime": "4:00 PM",
+          "url": "https://sjpl.bibliocommons.com/events/6b04d4513d53232988767801",
+          "attendanceNote": "Fifteen tickets will be distributed 30 minutes before the event on a first-come, first-served basis."
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Move through an hour of Tai Chi exercises aimed at strength, flexibility, balance, and aerobic conditioning, in a class for seniors.",
+      "reviewed": "Join other seniors for an hour of tai chi exercises focused on strength, flexibility, balance, and aerobic conditioning.",
+      "events": [
+        {
+          "id": "sjpl-6b1f181ac3c08a00336bcf34",
+          "title": "Tai Chi for Seniors",
+          "venue": "Alum Rock Library",
+          "date": "2026-12-19",
+          "time": "10:00 AM",
+          "endTime": "11:00 AM",
+          "url": "https://sjpl.bibliocommons.com/events/6b1f181ac3c08a00336bcf34"
+        }
+      ]
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "refreshed": "Meet at the library to hang out and share your love of Pokémon by playing Pokémon Trading Card games. Don't know how to play? No worries; we'll learn together. All skill levels welcome. This program is recommended for ages 8-12. Registration is not required, but space is limited.",
+      "reviewed": "Meet other Pokémon fans and play the Pokémon Trading Card Game. All skill levels are welcome. New players can learn together. This program is recommended for ages 8-12. Registration is not required, but space is limited.",
+      "events": [
+        {
+          "id": "paloalto-6b22edff23dab54f9924a208",
+          "title": "Pokémon Club",
+          "venue": "Children's Library",
+          "date": "2027-03-10",
+          "time": "3:00 PM",
+          "endTime": "4:00 PM",
+          "url": "https://paloalto.bibliocommons.com/events/6b22edff23dab54f9924a208",
+          "attendanceNote": "This program is recommended for ages 8-12. Registration is not required, but space is limited."
+        }
+      ]
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "blurb",
+      "refreshed": "Play Pokémon Trading Card games with other fans ages 8-12, and learn the rules together if you're new.",
+      "reviewed": "Play the Pokémon Trading Card Game with other fans ages 8–12. New players can learn the rules together.",
+      "events": [
+        {
+          "id": "paloalto-6b22edff23dab54f9924a208",
+          "title": "Pokémon Club",
+          "venue": "Children's Library",
+          "date": "2027-03-10",
+          "time": "3:00 PM",
+          "endTime": "4:00 PM",
+          "url": "https://paloalto.bibliocommons.com/events/6b22edff23dab54f9924a208",
+          "attendanceNote": "This program is recommended for ages 8-12. Registration is not required, but space is limited."
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Grab supplied tools and craft materials to create art alongside other kids; no registration needed.",
+      "reviewed": "Make art with other kids. The library provides tools and materials. No registration is needed.",
+      "events": [
+        {
+          "id": "sjpl-695476bebbe7a1f3ba645415",
+          "title": "Art Club",
+          "venue": "Alum Rock Library",
+          "date": "2026-12-20",
+          "time": "1:00 PM",
+          "endTime": "3:00 PM",
+          "url": "https://sjpl.bibliocommons.com/events/695476bebbe7a1f3ba645415"
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "refreshed": "A free beginner class on the foundational principles of genealogy research, including how to gather and record information and how to document and evaluate sources. In-person only; registration is required, and genealogists of all experience levels are welcome.",
+      "reviewed": "This free class covers the basics of genealogy research. Learn how to gather and record information and how to document and evaluate sources. The class meets in person only. Registration is required. Genealogists of all experience levels are welcome.",
+      "events": [
+        {
+          "id": "inbound-49dce39df0db2ae5",
+          "title": "Getting Started with Genealogy - Genealogy Toolbox Class",
+          "venue": "Central Park Library - Redwood Room",
+          "date": "2027-01-27",
+          "time": "1:00 PM",
+          "endTime": "3:30 PM",
+          "url": "https://www.santaclaraca.gov/Home/Components/Calendar/Event/116746/",
+          "registration": "required",
+          "attendanceNote": "Registration is required through Eventbrite."
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "refreshed": "Learn how to gather and record family information and how to document and evaluate sources, in a free in-person beginner genealogy class.",
+      "reviewed": "In this free, in-person genealogy class for beginners, learn to gather and record family information and to document and evaluate sources.",
+      "events": [
+        {
+          "id": "inbound-49dce39df0db2ae5",
+          "title": "Getting Started with Genealogy - Genealogy Toolbox Class",
+          "venue": "Central Park Library - Redwood Room",
+          "date": "2027-01-27",
+          "time": "1:00 PM",
+          "endTime": "3:30 PM",
+          "url": "https://www.santaclaraca.gov/Home/Components/Calendar/Event/116746/",
+          "registration": "required",
+          "attendanceNote": "Registration is required through Eventbrite."
+        }
+      ]
+    }
+  ]
+}

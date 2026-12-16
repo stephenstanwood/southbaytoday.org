@@ -808,6 +808,46 @@ const volunteersAndShows = JSON.parse(readFileSync(new URL("./fixtures/reviewed-
 audits.push(volunteersAndShows);
 const libraryAndRitz = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-library-and-ritz.json", import.meta.url)));
 audits.push(libraryAndRitz);
+const libraryCraftsAndBooks = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-library-crafts-and-books.json", import.meta.url)));
+audits.push(libraryCraftsAndBooks);
+
+test("copy edits stay with the publisher and preserve signup and ticket instructions", () => {
+  for (const row of libraryCraftsAndBooks.cases) {
+    const { source, field, refreshed, reviewed } = row;
+    const event = { ...row.events[0], source, [field]: refreshed };
+    const other = { ...event, source: "Another publisher" };
+    assert.deepEqual(polishReviewedEventCopy(other), other);
+    const result = polishReviewedEventCopy(event);
+    assert.equal(registrationFromInstructions(result.description), registrationFromInstructions(event.description));
+    assert.equal(walkUpSupportedByEventText(result), walkUpSupportedByEventText(event));
+    if (row.requiresText) {
+      assert.equal(reviewed.split(event.attendanceNote).length, 2);
+      for (const change of [
+        { attendanceNote: undefined }, { attendanceNote: event.attendanceNote.replace("30 minutes", "15 minutes") },
+        { description: refreshed.replace("30 minutes", "45 minutes") }, { venue: "Another branch" },
+      ]) {
+        const changed = { ...event, ...change };
+        assert.deepEqual(polishReviewedEventCopy(changed), changed);
+      }
+    }
+  }
+});
+
+test("library and bookstore descriptions follow revised ages, hours, quantities and enrollment terms", () => {
+  for (const [title, revise] of [
+    ["Volunteer Away Your Fines", text => text.replace("$20", "$25").replace("60-minute", "90-minute").replace("13", "14")],
+    ["Santa and Mrs. Claus Visit the Library", text => text.replace("4 p.m.", "4:15 p.m.").replace("No registration required.", "Registration required.")],
+    ["Dried Flower Ornament Workshop, ages 8+", text => text.replace("2–3", "3–4").replace("8+", "9+").replace("ages 8 and up", "ages 9 and up")],
+    ["Family Storytime", text => text.replace("10:30 AM", "11:00 AM").replace("older than 2", "older than 3")],
+    ["Play & Learn with Dash Bots", text => text.replace("6-12", "7-13").replace("6–12", "7–13")],
+    ["Adult Craftivities", text => text.replace('6"x6"', '8"x8"').replace("6 by 6", "8 by 8")],
+  ]) {
+    const row = libraryCraftsAndBooks.cases.find(item => item.field === "description" && item.events[0].title === title);
+    const changed = { ...row.events[0], source: row.source, description: revise(row.refreshed) };
+    assert.notEqual(changed.description, row.refreshed);
+    assert.deepEqual(polishReviewedEventCopy(changed), { ...changed, description: revise(row.reviewed) });
+  }
+});
 
 test("Ritz previews leave matching age and ID rules in one place on cards and detail pages", () => {
   for (const { event, refreshed, reviewed } of libraryAndRitz.admission) {
