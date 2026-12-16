@@ -60,6 +60,7 @@ const PAGETURNERS_OPTIONAL_SIGNUP = /\s*\bYou don['’]t have to register, but y
 const CONCERT_REMINDER = /\s*\b(?:No need to register, but registering means you will receive a reminder email the day before|Registration is optional\. Sign up to get a reminder email the day before)\.?/i;
 const CHAIR_YOGA_REMINDER = /\s*\b(?:Registration isn['’]t needed but means you will receive an email reminder|Registration is optional\. If you register, you['’]ll receive an email reminder)\.?/i;
 const RINCONADA_OLD_REMINDER_NOTE = /Registration is not required[.;] optional signup provides (?:a reminder email the day before|an email reminder)\./i;
+const PALO_ALTO_STORYTIME_START = /\bon Tuesdays at 10:30 AM(?= for Family Storytime\b)/i;
 const PREVIOUS_PALO_ALTO_REMINDER_COPY = "description says signup is optional and sends an email reminder";
 const PALO_ALTO_REMINDER_COPY = "description says signup is optional and that registrants receive an email reminder";
 const RINCONADA_SIGNUP_NOTE = `The signup panel says registration is required. The event ${PALO_ALTO_REMINDER_COPY}. Confirm registration with Rinconada Library.`;
@@ -691,6 +692,41 @@ const CORRECTIONS = [
       "This holiday variety show pairs acrobatics and feats of strength with Christmas classics. Performances start at 7 PM on December 16 and 17.",
     ]],
   },
+  // Series 6b22e664ca84a143e5d34e7d. On Dec 16 each occurrence and the
+  // recurrence said 10–10:30, but the invitation said to join at 10:30.
+  // Keep the source slot for refresh and deduplication only. A change on
+  // either side of this conflict supersedes the notice on that date.
+  // https://paloalto.bibliocommons.com/events/6b22e664d077fa5312412f83
+  ...[
+    ["2027-01-12", "6b22e664d077fa5312412f83"],
+    ["2027-01-19", "6b22e664d077fa5312412f84"],
+    ["2027-01-26", "6b22e664d077fa5312412f85"],
+    ["2027-02-02", "6b22e664d077fa5312412f86"],
+    ["2027-02-09", "6b22e664d077fa5312412f87"],
+    ["2027-02-16", "6b22e664d077fa5312412f88"],
+    ["2027-02-23", "6b22e664d077fa5312412f89"],
+    ["2027-03-02", "6b22e664d077fa5312412f8a"],
+    ["2027-03-09", "6b22e664d077fa5312412f8b"],
+    ["2027-03-16", "6b22e664d077fa5312412f8c"],
+    ["2027-03-23", "6b22e664d077fa5312412f8d"],
+    ["2027-03-30", "6b22e664d077fa5312412f8e"],
+  ].map(([date, id]) => ({
+    date,
+    matches: event => event.id === "paloalto-" + id && event.source === "Palo Alto City Library"
+      && event.url === "https://paloalto.bibliocommons.com/events/" + id
+      && event.title === "Family Storytime" && event.venue === "Children's Library"
+      && event.time === "10:00 AM" && event.endTime === "10:30 AM"
+      && PALO_ALTO_STORYTIME_START.test(event.description || ""),
+    facts: event => ({
+      timeNotice: "Check time", attendanceStatus: "needs-confirmation",
+      // Keep the reviewed preview ahead of cache hits while the hosts match.
+      ...(event.description.includes("Librarian Jennifer (and Rocky Raccoon)") ? {
+        blurb: "Sing, rhyme, and listen to stories with Librarian Jennifer and Rocky Raccoon at Children's Library.",
+      } : {}),
+    }),
+    copyReplacements: [[PALO_ALTO_STORYTIME_START, "on Tuesdays"]],
+    appendAttendanceNote: "The library calendar lists a 10 AM start, but the event description says 10:30 AM. Confirm the start time with Children's Library before you go.",
+  })),
   // These dated Palo Alto pages label registration as required but offer
   // optional reminders in the body. The book fair form is already open.
   // Limit corrections to the observed text and keep later booking states.
