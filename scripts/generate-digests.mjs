@@ -456,6 +456,8 @@ Return JSON with:
 
 Be concrete. Write for someone who wants to know what's happening in their city.
 When an agenda item includes several requests, keep each person, amount, and term attached to the specific request it applies to.
+For a property purchase, distinguish the building and its intended use from the name of the project funding it. A budget title alone does not establish the use of the property.
+In a closed session with city negotiators, identify the other negotiating party separately. Only say the owner would attend if the agenda says so.
 Keep cancellations scoped to the exact body and meeting type. A canceled regular council meeting does not cancel a separately listed special or joint meeting on the same date; never flatten that distinction to "the meeting was canceled."
 Do not include meta-commentary about incomplete or truncated source data (e.g. "vendor name incomplete in agenda", "details not publicly shared", "agenda item unclear"). Omit unsupported details. An excerpt that omits the start time or public-comment instructions cannot establish whether those details appear in the full agenda.
 

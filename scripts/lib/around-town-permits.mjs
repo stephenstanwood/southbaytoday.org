@@ -1,4 +1,4 @@
-const ROUTINE_PERMIT = /\b(reroof|re-roof|roofing|roof replacement)\b/i;
+const ROUTINE_PERMIT = /\b(re-?roof(?:ing)?|roofing|roof replacement)\b/i;
 const SIGN_PERMIT = /\b(?:signs?|signage)\b/i;
 const SUBSTANTIVE_PROJECT =
   /\b(?:addition|commercial|demolition|housing|mixed-use|new construction|office|residential|tenant improvement|units?)\b/i;
@@ -9,7 +9,7 @@ export function aduCountForPrompt({ stats, dateRange }) {
   if (!Number.isSafeInteger(count) || count < 0 || !dateRange) {
     return "Omit any ADU total. The selected records are incomplete.";
   }
-  return `The full city file lists ${count} ADU ${count === 1 ? "permit" : "permits"} for ${dateRange}. Include the date range if reporting that total. Never infer a total or a share from the selected records.`;
+  return `The full city file lists ${count} ADU ${count === 1 ? "permit" : "permits"} for ${dateRange}. This count covers all ADU work and may include repairs such as reroofing. Never use it as a count of new units or new construction. Include the date range if reporting that total. Never infer a total or a share from the selected records.`;
 }
 
 /** Nonpositive or missing valuations are unavailable, not a reported $0. */
@@ -30,7 +30,8 @@ export function hasUnsupportedZeroPermitValuation(item) {
 export function isAroundTownPermitCandidate(permit) {
   const description = String(permit?.description || "");
 
-  if (ROUTINE_PERMIT.test(description)) return false;
+  // San José 2026-151404-CI identifies the reroof only in WORKDESCRIPTION.
+  if (ROUTINE_PERMIT.test(description) || ROUTINE_PERMIT.test(permit?.workType ?? "")) return false;
   if (
     permit?.category === "entitlement" &&
     SIGN_PERMIT.test(description) &&

@@ -220,6 +220,9 @@ test("San José garage conversions keep the four streets and code cases without 
   const edited = { ...reviewed, headline: "Four of nine ADU permits cover garage conversions",
     summary: reviewed.summary.replace("Four permits for accessory dwelling units cover", "The records list 9 permits for accessory dwelling units, including four for") };
   assert.deepEqual(polishAroundTownItem(edited), reviewed);
+  const beforeBackfill = { ...reviewed, summary: reviewed.summary.replace("Four permits for accessory dwelling units cover",
+    "San José's Dec. 8–15 records list 10 permits for accessory dwelling units. Four cover") };
+  assert.deepEqual(polishAroundTownItem(beforeBackfill), reviewed);
   assert.match(reviewed.summary, /Markham Avenue, Marchant Drive, Harmony Lane, and Flickinger Avenue/);
   assert.match(reviewed.summary, /Marchant Drive and Flickinger Avenue permits are flagged as code cases\. The Flickinger Avenue permit/);
   assert.deepEqual(polishAroundTownItem(reviewed), reviewed);

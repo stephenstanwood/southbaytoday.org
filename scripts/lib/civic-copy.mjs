@@ -96,6 +96,14 @@ export function polishCivicCopy(text, { cityId } = {}) {
     text = text.replace("covers a mix of routine business and contract and financial items for consideration.",
       "covers routine business, contracts, and financial matters.");
   }
+  // Palo Alto staff report 2611-7077, item 18. WQ-14002 is the funding
+  // project. The existing offices would house staff from the treatment plant.
+  // https://cities-index.com/palo_alto/2026-12-14-city-council/attachment-item-18-staff-report-fe7fc993-789c-4fb4-8e46-d5198f181e0b.html
+  if (cityId === "palo-alto" && typeof text === "string"
+      && text.startsWith("The December 14, 2026, Palo Alto City Council agenda")) {
+    text = text.replace("property purchase for a new wastewater treatment lab building",
+      "purchase of an office building for wastewater treatment plant staff");
+  }
   if (cityId === "palo-alto" && typeof text === "string" && /\b531 Stanford\b/.test(text) && /\bparcel\b/.test(text)) {
     text = text.replace("with a private road, in an RM-30 (TOD) multifamily zone.",
       "with a private road. The parcel is in an RM-30 (TOD) multifamily zone.")
@@ -337,6 +345,9 @@ export function polishAroundTownItem(item) {
     const partialCount = [
       "Of the 9 ADU permits in the feed, four are garage conversions: Markham Av, Marchant Dr, Harmony Ln and Flickinger Av.",
       "The records list 9 permits for accessory dwelling units, including four for garage conversions on Markham Avenue, Marchant Drive, Harmony Lane, and Flickinger Avenue.",
+      // The next export added a Dec. 14 reroof (2026-151686-RS). The ten
+      // permits classified as new construction were no longer the full count.
+      "San José's Dec. 8–15 records list 10 permits for accessory dwelling units. Four cover garage conversions on Markham Avenue, Marchant Drive, Harmony Lane, and Flickinger Avenue.",
     ].find(lead => summary.startsWith(lead));
     if (partialCount) {
       if (headline === "The feed lists 9 ADU permits, many for garage conversions"
@@ -502,9 +513,10 @@ export function polishCivicTopic(text, options) {
   if (options?.cityId === "palo-alto" && typeof copy === "string") {
     copy = copy.replace("Park Boulevard property purchases: Council is asked", "Park Boulevard property purchases: The Council is asked")
       .replace(
-        /^Authorization to negotiate and execute a purchase agreement for (\d+ Embarcadero Road) for (\$[\d,]+ plus typical closing costs), for the new Laboratory and Environmental Services Building, with a Wastewater Treatment Fund budget amendment\.$/,
-        "The agenda lists a request for authorization to negotiate and execute a purchase agreement for $1 at $2. " +
-          "The proposed purchase is for the new Laboratory and Environmental Services Building. The item also includes a Wastewater Treatment Fund budget amendment.",
+        // Item 18 above. Handle both the generated topic and previously edited copies.
+        /^(?:Authorization|The agenda lists a request for authorization) to negotiate and execute a purchase agreement for 1900 Embarcadero Road (?:for|at) (\$[\d,]+ plus typical closing costs)(?:, for the new Laboratory and Environmental Services Building, with a Wastewater Treatment Fund budget amendment|\. The proposed purchase is for the new Laboratory and Environmental Services Building\. The item also includes a Wastewater Treatment Fund budget amendment)\.$/,
+        "City staff sought authority to negotiate and sign an agreement to buy the office building at 1900 Embarcadero Road for $1. " +
+          "The proposed Wastewater Treatment Fund amendment would increase the budget for the New Laboratory and Environmental Services Building project to help pay for the purchase.",
       )
       .replace("with public comment on the one case.", "with public comment on the case.")
       .replace("or an alternate provider; staff presentation and public comment are listed.",
@@ -555,8 +567,15 @@ export function polishCivicTopic(text, options) {
     copy = copy.replace("at 400 Saratoga Avenue, which also involves reconfiguring the existing",
       "at 400 Saratoga Avenue. The project also involves reconfiguring the existing")
       .replace(
+        // Dec. 15, item 26-1247 lists a conference with the city's negotiators.
+        // The LLC is the other negotiating party. The agenda does not list it as attending.
+        // https://www.docketcity.com/ca/santa-clara/meeting/531312
         /^Closed session \(listed for (\d{1,2}:\d{2} [AP]M)\): City negotiators will confer on the possible purchase of (a [\d.]+-acre property at \d+ Patrick Henry Drive) with the owner, (\d+ Patrick Henry, LLC); the agenda lists price, payment terms and related provisions as under negotiation\.$/,
-        "The agenda lists a $1 closed session on the possible purchase of $2. City negotiators will confer with the owner, $3, on price, payment terms, and related provisions.",
+        "The agenda lists a $1 closed session on the possible purchase of $2. The council would confer with city negotiators on price, payment terms, and related provisions. The owner is $3.",
+      )
+      .replace(
+        /^(The agenda lists a \d{1,2}:\d{2} [AP]M closed session on the possible purchase of a [\d.]+-acre property at \d+ Patrick Henry Drive\.) City negotiators will confer with the owner, (\d+ Patrick Henry, LLC), on price, payment terms, and related provisions\.$/,
+        "$1 The council would confer with city negotiators on price, payment terms, and related provisions. The owner is $2.",
       )
       .replace(
         /^Proposed amendment to the (Stadium Lease with Forty Niners SC Stadium Company LLC) that would extend (the Stadium Authority's deadline to decide whether to exercise its 'put right') \(assigning certain rights and responsibilities, including (non-NFL event season stadium operations and funding for required capital improvements), to StadCo\) (from \w+ \d{1,2}, \d{4}, to \w+ \d{1,2}, \d{4})\.$/,

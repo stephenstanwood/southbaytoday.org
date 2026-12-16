@@ -55,7 +55,11 @@ function formatAddress(raw) {
 }
 
 export function cleanDescription(raw, workType, subtype) {
-  if (!raw) return workType ?? "";
+  // Some records have only a trade code. A generic subtype by itself
+  // would hide the work in summaries that show only the description.
+  const reroof = /^re-?roof(?:ing)?$/i.test(workType?.trim() ?? "");
+  const roofDescription = reroof ? [subtype?.trim(), "Reroof"].filter(Boolean).join(" ") : null;
+  if (!raw) return roofDescription ?? workType ?? "";
   let s = raw.trim();
   // Omit the city's plan-review codes from reader-facing project names.
   s = s.replace(/\((?:BEMP|BEPM|BEM|BEP|BE|B)\s*\d+%\)\s*/gi, "");
@@ -74,7 +78,7 @@ export function cleanDescription(raw, workType, subtype) {
   // Clean up the city's misspelled work label and double spaces.
   s = s.replace(/\bsignle-family\b/gi, "single-family").replace(/\s+/g, " ").trim();
   // If empty after stripping, fall back
-  if (!s) return subtype || workType || "";
+  if (!s) return roofDescription || subtype || workType || "";
   // Title-case
   return s
     .toLowerCase()
@@ -97,6 +101,9 @@ export function cleanDescription(raw, workType, subtype) {
     // KB Home files hundreds of San José tract permits under its own name; the
     // generic title-case turns the brand into "Kb Home".
     .replace(/\bKb Home\b/g, "KB Home")
+    // Dec. 14 tenant improvements 2026-151685-CI and 2026-150984-CI.
+    .replace(/\bPnc Bank\b/g, "PNC Bank")
+    .replace(/^Popmart(?= TI\b)/, "POP MART")
     .replace(/\bLattice Semi-Conductor Corp\b/g, "Lattice Semiconductor Corp")
     // San José's preapproved ADU list spells the vendor's name LiveLarge.
     // https://www.sanjoseca.gov/business/development-services-permit-center/accessory-dwelling-units-adus/preapproved-adus

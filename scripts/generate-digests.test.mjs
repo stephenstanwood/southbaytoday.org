@@ -636,6 +636,32 @@ test("December 15 agendas distinguish a future discussion request and give Cuper
   }
 });
 
+test("cached December property topics distinguish the building, budget and negotiating parties", () => {
+  const paloAlto = { cityId: "palo-alto" };
+  const santaClara = { cityId: "santa-clara" };
+  const summary = "The December 14, 2026, Palo Alto City Council agenda includes a proposed $11.9 million property purchase for a new wastewater treatment lab building.";
+  const reviewed = polishCivicCopy(summary, paloAlto);
+  assert.match(reviewed, /\$11\.9 million purchase of an office building for wastewater treatment plant staff/);
+  assert.equal(polishCivicCopy(reviewed, paloAlto), reviewed);
+  assert.equal(polishCivicCopy(summary, santaClara), summary);
+  const later = summary.replace("December 14", "December 21");
+  assert.equal(polishCivicCopy(later, paloAlto), later);
+
+  const purchase = "The agenda lists a request for authorization to negotiate and execute a purchase agreement for 1900 Embarcadero Road at $11,900,000 plus typical closing costs. The proposed purchase is for the new Laboratory and Environmental Services Building. The item also includes a Wastewater Treatment Fund budget amendment.";
+  const office = polishCivicTopic(purchase, paloAlto);
+  assert.match(office, /office building at 1900 Embarcadero Road for \$11,900,000 plus typical closing costs/);
+  assert.match(office, /New Laboratory and Environmental Services Building project/);
+  assert.equal(polishCivicTopic(office, paloAlto), office);
+  const other = purchase.replace("1900", "1902");
+  assert.equal(polishCivicTopic(other, paloAlto), other);
+
+  const session = "The agenda lists a 5:30 PM closed session on the possible purchase of a 2.79-acre property at 4590 Patrick Henry Drive. City negotiators will confer with the owner, 4590 Patrick Henry, LLC, on price, payment terms, and related provisions.";
+  const agenda = polishCivicTopic(session, santaClara);
+  assert.match(agenda, /5:30 PM.*2\.79-acre.*council would confer with city negotiators.*owner is 4590 Patrick Henry, LLC/);
+  assert.equal(polishCivicTopic(agenda, santaClara), agenda);
+  assert.equal(polishCivicTopic(session, paloAlto), session);
+});
+
 test("December council copy preserves revised times, amounts and requests when agendas refresh", () => {
   for (const [cityId, polish, before, after] of [
     ["cupertino", polishCivicCopy,
@@ -654,13 +680,13 @@ test("December council copy preserves revised times, amounts and requests when a
       "Mayor Hardy asked that a future agenda include a discussion of a 30-day moratorium."],
     ["santa-clara", polishCivicTopic,
       "Closed session (listed for 6:15 PM): City negotiators will confer on the possible purchase of a 3.2-acre property at 4590 Patrick Henry Drive with the owner, 4590 Patrick Henry, LLC; the agenda lists price, payment terms and related provisions as under negotiation.",
-      "The agenda lists a 6:15 PM closed session on the possible purchase of a 3.2-acre property at 4590 Patrick Henry Drive. City negotiators will confer with the owner, 4590 Patrick Henry, LLC, on price, payment terms, and related provisions."],
+      "The agenda lists a 6:15 PM closed session on the possible purchase of a 3.2-acre property at 4590 Patrick Henry Drive. The council would confer with city negotiators on price, payment terms, and related provisions. The owner is 4590 Patrick Henry, LLC."],
     ["santa-clara", polishCivicTopic,
       "Proposed amendment to the Stadium Lease with Forty Niners SC Stadium Company LLC that would extend the Stadium Authority's deadline to decide whether to exercise its 'put right' (assigning certain rights and responsibilities, including non-NFL event season stadium operations and funding for required capital improvements, to StadCo) from April 15, 2027, to October 1, 2027.",
       "A proposed amendment to the Stadium Lease with Forty Niners SC Stadium Company LLC would extend the Stadium Authority's deadline to decide whether to exercise its 'put right' from April 15, 2027, to October 1, 2027. Exercising that right would assign certain rights and responsibilities to StadCo, including non-NFL event season stadium operations and funding for required capital improvements."],
     ["palo-alto", polishCivicTopic,
       "Authorization to negotiate and execute a purchase agreement for 1900 Embarcadero Road for $12,100,000 plus typical closing costs, for the new Laboratory and Environmental Services Building, with a Wastewater Treatment Fund budget amendment.",
-      "The agenda lists a request for authorization to negotiate and execute a purchase agreement for 1900 Embarcadero Road at $12,100,000 plus typical closing costs. The proposed purchase is for the new Laboratory and Environmental Services Building. The item also includes a Wastewater Treatment Fund budget amendment."],
+      "City staff sought authority to negotiate and sign an agreement to buy the office building at 1900 Embarcadero Road for $12,100,000 plus typical closing costs. The proposed Wastewater Treatment Fund amendment would increase the budget for the New Laboratory and Environmental Services Building project to help pay for the purchase."],
     ["santa-clara", polishCivicTopic,
       "Consent calendar items include a $490,000 not-to-exceed paving contract with Silicon Valley Paving for Mission City Memorial Park pathway rehabilitation, three library design services agreements (A, B, and C) totaling up to $1,600,000 combined, and a one-year extension of agreements with Habitat for Humanity.",
       "Consent calendar items include a paving contract of up to $490,000 with Silicon Valley Paving for Mission City Memorial Park pathway rehabilitation and three library design services agreements (A, B, and C) totaling up to $1,600,000. The consent calendar also includes a one-year extension of agreements with Habitat for Humanity."],

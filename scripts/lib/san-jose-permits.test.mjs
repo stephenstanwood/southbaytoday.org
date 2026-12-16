@@ -129,19 +129,36 @@ test("the ADU tally includes permits below the ten featured records and uses the
     i === 0 ? "Garage Conversion to JADU" : "Detached ADU", "New Construction",
     "ADU   Accessory Dwelling Unit", "10/20/2026 12:00:00 AM", "1", 100000 - i, "",
   ]);
+  const roof = [...adus[0]];
+  roof[1] = "adu-reroof";
+  roof[3] = "(B) Reroof";
+  roof[4] = "ReRoof";
+  roof[7] = "0";
   const home = [...rows[1]];
   home[3] = "Residence with separate ADU permit";
   const old = [...adus[0]];
   old[1] = "expired";
   old[6] = "10/01/2026 12:00:00 AM";
   await generatePermitPulse({
-    outputPath, now, sleep: noSleep, fetchImpl: async () => new Response(csv([home, ...adus, old])),
+    outputPath, now, sleep: noSleep, fetchImpl: async () => new Response(csv([home, ...adus, roof, old])),
   });
   const { stats, permits } = JSON.parse(readFileSync(outputPath)).cities["san-jose"];
   assert.equal(permits.length, 10);
   assert.equal(permits.filter(p => p.subtype.startsWith("ADU")).length, 9);
-  assert.equal(stats.aduPermits, 10);
+  assert.equal(stats.aduPermits, 11, "the roof counts as an ADU permit without adding a unit");
   assert.equal(stats.newUnits, 11);
+});
+
+test("a trade code alone preserves the reported roof work in the description", () => {
+  assert.equal(cleanDescription("(B) ", "ReRoof", "Commercial/Industrial"), "Commercial/Industrial Reroof");
+  assert.equal(cleanDescription("", "ReRoof"), "Reroof");
+  assert.equal(cleanDescription("(B) ", "Tenant Improvement", "Office"), "Office");
+});
+
+test("retail and office permit names survive removal of trade codes and title casing", () => {
+  assert.equal(cleanDescription("PNC BANK (BEPM 100%) TENANT IMPROVEMENT"), "PNC Bank Tenant Improvement");
+  assert.equal(cleanDescription("(BEMP100%) POPMART TI #1583"), "POP MART TI #1583");
+  assert.equal(cleanDescription("POPMARTIN TI"), "Popmartin TI");
 });
 
 test("ADU permit descriptions preserve the city's vendor name and abbreviations", () => {

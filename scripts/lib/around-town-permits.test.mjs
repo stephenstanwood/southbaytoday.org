@@ -7,6 +7,7 @@ test("Around Town uses the full reporting window for ADU totals, never the featu
   const city = { dateRange: "Dec 8 – Dec 15", stats: { aduPermits: 10 }, permits: Array(9).fill({ subtype: "ADU" }) };
   assert.match(aduCountForPrompt(city), /10 ADU permits.*Dec 8 – Dec 15/);
   assert.doesNotMatch(aduCountForPrompt(city), /9 ADU permits/);
+  assert.match(aduCountForPrompt(city), /repairs.*Never use it as a count of new units/);
   for (const stats of [{}, undefined, { aduPermits: -1 }, { aduPermits: null }]) {
     assert.match(aduCountForPrompt({ ...city, stats }), /omit.*ADU total/i);
   }
@@ -73,6 +74,14 @@ test("keeps substantial commercial and housing permits", () => {
     }),
     true,
   );
+});
+
+test("work type alone can identify a reroof behind a generic commercial description", () => {
+  const permit = { category: "commercial-large", description: "Commercial/Industrial", valuation: 304_220 };
+  for (const workType of ["ReRoof", "Re-roof", "Reroofing"]) {
+    assert.equal(isAroundTownPermitCandidate({ ...permit, workType }), false);
+  }
+  assert.equal(isAroundTownPermitCandidate({ ...permit, workType: "Tenant Improvement" }), true);
 });
 
 test("rejects routine reroof permits", () => {

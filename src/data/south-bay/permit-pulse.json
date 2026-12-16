@@ -1,18 +1,18 @@
 {
   "cities": {
     "san-jose": {
-      "generatedAt": "2026-12-16T04:11:27.423Z",
+      "generatedAt": "2026-12-16T13:21:41.847Z",
       "city": "San Jose",
       "source": "data.sanjoseca.gov",
       "sourceUrl": "https://data.sanjoseca.gov/dataset/last-30-days-building-permits",
       "windowDays": 7,
-      "dateRange": "Dec 8 – Dec 15",
+      "dateRange": "Dec 9 – Dec 16",
       "stats": {
-        "total": 368,
-        "notable": 25,
-        "newUnits": 11,
-        "aduPermits": 10,
-        "totalValuation": 20938215
+        "total": 378,
+        "notable": 26,
+        "newUnits": 7,
+        "aduPermits": 7,
+        "totalValuation": 24002304
       },
       "permits": [
         {
@@ -52,54 +52,6 @@
           "subtype": "ADU   Accessory Dwelling Unit"
         },
         {
-          "id": "2026-126569-RS",
-          "address": "5877 Chris Dr #2",
-          "category": "residential-new",
-          "categoryLabel": "Accessory Dwelling Unit",
-          "workType": "New Construction",
-          "description": "HUD Detached ADU",
-          "valuation": 103793,
-          "units": 1,
-          "issueDate": "2026-12-08",
-          "subtype": "ADU   Accessory Dwelling Unit"
-        },
-        {
-          "id": "2025-133775-RS",
-          "address": "2329 Markham Av #2",
-          "category": "residential-new",
-          "categoryLabel": "Accessory Dwelling Unit",
-          "workType": "New Construction",
-          "description": "Garage Conversion to JADU",
-          "valuation": 87960,
-          "units": 1,
-          "issueDate": "2026-12-08",
-          "subtype": "ADU   Accessory Dwelling Unit"
-        },
-        {
-          "id": "2025-130632-RS",
-          "address": "3756 Marchant Dr #2",
-          "category": "residential-new",
-          "categoryLabel": "Accessory Dwelling Unit",
-          "workType": "New Construction",
-          "description": "Code Case Garage Conversion to ADU",
-          "valuation": 87784,
-          "units": 1,
-          "issueDate": "2026-12-08",
-          "subtype": "ADU   Accessory Dwelling Unit"
-        },
-        {
-          "id": "2026-129605-RS",
-          "address": "408 Harmony Ln #2",
-          "category": "residential-new",
-          "categoryLabel": "Accessory Dwelling Unit",
-          "workType": "New Construction",
-          "description": "Garage Conversion to JADU",
-          "valuation": 87608,
-          "units": 1,
-          "issueDate": "2026-12-08",
-          "subtype": "ADU   Accessory Dwelling Unit"
-        },
-        {
           "id": "2026-105322-RS",
           "address": "2005 Simon Av #2",
           "category": "residential-new",
@@ -134,6 +86,54 @@
           "units": 1,
           "issueDate": "2026-12-10",
           "subtype": "ADU   Accessory Dwelling Unit"
+        },
+        {
+          "id": "2019-152214-RS",
+          "address": "684 Briarcliff Dr #2",
+          "category": "residential-new",
+          "categoryLabel": "Accessory Dwelling Unit",
+          "workType": "New Construction",
+          "description": "EPR Detached ADU",
+          "valuation": 47637,
+          "units": 1,
+          "issueDate": "2026-12-10",
+          "subtype": "ADU   Accessory Dwelling Unit"
+        },
+        {
+          "id": "2026-151685-CI",
+          "address": "3155 Olsen Dr",
+          "category": "commercial-large",
+          "categoryLabel": "Commercial Project",
+          "workType": "Tenant Improvement",
+          "description": "PNC Bank Tenant Improvement",
+          "valuation": 1900000,
+          "units": 0,
+          "issueDate": "2026-12-14",
+          "subtype": "Office"
+        },
+        {
+          "id": "2026-150984-CI",
+          "address": "925 Blossom Hill Rd",
+          "category": "commercial-large",
+          "categoryLabel": "Commercial Project",
+          "workType": "Tenant Improvement",
+          "description": "POP MART TI #1583",
+          "valuation": 688325,
+          "units": 0,
+          "issueDate": "2026-12-14",
+          "subtype": "Retail"
+        },
+        {
+          "id": "2026-151404-CI",
+          "address": "1887 Matrix Bl",
+          "category": "commercial-large",
+          "categoryLabel": "Commercial Project",
+          "workType": "ReRoof",
+          "description": "Commercial/Industrial Reroof",
+          "valuation": 304220,
+          "units": 0,
+          "issueDate": "2026-12-14",
+          "subtype": "Commercial/Industrial"
         }
       ]
     }
