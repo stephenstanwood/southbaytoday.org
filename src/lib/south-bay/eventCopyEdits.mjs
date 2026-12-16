@@ -7976,6 +7976,11 @@ const EDITS = {
   },
   "Santana Row": {
     description: [
+      // Collapse the two Snow Showers time ranges only when they agree.
+      [
+        /^It's snowing on The Row every Tuesday & Saturday from (\d{1,2}(?::\d{2})? [AP]M)-(\d{1,2}(?::\d{2})? [AP]M) in December! Santana Row brings the North Pole to San Jose for a fun, holiday celebration\. Bring family and friends together for snow showers & holiday tunes every (\d+) minutes from \1-\2 in Park Valencia in front of Maggiano's\./g,
+        "On Tuesdays and Saturdays in December, Santana Row brings a bit of the North Pole to San Jose. Enjoy snow showers and holiday music every $3 minutes from $1 to $2 in Park Valencia, in front of Maggiano's.",
+      ],
       [
         /^([A-Z][a-z]+ \d{1,2}), (\d{4})\. Join us for a joyful Hanukkah Celebration at Santana Row on (\w+), \1(?:st|nd|rd|th) from (\d{1,2}(?::\d{2})? [AP]M)\s*[-–]\s*(\d{1,2}(?::\d{2})? [AP]M) in Park Valencia \(in front of Maggiano's\)\./g,
         "Celebrate Hanukkah at Santana Row on $3, $1, $2, from $4 to $5 in Park Valencia, in front of Maggiano's.",

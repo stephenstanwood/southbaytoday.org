@@ -5209,6 +5209,24 @@ test("Linden Tree storytime blurbs preserve book-title punctuation on refresh", 
   }
 });
 
+test("Santana Row's Snow Showers listing gives matching hours once and keeps the interval and meeting point", () => {
+  const raw = "It’s snowing on The Row every Tuesday & Saturday from 6PM-8PM in December!Santana Row brings the North Pole to San Jose for a fun, holiday celebration. Bring family and friends together for snow showers & holiday tunes every 30 minutes from 6PM-8PM in Park Valencia in front of Maggiano’s.";
+  const event = { source: "Santana Row", title: "Snow Showers", description: polishDescription(raw) };
+  const description = "On Tuesdays and Saturdays in December, Santana Row brings a bit of the North Pole to San Jose. Enjoy snow showers and holiday music every 30 minutes from 6 PM to 8 PM in Park Valencia, in front of Maggiano's.";
+  const reviewed = { ...event, description };
+  assert.deepEqual(polishReviewedEventCopy(event), reviewed);
+  assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
+
+  const update = polishDescription(raw.replaceAll("6PM", "6:30PM").replace("30 minutes", "20 minutes") + " Dress warmly.");
+  assert.equal(polishReviewedEventCopy({ ...event, description: update }).description,
+    description.replace("6 PM", "6:30 PM").replace("30 minutes", "20 minutes") + " Dress warmly.");
+  for (const changed of [
+    { ...event, source: "Other" },
+    { ...event, description: event.description.replace("6 PM", "5 PM") },
+    { ...event, description: event.description.replace("Saturday", "Sunday") },
+  ]) assert.deepEqual(polishReviewedEventCopy(changed), changed);
+});
+
 test("Santa Paws copy keeps the photo hours, registration and minimum donation on refresh", () => {
   const description = "DECEMBER 12, 2026  Bring your pet to Park Valencia in Santana Row for a photo with Santa Claus on Saturday, December 12th from 10am to 2pm. All proceeds will benefit Humane Society Silicon Valley. Photos with your pet are a minimum donation of $10! Registration begins at 9:30am.";
   const expected = "Bring your pet for a photo with Santa Claus at Park Valencia in Santana Row on Saturday, December 12, 2026, from 10 AM to 2 PM. All proceeds will benefit Humane Society Silicon Valley. Photos with your pet require a donation of at least $10. Registration begins at 9:30 AM.";
