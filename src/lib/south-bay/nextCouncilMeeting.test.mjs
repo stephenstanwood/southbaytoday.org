@@ -39,3 +39,9 @@ test("calendar notices follow just the retained slot and survive its expiry with
   assert.equal(councilCalendarNotice({ status: "ok", detail: "Legistar Web API: HTTP 403" }, next), null);
   assert.equal(councilCalendarNotice(undefined, null), null);
 });
+
+test("a published schedule with incomplete coverage carries a warning from the first refresh", () => {
+  const health = { status: "error", partialCoverage: true, retainedDates: [] };
+  assert.match(councilCalendarNotice(health, next), /changes or cancellations/);
+  assert.match(councilCalendarNotice(health, null), /confirm the next meeting/);
+});

@@ -90,15 +90,34 @@ The three Granicus video hosts exclude the aggregator. Recovery still needs
 permitted access to a current city schedule that reports changes and
 cancellations. Keep the source error until the calendar can be verified.
 
-On December 14 the last confirmed date in all three cities was December 15.
-The [Mountain View city bulletin](https://content.govdelivery.com/bulletins/gd/CAMOUNTAINVIEW-431b36b)
-and [San José District 10 newsletter](https://civiccause.com/official-newsletters/935716bd-b6b6-484f-8cfd-915fa9105165)
-mention January 12, 2027. Neither tracks intervening meetings or withdrawals.
-Leave those leads out of the published slots until the schedule is verified.
-Santa Clara event 4831 on December 17 is the Station Area Task Force, even
-though the search snapshot groups it under City Council.
+All three December 15 meetings expired on the evening run. Two cities
+independently named January 12, 2027 in a schedule and a public announcement.
+The generator can add just those dates to the December 15 evening snapshot
+during its original denial window. The publication check verifies the same
+snapshot and the complete date-only record. There is no inferred time, venue
+or following meeting. Subsequent runs use the normal retention rules. A
+withdrawal on that day clears an untimed entry even if it specifies an hour.
 
-On an error, the government and city pages flag just the retained dates.
+- San José’s [approved schedule](https://cities-index.com/san_jose/2026-05-13-joint-meeting-for-the-rules-and-open-government-committee-an/attachment-memorandum-39029.html)
+  lists January 12 and cancels the December 22, December 29 and January 5
+  regular dates. See [item B.1 in the minutes](https://cities-index.com/san_jose/2026-05-13-joint-meeting-for-the-rules-and-open-government-committee-an/minutes.html)
+  and the [District 10 announcement](https://civiccause.com/official-newsletters/935716bd-b6b6-484f-8cfd-915fa9105165).
+
+- Mountain View’s [city bulletin](https://content.govdelivery.com/accounts/CAMOUNTAINVIEW/bulletins/431b36b)
+  schedules the swearing-in at the January 12 council meeting. The
+  [clerk’s November 10 report](https://cities-index.com/mountain_view/2026-11-10-city-council/attachment-council-report-32778.html)
+  lists that ceremonial session in the proposed 2027 schedule.
+
+- Santa Clara’s [adopted 2027 calendar](https://cities-index.com/santa_clara/2026-09-22-city-council-and-authorities-concurrent/attachment-proposed-2027-meetings-calendar-64338.html)
+  loses the distinction between regular and reserved Tuesdays in text.
+  Item 39 in the [archived December 15 agenda](https://www.docketcity.com/ca/santa-clara/meeting/531312)
+  says Tuesday, January 12, **2026**. That date was a Monday and had passed.
+  Do not correct the year by inference. December 17 event 4831 is the Station
+  Area Task Force.
+
+The government and city pages flag dates with partial coverage and dates
+retained during an outage. They omit the unqualified Event schema while
+the warning applies.
 Once the last date expires, the council panel links to the official calendar
 without claiming a recess. A working municipal fallback needs no warning.
 In a withdrawal label such as “Cancellation Notice - Final”, the final status
@@ -106,7 +125,7 @@ applies to the notice. Check the replacement date separately.
 
 The [Docket City index](https://www.docketcity.com/api) can flag a later
 listing or a possible withdrawal even after the last retained date expires.
-Only retained dates get individual archive agenda checks. These observations
+Only retained or partially covered dates get individual archive agenda checks. These observations
 go in the error detail and cannot add, move or remove a published meeting.
 The December 15 [Santa Clara agenda](https://www.docketcity.com/ca/santa-clara/meeting/531312)
 illustrates why the distinction between a posted opening and public start

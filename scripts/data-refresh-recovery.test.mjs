@@ -5,8 +5,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { waitForRefreshLock, validateMeetings, completeRefresh, TASK } from './data-refresh-recovery.mjs';
-import { confirmMeeting, ptDateISO } from './lib/civic-meetings.mjs';
-import { cityMeetingOutcome } from './generate-upcoming-meetings.mjs';
+import { confirmMeeting, ptDateISO, recentLegistarDenial } from './lib/civic-meetings.mjs';
+import { cityMeetingOutcome, fetchLegistarCitySchedule, LEGISTAR_CITIES, withCouncilArchiveCheck } from './generate-upcoming-meetings.mjs';
+import { reviewedCouncilDate } from './lib/upcoming-council-calendars.mjs';
 import { councilCalendarNotice, nextCouncilMeeting } from '../src/lib/south-bay/nextCouncilMeeting.mjs';
 
 function temporary(t) {
@@ -154,6 +155,70 @@ test('partial calendar coverage preserves the exact prior public start as the di
   assert.throws(() => validateMeetings(current, { now, previous }), /source failure changed/);
   delete health.lastStarted;
   assert.throws(() => validateMeetings(current, { now, previous }), /source failure changed/);
+});
+
+test('reviewed dates cover only the two attested councils, preserving the live failures and their original clock', async t => {
+  const baseline = '2026-12-16T04:10:45.686Z', now = new Date('2026-12-16T05:00:00Z');
+  const today = ptDateISO(now);
+  const previous = data(Date.parse(baseline)), current = data(now);
+  previous.meetings = {};
+  current.meetings = {};
+  t.mock.method(globalThis, 'fetch', async url => {
+    assert.match(url, /^https:\/\/www\.docketcity\.com\//);
+    return url.endsWith('/robots.txt') ? new Response('User-agent: *\nAllow: /\n')
+      : Response.json({ results: [{ body_name: 'City Council', date: '2026-12-15' }] });
+  });
+  for (const city of ['san-jose', 'mountain-view', 'santa-clara']) {
+    const config = LEGISTAR_CITIES.find(entry => entry.city === city);
+    const url = `https://${config.site}.legistar.com/Calendar.aspx`;
+    const detail = 'Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403: ' + url;
+    const lastStarted = confirmMeeting({ date: today, startTime: '13:30', closedSession: false, bodyName: config.body, url },
+      { provider: 'public calendar', sourceUrl: url });
+    const health = previous.sourceHealth[city] = { status: 'error', provider: 'Legistar', detail, lastStarted };
+    const denial = recentLegistarDenial(health, baseline, now);
+    const schedule = await fetchLegistarCitySchedule(config, today, denial);
+    const reviewed = reviewedCouncilDate(city, previous, schedule, today, now);
+    if (city === 'santa-clara') {
+      assert.equal(reviewed, null);
+    } else {
+      assert.equal(reviewed.date, '2027-01-12');
+      assert.equal(reviewed.startTime, null);
+      assert.equal(reviewed.location, null);
+      assert.equal(reviewed.following, undefined);
+      assert.equal(new URL(reviewed.url).searchParams.get('From'), '1/12/2027');
+      assert.equal(new URL(reviewed.confirmation.sourceUrl).hostname,
+        city === 'san-jose' ? 'legistar.granicus.com' : 'content.govdelivery.com');
+      for (const other of [{}, { ...schedule, meeting: reviewed }, { ...schedule, cancellations: [{ date: reviewed.date }] }]) {
+        assert.equal(reviewedCouncilDate(city, previous, other, today, now), null);
+      }
+      assert.equal(reviewedCouncilDate(city, previous, schedule, today, new Date('2026-12-16T16:10:46Z')), null);
+    }
+    const outcome = cityMeetingOutcome('Legistar', { ...schedule, meeting: reviewed, partialCoverage: !!reviewed },
+      null, today, { generatedAt: current.generatedAt, lastStarted });
+    const checked = await withCouncilArchiveCheck(config, outcome, today);
+    assert.equal(checked.health.status, 'error');
+    assert.equal(checked.health.legistarDeniedAt, baseline);
+    assert.ok(checked.health.detail.startsWith(detail + ' | Docket City (archive only):'));
+    assert.deepEqual(checked.health.lastStarted, lastStarted);
+    current.sourceHealth[city] = checked.health;
+    if (!reviewed) continue;
+    assert.match(checked.health.detail, /2027-01-12 no matching council listing/);
+    assert.match(councilCalendarNotice(checked.health, checked.meeting), /changes or cancellations/);
+    current.meetings[city] = checked.meeting;
+    const retained = cityMeetingOutcome('Legistar', schedule, reviewed, today);
+    assert.deepEqual(retained.health.retainedDates, [reviewed.date]);
+    const withdrawal = { detail: 'calendar unavailable', cancellations: [{ date: reviewed.date, scheduledTime: '18:30' }] };
+    assert.equal(cityMeetingOutcome('Legistar', withdrawal, reviewed, today).meeting, null);
+    assert.equal(cityMeetingOutcome('Legistar', { meeting: null }, reviewed, today).meeting, null);
+    assert.equal(cityMeetingOutcome('Legistar', schedule, reviewed, '2027-01-13').meeting, null);
+  }
+  const result = validateMeetings(current, { now, previous });
+  assert.equal(result.meetings, 2);
+  assert.equal(result.unresolved.length, 3);
+  const later = { ...previous, generatedAt: new Date(+now - 1000).toISOString() };
+  assert.throws(() => validateMeetings(current, { now, previous: later }), /reviewed council schedule/);
+  current.meetings['mountain-view'].startTime = '18:30';
+  assert.throws(() => validateMeetings(current, { now, previous }), /reviewed council schedule/);
 });
 
 test('the last retained meeting expires into a visible source failure, preserving its start for digests', () => {

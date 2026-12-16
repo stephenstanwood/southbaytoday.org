@@ -195,7 +195,9 @@ export function getCityPageData(cityId: string, _cityName: string): CityPageData
   const health = (upcomingMeetingsJson.sourceHealth as Record<string, CouncilSourceHealth>)[cityId];
   return {
     nextMeeting: meetingFor(cityId),
-    councilHealth: health?.status === "error" ? { status: health.status, retainedDates: health.retainedDates ?? [] } : null,
+    councilHealth: health?.status === "error" ? {
+      status: health.status, partialCoverage: !!health.partialCoverage, retainedDates: health.retainedDates ?? [],
+    } : null,
     digest: digestFor(cityId),
     camps: campsForCity(cityId),
   };
