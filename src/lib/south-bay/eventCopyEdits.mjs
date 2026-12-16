@@ -16099,6 +16099,13 @@ export function polishReviewedEventCopy(event) {
   // Only remove the old invitation once the specific session fills or closes.
   // Keep waitlist instructions, pickup conditions and any new booking terms.
   if (["full", "closed"].includes(next.registration)) {
+    if (next.source === "San Jose Public Library" && next.venue === "Evergreen Library"
+        && typeof next.description === "string") {
+      next.description = next.description.replace(
+        /^Register to help clean Evergreen Library as a Branch Buddy\./,
+        "Branch Buddies help clean Evergreen Library.",
+      );
+    }
     if (next.source === "San Jose Public Library" && next.title === "Alum Rock 3D Printing Club"
         && typeof next.description === "string") {
       next.description = next.description.replace(

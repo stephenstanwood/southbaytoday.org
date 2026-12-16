@@ -383,21 +383,23 @@ const CORRECTIONS = [
   // https://sjpl.bibliocommons.com/v2/events/6ad7b5ac377296003a4d47eb
   // https://sjpl.bibliocommons.com/v2/events/68dc41093e4d0100648938b1
   // https://sjpl.bibliocommons.com/v2/events/6ad7b5ac377296003a4d47ec
+  // https://sjpl.bibliocommons.com/v2/events/6aa33c4888820d0031702abb
   ...[
     ["6ad7b5ac377296003a4d47eb", "Calabazas Library", "2026-12-15", "2026-12-15T00:00:00.000Z", "December 14"],
     ["68dc41093e4d0100648938b1", "Cambrian Library", "2026-12-15", "2026-12-14T08:00:00.000Z", "December 14"],
     ["6ad7b5ac377296003a4d47ec", "Calabazas Library", "2026-12-16", "2026-12-16T00:45:00.000Z", "December 15"],
-  ].map(([id, venue, date, cutoff, closedOn]) => ({
+    ["6aa33c4888820d0031702abb", "Evergreen Library", "2026-12-16", "2026-12-16T13:00:00.000Z", "December 16", REGISTRATION_REQUIRED],
+  ].map(([id, venue, date, cutoff, closedOn, registration = REGISTRATION_FULL]) => ({
     date,
     matches: event => event.source === "San Jose Public Library" && event.venue === venue
       && event.url?.replace("/v2/events/", "/events/") === "https://sjpl.bibliocommons.com/events/" + id
-      && event.registration === REGISTRATION_FULL && event.registrationClosesBy === cutoff
+      && event.registration === registration && event.registrationClosesBy === cutoff
       && event.attendanceStatus === "needs-confirmation"
-      && /^(?:One appointment per month per person\. )?Check the library['’]s event page to see whether you can still register or join the waitlist\.$/.test(event.attendanceNote || "")
+      && /^(?:One appointment per month per person\. )?Check the library['’]s event page to see whether you can still register or join the waitlist\.(?: Anyone under 15 must volunteer with a parent or guardian\.)?$/.test(event.attendanceNote || "")
       && !/\bregistration (?:has |is )?(?:now )?(?:reopened|open|optional)\b/i.test(sourceText(event)),
     facts: { registration: REGISTRATION_CLOSED, attendanceStatus: null },
     copyReplacements: [
-      [/Check the library['’]s event page to see whether you can still register or join the waitlist\.$/, "Registration closed on " + closedOn + "."],
+      [/Check the library['’]s event page to see whether you can still register or join the waitlist\./, "Registration closed on " + closedOn + "."],
       [/Free\. Registration (?:is )?required\.$/, "Free."],
     ],
   })),

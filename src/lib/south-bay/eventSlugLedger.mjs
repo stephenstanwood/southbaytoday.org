@@ -29,6 +29,7 @@ import { buildEventSlugs, slugifyTitle } from "./eventSlug.ts";
 import { eventPagePool, isDatedEvent } from "./eventPagePool.ts";
 import { applyVerifiedEventFacts, isVerifiedExhibitReopening } from "./eventSourceFacts.mjs";
 import { hasUnconfirmedStartTime, hasUnconfirmedOccurrenceDate, isEventExplicitlyInactive, isEventPublishable, isNonEventOffer, nonEventOfferNotice } from "./eventOccurrence.mjs";
+import { THEATER_BILLING, theaterName, sharksOpponent, sameSharksOpponent } from "./eventPerformance.mjs";
 import { publicEventLinks } from "./unwrapTrackerUrl.mjs";
 
 export const RETAIN_DAYS = 90;
@@ -201,45 +202,6 @@ const PERFORMANCE_SUCCESSORS = new Map([
   ["sanjosetheaters-8fcf9af98356f12a", "sanjosetheaters-7a74f9be20656387"], // Apr 11, 2:30
 ]);
 
-// Visit San Jose sometimes drops the presenter when replacing a production
-// page. Ticket sellers and newsletters also append billing to the show name.
-// Only strip these suffixes for the sources that use them.
-const THEATER_BILLING = new Map([
-  ["San Jose Theaters", / – (?:New Ballet & )?Symphony San Jose$/],
-  ["Ticketmaster", / \(Touring\)$/],
-  ["City Newsletter", / at Broadway San Jose$/],
-]);
-
-function theaterName(venue) {
-  return venue === "San Jose Center for the Performing Arts" ? "Center for the Performing Arts" : venue;
-}
-
-// The arena used only the promotion as the title for these three games.
-// Its URL for the Oilers game even says "kings". Keep the published slugs.
-// https://www.nhl.com/sharks/news/sharks-announce-2026-27-regular-season-schedule
-const SHARKS_PROMOTIONS = new Map([
-  ["2026-10-01/Home Opener", "Panthers"],
-  ["2026-10-03/Opening Weekend", "Kings"],
-  ["2026-10-10/Sharks x PWHL San Jose", "Oilers"],
-]);
-
-// Ticketmaster gives the visiting team's full name. The league uses its
-// nickname, and the arena can append a promotion after an em dash.
-function sharksOpponent(event) {
-  if (event.city !== "san-jose" || event.category !== "sports") return null;
-  if (event.source === "Ticketmaster" && event.venue === "SAP Center at San Jose") {
-    return /^San Jose Sharks vs\. (.+)$/.exec(event.title)?.[1];
-  }
-  if ((event.source === "NHL" || event.source === "SAP Center") && event.venue === "SAP Center") {
-    if (event.source === "SAP Center") {
-      const promotion = SHARKS_PROMOTIONS.get(event.date + "/" + event.title);
-      if (promotion) return promotion;
-    }
-    return /^Sharks vs\.? (.+?)(?: — .+)?$/.exec(event.title)?.[1];
-  }
-  return null;
-}
-
 /**
  * Find the live slug a retired listing should redirect to, if any.
  * @param {object} retired  snapshot from the ledger
@@ -259,17 +221,11 @@ export function findSuccessor(retired, live, { rolled = false } = {}) {
   if (performanceId) {
     return sameDay.find(([, e]) => e.id === performanceId && e.time === retired.time)?.[0] ?? null;
   }
-  const opponent = sharksOpponent(retired);
-  if (opponent) {
+  if (sharksOpponent(retired)) {
     // Don't fall through to a shared season schedule when the game is gone.
     const matches = sameDay.filter(([, e]) => {
       if (!retired.time || e.time !== retired.time) return false;
-      const other = sharksOpponent(e);
-      if (!other) return false;
-      if (opponent === other) return true;
-      if (retired.source === "Ticketmaster" && e.source !== "Ticketmaster") return opponent.endsWith(" " + other);
-      if (e.source === "Ticketmaster" && retired.source !== "Ticketmaster") return other.endsWith(" " + opponent);
-      return false;
+      return sameSharksOpponent(retired, e);
     });
     return matches.length === 1 ? matches[0][0] : null;
   }

@@ -9,7 +9,7 @@
 // Flow:
 //   1. Load persistent cache (id → ISO firstSeenAt).
 //   2. For each current event:
-//        - keep the earliest timestamp for the ID or the same ongoing run.
+//        - keep the earliest timestamp for the ID, exhibit run or performance.
 //        - missing entry: stamp with NOW (or backdated NOW on cold start).
 //   3. Prune entries whose event id no longer appears in the dataset AND
 //      whose firstSeenAt is older than 90 days. Keeps the cache from
@@ -25,6 +25,7 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { THEATER_BILLING, theaterName, sameSharksOpponent } from "./eventPerformance.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = join(__dirname, "..", "..", "..");
@@ -60,6 +61,42 @@ function ongoingRunKey(event) {
   return JSON.stringify([source, url, title, city, venue, startDate, endDate]);
 }
 
+// Feeds can replace a ticket link or switch presenters, changing the ID.
+// A production URL can cover multiple performances, even on the same day.
+// Only compare fully identified, in-person listings at the same local time.
+function slotKey(event) {
+  if (!event || event.ongoing || event.timedEntry || event.virtual) return null;
+  const { date, time, city, venue, source, title, url } = event;
+  if (!date || !/^\d{1,2}:\d{2} [AP]M$/.test(time) || !city || !venue || !source || !title || !url) return null;
+  return JSON.stringify([date, time, city]);
+}
+
+const SAN_JOSE_STAGES = new Set([
+  "California Theatre", "Center for the Performing Arts", "Montgomery Theater", "San Jose Civic",
+]);
+
+function sameListing(a, b) {
+  if (a.venue === b.venue) {
+    if (a.title === b.title && a.url === b.url) return true;
+    if (a.source === b.source && a.source === "City Newsletter") {
+      if (a.title === b.title) return true;
+      // Promotions can rename the same Stanford game. Require the game's
+      // own ticket link, never a season schedule or a promotions page.
+      if (a.venue === "Maples Pavilion" && a.category === "sports" && b.category === "sports"
+          && a.url === b.url && /^https:\/\/tickets\.gostanford\.com\/events\/[^/?#]+/.test(a.url)) return true;
+    }
+  }
+  if (a.city !== "san-jose") return false;
+  if (sameSharksOpponent(a, b)) return true;
+  const venue = theaterName(a.venue);
+  if (!SAN_JOSE_STAGES.has(venue) || venue !== theaterName(b.venue)) return false;
+  if (a.source === b.source && a.source === "Opera San José") return a.title === b.title;
+  const billingA = THEATER_BILLING.get(a.source);
+  const billingB = THEATER_BILLING.get(b.source);
+  if (!billingA || !billingB) return false;
+  return a.title.replace(billingA, "") === b.title.replace(billingB, "");
+}
+
 export function stampFirstSeen(events, history = []) {
   const cache = loadCache();
   const stats = updateFirstSeenCache(events, cache, history, new Date());
@@ -74,13 +111,18 @@ export function updateFirstSeenCache(events, cache, history, now) {
   const stampIso = isColdStart ? coldStartIso : nowIso;
 
   const firstByRun = new Map();
+  const bySlot = new Map();
   for (const past of history) {
-    const key = ongoingRunKey(past);
-    if (!key) continue;
-    const seen = Date.parse(past.firstSeenAt);
+    const seen = Date.parse(past?.firstSeenAt);
     if (!Number.isFinite(seen) || seen > now.getTime()) continue;
-    if (!firstByRun.has(key) || seen < Date.parse(firstByRun.get(key))) {
+    const key = ongoingRunKey(past);
+    if (key && (!firstByRun.has(key) || seen < Date.parse(firstByRun.get(key)))) {
       firstByRun.set(key, past.firstSeenAt);
+    }
+    const slot = slotKey(past);
+    if (slot) {
+      if (!bySlot.has(slot)) bySlot.set(slot, []);
+      bySlot.get(slot).push(past);
     }
   }
 
@@ -93,7 +135,12 @@ export function updateFirstSeenCache(events, cache, history, now) {
     seenIds.add(e.id);
     const existing = cache.byId[e.id];
     const run = firstByRun.get(ongoingRunKey(e));
-    const first = run && (!existing || Date.parse(run) < Date.parse(existing)) ? run : existing;
+    let first = run && (!existing || Date.parse(run) < Date.parse(existing)) ? run : existing;
+    for (const past of bySlot.get(slotKey(e)) ?? []) {
+      if ((!first || Date.parse(past.firstSeenAt) < Date.parse(first)) && sameListing(e, past)) {
+        first = past.firstSeenAt;
+      }
+    }
     if (!first && !isColdStart) fresh++;
     e.firstSeenAt = first || stampIso;
     cache.byId[e.id] = e.firstSeenAt;

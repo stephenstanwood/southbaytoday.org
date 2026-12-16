@@ -222,6 +222,36 @@ test("volunteer signups show the guardian rule once and preserve different branc
   }
 });
 
+test("Evergreen's closed signup keeps the guardian rule and removes the registration invitation", () => {
+  const { volunteers } = JSON.parse(readFileSync(new URL("../lib/fixtures/reviewed-event-copy-2026-12-16-volunteers-and-shows.json", import.meta.url)));
+  const { event, refreshed, reviewed } = volunteers.find(row => row.event.venue === "Evergreen Library");
+  const guardian = "Anyone under 15 must volunteer with a parent or guardian.";
+  const publish = listing => registrationAtPublication(
+    polishReviewedEventCopy(applyVerifiedEventFacts(listing)), Date.parse(event.registrationClosesBy),
+  );
+  const retained = { ...event, description: reviewed };
+  const fresh = {
+    ...event, description: refreshed, url: event.url.replace("/events/", "/v2/events/"),
+    attendanceNote: event.attendanceNote.replace(" " + guardian, "").replace("'", "’"),
+  };
+  for (const listing of [fresh, retained]) {
+    const result = publish(listing);
+    assert.equal(result.registration, "closed");
+    assert.equal(result.attendanceStatus, null);
+    assert.equal(result.attendanceNote, "Registration closed on December 16. " + guardian);
+    assert.equal(result.description, reviewed.replace("Register to help clean Evergreen Library as a Branch Buddy.", "Branch Buddies help clean Evergreen Library."));
+    assert.deepEqual(publish(result), result);
+  }
+  for (const change of [
+    { date: "2026-12-17" }, { venue: "Seven Trees Library" }, { url: event.url + "a" },
+    { registrationClosesBy: "2026-12-16T21:00:00.000Z" }, { attendanceNote: "Call to join the waitlist." },
+    { description: reviewed + " Registration has reopened." },
+  ]) {
+    const changed = { ...retained, ...change };
+    assert.deepEqual(publish(changed), changed);
+  }
+});
+
 test("Alviso's waiver supplements its midnight deadline on fresh and retained listings", () => {
   const workshop = {
     source, id: "sjpl-6b0f0c3e2c76170041d02b2b", venue: "Alviso Library",
