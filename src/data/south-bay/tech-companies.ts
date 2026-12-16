@@ -1226,20 +1226,15 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   // April 2026) are both Redwood City / San Mateo County — north of the Santa
   // Clara County line every other entry here sits inside. Out of coverage
   // unless the footprint explicitly expands.
-  // Note: ChipAgents' HQ was resolved 2026-08-03 — it IS in coverage, and both
-  // its 2026 entries below stay. An older note here called the HQ "disputed"
-  // (Santa Barbara / Goleta per Sacra and the Pacific Coast Business Times) and
-  // said the company was deliberately excluded, which had already gone stale —
-  // the Feb Series A1 entry was in the list. Primary sources now agree: the
-  // July 29 2026 Series A2 release carries a "Santa Clara, Calif." dateline and
-  // its boilerplate reads "headquartered in Santa Clara, California," and the
-  // company's own careers page lists HQ at 6280 America Center Drive, Suite 200,
-  // San José, with Goleta as a separate R&D office. The Pacific Coast Business
-  // Times — the Santa Barbara paper whose coverage anchored the old exclusion —
-  // now writes that ChipAgents "is headquartered in Santa Clara but was founded
-  // and still houses major operations in Goleta." Keep BOTH the A1 ($50M, Feb)
-  // and A2 ($60M, Jul) entries. Each brought in new capital toward the
-  // $134M cumulative total.
+  // ChipAgents' releases say Santa Clara, including the December 9 media alert.
+  // Use San José for both rounds. The company identifies its San José office
+  // as its new headquarters and gives 6280 America Center Drive, Suite 200,
+  // as the HQ address. San José's permit 2024-074526 covers that building.
+  // Checked December 15, 2026.
+  // https://chipagents.ai/about
+  // https://chipagents.ai/privacy-policy
+  // https://csjpbce.sanjoseca.gov/reportviewer/chronology/chron_2024-03_mar2024.pdf#page=19
+  // https://chipagents.ai/newsroom/chipagents-aspencore-weaa-startup-of-the-year
   // Note: Array Labs ($21M strategic round anchored by Mitsubishi Electric,
   // announced July 27–28 2026; mass-manufacturable space-based radar) is NOT
   // here despite AlleyWatch's weekly roundup filing it under "Palo Alto." The
@@ -3049,13 +3044,13 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   {
     id: "chipagents-series-a2",
     name: "ChipAgents",
-    city: "Santa Clara",
+    city: "San José",
     category: "chip",
     round: "Series A2",
     amount: "$60M",
     date: "2026-07-29",
     tagline:
-      "The Santa Clara startup raised $60M in July's Series A2. It raised $50M in February's Series A1, which brought total funding at the time to $74M. Its AI agents take a written chip spec and turn it into production-ready design code, the tests that prove the design works, and automated answers for why a test failed — work that normally eats months of engineer time. B Capital came in new alongside existing backers Bessemer Venture Partners, Micron, MediaTek, Ericsson, and ScOp. Founder and CEO William Wang says recurring revenue grew sixfold in the first half of 2026, with the platform now running at more than 120 semiconductor companies.",
+      "ChipAgents raised $60M in July's Series A2. It raised $50M in February's Series A1, which brought total funding at the time to $74M. Its AI agents take a written chip spec and turn it into production-ready design code, the tests that prove the design works, and automated answers for why a test failed — work that normally eats months of engineer time. B Capital came in new alongside existing backers Bessemer Venture Partners, Micron, MediaTek, Ericsson, and ScOp. In July, ChipAgents reported sixfold growth in annual recurring revenue in the first half of 2026 and deployments at more than 120 semiconductor companies.",
     color: "#7c3aed",
     url: "https://chipagents.ai",
   },
@@ -3539,7 +3534,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   {
     id: "chipagents",
     name: "ChipAgents",
-    city: "Santa Clara",
+    city: "San José",
     category: "chip",
     round: "Series A1",
     amount: "$50M",
