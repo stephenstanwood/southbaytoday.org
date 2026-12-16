@@ -170,6 +170,33 @@ test("San José cards keep the signer, first-visit rules, capacity and ticket in
   assert.equal(registrationAtPublication(unrelated, 0), unrelated);
 });
 
+test("Berryessa and Vineland keep related entry instructions together after the card note is complete", () => {
+  const ticket = "Pick up tickets at the information desk 20 minutes before class starts.";
+  const signer = "A parent or legal guardian must sign the Exercise Program Waiver.";
+  const forms = "You can pick up a form at the information desk 3 days before the event or before class starts. Bring the signed form to class.";
+  const capacity = "The first 32 participants to arrive will be admitted.";
+  const waiver = "All attendees must sign an Exercise Program Waiver and Release of Liability form.";
+  const walkIn = "No registration is available or required.";
+  const signup = "Space is limited. Registration required.";
+  const parent = "Anyone under 15 must volunteer with a parent or guardian.";
+  const training = "No experience or special skills are needed. Training and supplies will be provided.";
+  for (const [initial, original, ordered, note] of [
+    [ticket, [signer, forms, ticket], [ticket, signer, forms], [ticket, signer]],
+    [undefined, [capacity, walkIn, waiver], [walkIn, capacity, waiver], [capacity, waiver]],
+    [signup, [parent, training, signup], [training, signup, parent], [signup, parent]],
+  ]) {
+    const event = { source, description: original.join(" "), attendanceNote: initial };
+    const published = registrationAtPublication(event, 0);
+    assert.deepEqual(published, { source, description: ordered.join(" "), attendanceNote: note.join(" ") });
+    assert.ok(published.description.includes(published.attendanceNote));
+    assert.deepEqual(registrationAtPublication(published, 0), published);
+    const changed = { ...event, attendanceNote: "Check in upstairs." };
+    const separate = registrationAtPublication(changed, 0);
+    assert.equal(separate.description, event.description);
+    assert.ok(separate.attendanceNote.startsWith(changed.attendanceNote));
+  }
+});
+
 test("Alviso's waiver supplements its midnight deadline on fresh and retained listings", () => {
   const workshop = {
     source, id: "sjpl-6b0f0c3e2c76170041d02b2b", venue: "Alviso Library",

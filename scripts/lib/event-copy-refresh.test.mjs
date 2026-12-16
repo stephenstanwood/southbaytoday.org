@@ -686,6 +686,45 @@ const willowGlenReading = JSON.parse(readFileSync(new URL("./fixtures/reviewed-e
 audits.push(willowGlenReading);
 const attendanceNotes = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-attendance-notes.json", import.meta.url)));
 audits.push(attendanceNotes);
+const libraryInstructions = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-library-instructions.json", import.meta.url)));
+audits.push(libraryInstructions);
+
+test("library directions appear once on the detail page without replacing changed instructions", () => {
+  for (const row of libraryInstructions.cases) {
+    const event = { ...row.events[0], source: row.source, description: row.refreshed };
+    const reviewed = polishReviewedEventCopy(event);
+    assert.deepEqual(reviewed, { ...event, description: row.reviewed });
+    assert.equal(reviewed.description.split(event.attendanceNote).length, 2);
+    for (const attendanceNote of [undefined, "Meet upstairs.", event.attendanceNote + " Meet upstairs."]) {
+      const changed = { ...event, attendanceNote };
+      assert.deepEqual(polishReviewedEventCopy(changed), changed);
+    }
+  }
+});
+
+test("Pearl Avenue and Almaden keep full pickup warnings and contacts even when the two fields differ", () => {
+  for (const { event, refreshed, reviewed } of libraryInstructions.paired) {
+    const before = { ...event, description: refreshed };
+    const after = { ...event, description: reviewed };
+    assert.deepEqual(polishReviewedEventCopy(before), after);
+    assert.deepEqual(polishReviewedEventCopy(after), after);
+    const detail = after.description + " " + after.attendanceNote;
+    if (event.venue === "Pearl Avenue Library") {
+      assert.equal(detail.match(/50 participants/g).length, 1);
+      assert.match(detail, /when the library opens.*30 minutes before storytime.*Confirm the pickup time/);
+    } else {
+      assert.equal(detail.match(/808-3040/g).length, 1);
+      assert.equal(detail.match(/ab\.sjpl@sjlibrary\.org/g).length, 1);
+      assert.match(detail, /by appointment only.*Confirm session length and how often/);
+    }
+    const changed = text => text?.replace("50 participants", "40 participants").replace("808-3040", "555-0100");
+    for (const change of [{ attendanceNote: undefined }, { attendanceNote: changed(event.attendanceNote) },
+      { description: changed(refreshed) }, { source: "Another library" }]) {
+      const updated = { ...before, ...change };
+      assert.deepEqual(polishReviewedEventCopy(updated), updated);
+    }
+  }
+});
 
 test("Calabazas keeps the monthly print limit once and preserves the registration notice", () => {
   const row = attendanceNotes.cases.find(item => item.field === "description");

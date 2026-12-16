@@ -59,7 +59,8 @@ const SCCLD_BOOK_DISCUSSION_EDITS = [
   ],
 ];
 
-const LIBRARY_CAPACITY_EDIT = ["Free, with limited capacity.", "Admission is free, but space is limited."];
+const LIBRARY_CAPACITY = "Admission is free, but space is limited.";
+const LIBRARY_CAPACITY_EDIT = ["Free, with limited capacity.", LIBRARY_CAPACITY];
 const LIBRARY_GRADE_RANGE_EDIT = [/\bgrades K-(\d{1,2})\b/g, "grades K–$1"];
 const SJPL_TEEN_AGE_EDIT = [/This program is specifically for teens ages (\d+)[-–](\d+)\./g, "This program is for teens ages $1–$2."];
 const SJPL_ESL_REQUIREMENTS = "You must complete an assessment and register before class.";
@@ -143,6 +144,8 @@ const SJPL_STORYTIME_ADMISSION_EDITS = [
   ],
 ];
 const SJPL_STORYTIME_TICKET_COPY = "Seating is first come, first served. The library hands out a limited number of tickets at the information desk 30 minutes before storytime.";
+const SJPL_STORYTIME_ENTRY = SJPL_STORYTIME_TICKET_COPY + " Everyone needs a ticket and must be present to get one.";
+const SJPL_ELF_ENTRY = "Each time you find the elf, tell a staff member at the information desk and fill out a raffle ticket for a chance to win a prize.";
 const SJPL_STORYTIME_TICKET_EDITS = [
   // The signup panel can repeat the description. Keep both if the pickup times differ.
   [
@@ -493,6 +496,7 @@ const COME_FROM_AWAY_NAME_EDIT = [/\bCome from Away\b/g, "Come From Away"];
 const MUSICOMEDY_DESCRIPTION = "South Bay Musical Theatre presents a concert of comic songs at $1 " +
   "The show's creator and director, Brad Handshy, also created the company's \"Broadway By The Decade\" series.";
 
+const PALO_ALTO_MEDIA_BOOKING = "Appointments are limited. Check the Vintage Media Lab page for availability in the month you want to visit.";
 const PALO_ALTO_MACHINE_AVAILABILITY_EDIT = [
   /(?:Use of machines will be on a first-come, first-served basis due to limited supply|Sewing machines are limited and available on a first-come, first-served basis)\./g,
   "A limited number of machines are available on a first-come, first-served basis.",
@@ -897,7 +901,7 @@ const EDITS = {
       [
         "Tell Staff & Fill Out a Raffle Ticket: Each time you find the Elf, let the staff member at the Information Desk know " +
           "and complete a ticket entry for a chance to win a wonderful prize!",
-        "Each time you find the elf, tell a staff member at the information desk and fill out a raffle ticket for a chance to win a prize.",
+        SJPL_ELF_ENTRY,
       ],
       SJPL_STORYTIME_SECOND_SESSION_EDIT,
       SJPL_STORYTIME_OVERFLOW_EDIT,
@@ -921,7 +925,7 @@ const EDITS = {
       ],
       [
         "Tickets available at the desk 30 minutes before the program starts. All individuals (of any age) attending need a ticket and must be present to receive their ticket. " + SJPL_STORYTIME_TICKET_COPY,
-        SJPL_STORYTIME_TICKET_COPY + " Everyone needs a ticket and must be present to get one.",
+        SJPL_STORYTIME_ENTRY,
       ],
       [
         /\bTickets available at the desk 30 minutes before the program starts\. All individuals \(of any age\) attending need a ticket and must be present to receive their ticket\.$/g,
@@ -10902,7 +10906,7 @@ const EDITS = {
       PALO_ALTO_MACHINE_AVAILABILITY_EDIT,
       [
         "Space is limited! Check the Vintage Media Lab page to see if appointments are still available for the month.",
-        "Appointments are limited. Check the Vintage Media Lab page for availability in the month you want to visit.",
+        PALO_ALTO_MEDIA_BOOKING,
       ],
       [
         "description says signup is optional and sends an email reminder",
@@ -15911,6 +15915,22 @@ export function polishReviewedEventCopy(event) {
   }
   // Event cards use the note alone. Detail pages show both fields unless the
   // description already includes the exact note. Keep distinct rules visible.
+  if (next.source === "Santa Clara County Library" && next.venue === "Milpitas Library"
+      && next.title === "Homework Help for Grades K-6"
+      && next.attendanceNote === "A parent or caregiver must stay in the Courtyard or Children's Room during the program."
+      && typeof next.description === "string") {
+    next.description = next.description.replace(
+      "Parents and caregivers must stay in the Courtyard or Children's Room while their children participate.",
+      next.attendanceNote,
+    );
+  }
+  if (next.source === "Palo Alto City Library" && next.title === "Vintage Media Lab"
+      && next.attendanceNote === PALO_ALTO_MEDIA_BOOKING && typeof next.description === "string") {
+    next.description = next.description.replace(
+      'Check the Vintage Media Lab page for the month you want to visit. If appointments are available, select the "Book@',
+      PALO_ALTO_MEDIA_BOOKING + ' If a slot is open, select the "Book@',
+    );
+  }
   if (next.source === "San Jose Public Library" && typeof next.description === "string" && typeof next.attendanceNote === "string") {
     if (next.venue === "Calabazas Library") {
       // The separate note carries the monthly limit and any registration update.
@@ -15928,6 +15948,29 @@ export function polishReviewedEventCopy(event) {
         .replace("Everyone attending needs a ticket and must be present to get one.",
           "Everyone attending, regardless of age, needs a ticket and must be present to get one.");
       if (next.description.includes(tickets)) next.attendanceNote = tickets;
+      if (next.title === "Family Storytime" && next.attendanceNote === LIBRARY_CAPACITY + " " + SJPL_STORYTIME_ENTRY) {
+        next.description = next.description.replace(LIBRARY_CAPACITY + " " + SJPL_DESK_TICKET_COPY, next.attendanceNote);
+      }
+    }
+    if (next.venue === "Hillview Library" && next.title === "Elf on the Bookshelf" && next.attendanceNote === SJPL_ELF_ENTRY) {
+      next.description = next.description.replace(
+        "Each time you find Buddy, tell a staff member at the information desk and fill out a raffle ticket.",
+        SJPL_ELF_ENTRY,
+      );
+    }
+    if (next.venue === "Pearl Avenue Library" && next.title === "Indoor Family Storytime") {
+      // Leave both conflicting pickup times together in the separate notice.
+      const admission = next.attendanceNote.match(
+        /^Admission is free, but tickets are required\. Space is limited to \d+ participants\. Seating is first come, first served\. Try to arrive early to get your tickets\.(?= The description says ticket pickup starts when the library opens\.)/,
+      )?.[0];
+      if (admission) next.description = next.description.replace(" " + admission, "");
+    }
+    if (next.venue === "Almaden Library" && next.title === "Digital Skills: One-on-One Tech Help for Seniors") {
+      const contact = next.description.match(/ To book a session or ask a question, call \(\d{3}\) \d{3}-\d{4} or email \S+@\S+\.$/)?.[0];
+      if (contact && next.attendanceNote === "Assistance is by appointment only." + contact + " Confirm session length and how often you can book with Almaden Library.") {
+        next.description = next.description.slice(0, -contact.length)
+          .replace("The Almaden Branch offers one-on-one tech help by appointment.", "The Almaden Branch offers one-on-one tech help.");
+      }
     }
     if (next.attendanceNote === SJPL_ESL_NOTE && next.description.includes("El cupo es limitado.")) {
       next.description = next.description.replace("confidence in English. " + SJPL_ESL_REQUIREMENTS,

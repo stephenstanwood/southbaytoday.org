@@ -501,6 +501,11 @@ export function polishCivicTopic(text, options) {
   }
   if (options?.cityId === "palo-alto" && typeof copy === "string") {
     copy = copy.replace("Park Boulevard property purchases: Council is asked", "Park Boulevard property purchases: The Council is asked")
+      .replace(
+        /^Authorization to negotiate and execute a purchase agreement for (\d+ Embarcadero Road) for (\$[\d,]+ plus typical closing costs), for the new Laboratory and Environmental Services Building, with a Wastewater Treatment Fund budget amendment\.$/,
+        "The agenda lists a request for authorization to negotiate and execute a purchase agreement for $1 at $2. " +
+          "The proposed purchase is for the new Laboratory and Environmental Services Building. The item also includes a Wastewater Treatment Fund budget amendment.",
+      )
       .replace("with public comment on the one case.", "with public comment on the case.")
       .replace("or an alternate provider; staff presentation and public comment are listed.",
         "or an alternate provider. The agenda lists a staff presentation and public comment.")
@@ -549,6 +554,14 @@ export function polishCivicTopic(text, options) {
   if (options?.cityId === "santa-clara" && typeof copy === "string") {
     copy = copy.replace("at 400 Saratoga Avenue, which also involves reconfiguring the existing",
       "at 400 Saratoga Avenue. The project also involves reconfiguring the existing")
+      .replace(
+        /^Closed session \(listed for (\d{1,2}:\d{2} [AP]M)\): City negotiators will confer on the possible purchase of (a [\d.]+-acre property at \d+ Patrick Henry Drive) with the owner, (\d+ Patrick Henry, LLC); the agenda lists price, payment terms and related provisions as under negotiation\.$/,
+        "The agenda lists a $1 closed session on the possible purchase of $2. City negotiators will confer with the owner, $3, on price, payment terms, and related provisions.",
+      )
+      .replace(
+        /^Proposed amendment to the (Stadium Lease with Forty Niners SC Stadium Company LLC) that would extend (the Stadium Authority's deadline to decide whether to exercise its 'put right') \(assigning certain rights and responsibilities, including (non-NFL event season stadium operations and funding for required capital improvements), to StadCo\) (from \w+ \d{1,2}, \d{4}, to \w+ \d{1,2}, \d{4})\.$/,
+        "A proposed amendment to the $1 would extend $2 $4. Exercising that right would assign certain rights and responsibilities to StadCo, including $3.",
+      )
       .replace(/a not-to-exceed (\$[\d,.]+ million) authorization for IT purchases\b/,
         "authorization for up to $1 in IT purchases")
       .replace("Levi's Stadium, the 49ers training facility and two parking lots",

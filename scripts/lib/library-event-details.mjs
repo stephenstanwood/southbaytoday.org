@@ -310,6 +310,24 @@ export function libraryDetailsAtPublication(event) {
   );
   if (!terms.length && description === event.description) return event;
   const attendanceNote = uniqueSentences([event.attendanceNote, ...terms]);
+  // Only now is the card note complete. Group its sentences in the description
+  // so the detail page can show them once. Keep different instructions separate.
+  if (sjpl && attendanceNote && !description.includes(attendanceNote)) {
+    const grouped = description
+      .replace(
+        /(A parent or legal guardian must sign the Exercise Program Waiver\.) (You can pick up a form at the information desk \d+ days before the event or before class starts\. Bring the signed form to class\.) (Pick up tickets at the information desk \d+ minutes before class starts\.)/,
+        "$3 $1 $2",
+      )
+      .replace(
+        /(The first \d+ participants to arrive will be admitted\.) (No registration is available or required\.) (All attendees must sign an Exercise Program Waiver and Release of Liability form\.)/,
+        "$2 $1 $3",
+      )
+      .replace(
+        /(Anyone under \d+ must volunteer with a parent or guardian\.) (No experience or special skills are needed\. Training and supplies will be provided\.) (Space is limited\. Registration required\.)/,
+        "$2 $3 $1",
+      );
+    if (grouped.includes(attendanceNote)) description = grouped;
+  }
   return { ...event, description, ...(attendanceNote ? { attendanceNote } : {}) };
 }
 
