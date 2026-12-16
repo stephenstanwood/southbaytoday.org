@@ -6,6 +6,9 @@
 import { declaredRegistrationAvailability, REGISTRATION_APPOINTMENT, REGISTRATION_CLOSED, REGISTRATION_FULL, REGISTRATION_NONE, REGISTRATION_REQUIRED, requiresSevenTreesVolunteerSignup, walkUpSupportedByEventText } from "./eventFilters.mjs";
 
 const ART_MAKING_ACTIVITY = /\b(?:(?:make|making|create|creating)\s+(?:your\s+own\s+)?art|art[\s-]making|hands[\s-]on\s+art|(?:paint|draw)\s+(?:a|an|your|with)|(?:painting|drawing)\s+(?:activity|workshop|class))\b/i;
+// The comedian bills himself as Mojo Brookzz and writes his full name as
+// Dyon “Mojo” Brooks in his biography. https://www.mojobrookzz.com/
+const MOJO_FULL_NAME = [/(\bDyon ["“]Mojo["”] )Brookzz\b/g, "$1Brooks"];
 const MITCHELL_PARK_STUDY_HOURS = /\bWednesday(?:\s+12\/9(?:\s*[-–]\s*|\s+from\s+)|,\s+December 9:\s*)4:00(?:\s*PM)?(?:\s*[-–]\s*|\s+to\s+)8:45\s*PM([.;])?/i;
 const MITCHELL_PARK_WEDNESDAY_COPY = [
   MITCHELL_PARK_STUDY_HOURS,
@@ -5526,10 +5529,14 @@ const CORRECTIONS = [
     },
     appendAttendanceNote: "Stanford Medicine asks donor families to RSVP. Doors open at 5:30 PM.",
   },
-  // Visit San Jose confirms two shows but leaves its time field blank. Each
-  // official ticket page confirms its own clock. Only annotate live feed rows
-  // that still match; a missing, moved or cancelled show is never added here.
-  // https://www.sanjose.org/theaters/events/mojo-brookzz-outta-pocket-tour
+  // The venue's introduction uses the stage spelling for his surname.
+  {
+    date: "2027-02-05",
+    url: "https://www.sanjose.org/theaters/events/mojo-brookzz-outta-pocket-tour",
+    copyReplacements: [MOJO_FULL_NAME],
+  },
+  // Each ticket page confirms a separate showtime. Only annotate live rows
+  // that still match so a moved or canceled show never acquires stale evidence.
   ...[["7:00 PM", "1C006553991FB623"], ["9:45 PM", "1C0065677CAD3FF8"]].map(([time, ticketId]) => {
     const url = `https://www.ticketmaster.com/mojo-brookzz-outta-pocket-tour-san-jose-california-02-05-2027/event/${ticketId}`;
     const date = "2027-02-05";
@@ -5537,6 +5544,7 @@ const CORRECTIONS = [
       date,
       matches: event => event.source === "Ticketmaster" && event.venue === "San Jose Civic"
         && event.url === url && event.time === time,
+      copyReplacements: [MOJO_FULL_NAME],
       facts: {
         address: "135 West San Carlos Street, San Jose, CA 95113",
         occurrenceEvidence: { kind: "first-party-occurrence-page", sourceUrl: url, date, time },

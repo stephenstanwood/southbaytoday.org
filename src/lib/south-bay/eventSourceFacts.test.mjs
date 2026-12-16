@@ -19,6 +19,30 @@ import { isEventPublishable, showtimeEvidenceMatchesUrl } from "./eventOccurrenc
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, registrationLabel, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("Mojo Brookzz retains his stage name and uses Brooks in his full name at both Civic shows", () => {
+  const url = "https://www.sanjose.org/theaters/events/mojo-brookzz-outta-pocket-tour";
+  for (const [time, ticketId] of [["7:00 PM", "1C006553991FB623"], ["9:45 PM", "1C0065677CAD3FF8"]]) {
+    const show = {
+      source: "San Jose Theaters", title: "Mojo Brookzz: Outta Pocket Tour", venue: "San Jose Civic",
+      date: "2027-02-05", time, url, description: "See Dyon “Mojo” Brookzz live.",
+      blurb: 'Comedian Dyon "Mojo" Brookzz performs as Mojo Brookzz.',
+    };
+    const corrected = applyVerifiedEventFacts(show);
+    assert.deepEqual(corrected, {
+      ...show, description: "See Dyon “Mojo” Brooks live.",
+      blurb: 'Comedian Dyon "Mojo" Brooks performs as Mojo Brookzz.',
+    });
+    assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+    assert.deepEqual(applyVerifiedEventFacts({ ...show, date: "2027-02-06" }), { ...show, date: "2027-02-06" });
+    const ticket = applyVerifiedEventFacts({
+      ...show, source: "Ticketmaster",
+      url: `https://www.ticketmaster.com/mojo-brookzz-outta-pocket-tour-san-jose-california-02-05-2027/event/${ticketId}`,
+    });
+    assert.equal(ticket.blurb, corrected.blurb);
+    assert.equal(ticket.occurrenceEvidence.time, time);
+  }
+});
+
 test("Seven Trees and Willow Glen distinguish registration forms from conflicting program instructions", () => {
   const workshops = [
     {
