@@ -633,6 +633,32 @@ const studySchedulesAndMarket = JSON.parse(readFileSync(new URL("./fixtures/revi
 audits.push(studySchedulesAndMarket);
 const robotAuthorAndStage = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-15-robot-author-and-stage.json", import.meta.url)));
 audits.push(robotAuthorAndStage);
+const civicComedy = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-15-civic-comedy.json", import.meta.url)));
+audits.push(civicComedy);
+
+test("Civic comedy edits retain the verified surname, stage name and both showtimes", () => {
+  const description = civicComedy.cases.find(row => row.refreshed.includes("2 shows"));
+  const preview = civicComedy.cases.find(row => row.field === "blurb");
+  for (const show of description.events) {
+    const event = {
+      ...show, source: description.source,
+      description: description.refreshed.replace("Brooks", "Brookzz"),
+      blurb: preview.refreshed.replace("Brooks", "Brookzz"),
+    };
+    const published = polishReviewedEventCopy(applyVerifiedEventFacts(event));
+    assert.deepEqual(published, { ...event, description: description.reviewed, blurb: preview.reviewed });
+    assert.deepEqual(polishReviewedEventCopy(applyVerifiedEventFacts(published)), published);
+  }
+});
+
+test("a revised show count supersedes the two-show announcements", () => {
+  for (const row of civicComedy.cases.filter(row => row.field === "description")) {
+    const description = row.refreshed.replace(/(?:2|two) shows/, "one show");
+    assert.notEqual(description, row.refreshed);
+    const event = { ...row.events[0], source: row.source, description };
+    assert.deepEqual(polishReviewedEventCopy(event), event);
+  }
+});
 
 test("Sphero instructions leave revised signup wording and deadlines intact", () => {
   const workshop = robotAuthorAndStage.cases.find(row => row.source === "San Jose Public Library");
@@ -2936,7 +2962,7 @@ test("study space and city edits retain updated hours, eligibility, and contacts
 test("December 11–15 copy survives a second normalization pass and stays with its publisher", () => {
   const normalize = { title: cleanTitle, description: polishDescription, attendanceNote: polishAttendanceNote, blurb: text => text };
   for (const row of [
-    ...libraryCleanupAndExpo.cases, ...libraryCraftsAndHolidays.cases, ...libraryDatesAndShows.cases, ...robotAuthorAndStage.cases,
+    ...libraryCleanupAndExpo.cases, ...libraryCraftsAndHolidays.cases, ...libraryDatesAndShows.cases, ...robotAuthorAndStage.cases, ...civicComedy.cases,
     ...gardenAndLibrary.cases, ...concertsAndTickets.cases, ...trailsAndRegistration.cases,
     ...accessibilityAndStorytime.cases, ...workshopsAndMeetings.cases, ...readingListsAndClasses.cases,
     ...clubsAndClasses.cases, ...readingAndTechHelp.cases, ...readingAndWorkshops.cases,

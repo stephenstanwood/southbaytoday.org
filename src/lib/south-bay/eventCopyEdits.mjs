@@ -14673,6 +14673,14 @@ const EDITS = {
         "Comedian Max Amini has sold out venues on five continents.",
       ],
       [
+        "Comedian Max Amini has sold out venues on five continents. Now, this comedy powerhouse brings his acclaimed stand-up tour to San Jose for two shows!",
+        "Comedian Max Amini brings his stand-up tour to San Jose for two shows. He has sold out venues on five continents.",
+      ],
+      [
+        'Catch comedian, actor, and internet sensation Dyon "Mojo" Brooks live on stage when his Outta Pocket Tour hits San Jose for 2 shows!',
+        'Comedian, actor, and internet personality Dyon "Mojo" Brooks performs two shows in San Jose on his Outta Pocket Tour.',
+      ],
+      [
         /^On ([A-Z][a-z]+ \d{1,2}, \d{4}), Sami Beigi takes the stage at San Jose Civic for an unforgettable night of Persian pop music\./g,
         "Sami Beigi performs Persian pop at San Jose Civic on $1.",
       ],
@@ -14850,6 +14858,10 @@ const EDITS = {
     ],
     blurb: [
       ["LA Jimenez 2027", "La Jiménez 2027"],
+      [
+        'Catch comedian, actor, and internet personality Dyon "Mojo" Brooks live on stage at San Jose Civic during his Outta Pocket Tour.',
+        'Comedian Dyon "Mojo" Brooks brings his Outta Pocket Tour to San Jose Civic.',
+      ],
       [
         "See Shabana Azmi in a theatrical and musical tribute to Urdu poet and film lyricist Kaifi Azmi, told through his wife Shaukat Kaifi's memories.",
         "See Shabana Azmi in a musical stage tribute to Urdu poet and film lyricist Kaifi Azmi. The show draws on the memories of his wife, Shaukat Kaifi.",
