@@ -68,6 +68,8 @@ export type TechCompanyWithJobsEstimate = TechCompany & LocalJobsEstimate;
 // Omit the estimate when only global headcount is available.
 // Local layoff figures refer to positions in California EDD WARN notices.
 // Cite the effective dates so readers can distinguish past and scheduled cuts.
+// A notice identifies affected positions at a site. Keep worldwide projections
+// separate from notices and confirmed job losses.
 // https://edd.ca.gov/en/jobs_and_training/layoff_services_warn/
 export const TECH_COMPANIES: TechCompany[] = [
   {
@@ -165,7 +167,10 @@ export const TECH_COMPANIES: TechCompany[] = [
     workforceNote: "San José listed 7,500 Cisco jobs for FY 2025. Milpitas carried forward 3,600 in its FY 2025 report. WARN notices cover 547 positions in those cities effective October 2025 and July 2026.",
     highlights: [
       "Splunk acquisition ($28B) transforms Cisco into a major security + observability platform",
-      "A May 2026 restructuring cuts close to 4,000 roles globally — under 5% of staff — to move spending toward silicon, optics, security, and AI; 236 of the cuts hit the Tasman Drive headquarters",
+      // Cisco gave an upper bound. The June 16 WARN notice above lists the local count.
+      // https://blogs.cisco.com/news/our-path-forward
+      // https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm
+      "In May 2026, Cisco announced plans to cut fewer than 4,000 jobs worldwide to shift spending toward chips, optics, security and AI. Its layoff notice for July 13 covered 236 positions at its San José headquarters.",
     ],
     description:
       "Enterprise networking, security, and observability. Its North San José campus is one of the city's biggest private employers.",
@@ -311,7 +316,7 @@ export const TECH_COMPANIES: TechCompany[] = [
     category: "saas",
     // EDD WARN reports: 54 on Aug. 17, 154 on Sep. 28, 2 on Dec. 14, and 37 on Jan. 4.
     // https://edd.ca.gov/en/jobs_and_training/layoff_services_warn/
-    workforceNote: "WARN notices cover 208 Lawson Lane positions in August and September 2026 and 39 scheduled for December 2026 and January 2027.",
+    workforceNote: "ServiceNow’s layoff notices for Lawson Lane list 208 positions effective in August and September 2026, two on Dec. 14, 2026, and 37 on Jan. 4, 2027.",
     highlights: [
       "Now Platform AI Agents automating enterprise IT, HR, and customer workflows at scale",
       "AI agents expanding across IT, HR, customer service, and other Now Platform workflows",
@@ -393,11 +398,18 @@ export const TECH_COMPANIES: TechCompany[] = [
     category: "ecommerce",
     // San José FY 2025 airport financial report, Schedule J, lists 2,364.
     // https://www.sanjoseca.gov/home/showpublisheddocument/127017/639003723781700000
+    // The two Hamilton Avenue notices took effect on Feb. 25 and Oct. 21.
+    // https://edd.ca.gov/en/jobs_and_training/layoff_services_warn/
     ...localJobs(2_364),
     jobsEstimateScope: "San José only",
     workforceNote: "San José listed 2,364 eBay employees for FY 2025. WARN notices cover 243 San José headquarters positions in February 2026 and 229 more in October.",
     highlights: [
-      "Cut 800 jobs — 6% of the company — in February 2026, a week after agreeing to buy resale app Depop for $1.2B; 243 of those were at the San José headquarters",
+      // The February estimate covered full-time jobs worldwide. The local
+      // notices are separate evidence. The July payment includes a preliminary adjustment.
+      // https://techcrunch.com/2026/02/26/ebay-to-lay-off-800-staff/
+      // https://investors.ebayinc.com/investor-news/press-release-details/2026/eBay-to-Acquire-Depop-from-Etsy/default.aspx
+      // https://www.sec.gov/Archives/edgar/data/1065088/000106508826000212/ebay-20260930.htm
+      "In February 2026, eBay announced plans to cut about 800 jobs, roughly 6% of its full-time workforce. That month it agreed to buy Depop for about $1.2 billion. The July 30 payment was $1.4 billion in cash, including a preliminary price adjustment.",
       "Authenticity Guarantee expanding to more collectible and luxury product categories",
     ],
     description:
@@ -884,7 +896,10 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
     city: "Santa Clara",
     category: "chip",
     stage: "public",
-    tagline: "Custom AI ASICs for Amazon and Google, plus the networking silicon inside most hyperscale data centers. One of the quieter AI infrastructure plays — their chips are everywhere, but their name rarely comes up.",
+    // These agreements identify products. Neither reports a share of data centers.
+    // https://www.marvell.com/company/newsroom/marvell-expands-strategic-collaboration-aws-enable-accelerated-infrastructure-ai-cloud.html
+    // https://investor.marvell.com/sec-filings/all-sec-filings/content/0001193125-26-356217/d412696d8k.htm
+    tagline: "Marvell’s supply agreement with Amazon Web Services covers custom AI chips and chips for Ethernet switches. In July 2026, Marvell agreed to develop AI accelerators and network controllers for Google.",
     color: "#1D4ED8",
     url: "https://www.marvell.com",
     // FY 2026 Form 10-K, Human Capital (January 31, 2026): 7,480 worldwide.
@@ -1219,6 +1234,7 @@ export interface RecentlyFunded {
   // Attribute performance figures and keep their original scope. A companywide
   // rate or fleet count cannot establish results for one customer or order type.
   // For timed benchmarks, distinguish results by the deadline from later work.
+  // Name the section tested when a score covers only part of an exam.
   // For medical devices, distinguish intended benefits from measured patient
   // outcomes. A shorter procedure time alone says nothing about survival.
   // Only list backers as participants when the announcement ties them to this round.
@@ -2460,6 +2476,10 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#1E3A8A",
     url: "https://terragrit.com/",
   },
+  // The September release confirms Palo Alto HQ and the $7M seed. Gaia's
+  // third score report specifies the classification section of each exam.
+  // https://www.gaiadynamics.ai/seed-round
+  // https://www.linkedin.com/posts/gaiadynamics_one-perfect-score-and-you-could-call-it-luck-activity-7470526724154359809-z-pe
   {
     id: "gaia-dynamics",
     name: "Gaia Dynamics",
@@ -2469,7 +2489,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     amount: "$7M",
     date: "2026-09-16",
     tagline:
-      "Tariff schedules changed faster this year than most importers' spreadsheets could follow, and Gaia Dynamics sells the software that keeps up instead. The Palo Alto startup, founded in 2024 by CEO Emil Stefanutti in collaboration with Andrew Ng's AI Fund, runs product classification, tariff calculation, customs-entry audits, product-description enrichment, and regulatory tracking across 48 countries for importers, exporters, logistics providers, customs brokerages, consultants, and law firms — and says its AI is the first to pass three consecutive U.S. Customs Broker License Examinations. Annual recurring revenue grew eightfold over the past twelve months as the company added close to 800 accounts, including Fortune 500 importers and exporters and some of the largest logistics companies. Corazon Capital, the fund co-founded by OkCupid's Sam Yagan, led the oversubscribed $7M seed, with Lobby Capital joining and AI Fund and Zenda Capital returning; the money goes to hiring and to strategic trade-planning features due before the end of the year.",
+      "Gaia Dynamics helps companies classify products, calculate tariffs and audit customs entries across 48 countries. Emil Stefanutti founded the Palo Alto company in 2024 with Andrew Ng’s AI Fund. Gaia says its AI scored 100% on the product classification section of three consecutive U.S. Customs Broker License Exams. In September 2026, Gaia reported that annual recurring revenue had grown eightfold in 12 months and that it had added nearly 800 accounts. Corazon Capital led the $7M seed round. Lobby Capital joined returning investors AI Fund and Zenda Capital. Gaia said it planned to hire staff and add trade planning tools by year-end.",
     color: "#1D4ED8",
     url: "https://www.gaiadynamics.ai/",
   },
