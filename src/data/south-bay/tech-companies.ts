@@ -3880,24 +3880,34 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   {
     id: "aria-networks",
     name: "Aria Networks",
-    city: "Palo Alto",
+    // The April launch release uses a Palo Alto dateline. Aria names Sunnyvale
+    // as its headquarters and lists two founders (checked Dec. 16, 2026).
+    // https://arianetworks.com/company
+    // https://arianetworks.com/articles/aria-launch
+    // https://arianetworks.com/articles/launch-blog
+    city: "Sunnyvale",
     category: "network",
     round: "Series A",
     amount: "$125M",
     date: "2026-04-07",
-    tagline: "AI-native networking infrastructure purpose-built for large GPU clusters — hardware + software that maximizes token efficiency across Nvidia and Google chips. Emerged from stealth April 2026 with customer deployments already underway. Founded by Mansour Karam, who previously built and sold Apstra to Juniper for ~$190M.",
+    // Juniper's 2021 Form 10-K reports $176.7M in cash and $2.7M in share-based awards for Apstra.
+    // https://www.sec.gov/Archives/edgar/data/1043604/000104360422000017/jnpr-20211231.htm
+    tagline: "Aria Networks builds switches and software that connect AI chips in data centers. Customers were already using the technology when Aria launched in April 2026. Co-founder and CEO Mansour Karam previously founded Apstra, which Juniper Networks bought for $179.4 million in 2021.",
     color: "#0369a1",
     url: "https://arianetworks.com",
   },
   {
     id: "alcatraz-ai",
     name: "Alcatraz",
+    // The Series B release confirms Cupertino HQ. The growth figure covers
+    // adoption in data centers in 2025. The customer list names NFL teams.
+    // https://www.alcatraz.ai/press-release/alcatraz-raises-50-million-series-b
     city: "Cupertino",
     category: "security",
     round: "Series B",
     amount: "$50M",
     date: "2026-04-02",
-    tagline: "Facial authentication for building access — replaces badge readers with privacy-preserving AI that verifies identity without storing photos. Founded by Vince Gaydarzhiev, who led Face ID hardware prototyping at Apple. 300% YoY data center growth; deployed at Fortune 100 companies, U.S. airports, and NFL stadiums.",
+    tagline: "Alcatraz uses facial authentication for building access without storing photos. Founder Vince Gaydarzhiev led iPhone and iPad hardware prototyping at Apple during the development of Face ID. Alcatraz reported that adoption at data centers grew more than 300% in 2025 compared with 2024. Its customers include Fortune 100 companies, U.S. airports and NFL teams.",
     color: "#1d4ed8",
     url: "https://www.alcatraz.ai",
   },
