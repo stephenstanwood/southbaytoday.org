@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-15T04:17:43.342Z",
+  "generatedAt": "2026-12-16T04:17:08.630Z",
   "lookbackDays": 45,
   "sourceUrl": "https://data.sccgov.org/resource/skd7-7ix3",
   "sourceHealth": {
     "status": "current",
-    "checkedAt": "2026-12-15T04:17:43.342Z",
-    "updatedAt": "2026-12-14T14:32:35.000Z",
+    "checkedAt": "2026-12-16T04:17:08.630Z",
+    "updatedAt": "2026-12-15T14:33:47.000Z",
     "ageDays": 0,
     "newestRawInspection": "2026-12-11",
     "newestEligibleInspection": "2026-12-11",
@@ -59,7 +59,7 @@
       "inspectionDate": "2026-12-11",
       "sourceId": "SR0885031",
       "status": "inspection-complete",
-      "blurb": "Chocolate business at 2855 Stevens Creek Blvd in San Jose.",
+      "blurb": "Chocolate business at Valley Fair on Stevens Creek Blvd in San Jose.",
       "photoRef": "places/ChIJ40emqR_Lj4ARNPuuFAVnAqc/photos/AaVGc3kt1XVlVjh5pZzcEcpA-kmN2V1KKSSGMa9ZweDYlABdpxxq0AysHdKGln2kNs1TxiANDKWnM8wXggJDj0VHlvyvqT0bLgS8fn2YYaMd0c_3MduQHA2iqGf83O93W4N9bZI-7uZS9hl6Db50FjgOtT0Oo2_3XzJcNMmFXmS8r8eKRxbacB-C5sKU2NinbHu5ZVeeLGZop4f1olXD20Lt4uJQQH9o3zvMYGxoj9mcgibROi-gmXf6ueg-TYYXo0TdhZO5SB_mn1Xn5rqCSI3IXVQoy4HpKxtJ5xoSdmL6-hDqHHPYMxz4k2xi5Dn6Ci8Wp4oGcTpmd_ZqWklK_eAYGSkpQLY_sR_Tb9keX-oocTHKYR5_gXkC2yS24AiM-f9QClobC4CQQRDSahi2_ndk1_5ANGRJuTlxgeSb2vZdxG5veQ"
     },
     {
@@ -71,7 +71,7 @@
       "inspectionDate": "2026-12-08",
       "sourceId": "SR0884144",
       "status": "inspection-complete",
-      "blurb": "Yemeni coffee business at 2880 Stevens Creek Blvd in San Jose.",
+      "blurb": "Yemeni coffee business on Stevens Creek Blvd in San Jose.",
       "photoRef": "places/ChIJLeDhUwDrj4ARMwWfL_6MK6k/photos/Ab43m-v6OoJuvH88sAyZ2NuZ3En93sb71bPJ2IYO-_NEqLwSShtV3wYBz5R0drgg_LB7EzuvSh3tz71z1KWG-RkWr29Neuw_9k5FRa42Lh8NKs_uq8Rrcn24BnkQnSxBbP9WsCfZtqHomD_F1J7Dfc8X-AKkNeGl8aomJyqA8_zGx3mQqYOMlETFsWsTV0N4nI7n12cRCUNrK5vjqUGqfblz_5nBEMhcLtLacbQPyjzz6DHDYAZ8ZmbLWMEmU1Qx39egqi-cld0J8tTdJ0bNuGBWhoZl78ghYjBR786RSfjS614RivhNVv7i54JyVSWAQWT0RbqFbxH0BWNmLiSxufINPLd8RF0Wg0M9xfPB6dmb9Pn5lirTJNmZpatusRytqm2G8rCUw585-cQqGVQmBbsJb6i-N0BQ-iJbbwg_hZYVJY75rq8NrXICrIN4ZxuIiQ"
     },
     {
@@ -217,7 +217,7 @@
       "date": "2026-12-11",
       "status": "coming-soon",
       "sourceId": "SR0886391",
-      "blurb": "Juice business planned at Valley Fair in Santa Clara.",
+      "blurb": null,
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886391-450.webp"
     },
     {
@@ -257,18 +257,6 @@
       "photoRef": "places/ChIJT2l7t0g1joARaAs1J7HDhYM/photos/Af18TIpzR0fRlzBOWKmzisEeB5rBXS7akK1w-ck3SQ-JcMkMI9reCci5oTVrWeRZ5ZfqLezFKM4wdAfxJEzTxTZgP3NfsFHxeyexiYI27991BedAwsUdKX8rH7n2HA_VTH1jguNa6vFyYX48pzgXAkpv-qNqx46XHNrpw_ZX0USME0Ri1lyLOTu-NOU5sxvA0eNv5cW6b67MbymTQwSei983bRcqRB4xrIBTMgByvLqpt9czngZbcJgRKXneM3sBWpvuocW3eF1MVP_DwkkD1sYTy_RsjwUHwbR0_gFlpdy5lQJriFKAkA5Fars3a4may0bu9It86xYaSClZCFBdVz6BXMhditYlmNqTBYUXqdmnMTdg-E60CK8f6apOdftp3LPhQrbKU59pSJGEy5hLTgAckgVm_Ndl"
     },
     {
-      "id": "soon-SR0886427",
-      "name": "Cold Stone Creamery",
-      "address": "5255 Prospect Rd",
-      "cityId": "san-jose",
-      "cityName": "SAN JOSE",
-      "date": "2026-12-09",
-      "status": "coming-soon",
-      "sourceId": "SR0886427",
-      "blurb": "Creamery planned on Prospect Rd in San Jose.",
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886427-450.webp"
-    },
-    {
       "id": "soon-SR0886600",
       "name": "New Restaurant (Name TBD)",
       "address": "374 S 1st St",
@@ -279,6 +267,18 @@
       "sourceId": "SR0886600",
       "blurb": "County records show a restaurant planned at 374 South First Street in San José.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886600-450.webp"
+    },
+    {
+      "id": "soon-SR0886427",
+      "name": "Cold Stone Creamery",
+      "address": "5255 Prospect Rd",
+      "cityId": "san-jose",
+      "cityName": "SAN JOSE",
+      "date": "2026-12-09",
+      "status": "coming-soon",
+      "sourceId": "SR0886427",
+      "blurb": "Creamery planned at 5255 Prospect Rd in San Jose.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886427-450.webp"
     },
     {
       "id": "soon-SR0886676",
@@ -325,7 +325,7 @@
       "date": "2026-11-30",
       "status": "coming-soon",
       "sourceId": "SR0886430",
-      "blurb": "Coffee business planned on E Capitol Expwy in San Jose.",
+      "blurb": "Coffee business planned at 1847 E Capitol Expwy in San Jose.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886430-450.webp"
     },
     {

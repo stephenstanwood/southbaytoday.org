@@ -1,7 +1,27 @@
 {
   "items": [
     {
-      "id": "los-gatos-2026-12-08-82e868d0",
+      "id": "san-jose-2026-12-11-3bf3c865",
+      "cityId": "san-jose",
+      "cityName": "San José",
+      "date": "2026-12-11",
+      "headline": "The feed lists 9 ADU permits, many for garage conversions",
+      "summary": "Of the 9 ADU permits in the feed, four are garage conversions: Markham Av, Marchant Dr, Harmony Ln and Flickinger Av. Two are tagged as code cases (Marchant Dr and Flickinger Av), the latter described as legalizing an existing attached garage conversion.",
+      "sourceUrl": "https://data.sanjoseca.gov/dataset/last-30-days-building-permits",
+      "source": "permit"
+    },
+    {
+      "id": "san-jose-2026-12-10-0a15cb9f",
+      "cityId": "san-jose",
+      "cityName": "San José",
+      "date": "2026-12-10",
+      "headline": "Permit issued for single-family home on subdivided lot at 1724 Dry Creek Road",
+      "summary": "A new single-family home, described as a rebuild on a lot split into Parcel A, received a building permit at 1724 Dry Creek Road, with a permit valuation of $888,046. The description points to a subdivided lot, which is less common than a routine new house.",
+      "sourceUrl": "https://data.sanjoseca.gov/dataset/last-30-days-building-permits",
+      "source": "permit"
+    },
+    {
+      "id": "los-gatos-2026-12-08-f8890891",
       "cityId": "los-gatos",
       "cityName": "Los Gatos",
       "date": "2026-12-08",
@@ -13,6 +33,42 @@
       "source": "council"
     },
     {
+      "id": "campbell-2026-12-08-0c0d39e4",
+      "cityId": "campbell",
+      "cityName": "Campbell",
+      "date": "2026-12-08",
+      "headline": "Planning Commission OKs Whole Foods remodel, 7-0, with holiday trailer permit condition",
+      "sourceRecordId": "7500",
+      "meetingBody": "City hearing",
+      "summary": "On December 8, the Planning Commission voted 7-0 to modify the Whole Foods permit at 1690 S. Bascom, merging the Whole Foods and grocery areas and lifting the 12-seat indoor seating cap. Commissioners added a condition requiring temporary use permits for the seasonal outdoor storage trailers parked in front of the store.",
+      "sourceUrl": "https://pub-campbell.escribemeetings.com/",
+      "source": "planning"
+    },
+    {
+      "id": "campbell-2026-12-08-734a268e",
+      "cityId": "campbell",
+      "cityName": "Campbell",
+      "date": "2026-12-08",
+      "headline": "Commission backs sending business permit streamlining package to City Council",
+      "sourceRecordId": "7500",
+      "meetingBody": "City hearing",
+      "summary": "On December 8, the Planning Commission voted 7-0 to forward a subcommittee report with 16 recommendations to the City Council. Proposals include easing permits for quick-service restaurants, small commercial spaces, grocery stores, EV showrooms, and incidental alcohol sales.",
+      "sourceUrl": "https://pub-campbell.escribemeetings.com/",
+      "source": "planning"
+    },
+    {
+      "id": "campbell-2026-12-08-8e7ac60f",
+      "cityId": "campbell",
+      "cityName": "Campbell",
+      "date": "2026-12-08",
+      "headline": "Planning Commission backs 10-unit limit for ministerial housing approval, keeps affordable requirements",
+      "sourceRecordId": "7500",
+      "meetingBody": "City hearing",
+      "summary": "On December 8, the commission voted 5-2 to recommend that housing projects of 10 units or fewer be approved ministerially, with no commission hearing. It then voted 6-1 to keep the 15% inclusionary housing rate rather than cut it to 10% for denser projects.",
+      "sourceUrl": "https://pub-campbell.escribemeetings.com/",
+      "source": "planning"
+    },
+    {
       "id": "palo-alto-2026-12-07-52a5385d",
       "cityId": "palo-alto",
       "cityName": "Palo Alto",
@@ -20,46 +76,22 @@
       "headline": "Dec. 7 agenda listed 20-lot subdivision at 531 Stanford",
       "sourceRecordId": "56",
       "meetingBody": "City Council",
-      "summary": "The December 7 City Council agenda listed a public hearing on a tentative map to subdivide a 31,363-square-foot parcel at 531 Stanford into 20 fee-simple lots with a private road. The parcel is in an RM-30 (TOD) multifamily zone.",
+      "summary": "The December 7 City Council agenda listed a public hearing on a tentative map to split one 31,363-square-foot parcel at 531 Stanford into 20 fee-simple lots with a private road. The site is zoned RM-30 (TOD).",
       "sourceUrl": "https://cities-index.com/palo_alto/2026-12-07-city-council/agenda.html",
       "source": "council"
     },
     {
-      "id": "los-gatos-2026-12-02-88289723",
-      "cityId": "los-gatos",
-      "cityName": "Los Gatos",
-      "date": "2026-12-02",
-      "headline": "Dec. 2 agenda listed appeals over longer hours on Farley Road",
-      "sourceRecordId": "7473",
-      "meetingBody": "Town Council",
-      "summary": "The Los Gatos Town Council agenda listed appeals of the Planning Commission's decision to allow longer hours for the West Valley Muslim Association at 16769 Farley Road.",
-      "sourceUrl": "https://mccmeetings.blob.core.usgovcloudapi.net/losgatos-pubu/MEET-Agenda-3d66051af9e243648e1074fe18637bb7.pdf",
-      "source": "council"
-    },
-    {
-      "id": "palo-alto-2026-11-30-017f09e7",
+      "id": "palo-alto-2026-12-07-44745174",
       "cityId": "palo-alto",
       "cityName": "Palo Alto",
-      "date": "2026-11-30",
-      "headline": "Palo Alto agenda listed 72 proposed homes on a city parking lot",
-      "sourceRecordId": "7503",
+      "date": "2026-12-07",
+      "headline": "Dec. 7 agenda listed bonds up to $77 million for grid upgrades",
+      "sourceRecordId": "56",
       "meetingBody": "City Council",
-      "summary": "The November 30 agenda listed a hearing on a six-story, 100% affordable housing proposal for Lot T at 450 Lytton Avenue. It also listed a $5.5 million construction loan agreement and an option to lease the land.",
-      "sourceUrl": "https://cityofpaloalto.primegov.com/Portal/Meeting?compiledMeetingDocumentFileId=22165",
-      "source": "council"
-    },
-    {
-      "id": "palo-alto-2026-11-30-6b66791d",
-      "cityId": "palo-alto",
-      "cityName": "Palo Alto",
-      "date": "2026-11-30",
-      "headline": "Palo Alto agenda listed proposed ban on staging civil immigration enforcement",
-      "sourceRecordId": "7503",
-      "meetingBody": "City Council",
-      "summary": "A resolution on the November 30 City Council agenda would bar the use of city-owned or city-controlled property as staging areas, processing sites, or bases of operations for civil immigration enforcement. It specifically named parking lots, vacant lots, and garages.",
-      "sourceUrl": "https://cityofpaloalto.primegov.com/Portal/Meeting?compiledMeetingDocumentFileId=22165",
+      "summary": "The December 7 City Council agenda listed a resolution authorizing tax-exempt electric revenue bonds of up to $77,000,000 to finance the Grid Modernization for Electrification project, as recommended by the Finance Committee.",
+      "sourceUrl": "https://cities-index.com/palo_alto/2026-12-07-city-council/agenda.html",
       "source": "council"
     }
   ],
-  "generatedAt": "2026-12-15T05:06:12.796Z"
+  "generatedAt": "2026-12-16T04:16:31.688Z"
 }
