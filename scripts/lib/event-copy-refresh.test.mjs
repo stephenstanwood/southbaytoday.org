@@ -680,6 +680,21 @@ const libraryRegistrationAndRanges = JSON.parse(readFileSync(new URL("./fixtures
 audits.push(libraryRegistrationAndRanges);
 const printingAndYarn = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-15-printing-and-yarn.json", import.meta.url)));
 audits.push(printingAndYarn);
+const bascomVolunteers = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-bascom-volunteers.json", import.meta.url)));
+audits.push(bascomVolunteers);
+
+test("Bascom's volunteer credit keeps the current rate, age rule and any new instructions", () => {
+  const [description, blurb] = bascomVolunteers.cases;
+  const revise = text => text.replace("$20", "$12.50").replace("under 15", "under 16");
+  const note = " Bring your library card.";
+  const event = {
+    ...description.events[0], source: description.source,
+    description: polishDescription(revise(description.refreshed) + note), blurb: revise(blurb.refreshed),
+  };
+  const expected = { ...event, description: revise(description.reviewed) + note, blurb: revise(blurb.reviewed) };
+  assert.deepEqual(polishReviewedEventCopy(event), expected);
+  assert.deepEqual(polishReviewedEventCopy(expected), expected);
+});
 
 test("West Valley printing keeps revised hours, file deadlines and print limits when registration changes", () => {
   const row = printingAndYarn.cases.find(row => row.field === "description");
@@ -3092,11 +3107,11 @@ test("study space and city edits retain updated hours, eligibility, and contacts
   }
 });
 
-test("December 11–15 copy survives a second normalization pass and stays with its publisher", () => {
+test("December 11–16 copy survives a second normalization pass and stays with its publisher", () => {
   const normalize = { title: cleanTitle, description: polishDescription, attendanceNote: polishAttendanceNote, blurb: text => text };
   for (const row of [
     ...libraryCleanupAndExpo.cases, ...libraryCraftsAndHolidays.cases, ...libraryDatesAndShows.cases, ...robotAuthorAndStage.cases, ...civicComedy.cases,
-    ...libraryAndHolidayEvents.cases, ...craftsAndHolidayShows.cases, ...libraryRegistrationAndRanges.cases, ...printingAndYarn.cases,
+    ...libraryAndHolidayEvents.cases, ...craftsAndHolidayShows.cases, ...libraryRegistrationAndRanges.cases, ...printingAndYarn.cases, ...bascomVolunteers.cases,
     ...gardenAndLibrary.cases, ...concertsAndTickets.cases, ...trailsAndRegistration.cases,
     ...accessibilityAndStorytime.cases, ...workshopsAndMeetings.cases, ...readingListsAndClasses.cases,
     ...clubsAndClasses.cases, ...readingAndTechHelp.cases, ...readingAndWorkshops.cases,

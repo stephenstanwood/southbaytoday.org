@@ -294,6 +294,8 @@ const SJPL_GRAHAM_CRACKER_STATION_EDIT = [
   "The graham cracker house station is open on a first-come, first-served basis while supplies last. " +
     "Tickets are available at the information desk $1 minutes before the program begins.",
 ];
+const SJPL_BRANCH_BUDDY_INTRO = /^Every now and then, libraries need a little extra love from the communities they serve\. You can volunteer away your library fines at a rate of (\$\d+(?:\.\d{2})?) per hour while helping the library maintain a clean and welcoming environment\./.source;
+const SJPL_BRANCH_BUDDY_CREDIT = "Help keep the library clean and welcoming. The library credits $1 toward your fines for each hour you volunteer.";
 const SJPL_BRANCH_BUDDY_TASKS = [
   "Book cover cleaning – Use disinfecting wipes to reinvigorate dingy books.",
   "Bookshelves – Dust shelves and organize library materials.",
@@ -3559,12 +3561,12 @@ const EDITS = {
         SJPL_BRANCH_BUDDY_TASK_COPY,
       ],
       [
-        /^Every now and then, libraries need a little extra love from the communities they serve\. You can volunteer away your library fines at a rate of (\$\d+(?:\.\d{2})?) per hour while helping the library maintain a clean and welcoming environment\.(?= Volunteers will clean book covers[^.]*\. They will also use disinfecting wipes[^.]*\. Volunteers must commit to the full session\. (?:The library asks that only families volunteer at this event\. )?Anyone under \d+ must volunteer with a parent or guardian\.)/g,
-        "Help keep the library clean and welcoming. The library credits $1 toward your fines for each hour you volunteer.",
+        new RegExp(SJPL_BRANCH_BUDDY_INTRO + /(?= Volunteers will clean book covers[^.]*\. They will also use disinfecting wipes[^.]*\. Volunteers must commit to the full session\. (?:The library asks that only families volunteer at this event\. )?Anyone under \d+ must volunteer with a parent or guardian\.)/.source, "g"),
+        SJPL_BRANCH_BUDDY_CREDIT,
       ],
       [
         /Every now and then, libraries need a little extra love from the communities they serve\. Volunteer away your fines at a rate of (\$\d+(?:\.\d{2})?) per hour while helping the library maintain a clean and welcoming environment\.(?= Volunteers will be responsible for: Bookshelves – Dust shelves and organize library materials\.)/g,
-        "Help keep the library clean and welcoming. The library credits $1 toward your fines for each hour you volunteer.",
+        SJPL_BRANCH_BUDDY_CREDIT,
       ],
       [SJPL_KING_FINES_TASKS, SJPL_KING_FINES_TASK_COPY],
       [SJPL_KING_FINES_TASKS.replace("etc. Book cover", "etc.; Book cover"), SJPL_KING_FINES_TASK_COPY],
@@ -3575,6 +3577,10 @@ const EDITS = {
       [
         `Volunteers will be responsible for: Cleaning toys and furniture in the children's area. Other activities may include any of the following: ${SJPL_BRANCH_BUDDY_TASKS} This is a perfect opportunity for anyone interested in volunteering away their library fines.`,
         "Volunteers will clean toys and furniture in the children's area. Other tasks may include cleaning book covers with disinfecting wipes, dusting shelves, and organizing library materials. Volunteers may also use disinfecting wipes on computer mice and mouse pads, clear dust and debris with compressed air, or check books for damage such as torn pages or pen marks.",
+      ],
+      [
+        new RegExp(SJPL_BRANCH_BUDDY_INTRO + /(?= Volunteers will clean toys and furniture in the children's area\. Other tasks may include cleaning book covers\b)/.source, "g"),
+        SJPL_BRANCH_BUDDY_CREDIT,
       ],
       [
         /To register, please call ([\d()-]+(?: [\d()-]+)*) or email ([\w.+-]+@sjlibrary\.org), to allow us to plan for your visit\./g,
@@ -6655,6 +6661,10 @@ const EDITS = {
       [
         /Help tidy and clean the Evergreen library as a Branch Buddy, earning credit toward your fines at (\$\d+(?:\.\d{2})?) per hour\./g,
         "Help clean Evergreen Library as a Branch Buddy and earn $1 per hour toward your fines.",
+      ],
+      [
+        /^Volunteer at Bascom Library to help keep it clean and welcoming, working off library fines at (\$\d+(?:\.\d{2})?) per hour\./g,
+        "Work off $1 in library fines for each hour you help clean Bascom Library.",
       ],
       [
         "Play bingo with teens and adults with developmental and intellectual disabilities, with caregivers welcome, and meet new friends along the way.",
