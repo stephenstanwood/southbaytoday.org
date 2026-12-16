@@ -688,6 +688,41 @@ const attendanceNotes = JSON.parse(readFileSync(new URL("./fixtures/reviewed-eve
 audits.push(attendanceNotes);
 const libraryInstructions = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-library-instructions.json", import.meta.url)));
 audits.push(libraryInstructions);
+const volunteersAndShows = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-volunteers-and-shows.json", import.meta.url)));
+audits.push(volunteersAndShows);
+
+test("the shorter Max Amini announcement omits the old show count and keeps later ticket details", () => {
+  const row = volunteersAndShows.cases.find(item => item.field === "description");
+  const suffix = " Tickets cost $40.";
+  const reviewed = polishReviewedEventCopy({ source: row.source, description: row.refreshed + suffix });
+  assert.equal(reviewed.description, row.reviewed + suffix);
+  assert.doesNotMatch(reviewed.description, /two shows/);
+});
+
+test("overlapping park and library directions are shortened only alongside the matching note", () => {
+  for (const { source, events, refreshed, reviewed } of volunteersAndShows.paired) {
+    for (const event of events) {
+      const input = { source, ...event, ...refreshed };
+      const output = { source, ...event, ...reviewed };
+      assert.deepEqual(polishReviewedEventCopy(input), output);
+      assert.deepEqual(polishReviewedEventCopy(output), output);
+      for (const change of [{ attendanceNote: undefined }, { source: "Elsewhere" },
+        { attendanceNote: event.attendanceNote + " Check in early." }]) {
+        const updated = { ...input, ...change };
+        assert.deepEqual(polishReviewedEventCopy(updated), updated);
+      }
+      if (source === "Guadalupe River Park Conservancy") {
+        for (const text of ["age 15", event.venue + ". See the registration form"]) {
+          const revised = { ...input, description: refreshed.description.replace(text, "updated") };
+          assert.deepEqual(polishReviewedEventCopy(revised), revised);
+        }
+        assert.match(output.description, /Park at 438 Coleman Ave\., San Jose, CA 95110\./);
+        assert.ok(output.attendanceNote.includes("Meet at the " + event.venue + "."));
+        assert.match(output.attendanceNote, /age 15 and younger/);
+      }
+    }
+  }
+});
 
 test("library directions appear once on the detail page without replacing changed instructions", () => {
   for (const row of libraryInstructions.cases) {
@@ -3214,6 +3249,7 @@ test("December 11–16 copy survives a second normalization pass and stays with 
   const normalize = { title: cleanTitle, description: polishDescription, attendanceNote: polishAttendanceNote, blurb: text => text };
   for (const row of [
     ...libraryCleanupAndExpo.cases, ...libraryCraftsAndHolidays.cases, ...libraryDatesAndShows.cases, ...robotAuthorAndStage.cases, ...civicComedy.cases,
+    ...volunteersAndShows.cases,
     ...libraryAndHolidayEvents.cases, ...craftsAndHolidayShows.cases, ...libraryRegistrationAndRanges.cases, ...printingAndYarn.cases, ...bascomVolunteers.cases,
     ...gardenAndLibrary.cases, ...concertsAndTickets.cases, ...trailsAndRegistration.cases,
     ...accessibilityAndStorytime.cases, ...workshopsAndMeetings.cases, ...readingListsAndClasses.cases,

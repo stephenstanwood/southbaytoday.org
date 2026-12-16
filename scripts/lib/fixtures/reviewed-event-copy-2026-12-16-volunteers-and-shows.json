@@ -1,0 +1,239 @@
+{
+  "baseRevision": "c80221fdb95c3bbfe0621d6de5633291ee72ec37",
+  "cases": [
+    {
+      "source": "San Jose Theaters",
+      "field": "description",
+      "refreshed": "Comedian Max Amini has sold out venues on five continents. Now, this comedy powerhouse brings his acclaimed stand-up tour to San Jose.",
+      "reviewed": "Comedian Max Amini brings his stand-up tour to San Jose. He has sold out venues on five continents.",
+      "events": [
+        {
+          "id": "sanjosetheaters-c1bdfa8689941c89",
+          "title": "Max Amini Live in San Jose!",
+          "venue": "San Jose Civic",
+          "date": "2027-02-26",
+          "time": "6:00 PM",
+          "url": "https://www.sanjose.org/theaters/events/max-amini-live-san-jose",
+          "attendanceNote": "Ages 13 and up."
+        },
+        {
+          "id": "sanjosetheaters-194d0461d51ab54a",
+          "title": "Max Amini Live in San Jose! (Late Show)",
+          "venue": "San Jose Civic",
+          "date": "2027-02-26",
+          "time": "9:00 PM",
+          "url": "https://www.ticketmaster.com/max-amini-live-in-san-jose-san-jose-california-02-26-2027/event/1C00658DBC35A5DF",
+          "attendanceNote": "Ages 13 and up."
+        }
+      ]
+    },
+    {
+      "source": "San Jose Theaters",
+      "field": "blurb",
+      "refreshed": "Watch comedian Max Amini perform stand-up from his touring show, which has sold out venues across five continents.",
+      "reviewed": "See Max Amini on his stand-up tour, which has sold out venues on five continents.",
+      "events": [
+        {
+          "id": "sanjosetheaters-c1bdfa8689941c89",
+          "title": "Max Amini Live in San Jose!",
+          "venue": "San Jose Civic",
+          "date": "2027-02-26",
+          "time": "6:00 PM",
+          "url": "https://www.sanjose.org/theaters/events/max-amini-live-san-jose",
+          "attendanceNote": "Ages 13 and up."
+        }
+      ]
+    }
+  ],
+  "paired": [
+    {
+      "source": "San Jose Public Library",
+      "events": [
+        {
+          "id": "sjpl-6aecbae0938566ae4f57982a",
+          "title": "1-on-1 Tech Help",
+          "venue": "Bascom Library",
+          "date": "2026-12-16",
+          "time": "3:00 PM",
+          "url": "https://sjpl.bibliocommons.com/events/6aecbae0938566ae4f57982a",
+          "attendanceNote": "By appointment only. Call the branch or email staff to book a time."
+        }
+      ],
+      "refreshed": {
+        "description": "By appointment only. A tech mentor can show you how to use a computer, send an email, or set up a Zoom meeting. Learn to open an email account, connect to Wi-Fi or a hotspot, use laptops or Chromebooks, and work in Microsoft Office. A mentor can also help you fill out simple forms online, use social media, and navigate the SJPL website. Free. Registration required. Availability is not guaranteed. For more information or to make an appointment, please call the branch at (408) 808-3077 or email eric.debold@sjlibrary.org.",
+        "blurb": "A tech mentor can help you with computer basics, email, or Zoom. One-on-one sessions are by appointment only."
+      },
+      "reviewed": {
+        "description": "A tech mentor can show you how to use a computer, send an email, or set up a Zoom meeting. Learn to open an email account, connect to Wi-Fi or a hotspot, use laptops or Chromebooks, and work in Microsoft Office. A mentor can also help you fill out simple forms online, use social media, and navigate the SJPL website. This service is free. Registration is required, but availability is not guaranteed. For details, call the branch at (408) 808-3077 or email eric.debold@sjlibrary.org.",
+        "blurb": "A tech mentor can help you with computer basics, email, or Zoom."
+      }
+    },
+    {
+      "source": "San Jose Public Library",
+      "events": [
+        {
+          "id": "sjpl-6aad7791f9ed2e003851b372",
+          "title": "Family Storytime",
+          "venue": "Edenvale Library",
+          "date": "2026-12-16",
+          "time": "11:30 AM",
+          "url": "https://sjpl.bibliocommons.com/events/6aad7791f9ed2e003851b372",
+          "attendanceNote": "Seating is first come, first served. The library hands out a limited number of tickets at the information desk 30 minutes before storytime."
+        }
+      ],
+      "refreshed": {
+        "description": "Families with children of different ages can build early literacy skills through stories, songs, rhymes, fingerplays, and movement. Admission is free, but space is limited. Seating is first come, first served. This program was developed to align with the Early Education Quality Standards."
+      },
+      "reviewed": {
+        "description": "Families with children of different ages can build early literacy skills through stories, songs, rhymes, fingerplays, and movement. Admission is free, but space is limited. This program was developed to align with the Early Education Quality Standards."
+      }
+    },
+    {
+      "source": "Guadalupe River Park Conservancy",
+      "events": [
+        {
+          "id": "bf969c366e46",
+          "title": "Volunteer in the Historic Orchard with UC Master Gardeners!",
+          "venue": "Historic Orchard",
+          "date": "2026-12-16",
+          "time": "9:30 AM",
+          "url": "https://grpg.org/calendar/events/",
+          "attendanceNote": "Advance registration is required through Guadalupe River Park Conservancy. Meet at the Historic Orchard. The organizer's registration form has a map of the meeting point. Chaperones are required for those age 15 and younger."
+        },
+        {
+          "id": "06bb045c90b2",
+          "title": "Volunteer in the Historic Orchard with UC Master Gardeners!",
+          "venue": "Historic Orchard",
+          "date": "2026-12-23",
+          "time": "9:30 AM",
+          "url": "https://grpg.org/calendar/events/",
+          "attendanceNote": "Advance registration is required through Guadalupe River Park Conservancy. Meet at the Historic Orchard. The organizer's registration form has a map of the meeting point. Chaperones are required for those age 15 and younger."
+        },
+        {
+          "id": "78de9156d0e9",
+          "title": "Volunteer in the Historic Orchard with UC Master Gardeners!",
+          "venue": "Historic Orchard",
+          "date": "2026-12-30",
+          "time": "9:30 AM",
+          "url": "https://grpg.org/calendar/events/",
+          "attendanceNote": "Advance registration is required through Guadalupe River Park Conservancy. Meet at the Historic Orchard. The organizer's registration form has a map of the meeting point. Chaperones are required for those age 15 and younger."
+        }
+      ],
+      "refreshed": {
+        "description": "The 3.3-acre Historic Orchard was planted in 1994. It's in Guadalupe Gardens just south of Taylor Street, next to the Heritage Rose Garden and River Park trails. In the 1930s and '40s, almost everyone who lived here worked in or supported the fruit industry. Jobs included growing, picking, packing, canning, and selling fruit. Today, few orchards remain. Adults and children can explore that history here. Fruit harvested from the Historic Orchard is donated to Second Harvest of Silicon Valley and local shelters. Help maintain the River Park's Historic Orchard. Volunteers plant and prune trees, diagnose and treat disease, paint trees to prevent sunscald, and lay sheet mulch. They also try different types of irrigation or ground cover and graft trees to improve pollination. Chaperones are required for those age 15 and younger. School groups and corporate teams must contact the volunteer coordinator at volunteer@grpg.org to schedule events. Park at 438 Coleman Ave., San Jose, CA 95110, and meet at the Historic Orchard. See the registration form for a map. The group meets every Wednesday from 9:30 AM to 11:30 AM."
+      },
+      "reviewed": {
+        "description": "The 3.3-acre Historic Orchard was planted in 1994. It's in Guadalupe Gardens just south of Taylor Street, next to the Heritage Rose Garden and River Park trails. In the 1930s and '40s, almost everyone who lived here worked in or supported the fruit industry. Jobs included growing, picking, packing, canning, and selling fruit. Today, few orchards remain. Adults and children can explore that history here. Fruit harvested from the Historic Orchard is donated to Second Harvest of Silicon Valley and local shelters. Help maintain the River Park's Historic Orchard. Volunteers plant and prune trees, diagnose and treat disease, paint trees to prevent sunscald, and lay sheet mulch. They also try different types of irrigation or ground cover and graft trees to improve pollination. School groups and corporate teams must contact the volunteer coordinator at volunteer@grpg.org to schedule events. Park at 438 Coleman Ave., San Jose, CA 95110. The group meets every Wednesday from 9:30 AM to 11:30 AM."
+      }
+    },
+    {
+      "source": "Guadalupe River Park Conservancy",
+      "events": [
+        {
+          "id": "656403932f8d",
+          "title": "Volunteer in the Heritage Rose Garden!",
+          "venue": "Rose Garden Shed",
+          "date": "2026-12-19",
+          "time": "8:30 AM",
+          "url": "https://grpg.org/calendar/events/",
+          "attendanceNote": "Advance registration is required through Guadalupe River Park Conservancy. Meet at the Rose Garden Shed. The organizer's registration form has a map of the meeting point. Chaperones are required for those age 15 and younger."
+        },
+        {
+          "id": "11fa775a4430",
+          "title": "Volunteer in the Heritage Rose Garden!",
+          "venue": "Rose Garden Shed",
+          "date": "2026-12-26",
+          "time": "8:30 AM",
+          "url": "https://grpg.org/calendar/events/",
+          "attendanceNote": "Advance registration is required through Guadalupe River Park Conservancy. Meet at the Rose Garden Shed. The organizer's registration form has a map of the meeting point. Chaperones are required for those age 15 and younger."
+        }
+      ],
+      "refreshed": {
+        "description": "Help revitalize the largest public rose collection in the Western Hemisphere by weeding, deadheading, pruning, and planting seasonally. We suggest bringing a full water bottle and thick work gloves. Chaperones are required for those age 15 and younger. School groups and corporate teams must contact the volunteer coordinator at volunteer@grpg.org to schedule events. Park at 438 Coleman Ave., San Jose, CA 95110, and meet at the Rose Garden Shed. See the registration form for a map. The group meets every Saturday from 8:30 AM to 11:30 AM."
+      },
+      "reviewed": {
+        "description": "Help revitalize the largest public rose collection in the Western Hemisphere by weeding, deadheading, pruning, and planting seasonally. We suggest bringing a full water bottle and thick work gloves. School groups and corporate teams must contact the volunteer coordinator at volunteer@grpg.org to schedule events. Park at 438 Coleman Ave., San Jose, CA 95110. The group meets every Saturday from 8:30 AM to 11:30 AM."
+      }
+    }
+  ],
+  "volunteers": [
+    {
+      "event": {
+        "id": "sjpl-6aa33c4888820d0031702abb",
+        "title": "Volunteer Away Your Fines as a Branch Buddy",
+        "venue": "Evergreen Library",
+        "date": "2026-12-16",
+        "time": "5:00 PM",
+        "url": "https://sjpl.bibliocommons.com/events/6aa33c4888820d0031702abb",
+        "attendanceNote": "Check the library's event page to see whether you can still register or join the waitlist. Anyone under 15 must volunteer with a parent or guardian.",
+        "source": "San Jose Public Library",
+        "registration": "required",
+        "registrationClosesBy": "2026-12-16T13:00:00.000Z",
+        "attendanceStatus": "needs-confirmation"
+      },
+      "refreshed": "Register to help clean Evergreen Library as a Branch Buddy. You can work off library fines at $20 per hour or earn service hours for school or work. You can volunteer even if you have no fines. Volunteers must commit to the full session. Anyone under 15 must volunteer with a parent or guardian. No experience or special skills are needed. Training and supplies are provided.",
+      "reviewed": "Register to help clean Evergreen Library as a Branch Buddy. You can work off library fines at $20 per hour or earn service hours for school or work. You can volunteer even if you have no fines. Volunteers must commit to the full session. No experience or special skills are needed. Training and supplies are provided."
+    },
+    {
+      "event": {
+        "id": "sjpl-694989a66f926136000c337c",
+        "title": "Volunteer Away Your Fines",
+        "venue": "Seven Trees Library",
+        "date": "2026-12-16",
+        "time": "4:00 PM",
+        "url": "https://sjpl.bibliocommons.com/events/694989a66f926136000c337c",
+        "attendanceNote": "Contact Seven Trees Library to register in advance. Bring your San José Public Library card and arrive 15 minutes early to sign in. Anyone under 15 must volunteer with a parent or guardian.",
+        "source": "San Jose Public Library",
+        "registration": "required"
+      },
+      "refreshed": "Help keep the library clean and welcoming. The library credits $20 toward your fines for each hour you volunteer. Volunteers will clean book covers with disinfecting wipes, dust shelves, and organize library materials. They will also use disinfecting wipes on computer mice and mouse pads, clear dust and debris with compressed air, and check books for damage such as torn pages or pen marks. Volunteers must commit to the full session. Anyone under 15 must volunteer with a parent or guardian. No experience or special skills are needed. Training and supplies will be provided.",
+      "reviewed": "Help keep the library clean and welcoming. The library credits $20 toward your fines for each hour you volunteer. Volunteers will clean book covers with disinfecting wipes, dust shelves, and organize library materials. They will also use disinfecting wipes on computer mice and mouse pads, clear dust and debris with compressed air, and check books for damage such as torn pages or pen marks. Volunteers must commit to the full session. No experience or special skills are needed. Training and supplies will be provided."
+    },
+    {
+      "event": {
+        "id": "sjpl-69c48c77b2f5bfe57aba4568",
+        "title": "Volunteer Away Your Fines",
+        "venue": "Edenvale Library",
+        "date": "2026-12-16",
+        "time": "5:00 PM",
+        "url": "https://sjpl.bibliocommons.com/events/69c48c77b2f5bfe57aba4568",
+        "attendanceNote": "The session at Edenvale Branch Library is limited to the first five participants. Arrive by 4:45 p.m. to sign in at the information desk. Sign the provided waiver. A parent must sign for anyone under 18. To register, please call 408-808-3036. Anyone under 15 must volunteer with a parent or guardian.",
+        "source": "San Jose Public Library",
+        "registration": "required"
+      },
+      "refreshed": "Help spruce up the library. You can work off library fines at $20 per hour, earn service hours for school or work, or simply volunteer. The session at Edenvale Branch Library is limited to the first five participants. Arrive by 4:45 p.m. to sign in at the information desk. Sign the provided waiver. A parent must sign for anyone under 18. Volunteers must stay for the full session, from 5:00 p.m. to 6:00 p.m. Anyone under 15 must volunteer with a parent or guardian. No experience or special skills are needed. Training and supplies are provided. For more information, please call 408-808-3036.",
+      "reviewed": "Help spruce up the library. You can work off library fines at $20 per hour, earn service hours for school or work, or simply volunteer. Volunteers must stay for the full session, from 5:00 p.m. to 6:00 p.m. No experience or special skills are needed. Training and supplies are provided. For more information, please call 408-808-3036."
+    },
+    {
+      "event": {
+        "id": "sjpl-69a39b59db89981d9df83ae5",
+        "title": "Branch Buddy Volunteering for Families",
+        "venue": "King Library",
+        "date": "2026-12-19",
+        "time": "11:00 AM",
+        "url": "https://sjpl.bibliocommons.com/events/69a39b59db89981d9df83ae5",
+        "attendanceNote": "To register, please call or email to allow us to plan for your visit. Anyone under 15 must volunteer with a parent or guardian.",
+        "source": "San Jose Public Library",
+        "registration": "required"
+      },
+      "refreshed": "Help keep the library clean and welcoming. The library credits $20 toward your fines for each hour you volunteer. Volunteers will clean book covers with disinfecting wipes, dust shelves, and organize library materials. They will also use disinfecting wipes on computer mice and mouse pads, clear dust and debris with compressed air, and check books for damage such as torn pages or pen marks. Volunteers must commit to the full session. The library asks that only families volunteer at this event. Anyone under 15 must volunteer with a parent or guardian. No experience or special skills are needed. Training and supplies will be provided. To register, call 408-808-2196 or email evan.rabinowitz@sjlibrary.org so the library can plan for your visit.",
+      "reviewed": "Help keep the library clean and welcoming. The library credits $20 toward your fines for each hour you volunteer. Volunteers will clean book covers with disinfecting wipes, dust shelves, and organize library materials. They will also use disinfecting wipes on computer mice and mouse pads, clear dust and debris with compressed air, and check books for damage such as torn pages or pen marks. Volunteers must commit to the full session. The library asks that only families volunteer at this event. No experience or special skills are needed. Training and supplies will be provided. The registration phone number is 408-808-2196 and the email address is evan.rabinowitz@sjlibrary.org."
+    },
+    {
+      "event": {
+        "id": "sjpl-6ad2b7f9035faf0033dd31f3",
+        "title": "Volunteer Away Your Fines as a Branch Buddy!",
+        "venue": "Bascom Library",
+        "date": "2026-12-19",
+        "time": "3:00 PM",
+        "url": "https://sjpl.bibliocommons.com/events/6ad2b7f9035faf0033dd31f3",
+        "attendanceNote": "Register online. For help registering, call or visit the library's information desk. Space is limited. Anyone under 15 must volunteer with a parent or guardian.",
+        "source": "San Jose Public Library",
+        "registration": "required",
+        "registrationClosesBy": "2026-12-19T22:00:00.000Z"
+      },
+      "refreshed": "Help keep the library clean and welcoming. The library credits $20 toward your fines for each hour you volunteer. Volunteers will clean toys and furniture in the children's area. Other tasks may include cleaning book covers with disinfecting wipes, dusting shelves, and organizing library materials. Volunteers may also use disinfecting wipes on computer mice and mouse pads, clear dust and debris with compressed air, or check books for damage such as torn pages or pen marks. Volunteers must commit to the full session. Anyone under 15 must volunteer with a parent or guardian. No experience or special skills are needed. Training and supplies will be provided. Space is limited.",
+      "reviewed": "Help keep the library clean and welcoming. The library credits $20 toward your fines for each hour you volunteer. Volunteers will clean toys and furniture in the children's area. Other tasks may include cleaning book covers with disinfecting wipes, dusting shelves, and organizing library materials. Volunteers may also use disinfecting wipes on computer mice and mouse pads, clear dust and debris with compressed air, or check books for damage such as torn pages or pen marks. Volunteers must commit to the full session. No experience or special skills are needed. Training and supplies will be provided."
+    }
+  ]
+}

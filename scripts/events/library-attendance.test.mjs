@@ -197,6 +197,31 @@ test("Berryessa and Vineland keep related entry instructions together after the 
   }
 });
 
+test("volunteer signups show the guardian rule once and preserve different branch instructions", () => {
+  const { volunteers } = JSON.parse(readFileSync(new URL("../lib/fixtures/reviewed-event-copy-2026-12-16-volunteers-and-shows.json", import.meta.url)));
+  const guardian = "Anyone under 15 must volunteer with a parent or guardian.";
+  for (const { event, refreshed, reviewed } of volunteers) {
+    // The original signup note has no guardian rule until publication.
+    const original = { ...event, description: refreshed, attendanceNote: event.attendanceNote.replace(" " + guardian, "") };
+    const expected = { ...event, description: reviewed };
+    for (const listing of [original, { ...event, description: refreshed }, expected]) {
+      assert.deepEqual(registrationAtPublication(listing, 0), expected);
+    }
+    assert.ok(!reviewed.includes(guardian) && event.attendanceNote.includes(guardian));
+    const changed = { ...original, description: refreshed.replace("under 15", "under 16") };
+    assert.deepEqual(registrationAtPublication(changed, 0), changed);
+    const noSignup = registrationAtPublication({ ...original, attendanceNote: undefined }, 0);
+    assert.equal(noSignup.description, refreshed);
+    assert.equal(noSignup.attendanceNote, guardian);
+    if (event.venue === "Edenvale Library") {
+      const earlier = { ...original, description: refreshed.replace("4:45", "4:30") };
+      const updated = registrationAtPublication(earlier, 0);
+      assert.match(updated.description, /4:30 p\.m\./);
+      assert.match(updated.attendanceNote, /4:45 p\.m\./);
+    }
+  }
+});
+
 test("Alviso's waiver supplements its midnight deadline on fresh and retained listings", () => {
   const workshop = {
     source, id: "sjpl-6b0f0c3e2c76170041d02b2b", venue: "Alviso Library",

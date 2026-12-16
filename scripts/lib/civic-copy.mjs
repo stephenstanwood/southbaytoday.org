@@ -102,7 +102,9 @@ export function polishCivicCopy(text, { cityId } = {}) {
   if (cityId === "palo-alto" && typeof text === "string"
       && text.startsWith("The December 14, 2026, Palo Alto City Council agenda")) {
     text = text.replace("property purchase for a new wastewater treatment lab building",
-      "purchase of an office building for wastewater treatment plant staff");
+      "purchase of an office building for wastewater treatment plant staff")
+      .replace("a long run of contracts, budget and financial reports, and two larger discussion items: a review of",
+        "a series of contracts, and reports on the budget and city finances. The two main discussion items are a review of");
   }
   if (cityId === "palo-alto" && typeof text === "string" && /\b531 Stanford\b/.test(text) && /\bparcel\b/.test(text)) {
     text = text.replace("with a private road, in an RM-30 (TOD) multifamily zone.",
@@ -585,6 +587,8 @@ export function polishCivicTopic(text, options) {
         "authorization for up to $1 in IT purchases")
       .replace("Levi's Stadium, the 49ers training facility and two parking lots",
         "Levi's Stadium, the 49ers' training facility, and two parking lots")
+      .replace("Emergency ordinance for consideration to establish a temporary moratorium on detention centers in Santa Clara.",
+        "A proposed emergency ordinance would establish a temporary moratorium on detention centers in Santa Clara.")
       .replace(/^Council member request from Mayor Hardy to place on a future agenda a discussion of /,
         "Mayor Hardy asked that a future agenda include a discussion of ")
       .replace(/a (\$[\d,]+) not-to-exceed paving contract with Silicon Valley Paving/,

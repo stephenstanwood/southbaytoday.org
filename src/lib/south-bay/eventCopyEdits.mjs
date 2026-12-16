@@ -14997,8 +14997,8 @@ const EDITS = {
         "Comedian Max Amini has sold out venues on five continents.",
       ],
       [
-        "Comedian Max Amini has sold out venues on five continents. Now, this comedy powerhouse brings his acclaimed stand-up tour to San Jose for two shows!",
-        "Comedian Max Amini brings his stand-up tour to San Jose for two shows. He has sold out venues on five continents.",
+        /Comedian Max Amini has sold out venues on five continents\. Now, this comedy powerhouse brings his acclaimed stand-up tour to San Jose( for two shows)?[.!]/g,
+        "Comedian Max Amini brings his stand-up tour to San Jose$1. He has sold out venues on five continents.",
       ],
       [
         'Catch comedian, actor, and internet sensation Dyon "Mojo" Brooks live on stage when his Outta Pocket Tour hits San Jose for 2 shows!',
@@ -15402,6 +15402,10 @@ const EDITS = {
       [
         "Watch comedian Max Amini's stand-up set, from a performer who has sold out venues across five continents.",
         "See stand-up comedian Max Amini live. He has sold out venues across five continents.",
+      ],
+      [
+        "Watch comedian Max Amini perform stand-up from his touring show, which has sold out venues across five continents.",
+        "See Max Amini on his stand-up tour, which has sold out venues on five continents.",
       ],
       [
         "See comedian, actor, and internet personality Dyon \"Mojo\" Brooks perform live on stage as his Outta Pocket Tour stops in San Jose.",
@@ -15915,6 +15919,17 @@ export function polishReviewedEventCopy(event) {
   }
   // Event cards use the note alone. Detail pages show both fields unless the
   // description already includes the exact note. Keep distinct rules visible.
+  if (next.source === "Guadalupe River Park Conservancy" && typeof next.description === "string"
+      && ["Historic Orchard", "Rose Garden Shed"].includes(next.venue)) {
+    // The parking address and meeting point are different. Leave parking in
+    // the description and use the separate note only when both details agree.
+    const meeting = `, and meet at the ${next.venue}. See the registration form for a map.`;
+    const chaperones = "Chaperones are required for those age 15 and younger.";
+    if (next.attendanceNote === `Advance registration is required through Guadalupe River Park Conservancy. Meet at the ${next.venue}. The organizer's registration form has a map of the meeting point. ${chaperones}`
+        && next.description.includes(meeting) && next.description.includes(" " + chaperones)) {
+      next.description = next.description.replace(" " + chaperones, "").replace(meeting, ".");
+    }
+  }
   if (next.source === "Santa Clara County Library" && next.venue === "Milpitas Library"
       && next.title === "Homework Help for Grades K-6"
       && next.attendanceNote === "A parent or caregiver must stay in the Courtyard or Children's Room during the program."
@@ -15950,6 +15965,21 @@ export function polishReviewedEventCopy(event) {
       if (next.description.includes(tickets)) next.attendanceNote = tickets;
       if (next.title === "Family Storytime" && next.attendanceNote === LIBRARY_CAPACITY + " " + SJPL_STORYTIME_ENTRY) {
         next.description = next.description.replace(LIBRARY_CAPACITY + " " + SJPL_DESK_TICKET_COPY, next.attendanceNote);
+      }
+    }
+    if (next.venue === "Edenvale Library" && next.title === "Family Storytime" && next.attendanceNote === SJPL_STORYTIME_TICKET_COPY) {
+      next.description = next.description.replace(
+        LIBRARY_CAPACITY + " Seating is first come, first served. This program was developed",
+        LIBRARY_CAPACITY + " This program was developed",
+      );
+    }
+    if (next.venue === "Bascom Library" && next.title === "1-on-1 Tech Help"
+        && next.attendanceNote === "By appointment only. Call the branch or email staff to book a time.") {
+      next.description = next.description.replace(/^By appointment only\. A tech mentor can /, "A tech mentor can ")
+        .replace("Free. Registration required. Availability is not guaranteed. For more information or to make an appointment, please call the branch at ",
+          "This service is free. Registration is required, but availability is not guaranteed. For details, call the branch at ");
+      if (next.blurb === "A tech mentor can help you with computer basics, email, or Zoom. One-on-one sessions are by appointment only.") {
+        next.blurb = "A tech mentor can help you with computer basics, email, or Zoom.";
       }
     }
     if (next.venue === "Hillview Library" && next.title === "Elf on the Bookshelf" && next.attendanceNote === SJPL_ELF_ENTRY) {

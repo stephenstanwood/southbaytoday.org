@@ -270,6 +270,7 @@ export function libraryEventDetails(event, entities = {}) {
 // The card shows the blurb instead of the full description. After copy review,
 // keep complete entry conditions, including who signs and who can walk in.
 // Only use sentences present in this occurrence's public description.
+const VOLUNTEER_GUARDIAN = "Anyone under 15 must volunteer with a parent or guardian.";
 const ENTRY_CONDITIONS = new Map([
   ["San Jose Public Library", new Set([
     "First-time participants must sign a waiver.",
@@ -277,7 +278,7 @@ const ENTRY_CONDITIONS = new Map([
     "New participants must complete the Exercise Waiver before their first day in the program.",
     "All attendees must sign an Exercise Program Waiver and Release of Liability form.",
     "Participants need a signed waiver before taking part.",
-    "Anyone under 15 must volunteer with a parent or guardian.",
+    VOLUNTEER_GUARDIAN,
     "Children age 10 or younger must be accompanied by their parents.",
     "Caregivers must remain in the Children's Area during the program.",
   ])],
@@ -326,7 +327,30 @@ export function libraryDetailsAtPublication(event) {
         /(Anyone under \d+ must volunteer with a parent or guardian\.) (No experience or special skills are needed\. Training and supplies will be provided\.) (Space is limited\. Registration required\.)/,
         "$2 $3 $1",
       );
-    if (grouped.includes(attendanceNote)) description = grouped;
+    if (grouped.includes(attendanceNote)) {
+      description = grouped;
+    } else if (/^(?:Volunteer Away Your Fines\b|Branch Buddy Volunteering for Families$)/.test(event.title)
+        && attendanceNote.endsWith(" " + VOLUNTEER_GUARDIAN)
+        && description.includes(" " + VOLUNTEER_GUARDIAN + " No experience or special skills are needed.")) {
+      // Keep signup and age rules together in the note, including any waitlist warning.
+      description = description.replace(" " + VOLUNTEER_GUARDIAN, "");
+      if (attendanceNote.endsWith(" Space is limited. " + VOLUNTEER_GUARDIAN)) {
+        description = description.replace(/ Space is limited\.$/, "");
+      }
+      if (event.venue === "King Library" && attendanceNote.startsWith("To register, please call or email to allow us to plan for your visit.")) {
+        description = description.replace(
+          /To register, call (\d{3}-\d{3}-\d{4}) or email (\S+@\S+) so the library can plan for your visit\.$/,
+          "The registration phone number is $1 and the email address is $2.",
+        );
+      }
+      if (event.venue === "Edenvale Library") {
+        const [checkIn] = attendanceNote.split(" To register, please call ");
+        if (checkIn.startsWith("The session at Edenvale Branch Library is limited to the first ")
+            && /Sign the provided waiver\. A parent must sign for anyone under \d+\.$/.test(checkIn)) {
+          description = description.replace(" " + checkIn, "");
+        }
+      }
+    }
   }
   return { ...event, description, ...(attendanceNote ? { attendanceNote } : {}) };
 }
