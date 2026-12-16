@@ -41,6 +41,55 @@ test("December newsletter listings retain verified admission through import and 
   assert.equal(review({ ...mixer, attendanceNote: "21+ only." }).attendanceNote, "21+ only.");
 });
 
+test("the Downtown Association's second December newsletter keeps admission and audience details", () => {
+  const [mixer, museum, show] = fetchInboundEvents({ today: "2026-12-15", events: [
+    {
+      id: "networking", cityKey: "san-jose", title: "Downtown Happy Hour",
+      startsAt: "2026-12-17T17:00:00-08:00", endsAt: "2026-12-17T18:30:00-08:00",
+      location: "MINIBOSS, Downtown San Jose",
+      sourceUrl: "https://sjdowntown.com/event-details/?slug=downtown-happy-hour",
+      description: "Holiday networking happy hour with a guest from the San José Sports Authority. The flyer says to RSVP via Eventbrite.",
+    },
+    {
+      id: "museum", cityKey: "san-jose", title: "Tech at Nite: Snowed In Party",
+      startsAt: "2026-12-17T19:00:00-08:00", location: "The Tech Interactive, San Jose",
+      sourceUrl: "https://www.thetech.org/explore/upcoming-events/atnite/",
+      description: "21+ after-hours event with exhibits, with no kids allowed. Tickets required.",
+    },
+    {
+      id: "cirque", cityKey: "san-jose", title: "A Magical Cirque Christmas",
+      startsAt: "2026-12-16T00:00:00-08:00", location: "Center for the Performing Arts, San Jose",
+      sourceUrl: "https://broadwaysanjose.com/shows/a-magical-cirque-christmas/",
+      description: "Holiday variety show of acrobatics and feats of strength set to Christmas classics. Performances run December 16-17; showtimes are not listed in the newsletter.",
+    },
+  ] });
+  const review = event => polishReviewedEventCopy(applyVerifiedEventFacts(event));
+  const happyHour = review(mixer);
+  assert.equal(happyHour.category, "community");
+  assert.equal(happyHour.cost, "free");
+  assert.equal(happyHour.address, "52 East Santa Clara Street, San Jose, CA 95113");
+  assert.match(happyHour.attendanceNote, /under 21.*parent or legal guardian/);
+  const party = review(museum);
+  assert.deepEqual([party.category, party.kidFriendly, classifyAudienceAge(party)], ["community", false, "adult"]);
+  assert.deepEqual([party.cost, party.endTime], ["paid", "11:00 PM"]);
+  assert.match(party.attendanceNote, /21\+.*government-issued photo ID/);
+  const performance = review(show);
+  assert.deepEqual([performance.kidFriendly, performance.cost, performance.time], [true, "paid", "7:00 PM"]);
+  assert.doesNotMatch(performance.description, /newsletter/);
+  assert.deepEqual(review(polishReviewedEventCopy(show)), performance);
+  for (const row of [mixer, museum, show]) {
+    const corrected = review(row);
+    assert.equal(corrected.id, row.id);
+    assert.deepEqual(review(corrected), corrected);
+    for (const change of [{ date: "2027-01-21" }, { url: "https://example.org/another" }, { virtual: true }]) {
+      const other = { ...row, ...change };
+      assert.deepEqual(applyVerifiedEventFacts(other), other);
+    }
+    const updated = review({ ...row, cost: "low", registration: "full", endTime: "10:00 PM" });
+    assert.deepEqual([updated.cost, updated.registration, updated.endTime], ["low", "full", "10:00 PM"]);
+  }
+});
+
 test("Winter Wonder Market covers both days and distinguishes the paid lounge from free entry", () => {
   const market = {
     id: "winter-market", cityKey: "san-jose", title: "San Jose Winter Wonder Market",

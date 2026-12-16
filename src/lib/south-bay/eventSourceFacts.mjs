@@ -547,16 +547,21 @@ const CORRECTIONS = [
       && /^(?:Free drop-in crafts for children and their families|Children and their families can drop in to make a free craft)\b/i.test(event.description || ""),
     facts: { cost: "free" },
   },
-  // The Downtown Association's ticket page names Team San Jose, lists
-  // $0 admission and gives the under-21 rule for this gathering.
+  // The reminder links to the Downtown Association and mentions a Sports
+  // Authority guest. Both links describe the same free networking event.
+  // The ticket page names Team San Jose and gives the under-21 rule.
   // https://www.eventbrite.com/e/downtown-san-jose-happy-hour-december-2026-tickets-2005928222311
   {
     date: "2026-12-17",
     matches: event => event.source === "City Newsletter" && event.venue === "MINIBOSS" && !event.virtual
       && !/\b(?:21\+|21 (?:and|or) (?:over|older)\b|adults only\b|no minors\b)/i.test(sourceText(event))
-      && /^https:\/\/www\.eventbrite\.com\/e\/downtown-san-jose-happy-hour-december-2026-tickets-2005928222311(?:[/?#]|$)/.test(event.url || ""),
+      && (/^https:\/\/www\.eventbrite\.com\/e\/downtown-san-jose-happy-hour-december-2026-tickets-2005928222311(?:[/?#]|$)/.test(event.url || "")
+        || (event.url === "https://sjdowntown.com/event-details/?slug=downtown-happy-hour"
+          && event.title === "Downtown Happy Hour" && event.city === "san-jose" && event.time === "5:00 PM")),
     facts: event => ({
-      ...(!event.cost && !event.costNote && /(?:^|\. )(?:Free;|Admission is free\.) RSVP via Eventbrite\.$/.test(event.description || "")
+      category: "community",
+      ...(!event.cost && !event.costNote
+        && /(?:^|\. )(?:(?:Free;|Admission is free\.) RSVP|The flyer says to RSVP) via Eventbrite\.$/.test(event.description || "")
         ? { cost: "free" } : {}),
       ...(event.address === "MINIBOSS, Downtown San Jose" ? { address: "52 East Santa Clara Street, San Jose, CA 95113" } : {}),
     }),
@@ -565,6 +570,41 @@ const CORRECTIONS = [
       "Rotary Club of San Jose, Team San Jose",
     ]],
     appendAttendanceNote: "Guests under 21 must come with a parent or legal guardian.",
+  },
+  // The museum's "no kids allowed" wording tripped the family keyword rule.
+  // https://www.thetech.org/techatnite
+  {
+    date: "2026-12-17",
+    matches: event => event.source === "City Newsletter" && event.city === "san-jose" && !event.virtual
+      && event.venue === "The Tech Interactive" && event.time === "7:00 PM"
+      && /^Tech at Nite: Snowed In Party$/i.test(event.title)
+      && event.url === "https://www.thetech.org/explore/upcoming-events/atnite/",
+    facts: event => ({
+      category: "community", audienceAge: "adult", kidFriendly: false,
+      ...(!event.endTime ? { endTime: "11:00 PM" } : {}),
+      ...(!event.cost && !event.costNote ? { cost: "paid" } : {}),
+      ...(event.address === "The Tech Interactive, San Jose" ? { address: "201 S. Market St., San Jose, CA 95113" } : {}),
+    }),
+    appendAttendanceNote: "Ages 21+. Bring a valid government-issued photo ID.",
+  },
+  // Broadway San Jose lists both shows at 7 PM and welcomes all ages. The
+  // newsletter can win deduplication over the ticket seller for either date.
+  // https://broadwaysanjose.com/shows/a-magical-cirque-christmas/
+  {
+    dateFrom: "2026-12-16", dateThrough: "2026-12-17",
+    matches: event => event.source === "City Newsletter" && event.city === "san-jose" && !event.virtual
+      && event.title === "A Magical Cirque Christmas" && event.venue === "Center for the Performing Arts"
+      && event.url === "https://broadwaysanjose.com/shows/a-magical-cirque-christmas/"
+      && (!event.time || event.time === "7:00 PM"),
+    facts: event => ({
+      time: "7:00 PM", kidFriendly: true,
+      ...(!event.cost && !event.costNote ? { cost: "paid" } : {}),
+      ...(event.address === "Center for the Performing Arts, San Jose" ? { address: "255 Almaden Boulevard, San Jose, CA 95113" } : {}),
+    }),
+    copyReplacements: [[
+      /^(?:Holiday variety show of acrobatics and feats of strength set to Christmas classics\. Performances run December 16-17; showtimes are not listed in the newsletter|This holiday variety show pairs acrobatics and feats of strength with Christmas classics\. Performances run December 16–17\. The newsletter does not list showtimes)\.$/,
+      "This holiday variety show pairs acrobatics and feats of strength with Christmas classics. Performances start at 7 PM on December 16 and 17.",
+    ]],
   },
   // These dated Palo Alto pages label registration as required but offer
   // optional reminders in the body. The book fair form is already open.

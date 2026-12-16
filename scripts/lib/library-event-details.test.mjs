@@ -229,6 +229,9 @@ test("library coding and science workshops stay in Education before and after co
     ["Mt. Pleasant", "Drop In for TinkerCad 3D Printing"],
     ["Joyce Ellington", "Everyone Can Create: Beginning Stop Motion Animation"],
     ["Cambrian", "Everyone Can Create: Beginning Stop-Motion Animation"],
+    ["Seven Trees", "Everyone Can Create: Green Screen Effects"],
+    ["King", "Everyone Can Create: Winter Holidays Vision Board"],
+    ["Mitchell Park", "Spring of Play: STEAM Lab Saturday"],
     ["Willow Glen", "Saturday STEM: Confetti Cannons!"],
     ["Mitchell Park", "TLAB presents: STEM Sense Workshop [Ages 8-11]"],
     ["Mitchell Park", "STEAM Lab Saturday: Diffusion Art!"],
@@ -238,6 +241,7 @@ test("library coding and science workshops stay in Education before and after co
   ]) {
     assert.equal(inferCategory(title, "Kids explore a hands-on project.", "", venue + " Library", ["Kids (6-11)"]), "education", title);
   }
+  assert.equal(inferCategory("Spring of Play: Family Storytime", "Stories for children.", "", "Mitchell Park Library"), "family");
   assert.equal(inferCategory("Family Bingo", "", "", "Mitchell Park Library"), "family");
   assert.equal(inferCategory("Art Club", "Learn to paint.", "", "Alum Rock Library"), "arts");
   const description = "Staff will demonstrate Tinkercad and OrcaSlicer.";

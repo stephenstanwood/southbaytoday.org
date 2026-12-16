@@ -3874,12 +3874,16 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
     // Leave family storytimes and Reading Buddies in their existing categories.
     if (/^(?:the science of viruses for kids|one-on-one reading coach for kids|explore ai together! \(grades \d+[-–]\d+\))$/.test(program)) return "education";
     if (/^(?:engineering explorers|stea?m club|everyone can code|computer science education week|fun with micro\s*:\s*bit and microblocks|make a holiday stop[- ]motion animation)(?:\s*:|$)/.test(program)) return "education";
-    if (/^(?:saturday stem|steam lab saturday|stem wednesdays|steam sunday)\s*:|^tlab presents:\s*stem sense workshop\b/.test(program)) return "education";
+    // Mitchell Park added the Spring of Play prefix and dropped the activity
+    // subtitle from its diffusion lesson. The same prefix also covers storytimes.
+    if (/^(?:spring of play:\s*)?steam lab saturday(?:\s*:|$)/.test(program)) return "education";
+    if (/^(?:saturday stem|stem wednesdays|steam sunday)\s*:|^tlab presents:\s*stem sense workshop\b/.test(program)) return "education";
     // This session tests structures under simulated earthquakes and wind.
     // Other Rose STEM Arts & Crafts sessions can be ordinary art projects.
     // https://sjpl.bibliocommons.com/events/6b172b9bbc2a2300335586da
     if (program === "rose stem arts & crafts: gingerbread construction") return "education";
-    if (/^(?:everyone can create:\s*beginning stop[- ]motion animation|alum rock 3d printing club|drop[- ]in for tinkercad 3d printing)$/.test(program)) return "education";
+    if (/^everyone can create:\s*(?:beginning stop[- ]motion animation|green screen effects|winter holidays vision board)$/.test(program)) return "education";
+    if (/^(?:alum rock 3d printing club|drop[- ]in for tinkercad 3d printing)$/.test(program)) return "education";
   }
   // SJPL lists Teens Reach meetings as volunteer opportunities. Descriptions
   // mention children's programs and training that the volunteers help provide.

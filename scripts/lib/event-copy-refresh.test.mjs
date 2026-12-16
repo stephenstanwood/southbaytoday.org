@@ -12,6 +12,19 @@ import { eventSlugBase } from "../../src/lib/south-bay/eventSlug.ts";
 import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFacts.mjs";
 import { correctSccLibraryAccessibilityContact, libraryEventDetails } from "./library-event-details.mjs";
 
+test("the Kwanzaa exhibit blurb uses King Library's published center name after a cache hit", () => {
+  const event = {
+    source: "SJSU Events", title: "Kwanzaa: A Celebration of Culture and Tradition",
+    venue: "King Library, AAACNA Studies Center, 5th Floor",
+    blurb: "See a Kwanzaa exhibit on culture and tradition, shown in the African American Center studies space on the library's fifth floor.",
+  };
+  const reviewed = polishReviewedEventCopy(event);
+  assert.match(reviewed.blurb, /AAACNA Studies Center/);
+  assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
+  const updated = { ...event, blurb: "The exhibit explores community, family and heritage." };
+  assert.deepEqual(polishReviewedEventCopy(updated), updated);
+});
+
 test("the Civic's revised title keeps Natalia Jiménez's accents, year and permalink", () => {
   const event = {
     date: "2027-02-14", source: "San Jose Theaters", title: "Natalia Jimenez - LA Jimenez 2027",

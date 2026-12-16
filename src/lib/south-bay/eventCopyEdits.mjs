@@ -13843,6 +13843,11 @@ const EDITS = {
       ],
     ],
     blurb: [
+      // https://events.sjsu.edu/event/kwanzaa-a-celebration-of-culture-and-tradition-7863
+      [
+        "See a Kwanzaa exhibit on culture and tradition, shown in the African American Center studies space on the library's fifth floor.",
+        "See the Kwanzaa exhibit at the AAACNA Studies Center on the fifth floor of King Library.",
+      ],
       ["sing Beethoven's Gellert Lieder, Op.", "sing Beethoven's \"Gellert Lieder,\" Op."],
       [
         "Hear soprano Morgan Balfour and pianist Melinda Lee Masur perform Beethoven lieder, including the Gellert Lieder, with a lecture by Nicholas Chong of Rutgers University.",
