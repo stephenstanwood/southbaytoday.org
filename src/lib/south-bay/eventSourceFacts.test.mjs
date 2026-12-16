@@ -1242,7 +1242,9 @@ test("Cupertino's December 17 neighborhood meeting is categorized as community",
     category: "food",
   };
   assert.equal(applyVerifiedEventFacts(event).category, "community");
-  const otherDate = { ...event, date: "2026-12-18" };
+  const replacement = { ...event, url: "https://www.cupertino.gov/Events-directory/Discuss-Use-of-the-Space-at-the-Former-Blue-Pheasant-Restaurant" };
+  assert.deepEqual(applyVerifiedEventFacts(replacement), { ...replacement, category: "community" });
+  const otherDate = { ...replacement, date: "2026-12-18" };
   assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
 });
 
@@ -3062,6 +3064,68 @@ test("December 5 library listings keep the confirmed booking state and qualify w
   assert.equal(reviewedNewCutoff.registrationClosesBy, newCutoff.registrationClosesBy);
 });
 
+test("Rose Garden distinguishes the verified December 19 closure from later full sessions", async () => {
+  const lesson = {
+    source: "San Jose Public Library", venue: "Rose Garden Library", date: "2026-12-19",
+    title: "Low-Intermediate English (ELL) / Inglés de nivel intermedio bajo (ELL)",
+    url: "https://sjpl.bibliocommons.com/events/6946ebdd2c65973d00139ebf",
+    registration: "full", description: "Free. No registration required. Gratis. No es necesario registrarse.",
+    blurb: "Practice English with no registration required.",
+  };
+  const later = {
+    ...lesson, date: "2027-01-02", url: "https://sjpl.bibliocommons.com/events/0123456789abcdef01234567",
+    title: "English Language Learner (ELL) for Low-Intermediate / Inglés de nivel intermedio bajo (ELL)",
+  };
+  for (const [row, expected] of [[lesson, "closed"], [later, "full"]]) {
+    const result = { ...row };
+    await resolveEventBlurbs([result], { enabled: false });
+    assert.equal(result.registration, expected);
+    assert.equal(requiresAttendanceConfirmation(result), true);
+    assert.equal(result.description, "Free. Gratis.");
+    assert.doesNotMatch(result.blurb, /registration/i);
+    assert.ok(result.attendanceNote.includes("Online registration is " + expected));
+    assert.deepEqual(applyVerifiedEventFacts(result), result);
+    for (const change of [{ registration: "required" }, { description: "Register online." }, { virtual: true }]) {
+      const revised = { ...row, ...change };
+      assert.equal(applyVerifiedEventFacts(revised), revised);
+    }
+  }
+  const noPrice = applyVerifiedEventFacts({ ...later, description: "No registration required." });
+  assert.doesNotMatch(noPrice.blurb, /free/i);
+  const otherBranch = { ...later, venue: "Almaden Library" };
+  assert.equal(applyVerifiedEventFacts(otherBranch), otherBranch);
+});
+
+test("the January genealogy class requires signup without reopening later booking states", () => {
+  const row = {
+    date: "2027-01-27", source: "City Newsletter", cost: null,
+    url: "https://www.santaclaraca.gov/Home/Components/Calendar/Event/116746/",
+    description: "A free beginner class on family history. In-person only. Registration is required.",
+  };
+  const result = applyVerifiedEventFacts(row);
+  assert.equal(result.cost, "free");
+  assert.equal(requiresAdvanceRegistration(result), true);
+  assert.match(result.attendanceNote, /Registration is required through Eventbrite/);
+  assert.deepEqual(applyVerifiedEventFacts(result), result);
+  for (const change of [{ registration: "full" }, { registration: "closed" }, { description: "Walk-ins welcome." },
+    { date: "2027-02-03" }, { url: row.url.replace("116746", "116747") }]) {
+    const revised = { ...row, ...change };
+    assert.equal(applyVerifiedEventFacts(revised), revised);
+  }
+});
+
+test("Alum Rock tai chi keeps class details without promising medical results", () => {
+  const event = {
+    date: "2026-12-19", url: "https://sjpl.bibliocommons.com/events/6b1f181ac3c08a00336bcf34",
+    description: "One hour of tai chi. Tai Chi improves strength, flexibility, aerobic conditioning, and balance. It's been proven to improve cardiovascular fitness, lower blood pressure, prevent falls, and help people who have arthritis. Free. No registration required.",
+  };
+  const corrected = applyVerifiedEventFacts(event);
+  assert.equal(corrected.description, "One hour of tai chi. The exercises focus on strength, flexibility, aerobic conditioning, and balance. Free. No registration required.");
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+  const revised = { ...event, description: "Bring a water bottle." };
+  assert.deepEqual(applyVerifiedEventFacts(revised), revised);
+});
+
 test("Rose Garden's December 12 English lesson flags the closed signup and conflicting walk-in copy", async () => {
   const lesson = {
     date: "2026-12-12", url: "https://sjpl.bibliocommons.com/events/6946ebdd2c65973d00139ebe",
@@ -3862,14 +3926,6 @@ test("verified signup instructions survive event refresh without overriding curr
     url: "https://sjpl.bibliocommons.com/events/6927797a0886c5530056c25c",
     description: "In-person sign-up starts at 3:45 p.m. on the day of the event. The first five teens are guaranteed a spot.",
   };
-  const craft = {
-    date: "2026-12-16",
-    url: "https://sccl.bibliocommons.com/events/6b0b12b6be13a7003363d0d4",
-    venue: "Campbell Library",
-    address: "",
-    registration: "required",
-    registrationClosesBy: "2026-12-17T02:30:00.000Z",
-  };
   const reviewedWorkshop = applyVerifiedEventFacts(workshop);
   assert.match(reviewedWorkshop.attendanceNote, /RSVP is optional.*if space is available/);
   const closedWorkshop = { ...workshop, registration: "closed" };
@@ -3889,34 +3945,50 @@ test("verified signup instructions survive event refresh without overriding curr
     assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
   }
 
-  const reviewedCraft = applyVerifiedEventFacts(craft);
-  assert.equal(reviewedCraft.address, "77 Harrison Ave, Campbell, CA 95008");
-  assert.equal(reviewedCraft.attendanceNote, "Registration closes December 16 at 6:30 PM.");
-  assert.equal(reviewedCraft.registrationClosesBy, craft.registrationClosesBy);
-  const retainedCraft = {
-    ...craft, url: craft.url.replace("/events/", "/v2/events/"),
-    attendanceNote: "Registration opens December 2 at 6:30 PM.",
-  };
-  assert.deepEqual(applyVerifiedEventFacts(retainedCraft), { ...reviewedCraft, url: retainedCraft.url });
-  for (const change of [
-    { registration: "full" }, { registration: "closed" }, { registrationClosesBy: "2026-12-17T01:00:00.000Z" },
-  ]) {
-    for (const listing of [craft, retainedCraft, reviewedCraft]) {
-      const updated = applyVerifiedEventFacts({ ...listing, ...change });
-      assert.ok(!updated.attendanceNote);
-      assert.deepEqual(applyVerifiedEventFacts(updated), updated);
-    }
-  }
-  const revised = { ...reviewedCraft, attendanceNote: "Register at the desk." };
-  assert.deepEqual(applyVerifiedEventFacts(revised), revised);
-  const closedCraft = { ...craft, registration: "full", address: "Address supplied by organizer" };
-  assert.equal(applyVerifiedEventFacts(closedCraft).registration, closedCraft.registration);
-  assert.equal(applyVerifiedEventFacts(closedCraft).address, closedCraft.address);
+  assert.deepEqual(applyVerifiedEventFacts(reviewedWorkshop), reviewedWorkshop);
+  const otherDate = { ...reviewedWorkshop, date: "2027-01-13", attendanceNote: undefined };
+  assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
+});
 
-  for (const reviewed of [reviewedWorkshop, reviewedCraft]) {
-    assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
-    const otherDate = { ...reviewed, date: "2027-01-13", attendanceNote: undefined };
-    assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
+test("Campbell's cancellation overrides both the workshop signup and the newsletter fallback", () => {
+  const workshop = {
+    id: "sccl-6b0b12b6be13a7003363d0d4",
+    source: "Santa Clara County Library", title: "Crafter Dark: DIY Eco-Friendly Wrapping Paper",
+    date: "2026-12-16", time: "6:30 PM", endTime: "8:30 PM", venue: "Campbell Library", city: "campbell",
+    url: "https://sccl.bibliocommons.com/events/6b0b12b6be13a7003363d0d4",
+    registration: "required", registrationClosesBy: "2026-12-17T02:30:00.000Z",
+    attendanceNote: "Registration closes December 16 at 6:30 PM.",
+  };
+  const newsletter = {
+    ...workshop, id: "inbound-bf7cb6dfe4a6b08e", source: "City Newsletter",
+    title: "DIY Eco-Friendly Wrapping Paper", url: "https://sccl.bibliocommons.com/v2/events?locations=CA",
+  };
+  const datedUrl = workshop.url.replace("/events/", "/v2/events/");
+  for (const row of [workshop, { ...workshop, url: datedUrl, title: "Crafter Dark: DIY eco friendly wrapping paper" }, newsletter]) {
+    assert.equal(isEventPublishable(row), false);
+    const corrected = applyVerifiedEventFacts(row);
+    assert.equal(isEventPublishable(corrected), false);
+    assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+    assert.equal(corrected.registration, null);
+    assert.equal(corrected.registrationClosesBy, null);
+    assert.equal(corrected.attendanceNote, null);
+    const later = { ...row, date: "2027-01-13" };
+    assert.equal(applyVerifiedEventFacts(later), later);
+    assert.equal(isEventPublishable(later), true);
+  }
+  const otherBranch = { ...newsletter, venue: "Milpitas Library" };
+  assert.equal(applyVerifiedEventFacts(otherBranch), otherBranch);
+  assert.equal(isEventPublishable(otherBranch), true);
+  const ledger = retireSlugs({}, [workshop, newsletter], [], "2026-12-16");
+  const { orphans, redirects } = resolveRetired(ledger, [], [], "2026-12-16");
+  assert.equal(redirects.size, 0);
+  assert.equal(orphans.length, 2);
+  for (const { event } of orphans) {
+    assert.equal(event.time, undefined);
+    assert.equal(event.endTime, undefined);
+    assert.equal(event.url, datedUrl);
+    assert.match(event.description, /Campbell Library canceled/);
+    assert.equal(event.blurb, event.description);
   }
 });
 
@@ -11837,6 +11909,11 @@ test("both A Closer Look tour listings use the arts filter and Cantor's walk-in 
     assert.deepEqual(corrected, {
       ...tour, category: "arts", registration: "none", attendanceNote: "Tours are first come, first served.",
     });
+    for (const date of ["2027-01-02", "2027-08-29"]) {
+      assert.deepEqual(applyVerifiedEventFacts({ ...tour, date }), { ...corrected, date });
+    }
+    const later = { ...tour, date: "2027-08-30" };
+    assert.equal(applyVerifiedEventFacts(later), later);
     assert.equal(applyVerifiedEventFacts({ ...tour, registration: "closed" }).registration, "closed");
     assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
   }

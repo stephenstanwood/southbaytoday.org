@@ -6,7 +6,7 @@ import { scrapeChildrensDiscoveryMuseum, normalizePlaywrightEvent } from "../pla
 import { fetchInboundEvents, fetchPlaywrightEvents, isEventTimeBackfillCandidate } from "../generate-events.mjs";
 import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFacts.mjs";
 import { isEventPublishable } from "../../src/lib/south-bay/eventOccurrence.mjs";
-import { snapshotEvent } from "../../src/lib/south-bay/eventSlugLedger.mjs";
+import { resolveRetired, retireSlugs, snapshotEvent } from "../../src/lib/south-bay/eventSlugLedger.mjs";
 import { parseCdmExhibitRange, parseCdmOccurrenceDate } from "./cdm-events.mjs";
 
 const programs = [
@@ -57,11 +57,17 @@ test("museum keeps dated special events and rejects unrecognized recurrence", as
 test("the dated Nowruz celebration gets the museum's full schedule", async () => {
   const url = "https://www.cdm.org/event/nowruz/";
   const [row] = await scrapeChildrensDiscoveryMuseum(calendarPage([{
-    celebration: true, title: "Nowruz around the World", date: "Saturday, March 20", url,
-  }]), { today: "2026-12-06" });
+    celebration: true, title: "Nowruz around the World", date: "Saturday, March 27", url,
+  }]), { today: "2026-12-16" });
   const raw = normalizePlaywrightEvent(row);
   const reviewed = applyVerifiedEventFacts(raw);
-  assert.deepEqual([reviewed.date, reviewed.time, reviewed.endTime], ["2027-03-20", "10:00 AM", "2:00 PM"]);
+  assert.deepEqual([reviewed.date, reviewed.time, reviewed.endTime], ["2027-03-27", "10:00 AM", "3:00 PM"]);
+  const old = { ...raw, id: "af9c17b39fff", date: "2027-03-20", time: "10:00 AM", endTime: "2:00 PM" };
+  assert.equal(isEventPublishable(old), false);
+  assert.equal(isEventPublishable(reviewed), true);
+  const ledger = retireSlugs({}, [old], [reviewed], "2026-12-16");
+  const { redirects } = resolveRetired(ledger, [reviewed], [], "2026-12-16");
+  assert.equal(redirects.get("2027-03-20-nowruz-around-the-world"), "2027-03-27-nowruz-around-the-world");
   assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
   const revised = { ...raw, time: "11:00 AM", endTime: "3:00 PM" };
   assert.deepEqual(applyVerifiedEventFacts(revised), revised);

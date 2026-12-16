@@ -324,12 +324,44 @@ const WILLOW_GLEN_TECH_DATES = {
   "68df10f9023ff328007ce8e3": "2026-12-17",
 };
 
+// These Rose Garden signup panels say closed even when the feed says full.
+// For later sessions, retain the actual feed state until verified.
+// https://sjpl.bibliocommons.com/v2/events/6946ebdd2c65973d00139ebd
+// https://sjpl.bibliocommons.com/v2/events/6946ebdd2c65973d00139ebe
+// https://sjpl.bibliocommons.com/v2/events/6946ebdd2c65973d00139ebf
+const ROSE_GARDEN_CLOSED_DATES = {
+  "6946ebdd2c65973d00139ebd": "2026-12-05",
+  "6946ebdd2c65973d00139ebe": "2026-12-12",
+  "6946ebdd2c65973d00139ebf": "2026-12-19",
+};
+
 // Each session gets a new ID. Require its own booking state and its own
 // instructions, which may differ even within a series. Dated corrections win.
 function sjplAttendanceCorrection(event, id) {
   if (id?.length !== 24 || event.virtual) return;
   const description = event.description || "";
   const fromLibrary = event.source === "San Jose Public Library";
+  const closedDate = ROSE_GARDEN_CLOSED_DATES[id];
+  const roseGardenLesson = closedDate ? event.date === closedDate
+    : fromLibrary && event.venue === "Rose Garden Library"
+      && /^(?:Low-Intermediate English|English Language Learner \(ELL\) for Low-Intermediate)\b/i.test(event.title || "");
+  if (roseGardenLesson && [REGISTRATION_FULL, REGISTRATION_CLOSED].includes(event.registration)
+      && /\bno registration (?:is )?required\b/i.test(description)) {
+    const registration = closedDate ? REGISTRATION_CLOSED : event.registration;
+    const free = event.cost === "free" || (event.cost == null && /\bfree\b/i.test(description));
+    return {
+      facts: {
+        registration, attendanceStatus: "needs-confirmation",
+        blurb: free ? "Practice low-intermediate English in a free lesson at Rose Garden Library."
+          : "Practice low-intermediate English at Rose Garden Library.",
+      },
+      copyReplacements: [
+        [/\s*\bNo registration (?:is )?required\./gi, ""],
+        [/\s*\bNo es necesario registrarse\./gi, ""],
+      ],
+      appendAttendanceNote: "Online registration is " + registration + ". The library's description says no signup is needed. Confirm availability with Rose Garden Library before going.",
+    };
+  }
   if (fromLibrary && event.venue === "Seven Trees Library") {
     if (event.date === "2026-12-16" && !event.attendanceStatus && !event.attendanceNote && !event.registrationClosesBy
         && (event.registration == null || event.registration === REGISTRATION_REQUIRED)
@@ -381,6 +413,31 @@ const ORNAMENT_FEE = "$60 per child, including supplies.";
 const ORNAMENT_SIGNUP = "Register through the bookstore's workshop form. The $60 fee per child covers supplies.";
 
 const CORRECTIONS = [
+  // The society confirms that this free, in-person class requires signup.
+  // https://scchgs.org/ (January 27)
+  // https://www.eventbrite.com/e/getting-started-with-genealogy-spring-2027-tickets-2003935490998
+  {
+    date: "2027-01-27",
+    matches: event => event.source === "City Newsletter" && !event.virtual
+      && event.url === "https://www.santaclaraca.gov/Home/Components/Calendar/Event/116746/"
+      && /\bfree beginner class\b/i.test(event.description || "")
+      && /\bregistration is required\b/i.test(event.description)
+      && !event.registration && !event.attendanceStatus && !declaredRegistrationAvailability(event.description),
+    facts: event => ({ cost: event.cost ?? "free", registration: REGISTRATION_REQUIRED }),
+    appendAttendanceNote: "Registration is required through Eventbrite.",
+  },
+  // Retain the class activities and access details. The library's health
+  // claims go beyond the evidence for a single session.
+  // https://www.nccih.nih.gov/health/tai-chi-what-you-need-to-know
+  {
+    date: "2026-12-19",
+    url: "https://sjpl.bibliocommons.com/events/6b1f181ac3c08a00336bcf34",
+    aliasUrls: ["https://sjpl.bibliocommons.com/v2/events/6b1f181ac3c08a00336bcf34"],
+    copyReplacements: [
+      [/\bTai Chi improves strength, flexibility, aerobic conditioning, and balance\./i, "The exercises focus on strength, flexibility, aerobic conditioning, and balance."],
+      [/\s*\bIt['’]s been proven to improve cardiovascular fitness, lower blood pressure, prevent falls, and help people who have arthritis\./i, ""],
+    ],
+  },
   // These booking panels explicitly closed registration. The feed cutoff
   // alone cannot establish whether a waitlist is still open. Use the local
   // closing date shown on each panel, which can differ from the UTC date.
@@ -892,6 +949,7 @@ const CORRECTIONS = [
   {
     date: "2026-12-17",
     url: "https://www.cupertino.gov/Meetings/Notice-of-Neighborhood-Meeting",
+    aliasUrls: ["https://www.cupertino.gov/Events-directory/Discuss-Use-of-the-Space-at-the-Former-Blue-Pheasant-Restaurant"],
     facts: { category: "community" },
   },
   // The Berryessa listing still allows walk-ins to take forfeited seats
@@ -5580,14 +5638,19 @@ const CORRECTIONS = [
       blurb: "Celebrate Lunar New Year with live performances and hands-on activities at the Children's Discovery Museum.",
     },
   },
-  // The museum's calendar dates this celebration. The detail page gives the
-  // full clock range that the date-only card and start-time backfill omit.
+  // The museum rescheduled Nowruz and extended it by an hour. Correct
+  // the old snapshot too so the retired March 20 URL finds its successor.
   // https://www.cdm.org/calendar/
   {
     date: "2027-03-20",
     url: "https://www.cdm.org/event/nowruz/",
+    facts: { date: "2027-03-27", displayDate: "Sat, Mar 27", time: "10:00 AM", endTime: "3:00 PM" },
+  },
+  {
+    date: "2027-03-27",
+    url: "https://www.cdm.org/event/nowruz/",
     facts: event => !event.time || event.time === "10:00 AM"
-      ? { time: "10:00 AM", endTime: event.endTime ?? "2:00 PM" }
+      ? { time: "10:00 AM", endTime: event.endTime ?? "3:00 PM" }
       : {},
   },
   // The campus calendar supplies the free admission and exact occurrence.
@@ -7696,30 +7759,6 @@ const CORRECTIONS = [
       [/\bthe south leg of the Wildcat Loop Trail along a creek\b/gi, "the Wildcat Loop Trail"],
     ],
   },
-  // The Rose Garden class shows a closed registration window on the dated
-  // event page and in its booking data. The feed still calls the session full
-  // and the bilingual description says no signup is required.
-  // https://sjpl.bibliocommons.com/v2/events/6946ebdd2c65973d00139ebd
-  // https://sjpl.bibliocommons.com/v2/events/6946ebdd2c65973d00139ebe
-  ...[
-    ["2026-12-05", "6946ebdd2c65973d00139ebd"],
-    ["2026-12-12", "6946ebdd2c65973d00139ebe"],
-  ].map(([date, id]) => ({
-    date,
-    matches: event => /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/([a-f0-9]+)\/?$/.exec(event.url || "")?.[1] === id
-      && [REGISTRATION_FULL, REGISTRATION_CLOSED].includes(event.registration)
-      && /\bno registration (?:is )?required\b/i.test(event.description || ""),
-    facts: {
-      registration: REGISTRATION_CLOSED,
-      attendanceStatus: "needs-confirmation",
-      blurb: "Practice low-intermediate English in a free lesson at Rose Garden Library.",
-    },
-    copyReplacements: [
-      [/\s*\bNo registration (?:is )?required\./gi, ""],
-      [/\s*\bNo es necesario registrarse\./gi, ""],
-    ],
-    appendAttendanceNote: "Online registration is closed. The library's description says no signup is needed. Confirm availability with Rose Garden Library before going.",
-  })),
   // The organizer separates Sunday's 11am–2pm bag sale from its 2–4pm
   // bulk sale. The newsletter merged their hours; protect this occurrence
   // before intake normalization and cached blurb refresh, without creating
@@ -9342,7 +9381,7 @@ const CORRECTIONS = [
   // Cantor lists both A Closer Look time slots as guided art tours.
   // https://museum.stanford.edu/visit/tours-and-group-visits
   {
-    dateFrom: "2026-11-21", dateThrough: "2026-12-31",
+    dateFrom: "2026-11-21", dateThrough: "2027-08-29",
     url: "https://events.stanford.edu/event/public-tour-a-closer-look",
     aliasUrls: ["https://events.stanford.edu/event/copy-of-public-tour-a-closer-look"],
     facts: event => ({ category: "arts", cost: event.cost || "free", registration: event.registration ?? REGISTRATION_NONE }),
@@ -12146,25 +12185,19 @@ const CORRECTIONS = [
     }),
     appendAttendanceNote: JOYCE_ELLINGTON_LAPSIT_NOTE,
   },
-  // The Dec 16 booking panel now gives the closing time. Never add a
-  // deadline to a full session or replace revised registration instructions.
+  // The dated cancellation supersedes the signup deadline. Both retired
+  // URLs must point to the library notice without retaining the old invitation.
   {
     date: "2026-12-16",
+    matches: event => event.id === "inbound-bf7cb6dfe4a6b08e" && event.venue === "Campbell Library",
     url: "https://sccl.bibliocommons.com/v2/events/6b0b12b6be13a7003363d0d4",
     aliasUrls: ["https://sccl.bibliocommons.com/events/6b0b12b6be13a7003363d0d4"],
-    facts: event => {
-      if (event.venue !== "Campbell Library") return {};
-      const facts = event.address ? {} : { address: "77 Harrison Ave, Campbell, CA 95008" };
-      const opening = "Registration opens December 2 at 6:30 PM.";
-      const deadline = "Registration closes December 16 at 6:30 PM.";
-      if (event.attendanceNote && ![opening, deadline].includes(event.attendanceNote)) return facts;
-      if (event.registration === REGISTRATION_REQUIRED && !event.attendanceStatus
-          && event.registrationClosesBy === "2026-12-17T02:30:00.000Z") {
-        facts.attendanceNote = deadline;
-      } else if (event.attendanceNote) {
-        facts.attendanceNote = null;
-      }
-      return facts;
+    facts: {
+      eventStatus: "EventCancelled",
+      url: "https://sccl.bibliocommons.com/v2/events/6b0b12b6be13a7003363d0d4",
+      registration: null, registrationClosesBy: null, attendanceNote: null, cost: null,
+      description: "Campbell Library canceled the December 16 wrapping paper workshop.",
+      blurb: "Campbell Library canceled the December 16 wrapping paper workshop.",
     },
   },
   // The museum's December pages link to these booking IDs and give the

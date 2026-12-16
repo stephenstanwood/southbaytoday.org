@@ -49,9 +49,9 @@ export interface SchemaEventRecord {
   costNote?: string | null;
   virtual?: boolean | null; // set at ingest from the source's own location type
   onlineUrl?: string | null; // public link the organizer provides for remote attendance
-  // Advance-registration gate, set at ingest from the source's own
-  // registration fields. Absent means unconfirmed, not verified walk-up
-  // admission; explicit "none" records no registration requirement.
+  // Use "required" for mandatory signup even when admission is free.
+  // "full" can still allow a waitlist. "closed" means signup has ended.
+  // Use "none" only for confirmed walk-up access. Leave unknowns unset.
   registration?: "none" | "required" | "appointment-only" | "full" | "closed" | null;
   // Latest instant registration could still be open (UTC ISO), resolved at
   // ingest from the source's published deadline rule. Only present on gated
@@ -59,8 +59,9 @@ export interface SchemaEventRecord {
   // reservations when the organizer still allows walk-ins as space permits.
   // See resolveRegistrationClosesBy.
   registrationClosesBy?: string | null;
-  // Tentative/conflicting time or venue: keep the reader-facing confirmation
-  // note, but emit no scheduled Event until the source confirms attendance.
+  // Use "needs-confirmation" for conflicting signup instructions, time
+  // or venue. Keep the booking status and explain the conflict in the
+  // attendance note until the organizer confirms whether readers can go.
   attendanceStatus?: string | null;
 }
 

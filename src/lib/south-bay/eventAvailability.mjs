@@ -4,6 +4,20 @@
 
 export const EVENT_EDITORIAL_SUPPRESSIONS = Object.freeze([
   Object.freeze({
+    date: "2026-12-16",
+    title: /^(?:Crafter Dark:\s*)?DIY Eco[- ]Friendly Wrapping Paper$/i,
+    venue: /^Campbell Library$/i,
+    reason: "Campbell Library canceled the workshop. The newsletter still advertises it without the Crafter Dark series name.",
+    source: "https://sccl.bibliocommons.com/v2/events/6b0b12b6be13a7003363d0d4",
+  }),
+  Object.freeze({
+    date: "2027-03-20",
+    title: /^Nowruz around the World$/i,
+    venue: /^Children['’]s Discovery Museum(?: of San Jose)?$/i,
+    reason: "The museum moved the celebration to March 27. An older calendar snapshot lists March 20.",
+    source: "https://www.cdm.org/event/nowruz/",
+  }),
+  Object.freeze({
     ids: Object.freeze(["sjpl-6b1b0c92821b6e002c1188e5", "sjpl-6903916104e183f660372be0"]),
     physicalOnly: true,
     matches: event => ["2026-12-24", "2026-12-25"].includes(normalizeDate(event.date)),
