@@ -253,6 +253,7 @@ test("the real digest generator recovers Council content from a fresh mislabeled
   const card = digests["palo-alto"];
   assert.equal(card.body, "City Council");
   assert.equal(card.meetingDateIso, "2026-10-26");
+  assert.equal(card.schedule, "the first three Mondays of each month");
   assert.equal(card.sourceUrl, "https://cityofpaloalto.primegov.com/Portal/Meeting?compiledMeetingDocumentFileId=21874");
   assert.equal(card.carriedForward, undefined);
   assert.equal(prompts.length, 1);
