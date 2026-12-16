@@ -1,0 +1,225 @@
+{
+  "baseRevision": "1157371a56ec55540fcbe68f9bd23b8e33c0bbb3",
+  "priorPhraseEdits": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Sourcewise's HICAP counselors explain your Medicare and Medi-Cal options in a one-on-one session. They answer questions about Original Medicare (Parts A and B), Medicare Advantage plans (Part C), prescription drug coverage (Part D), and supplemental insurance (Medigap). They can also discuss Medicare programs for people with limited incomes, Medicare and Medi-Cal options, and how to avoid Medicare fraud.",
+      "after": "Sourcewise's HICAP counselors explain your Medicare and Medi-Cal options in a one-on-one session. They answer questions about Original Medicare (Parts A and B), Medicare Advantage plans (Part C), prescription drug coverage (Part D), and supplemental insurance (Medigap). They can also discuss Medicare programs for people with limited incomes and explain how to avoid Medicare fraud."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Recommended for ages 4 and up with adult help and ages 8 and up on their own.",
+      "after": "The recommended ages are 4 and up for children working with an adult and 8 and up for those working on their own."
+    }
+  ],
+  "cases": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Counseling is free, and registration is required. To schedule a one-on-one appointment, call (408) 350-3288 Monday through Friday between 8 AM and 5 PM. Sourcewise's HICAP counselors explain your Medicare and Medi-Cal options in a one-on-one session. They answer questions about Original Medicare (Parts A and B), Medicare Advantage plans (Part C), prescription drug coverage (Part D), and supplemental insurance (Medigap). They can also discuss Medicare programs for people with limited incomes, Medicare and Medi-Cal options, and how to avoid Medicare fraud. Appointments are available in other languages upon request. HICAP counselors do not sell insurance, endorse insurance companies, or have ties to insurers. HICAP aims to help people make informed choices about their health care.",
+      "reviewed": "Counseling is free, and registration is required. To schedule a one-on-one appointment, call (408) 350-3288 Monday through Friday between 8 AM and 5 PM. Sourcewise's HICAP counselors explain your Medicare and Medi-Cal options in a one-on-one session. They answer questions about Original Medicare (Parts A and B), Medicare Advantage plans (Part C), prescription drug coverage (Part D), and supplemental insurance (Medigap). They can also discuss Medicare programs for people with limited incomes and explain how to avoid Medicare fraud. Appointments are available in other languages upon request. HICAP counselors do not sell insurance, endorse insurance companies, or have ties to insurers. HICAP aims to help people make informed choices about their health care.",
+      "events": [
+        {
+          "id": "sjpl-6aecc7aff4d1423e2ce5c79a",
+          "title": "Health Insurance Counseling & Advocacy Program (HICAP)",
+          "venue": "Bascom Library",
+          "url": "https://sjpl.bibliocommons.com/events/6aecc7aff4d1423e2ce5c79a",
+          "date": "2026-12-17",
+          "time": "1:00 PM",
+          "endTime": "4:00 PM",
+          "registration": "appointment-only"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Drop in every Saturday for a new hands-on STEAM activity in robotics, engineering, or science. The December 5 project is Secret Messages. On December 12, try micro:bit 101. The December 19 project is Gingerbread Architecture. The December 26 and January 2 sessions are canceled for winter break. Recommended for ages 4 and up with adult help and ages 8 and up on their own. Tickets are available at the desk 30 minutes before the program starts. Everyone attending needs a ticket and must be present to get one. Space is limited.",
+      "reviewed": "Drop in every Saturday for a new hands-on STEAM activity in robotics, engineering, or science. The December 5 project is Secret Messages. On December 12, try micro:bit 101. The December 19 project is Gingerbread Architecture. The December 26 and January 2 sessions are canceled for winter break. The recommended ages are 4 and up for children working with an adult and 8 and up for those working on their own. Tickets are available at the desk 30 minutes before the program starts. Everyone attending needs a ticket and must be present to get one. Space is limited.",
+      "events": [
+        {
+          "id": "sjpl-6a97781129a7dd0d6748674b",
+          "title": "Family STEAM",
+          "venue": "Calabazas Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a97781129a7dd0d6748674b",
+          "date": "2026-12-19",
+          "time": "2:00 PM",
+          "endTime": "3:00 PM",
+          "attendanceNote": "Tickets are available at the desk 30 minutes before the program starts. Everyone attending needs a ticket and must be present to get one. Space is limited."
+        }
+      ]
+    }
+  ],
+  "admission": [
+    {
+      "event": {
+        "source": "Ticketmaster",
+        "id": "tm-rZ7HnEZ1A47Ajd",
+        "title": "House of Funk",
+        "venue": "The Ritz",
+        "url": "https://www.ticketweb.com/event/house-of-funk-the-ritz-tickets/15105703",
+        "date": "2026-12-18",
+        "time": "9:00 PM",
+        "endTime": null,
+        "attendanceNote": "Ages 21+. Valid ID required."
+      },
+      "refreshed": {
+        "description": "You must be 21 or older to enter. Show valid ID as proof of age.",
+        "blurb": "Catch House of Funk on Friday night. Guests must be 21 or older and show valid ID at the door."
+      },
+      "reviewed": {
+        "description": "Ages 21+. Valid ID required.",
+        "blurb": "Catch House of Funk on Friday night."
+      }
+    },
+    {
+      "event": {
+        "source": "Ticketmaster",
+        "id": "tm-rZ7HnEZ1A4v_4S",
+        "title": "Love in the Club: 2000s Hip Hop & R&B Dance Party",
+        "venue": "The Ritz",
+        "url": "https://www.ticketweb.com/event/love-in-the-club-2000s-the-ritz-tickets/15059573",
+        "date": "2027-01-08",
+        "time": "8:30 PM",
+        "endTime": null,
+        "attendanceNote": "Ages 18+. Valid ID required."
+      },
+      "refreshed": {
+        "description": "You must be 18 or older to enter. Show valid ID as proof of age.",
+        "blurb": "Dance to 2000s hip-hop and R&B at The Ritz. Guests must be 18 or older and show valid ID."
+      },
+      "reviewed": {
+        "description": "Ages 18+. Valid ID required.",
+        "blurb": "Dance to 2000s hip-hop and R&B at The Ritz."
+      }
+    },
+    {
+      "event": {
+        "source": "Ticketmaster",
+        "id": "tm-rZ7HnEZ1A4vy-K",
+        "title": "The TRL Party: The Ultimate 2000s Throwback Party",
+        "venue": "The Ritz",
+        "url": "https://www.ticketweb.com/event/the-trl-party-the-ultimate-the-ritz-tickets/15079853",
+        "date": "2027-01-15",
+        "time": "8:30 PM",
+        "endTime": null,
+        "attendanceNote": "Ages 18+. Valid ID required."
+      },
+      "refreshed": {
+        "description": "You must be 18 or older to enter. Show valid ID as proof of age.",
+        "blurb": "Dance to music from the 2000s at The Ritz. Guests must be 18 or older and show valid ID at the door."
+      },
+      "reviewed": {
+        "description": "Ages 18+. Valid ID required.",
+        "blurb": "Dance to music from the 2000s at The Ritz."
+      }
+    },
+    {
+      "event": {
+        "source": "Ticketmaster",
+        "id": "tm-rZ7HnEZ1Afod87",
+        "title": "Dumb Nathan Fielder Rave",
+        "venue": "The Ritz",
+        "url": "https://www.ticketweb.com/event/dumb-nathan-fielder-rave-the-ritz-tickets/14443404",
+        "date": "2027-01-22",
+        "time": "9:00 PM",
+        "endTime": null,
+        "attendanceNote": "Ages 18+. Valid ID required."
+      },
+      "refreshed": {
+        "description": "You must be 18 or older to enter. Show valid ID as proof of age.",
+        "blurb": "The Ritz hosts the Dumb Nathan Fielder Rave. Guests must be 18 or older and show valid ID."
+      },
+      "reviewed": {
+        "description": "Ages 18+. Valid ID required.",
+        "blurb": "The Ritz hosts the Dumb Nathan Fielder Rave."
+      }
+    },
+    {
+      "event": {
+        "source": "Ticketmaster",
+        "id": "tm-rZ7HnEZ1A4vVPd",
+        "title": "Gimme Gimme Disco",
+        "venue": "The Ritz",
+        "url": "https://www.ticketweb.com/event/gimme-gimme-disco-the-ritz-tickets/15074943",
+        "date": "2027-01-29",
+        "time": "8:30 PM",
+        "endTime": null,
+        "attendanceNote": "Ages 18+. Valid ID required."
+      },
+      "refreshed": {
+        "description": "You must be 18 or older to enter. Show valid ID as proof of age.",
+        "blurb": "Dance to disco hits at The Ritz's 18-and-over Gimme Gimme Disco night."
+      },
+      "reviewed": {
+        "description": "Ages 18+. Valid ID required.",
+        "blurb": "Dance to disco hits at The Ritz's Gimme Gimme Disco night."
+      }
+    },
+    {
+      "event": {
+        "source": "Ticketmaster",
+        "id": "tm-rZ7HnEZ1Af8aqV",
+        "title": "Kawaii Rave",
+        "venue": "The Ritz",
+        "url": "https://www.ticketweb.com/event/kawaii-rave-the-ritz-tickets/14409774",
+        "date": "2027-01-30",
+        "time": "8:00 PM",
+        "endTime": null,
+        "attendanceNote": "Ages 21+. Valid ID required."
+      },
+      "refreshed": {
+        "description": "You must be 21 or older to enter. Show valid ID as proof of age.",
+        "blurb": "Dance at The Ritz's Kawaii Rave, a 21-and-up event that requires valid ID at the door."
+      },
+      "reviewed": {
+        "description": "Ages 21+. Valid ID required.",
+        "blurb": "Dance at The Ritz's Kawaii Rave."
+      }
+    },
+    {
+      "event": {
+        "source": "Ticketmaster",
+        "id": "tm-rZ7HnEZ1A4vEZd",
+        "title": "Video Game Rave",
+        "venue": "The Ritz",
+        "url": "https://www.ticketweb.com/event/video-game-rave-the-ritz-tickets/15067003",
+        "date": "2027-02-20",
+        "time": "9:00 PM",
+        "endTime": null,
+        "attendanceNote": "Ages 21+. Valid ID required."
+      },
+      "refreshed": {
+        "description": "You must be 21 or older to enter. Show valid ID as proof of age.",
+        "blurb": "Dance at a rave inspired by video games. Guests must be 21 or older and show valid ID at the door."
+      },
+      "reviewed": {
+        "description": "Ages 21+. Valid ID required.",
+        "blurb": "Dance at a rave inspired by video games."
+      }
+    },
+    {
+      "event": {
+        "source": "Ticketmaster",
+        "id": "tm-rZ7HnEZ1AfooJ7",
+        "title": "Daft Punk Night",
+        "venue": "The Ritz",
+        "url": "https://www.ticketweb.com/event/daft-punk-night-the-ritz-tickets/14451984",
+        "date": "2027-02-26",
+        "time": "9:00 PM",
+        "endTime": null,
+        "attendanceNote": "Ages 21+. Valid ID required."
+      },
+      "refreshed": {
+        "description": "You must be 21 or older to enter. Show valid ID as proof of age.",
+        "blurb": "Dance at this Daft Punk-themed event. Guests must be 21 or older and show valid ID at the door."
+      },
+      "reviewed": {
+        "description": "Ages 21+. Valid ID required.",
+        "blurb": "Dance at this Daft Punk-themed event."
+      }
+    }
+  ]
+}

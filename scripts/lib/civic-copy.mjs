@@ -649,6 +649,20 @@ export function polishCivicTopic(text, options) {
       "Item $1 proposes extending and expanding the Downtown Office Leasing Incentive Program. " +
         "According to the administration, Item $2 on the Mobilehome Replacement Pilot Program is deferred until $3.",
     );
+    copy = copy.replace(
+      /^Ceremonial items: commendations for the Association of Indo Americans, the Willow Glen High School football team \(first San José high school to win a state football championship\), and History San José, plus a special presentation to San José Public Library Literacy and Reading Programs\.?$/,
+      "The agenda lists commendations for the Association of Indo Americans, the football team at Willow Glen High School " +
+        "(the first San José high school to win a state football championship), and History San José. " +
+        "It also lists a special presentation to San José Public Library Literacy and Reading Programs.",
+    ).replace(
+      /^San José Diridon to Airport Connector Phase (\d+) Update \(Item (\d+\.\d+)\), along with a verbal City Manager report and a Labor Negotiations Update \(Items (\d+\.\d+) and (\d+\.\d+)\)\.?$/,
+      "The agenda lists a Phase $1 update on the San José Diridon to Airport Connector (Item $2). " +
+        "Items $3 and $4 cover an oral report from the city manager and an update on labor negotiations.",
+    ).replace(
+      /^Land use items: General Plan amendments, rezonings and permits for properties at (.+?), plus a consent-calendar detachment of land near (.+?)\.?$/,
+      "Land use items include General Plan amendments, rezonings, and permits for properties at $1. " +
+        "The consent calendar also lists the detachment of land near $2.",
+    ).replace("Emory Street (The Alameda corner)", "Emory Street (at the corner of The Alameda)");
     if (/\bHoliday Children Book Drive\b/i.test(copy)) {
       copy = copy.replace(/\bDistrict 11\b(?= \(Kamei\))/i, "District 1")
         .replace(", plus retroactive approval and approval of various events sponsored by Council District 6 (Mulcahy).",

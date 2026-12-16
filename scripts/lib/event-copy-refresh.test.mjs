@@ -690,6 +690,52 @@ const libraryInstructions = JSON.parse(readFileSync(new URL("./fixtures/reviewed
 audits.push(libraryInstructions);
 const volunteersAndShows = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-volunteers-and-shows.json", import.meta.url)));
 audits.push(volunteersAndShows);
+const libraryAndRitz = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-library-and-ritz.json", import.meta.url)));
+audits.push(libraryAndRitz);
+
+test("Ritz previews leave matching age and ID rules in one place on cards and detail pages", () => {
+  for (const { event, refreshed, reviewed } of libraryAndRitz.admission) {
+    const input = { ...event, ...refreshed };
+    const output = { ...event, ...reviewed };
+    const original = structuredClone(input);
+    const age = event.attendanceNote.match(/\d+/)[0];
+    const changedAge = age === "18" ? "21" : "18";
+    const raw = "You must be " + age + " or older and show valid ID that proves your age to get in.";
+    assert.deepEqual(polishReviewedEventCopy({ ...input, description: polishDescription(raw) }), output);
+    assert.deepEqual(polishReviewedEventCopy(input), output);
+    assert.deepEqual(input, original);
+    assert.deepEqual(polishReviewedEventCopy(output), output);
+    assert.equal(output.description, event.attendanceNote);
+    assert.doesNotMatch(output.blurb, /\b(?:18|21|ID)\b/);
+    for (const change of [
+      { source: "Another publisher" }, { venue: "Elsewhere" }, { attendanceNote: undefined },
+      { attendanceNote: event.attendanceNote.replace(age, changedAge) },
+      { attendanceNote: event.attendanceNote + " Bring a passport." },
+      { description: refreshed.description.replace(age, changedAge) },
+      { description: refreshed.description + " Doors open at 7 PM." },
+      { blurb: refreshed.blurb.replace(age, changedAge) },
+    ]) {
+      const changed = { ...input, ...change };
+      assert.deepEqual(polishReviewedEventCopy(changed), changed);
+    }
+  }
+});
+
+test("library copy keeps revised counseling and activity details", () => {
+  const [counseling, family] = libraryAndRitz.cases;
+  const revised = counseling.refreshed.replace("350-3288", "555-0101").replace("8 AM", "9 AM");
+  const updated = polishReviewedEventCopy({ source: counseling.source, description: revised });
+  assert.equal(updated.description, counseling.reviewed.replace("350-3288", "555-0101").replace("8 AM", "9 AM"));
+  for (const [row, oldText, newText] of [
+    [counseling, "explain your Medicare and Medi-Cal options", "explain the enrollment process"],
+    [family, "ages 4 and up", "ages 5 and up"],
+    [family, "ages 8 and up", "ages 9 and up"],
+  ]) {
+    const changed = { source: row.source, description: row.refreshed.replace(oldText, newText) };
+    assert.notEqual(changed.description, row.refreshed);
+    assert.deepEqual(polishReviewedEventCopy(changed), changed);
+  }
+});
 
 test("the shorter Max Amini announcement omits the old show count and keeps later ticket details", () => {
   const row = volunteersAndShows.cases.find(item => item.field === "description");
@@ -901,13 +947,16 @@ test("chair yoga keeps the dates from each listing when a series introduction fo
 
 test("Family STEAM mentions pickup once and keeps the capacity warning when both fields agree", () => {
   const { event, reviewed } = libraryAndHolidayEvents.familyTickets;
+  const ages = libraryAndRitz.priorPhraseEdits.find(edit => edit.before.startsWith("Recommended for ages"));
   const next = polishReviewedEventCopy({ ...event, description: polishDescription(event.description) });
-  assert.equal(next.description, reviewed);
+  assert.equal(next.description, reviewed.replace(ages.before, ages.after));
   assert.ok(next.description.endsWith(next.attendanceNote));
   assert.equal(next.attendanceNote.match(/30 minutes/g)?.length, 1);
   assert.deepEqual(polishReviewedEventCopy(next), next);
   const changed = { ...event, attendanceNote: event.attendanceNote.replace("30 minutes in advance", "15 minutes in advance") };
-  assert.deepEqual(polishReviewedEventCopy(changed), changed);
+  assert.deepEqual(polishReviewedEventCopy(changed), {
+    ...changed, description: event.description.replace(ages.before, ages.after),
+  });
   const other = { ...event, source: "Another publisher" };
   assert.deepEqual(polishReviewedEventCopy(other), other);
 });
@@ -3249,7 +3298,7 @@ test("December 11–16 copy survives a second normalization pass and stays with 
   const normalize = { title: cleanTitle, description: polishDescription, attendanceNote: polishAttendanceNote, blurb: text => text };
   for (const row of [
     ...libraryCleanupAndExpo.cases, ...libraryCraftsAndHolidays.cases, ...libraryDatesAndShows.cases, ...robotAuthorAndStage.cases, ...civicComedy.cases,
-    ...volunteersAndShows.cases,
+    ...volunteersAndShows.cases, ...libraryAndRitz.cases,
     ...libraryAndHolidayEvents.cases, ...craftsAndHolidayShows.cases, ...libraryRegistrationAndRanges.cases, ...printingAndYarn.cases, ...bascomVolunteers.cases,
     ...gardenAndLibrary.cases, ...concertsAndTickets.cases, ...trailsAndRegistration.cases,
     ...accessibilityAndStorytime.cases, ...workshopsAndMeetings.cases, ...readingListsAndClasses.cases,

@@ -2798,6 +2798,10 @@ const EDITS = {
         "Recommended for ages 4 and up with adult help and ages 8 and up on their own. " + SJPL_DESK_TICKET_COPY,
       ],
       [
+        "Recommended for ages 4 and up with adult help and ages 8 and up on their own.",
+        "The recommended ages are 4 and up for children working with an adult and 8 and up for those working on their own.",
+      ],
+      [
         "This program is designed for children with disabilities who use, or would benefit from, means of communication other than their voice. " +
           "They use AAC devices, iPads, pictures, pointing, or exchanging pictures to communicate. " +
           "It is designed for emergent communicators five years old and up (emergent communicators are new/existing AAC users who typically communicate with single words). " +
@@ -5299,6 +5303,10 @@ const EDITS = {
           "Medicare and Medi-Cal options, and how to avoid Medicare fraud.",
         "prescription drug coverage (Part D), and supplemental insurance (Medigap). They can also discuss Medicare programs " +
           "for people with limited incomes, Medicare and Medi-Cal options, and how to avoid Medicare fraud.",
+      ],
+      [
+        /(Sourcewise's HICAP counselors explain your Medicare and Medi-Cal options in a one-on-one session\. They answer questions about [^.]+\. They can also discuss Medicare programs for people with limited incomes), Medicare and Medi-Cal options, and how to avoid Medicare fraud\./g,
+        "$1 and explain how to avoid Medicare fraud.",
       ],
       [
         "Get Help With: Medicare Enrollment. Original Medicare (Part A & B). Medicare Advantage Plans (Part C). " +
@@ -15914,6 +15922,22 @@ export function polishReviewedEventCopy(event) {
         if (next[field] === before) next[field] = "";
       } else {
         next[field] = next[field].replaceAll(before, after);
+      }
+    }
+  }
+  // The Ritz sends admission-only descriptions. Keep one copy on the card
+  // and detail page only when the note, description and preview agree.
+  if (next.source === "Ticketmaster" && next.venue === "The Ritz" && typeof next.blurb === "string") {
+    const age = next.attendanceNote?.match(/^Ages (18|21)\+\. Valid ID required\.$/)?.[1];
+    if (age && next.description === `You must be ${age} or older to enter. Show valid ID as proof of age.`) {
+      const preview = next.blurb
+        .replace(new RegExp(` Guests must be ${age} or older and show valid ID(?: at the door)?\\.$`), "")
+        .replace(`Dance at The Ritz's Kawaii Rave, a ${age}-and-up event that requires valid ID at the door.`,
+          "Dance at The Ritz's Kawaii Rave.")
+        .replace(`The Ritz's ${age}-and-over Gimme Gimme Disco night.`, "The Ritz's Gimme Gimme Disco night.");
+      if (preview && preview !== next.blurb) {
+        next.blurb = preview;
+        next.description = next.attendanceNote;
       }
     }
   }
