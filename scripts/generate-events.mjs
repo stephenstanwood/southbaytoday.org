@@ -12877,7 +12877,9 @@ async function main() {
   // persistent id → ISO timestamp cache; cold start backdates by 7 days so
   // the feature doesn't flag every event the first time it ships.
   const { stampFirstSeen } = await import("../src/lib/south-bay/eventFreshness.mjs");
-  const freshStats = stampFirstSeen(collapsedEvents);
+  const archivePath = join(__dirname, "..", "src", "data", "south-bay", "events-archive.json");
+  const archiveEvents = readJsonFile(archivePath)?.events ?? [];
+  const freshStats = stampFirstSeen(collapsedEvents, (prevRun?.events ?? []).concat(archiveEvents));
   console.log(`\n🆕 Freshness: stamped=${freshStats.stamped} fresh=${freshStats.fresh} pruned=${freshStats.pruned}${freshStats.coldStart ? " (cold start — backdated by 7d)" : ""}`);
 
   const ongoingCount = collapsedEvents.filter((e) => e.ongoing).length;
@@ -12906,11 +12908,10 @@ async function main() {
   // days; it deepens one day at a time from the 30 held before 2026-09-14.
   // Never let archive maintenance break the main pipeline.
   const ARCHIVE_DAYS = 90;
-  const archivePath = join(__dirname, "..", "src", "data", "south-bay", "events-archive.json");
   let archiveUpdate;
   try {
     archiveUpdate = maintainEventArchive({
-      archiveEvents: readJsonFile(archivePath)?.events ?? [], previousEvents: prevRun?.events ?? [],
+      archiveEvents, previousEvents: prevRun?.events ?? [],
       currentEvents: output.events, retainDays: ARCHIVE_DAYS, now: generatedAt,
     });
   } catch (err) {

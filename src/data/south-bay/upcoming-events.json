@@ -3309,7 +3309,7 @@
       "audienceAge": "all",
       "blurb": "See the \"Queer American Memorials\" exhibition at ICA San José.",
       "image": "https://images.unsplash.com/photo-1605429523419-d828acb941d9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwzfHxhcnQlMjBnYWxsZXJ5JTIwcGFpbnRpbmdzfGVufDF8fHx8MTc5NjMxODI3OXww&ixlib=rb-4.1.0&q=80&w=400",
-      "firstSeenAt": "2026-12-16T09:30:42.331Z"
+      "firstSeenAt": "2026-10-15T03:49:31.059Z"
     },
     {
       "id": "3d6bd9408902",
@@ -3334,7 +3334,7 @@
       "attendanceNote": "Regular gallery hours are Thursday through Sunday, noon to 5 PM.",
       "audienceAge": "all",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/event-images/greg-ito-to-give-and-take-ica-san-jos--san-jose-1785294598447-280.webp",
-      "firstSeenAt": "2026-12-16T09:30:42.331Z"
+      "firstSeenAt": "2026-10-15T03:49:31.059Z"
     },
     {
       "id": "6ef3f76973b8",
@@ -6432,7 +6432,8 @@
       "audienceAge": "kids",
       "blurb": "Read aloud in English or Spanish to trained teen volunteers at Willow Glen Library's Reading Buddy program.",
       "image": "https://images.unsplash.com/photo-1772452591742-711023a30e09?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw3fHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
-      "firstSeenAt": "2026-12-12T00:06:53.436Z"
+      "firstSeenAt": "2026-12-12T00:06:53.436Z",
+      "attendanceNote": "Caregivers must remain in the Children's Area during the program."
     },
     {
       "id": "sjpl-6aa33c4888820d0031702abb",
@@ -6462,7 +6463,8 @@
       "audienceAge": "all",
       "blurb": "Help clean Evergreen Library as a Branch Buddy and earn $20 per hour toward your fines.",
       "image": "https://images.unsplash.com/photo-1709385283561-2f1cb9259df4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw0fHxsaWJyYXJ5JTIwYm9va3NoZWx2ZXMlMjBib29rc3xlbnwxfDJ8fHwxNzk2MzE4MjQyfDA&ixlib=rb-4.1.0&q=80&w=400",
-      "firstSeenAt": "2026-12-12T03:21:45.568Z"
+      "firstSeenAt": "2026-12-12T03:21:45.568Z",
+      "attendanceNote": "Anyone under 15 must volunteer with a parent or guardian."
     },
     {
       "id": "sjpl-6aecbae0938566ae4f57982a",
@@ -6947,7 +6949,7 @@
       "url": "https://sjpl.bibliocommons.com/events/694989a66f926136000c337c",
       "source": "San Jose Public Library",
       "kidFriendly": true,
-      "attendanceNote": "Contact Seven Trees Library to register in advance. Bring your San José Public Library card and arrive 15 minutes early to sign in.",
+      "attendanceNote": "Contact Seven Trees Library to register in advance. Bring your San José Public Library card and arrive 15 minutes early to sign in. Anyone under 15 must volunteer with a parent or guardian.",
       "audienceAge": "all",
       "blurb": "Work off your fines by volunteering to tidy up the library.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/event-images/volunteer-away-your-fines-seven-trees-library-san-jose-1786907346196-280.webp",
@@ -7025,7 +7027,7 @@
         "Seniors, ages 65+",
         "Teens, ages 12-18"
       ],
-      "attendanceNote": "The session at Edenvale Branch Library is limited to the first five participants. Arrive by 4:45 p.m. to sign in at the information desk. Sign the provided waiver. A parent must sign for anyone under 18. To register, please call 408-808-3036.",
+      "attendanceNote": "The session at Edenvale Branch Library is limited to the first five participants. Arrive by 4:45 p.m. to sign in at the information desk. Sign the provided waiver. A parent must sign for anyone under 18. To register, please call 408-808-3036. Anyone under 15 must volunteer with a parent or guardian.",
       "url": "https://sjpl.bibliocommons.com/events/69c48c77b2f5bfe57aba4568",
       "source": "San Jose Public Library",
       "kidFriendly": true,
@@ -7176,7 +7178,7 @@
       "sourceAudiences": [
         "Kids: Grades K-8"
       ],
-      "attendanceNote": "No registration is required. Space is limited, with spots available on a first-come, first-served basis.",
+      "attendanceNote": "No registration is required. Space is limited, with spots available on a first-come, first-served basis. Parents, grandparents, and caregivers must stay in the room with children under ten.",
       "url": "https://sccl.bibliocommons.com/events/6a55401ddee4ff5300c938aa",
       "source": "Santa Clara County Library",
       "kidFriendly": true,
@@ -7386,7 +7388,8 @@
       "audienceAge": "kids",
       "blurb": "Volunteer tutors help students in grades K–5 with homework. Walk-ins are welcome as space allows. Basic school supplies are provided.",
       "photoRef": "places/ChIJyRG-iN40joAR9cs0lcE1os4/photos/AV-0GLd6nhiPjUqP7b1OAg2z9u0GkvxOYihYLJmR7aItTx0xZIBbvU3Uf9xXVh_gXtpB0i9YyVm28I6E6lUKBbglLFr0ZLv6pmwf64YHBnEaDhzR0UxUkP0ijFE_zX5BJ8B0apP6u1rcQqFWwmsy7L5Ewa6IaEr1eHzTdsJDA_yMmzMGkLG8Dyz4nH96gARqAvYeY5s0wnmwpjLZqTNIzt2188F3_HIgbuc5kARLp_E1XsXIfT9K2MBjhFAE4uqBMB1G1XLHtTnAUu68ESXZUSyIWhVZvR6bsSGxl0Do8z1Vj8syfXP4_Pgfu-dxXkfpmFX1SDmcyL0Ei-ssOwMJcwNi--wDazTAmsjXXLIXehyZcf4ScTQJmfx2B-ZXdS8bqGANN0Wg8UrDKkMAsn0NiXVl7ucZTpu91nU6to1xATqhQkY0jg",
-      "firstSeenAt": "2026-11-25T04:18:50.379Z"
+      "firstSeenAt": "2026-11-25T04:18:50.379Z",
+      "attendanceNote": "Parents and caregivers must stay in the Children's Room while their children participate."
     },
     {
       "id": "sccl-6a86278246e4c80031cbc104",
@@ -8749,7 +8752,8 @@
       "audienceAge": "kids",
       "blurb": "Volunteer tutors help students in grades K–5 with homework. Walk-ins are welcome as space allows. Basic school supplies are provided.",
       "photoRef": "places/ChIJyRG-iN40joAR9cs0lcE1os4/photos/AV-0GLd6nhiPjUqP7b1OAg2z9u0GkvxOYihYLJmR7aItTx0xZIBbvU3Uf9xXVh_gXtpB0i9YyVm28I6E6lUKBbglLFr0ZLv6pmwf64YHBnEaDhzR0UxUkP0ijFE_zX5BJ8B0apP6u1rcQqFWwmsy7L5Ewa6IaEr1eHzTdsJDA_yMmzMGkLG8Dyz4nH96gARqAvYeY5s0wnmwpjLZqTNIzt2188F3_HIgbuc5kARLp_E1XsXIfT9K2MBjhFAE4uqBMB1G1XLHtTnAUu68ESXZUSyIWhVZvR6bsSGxl0Do8z1Vj8syfXP4_Pgfu-dxXkfpmFX1SDmcyL0Ei-ssOwMJcwNi--wDazTAmsjXXLIXehyZcf4ScTQJmfx2B-ZXdS8bqGANN0Wg8UrDKkMAsn0NiXVl7ucZTpu91nU6to1xATqhQkY0jg",
-      "firstSeenAt": "2026-11-30T01:42:57.556Z"
+      "firstSeenAt": "2026-11-30T01:42:57.556Z",
+      "attendanceNote": "Parents and caregivers must stay in the Children's Room while their children participate."
     },
     {
       "id": "sccl-6a8627110c0e3a002aeadee5",
@@ -8816,7 +8820,7 @@
       "sourceAudiences": [
         "Kids: Grades K-8"
       ],
-      "attendanceNote": "No registration is required. Space is limited, with spots available on a first-come, first-served basis.",
+      "attendanceNote": "No registration is required. Space is limited, with spots available on a first-come, first-served basis. Parents, grandparents, and caregivers must stay in the room with children under ten.",
       "url": "https://sccl.bibliocommons.com/events/6aebb7a6fb96d55bb888d365",
       "source": "Santa Clara County Library",
       "kidFriendly": true,
@@ -9548,7 +9552,7 @@
         "Pre-Teens, ages 10-12",
         "Teens, ages 12-18"
       ],
-      "attendanceNote": "To register, please call or email to allow us to plan for your visit.",
+      "attendanceNote": "To register, please call or email to allow us to plan for your visit. Anyone under 15 must volunteer with a parent or guardian.",
       "url": "https://sjpl.bibliocommons.com/events/69a39b59db89981d9df83ae5",
       "source": "San Jose Public Library",
       "kidFriendly": true,
@@ -10025,7 +10029,7 @@
         "Seniors, ages 65+",
         "Teens, ages 12-18"
       ],
-      "attendanceNote": "Register online. For help registering, call or visit the library's information desk. Space is limited.",
+      "attendanceNote": "Register online. For help registering, call or visit the library's information desk. Space is limited. Anyone under 15 must volunteer with a parent or guardian.",
       "url": "https://sjpl.bibliocommons.com/events/6ad2b7f9035faf0033dd31f3",
       "source": "San Jose Public Library",
       "kidFriendly": true,
@@ -11677,7 +11681,7 @@
       "sourceAudiences": [
         "Kids: Grades K-8"
       ],
-      "attendanceNote": "No registration is required. Space is limited, with spots available on a first-come, first-served basis.",
+      "attendanceNote": "No registration is required. Space is limited, with spots available on a first-come, first-served basis. Parents, grandparents, and caregivers must stay in the room with children under ten.",
       "url": "https://sccl.bibliocommons.com/events/6aebb7a6fb96d55bb888d366",
       "source": "Santa Clara County Library",
       "kidFriendly": true,
@@ -16204,7 +16208,7 @@
         "Seniors, ages 65+",
         "Teens, ages 12-18"
       ],
-      "attendanceNote": "Space is limited. Registration required.",
+      "attendanceNote": "Space is limited. Registration required. Anyone under 15 must volunteer with a parent or guardian.",
       "url": "https://sjpl.bibliocommons.com/events/691e381d06078d360078c464",
       "source": "San Jose Public Library",
       "kidFriendly": false,
@@ -18211,7 +18215,8 @@
       "audienceAge": "all",
       "blurb": "Learn to crochet with volunteers. You can bring your own materials.",
       "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/ff2efe03e61a5aca84d4a3bd163c1c6b/crochetclubMP.jpg",
-      "firstSeenAt": "2026-12-16T01:11:00.530Z"
+      "firstSeenAt": "2026-12-16T01:11:00.530Z",
+      "attendanceNote": "Children age 10 or younger must be accompanied by their parents."
     },
     {
       "id": "sjpl-6ae39785de300e00451dcdf1",
@@ -19727,7 +19732,8 @@
       "audienceAge": "kids",
       "blurb": "Make colorful diffusion art with ink, water, and coffee filters while watching how liquids move and mix.",
       "photoRef": "places/ChIJ87Nodmm6j4ARiEJRRlTJ9fQ/photos/AV-0GLf9iEmp3VbKrNzfO2E8ILglUFSirugHhpuZAr7dDdvN94arZxooT35PT5gx3Mb88qxD7S_UcSt4_-xHlku02zUNgztwQRtqQmzE5GdkoG7nUMDsw0nhwsznlFaQkLVMu83EX07KTtwu6w_8-GQo3B__lIlGAs_d16zn2sNoofK_GqVs_A8Zc-zJx0SP-7Z2a9_Rqwp53jvGoXq4WiaNwMbLC6iIeSDdk9JL30pBS79uaaZELOg3HOeI_r9MXlpHXgyssqhc7P30ds1acTMZOop5Z_NZpAjILHtorkJyUMGZe-8RRgtVgokkDS7sb4eDlCttaAcm90_Q5DJCQ0hA5qbCHJ4ZGX-RdM8RMalnonsXN4DKJvO7dmCMSJf_7lzb6u6_FGi6bktM3uFs6qDIf3sWfqQ",
-      "firstSeenAt": "2026-12-05T22:49:16.384Z"
+      "firstSeenAt": "2026-12-05T22:49:16.384Z",
+      "attendanceNote": "Only children need to register."
     },
     {
       "id": "paloalto-6a7bdbcb60ccaf01c01da5dc",
@@ -20406,7 +20412,8 @@
       "audienceAge": "kids",
       "blurb": "Kids can explore engineering and robotics by building a moving robot hand at the library's Saturday STEAM Lab.",
       "photoRef": "places/ChIJ87Nodmm6j4ARiEJRRlTJ9fQ/photos/AV-0GLf9iEmp3VbKrNzfO2E8ILglUFSirugHhpuZAr7dDdvN94arZxooT35PT5gx3Mb88qxD7S_UcSt4_-xHlku02zUNgztwQRtqQmzE5GdkoG7nUMDsw0nhwsznlFaQkLVMu83EX07KTtwu6w_8-GQo3B__lIlGAs_d16zn2sNoofK_GqVs_A8Zc-zJx0SP-7Z2a9_Rqwp53jvGoXq4WiaNwMbLC6iIeSDdk9JL30pBS79uaaZELOg3HOeI_r9MXlpHXgyssqhc7P30ds1acTMZOop5Z_NZpAjILHtorkJyUMGZe-8RRgtVgokkDS7sb4eDlCttaAcm90_Q5DJCQ0hA5qbCHJ4ZGX-RdM8RMalnonsXN4DKJvO7dmCMSJf_7lzb6u6_FGi6bktM3uFs6qDIf3sWfqQ",
-      "firstSeenAt": "2026-11-06T04:44:11.016Z"
+      "firstSeenAt": "2026-11-06T04:44:11.016Z",
+      "attendanceNote": "Only children need to register."
     },
     {
       "id": "paloalto-6ab40a5c3dd190003e73fdd2",
@@ -20432,7 +20439,8 @@
       "audienceAge": "kids",
       "blurb": "Build a bridge from newspaper and tape, then test how much weight it can hold.",
       "photoRef": "places/ChIJ87Nodmm6j4ARiEJRRlTJ9fQ/photos/AV-0GLf9iEmp3VbKrNzfO2E8ILglUFSirugHhpuZAr7dDdvN94arZxooT35PT5gx3Mb88qxD7S_UcSt4_-xHlku02zUNgztwQRtqQmzE5GdkoG7nUMDsw0nhwsznlFaQkLVMu83EX07KTtwu6w_8-GQo3B__lIlGAs_d16zn2sNoofK_GqVs_A8Zc-zJx0SP-7Z2a9_Rqwp53jvGoXq4WiaNwMbLC6iIeSDdk9JL30pBS79uaaZELOg3HOeI_r9MXlpHXgyssqhc7P30ds1acTMZOop5Z_NZpAjILHtorkJyUMGZe-8RRgtVgokkDS7sb4eDlCttaAcm90_Q5DJCQ0hA5qbCHJ4ZGX-RdM8RMalnonsXN4DKJvO7dmCMSJf_7lzb6u6_FGi6bktM3uFs6qDIf3sWfqQ",
-      "firstSeenAt": "2026-10-27T18:52:29.605Z"
+      "firstSeenAt": "2026-10-27T18:52:29.605Z",
+      "attendanceNote": "Only children need to register."
     },
     {
       "id": "paloalto-689fbe369fd3e1d82154c4db",
@@ -21111,7 +21119,8 @@
       "audienceAge": "kids",
       "blurb": "Mix baking soda and shaving cream to make fluffy fake snow while learning the chemistry behind it.",
       "photoRef": "places/ChIJ87Nodmm6j4ARiEJRRlTJ9fQ/photos/AV-0GLf9iEmp3VbKrNzfO2E8ILglUFSirugHhpuZAr7dDdvN94arZxooT35PT5gx3Mb88qxD7S_UcSt4_-xHlku02zUNgztwQRtqQmzE5GdkoG7nUMDsw0nhwsznlFaQkLVMu83EX07KTtwu6w_8-GQo3B__lIlGAs_d16zn2sNoofK_GqVs_A8Zc-zJx0SP-7Z2a9_Rqwp53jvGoXq4WiaNwMbLC6iIeSDdk9JL30pBS79uaaZELOg3HOeI_r9MXlpHXgyssqhc7P30ds1acTMZOop5Z_NZpAjILHtorkJyUMGZe-8RRgtVgokkDS7sb4eDlCttaAcm90_Q5DJCQ0hA5qbCHJ4ZGX-RdM8RMalnonsXN4DKJvO7dmCMSJf_7lzb6u6_FGi6bktM3uFs6qDIf3sWfqQ",
-      "firstSeenAt": "2026-10-16T03:52:48.712Z"
+      "firstSeenAt": "2026-10-16T03:52:48.712Z",
+      "attendanceNote": "Only children need to register."
     },
     {
       "id": "sjpl-6aa44419f9ed2e00384fe246",
@@ -21753,7 +21762,7 @@
       "attendanceNote": "On view through January 15, 2027. Check King Library's hours before visiting. King Library is closed December 24–25 and January 1.",
       "audienceAge": "all",
       "blurb": "See rare art prints spanning 500 years in the first major exhibit drawn from the Humanities Art Collection at SJSU Special Collections.",
-      "firstSeenAt": "2026-12-16T09:30:42.331Z"
+      "firstSeenAt": "2026-11-17T03:23:04.238Z"
     },
     {
       "id": "macla-e94e9887498e7f80",
@@ -40929,7 +40938,7 @@
       "attendanceNote": "On view through December 31. Check King Library's hours before visiting. King Library is closed December 24 and 25.",
       "audienceAge": "all",
       "blurb": "Halabi's art explores Holocaust remembrance, loss, and resilience. See the exhibit in King Library's second-floor DiNapoli Gallery.",
-      "firstSeenAt": "2026-12-16T09:30:42.331Z"
+      "firstSeenAt": "2026-11-19T15:42:19.484Z"
     },
     {
       "id": "stanford-53923391076842",

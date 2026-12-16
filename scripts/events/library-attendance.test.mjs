@@ -105,6 +105,51 @@ test("King Library's Saturday walk-ins keep the grade range and sign-in cutoff b
   }
 });
 
+test("Mitchell Park's child-only registration survives a new blurb and respects full or closed sessions", () => {
+  // https://paloalto.bibliocommons.com/v2/events/6ac5b316c6cddb004595e445
+  const note = "Only children need to register.";
+  const session = {
+    source: "Palo Alto City Library", venue: "Mitchell Park Library", registration: "required",
+    title: "STEAM Lab Saturday: Diffusion Art!", blurb: "Make colorful diffusion art.",
+    description: "Kids will use ink, water, and coffee filters. Registration required for children only. Adults do not need to register.",
+  };
+  const reviewed = polishReviewedEventCopy(session);
+  assert.ok(reviewed.description.endsWith(note));
+  for (const registration of ["required", "full", "closed"]) {
+    const event = { ...reviewed, registration };
+    const result = registrationAtPublication(event, 0);
+    assert.deepEqual(result, { ...event, attendanceNote: note });
+    assert.deepEqual(registrationAtPublication(result, 0), result);
+  }
+  for (const change of [
+    { registration: "none" }, { virtual: true }, { source }, { blurb: "Make art. " + note },
+    { description: "Adults and children must register." },
+  ]) {
+    const event = { ...reviewed, ...change };
+    assert.deepEqual(registrationAtPublication(event, 0), event);
+  }
+});
+
+test("caregiver requirements stay with the occurrence that states them", () => {
+  const county = "Santa Clara County Library";
+  for (const [library, note] of [
+    [source, "Anyone under 15 must volunteer with a parent or guardian."],
+    [source, "Children age 10 or younger must be accompanied by their parents."],
+    [source, "Caregivers must remain in the Children's Area during the program."],
+    [county, "Parents and caregivers must stay in the Children's Room while their children participate."],
+    [county, "Parents, grandparents, and caregivers must stay in the room with children under ten."],
+  ]) {
+    const event = { source: library, description: "Program details. " + note, attendanceNote: "Space is limited." };
+    const result = registrationAtPublication(event, 0);
+    assert.deepEqual(result, { ...event, attendanceNote: "Space is limited. " + note });
+    assert.deepEqual(registrationAtPublication(result, 0), result);
+    for (const change of [{ virtual: true }, { source: "Other" }, { description: note.replace("must", "may") }]) {
+      const other = { ...event, ...change };
+      assert.deepEqual(registrationAtPublication(other, 0), other);
+    }
+  }
+});
+
 test("San José cards keep the signer, first-visit rules, capacity and ticket instructions", () => {
   const examples = [
     ["6aa49028101eb7003f2f6e05", "First-time participants must sign a waiver."],

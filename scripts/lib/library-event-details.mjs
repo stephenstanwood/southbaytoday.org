@@ -270,30 +270,43 @@ export function libraryEventDetails(event, entities = {}) {
 // The card shows the blurb instead of the full description. After copy review,
 // keep complete entry conditions, including who signs and who can walk in.
 // Only use sentences present in this occurrence's public description.
-const ENTRY_CONDITIONS = new Set([
-  "First-time participants must sign a waiver.",
-  "A parent or legal guardian must sign the Exercise Program Waiver.",
-  "New participants must complete the Exercise Waiver before their first day in the program.",
-  "All attendees must sign an Exercise Program Waiver and Release of Liability form.",
-  "Participants need a signed waiver before taking part.",
+const ENTRY_CONDITIONS = new Map([
+  ["San Jose Public Library", new Set([
+    "First-time participants must sign a waiver.",
+    "A parent or legal guardian must sign the Exercise Program Waiver.",
+    "New participants must complete the Exercise Waiver before their first day in the program.",
+    "All attendees must sign an Exercise Program Waiver and Release of Liability form.",
+    "Participants need a signed waiver before taking part.",
+    "Anyone under 15 must volunteer with a parent or guardian.",
+    "Children age 10 or younger must be accompanied by their parents.",
+    "Caregivers must remain in the Children's Area during the program.",
+  ])],
+  ["Santa Clara County Library", new Set([
+    "Parents and caregivers must stay in the Children's Room while their children participate.",
+    "Parents, grandparents, and caregivers must stay in the room with children under ten.",
+  ])],
+  ["Palo Alto City Library", new Set(["Only children need to register."])],
 ]);
 
 export function libraryDetailsAtPublication(event) {
-  if (event.source !== "San Jose Public Library" || event.virtual || !event.description) return event;
+  const conditions = ENTRY_CONDITIONS.get(event.source);
+  if (!conditions || event.virtual || !event.description) return event;
+  const sjpl = event.source === "San Jose Public Library";
+  if (event.source === "Palo Alto City Library" && !["required", "full", "closed"].includes(event.registration)) return event;
   let { description } = event;
   // Cambrian's four activities total 70 minutes, the prose says 75 and
   // the calendar reserves 90. Keep the slot and the individual activities.
   // https://sjpl.bibliocommons.com/v2/events/69f53d6c24bd39b0b5e92c3a
-  if (event.venue === "Cambrian Library" && event.title === "Community Yoga and Heartfulness Meditation"
+  if (sjpl && event.venue === "Cambrian Library" && event.title === "Community Yoga and Heartfulness Meditation"
       && description.includes("The program lasts 75 minutes and is designed for adults and seniors. It includes 5 minutes for introductions, " +
         "35 minutes of yoga and pranayama (such as hatha or arkaya yoga), 5 minutes to change positions, " +
         "and 25 minutes of hands-on Heartfulness relaxation and meditation.")) {
     description = description.replace("The program lasts 75 minutes and is designed", "The program is designed");
   }
   const terms = description.split(/(?<=[.!?])\s+/).filter(sentence =>
-    ENTRY_CONDITIONS.has(sentence)
-    || /^The first \d+ participants to arrive will be admitted\.$/.test(sentence)
-    || /^If space remains, students in grades \d+[-–]\d+ can walk in on Saturday and sign in before \d{1,2}(?::\d\d)? [AP]M\.$/.test(sentence)
+    (conditions.has(sentence) && !event.blurb?.includes(sentence))
+    || (sjpl && /^The first \d+ participants to arrive will be admitted\.$/.test(sentence))
+    || (sjpl && /^If space remains, students in grades \d+[-–]\d+ can walk in on Saturday and sign in before \d{1,2}(?::\d\d)? [AP]M\.$/.test(sentence))
   );
   if (!terms.length && description === event.description) return event;
   const attendanceNote = uniqueSentences([event.attendanceNote, ...terms]);
