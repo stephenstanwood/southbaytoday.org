@@ -1,6 +1,6 @@
 {
   "generatedAt": "2026-12-16T16:00:44.617Z",
-  "eventCount": 1539,
+  "eventCount": 1540,
   "sources": [
     "Stanford Events",
     "SJSU Events",
@@ -17,6 +17,7 @@
     "G League",
     "Roaring Camp Railroads",
     "Palo Alto City Library",
+    "MACLA",
     "Heritage Theatre",
     "Shoreline Amphitheatre",
     "SC County Fire Dept",
@@ -4392,7 +4393,7 @@
       "audienceAge": "all",
       "attendanceNote": "Online tickets are $76.50–$126.50 including fees. Admission is for ages 2 and up. The performance runs 1 hour and 40 minutes, including intermission.",
       "blurb": "Watch World Ballet Company dancers perform The Nutcracker on stage in Campbell, a seasonal ballet for the whole family.",
-      "firstSeenAt": "2026-12-03T08:14:41.327Z"
+      "firstSeenAt": "2026-09-02T02:19:46.191Z"
     },
     {
       "id": "gamblegarden-bd23af0245309aa9",
@@ -21793,6 +21794,31 @@
       "audienceAge": "all",
       "blurb": "See rare art prints spanning 500 years in the first major exhibit drawn from the Humanities Art Collection at SJSU Special Collections.",
       "firstSeenAt": "2026-11-17T03:23:04.238Z"
+    },
+    {
+      "id": "macla-e94e9887498e7f80",
+      "title": "Threads of Identity",
+      "date": "2026-12-16",
+      "displayDate": "Wed, Dec 16",
+      "startDate": "2026-12-04",
+      "endDate": "2027-03-06",
+      "time": null,
+      "endTime": null,
+      "ongoing": true,
+      "venue": "MACLA Gallery",
+      "address": "510 S 1st St, San Jose, CA 95113",
+      "city": "san-jose",
+      "category": "arts",
+      "cost": "free",
+      "description": "Five California artists explore history, migration, and activism through textile art in this group exhibition.",
+      "url": "https://maclaarte.org/events/threadsofidentity2026/",
+      "source": "MACLA",
+      "kidFriendly": false,
+      "attendanceNote": "On view through March 6. Regular gallery hours are Wednesday through Sunday, noon to 5 PM.",
+      "audienceAge": "all",
+      "blurb": "Explore history, migration, and activism through textile works by five California artists in this group exhibition.",
+      "image": "https://maclaarte.org/wp-content/uploads/2026/12/Demetri-Broxton-Threads-of-Identity.png",
+      "firstSeenAt": "2026-12-03T19:59:05.746Z"
     },
     {
       "id": "sjpl-6a1ddc8e4407827f8aa1e135",

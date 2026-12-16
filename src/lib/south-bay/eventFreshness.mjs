@@ -78,6 +78,11 @@ const SAN_JOSE_STAGES = new Set([
 function sameListing(a, b) {
   if (a.venue === b.venue) {
     if (a.title === b.title && a.url === b.url) return true;
+    // The city calendar and the theatre alternate as the selected source
+    // for the same performance. slotKey already matches date, time and city.
+    if (a.city === "campbell" && a.venue === "Heritage Theatre" && a.title === b.title
+        && ((a.source === "City of Campbell" && b.source === "Heritage Theatre")
+          || (a.source === "Heritage Theatre" && b.source === "City of Campbell"))) return true;
     if (a.source === b.source && a.source === "City Newsletter") {
       if (a.title === b.title) return true;
       // Promotions can rename the same Stanford game. Require the game's

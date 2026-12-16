@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { eventSourceDefinitions, fetchMaclaEvents, reconcileMaclaRegressionBaseline } from "../generate-events.mjs";
-import { buildSourceHealth, sourceRegressionProblems } from "./event-source-health.mjs";
+import { buildSourceHealth, retainFailedOptionalSources, sourceRegressionProblems } from "./event-source-health.mjs";
 import { applyVerifiedEventFacts, verifiedExhibitSchedule } from "../../src/lib/south-bay/eventSourceFacts.mjs";
 
 // MACLA's October 19 feed carries a short description and a complete
@@ -109,6 +109,75 @@ test("MACLA keeps an exhibition through its source closing clock on the final da
   assert.deepEqual(await fetchMaclaEvents(), []);
 });
 
+test("an empty MACLA feed needs live confirmation of the same exhibition, venue and dates", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: new Date("2026-12-16T16:00:00Z") });
+  const feed = "https://maclaarte.org/events/feed/";
+  const url = "https://maclaarte.org/events/threadsofidentity2026/";
+  const detail = '<h1 class="mec-single-title">Threads of Identity</h1>' +
+    '<div class="mec-single-event-description mec-events-content"><p><b>December 4, 2026 &ndash; March 6, 2027</b></p></div>' +
+    '<span class="mec-meta-label">MACLA Gallery</span>';
+  const requests = [];
+  const wait = async ms => { requests.push(ms); };
+  let page = detail;
+  t.mock.method(globalThis, "fetch", async link => {
+    requests.push(link);
+    if (link === feed) return new Response("<rss><channel></channel></rss>");
+    return new Response(page, { status: page ? 200 : 410 });
+  });
+  const results = await fetchMaclaEvents({ wait });
+  assert.deepEqual(requests, [feed, 10_000, url]);
+  assert.equal(results.length, 1);
+  assert.equal(results[0].id, "macla-e94e9887498e7f80");
+  assert.equal(results[0].date, "2026-12-16");
+  assert.equal(results[0].endDate, "2027-03-06");
+  assert.equal(results[0].ongoing, true);
+  for (const changed of [
+    detail.replace("Threads of Identity", "Another exhibition"),
+    detail.replace("March 6", "March 5"),
+    detail.replace("MACLA Gallery", "Another venue"),
+    detail + "<p>Exhibition canceled.</p>",
+    null,
+  ]) {
+    page = changed;
+    assert.deepEqual(await fetchMaclaEvents({ wait }), []);
+  }
+
+  t.mock.timers.setTime(Date.parse("2027-03-07T16:00:00Z"));
+  requests.length = 0;
+  assert.deepEqual(await fetchMaclaEvents({ wait }), []);
+  assert.deepEqual(requests, [feed]);
+});
+
+test("a cancellation in MACLA's feed overrides the published exhibition dates", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: new Date("2026-12-16T16:00:00Z") });
+  const xml = '<rss><channel><item><title>Threads of Identity</title>' +
+    '<link>https://maclaarte.org/events/threadsofidentity2026/</link>' +
+    '<description>December 4, 2026 – March 6, 2027. This exhibition closed early.</description>' +
+    '</item></channel></rss>';
+  const mock = t.mock.method(globalThis, "fetch", async () => new Response(xml));
+  assert.deepEqual(await fetchMaclaEvents(), []);
+  assert.equal(mock.mock.callCount(), 1);
+});
+
+test("a broken MACLA feed stays failed and preserves the previously published show", async (t) => {
+  const source = eventSourceDefinitions().find(({ fn }) => fn === fetchMaclaEvents);
+  const show = { id: "macla-e94e9887498e7f80", source: "MACLA", date: "2026-12-16", endDate: "2027-03-06" };
+  const previous = { generatedAt: "2026-12-16T13:36:21.688Z", events: [show] };
+  for (const response of ["<html>Temporarily unavailable</html>", "<rss><channel><item>"]) {
+    const mock = t.mock.method(globalThis, "fetch", async () => new Response(response));
+    const settled = await Promise.allSettled([fetchMaclaEvents()]);
+    mock.mock.restore();
+    const results = retainFailedOptionalSources([source], settled, previous, { today: show.date });
+    const [health] = buildSourceHealth([source], results);
+    assert.equal(health.status, "error");
+    assert.match(health.error, /complete RSS channel/);
+    assert.equal(health.retainedFrom, previous.generatedAt);
+    assert.deepEqual(results[0].retained.events, [show]);
+    const expired = retainFailedOptionalSources([source], settled, previous, { today: "2027-03-07" });
+    assert.equal(expired[0].retained, undefined);
+  }
+});
+
 test("MACLA's ten repeated Threads of Identity dates describe one gallery run", async (t) => {
   const url = "https://maclaarte.org/events/threadsofidentity2026/";
   const dates = [
@@ -165,10 +234,10 @@ test("MACLA's ten repeated Threads of Identity dates describe one gallery run", 
     nextSourceHealth: buildSourceHealth([source], [{ status: "fulfilled", value: liveEvents }]),
     today: "2026-12-03",
   });
-  const regression = ["fetchMaclaEvents retained only 1 of 10 still-upcoming source records (10%)"];
+  const regression = ["MACLA retained only 1 of 10 still-upcoming source records (10%)"];
   assert.deepEqual(compare(previous, events), []);
   assert.equal(previous.sourceHealth[0].count, 10, "leave the stored health intact");
-  assert.deepEqual(compare(previous, []), ["fetchMaclaEvents lost 10 still-upcoming source records"]);
+  assert.deepEqual(compare(previous, []), ["MACLA lost 10 still-upcoming source records"]);
   assert.deepEqual(compare(previous, [{ ...exhibit, endDate: "2026-12-13" }]), regression);
 
   const distinctEvents = dates.slice(1).map(date => ({
