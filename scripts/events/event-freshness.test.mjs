@@ -85,6 +85,32 @@ test("replacement links and new campus feed IDs keep the original first sighting
   }
 });
 
+test("the city and Heritage Theatre share a first sighting only for the same Campbell performance", () => {
+  const city = {
+    id: "campbell-8eaf1b15a431ae8c", title: "World Ballet Company: The Nutcracker",
+    date: "2026-12-16", time: "7:00 PM", venue: "Heritage Theatre", city: "campbell",
+    source: "City of Campbell", url: "https://www.campbellca.gov/Calendar.aspx?EID=3974",
+    firstSeenAt: "2026-09-02T02:19:46.191Z",
+  };
+  const theatre = {
+    ...city, source: "Heritage Theatre", id: "heritage-51e7fade9187c393",
+    url: "https://www.heritagetheatre.org/events/world-ballet-company-the-nutcracker",
+  };
+  for (const [past, next] of [[city, theatre], [theatre, city]]) {
+    const cache = { byId: { [next.id]: "2026-12-03T08:14:41.327Z" } };
+    const event = { ...next, firstSeenAt: undefined };
+    updateFirstSeenCache([event], cache, [past], now);
+    assert.equal(event.firstSeenAt, city.firstSeenAt);
+    assert.equal(cache.byId[event.id], city.firstSeenAt);
+  }
+  for (const change of [
+    { title: "A different ballet" }, { time: "2:00 PM" }, { date: "2026-12-17" },
+    { source: "Another presenter" }, { venue: "Another theatre" }, { city: "san-jose" },
+  ]) {
+    assert.equal(firstSeenAfterChange(city, { ...theatre, ...change }), now.toISOString());
+  }
+});
+
 test("matinees and evening shows retain separate dates through billing and ticket seller changes", () => {
   const matinee = {
     ...show, source: "Ticketmaster", venue: "San Jose Center for the Performing Arts",

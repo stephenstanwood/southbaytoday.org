@@ -8105,16 +8105,45 @@ const MACLA_THREADS_OF_IDENTITY = {
   url: "https://maclaarte.org/events/threadsofidentity2026/",
   startDate: "2026-12-04",
   endDate: "2027-03-06",
+  dates: /^December 4, 2026\s*[–—-]\s*March 6, 2027\b/i,
+  withdrawn: /\b(?:cancell?ed|postponed|closed early|rescheduled)\b/i,
 };
 
-async function fetchMaclaEvents() {
+async function confirmMaclaExhibition(options) {
+  const exhibit = MACLA_THREADS_OF_IDENTITY;
+  const response = await fetchWithRetry(exhibit.url, { ...options, headers: { "User-Agent": UA } });
+  if (response.status === 404 || response.status === 410) return null;
+  if (!response.ok) throw new Error("MACLA exhibition HTTP " + response.status);
+  const page = assertOfficialSourceResponse(await response.text(), "MACLA exhibition");
+  // The page's single-day calendar widget is not the exhibition window.
+  const title = stripHtml(page.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]);
+  const description = page.match(/<div\b[^>]*class="mec-single-event-description\b[^"]*"[^>]*>([\s\S]*?)<\/div>/i);
+  const content = stripHtml(description?.[1]);
+  if (title !== "Threads of Identity" || !exhibit.dates.test(content)
+      || !/>\s*MACLA Gallery\s*<\//i.test(page) || exhibit.withdrawn.test(stripHtml(page))) return null;
+  return { title, link: exhibit.url, content };
+}
+
+async function fetchMaclaEvents({ wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms)) } = {}) {
   console.log("  ⏳ MACLA...");
   try {
-    const xml = await fetchText("https://maclaarte.org/events/feed/");
+    const crawlDelayMs = 10_000; // https://maclaarte.org/robots.txt
+    const options = { baseDelayMs: crawlDelayMs, sleep: wait };
+    const xml = assertOfficialSourceResponse(await fetchText("https://maclaarte.org/events/feed/", options), "MACLA");
+    if (!/<rss\b[^>]*>[\s\S]*<channel\b[^>]*>[\s\S]*<\/channel>\s*<\/rss>/i.test(xml)) {
+      throw new Error("MACLA calendar response has no complete RSS channel");
+    }
     const items = parseRssItems(xml);
     const now = new Date();
     const today = isoDate(now);
     const exhibit = MACLA_THREADS_OF_IDENTITY;
+    // The Dec 16 refresh returned no events mid-exhibition. Recheck the
+    // gallery's own page only during this run and only on an empty feed.
+    if (!items.length && today >= exhibit.startDate && today <= exhibit.endDate) {
+      await wait(crawlDelayMs);
+      const confirmed = await confirmMaclaExhibition(options);
+      if (confirmed) items.push(confirmed);
+    }
     let listedThreads = false;
     const events = items
       .map((item) => {
@@ -8132,8 +8161,8 @@ async function fetchMaclaEvents() {
         // MEC repeats the same exhibition on consecutive days, including
         // Monday and Tuesday when the gallery is closed. The exhibition body
         // gives the run and MACLA's gallery hours govern visiting.
-        if (item.link === exhibit.url
-            && /^December 4, 2026\s*[–—-]\s*March 6, 2027\b/i.test(fullText)) {
+        if (item.link === exhibit.url && exhibit.withdrawn.test([item.title, description, fullText].join(" "))) return null;
+        if (item.link === exhibit.url && exhibit.dates.test(fullText)) {
           const { startDate, endDate } = exhibit;
           if (listedThreads || today > endDate) return null;
           listedThreads = true;
@@ -8214,8 +8243,7 @@ async function fetchMaclaEvents() {
     return events;
   } catch (err) {
     console.log(`  ⚠️  MACLA: ${err.message}`);
-    if (STRICT_EVENT_REFRESH) throw err;
-    return [];
+    throw err;
   }
 }
 
@@ -12009,7 +12037,7 @@ export function eventSourceDefinitions() {
     // fetchSunnyvaleLibraryEvents, — 403 (Events feature disabled on their BiblioCommons); covered by SCCL
     source(fetchPaloAltoLibraryEvents, { label: "Palo Alto City Library", preserveOnFailure: true }),
     source(fetchHappyHollowEvents, { label: "Happy Hollow Park & Zoo" }),
-    source(fetchMaclaEvents),
+    source(fetchMaclaEvents, { label: "MACLA", preserveOnFailure: true }),
     source(fetchHeritageTheatreEvents, { label: "Heritage Theatre" }),
     source(fetchShorelineEvents),
     source(fetchScccfdEvents, { label: "SC County Fire Dept" }),
