@@ -54,6 +54,8 @@ export interface TechCompany extends Partial<LocalJobsEstimate> {
   jobsEstimateScope?: string;
   // Cite dated evidence for local jobs, layoff notices, or a company update.
   workforceNote: string;
+  // Cite the dated source for financial claims. Keep orders, backlog and
+  // revenue distinct, and name customers only when the source ties them to the claim.
   highlights: string[];
   description: string;
   color: string; // brand-adjacent color for charts
@@ -456,7 +458,10 @@ export const TECH_COMPANIES: TechCompany[] = [
     workforceNote: "Santa Clara's draft FY 2025–26 report lists 8,500 Applied Materials employees. Sunnyvale listed 2,919 in December 2025. October 2025 WARN filings cover 363 county positions effective Dec. 23, 2025.",
     highlights: [
       "Deposition, etch, and inspection equipment used to produce advanced logic and HBM memory",
-      "Equipment backlog driven by TSMC, Samsung, and Intel expanding AI chip capacity",
+      // FY 2026 Form 10-K, Item 1. Backlog is reported by segment. The
+      // three customer percentages in Note 14 describe revenue only.
+      // https://www.sec.gov/Archives/edgar/data/6951/000162828026078645/amat-20261025.htm
+      "Applied Materials reported a $16.8 billion backlog for its Semiconductor Systems business as of Oct. 25, 2026.",
     ],
     description:
       "Semiconductor manufacturing equipment used across advanced logic and memory production.",
@@ -476,7 +481,11 @@ export const TECH_COMPANIES: TechCompany[] = [
     workforceNote: "Caltrain's financing disclosure estimates 3,073 Supermicro jobs in Santa Clara County in 2025.",
     highlights: [
       "Supplier of NVIDIA GPU server systems used for AI training and inference",
-      "Revenue surged with AI infrastructure boom; resolved SEC filing delays and auditor issues in 2024-25",
+      // The 2025 announcement covers overdue filings. The September 2026
+      // Form 10-Q, Item 4, still reports a weakness in IT controls.
+      // https://ir.supermicro.com/news/news-details/2025/Supermicro-Files-Form-10-K-for-Fiscal-2024-and-Forms-10-Q-for-the-First-and-Second-Quarters-of-Fiscal-2025/default.aspx
+      // https://www.sec.gov/Archives/edgar/data/1375365/000137536526000027/smci-20260930.htm
+      "Supermicro filed its overdue SEC reports in February 2025. As of Sept. 30, 2026, it still reported a material weakness in how it monitored access to financial systems.",
     ],
     description:
       "AI servers and GPU systems for training, inference, and data-center workloads.",
