@@ -120,6 +120,20 @@ const CITIES = [
     // date because the Town publishes separate same-day agendas.
     verifiedAgendas: [
       {
+        // Regular meeting, consent items 1–7. The import clips the next
+        // heading and record 14 is a separate set of commission interviews.
+        recordId: 13,
+        date: "2026-12-15",
+        sourceUrl: "https://californiarecord.org/losgatos/meetings/2026-12-15-town-council-meeting-december-15-2026-9fc3b5ad-69b6-4dc2-b478-fbf3dd945c20",
+        requiredText: ["Adopt Council Committee Appointments Effective January 1, 2027", "FY 2026-27 Transportation Fund for Clean"],
+        summary: "The Los Gatos Town Council's December 15 agenda listed a Transportation Fund for Clean Air grant agreement, committee appointments for 2027 and minutes from five December meetings.",
+        keyTopics: [
+          "The council was asked to authorize the town manager to sign the fiscal year 2026–27 Transportation Fund for Clean Air grant agreement.",
+          "The proposed council committee appointments would take effect January 1, 2027.",
+          "The minutes covered two December 1 meetings, a December 2 special meeting and closed sessions on December 7 and 8.",
+        ],
+      },
+      {
         recordId: 12,
         date: "2026-12-08",
         sourceUrl: "https://mccmeetings.blob.core.usgovcloudapi.net/losgatos-pubu/MEET-Packet-2e9e7bfefb53479ba182a6df306eb0d3.pdf",
@@ -358,6 +372,8 @@ const META_PARENTHETICAL_PATTERNS = [
 
 function cleanKeyTopic(topic) {
   let t = String(topic || "");
+  // Removing just the caveat would make an unfinished heading sound verified.
+  if (/\((?:the )?(?:agenda|source|excerpt)(?: text)? (?:is |was )?(?:cut off|truncated) (?:after|at)\b/i.test(t)) return "";
   for (const re of META_PARENTHETICAL_PATTERNS) {
     t = t.replace(re, "");
   }

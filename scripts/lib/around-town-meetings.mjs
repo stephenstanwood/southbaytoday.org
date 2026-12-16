@@ -137,7 +137,17 @@ export async function resolveAroundTownMeetingSources(config, meetings, {
     const verifiedPlanningBody = config.planningAgenda && meeting.source === "civicengage-direct"
       && meeting.meetingType === "Planning Commission" ? meeting.meetingType : null;
     let source = { body: verifiedPlanningBody || fallbackBody || config.councilBody || meeting.meetingType || "City Council", sourceUrl: fallbackUrl };
-    if (config.archivedCouncil) {
+    if (config.planningAgenda && config.stoaCity === "Campbell" && meeting.city === config.stoaCity
+        && meeting.date === "2026-12-08" && String(meeting.id) === "7500"
+        && meeting.meetingType === "Planning Commission" && meeting.source === "ingest") {
+      // The eScribe fallback covers Council only. The API omits the local
+      // archive's recording URL, but preserves it in the transcript header.
+      const recording = "https://www.youtube.com/watch?v=2VDZJkRYBhs";
+      if ((meeting.sourceUrl && meeting.sourceUrl !== recording)
+          || meeting.fullAgendaText?.split(/\r?\n/, 1)[0] !== "YouTube auto-captions: " + recording
+          || !/chair of the Campbell Planning Commission\. Welcome to tonight's meeting on December 8th\b/i.test(meeting.fullAgendaText.slice(0, 500))) continue;
+      source = { body: "Planning Commission", sourceUrl: recording };
+    } else if (config.archivedCouncil) {
       source = archivedSource(config, meeting);
       if (!source) continue;
     } else if (config.legistarApi || config.primegov) {

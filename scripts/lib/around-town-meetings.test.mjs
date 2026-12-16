@@ -163,6 +163,43 @@ test("Campbell planning captions recover their own exact dated agenda, separatel
   }
 });
 
+test("Campbell planning votes cite the recorded hearing and identify the Whole Body section", async () => {
+  const config = { stoaCity: "Campbell", agendaUrl: "https://pub-campbell.escribemeetings.com/",
+    planningAgenda: { baseUrl: "https://www.campbellca.gov", calendarId: "Planning-Commission-6" } };
+  const sourceUrl = "https://www.youtube.com/watch?v=2VDZJkRYBhs";
+  const meeting = { city: "Campbell", meetingType: "Planning Commission", source: "ingest", id: 7500,
+    date: "2026-12-08", fullAgendaText: "YouTube auto-captions: " + sourceUrl + "\n\n" +
+      "I'm the chair of the Campbell Planning Commission. Welcome to tonight's meeting on December 8th. " +
+      "The whole body expansion at Whole Foods." };
+  const resolve = async (record) => (await resolveAroundTownMeetingSources(config, [record],
+    { fallbackBody: "City hearing" })).get(String(record.id));
+  assert.deepEqual(await resolve(meeting), { body: "Planning Commission", date: meeting.date, sourceUrl });
+  assert.deepEqual(await resolve({ ...meeting, sourceUrl }), await resolve(meeting));
+  assert.equal(await resolve({ ...meeting, sourceUrl: config.agendaUrl }), undefined);
+  for (const mismatch of [{ date: "2026-12-01" }, { id: 7501 },
+    { fullAgendaText: meeting.fullAgendaText.replace("Campbell Planning Commission", "City Council") },
+    { fullAgendaText: meeting.fullAgendaText.replace("youtube.com", "youtube.com.example.org") }]) {
+    assert.notEqual((await resolve({ ...meeting, ...mismatch }))?.sourceUrl, sourceUrl);
+  }
+  const item = { cityId: "campbell", date: meeting.date, sourceRecordId: "7500", sourceUrl,
+    meetingBody: "Planning Commission", headline: "Whole Foods remodel",
+    summary: "The change allows merging the Whole Foods and grocery areas and lifting the 12-seat indoor seating cap." };
+  const reviewed = polishAroundTownItem(item);
+  assert.match(reviewed.summary, /Whole Body/);
+  assert.match(reviewed.summary, /12-seat/);
+  assert.deepEqual(polishAroundTownItem(reviewed), reviewed);
+});
+
+test("a permit description cannot establish how common a lot split is", async () => {
+  const { finishAroundTown } = await import("../generate-around-town.mjs");
+  const permit = { cityId: "san-jose", cityName: "San José", headline: "Dry Creek Road home", source: "permit", date: "2026-12-10" };
+  const fact = "The permit for a rebuild on a subdivided lot lists a valuation of $888,046.";
+  const review = summary => finishAroundTown([], [], [{ ...permit, summary }]).items[0].summary;
+  assert.equal(review(fact + " The description points to a subdivided lot, which is less common than a routine new house."), fact);
+  const accurate = fact + " The description identifies Parcel A.";
+  assert.equal(review(accurate), accurate);
+});
+
 test("a named city cannot turn an old agenda into present business", () => {
   const meeting = { city: "Palo Alto", date: "2026-10-20", excerpt: "Recommendation on electric bonds up to $100 million" };
   const item = { date: meeting.date, headline: "Palo Alto weighs up to $100M in electric bonds for grid upgrades" };

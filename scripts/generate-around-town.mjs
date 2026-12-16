@@ -222,6 +222,7 @@ function isHedgeSummary(summary) {
 // action) — only the second sentence was padding. Strip the padding sentence
 // instead of dropping the whole item.
 const FILLER_TAIL_PATTERNS = [
+  /^The description points to a subdivided lot, which is less common than a routine new house\.?$/i,
   /\bthis\s+(?:represents|reflects|underscores|highlights|demonstrates|marks|signals|suggests|indicates)\b/i,
   /\bthe\s+(?:project|decision|action|move|change|update)\s+(?:represents|reflects|underscores|highlights|demonstrates|marks|signals|suggests|indicates)\b/i,
   /\bthis\s+(?:large[-\s]scale|major|significant|substantial)\s+\w+\s+(?:represents|reflects|underscores)\b/i,

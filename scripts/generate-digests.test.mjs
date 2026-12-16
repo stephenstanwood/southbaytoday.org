@@ -601,6 +601,40 @@ test("Los Gatos resolves the special meeting in untyped search only with a match
   assert.equal(run({ ...options, losGatosRecord: [changed, regular] }).digests["los-gatos"].meetingDateIso, regular.date);
 });
 
+test("the December 15 Los Gatos digest uses the regular agenda and omits a clipped extension", () => {
+  const regular = {
+    id: 13, city: "Los Gatos", date: "2026-12-15", meetingType: "City Council", source: "ingest",
+    title: "Approve the Minutes of the December 1, 2026, Closed Session Town Council Meeting.",
+    excerpt: "Adopt Council Committee Appointments Effective January 1, 2027. Authorize the Town Manager to Execute the FY 2026-27 Transportation Fund for Clean. Authorize the Town Manager to Execute an Extension to the Fu",
+    keywords: ["minutes", "december"],
+  };
+  const interviews = { ...regular, id: 14, title: "Commissioner interviews",
+    excerpt: "Interview Applicants and Make Appointments to the Planning Commission and the" };
+  const { digests } = run({ losGatosRecord: [interviews, regular], now: "2026-12-16T04:10:00Z", args: ["--cities=los-gatos"] });
+  const card = digests["los-gatos"];
+  assert.equal(card.meetingDateIso, regular.date);
+  assert.match(card.sourceUrl, /2026-12-15-town-council/);
+  assert.match(card.summary, /Transportation Fund for Clean Air/);
+  assert.doesNotMatch([card.summary, ...card.keyTopics].join(" "), /cut off|extension|interview/i);
+});
+
+test("topics that depend on a cut-off agenda heading are omitted in full", () => {
+  const keep = "Review of the November 10, 2026, final City Council agenda";
+  const { digests } = run({ keyTopics: [keep, 'An extension to an agreement (the agenda text is cut off after "Extension to the Fu")'] });
+  assert.deepEqual(digests["palo-alto"].keyTopics, [keep]);
+});
+
+test("December 15 agendas distinguish a future discussion request and give Cupertino's evening start", () => {
+  const santaClara = "The agenda includes proposed moratoriums on detention centers and data centers, an amendment to the 49ers stadium lease deadline, and several contracts and updates for city projects.";
+  const cupertino = "The Cupertino City Council's amended regular meeting is scheduled for December 15, 2026, with a 6:45 start listed for the televised session at Cupertino Community Hall.";
+  for (const [cityId, text, expected] of [["santa-clara", santaClara, /future.*data center/], ["cupertino", cupertino, /6:45 PM/]]) {
+    const result = polishCivicCopy(text, { cityId });
+    assert.match(result, expected);
+    assert.equal(polishCivicCopy(result, { cityId }), result);
+    assert.equal(polishCivicCopy(text, { cityId: "campbell" }), text);
+  }
+});
+
 test("the Los Gatos December 1 digest keeps the verified public agenda and its main items on refresh", () => {
   const record = {
     id: 7475, city: "Los Gatos", date: "2026-12-01", meetingType: "City Council", source: "ingest",

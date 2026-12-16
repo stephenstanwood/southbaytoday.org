@@ -73,7 +73,15 @@ export function polishCivicModifiers(text, { cityId } = {}) {
 
 export function polishCivicCopy(text, { cityId } = {}) {
   if (cityId === "santa-clara" && typeof text === "string") {
-    text = text.replaceAll("Levi’s Stadium", "Levi's Stadium");
+    // Dec. 15 agenda items 5 and 8, https://www.docketcity.com/ca/santa-clara/meeting/531312
+    text = text.replaceAll("Levi’s Stadium", "Levi's Stadium")
+      .replace("The agenda includes proposed moratoriums on detention centers and data centers, an amendment to the 49ers stadium lease deadline, and several contracts and updates for city projects.",
+        "The council was asked to consider a temporary moratorium on detention centers. Mayor Hardy requested a future discussion of a 45-day moratorium on new data center development. The agenda also listed a proposed change to a 49ers stadium lease deadline and several city contracts.");
+  }
+  if (cityId === "cupertino" && typeof text === "string") {
+    // Amended meeting notice, https://www.docketcity.com/ca/cupertino/meeting/531347
+    text = text.replace("December 15, 2026, with a 6:45 start listed for the televised session at Cupertino Community Hall.",
+      "December 15, 2026, with a 6:45 PM start listed for the televised session at Cupertino Community Hall.");
   }
   if (cityId === "palo-alto" && typeof text === "string" && /\b531 Stanford\b/.test(text) && /\bparcel\b/.test(text)) {
     text = text.replace("with a private road, in an RM-30 (TOD) multifamily zone.",
@@ -309,6 +317,11 @@ export function polishAroundTownItem(item) {
   const options = { cityId: item.cityId };
   let headline = polishCivicModifiers(item.headline, options);
   let summary = item.summary;
+
+  if (item.cityId === "campbell" && item.date === "2026-12-08" && item.meetingBody === "Planning Commission"
+      && item.sourceRecordId === "7500" && item.sourceUrl === "https://www.youtube.com/watch?v=2VDZJkRYBhs") {
+    summary = summary.replace("merging the Whole Foods and grocery areas", "removing the separation between the Whole Body and grocery sections");
+  }
 
   // Dec. 2 item 1 concerns hours under an existing permit. Use the name
   // in the original, and distinguish the commission's decision from the appeals.
