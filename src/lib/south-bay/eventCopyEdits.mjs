@@ -212,6 +212,11 @@ const SJPL_COMMUNITY_ROOM_SEATING_EDIT = [
   "Seating in the $1-floor Community Room is first come, first served.",
 ];
 const SJPL_DESK_TICKET_COPY = "Tickets are available at the desk 30 minutes before the program starts. Everyone attending needs a ticket and must be present to get one.";
+const SJPL_LIMITED_DESK_TICKETS = SJPL_DESK_TICKET_COPY + " Space is limited.";
+const SJPL_CLASS_PICKUP_EDIT = [
+  /Attendance tickets will be available (\d+) minutes before the start of class at the Information Desk\./g,
+  "Pick up tickets at the information desk $1 minutes before class starts.",
+];
 const SJPL_HAPPY_BIRDS_TICKET_EDIT = [
   "No tickets and one combined program (no storytime A and B tickets are required).",
   "There is one combined program. No tickets are required.",
@@ -952,6 +957,11 @@ const EDITS = {
         "De martes a sábado. Por cita únicamente. Por favor contactar a Marlene Sanchez por correo, marlene.sanchez@sjlibrary.org o teléfono, 408.808.3033 para agendar su cita.",
         "De martes a sábado, solo con cita previa. Para agendar su cita, comuníquese con Marlene Sanchez por correo electrónico (marlene.sanchez@sjlibrary.org) o por teléfono (408.808.3033).",
       ],
+      SJPL_CLASS_PICKUP_EDIT,
+      [
+        "Tickets available at the desk 30 minutes before the program starts. All individuals attending need a ticket and must be present to receive their ticket. Space is limited - tickets available at the desk 30 minutes in advance.",
+        SJPL_LIMITED_DESK_TICKETS,
+      ],
     ],
     description: [
       SJPL_EDENVALE_CAPACITY_EDIT,
@@ -1556,6 +1566,7 @@ const EDITS = {
       ],
       ["Discover coding and creativity with micro: bits!", "Discover coding and creativity with micro:bits!"],
       ["through fun winter holiday themed projects.", "through projects themed around the winter holidays."],
+      ["try micro: bit 101.", "try micro:bit 101."],
       ["Learn how to code the micro: bit to", "Learn how to code the micro:bit to"],
       ["create your own holiday light show! No prior experience needed. All materials", "create your own holiday light show! All materials"],
       [
@@ -3535,7 +3546,7 @@ const EDITS = {
         SJPL_BRANCH_BUDDY_TASK_COPY,
       ],
       [
-        /^Every now and then, libraries need a little extra love from the communities they serve\. You can volunteer away your library fines at a rate of (\$\d+(?:\.\d{2})?) per hour while helping the library maintain a clean and welcoming environment\.(?= Volunteers will clean book covers[^.]*\. They will also use disinfecting wipes[^.]*\. Volunteers must commit to the full session\. Anyone under \d+ must volunteer with a parent or guardian\.)/g,
+        /^Every now and then, libraries need a little extra love from the communities they serve\. You can volunteer away your library fines at a rate of (\$\d+(?:\.\d{2})?) per hour while helping the library maintain a clean and welcoming environment\.(?= Volunteers will clean book covers[^.]*\. They will also use disinfecting wipes[^.]*\. Volunteers must commit to the full session\. (?:The library asks that only families volunteer at this event\. )?Anyone under \d+ must volunteer with a parent or guardian\.)/g,
         "Help keep the library clean and welcoming. The library credits $1 toward your fines for each hour you volunteer.",
       ],
       [
@@ -6394,6 +6405,63 @@ const EDITS = {
         /This week, we'll make festive hanging bells using paper cups, yarn, ribbons, and other accessories\. All supplies will be provided\. Free\. No registration required\. For ages (\d+) and up\. Explore more Friday Fun at Tully Community Branch events on our events calendar\./g,
         "Anyone age $1 or older can make festive hanging bells with paper cups, yarn, and ribbons. The activity is free, and all supplies are provided. No registration required. Check the library calendar for more Friday Fun events at Tully Community Branch.",
       ],
+      SJPL_CLASS_PICKUP_EDIT,
+      [
+        "Yoga may be either chair or regular yoga.",
+        "Sessions may feature chair yoga or traditional yoga.",
+      ],
+      [
+        "Celebrate the winter holidays with a puppet show, art and crafts, and snacks. Fratello Marionettes will be presenting the puppet show. Get into the holiday spirit with their graceful ice skater Crystal Chandelier, the high-kicking antics of the Russian Trepak Dancers, and a trio of dazzling acrobatic Penguins.",
+        "Celebrate the winter holidays with a puppet show by Fratello Marionettes, arts and crafts, and snacks. The show features ice skater Crystal Chandelier, the high-kicking Russian Trepak Dancers, and a trio of acrobatic penguins.",
+      ],
+      [
+        "An accessible dance class originally designed for the Parkinson's community and those with mobility issues, but welcoming any seniors or adults interested. Through seated and supported movements, we will practice improving balance, coordination, and confidence.",
+        "This accessible dance class welcomes all adults, including seniors. Originally designed for the Parkinson's community and people with limited mobility, the class uses seated and supported movements to build balance, coordination, and confidence.",
+      ],
+      [
+        "Santa Claus will be making a special appearance at the Hillview Library to celebrate the season with children and their families. Enjoy a special storytime with Santa and make sure to have your Christmas wishes ready to share. Parents will also have an opportunity to take photos of their child with Santa Claus from 4 to 5 p.m. Holiday celebration will also include: Holiday crafts and activities; Hot chocolate, apple cider, and cookies; Chance to win prizes. While supplies last.",
+        "Join Santa Claus for storytime at Hillview Library and share your Christmas wishes. Parents can take photos of their children with Santa from 4 to 5 p.m. Families can try holiday crafts and activities and have a chance to win prizes. Hot chocolate, apple cider, and cookies are available while supplies last.",
+      ],
+      [
+        /Registration opens ([A-Z][a-z]+ \d{1,2}, \d{4}) at (\d{1,2}:\d{2} [ap]\.m\.)/g,
+        "Registration opens $1, at $2",
+      ],
+      [
+        "Join us for Saturday STEM! Kids will explore a fun STEM activity focused on the theme of the day. Want to know how your brain works? This week... Do you remember what you ate for breakfast two weeks ago? What about your birthday? Discover how your memory works and play a fun game of Giant memory match!",
+        "Can you remember what you ate for breakfast two weeks ago? At Saturday STEM, kids will explore how memory works and play a giant matching game.",
+      ],
+      [
+        "Free. Register for reminders. Drop-ins welcome. What We Do: Outline the naturalization process; Review civics (2008 & 2025); Practice reading & writing; Analyze the interview questions; Provide references & resources; Mock interviews (depending on availability). Due to legal reasons, we cannot help you fill out the application, but we can direct you to the proper services.",
+        "The study group is free. Drop-ins are welcome. You can register for reminders. Review the steps of naturalization and study the 2008 and 2025 civics materials. You'll practice reading and writing, discuss interview questions, and get references and resources. Mock interviews may be available. For legal reasons, the group can't help you fill out the application but can refer you to other services.",
+      ],
+      [
+        "Come join us for our monthly Calabazas Teens Reach meeting. This is a great way to meet other teens volunteering with the library, earn volunteer hours, work on projects, and just have fun. You don't need to be a member to join the meeting, but you will need to be enrolled as a volunteer to log your hours. No registration is required.",
+        "Meet other teen volunteers and work on library projects at the monthly Calabazas Teens Reach meeting. You can attend without joining the group or registering for the meeting. To log service hours, you must enroll as a volunteer.",
+      ],
+      [
+        "Free in-person meditation and yoga session. Simple standing or chair-based stretches (no mats required). Practice is designed to improve focus, emotional balance, and inner calm. Presented by Dhyan Foundation, dedicated to promoting physical, mental and spiritual well-being through authentic yogic practices and community education.",
+        "Join the Dhyan Foundation for a free, in-person meditation and yoga session. Try simple stretches while standing or sitting in a chair. No mat is needed. The practice aims to improve focus, emotional balance, and inner calm. The foundation promotes physical, mental, and spiritual well-being through yoga and community education.",
+      ],
+      [
+        "In this program, students in grades 3-6 will learn how to make a digital collage of their favorite things about the winter holidays, using iPads and the Keynote app. Students will learn how to apply images to text and modify pictures, while celebrating the winter holidays! Everything needed for this course will be provided, but you are more than welcome to bring your own personal iPad with the free Keynote app downloaded, especially if you want to save your work.",
+        "Students in grades 3-6 will use Keynote on an iPad to make a digital collage of their favorite things about the winter holidays. They'll learn how to fill text with images and edit photos. All materials are provided. To save their work, students can bring their own iPad with the free Keynote app installed.",
+      ],
+      [
+        /However, if seats are still available, students in grades (\d{1,2}[-–]\d{1,2}) can walk in on Saturday if they arrive before (\d{1,2}(?::\d{2})? [AP]M) to sign in\./g,
+        "If space remains, students in grades $1 can walk in on Saturday and sign in before $2.",
+      ],
+      [
+        "Tablero de visión de las fiestas de invierno Sábado, 19 de Diciembre de 2026 de 3 a 4:30 p.m. En este programa, estudiantes",
+        "Tablero de visión de las fiestas de invierno. Sábado, 19 de diciembre de 2026, de 3 a 4:30 p.m. En este programa, los estudiantes",
+      ],
+      [
+        "Todo lo necesario para este curso será proporcionado, pero puedes traer tu propio iPad personal con la aplicación gratuita Keynote descargada, especialmente si deseas guardar tu trabajo.",
+        "Se proporcionará todo lo necesario. Si quieres guardar tu trabajo, puedes traer tu propio iPad con la aplicación gratuita Keynote instalada.",
+      ],
+      [
+        "Bảng Hình Dung Về Những Ngày Nghỉ Lễ Mùa Đông Thứ Bảy, ngày 19 tháng 12 năm 2026 từ 3 đến 4:30 giờ chiều Trong chương trình này",
+        "Bảng hình dung về những ngày nghỉ lễ mùa đông. Thứ Bảy, ngày 19 tháng 12 năm 2026, từ 3 đến 4:30 giờ chiều. Trong chương trình này",
+      ],
     ],
     blurb: [
       // Hillview identifies a tech mentor but doesn't specify volunteer or staff.
@@ -7487,6 +7555,62 @@ const EDITS = {
       [
         "Learn to roll, aim, change heading, and detect collisions with a Sphero robot, then try beginner coding activities.",
         "Learn to aim a Sphero robot and make it roll, change direction, and detect collisions. Then try some beginner coding activities.",
+      ],
+      [
+        "Watch a Fratello Marionettes puppet show, then settle in for winter holiday art and crafts and snacks.",
+        "See a holiday puppet show by Fratello Marionettes, make crafts, and enjoy snacks.",
+      ],
+      [
+        "Move through seated and supported dance exercises that build balance, coordination, and confidence, in a class designed for the Parkinson's community and open to seniors and adults.",
+        "This dance class for the Parkinson's community is open to all adults. Practice seated and supported moves to build balance and coordination.",
+      ],
+      [
+        "Practice English conversation with other adult learners at an in-person club for Mandarin speakers in a welcoming setting.",
+        "Join other Mandarin speakers to practice everyday English in this in-person conversation club for adults.",
+      ],
+      [
+        "Make a digital collage of your favorite winter holiday things on iPads using Keynote, in a program for students in grades 3-6.",
+        "Students in grades 3-6 can use Keynote on an iPad to make a digital collage about the winter holidays.",
+      ],
+      [
+        "Hear a storytime led by Santa Claus and share your Christmas wishes with him, with children and families welcome.",
+        "Join Santa Claus for storytime and share your Christmas wishes. Parents can take photos of their children with Santa.",
+      ],
+      [
+        "Practice English or Spanish in conversation with neighbors from different linguistic and cultural backgrounds, where everyone has something to contribute.",
+        "Practice English or Spanish with neighbors as you share your languages and cultures.",
+      ],
+      [
+        "Try a kids' STEM activity on how memory works, with brain games built around remembering past meals and birthdays.",
+        "Kids can explore how memory works by playing a giant matching game.",
+      ],
+      [
+        "Bring a child in grades K–5 to read aloud with Kristina and build reading confidence one on one.",
+        "Children in grades K–5 can practice reading aloud one-on-one with Kristina.",
+      ],
+      [
+        "Review civics questions, practice reading and writing, and run through mock interviews for the naturalization process.",
+        "Review civics questions and practice reading and writing for naturalization. Mock interviews may be available.",
+      ],
+      [
+        "Knit, crochet, embroider, or work with felt on your own project, or learn the basics from a volunteer.",
+        "Bring a knitting, crochet, embroidery, or felting project, or learn the basics from a volunteer.",
+      ],
+      [
+        "Drop in for Saturday STEAM activities that range across robots, engineering, science, and making, with a new project each week.",
+        "Try a hands-on Saturday project in robotics, engineering, or science.",
+      ],
+      [
+        "Meet other teen volunteers, log service hours, and work on library projects together.",
+        "Meet other teen volunteers and work on library projects. Enroll as a volunteer to log service hours.",
+      ],
+      [
+        "Learn to crochet with volunteer instructors, bringing your own materials if you have them.",
+        "Learn to crochet with volunteers. You can bring your own materials.",
+      ],
+      [
+        "Paint ceramic Christmas picture frame magnets in a free, adults-only craft session; registration is required.",
+        "Adults can paint ceramic Christmas picture frame magnets at this free workshop. Registration is required.",
       ],
     ],
   },
@@ -10717,9 +10841,19 @@ const EDITS = {
         "Bring your party hats and noisemakers and enjoy crafts, dancing, and music. Party attire is optional.",
       ],
       ["From New York, Oberlin, Stanford and points in between,", "From New York, Oberlin, Stanford, and points in between,"],
+      // The library sometimes appends the series introduction without a period.
+      // Later occurrences can list fewer dates. Format only the dates supplied.
       [
-        "Here are the dates for 2027: January 2; March 6; May 1; July 3; September 4; November 6.",
-        "The 2027 sessions are on January 2, March 6, May 1, July 3, September 4, and November 6.",
+        /Here are the dates for (\d{4}): ([A-Z][a-z]+ \d{1,2}(?:; [A-Z][a-z]+ \d{1,2}){2,})(?:\.|(?= This program is presented as part of Silicon Valley Reads\b))/g,
+        (_, year, dates) => "The " + year + " sessions are on " + new Intl.ListFormat("en-US").format(dates.split("; ")) + ".",
+      ],
+      [
+        /This program is presented as part of Silicon Valley Reads, a community engagement program featuring curated books and over (\d+) free events for all ages across libraries, schools, and community organizations\./g,
+        "This program is part of Silicon Valley Reads, which features selected books and more than $1 free events for all ages at libraries, schools, and community organizations.",
+      ],
+      [
+        /Our (\d{4}) theme: Mind, Body, and Beyond, invites our community to focus on wellness, longevity, and mental and physical health- exploring personal resilience, tools for overcoming adversity, and ways to build healthy communities\./g,
+        'The $1 theme, "Mind, Body, and Beyond," focuses on wellness, longevity, and mental and physical health. Participants explore how to build resilience, overcome adversity, and create healthier communities.',
       ],
       [
         "Here's our reading list since January 2023. Here's our reading list, so far, for 2027",
@@ -11795,6 +11929,26 @@ const EDITS = {
         "The Dave Rocha Jazz Trio introduces children to jazz in its concert \"Adventures in Jazz.\"",
       ],
       [/Sing, rhyme and (listen to|read) stories/g, "Sing, rhyme, and $1 stories"],
+      [
+        "Join the Pageturners book group to talk through The Borrowed Life of Frederick Fife by Anna Johnston with fellow readers.",
+        "Join the Pageturners book group to discuss Anna Johnston's \"The Borrowed Life of Frederick Fife.\"",
+      ],
+      [
+        "Sing, rhyme, and move along with Señorita Juliana in a bilingual family storytime of stories and songs in Spanish and English.",
+        "Join Señorita Juliana for stories, songs, rhymes, and movement in Spanish and English.",
+      ],
+      [
+        "Get focused finals prep in a teen study space in the Embarcadero Room, with snacks on hand.",
+        "Teens can study for finals in the Embarcadero Room and take a break for snacks.",
+      ],
+      [
+        "Sing, rhyme, and read stories with Librarian Juliana in a Saturday family storytime.",
+        "Join librarian Juliana on Saturday for stories, songs, and rhymes.",
+      ],
+      [
+        "Make colorful diffusion art with ink, water, and coffee filters while learning how liquids move and mix; kids register, adults don't need to.",
+        "Make diffusion art with ink, water, and coffee filters as you explore how liquids move and mix. Only children need to register.",
+      ],
     ],
   },
   "Campbell Recreation": {
@@ -12801,6 +12955,30 @@ const EDITS = {
         "play as a San Jose Jazz JAF grant-selected artist.",
         "perform as one of San Jose Jazz's JAF grant recipients.",
       ],
+      [
+        "Mingle with San Jose professionals, business owners, and community leaders at a holiday happy hour, ugly sweaters encouraged, with guest John Poch of the San José Sports Authority.",
+        "Join San Jose professionals and special guest John Poch of the San José Sports Authority for a holiday happy hour. Ugly sweaters are encouraged.",
+      ],
+      [
+        "Shop handmade holiday gifts from local makers and artists on the pedestrian mall, the last market in this year's pilot series.",
+        "The pilot series ends with a holiday market on the pedestrian mall. Shop for handmade gifts from local makers and artists.",
+      ],
+      [
+        "Hear vocalist Rhonda Sauce perform with her fresh sound as one of the New Works Fest artists chosen from San Jose Jazz's JAF grant recipients.",
+        "Hear vocalist Rhonda Sauce, a San Jose Jazz JAF grant recipient, perform at New Works Fest.",
+      ],
+      [
+        "Hear Martín Perna, Antibalas founder and Afrobeat pioneer, perform a New Works Fest set from San Jose Jazz's JAF grant recipients.",
+        "Hear Antibalas founder and Afrobeat pioneer Martín Perna at New Works Fest. Perna received a JAF grant from San Jose Jazz.",
+      ],
+      [
+        "Catch trumpeter Ross Eustis on a Saturday night set in the SJZ Break Room, where a San Jose Jazz grant recipient presents his new work.",
+        "Trumpeter Ross Eustis, a San Jose Jazz grant recipient, performs his new work Saturday night at the SJZ Break Room.",
+      ],
+      [
+        "Sip craft beverages, try hands-on science workshops, and dance to local DJ sets among the exhibits at this adults-only, 21+ evening event.",
+        "Guests 21 and older can sip craft beverages, try science workshops, and dance to local DJ sets among the exhibits.",
+      ],
     ],
     description: [
       [
@@ -13561,6 +13739,18 @@ const EDITS = {
           "is limited and first-come, first-served.",
         "Puppet Art Theater presents \"Jack and the Beanstalk\" as a winter holiday puppet show for families. Space is limited. " +
           "Admission is on a first-come, first-served basis.",
+      ],
+      [
+        "Festive holiday networking happy hour for San Jose professionals, business owners and community leaders, hosted by the San Jose Downtown Association and partners. Ugly sweaters encouraged; special guest John Poch of the San José Sports Authority.",
+        "The San Jose Downtown Association and its partners host a holiday happy hour for local professionals, business owners, and community leaders. John Poch of the San José Sports Authority is the special guest. Ugly sweaters are encouraged.",
+      ],
+      [
+        "Holiday variety show of acrobatics and feats of strength set to Christmas classics. Performances run December 16-17; showtimes are not listed in the newsletter.",
+        "This holiday variety show pairs acrobatics and feats of strength with Christmas classics. Performances run December 16–17. The newsletter does not list showtimes.",
+      ],
+      [
+        "21+ after-hours event with craft beverages, hands-on science workshops, local DJ sets and exhibits, with no kids allowed. Tickets required.",
+        "Guests 21 and older can explore the exhibits after hours, try hands-on science workshops, sip craft beverages, and hear local DJs. Tickets are required.",
       ],
     ],
   },
@@ -15079,6 +15269,10 @@ const EDITS = {
         "Watch comedian Max Amini's stand-up set, from a performer who has sold out venues across five continents.",
         "See stand-up comedian Max Amini live. He has sold out venues across five continents.",
       ],
+      [
+        "See comedian, actor, and internet personality Dyon \"Mojo\" Brooks perform live on stage as his Outta Pocket Tour stops in San Jose.",
+        "Comedian Dyon \"Mojo\" Brooks brings his Outta Pocket Tour to San Jose.",
+      ],
     ],
   },
   "City Lights Theater": {
@@ -15584,6 +15778,12 @@ export function polishReviewedEventCopy(event) {
         next[field] = next[field].replaceAll(before, after);
       }
     }
+  }
+  // The page hides identical attendance instructions. Keep the capacity
+  // warning with the pickup details only if both fields still agree.
+  if (next.source === "San Jose Public Library" && next.attendanceNote === SJPL_LIMITED_DESK_TICKETS
+      && next.description?.endsWith(SJPL_DESK_TICKET_COPY)) {
+    next.description += " Space is limited.";
   }
   // The library invites guests to buy books before the panel. Only the
   // signing is announced for afterward. Match both the feed and retained copy.

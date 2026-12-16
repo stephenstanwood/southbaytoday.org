@@ -1,0 +1,901 @@
+{
+  "baseRevision": "a4f6efac0b9f80dfeef8c4bf44d4632951b918d6",
+  "priorPhraseEdits": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "An accessible dance class originally designed for the Parkinson's community and those with mobility issues, but welcoming any seniors or adults interested. Through seated and supported movements, we will practice improving balance, coordination, and confidence.",
+      "after": "This accessible dance class welcomes all adults, including seniors. Originally designed for the Parkinson's community and people with limited mobility, the class uses seated and supported movements to build balance, coordination, and confidence."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "However, if seats are still available, students in grades 3-6 can walk in on Saturday if they arrive before 3 PM to sign in.",
+      "after": "If space remains, students in grades 3-6 can walk in on Saturday and sign in before 3 PM."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Attendance tickets will be available 30 minutes before the start of class at the Information Desk.",
+      "after": "Pick up tickets at the information desk 30 minutes before class starts."
+    }
+  ],
+  "cases": [
+    {
+      "source": "San Jose Theaters",
+      "field": "blurb",
+      "refreshed": "See comedian, actor, and internet personality Dyon \"Mojo\" Brooks perform live on stage as his Outta Pocket Tour stops in San Jose.",
+      "reviewed": "Comedian Dyon \"Mojo\" Brooks brings his Outta Pocket Tour to San Jose.",
+      "events": [
+        {
+          "id": "sanjosetheaters-91adde6204711cfc",
+          "title": "Mojo Brookzz: Outta Pocket Tour",
+          "venue": "San Jose Civic",
+          "url": "https://www.sanjose.org/theaters/events/mojo-brookzz-outta-pocket-tour",
+          "date": "2027-02-05",
+          "time": "7:00 PM",
+          "endTime": null
+        },
+        {
+          "id": "sanjosetheaters-0bf82658bc87ac04",
+          "title": "Mojo Brookzz: Outta Pocket Tour",
+          "venue": "San Jose Civic",
+          "url": "https://www.sanjose.org/theaters/events/mojo-brookzz-outta-pocket-tour",
+          "date": "2027-02-05",
+          "time": "9:45 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Calling all K-Pop fans ages 5-17. Want to learn some dance moves and connect with others who enjoy K-Pop? Learn with Vi, who has years of experience dancing and teaching. No experience required. A parent or legal guardian must sign the Exercise Program Waiver. Forms are available at the Information Desk 2 days before the event and before class starts. Bring the signed form to class. Attendance tickets will be available 30 minutes before the start of class at the Information Desk. Parents and guardians are welcome to stay in the back of the room. They may leave if their child knows how to reach them in an emergency.",
+      "reviewed": "Calling all K-Pop fans ages 5-17. Want to learn some dance moves and connect with others who enjoy K-Pop? Learn with Vi, who has years of experience dancing and teaching. No experience required. A parent or legal guardian must sign the Exercise Program Waiver. Forms are available at the Information Desk 2 days before the event and before class starts. Bring the signed form to class. Pick up tickets at the information desk 30 minutes before class starts. Parents and guardians are welcome to stay in the back of the room. They may leave if their child knows how to reach them in an emergency.",
+      "events": [
+        {
+          "id": "sjpl-6b0f0b9414ad16002cb78c2e",
+          "title": "K-Pop Dancing",
+          "venue": "Berryessa Library",
+          "url": "https://sjpl.bibliocommons.com/events/6b0f0b9414ad16002cb78c2e",
+          "date": "2026-12-19",
+          "time": "2:00 PM",
+          "endTime": "3:00 PM",
+          "attendanceNote": "Attendance tickets will be available 30 minutes before the start of class at the Information Desk."
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "attendanceNote",
+      "refreshed": "Attendance tickets will be available 30 minutes before the start of class at the Information Desk.",
+      "reviewed": "Pick up tickets at the information desk 30 minutes before class starts.",
+      "events": [
+        {
+          "id": "sjpl-6b0f0b9414ad16002cb78c2e",
+          "title": "K-Pop Dancing",
+          "venue": "Berryessa Library",
+          "url": "https://sjpl.bibliocommons.com/events/6b0f0b9414ad16002cb78c2e",
+          "date": "2026-12-19",
+          "time": "2:00 PM",
+          "endTime": "3:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Every now and then, libraries need a little extra love from the communities they serve. You can volunteer away your library fines at a rate of $20 per hour while helping the library maintain a clean and welcoming environment. Volunteers will clean book covers with disinfecting wipes, dust shelves, and organize library materials. They will also use disinfecting wipes on computer mice and mouse pads, clear dust and debris with compressed air, and check books for damage such as torn pages or pen marks. Volunteers must commit to the full session. The library asks that only families volunteer at this event. Anyone under 15 must volunteer with a parent or guardian. No experience or special skills are needed. Training and supplies will be provided. To register, call 408-808-2196 or email evan.rabinowitz@sjlibrary.org so the library can plan for your visit.",
+      "reviewed": "Help keep the library clean and welcoming. The library credits $20 toward your fines for each hour you volunteer. Volunteers will clean book covers with disinfecting wipes, dust shelves, and organize library materials. They will also use disinfecting wipes on computer mice and mouse pads, clear dust and debris with compressed air, and check books for damage such as torn pages or pen marks. Volunteers must commit to the full session. The library asks that only families volunteer at this event. Anyone under 15 must volunteer with a parent or guardian. No experience or special skills are needed. Training and supplies will be provided. To register, call 408-808-2196 or email evan.rabinowitz@sjlibrary.org so the library can plan for your visit.",
+      "events": [
+        {
+          "id": "sjpl-69a39b59db89981d9df83ae5",
+          "title": "Branch Buddy Volunteering for Families",
+          "venue": "King Library",
+          "url": "https://sjpl.bibliocommons.com/events/69a39b59db89981d9df83ae5",
+          "date": "2026-12-19",
+          "time": "11:00 AM",
+          "endTime": "12:00 PM",
+          "registration": "required",
+          "attendanceNote": "To register, please call or email to allow us to plan for your visit."
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "The library's partner, the Heartfulness Institute, presents yoga and meditation each Saturday. Certified instructors teach yoga, and a Heartfulness-certified instructor leads meditation. Yoga may be either chair or regular yoga. The program lasts 75 minutes and is designed for adults and seniors. It includes 5 minutes for introductions, 35 minutes of yoga and pranayama (such as hatha or arkaya yoga), 5 minutes to change positions, and 25 minutes of hands-on Heartfulness relaxation and meditation. New participants must complete the Exercise Waiver before their first day in the program. Waivers are available at each meeting.",
+      "reviewed": "The library's partner, the Heartfulness Institute, presents yoga and meditation each Saturday. Certified instructors teach yoga, and a Heartfulness-certified instructor leads meditation. Sessions may feature chair yoga or traditional yoga. The program lasts 75 minutes and is designed for adults and seniors. It includes 5 minutes for introductions, 35 minutes of yoga and pranayama (such as hatha or arkaya yoga), 5 minutes to change positions, and 25 minutes of hands-on Heartfulness relaxation and meditation. New participants must complete the Exercise Waiver before their first day in the program. Waivers are available at each meeting.",
+      "events": [
+        {
+          "id": "sjpl-69f53d6c24bd39b0b5e92c3a",
+          "title": "Community Yoga and Heartfulness Meditation",
+          "venue": "Cambrian Library",
+          "url": "https://sjpl.bibliocommons.com/events/69f53d6c24bd39b0b5e92c3a",
+          "date": "2026-12-19",
+          "time": "10:30 AM",
+          "endTime": "12:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Celebrate the winter holidays with a puppet show, art and crafts, and snacks. Fratello Marionettes will be presenting the puppet show. Get into the holiday spirit with their graceful ice skater Crystal Chandelier, the high-kicking antics of the Russian Trepak Dancers, and a trio of dazzling acrobatic Penguins. Puppeteers perform in full view of the audience. This event is part of the library's Winter Holidays and Christmas celebrations. This program is generously sponsored by the Friends of the Village Square Branch Library.",
+      "reviewed": "Celebrate the winter holidays with a puppet show by Fratello Marionettes, arts and crafts, and snacks. The show features ice skater Crystal Chandelier, the high-kicking Russian Trepak Dancers, and a trio of acrobatic penguins. Puppeteers perform in full view of the audience. This event is part of the library's Winter Holidays and Christmas celebrations. This program is generously sponsored by the Friends of the Village Square Branch Library.",
+      "events": [
+        {
+          "id": "sjpl-6a765ac288e9bf28003653b4",
+          "title": "Winter Celebration: Fratello Marionettes",
+          "venue": "Village Square Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a765ac288e9bf28003653b4",
+          "date": "2026-12-19",
+          "time": "12:00 PM",
+          "endTime": "1:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Watch a Fratello Marionettes puppet show, then settle in for winter holiday art and crafts and snacks.",
+      "reviewed": "See a holiday puppet show by Fratello Marionettes, make crafts, and enjoy snacks.",
+      "events": [
+        {
+          "id": "sjpl-6a765ac288e9bf28003653b4",
+          "title": "Winter Celebration: Fratello Marionettes",
+          "venue": "Village Square Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a765ac288e9bf28003653b4",
+          "date": "2026-12-19",
+          "time": "12:00 PM",
+          "endTime": "1:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "An accessible dance class originally designed for the Parkinson's community and those with mobility issues, but welcoming any seniors or adults interested. Through seated and supported movements, we will practice improving balance, coordination, and confidence. Come tap into the joy of dance, build strength, and leave feeling empowered and connected. No dance experience is needed. The first 25 participants to arrive will be admitted. No registration is available or required. All attendees must sign an Exercise Program Waiver and Release of Liability form.",
+      "reviewed": "This accessible dance class welcomes all adults, including seniors. Originally designed for the Parkinson's community and people with limited mobility, the class uses seated and supported movements to build balance, coordination, and confidence. Come tap into the joy of dance, build strength, and leave feeling empowered and connected. No dance experience is needed. The first 25 participants to arrive will be admitted. No registration is available or required. All attendees must sign an Exercise Program Waiver and Release of Liability form.",
+      "events": [
+        {
+          "id": "sjpl-6b0f0c2f14ad16002cb78c79",
+          "title": "Rise in Rhythm",
+          "venue": "Berryessa Library",
+          "url": "https://sjpl.bibliocommons.com/events/6b0f0c2f14ad16002cb78c79",
+          "date": "2026-12-19",
+          "time": "10:00 AM",
+          "endTime": "11:00 AM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Move through seated and supported dance exercises that build balance, coordination, and confidence, in a class designed for the Parkinson's community and open to seniors and adults.",
+      "reviewed": "This dance class for the Parkinson's community is open to all adults. Practice seated and supported moves to build balance and coordination.",
+      "events": [
+        {
+          "id": "sjpl-6b0f0c2f14ad16002cb78c79",
+          "title": "Rise in Rhythm",
+          "venue": "Berryessa Library",
+          "url": "https://sjpl.bibliocommons.com/events/6b0f0c2f14ad16002cb78c79",
+          "date": "2026-12-19",
+          "time": "10:00 AM",
+          "endTime": "11:00 AM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Practice English conversation with other adult learners at an in-person club for Mandarin speakers in a welcoming setting.",
+      "reviewed": "Join other Mandarin speakers to practice everyday English in this in-person conversation club for adults.",
+      "events": [
+        {
+          "id": "sjpl-6a67cc6b7b79214226abb928",
+          "title": "ELL Conversation Club for Mandarin Speakers",
+          "venue": "Berryessa Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a67cc6b7b79214226abb928",
+          "date": "2026-12-19",
+          "time": "10:30 AM",
+          "endTime": "11:30 AM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "In this program, students in grades 3-6 will learn how to make a digital collage of their favorite things about the winter holidays, using iPads and the Keynote app. Students will learn how to apply images to text and modify pictures, while celebrating the winter holidays! Everything needed for this course will be provided, but you are more than welcome to bring your own personal iPad with the free Keynote app downloaded, especially if you want to save your work. Free. Registration is recommended. This series is taught in English only. Registration closes at 12 PM the day before class. However, if seats are still available, students in grades 3-6 can walk in on Saturday if they arrive before 3 PM to sign in. The class is limited to 25 students and runs from 3 to 4:30 PM. Students who finish their projects early may leave. Tablero de visión de las fiestas de invierno Sábado, 19 de Diciembre de 2026 de 3 a 4:30 p.m. En este programa, estudiantes de 3.º a 6.º grado aprenderán a crear un collage digital de sus cosas favoritas de las fiestas de invierno utilizando iPads y la aplicación Keynote. ¡Aprenderán a rellenar texto con imágenes y a modificar fotografías mientras celebran las fiestas de invierno! Todo lo necesario para este curso será proporcionado, pero puedes traer tu propio iPad personal con la aplicación gratuita Keynote descargada, especialmente si deseas guardar tu trabajo. Gratis. Se recomienda registrarse con anticipación. Esta serie será enseñada únicamente en inglés. La inscripción cierra a las 12 p.m. el día antes de la clase. Si quedan espacios disponibles, los alumnos de 3.º a 6.º grado pueden venir el sábado e inscribirse antes de las 15:00. La clase tiene un cupo máximo de 25 alumnos. La clase está programada de 3 a 4:30 p.m., pero los alumnos que terminen sus proyectos antes podrán retirarse. Bảng Hình Dung Về Những Ngày Nghỉ Lễ Mùa Đông Thứ Bảy, ngày 19 tháng 12 năm 2026 từ 3 đến 4:30 giờ chiều Trong chương trình này, học sinh lớp 3-6 sẽ học cách tạo ảnh ghép kỹ thuật số về những điều yêu thích của mình trong kỳ nghỉ mùa đông, sử dụng iPad và ứng dụng Keynote. Học sinh sẽ học cách ghép hình ảnh vào văn bản và chỉnh sửa ảnh, đồng thời chào đón những ngày nghỉ lễ mùa đông! Mọi thứ cần thiết cho khóa học này sẽ được cung cấp, nhưng bạn hoàn toàn có thể mang theo iPad cá nhân của mình với ứng dụng Keynote miễn phí đã tải xuống, đặc biệt khi bạn muốn lưu tác phẩm của mình. Miễn phí. Xin vui lòng ghi danh trước. Lớp học được chỉ dạy hoàn toàn bằng tiếng Anh. Thời hạn ghi danh kết thúc vào 12 giờ trưa ngày trước khi lớp học bắt đầu. Tuy nhiên, nếu vẫn còn chỗ trống, học sinh từ lớp 3 đến lớp 6 có thể đến trực tiếp vào thứ Bảy và điểm danh trước 3 giờ chiều. Lớp học có tối đa 25 học sinh. Mặc dù lớp học được lên lịch từ 3 đến 4 giờ 30 chiều, nhưng học sinh nào hoàn thành bài tập sớm có thể về sớm.",
+      "reviewed": "Students in grades 3-6 will use Keynote on an iPad to make a digital collage of their favorite things about the winter holidays. They'll learn how to fill text with images and edit photos. All materials are provided. To save their work, students can bring their own iPad with the free Keynote app installed. Free. Registration is recommended. This series is taught in English only. Registration closes at 12 PM the day before class. If space remains, students in grades 3-6 can walk in on Saturday and sign in before 3 PM. The class is limited to 25 students and runs from 3 to 4:30 PM. Students who finish their projects early may leave. Tablero de visión de las fiestas de invierno. Sábado, 19 de diciembre de 2026, de 3 a 4:30 p.m. En este programa, los estudiantes de 3.º a 6.º grado aprenderán a crear un collage digital de sus cosas favoritas de las fiestas de invierno utilizando iPads y la aplicación Keynote. ¡Aprenderán a rellenar texto con imágenes y a modificar fotografías mientras celebran las fiestas de invierno! Se proporcionará todo lo necesario. Si quieres guardar tu trabajo, puedes traer tu propio iPad con la aplicación gratuita Keynote instalada. Gratis. Se recomienda registrarse con anticipación. Esta serie será enseñada únicamente en inglés. La inscripción cierra a las 12 p.m. el día antes de la clase. Si quedan espacios disponibles, los alumnos de 3.º a 6.º grado pueden venir el sábado e inscribirse antes de las 15:00. La clase tiene un cupo máximo de 25 alumnos. La clase está programada de 3 a 4:30 p.m., pero los alumnos que terminen sus proyectos antes podrán retirarse. Bảng hình dung về những ngày nghỉ lễ mùa đông. Thứ Bảy, ngày 19 tháng 12 năm 2026, từ 3 đến 4:30 giờ chiều. Trong chương trình này, học sinh lớp 3-6 sẽ học cách tạo ảnh ghép kỹ thuật số về những điều yêu thích của mình trong kỳ nghỉ mùa đông, sử dụng iPad và ứng dụng Keynote. Học sinh sẽ học cách ghép hình ảnh vào văn bản và chỉnh sửa ảnh, đồng thời chào đón những ngày nghỉ lễ mùa đông! Mọi thứ cần thiết cho khóa học này sẽ được cung cấp, nhưng bạn hoàn toàn có thể mang theo iPad cá nhân của mình với ứng dụng Keynote miễn phí đã tải xuống, đặc biệt khi bạn muốn lưu tác phẩm của mình. Miễn phí. Xin vui lòng ghi danh trước. Lớp học được chỉ dạy hoàn toàn bằng tiếng Anh. Thời hạn ghi danh kết thúc vào 12 giờ trưa ngày trước khi lớp học bắt đầu. Tuy nhiên, nếu vẫn còn chỗ trống, học sinh từ lớp 3 đến lớp 6 có thể đến trực tiếp vào thứ Bảy và điểm danh trước 3 giờ chiều. Lớp học có tối đa 25 học sinh. Mặc dù lớp học được lên lịch từ 3 đến 4 giờ 30 chiều, nhưng học sinh nào hoàn thành bài tập sớm có thể về sớm.",
+      "events": [
+        {
+          "id": "sjpl-6ac40913de300e0045186d96",
+          "title": "Everyone Can Create: Winter Holidays Vision Board",
+          "venue": "King Library",
+          "url": "https://sjpl.bibliocommons.com/events/6ac40913de300e0045186d96",
+          "date": "2026-12-19",
+          "time": "3:00 PM",
+          "endTime": "4:30 PM",
+          "registration": "required"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Make a digital collage of your favorite winter holiday things on iPads using Keynote, in a program for students in grades 3-6.",
+      "reviewed": "Students in grades 3-6 can use Keynote on an iPad to make a digital collage about the winter holidays.",
+      "events": [
+        {
+          "id": "sjpl-6ac40913de300e0045186d96",
+          "title": "Everyone Can Create: Winter Holidays Vision Board",
+          "venue": "King Library",
+          "url": "https://sjpl.bibliocommons.com/events/6ac40913de300e0045186d96",
+          "date": "2026-12-19",
+          "time": "3:00 PM",
+          "endTime": "4:30 PM",
+          "registration": "required"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Santa Claus will be making a special appearance at the Hillview Library to celebrate the season with children and their families. Enjoy a special storytime with Santa and make sure to have your Christmas wishes ready to share. Parents will also have an opportunity to take photos of their child with Santa Claus from 4 to 5 p.m. Holiday celebration will also include: Holiday crafts and activities; Hot chocolate, apple cider, and cookies; Chance to win prizes. While supplies last. This event is part of the library's Winter Holidays and Christmas celebrations.",
+      "reviewed": "Join Santa Claus for storytime at Hillview Library and share your Christmas wishes. Parents can take photos of their children with Santa from 4 to 5 p.m. Families can try holiday crafts and activities and have a chance to win prizes. Hot chocolate, apple cider, and cookies are available while supplies last. This event is part of the library's Winter Holidays and Christmas celebrations.",
+      "events": [
+        {
+          "id": "sjpl-6aee2f0afb96d55bb8893742",
+          "title": "Holiday Celebration with Santa Claus",
+          "venue": "Hillview Library",
+          "url": "https://sjpl.bibliocommons.com/events/6aee2f0afb96d55bb8893742",
+          "date": "2026-12-19",
+          "time": "3:00 PM",
+          "endTime": "5:30 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Hear a storytime led by Santa Claus and share your Christmas wishes with him, with children and families welcome.",
+      "reviewed": "Join Santa Claus for storytime and share your Christmas wishes. Parents can take photos of their children with Santa.",
+      "events": [
+        {
+          "id": "sjpl-6aee2f0afb96d55bb8893742",
+          "title": "Holiday Celebration with Santa Claus",
+          "venue": "Hillview Library",
+          "url": "https://sjpl.bibliocommons.com/events/6aee2f0afb96d55bb8893742",
+          "date": "2026-12-19",
+          "time": "3:00 PM",
+          "endTime": "5:30 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Practice English or Spanish in conversation with neighbors from different linguistic and cultural backgrounds, where everyone has something to contribute.",
+      "reviewed": "Practice English or Spanish with neighbors as you share your languages and cultures.",
+      "events": [
+        {
+          "id": "sjpl-6a3f10c0f56bd86e00b95e71",
+          "title": "Language and Culture Swap",
+          "venue": "Alum Rock Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a3f10c0f56bd86e00b95e71",
+          "date": "2026-12-19",
+          "time": "4:30 PM",
+          "endTime": "5:30 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "In this full-day workshop with the Power Beans Foundation, participants will learn the principles of robot design and engineering, along with teamwork and collaboration skills. Teams will build VEX V5RC robots, program them with VEXcode, and showcase them in a friendly competition near the end. Lunch is from noon to 12:30 p.m. Please bring your own lunch. Participants need a signed waiver before taking part. You'll receive a copy by email. Copies will also be available when you arrive. Participants must be at least 10 years old. Registration is required. Registered participants will receive a detailed agenda. Registration opens December 5, 2026 at 10:00 a.m. The Power Beans Foundation is a nonprofit that works to make robotics education more accessible and help students build teamwork, leadership, and problem-solving skills. The foundation is a two-time VEX V5RC World Championship finalist and aims to share its robotics experience with the community.",
+      "reviewed": "In this full-day workshop with the Power Beans Foundation, participants will learn the principles of robot design and engineering, along with teamwork and collaboration skills. Teams will build VEX V5RC robots, program them with VEXcode, and showcase them in a friendly competition near the end. Lunch is from noon to 12:30 p.m. Please bring your own lunch. Participants need a signed waiver before taking part. You'll receive a copy by email. Copies will also be available when you arrive. Participants must be at least 10 years old. Registration is required. Registered participants will receive a detailed agenda. Registration opens December 5, 2026, at 10:00 a.m. The Power Beans Foundation is a nonprofit that works to make robotics education more accessible and help students build teamwork, leadership, and problem-solving skills. The foundation is a two-time VEX V5RC World Championship finalist and aims to share its robotics experience with the community.",
+      "events": [
+        {
+          "id": "sjpl-6b0f0c3e2c76170041d02b2b",
+          "title": "Robotics Workshop: Presented by Power Beans Foundation",
+          "venue": "Alviso Library",
+          "url": "https://sjpl.bibliocommons.com/events/6b0f0c3e2c76170041d02b2b",
+          "date": "2026-12-19",
+          "time": "10:00 AM",
+          "endTime": "3:00 PM",
+          "registration": "required"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Join us for Saturday STEM! Kids will explore a fun STEM activity focused on the theme of the day. Want to know how your brain works? This week... Do you remember what you ate for breakfast two weeks ago? What about your birthday? Discover how your memory works and play a fun game of Giant memory match! Space is limited to 15 participants. Tickets are available at the front desk starting one hour before the event begins. Tickets and supplies are available on a first-come, first-served basis. We hope to see you there!",
+      "reviewed": "Can you remember what you ate for breakfast two weeks ago? At Saturday STEM, kids will explore how memory works and play a giant matching game. Space is limited to 15 participants. Tickets are available at the front desk starting one hour before the event begins. Tickets and supplies are available on a first-come, first-served basis. We hope to see you there!",
+      "events": [
+        {
+          "id": "sjpl-6a2b3ca7c7d3cd58005fc03b",
+          "title": "Saturday STEM: Brain Games - Memory!",
+          "venue": "Willow Glen Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a2b3ca7c7d3cd58005fc03b",
+          "date": "2026-12-19",
+          "time": "2:00 PM",
+          "endTime": "3:00 PM",
+          "attendanceNote": "Space is limited to 15 participants. Tickets are available at the front desk starting one hour before the event begins. Tickets and supplies are available on a first-come, first-served basis."
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Try a kids' STEM activity on how memory works, with brain games built around remembering past meals and birthdays.",
+      "reviewed": "Kids can explore how memory works by playing a giant matching game.",
+      "events": [
+        {
+          "id": "sjpl-6a2b3ca7c7d3cd58005fc03b",
+          "title": "Saturday STEM: Brain Games - Memory!",
+          "venue": "Willow Glen Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a2b3ca7c7d3cd58005fc03b",
+          "date": "2026-12-19",
+          "time": "2:00 PM",
+          "endTime": "3:00 PM",
+          "attendanceNote": "Space is limited to 15 participants. Tickets are available at the front desk starting one hour before the event begins. Tickets and supplies are available on a first-come, first-served basis."
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Bring a child in grades K–5 to read aloud with Kristina and build reading confidence one on one.",
+      "reviewed": "Children in grades K–5 can practice reading aloud one-on-one with Kristina.",
+      "events": [
+        {
+          "id": "sjpl-6a8e202b4cb69d003e2361cd",
+          "title": "Reading Buddies with Kristina",
+          "venue": "King Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a8e202b4cb69d003e2361cd",
+          "date": "2026-12-19",
+          "time": "12:00 PM",
+          "endTime": "1:30 PM",
+          "attendanceNote": "Reading Buddies are available on a first-come, first-served basis."
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Free. Register for reminders. Drop-ins welcome. What We Do: Outline the naturalization process; Review civics (2008 & 2025); Practice reading & writing; Analyze the interview questions; Provide references & resources; Mock interviews (depending on availability). Due to legal reasons, we cannot help you fill out the application, but we can direct you to the proper services. The class is offered in English with limited Vietnamese and Spanish assistance. For additional resources, please review our Citizenship and Immigration page.",
+      "reviewed": "The study group is free. Drop-ins are welcome. You can register for reminders. Review the steps of naturalization and study the 2008 and 2025 civics materials. You'll practice reading and writing, discuss interview questions, and get references and resources. Mock interviews may be available. For legal reasons, the group can't help you fill out the application but can refer you to other services. The class is offered in English with limited Vietnamese and Spanish assistance. For additional resources, please review our Citizenship and Immigration page.",
+      "events": [
+        {
+          "id": "sjpl-6a4e94207f5b862800a707b1",
+          "title": "Citizenship Study Group (In-person)",
+          "venue": "Seven Trees Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a4e94207f5b862800a707b1",
+          "date": "2026-12-19",
+          "time": "2:00 PM",
+          "endTime": "3:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Review civics questions, practice reading and writing, and run through mock interviews for the naturalization process.",
+      "reviewed": "Review civics questions and practice reading and writing for naturalization. Mock interviews may be available.",
+      "events": [
+        {
+          "id": "sjpl-6a4e94207f5b862800a707b1",
+          "title": "Citizenship Study Group (In-person)",
+          "venue": "Seven Trees Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a4e94207f5b862800a707b1",
+          "date": "2026-12-19",
+          "time": "2:00 PM",
+          "endTime": "3:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "refreshed": "Join local yoga teacher Patricia Becker in Rinconada Library's Embarcadero Room for exercises to loosen joints, improve flexibility and cognition, and build strength. Here are the dates for 2027: January 2; March 6; May 1; July 3; September 4; November 6 This program is presented as part of Silicon Valley Reads, a community engagement program featuring curated books and over 150 free events for all ages across libraries, schools, and community organizations. Our 2027 theme: Mind, Body, and Beyond, invites our community to focus on wellness, longevity, and mental and physical health- exploring personal resilience, tools for overcoming adversity, and ways to build healthy communities.",
+      "reviewed": "Join local yoga teacher Patricia Becker in Rinconada Library's Embarcadero Room for exercises to loosen joints, improve flexibility and cognition, and build strength. The 2027 sessions are on January 2, March 6, May 1, July 3, September 4, and November 6. This program is part of Silicon Valley Reads, which features selected books and more than 150 free events for all ages at libraries, schools, and community organizations. The 2027 theme, \"Mind, Body, and Beyond,\" focuses on wellness, longevity, and mental and physical health. Participants explore how to build resilience, overcome adversity, and create healthier communities.",
+      "events": [
+        {
+          "id": "paloalto-6ab8557e607483003829d148",
+          "title": "Chair Yoga with Patricia Becker",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6ab8557e607483003829d148",
+          "date": "2027-01-02",
+          "time": "11:00 AM",
+          "endTime": "12:00 PM",
+          "attendanceNote": "The signup panel says registration is required. The event description says signup is optional and that registrants receive an email reminder. Confirm registration with Rinconada Library."
+        }
+      ]
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "refreshed": "Nelson Ng teaches the basic principles and philosophy of Tai Chi in this weekly class. You'll practice slow, gentle movements to improve your flexibility and balance. In 1989, Ng began studying Chen's Tai Chi with Master Gene Chen, a disciple of Grandmaster Feng Zhi Qiang. Ng has been teaching since 2014. This free class welcomes beginners and experienced Tai Chi students of all ages. You must sign in when you arrive. This program is presented as part of Silicon Valley Reads, a community engagement program featuring curated books and over 150 free events for all ages across libraries, schools, and community organizations. Our 2027 theme: Mind, Body, and Beyond, invites our community to focus on wellness, longevity, and mental and physical health- exploring personal resilience, tools for overcoming adversity, and ways to build healthy communities.",
+      "reviewed": "Nelson Ng teaches the basic principles and philosophy of Tai Chi in this weekly class. You'll practice slow, gentle movements to improve your flexibility and balance. In 1989, Ng began studying Chen's Tai Chi with Master Gene Chen, a disciple of Grandmaster Feng Zhi Qiang. Ng has been teaching since 2014. This free class welcomes beginners and experienced Tai Chi students of all ages. You must sign in when you arrive. This program is part of Silicon Valley Reads, which features selected books and more than 150 free events for all ages at libraries, schools, and community organizations. The 2027 theme, \"Mind, Body, and Beyond,\" focuses on wellness, longevity, and mental and physical health. Participants explore how to build resilience, overcome adversity, and create healthier communities.",
+      "events": [
+        {
+          "id": "paloalto-6afe4de68b254c003ada6096",
+          "title": "Tai Chi with Nelson Ng",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6afe4de68b254c003ada6096",
+          "date": "2027-01-03",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "paloalto-6afe4de68b254c003ada6097",
+          "title": "Tai Chi with Nelson Ng",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6afe4de68b254c003ada6097",
+          "date": "2027-01-10",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "paloalto-6afe4de68b254c003ada6098",
+          "title": "Tai Chi with Nelson Ng",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6afe4de68b254c003ada6098",
+          "date": "2027-01-17",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "refreshed": "The Pageturners book group reads nonfiction such as Malcolm Harris's \"Palo Alto: A History of California, Capitalism, and the World.\" Its fiction picks include Percival Everett's \"James.\" Members also read biographies like Fei-Fei Li's \"The Worlds I See: Curiosity, Exploration, and Discovery at the Dawn of AI.\" Their graphic novel picks include Thi Bui's \"The Best We Could Do.\" Local authors Mike Trigg, Susie Hara, and Olga Zilberbourg have joined the group to discuss their books and writing. So has visiting author Andrey Kurkov, who wrote \"Diary of an Invasion.\" The group meets on the second Thursday of each month in the Embarcadero Room. The group's reading list dates back to January 2023. These are its 2027 selections. January — \"The Borrowed Life of Frederick Fife\" by Anna Johnston, a Silicon Valley Reads selection; February — \"Double Play on the Red Line\" by Rajesh C. Oza, a local author; March — \"Drive Your Plow Over the Bones of the Dead\" by Olga Tokarczuk; April — \"Etna\" by Paul Yoon; May — \"Everything Is Tuberculosis\" by John Green; June — \"Last Man in Tower\" by Aravind Adiga; July — \"Love and Longing in Bombay\" by Vikram Chandra; August — \"White Teeth\" by Zadie Smith; September — \"Still Life\" by Louise Penny; October — \"This Vast Enterprise: A New History of Lewis and Clark\" by Craig Fehrman; November — \"There There\" by Tommy Orange; December — \"I Am Not a Robot: My Year Using AI to Do (Almost) Everything\" by Joanna Stern. This program is presented as part of Silicon Valley Reads, a community engagement program featuring curated books and over 150 free events for all ages across libraries, schools, and community organizations. Our 2027 theme: Mind, Body, and Beyond, invites our community to focus on wellness, longevity, and mental and physical health- exploring personal resilience, tools for overcoming adversity, and ways to build healthy communities.",
+      "reviewed": "The Pageturners book group reads nonfiction such as Malcolm Harris's \"Palo Alto: A History of California, Capitalism, and the World.\" Its fiction picks include Percival Everett's \"James.\" Members also read biographies like Fei-Fei Li's \"The Worlds I See: Curiosity, Exploration, and Discovery at the Dawn of AI.\" Their graphic novel picks include Thi Bui's \"The Best We Could Do.\" Local authors Mike Trigg, Susie Hara, and Olga Zilberbourg have joined the group to discuss their books and writing. So has visiting author Andrey Kurkov, who wrote \"Diary of an Invasion.\" The group meets on the second Thursday of each month in the Embarcadero Room. The group's reading list dates back to January 2023. These are its 2027 selections. January — \"The Borrowed Life of Frederick Fife\" by Anna Johnston, a Silicon Valley Reads selection; February — \"Double Play on the Red Line\" by Rajesh C. Oza, a local author; March — \"Drive Your Plow Over the Bones of the Dead\" by Olga Tokarczuk; April — \"Etna\" by Paul Yoon; May — \"Everything Is Tuberculosis\" by John Green; June — \"Last Man in Tower\" by Aravind Adiga; July — \"Love and Longing in Bombay\" by Vikram Chandra; August — \"White Teeth\" by Zadie Smith; September — \"Still Life\" by Louise Penny; October — \"This Vast Enterprise: A New History of Lewis and Clark\" by Craig Fehrman; November — \"There There\" by Tommy Orange; December — \"I Am Not a Robot: My Year Using AI to Do (Almost) Everything\" by Joanna Stern. This program is part of Silicon Valley Reads, which features selected books and more than 150 free events for all ages at libraries, schools, and community organizations. The 2027 theme, \"Mind, Body, and Beyond,\" focuses on wellness, longevity, and mental and physical health. Participants explore how to build resilience, overcome adversity, and create healthier communities.",
+      "events": [
+        {
+          "id": "paloalto-6759fea0da3a5e3d00ca4d1c",
+          "title": "Pageturners: The Borrowed Life of Frederick Fife by Anna Johnston",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6759fea0da3a5e3d00ca4d1c",
+          "date": "2027-01-14",
+          "time": "6:30 PM",
+          "endTime": "7:45 PM",
+          "registration": null,
+          "attendanceNote": "The library describes sign-up as optional. Its series booking panel lists registration as required. Confirm with Rinconada Library before attending."
+        }
+      ]
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "blurb",
+      "refreshed": "Join the Pageturners book group to talk through The Borrowed Life of Frederick Fife by Anna Johnston with fellow readers.",
+      "reviewed": "Join the Pageturners book group to discuss Anna Johnston's \"The Borrowed Life of Frederick Fife.\"",
+      "events": [
+        {
+          "id": "paloalto-6759fea0da3a5e3d00ca4d1c",
+          "title": "Pageturners: The Borrowed Life of Frederick Fife by Anna Johnston",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6759fea0da3a5e3d00ca4d1c",
+          "date": "2027-01-14",
+          "time": "6:30 PM",
+          "endTime": "7:45 PM",
+          "registration": null,
+          "attendanceNote": "The library describes sign-up as optional. Its series booking panel lists registration as required. Confirm with Rinconada Library before attending."
+        }
+      ]
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "refreshed": "Join local yoga teacher Patricia Becker in Rinconada Library's Embarcadero Room for exercises to loosen joints, improve flexibility and cognition, and build strength. Here are the dates for 2027: May 1; July 3; September 4; November 6 This program is presented as part of Silicon Valley Reads, a community engagement program featuring curated books and over 150 free events for all ages across libraries, schools, and community organizations. Our 2027 theme: Mind, Body, and Beyond, invites our community to focus on wellness, longevity, and mental and physical health- exploring personal resilience, tools for overcoming adversity, and ways to build healthy communities.",
+      "reviewed": "Join local yoga teacher Patricia Becker in Rinconada Library's Embarcadero Room for exercises to loosen joints, improve flexibility and cognition, and build strength. The 2027 sessions are on May 1, July 3, September 4, and November 6. This program is part of Silicon Valley Reads, which features selected books and more than 150 free events for all ages at libraries, schools, and community organizations. The 2027 theme, \"Mind, Body, and Beyond,\" focuses on wellness, longevity, and mental and physical health. Participants explore how to build resilience, overcome adversity, and create healthier communities.",
+      "events": [
+        {
+          "id": "paloalto-6ab8557e607483003829d149",
+          "title": "Chair Yoga with Patricia Becker",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6ab8557e607483003829d149",
+          "date": "2027-03-06",
+          "time": "11:00 AM",
+          "endTime": "12:00 PM",
+          "attendanceNote": "The signup panel says registration is required. The event description says signup is optional and that registrants receive an email reminder. Confirm registration with Rinconada Library."
+        }
+      ]
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "blurb",
+      "refreshed": "Sing, rhyme, and move along with Señorita Juliana in a bilingual family storytime of stories and songs in Spanish and English.",
+      "reviewed": "Join Señorita Juliana for stories, songs, rhymes, and movement in Spanish and English.",
+      "events": [
+        {
+          "id": "paloalto-6a3313a0361280dd2264b89a",
+          "title": "Spring of Play: Bilingual Family Storytime",
+          "venue": "College Terrace Library",
+          "url": "https://paloalto.bibliocommons.com/events/6a3313a0361280dd2264b89a",
+          "date": "2027-03-18",
+          "time": "10:30 AM",
+          "endTime": "11:00 AM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Knit, crochet, embroider, or work with felt on your own project, or learn the basics from a volunteer.",
+      "reviewed": "Bring a knitting, crochet, embroidery, or felting project, or learn the basics from a volunteer.",
+      "events": [
+        {
+          "id": "sjpl-6b18ba9d14ad16002cb97bb6",
+          "title": "Thread & Tea Society",
+          "venue": "Evergreen Library",
+          "url": "https://sjpl.bibliocommons.com/events/6b18ba9d14ad16002cb97bb6",
+          "date": "2026-12-19",
+          "time": "12:00 PM",
+          "endTime": "1:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "attendanceNote",
+      "refreshed": "Tickets available at the desk 30 minutes before the program starts. All individuals attending need a ticket and must be present to receive their ticket. Space is limited - tickets available at the desk 30 minutes in advance.",
+      "reviewed": "Tickets are available at the desk 30 minutes before the program starts. Everyone attending needs a ticket and must be present to get one. Space is limited.",
+      "tokenRepair": [
+        " - tickets available at the desk 30 minutes in advance",
+        ""
+      ],
+      "events": [
+        {
+          "id": "sjpl-6a97781129a7dd0d6748674b",
+          "title": "Family STEAM",
+          "venue": "Calabazas Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a97781129a7dd0d6748674b",
+          "date": "2026-12-19",
+          "time": "2:00 PM",
+          "endTime": "3:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Drop in for Saturday STEAM activities that range across robots, engineering, science, and making, with a new project each week.",
+      "reviewed": "Try a hands-on Saturday project in robotics, engineering, or science.",
+      "events": [
+        {
+          "id": "sjpl-6a97781129a7dd0d6748674b",
+          "title": "Family STEAM",
+          "venue": "Calabazas Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a97781129a7dd0d6748674b",
+          "date": "2026-12-19",
+          "time": "2:00 PM",
+          "endTime": "3:00 PM",
+          "attendanceNote": "Tickets available at the desk 30 minutes before the program starts. All individuals attending need a ticket and must be present to receive their ticket. Space is limited - tickets available at the desk 30 minutes in advance."
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Come join us for our monthly Calabazas Teens Reach meeting. This is a great way to meet other teens volunteering with the library, earn volunteer hours, work on projects, and just have fun. You don't need to be a member to join the meeting, but you will need to be enrolled as a volunteer to log your hours. No registration is required. If you'd like to volunteer, visit https://www.sjpl.org/volunteer-how-to/",
+      "reviewed": "Meet other teen volunteers and work on library projects at the monthly Calabazas Teens Reach meeting. You can attend without joining the group or registering for the meeting. To log service hours, you must enroll as a volunteer. If you'd like to volunteer, visit https://www.sjpl.org/volunteer-how-to/",
+      "events": [
+        {
+          "id": "sjpl-6a3d7bfbed35742f00fe48d1",
+          "title": "Calabazas Teens Reach Meeting",
+          "venue": "Calabazas Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a3d7bfbed35742f00fe48d1",
+          "date": "2026-12-19",
+          "time": "4:00 PM",
+          "endTime": "5:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Meet other teen volunteers, log service hours, and work on library projects together.",
+      "reviewed": "Meet other teen volunteers and work on library projects. Enroll as a volunteer to log service hours.",
+      "events": [
+        {
+          "id": "sjpl-6a3d7bfbed35742f00fe48d1",
+          "title": "Calabazas Teens Reach Meeting",
+          "venue": "Calabazas Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a3d7bfbed35742f00fe48d1",
+          "date": "2026-12-19",
+          "time": "4:00 PM",
+          "endTime": "5:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Learn to crochet with volunteer instructors, bringing your own materials if you have them.",
+      "reviewed": "Learn to crochet with volunteers. You can bring your own materials.",
+      "events": [
+        {
+          "id": "sjpl-6a405cd36db61d2800988012",
+          "title": "Crochet Together",
+          "venue": "Mt. Pleasant Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a405cd36db61d2800988012",
+          "date": "2026-12-19",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM",
+          "registration": "required"
+        }
+      ]
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "blurb",
+      "refreshed": "Get focused finals prep in a teen study space in the Embarcadero Room, with snacks on hand.",
+      "reviewed": "Teens can study for finals in the Embarcadero Room and take a break for snacks.",
+      "events": [
+        {
+          "id": "paloalto-6b217a567197864279d22bf4",
+          "title": "Locked in: Teen Finals Study Space!",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6b217a567197864279d22bf4",
+          "date": "2026-12-16",
+          "time": "3:30 PM",
+          "endTime": "5:45 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Free in-person meditation and yoga session. Simple standing or chair-based stretches (no mats required). Practice is designed to improve focus, emotional balance, and inner calm. Presented by Dhyan Foundation, dedicated to promoting physical, mental and spiritual well-being through authentic yogic practices and community education.",
+      "reviewed": "Join the Dhyan Foundation for a free, in-person meditation and yoga session. Try simple stretches while standing or sitting in a chair. No mat is needed. The practice aims to improve focus, emotional balance, and inner calm. The foundation promotes physical, mental, and spiritual well-being through yoga and community education.",
+      "events": [
+        {
+          "id": "sjpl-6b174c2c821b6e002c10b8c0",
+          "title": "Guided Meditation & Yoga for Wellness and Stress Relief",
+          "venue": "Joyce Ellington Library",
+          "url": "https://sjpl.bibliocommons.com/events/6b174c2c821b6e002c10b8c0",
+          "date": "2026-12-19",
+          "time": "10:30 AM",
+          "endTime": "11:30 AM"
+        }
+      ]
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "blurb",
+      "refreshed": "Sing, rhyme, and read stories with Librarian Juliana in a Saturday family storytime.",
+      "reviewed": "Join librarian Juliana on Saturday for stories, songs, and rhymes.",
+      "events": [
+        {
+          "id": "paloalto-6a3313053e640a440019dd87",
+          "title": "Spring of Play: Family Storytime",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6a3313053e640a440019dd87",
+          "date": "2027-03-13",
+          "time": "10:30 AM",
+          "endTime": "11:00 AM"
+        },
+        {
+          "id": "paloalto-6a3313053e640a440019dd8b",
+          "title": "Spring of Play: Family Storytime",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6a3313053e640a440019dd8b",
+          "date": "2027-04-10",
+          "time": "10:30 AM",
+          "endTime": "11:00 AM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Paint ceramic Christmas picture frame magnets in a free, adults-only craft session; registration is required.",
+      "reviewed": "Adults can paint ceramic Christmas picture frame magnets at this free workshop. Registration is required.",
+      "events": [
+        {
+          "id": "sjpl-6b062fec614b8b0045fa1356",
+          "title": "Adult Craft Club: Christmas Magnets",
+          "venue": "Educational Park Library",
+          "url": "https://sjpl.bibliocommons.com/events/6b062fec614b8b0045fa1356",
+          "date": "2026-12-19",
+          "time": "2:00 PM",
+          "endTime": "3:00 PM",
+          "registration": "full"
+        }
+      ]
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "blurb",
+      "refreshed": "Make colorful diffusion art with ink, water, and coffee filters while learning how liquids move and mix; kids register, adults don't need to.",
+      "reviewed": "Make diffusion art with ink, water, and coffee filters as you explore how liquids move and mix. Only children need to register.",
+      "events": [
+        {
+          "id": "paloalto-6ac5b316c6cddb004595e445",
+          "title": "Spring of Play: STEAM Lab Saturday",
+          "venue": "Mitchell Park Library",
+          "url": "https://paloalto.bibliocommons.com/events/6ac5b316c6cddb004595e445",
+          "date": "2027-03-27",
+          "time": "3:30 PM",
+          "endTime": "4:30 PM",
+          "registration": "required"
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "refreshed": "Festive holiday networking happy hour for San Jose professionals, business owners and community leaders, hosted by the San Jose Downtown Association and partners. Ugly sweaters encouraged; special guest John Poch of the San José Sports Authority. The flyer says to RSVP via Eventbrite.",
+      "reviewed": "The San Jose Downtown Association and its partners host a holiday happy hour for local professionals, business owners, and community leaders. John Poch of the San José Sports Authority is the special guest. Ugly sweaters are encouraged. The flyer says to RSVP via Eventbrite.",
+      "events": [
+        {
+          "id": "inbound-98211aeff39f4b51",
+          "title": "Downtown Happy Hour",
+          "venue": "MINIBOSS",
+          "url": "https://sjdowntown.com/event-details/?slug=downtown-happy-hour",
+          "date": "2026-12-17",
+          "time": "5:00 PM",
+          "endTime": "6:30 PM"
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "refreshed": "Mingle with San Jose professionals, business owners, and community leaders at a holiday happy hour, ugly sweaters encouraged, with guest John Poch of the San José Sports Authority.",
+      "reviewed": "Join San Jose professionals and special guest John Poch of the San José Sports Authority for a holiday happy hour. Ugly sweaters are encouraged.",
+      "events": [
+        {
+          "id": "inbound-98211aeff39f4b51",
+          "title": "Downtown Happy Hour",
+          "venue": "MINIBOSS",
+          "url": "https://sjdowntown.com/event-details/?slug=downtown-happy-hour",
+          "date": "2026-12-17",
+          "time": "5:00 PM",
+          "endTime": "6:30 PM"
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "refreshed": "Shop handmade holiday gifts from local makers and artists on the pedestrian mall, the last market in this year's pilot series.",
+      "reviewed": "The pilot series ends with a holiday market on the pedestrian mall. Shop for handmade gifts from local makers and artists.",
+      "events": [
+        {
+          "id": "inbound-9547b3e80cab5dce",
+          "title": "Mountain View Makers Market",
+          "venue": "Castro Street",
+          "url": "https://econdev.mountainview.gov/downtown/makers-market-2026",
+          "date": "2026-12-18",
+          "time": "3:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "refreshed": "Hear vocalist Rhonda Sauce perform with her fresh sound as one of the New Works Fest artists chosen from San Jose Jazz's JAF grant recipients.",
+      "reviewed": "Hear vocalist Rhonda Sauce, a San Jose Jazz JAF grant recipient, perform at New Works Fest.",
+      "events": [
+        {
+          "id": "inbound-55d8d1698450bdf1",
+          "title": "New Works Fest: Rhonda Sauce",
+          "venue": "SJZ Break Room",
+          "url": "https://sanjosejazz.org/events/rhonda-sauce",
+          "date": "2027-02-27",
+          "time": "8:00 PM",
+          "endTime": null,
+          "attendanceNote": "Doors open at 7 PM."
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "refreshed": "Hear Martín Perna, Antibalas founder and Afrobeat pioneer, perform a New Works Fest set from San Jose Jazz's JAF grant recipients.",
+      "reviewed": "Hear Antibalas founder and Afrobeat pioneer Martín Perna at New Works Fest. Perna received a JAF grant from San Jose Jazz.",
+      "events": [
+        {
+          "id": "inbound-ae5089578ff73e32",
+          "title": "New Works Fest: Martín Perna",
+          "venue": "SJZ Break Room",
+          "url": "https://sanjosejazz.org/events/martin-perna",
+          "date": "2027-03-06",
+          "time": "8:00 PM",
+          "endTime": null,
+          "attendanceNote": "Doors open at 7 PM."
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "refreshed": "Holiday variety show of acrobatics and feats of strength set to Christmas classics. Performances run December 16-17; showtimes are not listed in the newsletter.",
+      "reviewed": "This holiday variety show pairs acrobatics and feats of strength with Christmas classics. Performances run December 16–17. The newsletter does not list showtimes.",
+      "events": [
+        {
+          "id": "inbound-004a3402265d33f7",
+          "title": "A Magical Cirque Christmas",
+          "venue": "Center for the Performing Arts",
+          "url": "https://broadwaysanjose.com/shows/a-magical-cirque-christmas/",
+          "date": "2026-12-16",
+          "time": "7:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "refreshed": "Catch trumpeter Ross Eustis on a Saturday night set in the SJZ Break Room, where a San Jose Jazz grant recipient presents his new work.",
+      "reviewed": "Trumpeter Ross Eustis, a San Jose Jazz grant recipient, performs his new work Saturday night at the SJZ Break Room.",
+      "events": [
+        {
+          "id": "inbound-00e8be1962eb0146",
+          "title": "New Works Fest: Ross Eustis",
+          "venue": "SJZ Break Room",
+          "url": "https://sanjosejazz.org/events/ross-eustis",
+          "date": "2027-02-20",
+          "time": "8:00 PM",
+          "endTime": null,
+          "attendanceNote": "Doors open at 7 PM."
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "refreshed": "21+ after-hours event with craft beverages, hands-on science workshops, local DJ sets and exhibits, with no kids allowed. Tickets required.",
+      "reviewed": "Guests 21 and older can explore the exhibits after hours, try hands-on science workshops, sip craft beverages, and hear local DJs. Tickets are required.",
+      "events": [
+        {
+          "id": "inbound-15463c4b6dcf918c",
+          "title": "Tech at Nite: Snowed in Party",
+          "venue": "The Tech Interactive",
+          "url": "https://www.thetech.org/explore/upcoming-events/atnite/",
+          "date": "2026-12-17",
+          "time": "7:00 PM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "refreshed": "Sip craft beverages, try hands-on science workshops, and dance to local DJ sets among the exhibits at this adults-only, 21+ evening event.",
+      "reviewed": "Guests 21 and older can sip craft beverages, try science workshops, and dance to local DJ sets among the exhibits.",
+      "events": [
+        {
+          "id": "inbound-15463c4b6dcf918c",
+          "title": "Tech at Nite: Snowed in Party",
+          "venue": "The Tech Interactive",
+          "url": "https://www.thetech.org/explore/upcoming-events/atnite/",
+          "date": "2026-12-17",
+          "time": "7:00 PM",
+          "endTime": null
+        }
+      ]
+    }
+  ],
+  "familyTickets": {
+    "event": {
+      "source": "San Jose Public Library",
+      "id": "sjpl-6a97781129a7dd0d6748674b",
+      "title": "Family STEAM",
+      "venue": "Calabazas Library",
+      "url": "https://sjpl.bibliocommons.com/events/6a97781129a7dd0d6748674b",
+      "date": "2026-12-19",
+      "time": "2:00 PM",
+      "endTime": "3:00 PM",
+      "description": "Drop in every Saturday for a new hands-on STEAM activity in robotics, engineering, or science. The December 5 project is Secret Messages. On December 12, try micro:bit 101. The December 19 project is Gingerbread Architecture. The December 26 and January 2 sessions are canceled for winter break. Recommended for ages 4 and up with adult help and ages 8 and up on their own. Tickets are available at the desk 30 minutes before the program starts. Everyone attending needs a ticket and must be present to get one.",
+      "attendanceNote": "Tickets available at the desk 30 minutes before the program starts. All individuals attending need a ticket and must be present to receive their ticket. Space is limited - tickets available at the desk 30 minutes in advance."
+    },
+    "reviewed": "Drop in every Saturday for a new hands-on STEAM activity in robotics, engineering, or science. The December 5 project is Secret Messages. On December 12, try micro:bit 101. The December 19 project is Gingerbread Architecture. The December 26 and January 2 sessions are canceled for winter break. Recommended for ages 4 and up with adult help and ages 8 and up on their own. Tickets are available at the desk 30 minutes before the program starts. Everyone attending needs a ticket and must be present to get one. Space is limited."
+  }
+}
