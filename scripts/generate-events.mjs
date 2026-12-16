@@ -69,6 +69,7 @@ import {
   biblioEventOccurrence,
   correctSccLibraryAccessibilityContact,
   fetchRegistrationWindow,
+  libraryDetailsAtPublication,
   libraryEventCategory,
   libraryEventDetails,
 } from "./lib/library-event-details.mjs";
@@ -11792,9 +11793,11 @@ export function registrationAtPublication(event, nowMs) {
     // The public booking panels give the resolved Pacific deadlines. Match
     // only the observed feed values or a retained, already corrected row.
     const withDeadline = (deadline, note) => {
-      if (event.attendanceNote && event.attendanceNote !== note) return event;
+      const listing = libraryDetailsAtPublication({ ...event, attendanceNote: note });
+      // A retained row may already include the waiver after the deadline.
+      if (event.attendanceNote && event.attendanceNote !== note && event.attendanceNote !== listing.attendanceNote) return event;
       return {
-        ...event, registrationClosesBy: deadline, attendanceNote: note,
+        ...listing, registrationClosesBy: deadline,
         registration: nowMs >= Date.parse(deadline) ? REGISTRATION_CLOSED : REGISTRATION_REQUIRED,
       };
     };
@@ -11821,7 +11824,7 @@ export function registrationAtPublication(event, nowMs) {
       && Date.parse(event.registrationClosesBy) <= nowMs) {
     return { ...event, registration: REGISTRATION_CLOSED };
   }
-  return closeExpiredMidpenRegistration(event, nowMs);
+  return libraryDetailsAtPublication(closeExpiredMidpenRegistration(event, nowMs));
 }
 
 export function capUpcomingEventSources(events, today = todayPT()) {

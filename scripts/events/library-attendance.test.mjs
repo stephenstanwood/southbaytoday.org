@@ -78,6 +78,81 @@ test("Alviso robotics signup ends at the start of December 18 instead of 5 PM Pa
   }
 });
 
+test("King Library's Saturday walk-ins keep the grade range and sign-in cutoff beside the booking status", () => {
+  const session = {
+    source, id: "sjpl-6ac40913de300e0045186d96", venue: "King Library",
+    title: "Everyone Can Create: Winter Holidays Vision Board", date: "2026-12-19", time: "3:00 PM",
+    registration: "required", registrationClosesBy: "2026-12-18T20:00:00.000Z",
+    description: "Registration closes at 12 PM the day before class. However, if seats are still available, students in grades 3-6 can walk in on Saturday if they arrive before 3 PM to sign in.",
+  };
+  const now = Date.parse("2026-12-16T01:24:32Z");
+  const reviewed = polishReviewedEventCopy(session);
+  assert.match(reviewed.description, /If space remains, students in grades 3–6/);
+  for (const registration of ["required", "full", "closed"]) {
+    const event = { ...reviewed, registration, attendanceNote: "Room 225." };
+    const result = registrationAtPublication(event, now);
+    assert.deepEqual(result, { ...event,
+      attendanceNote: "Room 225. If space remains, students in grades 3–6 can walk in on Saturday and sign in before 3 PM.",
+    });
+    assert.deepEqual(registrationAtPublication(result, now), result);
+  }
+  for (const change of [
+    { virtual: true }, { source: "Another library" }, { description: "No walk-ins." },
+    { description: reviewed.description.replace("can walk in", "cannot walk in") },
+  ]) {
+    const event = { ...reviewed, ...change };
+    assert.deepEqual(registrationAtPublication(event, now), event);
+  }
+});
+
+test("San José cards keep the signer, first-visit rules, capacity and ticket instructions", () => {
+  const examples = [
+    ["6aa49028101eb7003f2f6e05", "First-time participants must sign a waiver."],
+    ["6b0f0b9414ad16002cb78c2e", "A parent or legal guardian must sign the Exercise Program Waiver."],
+    ["69f53d6c24bd39b0b5e92c3a", "New participants must complete the Exercise Waiver before their first day in the program."],
+    ["6b0f0c2f14ad16002cb78c79", "The first 25 participants to arrive will be admitted. All attendees must sign an Exercise Program Waiver and Release of Liability form."],
+  ];
+  for (const [id, terms] of examples) {
+    const event = {
+      source, id: "sjpl-" + id, description: "Class details. " + terms + " More details.",
+      attendanceNote: "Pick up tickets at the desk.",
+    };
+    const result = registrationAtPublication(event, 0);
+    assert.deepEqual(result, { ...event, attendanceNote: event.attendanceNote + " " + terms });
+    assert.deepEqual(registrationAtPublication(result, 0), result);
+  }
+  const unrelated = { source, description: "Participants can request a fee waiver. No waiver is required." };
+  assert.equal(registrationAtPublication(unrelated, 0), unrelated);
+});
+
+test("Alviso's waiver supplements its midnight deadline on fresh and retained listings", () => {
+  const workshop = {
+    source, id: "sjpl-6b0f0c3e2c76170041d02b2b", venue: "Alviso Library",
+    title: "Robotics Workshop: Presented by Power Beans Foundation", date: "2026-12-19", time: "10:00 AM",
+    registration: "required", registrationClosesBy: "2026-12-19T01:00:00.000Z",
+    description: "Participants need a signed waiver before taking part. Registration is required.",
+  };
+  const cutoff = Date.parse("2026-12-18T08:00:00Z");
+  const result = registrationAtPublication(workshop, cutoff - 1);
+  assert.equal(result.attendanceNote, "Registration closes at midnight between December 17 and 18. Participants need a signed waiver before taking part.");
+  assert.equal(Date.parse(result.registrationClosesBy), cutoff);
+  assert.deepEqual(registrationAtPublication(result, cutoff), { ...result, registration: "closed" });
+  const changed = { ...workshop, attendanceNote: "Call to register." };
+  assert.equal(registrationAtPublication(changed, cutoff), changed);
+});
+
+test("Cambrian's conflicting yoga durations do not override the library's calendar slot", () => {
+  const session = {
+    source, id: "sjpl-69f53d6c24bd39b0b5e92c3a", venue: "Cambrian Library",
+    title: "Community Yoga and Heartfulness Meditation", time: "10:30 AM", endTime: "12:00 PM",
+    description: "The program lasts 75 minutes and is designed for adults and seniors. It includes 5 minutes for introductions, 35 minutes of yoga and pranayama (such as hatha or arkaya yoga), 5 minutes to change positions, and 25 minutes of hands-on Heartfulness relaxation and meditation.",
+  };
+  const result = registrationAtPublication(session, 0);
+  assert.deepEqual(result, { ...session, description: session.description.replace("lasts 75 minutes and ", "") });
+  const revised = { ...session, description: session.description.replace("25 minutes", "30 minutes") };
+  assert.equal(registrationAtPublication(revised, 0), revised);
+});
+
 test("the December 19 robot maze closes registration at 2 PM Pacific, an hour before class", () => {
   const maze = {
     id: "sjpl-6b219c51c3c08a00336c43fd", source, venue: "Joyce Ellington Library",
