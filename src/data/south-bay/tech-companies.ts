@@ -211,7 +211,10 @@ export const TECH_COMPANIES: TechCompany[] = [
     jobsEstimateScope: "Santa Clara only",
     workforceNote: "Santa Clara’s draft FY 2025–26 financial report estimates 2,500 NVIDIA jobs in the city.",
     highlights: [
-      "Blackwell GPUs now deployed across every major cloud; the next-generation Vera Rubin platform ramps through 2026, with Jensen Huang projecting $1 trillion in Blackwell and Rubin orders by 2027",
+      // The FY 2026 shareholder letter gives cumulative revenue for 2025–27.
+      // https://s201.q4cdn.com/141608511/files/doc_financials/2026/ar/2026-Annual-Report-Web.pdf?pubDate=20260926#page=13
+      // https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027
+      "In its 2026 annual report, NVIDIA projected more than $1 trillion in combined Blackwell and Rubin revenue from 2025 through 2027. By November 2026, Google Cloud and Microsoft Azure were running Vera Rubin systems.",
       // https://www.sec.gov/Archives/edgar/data/1045810/000104581026000078/nvda-20260902.htm
       // https://blogs.nvidia.com/blog/nvidia-to-acquire-hugging-face/
       "NVIDIA announced a deal on Sept. 3, 2026, to buy Hugging Face for about $11.9B, with up to $1B in employee retention equity. NVIDIA says the platform will remain open to other compute providers.",
@@ -260,8 +263,12 @@ export const TECH_COMPANIES: TechCompany[] = [
     jobsEstimateScope: "San José only",
     workforceNote: "San José listed 2,748 PayPal employees for FY 2025. A WARN notice covers 251 positions at the San José headquarters effective Oct. 30, 2026.",
     highlights: [
-      "Enrique Lores became CEO on March 1, 2026, succeeding Alex Chriss — the board moved after branded checkout, roughly half of PayPal's profit, grew just 1% in the fourth quarter",
-      "Reorganized in April 2026 into three operating units, with Venmo carved out as a standalone business for the first time",
+      // Q4 2025 earnings call, pp. 4 and 11. The 1% measures payment volume.
+      // https://s205.q4cdn.com/875401827/files/doc_financials/2025/q4/PayPal-4Q-25-Earnings-Transcript.pdf
+      // https://investor.pypl.com/news-and-events/news-details/2026/PayPal-Appoints-Enrique-Lores-as-Chief-Executive-Officer-and-David-W--Dorman-as-Independent-Board-Chair/default.aspx
+      "Enrique Lores succeeded Alex Chriss as CEO on March 1, 2026. PayPal reported that payment volume through its branded online checkout grew 1% in the fourth quarter of 2025 after adjusting for currency changes.",
+      // https://investor.pypl.com/news-and-events/news-details/2026/PayPal-Announces-Strategic-Reorganization-to-Accelerate-Growth/default.aspx
+      "In April 2026, PayPal announced a plan to organize the company into three businesses, grouping Venmo with consumer financial services.",
     ],
     description:
       "Digital payments and Venmo. The San José fintech resetting under a CEO it recruited away from HP.",
