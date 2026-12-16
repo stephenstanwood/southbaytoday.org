@@ -296,10 +296,10 @@ const SJPL_EDENVALE_CAPACITY_EDIT = [
   /This event will be happening at the Edenvale Branch Library and will be limited to the first ([\w-]+) participants only\./g,
   "The session at Edenvale Branch Library is limited to the first $1 participants.",
 ];
+const SJPL_GRAHAM_CRACKER_LIMIT = "The graham cracker house station is open on a first-come, first-served basis while supplies last.";
 const SJPL_GRAHAM_CRACKER_STATION_EDIT = [
   /Our graham cracker house station will be first-come, first-served; while supplies last\. Tickets will be available at the Information Desk (\d+) minutes before the program begins\./g,
-  "The graham cracker house station is open on a first-come, first-served basis while supplies last. " +
-    "Tickets are available at the information desk $1 minutes before the program begins.",
+  SJPL_GRAHAM_CRACKER_LIMIT + " Tickets are available at the information desk $1 minutes before the program begins.",
 ];
 const SJPL_BRANCH_BUDDY_INTRO = /^Every now and then, libraries need a little extra love from the communities they serve\. You can volunteer away your library fines at a rate of (\$\d+(?:\.\d{2})?) per hour while helping the library maintain a clean and welcoming environment\./.source;
 const SJPL_BRANCH_BUDDY_CREDIT = "Help keep the library clean and welcoming. The library credits $1 toward your fines for each hour you volunteer.";
@@ -16094,6 +16094,17 @@ export function polishReviewedEventCopy(event) {
         "Each time you find Buddy, tell a staff member at the information desk and fill out a raffle ticket.",
         SJPL_ELF_ENTRY,
       );
+      if (next.blurb === "Find Buddy the elf at Hillview Branch Library and fill out a raffle ticket for a chance to win a prize."
+          && next.description.includes(SJPL_ELF_ENTRY + " Come back the next day to look for him in a new spot and enter again.")) {
+        next.blurb = "Look for Buddy the elf at Hillview Library. He hides in a new spot each day.";
+      }
+    }
+    if (next.venue === "Edenvale Library" && next.title === "Winter Holiday Celebration"
+        && next.blurb === "Make crafts with your family and take photos with Santa. Graham cracker house kits are available on a first-come, first-served basis while supplies last."
+        && next.attendanceNote.startsWith(SJPL_GRAHAM_CRACKER_LIMIT)
+        && next.description.startsWith("Celebrate the winter holidays with family crafts and photos with Santa. " + next.attendanceNote)
+        && next.description.includes("Bring your camera and have your holiday wishes ready to share with Santa.")) {
+      next.blurb = "Make crafts with your family and bring a camera for photos with Santa.";
     }
     if (next.venue === "Pearl Avenue Library" && next.title === "Indoor Family Storytime") {
       // Leave both conflicting pickup times together in the separate notice.
@@ -16496,9 +16507,14 @@ export function polishReviewedEventCopy(event) {
   // https://sccl.bibliocommons.com/events/69fa6349caf93436005a035e
   if (next.source === "Santa Clara County Library" && next.title === "Milpitas Children's Chess Club"
       && typeof next.description === "string"
-      && next.description.includes("Attendees are expected to know the rules of chess and must be able to play independently.")
-      && next.blurb === "Play chess and meet other young players in a relaxed drop-in setting for grades K-8.") {
-    next.blurb = "Drop in for chess at Milpitas Library. Players in grades K–8 need to know the rules and be able to play on their own.";
+      && next.description.includes("Attendees are expected to know the rules of chess and must be able to play independently.")) {
+    const repeatsSignup = next.venue === "Milpitas Library" && !next.registration
+      && next.blurb === "Kids in grades K–8 meet to play chess without formal lessons. Space is limited, but registration isn't required."
+      && next.attendanceNote === "Children in grades K–8 can play chess and make new friends. Registration is not required, but space is limited."
+      && next.description.startsWith(next.attendanceNote + " This program is not a class.");
+    if (repeatsSignup || next.blurb === "Play chess and meet other young players in a relaxed drop-in setting for grades K-8.") {
+      next.blurb = "Drop in for chess at Milpitas Library. Players in grades K–8 need to know the rules and be able to play on their own.";
+    }
   }
   // Both programs allow a volunteer or staff member. Retain that choice
   // when an older preview names only a volunteer.

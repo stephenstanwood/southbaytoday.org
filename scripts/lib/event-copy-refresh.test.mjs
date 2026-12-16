@@ -71,6 +71,25 @@ test("later attendance limits, appointment contacts and booking instructions tak
   assert.match(polishReviewedEventCopy({ ...makers, description: makers.description.replace("30 children", "24 children") }).blurb, /Up to 24 children/);
 });
 
+test("library previews defer to new activity details and keep instructions when the separate note changes", () => {
+  for (const [title, before, after] of [
+    ["Winter Holiday Celebration", "Bring your camera", "The library provides a camera"],
+    ["Elf on the Bookshelf", "in a new spot", "in the same spot"],
+    ["Milpitas Children's Chess Club", "must be able to play independently", "can learn from a volunteer"],
+  ]) {
+    const { event, refreshed } = visitDetails.find(row => row.event.title === title);
+    const input = { ...event, ...refreshed };
+    const description = input.description.replace(before, after);
+    assert.notEqual(description, input.description);
+    const changes = [{ description }, { attendanceNote: undefined }, { attendanceNote: "New instructions." }, { venue: "Other branch" }];
+    if (title === "Milpitas Children's Chess Club") changes.push({ registration: "required" }, { registration: "full" });
+    for (const change of changes) {
+      const updated = { ...input, ...change };
+      assert.deepEqual(polishReviewedEventCopy(updated), updated);
+    }
+  }
+});
+
 test("the bookstore workshop preview leads with the age in the supplied copy", () => {
   const event = {
     source: "Linden Tree Books", title: "Dried Flower Ornament Workshop, ages 8+", registration: "required",
