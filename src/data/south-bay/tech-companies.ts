@@ -765,7 +765,9 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
     city: "San José",
     category: "network",
     stage: "growth",
-    tagline: "Campus networking delivered as a subscription service — the WiFi and wired infrastructure for your building, managed end-to-end. Founded by ex-Cisco and Juniper veterans.",
+    // Nile's 2026 company brief identifies Patel and Chambers as Cisco alumni.
+    // https://nilesecure.com/wp-content/uploads/2026/03/Nile-Company-Brief-2-2026.pdf
+    tagline: "Nile manages wired networks and Wi-Fi for campuses by subscription. Its co-founders include former Cisco executives Pankaj Patel and John Chambers.",
     color: "#0EA5E9",
     url: "https://www.nilesecure.com",
     // UW–Madison's profile of founder Pankaj Patel, p. 10.
@@ -793,10 +795,15 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
   {
     id: "glean",
     name: "Glean",
-    city: "Palo Alto",
+    // The June 2025 financing release used Palo Alto. Glean's office list
+    // names Mountain View as of Dec 16, 2026, without designating an HQ.
+    // https://www.glean.com/about/culture-and-values
+    // https://www.glean.com/press/glean-raises-150m-series-f-at-7-2b-valuation-to-accelerate-enterprise-ai-agent-innovation-globally
+    // https://www.glean.com/press/glean-surpasses-300m-arr-unrivaled-enterprise-context-fuels-ai-adoption
+    city: "Mountain View",
     category: "saas",
     stage: "growth",
-    tagline: "Enterprise AI search across every app your company uses — Slack, Drive, GitHub, Salesforce, and more. Series F at $7.2B valuation; crossed $300M ARR in May 2026.",
+    tagline: "Glean has a Mountain View office and builds AI search tools for workplace apps including Slack, Google Drive, GitHub and Salesforce. Its Series F valued the company at $7.2 billion. In May 2026, Glean reported more than $300 million in annual recurring revenue.",
     color: "#7C3AED",
     url: "https://www.glean.com",
     // CEO Arvind Jain, Sep 9, 2026.

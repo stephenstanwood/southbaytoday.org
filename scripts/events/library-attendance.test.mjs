@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { registrationAtPublication } from "../generate-events.mjs";
+import { deriveBiblioRegistration, registrationAtPublication } from "../generate-events.mjs";
 import { recheckRegistrationGatedEvents } from "../newsletter/registration-recheck.mjs";
 import { polishReviewedEventCopy } from "../../src/lib/south-bay/eventCopyEdits.mjs";
 import { registrationFromBiblioCommons } from "../../src/lib/south-bay/eventFilters.mjs";
@@ -88,6 +88,46 @@ test("King and Vineland show the verified early signup cutoffs on fresh and reta
       assert.equal(changed.registration, change.registration ?? listing.registration);
       assert.doesNotMatch(changed.attendanceNote || "", /Registration close[sd]/);
     }
+  }
+});
+
+test("Alum Rock volunteer signup closes at the library's published midnight cutoff on fresh and retained rows", async () => {
+  const fixture = new URL("../lib/fixtures/reviewed-event-copy-2026-12-16-library-crafts-and-books.json", import.meta.url);
+  const id = "69556c831e64afd01e51af5b";
+  const copy = JSON.parse(readFileSync(fixture)).cases.find(entry =>
+    entry.field === "description" && entry.events.some(event => event.id === "sjpl-" + id));
+  const [session] = copy.events;
+  const start = new Date("2026-12-19T12:00:00-08:00");
+  const end = new Date("2026-12-19T13:00:00-08:00");
+  const cutoff = Date.parse("2026-12-18T00:00:00-08:00");
+  const feed = await deriveBiblioRegistration({
+    id, definition: { registrationInfo: {
+      provider: "BIBLIO_EVENTS", waitlistEnabled: false,
+      registrationEnd: { windowType: "RELATIVE", unit: "days", ordinal: 1, time: "T17:00", date: "2024-09-20" },
+    } },
+  }, start, end, new Date(cutoff - 1), "sjpl");
+  const fresh = polishReviewedEventCopy({ ...session, source, description: copy.refreshed, ...feed });
+  const open = registrationAtPublication(fresh, cutoff - 1);
+  assert.equal(open.registration, "required");
+  assert.equal(Date.parse(open.registrationClosesBy), cutoff);
+  assert.equal(open.attendanceNote, "Registration closes at midnight between December 17 and 18.");
+  assert.ok(open.description.includes(open.attendanceNote));
+  assert.match(open.description, /Anyone under 13 must volunteer with a parent or guardian/);
+  for (const row of [fresh, open]) {
+    assert.deepEqual(registrationAtPublication(row, cutoff - 1), open);
+    const closed = registrationAtPublication(row, cutoff);
+    assert.equal(closed.registration, "closed");
+    assert.match(closed.attendanceNote, /^Registration closed at midnight/);
+    assert.ok(closed.description.includes(closed.attendanceNote));
+    assert.deepEqual(registrationAtPublication(closed, cutoff + 1), closed);
+  }
+  for (const change of [
+    { id: "other" }, { source: "Other" }, { date: "2026-12-26" }, { time: "1:00 PM" }, { venue: "King Library" },
+    { registration: "full" }, { registration: "closed" }, { registrationClosesBy: "2026-12-18T20:00:00.000Z" },
+    { attendanceNote: "Call to register." }, { description: fresh.description + " Walk-ins welcome." },
+  ]) {
+    const updated = { ...fresh, ...change };
+    assert.deepEqual(registrationAtPublication(updated, cutoff), updated);
   }
 });
 

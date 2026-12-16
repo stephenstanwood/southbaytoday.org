@@ -312,13 +312,23 @@ const EARLY_SIGNUPS = new Map([
     cutoff: "2026-12-17T20:00:00.000Z", when: "at noon on December 17",
     original: "Registration required.", note: "Space is limited. Registration required. " + VOLUNTEER_GUARDIAN,
   }],
+  // The public booking panel and its windowEnd both give Dec 18 at 00:00
+  // Pacific. Only replace this occurrence's observed 5 PM relative rule.
+  // https://sjpl.bibliocommons.com/v2/events/69556c831e64afd01e51af5b
+  ["sjpl-69556c831e64afd01e51af5b", {
+    date: "2026-12-19", time: "12:00 PM", venue: "Alum Rock Library", title: "Volunteer Away Your Fines",
+    feedCutoff: "2026-12-19T01:00:00.000Z",
+    cutoff: "2026-12-18T08:00:00.000Z", when: "at midnight between December 17 and 18",
+    original: "Registration required.", note: "",
+  }],
 ]);
 
 function showEarlySignup(event, nowMs) {
   const rule = EARLY_SIGNUPS.get(event.id);
   if (!rule || event.date !== rule.date || event.time !== rule.time || event.venue !== rule.venue
       || event.title !== rule.title || event.registration !== "required" || event.attendanceStatus
-      || event.registrationClosesBy !== rule.cutoff) return event;
+      || (event.registrationClosesBy !== rule.cutoff
+        && (!rule.feedCutoff || event.registrationClosesBy !== rule.feedCutoff))) return event;
   const deadline = "Registration closes " + rule.when + ".";
   const reviewed = rule.note ? rule.note.replace(rule.original, deadline) : deadline;
   const retained = event.attendanceNote === reviewed;
@@ -332,6 +342,7 @@ function showEarlySignup(event, nowMs) {
   return {
     ...event,
     registration: closed ? "closed" : "required",
+    registrationClosesBy: rule.cutoff,
     description: event.description.replace(original, message),
     attendanceNote: reviewed.replace(deadline, message),
   };
