@@ -6150,6 +6150,8 @@ test("Jurassic Quest follows the organizer's family format and daily hours", () 
     assert.equal(corrected.kidFriendly, true);
     assert.equal(corrected.endTime, endTime);
     assert.equal(Boolean(corrected.attendanceNote), date === "2027-01-23");
+    assert.equal(corrected.blurb, corrected.description);
+    assert.match(corrected.blurb, /Choose an entry time when buying tickets\.$/);
     assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
   }
   const otherDate = { ...event, date: "2027-01-25" };

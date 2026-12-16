@@ -80,6 +80,7 @@ const SUNNYVALE_DECEMBER_ACTIVITIES = "https://content.govdelivery.com/accounts/
 const SUNNYVALE_EASYTECH_BULLETIN = "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/434ddd6";
 const NUMU_FESTIVE_NIGHT_ADMISSION = "$5 general admission. Free for NUMU members, Los Gatos residents, and guests under 18.";
 const SAMARA_JOY_PROGRAM = "https://sanjosejazz.org/events/an-evening-with-samara-joy/";
+const JURASSIC_QUEST_COPY = "See life-size dinosaurs, dig for fossils, and build with bricks at the Santa Clara County Fairgrounds. Choose an entry time when buying tickets.";
 const MAX_AMINI_EARLY_TICKETS = "https://www.ticketmaster.com/max-amini-live-in-san-jose-san-jose-california-02-26-2027/event/1C00658492ED9857";
 const MAX_AMINI_LATE_TICKETS = "https://www.ticketmaster.com/max-amini-live-in-san-jose-san-jose-california-02-26-2027/event/1C00658DBC35A5DF";
 const SUNNYVALE_SANTA_TICKETS = "https://anc.apm.activecommunities.com/sunnyvaleactivities/activity/search/detail/2146?onlineSiteId=0&locale=en-US&from_original_cui=true";
@@ -3301,8 +3302,8 @@ const CORRECTIONS = [
       && /^https:\/\/www\.universe\.com\/events\/jurassic-quest-san-jose-ca-santa-clara-county-fairgrounds-tickets-XGBKF2\/?(?:[?#]|$)/.test(event.url || ""),
     facts: {
       category: "family", kidFriendly: true, endTime,
-      description: "See life-size dinosaurs, dig for fossils, and build with bricks at the Santa Clara County Fairgrounds. Choose an entry time when buying tickets.",
-      blurb: "See life-size dinosaurs, dig for fossils, and build with bricks at the Santa Clara County Fairgrounds.",
+      description: JURASSIC_QUEST_COPY,
+      blurb: JURASSIC_QUEST_COPY,
     },
     appendAttendanceNote: note,
   })),

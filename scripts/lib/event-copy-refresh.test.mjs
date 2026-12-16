@@ -12,6 +12,65 @@ import { eventSlugBase } from "../../src/lib/south-bay/eventSlug.ts";
 import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFacts.mjs";
 import { correctSccLibraryAccessibilityContact, libraryEventDetails } from "./library-event-details.mjs";
 
+const visitDetails = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-visit-details.json", import.meta.url)));
+for (const { event, refreshed, reviewed } of visitDetails) {
+  test("cards and event pages keep visit details for " + event.title, () => {
+    const input = { ...event, ...refreshed };
+    const expected = { ...input, ...reviewed };
+    const result = polishReviewedEventCopy(Object.freeze(input));
+    assert.deepEqual(result, expected);
+    assert.deepEqual(polishReviewedEventCopy(result), expected);
+    assert.deepEqual(polishReviewedEventCopy({ ...result, blurb: refreshed.blurb }), expected);
+    assert.deepEqual(polishReviewedEventCopy({ ...input, description: polishDescription(input.description) }), expected);
+    assert.equal(walkUpSupportedByEventText(result), walkUpSupportedByEventText(input));
+    assert.equal(registrationFromInstructions(result.description), registrationFromInstructions(input.description));
+
+    // The event page folds descriptions that open with the preview's first 40 characters.
+    if (input.blurb.startsWith(input.description.slice(0, 40))) {
+      assert.ok(result.blurb === result.description || !result.blurb.startsWith(result.description.slice(0, 40)));
+      assert.equal(result.description, input.description);
+    }
+    if (reviewed.description) assert.equal(result.description.split(event.attendanceNote).length, 2);
+    const changes = [{ source: "Elsewhere" }, { description: "New program details." }];
+    if (reviewed.description || event.source === "Environmental Volunteers") {
+      changes.push({ attendanceNote: undefined }, { attendanceNote: "New instructions." });
+    } else {
+      changes.push({ blurb: "New preview." });
+    }
+    for (const change of changes) {
+      const updated = { ...input, ...change };
+      assert.deepEqual(polishReviewedEventCopy(updated), updated);
+    }
+  });
+}
+
+test("later attendance limits, appointment contacts and booking instructions take precedence", () => {
+  const listing = title => {
+    const { event, refreshed } = visitDetails.find(row => row.event.title === title);
+    return { ...event, ...refreshed };
+  };
+  const help = listing("Tech Mentor: One-on-One Computer Help");
+  const contact = help.description.replace("408-808-3075", "408-555-0100").replace("sarah.kishler@sjlibrary.org", "tech@example.org");
+  const updated = polishReviewedEventCopy({ ...help, description: contact });
+  assert.match(updated.description, /tech@example\.org or call 408-555-0100/);
+  assert.equal(updated.description.match(/4:30/g).length, 1);
+  for (const [title, before, after] of [
+    [help.title, "4:30 p.m.", "4:15 p.m."],
+    ["Mahjong Club", "Drop-ins are welcome if space is available.", "No drop-ins."],
+    ["CEEF & CUSD Run for Great Schools 5K + Kids Dash", "ages 5", "ages 6"],
+    ["Mini Makers", "No registration is required.", "Registration is required."],
+    ["Baby Bouncers Lapsit for Prewalkers", "12 months", "10 months"],
+    ["Free Disposal Day", "Bring proof of residency", "No proof of residency is needed"],
+  ]) {
+    const entry = listing(title);
+    const changed = { ...entry, description: entry.description.replace(before, after) };
+    assert.notEqual(changed.description, entry.description);
+    assert.deepEqual(polishReviewedEventCopy(changed), changed);
+  }
+  const makers = listing("Mini Makers");
+  assert.match(polishReviewedEventCopy({ ...makers, description: makers.description.replace("30 children", "24 children") }).blurb, /Up to 24 children/);
+});
+
 test("the bookstore workshop preview leads with the age in the supplied copy", () => {
   const event = {
     source: "Linden Tree Books", title: "Dried Flower Ornament Workshop, ages 8+", registration: "required",
@@ -1700,7 +1759,13 @@ test("verified attendance notes appear once after fresh and retained listings pa
     assert.equal(verified.attendanceNote, row.reviewed);
     assert.deepEqual(applyVerifiedEventFacts(verified), verified);
     const retained = applyVerifiedEventFacts({ ...original, attendanceNote: row.refreshed });
-    assert.deepEqual(polishReviewedEventCopy(retained), verified);
+    // The computer help description now includes the verified note verbatim.
+    const companion = visitDetails.find(item => item.reviewed.description && item.event.source === verified.source
+      && item.event.attendanceNote === verified.attendanceNote && item.refreshed.description === verified.description);
+    const expected = companion ? { ...verified, description: companion.reviewed.description } : verified;
+    assert.deepEqual(polishReviewedEventCopy(verified), expected);
+    assert.deepEqual(polishReviewedEventCopy(retained), expected);
+    assert.deepEqual(applyVerifiedEventFacts(expected), expected);
   }
 });
 

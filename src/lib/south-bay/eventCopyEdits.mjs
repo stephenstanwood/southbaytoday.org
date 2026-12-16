@@ -15908,6 +15908,80 @@ export function isTitleOnlyDescription(title, description) {
   return Boolean(normalize(title)) && normalize(title) === normalize(description);
 }
 
+// Cards show the preview and attendance note. The detail page suppresses a
+// second copy of the note only when the description includes it verbatim.
+function alignVisitInstructions(next) {
+  const { source, venue, title, attendanceNote, description, blurb } = next;
+  if (typeof description !== "string" || typeof attendanceNote !== "string") return;
+  if (source === "San Jose Public Library" && venue === "East SJ Carnegie Library"
+      && title === "Tech Mentor: One-on-One Computer Help" && next.registration === "none"
+      && attendanceNote === "Appointments are optional. Walk-ins are welcome between 3 and 4:30 PM if space is available.") {
+    next.description = description.replace(
+      /Appointments are optional and can start anytime between 3 p\.m\. and 4:30 p\.m\. To request a time, (email [^.!?]+ at \S+@\S+ or call \d{3}-\d{3}-\d{4}\.) Walk-ins are welcome between 3 p\.m\. and 4:30 p\.m\. as space allows\./,
+      attendanceNote + " To request an appointment starting between those times, $1",
+    );
+  }
+  if (source === "San Jose Public Library" && venue === "Seven Trees Library" && title === "Mahjong Club"
+      && ["required", "closed", "full"].includes(next.registration)
+      && attendanceNote === "The library allows drop-ins if space is available.") {
+    next.description = description.replace(
+      "This program is suitable for adults and seniors. Free. Advance registration is required to reserve a spot. Drop-ins are welcome if space is available.",
+      "This free program is suitable for adults and seniors. Advance registration is required to reserve a spot. " + attendanceNote,
+    );
+  }
+  if (source === "City Newsletter" && title === "CEEF & CUSD Run for Great Schools 5K + Kids Dash"
+      && attendanceNote === "The Kids Dash is for children age 5 and younger.") {
+    const opening = "Families can run or walk the 5K. " + attendanceNote;
+    next.description = description.replace(/^Families can run or walk the 5K, and children ages 5 and younger can join the Kids Dash\./, opening);
+    if (next.description.startsWith(opening)
+        && blurb === "Run or walk the 5K at Homestead High School. There's also a Kids Dash for ages 5 and younger, plus sponsor booths and awards.") {
+      next.blurb = blurb.replace(" for ages 5 and younger", "");
+    }
+  }
+  if (source === "Environmental Volunteers" && title === "Baylands Explorations: Guided Nature Walks for Ages 6+"
+      && attendanceNote.includes("For ages 6 and up.") && blurb === description + " This walk is for ages 6 and up.") {
+    next.blurb = description;
+  }
+}
+
+// The page folds descriptions that start like the preview. Give these
+// previews a distinct lead so readers also see schedules, contacts and limits.
+function clarifyVisitPreviews(next) {
+  const { source, title, description, blurb } = next;
+  if (typeof description !== "string" || typeof blurb !== "string") return;
+  if (source === "Santa Clara County Library" && title === "Mini Makers"
+      && blurb === "Children ages 2–5 can practice fine motor skills at three activity stations. No registration is required.") {
+    const limit = description.match(/^Children ages 2–5 can practice fine motor skills at three stations\. Space is limited to (\d+) children\. No registration is required\./);
+    if (limit) next.blurb = "Up to " + limit[1] + " children ages 2–5 can practice fine motor skills at three stations. No registration is required.";
+  }
+  if (source === "Santa Clara County Library" && title === "Baby Bouncers Lapsit for Prewalkers"
+      && description.startsWith("Babies up to 12 months old who aren't walking yet can join their caregivers at Baby Bouncers Lapsit on Tuesday mornings.")
+      && blurb === "Babies up to 12 months old who aren't walking yet can join their caregivers on Tuesday for bounces, nursery rhymes, body rhymes, songs, and short picture books.") {
+    next.blurb = "Share songs, rhymes, lap bounces, and picture books with your baby. Tuesday's session is for babies up to 12 months old who aren't walking yet.";
+  }
+  if (source === "San Jose Public Library" && title === "Calabazas Teens Reach Meeting"
+      && description.includes("You can attend without joining the group or registering for the meeting. To log service hours, you must enroll as a volunteer.")
+      && blurb === "Meet other teen volunteers and work on library projects. Enroll as a volunteer to log service hours.") {
+    next.blurb = "Teens can work on library projects without signing up for the meeting. Only enrolled volunteers can log service hours.";
+  }
+  if (source === "Palo Alto City Library" && title === "Rinconada Book Fair"
+      && description.includes("Publishers' presentations start") && description.includes("sell their books at tables")
+      && blurb === "Hear from poets and writers of fiction and nonfiction. Browse their books and talk with the authors about writing.") {
+    next.blurb = "Browse the book tables, talk with local authors about writing, and hear from publishers.";
+  }
+  if (source === "City Newsletter" && title === "Free Disposal Day" && next.registration === "appointment-only"
+      && description.startsWith("Santa Clara residents can drop off") && description.includes("bulky items for free. Appointments are required.")
+      && description.includes(". Bring proof of residency")
+      && blurb === "Santa Clara residents can drop off appliances, e-waste, mattresses, furniture, and other bulky items for free by appointment.") {
+    next.blurb = "Book an appointment to drop off bulky items for free. You'll need proof that you live in Santa Clara.";
+  }
+  // Retained listings can still carry the shorter preview.
+  if (source === "Ticketmaster" && title === "Jurassic Quest – San Jose, CA"
+      && description === blurb + " Choose an entry time when buying tickets.") {
+    next.blurb = description;
+  }
+}
+
 /** Return an event with only its reviewed display-copy phrases repaired.
  * The source-text cache fingerprint must be computed before this display pass:
  * punctuation repairs do not warrant regenerating already source-bound blurbs. */
@@ -16492,5 +16566,7 @@ export function polishReviewedEventCopy(event) {
       && next.blurb === "Learn new tech skills in an interactive group session led by Malhar, a local high school student who helps seniors with technology.") {
     next.blurb = "Practice using Siri or Google Assistant to check the weather, set timers, and make calls. Malhar, a local high school student, leads this group class for older adults.";
   }
+  alignVisitInstructions(next);
+  clarifyVisitPreviews(next);
   return next;
 }
