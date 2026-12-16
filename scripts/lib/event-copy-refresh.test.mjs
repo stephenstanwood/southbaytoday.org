@@ -12,6 +12,30 @@ import { eventSlugBase } from "../../src/lib/south-bay/eventSlug.ts";
 import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFacts.mjs";
 import { correctSccLibraryAccessibilityContact, libraryEventDetails } from "./library-event-details.mjs";
 
+test("cached San José reading previews keep the library's choice of volunteer or staff member", () => {
+  for (const session of [
+    {
+      title: "Reading Buddies", venue: "Rose Garden Library",
+      description: "Students in grades TK–3 can practice reading one-on-one with a trained volunteer or staff member.",
+      blurb: "Pair up with a trained volunteer to read one-on-one and build reading confidence.",
+    },
+    {
+      title: "Reading to Children", venue: "Joyce Ellington Library",
+      description: "In this 30-minute session, a trained volunteer or library staff member reads to children.",
+      blurb: "Bring your kids to a 30-minute reading session led by a trained volunteer at Joyce Ellington Library.",
+    },
+  ]) {
+    const event = { source: "San Jose Public Library", ...session };
+    const reviewed = polishReviewedEventCopy(event);
+    assert.match(reviewed.blurb, /trained volunteer or staff member/);
+    assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
+    for (const change of [{ source: "Other" }, { description: "A trained volunteer reads." }, { blurb: "Read together." }]) {
+      const updated = { ...event, ...change };
+      assert.deepEqual(polishReviewedEventCopy(updated), updated);
+    }
+  }
+});
+
 test("the Kwanzaa exhibit blurb uses King Library's published center name after a cache hit", () => {
   const event = {
     source: "SJSU Events", title: "Kwanzaa: A Celebration of Culture and Tradition",

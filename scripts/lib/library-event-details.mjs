@@ -124,6 +124,13 @@ export function libraryEventCategory(event, entities, inferred) {
   if (only === "Academic Support & Homework Help" && /\bstudy hall$/i.test(title)) return "education";
   if (only === "Entertainment & Recreation" && /^Teen Rubik['’]s Cube Club$/i.test(title)) return "community";
   if (only === "Crafts & Hobbies" && /^Knit & Crochet Club$/i.test(title)) return "community";
+  // Saratoga's drop-in group shares projects. The only workshops mentioned
+  // are past ones that supplied patterns for participants to borrow.
+  if (only === "Crafts, Maker, & DIY" && /^Knit & Crochet Circle @ Saratoga Library$/i.test(title)) {
+    const description = text(event.description || definition.description);
+    if (/\bbring your (?:own )?projects and yarn\b/i.test(description)
+        && /\bpatterns from past workshops\b/i.test(description)) return "community";
+  }
   // Cupertino files its holiday film screening under Entertainment & Recreation.
   if (only === "Entertainment & Recreation" && /^(?:Winter )?Holiday Movie:\s*\S/i.test(title)) return "arts";
   if (only === "Arts & Crafts" || only === "Writing & Poetry") return "arts";
@@ -231,6 +238,13 @@ export function libraryEventDetails(event, entities = {}) {
     ...(requiredMeeting ? [`Players must attend the ${requiredMeeting[1]} meeting to register.`] : []),
   ]);
   let description = stripHtml(String(html).replace(/<!--[^]*?-->/g, ""), { preserveLists: true });
+  // Both January 6 and 13 belong to the same series. Keep the dated times
+  // without inferring a frequency from the conflicting introduction.
+  // https://sccl.bibliocommons.com/events/6b21c34d4f94b82ff0523f4f
+  // https://sccl.bibliocommons.com/events/6b21c34d4f94b82ff0523f50
+  if (event.seriesId === "6b21c34d89c5d52f83607e69") {
+    description = description.replace(/^(Join Saratoga Library['’]s )monthly (knit and crochet circle\.)/i, "$1$2");
+  }
   // The public signup panel is lost after ingestion. Check both sides of
   // Almaden's recurring conflict here so new dates with consistent rules pass through.
   // https://sjpl.bibliocommons.com/v2/events/69f10f4bfb87a3c2e2ac6ffa

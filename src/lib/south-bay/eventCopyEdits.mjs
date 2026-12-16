@@ -16187,6 +16187,21 @@ export function polishReviewedEventCopy(event) {
       && next.blurb === "Play chess and meet other young players in a relaxed drop-in setting for grades K-8.") {
     next.blurb = "Drop in for chess at Milpitas Library. Players in grades K–8 need to know the rules and be able to play on their own.";
   }
+  // Both programs allow a volunteer or staff member. Retain that choice
+  // when an older preview names only a volunteer.
+  // https://sjpl.bibliocommons.com/events/6ac02d1cde300e004517d3d9
+  // https://sjpl.bibliocommons.com/events/69e687f0b6c4ac1fedcda51b
+  if (next.source === "San Jose Public Library"
+      && /\ba trained volunteer or (?:library )?staff member\b/i.test(next.description || "")) {
+    if (next.title === "Reading Buddies"
+        && next.blurb === "Pair up with a trained volunteer to read one-on-one and build reading confidence.") {
+      next.blurb = "Practice reading one-on-one with a trained volunteer or staff member.";
+    }
+    if (next.title === "Reading to Children" && next.venue === "Joyce Ellington Library"
+        && next.blurb === "Bring your kids to a 30-minute reading session led by a trained volunteer at Joyce Ellington Library.") {
+      next.blurb = "A trained volunteer or staff member reads to children at Joyce Ellington Library.";
+    }
+  }
   if (next.source === "San Jose Public Library" && next.title === "Reading to Children"
       && typeof next.description === "string" && typeof next.blurb === "string"
       && (next.description.includes("They are also welcome to practice reading to our volunteer.")

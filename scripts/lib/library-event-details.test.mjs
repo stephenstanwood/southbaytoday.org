@@ -34,6 +34,25 @@ test("library social circles and book discussions keep their subjects before and
   assert.equal(inferCategory("Knit-Alongs", "A class for beginners.", "", "Cupertino Library"), "education");
 });
 
+test("Saratoga's January craft circle is a drop-in meetup with two dated sessions", () => {
+  const entities = { eventTypes: { craft: { name: "Crafts, Maker, & DIY" } } };
+  const definition = {
+    typeIds: ["craft"], title: "Knit & Crochet Circle @ Saratoga Library",
+    description: "<p>Join&nbsp;Saratoga Library's&nbsp;monthly knit and crochet circle. Bring your own projects and yarn. Patterns from past workshops are available. Drop-in, no registration required.</p>",
+  };
+  for (const start of ["2027-01-06T10:30", "2027-01-13T10:30"]) {
+    const event = { seriesId: "6b21c34d89c5d52f83607e69", definition: { ...definition, start } };
+    assert.equal(libraryEventCategory(event, entities, "education"), "community");
+    const { description } = libraryEventDetails(event, entities);
+    assert.match(description, /^Join Saratoga Library's knit and crochet circle\./);
+    assert.match(description, /no registration required/);
+    assert.match(libraryEventDetails({ ...event, seriesId: "other" }).description, /monthly/);
+    const revised = { ...event, description: "Join a monthly workshop for beginners." };
+    assert.equal(libraryEventCategory(revised, entities, "education"), "education");
+    assert.equal(libraryEventDetails(revised).description, revised.description);
+  }
+});
+
 test("the library's children's games stay in Family even when the copy mentions reading or learning", async () => {
   const { inferCategory } = await import("../generate-events.mjs");
   for (const [title, venue, label] of [

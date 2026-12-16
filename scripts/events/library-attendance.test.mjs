@@ -51,6 +51,33 @@ test("the branch rule yields to newer instructions and leaves other sessions alo
   }
 });
 
+test("Alviso robotics signup ends at the start of December 18 instead of 5 PM Pacific", () => {
+  const workshop = {
+    id: "sjpl-6b0f0c3e2c76170041d02b2b", source, venue: "Alviso Library",
+    title: "Robotics Workshop: Presented by Power Beans Foundation",
+    date: "2026-12-19", time: "10:00 AM", registration: "required",
+    registrationClosesBy: "2026-12-19T01:00:00.000Z", description: "Registration is required.",
+  };
+  const cutoff = Date.parse("2026-12-18T00:00:00-08:00");
+  const corrected = registrationAtPublication(workshop, cutoff - 1);
+  assert.equal(corrected.registration, "required");
+  assert.equal(Date.parse(corrected.registrationClosesBy), cutoff);
+  assert.match(corrected.attendanceNote, /midnight between December 17 and 18/);
+  for (const listing of [workshop, corrected]) {
+    assert.deepEqual(registrationAtPublication(listing, cutoff - 1), corrected);
+    assert.deepEqual(registrationAtPublication(listing, cutoff), { ...corrected, registration: "closed" });
+  }
+  for (const change of [
+    { registration: "full" }, { registration: "closed" }, { attendanceStatus: "needs-confirmation" },
+    { registrationClosesBy: "2026-12-18T20:00:00.000Z" }, { attendanceNote: "Call to register." },
+    { description: "Registration is required. Registration closes at noon." },
+    { date: "2026-12-20" }, { time: "11:00 AM" }, { id: "another" },
+  ]) {
+    const changed = { ...workshop, ...change };
+    assert.equal(registrationAtPublication(changed, cutoff), changed);
+  }
+});
+
 test("the December 19 robot maze closes registration at 2 PM Pacific, an hour before class", () => {
   const maze = {
     id: "sjpl-6b219c51c3c08a00336c43fd", source, venue: "Joyce Ellington Library",
