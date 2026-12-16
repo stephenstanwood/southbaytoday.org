@@ -1,6 +1,6 @@
 import {
   confirmMeeting, isClosedSessionMeeting, isConfirmedMeeting, legistarEventBodyName, normalizeMeetingTime,
-  resolvePublicStart, storedMeetings, withFollowingMeeting,
+  legistarMeetingUrl, recentLegistarDenial, resolvePublicStart, storedMeetings, withFollowingMeeting,
 } from "./civic-meetings.mjs";
 import { stripHtml } from "./event-html.mjs";
 import { ptClockString } from "../social/lib/pt-clock.mjs";
@@ -120,6 +120,9 @@ export function isCancelledCalendarSlot(meeting, cancellations) {
 export function retainPublishedMeetings(previous, observed, cancellations, today, { generatedAt, lastStarted } = {}) {
   const clock = generatedAt && normalizeMeetingTime(ptClockString(new Date(generatedAt)));
   const unreplaced = row => isConfirmedMeeting(row) && !isCancelledCalendarSlot(row, cancellations)
+    // A reviewed date has no public time or event ID to distinguish it from
+    // a timed withdrawal on that day. Keep other sessions' matching rules.
+    && !(fromReviewedCalendar(row) && cancellations.some(cancelled => cancelled.date === row.date))
     && !observed.some(meeting => meeting.date === row.date || sameLegistarEvent(meeting, row) || sameCivicClerkEvent(meeting, row));
   const started = row => row.date < today || (row.date === today && clock && row.startTime && row.startTime <= clock);
   const previousRows = storedMeetings(previous);
@@ -134,6 +137,40 @@ export function retainPublishedMeetings(previous, observed, cancellations, today
     retainedDates: slots ? [slots.next, slots.following].filter(row => retained.includes(row)).map(row => row.date) : [],
     ...(latest ? { lastStarted: latest } : {}),
   };
+}
+
+// Reviewed city documents paired with a dated public announcement for each
+// council (ops/mini/data-refresh/README.md). Apply only to the empty snapshot
+// we reviewed, during the original denial. A later refresh can retain, replace
+// or withdraw a slot but can never seed it again from these documents.
+const REVIEWED_CALENDARS = new Map([
+  ["san-jose", {
+    date: "2027-01-12", site: "sanjose", provider: "City of San José 2026–27 council calendar",
+    sourceUrl: "https://legistar.granicus.com/sanjose/attachments/16ba8a02-a6c9-4809-b53e-df37a02a24ac.pdf",
+  }],
+  ["mountain-view", {
+    date: "2027-01-12", site: "mountainview", provider: "City of Mountain View council swearing-in announcement",
+    sourceUrl: "https://content.govdelivery.com/accounts/CAMOUNTAINVIEW/bulletins/431b36b",
+  }],
+]);
+
+export function fromReviewedCalendar(row) {
+  return [...REVIEWED_CALENDARS.values()].some(entry => row.confirmation?.sourceUrl === entry.sourceUrl);
+}
+
+export function reviewedCouncilDate(city, previous, schedule, today, now) {
+  const entry = REVIEWED_CALENDARS.get(city);
+  if (!entry || previous?.generatedAt !== "2026-12-16T04:10:45.686Z" || previous.meetings?.[city]
+      || schedule.meeting || schedule.cancellations?.length || !inCouncilWindow(entry.date, today)) return null;
+  const health = previous.sourceHealth?.[city];
+  const denial = recentLegistarDenial(health, previous.generatedAt, now);
+  if (health?.status !== "error" || health.cancellations?.length || !denial
+      || denial.observedAt !== schedule.legistarDeniedAt || denial.detail !== schedule.detail?.split(" | ", 2).join(" | ")
+      || !isConfirmedMeeting(health.lastStarted) || health.lastStarted.date !== "2026-12-15"
+      || health.lastStarted.bodyName !== "City Council") return null;
+  return calendarMeeting({
+    date: entry.date, startTime: null, bodyName: "City Council", url: legistarMeetingUrl(entry.site, entry.date),
+  }, entry.provider, entry.sourceUrl);
 }
 
 // The adjournment on page 4 of the Dec 8 agenda names the Dec 15 meeting.

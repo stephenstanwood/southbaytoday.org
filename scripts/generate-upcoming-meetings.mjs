@@ -69,6 +69,7 @@ import {
   legistarRecordKey,
   nextAndFollowing,
   retainPublishedMeetings,
+  reviewedCouncilDate,
   sameLegistarEvent,
   santaClaraDecemberSchedule,
 } from "./lib/upcoming-council-calendars.mjs";
@@ -771,9 +772,9 @@ export function cityMeetingOutcome(provider, { meeting, detail, cancellations = 
 // the same bounded index check can flag a new date or a withdrawal.
 export async function withCouncilArchiveCheck(config, outcome, today) {
   const { meeting, health } = outcome;
-  if (config.fetchMunicipalSchedule || health.status !== "error" || (meeting && !health.retainedDates?.length)) return outcome;
+  if (config.fetchMunicipalSchedule || health.status !== "error") return outcome;
   const published = storedMeetings(meeting);
-  const slots = published.filter(slot => health.retainedDates?.includes(slot.date));
+  const slots = published.filter(slot => health.partialCoverage || health.retainedDates?.includes(slot.date));
   const known = [...published, health.lastStarted, ...(health.cancellations ?? [])].filter(Boolean);
   let note;
   try {
@@ -807,6 +808,10 @@ async function main() {
       schedule = { meeting: null, detail: err.message };
     }
     const prior = previous?.meetings?.[city];
+    if (legistar && !legistar.fetchMunicipalSchedule) {
+      const reviewed = reviewedCouncilDate(city, previous, schedule, today, now);
+      if (reviewed) schedule = { ...schedule, meeting: reviewed, partialCoverage: true };
+    }
     if (city === "santa-clara") {
       schedule = santaClaraDecemberSchedule(schedule, prior, today, normalizeMeetingTime(ptClockString(now)));
     }

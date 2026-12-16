@@ -510,7 +510,8 @@ function CityHallPanel({
         {showMeeting && (
           <div className={highlightMeeting ? "city-hall-card city-hall-card--today" : "city-hall-card"}>
             <p className="city-hall-kicker">
-              {highlightMeeting ? "Today" : "Next meeting"}{nextMeeting?.displayDate ? ` · ${nextMeeting.displayDate}` : ""}
+              {highlightMeeting ? "Today" : nextMeeting && calendarNotice ? "Scheduled meeting" : "Next meeting"}
+              {nextMeeting?.displayDate ? ` · ${nextMeeting.displayDate}` : ""}
             </p>
             <h3 className="city-hall-title">{nextMeeting?.bodyName ?? (cityId === "los-gatos" ? "Town Council" : "City Council")}</h3>
             {calendarNotice && <p className="city-hall-notice">{calendarNotice}</p>}
