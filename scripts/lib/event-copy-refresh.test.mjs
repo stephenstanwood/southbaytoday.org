@@ -12,6 +12,73 @@ import { eventSlugBase } from "../../src/lib/south-bay/eventSlug.ts";
 import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFacts.mjs";
 import { correctSccLibraryAccessibilityContact, libraryEventDetails } from "./library-event-details.mjs";
 
+const eventDetails = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-event-details.json", import.meta.url)));
+for (const { event, cached, sourceDescription, reviewed } of eventDetails) {
+  test("show details once for " + event.title + " at " + event.venue, () => {
+    const expected = { ...event, ...(reviewed ?? { blurb: event.description }) };
+    const result = polishReviewedEventCopy(Object.freeze(event));
+    assert.deepEqual(result, expected);
+    assert.deepEqual(polishReviewedEventCopy(result), expected);
+    assert.deepEqual(polishReviewedEventCopy({ ...result, blurb: cached }), expected);
+    assert.deepEqual(polishReviewedEventCopy({
+      ...event, blurb: cached, description: polishDescription(sourceDescription ?? event.description),
+      ...(event.attendanceNote ? { attendanceNote: polishAttendanceNote(event.attendanceNote) } : {}),
+    }), expected);
+    assert.ok(result.blurb === result.description || !result.blurb.startsWith(result.description.slice(0, 40)));
+    assert.equal(walkUpSupportedByEventText(result), walkUpSupportedByEventText(event));
+    assert.equal(registrationFromInstructions(result.description), registrationFromInstructions(event.description));
+    const changes = [{ source: "Another publisher" }, { venue: "Another venue" }, { title: "Another program" },
+      { description: "The organizer has updated the program." }];
+    if (event.title.startsWith("Robotics Workshop")) {
+      assert.equal((result.description + " " + result.attendanceNote).split("Participants need a signed waiver before taking part.").length, 2);
+      changes.push({ attendanceNote: undefined }, { attendanceNote: "Waivers are optional." });
+    } else {
+      changes.push({ blurb: "A new preview." });
+    }
+    if (event.title.startsWith("ESL ")) {
+      changes.push({ registration: "required" }, { attendanceStatus: "needs-confirmation" });
+    }
+    for (const change of changes) {
+      const updated = { ...event, ...change };
+      assert.deepEqual(polishReviewedEventCopy(updated), updated);
+    }
+  });
+}
+
+test("day trip keeps the age, both fares and lunch terms unless the note covers all three", () => {
+  const { event } = eventDetails.find(({ event }) => event.title.startsWith("The Nutcracker:"));
+  const trip = polishReviewedEventCopy(event);
+  assert.equal(trip.description, trip.blurb);
+  assert.match(trip.attendanceNote, /For ages 50 and older\. \$111 for residents or \$139 for nonresidents\. Lunch is not included\./);
+  for (const change of [
+    { registration: undefined }, { attendanceNote: undefined },
+    { attendanceNote: event.attendanceNote.replace("50 and older", "55 and older") },
+    { attendanceNote: event.attendanceNote.replace("$111", "$115") },
+    { description: event.description.replace("$139", "$149") },
+    { description: event.description.replace("Lunch is not included.", "Lunch is included.") },
+    { blurb: event.blurb.replace("50 or older", "55 or older") },
+  ]) {
+    const updated = { ...event, ...change };
+    assert.deepEqual(polishReviewedEventCopy(updated), updated);
+  }
+});
+
+test("revised meeting languages, registration and programs take priority over earlier previews", () => {
+  for (const [venue, before, after] of [
+    ["Berryessa Community Center", "Spanish, Mandarin, and Vietnamese", "Spanish and Vietnamese"],
+    ["Southside Community Center", "Spanish and Vietnamese", "Spanish, Mandarin, and Vietnamese"],
+    ["Los Altos Library", "No registration is required.", "Registration is required."],
+    ["Central Park Library - Sycamore Room", "monthly", "weekly"],
+    ["California Theatre", "100th", "101st"],
+    ["Rancho San Antonio Preserve", "Nancy Weintraub", "Another naturalist"],
+  ]) {
+    const { event } = eventDetails.find(row => row.event.venue === venue);
+    const updated = { ...event, description: event.description.replace(before, after) };
+    assert.notEqual(updated.description, event.description);
+    assert.deepEqual(polishReviewedEventCopy(updated), updated);
+  }
+});
+
 const libraryPreviews = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-library-previews.json", import.meta.url)));
 for (const { event, preview } of libraryPreviews) {
   test("library preview keeps instructions visible once for " + event.title, () => {

@@ -16051,6 +16051,26 @@ export function isTitleOnlyDescription(title, description) {
 function alignVisitInstructions(next) {
   const { source, venue, title, attendanceNote, description, blurb } = next;
   if (typeof description !== "string" || typeof attendanceNote !== "string") return;
+  if (source === "San Jose Public Library" && venue === "Alviso Library"
+      && title === "Robotics Workshop: Presented by Power Beans Foundation"
+      && attendanceNote.endsWith(" Participants need a signed waiver before taking part.")) {
+    next.description = description.replace(
+      "Participants need a signed waiver before taking part. You'll receive the form by email and can also pick up a copy when you arrive.",
+      "You'll receive the waiver form by email and can also pick up a copy when you arrive.",
+    );
+  }
+  if (source === "City Newsletter" && venue === "War Memorial Opera House"
+      && title === "The Nutcracker: San Francisco Ballet Day Trip" && next.registration === "required"
+      && attendanceNote.includes("Confirm the departure point with the Sunnyvale Senior Center. For ages 50 and older. $111 for residents or $139 for nonresidents. Lunch is not included.")) {
+    const trip = 'Join the Sunnyvale Senior Center for a day trip to see San Francisco Ballet perform "The Nutcracker."';
+    // The note carries the age, prices and lunch policy on both surfaces.
+    // A retained description can be paired with the old cached preview.
+    if ((description === trip || description === 'People ages 50 and up can join the Senior Center\'s day trip to see San Francisco Ballet perform "The Nutcracker." The trip costs $111 for residents and $139 for nonresidents. Lunch is not included.')
+        && (blurb === trip || blurb === 'If you\'re 50 or older, join the Senior Center group to see San Francisco Ballet perform "The Nutcracker." Lunch is not included.')) {
+      next.description = trip;
+      next.blurb = trip;
+    }
+  }
   if (source === "San Jose Public Library" && venue === "East SJ Carnegie Library"
       && title === "Tech Mentor: One-on-One Computer Help" && next.registration === "none"
       && attendanceNote === "Appointments are optional. Walk-ins are welcome between 3 and 4:30 PM if space is available.") {
@@ -16159,11 +16179,90 @@ function trimLibraryPreviews(next) {
   }
 }
 
+// These short descriptions either repeat the preview or lose a detail when
+// the page folds their shared opening. Use the full paragraph once, or a
+// distinct lead when the preview adds information. Match both current texts
+// so revised programs, speakers and interpretation options pass through.
+const REVIEWED_PREVIEW_PAIRS = [
+  {
+    source: "Kepler's Books", venue: "Kepler's Books", title: "Heather Cairns with Charlie Ayers",
+    blurb: "Heather Cairns, Google's fourth employee, talks with Charlie Ayers about her early jobs and how she recruited for the company.",
+    description: "Heather Cairns, Google's fourth employee, discusses how a turbulent upbringing and difficult early jobs prepared her to recruit brilliant but immature people.",
+    preview: "Charlie Ayers talks with Heather Cairns about recruiting at Google.",
+  },
+  {
+    source: "San Jose Theaters", venue: "San Jose Civic", title: "Flans - Sin Control Tour 2027",
+    blurb: "See Flans perform on a Thursday night as part of the Sin Control Tour. It's the group's first solo show in ages.",
+    description: "Flans brings its 2027 Sin Control Tour to San Jose for one night. It's the group's first solo show in ages.",
+    preview: "Flans takes the stage at San Jose Civic on Thursday night.",
+  },
+  {
+    source: "Santa Clara County Library", venue: "Los Altos Library", title: "ESL Conversation Club",
+    blurb: "Practice speaking English and meet new people in a supportive group. No registration is required. Basic English is recommended.",
+    description: "Practice speaking English and make new friends in a relaxed, supportive group. No registration is required. You don't have to attend every week. A basic knowledge of English is recommended.",
+  },
+  {
+    source: "Palo Alto City Library", venue: "Rinconada Library", title: "Rinconada Library's Holiday Movie Night: The Polar Express",
+    blurb: "Bring the whole family to watch \"The Polar Express\" on the big screen at Rinconada Library. Pajamas are encouraged.",
+    description: "Families can watch \"The Polar Express\" on the big screen at Rinconada Library's holiday movie night. Pajamas are encouraged.",
+  },
+  {
+    source: "City Newsletter", venue: "Berryessa Community Center", title: "Community Input Meeting on New Parks, Recreation & Neighborhood Services Director",
+    blurb: "Share your feedback in person on San José's search for a new Parks, Recreation, and Neighborhood Services Director. Spanish, Mandarin, and Vietnamese interpretation will be provided.",
+    description: "At this in-person meeting, residents can share their views on San José's search for a new Parks, Recreation, and Neighborhood Services Director. Spanish, Mandarin, and Vietnamese interpretation will be provided.",
+  },
+  {
+    source: "City Newsletter", venue: "Southside Community Center", title: "Community Input Meeting on New Parks, Recreation & Neighborhood Services Director",
+    blurb: "Share your feedback in person on San José's search for a new Parks, Recreation, and Neighborhood Services Director. Spanish and Vietnamese interpretation will be provided.",
+    description: "At this in-person meeting, residents can share their views on San José's search for a new Parks, Recreation, and Neighborhood Services Director. Spanish and Vietnamese interpretation will be provided.",
+  },
+  {
+    source: "City Newsletter", venue: "Central Park Library - Sycamore Room", title: "ESL Book Club",
+    blurb: "Practice reading, speaking, and listening in English as you discuss 'One for the Murphys' by Lynda Mullaly Hunt. No registration is required.",
+    description: "Practice reading, speaking, and listening in English at this monthly book club. The group will discuss 'One for the Murphys' by Lynda Mullaly Hunt. Registration is not required.",
+  },
+  {
+    source: "Midpen Open Space", venue: "Rancho San Antonio Preserve", title: "In Search of Western Leatherwood",
+    blurb: "Join Docent Naturalists Nick Yatsko, Nancy Weintraub, and Annie Guo in search of western leatherwood, a rare shrub that blooms in winter.",
+    description: "Join Docent Naturalists Nick Yatsko, Nancy Weintraub, and Annie Guo to look for western leatherwood. This rare shrub blooms in winter and is found only in the Bay Area.",
+  },
+  {
+    source: "City Newsletter", venue: "The View Teen Center", title: "AfterHours: Teen Takeover",
+    blurb: "Team up with other teens for creative challenges and friendly competition at The View Teen Center. The evening includes music, prizes, and snacks.",
+    description: "Teens team up for creative challenges and friendly competition. The evening includes music, prizes, and snacks.",
+  },
+  {
+    source: "San Jose Theaters", venue: "California Theatre", title: "An Evening with Samara Joy",
+    blurb: "San Jose Jazz presents six-time Grammy-winning vocalist Samara Joy in concert at the California Theatre.",
+    description: "San Jose Jazz presents six-time Grammy-winning vocalist Samara Joy at the California Theatre. The concert marks the 100th anniversary of the theater and the 250th anniversary of San José.",
+  },
+  {
+    source: "City Newsletter", venue: "Carriage House", title: "Peter Asher: Songs and Stories",
+    blurb: "Hear Peter Asher play songs from Peter & Gordon and tell stories from his six-decade music career. Robert Berry and Aubrey Richmond join him.",
+    description: "British Invasion musician Peter Asher performs songs from Peter & Gordon and shares firsthand stories from his six-decade music career. Robert Berry and Aubrey Richmond join him.",
+  },
+  {
+    source: "San Jose Theaters", venue: "Center for the Performing Arts", title: "Allexcited",
+    blurb: "After \"Alex in Wonderland\" and \"Alexperience,\" Alex presents his third musical stand-up special, \"Allexcited.\"",
+    description: "After \"Alex in Wonderland\" and \"Alexperience,\" Alex returns to stages around the world with \"Allexcited,\" his third musical stand-up special.",
+  },
+];
+
 // The page folds descriptions that start like the preview. Give these
 // previews a distinct lead so readers also see schedules, contacts and limits.
 function clarifyVisitPreviews(next) {
   const { source, title, description, blurb } = next;
   if (typeof description !== "string" || typeof blurb !== "string") return;
+  if (!next.registration && !next.attendanceStatus) {
+    const pair = REVIEWED_PREVIEW_PAIRS.find(row => row.source === source && row.venue === next.venue
+      && row.title === title && row.blurb === blurb && row.description === description);
+    if (pair) next.blurb = pair.preview ?? description;
+  }
+  if (source === "Ticketmaster" && next.venue === "San Jose Improv" && title === "Open Mic"
+      && blurb === "Catch the San Jose Improv open mic, usually held on the second Wednesday evening of the month. Check the venue's website to confirm the date."
+      && description === "San Jose Improv usually holds its open mic on the second Wednesday of the month. Check the venue's website to confirm the date.") {
+    next.description = blurb;
+  }
   if (source === "Santa Clara County Library" && title === "Mini Makers"
       && blurb === "Children ages 2–5 can practice fine motor skills at three activity stations. No registration is required.") {
     const limit = description.match(/^Children ages 2–5 can practice fine motor skills at three stations\. Space is limited to (\d+) children\. No registration is required\./);
