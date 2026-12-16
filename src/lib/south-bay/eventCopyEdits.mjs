@@ -16082,6 +16082,83 @@ function alignVisitInstructions(next) {
   }
 }
 
+// Cards pair the preview with the attendance note. Detail pages pair it with
+// the description and fold exact duplicates. Keep each set of instructions
+// in the longer copy only when it is present there on this refresh.
+function trimLibraryPreviews(next) {
+  const { source, venue, title, blurb, description, attendanceNote } = next;
+  if (typeof blurb !== "string" || typeof description !== "string") return;
+
+  if (source === "Palo Alto City Library") {
+    if (venue === "Rinconada Library" && title === "Meditation with Sara"
+        && blurb === "Sara guides a 30-minute seated meditation. All experience levels are welcome."
+        && description === "Sara leads a seated meditation that lasts about 30 minutes. All experience levels are welcome.") {
+      next.blurb = description;
+    }
+    if (venue === "Mitchell Park Library" && title === "Locked in: Teen Finals Study Space!"
+        && blurb === "Use the library's extra study space to prepare for finals. Snacks are available."
+        && description.startsWith("The finals study space in Mitchell Park Library's Midtown Room (first floor) is open to teens only. Snacks are available.")) {
+      next.blurb = "Teens can study for finals in the Midtown Room on the first floor of Mitchell Park Library.";
+    }
+    const photo = " Take a photo of your creation before you leave it at the library.";
+    if (description.startsWith("Build with the library's LEGO bricks." + photo)
+        && ((venue === "College Terrace Library" && title === "LEGO Fridays!"
+            && blurb === "Build with LEGO bricks at Palo Alto's College Terrace Library on Friday afternoons." + photo)
+          || (venue === "Downtown Library" && title === "LEGO Tuesdays!"
+            && blurb === "Build with the library's LEGO bricks on Tuesday afternoons." + photo))) {
+      next.blurb = blurb.slice(0, -photo.length);
+    }
+  }
+
+  if (source === "San Jose Public Library" && venue === "Alviso Library" && title === "Family Fun Night: Bingo & Prizes"
+      && !next.registration && !next.attendanceStatus && !attendanceNote
+      && blurb === "Play several rounds of bingo with your family for a chance to win prizes. Snacks and refreshments are provided.") {
+    const seats = description.match(/Play several rounds of bingo with your family for a chance to win prizes\. Snacks and refreshments will be provided\. Free\. No registration required\. Only (\d+) seats are available\./);
+    if (seats) next.blurb = "Alviso Library has " + seats[1] + " seats for family bingo. No registration is required.";
+  }
+
+  if (source !== "Santa Clara County Library") return;
+  if (venue === "Los Altos Library" && title === "Poetry Open Mic"
+      && blurb === "Hear poems read aloud or share your own at an open mic presented by Poetry Los Altos. You don't have to be a poet to attend."
+      && description === "Share a poem or listen to others read at this open mic presented by Poetry Los Altos. You don't have to be a poet to attend.") {
+    next.blurb = description;
+  }
+  if (venue === "Los Altos Library" && title === "Mixed-Media Earrings Craft"
+      && blurb === "Adults and teens can make mixed-media earrings with local artist Gigi Farmer, who works sustainably. All materials are provided."
+      && description === "Make your own earrings with Gigi Farmer, a local artist who works sustainably. All materials are provided. The program is designed for adults and teens.") {
+    next.blurb = "Teens and adults can make mixed-media earrings with Gigi Farmer.";
+  }
+  if (venue === "Milpitas Library" && title === "Dungeons & Dragons: Winter Campaign"
+      && !next.registration && !next.attendanceStatus && !attendanceNote
+      && blurb === "Players ages 13 and up can join the Dungeons & Dragons campaign. Pick up a premade character sheet or bring your own. Snacks are provided."
+      && description.startsWith("Drop in for the campaign. Pick up a premade character sheet or bring your own. Snacks and refreshments are provided. The campaign is for ages 13 and up. No registration is required.")) {
+    next.blurb = "Players ages 13 and up can join the winter Dungeons & Dragons campaign without registering.";
+  }
+
+  if (!attendanceNote || !description.includes(attendanceNote)) return;
+  if (venue === "Saratoga Library" && title === "Drop-in Tech Help"
+      && blurb === "Get one-on-one help with your laptop, tablet, or phone on a first-come, first-served basis."
+      && attendanceNote === "Bring your tech questions or get help using your laptop, tablet, or cell phone. One-on-one help is available on a first-come, first-served basis. Space and time are limited.") {
+    next.blurb = "Get one-on-one tech help at Saratoga Library.";
+  }
+  if (venue === "Los Altos Library" && title === "Watercolor Workshop for Adults"
+      && blurb === "Paint with watercolors at a workshop for adults. Supplies are provided. No registration is needed, and seating is first come, first served."
+      && attendanceNote === "Join us for a watercolor workshop for adults. All supplies are provided. No registration is needed. Seating is first come, first served. You can't save seats.") {
+    next.blurb = "Adults can try watercolor painting at Los Altos Library.";
+  }
+  if (venue === "Milpitas Library" && title === "Science Fiction and Fantasy Book Club - A Psalm for the Wild-Built by Becky Chambers"
+      && blurb === 'Discuss Becky Chambers\'s "A Psalm for the Wild-Built" with the book club. Sign up and get a copy through the library.'
+      && attendanceNote === 'Sign up and pick up a copy of "A Psalm for the Wild-Built" by Becky Chambers.'
+      && /Read the book before we meet on [^.]+ in the Milpitas Library auditorium\./.test(description)) {
+    next.blurb = "Read the book before the discussion in the Milpitas Library auditorium.";
+  }
+  if (venue === "Woodland Library" && title === "Woodland Adult Book Discussion" && next.registration === "full"
+      && blurb === "Woodland Library's monthly book club for contemporary fiction and nonfiction is full. Email the library to join the waitlist."
+      && attendanceNote.includes(SCCLD_CLUB_WAITLIST)) {
+    next.blurb = "Woodland Library's adult book club has a waitlist.";
+  }
+}
+
 // The page folds descriptions that start like the preview. Give these
 // previews a distinct lead so readers also see schedules, contacts and limits.
 function clarifyVisitPreviews(next) {
@@ -16722,6 +16799,7 @@ export function polishReviewedEventCopy(event) {
     next.blurb = "Practice using Siri or Google Assistant to check the weather, set timers, and make calls. Malhar, a local high school student, leads this group class for older adults.";
   }
   alignVisitInstructions(next);
+  trimLibraryPreviews(next);
   clarifyVisitPreviews(next);
   return next;
 }

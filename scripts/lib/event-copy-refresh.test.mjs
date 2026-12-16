@@ -12,6 +12,57 @@ import { eventSlugBase } from "../../src/lib/south-bay/eventSlug.ts";
 import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFacts.mjs";
 import { correctSccLibraryAccessibilityContact, libraryEventDetails } from "./library-event-details.mjs";
 
+const libraryPreviews = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-library-previews.json", import.meta.url)));
+for (const { event, preview } of libraryPreviews) {
+  test("library preview keeps instructions visible once for " + event.title, () => {
+    const expected = { ...event, blurb: preview };
+    const result = polishReviewedEventCopy(Object.freeze(event));
+    assert.deepEqual(result, expected);
+    assert.deepEqual(polishReviewedEventCopy(result), expected);
+    assert.deepEqual(polishReviewedEventCopy({
+      ...result, blurb: event.blurb, description: polishDescription(event.description),
+      ...(event.attendanceNote ? { attendanceNote: polishAttendanceNote(event.attendanceNote) } : {}),
+    }), expected);
+    // A shared lead suppresses the description on the event page.
+    assert.ok(preview === event.description || !preview.startsWith(event.description.slice(0, 40)));
+    assert.equal(walkUpSupportedByEventText(result), walkUpSupportedByEventText(event));
+    const changes = [
+      { source: "Other library" }, { venue: "Other branch" },
+      { description: "New program details." }, { blurb: "Updated preview." },
+    ];
+    if (event.attendanceNote) changes.push({ attendanceNote: undefined }, { attendanceNote: "New instructions." });
+    for (const change of changes) {
+      const updated = { ...event, ...change };
+      assert.deepEqual(polishReviewedEventCopy(updated), updated);
+    }
+  });
+}
+
+test("library previews defer to revised access, locations and session details", () => {
+  for (const [title, before, after] of [
+    ["Locked in: Teen Finals Study Space!", "first floor", "second floor"],
+    ["Dungeons & Dragons: Winter Campaign", "ages 13 and up", "ages 16 and up"],
+    ["Dungeons & Dragons: Winter Campaign", "No registration is required.", "Registration is required."],
+    ["LEGO Fridays!", "Take a photo of your creation before you leave it at the library.", "You can take your creation home."],
+    ["Family Fun Night: Bingo & Prizes", "No registration required.", "Registration required."],
+    ["Meditation with Sara", "about 30 minutes", "about 45 minutes"],
+  ]) {
+    const { event } = libraryPreviews.find(row => row.event.title === title);
+    const updated = { ...event, description: event.description.replace(before, after) };
+    assert.notEqual(updated.description, event.description);
+    assert.deepEqual(polishReviewedEventCopy(updated), updated);
+  }
+  const { event } = libraryPreviews.find(row => row.event.title === "Family Fun Night: Bingo & Prizes");
+  assert.match(polishReviewedEventCopy({ ...event, description: event.description.replace("30 seats", "24 seats") }).blurb, /24 seats/);
+  for (const title of ["Family Fun Night: Bingo & Prizes", "Dungeons & Dragons: Winter Campaign"]) {
+    const { event: session } = libraryPreviews.find(row => row.event.title === title);
+    for (const change of [{ registration: "required" }, { attendanceStatus: "needs-confirmation" }, { attendanceNote: "Sign up at the desk." }]) {
+      const updated = { ...session, ...change };
+      assert.deepEqual(polishReviewedEventCopy(updated), updated);
+    }
+  }
+});
+
 const visitDetails = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-visit-details.json", import.meta.url)));
 for (const { event, refreshed, reviewed } of visitDetails) {
   test("cards and event pages keep visit details for " + event.title, () => {
