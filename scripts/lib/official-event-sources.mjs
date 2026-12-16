@@ -1,4 +1,5 @@
 import { isClockTime } from "./clock-time.mjs";
+import { addIsoDays, isoDateParts } from "./dates.mjs";
 import { REGISTRATION_FULL, REGISTRATION_REQUIRED } from "../../src/lib/south-bay/eventFilters.mjs";
 
 export function assertOfficialSourceResponse(body, label) {
@@ -146,7 +147,7 @@ function normalizeClock(value) {
 /**
  * Santana Row's card date can describe a whole festival, while its body lists
  * different hours for each day. Keep those dated hours together; never give
- * Saturday Friday's first clock or project a range without dated schedules.
+ * Saturday Friday's first clock. Only expand a range with an explicit weekly rule.
  */
 export function parseSantanaRowOccurrences(dateText, bodyText) {
   const header = plainText(dateText);
@@ -180,16 +181,16 @@ export function parseSantanaRowOccurrences(dateText, bodyText) {
       : /^midnight$/i.test(value || "") ? "12:00 AM" : normalizeClock(value);
     return isClockTime(normalized) ? normalized : null;
   };
+  const minutes = (value) => {
+    const [, hour, minute, meridiem] = value.match(/^(\d+):(\d+) ([AP])M$/);
+    return (Number(hour) % 12 + (meridiem === "P" ? 12 : 0)) * 60 + Number(minute);
+  };
   const occurrenceClocks = (startValue, endValue) => {
     let time = clock(startValue);
     const endTime = clock(endValue);
     if (!time && /^\d{1,2}(?::\d{2})?$/.test(startValue || "")) {
       const suffix = endValue?.match(/([ap]\.?m\.?)$/i)?.[1];
       time = suffix ? clock(`${startValue} ${suffix}`) : null;
-      const minutes = (value) => {
-        const [, hour, minute, meridiem] = value.match(/^(\d+):(\d+) ([AP])M$/);
-        return (Number(hour) % 12 + (meridiem === "P" ? 12 : 0)) * 60 + Number(minute);
-      };
       // "11–1 pm" leaves the first meridiem ambiguous. Omit the occurrence
       // rather than infer an AM start or publish its 1 PM closing time.
       if (!time || !endTime || minutes(time) >= minutes(endTime)) return null;
@@ -208,8 +209,45 @@ export function parseSantanaRowOccurrences(dateText, bodyText) {
     });
   }
 
-  // A multi-day header alone cannot establish each day's opening time.
-  if (/[-–—]\s*(?:[a-z]+\s+)?\d{1,2}/i.test(header)) return [];
+  // A range alone says nothing about daily hours. Accept a single "every"
+  // rule naming each weekday, never a span like Cielo's "Tuesday through
+  // Saturday" or the interval between shows within an evening.
+  if (/[-–—]|\b(?:through|to)\b/i.test(header)) {
+    const range = header.match(new RegExp(
+      String.raw`^(${monthPattern})\s+(\d{1,2})(?:,\s*${year})?\s*[-–—]\s*(?:(${monthPattern})\s+)?(\d{1,2}),\s*${year}$`, "i",
+    ));
+    if (!range) return [];
+    const [, month, day, lastMonth = month, lastDay] = range;
+    const first = isoDate(year, month, Number(day));
+    const last = isoDate(year, lastMonth, Number(lastDay));
+    if (!validDate(first) || !validDate(last) || last < first) return [];
+
+    const rule = text.match(new RegExp(
+      String.raw`\bevery\s+(${weekdayPattern})(?:\s*(?:&|and)\s*(${weekdayPattern}))?` +
+      String.raw`\s+from\s+(${startPattern})\s*(?:[-–—]|to)\s*(${clockPattern})\b` +
+      String.raw`(?:\s+in\s+(${monthPattern}))?(?=\s*(?:$|[.!?]|Learn More\b))`, "i",
+    ));
+    if (!rule) return [];
+    const [, weekday, second, start, end, inMonth] = rule;
+    if (inMonth) {
+      const expected = MONTHS[inMonth.toLowerCase()];
+      if (MONTHS[month.toLowerCase()] !== expected || MONTHS[lastMonth.toLowerCase()] !== expected) return [];
+    }
+    // Another weekday or an exception needs a separately dated schedule.
+    const rest = text.replace(rule[0], "");
+    if (new RegExp(String.raw`\b(?:${weekdayPattern})s?\b`, "i").test(rest)
+      || /\b(?:except|excluding|closed|skipping|cancelled|canceled|no (?:shows?|events?))\b/i.test(rest)) return [];
+    const times = occurrenceClocks(start, end);
+    if (!times?.endTime || minutes(times.time) >= minutes(times.endTime)) return [];
+
+    const named = [weekday.toLowerCase(), second?.toLowerCase()];
+    const occurrences = [];
+    for (let date = first; date <= last; date = addIsoDays(date, 1)) {
+      if (named.includes(weekdays[isoDateParts(date).weekday].toLowerCase())) occurrences.push({ date, ...times });
+    }
+    return occurrences;
+  }
+
   const dateMatch = header.match(new RegExp(String.raw`^(${monthPattern})\s+(\d{1,2})(?:st|nd|rd|th)?\b`, "i"));
   const date = dateMatch ? isoDate(year, dateMatch[1], Number(dateMatch[2])) : null;
   if (!date || !validDate(date)) return [];
