@@ -650,6 +650,27 @@ const civicComedy = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-c
 audits.push(civicComedy);
 const libraryAndHolidayEvents = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-15-library-and-holiday-events.json", import.meta.url)));
 audits.push(libraryAndHolidayEvents);
+const craftsAndHolidayShows = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-15-crafts-and-holiday-shows.json", import.meta.url)));
+audits.push(craftsAndHolidayShows);
+
+test("the museum party keeps the newsletter's capitalization, permalink and admission details", () => {
+  const row = craftsAndHolidayShows.cases.find(row => row.field === "title");
+  const event = { ...row.events[0], source: row.source, city: "san-jose", title: cleanTitle(row.sourceText) };
+  const verified = applyVerifiedEventFacts(event);
+  const edited = polishReviewedEventCopy(verified);
+  assert.equal(edited.title, row.sourceText);
+  assert.equal(eventSlugBase(edited), eventSlugBase(event));
+  assert.deepEqual(edited, { ...verified, title: row.reviewed });
+  assert.deepEqual(applyVerifiedEventFacts({ ...event, title: edited.title }), edited);
+});
+
+test("library copy follows updated volunteer credit, session length and accommodation deadlines", () => {
+  for (const [before, after] of [["$20", "$15"], ["30-minute", "45-minute"], ["7 days", "10 days"]]) {
+    const row = craftsAndHolidayShows.cases.find(row => row.refreshed.includes(before));
+    const updated = { source: row.source, [row.field]: row.refreshed.replace(before, after) };
+    assert.deepEqual(polishReviewedEventCopy(updated), { ...updated, [row.field]: row.reviewed.replace(before, after) });
+  }
+});
 
 test("chair yoga keeps the dates from each listing when a series introduction follows", () => {
   const schedules = libraryAndHolidayEvents.cases.filter(row => row.refreshed.includes("Here are the dates for"));
@@ -3011,7 +3032,7 @@ test("December 11–15 copy survives a second normalization pass and stays with 
   const normalize = { title: cleanTitle, description: polishDescription, attendanceNote: polishAttendanceNote, blurb: text => text };
   for (const row of [
     ...libraryCleanupAndExpo.cases, ...libraryCraftsAndHolidays.cases, ...libraryDatesAndShows.cases, ...robotAuthorAndStage.cases, ...civicComedy.cases,
-    ...libraryAndHolidayEvents.cases,
+    ...libraryAndHolidayEvents.cases, ...craftsAndHolidayShows.cases,
     ...gardenAndLibrary.cases, ...concertsAndTickets.cases, ...trailsAndRegistration.cases,
     ...accessibilityAndStorytime.cases, ...workshopsAndMeetings.cases, ...readingListsAndClasses.cases,
     ...clubsAndClasses.cases, ...readingAndTechHelp.cases, ...readingAndWorkshops.cases,

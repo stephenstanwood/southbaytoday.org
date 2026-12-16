@@ -2734,6 +2734,10 @@ const EDITS = {
         "In this $1-minute session, a trained volunteer or library staff member reads to children and leads activities with music, felt pieces, and fingerplays to help them develop their imaginations and a love of books, reading, and learning.",
       ],
       [
+        "leads activities with music, felt pieces, and fingerplays to help them develop their imaginations and a love of books, reading, and learning.",
+        "leads activities with music, felt pieces, and fingerplays. The activities help children use their imaginations and develop a love of books, reading, and learning.",
+      ],
+      [
         "Children will enjoy a small group interaction with our volunteer. Pre-registration is not required,",
         "A volunteer reads to children in a small group. Pre-registration is not required,",
       ],
@@ -3708,6 +3712,15 @@ const EDITS = {
       ["Knitting, crochet, embroidery, felt, or your latest fiber arts project all are welcome.", "Bring your knitting, crochet, embroidery, felting, or another fiber arts project."],
       ["Ages 8 and up, younger children are welcome with adult supervision.", "The program is for ages 8 and up. Younger children are welcome with adult supervision."],
       [
+        "Come join our fiber craft society! Work on your own project, start something new, or learn the basics with help from our knowledgeable volunteer. " +
+          "Bring your knitting, crochet, embroidery, felting, or another fiber arts project.",
+        "Bring a fiber arts project or start a new one. You can knit, crochet, embroider, or work with felt. A volunteer can help you learn the basics.",
+      ],
+      [
+        "Younger children are welcome with adult supervision. All skill levels welcome.",
+        "Younger children can join with adult supervision. All skill levels are welcome.",
+      ],
+      [
         "Get ready to celebrate Thanksgiving by attending our Thanksgiving storytime at the library. Children can immerse themselves in Thanksgiving stories and festive fun. Storytime is designed to accommodate a mix of ages and invites the entire family to participate in early literacy activities such as stories, songs, rhymes, fingerplays, and movement activities. Storytime is a fun and interactive experience for the whole family that promotes the joys of reading and learning for all ages. This program is geared for children of all ages and their parents/caregivers! This program is developed to align with the Early Education Quality Standards.",
         "Celebrate Thanksgiving with stories at the library. Children of all ages and their families can enjoy stories, songs, rhymes, fingerplays, and movement that build early literacy and encourage a love of reading. The program was developed to align with the Early Education Quality Standards.",
       ],
@@ -3768,6 +3781,10 @@ const EDITS = {
           "Participants will work in teams to build their robots, program them, and showcase their robot in a friendly competition towards the end of the program.",
         "participants will learn the principles of robot design and engineering, along with teamwork and collaboration skills. " +
           "Teams will build VEX V5RC robots, program them with VEXcode, and showcase them in a friendly competition near the end.",
+      ],
+      [
+        "participants will learn the principles of robot design and engineering, along with teamwork and collaboration skills.",
+        "participants will practice teamwork as they learn the principles of robot design and engineering.",
       ],
       [
         "Requirements: Lunch is scheduled in the middle from noon to 12:30 p.m. Please bring your own lunch. A signed waiver will be required before participating in this program. Copies will be emailed and available upon arrival.",
@@ -6779,6 +6796,14 @@ const EDITS = {
         "Paint a handmade winter greeting card in a watercolor workshop led by local artist Kristina Eng.",
         "Paint a winter greeting card in watercolor with local artist Kristina Eng.",
       ],
+      [
+        "Paint winter botanicals with local artist Kristina Eng, practicing simple shapes, bright colors, and easy watercolor techniques for snowy landscapes and evergreen branches.",
+        "Paint snowy landscapes and evergreen branches with local artist Kristina Eng. Use simple shapes, bright colors, and basic watercolor techniques.",
+      ],
+      [
+        /Volunteer with your family to help keep King Library clean and welcoming, earning credit toward library fines at (\$\d+(?:\.\d{2})?) per hour\./g,
+        "Volunteer with your family to keep King Library clean and welcoming. Each hour earns you $1 in credit toward library fines.",
+      ],
       ["one-on-one or small group storytime", "one-on-one or small-group storytime"],
       [
         "Shop a large collection of used books at the King Library's fundraising book sale, cash or card accepted.",
@@ -8801,6 +8826,10 @@ const EDITS = {
           "Children must come with a responsible adult who will craft with them.",
         "The library provides materials for a self-guided art project. What you'll make is a surprise. " +
           "A responsible adult must accompany children and take part in the activity.",
+      ],
+      [
+        "Bring your own projects and yarn, ask questions, receive help, give help, share ideas, and meet new people!",
+        "Bring your projects and yarn. Meet other knitters and crocheters, ask questions, share ideas, and help each other.",
       ],
       [
         "We'll meet in the Orchard Room unless notified otherwise. It is located towards the back of the children's area. " +
@@ -12303,6 +12332,7 @@ const EDITS = {
   },
   "City Newsletter": {
     title: [
+      [/^Tech at Nite: Snowed in Party$/g, "Tech at Nite: Snowed In Party"],
       [/^Digital Literacy Course with Tech Exchange \((\d+)-part series\)$/g, "Digital Literacy Course with Tech Exchange ($1-Part Series)"],
       [/^Kid's Career Fair: Academic Pathways Initiative$/g, "Kids' Career Fair: Academic Pathways Initiative"],
       [/^Bookpage Ornament Workshop$/g, "Book Page Ornament Workshop"],
@@ -12974,6 +13004,10 @@ const EDITS = {
       [
         "Catch trumpeter Ross Eustis on a Saturday night set in the SJZ Break Room, where a San Jose Jazz grant recipient presents his new work.",
         "Trumpeter Ross Eustis, a San Jose Jazz grant recipient, performs his new work Saturday night at the SJZ Break Room.",
+      ],
+      [
+        "Watch a holiday variety show of acrobatics and feats of strength set to Christmas classics.",
+        "Christmas classics accompany acrobatics and feats of strength in this holiday variety show.",
       ],
       [
         "Sip craft beverages, try hands-on science workshops, and dance to local DJ sets among the exhibits at this adults-only, 21+ evening event.",
