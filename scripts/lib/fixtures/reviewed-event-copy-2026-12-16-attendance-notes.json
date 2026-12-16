@@ -1,0 +1,257 @@
+{
+  "baseRevision": "d2dad863ef0278eeb02fc1fe5c8cc9aa9666abb2",
+  "cases": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Need help with 3D printing or want hands-on practice? This guided session helps beginners build confidence using a 3D printer. It's also a chance to practice if you've taken the library's 3D Design & Printing workshop. You can print a simple model under supervision. If you don't have a design, you can choose a free one from Thingiverse or a similar site. Each print uses a single color of PLA filament chosen by the program lead. Your design must take no more than 1 hour and 45 minutes to print. If you're unsure how long your design will take to print, email cz.sjpl@sjlibrary.org. All designs must be compatible with the Creality K1C printer. The program lead decides whether a design can be printed. SJPL reserves the right to refuse any print request. Each person is limited to one appointment per month.",
+      "reviewed": "Need help with 3D printing or want hands-on practice? This guided session helps beginners build confidence using a 3D printer. It's also a chance to practice if you've taken the library's 3D Design & Printing workshop. You can print a simple model under supervision. If you don't have a design, you can choose a free one from Thingiverse or a similar site. Each print uses a single color of PLA filament chosen by the program lead. Your design must take no more than 1 hour and 45 minutes to print. If you're unsure how long your design will take to print, email cz.sjpl@sjlibrary.org. All designs must be compatible with the Creality K1C printer. The program lead decides whether a design can be printed. SJPL reserves the right to refuse any print request.",
+      "requiresText": {
+        "field": "attendanceNote",
+        "text": "One appointment per month per person."
+      },
+      "events": [
+        {
+          "id": "sjpl-6ad7b5ac377296003a4d47ec",
+          "title": "3D Printing One-on-One Appointment",
+          "venue": "Calabazas Library",
+          "url": "https://sjpl.bibliocommons.com/events/6ad7b5ac377296003a4d47ec",
+          "date": "2026-12-16",
+          "time": "4:45 PM",
+          "endTime": "6:45 PM",
+          "registration": "closed",
+          "registrationClosesBy": "2026-12-16T00:45:00.000Z",
+          "attendanceStatus": null,
+          "attendanceNote": "One appointment per month per person. Registration closed on December 15."
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "attendanceNote",
+      "refreshed": "No registration is required. Space is limited, with spots available on a first-come, first-served basis. Parents, grandparents, and caregivers must stay in the room with children under ten.",
+      "reviewed": "Parents, grandparents, and caregivers must stay in the room with children under ten. No registration is required. Space is limited, with spots available on a first-come, first-served basis.",
+      "events": [
+        {
+          "id": "sccl-6a55401ddee4ff5300c938aa",
+          "title": "LEGO Club",
+          "venue": "Saratoga Library",
+          "url": "https://sccl.bibliocommons.com/events/6a55401ddee4ff5300c938aa",
+          "date": "2026-12-16",
+          "time": "4:00 PM",
+          "endTime": "5:00 PM"
+        },
+        {
+          "id": "sccl-6aebb7a6fb96d55bb888d365",
+          "title": "LEGO Club",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/events/6aebb7a6fb96d55bb888d365",
+          "date": "2026-12-17",
+          "time": "4:00 PM",
+          "endTime": "5:30 PM"
+        },
+        {
+          "id": "sccl-6aebb7a6fb96d55bb888d366",
+          "title": "LEGO Club",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/events/6aebb7a6fb96d55bb888d366",
+          "date": "2027-01-07",
+          "time": "4:00 PM",
+          "endTime": "5:30 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "attendanceNote",
+      "refreshed": "Admission is free, and space is limited. Tickets are available at the desk 30 minutes before the program. Everyone attending must be present to get a ticket. First-time participants must sign a waiver.",
+      "reviewed": "Admission is free, but space is limited. Tickets are available at the desk 30 minutes before the class. Everyone attending must be present to get a ticket. First-time participants must sign a waiver.",
+      "requiresText": {
+        "field": "description",
+        "text": "Admission is free, but space is limited. Tickets are available at the desk 30 minutes before the class. Everyone attending must be present to get a ticket. First-time participants must sign a waiver."
+      },
+      "events": [
+        {
+          "id": "sjpl-6aa49028101eb7003f2f6e05",
+          "title": "Line Dancing for Beginners / Improvers",
+          "venue": "Calabazas Library",
+          "url": "https://sjpl.bibliocommons.com/events/6aa49028101eb7003f2f6e05",
+          "date": "2026-12-17",
+          "time": "1:30 PM",
+          "endTime": "2:30 PM",
+          "description": "Volunteer instructor Audrey Chen leads indoor line dancing classes set to music. Classes meet on Thursdays from 1:30 PM to 2:30 PM. September: 3, 10, 17, 24; October: 1, 8, 15, 22, 29; November: 5, 12, 19; December: 3, 10, 17. Admission is free, but space is limited. Tickets are available at the desk 30 minutes before the class. Everyone attending must be present to get a ticket. First-time participants must sign a waiver."
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "attendanceNote",
+      "refreshed": "Admission is free, but space is limited. Tickets are available at the desk 30 minutes before the program starts. Everyone attending needs a ticket and must be present to get one.",
+      "reviewed": "Admission is free, but space is limited. Tickets are available at the desk 30 minutes before the program starts. Everyone attending, regardless of age, needs a ticket and must be present to get one.",
+      "requiresText": {
+        "field": "description",
+        "text": "Admission is free, but space is limited. Tickets are available at the desk 30 minutes before the program starts. Everyone attending, regardless of age, needs a ticket and must be present to get one."
+      },
+      "events": [
+        {
+          "id": "sjpl-6a985ab9b20478002997812d",
+          "title": "Junior STEAM Club",
+          "venue": "Calabazas Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a985ab9b20478002997812d",
+          "date": "2026-12-17",
+          "time": "4:30 PM",
+          "endTime": "5:15 PM",
+          "description": "Young scientists and their caregivers explore robotics, engineering, and science through a new hands-on STEAM activity each Thursday afternoon. Try \"Shapes\" on December 3, \"Code & Go Robot Mice\" on December 10, and \"Gingerbread Architecture\" on December 17. There are no sessions on December 24 or 31 because of winter break. The activities are suitable for ages 3 to 7. To prevent overcrowding, the library offers identical sessions at 3:30, 4:30, and 5:30 p.m. Admission is free, but space is limited. Tickets are available at the desk 30 minutes before the program starts. Everyone attending, regardless of age, needs a ticket and must be present to get one."
+        },
+        {
+          "id": "sjpl-6a985ab9b20478002997812c",
+          "title": "Junior STEAM Club",
+          "venue": "Calabazas Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a985ab9b20478002997812c",
+          "date": "2026-12-17",
+          "time": "3:30 PM",
+          "endTime": "4:15 PM",
+          "description": "Young scientists and their caregivers explore robotics, engineering, and science through a new hands-on STEAM activity each Thursday afternoon. Try \"Shapes\" on December 3, \"Code & Go Robot Mice\" on December 10, and \"Gingerbread Architecture\" on December 17. There are no sessions on December 24 or 31 because of winter break. The activities are suitable for ages 3 to 7. To prevent overcrowding, the library offers identical sessions at 3:30, 4:30, and 5:30 p.m. Admission is free, but space is limited. Tickets are available at the desk 30 minutes before the program starts. Everyone attending, regardless of age, needs a ticket and must be present to get one."
+        },
+        {
+          "id": "sjpl-6a985ab9b20478002997812e",
+          "title": "Junior STEAM Club",
+          "venue": "Calabazas Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a985ab9b20478002997812e",
+          "date": "2026-12-17",
+          "time": "5:30 PM",
+          "endTime": "6:15 PM",
+          "description": "Young scientists and their caregivers explore robotics, engineering, and science through a new hands-on STEAM activity each Thursday afternoon. Try \"Shapes\" on December 3, \"Code & Go Robot Mice\" on December 10, and \"Gingerbread Architecture\" on December 17. There are no sessions on December 24 or 31 because of winter break. The activities are suitable for ages 3 to 7. To prevent overcrowding, the library offers identical sessions at 3:30, 4:30, and 5:30 p.m. Admission is free, but space is limited. Tickets are available at the desk 30 minutes before the program starts. Everyone attending, regardless of age, needs a ticket and must be present to get one."
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "attendanceNote",
+      "refreshed": "This program is specifically for teens ages 13-18.",
+      "reviewed": "This program is for teens ages 13–18.",
+      "events": [
+        {
+          "id": "sjpl-6b11b4cf7241dc0947e61e34",
+          "title": "Teens Reach Crafternoon: Ornament Decorating",
+          "venue": "Biblioteca Latinoamericana Branch Library",
+          "url": "https://sjpl.bibliocommons.com/events/6b11b4cf7241dc0947e61e34",
+          "date": "2026-12-17",
+          "time": "4:00 PM",
+          "endTime": "5:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "City of Cupertino",
+      "field": "attendanceNote",
+      "refreshed": "All attendees must register. Children must be accompanied by an adult.",
+      "reviewed": "Everyone must register. Children must be accompanied by an adult.",
+      "events": [
+        {
+          "id": "db16d19d3bfe",
+          "title": "Join-A-Ranger: Night Hike and Flashlight Tour",
+          "venue": "McClellan Ranch Preserve",
+          "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Join-A-Ranger-Night-Hike-and-Flashlight-Tour",
+          "date": "2026-12-18",
+          "time": "6:00 PM",
+          "endTime": "7:30 PM",
+          "registration": "required"
+        },
+        {
+          "id": "65d33214a341",
+          "title": "Join-A-Ranger: Night Hike and Flashlight Tour",
+          "venue": "McClellan Ranch Preserve",
+          "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Join-A-Ranger-Night-Hike-and-Flashlight-Tour",
+          "date": "2027-01-15",
+          "time": "6:00 PM",
+          "endTime": "7:30 PM",
+          "registration": "required"
+        },
+        {
+          "id": "050024f32ebb",
+          "title": "Join-A-Ranger: Night Hike and Flashlight Tour",
+          "venue": "McClellan Ranch Preserve",
+          "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Join-A-Ranger-Night-Hike-and-Flashlight-Tour",
+          "date": "2027-02-19",
+          "time": "6:00 PM",
+          "endTime": "7:30 PM",
+          "registration": "required"
+        },
+        {
+          "id": "5a6479cad9c6",
+          "title": "Join-A-Ranger: Night Hike and Flashlight Tour",
+          "venue": "McClellan Ranch Preserve",
+          "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Join-A-Ranger-Night-Hike-and-Flashlight-Tour",
+          "date": "2027-03-05",
+          "time": "6:30 PM",
+          "endTime": "8:00 PM",
+          "registration": "required"
+        }
+      ]
+    }
+  ],
+  "paired": [
+    {
+      "event": {
+        "id": "sjpl-6aea769c377296003a50de3f",
+        "title": "ESL Class for Beginners (Level 0-1) / Clase de inglés para principiantes (Nivel 0-1)",
+        "venue": "Educational Park Library",
+        "url": "https://sjpl.bibliocommons.com/events/6aea769c377296003a50de3f",
+        "date": "2026-12-17",
+        "time": "1:00 PM",
+        "endTime": "2:30 PM",
+        "registration": "required",
+        "source": "San Jose Public Library"
+      },
+      "refreshed": {
+        "description": "Learn everyday English words and basic grammar in a friendly, inclusive classroom. Read simple texts and write short sentences to build confidence in English. You must complete an assessment and register before class. ¡Comienza tu camino para aprender inglés en un ambiente amigable e inclusivo! Aprende vocabulario en inglés para la vida diaria y conceptos básicos de gramática. Lee textos sencillos y escribe oraciones básicas para ganar confianza al usar el inglés. El cupo es limitado. Debes completar una evaluación e inscribirte antes de la clase.",
+        "attendanceNote": "Register now—space is limited! Previous assessment and registration are required."
+      },
+      "reviewed": {
+        "description": "Learn everyday English words and basic grammar in a friendly, inclusive classroom. Read simple texts and write short sentences to build confidence in English. Space is limited. You must complete an assessment and register before class. ¡Comienza tu camino para aprender inglés en un ambiente amigable e inclusivo! Aprende vocabulario en inglés para la vida diaria y conceptos básicos de gramática. Lee textos sencillos y escribe oraciones básicas para ganar confianza al usar el inglés. El cupo es limitado. Debes completar una evaluación e inscribirte antes de la clase.",
+        "attendanceNote": "Space is limited. You must complete an assessment and register before class."
+      }
+    },
+    {
+      "event": {
+        "id": "sccl-69125e74a18afa0c612acfec",
+        "title": "Teatime Book Chatter",
+        "venue": "Saratoga Library",
+        "url": "https://sccl.bibliocommons.com/events/69125e74a18afa0c612acfec",
+        "date": "2026-12-17",
+        "time": "1:00 PM",
+        "endTime": "2:00 PM",
+        "source": "Santa Clara County Library"
+      },
+      "refreshed": {
+        "description": "Teatime Book Chatter meets at Saratoga Library on the third Thursday of each month. The group will discuss \"Theo of Golden\" by Allen Levi. Register and pick up a copy at the library's Adult Reference Desk. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+        "attendanceNote": "Sign up and pick up a copy at Saratoga Library's Adult Reference Desk."
+      },
+      "reviewed": {
+        "description": "Teatime Book Chatter meets at Saratoga Library on the third Thursday of each month. The group will discuss \"Theo of Golden\" by Allen Levi. Sign up and pick up a copy at Saratoga Library's Adult Reference Desk. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+        "attendanceNote": "Sign up and pick up a copy at Saratoga Library's Adult Reference Desk."
+      }
+    },
+    {
+      "event": {
+        "id": "sccl-6ad51370a66d123e2bd51450",
+        "title": "Mystery Monday Book Club",
+        "venue": "Saratoga Library",
+        "url": "https://sccl.bibliocommons.com/events/6ad51370a66d123e2bd51450",
+        "date": "2027-01-04",
+        "time": "7:00 PM",
+        "endTime": "8:00 PM",
+        "source": "Santa Clara County Library"
+      },
+      "refreshed": {
+        "description": "Saratoga Library's Mystery Book Club meets on the first Monday of each month. The club will discuss \"Hot Wings and Homicide\" by Carmela Dutra. Dutra will join the group to talk about her Food Truck Mysteries series and how she writes cozy mysteries. Sign up and pick up a copy at the library's Adult Reference Desk. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+        "attendanceNote": "Sign up and pick up a copy at Saratoga Library's Adult Reference Desk."
+      },
+      "reviewed": {
+        "description": "Saratoga Library's Mystery Book Club meets on the first Monday of each month. The club will discuss \"Hot Wings and Homicide\" by Carmela Dutra. Dutra will join the group to talk about her Food Truck Mysteries series and how she writes cozy mysteries. Sign up and pick up a copy at Saratoga Library's Adult Reference Desk. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+        "attendanceNote": "Sign up and pick up a copy at Saratoga Library's Adult Reference Desk."
+      }
+    }
+  ]
+}

@@ -38,6 +38,7 @@ const SCCLD_BOOK_CREDIT_EDITS = [
   [/\bSita Mac Millan\b/g, "Sita MacMillan"],
 ];
 const SCCLD_CLUB_WAITLIST = "The club is full. Email the library to join the waitlist.";
+const SCCLD_SARATOGA_BOOK_PICKUP = "Sign up and pick up a copy at Saratoga Library's Adult Reference Desk.";
 const SCCLD_BOOK_DISCUSSION_EDITS = [
   [/\bcopy of (Parable of the Talents|A Psalm for the Wild-Built) by /g, 'copy of "$1" by '],
   [
@@ -60,6 +61,9 @@ const SCCLD_BOOK_DISCUSSION_EDITS = [
 
 const LIBRARY_CAPACITY_EDIT = ["Free, with limited capacity.", "Admission is free, but space is limited."];
 const LIBRARY_GRADE_RANGE_EDIT = [/\bgrades K-(\d{1,2})\b/g, "grades K–$1"];
+const SJPL_TEEN_AGE_EDIT = [/This program is specifically for teens ages (\d+)[-–](\d+)\./g, "This program is for teens ages $1–$2."];
+const SJPL_ESL_REQUIREMENTS = "You must complete an assessment and register before class.";
+const SJPL_ESL_NOTE = "Space is limited. " + SJPL_ESL_REQUIREMENTS;
 const SJPL_STORYTIME_CAREGIVER_EDIT = [
   "A parent/caregiver must accompany the child for all the sessions. Due to limited seating, we request that only 1 caregiver per child attend.",
   "A parent or caregiver must accompany each child at every session. Because seating is limited, the library asks that only 1 caregiver attend per child.",
@@ -522,6 +526,8 @@ function appendedNoteEdits(original, reviewed) {
   ];
 }
 
+const CUPERTINO_HIKE_SIGNUP = "Everyone must register. Children must be accompanied by an adult.";
+
 const EDITS = {
   "The Tech Interactive": {
     title: [
@@ -947,6 +953,8 @@ const EDITS = {
       [/^BY APPOINTMENT ONLY$/g, "By appointment only."],
       ["15 minutes. (A little longer session may", "15 minutes. (A slightly longer session may"],
       ...SJPL_READING_SESSION_EDITS,
+      SJPL_TEEN_AGE_EDIT,
+      ["Register now—space is limited! Previous assessment and registration are required.", SJPL_ESL_NOTE],
       ["Register now—space is limited! Registration required.", "Space is limited. Registration is required."],
       ["Availability of Reading Buddies is on a first-come, first-served basis.", "Sessions are available on a first-come, first-served basis."],
       ["Drop ins permitted but priority is given", "Drop-ins are permitted, but priority is given"],
@@ -5875,7 +5883,7 @@ const EDITS = {
       ],
       [
         /Previous assessment and registration are required\.(?= ¡Comienza tu camino para aprender inglés )/g,
-        "You must complete an assessment and register before class.",
+        SJPL_ESL_REQUIREMENTS,
       ],
       [
         "Practica la lectura de textos sencillos y la escritura de oraciones básicas para usar el inglés con más confianza. El cupo es limitado. Se requieren una evaluación y una inscripción previas.",
@@ -6532,7 +6540,7 @@ const EDITS = {
         "Bảng Hình Dung Về Những Ngày Nghỉ Lễ Mùa Đông Thứ Bảy, ngày 19 tháng 12 năm 2026 từ 3 đến 4:30 giờ chiều Trong chương trình này",
         "Bảng hình dung về những ngày nghỉ lễ mùa đông. Thứ Bảy, ngày 19 tháng 12 năm 2026, từ 3 đến 4:30 giờ chiều. Trong chương trình này",
       ],
-      [/This program is specifically for teens ages (\d+)-(\d+)\./g, "This program is for teens ages $1–$2."],
+      SJPL_TEEN_AGE_EDIT,
       [/([Ss]tudents in grades \d+)-(\d+)(?= will use Keynote| can walk in on Saturday)/g, "$1–$2"],
       [/(học sinh lớp \d+)-(\d+)(?= sẽ học cách tạo ảnh ghép kỹ thuật số)/g, "$1–$2"],
     ],
@@ -8544,10 +8552,15 @@ const EDITS = {
       ...SCCLD_BOOK_DISCUSSION_EDITS,
       [
         /^(?:Please visit|Drop by) the Adult Reference Desk at Saratoga Library to (?:register|sign up for the meeting) and pick up a copy of the book\.$/g,
-        "Sign up and pick up a copy at Saratoga Library's Adult Reference Desk.",
+        SCCLD_SARATOGA_BOOK_PICKUP,
       ],
       SCCLD_LOS_ALTOS_STORYTIME_TICKET_EDIT,
       ...SCCLD_NO_REGISTRATION_SPACE_EDITS,
+      // LEGO Club lists the caregiver rule first in the description.
+      [
+        /^(No registration is required\. Space is limited, with spots available on a first-come, first-served basis\.) (Parents, grandparents, and caregivers must stay in the room with children under (?:ten|\d+)\.)$/g,
+        "$2 $1",
+      ],
       ["Registration is not required but space is limited.", "Registration is not required, but space is limited."],
       ["KinderReadiness!", "Kinder Readiness!"],
       ["different themes and hands on activities.", "different themes and hands-on activities."],
@@ -12111,6 +12124,10 @@ const EDITS = {
     ],
     attendanceNote: [
       [
+        "All attendees must register. Children must be accompanied by an adult.",
+        CUPERTINO_HIKE_SIGNUP,
+      ],
+      [
         "Preregistration is required for every attending child and adult. Register adults and children separately.",
         "Every attending child and adult must register in advance. Register adults and children separately.",
       ],
@@ -12171,7 +12188,7 @@ const EDITS = {
       ],
       [
         /All attendees must register and children must be accompanied by an adult\. (\$\d+) Resident \| (\$\d+) Non-resident\.?$/g,
-        "Everyone must register. Children must be accompanied by an adult. Admission is $1 for residents and $2 for nonresidents.",
+        CUPERTINO_HIKE_SIGNUP + " Admission is $1 for residents and $2 for nonresidents.",
       ],
       [/\. The Classroom$/g, "."],
       ["make the Valentines Day feel", "make Valentine's Day feel"],
@@ -15891,6 +15908,36 @@ export function polishReviewedEventCopy(event) {
         next[field] = next[field].replaceAll(before, after);
       }
     }
+  }
+  // Event cards use the note alone. Detail pages show both fields unless the
+  // description already includes the exact note. Keep distinct rules visible.
+  if (next.source === "San Jose Public Library" && typeof next.description === "string" && typeof next.attendanceNote === "string") {
+    if (next.venue === "Calabazas Library") {
+      // The separate note carries the monthly limit and any registration update.
+      if (next.title === "3D Printing One-on-One Appointment"
+          && next.attendanceNote.startsWith("One appointment per month per person.")) {
+        next.description = next.description.replace(
+          /(SJPL reserves the right to refuse any print request\.) Each person is limited to one appointment per month\.$/,
+          "$1",
+        );
+      }
+      const tickets = next.attendanceNote
+        .replace("Admission is free, and space is limited.", "Admission is free, but space is limited.")
+        .replace("minutes before the program. Everyone attending must be present to get a ticket.",
+          "minutes before the class. Everyone attending must be present to get a ticket.")
+        .replace("Everyone attending needs a ticket and must be present to get one.",
+          "Everyone attending, regardless of age, needs a ticket and must be present to get one.");
+      if (next.description.includes(tickets)) next.attendanceNote = tickets;
+    }
+    if (next.attendanceNote === SJPL_ESL_NOTE && next.description.includes("El cupo es limitado.")) {
+      next.description = next.description.replace("confidence in English. " + SJPL_ESL_REQUIREMENTS,
+        "confidence in English. " + SJPL_ESL_NOTE);
+    }
+  }
+  if (next.source === "Santa Clara County Library" && next.venue === "Saratoga Library"
+      && next.attendanceNote === SCCLD_SARATOGA_BOOK_PICKUP && typeof next.description === "string") {
+    next.description = next.description.replace(/(?:Register|Sign up) and pick up a copy at the library's Adult Reference Desk\./,
+      SCCLD_SARATOGA_BOOK_PICKUP);
   }
   // The page hides identical attendance instructions. Keep the capacity
   // warning with the pickup details only if both fields still agree.

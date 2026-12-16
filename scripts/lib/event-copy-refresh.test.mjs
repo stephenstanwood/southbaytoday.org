@@ -684,6 +684,52 @@ const bascomVolunteers = JSON.parse(readFileSync(new URL("./fixtures/reviewed-ev
 audits.push(bascomVolunteers);
 const willowGlenReading = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-willow-glen-reading.json", import.meta.url)));
 audits.push(willowGlenReading);
+const attendanceNotes = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-attendance-notes.json", import.meta.url)));
+audits.push(attendanceNotes);
+
+test("Calabazas keeps the monthly print limit once and preserves the registration notice", () => {
+  const row = attendanceNotes.cases.find(item => item.field === "description");
+  const event = { ...row.events[0], source: row.source, description: row.refreshed };
+  const reviewed = { ...event, description: row.reviewed };
+  assert.deepEqual(polishReviewedEventCopy(applyVerifiedEventFacts(event)), reviewed);
+  assert.match(reviewed.attendanceNote, /^One appointment per month per person\. Registration closed on December 15\.$/);
+  assert.doesNotMatch(reviewed.description, /appointment per month/);
+  for (const change of [
+    { attendanceNote: undefined },
+    { attendanceNote: "One appointment per week per person." },
+    { description: event.description.replace("one appointment", "two appointments") },
+    { source: "Another publisher" },
+  ]) {
+    const updated = { ...event, ...change };
+    assert.deepEqual(polishReviewedEventCopy(updated), updated);
+  }
+});
+
+test("Calabazas ticket notes follow updated pickup times only when the instructions agree", () => {
+  for (const row of attendanceNotes.cases.filter(item => item.field === "attendanceNote" && item.events[0].venue === "Calabazas Library")) {
+    const later = text => text.replace("30 minutes", "15 minutes");
+    const event = { ...row.events[0], source: row.source, attendanceNote: later(row.refreshed) };
+    assert.deepEqual(polishReviewedEventCopy(event), event);
+    const updated = { ...event, description: later(event.description) };
+    assert.deepEqual(polishReviewedEventCopy(updated), { ...updated, attendanceNote: later(row.reviewed) });
+    assert.ok(updated.description.includes(later(row.reviewed)));
+  }
+});
+
+test("library class and book club instructions agree on cards and detail pages", () => {
+  for (const { event, refreshed, reviewed } of attendanceNotes.paired) {
+    const expected = { ...event, ...reviewed };
+    assert.ok(reviewed.description.includes(reviewed.attendanceNote));
+    for (const copy of [refreshed, reviewed]) {
+      const listing = { ...event, description: polishDescription(copy.description), attendanceNote: polishAttendanceNote(copy.attendanceNote) };
+      assert.deepEqual(polishReviewedEventCopy(listing), expected);
+    }
+    const other = { ...event, ...refreshed, source: "Another publisher" };
+    assert.deepEqual(polishReviewedEventCopy(other), other);
+    const updated = { ...event, ...refreshed, attendanceNote: "Registration is optional. Pick up materials at the front desk." };
+    assert.deepEqual(polishReviewedEventCopy(updated), updated);
+  }
+});
 
 test("Willow Glen reading copy consolidates matching grades and preserves the caregiver rule", () => {
   const [row] = willowGlenReading.cases;
@@ -1919,7 +1965,7 @@ test("library session edits keep updated print limits, contacts and meditation t
       .replace("cz.sjpl@sjlibrary.org", "contact@example.org").replace("8–14", "9–15")
       .replace("20 minutes", "25 minutes").replace("10 minutes", "5 minutes");
     const event = { ...row.events[0], source: row.source, description: revise(row.refreshed) };
-    const expected = { ...event, description: revise(row.reviewed) };
+    const expected = { ...event, description: revise(latestReviewedCopy(row)) };
     assert.notEqual(event.description, row.refreshed);
     assert.deepEqual(polishReviewedEventCopy(event), expected);
     assert.deepEqual(polishReviewedEventCopy(expected), expected);
@@ -3288,8 +3334,12 @@ const reviewedCases = audits.flatMap((audit, auditIndex) => audit.cases.map(row 
   let reviewed = row.reviewed;
   let tokenRepair = row.tokenRepair;
   for (const later of audits.slice(auditIndex + 1)) {
+    // A note and description can repeat a rule on one date but not another.
+    // Only carry a paired edit back to captures containing the matching text.
     const revision = later.cases.find(candidate => candidate.source === row.source
-      && candidate.field === row.field && candidate.refreshed === reviewed);
+      && candidate.field === row.field && candidate.refreshed === reviewed
+      && (!candidate.requiresText || row.events.every(event =>
+        event[candidate.requiresText.field]?.includes(candidate.requiresText.text))));
     if (revision) {
       reviewed = revision.reviewed;
       // A later review can remove a repeated phone number in an earlier capture.
