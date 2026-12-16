@@ -2032,6 +2032,37 @@
    "dateSummary": "4 sessions, Jun 22–Aug 14"
   },
   {
+   "id": "3d-printing-and-cooking-milpitas-ca",
+   "name": "3D Print & Cooking Camp",
+   "op": 123,
+   "city": "milpitas",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "stem",
+    "culinary"
+   ],
+   "searchText": "525 Los Coches St",
+   "ages": [
+    8,
+    12
+   ],
+   "sessions": [
+    [
+     "2027-06-07",
+     "2027-06-11"
+    ]
+   ],
+   "price": [
+    41900,
+    41900,
+    "week"
+   ],
+   "weeklyCents": 41900,
+   "fullDay": true,
+   "hours": "9 a.m.–4 p.m."
+  },
+  {
    "id": "3d-printing-and-entrepreneurship-summer-camp-futurebytes-cupertino-san-jose-ca",
    "name": "3D printing and Entrepreneurship Summer Camp",
    "op": 100,
@@ -6073,6 +6104,36 @@
    "hours": "9 a.m.–4 p.m."
   },
   {
+   "id": "around-the-world-photography-and-makers-market-milpitas-ca",
+   "name": "Around the World, Photography,Textile & Zine (MAKERS MARKET) Camp",
+   "op": 123,
+   "city": "milpitas",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "arts"
+   ],
+   "searchText": "525 Los Coches St",
+   "ages": [
+    9,
+    13
+   ],
+   "sessions": [
+    [
+     "2027-07-19",
+     "2027-07-23"
+    ]
+   ],
+   "price": [
+    41900,
+    41900,
+    "week"
+   ],
+   "weeklyCents": 41900,
+   "fullDay": true,
+   "hours": "9 a.m.–4 p.m."
+  },
+  {
    "id": "art-and-drawing-camp-bay-area-gurukul-milpitas-ca",
    "name": "Art and Drawing Camp",
    "op": 66,
@@ -7369,7 +7430,9 @@
     52900,
     "week"
    ],
-   "weeklyCents": 52900
+   "weeklyCents": 52900,
+   "fullDay": true,
+   "hours": "8 a.m.–2:30 p.m."
   },
   {
    "id": "atm-soccer-camp-in-san-jose-girls-fair-oaks-park-sunnyvale-ca",
@@ -7394,7 +7457,9 @@
     52900,
     "week"
    ],
-   "weeklyCents": 52900
+   "weeklyCents": 52900,
+   "fullDay": true,
+   "hours": "8 a.m.–2:30 p.m."
   },
   {
    "id": "avatar-academy-summer-art-camp-wine-and-design-los-altos-ca",
@@ -7425,6 +7490,38 @@
    ],
    "weeklyCents": 58500,
    "hours": "9 a.m.–2 p.m."
+  },
+  {
+   "id": "aviation-sports-and-music-milpitas-ca",
+   "name": "Aviation Robotics Camp(Field Trip Friday) + Sports & Music",
+   "op": 123,
+   "city": "milpitas",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "stem",
+    "sports",
+    "music"
+   ],
+   "searchText": "525 Los Coches St",
+   "ages": [
+    9,
+    13
+   ],
+   "sessions": [
+    [
+     "2027-06-21",
+     "2027-06-25"
+    ]
+   ],
+   "price": [
+    41900,
+    41900,
+    "week"
+   ],
+   "weeklyCents": 41900,
+   "fullDay": true,
+   "hours": "9 a.m.–4 p.m."
   },
   {
    "id": "awesome-adventure-robotics-coding-enlighten-enrichment-school-san-jose-ca",
@@ -14580,6 +14677,37 @@
    "weeklyCents": 8500
   },
   {
+   "id": "cooking-around-the-world-and-yoga-milpitas-ca",
+   "name": "Cooking, World Exploration Yoga Camp",
+   "op": 123,
+   "city": "milpitas",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "culinary",
+    "sports"
+   ],
+   "searchText": "525 Los Coches St",
+   "ages": [
+    6,
+    7
+   ],
+   "sessions": [
+    [
+     "2027-07-26",
+     "2027-07-30"
+    ]
+   ],
+   "price": [
+    41900,
+    41900,
+    "week"
+   ],
+   "weeklyCents": 41900,
+   "fullDay": true,
+   "hours": "9 a.m.–4 p.m."
+  },
+  {
    "id": "cooking-fun-sunny-chinese-learning-center-sunnyvale-ca",
    "name": "Cooking Fun",
    "op": 256,
@@ -14600,6 +14728,37 @@
    "weeklyCents": 26000,
    "fullDay": true,
    "halfDay": true
+  },
+  {
+   "id": "cooking-game-development-and-game-maker-milpitas-ca",
+   "name": "Cooking + Game Dev + Game Maker",
+   "op": 123,
+   "city": "milpitas",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "stem",
+    "culinary"
+   ],
+   "searchText": "525 Los Coches St",
+   "ages": [
+    8,
+    12
+   ],
+   "sessions": [
+    [
+     "2027-08-02",
+     "2027-08-06"
+    ]
+   ],
+   "price": [
+    41900,
+    41900,
+    "week"
+   ],
+   "weeklyCents": 41900,
+   "fullDay": true,
+   "hours": "9 a.m.–4 p.m."
   },
   {
    "id": "cougar-basketball-almaden-country-day-school-san-jose-ca",
@@ -17235,6 +17394,37 @@
    ],
    "weeklyCents": 35900,
    "opens": "2026-04-23"
+  },
+  {
+   "id": "drama-prop-making-art-and-sports-milpitas-ca",
+   "name": "Drama & Art Camp (With Sports)",
+   "op": 123,
+   "city": "milpitas",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "arts",
+    "sports"
+   ],
+   "searchText": "525 Los Coches St",
+   "ages": [
+    8,
+    12
+   ],
+   "sessions": [
+    [
+     "2027-07-12",
+     "2027-07-16"
+    ]
+   ],
+   "price": [
+    41900,
+    41900,
+    "week"
+   ],
+   "weeklyCents": 41900,
+   "fullDay": true,
+   "hours": "9 a.m.–4 p.m."
   },
   {
    "id": "drawing-painting-the-world-nature-and-the-masters-am-almaden-country-day-school-san-jose-ca",
@@ -21056,6 +21246,38 @@
    ]
   },
   {
+   "id": "futsal-kingz-winter-break-camp-almaden-community-center-san-jose-ca",
+   "name": "Futsal Kingz Winter Break Camp",
+   "op": 99,
+   "city": "san-jose",
+   "season": 2027,
+   "term": "winter-break",
+   "topics": [
+    "sports"
+   ],
+   "venue": "Almaden Community Center",
+   "searchText": "6445 Camden Ave",
+   "ages": [
+    6,
+    12
+   ],
+   "sessions": [
+    [
+     "2027-02-16",
+     "2027-02-19"
+    ]
+   ],
+   "price": [
+    27600,
+    28000,
+    "week"
+   ],
+   "weeklyCents": 27600,
+   "halfDay": true,
+   "hours": "9 a.m.–noon",
+   "opens": "2026-11-21"
+  },
+  {
    "id": "futsal-kingz-winter-break-camp-camden-community-center-san-jose-ca",
    "name": "Futsal Kingz Winter Break Camp",
    "op": 99,
@@ -24619,6 +24841,66 @@
     "week"
    ],
    "weeklyCents": 34900
+  },
+  {
+   "id": "icc-bollywood-with-amit-and-hiren-bollywood-dhamaka-camp-milpitas-ca",
+   "name": "Bolly Dhamaka Dance Camp by Amit & Hiren",
+   "op": 123,
+   "city": "milpitas",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "arts"
+   ],
+   "searchText": "525 Los Coches St",
+   "ages": [
+    6,
+    15
+   ],
+   "sessions": [
+    [
+     "2027-07-12",
+     "2027-07-16"
+    ]
+   ],
+   "price": [
+    41900,
+    41900,
+    "week"
+   ],
+   "weeklyCents": 41900,
+   "fullDay": true,
+   "hours": "9 a.m.–4 p.m."
+  },
+  {
+   "id": "icc-bollywood-with-amit-and-hiren-milpitas-ca",
+   "name": "Bolly Masti Dance Camp by Amit & Hiren",
+   "op": 123,
+   "city": "milpitas",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "arts"
+   ],
+   "searchText": "525 Los Coches St",
+   "ages": [
+    6,
+    15
+   ],
+   "sessions": [
+    [
+     "2027-07-19",
+     "2027-07-23"
+    ]
+   ],
+   "price": [
+    41900,
+    41900,
+    "week"
+   ],
+   "weeklyCents": 41900,
+   "fullDay": true,
+   "hours": "9 a.m.–4 p.m."
   },
   {
    "id": "ice-skating-camp-action-day-middle-school-san-jose-ca",
@@ -32965,6 +33247,37 @@
    "opens": "2026-04-23"
   },
   {
+   "id": "magic-mystery-music-and-sports-milpitas-ca",
+   "name": "Magic(Chem) + Mystery(Math, Logic & Reading) + Music & Sports Camp",
+   "op": 123,
+   "city": "milpitas",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "sports",
+    "music"
+   ],
+   "searchText": "525 Los Coches St",
+   "ages": [
+    7,
+    8
+   ],
+   "sessions": [
+    [
+     "2027-06-21",
+     "2027-06-25"
+    ]
+   ],
+   "price": [
+    41900,
+    41900,
+    "week"
+   ],
+   "weeklyCents": 41900,
+   "fullDay": true,
+   "hours": "9 a.m.–4 p.m."
+  },
+  {
    "id": "make-your-own-music-instruments-enlighten-enrichment-school-san-jose-ca",
    "name": "Make Your Own Music Instruments",
    "op": 89,
@@ -33686,6 +33999,38 @@
    "hours": "9 a.m.–4 p.m. or 8 a.m.–5:30 p.m.",
    "deadline": "2027-06-25",
    "deadlineTime": "23:59"
+  },
+  {
+   "id": "math-based-art-public-speaking-and-table-tennis-milpitas-ca",
+   "name": "Math Based Art, Public Speaking & TT Camp",
+   "op": 123,
+   "city": "milpitas",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "arts",
+    "sports",
+    "academic"
+   ],
+   "searchText": "525 Los Coches St",
+   "ages": [
+    7,
+    8
+   ],
+   "sessions": [
+    [
+     "2027-07-19",
+     "2027-07-23"
+    ]
+   ],
+   "price": [
+    41900,
+    41900,
+    "week"
+   ],
+   "weeklyCents": 41900,
+   "fullDay": true,
+   "hours": "9 a.m.–4 p.m."
   },
   {
    "id": "math-olympiad-confident-debate-combo-camp-community-center-milpitas-ca",
@@ -36192,6 +36537,37 @@
    "fullDay": true
   },
   {
+   "id": "mystery-logic-reasoning-and-slime-milpitas-ca",
+   "name": "Mystery, Logical Reasoning & Slime Camp",
+   "op": 123,
+   "city": "milpitas",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "stem",
+    "academic"
+   ],
+   "searchText": "525 Los Coches St",
+   "ages": [
+    6,
+    7
+   ],
+   "sessions": [
+    [
+     "2027-07-12",
+     "2027-07-16"
+    ]
+   ],
+   "price": [
+    41900,
+    41900,
+    "week"
+   ],
+   "weeklyCents": 41900,
+   "fullDay": true,
+   "hours": "9 a.m.–4 p.m."
+  },
+  {
    "id": "mythological-beasts-and-where-to-find-them-harker-middle-school-san-jose-ca",
    "name": "Mythological Beasts and Where to Find Them",
    "op": 263,
@@ -36576,6 +36952,37 @@
    ],
    "fullDay": true,
    "halfDay": true
+  },
+  {
+   "id": "new-years-parkour-camp-dec-28-29-30-31-sessions-academy-of-movement-san-jose-ca",
+   "name": "New Years Parkour Camp (Dec 28,29,30, & 31)",
+   "op": 229,
+   "city": "san-jose",
+   "season": 2026,
+   "term": "winter-break",
+   "topics": [
+    "sports"
+   ],
+   "venue": "Sessions Academy of Movement",
+   "searchText": "2147 S. Tenth Street",
+   "ages": [
+    5,
+    13
+   ],
+   "sessions": [
+    [
+     "2026-12-28",
+     "2026-12-31"
+    ]
+   ],
+   "price": [
+    45000,
+    45000,
+    "week"
+   ],
+   "weeklyCents": 45000,
+   "fullDay": true,
+   "hours": "9 a.m.–3 p.m."
   },
   {
    "id": "ninja-gold-star-gymnastics-sunnyvale-ca",
@@ -42017,6 +42424,37 @@
    "aid": true
   },
   {
+   "id": "robotics-fabric-art-and-zumba-milpitas-ca",
+   "name": "Robotics (Makerzoid), Fabric Art & Zumba Camp",
+   "op": 123,
+   "city": "milpitas",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "stem",
+    "arts"
+   ],
+   "searchText": "525 Los Coches St",
+   "ages": [
+    6,
+    7
+   ],
+   "sessions": [
+    [
+     "2027-06-14",
+     "2027-06-18"
+    ]
+   ],
+   "price": [
+    41900,
+    41900,
+    "week"
+   ],
+   "weeklyCents": 41900,
+   "fullDay": true,
+   "hours": "9 a.m.–4 p.m."
+  },
+  {
    "id": "robotics-game-making-bethel-lutheran-church-cupertino-ca",
    "name": "Robotics & Game-Making",
    "op": 259,
@@ -42401,6 +42839,37 @@
    "fullDay": true,
    "extendedCare": true,
    "hours": "9 a.m.–4 p.m. or 8 a.m.–5:30 p.m."
+  },
+  {
+   "id": "robotics-mixologists-science-lab-and-kung-fu-milpitas-ca",
+   "name": "Robotics (Bricks for Kids) + Mixologists + Kung Fu/TT",
+   "op": 123,
+   "city": "milpitas",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "stem",
+    "sports"
+   ],
+   "searchText": "525 Los Coches St",
+   "ages": [
+    6,
+    7
+   ],
+   "sessions": [
+    [
+     "2027-08-02",
+     "2027-08-06"
+    ]
+   ],
+   "price": [
+    41900,
+    41900,
+    "week"
+   ],
+   "weeklyCents": 41900,
+   "fullDay": true,
+   "hours": "9 a.m.–4 p.m."
   },
   {
    "id": "robotics-presentation-high-school-san-jose-ca",
@@ -43576,6 +44045,37 @@
    "halfDay": true
   },
   {
+   "id": "science-wizard-pottery-and-sculpting-milpitas-ca",
+   "name": "Science Wizards, Pottery & Sculpture",
+   "op": 123,
+   "city": "milpitas",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "stem",
+    "arts"
+   ],
+   "searchText": "525 Los Coches St",
+   "ages": [
+    6,
+    7
+   ],
+   "sessions": [
+    [
+     "2027-06-21",
+     "2027-06-25"
+    ]
+   ],
+   "price": [
+    41900,
+    41900,
+    "week"
+   ],
+   "weeklyCents": 41900,
+   "fullDay": true,
+   "hours": "9 a.m.–4 p.m."
+  },
+  {
    "id": "scratch-art-studio-sal-cracolice-building-milpitas-ca",
    "name": "Scratch Art Studio",
    "op": 66,
@@ -43602,6 +44102,37 @@
    "fullDay": true,
    "hours": "9 a.m.–3 p.m.",
    "opens": "2026-04-23"
+  },
+  {
+   "id": "sculpture-and-pottery-sports-and-chess-milpitas-ca",
+   "name": "Hand building/Pottery + Sports + Chess",
+   "op": 123,
+   "city": "milpitas",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "arts",
+    "sports"
+   ],
+   "searchText": "525 Los Coches St",
+   "ages": [
+    6,
+    7
+   ],
+   "sessions": [
+    [
+     "2027-08-09",
+     "2027-08-13"
+    ]
+   ],
+   "price": [
+    41900,
+    41900,
+    "week"
+   ],
+   "weeklyCents": 41900,
+   "fullDay": true,
+   "hours": "9 a.m.–4 p.m."
   },
   {
    "id": "sea-adventure-campbell-ca",
@@ -44355,7 +44886,9 @@
     10500,
     13000,
     "day"
-   ]
+   ],
+   "fullDay": true,
+   "hours": "9 a.m.–5 p.m."
   },
   {
    "id": "sjsu-winter-prospect-camp-spartan-softball-stadium-san-jose-ca",
@@ -46231,6 +46764,38 @@
    "hours": "2–3:30 p.m."
   },
   {
+   "id": "solar-cooker-engineering-lab-music-and-sports-milpitas-ca",
+   "name": "Solar Cooker + Music + Sports",
+   "op": 123,
+   "city": "milpitas",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "stem",
+    "sports",
+    "music"
+   ],
+   "searchText": "525 Los Coches St",
+   "ages": [
+    7,
+    8
+   ],
+   "sessions": [
+    [
+     "2027-08-02",
+     "2027-08-06"
+    ]
+   ],
+   "price": [
+    41900,
+    41900,
+    "week"
+   ],
+   "weeklyCents": 41900,
+   "fullDay": true,
+   "hours": "9 a.m.–4 p.m."
+  },
+  {
    "id": "something-s-fishy-vasona-lake-county-park-los-gatos-ca",
    "name": "Something's Fishy",
    "op": 294,
@@ -47203,6 +47768,68 @@
    ]
   },
   {
+   "id": "spring-camp-week-1-april-5-9-sessions-academy-of-movement-san-jose-ca",
+   "name": "Spring Camp – Week 1 (April 5-9)",
+   "op": 229,
+   "city": "san-jose",
+   "season": 2027,
+   "term": "spring-break",
+   "topics": [
+    "sports"
+   ],
+   "venue": "Sessions Academy of Movement",
+   "searchText": "2147 S. Tenth Street",
+   "ages": [
+    5,
+    13
+   ],
+   "sessions": [
+    [
+     "2027-04-05",
+     "2027-04-09"
+    ]
+   ],
+   "price": [
+    50000,
+    50000,
+    "week"
+   ],
+   "weeklyCents": 50000,
+   "fullDay": true,
+   "hours": "9 a.m.–3 p.m."
+  },
+  {
+   "id": "spring-camp-week-2-april-12-16-sessions-academy-of-movement-san-jose-ca",
+   "name": "Spring Camp – Week 2 (April 12-16)",
+   "op": 229,
+   "city": "san-jose",
+   "season": 2027,
+   "term": "spring-break",
+   "topics": [
+    "sports"
+   ],
+   "venue": "Sessions Academy of Movement",
+   "searchText": "2147 S. Tenth Street",
+   "ages": [
+    5,
+    13
+   ],
+   "sessions": [
+    [
+     "2027-04-12",
+     "2027-04-16"
+    ]
+   ],
+   "price": [
+    50000,
+    50000,
+    "week"
+   ],
+   "weeklyCents": 50000,
+   "fullDay": true,
+   "hours": "9 a.m.–3 p.m."
+  },
+  {
    "id": "spring-college-id-day-camp-stanton-field-santa-clara-ca",
    "name": "Spring College ID Day Camp",
    "op": 223,
@@ -47722,6 +48349,37 @@
    "hours": "9 a.m.–4 p.m."
   },
   {
+   "id": "steam-little-gardeners-5-6-year-olds-milpitas-ca",
+   "name": "Little Gardeners",
+   "op": 123,
+   "city": "milpitas",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "stem",
+    "nature"
+   ],
+   "searchText": "525 Los Coches St",
+   "ages": [
+    5,
+    6
+   ],
+   "sessions": [
+    [
+     "2027-08-09",
+     "2027-08-13"
+    ]
+   ],
+   "price": [
+    41900,
+    41900,
+    "week"
+   ],
+   "weeklyCents": 41900,
+   "fullDay": true,
+   "hours": "9 a.m.–4 p.m."
+  },
+  {
    "id": "steam-little-master-chefs-5-6-year-olds-milpitas-ca",
    "name": "STEAM: Little Master Chefs (5-6 Year Olds)",
    "op": 123,
@@ -47896,6 +48554,37 @@
    "opens": "2026-02-09"
   },
   {
+   "id": "steam-prehistoric-planet-5-6-year-olds-milpitas-ca",
+   "name": "Prehistoric Planet",
+   "op": 123,
+   "city": "milpitas",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "stem",
+    "animals"
+   ],
+   "searchText": "525 Los Coches St",
+   "ages": [
+    5,
+    6
+   ],
+   "sessions": [
+    [
+     "2027-08-02",
+     "2027-08-06"
+    ]
+   ],
+   "price": [
+    41900,
+    41900,
+    "week"
+   ],
+   "weeklyCents": 41900,
+   "fullDay": true,
+   "hours": "9 a.m.–4 p.m."
+  },
+  {
    "id": "stem-detectives-the-case-of-the-missing-gift-advent-lutheran-church-morgan-hill-ca",
    "name": "STEM Detectives: The Case of the Missing Gift",
    "op": 268,
@@ -48031,7 +48720,8 @@
      "2027-06-25"
     ]
    ],
-   "fullDay": true
+   "fullDay": true,
+   "opens": "2027-02-22"
   },
   {
    "id": "stem-minecraft-using-lego-materials-full-day-willow-glen-community-center-san-jose-ca",
@@ -48104,7 +48794,8 @@
      "2027-07-02"
     ]
    ],
-   "fullDay": true
+   "fullDay": true,
+   "opens": "2027-02-22"
   },
   {
    "id": "stem-pokemon-using-lego-materials-full-day-willow-glen-community-center-san-jose-ca",
@@ -49840,7 +50531,7 @@
    ],
    "price": [
     140000,
-    140000,
+    145000,
     "week"
    ],
    "weeklyCents": 140000,
@@ -52183,6 +52874,68 @@
    "opens": "2026-03-18"
   },
   {
+   "id": "thanksgiving-camp-robolabs-evergreen-san-jose-ca",
+   "name": "Thanksgiving Camp",
+   "op": 208,
+   "city": "san-jose",
+   "season": 2027,
+   "term": "in-service",
+   "topics": [
+    "stem"
+   ],
+   "venue": "Robolabs Evergreen",
+   "searchText": "2720 Aborn Road",
+   "ages": [
+    6,
+    18
+   ],
+   "sessions": [
+    [
+     "2027-11-22",
+     "2027-11-24"
+    ]
+   ],
+   "price": [
+    23700,
+    41700,
+    "session"
+   ],
+   "fullDay": true,
+   "halfDay": true,
+   "extendedCare": true
+  },
+  {
+   "id": "thanksgiving-camp-robolabs-stevens-creek-san-jose-ca",
+   "name": "Thanksgiving Camp",
+   "op": 208,
+   "city": "san-jose",
+   "season": 2027,
+   "term": "in-service",
+   "topics": [
+    "stem"
+   ],
+   "venue": "Robolabs Stevens Creek",
+   "searchText": "4140 Stevens Creek Blvd",
+   "ages": [
+    6,
+    18
+   ],
+   "sessions": [
+    [
+     "2027-11-22",
+     "2027-11-24"
+    ]
+   ],
+   "price": [
+    23700,
+    41700,
+    "session"
+   ],
+   "fullDay": true,
+   "halfDay": true,
+   "extendedCare": true
+  },
+  {
    "id": "the-art-of-fun-wilson-educational-options-campus-santa-clara-ca",
    "name": "The Art of Fun",
    "op": 224,
@@ -52748,6 +53501,37 @@
     "week"
    ],
    "weeklyCents": 34000
+  },
+  {
+   "id": "think-tank-sports-and-biology-milpitas-ca",
+   "name": "Think Tank Game Cafe, Sports & Biology Camp",
+   "op": 123,
+   "city": "milpitas",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "stem",
+    "sports"
+   ],
+   "searchText": "525 Los Coches St",
+   "ages": [
+    7,
+    8
+   ],
+   "sessions": [
+    [
+     "2027-06-14",
+     "2027-06-18"
+    ]
+   ],
+   "price": [
+    41900,
+    41900,
+    "week"
+   ],
+   "weeklyCents": 41900,
+   "fullDay": true,
+   "hours": "9 a.m.–4 p.m."
   },
   {
    "id": "tiger-camp-san-jose-christian-school-campbell-ca",
@@ -56150,6 +56934,37 @@
    "hours": "9 a.m.–noon"
   },
   {
+   "id": "winter-break-camp-feb-15-19-sessions-academy-of-movement-san-jose-ca",
+   "name": "Winter Break Camp Feb 15-19",
+   "op": 229,
+   "city": "san-jose",
+   "season": 2027,
+   "term": "winter-break",
+   "topics": [
+    "sports"
+   ],
+   "venue": "Sessions Academy of Movement",
+   "searchText": "2147 S. Tenth Street",
+   "ages": [
+    5,
+    13
+   ],
+   "sessions": [
+    [
+     "2027-02-15",
+     "2027-02-19"
+    ]
+   ],
+   "price": [
+    50000,
+    50000,
+    "week"
+   ],
+   "weeklyCents": 50000,
+   "fullDay": true,
+   "hours": "9 a.m.–3 p.m."
+  },
+  {
    "id": "winter-break-camp-full-day-shoreline-golf-links-mountain-view-ca",
    "name": "Winter Break Camp · Full Day",
    "op": 234,
@@ -56511,6 +57326,10 @@
    ],
    "venue": "Chabad House",
    "searchText": "5580 Almaden Expressway",
+   "ages": [
+    5,
+    12
+   ],
    "sessions": [
     [
      "2026-12-21",
@@ -57556,6 +58375,37 @@
    "opens": "2026-03-18"
   },
   {
+   "id": "world-exploration-kung-fu-and-solar-cooker-engineering-lab-milpitas-ca",
+   "name": "World Exploration, Kung Fu, Solar Cooker",
+   "op": 123,
+   "city": "milpitas",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "stem",
+    "sports"
+   ],
+   "searchText": "525 Los Coches St",
+   "ages": [
+    7,
+    8
+   ],
+   "sessions": [
+    [
+     "2027-06-07",
+     "2027-06-11"
+    ]
+   ],
+   "price": [
+    41900,
+    41900,
+    "week"
+   ],
+   "weeklyCents": 41900,
+   "fullDay": true,
+   "hours": "9 a.m.–4 p.m."
+  },
+  {
    "id": "write-it-right-harker-middle-school-san-jose-ca",
    "name": "Write It Right",
    "op": 263,
@@ -57666,6 +58516,37 @@
     "week"
    ],
    "weeklyCents": 49900
+  },
+  {
+   "id": "xmas-break-camp-dec-21-24-sessions-academy-of-movement-san-jose-ca",
+   "name": "Xmas Break Camp | Dec 21-24",
+   "op": 229,
+   "city": "san-jose",
+   "season": 2026,
+   "term": "winter-break",
+   "topics": [
+    "sports"
+   ],
+   "venue": "Sessions Academy of Movement",
+   "searchText": "2147 S. Tenth Street",
+   "ages": [
+    5,
+    13
+   ],
+   "sessions": [
+    [
+     "2026-12-21",
+     "2026-12-24"
+    ]
+   ],
+   "price": [
+    45000,
+    45000,
+    "week"
+   ],
+   "weeklyCents": 45000,
+   "fullDay": true,
+   "hours": "9 a.m.–3 p.m."
   },
   {
    "id": "y-passport-spring-break-4-5-4-9-jane-l-stanford-jls-middle-school-palo-alto-ca",
@@ -58484,6 +59365,37 @@
    "fullDay": true,
    "extendedCare": true,
    "hours": "9 a.m.–4 p.m. or 8 a.m.–5:30 p.m."
+  },
+  {
+   "id": "young-entrepreneurs-and-cooking-camp-milpitas-ca",
+   "name": "Young Enterpreneurs with Cooking Option",
+   "op": 123,
+   "city": "milpitas",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "culinary",
+    "academic"
+   ],
+   "searchText": "525 Los Coches St",
+   "ages": [
+    9,
+    13
+   ],
+   "sessions": [
+    [
+     "2027-06-07",
+     "2027-06-11"
+    ]
+   ],
+   "price": [
+    41900,
+    41900,
+    "week"
+   ],
+   "weeklyCents": 41900,
+   "fullDay": true,
+   "hours": "9 a.m.–4 p.m."
   },
   {
    "id": "young-innovators-3d-design-printing-community-center-milpitas-ca",
