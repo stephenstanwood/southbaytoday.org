@@ -1,10 +1,10 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-16T16:26:11.361Z",
+    "generatedAt": "2026-12-16T16:31:56.635Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
-    "eventCount": 171,
-    "sourceCount": 15,
+    "eventCount": 175,
+    "sourceCount": 16,
     "sources": [
       "San Jose Jazz (1)",
       "Linden Tree Books (1)",
@@ -14,6 +14,7 @@
       "ICA San José (3)",
       "Children's Discovery Museum (7)",
       "Guadalupe River Park Conservancy (8)",
+      "Santana Row (4)",
       "City of Cupertino (34)",
       "Opera San José (7)",
       "TheatreWorks Silicon Valley (53)",
@@ -186,11 +187,13 @@
       {
         "id": "santana-row",
         "label": "Santana Row",
-        "status": "empty",
-        "count": 0,
-        "liveCount": 0,
+        "status": "ok",
+        "count": 4,
+        "liveCount": 4,
         "error": null,
-        "sources": []
+        "sources": [
+          "Santana Row"
+        ]
       },
       {
         "id": "city-of-cupertino",
@@ -920,6 +923,98 @@
         "kind": "first-party-occurrence-page",
         "sourceUrl": "https://grpg.org/calendar/events/",
         "date": "2026-12-30"
+      }
+    },
+    {
+      "id": "1a5240343c7f",
+      "title": "Snow Showers",
+      "date": "2026-12-19",
+      "displayDate": "Sat, Dec 19",
+      "time": "6:00 PM",
+      "endTime": "8:00 PM",
+      "venue": "Santana Row",
+      "address": "377 Santana Row, San Jose, CA 95128",
+      "city": "san-jose",
+      "category": "community",
+      "cost": null,
+      "description": "It’s snowing on The Row every Tuesday & Saturday from 6PM-8PM in December!Santana Row brings the North Pole to San Jose for a fun, holiday celebration. Bring family and friends together for snow showers & holiday tunes every 30 minutes from 6PM-8PM in Park Valencia in front of Maggiano’s.",
+      "url": "https://santanarow.com/event/snow-showers/",
+      "source": "Santana Row",
+      "kidFriendly": true,
+      "occurrenceEvidence": {
+        "kind": "first-party-calendar",
+        "sourceUrl": "https://www.santanarow.com/events/",
+        "date": "2026-12-19",
+        "checkedAt": "2026-12-16T16:30:49.813Z"
+      }
+    },
+    {
+      "id": "ce3532184d43",
+      "title": "Snow Showers",
+      "date": "2026-12-22",
+      "displayDate": "Tue, Dec 22",
+      "time": "6:00 PM",
+      "endTime": "8:00 PM",
+      "venue": "Santana Row",
+      "address": "377 Santana Row, San Jose, CA 95128",
+      "city": "san-jose",
+      "category": "community",
+      "cost": null,
+      "description": "It’s snowing on The Row every Tuesday & Saturday from 6PM-8PM in December!Santana Row brings the North Pole to San Jose for a fun, holiday celebration. Bring family and friends together for snow showers & holiday tunes every 30 minutes from 6PM-8PM in Park Valencia in front of Maggiano’s.",
+      "url": "https://santanarow.com/event/snow-showers/",
+      "source": "Santana Row",
+      "kidFriendly": true,
+      "occurrenceEvidence": {
+        "kind": "first-party-calendar",
+        "sourceUrl": "https://www.santanarow.com/events/",
+        "date": "2026-12-22",
+        "checkedAt": "2026-12-16T16:30:49.813Z"
+      }
+    },
+    {
+      "id": "3a05f804f2ed",
+      "title": "Snow Showers",
+      "date": "2026-12-26",
+      "displayDate": "Sat, Dec 26",
+      "time": "6:00 PM",
+      "endTime": "8:00 PM",
+      "venue": "Santana Row",
+      "address": "377 Santana Row, San Jose, CA 95128",
+      "city": "san-jose",
+      "category": "community",
+      "cost": null,
+      "description": "It’s snowing on The Row every Tuesday & Saturday from 6PM-8PM in December!Santana Row brings the North Pole to San Jose for a fun, holiday celebration. Bring family and friends together for snow showers & holiday tunes every 30 minutes from 6PM-8PM in Park Valencia in front of Maggiano’s.",
+      "url": "https://santanarow.com/event/snow-showers/",
+      "source": "Santana Row",
+      "kidFriendly": true,
+      "occurrenceEvidence": {
+        "kind": "first-party-calendar",
+        "sourceUrl": "https://www.santanarow.com/events/",
+        "date": "2026-12-26",
+        "checkedAt": "2026-12-16T16:30:49.813Z"
+      }
+    },
+    {
+      "id": "8208212e0e7c",
+      "title": "Snow Showers",
+      "date": "2026-12-29",
+      "displayDate": "Tue, Dec 29",
+      "time": "6:00 PM",
+      "endTime": "8:00 PM",
+      "venue": "Santana Row",
+      "address": "377 Santana Row, San Jose, CA 95128",
+      "city": "san-jose",
+      "category": "community",
+      "cost": null,
+      "description": "It’s snowing on The Row every Tuesday & Saturday from 6PM-8PM in December!Santana Row brings the North Pole to San Jose for a fun, holiday celebration. Bring family and friends together for snow showers & holiday tunes every 30 minutes from 6PM-8PM in Park Valencia in front of Maggiano’s.",
+      "url": "https://santanarow.com/event/snow-showers/",
+      "source": "Santana Row",
+      "kidFriendly": true,
+      "occurrenceEvidence": {
+        "kind": "first-party-calendar",
+        "sourceUrl": "https://www.santanarow.com/events/",
+        "date": "2026-12-29",
+        "checkedAt": "2026-12-16T16:30:49.813Z"
       }
     },
     {
@@ -2640,7 +2735,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/wang-leehom",
         "date": "2026-12-19",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-16T16:25:31.838Z"
+        "checkedAt": "2026-12-16T16:31:12.741Z"
       }
     },
     {
@@ -2664,7 +2759,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-29",
         "date": "2026-12-26",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-16T16:25:31.838Z"
+        "checkedAt": "2026-12-16T16:31:12.742Z"
       }
     },
     {
@@ -2688,7 +2783,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
         "date": "2026-12-27",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-16T16:25:31.838Z"
+        "checkedAt": "2026-12-16T16:31:12.742Z"
       }
     },
     {
@@ -2712,7 +2807,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-16T16:25:31.838Z"
+        "checkedAt": "2026-12-16T16:31:12.742Z"
       }
     },
     {
@@ -2736,7 +2831,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-16T16:25:31.838Z"
+        "checkedAt": "2026-12-16T16:31:12.742Z"
       }
     },
     {
@@ -2760,7 +2855,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-16T16:25:31.840Z"
+        "checkedAt": "2026-12-16T16:31:12.743Z"
       }
     },
     {
@@ -2784,7 +2879,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-32",
         "date": "2027-01-04",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-16T16:25:31.840Z"
+        "checkedAt": "2026-12-16T16:31:12.743Z"
       }
     },
     {
@@ -2808,7 +2903,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-33",
         "date": "2027-01-06",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-16T16:25:31.840Z"
+        "checkedAt": "2026-12-16T16:31:12.743Z"
       }
     },
     {
@@ -2832,7 +2927,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-34",
         "date": "2027-01-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-16T16:25:31.840Z"
+        "checkedAt": "2026-12-16T16:31:12.743Z"
       }
     },
     {
@@ -2856,7 +2951,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-35",
         "date": "2027-01-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-16T16:25:31.840Z"
+        "checkedAt": "2026-12-16T16:31:12.744Z"
       }
     },
     {
@@ -2880,7 +2975,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-4",
         "date": "2027-01-13",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-16T16:25:31.840Z"
+        "checkedAt": "2026-12-16T16:31:12.744Z"
       }
     },
     {
@@ -2904,7 +2999,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-5",
         "date": "2027-01-16",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-16T16:25:31.840Z"
+        "checkedAt": "2026-12-16T16:31:12.744Z"
       }
     },
     {
