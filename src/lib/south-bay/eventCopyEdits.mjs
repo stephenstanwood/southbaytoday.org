@@ -771,6 +771,7 @@ const EDITS = {
     title: [
       ["Cancer Awareness // Respira, Relájate y Renueva", "Cancer Awareness / Respira, Relájate y Renueva"],
       [/^Game on at the Library$/g, "Game On at the Library"],
+      [/^Citizenship Study Group \(In-person\)$/g, "Citizenship Study Group (In Person)"],
       [/^Grab and Go STEM Kit: Hovercraft$/g, "Grab-and-Go STEM Kit: Hovercraft"],
       [/^Adaptive Activities - Let's Play Bingo$/g, "Adaptive Activities: Let's Play Bingo"],
       [/^STEAM Sunday: 3D Printed Model Building$/g, "STEAM Sunday: 3D-Printed Model Building"],
@@ -2627,7 +2628,7 @@ const EDITS = {
       ["time. Those on waitlist will be considered for no show spots. Late arrivals", "time. Those on the waitlist will be considered for no-show spots. Late arrivals"],
       ["letter. No registration required Parking validation for", "letter. No registration required. Parking validation for"],
       ["the program. E-newsletter signup: Get the inside", "the program. E-newsletter Signup: Get the inside"],
-      ["Calling all K-Pop fans, ages 5-17.", "Calling all K-Pop fans ages 5-17."],
+      [/Calling all K-Pop fans,? ages (\d+)-(\d+)\./g, "Calling all K-Pop fans ages $1–$2!"],
       [
         "Join Vi who has years of experience doing and teaching others. It will be a fun cultural enrichment exercise for all that join.",
         "Learn with Vi, who has years of experience dancing and teaching.",
@@ -2635,6 +2636,10 @@ const EDITS = {
       [
         "Parent/legal guardian will be required to sign an Exercise Program Waiver form. Forms will be available at the Information Desk 2 days before the event and before the program begins. Must submit when they attend the program.",
         "A parent or legal guardian must sign the Exercise Program Waiver. Forms are available at the Information Desk 2 days before the event and before class starts. Bring the signed form to class.",
+      ],
+      [
+        /Forms are available at the Information Desk (\d+) days before the event and before class starts\./g,
+        "You can pick up a form at the information desk $1 days before the event or before class starts.",
       ],
       [
         "Parents/guardians, are welcome to stay in the back of the room, but not required if their child knows how to contact them in case of an emergency.",
@@ -2795,6 +2800,10 @@ const EDITS = {
           "Please be sure to register by clicking the Register button. By providing your email address, you will receive the Zoom meeting link before the program begins.",
         "Adults can practice speaking English and build confidence in a welcoming, respectful setting. Patricia, a trained and experienced volunteer, leads meetings online each week. " +
           "Use the Register button and provide your email address to receive the Zoom link before the program begins.",
+      ],
+      [
+        "Use the Register button and provide your email address to receive the Zoom link before the program begins.",
+        "On the library's event page, select \"Register\" and enter your email address. You'll receive the Zoom link before the program begins.",
       ],
       [
         "Messy Play presents Winter Slime! The Mt. Pleasant Neighborhood Library is bringing Messy Play to the library. " +
@@ -6479,6 +6488,9 @@ const EDITS = {
         "Bảng Hình Dung Về Những Ngày Nghỉ Lễ Mùa Đông Thứ Bảy, ngày 19 tháng 12 năm 2026 từ 3 đến 4:30 giờ chiều Trong chương trình này",
         "Bảng hình dung về những ngày nghỉ lễ mùa đông. Thứ Bảy, ngày 19 tháng 12 năm 2026, từ 3 đến 4:30 giờ chiều. Trong chương trình này",
       ],
+      [/This program is specifically for teens ages (\d+)-(\d+)\./g, "This program is for teens ages $1–$2."],
+      [/([Ss]tudents in grades \d+)-(\d+)(?= will use Keynote| can walk in on Saturday)/g, "$1–$2"],
+      [/(học sinh lớp \d+)-(\d+)(?= sẽ học cách tạo ảnh ghép kỹ thuật số)/g, "$1–$2"],
     ],
     blurb: [
       // Hillview identifies a tech mentor but doesn't specify volunteer or staff.
@@ -7597,6 +7609,8 @@ const EDITS = {
         "Make a digital collage of your favorite winter holiday things on iPads using Keynote, in a program for students in grades 3-6.",
         "Students in grades 3-6 can use Keynote on an iPad to make a digital collage about the winter holidays.",
       ],
+      [/(Students in grades \d+)-(\d+)(?= can use Keynote)/g, "$1–$2"],
+      [/(Learn K-Pop dance moves from Vi, an experienced dancer and teacher, in a session for kids and teens ages \d+)-(\d+)\./g, "$1–$2."],
       [
         "Hear a storytime led by Santa Claus and share your Christmas wishes with him, with children and families welcome.",
         "Join Santa Claus for storytime and share your Christmas wishes. Parents can take photos of their children with Santa.",
@@ -8464,7 +8478,7 @@ const EDITS = {
       [/^Baby Lapsit for Ages 0 - 18 Months$/g, "Baby Lapsit for Ages 0–18 Months"],
       [/^Back to Bach [Pp]resents the Berenstain Bears Meet Santa Bear$/g, "Back to Bach Presents The Berenstain Bears Meet Santa Bear"],
       [/^Paint by Stickers for Ages 5 - 12$/g, "Paint by Stickers for Ages 5–12"],
-      [/^Preschool Storytime for Ages (\d+)-(\d+)$/g, "Preschool Storytime for Ages $1–$2"],
+      [/^((?:Preschool Storytime|Little Learners STEAM) for Ages \d+)-(\d+)$/g, "$1–$2"],
       [/^Ride the Waves of Emotions- An Interactive Storytime$/g, "Ride the Waves of Emotions — An Interactive Storytime"],
     ],
     attendanceNote: [
@@ -9978,6 +9992,10 @@ const EDITS = {
         "The introductory session meets every other week for 12 weeks and is perfect for players who don't yet know how to play. " +
           "We will build characters together and learn the rules as we go! " + SCCLD_TWEEN_SCHEDULE,
         "In this 12-week program, beginners create characters together and learn the rules as they play. " + SCCLD_TWEEN_SCHEDULE_COPY,
+      ],
+      [
+        "Use the listed contact details to register or ask about the tween sessions.",
+        "To register or ask questions, use the contact information on the library's event page.",
       ],
       [
         "Players are encouraged to register only if they are able to attend all meetings (with exceptions for illnesses and other unexpected events).",

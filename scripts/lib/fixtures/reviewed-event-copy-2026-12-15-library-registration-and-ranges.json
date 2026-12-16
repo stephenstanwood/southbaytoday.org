@@ -1,0 +1,113 @@
+{
+  "baseRevision": "4536cce6626abd3547560dbdda28b35eaee170a8",
+  "priorPhraseEdits": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "This program is specifically for teens ages 13-18.",
+      "after": "This program is for teens ages 13–18."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Calling all K-Pop fans ages 5-17.",
+      "after": "Calling all K-Pop fans ages 5–17!"
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Forms are available at the Information Desk 2 days before the event and before class starts.",
+      "after": "You can pick up a form at the information desk 2 days before the event or before class starts."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Students in grades 3-6 will use Keynote",
+      "after": "Students in grades 3–6 will use Keynote"
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "students in grades 3-6 can walk in on Saturday",
+      "after": "students in grades 3–6 can walk in on Saturday"
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "học sinh lớp 3-6 sẽ học cách tạo ảnh ghép kỹ thuật số",
+      "after": "học sinh lớp 3–6 sẽ học cách tạo ảnh ghép kỹ thuật số"
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "before": "Students in grades 3-6 can use Keynote",
+      "after": "Students in grades 3–6 can use Keynote"
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "before": "Use the listed contact details to register or ask about the tween sessions.",
+      "after": "To register or ask questions, use the contact information on the library's event page."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Use the Register button and provide your email address to receive the Zoom link before the program begins.",
+      "after": "On the library's event page, select \"Register\" and enter your email address. You'll receive the Zoom link before the program begins."
+    }
+  ],
+  "cases": [
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Learn K-Pop dance moves from Vi, an experienced dancer and teacher, in a session for kids and teens ages 5-17.",
+      "reviewed": "Learn K-Pop dance moves from Vi, an experienced dancer and teacher, in a session for kids and teens ages 5–17.",
+      "events": [
+        {
+          "id": "sjpl-6b0f0b9414ad16002cb78c2e",
+          "title": "K-Pop Dancing",
+          "venue": "Berryessa Library",
+          "url": "https://sjpl.bibliocommons.com/events/6b0f0b9414ad16002cb78c2e",
+          "date": "2026-12-19",
+          "time": "2:00 PM",
+          "endTime": "3:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "title",
+      "refreshed": "Citizenship Study Group (In-person)",
+      "reviewed": "Citizenship Study Group (In Person)",
+      "events": [
+        {
+          "id": "sjpl-6a4e94207f5b862800a707b1",
+          "title": "Citizenship Study Group (In-person)",
+          "venue": "Seven Trees Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a4e94207f5b862800a707b1",
+          "date": "2026-12-19",
+          "time": "2:00 PM",
+          "endTime": "3:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "title",
+      "refreshed": "Little Learners STEAM for Ages 3-5",
+      "reviewed": "Little Learners STEAM for Ages 3–5",
+      "events": [
+        {
+          "id": "sccl-6b21a4aa821b6e002c12b270",
+          "title": "Little Learners STEAM for Ages 3-5",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/6b21a4aa821b6e002c12b270",
+          "date": "2027-01-12",
+          "time": "3:30 PM",
+          "endTime": "4:15 PM",
+          "registration": "required"
+        }
+      ]
+    }
+  ]
+}

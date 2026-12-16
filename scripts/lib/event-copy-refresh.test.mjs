@@ -676,6 +676,33 @@ const libraryAndHolidayEvents = JSON.parse(readFileSync(new URL("./fixtures/revi
 audits.push(libraryAndHolidayEvents);
 const craftsAndHolidayShows = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-15-crafts-and-holiday-shows.json", import.meta.url)));
 audits.push(craftsAndHolidayShows);
+const libraryRegistrationAndRanges = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-15-library-registration-and-ranges.json", import.meta.url)));
+audits.push(libraryRegistrationAndRanges);
+
+test("library title punctuation preserves event links and registration details", () => {
+  for (const row of libraryRegistrationAndRanges.cases.filter(row => row.field === "title")) {
+    const event = { ...row.events[0], source: row.source, title: cleanTitle(row.refreshed) };
+    const verified = applyVerifiedEventFacts(event);
+    const edited = polishReviewedEventCopy(verified);
+    assert.deepEqual(edited, { ...verified, title: row.reviewed });
+    assert.equal(eventSlugBase(edited), eventSlugBase(event));
+    assert.deepEqual(polishReviewedEventCopy(applyVerifiedEventFacts(edited)), edited);
+  }
+});
+
+test("library directions and ranges survive retained copy and keep later source details", () => {
+  for (const { source, field, before, after } of libraryRegistrationAndRanges.priorPhraseEdits) {
+    const revise = text => text.replace("5-17", "6-16").replace("5–17", "6–16")
+      .replace("3-6", "4-7").replace("3–6", "4–7").replace("2 days", "3 days");
+    const suffix = " Email staff@example.org by January 7.";
+    const event = { source, [field]: revise(before) + suffix };
+    const edited = { ...event, [field]: revise(after) + suffix };
+    assert.deepEqual(polishReviewedEventCopy(event), edited);
+    assert.deepEqual(polishReviewedEventCopy(edited), edited);
+    const other = { ...event, source: "Another publisher" };
+    assert.deepEqual(polishReviewedEventCopy(other), other);
+  }
+});
 
 test("the museum party keeps the newsletter's capitalization, permalink and admission details", () => {
   const row = craftsAndHolidayShows.cases.find(row => row.field === "title");
@@ -2454,7 +2481,7 @@ test("Campbell game descriptions only drop a repeated schedule and keep revised 
   for (const row of programs) {
     const changeHours = text => text.replace("3:30 to 5:00", "4:15 to 5:45");
     const event = { ...row.events[0], source: row.source, description: changeHours(row.refreshed) };
-    assert.deepEqual(polishReviewedEventCopy(event), { ...event, description: changeHours(row.reviewed) });
+    assert.deepEqual(polishReviewedEventCopy(event), { ...event, description: changeHours(latestReviewedCopy(row)) });
     const description = event.description.replace("The group meets every other week from", "Meetings run from");
     const single = { ...event, description };
     assert.deepEqual(polishReviewedEventCopy(single), single);
@@ -3056,7 +3083,7 @@ test("December 11–15 copy survives a second normalization pass and stays with 
   const normalize = { title: cleanTitle, description: polishDescription, attendanceNote: polishAttendanceNote, blurb: text => text };
   for (const row of [
     ...libraryCleanupAndExpo.cases, ...libraryCraftsAndHolidays.cases, ...libraryDatesAndShows.cases, ...robotAuthorAndStage.cases, ...civicComedy.cases,
-    ...libraryAndHolidayEvents.cases, ...craftsAndHolidayShows.cases,
+    ...libraryAndHolidayEvents.cases, ...craftsAndHolidayShows.cases, ...libraryRegistrationAndRanges.cases,
     ...gardenAndLibrary.cases, ...concertsAndTickets.cases, ...trailsAndRegistration.cases,
     ...accessibilityAndStorytime.cases, ...workshopsAndMeetings.cases, ...readingListsAndClasses.cases,
     ...clubsAndClasses.cases, ...readingAndTechHelp.cases, ...readingAndWorkshops.cases,
@@ -4515,7 +4542,7 @@ test("evening punctuation repairs preserve revised facts, contacts and publisher
     assert.deepEqual(polishReviewedEventCopy(otherPublisher), otherPublisher);
     if (row.field !== "description") continue;
     const suffix = " Registration required. Ages 12+; $25. Contact updated@example.org.";
-    const revised = text => text.replaceAll("3-6", "4-7")
+    const revised = text => text.replaceAll("3-6", "4-7").replaceAll("3–6", "4–7")
       .replaceAll("từ lớp 3 đến lớp 6", "từ lớp 4 đến lớp 7")
       .replaceAll("7–14", "8–15").replaceAll("$20", "$30")
       .replaceAll("408-808-3075", "408-555-0199")
