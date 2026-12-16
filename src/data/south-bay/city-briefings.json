@@ -1,29 +1,29 @@
 {
-  "generatedAt": "2026-12-15T05:11:19.493Z",
-  "weekLabel": "Dec 14 – Dec 21",
-  "weekStart": "2026-12-14",
-  "weekEnd": "2026-12-21",
+  "generatedAt": "2026-12-16T04:16:51.695Z",
+  "weekLabel": "Dec 15 – Dec 22",
+  "weekStart": "2026-12-15",
+  "weekEnd": "2026-12-22",
   "cities": {
     "campbell": {
       "cityId": "campbell",
       "cityName": "Campbell",
-      "summary": "Campbell's City Council Regular Session agenda for Tuesday, December 15 includes second readings of Ordinance 26-2361 on the East Campbell Avenue Plan Lines Map and Ordinance 26-2360 on a zoning map amendment for 480 Chapman Drive.",
+      "summary": "The City Council's Tuesday, Dec 15 agenda includes a second reading of Ordinance 26-2361 adopting the amended East Campbell Avenue Plan Lines Map, while World Ballet Company's The Nutcracker plays Heritage Theatre Wednesday at 7 PM.",
       "highlights": [
         {
           "type": "event",
-          "title": "Music & Movement Storytime",
-          "when": "Tue, Dec 15 · 10:45 AM",
+          "title": "Toddler Storytime",
+          "when": "Wed, Dec 16 · 10:30 AM",
           "venue": "Campbell Library",
           "category": "family",
-          "url": "https://sccl.bibliocommons.com/events/6a9323931c197d11325bbad4"
+          "url": "https://sccl.bibliocommons.com/events/6aecd99af9d28050ccb16874"
         },
         {
           "type": "event",
-          "title": "Goodnight, Little Storytime",
-          "when": "Tue, Dec 15 · 6:30 PM",
+          "title": "Homework Help for Grades K-5",
+          "when": "Wed, Dec 16 · 3:30 PM",
           "venue": "Campbell Library",
-          "category": "family",
-          "url": "https://sccl.bibliocommons.com/events/6a877a3857c264087ad29023"
+          "category": "education",
+          "url": "https://sccl.bibliocommons.com/events/6a874ca736204e08fbb5e783"
         },
         {
           "type": "council",
@@ -34,30 +34,38 @@
           "url": "https://pub-campbell.escribemeetings.com/Meeting.aspx?Id=1f04de64-a608-4344-bf2e-f677614b88cf&Agenda=Agenda&lang=English"
         }
       ],
-      "weekLabel": "Dec 14 – Dec 21",
-      "generatedAt": "2026-12-15T04:17:05.195Z"
+      "weekLabel": "Dec 15 – Dec 22",
+      "generatedAt": "2026-12-16T04:16:32.950Z"
     },
     "cupertino": {
       "cityId": "cupertino",
       "cityName": "Cupertino",
-      "summary": "Cupertino Library hosts an Adult Book Discussion of True Grit by Charles Portis Wednesday at 11:00 AM, plus Bedtime Story Time Wednesday at 7:00 PM.",
+      "summary": "Cupertino Library has Baby Sign and Sing Wednesday at 11 AM for babies ages 0–12 months with adult caregivers, plus Sensory Play for Babies and Toddlers Thursday at 11:30 AM, limited to 30 families.",
       "highlights": [
         {
           "type": "event",
-          "title": "Toddler Storytime",
-          "when": "Tue, Dec 15 · 10:30 AM",
+          "title": "Baby Sign and Sing",
+          "when": "Wed, Dec 16 · 11:00 AM",
           "venue": "Cupertino Library",
           "category": "family",
-          "url": "https://sccl.bibliocommons.com/events/6a08e112748daf857d58e35a"
+          "url": "https://sccl.bibliocommons.com/events/6a862ab593b500003ff6292a"
+        },
+        {
+          "type": "event",
+          "title": "Adult Book Discussion: True Grit by Charles Portis",
+          "when": "Wed, Dec 16 · 11:00 AM",
+          "venue": "Cupertino Library",
+          "category": "arts",
+          "url": "https://sccl.bibliocommons.com/events/6abec843ebad2200454260f7"
         }
       ],
-      "weekLabel": "Dec 14 – Dec 21",
-      "generatedAt": "2026-12-15T04:17:06.508Z"
+      "weekLabel": "Dec 15 – Dec 22",
+      "generatedAt": "2026-12-16T04:16:34.362Z"
     },
     "los-gatos": {
       "cityId": "los-gatos",
       "cityName": "Los Gatos",
-      "summary": "The Home Fire Safety Education Town Hall is at St. Luke's Episcopal Church Wednesday at 2 PM, and the Los Gatos Farmers Market runs at Town Plaza Park Sunday at 9 AM.",
+      "summary": "The Home Fire Safety Education Town Hall runs Wednesday at St. Luke's Episcopal Church at 2:00 PM, and the Los Gatos Farmers Market is on Sunday at 9:00 AM at Town Plaza Park.",
       "highlights": [
         {
           "type": "event",
@@ -84,13 +92,13 @@
           "url": "https://mccmeetings.blob.core.usgovcloudapi.net/losgatos-pubu/MEET-Packet-2e9e7bfefb53479ba182a6df306eb0d3.pdf"
         }
       ],
-      "weekLabel": "Dec 14 – Dec 21",
-      "generatedAt": "2026-12-15T05:11:18.870Z"
+      "weekLabel": "Dec 15 – Dec 22",
+      "generatedAt": "2026-12-16T04:16:36.944Z"
     },
     "mountain-view": {
       "cityId": "mountain-view",
       "cityName": "Mountain View",
-      "summary": "Friday, Dec 18 stacks up on Castro Street with the Mountain View Makers Market at 3:00 PM, then the Oakland Interfaith Gospel Choir's 18th Annual South Bay Holiday Gospel Concert at the Center for the Performing Arts at 7:30 PM.",
+      "summary": "Oakland Interfaith Gospel Choir's 18th Annual South Bay Holiday Gospel Concert plays Friday at 7:30 PM at the Mountain View Center for the Performing Arts, followed by The Snow Queen (Bayer Ballet) there Saturday at 1:00 PM.",
       "highlights": [
         {
           "type": "event",
@@ -109,29 +117,29 @@
           "url": "https://econdev.mountainview.gov/downtown/makers-market-2026"
         }
       ],
-      "weekLabel": "Dec 14 – Dec 21",
-      "generatedAt": "2026-12-15T04:17:09.938Z"
+      "weekLabel": "Dec 15 – Dec 22",
+      "generatedAt": "2026-12-16T04:16:38.444Z"
     },
     "saratoga": {
       "cityId": "saratoga",
       "cityName": "Saratoga",
-      "summary": "Saratoga's City Council agenda for Wednesday, December 16 includes the AB1600 Development Impact Fee Annual Report, while Saratoga Library hosts LEGO Club that same day at 4:00 PM, first-come, first-served with no registration.",
+      "summary": "The City Council agenda for Wednesday, Dec 16 lists the AB1600 Development Impact Fee Annual Report, and Thursday brings Drop-in Tech Help at 10:00 AM and Teatime Book Chatter at 1:00 PM at Saratoga Library.",
       "highlights": [
         {
           "type": "event",
-          "title": "Mandarin Storytime",
-          "when": "Tue, Dec 15 · 11:00 AM",
+          "title": "Baby Storytime (12 Months & Younger)",
+          "when": "Wed, Dec 16 · 11:00 AM",
           "venue": "Saratoga Library",
           "category": "family",
-          "url": "https://sccl.bibliocommons.com/events/6b1097aaad4af600f8999880"
+          "url": "https://sccl.bibliocommons.com/events/68aa476f4afabc39de5163aa"
         },
         {
           "type": "event",
           "title": "Homework Help for Grades K-6",
-          "when": "Tue, Dec 15 · 3:00 PM",
+          "when": "Wed, Dec 16 · 3:00 PM",
           "venue": "Saratoga Library",
           "category": "education",
-          "url": "https://sccl.bibliocommons.com/events/6a8252f49d8416003f69bd1f"
+          "url": "https://sccl.bibliocommons.com/events/6a8252f49d8416003f69bd20"
         },
         {
           "type": "council",
@@ -142,43 +150,43 @@
           "url": "https://www.saratoga.ca.us/AgendaCenter/ViewFile/Agenda/_12162026-1502"
         }
       ],
-      "weekLabel": "Dec 14 – Dec 21",
-      "generatedAt": "2026-12-15T04:17:11.307Z"
+      "weekLabel": "Dec 15 – Dec 22",
+      "generatedAt": "2026-12-16T04:16:39.747Z"
     },
     "sunnyvale": {
       "cityId": "sunnyvale",
       "cityName": "Sunnyvale",
-      "summary": "The Nutcracker: San Francisco Ballet Day Trip runs Thursday, December 17, for ages 50 and older, with registration required, while Adults Create: Upcycled Paper Bows is Tuesday, December 15, for adults 18 and older.",
+      "summary": "Sunnyvale's Senior Center Book Group discusses Factfulness Friday at 11:00 AM for ages 50 and older, while the Sunnyvale Farmers Market runs Saturday at 9:00 AM on Murphy Avenue at West Washington Avenue.",
       "highlights": [
         {
           "type": "event",
-          "title": "Paws to Read",
-          "when": "Tue, Dec 15 · 3:30 PM",
+          "title": "TK and Kindergarten Readiness Parent Workshop",
+          "when": "Wed, Dec 16 · 7:00 PM",
           "venue": "Sunnyvale Main Library",
-          "category": "family",
-          "url": "https://sunnyvale.libcal.com/event/17103779"
+          "category": "education",
+          "url": "https://sunnyvale.libcal.com/event/12716335"
         },
         {
           "type": "event",
-          "title": "Adults Create: Upcycled Paper Bows",
-          "when": "Tue, Dec 15 · 6:00 PM",
-          "venue": "Sunnyvale Main Library, Program Room",
-          "category": "arts",
-          "url": "https://sunnyvale.libcal.com/event/17087180"
+          "title": "The Nutcracker: San Francisco Ballet Day Trip",
+          "when": "Thu, Dec 17 · 12:30 PM",
+          "venue": "War Memorial Opera House",
+          "category": "community",
+          "url": "https://anc.apm.activecommunities.com/sunnyvaleactivities/activity/search/detail/3059?onlineSiteId=0&locale=en-US&from_original_cui=true"
         }
       ],
-      "weekLabel": "Dec 14 – Dec 21",
-      "generatedAt": "2026-12-15T04:17:12.716Z"
+      "weekLabel": "Dec 15 – Dec 22",
+      "generatedAt": "2026-12-16T04:16:41.552Z"
     },
     "san-jose": {
       "cityId": "san-jose",
       "cityName": "San José",
-      "summary": "An open rehearsal of the Chinese Orchestra at Calabazas Library and Line Dancing (for Beginners / Improvers) at West Valley Library both start at 1:30 PM on Tuesday, Dec. 15.",
+      "summary": "Frosty's Christmas Bar - San Jose, CA runs Tuesday, Dec 15 at The Continental Bar - Lounge and Patio, for ages 21+ with a physical government-issued photo ID and an arrival time chosen at booking.",
       "highlights": [
         {
           "type": "event",
           "title": "Frosty's Christmas Bar - San Jose, CA",
-          "when": "Mon, Dec 14",
+          "when": "Tue, Dec 15",
           "venue": "The Continental Bar - Lounge and Patio",
           "category": "community",
           "url": "https://www.universe.com/events/frostys-christmas-bar-san-jose-ca-tickets-PDBG10?ref=ticketmaster"
@@ -186,85 +194,93 @@
         {
           "type": "event",
           "title": "English Language Learner (ELL) Conversation Club",
-          "when": "Tue, Dec 15 · 1:00 PM",
-          "venue": "Bascom Library",
+          "when": "Wed, Dec 16 · 1:00 PM",
+          "venue": "West Valley Library",
           "category": "education",
-          "url": "https://sjpl.bibliocommons.com/events/69ea847eb6c4ac1fedce5917"
+          "url": "https://sjpl.bibliocommons.com/events/69fa1fd0e13d3b4603b35c7f"
+        },
+        {
+          "type": "cityhall",
+          "title": "The feed lists 9 ADU permits, many for garage conversions",
+          "when": "Fri, Dec 11",
+          "venue": null,
+          "category": "government",
+          "url": "https://data.sanjoseca.gov/dataset/last-30-days-building-permits"
         }
       ],
-      "weekLabel": "Dec 14 – Dec 21",
-      "generatedAt": "2026-12-15T04:17:15.360Z"
+      "weekLabel": "Dec 15 – Dec 22",
+      "generatedAt": "2026-12-16T04:16:44.982Z"
     },
     "santa-clara": {
       "cityId": "santa-clara",
       "cityName": "Santa Clara",
-      "summary": "iSing's Holiday Concert fills Mission Santa Clara de Asís on Friday at 7 PM for ages 6 and up with reserved seating, while BVA Café at Santa Clara University's Lucas Hall Thursday requires registering ahead.",
+      "summary": "iSing's Holiday Concert fills Mission Santa Clara de Asís Friday at 7 PM and Saturday at 2 PM with reserved seating for ages 6 and up, while Central Park Library offers a Holiday Music Concert Saturday at 11 AM.",
       "highlights": [
         {
           "type": "event",
-          "title": "Kids' Crafts at Central Park Library",
-          "when": "Tue, Dec 15 · 4:00 PM",
+          "title": "Cantos y Cuentos: Bilingual Spanish Storytime",
+          "when": "Wed, Dec 16 · 10:30 AM",
           "venue": "Central Park Library - Edinger Room",
           "category": "family",
-          "url": "https://www.santaclaraca.gov/Home/Components/Calendar/Event/115423/"
+          "url": "https://www.santaclaraca.gov/Home/Components/Calendar/Event/114392/"
         },
         {
           "type": "event",
-          "title": "Mission Crafting Club",
-          "when": "Tue, Dec 15 · 6:00 PM",
-          "venue": "Mission Branch Library",
+          "title": "BVA Café",
+          "when": "Thu, Dec 17 · 6:30 PM",
+          "venue": "Lucas Hall, Santa Clara University",
           "category": "community",
-          "url": "https://www.santaclaraca.gov/Home/Components/Calendar/Event/114614/"
+          "url": "https://www.scu.edu/cioccacenter/bronco-ventures/bronco-venture-accelerator/bva-cafe/"
         }
       ],
-      "weekLabel": "Dec 14 – Dec 21",
-      "generatedAt": "2026-12-15T04:17:16.789Z"
+      "weekLabel": "Dec 15 – Dec 22",
+      "generatedAt": "2026-12-16T04:16:46.572Z"
     },
     "los-altos": {
       "cityId": "los-altos",
       "cityName": "Los Altos",
-      "summary": "Los Altos Library has Bilingual Mandarin Family Storytime at 1:00 PM Tuesday, plus Book Bugs Club for 2nd and 3rd Graders at 4:00 PM Tuesday, which requires reserving ahead and reading the book at home beforehand.",
+      "summary": "Joseph and the Amazing Technicolor Dreamcoat plays at Bus Barn Theater Wednesday at 8:00 PM, while Los Altos Library has Baby Storytime & Stay and Play Wednesday and ESL Conversation Club Thursday.",
       "highlights": [
         {
           "type": "event",
-          "title": "Bilingual Mandarin Family Storytime",
-          "when": "Tue, Dec 15 · 1:00 PM",
+          "title": "Baby Storytime & Stay and Play",
+          "when": "Wed, Dec 16 · 1:00 PM",
           "venue": "Los Altos Library",
           "category": "family",
-          "url": "https://sccl.bibliocommons.com/events/6a56d18488e9bf280030f056"
+          "url": "https://sccl.bibliocommons.com/events/6a68e77fcca66c2f00a69567"
         },
         {
           "type": "event",
-          "title": "Book Bugs Club for 2nd and 3rd Graders",
-          "when": "Tue, Dec 15 · 4:00 PM",
+          "title": "Homework Help for Grades K-6",
+          "when": "Wed, Dec 16 · 4:00 PM",
           "venue": "Los Altos Library",
-          "category": "family",
-          "url": "https://sccl.bibliocommons.com/events/6afb9f6be5605400508cdd4f"
+          "category": "education",
+          "url": "https://sccl.bibliocommons.com/events/6a88c57a2656cb004672396a"
         }
       ],
-      "weekLabel": "Dec 14 – Dec 21",
-      "generatedAt": "2026-12-15T04:17:18.063Z"
+      "weekLabel": "Dec 15 – Dec 22",
+      "generatedAt": "2026-12-16T04:16:47.797Z"
     },
     "palo-alto": {
       "cityId": "palo-alto",
       "cityName": "Palo Alto",
-      "summary": "Alice, Formerly of Wonderland plays Lucie Stern Theatre on Tuesday, Dec. 15 at 7:30 PM, while Gamble Garden offers a guided tour at 1:30 PM, reserve ahead and ages 10 and up.",
+      "summary": "Alice, Formerly of Wonderland plays Wednesday at 7:30 PM at Lucie Stern Theatre, while Wednesday's Vintage Media Lab at Mitchell Park Library at 3:00 PM requires an appointment.",
       "highlights": [
         {
           "type": "event",
-          "title": "Guided Tour",
-          "when": "Tue, Dec 15 · 1:30 PM",
-          "venue": "Gamble Garden, Main House Front Steps",
-          "category": "outdoor",
-          "url": "https://www.gamblegarden.org/event/decembertour/"
+          "title": "Lunchtime Recitals & Communi-Tea",
+          "when": "Wed, Dec 16 · 12:15 PM",
+          "venue": "Memorial Church",
+          "category": "music",
+          "url": "https://events.stanford.edu/event/lunchtime-recitals-communi-tea-2247"
         },
         {
           "type": "event",
-          "title": "LEGO Tuesdays!",
-          "when": "Tue, Dec 15 · 4:00 PM",
-          "venue": "Downtown Library",
-          "category": "family",
-          "url": "https://paloalto.bibliocommons.com/events/68afa7b0022de53d00d27185"
+          "title": "Vintage Media Lab",
+          "when": "Wed, Dec 16 · 3:00 PM",
+          "venue": "Mitchell Park Library",
+          "category": "education",
+          "url": "https://paloalto.bibliocommons.com/events/6b04a22b6d7b4d002c685ff3"
         },
         {
           "type": "cityhall",
@@ -275,29 +291,29 @@
           "url": "https://cities-index.com/palo_alto/2026-12-07-city-council/agenda.html"
         }
       ],
-      "weekLabel": "Dec 14 – Dec 21",
-      "generatedAt": "2026-12-15T05:11:19.190Z"
+      "weekLabel": "Dec 15 – Dec 22",
+      "generatedAt": "2026-12-16T04:16:49.822Z"
     },
     "milpitas": {
       "cityId": "milpitas",
       "cityName": "Milpitas",
-      "summary": "The City Council meeting agenda for Tuesday, Dec 15 lists receiving the Calendar of Meetings and the Preview List of Anticipated Items, while Milpitas Library hosts Children's Chess Club Wednesday at 6:30 PM for grades K–8.",
+      "summary": "The Milpitas City Council meeting agenda for Tuesday, Dec 15 includes receiving the Calendar of Meetings, while Milpitas Library hosts the Children's Chess Club Wednesday at 6:30 PM for grades K–8, no registration required.",
       "highlights": [
         {
           "type": "event",
           "title": "Teen Study Space",
-          "when": "Tue, Dec 15 · 3:00 PM",
+          "when": "Wed, Dec 16 · 3:00 PM",
           "venue": "Milpitas Library",
           "category": "education",
-          "url": "https://sccl.bibliocommons.com/events/6aee65f55ea4c386b3ece162"
+          "url": "https://sccl.bibliocommons.com/events/6aee65f55ea4c386b3ece163"
         },
         {
           "type": "event",
           "title": "Homework Help for Grades K-6",
-          "when": "Tue, Dec 15 · 4:00 PM",
+          "when": "Wed, Dec 16 · 4:00 PM",
           "venue": "Milpitas Library",
           "category": "education",
-          "url": "https://sccl.bibliocommons.com/events/6a85008636204e08fbb56cb8"
+          "url": "https://sccl.bibliocommons.com/events/6a85008636204e08fbb56cb9"
         },
         {
           "type": "council",
@@ -308,8 +324,8 @@
           "url": "https://milpitasca.portal.civicclerk.com/event/2946/files"
         }
       ],
-      "weekLabel": "Dec 14 – Dec 21",
-      "generatedAt": "2026-12-15T04:17:20.700Z"
+      "weekLabel": "Dec 15 – Dec 22",
+      "generatedAt": "2026-12-16T04:16:51.393Z"
     }
   }
 }
