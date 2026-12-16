@@ -3891,8 +3891,24 @@ test("verified signup instructions survive event refresh without overriding curr
 
   const reviewedCraft = applyVerifiedEventFacts(craft);
   assert.equal(reviewedCraft.address, "77 Harrison Ave, Campbell, CA 95008");
-  assert.match(reviewedCraft.attendanceNote, /opens December 2 at 6:30 PM/);
+  assert.equal(reviewedCraft.attendanceNote, "Registration closes December 16 at 6:30 PM.");
   assert.equal(reviewedCraft.registrationClosesBy, craft.registrationClosesBy);
+  const retainedCraft = {
+    ...craft, url: craft.url.replace("/events/", "/v2/events/"),
+    attendanceNote: "Registration opens December 2 at 6:30 PM.",
+  };
+  assert.deepEqual(applyVerifiedEventFacts(retainedCraft), { ...reviewedCraft, url: retainedCraft.url });
+  for (const change of [
+    { registration: "full" }, { registration: "closed" }, { registrationClosesBy: "2026-12-17T01:00:00.000Z" },
+  ]) {
+    for (const listing of [craft, retainedCraft, reviewedCraft]) {
+      const updated = applyVerifiedEventFacts({ ...listing, ...change });
+      assert.ok(!updated.attendanceNote);
+      assert.deepEqual(applyVerifiedEventFacts(updated), updated);
+    }
+  }
+  const revised = { ...reviewedCraft, attendanceNote: "Register at the desk." };
+  assert.deepEqual(applyVerifiedEventFacts(revised), revised);
   const closedCraft = { ...craft, registration: "full", address: "Address supplied by organizer" };
   assert.equal(applyVerifiedEventFacts(closedCraft).registration, closedCraft.registration);
   assert.equal(applyVerifiedEventFacts(closedCraft).address, closedCraft.address);
@@ -5889,8 +5905,10 @@ test("Samara Joy uses the presenter's showtime and booking link", () => {
       time: "7:30 PM",
       timeSourceUrl: "https://tickets.sanjosejazz.org/events/sanjosejazz/2541801",
     },
-    attendanceNote: "Tickets are $59–$98 including fees. Public sales open December 8 at noon Pacific. Lobby doors open at 6:30 PM.",
+    attendanceNote: "Tickets are $59–$98 including fees. Lobby doors open at 6:30 PM.",
   });
+  const retained = { ...fixed, attendanceNote: "Waitlist only. Tickets are $59–$98 including fees. Public sales open December 8 at noon Pacific. Lobby doors open at 6:30 PM." };
+  assert.deepEqual(applyVerifiedEventFacts(retained), { ...fixed, attendanceNote: "Waitlist only. " + fixed.attendanceNote });
   assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
   const futureUpdate = { ...event, time: "8:00 PM" };
   const revised = applyVerifiedEventFacts(futureUpdate);

@@ -11793,7 +11793,7 @@ export function registrationAtPublication(event, nowMs) {
     // The public booking panels give the resolved Pacific deadlines. Match
     // only the observed feed values or a retained, already corrected row.
     const withDeadline = (deadline, note) => {
-      const listing = libraryDetailsAtPublication({ ...event, attendanceNote: note });
+      const listing = libraryDetailsAtPublication({ ...event, attendanceNote: note }, nowMs);
       // A retained row may already include the waiver after the deadline.
       if (event.attendanceNote && event.attendanceNote !== note && event.attendanceNote !== listing.attendanceNote) return event;
       return {
@@ -11824,7 +11824,7 @@ export function registrationAtPublication(event, nowMs) {
       && Date.parse(event.registrationClosesBy) <= nowMs) {
     return { ...event, registration: REGISTRATION_CLOSED };
   }
-  return libraryDetailsAtPublication(closeExpiredMidpenRegistration(event, nowMs));
+  return libraryDetailsAtPublication(closeExpiredMidpenRegistration(event, nowMs), nowMs);
 }
 
 export function capUpcomingEventSources(events, today = todayPT()) {

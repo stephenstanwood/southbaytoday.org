@@ -1886,6 +1886,12 @@ const CORRECTIONS = [
     aliasUrls: ["https://www.sanjose.org/theaters/events/evening-samara-joy-0", SAMARA_JOY_PROGRAM],
     facts: event => {
       const admission = { category: "music", cost: "paid", costNote: "$59–$98 including fees." };
+      // The box office is selling tickets. Retained listings can still have
+      // the old on-sale announcement between the price and the door time.
+      const presale = " Public sales open December 8 at noon Pacific.";
+      if (event.attendanceNote?.includes(presale)) {
+        admission.attendanceNote = event.attendanceNote.replace(presale, "");
+      }
       if (event.url === SAMARA_JOY_PROGRAM || event.source !== "San Jose Theaters"
           || event.venue !== "California Theatre" || !["7:00 PM", "7:30 PM"].includes(event.time)) return admission;
       return {
@@ -1902,7 +1908,7 @@ const CORRECTIONS = [
         } : {}),
       };
     },
-    appendAttendanceNote: "Tickets are $59–$98 including fees. Public sales open December 8 at noon Pacific. Lobby doors open at 6:30 PM.",
+    appendAttendanceNote: "Tickets are $59–$98 including fees. Lobby doors open at 6:30 PM.",
   },
   // The organizer's listing gives the walk times and the drop-in craft hours.
   // Its summary, which the Eventbrite adapter publishes, leaves both out.
@@ -12117,14 +12123,26 @@ const CORRECTIONS = [
     }),
     appendAttendanceNote: JOYCE_ELLINGTON_LAPSIT_NOTE,
   },
-  // The dated SCCLD event page supplies the signup opening and branch address.
+  // The Dec 16 booking panel now gives the closing time. Never add a
+  // deadline to a full session or replace revised registration instructions.
   {
     date: "2026-12-16",
     url: "https://sccl.bibliocommons.com/v2/events/6b0b12b6be13a7003363d0d4",
     aliasUrls: ["https://sccl.bibliocommons.com/events/6b0b12b6be13a7003363d0d4"],
-    facts: event => !event.address && event.venue === "Campbell Library"
-      ? { address: "77 Harrison Ave, Campbell, CA 95008" } : {},
-    appendAttendanceNote: "Registration opens December 2 at 6:30 PM.",
+    facts: event => {
+      if (event.venue !== "Campbell Library") return {};
+      const facts = event.address ? {} : { address: "77 Harrison Ave, Campbell, CA 95008" };
+      const opening = "Registration opens December 2 at 6:30 PM.";
+      const deadline = "Registration closes December 16 at 6:30 PM.";
+      if (event.attendanceNote && ![opening, deadline].includes(event.attendanceNote)) return facts;
+      if (event.registration === REGISTRATION_REQUIRED && !event.attendanceStatus
+          && event.registrationClosesBy === "2026-12-17T02:30:00.000Z") {
+        facts.attendanceNote = deadline;
+      } else if (event.attendanceNote) {
+        facts.attendanceNote = null;
+      }
+      return facts;
+    },
   },
   // The museum's December pages link to these booking IDs and give the
   // admission terms. Keep the venue's public details when a newsletter

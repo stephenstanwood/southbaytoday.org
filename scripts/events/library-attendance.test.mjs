@@ -252,6 +252,34 @@ test("Evergreen's closed signup keeps the guardian rule and removes the registra
   }
 });
 
+test("Cupertino's December clubs keep the signup desk after the opening date passes", () => {
+  const desk = "Register in person at Cupertino Library's children's reference desk.";
+  const now = Date.parse("2026-12-16T15:07:00Z");
+  for (const [date, id, opening] of [
+    ["2026-12-28", "6afe83a38b254c003ada6a08", "In-person signup opens Tuesday, December 1, at the Cupertino Library Children's Reference Desk."],
+    ["2026-12-29", "6afe842e22b92c0041aae375", "In-person registration is required and opens on Tuesday, December 1, at the children's reference desk."],
+    ["2026-12-30", "6afe0a7c8b254c003ada4dbf", "Register in person at the Children's Reference Desk beginning December 1."],
+  ]) {
+    const club = {
+      date, id: "sccl-" + id, source: "Santa Clara County Library", venue: "Cupertino Library",
+      registration: "required", description: "Book club. " + opening + " Bring your book.", attendanceNote: opening,
+    };
+    assert.equal(registrationAtPublication(club, Date.parse("2026-12-01T06:00:00Z")), club);
+    const listing = registrationAtPublication(club, now);
+    assert.deepEqual(listing, { ...club, description: "Book club. " + desk + " Bring your book.", attendanceNote: desk });
+    assert.deepEqual(registrationAtPublication(listing, now), listing);
+    const otherNote = { ...club, attendanceNote: "Ask about a waiting list." };
+    assert.equal(registrationAtPublication(otherNote, now).attendanceNote, otherNote.attendanceNote);
+    for (const change of [
+      { date: "2027-01-28" }, { id: "sccl-other" }, { venue: "Campbell Library" }, { registration: "full" },
+      { description: opening.replace("December 1", "December 20"), attendanceNote: "New signup date." },
+    ]) {
+      const revised = { ...club, ...change };
+      assert.equal(registrationAtPublication(revised, now), revised);
+    }
+  }
+});
+
 test("Alviso's waiver supplements its midnight deadline on fresh and retained listings", () => {
   const workshop = {
     source, id: "sjpl-6b0f0c3e2c76170041d02b2b", venue: "Alviso Library",
@@ -262,6 +290,13 @@ test("Alviso's waiver supplements its midnight deadline on fresh and retained li
   const cutoff = Date.parse("2026-12-18T08:00:00Z");
   const result = registrationAtPublication(workshop, cutoff - 1);
   assert.equal(result.attendanceNote, "Registration closes at midnight between December 17 and 18. Participants need a signed waiver before taking part.");
+  const opening = " Registration opens December 5, 2026, at 10:00 a.m.";
+  const listed = { ...workshop, description: workshop.description + opening };
+  const opensAt = Date.parse("2026-12-05T10:00:00-08:00");
+  assert.equal(registrationAtPublication(listed, opensAt - 1).description, listed.description);
+  assert.deepEqual(registrationAtPublication(listed, opensAt), result);
+  const revised = { ...listed, description: listed.description.replace("December 5", "December 15") };
+  assert.equal(registrationAtPublication(revised, opensAt).description, revised.description);
   assert.equal(Date.parse(result.registrationClosesBy), cutoff);
   assert.deepEqual(registrationAtPublication(result, cutoff), { ...result, registration: "closed" });
   const changed = { ...workshop, attendanceNote: "Call to register." };

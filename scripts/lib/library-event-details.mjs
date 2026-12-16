@@ -289,12 +289,36 @@ const ENTRY_CONDITIONS = new Map([
   ["Palo Alto City Library", new Set(["Only children need to register."])],
 ]);
 
-export function libraryDetailsAtPublication(event) {
+// The three Cupertino book clubs take signups in person. Only retire the
+// reviewed Dec 1 opening prompts, preserving any revised dates or desk rules.
+const CUPERTINO_CLUB_SIGNUPS = new Map([
+  ["2026-12-28/sccl-6afe83a38b254c003ada6a08", "In-person signup opens Tuesday, December 1, at the Cupertino Library Children's Reference Desk."],
+  ["2026-12-29/sccl-6afe842e22b92c0041aae375", "In-person registration is required and opens on Tuesday, December 1, at the children's reference desk."],
+  ["2026-12-30/sccl-6afe0a7c8b254c003ada4dbf", "Register in person at the Children's Reference Desk beginning December 1."],
+]);
+
+export function libraryDetailsAtPublication(event, nowMs) {
   const conditions = ENTRY_CONDITIONS.get(event.source);
   if (!conditions || event.virtual || !event.description) return event;
   const sjpl = event.source === "San Jose Public Library";
   if (event.source === "Palo Alto City Library" && !["required", "full", "closed"].includes(event.registration)) return event;
   let { description } = event;
+  if (event.source === "Santa Clara County Library" && event.venue === "Cupertino Library"
+      && event.registration === "required" && !event.attendanceStatus
+      && nowMs >= Date.parse("2026-12-02T00:00:00-08:00")) {
+    const opening = CUPERTINO_CLUB_SIGNUPS.get(event.date + "/" + event.id);
+    if (opening && description.includes(opening)) {
+      const desk = "Register in person at Cupertino Library's children's reference desk.";
+      description = description.replace(opening, desk);
+      if (event.attendanceNote === opening) event = { ...event, attendanceNote: desk };
+    }
+  }
+  // Alviso's signup panel supplies the closing time separately. Leave the
+  // waiver, deadline and any new registration window intact.
+  if (sjpl && event.id === "sjpl-6b0f0c3e2c76170041d02b2b" && event.date === "2026-12-19"
+      && event.venue === "Alviso Library" && nowMs >= Date.parse("2026-12-05T10:00:00-08:00")) {
+    description = description.replace(" Registration opens December 5, 2026, at 10:00 a.m.", "");
+  }
   // Cambrian's four activities total 70 minutes, the prose says 75 and
   // the calendar reserves 90. Keep the slot and the individual activities.
   // https://sjpl.bibliocommons.com/v2/events/69f53d6c24bd39b0b5e92c3a
