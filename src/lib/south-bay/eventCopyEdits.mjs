@@ -5493,6 +5493,16 @@ const EDITS = {
           "encouragement and help with pronunciation as needed.",
       ],
       [
+        "Children in kindergarten through 3rd grade can read aloud in English or Spanish to trained teen volunteers. " +
+          "The volunteers offer encouragement and help with pronunciation as needed. Fluent readers and children still building " +
+          "confidence can practice reading in either language. The program encourages bilingual literacy and a love of reading, " +
+          "especially for students in dual-language immersion programs. Recommended for children in grades K–3 and their caregivers.",
+        "The library recommends this program for children in grades K–3 and their caregivers. Fluent readers and children still " +
+          "building confidence can read aloud in English or Spanish to trained teen volunteers. The volunteers offer encouragement " +
+          "and help with pronunciation as needed. The program encourages bilingual literacy and a love of reading, especially for " +
+          "students in dual-language immersion programs.",
+      ],
+      [
         "Children will enjoy one-on-one or small-group interaction with our volunteers Mike, Sally, and Matt. Kids are also welcome to " +
           "practice reading to one of the volunteers.",
         "Volunteers Mike, Sally, and Matt read with children one-on-one or in small groups. Children can also practice reading aloud to a " +

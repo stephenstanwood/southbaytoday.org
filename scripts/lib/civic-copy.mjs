@@ -608,6 +608,11 @@ export function polishCivicTopic(text, options) {
   // San José agenda item ROGC 26-404 names District 1 and Councilmember Kamei.
   // https://sanjose.legistar.com/LegislationDetail.aspx?GUID=944C7922-21AF-4970-8270-CDE7733FDE83&ID=8321451
   if (options?.cityId === "san-jose" && typeof copy === "string") {
+    copy = copy.replace(
+      /^Downtown Office Leasing Incentive Program Extension and Expansion \(Item (\d+\.\d+)\); the Mobilehome Replacement Pilot Program \(Item (\d+\.\d+)\) is deferred to (\d{1,2}\/\d{1,2}\/\d{4}) per the Administration\.?$/,
+      "Item $1 proposes extending and expanding the Downtown Office Leasing Incentive Program. " +
+        "According to the administration, Item $2 on the Mobilehome Replacement Pilot Program is deferred until $3.",
+    );
     if (/\bHoliday Children Book Drive\b/i.test(copy)) {
       copy = copy.replace(/\bDistrict 11\b(?= \(Kamei\))/i, "District 1")
         .replace(", plus retroactive approval and approval of various events sponsored by Council District 6 (Mulcahy).",

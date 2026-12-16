@@ -682,6 +682,24 @@ const printingAndYarn = JSON.parse(readFileSync(new URL("./fixtures/reviewed-eve
 audits.push(printingAndYarn);
 const bascomVolunteers = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-bascom-volunteers.json", import.meta.url)));
 audits.push(bascomVolunteers);
+const willowGlenReading = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-willow-glen-reading.json", import.meta.url)));
+audits.push(willowGlenReading);
+
+test("Willow Glen reading copy consolidates matching grades and preserves the caregiver rule", () => {
+  const [row] = willowGlenReading.cases;
+  const event = { ...row.events[0], source: row.source, description: row.refreshed };
+  const extra = " Please bring a book.";
+  assert.deepEqual(polishReviewedEventCopy({ ...event, description: row.refreshed + extra }),
+    { ...event, description: row.reviewed + extra });
+  for (const change of [
+    { description: row.refreshed.replace("K–3", "K–4") },
+    { description: row.refreshed.replace("3rd grade", "2nd grade") },
+    { source: "Other" },
+  ]) {
+    const updated = { ...event, ...change };
+    assert.deepEqual(polishReviewedEventCopy(updated), updated);
+  }
+});
 
 test("Bascom's volunteer credit keeps the current rate, age rule and any new instructions", () => {
   const [description, blurb] = bascomVolunteers.cases;

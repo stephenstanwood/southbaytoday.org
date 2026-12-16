@@ -1670,3 +1670,18 @@ test("December agenda topics retain times, dates, and officeholders after copy e
   assert.equal(polishCivicTopic(session.replace("6:00 p.m.", "7:00 p.m."), { cityId: "san-jose" }),
     reviewedSession.replace("6:00 p.m.", "7:00 p.m."));
 });
+
+test("San José digest separates the leasing proposal from the deferred mobilehome item", () => {
+  const before = "Downtown Office Leasing Incentive Program Extension and Expansion (Item 8.1); " +
+    "the Mobilehome Replacement Pilot Program (Item 8.2) is deferred to 1/12/2027 per the Administration";
+  const after = "Item 8.1 proposes extending and expanding the Downtown Office Leasing Incentive Program. " +
+    "According to the administration, Item 8.2 on the Mobilehome Replacement Pilot Program is deferred until 1/12/2027.";
+  const options = { cityId: "san-jose" };
+  const update = text => text.replace("8.1", "9.3").replace("8.2", "9.5").replace("1/12/2027", "2/2/2027");
+  assert.equal(polishCivicTopic(before, options), after);
+  assert.equal(polishCivicTopic(update(before), options), update(after));
+  assert.equal(polishCivicTopic(after, options), after);
+  assert.equal(polishCivicTopic(before, { cityId: "saratoga" }), before);
+  const changed = before.replace("is deferred to", "is scheduled for");
+  assert.equal(polishCivicTopic(changed, options), changed);
+});

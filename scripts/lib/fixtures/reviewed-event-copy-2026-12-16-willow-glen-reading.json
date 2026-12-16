@@ -1,0 +1,27 @@
+{
+  "baseRevision": "294b6bd7eb7ce949a3a6d0659772b5a9b795cf64",
+  "cases": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Children in kindergarten through 3rd grade can read aloud in English or Spanish to trained teen volunteers. The volunteers offer encouragement and help with pronunciation as needed. Fluent readers and children still building confidence can practice reading in either language. The program encourages bilingual literacy and a love of reading, especially for students in dual-language immersion programs. Recommended for children in grades K–3 and their caregivers. Caregivers must remain in the Children's Area during the program.",
+      "reviewed": "The library recommends this program for children in grades K–3 and their caregivers. Fluent readers and children still building confidence can read aloud in English or Spanish to trained teen volunteers. The volunteers offer encouragement and help with pronunciation as needed. The program encourages bilingual literacy and a love of reading, especially for students in dual-language immersion programs. Caregivers must remain in the Children's Area during the program.",
+      "tokenRepair": [
+        "in kindergarten through 3rd grade ",
+        ""
+      ],
+      "events": [
+        {
+          "id": "sjpl-6a2b3d5ac7d3cd58005fc0f9",
+          "title": "Reading Buddy in English & Spanish",
+          "venue": "Willow Glen Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a2b3d5ac7d3cd58005fc0f9",
+          "date": "2026-12-16",
+          "time": "4:00 PM",
+          "endTime": "5:00 PM",
+          "attendanceNote": "Caregivers must remain in the Children's Area during the program."
+        }
+      ]
+    }
+  ]
+}
