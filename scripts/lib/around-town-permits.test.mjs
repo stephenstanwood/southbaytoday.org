@@ -1,7 +1,16 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { isAroundTownPermitCandidate, permitValuationForPrompt, hasUnsupportedZeroPermitValuation } from "./around-town-permits.mjs";
+import { aduCountForPrompt, isAroundTownPermitCandidate, permitValuationForPrompt, hasUnsupportedZeroPermitValuation } from "./around-town-permits.mjs";
+
+test("Around Town uses the full reporting window for ADU totals, never the featured sample", () => {
+  const city = { dateRange: "Dec 8 – Dec 15", stats: { aduPermits: 10 }, permits: Array(9).fill({ subtype: "ADU" }) };
+  assert.match(aduCountForPrompt(city), /10 ADU permits.*Dec 8 – Dec 15/);
+  assert.doesNotMatch(aduCountForPrompt(city), /9 ADU permits/);
+  for (const stats of [{}, undefined, { aduPermits: -1 }, { aduPermits: null }]) {
+    assert.match(aduCountForPrompt({ ...city, stats }), /omit.*ADU total/i);
+  }
+});
 
 test("unavailable valuations cannot become a declared zero-dollar amount", () => {
   for (const valuation of [0, undefined, null, NaN, -1]) {

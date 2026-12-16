@@ -3,6 +3,15 @@ const SIGN_PERMIT = /\b(?:signs?|signage)\b/i;
 const SUBSTANTIVE_PROJECT =
   /\b(?:addition|commercial|demolition|housing|mixed-use|new construction|office|residential|tenant improvement|units?)\b/i;
 
+/** The featured permits are examples. Only the generator sees the entire window. */
+export function aduCountForPrompt({ stats, dateRange }) {
+  const count = stats?.aduPermits;
+  if (!Number.isSafeInteger(count) || count < 0 || !dateRange) {
+    return "Omit any ADU total. The selected records are incomplete.";
+  }
+  return `The full city file lists ${count} ADU ${count === 1 ? "permit" : "permits"} for ${dateRange}. Include the date range if reporting that total. Never infer a total or a share from the selected records.`;
+}
+
 /** Nonpositive or missing valuations are unavailable, not a reported $0. */
 export function permitValuationForPrompt(permit) {
   const value = permit?.valuation;

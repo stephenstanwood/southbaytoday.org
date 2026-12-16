@@ -66,7 +66,7 @@ test("both real generators use the download and retire Permit View publication",
     const pulse = JSON.parse(readFileSync(pulsePath));
     assert.equal(pulse.cities["palo-alto"], undefined);
     assert.deepEqual(pulse.cities.campbell, { preserved: true });
-    assert.deepEqual(pulse.cities["san-jose"].stats, { total: 3, notable: 3, newUnits: 1, totalValuation: 1000000 });
+    assert.deepEqual(pulse.cities["san-jose"].stats, { total: 3, notable: 3, newUnits: 1, aduPermits: 0, totalValuation: 1000000 });
     await generateRestaurantRadar({ fetchImpl, sleep: noSleep, outputPath: radarPath, placesApiKey: "", now });
     const radar = JSON.parse(readFileSync(radarPath));
     assert.deepEqual(radar.cities, ["San Jose"]);
@@ -118,6 +118,30 @@ test("labels garage conversions by the city's ADU subtype without changing housi
       ["residential-new", "Accessory Dwelling Unit"],
     ]);
   } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test("the ADU tally includes permits below the ten featured records and uses the city subtype", async (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "sbt-adu-total-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const outputPath = join(dir, "pulse.json");
+  const adus = Array.from({ length: 10 }, (_, i) => [
+    `${i + 1} EXAMPLE ST, SAN JOSE CA`, `adu-${i}`, "Single Family",
+    i === 0 ? "Garage Conversion to JADU" : "Detached ADU", "New Construction",
+    "ADU   Accessory Dwelling Unit", "10/20/2026 12:00:00 AM", "1", 100000 - i, "",
+  ]);
+  const home = [...rows[1]];
+  home[3] = "Residence with separate ADU permit";
+  const old = [...adus[0]];
+  old[1] = "expired";
+  old[6] = "10/01/2026 12:00:00 AM";
+  await generatePermitPulse({
+    outputPath, now, sleep: noSleep, fetchImpl: async () => new Response(csv([home, ...adus, old])),
+  });
+  const { stats, permits } = JSON.parse(readFileSync(outputPath)).cities["san-jose"];
+  assert.equal(permits.length, 10);
+  assert.equal(permits.filter(p => p.subtype.startsWith("ADU")).length, 9);
+  assert.equal(stats.aduPermits, 10);
+  assert.equal(stats.newUnits, 11);
 });
 
 test("ADU permit descriptions preserve the city's vendor name and abbreviations", () => {

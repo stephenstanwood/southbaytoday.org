@@ -205,6 +205,7 @@ export async function generatePermitPulse({ fetchImpl = fetch, sleep, outputPath
   // Categorize and filter for interesting permits
   const notable = [];
   let newUnits = 0;
+  let aduPermits = 0;
   let totalValuation = 0;
 
   for (const r of recent) {
@@ -216,14 +217,19 @@ export async function generatePermitPulse({ fetchImpl = fetch, sleep, outputPath
 
     totalValuation += val;
 
+    // Count the city's ADU subtype across the whole window. The ten featured
+    // records can omit lower-valued permits, and other projects mention ADUs.
+    const subtype = r.SUBTYPEDESCRIPTION ?? "";
+    const isAdu = /^ADU\b/i.test(subtype.trim());
+    if (isAdu) aduPermits++;
+
     if (isNewConstr && units > 0) {
       newUnits += units;
     }
 
     if (cat) {
-      const subtype = r.SUBTYPEDESCRIPTION ?? "";
       // The city codes ADUs, including garage conversions, as new construction.
-      const categoryLabel = cat === "residential-new" && /^ADU\b/i.test(subtype)
+      const categoryLabel = cat === "residential-new" && isAdu
         ? "Accessory Dwelling Unit"
         : CATEGORY_LABELS[cat] ?? cat;
       notable.push({
@@ -270,6 +276,7 @@ export async function generatePermitPulse({ fetchImpl = fetch, sleep, outputPath
       total: recent.length,
       notable: notable.length,
       newUnits,
+      aduPermits,
       totalValuation,
     },
     permits: top,

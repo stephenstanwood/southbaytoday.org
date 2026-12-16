@@ -20,7 +20,7 @@ import { loadEnvLocal } from "./lib/env.mjs";
 import { callClaude } from "./lib/claude.mjs";
 import { aroundTownMeetingCandidates, aroundTownMeetingUrl, resolveAroundTownMeetingSources, recoverAroundTownMeetingAgendas, aroundTownSourceForItem, hasUnsupportedNonDisclosureClaim, hasUnsupportedMeetingAction, hasPastAgendaFutureFraming, hasUnsupportedRetailSpaceClaim } from "./lib/around-town-meetings.mjs";
 import { agendaTextForMeeting } from "./lib/digest-source.mjs";
-import { isAroundTownPermitCandidate, permitValuationForPrompt, hasUnsupportedZeroPermitValuation } from "./lib/around-town-permits.mjs";
+import { aduCountForPrompt, isAroundTownPermitCandidate, permitValuationForPrompt, hasUnsupportedZeroPermitValuation } from "./lib/around-town-permits.mjs";
 import { recentLegistarDenial } from "./lib/civic-meetings.mjs";
 import { todayPT } from "./lib/dates.mjs";
 import { polishAroundTownItem } from "./lib/civic-copy.mjs";
@@ -419,7 +419,10 @@ async function gatherPermitItems(onError) {
       // on 2026-08-10 San José had three Villa Homes prefab ADUs at 3180 Rubino
       // Dr (#121/#123/#125), #125 fell outside the slice, and the item shipped
       // as "Two prefab ADUs permitted at same Rubino Drive complex".
-      allNotable.push({ config, permits, sourceUrl: cityData.sourceUrl || config.permitUrl || config.agendaUrl });
+      allNotable.push({
+        config, permits, aduCountsText: aduCountForPrompt(cityData),
+        sourceUrl: cityData.sourceUrl || config.permitUrl || config.agendaUrl,
+      });
     }
   }
 
@@ -441,7 +444,7 @@ async function gatherPermitItems(onError) {
 
   // Batch all notable permits into one Claude call per city
   const items = [];
-  for (const { config, permits, sourceUrl } of allNotable) {
+  for (const { config, permits, aduCountsText, sourceUrl } of allNotable) {
     const permitText = permits.map((p) => {
       // `subtype` carries the permit's use type ("School/Daycare",
       // "Medical/Dental Clinic", "Commercial/Industrial"). It used to be
@@ -472,10 +475,6 @@ async function gatherPermitItems(onError) {
           .map(([street, n]) => `- ${street}: exactly ${n} permits in the list above`)
           .join("\n")}`
       : "";
-    const aduCount = permits.filter((p) => /\bADU\b|accessory dwelling unit/i.test(`${p.subtype || ""} ${p.description || ""}`)).length;
-    const aduCountsText = aduCount
-      ? `\n\nVERIFIED ADU COUNT: exactly ${aduCount} ADU permits in the supplied notable-permit list. This is not a citywide total; say \"the feed lists ${aduCount} ADU permits\" if you report it.`
-      : "";
 
     console.log(`  ⏳ ${config.cityName}: evaluating ${permits.length} notable permits...`);
 
@@ -483,7 +482,9 @@ async function gatherPermitItems(onError) {
       const found = await claudeJson(`These are recent building-permit and planning records in ${config.cityName}, CA. Pick the 1-2 most interesting ones that a resident would care about — new businesses, new housing, large construction projects, or anything unusual. Skip routine renovations and ADUs unless they fit a broader pattern worth pointing out.
 
 Permits:
-${permitText}${countsText}${aduCountsText}
+${permitText}${countsText}
+
+${aduCountsText}
 
 IMPORTANT — a permit being issued does not establish whether construction has started. Never assert either that work has begun or that it has not yet begun. Do NOT write "breaks ground", "groundbreaking", "construction begins", "construction starts", or "launches". Use language like "permitted", "receives building permit", "permit issued for". Do NOT label projects as "affordable", "workforce", or "luxury" unless that wording appears in the permit description.
 

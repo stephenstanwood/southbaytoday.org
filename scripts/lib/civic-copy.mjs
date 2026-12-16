@@ -332,15 +332,21 @@ export function polishAroundTownItem(item) {
   let summary = item.summary;
 
   if (item.cityId === "san-jose" && item.source === "permit" && typeof summary === "string") {
-    // Unnumbered streets in permit lists don't pass the numbered-address expander.
-    if (headline === "The feed lists 9 ADU permits, many for garage conversions"
-        && summary.startsWith("Of the 9 ADU permits in the feed, four are garage conversions:")) {
-      headline = "Four of nine ADU permits cover garage conversions";
+    // The Dec. 8–15 shortlist omitted detached ADU permit 2019-152214-RS.
+    // Retain the four documented conversions if the old copy is replayed.
+    const partialCount = [
+      "Of the 9 ADU permits in the feed, four are garage conversions: Markham Av, Marchant Dr, Harmony Ln and Flickinger Av.",
+      "The records list 9 permits for accessory dwelling units, including four for garage conversions on Markham Avenue, Marchant Drive, Harmony Lane, and Flickinger Avenue.",
+    ].find(lead => summary.startsWith(lead));
+    if (partialCount) {
+      if (headline === "The feed lists 9 ADU permits, many for garage conversions"
+          || headline === "Four of nine ADU permits cover garage conversions") {
+        headline = "Four San José ADU permits cover garage conversions";
+      }
+      summary = summary.replace(partialCount,
+        "Four permits for accessory dwelling units cover garage conversions on Markham Avenue, Marchant Drive, Harmony Lane, and Flickinger Avenue.");
     }
     summary = summary.replace(
-      /^Of the (\d+) ADU permits in the feed, four are garage conversions: Markham Av, Marchant Dr, Harmony Ln and Flickinger Av\./,
-      "The records list $1 permits for accessory dwelling units, including four for garage conversions on Markham Avenue, Marchant Drive, Harmony Lane, and Flickinger Avenue.",
-    ).replace(
       "Two are tagged as code cases (Marchant Dr and Flickinger Av), the latter described as legalizing an existing attached garage conversion.",
       "The Marchant Drive and Flickinger Avenue permits are flagged as code cases. The Flickinger Avenue permit is meant to legalize an existing conversion of an attached garage.",
     ).replace(
