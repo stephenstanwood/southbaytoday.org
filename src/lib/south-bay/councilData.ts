@@ -24,6 +24,7 @@ interface AgendaItem {
 
 export interface CouncilSourceHealth {
   status: string;
+  partialCoverage?: boolean;
   retainedDates?: readonly string[];
 }
 

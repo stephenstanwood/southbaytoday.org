@@ -9,7 +9,9 @@ import { createHash } from 'node:crypto';
 import { setTimeout as delay } from 'node:timers/promises';
 import { isDeepStrictEqual } from 'node:util';
 import { isConfirmedMeeting, ptDateISO, storedMeetings } from './lib/civic-meetings.mjs';
-import { inCouncilWindow, isCancelledCalendarSlot, retainPublishedMeetings } from './lib/upcoming-council-calendars.mjs';
+import {
+  fromReviewedCalendar, inCouncilWindow, isCancelledCalendarSlot, retainPublishedMeetings, reviewedCouncilDate,
+} from './lib/upcoming-council-calendars.mjs';
 import { writeJsonAtomic } from './lib/io.mjs';
 
 export const TASK = 'southbaysignal-data-refresh';
@@ -44,8 +46,16 @@ export function validateMeetings(data, { previous, now = Date.now(), maxAgeMs = 
     const hasMeeting = health.status === 'ok' || (health.status === 'error' && (retainedDates.length > 0 || health.partialCoverage === true));
     if (hasMeeting !== Boolean(meeting) || (failed && health.status === 'no-meeting')
       || (retainedDates.length > 0 && health.status !== 'error')) throw Error(`${city}: meeting/source outcome mismatch`);
+    const observed = storedMeetings(meeting).filter(row => !retainedDates.includes(row.date));
+    // A reused denial alone supplies no new dates. Verify a reviewed slot
+    // against the original published snapshot, including at completion.
+    if (observed.some(fromReviewedCalendar) || (observed.length && health.legistarDeniedAt && health.provider === 'Legistar')) {
+      const reviewed = reviewedCouncilDate(city, previous, health, today, new Date(data.generatedAt));
+      if (!health.partialCoverage || !reviewed || !isDeepStrictEqual(meeting, reviewed)) {
+        throw Error(`${city}: new date does not match the reviewed council schedule`);
+      }
+    }
     if (failed) {
-      const observed = storedMeetings(meeting).filter(row => !retainedDates.includes(row.date));
       const expected = retainPublishedMeetings(previous?.meetings?.[city], observed, cancellations, today, {
         generatedAt: data.generatedAt, lastStarted: previous?.sourceHealth?.[city]?.lastStarted,
       });

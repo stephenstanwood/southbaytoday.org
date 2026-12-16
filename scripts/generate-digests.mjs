@@ -265,7 +265,11 @@ const CITIES = [
   // Palo Alto left Legistar — paloalto.legistar.com answers "Invalid parameters!"
   // for every request, so `legistar:` here only produced dead source links and a
   // body check that silently no-opped. PrimeGov is the live system of record.
-  { city: "palo-alto",     stoaCity: "Palo Alto",     cityName: "Palo Alto",     schedule: "1st and 3rd Monday",    agendaUrl: "https://www.paloalto.gov/City-Hall/City-Council/Council-Agendas-Minutes", primegov: "cityofpaloalto.primegov.com", primegovCommitteeId: 9 },
+  // Regular meetings include the second Monday. Use the published calendar for individual dates.
+  // https://www.paloalto.gov/Departments/City-Clerk/City-Council/City-Council-Committee-Meetings
+  { city: "palo-alto", stoaCity: "Palo Alto", cityName: "Palo Alto", schedule: "the first three Mondays of each month",
+    agendaUrl: "https://www.paloalto.gov/Departments/City-Clerk/City-Meeting-Groups/Meeting-Agendas-and-Minutes",
+    primegov: "cityofpaloalto.primegov.com", primegovCommitteeId: 9 },
 ];
 
 // If Stoa's most recent record for a city is older than this many days, we try

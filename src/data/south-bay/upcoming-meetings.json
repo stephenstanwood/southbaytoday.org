@@ -1,6 +1,38 @@
 {
-  "generatedAt": "2026-12-16T04:10:45.686Z",
+  "generatedAt": "2026-12-16T04:55:27.363Z",
   "meetings": {
+    "san-jose": {
+      "date": "2027-01-12",
+      "startTime": null,
+      "bodyName": "City Council",
+      "location": null,
+      "url": "https://sanjose.legistar.com/Calendar.aspx?From=1%2F12%2F2027&To=1%2F12%2F2027",
+      "closedSession": false,
+      "agendaItems": [],
+      "displayDate": "Tue, Jan 12",
+      "confirmation": {
+        "status": "confirmed",
+        "provider": "City of San José 2026–27 council calendar",
+        "observedDate": "2027-01-12",
+        "sourceUrl": "https://legistar.granicus.com/sanjose/attachments/16ba8a02-a6c9-4809-b53e-df37a02a24ac.pdf"
+      }
+    },
+    "mountain-view": {
+      "date": "2027-01-12",
+      "startTime": null,
+      "bodyName": "City Council",
+      "location": null,
+      "url": "https://mountainview.legistar.com/Calendar.aspx?From=1%2F12%2F2027&To=1%2F12%2F2027",
+      "closedSession": false,
+      "agendaItems": [],
+      "displayDate": "Tue, Jan 12",
+      "confirmation": {
+        "status": "confirmed",
+        "provider": "City of Mountain View council swearing-in announcement",
+        "observedDate": "2027-01-12",
+        "sourceUrl": "https://content.govdelivery.com/accounts/CAMOUNTAINVIEW/bulletins/431b36b"
+      }
+    },
     "sunnyvale": {
       "date": "2027-01-12",
       "startTime": "19:00",
@@ -296,7 +328,9 @@
     "san-jose": {
       "provider": "Legistar",
       "status": "error",
-      "detail": "Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403: https://sanjose.legistar.com/DepartmentDetail.aspx?G=920296E4-80BE-4CA2-A78F-32C5EFCF78AF&GUID=ACCCCFF5-F14A-4E1A-8540-9065F45A8A90&ID=21676 | Docket City (archive only): no additional council listing identified in the archive",
+      "detail": "Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403: https://sanjose.legistar.com/DepartmentDetail.aspx?G=920296E4-80BE-4CA2-A78F-32C5EFCF78AF&GUID=ACCCCFF5-F14A-4E1A-8540-9065F45A8A90&ID=21676 | Docket City (archive only): 2027-01-12 no matching council listing",
+      "legistarDeniedAt": "2026-12-16T04:10:45.686Z",
+      "partialCoverage": true,
       "lastStarted": {
         "date": "2026-12-15",
         "startTime": "13:30",
@@ -317,7 +351,9 @@
     "mountain-view": {
       "provider": "Legistar",
       "status": "error",
-      "detail": "Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403: https://mountainview.legistar.com/Calendar.aspx | Docket City (archive only): no additional council listing identified in the archive",
+      "detail": "Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403: https://mountainview.legistar.com/Calendar.aspx | Docket City (archive only): 2027-01-12 no matching council listing",
+      "legistarDeniedAt": "2026-12-16T04:10:45.686Z",
+      "partialCoverage": true,
       "lastStarted": {
         "date": "2026-12-15",
         "startTime": "18:30",
@@ -339,6 +375,7 @@
       "provider": "Legistar / Sunnyvale public meetings calendar",
       "status": "ok",
       "detail": "Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403: https://sunnyvaleca.legistar.com/Calendar.aspx",
+      "legistarDeniedAt": "2026-12-16T04:10:45.686Z",
       "cancellations": [
         {
           "date": "2026-12-15",
@@ -358,6 +395,7 @@
       "provider": "Legistar / Cupertino televised schedule",
       "status": "ok",
       "detail": "Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403: https://cupertino.legistar.com/DepartmentDetail.aspx?GUID=759DE527-B7CF-4B4C-88AB-B83875AB732D&ID=22534",
+      "legistarDeniedAt": "2026-12-16T04:10:45.686Z",
       "cancellations": [
         {
           "date": "2027-01-05",
@@ -369,6 +407,7 @@
       "provider": "Legistar",
       "status": "error",
       "detail": "Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403: https://santaclara.legistar.com/Calendar.aspx | Docket City (archive only): no additional council listing identified in the archive",
+      "legistarDeniedAt": "2026-12-16T04:10:45.686Z",
       "lastStarted": {
         "date": "2026-12-15",
         "startTime": "19:00",

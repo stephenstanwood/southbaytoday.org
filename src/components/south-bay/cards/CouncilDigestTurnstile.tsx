@@ -99,7 +99,8 @@ function NextMeetingBox({ city, meeting, notice }: { city: City; meeting?: Upcom
   return (
     <div className="cdt-next">
       <div className="cdt-next-label">
-        Next meeting{meeting && <> · <time dateTime={meeting.date}>{meeting.displayDate}</time>{time ? ` · ${time} PT` : ""}</>}
+        {meeting && notice ? "Scheduled meeting" : "Next meeting"}
+        {meeting && <> · <time dateTime={meeting.date}>{meeting.displayDate}</time>{time ? ` · ${time} PT` : ""}</>}
       </div>
       {notice && <p className="cdt-next-notice">{notice}</p>}
       {items.length > 0 && (
