@@ -2636,6 +2636,18 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#2563eb",
     url: "https://guickly.com",
   },
+  // SiFly identifies Santa Clara as HQ in its August 26 funding release.
+  // https://www.prnewswire.com/news-releases/sifly-raises-20-million-series-a-to-scale-us-production-of-long-endurance-drones-302859985.html
+  // Shield lists four earlier companies. PictureTel's 2000 Form 10-K, Item 6,
+  // shows annual revenue below $500M for each year from 1996 through 2000.
+  // https://shieldcap.com/announcement/investing-in-sifly
+  // https://www.sec.gov/Archives/edgar/data/755095/000095013501500620/b38212pce10-k405.htm
+  // Use the Q12 product specifications (checked Dec 16, 2026) for flight
+  // time and range. Guinness measured a separate prototype flight in 2025.
+  // https://sifly.co/q12
+  // https://www.guinnessworldrecords.com/world-records/679489-longest-duration-flight-of-an-electrically-powered-prototype-multirotor-drone-5
+  // The Sunnyvale lease was under negotiation at the time of the round.
+  // https://aviationweek.com/business-aviation/aircraft-propulsion/sifly-raises-20-million-scale-long-endurance-drone-production
   {
     id: "sifly-series-a",
     name: "SiFly",
@@ -2645,7 +2657,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     amount: "$20M",
     date: "2026-08-26",
     tagline:
-      "Brian Hinman has done this three times already — he co-founded PictureTel at 22, then Polycom, then 2Wire, each of which grew past $500M in annual revenue. His fourth company argues that the ceiling on enterprise drones isn’t intelligence, it’s stamina: most multirotors were designed for short flights close to the operator, so the useful work stops when the battery does. SiFly’s Q12 holds a Guinness World Record for the longest flight by an electric multirotor in its weight class — 3 hours, 11 minutes, 54 seconds on a single charge — and the aircraft is rated for 180 minutes aloft, 120 miles of range, and a 10-pound payload at up to 60 mph. Shield Capital led the $20M Series A with Qudit, BBK Capital, and Alumni Ventures joining; the money scales Q12 manufacturing and pushes DronePort, the company’s multi-drone ground infrastructure, toward field validation. The local piece worth watching: SiFly is negotiating a lease on a 15,000-square-foot Sunnyvale plant to build roughly 1,000 aircraft in 2027, with the first revenue-generating deliveries targeted for the first quarter. Hinman is unusually candid about the limits of building American — the Q12’s motors come from China because assembling them domestically would cost about three times as much, and NDAA compliance turns on cameras and radios rather than motors.",
+      "Santa Clara’s SiFly raised $20M to expand production of its Q12 electric drone and test DronePort, its automated docking system. Shield Capital led the Series A, with Qudit, BBK Capital and Alumni Ventures among the investors. SiFly lists a flight time of 140 minutes and a range of 80 miles for the Q12. In July 2025, a Q12 prototype flew for 3 hours, 11 minutes and 54 seconds, setting a Guinness World Record for electric multirotor prototypes in the 5–20 kg class. Founder Brian Hinman previously co-founded PictureTel, Polycom, 2Wire and Mimosa Networks. In August, Aviation Week reported that SiFly was negotiating a lease on a 15,000-square-foot plant in Sunnyvale and expected to ship about 1,000 Q12s in 2027.",
     color: "#0369a1",
     url: "https://sifly.co",
   },
