@@ -678,6 +678,19 @@ const craftsAndHolidayShows = JSON.parse(readFileSync(new URL("./fixtures/review
 audits.push(craftsAndHolidayShows);
 const libraryRegistrationAndRanges = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-15-library-registration-and-ranges.json", import.meta.url)));
 audits.push(libraryRegistrationAndRanges);
+const printingAndYarn = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-15-printing-and-yarn.json", import.meta.url)));
+audits.push(printingAndYarn);
+
+test("West Valley printing keeps revised hours, file deadlines and print limits when registration changes", () => {
+  const row = printingAndYarn.cases.find(row => row.field === "description");
+  const revise = text => text.replace("12:30", "1:15").replace("2:30", "3:15")
+    .replace("Thursday", "Wednesday").replace("wvmail@", "newdesk@")
+    .replace("30 min", "45 min").replace("60 grams", "70 grams");
+  const event = { ...row.events[0], source: row.source, registration: "required", description: polishDescription(revise(row.refreshed)) };
+  const expected = { ...event, description: revise(row.reviewed) };
+  assert.deepEqual(polishReviewedEventCopy(event), expected);
+  assert.deepEqual(polishReviewedEventCopy(expected), expected);
+});
 
 test("library title punctuation preserves event links and registration details", () => {
   for (const row of libraryRegistrationAndRanges.cases.filter(row => row.field === "title")) {
@@ -3083,7 +3096,7 @@ test("December 11–15 copy survives a second normalization pass and stays with 
   const normalize = { title: cleanTitle, description: polishDescription, attendanceNote: polishAttendanceNote, blurb: text => text };
   for (const row of [
     ...libraryCleanupAndExpo.cases, ...libraryCraftsAndHolidays.cases, ...libraryDatesAndShows.cases, ...robotAuthorAndStage.cases, ...civicComedy.cases,
-    ...libraryAndHolidayEvents.cases, ...craftsAndHolidayShows.cases, ...libraryRegistrationAndRanges.cases,
+    ...libraryAndHolidayEvents.cases, ...craftsAndHolidayShows.cases, ...libraryRegistrationAndRanges.cases, ...printingAndYarn.cases,
     ...gardenAndLibrary.cases, ...concertsAndTickets.cases, ...trailsAndRegistration.cases,
     ...accessibilityAndStorytime.cases, ...workshopsAndMeetings.cases, ...readingListsAndClasses.cases,
     ...clubsAndClasses.cases, ...readingAndTechHelp.cases, ...readingAndWorkshops.cases,

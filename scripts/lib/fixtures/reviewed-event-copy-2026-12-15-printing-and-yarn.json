@@ -1,0 +1,69 @@
+{
+  "baseRevision": "dcb0cdd8f9cdd43c3053eeca9ec18288b6ee5483",
+  "cases": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Do you have a 3D design or project but don't have a 3D printer and/or need help printing your design? If so, the West Valley Branch Library invites you to register for a two-hour appointment where a volunteer will help you print your project on the library's 3D printer. Appointments are scheduled on the first and third Saturdays of each month from 12:30-2:30. During the appointment, you will learn how to set up a file and print your design with guidance from one of our volunteers. Registered participants can choose a design from Thingiverse or Printables, or provide their own. Designs must be in .stl format and will be printed with PLA filament. Your .stl file (or a link to your .stl file on Thingiverse or Printables) must be submitted via email to wvmail@sjlibrary.org no later than the Thursday before your appointment. All prints are free and must meet the criteria listed below. Registration is required. The limit is 1 print per person and 1 print per family or household per month. Designs must be able to be loaded and saved on a Creality K1C 3D printer. All prints must take less than 1 hr 30 min (estimated 60 grams of filament). Prints are meant to be for personal use only and not for commercial purposes. No weapons or items that could be construed as weapons will be accepted for printing. Prints that are considered obscene or otherwise inappropriate for the library environment will not be accepted for printing. The library's 3D printers must be used only for lawful purposes. All local, state, and federal laws must be followed. Accepted prints may not violate any third party's intellectual property, such as copyright, patent, or trademark. SJPL and library staff are not responsible for malfunctions or misprints. Library staff reserve the right to refuse any 3D print request.",
+      "reviewed": "Need a 3D printer or help printing your 3D design? West Valley Branch Library offers two-hour appointments to use its 3D printer. Sessions run from 12:30 to 2:30 on the first and third Saturdays of each month. A volunteer will show you how to prepare your file and print your design. Registered participants can choose a design from Thingiverse or Printables, or provide their own. Designs must be in .stl format and will be printed with PLA filament. Email your .stl file to wvmail@sjlibrary.org by the Thursday before your appointment. You can send a link to the file on Thingiverse or Printables instead. All prints are free and must meet the criteria listed below. Registration is required. The limit is 1 print per person and 1 print per family or household per month. The Creality K1C 3D printer must be able to load and save your design. Each print must take less than 1 hour and 30 minutes (an estimated 60 grams of filament). Prints are for personal, noncommercial use only. No weapons or items that could be construed as weapons will be accepted for printing. Prints that are considered obscene or otherwise inappropriate for the library environment will not be accepted for printing. The library's 3D printers must be used only for lawful purposes. All local, state, and federal laws must be followed. Accepted prints may not violate any third party's intellectual property, such as copyright, patent, or trademark. SJPL and library staff are not responsible for malfunctions or misprints. Library staff reserve the right to refuse any 3D print request.",
+      "events": [
+        {
+          "id": "sjpl-6ad7ea60ebad22004546bd06",
+          "title": "3D Printing One-on-One Appointment",
+          "venue": "West Valley Library",
+          "url": "https://sjpl.bibliocommons.com/events/6ad7ea60ebad22004546bd06",
+          "date": "2026-12-19",
+          "time": "12:30 PM",
+          "endTime": "2:30 PM",
+          "registration": "closed",
+          "registrationClosesBy": "2026-12-18T08:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "blurb",
+      "refreshed": "Print your own 3D design on the library's printer during a two-hour appointment with a volunteer helping you through it.",
+      "reviewed": "A volunteer will help you print your 3D design during a two-hour appointment at the library.",
+      "events": [
+        {
+          "id": "sjpl-6ad7ea60ebad22004546bd06",
+          "title": "3D Printing One-on-One Appointment",
+          "venue": "West Valley Library",
+          "url": "https://sjpl.bibliocommons.com/events/6ad7ea60ebad22004546bd06",
+          "date": "2026-12-19",
+          "time": "12:30 PM",
+          "endTime": "2:30 PM",
+          "registration": "closed",
+          "registrationClosesBy": "2026-12-18T08:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "blurb",
+      "refreshed": "Bring your own yarn and projects to a Wednesday morning circle where you can ask questions, trade tips, and meet fellow knitters and crocheters in the Orchard Room.",
+      "reviewed": "Bring your yarn and a project to the Orchard Room on Wednesday morning. Meet fellow knitters and crocheters, ask questions, and trade tips.",
+      "events": [
+        {
+          "id": "sccl-6b21c34d4f94b82ff0523f4f",
+          "title": "Knit & Crochet Circle @ Saratoga Library",
+          "venue": "Saratoga Library",
+          "url": "https://sccl.bibliocommons.com/events/6b21c34d4f94b82ff0523f4f",
+          "date": "2027-01-06",
+          "time": "10:30 AM",
+          "endTime": "12:00 PM"
+        },
+        {
+          "id": "sccl-6b21c34d4f94b82ff0523f50",
+          "title": "Knit & Crochet Circle @ Saratoga Library",
+          "venue": "Saratoga Library",
+          "url": "https://sccl.bibliocommons.com/events/6b21c34d4f94b82ff0523f50",
+          "date": "2027-01-13",
+          "time": "10:30 AM",
+          "endTime": "12:00 PM"
+        }
+      ]
+    }
+  ]
+}

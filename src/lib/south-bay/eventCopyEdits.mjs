@@ -3596,6 +3596,34 @@ const EDITS = {
       ],
       [/Designs must be in(?: an)?\. Stl (?:file )?format/g, "Designs must be in .stl format"],
       ["Your. Stl file (or a link to your. Stl file", "Your .stl file (or a link to your .stl file"],
+      [
+        "Do you have a 3D design or project but don't have a 3D printer and/or need help printing your design? If so, the West Valley Branch Library invites you to register for a two-hour appointment where a volunteer will help you print your project on the library's 3D printer.",
+        "Need a 3D printer or help printing your 3D design? West Valley Branch Library offers two-hour appointments to use its 3D printer.",
+      ],
+      [
+        /Appointments are scheduled on the first and third Saturdays of each month from (\d{1,2}:\d{2})-(\d{1,2}:\d{2})\./g,
+        "Sessions run from $1 to $2 on the first and third Saturdays of each month.",
+      ],
+      [
+        "During the appointment, you will learn how to set up a file and print your design with guidance from one of our volunteers.",
+        "A volunteer will show you how to prepare your file and print your design.",
+      ],
+      [
+        /Your \.stl file \(or a link to your \.stl file on Thingiverse or Printables\) must be submitted via email to ([\w.+-]+@sjlibrary\.org) no later than the (\w+) before your appointment\./g,
+        "Email your .stl file to $1 by the $2 before your appointment. You can send a link to the file on Thingiverse or Printables instead.",
+      ],
+      [
+        "Email your. Stl file to",
+        "Email your .stl file to",
+      ],
+      [
+        "Designs must be able to be loaded and saved on a Creality K1C 3D printer.",
+        "The Creality K1C 3D printer must be able to load and save your design.",
+      ],
+      [
+        /All prints must take less than 1 hr (\d{2}) min \(estimated (\d+) grams of filament\)\. Prints are meant to be for personal use only and not for commercial purposes\./g,
+        "Each print must take less than 1 hour and $1 minutes (an estimated $2 grams of filament). Prints are for personal, noncommercial use only.",
+      ],
       ["will be not accepted for print.", "will not be accepted for printing."],
       ["o un guardian.", "o un guardián."],
       ["the free Stop Motion app in advance.", "the free Stop Motion Studio app in advance."],
@@ -6928,6 +6956,10 @@ const EDITS = {
       [
         "Get one-on-one, hands-on help with 3D printing at Calabazas Library, with guided support aimed at beginners.",
         "Practice 3D printing with one-on-one help at Calabazas Library. The session is designed for beginners.",
+      ],
+      [
+        "Print your own 3D design on the library's printer during a two-hour appointment with a volunteer helping you through it.",
+        "A volunteer will help you print your 3D design during a two-hour appointment at the library.",
       ],
       [
         "Sing, move, and listen to stories together at Seven Trees Library, where early literacy activities are set up for families with children of mixed ages.",
@@ -10409,6 +10441,10 @@ const EDITS = {
       [
         "Bring your knitting or crochet project, swap ideas, and get help when you're stuck among fellow yarn lovers.",
         "Bring your knitting or crochet project to swap ideas and get help from fellow knitters and crocheters.",
+      ],
+      [
+        "Bring your own yarn and projects to a Wednesday morning circle where you can ask questions, trade tips, and meet fellow knitters and crocheters in the Orchard Room.",
+        "Bring your yarn and a project to the Orchard Room on Wednesday morning. Meet fellow knitters and crocheters, ask questions, and trade tips.",
       ],
       [
         /Stretch, breathe, and move in a kids' yoga session inspired by the Railway Rollick Play Space, for ages (\d+)[-–](\d+) with online registration\./g,

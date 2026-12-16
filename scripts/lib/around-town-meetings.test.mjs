@@ -190,6 +190,41 @@ test("Campbell planning votes cite the recorded hearing and identify the Whole B
   assert.deepEqual(polishAroundTownItem(reviewed), reviewed);
 });
 
+test("Campbell planning headlines keep vote totals, conditions and the commission's role", () => {
+  const meeting = { cityId: "campbell", date: "2026-12-08", meetingBody: "Planning Commission",
+    sourceRecordId: "7500", sourceUrl: "https://www.youtube.com/watch?v=2VDZJkRYBhs" };
+  for (const [headline, expected] of [
+    ["Planning Commission OKs Whole Foods remodel, 6-1, with holiday trailer permit condition",
+      "Commission approves Whole Foods remodel 6-1, requires permits for holiday storage trailers"],
+    ["Commission backs sending business permit streamlining package to City Council",
+      "Commission backs sending City Council a plan to simplify business permits"],
+    ["Planning Commission backs 10-unit limit for ministerial housing approval, keeps affordable requirements",
+      "Planning Commission backs 10-unit limit for ministerial housing approval, keeps affordability rules"],
+  ]) {
+    const original = { ...meeting, headline, summary: "The commission voted on December 8." };
+    const reviewed = { ...original, headline: expected };
+    assert.deepEqual(polishAroundTownItem(original), reviewed);
+    assert.deepEqual(polishAroundTownItem(reviewed), reviewed);
+    const other = { ...original, sourceRecordId: "7501" };
+    assert.deepEqual(polishAroundTownItem(other), other);
+  }
+});
+
+test("San José garage conversions keep the permit count and associate the code cases with the right streets", () => {
+  const permit = { cityId: "san-jose", source: "permit", headline: "The feed lists 9 ADU permits, many for garage conversions",
+    summary: "Of the 9 ADU permits in the feed, four are garage conversions: Markham Av, Marchant Dr, Harmony Ln and Flickinger Av. " +
+      "Two are tagged as code cases (Marchant Dr and Flickinger Av), the latter described as legalizing an existing attached garage conversion." };
+  const reviewed = polishAroundTownItem(permit);
+  assert.equal(reviewed.headline, "Four of nine ADU permits cover garage conversions");
+  assert.match(reviewed.summary, /Markham Avenue, Marchant Drive, Harmony Lane, and Flickinger Avenue/);
+  assert.match(reviewed.summary, /Marchant Drive and Flickinger Avenue permits are flagged as code cases\. The Flickinger Avenue permit/);
+  assert.deepEqual(polishAroundTownItem(reviewed), reviewed);
+  const changed = { ...permit, summary: permit.summary.replace("four", "three") };
+  assert.equal(polishAroundTownItem(changed).headline, changed.headline);
+  const rebuild = { ...permit, headline: "Dry Creek Road permit", summary: "A new single-family home, described as a rebuild on a lot split into Parcel A, received a building permit at 1724 Dry Creek Road, with a permit valuation of $889,300." };
+  assert.match(polishAroundTownItem(rebuild).summary, /1724 Dry Creek Road.*Parcel A of a subdivided lot\. The permit lists a valuation of \$889,300\./);
+});
+
 test("a permit description cannot establish how common a lot split is", async () => {
   const { finishAroundTown } = await import("../generate-around-town.mjs");
   const permit = { cityId: "san-jose", cityName: "San José", headline: "Dry Creek Road home", source: "permit", date: "2026-12-10" };

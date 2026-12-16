@@ -635,6 +635,37 @@ test("December 15 agendas distinguish a future discussion request and give Cuper
   }
 });
 
+test("December council copy preserves revised times, amounts and requests when agendas refresh", () => {
+  for (const [cityId, polish, before, after] of [
+    ["cupertino", polishCivicCopy,
+      "The Cupertino City Council's amended regular meeting is scheduled for December 15, 2026, with a 7:15 PM start listed for the televised session at Cupertino Community Hall.",
+      "The amended agenda for the Cupertino City Council's December 15, 2026, regular meeting lists a 7:15 PM start for the televised session at Cupertino Community Hall."],
+    ["mountain-view", polishCivicCopy, "It includes a student STEM recognition, plus two hearings.",
+      "It includes recognition of students for their achievements in STEM, plus two hearings."],
+    ["mountain-view", polishCivicTopic, "Consent calendar items on a pickleball court preliminary study, design and construction (Project 23-36) and site improvements (Project 24-41)",
+      "Consent calendar items on the preliminary study, design, and construction phases of the pickleball court project (23-36) and site improvements (Project 24-41)"],
+    ["milpitas", polishCivicCopy, "The agenda covers a mix of routine business and contract and financial items for consideration.",
+      "The agenda covers routine business, contracts, and financial matters."],
+    ["milpitas", polishCivicTopic,
+      "Community Center roof: the City Manager reports on the emergency repair ordered November 20, 2026, and the Council is asked to vote (four-fifths required) to continue the emergency action.",
+      "Community Center roof: The City Manager reports on the emergency repair ordered November 20, 2026. The Council is asked to vote (four-fifths required) to continue the emergency action."],
+    ["santa-clara", polishCivicTopic, "Council member request from Mayor Hardy to place on a future agenda a discussion of a 30-day moratorium.",
+      "Mayor Hardy asked that a future agenda include a discussion of a 30-day moratorium."],
+    ["santa-clara", polishCivicTopic,
+      "Consent calendar items include a $490,000 not-to-exceed paving contract with Silicon Valley Paving for Mission City Memorial Park pathway rehabilitation, three library design services agreements (A, B, and C) totaling up to $1,600,000 combined, and a one-year extension of agreements with Habitat for Humanity.",
+      "Consent calendar items include a paving contract of up to $490,000 with Silicon Valley Paving for Mission City Memorial Park pathway rehabilitation and three library design services agreements (A, B, and C) totaling up to $1,600,000. The consent calendar also includes a one-year extension of agreements with Habitat for Humanity."],
+    ["palo-alto", polishCivicTopic, "The proposal involves Flock Safety or an alternate provider; staff presentation and public comment are listed.",
+      "The proposal involves Flock Safety or an alternate provider. The agenda lists a staff presentation and public comment."],
+    ["san-jose", polishCivicTopic, "Consent calendar (routine items adopted together unless a councilmember pulls one): includes amendments to airport concession agreements.",
+      "The consent calendar (routine items adopted together unless a councilmember pulls one) includes amendments to airport concession agreements."],
+  ]) {
+    assert.equal(polish(before, { cityId }), after);
+    assert.equal(polish(after, { cityId }), after);
+    assert.equal(polish(before, { cityId: "another-city" }), before);
+    assert.deepEqual(before.match(/\d+/g), after.match(/\d+/g));
+  }
+});
+
 test("the Los Gatos December 1 digest keeps the verified public agenda and its main items on refresh", () => {
   const record = {
     id: 7475, city: "Los Gatos", date: "2026-12-01", meetingType: "City Council", source: "ingest",
