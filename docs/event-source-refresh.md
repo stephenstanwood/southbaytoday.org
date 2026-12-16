@@ -748,6 +748,24 @@ be retained for a partial result. A later run with dates still outside
 the posted week is a known coverage limit. A failed page, broken parser,
 or loss of previously verified showtimes warrants investigation.
 
+## December 16, 2026 — Santana Row weekday schedules
+
+The [calendar](https://santanarow.com/events/) returned six cards but the
+browser snapshot showed zero Santana Row events after the December 15 listings
+expired. The [Snow Showers details](https://santanarow.com/event/snow-showers/)
+confirm Tuesdays and Saturdays from December 1 through 29, 6–8 p.m. Pacific,
+in Park Valencia in front of Maggiano’s. The four remaining evenings were
+December 19, 22, 26 and 29. The half-hour snow intervals share one listing
+per evening.
+
+Individually dated hours take precedence. For a bounded range within one
+year, the importer also accepts a single “every” rule naming one or two
+weekdays with shared start and end times. Check both feeds for one row per
+remaining date and verify live counts separately from retained rows.
+Leave Cielo’s weekday span and the two promotions without hours out.
+The New Year’s Eve restaurant roundup and Work On The Row job listings
+remain excluded. Recheck the organizer if the schedule changes.
+
 ## Other refresh safeguards
 
 - Inbound events arrive as one Vercel Blob shard per intake email (866 as of
