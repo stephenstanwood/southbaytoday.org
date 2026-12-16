@@ -307,17 +307,32 @@ export function libraryDetailsAtPublication(event, nowMs) {
       && event.registration === "required" && !event.attendanceStatus
       && nowMs >= Date.parse("2026-12-02T00:00:00-08:00")) {
     const opening = CUPERTINO_CLUB_SIGNUPS.get(event.date + "/" + event.id);
+    const desk = "Register in person at Cupertino Library's children's reference desk.";
     if (opening && description.includes(opening)) {
-      const desk = "Register in person at Cupertino Library's children's reference desk.";
       description = description.replace(opening, desk);
       if (event.attendanceNote === opening) event = { ...event, attendanceNote: desk };
+    }
+    // Group the eligibility and book instructions around the current signup
+    // directions. Keep both grade ranges if the library ever gives different ones.
+    if (opening && description.includes(desk)) {
+      description = description.replace(
+        /^This month's Freedom Readers Book Club pick for grades (\d+–\d+) is (.+?) (Children must currently be in grades \1 to join the Freedom Readers Book Club\.)/,
+        "$3 This month's pick is $2",
+      ).replace(
+        "A copy of the book will be provided. Please read the book before the meeting and bring it with you.",
+        "You'll receive a copy of the book. Please read it before the meeting and bring it with you.",
+      );
     }
   }
   // Alviso's signup panel supplies the closing time separately. Leave the
   // waiver, deadline and any new registration window intact.
   if (sjpl && event.id === "sjpl-6b0f0c3e2c76170041d02b2b" && event.date === "2026-12-19"
       && event.venue === "Alviso Library" && nowMs >= Date.parse("2026-12-05T10:00:00-08:00")) {
-    description = description.replace(" Registration opens December 5, 2026, at 10:00 a.m.", "");
+    description = description.replace(" Registration opens December 5, 2026, at 10:00 a.m.", "")
+      .replace("Lunch is from noon to 12:30 p.m. Please bring your own lunch.",
+        "Bring your own lunch for the break from noon to 12:30 p.m.")
+      .replace("Participants need a signed waiver before taking part. You'll receive a copy by email. Copies will also be available when you arrive.",
+        "Participants need a signed waiver before taking part. You'll receive the form by email and can also pick up a copy when you arrive.");
   }
   // Cambrian's four activities total 70 minutes, the prose says 75 and
   // the calendar reserves 90. Keep the slot and the individual activities.

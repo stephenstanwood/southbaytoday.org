@@ -500,6 +500,16 @@ export function polishCivicTopic(text, options) {
       "Councilmembers to elect a mayor and vice mayor, followed by oaths of office for both",
     ).replace("Consent item to award Biggs Cardosa Associates, Inc. a design services agreement",
       "Consent item to award Biggs Cardosa Associates, Inc., a design services agreement")
+      .replace(
+        /^Consent item to award Biggs Cardosa Associates, Inc\., a design services agreement \(not to exceed (\$[\d,.]+)\) for the McClellan Road Bridge Project, with direction for staff to return to Council with Feasibility Study findings and recommendations\.$/,
+        "A consent item would award Biggs Cardosa Associates, Inc., a design services agreement of up to $1 for the McClellan Road Bridge Project. " +
+          "It would also direct staff to report the feasibility study's findings and recommendations to the council.",
+      )
+      .replace(
+        /^Consent item for a first amendment to the Microsoft Volume Licensing agreement with Dell Marketing, L\.P\., adding (\$[\d,.]+) for a new not-to-exceed total of (\$[\d,.]+) through (\w+ \d{4}), along with Budget Modification No\. ([\d-]+) increasing appropriations by (\$[\d,.]+)\.$/,
+        "A proposed first amendment to the Microsoft Volume Licensing agreement with Dell Marketing, L.P., would add $1, raising the cap to $2 through $3. " +
+          "The same consent item includes Budget Modification No. $4, which would increase appropriations by $5.",
+      )
       .replace("Stevens Creek Boulevard, replacing existing office buildings; the item includes",
         "Stevens Creek Boulevard. The development would replace existing office buildings. The item includes");
   }

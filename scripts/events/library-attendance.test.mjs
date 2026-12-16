@@ -280,6 +280,36 @@ test("Cupertino's December clubs keep the signup desk after the opening date pas
   }
 });
 
+test("Cupertino clubs keep the book, current grade requirement and in-person signup together", () => {
+  const now = Date.parse("2026-12-16T15:37:05Z");
+  const desk = "Register in person at Cupertino Library's children's reference desk.";
+  const club = {
+    source: "Santa Clara County Library", venue: "Cupertino Library", registration: "required",
+    id: "sccl-6afe842e22b92c0041aae375", date: "2026-12-29",
+  };
+  const signup = "In-person registration is required and opens on Tuesday, December 1, at the children's reference desk.";
+  const book = '"The Shark Prince" by Malia Maunakea. Discuss the book and make a craft.';
+  const grades = "Children must currently be in grades 5–8 to join the Freedom Readers Book Club.";
+  const description = `This month's Freedom Readers Book Club pick for grades 5–8 is ${book} ${desk} ${grades} Snacks provided.`;
+  const expected = { ...club, attendanceNote: desk, description: `${grades} This month's pick is ${book} ${desk} Snacks provided.` };
+  for (const note of [signup, desk]) {
+    const event = { ...club, attendanceNote: note, description: description.replace(desk, note) };
+    assert.deepEqual(registrationAtPublication(event, now), expected);
+  }
+  assert.deepEqual(registrationAtPublication(expected, now), expected);
+  const changed = { ...club, attendanceNote: desk, description: description.replace("5–8", "6–8") };
+  assert.deepEqual(registrationAtPublication(changed, now), changed);
+  const voyagers = {
+    ...club, id: "sccl-6afe83a38b254c003ada6a08", date: "2026-12-28", attendanceNote: desk,
+    description: desk + " A copy of the book will be provided. Please read the book before the meeting and bring it with you.",
+  };
+  const updated = registrationAtPublication(voyagers, now);
+  assert.deepEqual(updated, { ...voyagers,
+    description: desk + " You'll receive a copy of the book. Please read it before the meeting and bring it with you.",
+  });
+  assert.deepEqual(registrationAtPublication(updated, now), updated);
+});
+
 test("Alviso's waiver supplements its midnight deadline on fresh and retained listings", () => {
   const workshop = {
     source, id: "sjpl-6b0f0c3e2c76170041d02b2b", venue: "Alviso Library",
@@ -299,6 +329,15 @@ test("Alviso's waiver supplements its midnight deadline on fresh and retained li
   assert.equal(registrationAtPublication(revised, opensAt).description, revised.description);
   assert.equal(Date.parse(result.registrationClosesBy), cutoff);
   assert.deepEqual(registrationAtPublication(result, cutoff), { ...result, registration: "closed" });
+  const instructions = "Lunch is from noon to 12:30 p.m. Please bring your own lunch. Participants need a signed waiver before taking part. You'll receive a copy by email. Copies will also be available when you arrive.";
+  const full = { ...workshop, description: instructions + " Registration is required." + opening };
+  const reviewed = registrationAtPublication(full, cutoff - 1);
+  assert.deepEqual(reviewed, { ...result,
+    description: "Bring your own lunch for the break from noon to 12:30 p.m. Participants need a signed waiver before taking part. You'll receive the form by email and can also pick up a copy when you arrive. Registration is required.",
+  });
+  assert.deepEqual(registrationAtPublication(reviewed, cutoff), { ...reviewed, registration: "closed" });
+  const later = { ...full, description: full.description.replace("12:30", "12:45").replace("by email", "by mail") };
+  assert.equal(registrationAtPublication(later, cutoff - 1).description, later.description.replace(opening, ""));
   const changed = { ...workshop, attendanceNote: "Call to register." };
   assert.equal(registrationAtPublication(changed, cutoff), changed);
 });
