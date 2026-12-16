@@ -377,15 +377,18 @@ function sjplAttendanceCorrection(event, id) {
 }
 
 const CORRECTIONS = [
-  // Both December 15 booking panels say registration closed December 14.
-  // Resolve only the fallback waitlist warning for the original deadlines.
+  // These booking panels explicitly closed registration. The feed cutoff
+  // alone cannot establish whether a waitlist is still open. Use the local
+  // closing date shown on each panel, which can differ from the UTC date.
   // https://sjpl.bibliocommons.com/v2/events/6ad7b5ac377296003a4d47eb
   // https://sjpl.bibliocommons.com/v2/events/68dc41093e4d0100648938b1
+  // https://sjpl.bibliocommons.com/v2/events/6ad7b5ac377296003a4d47ec
   ...[
-    ["6ad7b5ac377296003a4d47eb", "Calabazas Library", "2026-12-15T00:00:00.000Z"],
-    ["68dc41093e4d0100648938b1", "Cambrian Library", "2026-12-14T08:00:00.000Z"],
-  ].map(([id, venue, cutoff]) => ({
-    date: "2026-12-15",
+    ["6ad7b5ac377296003a4d47eb", "Calabazas Library", "2026-12-15", "2026-12-15T00:00:00.000Z", "December 14"],
+    ["68dc41093e4d0100648938b1", "Cambrian Library", "2026-12-15", "2026-12-14T08:00:00.000Z", "December 14"],
+    ["6ad7b5ac377296003a4d47ec", "Calabazas Library", "2026-12-16", "2026-12-16T00:45:00.000Z", "December 15"],
+  ].map(([id, venue, date, cutoff, closedOn]) => ({
+    date,
     matches: event => event.source === "San Jose Public Library" && event.venue === venue
       && event.url?.replace("/v2/events/", "/events/") === "https://sjpl.bibliocommons.com/events/" + id
       && event.registration === REGISTRATION_FULL && event.registrationClosesBy === cutoff
@@ -394,7 +397,7 @@ const CORRECTIONS = [
       && !/\bregistration (?:has |is )?(?:now )?(?:reopened|open|optional)\b/i.test(sourceText(event)),
     facts: { registration: REGISTRATION_CLOSED, attendanceStatus: null },
     copyReplacements: [
-      [/Check the library['’]s event page to see whether you can still register or join the waitlist\.$/, "Registration closed on December 14."],
+      [/Check the library['’]s event page to see whether you can still register or join the waitlist\.$/, "Registration closed on " + closedOn + "."],
       [/Free\. Registration (?:is )?required\.$/, "Free."],
     ],
   })),
