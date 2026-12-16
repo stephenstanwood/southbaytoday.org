@@ -699,7 +699,7 @@ export async function scrapeSJMuseumOfArt(page) {
 
 // ── Linden Tree Books ──
 
-async function scrapeLindenTree(page) {
+export async function scrapeLindenTree(page, { today = TODAY } = {}) {
   const occurrenceSourceUrl = "https://www.lindentreebooks.com/events-calendar/";
   // Linden Tree times out on networkidle due to slow resources — use domcontentloaded
   await page.goto(occurrenceSourceUrl, {
@@ -707,9 +707,8 @@ async function scrapeLindenTree(page) {
   });
   await page.waitForTimeout(3000); // let main content render
 
-  const raw = await page.evaluate(() => {
+  const raw = await page.evaluate((currentYear) => {
     const events = [];
-    const currentYear = new Date().getFullYear();
 
     // Linden Tree has h3 elements holding "Title / [Subtitle] / Day, Month DD
     // at time", separated by <br> rather than by block elements:
@@ -725,8 +724,9 @@ async function scrapeLindenTree(page) {
       const text = (h.innerText || h.textContent || "").trim();
       if (!text || text.length < 10) continue;
 
-      // Try to split on day name (Monday, Tuesday, etc.)
-      const dayMatch = text.match(/(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),?\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2})\s+at\s+(\d{1,2}(?::\d{2})?\s*[ap]m)/i);
+      // A comma can replace "at" before the time. Missing that heading
+      // leaves only the short index entry, without its registration terms.
+      const dayMatch = text.match(/(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),?\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2})(?:\s+at\s+|,\s+)(\d{1,2}(?::\d{2})?\s*[ap]m)/i);
       if (!dayMatch) continue;
 
       // Everything before the date line is title/subtitle/venue. Cut at the
@@ -740,7 +740,8 @@ async function scrapeLindenTree(page) {
       const time = dayMatch[4];
       const dateStr = `${month} ${day}, ${currentYear}`;
 
-      const link = h.querySelector("a")?.href || h.parentElement?.querySelector("a")?.href;
+      // The first link in a shared parent may belong to a different event.
+      let link = h.querySelector("a")?.href || h.closest("a")?.href;
       // Admission, audience and email RSVPs live below the heading. Stop at
       // the next event boundary so another listing cannot supply these facts.
       const paragraphs = [];
@@ -748,6 +749,9 @@ async function scrapeLindenTree(page) {
         if (sibling.matches("h1,h2,h3,hr") || sibling.querySelector("h1,h2,h3")) break;
         const copy = (sibling.innerText || sibling.textContent || "").trim();
         if (copy) paragraphs.push(copy);
+        if (!link) {
+          link = [...sibling.querySelectorAll("a[href]")].find(a => /^register here[!.]?$/i.test(a.textContent.trim()))?.href;
+        }
       }
       events.push({ headLines, headingText: text, date: dateStr, time, link, description: paragraphs.join(" ") });
     }
@@ -771,12 +775,12 @@ async function scrapeLindenTree(page) {
     }
 
     return events;
-  });
+  }, Number(today.slice(0, 4)));
 
   return raw
     .map((r) => {
-      const date = tryParseDate(r.date);
-      if (!date || date < TODAY) return null;
+      const date = yearAwareDate(r.date, { today });
+      if (!date || date < today) return null;
 
       const { title, offsiteVenueText } = parseLindenTreeHeadingLines(r.headLines);
       if (!title || title.length < 5) return null;

@@ -182,13 +182,19 @@ export const TECH_COMPANIES: TechCompany[] = [
     // https://www.sunnyvale.ca.gov/business-and-development/economic-development/community-and-business-profiles
     ...localJobs(3_062),
     jobsEstimateScope: "Sunnyvale only",
+    // The three notices at 1180 Discovery Way cover 52, 74 and 313 positions.
+    // The state report identifies the worksite but gives no team breakdown.
+    // https://edd.ca.gov/siteassets/files/jobs_and_training/warn/warn-report-for-7-1-25-to-6-30-26.pdf
     workforceNote: "Sunnyvale listed 3,062 jobs under Meta Platforms in December 2025. WARN notices cover 439 Sunnyvale positions effective March–July 2026.",
     highlights: [
-      "Llama open-source AI models advancing Meta AI across Facebook, Instagram, and WhatsApp",
-      "Ray-Ban Meta smart glasses remain the consumer bright spot, but the Sunnyvale cuts landed mostly on Reality Labs and the wearables and XR teams behind them",
+      // https://github.com/meta-llama/llama-models/blob/main/models/llama4/LICENSE
+      "Meta released the model weights for Llama 4 Scout and Maverick under its community license.",
+      // Meta's May 12 update names the apps and glasses in the rollout.
+      // https://about.fb.com/news/2026/04/introducing-muse-spark-meta-superintelligence-labs/
+      "In May 2026, Meta began rolling out its Muse Spark AI model across Facebook, Instagram, WhatsApp and Ray-Ban Meta glasses.",
     ],
     description:
-      "Social media, VR/AR, and open-source AI. Menlo Park HQ just over the county line.",
+      "Social media, VR/AR, and AI. Menlo Park HQ just over the county line.",
     color: "#0081FB",
     careersUrl: "https://www.metacareers.com",
   },
@@ -278,7 +284,9 @@ export const TECH_COMPANIES: TechCompany[] = [
     workforceNote: "Santa Clara's draft FY 2025–26 report lists 3,000 AMD employees. San José separately estimated about 1,800 in 2024. MI350 GPUs and multi-year OpenAI and Meta deals drive data center growth.",
     highlights: [
       "MI355X AI GPU competes head-to-head with NVIDIA's Blackwell B200; the MI400 series ramps in 2026",
-      "EPYC server CPUs dominant across major cloud providers — AWS, Azure, Google Cloud",
+      // AMD lists providers that offer EPYC instances without reporting market share by provider.
+      // https://www.amd.com/en/products/processors/server/epyc.html
+      "AWS, Microsoft Azure and Google Cloud offer virtual machines powered by AMD EPYC server processors.",
     ],
     description:
       "CPUs and GPUs for PCs, servers, and AI. The other chip giant headquartered in Santa Clara.",

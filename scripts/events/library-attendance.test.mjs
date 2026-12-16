@@ -51,6 +51,46 @@ test("the branch rule yields to newer instructions and leaves other sessions alo
   }
 });
 
+test("King and Vineland show the verified early signup cutoffs on fresh and retained listings", () => {
+  const guardian = "Anyone under 15 must volunteer with a parent or guardian.";
+  const king = {
+    source, id: "sjpl-6b04cf823d5323298876772e", title: "AI Tech Night for Families",
+    venue: "King Library", date: "2026-12-18", time: "4:00 PM", registration: "required",
+    description: "Registration is required.", registrationClosesBy: "2026-12-17T08:00:00.000Z",
+  };
+  const vineland = {
+    source, id: "sjpl-691e381d06078d360078c464", title: "Volunteer Away Your Fines - Vineland",
+    venue: "Vineland Library", date: "2026-12-17", time: "5:00 PM", registration: "required",
+    attendanceNote: "Space is limited. Registration required.", registrationClosesBy: "2026-12-17T20:00:00.000Z",
+    description: guardian + " No experience or special skills are needed. Training and supplies will be provided. Space is limited. Registration required.",
+  };
+  for (const [listing, when] of [[king, "midnight between December 16 and 17"], [vineland, "noon on December 17"]]) {
+    const deadline = Date.parse(listing.registrationClosesBy);
+    const open = registrationAtPublication(listing, deadline - 1);
+    assert.equal(open.registration, "required");
+    assert.ok(open.attendanceNote.includes("Registration closes at " + when + "."));
+    assert.ok(open.description.includes(open.attendanceNote));
+    if (listing === vineland) assert.ok(open.attendanceNote.endsWith(guardian));
+    for (const entry of [listing, open]) {
+      assert.deepEqual(registrationAtPublication(entry, deadline - 1), open);
+      const closed = registrationAtPublication(entry, deadline);
+      assert.equal(closed.registration, "closed");
+      assert.ok(closed.attendanceNote.includes("Registration closed at " + when + "."));
+      assert.deepEqual(registrationAtPublication(closed, deadline + 1), closed);
+    }
+    for (const change of [
+      { registration: "full" }, { registration: "closed" }, { registrationClosesBy: null },
+      { registrationClosesBy: "2026-12-17T21:00:00.000Z" }, { attendanceStatus: "needs-confirmation" },
+      { attendanceNote: "Call to register." }, { description: listing.description + " Registration ends at 3 PM." },
+      { time: "10:00 AM" }, { date: "2026-12-22" }, { venue: "Another Library" }, { id: "other" },
+    ]) {
+      const changed = registrationAtPublication({ ...listing, ...change }, deadline);
+      assert.equal(changed.registration, change.registration ?? listing.registration);
+      assert.doesNotMatch(changed.attendanceNote || "", /Registration close[sd]/);
+    }
+  }
+});
+
 test("Alviso robotics signup ends at the start of December 18 instead of 5 PM Pacific", () => {
   const workshop = {
     id: "sjpl-6b0f0c3e2c76170041d02b2b", source, venue: "Alviso Library",

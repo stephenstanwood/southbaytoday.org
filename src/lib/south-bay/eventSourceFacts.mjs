@@ -376,6 +376,9 @@ function sjplAttendanceCorrection(event, id) {
   }
 }
 
+const ORNAMENT_FEE = "$60 per child, including supplies.";
+const ORNAMENT_SIGNUP = "Register through the bookstore's workshop form. The $60 fee per child covers supplies.";
+
 const CORRECTIONS = [
   // These booking panels explicitly closed registration. The feed cutoff
   // alone cannot establish whether a waitlist is still open. Use the local
@@ -424,13 +427,32 @@ const CORRECTIONS = [
   // https://pci.jotform.com/form/263217075967062
   {
     date: "2026-12-18",
-    matches: event => event.source === "Linden Tree Books" && event.venue === "Linden Tree Books"
-      && event.url === "https://www.lindentreebooks.com/events-calendar/"
-      && event.title === "Dried Flower Ornament Workshop, ages 8+" && /^10:30\s*am$/i.test(event.time || "")
-      && !event.cost && !event.costNote && !event.description && !event.virtual
-      && !event.registration && !event.attendanceStatus && !event.attendanceNote,
-    facts: { cost: "paid", costNote: "$60 per child, including supplies." },
-    appendAttendanceNote: "Register through the bookstore's workshop form. The $60 fee per child covers supplies.",
+    matches: event => {
+      if (event.source !== "Linden Tree Books" || event.venue !== "Linden Tree Books"
+          || !/^10:30\s*am$/i.test(event.time || "") || event.virtual || event.attendanceStatus) return false;
+      // The short calendar index supplied the published title and ID. Older
+      // snapshots may already have the fee but lack the booking requirement.
+      if (event.url === "https://www.lindentreebooks.com/events-calendar/"
+          && event.title === "Dried Flower Ornament Workshop, ages 8+" && !event.description && !event.registration) {
+        return (!event.cost && !event.costNote && !event.attendanceNote)
+          || (event.cost === "paid" && event.costNote === ORNAMENT_FEE && event.attendanceNote === ORNAMENT_SIGNUP);
+      }
+      // The full calendar heading drops the age suffix. The workshop text
+      // confirms it and links to the same form. Do not override changed terms.
+      return event.title === "Dried Flower Ornament Workshop"
+        && event.url === "https://www.lindentreebooks.com/service/ornament-workshop-for-kids/"
+        && [REGISTRATION_REQUIRED, REGISTRATION_FULL, REGISTRATION_CLOSED].includes(event.registration)
+        && !event.cost && !event.costNote && !event.attendanceNote
+        && /\bAges 8\+, and we'll provide all the supplies\. Parents are welcome to drop off\. Register here!$/i.test(event.description || "")
+        && !/\$|\b(?:free|sold out|waitlist|optional)\b/i.test(event.description);
+    },
+    facts: event => ({
+      title: "Dried Flower Ornament Workshop, ages 8+", kidFriendly: true,
+      cost: "paid", costNote: ORNAMENT_FEE, registration: event.registration || REGISTRATION_REQUIRED,
+      ...([REGISTRATION_FULL, REGISTRATION_CLOSED].includes(event.registration)
+        ? { description: event.description.replace(/ Register here!$/i, "") }
+        : { attendanceNote: ORNAMENT_SIGNUP }),
+    }),
   },
   // The event description specifies 13–18 in both languages. The general
   // catalog tags also include adults and preteens, who are outside that range.

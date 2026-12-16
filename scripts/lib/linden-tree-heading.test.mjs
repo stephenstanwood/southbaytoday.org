@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normalizePlaywrightEvent } from "../playwright-scrapers.mjs";
+import { runInNewContext } from "node:vm";
+import { normalizePlaywrightEvent, scrapeLindenTree } from "../playwright-scrapers.mjs";
 import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFacts.mjs";
 
 import {
@@ -9,6 +10,52 @@ import {
   lindenTreeIsTicketed,
   lindenTreeEventFacts,
 } from "./linden-tree-heading.mjs";
+
+test("Linden Tree's comma before the time keeps the workshop's signup, price and published ID", async () => {
+  const calendar = "https://www.lindentreebooks.com/events-calendar/";
+  const href = "https://www.lindentreebooks.com/service/ornament-workshop-for-kids/";
+  const title = "Dried Flower Ornament Workshop";
+  const heading = title + "\nFriday, December 18, 10:30am";
+  const details = {
+    innerText: "Ages 8+, and we'll provide all the supplies. Parents are welcome to drop off. Register here!",
+    matches: () => false, querySelector: () => null,
+    querySelectorAll: () => [{ textContent: "Register here!", href }],
+    nextElementSibling: { matches: () => true, innerText: "Free admission." },
+  };
+  const h = {
+    innerText: heading, nextElementSibling: details, querySelector: () => null, closest: () => null,
+    parentElement: { querySelector: () => ({ href: calendar + "another-event/" }) },
+  };
+  const document = { querySelectorAll: () => [h], body: { innerText: "" } };
+  const page = {
+    goto: async url => assert.equal(url, calendar), waitForTimeout: async () => {},
+    evaluate: (fn, year) => runInNewContext("(" + fn + ")(year)", { document, year }),
+  };
+  const rows = await scrapeLindenTree(page, { today: "2026-12-16" });
+  assert.equal(rows.length, 1);
+  const event = normalizePlaywrightEvent(rows[0]);
+  assert.equal(event.id, "989cfd7f3e0a");
+  assert.equal(event.title, title + ", ages 8+");
+  assert.equal(event.date, "2026-12-18");
+  assert.equal(event.url, href);
+  assert.equal(event.occurrenceEvidence.sourceUrl, calendar);
+  assert.equal(event.registration, "required");
+  assert.equal(event.kidFriendly, true);
+  assert.match(event.costNote, /^\$60 per child/);
+  assert.deepEqual(applyVerifiedEventFacts(event), event);
+  const previous = { ...event, url: calendar, description: "" };
+  delete previous.registration;
+  assert.deepEqual(applyVerifiedEventFacts(previous), { ...previous, registration: "required" });
+  const revised = { ...rows[0], description: "Ages 8+. The workshop is now free." };
+  assert.equal(applyVerifiedEventFacts(revised), revised);
+  h.innerText += "\nEVENT FULL";
+  const [full] = await scrapeLindenTree(page, { today: "2026-12-16" });
+  const updated = normalizePlaywrightEvent(full);
+  assert.equal(updated.id, event.id);
+  assert.equal(updated.registration, "full");
+  assert.doesNotMatch(updated.description, /Register here/);
+  assert.equal(updated.attendanceNote, undefined);
+});
 
 test("Linden Tree picture-book storytimes use Family on fresh and retained calendar rows", () => {
   const raw = {

@@ -101,7 +101,7 @@ export function lindenTreeEventFacts(headingText, description = "") {
   // outside the body copy. Read this occurrence's notice before instructions;
   // a fresh heading without it can reopen booking on the next scrape.
   const headingLines = String(headingText || "").split(/\r?\n/);
-  const dateLine = headingLines.findIndex(line => /^\s*(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),?\s+\w+\s+\d{1,2}\s+at\s+\d/i.test(line));
+  const dateLine = headingLines.findIndex(line => /^\s*(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),?\s+\w+\s+\d{1,2}(?:\s+at\s+|,\s+)\d/i.test(line));
   const headingFull = dateLine >= 0 && headingLines.slice(dateLine + 1)
     .some(line => /^\s*event\s+full[!.]?\s*$/i.test(line));
   const registration = (headingFull ? REGISTRATION_FULL : null)

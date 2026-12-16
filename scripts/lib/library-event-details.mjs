@@ -297,7 +297,53 @@ const CUPERTINO_CLUB_SIGNUPS = new Map([
   ["2026-12-30/sccl-6afe0a7c8b254c003ada4dbf", "Register in person at the Children's Reference Desk beginning December 1."],
 ]);
 
+// These public signup panels close before the event. Other library timestamps
+// can be upper bounds for a series, so only display the verified windows.
+// https://sjpl.bibliocommons.com/v2/events/6b04cf823d5323298876772e
+// https://sjpl.bibliocommons.com/v2/events/691e381d06078d360078c464
+const EARLY_SIGNUPS = new Map([
+  ["sjpl-6b04cf823d5323298876772e", {
+    date: "2026-12-18", time: "4:00 PM", venue: "King Library", title: "AI Tech Night for Families",
+    cutoff: "2026-12-17T08:00:00.000Z", when: "at midnight between December 16 and 17",
+    original: "Registration is required.", note: "",
+  }],
+  ["sjpl-691e381d06078d360078c464", {
+    date: "2026-12-17", time: "5:00 PM", venue: "Vineland Library", title: "Volunteer Away Your Fines - Vineland",
+    cutoff: "2026-12-17T20:00:00.000Z", when: "at noon on December 17",
+    original: "Registration required.", note: "Space is limited. Registration required. " + VOLUNTEER_GUARDIAN,
+  }],
+]);
+
+function showEarlySignup(event, nowMs) {
+  const rule = EARLY_SIGNUPS.get(event.id);
+  if (!rule || event.date !== rule.date || event.time !== rule.time || event.venue !== rule.venue
+      || event.title !== rule.title || event.registration !== "required" || event.attendanceStatus
+      || event.registrationClosesBy !== rule.cutoff) return event;
+  const deadline = "Registration closes " + rule.when + ".";
+  const reviewed = rule.note ? rule.note.replace(rule.original, deadline) : deadline;
+  const retained = event.attendanceNote === reviewed;
+  const original = retained ? deadline : rule.original;
+  if (!retained && (event.attendanceNote || "") !== rule.note) return event;
+  if (!event.description.includes(original)
+      || /\b(?:deadline|registration (?:closes|ends|has reopened)|walk-ins?|waitlist)\b/i.test(event.description.replace(original, ""))) return event;
+
+  const closed = nowMs >= Date.parse(rule.cutoff);
+  const message = closed ? "Registration closed " + rule.when + "." : deadline;
+  return {
+    ...event,
+    registration: closed ? "closed" : "required",
+    description: event.description.replace(original, message),
+    attendanceNote: reviewed.replace(deadline, message),
+  };
+}
+
 export function libraryDetailsAtPublication(event, nowMs) {
+  const listing = groupLibraryInstructions(event, nowMs);
+  return listing.source === "San Jose Public Library" && !listing.virtual && listing.description
+    ? showEarlySignup(listing, nowMs) : listing;
+}
+
+function groupLibraryInstructions(event, nowMs) {
   const conditions = ENTRY_CONDITIONS.get(event.source);
   if (!conditions || event.virtual || !event.description) return event;
   const sjpl = event.source === "San Jose Public Library";
