@@ -106,6 +106,22 @@ test("Alum Rock's Level 0 instructor languages survive cleanup only when stated 
   }
 });
 
+test("Vineland tech help leads with the appointment requirement and respects new booking instructions", () => {
+  const { event } = librarySignups.find(row => row.event.title === "One-on-One Tech Help");
+  const result = polishReviewedEventCopy(event);
+  assert.ok(result.description.startsWith("Appointments are required. To book a 30-minute session, visit Vineland Library or call 408-808-3000."));
+  assert.doesNotMatch(result.description, /stop by/i);
+  for (const change of [
+    { registration: "none" },
+    { description: event.description.replace("30-minute", "45-minute") },
+    { description: event.description.replace("408-808-3000", "the front desk") },
+    { description: event.description.replace("Appointments are required.", "Appointments are optional.") },
+  ]) {
+    const updated = { ...event, ...change };
+    assert.deepEqual(polishReviewedEventCopy(updated), updated);
+  }
+});
+
 test("library previews defer to changed times, audiences and booking guidance", () => {
   const listing = title => librarySignups.find(row => row.event.title === title).event;
   const craft = listing("Winter Crafts");
