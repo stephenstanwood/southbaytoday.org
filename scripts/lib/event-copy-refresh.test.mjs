@@ -14,7 +14,9 @@ import { correctSccLibraryAccessibilityContact, libraryEventDetails } from "./li
 
 const decemberWorkshops = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-wrapping-and-workshops.json", import.meta.url)));
 const libraryAndCampus = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-library-and-campus.json", import.meta.url)));
-for (const { event, reviewed, cached = event.blurb } of [...decemberWorkshops, ...libraryAndCampus]) {
+const workshopsAndPerformances = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-workshops-and-performances.json", import.meta.url)));
+const december17Listings = [...libraryAndCampus, ...workshopsAndPerformances];
+for (const { event, reviewed, cached = event.blurb } of [...decemberWorkshops, ...december17Listings]) {
   test("preserve attendance and visible details after refresh for " + event.title, () => {
     const expected = { ...event, ...reviewed };
     const result = polishReviewedEventCopy(Object.freeze(event));
@@ -54,8 +56,8 @@ test("holiday gift limits, workshop translations and changed schedules survive c
   assert.deepEqual(polishReviewedEventCopy(change), change);
 });
 
-test("library and campus previews follow current program details and booking notes", () => {
-  for (const { event, reviewed } of libraryAndCampus) {
+test("December 17 previews follow current program details and booking notes", () => {
+  for (const { event, reviewed } of december17Listings) {
     const expected = { ...event, ...reviewed };
     const refreshed = polishReviewedEventCopy(applyVerifiedEventFacts(event));
     assert.deepEqual(registrationAtPublication(refreshed, Date.parse("2026-12-17T09:01:00Z")), expected);
@@ -66,6 +68,26 @@ test("library and campus previews follow current program details and booking not
       ...(event.attendanceStatus ? [{ attendanceStatus: null }] : []),
     ]) {
       const updated = { ...event, ...change };
+      assert.deepEqual(polishReviewedEventCopy(updated), updated);
+    }
+  }
+});
+
+test("workshop and service copy retains new translations, times and registration instructions", () => {
+  for (const { event, reviewed } of workshopsAndPerformances) {
+    if (event.title.startsWith("One-on-One Tech Mentor")) {
+      const extra = event.title.endsWith("Tecnológico") ? " Más información en la biblioteca." : " Hãy hỏi thư viện để biết thêm thông tin.";
+      assert.deepEqual(polishReviewedEventCopy({ ...event, description: event.description + extra }), {
+        ...event, ...reviewed, description: reviewed.description + extra,
+      });
+    } else if (event.title.startsWith("Christmas Eve Service")) {
+      for (const change of [{ time: "8:00 PM" }, { description: event.description.replace(/\d+:00 p\.m\./, "8:00 p.m.") }]) {
+        const updated = { ...event, ...change };
+        assert.deepEqual(polishReviewedEventCopy(updated), updated);
+      }
+    } else if (event.registration === "required" || event.title === "Digital Skills: Google Drive") {
+      const description = event.description.replace("Only children", "All participants").replace("4 to 5 p.m.", "3 to 4 p.m.");
+      const updated = { ...event, description };
       assert.deepEqual(polishReviewedEventCopy(updated), updated);
     }
   }
