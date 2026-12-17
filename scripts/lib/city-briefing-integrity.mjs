@@ -58,7 +58,13 @@ export function briefingEventContext(event, dateLabel = event.displayDate || eve
   // A music category alone cannot tell a rehearsal from a concert.
   const description = e.description || "";
   const intro = description.startsWith(e.title + " ") ? description.slice(e.title.length + 1) : description;
-  const format = /^(?:this is an open rehearsal|the open rehearsal features)\b/i.test(intro) ? "; format: open rehearsal" : "";
+  // The reviewed Calabazas copy moves the invitation to the preview. Match
+  // both halves so a cached preview cannot override a new concert description.
+  const rehearsalPreview = e.source === "San Jose Public Library" && e.venue === "Calabazas Library"
+    && e.title === "Chinese Orchestra" && intro.startsWith("The erhu is a traditional Chinese bowed instrument")
+    && /^(?:Hear the erhu at|Sit in on) an open rehearsal\b/i.test(e.blurb || "");
+  const openRehearsal = rehearsalPreview || /^(?:this is an open rehearsal|the open rehearsal features)\b/i.test(intro);
+  const format = openRehearsal ? "; format: open rehearsal" : "";
   return `- ${e.title}${e.venue ? ` at ${e.venue}` : ""}${dateLabel ? ` (${dateLabel})` : ""}${e.time ? ` @ ${e.time}` : ""} — ${e.category}${format}${e.source ? `; source: ${e.source}` : ""}${e.source === "Meetup" && e.blurb ? `; outing details: ${e.blurb.slice(0, 180)}` : ""}${registration ? `; ${registration}` : ""}${e.attendanceNote ? `; attendance details: ${e.attendanceNote}` : ""}`;
 }
 

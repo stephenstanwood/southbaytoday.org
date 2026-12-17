@@ -4534,10 +4534,13 @@ export const TECH_MILESTONES: TechMilestone[] = [
     city: "Sunnyvale",
     foundedYear: 1995,
     month: 3,
-    day: 2,
+    // Some histories give March 2 for incorporation. Use the start of
+    // operations reported in Yahoo's financial statements and annual report.
+    // https://www.sec.gov/Archives/edgar/data/1011006/000091205701002192/a2035603zex-99_2.htm
+    day: 5,
     tagline: "Pioneer internet portal founded at Stanford and based in Sunnyvale for decades.",
-    anniversaryNote: "Yahoo was incorporated March 2, 1995 by Jerry Yang and David Filo — a generation of South Bay residents built their internet habits around this Sunnyvale company.",
-    url: "https://en.wikipedia.org/wiki/Yahoo!",
+    anniversaryNote: "Yahoo dates the start of its business operations to March 5, 1995. Jerry Yang and David Filo had put their directory of websites online in 1994 while they were graduate students at Stanford.",
+    url: "https://www.sec.gov/Archives/edgar/data/1011006/000104746903009670/a2106077z10-k.htm",
   },
   {
     id: "netflix",
@@ -4610,8 +4613,11 @@ export const TECH_MILESTONES: TechMilestone[] = [
     month: 12,
     day: 2,
     tagline: "San José-based maker of Photoshop, Acrobat, and Premiere.",
-    anniversaryNote: "Adobe was founded December 2, 1982 by John Warnock and Charles Geschke after leaving Xerox PARC. Named after Adobe Creek in Los Altos, the company's PostScript language revolutionized desktop publishing and set the stage for the creative software industry.",
-    url: "https://knowledge.wharton.upenn.edu/article/adobe-co-founder-john-warnock-on-the-competitive-advantages-of-aesthetics-and-the-right-technology/",
+    // Warnock gives the date. Geschke describes how the company got its name.
+    // https://archive.computerhistory.org/resources/access/text/2023/08/102738759-05-01-acc.pdf#page=40
+    // https://archive.computerhistory.org/resources/access/text/2018/12/102738493-05-01-acc.pdf#page=32
+    anniversaryNote: "John Warnock and Charles Geschke founded Adobe on December 2, 1982, after leaving Xerox PARC. They named the company after Adobe Creek in Los Altos. Their first product, the PostScript programming language, helped make desktop publishing possible.",
+    url: "https://blog.adobe.com/en/publish/2022/12/05/celebrating-special-milestone-10-things-you-might-not-know-about-adobes-40-years-innovation",
   },
   {
     id: "netscape",
@@ -4620,9 +4626,9 @@ export const TECH_MILESTONES: TechMilestone[] = [
     foundedYear: 1994,
     month: 4,
     day: 4,
-    tagline: "The web browser that launched the commercial internet — founded in Mountain View by the team behind NCSA Mosaic.",
-    anniversaryNote: "Netscape was incorporated April 4, 1994 as Mosaic Communications Corporation by Marc Andreessen and Jim Clark in Mountain View. Before Google, before Facebook, before the iPhone — Netscape Navigator made the web accessible to everyone. Their 1995 IPO ignited the dot-com era and defined Silicon Valley for a generation.",
-    url: "https://en.wikipedia.org/wiki/Netscape",
+    tagline: "Marc Andreessen and Jim Clark founded the company that made the Netscape Navigator browser.",
+    anniversaryNote: "Marc Andreessen and Jim Clark founded Mosaic Communications on April 4, 1994. Andreessen had helped develop the Mosaic browser at the University of Illinois. Clark had co-founded Silicon Graphics. Their new company later took the name Netscape Communications.",
+    url: "https://www.computerhistory.org/tdih/april/4/",
     defunct: true,
   },
   {

@@ -1,7 +1,9 @@
 import test from "node:test";
+import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { backfillVerifiedEventTimes, capUpcomingEventSources } from "../generate-events.mjs";
 import { briefingEventContext, briefingEventWhen, hasAmbiguousBriefingWeekday } from "../lib/city-briefing-integrity.mjs";
+import { polishReviewedEventCopy } from "../../src/lib/south-bay/eventCopyEdits.mjs";
 import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFacts.mjs";
 
 test("a weekday that appears at both ends of a briefing window needs a calendar date", () => {
@@ -47,6 +49,25 @@ test("the briefing distinguishes a public rehearsal from the performance it prep
   }
   const concert = { ...event, description: "The concert follows an open rehearsal last week." };
   assert.doesNotMatch(briefingEventContext(concert), /open rehearsal/);
+});
+
+// https://sjpl.bibliocommons.com/events/6b18b8eb14ad16002cb97b36
+test("moving the Calabazas rehearsal invitation into the preview preserves the briefing format", () => {
+  const fixture = new URL("../lib/fixtures/reviewed-event-copy-2026-12-17-library-sessions.json", import.meta.url);
+  const sessions = JSON.parse(readFileSync(fixture, "utf8"));
+  const { event } = sessions.find(row => row.event.title === "Chinese Orchestra");
+  const original = { ...event, city: "san-jose", category: "music" };
+  const edited = polishReviewedEventCopy(original);
+  assert.match(edited.blurb, /open rehearsal/);
+  assert.doesNotMatch(edited.description, /open rehearsal/);
+  assert.match(briefingEventContext(edited), /format: open rehearsal/);
+  assert.equal(briefingEventContext(edited), briefingEventContext(original));
+  assert.equal(briefingEventContext({ ...edited, blurb: original.blurb }), briefingEventContext(original));
+  assert.doesNotMatch(briefingEventContext({ ...edited, blurb: "Hear the erhu in concert." }), /format: open rehearsal/);
+
+  // A cached preview alone cannot turn a later concert into a rehearsal.
+  const concert = { ...edited, description: "The concert follows an open rehearsal last week." };
+  assert.doesNotMatch(briefingEventContext(concert), /format: open rehearsal/);
 });
 
 test("a later source qualification survives in full instead of borrowing another event's schedule", () => {
