@@ -4429,7 +4429,9 @@ export interface TechMilestone {
   city: string;           // headquarters associated with the milestone
   foundedYear: number;    // year of the milestone, such as a founding, launch, or IPO
   month: number;          // 1-12
-  day: number;            // day used for the display window and anniversary posts
+  // Newsletter and social posts treat this as an exact anniversary. If only
+  // the launch month is known, use and name a dated announcement or report.
+  day: number;
   tagline: string;        // one-line company description
   anniversaryNote: string; // what makes this milestone notable
   url?: string;           // official company URL
@@ -4577,9 +4579,15 @@ export const TECH_MILESTONES: TechMilestone[] = [
     foundedYear: 1998,
     month: 2,
     day: 10,
-    tagline: "Palo Alto startup that invented x86 virtualization — making one computer run as many, unlocking the cloud computing era.",
-    anniversaryNote: "VMware was founded February 10, 1998, in Palo Alto by Diane Greene, Mendel Rosenblum, Scott Devine, Ellen Wang, and Edouard Bugnion. Their virtualization software made it possible to run multiple operating systems on a single machine — the foundational technology behind every cloud server, DevOps pipeline, and containerized app that followed. EMC acquired it in 2004 for $625 million; Broadcom acquired it in 2023 for $69 billion.",
-    url: "https://en.wikipedia.org/wiki/VMware",
+    tagline: "VMware developed software that let one x86 computer run several operating systems at once.",
+    // The incorporation certificate and the two buyers' closing disclosures.
+    // https://www.sec.gov/Archives/edgar/data/1124610/000119312517134600/d330632ddef14a.htm
+    // https://www.sec.gov/Archives/edgar/data/790070/000095017204000059/ecmvm.txt
+    // https://www.sec.gov/Archives/edgar/data/1730168/000173016824000023/avgo-20240204.htm
+    // Broadcom's 2022 estimate included $8 billion in net debt. Use what shareholders received at closing.
+    // https://investors.broadcom.com/static-files/232c0cd2-02d9-4704-bb7b-5659cef67fae#page=14
+    anniversaryNote: "VMware incorporated on February 10, 1998. Its founders were Diane Greene, Mendel Rosenblum, Scott Devine, Ellen Wang and Edouard Bugnion. EMC bought the Palo Alto company in 2004 for about $625 million. When Broadcom acquired VMware in November 2023, VMware shareholders received about $30.8 billion in cash and Broadcom stock worth $53.4 billion.",
+    url: "https://computerhistory.org/blog/turtles-blocks-and-memories/",
   },
   {
     id: "ebay",
@@ -4622,9 +4630,11 @@ export const TECH_MILESTONES: TechMilestone[] = [
     foundedYear: 1996,
     month: 4,
     day: 12,
-    tagline: "The portal that defined how millions first experienced the web — founded in Santa Clara and headquartered in Sunnyvale.",
-    anniversaryNote: "Yahoo went public on April 12, 1996 — {years} years ago this week. The stock nearly tripled on its first day, raising $33.8 million and signaling to the world that the internet was a real business. Jerry Yang and David Filo's directory of websites became the homepage for a generation.",
-    url: "https://en.wikipedia.org/wiki/Yahoo",
+    tagline: "Yahoo began as a directory of websites that Jerry Yang and David Filo created at Stanford in 1994.",
+    // Yahoo's annual report distinguishes the original directory, incorporation and IPO.
+    // https://www.sec.gov/Archives/edgar/data/1011006/000119312516483790/d12894d10k.htm
+    anniversaryNote: "Sunnyvale-based Yahoo went public on April 12, 1996. The initial offering of 2.6 million shares at $13 each totaled $33.8 million before fees. Shares reached $43 during the first day of trading and closed at $33.",
+    url: "https://www.sfgate.com/business/article/ipo-fever-heats-up-yahoo-stock-shares-in-the-2986831.php",
     defunct: true,
   },
   {
@@ -4634,9 +4644,12 @@ export const TECH_MILESTONES: TechMilestone[] = [
     foundedYear: 1965,
     month: 4,
     day: 19,
-    tagline: "Gordon Moore's 1965 prediction that transistor counts would keep doubling — the principle that powered six decades of Silicon Valley progress.",
-    anniversaryNote: "On April 19, 1965, Gordon Moore published 'Cramming more components onto integrated circuits' in Electronics magazine while directing the R&D lab at Fairchild Semiconductor in Palo Alto. The paper predicted chip complexity would double every year; Moore stretched that to roughly every two years in 1975, and the revised version became the metronome of the entire tech industry for 60+ years. Moore later co-founded Intel in Santa Clara. This year marks the {ordinal} anniversary of the paper that defined Silicon Valley's ambition.",
-    url: "https://en.wikipedia.org/wiki/Moore%27s_law",
+    tagline: "Gordon Moore's 1965 forecast for chip design became known as Moore's Law.",
+    // Moore's original forecast covered the next ten years. Intel started operations in Mountain View.
+    // https://www.computerhistory.org/semiconductor/assets/media/classic-papers-pdfs/Moore_1965_Article.pdf
+    // https://www.intel.com/content/www/us/en/history/virtual-vault/articles/intels-founding.html
+    anniversaryNote: "On April 19, 1965, Electronics published an article by Gordon Moore, then research director at Fairchild Semiconductor. He predicted that the number of components on a chip at the lowest cost per component would roughly double each year for a decade. Moore co-founded Intel in 1968. In 1975, he revised the forecast to a doubling about every two years.",
+    url: "https://www.computerhistory.org/revolution/artificial-intelligence/12/267",
     defunct: false,
   },
   {
@@ -4659,9 +4672,13 @@ export const TECH_MILESTONES: TechMilestone[] = [
     foundedYear: 1995,
     month: 5,
     day: 23,
-    tagline: "The programming language that runs on billions of devices — born at Sun Microsystems in Mountain View.",
-    anniversaryNote: "On May 23, 1995, Sun Microsystems announced Java at SunWorld '95. James Gosling and his team at Sun's Mountain View headquarters spent years building a language that could run anywhere — 'Write once, run anywhere.' Java went on to power Android apps, enterprise servers, and billions of embedded devices. It's one of the most consequential pieces of software ever written, and it came from Mountain View. This year marks the {ordinal} anniversary of the announcement.",
-    url: "https://en.wikipedia.org/wiki/Java_(programming_language)",
+    tagline: "Sun Microsystems introduced the Java programming language at its 1995 SunWorld conference.",
+    // Oracle dates the public demo. The Green team moved off Sun's main campus in April 1991.
+    // https://docs.oracle.com/cd/E19226-01/820-7759/gcrkp/index.html
+    // https://www.oracle.com/a/ocom/docs/dc/ww-brief-history-java-infographic.pdf
+    // https://www.computerhistory.org/tdih/february/1/
+    anniversaryNote: "Sun Microsystems, based in Mountain View, introduced Java to the public on May 23, 1995. The language grew out of the Green project, which James Gosling, Mike Sheridan and Patrick Naughton started in 1991 to explore software for consumer electronics. In April 1991 the team moved to an office on Sand Hill Road in Menlo Park.",
+    url: "https://www.wired.com/1995/12/java-saga/",
     defunct: false,
   },
   {
@@ -4684,10 +4701,13 @@ export const TECH_MILESTONES: TechMilestone[] = [
     city: "Sunnyvale",
     foundedYear: 1977,
     month: 10,
-    day: 14,
-    tagline: "The home video game console that brought the arcade into living rooms — shipped by Atari out of Sunnyvale in the fall of 1977.",
-    anniversaryNote: "In the fall of 1977 — the exact ship date is lost to history, somewhere between August and October — Atari launched the Atari 2600 Video Computer System from its Sunnyvale headquarters. At $199, it put a programmable game console in millions of homes and created the modern video game industry. Nolan Bushnell's Sunnyvale company had already sparked the arcade era with Pong in 1972 — the 2600 finished the job. Every console from NES to PlayStation to Xbox traces its lineage to this Sunnyvale box.",
-    url: "https://en.wikipedia.org/wiki/Atari_2600",
+    day: 17,
+    // The issue date anchors the report. The console was already shipping that summer.
+    // Television Digest, Oct. 17, 1977, p. 10, left column.
+    // https://www.atariarchive.org/wp-content/uploads/2021/05/Weekly-Television-Digest-1977-10-17.png
+    tagline: "Sunnyvale's Atari originally sold the Atari 2600 as the Video Computer System.",
+    anniversaryNote: "On October 17, 1977, Television Digest reported that Atari had shipped 90,000 Video Computer Systems in two and a half months. Atari product manager Patrick Kearney said the console came with Combat and that the company had begun shipping eight more game cartridges three weeks earlier.",
+    url: "https://www.computerhistory.org/timeline/1977/",
     defunct: true,
   },
   {
@@ -4725,9 +4745,11 @@ export const TECH_MILESTONES: TechMilestone[] = [
     foundedYear: 1995,
     month: 8,
     day: 9,
-    tagline: "The web browser that opened the internet to the world — and the IPO that ignited the dot-com era, from Mountain View.",
-    anniversaryNote: "On August 9, 1995, Netscape went public — and changed everything. The stock was priced at $28, refused to open for hours because demand was too great, and finally traded at $71, closing at $58. It was 16 months old and had never turned a profit. Netscape's IPO told the world that internet companies could be worth billions, igniting the dot-com boom. The browser, the company, and the moment were all born in Mountain View.",
-    url: "https://en.wikipedia.org/wiki/Netscape",
+    tagline: "Mountain View browser maker Netscape closed its first trading day at more than twice its offering price.",
+    // The SEC records the offer price, first trade, daily high and close separately.
+    // https://www.sec.gov/enforcement-litigation/administrative-law-judges-decisions/144
+    anniversaryNote: "Netscape priced its initial public offering at $28 a share. When trading began on August 9, 1995, the first shares changed hands at $71. The stock reached $75 in the first hour and closed at $58.25.",
+    url: "https://www.sfgate.com/business/article/Netscape-Mania-Sends-Stock-Soaring-Internet-3026540.php",
     defunct: true,
   },
   {
@@ -4737,9 +4759,11 @@ export const TECH_MILESTONES: TechMilestone[] = [
     foundedYear: 1993,
     month: 3,
     day: 22,
-    tagline: "Intel's Pentium chip, launched March 22, 1993 from Santa Clara — the processor that powered a decade of PCs and defined the computing era.",
-    anniversaryNote: "On March 22, 1993, Intel shipped the Pentium — the first Intel chip called a name instead of a number, because a 1991 court ruling had held that '386' was too generic to trademark. Designed at Intel's Santa Clara campus, it ran at 60 and 66 MHz and was five times faster than the 486 it replaced. The Pentium became the defining chip of the 1990s: millions of families bought their first PC because it said 'Intel Inside.' Every spreadsheet, first email, and early website for a generation ran on a Pentium. The chip that put computing in the mainstream came from Santa Clara.",
-    url: "https://en.wikipedia.org/wiki/Pentium_(original)",
+    tagline: "Intel introduced its first Pentium processors in March 1993.",
+    // Intel's chip timeline gives the transistor counts. Speed comparisons depend on the 486 model and workload.
+    // https://www.intel.com/content/dam/www/public/us/en/documents/corporate-information/history-intel-chips-timeline-poster.pdf
+    anniversaryNote: "On March 22, 1993, Santa Clara-based Intel introduced the Pentium processor in 60 MHz and 66 MHz versions. The chip had 3.1 million transistors, up from 1.2 million in the original Intel486.",
+    url: "https://www.intel.com/pressroom/kits/quickrefyr.htm",
     defunct: false,
   },
   {
