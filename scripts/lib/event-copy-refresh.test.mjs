@@ -15,7 +15,8 @@ import { correctSccLibraryAccessibilityContact, libraryEventDetails } from "./li
 const decemberWorkshops = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-wrapping-and-workshops.json", import.meta.url)));
 const libraryAndCampus = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-library-and-campus.json", import.meta.url)));
 const workshopsAndPerformances = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-workshops-and-performances.json", import.meta.url)));
-const december17Listings = [...libraryAndCampus, ...workshopsAndPerformances];
+const libraryPrograms = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-library-programs.json", import.meta.url)));
+const december17Listings = [...libraryAndCampus, ...workshopsAndPerformances, ...libraryPrograms];
 for (const { event, reviewed, cached = event.blurb } of [...decemberWorkshops, ...december17Listings]) {
   test("preserve attendance and visible details after refresh for " + event.title + (event.time ? " at " + event.time : ""), () => {
     const expected = { ...event, ...reviewed };
@@ -90,6 +91,36 @@ test("workshop and service copy retains new translations, times and registration
       const updated = { ...event, description };
       assert.deepEqual(polishReviewedEventCopy(updated), updated);
     }
+  }
+});
+
+test("Los Altos separates the book instructions from the new reading preview without adding therapy claims", () => {
+  const { event, reviewed } = libraryAndCampus.find(row => row.event.title === "Furry Friends Reading Buddies");
+  const blurb = "Read aloud to a friendly dog or cat, using a book from home or one borrowed from the Children's Room.";
+  const expected = { ...event, ...reviewed, blurb: "Practice reading aloud to a friendly dog or cat." };
+  for (const description of [event.description, expected.blurb + " " + reviewed.description, reviewed.description]) {
+    assert.deepEqual(polishReviewedEventCopy({ ...event, description, blurb }), expected);
+  }
+  assert.deepEqual(polishReviewedEventCopy(expected), expected);
+  const changed = { ...event, blurb, description: event.description.replace("K–8", "K–5") };
+  assert.deepEqual(polishReviewedEventCopy(changed), changed);
+});
+
+test("library edits keep translations, schedule changes and reservation instructions", () => {
+  const entry = title => libraryPrograms.find(row => row.event.title === title);
+  const { event, reviewed } = entry("Everyone Can Create: Winter Holidays Vision Board");
+  const extra = " Se proporcionará todo lo necesario. Mọi thứ cần thiết cho khóa học này sẽ được cung cấp.";
+  assert.equal(polishReviewedEventCopy({ ...event, description: event.description + extra }).description, reviewed.description + extra);
+  for (const [title, before, after] of [
+    ["Bay Area Quiz Club", "5:45 PM", "4:30 PM"],
+    ["Reading with Pets", "408-615-2916", "408-555-0112"],
+    ["STEAM Lab Saturday: Let's Make Snow!", "Only children", "All participants"],
+    ["Tutoring Kidz", "5–12", "7–12"],
+  ]) {
+    const { event } = entry(title);
+    const changed = { ...event, description: event.description.replace(before, after) };
+    assert.notEqual(changed.description, event.description);
+    assert.deepEqual(polishReviewedEventCopy(changed), changed);
   }
 });
 
