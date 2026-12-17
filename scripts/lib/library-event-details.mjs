@@ -3,7 +3,7 @@
 // the source's audience labels separate from guesses based on the prose.
 import { isSjplBookingInstruction } from "../../src/lib/south-bay/eventSourceFacts.mjs";
 import { stripHtml } from "./event-html.mjs";
-import { displayDate, displayTime, isoDate, parseDatePT } from "./dates.mjs";
+import { addIsoDays, displayDate, displayTime, isoDate, parseDatePT } from "./dates.mjs";
 
 /** Use the district's current contact details for help with its accessibility form. */
 export function correctSccLibraryAccessibilityContact(event) {
@@ -345,6 +345,27 @@ export function libraryEventDetails(event, entities = {}) {
     ...(requiredMeeting ? [`Players must attend the ${requiredMeeting[1]} meeting to register.`] : []),
   ]);
   let description = stripHtml(String(html).replace(/<!--[^]*?-->/g, ""), { preserveLists: true });
+  // The Los Altos Library forms open three days ahead in November and
+  // December. The template and unused ordinal still say two. Read the
+  // session's explicit date and time before the importer drops the window.
+  // https://sccl.bibliocommons.com/v2/events/6a80ab1bb2047800299313ca
+  // https://sccl.bibliocommons.com/v2/events/6a80ab613f18f80030bb5970
+  const relativeSignup = "You may register for a 10-minute session online beginning two days before the event.";
+  const registration = definition.registrationInfo;
+  const opening = registration?.registrationStart;
+  if (definition.branchLocationId === "LA" && (event.title || definition.title) === "Furry Friends Reading Buddies"
+      && description.includes(relativeSignup) && registration?.provider === "BIBLIO_EVENTS"
+      && opening?.windowType === "STATIC" && /^\d{4}-\d{2}-\d{2}$/.test(opening.date) && /^T\d{2}:\d{2}$/.test(opening.time)) {
+    const start = parseDatePT(event.start || definition.start);
+    const at = parseDatePT(opening.date + opening.time);
+    const time = displayTime(at);
+    if (start && time && opening.date === addIsoDays(isoDate(start), -3)) {
+      const day = at.toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "America/Los_Angeles" });
+      const note = `Online registration for 10-minute sessions opens ${day} at ${time}.`;
+      description = description.replaceAll(relativeSignup, note);
+      attendanceNote = uniqueSentences([attendanceNote.replaceAll(relativeSignup, note), note]);
+    }
+  }
   // Preserve the instructor's languages before display cleanup drops the
   // Chinese sentence. Other levels and sessions have different teachers.
   // https://sjpl.bibliocommons.com/events/6a88a8afb2047800299484a7

@@ -95,6 +95,43 @@ test("library social circles and book discussions keep their subjects before and
   assert.equal(inferCategory("Knit-Alongs", "A class for beginners.", "", "Cupertino Library"), "education");
 });
 
+test("Los Altos Reading Buddies uses the booking form when the two-day rule conflicts", async () => {
+  const { polishDescription, polishAttendanceNote } = await import("../generate-events.mjs");
+  const relative = "You may register for a 10-minute session online beginning two days before the event.";
+  const terms = "Reserve spots only for children who will participate.";
+  const opening = { windowType: "STATIC", date: "2026-12-23", time: "T08:00", unit: "days", ordinal: 2 };
+  const registrationInfo = { provider: "BIBLIO_EVENTS", registrationStart: opening };
+  const definition = {
+    title: "Furry Friends Reading Buddies", branchLocationId: "LA", start: "2026-12-26T14:30",
+    description: "<p>" + relative + "&nbsp;<strong>" + terms + "</strong></p>", registrationInfo,
+  };
+  const read = (changes = {}) => libraryEventDetails({ definition: { ...definition, ...changes } });
+  const withWindow = (changes) => ({ ...registrationInfo, registrationStart: { ...opening, ...changes } });
+  const note = "Online registration for 10-minute sessions opens December 23 at 8:00 AM.";
+  const details = read();
+  assert.equal(polishDescription(details.description), note + " " + terms);
+  assert.equal(polishAttendanceNote(details.attendanceNote), note);
+  assert.deepEqual(read({ description: details.description }), { description: details.description });
+  assert.match(read({ registrationInfo: withWindow({ time: "T13:30" }) }).attendanceNote, /December 23 at 1:30 PM\./);
+  const november = read({
+    start: "2026-11-28T14:30", registrationInfo: withWindow({ date: "2026-11-25" }),
+    description: "<p>Space is limited. " + relative + "</p>",
+  });
+  assert.equal(november.attendanceNote, "Space is limited. Online registration for 10-minute sessions opens November 25 at 8:00 AM.");
+  assert.equal(november.description, november.attendanceNote);
+  for (const changes of [
+    { branchLocationId: "CU" }, { title: "Other reading program" }, { registrationInfo: null },
+    { registrationInfo: { ...registrationInfo, provider: "EXTERNAL" } },
+    { registrationInfo: withWindow({ windowType: "RELATIVE" }) },
+    { registrationInfo: withWindow({ date: "2026-12-24" }) },
+    { registrationInfo: withWindow({ date: "2026-12-27" }) },
+    { registrationInfo: withWindow({ date: "2026-11-31" }) },
+    { registrationInfo: withWindow({ time: "T26:00" }) },
+    { registrationInfo: withWindow({ time: null }) },
+  ]) assert.deepEqual(read(changes), { description: relative + " " + terms });
+  assert.deepEqual(read({ description: terms }), { description: terms });
+});
+
 test("Saratoga's January craft circle is a drop-in meetup with two dated sessions", () => {
   const entities = { eventTypes: { craft: { name: "Crafts, Maker, & DIY" } } };
   const definition = {
