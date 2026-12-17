@@ -9,8 +9,66 @@ import { isTitleOnlyDescription, polishReviewedEventCopy } from "../../src/lib/s
 import { registrationFromBiblioCommons, registrationFromInstructions, walkUpSupportedByEventText } from "../../src/lib/south-bay/eventFilters.mjs";
 import { eventBlurbCacheKey } from "../../src/lib/south-bay/eventBlurbs.mjs";
 import { eventSlugBase } from "../../src/lib/south-bay/eventSlug.ts";
-import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFacts.mjs";
+import { applyVerifiedEventFacts, eventCopyFactConflict } from "../../src/lib/south-bay/eventSourceFacts.mjs";
 import { correctSccLibraryAccessibilityContact, libraryEventDetails } from "./library-event-details.mjs";
+
+const librarySignups = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-library-signups.json", import.meta.url)));
+for (const { event, reviewed, cached = event.blurb, sourceDescription = event.description } of librarySignups) {
+  test("preserve signup details through copy review for " + event.title, () => {
+    const expected = { ...event, ...reviewed };
+    const result = polishReviewedEventCopy(Object.freeze(event));
+    assert.deepEqual(result, expected);
+    assert.deepEqual(polishReviewedEventCopy(result), expected);
+    assert.deepEqual(polishReviewedEventCopy({ ...result, blurb: cached }), expected);
+    assert.deepEqual(polishReviewedEventCopy({
+      ...event, description: polishDescription(sourceDescription), blurb: cached,
+    }), expected);
+    assert.deepEqual(polishReviewedEventCopy(applyVerifiedEventFacts(result)), expected);
+    assert.equal(eventCopyFactConflict(result.blurb, result), null);
+    assert.equal(walkUpSupportedByEventText(result), walkUpSupportedByEventText(event));
+    assert.equal(registrationFromInstructions(result.description), registrationFromInstructions(event.description));
+    assert.ok(result.blurb === result.description || !result.blurb.startsWith(result.description.slice(0, 40)));
+
+    for (const change of [
+      { source: "Other publisher" }, { title: "Another class" }, { venue: "Another library" },
+      { description: "The program has changed." }, { registration: "closed" },
+      ...(reviewed.blurb ? [{ blurb: "Updated preview." }] : []),
+    ]) {
+      const updated = { ...event, ...change };
+      assert.deepEqual(polishReviewedEventCopy(updated), updated);
+    }
+  });
+}
+
+test("Alviso's desk instructions appear once only when both times agree", () => {
+  const { event, sourceDescription } = librarySignups.find(row => row.event.title.startsWith("STEM Sundays"));
+  const imported = applyVerifiedEventFacts({ ...event, attendanceNote: undefined, description: sourceDescription });
+  const result = polishReviewedEventCopy(imported);
+  assert.equal(result.attendanceNote, event.attendanceNote);
+  assert.ok(result.description.includes(result.attendanceNote));
+  assert.equal(result.description.match(/information desk/g).length, 1);
+  for (const change of [
+    { attendanceNote: undefined }, { attendanceNote: event.attendanceNote.replace("30", "15") },
+    { description: event.description.replace("30 minutes", "15 minutes") }, { registrationClosesBy: "2026-12-19T21:00:00Z" },
+  ]) {
+    const updated = { ...event, ...change };
+    assert.deepEqual(polishReviewedEventCopy(updated), updated);
+  }
+});
+
+test("library previews defer to changed times, audiences and booking guidance", () => {
+  const listing = title => librarySignups.find(row => row.event.title === title).event;
+  const craft = listing("Winter Crafts");
+  const classOne = listing("Basic English Level 1");
+  const steam = listing("Little Learners STEAM for Ages 3–5");
+  for (const updated of [
+    { ...craft, time: "9:00 AM" }, { ...craft, date: "2026-12-19" },
+    { ...craft, description: craft.description.replace("No registration is required.", "Registration is required.") },
+    { ...classOne, attendanceStatus: undefined, attendanceNote: undefined },
+    { ...classOne, description: classOne.description.replace("Anh-Việt", "Anh-Pháp") },
+    { ...steam, description: steam.description.replace("Parents must", "Parents may") },
+  ]) assert.deepEqual(polishReviewedEventCopy(updated), updated);
+});
 
 const clubsAndGames = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-clubs-and-games.json", import.meta.url)));
 for (const { event, reviewed, cached = event.blurb, sourceDescription = event.description } of clubsAndGames) {

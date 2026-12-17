@@ -16160,6 +16160,15 @@ function alignVisitInstructions(next) {
   const { source, venue, title, attendanceNote, description, blurb } = next;
   if (typeof description !== "string" || typeof attendanceNote !== "string") return;
   if (source === "San Jose Public Library" && venue === "Alviso Library"
+      && title === "STEM Sundays: Experiment with Gravity" && next.registration === "required"
+      && !next.registrationClosesBy && !next.attendanceStatus
+      && attendanceNote === "In-person registration opens at the information desk 30 minutes before the program.") {
+    next.description = description.replace(
+      /In-person registration is required\. Sign up at the information desk 30 minutes before the program starts\. There are (\d+) seats\./,
+      "There are $1 seats, and registration is required. " + attendanceNote,
+    );
+  }
+  if (source === "San Jose Public Library" && venue === "Alviso Library"
       && title === "Robotics Workshop: Presented by Power Beans Foundation"
       && attendanceNote.endsWith(" Participants need a signed waiver before taking part.")) {
     next.description = description.replace(
@@ -16418,6 +16427,66 @@ const REVIEWED_PREVIEW_PAIRS = [
     blurb: "After \"Alex in Wonderland\" and \"Alexperience,\" Alex presents his third musical stand-up special, \"Allexcited.\"",
     description: "After \"Alex in Wonderland\" and \"Alexperience,\" Alex returns to stages around the world with \"Allexcited,\" his third musical stand-up special.",
   },
+  {
+    source: "San Jose Public Library", venue: "Alviso Library", title: "Saturday Crafternoons: Holiday Crafts",
+    blurb: "Make holiday crafts from a variety of materials at a Saturday afternoon session, with all supplies provided.",
+    description: "Join us at Alviso Branch Library this Saturday for holiday crafts, including Christmas projects. Make beaded trees, cut out snowflakes, or create ornaments. The library provides all the supplies. Free. All ages are welcome, although younger participants may need help from a caregiver.",
+    revisedDescription: "Alviso Branch Library offers free holiday crafts, including Christmas projects, for all ages. The library provides all the supplies. Younger participants may need help from a caregiver.",
+    preview: "Make beaded trees, cut out snowflakes, or create ornaments on Saturday afternoon.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Alum Rock Library", title: "Weekly Citizenship Class",
+    registration: "required",
+    blurb: "In this weekly class, learn about naturalization, study U.S. history and government, and practice English for the citizenship interview.",
+    description: "Learn about naturalization, study U.S. history and government, and practice English for the citizenship interview. The series meets Wednesdays, 5:30 to 6:30 PM, from 11/4/26 through 12/16/26. Each week, we will cover a different portion of the application process and practice new skills. No class 11/25/26.",
+    revisedDescription: "Learn about naturalization, study U.S. history and government, and practice English for the citizenship interview. The series runs from November 4 through December 16, 2026. Classes meet Wednesdays from 5:30 to 6:30 PM, except on November 25. Each week, you'll cover a different part of the application process and practice new skills.",
+    preview: "Alum Rock Library offers a weekly class on applying for citizenship.",
+  },
+  {
+    source: "Santa Clara County Library", venue: "Saratoga Library", title: "Growing Readers: Early Learning at Home",
+    blurb: "Parents and caregivers can pick up tips for helping children learn at home. The workshop is free, and no registration is required.",
+    description: "Parents and caregivers of children ages 0 to 5 can learn practical ways to support early learning at home. The Santa Clara County Office of Education and The Reading Program of the Santa Clara County Library District offer this free workshop. No registration is required.",
+    revisedDescription: "This free workshop is for parents and caregivers of children ages 0–5. The Santa Clara County Office of Education and The Reading Program of the Santa Clara County Library District offer the workshop. No registration is required.",
+    preview: "Get practical tips for helping your child learn at home.",
+  },
+  {
+    source: "Santa Clara County Library", venue: "Milpitas Library", title: "Little Learners STEAM for Ages 3–5",
+    registration: "required",
+    blurb: "Join your 3- to 5-year-old for hands-on STEAM activities on the second Tuesday of each month. Registration is required.",
+    description: "Milpitas Library's Little Learners STEAM series meets on the second Tuesday of each month. Children explore new ideas through hands-on activities. Registration is required. Parents must take part with their children ages 3 to 5. Siblings are welcome. Sessions are on January 12, February 9, March 9, April 13, and May 11.",
+    revisedDescription: "Milpitas Library hosts Little Learners STEAM on the second Tuesday of each month. Registration is required. Parents must participate with their children ages 3–5. Siblings are welcome. Sessions are on January 12, February 9, March 9, April 13, and May 11.",
+    preview: "Children and parents explore new ideas together through hands-on STEAM activities.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Alum Rock Library", title: "Basic English Level 1",
+    attendanceStatus: "needs-confirmation",
+    blurb: "Build basic English vocabulary and grammar and practice reading and writing simple sentences with a bilingual teacher.",
+    description: "Practice English in a welcoming class for beginners. Work on vocabulary and grammar, read simple texts, and write sentences. Lớp này sẽ được giảng dạy bởi một giáo viên có khả năng song ngữ Anh-Việt. Free.",
+    revisedDescription: "This free class welcomes beginners. Practice English vocabulary and grammar, read simple texts, and write sentences. Lớp này sẽ được giảng dạy bởi một giáo viên có khả năng song ngữ Anh-Việt.",
+    preview: "Learn English with a bilingual teacher at Alum Rock Library.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Educational Park Library", title: "Adult Craft Club: Christmas Magnets",
+    registration: "full",
+    blurb: "Adults can paint ceramic Christmas picture frame magnets at this free workshop. Registration is required.",
+    description: "Paint ceramic Christmas picture frame magnets this holiday season! This is a free, adults-only monthly craft time at Educational Park Branch Library. Registration is required. This event is part of the library's Winter Holidays and Christmas celebrations.",
+    revisedDescription: "Educational Park Branch Library hosts this monthly craft session for adults only. Registration is required. This month's workshop is part of the library's Winter Holidays and Christmas celebrations.",
+    preview: "Paint ceramic picture frame magnets for Christmas at a free workshop for adults.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Alum Rock Library", title: "Basic English Level 0",
+    attendanceStatus: "needs-confirmation",
+    blurb: "Learn basic English vocabulary, simple grammar, and beginner reading and writing in a welcoming classroom setting.",
+    description: "Practice English in a welcoming class for beginners. Work on vocabulary and grammar, read simple texts, and write sentences. Free.",
+    revisedDescription: "This free class welcomes beginners. Practice English vocabulary and grammar, read simple texts, and write sentences.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Village Square Library", title: "Winter Crafts",
+    date: "2026-12-18", time: "3:30 PM",
+    blurb: "Make winter holiday crafts at the library on Friday afternoon while supplies last. No registration is required.",
+    description: "Make free winter crafts while supplies last. No registration is required. This event is part of the library's Winter Holidays and Christmas celebrations.",
+    revisedDescription: "Make free winter crafts on Friday afternoon while supplies last. No registration is required. This event is part of the library's Winter Holidays and Christmas celebrations.",
+  },
 ];
 
 // Only trim a closing sentence when the full text still says it. The
@@ -16439,11 +16508,17 @@ const REPEATED_PREVIEW_ENDINGS = [
 function clarifyVisitPreviews(next) {
   const { source, title, description, blurb } = next;
   if (typeof description !== "string" || typeof blurb !== "string") return;
-  if (!next.attendanceStatus) {
-    const pair = REVIEWED_PREVIEW_PAIRS.find(row => row.source === source && row.venue === next.venue
-      && row.title === title && row.blurb === blurb && row.description === description
-      && (row.registration ?? null) === (next.registration ?? null));
-    if (pair) next.blurb = pair.preview ?? description;
+  // A retained description can be paired with its original cached preview.
+  // Match the booking state too, including unresolved library signup conflicts.
+  const pair = REVIEWED_PREVIEW_PAIRS.find(row => row.source === source && row.venue === next.venue
+    && row.title === title && row.blurb === blurb
+    && (!row.date || (row.date === next.date && row.time === next.time))
+    && (row.description === description || row.revisedDescription === description)
+    && (row.attendanceStatus ?? null) === (next.attendanceStatus ?? null)
+    && (row.registration ?? null) === (next.registration ?? null));
+  if (pair) {
+    next.description = pair.revisedDescription ?? description;
+    next.blurb = pair.preview ?? next.description;
   }
   for (const [publisher, venue, program, ending, sentence = ending] of REPEATED_PREVIEW_ENDINGS) {
     if (source === publisher && next.venue === venue && title === program && blurb.endsWith(". " + ending)
