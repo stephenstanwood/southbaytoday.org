@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-16T04:17:08.630Z",
+  "generatedAt": "2026-12-17T04:17:15.325Z",
   "lookbackDays": 45,
   "sourceUrl": "https://data.sccgov.org/resource/skd7-7ix3",
   "sourceHealth": {
     "status": "current",
-    "checkedAt": "2026-12-16T04:17:08.630Z",
-    "updatedAt": "2026-12-15T14:33:47.000Z",
+    "checkedAt": "2026-12-17T04:17:15.325Z",
+    "updatedAt": "2026-12-16T14:41:39.000Z",
     "ageDays": 0,
-    "newestRawInspection": "2026-12-11",
-    "newestEligibleInspection": "2026-12-11",
+    "newestRawInspection": "2026-12-14",
+    "newestEligibleInspection": "2026-12-14",
     "eligibleStatus": "recent"
   },
   "opened": [
@@ -51,6 +51,18 @@
   ],
   "inspections": [
     {
+      "id": "inspection-SR0883101",
+      "name": "Duoduo Snacks",
+      "address": "19765 Stevens Creeks",
+      "cityId": "cupertino",
+      "cityName": "CUPERTINO",
+      "inspectionDate": "2026-12-14",
+      "sourceId": "SR0883101",
+      "status": "inspection-complete",
+      "blurb": "Snack business on Stevens Creek in Cupertino.",
+      "photoRef": "places/ChIJU4DLHg0rw4AR-bhAZXZC6tM/photos/AaVGc3kQQj0_5YfEj_rvsan-D9nC7V7mGXT32uOWslrKVk0vVRItge-fhB_Zdx6uWW2F1fju4-Hp3VEp3e-JHO1wGSpxHjORBKDHpRpL5k6-ZrAfU-icDkBj_Bxz3hk7aoFtU6sV0R0AEXwoy7Ae1L0dz8jBQaJ5bbu0SDPX48MBO3ixUyfgUUI4hb8kSC5xWoaW4KAf1wiBXZ4w63abnh1CGuXfCigwwpNoLXhA7vUe84zdyq6FVi1bHkwJJcAp69Hq7uu1cbjBpDIjGoC1cZjNo_NbdgJlPJCvmA8wgh9XzJVpL4sZ_bVY3PZXUfUDG440csgTilM985okmZqEl_rPmpI2PU8si5nS_-WDw-k7mQJNx-ysvWl6EYxrOD32cYzOgeUF4YHDEy6SrALieMjX7hwJ16YfY2dC3GsfP_21YB0BXGT8"
+    },
+    {
       "id": "inspection-SR0885031",
       "name": "Royce Chocolate Valley Fair",
       "address": "2855 Stevens Creek Blvd, Ste. #2666",
@@ -61,30 +73,6 @@
       "status": "inspection-complete",
       "blurb": "Chocolate business at Valley Fair on Stevens Creek Blvd in San Jose.",
       "photoRef": "places/ChIJ40emqR_Lj4ARNPuuFAVnAqc/photos/AaVGc3kt1XVlVjh5pZzcEcpA-kmN2V1KKSSGMa9ZweDYlABdpxxq0AysHdKGln2kNs1TxiANDKWnM8wXggJDj0VHlvyvqT0bLgS8fn2YYaMd0c_3MduQHA2iqGf83O93W4N9bZI-7uZS9hl6Db50FjgOtT0Oo2_3XzJcNMmFXmS8r8eKRxbacB-C5sKU2NinbHu5ZVeeLGZop4f1olXD20Lt4uJQQH9o3zvMYGxoj9mcgibROi-gmXf6ueg-TYYXo0TdhZO5SB_mn1Xn5rqCSI3IXVQoy4HpKxtJ5xoSdmL6-hDqHHPYMxz4k2xi5Dn6Ci8Wp4oGcTpmd_ZqWklK_eAYGSkpQLY_sR_Tb9keX-oocTHKYR5_gXkC2yS24AiM-f9QClobC4CQQRDSahi2_ndk1_5ANGRJuTlxgeSb2vZdxG5veQ"
-    },
-    {
-      "id": "inspection-SR0884144",
-      "name": "Qamaria Yemeni Coffee",
-      "address": "2880 Stevens Creek Blvd, Ste. 110",
-      "cityId": "san-jose",
-      "cityName": "SAN JOSE",
-      "inspectionDate": "2026-12-08",
-      "sourceId": "SR0884144",
-      "status": "inspection-complete",
-      "blurb": "Yemeni coffee business on Stevens Creek Blvd in San Jose.",
-      "photoRef": "places/ChIJLeDhUwDrj4ARMwWfL_6MK6k/photos/Ab43m-v6OoJuvH88sAyZ2NuZ3En93sb71bPJ2IYO-_NEqLwSShtV3wYBz5R0drgg_LB7EzuvSh3tz71z1KWG-RkWr29Neuw_9k5FRa42Lh8NKs_uq8Rrcn24BnkQnSxBbP9WsCfZtqHomD_F1J7Dfc8X-AKkNeGl8aomJyqA8_zGx3mQqYOMlETFsWsTV0N4nI7n12cRCUNrK5vjqUGqfblz_5nBEMhcLtLacbQPyjzz6DHDYAZ8ZmbLWMEmU1Qx39egqi-cld0J8tTdJ0bNuGBWhoZl78ghYjBR786RSfjS614RivhNVv7i54JyVSWAQWT0RbqFbxH0BWNmLiSxufINPLd8RF0Wg0M9xfPB6dmb9Pn5lirTJNmZpatusRytqm2G8rCUw585-cQqGVQmBbsJb6i-N0BQ-iJbbwg_hZYVJY75rq8NrXICrIN4ZxuIiQ"
-    },
-    {
-      "id": "inspection-SR0881910",
-      "name": "CoCo Ichibanya Curry House",
-      "address": "19900 Vallco Pkwy, Ste. 100",
-      "cityId": "cupertino",
-      "cityName": "CUPERTINO",
-      "inspectionDate": "2026-12-07",
-      "sourceId": "SR0881910",
-      "status": "inspection-complete",
-      "blurb": "Curry house on Vallco Pkwy in Cupertino.",
-      "photoRef": "places/ChIJE78cewC1j4ARhNOKkalbx9s/photos/Af18TIoPITi3xZwoVu2x8fPTIZMy7UyCfiwoug7vUBhjd7AMyVlBL50a0OvudCEWvhzINGBC1LG0ufqYOkf3ZjVNLTOnHbgf4LKbt-bkeYoZI38BIAoil9uV_iqlRqjXGNK7v5kV-SUNcWOB7mHAx-hSWbR4NehmujlO3Jd5s4bqE0CFIQnfsV3OLoEI8c0GobuamPmY2hfm9Nj3mD1h36vSnsBBcSJ28tVPczPjCQyiJYcLKuQBJVF22vy24YfbVzUj7MlvCnK3aGl-FB9-77hMcVWP6PIazabwQzyEj67HQPGpABKylUw8zwnou5IVYSIm8mgdhySqCdntGkJtUiDGrsmBewp6tSgfOxArm4csFqfr5vwvsv7bPm0UEkrZn-vcaG_f57BFGzhxhaoj4FGwI3N9P6SXo53xLiXk8e5bknIPMA"
     },
     {
       "id": "inspection-SR0877709",
@@ -107,7 +95,7 @@
       "inspectionDate": "2026-12-03",
       "sourceId": "SR0884182",
       "status": "inspection-complete",
-      "blurb": "Juice business on S Murphy Ave in Sunnyvale.",
+      "blurb": "Juice business on South Murphy Avenue in Sunnyvale.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0884182-450.webp"
     },
     {
@@ -155,7 +143,7 @@
       "inspectionDate": "2026-11-16",
       "sourceId": "SR0886537",
       "status": "inspection-complete",
-      "blurb": "Food business on E Santa Clara St in San Jose.",
+      "blurb": "Food business on East Santa Clara Street in San Jose.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886537-450.webp"
     },
     {
@@ -167,7 +155,7 @@
       "inspectionDate": "2026-11-12",
       "sourceId": "SR0882351",
       "status": "inspection-complete",
-      "blurb": "Kitchen business on W Bayshore Rd in Palo Alto.",
+      "blurb": "Kitchen business on West Bayshore Road in Palo Alto.",
       "photoRef": "places/ChIJTamC_qi7j4ARMAC_ZB2hHMI/photos/AV-0GLf4IxYllB1Ih1qr0KKvDooNZFUWmjPO4BDf0A-HpfpPUKACX4feZcOTQVLq65KNEig48eU-yn5eS76XeaDfTpbnxGCGKEP3avh0TCXmi5JV3dKFaHciafBKMJtEza2x8Wp-Zrv7E5_tlQMXUdNCE43Kqy440GcykuPlw0-eQLcqh9ts8v0aFnKfVGSg7jIU-m6Eedc4MpP-haroSLuUDcmhBjmzTbAcoOmBhBs-7ftnedmYU-HOhyWSk68IribWi0A4v6au-ndNs_HJL2QhJwoXn8ivzV9VdxseJOQJxRDryFVdsagtlPSuDekTeiD4n2JijQzW8BvIC1Qfk-xTbQKqfzoy3QvrNiWTEHhEvku6q79d5g6WnNLrixZj0htbPhxwfJP_6pjZTxW-dBHvhUI2lBn_Unw"
     },
     {
@@ -179,7 +167,7 @@
       "inspectionDate": "2026-11-12",
       "sourceId": "SR0884058",
       "status": "inspection-complete",
-      "blurb": "Cake and dessert business on Homestead Rd in Santa Clara.",
+      "blurb": "Cake and dessert business on Homestead Road in Santa Clara.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0884058-450.webp"
     },
     {
@@ -191,22 +179,34 @@
       "inspectionDate": "2026-11-10",
       "sourceId": "SR0885856",
       "status": "inspection-complete",
-      "blurb": "Cafe on Blossom Hill Rd in San Jose.",
+      "blurb": "Cafe on Blossom Hill Road in San Jose.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885856-450.webp"
+    },
+    {
+      "id": "inspection-SR0878199",
+      "name": "Jin Jin Gourmet",
+      "address": "927 E Arques Ave # 141",
+      "cityId": "sunnyvale",
+      "cityName": "SUNNYVALE",
+      "inspectionDate": "2026-11-06",
+      "sourceId": "SR0878199",
+      "status": "inspection-complete",
+      "blurb": "Gourmet food business on East Arques Avenue in Sunnyvale.",
+      "photoRef": "places/ChIJeWd8gD22j4ARAhzHtIe-rKY/photos/AVoNoXSia--f7CwEIYU1f_I-MpAK_z45FS4VLuUIrTdCjdf-YgWmfHX8hxVJus8A8XfXIsZAXl38qg0Zjbppty7PQBoQTsCGdZmTbFBeC93e2N7t9Ky9wwcU5eNyOzOpDSmajaywGerouKpmMZWkQXjwtUMcs6k6VKpJqe8ncuSIwh0VVgKZ2qNxvRy8kbdrOI3PZsNrUnYsFwgC_c6DgPEtDxVauvyKYndhsNX327znhERgakWCErU9aSIeQpcpCkOO_otZvMrJr8hlYVKzpPGt1rXg155zcTG07XR4COZuIfIaafVJ42bwjIz5oWa1y9izQyiRPxa3PmRUtRcdHre9tFitIISXa6XAtqid3fGut7t8kOA4MQZkzD1SYw_d69i_PSlP1z0IXRPjJZ1kEnd5KQer70ziTDAYqDuTyyzTBsxWsho"
     }
   ],
   "comingSoon": [
     {
-      "id": "soon-SR0885916",
+      "id": "soon-SR0885917",
       "name": "Haidilao Hot Pot",
       "address": "2855 Stevens Creek Blvd, Ste. 1269",
       "cityId": "santa-clara",
       "cityName": "SANTA CLARA",
       "date": "2026-12-11",
       "status": "coming-soon",
-      "sourceId": "SR0885916",
-      "blurb": "Hot pot planned in Santa Clara.",
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885916-450.webp"
+      "sourceId": "SR0885917",
+      "blurb": "Hot pot business planned at 2855 Stevens Creek Blvd in Santa Clara.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885917-450.webp"
     },
     {
       "id": "soon-SR0886391",
@@ -241,7 +241,7 @@
       "date": "2026-12-10",
       "status": "coming-soon",
       "sourceId": "SR0885766",
-      "blurb": "Cafe planned on N 1st St in San Jose.",
+      "blurb": "Cafe planned at 4130 N 1st St in San Jose.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885766-450.webp"
     },
     {
@@ -257,18 +257,6 @@
       "photoRef": "places/ChIJT2l7t0g1joARaAs1J7HDhYM/photos/Af18TIpzR0fRlzBOWKmzisEeB5rBXS7akK1w-ck3SQ-JcMkMI9reCci5oTVrWeRZ5ZfqLezFKM4wdAfxJEzTxTZgP3NfsFHxeyexiYI27991BedAwsUdKX8rH7n2HA_VTH1jguNa6vFyYX48pzgXAkpv-qNqx46XHNrpw_ZX0USME0Ri1lyLOTu-NOU5sxvA0eNv5cW6b67MbymTQwSei983bRcqRB4xrIBTMgByvLqpt9czngZbcJgRKXneM3sBWpvuocW3eF1MVP_DwkkD1sYTy_RsjwUHwbR0_gFlpdy5lQJriFKAkA5Fars3a4may0bu9It86xYaSClZCFBdVz6BXMhditYlmNqTBYUXqdmnMTdg-E60CK8f6apOdftp3LPhQrbKU59pSJGEy5hLTgAckgVm_Ndl"
     },
     {
-      "id": "soon-SR0886600",
-      "name": "New Restaurant (Name TBD)",
-      "address": "374 S 1st St",
-      "cityId": "san-jose",
-      "cityName": "SAN JOSE",
-      "date": "2026-12-09",
-      "status": "coming-soon",
-      "sourceId": "SR0886600",
-      "blurb": "County records show a restaurant planned at 374 South First Street in San José.",
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886600-450.webp"
-    },
-    {
       "id": "soon-SR0886427",
       "name": "Cold Stone Creamery",
       "address": "5255 Prospect Rd",
@@ -281,6 +269,18 @@
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886427-450.webp"
     },
     {
+      "id": "soon-SR0886600",
+      "name": "New Restaurant (Name TBD)",
+      "address": "374 S 1st St",
+      "cityId": "san-jose",
+      "cityName": "SAN JOSE",
+      "date": "2026-12-09",
+      "status": "coming-soon",
+      "sourceId": "SR0886600",
+      "blurb": "County records show a restaurant planned at 374 South First Street in San José.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886600-450.webp"
+    },
+    {
       "id": "soon-SR0886676",
       "name": "juice co. LG",
       "address": "216 N Santa Cruz Ave",
@@ -289,7 +289,7 @@
       "date": "2026-12-04",
       "status": "coming-soon",
       "sourceId": "SR0886676",
-      "blurb": "Juice business planned on N Santa Cruz Ave in Los Gatos.",
+      "blurb": "Juice business planned at 216 N Santa Cruz Ave in Los Gatos.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886676-450.webp"
     },
     {
@@ -301,7 +301,7 @@
       "date": "2026-12-02",
       "status": "coming-soon",
       "sourceId": "SR0886784",
-      "blurb": "Rice ball business planned on Hostetter Rd in San Jose.",
+      "blurb": "Rice ball business planned at 1688 Hostetter Rd in San Jose.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886784-450.webp"
     },
     {
@@ -313,7 +313,7 @@
       "date": "2026-12-01",
       "status": "coming-soon",
       "sourceId": "SR0885378",
-      "blurb": "Food business planned on E Capitol Expwy in San Jose.",
+      "blurb": "Food business planned at 1610 E Capitol Expwy in San Jose.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885378-450.webp"
     },
     {
@@ -337,7 +337,7 @@
       "date": "2026-11-24",
       "status": "coming-soon",
       "sourceId": "SR0886880",
-      "blurb": "Food business planned on N San Tomas Aquino Rd in Campbell.",
+      "blurb": "Food business planned at 90 N San Tomas Aquino Rd in Campbell.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886880-450.webp"
     }
   ]
