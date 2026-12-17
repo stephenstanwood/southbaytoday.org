@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import test from "node:test";
-import { cleanTitle, isPublicEvent, polishAttendanceNote, polishDescription } from "../generate-events.mjs";
+import { cleanTitle, isPublicEvent, polishAttendanceNote, polishDescription, registrationAtPublication } from "../generate-events.mjs";
 import { isTitleOnlyDescription, polishReviewedEventCopy } from "../../src/lib/south-bay/eventCopyEdits.mjs";
 import { registrationFromBiblioCommons, registrationFromInstructions, walkUpSupportedByEventText } from "../../src/lib/south-bay/eventFilters.mjs";
 import { eventBlurbCacheKey } from "../../src/lib/south-bay/eventBlurbs.mjs";
@@ -13,7 +13,8 @@ import { applyVerifiedEventFacts, eventCopyFactConflict } from "../../src/lib/so
 import { correctSccLibraryAccessibilityContact, libraryEventDetails } from "./library-event-details.mjs";
 
 const librarySignups = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-library-signups.json", import.meta.url)));
-for (const { event, reviewed, cached = event.blurb, sourceDescription = event.description } of librarySignups) {
+const craftsAndVisits = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-crafts-and-visits.json", import.meta.url)));
+for (const { event, reviewed, cached = event.blurb, sourceDescription = event.description } of [...librarySignups, ...craftsAndVisits]) {
   test("preserve signup details through copy review for " + event.title, () => {
     const expected = { ...event, ...reviewed };
     const result = polishReviewedEventCopy(Object.freeze(event));
@@ -39,6 +40,51 @@ for (const { event, reviewed, cached = event.blurb, sourceDescription = event.de
     }
   });
 }
+
+test("retained event copy survives normalization, cached previews and final entry checks", () => {
+  const now = Date.parse("2026-12-16T19:37:00-08:00");
+  for (const { event, reviewed, cached = event.blurb } of craftsAndVisits) {
+    const expected = { ...event, ...reviewed };
+    const retained = { ...expected, description: polishDescription(expected.description), blurb: cached };
+    assert.deepEqual(registrationAtPublication(polishReviewedEventCopy(retained), now), expected);
+  }
+});
+
+test("Mt. Pleasant keeps the current reservation methods and parent rule together", () => {
+  const { event, cached, reviewed } = craftsAndVisits.find(row => row.event.title === "Crochet Together");
+  const [reservation, guardian] = event.attendanceNote.split(/(?<=\.) /);
+  // Before publication the library's booking panel and its age rule are separate.
+  const fresh = { ...event, blurb: cached, attendanceNote: reservation, description: event.description.replace(reservation + " ", "") };
+  const result = registrationAtPublication(polishReviewedEventCopy(fresh), Date.parse("2026-12-16T19:37:00-08:00"));
+  assert.deepEqual(result, { ...event, ...reviewed });
+  assert.equal(result.description.split(event.attendanceNote).length, 2);
+
+  const newNote = "Register online. " + guardian;
+  const updated = { ...event, attendanceNote: newNote, description: event.description.replace(event.attendanceNote, newNote) };
+  assert.deepEqual(polishReviewedEventCopy(updated), {
+    ...updated, ...reviewed, description: reviewed.description.replace(event.attendanceNote, newNote),
+  });
+});
+
+test("craft previews preserve new access instructions and defer to changed programs", () => {
+  const entry = title => craftsAndVisits.find(row => row.event.title === title).event;
+  const origami = entry("Winter Origami for School-Age Kids");
+  const steam = entry("Family STEAM");
+  const tour = entry("Spring Tour");
+  const golf = entry("FootGolf Tournament");
+  const contact = origami.description.replace("ask@lib.sccgov.org", "access@example.org");
+  const revised = polishReviewedEventCopy({ ...origami, description: contact });
+  assert.notEqual(revised.blurb, origami.blurb);
+  assert.ok(revised.description.endsWith("access@example.org."));
+  for (const change of [
+    { ...origami, description: origami.description.replace("3 origami", "4 origami") },
+    { ...steam, description: steam.description.replace("Gingerbread Architecture", "Snowflakes") },
+    { ...steam, date: "2026-12-12" },
+    { ...tour, date: "2027-04-24" },
+    { ...tour, description: tour.description.replace("23–24", "24–25") },
+    { ...golf, description: golf.description.replace("4:30", "4:15") },
+  ]) assert.deepEqual(polishReviewedEventCopy(change), change);
+});
 
 test("Alviso's desk instructions appear once only when both times agree", () => {
   const { event, sourceDescription } = librarySignups.find(row => row.event.title.startsWith("STEM Sundays"));

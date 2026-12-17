@@ -16557,6 +16557,98 @@ const REVIEWED_PREVIEW_PAIRS = [
     description: "Join us for an afternoon featuring a variety of fun arts and crafts activities for kids. All tools and supplies are provided. Free. No registration required.",
     revisedDescription: "Kids can try a variety of arts and crafts at this free afternoon program. The library provides all tools and supplies. No registration is required.",
   },
+  {
+    source: "Gamble Garden", venue: "Gamble Garden", title: "Spring Tour",
+    date: "2027-04-23", time: "10:00 AM",
+    blurb: "Buy tickets for Gamble Garden's annual Spring Tour and plan a Friday morning visit to the garden.",
+    description: "Buy tickets for Gamble Garden's annual Spring Tour, which runs April 23–24, 2027.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Biblioteca Latinoamericana Branch Library", title: "Drop-In Button Making",
+    openingOnly: true,
+    blurb: "Choose a ready-made design or draw your own, then try the library's button maker.",
+    description: "Drop in to make a button! Choose a ready-made design or draw your own. Learn to use the button maker to create buttons to share and celebrate the season. All ages are welcome. Younger children may need help from friends and family. Free. No registration is required.",
+    revisedDescription: "Drop in to make a button to share this holiday season. This free activity is open to all ages. Younger children may need help from friends or family. No registration is required.",
+  },
+  {
+    source: "Santa Clara County Library", venue: "Cupertino Library", title: "Winter Origami for School-Age Kids",
+    openingOnly: true,
+    blurb: "Kids in kindergarten through 8th grade can learn to fold three origami projects step by step. Paper is provided.",
+    description: "Follow step-by-step demonstrations to fold 3 origami designs. Origami paper is provided. No registration is required. This program is for children currently in kindergarten through 8th grade. Parents and caregivers are welcome to join and help their children. The Friends of Cupertino Library sponsor this program.",
+    revisedDescription: "Follow the step-by-step demonstrations using paper provided by the library. Parents and caregivers are welcome to help their children. No registration is required. The Friends of Cupertino Library sponsor this program.",
+    preview: "Kids in kindergarten through 8th grade can learn to fold three origami designs.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Berryessa Library", title: "K-Pop Dancing",
+    openingOnly: true,
+    blurb: "Learn K-Pop dance moves from Vi, an experienced dancer and teacher, in a session for kids and teens ages 5–17.",
+    description: "Calling all K-Pop fans ages 5–17! Want to learn some dance moves and connect with others who enjoy K-Pop? Learn with Vi, who has years of experience dancing and teaching. No experience required.",
+    revisedDescription: "Meet other K-Pop fans in class. No dance experience is required.",
+    preview: "Kids and teens ages 5–17 can learn K-Pop moves with Vi, an experienced dancer and teacher.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Pearl Avenue Library", title: "Tech Mentor / Computer & iPad Assistance",
+    blurb: "Get one-on-one help with computers and iPads from a volunteer tech mentor.",
+    description: "A volunteer tech mentor offers 1-on-1 help with computer skills. Are you a senior trying to catch up with the digital world? Would you like to learn how to use email, search the internet, create and edit Microsoft Word documents, look for jobs online, or fill out online job applications? Tech mentors can show you how to use the library's public computers and free online resources, including ebooks. iPads are available to use in the library during the session. You can drop in for help from the tech mentor. If you have more questions, please call us at 408-808-3053.",
+    revisedDescription: "Drop in to learn how to use email, search the web, and create and edit Microsoft Word documents. Seniors are welcome. A mentor can also help you look for jobs online, fill out applications, and use the library's public computers and free online resources, including ebooks. You can use a library iPad during the session. For questions, call 408-808-3053.",
+    preview: "Get one-on-one help with computers and iPads from a volunteer tech mentor.",
+  },
+  {
+    source: "Santa Clara County Library", venue: "Campbell Library", title: "Paint by Stickers for Ages 5–12",
+    openingOnly: true,
+    blurb: "Kids ages 5 to 12 can drop in between 2 and 3 PM to make a picture with stickers.",
+    description: "Drop in between 2:00 PM and 3:00 PM to make a picture with stickers. This program is for children ages 5 to 12. The library provides all materials while supplies last. If the program fills up, staff will add you to a waitlist until a spot opens.",
+    revisedDescription: "Drop in between 2:00 PM and 3:00 PM. The library provides all materials while supplies last. If the program fills up, staff will add you to a waitlist until a spot opens.",
+    preview: "Kids ages 5 to 12 can make a picture with stickers at Campbell Library.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Rose Garden Library", title: "LEGO Club",
+    blurb: "Drop in with the family and build towers, spaceships, and whatever else you imagine with LEGO and DUPLO bricks.",
+    description: "Get ready to build, create, and let your imagination soar at LEGO Club! With LEGO and DUPLO bricks, families can drop in and bring their wildest ideas to life. Whether you're constructing towers, spaceships, or entire worlds, the possibilities are endless. Make lasting memories every Saturday and leave feeling like everything is awesome! Note: Recommended for children 5 and older. Small LEGO pieces can be choking hazards for younger children. No registration required.",
+    revisedDescription: "Families can drop in every Saturday. The library recommends LEGO Club for children ages 5 and up. Small LEGO pieces can be choking hazards for younger children. No registration is required.",
+    preview: "Build towers, spaceships, or anything else you can imagine with LEGO and DUPLO bricks.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Calabazas Library", title: "Family STEAM",
+    date: "2026-12-19", time: "2:00 PM",
+    blurb: "Try a hands-on Saturday project in robotics, engineering, or science.",
+    description: "Drop in every Saturday for a new hands-on STEAM activity in robotics, engineering, or science. The December 5 project is Secret Messages. On December 12, try micro:bit 101. The December 19 project is Gingerbread Architecture. The December 26 and January 2 sessions are canceled for winter break. The recommended ages are 4 and up for children working with an adult and 8 and up for those working on their own. Tickets are available at the desk 30 minutes before the program starts. Everyone attending needs a ticket and must be present to get one. Space is limited.",
+    revisedDescription: "Drop in on Saturdays for hands-on activities in robotics, engineering, or science. The December 5 project is Secret Messages. On December 12, try micro:bit 101. The December 19 project is Gingerbread Architecture. The December 26 and January 2 sessions are canceled for winter break. The library recommends the activities for children ages 4 and up with an adult or ages 8 and up on their own. Tickets are available at the desk 30 minutes before the program starts. Everyone attending needs a ticket and must be present to get one. Space is limited.",
+    preview: "Saturday's Family STEAM project is Gingerbread Architecture.",
+  },
+  {
+    source: "Santa Clara County Library", venue: "Milpitas Library", title: "Holiday Crafts for Grades K-5",
+    registration: "full",
+    openingOnly: true,
+    blurb: "Make a hands-on holiday craft project with other kids in grades K–5 at Milpitas Library after school.",
+    description: "Kids try a different hands-on project at each session of the Holiday Craft Series. Projects include holiday decorations.",
+    revisedDescription: "The Holiday Craft Series features a different hands-on project each session, such as making holiday decorations.",
+    preview: "This after-school craft session at Milpitas Library is for kids in grades K–5.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Mt. Pleasant Library", title: "Crochet Together",
+    registration: "required",
+    openingOnly: true,
+    blurb: "Learn to crochet with volunteers. You can bring your own materials.",
+    description: "Learn to crochet with volunteers at the Mt. Pleasant Neighborhood Library. Participants are welcome to bring their own materials. The program is recommended for children ages 10 and up.",
+    revisedDescription: "You can bring your own materials. The library recommends this program for children ages 10 and up.",
+    preview: "Learn to crochet with volunteers at Mt. Pleasant Neighborhood Library.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Willow Glen Library", title: "Friday Fun: Polar Bear Craft",
+    blurb: "Kids can make a polar bear at Willow Glen Library's weekly Friday program.",
+    description: "This month, kids can make polar bears at Willow Glen Branch Library. All supplies are provided. The library hosts a program for kids every Friday. Activities may include arts and crafts, special performances, workshops, board games, or video games. The 2nd Friday of each month is for free play with LEGO bricks. Free. No registration required.",
+    revisedDescription: "The library provides all supplies for this free craft. No registration is required. Other Friday activities may include arts and crafts, performances, workshops, board games, or video games. On the second Friday of each month, kids can build freely with LEGO bricks.",
+    preview: "Kids can make a polar bear at Willow Glen Library's weekly Friday program.",
+  },
+  {
+    source: "City of Cupertino", venue: "Blackberry Farm Golf Course", title: "FootGolf Tournament",
+    registration: "required",
+    blurb: "Kick a soccer ball toward the hole in this 9-hole FootGolf tournament. Check in at 4:30 p.m. for a 5 p.m. shotgun start.",
+    description: "Play a 9-hole round of FootGolf, a version of golf in which you kick a soccer ball toward the hole. Check in at 4:30 p.m., then tee off with a 5 p.m. shotgun start. Registration includes a soccer ball rental, green fees, and snacks. Prizes are awarded for the top overall scores. Players of all ages and skill levels are welcome.",
+    revisedDescription: "Players of all ages and skill levels are welcome. Registration includes a soccer ball rental, green fees, and snacks. Players with the best overall scores win prizes.",
+    preview: "Kick a soccer ball toward the hole in this nine-hole FootGolf tournament. Check in at 4:30 p.m. for a 5 p.m. shotgun start.",
+  },
 ];
 
 // Only trim a closing sentence when the full text still says it. The
@@ -16583,12 +16675,22 @@ function clarifyVisitPreviews(next) {
   const pair = REVIEWED_PREVIEW_PAIRS.find(row => row.source === source && row.venue === next.venue
     && row.title === title && row.blurb === blurb
     && (!row.date || (row.date === next.date && row.time === next.time))
-    && (row.description === description || row.revisedDescription === description)
+    && (row.description === description || row.revisedDescription === description
+      || (row.openingOnly && (description.startsWith(row.description + " ") || description.startsWith(row.revisedDescription + " "))))
     && (row.attendanceStatus ?? null) === (next.attendanceStatus ?? null)
     && (row.registration ?? null) === (next.registration ?? null));
   if (pair) {
-    next.description = pair.revisedDescription ?? description;
-    next.blurb = pair.preview ?? next.description;
+    // Keep the current translation, access contact or entry instructions
+    // after the reviewed opening, including on a cache hit after publication.
+    if (pair.openingOnly) {
+      if (description.startsWith(pair.description)) {
+        next.description = pair.revisedDescription + description.slice(pair.description.length);
+      }
+      next.blurb = pair.preview ?? blurb;
+    } else {
+      next.description = pair.revisedDescription ?? description;
+      next.blurb = pair.preview ?? next.description;
+    }
   }
   for (const [publisher, venue, program, ending, sentence = ending] of REPEATED_PREVIEW_ENDINGS) {
     if (source === publisher && next.venue === venue && title === program && blurb.endsWith(". " + ending)
