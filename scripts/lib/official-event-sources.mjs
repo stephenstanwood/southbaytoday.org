@@ -366,7 +366,7 @@ export function parseSanJoseJazzLineup(html) {
 }
 
 export function parseSvlgCalendar(html) {
-  const source = String(html || "");
+  const source = assertOfficialSourceResponse(String(html || ""), "SVLG");
   const blocks = source.match(/<article\b[^>]*class="[^"]*mec-event-article[^"]*"[\s\S]*?<\/article>/gi) || [];
   if (!blocks.length) throw new Error("SVLG calendar has no recognizable event cards");
   return blocks.map((block) => {

@@ -112,7 +112,7 @@ import { fuzzyDedupEvents } from "../src/lib/south-bay/eventFuzzyDedup.mjs";
 import { SLUG_TO_CITY_TOKENS } from "./social/lib/content-rules.mjs";
 import { loadEnvLocal } from "./lib/env.mjs";
 import { fetchJson, fetchText, fetchWithRetry, UA } from "./lib/http.mjs";
-import { officialSnapshotEvents, readOfficialEventSnapshot } from "./lib/official-event-snapshot.mjs";
+import { officialSnapshotEvents, readOfficialEventSnapshot, settleEventSource } from "./lib/official-event-snapshot.mjs";
 import {
   closeExpiredMidpenRegistration,
   midpenPreserveCity,
@@ -4397,6 +4397,13 @@ function isOngoingExhibitLike(title, desc = "", venue = "") {
   return /\b(exhibit|exhibition|showcase|installation|on view|gallery|art\s+show|book display|map exhibit|sculpture walk|works by|mfa thesis|archive room|collection|artist|artwork|sculpture|painting|photography|printmaker|contemporary art|art and architecture)\b/.test(haystack);
 }
 
+function exhibitionEnd(start, end, { title, description, venue } = {}) {
+  // A timed, single-day activity cannot become a clock-free exhibition just
+  // because its title says "Build a Mini ... Exhibit" after it has started.
+  if (!end || isoDate(start) === isoDate(end)) return null;
+  return isOngoingExhibitLike(title, description, venue) ? end : null;
+}
+
 // A listing whose start date has passed but whose run is still open is a show
 // you can still walk into today, not a past event. Sources that carry both a
 // start and an end were dropping these on the start date alone, which hides a
@@ -4409,14 +4416,11 @@ function isOngoingExhibitLike(title, desc = "", venue = "") {
 // exhibit — a talk that started an hour ago is past, not ongoing), otherwise
 // `{ date, ongoing }`. Ongoing runs anchor to today and drop their clock
 // times: "7:00 PM" is meaningless on an exhibition that is simply open.
-function resolveRunWindow(start, end, now, { title, description, venue } = {}) {
+function resolveRunWindow(start, end, now, details) {
   if (!start) return null;
   if (start >= now) return { date: start, ongoing: false };
   if (!end || end < now) return null;
-  // A timed, single-day activity cannot become a clock-free exhibition just
-  // because its title says "Build a Mini ... Exhibit" after it has started.
-  if (isoDate(start) === isoDate(end)) return null;
-  if (!isOngoingExhibitLike(title, description, venue)) return null;
+  if (!exhibitionEnd(start, end, details)) return null;
   return { date: now, ongoing: true };
 }
 
@@ -8142,7 +8146,7 @@ async function confirmMaclaExhibition(options) {
   return { title, link: exhibit.url, content };
 }
 
-async function fetchMaclaEvents({ wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms)) } = {}) {
+async function fetchMaclaEvents({ forSnapshot = false, wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms)) } = {}) {
   console.log("  ⏳ MACLA...");
   try {
     const crawlDelayMs = 10_000; // https://maclaarte.org/robots.txt
@@ -8230,14 +8234,17 @@ async function fetchMaclaEvents({ wait = (ms) => new Promise((resolve) => setTim
         const end = pacificClockInstant(item.mecEndDate, endTime)
           || (item.mecEndDate ? parseDatePT(item.mecEndDate) : null);
         // MACLA's gallery shows run for months. Keep them while they're open.
-        const run = resolveRunWindow(start, end, now, {
-          title: item.title,
-          description,
-          venue: "MACLA",
-        });
+        const details = { title: item.title, description, venue: "MACLA" };
+        const run = resolveRunWindow(start, end, now, details);
         if (!run) return null;
         return {
           id: h("macla", item.link || item.title, item.mecStartDate || item.pubDate),
+          // A later publisher needs the exact clocks even when today's
+          // display row already has its exhibition hours removed.
+          ...(forSnapshot ? { snapshotWindow: {
+            start: start.toISOString(),
+            exhibitEnd: exhibitionEnd(start, end, details)?.toISOString() ?? null,
+          } } : {}),
           title: item.title,
           date: isoDate(run.date),
           displayDate: displayDate(run.date),
@@ -12135,7 +12142,7 @@ async function main() {
   // general data-refresh caller has no opt-in flag; letting it fetch live and
   // omit this row repeatedly stripped required metadata after healthy runs.
   // Invalid snapshots fail before any output write, including non-strict runs.
-  const { health } = readOfficialEventSnapshot({ maxAgeHours: strictSnapshotMaxAgeHours() });
+  const { data: official, health } = readOfficialEventSnapshot({ maxAgeHours: strictSnapshotMaxAgeHours() });
   inputHealth.snapshots.push(health);
   if (STRICT_EVENT_REFRESH) {
     if (!inputHealth.ok) {
@@ -12180,11 +12187,7 @@ async function main() {
     Array.from({ length: Math.min(SOURCE_CONCURRENCY, sources.length) }, async () => {
       while (nextSource < sources.length) {
         const index = nextSource++;
-        try {
-          settled[index] = { status: "fulfilled", value: await sources[index].fn() };
-        } catch (reason) {
-          settled[index] = { status: "rejected", reason };
-        }
+        settled[index] = await settleEventSource(sources[index], official);
       }
     }),
   );
