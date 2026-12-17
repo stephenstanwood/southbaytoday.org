@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-17T04:52:23.229Z",
+    "generatedAt": "2026-12-17T08:57:53.914Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
-    "eventCount": 175,
+    "eventCount": 173,
     "sourceCount": 16,
     "sources": [
       "San Jose Jazz (1)",
@@ -13,11 +13,11 @@
       "City Lights Theater (5)",
       "ICA San José (3)",
       "Children's Discovery Museum (7)",
-      "Guadalupe River Park Conservancy (8)",
+      "Guadalupe River Park Conservancy (7)",
       "Santana Row (4)",
       "City of Cupertino (34)",
       "Opera San José (7)",
-      "TheatreWorks Silicon Valley (53)",
+      "TheatreWorks Silicon Valley (52)",
       "Levi's Stadium (5)",
       "SAP Center (12)",
       "The Tech Interactive (12)",
@@ -177,8 +177,8 @@
         "id": "guadalupe-river-park",
         "label": "Guadalupe River Park",
         "status": "ok",
-        "count": 8,
-        "liveCount": 8,
+        "count": 7,
+        "liveCount": 7,
         "error": null,
         "sources": [
           "Guadalupe River Park Conservancy"
@@ -221,8 +221,8 @@
         "id": "theatreworks-silicon-valley",
         "label": "TheatreWorks Silicon Valley",
         "status": "ok",
-        "count": 53,
-        "liveCount": 53,
+        "count": 52,
+        "liveCount": 52,
         "error": null,
         "sources": [
           "TheatreWorks Silicon Valley"
@@ -558,10 +558,10 @@
       "kidFriendly": false
     },
     {
-      "id": "2cbc6799febc",
+      "id": "eded411b2e20",
       "title": "Queer American Memorials at the ICA",
-      "date": "2026-12-16",
-      "displayDate": "Wed, Dec 16",
+      "date": "2026-12-17",
+      "displayDate": "Thu, Dec 17",
       "time": null,
       "endTime": null,
       "ongoing": true,
@@ -578,10 +578,10 @@
       "kidFriendly": false
     },
     {
-      "id": "3d6bd9408902",
+      "id": "b7676cbeb68d",
       "title": "Greg Ito: To Give and Take",
-      "date": "2026-12-16",
-      "displayDate": "Wed, Dec 16",
+      "date": "2026-12-17",
+      "displayDate": "Thu, Dec 17",
       "time": null,
       "endTime": null,
       "ongoing": true,
@@ -620,8 +620,8 @@
     {
       "id": "3b8344153fb5",
       "title": "Iceless Skating Rink",
-      "date": "2026-12-16",
-      "displayDate": "Wed, Dec 16",
+      "date": "2026-12-17",
+      "displayDate": "Thu, Dec 17",
       "time": null,
       "endTime": null,
       "ongoing": true,
@@ -639,10 +639,10 @@
       "kidFriendly": true
     },
     {
-      "id": "7eab3149f76b",
+      "id": "c0a8e97ccece",
       "title": "Toddler Storytime",
-      "date": "2026-12-16",
-      "displayDate": "Wed, Dec 16",
+      "date": "2026-12-17",
+      "displayDate": "Thu, Dec 17",
       "time": "11:30 am",
       "endTime": null,
       "venue": "Children's Discovery Museum",
@@ -739,30 +739,6 @@
       "url": "https://www.cdm.org/event/nowruz/",
       "source": "Children's Discovery Museum",
       "kidFriendly": true
-    },
-    {
-      "id": "bf969c366e46",
-      "title": "Volunteer in the Historic Orchard with UC Master Gardeners!",
-      "date": "2026-12-16",
-      "displayDate": "Wed, Dec 16",
-      "time": "9:30 AM",
-      "endTime": "11:30 AM",
-      "venue": "Historic Orchard",
-      "address": "",
-      "city": "san-jose",
-      "registration": "required",
-      "category": "outdoor",
-      "cost": null,
-      "description": "The Historic Orchard is a 3.3-acre site planted in 1994 and located in Guadalupe Gardens just south of Taylor Street, adjacent to the Heritage Rose Garden and River Park trails. In the 1930s and ’40s almost everyone who lived here was engaged in the business of fruit production: growing, picking, packing, canning, selling, or otherwise supporting the industry. Today, with very few orchards remaining, this is a place where adults and children can come to experience a piece of local history. Fruit harvested from the Historic Orchard is donated to Second Harvest of Silicon Valley and local shelters. Help us maintain the River Park's Historic Orchard including: - tree planting and pruning- disease diagnosis and treatment- sun scald prevention painting- sheet mulching- experimenting with different types of irrigation or ground cover- grafting for improved pollination Chaperones are required for those age 15 and younger. School groups or corporate teams must contact the Volunteer Coordinator at volunteer@grpg.org to schedule events. Register HERE Please note this event may cancel in the case of inclement weather. Restrooms are available at the Rotary PlayGarden and will require staff assistance. Address for Parking: 438 Coleman Ave. Jose, CA 95110 Meeting Location: Historic Orchard (Refer to registration form for map) Time: 9:30 AM - 11:30 AM Recurring Dates: Every Wednesday",
-      "attendanceNote": "Advance registration is required through Guadalupe River Park Conservancy. Meet at Historic Orchard; see the organizer's registration form for the meeting map. Chaperones are required for those age 15 and younger.",
-      "url": "https://grpg.org/calendar/events/",
-      "source": "Guadalupe River Park Conservancy",
-      "kidFriendly": true,
-      "occurrenceEvidence": {
-        "kind": "first-party-occurrence-page",
-        "sourceUrl": "https://grpg.org/calendar/events/",
-        "date": "2026-12-16"
-      }
     },
     {
       "id": "656403932f8d",
@@ -946,7 +922,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-19",
-        "checkedAt": "2026-12-17T04:51:14.415Z"
+        "checkedAt": "2026-12-17T08:56:43.775Z"
       }
     },
     {
@@ -969,7 +945,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-22",
-        "checkedAt": "2026-12-17T04:51:14.415Z"
+        "checkedAt": "2026-12-17T08:56:43.775Z"
       }
     },
     {
@@ -992,7 +968,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-26",
-        "checkedAt": "2026-12-17T04:51:14.415Z"
+        "checkedAt": "2026-12-17T08:56:43.775Z"
       }
     },
     {
@@ -1015,7 +991,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-29",
-        "checkedAt": "2026-12-17T04:51:14.415Z"
+        "checkedAt": "2026-12-17T08:56:43.775Z"
       }
     },
     {
@@ -1616,7 +1592,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1633,7 +1609,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-6",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1650,7 +1626,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-2",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1667,7 +1643,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-7",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1684,7 +1660,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-3",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1701,7 +1677,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-8",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1718,26 +1694,9 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-4",
       "source": "Opera San José",
-      "kidFriendly": false
-    },
-    {
-      "id": "b32bed732482",
-      "title": "Alice, Formerly of Wonderland",
-      "date": "2026-12-16",
-      "displayDate": "Wed, Dec 16",
-      "time": "7:30 PM",
-      "endTime": null,
-      "venue": "Lucie Stern Theatre",
-      "address": "1305 Middlefield Rd, Palo Alto, CA 94301",
-      "city": "palo-alto",
-      "category": "arts",
-      "cost": "paid",
-      "description": "Seven-time Emmy Award-winning writer Mark Saltzman illuminates the beautiful coming of age story revealing the truth behind the fairytale between Alice Liddell—the real-life inspiration of Lewis Carroll’s classic tale—and Prince Leopold, Queen Victoria’s youngest son. Brimming with wit and emotional spark, this acapella musical weaves between Victorian reality and Wonderland whimsy, revealing a tender connection shaped by duty, distance, and the ache of what might have been. Perfect for the holiday season, Alice, Formerly of Wonderland glows with warmth, longing, and just enough wonder to feel like a gift.",
-      "url": "https://my.theatreworks.org/7461/7541",
-      "source": "TheatreWorks Silicon Valley",
       "kidFriendly": false
     },
     {
@@ -2736,7 +2695,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/wang-leehom",
         "date": "2026-12-19",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-17T04:51:43.652Z"
+        "checkedAt": "2026-12-17T08:57:11.793Z"
       }
     },
     {
@@ -2760,7 +2719,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-29",
         "date": "2026-12-26",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-17T04:51:43.652Z"
+        "checkedAt": "2026-12-17T08:57:11.794Z"
       }
     },
     {
@@ -2784,7 +2743,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
         "date": "2026-12-27",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-17T04:51:43.652Z"
+        "checkedAt": "2026-12-17T08:57:11.794Z"
       }
     },
     {
@@ -2808,7 +2767,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-17T04:51:43.653Z"
+        "checkedAt": "2026-12-17T08:57:11.794Z"
       }
     },
     {
@@ -2832,7 +2791,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-17T04:51:43.653Z"
+        "checkedAt": "2026-12-17T08:57:11.794Z"
       }
     },
     {
@@ -2856,7 +2815,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-17T04:51:43.654Z"
+        "checkedAt": "2026-12-17T08:57:11.796Z"
       }
     },
     {
@@ -2880,7 +2839,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-32",
         "date": "2027-01-04",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-17T04:51:43.654Z"
+        "checkedAt": "2026-12-17T08:57:11.796Z"
       }
     },
     {
@@ -2904,7 +2863,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-33",
         "date": "2027-01-06",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-17T04:51:43.654Z"
+        "checkedAt": "2026-12-17T08:57:11.796Z"
       }
     },
     {
@@ -2928,7 +2887,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-34",
         "date": "2027-01-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-17T04:51:43.654Z"
+        "checkedAt": "2026-12-17T08:57:11.796Z"
       }
     },
     {
@@ -2952,7 +2911,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-35",
         "date": "2027-01-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-17T04:51:43.654Z"
+        "checkedAt": "2026-12-17T08:57:11.797Z"
       }
     },
     {
@@ -2976,7 +2935,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-4",
         "date": "2027-01-13",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-17T04:51:43.654Z"
+        "checkedAt": "2026-12-17T08:57:11.797Z"
       }
     },
     {
@@ -3000,7 +2959,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-5",
         "date": "2027-01-16",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-17T04:51:43.654Z"
+        "checkedAt": "2026-12-17T08:57:11.797Z"
       }
     },
     {
