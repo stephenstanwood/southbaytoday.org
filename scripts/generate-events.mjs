@@ -77,7 +77,7 @@ import { stripHtml } from "./lib/event-html.mjs";
 import { paloAltoPlayersTicketSource, paloAltoPlayersOccurrence } from "./lib/palo-alto-players-events.mjs";
 import { fetchMhpItems, MHP_CALENDAR_URL } from "./lib/mexican-heritage-plaza-events.mjs";
 import { audienceLabelsInviteKids, classifyAudienceAge, titleHasAdultMinimum } from "../src/lib/south-bay/audienceAge.mjs";
-import { applyVerifiedEventFacts, calabazasMandarinArtCopy, isVerifiedExhibitReopening } from "../src/lib/south-bay/eventSourceFacts.mjs";
+import { applyVerifiedEventFacts, calabazasMandarinArtCopy, isUnverifiedOrigamiCutoff, isVerifiedExhibitReopening } from "../src/lib/south-bay/eventSourceFacts.mjs";
 import { normalizeAbsoluteHttpUrl } from "../src/lib/south-bay/httpUrl.mjs";
 import { isTitleOnlyDescription } from "../src/lib/south-bay/eventCopyEdits.mjs";
 import { canonicalHistorySjUrl, historySjEndTime, inferHistorySjCost, parseHistorySjDateRange, parseHistorySjLocation } from "./lib/history-sj.mjs";
@@ -6747,6 +6747,10 @@ export async function deriveBiblioRegistration(ev, start, end, now, libraryId, o
   let closesBy = requiresAdvanceRegistration(registration)
     ? resolveRegistrationClosesBy(ev, start, end)
     : null;
+
+  if (libraryId === "sjpl" && registration === REGISTRATION_REQUIRED && isUnverifiedOrigamiCutoff(ev, start, closesBy)) {
+    closesBy = null;
+  }
 
   // Educational Park's signup panel closes at the start of bingo, a day
   // after the feed cutoff. Preserve explicit closures and let the verified
