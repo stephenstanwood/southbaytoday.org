@@ -163,8 +163,11 @@ export const TECH_COMPANIES: TechCompany[] = [
     // https://www.sanjoseca.gov/home/showpublisheddocument/127017/639003723781700000
     // https://www.milpitas.gov/ArchiveCenter/ViewFile/Item/1490
     // https://edd.ca.gov/siteassets/files/jobs_and_training/warn/warn-report-for-7-1-25-to-6-30-26.pdf
+    // The state's report through December 14, 2026 adds two November 17 notices:
+    // 121 at 170 West Tasman Drive, San José, and 61 at 560 McCarthy Blvd., Milpitas.
+    // https://edd.ca.gov/siteassets/files/jobs_and_training/warn/warn_report1.xlsx
     ...localJobs(7_500 + 3_600),
-    workforceNote: "San José listed 7,500 Cisco jobs for FY 2025. Milpitas carried forward 3,600 in its FY 2025 report. WARN notices cover 547 positions in those cities effective October 2025 and July 2026.",
+    workforceNote: "San José listed 7,500 Cisco jobs for FY 2025. Milpitas carried forward 3,600 in its FY 2025 report. WARN notices cover 547 positions in those cities effective October 2025 and July 2026, and 182 more scheduled for Jan. 19, 2027.",
     highlights: [
       "Splunk acquisition ($28B) transforms Cisco into a major security + observability platform",
       // Cisco gave an upper bound. The June 16 WARN notice above lists the local count.
@@ -336,8 +339,13 @@ export const TECH_COMPANIES: TechCompany[] = [
     // 2,500 employees. Sunnyvale's December 2025 employer list gives 716.
     // https://www.mountainview.gov/home/showpublisheddocument/12666/639056544370000000
     // https://www.sunnyvale.ca.gov/business-and-development/economic-development/community-and-business-profiles
+    // The state's report through December 14, 2026 adds two November 19 notices:
+    // 41 at 700 E. Middlefield Road, Mountain View, and 19 at 1000 W. Maude
+    // Avenue, Sunnyvale. It gives July 12, 2027 as the effective date for both.
+    // A third notice, for 10 San Francisco positions, is outside the county.
+    // https://edd.ca.gov/siteassets/files/jobs_and_training/warn/warn_report1.xlsx
     ...localJobs(2_500 + 716),
-    workforceNote: "Mountain View estimated 2,500 LinkedIn jobs in FY 2024–25. Sunnyvale listed 716 in December 2025. WARN notices cover 477 local positions effective July 13, 2026.",
+    workforceNote: "Mountain View estimated 2,500 LinkedIn jobs in FY 2024–25. Sunnyvale listed 716 in December 2025. WARN notices cover 477 local positions effective July 13, 2026, and 60 more scheduled for July 12, 2027.",
     highlights: [
       "May 2026 WARN notices cover 606 California positions effective July 13, including 411 at the Mountain View and Sunnyvale offices and 66 Mountain View home-office roles.",
       "B2B advertising and Premium subscriptions driving revenue growth for Microsoft",
@@ -1912,6 +1920,48 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   // Systems (Herndon, VA), and Sante (New York); a broader search only
   // resurfaced Clockwork.io, GMI Cloud, Menos AI, PaleBlueDot AI, and Armadin,
   // all already entered.
+  // Note on the Dec 14-17 2026 sweep: Aurascape and Rapidflare are the two
+  // in-coverage rounds. Near-misses so the next cycle doesn't re-verify them:
+  //   * Nuvacore was still "finalizing" its Series A in the latest company and
+  //     counsel statements (Latham & Watkins, Dec 1). Card it when it closes.
+  //     https://www.lw.com/en/news/2026/12/latham-advises-nuvacore-on-series-a
+  //   * VC News Daily's Dec 14-16 lists and TechStartups' Dec 15 list have no
+  //     other Santa Clara County HQ. Nearest: RefleXion Medical (Hayward),
+  //     SonoMotion (San Mateo), Westmag (South San Francisco), and ClickHouse,
+  //     Doppel, SuperDial, Tera AI, and Zoomlogi (San Francisco).
+  // Aurascape: the release's dateline and boilerplate both say Santa Clara.
+  // The Fortune 500 customers are the company's claim, and none are named.
+  {
+    id: "aurascape-series-b",
+    name: "Aurascape",
+    city: "Santa Clara",
+    category: "security",
+    round: "Series B",
+    amount: "$55M",
+    date: "2026-12-15",
+    tagline:
+      "Santa Clara’s Aurascape makes security software that shows companies which AI apps and agents their employees use and blocks risky actions. Seligman Ventures and Mayfield co-led its $55M Series B, with Menlo Ventures, Celesta Capital, and CrossPoint Capital returning. Co-founder and CEO Moinul Khan says Fortune 500 customers already run the platform. The money will expand its sales and customer teams. Total funding is now more than $100M.",
+    color: "#1d4ed8",
+    url: "https://aurascape.ai/resources/news/aurascape-zero-bypass-ai-security-platform-series-b/",
+  },
+  // Rapidflare: the company's post is dated Dec 15 and the PR Newswire copy
+  // Dec 16. Both say it is headquartered in San José. PitchBook's Los Gatos
+  // label and an August Form D predate the announcement. The accuracy figures
+  // come from Rapidflare's own benchmark.
+  // https://www.prnewswire.com/news-releases/rapidflare-raises-5-7-million-to-build-the-product-intelligence-network-for-the-electronics-industry-302969045.html
+  {
+    id: "rapidflare-seed",
+    name: "Rapidflare",
+    city: "San José",
+    category: "ai",
+    round: "Seed",
+    amount: "$5.7M",
+    date: "2026-12-15",
+    tagline:
+      "Rapidflare builds AI agents that help engineers and buyers find the right electronic part, check what works with it, and replace discontinued ones, with each answer traced to the manufacturer’s documents. Four Xilinx alumni, led by CEO Navanee Sundaramoorthy, founded the San José company in 2023. Its 28 customers include AMD, Amphenol, and Qorvo. Mucker Capital led the $5.7M seed, with Struck Capital and z21 Ventures returning. Total funding is now $8.2M.",
+    color: "#6d28d9",
+    url: "https://www.rapidflare.ai/resources/news/rapidflare-seed-funding",
+  },
   // Note on the Dec 8-14 2026 sweep: Inco AI and Astrocade's Series B-1 are
   // the in-coverage announced rounds. Near-misses so the next cycle doesn't
   // re-verify them:
