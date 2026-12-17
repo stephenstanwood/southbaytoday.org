@@ -22,7 +22,8 @@ const outingsAndPerformances = JSON.parse(readFileSync(new URL("./fixtures/revie
 const marketsAndPrograms = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-markets-and-programs.json", import.meta.url)));
 const talksAndFamilyPrograms = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-talks-and-family-programs.json", import.meta.url)));
 const classesAndShows = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-classes-and-shows.json", import.meta.url)));
-const december17Listings = [...libraryAndCampus, ...workshopsAndPerformances, ...libraryPrograms, ...december17Sessions, ...outingsAndPerformances, ...marketsAndPrograms, ...talksAndFamilyPrograms, ...classesAndShows];
+const clubsConcertsAndGames = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-clubs-concerts-and-games.json", import.meta.url)));
+const december17Listings = [...libraryAndCampus, ...workshopsAndPerformances, ...libraryPrograms, ...december17Sessions, ...outingsAndPerformances, ...marketsAndPrograms, ...talksAndFamilyPrograms, ...classesAndShows, ...clubsConcertsAndGames];
 for (const { event, reviewed, cached = event.blurb } of [...decemberWorkshops, ...december17Listings]) {
   test("preserve attendance and visible details after refresh for " + event.title + (event.time ? " at " + event.time : ""), () => {
     const expected = { ...event, ...reviewed };
@@ -81,8 +82,38 @@ test("December 17 previews follow current program details and booking notes", ()
 });
 
 test("trimmed introductions preserve audience cues in the description on the next refresh", () => {
-  for (const { event, reviewed } of [...talksAndFamilyPrograms, ...classesAndShows]) {
+  for (const { event, reviewed } of [...talksAndFamilyPrograms, ...classesAndShows, ...clubsConcertsAndGames]) {
     assert.equal(classifyAudienceAge({ ...event, ...reviewed }), classifyAudienceAge(event), event.title);
+  }
+});
+
+test("club, concert and game details survive updates to schedules and access instructions", () => {
+  for (const { event, reviewed } of clubsConcertsAndGames) {
+    const retained = { ...event, ...reviewed };
+    assert.deepEqual(applyVerifiedEventFacts(retained), retained, event.title);
+    const access = event.description.match(/ To request accommodations .+$/)?.[0];
+    if (access) {
+      assert.ok(reviewed.description.endsWith(access), event.title);
+      const updated = " Contact library staff at least 10 days in advance for assistance.";
+      const changeContact = entry => ({ ...entry, description: entry.description.replace(access, updated) });
+      assert.deepEqual(polishReviewedEventCopy(changeContact(event)), changeContact(retained));
+    }
+    if (event.attendanceNote && event.description.includes(event.attendanceNote)) {
+      assert.ok(reviewed.description.includes(event.attendanceNote), event.title);
+      const change = { ...event, attendanceNote: "Check the latest signup instructions." };
+      assert.deepEqual(polishReviewedEventCopy(change), change);
+    }
+  }
+  for (const [title, before, after] of [
+    ["Campbell Valentine Fun Run", "9:15 AM", "9:30 AM"],
+    ["Teen Rubik's Cube Club", "ages 12 and up", "ages 14 and up"],
+    ["Winter Holiday Movie: Home Alone", "Room 101", "Room 102"],
+    ["Board Game Night for Adults", "6 to 8 p.m.", "6 to 7 p.m."],
+  ]) {
+    const { event } = clubsConcertsAndGames.find(row => row.event.title === title);
+    const change = { ...event, description: event.description.replace(before, after) };
+    assert.notEqual(change.description, event.description);
+    assert.deepEqual(polishReviewedEventCopy(change), change);
   }
 });
 
