@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { chromium } from "playwright";
 import {
   collectPlaywrightSourceResults,
   normalizePlaywrightEvent,
@@ -68,7 +69,10 @@ async function scrape({
     },
     url: () => current,
     waitForTimeout: async () => {},
-    evaluate: async () => pages.get(current),
+    evaluate: async fn => {
+      const value = pages.get(current);
+      return typeof value === "function" ? value(fn) : value;
+    },
   };
   const result = await runScraper({ newPage: async () => page }, name, (p, coverage) =>
     scrapeTheTechUpcoming(p, { ...coverage, today: date, fetchBooking: () => assert.fail("IMAX must not request the ticket host") }));
@@ -77,6 +81,63 @@ async function scrape({
     requests,
   };
 }
+
+test("the Daily Schedule reads each film's own ticket across paragraphs", async t => {
+  // Actions runners have Chrome installed. The Mini uses Playwright's Chromium.
+  const browser = await chromium.launch(process.env.GITHUB_ACTIONS ? { channel: "chrome" } : {});
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  const dune = {
+    title: "Dune: Part Three", link: "https://tickets.thetech.org/events/3a7103f8-b895-1016-ff22-236b306b04af",
+    date: "December 17, 2026 4:30PM - December 31, 2026 2:30PM",
+  };
+  const panel = (label, body) => `<div class="accordion-split">
+    <div class="accordion-description"><h2>${label}</h2></div>
+    <div class="accordion-item"><h3>IMAX</h3><div class="accordion-panel-content">${body}</div></div>
+  </div>`;
+  const link = url => `<a href="${url}">here</a>`;
+  const tickets = `<p><em>Tickets can be purchased ${link(dune.link)}.</em></p>`;
+  const film = clock => `<h4>${dune.title}</h4><p><strong>${clock}</strong><br>Synopsis</p>`;
+  async function read(html, previous) {
+    await page.setContent(`<main>${html}</main>`);
+    return scrape({
+      date: "2026-12-17", cards: [dune], films: [dune], days: fn => page.evaluate(fn), previous,
+    });
+  }
+
+  const labels = ["Thursday, December 17", "Friday, December 18", "Saturday, December 19", "Sunday, December 20"];
+  const result = await read(labels.map((label, i) => panel(label, `
+    <p>Admission ${link(ticket)}</p>
+    ${film(i < 2 ? "3:30 p.m. | 6:30 p.m." : "5 p.m. | 8 p.m.")}${tickets}
+    <h4>Penguins</h4><p><strong>12:30 p.m.</strong> ${link(ticket)}</p>
+  `)).join(""));
+  assert.deepEqual(result.requests, [TECH_INTERACTIVE_CALENDAR_URL, imaxUrl, TECH_INTERACTIVE_SCHEDULE_URL]);
+  assert.match(result.sourceHealth[0].error, /incomplete date coverage/);
+  assert.equal(result.sourceHealth[0].liveCount, 8);
+  assert.deepEqual(result.events.map(e => [e.date, e.time]), [
+    ["2026-12-17", "3:30PM"], ["2026-12-17", "6:30PM"],
+    ["2026-12-18", "3:30PM"], ["2026-12-18", "6:30PM"],
+    ["2026-12-19", "5:00PM"], ["2026-12-19", "8:00PM"],
+    ["2026-12-20", "5:00PM"], ["2026-12-20", "8:00PM"],
+  ]);
+  assert.ok(result.events.every(e => e.url === dune.link && e.occurrenceEvidence.sourceUrl === TECH_INTERACTIVE_SCHEDULE_URL));
+
+  const inline = await read(panel(labels[0], `
+    <h4>${dune.title}</h4><p><strong>3:30 p.m.</strong> ${link(dune.link)}</p>
+    <h4>Different film</h4><p><strong>8 p.m.</strong></p>${tickets}`));
+  assert.deepEqual(inline.events.map(e => e.id), [result.events[0].id]);
+
+  const showing = film("3:30 p.m.");
+  const changed = await read([
+    panel(labels[0], `<p>${link(dune.link)}</p>${showing}<h4>Penguins</h4>${tickets}`),
+    panel(labels[1], `${showing}${tickets}${link(ticket)}`),
+    panel(labels[2], `${showing}<p>${link(ticket)}</p>`),
+    panel(labels[3], `${film("Cancelled")}${tickets}`),
+  ].join(""), { events: result.events, _meta: { sourceHealth: result.sourceHealth } });
+  assert.equal(changed.sourceHealth[0].liveCount, 0);
+  assert.equal(changed.sourceHealth[0].retainedCount, 6);
+  assert.deepEqual(changed.events.map(e => e.id), result.events.slice(0, 6).map(e => e.id));
+});
 
 test("the actual Nov 29 listing retains both historical IDs and distinct public slugs", async () => {
   const { events, sourceHealth: [health], requests } = await scrape();
