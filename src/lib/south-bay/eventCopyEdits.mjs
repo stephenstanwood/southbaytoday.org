@@ -14748,6 +14748,7 @@ const EDITS = {
         /Explore local open space with Environmental Volunteers educators\. For ages (\d+) and up\./g,
         "People ages $1 and up can explore local open space with educators from Environmental Volunteers.",
       ],
+      ["at the Baylands Eco Center.", "at the Baylands EcoCenter."],
       ["Play board games at the Eco Center, a restored historic building", "Play board games at the EcoCenter, a restored historic building"],
     ],
     blurb: [
@@ -15263,6 +15264,7 @@ const EDITS = {
       [/^Luka Sulic (?:of 2Cellos|\(formerly of 2Cellos\))$/gi, "Luka Sulic (formerly of 2CELLOS)"],
     ],
     description: [
+      ["Neil de Grasse Tyson", "Neil deGrasse Tyson"],
       ['presents "Love Beyond Boundaries", the ', 'presents "Love Beyond Boundaries," the '],
       [
         "Comedian Max Amini has captured the hearts of fans worldwide, selling out venues across five continents.",
@@ -16306,9 +16308,14 @@ function trimLibraryPreviews(next) {
       next.blurb = "Students in grades K–6 can drop in for homework help if space is available.";
     }
     if (venue === "Milpitas Library" && title === "Homework Help for Grades K-6"
-        && description.startsWith("Tutors help students in grades K–6 with homework Monday through Thursday from 4 p.m. to 5:30 p.m. ")
-        && blurb === "Tutors offer homework help Monday through Thursday from 4 to 5:30 PM. Walk-ins are welcome as space allows.") {
-      next.blurb = "Drop in for homework help Monday through Thursday from 4 to 5:30 PM if space allows.";
+        && (blurb === "Tutors offer homework help Monday through Thursday from 4 to 5:30 PM. Walk-ins are welcome as space allows."
+          || blurb === "Drop in for homework help Monday through Thursday from 4 to 5:30 PM if space allows.")) {
+      const opening = "Tutors help students in grades K–6 with homework Monday through Thursday from 4 p.m. to 5:30 p.m. ";
+      const schedule = "Tutors are available Monday through Thursday from 4 p.m. to 5:30 p.m. ";
+      if (description.startsWith(opening) || description.startsWith(schedule)) {
+        next.blurb = "Students in grades K–6 can drop in for homework help if space is available.";
+        if (description.startsWith(opening)) next.description = schedule + description.slice(opening.length);
+      }
     }
   }
   if (venue === "Los Altos Library" && title === "Poetry Open Mic"
@@ -17558,6 +17565,816 @@ const REVIEWED_PREVIEW_PAIRS = [
     description: artist + " performs as one of the 2027 New Works Fest artists chosen from San Jose Jazz's JAF grant recipients. Tickets are on sale.",
     revisedDescription: name + " received a JAF grant from San Jose Jazz and was selected for the 2027 festival. Tickets are on sale.",
   })),
+  // Only fold the regular market listing. An alternate location changes the
+  // venue and adds a date-specific notice to the otherwise uniform copy.
+  ...[
+    {
+      title: "Saratoga Farmers Market", venue: "West Valley College, Lot 3",
+      blurb: "Stroll the weekly farmers market in West Valley College's Lot 3 for local produce, artisan goods, and prepared foods.",
+      revisedDescription: "Shop for local produce, artisan goods, and prepared foods at the weekly open-air market in West Valley College's Lot 3.",
+    },
+    {
+      title: "Sunnyvale Farmers Market", venue: "Murphy Avenue at West Washington Avenue",
+      blurb: "Shop for local produce, artisan goods, and prepared foods at the Saturday market.",
+      revisedDescription: "Browse this weekly Saturday market for local produce, artisan goods, and prepared foods at outdoor stalls.",
+    },
+    {
+      title: "Santa Clara Farmers Market", venue: "Jackson Street & Homestead Road",
+      blurb: "Browse local produce, artisan goods, and prepared foods at the weekly outdoor farmers market.",
+    },
+    {
+      title: "Mountain View Farmers Market", venue: "Caltrain Station",
+      blurb: "Browse stalls near the Caltrain Station for fresh produce, artisan goods, and prepared foods.",
+      revisedDescription: "Shop for fresh local produce, artisan goods, and prepared foods at the weekly outdoor market near the Caltrain station.",
+    },
+    {
+      title: "Los Gatos Farmers Market", venue: "Town Plaza Park",
+      blurb: "Shop Town Plaza Park's weekly stalls for fresh produce, artisan goods, and prepared foods.",
+      revisedDescription: "Shop for fresh local produce, artisan goods, and prepared foods at Town Plaza Park's weekly open-air market.",
+    },
+    {
+      title: "Campbell Farmers Market", venue: "Downtown Campbell",
+      blurb: "Browse stalls of local produce, artisan goods, and prepared foods in downtown Campbell.",
+      revisedDescription: "Browse local produce, artisan goods, and prepared foods at the weekly outdoor market in downtown Campbell.",
+    },
+    {
+      title: "California Ave Farmers Market", venue: "California Avenue Farmers' Market",
+      blurb: "Find local produce, artisan goods, and prepared foods at this weekly open-air market on Sunday mornings.",
+    },
+  ].map(row => ({
+    source: "South Bay Signal", description: "This weekly open-air farmers market features local produce, artisan goods, and prepared foods.",
+    revisedDescription: row.blurb, ...row,
+  })),
+  // The league sends the short name. Keep the city when the preview includes it.
+  ...[
+    {
+      opponent: "Hurricanes",
+      blurb: "Watch the Sharks take on the Hurricanes at SAP Center.",
+    },
+    {
+      opponent: "Lightning",
+      blurb: "Watch the Sharks take on the Lightning at SAP Center.",
+    },
+    {
+      opponent: "Blues",
+      blurb: "Watch the Sharks battle the Blues at SAP Center.",
+    },
+    {
+      opponent: "Avalanche",
+      blurb: "Watch the Sharks host the Colorado Avalanche at SAP Center.",
+      revisedDescription: "The San Jose Sharks host the Colorado Avalanche at SAP Center.",
+    },
+    {
+      opponent: "Ducks",
+      blurb: "Watch the Sharks host the Anaheim Ducks at SAP Center.",
+      revisedDescription: "The San Jose Sharks host the Anaheim Ducks at SAP Center.",
+    },
+    {
+      opponent: "Wild", date: "2027-04-08", time: "7:00 PM",
+      blurb: "Cheer the Sharks on against the Wild in a second home matchup at SAP Center.",
+      revisedDescription: "The San Jose Sharks face the Wild in a second home game at SAP Center.",
+    },
+  ].map(({ opponent, ...row }) => ({
+    source: "NHL", venue: "SAP Center", title: "Sharks vs. " + opponent,
+    description: "The San Jose Sharks host the " + opponent + " at SAP Center.", ...row,
+  })),
+  // These previews already include all the details in the shorter paragraph.
+  ...[
+    {
+      source: "SAP Center", venue: "SAP Center", title: "Sharks vs. Flyers — New Year's Day",
+      date: "2027-01-01", time: "1:00 PM",
+      blurb: "Watch the Sharks take on the Flyers at SAP Center on New Year's Day, with a Mystery Dumplings giveaway at the game.",
+      description: "The Sharks will hold a Mystery Dumplings giveaway.",
+    },
+    {
+      source: "The Tech Interactive", venue: "The Tech Interactive", title: "Polar Play Days",
+      blurb: "The Tech Interactive brings back Polar Play Days with hands-on, winter-themed STEM activities.",
+      description: "Try hands-on, winter-themed STEM activities at The Tech Interactive during Polar Play Days.",
+    },
+    {
+      source: "The Tech Interactive", venue: "The Tech Interactive", title: "Lasers: K-Pop Demon Hunters",
+      blurb: "Watch laser effects set to music from \"K-Pop Demon Hunters\" at The Tech Interactive.",
+      description: "This laser show at The Tech Interactive features music from \"K-Pop Demon Hunters.\"",
+    },
+    {
+      source: "Gamble Garden", venue: "Gamble Garden", title: "Don't Squash That Bug!",
+      blurb: "Learn which garden insects actually help your plants instead of harming them.",
+      description: "Not every insect in your garden is out to get your plants — some of them are actually working for you.",
+    },
+    {
+      source: "Gamble Garden", venue: "Gamble Garden", title: "January Tour of Gamble House and Garden",
+      date: "2027-01-19", time: "1:30 PM",
+      blurb: "Tour the historic Gamble House and its gardens on a Tuesday afternoon while learning about the life of Elizabeth Gamble.",
+      description: "Explore Elizabeth Gamble's historic house and gardens as you learn about her life.",
+    },
+    {
+      source: "Gamble Garden", venue: "Gamble Garden", title: "Tour of Gamble Garden",
+      blurb: "Learn about Elizabeth Gamble's life on a Sunday morning tour of her gardens.",
+      description: "Explore Elizabeth Gamble's gardens as you learn about her life.",
+    },
+    {
+      source: "Gamble Garden", venue: "Gamble Garden", title: "Second Saturday (January)",
+      date: "2027-01-09", time: "10:00 AM", registration: "required",
+      blurb: "Spend a Saturday morning outdoors at Gamble Garden. Visitors of all ages are welcome.",
+      description: "All ages are invited to spend a beautiful morning at Gamble Garden.",
+    },
+    {
+      source: "Campbell Recreation", venue: "Campbell Community Center", title: "Kids' Night",
+      registration: "required",
+      blurb: "Drop off kids ages 4–12 for an evening of crafts, games, and a pizza dinner with fruit and dessert.",
+      description: "Kids ages 4–12 can spend the evening making crafts and playing games at this drop-off event. A pizza dinner with fruit and dessert is included.",
+    },
+    {
+      source: "Environmental Volunteers", venue: "EcoCenter", title: "King Tides Walk at the Baylands",
+      blurb: "Learn what king tides are and why they matter in a free, interactive program with Environmental Volunteers at the Baylands EcoCenter.",
+      description: "Learn what king tides are and why they're exciting in a free, interactive program with Environmental Volunteers.",
+    },
+    {
+      source: "Stanford Events", venue: "Cantor Arts Center", title: "Gallery Conversations | JANE!",
+      blurb: "Join a Museum Engagement Guide for a casual conversation in the \"JANE!\" exhibition at Cantor Arts Center.",
+      description: "Museum Engagement Guides lead casual conversations in the \"JANE!\" exhibition.",
+    },
+    {
+      source: "City Newsletter", venue: "The View Teen Center", title: "Custom Creations: Boba Tea",
+      date: "2027-01-14", time: "4:30 PM",
+      blurb: "Make bubble tea from scratch and experiment with your own flavors and toppings in this teen workshop.",
+      description: "Teens learn to make bubble tea from scratch and experiment with flavors and toppings.",
+    },
+    {
+      source: "City Newsletter", venue: "Sunnyvale Community Center, Community Room", title: "Community Clothing Swap",
+      date: "2027-03-06", time: "2:30 PM",
+      blurb: "Bring clothes you no longer wear, as long as they're in good condition. Browse the racks for pieces to take home.",
+      description: "Bring unwanted clothing in good condition and take some home from the swap.",
+    },
+    {
+      source: "Stanford Events", venue: "Cantor Arts Center", title: "Public Tour | Auguste Rodin",
+      registration: "none",
+      blurb: "See Rodin's work in the galleries and sculpture garden on a guided tour of Cantor Arts Center.",
+      description: "See Rodin's sculptures indoors and outdoors on this tour.",
+    },
+    {
+      source: "SJSU Events", venue: "King Library, Room 125, AI Center for Civic and Social Good", title: "Open Lab Hours at AI Center for Civic and Social Good",
+      blurb: "Drop in to explore and create at the AI Center for Civic and Social Good in King Library.",
+      description: "Drop in, explore, and create!",
+    },
+    {
+      source: "City Newsletter", venue: "Children's Discovery Museum of San Jose", title: "Ugly Sweater Day at the Purple Museum",
+      date: "2026-12-18", time: "9:30 AM",
+      blurb: "Wear an outrageous, festive, or ugly holiday sweater and save $2 on museum admission.",
+      description: "Visitors who wear an outrageous, festive, or ugly holiday sweater to the museum save $2 on admission.",
+    },
+    {
+      source: "City Newsletter", venue: "San José Museum of Art", title: "Holiday Harp Concert",
+      date: "2026-12-19", time: "2:00 PM",
+      blurb: "Hear the Silicon Valley Youth Harp Ensemble play seasonal songs at the museum. The concert is included with admission.",
+      description: "The Silicon Valley Youth Harp Ensemble plays songs of the season. The concert is included with museum admission.",
+    },
+    {
+      source: "City Newsletter", venue: "The View Teen Center", title: "Movie Theater Day: The Grinch",
+      date: "2026-12-19", time: "3:30 PM",
+      blurb: "Watch \"The Grinch\" and enjoy popcorn at The View Teen Center's afternoon holiday screening.",
+      description: "The View Teen Center screens the holiday movie \"The Grinch\" in the afternoon and offers popcorn.",
+    },
+    {
+      source: "City Newsletter", venue: "The View Teen Center", title: "Gingerbread House Building Competition",
+      date: "2026-12-21", time: "2:00 PM",
+      blurb: "Build a gingerbread house and compete against other teens for bragging rights at The View Teen Center.",
+      description: "Teens build gingerbread houses and compete for bragging rights.",
+    },
+    {
+      source: "Palo Alto City Library", venue: "Mitchell Park Library", title: "Ramadan Celebration",
+      date: "2027-02-20", time: "3:00 PM",
+      blurb: "Celebrate Ramadan at Mitchell Park Library on Saturday afternoon. More details will follow.",
+      description: "Join us for a Ramadan celebration! More information to come.",
+    },
+    {
+      source: "Heritage Theatre", venue: "Heritage Theatre", title: "Campbell Heritage Theatre presents the Ultimate Doors",
+      date: "2027-04-10", time: "8:00 PM",
+      blurb: "Hear the Ultimate Doors pay tribute to the Doors at Heritage Theatre on Saturday night.",
+      description: "The Ultimate Doors is a Doors tribute band.",
+    },
+    {
+      source: "San Jose Theaters", venue: "San Jose Civic", title: "Derek Hough Dance for the Holidays",
+      blurb: "Watch Derek Hough lead a holiday-themed dance celebration on stage at San Jose Civic.",
+      description: "Derek Hough celebrates the holidays with a dance show.",
+    },
+    {
+      source: "Santa Clara University", venue: "Mission Santa Clara de Asís", title: "Christmas Eve 5 PM Mass",
+      date: "2026-12-24", time: "5:00 PM",
+      blurb: "Attend the 5 PM Christmas Eve Mass at the historic mission church.",
+      description: "Celebrate Christmas at the 5 PM Mass.",
+    },
+    {
+      source: "San Jose Theaters", venue: "San Jose Civic", title: "Dr. Neil deGrasse Tyson",
+      blurb: "Hear Neil deGrasse Tyson deliver his lecture \"Hope For Civilization\" at San Jose Civic.",
+      description: "The lecture topic for this evening will be \"Hope For Civilization.\"",
+    },
+    {
+      source: "Stanford Events", venue: "Memorial Church", title: "Ecumenical Christmas Eve Family Service",
+      date: "2026-12-24", time: "4:00 PM",
+      blurb: "Hear the Crystal Children's Choir, directed by Karl Chang, at Stanford Memorial Church's Christmas Eve service for all ages.",
+      description: "Stanford Memorial Church welcomes all ages to its Christmas Eve family service. The Crystal Children's Choir will perform under Karl Chang's direction.",
+    },
+    {
+      source: "Santa Clara University", venue: "Online", title: "Find it @ SCU Libraries",
+      date: "2027-01-07", time: "11:00 AM", registration: "required", virtual: true,
+      blurb: "In this online session, learn how LibKey helps you find articles faster with fewer dead ends.",
+      description: "Learn how to use LibKey to access articles faster.",
+    },
+    {
+      source: "City Newsletter", venue: "Bing Concert Hall", title: "Sheku Kanneh-Mason and Benjamin Grosvenor Recital",
+      date: "2027-05-05", time: "7:30 PM",
+      blurb: "Cellist Sheku Kanneh-Mason and pianist Benjamin Grosvenor give a recital at Bing Concert Hall as part of Stanford Live's America 250 series.",
+      description: "Cellist Sheku Kanneh-Mason and pianist Benjamin Grosvenor perform a recital as part of Stanford Live's America 250 series.",
+    },
+    {
+      source: "San Jose Theaters", venue: "Center for the Performing Arts", title: "Love Actually in Concert",
+      date: "2026-12-19", time: "7:00 PM",
+      blurb: "Watch \"Love Actually\" on the big screen as a live orchestra plays the score.",
+      description: "A live orchestra performs the score as \"Love Actually\" plays on screen.",
+    },
+    {
+      source: "Ticketmaster", venue: "The Ritz", title: "Shrek Rave",
+      date: "2027-02-06", time: "9:00 PM",
+      blurb: "The Ritz hosts the Shrek Rave. VIP ticket holders get early entry and access to a reserved section at the front.",
+      description: "VIP ticket holders receive early entry and access to a reserved front section.",
+    },
+    {
+      source: "San Jose Theaters", venue: "California Theatre", title: "Ode to Joy",
+      blurb: "Symphony San Jose closes its 25th anniversary season with \"Ode to Joy.\"",
+      description: "This program closes Symphony San Jose's 25th anniversary season.",
+    },
+    {
+      source: "City Newsletter", venue: "Cagan Stadium", title: "Stanford Women's Lacrosse vs. Virginia (Home Finale)",
+      date: "2027-04-17", time: "1:00 PM",
+      blurb: "Watch Stanford women's lacrosse take on Virginia in the team's final home game of the 2027 season.",
+      description: "Stanford women's lacrosse closes its 2027 home schedule against Virginia.",
+    },
+    {
+      source: "City Newsletter", venue: "Cagan Stadium", title: "Stanford Women's Lacrosse vs. North Carolina",
+      date: "2027-03-20", time: "6:00 PM",
+      blurb: "Watch Stanford women's lacrosse host North Carolina, the national runner-up, in a Saturday evening game.",
+      description: "Stanford women's lacrosse hosts national runner-up North Carolina.",
+    },
+    {
+      source: "City Newsletter", venue: "Maples Pavilion", title: "Football Fun at Maples: Stanford Men's Basketball vs. Virginia Tech",
+      date: "2027-02-13", time: "1:30 PM",
+      blurb: "Watch Stanford take on Virginia Tech in men's basketball. The football-themed game includes a football jersey giveaway.",
+      description: "The football-themed men's basketball game against Virginia Tech includes a football jersey giveaway.",
+    },
+    {
+      source: "City Newsletter", venue: "Maples Pavilion", title: "Black History Month Celebration: Stanford Men's Basketball vs. Miami",
+      date: "2027-02-10", time: "6:00 PM",
+      blurb: "Watch Stanford face Miami in men's basketball at Maples Pavilion. The game includes a Black History Month celebration.",
+      description: "The men's basketball game against Miami includes a Black History Month celebration.",
+    },
+    {
+      source: "City Newsletter", venue: "Maples Pavilion", title: "Stanford Women's Gymnastics Compete for a Cause vs. NC State",
+      date: "2027-01-16", time: "2:00 PM",
+      blurb: "Watch Stanford host NC State in gymnastics, then stay after the meet for autographs.",
+      description: "Fans can get autographs after the home gymnastics meet against NC State.",
+    },
+    {
+      source: "City Newsletter", venue: "Maples Pavilion", title: "Alumni Game: Stanford Men's Basketball vs. NC State",
+      date: "2027-01-30", time: "5:00 PM",
+      blurb: "Stanford faces NC State in an alumni-themed men's basketball game at Maples Pavilion.",
+      description: "The men's basketball team faces NC State in an alumni-themed game.",
+    },
+    {
+      source: "City Newsletter", venue: "Maples Pavilion", title: "Stanford Women's Basketball vs. Florida State",
+      date: "2027-02-07", time: "1:00 PM",
+      blurb: "Watch Stanford women's basketball host Florida State in a Sunday afternoon game at Maples Pavilion.",
+      description: "Stanford women's basketball hosts Florida State.",
+    },
+    {
+      source: "City Newsletter", venue: "Maples Pavilion", title: "Stanford Women's Basketball vs. Miami",
+      date: "2027-01-07", time: "7:00 PM",
+      blurb: "Watch Stanford host Miami in women's basketball on Thursday evening at Maples Pavilion.",
+      description: "Stanford women's basketball hosts Miami.",
+    },
+  ].map(row => ({ ...row, revisedDescription: row.blurb })),
+  {
+    source: "The Tech Interactive", venue: "The Tech Interactive", title: "DIY Snow Globes (Winter Wonderlab)",
+    registration: "required", openingOnly: true,
+    blurb: "Build a winter scene in a jar and learn what makes the snow swirl inside your handmade snow globe.",
+    description: "At this holiday workshop in San Jose, make a snow globe to take home. Combine chemistry and art as you build a miniature winter scene in a jar, add your own finishing touches, and learn what makes the snow swirl.",
+    revisedDescription: "Combine chemistry and art to build a miniature winter scene in a jar, then add your own finishing touches.",
+    preview: "At this holiday workshop in San Jose, make a snow globe to take home and learn what makes the snow swirl.",
+  },
+  {
+    source: "The Tech Interactive", venue: "The Tech Interactive", title: "Girl Scout Program: Home Scientist (Brownies)",
+    openingOnly: true,
+    blurb: "In the Home Scientist program, Brownies make pepper dance with electricity and try kitchen chemistry with pantry staples.",
+    description: "Brownies use electricity to make pepper dance. In a kitchen chemistry activity, they make art with treats from the pantry. Then they explore density.",
+    revisedDescription: "The scouts make art with treats from the pantry, then explore density.",
+    preview: "In the Home Scientist program, Brownies use electricity to make pepper dance and try kitchen chemistry.",
+  },
+  {
+    source: "The Tech Interactive", venue: "The Tech Interactive", title: "Girl Scout Program: Tech Detective (Juniors and Cadettes)",
+    openingOnly: true,
+    blurb: "Sketch a \"suspect\" from a key witness's description. Then use codes and take fingerprints in this workshop for Junior and Cadette Girl Scouts.",
+    description: "Do you have what it takes to be a Tech Detective? Juniors and Cadettes practice forensic drawing by sketching a \"suspect\" from a key witness's description. Next, they learn how codes and fingerprinting work, then practice using codes and taking fingerprints.",
+    revisedDescription: "After practicing forensic drawing, the scouts learn to use codes and take fingerprints.",
+    preview: "Junior and Cadette Girl Scouts sketch a \"suspect\" from a key witness's description.",
+  },
+  {
+    source: "The Tech Interactive", venue: "The Tech Interactive", title: "Girl Scout Program: Amusement Innovator (Juniors)",
+    openingOnly: true,
+    blurb: "In the Amusement Innovator program, Juniors animate their artwork, learn about video game design, and build roller coaster prototypes.",
+    description: "Juniors animate their artwork and learn about video game design. Next, they build roller coaster prototypes to see how the rides work. They also make 3-D images and glasses and experiment with sound.",
+    revisedDescription: "To see how roller coasters work, the scouts build prototypes. They also make 3-D images and glasses and experiment with sound.",
+    preview: "In the Amusement Innovator program, Juniors animate their artwork and learn about video game design.",
+  },
+  {
+    source: "The Tech Interactive", venue: "The Tech Interactive", title: "Girl Scout Program: Roller Coaster Design Challenge (Daisies)",
+    openingOnly: true,
+    blurb: "In this badge program, Daisies design and build a simple roller coaster cart, then build and test a model coaster.",
+    description: "Daisies explore the science of roller coasters by designing and building a simple cart. Then they build and test a model roller coaster. This program covers all three steps required to earn the Roller Coaster Design Daisy badge.",
+    revisedDescription: "The program covers all three steps required to earn the Roller Coaster Design Daisy badge.",
+    preview: "Daisies explore the science of roller coasters as they design and build a simple cart, then build and test a model coaster.",
+  },
+  {
+    source: "Children's Discovery Museum", venue: "Children's Discovery Museum of San Jose", title: "Nowruz around the World",
+    date: "2027-03-27", time: "10:00 AM",
+    blurb: "Celebrate the Persian New Year and the arrival of spring in a family-friendly program. More than 300 million people worldwide observe the holiday.",
+    description: "Nowruz is an ancient holiday that marks the arrival of spring, new beginnings, and the renewal of nature. More than 300 million people worldwide observe it.",
+    revisedDescription: "More than 300 million people worldwide observe Nowruz, an ancient holiday that marks new beginnings and the renewal of nature.",
+    preview: "Celebrate the Persian New Year and the arrival of spring in this family program.",
+  },
+  {
+    source: "Santana Row", venue: "Santana Row", title: "Snow Showers",
+    blurb: "Watch snow fall over the shops and restaurants at a North Pole-themed holiday celebration running Tuesday and Saturday evenings from 6 PM.",
+    description: "On Tuesdays and Saturdays in December, Santana Row brings a bit of the North Pole to San Jose. Enjoy snow showers and holiday music every 30 minutes from 6 PM to 8 PM in Park Valencia, in front of Maggiano's.",
+    revisedDescription: "Head to Park Valencia, in front of Maggiano's, for snow showers and holiday music every 30 minutes from 6 to 8 PM on Tuesdays and Saturdays in December.",
+    preview: "Watch snow fall over Santana Row's shops and restaurants at a North Pole-themed celebration in San Jose.",
+  },
+  {
+    source: "Gamble Garden", venue: "Gamble Garden", title: "Peony Flower Arranging",
+    blurb: "Arrange a spring peony bouquet with guidance from Phamily Peony Garden owner Jacqueline Pham.",
+    description: "Create stunning spring floral arrangements under the expert guidance of Jacqueline Pham, owner of Phamily Peony Garden in Los Altos Hills.",
+    revisedDescription: "Arrange a spring peony bouquet with Jacqueline Pham, owner of Phamily Peony Garden in Los Altos Hills.",
+  },
+  {
+    source: "Gamble Garden", venue: "Gamble Garden", title: "Itajime Workshop",
+    blurb: "Learn the Japanese Itajime technique of folding and dyeing paper at Gamble Garden.",
+    description: "Draw inspiration from the garden's spring colors as you learn Itajime, a Japanese technique for folding and dyeing paper.",
+    revisedDescription: "Take inspiration from Gamble Garden's spring colors as you learn Itajime, a Japanese technique for folding and dyeing paper.",
+  },
+  {
+    source: "Gamble Garden", venue: "Gamble Garden", title: "Sogetsu Ikebana",
+    blurb: "Learn Sogetsu ikebana by arranging branches and foliage into an asymmetrical, balanced design that frames the focal flowers.",
+    description: "Learn how to manipulate branches and foliage to create an asymmetrical yet balanced design that complements focal flowers.",
+    revisedDescription: "Learn Sogetsu ikebana by arranging branches and foliage around the focal flowers in a balanced, asymmetrical design.",
+  },
+  {
+    source: "Environmental Volunteers", venue: "Environmental Volunteers EcoCenter", title: "Board Games in the Baylands",
+    blurb: "Play board games inside a restored historic building at the Palo Alto Baylands Nature Preserve.",
+    description: "Play board games at the EcoCenter, a restored historic building in the Palo Alto Baylands Nature Preserve!",
+    revisedDescription: "Play board games at the EcoCenter, a restored historic building in the Palo Alto Baylands Nature Preserve.",
+  },
+  {
+    source: "Gamble Garden", venue: "Gamble Garden", title: "February Tour of Gamble House and Garden",
+    date: "2027-02-16", time: "1:30 PM",
+    blurb: "The tour of Gamble Garden in Palo Alto starts at 1:30 PM. Learn about Elizabeth Gamble's life in her historic home.",
+    description: "Explore Elizabeth Gamble's historic house and gardens as you learn about her life.",
+    revisedDescription: "Tour Elizabeth Gamble's historic home and gardens in Palo Alto at 1:30 PM and learn about her life.",
+  },
+  {
+    source: "Gamble Garden", venue: "Gamble Garden", title: "Wearable Flowers Workshop",
+    blurb: "In this hands-on floral design class, make an arrangement you can wear.",
+    description: "Learn the art of creating beautiful wearable flowers in a hands-on floral design class.",
+    revisedDescription: "Design a wearable floral arrangement in this hands-on class.",
+  },
+  {
+    source: "City Newsletter", venue: "Orchard City Banquet Hall", title: "Crab & Pasta Fundraiser",
+    date: "2027-02-06", time: "6:00 PM",
+    blurb: "Join the Country Woman's Club of Campbell for a fundraising dinner of crab and pasta. Tickets cost $85.",
+    description: "The Country Woman's Club of Campbell hosts a crab and pasta dinner fundraiser. Tickets are $85 per person.",
+    revisedDescription: "The Country Woman's Club of Campbell hosts a crab and pasta fundraiser. Tickets are $85 per person.",
+  },
+  {
+    source: "MACLA", venue: "MACLA Gallery", title: "Threads of Identity",
+    blurb: "Explore history, migration, and activism through textile works by five California artists in this group exhibition.",
+    description: "Five California artists explore history, migration, and activism through textile art in this group exhibition.",
+  },
+  {
+    source: "Stanford Events", venue: "Cantor Arts Center", title: "Public Tour | A Closer Look",
+    registration: "none",
+    blurb: "Take a guided tour of the Cantor Arts Center galleries to discover new details and connections among selected works.",
+    description: "Discover new details, perspectives, and connections with Cantor's \"A Closer Look\" tours.",
+    revisedDescription: "On Cantor Arts Center's guided \"A Closer Look\" tour, explore the galleries for new perspectives, details, and connections between works.",
+  },
+  {
+    source: "Palo Alto City Library", venue: "Mitchell Park Community Center (El Palo Alto Room)", title: "Nowruz New Year Celebration",
+    date: "2027-03-13", time: "2:00 PM",
+    blurb: "Join Palo Alto City Library's Nowruz celebration in the El Palo Alto Room to welcome spring and the Persian New Year.",
+    description: "Welcome spring and new beginnings with Palo Alto City Library's Nowruz celebration at Mitchell Park Community Center. More details to come.",
+    revisedDescription: "The celebration takes place in the El Palo Alto Room at Mitchell Park Community Center. More details will follow.",
+    preview: "Welcome spring and the Persian New Year at Palo Alto City Library's Nowruz celebration.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Calabazas Library", title: "Line Dancing for Beginners / Improvers",
+    date: "2026-12-17", time: "1:30 PM", openingOnly: true,
+    blurb: "Practice line dancing indoors to music with volunteer instructor Audrey Chen.",
+    description: "Volunteer instructor Audrey Chen leads indoor line dancing classes set to music. Classes meet on Thursdays from 1:30 PM to 2:30 PM.",
+    revisedDescription: "Classes meet on Thursdays from 1:30 to 2:30 PM.",
+  },
+  {
+    source: "Santa Clara County Library", venue: "Los Altos Library", title: "Toddler Storytime",
+    openingOnly: true,
+    blurb: "Bring your early walker or toddler to the Orchard Room for stories, music, and activities.",
+    description: "The children's librarians lead 25 minutes of stories, music, and activities for early walkers and children ages 1 and 2. Storytime takes place in the Orchard Room on Wednesday and Thursday mornings.",
+    revisedDescription: "Children's librarians lead the 25-minute sessions on Wednesday and Thursday mornings for early walkers and children ages 1 and 2.",
+  },
+  {
+    source: "Palo Alto City Library", venue: "Mitchell Park Library", title: "Mindfulness Meditation",
+    openingOnly: true,
+    blurb: "Join Phuong Pham for guided sitting and releasing meditation, followed by group sharing and Q&A.",
+    description: "Come and improve your mental and physical health in mindfulness meditation sessions led by Phuong Pham. Each session includes 30 minutes of sitting meditation and 15 minutes of releasing meditation, followed by 15 minutes of group sharing and Q&A.",
+    revisedDescription: "Each session includes 30 minutes of sitting meditation, 15 minutes of releasing meditation, and 15 minutes of group sharing and Q&A.",
+    preview: "Join Phuong Pham for a guided mindfulness meditation focused on mental and physical well-being.",
+  },
+  {
+    source: "Palo Alto City Library", venue: "Mitchell Park Library", title: "NeuroSphere: Neuroscience and More!",
+    registration: "required", openingOnly: true,
+    blurb: "Learn how the brain works and test your brainpower with hands-on activities led by teens from NeuroSphere.",
+    description: "Join NeuroSphere's teen leaders to learn how the brain works. Test your brainpower with hands-on activities and hear about career opportunities. The high school students who run the group hope to spark younger students' interest in neuroscience.",
+    revisedDescription: "The high school students who run the group aim to spark younger students' interest in neuroscience. They'll also talk about careers in the field.",
+  },
+  {
+    source: "Palo Alto City Library", venue: "Rinconada Library", title: "Tai Chi with Nelson Ng",
+    openingOnly: true,
+    blurb: "Learn Tai Chi principles and practice slow, gentle movements with instructor Nelson Ng to build balance and flexibility.",
+    description: "Nelson Ng teaches the basic principles and philosophy of Tai Chi in this weekly class. You'll practice slow, gentle movements to improve your flexibility and balance.",
+    revisedDescription: "The weekly class also covers the philosophy behind the movements.",
+  },
+  {
+    source: "Palo Alto City Library", venue: "Rinconada Library", title: "Drop-in Tech Help",
+    openingOnly: true,
+    blurb: "Bring your technology questions to Rinconada Library for drop-in help on Tuesday mornings.",
+    description: "Drop in at Rinconada Library on Tuesday mornings to get help with a tech issue or learn something new. Staff can show you how to use Libby or Hoopla, access library databases and services, and download and stream content.",
+    revisedDescription: "Staff can show you how to use Libby or Hoopla, access library databases and services, and download or stream content.",
+  },
+  {
+    source: "Palo Alto City Library", venue: "College Terrace Library", title: "Bilingual Family Storytime",
+    openingOnly: true,
+    blurb: "Join Señorita Juliana for stories, songs, rhymes, and movement in Spanish and English.",
+    description: "Join Señorita Juliana for Bilingual Family Storytime at College Terrace Library on Thursdays from 10:30 to 11 AM. Enjoy stories, songs, rhymes, and movement activities in Spanish and English.",
+    revisedDescription: "College Terrace Library hosts storytime on Thursdays from 10:30 to 11 AM.",
+  },
+  {
+    source: "Palo Alto City Library", venue: "Mitchell Park Library", title: "Learn English: Beyond the Basics",
+    registration: "required",
+    blurb: "Practice English grammar, pronunciation, and idioms in this 8-week class. It meets in person at Mitchell Park Library on Friday afternoons.",
+    description: "The 8-week, in-person English as a Second Language (ESL) class covers grammar, pronunciation, and idioms. The class is for intermediate and advanced learners ages 18 and older. It's designed for people who can converse in English and want to improve their pronunciation and comprehension. Register once for the full 8-week series and double-check your email address. You may lose your spot if you miss the 1st class. If you cannot attend the 1st class, please email Priya Murthy at priya.murthy@paloalto.gov. Registration closes in the 3rd week.",
+    revisedDescription: "This English as a Second Language (ESL) class is for intermediate and advanced learners ages 18 and older. It's designed for people who can converse in English and want to improve their pronunciation and comprehension. Register once for the full series and double-check your email address. You may lose your spot if you miss the first class. If you can't attend that day, email Priya Murthy at priya.murthy@paloalto.gov. Registration closes in the third week.",
+    preview: "Practice English grammar, pronunciation, and idioms in this eight-week class. Meet in person at Mitchell Park Library on Friday afternoons.",
+  },
+  {
+    source: "Santa Clara County Library", venue: "Los Altos Library", title: "Preschool Storytime",
+    openingOnly: true,
+    blurb: "Share stories, music, and movement with your preschooler in the Orchard Room.",
+    description: "Join us in the Orchard Room on Thursdays at 3:30 p.m. for stories, music, and movement. Preschool storytime is designed for children ages 3–5 and their caregivers.",
+    revisedDescription: "The Thursday sessions start at 3:30 p.m. and are for children ages 3–5 and their caregivers.",
+  },
+  {
+    source: "San Jose Public Library", venue: "King Library", title: "Tech Mentor",
+    openingOnly: true,
+    blurb: "Bring your questions about printing, Word, Excel, email setup, or tech security to volunteer tech mentors.",
+    description: "Ask volunteer tech mentors about printing, Word and Excel, email setup, tech security, or access to SJPL's online resources. Drop in for free help with basic tasks or more advanced troubleshooting.",
+    revisedDescription: "Volunteers can also help you access SJPL's online resources. Drop in for free help with basic tasks or more advanced troubleshooting.",
+  },
+  {
+    source: "Palo Alto City Library", venue: "Mitchell Park Library", title: "Music & Movement",
+    blurb: "Dance, sing, and play instruments with Librarian Celina at Mitchell Park Library's Music & Movement session.",
+    description: "Join Librarian Celina at Mitchell Park Library on Wednesday evenings for Music & Movement. Families with children learn songs and dance moves, try instruments, and build early literacy skills. No previous experience is needed.",
+    revisedDescription: "These activities help children build early literacy skills. Families are welcome, and no experience is needed.",
+    preview: "Dance, sing, and try instruments with librarian Celina at Mitchell Park Library on Wednesday evenings.",
+  },
+  {
+    source: "Santa Clara County Library", venue: "Saratoga Library", title: "Family Storytime",
+    openingOnly: true,
+    blurb: "Share stories, fingerplays, and rhymes with your little ones at Saratoga Library's storytime.",
+    description: "Join us for stories, fingerplays, action rhymes, and songs! Please park strollers in the Children's Room.",
+    revisedDescription: "Please park strollers in the Children's Room.",
+    preview: "Share stories, fingerplays, action rhymes, and songs with your little ones at Saratoga Library.",
+  },
+  {
+    source: "Santa Clara County Library", venue: "Saratoga Library", title: "Family Storytime",
+    openingOnly: true,
+    blurb: "Gather for stories, fingerplays, action rhymes, and songs at this family storytime.",
+    description: "Join us for stories, fingerplays, action rhymes, and songs! Please park strollers in the Children's Room.",
+    revisedDescription: "Please park strollers in the Children's Room.",
+    preview: "Share stories, fingerplays, action rhymes, and songs with your little ones at Saratoga Library.",
+  },
+  {
+    source: "Palo Alto City Library", venue: "Children's Library", title: "Family Storytime",
+    attendanceStatus: "needs-confirmation", openingOnly: true,
+    blurb: "Sing, rhyme, and listen to stories with Librarian Jennifer and Rocky Raccoon at Children's Library.",
+    description: "Join Librarian Jennifer (and Rocky Raccoon) on Tuesdays for Family Storytime at Children's Library! Come sing, rhyme, and read stories with us! Storytime is designed for children older than 2, but all ages are welcome.",
+    revisedDescription: "The Tuesday sessions are designed for children older than 2, but all ages are welcome.",
+    preview: "Sing, rhyme, and listen to stories with librarian Jennifer and Rocky Raccoon at Children's Library.",
+  },
+  {
+    source: "Palo Alto City Library", venue: "Mitchell Park Library", title: "Family Storytime",
+    openingOnly: true,
+    blurb: "Sing, rhyme, and read stories together with Librarian Juliana at Family Storytime.",
+    description: "Join librarian Juliana for Family Storytime at Mitchell Park Library on Saturdays from 10:30 to 11 AM. Sing, share rhymes, and read stories together.",
+    revisedDescription: "Mitchell Park Library hosts storytime on Saturdays from 10:30 to 11 AM.",
+    preview: "Sing, rhyme, and read stories together with librarian Juliana.",
+  },
+  {
+    source: "Santa Clara County Library", venue: "Los Altos Library", title: "Bilingual Mandarin Family Storytime",
+    blurb: "Sing, move, and share stories with your little ones in both English and Mandarin Chinese at a storytime built around early literacy.",
+    description: "Families sing, move, and share stories in English and Mandarin Chinese. The activities help children build early literacy skills.",
+  },
+  {
+    source: "Santa Clara County Library", venue: "Los Altos Library", title: "The Whodunit? Mystery Book Club",
+    date: "2027-01-06", time: "10:15 AM",
+    blurb: "Discuss Charles Finch's \"A Beautiful Blue Death\" at this month's mystery book club meeting.",
+    description: "Discuss mystery novels on the first Wednesday of each month at 10:15 AM. This month's book is \"A Beautiful Blue Death\" by Charles Finch.",
+    revisedDescription: "The group meets at 10:15 AM on the first Wednesday of each month.",
+    preview: "Discuss Charles Finch's \"A Beautiful Blue Death\" at this month's mystery book club meeting.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Seven Trees Library", title: "Holiday Wrapping with Seven Trees' Teens Reach",
+    date: "2026-12-18", time: "4:00 PM",
+    blurb: "Bring your presents to Seven Trees Library for gift wrapping by Teens Reach volunteers while supplies last.",
+    description: "Bring your holiday gifts to the library for wrapping with Teens Reach volunteers. First come, first served while supplies last.",
+    revisedDescription: "First come, first served while supplies last.",
+    preview: "Bring your holiday gifts to Seven Trees Library for wrapping by Teens Reach volunteers.",
+  },
+  {
+    source: "Palo Alto City Library", venue: "Mitchell Park Library", title: "STEAM Lab Saturday: Robot Hand!",
+    date: "2027-02-27", time: "3:30 PM", registration: "required",
+    blurb: "Kids can explore engineering and robotics by building a moving robot hand at the library's Saturday STEAM Lab.",
+    description: "Build a robot hand that moves! Kids will explore engineering, robotics, and creativity. Only children need to register.",
+    revisedDescription: "Only children need to register.",
+    preview: "Kids can explore engineering and robotics at Saturday's STEAM Lab by building a moving robot hand.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Tully Library", title: "Meditation for Adults",
+    blurb: "Join a guided meditation session to relax your body and mind and boost well-being.",
+    description: "Join a meditation session to relax your body and mind. The program aims to improve your overall health and well-being.",
+    revisedDescription: "This guided meditation for adults focuses on relaxation and overall well-being.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Joyce Ellington Library", title: "Friday Crafternoons",
+    blurb: "Make a new craft every Friday at Joyce Ellington Library.",
+    description: "Come join us every Friday for a new craft activity! All supplies are provided. Free. No registration required.",
+    revisedDescription: "All supplies are provided. The activity is free, and no registration is required.",
+    preview: "Make a new craft every Friday at Joyce Ellington Library.",
+  },
+  {
+    source: "Palo Alto City Library", venue: "Mitchell Park Community Center", title: "Lunar New Year Celebration!",
+    date: "2027-01-30", time: "2:00 PM",
+    blurb: "Palo Alto City Library will celebrate Lunar New Year at Mitchell Park Community Center. More details will follow.",
+    description: "Palo Alto City Library's Lunar New Year Celebration will take place Saturday, January 30, 2027. More details to come.",
+    revisedDescription: "More details will follow.",
+    preview: "Palo Alto City Library will celebrate Lunar New Year at Mitchell Park Community Center on Saturday, January 30, 2027.",
+  },
+  {
+    source: "Heritage Theatre", venue: "Heritage Theatre", title: "Fleetwood Mask: A Tribute to Fleetwood Mac",
+    date: "2027-03-06", time: "7:00 PM",
+    blurb: "Watch Fleetwood Mask perform a tribute set covering Fleetwood Mac's early and later years.",
+    description: "Fleetwood Mask performs for one night only on March 6, 2027. The tribute spans Fleetwood Mac's early and later years.",
+    revisedDescription: "Fleetwood Mask performs for one night only on March 6, 2027, with a tribute spanning Fleetwood Mac's early and later years.",
+  },
+  {
+    source: "Santa Clara University", venue: "Mission Santa Clara de Asís", title: "Candlelight Concert: Tribute to Queen",
+    date: "2027-01-09", time: "7:45 PM", registration: "required",
+    blurb: "Hear a string quartet play Queen's music by the glow of hundreds of candles inside the historic mission.",
+    description: "At Mission Santa Clara de Asís in Santa Clara, a string quartet plays Queen's music by the light of hundreds of candles. Get your tickets now.",
+    revisedDescription: "Hear a string quartet play Queen's music by the light of hundreds of candles at the historic Mission Santa Clara de Asís.",
+  },
+  {
+    source: "San Jose Theaters", venue: "San Jose Civic", title: "Jubin Nautiyal Live in Concert – Bay Area",
+    blurb: "Hear Jubin Nautiyal sing his soulful playback hits live at San Jose Civic.",
+    description: "Indian playback singer Jubin Nautiyal performs at San Jose Civic.",
+    revisedDescription: "Hear Indian playback singer Jubin Nautiyal perform his hits live at San Jose Civic.",
+  },
+  {
+    source: "San Jose Theaters", venue: "San Jose Civic", title: "Jess Lee Radiant 2027 North America Tour — San Jose",
+    blurb: "Mando-pop singer Jess Lee brings her ballads and soaring high notes to San Jose Civic on her North America tour.",
+    description: "Mando-pop singer Jess Lee brings her Radiant tour to San Jose Civic.",
+    revisedDescription: "Mando-pop singer Jess Lee brings her ballads and soaring high notes to San Jose Civic on her Radiant North America tour.",
+  },
+  {
+    source: "San Jose Theaters", venue: "San Jose Civic", title: "Professor Brian Cox – Emergence",
+    blurb: "See Professor Brian Cox present \"Emergence\" at San Jose Civic as part of his world tour.",
+    description: "Professor Brian Cox returns with a new world tour, \"Emergence.\" Nearly half a million people worldwide saw his show \"Horizons.\"",
+    revisedDescription: "Nearly half a million people worldwide saw his show \"Horizons.\"",
+    preview: "Professor Brian Cox brings his new world tour, \"Emergence,\" to San Jose Civic.",
+  },
+  {
+    source: "San Jose Theaters", venue: "San Jose Civic", title: "Sunami - Holiday in the Bay",
+    date: "2026-12-26", time: "6:30 PM",
+    blurb: "See Sunami live at San Jose Civic for \"Holiday in the Bay.\"",
+    description: "Sunami brings \"Holiday in the Bay\" to San Jose Civic on Saturday, December 26. Tickets were scheduled to go on sale Friday, October 23, at 10 AM.",
+    revisedDescription: "Tickets were scheduled to go on sale Friday, October 23, at 10 AM.",
+    preview: "Sunami brings \"Holiday in the Bay\" to San Jose Civic on Saturday, December 26.",
+  },
+  {
+    source: "San Jose Theaters", venue: "San Jose Civic", title: "Sami Beigi Live in San Jose",
+    date: "2026-12-19", time: "8:00 PM",
+    blurb: "Hear Persian pop singer Sami Beigi perform a full set at San Jose Civic on Saturday night.",
+    description: "Sami Beigi performs Persian pop at San Jose Civic on December 19, 2026.",
+    revisedDescription: "Hear Persian pop singer Sami Beigi perform a full set at San Jose Civic on Saturday evening, December 19, 2026.",
+  },
+  {
+    source: "Santa Clara University", venue: "Mission Santa Clara de Asís", title: "Christmas Day 10 AM Mass",
+    date: "2026-12-25", time: "10:00 AM",
+    blurb: "Families and individuals are welcome at the historic mission for Mass on Christmas morning.",
+    description: "Christmas Day Mass begins at 10 AM. Families and individuals are welcome.",
+    revisedDescription: "Families and individuals are welcome at the historic mission for Christmas Day Mass at 10 AM.",
+  },
+  {
+    source: "San Jose Theaters", venue: "San Jose Civic", title: "Ebi Live in San Jose",
+    date: "2027-02-27", time: "8:00 PM",
+    blurb: "Hear Ebi, the Persian music vocalist, perform live at San Jose Civic on a Saturday night.",
+    description: "Ebi, the legendary voice of Persian music, comes to the San Jose Civic on Saturday, February 27, 2027.",
+    revisedDescription: "Hear Ebi perform Persian music at San Jose Civic on Saturday evening, February 27, 2027.",
+  },
+  {
+    source: "Santa Clara University", venue: "Mission Santa Clara de Asís", title: "Christmas Eve 9 PM Mass",
+    date: "2026-12-24", time: "9:00 PM",
+    blurb: "Attend a late Christmas Eve Mass at the mission.",
+    description: "Celebrate Christmas at the 9 PM Mass.",
+    revisedDescription: "Attend the 9 PM Christmas Eve Mass at the mission.",
+  },
+  {
+    source: "Santa Clara University", venue: "Mission Santa Clara de Asís", title: "Student Candlelight Mass",
+    date: "2027-01-06", time: "8:00 PM",
+    blurb: "Attend Wednesday evening Student Candlelight Mass at Mission Santa Clara de Asís.",
+    description: "Student Mass at Mission Santa Clara begins at 8 PM on Wednesday.",
+    revisedDescription: "Student Candlelight Mass begins at 8 PM on Wednesday at Mission Santa Clara de Asís.",
+  },
+  {
+    source: "TheatreWorks Silicon Valley", venue: "Lucie Stern Theatre", title: "Alice, Formerly of Wonderland",
+    openingOnly: true,
+    blurb: "Watch the coming-of-age story of Alice Liddell and Prince Leopold unfold onstage at Lucie Stern Theatre.",
+    description: "Seven-time Emmy Award winner Mark Saltzman wrote this coming-of-age story about Alice Liddell and Prince Leopold.",
+    revisedDescription: "Seven-time Emmy Award winner Mark Saltzman wrote the show.",
+  },
+  {
+    source: "TheatreWorks Silicon Valley", venue: "Lucie Stern Theatre", title: "Shane",
+    openingOnly: true,
+    blurb: "This drama set on the Wyoming prairie gives voice to people often left out of Wild West legends.",
+    description: "Karen Zacarías retells a Wild West classic through the voices of people often left out of stories about the American frontier. The play unfolds on Wyoming's vast prairies, where families fighting for their land are pushed to the breaking point by forces determined to drive them out.",
+    revisedDescription: "In Karen Zacarías's retelling, families fighting for their land are pushed to the breaking point by forces determined to drive them out.",
+  },
+  {
+    source: "TheatreWorks Silicon Valley", venue: "Mountain View Center for the Performing Arts", title: "Beautiful: The Carole King Musical",
+    openingOnly: true,
+    blurb: "Follow Carole King's rise from teenage songwriter to chart-topping star in this musical at Mountain View Center for the Performing Arts.",
+    description: "Feel the earth move under your feet! Soulful and irresistible, this feel-good musical tells the true story of the woman behind the soundtrack of our lives. From teenage songwriter to chart-topping legend, Carole King finds her voice in a world that wasn't always ready to hear it. Set in the vibrant music scene of the 1950s and 1960s, the show explores how love, resilience, and friendship shaped King's life and career.",
+    revisedDescription: "Set in the music scene of the 1950s and 1960s, the show explores how love, resilience, and friendship shaped King's life and career as she found her voice.",
+  },
+  {
+    source: "Roaring Camp Railroads", venue: "Santa Cruz Beach Boardwalk", title: "Santa Cruz Holiday Lights Train",
+    openingOnly: true,
+    blurb: "Ride through the streets of Santa Cruz on a vintage train strung with lights. Sing carols, sip hot cider, and meet Santa and his elves.",
+    description: "Vintage train cars strung with thousands of lights roll from the Santa Cruz Beach Boardwalk through city streets on a 60-minute round trip. Steve Bennett leads a holiday sing-along, and Santa and his elves visit while riders sip hot cider.",
+    revisedDescription: "The 60-minute round trip starts at the Santa Cruz Beach Boardwalk. Steve Bennett leads the carols, and Santa and his elves visit as riders sip hot cider.",
+    preview: "Ride through Santa Cruz on a vintage train strung with thousands of lights.",
+  },
+  {
+    source: "Opera San José", venue: "California Theatre", title: "Doctor Atomic",
+    blurb: "See John Adams's opera \"Doctor Atomic\" at the California Theatre. General Director Shawna Lucey leads this new production.",
+    description: "General Director Shawna Lucey leads a new production of John Adams's \"Doctor Atomic\" at the California Theatre.",
+    revisedDescription: "General Director Shawna Lucey leads a new production of John Adams's opera \"Doctor Atomic\" at the California Theatre.",
+  },
+  {
+    source: "Midpen Open Space", venue: "Bear Creek Redwoods Preserve", title: "Bear Creek Redwoods Preserve - Trail Maintenance: Lower Pete Siemens Trail & Cookie Exchange",
+    date: "2026-12-19", time: "9:30 AM", registration: "full",
+    blurb: "Help Midpen staff maintain the Lower Pete Siemens Trail in the northern part of the preserve. Work may extend to the Toad Hollow Trail.",
+    description: "Help Midpen staff maintain the Lower Pete Siemens Trail in the northern part of Bear Creek Redwoods Open Space Preserve. The crew may also work on the Toad Hollow Trail.",
+    revisedDescription: "Help Midpen staff maintain the Lower Pete Siemens Trail in northern Bear Creek Redwoods Open Space Preserve. The crew may also work on the Toad Hollow Trail.",
+  },
+  {
+    source: "Stanford Events", venue: "Memorial Church", title: "Ecumenical Christmas Eve Candlelight Service",
+    date: "2026-12-24", time: "8:00 PM",
+    blurb: "Celebrate Christmas Eve at Stanford Memorial Church with an ecumenical Christian service featuring candlelight and holiday music.",
+    description: "Stanford Memorial Church's ecumenical Christian service on Christmas Eve features candlelight and holiday music.",
+  },
+  {
+    source: "SJSU Events", venue: "Beethoven Center", title: "Beethoven Center Scholar Series: Dr. Nicholas Chong",
+    date: "2027-02-03", time: "5:00 PM", registration: "required",
+    blurb: "Listen as musicologist Nicholas Chong talks through his Beethoven research with center director Erica Buurman, then stay for the reception and open house.",
+    description: "Musicologist Nicholas Chong discusses his Beethoven research with the center's director, Erica Buurman. A reception and open house follow.",
+  },
+  {
+    source: "Midpen Open Space", venue: "Fremont Older Preserve", title: "Fremont Older Preserve - Trail Maintenance: Seven Springs Loop Trail (Winter '27)",
+    date: "2027-01-16", time: "9:30 AM", registration: "full",
+    blurb: "Help Midpen staff maintain a section of the Seven Springs Loop Trail at Fremont Older Preserve.",
+    description: "Help Midpen staff maintain a section of the Seven Springs Loop Trail at Fremont Older Open Space Preserve.",
+  },
+  {
+    source: "Stanford Events", venue: "Memorial Church", title: "Stanford Memorial Church Docent Tour",
+    blurb: "Tour Stanford Memorial Church with a docent and look closely at its stained glass windows, mosaics, and stone carvings.",
+    description: "Stanford Memorial Church is the physical heart of the campus, replete with stained glass windows, mosaics, and stone carvings.",
+    revisedDescription: "Tour Stanford Memorial Church at the heart of campus with a docent and examine its stained glass windows, mosaics, and stone carvings.",
+  },
+  {
+    source: "Ticketmaster", venue: "The Ritz", title: "Earlybirds Club",
+    date: "2027-02-27", time: "6:00 PM",
+    blurb: "Dance the evening away at Earlybirds Club, a party at The Ritz for women and gender-expansive folks.",
+    description: "Earlybirds Club is a dance party for women and gender-expansive people. It runs from 6 PM to 10 PM, leaving time for an early start the next day.",
+    revisedDescription: "Earlybirds Club, a dance party for women and gender-expansive people, runs from 6 to 10 PM at The Ritz.",
+  },
+  {
+    source: "San Jose Theaters", venue: "Center for the Performing Arts", title: "Star Wars: A New Hope [In Concert]",
+    blurb: "A live orchestra plays the score for \"Star Wars: A New Hope\" during Symphony San Jose's 25th anniversary season.",
+    description: "See \"Star Wars: A New Hope\" at the San Jose Center for the Performing Arts as part of Symphony San Jose's 25th anniversary season.",
+    revisedDescription: "See the film at the San Jose Center for the Performing Arts.",
+    preview: "A live orchestra plays the score for \"Star Wars: A New Hope\" during Symphony San Jose's 25th anniversary season.",
+  },
+  {
+    source: "Ticketmaster", venue: "The Ritz", title: "Grieves, Horrorshow, Street Sweepers",
+    date: "2027-03-05", time: "7:00 PM",
+    blurb: "See Grieves, Horrorshow, and Street Sweepers perform. The VIP package adds a meet-and-greet, a photo, and signed merchandise.",
+    description: "The VIP package includes 1 general admission ticket, a meet-and-greet with Grieves, a photo, and an exclusive piece of signed merchandise.",
+    revisedDescription: "The VIP package includes one general admission ticket, a meet-and-greet with Grieves, a photo, and an exclusive piece of signed merchandise.",
+    preview: "See Grieves, Horrorshow, and Street Sweepers perform.",
+  },
+  {
+    source: "Ticketmaster", venue: "San Jose Improv", title: "Taylor Tomlinson: Tries Out New Ideas",
+    registration: "full",
+    blurb: "Taylor Tomlinson tries out new material at San Jose Improv. Bring a valid ID to pick up tickets on hold.",
+    description: "Ticket delivery is on hold. To pick up your tickets, bring a valid ID to the box office on the night of the show.",
+    revisedDescription: "Taylor Tomlinson tries new material at San Jose Improv. Ticket delivery is on hold. Bring valid ID to the box office on show night to pick up tickets.",
+  },
+  {
+    source: "San Jose Theaters", venue: "California Theatre", title: "The San Jose Nutcracker",
+    blurb: "See New Ballet perform \"The San Jose Nutcracker\" in full at the California Theatre, with live music by Symphony San Jose.",
+    description: "The California Theatre hosts \"The San Jose Nutcracker\" as part of Symphony San Jose's 25th anniversary season.",
+    revisedDescription: "The production is part of the orchestra's 25th anniversary season.",
+    preview: "See New Ballet perform \"The San Jose Nutcracker\" in full at the California Theatre, with live music by Symphony San Jose.",
+  },
+  {
+    source: "City Newsletter", venue: "The Studio", title: "Don Ross & Julie Malía: Same Sky Album Concert",
+    date: "2027-01-16", time: "7:00 PM",
+    blurb: "Fingerstyle guitarists Don Ross and Julie Malía play music from their joint album \"Same Sky.\" Tickets are available through Stanford Live.",
+    description: "Fingerstyle guitarists Don Ross and Julie Malía perform music from their collaborative album \"Same Sky.\" Tickets are available through Stanford Live.",
+  },
+  {
+    source: "San Jose Theaters", venue: "California Theatre", title: "Concerto for Orchestra",
+    blurb: "Symphony San Jose's full orchestra performs \"Concerto for Orchestra\" as part of its 25th anniversary season.",
+    description: "Hear \"Concerto for Orchestra\" at the California Theatre as part of Symphony San Jose's 25th anniversary season.",
+    revisedDescription: "Symphony San Jose's full orchestra performs \"Concerto for Orchestra\" at the California Theatre as part of its 25th anniversary season.",
+  },
+  {
+    source: "City Newsletter", venue: "The Studio", title: "Jack West: Guitars on Life",
+    date: "2027-04-03", time: "7:00 PM",
+    blurb: "See guitarists Jack West and James Nash at The Studio. Ticketed shows are listed for 7 PM and 9 PM.",
+    description: "Guitarists Jack West and James Nash perform at The Studio. Stanford Live lists ticketed shows at 7 PM and 9 PM.",
+  },
+  {
+    source: "City Newsletter", venue: "Cagan Stadium", title: "Stanford Women's Lacrosse Home Opener vs. Stony Brook",
+    date: "2027-02-05", time: "6:00 PM",
+    blurb: "After reaching the NCAA quarterfinals for the first time, Stanford's women's lacrosse team hosts Stony Brook.",
+    description: "Stanford women's lacrosse opens its 2027 regular season at home against Stony Brook. Stanford is coming off its first NCAA quarterfinal appearance.",
+    revisedDescription: "The team is coming off its first appearance in the NCAA quarterfinals.",
+    preview: "Stanford women's lacrosse opens its 2027 regular season at home against Stony Brook.",
+  },
+  {
+    source: "City Newsletter", venue: "Maples Pavilion", title: "Stanford Women's Gymnastics Campus Day vs. North Carolina",
+    date: "2027-01-31", time: "2:00 PM",
+    blurb: "Watch Stanford host North Carolina in gymnastics. The \"Stanford Sticks Together\" meet honors faculty and staff.",
+    description: "Stanford hosts North Carolina for a Campus Day gymnastics meet honoring faculty and staff. The theme is \"Stanford Sticks Together.\"",
+    revisedDescription: "The meet honors faculty and staff with the theme \"Stanford Sticks Together.\"",
+    preview: "Stanford hosts North Carolina for a Campus Day gymnastics meet.",
+  },
+  {
+    source: "City Newsletter", venue: "Maples Pavilion", title: "Stanford Women's Gymnastics Kids' Night Out vs. Michigan",
+    date: "2027-01-08", time: "7:00 PM",
+    blurb: "Watch Stanford host Michigan in a gymnastics meet while kids enjoy face painting, hair glam, and a photo booth on the concourse.",
+    description: "The team opens the season at home against Michigan. Kids can enjoy face painting, hair glam, and a photo booth on the concourse.",
+    revisedDescription: "Kids can enjoy face painting, hair glam, and a photo booth on the concourse.",
+    preview: "Stanford opens the gymnastics season at home against Michigan.",
+  },
+  {
+    source: "City Newsletter", venue: "Maples Pavilion", title: "Stanford Women's Gymnastics Quad Meet and Senior Day",
+    date: "2027-03-14", time: "2:00 PM",
+    blurb: "Stanford hosts Sacramento State, Washington, and Arizona State in a four-team gymnastics meet honoring the seniors. Free T-shirts are available while supplies last.",
+    description: "Stanford hosts Sacramento State, Washington, and Arizona State for Senior Day. T-shirts are available while supplies last.",
+    revisedDescription: "Stanford hosts Sacramento State, Washington, and Arizona State in a Senior Day gymnastics meet. Free T-shirts are available while supplies last.",
+  },
+  {
+    source: "City Newsletter", venue: "Maples Pavilion", title: "Stanford Men's Basketball vs. St. Thomas",
+    date: "2026-12-22", time: "5:00 PM",
+    blurb: "Watch Stanford men's basketball host St. Thomas in the team's nonconference finale and last home game of 2026.",
+    description: "Stanford hosts St. Thomas in its nonconference finale, the final home game of 2026. Tickets are available for purchase.",
+    revisedDescription: "Tickets are available for purchase.",
+    preview: "Watch Stanford men's basketball host St. Thomas in the team's nonconference finale and last home game of 2026.",
+  },
+  {
+    source: "City Newsletter", venue: "Maples Pavilion", title: "Stanford Women's Gymnastics Pink Meet and Alumni Day vs. Cal",
+    date: "2027-02-06", time: "2:00 PM",
+    blurb: "Watch Stanford take on Cal in gymnastics, pick up a pink tote bag, and stay for post-meet selfies.",
+    description: "The home gymnastics meet against Cal includes a pink tote bag giveaway. Stay for selfies after the meet.",
+    revisedDescription: "Watch Stanford host Cal in gymnastics. The meet includes a pink tote bag giveaway and a chance to take selfies afterward.",
+  },
 ];
 
 // Only trim a closing sentence when the full text still says it. The
@@ -17577,8 +18394,17 @@ const REPEATED_PREVIEW_ENDINGS = [
 // The page folds descriptions that start like the preview. Keep the entire
 // description in the preview or give the two paragraphs distinct openings.
 function clarifyVisitPreviews(next) {
-  const { source, title, description, blurb } = next;
-  if (typeof description !== "string" || typeof blurb !== "string") return;
+  const { source, title, description } = next;
+  if (typeof description !== "string" || typeof next.blurb !== "string") return;
+  // Cached previews can still include the supply reminder. Trim it before
+  // matching the opening so a single pass also handles Friday Crafternoons.
+  for (const [publisher, venue, program, ending, sentence = ending] of REPEATED_PREVIEW_ENDINGS) {
+    if (source === publisher && next.venue === venue && title === program && next.blurb.endsWith(". " + ending)
+        && (description.startsWith(sentence) || description.includes(". " + sentence) || description.includes("! " + sentence))) {
+      next.blurb = next.blurb.slice(0, -ending.length - 1);
+    }
+  }
+  const { blurb } = next;
   // A retained description can be paired with its original cached preview.
   // Match the booking state too, including unresolved library signup conflicts.
   const pair = REVIEWED_PREVIEW_PAIRS.find(row => row.source === source && row.venue === next.venue
@@ -17600,12 +18426,6 @@ function clarifyVisitPreviews(next) {
     } else {
       next.description = pair.revisedDescription ?? description;
       next.blurb = pair.preview ?? next.description;
-    }
-  }
-  for (const [publisher, venue, program, ending, sentence = ending] of REPEATED_PREVIEW_ENDINGS) {
-    if (source === publisher && next.venue === venue && title === program && blurb.endsWith(". " + ending)
-        && (description.startsWith(sentence) || description.includes(". " + sentence) || description.includes("! " + sentence))) {
-      next.blurb = blurb.slice(0, -ending.length - 1);
     }
   }
   if (source === "Palo Alto City Library" && next.venue === "Children's Library" && title === "Pokémon Club"

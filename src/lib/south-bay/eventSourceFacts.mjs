@@ -1362,7 +1362,7 @@ const CORRECTIONS = [
     url: "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
     facts: {
       description: "The San Jose Sharks host the Toronto Maple Leafs at SAP Center for the Next Gen game. The team lists a Sharkie plush keychain giveaway.",
-      blurb: "Watch the Sharks play the Toronto Maple Leafs at SAP Center.",
+      blurb: "The San Jose Sharks host the Toronto Maple Leafs at SAP Center for the Next Gen game. The team lists a Sharkie plush keychain giveaway.",
     },
     appendAttendanceNote: SHARKS_BREAKAWAY_TICKET_NOTE,
   },
@@ -1371,7 +1371,7 @@ const CORRECTIONS = [
     url: "https://www.sapcenter.com/events/detail/sharks-vs-kings-34",
     facts: {
       description: "The San Jose Sharks host the Washington Capitals at SAP Center on Sharks x Love Island night. The team lists a themed tote bag giveaway.",
-      blurb: "Watch the San Jose Sharks play the Washington Capitals on Sharks x Love Island night.",
+      blurb: "The San Jose Sharks host the Washington Capitals at SAP Center on Sharks x Love Island night. The team lists a themed tote bag giveaway.",
     },
     appendAttendanceNote: SHARKS_BREAKAWAY_TICKET_NOTE,
   },
@@ -1380,7 +1380,7 @@ const CORRECTIONS = [
     url: "https://www.sapcenter.com/events/detail/sharks-vs-kings-35",
     facts: {
       description: "The San Jose Sharks host the New York Rangers at SAP Center on First Responders Appreciation night.",
-      blurb: "Watch the Sharks play the New York Rangers on First Responders Appreciation night.",
+      blurb: "The San Jose Sharks host the New York Rangers at SAP Center on First Responders Appreciation night.",
     },
     appendAttendanceNote: SHARKS_BREAKAWAY_TICKET_NOTE,
   },
@@ -2617,7 +2617,7 @@ const CORRECTIONS = [
     ["2027-01-09", "2:30 PM", "florida-state-hi4lxi", {
       title: "Nerdball Night: Stanford Men's Basketball vs. Florida State",
       description: "Stanford hosts Florida State at Maples Pavilion for Nerdball Night.",
-      blurb: "Watch Stanford face Florida State on Nerdball Night at Maples Pavilion.",
+      blurb: "Stanford hosts Florida State at Maples Pavilion for Nerdball Night.",
     }],
   ].map(([date, time, slug, promotion]) => {
     const url = `https://tickets.gostanford.com/events/mens-basketball-vs-${slug}`;
@@ -5733,8 +5733,8 @@ const CORRECTIONS = [
       ongoing: true, startDate: "2026-11-21",
       endDate: event.source === "Children's Discovery Museum" && event.endDate ? event.endDate : "2027-01-10",
       time: null, endTime: null, cost: "paid", costNote: "Included with museum admission",
-      description: "The indoor skating exhibit is next to TapeScape in the Traveling Exhibit Hall and is available during museum hours.",
-      blurb: "Skate indoors in socks at the Children's Discovery Museum's iceless rink, open during museum hours.",
+      description: "The rink is next to TapeScape in the Traveling Exhibit Hall and is open during museum hours.",
+      blurb: "Skate in socks at the Children's Discovery Museum's indoor iceless rink.",
     }),
   },
   // The museum lists 9:30 AM doors, three countdowns and a paid ticket link.
@@ -5745,7 +5745,7 @@ const CORRECTIONS = [
     facts: {
       url: "https://www.cdm.org/event/noon-years-eve/",
       time: "12:00 PM", endTime: null, cost: "paid", kidFriendly: true,
-      description: "Ball drops take place at noon, 1 PM, and 2 PM.",
+      description: "Ring in the new year at the Children's Discovery Museum with ball drops at noon, 1 PM, and 2 PM.",
       blurb: "Ring in the new year at the Children's Discovery Museum with ball drops at noon, 1 PM, and 2 PM.",
     },
     appendAttendanceNote: "Doors open at 9:30 AM. Buy museum admission through the event page.",
@@ -5760,8 +5760,8 @@ const CORRECTIONS = [
     facts: {
       url: "https://www.cdm.org/event/el-dia-de-los-tres-reyes-magos/",
       time: "10:00 AM", endTime: "3:30 PM", cost: null, kidFriendly: true,
-      description: "Celebrate Three Kings Day with singing, dance, hands-on art, a Three Kings meet-and-greet, and a Rosca de Reyes tasting.",
-      blurb: "Celebrate Three Kings Day at the Children's Discovery Museum with live performances, hands-on art, and a Rosca de Reyes tasting.",
+      description: "Celebrate Three Kings Day with live singing and dancing, hands-on art, a Three Kings meet-and-greet, and a Rosca de Reyes tasting.",
+      blurb: "Celebrate Three Kings Day with live singing and dancing, hands-on art, a Three Kings meet-and-greet, and a Rosca de Reyes tasting.",
     },
   },
   // The museum calendar shows the date. The event detail supplies the hours.
@@ -5773,7 +5773,7 @@ const CORRECTIONS = [
     facts: {
       time: "10:00 AM", endTime: "3:30 PM", cost: null, kidFriendly: true,
       description: "Children and families can explore Chinese and Vietnamese Lunar New Year traditions through live performances and hands-on activities.",
-      blurb: "Celebrate Lunar New Year with live performances and hands-on activities at the Children's Discovery Museum.",
+      blurb: "Children and families can explore Chinese and Vietnamese Lunar New Year traditions through live performances and hands-on activities.",
     },
   },
   // The museum rescheduled Nowruz and extended it by an hour. Correct
@@ -7014,8 +7014,8 @@ const CORRECTIONS = [
     facts: {
       title: "Joseph and the Amazing Technicolor Dreamcoat",
       url: "https://losaltosstage.org/joseph/",
-      description: "Los Altos Stage Company presents Andrew Lloyd Webber and Tim Rice's musical for the whole family.",
-      blurb: "See Andrew Lloyd Webber and Tim Rice's family musical at Bus Barn Theater.",
+      description: "Los Altos Stage Company presents Andrew Lloyd Webber and Tim Rice's family musical at Bus Barn Theater.",
+      blurb: "Los Altos Stage Company presents Andrew Lloyd Webber and Tim Rice's family musical at Bus Barn Theater.",
       sourceAudiences: ["Families"],
       audienceAge: "all",
       kidFriendly: true,
