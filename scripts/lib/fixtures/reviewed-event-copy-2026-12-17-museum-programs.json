@@ -1,0 +1,74 @@
+{
+  "baseRevision": "2ac4cfa64d455c98a8e3eca18d34168f33d59a03",
+  "cases": [
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "refreshed": "Visitors who wear a festive holiday sweater get $2 off admission. The museum also has an iceless skating rink, pop-up activities and gingerbread houses as part of Discover the Holidays.",
+      "reviewed": "Visitors who wear a festive holiday sweater get $2 off admission. Discover the Holidays also features an iceless skating rink, pop-up activities, and gingerbread houses.",
+      "events": [
+        {
+          "id": "inbound-464a6c7e25de73b9",
+          "title": "Festive Sweater Day at the Children's Discovery Museum",
+          "venue": "Children's Discovery Museum of San Jose",
+          "url": "https://www.cdm.org/recurring-event/discover-the-holidays-at-the-purple-museum/",
+          "date": "2026-12-18",
+          "time": "9:30 AM",
+          "endTime": "1:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "refreshed": "Meet Orbital Escape 37163, a student-led robotics team, and watch a robot demonstration. Team members explain how they design, build and program their competition robot.",
+      "reviewed": "Meet Orbital Escape 37163, a student-led robotics team, and watch a robot demonstration. Team members explain how they design, build, and program their competition robot.",
+      "events": [
+        {
+          "id": "inbound-40da3c5827c57adf",
+          "title": "Meet the Orbital Escape Robotics Team",
+          "venue": "Children's Discovery Museum of San Jose",
+          "url": "https://www.cdm.org/event/orbital-escape-robotics/",
+          "date": "2026-12-19",
+          "time": "10:00 AM",
+          "endTime": "12:00 PM"
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "refreshed": "Daytime New Year's celebration for kids with live performances by Choo Choo Soul, crown decorating, glitter tattoos, a live DJ and baby rave. Confetti countdowns are at 12, 1 and 2 pm.",
+      "reviewed": "Kids can decorate crowns and get glitter tattoos at this daytime New Year's Eve party. The lineup includes live performances by Choo Choo Soul, a live DJ, and a baby rave. Confetti countdowns take place at 12 PM, 1 PM, and 2 PM.",
+      "events": [
+        {
+          "id": "inbound-8c42a8942e5e32a9",
+          "title": "Noon Year's Eve Party",
+          "venue": "Children's Discovery Museum of San Jose",
+          "url": "https://www.cdm.org/event/noon-years-eve/",
+          "date": "2026-12-31",
+          "time": "9:30 AM",
+          "endTime": null
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "refreshed": "Storytime reading of 'Here Comes Jack Frost' by Kazuna Kahara, about a lonely boy who befriends Jack Frost.",
+      "reviewed": "Listen to a reading of Kazuna Kahara's \"Here Comes Jack Frost,\" about a lonely boy who befriends Jack Frost.",
+      "events": [
+        {
+          "id": "inbound-78fc07eaefb67d1e",
+          "title": "All Ages Storytime: Here Comes Jack Frost",
+          "venue": "Brandenburg Theatre",
+          "url": "https://www.cdm.org/recurring-event/all-ages-storytime/",
+          "date": "2026-12-22",
+          "time": "11:30 AM",
+          "endTime": null,
+          "attendanceNote": "Included with museum admission."
+        }
+      ]
+    }
+  ]
+}

@@ -13372,6 +13372,26 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "The museum also has an iceless skating rink, pop-up activities and gingerbread houses as part of Discover the Holidays.",
+        "Discover the Holidays also features an iceless skating rink, pop-up activities, and gingerbread houses.",
+      ],
+      [
+        "Team members explain how they design, build and program their competition robot.",
+        "Team members explain how they design, build, and program their competition robot.",
+      ],
+      [
+        "Daytime New Year's celebration for kids with live performances by Choo Choo Soul, crown decorating, glitter tattoos, a live DJ and baby rave.",
+        "Kids can decorate crowns and get glitter tattoos at this daytime New Year's Eve party. The lineup includes live performances by Choo Choo Soul, a live DJ, and a baby rave.",
+      ],
+      [
+        "Confetti countdowns are at 12, 1 and 2 pm.",
+        "Confetti countdowns take place at 12 PM, 1 PM, and 2 PM.",
+      ],
+      [
+        "Storytime reading of 'Here Comes Jack Frost' by Kazuna Kahara, about a lonely boy who befriends Jack Frost.",
+        "Listen to a reading of Kazuna Kahara's \"Here Comes Jack Frost,\" about a lonely boy who befriends Jack Frost.",
+      ],
       ["shelter pets including dogs, cats, and rabbits.", "shelter pets, including dogs, cats, and rabbits."],
       ["Fans are invited to bring a new, unwrapped toy (newborn to 12 years old) to donate at the door.",
         "At the door, fans can donate a new, unwrapped toy for a child age 12 or younger."],
@@ -16364,6 +16384,13 @@ function trimLibraryPreviews(next) {
 // distinct lead when the preview adds information. Match both current texts
 // so revised programs, speakers and interpretation options pass through.
 const REVIEWED_PREVIEW_PAIRS = [
+  {
+    source: "The Tech Interactive", venue: "The Tech Interactive", title: "Dune: Part Three",
+    blurb: "Watch Dune: Part Three on the big screen, following Emperor Paul Atreides as old allies return and new threats emerge.",
+    description: "Emperor Paul Atreides faces the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, he gets drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As rebellion brews and enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.",
+    preview: "Watch \"Dune: Part Three\" on the big screen as Emperor Paul Atreides faces the consequences of his reign.",
+    revisedDescription: "Old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, Paul is drawn into a conspiracy with Chani at its center. As rebellion brews and enemies close in, he must confront the true cost of power and the fate of those he loves most.",
+  },
   {
     source: "City Newsletter", venue: "Maples Pavilion", title: "Stanford Men's Basketball vs. San Jose State – Holiday Toy Drive",
     blurb: "Watch Stanford host San Jose State and bring a new, unwrapped toy for ages newborn to 12 to donate at the door.",
