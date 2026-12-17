@@ -119,6 +119,18 @@ export function libraryEventCategory(event, entities, inferred) {
   // library tags to agree. Open LEGO play, for example, can carry either
   // a craft tag or a STEM tag.
   if (inferred === "family") {
+    // These programs mention children in the attendance rules.
+    // https://sccl.bibliocommons.com/events/697025281e64afd01e559e3b
+    // https://sccl.bibliocommons.com/events/6934d94204caba2f00d3a3de
+    if (only === "Crafts, Maker, & DIY" && /^(?:Sunday CrafterNoon|Mend with Friends)$/i.test(title)) return "arts";
+    // https://sjpl.bibliocommons.com/events/6b18ba9d14ad16002cb97bb6
+    // https://sjpl.bibliocommons.com/events/6a405cd36db61d2800988012
+    if (only === "Crafts & Hobbies" && /^(?:Thread & Tea Society|Crochet Together)$/i.test(title)) return "arts";
+    // East San José's weekly needlework meetup is like Vineland's Knit & Crochet Club.
+    // https://sjpl.bibliocommons.com/events/6a655635f494c55649eb2df0
+    if (only === "Crafts & Hobbies"
+        && title.replace(/\s*\/\s*/g, "/") === "Knitting/Crocheting/Tatting/Bobbin Lace Club") return "community";
+
     // https://sjpl.bibliocommons.com/events/695476bebbe7a1f3ba645415
     // https://sjpl.bibliocommons.com/events/690e9a3d9b8793410094b850
     // https://sjpl.bibliocommons.com/events/6aff9a63c58b38184c07e966
@@ -169,6 +181,8 @@ export function libraryEventCategory(event, entities, inferred) {
   // Cupertino files its holiday film screening under Entertainment & Recreation.
   if (only === "Entertainment & Recreation" && /^(?:Winter )?Holiday Movie:\s*\S/i.test(title)) return "arts";
   if (only === "Arts & Crafts" || only === "Writing & Poetry") return "arts";
+  // https://sccl.bibliocommons.com/events/6afc84ef4896360041d208ee
+  if (only === "Arts & Culture" && /^Poetry Workshop$/i.test(title)) return "arts";
   if (types.includes("Crafts, Maker, & DIY") && types.every(t => t === "Crafts, Maker, & DIY" || t === "Arts & Culture")
       && /^(?:Crafter Dark:|Watercolor Workshop\b)/i.test(title)) return "arts";
   // SJPL adds holiday tags to these workshops. Keep mixed STEAM sessions separate.

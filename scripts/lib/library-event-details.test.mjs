@@ -141,6 +141,29 @@ test("library subjects separate a family game from lessons for children and care
   assert.equal(category("A Look into the Night Sky", ["Health & Science"], "Storytime.", "family"), "family");
 });
 
+test("library craft sessions, a needlework meetup and a poetry workshop follow their single subject", () => {
+  const hobby = "Crafts & Hobbies";
+  const diy = "Crafts, Maker, & DIY";
+  for (const [title, subject, inferred, expected] of [
+    ["Sunday CrafterNoon", diy, "family", "arts"],
+    ["Mend with Friends", diy, "family", "arts"],
+    ["Thread & Tea Society", hobby, "family", "arts"],
+    ["Crochet Together", hobby, "family", "arts"],
+    ["Knitting/Crocheting/Tatting/Bobbin Lace Club", hobby, "family", "community"],
+    ["Knitting / Crocheting / Tatting / Bobbin Lace Club", hobby, "family", "community"],
+    ["Poetry Workshop", "Arts & Culture", "education", "arts"],
+  ]) {
+    const eventTypes = {
+      subject: { name: subject }, extra: { name: "STEAM" }, other: { name: "Games & Family Entertainment" },
+    };
+    const category = (...typeIds) => libraryEventCategory({ definition: { title, typeIds } }, { eventTypes }, inferred);
+    assert.equal(category("subject"), expected, title);
+    assert.equal(category("subject", "extra"), inferred, title);
+    assert.equal(category("other"), inferred, title);
+    assert.equal(category("subject", "missing"), inferred, title);
+  }
+});
+
 test("children's art projects keep their craft subject without reclassifying mixed programs", () => {
   const hobby = "Crafts & Hobbies";
   const diy = "Crafts, Maker, & DIY";
