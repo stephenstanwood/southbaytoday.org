@@ -26,8 +26,9 @@ const clubsConcertsAndGames = JSON.parse(readFileSync(new URL("./fixtures/review
 const libraryAndOutings = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-library-and-outings.json", import.meta.url)));
 const afternoonPrograms = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-afternoon-programs.json", import.meta.url)));
 const listingDetails = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-listing-details.json", import.meta.url)));
+const readingAndFamilyPrograms = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-reading-and-family-programs.json", import.meta.url)));
 const december17Listings = [...libraryAndCampus, ...workshopsAndPerformances, ...libraryPrograms, ...december17Sessions, ...outingsAndPerformances, ...marketsAndPrograms, ...talksAndFamilyPrograms, ...classesAndShows, ...clubsConcertsAndGames, ...libraryAndOutings];
-for (const { event, reviewed, cached = event.blurb } of [...decemberWorkshops, ...december17Listings, ...afternoonPrograms, ...listingDetails]) {
+for (const { event, reviewed, cached = event.blurb } of [...decemberWorkshops, ...december17Listings, ...afternoonPrograms, ...listingDetails, ...readingAndFamilyPrograms]) {
   test("preserve attendance and visible details after refresh for " + event.title + (event.time ? " at " + event.time : ""), () => {
     const expected = { ...event, ...reviewed };
     const result = polishReviewedEventCopy(Object.freeze(event));
@@ -85,7 +86,7 @@ test("December 17 previews follow current program details and booking notes", ()
 });
 
 test("trimmed introductions preserve audience cues in the description on the next refresh", () => {
-  for (const { event, reviewed } of [...talksAndFamilyPrograms, ...classesAndShows, ...clubsConcertsAndGames, ...libraryAndOutings, ...afternoonPrograms, ...listingDetails]) {
+  for (const { event, reviewed } of [...talksAndFamilyPrograms, ...classesAndShows, ...clubsConcertsAndGames, ...libraryAndOutings, ...afternoonPrograms, ...listingDetails, ...readingAndFamilyPrograms]) {
     assert.equal(classifyAudienceAge({ ...event, ...reviewed }), classifyAudienceAge(event), event.title);
   }
 });
@@ -119,6 +120,58 @@ test("afternoon programs keep the latest booking details, access instructions an
       if (change.description) assert.equal(result.description, updated.description, event.title);
     }
   }
+});
+
+test("reading and family programs keep published signup instructions through the full copy pass", () => {
+  for (const { event, reviewed } of readingAndFamilyPrograms) {
+    const expected = { ...event, ...reviewed };
+    // The general cleaner hyphenates "first come, first served" before the
+    // library copy pass restores the wording for seating and session order.
+    const cleaned = { ...event, description: polishDescription(event.description) };
+    if (event.attendanceNote) cleaned.attendanceNote = polishAttendanceNote(event.attendanceNote);
+    const refreshed = polishReviewedEventCopy(applyVerifiedEventFacts(cleaned));
+    assert.deepEqual(registrationAtPublication(refreshed, Date.parse("2026-12-17T21:08:22Z")), expected);
+    assert.deepEqual(applyVerifiedEventFacts(expected), expected);
+    if (event.attendanceNote && event.description.includes(event.attendanceNote)) {
+      assert.ok(expected.description.includes(event.attendanceNote), event.title);
+    }
+    for (const change of [
+      { source: "Another publisher" }, { blurb: "New preview." }, { description: "New program details." },
+      { registration: event.registration === "required" ? "closed" : "required" },
+      ...(event.attendanceNote ? [{ attendanceNote: "New instructions." }] : []),
+    ]) {
+      const updated = { ...event, ...change };
+      const result = polishReviewedEventCopy(updated);
+      assert.equal(result.blurb, updated.blurb, event.title);
+      assert.equal(result.description, updated.description, event.title);
+    }
+  }
+});
+
+test("updated library limits, translations and meeting instructions survive shorter introductions", () => {
+  const entry = title => readingAndFamilyPrograms.find(row => row.event.title === title);
+  for (const [title, start] of [
+    ["Mini Makers", " To request accommodations"],
+    ["Low-Intermediate English (ELL) / Inglés de nivel intermedio bajo (ELL)", " Un docente"],
+    ["Everyone Can Create: Beginning Stop-Motion Animation", " All four December classes"],
+    ["Discuss Use of the Space at the Former Blue Pheasant Restaurant", " If you can't attend"],
+  ]) {
+    const { event, reviewed } = entry(title);
+    const offset = event.description.indexOf(start);
+    assert.ok(offset > 0, title);
+    const suffix = event.description.slice(offset);
+    assert.ok(reviewed.description.endsWith(suffix), title);
+    const change = row => ({ ...row, description: row.description.replace(suffix, " Updated details.") });
+    assert.deepEqual(polishReviewedEventCopy(change(event)), change({ ...event, ...reviewed }));
+  }
+  const { event, cached } = entry("Mini Makers");
+  const fewer = { ...event, blurb: cached, description: event.description.replace("30 children", "24 children") };
+  const result = polishReviewedEventCopy(fewer);
+  assert.equal(result.description, fewer.description);
+  assert.match(result.blurb, /Up to 24 children/);
+  const trivia = entry("Family Trivia Day").event;
+  const changed = { ...trivia, description: trivia.description.replace("2–6 people", "2–4 people") };
+  assert.deepEqual(polishReviewedEventCopy(changed), changed);
 });
 
 test("shortened previews preserve updated translations, pickup details and session times", () => {
