@@ -636,6 +636,28 @@ test("December 15 agendas distinguish a future discussion request and give Cuper
   }
 });
 
+test("the December 15 summaries keep the evening start and the request for a later discussion", () => {
+  const cupertino = { cityId: "cupertino" };
+  const original = "The Cupertino City Council has an amended regular meeting scheduled for December 15, 2026, with a 6:45 start listed on the agenda.";
+  const cached = "The amended agenda for the Cupertino City Council's December 15, 2026, regular meeting lists a 6:45 start.";
+  const reviewed = polishCivicCopy(original, cupertino);
+  assert.equal(reviewed, cached.replace("6:45", "6:45 PM"));
+  assert.equal(polishCivicCopy(cached, cupertino), reviewed);
+  assert.equal(polishCivicCopy(reviewed, cupertino), reviewed);
+  for (const changed of [cached.replace("15,", "22,"), cached.replace("6:45", "6:15"), cached.replace("6:45", "6:45 AM")]) {
+    assert.equal(polishCivicCopy(changed, cupertino), changed);
+  }
+
+  const santaClara = { cityId: "santa-clara" };
+  const agenda = "The Santa Clara City Council and its Stadium Authority Board are scheduled to meet jointly on December 15, 2026, with a closed session at 5:30 PM and the regular joint meeting at 7:00 PM. The agenda includes a closed-session property negotiation, a retirement commendation for the City Librarian, several contract and budget items, and proposals on detention center and data center moratoriums and the 49ers stadium lease.";
+  const clarified = polishCivicCopy(agenda, santaClara);
+  assert.match(clarified, /temporary moratorium on detention centers.*49ers' stadium lease/);
+  assert.match(clarified, /Mayor Hardy asked.*future.*data center/);
+  assert.equal(polishCivicCopy(clarified, santaClara), clarified);
+  const later = agenda.replace("15,", "22,").replace("49ers stadium", "49ers' stadium");
+  assert.equal(polishCivicCopy(later, santaClara), later);
+});
+
 test("cached December property topics distinguish the building, budget and negotiating parties", () => {
   const paloAlto = { cityId: "palo-alto" };
   const santaClara = { cityId: "santa-clara" };
@@ -652,6 +674,18 @@ test("cached December property topics distinguish the building, budget and negot
   assert.match(office, /office building at 1900 Embarcadero Road for \$11,900,000 plus typical closing costs/);
   assert.match(office, /New Laboratory and Environmental Services Building project/);
   assert.equal(polishCivicTopic(office, paloAlto), office);
+  const refreshed = "Property purchase: the council is asked to authorize a purchase agreement for 1900 Embarcadero Road at $11,900,000 plus typical closing costs, for the New Laboratory and Environmental Services Building project, with a related FY 2027 budget change in the Wastewater Treatment Fund.";
+  const corrected = polishCivicTopic(refreshed, paloAlto);
+  assert.match(corrected, /office building at 1900 Embarcadero Road for \$11,900,000 plus typical closing costs/);
+  assert.match(corrected, /wastewater treatment plant staff/);
+  assert.match(corrected, /FY 2027.*Wastewater Treatment Fund.*New Laboratory and Environmental Services Building project/);
+  assert.equal(polishCivicTopic(corrected, paloAlto), corrected);
+  assert.equal(polishCivicTopic(refreshed, santaClara), refreshed);
+  assert.equal(polishCivicTopic(refreshed.replace("11,900,000", "12,100,000"), paloAlto), corrected.replace("11,900,000", "12,100,000"));
+  for (const changed of [refreshed.replace("1900", "1902"), refreshed.replace("FY 2027", "FY 2028")]) {
+    assert.equal(polishCivicTopic(changed, paloAlto), changed);
+  }
+
   const other = purchase.replace("1900", "1902");
   assert.equal(polishCivicTopic(other, paloAlto), other);
 

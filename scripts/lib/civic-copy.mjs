@@ -73,11 +73,15 @@ export function polishCivicModifiers(text, { cityId } = {}) {
 
 export function polishCivicCopy(text, { cityId } = {}) {
   if (cityId === "santa-clara" && typeof text === "string") {
-    // Dec. 15 agenda items 5 and 8, https://www.docketcity.com/ca/santa-clara/meeting/531312
+    // Dec. 15 agenda, including request 26-1330, https://www.docketcity.com/ca/santa-clara/meeting/531312
     text = text.replaceAll("Levi’s Stadium", "Levi's Stadium")
       .replace("and the 49ers stadium lease.", "and the 49ers' stadium lease.")
       .replace("The agenda includes proposed moratoriums on detention centers and data centers, an amendment to the 49ers stadium lease deadline, and several contracts and updates for city projects.",
         "The council was asked to consider a temporary moratorium on detention centers. Mayor Hardy requested a future discussion of a 45-day moratorium on new data center development. The agenda also listed a proposed change to a 49ers stadium lease deadline and several city contracts.");
+    if (text.includes("December 15, 2026")) {
+      text = text.replace("and proposals on detention center and data center moratoriums and the 49ers' stadium lease.",
+        "a proposed temporary moratorium on detention centers, and a proposed amendment to the 49ers' stadium lease. Mayor Hardy asked for a future discussion of a possible moratorium on new data center development.");
+    }
   }
   if (cityId === "cupertino" && typeof text === "string") {
     // Amended meeting notice, https://www.docketcity.com/ca/cupertino/meeting/531347
@@ -87,6 +91,8 @@ export function polishCivicCopy(text, { cityId } = {}) {
         "The amended agenda for the Cupertino City Council's $1, regular meeting lists a $2 start for the televised session at Cupertino Community Hall.")
       .replace(/^The Cupertino City Council has an amended regular meeting scheduled for (\w+ \d{1,2}, \d{4}), with a (\d{1,2}:\d{2}(?: [AP]M)?) start listed on the agenda\./,
         "The amended agenda for the Cupertino City Council's $1, regular meeting lists a $2 start.")
+      .replace("December 15, 2026, regular meeting lists a 6:45 start.",
+        "December 15, 2026, regular meeting lists a 6:45 PM start.")
       .replace("televised session at Cupertino Community Hall. The published agenda lists a Consent Calendar of",
         "televised session at Cupertino Community Hall. It includes a consent calendar of")
       .replace(/The agenda was amended on (\d{1,2}\/\d{1,2}\/\d{4}) to add attachments and an additional item\./,
@@ -570,6 +576,12 @@ export function polishCivicTopic(text, options) {
         /^(?:Authorization|The agenda lists a request for authorization) to negotiate and execute a purchase agreement for 1900 Embarcadero Road (?:for|at) (\$[\d,]+ plus typical closing costs)(?:, for the new Laboratory and Environmental Services Building, with a Wastewater Treatment Fund budget amendment|\. The proposed purchase is for the new Laboratory and Environmental Services Building\. The item also includes a Wastewater Treatment Fund budget amendment)\.$/,
         "City staff sought authority to negotiate and sign an agreement to buy the office building at 1900 Embarcadero Road for $1. " +
           "The proposed Wastewater Treatment Fund amendment would increase the budget for the New Laboratory and Environmental Services Building project to help pay for the purchase.",
+      )
+      .replace(
+        // The refreshed item puts the project next to the price. It names the budget line.
+        /^Property purchase: the council is asked to authorize a purchase agreement for 1900 Embarcadero Road at (\$[\d,]+ plus typical closing costs), for the New Laboratory and Environmental Services Building project, with a related FY 2027 budget change in the Wastewater Treatment Fund\.?$/i,
+        "Staff asked the council for authority to negotiate and sign an agreement to buy the office building at 1900 Embarcadero Road for $1. " +
+          "The offices would house wastewater treatment plant staff. To help pay for the purchase, the proposed FY 2027 Wastewater Treatment Fund amendment would add money to the New Laboratory and Environmental Services Building project.",
       )
       .replace(/a five-year, not-to-exceed (\$[\d,]+) tree pruning and removal contract with West Coast Arborists, Inc\./,
         "a five-year contract of up to $1 with West Coast Arborists, Inc., for tree pruning and removal")

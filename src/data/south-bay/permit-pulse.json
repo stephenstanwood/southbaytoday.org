@@ -1,18 +1,18 @@
 {
   "cities": {
     "san-jose": {
-      "generatedAt": "2026-12-17T04:11:40.724Z",
+      "generatedAt": "2026-12-17T13:11:42.391Z",
       "city": "San Jose",
       "source": "data.sanjoseca.gov",
       "sourceUrl": "https://data.sanjoseca.gov/dataset/last-30-days-building-permits",
       "windowDays": 7,
-      "dateRange": "Dec 9 – Dec 16",
+      "dateRange": "Dec 10 – Dec 17",
       "stats": {
-        "total": 378,
-        "notable": 26,
-        "newUnits": 7,
-        "aduPermits": 7,
-        "totalValuation": 24002304
+        "total": 386,
+        "notable": 28,
+        "newUnits": 10,
+        "aduPermits": 9,
+        "totalValuation": 24444331
       },
       "permits": [
         {
@@ -25,6 +25,18 @@
           "valuation": 888046,
           "units": 1,
           "issueDate": "2026-12-10",
+          "subtype": "Single-Family"
+        },
+        {
+          "id": "2026-150989-RS",
+          "address": "2235 Francisco Palou Ct",
+          "category": "residential-new",
+          "categoryLabel": "New Home",
+          "workType": "New Construction",
+          "description": "Build a New Single-Family Residence",
+          "valuation": 431381,
+          "units": 1,
+          "issueDate": "2026-12-15",
           "subtype": "Single-Family"
         },
         {
@@ -64,6 +76,18 @@
           "subtype": "ADU   Accessory Dwelling Unit"
         },
         {
+          "id": "2026-133731-RS",
+          "address": "659 Undajon Dr #2",
+          "category": "residential-new",
+          "categoryLabel": "Accessory Dwelling Unit",
+          "workType": "New Construction",
+          "description": "Garage Conversion to JADU",
+          "valuation": 70368,
+          "units": 1,
+          "issueDate": "2026-12-15",
+          "subtype": "ADU   Accessory Dwelling Unit"
+        },
+        {
           "id": "2026-113662-RS",
           "address": "1405 Flickinger Av #2",
           "category": "residential-new",
@@ -100,40 +124,16 @@
           "subtype": "ADU   Accessory Dwelling Unit"
         },
         {
-          "id": "2026-151685-CI",
-          "address": "3155 Olsen Dr",
-          "category": "commercial-large",
-          "categoryLabel": "Commercial Project",
-          "workType": "Tenant Improvement",
-          "description": "PNC Bank Tenant Improvement",
-          "valuation": 1900000,
-          "units": 0,
-          "issueDate": "2026-12-14",
-          "subtype": "Office"
-        },
-        {
-          "id": "2026-150984-CI",
-          "address": "925 Blossom Hill Rd",
-          "category": "commercial-large",
-          "categoryLabel": "Commercial Project",
-          "workType": "Tenant Improvement",
-          "description": "POP MART TI #1583",
-          "valuation": 688325,
-          "units": 0,
-          "issueDate": "2026-12-14",
-          "subtype": "Retail"
-        },
-        {
-          "id": "2026-151404-CI",
-          "address": "1887 Matrix Bl",
-          "category": "commercial-large",
-          "categoryLabel": "Commercial Project",
-          "workType": "ReRoof",
-          "description": "Commercial/Industrial Reroof",
-          "valuation": 304220,
-          "units": 0,
-          "issueDate": "2026-12-14",
-          "subtype": "Commercial/Industrial"
+          "id": "2026-126934-RS",
+          "address": "10150 Lyndale Av #2",
+          "category": "residential-new",
+          "categoryLabel": "Accessory Dwelling Unit",
+          "workType": "New Construction",
+          "description": "Unit 2 Garage Conversion to JADU",
+          "valuation": 37119,
+          "units": 1,
+          "issueDate": "2026-12-15",
+          "subtype": "ADU   Accessory Dwelling Unit"
         }
       ]
     }
