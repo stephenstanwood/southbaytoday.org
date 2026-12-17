@@ -159,7 +159,8 @@ test("generate-events records input snapshots on every run, strict or not", () =
   assert.ok(measured !== -1, "inputHealth must be computed unconditionally");
   assert.ok(strictBranch !== -1, "strict mode must still gate the abort-before-overwrite");
   assert.ok(measured < strictBranch, "inputHealth must be measured before the strict gate");
-  const official = generator.indexOf("const { health } = readOfficialEventSnapshot({");
+  const official = generator.indexOf("= readOfficialEventSnapshot({");
   assert.ok(official > measured && official < strictBranch, "official inputs must also be measured before the strict gate");
+  assert.match(generator, /settled\[index\] = await settleEventSource\(sources\[index\], official\)/);
   assert.doesNotMatch(generator, /SBT_USE_OFFICIAL_EVENT_SNAPSHOT/, "every caller must consume and record the official snapshot without opting in");
 });

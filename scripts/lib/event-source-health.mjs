@@ -147,6 +147,7 @@ export function buildSourceHealth(sourceDefinitions, settledResults) {
       status: count > 0 ? "ok" : "empty",
       count,
       dateCounts: datedEventCounts(events),
+      ...(result.observedAt ? { observedAt: result.observedAt } : {}),
       error: null,
     };
   });
@@ -211,10 +212,16 @@ export function retainFailedOptionalSources(sourceDefinitions, settledResults, p
       return end >= today;
     });
     if (!events.length) return result;
-    const from = previousHealth.get(source.id)?.retainedFrom || previous?.generatedAt;
+    const previousSource = previousHealth.get(source.id);
+    const from = previousSource?.retainedFrom || previousSource?.observedAt || previous?.generatedAt;
     // Do not invent a verification date for an untraceable cache.
     if (!Number.isFinite(Date.parse(from))) return result;
-    return { ...result, retained: { events: events.map((event) => ({ ...event })), from } };
+    return {
+      ...result,
+      retained: { events: events.map((event) => ({ ...event })), from },
+      ...(previousSource?.observedAt || previousSource?.lastLiveDateCounts
+        ? { lastLiveDateCounts: lastLiveDateCounts(previousSource) } : {}),
+    };
   });
 }
 
