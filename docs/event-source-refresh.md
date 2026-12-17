@@ -761,6 +761,14 @@ the museum's Daily Schedule. The start and end of a run on Upcoming Events
 do not establish screening times. Existing IMAX showtime IDs use the same
 clock format as before, so their event URLs stay stable.
 
+The clock is in the first paragraph after the film's `h4`. The ticket can
+appear there or after the synopsis. Collect links only up to the next film
+heading and require a single distinct ticket matching the catalog title.
+Never follow the ticket links. On December 17, 2026 the separate ticket
+paragraph was the difference between zero and eight dated screenings of
+*Dune: Part Three* for December 17–20. Check the dated rows even when the
+coverage warning below is expected.
+
 The museum publishes one week at a time. When a run extends outside the
 published days, or the weekly schedule fails to load or parse, The Tech
 Upcoming records the gap as an error and still reports its live rows.

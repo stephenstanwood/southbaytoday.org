@@ -41,13 +41,18 @@ function dailySchedule() {
       .filter(item => item.querySelector(":scope > h3")?.textContent.trim() === "IMAX");
     const panel = panels.length === 1 ? panels[0].querySelector(".accordion-panel-content") : null;
     const films = panel ? [...panel.querySelectorAll(":scope > h4")].map(title => {
-      // The clock and ticket link are in this film's adjacent paragraph.
-      // A link in the panel intro or under the next film is not its ticket.
+      // The clock stays in the first paragraph, but the ticket may follow
+      // the synopsis in a separate paragraph. Each h4 starts a new film.
       const paragraph = title.nextElementSibling;
+      const links = [];
+      for (let node = paragraph; node && !node.matches("h4"); node = node.nextElementSibling) {
+        if (node.matches("a[href]")) links.push(node.href);
+        for (const link of node.querySelectorAll("a[href]")) links.push(link.href);
+      }
       return {
         title: title.textContent.trim(),
         clock: paragraph?.matches("p") ? paragraph.querySelector("strong")?.textContent.trim() : null,
-        links: paragraph?.matches("p") ? [...paragraph.querySelectorAll("a[href]")].map(a => a.href) : [],
+        links,
       };
     }) : [];
     return [{
