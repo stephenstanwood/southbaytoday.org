@@ -664,6 +664,18 @@ test("cached December property topics distinguish the building, budget and negot
 
 test("December council copy preserves revised times, amounts and requests when agendas refresh", () => {
   for (const [cityId, polish, before, after] of [
+    ["santa-clara", polishCivicTopic,
+      "Closed session at 6:15 PM: city negotiators (City Manager, Assistant City Manager, Parks & Recreation Director, City Attorney, assisted by CBRE, Inc.) will confer on the possible purchase of a 3.2-acre property at 4590 Patrick Henry Drive; the other negotiating party is 4590 Patrick Henry, LLC (Owner), and the discussion covers price, payment terms, and related provisions",
+      "At the 6:15 PM closed session, city negotiators (the City Manager, Assistant City Manager, Parks & Recreation Director, and City Attorney, assisted by CBRE, Inc.) will confer on the possible purchase of a 3.2-acre property at 4590 Patrick Henry Drive. The other negotiating party is the owner, 4590 Patrick Henry, LLC. The discussion covers price, payment terms, and related provisions."],
+    ["santa-clara", polishCivicTopic,
+      "Emergency ordinance for consideration to set a temporary moratorium on detention centers in Santa Clara; separately, a request from Mayor Hardy to place a future agenda item on a possible 30-day interim moratorium on new data center development",
+      "A proposed emergency ordinance would set a temporary moratorium on detention centers in Santa Clara. Separately, Mayor Hardy asked that a future agenda include a possible 30-day interim moratorium on new data center development."],
+    ["milpitas", polishCivicTopic,
+      "Community Center roof: the Council is asked to receive the City Manager's report on the emergency temporary repair ordered November 20, 2026, vote on whether to continue the emergency action (requires a four-fifths vote), and approve a construction contract with Straight Edge Roofing, Inc. and a budget transfer for the roof renovation.",
+      "Community Center roof: The Council is asked to receive the City Manager's report on the emergency temporary repair ordered November 20, 2026, and vote on whether to continue the emergency action. A four-fifths vote is required. The Council is also asked to approve a construction contract with Straight Edge Roofing, Inc., and a budget transfer for the roof renovation."],
+    ["san-jose", polishCivicTopic,
+      "Downtown Office Leasing Incentive Program: an item to extend and expand the program (item 8.3); the Mobilehome Replacement Pilot Program (item 8.4) is deferred to January 19, 2027, at the Administration's request",
+      "Item 8.3 proposes extending and expanding the Downtown Office Leasing Incentive Program. The Mobilehome Replacement Pilot Program (item 8.4) is deferred to January 19, 2027, at the Administration's request."],
     ["campbell", polishCivicTopic,
       "Emergency motel program and library project: Consent item to add $74,000 to the Silicon Valley Independent Living Center contract for the Emergency Motel Program (new total not to exceed $221,500, term extended through June 30, 2027); also on the agenda, accepting the finished Measure O Campbell Library Renovations Project and accepting Organized Retail Theft Prevention grant funds.",
       "A consent item would add $74,000 to the Silicon Valley Independent Living Center contract for the Emergency Motel Program. It would raise the cap to $221,500 and extend the contract through June 30, 2027. The agenda also calls for accepting the finished Measure O Campbell Library Renovations Project and Organized Retail Theft Prevention grant funds."],

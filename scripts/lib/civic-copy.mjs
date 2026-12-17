@@ -643,6 +643,16 @@ export function polishCivicTopic(text, options) {
         "authorization for up to $1 in IT purchases")
       .replace("Levi's Stadium, the 49ers training facility and two parking lots",
         "Levi's Stadium, the 49ers' training facility, and two parking lots")
+      .replace(
+        /^Closed session at (\d{1,2}:\d{2} [AP]M): city negotiators \((City Manager, Assistant City Manager, Parks & Recreation Director), (City Attorney, assisted by CBRE, Inc\.)\) will confer on the possible purchase of (a [\d.]+-acre property at \d+ Patrick Henry Drive); the other negotiating party is (\d+ Patrick Henry, LLC) \(Owner\), and the discussion covers price, payment terms, and related provisions\.?$/,
+        "At the $1 closed session, city negotiators (the $2, and $3) will confer on the possible purchase of $4. " +
+          "The other negotiating party is the owner, $5. The discussion covers price, payment terms, and related provisions.",
+      )
+      .replace(
+        /^Emergency ordinance for consideration to set a temporary moratorium on detention centers in Santa Clara; separately, a request from Mayor Hardy to place a future agenda item on a possible (\d+-day interim moratorium on new data center development)\.?$/,
+        "A proposed emergency ordinance would set a temporary moratorium on detention centers in Santa Clara. " +
+          "Separately, Mayor Hardy asked that a future agenda include a possible $1.",
+      )
       .replace("Emergency ordinance for consideration to establish a temporary moratorium on detention centers in Santa Clara.",
         "A proposed emergency ordinance would establish a temporary moratorium on detention centers in Santa Clara.")
       .replace(/^Council member request from Mayor Hardy to place on a future agenda a discussion of /,
@@ -690,6 +700,11 @@ export function polishCivicTopic(text, options) {
         "$1: The $2 ")
       .replace("vote on whether to continue the emergency action (requires a four-fifths vote),",
         "vote on whether to continue the emergency action (a four-fifths vote is required),")
+      .replace(
+        /^(Community Center roof: The Council is asked to receive the City Manager's report on the emergency temporary repair ordered \w+ \d{1,2}, \d{4}), vote on whether to continue the emergency action \(a four-fifths vote is required\), and approve a construction contract with Straight Edge Roofing, Inc\. and a budget transfer for the roof renovation\.?$/,
+        "$1, and vote on whether to continue the emergency action. A four-fifths vote is required. " +
+          "The Council is also asked to approve a construction contract with Straight Edge Roofing, Inc., and a budget transfer for the roof renovation.",
+      )
       .replace("Pulte Home Company, LLC for 1355 California Circle, and a", "Pulte Home Company, LLC, for 1355 California Circle and a")
       .replace(/(reports on the emergency repair ordered \w+ \d{1,2}, \d{4}), and the Council is asked to vote/,
         "$1. The Council is asked to vote")
@@ -715,6 +730,9 @@ export function polishCivicTopic(text, options) {
         "According to the administration, Item $2 on the Mobilehome Replacement Pilot Program is deferred until $3.",
     );
     copy = copy.replace(
+      /^Downtown Office Leasing Incentive Program: an item to extend and expand the program \(item (\d+\.\d+)\); the (Mobilehome Replacement Pilot Program \(item \d+\.\d+\) is deferred to \w+ \d{1,2}, \d{4}, at the Administration's request)\.?$/,
+      "Item $1 proposes extending and expanding the Downtown Office Leasing Incentive Program. The $2.",
+    ).replace(
       /^Ceremonial items: commendations for the Association of Indo Americans, the Willow Glen High School football team \(first San José high school to win a state football championship\), and History San José, plus a special presentation to (San José Public Library Literacy and Reading Programs|the San José Public Library's literacy and reading programs)\.?$/,
       "The agenda lists commendations for the Association of Indo Americans, the football team at Willow Glen High School " +
         "(the first San José high school to win a state football championship), and History San José. " +
