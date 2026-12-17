@@ -608,17 +608,27 @@ test("family programs named only in newsletter descriptions also pass the Kids f
     location: "Central Park Library, Santa Clara", startsAt: "2026-12-21T14:00:00-08:00",
     description: "Puppet Art Theater group performs a puppet show of Jack and the Beanstalk.",
   };
-  const [party, show, workshop, adults] = fetchInboundEvents({ today: "2026-12-11", events: [
-    raw, puppet,
+  const science = {
+    id: "mad-science", title: "Mission: Mad Science presents Movie Special Effects", cityKey: "santa-clara",
+    location: "Mission Branch Library, 1098 Lexington St, Santa Clara, CA 95050",
+    startsAt: "2026-12-19T13:00:00-08:00", endsAt: "2026-12-19T14:00:00-08:00",
+    sourceUrl: "https://www.santaclaraca.gov/Home/Components/Calendar/Event/115421/",
+    description: "A hands-on science show for kids and families that covers movie special effects.",
+  };
+  const [party, show, movie, workshop, adults, restricted, negative, training] = fetchInboundEvents({ today: "2026-12-11", events: [
+    raw, puppet, science,
     { ...raw, id: "workshop", title: "Workshop for Adults", description: "Learn how to plan a party for kids." },
     { ...puppet, id: "adults", title: "Puppet Art Theater (Ages 18+)" },
+    { ...science, id: "restricted", title: "Special Effects (Ages 18+)" },
+    { ...science, id: "negative", description: "This is not a show for kids." },
+    { ...science, id: "training", description: "Learn how to plan a science show for kids." },
   ] });
-  for (const event of [party, show]) {
+  for (const event of [party, show, movie]) {
     assert.equal(event.category, "family");
     assert.equal(event.kidFriendly, true);
   }
-  assert.equal(workshop.kidFriendly, false);
-  assert.equal(adults.kidFriendly, false);
+  assert.equal(classifyAudienceAge(movie), "all");
+  for (const other of [workshop, adults, restricted, negative, training]) assert.equal(other.kidFriendly, false);
 });
 
 test("newsletter Halloween festivals and housing help do not become sports or outdoor events", () => {

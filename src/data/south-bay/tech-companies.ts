@@ -749,7 +749,8 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
     city: "San José",
     category: "chip",
     stage: "startup",
-    tagline: "Sells the building blocks of a custom AI chip: ready-made chiplets for connectivity, power, and memory, plus a platform that takes a design from architecture through manufacturing. Came out of stealth in July 2026 with $43M.",
+    // The product page still lists TYL.Mem as planned. https://www.tylsemi.ai/products-solutions/
+    tagline: "TYLsemi develops chiplets that connect components and supply power in custom AI chips. It plans a separate line for memory connections. The company came out of stealth in July 2026 with $43M.",
     color: "#7c3aed",
     url: "https://www.tylsemi.ai",
     employeesNote: "Led by former Alphawave and SiFive silicon executives",
@@ -3219,9 +3220,9 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     amount: "$43M",
     date: "2026-07-14",
     tagline:
-      "Came out of stealth with a full-stack chiplet platform for custom AI silicon — pre-built building blocks for connectivity (TYL.IO), power delivery (TYL.Power), and memory (TYL.Mem) paired with TYL.Forge, which carries a design from architecture through manufacturing. The pitch is roughly half the time and cost of building a custom AI chip from scratch. Founders Mohit Gupta (CEO) and Sunil Bhardwaj came from Alphawave, SiFive, Cadence, and Rambus; the oversubscribed round was led by Matter Venture Partners with Viola Ventures, GHOVC, and Egis Technology joining.",
+      "TYLsemi expects to offer qualified customers samples of its connectivity (TYL.IO) and power delivery (TYL.Power) chiplets in 2027. It also plans a memory connectivity line called TYL.Mem. The company says its TYL.Forge platform can cut the time and cost of developing a custom AI chip by up to 50%. Founders Mohit Gupta (CEO) and Sunil Bhardwaj came from Alphawave, SiFive, Cadence, and Rambus. Matter Venture Partners led the oversubscribed round, with Viola Ventures, GHOVC, and Egis Technology participating.",
     color: "#7c3aed",
-    url: "https://www.tylsemi.ai/press-releases/tylsemi-raises-43-million-to-launch-first-full-stack-chipletplatform-for-custom-ai-silicon/",
+    url: "https://www.tylsemi.ai/press-releases/tylsemi-raises-43-million-to-launch-first-full-stack-chiplet-platform-for-custom-ai-silicon/",
   },
   {
     id: "spectro-cloud",

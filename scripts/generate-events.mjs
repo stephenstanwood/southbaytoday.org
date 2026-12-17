@@ -11691,6 +11691,8 @@ function fetchInboundEvents({ events: suppliedEvents, today = todayPT() } = {}) 
         // Family newsletters sometimes name the audience only in the body.
         // A mention of kids in unrelated adult programming is insufficient.
         || (category === "family" && (/\b(?:party|activities|program|event) for kids\b/i.test(descLower)
+          // A program description can also say "not a show for kids".
+          || /^a (?:hands-on )?science show for kids\b/i.test(descLower)
           || (/\blibrary\b/i.test(e.location ?? "") && /\bpuppet show\b/i.test(descLower))));
       // A newsletter's explicit "Ages 55+" title is an adult eligibility gate.
       const kidFriendly = presentation.kidFriendly ?? (looksKidFriendly && !titleHasAdultMinimum(e.title));
