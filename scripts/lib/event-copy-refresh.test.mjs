@@ -25,8 +25,9 @@ const classesAndShows = JSON.parse(readFileSync(new URL("./fixtures/reviewed-eve
 const clubsConcertsAndGames = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-clubs-concerts-and-games.json", import.meta.url)));
 const libraryAndOutings = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-library-and-outings.json", import.meta.url)));
 const afternoonPrograms = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-afternoon-programs.json", import.meta.url)));
+const listingDetails = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-listing-details.json", import.meta.url)));
 const december17Listings = [...libraryAndCampus, ...workshopsAndPerformances, ...libraryPrograms, ...december17Sessions, ...outingsAndPerformances, ...marketsAndPrograms, ...talksAndFamilyPrograms, ...classesAndShows, ...clubsConcertsAndGames, ...libraryAndOutings];
-for (const { event, reviewed, cached = event.blurb } of [...decemberWorkshops, ...december17Listings, ...afternoonPrograms]) {
+for (const { event, reviewed, cached = event.blurb } of [...decemberWorkshops, ...december17Listings, ...afternoonPrograms, ...listingDetails]) {
   test("preserve attendance and visible details after refresh for " + event.title + (event.time ? " at " + event.time : ""), () => {
     const expected = { ...event, ...reviewed };
     const result = polishReviewedEventCopy(Object.freeze(event));
@@ -84,13 +85,13 @@ test("December 17 previews follow current program details and booking notes", ()
 });
 
 test("trimmed introductions preserve audience cues in the description on the next refresh", () => {
-  for (const { event, reviewed } of [...talksAndFamilyPrograms, ...classesAndShows, ...clubsConcertsAndGames, ...libraryAndOutings, ...afternoonPrograms]) {
+  for (const { event, reviewed } of [...talksAndFamilyPrograms, ...classesAndShows, ...clubsConcertsAndGames, ...libraryAndOutings, ...afternoonPrograms, ...listingDetails]) {
     assert.equal(classifyAudienceAge({ ...event, ...reviewed }), classifyAudienceAge(event), event.title);
   }
 });
 
 test("afternoon programs keep the latest booking details, access instructions and translations", () => {
-  for (const { event, reviewed } of afternoonPrograms) {
+  for (const { event, reviewed } of [...afternoonPrograms, ...listingDetails]) {
     const expected = { ...event, ...reviewed };
     const refreshed = polishReviewedEventCopy(applyVerifiedEventFacts(event));
     assert.deepEqual(registrationAtPublication(refreshed, Date.parse("2026-12-17T21:08:22Z")), expected);
@@ -116,6 +117,38 @@ test("afternoon programs keep the latest booking details, access instructions an
       const result = polishReviewedEventCopy(updated);
       assert.equal(result.blurb, updated.blurb, event.title);
       if (change.description) assert.equal(result.description, updated.description, event.title);
+    }
+  }
+});
+
+test("shortened previews preserve updated translations, pickup details and session times", () => {
+  const entry = title => listingDetails.find(row => row.event.title === title);
+  for (const [title, start] of [
+    ["Basic Computer Course for Beginners / Computación Básica para Principiantes", " Este curso"],
+    ["1-on-1 Tech Help - Trợ Giúp Kỹ Năng Máy Tính Bằng Tiếng Việt", " Drop-ins are accepted"],
+    ["Friendship Bracelets", " ¡Ven a"],
+    ["Celebrating Yalda Night", " برای"],
+    ["Junior STEAM Club", ' Try "Shapes"'],
+    ["Campbell Book Club: A Far-Flung Life", " Place the book"],
+  ]) {
+    const { event, reviewed } = entry(title);
+    const offset = event.description.indexOf(start);
+    assert.ok(offset > 0, title);
+    const suffix = event.description.slice(offset);
+    assert.ok(reviewed.description.endsWith(suffix), title);
+    const update = row => ({ ...row, description: row.description.replace(suffix, " New instructions.") });
+    assert.deepEqual(polishReviewedEventCopy(update(event)), update({ ...event, ...reviewed }), title);
+  }
+  for (const [title, oldLimit, newLimit] of [
+    ["Saturday STEM: Brain Games - Memory!", "15 participants", "12 participants"],
+    ["STEM: Explore the Science of Hockey Kits", "50 kits", "35 kits"],
+  ]) {
+    const { event, reviewed } = entry(title);
+    assert.equal(reviewed.description, event.attendanceNote);
+    for (const field of ["description", "attendanceNote"]) {
+      const changed = { ...event, [field]: event[field].replace(oldLimit, newLimit) };
+      assert.notEqual(changed[field], event[field]);
+      assert.deepEqual(polishReviewedEventCopy(changed), changed);
     }
   }
 });
@@ -4404,7 +4437,17 @@ test("December 11–16 copy survives a second normalization pass and stays with 
     assert.deepEqual(polishReviewedEventCopy(other), other);
     const reviewed = latestReviewedCopy(row);
     const retained = { ...row.events[0], source: row.source, [row.field]: normalize[row.field](reviewed) };
-    assert.equal(polishReviewedEventCopy(retained)[row.field], reviewed);
+    // A later review can split a repeated introduction across both fields.
+    // Only the full matching occurrence gets the paired wording on replay.
+    const pair = listingDetails.find(({ event }) => event.source === retained.source
+      && event.title === retained.title && event.venue === retained.venue
+      && event.date === retained.date && event.time === retained.time
+      && event.blurb === retained.blurb && event.description === retained.description);
+    if (pair) {
+      assert.deepEqual(polishReviewedEventCopy(retained), { ...retained, ...pair.reviewed });
+    } else {
+      assert.equal(polishReviewedEventCopy(retained)[row.field], reviewed);
+    }
   }
 });
 
