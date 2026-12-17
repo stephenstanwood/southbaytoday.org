@@ -375,8 +375,8 @@ export function polishAroundTownItem(item) {
       /^A new single-family home, described as a rebuild on a lot split into Parcel A, received a building permit at (1724 Dry Creek Road), with a permit valuation of (\$[\d,]+)\./,
       "The building permit for a new single-family home at $1 describes the project as a rebuild on Parcel A of a subdivided lot. The permit lists a valuation of $2.",
     ).replace(
-      /^A tenant improvement permit was issued for (POP MART TI #\d+) at (925 Blossom Hill Road), an interior build-out of an existing retail building, with a permit valuation of (\$[\d,.]+)\. It points to a new retail tenant for the Blossom Hill corridor\./,
-      "A tenant improvement permit for $1 covers an interior build-out at $2. The permit values the work in the existing retail building at $3 and points to a new tenant on the Blossom Hill corridor.",
+      /^A tenant improvement permit was issued for (POP MART TI #\d+) at (925 Blossom Hill Road), an interior build-out of an existing retail building, with a permit valuation of (\$[\d,.]+)\./,
+      "A tenant improvement permit for $1 covers an interior build-out at $2. The permit values the work in the existing retail building at $3.",
     ).replace(
       /^A tenant improvement permit was issued for PNC Bank at (3155 Olsen Drive), an office use, with a permit valuation of (\$[\d,.]+)\. The work is an interior build-out of an existing building rather than a new structure\./,
       "A tenant improvement permit covers PNC Bank's office build-out inside an existing building at $1. The permit lists a valuation of $2.",
@@ -399,10 +399,10 @@ export function polishAroundTownItem(item) {
         "limit for ministerial housing approval, keeps affordability rules");
     summary = summary.replace("merging the Whole Foods and grocery areas", "removing the separation between the Whole Body and grocery sections")
       .replace(/^On December 8 the Planning Commission voted /, "On December 8, the Planning Commission voted ")
-      .replace(/the Whole Foods conditional use permit at 1690 S\. Bascom Avenue It lifts the (\d+)-seat indoor cap and the Whole Body\/grocery separation rule, and requires a temporary use permit for the seasonal holiday storage trailers\./,
+      .replace(/the Whole Foods conditional use permit at 1690 S\. Bascom Avenue\.? It lifts the (\d+)-seat indoor cap and the Whole Body\/grocery separation rule, and requires a temporary use permit for the seasonal holiday storage trailers\./,
         "Whole Foods' conditional use permit at 1690 S. Bascom Avenue. The change lifts the $1-seat indoor limit, ends the rule separating the Whole Body and grocery sections, and requires a temporary use permit for holiday storage trailers.")
       .replace("At the December 8 meeting, White Oaks Manor residents said they signed to cancel a 1954 one-story covenant after being told 1995 White Oaks Road would get a second story, but six three-story townhomes were proposed. Staff said the applications are ministerial and cannot go to the commission.",
-        "On December 8, White Oaks Manor residents said they signed to lift a 1954 one-story covenant after being told 1995 White Oaks Road would get a second story. Staff said the applications for six proposed three-story townhomes are ministerial and cannot go to the commission.")
+        "On December 8, White Oaks Manor residents said they signed to lift a 1954 one-story covenant after being told 1995 White Oaks Road would get a second story. The proposal was for six three-story townhomes. Staff said the applications are ministerial and cannot go to the commission.")
       .replace(/lifting the (\d+)-seat indoor seating cap/, "lifting the $1-seat limit inside the store")
       .replace("Proposals include easing permits for", "Proposals include simplifying the permit process for");
   }

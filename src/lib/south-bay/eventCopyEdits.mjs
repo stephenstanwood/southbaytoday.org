@@ -5520,15 +5520,8 @@ const EDITS = {
           "A trained facilitator helps participants practice speaking English.",
       ],
       [
-        "Join us for winter playdates at the library. These events offer a fantastic opportunity for little ones and their caregivers to come together for fun-filled moments. " +
-          "Don't miss out on this chance to celebrate the joys of autumn while connecting with other families in the community. " +
-          "It's a wonderful way to learn through play and create lasting memories together.",
-        "Young children and their caregivers can meet other families and learn through play at the library's winter playdates.",
-      ],
-      [
-        "Join us for winter playdates at the library! These events offer a fantastic opportunity for little ones and their caregivers to come together for fun-filled moments. " +
-          "Don't miss out on this chance to celebrate the joys of winter while connecting with other families in the community. " +
-          "It's a wonderful way to learn through play and create lasting memories together!",
+        // The library reused autumn wording for some winter playdates.
+        /Join us for winter playdates at the library[!.] These events offer a fantastic opportunity for little ones and their caregivers to come together for fun-filled moments\. Don't miss out on this chance to celebrate the joys of (?:winter|autumn) while connecting with other families in the community\. It's a wonderful way to learn through play and create lasting memories together[!.]/gi,
         "Young children and their caregivers can meet other families and learn through play at the library's winter playdates.",
       ],
       [
@@ -12692,7 +12685,6 @@ const EDITS = {
   },
   "City Newsletter": {
     title: [
-      [/^Mvcpa 35th Anniversary Celebration$/g, "MVCPA 35th Anniversary Celebration"],
       [/^Tech at Nite: Snowed in Party$/g, "Tech at Nite: Snowed In Party"],
       [/^Digital Literacy Course with Tech Exchange \((\d+)-part series\)$/g, "Digital Literacy Course with Tech Exchange ($1-Part Series)"],
       [/^Kid's Career Fair: Academic Pathways Initiative$/g, "Kids' Career Fair: Academic Pathways Initiative"],
@@ -16815,10 +16807,10 @@ function clarifyVisitPreviews(next) {
   // Each home game has its own opponent. Only fold a complete matchup,
   // preserving the preview's time or day when it has one.
   if (source === "G League" && next.venue === "Kaiser Permanente Arena") {
-    const matchup = blurb.match(/^Watch the Santa Cruz Warriors (?:take on|host|face) the (.+) (?:at Kaiser Permanente Arena( starting at 7 p\.m| on Saturday night)?|in a home game on a (Sunday afternoon))\.$/);
+    const matchup = blurb.match(/^Watch the Santa Cruz Warriors (?:take on|host|face) the (.+) at Kaiser Permanente Arena( starting at 7 p\.m| on Saturday night)?\.$/);
     if (matchup && title === "Santa Cruz Warriors vs. " + matchup[1]
         && description === "The Santa Cruz Warriors host the " + matchup[1] + " at Kaiser Permanente Arena.") {
-      next.blurb = description.slice(0, -1) + (matchup[3] ? " on " + matchup[3] : matchup[2] ?? "") + ".";
+      next.blurb = description.slice(0, -1) + (matchup[2] ?? "") + ".";
     }
   }
   if (source === "City Newsletter" && next.venue === "Maples Pavilion" && title === "Cardinal Kids Day: Stanford vs. NC State"

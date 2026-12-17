@@ -224,14 +224,16 @@ test("Campbell separates the permit address from the conditions and retains the 
   assert.match(reviewed.summary, /^On December 8, .* voted 6-1 .*1690 S\. Bascom Avenue\. The change lifts the 14-seat indoor limit/);
   assert.match(reviewed.summary, /Whole Body and grocery sections, and requires a temporary use permit for holiday storage trailers\./);
   assert.deepEqual(polishAroundTownItem(reviewed), reviewed);
+  const expanded = { ...item, summary: item.summary.replace("Avenue It", "Avenue. It") };
+  assert.deepEqual(polishAroundTownItem(expanded), reviewed);
   const other = { ...item, sourceRecordId: "7501" };
   assert.deepEqual(polishAroundTownItem(other), other);
 });
 
 test("San José office and retail permit edits retain the permit valuations and later notes", () => {
   for (const [summary, match] of [
-    ["A tenant improvement permit was issued for POP MART TI #1584 at 925 Blossom Hill Road, an interior build-out of an existing retail building, with a permit valuation of $689,100. It points to a new retail tenant for the Blossom Hill corridor.",
-      /POP MART TI #1584 covers an interior build-out at 925 Blossom Hill Road\..*existing retail building at \$689,100/],
+    ["A tenant improvement permit was issued for POP MART TI #1584 at 925 Blossom Hill Road, an interior build-out of an existing retail building, with a permit valuation of $689,100.",
+      /POP MART TI #1584 covers an interior build-out at 925 Blossom Hill Road\..*existing retail building at \$689,100\. A new note\.$/],
     ["A tenant improvement permit was issued for PNC Bank at 3155 Olsen Drive, an office use, with a permit valuation of $1,910,000. The work is an interior build-out of an existing building rather than a new structure.",
       /PNC Bank's office build-out inside an existing building at 3155 Olsen Drive\..*\$1,910,000/],
   ]) {
@@ -265,6 +267,23 @@ test("San José garage conversions keep the four streets and code cases without 
   assert.equal(polishAroundTownItem(changed).headline, changed.headline);
   const rebuild = { ...permit, headline: "Dry Creek Road permit", summary: "A new single-family home, described as a rebuild on a lot split into Parcel A, received a building permit at 1724 Dry Creek Road, with a permit valuation of $889,300." };
   assert.match(polishAroundTownItem(rebuild).summary, /1724 Dry Creek Road.*Parcel A of a subdivided lot\. The permit lists a valuation of \$889,300\./);
+});
+
+test("street expansion retains the sentence break after a street suffix", async () => {
+  const { expandStreetAbbreviations } = await import("../generate-around-town.mjs");
+  assert.equal(expandStreetAbbreviations("at 1690 S. Bascom Ave. It lifts the cap."),
+    "at 1690 S. Bascom Avenue. It lifts the cap.");
+  assert.equal(expandStreetAbbreviations("at 1690 S. Bascom Ave. in Campbell"),
+    "at 1690 S. Bascom Avenue in Campbell");
+});
+
+test("the Blossom Hill permit does not establish whether the tenant is new", async () => {
+  const { finishAroundTown } = await import("../generate-around-town.mjs");
+  const fact = "A tenant improvement permit was issued for POP MART TI #1583 at 925 Blossom Hill Road.";
+  const review = summary => finishAroundTown([], [], [{ cityId: "san-jose", date: "2026-12-14",
+    headline: "POP MART retail space permitted", source: "permit", summary }]).items[0].summary;
+  assert.equal(review(fact + " It points to a new retail tenant for the Blossom Hill corridor."), fact);
+  assert.equal(review(fact + " The valuation is $688,325."), fact + " The valuation is $688,325.");
 });
 
 test("a permit description cannot establish how common a lot split is", async () => {

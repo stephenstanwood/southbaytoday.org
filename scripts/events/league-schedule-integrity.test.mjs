@@ -95,6 +95,30 @@ test('the current official schedule preserves actual Pacific tipoffs without pre
   }
 });
 
+test('Warriors home designations in Orlando and San Francisco do not establish Santa Cruz dates', async t => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-17T04:56:00Z') });
+  // League schedule, Dec 16. The two Spurs matchups have different venues.
+  const game = (gameId, gameDateTimeUTC, teamCity, teamName, arenaName, arenaCity, arenaState) => ({
+    gameId, gameDateTimeUTC, arenaName, arenaCity, arenaState, isNeutral: false,
+    homeTeam: { teamCity: 'Santa Cruz', teamName: 'Warriors' },
+    awayTeam: { teamCity, teamName },
+  });
+  const local = game('2022600380', '2027-02-27T03:00:00Z', 'Austin', 'Spurs', 'Kaiser Permanente Arena', 'Santa Cruz', 'CA');
+  const games = [
+    game('2022600012', '2026-12-20T20:30:00Z', 'Laketown', 'Squadron', 'Orange County Convention Center', 'Orlando', 'FL'),
+    local,
+    game('2022600393', '2027-02-28T21:00:00Z', 'Austin', 'Spurs', 'Chase Center', 'San Francisco', 'CA'),
+    { ...local, arenaName: undefined },
+    { ...local, arenaCity: 'San Francisco' },
+    { ...local, arenaState: 'FL' },
+  ];
+  t.mock.method(globalThis, 'fetch', async () => Response.json({ leagueSchedule: { gameDates: [{ games }] } }));
+  const events = await adapter().fn();
+  assert.deepEqual(events.map(e => [e.date, e.time, e.venue, e.city]), [
+    ['2027-02-26', '7:00 PM', 'Kaiser Permanente Arena', 'santa-cruz'],
+  ]);
+});
+
 test('invalid schedule JSON fails closed while a valid empty season supersedes retained games', async t => {
   const source = adapter();
   t.mock.method(globalThis, 'fetch', async () => Response.json({ message: 'temporarily unavailable' }));

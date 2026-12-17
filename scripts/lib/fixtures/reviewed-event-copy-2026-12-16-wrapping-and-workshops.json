@@ -90,19 +90,6 @@
   {
     "event": {
       "source": "San Jose Public Library",
-      "title": "Wee Play Dates: Wee Build",
-      "venue": "Biblioteca Latinoamericana Branch Library",
-      "date": "2026-12-22",
-      "description": "Join us for winter playdates at the library. These events offer a fantastic opportunity for little ones and their caregivers to come together for fun-filled moments. Don't miss out on this chance to celebrate the joys of autumn while connecting with other families in the community. It's a wonderful way to learn through play and create lasting memories together. This event is free. No registration is required.",
-      "blurb": "Bring your little one for a winter playdate where toddlers and caregivers play and build together."
-    },
-    "reviewed": {
-      "description": "Young children and their caregivers can meet other families and learn through play at the library's winter playdates. This event is free. No registration is required."
-    }
-  },
-  {
-    "event": {
-      "source": "San Jose Public Library",
       "title": "Housing Resource Navigator Drop-in Hours",
       "venue": "King Library",
       "date": "2026-12-22",
@@ -225,28 +212,16 @@
   },
   {
     "event": {
-      "source": "G League",
-      "title": "Santa Cruz Warriors vs. Laketown Squadron",
-      "venue": "Kaiser Permanente Arena",
-      "date": "2026-12-20",
-      "description": "The Santa Cruz Warriors host the Laketown Squadron at Kaiser Permanente Arena.",
-      "blurb": "Watch the Santa Cruz Warriors take on the Laketown Squadron in a home game on a Sunday afternoon."
-    },
-    "reviewed": {
-      "blurb": "The Santa Cruz Warriors host the Laketown Squadron at Kaiser Permanente Arena on Sunday afternoon."
-    }
-  },
-  {
-    "event": {
       "source": "City Newsletter",
-      "title": "Mvcpa 35th Anniversary Celebration",
+      "title": "MVCPA 35th Anniversary Celebration",
       "venue": "Mountain View Center for the Performing Arts",
       "date": "2027-01-16",
       "description": "Free community celebration of 35 years of the arts, with performances by local groups, face painting, food trucks, and cupcakes. Registration is appreciated.",
-      "blurb": "See performances by local groups, get your face painted, and grab food truck bites and cupcakes at this free community celebration."
+      "blurb": "See performances by local groups, get your face painted, and grab food truck bites and cupcakes at this free community celebration.",
+      "cost": "free",
+      "url": "https://tickets.mvcpa.com/eventperformances.asp?evt=811"
     },
     "reviewed": {
-      "title": "MVCPA 35th Anniversary Celebration",
       "description": "Celebrate 35 years of the arts with performances by local groups, face painting, food trucks, and cupcakes. The event is free. Registration is appreciated.",
       "blurb": "Celebrate 35 years of the arts with performances by local groups, face painting, food trucks, and cupcakes. The event is free. Registration is appreciated."
     }

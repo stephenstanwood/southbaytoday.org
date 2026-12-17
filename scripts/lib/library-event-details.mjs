@@ -107,6 +107,8 @@ export function libraryEventCategory(event, entities, inferred) {
   // and caregivers. Keep the audience labels independent of the activity.
   // https://sjpl.bibliocommons.com/events/69cad03abf48d63c596d415e
   if (only === "Games & Family Entertainment" && /^Family Fun Night: Bingo & Prizes$/i.test(title)) return "family";
+  // https://sjpl.bibliocommons.com/events/6ae52e689dbc2b002c924404
+  if (only === "Games & Family Entertainment" && /^Wee Play Dates: Wee Build$/i.test(title)) return "family";
   // https://sjpl.bibliocommons.com/events/6aa44419f9ed2e00384fe246
   if (only === "Learn a Language" && /^Sanskrit for Beginners$/i.test(title)) return "education";
   // https://sccl.bibliocommons.com/events/6ae39b4a96ec3a003adde88d
@@ -123,6 +125,9 @@ export function libraryEventCategory(event, entities, inferred) {
     if (types.includes("Crafts & Hobbies")
         && types.every(t => ["Crafts & Hobbies", "Celebrations & Festivities", "Winter Holidays"].includes(t))
         && /^(?:Art Club|Friday Fun: Polar Bear Craft|Drop-In Button Making)$/i.test(title)) return "arts";
+    // https://sjpl.bibliocommons.com/events/6a83713669166f088b92df80
+    if (/^Origami for Kids$/i.test(title) && types.includes("Crafts & Hobbies")
+        && types.every(t => t === "Crafts & Hobbies" || t === "Self-Directed Activities")) return "arts";
     // https://sccl.bibliocommons.com/events/6afe84d904009d003389999a
     // https://sccl.bibliocommons.com/events/6b1219a212cb5700450a60ce
     // https://sccl.bibliocommons.com/events/6af901914653e9002c38364f
@@ -181,6 +186,8 @@ export function libraryEventCategory(event, entities, inferred) {
   if (types.includes("Crafts & Hobbies") && types.every(t => t === "Crafts & Hobbies" || t === "Health & Wellness")
       && /^(?:Teen Craft & Connect|Calabazas Adult Activities: Crafts)$/i.test(title)) return "arts";
   if (types.includes("Crafts & Hobbies") && types.every(t => t === "Crafts & Hobbies" || t === "Winter Holidays")) {
+    // https://sjpl.bibliocommons.com/events/6a8735ee46e4c80031cbd16e
+    if (/^Green Gift Wrapping Party$/i.test(title)) return "arts";
     if (/^(?:Friendship Bracelets|Mini Canvas Painting for Teens|Jewelry Making for Adults|Friday Fun: Winter Hanging Decorative Bells)$/i.test(title)) return "arts";
     if (/^(?:Christmas Button Making|Coloring for Adults|Teen Voiceover Challenge:)/i.test(title)) return "arts";
     // SJPL supplies the branch suffix and Berryessa's "Craftenoon" spelling before title cleanup.

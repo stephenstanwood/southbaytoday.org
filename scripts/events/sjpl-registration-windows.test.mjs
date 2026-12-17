@@ -257,3 +257,83 @@ test("December 20 signup notes survive SJPL import, copy review and republicatio
     }
   }
 });
+
+test("Bascom's December 22 origami form conflicts with the program even at the feed's early cutoff", async t => {
+  const now = new Date("2026-12-17T05:00:18Z");
+  t.mock.timers.enable({ apis: ["Date"], now });
+  const id = "6a83713669166f088b92df80";
+  const optional = "Registration is recommended but not required.";
+  const session = { id, definition: {
+    title: "Origami for Kids", branchLocationId: "24", start: "2026-12-22T15:15", end: "2026-12-22T16:15",
+    description: "<p>Make a paper sailboat. Supplies are provided.</p><p>Recommended for ages 6 to 12.&nbsp;"
+      + optional + "</p><p>Suggested Reads: Origami Zoo.</p>",
+    registrationInfo: {
+      provider: "BIBLIO_EVENTS", cap: 16, waitlistEnabled: false,
+      registrationEnd: { windowType: "EVENT_START", ordinal: 1, unit: "minutes" },
+    },
+  } };
+  t.mock.method(globalThis, "fetch", async input => {
+    const url = new URL(input);
+    assert.equal(url.origin, "https://gateway.bibliocommons.com");
+    const events = url.searchParams.get("page") === "1" ? { [id]: session } : {};
+    return Response.json({ entities: { locations: { 24: { name: "Bascom" } }, events } });
+  });
+  const sjpl = eventSourceDefinitions().find(source => source.id === "fetchSjplEvents");
+  const publish = row => registrationAtPublication(polishReviewedEventCopy(applyVerifiedEventFacts(row)), Date.now());
+  const [row] = await sjpl.fn();
+  const fixed = publish(row);
+  assert.ok(requiresAttendanceConfirmation(fixed));
+  assert.equal(fixed.registration, null);
+  assert.equal(fixed.registrationClosesBy, null);
+  assert.equal(registrationLabel(fixed), "");
+  assert.equal(isBriefingEventAvailable(fixed, Date.now()), false);
+  assert.match(fixed.attendanceNote, /booking form requires registration.*description.*optional.*Bascom Library/i);
+  assert.doesNotMatch(fixed.attendanceNote, /closes|3:14|walk-ins welcome/i);
+  assert.equal(fixed.description, row.description.replace(" " + optional, ""));
+  assert.match(fixed.description, /sailboat.*Supplies.*ages 6 to 12.*Origami Zoo/);
+  assert.deepEqual(publish(fixed), fixed);
+  assert.deepEqual(publish((await sjpl.fn())[0]), fixed);
+
+  // Also repair the row retained from before the fix, including the public /v2/ link.
+  const original = { ...row, registrationClosesBy: "2026-12-22T23:14:00.000Z" };
+  for (const path of ["events/" + id, "v2/events/" + id + "/?ref=calendar#register"]) {
+    const url = "https://sjpl.bibliocommons.com/" + path;
+    assert.deepEqual(publish({ ...original, url }), { ...fixed, url });
+  }
+  for (const change of [
+    { date: "2026-12-29" }, { time: "3:45 PM" }, { venue: "Cambrian Library" }, { title: "Other workshop" },
+    { url: row.url + "0" }, { url: row.url.replace("df80", "df7f") }, { id: "sjpl-other" },
+    { registration: "closed" }, { registration: "full" }, { registration: "appointment-only" }, { registration: null },
+    { registrationClosesBy: "2026-12-21T19:00:00.000Z" }, { eventStatus: "EventCancelled" },
+    { description: row.description.replace(optional, "Registration is required.") },
+    { description: row.description + " No walk-ins." }, { attendanceNote: "The program is canceled." },
+    { attendanceNote: "Join the waitlist." }, { attendanceNote: "Registration has closed." },
+  ]) {
+    const updated = { ...original, ...change };
+    assert.deepEqual(applyVerifiedEventFacts(updated), updated);
+  }
+
+  for (const instruction of ["You must register in advance.", "Join the waitlist."]) {
+    session.definition.registrationInfo.instructions = instruction;
+    const revised = publish((await sjpl.fn())[0]);
+    assert.equal(revised.attendanceNote, instruction);
+    assert.equal(revised.registration, "required");
+    assert.ok(!requiresAttendanceConfirmation(revised));
+  }
+  const form = session.definition.registrationInfo;
+  delete form.instructions;
+  form.registrationEnd.ordinal = 30;
+  const revised = publish((await sjpl.fn())[0]);
+  assert.equal(revised.registrationClosesBy, "2026-12-22T22:45:00.000Z");
+  assert.ok(!requiresAttendanceConfirmation(revised));
+  form.registrationEnd.ordinal = 1;
+  session.isFull = true;
+  assert.equal(publish((await sjpl.fn())[0]).registration, "full");
+  session.isFull = false;
+  t.mock.timers.setTime(Date.parse(original.registrationClosesBy));
+  assert.deepEqual(publish((await sjpl.fn())[0]), fixed);
+  session.registrationClosed = true;
+  assert.equal(publish((await sjpl.fn())[0]).registration, "closed");
+  session.definition.isCancelled = true;
+  assert.deepEqual(await sjpl.fn(), []);
+});

@@ -1200,6 +1200,7 @@ const libraryCraftsAndBooks = JSON.parse(readFileSync(new URL("./fixtures/review
 audits.push(libraryCraftsAndBooks);
 const libraryAndHolidayPrograms = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-library-and-holiday-programs.json", import.meta.url)));
 audits.push(libraryAndHolidayPrograms);
+audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-winter-playdates.json", import.meta.url))));
 
 test("library and holiday edits preserve signup instructions, URLs and other publishers' copy", () => {
   for (const { events, source, field, refreshed, reviewed, requiresText } of libraryAndHolidayPrograms.cases) {
