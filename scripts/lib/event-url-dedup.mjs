@@ -9,6 +9,26 @@ export function eventClockKey(time) {
   return String(time || "").split(",").pop().trim().toLowerCase().replace(/\s+/g, "");
 }
 
+// Both district pages list the same January 19 community room program.
+// The second adds the panel and activities. Count it once at the first
+// listing's position so the source cap cannot discard the surviving copy.
+// https://sccl.bibliocommons.com/v2/events/6a99c9f157c264087ad606ff
+// https://sccl.bibliocommons.com/v2/events/6b243de789c5d52f8361098e
+export function deduplicateSaratogaTravelFinale(events) {
+  const indexOf = id => events.findIndex(event => event.id === id && event.source === "Santa Clara County Library"
+    && event.venue === "Saratoga Library" && !event.virtual && event.date === "2027-01-19"
+    && event.time === "7:15 PM" && event.endTime === "8:30 PM"
+    && /^Grand Finale: (?:Thirty|30) Years of Travel Celebration$/i.test(event.title));
+  const original = indexOf("sccl-6a99c9f157c264087ad606ff");
+  if (original < 0) return events;
+  const expanded = indexOf("sccl-6b243de789c5d52f8361098e");
+  if (expanded < 0) return events;
+  const result = events.slice();
+  result[Math.min(original, expanded)] = events[expanded];
+  result.splice(Math.max(original, expanded), 1);
+  return result;
+}
+
 function concreteSlotKey(event) {
   if (!event.venue || !event.date || !event.time) return null;
   const venue = event.venue.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")

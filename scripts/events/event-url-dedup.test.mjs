@@ -6,6 +6,7 @@ import { deduplicateEventSlots, deduplicateEventTitles, deduplicateEventUrls } f
 import { capUpcomingEventSources, cleanTitle, deduplicateSameDaySports, fetchPlaywrightEvents, isEventTimeBackfillCandidate, stripRedundantVenueSuffix } from "../generate-events.mjs";
 import { applyVerifiedEventFacts, verifiedExhibitSchedule } from "../../src/lib/south-bay/eventSourceFacts.mjs";
 import { resolveRetired, retireSlugs } from "../../src/lib/south-bay/eventSlugLedger.mjs";
+import { polishReviewedEventCopy } from "../../src/lib/south-bay/eventCopyEdits.mjs";
 import { missingVerifiedDecemberEvents } from "../lib/verified-december-events-2026.mjs";
 
 const fixture = JSON.parse(readFileSync(new URL("../lib/fixtures/booksinc-calendar-2026-11-17.json", import.meta.url)));
@@ -179,6 +180,35 @@ test("reposted newsletters leave room for a later occurrence under the source ca
   assert.deepEqual(capUpcomingEventSources([...earlier, copy, later, outsideCap]), [
     ...earlier.slice(1), copy, later,
   ]);
+});
+
+test("Saratoga Library's two travel finale records use one slot and keep both published links working", () => {
+  const today = "2026-12-17";
+  const [original, expanded] = ["clubs-concerts-and-games", "afternoon-programs"].map(batch => {
+    const file = new URL(`../lib/fixtures/reviewed-event-copy-2026-12-17-${batch}.json`, import.meta.url);
+    const { event } = JSON.parse(readFileSync(file)).find(row => row.event.title.startsWith("Grand Finale:"));
+    return { ...event, id: "sccl-" + event.url.split("/").pop() };
+  });
+  const cap = rows => capUpcomingEventSources(rows, today);
+  for (const single of [original, expanded]) {
+    assert.deepEqual(cap([single]), [single]);
+    const published = polishReviewedEventCopy(single);
+    assert.doesNotMatch(published.blurb + published.description, /Sherr[iy]/);
+  }
+  assert.deepEqual(cap([original, expanded]), [expanded]);
+  assert.deepEqual(cap([expanded, original]), [expanded]);
+  for (const change of [{ time: "6:15 PM" }, { venue: "Campbell Library" }, { title: "A separate panel" }, { virtual: true }]) {
+    const pair = [original, { ...expanded, ...change }];
+    assert.deepEqual(cap(pair), pair);
+  }
+  const others = Array.from({ length: 199 }, (_, i) => ({ source: original.source, date: today, id: String(i) }));
+  const other = { ...original, id: "other", title: "Book club", url: "https://example.org/book-club" };
+  assert.deepEqual(cap([...others, original, other, expanded]), [...others, expanded]);
+  assert.deepEqual(cap([...others.slice(1), original, expanded, other]), [...others.slice(1), expanded, other]);
+  const ledger = retireSlugs({}, [original, expanded], [expanded], today);
+  const { redirects } = resolveRetired(ledger, [expanded], [], today);
+  assert.equal(redirects.get("2027-01-19-grand-finale-thirty-years-of-travel-celebration"),
+    "2027-01-19-grand-finale-30-years-of-travel-celebration");
 });
 
 test("the verified Alum Rock conversation swap survives a full library calendar", () => {

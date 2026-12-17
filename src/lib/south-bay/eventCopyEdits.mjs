@@ -18944,7 +18944,8 @@ const REVIEWED_PREVIEW_PAIRS = [
     blurb: "Hear Todd and Sherry Bevis share memories from thirty years of travel and celebrate their community of fellow travelers.",
     description: "Todd and Sherry Bevis will share favorite travel memories and celebrate the community that has come together over the years.",
     revisedDescription: "They'll also celebrate the community of fellow travelers that formed along the way.",
-    preview: "Todd and Sherry Bevis share favorite memories from thirty years of travel.",
+    // The two Saratoga listings disagree on a presenter's first name.
+    preview: "The presenters share favorite memories from thirty years of travel.",
   },
   {
     source: "Santa Clara County Library", venue: "Milpitas Library", title: "Teen Rubik's Cube Club",
@@ -19767,7 +19768,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     blurb: "Hear Todd and Sherri Bevis share favorite travel moments, less-touristed places, tips, and travel trivia while celebrating 30 years of the local travel community.",
     description: "Todd and Sherri Bevis have coordinated many travel programs throughout the county and will share a little bit of special moments over the years and especially celebrate the travel community. We'll share less-touristed places, favorite destinations, tips, travel trivia and more. We'll also hear from a small panel of our travel experts for even more insights. Don't miss it!",
     revisedDescription: "The organizers of travel programs across the county will share memories of favorite destinations and less-visited places. They'll also offer tips and travel trivia. A small panel of travel experts will speak.",
-    preview: "Celebrate 30 years of the local travel community with Todd and Sherri Bevis.",
+    preview: "Celebrate 30 years of the local travel community.",
   },
   {
     source: "San Jose Public Library", venue: "Santa Teresa Library", title: "ELL (English Language Learner) Conversation Club",

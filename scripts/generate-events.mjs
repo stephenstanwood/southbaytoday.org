@@ -136,7 +136,7 @@ import {
   displayEndTime,
 } from "./lib/dates.mjs";
 import { cleanDisplayCopy, cleanDisplayName } from "../src/lib/south-bay/displayText.mjs";
-import { deduplicateEventSlots, deduplicateEventTitles, deduplicateEventUrls, eventClockKey } from "./lib/event-url-dedup.mjs";
+import { deduplicateEventSlots, deduplicateEventTitles, deduplicateEventUrls, deduplicateSaratogaTravelFinale, eventClockKey } from "./lib/event-url-dedup.mjs";
 import { hasUnconfirmedStartTime, isEventExplicitlyInactive, isEventPublishable, isLosAltosStageCalendarUrl, isNonEventOffer } from "../src/lib/south-bay/eventOccurrence.mjs";
 import {
   marketOccurrenceEvidence,
@@ -11885,6 +11885,7 @@ export function registrationAtPublication(event, nowMs) {
 }
 
 export function capUpcomingEventSources(events, today = todayPT()) {
+  events = deduplicateSaratogaTravelFinale(events);
   // Count the same Ticketmaster copies the final feed will keep. Timed-entry
   // listings can share one date, title and booking URL across dozens of API
   // rows. Counting those copies before dedup erased later shows and games.
