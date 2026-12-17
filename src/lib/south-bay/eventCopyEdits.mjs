@@ -13389,8 +13389,8 @@ const EDITS = {
         "Confetti countdowns take place at 12 PM, 1 PM, and 2 PM.",
       ],
       [
-        "Storytime reading of 'Here Comes Jack Frost' by Kazuna Kahara, about a lonely boy who befriends Jack Frost.",
-        "Listen to a reading of Kazuna Kahara's \"Here Comes Jack Frost,\" about a lonely boy who befriends Jack Frost.",
+        /Storytime reading of 'Here Comes Jack Frost' by (?:Kazuna Kahara|Kazuno Kohara), about a lonely boy who befriends Jack Frost\./g,
+        "Listen to a reading of Kazuno Kohara's \"Here Comes Jack Frost,\" about a lonely boy who befriends Jack Frost.",
       ],
       ["shelter pets including dogs, cats, and rabbits.", "shelter pets, including dogs, cats, and rabbits."],
       ["Fans are invited to bring a new, unwrapped toy (newborn to 12 years old) to donate at the door.",

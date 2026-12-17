@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { runInNewContext } from "node:vm";
 
 import { scrapeChildrensDiscoveryMuseum, normalizePlaywrightEvent } from "../playwright-scrapers.mjs";
 import { fetchInboundEvents, fetchPlaywrightEvents, isEventTimeBackfillCandidate } from "../generate-events.mjs";
+import { polishReviewedEventCopy } from "../../src/lib/south-bay/eventCopyEdits.mjs";
 import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFacts.mjs";
 import { isEventPublishable } from "../../src/lib/south-bay/eventOccurrence.mjs";
 import { resolveRetired, retireSlugs, snapshotEvent } from "../../src/lib/south-bay/eventSlugLedger.mjs";
@@ -137,6 +139,45 @@ test("two December museum newsletter listings retain paid admission", () => {
   assert.equal(sweater.costNote, "Museum admission required.");
   assert.match(sweater.blurb, /save \$2/);
   assert.deepEqual(applyVerifiedEventFacts(sweater), sweater);
+});
+
+test("December 17 museum newsletter variants retain admission, audience, clocks and book credit", () => {
+  const { cases } = JSON.parse(readFileSync(new URL(
+    "./fixtures/reviewed-event-copy-2026-12-17-museum-programs.json", import.meta.url,
+  )));
+  const starts = { "2026-12-18": "09:30", "2026-12-19": "10:00", "2026-12-22": "11:30", "2026-12-31": "00:00" };
+  const events = cases.map(({ events: [row], refreshed }) => ({
+    id: row.id, title: row.title, cityKey: "san-jose", sourceUrl: row.url,
+    location: row.venue + ", 180 Woz Way, San Jose, CA 95110", description: refreshed,
+    startsAt: row.date + "T" + starts[row.date] + ":00-08:00",
+  }));
+  const listings = fetchInboundEvents({ events, today: "2026-12-17" });
+  assert.equal(listings.length, 4);
+  for (const listing of listings) {
+    const verified = applyVerifiedEventFacts(listing);
+    const reviewed = polishReviewedEventCopy(verified);
+    assert.equal(reviewed.cost, "paid", listing.title);
+    assert.equal(reviewed.kidFriendly, true, listing.title);
+    assert.equal(reviewed.description, cases.find(row => row.events[0].date === listing.date).reviewed);
+    assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+    if (listing.date === "2026-12-31") {
+      assert.equal(reviewed.time, "12:00 PM");
+      assert.match(reviewed.attendanceNote, /Doors open at 9:30 AM/);
+      assert.match(reviewed.description, /Choo Choo Soul/);
+    } else {
+      assert.equal(reviewed.time, listing.time);
+    }
+    if (listing.date === "2026-12-22") {
+      assert.match(verified.description, /Kazuno Kohara/);
+      const cached = { ...reviewed, blurb: "Read Kazuna Kahara's book." };
+      assert.equal(applyVerifiedEventFacts(cached).blurb, "Read Kazuno Kohara's book.");
+    } else {
+      const other = { ...listing, url: "https://www.cdm.org/calendar/" };
+      assert.deepEqual(applyVerifiedEventFacts(other), other);
+      const later = { ...listing, date: "2027-12-31" };
+      assert.deepEqual(applyVerifiedEventFacts(later), later);
+    }
+  }
 });
 
 test("the iceless rink stays listed as an exhibit during its confirmed run", () => {

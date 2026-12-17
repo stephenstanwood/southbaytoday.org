@@ -5737,17 +5737,20 @@ const CORRECTIONS = [
       blurb: "Skate in socks at the Children's Discovery Museum's indoor iceless rink.",
     }),
   },
-  // The museum lists 9:30 AM doors, three countdowns and a paid ticket link.
-  // https://www.cdm.org/event/noon-years-eve/
+  // The museum lists 9:30 AM doors and a first ball drop at noon. The
+  // December 17 newsletter calls this a party and adds performer details.
   {
     date: "2026-12-31", title: /^Noon Year['’]s Eve(?: Celebration)?$/i,
     venue: /^Children's Discovery Museum(?: of San Jose)?(?:,|$)/i,
-    facts: {
+    url: "https://www.cdm.org/event/noon-years-eve/",
+    facts: event => ({
       url: "https://www.cdm.org/event/noon-years-eve/",
       time: "12:00 PM", endTime: null, cost: "paid", kidFriendly: true,
-      description: "Ring in the new year at the Children's Discovery Museum with ball drops at noon, 1 PM, and 2 PM.",
-      blurb: "Ring in the new year at the Children's Discovery Museum with ball drops at noon, 1 PM, and 2 PM.",
-    },
+      ...(/Choo Choo Soul/.test(event.description || "") ? {} : {
+        description: "Ring in the new year at the Children's Discovery Museum with ball drops at noon, 1 PM, and 2 PM.",
+        blurb: "Ring in the new year at the Children's Discovery Museum with ball drops at noon, 1 PM, and 2 PM.",
+      }),
+    }),
     appendAttendanceNote: "Doors open at 9:30 AM. Buy museum admission through the event page.",
   },
   // The museum's January 9 detail confirms the hours. The old calendar
@@ -5839,14 +5842,21 @@ const CORRECTIONS = [
     url: "https://www.cdm.org/event/career-pathways/",
     facts: { cost: "paid", costNote: "Included with museum admission." },
   },
-  // The museum's December 10 newsletter confirms its December 18 admission
-  // discount. The discount amount belongs in the copy, not in the ticket price.
+  // The December 10 and 17 newsletters call the same discount "Ugly
+  // Sweater Day" and "Festive Sweater Day". The $2 is a discount only.
   // https://www.cdm.org/recurring-event/discover-the-holidays-at-the-purple-museum/
   {
     date: "2026-12-18",
-    matches: event => event.title === "Ugly Sweater Day at the Purple Museum"
+    matches: event => /^(?:Ugly|Festive) Sweater Day\b/i.test(event.title || "")
       && event.url === "https://www.cdm.org/recurring-event/discover-the-holidays-at-the-purple-museum/",
     facts: { cost: "paid", costNote: "Museum admission required.", kidFriendly: true },
+  },
+  // The museum lists the youth robotics team from 10 AM to noon and links
+  // to paid admission. Preserve both calendar flags on the newsletter copy.
+  // https://www.cdm.org/hours-pricing/
+  {
+    date: "2026-12-19", url: "https://www.cdm.org/event/orbital-escape-robotics/",
+    facts: { cost: "paid", kidFriendly: true },
   },
   // Midpen links this occurrence to a sold-out reservation page.
   // https://www.eventbrite.com/e/tails-twilight-trails-tickets-2003511658303
@@ -7814,6 +7824,15 @@ const CORRECTIONS = [
       description: "All-ages storytime in the museum's Lee & Diane Brandenburg Theatre.",
       blurb: "Join an all-ages storytime in the museum's Brandenburg Theatre.",
     },
+  },
+  // The December 17 import misspells the author's name. Macmillan
+  // credits both text and illustrations to Kazuno Kohara.
+  // https://us.macmillan.com/books/9780312604462/herecomesjackfrost/
+  {
+    date: "2026-12-22",
+    matches: event => event.url === "https://www.cdm.org/recurring-event/all-ages-storytime/"
+      && /\bHere Comes Jack Frost\b/i.test(event.title || ""),
+    copyReplacements: [[/\bKazuna Kahara\b/g, "Kazuno Kohara"]],
   },
   // The museum's November 26 newsletter names this book for December 1.
   {
