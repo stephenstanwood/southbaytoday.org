@@ -2,7 +2,7 @@
  "schema": 1,
  "region": "santa-clara-county-ca",
  "regionName": "Santa Clara County",
- "dataCommit": "251907c5135e",
+ "dataCommit": "2d91c697a7c1",
  "checkedThrough": "2026-12-16",
  "counts": {
   "programs": 2030,
@@ -46427,6 +46427,10 @@
      {
       "label": "Holiday tuition with cc2027holidaygift100, through Dec. 31, 2026 at 9 p.m. PT",
       "cents": 54500
+     },
+     {
+      "label": "January tuition with cc2027newyear75, through Jan. 31, 2027 at 9 p.m. PT",
+      "cents": 57000
      }
     ]
    },
@@ -46452,7 +46456,7 @@
    ],
    "url": "https://campcaptivate.com/explorers-camp/",
    "urlIndex": 368,
-   "checked": "2026-12-14",
+   "checked": "2026-12-16",
    "src": {
     "name": [
      368,
@@ -46488,7 +46492,7 @@
     ],
     "price": [
      369,
-     "2026-12-14"
+     "2026-12-16"
     ],
     "registration": [
      368,
@@ -46583,6 +46587,10 @@
      {
       "label": "Holiday tuition with cc2027holidaygift100, through Dec. 31, 2026 at 9 p.m. PT",
       "cents": 62500
+     },
+     {
+      "label": "January tuition with cc2027newyear75, through Jan. 31, 2027 at 9 p.m. PT",
+      "cents": 65000
      }
     ]
    },
@@ -46608,7 +46616,7 @@
    ],
    "url": "https://campcaptivate.com/steam-camp-jr/",
    "urlIndex": 371,
-   "checked": "2026-12-14",
+   "checked": "2026-12-16",
    "src": {
     "name": [
      371,
@@ -46644,7 +46652,7 @@
     ],
     "price": [
      369,
-     "2026-12-14"
+     "2026-12-16"
     ],
     "registration": [
      371,
@@ -46739,6 +46747,10 @@
      {
       "label": "Holiday tuition with cc2027holidaygift100, through Dec. 31, 2026 at 9 p.m. PT",
       "cents": 74900
+     },
+     {
+      "label": "January tuition with cc2027newyear75, through Jan. 31, 2027 at 9 p.m. PT",
+      "cents": 77400
      }
     ]
    },
@@ -46764,7 +46776,7 @@
    ],
    "url": "https://campcaptivate.com/steam-camp-plus/",
    "urlIndex": 372,
-   "checked": "2026-12-14",
+   "checked": "2026-12-16",
    "src": {
     "name": [
      372,
@@ -46800,7 +46812,7 @@
     ],
     "price": [
      369,
-     "2026-12-14"
+     "2026-12-16"
     ],
     "registration": [
      372,
@@ -94400,13 +94412,13 @@
     "rates": [
      {
       "label": "1–4 p.m. · Listed tuition · Materials included",
-      "cents": 39500
+      "cents": 26000
      }
     ]
    },
    "summaryPrice": [
-    39500,
-    39500,
+    26000,
+    26000,
     "session"
    ],
    "hours": [
