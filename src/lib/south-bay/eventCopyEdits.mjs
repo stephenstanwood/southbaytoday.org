@@ -16257,13 +16257,28 @@ function trimLibraryPreviews(next) {
         && description.startsWith("The finals study space in Mitchell Park Library's Midtown Room (first floor) is open to teens only. Snacks are available.")) {
       next.blurb = "Teens can study for finals in the Midtown Room on the first floor of Mitchell Park Library.";
     }
-    const photo = " Take a photo of your creation before you leave it at the library.";
-    if (description.startsWith("Build with the library's LEGO bricks." + photo)
-        && ((venue === "College Terrace Library" && title === "LEGO Fridays!"
-            && blurb === "Build with LEGO bricks at Palo Alto's College Terrace Library on Friday afternoons." + photo)
-          || (venue === "Downtown Library" && title === "LEGO Tuesdays!"
-            && blurb === "Build with the library's LEGO bricks on Tuesday afternoons." + photo))) {
-      next.blurb = blurb.slice(0, -photo.length);
+    // The preview lists the media. Start the details with the current booking
+    // instructions, preserving the branch's own button and appointment limits.
+    const media = "Digitize old photographs, home movies, records, and cassettes. ";
+    if (title === "Vintage Media Lab" && next.registration === "appointment-only" && !next.attendanceStatus
+        && attendanceNote === PALO_ALTO_MEDIA_BOOKING && description.startsWith(media + attendanceNote)
+        && ((venue === "Rinconada Library" && blurb === "Book a session at Rinconada Library to digitize old photos, home movies, records, and cassettes.")
+          || (venue === "Mitchell Park Library" && blurb === "Mitchell Park Library offers appointments to digitize old photographs, home movies, records, and cassettes."))) {
+      next.description = description.slice(media.length);
+    }
+    // Older previews include the photo reminder. Keep it once in the details
+    // even when a refresh combines the cached preview with the shorter body.
+    const build = "Build with the library's LEGO bricks. ";
+    const photo = "Take a photo of your creation before you leave it at the library.";
+    const session = blurb.endsWith(" " + photo) ? blurb.slice(0, -photo.length - 1) : blurb;
+    const friday = venue === "College Terrace Library" && title === "LEGO Fridays!"
+      && session === "Build with LEGO bricks at Palo Alto's College Terrace Library on Friday afternoons.";
+    const tuesday = venue === "Downtown Library" && title === "LEGO Tuesdays!"
+      && session === "Build with the library's LEGO bricks on Tuesday afternoons.";
+    if ((friday || tuesday) && !next.registration && !next.attendanceStatus
+        && (description.startsWith(build + photo) || description.startsWith(photo))) {
+      next.blurb = friday ? "On Friday afternoons, build with LEGO bricks provided by Palo Alto's College Terrace Library." : session;
+      if (description.startsWith(build)) next.description = description.slice(build.length);
     }
   }
 
@@ -16379,12 +16394,15 @@ const REVIEWED_PREVIEW_PAIRS = [
     blurb: "Make your own charm bracelet with Em Sweet in this workshop for ages 13 and up. Materials are included.",
     description: "Make a charm bracelet with Em Sweet in a workshop for ages 13 and up. All materials are included.",
   },
-  {
-    source: "San Jose Public Library", venue: "East SJ Carnegie Library", title: "LEGO Engineering Club",
-    blurb: "Kids ages 5 and up can take on an engineering challenge or build whatever they like at this weekly LEGO club.",
+  ...[
+    "Kids ages 5 and up can take on an engineering challenge or build whatever they like at this weekly LEGO club.",
+    "Try the weekly LEGO engineering challenge or build your own design. The library recommends the club for ages 5 and up.",
+  ].map(blurb => ({
+    source: "San Jose Public Library", venue: "East SJ Carnegie Library", title: "LEGO Engineering Club", blurb,
     description: "At East SJ Carnegie Branch Library's LEGO Club, try the weekly engineering challenge or build your own design. This event is recommended for children ages 5 and older. Small LEGO pieces can be choking hazards for younger children. No registration required.",
     preview: "Try the weekly LEGO engineering challenge or build your own design. The library recommends the club for ages 5 and up.",
-  },
+    revisedDescription: "Small LEGO pieces can be choking hazards for younger children. No registration required.",
+  })),
   {
     source: "Kepler's Books", venue: "Kepler's Books", title: "Heather Cairns with Charlie Ayers",
     blurb: "Heather Cairns, Google's fourth employee, talks with Charlie Ayers about her early jobs and how she recruited for the company.",
@@ -16984,6 +17002,132 @@ const REVIEWED_PREVIEW_PAIRS = [
     source: "City Newsletter", venue: "Los Gatos Library", title: "Nature Book Club: The Blue Hours",
     blurb: "The Los Gatos Library Nature Book Club will discuss 'The Blue Hours,' Stephanie Krzywonos's memoir of Antarctica. The library has copies.",
     description: "The Los Gatos Library Nature Book Club discusses 'The Blue Hours,' Stephanie Krzywonos's memoir of life in Antarctica. Copies are available at the library.",
+  },
+  ...[
+    ["Los Altos Library", "Monday Morning Meditation & Mindfulness", "morning"],
+    ["Woodland Library", "Monday Meditation & Mindfulness", "evening"],
+  ].map(([venue, title, period]) => ({
+    source: "Santa Clara County Library", venue, title,
+    blurb: `This Monday ${period} class includes 20 minutes of meditation with instructor Manisha and 10 minutes for questions.`,
+    description: "Each class in this mindfulness series includes 20 minutes of meditation with instructor Manisha, followed by 10 minutes for questions.",
+    revisedDescription: `Each Monday ${period} class includes 20 minutes of meditation with instructor Manisha, followed by 10 minutes for questions.`,
+  })),
+  {
+    source: "San Jose Public Library", venue: "Tully Library", title: "Tech Help for Seniors",
+    openingOnly: true,
+    blurb: "Drop in for personalized tech help with software updates, data transfers, internet options, and general computer questions.",
+    description: "Tech Drop-Ins offer personalized help with software updates, data transfers, and general computer questions. You can also explore affordable internet options, get help with ACP transitions, and find other technology resources.",
+    preview: "Drop in for personalized help with software updates, data transfers, and general computer questions.",
+    revisedDescription: "You can also explore affordable internet options, get help with ACP transitions, and find other technology resources.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Hillview Library", title: "1-on-1 Tech Help",
+    openingOnly: true,
+    blurb: "Get one-on-one tech help in English or Tiếng Việt at Hillview Library.",
+    description: "Get free one-on-one help with everyday tech questions in English or Tiếng Việt. A tech mentor can help you use a smartphone, tablet, or computer.",
+    preview: "Get free one-on-one tech help in English or Tiếng Việt at Hillview Library.",
+    revisedDescription: "A tech mentor can show you how to use a smartphone, tablet, or computer.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Almaden Library", title: "Digital Skills: One-on-One Tech Help for Seniors",
+    registration: "appointment-only", openingOnly: true,
+    blurb: "Seniors can get one-on-one help with their tech questions at Almaden Library.",
+    description: "The Almaden Branch offers one-on-one tech help. " + SJPL_ALMADEN_LIBBY.trimEnd(),
+    preview: "Seniors can bring their tech questions to Almaden Library.",
+    revisedDescription: "In a one-on-one session, learn to read ebooks and listen to audiobooks with Libby from OverDrive.",
+  },
+  ...[
+    ["Kristina", "Reading Buddies with Kristina", "Children in grades K–5 can practice reading aloud one-on-one with Kristina."],
+    ["Christian", "Reading Buddies with Christian in Spanish or English", "Read aloud with Christian, a reading buddy who listens and helps kids in grades K to 5 build confidence."],
+  ].map(([name, title, blurb]) => ({
+    source: "San Jose Public Library", venue: "King Library", title, blurb, openingOnly: true,
+    description: `On Saturdays, children in grades K–5 can practice reading with ${name}. The reading buddy listens as children read and asks questions about their books to build comprehension and confidence. ${name} works one-on-one with children and is trained to support beginning and developing readers.`,
+    preview: `On Saturdays, children in grades K–5 can practice reading aloud with ${name}.`,
+    revisedDescription: `${name} is trained to support beginning and developing readers. In each one-on-one session, the reading buddy listens and asks questions about the book to build comprehension and confidence.`,
+  })),
+  {
+    source: "San Jose Public Library", venue: "Joyce Ellington Library", title: "Reading Buddies",
+    openingOnly: true,
+    blurb: "Kids in grades K–3 can practice reading one-on-one with a coach at Joyce Ellington Library.",
+    description: "Students in grades K–3 can practice reading one-on-one with a reading coach. The Reading Buddies program helps beginning and developing readers build confidence. The coach listens as children read aloud and helps them understand the text.",
+    preview: "Kids in grades K–3 can practice reading aloud at Joyce Ellington Library.",
+    revisedDescription: "A coach works one-on-one with each child, listening and helping them understand the text. The program helps beginning and developing readers build confidence.",
+  },
+  {
+    source: "San Jose Public Library", venue: "West Valley Library", title: "STEAM Club",
+    openingOnly: true,
+    blurb: "Join other kids in grades K–3 for STEAM Club at West Valley Library every Friday from 4:00 to 5:00 PM.",
+    description: "Children in grades K–3 are invited to join us for STEAM Club every Friday from 4:00 to 5:00 PM. Each week, a new hands-on activity brings several STEAM subjects together and shows how they apply in the real world.",
+    preview: "Kids in grades K–3 can join STEAM Club at West Valley Library on Fridays from 4:00 to 5:00 PM.",
+    revisedDescription: "Each week, a new hands-on activity brings several STEAM subjects together and shows how they apply in the real world.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Calabazas Library", title: "Chinese Orchestra",
+    openingOnly: true,
+    blurb: "Sit in on an open rehearsal featuring the erhu, the two-stringed bowed instrument often called the Chinese violin.",
+    description: "The open rehearsal features the erhu, a traditional Chinese two-stringed bowed instrument often called the Chinese violin. The public can watch the group prepare for an upcoming performance and take part in a Q&A.",
+    preview: "Hear the erhu at an open rehearsal and join a Q&A as the orchestra prepares for a performance.",
+    revisedDescription: "The erhu is a traditional Chinese bowed instrument with two strings. It's often called the Chinese violin.",
+  },
+  {
+    source: "Santa Clara County Library", venue: "Milpitas Library", title: "Bilingual Family Storytime",
+    openingOnly: true,
+    blurb: "Sing, move, and share stories in English and Mandarin Chinese during a 30-minute family storytime built around early literacy.",
+    description: "During this 30-minute storytime, families sing, move, and share stories in English and Mandarin Chinese to build early literacy skills.",
+    preview: "Families can sing, move, and share stories in English and Mandarin Chinese.",
+    revisedDescription: "The 30-minute storytime helps children build early literacy skills.",
+  },
+  {
+    source: "Santa Clara County Library", venue: "Saratoga Library", title: "Back to Bach Presents The Berenstain Bears Meet Santa Bear",
+    openingOnly: true,
+    blurb: 'Back to Bach student leaders share "The Berenstain Bears Meet Santa Bear" with kids at a live musical storytime.',
+    description: 'Back to Bach presents "The Berenstain Bears Meet Santa Bear" during a live musical storytime at Saratoga Library. The group is made up of student leaders who aim to inspire children to learn about music and the arts.',
+    preview: 'Back to Bach presents "The Berenstain Bears Meet Santa Bear" during a live musical storytime at Saratoga Library.',
+    revisedDescription: "The student leaders in Back to Bach encourage children to explore music and the arts.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Mt. Pleasant Library", title: "Write a Letter to Santa",
+    blurb: "Kids ages 6 and up can put their holiday wishes in a letter to Santa.",
+    description: "Children ages 6 and up can learn to write a letter to Santa and share their holiday wishes. Mt. Pleasant Library provides paper, envelopes, and a mailbox for sending letters.",
+  },
+  {
+    source: "Santa Clara County Library", venue: "Campbell Library", title: "Cinema Sunday: Home Alone",
+    openingOnly: true,
+    blurb: 'Watch "Home Alone," the holiday comedy about eight-year-old Kevin McCallister, who gets left behind when his family flies to Paris.',
+    description: 'Join us for "Home Alone," the holiday classic about eight-year-old Kevin McCallister, who is accidentally left behind when his family flies to Paris for Christmas. Enjoy watching Kevin use elaborate booby traps to defend his home from two bumbling burglars before reuniting with his family. The film carries a PG rating. No registration is required. This is our last Cinema Sunday!',
+    preview: 'Campbell Library wraps up Cinema Sunday with "Home Alone," a PG-rated holiday comedy.',
+    revisedDescription: "Eight-year-old Kevin McCallister's family accidentally leaves him behind when they fly to Paris for Christmas. Kevin sets elaborate traps to defend his home from two bumbling burglars before reuniting with his family. No registration is required.",
+  },
+  {
+    source: "Santa Clara County Library", venue: "Milpitas Library", title: "LEGO Club for Grades K-8",
+    openingOnly: true,
+    blurb: "Kids in grades K–8 can build whatever they imagine with LEGO bricks. Drop in without registering. Space is limited.",
+    description: "Children can spend an hour using their creativity and engineering skills to build whatever they imagine with LEGO bricks. This is a drop-in program. No registration is required, but space is limited.",
+    preview: "Kids in grades K–8 can put their creativity and engineering skills to work building with LEGO bricks for an hour.",
+    revisedDescription: "This is a drop-in program. No registration is required, but space is limited.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Educational Park Library", title: "LEGO Club",
+    openingOnly: true,
+    blurb: "Create your own LEGO design or ask the librarian for a LEGO Challenge. Younger kids can use DUPLO bricks.",
+    description: "Build with LEGO bricks. For a tougher project, ask the librarian for a LEGO Challenge. DUPLO bricks are also available for younger children.",
+    preview: "Build your own design with LEGO bricks. For a tougher project, ask the librarian for a LEGO Challenge.",
+    revisedDescription: "DUPLO bricks are also available for younger children.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Joyce Ellington Library", title: "LEGO Club",
+    openingOnly: true,
+    blurb: "Build towers, spaceships, and forts from LEGO bricks at a drop-in club with no registration required.",
+    description: "Put your engineering skills to work building towers, spaceships, forts, and more with LEGO bricks. Parents must accompany children under 5 because small LEGO pieces can be choking hazards. No registration required.",
+    preview: "Drop in and put your engineering skills to work building towers, spaceships, forts, and more with LEGO bricks.",
+    revisedDescription: "Parents must accompany children under 5 because small LEGO pieces can be choking hazards. No registration required.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Evergreen Library", title: "LEGO Fun",
+    blurb: "Build your own models with LEGO and DUPLO pieces on Saturday morning. A parent must accompany children under 5.",
+    description: "Join us at Evergreen Library on Saturdays for LEGO fun. Bring your creativity and imagination to build unique models using our LEGO and DUPLO pieces. Parents must accompany children under 5 because small LEGO pieces can be choking hazards. For children and families. No registration required.",
+    preview: "On Saturday mornings, children and families can build their own models with Evergreen Library's LEGO and DUPLO pieces.",
+    revisedDescription: "Parents must accompany children under 5 because small LEGO pieces can be choking hazards. No registration required.",
   },
 ];
 

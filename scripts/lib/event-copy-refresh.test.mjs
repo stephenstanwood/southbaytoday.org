@@ -16,7 +16,8 @@ const decemberWorkshops = JSON.parse(readFileSync(new URL("./fixtures/reviewed-e
 const libraryAndCampus = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-library-and-campus.json", import.meta.url)));
 const workshopsAndPerformances = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-workshops-and-performances.json", import.meta.url)));
 const libraryPrograms = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-library-programs.json", import.meta.url)));
-const december17Listings = [...libraryAndCampus, ...workshopsAndPerformances, ...libraryPrograms];
+const december17Sessions = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-library-sessions.json", import.meta.url)));
+const december17Listings = [...libraryAndCampus, ...workshopsAndPerformances, ...libraryPrograms, ...december17Sessions];
 for (const { event, reviewed, cached = event.blurb } of [...decemberWorkshops, ...december17Listings]) {
   test("preserve attendance and visible details after refresh for " + event.title + (event.time ? " at " + event.time : ""), () => {
     const expected = { ...event, ...reviewed };
@@ -72,6 +73,44 @@ test("December 17 previews follow current program details and booking notes", ()
       assert.deepEqual(polishReviewedEventCopy(updated), updated);
     }
   }
+});
+
+test("Vintage Media Lab retains branch-specific booking details and the activity when the preview is missing", () => {
+  for (const { event, reviewed } of december17Sessions.filter(row => row.event.title === "Vintage Media Lab")) {
+    const branch = event.venue.replace(" Library", "");
+    assert.equal(reviewed.description, event.description.slice("Digitize old photographs, home movies, records, and cassettes. ".length));
+    assert.ok(reviewed.description.startsWith(event.attendanceNote));
+    assert.ok(reviewed.description.includes(`"Book@${branch}"`));
+    for (const change of [
+      { blurb: undefined }, { venue: "Other branch" }, { attendanceNote: "Check with staff." },
+      { description: event.description.replace("records", "slides") },
+    ]) {
+      const updated = { ...event, ...change };
+      assert.deepEqual(polishReviewedEventCopy(updated), updated);
+    }
+    const updated = event.description.replace("one two-hour appointment", "one one-hour appointment");
+    assert.equal(polishReviewedEventCopy({ ...event, description: updated }).description,
+      updated.slice(updated.indexOf(event.attendanceNote)));
+  }
+});
+
+test("revised library grades, times, languages and supervision requirements take priority", () => {
+  for (const [title, from, to] of [
+    ["Reading Buddies with Kristina", "K–5", "K–4"],
+    ["STEAM Club", "4:00", "4:30"],
+    ["Bilingual Family Storytime", "Mandarin Chinese", "Spanish"],
+    ["Monday Meditation & Mindfulness", "20 minutes", "25 minutes"],
+    ["LEGO Fun", "under 5", "under 6"],
+  ]) {
+    const { event } = december17Sessions.find(row => row.event.title === title);
+    const updated = { ...event, description: event.description.replace(from, to) };
+    assert.notEqual(updated.description, event.description);
+    assert.deepEqual(polishReviewedEventCopy(updated), updated);
+  }
+  const { event, reviewed } = december17Sessions.find(row => row.event.title === "Tech Help for Seniors");
+  const extra = " Vui lòng liên hệ thư viện.";
+  assert.equal(polishReviewedEventCopy({ ...event, description: event.description + extra }).description,
+    reviewed.description + extra);
 });
 
 test("workshop and service copy retains new translations, times and registration instructions", () => {
@@ -472,9 +511,9 @@ test("revised meeting languages, registration and programs take priority over ea
 });
 
 const libraryPreviews = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-library-previews.json", import.meta.url)));
-for (const { event, preview } of libraryPreviews) {
+for (const { event, preview, details = event.description } of libraryPreviews) {
   test("library preview keeps instructions visible once for " + event.title, () => {
-    const expected = { ...event, blurb: preview };
+    const expected = { ...event, blurb: preview, description: details };
     const result = polishReviewedEventCopy(Object.freeze(event));
     assert.deepEqual(result, expected);
     assert.deepEqual(polishReviewedEventCopy(result), expected);
@@ -483,7 +522,11 @@ for (const { event, preview } of libraryPreviews) {
       ...(event.attendanceNote ? { attendanceNote: polishAttendanceNote(event.attendanceNote) } : {}),
     }), expected);
     // A shared lead suppresses the description on the event page.
-    assert.ok(preview === event.description || !preview.startsWith(event.description.slice(0, 40)));
+    assert.ok(preview === details || !preview.startsWith(details.slice(0, 40)));
+    if (details !== event.description) {
+      assert.deepEqual(polishReviewedEventCopy({ ...result, blurb: event.blurb }), expected);
+      assert.equal(registrationFromInstructions(details), registrationFromInstructions(event.description));
+    }
     assert.equal(walkUpSupportedByEventText(result), walkUpSupportedByEventText(event));
     const changes = [
       { source: "Other library" }, { venue: "Other branch" },
