@@ -17,7 +17,7 @@ const libraryAndCampus = JSON.parse(readFileSync(new URL("./fixtures/reviewed-ev
 const workshopsAndPerformances = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-workshops-and-performances.json", import.meta.url)));
 const december17Listings = [...libraryAndCampus, ...workshopsAndPerformances];
 for (const { event, reviewed, cached = event.blurb } of [...decemberWorkshops, ...december17Listings]) {
-  test("preserve attendance and visible details after refresh for " + event.title, () => {
+  test("preserve attendance and visible details after refresh for " + event.title + (event.time ? " at " + event.time : ""), () => {
     const expected = { ...event, ...reviewed };
     const result = polishReviewedEventCopy(Object.freeze(event));
     assert.deepEqual(result, expected);
@@ -102,6 +102,24 @@ test("Los Altos reading copy keeps the current signup window and grade range", (
   });
   const newGrades = { ...event, description: event.description.replace("K–8", "K–5") };
   assert.deepEqual(polishReviewedEventCopy(newGrades), newGrades);
+});
+
+test("Los Altos keeps the activity in the description when the preview is missing", () => {
+  const { event, reviewed } = libraryAndCampus.find(row => row.event.title === "Furry Friends Reading Buddies");
+  const { blurb, ...unblurbed } = event;
+  const expected = { ...unblurbed, description: "Practice reading aloud to a friendly dog or cat. " + reviewed.description };
+  assert.deepEqual(polishReviewedEventCopy(unblurbed), expected);
+  assert.deepEqual(polishReviewedEventCopy(expected), expected);
+  assert.deepEqual(polishReviewedEventCopy({ ...expected, blurb }), { ...event, ...reviewed });
+  const changed = { ...unblurbed, description: event.description.replace("K–8", "K–5") };
+  assert.deepEqual(polishReviewedEventCopy(changed), changed);
+});
+
+test("the San Jose Civic preview only includes both shows while the source still lists two", () => {
+  for (const { event } of workshopsAndPerformances.filter(row => row.event.title === "Mojo Brookzz: Outta Pocket Tour")) {
+    const updated = { ...event, description: event.description.replace("two shows", "one show") };
+    assert.deepEqual(polishReviewedEventCopy(updated), updated);
+  }
 });
 
 test("Bascom's alternate origami preview preserves the book list and revised ages", () => {

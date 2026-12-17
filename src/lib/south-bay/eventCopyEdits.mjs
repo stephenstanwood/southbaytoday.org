@@ -16164,11 +16164,21 @@ export function isTitleOnlyDescription(title, description) {
   return Boolean(normalize(title)) && normalize(title) === normalize(description);
 }
 
+const LOS_ALTOS_READING_ACTIVITY = "Practice reading aloud to a friendly dog or cat. ";
+const LOS_ALTOS_READING_SOURCE = LOS_ALTOS_READING_ACTIVITY + "You can bring a book from home or borrow one from the Children's Room. This program is perfect for emergent readers. Children in grades K–8 are welcome to participate.";
+const LOS_ALTOS_READING_DETAILS = "Children in grades K–8 are welcome, especially those just learning to read. Bring a book from home or borrow one from the Children's Room.";
+
 // Cards show the preview and attendance note. The detail page suppresses a
 // second copy of the note only when the description includes it verbatim.
 function alignVisitInstructions(next) {
   const { source, venue, title, attendanceNote, description, blurb } = next;
   if (typeof description !== "string" || typeof attendanceNote !== "string") return;
+  // Without a preview, the description must still explain who the children read to.
+  if (!blurb && source === "Santa Clara County Library" && venue === "Los Altos Library"
+      && title === "Furry Friends Reading Buddies" && next.registration === "required" && !next.attendanceStatus
+      && attendanceNote && description.startsWith(LOS_ALTOS_READING_SOURCE + " " + attendanceNote)) {
+    next.description = LOS_ALTOS_READING_ACTIVITY + LOS_ALTOS_READING_DETAILS + description.slice(LOS_ALTOS_READING_SOURCE.length);
+  }
   if (source === "San Jose Public Library" && venue === "Alviso Library"
       && title === "STEM Sundays: Experiment with Gravity" && next.registration === "required"
       && !next.registrationClosesBy && !next.attendanceStatus
@@ -16769,14 +16779,14 @@ const REVIEWED_PREVIEW_PAIRS = [
     description: "Learn about the prep course for the SHRM-CP and SHRM-SCP certification exams.",
     revisedDescription: "This online session explains how the course prepares you for two HR certification exams, the SHRM-CP and the SHRM-SCP.",
   },
-  {
+  ...[LOS_ALTOS_READING_SOURCE, LOS_ALTOS_READING_ACTIVITY + LOS_ALTOS_READING_DETAILS].map(description => ({
     source: "Santa Clara County Library", venue: "Los Altos Library", title: "Furry Friends Reading Buddies",
     registration: "required", openingOnly: true,
     blurb: "Read aloud to a friendly therapy dog or cat to build your reading confidence at Los Altos Library.",
-    description: "Practice reading aloud to a friendly dog or cat. You can bring a book from home or borrow one from the Children's Room. This program is perfect for emergent readers. Children in grades K–8 are welcome to participate.",
-    revisedDescription: "Children in grades K–8 are welcome, especially those just learning to read. Bring a book from home or borrow one from the Children's Room.",
+    description,
+    revisedDescription: LOS_ALTOS_READING_DETAILS,
     preview: "Reading aloud to a friendly therapy dog or cat can help children build confidence.",
-  },
+  })),
   {
     source: "San Jose Public Library", venue: "Hillview Library", title: "Holiday Celebration with Santa Claus",
     openingOnly: true,
@@ -16869,6 +16879,11 @@ const REVIEWED_PREVIEW_PAIRS = [
     source: "SJSU Events", venue: "Hammer Theatre Center", title: "The Takács Quartet Concert",
     blurb: "Hear the Takács Quartet play Beethoven's String Quartet in B-flat major, opus 130.",
     description: "The Takács Quartet performs Beethoven's String Quartet in B-flat major, opus 130.",
+  },
+  {
+    source: "San Jose Theaters", venue: "San Jose Civic", title: "Mojo Brookzz: Outta Pocket Tour",
+    blurb: 'Comedian Dyon "Mojo" Brooks brings his Outta Pocket Tour to San Jose.',
+    description: 'Comedian, actor, and internet personality Dyon "Mojo" Brooks performs two shows in San Jose on his Outta Pocket Tour.',
   },
 ];
 
