@@ -8402,6 +8402,21 @@ const CORRECTIONS = [
     aliasUrls: ["https://sjpl.bibliocommons.com/v2/events/6a4bcf2d4407827f8aa9a6cb"],
     copyReplacements: [[/\s+every Tuesday\b/gi, ""]],
   },
+  // The December newsletter gave the hours but omitted the registration
+  // link. The center confirms free admission and welcomes families.
+  {
+    date: "2027-01-16",
+    matches: event => event.source === "City Newsletter" && event.city === "mountain-view"
+      && event.venue === "Mountain View Center for the Performing Arts"
+      && /^MVCPA 35th Anniversary Celebration$/i.test(event.title || "")
+      && event.time === "4:00 PM" && event.endTime === "8:00 PM"
+      && !event.url && !event.cost,
+    facts: {
+      title: "MVCPA 35th Anniversary Celebration",
+      url: "https://tickets.mvcpa.com/eventperformances.asp?evt=811",
+      cost: "free", kidFriendly: true,
+    },
+  },
   // The November MVCPA newsletter lost all six ticket links in extraction.
   // Its linked first-party pages confirm paid admission and distinguish the
   // concerts from dance/comedy. Bind repairs to actual dated occurrences;

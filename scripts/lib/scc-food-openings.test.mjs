@@ -13,7 +13,7 @@ import {
   placeMatchesFoodItem,
 } from "./scc-food-openings.mjs";
 import {
-  cleanAddress, cleanName, collectVerifiedOpenings, comingSoonBlurbOptions, permitLocation, resolveBlurb, shouldSkip,
+  cleanAddress, cleanName, collectVerifiedOpenings, comingSoonBlurbOptions, dedupeByAddress, permitLocation, resolveBlurb, shouldSkip,
 } from "../generate-scc-food-openings.mjs";
 import { generateFoodBlurbMap } from "./scc-food-generation.mjs";
 
@@ -123,6 +123,19 @@ test("Valley Fair retries only missing plans and keeps the first valid and null 
   assert.equal(resolveBlurb(juice, { [juice.id]: "Juice bar planned in San Jose." }), null);
 });
 
+test("Haidilao uses the restaurant permit even when the county returns the bar first", () => {
+  const plan = { name: "Haidilao Hot Pot", sourceId: "SR0885916", status: "coming-soon", date: "2026-12-11",
+    address: "2855 Stevens Creek Blvd, Ste. 1269", cityId: "santa-clara", cityName: "SANTA CLARA" };
+  const bar = { ...plan, name: "Haidilao Hot Pot Bar", sourceId: "SR0885917" };
+  for (const pair of [[bar, plan], [plan, bar]]) {
+    assert.deepEqual(dedupeByAddress(pair), [plan]);
+    assert.equal(resolveBlurb(dedupeByAddress(pair)[0], {}), "Hot pot planned in Santa Clara.");
+  }
+  assert.equal(dedupeByAddress([bar, { ...plan, date: "2026-12-10" }])[0].sourceId, bar.sourceId);
+  assert.equal(dedupeByAddress([bar, { ...plan, address: "2855 Stevens Creek Blvd, Ste. 1746" }]).length, 2);
+  assert.deepEqual(dedupeByAddress([bar]), [bar]);
+});
+
 test("Valley Fair's two approved plans keep permit wording only while pending", () => {
   for (const [sourceId, name, generated, expected] of [
     ["SR0885916", "Haidilao Hot Pot", "Hot pot spot planned at 2855 Stevens Creek Blvd in Santa Clara.", "Hot pot planned in Santa Clara."],
@@ -170,6 +183,14 @@ test("Fourfold's bad county locality is corrected for the confirmed Campbell add
 
 test("local sources correct specific county inspection addresses", () => {
   const cases = [
+    {
+      record: {
+        record_id: "SR0883101",
+        site_location: "19765 STEVENS CREEKS, CUPERTINO, CA 95014",
+        city: "CUPERTINO",
+      },
+      expected: { address: "19765 Stevens Creek Blvd", cityId: "cupertino", cityName: "CUPERTINO" },
+    },
     {
       record: {
         record_id: "SR0878962",

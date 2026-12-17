@@ -1102,6 +1102,8 @@ const SOURCE_EVENT_ACRONYMS = [
   // Preserve their published initials in titles and both prose casing passes.
   // Evidence: docs/qa/2026-11-01-2107z-fact-check.md.
   "NCCO", "IBD",
+  // Mountain View Center for the Performing Arts.
+  "MVCPA",
   // Initials in the published BFF Matchmaking, CBPA Artist Circle and
   // PCLG Christmas Tea titles. Shared guards keep body copy consistent.
   "BFF", "CBPA", "PCLG",
@@ -7640,8 +7642,8 @@ function fetchSantaCruzPicks({ fromDate = todayPT() } = {}) {
 
 // ── G League: Santa Cruz Warriors ──
 // Affiliate of Golden State Warriors. Plays at Kaiser Permanente Arena in
-// downtown Santa Cruz. Season runs Nov–Apr. Off-season: returns []. ESPN
-// doesn't always have venue/address in the team schedule, so they're hardcoded.
+// downtown Santa Cruz. The league also designates the Warriors as the
+// home team for games outside the area, including the Winter Showcase.
 
 /**
  * Season label for the G League's schedule endpoint. Their season spans two
@@ -7686,6 +7688,11 @@ async function fetchSantaCruzWarriorsSchedule() {
     const events = games.map((g) => {
       const homeName = `${g.homeTeam?.teamCity || ""} ${g.homeTeam?.teamName || ""}`.trim();
       if (!/santa cruz/i.test(homeName)) return null;
+      // Both Orlando (2022600012) and San Francisco (2022600393) have
+      // isNeutral=false. Require the actual arena before using its address.
+      if (g.arenaName?.trim() !== "Kaiser Permanente Arena"
+          || (g.arenaCity && g.arenaCity.trim() !== "Santa Cruz")
+          || (g.arenaState && g.arenaState.trim() !== "CA")) return null;
       // gameDateTimeEst is the authoritative kickoff; gameDateTimeUTC when present.
       const start = new Date(g.gameDateTimeUTC || g.gameDateTimeEst || g.gameDateEst);
       const dateStr = isoDate(start);

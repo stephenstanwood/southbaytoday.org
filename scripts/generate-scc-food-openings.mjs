@@ -191,6 +191,7 @@ const VENUE_ADDRESS_PATTERNS = /\bAIRPORT\s+BL(?:VD)?\b|\bSJC\b|\bTERM(INAL)?\s+
 // Sourceid → preferred display name. Use when SCC's spelling/capitalization
 // doesn't match the brand (e.g. "SWEET GREENS" plural → "sweetgreen" actual chain).
 const NAME_OVERRIDES = {
+  "SR0883101": "DuoDuo Snacks", // https://www.duoduoglobal.com/storelist
   "SR0881648": "sweetgreen",
   "SR0884058": "Hikalogy Cake & Desserts", // https://eservices.sccgov.org/FacilityInspection/Home/ShowDetail/PR0304167
   "SR0881910": "CoCo Ichibanya Curry House",
@@ -689,6 +690,12 @@ export function cleanAddress(raw) {
 
 // Apply a correction only to the specific county record and address it covers.
 const PERMIT_LOCATION_OVERRIDES = {
+  // The store directory and Cupertino both give Stevens Creek Boulevard.
+  // https://content.govdelivery.com/accounts/CACUPERTINO/bulletins/3fb2daa
+  SR0883101: {
+    countyAddress: /^19765 Stevens Creeks$/,
+    address: "19765 Stevens Creek Blvd",
+  },
   // Cupertino's business update lists Vallco Parkway, Suite 100.
   // https://content.govdelivery.com/accounts/CACUPERTINO/bulletins/432a39c
   SR0881910: {
@@ -770,7 +777,7 @@ function commonNamePrefix(names) {
  * group's names share a base prefix shorter than the kept name, use the prefix so
  * we show "Asia Live" rather than "Asia Live 1st Floor Kitchen Sushi Bar".
  */
-function dedupeByAddress(items) {
+export function dedupeByAddress(items) {
   const groups = new Map();
   for (const item of items) {
     const key = addressKey(item);
@@ -782,6 +789,13 @@ function dedupeByAddress(items) {
     if (group.length === 1) return rep;
     const prefix = commonNamePrefix(group.map((g) => g.name));
     if (prefix && prefix.length < rep.name.length) {
+      // The county can return same-day plans in either order. Keep the
+      // permit for the named business over its bar or kitchen permit.
+      if (rep.status === "coming-soon" && rep.date) {
+        const business = group.find(item => item.status === rep.status && item.date === rep.date
+          && item.name.toLowerCase() === prefix.toLowerCase());
+        if (business) return business;
+      }
       return { ...rep, name: prefix };
     }
     return rep;

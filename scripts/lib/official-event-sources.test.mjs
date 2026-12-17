@@ -595,7 +595,7 @@ test("sports schedules without ticket prices cannot publish estimated admission 
   const cases = [
     [fetchSantaCruzWarriorsSchedule, "https://stats.gleague.nba.com/", {
       leagueSchedule: { gameDates: [{ games: [{
-        gameId: "1", gameDateTimeUTC: start,
+        gameId: "1", gameDateTimeUTC: start, arenaName: "Kaiser Permanente Arena",
         homeTeam: { teamCity: "Santa Cruz", teamName: "Warriors" },
         awayTeam: { teamCity: "San Diego", teamName: "Clippers" },
       }] }] },

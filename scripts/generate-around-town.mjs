@@ -222,6 +222,8 @@ function isHedgeSummary(summary) {
 // action) — only the second sentence was padding. Strip the padding sentence
 // instead of dropping the whole item.
 const FILLER_TAIL_PATTERNS = [
+  // San José permit 2026-150984-CI establishes the work, not the tenant's history.
+  /^It points to a new retail tenant for the Blossom Hill corridor\.?$/i,
   /^The description points to a subdivided lot, which is less common than a routine new house\.?$/i,
   /\bthis\s+(?:represents|reflects|underscores|highlights|demonstrates|marks|signals|suggests|indicates)\b/i,
   /\bthe\s+(?:project|decision|action|move|change|update)\s+(?:represents|reflects|underscores|highlights|demonstrates|marks|signals|suggests|indicates)\b/i,
@@ -296,12 +298,14 @@ const STREET_ADDRESS = new RegExp(
   "g",
 );
 
-function expandStreetAbbreviations(text) {
-  return String(text || "").replace(STREET_ADDRESS, (match, head, abbrev) => {
+export function expandStreetAbbreviations(text) {
+  return String(text || "").replace(STREET_ADDRESS, (match, head, abbrev, offset, input) => {
     const full = STREET_TYPES[abbrev.toLowerCase()];
     // Not a street type, or already spelled out — leave the original alone.
     if (!full || full.toLowerCase() === abbrev.toLowerCase()) return match;
-    return `${head}${full}`;
+    // In "1690 S. Bascom Ave. It lifts ..." the period also ends a sentence.
+    const sentenceEnd = match.endsWith(".") && /^\s+(?:It|The|This|That|They)\b/.test(input.slice(offset + match.length));
+    return head + full + (sentenceEnd ? "." : "");
   });
 }
 

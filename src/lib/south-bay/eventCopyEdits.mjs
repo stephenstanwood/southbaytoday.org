@@ -5513,9 +5513,8 @@ const EDITS = {
           "A trained facilitator helps participants practice speaking English.",
       ],
       [
-        "Join us for winter playdates at the library! These events offer a fantastic opportunity for little ones and their caregivers to come together for fun-filled moments. " +
-          "Don't miss out on this chance to celebrate the joys of winter while connecting with other families in the community. " +
-          "It's a wonderful way to learn through play and create lasting memories together!",
+        // The library reused autumn wording for some winter playdates.
+        /Join us for winter playdates at the library[!.] These events offer a fantastic opportunity for little ones and their caregivers to come together for fun-filled moments\. Don't miss out on this chance to celebrate the joys of (?:winter|autumn) while connecting with other families in the community\. It's a wonderful way to learn through play and create lasting memories together[!.]/gi,
         "Young children and their caregivers can meet other families and learn through play at the library's winter playdates.",
       ],
       [

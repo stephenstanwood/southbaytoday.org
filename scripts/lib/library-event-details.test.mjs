@@ -119,6 +119,8 @@ test("library subjects separate a family game from lessons for children and care
   const games = ["Games & Family Entertainment"];
   assert.equal(category("Family Fun Night: BINGO & Prizes", games, "Play several rounds.", "community"), "family");
   assert.equal(category("Adult Bingo", games, "Play several rounds.", "community"), "community");
+  assert.equal(category("Wee Play Dates: Wee Build", games, "Learn through play.", "education"), "family");
+  assert.equal(category("Wee Play Dates: Wee Build", ["STEAM"], "Learn through play.", "education"), "education");
   assert.equal(category("Sanskrit for Beginners", ["Learn a Language"], "Ages 7–17.", "family"), "education");
   assert.equal(category("Sanskrit for Beginners", ["Storytime"], "", "family"), "family");
   const parenting = ["Self-Improvement & Parenting", "Subject Varies: Other Great Events"];
@@ -149,6 +151,7 @@ test("children's art projects keep their craft subject without reclassifying mix
   };
   for (const [title, types] of [
     ["Art Club", [hobby]],
+    ["Origami for Kids", [hobby, "Self-Directed Activities"]],
     ["Friday Fun: Polar Bear Craft", [hobby]],
     ["Drop-In Button Making", ["Celebrations & Festivities", hobby, "Winter Holidays"]],
     ["Holiday Crafts for Grades K-5", [diy]],
@@ -192,6 +195,7 @@ test("library subject tags distinguish crafts, writing, support and storytime fr
     ["Watercolor Workshop for Adults", ["Arts & Culture", "Crafts, Maker, & DIY"], "education"],
     ["Crafter Dark: DIY eco friendly wrapping paper", ["Crafts, Maker, & DIY"], "community"],
     ["Christmas Button Making", ["Crafts & Hobbies", "Winter Holidays"], "community"],
+    ["Green Gift Wrapping Party", ["Crafts & Hobbies", "Winter Holidays"], "education"],
     ["Friendship Bracelets", ["Crafts & Hobbies"], "community"],
     ["Mini Canvas Painting for Teens", ["Crafts & Hobbies"], "community"],
     ["Jewelry Making for Adults", ["Crafts & Hobbies"], "community"],
@@ -239,6 +243,8 @@ test("library subject tags distinguish crafts, writing, support and storytime fr
   assert.equal(category("Friday Crafternoons", ["Crafts & Hobbies", "STEAM"], "education"), "education");
   assert.equal(category("DIY Prize Ribbons", ["Crafts & Hobbies", "STEAM"], "education"), "education");
   assert.equal(category("Holiday Bingo", ["Christmas", "Crafts & Hobbies"], "community"), "community");
+  assert.equal(category("Green Gift Wrapping Party", ["Winter Holidays"], "community"), "community");
+  assert.equal(category("Green Gift Wrapping Party", ["Crafts & Hobbies", "STEAM"], "education"), "education");
   assert.equal(category("Adult Craftivities", ["Crafts & Hobbies", "STEAM"], "education"), "education");
   assert.equal(category("Journaling Jam (with Tea & Snacks)", ["Writing Instruction"], "education"), "education");
   assert.equal(category("Saturday Crafternoons: Holiday Crafts", ["Winter Holidays"], "community"), "community");
