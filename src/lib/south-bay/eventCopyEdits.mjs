@@ -1063,8 +1063,7 @@ const EDITS = {
           "Children of all ages are welcome with their parents or caregivers.",
       ],
       [
-        "Staff/volunteers are not responsible for lost/stolen items. Items left unattended will be placed in Lost & Found, " +
-          "and if not claimed before closing, these items will not be accessible until the next business day during open hours.",
+        /Staff\/volunteers are not responsible for lost\/stolen items\. Items left unattended will be placed in Lost & Found, and if not claimed before closing, (?:these items )?will not be accessible until the next business day during open hours\./g,
         "Staff and volunteers are not responsible for lost or stolen items. The library puts unattended items in the lost and found. " +
           "If you don't claim them by closing, you can pick them up during open hours on the next business day.",
       ],
@@ -1088,10 +1087,18 @@ const EDITS = {
         "A special guest in a red suit will appear at the event.",
       ],
       [
-        "If you register & are over 5 minutes late, you may have to wait until the next available staff member or volunteer is available. " +
-          "You Must remain in the room with your gifts while they are being wrapped.",
-        "If you register and are over 5 minutes late, you may have to wait for the next staff member or volunteer who can help. " +
+        /If you register & are (?:over|more than) (\d+) minutes late, you may have to wait until the next available staff member or volunteer is available\. You Must remain in the room with your gifts while they are being wrapped\./g,
+        "If you register and arrive more than $1 minutes late, you may have to wait for the next available staff member or volunteer. " +
           "You must remain in the room with your gifts while they are being wrapped.",
+      ],
+      [
+        "'Tis the season for giving and we're here to help. Bring your gifts to the library and let us take care of the finishing touches on your holiday presents. " +
+          "We'll carefully wrap them with beautiful paper, ribbons, and bows, all provided free of charge! Available while supplies last.",
+        "The library provides wrapping paper, ribbons, and bows for free while supplies last.",
+      ],
+      [
+        /Limit (\d+) gifts per (\d+)-minute time slot: Please register for multiple time slots if you have (\d+)\+ gifts\./g,
+        "Each $2-minute slot covers up to $1 gifts. The library asks you to book multiple slots if you have $3 or more gifts.",
       ],
       ["'Tis the season for giving and we're here to help!", "'Tis the season for giving, and we're here to help!"],
       [
@@ -5513,6 +5520,12 @@ const EDITS = {
           "A trained facilitator helps participants practice speaking English.",
       ],
       [
+        "Join us for winter playdates at the library. These events offer a fantastic opportunity for little ones and their caregivers to come together for fun-filled moments. " +
+          "Don't miss out on this chance to celebrate the joys of autumn while connecting with other families in the community. " +
+          "It's a wonderful way to learn through play and create lasting memories together.",
+        "Young children and their caregivers can meet other families and learn through play at the library's winter playdates.",
+      ],
+      [
         "Join us for winter playdates at the library! These events offer a fantastic opportunity for little ones and their caregivers to come together for fun-filled moments. " +
           "Don't miss out on this chance to celebrate the joys of winter while connecting with other families in the community. " +
           "It's a wonderful way to learn through play and create lasting memories together!",
@@ -7883,6 +7896,10 @@ const EDITS = {
         "Explore gravity with a hands-on experiment at Sunday's STEM program."],
       ["Get one-on-one computer and iPad help from a volunteer tech mentor who can help you build your skills.",
         "Get one-on-one help with computers and iPads from a volunteer tech mentor."],
+      ["Build whatever you like from a big pile of Legos, then ask staff to photograph your creation for the library's TV.",
+        "Build whatever you like with LEGO bricks."],
+      ["Bring your holiday presents and have them wrapped with paper, ribbons, and bows, all provided free of charge.",
+        "Bring your holiday gifts to the library for free wrapping."],
       ["Build with a huge pile of LEGO bricks and maybe get your creation displayed on the library TV.",
         "Build with LEGO bricks for a chance to see your creation on the library's TV."],
       ["Drop in on a Sunday afternoon STEAM session and make slime, with supplies on hand while they last.",
@@ -12675,6 +12692,7 @@ const EDITS = {
   },
   "City Newsletter": {
     title: [
+      [/^Mvcpa 35th Anniversary Celebration$/g, "MVCPA 35th Anniversary Celebration"],
       [/^Tech at Nite: Snowed in Party$/g, "Tech at Nite: Snowed In Party"],
       [/^Digital Literacy Course with Tech Exchange \((\d+)-part series\)$/g, "Digital Literacy Course with Tech Exchange ($1-Part Series)"],
       [/^Kid's Career Fair: Academic Pathways Initiative$/g, "Kids' Career Fair: Academic Pathways Initiative"],
@@ -16457,14 +16475,18 @@ const REVIEWED_PREVIEW_PAIRS = [
     revisedDescription: "Milpitas Library hosts Little Learners STEAM on the second Tuesday of each month. Registration is required. Parents must participate with their children ages 3–5. Siblings are welcome. Sessions are on January 12, February 9, March 9, April 13, and May 11.",
     preview: "Children and parents explore new ideas together through hands-on STEAM activities.",
   },
-  {
+  ...[
+    ["Build basic English vocabulary and grammar and practice reading and writing simple sentences with a bilingual teacher.",
+      "Learn English with a bilingual teacher at Alum Rock Library."],
+    ["Practice basic English vocabulary and grammar, read simple texts, and write sentences in a free class taught by a teacher who speaks English and Vietnamese.",
+      "Learn English at Alum Rock Library with a teacher who speaks English and Vietnamese."],
+  ].map(([blurb, preview]) => ({
     source: "San Jose Public Library", venue: "Alum Rock Library", title: "Basic English Level 1",
-    attendanceStatus: "needs-confirmation",
-    blurb: "Build basic English vocabulary and grammar and practice reading and writing simple sentences with a bilingual teacher.",
+    attendanceStatus: "needs-confirmation", blurb,
     description: "Practice English in a welcoming class for beginners. Work on vocabulary and grammar, read simple texts, and write sentences. Lớp này sẽ được giảng dạy bởi một giáo viên có khả năng song ngữ Anh-Việt. Free.",
     revisedDescription: "This free class welcomes beginners. Practice English vocabulary and grammar, read simple texts, and write sentences. Lớp này sẽ được giảng dạy bởi một giáo viên có khả năng song ngữ Anh-Việt.",
-    preview: "Learn English with a bilingual teacher at Alum Rock Library.",
-  },
+    preview,
+  })),
   {
     source: "San Jose Public Library", venue: "Educational Park Library", title: "Adult Craft Club: Christmas Magnets",
     registration: "full",
@@ -16474,10 +16496,13 @@ const REVIEWED_PREVIEW_PAIRS = [
     preview: "Paint ceramic picture frame magnets for Christmas at a free workshop for adults.",
   },
   // Keep the language detail only on sessions whose source names it.
-  ...["", " The teacher speaks English and Chinese."].map(languages => ({
+  ...[
+    ["", "Learn basic English vocabulary, simple grammar, and beginner reading and writing in a welcoming classroom setting."],
+    [" The teacher speaks English and Chinese.", "Learn basic English vocabulary, simple grammar, and beginner reading and writing in a welcoming classroom setting."],
+    [" The teacher speaks English and Chinese.", "Learn basic English vocabulary and simple grammar, then practice reading short texts and writing sentences with a teacher who speaks English and Chinese."],
+  ].map(([languages, blurb]) => ({
     source: "San Jose Public Library", venue: "Alum Rock Library", title: "Basic English Level 0",
-    attendanceStatus: "needs-confirmation",
-    blurb: "Learn basic English vocabulary, simple grammar, and beginner reading and writing in a welcoming classroom setting.",
+    attendanceStatus: "needs-confirmation", blurb,
     description: "Practice English in a welcoming class for beginners. Work on vocabulary and grammar, read simple texts, and write sentences." + languages + " Free.",
     revisedDescription: "This free class welcomes beginners. Practice English vocabulary and grammar, read simple texts, and write sentences." + languages,
   })),
@@ -16649,6 +16674,83 @@ const REVIEWED_PREVIEW_PAIRS = [
     revisedDescription: "Players of all ages and skill levels are welcome. Registration includes a soccer ball rental, green fees, and snacks. Players with the best overall scores win prizes.",
     preview: "Kick a soccer ball toward the hole in this nine-hole FootGolf tournament. Check in at 4:30 p.m. for a 5 p.m. shotgun start.",
   },
+  {
+    source: "San Jose Public Library", venue: "Biblioteca Latinoamericana Branch Library", title: "Fuse Bead Crafternoon",
+    registration: "full",
+    openingOnly: true,
+    blurb: "Make your own small artwork from colorful fuse beads while learning simple designs, pattern-building, and color planning.",
+    description: "Design and create small artworks using fuse beads (also known as Perler beads)! In this workshop participants will create their own artwork using colorful fusion beads. This program introduces simple designs, pattern-building, and color planning. Participants can follow ready-made templates or create their own designs. After building their designs on the pegboards, we will safely fuse the beads with heat so everyone can take home their finished design for themselves or others. Registration required: supplies are limited! Recommended for ages 7 and up. Caregivers are welcome to join; younger children may need assistance from an adult.",
+    revisedDescription: "Plan your colors and arrange the beads on a pegboard. Follow a template or create your own pattern. The workshop team will fuse the beads with heat so you can take your design home or give it as a gift. Supplies are limited. Registration is required. The workshop is recommended for ages 7 and up. Caregivers are welcome to join, and younger children may need an adult's help.",
+    preview: "Make a small piece of art with colorful fuse beads, also called Perler beads.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Vineland Library", title: "Adult Crafting MakerSpace",
+    blurb: "Drop by the library's MakerSpace to craft with markers, paper, fabric, yarn, and other supplies.",
+    description: "Stop by the library and get crafty! We will have various art and craft supplies, like markers, paper, scissors, glues, vinyl, fabric, yarn, etc., available to use to create whatever you like. Make something for a friend or for yourself. Better yet, bring a friend! You can also learn about and try out our crafting equipment, such as 2 sewing machines, a Cricut Explore Air 2, a Cricut Maker, and a Cricut Easy Press. Don't know what to make? No problem! We'll have some suggestions for projects to try out. Be creative, de-stress, and have fun! Free. No registration. This program is generously sponsored by the Friends of the Vineland Branch Library.",
+    revisedDescription: "Try a suggested project or make something of your own to keep or give away. Supplies include markers, paper, scissors, glue, vinyl, fabric, and yarn. You can learn to use two sewing machines, a Cricut Explore Air 2, a Cricut Maker, and a Cricut Easy Press. The program is free, and no registration is required. The Friends of the Vineland Branch Library sponsor the program.",
+    preview: "Drop by the library's MakerSpace on your own or with a friend.",
+  },
+  {
+    source: "San Jose Public Library", venue: "East SJ Carnegie Library", title: "Green Gift Wrapping Party",
+    blurb: "Wrap gifts at community room stations stocked with unused or gently used paper, scissors, tape, ribbons, cards, and boxes.",
+    description: "Save money, paper, and other resources while wrapping your gifts! Visit the gift-wrapping stations in East San José Carnegie Branch Library's Community Room. We'll provide unused or gently used supplies, including wrapping paper, scissors, tape, ribbons, cards, and boxes. Wrap gifts while chatting with others, or take some supplies to wrap gifts at home. Enjoy light refreshments and pick up a new children's book to give as a gift. Supplies and books are available while supplies last. This event is part of the library's Winter Holidays and Christmas celebrations.",
+    revisedDescription: "The wrapping stations in East San José Carnegie Branch Library's Community Room offer unused or gently used wrapping paper, scissors, tape, ribbons, cards, and boxes. Enjoy light refreshments and pick up a new children's book to give as a gift. Wrapping supplies and books are available while they last. This event is part of the library's Winter Holidays and Christmas celebrations.",
+    preview: "Wrap gifts with others at the library or take supplies home.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Rose Garden Library", title: "Everyone Can Code: Intro to Swift Playgrounds",
+    blurb: "Learn the basics of Swift, the language behind iOS and macOS apps, through an introduction to the Swift Playgrounds app.",
+    description: "Looking for a fun way to learn or practice coding? Come get started with Swift, the language used to create apps and programs for iOS and macOS. This program will introduce participants to the Swift Playgrounds app. Through solving puzzles and games, participants will learn the basics of coding. A limited number of iPads are available for program participants. Best for curious minds aged 6-12; younger participants will need the help of a caregiver.",
+    revisedDescription: "Swift is a programming language used to build apps for iOS and macOS. The library has a limited number of iPads for participants. The program is best for ages 6–12. Younger children need a caregiver's help.",
+    preview: "Solve puzzles and play games to learn the basics of coding in Swift Playgrounds.",
+  },
+  {
+    source: "San Jose Public Library", venue: "King Library", title: "Housing Resource Navigator Drop-in Hours",
+    blurb: "A peer navigator can help you find shelter, sign up for services, and take steps toward stable housing. Help is first come, first served.",
+    description: "Get help finding shelter and other services you need. Meet with a peer navigator from The United Effort Organization who can help you find resources, sign up for services, connect with your support team, and take steps toward stable housing. Navigators are available on a first-come, first-served basis. Assistance is available in Spanish, Vietnamese, and Chinese.",
+    revisedDescription: "A navigator from The United Effort Organization can help you find resources, sign up for services, connect with your support team, and take steps toward stable housing. Navigators are available on a first-come, first-served basis. Assistance is available in Spanish, Vietnamese, and Chinese.",
+    preview: "Meet with a peer navigator to find shelter and other services.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Bascom Library", title: "Tea Time & Crossword Puzzle",
+    blurb: "Sip tea and solve a crossword puzzle together with fellow regulars at Bascom Library.",
+    description: "Join us for tea, refreshments, music, and a crossword puzzle to solve collaboratively! Hot tea will be served October through March, and iced tea April through September. This event is held every third Monday of the month at Bascom Library in Study Room 2. No registration required. All ages welcome. This program is generously funded by Friends of Bascom Library.",
+    revisedDescription: "All ages are welcome in Study Room 2 at Bascom Library on the third Monday of each month. The library serves hot tea from October through March and iced tea from April through September. No registration is required. Funding comes from Friends of Bascom Library.",
+    preview: "Sip tea, enjoy refreshments, and listen to music as you solve a crossword together.",
+  },
+  {
+    source: "Palo Alto City Library", venue: "Mitchell Park Library", title: "Karaoke Night",
+    blurb: "Sing along at a Women's History Month karaoke night, with song suggestions by women artists or any song you pick.",
+    description: "Girls just wanna have fun(damental rights)... and the mic! Join us for a Women's History Month themed karaoke night. We'll have a list of song suggestions by women artists, but you can sing any song you'd like! Note: This event is open to all teens, adults, and seniors. Registration is not required, but if you do register, you'll receive an email reminder.",
+    revisedDescription: "Girls just wanna have fun(damental rights)... and the mic! Pick a song by a woman artist from the library's list or sing any song you like. Teens, adults, and seniors are welcome. Registration is not required. Sign up if you'd like an email reminder.",
+    preview: "Celebrate Women's History Month with karaoke at Mitchell Park Library.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Berryessa Library", title: "Baby and Me Time: Playdate for Children and Their Caregivers",
+    blurb: "Bring kids ages 0-4 to play with new toys and activities while you chat with other parents and caregivers.",
+    description: "Parents and caregivers: bring your little ones ages 0-4 to a playdate at the library! Kids will discover new toys and activities while adults will have a chance to chat and get acquainted. Come and go as you wish or need. Light refreshments will be provided. Free. No registration required.",
+    revisedDescription: "This free library playdate is for children ages 0–4 and their caregivers. Come and go as you like. Light refreshments are provided. No registration is required.",
+    preview: "Meet other parents and caregivers while the children try new toys and activities.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Bascom Library", title: "Coloring for Adults",
+    blurb: "Color in the Bascom Library lobby on Monday afternoons. The library provides coloring sheets and pencils.",
+    description: "Color in the Bascom Library lobby on Mondays from 1:00 to 6:30 PM. The library provides coloring sheets and pencils. All ages are welcome, and no registration is required.",
+    revisedDescription: "The library provides coloring sheets and pencils in the lobby on Mondays from 1:00 to 6:30 PM. All ages are welcome, and no registration is required.",
+    preview: "Spend Monday afternoon coloring at Bascom Library.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Hillview Library", title: "Gentle Yoga",
+    blurb: "Join a gentle yoga class for all levels at Hillview Library. Bring your own mat. No registration is needed.",
+    description: "Discover a soothing practice designed for all bodies and all levels. Gentle Yoga invites you to relax, restore, and feel better from the inside out. Free. No registration required. Bring your own mat.",
+    revisedDescription: "Hillview Library's free gentle yoga class welcomes people of all body types and experience levels. Bring your own mat. No registration is required.",
+  },
+  {
+    source: "City Newsletter", venue: "Mountain View Center for the Performing Arts", title: "MVCPA 35th Anniversary Celebration",
+    blurb: "See performances by local groups, get your face painted, and grab food truck bites and cupcakes at this free community celebration.",
+    description: "Free community celebration of 35 years of the arts, with performances by local groups, face painting, food trucks, and cupcakes. Registration is appreciated.",
+    revisedDescription: "Celebrate 35 years of the arts with performances by local groups, face painting, food trucks, and cupcakes. The event is free. Registration is appreciated.",
+  },
 ];
 
 // Only trim a closing sentence when the full text still says it. The
@@ -16713,10 +16815,10 @@ function clarifyVisitPreviews(next) {
   // Each home game has its own opponent. Only fold a complete matchup,
   // preserving the preview's time or day when it has one.
   if (source === "G League" && next.venue === "Kaiser Permanente Arena") {
-    const matchup = blurb.match(/^Watch the Santa Cruz Warriors (?:take on|host|face) the (.+) at Kaiser Permanente Arena( starting at 7 p\.m| on Saturday night)?\.$/);
+    const matchup = blurb.match(/^Watch the Santa Cruz Warriors (?:take on|host|face) the (.+) (?:at Kaiser Permanente Arena( starting at 7 p\.m| on Saturday night)?|in a home game on a (Sunday afternoon))\.$/);
     if (matchup && title === "Santa Cruz Warriors vs. " + matchup[1]
         && description === "The Santa Cruz Warriors host the " + matchup[1] + " at Kaiser Permanente Arena.") {
-      next.blurb = description.slice(0, -1) + (matchup[2] ?? "") + ".";
+      next.blurb = description.slice(0, -1) + (matchup[3] ? " on " + matchup[3] : matchup[2] ?? "") + ".";
     }
   }
   if (source === "City Newsletter" && next.venue === "Maples Pavilion" && title === "Cardinal Kids Day: Stanford vs. NC State"

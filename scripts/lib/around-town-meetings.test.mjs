@@ -194,6 +194,12 @@ test("Campbell planning headlines keep vote totals, conditions and the commissio
   const meeting = { cityId: "campbell", date: "2026-12-08", meetingBody: "Planning Commission",
     sourceRecordId: "7500", sourceUrl: "https://www.youtube.com/watch?v=2VDZJkRYBhs" };
   for (const [headline, expected] of [
+    ["Planning Commission 6-1 approves Whole Foods remodel, lifts indoor seating cap",
+      "Planning Commission approves Whole Foods remodel 6-1, lifts indoor seating cap"],
+    ["Residents say White Oaks Road neighbors were misled on covenant signatures",
+      "Residents say they were misled about White Oaks Road building plans"],
+    ["Commission backs 10-unit ministerial threshold, rejects affordable housing rule changes",
+      "Commission backs 10-unit limit for ministerial housing approval, rejects affordability rule changes"],
     ["Planning Commission OKs Whole Foods remodel, 6-1, with holiday trailer permit condition",
       "Commission approves Whole Foods remodel 6-1, requires permits for holiday storage trailers"],
     ["Commission backs sending business permit streamlining package to City Council",
@@ -206,6 +212,35 @@ test("Campbell planning headlines keep vote totals, conditions and the commissio
     assert.deepEqual(polishAroundTownItem(original), reviewed);
     assert.deepEqual(polishAroundTownItem(reviewed), reviewed);
     const other = { ...original, sourceRecordId: "7501" };
+    assert.deepEqual(polishAroundTownItem(other), other);
+  }
+});
+
+test("Campbell separates the permit address from the conditions and retains the current vote and limit", () => {
+  const item = { cityId: "campbell", date: "2026-12-08", meetingBody: "Planning Commission",
+    sourceRecordId: "7500", sourceUrl: "https://www.youtube.com/watch?v=2VDZJkRYBhs", headline: "Whole Foods remodel",
+    summary: "On December 8 the Planning Commission voted 6-1 to modify the Whole Foods conditional use permit at 1690 S. Bascom Avenue It lifts the 14-seat indoor cap and the Whole Body/grocery separation rule, and requires a temporary use permit for the seasonal holiday storage trailers." };
+  const reviewed = polishAroundTownItem(item);
+  assert.match(reviewed.summary, /^On December 8, .* voted 6-1 .*1690 S\. Bascom Avenue\. The change lifts the 14-seat indoor limit/);
+  assert.match(reviewed.summary, /Whole Body and grocery sections, and requires a temporary use permit for holiday storage trailers\./);
+  assert.deepEqual(polishAroundTownItem(reviewed), reviewed);
+  const other = { ...item, sourceRecordId: "7501" };
+  assert.deepEqual(polishAroundTownItem(other), other);
+});
+
+test("San José office and retail permit edits retain the permit valuations and later notes", () => {
+  for (const [summary, match] of [
+    ["A tenant improvement permit was issued for POP MART TI #1584 at 925 Blossom Hill Road, an interior build-out of an existing retail building, with a permit valuation of $689,100. It points to a new retail tenant for the Blossom Hill corridor.",
+      /POP MART TI #1584 covers an interior build-out at 925 Blossom Hill Road\..*existing retail building at \$689,100/],
+    ["A tenant improvement permit was issued for PNC Bank at 3155 Olsen Drive, an office use, with a permit valuation of $1,910,000. The work is an interior build-out of an existing building rather than a new structure.",
+      /PNC Bank's office build-out inside an existing building at 3155 Olsen Drive\..*\$1,910,000/],
+  ]) {
+    const item = { cityId: "san-jose", source: "permit", headline: "Tenant improvement", summary: summary + " A new note." };
+    const reviewed = polishAroundTownItem(item);
+    assert.match(reviewed.summary, match);
+    assert.ok(reviewed.summary.endsWith(" A new note."));
+    assert.deepEqual(polishAroundTownItem(reviewed), reviewed);
+    const other = { ...item, source: "council" };
     assert.deepEqual(polishAroundTownItem(other), other);
   }
 });

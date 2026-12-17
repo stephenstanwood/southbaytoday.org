@@ -12,6 +12,47 @@ import { eventSlugBase } from "../../src/lib/south-bay/eventSlug.ts";
 import { applyVerifiedEventFacts, eventCopyFactConflict } from "../../src/lib/south-bay/eventSourceFacts.mjs";
 import { correctSccLibraryAccessibilityContact, libraryEventDetails } from "./library-event-details.mjs";
 
+const decemberWorkshops = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-wrapping-and-workshops.json", import.meta.url)));
+for (const { event, reviewed, cached = event.blurb } of decemberWorkshops) {
+  test("preserve attendance and visible details after refresh for " + event.title, () => {
+    const expected = { ...event, ...reviewed };
+    const result = polishReviewedEventCopy(Object.freeze(event));
+    assert.deepEqual(result, expected);
+    assert.deepEqual(polishReviewedEventCopy(result), expected);
+    for (const input of [event, result]) {
+      const refreshed = { ...input, description: polishDescription(input.description), blurb: cached };
+      assert.deepEqual(polishReviewedEventCopy(refreshed), expected);
+    }
+    assert.equal(eventSlugBase(result), eventSlugBase(event));
+    assert.equal(eventCopyFactConflict(result.blurb, result), null);
+    assert.equal(walkUpSupportedByEventText(result), walkUpSupportedByEventText(event));
+    assert.equal(registrationFromInstructions(result.description), registrationFromInstructions(event.description));
+    // The detail page hides the description when its opening matches the preview.
+    if (result.blurb.startsWith(result.description.slice(0, 40))) {
+      assert.ok(result.blurb.startsWith(result.description.replace(/\.$/, "")));
+    }
+  });
+}
+
+test("holiday gift limits, workshop translations and changed schedules survive copy review", () => {
+  const entry = title => decemberWorkshops.find(row => row.event.title === title).event;
+  const wrap = entry("Holiday Wrapping");
+  const revised = wrap.description.replace("5 gifts per 15", "3 gifts per 10").replace("5+ gifts", "4+ gifts")
+    .replace("more than 5 minutes", "more than 7 minutes");
+  const output = polishReviewedEventCopy({ ...wrap, description: revised }).description;
+  assert.match(output, /10-minute slot covers up to 3 gifts.*4 or more gifts.*more than 7 minutes late/);
+  const beads = entry("Fuse Bead Crafternoon");
+  const translation = "Se requiere inscripción. Consulte los horarios en la biblioteca.";
+  const updated = beads.description.split(" Tarde de manualidades")[0] + " " + translation;
+  assert.ok(polishReviewedEventCopy({ ...beads, description: updated }).description.endsWith(" " + translation));
+  const coloring = entry("Coloring for Adults");
+  const changedTime = { ...coloring, description: coloring.description.replace("6:30 PM", "4:00 PM") };
+  assert.deepEqual(polishReviewedEventCopy(changedTime), changedTime);
+  const coding = entry("Everyone Can Code: Intro to Swift Playgrounds");
+  const change = { ...coding, description: coding.description.replace("aged 6-12", "aged 8-12") };
+  assert.deepEqual(polishReviewedEventCopy(change), change);
+});
+
 const librarySignups = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-library-signups.json", import.meta.url)));
 const craftsAndVisits = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-crafts-and-visits.json", import.meta.url)));
 for (const { event, reviewed, cached = event.blurb, sourceDescription = event.description } of [...librarySignups, ...craftsAndVisits]) {

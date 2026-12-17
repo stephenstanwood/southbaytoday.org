@@ -75,6 +75,7 @@ export function polishCivicCopy(text, { cityId } = {}) {
   if (cityId === "santa-clara" && typeof text === "string") {
     // Dec. 15 agenda items 5 and 8, https://www.docketcity.com/ca/santa-clara/meeting/531312
     text = text.replaceAll("Levi’s Stadium", "Levi's Stadium")
+      .replace("and the 49ers stadium lease.", "and the 49ers' stadium lease.")
       .replace("The agenda includes proposed moratoriums on detention centers and data centers, an amendment to the 49ers stadium lease deadline, and several contracts and updates for city projects.",
         "The council was asked to consider a temporary moratorium on detention centers. Mayor Hardy requested a future discussion of a 45-day moratorium on new data center development. The agenda also listed a proposed change to a 49ers stadium lease deadline and several city contracts.");
   }
@@ -84,13 +85,21 @@ export function polishCivicCopy(text, { cityId } = {}) {
       "December 15, 2026, with a 6:45 PM start listed for the televised session at Cupertino Community Hall.")
       .replace(/^The Cupertino City Council's amended regular meeting is scheduled for (December 15, 2026), with a (\d{1,2}:\d{2} PM) start listed for the televised session at Cupertino Community Hall\./,
         "The amended agenda for the Cupertino City Council's $1, regular meeting lists a $2 start for the televised session at Cupertino Community Hall.")
+      .replace(/^The Cupertino City Council has an amended regular meeting scheduled for (\w+ \d{1,2}, \d{4}), with a (\d{1,2}:\d{2}(?: [AP]M)?) start listed on the agenda\./,
+        "The amended agenda for the Cupertino City Council's $1, regular meeting lists a $2 start.")
       .replace("televised session at Cupertino Community Hall. The published agenda lists a Consent Calendar of",
         "televised session at Cupertino Community Hall. It includes a consent calendar of")
       .replace(/The agenda was amended on (\d{1,2}\/\d{1,2}\/\d{4}) to add attachments and an additional item\./,
         "The $1 amendment added attachments and one item.");
   }
   if (cityId === "mountain-view" && typeof text === "string") {
-    text = text.replace("It includes a student STEM recognition,", "It includes recognition of students for their achievements in STEM,");
+    text = text.replace(/\b(It includes|The agenda lists) a student STEM recognition,/,
+      "$1 recognition of students for their achievements in STEM,");
+  }
+  if (cityId === "los-altos" && typeof text === "string") {
+    text = text.replace("new Councilmembers", "new councilmembers")
+      .replace("nominations and election of Mayor and Vice Mayor", "nominations and election of a mayor and vice mayor")
+      .replace(/Freyer & Laureta, Inc\. for the FY(?=\d)/, "Freyer & Laureta, Inc., for the FY ");
   }
   if (cityId === "milpitas" && typeof text === "string") {
     text = text.replace("covers a mix of routine business and contract and financial items for consideration.",
@@ -365,6 +374,12 @@ export function polishAroundTownItem(item) {
     ).replace(
       /^A new single-family home, described as a rebuild on a lot split into Parcel A, received a building permit at (1724 Dry Creek Road), with a permit valuation of (\$[\d,]+)\./,
       "The building permit for a new single-family home at $1 describes the project as a rebuild on Parcel A of a subdivided lot. The permit lists a valuation of $2.",
+    ).replace(
+      /^A tenant improvement permit was issued for (POP MART TI #\d+) at (925 Blossom Hill Road), an interior build-out of an existing retail building, with a permit valuation of (\$[\d,.]+)\. It points to a new retail tenant for the Blossom Hill corridor\./,
+      "A tenant improvement permit for $1 covers an interior build-out at $2. The permit values the work in the existing retail building at $3 and points to a new tenant on the Blossom Hill corridor.",
+    ).replace(
+      /^A tenant improvement permit was issued for PNC Bank at (3155 Olsen Drive), an office use, with a permit valuation of (\$[\d,.]+)\. The work is an interior build-out of an existing building rather than a new structure\./,
+      "A tenant improvement permit covers PNC Bank's office build-out inside an existing building at $1. The permit lists a valuation of $2.",
     );
   }
 
@@ -372,11 +387,22 @@ export function polishAroundTownItem(item) {
       && item.sourceRecordId === "7500" && item.sourceUrl === "https://www.youtube.com/watch?v=2VDZJkRYBhs") {
     headline = headline?.replace(/^Planning Commission OKs Whole Foods remodel, (\d+-\d+), with holiday trailer permit condition$/,
       "Commission approves Whole Foods remodel $1, requires permits for holiday storage trailers")
+      .replace(/^Planning Commission (\d+-\d+) approves Whole Foods remodel, lifts indoor seating cap$/,
+        "Planning Commission approves Whole Foods remodel $1, lifts indoor seating cap")
+      .replace("Residents say White Oaks Road neighbors were misled on covenant signatures",
+        "Residents say they were misled about White Oaks Road building plans")
+      .replace("Commission backs 10-unit ministerial threshold, rejects affordable housing rule changes",
+        "Commission backs 10-unit limit for ministerial housing approval, rejects affordability rule changes")
       .replace("Commission backs sending business permit streamlining package to City Council",
         "Commission backs sending City Council a plan to simplify business permits")
       .replace("limit for ministerial housing approval, keeps affordable requirements",
         "limit for ministerial housing approval, keeps affordability rules");
     summary = summary.replace("merging the Whole Foods and grocery areas", "removing the separation between the Whole Body and grocery sections")
+      .replace(/^On December 8 the Planning Commission voted /, "On December 8, the Planning Commission voted ")
+      .replace(/the Whole Foods conditional use permit at 1690 S\. Bascom Avenue It lifts the (\d+)-seat indoor cap and the Whole Body\/grocery separation rule, and requires a temporary use permit for the seasonal holiday storage trailers\./,
+        "Whole Foods' conditional use permit at 1690 S. Bascom Avenue. The change lifts the $1-seat indoor limit, ends the rule separating the Whole Body and grocery sections, and requires a temporary use permit for holiday storage trailers.")
+      .replace("At the December 8 meeting, White Oaks Manor residents said they signed to cancel a 1954 one-story covenant after being told 1995 White Oaks Road would get a second story, but six three-story townhomes were proposed. Staff said the applications are ministerial and cannot go to the commission.",
+        "On December 8, White Oaks Manor residents said they signed to lift a 1954 one-story covenant after being told 1995 White Oaks Road would get a second story. Staff said the applications for six proposed three-story townhomes are ministerial and cannot go to the commission.")
       .replace(/lifting the (\d+)-seat indoor seating cap/, "lifting the $1-seat limit inside the store")
       .replace("Proposals include easing permits for", "Proposals include simplifying the permit process for");
   }
@@ -470,6 +496,10 @@ export function polishCivicTopic(text, options) {
   }
   if (options?.cityId === "campbell" && typeof copy === "string") {
     copy = copy.replace(/; the Planning Commission recommends approval\.?$/, ". The Planning Commission recommends approval.")
+      .replace("for city attorney services, and a resolution honoring", "for city attorney services and a resolution honoring")
+      .replace(/Emergency motel program and library project: Consent item to add (\$[\d,]+) to the Silicon Valley Independent Living Center contract for the Emergency Motel Program \(new total not to exceed (\$[\d,]+), term extended through (\w+ \d{1,2}, \d{4})\); also on the agenda, accepting/,
+        "A consent item would add $1 to the Silicon Valley Independent Living Center contract for the Emergency Motel Program. It would raise the cap to $2 and extend the contract through $3. The agenda also calls for accepting")
+      .replace("Renovations Project and accepting Organized Retail Theft Prevention grant funds", "Renovations Project and Organized Retail Theft Prevention grant funds")
       .replace(/a resolution honoring William Seligmann's (\d+ years) of service on retirement, and/,
         "a resolution honoring retiring City Attorney William Seligmann for $1 of service, plus")
       .replace(/(the city's Housing Element|for city attorney services|on an amended East Campbell Avenue Plan Lines Map)$/, "$1.")
@@ -501,6 +531,10 @@ export function polishCivicTopic(text, options) {
     ).replace("Consent item to award Biggs Cardosa Associates, Inc. a design services agreement",
       "Consent item to award Biggs Cardosa Associates, Inc., a design services agreement")
       .replace(
+        /^Consent calendar item to award a design services agreement to Biggs Cardosa Associates, Inc\. for the McClellan Road Bridge Project, not to exceed (\$[\d,.]+), with direction/,
+        "Consent item to award Biggs Cardosa Associates, Inc., a design services agreement (not to exceed $1) for the McClellan Road Bridge Project, with direction",
+      )
+      .replace(
         /^Consent item to award Biggs Cardosa Associates, Inc\., a design services agreement \(not to exceed (\$[\d,.]+)\) for the McClellan Road Bridge Project, with direction for staff to return to Council with Feasibility Study findings and recommendations\.$/,
         "A consent item would award Biggs Cardosa Associates, Inc., a design services agreement of up to $1 for the McClellan Road Bridge Project. " +
           "It would also direct staff to report the feasibility study's findings and recommendations to the council.",
@@ -510,6 +544,13 @@ export function polishCivicTopic(text, options) {
         "A proposed first amendment to the Microsoft Volume Licensing agreement with Dell Marketing, L.P., would add $1, raising the cap to $2 through $3. " +
           "The same consent item includes Budget Modification No. $4, which would increase appropriations by $5.",
       )
+      .replace(
+        /^Consent calendar item to amend the Microsoft Volume Licensing agreement with Dell Marketing, L\.P\., adding (\$[\d,.]+) for a new not-to-exceed total of (\$[\d,.]+) through (\w+ \d{4}), along with a budget modification increasing appropriations by (\$[\d,.]+)\.$/,
+        "A proposed amendment to the Microsoft Volume Licensing agreement with Dell Marketing, L.P., would add $1, raising the cap to $2 through $3. " +
+          "The same consent item includes a budget modification that would increase appropriations by $4.",
+      )
+      .replace("a tree removal permit; the site is on Sites", "a tree removal permit. The development would occupy Sites")
+      .replace("under SB 707, and rescinding the", "under SB 707, and a proposal to rescind the")
       .replace("Stevens Creek Boulevard, replacing existing office buildings; the item includes",
         "Stevens Creek Boulevard. The development would replace existing office buildings. The item includes");
   }
@@ -530,6 +571,8 @@ export function polishCivicTopic(text, options) {
         "City staff sought authority to negotiate and sign an agreement to buy the office building at 1900 Embarcadero Road for $1. " +
           "The proposed Wastewater Treatment Fund amendment would increase the budget for the New Laboratory and Environmental Services Building project to help pay for the purchase.",
       )
+      .replace(/a five-year, not-to-exceed (\$[\d,]+) tree pruning and removal contract with West Coast Arborists, Inc\./,
+        "a five-year contract of up to $1 with West Coast Arborists, Inc., for tree pruning and removal")
       .replace("with public comment on the one case.", "with public comment on the case.")
       .replace("or an alternate provider; staff presentation and public comment are listed.",
         "or an alternate provider. The agenda lists a staff presentation and public comment.")
@@ -544,6 +587,9 @@ export function polishCivicTopic(text, options) {
   }
   if (options?.cityId === "saratoga" && typeof copy === "string") {
     copy = copy.replace(/^Animal services contract: Council is asked to /, "Animal services contract: The Council is asked to ")
+      .replace("a resolution for final map approval of a parcel map creating", "a resolution to approve the final parcel map creating")
+      .replace(/(the Saratoga Union School District would each pay the City \$[\d,]+ in FY \d{4}-\d{2}), rising ([\d.]+% per year through FY \d{4}-\d{2})\./,
+        "$1. Each district's contribution would rise $2.")
       .replace("continue with San Jose Animal Care and Services, or to give notice",
         "continue with San Jose Animal Care and Services or give notice")
       .replace(/and either sign with (the County of Santa Clara Consumer and Environmental Protection Agency \([^)]*\)) or another provider\./,
@@ -601,10 +647,16 @@ export function polishCivicTopic(text, options) {
         "A proposed emergency ordinance would establish a temporary moratorium on detention centers in Santa Clara.")
       .replace(/^Council member request from Mayor Hardy to place on a future agenda a discussion of /,
         "Mayor Hardy asked that a future agenda include a discussion of ")
-      .replace(/a (\$[\d,]+) not-to-exceed paving contract with Silicon Valley Paving/,
-        "a paving contract of up to $1 with Silicon Valley Paving")
+      .replace(/a (\$[\d,]+) not-to-exceed ((?:paving )?contract) with Silicon Valley Paving/,
+        "a $2 of up to $1 with Silicon Valley Paving")
       .replace(/Mission City Memorial Park pathway rehabilitation, (three library design services agreements \([^)]+\) totaling up to \$[\d,]+) combined, and a one-year extension of agreements with Habitat for Humanity/,
         "Mission City Memorial Park pathway rehabilitation and $1. The consent calendar also includes a one-year extension of agreements with Habitat for Humanity")
+      .replace("the Icheon and Izumo delegation trips, and a commendation", "the Icheon and Izumo delegation trips and a commendation")
+      .replace(/on her retirement; the agenda also lists a Measure I funded Public Works Program update for Fall (\d{4})\.?$/,
+        "on her retirement. The agenda also lists a fall $1 update on the Public Works Program funded by Measure I.")
+      .replace(/(an affordable homeownership project at 3575 De La Cruz Boulevard)$/, "$1.")
+      .replace(/^Stadium Lease amendment for consideration: extend (from \w+ \d{1,2}, \d{4}, to \w+ \d{1,2}, \d{4}), the deadline for the Stadium Authority to decide whether to exercise its 'put right' to assign certain rights and responsibilities \(including non-NFL-season stadium operations and required capital improvements funding\) to the Forty Niners SC Stadium Company LLC\.?$/,
+        "A proposed stadium lease amendment would move the Stadium Authority's deadline $1. By that date, the authority would have to decide whether to exercise its 'put right' to assign certain rights and responsibilities to the Forty Niners SC Stadium Company LLC, including stadium operations outside the NFL season and funding for required capital improvements.")
       .replace("not-to-exceed cap across three Levi's Stadium inspection and materials-testing agreements",
         "cap across three Levi's Stadium inspection and materials-testing agreements")
       .replace(
@@ -636,6 +688,9 @@ export function polishCivicTopic(text, options) {
       "The agenda lists a separate travel request for Mayor Montano to attend $1. A second request is for Mayor Montano, Councilmember Lam, and City Manager Hopkins to attend ")
       .replace(/^(Sports Center bleachers|Community Center roof|City finances|Commission appointments|Arts grant): the (Council|City Manager) /,
         "$1: The $2 ")
+      .replace("vote on whether to continue the emergency action (requires a four-fifths vote),",
+        "vote on whether to continue the emergency action (a four-fifths vote is required),")
+      .replace("Pulte Home Company, LLC for 1355 California Circle, and a", "Pulte Home Company, LLC, for 1355 California Circle and a")
       .replace(/(reports on the emergency repair ordered \w+ \d{1,2}, \d{4}), and the Council is asked to vote/,
         "$1. The Council is asked to vote")
       .replace("(Calaveras Boulevard widening, Transit Area Specific Plan, and storm drainage), and to receive a report",
@@ -660,10 +715,10 @@ export function polishCivicTopic(text, options) {
         "According to the administration, Item $2 on the Mobilehome Replacement Pilot Program is deferred until $3.",
     );
     copy = copy.replace(
-      /^Ceremonial items: commendations for the Association of Indo Americans, the Willow Glen High School football team \(first San José high school to win a state football championship\), and History San José, plus a special presentation to San José Public Library Literacy and Reading Programs\.?$/,
+      /^Ceremonial items: commendations for the Association of Indo Americans, the Willow Glen High School football team \(first San José high school to win a state football championship\), and History San José, plus a special presentation to (San José Public Library Literacy and Reading Programs|the San José Public Library's literacy and reading programs)\.?$/,
       "The agenda lists commendations for the Association of Indo Americans, the football team at Willow Glen High School " +
         "(the first San José high school to win a state football championship), and History San José. " +
-        "It also lists a special presentation to San José Public Library Literacy and Reading Programs.",
+        "It also lists a special presentation to $1.",
     ).replace(
       /^San José Diridon to Airport Connector Phase (\d+) Update \(Item (\d+\.\d+)\), along with a verbal City Manager report and a Labor Negotiations Update \(Items (\d+\.\d+) and (\d+\.\d+)\)\.?$/,
       "The agenda lists a Phase $1 update on the San José Diridon to Airport Connector (Item $2). " +
@@ -682,6 +737,9 @@ export function polishCivicTopic(text, options) {
     }
     copy = copy.replace(/^Consent calendar \(routine items adopted together unless a councilmember pulls one\): includes amendments to/,
       "The consent calendar (routine items adopted together unless a councilmember pulls one) includes amendments to")
+      .replace(/^Consent calendar \(items (\d+\.\d+–\d+\.\d+)\) lists routine business for a single vote, including /,
+        "The consent calendar (items $1) lists routine business for a single vote, including ")
+      .replace(/^(The consent calendar .* and the \w+ \d{1,2}, \d{4}, election results)$/, "$1.")
       .replace("a Computer Aided Dispatch system agreement, tenant legal services agreements, and extensions of local emergency declarations",
         "a Computer Aided Dispatch system agreement, and tenant legal services agreements. It also lists extensions of local emergency declarations")
       .replace("the homeless shelter crisis; also lists two legal settlements", "the homeless shelter crisis, along with two legal settlements")
