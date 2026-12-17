@@ -4509,9 +4509,11 @@ export const TECH_MILESTONES: TechMilestone[] = [
     foundedYear: 1939,
     month: 1,
     day: 1,
-    tagline: "Silicon Valley's original company, born in a Palo Alto garage in 1939.",
-    anniversaryNote: "Hewlett-Packard is often called the original Silicon Valley startup — Bill Hewlett and Dave Packard started it in a rented Palo Alto garage. That garage is now a California Historical Landmark.",
-    url: "https://en.wikipedia.org/wiki/HP_Garage",
+    tagline: "Bill Hewlett and Dave Packard developed their first product, an audio oscillator, in a Palo Alto garage.",
+    // Palo Alto had other technology startups by 1909. HP dates the garage work to 1938.
+    // https://s3data.computerhistory.org/core/core-2014.pdf#page=11
+    anniversaryNote: "Bill Hewlett and Dave Packard began working in the garage at 367 Addison Avenue in 1938. They formalized their partnership on January 1, 1939, and tossed a coin to decide whose name would come first. California designated the garage a historic landmark in 1987.",
+    url: "https://www.hp.com/hpinfo/abouthp/histnfacts/garage/timeline.html",
   },
   {
     id: "google",
@@ -4999,9 +5001,13 @@ export const TECH_MILESTONES: TechMilestone[] = [
     foundedYear: 1977,
     month: 6,
     day: 16,
-    tagline: "Santa Clara startup that built the first commercial SQL database — the software the modern internet runs its data on.",
-    anniversaryNote: "Oracle was founded June 16, 1977, in Santa Clara as Software Development Laboratories by Larry Ellison, Bob Miner, and Ed Oates — three former Ampex engineers who pooled $2,000 in starting capital. Their bet was on a then-obscure IBM research paper describing the relational database; in 1979 they shipped the first commercial SQL relational database management system, beating IBM itself to market. The company renamed itself Oracle in 1982 and grew into one of the world's largest software makers, the backbone for storing and querying business data everywhere from banks to airlines.",
-    url: "https://en.wikipedia.org/wiki/Oracle_Corporation",
+    tagline: "Oracle began as Software Development Laboratories, a consulting firm with its first office in Santa Clara.",
+    // Oracle dates the California incorporation. Ellison recalls the initial investment and IBM research.
+    // https://investor.oracle.com/faq/default.aspx
+    // https://www.americanhistory.si.edu/comphist/le1.html
+    // https://docs.oracle.com/html/E25789_01/intro.htm
+    anniversaryNote: "The company that became Oracle incorporated in California on June 16, 1977. Oracle credits Larry Ellison, Bob Miner and Ed Oates as founders. Ellison recalled starting with $2,000 and drawing on IBM research. In 1979 the company released Oracle V2, a relational database that customers could query using SQL.",
+    url: "https://www.oracle.com/corporate/",
   },
   {
     id: "iphone-on-sale",
