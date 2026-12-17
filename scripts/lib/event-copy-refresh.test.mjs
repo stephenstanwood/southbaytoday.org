@@ -12,6 +12,65 @@ import { eventSlugBase } from "../../src/lib/south-bay/eventSlug.ts";
 import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFacts.mjs";
 import { correctSccLibraryAccessibilityContact, libraryEventDetails } from "./library-event-details.mjs";
 
+const clubsAndGames = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-clubs-and-games.json", import.meta.url)));
+for (const { event, reviewed, cached = event.blurb, sourceDescription = event.description } of clubsAndGames) {
+  test("preserve visit details for " + event.title + " at " + event.venue + " on " + event.date, () => {
+    const expected = { ...event, ...reviewed };
+    const result = polishReviewedEventCopy(Object.freeze(event));
+    assert.deepEqual(result, expected);
+    assert.deepEqual(polishReviewedEventCopy(result), expected);
+    assert.deepEqual(polishReviewedEventCopy({ ...result, blurb: cached }), expected);
+    assert.deepEqual(polishReviewedEventCopy({
+      ...event, description: polishDescription(sourceDescription), blurb: cached,
+    }), expected);
+    assert.equal(walkUpSupportedByEventText(result), walkUpSupportedByEventText(event));
+    assert.equal(registrationFromInstructions(result.description), registrationFromInstructions(event.description));
+    // If the detail page folds the description, the preview must contain it in full.
+    if (result.blurb.startsWith(result.description.slice(0, 40))) {
+      assert.ok(result.blurb.startsWith(result.description.replace(/\.$/, "")));
+    }
+    for (const change of [
+      { source: "Another source" }, { title: "Another event" }, { venue: "Another venue" },
+      { description: "The organizer revised the program." }, { blurb: "A different preview." },
+    ]) {
+      const revised = { ...event, ...change };
+      assert.deepEqual(polishReviewedEventCopy(revised), revised);
+    }
+  });
+}
+
+test("game previews require matching opponents, ticket terms and complete descriptions", () => {
+  const { event: game } = clubsAndGames.find(row => row.event.source === "G League");
+  const { event: kids } = clubsAndGames.find(row => row.event.title.startsWith("Cardinal Kids Day"));
+  for (const revised of [
+    { ...game, title: game.title.replace("Vipers", "Spurs") },
+    { ...game, blurb: game.blurb.replace("Vipers", "Spurs") },
+    { ...game, blurb: game.blurb + " Doors open at 6 p.m." },
+    { ...game, description: game.description + " Fans can meet the team afterward." },
+    { ...kids, costNote: undefined },
+    { ...kids, costNote: kids.costNote.replace("two", "three") },
+    { ...kids, description: kids.description.replace("eighth", "sixth") },
+    { ...kids, blurb: kids.blurb.replace("two", "three") },
+  ]) assert.deepEqual(polishReviewedEventCopy(revised), revised);
+});
+
+test("keep revised library age guidance, walk-in limits and supplies", () => {
+  for (const [title, from, to] of [
+    ["LEGO Engineering Club", "ages 5", "ages 6"],
+    ["Pokémon Club", "recommended for", "restricted to"],
+    ["Homework Help for Grades K-6", "Walk-ins are welcome as space allows.", "No walk-ins."],
+    ["Homework Help for Grades K-5", "Basic school supplies will be provided.", "Bring your own supplies."],
+    ["Teen Craft & Connect", "12–18", "13–17"],
+    ["Friday Crafternoons", "All supplies are provided.", "Bring your own supplies."],
+    ["Friday Crafternoons", "All supplies are provided.", "Not all supplies are provided."],
+  ]) {
+    const { event } = clubsAndGames.find(row => row.event.title === title);
+    const revised = { ...event, description: event.description.replace(from, to) };
+    assert.notEqual(revised.description, event.description);
+    assert.deepEqual(polishReviewedEventCopy(revised), revised);
+  }
+});
+
 const eventDetails = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-event-details.json", import.meta.url)));
 for (const { event, cached, sourceDescription, reviewed } of eventDetails) {
   test("show details once for " + event.title + " at " + event.venue, () => {

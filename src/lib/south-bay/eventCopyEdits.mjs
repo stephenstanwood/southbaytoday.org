@@ -15816,6 +15816,7 @@ const EDITS = {
         "iSing gives the third performance of its December concert.",
       ],
       ["I Sing gives the third performance", "iSing gives the third performance"],
+      [/\bi Sing Silicon Valley choirs\b/g, "iSing Silicon Valley choirs"],
       [
         "Join the SCU community in partnership with Unidas Somos Mas Fuertes to celebrate the annual Posadas Celebration on Friday, December 4th from 6 PM - 9 PM at the Locatelli Center.",
         "The Santa Clara University community and Unidas Somos Mas Fuertes will celebrate the annual Posadas at the Locatelli Center on Friday, December 4, from 6 to 9 PM.",
@@ -16138,6 +16139,27 @@ function trimLibraryPreviews(next) {
   }
 
   if (source !== "Santa Clara County Library") return;
+  // Leave each branch's hours, exceptions, supplies and caregiver rules in
+  // the description. The card needs the grade range and the walk-in limit.
+  if (!next.registration && !next.attendanceStatus
+      && description.includes("No registration is required. Walk-ins are welcome as space allows. Basic school supplies will be provided.")) {
+    if (venue === "Campbell Library" && title === "Homework Help for Grades K-5"
+        && description.startsWith("Tutors help students in grades K–5 with homework ")
+        && blurb === "Volunteer tutors help students in grades K–5 with homework. Walk-ins are welcome as space allows. Basic school supplies are provided.") {
+      next.blurb = "Students in grades K–5 can drop in for help from volunteer tutors if space is available.";
+    }
+    if (venue === "Los Altos Library" && title === "Homework Help for Grades K-6"
+        && description.startsWith("Tutors help students in grades K–6 with homework on Mondays and Wednesdays ")
+        && (blurb === "Students in grades K–6 can get homework help from tutors without registering. Walk-ins are welcome as space allows."
+          || blurb === "Tutors offer homework help on Mondays and Wednesdays. Walk-ins are welcome as space allows. Basic school supplies are provided.")) {
+      next.blurb = "Students in grades K–6 can drop in for homework help if space is available.";
+    }
+    if (venue === "Milpitas Library" && title === "Homework Help for Grades K-6"
+        && description.startsWith("Tutors help students in grades K–6 with homework Monday through Thursday from 4 p.m. to 5:30 p.m. ")
+        && blurb === "Tutors offer homework help Monday through Thursday from 4 to 5:30 PM. Walk-ins are welcome as space allows.") {
+      next.blurb = "Drop in for homework help Monday through Thursday from 4 to 5:30 PM if space allows.";
+    }
+  }
   if (venue === "Los Altos Library" && title === "Poetry Open Mic"
       && blurb === "Hear poems read aloud or share your own at an open mic presented by Poetry Los Altos. You don't have to be a poet to attend."
       && description === "Share a poem or listen to others read at this open mic presented by Poetry Los Altos. You don't have to be a poet to attend.") {
@@ -16184,6 +16206,44 @@ function trimLibraryPreviews(next) {
 // distinct lead when the preview adds information. Match both current texts
 // so revised programs, speakers and interpretation options pass through.
 const REVIEWED_PREVIEW_PAIRS = [
+  {
+    source: "The Tech Interactive", venue: "The Tech Interactive", title: "Lasers: Holiday Magic",
+    blurb: "Watch laser animations and abstract patterns move across the dome in time with holiday music.",
+    description: "Under the dome, colorful laser animations and abstract patterns move in time with holiday music.",
+  },
+  {
+    source: "Museum of American Heritage", venue: "Museum of American Heritage", title: "BayLUG Holiday LEGO Show",
+    blurb: "Browse a holiday LEGO show where Bay Area LEGO Users Group builders recreate outer space from tens of thousands of bricks.",
+    description: "See how the Bay Area LEGO Users Group recreated outer space with tens of thousands of LEGO bricks.",
+  },
+  // The three-choir performance has its own verified preview.
+  {
+    source: "Santa Clara University", venue: "Mission Santa Clara de Asís", title: "iSing's Holiday Concert",
+    blurb: "Hear four iSing Silicon Valley choirs sing holiday carols with a chamber orchestra inside Mission Santa Clara de Asís.",
+    description: "Four iSing Silicon Valley choirs perform holiday carols with a chamber orchestra at Mission Santa Clara de Asís.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Calabazas Library", title: "Teen Craft & Connect",
+    blurb: "Make crafts and meet other teens at this weekly hangout for ages 12 to 18. Supplies are free while they last.",
+    description: "Teens ages 12–18 can make crafts and meet new friends each week at Teen Craft & Connect. Supplies are free while they last. No registration is required. Just drop in.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Rose Garden Library", title: "Everyone Can Code: Sphero Parkour",
+    blurb: "Write code to steer Sphero robots through an obstacle course of twists, turns, jumps, and drops.",
+    description: "Write code to guide Sphero robots through an obstacle course with twists, turns, jumps, and drops.",
+  },
+  {
+    source: "City Newsletter", venue: "Pacific Art League", title: "Charm Bracelet Workshop (Teens & Adults)",
+    registration: "required",
+    blurb: "Make your own charm bracelet with Em Sweet in this workshop for ages 13 and up. Materials are included.",
+    description: "Make a charm bracelet with Em Sweet in a workshop for ages 13 and up. All materials are included.",
+  },
+  {
+    source: "San Jose Public Library", venue: "East SJ Carnegie Library", title: "LEGO Engineering Club",
+    blurb: "Kids ages 5 and up can take on an engineering challenge or build whatever they like at this weekly LEGO club.",
+    description: "At East SJ Carnegie Branch Library's LEGO Club, try the weekly engineering challenge or build your own design. This event is recommended for children ages 5 and older. Small LEGO pieces can be choking hazards for younger children. No registration required.",
+    preview: "Try the weekly LEGO engineering challenge or build your own design. The library recommends the club for ages 5 and up.",
+  },
   {
     source: "Kepler's Books", venue: "Kepler's Books", title: "Heather Cairns with Charlie Ayers",
     blurb: "Heather Cairns, Google's fourth employee, talks with Charlie Ayers about her early jobs and how she recruited for the company.",
@@ -16248,15 +16308,63 @@ const REVIEWED_PREVIEW_PAIRS = [
   },
 ];
 
-// The page folds descriptions that start like the preview. Give these
-// previews a distinct lead so readers also see schedules, contacts and limits.
+// Only trim a closing sentence when the full text still says it. The
+// pruning talk embeds the invitation partway through its first sentence.
+const REPEATED_PREVIEW_ENDINGS = [
+  ["Santa Clara County Library", "Cupertino Library", "Knit-Alongs", "No registration is required."],
+  ["San Jose Public Library", "Seven Trees Library", "Citizenship Study Group (In Person)", "Mock interviews may be available."],
+  ["Santa Clara County Library", "Los Altos Library", "UC Master Gardeners: Winter Fruit Tree Pruning Talk and Demonstration",
+    "Bring your questions about growing fruit in Santa Clara County.", "Whether you already grow fruit trees or plan to plant some this spring, bring your questions about growing fruit in Santa Clara County."],
+  ["San Jose Public Library", "Santa Teresa Library", "Visit with Santa Claus", "Kids can take home treats."],
+  ["San Jose Public Library", "Joyce Ellington Library", "Friday Crafternoons", "All supplies are provided."],
+  ["Palo Alto City Library", "Mitchell Park (Mitchell Park Bowl)", "Line Dancing with Sandy and Kent", "Beginners are welcome, and you don't need a partner."],
+  ["City Newsletter", "MINIBOSS", "Downtown Happy Hour", "Ugly sweaters are encouraged."],
+  ["City Newsletter", "Mission Branch Library", "Snuggle Up with a Pop-Up Book", "Blankets and stuffies are welcome."],
+];
+
+// The page folds descriptions that start like the preview. Keep the entire
+// description in the preview or give the two paragraphs distinct openings.
 function clarifyVisitPreviews(next) {
   const { source, title, description, blurb } = next;
   if (typeof description !== "string" || typeof blurb !== "string") return;
-  if (!next.registration && !next.attendanceStatus) {
+  if (!next.attendanceStatus) {
     const pair = REVIEWED_PREVIEW_PAIRS.find(row => row.source === source && row.venue === next.venue
-      && row.title === title && row.blurb === blurb && row.description === description);
+      && row.title === title && row.blurb === blurb && row.description === description
+      && (row.registration ?? null) === (next.registration ?? null));
     if (pair) next.blurb = pair.preview ?? description;
+  }
+  for (const [publisher, venue, program, ending, sentence = ending] of REPEATED_PREVIEW_ENDINGS) {
+    if (source === publisher && next.venue === venue && title === program && blurb.endsWith(". " + ending)
+        && (description.startsWith(sentence) || description.includes(". " + sentence) || description.includes("! " + sentence))) {
+      next.blurb = blurb.slice(0, -ending.length - 1);
+    }
+  }
+  if (source === "Palo Alto City Library" && next.venue === "Children's Library" && title === "Pokémon Club"
+      && next.attendanceNote === "This program is recommended for ages 8-12. Registration is not required, but space is limited."
+      && description === "Meet other Pokémon fans and play the Pokémon Trading Card Game. All skill levels are welcome. New players can learn together. " + next.attendanceNote
+      && blurb === "Play the Pokémon Trading Card Game with other fans ages 8–12. New players can learn the rules together.") {
+    next.blurb = "Play the Pokémon Trading Card Game with other fans or learn the rules with fellow beginners.";
+  }
+  if (source === "SC County Fire Dept" && next.venue === "Santa Clara County Fire Department Administrative Headquarters"
+      && title === "Hands-Only CPR and AED Class" && next.registration === "required"
+      && description === "The Santa Clara County Fire Department offers this community safety program. Registration is required."
+      && blurb === "Learn hands-only CPR and how to use an AED in this Santa Clara County Fire Department class. Registration is required.") {
+    next.description = blurb;
+  }
+  // Each home game has its own opponent. Only fold a complete matchup,
+  // preserving the preview's time or day when it has one.
+  if (source === "G League" && next.venue === "Kaiser Permanente Arena") {
+    const matchup = blurb.match(/^Watch the Santa Cruz Warriors (?:take on|host|face) the (.+) at Kaiser Permanente Arena( starting at 7 p\.m| on Saturday night)?\.$/);
+    if (matchup && title === "Santa Cruz Warriors vs. " + matchup[1]
+        && description === "The Santa Cruz Warriors host the " + matchup[1] + " at Kaiser Permanente Arena.") {
+      next.blurb = description.slice(0, -1) + (matchup[2] ?? "") + ".";
+    }
+  }
+  if (source === "City Newsletter" && next.venue === "Maples Pavilion" && title === "Cardinal Kids Day: Stanford vs. NC State"
+      && next.costNote === "Each paid adult ticket includes up to two free tickets for children in eighth grade or younger."
+      && blurb === "Watch Stanford play NC State in women's basketball. " + next.costNote
+      && description === "Kids can join activities on the concourse, compete during the Stanford game, and shoot layups on the court afterward. " + next.costNote) {
+    next.description = description.slice(0, -next.costNote.length - 1);
   }
   if (source === "Ticketmaster" && next.venue === "San Jose Improv" && title === "Open Mic"
       && blurb === "Catch the San Jose Improv open mic, usually held on the second Wednesday evening of the month. Check the venue's website to confirm the date."
