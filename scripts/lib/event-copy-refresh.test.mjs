@@ -23,7 +23,8 @@ const marketsAndPrograms = JSON.parse(readFileSync(new URL("./fixtures/reviewed-
 const talksAndFamilyPrograms = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-talks-and-family-programs.json", import.meta.url)));
 const classesAndShows = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-classes-and-shows.json", import.meta.url)));
 const clubsConcertsAndGames = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-clubs-concerts-and-games.json", import.meta.url)));
-const december17Listings = [...libraryAndCampus, ...workshopsAndPerformances, ...libraryPrograms, ...december17Sessions, ...outingsAndPerformances, ...marketsAndPrograms, ...talksAndFamilyPrograms, ...classesAndShows, ...clubsConcertsAndGames];
+const libraryAndOutings = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-library-and-outings.json", import.meta.url)));
+const december17Listings = [...libraryAndCampus, ...workshopsAndPerformances, ...libraryPrograms, ...december17Sessions, ...outingsAndPerformances, ...marketsAndPrograms, ...talksAndFamilyPrograms, ...classesAndShows, ...clubsConcertsAndGames, ...libraryAndOutings];
 for (const { event, reviewed, cached = event.blurb } of [...decemberWorkshops, ...december17Listings]) {
   test("preserve attendance and visible details after refresh for " + event.title + (event.time ? " at " + event.time : ""), () => {
     const expected = { ...event, ...reviewed };
@@ -82,7 +83,7 @@ test("December 17 previews follow current program details and booking notes", ()
 });
 
 test("trimmed introductions preserve audience cues in the description on the next refresh", () => {
-  for (const { event, reviewed } of [...talksAndFamilyPrograms, ...classesAndShows, ...clubsConcertsAndGames]) {
+  for (const { event, reviewed } of [...talksAndFamilyPrograms, ...classesAndShows, ...clubsConcertsAndGames, ...libraryAndOutings]) {
     assert.equal(classifyAudienceAge({ ...event, ...reviewed }), classifyAudienceAge(event), event.title);
   }
 });
@@ -114,6 +115,50 @@ test("club, concert and game details survive updates to schedules and access ins
     const change = { ...event, description: event.description.replace(before, after) };
     assert.notEqual(change.description, event.description);
     assert.deepEqual(polishReviewedEventCopy(change), change);
+  }
+});
+
+test("library previews leave current translations, access instructions and session details intact", () => {
+  for (const { event, reviewed } of libraryAndOutings) {
+    const retained = { ...event, ...reviewed };
+    assert.deepEqual(applyVerifiedEventFacts(retained), retained, event.title);
+    const suffix = event.description.match(/ (?:To request accommodations |கணினியைப் |Obtén apoyo gratuito |From the producer: ).+$/u)?.[0];
+    if (suffix) {
+      assert.ok(reviewed.description.endsWith(suffix), event.title);
+      const update = row => ({ ...row, description: row.description.replace(suffix, " Updated program details.") });
+      assert.deepEqual(polishReviewedEventCopy(update(event)), update(retained), event.title);
+    }
+    if (event.attendanceNote && event.description.includes(event.attendanceNote)) {
+      assert.ok(reviewed.description.includes(event.attendanceNote), event.title);
+      const changed = { ...event, attendanceNote: "Check the latest attendance instructions." };
+      assert.deepEqual(polishReviewedEventCopy(changed), changed, event.title);
+    }
+  }
+  for (const [title, before, after] of [
+    ["Movie Night at Cupertino Library: True Grit", "Room 201", "Room 208"],
+    ["Level Up Readers", "20 minutes", "15 minutes"],
+    ["Branch Buddy Volunteering for Families", "$20", "$25"],
+    ["Graphic Novel Book Club", "ages 16 and up", "ages 18 and up"],
+  ]) {
+    const { event } = libraryAndOutings.find(row => row.event.title === title);
+    const changed = { ...event, description: event.description.replace(before, after) };
+    assert.notEqual(changed.description, event.description);
+    assert.deepEqual(polishReviewedEventCopy(changed), changed, title);
+  }
+});
+
+test("the Alum Rock printing club drops the signup invitation when full or closed", () => {
+  const { event, reviewed } = libraryAndOutings.find(row => row.event.title === "Alum Rock 3D Printing Club");
+  for (const registration of ["full", "closed"]) {
+    for (const listing of [event, { ...event, ...reviewed }]) {
+      const input = { ...listing, registration };
+      const description = listing.description.replace(
+        "Registration opens seven days before the program. The library recommends signing up early because space is limited.",
+        "Space is limited.",
+      );
+      assert.notEqual(description, listing.description);
+      assert.deepEqual(polishReviewedEventCopy(input), { ...input, description });
+    }
   }
 });
 
