@@ -16633,15 +16633,16 @@ const REVIEWED_PREVIEW_PAIRS = [
     revisedDescription: "Drop in on Saturdays for hands-on activities in robotics, engineering, or science. The December 5 project is Secret Messages. On December 12, try micro:bit 101. The December 19 project is Gingerbread Architecture. The December 26 and January 2 sessions are canceled for winter break. The library recommends the activities for children ages 4 and up with an adult or ages 8 and up on their own. Tickets are available at the desk 30 minutes before the program starts. Everyone attending needs a ticket and must be present to get one. Space is limited.",
     preview: "Saturday's Family STEAM project is Gingerbread Architecture.",
   },
-  {
+  // The after-school preview describes the audience without inviting signups.
+  ...["full", "closed"].map(registration => ({
     source: "Santa Clara County Library", venue: "Milpitas Library", title: "Holiday Crafts for Grades K-5",
-    registration: "full",
+    registration,
     openingOnly: true,
     blurb: "Make a hands-on holiday craft project with other kids in grades K–5 at Milpitas Library after school.",
     description: "Kids try a different hands-on project at each session of the Holiday Craft Series. Projects include holiday decorations.",
     revisedDescription: "The Holiday Craft Series features a different hands-on project each session, such as making holiday decorations.",
     preview: "This after-school craft session at Milpitas Library is for kids in grades K–5.",
-  },
+  })),
   {
     source: "San Jose Public Library", venue: "Mt. Pleasant Library", title: "Crochet Together",
     registration: "required",
@@ -16743,6 +16744,31 @@ const REVIEWED_PREVIEW_PAIRS = [
     description: "Free community celebration of 35 years of the arts, with performances by local groups, face painting, food trucks, and cupcakes. Registration is appreciated.",
     revisedDescription: "Celebrate 35 years of the arts with performances by local groups, face painting, food trucks, and cupcakes. The event is free. Registration is appreciated.",
   },
+  ...[
+    "Fold a paper sailboat, penguin, frog, or samurai helmet, then decorate it with markers. A staff member or volunteer can help.",
+    "Fold a paper sailboat, penguin, frog, or samurai helmet at your own pace, then decorate it with markers. Supplies and instructions are provided.",
+  ].map(blurb => ({
+    source: "San Jose Public Library", venue: "Bascom Library", title: "Origami for Kids",
+    attendanceStatus: "needs-confirmation", blurb,
+    openingOnly: true,
+    description: "Make designs like a sailboat, penguin, frog, or samurai helmet using colorful paper. Then decorate your origami with markers. Supplies and instructions are provided for this self-directed program. A staff member or volunteer can help if needed. Recommended for ages 6 to 12.",
+    revisedDescription: "Work at your own pace with the supplies and instructions provided. A staff member or volunteer can help. The program is recommended for ages 6 to 12.",
+    preview: "Fold colorful paper into a sailboat, penguin, frog, or samurai helmet, then decorate it with markers.",
+  })),
+  {
+    source: "SJSU Events", venue: "King Library, SJSU Special Collections & Archives Foyer",
+    title: "This Room Holds the World: 500 Years of Prints from the Humanities Art Collection",
+    blurb: "See rare art prints spanning 500 years in the first major exhibit drawn from the Humanities Art Collection at SJSU Special Collections.",
+    description: "San José State Special Collections & Archives presents the first major exhibit of rare art prints from the Humanities Art Collection.",
+    preview: "The prints on view at King Library span 500 years.",
+  },
+  {
+    source: "SJSU Events", venue: "San Jose State University", title: "SHRM Test Prep Course Informational Session",
+    virtual: true,
+    blurb: "In this online session, learn how the course prepares you for two HR certification exams, the SHRM-CP and the SHRM-SCP.",
+    description: "Learn about the prep course for the SHRM-CP and SHRM-SCP certification exams.",
+    revisedDescription: "This online session explains how the course prepares you for two HR certification exams, the SHRM-CP and the SHRM-SCP.",
+  },
 ];
 
 // Only trim a closing sentence when the full text still says it. The
@@ -16768,6 +16794,7 @@ function clarifyVisitPreviews(next) {
   // Match the booking state too, including unresolved library signup conflicts.
   const pair = REVIEWED_PREVIEW_PAIRS.find(row => row.source === source && row.venue === next.venue
     && row.title === title && row.blurb === blurb
+    && (row.virtual === undefined || row.virtual === next.virtual)
     && (!row.date || (row.date === next.date && row.time === next.time))
     && (row.description === description || row.revisedDescription === description
       || (row.openingOnly && (description.startsWith(row.description + " ") || description.startsWith(row.revisedDescription + " "))))

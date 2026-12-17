@@ -13075,12 +13075,8 @@ export function applyVerifiedEventFacts(event, { preserveTicketSlotTime = false,
       const closure = "The museum is closed for Thanksgiving on November 26, so there is no storytime that day.";
       return { ...event, url, eventStatus: "EventCancelled", description: closure, blurb: closure };
     }
-    event = {
-      ...event,
-      url,
-      description: "Children ages 4 and under can enjoy storytime in the Wonder Cabinet Forest.",
-      blurb: "Bring children ages 4 and under to storytime in the Wonder Cabinet Forest.",
-    };
+    const storytime = "Children ages 4 and under can enjoy storytime in the Wonder Cabinet Forest.";
+    event = { ...event, url, description: storytime, blurb: storytime };
   }
   // These league adapters used fixed durations to invent exact finish times.
   // Strip those values from retained/cached rows as well as fresh ingestion;

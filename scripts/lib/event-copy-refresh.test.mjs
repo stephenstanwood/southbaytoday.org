@@ -13,7 +13,8 @@ import { applyVerifiedEventFacts, eventCopyFactConflict } from "../../src/lib/so
 import { correctSccLibraryAccessibilityContact, libraryEventDetails } from "./library-event-details.mjs";
 
 const decemberWorkshops = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-wrapping-and-workshops.json", import.meta.url)));
-for (const { event, reviewed, cached = event.blurb } of decemberWorkshops) {
+const libraryAndCampus = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-library-and-campus.json", import.meta.url)));
+for (const { event, reviewed, cached = event.blurb } of [...decemberWorkshops, ...libraryAndCampus]) {
   test("preserve attendance and visible details after refresh for " + event.title, () => {
     const expected = { ...event, ...reviewed };
     const result = polishReviewedEventCopy(Object.freeze(event));
@@ -53,6 +54,33 @@ test("holiday gift limits, workshop translations and changed schedules survive c
   assert.deepEqual(polishReviewedEventCopy(change), change);
 });
 
+test("library and campus previews follow current program details and booking notes", () => {
+  for (const { event, reviewed } of libraryAndCampus) {
+    const expected = { ...event, ...reviewed };
+    const refreshed = polishReviewedEventCopy(applyVerifiedEventFacts(event));
+    assert.deepEqual(registrationAtPublication(refreshed, Date.parse("2026-12-17T09:01:00Z")), expected);
+    for (const change of [
+      { description: "The program has changed. " + event.description },
+      { blurb: "Updated preview." }, { registration: "required" },
+      ...(event.virtual ? [{ virtual: false }] : []),
+      ...(event.attendanceStatus ? [{ attendanceStatus: null }] : []),
+    ]) {
+      const updated = { ...event, ...change };
+      assert.deepEqual(polishReviewedEventCopy(updated), updated);
+    }
+  }
+});
+
+test("Bascom's alternate origami preview preserves the book list and revised ages", () => {
+  const { event, reviewed, otherPreview } = libraryAndCampus.find(row => row.event.title === "Origami for Kids");
+  const retained = { ...event, blurb: otherPreview };
+  assert.deepEqual(polishReviewedEventCopy(retained), { ...event, ...reviewed });
+  const updated = { ...retained, description: retained.description.replace("6 to 12", "8 to 12") };
+  assert.deepEqual(polishReviewedEventCopy(updated), updated);
+  const extra = " Ask at the desk for more books.";
+  assert.equal(polishReviewedEventCopy({ ...retained, description: retained.description + extra }).description, reviewed.description + extra);
+});
+
 const librarySignups = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-library-signups.json", import.meta.url)));
 const craftsAndVisits = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-crafts-and-visits.json", import.meta.url)));
 for (const { event, reviewed, cached = event.blurb, sourceDescription = event.description } of [...librarySignups, ...craftsAndVisits]) {
@@ -73,7 +101,8 @@ for (const { event, reviewed, cached = event.blurb, sourceDescription = event.de
 
     for (const change of [
       { source: "Other publisher" }, { title: "Another class" }, { venue: "Another library" },
-      { description: "The program has changed." }, { registration: "closed" },
+      { description: "The program has changed." },
+      { registration: event.title === "Holiday Crafts for Grades K-5" ? "required" : "closed" },
       ...(reviewed.blurb ? [{ blurb: "Updated preview." }] : []),
     ]) {
       const updated = { ...event, ...change };
@@ -81,6 +110,17 @@ for (const { event, reviewed, cached = event.blurb, sourceDescription = event.de
     }
   });
 }
+
+test("Milpitas holiday crafts keep the reviewed copy after registration closes", () => {
+  const { event, reviewed, cached } = craftsAndVisits.find(row => row.event.title === "Holiday Crafts for Grades K-5");
+  const closed = { ...event, registration: "closed" };
+  const expected = { ...closed, ...reviewed };
+  for (const input of [closed, expected, { ...closed, blurb: cached }, { ...expected, blurb: cached }]) {
+    const result = polishReviewedEventCopy(input);
+    assert.deepEqual(result, expected);
+    assert.deepEqual(registrationAtPublication(result, Date.parse(event.registrationClosesBy) + 1), expected);
+  }
+});
 
 test("retained event copy survives normalization, cached previews and final entry checks", () => {
   const now = Date.parse("2026-12-16T19:37:00-08:00");
@@ -2479,6 +2519,15 @@ test("a full Midpen project keeps the gate and deadline without an invitation to
   for (const other of [{ registration: "required" }, { url: "https://www.openspace.org/events/guided-activities/walk" }]) {
     assert.equal(polishReviewedEventCopy({ ...event, ...other }).attendanceNote, row.reviewed);
   }
+});
+
+test("the museum's verified storytime room and age limit appear once on the page", () => {
+  const row = marketsAndStorytime.cases.find(r => r.events[0].title === "Toddler Storytime");
+  const event = { ...row.events[0], source: row.source, description: row.refreshed,
+    blurb: "Bring children ages 4 and under to storytime in the Wonder Cabinet Forest." };
+  const expected = { ...event, description: row.reviewed, blurb: row.reviewed };
+  assert.deepEqual(applyVerifiedEventFacts(event), expected);
+  assert.deepEqual(polishReviewedEventCopy(applyVerifiedEventFacts(expected)), expected);
 });
 
 test("market and storytime edits keep revised locations, hours and age limits", () => {
