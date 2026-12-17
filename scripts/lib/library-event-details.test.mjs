@@ -139,6 +139,34 @@ test("library subjects separate a family game from lessons for children and care
   assert.equal(category("A Look into the Night Sky", ["Health & Science"], "Storytime.", "family"), "family");
 });
 
+test("children's art projects keep their craft subject without reclassifying mixed programs", () => {
+  const hobby = "Crafts & Hobbies";
+  const diy = "Crafts, Maker, & DIY";
+  const category = (title, types) => {
+    const eventTypes = Object.fromEntries(types.map((name, i) => [i, { name }]));
+    const definition = { title, typeIds: Object.keys(eventTypes) };
+    return libraryEventCategory({ definition }, { eventTypes }, "family");
+  };
+  for (const [title, types] of [
+    ["Art Club", [hobby]],
+    ["Friday Fun: Polar Bear Craft", [hobby]],
+    ["Drop-In Button Making", ["Celebrations & Festivities", hobby, "Winter Holidays"]],
+    ["Holiday Crafts for Grades K-5", [diy]],
+    ["Winter Origami for School Age Kids", [diy]],
+    ["Winter Origami for School-Age Kids", [diy]],
+    ["Paint by Stickers for Ages 5 - 12", [diy]],
+    ["Paint by Stickers for Ages 5–12", [diy]],
+    ["Festive Winter Craft", ["Arts & Culture", diy]],
+  ]) {
+    assert.equal(category(title, types), "arts", title);
+    assert.equal(category(title, [...types, "STEAM"]), "family", title);
+    assert.equal(category(title, ["Winter Holidays"]), "family", title);
+  }
+  assert.equal(category("LEGO® Club", [hobby]), "family");
+  assert.equal(category("Family Coloring", ["Arts & Culture", diy]), "family");
+  assert.equal(category("Friday Fun: Board Games", [hobby]), "family");
+});
+
 test("teen exam study rooms stay in Education across library subject labels", () => {
   for (const [title, name, description] of [
     ["Locked in: Teen Finals Study Space!", "Workshops", "Extra study space and snacks."],
@@ -356,6 +384,30 @@ test("Edenvale's phone or email appointment instructions survive without a signu
   });
   const dropIn = { ...registrationInfo, instructions: "<p>Call the branch if you have questions.</p>" };
   assert.deepEqual(libraryEventDetails({ description, definition: { registrationInfo: dropIn } }), { description });
+});
+
+test("Mt. Pleasant crochet reservations and the parent rule stay together on refresh", async () => {
+  const { polishAttendanceNote, registrationAtPublication } = await import("../generate-events.mjs");
+  const title = "Crochet Together";
+  const instructions = "<p>Call, email, or go to the info desk to reserve a spot.</p>";
+  const guardian = "Children age 10 or younger must be accompanied by their parents.";
+  const description = "Learn to crochet with volunteers. " + guardian;
+  const definition = { title, description, registrationInfo: { provider: null, instructions } };
+  const details = libraryEventDetails({ definition });
+  const now = Date.parse("2026-12-16T19:00:00-08:00");
+  const listing = registrationAtPublication({
+    ...details, source: "San Jose Public Library", venue: "Mt. Pleasant Library", title,
+    registration: "required", attendanceNote: polishAttendanceNote(details.attendanceNote),
+  }, now);
+  assert.equal(listing.attendanceNote, "Call, email, or visit the information desk to reserve a spot. " + guardian);
+  assert.equal(listing.description, "Learn to crochet with volunteers. " + listing.attendanceNote);
+  assert.deepEqual(registrationAtPublication(listing, now), listing);
+  for (const change of [
+    { title: "Other class" }, { description: "Walk-ins welcome." },
+    { registrationInfo: { provider: "BIBLIO_EVENTS", instructions } },
+    { registrationInfo: { instructions: instructions + "Registration is optional." } },
+    { registrationInfo: { instructionsToAttend: instructions } },
+  ]) assert.equal(libraryEventDetails({ definition: { ...definition, ...change } }).attendanceNote, undefined);
 });
 
 test("the district's accessibility contact correction is scoped to the form", () => {

@@ -113,10 +113,23 @@ export function libraryEventCategory(event, entities, inferred) {
   if (types.includes("Self-Improvement & Parenting") && /^Growing Readers: Early Learning at Home$/i.test(title)
       && /\bworkshop\b/i.test(text(event.description || definition.description))) return "education";
 
-  // An audience of children can hide the subject of a science lesson.
-  // Use the library's subject and the activity together. The county also
-  // tags open LEGO play as STEM, and Palo Alto groups science with health.
+  // A children's audience can hide the subject. Require the activity and
+  // library tags to agree. Open LEGO play, for example, can carry either
+  // a craft tag or a STEM tag.
   if (inferred === "family") {
+    // https://sjpl.bibliocommons.com/events/695476bebbe7a1f3ba645415
+    // https://sjpl.bibliocommons.com/events/690e9a3d9b8793410094b850
+    // https://sjpl.bibliocommons.com/events/6aff9a63c58b38184c07e966
+    if (types.includes("Crafts & Hobbies")
+        && types.every(t => ["Crafts & Hobbies", "Celebrations & Festivities", "Winter Holidays"].includes(t))
+        && /^(?:Art Club|Friday Fun: Polar Bear Craft|Drop-In Button Making)$/i.test(title)) return "arts";
+    // https://sccl.bibliocommons.com/events/6afe84d904009d003389999a
+    // https://sccl.bibliocommons.com/events/6b1219a212cb5700450a60ce
+    // https://sccl.bibliocommons.com/events/6af901914653e9002c38364f
+    // https://sccl.bibliocommons.com/events/6b04c6278b254c003adb8181
+    if (types.includes("Crafts, Maker, & DIY") && types.every(t => t === "Crafts, Maker, & DIY" || t === "Arts & Culture")
+        && /^(?:Winter Origami for School[- ]Age Kids|Paint by Stickers for Ages \d+\s*[-–]\s*\d+|Holiday Crafts for Grades K[-–]\d+|Festive Winter Craft)$/i.test(title)) return "arts";
+
     // https://sjpl.bibliocommons.com/events/6aa44585101eb7003f2f539b
     // https://sjpl.bibliocommons.com/events/6b04d4513d53232988767801
     if (types.includes("Coding") && types.every(t => t === "Coding" || t === "STEAM")
@@ -243,10 +256,15 @@ export function libraryEventDetails(event, entities = {}) {
           && /^registration is accepted on an ongoing basis as Zoom limits allow\.?$/i.test(sentence));
     })
     .map((sentence) => /[.!?]$/.test(sentence) ? sentence : `${sentence}.`);
-  // Seven Trees lists the branch for questions and the school for registration.
-  // Keep the public signup number only when the program identifies it as Overfelt's.
-  // https://sjpl.bibliocommons.com/events/6a21e0423afbb4961bdc1baa
   const programText = text(html);
+  // Mt. Pleasant publishes reservation methods without an online form.
+  // Use only this occurrence's instructions and yield to changed entry rules.
+  // https://sjpl.bibliocommons.com/events/6a405cd36db61d2800988012
+  if ((event.title || definition.title) === "Crochet Together" && !definition.registrationInfo?.provider
+      && /^Call, email, or go to the info desk to reserve a spot\.?$/i.test(signupText)
+      && !/\b(?:register|registration|reservations?|reserve|sign[- ]?up|drop[- ]?ins?|walk[- ]?ins?|full|waitlist)\b/i.test(programText)) {
+    signupDirections.push(CROCHET_RESERVATION);
+  }
   if (definition.registrationInfo?.provider === "EXTERNAL") {
     // Alviso gives the per-registration limit separately from total capacity.
     // https://sjpl.bibliocommons.com/events/69c588e69057005337d09002
@@ -255,6 +273,9 @@ export function libraryEventDetails(event, entities = {}) {
       const count = parseInt(seats, 10);
       signupDirections.push(count === 1 ? "Each registration covers one seat." : "Each registration covers " + count + " seats.");
     }
+    // Seven Trees lists the branch for questions and the school for registration.
+    // Keep the public signup number only when the program identifies it as Overfelt's.
+    // https://sjpl.bibliocommons.com/events/6a21e0423afbb4961bdc1baa
     const phone = signupText.match(/^To register:\s+select a testing date and create an account or call the school at (\(\d{3}\) \d{3}-\d{4})\.(?=\s|$)/i)?.[1];
     if (phone && programText.includes(`Call Overfelt Adult Education Center at ${phone}`)) {
       signupDirections.push(`To register, select a testing date and create an account, or call Overfelt Adult Education Center at ${phone}.`);
@@ -314,6 +335,7 @@ export function libraryEventDetails(event, entities = {}) {
 // keep complete entry conditions, including who signs and who can walk in.
 // Only use sentences present in this occurrence's public description.
 const VOLUNTEER_GUARDIAN = "Anyone under 15 must volunteer with a parent or guardian.";
+const CROCHET_RESERVATION = "Call, email, or visit the information desk to reserve a spot.";
 const ENTRY_CONDITIONS = new Map([
   ["San Jose Public Library", new Set([
     "First-time participants must sign a waiver.",
@@ -468,6 +490,8 @@ function groupLibraryInstructions(event, nowMs) {
       );
     if (grouped.includes(attendanceNote)) {
       description = grouped;
+    } else if (event.attendanceNote === CROCHET_RESERVATION && terms.length === 1 && description.endsWith(terms[0])) {
+      description = description.slice(0, -terms[0].length) + attendanceNote;
     } else if (/^(?:Volunteer Away Your Fines\b|Branch Buddy Volunteering for Families$)/.test(event.title)
         && attendanceNote.endsWith(" " + VOLUNTEER_GUARDIAN)
         && description.includes(" " + VOLUNTEER_GUARDIAN + " No experience or special skills are needed.")) {

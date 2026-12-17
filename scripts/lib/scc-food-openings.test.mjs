@@ -123,6 +123,20 @@ test("Valley Fair retries only missing plans and keeps the first valid and null 
   assert.equal(resolveBlurb(juice, { [juice.id]: "Juice bar planned in San Jose." }), null);
 });
 
+test("Valley Fair's two approved plans keep permit wording only while pending", () => {
+  for (const [sourceId, name, generated, expected] of [
+    ["SR0885916", "Haidilao Hot Pot", "Hot pot spot planned at 2855 Stevens Creek Blvd in Santa Clara.", "Hot pot planned in Santa Clara."],
+    ["SR0886391", "Joe & The Juice - Valley Fair", "Juice-named business planned at Valley Fair in Santa Clara.", "Juice bar planned in Santa Clara."],
+  ]) {
+    const item = { sourceId, id: "soon-" + sourceId, name, cityName: "SANTA CLARA", status: "coming-soon" };
+    assert.equal(resolveBlurb(item, { [item.id]: generated }), expected);
+    assert.equal(resolveBlurb(item, {}), expected);
+    assert.equal(resolveBlurb({ ...item, status: "inspection-complete" }, {}), null);
+    assert.equal(resolveBlurb({ ...item, status: "opened" }, {}), null);
+    assert.equal(resolveBlurb({ ...item, sourceId: "other" }, {}), null);
+  }
+});
+
 test("inspection-only records still reject unsupported types and opening claims", () => {
   for (const [sourceId, name, cityName, unsupported] of [
     ["SR0885031", "Royce Chocolate Valley Fair", "SAN JOSE", "Japanese chocolate shop."],

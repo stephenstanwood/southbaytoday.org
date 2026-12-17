@@ -961,6 +961,13 @@ function blurbCityMismatch(blurb, cityName) {
 // into writing "opening in Saratoga" for a San Jose address. Drop rather
 // than ship a wrong city — falls back to null, same as a failed generation.
 export function resolveBlurb(item, aiBlurbMap) {
+  // These Valley Fair plans repeatedly lost their descriptions to unsupported
+  // wording. Use the business type and city on the filing until inspection.
+  // https://data.sccgov.org/resource/skd7-7ix3.json?record_id=SR0885916
+  // https://data.sccgov.org/resource/skd7-7ix3.json?record_id=SR0886391
+  if (item.status === "coming-soon" && (item.sourceId === "SR0885916" || item.sourceId === "SR0886391")) {
+    return shortPlan(item);
+  }
   const inspection = item.status === "inspection-complete";
   const override = !inspection && item.sourceId && BLURB_OVERRIDES[item.sourceId];
   if (override) return override;
@@ -1039,7 +1046,7 @@ ${blurbList(items, { includeAddress: !retry })}
 Respond with a JSON object containing "blurbs": an array of objects with the exact "id" and a "blurb" string or null for every record. No markdown, no explanation.`;
 }
 
-// After two overlong answers, write a fresh line from the permit alone.
+// Write a short line from the permit alone for reviewed plans or after two overlong answers.
 // Keep unknown concepts and all other permit states out of this fallback.
 function shortPlan(item) {
   if (item.status !== "coming-soon" || !Object.hasOwn(CITY_ID_MAP, item.cityName)) return null;
