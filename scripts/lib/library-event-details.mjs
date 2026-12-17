@@ -99,6 +99,17 @@ export function libraryEventCategory(event, entities, inferred) {
 
   const only = types.length === 1 ? types[0] : null;
   const title = (event.title || definition.title || "").trim();
+  // Dancing and a list of women artists are incidental to the sing-alongs.
+  // https://sjpl.bibliocommons.com/events/6ac8104aa85a2c00337e2786
+  // https://paloalto.bibliocommons.com/events/6b233f81d1d542002cce659c
+  if (((only === "Music & Dance" && /^Music and Movement for Adults \(Karaoke\)$/i.test(title))
+      || (only === "Celebrations" && /^Karaoke Night$/i.test(title)))
+      && /\bsing (?:your favorite|any) song\b/i.test(text(event.description || definition.description))) return "music";
+  // Seven Trees lists a family celebration with games, photos and crafts.
+  // https://sjpl.bibliocommons.com/events/6b04a30b6d7b4d002c68600c
+  if (title === "Holiday Program Celebration" && types.includes("Celebrations & Festivities")
+      && types.every(t => t === "Celebrations & Festivities" || t === "Winter Holidays")
+      && /\ball ages are welcome\b.*\bgames\b/i.test(text(event.description || definition.description))) return "family";
   // Mt. Pleasant's social program includes art alongside games and crafts.
   if (only === "Community Resources & Support Groups" && /^Adaptive Activities\b/i.test(title)) return "community";
   // Children read to animals at the shelter during this SJPL storytime.
@@ -278,6 +289,17 @@ export function libraryEventDetails(event, entities = {}) {
     })
     .map((sentence) => /[.!?]$/.test(sentence) ? sentence : `${sentence}.`);
   const programText = text(html);
+  // Description cleanup strips "No registration necessary" with promotional
+  // copy. Keep a standalone instruction unless the listing already says
+  // drop-in or has other booking terms that could change its meaning.
+  // https://sjpl.bibliocommons.com/events/693c7e827ed7c62f00aa31b5
+  // https://sccl.bibliocommons.com/events/6b1c5b4e16790829eb8b8439
+  const noSignup = /(?:^|[.!?]\s+)No registration necessary[.!](?=\s|$)/i;
+  if (noSignup.test(programText) && !signupText && !definition.registrationInfo?.provider
+      && !event.registrationUrl && !event.isFull && !event.registrationClosed
+      && !/\b(?:register|registration|sign[- ]?up|rsvp|reservations?|reserve|tickets?|appointments?|waitlist|drop[- ]?in|walk[- ]?in)\b/i.test(programText.replace(noSignup, " "))) {
+    signupDirections.push("No registration necessary.");
+  }
   // Mt. Pleasant publishes reservation methods without an online form.
   // Use only this occurrence's instructions and yield to changed entry rules.
   // https://sjpl.bibliocommons.com/events/6a405cd36db61d2800988012

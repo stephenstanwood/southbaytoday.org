@@ -6,6 +6,49 @@ import { biblioEventOccurrence, correctSccLibraryAccessibilityContact, libraryEv
 const ongoingFixture = JSON.parse(readFileSync(new URL("./fixtures/biblio-ongoing-halloween-2026.json", import.meta.url)));
 const midnightWindowFixture = JSON.parse(readFileSync(new URL("./fixtures/sccl-teen-burton-2026-10-23.json", import.meta.url)));
 
+test("library karaoke sessions and a family holiday party keep their main activities", async () => {
+  const { inferCategory } = await import("../generate-events.mjs");
+  const entities = { eventTypes: {
+    music: { name: "Music & Dance" }, party: { name: "Celebrations" },
+    festivities: { name: "Celebrations & Festivities" }, winter: { name: "Winter Holidays" },
+    craft: { name: "Crafts & Hobbies" },
+  } };
+  for (const [title, typeIds, description, venue, expected] of [
+    ["Music and Movement for Adults (Karaoke) ", ["music"], "Sing your favorite song, share a dance.", "East SJ Carnegie Library", "music"],
+    ["Karaoke Night", ["party"], "Pick from songs by women artists or sing any song you like.", "Mitchell Park Library", "music"],
+    ["Holiday Program Celebration", ["festivities", "winter"], "All ages are welcome for activities and games. Arts & Crafts.", "Seven Trees Library", "family"],
+  ]) {
+    const inferred = inferCategory(title, description, "", venue);
+    const definition = { title, typeIds, description };
+    assert.equal(libraryEventCategory({ definition }, entities, inferred), expected);
+    assert.equal(libraryEventCategory({ definition, description: "An art class." }, entities, "arts"), "arts");
+    assert.equal(libraryEventCategory({ definition: { ...definition, typeIds: [...typeIds, "craft"] } }, entities, "arts"), "arts");
+  }
+});
+
+test("a library's standalone no-signup instruction survives description cleanup", async () => {
+  const { polishAttendanceNote, polishDescription } = await import("../generate-events.mjs");
+  const note = "No registration necessary.";
+  for (const description of [
+    "<p>Free. No registration necessary. All ages are welcome.</p>",
+    "<p>Program is designed for adults and teens.</p><p>No registration necessary.</p>",
+  ]) {
+    const details = libraryEventDetails({ definition: { description } });
+    assert.equal(polishAttendanceNote(details.attendanceNote), note);
+    assert.doesNotMatch(polishDescription(details.description), /No registration necessary/i);
+  }
+  for (const event of [
+    { description: "No registration necessary for parents." },
+    { description: "Drop-in for coloring. " + note },
+    { description: "Registration required for children. " + note },
+    { description: note, registrationUrl: "https://example.org/book" },
+    { description: note, isFull: true },
+    { description: note, registrationClosed: true },
+    { description: note, definition: { registrationInfo: { provider: "BIBLIO_EVENTS" } } },
+    { description: note, definition: { registrationInfo: { instructions: "Please call to register." } } },
+  ]) assert.equal(libraryEventDetails(event).attendanceNote, undefined);
+});
+
 test("library categories follow the program across branches and copy revisions", async () => {
   const { inferCategory } = await import("../generate-events.mjs");
   for (const venue of ["Mitchell Park Library", "Rinconada Library"]) {
