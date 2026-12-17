@@ -516,6 +516,20 @@ const ORNAMENT_FEE = "$60 per child, including supplies.";
 const ORNAMENT_SIGNUP = "Register through the bookstore's workshop form. The $60 fee per child covers supplies.";
 
 const CORRECTIONS = [
+  // Santa Clara City Library lists the series for ages 18+. Keep the
+  // January bulletin's own date, hours and welcome for support persons.
+  // https://www.eventbrite.com/e/all-abilities-hangout-tickets-2003671087159
+  {
+    date: "2027-01-08",
+    matches: event => event.source === "City Newsletter" && event.title === "All Abilities Hangout"
+      && event.url === "https://www.santaclaraca.gov/Home/Components/Calendar/Event/116545/"
+      && event.venue === "Central Park Library - Edinger Room" && !event.virtual
+      && !event.kidFriendly && !event.sourceAudiences?.length && !event.attendanceNote
+      && /^(?:(?:A|At this) monthly gathering for adults with disabilities|Adults with disabilities meet monthly)\b/i.test(event.description || "")
+      && !/\b(?:ages?|teens?|children|kids?|families|youth)\b|\d\s*\+/i.test(event.description),
+    facts: { audienceAge: "adult", sourceAudiences: ["Adults, ages 18+"], kidFriendly: false },
+    appendAttendanceNote: "Ages 18 and up.",
+  },
   // The society confirms that this free, in-person class requires signup.
   // https://scchgs.org/ (January 27)
   // https://www.eventbrite.com/e/getting-started-with-genealogy-spring-2027-tickets-2003935490998

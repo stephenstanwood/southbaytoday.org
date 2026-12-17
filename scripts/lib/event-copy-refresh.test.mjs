@@ -86,6 +86,32 @@ test("trimmed introductions preserve audience cues in the description on the nex
   }
 });
 
+test("Santa Clara’s All Abilities Hangout keeps the library’s adult audience through refresh", () => {
+  const { event, reviewed } = classesAndShows.find(row => row.event.title === "All Abilities Hangout");
+  const original = { ...event, audienceAge: "all" };
+  delete original.sourceAudiences;
+  delete original.attendanceNote;
+  for (const description of [
+    "A monthly gathering for adults with disabilities featuring a short story and a hands-on activity.",
+    original.description, reviewed.description,
+  ]) {
+    const result = applyVerifiedEventFacts({ ...original, description });
+    assert.deepEqual(result, { ...event, description });
+    assert.equal(classifyAudienceAge(result), "adult");
+    assert.equal(result.attendanceNote, "Ages 18 and up.");
+    assert.deepEqual(applyVerifiedEventFacts(result), result);
+  }
+  for (const change of [
+    { date: "2027-02-05" }, { url: "https://www.santaclaraca.gov/" },
+    { description: "A gathering for all ages." }, { sourceAudiences: ["Teens", "Adults"] },
+    { description: reviewed.description + " Teens are also welcome." },
+    { attendanceNote: "Open to ages 16 and older." },
+  ]) {
+    const updated = { ...original, ...change };
+    assert.deepEqual(applyVerifiedEventFacts(updated), updated);
+  }
+});
+
 test("classes and shows keep revised fees, room details and access instructions", () => {
   for (const { event, reviewed } of classesAndShows) {
     const retained = { ...event, ...reviewed };

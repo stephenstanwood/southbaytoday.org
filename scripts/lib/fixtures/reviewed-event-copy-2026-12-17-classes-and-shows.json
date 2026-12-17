@@ -422,10 +422,14 @@
       "city": "santa-clara",
       "category": "community",
       "kidFriendly": false,
-      "audienceAge": "all",
+      "audienceAge": "adult",
       "cost": null,
       "description": "Adults with disabilities meet monthly for a short story and a hands-on activity. This month's gathering features an interactive winter story, picture bingo, and a snowflake craft. Caregivers and support persons are welcome.",
-      "blurb": "Listen to an interactive winter story, play picture bingo, and make a snowflake craft at this monthly gathering for adults with disabilities."
+      "blurb": "Listen to an interactive winter story, play picture bingo, and make a snowflake craft at this monthly gathering for adults with disabilities.",
+      "sourceAudiences": [
+        "Adults, ages 18+"
+      ],
+      "attendanceNote": "Ages 18 and up."
     },
     "reviewed": {
       "blurb": "At this monthly gathering for adults with disabilities, listen to a short, interactive winter story, play picture bingo, and make a snowflake craft. Caregivers and support persons are welcome.",
