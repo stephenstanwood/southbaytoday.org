@@ -177,7 +177,25 @@ alone would miss that ordering regression.
   the error, zero live rows, `retainedCount`, `retainedFrom` and
   `lastLiveDateCounts`. Permanent errors and successful responses, including
   empty calendars, never trigger this fallback.
-- Los Altos Village Association and SVLG retain their previously published
+- Los Altos Village Association, Silicon Valley Leadership Group (SVLG) and
+  MACLA use the Mini's existing official calendar snapshot. On December 17,
+  hosted run 50043979667 got a 403, a page with no recognizable SVLG cards
+  and a CAPTCHA respectively. The Mini and a later read-only hosted check
+  (50048325072) both got HTTP 200 and the same four occurrences, including
+  two dated SVLG cards. The failed run did not save the SVLG response body.
+  The City of Los Altos remains retired.
+
+  The Mini requests these feeds once per collection with the usual adapters.
+  MACLA keeps its ten-second delay before any eligible exhibition detail
+  request. Every generator uses the validated observations and records their
+  original `observedAt` in source health. A later publication rechecks the
+  Pacific date, MACLA performance starts and gallery closing times. The
+  snapshot age gate covers the envelope and each individual result.
+
+  An optional calendar failure records only the error, URL and `attemptedAt`.
+  A failed attempt carrying event data is invalid. Missing, malformed and
+  stale inputs still block publication. A valid error reaches the usual
+  source policy and alerting. These calendars retain their previously published
   future occurrences when the live adapter fails, including an access refusal
   or an unrecognized calendar. No alternate endpoint, browser identity or
   access bypass is attempted. Their source-health rows remain `error`, with
@@ -186,7 +204,9 @@ alone would miss that ordering regression.
   and age out expired occurrences. Retention does not turn the source healthy
   or remove it from the systemic failure threshold. A successful response
   replaces the prior rows; ordinary cancellation and expiry filters still run.
-  SVLG exposes failures in every caller, including non-strict refreshes.
+  A hosted publication never advances the date of the last live observation.
+  To verify recovery, compare the Mini writer's live counts and timestamps
+  with the published source health, the hosted log and the public event pages.
 - Missing credentials, stale/empty snapshots, critical empty sources, and
   aggregate event/source regressions block the output write.
 - A Playwright task that returns an empty array after previously contributing
@@ -214,7 +234,8 @@ alone would miss that ordering regression.
   the snapshot writer requests the live adapters explicitly with `live: true`.
   The writer calls the real adapters,
   rejects unrecognized content even without strict mode, and atomically replaces
-  the snapshot only after both succeed. A parsed past festival can contribute
+  the snapshot only after both succeed and the three optional calendars each
+  have a validated result. A parsed past festival can contribute
   zero future rows; a parser failure cannot. Consumers validate each source,
   its timestamp, and the envelope against the unchanged two-hour Mini/eight-hour
   GitHub ceiling. Missing, failed, or stale snapshots block before publication;

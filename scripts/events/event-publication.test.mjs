@@ -57,6 +57,9 @@ for (const strict of [undefined, "0", "1"]) {
     const before = Object.fromEntries(Object.keys(files).map((name) => [name, readFileSync(join(dataDir, name))]));
     const preload = join(sandbox, "offline.mjs");
     writeFileSync(preload, `globalThis.fetch = async (url) => {
+      if (["downtownlosaltos.org", "svlg.org", "maclaarte.org"].includes(new URL(String(url)).hostname)) {
+        console.error("fixture: Mini calendar requested by generator");
+      }
       if (String(url).includes("losaltosca.gov")) console.error("fixture: retired city source requested");
       if (new URL(String(url)).hostname === "www.jamsj.org") console.error("fixture: retired JAMsj source requested");
       if (new URL(String(url)).hostname === "www.saratoga.ca.us") console.error("fixture: retired Saratoga calendar requested");
@@ -86,6 +89,7 @@ for (const strict of [undefined, "0", "1"]) {
     assert.ifError(result.error);
     assert.match(output, /official-event-sources=0/, "unconfigured callers must measure the third input before contacting sources");
     assert.match(output, /fixture: Ticketmaster 403/, output);
+    assert.doesNotMatch(output, /fixture: Mini calendar requested by generator/);
     assert.doesNotMatch(output, /fixture: retired city source requested/);
     assert.doesNotMatch(output, /fixture: retired Meetup source requested/);
     assert.doesNotMatch(output, /fixture: retired JAMsj source requested/);

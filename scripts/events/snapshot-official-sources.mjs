@@ -1,21 +1,27 @@
 #!/usr/bin/env node
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
-import { fetchLosAltosHistoryEvents, fetchSjJazzEvents } from "../generate-events.mjs";
+import { eventSourceDefinitions } from "../generate-events.mjs";
 import { ARTIFACTS } from "../lib/paths.mjs";
 import { writeJsonAtomic } from "../lib/io.mjs";
 import { inspectOfficialEventSnapshot, OFFICIAL_SNAPSHOT_SOURCES } from "../lib/official-event-snapshot.mjs";
 
 export async function snapshotOfficialSources({
   outputPath = ARTIFACTS.officialEventSources,
-  adapters = { fetchLosAltosHistoryEvents, fetchSjJazzEvents },
+  adapters = Object.fromEntries(eventSourceDefinitions().map(({ id, fn }) => [id, fn])),
 } = {}) {
   const sources = {};
-  // Keep host requests sequential. A failed adapter leaves the prior complete
-  // snapshot untouched; it must never acquire a fresh timestamp on old data.
+  // Keep host requests sequential. Never put retained data in a fresh snapshot.
   for (const [id, definition] of Object.entries(OFFICIAL_SNAPSHOT_SOURCES)) {
-    const events = await adapters[id]({ live: true });
-    sources[id] = { status: "ok", sourceUrl: definition.url, observedAt: new Date().toISOString(), events };
+    if (typeof adapters[id] !== "function") throw new Error(`Missing official source adapter: ${id}`);
+    const sourceUrl = definition.url;
+    try {
+      const events = await adapters[id]({ live: true, forSnapshot: true });
+      sources[id] = { status: "ok", sourceUrl, observedAt: new Date().toISOString(), events };
+    } catch (error) {
+      if (!definition.preserveOnFailure) throw error;
+      sources[id] = { status: "error", sourceUrl, attemptedAt: new Date().toISOString(), error: String(error.message || error) };
+    }
   }
   const snapshot = { version: 1, generatedAt: new Date().toISOString(), sources };
   inspectOfficialEventSnapshot(snapshot);

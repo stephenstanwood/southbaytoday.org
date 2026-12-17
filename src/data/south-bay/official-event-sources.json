@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-17T08:58:03.139Z",
+  "generatedAt": "2026-12-17T12:10:51.634Z",
   "sources": {
     "fetchLosAltosHistoryEvents": {
       "status": "ok",
       "sourceUrl": "https://www.losaltoshistory.org/events/?ical=1",
-      "observedAt": "2026-12-17T08:58:01.461Z",
+      "observedAt": "2026-12-17T12:10:49.082Z",
       "events": [
         {
           "id": "los-altos-98d01d111a11c51d",
@@ -32,8 +32,101 @@
     "fetchSjJazzEvents": {
       "status": "ok",
       "sourceUrl": "https://summerfest.sanjosejazz.org/lineup",
-      "observedAt": "2026-12-17T08:58:03.139Z",
+      "observedAt": "2026-12-17T12:10:50.634Z",
       "events": []
+    },
+    "fetchLosAltosVillageEvents": {
+      "status": "ok",
+      "sourceUrl": "https://downtownlosaltos.org/wp-json/tribe/events/v1/events",
+      "observedAt": "2026-12-17T12:10:51.221Z",
+      "events": [
+        {
+          "id": "los-altos-village-c483c9cf12983aa1",
+          "title": "Holiday Market",
+          "date": "2026-12-17",
+          "displayDate": "Thu, Dec 17",
+          "time": "4:00 PM",
+          "endTime": "8:00 PM",
+          "venue": "State Street Market",
+          "address": "170 State Street, Los Altos, CA, 94022",
+          "city": "los-altos",
+          "category": "market",
+          "cost": null,
+          "description": "Get in the spirit of the season at the final Downtown Los Altos Holiday Market on State Street, Thursday, December 17th from 4-8pm. Enjoy live music and visits with Santa as you shop for holiday…",
+          "url": "https://downtownlosaltos.org/event/holiday-market-2/",
+          "source": "Los Altos Village Association",
+          "image": "https://downtownlosaltos.org/wp-content/uploads/2021/12/holiday-market-snip.png",
+          "kidFriendly": false
+        }
+      ]
+    },
+    "fetchSvlgEvents": {
+      "status": "ok",
+      "sourceUrl": "https://svlg.org/events/",
+      "observedAt": "2026-12-17T12:10:51.307Z",
+      "events": [
+        {
+          "id": "svlg-34ad69a9df20c422",
+          "title": "Coffee & Conversation: Russell Hancock",
+          "date": "2027-01-07",
+          "displayDate": "Thu, Jan 7",
+          "time": "10:00 AM",
+          "endTime": "11:00 AM",
+          "venue": "Google Conference Room",
+          "address": "2480 N. First St., San Jose, CA 95131",
+          "city": "san-jose",
+          "category": "community",
+          "cost": "unknown",
+          "description": "Coffee & Conversation is a series of candid discussions with Silicon Valley leaders and policymakers. Join SVLG Senior Advisor and former Vice Mayor of San Jose Chappie Jones and Joint Venture…",
+          "url": "https://www.eventbrite.com/e/coffee-conversation-russell-hancock-tickets-2003679243555?aff=oddtdtcreator",
+          "source": "SVLG",
+          "kidFriendly": false
+        },
+        {
+          "id": "svlg-6e9f78d439830e72",
+          "title": "Coffee & Conversation: Otto Lee",
+          "date": "2027-02-04",
+          "displayDate": "Thu, Feb 4",
+          "time": "10:00 AM",
+          "endTime": "11:00 AM",
+          "venue": "Google Conference Room",
+          "address": "2480 N. First St., San Jose, CA 95131",
+          "city": "san-jose",
+          "category": "community",
+          "cost": "unknown",
+          "description": "Coffee & Conversation is a series of candid discussions with Silicon Valley leaders and policymakers. Join SVLG Senior Advisor and former Vice Mayor of San Jose Chappie Jones and Santa Clara County…",
+          "url": "https://www.eventbrite.com/e/new-date-coffee-conversation-otto-lee-tickets-2002235621643?aff=oddtdtcreator",
+          "source": "SVLG",
+          "kidFriendly": false
+        }
+      ]
+    },
+    "fetchMaclaEvents": {
+      "status": "ok",
+      "sourceUrl": "https://maclaarte.org/events/feed/",
+      "observedAt": "2026-12-17T12:10:51.634Z",
+      "events": [
+        {
+          "id": "macla-e94e9887498e7f80",
+          "title": "Threads of Identity",
+          "date": "2026-12-17",
+          "displayDate": "Thu, Dec 17",
+          "startDate": "2026-12-04",
+          "endDate": "2027-03-06",
+          "time": null,
+          "endTime": null,
+          "ongoing": true,
+          "venue": "MACLA Gallery",
+          "address": "510 S 1st St, San Jose, CA 95113",
+          "city": "san-jose",
+          "category": "arts",
+          "cost": "free",
+          "description": "A group exhibition of textile works by five California artists exploring history, migration and activism.",
+          "url": "https://maclaarte.org/events/threadsofidentity2026/",
+          "source": "MACLA",
+          "kidFriendly": false
+        }
+      ]
     }
   }
 }

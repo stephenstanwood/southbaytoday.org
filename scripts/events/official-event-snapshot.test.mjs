@@ -5,9 +5,10 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 import test from "node:test";
-import { fetchLosAltosHistoryEvents, fetchSjJazzEvents } from "../generate-events.mjs";
+import { eventSourceDefinitions, fetchLosAltosHistoryEvents, fetchMaclaEvents, fetchSjJazzEvents } from "../generate-events.mjs";
 import { snapshotOfficialSources } from "./snapshot-official-sources.mjs";
-import { inspectOfficialEventSnapshot, officialSnapshotEvents, OFFICIAL_SNAPSHOT_SOURCES } from "../lib/official-event-snapshot.mjs";
+import { inspectOfficialEventSnapshot, officialSnapshotEvents, OFFICIAL_SNAPSHOT_SOURCES, readOfficialEventSnapshot, settleEventSource } from "../lib/official-event-snapshot.mjs";
+import { buildSourceHealth, eventsForSourceResult, retainFailedOptionalSources, sourceProblems } from "../lib/event-source-health.mjs";
 
 const NOW = new Date("2026-10-18T12:00:00Z");
 const museumEvent = {
@@ -101,11 +102,135 @@ test("a failed live source preserves the complete previous snapshot byte for byt
 test("the snapshot writer validates live results before atomically publishing", async (t) => {
   const outputPath = join(scratch(t), "snapshot.json");
   const data = await snapshotOfficialSources({ outputPath, adapters: {
+    ...emptyAdapters,
     fetchLosAltosHistoryEvents: async ({ live }) => { assert.equal(live, true); return [museumEvent]; },
     fetchSjJazzEvents: async ({ live }) => { assert.equal(live, true); return []; },
   } });
   assert.equal(inspectOfficialEventSnapshot(data).count, 1);
   assert.deepEqual(JSON.parse(readFileSync(outputPath)), data);
+});
+
+const regional = eventSourceDefinitions().filter(({ id }) => [
+  "fetchLosAltosVillageEvents", "fetchSvlgEvents", "fetchMaclaEvents",
+].includes(id));
+const emptyAdapters = Object.fromEntries(Object.keys(OFFICIAL_SNAPSHOT_SOURCES).map(id => [id, async () => []]));
+
+test("the three intermittent hosted reads use fresh Mini observations, not previous listings or another request", async t => {
+  t.mock.timers.enable({ apis: ["Date"], now: new Date("2026-12-17T09:00:00Z") });
+  const outputPath = join(scratch(t), "snapshot.json");
+  const ids = regional.map(source => source.id);
+  assert.equal(ids.length, 3);
+  const requests = [];
+  t.mock.method(globalThis, "fetch", async input => {
+    const url = new URL(input);
+    requests.push(url.hostname);
+    switch (url.hostname) {
+      case "downtownlosaltos.org":
+        return Response.json({ total_pages: 1, events: [{
+          id: 123, title: "Holiday Market", url: "https://downtownlosaltos.org/event/holiday-market-2/",
+          start_date: "2026-12-17 16:00:00", end_date: "2026-12-17 20:00:00",
+        }] });
+      case "svlg.org":
+        return new Response(["01", "02"].map((month, i) => `
+          <article class="mec-event-article mec-toggle-2027${month}-1">
+            <h3 class="mec-event-title"><a href="https://svlg.org/events/${month}/">Coffee and Conversation</a></h3>
+            <span class="mec-start-date-label">${i ? "4 Feb" : "7 Jan"}</span>
+          </article>`).join(""));
+      case "maclaarte.org":
+        return new Response(`<rss><channel><item><title>Threads of Identity</title>
+          <link>https://maclaarte.org/events/threadsofidentity2026/</link>
+          <content:encoded>December 4, 2026 – March 6, 2027</content:encoded>
+          </item></channel></rss>`);
+      default: throw new Error("unexpected request");
+    }
+  });
+  const adapters = { ...emptyAdapters, ...Object.fromEntries(regional.map(({id, fn}) => [id, fn])) };
+  const snapshot = await snapshotOfficialSources({ outputPath, adapters });
+  assert.deepEqual(requests, ["downtownlosaltos.org", "svlg.org", "maclaarte.org"]);
+  t.mock.timers.setTime(Date.parse("2026-12-17T11:42:00Z"));
+  const { data, health } = readOfficialEventSnapshot({ path: outputPath, maxAgeHours: 8 });
+  assert.equal(health.count, 4);
+  assert.throws(() => readOfficialEventSnapshot({ path: outputPath, maxAgeHours: 2 }), /stale/);
+  const results = await Promise.all(regional.map(source => settleEventSource(source, data)));
+  const rows = buildSourceHealth(regional, results);
+  assert.deepEqual(rows.map(row => [row.status, row.count, row.observedAt]), [
+    ["ok", 1, snapshot.generatedAt], ["ok", 2, snapshot.generatedAt], ["ok", 1, snapshot.generatedAt],
+  ]);
+  assert.equal(requests.length, 3);
+  assert.deepEqual(results.flatMap(eventsForSourceResult).map(event => event.date),
+    ["2026-12-17", "2027-01-07", "2027-02-04", "2026-12-17"]);
+  const previous = { sourceHealth: rows, generatedAt: new Date().toISOString(), events: results.flatMap(eventsForSourceResult) };
+
+  // Reproduce the three errors using the live adapters, including a real
+  // unrecognized layout distinct from a recognized challenge.
+  globalThis.fetch.mock.mockImplementation(async input => {
+    const url = new URL(input);
+    requests.push(url.hostname);
+    if (url.hostname === "downtownlosaltos.org") return new Response("Forbidden", { status: 403 });
+    if (url.hostname === "svlg.org") return new Response("<html>No cards</html>");
+    return new Response('<meta content="0;/.well-known/sgcaptcha/?r=x">', { status: 202 });
+  });
+  const failed = await snapshotOfficialSources({ outputPath, adapters });
+  assert.equal(requests.length, 6, "no retry, alternate endpoint or detail fetch on a refusal");
+  assert.equal(inspectOfficialEventSnapshot(failed).count, 0);
+  const failures = await Promise.all(regional.map(source => settleEventSource(source, failed)));
+  assert.equal(requests.length, 6, "a recorded error must not trigger another request");
+  const retained = retainFailedOptionalSources(regional, failures, previous, { today: "2026-12-17" });
+  assert.deepEqual(retained.flatMap(eventsForSourceResult), previous.events);
+  const errors = buildSourceHealth(regional, retained);
+  assert.deepEqual(errors.map(row => row.error), ["403", "SVLG calendar has no recognizable event cards", "MACLA returned an upstream CAPTCHA challenge"]);
+  assert.equal(sourceProblems(errors).tolerated.length, 3);
+  for (const [i, row] of errors.entries()) {
+    assert.equal(row.status, "error");
+    assert.equal(row.count, 0);
+    assert.equal(row.retainedCount, rows[i].count);
+    assert.equal(row.retainedFrom, snapshot.generatedAt);
+    assert.deepEqual(row.lastLiveDateCounts, rows[i].dateCounts);
+    assert.equal(row.observedAt, undefined);
+  }
+  const repeated = retainFailedOptionalSources(regional, failures, { ...previous, sourceHealth: errors }, { today: "2026-12-18" });
+  assert.equal(repeated[0].retained, undefined);
+  assert.equal(repeated[2].retained.from, snapshot.generatedAt);
+  const empty = await snapshotOfficialSources({ outputPath, adapters: emptyAdapters });
+  const replacements = await Promise.all(regional.map(source => settleEventSource(source, empty)));
+  assert.deepEqual(retainFailedOptionalSources(regional, replacements, previous, { today: "2026-12-17" }).flatMap(eventsForSourceResult), []);
+
+  for (const id of ids) {
+    const check = patch => inspectOfficialEventSnapshot({
+      ...failed, sources: { ...failed.sources, [id]: { ...failed.sources[id], ...patch } },
+    }, { maxAgeHours: 8 });
+    assert.throws(() => check({ events: [] }), /no verified/);
+    assert.throws(() => check({ observedAt: snapshot.generatedAt }), /no verified/);
+    assert.throws(() => check({ attemptedAt: "2026-12-17T01:00:00Z" }), /stale/);
+    assert.throws(() => check({ error: "" }), /no verified/);
+    assert.throws(() => check({ sourceUrl: "https://example.com" }), /no verified/);
+  }
+});
+
+test("MACLA snapshot consumption honors the Pacific day, exhibition closing clock and concert start", async t => {
+  t.mock.timers.enable({ apis: ["Date"], now: new Date("2026-12-17T23:00:00-08:00") });
+  const path = join(scratch(t), "snapshot.json");
+  const item = (title, slug, date, time, endDate, endHour) => `<item>
+    <title>${title}</title><link>https://maclaarte.org/events/${slug}/</link>
+    <content:encoded>${slug === "threadsofidentity2026" ? "December 4, 2026 – March 6, 2027" : title}</content:encoded>
+    <mec:startDate>${date}</mec:startDate><mec:startHour>${time}</mec:startHour>
+    <mec:endDate>${endDate}</mec:endDate><mec:endHour>${endHour}</mec:endHour>
+  </item>`;
+  const xml = "<rss><channel>" +
+    item("Threads of Identity", "threadsofidentity2026", "2026-12-04", "noon", "2026-12-04", "5:00 pm") +
+    item("Gallery exhibition", "gallery", "2026-11-01", "1:00 pm", "2026-12-18", "3:00 am") +
+    item("Late concert", "concert", "2026-12-18", "2:00 am", "2026-12-18", "4:00 am") + "</channel></rss>";
+  t.mock.method(globalThis, "fetch", async () => new Response(xml));
+  const data = await snapshotOfficialSources({ outputPath: path, adapters: { ...emptyAdapters, fetchMaclaEvents } });
+  const at = time => officialSnapshotEvents("fetchMaclaEvents", {
+    path, now: new Date("2026-12-18T" + time + ":00-08:00"), maxAgeHours: 8,
+  });
+  assert.deepEqual(at("01:00").map(event => event.date), Array(3).fill("2026-12-18"));
+  assert.ok(at("01:00").every(event => event.displayDate === "Fri, Dec 18" && !event.snapshotWindow));
+  assert.deepEqual(at("02:01").map(event => event.title), ["Threads of Identity", "Gallery exhibition"]);
+  assert.deepEqual(at("03:01").map(event => event.title), ["Threads of Identity"]);
+  data.sources.fetchMaclaEvents.events[1].snapshotWindow.start = "invalid";
+  assert.throws(() => inspectOfficialEventSnapshot(data), /malformed/);
 });
 
 test("every caller consumes official snapshots without an opt-in flag and preserves output on invalid inputs", (t) => {

@@ -945,6 +945,7 @@ test("SVLG uses the calendar occurrence, preserving unknown hours and refusing m
   assert.throws(() => parseSvlgCalendar(card.replace('18 Nov', '31 Nov')), /valid/);
   assert.throws(() => parseSvlgCalendar(card.replace('18 Nov', '18 Dec')), /valid/);
   assert.throws(() => parseSvlgCalendar('<html>upstream error</html>'), /no recognizable/);
+  assert.throws(() => parseSvlgCalendar('<meta content="0;/.well-known/sgcaptcha/?r=x">'), /upstream CAPTCHA challenge/);
 });
 
 test("SVLG preserves an address in its venue span rather than a speaker's city", async () => {
