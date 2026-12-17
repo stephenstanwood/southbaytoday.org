@@ -9412,6 +9412,12 @@ const CORRECTIONS = [
     copyReplacements: [[
       /^Performers: Morgan Balfour \(soprano\) and Melinda Lee Masur \(piano\) With lecture by Nicholas Chong \(Rutgers University\) Program -- Lieder by Beethoven: Gellert Lieder, op\.$/,
       "With Melinda Lee Masur on piano, soprano Morgan Balfour sings Beethoven's Gellert Lieder, Op. 48, and two other songs. Nicholas Chong gives a lecture.",
+    ], [
+      // The program lists Chong's lecture with the music. Only coffee and
+      // the open house are scheduled afterward. Repair retained copies too.
+      // https://americanbeethovensociety.org/event/noontime-concert/
+      /and two other songs\. A lecture by Nicholas Chong follows\.$/,
+      "and two other songs. Nicholas Chong gives a lecture.",
     ]],
   },
   // The open house starts at 1 PM. The free performance begins at 2 PM.

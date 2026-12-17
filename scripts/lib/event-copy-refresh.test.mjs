@@ -85,6 +85,19 @@ test("trimmed introductions preserve audience cues in the description on the nex
   }
 });
 
+test("the February 4 Beethoven program keeps the lecture without assigning it a time", () => {
+  const { event, cached } = talksAndFamilyPrograms.find(row => row.event.venue === "Beethoven Center");
+  const stale = event.description.replace("Nicholas Chong gives a lecture.", "A lecture by Nicholas Chong follows.");
+  for (const blurb of [stale, cached]) {
+    const retained = applyVerifiedEventFacts({ ...event, description: stale, blurb });
+    const result = polishReviewedEventCopy(retained);
+    assert.deepEqual(result, { ...event, blurb: event.description });
+    assert.deepEqual(applyVerifiedEventFacts(result), result);
+  }
+  const later = { ...event, date: "2027-02-05", description: stale, blurb: stale };
+  assert.deepEqual(applyVerifiedEventFacts(later), later);
+});
+
 test("Quarry Park keeps the age rules and deadline when registration closes", () => {
   const { event, cached, reviewed } = talksAndFamilyPrograms.find(row => row.event.venue === "Quarry Park");
   const fresh = applyVerifiedEventFacts({ ...event, blurb: cached, registration: "required" });

@@ -16492,7 +16492,6 @@ const REVIEWED_PREVIEW_PAIRS = [
     registration: "none", date: "2027-02-04", time: "12:00 PM",
     blurb: "Hear soprano Morgan Balfour sing Beethoven's \"Gellert Lieder,\" Op. 48, with pianist Melinda Lee Masur, then catch a lecture by Nicholas Chong.",
     description: "With Melinda Lee Masur on piano, soprano Morgan Balfour sings Beethoven's \"Gellert Lieder,\" Op. 48, and two other songs. Nicholas Chong gives a lecture.",
-    revisedDescription: "With Melinda Lee Masur on piano, soprano Morgan Balfour sings Beethoven's \"Gellert Lieder,\" Op. 48, and two other songs. A lecture by Nicholas Chong follows.",
   },
   {
     source: "City Newsletter", venue: "Sunnyvale Senior Center", title: "Senior Center Book Group: Factfulness",
