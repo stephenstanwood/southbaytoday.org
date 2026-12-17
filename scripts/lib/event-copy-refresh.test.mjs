@@ -7,6 +7,7 @@ import test from "node:test";
 import { cleanTitle, isPublicEvent, polishAttendanceNote, polishDescription, registrationAtPublication } from "../generate-events.mjs";
 import { isTitleOnlyDescription, polishReviewedEventCopy } from "../../src/lib/south-bay/eventCopyEdits.mjs";
 import { registrationFromBiblioCommons, registrationFromInstructions, walkUpSupportedByEventText } from "../../src/lib/south-bay/eventFilters.mjs";
+import { classifyAudienceAge } from "../../src/lib/south-bay/audienceAge.mjs";
 import { eventBlurbCacheKey } from "../../src/lib/south-bay/eventBlurbs.mjs";
 import { eventSlugBase } from "../../src/lib/south-bay/eventSlug.ts";
 import { applyVerifiedEventFacts, eventCopyFactConflict } from "../../src/lib/south-bay/eventSourceFacts.mjs";
@@ -19,7 +20,8 @@ const libraryPrograms = JSON.parse(readFileSync(new URL("./fixtures/reviewed-eve
 const december17Sessions = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-library-sessions.json", import.meta.url)));
 const outingsAndPerformances = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-outings-and-performances.json", import.meta.url)));
 const marketsAndPrograms = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-markets-and-programs.json", import.meta.url)));
-const december17Listings = [...libraryAndCampus, ...workshopsAndPerformances, ...libraryPrograms, ...december17Sessions, ...outingsAndPerformances, ...marketsAndPrograms];
+const talksAndFamilyPrograms = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-talks-and-family-programs.json", import.meta.url)));
+const december17Listings = [...libraryAndCampus, ...workshopsAndPerformances, ...libraryPrograms, ...december17Sessions, ...outingsAndPerformances, ...marketsAndPrograms, ...talksAndFamilyPrograms];
 for (const { event, reviewed, cached = event.blurb } of [...decemberWorkshops, ...december17Listings]) {
   test("preserve attendance and visible details after refresh for " + event.title + (event.time ? " at " + event.time : ""), () => {
     const expected = { ...event, ...reviewed };
@@ -61,13 +63,13 @@ test("holiday gift limits, workshop translations and changed schedules survive c
 });
 
 test("December 17 previews follow current program details and booking notes", () => {
-  for (const { event, reviewed } of december17Listings) {
+  for (const { event, reviewed, alternateRegistration } of december17Listings) {
     const expected = { ...event, ...reviewed };
     const refreshed = polishReviewedEventCopy(applyVerifiedEventFacts(event));
     assert.deepEqual(registrationAtPublication(refreshed, Date.parse("2026-12-17T09:01:00Z")), expected);
     for (const change of [
       { description: "The program has changed. " + event.description },
-      { blurb: "Updated preview." }, { registration: event.registration === "required" ? "closed" : "required" },
+      { blurb: "Updated preview." }, { registration: alternateRegistration ?? (event.registration === "required" ? "closed" : "required") },
       ...(event.virtual ? [{ virtual: false }] : []),
       ...(event.attendanceStatus ? [{ attendanceStatus: null }] : []),
     ]) {
@@ -75,6 +77,22 @@ test("December 17 previews follow current program details and booking notes", ()
       assert.deepEqual(polishReviewedEventCopy(updated), updated);
     }
   }
+});
+
+test("trimmed introductions preserve audience cues in the description on the next refresh", () => {
+  for (const { event, reviewed } of talksAndFamilyPrograms) {
+    assert.equal(classifyAudienceAge({ ...event, ...reviewed }), classifyAudienceAge(event), event.title);
+  }
+});
+
+test("Quarry Park keeps the age rules and deadline when registration closes", () => {
+  const { event, cached, reviewed } = talksAndFamilyPrograms.find(row => row.event.venue === "Quarry Park");
+  const fresh = applyVerifiedEventFacts({ ...event, blurb: cached, registration: "required" });
+  const before = polishReviewedEventCopy(fresh);
+  assert.deepEqual(before, { ...event, ...reviewed, registration: "required" });
+  const published = registrationAtPublication(before, Date.parse("2026-12-17T09:01:00Z"));
+  assert.deepEqual(published, { ...event, ...reviewed });
+  assert.deepEqual(applyVerifiedEventFacts(published), published);
 });
 
 test("market and game previews preserve alternate venues, special dates and revised matchups", () => {
@@ -1444,7 +1462,16 @@ audits.push(libraryCraftsAndBooks);
 const libraryAndHolidayPrograms = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-library-and-holiday-programs.json", import.meta.url)));
 audits.push(libraryAndHolidayPrograms);
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-winter-playdates.json", import.meta.url))));
-audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-museum-programs.json", import.meta.url))));
+const museumPrograms = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-museum-programs.json", import.meta.url)));
+audits.push(museumPrograms);
+
+// The admission tests replay one newsletter description per museum event.
+// Exercise the title separately, using the same captured occurrence.
+const jackFrost = museumPrograms.cases.find(row => row.events[0].title.includes("Here Comes Jack Frost"));
+audits.push({ cases: [{
+  source: jackFrost.source, events: jackFrost.events, field: "title",
+  refreshed: jackFrost.events[0].title, reviewed: "All-Ages Storytime: Here Comes Jack Frost",
+}] });
 
 test("library and holiday edits preserve signup instructions, URLs and other publishers' copy", () => {
   for (const { events, source, field, refreshed, reviewed, requiresText } of libraryAndHolidayPrograms.cases) {
