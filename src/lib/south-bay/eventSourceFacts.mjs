@@ -81,6 +81,7 @@ const SUNNYVALE_DECEMBER_ACTIVITIES = "https://content.govdelivery.com/accounts/
 const SUNNYVALE_EASYTECH_BULLETIN = "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/434ddd6";
 const NUMU_FESTIVE_NIGHT_ADMISSION = "$5 general admission. Free for NUMU members, Los Gatos residents, and guests under 18.";
 const SAMARA_JOY_PROGRAM = "https://sanjosejazz.org/events/an-evening-with-samara-joy/";
+const DRUPALLERS_COPY = "Drop in online for free help with Drupal, Stanford Sites, or other website questions. A personal or Stanford Zoom login is required.";
 const JURASSIC_QUEST_COPY = "See life-size dinosaurs, dig for fossils, and build with bricks at the Santa Clara County Fairgrounds. Choose an entry time when buying tickets.";
 const MAX_AMINI_EARLY_TICKETS = "https://www.ticketmaster.com/max-amini-live-in-san-jose-san-jose-california-02-26-2027/event/1C00658492ED9857";
 const MAX_AMINI_LATE_TICKETS = "https://www.ticketmaster.com/max-amini-live-in-san-jose-san-jose-california-02-26-2027/event/1C00658DBC35A5DF";
@@ -11738,8 +11739,8 @@ const CORRECTIONS = [
     date, url: "https://events.stanford.edu/event/drupallers-drop-in-web-help-q1-fy2027",
     facts: {
       category: "education", venue: "Online", address: "", virtual: true, cost: "free",
-      description: "Drop in online for free help with Drupal or Stanford Sites. You can also ask other website questions. A personal or Stanford Zoom login is required.",
-      blurb: "Join an online drop-in session for help with Drupal, Stanford Sites, and other website questions.",
+      description: DRUPALLERS_COPY,
+      blurb: DRUPALLERS_COPY,
     },
   })),
   // The Heritage Theatre page supports Steve Perry solo work, not touring

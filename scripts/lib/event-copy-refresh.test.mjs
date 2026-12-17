@@ -21,7 +21,8 @@ const december17Sessions = JSON.parse(readFileSync(new URL("./fixtures/reviewed-
 const outingsAndPerformances = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-outings-and-performances.json", import.meta.url)));
 const marketsAndPrograms = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-markets-and-programs.json", import.meta.url)));
 const talksAndFamilyPrograms = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-talks-and-family-programs.json", import.meta.url)));
-const december17Listings = [...libraryAndCampus, ...workshopsAndPerformances, ...libraryPrograms, ...december17Sessions, ...outingsAndPerformances, ...marketsAndPrograms, ...talksAndFamilyPrograms];
+const classesAndShows = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-classes-and-shows.json", import.meta.url)));
+const december17Listings = [...libraryAndCampus, ...workshopsAndPerformances, ...libraryPrograms, ...december17Sessions, ...outingsAndPerformances, ...marketsAndPrograms, ...talksAndFamilyPrograms, ...classesAndShows];
 for (const { event, reviewed, cached = event.blurb } of [...decemberWorkshops, ...december17Listings]) {
   test("preserve attendance and visible details after refresh for " + event.title + (event.time ? " at " + event.time : ""), () => {
     const expected = { ...event, ...reviewed };
@@ -80,8 +81,38 @@ test("December 17 previews follow current program details and booking notes", ()
 });
 
 test("trimmed introductions preserve audience cues in the description on the next refresh", () => {
-  for (const { event, reviewed } of talksAndFamilyPrograms) {
+  for (const { event, reviewed } of [...talksAndFamilyPrograms, ...classesAndShows]) {
     assert.equal(classifyAudienceAge({ ...event, ...reviewed }), classifyAudienceAge(event), event.title);
+  }
+});
+
+test("classes and shows keep revised fees, room details and access instructions", () => {
+  for (const { event, reviewed } of classesAndShows) {
+    const retained = { ...event, ...reviewed };
+    assert.deepEqual(polishReviewedEventCopy(applyVerifiedEventFacts(retained)), retained);
+  }
+  // Both the card and the detail page show the attendance note. Use it
+  // once, and leave new signup or admission instructions alone.
+  for (const { event, reviewed } of classesAndShows.filter(({ event }) =>
+    ["STEAM Lab Saturday: Diffusion Art!", "Getting Started with Genealogy - Genealogy Toolbox Class",
+      "Tech at Nite: Snowed In Party"].includes(event.title))) {
+    assert.ok(reviewed.description.includes(event.attendanceNote));
+    assert.ok(!reviewed.blurb.includes(event.attendanceNote));
+    for (const attendanceNote of [undefined, "Check the revised instructions before attending."]) {
+      const changed = { ...event, attendanceNote };
+      assert.deepEqual(polishReviewedEventCopy(changed), changed);
+    }
+  }
+  for (const [title, before, after] of [
+    ["Locked in: Teen Finals Study Space!", "first floor", "second floor"],
+    ["3D Printing One-on-One Appointment", "first and third Saturdays", "second and fourth Saturdays"],
+    ["Baking Demonstration: Brown Butter Chocolate Chip Cookies", "$5.15", "$7.25"],
+    ["Drupallers Drop-in Web Help", "A personal or Stanford Zoom login", "A Stanford Zoom login"],
+  ]) {
+    const { event } = classesAndShows.find(row => row.event.title === title);
+    const updated = { ...event, description: event.description.replace(before, after) };
+    assert.notEqual(updated.description, event.description);
+    assert.deepEqual(polishReviewedEventCopy(updated), updated);
   }
 });
 
