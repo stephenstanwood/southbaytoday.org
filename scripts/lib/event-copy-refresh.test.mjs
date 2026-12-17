@@ -17,7 +17,8 @@ const libraryAndCampus = JSON.parse(readFileSync(new URL("./fixtures/reviewed-ev
 const workshopsAndPerformances = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-workshops-and-performances.json", import.meta.url)));
 const libraryPrograms = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-library-programs.json", import.meta.url)));
 const december17Sessions = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-library-sessions.json", import.meta.url)));
-const december17Listings = [...libraryAndCampus, ...workshopsAndPerformances, ...libraryPrograms, ...december17Sessions];
+const outingsAndPerformances = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-outings-and-performances.json", import.meta.url)));
+const december17Listings = [...libraryAndCampus, ...workshopsAndPerformances, ...libraryPrograms, ...december17Sessions, ...outingsAndPerformances];
 for (const { event, reviewed, cached = event.blurb } of [...decemberWorkshops, ...december17Listings]) {
   test("preserve attendance and visible details after refresh for " + event.title + (event.time ? " at " + event.time : ""), () => {
     const expected = { ...event, ...reviewed };
@@ -69,6 +70,43 @@ test("December 17 previews follow current program details and booking notes", ()
       ...(event.virtual ? [{ virtual: false }] : []),
       ...(event.attendanceStatus ? [{ attendanceStatus: null }] : []),
     ]) {
+      const updated = { ...event, ...change };
+      assert.deepEqual(polishReviewedEventCopy(updated), updated);
+    }
+  }
+});
+
+test("outings and performances keep revised routes, lineups and ticket instructions", () => {
+  for (const { event, reviewed } of outingsAndPerformances) {
+    const retained = { ...event, ...reviewed };
+    assert.deepEqual(applyVerifiedEventFacts(retained), retained);
+    for (const change of [
+      { venue: "A new location" }, { source: "Another source" }, { blurb: undefined },
+      { description: event.description + " Check the organizer's page for updates." },
+    ]) {
+      const updated = { ...event, ...change };
+      assert.deepEqual(polishReviewedEventCopy(updated), updated);
+    }
+  }
+  for (const [title, from, to] of [
+    ["Wonders of Cherry Springs", "Greg Azevedo", "a new guide"],
+    ["Explorer Hike: Winter in Rancho", "Lower Meadow", "Upper Meadow"],
+    ["International Guitar Night", "Jim Kimo West", "a guest guitarist"],
+    ["A Chanticleer Christmas", "through the concert page", "at the door"],
+    ["The Snow Queen (Bayer Ballet)", "6:00 p.m.", "5:30 p.m."],
+  ]) {
+    const { event } = outingsAndPerformances.find(row => row.event.title === title);
+    const updated = { ...event, description: event.description.replace(from, to) };
+    assert.notEqual(updated.description, event.description);
+    assert.deepEqual(polishReviewedEventCopy(updated), updated);
+  }
+});
+
+test("a different showtime never inherits a preview for a specific performance", () => {
+  for (const { event } of outingsAndPerformances.filter(row =>
+    row.event.title.startsWith("New Works Fest:") || row.event.title.startsWith("A Chanticleer Christmas")
+    || row.event.title === "iSing's Holiday Concert" || row.event.title.startsWith("Whose Live Anyway?"))) {
+    for (const change of [{ date: "2027-06-19" }, { time: "9:15 PM" }]) {
       const updated = { ...event, ...change };
       assert.deepEqual(polishReviewedEventCopy(updated), updated);
     }
