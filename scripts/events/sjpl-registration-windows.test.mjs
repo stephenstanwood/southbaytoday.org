@@ -41,6 +41,51 @@ const cases = [
   [workshops[1], "required", "2026-12-16T20:00:00.000Z", "Reserve ahead"],
 ];
 
+test("the December 17 and 19 waitlists use the library's published windows while regular seats are full", async () => {
+  // Gateway registration fields and the public event pages' registrationWindow on December 17.
+  for (const [id, title, venue, start, end, registrationEnd, cutoff, note, existing] of [
+    ["6a3dafd3c52cdc3600eceb7a", "Mahjong Club", "Seven Trees Library",
+      "2026-12-17T10:00", "2026-12-17T12:00", { windowType: "EVENT_START", unit: "hours", ordinal: 1 },
+      "2026-12-17T10:00:00", "The waitlist closes at 10 AM on December 17.", "The library allows drop-ins if space is available."],
+    ["6ad7ea60ebad22004546bd06", "3D Printing One-on-One Appointment", "West Valley Library",
+      "2026-12-19T12:30", "2026-12-19T14:30", { windowType: "RELATIVE", unit: "days", ordinal: 1 },
+      "2026-12-18T00:00:00", "The waitlist closes at midnight between December 17 and 18.", ""],
+  ]) {
+    const event = {
+      id, registrationClosed: true, isFull: false, numberWaitlistRegistered: 11,
+      definition: { title, start, end, registrationInfo: { provider: "BIBLIO_EVENTS", waitlistEnabled: true, registrationEnd } },
+    };
+    const now = new Date("2026-12-17T09:01:51Z");
+    const slot = biblioEventOccurrence(event, now);
+    const deadline = new Date(cutoff + "-08:00");
+    const derive = (record, at = now, options) =>
+      deriveBiblioRegistration(record, slot.start, slot.end, at, "sjpl", options);
+    const feed = await derive(event);
+    assert.deepEqual(feed, { registration: "full", registrationClosesBy: deadline.toISOString() });
+    const row = { ...slot.fields, ...feed, source: "San Jose Public Library", id: "sjpl-" + id, venue, title,
+      description: "Registration is required.", ...(existing ? { attendanceNote: existing } : {}) };
+    const full = registrationAtPublication(row, +deadline - 1);
+    assert.equal(full.attendanceNote, [note, existing].filter(Boolean).join(" "));
+    assert.equal(registrationLabel(full), "Registration full");
+    assert.deepEqual(registrationAtPublication(full, +deadline - 1), full);
+    assert.equal((await derive(event, deadline)).registration, "closed");
+    const retained = registrationAtPublication(full, +deadline);
+    assert.equal(retained.registration, "closed");
+    assert.doesNotMatch(retained.attendanceNote || "", /waitlist closes/);
+    if (existing) assert.ok(retained.attendanceNote.endsWith(existing));
+    for (const change of [{ id: "other" }, { numberWaitlistRegistered: 0 }]) {
+      assert.equal((await derive({ ...event, ...change })).registration, "closed");
+    }
+    const revised = structuredClone(event);
+    revised.definition.registrationInfo.registrationEnd.ordinal = 2;
+    assert.equal((await derive(revised)).registration, "closed");
+    const ended = { sjplWindowSnapshots: { [id]: { event: { status: "ENDED", window_end: cutoff } } } };
+    assert.equal((await derive(event, now, ended)).registration, "closed");
+    const changed = { ...row, attendanceNote: "Call to confirm.", registrationClosesBy: "2026-12-17T23:30:00Z" };
+    assert.deepEqual(registrationAtPublication(changed, +now), changed);
+  }
+});
+
 test("printing and animation booking panels resolve only their own waitlist warnings", () => {
   const warning = "Check the library’s event page to see whether you can still register or join the waitlist.";
   const limit = "One appointment per month per person. ";

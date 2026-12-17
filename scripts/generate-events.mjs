@@ -72,6 +72,8 @@ import {
   libraryDetailsAtPublication,
   libraryEventCategory,
   libraryEventDetails,
+  reviewedSjplWaitlist,
+  SJPL_WAITLIST_WARNING,
 } from "./lib/library-event-details.mjs";
 import { stripHtml } from "./lib/event-html.mjs";
 import { paloAltoPlayersTicketSource, paloAltoPlayersOccurrence } from "./lib/palo-alto-players-events.mjs";
@@ -6768,11 +6770,13 @@ export async function deriveBiblioRegistration(ev, start, end, now, libraryId, o
   const hasEarlyBiblioCutoff = (registration === REGISTRATION_REQUIRED || registration === REGISTRATION_FULL)
     && info?.provider === "BIBLIO_EVENTS" && info.waitlistEnabled === true
     && closesBy && closesBy < start;
-  if (hasEarlyBiblioCutoff || (registration === REGISTRATION_CLOSED && needsBiblioWaitlistCheck(ev))) {
+  const checkWaitlist = registration === REGISTRATION_CLOSED && needsBiblioWaitlistCheck(ev);
+  if (hasEarlyBiblioCutoff || checkWaitlist) {
     // Alviso's robotics workshop has an earlier cutoff in the gateway
     // settings. The library's resolved signup window stays open until the
     // workshop starts, whether a regular seat or the waitlist is available.
-    const window = await fetchRegistrationWindow({ libraryId, eventId: ev.id }, options);
+    const window = await fetchRegistrationWindow({ libraryId, eventId: ev.id }, options)
+      ?? (libraryId === "sjpl" && checkWaitlist ? reviewedSjplWaitlist(ev, start, closesBy) : null);
     if (window?.status === "ACTIVE") {
       if (registration === REGISTRATION_CLOSED) registration = REGISTRATION_FULL;
       closesBy = window.closesBy;
@@ -6881,7 +6885,7 @@ async function fetchBiblioEvents(libraryId, libraryName, cityMapper, windowOptio
           details.attendanceStatus = attendanceStatus;
           details.attendanceNote = [
             details.attendanceNote,
-            "Check the library’s event page to see whether you can still register or join the waitlist.",
+            SJPL_WAITLIST_WARNING,
           ].filter(Boolean).join(" ");
         }
 
@@ -6935,7 +6939,7 @@ async function fetchBiblioEvents(libraryId, libraryName, cityMapper, windowOptio
 }
 
 async function fetchSjplEvents() {
-  console.log("  SJPL registration: using the public feed only. Waitlist deadlines are unverified.");
+  console.log("  SJPL registration: using the public feed and reviewed signup windows.");
   return fetchBiblioEvents("sjpl", "San Jose Public Library", () => "san-jose");
 }
 

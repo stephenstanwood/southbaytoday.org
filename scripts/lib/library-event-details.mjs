@@ -412,6 +412,47 @@ const CUPERTINO_CLUB_SIGNUPS = new Map([
   ["2026-12-30/sccl-6afe0a7c8b254c003ada4dbf", "Register in person at the Children's Reference Desk beginning December 1."],
 ]);
 
+export const SJPL_WAITLIST_WARNING = "Check the library’s event page to see whether you can still register or join the waitlist.";
+
+// On Dec 17 both public pages showed "Registration full", a Join waitlist
+// button and an ACTIVE registrationWindow. The gateway's registrationClosed
+// refers to regular seats. Mahjong's waitlist runs an hour longer.
+const SJPL_WAITLISTS = new Map([
+  // https://sjpl.bibliocommons.com/v2/events/6a3dafd3c52cdc3600eceb7a
+  ["6a3dafd3c52cdc3600eceb7a", {
+    title: "Mahjong Club", venue: "Seven Trees Library", start: "2026-12-17T10:00",
+    feedCutoff: "2026-12-17T09:00", windowEnd: "2026-12-17T10:00:00",
+    note: "The waitlist closes at 10 AM on December 17.",
+  }],
+  // https://sjpl.bibliocommons.com/v2/events/6ad7ea60ebad22004546bd06
+  ["6ad7ea60ebad22004546bd06", {
+    title: "3D Printing One-on-One Appointment", venue: "West Valley Library", start: "2026-12-19T12:30",
+    feedCutoff: "2026-12-18T00:00", windowEnd: "2026-12-18T00:00:00",
+    note: "The waitlist closes at midnight between December 17 and 18.",
+  }],
+]);
+
+export function reviewedSjplWaitlist(event, start, closesBy) {
+  const rule = SJPL_WAITLISTS.get(event.id);
+  if (!rule || event.definition?.title !== rule.title || +start !== +parseDatePT(rule.start)
+      || +closesBy !== +parseDatePT(rule.feedCutoff)) return null;
+  return { status: "ACTIVE", closesBy: parseDatePT(rule.windowEnd) };
+}
+
+function showWaitlist(event, nowMs) {
+  if (!event.id?.startsWith("sjpl-")) return event;
+  const rule = SJPL_WAITLISTS.get(event.id.slice(5));
+  if (!rule || event.registration !== "full" || event.attendanceStatus
+      || event.title !== rule.title || event.venue !== rule.venue
+      || event.date !== rule.start.slice(0, 10) || event.time !== displayTime(parseDatePT(rule.start))
+      || event.registrationClosesBy !== parseDatePT(rule.windowEnd).toISOString()) return event;
+  const note = (event.attendanceNote || "").replace(rule.note, "").trim();
+  if (/\b(?:waitlist|registration (?:has )?(?:closed|reopened))\b/i.test(note + " " + event.description)) return event;
+  const closed = nowMs >= Date.parse(event.registrationClosesBy);
+  const message = closed ? rule.note.replace("closes", "closed") : rule.note;
+  return { ...event, registration: closed ? "closed" : "full", attendanceNote: [message, note].filter(Boolean).join(" ") };
+}
+
 // These public signup panels close before the event. Other library timestamps
 // can be upper bounds for a series, so only display the verified windows.
 // https://sjpl.bibliocommons.com/v2/events/6b04cf823d5323298876772e
@@ -420,6 +461,8 @@ const EARLY_SIGNUPS = new Map([
   ["sjpl-6b04cf823d5323298876772e", {
     date: "2026-12-18", time: "4:00 PM", venue: "King Library", title: "AI Tech Night for Families",
     cutoff: "2026-12-17T08:00:00.000Z", when: "at midnight between December 16 and 17",
+    // On Dec 17 the public panel confirmed registration had ended, with no waitlist option.
+    waitlistClosed: true,
     original: "Registration is required.", note: "",
   }],
   ["sjpl-691e381d06078d360078c464", {
@@ -441,32 +484,39 @@ const EARLY_SIGNUPS = new Map([
 function showEarlySignup(event, nowMs) {
   const rule = EARLY_SIGNUPS.get(event.id);
   if (!rule || event.date !== rule.date || event.time !== rule.time || event.venue !== rule.venue
-      || event.title !== rule.title || event.registration !== "required" || event.attendanceStatus
+      || event.title !== rule.title || event.registration !== "required"
       || (event.registrationClosesBy !== rule.cutoff
         && (!rule.feedCutoff || event.registrationClosesBy !== rule.feedCutoff))) return event;
+  const closed = nowMs >= Date.parse(rule.cutoff);
+  // A refresh adds this warning when the feed cannot resolve a waitlist.
+  // Never clear a different warning or infer a waitlist closure from time alone.
+  const verifiedClosure = closed && rule.waitlistClosed && event.attendanceStatus === "needs-confirmation"
+    && event.attendanceNote?.replace("'", "’") === SJPL_WAITLIST_WARNING;
+  if (event.attendanceStatus && !verifiedClosure) return event;
   const deadline = "Registration closes " + rule.when + ".";
   const reviewed = rule.note ? rule.note.replace(rule.original, deadline) : deadline;
   const retained = event.attendanceNote === reviewed;
   const original = retained ? deadline : rule.original;
-  if (!retained && (event.attendanceNote || "") !== rule.note) return event;
+  if (!retained && !verifiedClosure && (event.attendanceNote || "") !== rule.note) return event;
   if (!event.description.includes(original)
-      || /\b(?:deadline|registration (?:closes|ends|has reopened)|walk-ins?|waitlist)\b/i.test(event.description.replace(original, ""))) return event;
+      || /\b(?:deadline|registration (?:closes|ends|has reopened|is (?:now )?open)|walk-ins?|waitlist)\b/i.test(event.description.replace(original, ""))) return event;
 
-  const closed = nowMs >= Date.parse(rule.cutoff);
   const message = closed ? "Registration closed " + rule.when + "." : deadline;
-  return {
+  const listing = {
     ...event,
     registration: closed ? "closed" : "required",
     registrationClosesBy: rule.cutoff,
     description: event.description.replace(original, message),
     attendanceNote: reviewed.replace(deadline, message),
   };
+  if (verifiedClosure) delete listing.attendanceStatus;
+  return listing;
 }
 
 export function libraryDetailsAtPublication(event, nowMs) {
   const listing = groupLibraryInstructions(event, nowMs);
   return listing.source === "San Jose Public Library" && !listing.virtual && listing.description
-    ? showEarlySignup(listing, nowMs) : listing;
+    ? showWaitlist(showEarlySignup(listing, nowMs), nowMs) : listing;
 }
 
 function groupLibraryInstructions(event, nowMs) {

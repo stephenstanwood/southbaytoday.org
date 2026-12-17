@@ -91,6 +91,41 @@ test("King and Vineland show the verified early signup cutoffs on fresh and reta
   }
 });
 
+test("King's confirmed closure replaces only the expired signup warning from the library feed", async () => {
+  const fixture = new URL("../lib/fixtures/reviewed-event-copy-2026-12-15-library-dates-and-shows.json", import.meta.url);
+  const id = "6b04cf823d5323298876772e";
+  const copy = JSON.parse(readFileSync(fixture)).cases.find(entry =>
+    entry.field === "description" && entry.events.some(event => event.id === "sjpl-" + id));
+  const cutoff = Date.parse("2026-12-17T00:00:00-08:00");
+  const feed = await deriveBiblioRegistration({
+    id, definition: { registrationInfo: {
+      provider: "BIBLIO_EVENTS", waitlistEnabled: true,
+      registrationEnd: { windowType: "RELATIVE", unit: "days", ordinal: 1, time: null },
+    } },
+  }, new Date("2026-12-18T16:00:00-08:00"), new Date("2026-12-18T17:30:00-08:00"), new Date(cutoff), "sjpl");
+  assert.equal(feed.attendanceStatus, "needs-confirmation");
+  const warning = "Check the library’s event page to see whether you can still register or join the waitlist.";
+  const fresh = polishReviewedEventCopy({
+    ...copy.events[0], source, description: copy.refreshed, ...feed, attendanceNote: warning,
+  });
+  const closed = registrationAtPublication(fresh, cutoff);
+  assert.equal(closed.registration, "closed");
+  assert.equal(closed.attendanceStatus, undefined);
+  assert.equal(closed.attendanceNote, "Registration closed at midnight between December 16 and 17.");
+  assert.ok(closed.description.endsWith(closed.attendanceNote));
+  assert.deepEqual(registrationAtPublication(closed, cutoff + 1), closed);
+  assert.deepEqual(registrationAtPublication({ ...fresh, attendanceNote: warning.replace("’", "'") }, cutoff), closed);
+  assert.deepEqual(registrationAtPublication(fresh, cutoff - 1), fresh);
+  for (const change of [
+    { id: "other" }, { registrationClosesBy: "2026-12-17T09:00:00.000Z" },
+    { attendanceNote: "Call to join the waitlist." }, { registration: "full" },
+    { description: fresh.description + " Registration has reopened." },
+  ]) {
+    const changed = { ...fresh, ...change };
+    assert.deepEqual(registrationAtPublication(changed, cutoff + 1), changed);
+  }
+});
+
 test("Alum Rock volunteer signup closes at the library's published midnight cutoff on fresh and retained rows", async () => {
   const fixture = new URL("../lib/fixtures/reviewed-event-copy-2026-12-16-library-crafts-and-books.json", import.meta.url);
   const id = "69556c831e64afd01e51af5b";
