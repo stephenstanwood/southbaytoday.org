@@ -269,9 +269,14 @@ function heritageAdmission(event) {
 
 // The university calendar sometimes omits price and address. Keep any
 // explicit offer or entrance and link to the dated Athletics ticket page.
-function scuHomeGameFacts(event, url) {
+// For the six basketball games with a disputed finish, the campus RSS
+// lists two hours and Athletics lists 75 or 90 minutes. Keep the tipoff,
+// clearing only the exact conflicting block while the feed still uses it.
+// https://events.scu.edu/live/rss/events
+function scuHomeGameFacts(event, url, tipoff, calendarEnd) {
   return {
     url,
+    ...(tipoff && event.time === tipoff && event.endTime === calendarEnd ? { endTime: null } : {}),
     ...(!event.address ? { address: "500 El Camino Real, Santa Clara" } : {}),
     ...(!event.cost && !event.costNote ? { cost: "paid" } : {}),
   };
@@ -955,7 +960,7 @@ const CORRECTIONS = [
     matches: event => event.time === "8:00 PM"
       && (event.url === "https://events.scu.edu/bronco-athletics/event/525204-santa-clara-university-mens-basketball-vs-san"
         || event.url === SCU_USF_TICKETS),
-    facts: event => scuHomeGameFacts(event, SCU_USF_TICKETS),
+    facts: event => scuHomeGameFacts(event, SCU_USF_TICKETS, "8:00 PM", "10:00 PM"),
     copyReplacements: [[/\bJanuary 7, at 7:00 PM(?= at the Leavey Center\b)/i, "January 7, at 8:00 PM"]],
   },
   // The library lists this January occurrence separately, but its English
@@ -3010,17 +3015,18 @@ const CORRECTIONS = [
     ["2026-11-28", "525213-santa-clara-university-mens-basketball-vs-utah", "santa-clara-mens-basketball-vs-utah-tech-l93udr"],
     ["2026-12-02", "525212-santa-clara-university-mens-basketball-vs-fresno", "santa-clara-mens-basketball-vs-fresno-state-0shd8h"],
     ["2026-12-03", "525253-santa-clara-university-womens-basketball-vs-san", "santa-clara-womens-basketball-vs-san-diego-state-5agcuo"],
-    ["2026-12-21", "525249-santa-clara-university-womens-basketball-vs", "santa-clara-womens-basketball-vs-montana-state-xrymg5"],
-    ["2026-12-28", "525248-santa-clara-university-womens-basketball-vs", "santa-clara-womens-basketball-vs-dominican-zfrudb"],
-    ["2026-12-29", "525206-santa-clara-university-mens-basketball-vs", "santa-clara-mens-basketball-vs-dominican-pt2v0v"],
-    ["2027-01-02", "525246-santa-clara-university-womens-basketball-vs", "santa-clara-womens-basketball-vs-portland-yb3ids"],
-  ].map(([date, calendarPath, ticketPath]) => {
+    ["2026-12-21", "525249-santa-clara-university-womens-basketball-vs", "santa-clara-womens-basketball-vs-montana-state-xrymg5", "1:00 PM", "3:00 PM"],
+    ["2026-12-28", "525248-santa-clara-university-womens-basketball-vs", "santa-clara-womens-basketball-vs-dominican-zfrudb", "7:00 PM", "9:00 PM"],
+    ["2026-12-29", "525206-santa-clara-university-mens-basketball-vs", "santa-clara-mens-basketball-vs-dominican-pt2v0v", "5:00 PM", "7:00 PM"],
+    ["2027-01-02", "525246-santa-clara-university-womens-basketball-vs", "santa-clara-womens-basketball-vs-portland-yb3ids", "1:00 PM", "3:00 PM"],
+    ["2027-01-09", "525244-santa-clara-university-womens-basketball-vs-lmu-", "santa-clara-womens-basketball-vs-lmu-fngftj", "1:00 PM", "3:00 PM"],
+  ].map(([date, calendarPath, ticketPath, tipoff, calendarEnd]) => {
     const url = `https://scubroncos.scu.edu/events/${ticketPath}`;
     return {
       date,
       url,
       aliasUrls: [`https://events.scu.edu/bronco-athletics/event/${calendarPath}`],
-      facts: event => scuHomeGameFacts(event, url),
+      facts: event => scuHomeGameFacts(event, url, tipoff, calendarEnd),
     };
   }),
   // The Chorale's concert and box-office pages confirm both performances

@@ -761,11 +761,11 @@ test("Santa Clara's January 7 game uses the verified tipoff in the campus descri
   };
   const fixed = applyVerifiedEventFacts(game);
   assert.deepEqual(fixed, {
-    ...game, description: game.description.replace("7:00 PM", "8:00 PM"),
+    ...game, endTime: null, description: game.description.replace("7:00 PM", "8:00 PM"),
     url: "https://scubroncos.scu.edu/events/santa-clara-mens-basketball-vs-san-francisco-xntoyc",
     address: "500 El Camino Real, Santa Clara", cost: "paid",
   });
-  const updated = { ...game, cost: "low", costNote: "$10", address: "New entrance", description: "Doors open at 7:00 PM at the Leavey Center." };
+  const updated = { ...game, endTime: "9:15 PM", cost: "low", costNote: "$10", address: "New entrance", description: "Doors open at 7:00 PM at the Leavey Center." };
   assert.deepEqual(applyVerifiedEventFacts(updated), { ...updated, url: fixed.url });
   assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
   for (const other of [
@@ -5594,12 +5594,13 @@ test("Saratoga holiday dates retain the city's hours and direct occurrence links
 });
 
 test("SCU home games with official ticket pages retain their paid admission on refresh", () => {
-  for (const [date, calendarPath, ticketPath] of [
+  for (const [date, calendarPath, ticketPath, time, endTime] of [
     ["2026-11-23", "486885-santa-clara-university-womens-volleyball-vs-san", "santa-clara-volleyball-vs-san-diego-1tnrm0"],
-    ["2026-12-21", "525249-santa-clara-university-womens-basketball-vs", "santa-clara-womens-basketball-vs-montana-state-xrymg5"],
-    ["2026-12-28", "525248-santa-clara-university-womens-basketball-vs", "santa-clara-womens-basketball-vs-dominican-zfrudb"],
-    ["2026-12-29", "525206-santa-clara-university-mens-basketball-vs", "santa-clara-mens-basketball-vs-dominican-pt2v0v"],
-    ["2027-01-02", "525246-santa-clara-university-womens-basketball-vs", "santa-clara-womens-basketball-vs-portland-yb3ids"],
+    ["2026-12-21", "525249-santa-clara-university-womens-basketball-vs", "santa-clara-womens-basketball-vs-montana-state-xrymg5", "1:00 PM", "3:00 PM"],
+    ["2026-12-28", "525248-santa-clara-university-womens-basketball-vs", "santa-clara-womens-basketball-vs-dominican-zfrudb", "7:00 PM", "9:00 PM"],
+    ["2026-12-29", "525206-santa-clara-university-mens-basketball-vs", "santa-clara-mens-basketball-vs-dominican-pt2v0v", "5:00 PM", "7:00 PM"],
+    ["2027-01-02", "525246-santa-clara-university-womens-basketball-vs", "santa-clara-womens-basketball-vs-portland-yb3ids", "1:00 PM", "3:00 PM"],
+    ["2027-01-09", "525244-santa-clara-university-womens-basketball-vs-lmu-", "santa-clara-womens-basketball-vs-lmu-fngftj", "1:00 PM", "3:00 PM"],
   ]) {
     const incoming = {
       date,
@@ -5615,6 +5616,14 @@ test("SCU home games with official ticket pages retain their paid admission on r
     };
     assert.deepEqual(applyVerifiedEventFacts(incoming), fixed);
     assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+    if (time) {
+      for (const listing of [incoming, fixed]) {
+        assert.deepEqual(applyVerifiedEventFacts({ ...listing, time, endTime }), { ...fixed, time, endTime: null });
+      }
+      for (const revised of [{ ...fixed, time, endTime: "8:15 PM" }, { ...fixed, time: "4:00 PM", endTime }]) {
+        assert.deepEqual(applyVerifiedEventFacts(revised), revised);
+      }
+    }
     const newSourceFacts = { ...incoming, cost: "low", costNote: "$10", address: "Verified venue entrance" };
     assert.deepEqual(applyVerifiedEventFacts(newSourceFacts), { ...newSourceFacts, url: fixed.url });
     const otherDate = { ...incoming, date: "2026-11-24" };

@@ -261,6 +261,21 @@ test("SCU shared copies and campus programs leave room for the two ticketed fest
   ]);
 });
 
+test("January 9 Idea Lab requires SCU affiliation on both the campus feed and the retained listing", () => {
+  const workshop = {
+    title: "Idea Lab: Build Your Product and Your Team", date: "2027-01-09", time: "10:00 AM",
+    source: "Santa Clara University", venue: "Lucas Hall, Forbes Family Conference Room 126",
+    url: "https://events.scu.edu/ciocca-center/event/517568-idea-lab-build-your-product-and-your-team",
+  };
+  assert.equal(isEventPublishable(workshop), false);
+  assert.equal(isEventPublishable({
+    ...workshop, title: "Idea Lab BUILD Your Product and Your Team",
+    url: "https://events.scu.edu/live/events/517568-idea-lab-build-your-product-and-your-team",
+  }), false);
+  assert.equal(isEventPublishable({ ...workshop, date: "2027-01-16" }), true);
+  assert.equal(isEventPublishable({ ...workshop, url: workshop.url.replace("517568", "517569") }), true);
+});
+
 test("BVA Café is a separate public meetup with required registration", () => {
   assert.equal(isStudentOnlyEvent({ title: "Bronco Ventures Accelerator" }), true);
   for (const [date, sourceId] of [["2026-11-19", "517570"], ["2026-12-17", "517571"]]) {

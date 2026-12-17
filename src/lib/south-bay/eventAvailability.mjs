@@ -202,6 +202,14 @@ export const EVENT_EDITORIAL_SUPPRESSIONS = Object.freeze([
     source: "https://events.scu.edu/live/rss/events",
   })),
   Object.freeze({
+    title: /^Idea Lab:?\s+Build Your Product and Your Team$/i,
+    venue: /.*/,
+    date: "2027-01-09",
+    matches: event => /^https:\/\/events\.scu\.edu\/(?:(?:ciocca-center\/)?event|live\/events)\/517568(?:-[^/?#]+)?(?:[/?#]|$)/i.test(event.url || ""),
+    reason: "Santa Clara University's January 9 registration form requires an SCU email and an affiliation as a student, faculty or staff member, or alum.",
+    source: "https://share.hsforms.com/19uTleRT_TPmL2fAOHE2plgcbc5l",
+  }),
+  Object.freeze({
     title: /^Manage Your Research Presence Online$/i,
     venue: /.*/,
     date: "2026-12-01",
