@@ -83,9 +83,9 @@ successful empty calendar can still clear a city's schedule.
 ### San José, Mountain View and Santa Clara
 
 When both Legistar requests return HTTP 403, the generator reuses that
-city's denial for 12 hours from the original observation. The December 13
-evening refresh encountered this for all three cities. As of December 14,
-the Mini also received HTTP 403 for the three municipal robots files.
+city's denial for 12 hours from the original observation. On December 16
+the Mini still received HTTP 403 for all three municipal robots files.
+San José's January 12 closed session cannot verify the public meeting.
 The three Granicus video hosts exclude the aggregator. Recovery still needs
 permitted access to a current city schedule that reports changes and
 cancellations. Keep the source error until the calendar can be verified.
@@ -170,9 +170,9 @@ the prior public slot against the published baseline.
 Los Gatos's MuniCode transport fails, and its calendar/feed access is restricted.
 The upcoming-meetings adapter instead reads the town's permitted
 [public meetings information page](https://www.losgatosca.gov/3044/Town-Council-Public-Meetings-Information)
-and follows its official meeting-schedule PDF. It respects the town's ten-second
-crawl delay and keeps the aggregator identity. No MuniCode, calendar, RSS or
-iCalendar request is used by this adapter.
+and follows its official meeting-schedule PDFs. It respects the town's ten-second
+crawl delay before each document and keeps the aggregator identity. This
+adapter makes no MuniCode, calendar, RSS or iCalendar requests.
 
 Dates come from explicit regular-council rows, including moved dates and
 cancellations. The 2026 document, for example, lists Monday November 2 and
@@ -181,6 +181,17 @@ special-meeting coverage or per-meeting start times. The confirmation cites the
 PDF; the reader link opens the town's meeting information page. Missing links,
 non-PDF responses, unknown row formats, stale years and exhausted schedules
 remain source errors. No recurring date or time is projected.
+
+When the 60-day window crosses New Year, a replacement PDF can supply January
+dates in December. If both schedules are posted, each needs a distinct year
+on its link or in the town's schedule heading. The PDF heading and every row
+must agree. Each meeting cites its own document. A missing year cannot silently
+withdraw an unexpired date. When the second document fails, explicit
+cancellations from the first still apply to regular meetings.
+
+On December 16 the town still linked only [the 2026 schedule](https://www.losgatosca.gov/DocumentCenter/View/16888/Town-Council-Meeting-Schedule-).
+It ends December 15. Keep the source error until the town publishes a usable
+schedule. A parser change alone requires no repeat publication.
 
 Deploy through the existing source PR/main path, then fast-forward the Mini's
 clean checkout under its existing repo mutex. Run `npm run test:civic-refresh`

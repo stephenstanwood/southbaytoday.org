@@ -50,7 +50,7 @@ import {
 import {
   agendaPreview, extractLegistarPublicTitles, extractPdfAgendaTitles, withPrimeGovPreview,
 } from "./lib/upcoming-council-agendas.mjs";
-import { fetchLosGatosMeeting, LOS_GATOS_PROVIDER } from "./lib/los-gatos-meetings.mjs";
+import { fetchLosGatosSchedule, LOS_GATOS_PROVIDER } from "./lib/los-gatos-meetings.mjs";
 import { checkRetainedCouncilDates } from "./lib/docket-city-digest.mjs";
 import {
   compareCouncilMeetings,
@@ -888,7 +888,9 @@ async function main() {
     meetingUrl: (event, hasItems) => `https://losaltosca.portal.civicclerk.com/event/${event.id}/${hasItems ? "files" : "overview"}`,
   }));
 
-  await runMeetingSource("los-gatos", LOS_GATOS_PROVIDER, () => fetchLosGatosMeeting());
+  await runSource("los-gatos", LOS_GATOS_PROVIDER, () => fetchLosGatosSchedule({
+    today, previousMeeting: previous?.meetings?.["los-gatos"],
+  }));
 
   const meetings = publishableMeetings(candidates, today);
   const rejected = Object.keys(candidates).length - Object.keys(meetings).length;

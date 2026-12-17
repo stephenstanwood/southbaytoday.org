@@ -11,7 +11,7 @@ import { confirmMeeting, ptDateISO, recentLegistarDenial } from './lib/civic-mee
 import { checkRetainedCouncilDates } from './lib/docket-city-digest.mjs';
 import { nextCouncilMeeting } from '../src/lib/south-bay/nextCouncilMeeting.mjs';
 import { agendaPreview, extractLegistarPublicTitles, extractPdfAgendaTitles, withPrimeGovPreview } from './lib/upcoming-council-agendas.mjs';
-import { fetchLosGatosMeeting, LOS_GATOS_MEETINGS_PAGE, losGatosScheduleDates, losGatosScheduleUrl,
+import { fetchLosGatosMeeting, fetchLosGatosSchedule, LOS_GATOS_MEETINGS_PAGE, losGatosScheduleDates, losGatosScheduleUrl,
   nextLosGatosScheduleDate } from './lib/los-gatos-meetings.mjs';
 import { SUNNYVALE_CALENDAR_FEED, sunnyvaleCalendarSchedule } from './lib/sunnyvale-meetings.mjs';
 import {
@@ -32,6 +32,104 @@ December 15, 2026 Regular Council Meeting
 * Monday meeting`;
 const scheduleUrl = 'https://www.losgatosca.gov/DocumentCenter/View/16888/Town-Council-Meeting-Schedule-';
 const schedulePage = '<a class="fileType pdf" href="/DocumentCenter/View/16888/Town-Council-Meeting-Schedule-">Town Council Meeting Schedule </a>';
+
+// Sample rows only. No recurrence or date from a fixture enters the published calendar.
+const januarySchedule = `TOWN COUNCIL MEETING SCHEDULE
+2027 CALENDAR YEAR
+January 5, 2027 Regular Council Meeting CANCELED
+January 19, 2027 Regular Council Meeting
+*January 4, 2027 Regular Council Meeting
+February 16, 2027 Regular Council Meeting`;
+const januaryUrl = scheduleUrl.replace('16888', '18888');
+const januaryPage = schedulePage.replace('16888', '18888');
+
+test('Los Gatos can replace the annual PDF before New Year, within the exact inclusive window', async () => {
+  const today = '2026-12-16';
+  assert.deepEqual(losGatosScheduleDates(januarySchedule, { today }), ['2027-01-04', '2027-01-19']);
+  assert.deepEqual(losGatosScheduleDates(januarySchedule, { today, maxDays: 19 }), ['2027-01-04']);
+  assert.deepEqual(losGatosScheduleDates(januarySchedule, { today: '2026-11-05' }), ['2027-01-04']);
+  assert.deepEqual(losGatosScheduleDates(januarySchedule, { today: '2026-11-04' }), []);
+  assert.deepEqual(losGatosScheduleDates(januarySchedule, { today: '2027-01-05' }), ['2027-01-19', '2027-02-16']);
+  assert.throws(() => losGatosScheduleDates(januarySchedule, { today: '2026-10-21' }), /calendar year/);
+  assert.throws(() => losGatosScheduleDates(januarySchedule, { today: '2026-11-31' }), /window/);
+  assert.throws(() => losGatosScheduleDates(januarySchedule.replace('January 19, 2027', 'January 19, 2026'), { today }), /Invalid/);
+  assert.throws(() => losGatosScheduleDates(schedule + '\n' + januarySchedule, { today }), /schedule/);
+  assert.throws(() => losGatosScheduleDates(januarySchedule.replace(' CANCELED', '\nCANCELED'), { today }), /Unrecognized/);
+  const meeting = await fetchLosGatosMeeting({ today, sleep: async () => {},
+    fetchFn: async url => new Response(url === LOS_GATOS_MEETINGS_PAGE ? januaryPage : '%PDF-1.7'),
+    pdfToText: async () => januarySchedule });
+  assert.equal(meeting.date, '2027-01-04');
+  assert.equal(meeting.startTime, null);
+  assert.equal(meeting.following.confirmation.sourceUrl, januaryUrl);
+});
+
+test('Los Gatos combines explicitly labelled annual schedules and cites each actual PDF', async () => {
+  const page = '<section><h3>2027 Town Council Meeting Schedule</h3>' + januaryPage + '</section>'
+    + '<section><h3>2026 Town Council Meeting Schedule</h3>' + schedulePage + '</section>';
+  const requests = [];
+  const load = today => fetchLosGatosMeeting({ today,
+    fetchFn: async url => {
+      requests.push(url);
+      if (url === LOS_GATOS_MEETINGS_PAGE) return new Response(page);
+      return new Response('%PDF-' + (url === scheduleUrl ? schedule : januarySchedule));
+    },
+    pdfToText: async bytes => new TextDecoder().decode(bytes).slice(5),
+    sleep: async ms => { requests.push(ms); } });
+  const dec = await load('2026-12-09');
+  assert.equal(dec.date, '2026-12-15');
+  assert.equal(dec.confirmation.sourceUrl, scheduleUrl);
+  assert.equal(dec.following.date, '2027-01-04');
+  assert.equal(dec.following.confirmation.sourceUrl, januaryUrl);
+  assert.deepEqual(requests, [LOS_GATOS_MEETINGS_PAGE, 10_000, scheduleUrl, 10_000, januaryUrl]);
+  assert.equal((await load('2026-12-16')).date, '2027-01-04');
+  requests.length = 0;
+  assert.equal((await load('2027-01-01')).date, '2027-01-04');
+  assert.deepEqual(requests, [LOS_GATOS_MEETINGS_PAGE, 10_000, januaryUrl]);
+});
+
+test('Los Gatos rejects competing documents, year conflicts and a cancelled replacement schedule', async () => {
+  const dated = page => page.replace('>Town Council', '>2027 Town Council');
+  const load = (page, text) => fetchLosGatosMeeting({ today: '2026-12-16', sleep: async () => {},
+    fetchFn: async url => new Response(url === LOS_GATOS_MEETINGS_PAGE ? page : '%PDF-1.7'),
+    pdfToText: async () => text });
+  await assert.rejects(load(dated(schedulePage) + dated(januaryPage), januarySchedule), /unambiguous/);
+  await assert.rejects(load(schedulePage + dated(januaryPage), januarySchedule), /unambiguous/);
+  await assert.rejects(load(dated(januaryPage), schedule), /year/);
+  await assert.rejects(load(dated(januaryPage).replace('/DocumentCenter/', 'https://evil.example/DocumentCenter/'), januarySchedule), /official town/);
+  await assert.rejects(load(dated(januaryPage), januarySchedule.replace(/Meeting$/gm, 'Meeting CANCELLED')), /no future uncancelled/);
+  assert.equal((await load(dated(januaryPage), januarySchedule)).date, '2027-01-04');
+});
+
+test('Los Gatos retains a still-current date from a missing year and respects explicit cancellations on failure', async () => {
+  const today = '2026-12-09';
+  const read = (page, december, previousMeeting, failJanuary = false) => fetchLosGatosSchedule({
+    today, previousMeeting, sleep: async () => {},
+    fetchFn: async url => {
+      if (url === LOS_GATOS_MEETINGS_PAGE) return new Response(page);
+      if (url === januaryUrl && failJanuary) return new Response('Unavailable', { status: 503 });
+      return new Response('%PDF-' + (url === scheduleUrl ? december : januarySchedule));
+    },
+    pdfToText: async bytes => new TextDecoder().decode(bytes).slice(5),
+  });
+  const both = schedulePage.replace('>Town', '>2026 Town') + januaryPage.replace('>Town', '>2027 Town');
+  const { meeting: prior } = await read(both, schedule);
+  const outcome = result => cityMeetingOutcome('Town of Los Gatos', result, prior, today);
+  const early = outcome(await read(januaryPage, null, prior));
+  assert.equal(early.health.status, 'error');
+  assert.deepEqual(early.health.retainedDates, ['2026-12-15']);
+  assert.deepEqual(early.meeting, prior);
+
+  const cancelled = schedule.replace('December 15, 2026 Regular Council Meeting', 'December 15, 2026 Regular Council Meeting CANCELLED');
+  const partial = outcome(await read(both, cancelled, prior, true));
+  assert.equal(partial.health.status, 'error');
+  assert.match(partial.health.detail, /HTTP 503/);
+  assert.deepEqual(partial.health.cancellations, [{ date: '2026-12-15', regularOnly: true }]);
+  assert.deepEqual(partial.health.retainedDates, ['2027-01-04']);
+  assert.deepEqual(partial.meeting, prior.following);
+  const exhausted = await read(schedulePage, cancelled);
+  assert.match(exhausted.detail, /no future uncancelled/);
+  assert.equal(cityMeetingOutcome('Town of Los Gatos', exhausted, { ...prior, following: undefined }, today).meeting, null);
+});
 
 test('Los Gatos uses exact posted dates, including a moved Monday and cancellations', () => {
   assert.equal(nextLosGatosScheduleDate(schedule, { today: '2026-10-21' }), '2026-11-02');

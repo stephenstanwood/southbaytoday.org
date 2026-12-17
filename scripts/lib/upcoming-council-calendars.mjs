@@ -105,8 +105,9 @@ function sameCivicClerkEvent(a, b) {
   return Number.isSafeInteger(a.civicClerkEventId) && a.civicClerkEventId === b.civicClerkEventId;
 }
 
-export function isRegularCouncilMeeting({ bodyName }) {
-  return /^City Council (?:Regular )?Meeting$/i.test(bodyName);
+export function isRegularCouncilMeeting({ bodyName, confirmation }) {
+  return /^City Council (?:Regular )?Meeting$/i.test(bodyName)
+    || (bodyName === "Town Council" && confirmation?.provider === "town-of-los-gatos-schedule");
 }
 
 export function isCancelledCalendarSlot(meeting, cancellations) {
