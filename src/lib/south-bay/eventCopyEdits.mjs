@@ -6615,6 +6615,58 @@ const EDITS = {
       SJPL_TEEN_AGE_EDIT,
       [/([Ss]tudents in grades \d+)-(\d+)(?= will use Keynote| can walk in on Saturday)/g, "$1–$2"],
       [/(học sinh lớp \d+)-(\d+)(?= sẽ học cách tạo ảnh ghép kỹ thuật số)/g, "$1–$2"],
+      [
+        "Learn how to use the Stop Motion Studio app to make simple stop-motion animations using small toys and paper. Participants will have an opportunity to showcase their work at the end of the session. iPad devices will be provided to all participants.",
+        "Make a short animation with small toys, paper, and the Stop Motion Studio app. Each participant will have an iPad to use and can share their work at the end of the session.",
+      ],
+      [
+        "'Tis the season to decorate an ornament or two in our December Sunday Crafternoon! Fill in that empty space on your holiday tree with a hand-decorated ornament. " +
+          "We'll have a couple different pre-made ornaments to choose from and a variety of mark-making supplies for you to customize these objects to your preferred holiday vibes. While we wait for paint to dry, we'll also have paper ornament making on the side.",
+        "Choose from a couple of premade ornaments and use the craft supplies to decorate one or two for your tree. While the paint dries, you can also make paper ornaments.",
+      ],
+      ["Adults are strongly encouraged to join us and get their craft on. Younger participants may need the assistance of a grown-up or older sibling.",
+        "Adults are encouraged to join in. Younger children may need help from an adult or older sibling."],
+      ["Supplies are limited; registration is required.", "Supplies are limited. Registration is required."],
+      [
+        "Join special Science, Technology, Engineering, and Math (STEM) themed programs! For each STEM Sunday, we will feature a fun, hands-on activity to help learners develop STEM skills and experience. " +
+          "Some of the activities will be done in groups at the library while others may be kits you can work on at the library or take home.",
+        "Each STEM Sunday features a hands-on activity in science, technology, engineering, or math. Some activities are for groups at the library. Others come in kits you can use at the library or take home.",
+      ],
+      [
+        "On this day: Experiment with gravity! We will see a story of a siblings discovery of the affects of gravity and how we can create resistance using gravity. Kits will be provided and can be kept after the program ends.",
+        "Watch a story about a sibling's discovery of the effects of gravity. Try using gravity to create resistance. You can keep your kit after the program.",
+      ],
+      [
+        /Recommended for ages (\d+) to (\d+)\. Free\. In-person registration required\. Participants can register for the program (\d+) minutes prior to the start of the program at the information desk\. (\d+) seats total\./g,
+        "The free program is recommended for ages $1–$2. In-person registration is required. Sign up at the information desk $3 minutes before the program starts. There are $4 seats.",
+      ],
+      ["For more information on these programs, please check the website frequently for updates or call at ", "Check the library's website for updates or call "],
+      [
+        "Lots and lots of LEGOs... Seriously, a lot. This program is held every third Sunday of the month at Bascom. Create something cool? We can display a photo of it on the library's LCD TV! Ask staff and we'll take a photo of it. For children and families.",
+        "Children and families can build with LEGO bricks at Bascom Library on the third Sunday of each month. Ask staff to photograph your creation. The library may show the photo on its LCD TV.",
+      ],
+      [
+        /Children under (\d+) must be accompanied by their parents as small LEGO pieces can be choking hazards\./g,
+        "Parents must accompany children under $1 because small LEGO pieces can be choking hazards.",
+      ],
+      [/LEGO by Alexander Lowe; Amazing Vehicles by Rona Skene(?=$| [A-Z])/g, 'Related reading includes "LEGO" by Alexander Lowe and "Amazing Vehicles" by Rona Skene.'],
+      [
+        /Rescheduled to (Sunday, Dec\. \d+) for the holidays\. Drop in every fourth Sunday at (\d+ PM) for a new hands-on STEAM activity in robotics, engineering, or science\./g,
+        "For the holidays, the library has moved this session to $1. The drop-in program usually meets on the fourth Sunday at $2 for a hands-on STEAM activity in robotics, engineering, or science.",
+      ],
+      [
+        /Supplies will be provided but may be limited and will be available while they last\. For December, we will make slime! Free\. Appropriate for ages (\d+) and up with adult help, (\d+) and up solo\. We will have supplies for about (\d+)[-–](\d+) participants\./g,
+        "In December, make slime for free. Children ages $1 and up can participate with an adult's help. Those ages $2 and up can work on their own. The library has enough supplies for about $3–$4 participants. Supplies are available while they last.",
+      ],
+      [
+        "Join us at Seven Trees Library for our annual Holiday Program. All ages are welcome, and we will have a variety of fun, free activities and games with snacks. Holiday Photo Opportunity; Arts & Crafts; Coloring Pages; Cookies & Hot Chocolate; Small Prize Giveaway.",
+        "Seven Trees Library's annual holiday program is free and open to all ages. Take holiday photos, play games, make crafts, and color. There will also be cookies, hot chocolate, and a small prize giveaway.",
+      ],
+      [
+        "Join us at the Edenvale Branch Library for a beginner-friendly DIY Prize Ribbon craft workshop! In this program, you'll be able to use a button maker to create a design and transform it into a prize ribbon with colorful decorations! Materials are generously provided by the Friends of the Library and are available as supplies last. Free program, registration required.",
+        "Edenvale Branch Library offers this workshop for beginners. Use a button maker to create your design, then add colorful decorations to turn it into a prize ribbon. The Friends of the Library provide materials while supplies last. The workshop is free. Registration is required.",
+      ],
+      [/ 12\/21 - Flying Cup Rockets$/g, " On December 21, families will make flying cup rockets."],
     ],
     blurb: [
       [
@@ -7823,6 +7875,26 @@ const EDITS = {
         "Paint ceramic Christmas picture frame magnets in a free, adults-only craft session; registration is required.",
         "Adults can paint ceramic Christmas picture frame magnets at this free workshop. Registration is required.",
       ],
+      ["Make simple stop-motion animations with toys and paper using the Stop Motion Studio app on an iPad, then show your work.",
+        "Use the Stop Motion Studio app on an iPad to animate small toys and paper. You can share your work afterward."],
+      ["Decorate a holiday ornament by hand to fill a spot on your tree, with craft time set for Sunday afternoon.",
+        "Decorate a holiday ornament for your tree on Sunday afternoon."],
+      ["Try a hands-on gravity experiment in a STEM-themed Sunday program built to help learners practice science and math skills.",
+        "Explore gravity with a hands-on experiment at Sunday's STEM program."],
+      ["Get one-on-one computer and iPad help from a volunteer tech mentor who can help you build your skills.",
+        "Get one-on-one help with computers and iPads from a volunteer tech mentor."],
+      ["Build with a huge pile of LEGO bricks and maybe get your creation displayed on the library TV.",
+        "Build with LEGO bricks for a chance to see your creation on the library's TV."],
+      ["Drop in on a Sunday afternoon STEAM session and make slime, with supplies on hand while they last.",
+        "Drop in on Sunday afternoon to make slime while supplies last."],
+      ["Pose for holiday photos, color, do crafts, play games, and snack on cookies and hot chocolate, with a small prize giveaway for all ages.",
+        "All ages can enjoy holiday photos, games, crafts, and treats at Seven Trees Library."],
+      ["Design a button with a button maker, then turn it into a decorated prize ribbon in this beginner-friendly craft workshop.",
+        "Turn a button you design into a prize ribbon at this craft workshop for beginners."],
+      [/Build and launch flying cup rockets at a drop-in Monday STEM club for ages (\d+)[-–](\d+), with all families welcome\./g,
+        "Build and launch flying cup rockets at Monday's drop-in STEM club. The activity is designed for ages $1–$2, but all families are welcome."],
+      ["Move through an hour of Tai Chi exercises that work on strength, flexibility, aerobic conditioning, and balance, no registration required.",
+        "Seniors can practice tai chi for an hour without registering."],
     ],
   },
   "Linden Tree Books": {
@@ -9639,6 +9711,19 @@ const EDITS = {
       ],
       // Retain the provider and class logistics from the listing.
       [
+        /Join us for Falun Dafa classes provided by the Classical Arts Foundation\. Relieve Stress and anxiety; Increase energy and vitality; Improve physical health\. Friday afternoons, (\d+)-(\d+) PM In the Program Room Please note that there is no class on the following dates in (\d{4}): /g,
+        "The Classical Arts Foundation offers Falun Dafa classes on Fridays from $1 to $2 PM in the Program Room. The exercises aim to ease stress and anxiety, increase energy, and improve physical health. In $3, the class will not meet on ",
+      ],
+      [
+        "Did you know that a plain black marker is actually hiding a rainbow? Join us on the terrace of the Woodland branch library for a hands-on science session where we'll use water, paper, and washable markers to uncover the hidden colors inside everyday inks! " +
+          "Using a real lab technique called paper chromatography, young scientists will experiment with color mixing and turn their colorful science experiments into chromatography butterflies or flowers to take home.",
+        "On the terrace at Woodland Library, children will use water, paper, and washable markers to uncover the colors in ink. They'll try a lab technique called paper chromatography, experiment with mixing colors, and turn the paper into butterflies or flowers to take home.",
+      ],
+      [
+        /Recommended for ages (\d+)\+, all ages welcome with an adult\. If it is too rainy to be held on the outdoor terrace, kits with instructions will be available to bring home while supplies last\./g,
+        "The library recommends this activity for ages $1 and up. All ages are welcome with an adult. If rain prevents the outdoor session, take-home kits with instructions will be available while supplies last.",
+      ],
+      [
         /\bArts Foundation\. Relieve Stress and anxiety; Increase energy and vitality; Improve physical health\. Friday afternoons, 1-3 PM In the Auditorium(?:\.|(?= |$))/g,
         "Arts Foundation. Classes meet Friday afternoons from 1 to 3 PM in the auditorium.",
       ],
@@ -10455,6 +10540,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      ["Practice Falun Dafa exercises in a Friday afternoon class from the Classical Arts Foundation, aimed at easing stress and building energy.",
+        "Practice Falun Dafa exercises with the Classical Arts Foundation on Friday afternoons."],
+      ["Use water, paper, and washable markers on the terrace to pull the hidden colors out of a plain black marker.",
+        "Discover the colors hidden in black ink with a paper chromatography experiment."],
       [
         "Hear stories, rhymes, fingerplays, and songs performed in Mandarin at this Saratoga Library storytime.",
         "Saratoga Library's Mandarin storytime includes stories, rhymes, fingerplays, and songs.",
@@ -11906,6 +11995,13 @@ const EDITS = {
         "Families can watch \"The Polar Express\" on the big screen at Rinconada Library's holiday movie night. Pajamas are encouraged.",
       ],
       // Pageturners and the Graphic Novel Book Club both use a dash between the date and the book.
+      [/This month's title: (The Borrowed Life of Frederick Fife|Double Play on the Red Line)$/g, 'This month, the group will discuss "$1."'],
+      [/This month's title: Drive your Plow Over the Bones of the Dead$/g, 'This month, the group will discuss "Drive Your Plow Over the Bones of the Dead."'],
+      [
+        "Join us for a hands-on exploration of robotics and the design thinking process! We will be learning how to interview, brainstorm, and make as we build solutions to real problems we find in the world around us. " +
+          "Participants will practice hands-on engineering and learn what it's like to compete in the FIRST Robotics Competition (FRC). Walk away with your very own prototype and a newfound excitement for engineering! Program hosted by members of Gatorbotics, Castilleja High School's competitive robotics team.",
+        "Members of Gatorbotics, Castilleja High School's competitive robotics team, lead this workshop on robotics and design thinking. Interview people, brainstorm ideas, and build a prototype to solve a real-world problem. You'll learn what it's like to compete in the FIRST Robotics Competition (FRC) and take home your prototype.",
+      ],
       ...[
         "The Borrowed Life of Frederick Fife", "Double Play on the Red Line", "Drive Your Plow Over the Bones of the Dead",
         "Etna", "Everything Is Tuberculosis", "Last Man in Tower", "Love and Longing in Bombay", "White Teeth", "Still Life",
@@ -12185,6 +12281,12 @@ const EDITS = {
         "the Persian new year.",
         "the Persian New Year.",
       ],
+      [
+        /^Join a Thursday evening book group discussion of ([\p{L} .'-]+?'s) (The Borrowed Life of Frederick Fife|Double Play on the Red Line|Drive Your Plow Over the Bones of the Dead) with fellow Pageturners readers\.$/gu,
+        'Join Pageturners on Thursday evening to discuss $1 "$2."',
+      ],
+      ["Build robotics solutions to real-world problems while practicing interviewing, brainstorming, and making in a hands-on design thinking workshop.",
+        "Interview people about a problem, brainstorm solutions, and build a robotics prototype."],
       [
         /^Join the Pageturners book group to (?:talk through|discuss) ([\p{L} .'-]+?'s) (The Borrowed Life of Frederick Fife|Double Play on the Red Line|Drive Your Plow Over the Bones of the Dead|Etna) with fellow readers\./gu,
         'Join the Pageturners book group to discuss $1 "$2."',
@@ -13260,6 +13362,9 @@ const EDITS = {
       ],
     ],
     description: [
+      ["shelter pets including dogs, cats, and rabbits.", "shelter pets, including dogs, cats, and rabbits."],
+      ["Fans are invited to bring a new, unwrapped toy (newborn to 12 years old) to donate at the door.",
+        "At the door, fans can donate a new, unwrapped toy for a child age 12 or younger."],
       [
         "A free beginner class on the foundational principles of genealogy research, including how to gather and record information and how to document and evaluate sources. In-person only; registration is required, and genealogists of all experience levels are welcome.",
         "This free class covers the basics of genealogy research. Learn how to gather and record information and how to document and evaluate sources. " +
@@ -14250,6 +14355,7 @@ const EDITS = {
   },
   "Ticketmaster": {
     title: [
+      [/^Backstreet Boys and \*Nsync Drag Brunch$/g, "Backstreet Boys and *NSYNC Drag Brunch"],
       [/^The Trl Party:/g, "The TRL Party:"],
       [/^San Francisco 49ers v(?:s\.?)? (.+?)\s*[\u0096–]\s*(?=Nfc Championship Game$)/gi, "San Francisco 49ers vs. $1 — "],
       [/^49ers Museum - (?=Nfc Championship Game$)/gi, "49ers Museum — "],
@@ -15147,6 +15253,7 @@ const EDITS = {
       [/^Luka Sulic (?:of 2Cellos|\(formerly of 2Cellos\))$/gi, "Luka Sulic (formerly of 2CELLOS)"],
     ],
     description: [
+      ['presents "Love Beyond Boundaries", the ', 'presents "Love Beyond Boundaries," the '],
       [
         "Comedian Max Amini has captured the hearts of fans worldwide, selling out venues across five continents.",
         "Comedian Max Amini has sold out venues on five continents.",
@@ -16206,6 +16313,11 @@ function trimLibraryPreviews(next) {
 // distinct lead when the preview adds information. Match both current texts
 // so revised programs, speakers and interpretation options pass through.
 const REVIEWED_PREVIEW_PAIRS = [
+  {
+    source: "City Newsletter", venue: "Maples Pavilion", title: "Stanford Men's Basketball vs. San Jose State – Holiday Toy Drive",
+    blurb: "Watch Stanford host San Jose State and bring a new, unwrapped toy for ages newborn to 12 to donate at the door.",
+    description: "Stanford men's basketball hosts San Jose State at the annual Holiday Toy Drive game. At the door, fans can donate a new, unwrapped toy for a child age 12 or younger.",
+  },
   {
     source: "The Tech Interactive", venue: "The Tech Interactive", title: "Lasers: Holiday Magic",
     blurb: "Watch laser animations and abstract patterns move across the dome in time with holiday music.",

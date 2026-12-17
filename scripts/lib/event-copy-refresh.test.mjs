@@ -987,6 +987,35 @@ const libraryAndRitz = JSON.parse(readFileSync(new URL("./fixtures/reviewed-even
 audits.push(libraryAndRitz);
 const libraryCraftsAndBooks = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-library-crafts-and-books.json", import.meta.url)));
 audits.push(libraryCraftsAndBooks);
+const libraryAndHolidayPrograms = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-library-and-holiday-programs.json", import.meta.url)));
+audits.push(libraryAndHolidayPrograms);
+
+test("library and holiday edits preserve signup instructions, URLs and other publishers' copy", () => {
+  for (const { events, source, field, refreshed, reviewed, requiresText } of libraryAndHolidayPrograms.cases) {
+    for (const occurrence of events) {
+      const event = { ...occurrence, source, [field]: refreshed };
+      const other = { ...event, source: "Another publisher" };
+      assert.deepEqual(polishReviewedEventCopy(other), other);
+      const next = polishReviewedEventCopy(event);
+      assert.deepEqual(next, { ...event, [field]: reviewed });
+      assert.equal(eventSlugBase(next), eventSlugBase(event));
+      assert.equal(registrationFromInstructions(next.description), registrationFromInstructions(event.description));
+      assert.equal(walkUpSupportedByEventText(next), walkUpSupportedByEventText(event));
+      if (requiresText) {
+        const changed = { ...event, [requiresText.field]: "The organizer will announce details on Friday." };
+        assert.deepEqual(polishReviewedEventCopy(changed), changed);
+      }
+    }
+  }
+});
+
+test("the gravity workshop retains revised signup times, capacity and phone numbers", () => {
+  const row = libraryAndHolidayPrograms.cases.find(item => item.refreshed.includes("affects of gravity"));
+  const revise = text => text.replace("30 minutes", "45 minutes").replace("20 seats", "18 seats")
+    .replace("408-808-3052", "408-555-0167");
+  const event = { ...row.events[0], source: row.source, description: revise(row.refreshed) };
+  assert.deepEqual(polishReviewedEventCopy(event), { ...event, description: revise(row.reviewed) });
+});
 
 test("copy edits stay with the publisher and preserve signup and ticket instructions", () => {
   for (const row of libraryCraftsAndBooks.cases) {
