@@ -3888,7 +3888,12 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     city: "Sunnyvale",
     category: "network",
     round: "Series A",
-    amount: "$125M",
+    // Aria's $125M launch figure includes the July 2025 seed. Forge lists
+    // $25M for that seed and $100M for the April 2026 Series A. The April
+    // Form D shows the $100M offering with only $73M sold as of the filing.
+    // https://forgeglobal.com/aria-networks_stock/
+    // https://www.sec.gov/Archives/edgar/data/2093784/000209378426000002/xslFormDX01/primary_doc.xml
+    amount: "$100M",
     date: "2026-04-07",
     // Juniper's 2021 Form 10-K reports $176.7M in cash and $2.7M in share-based awards for Apstra.
     // https://www.sec.gov/Archives/edgar/data/1043604/000104360422000017/jnpr-20211231.htm
