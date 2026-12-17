@@ -24,8 +24,9 @@ const talksAndFamilyPrograms = JSON.parse(readFileSync(new URL("./fixtures/revie
 const classesAndShows = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-classes-and-shows.json", import.meta.url)));
 const clubsConcertsAndGames = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-clubs-concerts-and-games.json", import.meta.url)));
 const libraryAndOutings = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-library-and-outings.json", import.meta.url)));
+const afternoonPrograms = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-afternoon-programs.json", import.meta.url)));
 const december17Listings = [...libraryAndCampus, ...workshopsAndPerformances, ...libraryPrograms, ...december17Sessions, ...outingsAndPerformances, ...marketsAndPrograms, ...talksAndFamilyPrograms, ...classesAndShows, ...clubsConcertsAndGames, ...libraryAndOutings];
-for (const { event, reviewed, cached = event.blurb } of [...decemberWorkshops, ...december17Listings]) {
+for (const { event, reviewed, cached = event.blurb } of [...decemberWorkshops, ...december17Listings, ...afternoonPrograms]) {
   test("preserve attendance and visible details after refresh for " + event.title + (event.time ? " at " + event.time : ""), () => {
     const expected = { ...event, ...reviewed };
     const result = polishReviewedEventCopy(Object.freeze(event));
@@ -83,9 +84,65 @@ test("December 17 previews follow current program details and booking notes", ()
 });
 
 test("trimmed introductions preserve audience cues in the description on the next refresh", () => {
-  for (const { event, reviewed } of [...talksAndFamilyPrograms, ...classesAndShows, ...clubsConcertsAndGames, ...libraryAndOutings]) {
+  for (const { event, reviewed } of [...talksAndFamilyPrograms, ...classesAndShows, ...clubsConcertsAndGames, ...libraryAndOutings, ...afternoonPrograms]) {
     assert.equal(classifyAudienceAge({ ...event, ...reviewed }), classifyAudienceAge(event), event.title);
   }
+});
+
+test("afternoon programs keep the latest booking details, access instructions and translations", () => {
+  for (const { event, reviewed } of afternoonPrograms) {
+    const expected = { ...event, ...reviewed };
+    const refreshed = polishReviewedEventCopy(applyVerifiedEventFacts(event));
+    assert.deepEqual(registrationAtPublication(refreshed, Date.parse("2026-12-17T21:08:22Z")), expected);
+    assert.deepEqual(applyVerifiedEventFacts(expected), expected);
+    const other = { ...event, source: "Another publisher" };
+    assert.deepEqual(polishReviewedEventCopy(other), other);
+    if (event.attendanceNote && event.description.includes(event.attendanceNote)) {
+      assert.ok(expected.description.includes(expected.attendanceNote), event.title);
+      assert.equal(polishAttendanceNote(expected.attendanceNote), expected.attendanceNote);
+    }
+    const suffix = event.description.match(/ (?:To request accommodations |Desarrolla tus habilidades |LEGO is a trademark ).+$/u)?.[0];
+    if (suffix) {
+      assert.ok(expected.description.endsWith(suffix));
+      const update = row => ({ ...row, description: row.description.replace(suffix, " Updated instructions.") });
+      assert.deepEqual(polishReviewedEventCopy(update(event)), update(expected));
+    }
+    for (const change of [
+      { description: "Updated program details." },
+      { blurb: "Updated preview." },
+      { registration: event.registration === "required" ? "closed" : "required" },
+    ]) {
+      const updated = { ...event, ...change };
+      const result = polishReviewedEventCopy(updated);
+      assert.equal(result.blurb, updated.blurb, event.title);
+      if (change.description) assert.equal(result.description, updated.description, event.title);
+    }
+  }
+});
+
+test("edits follow changes to class size, age guidance, rooms and dates", () => {
+  for (const [title, before, after] of [
+    ["Family Cooking: Cinnamon Twist", "10 participants", "8 participants"],
+    ["The Art of Fake Food: Decoden Hot Chocolate", "ages 8+", "ages 10+"],
+    ["Baby Storytime & Stay and Play", "Orchard Room", "Community Room"],
+    ["Arts & Crafts for Adults", "December 23", "December 30"],
+  ]) {
+    const { event } = afternoonPrograms.find(row => row.event.title === title);
+    const changed = { ...event, description: event.description.replace(before, after) };
+    if (event.attendanceNote) changed.attendanceNote = event.attendanceNote.replace(before, after);
+    const result = polishReviewedEventCopy(changed);
+    assert.ok(result.description.includes(after) && !result.description.includes(before), title);
+    if (changed.attendanceNote) assert.ok(result.attendanceNote.includes(after), title);
+    if (title === "Arts & Crafts for Adults") assert.equal(result.blurb, event.blurb);
+  }
+});
+
+test("Books Inc keeps the series acronym in the discussion title without changing the URL", () => {
+  const event = { source: "Books Inc", title: "Acotar Discussion / Party", date: "2027-01-26" };
+  const reviewed = polishReviewedEventCopy(event);
+  assert.deepEqual(reviewed, { ...event, title: "ACOTAR Discussion / Party" });
+  assert.equal(eventSlugBase(reviewed), eventSlugBase(event));
+  assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
 });
 
 test("club, concert and game details survive updates to schedules and access instructions", () => {
