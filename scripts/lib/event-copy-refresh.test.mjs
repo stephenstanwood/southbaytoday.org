@@ -14,8 +14,10 @@ import { correctSccLibraryAccessibilityContact, libraryEventDetails } from "./li
 
 const decemberWorkshops = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-wrapping-and-workshops.json", import.meta.url)));
 const libraryAndCampus = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-library-and-campus.json", import.meta.url)));
-for (const { event, reviewed, cached = event.blurb } of [...decemberWorkshops, ...libraryAndCampus]) {
-  test("preserve attendance and visible details after refresh for " + event.title, () => {
+const workshopsAndPerformances = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-workshops-and-performances.json", import.meta.url)));
+const december17Listings = [...libraryAndCampus, ...workshopsAndPerformances];
+for (const { event, reviewed, cached = event.blurb } of [...decemberWorkshops, ...december17Listings]) {
+  test("preserve attendance and visible details after refresh for " + event.title + (event.time ? " at " + event.time : ""), () => {
     const expected = { ...event, ...reviewed };
     const result = polishReviewedEventCopy(Object.freeze(event));
     assert.deepEqual(result, expected);
@@ -54,8 +56,8 @@ test("holiday gift limits, workshop translations and changed schedules survive c
   assert.deepEqual(polishReviewedEventCopy(change), change);
 });
 
-test("library and campus previews follow current program details and booking notes", () => {
-  for (const { event, reviewed } of libraryAndCampus) {
+test("December 17 previews follow current program details and booking notes", () => {
+  for (const { event, reviewed } of december17Listings) {
     const expected = { ...event, ...reviewed };
     const refreshed = polishReviewedEventCopy(applyVerifiedEventFacts(event));
     assert.deepEqual(registrationAtPublication(refreshed, Date.parse("2026-12-17T09:01:00Z")), expected);
@@ -71,6 +73,26 @@ test("library and campus previews follow current program details and booking not
   }
 });
 
+test("workshop and service copy retains new translations, times and registration instructions", () => {
+  for (const { event, reviewed } of workshopsAndPerformances) {
+    if (event.title.startsWith("One-on-One Tech Mentor")) {
+      const extra = event.title.endsWith("Tecnológico") ? " Más información en la biblioteca." : " Hãy hỏi thư viện để biết thêm thông tin.";
+      assert.deepEqual(polishReviewedEventCopy({ ...event, description: event.description + extra }), {
+        ...event, ...reviewed, description: reviewed.description + extra,
+      });
+    } else if (event.title.startsWith("Christmas Eve Service")) {
+      for (const change of [{ time: "8:00 PM" }, { description: event.description.replace(/\d+:00 p\.m\./, "8:00 p.m.") }]) {
+        const updated = { ...event, ...change };
+        assert.deepEqual(polishReviewedEventCopy(updated), updated);
+      }
+    } else if (event.registration === "required" || event.title === "Digital Skills: Google Drive") {
+      const description = event.description.replace("Only children", "All participants").replace("4 to 5 p.m.", "3 to 4 p.m.");
+      const updated = { ...event, description };
+      assert.deepEqual(polishReviewedEventCopy(updated), updated);
+    }
+  }
+});
+
 test("Los Altos reading copy keeps the current signup window and grade range", () => {
   const { event, reviewed } = libraryAndCampus.find(row => row.event.title === "Furry Friends Reading Buddies");
   const note = event.attendanceNote.replace("8:00 AM", "1:30 PM");
@@ -80,6 +102,24 @@ test("Los Altos reading copy keeps the current signup window and grade range", (
   });
   const newGrades = { ...event, description: event.description.replace("K–8", "K–5") };
   assert.deepEqual(polishReviewedEventCopy(newGrades), newGrades);
+});
+
+test("Los Altos keeps the activity in the description when the preview is missing", () => {
+  const { event, reviewed } = libraryAndCampus.find(row => row.event.title === "Furry Friends Reading Buddies");
+  const { blurb, ...unblurbed } = event;
+  const expected = { ...unblurbed, description: "Practice reading aloud to a friendly dog or cat. " + reviewed.description };
+  assert.deepEqual(polishReviewedEventCopy(unblurbed), expected);
+  assert.deepEqual(polishReviewedEventCopy(expected), expected);
+  assert.deepEqual(polishReviewedEventCopy({ ...expected, blurb }), { ...event, ...reviewed });
+  const changed = { ...unblurbed, description: event.description.replace("K–8", "K–5") };
+  assert.deepEqual(polishReviewedEventCopy(changed), changed);
+});
+
+test("the San Jose Civic preview only includes both shows while the source still lists two", () => {
+  for (const { event } of workshopsAndPerformances.filter(row => row.event.title === "Mojo Brookzz: Outta Pocket Tour")) {
+    const updated = { ...event, description: event.description.replace("two shows", "one show") };
+    assert.deepEqual(polishReviewedEventCopy(updated), updated);
+  }
 });
 
 test("Bascom's alternate origami preview preserves the book list and revised ages", () => {

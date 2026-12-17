@@ -16164,11 +16164,21 @@ export function isTitleOnlyDescription(title, description) {
   return Boolean(normalize(title)) && normalize(title) === normalize(description);
 }
 
+const LOS_ALTOS_READING_ACTIVITY = "Practice reading aloud to a friendly dog or cat. ";
+const LOS_ALTOS_READING_SOURCE = LOS_ALTOS_READING_ACTIVITY + "You can bring a book from home or borrow one from the Children's Room. This program is perfect for emergent readers. Children in grades K–8 are welcome to participate.";
+const LOS_ALTOS_READING_DETAILS = "Children in grades K–8 are welcome, especially those just learning to read. Bring a book from home or borrow one from the Children's Room.";
+
 // Cards show the preview and attendance note. The detail page suppresses a
 // second copy of the note only when the description includes it verbatim.
 function alignVisitInstructions(next) {
   const { source, venue, title, attendanceNote, description, blurb } = next;
   if (typeof description !== "string" || typeof attendanceNote !== "string") return;
+  // Without a preview, the description must still explain who the children read to.
+  if (!blurb && source === "Santa Clara County Library" && venue === "Los Altos Library"
+      && title === "Furry Friends Reading Buddies" && next.registration === "required" && !next.attendanceStatus
+      && attendanceNote && description.startsWith(LOS_ALTOS_READING_SOURCE + " " + attendanceNote)) {
+    next.description = LOS_ALTOS_READING_ACTIVITY + LOS_ALTOS_READING_DETAILS + description.slice(LOS_ALTOS_READING_SOURCE.length);
+  }
   if (source === "San Jose Public Library" && venue === "Alviso Library"
       && title === "STEM Sundays: Experiment with Gravity" && next.registration === "required"
       && !next.registrationClosesBy && !next.attendanceStatus
@@ -16769,14 +16779,14 @@ const REVIEWED_PREVIEW_PAIRS = [
     description: "Learn about the prep course for the SHRM-CP and SHRM-SCP certification exams.",
     revisedDescription: "This online session explains how the course prepares you for two HR certification exams, the SHRM-CP and the SHRM-SCP.",
   },
-  {
+  ...[LOS_ALTOS_READING_SOURCE, LOS_ALTOS_READING_ACTIVITY + LOS_ALTOS_READING_DETAILS].map(description => ({
     source: "Santa Clara County Library", venue: "Los Altos Library", title: "Furry Friends Reading Buddies",
     registration: "required", openingOnly: true,
     blurb: "Read aloud to a friendly therapy dog or cat to build your reading confidence at Los Altos Library.",
-    description: "Practice reading aloud to a friendly dog or cat. You can bring a book from home or borrow one from the Children's Room. This program is perfect for emergent readers. Children in grades K–8 are welcome to participate.",
-    revisedDescription: "Children in grades K–8 are welcome, especially those just learning to read. Bring a book from home or borrow one from the Children's Room.",
+    description,
+    revisedDescription: LOS_ALTOS_READING_DETAILS,
     preview: "Reading aloud to a friendly therapy dog or cat can help children build confidence.",
-  },
+  })),
   {
     source: "San Jose Public Library", venue: "Hillview Library", title: "Holiday Celebration with Santa Claus",
     openingOnly: true,
@@ -16808,6 +16818,72 @@ const REVIEWED_PREVIEW_PAIRS = [
     description: "Children ages 4–11 can sculpt a snow person from dough and dress it up with felt, pipe cleaners, ribbons, and more. Adults and children can make the craft together.",
     revisedDescription: "Dress up your snow person with felt, pipe cleaners, ribbons, and more. Adults can join children ages 4–11 for this craft.",
     preview: "Kids ages 4–11 can sculpt a snow person from dough.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Edenvale Library", title: "Digital Skills: Google Drive",
+    date: "2026-12-18", time: "4:00 PM",
+    blurb: "Learn to navigate Google Drive and create documents, spreadsheets, and presentations in this Friday afternoon workshop at Edenvale Library.",
+    description: "Get to know Google Drive and learn how to create documents, spreadsheets, and presentations. The first workshop is Friday, December 4, from 4 to 5 p.m. The second is Friday, December 18, from 4 to 5 p.m. The presenters can speak Vietnamese and Hindi. Free. No registration required.",
+    revisedDescription: "Edenvale Library offers this free workshop from 4 to 5 p.m. on two Fridays, December 4 and 18. The presenters speak Vietnamese and Hindi. No registration is required.",
+    preview: "Learn to navigate Google Drive and create documents, spreadsheets, and presentations.",
+  },
+  ...[
+    ["Giáo Viên Máy Tính", "Vietnamese", "Tiếng Việt"],
+    ["Mentor Tecnológico", "Spanish", "Spanish"],
+  ].map(([program, language, label]) => ({
+    source: "San Jose Public Library", venue: "Edenvale Library", title: "One-on-One Tech Mentor / " + program,
+    registration: "appointment-only", openingOnly: true,
+    blurb: "Meet in person with a tech mentor for one-on-one computer help in English or " + language + ". Learn at your own pace.",
+    description: "Get one-on-one computer help at your own pace. Sessions are free and offered in person in English or " + label + ".",
+    revisedDescription: "Work one-on-one with a tech mentor at your own pace.",
+    preview: "Get free, in-person computer help in English or " + language + ".",
+  })),
+  {
+    source: "Palo Alto City Library", venue: "Mitchell Park Library", title: "STEAM Lab Saturday: Build-a-Bridge!",
+    registration: "required",
+    blurb: "Build a bridge from newspaper and tape, then test how much weight it can hold.",
+    description: "Build a strong bridge using newspaper and tape, then test how much weight it can hold! Only children need to register.",
+    revisedDescription: "Test how much weight your bridge can hold. Only children need to register.",
+    preview: "Build a bridge with newspaper and tape.",
+  },
+  {
+    source: "City Newsletter", venue: "Mountain View Center for the Performing Arts",
+    title: "Oakland Interfaith Gospel Choir's 18th Annual South Bay Holiday Gospel Concert",
+    blurb: "Hear the Oakland Interfaith Gospel Choir, led by Terrance Kelly, sing holiday gospel favorites with the South Bay Holiday Workshop Choir.",
+    description: "The Oakland Interfaith Gospel Choir, led by Terrance Kelly, performs holiday gospel favorites with the South Bay Holiday Workshop Choir.",
+  },
+  {
+    source: "City Newsletter", venue: "Carriage House Theatre", title: "David Nihill: Taking Tangents Tour",
+    blurb: "On his Taking Tangents Tour, Irish-born comedian David Nihill mixes observational storytelling with riffs on books he's read.",
+    description: "Irish-born comedian David Nihill mixes observational storytelling with riffs on books he's read. The show is part of the 2026-27 Carriage House Performing Arts Series.",
+    revisedDescription: "This stop on his Taking Tangents Tour is part of the 2026–27 Carriage House Performing Arts Series.",
+    preview: "Irish-born comedian David Nihill mixes observational storytelling with riffs on books he's read.",
+  },
+  {
+    source: "City Newsletter", venue: "Presbyterian Church of Los Gatos", title: "Christmas Eve Service (10:00 p.m.)",
+    date: "2026-12-24", time: "10:00 PM",
+    blurb: "Attend the late Christmas Eve worship service at the Presbyterian Church of Los Gatos.",
+    description: "This is the later Christmas Eve worship service at the Presbyterian Church of Los Gatos. The earlier service starts at 4:00 p.m.",
+    revisedDescription: "The church also holds an earlier service at 4:00 p.m.",
+    preview: "Attend the late Christmas Eve worship service at the Presbyterian Church of Los Gatos.",
+  },
+  {
+    source: "City Newsletter", venue: "Presbyterian Church of Los Gatos", title: "Christmas Eve Service (4:00 p.m.)",
+    date: "2026-12-24", time: "4:00 PM",
+    blurb: "Attend the earlier Christmas Eve worship service at the Presbyterian Church of Los Gatos.",
+    description: "This is the earlier Christmas Eve worship service at the Presbyterian Church of Los Gatos. The later service starts at 10:00 p.m.",
+    revisedDescription: "The church also holds a later service at 10:00 p.m.",
+    preview: "Attend the earlier Christmas Eve worship service at the Presbyterian Church of Los Gatos.",
+  },
+  {
+    source: "SJSU Events", venue: "Hammer Theatre Center", title: "The Takács Quartet Concert",
+    blurb: "Hear the Takács Quartet play Beethoven's String Quartet in B-flat major, opus 130.",
+    description: "The Takács Quartet performs Beethoven's String Quartet in B-flat major, opus 130.",
+  },
+  {
+    source: "San Jose Theaters", venue: "San Jose Civic", title: "Mojo Brookzz: Outta Pocket Tour",
+    blurb: 'Comedian Dyon "Mojo" Brooks brings his Outta Pocket Tour to San Jose.',
+    description: 'Comedian, actor, and internet personality Dyon "Mojo" Brooks performs two shows in San Jose on his Outta Pocket Tour.',
   },
 ];
 
