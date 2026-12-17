@@ -1,6 +1,7 @@
 // Library attendance instructions often appear after the opening paragraph.
 // Preserve them before display-copy shortening or blurb generation, and keep
 // the source's audience labels separate from guesses based on the prose.
+import { isSjplBookingInstruction } from "../../src/lib/south-bay/eventSourceFacts.mjs";
 import { stripHtml } from "./event-html.mjs";
 import { displayDate, displayTime, isoDate, parseDatePT } from "./dates.mjs";
 
@@ -205,8 +206,9 @@ export function libraryEventDetails(event, entities = {}) {
   // Read only public signup instructions. The separate instructionsToAttend
   // field can contain meeting credentials or directions for a previous series.
   const zoomInvite = /^(?:please )?email [^\s@]+@[^\s@]+ to receive the Zoom invite\.?$/i;
-  const externalSignup = signupSentences
+  const signupDirections = signupSentences
     .filter((sentence, index) => {
+      if (isSjplBookingInstruction(event, sentence)) return true;
       // Edenvale publishes appointment directions without a signup provider.
       if (/^(?:please\s+)?(?:call|email)\b.*\bto\s+(?:book|make|schedule)\s+(?:an?|your)\s+appointment\b/i.test(sentence)) return true;
       // Edenvale's volunteer session also has no provider. Keep the public
@@ -229,7 +231,7 @@ export function libraryEventDetails(event, entities = {}) {
   if (definition.registrationInfo?.provider === "EXTERNAL") {
     const phone = signupText.match(/^To register:\s+select a testing date and create an account or call the school at (\(\d{3}\) \d{3}-\d{4})\.(?=\s|$)/i)?.[1];
     if (phone && programText.includes(`Call Overfelt Adult Education Center at ${phone}`)) {
-      externalSignup.push(`To register, select a testing date and create an account, or call Overfelt Adult Education Center at ${phone}.`);
+      signupDirections.push(`To register, select a testing date and create an account, or call Overfelt Adult Education Center at ${phone}.`);
     }
   }
   // Book club signup can be in the description alone. Keep the pickup
@@ -242,7 +244,7 @@ export function libraryEventDetails(event, entities = {}) {
   // tween campaign. Use the named meeting, without inferring a signup cutoff.
   const requiredMeeting = programText.match(/\bPlayers must attend (?:our|the) ([A-Z][a-z]+ \d{1,2})(?:st|nd|rd|th)? meeting (?:in order )?to register(?=\.|, as this is when\b)/);
   let attendanceNote = uniqueSentences([
-    ...attendanceParagraphs, ...arrivalInstructions, ...walkUpCaveats, ...externalSignup, ...bookPickup,
+    ...attendanceParagraphs, ...arrivalInstructions, ...walkUpCaveats, ...signupDirections, ...bookPickup,
     ...(requiredMeeting ? [`Players must attend the ${requiredMeeting[1]} meeting to register.`] : []),
   ]);
   let description = stripHtml(String(html).replace(/<!--[^]*?-->/g, ""), { preserveLists: true });

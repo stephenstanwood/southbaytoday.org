@@ -317,6 +317,25 @@ const SJPL_OPTIONAL_BOOKINGS = [
   ["2026-11-14", "6a3f10c0f56bd86e00b95e6c", "requested"],
 ];
 const SJPL_FIRM_BOOKING = /\bregistration\s+(?:is\s+)?(?:now\s+)?(?:required|mandatory|closed|full)\b|\bmust\s+(?:register|reserve|book)\b|\bno\s+(?:drop|walk)[-\s]?ins\b|\b(?:event|program|session)\s+(?:is\s+)?(?:now\s+)?full\b/i;
+// The public form can add mandatory directions or switch to a waitlist
+// without changing the optional sentence in the program description.
+const SJPL_DEC_20_FORMS = new Map([
+  ["6a85eaec69166f088b934e2f", { cutoff: "2026-12-20T22:00:00.000Z", closes: "2 PM" }],
+  ["6a3f10cc4407827f8aa7ada6", { cutoff: "2026-12-20T23:00:00.000Z", closes: "3 PM" }],
+  ["6a88a8afb2047800299484a7", { cutoff: null }],
+]);
+const SJPL_WAITLIST = /\bwait(?:ing)?[- ]?list(?:ed)?\b/i;
+
+function sjplDec20Form(id, date) {
+  return date === "2026-12-20" ? SJPL_DEC_20_FORMS.get(id) : undefined;
+}
+
+export function isSjplBookingInstruction(event, sentence) {
+  const date = String(event.start || event.definition?.start || "").slice(0, 10);
+  return !!sjplDec20Form(event.id, date)
+    && (SJPL_FIRM_BOOKING.test(sentence) || SJPL_WAITLIST.test(sentence));
+}
+
 const SEVEN_TREES_SIGNUP_CONFLICT = {
   facts: SIGNUP_CONFLICT,
   appendAttendanceNote: "The booking form requires signup. The event description recommends it. Check with Seven Trees Library before dropping in.",
@@ -355,22 +374,24 @@ function sjplAttendanceCorrection(event, id) {
   // https://sjpl.bibliocommons.com/events/6a85eaec69166f088b934e2f
   // https://sjpl.bibliocommons.com/events/6a3f10cc4407827f8aa7ada6
   // https://sjpl.bibliocommons.com/events/6a88a8afb2047800299484a7
-  const optionalSignup = /\s*\bRegistration (?:is )?(?:requested|recommended),? but not required\./i;
-  if (fromLibrary && event.registration === REGISTRATION_REQUIRED && optionalSignup.test(description)
+  const optionalSignup = /\s*\bRegistration (?:is )?(requested|recommended),? but not required\./i;
+  const term = optionalSignup.exec(description)?.[1];
+  if (fromLibrary && event.registration === REGISTRATION_REQUIRED && term
       && !SJPL_OPTIONAL_BOOKINGS.some(([, sourceId]) => id === sourceId)
       && !SJPL_FIRM_BOOKING.test(sourceText(event))
       && !declaredRegistrationAvailability(event.attendanceNote)
       && ((event.venue === "Bascom Library" && /^LEGO®? Fun!$/i.test(event.title || ""))
         || (event.venue === "Alum Rock Library" && /^Basic English Level [01]$/i.test(event.title || "")))) {
-    let cutoff = "";
-    if (event.date === "2026-12-20") {
-      if (id === "6a85eaec69166f088b934e2f" && event.registrationClosesBy === "2026-12-20T22:00:00.000Z") cutoff = " and closes at 2 PM";
-      if (id === "6a3f10cc4407827f8aa7ada6" && event.registrationClosesBy === "2026-12-20T23:00:00.000Z") cutoff = " and closes at 3 PM";
-    }
+    const form = sjplDec20Form(id, event.date);
+    // A new restriction or changed deadline supersedes the verified form.
+    if (form && (event.attendanceStatus || SJPL_WAITLIST.test(sourceText(event))
+        || (event.registrationClosesBy && event.registrationClosesBy !== form.cutoff))) return;
+    const cutoff = form?.closes && event.registrationClosesBy ? ` and closes at ${form.closes}` : "";
+    const guidance = form ? `${term.toLowerCase()} but optional` : "optional";
     return {
       facts: SIGNUP_CONFLICT,
       copyReplacements: [[optionalSignup, ""]],
-      appendAttendanceNote: `The booking form requires registration${cutoff}. The description says signup is optional. Check with ${event.venue} before going.`,
+      appendAttendanceNote: `The booking form requires registration${cutoff}. The description says signup is ${guidance}. Check with ${event.venue} before going.`,
     };
   }
 

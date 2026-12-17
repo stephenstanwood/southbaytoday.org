@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { deriveBiblioRegistration, eventSourceDefinitions } from "../generate-events.mjs";
+import { deriveBiblioRegistration, eventSourceDefinitions, registrationAtPublication } from "../generate-events.mjs";
 import { isBriefingEventAvailable } from "../lib/city-briefing-integrity.mjs";
 import { biblioEventOccurrence, fetchRegistrationWindowStatus } from "../lib/library-event-details.mjs";
+import { polishReviewedEventCopy } from "../../src/lib/south-bay/eventCopyEdits.mjs";
 import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFacts.mjs";
 import {
   registrationLabel, requiresAttendanceConfirmation, resolveRegistrationClosesBy,
@@ -184,4 +185,75 @@ test("a refused SJPL window is unknown, and other library hosts remain independe
     fetchImpl: async () => new Response(null, { status: 403 }), log: message => logs.push(message),
   }), null);
   assert.match(logs[0], /HTTP 403/);
+});
+
+test("December 20 signup notes survive SJPL import, copy review and republication", async t => {
+  const now = new Date("2026-12-17T01:04:00Z");
+  t.mock.timers.enable({ apis: ["Date"], now });
+  // The Level 0 form covers the remaining series, including December 27.
+  const sessions = [
+    ["6a85eaec69166f088b934e2f", "LEGO® Fun!", "24", "14:00", "16:00", "recommended", "2 PM"],
+    ["6a3f10cc4407827f8aa7ada6", "Basic English Level 1", "22", "15:00", "16:00", "requested", "3 PM"],
+    ["6a88a8afb2047800299484a7", "Basic English Level 0", "22", "14:00", "15:00", "requested", null],
+  ];
+  const locations = { 24: { name: "Bascom" }, 22: { name: "Alum Rock" } };
+  const events = {};
+  for (const [id, title, branchLocationId, start, end, , closing] of sessions) {
+    const lego = branchLocationId === "24";
+    events[id] = { id, definition: {
+      title, branchLocationId, start: "2026-12-20T" + start, end: "2026-12-20T" + end,
+      description: lego
+        ? "<p>For children and families. Registration recommended but not required.</p><p>Parents must accompany children under 5.</p>"
+        : "<strong>Free. Registration requested, but not required.</strong>",
+      registrationInfo: {
+        provider: "BIBLIO_EVENTS", cap: lego ? 25 : 20, waitlistEnabled: !lego, instructions: null,
+        scope: closing ? null : "ALL_REMAINING", registrationEnd: { windowType: closing ? "EVENT_START" : "EVENT_END" },
+      },
+    } };
+  }
+  t.mock.method(globalThis, "fetch", async input => {
+    const url = new URL(input);
+    assert.equal(url.origin, "https://gateway.bibliocommons.com");
+    return Response.json({ entities: { locations, events: url.searchParams.get("page") === "1" ? events : {} } });
+  });
+  const sjpl = eventSourceDefinitions().find(source => source.id === "fetchSjplEvents");
+  const publish = row => registrationAtPublication(polishReviewedEventCopy(applyVerifiedEventFacts(row)), now.getTime());
+  const rows = await sjpl.fn();
+  assert.equal(rows.length, 3);
+  for (const [id, , branch, , , term, closing] of sessions) {
+    const row = rows.find(e => e.id === "sjpl-" + id);
+    const result = publish(row);
+    assert.equal(requiresAttendanceConfirmation(result), true);
+    assert.equal(registrationLabel(result), "");
+    assert.equal(result.registrationClosesBy, null);
+    assert.equal(isBriefingEventAvailable(result, now.getTime()), false);
+    assert.match(result.attendanceNote, /requires registration/);
+    assert.ok(result.attendanceNote.includes(term + " but optional"));
+    assert.ok(result.attendanceNote.includes(locations[branch].name + " Library"));
+    if (closing) assert.ok(result.attendanceNote.includes("closes at " + closing));
+    else assert.doesNotMatch(result.attendanceNote, /closes|December 27/);
+    assert.doesNotMatch(result.description, /not required/i);
+    assert.match(result.description, branch === "24" ? /under 5/ : /Free\./);
+    assert.deepEqual(publish(result), result);
+
+    for (const change of [
+      { registrationClosesBy: "2026-12-19T19:00:00.000Z" },
+      { attendanceNote: "Waiting list only." },
+      { registration: "full", attendanceNote: "Join the waitlist." },
+      { registration: "closed" },
+    ]) {
+      const updated = { ...row, ...change };
+      assert.equal(applyVerifiedEventFacts(updated), updated);
+    }
+  }
+  for (const instruction of ["You must register in advance.", "Join the waitlist."]) {
+    for (const event of Object.values(events)) event.definition.registrationInfo.instructions = instruction;
+    const updated = await sjpl.fn();
+    assert.equal(updated.length, 3);
+    for (const row of updated) {
+      const result = publish(row);
+      assert.equal(result.registration, "required");
+      assert.equal(result.attendanceNote, instruction);
+    }
+  }
 });
