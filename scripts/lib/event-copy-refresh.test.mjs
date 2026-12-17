@@ -56,6 +56,56 @@ test("Alviso's desk instructions appear once only when both times agree", () => 
   }
 });
 
+test("Alviso's public signup limit survives alongside the desk time and total capacity", () => {
+  const { event, cached, sourceDescription } = librarySignups.find(row => row.event.title.startsWith("STEM Sundays"));
+  const imported = (limit, provider = "EXTERNAL") => libraryEventDetails({ definition: {
+    description: sourceDescription,
+    registrationInfo: {
+      provider, instructions: "<p>Registration opens 30 minutes before beginning of program at the information desk. 20 seats total.<br>" + limit + "<br></p>",
+      instructionsToAttend: "9 seats per registration.",
+    },
+  } });
+  for (const [limit, expected] of [["1 seat per registration", "one seat"], ["2 seats per registration.", "2 seats"]]) {
+    const { description, attendanceNote } = imported(limit);
+    const result = polishReviewedEventCopy(applyVerifiedEventFacts({
+      ...event, blurb: cached, description: polishDescription(description), attendanceNote: polishAttendanceNote(attendanceNote),
+    }));
+    assert.equal(result.attendanceNote, "Each registration covers " + expected + ". " + event.attendanceNote);
+    assert.ok(result.description.includes(result.attendanceNote));
+    assert.equal(result.description.match(/information desk/g).length, 1);
+    assert.match(result.description, /20 seats/);
+    assert.deepEqual(polishReviewedEventCopy(applyVerifiedEventFacts(result)), result);
+  }
+  assert.equal(imported("").attendanceNote, undefined);
+  assert.equal(imported("1 seat per registration for another workshop.").attendanceNote, undefined);
+  assert.equal(imported("1 seat per registration", "BIBLIO_EVENTS").attendanceNote, undefined);
+});
+
+test("Alum Rock's Level 0 instructor languages survive cleanup only when stated by the library", () => {
+  const { event } = librarySignups.find(row => row.event.title === "Basic English Level 0");
+  const fromSource = (statement, title = event.title) => {
+    const { description } = libraryEventDetails({ definition: {
+      title, description: "<p>Learn the basics of English in&nbsp;an inclusive and welcoming environment!</p>"
+        + "<p>You will:<br>• Learn basic vocabulary<br>• Understand simple grammar<br>• Read simple texts and write basic sentences<br><br>"
+        + statement + "<br>Free. Registration requested, but not required.</p>",
+    } });
+    return polishReviewedEventCopy(applyVerifiedEventFacts({
+      ...event, title, description: polishDescription(description), registration: "required",
+      attendanceStatus: undefined, attendanceNote: undefined,
+    }));
+  };
+  const statement = "这门课将由一位精通英语和中文的老师授课。";
+  const result = fromSource(statement);
+  assert.match(result.description, /The teacher speaks English and Chinese\./);
+  assert.equal(result.blurb, result.description);
+  assert.equal(result.attendanceNote, event.attendanceNote);
+  assert.equal(result.attendanceStatus, "needs-confirmation");
+  assert.deepEqual(polishReviewedEventCopy(applyVerifiedEventFacts(result)), result);
+  for (const other of [fromSource(""), fromSource(statement.replace("中文", "法语")), fromSource(statement, "Basic English Level 1")]) {
+    assert.doesNotMatch(other.description, /Chinese/);
+  }
+});
+
 test("library previews defer to changed times, audiences and booking guidance", () => {
   const listing = title => librarySignups.find(row => row.event.title === title).event;
   const craft = listing("Winter Crafts");

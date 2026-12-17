@@ -113,6 +113,22 @@ export function libraryEventCategory(event, entities, inferred) {
   if (types.includes("Self-Improvement & Parenting") && /^Growing Readers: Early Learning at Home$/i.test(title)
       && /\bworkshop\b/i.test(text(event.description || definition.description))) return "education";
 
+  // An audience of children can hide the subject of a science lesson.
+  // Use the library's subject and the activity together. The county also
+  // tags open LEGO play as STEM, and Palo Alto groups science with health.
+  if (inferred === "family") {
+    // https://sjpl.bibliocommons.com/events/6aa44585101eb7003f2f539b
+    // https://sjpl.bibliocommons.com/events/6b04d4513d53232988767801
+    if (types.includes("Coding") && types.every(t => t === "Coding" || t === "STEAM")
+        && /\b(?:robotics|dash bots)\b/i.test(title)) return "education";
+    // https://sccl.bibliocommons.com/events/6b231bf53c44772f5f56b9ca
+    if (only === "STEM, Technology, & Science" && /\bchemistry\b/i.test(title)
+        && /\bpaper chromatography\b/i.test(text(event.description || definition.description))) return "education";
+    // https://paloalto.bibliocommons.com/events/6ae3c3ad9b955d531f7ba1df
+    if (only === "Health & Science" && /\bnight sky\b/i.test(title)
+        && /\btelescope demonstration\b/i.test(text(event.description || definition.description))) return "education";
+  }
+
   if (inferred !== "community" && inferred !== "education") return inferred;
   // Finals study rooms appear under Workshops, Jobs & Career and even
   // Subject Varies. Require both a study session and an exam reference.
@@ -146,6 +162,9 @@ export function libraryEventCategory(event, entities, inferred) {
       && types.every(t => ["Crafts & Hobbies", "Christmas", "Winter Holidays", "Celebrations & Festivities"].includes(t))
       && /^(?:Saturday Crafternoons: Holiday Crafts|Sunday Crafternoon: Ornament Decorating|Adult Craft Club: Christmas Magnets|DIY Prize Ribbons)$/i.test(title)) return "arts";
   // SJPL also uses Crafts & Hobbies for chess, bingo and social clubs.
+  // https://sjpl.bibliocommons.com/events/69b97e62c94c122f19be4a5a
+  // https://sjpl.bibliocommons.com/events/6a0f9afe8ea300e26317a929
+  if (only === "Crafts & Hobbies" && /^(?:Adult Craftivities|Journaling Jam \(with Tea & Snacks\))$/i.test(title)) return "arts";
   if (types.includes("Crafts & Hobbies") && types.every(t => t === "Crafts & Hobbies" || t === "Health & Wellness")
       && /^(?:Teen Craft & Connect|Calabazas Adult Activities: Crafts)$/i.test(title)) return "arts";
   if (types.includes("Crafts & Hobbies") && types.every(t => t === "Crafts & Hobbies" || t === "Winter Holidays")) {
@@ -229,6 +248,13 @@ export function libraryEventDetails(event, entities = {}) {
   // https://sjpl.bibliocommons.com/events/6a21e0423afbb4961bdc1baa
   const programText = text(html);
   if (definition.registrationInfo?.provider === "EXTERNAL") {
+    // Alviso gives the per-registration limit separately from total capacity.
+    // https://sjpl.bibliocommons.com/events/69c588e69057005337d09002
+    const seats = signupSentences.find(sentence => /^[1-9]\d* seats? per registration\.?$/i.test(sentence));
+    if (seats) {
+      const count = parseInt(seats, 10);
+      signupDirections.push(count === 1 ? "Each registration covers one seat." : "Each registration covers " + count + " seats.");
+    }
     const phone = signupText.match(/^To register:\s+select a testing date and create an account or call the school at (\(\d{3}\) \d{3}-\d{4})\.(?=\s|$)/i)?.[1];
     if (phone && programText.includes(`Call Overfelt Adult Education Center at ${phone}`)) {
       signupDirections.push(`To register, select a testing date and create an account, or call Overfelt Adult Education Center at ${phone}.`);
@@ -248,6 +274,13 @@ export function libraryEventDetails(event, entities = {}) {
     ...(requiredMeeting ? [`Players must attend the ${requiredMeeting[1]} meeting to register.`] : []),
   ]);
   let description = stripHtml(String(html).replace(/<!--[^]*?-->/g, ""), { preserveLists: true });
+  // Preserve the instructor's languages before display cleanup drops the
+  // Chinese sentence. Other levels and sessions have different teachers.
+  // https://sjpl.bibliocommons.com/events/6a88a8afb2047800299484a7
+  if ((event.title || definition.title) === "Basic English Level 0") {
+    description = description.replace("write basic sentences 这门课将由一位精通英语和中文的老师授课。",
+      "write basic sentences. The teacher speaks English and Chinese.");
+  }
   // Both January 6 and 13 belong to the same series. Keep the dated times
   // without inferring a frequency from the conflicting introduction.
   // https://sccl.bibliocommons.com/events/6b21c34d4f94b82ff0523f4f

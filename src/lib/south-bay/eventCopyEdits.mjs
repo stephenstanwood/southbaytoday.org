@@ -16162,7 +16162,7 @@ function alignVisitInstructions(next) {
   if (source === "San Jose Public Library" && venue === "Alviso Library"
       && title === "STEM Sundays: Experiment with Gravity" && next.registration === "required"
       && !next.registrationClosesBy && !next.attendanceStatus
-      && attendanceNote === "In-person registration opens at the information desk 30 minutes before the program.") {
+      && /^(?:Each registration covers (?:one seat|\d+ seats)\. )?In-person registration opens at the information desk 30 minutes before the program\.$/.test(attendanceNote)) {
     next.description = description.replace(
       /In-person registration is required\. Sign up at the information desk 30 minutes before the program starts\. There are (\d+) seats\./,
       "There are $1 seats, and registration is required. " + attendanceNote,
@@ -16473,13 +16473,14 @@ const REVIEWED_PREVIEW_PAIRS = [
     revisedDescription: "Educational Park Branch Library hosts this monthly craft session for adults only. Registration is required. This month's workshop is part of the library's Winter Holidays and Christmas celebrations.",
     preview: "Paint ceramic picture frame magnets for Christmas at a free workshop for adults.",
   },
-  {
+  // Keep the language detail only on sessions whose source names it.
+  ...["", " The teacher speaks English and Chinese."].map(languages => ({
     source: "San Jose Public Library", venue: "Alum Rock Library", title: "Basic English Level 0",
     attendanceStatus: "needs-confirmation",
     blurb: "Learn basic English vocabulary, simple grammar, and beginner reading and writing in a welcoming classroom setting.",
-    description: "Practice English in a welcoming class for beginners. Work on vocabulary and grammar, read simple texts, and write sentences. Free.",
-    revisedDescription: "This free class welcomes beginners. Practice English vocabulary and grammar, read simple texts, and write sentences.",
-  },
+    description: "Practice English in a welcoming class for beginners. Work on vocabulary and grammar, read simple texts, and write sentences." + languages + " Free.",
+    revisedDescription: "This free class welcomes beginners. Practice English vocabulary and grammar, read simple texts, and write sentences." + languages,
+  })),
   {
     source: "San Jose Public Library", venue: "Village Square Library", title: "Winter Crafts",
     date: "2026-12-18", time: "3:30 PM",
