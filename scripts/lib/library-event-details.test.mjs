@@ -162,6 +162,10 @@ test("library subject tags distinguish crafts, writing, support and storytime fr
     ["Friday Craftenoon: Winter Holidays Ornaments", ["Crafts & Hobbies"], "community"],
     ["Friday Crafternoon: Winter Holiday Ornaments", ["Crafts & Hobbies"], "community"],
     ["Teens Reach Crafternoon: Ornament Decorating", ["Crafts & Hobbies"], "education"],
+    ["Sunday Crafternoon: Ornament Decorating", ["Christmas", "Crafts & Hobbies"], "community"],
+    ["Saturday Crafternoons: Holiday Crafts", ["Christmas", "Celebrations & Festivities", "Crafts & Hobbies", "Winter Holidays"], "community"],
+    ["Adult Craft Club: Christmas Magnets", ["Christmas", "Crafts & Hobbies", "Winter Holidays"], "community"],
+    ["DIY Prize Ribbons", ["Crafts & Hobbies"], "education"],
     ["Coloring for Adults", ["Crafts & Hobbies"], "community"],
     ["Teen Craft & Connect", ["Crafts & Hobbies"], "community"],
     [" Calabazas Adult Activities: Crafts", ["Crafts & Hobbies", "Health & Wellness"], "community"],
@@ -191,6 +195,9 @@ test("library subject tags distinguish crafts, writing, support and storytime fr
   assert.equal(category("Winter Crafts", ["Winter Holidays"], "community"), "community");
   assert.equal(category("Friendship Bracelets", ["Crafts & Hobbies", "STEAM"], "education"), "education");
   assert.equal(category("Friday Crafternoons", ["Crafts & Hobbies", "STEAM"], "education"), "education");
+  assert.equal(category("DIY Prize Ribbons", ["Crafts & Hobbies", "STEAM"], "education"), "education");
+  assert.equal(category("Holiday Bingo", ["Christmas", "Crafts & Hobbies"], "community"), "community");
+  assert.equal(category("Saturday Crafternoons: Holiday Crafts", ["Winter Holidays"], "community"), "community");
   assert.equal(category("Teens Reach Meeting", ["Crafts & Hobbies"], "community"), "community");
   assert.equal(category("Cricut Open Lab", ["Crafts & Hobbies"], "education"), "education");
   assert.equal(category("Calabazas Adult Activities: Crafts", ["Health & Wellness"], "community"), "community");

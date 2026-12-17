@@ -9636,7 +9636,7 @@
       "city": "san-jose",
       "registration": "full",
       "registrationClosesBy": "2026-12-20T21:00:00.000Z",
-      "category": "community",
+      "category": "arts",
       "cost": "free",
       "description": "Choose from a couple of premade ornaments and use the craft supplies to decorate one or two for your tree. While the paint dries, you can also make paper ornaments. This project is best for ages 7 and up. Adults are encouraged to join in. Younger children may need help from an adult or older sibling. Supplies are limited. Registration is required.",
       "sourceAudiences": [
@@ -9676,7 +9676,8 @@
       "audienceAge": "kids",
       "blurb": "Explore gravity with a hands-on experiment at Sunday's STEM program.",
       "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/663e9077d0c51c2567fa035a376129b2/sjplbet_steam.png",
-      "firstSeenAt": "2026-12-17T00:48:31.797Z"
+      "firstSeenAt": "2026-12-17T00:48:31.797Z",
+      "attendanceNote": "In-person registration opens at the information desk 30 minutes before the program."
     },
     {
       "id": "sccl-6af11f59035faf0033e25148",
@@ -15572,11 +15573,11 @@
       "venue": "Bascom Library",
       "address": "1000 S. Bascom Ave San Jose",
       "city": "san-jose",
-      "registration": "required",
-      "registrationClosesBy": "2026-12-20T22:00:00.000Z",
+      "registration": null,
+      "registrationClosesBy": null,
       "category": "family",
       "cost": "free",
-      "description": "Children and families can build with LEGO bricks at Bascom Library on the third Sunday of each month. Ask staff to photograph your creation. The library may show the photo on its LCD TV. Registration recommended but not required. Important: Parents must accompany children under 5 because small LEGO pieces can be choking hazards. Related reading includes \"LEGO\" by Alexander Lowe and \"Amazing Vehicles\" by Rona Skene.",
+      "description": "Children and families can build with LEGO bricks at Bascom Library on the third Sunday of each month. Ask staff to photograph your creation. The library may show the photo on its LCD TV. Important: Parents must accompany children under 5 because small LEGO pieces can be choking hazards. Related reading includes \"LEGO\" by Alexander Lowe and \"Amazing Vehicles\" by Rona Skene.",
       "sourceAudiences": [
         "Kids, ages 5-10",
         "Pre-Teens, ages 10-12"
@@ -15587,7 +15588,9 @@
       "audienceAge": "kids",
       "blurb": "Build with LEGO bricks for a chance to see your creation on the library's TV.",
       "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/0667e6d8f8036dd38715cfb8f644ba3c/th-2112806826.jpg",
-      "firstSeenAt": "2026-12-17T00:48:31.797Z"
+      "firstSeenAt": "2026-12-17T00:48:31.797Z",
+      "attendanceStatus": "needs-confirmation",
+      "attendanceNote": "The booking form requires registration and closes at 2 PM. The description says signup is optional. Check with Bascom Library before going."
     },
     {
       "id": "sjpl-6b062ffcc225ba002c103c23",
@@ -16339,7 +16342,7 @@
       "venue": "Alviso Library",
       "address": "5050 North First St. San Jose",
       "city": "san-jose",
-      "category": "community",
+      "category": "arts",
       "cost": "free",
       "description": "Join us at Alviso Branch Library this Saturday for holiday crafts, including Christmas projects. Make beaded trees, cut out snowflakes, or create ornaments. The library provides all the supplies. Free. All ages are welcome, although younger participants may need help from a caregiver.",
       "sourceAudiences": [
@@ -17845,7 +17848,7 @@
       "city": "san-jose",
       "registration": "required",
       "registrationClosesBy": "2026-12-20T22:00:00.000Z",
-      "category": "education",
+      "category": "arts",
       "cost": "free",
       "description": "Edenvale Branch Library offers this workshop for beginners. Use a button maker to create your design, then add colorful decorations to turn it into a prize ribbon. The Friends of the Library provide materials while supplies last. The workshop is free. Registration is required.",
       "sourceAudiences": [
@@ -19323,11 +19326,11 @@
       "venue": "Alum Rock Library",
       "address": "3090 Alum Rock Ave San Jose",
       "city": "san-jose",
-      "registration": "required",
-      "registrationClosesBy": "2026-12-20T23:00:00.000Z",
+      "registration": null,
+      "registrationClosesBy": null,
       "category": "education",
       "cost": "free",
-      "description": "Practice English in a welcoming class for beginners. Work on vocabulary and grammar, read simple texts, and write sentences. Lớp này sẽ được giảng dạy bởi một giáo viên có khả năng song ngữ Anh-Việt. Free. Registration requested, but not required.",
+      "description": "Practice English in a welcoming class for beginners. Work on vocabulary and grammar, read simple texts, and write sentences. Lớp này sẽ được giảng dạy bởi một giáo viên có khả năng song ngữ Anh-Việt. Free.",
       "sourceAudiences": [
         "Adults, ages 18+"
       ],
@@ -19337,7 +19340,9 @@
       "audienceAge": "adult",
       "blurb": "Build basic English vocabulary and grammar and practice reading and writing simple sentences with a bilingual teacher.",
       "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/41242a864624d8d878e2a40a0d631a3b/Untitleddesign(1).png",
-      "firstSeenAt": "2026-12-17T00:48:31.797Z"
+      "firstSeenAt": "2026-12-17T00:48:31.797Z",
+      "attendanceStatus": "needs-confirmation",
+      "attendanceNote": "The booking form requires registration and closes at 3 PM. The description says signup is optional. Check with Alum Rock Library before going."
     },
     {
       "id": "sjpl-6b0f12d26aa6bd003a31adee",
@@ -19826,7 +19831,7 @@
       "city": "san-jose",
       "registration": "full",
       "registrationClosesBy": "2026-12-19T22:00:00.000Z",
-      "category": "community",
+      "category": "arts",
       "cost": "free",
       "description": "Paint ceramic Christmas picture frame magnets this holiday season! This is a free, adults-only monthly craft time at Educational Park Branch Library. Registration is required. This event is part of the library's Winter Holidays and Christmas celebrations.",
       "sourceAudiences": [
@@ -20001,10 +20006,10 @@
       "venue": "Alum Rock Library",
       "address": "3090 Alum Rock Ave San Jose",
       "city": "san-jose",
-      "registration": "required",
+      "registration": null,
       "category": "education",
       "cost": "free",
-      "description": "Practice English in a welcoming class for beginners. Work on vocabulary and grammar, read simple texts, and write sentences. Free. Registration requested, but not required.",
+      "description": "Practice English in a welcoming class for beginners. Work on vocabulary and grammar, read simple texts, and write sentences. Free.",
       "sourceAudiences": [
         "Adults, ages 18+"
       ],
@@ -20014,7 +20019,10 @@
       "audienceAge": "adult",
       "blurb": "Learn basic English vocabulary, simple grammar, and beginner reading and writing in a welcoming classroom setting.",
       "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/41242a864624d8d878e2a40a0d631a3b/Untitleddesign(1).png",
-      "firstSeenAt": "2026-12-17T00:48:31.797Z"
+      "firstSeenAt": "2026-12-17T00:48:31.797Z",
+      "registrationClosesBy": null,
+      "attendanceStatus": "needs-confirmation",
+      "attendanceNote": "The booking form requires registration. The description says signup is optional. Check with Alum Rock Library before going."
     },
     {
       "id": "sjpl-6a99d8a81c197d11325d1500",
@@ -24393,7 +24401,7 @@
       "venue": "San José Animal Care Center",
       "address": "San José Animal Care Center, 2750 Monterey Road, San José, CA 95111",
       "city": "san-jose",
-      "category": "food",
+      "category": "community",
       "cost": null,
       "description": "The San José Animal Care Center hosts a fee-waived adoption event with Habbas Law, aiming to find homes for about 150 shelter pets, including dogs, cats, and rabbits. The event also features food trucks, community vendors, and local shelter partners.",
       "url": "https://www.sanjoseca.gov/Home/Components/News/News/7720/",

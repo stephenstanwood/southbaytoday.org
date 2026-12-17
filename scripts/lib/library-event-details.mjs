@@ -136,6 +136,14 @@ export function libraryEventCategory(event, entities, inferred) {
   if (only === "Arts & Crafts" || only === "Writing & Poetry") return "arts";
   if (types.includes("Crafts, Maker, & DIY") && types.every(t => t === "Crafts, Maker, & DIY" || t === "Arts & Culture")
       && /^(?:Crafter Dark:|Watercolor Workshop\b)/i.test(title)) return "arts";
+  // SJPL adds holiday tags to these workshops. Keep mixed STEAM sessions separate.
+  // https://sjpl.bibliocommons.com/events/693c7e827ed7c62f00aa31b5
+  // https://sjpl.bibliocommons.com/events/6b062fec614b8b0045fa1356
+  // https://sjpl.bibliocommons.com/events/6b11b538ae0a8e0110bf9dfa
+  // https://sjpl.bibliocommons.com/events/6a937d1e6383850d1b24a1dc
+  if (types.includes("Crafts & Hobbies")
+      && types.every(t => ["Crafts & Hobbies", "Christmas", "Winter Holidays", "Celebrations & Festivities"].includes(t))
+      && /^(?:Saturday Crafternoons: Holiday Crafts|Sunday Crafternoon: Ornament Decorating|Adult Craft Club: Christmas Magnets|DIY Prize Ribbons)$/i.test(title)) return "arts";
   // SJPL also uses Crafts & Hobbies for chess, bingo and social clubs.
   if (types.includes("Crafts & Hobbies") && types.every(t => t === "Crafts & Hobbies" || t === "Health & Wellness")
       && /^(?:Teen Craft & Connect|Calabazas Adult Activities: Crafts)$/i.test(title)) return "arts";

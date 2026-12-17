@@ -310,6 +310,13 @@ const NEUROSPHERE_GRADES = /\bThis program is open for 2nd[-–]([78])th graders
 const SAVVY_BIKE_RIBBON_CUTTING = "https://business.campbellchamber.net/events/details/savvy-bike-ribbon-cutting-16574";
 
 const SIGNUP_CONFLICT = { registration: null, registrationClosesBy: null, attendanceStatus: "needs-confirmation" };
+// The verified optional sessions have their own date and availability checks.
+// Do not reinterpret their old booking forms as new conflicts.
+const SJPL_OPTIONAL_BOOKINGS = [
+  ["2026-11-15", "6a85eaec69166f088b934e2e", "recommended"],
+  ["2026-11-14", "6a3f10c0f56bd86e00b95e6c", "requested"],
+];
+const SJPL_FIRM_BOOKING = /\bregistration\s+(?:is\s+)?(?:now\s+)?(?:required|mandatory|closed|full)\b|\bmust\s+(?:register|reserve|book)\b|\bno\s+(?:drop|walk)[-\s]?ins\b|\b(?:event|program|session)\s+(?:is\s+)?(?:now\s+)?full\b/i;
 const SEVEN_TREES_SIGNUP_CONFLICT = {
   facts: SIGNUP_CONFLICT,
   appendAttendanceNote: "The booking form requires signup. The event description recommends it. Check with Seven Trees Library before dropping in.",
@@ -342,6 +349,39 @@ function sjplAttendanceCorrection(event, id) {
   if (id?.length !== 24 || event.virtual) return;
   const description = event.description || "";
   const fromLibrary = event.source === "San Jose Public Library";
+  // The booking forms require signup but each program calls it optional.
+  // Only the first two forms give a cutoff for the Dec 20 session. Level 0
+  // lists Dec 27, a week after the class.
+  // https://sjpl.bibliocommons.com/events/6a85eaec69166f088b934e2f
+  // https://sjpl.bibliocommons.com/events/6a3f10cc4407827f8aa7ada6
+  // https://sjpl.bibliocommons.com/events/6a88a8afb2047800299484a7
+  const optionalSignup = /\s*\bRegistration (?:is )?(?:requested|recommended),? but not required\./i;
+  if (fromLibrary && event.registration === REGISTRATION_REQUIRED && optionalSignup.test(description)
+      && !SJPL_OPTIONAL_BOOKINGS.some(([, sourceId]) => id === sourceId)
+      && !SJPL_FIRM_BOOKING.test(sourceText(event))
+      && !declaredRegistrationAvailability(event.attendanceNote)
+      && ((event.venue === "Bascom Library" && /^LEGO®? Fun!$/i.test(event.title || ""))
+        || (event.venue === "Alum Rock Library" && /^Basic English Level [01]$/i.test(event.title || "")))) {
+    let cutoff = "";
+    if (event.date === "2026-12-20") {
+      if (id === "6a85eaec69166f088b934e2f" && event.registrationClosesBy === "2026-12-20T22:00:00.000Z") cutoff = " and closes at 2 PM";
+      if (id === "6a3f10cc4407827f8aa7ada6" && event.registrationClosesBy === "2026-12-20T23:00:00.000Z") cutoff = " and closes at 3 PM";
+    }
+    return {
+      facts: SIGNUP_CONFLICT,
+      copyReplacements: [[optionalSignup, ""]],
+      appendAttendanceNote: `The booking form requires registration${cutoff}. The description says signup is optional. Check with ${event.venue} before going.`,
+    };
+  }
+
+  // https://sjpl.bibliocommons.com/events/69c588e69057005337d09002
+  if (fromLibrary && event.venue === "Alviso Library" && /^STEM Sundays?:/i.test(event.title || "")
+      && event.registration === REGISTRATION_REQUIRED && !event.registrationClosesBy
+      && !declaredRegistrationAvailability(event.attendanceNote)
+      && /\bIn-person registration (?:is )?required\. (?:Participants can register for the program 30 minutes prior to (?:the )?start of (?:the )?program at (?:the )?information desk|Sign up at the information desk 30 minutes before the program starts)\./i.test(description)) {
+    return { appendAttendanceNote: ALVISO_STEM_SIGNUP };
+  }
+
   const closedDate = ROSE_GARDEN_CLOSED_DATES[id];
   const roseGardenLesson = closedDate ? event.date === closedDate
     : fromLibrary && event.venue === "Rose Garden Library"
@@ -5572,14 +5612,11 @@ const CORRECTIONS = [
   // capped booking widgets. Keep stronger later availability/instruction
   // notices, and stop matching if the organizer changes that admission text.
   // Evidence: docs/qa/2026-11-12-2107z-fact-check.md.
-  ...[
-    ["2026-11-15", "6a85eaec69166f088b934e2e", "recommended"],
-    ["2026-11-14", "6a3f10c0f56bd86e00b95e6c", "requested"],
-  ].map(([date, sourceId, wording]) => ({
+  ...SJPL_OPTIONAL_BOOKINGS.map(([date, sourceId, wording]) => ({
     date,
     matches: event => /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/([a-f0-9]+)\/?$/.exec(event.url || "")?.[1] === sourceId
       && new RegExp(`\\bregistration\\s+(?:is\\s+)?${wording}\\s+but\\s+not\\s+required\\b`, "i").test(sourceText(event))
-      && !/\bregistration\s+(?:is\s+)?(?:now\s+)?(?:required|mandatory|closed|full)\b|\bmust\s+(?:register|reserve|book)\b|\bno\s+(?:drop|walk)[-\s]?ins\b|\b(?:event|program|session)\s+(?:is\s+)?(?:now\s+)?full\b/i.test(sourceText(event))
+      && !SJPL_FIRM_BOOKING.test(sourceText(event))
       && ![REGISTRATION_FULL, REGISTRATION_CLOSED, REGISTRATION_APPOINTMENT].includes(event.registration),
     facts: { registration: REGISTRATION_NONE, registrationClosesBy: null },
     appendAttendanceNote: `Registration is ${wording} but not required.`,

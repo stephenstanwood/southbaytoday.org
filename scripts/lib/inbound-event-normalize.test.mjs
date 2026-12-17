@@ -7,6 +7,19 @@ import { polishReviewedEventCopy } from "../../src/lib/south-bay/eventCopyEdits.
 import { VIRTUAL_TITLE_SIGNALS } from "../social/lib/content-rules.mjs";
 import { classifyAudienceAge } from "../../src/lib/south-bay/audienceAge.mjs";
 
+test("food trucks at a shelter adoption event do not make it a food event", () => {
+  const [row] = fetchInboundEvents({ today: "2026-12-16", events: [{
+    cityKey: "san-jose", title: "Ruff on Injustice with a Heart for Paws Day Pet Adoption Event",
+    startsAt: "2026-12-19T10:00:00-08:00", endsAt: "2026-12-19T16:00:00-08:00",
+    location: "San José Animal Care Center, 2750 Monterey Road, San José, CA 95111",
+    description: "Adopt a shelter pet. Food trucks and community vendors will be on site.",
+    sourceUrl: "https://www.sanjoseca.gov/Home/Components/News/News/7720/",
+  }] });
+  assert.equal(row.category, "community");
+  assert.equal(inferCategory("Food Truck Festival", "Includes a pet adoption event.", ""), "food");
+  assert.equal(inferCategory("Pet Adoption Workshop", "Learn about pet care.", ""), "education");
+});
+
 test("December newsletter listings retain verified admission through import and copy review", () => {
   const [craft, mixer] = fetchInboundEvents({ today: "2026-12-12", events: [
     {

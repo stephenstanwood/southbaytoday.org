@@ -43,6 +43,72 @@ test("Mojo Brookzz retains his stage name and uses Brooks in his full name at bo
   }
 });
 
+test("Bascom LEGO and Alum Rock English flag signup conflicts using each session's own instructions", () => {
+  for (const [id, title, venue, description, cutoff, closing] of [
+    ["6a85eaec69166f088b934e2f", "LEGO Fun!", "Bascom Library", "Registration recommended but not required.", "2026-12-20T22:00:00.000Z", "2 PM"],
+    ["6a3f10cc4407827f8aa7ada6", "Basic English Level 1", "Alum Rock Library", "Registration requested, but not required.", "2026-12-20T23:00:00.000Z", "3 PM"],
+    ["6a88a8afb2047800299484a7", "Basic English Level 0", "Alum Rock Library", "Registration requested, but not required.", null, null],
+  ]) {
+    const event = {
+      source: "San Jose Public Library", title, venue, date: "2026-12-20",
+      url: 'https://sjpl.bibliocommons.com/events/' + id, description: "Free. " + description,
+      registration: "required", registrationClosesBy: cutoff, attendanceNote: "Room B.",
+    };
+    const result = applyVerifiedEventFacts(event);
+    assert.ok(requiresAttendanceConfirmation(result));
+    assert.equal(registrationLabel(result), "");
+    assert.equal(result.registrationClosesBy, null);
+    assert.equal(result.description, "Free.");
+    assert.match(result.attendanceNote, /^Room B\. .*requires registration.*optional/);
+    assert.ok(result.attendanceNote.includes(venue));
+    if (closing) assert.ok(result.attendanceNote.includes(closing));
+    else assert.doesNotMatch(result.attendanceNote, /closes/);
+    assert.deepEqual(applyVerifiedEventFacts(result), result);
+
+    const next = applyVerifiedEventFacts({ ...event, date: "2027-01-17",
+      url: "https://sjpl.bibliocommons.com/v2/events/0123456789abcdef01234567" });
+    assert.ok(requiresAttendanceConfirmation(next));
+    assert.doesNotMatch(next.attendanceNote, /closes/);
+    for (const change of [
+      { registration: "closed" }, { registration: "full" }, { registration: "appointment-only" },
+      { registration: "none" }, { description: "Registration is required." }, { venue: "Another Library" },
+      { attendanceNote: "The session is now full." }, { attendanceNote: "No walk-ins." },
+      { attendanceNote: "Registration has closed." }, { attendanceNote: "You must register." },
+      { url: "https://example.org/events/" + id }, { source: "Other library" }, { virtual: true },
+    ]) {
+      const updated = { ...event, ...change };
+      assert.equal(applyVerifiedEventFacts(updated), updated);
+    }
+  }
+});
+
+test("Alviso STEM Sundays show desk signup on the card only when this session specifies it", () => {
+  const event = {
+    source: "San Jose Public Library", title: "STEM Sundays: Experiment with Gravity", venue: "Alviso Library",
+    url: "https://sjpl.bibliocommons.com/events/69c588e69057005337d09002", date: "2026-12-20",
+    registration: "required",
+    description: "In-person registration required. Participants can register for the program 30 minutes prior to start of program at information desk. 20 seats total.",
+  };
+  for (const description of [
+    event.description,
+    "In-person registration required. Participants can register for the program 30 minutes prior to the start of the program at the information desk.",
+    "In-person registration is required. Sign up at the information desk 30 minutes before the program starts.",
+  ]) {
+    const result = applyVerifiedEventFacts({ ...event, description });
+    assert.equal(registrationLabel(result), "Register in person");
+    assert.match(result.attendanceNote, /information desk 30 minutes before/);
+    assert.deepEqual(applyVerifiedEventFacts(result), result);
+  }
+  for (const change of [
+    { registration: "full" }, { registration: "closed" }, { registrationClosesBy: "2026-12-19T20:00:00Z" },
+    { venue: "Another Library" }, { description: event.description.replace("30", "15") },
+    { description: "Registration required. Sign up online." },
+  ]) {
+    const updated = { ...event, ...change };
+    assert.equal(applyVerifiedEventFacts(updated), updated);
+  }
+});
+
 test("Seven Trees and Willow Glen distinguish registration forms from conflicting program instructions", () => {
   const workshops = [
     {

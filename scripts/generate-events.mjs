@@ -3928,6 +3928,9 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
   if (/\bstate of the (?:city|town)\b/.test(titleLower)) return "community";
   // "Park" can be a housing property's name; carnival games are not sports.
   if (/\bhousing\s+application\s+(?:help\s+)?session\b/.test(titleLower)) return "community";
+  // The Animal Care Center's adoption day mentions food trucks as amenities.
+  // https://www.habbaslaw.com/community/pet-adoption-day/
+  if (/\bpet adoption (?:event|day|fair|drive)$/.test(titleLower.trim())) return "community";
   // Referrals to food, shelter and legal help are social services, not a meal.
   if (/\bsocial\s+workers?\s+in\s+the\s+library\b/.test(titleLower)) return "community";
   if (/\bhalloween\s+(?:festival|carnival|party)\b/.test(titleLower)) return "family";
