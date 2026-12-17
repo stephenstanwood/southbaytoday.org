@@ -16769,6 +16769,46 @@ const REVIEWED_PREVIEW_PAIRS = [
     description: "Learn about the prep course for the SHRM-CP and SHRM-SCP certification exams.",
     revisedDescription: "This online session explains how the course prepares you for two HR certification exams, the SHRM-CP and the SHRM-SCP.",
   },
+  {
+    source: "Santa Clara County Library", venue: "Los Altos Library", title: "Furry Friends Reading Buddies",
+    registration: "required", openingOnly: true,
+    blurb: "Read aloud to a friendly therapy dog or cat to build your reading confidence at Los Altos Library.",
+    description: "Practice reading aloud to a friendly dog or cat. You can bring a book from home or borrow one from the Children's Room. This program is perfect for emergent readers. Children in grades K–8 are welcome to participate.",
+    revisedDescription: "Children in grades K–8 are welcome, especially those just learning to read. Bring a book from home or borrow one from the Children's Room.",
+    preview: "Reading aloud to a friendly therapy dog or cat can help children build confidence.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Hillview Library", title: "Holiday Celebration with Santa Claus",
+    openingOnly: true,
+    blurb: "Join Santa Claus for storytime and share your Christmas wishes. Parents can take photos of their children with Santa.",
+    description: "Join Santa Claus for storytime at Hillview Library and share your Christmas wishes. Parents can take photos of their children with Santa from 4 to 5 p.m.",
+    revisedDescription: "Parents can take photos of their children with Santa from 4 to 5 p.m.",
+    preview: "Join Santa Claus for storytime at Hillview Library and share your Christmas wishes.",
+  },
+  {
+    source: "Santa Clara County Library", venue: "Cupertino Library", title: "Teen Holiday Tote Bag Decorating",
+    openingOnly: true,
+    blurb: "Teens ages 12–18 can use markers and stencils to decorate a book bag or gift bag with festive designs.",
+    description: "At Cupertino Library, teens ages 12–18 can use markers and stencils to decorate a book bag or gift bag. Make one for yourself or as a holiday gift. All supplies are provided while they last.",
+    revisedDescription: "Use markers and stencils to make a bag for yourself or as a gift. Cupertino Library provides all materials for teens ages 12–18 while supplies last.",
+    preview: "Teens ages 12–18 can decorate a book bag or gift bag for the holidays.",
+  },
+  {
+    source: "Santa Clara County Library", venue: "Saratoga Library", title: "Ride the Waves of Emotions — An Interactive Storytime",
+    openingOnly: true,
+    blurb: "Author and movement specialist Roni Nahon shares her book \"Gal and the Ocean's Waves\" at this interactive storytime.",
+    description: "Local children's author, educator, and movement specialist Roni Nahon shares her book \"Gal and the Ocean's Waves\" at this interactive storytime. Children explore how feelings come and go like waves. They practice breathing, moving, and noticing how their bodies feel to help manage strong emotions.",
+    revisedDescription: "Local children's author, educator, and movement specialist Roni Nahon shares her book \"Gal and the Ocean's Waves.\" Children practice breathing, moving, and noticing how their bodies feel to help manage strong emotions.",
+    preview: "At this interactive storytime, children explore how feelings come and go like waves.",
+  },
+  {
+    source: "Palo Alto City Library", venue: "Children's Library", title: "Family Craft: Snow Dough People",
+    openingOnly: true,
+    blurb: "Kids ages 4 to 11 can make a snow person from dough and dress it up with felt, pipe cleaners, ribbons, and other materials.",
+    description: "Children ages 4–11 can sculpt a snow person from dough and dress it up with felt, pipe cleaners, ribbons, and more. Adults and children can make the craft together.",
+    revisedDescription: "Dress up your snow person with felt, pipe cleaners, ribbons, and more. Adults can join children ages 4–11 for this craft.",
+    preview: "Kids ages 4–11 can sculpt a snow person from dough.",
+  },
 ];
 
 // Only trim a closing sentence when the full text still says it. The

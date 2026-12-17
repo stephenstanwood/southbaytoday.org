@@ -61,7 +61,7 @@ test("library and campus previews follow current program details and booking not
     assert.deepEqual(registrationAtPublication(refreshed, Date.parse("2026-12-17T09:01:00Z")), expected);
     for (const change of [
       { description: "The program has changed. " + event.description },
-      { blurb: "Updated preview." }, { registration: "required" },
+      { blurb: "Updated preview." }, { registration: event.registration === "required" ? "closed" : "required" },
       ...(event.virtual ? [{ virtual: false }] : []),
       ...(event.attendanceStatus ? [{ attendanceStatus: null }] : []),
     ]) {
@@ -69,6 +69,17 @@ test("library and campus previews follow current program details and booking not
       assert.deepEqual(polishReviewedEventCopy(updated), updated);
     }
   }
+});
+
+test("Los Altos reading copy keeps the current signup window and grade range", () => {
+  const { event, reviewed } = libraryAndCampus.find(row => row.event.title === "Furry Friends Reading Buddies");
+  const note = event.attendanceNote.replace("8:00 AM", "1:30 PM");
+  const updated = { ...event, attendanceNote: note, description: event.description.replace(event.attendanceNote, note) };
+  assert.deepEqual(polishReviewedEventCopy(updated), {
+    ...updated, ...reviewed, description: reviewed.description.replace(event.attendanceNote, note),
+  });
+  const newGrades = { ...event, description: event.description.replace("K–8", "K–5") };
+  assert.deepEqual(polishReviewedEventCopy(newGrades), newGrades);
 });
 
 test("Bascom's alternate origami preview preserves the book list and revised ages", () => {
