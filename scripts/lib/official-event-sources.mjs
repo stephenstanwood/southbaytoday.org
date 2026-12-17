@@ -83,6 +83,14 @@ export function normalizeMidpenOccurrenceUrl(value) {
   }
 }
 
+// An older browser snapshot paired the cookie dialog with the first concert's
+// date. Keep the raw snapshot intact and allow real program links.
+export function isMontalvoPrivacyNotice(event) {
+  return event.source === "Montalvo Arts Center"
+    && /^we\s+value\s+your\s+privacy[.!]?$/i.test(String(event.title || "").trim())
+    && /^https?:\/\/(?:www\.)?montalvoarts\.org\/?(?:[?#].*)?$/i.test(event.url || "");
+}
+
 export function normalizeMountainWineryCard(raw = {}) {
   const headliner = plainText(raw.title || "");
   const supporting = plainText(raw.supporting || "");

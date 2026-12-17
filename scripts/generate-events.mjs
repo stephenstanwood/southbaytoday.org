@@ -163,6 +163,7 @@ import {
   extractAddressLocality,
   extractSanJoseJazzDayUrls,
   extractVboSession,
+  isMontalvoPrivacyNotice,
   parseCivicPlusEventDetail,
   parseCivicPlusEventTimes,
   parseHappyHollowSchedules,
@@ -11550,6 +11551,7 @@ function fetchPlaywrightEvents({ events: suppliedEvents, today = todayPT() } = {
     let retiredCount = 0;
     const filtered = (events || [])
       .flatMap((e) => {
+        if (isMontalvoPrivacyNotice(e)) return [];
         // A recent browser snapshot can cross midnight while an exhibit is
         // still active. Keep its source window and roll its display day.
         if (e.ongoing && e.startDate && e.endDate) {

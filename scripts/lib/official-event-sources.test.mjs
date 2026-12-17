@@ -277,13 +277,18 @@ test("History San Jose's browser scraper keeps the organizer's building and stre
   };
   const page = {
     goto: async url => { currentUrl = url; return { status: () => 200 }; },
-    evaluate: async () => currentUrl.endsWith("/programs-events/") ? [row] : [],
+    evaluate: async () => currentUrl.endsWith("/programs-events/") ? [row, {
+      title: "Welcome in Winter", date: "12/21/2026",
+      location: "History Park – 635 Phelan Ave. San Jose, CA 95112",
+    }] : [],
     waitForTimeout: async () => {},
   };
-  const [event] = await scrapeHistorySJ(page, { today: "2026-11-18" });
+  const [event, winter] = await scrapeHistorySJ(page, { today: "2026-11-18" });
   assert.equal(event.venue, "History Park, Empire Firehouse");
   assert.equal(event.address, "635 Phelan Ave., San José");
   assert.equal(event.cost, "paid");
+  assert.equal(winter.venue, "History Park");
+  assert.equal(winter.address, "635 Phelan Ave. San Jose, CA 95112");
 });
 
 import {

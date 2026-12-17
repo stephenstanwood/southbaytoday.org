@@ -45,6 +45,7 @@ import {
   lindenTreeEventFacts,
 } from "./lib/linden-tree-heading.mjs";
 import {
+  isMontalvoPrivacyNotice,
   normalizeMountainWineryCard,
   normalizeSapCenterTitle,
   parseIcaExhibitionWindow,
@@ -945,19 +946,15 @@ export async function scrapeMontalvo(page, { today = TODAY } = {}) {
       } catch { /* ignore parse errors */ }
     }
 
-    // Fallback: scrape rendered DOM
+    // The page wrapper also has "event" in its class. Only pair a date
+    // with the heading and program link inside the same calendar card.
     if (events.length === 0) {
-      const cards = document.querySelectorAll(
-        "[class*='event'], article, .card, [class*='program']"
-      );
-      for (const card of cards) {
-        const titleEl = card.querySelector("h2, h3, h4, [class*='title']");
-        const dateEl = card.querySelector("time, [class*='date'], [datetime]");
-        const title = titleEl?.textContent?.trim();
-        const date = dateEl?.getAttribute("datetime") || dateEl?.textContent?.trim();
-        const link = card.querySelector("a")?.href;
-        const NAV_JUNK = /^(skip\s+to|back\s+to\s+top|navigation|breadcrumb|close\s+menu|view\s+all|load\s+more|show\s+more|read\s+more)/i;
-        if (title && title.length > 5 && !NAV_JUNK.test(title)) events.push({ title, date, link });
+      for (const card of document.querySelectorAll(".main-block__event")) {
+        const title = card.querySelector(".main-block__event__title")?.textContent?.trim();
+        const date = card.querySelector(".main-block__event__date")?.textContent
+          ?.match(/\d{4}\/\d{2}\/\d{2}/)?.[0].replaceAll("/", "-");
+        const link = card.querySelector(".main-block__event__button a[href]")?.href;
+        if (title && date && link) events.push({ title, date, link });
       }
     }
 
@@ -984,6 +981,7 @@ export async function scrapeMontalvo(page, { today = TODAY } = {}) {
       };
       // Keep the calendar URL, title and identity fields in the snapshot.
       // The Carriage House series includes comedy as well as concerts.
+      if (isMontalvoPrivacyNotice(event)) return null;
       return { ...event, category: applyVerifiedEventFacts(event).category };
     })
     .filter(Boolean);
@@ -2555,6 +2553,7 @@ export function collectPlaywrightSourceResults({ tasks, results, previous, today
     const knownSources = prevHealth.get(health.id)?.sources ?? [];
     const retain = results[index].retainPrevious;
     const retained = knownSources.flatMap((source) => prevBySource.get(source) ?? []).filter((event) => {
+      if (isMontalvoPrivacyNotice(event)) return false;
       if (event.date < today || seen.has(event.id) || (retain && !retain(event))) return false;
       seen.add(event.id);
       return true;
