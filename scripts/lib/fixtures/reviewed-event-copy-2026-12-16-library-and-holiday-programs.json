@@ -477,7 +477,7 @@
       "source": "San Jose Public Library",
       "field": "description",
       "refreshed": "Join us at Seven Trees Library for our annual Holiday Program. All ages are welcome, and we will have a variety of fun, free activities and games with snacks. Holiday Photo Opportunity; Arts & Crafts; Coloring Pages; Cookies & Hot Chocolate; Small Prize Giveaway. First-come, first-served, while supplies last. This event is part of the library's Winter Holidays and Christmas celebrations.",
-      "reviewed": "Seven Trees Library's annual holiday program is free and open to all ages. Take holiday photos, play games, make crafts, and color. There will also be cookies, hot chocolate, and a small prize giveaway. First-come, first-served, while supplies last. This event is part of the library's Winter Holidays and Christmas celebrations.",
+      "reviewed": "Seven Trees Library's annual holiday program is free and open to all ages. Take holiday photos, play games, make crafts, and color. There will also be cookies, hot chocolate, and a small prize giveaway. First come, first served while supplies last. This event is part of the library's Winter Holidays and Christmas celebrations.",
       "events": [
         {
           "id": "sjpl-6b04a30b6d7b4d002c68600c",
@@ -487,7 +487,7 @@
           "time": "12:00 PM",
           "endTime": "1:00 PM",
           "url": "https://sjpl.bibliocommons.com/events/6b04a30b6d7b4d002c68600c",
-          "attendanceNote": "First-come, first-served, while supplies last."
+          "attendanceNote": "First come, first served while supplies last."
         }
       ]
     },
@@ -505,7 +505,24 @@
           "time": "12:00 PM",
           "endTime": "1:00 PM",
           "url": "https://sjpl.bibliocommons.com/events/6b04a30b6d7b4d002c68600c",
-          "attendanceNote": "First-come, first-served, while supplies last."
+          "attendanceNote": "First come, first served while supplies last."
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "attendanceNote",
+      "refreshed": "First-come, first-served, while supplies last.",
+      "reviewed": "First come, first served while supplies last.",
+      "events": [
+        {
+          "id": "sjpl-6b04a30b6d7b4d002c68600c",
+          "title": "Holiday Program Celebration",
+          "venue": "Seven Trees Library",
+          "date": "2026-12-20",
+          "time": "12:00 PM",
+          "endTime": "1:00 PM",
+          "url": "https://sjpl.bibliocommons.com/events/6b04a30b6d7b4d002c68600c"
         }
       ]
     },

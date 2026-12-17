@@ -81,7 +81,7 @@ const SJPL_KIT_PICKUP_EDIT = [
   "The library offers up to $1 kits on a first-come, first-served basis. Ask at the information desk.",
 ];
 const SJPL_SUPPLY_ORDER_EDIT = [
-  /(?:While supplies last\. First-come, first-served\.|First-come, first-served while supplies last\.)/g,
+  /(?:While supplies last\. First-come, first-served\.|First-come, first-served,? while supplies last\.)/g,
   "First come, first served while supplies last.",
 ];
 const SJPL_TUTORING_AVAILABILITY_EDIT = [
