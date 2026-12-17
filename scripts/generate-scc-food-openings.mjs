@@ -229,7 +229,6 @@ const BLURB_OVERRIDES = {
   "SR0884723": "ChaHalo plans a tea shop at 3385 El Camino Real in Santa Clara.",
   "SR0886649": "Vegan pickup and delivery only from Sunny's Food Hub.",
   "SR0884003": "Soft opening with a limited menu of Asian-inspired chicken wings.",
-  "SR0883898": "L&L is moving its Campbell location from West Campbell Avenue to Camden Avenue.",
   "SR0886600": "County records show a restaurant planned at 374 South First Street in San José.",
   // The county plan approval identifies the concept and address for this branch.
   // https://data.sccgov.org/resource/skd7-7ix3.json?record_id=SR0883952
@@ -296,6 +295,16 @@ const BLURB_OVERRIDES = {
 
 // Source IDs to explicitly skip — non-public venues, existing restaurants with equipment-only permits, etc.
 const SOURCE_ID_SKIP = new Set([
+  // Both San José restaurants had county inspections at these sites before
+  // the December 15, 2026 plan check finals.
+  // McDonald's, 1869 Camden Ave, August 18, 2025.
+  // https://stgencep.sccgov.org/sccdineout/INSPECTIONREPORT_DA0VRP9AX.pdf
+  // https://data.sccgov.org/resource/skd7-7ix3.json?record_id=SR0879896
+  "SR0879896",
+  // Sticky Rice Thai, 50 Skyport Dr, Ste 20, September 23, 2026.
+  // https://eservices.sccgov.org/FacilityInspection/Home/ShowDetail/PR0371594
+  // https://data.sccgov.org/resource/skd7-7ix3.json?record_id=SR0886486
+  "SR0886486",
   // Libbie Events runs a catering service and private event space on The Alameda.
   // https://www.libbieevents.com/about-us/
   "SR0879034",
@@ -975,6 +984,12 @@ function blurbCityMismatch(blurb, cityName) {
 // into writing "opening in Saratoga" for a San Jose address. Drop rather
 // than ship a wrong city — falls back to null, same as a failed generation.
 export function resolveBlurb(item, aiBlurbMap) {
+  // L&L confirms the move to Camden Avenue but gives no reopening date.
+  // https://www.hawaiianbarbecue.com/locations/campbell
+  // https://data.sccgov.org/resource/skd7-7ix3.json?record_id=SR0883898
+  if (item.sourceId === "SR0883898" && (item.status === "coming-soon" || item.status === "inspection-complete")) {
+    return "L&L is moving its Campbell location from West Campbell Avenue to Camden Avenue.";
+  }
   // These Valley Fair plans repeatedly lost their descriptions to unsupported
   // wording. Use the business type and city on the filing until inspection.
   // https://data.sccgov.org/resource/skd7-7ix3.json?record_id=SR0885916

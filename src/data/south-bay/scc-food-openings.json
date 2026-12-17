@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-17T04:17:15.325Z",
+  "generatedAt": "2026-12-17T15:15:04.641Z",
   "lookbackDays": 45,
   "sourceUrl": "https://data.sccgov.org/resource/skd7-7ix3",
   "sourceHealth": {
     "status": "current",
-    "checkedAt": "2026-12-17T04:17:15.325Z",
-    "updatedAt": "2026-12-16T14:41:39.000Z",
+    "checkedAt": "2026-12-17T15:15:04.635Z",
+    "updatedAt": "2026-12-17T14:33:53.000Z",
     "ageDays": 0,
-    "newestRawInspection": "2026-12-14",
-    "newestEligibleInspection": "2026-12-14",
+    "newestRawInspection": "2026-12-15",
+    "newestEligibleInspection": "2026-12-15",
     "eligibleStatus": "recent"
   },
   "opened": [
@@ -50,6 +50,18 @@
     }
   ],
   "inspections": [
+    {
+      "id": "inspection-SR0883898",
+      "name": "L&L Hawaiian Barbecue",
+      "address": "1546 Camden Ave",
+      "cityId": "campbell",
+      "cityName": "CAMPBELL",
+      "inspectionDate": "2026-12-15",
+      "sourceId": "SR0883898",
+      "status": "inspection-complete",
+      "blurb": "L&L is moving its Campbell location from West Campbell Avenue to Camden Avenue.",
+      "photoRef": "places/ChIJT2l7t0g1joARaAs1J7HDhYM/photos/Af18TIpzR0fRlzBOWKmzisEeB5rBXS7akK1w-ck3SQ-JcMkMI9reCci5oTVrWeRZ5ZfqLezFKM4wdAfxJEzTxTZgP3NfsFHxeyexiYI27991BedAwsUdKX8rH7n2HA_VTH1jguNa6vFyYX48pzgXAkpv-qNqx46XHNrpw_ZX0USME0Ri1lyLOTu-NOU5sxvA0eNv5cW6b67MbymTQwSei983bRcqRB4xrIBTMgByvLqpt9czngZbcJgRKXneM3sBWpvuocW3eF1MVP_DwkkD1sYTy_RsjwUHwbR0_gFlpdy5lQJriFKAkA5Fars3a4may0bu9It86xYaSClZCFBdVz6BXMhditYlmNqTBYUXqdmnMTdg-E60CK8f6apOdftp3LPhQrbKU59pSJGEy5hLTgAckgVm_Ndl"
+    },
     {
       "id": "inspection-SR0883101",
       "name": "DuoDuo Snacks",
@@ -181,18 +193,6 @@
       "status": "inspection-complete",
       "blurb": "Cafe on Blossom Hill Road in San Jose.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885856-450.webp"
-    },
-    {
-      "id": "inspection-SR0878199",
-      "name": "Jin Jin Gourmet",
-      "address": "927 E Arques Ave # 141",
-      "cityId": "sunnyvale",
-      "cityName": "SUNNYVALE",
-      "inspectionDate": "2026-11-06",
-      "sourceId": "SR0878199",
-      "status": "inspection-complete",
-      "blurb": "Gourmet food business on East Arques Avenue in Sunnyvale.",
-      "photoRef": "places/ChIJeWd8gD22j4ARAhzHtIe-rKY/photos/AVoNoXSia--f7CwEIYU1f_I-MpAK_z45FS4VLuUIrTdCjdf-YgWmfHX8hxVJus8A8XfXIsZAXl38qg0Zjbppty7PQBoQTsCGdZmTbFBeC93e2N7t9Ky9wwcU5eNyOzOpDSmajaywGerouKpmMZWkQXjwtUMcs6k6VKpJqe8ncuSIwh0VVgKZ2qNxvRy8kbdrOI3PZsNrUnYsFwgC_c6DgPEtDxVauvyKYndhsNX327znhERgakWCErU9aSIeQpcpCkOO_otZvMrJr8hlYVKzpPGt1rXg155zcTG07XR4COZuIfIaafVJ42bwjIz5oWa1y9izQyiRPxa3PmRUtRcdHre9tFitIISXa6XAtqid3fGut7t8kOA4MQZkzD1SYw_d69i_PSlP1z0IXRPjJZ1kEnd5KQer70ziTDAYqDuTyyzTBsxWsho"
     }
   ],
   "comingSoon": [
@@ -243,18 +243,6 @@
       "sourceId": "SR0885766",
       "blurb": "Cafe planned at 4130 N 1st St in San Jose.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885766-450.webp"
-    },
-    {
-      "id": "soon-SR0883898",
-      "name": "L&L Hawaiian Barbecue",
-      "address": "1546 Camden Ave",
-      "cityId": "campbell",
-      "cityName": "CAMPBELL",
-      "date": "2026-12-09",
-      "status": "coming-soon",
-      "sourceId": "SR0883898",
-      "blurb": "L&L is moving its Campbell location from West Campbell Avenue to Camden Avenue.",
-      "photoRef": "places/ChIJT2l7t0g1joARaAs1J7HDhYM/photos/Af18TIpzR0fRlzBOWKmzisEeB5rBXS7akK1w-ck3SQ-JcMkMI9reCci5oTVrWeRZ5ZfqLezFKM4wdAfxJEzTxTZgP3NfsFHxeyexiYI27991BedAwsUdKX8rH7n2HA_VTH1jguNa6vFyYX48pzgXAkpv-qNqx46XHNrpw_ZX0USME0Ri1lyLOTu-NOU5sxvA0eNv5cW6b67MbymTQwSei983bRcqRB4xrIBTMgByvLqpt9czngZbcJgRKXneM3sBWpvuocW3eF1MVP_DwkkD1sYTy_RsjwUHwbR0_gFlpdy5lQJriFKAkA5Fars3a4may0bu9It86xYaSClZCFBdVz6BXMhditYlmNqTBYUXqdmnMTdg-E60CK8f6apOdftp3LPhQrbKU59pSJGEy5hLTgAckgVm_Ndl"
     },
     {
       "id": "soon-SR0886427",
@@ -339,6 +327,17 @@
       "sourceId": "SR0886880",
       "blurb": "Food business planned at 90 N San Tomas Aquino Rd in Campbell.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886880-450.webp"
+    },
+    {
+      "id": "soon-SR0883952",
+      "name": "Chama Nativa Brazilian Steakhouse",
+      "address": "852 Blossom Hill Rd",
+      "cityId": "san-jose",
+      "cityName": "SAN JOSE",
+      "date": "2026-11-23",
+      "status": "coming-soon",
+      "sourceId": "SR0883952",
+      "blurb": "County records show plans for a Brazilian steakhouse on Blossom Hill Road in San José."
     }
   ]
 }

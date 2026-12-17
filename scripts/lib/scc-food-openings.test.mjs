@@ -257,6 +257,33 @@ test("newer school, mobile-food and vending finals remain intentional exclusions
   assert.equal(shouldSkip({ business_name: "CAFE BISTRO", city: "MOUNTAIN VIEW" }), false);
 });
 
+test("December finals for two existing San José restaurants exclude only those permits", () => {
+  const feed = JSON.parse(readFileSync(new URL("../../src/data/south-bay/scc-food-openings.json", import.meta.url)));
+  for (const [record_id, business_name, site_location] of [
+    ["SR0879896", "E-MCDONALDS", "1869 CAMDEN AV., SAN JOSE, CA 95124"],
+    ["SR0886486", "RTI STICKY RICE THAI", "50 SKYPORT DR., STE 20, SAN JOSE, CA 95110"],
+  ]) {
+    const record = { record_id, business_name, site_location, city: "SAN JOSE", final_inspection: "2026-12-15T00:00:00.000" };
+    assert.equal(shouldSkip(record), true, record_id);
+    assert.equal(shouldSkip({ ...record, record_id: "another-record" }), false, business_name);
+    assert.ok([...feed.inspections, ...feed.comingSoon].every(row => row.sourceId !== record_id));
+  }
+});
+
+test("the Campbell L&L relocation keeps its inspection separate from a reopening date", () => {
+  const item = classifyFinalInspection({
+    sourceId: "SR0883898", name: "L&L Hawaiian Barbecue", cityName: "CAMPBELL",
+    address: "1546 Camden Ave", inspectionDate: "2026-12-15",
+  });
+  assert.equal(isVerifiedOpeningRecord(item), false);
+  assert.equal(item.date, undefined);
+  const relocation = "L&L is moving its Campbell location from West Campbell Avenue to Camden Avenue.";
+  assert.equal(resolveBlurb(item, { [item.id]: "Now open." }), relocation);
+  assert.equal(resolveBlurb({ ...item, status: "coming-soon" }, {}), relocation);
+  assert.equal(resolveBlurb({ ...item, status: "opened" }, {}), null);
+  assert.equal(resolveBlurb({ ...item, sourceId: "another-record" }, {}), null);
+});
+
 test("the late final inspection of Urban Grill's 2022 plan stays out of the food radar", () => {
   const record = {
     record_id: "SR0867819",
